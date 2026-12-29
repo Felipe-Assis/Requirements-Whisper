@@ -1,0 +1,595 @@
+act1_descoberta/scene_2_escritorio.rpy	21	developer_requirements	Olá! Você deve ser [player_name], certo? Que bom ter você no nosso time!
+act1_descoberta/scene_2_escritorio.rpy	25	developer_requirements	Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software responsável pela parte de requisitos desse projeto.
+act1_descoberta/scene_2_escritorio.rpy	31	developer_requirements	Hoje vou te apresentar à equipe. Vamos conhecer quem vai te acompanhar nessa jornada?
+act1_descoberta/scene_2_escritorio.rpy	43	developer_requirements	Esse é o [NOME_DEVELOPER_TEST], dos testes. Se tiver defeito, ele acha.
+act1_descoberta/scene_2_escritorio.rpy	45	developer_test	Oi! Que bom ter você aqui! Adoro um teste difícil. Não se assuste se me vir automatizando até o café!
+act1_descoberta/scene_2_escritorio.rpy	52	developer_requirements	Esse é o [NOME_DEVELOPER_CODING]. Ele cuida do backend.
+act1_descoberta/scene_2_escritorio.rpy	54	developer_coding	Prazer! Eu sou meio chato com código limpo. Quando você pegar uma tarefa do ByeByeFumo, a gente revisa junto.
+act1_descoberta/scene_2_escritorio.rpy	61	developer_requirements	Esse é o [NOME_DEVELOPER_MANAGEMENT], nosso gerente de projeto.
+act1_descoberta/scene_2_escritorio.rpy	63	developer_management	Olá! Dúvida de prazo, documento sumido, fala comigo. E comigo por perto ninguém perde a daily!
+act1_descoberta/scene_2_escritorio.rpy	71	developer_requirements	Aqui, [NOME_DEVELOPER_PROJECT], responsável pela arquitetura do sistema e banco de dados.
+act1_descoberta/scene_2_escritorio.rpy	73	developer_project	Se tiver dúvida de modelagem ou banco, me chama. Estou ajudando a desenhar a arquitetura do ByeByeFumo.
+act1_descoberta/scene_2_escritorio.rpy	81	developer_requirements	A [NOME_DEVELOPER_QUALITY] cuida da qualidade do software e adora compartilhar conhecimento!
+act1_descoberta/scene_2_escritorio.rpy	83	developer_quality	Oi! Testes, documentação, requisitos... Se quiser conversar sobre qualidade ou aprender algo novo, pode me procurar!
+act1_descoberta/scene_2_escritorio.rpy	90	developer_requirements	Já [NOME_DEVELOPER_AI] é nosso entusiasta de IA e inovação.
+act1_descoberta/scene_2_escritorio.rpy	93	developer_ai	E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!
+act1_descoberta/scene_2_escritorio.rpy	101	developer_requirements	E fechando o time, [NOME_DEVELOPER_SECURITY], segurança total!
+act1_descoberta/scene_2_escritorio.rpy	103	developer_security	Oi, eu cuido da segurança. A gente usa checklist, logs e criptografia pra proteger os seus dados e os dos pacientes.
+act1_descoberta/scene_2_escritorio.rpy	117	developer_requirements	O pessoal tá animado com esse projeto! É um sistema pra acompanhar pacientes de saúde pulmonar, e a gente vai partir dos formulários do NETT.
+act1_descoberta/scene_2_escritorio.rpy	118	developer_requirements	Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?
+act1_descoberta/scene_2_escritorio.rpy	129	developer_requirements	Fica à vontade para olhar a sala. O quadro da sprint é aquele ali, e as cópias do NETT estão na estante.
+act1_descoberta/scene_2_escritorio.rpy	137	developer_management	Alguém colou o lembrete da reunião de volta? Valeu. Sem ele, metade do time ia chegar atrasada.
+act1_descoberta/scene_3_reuniao_inicial.rpy	24	developer_requirements	Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto.
+act1_descoberta/scene_3_reuniao_inicial.rpy	25	developer_requirements	Você já ouviu falar do ciclo de vida do desenvolvimento de software?
+act1_descoberta/scene_3_reuniao_inicial.rpy	26	developer_ai	Eu gosto de saber em que hora dá pra testar uma ideia nova sem atrasar o resto.
+act1_descoberta/scene_3_reuniao_inicial.rpy	33	developer_requirements	Quer ver como a gente organiza o trabalho aqui?
+act1_descoberta/scene_3_reuniao_inicial.rpy	34	developer_requirements	{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders. Do que eles precisam?
+act1_descoberta/scene_3_reuniao_inicial.rpy	35	developer_requirements	{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todos entendam.
+act1_descoberta/scene_3_reuniao_inicial.rpy	36	developer_requirements	{b}3. Design e arquitetura{/b}: aqui a gente decide como vai construir o sistema.
+act1_descoberta/scene_3_reuniao_inicial.rpy	37	developer_requirements	{b}4. Codificação{/b}: aí a equipe escreve o código que faz isso funcionar.
+act1_descoberta/scene_3_reuniao_inicial.rpy	39	developer_requirements	{b}5. Testes e validação{/b}: a gente confere se tudo funciona e se é seguro.
+act1_descoberta/scene_3_reuniao_inicial.rpy	40	developer_requirements	{b}6. Implantação{/b}: a gente põe o sistema no ar e acompanha o uso.
+act1_descoberta/scene_3_reuniao_inicial.rpy	44	developer_quality	E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?
+act1_descoberta/scene_3_reuniao_inicial.rpy	55	developer_requirements	Ótima pergunta! Cada fase tem seu papel para evitar erros e retrabalhos. Quanto mais clareza no início, menos dor de cabeça depois.
+act1_descoberta/scene_3_reuniao_inicial.rpy	58	developer_quality	Isso. A equipe participa de todas as etapas. Na elicitação, por exemplo, a gente confere o roteiro de entrevistas e o formulário dos stakeholders pra ver se faltou alguma coisa.
+act1_descoberta/scene_3_reuniao_inicial.rpy	64	developer_quality	Já vi projetos em que ignoraram testes ou documentação... Foi só problema! O segredo é não pular etapas, como ficou claro no nosso {i}plano de testes{/i} e nas reuniões de sprint.
+act1_descoberta/scene_3_reuniao_inicial.rpy	65	developer_requirements	Perfeito, [NOME_DEVELOPER_QUALITY]! Tudo no ciclo tem um motivo.
+act1_descoberta/scene_3_reuniao_inicial.rpy	69	developer_management	Costumamos adaptar. Seguimos princípios ágeis, mas documentamos bem para facilitar revisões e auditorias. Nosso {i}plano de gestão{/i} prevê sprints quinzenais e muita transparência com os stakeholders.
+act1_descoberta/scene_3_reuniao_inicial.rpy	70	developer_requirements	Exatamente. A ideia é ser flexível, mas organizado.
+act1_descoberta/scene_3_reuniao_inicial.rpy	77	developer_project	Posso dar um toque? Banco de dados bem planejado faz diferença desde o começo. Design ruim agora gera retrabalho depois. Aliás, a gente vai modelar o banco no {i}DBDiagram{/i} antes de codificar.
+act1_descoberta/scene_3_reuniao_inicial.rpy	78	developer_requirements	Boa, [NOME_DEVELOPER_PROJECT]! Todo mundo vai poder contribuir nas decisões técnicas.
+act1_descoberta/scene_3_reuniao_inicial.rpy	86	developer_test	E não se esqueçam dos testes automatizados! Quanto antes a gente rodar testes, melhor. Vamos usar {i}Cypress{/i} e {i}Jest{/i} como no nosso {i}plano de testes{/i}.
+act1_descoberta/scene_3_reuniao_inicial.rpy	87	developer_coding	Quero só reforçar: código limpo e padronizado facilita tudo, inclusive para quem for revisar ou manter depois. O repositório do projeto no GitLab já está organizado pra isso.
+act1_descoberta/scene_3_reuniao_inicial.rpy	96	developer_quality	Às vezes, a maior dificuldade nem é técnica... É alinhar o entendimento entre todo mundo! Nossos documentos de requisitos ajudam muito nisso.
+act1_descoberta/scene_3_reuniao_inicial.rpy	97	developer_security	E lembrar que segurança não é só um detalhe no final, tem que ser pensada desde o início — já está na {i}especificação técnica{/i}.
+act1_descoberta/scene_3_reuniao_inicial.rpy	107	developer_ai	Falando nisso, alguém já trabalhou com deploy automatizado? Queria testar umas integrações CI/CD tipo no Jenkins ou GitLab CI, igual vimos no plano do projeto.
+act1_descoberta/scene_3_reuniao_inicial.rpy	108	developer_coding	Se for seguro e bem testado, estou dentro! Mas quero revisar cada linha do pipeline, hein.
+act1_descoberta/scene_3_reuniao_inicial.rpy	117	developer_requirements	E você, [player_name], como prefere aprender? Mais mão na massa ou acompanhando os colegas nas reuniões?
+act1_descoberta/scene_3_reuniao_inicial.rpy	125	developer_coding	Ótimo, sempre que quiser, pode me chamar para revisar o código juntos.
+act1_descoberta/scene_3_reuniao_inicial.rpy	129	developer_requirements	Adoro pessoas organizadas! No início, anotar tudo faz diferença.
+act1_descoberta/scene_3_reuniao_inicial.rpy	134	developer_test	Gostei da atitude! Aqui a gente aprende junto, errando e acertando.
+act1_descoberta/scene_3_reuniao_inicial.rpy	141	developer_quality	Antes de continuar, alguém quer café?
+act1_descoberta/scene_3_reuniao_inicial.rpy	151	developer_security	Alguém lembra o motivo de envolver segurança desde o início do ciclo?
+act1_descoberta/scene_3_reuniao_inicial.rpy	156	developer_security	Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia.
+act1_descoberta/scene_3_reuniao_inicial.rpy	159	developer_security	Exatamente, [player_name]! Custa tempo, dinheiro e reputação. Por isso no ByeByeFumo já planejamos criptografia e controle de acesso desde a arquitetura.
+act1_descoberta/scene_3_reuniao_inicial.rpy	161	developer_security	Ótimo! Já começamos bem, então. Vamos falar bastante sobre segurança durante o projeto, inclusive revisando logs e acessos, como pede a LGPD.
+act1_descoberta/scene_4_retorno_casa.rpy	58	developer_requirements	(mensagem pelo app) Oi, [player_name]! Parabéns pelo primeiro dia 🙂 Se precisar, me chama. Amanhã a gente começa a preparar as entrevistas com os stakeholders. Dá uma revisada no questionário clínico que está no drive da equipe?
+act1_descoberta/scene_4_retorno_casa.rpy	79	npc_roommate	E aí, [player_name]! Sobreviveu ao primeiro dia? Se precisar de dicas sobre transporte ou comida barata perto da empresa, só perguntar!
+act2_levantamento/scene_5_preparacao_entrevista.rpy	49	developer_requirements	Bom dia, [player_name]! Achei que você não ia chegar... Tudo bem por aí?
+act2_levantamento/scene_5_preparacao_entrevista.rpy	53	developer_requirements	Sem problemas! Acontece com todo mundo. O importante é estar aqui agora.
+act2_levantamento/scene_5_preparacao_entrevista.rpy	56	developer_requirements	Ah, então já chegou com as perguntas na ponta da língua!
+act2_levantamento/scene_5_preparacao_entrevista.rpy	58	developer_requirements	Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?
+act2_levantamento/scene_5_preparacao_entrevista.rpy	67	developer_requirements	Poxa, valeu! Começar o dia com café e boa companhia é ótimo.
+act2_levantamento/scene_5_preparacao_entrevista.rpy	80	developer_requirements	Hoje você vem comigo entrevistar a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2]. As duas são médicas do Instituto e usam o sistema todo dia.
+act2_levantamento/scene_5_preparacao_entrevista.rpy	81	developer_requirements	Pede pra elas contarem como é um dia de atendimento. Onde o sistema ajuda? Em que hora atrapalha?
+act2_levantamento/scene_5_preparacao_entrevista.rpy	83	developer_requirements	Perguntas abertas ajudam a extrair mais detalhes. Peça exemplos de situações reais, anote pontos-chave e não tenha medo de perguntar sobre o cotidiano — muitas vezes surgem requisitos importantes fora do roteiro!
+act2_levantamento/scene_5_preparacao_entrevista.rpy	84	developer_requirements	O roteiro e o questionário do Instituto estão no seu notebook. Se alguma resposta te deixar com dúvida, pergunta mais.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	25	developer_requirements	Doutoras, quero apresentar [player_name], que acabou de entrar na nossa equipe de desenvolvimento. Hoje a ideia é ouvir vocês.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	28	doutora_1	Prazer, [player_name]. Espero que estejam prontos para ouvir, porque já passamos por muitos sistemas problemáticos...
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	29	doutora_2	Se servir café eu fico mais calma, viu? (risos) Mas falando sério, a rotina aqui é puxada. Precisamos de algo que ajude de verdade.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	40	developer_requirements	(baixinho) Uma lista de funções ajuda, mas cada pedido chega sem o motivo. Sem saber o problema por trás, a gente pode construir a função errada.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	47	developer_requirements	(baixinho) Essa pergunta já traz a solução pronta. Elas podem escolher uma das opções sem contar o que realmente atrapalha.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	55	doutora_2	Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	58	doutora_2	Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	61	doutora_1	O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	62	doutora_1	Passei dois dias conferindo fichas de papel para corrigir os números.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	69	developer_requirements	Viu como um caso real rende? Já sabemos quem sofre, o que acontece e o que se perde.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	71	developer_requirements	Agora sim. Com um caso real, sabemos quem sofre, o que acontece e o que se perde.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	76	doutora_2	Começo cadastrando quem chega. Às vezes a pessoa já veio e eu digito tudo de novo. Nome, data de nascimento, tudo.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	77	doutora_2	Depois registro evoluções, incluo exames, confiro pendências e acompanho as tentativas de parar de fumar.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	79	doutora_1	Eu uso os relatórios clínicos nas reuniões com a diretoria e nas pesquisas. Preciso de filtros por estágio motivacional e por carga tabágica, e de exportar em PDF ou Excel. Hoje, exportar é um sofrimento.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	83	doutora_1	[NOME_DOUTORA_2], você acha mesmo que notificações são prioridade? Para mim, relatórios e painéis vêm primeiro, por causa dos indicadores e da prestação de contas.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	84	doutora_2	Relatórios são importantes, doutora, mas sem avisos eu deixo passar coisa urgente no plantão! Preciso saber rápido de exames, retornos e situações de risco.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	86	developer_requirements	Parece que precisamos atender bem os dois lados. O que você acha, [player_name]?
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	94	developer_requirements	Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	97	doutora_1	Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	98	doutora_2	Só não me deixe de fora, hein? Preciso dos avisos de rotina!
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	101	doutora_2	Obrigada! Sem avisos a rotina não funciona — esqueço retornos e exames pendentes.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	102	doutora_1	Mas preciso dos relatórios para validar dados, principalmente nas pesquisas.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	108	doutora_2	No fim das contas, o que eu queria mesmo é um cadastro mais prático.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	115	developer_requirements	(baixinho) Cada pessoa da equipe vai entender \"prático\" de um jeito, e a doutora de outro. Melhor descobrir agora o que ela espera.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	119	developer_requirements	(baixinho) Isso já é uma solução, e pode cortar campos que o atendimento exige. E \"moderno\" é tão vago quanto \"prático\".
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	129	doutora_2	Digitar de novo o que o sistema já tem das visitas anteriores. O endereço podia completar pelo CEP. E quero ver os campos obrigatórios marcados antes de clicar em salvar, não depois.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	130	doutora_1	E o sistema avisar quando o CPF já estiver cadastrado. Hoje temos paciente duplicado, com o histórico dividido em duas fichas.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	132	developer_requirements	Agora \"prático\" virou coisas que dá para conferir: dados reaproveitados, endereço pelo CEP, obrigatórios visíveis e aviso de CPF duplicado.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	140	doutora_1	É difícil manter tudo atualizado. O sistema podia sugerir o preenchimento com base nas consultas passadas e aceitar exames digitalizados. A parte de comorbidades psiquiátricas e das escalas HAD e AUDIT ainda é muito manual.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	141	doutora_2	Muita coisa ainda é anotada no papel e depois preciso digitar. Seria ótimo anexar arquivos e ver a data da última atualização do histórico.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	143	doutora_2	Preciso de alertas para pacientes em risco por uso de álcool ou outras drogas, com campos para frequência, quantidade e tentativas de parar.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	144	doutora_1	Seria útil um gráfico da evolução do consumo, para ver quem está conseguindo reduzir ou parou de fumar.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	149	doutora_2	A escala HAD é essencial para o acompanhamento. Se puder ser aplicada e calculada direto no sistema, economiza muito tempo!
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	150	doutora_1	O cálculo automático da carga tabágica também é prioridade. E queria integração com o Adeus Cigarro, um app que muitos pacientes já usam, para puxar os dados de recaídas e consumo.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	151	doutora_2	E backup frequente, porque ninguém merece perder tudo no meio do plantão de novo!
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	152	doutora_1	No acompanhamento, um painel mostrando a evolução dos principais indicadores de cada paciente facilitaria muito.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	155	developer_requirements	Muito bom, [player_name]. Saímos daqui com casos reais, não só com uma lista de desejos. Agora é organizar tudo para a próxima etapa.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	164	doutora_1	Se surgir qualquer dúvida, pode me chamar pelo app, viu? Prefiro resolver as coisas direto com quem está na linha de frente do sistema.
+act2_levantamento/scene_6_entrevista_stakeholders.rpy	166	doutora_2	Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	24	developer_requirements	Pronto, [player_name]. Vamos olhar com calma o que saiu da entrevista?
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	25	developer_quality	Trouxe café pra todos? (sorri) Porque vamos precisar de energia para revisar esse material!
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	32	developer_requirements	Você começou pedindo um caso concreto e não aceitou \"prático\" sem perguntar o que isso queria dizer. Foi daí que vieram os melhores detalhes.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	34	developer_requirements	Começar pedindo um caso concreto foi o ponto alto. No \"prático\", você precisou de um empurrão, mas chegou a tarefas que dá para conferir.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	36	developer_requirements	Você destrinchou o \"prático\" muito bem. Na abertura, precisou de ajuda, mas o caso do plantão acabou aparecendo e rendeu muito.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	38	developer_requirements	Você precisou de ajuda nas duas perguntas-chave, e tudo bem: as respostas vieram. Na próxima entrevista, tente abrir pedindo um caso real.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	40	developer_requirements	Olha, gostei da sua abordagem! Você foi a fundo nas dores do usuário e anotou detalhes relevantes.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	43	developer_quality	E anotou as sugestões de melhoria também, ótimo! Mas posso sugerir uma coisa?
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	49	developer_quality	Se alguém disser que a tela tem que ser \"rápida\" ou \"fácil\", pergunta o que a pessoa precisa fazer nela. Dá pra começar por aí.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	51	developer_requirements	Ninguém levanta tudo de primeira, pode ficar em paz. Na próxima conversa a gente confirma o que faltou.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	53	developer_quality	Uma só, então. Quando alguém disser que o sistema tem que ser rápido, pergunta quanto tempo dá pra esperar.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	62	developer_requirements	Antes de documentar, falta separar bem o que é requisito funcional, o que é não funcional, e o que é só opinião ou desejo.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	63	developer_requirements	Vamos treinar com três itens que saíram da entrevista. Para cada um, diga o que ele é.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	65	developer_quality	Funcional é o que o sistema faz. Não funcional é como ele precisa se comportar: rapidez, segurança, facilidade de uso. Desejo é preferência sem uma necessidade clara por trás.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	77	developer_requirements	Não funcional fala de como o sistema se comporta, como rapidez ou segurança. Aqui temos uma função: entra o consumo, sai a carga tabágica.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	81	developer_requirements	Isso. É algo que o sistema faz: recebe dados e devolve um resultado. Dá até para escrever um teste com números.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	85	developer_requirements	A [NOME_DOUTORA_1] pediu isso por um motivo concreto: hoje o cálculo é feito à mão. Quando há uma necessidade clara por trás, não é só desejo.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	91	developer_requirements	Exato. Vamos ao próximo.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	105	developer_quality	Tem número e condição de uso. Dá para medir, então é mais que preferência.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	109	developer_quality	Abrir o prontuário é a função. O que este item acrescenta é o tempo e a carga, e isso é qualidade de desempenho.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	113	developer_quality	Certo! Fala de desempenho e já vem com número e condição de carga. Dá para medir.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	119	developer_quality	Isso. E repare que ele já nasce testável.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	128	developer_requirements	Aparência pode virar requisito quando há uma necessidade, como contraste para quem lê no plantão. Aqui é gosto pessoal.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	132	developer_requirements	A cor não muda o que o sistema faz. É preferência, sem um problema por trás.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	136	developer_requirements	Isso. Não há necessidade por trás, só preferência. A gente anota e confirma com as duas antes de decidir.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	142	developer_requirements	Combinado. Desejo não se joga fora, só não entra na frente do que é necessário.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	146	developer_requirements	Separar assim ajuda a decidir o que entra primeiro e como cada item vai ser testado.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	149	developer_quality	Ficou alguma dúvida? Pergunta de novo aos stakeholders, nem que seja por mensagem. Se alguma coisa mudou no projeto, atualiza o documento de requisitos também.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	158	developer_requirements	Quer ajuda pra montar o documento? A gente lê junto e vê onde quem vai programar ainda teria pergunta.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	162	developer_quality	Mais tarde a gente passa pela lista inteira. Quero ver o que já dá pra testar.
+act2_levantamento/scene_7_avaliacao_requisitos.rpy	167	developer_requirements	Bom trabalho, [player_name]. Agora vai tomar um café, que parte do pessoal está lá na copa.
+act2_levantamento/scene_8_cafe_informal.rpy	17	developer_coding	Ei, [player_name], vem sentar com a gente! Precisamos de um intervalo para recarregar as ideias.
+act2_levantamento/scene_8_cafe_informal.rpy	18	developer_test	E quem sabe a gente não aproveita para falar de bugs e de memes também?
+act2_levantamento/scene_8_cafe_informal.rpy	36	developer_coding	Já trabalhei em projetos grandes, e te digo: cada time é único. O segredo é sempre aprender com os erros dos outros (e com os nossos, claro).
+act2_levantamento/scene_8_cafe_informal.rpy	38	developer_test	Eu entrei nesse mundo porque adorava resolver problemas desde pequeno. Hoje, cada bug é um desafio divertido pra mim.
+act2_levantamento/scene_8_cafe_informal.rpy	42	developer_test	Já viu aquele novo framework de testes automatizados? Fiquei viciado, deixa o deploy muito mais seguro.
+act2_levantamento/scene_8_cafe_informal.rpy	44	developer_coding	Sou um pouco cético com novidades... mas admito que tecnologia bem escolhida faz diferença no longo prazo.
+act2_levantamento/scene_8_cafe_informal.rpy	49	developer_coding	Gosto de cozinhar para relaxar, acredita? Nada como um bom risoto depois de um dia de deploy tenso.
+act2_levantamento/scene_8_cafe_informal.rpy	51	developer_test	Eu corro todo dia, inclusive para pensar melhor nos problemas. Esporte limpa a mente!
+act2_levantamento/scene_8_cafe_informal.rpy	55	developer_coding	Organização é tudo! Uso checklist até para lembrar de tomar café. E sempre tento fechar o que comecei antes de abrir coisa nova.
+act2_levantamento/scene_8_cafe_informal.rpy	57	developer_test	Eu faço mini-metas diárias, tipo: hoje resolvo pelo menos um bug cabeludo!
+act2_levantamento/scene_8_cafe_informal.rpy	62	developer_test	Eu já rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!
+act2_levantamento/scene_8_cafe_informal.rpy	64	developer_coding	O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!
+act2_levantamento/scene_8_cafe_informal.rpy	72	developer_test	Aliás, [player_name], você prefere revisar seu código por conta própria ou já passar pra outra pessoa dar uma olhada?
+act2_levantamento/scene_8_cafe_informal.rpy	79	developer_coding	Boa. Quem pega o código pela primeira vez às vezes acha o erro que eu já nem vejo.
+act2_levantamento/scene_8_cafe_informal.rpy	83	developer_test	Ajuda, sim. Aí passa pra alguém: a pessoa vai olhar num lugar que você nem pensou.
+act2_levantamento/scene_8_cafe_informal.rpy	88	developer_coding	É. Eu dou uma olhada primeiro. Depois peço pra alguém pegar do zero.
+act2_levantamento/scene_8_cafe_informal.rpy	97	developer_ai	E aí, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!
+act3_especificacao/scene_10_criacao_casos_uso.rpy	21	developer_requirements	Bom dia, [player_name]! Que tal começarmos pelos fluxos mais comuns do usuário? Pense em como o profissional de saúde interage com o sistema logo ao chegar para o atendimento.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	25	developer_requirements	Antes, olha esse rascunho que saiu das anotações da entrevista. Se o caso de uso nascer de palavra vaga, ele herda o problema.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	28	developer_requirements	Agora dá para testar cada pedaço. E os 3 minutos são uma proposta nossa: a gente confirma com a [NOME_DOUTORA_2] antes de fechar.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	38	developer_requirements	Vamos pelo UC1, Cadastro de Paciente. Que dados entram? Nome, idade, endereço, profissão, escolaridade, telefone, por aí vai.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	39	developer_requirements	O sistema precisa garantir que campos obrigatórios estejam destacados e facilitar o preenchimento — puxando informações anteriores, quando houver.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	46	developer_requirements	Agora vamos para o UC2, registro do histórico de saúde. O profissional entra no prontuário e preenche detalhes como tratamentos em andamento, uso de medicamentos, gravidez, etc. Campos precisam ser atualizáveis a cada consulta.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	52	developer_requirements	Detalhe importante: a aplicação da escala HAD (UC5) deve calcular o resultado automaticamente, tanto para ansiedade quanto depressão. E precisa permitir salvar parcialmente, caso o paciente não conclua de primeira.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	61	developer_project	(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	64	developer_requirements	Boa, [NOME_DEVELOPER_PROJECT]. Assim dá pra mexer na regra sem ter que mexer em como os dados são guardados.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	71	developer_ai	Vocês já pensaram em usar esses dados para automatizar alertas? Se a gente coletar padrões de evolução clínica, podemos sugerir intervenções com IA ou gerar relatórios inteligentes no futuro!
+act3_especificacao/scene_10_criacao_casos_uso.rpy	74	developer_requirements	Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app Adeus Cigarro e a geração automática de indicadores.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	82	developer_test	Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	84	developer_requirements	Boa, [NOME_DEVELOPER_TEST]! Já vou separar os fluxos alternativos e as exceções pra você revisar.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	94	developer_requirements	Já vi sistemas em que ignoraram fluxos alternativos — resultado: quando o paciente esquecia o CPF, travava todo cadastro! Aprendi a revisar sempre com usuários reais antes de finalizar os casos de uso.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	97	developer_requirements	Transparência e celebrar pequenas entregas ajudam muito. E variar tarefas quando possível, pra ninguém ficar sobrecarregado.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	100	developer_requirements	Legal ouvir isso! Saber teoria de Engenharia de Software e análise de requisitos faz diferença todo dia, ainda mais quando temos que justificar uma decisão para os stakeholders.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	104	developer_requirements	Num papel? Então o paciente existe para a recepção e não existe para o sistema. Foi esse buraco que eu já vi travar um cadastro inteiro.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	105	developer_requirements	Vamos escrever agora: fluxo alternativo do UC1, paciente sem documento. Cadastro provisório com nome, data de nascimento e nome da mãe; o CPF fica pendente e o sistema lembra na próxima visita.
+act3_especificacao/scene_10_criacao_casos_uso.rpy	113	developer_quality	(mensagem pelo chat) Assim que terminar, me manda esses casos de uso! Vou revisar antes de documentarmos tudo oficialmente. Ah, capriche nos fluxos alternativos e exceções!
+act3_especificacao/scene_10_criacao_casos_uso.rpy	117	developer_requirements	Que bom que ela vai ler também. Às vezes a gente escreve pensando num caminho só e nem percebe.
+act3_especificacao/scene_11_almoco_equipe.rpy	19	developer_quality	Sem pressa, [player_name]. Ainda dá tempo, se aquele relógio da cozinha estiver certo. E confere se a placa fala de pudim!
+act3_especificacao/scene_11_almoco_equipe.rpy	28	developer_management	Atrasado de novo? Esse relógio já me fez perder o começo de uma reunião. Valeu por conferir no celular.
+act3_especificacao/scene_11_almoco_equipe.rpy	53	developer_coding	Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?
+act3_especificacao/scene_11_almoco_equipe.rpy	55	developer_coding	E aí, [player_name]! Gostando do projeto até agora? Estávamos debatendo padrões de arquitetura. Tem algum que você prefira usar?
+act3_especificacao/scene_11_almoco_equipe.rpy	62	developer_coding	Ótima escolha! Simplicidade e previsibilidade nunca decepcionam.
+act3_especificacao/scene_11_almoco_equipe.rpy	66	developer_project	MVC resolve muita coisa! Só vale comparar com as outras opções antes de decidir.
+act3_especificacao/scene_11_almoco_equipe.rpy	69	developer_project	MVC é seguro, mas se precisar escalar, pense em algo mais modular também.
+act3_especificacao/scene_11_almoco_equipe.rpy	72	developer_quality	Desculpa me intrometer, mas se precisarem de checklist de revisão de arquitetura, só avisar!
+act3_especificacao/scene_11_almoco_equipe.rpy	78	developer_project	Só de querer inovar já mostra sua evolução no projeto. Posso compartilhar uns artigos depois!
+act3_especificacao/scene_11_almoco_equipe.rpy	81	developer_project	Gosto desse espírito inovador! Podemos estudar juntos como adaptar isso ao nosso contexto.
+act3_especificacao/scene_11_almoco_equipe.rpy	83	developer_ai	Se quiser simular alguns fluxos com IA, topo ajudar. Pode render ideias legais!
+act3_especificacao/scene_11_almoco_equipe.rpy	88	developer_coding	Relaxa, você aprende rápido! Posso te passar uns materiais que usei no início da carreira.
+act3_especificacao/scene_11_almoco_equipe.rpy	91	developer_coding	Sem pressa, o projeto é ótimo para experimentar e crescer.
+act3_especificacao/scene_11_almoco_equipe.rpy	93	developer_requirements	Se quiser um material básico, posso te passar depois!
+act3_especificacao/scene_11_almoco_equipe.rpy	116	developer_test	Ei, [player_name]! Estava te esperando pra animar o papo aqui!
+act3_especificacao/scene_11_almoco_equipe.rpy	118	developer_test	E aí, [player_name]! Sabia que eu já automatizei o teste de uma cafeteria inteira? Imagina isso aqui no sistema...
+act3_especificacao/scene_11_almoco_equipe.rpy	120	developer_ai	Eu estava explicando sobre como IA pode ajudar a prever demandas e otimizar os fluxos do hospital. Já pensou?
+act3_especificacao/scene_11_almoco_equipe.rpy	127	developer_test	Sabia que ia perguntar! Já deixei uns exemplos prontos pra te mostrar depois do almoço!
+act3_especificacao/scene_11_almoco_equipe.rpy	130	developer_test	Depois do almoço, se quiser, te mostro uns scripts e ferramentas!
+act3_especificacao/scene_11_almoco_equipe.rpy	133	developer_coding	Não esqueçam de manter o padrão no código dos testes, hein! Qualquer dúvida me chama.
+act3_especificacao/scene_11_almoco_equipe.rpy	139	developer_ai	Legal ver seu interesse nisso! Tenho um artigo salvo só pra você, depois te mando no chat.
+act3_especificacao/scene_11_almoco_equipe.rpy	142	developer_ai	Tem muita coisa inovadora surgindo! Se quiser, te passo uns artigos legais.
+act3_especificacao/scene_11_almoco_equipe.rpy	145	developer_project	Só lembrem de validar os dados! IA é poderosa, mas depende da qualidade das informações.
+act3_especificacao/scene_11_almoco_equipe.rpy	149	developer_ai	Justo! Às vezes é bom só relaxar.
+act3_especificacao/scene_11_almoco_equipe.rpy	151	developer_test	Café e risadas também ajudam no rendimento!
+act3_especificacao/scene_11_almoco_equipe.rpy	173	developer_quality	Senta aqui, [player_name]! A gente tá contando os bugs mais estranhos que já pegou.
+act3_especificacao/scene_11_almoco_equipe.rpy	175	developer_quality	Estávamos falando sobre os maiores bugs que já pegamos em produção... e olha, foram uns casos cabeludos.
+act3_especificacao/scene_11_almoco_equipe.rpy	177	developer_security	E a maioria deles era falha boba de permissão ou de senha fraca. Segurança nunca é demais.
+act3_especificacao/scene_11_almoco_equipe.rpy	184	developer_quality	Você não deixa escapar um detalhe! Vou te passar meu checklist exclusivo depois.
+act3_especificacao/scene_11_almoco_equipe.rpy	187	developer_quality	Processo de revisão, testes e checklist bem definidos. Depois te mostro nossa rotina.
+act3_especificacao/scene_11_almoco_equipe.rpy	190	developer_test	É verdade! E sempre documente os casos de erro, fica muito mais fácil de corrigir depois.
+act3_especificacao/scene_11_almoco_equipe.rpy	196	developer_security	Te ensino os principais tipos — e posso simular um ataque só para treino se quiser! Mas só depois do almoço, prometo.
+act3_especificacao/scene_11_almoco_equipe.rpy	199	developer_security	Phishing, senhas fracas, SQL injection... Posso te mostrar exemplos e como se proteger.
+act3_especificacao/scene_11_almoco_equipe.rpy	202	developer_ai	Curto bastante desafios de segurança! Um dia desses tentei hackear meu próprio sistema só para treinar.
+act3_especificacao/scene_11_almoco_equipe.rpy	207	developer_quality	Esses exemplos de campo são os melhores! Se topar, depois pode mostrar pro time inteiro.
+act3_especificacao/scene_11_almoco_equipe.rpy	210	developer_quality	Quem aqui nunca passou um perrengue desses? Eu aprendi bastante assim.
+act3_especificacao/scene_11_almoco_equipe.rpy	213	developer_requirements	Compartilhe esses exemplos no grupo depois, assim todos aprendem juntos.
+act3_especificacao/scene_11_almoco_equipe.rpy	224	developer_requirements	Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta.
+act3_especificacao/scene_11_almoco_equipe.rpy	226	developer_requirements	Não esqueçam: depois do almoço a gente fecha a especificação. Quero ouvir as ideias que surgiram aqui.
+act3_especificacao/scene_11_almoco_equipe.rpy	229	developer_ai	Almoço é onde surgem as melhores soluções para bugs, pode apostar!
+act3_especificacao/scene_11_almoco_equipe.rpy	237	developer_security	[player_name], me chama depois. Eu te mostro o que a gente vai conferir antes de publicar.
+act3_especificacao/scene_11_almoco_equipe.rpy	239	developer_security	E, [player_name], se quiser conversar sobre proteção de dados, só procurar!
+act3_especificacao/scene_11_almoco_equipe.rpy	245	developer_quality	Pudim só pra quem compartilha bugs engraçados, hein! Quem vai contar o melhor hoje?
+act3_especificacao/scene_11_almoco_equipe.rpy	247	developer_quality	Estou de olho nas sobremesas também, alguém quer dividir um pudim?
+act3_especificacao/scene_12_especificacao_requisitos.rpy	13	developer_requirements	Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?
+act3_especificacao/scene_12_especificacao_requisitos.rpy	35	developer_requirements	Vamos revisar juntos alguns exemplos reais? Em cada um, procure o problema que mais pesa.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	49	developer_requirements	Excelente! Agora veja esse:
+act3_especificacao/scene_12_especificacao_requisitos.rpy	57	developer_requirements	Está claro? O que pode faltar aqui?
+act3_especificacao/scene_12_especificacao_requisitos.rpy	65	developer_requirements	Se ninguém escrever, cada pessoa implementa de um jeito. E tem uma pergunta que o texto não responde: e se faltar resposta?
+act3_especificacao/scene_12_especificacao_requisitos.rpy	69	developer_requirements	\"Bonita\" e \"intuitiva\" não dá para testar. E o buraco principal continua: o que acontece quando o paciente não termina?
+act3_especificacao/scene_12_especificacao_requisitos.rpy	74	developer_requirements	Boa! Informação ausente.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	82	developer_requirements	Lembra do UC5? A gente combinou salvar mesmo com pergunta em branco. Agora falta dizer quando sai o escore e o que aparece se faltar resposta.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	91	developer_requirements	Esse parece completo, mas... há algo estranho ou ausente?
+act3_especificacao/scene_12_especificacao_requisitos.rpy	99	developer_requirements	Perfeito! Sem a lista, cada pessoa imagina um formulário diferente.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	103	developer_requirements	Citar o formulário ajuda, mas quem lê o requisito não sabe quais substâncias entram, nem o que fazer com uma que não aparece lá.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	107	developer_requirements	\"Rápido\" é vago, e não é o ponto fraco deste requisito. O que falta é o conteúdo do cadastro.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	115	developer_requirements	O requisito passa a listar exemplos, como álcool, maconha e cocaína, e prevê um campo \"outra\" com descrição.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	127	developer_requirements	Esse é mais detalhado, mas ainda pode ser melhor. Vê algum ponto a aprimorar?
+act3_especificacao/scene_12_especificacao_requisitos.rpy	134	developer_requirements	A forma pode melhorar, mas isso não muda o comportamento do sistema. O risco está nos valores que a tabela não cobre.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	138	developer_requirements	Sem a tabela, cada pessoa pode usar uma versão da escala. É ela que torna o cálculo verificável.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	143	developer_requirements	Importantíssimo! É nas bordas que o cálculo costuma errar.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	151	developer_requirements	O critério de aceitação ganha os valores de fronteira: 2 e 3, 4 e 5, 7 e 8, e um valor inválido como 11, que deve ser recusado.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	153	developer_requirements	A revisão fica na ficha. Quando formos testar, conferimos esses casos; escrever o critério ainda não é executar o teste.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	165	developer_requirements	Agora um de desempenho. Vê alguma ambiguidade ou informação que precisa de reforço?
+act3_especificacao/scene_12_especificacao_requisitos.rpy	172	developer_requirements	Mais simples, mas impossível de testar. O texto atual já tem números; o que falta é outra coisa.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	177	developer_requirements	Boa! Sem isso, cada equipe testa de um jeito e chega a um número diferente.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	181	developer_requirements	Mudar o número sem falar com as doutoras é decidir por elas. E continuaria sem dizer como medir.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	189	developer_requirements	E o cenário de \"carga normal\" a gente alinha com o Instituto, para medir do mesmo jeito que elas vão usar.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	198	developer_quality	Deixa eu inspecionar também? Requisito estranho ou fora do padrão a gente corta antes de complicar pro time!
+act3_especificacao/scene_12_especificacao_requisitos.rpy	201	developer_requirements	Combinado! Cada olhar extra diminui o risco de erro.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	205	developer_quality	Aliás, já ouviu falar nas categorias clássicas? Informação ausente, ambígua, inconsistente, redundante, estranha... Tente identificar pelo menos uma delas em cada revisão!
+act3_especificacao/scene_12_especificacao_requisitos.rpy	219	developer_quality	É assim que se aprende! Inspeção rigorosa agora evita dor de cabeça depois.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	222	developer_quality	Todo mundo já esqueceu detalhe uma vez. Ninguém revisa sozinho, confie no processo!
+act3_especificacao/scene_12_especificacao_requisitos.rpy	225	developer_quality	Revisar é chato, mas um requisito mal especificado causa problemas por meses!
+act3_especificacao/scene_12_especificacao_requisitos.rpy	229	developer_requirements	Ótimo trabalho, [player_name]! Ainda bem que a gente parou pra ler tudo de novo.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	237	developer_ai	(mensagem no grupo) Fiquei animado com a revisão! Um dia quero automatizar parte desse checklist com IA, viu? (risos)
+act3_especificacao/scene_12_especificacao_requisitos.rpy	244	doutora_2	(mensagem pelo app) Oi, [player_name]! Lembrei de uma coisa. Quando um paciente falta ao retorno, a gente só percebe semanas depois. Queria ser avisada no mesmo dia, para tentar remarcar antes que ele desista do tratamento.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	247	developer_requirements	Pedido novo, e chegou na hora certa. Que tal você escrever esse? Um requisito e um critério de aceitação, usando o checklist.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	249	developer_requirements	É o alerta que a gente destrinchou na caça à ambiguidade. Agora ela contou o motivo. Escreve inteiro, com critério.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	250	developer_requirements	Não precisa ficar perfeito. Depois a gente revisa junto e confirma com ela.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	257	developer_requirements	Ficou guardado. Vou mostrar para a [NOME_DOUTORA_2] e ver se o critério bate com o que ela imagina.
+act3_especificacao/scene_12_especificacao_requisitos.rpy	259	developer_requirements	Sem problema deixar pendente. Rascunho guardado já é meio caminho; depois a gente fecha junto.
+act3_especificacao/scene_13_retorno_casa_sem3.rpy	67	developer_requirements	(mensagem no grupo) Pessoal, parabéns pelo empenho nesta semana! Documento ficou ótimo. Semana que vem, seguimos para a próxima etapa juntos!
+act4_arquitetura/evolucao_joseph.rpy	16	developer_coding	Você tem dez minutos? Preciso escrever uma coisa e estou enrolando. Já organizei os cabos.
+act4_arquitetura/evolucao_joseph.rpy	18	developer_coding	Testei a biblioteca de datas que a gente quer usar. Marquei um retorno para o dia 10, às 21h30. Ela devolveu dia 11.
+act4_arquitetura/evolucao_joseph.rpy	21	developer_coding	Ela converte para o horário universal, que está três horas na frente, e depois mostra só a data. Para nós, o paciente da noite chega no dia errado.
+act4_arquitetura/evolucao_joseph.rpy	24	developer_coding	O defeito é fácil. O difícil é quem mantém a biblioteca. Renan. Foi meu estagiário.
+act4_arquitetura/evolucao_joseph.rpy	25	developer_coding	Eu revisava o código dele com uma palavra: refazer. Ele durou dois meses. Agora eu preciso avisar que ele errou. De novo.
+act4_arquitetura/evolucao_joseph.rpy	31	developer_coding	Passo, esperado, obtido. Qualquer um repete sem precisar me perguntar. E sem precisar gostar de mim.
+act4_arquitetura/evolucao_joseph.rpy	35	developer_coding	Isso é ‘refazer’ com mais letras.
+act4_arquitetura/evolucao_joseph.rpy	39	developer_coding	Já tenho a correção. São quatro linhas. Mando e pronto.
+act4_arquitetura/evolucao_joseph.rpy	41	developer_coding	Se eu mando só a resposta, ele não consegue ver que eu respondi a pergunta errada.
+act4_arquitetura/evolucao_joseph.rpy	48	developer_coding	Falta a parte que não cabe no modelo.
+act4_arquitetura/evolucao_joseph.rpy	53	developer_coding	Os nomes das funções são ótimos. Dá para ler sem manual. Eu passei dois meses sem dizer isso a ele. Escrevo agora.
+act4_arquitetura/evolucao_joseph.rpy	57	developer_coding	Só Joseph. Sem cargo, sem ‘à disposição’. Se ele quiser responder à pessoa, a pessoa está ali. Se quiser responder ao defeito, também.
+act4_arquitetura/evolucao_joseph.rpy	59	developer_coding	Enviei. Não dá para desfazer. Testei isso uma vez, também.
+act4_arquitetura/evolucao_joseph.rpy	62	developer_coding	Vai para casa. Eu fico mais um minuto, vendo se chega resposta. Um minuto. Pode cronometrar.
+act4_arquitetura/evolucao_joseph.rpy	74	developer_coding	Risoto. Eu tinha prometido para um dia de deploy. Está escrito em algum lugar que hoje foi um.
+act4_arquitetura/evolucao_joseph.rpy	76	developer_coding	Quarenta minutos, uma concha de cada vez. Trouxe pratos. Ninguém come isto num guardanapo.
+act4_arquitetura/evolucao_joseph.rpy	80	joice	(mensagem) Soube que o sistema foi ao ar. Soube também que tem risoto. Uma dessas notícias me interessa mais.
+act4_arquitetura/evolucao_joseph.rpy	81	joice	(mensagem) Pergunta ao seu colega se a receita dele diz que o caldo é quente. A da [NOME_SAUDE_NPC_RECEPCAO] agora diz.
+act4_arquitetura/evolucao_joseph.rpy	82	joice	(mensagem) Guarda um pote. E parabéns, de verdade. Você passou oito semanas falando desse povo como quem fala de gente da família.
+act4_arquitetura/evolucao_joseph.rpy	87	developer_coding	O Renan respondeu. Corrigiu em dois dias, com um teste para as 21h30. E outro para Manaus, que eu não pedi.
+act4_arquitetura/evolucao_joseph.rpy	88	developer_coding	No fim ele escreveu: ‘Obrigado por explicar.’ Quatro anos depois. Eu li três vezes. Na quarta, fui picar cebola.
+act4_arquitetura/evolucao_joseph.rpy	90	developer_coding	Passei anos revisando código sem explicar o motivo. Hoje, no meio do deploy, todo mundo perguntou e todo mundo respondeu. Foi por isso que deu certo.
+act4_arquitetura/evolucao_joseph.rpy	93	developer_coding	Agora come. Está no ponto por mais quatro minutos. Isso eu testei.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	26	developer_project	Hoje vamos definir a arquitetura base do sistema. Toda escolha agora impacta o futuro do projeto — então nada de pressa.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	31	developer_coding	Sempre digo: o melhor sistema é aquele que a equipe consegue manter. Antes de embarcar em modismos, precisamos garantir estabilidade e clareza.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	34	developer_test	E do ponto de vista de testes, quanto mais modular e desacoplado, mais fácil automatizar cenários e detectar bugs!
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	37	developer_test	(baixinho) Tá com cara de sono, [player_name]. Pega um café; essa discussão vai longe.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	49	developer_project	Falando em base de dados: para esse projeto, começaria modelando paciente, atendimento, exame, histórico clínico, tentativas de parada, e escala tabágica como tabelas principais.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	51	developer_coding	Concordo. Relação um-para-muitos entre paciente e atendimentos; exames referenciam o atendimento e paciente; tabelas de escala podem ficar normalizadas pra facilitar agregações futuras.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	54	developer_test	E não esqueçam dos relacionamentos: cada registro de evolução clínica pode referenciar um exame ou uma tentativa de parada. E logs de alteração precisam de tabela própria pra rastreabilidade!
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	56	developer_ai	Se depois formos fazer análise preditiva, é bom já pensar em timestamp nas tabelas principais. Ajuda na mineração de dados!
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	62	developer_project	Vocês preferem arquitetura monolítica, mais simples e fácil de entender, ou já querem partir para microsserviços, pensando em escalabilidade futura?
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	64	developer_coding	Monolito é mais fácil de implantar e debugar. Menos dependências, menos dor de cabeça no início.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	66	developer_test	Mas microsserviços facilitam testes independentes, e permitem escalar partes críticas sem mexer no sistema todo!
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	71	developer_ai	Posso jogar uma ideia? Já pensaram em usar funções serverless para alguns módulos? Baixo custo e atualização super rápida!
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	74	developer_coding	Só não vamos reinventar a roda... Cada escolha dessas exige monitoramento e integrações a mais.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	82	developer_project	Vai facilitar o onboarding de quem entrar no projeto. Documentação clara vai ser fundamental!
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	84	developer_coding	Menos armadilhas, menos microgerenciamento. Gosto da sua linha.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	89	developer_test	Adoro! Vai dar pra brincar com testes automatizados em cada serviço. Vamos caprichar na integração.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	91	developer_ai	Com cloud bem configurada, escalamos cada módulo conforme o uso. Só precisamos de uma boa estratégia de monitoramento.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	96	developer_project	Interessante! Podemos começar simples e ir separando módulos críticos aos poucos.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	98	developer_coding	Vai exigir mais revisão, mas pode equilibrar entrega rápida e escalabilidade.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	100	developer_ai	Gostei. Se precisar automatizar migração, posso ajudar com scripts e pipelines.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	109	developer_coding	Qualquer escolha tem pontos fortes e fracos. O importante é prever as dificuldades futuras e documentar as decisões.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	112	developer_test	Lembre de definir critérios de aceitação para arquitetura: integração fácil, cobertura de testes, monitoramento e rollback automatizado.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	115	developer_project	E vamos detalhar no banco: índices para CPF, datas de exame e campo ativo para facilitar buscas rápidas. Versionamento de registros é essencial para histórico clínico!
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	133	developer_quality	(mensagem no chat) Se precisarem de revisão de documentação técnica, me avisem! Quero ver esses diagramas bem feitos!
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	139	developer_coding	Simples, direto e fácil de evoluir. Só não esqueçam de pensar em boas práticas de versionamento.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	143	developer_ai	Vamos testar integrações automatizadas desde já! Se precisar, já tenho um template pronto para deploy.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	147	developer_project	O melhor dos dois mundos, se a equipe estiver alinhada. Bora documentar o plano de migração!
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	161	doutora_1	Boa tarde, pessoal. Vou ser rápida, que tenho ambulatório daqui a pouco.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	163	doutora_1	Lembram do app Adeus Cigarro? Muitos pacientes já usam. Quero que o sistema puxe de lá as recaídas e o consumo de cada um, já nesta primeira entrega.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	165	developer_coding	Doutora, a ideia é boa. Mas o app é de outra empresa: precisamos de autorização, de acesso aos dados, e ninguém aqui conhece essa API ainda.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	167	developer_coding	Se a integração entrar agora, o tempo sai do autosave do histórico e do cálculo das escalas. Justamente o que vocês pediram primeiro.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	168	doutora_1	Eu entendo. Mas hoje eu passo horas copiando esses números à mão para as planilhas da pesquisa.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	178	developer_coding	Para caber no prazo, eu teria que cortar os testes do autosave. Não dá para prometer as duas coisas com segurança.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	180	doutora_1	Então eu ganharia um recurso novo e continuaria perdendo histórico no meio do plantão? Assim não serve.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	184	doutora_1	A especificação é da semana passada. E eu continuo copiando número por número à mão. Isso não some só porque ninguém anotou.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	186	developer_coding	Ela tem razão. Requisito pode mudar. O que a gente precisa é deixar claro o efeito da mudança e combinar a prioridade.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	190	doutora_1	Tudo bem. Sigo com as planilhas por enquanto, mas quero participar dessa investigação.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	192	developer_coding	Combinado. A gente mantém o autosave, as escalas e os testes. Anotei a integração pra gente estudar. Data eu ainda não tenho, doutora.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	202	doutora_1	Prefiro esperar alguns dias a receber o sistema sem isso. Enquanto vocês investigam, sigo com as planilhas.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	204	developer_coding	Vou ver o que a API oferece, que autorizações precisamos e quanto esforço dá. Investigar não garante que a integração seja viável, viu?
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	215	developer_coding	Com o efeito e a prioridade anotados, a equipe sabe o que está assumindo.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	216	doutora_1	E eu sei o que ainda vou ter que fazer à mão enquanto isso. Obrigada pela franqueza.
+act4_arquitetura/scene_14_discussao_arquitetura.rpy	224	developer_test	Ótima discussão! Agora, mãos à obra para transformar o que foi decidido em código de verdade.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	16	developer_requirements	Acho que ninguém lembrou de comprar bolo... Se der tempo, dá para improvisar alguma coisa.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	18	developer_ai	Se cada um trouxer um docinho, já vira festa! Alguém consegue buscar refrigerante?
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	28	developer_quality	Genial, [player_name]! Bolo é o mais importante, todo mundo vai adorar.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	43	developer_ai	Gostei! Até no Pix a equipe trabalha junto.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	58	developer_project	Boa! Gestos simples valem muito. Eu topo ajudar a desenhar algo especial.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	68	developer_test	Essa seleção tá top! Já quero dançar comendo brigadeiro.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	73	developer_quality	Adorei a decoração! Vai deixar tudo mais alegre.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	79	developer_coding	Que nostalgia, [player_name]! Boa ideia para dar boas risadas juntos.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	84	developer_requirements	Vai ficar demais! E tudo feito em equipe, do jeitinho que a gente gosta.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	107	developer_security	Pessoal, por que está tudo tão quieto por aqui...?
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	116	developer_ai	Parabéns, [NOME_DEVELOPER_SECURITY]!
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	117	developer_test	Felicidades, muita segurança nos sistemas e alegria na vida!
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	118	developer_quality	O checklist de hoje é só felicidade!
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	119	developer_coding	Hoje ninguém fala de bug, só de brigadeiro!
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	129	developer_security	Nossa, gente... Nem sei o que dizer. Vocês são demais!
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	131	developer_security	E eu juro que olhei para dentro e não vi ninguém.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	133	developer_security	E eu não vi nada antes da hora. Nada mesmo.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	145	developer_security	Valeu, [player_name]! É uma honra trabalhar contigo.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	150	developer_quality	Hahaha, essa foi boa! Pode confiar que o controle de qualidade aqui é sério.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	155	developer_ai	Piada digna de deploy em sexta-feira à noite!
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	199	developer_quality	[NOME_DEVELOPER_SECURITY] volta em dez minutos e ninguém se escondeu. Da porta, a sala inteira aparece.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	203	developer_coding	Eu seguro ele no corredor. Vou perguntar do teclado novo: rende dez minutos, fácil.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	206	developer_quality	Me ajuda a esconder todo mundo? Depois a gente olha da porta e do bebedouro pra ver se ele vai enxergar alguém.
+act4_arquitetura/scene_15_aniversario_surpresa.rpy	213	developer_quality	Combinado. Cada um acha um canto e reza para o [NOME_DEVELOPER_AI] não rir.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	19	developer_management	Vamos revisar nosso cronograma e discutir riscos do projeto. Gerenciar bem o tempo e priorizar as tarefas é tão importante quanto codar.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	21	developer_management	[player_name], se a semana pesou, fala. Planejar também é planejar o descanso de quem faz.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	23	developer_requirements	Trouxe aqui a lista de funcionalidades e requisitos priorizados. Lembrem: nem tudo cabe na primeira entrega.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	29	developer_management	Uma mudança desde a reunião de arquitetura: a integração com o Adeus Cigarro entrou no cronograma como investigação na próxima rodada, como combinamos com a [NOME_DOUTORA_1]. Sem data prometida.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	31	developer_management	Uma mudança desde a reunião de arquitetura: reservei dois dias para investigar a integração com o Adeus Cigarro, e a primeira entrega foi para depois, como combinamos com a [NOME_DOUTORA_1].
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	35	developer_management	Antes de tudo, queria ouvir vocês: como sentem o andamento do projeto até aqui?
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	40	developer_requirements	Bom ouvir isso! Mas lembrem de sempre registrar obstáculos — mesmo pequenos, podem virar bola de neve.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	42	developer_management	Ótimo, sigamos atentos às prioridades do sprint.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	45	developer_requirements	Ótima percepção! Melhor revisar tarefas pendentes e entender os gargalos antes que virem problema maior.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	47	developer_management	Vamos ver o que ainda falta entregar. Se alguma coisa não couber no prazo, a gente conversa sobre a data.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	50	developer_requirements	Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	52	developer_management	Se a documentação ou a comunicação não estiver clara, vale dedicar um tempo para alinhar tudo.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	56	developer_management	E sobre o prazo: alguém acha que o cronograma está ficando apertado?
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	61	developer_coding	Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas. Pra outras, acho que vamos ter de mudar a data.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	63	developer_management	Me diz quais estão passando do prazo. A gente vê o que dá pra dividir e qual data precisa mudar.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	66	developer_ai	Se quiserem, posso ajudar automatizando alertas de progresso ou pendências.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	68	developer_management	Bom! Manter vigilância evita surpresas. Qualquer dúvida, tragam antes de virar urgência.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	71	developer_test	Gosto desse espírito! Se quiserem me passar mais cenários de teste, eu topo.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	73	developer_management	Só cuidado pra não encurtar tanto o prazo que falte tempo pra testar.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	85	developer_coding	Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	87	developer_ai	Se quiserem, posso automatizar parte do acompanhamento do progresso com scripts e alertas.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	97	developer_management	Faz sentido. Entregando o que traz mais valor, já mostramos resultado.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	98	developer_requirements	Mas precisamos garantir que os requisitos estejam bem refinados para evitar retrabalho!
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	103	developer_management	Entregar rápido motiva o time, só não podemos perder de vista as demandas mais críticas.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	104	developer_requirements	E atenção para não deixar as tarefas grandes acumularem para o fim!
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	109	developer_management	Gosto da ideia! Trabalho em duplas estimula troca de conhecimento.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	110	developer_requirements	Assim todo mundo aprende e ninguém fica sobrecarregado!
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	116	developer_management	Agora vamos ao concreto. Para a primeira entrega, a equipe tem capacidade para dois itens. Só dois.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	118	developer_requirements	As doutoras confirmaram duas dores na entrevista: perder o histórico quando o sistema trava e calcular a escala HAD na mão.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	120	developer_management	[player_name], monte o plano. Quais itens entram?
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	128	developer_requirements	Isso! Uma vaga pro autosave do histórico, outra pro cálculo da HAD. Se faltar resposta, o sistema avisa.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	129	developer_management	E o resto não some: fica no backlog, com o motivo anotado.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	132	developer_requirements	Uma das duas ficou de fora. O que a gente diz pra [NOME_DOUTORA_2] quando ela perguntar por que o extra passou na frente?
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	133	developer_management	Extra pode ter valor, mas a vaga vai primeiro para o que já foi confirmado.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	136	developer_requirements	As duas vagas foram para extras. Os gráficos 3D nem passaram na inspeção, lembra? E a integração não faz parte do que combinamos para esta entrega.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	137	developer_management	Na primeira entrega, o que pesa é o problema que as usuárias já vivem hoje.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	155	developer_management	Ótimo. Comunicação constante evita surpresas desagradáveis.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	156	developer_requirements	E se surgir dúvida, alinhamos tudo na hora!
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	161	developer_management	Boa prática! Assim ninguém esquece dos pontos críticos.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	162	developer_requirements	Vale também pedir que cada membro anote possíveis riscos em suas tarefas.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	167	developer_management	Temos um time competente, mas recomendo cautela para não sermos reativos demais.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	168	developer_requirements	A experiência conta, mas planejamento é sempre um diferencial.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	185	developer_requirements	Fechamos o cronograma. Vou anotar o que entra primeiro e o que a gente combinou fazer se der problema.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	186	developer_management	Vamos manter esse ritmo. Se alguma coisa travar, me chama que eu vejo com quem a gente pode resolver.
+act4_arquitetura/scene_16_reuniao_gerenciamento.rpy	192	developer_quality	Não esqueçam: registrar tudo no nosso wiki ajuda muito quem entrar depois. Documentação de gestão é qualidade também!
+act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	110	developer_quality	Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade.
+act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	111	developer_quality	Se quiser, tenho um template de checklist para revisar requisitos e código. Vou te enviar por e-mail!
+act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	117	developer_ai	Topa uma call? Posso te mostrar notebooks práticos de classificação, clusterização e até uns exemplos reais de predição de exames médicos.
+act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	118	developer_ai	Ah, e tem vários datasets públicos para você experimentar algoritmos sem medo!
+act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	129	developer_test	Se quiser revisar algum teste, me chama! Nada como aprender praticando.
+act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	131	developer_test	Aliás, já que você está aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado ao requisito de onde veio e ao teste que cobre.
+act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	136	developer_test	C3 sem teste... bem visto. Escrevo hoje: teste_recepcao_nao_abre_historico. Entra na pipeline amanhã.
+act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy	138	developer_test	Quadro conferido. Semana que vem essa bateria roda inteira na pipeline.
+act5_implementacao/evolucao_saude.rpy	10	developer_test	Vamos testar duas fichas novas antes de fechar o módulo, cada uma numa cópia do cadastro. Já deixei duas fichas em cada cópia pra gente comparar.
+act5_implementacao/evolucao_saude.rpy	11	developer_test	A ficha A veio completa. A ficha B veio com o nome em branco. Com a sequência que está na bancada agora, o que sobra no cadastro depois da ficha B?
+act5_implementacao/evolucao_saude.rpy	30	developer_test	Na cópia da ficha B, o cadastro foi de [_sa_antes] para [_sa_depois] fichas.
+act5_implementacao/evolucao_saude.rpy	32	developer_test	Olha aqui. Na cópia A, tentei cadastrar a ficha completa. Na B, a ficha sem nome.
+act5_implementacao/evolucao_saude.rpy	39	developer_test	O aviso diz que recusou. Não diz o que ficou gravado. Só olhando as fichas de antes e de depois dá pra saber.
+act5_implementacao/evolucao_saude.rpy	41	developer_test	Foi isso mesmo. Conferir antes de gravar deixa quem é recusado fora do cadastro.
+act5_implementacao/evolucao_saude.rpy	43	developer_test	Você leu direito a sequência. O aviso vem, mas a ficha já estava gravada. Quem olha só a mensagem acha que deu certo.
+act5_implementacao/evolucao_saude.rpy	45	developer_test	Dessa vez a conferência vem antes da gravação, então a ficha B nem chegou a entrar.
+act5_implementacao/evolucao_saude.rpy	47	developer_test	Parecia razoável, mas nessa sequência a gravação vem antes da conferência. A ficha em branco ficou no cadastro.
+act5_implementacao/evolucao_saude.rpy	64	developer_test	Agora sim: a ficha B foi recusada e o cadastro ficou como estava.
+act5_implementacao/evolucao_saude.rpy	66	developer_test	Ainda sobra uma ficha em branco. Fica anotado como pendência.
+act5_implementacao/evolucao_saude.rpy	68	developer_test	Anotado. Na demonstração, isso aparece como o que ainda precisa ser corrigido.
+act5_implementacao/scene_17b_resumos_ia.rpy	27	developer_ai	Senta aqui com a gente, [player_name]. A Dra. Nathalia ligou e disse que tem uma novidade.
+act5_implementacao/scene_17b_resumos_ia.rpy	32	doutora_2	(chamada) Posso contar uma coisa e vocês não ficam bravos comigo? Fiz os resumos do grupo de quarta num chat de IA, viu? Catorze, em dez minutos. Eu costumo levar a noite inteira.
+act5_implementacao/scene_17b_resumos_ia.rpy	33	developer_ai	Que bom! E qual você usou? ... Espera. O que você colou lá, exatamente?
+act5_implementacao/scene_17b_resumos_ia.rpy	34	doutora_2	(chamada) A anotação. Ela toda.
+act5_implementacao/scene_17b_resumos_ia.rpy	39	developer_coding	Com o nome das pessoas?
+act5_implementacao/scene_17b_resumos_ia.rpy	40	doutora_2	(chamada) Com tudo. E ficou bonito. Só que um deles diz que o paciente usa adesivo e goma, e eu suspendi o adesivo faz duas semanas. Deu alergia nele.
+act5_implementacao/scene_17b_resumos_ia.rpy	41	developer_coding	Chegou nele esse texto?
+act5_implementacao/scene_17b_resumos_ia.rpy	42	doutora_2	(chamada) Não. Eu li antes de salvar. Mas li cansada, tá? Podia ter passado.
+act5_implementacao/scene_17b_resumos_ia.rpy	44	developer_ai	Eu falei dessas ferramentas para todo mundo aqui. Contei o que elas fazem. Não contei o que não dá para colar nelas.
+act5_implementacao/scene_17b_resumos_ia.rpy	45	developer_coding	Então são duas coisas. O texto saiu do Instituto com dado de saúde. E a resposta veio errada sem parecer errada.
+act5_implementacao/scene_17b_resumos_ia.rpy	46	doutora_2	(chamada) E enquanto vocês resolvem, eu volto para a noite inteira?
+act5_implementacao/scene_17b_resumos_ia.rpy	47	developer_coding	Por enquanto, volta para a anotação, que está certa. E a gente te devolve uma regra que dê para testar.
+act5_implementacao/scene_17b_resumos_ia.rpy	50	doutora_2	(chamada) E você, [player_name]? Já colou num chat desses uma coisa que não devia?
+act5_implementacao/scene_17b_resumos_ia.rpy	54	doutora_2	(chamada) Então não fui só eu. Não conserta nada, mas é um alívio, viu?
+act5_implementacao/scene_17b_resumos_ia.rpy	56	doutora_2	(chamada) Podia mesmo. Eram onze da noite, eu estava cansada, e a página estava ali, aberta.
+act5_implementacao/scene_17b_resumos_ia.rpy	58	developer_ai	Bora testar com uma ficha inventada? Assim a gente vê onde dá errado sem expor ninguém.
+act5_implementacao/scene_17b_resumos_ia.rpy	80	developer_ai	Entrou na lista de pedidos futuros. Não muda a entrega deste mês, mas agora está escrito.
+act5_implementacao/scene_17b_resumos_ia.rpy	81	developer_coding	E dá para testar. Foi o que eu pedi.
+act5_implementacao/scene_17b_resumos_ia.rpy	84	developer_ai	Na próxima vez que eu recomendar uma ferramenta, vou começar por onde o texto vai parar. Me cobra, tá?
+act5_implementacao/scene_17b_resumos_ia.rpy	89	doutora_2	(mensagem) Falei com a encarregada. O Instituto vai avaliar se precisa avisar também a ANPD, que cuida da proteção de dados. Com os catorze pacientes, ela e eu vamos conversar.
+act5_implementacao/scene_17b_resumos_ia.rpy	90	doutora_2	(mensagem) Hoje eu escrevo os resumos à mão, e saio mais tarde. Obrigada por não terem brigado comigo 🙂
+act5_implementacao/scene_17b_resumos_ia.rpy	109	developer_coding	Tapei o nome da ficha. Sobraram a idade, o trabalho, o bairro e o dia do grupo. Só um senhor do grupo combina com tudo isso.
+act5_implementacao/scene_17b_resumos_ia.rpy	111	developer_ai	E, se eu tapar a alergia também, a IA volta a sugerir o adesivo. Ela não tem como saber.
+act5_implementacao/scene_17b_resumos_ia.rpy	114	developer_coding	Agora o texto. Conferi frase por frase na anotação: duas batem, uma diz o contrário e uma não está escrita em lugar nenhum.
+act5_implementacao/scene_17b_resumos_ia.rpy	127	developer_ai	Eu ia abrir uma discussão sobre qual é a melhor. ChatGPT, Claude, Gemini, um modelo aberto rodando aqui dentro... Só que eu estava começando pela pergunta errada.
+act5_implementacao/scene_17b_resumos_ia.rpy	132	developer_coding	A última linha é igual dos dois lados.
+act5_implementacao/scene_17b_resumos_ia.rpy	133	developer_ai	Pois é. Em qualquer uma, alguém tem que conferir.
+act5_implementacao/scene_17b_resumos_ia.rpy	143	doutora_2	(chamada) Tá, e hoje? Eu tenho grupo às cinco.
+act5_implementacao/scene_17b_resumos_ia.rpy	146	developer_ai	E aí, [player_name]? O que você diz para ela fazer hoje?
+act5_implementacao/scene_17b_resumos_ia.rpy	151	developer_coding	Idade, bairro, trabalho, grupo de quarta. A gente acabou de fazer isso com a ficha inventada, e sobrou uma pessoa só. Com as de verdade é igual.
+act5_implementacao/scene_17b_resumos_ia.rpy	160	developer_ai	Dá vontade, e o texto deixaria de sair. Mas quem cuida dessa máquina na semana que vem? Quem pode entrar nela?
+act5_implementacao/scene_17b_resumos_ia.rpy	161	developer_ai	E o adesivo continuaria errado. Rodar aqui dentro não faz a resposta ficar certa.
+act5_implementacao/scene_17b_resumos_ia.rpy	166	developer_ai	Falta uma coisa que nenhuma ferramenta resolve. Catorze anotações já saíram daqui. Quem precisa saber disso?
+act5_implementacao/scene_17b_resumos_ia.rpy	172	doutora_2	(chamada) Eu tenho a lista do que mandei, com a hora. Passo para ela agora. E peço a ferramenta à direção, por escrito, porque eu quero usar, viu?
+act5_implementacao/scene_17b_resumos_ia.rpy	174	developer_ai	E tem que querer mesmo. Uma noite inteira de resumo é muita coisa. Eu ajudo você a escrever o pedido.
+act5_implementacao/scene_17b_resumos_ia.rpy	182	developer_coding	Agora a minha parte. \"O sistema sugere um resumo.\" O que eu testo aí?
+act5_implementacao/scene_17b_resumos_ia.rpy	186	developer_coding	Escreve comigo, [player_name]. O que precisa estar no pedido?
+act5_implementacao/scene_17b_resumos_ia.rpy	189	doutora_2	(chamada) Eu já sei que pode ter erro. O que eu não sei é onde ele está. Com esse aviso eu teria lido do mesmo jeito, cansada.
+act5_implementacao/scene_17b_resumos_ia.rpy	193	developer_coding	95%% de quê? Se eu contar por frase, trocar uma vírgula pesa igual a trocar um remédio. E quem confere os outros cinco?
+act5_implementacao/scene_17b_resumos_ia.rpy	200	developer_ai	Como foi que a gente achou o erro do adesivo? Foi lendo a anotação ao lado do resumo. E se a tela já mostrasse os dois?
+act5_implementacao/scene_17b_resumos_ia.rpy	208	developer_coding	Dois testes. Frase sem origem aparece marcada. Rascunho sem assinatura não entra no prontuário. Esses eu sei escrever.
+act5_implementacao/scene_17b_resumos_ia.rpy	209	doutora_2	(chamada) E o paciente precisa saber antes que eu uso isso, tá? Se ele não quiser, eu escrevo à mão.
+act5_implementacao/scene_17b_resumos_ia.rpy	211	developer_ai	Anotei junto. No prontuário vai aparecer quando a IA ajudou e quem assinou.
+act5_implementacao/scene_18_2_codificacao_final.rpy	18	developer_coding	Foco total agora, [player_name]. Lembre-se: pequenas revisões fazem grande diferença!
+act5_implementacao/scene_18_2_codificacao_final.rpy	21	developer_test	Se quiser revisar juntos, estou por aqui. Vários olhos enxergam mais bugs!
+act5_implementacao/scene_18_2_codificacao_final.rpy	41	developer_coding	Excelente! Código limpo facilita a vida de todo mundo, inclusive a sua no futuro.
+act5_implementacao/scene_18_2_codificacao_final.rpy	47	developer_test	Boa! Validação previne bugs e problemas para o usuário final.
+act5_implementacao/scene_18_2_codificacao_final.rpy	53	developer_quality	Ótima iniciativa! Documentação clara agiliza suporte e facilita onboarding de novos devs.
+act5_implementacao/scene_18_2_codificacao_final.rpy	59	developer_ai	Se quiser, te passo um script para rodar cenários de teste automaticamente!
+act5_implementacao/scene_18_2_codificacao_final.rpy	60	developer_ai	Só que o script ajuda a achar bug, não corrige o que já está no diff, viu?
+act5_implementacao/scene_18_2_codificacao_final.rpy	85	developer_requirements	Lembrem sempre de alinhar as implementações aos requisitos! Qualquer dúvida, me chama.
+act5_implementacao/scene_18_2_codificacao_final.rpy	94	developer_coding	Ótima prática! Demonstração facilita feedback imediato e fortalece o trabalho em equipe.
+act5_implementacao/scene_18_2_codificacao_final.rpy	96	developer_test	Assim todo mundo aprende com a solução!
+act5_implementacao/scene_18_2_codificacao_final.rpy	102	developer_coding	Boa. Quando eu for revisar o código, já vou saber por que você fez assim.
+act5_implementacao/scene_18_2_codificacao_final.rpy	107	developer_test	Importante avisar, mas tente sempre garantir uma revisão coletiva antes. Previne sustos!
+act5_implementacao/scene_18_2_codificacao_final.rpy	152	developer_quality	Parabéns, [player_name]! Seu compromisso com qualidade inspira o time.
+act5_implementacao/scene_18_2_codificacao_final.rpy	156	developer_ai	Bora pensar juntos em automatizar ainda mais o fluxo na próxima sprint!
+act5_implementacao/scene_18_codificacao_implementacao.rpy	15	developer_management	Antes de começar: a investigação do Adeus Cigarro terminou. O acesso depende de autorização da empresa do app. A [NOME_DOUTORA_1] já tem a resposta por escrito, com a nova data da entrega.
+act5_implementacao/scene_18_codificacao_implementacao.rpy	24	developer_coding	Vamos direto ao ponto, [player_name]. Aqui o código precisa ser limpo, eficiente e seguro. Nada de 'gambiarra' ou copia e cola!
+act5_implementacao/scene_18_codificacao_implementacao.rpy	28	developer_test	Qualquer coisa, já me chama — quero testar cada pedaço assim que ficar pronto!
+act5_implementacao/scene_18_codificacao_implementacao.rpy	53	developer_coding	Esse código tá rodando, mas falta clareza. Se eu não entender, ninguém mais vai!
+act5_implementacao/scene_18_codificacao_implementacao.rpy	56	developer_test	Já achei alguns bugs nos testes automatizados. Bora corrigir juntos?
+act5_implementacao/scene_18_codificacao_implementacao.rpy	63	developer_coding	Excelente padrão! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, o prazo não perdoa.
+act5_implementacao/scene_18_codificacao_implementacao.rpy	66	developer_test	Testar código assim é uma alegria. Os que eu rodei passaram!
+act5_implementacao/scene_18_codificacao_implementacao.rpy	73	developer_ai	Se precisar de snippet pra validação de dados ou até automação, te mando agora!
+act5_implementacao/scene_18_codificacao_implementacao.rpy	75	developer_quality	Aproveita pra usar o checklist de qualidade! Diminui o risco de bug bobo.
+act5_implementacao/scene_18_codificacao_implementacao.rpy	80	developer_coding	O código ficou bom, mas revise mais uma vez para garantir clareza e padrão.
+act5_implementacao/scene_18_codificacao_implementacao.rpy	83	developer_test	Apareceram uns bugs pequenos. Nada grave, mas dá uma olhada nos testes que falharam.
+act5_implementacao/scene_18_codificacao_implementacao.rpy	90	developer_coding	Inovação é legal, mas aqui precisamos de previsibilidade. Vai ter que explicar essa abordagem para o time todo!
+act5_implementacao/scene_18_codificacao_implementacao.rpy	93	developer_test	Detectei falhas inesperadas. Melhor simplificar antes de entregar!
+act5_implementacao/scene_18_codificacao_implementacao.rpy	118	developer_coding	[feedback_coding]
+act5_implementacao/scene_18_codificacao_implementacao.rpy	123	developer_test	Vamos ajustar esses bugs juntos antes de fechar o dia?
+act5_implementacao/scene_18_codificacao_implementacao.rpy	127	developer_test	Os testes da abordagem que você escolheu passaram de primeira. O que faltou na bancada eu deixei anotado à parte.
+act5_implementacao/scene_18_codificacao_implementacao.rpy	176	developer_quality	Escrevi mais um teste pro cadastro, [player_name]. Roda comigo? Quero comparar com os primeiros resultados.
+act5_implementacao/scene_18_codificacao_implementacao.rpy	180	developer_ai	Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem.
+act5_implementacao/scene_19_testes_seguranca.rpy	22	developer_quality	Abre o checklist comigo. Antes de dar o ok, vamos ver o que aconteceu em cada teste.
+act5_implementacao/scene_19_testes_seguranca.rpy	24	developer_security	E qualquer brecha de segurança pode virar dor de cabeça. Atenção máxima aos detalhes!
+act5_implementacao/scene_19_testes_seguranca.rpy	28	developer_quality	Os pares 2 e 3, 4 e 5, 7 e 8 e a recusa de 11 vieram da inspeção. Vamos usar a ficha como especificação, sem marcar caso como aprovado só porque está escrito.
+act5_implementacao/scene_19_testes_seguranca.rpy	30	developer_quality	Vamos devagar no checklist hoje. Teste feito com sono vira teste pulado.
+act5_implementacao/scene_19_testes_seguranca.rpy	39	developer_test	Reexecutei a sequência que você guardou: a tentativa foi interrompida, mas a ficha já tinha entrado na cópia. A pendência é a ordem da gravação, não só o aviso na tela.
+act5_implementacao/scene_19_testes_seguranca.rpy	41	developer_test	Reexecutei o caso sem CPF: a regra continua pendente de confirmação clínica. O ensaio não pode contar isso como cadastro aprovado.
+act5_implementacao/scene_19_testes_seguranca.rpy	43	developer_test	Reexecutei um caso na sequência guardada e comparei as fichas antes e depois. O rastro está no notebook; isso complementa os testes de hoje, sem substituir os de acesso e segurança.
+act5_implementacao/scene_19_testes_seguranca.rpy	68	developer_test	Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!
+act5_implementacao/scene_19_testes_seguranca.rpy	76	developer_quality	Testes de integração pegam erros na comunicação entre módulos, como falhas na exportação de relatórios ou notificações não entregues. Boa escolha!
+act5_implementacao/scene_19_testes_seguranca.rpy	84	developer_security	Ótimo! A recepção abrindo o histórico, o teste do quadro já tinha pegado. Sobrou outro: o perfil administrativo vê relatório clínico sem precisar. Corrija isso logo!
+act5_implementacao/scene_19_testes_seguranca.rpy	86	developer_security	Ótimo! Papéis mal definidos são porta de entrada para problemas sérios. Detectou um acesso indevido de usuário comum. Corrija isso logo!
+act5_implementacao/scene_19_testes_seguranca.rpy	94	developer_security	Essencial! Encontrou campo vulnerável a SQL Injection. Anote para mitigar imediatamente!
+act5_implementacao/scene_19_testes_seguranca.rpy	103	developer_quality	Passou de 80\%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste.
+act5_implementacao/scene_19_testes_seguranca.rpy	110	developer_security	Valide que links de recuperação de senha expiram corretamente e que login inválido bloqueia após tentativas erradas.
+act5_implementacao/scene_19_testes_seguranca.rpy	119	developer_ai	Logs bem feitos facilitam análise de incidentes e rastreamento de bugs. Automatize o envio para SIEM, se puder!
+act5_implementacao/scene_19_testes_seguranca.rpy	126	developer_test	E a restauração, testou também? Tem que simular pra saber se o backup funciona.
+act5_implementacao/scene_19_testes_seguranca.rpy	140	developer_security	Cada teste de segurança de hoje vale dois pontos. No máximo seis. Depois, três perguntas sobre como o time trabalha.
+act5_implementacao/scene_19_testes_seguranca.rpy	141	developer_security	Prática adequada vale 2 pontos, meia solução vale 1, e o resto vale 0. Sem chutar para cima, combinado?
+act5_implementacao/scene_19_testes_seguranca.rpy	151	developer_security	Isso. Pesquisa precisa dos números, não de quem é o paciente. É o que a LGPD pede.
+act5_implementacao/scene_19_testes_seguranca.rpy	154	developer_security	Ajuda, mas é meia solução. Se a senha vazar, os dados vão junto com nome e CPF.
+act5_implementacao/scene_19_testes_seguranca.rpy	156	developer_security	Confiar na pessoa não protege o arquivo. Planilha se perde, vai para e-mail errado, fica em pendrive.
+act5_implementacao/scene_19_testes_seguranca.rpy	162	developer_security	Exato. Em dado clínico, rastreabilidade é requisito, não luxo.
+act5_implementacao/scene_19_testes_seguranca.rpy	165	developer_security	Mostra o que mudou, mas não quem mudou. E dá um trabalho enorme.
+act5_implementacao/scene_19_testes_seguranca.rpy	167	developer_security	Aí depende da memória de cada um. Não dá para auditar assim.
+act5_implementacao/scene_19_testes_seguranca.rpy	173	developer_security	Isso. Com o plano escrito, ninguém precisa improvisar sob pressão.
+act5_implementacao/scene_19_testes_seguranca.rpy	175	developer_security	Esconder piora tudo. A LGPD exige comunicar, e o Instituto perde a confiança no sistema.
+act5_implementacao/scene_19_testes_seguranca.rpy	178	developer_security	Pelo menos é sincero. Fica como pendência: o plano precisa existir antes do deploy.
+act5_implementacao/scene_19_testes_seguranca.rpy	198	developer_quality	Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas.
+act5_implementacao/scene_19_testes_seguranca.rpy	201	developer_quality	Para chegar ao Excelente, falta cobrir mais testes de segurança ou fechar as práticas que ficaram pela metade.
+act5_implementacao/scene_19_testes_seguranca.rpy	206	developer_security	Privacidade, segurança e testes: quanto mais investirmos, menos riscos teremos no futuro. Mantenham o checklist sempre atualizado!
+act5_implementacao/scene_19_testes_seguranca.rpy	220	developer_test	Boa notícia! Lembra do teste do quadro? Pegou a recepção abrindo o histórico inteiro. O [NOME_DEVELOPER_CODING] corrigiu no mesmo dia.
+act5_implementacao/scene_19_testes_seguranca.rpy	226	developer_security	Rodei a revisão de papéis antes do almoço. A falha mais séria: o perfil recepção abre o histórico de saúde inteiro. Diagnóstico, escalas, tudo.
+act5_implementacao/scene_19_testes_seguranca.rpy	228	developer_test	Voltei ao quadro de rastreabilidade que a gente montou duas semanas atrás. O critério estava lá, C3: recepção abre o histórico, acesso negado. Mas nenhum teste cobria. Foi esse o elo que faltou.
+act5_implementacao/scene_19_testes_seguranca.rpy	230	developer_test	Já escrevi o teste que faltava. Agora ele roda em todo commit, e a correção só entra com ele passando.
+act5_implementacao/scene_19_testes_seguranca.rpy	239	developer_coding	Vamos revisar juntos linha a linha. Segurança se constrói em equipe!
+act5_implementacao/scene_19_testes_seguranca.rpy	243	developer_ai	Tenho um script de fuzzing que pode acelerar a detecção de falhas. Vou compartilhar contigo.
+act5_implementacao/scene_19_testes_seguranca.rpy	251	developer_security	A senha emprestada. O teste garante que o perfil recepção não abre o histórico. Mas, se a recepção entra com a senha da doutora, o teste passa e o problema continua.
+act5_implementacao/scene_19_testes_seguranca.rpy	253	developer_security	A senha emprestada. Então corrigir o perfil não basta: se a recepção continuar com a senha da doutora, o histórico abre para a pessoa errada e a trilha registra a médica.
+act5_implementacao/scene_19_testes_seguranca.rpy	254	developer_security	A correção tem duas partes: um login para cada pessoa da recepção, com agenda e cadastro, e uma conversa com a [NOME_DOUTORA_2] sobre senha emprestada.
+act5_implementacao/scene_20_deploy_final.rpy	16	developer_management	Pessoal, antes de colocar o sistema em produção, vamos conferir se está tudo em ordem?
+act5_implementacao/scene_20_deploy_final.rpy	19	developer_management	Quem estiver no limite me avisa antes. Deploy cansado é deploy com erro.
+act5_implementacao/scene_20_deploy_final.rpy	22	developer_quality	Vamos passar pelo checklist final juntos! Documentar cada etapa é tão importante quanto programar.
+act5_implementacao/scene_20_deploy_final.rpy	40	developer_quality	Ótimo! Isso ajuda até quem chegar na equipe depois. Pense em versionamento de documentação, se puder.
+act5_implementacao/scene_20_deploy_final.rpy	44	developer_quality	Cuidado! Documentação espalhada é receita para confusão no futuro — padronize e use um único repositório sempre.
+act5_implementacao/scene_20_deploy_final.rpy	57	developer_test	Maravilha! Deploy seguro começa em teste bem feito. Não esqueça de olhar a pipeline do CI/CD.
+act5_implementacao/scene_20_deploy_final.rpy	61	developer_test	Um teste que falha é um alerta. Anote o que aconteceu, corrija a causa e rode a suíte de novo.
+act5_implementacao/scene_20_deploy_final.rpy	71	developer_project	Ótimo. Agora testa se consegue restaurar os dados. E repete esse teste de tempos em tempos.
+act5_implementacao/scene_20_deploy_final.rpy	75	developer_project	Nunca deixe para depois! Backup salva projetos e empregos. Documente sempre o hash do backup.
+act5_implementacao/scene_20_deploy_final.rpy	81	developer_security	Eu tinha deixado isso para depois do deploy. Depois seria tarde.
+act5_implementacao/scene_20_deploy_final.rpy	84	developer_project	Se o servidor caísse amanhã, os exames anexados sumiam. Incluí a pasta e agendei um teste de restauração por mês.
+act5_implementacao/scene_20_deploy_final.rpy	98	developer_ai	E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!
+act5_implementacao/scene_20_deploy_final.rpy	100	developer_quality	Café de deploy é tradição! E sempre junto de checklist!
+act5_implementacao/scene_20_deploy_final.rpy	102	developer_test	Só não derruba no notebook, hein! (risos)
+act5_implementacao/scene_20_deploy_final.rpy	121	developer_coding	Podemos ir pelo tradicional: servidor próprio, a gente controla tudo, mas depende da nossa manutenção e configuração de segurança.
+act5_implementacao/scene_20_deploy_final.rpy	123	developer_project	Ou alugar uma instância em nuvem. É mais flexível, mas exige cuidado com escalabilidade, custos e configurações automáticas.
+act5_implementacao/scene_20_deploy_final.rpy	126	developer_ai	E se a gente usar Docker? A imagem que a gente testa é a mesma que vai pra produção. Deu ruim, volta a anterior. Eu monto o CI/CD, se quiserem.
+act5_implementacao/scene_20_deploy_final.rpy	134	developer_coding	Gosto! Se bem configurado, é seguro. Só lembre de atualizar tudo sempre, manter firewall e logs ativos.
+act5_implementacao/scene_20_deploy_final.rpy	138	developer_project	Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde.
+act5_implementacao/scene_20_deploy_final.rpy	142	developer_ai	Amo! Menos dependência, mais agilidade — e menos 'funciona só na minha máquina'! Automatize os secrets e tokens, hein.
+act5_implementacao/scene_20_deploy_final.rpy	157	developer_requirements	(no viva-voz) Pode ficar tranquila, [NOME_DOUTORA_1]! A equipe está conferindo tudo, logo estará no ar!
+act5_implementacao/scene_20_deploy_final.rpy	170	developer_test	Segura o deploy. Bora repetir o cadastro? Quero ver onde trava.
+act5_implementacao/scene_20_deploy_final.rpy	177	developer_coding	Mandou bem! Resolver esse tipo de problema rápido é sinal de experiência. Já documenta a solução para evitar recorrência.
+act5_implementacao/scene_20_deploy_final.rpy	184	developer_ai	Em equipe vai mais rápido! Já rodando scripts de profiling e análise de heap.
+act5_implementacao/scene_20_deploy_final.rpy	185	developer_project	Localizei uma query lenta, otimizando agora. Valeu pela parceria!
+act5_implementacao/scene_20_deploy_final.rpy	192	developer_quality	Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão de entrega.
+act5_implementacao/scene_20_deploy_final.rpy	201	developer_coding	Então tem algo crescendo devagar, e o reinício escondia. Vazamento de memória.
+act5_implementacao/scene_20_deploy_final.rpy	203	developer_test	Perfil de memória na listagem de pacientes... achei. Cada busca guarda a lista inteira num cache que nunca é limpo.
+act5_implementacao/scene_20_deploy_final.rpy	224	developer_management	Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto.
+act5_implementacao/scene_20_deploy_final.rpy	226	developer_quality	Ainda bem que vocês repetiram aquele cadastro antes de subir.
+act5_implementacao/scene_20_deploy_final.rpy	229	developer_test	A entrega saiu, mas a pendência do cadastro foi junto no relatório. Amanhã a gente mostra as duas coisas, tá?
+act5_implementacao/scene_20_deploy_final.rpy	231	developer_test	Bugs não tiveram vez! Orgulho do time.
+act5_implementacao/scene_20_deploy_final.rpy	232	developer_ai	Vamos comemorar! Pizza hoje é por minha conta — mas só depois de um último backup!
+act5_implementacao/scene_21_avaliacao_final.rpy	16	developer_management	Pessoal, caprichem na apresentação. É nossa chance de mostrar o valor do nosso trabalho ao Instituto!
+act5_implementacao/scene_21_avaliacao_final.rpy	18	developer_management	E, [player_name]: ontem foi puxado. Hoje você só precisa contar o que fizemos, do jeito que viveu.
+act5_implementacao/scene_21_avaliacao_final.rpy	25	developer_requirements	Lembra dos cinco casos? Sua sequência tá no caderno. Vou mostrar quais fichas entraram na cópia e por que as recusadas ficaram de fora.
+act5_implementacao/scene_21_avaliacao_final.rpy	27	developer_requirements	Separei o que ficou pendente na sua bancada. Na apresentação, a gente mostra o que já conferiu e o que ainda precisa testar de novo.
+act5_implementacao/scene_21_avaliacao_final.rpy	29	developer_requirements	Ficou a pergunta sobre o cadastro sem CPF. Vou levar a dúvida e suas anotações dos testes pra equipe clínica.
+act5_implementacao/scene_21_avaliacao_final.rpy	59	developer_requirements	Chegamos! A [NOME_DOUTORA_1] e a [NOME_DOUTORA_2] já estão aguardando. Respirem fundo — o trabalho está pronto para ser mostrado!
+act5_implementacao/scene_21_avaliacao_final.rpy	95	doutora_1	Na cópia demonstrada, o cadastro completo entrou e as recusas preservaram as fichas. A alternativa sem CPF seguiu o acordo.
+act5_implementacao/scene_21_avaliacao_final.rpy	96	doutora_2	Os cinco casos estão registrados. Isso ajuda a revisar esse fluxo; os outros módulos têm seus próprios testes.
+act5_implementacao/scene_21_avaliacao_final.rpy	98	doutora_1	Há uma falha crítica observada na cópia. Não vamos aprovar esse cadastro enquanto ela permanecer.
+act5_implementacao/scene_21_avaliacao_final.rpy	99	doutora_2	Separem essa correção e rodem os casos de novo. No relatório, deixem o que a gente viu hoje.
+act5_implementacao/scene_21_avaliacao_final.rpy	101	doutora_1	A demonstração tem pendências. Vamos conferir os casos que faltam antes de concluir sobre esse fluxo.
+act5_implementacao/scene_21_avaliacao_final.rpy	102	doutora_2	As perguntas que faltam responder ficam no documento. A gente confirma depois.
+act5_implementacao/scene_21_avaliacao_final.rpy	104	doutora_1	Não temos uma revisão da bancada incorporada à demonstração. Não posso avaliar esses casos só pelos slides.
+act5_implementacao/scene_21_avaliacao_final.rpy	105	doutora_2	Então vamos escrever no relatório que esses casos ficaram sem avaliação.
+act5_implementacao/scene_21_avaliacao_final.rpy	110	doutora_1	E sobre o Adeus Cigarro: confesso que fiquei chateada na hora. Mas o autosave e as escalas eram mesmo o mais urgente. Agora quero marcar aquela investigação da integração.
+act5_implementacao/scene_21_avaliacao_final.rpy	112	doutora_1	E obrigada por terem investigado a integração com o Adeus Cigarro antes de prometer. Esperar alguns dias valeu: agora sei o que dá para fazer e o que depende do outro app.
+act5_implementacao/scene_21_avaliacao_final.rpy	115	doutora_1	Na próxima atualização, me avisem com antecedência. Plantão não combina com surpresa.
+act5_implementacao/scene_21_avaliacao_final.rpy	117	doutora_2	E repitam aqueles cinco casos quando o cadastro mudar. Agora eu entendi como acompanhar isso com vocês.
+act5_implementacao/scene_21_avaliacao_final.rpy	119	doutora_2	Primeiro quero conferir esse cadastro com vocês, antes de levar a revisão para o plantão.
+act5_implementacao/scene_21_avaliacao_final.rpy	121	doutora_2	Gostei de ver como vocês dividiram o trabalho. Na próxima revisão, me chamem pra ver o que muda no plantão.
+act5_implementacao/scene_21_avaliacao_final.rpy	122	doutora_1	Quando a equipe conversa de verdade com a gente, todo mundo ganha.
+act5_implementacao/scene_21_avaliacao_final.rpy	125	doutora_2	Gostei de acompanhar vocês conferindo o cadastro. Ficou claro o que mudou e o que cada teste mostrou.
+act5_implementacao/scene_21_avaliacao_final.rpy	127	doutora_2	Obrigada por escutarem a nossa rotina. Mesmo quando falta uma resposta, ajuda poder conversar sem pressa.
+act5_implementacao/scene_21_avaliacao_final.rpy	128	doutora_1	Organização e escuta são as melhores partes desse projeto.
+act5_implementacao/scene_21_avaliacao_final.rpy	134	doutora_1	Obrigada por terem mantido a conversa aberta. Vamos combinar a próxima revisão juntos.
+act5_implementacao/scene_21_avaliacao_final.rpy	136	doutora_1	Obrigada pelo trabalho. O relatório ajuda a próxima conversa a começar pelos fatos.
+act5_implementacao/scene_21_avaliacao_final.rpy	145	developer_requirements	O que está no relatório você rodou e conferiu na sua sequência. Isso é evidência sua, e uma correção não apaga o que você tentou primeiro.
+act5_implementacao/scene_21_avaliacao_final.rpy	147	developer_requirements	Você conferiu uma parte com a equipe. Na próxima, tenta repetir sem apoio. Assim a gente vê o que já ficou claro.
+act5_implementacao/scene_21_avaliacao_final.rpy	149	developer_requirements	Você leu, anotou e conversou, mas a cópia não chegou a ser demonstrada. Isso é revisão, e o relatório mantém essa diferença.
+act5_implementacao/scene_21_avaliacao_final.rpy	151	developer_requirements	[_sa_evid]
+act5_implementacao/scene_21_avaliacao_final.rpy	159	developer_coding	Ainda temos trabalho pela frente. [_sa_pend]
+act5_implementacao/scene_21_avaliacao_final.rpy	163	developer_test	Já deixei o próximo passo anotado. [_sa_prox]
+act5_implementacao/scene_21_avaliacao_final.rpy	165	developer_test	Gostei de trabalhar com você. Podemos continuar essa conversa depois da apresentação.
+act5_implementacao/scene_21_avaliacao_final.rpy	171	developer_management	Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!
+act5_implementacao/scene_21_avaliacao_final.rpy	209	developer_requirements	Espera! A equipe inteira na recepção, no mesmo horário. Isso nunca aconteceu. Foto!
+act5_implementacao/scene_21_avaliacao_final.rpy	211	developer_coding	Deixo o celular no balcão, disparando sozinho. Vinte e quatro vezes. Programar timer eu sei.
+act5_implementacao/scene_21_avaliacao_final.rpy	225	developer_requirements	Deixa comigo. Levo as vinte e quatro para casa e volto com uma.

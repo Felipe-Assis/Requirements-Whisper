@@ -198,3 +198,37 @@ Sobre os modelos de voz a testar: "Pode usar esse o MOSS"
 > - Onde eu parei: Uma tela só, com a fala dentro
 > - Extras da ligação: Áudio da vó na semana 2, sobre o mamoeiro, Poder responder ao recado da semana 8
 > - Começar a implementar: Quero mais uma rodada antes
+
+## Rodada 7, 29/12/2026
+
+> - As vozes: Quase: vale insistir nesse caminho. Falas: Dra. Nathalia s1 H, Dra. Nathalia s2 H, Dra. Michelle s3 H, Dra. Michelle s4 H, Bia t1 H, Bia t2 H, Bia t3 H, Vinícius t4 H, Tainá t5 H, Vinícius t6 H, Vinícius t7 H, Rosângela c1 H, Rosângela c2 H, Edson c3 H, Rosângela c4 H, Edson c5 H, Rosângela c6 H. Eu acho que ficou bem melhor agora. Só falta um foco mais de força nas frases de impacto tipo "Égua", ou nas interrogações e expressões e conectivos tipo (né, hum, etc). E também mais ênfase par as exclamações
+> Uma observação é que Dra. Michelle e Nathalia ficaram com vozes muito parecidas agora.
+> No mais, está quase lá, eu marquei as q preferir, praticamente sempre H.
+> - Falas feitas para serem ditas: Aprovo. Sim, está bom e pode expandir para as demais falas, humanizer, natural speech.
+> - “Tá” e “pra” escritos na tela: Em todo mundo que fala solto. Ideia é expandir pq eventualmente vou ter voz em tudo.
+> - As telas acesas: Aprovo. Gostei muito da nova direção da luz,
+> Força da luz pdoe deixar em 150%
+> - O celular do seu jeito: Aprovo com mudanças. Gostei, a aba notificacoes podia sumir depois de visualizar as notificacoes.
+> Na historia nao existem outros apps que fazem sentido existirem? Algum favor, etc? Ou isso é tudo que podemos ter sem parecer forçado?
+> Será que uma câmera que de fato tira prints da tela (sem as caixas de dialogo) faz sentido? Podendo adicionar filtros, etc? Se a pessoa quiser registrar algum momento?
+> Previsao do tempo?
+> Sinto falta de algum joguinho no celular (e poderia ter nivel de proficiencia) e algum outro amigo q goste do joguinho e ser bom nele poderia desbloquear falas extras ou algo assim.
+> Eu gostei do q foi mostrado ate agora, acho q poderia ter ate mais, faça um novo brainstorming.
+> - O teste animado no jogo: Aprovo. Achei legal.
+> - A foto da Vó: O autorretrato torto
+> - A voz da Vó: Nenhuma, tente outra. Nao ficou muito legal, o script poderia ser mais natural para o áudio.
+> A ligação ficou boa mas não é a voz de uma idosa
+> Corrigir e melhorar a direção.
+> - Áudio e resposta da Vó: Aprovo com mudanças. Está legal.
+> Inclusive, essa parte de ligação poderia ocorrer com outras personagens ao longo da história para ter mais diversidade e aproveitar a mecânica e não ficar 1 off.
+> - A ficha que volta: Aprovo
+> - A pausa das doutoras: Aprovo
+> - Onde eu parei: Aprovo
+> - O estágio é pago?: Sim, com bolsa
+> - HAD e AUDIT em voz alta: As duas como palavra
+> - Quem senta onde na Saúde: Pode ser assim
+> - O ByeByeFumo no celular: Desde a semana 1, como página do projeto
+> - Três ideias para o celular: Chamadas recentes dentro de Contatos, O tempo de hoje embaixo da hora, Câmera dentro de Fotos
+> - Começar a implementar: Quero mais uma rodada antes
+>
+> Passe por mais uma rodada de orquestracao, coletando dados e aprimorando e documentando.

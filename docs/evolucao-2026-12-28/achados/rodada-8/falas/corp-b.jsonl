@@ -1,0 +1,332 @@
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 21, "depois": "Bora! Fiz uma proposta no fim de semana: um microsserviço pra cada parte. Chamados, perfis, histórico, notificações, tudo separado."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 22, "depois": "A gente reescreve o SGC inteiro, liga tudo num sábado e aposenta o Java 6 de vez! Com código limpo e teste desde o primeiro dia."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 33, "depois": "São 14 relatórios, e um deles vai para a diretoria todo dia primeiro. Tem a rotina das 72 h, que fecha uns 300 chamados de senha por semana."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 34, "depois": "E tem a integração com o RH, que bloqueia o acesso de quem sai da empresa. Dessa ninguém lembra, até o dia em que ela para."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 40, "depois": "Vamos por partes. Que o SGC precisa mudar, todo mundo aqui concorda. O que a gente tem que resolver é como mudar sem parar a central."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 41, "depois": "Você ouviu os dois. Que estratégia você usaria no Compasso?"}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 49, "depois": "O SGC não tem teste automatizado. Cada tela nova ia mexer em código que ninguém entende inteiro."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 50, "depois": "E cada ajuste ia virar uma RFC no coração do sistema. A gente ia passar as oito semanas na fila do CAB."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 55, "depois": "É a figueira mata-pau. Agora ela tem nome técnico: estrangulamento."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 60, "depois": "São 16 anos de regra, 14 relatórios e a rotina das 72 h. Se tudo vira num dia só e a gente esquece uma coisa, a central inteira fica parada."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 61, "depois": "E em oito semanas não dá nem para listar tudo. A reescrita de 2016 morreu assim, depois de 14 meses."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 64, "depois": "Vamos olhar por outro lado. A central atende 1.300 chamados por dia e não pode parar nem um sábado inteiro. Como é que a gente troca uma parte sem parar o resto?"}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 70, "depois": "O Compasso cresce ao lado do SGC e assume uma função por vez. Se alguma coisa falhar, a central continua no sistema de sempre."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 76, "depois": "É a camada anticorrupção. Ela conversa com o SGC na língua dele e entrega os dados já arrumados para o Compasso."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 78, "depois": "Parece nome de série policial! Mas entendi: o Compasso nem precisa saber que o SGC chama \\\"Em atendimento\\\" de código 3."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 81, "depois": "E se o [NOME_CO_SOLICITANTE] voltar com o assunto do WhatsApp, quem conduz é você. Mostra o impacto, combina a prioridade e registra o acordo."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 100, "depois": "Agora os dados. O chamado vem do SGC, e no Compasso ele é só leitura. Ninguém escreve nele por fora."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 101, "depois": "Depois vêm as tabelas de solicitante, atendente, perfil e usuario_perfil, que liga cada pessoa aos perfis dela. E a tabela nova, a de histórico."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 102, "depois": "A [NOME_CO_SUPERVISORA] quer saber quem mudou o quê em cada chamado, e a auditoria interna também. Como a gente guarda isso?"}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 112, "depois": "Em 2017 a gente perdeu três meses de log numa troca de disco, e ninguém percebeu até a auditoria pedir."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 115, "depois": "Assim guarda só a última. Se o chamado mudou cinco vezes, a gente perdeu quatro."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 116, "depois": "E essa tabela é do SGC. Para mexer nela precisa de RFC, que é justamente o que a gente combinou de evitar."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 119, "depois": "Isso, cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 123, "depois": "Pensa na [NOME_CO_SUPERVISORA] sentada com a auditoria interna, como foi em 2021. O que ela ia precisar mostrar?"}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 127, "depois": "Então é uma tabela de histórico só de inclusão, com quem fez, o perfil, quando, a ação, o valor anterior e o novo."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 128, "depois": "Ninguém altera e ninguém apaga. Se tiver erro, corrige com uma linha nova."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 131, "depois": "A rotina das 72 h também grava ali, com o usuário \\\"sistema\\\", do jeito que a [NOME_CO_SUPERVISORA] decidiu na inspeção."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 143, "depois": "Passei o domingo desenhando aquilo. Eu entendi o motivo, de verdade, mas pô, dá uma pena."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 151, "depois": "Destino e caminho, gostei. Então eu guardo o desenho pra daqui a uns anos."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 152, "depois": "E faço a primeira parte direito, pro resto ter onde se apoiar."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 158, "depois": "E o seu desenho não foi à toa, [NOME_CO_DEV]. Metade daquelas caixas vai existir um dia."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 180, "depois": "Fala! Vim entregar um relatório na diretoria e aproveitei pra passar aqui."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 181, "depois": "Vou direto: dá pra botar o aviso por WhatsApp já na primeira entrega? Meu técnico não abre intranet, ele abre o celular."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 185, "depois": "Dá pra fazer, [NOME_CO_SOLICITANTE], só que é bem mais que um botão."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 186, "depois": "Tem que ter contrato com um provedor oficial da API e teste de segurança. E o jurídico precisa dar um parecer, porque é telefone pessoal do funcionário, e isso é dado pessoal na LGPD."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 187, "depois": "Se isso entrar agora, atrasa a consulta e o bloqueio da descrição vazia. Tudo em oito semanas não cabe."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 190, "depois": "Tá, entendi o tamanho. Mas o meu problema continua lá na Baixada, né?"}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 200, "depois": "Pra isso eu ia ter que cortar o bloqueio da descrição vazia. Não sobra semana pros dois."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 202, "depois": "Aí eu recebo um aviso de que o chamado tá \\\"Resolvido\\\" e não diz mais nada? Isso eu já tenho hoje!"}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 209, "depois": "Então primeiro eu consigo ver o que fizeram no chamado, e o aviso vem depois, quando vocês souberem o tamanho."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 210, "depois": "E sem inventar data. A gente investiga junto e só depois estima."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 213, "depois": "E o meu técnico? Continua sem abrir a intranet."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 214, "depois": "O que tá escrito pode mudar. O que a gente tem que mostrar é o efeito de cada escolha."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 220, "depois": "Piloto com a minha equipe? Melhor ainda! A gente testa na rua, com o pessoal trabalhando."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 221, "depois": "E a consulta e o bloqueio continuam no plano. Só a liberação pra todo mundo é que espera uma janela."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 234, "depois": "Fechado! Normalmente eu só escuto um não. Hoje pelo menos me explicaram o porquê."}
+{"a": "rota_corporativo/co_13_arquitetura.rpy", "n": 237, "depois": "Vou colar esse texto na página do Compasso no wiki. A [NOME_CO_QUALIDADE] vai adorar, tá registrado."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 18, "depois": "Você viu isso? A intranet está dizendo que o [NOME_CO_LEGADO] faz 25 anos de Grupo Vértice hoje!"}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 19, "depois": "E ele não falou nada para ninguém, claro. Vamos fazer uma surpresa? Ele está numa reunião na diretoria e só volta às 17h30."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 23, "depois": "Bora! Eu tenho uma ideia de bolo que vai entrar pra história."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 27, "depois": "A gente tem uma hora e meia. Dá tempo, se cada um pegar uma tarefa. Já estou montando a lista."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 35, "depois": "Eu desenho a tela cinza e você confere se eu acertei as abas em degradê. Tem que ter fidelidade histórica!"}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 40, "depois": "Vamos por partes: você passa nas mesas e eu desço para comprar. A loja do térreo grava nome em caneca."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 45, "depois": "Você leva para a central e eu cuido do andar. A meta é 50 assinaturas, e já registrei como prioridade alta."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 73, "depois": "Eu entrei aqui em 1999, consertando planilha de folha de pagamento. Em 2008 me deram um sistema novo para cuidar, e eu achei que ia ficar dois anos."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 86, "depois": "Na TI isso tem um nome feio, fator ônibus. Quer dizer o seguinte: se uma pessoa sair, o que vai embora junto com ela?"}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 88, "depois": "Eu sei. Está tudo aqui na minha cabeça, e isso é um risco. Eu já devia ter resolvido."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 93, "depois": "Então dá para anotar o resto também. Só vou precisar de mais papel."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 97, "depois": "Tem gente aqui que já ouviu alguns causos meus e anotou tudo com data. Foi aí que eu vi o tamanho do que não está escrito."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 107, "depois": "Causos do SGC, gostei do nome. Tem a greve de 2013, tem a Tia Neide, tem o comentário de 2010..."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 108, "depois": "Fechado. A primeira sessão é na quarta, depois do almoço, e quem quiser ouvir leva café."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 114, "depois": "A ideia é boa. Mas deixa eu pensar com calma, que hoje não é dia de prometer nada."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 115, "depois": "Está anotada. Quando você quiser, a gente marca."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 121, "depois": "Obrigado, gente. E até março eu prometo responder qualquer pergunta, até as bobas."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 122, "depois": "Olha que eu vou cobrar essa promessa! A gente ainda tem que pensar em como guardar o que você sabe."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 129, "depois": "Você ri, mas a pergunta é séria. A gente precisa guardar o que vocês dois sabem."}
+{"a": "rota_corporativo/co_14_comemoracao.rpy", "n": 139, "depois": "Hora do bolo! E ninguém corta a parte da Solução vazia, que aquilo é patrimônio!"}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 19, "depois": "Vamos por partes. A nossa janela é no sábado da semana 8, das 0h às 4h."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 20, "depois": "O CAB se reúne toda quinta, e a nossa RFC precisa entrar até a quinta da semana 7. Se a gente perder essa, só na janela seguinte."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 27, "depois": "É uma semana para código, uma para testes e CAB, e a janela logo depois. Quem quiser mudar de ideia, muda hoje."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 34, "depois": "Antes disso, o acordo da semana passada. [NOME_CO_DEV], como foi a investigação do WhatsApp?"}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 36, "depois": "Bati em dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. E o jurídico pediu 20 dias."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 37, "depois": "Então segue o combinado: na janela da semana 8 entram a central e o piloto da equipe do [NOME_CO_SOLICITANTE], e a liberação para todos fica para a janela seguinte."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 39, "depois": "Antes disso, o acordo da semana passada: a consulta e o bloqueio vêm primeiro, para todos, e o WhatsApp fica para a próxima rodada, sem data."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 42, "depois": "O [NOME_CO_SOLICITANTE] já me perguntou quando a gente começa a investigar. Eu falei que é depois da janela, e ele mandou um joinha."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 46, "depois": "Agora, a capacidade. A camada, a trilha e a reabertura de chamado já estão em andamento. Até a janela só cabem mais dois itens grandes, e a gente tem quatro candidatos."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 47, "depois": "Monta o plano, e depois a gente confere junto."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 56, "depois": "Consulta e bloqueio. É bem o que faltou para o [NOME_CO_SOLICITANTE] no dia do Wellington."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 57, "depois": "E o bloqueio, com a exceção das 72 h registrada, foi o que a [NOME_CO_SUPERVISORA] aprovou na inspeção."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 58, "depois": "O tema de cores e o relatório em PDF vão para o backlog, registrados. A ideia ninguém perde, só a vaga."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 61, "depois": "A consulta entrou, mas o bloqueio ficou de fora. Aí o [NOME_CO_SOLICITANTE] consulta e encontra \\\"Resolvido\\\" com a Solução vazia, igual a hoje. A [NOME_CO_SUPERVISORA] ia reclamar disso na hora."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 63, "depois": "O bloqueio entrou, mas a consulta ficou de fora. A solução vai ficar bem escrita num lugar que o [NOME_CO_SOLICITANTE] não consegue ver, e ele continua ligando para a central."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 65, "depois": "Os dois que fazem falta ficaram de fora. O tema de cores ninguém pediu, e o SGC já emite um relatório mensal parecido. O [NOME_CO_SOLICITANTE] e a [NOME_CO_SUPERVISORA] iam continuar com o mesmo problema de antes."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 66, "depois": "O comitê de produto fechou com a consulta e o bloqueio, que vieram da entrevista. A gente segue com os dois, e o seu plano fica anotado para a conversa de revisão."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 71, "depois": "Próximo ponto, o CAB. Como você levaria a implantação até lá?"}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 78, "depois": "Isso, uma RFC normal, com tudo o que o comitê precisa para decidir sem adivinhar."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 79, "depois": "O plano de rollback é a primeira coisa que eu leio. Se não tem, eu devolvo antes do CAB. Nada pessoal."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 83, "depois": "Mudança emergencial é para restaurar serviço parado. Se a gente usa para furar fila, o CAB passa a desconfiar de todo pedido nosso."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 84, "depois": "Em 2019, uma mudança sem registro zerou o relatório da diretoria. Foram seis meses revisando cada RFC duas vezes, e eu não quero repetir."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 88, "depois": "O Compasso lê o mesmo Oracle da central. Você ia mexer nisso no meio do expediente, sem plano de volta combinado."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 89, "depois": "Se travar, 140 atendentes param. E por e-mail você só avisa, ninguém autorizou nada."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 92, "depois": "Imagina que você está do outro lado da mesa, no CAB. O que você precisa saber para aprovar uma mudança?"}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 111, "depois": "Agora a parte que me preocupa de verdade, a carga do histórico. São 200 mil descrições do SGC indo para a tabela nova."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 123, "depois": "Em março eu não estou mais aqui. Quem ficar de plantão vai saber a hora de parar a carga? Já treinou como desfazer?"}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 124, "depois": "Me deixar de sobreaviso é contar com a sorte, e sorte não entra em RFC."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 128, "depois": "Isso. E com dado de verdade, porque aqueles 50 chamados que o [NOME_CO_DEV] escreveu ontem são muito bonitinhos."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 129, "depois": "E com o critério de parada combinado antes. Às 2h da manhã ninguém decide nada direito."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 133, "depois": "Aí o script passa no teste e quebra na janela, com a central esperando."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 136, "depois": "Como é que a gente descobre o problema antes da janela, em vez de descobrir no meio dela?"}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 141, "depois": "Isso. A gente ensaia numa cópia de produção, combina o critério de parada e testa o script de reversão."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 142, "depois": "Eu ponho na RFC como risco, e o ensaio como resposta."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 147, "depois": "E você pensa bem antes de ficar, que está com olheira de quem já fez a janela."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 159, "depois": "Ótimo. Eu levo o checklist e você leva a paciência. A pizza é por conta do projeto, já pedi."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 167, "depois": "Pode ir, descansar também é gestão de risco. Boa prova! Eu te mando o resultado do ensaio."}
+{"a": "rota_corporativo/co_15_gestao.rpy", "n": 191, "depois": "É a sua primeira RFC? A minha voltou três vezes. Só na terceira eu aprendi o que era plano de rollback."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 24, "depois": "Bom dia! Hoje você mexe no coração do fechamento. Sem pressão."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 25, "depois": "Mentira, tem pressão sim. Mas a gente divide."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 27, "depois": "E você está com cara de quem não descansou no fim de semana. Primeiro o café, depois o código, que código com sono vira incidente."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 29, "depois": "Bora! A camada já recebe os chamados do SGC e traduz pro modelo do Compasso. Agora falta a regra de verdade."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 30, "depois": "Você faz a validação da descrição e a exceção da rotina das 72 h, e eu sigo na tela de consulta."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 43, "depois": "Antes de digitar a primeira linha, me conta: por onde você começa?"}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 52, "depois": "São 4 mil linhas sem teste. Você ia mudar o escopo da RFC e aumentar o risco de regressão sem ninguém ter pedido."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 53, "depois": "E a RFC que vai para o CAB fala da camada, não fala do JSF. Mexer na tela antiga é outra mudança, com outro risco."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 58, "depois": "Isso. Primeiro você tira uma foto do que o sistema faz, certo ou errado, e depois mexe."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 64, "depois": "Essa consulta varre a tabela inteira e ainda tem o bug de fuso de 2014. Se você copia, leva os dois problemas junto."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 69, "depois": "Vamos de novo, com calma. O que você precisa ter na mão antes de mexer?"}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 86, "depois": "Passou! A gente acabou de documentar o defeito mais famoso do prédio."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 87, "depois": "Segundo: a data de fechamento da rotina... Ih, espera aí."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 94, "depois": "Olha isso! É o tal bug de fuso de 2014. Todo mundo desconfiava e ninguém nunca tinha provado. Bora consertar?"}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 104, "depois": "É a hora do Norte. Em 2015 a gente riu, prometeu olhar e não registrou nada."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 105, "depois": "Desta vez anota o causo junto: desde quando acontece, quem reclamou, em qual relatório e com quem ficou o problema."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 113, "depois": "É, eu sei. Se eu mexer agora, o relatório do Norte muda sem ninguém ter pedido. É tipo chefão escondido no mapa: a gente marca e volta depois, com equipamento."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 116, "depois": "Se não está registrado, não aconteceu. Nossa, falei igual à [NOME_CO_QUALIDADE]! Não conta pra ela."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 123, "depois": "A mudança “[co_av_mudanca]” ficou na bancada. O histórico mostra o que aconteceu nessa amostra, mas no SGC mesmo ainda não mudou nada.", "nota": "só texto: o nome da mudança varia"}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 128, "depois": "A [NOME_CO_QUALIDADE] pediu o quadro de rastreabilidade do que a gente mexeu, pra antes do almoço. Vai anexado na RFC."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 129, "depois": "Cada critério tem que ligar num requisito e num teste. Se não ligar, alguém vai perguntar no CAB."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 133, "depois": "Ó, um critério sem teste. Bem achado! Vou escrever agora: o atendente tenta pela URL, leva acesso negado, e a tentativa vai pra trilha."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 136, "depois": "Quadro fechado. Vou mandar pra [NOME_CO_QUALIDADE]."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 145, "depois": "Abri o pull request da tela de consulta. Revisa pra mim? Quem olha de fora sempre acha alguma coisa."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 170, "depois": "Valeu, vou ajustar. Mas olha, passou batido que a API aceita descrição vazia quando vem da integração."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 177, "depois": "Boa, pegou! Os testes passavam porque nenhum chamava a API direto."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 178, "depois": "Eu tranquei a porta da frente, que é o botão, e a integração entra pela dos fundos."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 183, "depois": "Deixa eu fazer a pergunta que a [NOME_CO_QUALIDADE] ia fazer: fora a tela, por onde mais dá pra resolver um chamado?"}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 188, "depois": "Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 192, "depois": "Anotado: validar só na tela não vale, a API tem que recusar também."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 202, "depois": "Agora é a sua vez de ouvir. Li o seu pull request e tenho dois comentários."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 203, "depois": "O primeiro: o teste se chama teste_fechamento_2. Daqui a cinco anos alguém vê isso falhar e não sabe o que quebrou."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 204, "depois": "Põe o comportamento no nome. Alguma coisa como \\\"resolver sem descrição mantém Em atendimento\\\"."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 207, "depois": "O segundo: descrição só com espaços. Esse caso eu conheço bem."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 208, "depois": "Em 2011 um atendente descobriu que três espaços passavam na validação do SGC, e virou moda na central."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 220, "depois": "É assim que se faz. Quando subir de novo, me chama que eu olho."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 226, "depois": "Bora! Depois dessa da API eu te devo uma. Você escreve o teste e eu tento quebrar."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 231, "depois": "Funcionar hoje é o mínimo. Esse teste é para quem for mexer nisso daqui a cinco anos."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 232, "depois": "Pode ser você, pode ser alguém que não vai ter como me ligar."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 257, "depois": "E à noite eu sigo com o WhatsApp. O provedor mandou o contrato, e o jurídico já tá lendo."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 259, "depois": "Mudança pequena e bastante teste em volta. Em 2008 a gente fazia o contrário e chamava de coragem."}
+{"a": "rota_corporativo/co_16_codificacao.rpy", "n": 260, "depois": "Isso até a primeira sexta-feira à noite."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 47, "depois": "Que bom que você chegou cedo. Olha isso aqui e me diz que eu tô lendo errado."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 49, "depois": "O Edson tá em campo desde ontem. E esse homem não baixa nem a foto da festa junina!"}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 55, "depois": "Eu tô com o dedo no botão de desligar o servidor. Fala alguma coisa antes que eu aperte."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 56, "depois": "(telefone) Tira o dedo daí, menino. Ninguém copiou o registro de hoje ainda. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 57, "depois": "E eu fico aqui olhando ele levar tudo?"}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 72, "depois": "É o Edson. Ele desceu da escada e tá ligando de volta. O número é o do cadastro, eu conferi."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 74, "depois": "Agora falta o dono da conta. Eu vou ligar pro número do cadastro dele, não pro que tá no chamado."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 76, "depois": "(telefone) Fala! Como assim, eu tô roubando a empresa? Eu tô numa subestação, com um sanduíche na mão!"}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 77, "depois": "Edson, só confirma pra eu anotar: você não ligou pra central essa madrugada, ligou?"}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 78, "depois": "(telefone) Eu? De madrugada eu tava trocando um disjuntor. A única coisa que eu pedi foi café, e nem isso veio."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 80, "depois": "Então alguém ligou dizendo que era você. Saiu com a senha em dois minutos e levou a agenda da empresa."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 82, "depois": "(telefone) Mas na agenda tem o telefone da minha equipe inteira. O que é que eu digo pra eles?"}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 83, "depois": "Me dá uma hora. Quem vai te contar sou eu, você não vai ficar sabendo pelo corredor."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 99, "depois": "Pronto, o Edson já tá de senha nova, trocada com ele do outro lado da linha. E o alerta agora toca no celular do plantão, não mais numa caixa de e-mail que ninguém abre."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 106, "depois": "O começo do registro a gente perdeu, paciência. O que sobrou está guardado, e na próxima a cópia vem primeiro."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 108, "depois": "E o registro está guardado, inteirinho."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 116, "depois": "De manhã eu queria ser rápido. Eu ia desligar tudo e me sentir ótimo."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 118, "depois": "E foi rápido, menino. Só que na ordem certa."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 122, "depois": "Ó, o Edson mandou uma foto. É o sanduíche, com a legenda: \\\"esse sou eu mesmo\\\"."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 138, "depois": "São sete e quinze e só tem a gente aqui. Primeiro a luz: você copia o registro da noite, antes que ele se apague sozinho."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 146, "depois": "Parou! Porta fechada, luz acesa... Agora eu entendi o que ele quis dizer."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 167, "depois": "O chamado foi resolvido em dois minutos, e na descrição só tem três espaços. E eu ontem, na reunião, elogiando justo esse tempo."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 170, "depois": "Então ninguém sabe como foi que a central conferiu quem era. A gente não sabe, e quem atendeu não vai lembrar direito."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 172, "depois": "O alerta tocou às 4h20, só que foi pra uma caixa de e-mail que ninguém abre de madrugada. E eu já procurei: teve outra senha trocada por telefone essa noite. Bloqueei também."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 173, "depois": "E a ligação do Edson falso, quem foi que atendeu?"}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 176, "depois": "Quem atendeu fez o que eu cobro, que é ser rápido. Então essa pergunta é pra mim."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 179, "depois": "É, justo. E o provedor da nuvem? Não viu milhares de nomes saindo?"}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 182, "depois": "O provedor cuida da infraestrutura. Controlar quem usa as nossas credenciais é com a gente."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 200, "depois": "Então a conta está fechada, mas a agenda saiu. O que é que eu digo, e para quem?"}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 216, "depois": "Ele ficou dez minutos conversando! Se a gente tivesse avisado, ele desligava no \\\"bom dia\\\"."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 226, "depois": "Ele virou assunto sem ter feito nada, coitado. E a diretoria ficou sabendo pelo grupo, junto com todo mundo."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 238, "depois": "Então são quatro linhas: o que aconteceu e o que já fizemos, o que falta saber, o que cada um faz agora e a hora da próxima notícia."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 242, "depois": "Anotei: a equipe soube às sete e dez. Se houver prazo na lei, conta daí. E se for preciso avisar a autoridade e as pessoas, quem decide é a encarregada, junto com o jurídico."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 246, "depois": "Prometi ligar pro Edson e já passou da hora. Vou pedir desculpa. E se alguém ligar pra equipe dele, é pra desligar e confirmar pelo contato que já têm."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 248, "depois": "E eu ligo pro Edson, como prometi. Se alguém ligar pra equipe dele, é pra desligar e confirmar pelo contato que já têm."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 265, "depois": "Já falei com quem tava aqui, e ninguém vai ser mandado embora por causa disso. A meta era minha, e regra pra isso nem existia."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 268, "depois": "A gente desligou a central inteira hoje cedo, então eu não vim dar bronca em ninguém."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 270, "depois": "Eu quase desliguei a central inteira hoje cedo, então eu não vim dar bronca em ninguém."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 289, "depois": "Se a regra não muda, a pressa ganha de novo. Eu sei bem como é."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 295, "depois": "Essa funciona até com sono. Dá pra seguir sem ter que adivinhar nada."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 300, "depois": "Hoje de manhã eu falei com o Edson de verdade. Como é que eu tinha certeza de que era ele?"}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 317, "depois": "E esse tempo aparece separado no relatório. Aí a meta não castiga quem confere, e ninguém esconde chamado parado ali."}
+{"a": "rota_corporativo/co_16b_incidente.rpy", "n": 319, "depois": "E descrição com três espaços já não passa mais. Isso a gente resolveu ontem, sem nem saber pra quê."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 23, "depois": "Bom dia. Este é o plano de testes, versão final, com seis blocos."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 24, "depois": "O primeiro é unidade, o segundo é a integração com o SGC em homologação, o terceiro são os perfis e o quarto é a trilha de auditoria."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 28, "depois": "O quinto é a carga do pico das nove, com 1.500 usuários, e o sexto é a regressão."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 33, "depois": "Unidade e integração é comigo. A carga eu rodo de noite, pra não assustar a central."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 35, "depois": "E você fica comigo em perfis e regressão. Começa pelos perfis."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 51, "depois": "São quatro perfis. Como você prova que essa matriz vale de verdade?"}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 66, "depois": "E a tentativa negada também vai para a trilha: quem tentou, com qual perfil e quando."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 71, "depois": "Isso só prova que funciona para quem pode tudo. Não mostra se alguém é barrado."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 77, "depois": "Esconder o botão não controla acesso. Quem souber o endereço da API chama direto."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 82, "depois": "Inverte a pergunta: como é que você prova que alguém não consegue fazer uma coisa?"}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 88, "depois": "Isso. No teste de permissão a gente entra e tenta. Já anotei no plano."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 94, "depois": "Esse aí ia virar manchete na auditoria. Boa!"}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 103, "depois": "Lembra do buraco no quadro? Agora está fechado: requisito, critério e teste. É assim que eu gosto de achar bug, uma semana antes."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 108, "depois": "O critério existia, mas ninguém escreveu o teste que provava o 'não'. Foi por aí que o bug passou."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 109, "depois": "Vou corrigir no servidor e escrever o teste que faltou. Ainda bem que apareceu aqui, e não depois da janela."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 121, "depois": "Só que o Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 126, "depois": "Isso. A regressão confere o que já funcionava, inclusive o que o Compasso só toca de leve."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 127, "depois": "E os testes de caracterização da semana passada entram direto, que já estão prontos."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 132, "depois": "Depois da janela, qualquer defeito vira incidente com a central aberta. A regressão é para a gente descobrir antes."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 136, "depois": "Pensa no que já funcionava e pode quebrar com essa mudança."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 142, "depois": "Fechado. Vou registrar essa lista na RFC."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 152, "depois": "Tá na hora daquele registro de sexta. [NOME_CO_QUALIDADE], senta aqui com a gente."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 156, "depois": "Gente, olha isso aqui."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 160, "depois": "Provisório desde 2012! Isso é mais velho que o meu primeiro celular."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 164, "depois": "Respira. Ninguém copia e ninguém posta print. Primeiro a gente decide como relatar."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 174, "depois": "Era o que eu ia pedir. Primeiro o registro, depois a conversa."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 189, "depois": "Espera! Se você mostra um segredo para 300 pessoas, o problema só aumenta. Vamos trocar essa senha agora."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 198, "depois": "Então são dois lugares. Sem isso, a gente trocava a senha e o build da madrugada ia quebrar no sábado."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 199, "depois": "E o registro tá feito desde sexta. Só faltava abrir o arquivo com testemunha."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 202, "depois": "Vamos pela ordem. Primeiro, a senha vai para o cofre de segredos, e a integração passa a ler de lá."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 203, "depois": "Só apagar a linha do arquivo não adianta, porque a senha antiga continua no histórico do repositório, para quem quiser procurar."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 204, "depois": "Por isso, em segundo lugar, a gente troca a senha do usuário de integração. É mudança padrão, pré-aprovada, não precisa esperar o CAB."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 206, "depois": "E o script de build passa a ler do cofre também, na mesma mudança padrão."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 207, "depois": "E por último a gente registra o caso: o que aconteceu, desde quando e o que a gente fez. Sem nome de culpado."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 209, "depois": "Sem caça às bruxas, gostei."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 211, "depois": "Com caça às bruxas as pessoas aprendem a esconder. Eu quero que me contem."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 237, "depois": "Eu tenho quarenta minutos, depois minha equipe volta pra fila. Vamos ver esse Compasso."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 239, "depois": "São três roteiros: o bloqueio da descrição vazia, os modelos de descrição e a trilha."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 259, "depois": "Vinte segundos! Isso cabe no meu TMA. Paulo, tenta de novo, agora com o modelo de VPN."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 276, "depois": "Era disso que eu precisava! Na auditoria interna de 2021 eu passei uma semana montando planilha pra explicar quem fechou o quê."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 277, "depois": "Se eu tivesse essa tela, tinha economizado a semana inteira!"}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 279, "depois": "A central aprova. Mas a minha equipe treina antes da janela, não depois."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 281, "depois": "Registrado. O treinamento é na sexta, quinze minutos por turno."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 301, "depois": "Aprovada! A janela é no sábado, da meia-noite às quatro."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 302, "depois": "E a RFC passou sem nenhuma pergunta. Isso quase nunca acontece, eu até tirei print."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 304, "depois": "Aprovada! A janela é no sábado, da meia-noite às quatro."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 305, "depois": "Fizeram duas perguntas sobre o plano de volta. Eu respondi com o roteiro que a gente revisou, e passou."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 310, "depois": "Agora é descansar antes de sexta à noite. Eu não quero ninguém com sono numa janela de madrugada."}
+{"a": "rota_corporativo/co_17_testes_seguranca.rpy", "n": 312, "depois": "E isso vale em dobro para você. Hoje, nada de ficar até tarde."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 27, "depois": "Boa noite, gente. Vamos por partes: são seis passos, um de cada vez, e ninguém pula nenhum."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 32, "depois": "Vou ler o roteiro. Um, backup verificado. Dois, publicar o Compasso desligado. Três, ativar a camada e a regra."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 33, "depois": "Quatro, carga do histórico. Cinco, testes de fumaça. Seis, ligar o Compasso para os usuários."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 34, "depois": "E o critério de parada da carga é zero registro corrompido. Está na RFC, assinado."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 36, "depois": "A [NOME_CO_SUPERVISORA] está de plantão no telefone, e disse que vai dormir de headset."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 38, "depois": "Hoje você lê o roteiro em voz alta e confere cada passo. O terminal fica com quem dormiu. Não leve como castigo, é gestão de risco."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 50, "depois": "Backup que ninguém testou é só esperança. Ontem à tarde eu restaurei uma cópia, e bateu."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 73, "depois": "Opa, a validação acusou registro com caractere quebrado."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 76, "depois": "É 0,4\\% dos registros, tudo de uma filial que usava outro padrão de acento em 2009. O ensaio não tinha esse caso."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 80, "depois": "É a filial de Belém, aposto. Em 2009 eles tinham um servidor só deles. Isso aí tem história."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 82, "depois": "São 3,1\\% dos registros! Tem acento quebrado, aspas coladas do Word, texto cortado no meio..."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 90, "depois": "O critério de parada é zero registro corrompido. Não deu zero."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 92, "depois": "Lembra do ensaio? A cópia só tinha algumas filiais, e esse caso ficou de fora."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 93, "depois": "E faltam menos de duas horas de janela. O que você faria?"}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 104, "depois": "Isso é mudança não autorizada, sem teste e sem trilha. Se um UPDATE errar, a gente não tem como explicar o que mudou."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 112, "depois": "É para isso que serve o critério de parada. Ninguém precisa ser herói às 2h da manhã."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 118, "depois": "(telefone) A auditoria interna consulta, sim! E o critério que passou no CAB diz zero registro corrompido."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 123, "depois": "Calma. O que é que o plano aprovado manda fazer nesse caso?"}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 130, "depois": "Isso. A carga é um passo independente, então ela volta sozinha e o resto segue."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 131, "depois": "Ninguém precisa ser herói às 2h da manhã. A gente já decidiu isso no plano, quando estava todo mundo descansado."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 136, "depois": "Estou registrando. Incidente não é, porque nada parou e ninguém ficou sem serviço. Entra como problema, com uma causa para investigar com calma."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 156, "depois": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 169, "depois": "É, o roteiro funcionou. Eu é que ainda não tava acreditando nele."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 170, "depois": "Bora pro passo cinco."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 178, "depois": "Vamos de texto curto e sem sigla: o que entrou, o que ficou para depois e quando."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 204, "depois": "Religuei a rotina das 72 h. Agora a gente confere o que ficou na fila durante a pausa."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 206, "depois": "A mudança coube na janela, e o registro fechou às 4h15. Se não está registrado, não aconteceu. Está registrado."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 208, "depois": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 224, "depois": "[NOME_CO_SUPERVISORA], [NOME_CO_SOLICITANTE], obrigada por virem. Hoje eu só assisto, quem conduz a conversa está aqui do meu lado."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 231, "depois": "Em dois dias! Minha equipe percebeu antes do relatório."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 233, "depois": "Agora é a minha vez. Sábado à tarde o notebook do Wellington perdeu a VPN de novo."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 234, "depois": "O chamado dizia Resolvido, com a solução escrita e tudo, só que não resolveu. Aí eu reabri pelo celular, na porta da subestação, e escrevi o motivo."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 251, "depois": "E ninguém precisou ligar pra ninguém! Pela primeira vez."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 265, "depois": "Os sete casos que vocês mostraram na cópia passaram. Resolver um chamado não mexeu nos outros, e as três tentativas de acesso foram negadas."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 266, "depois": "A carga do histórico continua em outro registro. E isso aqui foi uma amostra, a gente não está aprovando a produção inteira com ela."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 268, "depois": "Apareceu uma falha crítica. Antes de aprovar, eu quero rever os acessos, ver qual chamado mudou e se o histórico ficou no lugar."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 272, "depois": "Ninguém trouxe a revisão da bancada pra demonstração, e o relato da janela não cobre isso."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 282, "depois": "E o WhatsApp: o parecer do jurídico chega essa semana. Se vier sem ressalva, a liberação pra todo mundo e o aviso entram juntos na próxima janela."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 284, "depois": "Pode mandar! O pessoal do piloto já tá mostrando pros outros."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 287, "depois": "E o WhatsApp a gente começa a investigar na próxima rodada, como a gente combinou. [NOME_CO_SOLICITANTE], a sua equipe ajuda a testar antes de a gente estimar data."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 289, "depois": "Fechado. Prefiro uma data certa do que uma promessa bonita."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 291, "depois": "E a carga do histórico já tá com outra janela marcada, com o script corrigido e mais um ensaio."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 321, "depois": "Já gravei três Causos do SGC no wiki. O da Tia Neide tem doze visualizações, e dez são minhas."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 323, "depois": "Toma, a caneca de 2008. Guarda até março, e depois você decide se fica com ela ou passa para quem chegar."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 327, "depois": "E o mapa dos causos está na primeira página do wiki, e cada causo tem uma segunda pessoa."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 335, "depois": "O mapa dos causos está na primeira página do wiki, e cada causo tem uma segunda pessoa. Março ficou menos assustador."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 347, "depois": "Nós conversamos aqui. Vai ter uma próxima rodada do Compasso, e a gente quer você nela."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 382, "depois": "Antes de cada um pegar o seu ônibus, foto na calçada! Eu deixo o celular no canteiro, disparando sozinho."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 384, "depois": "A [NOME_CO_SUPERVISORA] e o [NOME_CO_SOLICITANTE] já estão descendo, que o Compasso é deles também."}
+{"a": "rota_corporativo/co_18_implantacao_avaliacao.rpy", "n": 398, "depois": "Deixa que eu escolho uma e mando no grupo. Sem ata."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 263, "depois": "Eu escrevi os dois e só confio em um. Não vou dizer qual, olha o registro e me fala."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 282, "depois": "Belém tinha servidor próprio em 2009, e eu devia ter lembrado de pedir a cópia."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 284, "depois": "O ensaio não prova nada sobre o que ele não leu. Filial sem cobertura entra na RFC como risco aberto."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 311, "depois": "É a mais simples. Foi a primeira que eu escrevi também."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 313, "depois": "Registrado. Mas no ensaio ela apagou 14 linhas da rotina, e na janela esse número pode ser outro."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 318, "depois": "Era esse que eu ia escolher. Mas ele só vale porque a carga só insere. Se um dia ela atualizar linha antiga, a marca não basta."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 320, "depois": "Então entra no roteiro a reversão pela marca id_carga. Ela serve enquanto a carga só inserir linha."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 325, "depois": "Funciona, mas alguém tem que lembrar de religar a rotina antes das quatro. Vou anotar como passo sete."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 327, "depois": "Dá certo, mas é um passo a mais na RFC, e a central fica quatro horas sem o fechamento automático. Eu ajusto a RFC."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 345, "depois": "Conferi a trilha, e são nove fechamentos automáticos sem a linha de quem fechou. Os chamados continuam fechados, mas a trilha não diz por quê."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 346, "depois": "Deixa comigo. Vou reaplicar a rotina nesses nove chamados e conferir a trilha."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 349, "depois": "A pausa funcionou. O preço é a fila da central, que até as quatro vai juntando senha vencida sem ninguém fechar."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 358, "depois": "Conferi a trilha de sábado e tá tudo lá, cada linha da madrugada com \\\"sistema\\\" e a hora. Dessa vez eu não vou ter que explicar nada em planilha."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 360, "depois": "A trilha de sábado tem um buraco entre 1h e 2h: nove senhas fechadas sem dizer por quem. Em 2021 isso me custou uma semana de planilha. Dessa vez o [NOME_CO_LEGADO] já me mandou a lista."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 362, "depois": "Doze chamados de senha passaram das 72 h durante a pausa. Meu pessoal fechou dois na mão, e o resto ficou na fila até as cinco. Foi combinado, eu sei, mas tem custo."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 365, "depois": "Isso aqui fica em aberto, e cada coisa tem dono."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 378, "depois": "Antes de vocês saírem, eu trouxe a fila de sábado de manhã. Quer olhar comigo? É coisa de dez minutos."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 420, "depois": "Quer dizer que a VPN da subestação ficou esperando a impressora? O Wellington ia ficar sem VPN até as 9h45!", "nota": "mudar junto o texto igual de co_fila_fala_edson, nas linhas 138 e 139"}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 427, "depois": "São quatro chamados e um atendente só. Monta a manhã aí: toca num cartão e depois em outro pra trocar os dois de lugar."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 445, "depois": "Agora cabe todo mundo! E repara que a regra é a mesma, só mudou o desempate."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 447, "depois": "Agora cabe todo mundo."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 471, "depois": "Com regra de fila você tá decidindo quem espera. Quando dois chamados empatam, alguém escolhe o desempate, mesmo sem saber que escolheu."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 479, "depois": "Tem outra história. A central testou duas sugestões automáticas de triagem numa amostra de oito chamados, e três deles eram urgentes."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 481, "depois": "As duas acertaram seis de oito. Só que a A deixou a folha e a VPN na fila normal, e a B deu dois alarmes falsos."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 488, "depois": "A fila fica limpa, mas a folha e a VPN esperam até alguém abrir. Só serve se tiver gente pra abrir todo chamado."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 491, "depois": "São cinco conferências curtas: dois alarmes falsos descem e três urgentes sobem na hora. A sugestão ajuda a ordenar a fila, mas quem fecha chamado continua sendo gente."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 494, "depois": "Assim nada escapa. Em compensação são oito conferências, e a sugestão nem poupou trabalho. Com oito dá certo, com oitocentos não dá."}
+{"a": "rota_corporativo/co_ensaio.rpy", "n": 497, "depois": "Você já tinha comparado os erros na aula. Nessa amostra dá pra ver quem ia ficar esperando."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 13, "depois": "É suporte, mas não daqui. É a minha madrinha. Ela tem um salão, e a agenda parou de abrir no sábado."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 15, "depois": "Fui eu que fiz, com dezesseis anos e duas noites livres. Era pra durar só até ela comprar uma de verdade, e já tem oito anos."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 24, "depois": "Não fala nada. Eu já tô ouvindo ele aqui na minha cabeça: ‘isso aí tem história’."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 32, "depois": "Uma cópia, um teste da terça e uma mudança só. É o que a gente faz aqui com o SGC, e eu nem tinha pensado em fazer com o meu."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 35, "depois": "Bora! Eu faço isso em... Espera. Ela tem quatorze clientes marcados no sábado, e tá tudo dentro do que eu ia jogar fora."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 37, "depois": "Tá, primeiro uma cópia, depois um teste da terça. A reescrita espera, né? Igual à outra."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 43, "depois": "O garoto de dezesseis anos avisou, e eu não acreditei nele!"}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 47, "depois": "Achei! O salão fecha segunda, e eu escondi a segunda tirando um dia da conta. Se alguém mexe na conta, some a terça."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 51, "depois": "Sabe o que pega? Eu cheguei aqui rindo do SGC, e tem uma mulher de sessenta anos que abre o meu SGC toda manhã."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 55, "depois": "E não conta pro [NOME_CO_LEGADO]. Ele ia ficar tão feliz que eu não ia aguentar."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 67, "depois": "O salão tá de pé, e a terça também. Troquei o ‘não mexer’ por quatro linhas explicando a segunda-feira."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 68, "depois": "E eu contei pro [NOME_CO_LEGADO]. Ele nem riu, só perguntou pra quem a pessoa liga se der problema."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 72, "depois": "Ele deixou o próprio telefone, igual eu fiz em 2010. O meu toca até hoje."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 76, "depois": "Sabe o que eu descobri nessas semanas? Todo sistema novo que eu escrever vai ser o legado de alguém. Tomara que a pessoa tenha paciência."}
+{"a": "rota_corporativo/evolucao_kaua.rpy", "n": 78, "depois": "O desenho da reescrita tá na gaveta. No verso eu anotei seis pessoas pra perguntar antes de mexer. Seu nome tá lá, se você voltar."}

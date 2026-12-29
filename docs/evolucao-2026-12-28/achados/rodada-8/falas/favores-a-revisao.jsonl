@@ -1,0 +1,10 @@
+{"a": "favores/03_concurso_joice.rpy", "n": 131, "depois": "Variedade foi justo o que eu tirei pra conseguir terminar. Fiquei um pouco frustrada. Mas eu ainda gosto dela.", "porque": "exclamação em fala frustrada"}
+{"a": "favores/03_concurso_joice.rpy", "n": 151, "depois": "Quem provou a peça me contou onde puxava, e eu fui conferir no desenho.", "porque": "fato acrescentado (onde a linha passava)"}
+{"a": "favores/03_concurso_joice.rpy", "n": 175, "depois": "O júri elogiou a clareza e pediu mais variedade. Prêmio eu não ganhei.", "porque": "sumiu quem avaliou (júri), que a fala de 179 contrasta"}
+{"a": "favores/04_feira.rpy", "n": 88, "depois": "Essa nem precisa de sacola! Já a luminária fica aqui comigo.", "porque": "\"a luminária mesmo\" soa errado"}
+{"a": "favores/04_feira.rpy", "n": 94, "depois": "O tempo do forno sumiu debaixo da mancha. Escreve ‘conferir’, não vai inventar um forno obediente.", "porque": "voltou a instrução de não inventar o dado"}
+{"a": "favores/04_feira.rpy", "n": 114, "depois": "Às vezes o canto é que era grande demais. Vamos acertar a devolução?", "porque": "\"tava era grande na sua cabeça\" mudou o sentido"}
+{"a": "favores/04_feira.rpy", "n": 145, "depois": "Você levou a curva da luminária, né? A luminária mesma continua por aqui.", "porque": "concordância"}
+{"a": "favores/05_jantar.rpy", "n": 72, "depois": "Pequena com sete pessoas.", "porque": "\"pra sete\" lê como pequena demais para sete; a graça é \"com sete\""}
+{"a": "favores/05_jantar.rpy", "n": 83, "depois": "Fechado. Não vou guardar prato como se você tivesse dito que vinha.", "porque": "\"nem guardo prato pra você\" ficou ríspido"}
+{"a": "favores/05_jantar.rpy", "n": 255, "depois": "Conversa pode. E planejar já ajuda, a comida a gente combina antes.", "porque": "\"quem ajuda a planejar já ajuda\" não se fala"}

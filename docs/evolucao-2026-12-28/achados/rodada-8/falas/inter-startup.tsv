@@ -1,0 +1,571 @@
+intermissoes/startup/mentoria.rpy	22	st_estudante	Gente, essa é a Lorena, da GranaGo. E [player_name], que trabalha com ela. Lorena, essas são a Joana e a Rayane.
+intermissoes/startup/mentoria.rpy	25	st_npc_joana	Oi. Joana, Letras. Tenho baixa visão, então uso leitor de tela e fonte gigante.
+intermissoes/startup/mentoria.rpy	28	st_npc_joana	Já aviso: o leitor de tela não tem paciência. Nem eu.
+intermissoes/startup/mentoria.rpy	33	st_npc_rayane	Rayane, Educação Física. Faço entrega de bicicleta no sábado. Celular de 2018, tela trincada, e o plano acaba todo dia 20.
+intermissoes/startup/mentoria.rpy	34	st_qualidade	Oxe, perfeito. Vocês usam o celular de jeitos que ninguém na mesa da GranaGo usa.
+intermissoes/startup/mentoria.rpy	35	st_qualidade	Primeiro, o combinado: um teste curto toda semana, uns vinte minutos. Vocês usam o app, a gente observa.
+intermissoes/startup/mentoria.rpy	36	st_qualidade	Segundo: antes de cada teste, um termo simples. Diz o que a gente observa, que só a tela é gravada, nunca o rosto, e que os gastos são de mentira.
+intermissoes/startup/mentoria.rpy	37	st_qualidade	Terceiro: dá pra parar quando quiser, sem explicar por quê.
+intermissoes/startup/mentoria.rpy	39	st_npc_rayane	Tem camisa?
+intermissoes/startup/mentoria.rpy	40	st_qualidade	...Não tem camisa.
+intermissoes/startup/mentoria.rpy	42	st_npc_rayane	Ainda.
+intermissoes/startup/mentoria.rpy	45	st_qualidade	Viu, [player_name]? Três aparelhos, três jeitos de ter internet, um leitor de tela. Gente diferente acha problema diferente.
+intermissoes/startup/mentoria.rpy	46	st_qualidade	Agora a regra de ouro. Essa é pra você.
+intermissoes/startup/mentoria.rpy	47	st_qualidade	Durante o teste, a gente não ajuda. Se alguém travar, você anota onde travou. Não aponta o botão.
+intermissoes/startup/mentoria.rpy	50	st_npc_joana	Nem se eu xingar o app?
+intermissoes/startup/mentoria.rpy	51	st_qualidade	Principalmente se você xingar o app. Xingamento é dado.
+intermissoes/startup/mentoria.rpy	53	st_estudante	Égua, isso precisa de um nome. Tipo assim: Clube das Testers.
+intermissoes/startup/mentoria.rpy	56	st_npc_rayane	Clube precisa de camisa.
+intermissoes/startup/mentoria.rpy	57	st_estudante	E a Joana acha erro até em placa de ônibus. Imagina em app.
+intermissoes/startup/mentoria.rpy	60	st_qualidade	Clube das Testers, então. Sem camisa. O primeiro teste é no próximo encontro.
+intermissoes/startup/mentoria.rpy	62	st_qualidade	E você, [player_name], toma um suco antes de ir. Observar cansa mais do que parece.
+intermissoes/startup/mentoria.rpy	83	st_qualidade	Hoje o cronômetro é seu, [player_name]. Cinco tarefas, uma pessoa de cada vez. Eu leio, você marca o tempo e anota onde travou.
+intermissoes/startup/mentoria.rpy	84	st_qualidade	E elas pensam em voz alta. Tudo que passar pela cabeça, falado.
+intermissoes/startup/mentoria.rpy	95	st_npc_rayane	É aqui?
+intermissoes/startup/mentoria.rpy	99	st_npc_rayane	Acho que é arrastando. Tô arrastando... não vai.
+intermissoes/startup/mentoria.rpy	100	st_qualidade	(baixinho) Isso. Devolver a pergunta. A tarefa é dela.
+intermissoes/startup/mentoria.rpy	103	st_npc_rayane	Aqui? Ah, tá. Vou tentar.
+intermissoes/startup/mentoria.rpy	105	st_qualidade	(baixinho) Oxe. Agora a gente nunca vai saber se ela acharia sem ajuda.
+intermissoes/startup/mentoria.rpy	106	st_qualidade	Tudo bem, acontece com todo mundo. Anota \"precisou de ajuda\". Da próxima vez, devolve: \"o que você acha?\"
+intermissoes/startup/mentoria.rpy	112	st_npc_joana	O leitor disse \"salvo\". Salvo onde? No celular? No servidor? No além?
+intermissoes/startup/mentoria.rpy	114	st_qualidade	Agora o relato. Nada de \"foi confuso\". Com número.
+intermissoes/startup/mentoria.rpy	121	st_qualidade	Cadê a evidência? Tá aqui: três de três.
+intermissoes/startup/mentoria.rpy	122	st_qualidade	Repara que ninguém disse que o app é ruim. Elas mostraram onde ele não fala a língua delas.
+intermissoes/startup/mentoria.rpy	126	st_npc_rayane	Isso conta como camisa?
+intermissoes/startup/mentoria.rpy	127	st_qualidade	Conta como relatório. É melhor que camisa.
+intermissoes/startup/mentoria.rpy	148	st_npc_joana	Hoje eu mostro como eu uso. Vocês só escutam. Aviso logo: eu ouço no dobro da velocidade.
+intermissoes/startup/mentoria.rpy	151	st_npc_joana	Se for na velocidade normal, eu durmo.
+intermissoes/startup/mentoria.rpy	155	st_npc_joana	Imagem de quê? Se é a categoria, diz a categoria. Alimentação. Transporte. Não é segredo.
+intermissoes/startup/mentoria.rpy	160	st_npc_joana	Botão. Botão do quê? Eu vou apagar qual gasto? O almoço? A conta inteira?
+intermissoes/startup/mentoria.rpy	162	st_npc_joana	Eu não preciso de app especial. Preciso que o botão diga o nome.
+intermissoes/startup/mentoria.rpy	165	st_qualidade	Anotado. Isso vai pra definição de pronto: nenhum botão sai sem nome que o leitor fale. Na semana que vem eu levo pra equipe.
+intermissoes/startup/mentoria.rpy	167	st_qualidade	Anotado. Hoje cedo eu levei isso pra definição de pronto. Agora tenho a prova, com a sua voz.
+intermissoes/startup/mentoria.rpy	172	st_npc_joana	Viu? Quando o botão diz o nome, eu nem lembro que existe leitor de tela.
+intermissoes/startup/mentoria.rpy	174	st_npc_joana	Eu não preciso de app especial. Preciso que o botão diga o nome. Esse aprendeu. O ícone da categoria, ainda não.
+intermissoes/startup/mentoria.rpy	176	st_qualidade	Anotado pra próxima versão: a categoria com nome, igual à lixeira.
+intermissoes/startup/mentoria.rpy	177	st_qualidade	Primeiro: o rótulo diz a ação e o objeto. \"Excluir Almoço, R$ 20\", não \"lixeira\".
+intermissoes/startup/mentoria.rpy	178	st_qualidade	Segundo: nada só por ícone, nada só por cor. Terceiro: botão grande, que dá pra acertar com o polegar no ônibus.
+intermissoes/startup/mentoria.rpy	179	st_qualidade	Quarto: a ordem de leitura segue a ordem da tela. Se o leitor pula do topo para o rodapé, a pessoa se perde.
+intermissoes/startup/mentoria.rpy	181	st_npc_joana	E quinto: testa com quem usa. Simulador não pega ônibus lotado.
+intermissoes/startup/mentoria.rpy	183	st_qualidade	Oxe, o quinto é o melhor. Vou roubar.
+intermissoes/startup/mentoria.rpy	207	st_npc_rayane	Gente, esse é o Ítalo, meu primo. Veio do interior pra matrícula de Engenharia. Nunca usou app de finanças.
+intermissoes/startup/mentoria.rpy	211	st_npc_italo	Eu anoto num caderno. Quando lembro.
+intermissoes/startup/mentoria.rpy	212	st_qualidade	Perfeito. As mesmas cinco tarefas. Primeiro uso é outro teste.
+intermissoes/startup/mentoria.rpy	216	st_npc_italo	Achei que o mais era pra pôr dinheiro. Tipo depósito.
+intermissoes/startup/mentoria.rpy	219	st_npc_italo	Total do mês? Total de quê? Cadê o saldo?
+intermissoes/startup/mentoria.rpy	222	st_qualidade	A gente reescreve a tarefa com as palavras dele. Ítalo: quanto você já gastou neste mês?
+intermissoes/startup/mentoria.rpy	224	st_qualidade	A gente escreveu a tarefa com as nossas palavras. Quem chega não conhece as nossas palavras.
+intermissoes/startup/mentoria.rpy	227	st_npc_rayane	E ele achou três problemas que a gente nem vê mais.
+intermissoes/startup/mentoria.rpy	228	st_qualidade	Com cinco pessoas você já vê a maioria dos problemas. Não precisa de cem. Precisa de gente diferente.
+intermissoes/startup/mentoria.rpy	231	st_estudante	E hoje foi o primeiro dia de aula. Vocês viram? O bandejão abriu às 11h30 e a fila foi até a escada.
+intermissoes/startup/mentoria.rpy	233	st_npc_rayane	Todo mundo lançou o almoço no mesmo minuto. Eu vi três celulares do meu lado com o GranaGo aberto.
+intermissoes/startup/mentoria.rpy	235	st_estudante	Agora imagina o primeiro dia de aula. O bandejão abre às 11h30 e a fila vai até a escada.
+intermissoes/startup/mentoria.rpy	237	st_npc_rayane	E todo mundo lança o almoço no mesmo minuto, na saída do caixa. Eu faço isso. Todo mundo faz.
+intermissoes/startup/mentoria.rpy	240	st_npc_italo	Eu vou fazer também, então. Agora que eu sei onde fica o \"quanto gastei\".
+intermissoes/startup/mentoria.rpy	242	st_qualidade	Anota, [player_name]: comportamento coletivo. Mil pessoas fazendo a mesma coisa ao mesmo tempo.
+intermissoes/startup/mentoria.rpy	243	st_qualidade	Uso de verdade tem horário. Teste que ignora o horário testa um app que ninguém usa.
+intermissoes/startup/mentoria.rpy	246	st_npc_italo	Posso voltar no próximo? Gostei de errar de propósito.
+intermissoes/startup/mentoria.rpy	249	st_npc_rayane	Ele quer a camisa.
+intermissoes/startup/mentoria.rpy	272	st_npc_rayane	Mandei no grupo do clube agora há pouco: \"o app bugou\".
+intermissoes/startup/mentoria.rpy	273	st_qualidade	Oxe. Bugou como?
+intermissoes/startup/mentoria.rpy	276	st_npc_rayane	Bugou, ué. Bugou bugado.
+intermissoes/startup/mentoria.rpy	278	st_qualidade	[player_name], mostra pra ela a receita.
+intermissoes/startup/mentoria.rpy	280	st_qualidade	Primeiro, o que você fez. Segundo, o que aconteceu. Terceiro, o que esperava. O resto ajuda o Davi a chegar no mesmo lugar.
+intermissoes/startup/mentoria.rpy	283	st_npc_rayane	\"Celular de 2018, teclado sem vírgula. Digitei 4.50 no bandejão. Salvou R$ 450,00. Esperava R$ 4,50. Acontece sempre que uso ponto.\"
+intermissoes/startup/mentoria.rpy	284	st_estudante	Égua. Tá melhor que os relatórios da minha monitoria.
+intermissoes/startup/mentoria.rpy	286	st_qualidade	Agora o Davi consegue repetir sem te ligar. É isso que faz um relato servir: quem não estava lá chega no mesmo lugar.
+intermissoes/startup/mentoria.rpy	294	st_mobile	(mensagem) Pô, reproduzi de primeira! Teclado sem vírgula, o ponto vira separador de milhar. 4.50 vira 450,00.
+intermissoes/startup/mentoria.rpy	295	st_mobile	(mensagem) Vai pra fila com prioridade. E se a Bia digitou 4.5, virou 45: acho que isso explica aquele R$ 45 dela na inspeção. Valeu, clube!
+intermissoes/startup/mentoria.rpy	300	st_qualidade	Viu? Bug com passo a passo é bug pela metade.
+intermissoes/startup/mentoria.rpy	302	st_npc_rayane	Eu achei um bug. Eu. Com um celular de 2018.
+intermissoes/startup/mentoria.rpy	306	st_npc_joana	Achou porque seu celular é de 2018. É uma qualidade, não um defeito.
+intermissoes/startup/mentoria.rpy	308	st_qualidade	Bia, a partir de hoje quem coordena o clube é você.
+intermissoes/startup/mentoria.rpy	310	st_estudante	Eu? Tipo assim... eu?
+intermissoes/startup/mentoria.rpy	311	st_qualidade	Primeiro: vocês acham o que eu não acho. Segundo: vocês sabem relatar. Terceiro: eu vou continuar aparecendo, que eu gosto do suco.
+intermissoes/startup/mentoria.rpy	313	st_estudante	Então eu cuido do caderno. E a Rayane cuida da camisa.
+intermissoes/startup/mentoria.rpy	316	st_npc_rayane	FINALMENTE.
+intermissoes/startup/retornos_pessoas.rpy	7	st_npc_italo	Voltei. A [NOME_ST_NPC_RAYANE] disse que aqui pode errar de propósito. Na Engenharia ainda não me deram essa opção.
+intermissoes/startup/retornos_pessoas.rpy	10	st_npc_italo	Lançar um almoço e dizer quanto eu gastei no mês, igual da outra vez?
+intermissoes/startup/retornos_pessoas.rpy	14	st_npc_italo	Eu lembro que o mais era gasto, não depósito. Mas lembro porque a gente conversou. Um calouro que chegar hoje vai pensar o quê?
+intermissoes/startup/retornos_pessoas.rpy	18	st_npc_italo	Então não coloca que todo mundo entende só porque eu consegui agora. Eu treinei.
+intermissoes/startup/retornos_pessoas.rpy	21	st_npc_italo	Eu comprei o almoço. Quero guardar quanto foi e conferir quanto já saiu neste mês. Sem adivinhar o nome de cada botão.
+intermissoes/startup/retornos_pessoas.rpy	24	st_npc_italo	Se quiser testar com outro calouro, eu pergunto se alguém topa. Sem mandar minhas contas para o grupo, combinado?
+intermissoes/startup/retornos_pessoas.rpy	27	st_npc_italo	Guarda o resto para outro dia. Testar com sono só prova que a gente está com sono.
+intermissoes/startup/retornos_pessoas.rpy	29	st_npc_italo	Agora falta decidir a camisa do clube. Essa tarefa eu faço sem cronômetro.
+intermissoes/startup/s01.rpy	15	st_mentora	Sexta, três da tarde, e a semana já rendeu. Aqui a tarde de sexta é livre: cada um escolhe onde pôr o tempo.
+intermissoes/startup/s01.rpy	17	st_mentora	Esse é o mapa. Cada lugar mostra quem está lá e o que dá para fazer. Toda ação custa minutos, e o relógio não volta.
+intermissoes/startup/s01.rpy	18	st_mentora	Ajudar alguém e observar gente usando o app cansam mais. Sua energia fica embaixo do relógio. Descansar também é escolha, viu?
+intermissoes/startup/s01.rpy	19	st_mentora	Às vezes você vai ver alguma coisa que vira pista. Ela pode ajudar numa conversa mais para frente.
+intermissoes/startup/s01.rpy	22	st_mentora	E o mais importante: nada aqui é obrigatório para aprender. O que precisa, a gente faz junto durante a semana. Isso aqui é o seu tempo.
+intermissoes/startup/s01.rpy	23	st_mentora	Hoje são duas horas. Não dá para fazer tudo. Escolher já é metade do trabalho.
+intermissoes/startup/s01.rpy	97	st_mobile	Pô, chegou na hora certa. Deixa eu te apresentar a equipe de verdade.
+intermissoes/startup/s01.rpy	98	st_mobile	Esse grandão é o Foguete. Abre tudo em meio segundo. O do meio é o Tartaruga. Chega lá, mas sem pressa.
+intermissoes/startup/s01.rpy	100	st_mobile	E esse aqui é o Tijolo. Pesado, lento, pouca memória. É o modelo que mais aparece nas avaliações do beta.
+intermissoes/startup/s01.rpy	101	st_mobile	Quem conferiu foi a [NOME_ST_QUALIDADE]. Ela leu as avaliações uma por uma e anotou o aparelho de cada pessoa.
+intermissoes/startup/s01.rpy	104	st_mobile	Então, mano: o Tijolo é meu chefe. Se ele aprova, ninguém reclama.
+intermissoes/startup/s01.rpy	106	st_mobile	Viu? Cinco segundos. No Foguete, eu nem teria percebido.
+intermissoes/startup/s01.rpy	107	st_mobile	E antes que você pergunte: não, eles não descansam no fim de semana.
+intermissoes/startup/s01.rpy	108	st_mobile	Celular de teste não tira férias. No máximo, tira print.
+intermissoes/startup/s01.rpy	118	st_mobile	Quer ajudar de verdade? Fechou. Primeiro passo: rodar o projeto no seu notebook. Todo mundo sofre nessa parte.
+intermissoes/startup/s01.rpy	124	st_mobile	Rodou? Agora o passeio. Lança um gasto de teste e toca em Salvar. A gente segue o caminho dele.
+intermissoes/startup/s01.rpy	125	st_mobile	Você toca em Salvar, o app grava no celular, manda para a nuvem, a lista lê de novo e o total soma tudo.
+intermissoes/startup/s01.rpy	126	st_mobile	Cinco paradas. Todo gasto passa por todas. Quando o total erra, alguma delas falhou.
+intermissoes/startup/s01.rpy	128	st_mobile	Pois é. Três. Um testa se o app abre. Outro, se o login aparece.
+intermissoes/startup/s01.rpy	129	st_mobile	O terceiro eu nem lembro. Tá na lista de coisas que dão vergonha.
+intermissoes/startup/s01.rpy	131	st_mobile	Bora para o seu primeiro commit? Achei uma coisa do seu tamanho.
+intermissoes/startup/s01.rpy	134	st_mobile	Pronto, você já está no histórico do GranaGo. Agora roda de novo para conferir.
+intermissoes/startup/s01.rpy	137	st_mobile	Repara no que aconteceu: seis minutos para ver uma letra mudar.
+intermissoes/startup/s01.rpy	138	st_mobile	Agora imagina isso a cada ajuste. Seis minutos pra ver uma vírgula mudar.
+intermissoes/startup/s01.rpy	139	st_mobile	Por isso a gente testa antes, e não no olho. Teste roda em segundos. O olho cansa.
+intermissoes/startup/s01.rpy	141	st_mobile	Valeu pela tarde. Quando aquela pasta tiver mais de três arquivos, o primeiro brinde é seu.
+intermissoes/startup/s01.rpy	154	st_techlead	Presente da minha primeira equipe, em 1998. Sistema de folha de pagamento, servidor numa sala sem janela.
+intermissoes/startup/s01.rpy	155	st_techlead	É a única coisa daquela época que nunca deu bug.
+intermissoes/startup/s01.rpy	157	st_techlead	E você? Já entendeu como o GranaGo funciona por dentro? Me explica.
+intermissoes/startup/s01.rpy	160	st_techlead	O gasto nasce aqui, no celular. Vai para a nuvem quando tem sinal. Mora no banco.
+intermissoes/startup/s01.rpy	161	st_techlead	Quando alguma coisa dá errado, a pergunta é sempre a mesma: em qual seta ele se perdeu?
+intermissoes/startup/s01.rpy	162	st_techlead	Tenta desenhar num guardanapo. Se não couber, vê o que ainda está confuso.
+intermissoes/startup/s01.rpy	174	st_mentora	Senta aí. Quer ver meu sistema? É bem sofisticado, viu?
+intermissoes/startup/s01.rpy	178	st_mentora	Coral é dúvida de usuário. Amarelo é dúvida técnica. Verde é \"já sei\". Quanto mais verde na parede, melhor a semana.
+intermissoes/startup/s01.rpy	180	st_mentora	Me conta: qual foi a sua dúvida da semana? Aquela que ficou martelando.
+intermissoes/startup/s01.rpy	182	st_mentora	Essa é das boas. Ninguém aqui sabe responder ainda, só tem palpite.
+intermissoes/startup/s01.rpy	184	st_mentora	Ótima. A gente só tem as reclamações. Ninguém viu acontecer ainda.
+intermissoes/startup/s01.rpy	186	st_mentora	Essa é a pergunta do meu trabalho inteiro. Bom começo.
+intermissoes/startup/s01.rpy	190	st_mentora	Segunda tem entrevista com uma estudante do beta. Leva esse post-it.
+intermissoes/startup/s01.rpy	191	st_mentora	Dúvida anotada vira pergunta de entrevista. Dúvida só lembrada some na sexta.
+intermissoes/startup/s01.rpy	203	st_mentora	Estudando o quadro? Só uma dica, sem dar a resposta.
+intermissoes/startup/s01.rpy	205	st_mentora	Repara quantos cartões estão parados esperando alguém.
+intermissoes/startup/s01.rpy	217	st_qualidade	Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu dei risada sozinha aqui na mesa.
+intermissoes/startup/s01.rpy	218	st_qualidade	Eu guardo as mais estranhas nesse caderninho. Já são vinte e três.
+intermissoes/startup/s01.rpy	221	st_qualidade	Mas tem um jogo aí, viu? Em cada queixa, tenta achar o verbo. O que a pessoa queria fazer e não conseguiu?
+intermissoes/startup/s01.rpy	222	st_qualidade	Primeiro, ache o verbo. \"Meu total está errado\" esconde \"conferir\". Ela queria conferir o mês e não conseguiu.
+intermissoes/startup/s01.rpy	223	st_qualidade	Segundo, pergunte quando foi. Queixa sem dia é nuvem. Queixa com dia vira caso.
+intermissoes/startup/s01.rpy	227	st_qualidade	Oxe, rápido. E o \"quando\"? Não diz. Então essa vai para a pilha das que a gente precisa perguntar.
+intermissoes/startup/s01.rpy	228	st_qualidade	Agora me diz: qual é o verbo de \"o app me julgou pelo café\"?
+intermissoes/startup/s01.rpy	239	st_ceo	...e por isso o GranaGo vai ser o app de dinheiro de um milhão de estudantes! Obrigado!
+intermissoes/startup/s01.rpy	240	st_ceo	Ah! [player_name]! Plateia de verdade, finalmente. Os vasos não reagem muito.
+intermissoes/startup/s01.rpy	242	st_ceo	Três minutos de pitch. Diz com sinceridade: o que ficou na cabeça?
+intermissoes/startup/s01.rpy	244	st_ceo	Ótimo! Número redondo gruda. Era essa a ideia!
+intermissoes/startup/s01.rpy	248	st_ceo	Ai. Justo. Muito justo. Eu falo de mercado antes de falar de quem usa.
+intermissoes/startup/s01.rpy	250	st_ceo	Sério? Essa parte dura quinze segundos! Talvez devesse durar mais.
+intermissoes/startup/s01.rpy	253	st_ceo	Sabe meu primeiro investidor? Disse não em quatro minutos. Cronometrados.
+intermissoes/startup/s01.rpy	254	st_ceo	Ele fez uma pergunta só: quem voltava a usar o app. Eu fiquei olhando para ele, sorrindo, sem número nenhum.
+intermissoes/startup/s01.rpy	256	st_ceo	Ele perguntou quem voltava a usar. Eu não sabia. Nunca mais vou não saber!
+intermissoes/startup/s02.rpy	22	st_techlead	Chegou numa boa hora. Veja bem: estou começando uma coisa que devia ter começado há um ano.
+intermissoes/startup/s02.rpy	26	st_techlead	Uma página por decisão. Quatro partes: o contexto, as opções, a escolhida e o que a gente perde com ela.
+intermissoes/startup/s02.rpy	27	st_techlead	Essa última ninguém escreve. E é a mais importante.
+intermissoes/startup/s02.rpy	28	st_techlead	Tenho três decisões antigas para passar a limpo. Eu conto, você pergunta, você escreve. Topa?
+intermissoes/startup/s02.rpy	30	st_techlead	Contexto: equipe pequena, dinheiro curto, uso concentrado no almoço. Servidor ligado de madrugada é luz acesa em casa vazia.
+intermissoes/startup/s02.rpy	31	st_techlead	O que a gente perde: depois de um tempo parada, a função precisa acordar. A primeira chamada demora mais.
+intermissoes/startup/s02.rpy	34	st_techlead	Contexto: estudante anda de ônibus, entra em túnel, almoça em subsolo. Sem isso, metade dos gastos nem seria lançada.
+intermissoes/startup/s02.rpy	35	st_techlead	O que a gente perde: dois lugares guardando o mesmo dado. Cada vez que eles discordam, alguém precisa decidir quem tem razão.
+intermissoes/startup/s02.rpy	39	st_techlead	Contexto... hum.
+intermissoes/startup/s02.rpy	41	st_techlead	[NOME_ST_MOBILE], por que a gente escolheu React Native?
+intermissoes/startup/s02.rpy	44	st_mobile	Pô, achei que tinha sido ideia sua.
+intermissoes/startup/s02.rpy	48	st_techlead	Viu? Decisão sem registro vira lenda.
+intermissoes/startup/s02.rpy	49	st_techlead	Provavelmente foi uma boa escolha. Mas hoje ninguém sabe dizer por quê. Então ninguém sabe dizer quando ela deixa de ser boa.
+intermissoes/startup/s02.rpy	51	st_techlead	Obrigado. Isso aqui não é burocracia, é obra com planta. Quem vier reformar sabe onde passa o cano.
+intermissoes/startup/s02.rpy	52	st_techlead	Guarda essa planta. Daqui a seis meses pode ser você procurando o cano.
+intermissoes/startup/s02.rpy	60	st_techlead	Então. Como foi a entrevista com a [NOME_ST_ESTUDANTE]?
+intermissoes/startup/s02.rpy	65	st_techlead	Uma pergunta só. Ela disse a hora?
+intermissoes/startup/s02.rpy	67	st_techlead	Hum. Não tem problema. Ela contou o que importava para ela.
+intermissoes/startup/s02.rpy	68	st_techlead	Mas repara: história boa tem hora e lugar. Bug também.
+intermissoes/startup/s02.rpy	70	st_techlead	Na cozinha é igual. \"O molho azedou\" não ajuda ninguém. \"Azedou na quarta, depois que trocaram o fornecedor\" já é meio caminho.
+intermissoes/startup/s02.rpy	72	st_techlead	Se um bug desses já aconteceu com você, guarda a hora. Eu vou querer saber.
+intermissoes/startup/s02.rpy	82	st_mobile	Quer ouvir uma história de terror? Meu primeiro bug em produção.
+intermissoes/startup/s02.rpy	85	st_mobile	Primeiro app que eu publiquei, um controle de mesada. Gasto lançado às 23h50 aparecia no dia seguinte.
+intermissoes/startup/s02.rpy	86	st_mobile	Passei dois dias procurando. Era o fuso. O servidor estava em outro horário, e dez minutos viravam um dia inteiro.
+intermissoes/startup/s02.rpy	87	st_mobile	Até hoje eu confiro horário três vezes. Fuso horário? Pra mim é confuso horário.
+intermissoes/startup/s02.rpy	89	st_mobile	Mano, o tempo é o pior inimigo do programador. Fuso, relógio e prazo.
+intermissoes/startup/s02.rpy	91	st_mobile	Amanhã tem a partida online. O link já está no seu celular.
+intermissoes/startup/s02.rpy	94	st_mobile	Mudando de assunto: sábado tem partida online de novo. A vaga continua aberta, hein?
+intermissoes/startup/s02.rpy	96	st_mobile	Fechou. Se não aparecer, eu digo pro time que você estava descansando. É a única desculpa que a [NOME_ST_QUALIDADE] aceita.
+intermissoes/startup/s02.rpy	106	st_ceo	Call com o fundo. Quarenta minutos! Falei \"tração\" umas dez vezes. Acho que é recorde.
+intermissoes/startup/s02.rpy	108	st_ceo	Posso te perguntar uma coisa? Sem filtro.
+intermissoes/startup/s02.rpy	109	st_ceo	O que a [NOME_ST_ESTUDANTE] achou de mim? Na entrevista. Eu falei de Open Finance e ela fez uma cara...
+intermissoes/startup/s02.rpy	111	st_ceo	É. Eu imaginei.
+intermissoes/startup/s02.rpy	112	st_ceo	Sabe por que eu falo desse jeito? \"Tração\", \"engajamento\", \"escala\". É a língua do fundo. Se eu não falo, eles não escutam.
+intermissoes/startup/s02.rpy	115	st_ceo	Mas quando fecho o olho, penso na minha mãe contando moeda na mesa da cozinha, no fim do mês.
+intermissoes/startup/s02.rpy	116	st_ceo	Talvez eu devesse contar isso pra [NOME_ST_ESTUDANTE]. Dez segundos de mãe valem mais que cem slides!
+intermissoes/startup/s02.rpy	141	st_mentora	Senta aqui. Estou relendo a parte da discussão. Você lembra de algo que eu não anotei?
+intermissoes/startup/s02.rpy	145	st_mentora	Isso. Repara que os dois brigavam por solução. Um queria importar do banco. A outra queria apagar o gasto repetido.
+intermissoes/startup/s02.rpy	146	st_mentora	Quando duas pessoas brigam por solução, eu volto pro problema. Ninguém briga pelo problema.
+intermissoes/startup/s02.rpy	147	st_mentora	E repito com as palavras da pessoa, não com as minhas. \"Você quer abrir o app e confiar no número.\" Pronto: os dois concordam.
+intermissoes/startup/s02.rpy	149	st_mentora	Aprendi isso no banco, atendendo cliente bravo. Me conta: o que você teria feito?
+intermissoes/startup/s02.rpy	151	st_mentora	Todo mundo tenta, na primeira vez. A gente não convence ninguém. A gente acha o que os dois já querem.
+intermissoes/startup/s02.rpy	160	st_estudante	Oi! Senta. Já almocei: bandejão, R$ 4,50, lançado e conferido.
+intermissoes/startup/s02.rpy	164	st_estudante	Minha avó mora na beira do Rio Negro. Lá, sinal de celular é luxo. Pega num canto do quintal, se não chover.
+intermissoes/startup/s02.rpy	165	st_estudante	Ela anota tudo no papel: o que vendeu, o que comprou, quem ficou devendo. Eu cresci vendo.
+intermissoes/startup/s02.rpy	166	st_estudante	Quando vim estudar no Rio, trouxe o costume. Tipo assim: o caderno nunca ficou sem sinal.
+intermissoes/startup/s02.rpy	169	st_estudante	Presente dela. Disse que boto encanta gente. Eu disse que ia encantar o professor de Cálculo.
+intermissoes/startup/s02.rpy	170	st_estudante	Égua, não funcionou ainda. Mas faltam duas provas.
+intermissoes/startup/s02.rpy	179	st_qualidade	Chegou na hora. A [NOME_ST_ESTUDANTE] topou que a gente observe a tarde dela por aqui. Eu pedi antes, ela sabe de tudo.
+intermissoes/startup/s02.rpy	180	st_qualidade	Primeiro: a gente olha a tela, não o rosto, e não filma nada. Segundo: ela pode mandar a gente embora quando quiser.
+intermissoes/startup/s02.rpy	182	st_qualidade	Terceiro, o mais difícil: a gente não ajuda. Nem um dedinho apontando.
+intermissoes/startup/s02.rpy	197	st_estudante	E aí? Fui uma boa cobaia?
+intermissoes/startup/s02.rpy	198	st_qualidade	Cobaia não. Especialista no próprio uso. É diferente.
+intermissoes/startup/s02.rpy	201	st_estudante	Ah. Nem percebi que fiz isso.
+intermissoes/startup/s02.rpy	202	st_estudante	Depois do almoço duplicado, toda vez que eu desisto eu confiro se nada mudou.
+intermissoes/startup/s02.rpy	203	st_estudante	Tipo assim: eu cancelei. Mas será que o app fez o que eu mandei? Prefiro olhar.
+intermissoes/startup/s02.rpy	206	st_qualidade	Ninguém conta isso numa entrevista.
+intermissoes/startup/s02.rpy	217	st_qualidade	Já provou o bandejão? R$ 4,50 com suco. Oxe, melhor negócio do Rio.
+intermissoes/startup/s02.rpy	218	st_qualidade	Arroz, feijão, farofa e uma carne que muda de nome todo dia. Eu venho até sem motivo.
+intermissoes/startup/s02.rpy	221	st_qualidade	A parte difícil não é ver. É ficar quieta quando a pessoa erra.
+intermissoes/startup/s02.rpy	222	st_qualidade	Ela toca no botão errado, você sabe onde está o certo, e a mão coça.
+intermissoes/startup/s02.rpy	223	st_qualidade	Se eu ajudo, eu aprendo como eu uso o app. Não como ela usa.
+intermissoes/startup/s02.rpy	226	st_qualidade	Primeiro: sentar longe o bastante. Segundo: ter um caderno, para a mão ficar ocupada. Terceiro: comer devagar, que aí a boca também fica.
+intermissoes/startup/s03.rpy	23	st_mobile	O pareamento dessa semana foi bom, hein? Rendeu mais do que eu sozinho numa semana inteira.
+intermissoes/startup/s03.rpy	26	st_mobile	Quando você navega, eu erro menos. Quando eu navego, você pergunta mais. Todo mundo ganha.
+intermissoes/startup/s03.rpy	27	st_mobile	Você fez umas três perguntas que eu fingi que sabia responder. Fui pesquisar. Agora eu sei de verdade.
+intermissoes/startup/s03.rpy	29	st_mobile	Posso te contar um segredo? Meu sonho é fazer um jogo. De ritmo. Sobre pegar ônibus.
+intermissoes/startup/s03.rpy	30	st_mobile	Você corre no compasso da música, e o motorista fecha a porta no contratempo. Errou a batida, perdeu o ônibus: vinte minutos de tela preta.
+intermissoes/startup/s03.rpy	31	st_mobile	Realismo, mano. A fase \"Botafogo às seis da tarde\" é o chefão.
+intermissoes/startup/s03.rpy	33	st_mobile	Fechou, entrou na lista. O jogo ainda não tem uma linha de código. Mas já tem sete nomes. Prioridades!
+intermissoes/startup/s03.rpy	42	st_mentora	Viu o post-it sozinho no quadro? \"E se ela excluir sem internet?\" Foi o [NOME_ST_MOBILE] que perguntou.
+intermissoes/startup/s03.rpy	44	st_mentora	Eu tenho um palpite. Mas não vou chutar a resposta dele.
+intermissoes/startup/s03.rpy	45	st_mentora	Quem sabe como o gasto anda entre o celular e a nuvem é o [NOME_ST_TECHLEAD]. Ele está olhando os registros. A gente espera.
+intermissoes/startup/s03.rpy	47	st_mentora	Atrasa um pouco. Mas pergunta aberta não é falha.
+intermissoes/startup/s03.rpy	48	st_mentora	Falha é chutar a resposta e esquecer que chutou. Aí a gente constrói em cima de palpite e descobre no lançamento.
+intermissoes/startup/s03.rpy	51	st_mentora	Por isso a coluna existe: a dúvida fica à vista até alguém responder de verdade.
+intermissoes/startup/s03.rpy	52	st_mentora	Bora? Me ajuda a reler esse critério. Tem um \"rápido\" escondido aqui que a [NOME_ST_QUALIDADE] vai pegar.
+intermissoes/startup/s03.rpy	66	st_techlead	Achei uma coisa no registro daquele minuto.
+intermissoes/startup/s03.rpy	68	st_techlead	Não vou contar. Veja bem: não é mistério de propósito.
+intermissoes/startup/s03.rpy	69	st_techlead	Se eu contar, você imagina. Se eu mostrar, você vê. Segunda, com o [NOME_ST_MOBILE] e três celulares, eu te mostro.
+intermissoes/startup/s03.rpy	72	st_techlead	Bug se mostra reproduzindo, não contando.
+intermissoes/startup/s03.rpy	73	st_techlead	É como provar o molho antes de servir. Ninguém confia no cozinheiro que diz \"tá bom, eu acho\".
+intermissoes/startup/s03.rpy	74	st_techlead	A colher vai na panela, e todo mundo prova junto.
+intermissoes/startup/s03.rpy	76	st_techlead	E obrigado pelo horário. Sem ele, eu estaria procurando agulha num palheiro de três semanas.
+intermissoes/startup/s03.rpy	98	st_ceo	Lição de casa! Segunda reunião com o fundo chegando. Dessa vez eu vou entrar sabendo os números.
+intermissoes/startup/s03.rpy	101	st_ceo	Olha esse capítulo: métricas de vaidade. Número que sobe, fica lindo no slide e não diz nada sobre o negócio.
+intermissoes/startup/s03.rpy	102	st_ceo	Downloads. Cadastros. Seguidores. Eu tinha os três no meu pitch. Em destaque!
+intermissoes/startup/s03.rpy	103	st_ceo	Sublinhei a palavra \"vaidade\" três vezes. Acho que o livro tava falando comigo!
+intermissoes/startup/s03.rpy	105	st_ceo	Pois é. Ainda não sei. Tô no capítulo quatro de doze.
+intermissoes/startup/s03.rpy	107	st_ceo	Mas uma coisa eu já aprendi: número bonito no slide não paga o almoço de ninguém. A Bia ia gostar dessa frase!
+intermissoes/startup/s03.rpy	108	st_ceo	Próximo capítulo: \"Como não se apaixonar pelo próprio gráfico\". Esse vai doer!
+intermissoes/startup/s03.rpy	119	st_estudante	Oi! Fala baixo, que aqui é minha sala de estudo. Ninguém desce pro subsolo, só eu e o ar-condicionado barulhento.
+intermissoes/startup/s03.rpy	120	st_estudante	Eu sou monitora de Cálculo, sabia? Explico derivada pra calouro duas vezes por semana.
+intermissoes/startup/s03.rpy	124	st_estudante	Tipo assim: a bolsa caiu faz vinte dias. Eram R$ 600. Hoje eu tenho R$ 120.
+intermissoes/startup/s03.rpy	125	st_estudante	Égua, derivada é só quanto o saldo tá mudando agora, em reais por dia. No meu caso, muda pra baixo. Isso eu entendo bem.
+intermissoes/startup/s03.rpy	126	st_estudante	Caiu R$ 480 em vinte dias: menos R$ 24 por dia, em média. Se começa a cair mais rápido, a derivada fica mais negativa. E eu me preocupo.
+intermissoes/startup/s03.rpy	128	st_estudante	Os calouros entendem na hora. Dinheiro ensina Cálculo melhor que muito livro.
+intermissoes/startup/s03.rpy	137	st_qualidade	A [NOME_ST_ESTUDANTE] chamou a gente pra descer. Como da outra vez: olha, anota e deixa ela mexer sozinha.
+intermissoes/startup/s03.rpy	144	st_estudante	Rayane, vou lançar os dois sucos agora, o meu e o seu. Depois a gente acerta.
+intermissoes/startup/s03.rpy	151	st_estudante	Égua, de novo.
+intermissoes/startup/s03.rpy	158	st_qualidade	Oxe. Se eu olhasse só a lista, ia achar que os sucos também estavam errados.
+intermissoes/startup/s03.rpy	159	st_estudante	Os sucos tão certos. Um é meu, outro da Rayane. Só sei disso porque eu lembro.
+intermissoes/startup/s03.rpy	160	st_estudante	Tipo assim: na lista, um suco é igual ao outro. Quem lembra a diferença é o caderno.
+intermissoes/startup/s03.rpy	172	st_qualidade	Percebeu? É forró. O pé não esquece.
+intermissoes/startup/s03.rpy	175	st_qualidade	Em Campina Grande, o São João é o maior do mundo. A gente fala isso sem modéstia nenhuma.
+intermissoes/startup/s03.rpy	176	st_qualidade	Com quinze anos, eu organizei a quadrilha da escola. Trinta pares, um sanfoneiro e uma professora de Geografia gritando \"anarriê\".
+intermissoes/startup/s03.rpy	177	st_qualidade	Foi ali que eu aprendi a observar gente. Lá da frente, você vê tudo: quem sabe o passo, quem copia o vizinho, quem finge.
+intermissoes/startup/s03.rpy	179	st_qualidade	Oxe, quem organiza quadrilha sabe testar fluxo: sempre tem um par que entra na hora errada.
+intermissoes/startup/s03.rpy	180	st_qualidade	E não adianta brigar com o par. Você muda a marcação para ele entrar certo da próxima vez.
+intermissoes/startup/s03.rpy	182	st_qualidade	Todo ano. Primeiro: tiro férias em junho. Segundo: ninguém marca reunião comigo. Terceiro: volto com dois quilos de queijo coalho.
+intermissoes/startup/s04.rpy	25	st_mobile	Chega aí. Tô montando o id único da fila. Olha que lindo.
+intermissoes/startup/s04.rpy	27	st_mobile	É tipo o número do pedido da pizza. Se a pizzaria recebe o pedido 42 duas vezes, ela não faz duas pizzas. Faz uma e fala “já tá saindo”.
+intermissoes/startup/s04.rpy	28	st_mobile	O servidor vai fazer igual. Mesmo id chegou de novo? Ignora e responde que já tem.
+intermissoes/startup/s04.rpy	30	st_mobile	Agora, assunto sério: a playlist da festa. Me dá uma sugestão, que a do Vinícius é só podcast de pitch.
+intermissoes/startup/s04.rpy	31	st_mobile	Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira. Talvez.
+intermissoes/startup/s04.rpy	35	st_mobile	Fechou. Entra logo depois do brinde. E só toca uma vez, prometo.
+intermissoes/startup/s04.rpy	50	st_ceo	Você chegou na hora certa! Faltam seis cadastros para mil. Seis!
+intermissoes/startup/s04.rpy	51	st_ceo	O post já está pronto, só falta o número virar. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?
+intermissoes/startup/s04.rpy	53	st_ceo	Você viu? Mil! Bateu às três em ponto, e eu ainda não parei de olhar o contador.
+intermissoes/startup/s04.rpy	54	st_ceo	O post sai daqui a pouco. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?
+intermissoes/startup/s04.rpy	58	st_ceo	Mais curto e mais verdadeiro. Detesto quando isso acontece. Fica assim!
+intermissoes/startup/s04.rpy	61	st_ceo	Mil! ...
+intermissoes/startup/s04.rpy	62	st_ceo	Tá, tá. Quantos voltam. Eu sei que a Lorena vai perguntar a mesma coisa daqui a pouco.
+intermissoes/startup/s04.rpy	63	st_ceo	Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!
+intermissoes/startup/s04.rpy	68	st_ceo	Mil! Bateu! Posta, posta, posta!
+intermissoes/startup/s04.rpy	71	st_ceo	Postado! Agora é pizza.
+intermissoes/startup/s04.rpy	81	st_mentora	Senta aqui um minuto, antes que o Vinícius me chame de novo pro post.
+intermissoes/startup/s04.rpy	82	st_mentora	Me conta: como foi negociar com ele na segunda? Por dentro, não o que ficou no documento.
+intermissoes/startup/s04.rpy	87	st_mentora	Investigar agora. O Otávio já marcou a primeira call com a instituição, terça de manhã.
+intermissoes/startup/s04.rpy	88	st_mentora	E a data nova da 1.0 o Vinícius vai conversar com o fundo. Ele mesmo pediu para ficar com essa parte.
+intermissoes/startup/s04.rpy	90	st_mentora	Base primeiro. E o protótipo do consentimento já tem dono: uma tarde do Davi, na semana que vem.
+intermissoes/startup/s04.rpy	91	st_mentora	O Vinícius já contou o acordo para o fundo do mesmo jeito que está aqui. Eu conferi.
+intermissoes/startup/s04.rpy	93	st_mentora	Acordo bom é aquele que os dois contam do mesmo jeito uma semana depois.
+intermissoes/startup/s04.rpy	94	st_mentora	Agora bora, que eu preciso tirar três exclamações daquele post.
+intermissoes/startup/s04.rpy	123	st_techlead	Vim antes do barulho. Lá em cima já estão testando o som.
+intermissoes/startup/s04.rpy	124	st_techlead	Minha filha diz que eu sou o único pai que sai de festa para descansar. Ela estuda Física em Niterói. Liga toda sexta para saber se o manjericão sobreviveu.
+intermissoes/startup/s04.rpy	126	st_techlead	Veja bem: manjericão é igual sistema em produção. Não pode ficar sem água, nem com água demais. E ninguém lembra dele até morrer.
+intermissoes/startup/s04.rpy	128	st_techlead	E pela sua cara, você também precisa de um modo econômico hoje. Ninguém aqui ganha medalha por ficar até o fim.
+intermissoes/startup/s04.rpy	131	st_techlead	Eu vou à festa, sim. Festa eu frequento como servidor: ligado, mas em modo econômico.
+intermissoes/startup/s04.rpy	145	st_estudante	Égua, olha isso. Metade da república baixou o app hoje. Sete pessoas, numa tarde.
+intermissoes/startup/s04.rpy	146	st_estudante	Eu mostrei o caderno, mostrei o total, contei do almoço duplicado e disse que vocês estão consertando.
+intermissoes/startup/s04.rpy	148	st_estudante	Agora eu tô com medo. Tipo assim: se duplicar pra elas, eu mudo de república.
+intermissoes/startup/s04.rpy	152	st_estudante	Então eu posso falar que tá chegando? Não vou prometer data. Aprendi com vocês.
+intermissoes/startup/s04.rpy	166	st_estudante	Vocês lançaram o lanche? É rapidinho, olha.
+intermissoes/startup/s04.rpy	174	st_npc_rayane	Eu só abro no dia 10, pra ver quanto tenho. Depois dá medo.
+intermissoes/startup/s04.rpy	179	st_estudante	Égua. Eu achava que todo mundo fazia igual a mim.
+intermissoes/startup/s04.rpy	184	st_qualidade	Anota exatamente como ela falou: “depois dá medo”. Não traduz.
+intermissoes/startup/s04.rpy	185	st_qualidade	Primeiro: quem instala não é quem usa. Segundo: quem abre uma vez por mês não é quem usa todo dia.
+intermissoes/startup/s04.rpy	196	st_qualidade	Oxe, chegou! Senta, que eu tô fechando uma lista.
+intermissoes/startup/s04.rpy	198	st_qualidade	Primeiro: quem mandou mais. Segundo: quem explicou melhor. A Bia ganha nos dois.
+intermissoes/startup/s04.rpy	201	st_qualidade	Vou mandar uma mensagem pra cada um, hoje ainda. Gente que escreve pra gente às onze da noite, irritada, e ainda conta o passo a passo.
+intermissoes/startup/s04.rpy	202	st_qualidade	Quase ninguém agradece a quem reclama direitinho. Hoje eu agradeço.
+intermissoes/startup/s04.rpy	204	st_qualidade	A da Bia eu escrevo por último. Com calma, que ela merece.
+intermissoes/startup/s05.rpy	23	st_techlead	Puxa uma cadeira. O risco do pico ficou comigo de manhã, então eu vou fazer o que dono de risco faz: olhar antes de doer.
+intermissoes/startup/s05.rpy	24	st_techlead	Vou abrir o painel do banco da noite da festa dos mil. Muita gente entrou de uma vez. Quero saber o que o banco achou disso.
+intermissoes/startup/s05.rpy	27	st_techlead	Não vou te dizer onde olhar. Procura o gráfico que subiu junto com a festa.
+intermissoes/startup/s05.rpy	31	st_techlead	Isso. Duzentas pessoas. Não duas mil. Duzentas.
+intermissoes/startup/s05.rpy	32	st_techlead	Veja bem: cada função que acorda na nuvem abre a própria conexão com o banco. Duzentas funções acordadas, duzentas conexões. É uma cozinha onde cada garçom traz o próprio fogão.
+intermissoes/startup/s05.rpy	35	st_techlead	Agora pensa no primeiro dia de aula. O bandejão abre, todo mundo lança o almoço no mesmo minuto.
+intermissoes/startup/s05.rpy	38	st_techlead	Pois é. A festa quase achou o limite com duzentas pessoas. Anota aí, que esse risco é meu.
+intermissoes/startup/s05.rpy	39	st_techlead	Eu ainda não sei a solução. Mas agora sei a pergunta. Isso já é metade da obra.
+intermissoes/startup/s05.rpy	50	st_techlead	E aí, sobreviveu ao planejamento?
+intermissoes/startup/s05.rpy	51	st_techlead	O Davi saiu da sala com cara de quem perdeu um cachorro. As medalhas eram filhas dele.
+intermissoes/startup/s05.rpy	54	st_techlead	Veja bem: dizer sim é fácil. Todo mundo sai feliz da reunião e infeliz três semanas depois.
+intermissoes/startup/s05.rpy	55	st_techlead	Dizer não para medalha é o trabalho mais difícil desta empresa. E o mais barato.
+intermissoes/startup/s05.rpy	57	st_techlead	Você fez a conta com o que cabe, não com o que a gente queria que coubesse. Isso eu levo para o meu registro de decisões.
+intermissoes/startup/s05.rpy	73	st_techlead	Vai lá. O gráfico não foge. Infelizmente.
+intermissoes/startup/s05.rpy	77	st_techlead	Isso é a fatura da madrugada. Uma função nossa deu erro e tentou de novo. E de novo. A noite toda.
+intermissoes/startup/s05.rpy	79	st_techlead	Veja bem: a nuvem não dorme. A conta também não.
+intermissoes/startup/s05.rpy	82	st_techlead	Foi a primeira coisa que eu olhei. Não foi. Era só a gente mesmo, insistindo no erro.
+intermissoes/startup/s05.rpy	84	st_techlead	Sabe quem avisou? Não foi o cliente, nem o monitor de erros. Foi o limite de gasto que eu pus no começo do projeto.
+intermissoes/startup/s05.rpy	85	st_techlead	Passou do valor, chega mensagem no meu celular. Ele não conserta nada. Só não deixa a surpresa crescer até o fim do mês.
+intermissoes/startup/s05.rpy	87	st_techlead	Agora a função tenta três vezes, espera cada vez mais entre uma e outra, e depois para e chama alguém.
+intermissoes/startup/s05.rpy	88	st_techlead	E você, [player_name]? Quantas vezes tenta antes de chamar alguém?
+intermissoes/startup/s05.rpy	92	st_techlead	Bom número. É o mesmo que eu pus na função.
+intermissoes/startup/s05.rpy	94	st_techlead	Eu também. Por isso pus um limite na nuvem e não em mim.
+intermissoes/startup/s05.rpy	102	st_mobile	Mano, chegou na hora. Tem uma falha na fila de sincronização que tá me tirando do sério.
+intermissoes/startup/s05.rpy	103	st_mobile	Se o app fecha no meio do envio, a fila trava. O gasto fica preso no celular e não sobe nunca mais.
+intermissoes/startup/s05.rpy	108	st_mobile	Reproduziu de primeira! Pô, você tem dedo pra bug.
+intermissoes/startup/s05.rpy	109	st_mobile	Abre o relatório de falhas, que eu quero ver o erro que o app mandou.
+intermissoes/startup/s05.rpy	114	st_mobile	É, eu sei. Botei isso pra saber quem tava com problema, lá no começo do beta.
+intermissoes/startup/s05.rpy	115	st_mobile	Pô, depois eu tiro isso. Anota pra me cobrar.
+intermissoes/startup/s05.rpy	118	st_mobile	Agora a fila. Olha só: o app marca o gasto como “enviando” e, se fecha no meio, nunca desmarca.
+intermissoes/startup/s05.rpy	120	st_mobile	Fechou! Agora pode fechar o app que a fila anda.
+intermissoes/startup/s05.rpy	129	st_mobile	Não fala comigo. Tô de luto.
+intermissoes/startup/s05.rpy	131	st_mobile	Fiz doze medalhas. Doze! Tem até uma pra quem lança o bandejão cinco dias seguidos.
+intermissoes/startup/s05.rpy	135	st_mobile	Né? Levei uma tarde nesse pão de queijo. Tem até brilho.
+intermissoes/startup/s05.rpy	138	st_mobile	Depois da 1.0. Eu sei, eu sei. Eu tava na sala.
+intermissoes/startup/s05.rpy	141	st_mobile	Tá, tá. Depois da 1.0. A Bia não precisa de medalha, precisa do total certo.
+intermissoes/startup/s05.rpy	142	st_mobile	Mas quando chegar a hora, o pão de queijo dourado é o primeiro.
+intermissoes/startup/s05.rpy	156	st_mentora	Oi! Senta. Quero te contar por que eu fiz aquela pergunta mais cedo, sobre a pressão.
+intermissoes/startup/s05.rpy	158	st_mentora	É que eu já fui a pessoa que respondia “tudo bem” com febre.
+intermissoes/startup/s05.rpy	159	st_mentora	No banco, eu trabalhava doente pra bater meta. Achava bonito. Chegava antes de todo mundo, saía depois.
+intermissoes/startup/s05.rpy	160	st_mentora	No banco eu achava que cansaço era prova de dedicação. Era só cansaço.
+intermissoes/startup/s05.rpy	163	st_mentora	As próximas três semanas vão apertar. Lançamento, loja, demo day. E a gente vai precisar de gente descansada, não de gente heroica.
+intermissoes/startup/s05.rpy	165	st_mentora	E, olhando pra você agora, eu diria: hoje, depois daqui, casa. Sério.
+intermissoes/startup/s05.rpy	166	st_mentora	Se pesar, fala comigo antes de virar a noite. Combinado?
+intermissoes/startup/s05.rpy	192	st_ceo	Olha o slide novo! Antes era a curva de cadastros, subindo até o céu. Agora é este aqui.
+intermissoes/startup/s05.rpy	194	st_ceo	Menos bonito. Mais verdadeiro. O fundo vai gostar. Eu acho. Espero!
+intermissoes/startup/s05.rpy	199	st_ceo	Oi, mãe. Tô, tô trabalhando. É, aquele app. Não, não é banco.
+intermissoes/startup/s05.rpy	200	st_ceo	Ela quer saber o que é “retenção”. Me ajuda: uma frase.
+intermissoes/startup/s05.rpy	202	st_ceo	Mãe, é quantos voltam. Isso. Não, não é empréstimo!
+intermissoes/startup/s05.rpy	204	st_ceo	Ela entendeu. Se a minha mãe entende, o investidor entende. Esse é o teste agora.
+intermissoes/startup/s05.rpy	218	st_estudante	Égua, saiu a lista da monitoria. Sessenta calouros. Sessenta! Ano passado eram vinte e dois.
+intermissoes/startup/s05.rpy	219	st_estudante	E eu tenho que explicar limite e derivada pra quem acabou de sair do ensino médio.
+intermissoes/startup/s05.rpy	221	st_estudante	Tipo assim: eu ainda lembro de quando eu era a perdida. Primeira semana, eu não achava nem a sala.
+intermissoes/startup/s05.rpy	224	st_estudante	Talvez seja por isso que eles vão me entender. Eu sei onde a gente se perde.
+intermissoes/startup/s05.rpy	225	st_estudante	Vou começar pelo dinheiro. Quanto o saldo caiu hoje? E se amanhã cair mais rápido? Pronto, já tão falando de derivada.
+intermissoes/startup/s05.rpy	236	st_estudante	Lança o café que você tomou agora. Três reais, né?
+intermissoes/startup/s05.rpy	239	st_npc_rayane	Três e cinquenta. Mas meu 4G acabou. Acaba todo dia 20, é pré-pago.
+intermissoes/startup/s05.rpy	243	st_npc_rayane	Salvou ou não salvou? A rodinha não me diz nada.
+intermissoes/startup/s05.rpy	246	st_estudante	Salvou no celular. Eu acho. Quando a internet volta, ele manda.
+intermissoes/startup/s05.rpy	248	st_npc_rayane	Você acha?
+intermissoes/startup/s05.rpy	249	st_estudante	...Eu acho.
+intermissoes/startup/s05.rpy	252	st_npc_rayane	Então eu vou anotar no papel também. Por garantia.
+intermissoes/startup/s05.rpy	266	st_qualidade	Oxe, o planejamento foi bom, né? Dois itens. Eu quase chorei de alegria.
+intermissoes/startup/s05.rpy	269	st_qualidade	Você viu que eu botei o leitor de tela na definição de pronto. Teve gente torcendo o nariz.
+intermissoes/startup/s05.rpy	270	st_qualidade	Primeiro: se o botão não diz o nome, a pessoa não sabe o que vai apagar. Segundo: isso não é detalhe, é o botão inteiro.
+intermissoes/startup/s05.rpy	273	st_qualidade	Foi a Joana que me convenceu, no clube. Depois daquela tarde eu não consigo mais olhar uma lixeira sem nome.
+intermissoes/startup/s05.rpy	275	st_qualidade	Leitor de tela não é extra. Tem gente que só usa assim, e usa muito bem.
+intermissoes/startup/s05.rpy	277	st_qualidade	Cadê a evidência? Na definição de pronto. Agora ninguém esquece.
+intermissoes/startup/s06.rpy	23	st_mobile	Bora montar o pacote das lojas? Prints, descrição, lista de envio. A parte chata do lançamento.
+intermissoes/startup/s06.rpy	24	st_mobile	Regra número um: nada de gasto de verdade nos prints. Nada da Bia, nada de ninguém.
+intermissoes/startup/s06.rpy	28	st_mobile	Agora a lista de envio. Abre o histórico das versões do beta, que eu quero ver quanto tempo a loja levou.
+intermissoes/startup/s06.rpy	34	st_mobile	Ah, essa. Lembro. Perdi três dias por causa de um link. Um link!
+intermissoes/startup/s06.rpy	35	st_mobile	Dois dias de fila e uma rejeição por causa de um link. Loja não tem pressa nenhuma.
+intermissoes/startup/s06.rpy	38	st_mobile	Política de privacidade com link: confere. Prints sem dado real: confere. Pô, a gente tá ficando profissional.
+intermissoes/startup/s06.rpy	39	st_mobile	Trocadilho do dia: loja boa é loja que revisa. Loja rápida é lenda.
+intermissoes/startup/s06.rpy	51	st_mobile	Quer? Tá fria, mas é honesta.
+intermissoes/startup/s06.rpy	52	st_mobile	Hoje foi o dia mais calmo de PR desde que eu entrei aqui. Sério. Ninguém gritou, ninguém reverteu nada.
+intermissoes/startup/s06.rpy	55	st_mobile	Teu PR eu li em dez minutos. O meu a Lorena testou em meia hora. Pequeno é outra vida.
+intermissoes/startup/s06.rpy	57	st_mobile	E, mano, vai pra casa daqui a pouco. A gente não precisa de herói, precisa de você amanhã.
+intermissoes/startup/s06.rpy	59	st_mobile	PR pequeno, noite tranquila. Quem diria.
+intermissoes/startup/s06.rpy	68	st_techlead	Chegou na hora do ensaio. Vou montar a ferramenta do teste de carga, e eu quero alguém olhando junto.
+intermissoes/startup/s06.rpy	69	st_techlead	Primeira regra: nada de dado real. A gente gera usuários de mentira, com gastos de mentira.
+intermissoes/startup/s06.rpy	72	st_techlead	Lembra da festa? Duzentas pessoas e as conexões em 80%%. Vamos ver se acontece com menos gente.
+intermissoes/startup/s06.rpy	74	st_techlead	Na noite da festa dos mil, o banco reclamou de uma coisa. Quero ver se ele reclama de novo com menos gente.
+intermissoes/startup/s06.rpy	77	st_techlead	Fica de olho nas conexões abertas do banco. Eu cuido do resto.
+intermissoes/startup/s06.rpy	81	st_techlead	Sessenta. Com cinquenta pessoas de mentira, lançando um gasto cada uma.
+intermissoes/startup/s06.rpy	82	st_techlead	Veja bem: é como provar o molho de colher em colher. A panela ainda não queimou, mas já deu para sentir o gosto.
+intermissoes/startup/s06.rpy	84	st_techlead	Cinquenta pessoas de mentira e o banco já sentiu. Imagina o bandejão no primeiro dia de aula.
+intermissoes/startup/s06.rpy	86	st_techlead	Hoje foi só para afinar a ferramenta. O cenário de verdade quem define é você, semana que vem: quantas pessoas, fazendo o quê, em que horário.
+intermissoes/startup/s06.rpy	97	st_techlead	Às nove eu fecho o notebook. Aconteça o que acontecer. Já avisei o Davi.
+intermissoes/startup/s06.rpy	101	st_techlead	Não publico na sexta e não fico depois das nove. As duas regras nasceram na mesma noite.
+intermissoes/startup/s06.rpy	102	st_techlead	Aquela sexta de 2009. Publiquei às seis da tarde, caiu às sete, e eu fiquei até de madrugada consertando sozinho. Tentando corrigir, fiz mais estrago ainda.
+intermissoes/startup/s06.rpy	104	st_techlead	Cabeça cansada não conserta nada. Só cria trabalho para a cabeça descansada do dia seguinte.
+intermissoes/startup/s06.rpy	134	st_estudante	Olha quem chegou! Você já conhece a Joana e a Rayane. Hoje a gente veio testar a versão nova antes de todo mundo.
+intermissoes/startup/s06.rpy	136	st_estudante	Deixa eu te apresentar. Essa é a Joana, de Letras. Essa é a Rayane, de Educação Física. Minhas colegas de república.
+intermissoes/startup/s06.rpy	139	st_npc_joana	E testers oficiais da GranaGo. Sem crachá, mas com opinião.
+intermissoes/startup/s06.rpy	140	st_estudante	A gente começou ajudando a Lorena e agora não para mais.
+intermissoes/startup/s06.rpy	142	st_estudante	Égua, a gente virou equipe de qualidade sem salário.
+intermissoes/startup/s06.rpy	146	st_npc_rayane	Salário não. Mas o pão de queijo daqui conta como benefício.
+intermissoes/startup/s06.rpy	149	st_estudante	Sexta tem teste do clube, com os calouros. Tipo assim: tem cadeira pra você, se quiser vir.
+intermissoes/startup/s06.rpy	165	st_estudante	Ah, oi! Essas são a Joana e a Rayane, da minha república. Elas testam tudo comigo.
+intermissoes/startup/s06.rpy	166	st_estudante	Pode olhar à vontade. A gente finge que você é a parede.
+intermissoes/startup/s06.rpy	171	st_npc_joana	Olha só. Agora ele diz o nome. Antes era só “botão”, e eu tinha que adivinhar.
+intermissoes/startup/s06.rpy	174	st_npc_joana	O leitor de tela não tem paciência. Nem eu. Mas esse aqui eu aprovo.
+intermissoes/startup/s06.rpy	180	st_npc_rayane	Ficou. O café ficou, o total ficou. Nada mudou.
+intermissoes/startup/s06.rpy	182	st_npc_rayane	Com internet ruim e tudo. Antes eu não confiava nem com internet boa.
+intermissoes/startup/s06.rpy	185	st_estudante	Tipo assim: R$ 312,40 até a bolsa cair. E eu acredito nesse número.
+intermissoes/startup/s06.rpy	203	st_mentora	Acabei de voltar da aceleradora. Reunião de uma hora que podia ser um e-mail.
+intermissoes/startup/s06.rpy	206	st_mentora	Posso confessar uma coisa? Tô nervosa com a 1.0. Desde o banco eu não lançava nada tão grande.
+intermissoes/startup/s06.rpy	207	st_mentora	Mas aí eu olho o quadro e vejo cartão pequeno, teste escrito e risco com dono. E o nervoso diminui um pouco.
+intermissoes/startup/s06.rpy	209	st_mentora	Sabe o que a gente faz sexta? Revisão da semana com bolo. Cada um traz uma coisa que deu certo e uma que deu errado.
+intermissoes/startup/s06.rpy	210	st_mentora	Ninguém aqui precisa virar a noite. Bolo na sexta, sim.
+intermissoes/startup/s06.rpy	220	st_qualidade	Oxe, senta aqui. Tô juntando as anotações do teste com os calouros.
+intermissoes/startup/s06.rpy	223	st_qualidade	Primeiro, a tarefa: “lance o almoço de hoje”. Segundo, o que aconteceu: quatro de cinco foram no “+” e procuraram onde botar o dinheiro que entrou.
+intermissoes/startup/s06.rpy	224	st_qualidade	Eles acharam que o “+” era para adicionar dinheiro. Não gasto. Dinheiro.
+intermissoes/startup/s06.rpy	225	st_qualidade	Oxe, nunca tinha pensado: pra quem chega, “+” é dinheiro entrando.
+intermissoes/startup/s06.rpy	228	st_qualidade	A gente que fez o app lê “+” como “novo gasto” há meses. Nem enxerga mais. Por isso teste com quem chega agora vale ouro.
+intermissoes/startup/s06.rpy	229	st_qualidade	Cadê a evidência? Tá aqui: quatro de cinco. Amanhã eu levo pro Davi.
+intermissoes/startup/s06.rpy	242	st_ceo	Você veio! Preciso de alguém com cronômetro e coragem. Vou tentar fazer o pitch em três minutos.
+intermissoes/startup/s06.rpy	243	st_ceo	A mentora da aceleradora vai assistir. Ela foi investidora por dez anos. Ninguém sai igual de um ensaio com ela.
+intermissoes/startup/s06.rpy	249	st_ceo	E então? Pode falar. Eu aguento!
+intermissoes/startup/s06.rpy	253	st_ceo	Ela ouviu quatro minutos de mim e perguntou uma coisa só.
+intermissoes/startup/s06.rpy	258	st_ceo	Quatro slides a menos. Dói, mas dói menos que aquele silêncio.
+intermissoes/startup/s06.rpy	259	st_ceo	Se a pergunta é essa, a resposta tem que estar no centro do pitch. Não no apêndice!
+intermissoes/startup/s06.rpy	270	st_ceo	Olha esse palco. No demo day, todas essas cadeiras vão estar ocupadas.
+intermissoes/startup/s06.rpy	273	st_ceo	Posso te contar um segredo? Eu tenho medo de palco. Muito.
+intermissoes/startup/s06.rpy	274	st_ceo	Em reunião eu falo sem parar. Num palco, a mão sua e eu esqueço o nome da empresa. Da minha empresa!
+intermissoes/startup/s06.rpy	276	st_ceo	Pitch eu faço dormindo. Acordado é que é difícil!
+intermissoes/startup/s06.rpy	277	st_ceo	Hoje eu ensaio até a voz cansar. No demo day, quero estar entediado de tanto saber o texto.
+intermissoes/startup/s07.rpy	24	st_techlead	Senta. Arroz, feijão e um gráfico. O almoço dos campeões.
+intermissoes/startup/s07.rpy	25	st_techlead	Esse gráfico me lembra uma sexta de 2009. Hoje eu conto a história inteira.
+intermissoes/startup/s07.rpy	27	st_techlead	Sexta-feira, seis da tarde. A gente publicou tudo junto: banco de dados novo, tela nova e cobrança nova. Era para comemorar.
+intermissoes/startup/s07.rpy	28	st_techlead	Às sete, caiu. A cobrança passou duas vezes para metade dos clientes. E ninguém sabia qual das três mudanças era a culpada.
+intermissoes/startup/s07.rpy	29	st_techlead	Às onze da noite eu ainda estava lá, sozinho, desfazendo uma coisa de cada vez. O resto da equipe estava num aniversário.
+intermissoes/startup/s07.rpy	33	st_techlead	Três regras saíram daquela noite. Nada na sexta. Nada tudo junto.
+intermissoes/startup/s07.rpy	34	st_techlead	Veja bem: é como estrear três pratos no dia da festa. Se alguém passa mal, você não sabe qual foi.
+intermissoes/startup/s07.rpy	35	st_techlead	E a terceira: depois das nove, ninguém conserta nada. Gente cansada não enxerga erro.
+intermissoes/startup/s07.rpy	37	st_techlead	Por isso: come direito hoje e vai cedo pra casa.
+intermissoes/startup/s07.rpy	51	st_mobile	Chegou na hora! A loja quer saber tudo que o app coleta. Tudo. E pra quê. E como apaga.
+intermissoes/startup/s07.rpy	52	st_mobile	Se a gente responder errado, volta rejeitado. Se responder certo e o app fizer diferente, é pior.
+intermissoes/startup/s07.rpy	55	st_mobile	Pô, e os logs? Eles mandam alguma coisa pessoal?
+intermissoes/startup/s07.rpy	57	st_mobile	E o \"como apaga\"?
+intermissoes/startup/s07.rpy	61	st_mobile	Fechou. Agora o link da política de privacidade. Esse eu confiro três vezes.
+intermissoes/startup/s07.rpy	64	st_mobile	Você já viu esse histórico comigo. Pô, não quero repetir aquela rejeição.
+intermissoes/startup/s07.rpy	67	st_mobile	Dois dias de fila e uma rejeição por causa de um link. Loja não tem pressa nenhuma.
+intermissoes/startup/s07.rpy	69	st_mobile	Então: link funcionando, formulário batendo com o app, e a gente envia hoje. Não amanhã.
+intermissoes/startup/s07.rpy	70	st_mobile	Só espero o exploratório da Lorena, à tarde. Se ela achar alguma coisa, a correção entra antes do envio.
+intermissoes/startup/s07.rpy	72	st_mobile	Envia hoje e reza. Brincadeira: envia hoje e acompanha.
+intermissoes/startup/s07.rpy	73	st_mobile	Valeu. Sozinho eu ia marcar \"não coleta nada\" só pra acabar logo. E ia estar mentindo pra loja.
+intermissoes/startup/s07.rpy	76	st_mobile	Toma, o último biscoito. Hoje você precisa mais que eu.
+intermissoes/startup/s07.rpy	85	st_mobile	Fala! Vou ser sincero: tô nervoso. É a primeira versão grande que eu mando pra loja aqui na GranaGo.
+intermissoes/startup/s07.rpy	86	st_mobile	Site você conserta e dá F5. App, não. Quem instalou fica com o que a gente mandou até a próxima passar na revisão.
+intermissoes/startup/s07.rpy	88	st_mobile	E se a loja rejeitar?
+intermissoes/startup/s07.rpy	91	st_mobile	Se a loja rejeitar, quem vai precisar de aprovação sou eu.
+intermissoes/startup/s07.rpy	92	st_mobile	...Desculpa. Saiu.
+intermissoes/startup/s07.rpy	94	st_mobile	Fechou. Se rejeitar, a gente lê o motivo, corrige e manda de novo. Nervoso, mas com plano.
+intermissoes/startup/s07.rpy	95	st_mobile	E sábado tem partida online. Se a loja aprovar, eu jogo pra comemorar. Se rejeitar, jogo pra esquecer.
+intermissoes/startup/s07.rpy	107	st_mobile	Tá lendo sobre liberação em etapas? Pô, melhor coisa já inventada. Deu problema com dez por cento, você para e respira.
+intermissoes/startup/s07.rpy	109	st_mobile	E o que é novo fica atrás de uma flag. Eu desligo de longe, sem mandar versão nova.
+intermissoes/startup/s07.rpy	124	st_mentora	Oi, [player_name]! Senta aí. Preciso da sua voz.
+intermissoes/startup/s07.rpy	125	st_mentora	Lê isso em voz alta pra mim. Do jeito que está.
+intermissoes/startup/s07.rpy	129	st_mentora	Viu? Tropeçou. Se você lê em voz alta e tropeça, a Bia também tropeça.
+intermissoes/startup/s07.rpy	130	st_mentora	Agora a minha versão.
+intermissoes/startup/s07.rpy	132	st_mentora	Melhor? Frase curta, palavra de todo dia e o prazo com número.
+intermissoes/startup/s07.rpy	133	st_mentora	Passei cinco anos no atendimento do banco. Metade das ligações era gente com medo de um texto que ninguém entendia.
+intermissoes/startup/s07.rpy	135	st_mentora	E me promete uma coisa: hoje você não fica até tarde. Lançamento não é maratona.
+intermissoes/startup/s07.rpy	147	st_estudante	Oi! Chegou na hora do feijão. Vem pra fila comigo.
+intermissoes/startup/s07.rpy	148	st_estudante	Tipo assim: obrigada pela resposta de hoje de manhã. Sobre apagar a conta.
+intermissoes/startup/s07.rpy	149	st_estudante	Mostrei pras meninas da república. A Rayane, que mora comigo, quase chorou de alívio. Ela achava que o app ia guardar tudo pra sempre.
+intermissoes/startup/s07.rpy	151	st_estudante	Uma vez um site de sorteio vazou o CPF dela. Desde então ela desconfia de qualquer cadastro.
+intermissoes/startup/s07.rpy	152	st_estudante	Égua, e quando eu falei \"em até 15 dias\", ela anotou no caderno. Com a data.
+intermissoes/startup/s07.rpy	156	st_estudante	Bandejão, R$ 4,50. Lançado. Uma vez só.
+intermissoes/startup/s07.rpy	157	st_estudante	Semana que vem chegam os calouros. Tô até ensaiando o que dizer quando me perguntarem que app usar.
+intermissoes/startup/s07.rpy	168	st_estudante	Senta aqui, dá pra ver a fila inteira daqui. É o melhor camarote do campus.
+intermissoes/startup/s07.rpy	177	st_estudante	Isso é uma quarta qualquer, sem aula. Semana que vem é o primeiro dia do semestre.
+intermissoes/startup/s07.rpy	178	st_estudante	No primeiro dia a fila dobra. Vai até lá fora, no ipê. E todo calouro baixa um app de finanças na fila, porque o veterano mandou.
+intermissoes/startup/s07.rpy	180	st_estudante	Viu? Ele não esperou o app responder. Na hora do almoço, ninguém espera dois segundos.
+intermissoes/startup/s07.rpy	183	st_estudante	Tipo assim: se o app aguentar essa fila em dobro, ele aguenta qualquer coisa.
+intermissoes/startup/s07.rpy	194	st_qualidade	Oi! Senta. Quero te mostrar uma coisa antes que eu fique emocionada sozinha.
+intermissoes/startup/s07.rpy	195	st_qualidade	Lembra do caderninho? Frase estranha de avaliação, queixa de total errado...
+intermissoes/startup/s07.rpy	198	st_qualidade	Hoje entrou a primeira avaliação de cinco estrelas de uma tester do beta. Escuta: \"Agora eu confio no total.\"
+intermissoes/startup/s07.rpy	199	st_qualidade	Cinco palavras. Nenhuma fala de botão nem de cor. Fala de confiança.
+intermissoes/startup/s07.rpy	201	st_qualidade	Dá pra contar a história do app só pelas frases. Do \"meu total tem personalidade própria\" até \"agora eu confio no total\".
+intermissoes/startup/s07.rpy	203	st_qualidade	Primeiro: guardei. Segundo: vou reler no dia ruim.
+intermissoes/startup/s07.rpy	204	st_qualidade	Porque ele vem, viu? Toda versão tem um dia ruim. Oxe, não é pessimismo. É plano de testes.
+intermissoes/startup/s07.rpy	217	st_ceo	Você veio! Hoje é o segundo ensaio, e é só perguntas e respostas. Nada de slide.
+intermissoes/startup/s07.rpy	218	st_ceo	Você anota o que eu respondo, palavra por palavra. Eu sempre acho que respondi melhor do que respondi.
+intermissoes/startup/s07.rpy	220	st_ceo	E torce pra ela não fazer aquela mesma pergunta do primeiro ensaio. Spoiler: ela vai fazer.
+intermissoes/startup/s07.rpy	222	st_ceo	No primeiro ensaio ela ouviu tudo e perguntou uma coisa só. Uma! Tô curioso pra saber se muda.
+intermissoes/startup/s07.rpy	230	st_ceo	Então! Olha, a gente cresceu muito, a festa dos mil foi um marco, o boca a boca nas repúblicas é incrível, e...
+intermissoes/startup/s07.rpy	233	st_ceo	E aí? Fui bem?
+intermissoes/startup/s07.rpy	237	st_ceo	Pô. Eu comecei pelos cadastros de novo. Ela perguntou de quem fica, e eu respondi de quem chega.
+intermissoes/startup/s07.rpy	239	st_ceo	Tá. Número primeiro, festa nunca. Amanhã eu treino com o cronômetro.
+intermissoes/startup/s07.rpy	240	st_ceo	Valeu de verdade. Investidor nenhum me diz onde eu enrolo. Você disse em um minuto!
+intermissoes/startup/s07.rpy	243	st_ceo	Vai comer alguma coisa. O pitch eu ensaio no espelho.
+intermissoes/startup/s07.rpy	253	st_ceo	Ei! Pausa no ensaio. Me diz uma coisa: você fica pro demo day, né?
+intermissoes/startup/s07.rpy	254	st_ceo	Quinta que vem. Quarto da fila. Eu já decorei a ordem de todas as startups.
+intermissoes/startup/s07.rpy	257	st_ceo	Vou levar minha mãe. Ela pegou dois ônibus pra me ver formar, então ela vem pra isso também.
+intermissoes/startup/s07.rpy	258	st_ceo	Ela vai sentar na primeira fila e filmar na vertical. Já aceitei.
+intermissoes/startup/s07.rpy	259	st_ceo	E já avisou o grupo da família inteira. Tem tia que vai assistir pela transmissão e comentar em tempo real!
+intermissoes/startup/s07.rpy	261	st_ceo	Quando eu quase larguei a faculdade, foi ela que fez a conta do que faltava no mês. Num caderno, à mão.
+intermissoes/startup/s07.rpy	262	st_ceo	Eu nasci em Campinas. Quando volto lá, ela ainda me mostra o caderno onde fazia as contas da minha bolsa.
+intermissoes/startup/s07.rpy	263	st_ceo	No fundo, o GranaGo é aquele caderno. Só que não perde a página!
+intermissoes/startup/s08.rpy	27	st_mobile	Viu o número? Viu?
+intermissoes/startup/s08.rpy	28	st_mobile	Hoje três mil pessoas usaram um botão que eu fiz. Três mil, mano.
+intermissoes/startup/s08.rpy	31	st_mobile	Tá, teve os vinte minutos de lista lenta. Ainda tô digerindo. Mas ninguém perdeu gasto, e isso eu não troco.
+intermissoes/startup/s08.rpy	33	st_mobile	Quando eu entrei, duzentas pessoas usavam o app. Eu lia tanta avaliação que já sabia o nome de metade.
+intermissoes/startup/s08.rpy	36	st_mobile	Não é do jornal. É do grupo da república da Bia. Mas deixa ela achar que é do jornal.
+intermissoes/startup/s08.rpy	38	st_mobile	Hoje o app não travou, trabalhou. Tá, essa foi péssima. Tô com sono demais pra fazer melhor.
+intermissoes/startup/s08.rpy	48	st_techlead	Sabe qual é o melhor pico? O que ninguém nota.
+intermissoes/startup/s08.rpy	49	st_techlead	Ninguém escreveu no grupo da república, ninguém ligou, ninguém lembrou que o banco existe. Para mim, isso é aplauso.
+intermissoes/startup/s08.rpy	50	st_techlead	O teste da semana passada achou o limite de conexões antes dos calouros. A correção entrou antes. A ordem certa.
+intermissoes/startup/s08.rpy	53	st_techlead	Vinte minutos de gente esperando a lista, com a bandeja na mão.
+intermissoes/startup/s08.rpy	54	st_techlead	O teste achou o problema. A correção ficou na fila. Teste que acha problema só ajuda se a correção entra antes.
+intermissoes/startup/s08.rpy	55	st_techlead	Aprendi de novo hoje, aos cinquenta. A gente nunca termina de aprender essa.
+intermissoes/startup/s08.rpy	58	st_techlead	Veja bem: obra boa é a que ninguém comenta. Quando o vizinho reclama, é porque alguma coisa caiu.
+intermissoes/startup/s08.rpy	60	st_techlead	Hoje eu saio às seis. Amanhã tem palco, e palco eu deixo para o Vinícius.
+intermissoes/startup/s08.rpy	73	st_mentora	Chegou bem na hora. Tô rascunhando a retrospectiva das oito semanas.
+intermissoes/startup/s08.rpy	74	st_mentora	Me conta: se a gente começasse tudo de novo amanhã, o que você faria diferente?
+intermissoes/startup/s08.rpy	78	st_mentora	Boa. Pedir cedo custa cinco minutos de vergonha. Pedir tarde custa uma noite.
+intermissoes/startup/s08.rpy	79	st_mentora	Vou escrever isso num post-it verde. Verde é \"já sei\", mas a gente esquece.
+intermissoes/startup/s08.rpy	82	st_mentora	Também acho. Toda vez que alguém foi lá, voltou com alguma coisa que a entrevista não pegou.
+intermissoes/startup/s08.rpy	83	st_mentora	Observar ensina coisa que pergunta nenhuma ensina.
+intermissoes/startup/s08.rpy	86	st_mentora	Isso. O teste veio, mas veio colado no lançamento. Folga também é requisito.
+intermissoes/startup/s08.rpy	87	st_mentora	Na próxima volta, o teste de carga entra no plano junto com a tela, não no fim.
+intermissoes/startup/s08.rpy	90	st_mentora	E sabe o que eu não mudaria? A gente ouviu antes de construir.
+intermissoes/startup/s08.rpy	91	st_mentora	Retrospectiva não é tribunal. É pra próxima volta ser mais leve.
+intermissoes/startup/s08.rpy	93	st_mentora	E pra próxima volta não deixar ninguém com essa cara de semana longa. Hoje você sai cedo, combinado?
+intermissoes/startup/s08.rpy	107	st_estudante	Oi! Pode sentar. Eu tô ensaiando a fala de amanhã de cabeça e esquecendo a cada cinco minutos.
+intermissoes/startup/s08.rpy	108	st_estudante	Égua, eu nunca subi num palco. Na escola eu fugia até da apresentação de grupo.
+intermissoes/startup/s08.rpy	111	st_estudante	Mas olha o que aconteceu agora há pouco. Uma caloura me perguntou: \"Esse app aí, o total dele mente?\"
+intermissoes/startup/s08.rpy	112	st_estudante	Tipo assim: dois meses atrás eu ia dizer que sim. Com o almoço de R$ 20 duplicado no ônibus.
+intermissoes/startup/s08.rpy	113	st_estudante	Eu disse: agora não. E é verdade.
+intermissoes/startup/s08.rpy	115	st_estudante	Acho que amanhã eu só conto isso. Do jeito que aconteceu, com o valor.
+intermissoes/startup/s08.rpy	125	st_qualidade	Senta do meu lado. Primeiro: olha. Segundo: não ajuda. Terceiro: anota.
+intermissoes/startup/s08.rpy	126	st_estudante	Três calouros da minha monitoria. Eles tão comparando app de finanças desde a fila.
+intermissoes/startup/s08.rpy	136	st_estudante	Ele vai perguntar pra mim. Eu sei que vai.
+intermissoes/startup/s08.rpy	149	st_qualidade	Cadê a evidência? Tá aí: primeiro uso, sem ajuda, um minuto e meio. E ele travou no mesmo lugar onde o Ítalo travou.
+intermissoes/startup/s08.rpy	151	st_qualidade	Cadê a evidência? Tá aí: primeiro uso, sem ajuda, um minuto e meio. E ele travou procurando um saldo.
+intermissoes/startup/s08.rpy	152	st_qualidade	Oxe, \"total do mês\" ainda não é a palavra de quem chega. Isso vai pra retrospectiva.
+intermissoes/startup/s08.rpy	162	st_qualidade	Oi! Chegou a hora boa: as primeiras avaliações da 1.0.
+intermissoes/startup/s08.rpy	163	st_qualidade	Nota 4,6 nas últimas cinquenta. Cinquenta! Na semana passada eu comemorava quando chegavam três.
+intermissoes/startup/s08.rpy	165	st_qualidade	Cadê a evidência? Tá aqui. Das cinquenta, nenhuma falou de total errado.
+intermissoes/startup/s08.rpy	167	st_qualidade	Três falam de lista lenta na hora do almoço. Justo. Foram vinte minutos, e eu estaria brava também.
+intermissoes/startup/s08.rpy	169	st_qualidade	A mais crítica reclama da cor do botão. Oxe, eu aceito essa com um sorriso.
+intermissoes/startup/s08.rpy	172	st_qualidade	Teve uma que eu já copiei pro caderninho: \"o app que não me faz sentir burra com dinheiro\".
+intermissoes/startup/s08.rpy	173	st_qualidade	Primeiro: é a frase do ano. Segundo: ela fala de vergonha, não de função. Terceiro: é por isso que a gente testa com gente.
+intermissoes/startup/s08.rpy	186	st_ceo	Que bom que você veio! Preciso de alguém que não tenha medo de me corrigir.
+intermissoes/startup/s08.rpy	187	st_ceo	Duas tarefas. Primeiro, você confere os números do slide contra o painel. Segundo, você me faz as perguntas mais chatas que conseguir.
+intermissoes/startup/s08.rpy	195	st_ceo	Não. Não, não, não. Eu inverti os dígitos?
+intermissoes/startup/s08.rpy	196	st_ceo	Imagina eu falando 75 no palco e alguém da primeira fila abrindo o nosso painel. Fim de carreira!
+intermissoes/startup/s08.rpy	203	st_ceo	No beta, cinquenta e sete por cento voltam toda semana. Quem entrou há um mês eu ainda preciso separar. Dos calouros de hoje eu te digo em trinta dias.
+intermissoes/startup/s08.rpy	205	st_ceo	Viu? Número primeiro. Treinei com o cronômetro, como a gente combinou.
+intermissoes/startup/s08.rpy	208	st_ceo	Então, a gente teve a festa dos mil, depois os cadastros subiram muito, e hoje...
+intermissoes/startup/s08.rpy	210	st_ceo	No beta, cinquenta e sete por cento voltam toda semana. Só os de um mês atrás eu ainda não sei.
+intermissoes/startup/s08.rpy	213	st_ceo	Ela só pergunta isso, né? Sempre a mesma coisa. Então a resposta tem que estar pronta antes da pergunta.
+intermissoes/startup/s08.rpy	214	st_ceo	Valeu. Sem você, eu subia amanhã com um 75 no telão e um sorriso no rosto.
+intermissoes/startup/s08.rpy	217	st_ceo	Vai pra casa dormir! Amanhã eu preciso de você na plateia com a cabeça descansada, não de heroísmo.
+intermissoes/startup/s08.rpy	227	st_ceo	Me ajuda com a frase de abertura? Eu mudo ela a cada dez minutos.
+intermissoes/startup/s08.rpy	228	st_ceo	Escuta essa.
+intermissoes/startup/s08.rpy	231	st_ceo	\"Eu quase larguei a faculdade por falta de dinheiro.\"
+intermissoes/startup/s08.rpy	234	st_ceo	...Muito dramático?
+intermissoes/startup/s08.rpy	237	st_ceo	Não? Fica.
+intermissoes/startup/s08.rpy	238	st_ceo	Ontem eu tinha doze slides. Hoje tenho oito. Cada slide cortado me deixou mais calmo.
+intermissoes/startup/s08.rpy	239	st_ceo	É verdade, então não precisa enfeitar. A Tainá vive dizendo isso da Bia. Acho que vale pra mim também.
+intermissoes/startup/s08.rpy	240	st_ceo	Amanhã, quarto da fila. Minha mãe na primeira fila, filmando na vertical. Tô pronto. Tô pronto, né?

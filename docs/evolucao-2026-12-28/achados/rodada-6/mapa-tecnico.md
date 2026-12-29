@@ -298,3 +298,13 @@ O registro recebeu a seção de comportamento aprovado durante este levantamento
 | V01/V03 | Avançar/pular corta voz; avanço automático espera; load e rollback silenciosos. Sem reação concorrente, uma referência por pessoa, volumes iguais e ambiente contínuo quando a cena não pede silêncio específico. Na espera do incidente, parar fundo e som; com voz desligada, a cena fica como hoje (`decisoes.md:156–157`). |
 | H03/H04 | Sinal de avanço sempre visível, espera com Bia pode não render e Tainá retoma. Evitar pausa em sala vazia ou interface numérica. Ligação de casa uma vez, opcional e com retorno no final; `rw_ligacao_casa` guarda oferta e resposta (`decisoes.md:158–159`). |
 | H05/H06 | Curta usa até três ilustrações vistas, encurta se faltarem imagens, aceita legenda escrita e tem imagens estáticas com movimento desligado. Envio para uma pessoa conhecida, sem ponto de amizade ou final novo. Nota do Livro pode ser pronta ou escrita e é opcional (`decisoes.md:160–161`). |
+
+## Acréscimos da rodada 8
+
+| Código | Onde encaixa | Detalhe |
+|---|---|---|
+| C14 | `logic/fotos.rpy`, `scripts/mechanics/camera.rpy`, barra de `screens.rpy` | [celular.md](../rodada-8/celular.md), partes b e f |
+| C15 | `scripts/mechanics/cabe_mais_um.rpy`, `story/louca.rpy` | [celular.md](../rodada-8/celular.md), partes d e f |
+| C16 | `data/tempo.rpy`; leitores em `data/cidade_viva.rpy`, `story/joice.rpy`, `scene_18` | [celular.md](../rodada-8/celular.md), parte c |
+| H12 | Arquivo próprio de ligações, `default ligacoes` e `default chamadas_recentes` | [ligacoes.md](../rodada-8/ligacoes.md) |
+| H13 | Os arquivos citados linha a linha | [incoerencias.md](../rodada-8/incoerencias.md) |

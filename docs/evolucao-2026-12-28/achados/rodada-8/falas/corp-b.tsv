@@ -1,0 +1,399 @@
+rota_corporativo/co_13_arquitetura.rpy	21	co_dev	Bora! Fiz uma proposta no fim de semana. Um microsserviço para cada parte: chamados, perfis, histórico, notificações.
+rota_corporativo/co_13_arquitetura.rpy	22	co_dev	A gente reescreve o SGC inteiro, liga tudo num sábado e aposenta o Java 6 de vez. Código limpo e teste desde o primeiro dia.
+rota_corporativo/co_13_arquitetura.rpy	31	co_legado	Isso aí tem história, [NOME_CO_DEV]. Deixa eu contar o que está pendurado no SGC hoje.
+rota_corporativo/co_13_arquitetura.rpy	33	co_legado	São 14 relatórios. Um deles vai para a diretoria todo dia primeiro. Tem a rotina das 72 h, que fecha uns 300 chamados de senha por semana.
+rota_corporativo/co_13_arquitetura.rpy	34	co_legado	E tem a integração com o RH, que bloqueia o acesso de quem sai da empresa. Essa ninguém lembra até o dia em que ela para.
+rota_corporativo/co_13_arquitetura.rpy	40	co_mentora	Vamos por partes. Ninguém aqui discorda de que o SGC precisa mudar. A pergunta é como mudar sem parar a central.
+rota_corporativo/co_13_arquitetura.rpy	41	co_mentora	[player_name], você ouviu os dois. Qual estratégia faz sentido para o Compasso?
+rota_corporativo/co_13_arquitetura.rpy	49	co_qualidade	Sem testes automatizados, cada tela nova mexe em código que ninguém entende inteiro.
+rota_corporativo/co_13_arquitetura.rpy	50	co_qualidade	E cada ajuste vira RFC no coração do sistema. A gente passaria as oito semanas na fila do CAB.
+rota_corporativo/co_13_arquitetura.rpy	55	co_legado	A figueira mata-pau. Agora tem nome técnico: estrangulamento.
+rota_corporativo/co_13_arquitetura.rpy	56	co_mentora	O sistema novo cresce em volta do velho e assume uma função de cada vez. Se uma parte der errado, o resto continua de pé.
+rota_corporativo/co_13_arquitetura.rpy	60	co_legado	São 16 anos de regra, 14 relatórios e a rotina das 72 h. Num único dia de virada, qualquer esquecimento para a central inteira.
+rota_corporativo/co_13_arquitetura.rpy	61	co_legado	E oito semanas não dão nem para listar tudo. A reescrita de 2016 morreu assim, depois de 14 meses.
+rota_corporativo/co_13_arquitetura.rpy	64	co_mentora	Vamos olhar por outro lado. A central atende 1.300 chamados por dia e não pode parar nem um sábado inteiro. Como trocar uma parte sem parar o resto?
+rota_corporativo/co_13_arquitetura.rpy	69	co_legado	Isso. Lembra da figueira mata-pau? Agora tem nome técnico: estrangulamento.
+rota_corporativo/co_13_arquitetura.rpy	70	co_mentora	O Compasso cresce ao lado do SGC e assume uma função por vez. Se algo falhar, a central continua no sistema de sempre.
+rota_corporativo/co_13_arquitetura.rpy	74	co_dev	Tá, e esse tradutor no meio?
+rota_corporativo/co_13_arquitetura.rpy	76	co_mentora	É a camada anticorrupção. Ela conversa com o SGC na língua dele e entrega para o Compasso os dados já arrumados.
+rota_corporativo/co_13_arquitetura.rpy	78	co_dev	Nome de série policial. Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3.
+rota_corporativo/co_13_arquitetura.rpy	81	co_mentora	Se o [NOME_CO_SOLICITANTE] voltar ao assunto do WhatsApp, você conduz, [player_name]: mostra o impacto, combina a prioridade e registra o acordo.
+rota_corporativo/co_13_arquitetura.rpy	100	co_qualidade	Agora os dados. O chamado vem do SGC e, no Compasso, é só leitura. Ninguém escreve nele por fora.
+rota_corporativo/co_13_arquitetura.rpy	101	co_qualidade	Depois vêm solicitante, atendente, perfil e usuario_perfil, que liga cada pessoa aos perfis dela. E a tabela nova de histórico.
+rota_corporativo/co_13_arquitetura.rpy	102	co_qualidade	A [NOME_CO_SUPERVISORA] quer saber quem mudou o quê em cada chamado. A auditoria interna também. Como a gente guarda isso?
+rota_corporativo/co_13_arquitetura.rpy	111	co_legado	Arquivo de log gira e some. Não dá para consultar por chamado, e qualquer administrador edita.
+rota_corporativo/co_13_arquitetura.rpy	112	co_legado	Em 2017 a gente perdeu três meses de log numa troca de disco. Ninguém percebeu até a auditoria pedir.
+rota_corporativo/co_13_arquitetura.rpy	115	co_qualidade	Guarda só a última. Se o chamado mudou cinco vezes, perdemos quatro.
+rota_corporativo/co_13_arquitetura.rpy	116	co_qualidade	E a tabela é do SGC. Mexer nela precisaria de RFC, que é justamente o que combinamos evitar.
+rota_corporativo/co_13_arquitetura.rpy	119	co_qualidade	Isso. Cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá.
+rota_corporativo/co_13_arquitetura.rpy	120	co_qualidade	Registro que dá para apagar não serve para auditoria.
+rota_corporativo/co_13_arquitetura.rpy	123	co_qualidade	Pensa na [NOME_CO_SUPERVISORA] sentada com a auditoria interna, como em 2021. O que ela precisaria mostrar?
+rota_corporativo/co_13_arquitetura.rpy	127	co_qualidade	Então é uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo.
+rota_corporativo/co_13_arquitetura.rpy	128	co_qualidade	Ninguém altera, ninguém apaga. Erro se corrige com uma linha nova.
+rota_corporativo/co_13_arquitetura.rpy	131	co_qualidade	A rotina das 72 h também grava ali, com o usuário \"sistema\". Do jeito que a [NOME_CO_SUPERVISORA] decidiu na inspeção.
+rota_corporativo/co_13_arquitetura.rpy	143	co_dev	Passei o domingo desenhando aquilo. Eu entendi o motivo, de verdade. Mas dá uma pena.
+rota_corporativo/co_13_arquitetura.rpy	151	co_dev	Destino e caminho. Gostei. Então eu guardo o desenho para daqui a uns anos.
+rota_corporativo/co_13_arquitetura.rpy	152	co_dev	E faço a primeira parte direito, para o resto ter onde se apoiar.
+rota_corporativo/co_13_arquitetura.rpy	156	co_legado	Alguém tinha que estragar a festa. Melhor hoje do que num sábado às 3h da manhã.
+rota_corporativo/co_13_arquitetura.rpy	158	co_legado	E, [NOME_CO_DEV], seu desenho não foi à toa. Metade daquelas caixas vai existir um dia.
+rota_corporativo/co_13_arquitetura.rpy	160	co_dev	Tá. Bora almoçar, que eu tô com fome de microsserviço.
+rota_corporativo/co_13_arquitetura.rpy	180	co_solicitante	Fala! Vim entregar um relatório na diretoria e aproveitei para passar aqui.
+rota_corporativo/co_13_arquitetura.rpy	181	co_solicitante	Vou direto: dá para colocar o aviso por WhatsApp na primeira entrega? Meu técnico não abre a intranet. Abre o celular.
+rota_corporativo/co_13_arquitetura.rpy	185	co_dev	Dá para fazer, [NOME_CO_SOLICITANTE], mas não é só um botão.
+rota_corporativo/co_13_arquitetura.rpy	186	co_dev	Precisa de contrato com um provedor oficial da API. Precisa de parecer do jurídico, porque é telefone pessoal do funcionário, dado pessoal na LGPD. E precisa de teste de segurança.
+rota_corporativo/co_13_arquitetura.rpy	187	co_dev	Se entrar agora, a consulta e o bloqueio da descrição vazia atrasam. Não cabe tudo em oito semanas.
+rota_corporativo/co_13_arquitetura.rpy	190	co_solicitante	Entendi o tamanho. Mas meu problema continua lá na Baixada.
+rota_corporativo/co_13_arquitetura.rpy	200	co_dev	Eu teria de cortar o bloqueio da descrição vazia. Não sobra semana para os dois.
+rota_corporativo/co_13_arquitetura.rpy	202	co_solicitante	Aí eu recebo aviso de um chamado que diz \"Resolvido\" sem dizer nada. Isso eu já tenho hoje.
+rota_corporativo/co_13_arquitetura.rpy	209	co_solicitante	Então primeiro eu vejo o que fizeram no chamado. O aviso vem depois, quando souberem o tamanho.
+rota_corporativo/co_13_arquitetura.rpy	210	co_dev	E sem data inventada. A gente investiga junto e só depois estima.
+rota_corporativo/co_13_arquitetura.rpy	213	co_solicitante	Meu técnico continua sem abrir a intranet.
+rota_corporativo/co_13_arquitetura.rpy	214	co_dev	O registro pode mudar. A gente precisa é mostrar o efeito de cada escolha.
+rota_corporativo/co_13_arquitetura.rpy	220	co_solicitante	Piloto com a minha equipe? Melhor ainda. A gente testa na rua, não na imaginação.
+rota_corporativo/co_13_arquitetura.rpy	221	co_dev	E a consulta e o bloqueio continuam no plano. Só a liberação para todos espera uma janela.
+rota_corporativo/co_13_arquitetura.rpy	234	co_solicitante	Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não.
+rota_corporativo/co_13_arquitetura.rpy	237	co_dev	Vou colar esse texto na página do Compasso no wiki. A [NOME_CO_QUALIDADE] vai gostar: está registrado.
+rota_corporativo/co_14_comemoracao.rpy	18	co_mentora	[player_name], olha isso. A intranet diz que o [NOME_CO_LEGADO] completa 25 anos de Grupo Vértice hoje.
+rota_corporativo/co_14_comemoracao.rpy	19	co_mentora	Ele não falou nada para ninguém, claro. Vamos fazer uma surpresa? Ele está numa reunião na diretoria e volta às 17h30.
+rota_corporativo/co_14_comemoracao.rpy	23	co_dev	Bora! Tenho uma ideia de bolo que vai entrar para a história.
+rota_corporativo/co_14_comemoracao.rpy	27	co_qualidade	Uma hora e meia. Dá tempo, se cada um pegar uma tarefa. Já estou montando a lista.
+rota_corporativo/co_14_comemoracao.rpy	35	co_dev	Eu desenho a tela cinza, você confere se as abas em degradê estão certas. Fidelidade histórica!
+rota_corporativo/co_14_comemoracao.rpy	40	co_mentora	Vamos por partes: você passa nas mesas, eu desço para comprar. A loja do térreo grava nome em caneca.
+rota_corporativo/co_14_comemoracao.rpy	45	co_qualidade	Você leva para a central, eu cuido do andar. Meta: 50 assinaturas. Registrado como prioridade alta.
+rota_corporativo/co_14_comemoracao.rpy	61	co_legado	Mas o que é isso? Alguém quebrou o fechamento de novo?
+rota_corporativo/co_14_comemoracao.rpy	73	co_legado	Entrei aqui em 1999, consertando planilha de folha de pagamento. Em 2008 me deram um sistema novo para cuidar. Achei que ia ficar dois anos.
+rota_corporativo/co_14_comemoracao.rpy	75	co_legado	Já que estão todos aqui, vou aproveitar. Eu me aposento em março.
+rota_corporativo/co_14_comemoracao.rpy	82	co_qualidade	E as rotinas noturnas do SGC? Metade delas não está em documento nenhum.
+rota_corporativo/co_14_comemoracao.rpy	86	co_mentora	Na TI tem um nome feio para isso: fator ônibus. É uma pergunta simples. Se uma pessoa sair, o que vai embora junto com ela?
+rota_corporativo/co_14_comemoracao.rpy	88	co_legado	Eu sei. Está tudo aqui na cabeça, e isso é um risco. Eu mesmo devia ter resolvido antes.
+rota_corporativo/co_14_comemoracao.rpy	91	co_qualidade	Nem tudo. A máquina de café tem bilhete, e já funciona sem você. É o único item da lista com teste de aceitação.
+rota_corporativo/co_14_comemoracao.rpy	93	co_legado	Então dá pra anotar o resto também. Só vou precisar de mais papel.
+rota_corporativo/co_14_comemoracao.rpy	97	co_legado	[player_name] já ouviu alguns causos meus e anotou tudo com data. Foi aí que eu vi o tamanho do que não está escrito.
+rota_corporativo/co_14_comemoracao.rpy	107	co_legado	Causos do SGC. Gostei do nome. Tem a greve de 2013, a Tia Neide, o comentário de 2010...
+rota_corporativo/co_14_comemoracao.rpy	108	co_legado	Fechado. Primeira sessão na quarta, depois do almoço. Quem quiser ouvir leva café.
+rota_corporativo/co_14_comemoracao.rpy	110	co_qualidade	Eu levo o gravador e crio a página. Se não está registrado, não aconteceu.
+rota_corporativo/co_14_comemoracao.rpy	114	co_legado	Ideia boa. Deixa eu pensar com calma. Hoje não é dia de prometer nada.
+rota_corporativo/co_14_comemoracao.rpy	115	co_mentora	A ideia fica anotada. Quando você quiser, a gente marca.
+rota_corporativo/co_14_comemoracao.rpy	121	co_legado	Obrigado, pessoal. E até março eu prometo responder qualquer pergunta. Até as bobas.
+rota_corporativo/co_14_comemoracao.rpy	122	co_mentora	Vamos aproveitar essa promessa. Ainda precisamos pensar em como guardar o que você sabe.
+rota_corporativo/co_14_comemoracao.rpy	128	co_legado	A Tia Neide vai durar mais do que eu. Ela nem toma café.
+rota_corporativo/co_14_comemoracao.rpy	129	co_mentora	Ri, mas a pergunta é séria. Precisamos guardar o que vocês dois sabem.
+rota_corporativo/co_14_comemoracao.rpy	139	co_dev	Hora do bolo! E ninguém corta a parte da Solução vazia, que é patrimônio.
+rota_corporativo/co_15_gestao.rpy	19	co_mentora	Vamos por partes. A janela reservada para nós é no sábado da semana 8, das 0h às 4h.
+rota_corporativo/co_15_gestao.rpy	20	co_mentora	O CAB se reúne às quintas. Nossa RFC precisa entrar até a quinta da semana 7. Se perder, só na janela seguinte.
+rota_corporativo/co_15_gestao.rpy	27	co_qualidade	Uma semana para código, uma para testes e CAB, e a janela logo depois. Quem quiser mudar de ideia, muda hoje.
+rota_corporativo/co_15_gestao.rpy	34	co_mentora	Antes, o acordo da semana passada. [NOME_CO_DEV], como foi a investigação do WhatsApp?
+rota_corporativo/co_15_gestao.rpy	36	co_dev	Achei os dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. O jurídico pediu 20 dias.
+rota_corporativo/co_15_gestao.rpy	37	co_mentora	Então seguimos o combinado. Na janela da semana 8 entram a central e o piloto da equipe do [NOME_CO_SOLICITANTE]. A liberação para todos fica para a janela seguinte.
+rota_corporativo/co_15_gestao.rpy	39	co_mentora	Antes, o acordo da semana passada: consulta e bloqueio primeiro, para todos. O WhatsApp fica para a próxima rodada, sem data.
+rota_corporativo/co_15_gestao.rpy	42	co_dev	O [NOME_CO_SOLICITANTE] já me perguntou quando a gente começa a investigar. Respondi: depois da janela. Ele mandou um joinha.
+rota_corporativo/co_15_gestao.rpy	46	co_mentora	Agora a capacidade. A camada, a trilha e a reabertura de chamado já estão em andamento. Até a janela, cabem só mais dois itens grandes, e temos quatro candidatos.
+rota_corporativo/co_15_gestao.rpy	47	co_mentora	[player_name], monta o plano. Depois a gente confere junto.
+rota_corporativo/co_15_gestao.rpy	56	co_mentora	Consulta e bloqueio. O [NOME_CO_SOLICITANTE] diria que é exatamente o que faltou no dia do Wellington.
+rota_corporativo/co_15_gestao.rpy	57	co_mentora	E a [NOME_CO_SUPERVISORA] diria que o bloqueio, com a exceção das 72 h registrada, é o que ela aprovou na inspeção.
+rota_corporativo/co_15_gestao.rpy	58	co_qualidade	Tema de cores e relatório em PDF vão para o backlog, registrados. Ninguém perde a ideia, só a vaga.
+rota_corporativo/co_15_gestao.rpy	61	co_mentora	A consulta entrou, mas o bloqueio ficou de fora. A [NOME_CO_SUPERVISORA] diria que, sem ele, o [NOME_CO_SOLICITANTE] consulta e encontra \"Resolvido\" com a Solução vazia, igual a hoje.
+rota_corporativo/co_15_gestao.rpy	63	co_mentora	O bloqueio entrou, mas a consulta ficou de fora. O [NOME_CO_SOLICITANTE] diria que a solução fica bem escrita num lugar que ele não consegue ver. Ele continuaria ligando para a central.
+rota_corporativo/co_15_gestao.rpy	65	co_mentora	Nenhum dos dois necessários entrou. O tema de cores ninguém pediu. E o SGC já emite um relatório mensal parecido. O [NOME_CO_SOLICITANTE] e a [NOME_CO_SUPERVISORA] continuariam com o mesmo problema de antes.
+rota_corporativo/co_15_gestao.rpy	66	co_mentora	O comitê de produto fechou o recorte com a consulta e o bloqueio, que vieram da entrevista. A gente segue com os dois, e o seu plano fica anotado para a conversa de revisão.
+rota_corporativo/co_15_gestao.rpy	71	co_qualidade	Próximo ponto: o CAB. [player_name], como você levaria a implantação até lá?
+rota_corporativo/co_15_gestao.rpy	78	co_qualidade	Isso. RFC normal, com tudo o que o comitê precisa para decidir sem adivinhar.
+rota_corporativo/co_15_gestao.rpy	79	co_qualidade	Plano de rollback é a primeira coisa que eu leio. Se não tem, devolvo antes do CAB. Nada pessoal.
+rota_corporativo/co_15_gestao.rpy	83	co_qualidade	Emergencial é para restaurar serviço parado. Usar para furar fila faz o CAB desconfiar de todo pedido nosso.
+rota_corporativo/co_15_gestao.rpy	84	co_qualidade	Em 2019, uma mudança sem registro zerou o relatório da diretoria. Aí foram seis meses revisando cada RFC duas vezes. Não quero repetir.
+rota_corporativo/co_15_gestao.rpy	88	co_qualidade	O Compasso lê o mesmo Oracle da central, no meio do expediente, sem plano de volta combinado.
+rota_corporativo/co_15_gestao.rpy	89	co_qualidade	Se travar, 140 atendentes param. E um e-mail não pergunta a ninguém se pode.
+rota_corporativo/co_15_gestao.rpy	92	co_mentora	Imagina você do outro lado da mesa, no CAB. O que precisa saber para aprovar uma mudança?
+rota_corporativo/co_15_gestao.rpy	97	co_qualidade	Então é uma RFC normal, com a janela de sábado, os testes de regressão, o plano de rollback e quem responde por cada passo.
+rota_corporativo/co_15_gestao.rpy	98	co_qualidade	Te mando o modelo. É menos chato do que parece.
+rota_corporativo/co_15_gestao.rpy	111	co_legado	Agora o que me tira o sono: a carga do histórico. São 200 mil descrições do SGC indo para a tabela nova.
+rota_corporativo/co_15_gestao.rpy	113	co_legado	Tem texto de 2008, tem gente que colou do Word, tem campo com 4 mil caracteres. Isso aí tem história, e nem toda é bonita.
+rota_corporativo/co_15_gestao.rpy	123	co_legado	Em março eu não tô aqui. Quem ficar de plantão vai saber quando parar a carga? Já treinou como desfazer?
+rota_corporativo/co_15_gestao.rpy	124	co_legado	Risco comigo de sobreaviso é sorte. E sorte não entra em RFC.
+rota_corporativo/co_15_gestao.rpy	128	co_legado	Isso. Com dados de verdade, não com os 50 chamados bonitinhos que o [NOME_CO_DEV] escreveu ontem.
+rota_corporativo/co_15_gestao.rpy	129	co_qualidade	E o critério de parada combinado antes. Ninguém decide nada às 2h da manhã.
+rota_corporativo/co_15_gestao.rpy	132	co_legado	Os 50 de teste foram escritos ontem. Os de 2008 têm acento de outro padrão, texto colado do Word e campo com 4 mil caracteres.
+rota_corporativo/co_15_gestao.rpy	133	co_legado	O script passa no teste e quebra na janela, com a central esperando.
+rota_corporativo/co_15_gestao.rpy	136	co_mentora	Como descobrir o problema antes da janela, e não durante?
+rota_corporativo/co_15_gestao.rpy	141	co_legado	Isso. Ensaio numa cópia de produção, critério de parada combinado e script de reversão testado.
+rota_corporativo/co_15_gestao.rpy	142	co_qualidade	Fica como risco na RFC, com o ensaio como resposta.
+rota_corporativo/co_15_gestao.rpy	145	co_qualidade	Então tem ensaio na quarta à noite, numa cópia de produção. Quem fica comigo?
+rota_corporativo/co_15_gestao.rpy	147	co_qualidade	E você, pensa bem antes de ficar. Está com olheira de quem já fez a janela.
+rota_corporativo/co_15_gestao.rpy	159	co_qualidade	Ótimo. Eu levo o checklist, você leva a paciência. Pizza por conta do projeto, já pedi.
+rota_corporativo/co_15_gestao.rpy	164	co_legado	Combinado. Te mostro onde o script costuma escorregar. Traz caneta, que eu falo rápido quando o assunto é PL/SQL.
+rota_corporativo/co_15_gestao.rpy	167	co_qualidade	Descanso também é gestão de risco. Boa prova. Eu te mando o resultado do ensaio.
+rota_corporativo/co_15_gestao.rpy	191	co_dev	Primeira RFC da sua vida? A minha voltou três vezes. Na terceira eu aprendi o que era plano de rollback.
+rota_corporativo/co_16_codificacao.rpy	24	co_legado	Bom dia, [player_name]. Hoje você mexe no coração do fechamento. Sem pressão.
+rota_corporativo/co_16_codificacao.rpy	25	co_legado	Mentira. Tem pressão, sim. Mas a gente divide.
+rota_corporativo/co_16_codificacao.rpy	27	co_legado	E você chegou com cara de quem não descansou no fim de semana. Café primeiro, código depois. Código com sono vira incidente.
+rota_corporativo/co_16_codificacao.rpy	29	co_dev	Bora! A camada já recebe os chamados do SGC e traduz para o modelo do Compasso. Falta a regra de verdade.
+rota_corporativo/co_16_codificacao.rpy	30	co_dev	Você implementa a validação da descrição e a exceção da rotina das 72 h. Eu sigo na tela de consulta.
+rota_corporativo/co_16_codificacao.rpy	43	co_legado	Antes de digitar a primeira linha, me conta. Por onde você começa?
+rota_corporativo/co_16_codificacao.rpy	52	co_legado	São 4 mil linhas sem teste. Você mudaria o escopo da RFC e o risco de regressão sem ninguém pedir.
+rota_corporativo/co_16_codificacao.rpy	53	co_legado	A RFC que vai ao CAB fala da camada, não do JSF. Mexer na tela antiga seria outra mudança, com outro risco.
+rota_corporativo/co_16_codificacao.rpy	58	co_legado	Isso. Primeiro você fotografa o que o sistema faz, certo ou errado. Depois mexe.
+rota_corporativo/co_16_codificacao.rpy	59	co_legado	Se alguma coisa mudar sem querer, o teste avisa antes da central.
+rota_corporativo/co_16_codificacao.rpy	64	co_dev	Essa consulta varre a tabela inteira e tem o bug de fuso de 2014. Copiar é herdar os dois.
+rota_corporativo/co_16_codificacao.rpy	65	co_dev	No pico das nove, com 140 atendentes lendo o mesmo Oracle, isso trava a tela de todo mundo.
+rota_corporativo/co_16_codificacao.rpy	69	co_legado	Vamos de novo, com calma. O que você precisa ter nas mãos antes de alterar?
+rota_corporativo/co_16_codificacao.rpy	75	co_legado	Agora sim. Teste de caracterização registra o que o código faz hoje, mesmo que esteja errado.
+rota_corporativo/co_16_codificacao.rpy	76	co_legado	O errado a gente corrige depois, com RFC. Hoje a gente só não quer surpresa.
+rota_corporativo/co_16_codificacao.rpy	85	co_dev	Primeiro teste: chamado de Reset de senha, aberto há 72 h, sem retorno do solicitante. O SGC resolve sozinho e deixa a Solução vazia.
+rota_corporativo/co_16_codificacao.rpy	86	co_dev	Passou. Acabamos de documentar o defeito mais famoso do prédio.
+rota_corporativo/co_16_codificacao.rpy	87	co_dev	Segundo: a data de fechamento da rotina. Espera aí.
+rota_corporativo/co_16_codificacao.rpy	94	co_dev	Olha isso. É o tal bug de fuso de 2014. Todo mundo desconfiava, ninguém tinha provado. Bora consertar?
+rota_corporativo/co_16_codificacao.rpy	104	co_legado	A hora do Norte. Em 2015 a gente riu, prometeu olhar e não registrou nada.
+rota_corporativo/co_16_codificacao.rpy	105	co_legado	Desta vez anota o causo junto. Desde quando acontece, quem reclamou, qual relatório e com quem ficou o problema.
+rota_corporativo/co_16_codificacao.rpy	113	co_dev	É, eu sei. Se eu mexer agora, o relatório do Norte muda e ninguém pediu. É chefão escondido no mapa: a gente marca e volta depois, com equipamento.
+rota_corporativo/co_16_codificacao.rpy	116	co_dev	Se não está registrado, não aconteceu. Falei igual à [NOME_CO_QUALIDADE]. Não conta para ela.
+rota_corporativo/co_16_codificacao.rpy	123	co_dev	Você deixou a mudança “[co_av_mudanca]” na bancada. O histórico mostra os eventos dessa amostra; isso ainda não publica uma mudança no SGC.
+rota_corporativo/co_16_codificacao.rpy	128	co_dev	Antes do almoço, a [NOME_CO_QUALIDADE] pediu o quadro de rastreabilidade do que a gente mexeu. Vai anexo na RFC.
+rota_corporativo/co_16_codificacao.rpy	129	co_dev	Cada critério liga num requisito e num teste. Se não liga, alguém pergunta no CAB.
+rota_corporativo/co_16_codificacao.rpy	133	co_dev	Critério sem teste. Bem achado. Escrevo agora: atendente pela URL, acesso negado, tentativa na trilha.
+rota_corporativo/co_16_codificacao.rpy	136	co_dev	Quadro fechado. Mando para a [NOME_CO_QUALIDADE].
+rota_corporativo/co_16_codificacao.rpy	145	co_dev	Abri meu pull request da tela de consulta. Revisa para mim? Segundo olhar sempre acha alguma coisa.
+rota_corporativo/co_16_codificacao.rpy	164	co_mentora	(mensagem) Vi a aprovação no canal da equipe. Revisão existe justamente para um segundo olhar. Os testes passaram porque nenhum chama a API.
+rota_corporativo/co_16_codificacao.rpy	170	co_dev	Valeu, ajusto. Mas olha: passou batido que a API aceita descrição vazia vinda da integração.
+rota_corporativo/co_16_codificacao.rpy	171	co_dev	A tela bloqueia, mas a integração do SGC passa direto.
+rota_corporativo/co_16_codificacao.rpy	177	co_dev	Pegou. Os testes passavam porque nenhum chamava a API direto.
+rota_corporativo/co_16_codificacao.rpy	178	co_dev	Botão desabilitado é só a porta da frente. A integração entra pela porta dos fundos.
+rota_corporativo/co_16_codificacao.rpy	183	co_dev	Deixa eu fazer a pergunta que a [NOME_CO_QUALIDADE] faria. Por onde mais um chamado pode ser resolvido, além da tela?
+rota_corporativo/co_16_codificacao.rpy	188	co_dev	Isso. Eu escrevi a regra onde eu via o botão. Erro meu, sem drama.
+rota_corporativo/co_16_codificacao.rpy	192	co_dev	Anotado: validação só na tela não vale. A API tem que recusar também.
+rota_corporativo/co_16_codificacao.rpy	202	co_legado	Sua vez de ouvir, [player_name]. Li seu pull request. Dois comentários.
+rota_corporativo/co_16_codificacao.rpy	203	co_legado	Primeiro: o teste se chama teste_fechamento_2. Daqui a cinco anos, alguém vê esse nome falhar e não sabe o que quebrou.
+rota_corporativo/co_16_codificacao.rpy	204	co_legado	Põe o comportamento no nome. Algo como: resolver sem descrição mantém Em atendimento.
+rota_corporativo/co_16_codificacao.rpy	207	co_legado	Segundo: descrição só com espaços. Esse caso eu conheço.
+rota_corporativo/co_16_codificacao.rpy	208	co_legado	Em 2011 um atendente descobriu que três espaços passavam na validação do SGC. Virou moda na central.
+rota_corporativo/co_16_codificacao.rpy	220	co_legado	É assim. Revisão não é nota, é conversa. Me chama quando subir de novo.
+rota_corporativo/co_16_codificacao.rpy	226	co_dev	Bora! Fico devendo uma depois da API. Você escreve o teste, eu tento quebrar.
+rota_corporativo/co_16_codificacao.rpy	231	co_legado	Funcionar hoje é o mínimo. O teste é para quem mexer aqui daqui a cinco anos.
+rota_corporativo/co_16_codificacao.rpy	232	co_legado	Pode ser você. Pode ser alguém que nunca vai poder me ligar.
+rota_corporativo/co_16_codificacao.rpy	255	co_dev	Funciona na homologação! Semana que vem é com a [NOME_CO_QUALIDADE].
+rota_corporativo/co_16_codificacao.rpy	257	co_dev	E à noite eu sigo com o WhatsApp. O provedor mandou o contrato, e o jurídico já está lendo.
+rota_corporativo/co_16_codificacao.rpy	259	co_legado	Mudança pequena, rede grande. Em 2008 a gente fazia o contrário e chamava de coragem.
+rota_corporativo/co_16_codificacao.rpy	260	co_legado	Chamava de coragem até a primeira sexta-feira à noite.
+rota_corporativo/co_16b_incidente.rpy	47	co_dev	Chegou cedo. Que bom. Olha isso e me diz que eu estou lendo errado.
+rota_corporativo/co_16b_incidente.rpy	49	co_dev	O Edson está em campo desde ontem. Esse homem não baixa nem a foto da festa junina.
+rota_corporativo/co_16b_incidente.rpy	55	co_dev	Meu dedo está no botão de desligar o servidor. Fala alguma coisa antes que eu aperte.
+rota_corporativo/co_16b_incidente.rpy	56	co_legado	(telefone) Tira o dedo, menino. O registro de hoje ainda não foi copiado. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro.
+rota_corporativo/co_16b_incidente.rpy	57	co_dev	Então eu fico olhando ele levar tudo?
+rota_corporativo/co_16b_incidente.rpy	58	co_legado	(telefone) Não. Fecha a porta e deixa a luz acesa.
+rota_corporativo/co_16b_incidente.rpy	72	co_dev	O Edson desceu da escada e está ligando de volta. É o número do cadastro. Eu conferi.
+rota_corporativo/co_16b_incidente.rpy	74	co_dev	Agora o dono da conta. Eu ligo para o número do cadastro dele, não para o que está no chamado.
+rota_corporativo/co_16b_incidente.rpy	76	co_solicitante	(telefone) Fala! Disseram que eu estou roubando a empresa. Eu estou numa subestação, com um sanduíche na mão.
+rota_corporativo/co_16b_incidente.rpy	77	co_dev	Edson, confirma para eu anotar: você não ligou para a central esta madrugada?
+rota_corporativo/co_16b_incidente.rpy	78	co_solicitante	(telefone) De madrugada eu estava trocando um disjuntor. Pedi café, e nem isso veio.
+rota_corporativo/co_16b_incidente.rpy	80	co_dev	Alguém ligou dizendo que era você. Saiu com a senha em dois minutos e levou a agenda da empresa.
+rota_corporativo/co_16b_incidente.rpy	82	co_solicitante	(telefone) A agenda tem o telefone da minha equipe inteira. O que eu digo para eles?
+rota_corporativo/co_16b_incidente.rpy	83	co_dev	Me dá uma hora. Quando você souber, vai ser por mim, e não pelo corredor.
+rota_corporativo/co_16b_incidente.rpy	99	co_dev	Recuperado: senha nova do Edson, com ele do outro lado da linha. E o alerta agora toca no celular do plantão, não numa caixa vazia.
+rota_corporativo/co_16b_incidente.rpy	102	co_legado	O servidor caiu, voltou e já esqueceu. A Tia Neide nem piscou. Mulher forte.
+rota_corporativo/co_16b_incidente.rpy	104	co_legado	A central não parou um minuto.
+rota_corporativo/co_16b_incidente.rpy	106	co_legado	O começo do registro a gente perdeu. O que sobrou está guardado, e na próxima a cópia vem primeiro.
+rota_corporativo/co_16b_incidente.rpy	108	co_legado	E o registro está guardado, inteiro.
+rota_corporativo/co_16b_incidente.rpy	112	co_dev	De manhã a gente desligou tudo, e eu me senti ótimo por uns dez segundos.
+rota_corporativo/co_16b_incidente.rpy	114	co_legado	Depois arrumou, menino. Agora você sabe a ordem certa.
+rota_corporativo/co_16b_incidente.rpy	116	co_dev	De manhã eu ia ser rápido. Ia desligar tudo e me sentir ótimo.
+rota_corporativo/co_16b_incidente.rpy	118	co_legado	Você foi rápido, menino. Só que na ordem certa.
+rota_corporativo/co_16b_incidente.rpy	122	co_dev	O Edson mandou uma foto. É o sanduíche. Legenda: \"este sou eu mesmo\".
+rota_corporativo/co_16b_incidente.rpy	138	co_dev	São sete e quinze e somos dois. Primeiro a luz: você copia o registro da noite, antes que ele se apague sozinho.
+rota_corporativo/co_16b_incidente.rpy	140	co_dev	Agora a porta. Troquei a senha... e a lista continua descendo. Como assim?
+rota_corporativo/co_16b_incidente.rpy	143	co_dev	Ah. Quem já entrou não precisa da senha de novo. Tem que encerrar a sessão também.
+rota_corporativo/co_16b_incidente.rpy	146	co_dev	Parou. Porta fechada, luz acesa. Entendi o que ele quis dizer.
+rota_corporativo/co_16b_incidente.rpy	167	co_supervisora	O chamado foi resolvido em dois minutos. A descrição tem três espaços. Ontem eu elogiei esse tempo na reunião.
+rota_corporativo/co_16b_incidente.rpy	170	co_legado	Então ninguém sabe como a central conferiu quem era. Nem a gente, nem quem atendeu vai lembrar direito.
+rota_corporativo/co_16b_incidente.rpy	172	co_dev	O alerta tocou às 4h20. Foi para uma caixa de e-mail que ninguém abre de madrugada. E já procurei: teve outra senha trocada por telefone esta noite. Bloqueei também.
+rota_corporativo/co_16b_incidente.rpy	173	co_dev	Quem atendeu a ligação de quem fingiu ser o Edson?
+rota_corporativo/co_16b_incidente.rpy	176	co_supervisora	Quem atendeu fez o que eu cobro: rápido. Então a pergunta é para mim.
+rota_corporativo/co_16b_incidente.rpy	179	co_dev	Justo. E o provedor da nuvem, não viu milhares de nomes saindo?
+rota_corporativo/co_16b_incidente.rpy	182	co_qualidade	O provedor cuida da infraestrutura. A gente controla quem usa as nossas credenciais.
+rota_corporativo/co_16b_incidente.rpy	200	co_mentora	A conta está fechada, mas a agenda saiu. O que eu digo, e para quem?
+rota_corporativo/co_16b_incidente.rpy	216	co_dev	Ele ficou dez minutos conversando. Se alguém tivesse avisado, desligava no \"bom dia\".
+rota_corporativo/co_16b_incidente.rpy	226	co_dev	Ele virou assunto sem ter feito nada. E a diretoria soube pelo grupo, junto com todo mundo.
+rota_corporativo/co_16b_incidente.rpy	230	co_qualidade	Dá para arrumar. Quem precisa decidir alguma coisa com essa notícia? E o que essa pessoa tem que fazer depois de ler?
+rota_corporativo/co_16b_incidente.rpy	238	co_mentora	Quatro linhas. O que aconteceu e o que já fizemos. O que falta saber. O que cada um faz agora. A hora da próxima notícia.
+rota_corporativo/co_16b_incidente.rpy	242	co_qualidade	Anotei: a equipe soube às sete e dez. Se houver prazo na lei, ele conta daí. Se é preciso avisar a autoridade e as pessoas, quem decide é a encarregada, com o jurídico.
+rota_corporativo/co_16b_incidente.rpy	246	co_dev	Prometi ligar pro Edson e já passou da hora. Vou pedir desculpa. Se ligarem pra equipe dele de novo, é pra desligar e confirmar pelo contato que já têm.
+rota_corporativo/co_16b_incidente.rpy	248	co_dev	E eu ligo pro Edson, como prometi. Se ligarem pra equipe dele de novo, é pra desligar e confirmar pelo contato que já têm.
+rota_corporativo/co_16b_incidente.rpy	265	co_supervisora	Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.
+rota_corporativo/co_16b_incidente.rpy	268	co_dev	A gente desligou a central inteira hoje cedo. Então não vim dar bronca em ninguém.
+rota_corporativo/co_16b_incidente.rpy	270	co_dev	Eu quase desliguei a central inteira hoje cedo. Então não vim dar bronca em ninguém.
+rota_corporativo/co_16b_incidente.rpy	273	co_supervisora	Quero uma regra que funcione às três da manhã, com gente cansada.
+rota_corporativo/co_16b_incidente.rpy	283	co_qualidade	(mensagem) Esses dados estão em muitos cadastros por aí. Saber a resposta não prova que é a pessoa.
+rota_corporativo/co_16b_incidente.rpy	288	co_supervisora	Treinamento ajuda, e eu vou fazer. Mas na semana que vem a meta é a mesma e a fila também.
+rota_corporativo/co_16b_incidente.rpy	289	co_dev	Sem mudar a regra, a pressa ganha de novo. Eu sei bem como é.
+rota_corporativo/co_16b_incidente.rpy	295	co_supervisora	Essa funciona com sono. Dá para seguir sem ter que adivinhar.
+rota_corporativo/co_16b_incidente.rpy	300	co_dev	Hoje de manhã eu falei com o Edson de verdade. Como eu tinha certeza de que era ele?
+rota_corporativo/co_16b_incidente.rpy	317	co_supervisora	E esse tempo aparece separado no relatório. A meta não castiga quem confere, e ninguém esconde chamado parado ali.
+rota_corporativo/co_16b_incidente.rpy	319	co_dev	E a descrição com três espaços já não passa. Essa a gente resolveu ontem, sem saber para quê.
+rota_corporativo/co_17_testes_seguranca.rpy	23	co_qualidade	Bom dia. Plano de testes, versão final. Seis blocos.
+rota_corporativo/co_17_testes_seguranca.rpy	24	co_qualidade	Um: unidade. Dois: integração com o SGC em homologação. Três: perfis. Quatro: trilha de auditoria.
+rota_corporativo/co_17_testes_seguranca.rpy	28	co_qualidade	Cinco: carga do pico das nove, com 1.500 usuários. Seis: regressão.
+rota_corporativo/co_17_testes_seguranca.rpy	29	co_qualidade	Cada bloco tem responsável, data e evidência. Sem o registro, como eu vou conferir?
+rota_corporativo/co_17_testes_seguranca.rpy	33	co_dev	Unidade e integração são comigo. A carga eu rodo à noite, para não assustar a central.
+rota_corporativo/co_17_testes_seguranca.rpy	35	co_qualidade	[player_name], perfis e regressão ficam com você e comigo. Começa pelos perfis.
+rota_corporativo/co_17_testes_seguranca.rpy	51	co_qualidade	Quatro perfis. Como você prova que essa matriz vale de verdade?
+rota_corporativo/co_17_testes_seguranca.rpy	65	co_qualidade	Isso. Perfil se testa pelo lado do não.
+rota_corporativo/co_17_testes_seguranca.rpy	66	co_qualidade	E a tentativa negada também vai para a trilha: quem tentou, com qual perfil, quando.
+rota_corporativo/co_17_testes_seguranca.rpy	71	co_qualidade	Prova que funciona para quem pode tudo. Não prova que alguém é impedido.
+rota_corporativo/co_17_testes_seguranca.rpy	72	co_qualidade	E se um atendente conseguir abrir a trilha? Com o administrador você nunca ia descobrir.
+rota_corporativo/co_17_testes_seguranca.rpy	77	co_qualidade	Botão escondido não é controle de acesso. Quem souber o endereço da API chama direto.
+rota_corporativo/co_17_testes_seguranca.rpy	78	co_dev	É o meu erro da semana passada, só que com permissão no lugar de descrição.
+rota_corporativo/co_17_testes_seguranca.rpy	82	co_qualidade	Vamos pelo outro lado. Como provar que alguém não consegue fazer uma coisa?
+rota_corporativo/co_17_testes_seguranca.rpy	88	co_qualidade	Isso. Teste de permissão pergunta: e se tentar? Anotado no plano.
+rota_corporativo/co_17_testes_seguranca.rpy	94	co_dev	Esse teria virado manchete na auditoria. Bem achado.
+rota_corporativo/co_17_testes_seguranca.rpy	103	co_qualidade	Lembra do buraco no quadro? Agora tá fechado: requisito, critério e teste. É assim que eu gosto de achar bug, uma semana antes.
+rota_corporativo/co_17_testes_seguranca.rpy	106	co_qualidade	Abre o quadro de rastreabilidade da semana passada.
+rota_corporativo/co_17_testes_seguranca.rpy	108	co_qualidade	O critério existia. O teste que provava o 'não' não existia. O elo que faltou virou bug.
+rota_corporativo/co_17_testes_seguranca.rpy	109	co_dev	Corrijo no servidor e escrevo o teste que faltou. Ainda bem que foi aqui, e não depois da janela.
+rota_corporativo/co_17_testes_seguranca.rpy	112	co_qualidade	Agora a regressão. A RFC pede a lista do que roda antes da janela. O que entra?
+rota_corporativo/co_17_testes_seguranca.rpy	121	co_dev	O Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente.
+rota_corporativo/co_17_testes_seguranca.rpy	126	co_qualidade	Isso. Regressão olha para o que já funcionava, inclusive o que o Compasso só toca de leve.
+rota_corporativo/co_17_testes_seguranca.rpy	127	co_qualidade	E os testes de caracterização da semana passada entram direto. Já estão prontos.
+rota_corporativo/co_17_testes_seguranca.rpy	132	co_qualidade	Depois da janela, defeito vira incidente com a central aberta. Regressão serve para descobrir antes.
+rota_corporativo/co_17_testes_seguranca.rpy	136	co_qualidade	Pensa no que já funcionava e pode ser afetado.
+rota_corporativo/co_17_testes_seguranca.rpy	142	co_qualidade	Fechado. Lista registrada na RFC.
+rota_corporativo/co_17_testes_seguranca.rpy	152	co_dev	Está na hora daquele registro de sexta. [NOME_CO_QUALIDADE], senta aqui com a gente.
+rota_corporativo/co_17_testes_seguranca.rpy	156	co_dev	Gente. Olha isso aqui.
+rota_corporativo/co_17_testes_seguranca.rpy	160	co_dev	Provisório desde 2012. É mais velho que meu primeiro celular.
+rota_corporativo/co_17_testes_seguranca.rpy	164	co_qualidade	Respira. Ninguém copia, ninguém posta print. A gente decide como relatar.
+rota_corporativo/co_17_testes_seguranca.rpy	174	co_qualidade	Era exatamente o que eu ia pedir. Registro primeiro, conversa depois.
+rota_corporativo/co_17_testes_seguranca.rpy	182	co_legado	(mensagem) Essa é minha. 2012, integração com o RH para entregar numa sexta. Pus a senha ali \"só até segunda\".
+rota_corporativo/co_17_testes_seguranca.rpy	183	co_legado	(mensagem) Ninguém voltou para corrigir. Nem eu. Me põe no registro como quem ajuda a resolver.
+rota_corporativo/co_17_testes_seguranca.rpy	189	co_qualidade	Espera. Expor um segredo para 300 pessoas aumenta o problema. Vamos trocar a senha agora.
+rota_corporativo/co_17_testes_seguranca.rpy	198	co_qualidade	Dois lugares, não um. Sem isso, a gente trocava a senha e o build da madrugada quebrava no sábado.
+rota_corporativo/co_17_testes_seguranca.rpy	199	co_dev	E o registro já existia desde sexta. Só faltava abrir o arquivo com testemunha.
+rota_corporativo/co_17_testes_seguranca.rpy	202	co_qualidade	Passo a passo. Um: a senha vai para o cofre de segredos, e a integração passa a ler de lá.
+rota_corporativo/co_17_testes_seguranca.rpy	203	co_qualidade	Apagar a linha do arquivo não basta. A senha antiga continua no histórico do repositório, para quem quiser procurar.
+rota_corporativo/co_17_testes_seguranca.rpy	204	co_qualidade	Dois: por isso trocamos a senha do usuário de integração. É mudança padrão, pré-aprovada. Não espera o CAB.
+rota_corporativo/co_17_testes_seguranca.rpy	206	co_qualidade	E o script de build passa a ler do cofre também. Entra na mesma mudança padrão.
+rota_corporativo/co_17_testes_seguranca.rpy	207	co_qualidade	Três: registramos o caso. O que aconteceu, desde quando, o que fizemos. Sem nome de culpado.
+rota_corporativo/co_17_testes_seguranca.rpy	209	co_dev	Sem caça às bruxas. Gostei.
+rota_corporativo/co_17_testes_seguranca.rpy	211	co_qualidade	Caça às bruxas só ensina as pessoas a esconder. Eu quero que me contem.
+rota_corporativo/co_17_testes_seguranca.rpy	237	co_supervisora	Tenho quarenta minutos. Depois disso, minha equipe volta para a fila. Vamos ver esse Compasso.
+rota_corporativo/co_17_testes_seguranca.rpy	239	co_qualidade	Três roteiros: bloqueio da descrição vazia, modelos de descrição e trilha.
+rota_corporativo/co_17_testes_seguranca.rpy	259	co_supervisora	Vinte segundos. Isso cabe no meu TMA. Paulo, de novo, agora com o modelo de VPN.
+rota_corporativo/co_17_testes_seguranca.rpy	276	co_supervisora	Isso aqui. Na auditoria interna de 2021, passei uma semana montando planilha para explicar quem fechou o quê.
+rota_corporativo/co_17_testes_seguranca.rpy	277	co_supervisora	Com essa tela, eu teria economizado a semana inteira.
+rota_corporativo/co_17_testes_seguranca.rpy	279	co_supervisora	Aprovado pela central. Mas o treinamento da minha equipe é antes da janela, não depois.
+rota_corporativo/co_17_testes_seguranca.rpy	281	co_qualidade	Registrado. Treinamento na sexta, quinze minutos por turno.
+rota_corporativo/co_17_testes_seguranca.rpy	301	co_qualidade	Aprovada. Janela de sábado, da meia-noite às quatro.
+rota_corporativo/co_17_testes_seguranca.rpy	302	co_qualidade	E a RFC passou sem nenhuma pergunta. Isso quase nunca acontece. Tirei print.
+rota_corporativo/co_17_testes_seguranca.rpy	304	co_qualidade	Aprovada. Janela de sábado, da meia-noite às quatro.
+rota_corporativo/co_17_testes_seguranca.rpy	305	co_qualidade	Teve duas perguntas sobre o plano de volta. Respondi com o roteiro que a gente revisou. Passou.
+rota_corporativo/co_17_testes_seguranca.rpy	308	co_dev	Bora! Agora é a semana 8.
+rota_corporativo/co_17_testes_seguranca.rpy	310	co_qualidade	Agora é descansar antes de sexta à noite. Janela de madrugada com sono é incidente esperando acontecer.
+rota_corporativo/co_17_testes_seguranca.rpy	312	co_qualidade	[player_name], isso vale em dobro para você. Hoje, nada de ficar até tarde.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	27	co_mentora	Boa noite, gente. Vamos por partes: seis passos, um de cada vez, e ninguém pula nenhum.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	32	co_qualidade	Lendo. Um: backup verificado. Dois: publicar o Compasso desligado. Três: ativar a camada e a regra.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	33	co_qualidade	Quatro: carga do histórico. Cinco: testes de fumaça. Seis: ligar o Compasso para os usuários.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	34	co_qualidade	Critério de parada da carga: zero registro corrompido. Está na RFC, assinado.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	36	co_mentora	A [NOME_CO_SUPERVISORA] está de plantão no telefone. Ela disse que vai dormir de headset.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	38	co_qualidade	[player_name], hoje você lê o roteiro em voz alta e confere cada passo. O terminal fica com quem dormiu. Não é castigo, é gestão de risco.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	50	co_legado	Backup sem restauração testada é só esperança. Restaurei uma cópia ontem à tarde. Bateu.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	53	co_legado	Passo um, feito. A Tia Neide aprova. Ela não fala, mas eu sei.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	73	co_dev	Opa. A validação acusou registro com caractere quebrado.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	76	co_dev	São 0,4\%. Tudo de uma filial que usava outro padrão de acento em 2009. O ensaio não tinha esse caso.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	80	co_legado	Filial de Belém, aposto. Em 2009 eles tinham um servidor só deles. Isso aí tem história.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	82	co_dev	São 3,1\% dos registros. Acento quebrado, aspas coladas do Word, texto cortado no meio.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	85	co_legado	O ensaio foi feito tarde e pegou menos casos do que devia. Esses escaparam.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	90	co_qualidade	Critério de parada: zero registro corrompido. Não deu zero.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	92	co_qualidade	Lembra do ensaio? Só tinha algumas filiais. Esse caso passou longe dele.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	93	co_qualidade	[player_name], faltam menos de duas horas de janela. Fala o que você faria.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	104	co_qualidade	Isso é mudança não autorizada, sem teste e sem trilha. Se um UPDATE errar, não temos como explicar o que mudou.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	105	co_qualidade	E às duas da manhã, com sono, o UPDATE erra.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	112	co_mentora	Para isso serve o critério de parada. Ninguém precisa ser herói às 2h da manhã.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	118	co_supervisora	(telefone) A auditoria interna consulta. E o critério que aprovamos no CAB diz zero registro corrompido.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	123	co_mentora	Calma. O que o plano aprovado diz para esse caso?
+rota_corporativo/co_18_implantacao_avaliacao.rpy	130	co_mentora	Isso. A carga é um passo independente. Ela volta sozinha, e o resto segue.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	131	co_mentora	Ninguém precisa ser herói às 2h da manhã. O plano já decidiu por nós quando estávamos descansados.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	136	co_qualidade	Registrando. Não é incidente: nada parou, ninguém ficou sem serviço. É problema: tem uma causa para investigar com calma.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	138	co_legado	Vou desfazer a carga do passo quatro. Confere o roteiro da RFC comigo?
+rota_corporativo/co_18_implantacao_avaliacao.rpy	156	co_dev	Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	169	co_dev	É. O roteiro funcionou. Eu é que ainda não tinha acreditado nele.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	170	co_dev	Bora para o passo cinco.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	178	co_mentora	Texto curto e sem sigla: o que entrou, o que ficou para depois e quando.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	204	co_legado	Religuei a rotina das 72 h. Agora vamos conferir o que ficou na fila durante a pausa.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	206	co_qualidade	Mudança dentro da janela. Registro fechado às 4h15. Se não está registrado, não aconteceu. Está registrado.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	208	co_legado	Vão para casa. A Tia Neide e eu cuidamos do resto. Brincadeira, eu também vou.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	224	co_mentora	[NOME_CO_SUPERVISORA], [NOME_CO_SOLICITANTE], obrigada por virem. Hoje quem conduz a conversa é [player_name].
+rota_corporativo/co_18_implantacao_avaliacao.rpy	230	co_supervisora	Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11\%.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	231	co_supervisora	Em dois dias. Minha equipe percebeu antes do relatório.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	233	co_solicitante	Fala! Minha vez. Sábado à tarde, o notebook do Wellington voltou a perder a VPN.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	234	co_solicitante	O chamado dizia Resolvido, com a solução escrita. Só que não resolveu. Reabri pelo celular, na porta da subestação, com o motivo.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	251	co_solicitante	Ninguém ligou para ninguém. Pela primeira vez.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	265	co_supervisora	Os sete casos da cópia demonstrada passaram. A resolução preservou os outros chamados, e as três tentativas de acesso foram negadas.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	266	co_mentora	A carga histórica da janela continua em outro registro. Não estamos aprovando toda a produção com essa amostra.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	268	co_supervisora	Apareceu uma falha crítica. Antes de aprovar, vamos rever o acesso, qual chamado mudou e se o histórico ficou no lugar.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	270	co_supervisora	Ainda tem caso que a gente não conseguiu comprovar aqui. Anotem o que falta e quem vai conferir.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	272	co_supervisora	Ninguém trouxe a revisão da bancada pra demonstração. O relato da janela não cobre isso.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	282	co_dev	Sobre o WhatsApp: o parecer do jurídico chega esta semana. Se vier sem ressalva, a liberação para todos e o aviso entram juntos na próxima janela.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	284	co_solicitante	Minha equipe do piloto já está mostrando para os outros. Pode mandar.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	287	co_dev	Sobre o WhatsApp: como combinamos, a investigação começa na próxima rodada. [NOME_CO_SOLICITANTE], sua equipe ajuda a testar antes de a gente estimar data.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	289	co_solicitante	Fechado. Prefiro data certa a promessa bonita.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	291	co_dev	E a carga do histórico já tem nova janela marcada, com o script corrigido e outro ensaio.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	321	co_legado	[player_name], já gravei três Causos do SGC no wiki. O da Tia Neide teve doze visualizações. Dez são minhas.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	323	co_legado	Toma. A caneca de 2008. Guarda até março. Depois você decide se fica com ela ou passa para quem chegar.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	327	co_legado	E o mapa dos causos está na primeira página do wiki. Cada causo tem uma segunda pessoa.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	335	co_legado	[player_name], o mapa dos causos está na primeira página do wiki. Cada causo tem uma segunda pessoa. Março ficou menos assustador.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	347	co_mentora	A gente conversou entre nós. Vai ter uma próxima rodada do Compasso, e queremos você nela.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	349	co_dev	Bora!
+rota_corporativo/co_18_implantacao_avaliacao.rpy	351	co_qualidade	Convite registrado. Agora aconteceu.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	382	co_dev	Antes de cada um pegar um ônibus: foto na calçada. Meu celular fica no canteiro, disparando sozinho.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	384	co_mentora	[NOME_CO_SUPERVISORA] e [NOME_CO_SOLICITANTE] já estão descendo. O Compasso é deles também.
+rota_corporativo/co_18_implantacao_avaliacao.rpy	398	co_mentora	Escolho uma e mando no grupo. Sem ata.
+rota_corporativo/co_ensaio.rpy	263	co_legado	Escrevi os dois e só confio em um. Não vou dizer qual. Deixa o registro responder.
+rota_corporativo/co_ensaio.rpy	282	co_legado	Belém tinha servidor próprio em 2009. Eu devia ter lembrado de pedir a cópia.
+rota_corporativo/co_ensaio.rpy	284	co_qualidade	O ensaio não prova o que não leu. Filial sem cobertura entra na RFC como risco aberto.
+rota_corporativo/co_ensaio.rpy	301	co_legado	Qual vai no roteiro da sexta à noite?
+rota_corporativo/co_ensaio.rpy	303	co_qualidade	Qual reversão entra no roteiro da janela?
+rota_corporativo/co_ensaio.rpy	311	co_legado	A mais simples. Foi a primeira que eu escrevi também.
+rota_corporativo/co_ensaio.rpy	313	co_qualidade	Registrado. No ensaio ela apagou 14 linhas da rotina. Na janela a conta pode ser outra.
+rota_corporativo/co_ensaio.rpy	318	co_legado	Foi esse que eu escolheria. Só vale porque a carga só insere. Se um dia ela atualizar linha antiga, a marca não basta.
+rota_corporativo/co_ensaio.rpy	320	co_qualidade	Entra no roteiro: reversão pela marca id_carga. Só vale enquanto a carga só inserir.
+rota_corporativo/co_ensaio.rpy	325	co_legado	Funciona. Mas alguém precisa lembrar de religar a rotina antes das quatro. Anoto como passo sete.
+rota_corporativo/co_ensaio.rpy	327	co_qualidade	Dá certo, mas vira um passo a mais na RFC e quatro horas sem o fechamento automático da central. Eu mexo na RFC.
+rota_corporativo/co_ensaio.rpy	342	co_qualidade	Conferi a trilha: nove linhas da rotina, nenhuma a menos.
+rota_corporativo/co_ensaio.rpy	345	co_qualidade	Conferi a trilha: nove fechamentos automáticos sem a linha de quem fechou. Os chamados continuam fechados, mas a trilha não diz por quê.
+rota_corporativo/co_ensaio.rpy	346	co_legado	Anoto. Vou reaplicar a rotina nesses nove chamados e conferir a trilha.
+rota_corporativo/co_ensaio.rpy	349	co_qualidade	A pausa fez o serviço dela. O preço é a fila da central: até as quatro, senha vencida vai juntando sem ninguém fechar.
+rota_corporativo/co_ensaio.rpy	358	co_supervisora	Conferi a trilha de sábado: as linhas da madrugada estão todas, com \"sistema\" e a hora. Nada para explicar em planilha.
+rota_corporativo/co_ensaio.rpy	360	co_supervisora	A trilha de sábado tem um buraco entre 1h e 2h: nove senhas fechadas sem dizer por quem. Em 2021 eu gastei uma semana de planilha com isso. Desta vez [NOME_CO_LEGADO] já me mandou a lista.
+rota_corporativo/co_ensaio.rpy	362	co_supervisora	Doze chamados de senha passaram das 72 h durante a pausa. Meu pessoal fechou dois à mão. O resto ficou na fila até as cinco. Foi combinado, mas conta como custo.
+rota_corporativo/co_ensaio.rpy	365	co_qualidade	Fica em aberto, cada coisa com dono.
+rota_corporativo/co_ensaio.rpy	378	co_supervisora	Antes de vocês saírem: trouxe a fila de sábado de manhã. Quer olhar comigo? É coisa de dez minutos.
+rota_corporativo/co_ensaio.rpy	384	co_supervisora	Fica anotado. A fila não foge.
+rota_corporativo/co_ensaio.rpy	418	co_supervisora	[_co_resultado]
+rota_corporativo/co_ensaio.rpy	420	co_solicitante	A VPN da subestação ficou esperando a impressora. O Wellington ficaria sem VPN até as 9h45.
+rota_corporativo/co_ensaio.rpy	427	co_supervisora	Quatro chamados, um atendente. Monta a manhã. Toca num cartão e depois noutro para trocar os dois.
+rota_corporativo/co_ensaio.rpy	445	co_supervisora	Agora todo mundo cabe. Repara que a regra não mudou. Mudou o desempate.
+rota_corporativo/co_ensaio.rpy	447	co_supervisora	Agora todo mundo cabe.
+rota_corporativo/co_ensaio.rpy	462	co_solicitante	[_co_fala]
+rota_corporativo/co_ensaio.rpy	470	co_supervisora	Você já tinha mexido com desempate na aula. Olha como ele muda a espera nessa fila.
+rota_corporativo/co_ensaio.rpy	471	co_supervisora	Regra de fila é decisão sobre quem espera. Quando duas coisas empatam, alguém escolhe o desempate, mesmo que não saiba.
+rota_corporativo/co_ensaio.rpy	479	co_supervisora	Segunda história. A central testou duas sugestões automáticas de triagem numa amostra de oito chamados, três deles urgentes.
+rota_corporativo/co_ensaio.rpy	481	co_supervisora	As duas acertaram seis de oito. A deixou a folha e a VPN na fila normal. B deu dois alarmes falsos.
+rota_corporativo/co_ensaio.rpy	488	co_supervisora	A fila fica limpa. A folha e a VPN esperam até alguém abrir. Boa regra se tiver quem abra todo chamado.
+rota_corporativo/co_ensaio.rpy	491	co_supervisora	Cinco conferências curtas. Dois alarmes falsos descem e três urgentes sobem na hora. A sugestão orienta a fila. Quem fecha o chamado continua sendo gente.
+rota_corporativo/co_ensaio.rpy	494	co_supervisora	Nada escapa. Em compensação, oito conferências, e a sugestão nem poupou trabalho. Dá certo com oito. Com oitocentos, não.
+rota_corporativo/co_ensaio.rpy	497	co_supervisora	Você já tinha comparado os erros na aula. Nesta amostra dá pra ver quem ficaria esperando.
+rota_corporativo/co_ensaio.rpy	501	co_supervisora	Essa escolha também entrou no seu caderno, com os dois tipos de erro da amostra.
+rota_corporativo/evolucao_kaua.rpy	13	co_dev	Suporte. Não daqui. É a minha madrinha. Ela tem um salão, e a agenda parou de abrir no sábado.
+rota_corporativo/evolucao_kaua.rpy	15	co_dev	Fui eu que fiz. Tinha dezesseis anos e duas noites livres. Era para durar até ela comprar uma de verdade. Já são oito anos.
+rota_corporativo/evolucao_kaua.rpy	17	co_dev	Abri o código no almoço. Olha a terceira linha.
+rota_corporativo/evolucao_kaua.rpy	22	co_dev	Eu escrevi isso. Eu! E não faço ideia de por que a terça some.
+rota_corporativo/evolucao_kaua.rpy	24	co_dev	Não fala. Já ouvi a voz dele na minha cabeça dizendo ‘isso aí tem história’.
+rota_corporativo/evolucao_kaua.rpy	32	co_dev	Uma cópia, um teste da terça e uma mudança. É o que a gente faz aqui com o SGC. Eu só não tinha visto que valia para mim.
+rota_corporativo/evolucao_kaua.rpy	35	co_dev	Bora! Eu faria isso em... Espera. Sábado ela tem quatorze clientes marcados. Dentro do que eu ia jogar fora.
+rota_corporativo/evolucao_kaua.rpy	37	co_dev	Tá. Primeiro uma cópia. Depois um teste da terça. A reescrita que espere, como a outra.
+rota_corporativo/evolucao_kaua.rpy	43	co_dev	O garoto de dezesseis anos avisou. Que falta de confiança a minha.
+rota_corporativo/evolucao_kaua.rpy	47	co_dev	Achei. O salão fecha às segundas, e eu escondi a segunda tirando um dia da conta. Quem mexe na conta perde a terça.
+rota_corporativo/evolucao_kaua.rpy	51	co_dev	Sabe o que pega? Eu cheguei aqui rindo do SGC. E tem uma mulher de sessenta anos abrindo o meu SGC toda manhã.
+rota_corporativo/evolucao_kaua.rpy	52	co_dev	Vou trocar o comentário. ‘Não mexer’ não ajuda ninguém. Vou escrever o porquê.
+rota_corporativo/evolucao_kaua.rpy	55	co_dev	E não conta para o [NOME_CO_LEGADO]. Ele ia ficar tão feliz que eu não ia aguentar.
+rota_corporativo/evolucao_kaua.rpy	67	co_dev	O salão está de pé. A terça também. Troquei o ‘não mexer’ por quatro linhas explicando a segunda-feira.
+rota_corporativo/evolucao_kaua.rpy	68	co_dev	E contei para o [NOME_CO_LEGADO]. Ele não riu. Perguntou se eu tinha deixado alguém para quem ligar.
+rota_corporativo/evolucao_kaua.rpy	72	co_legado	Deixou o próprio telefone. Eu fiz igual em 2010. Toca até hoje.
+rota_corporativo/evolucao_kaua.rpy	76	co_dev	Descobri uma coisa nestas semanas. Todo sistema novo que eu escrever vai ser o legado de alguém. Espero que a pessoa seja paciente.
+rota_corporativo/evolucao_kaua.rpy	78	co_dev	Guardei o desenho da reescrita na gaveta. No verso escrevi o nome de seis pessoas para perguntar antes. O seu está lá, caso você volte.

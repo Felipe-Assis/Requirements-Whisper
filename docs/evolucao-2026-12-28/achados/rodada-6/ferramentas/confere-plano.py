@@ -7,7 +7,7 @@ ondas=p[p.index("## Ondas"):p.index("## Riscos")]; tem=lambda c,s:re.search(r"\b
 ruim=0
 for nome,s in(("ondas do plano",ondas),("mapa técnico",m)):
     f=[c for c in cods if not tem(c,s)]; ruim+=len(f); print(nome,"sem:",f or "nenhum")
-lin=[l for l in ondas.splitlines() if re.match(r"\| \d[A-E] ",l)]; dono={}
+lin=[l for l in ondas.splitlines() if re.match(r"\| \d[A-H] ",l)]; dono={}
 for l in lin:
     for c in set(re.findall(r"\b[JCTMVHDE]\d{1,2}\b",l.split("|")[2])): dono.setdefault(c,[]).append(l[2:4])
 print("em mais de uma frente:",{c:v for c,v in dono.items() if len(v)>1}); print("sem linha de frente:",[c for c in cods if c not in dono])

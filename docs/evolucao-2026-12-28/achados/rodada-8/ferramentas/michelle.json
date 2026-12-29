@@ -1,0 +1,12 @@
+{
+"antes": 89,
+"j": 86,
+"k": 70,
+"vo": [
+63,
+64,
+61
+],
+"vo_antes": "27, 40 e 45",
+"idade": "<h3>As vozes das pessoas mais velhas</h3><p>Medi também a idade que cada voz aparenta. As pessoas mais velhas do elenco soam com cerca de 30 anos: Dona Nair, Neusa, Dora e Celina. O Jorge, que está para se aposentar, soa com menos de 40. Fiz um teste com ele, na ligação do bolso:</p><p style=\"display:flex;flex-wrap:wrap;gap:8px\"><button type=\"button\" class=\"ouvir\" data-ouve=\"../rodada-8/qa\" aria-pressed=\"false\" aria-label=\"Ouvir Jorge como está\">Jorge como está</button><button type=\"button\" class=\"ouvir\" data-ouve=\"../rodada-8/qb\" aria-pressed=\"false\" aria-label=\"Ouvir Jorge mais velho\">Jorge mais velho</button></p>"
+}

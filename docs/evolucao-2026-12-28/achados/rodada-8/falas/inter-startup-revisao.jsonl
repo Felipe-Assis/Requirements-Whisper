@@ -1,0 +1,7 @@
+{"a": "intermissoes/startup/mentoria.rpy", "n": 100, "depois": "(baixinho) Isso, devolveu a pergunta. A tarefa é dela.", "porque": "quem joga já devolveu; \"devolve\" soa como ordem atrasada"}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 222, "depois": "A gente reescreve a tarefa com as palavras dele. Ítalo, quanto você já gastou esse mês?", "porque": "sumiu o que a cena ensina: reescrever a tarefa"}
+{"a": "intermissoes/startup/s02.rpy", "n": 146, "depois": "Quando a briga é por solução, eu volto pro problema, porque pelo problema ninguém briga.", "porque": "\"que por ele ninguém briga\" não se diz"}
+{"a": "intermissoes/startup/s02.rpy", "n": 151, "depois": "Todo mundo tenta, na primeira vez. A gente não convence ninguém, o que dá certo é achar o que os dois já querem.", "porque": "a lição virou questão de dar menos trabalho"}
+{"a": "intermissoes/startup/s03.rpy", "n": 179, "depois": "Oxe, quem organiza quadrilha sabe testar fluxo. Sempre tem um par que entra na hora errada.", "porque": "a troca por \"é fácil\" quebrou a ligação entre as duas frases"}
+{"a": "intermissoes/startup/s08.rpy", "n": 149, "depois": "Cadê a evidência? Tá aí: primeiro uso, sem ajuda, em um minuto e meio. E ele travou no mesmo lugar que o Ítalo.", "porque": "o bordão é a graça, preparado em st_01:85; \"Anotou?\" perdeu"}
+{"a": "intermissoes/startup/s08.rpy", "n": 151, "depois": "Cadê a evidência? Tá aí: primeiro uso, sem ajuda, em um minuto e meio. E ele travou procurando um saldo.", "porque": "mesmo motivo da linha 149"}

@@ -1,0 +1,290 @@
+{"a": "rota_startup/st_01_chegada.rpy", "n": 30, "depois": "Oi! [player_name], né? Eu sou a Tainá, head de produto aqui da GranaGo. Que bom que você chegou!", "nota": "só texto"}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 33, "depois": "A gente tá em sete, então todo mundo faz um pouco de tudo."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 34, "depois": "Eu cuido do produto e dos requisitos, mas já atendi suporte, já escrevi texto de botão... Na mudança, carreguei até caixa!"}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 36, "depois": "Bora conhecer o pessoal? Vamos começar por quem tem menos tempo."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 46, "depois": "Prazer. Eu cuido da API, da infraestrutura e de tudo que guarda dado de alguém."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 50, "depois": "Veja bem, aqui você vai ouvir muita ideia boa. Antes de construir qualquer uma, pergunta que caminho o dado faz, que isso já evita metade dos problemas."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 52, "depois": "Agora me dão licença, que investidor não espera e o café esfria."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 68, "depois": "E esse é o Davi, que faz o app. É com ele que você mais vai parear."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 69, "depois": "Fala! Chegou na hora certa, o build acabou de passar."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 73, "depois": "Se rodar no mais barato, roda em qualquer um. E é esse que a maioria dos estudantes tem no bolso."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 81, "depois": "E a Lorena cuida da qualidade e da pesquisa com usuários. Ela lê todas as avaliações das lojas, todas mesmo!"}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 82, "depois": "Oi, prazer! Desculpa a cara, é que eu tô lendo uma avaliação de uma estrela."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 85, "depois": "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 93, "depois": "Davi, mostra o app? Explica melhor que qualquer apresentação."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 94, "depois": "Bora! É bem simples: você lança um gasto, ele entra na lista do mês e o total sobe."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 99, "depois": "Toca no mais, digita o valor, escolhe a categoria e salva. Dá uns cinco segundos."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 100, "depois": "Essa tela da direita é um rascunho da Tainá, ainda não existe no app. Hoje, se você lança errado, não tem como apagar."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 101, "depois": "Ainda, hein? Guarda essa palavra."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 110, "depois": "Agora vem a parte menos bonita. Separei duas avaliações do beta, de ontem mesmo."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 111, "depois": "A primeira, de uma estrela: “Meu total está errado. Não sei mais quanto gastei.”"}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 112, "depois": "E a segunda, de duas estrelas: “Lancei o almoço duas vezes e não consigo apagar.”"}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 113, "depois": "E não foi só ontem. Toda semana essas duas reclamações voltam, com outras palavras."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 122, "depois": "Me diz, você confiaria num app que erra a sua conta? Pois é, e isso aparece nos números."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 125, "depois": "Hoje são 800 estudantes no beta, e a nota nas lojas tá em 3,4."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 126, "depois": "E esse aqui é o número que me tira o sono: retenção de 30 dias. De cada cem estudantes que começam, quantos ainda lançam gasto um mês depois?"}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 127, "depois": "Era 40%%. Agora tá em 22%%."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 129, "depois": "Download a gente consegue com anúncio. Agora, pra pessoa voltar a usar, o app tem que ajudar de verdade."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 137, "depois": "E agora o desafio. Daqui a oito semanas começa o semestre, os calouros chegam procurando um jeito de controlar a bolsa, e quem estiver nas lojas ganha essa turma."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 138, "depois": "A versão 1.0 tem que sair antes disso. E na mesma semana o Vinícius, que é o nosso CEO, apresenta a GranaGo pros investidores, no demo day da Aceleradora Maré."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 148, "depois": "E você? O que mais te chamou a atenção até agora?"}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 151, "depois": "Boa, eu também começaria por aí."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 152, "depois": "Cada avaliação dessas é de uma pessoa que tentou fazer alguma coisa e não conseguiu. A gente precisa descobrir o quê."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 164, "depois": "Fazendo menos coisa, mas fazendo direito."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 165, "depois": "Em 2009 eu quis fazer tudo ao mesmo tempo e derrubei um banco de dados, numa sexta-feira. De lá pra cá, eu escolho."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 172, "depois": "Já te mandei o convite do repositório. E instala o beta no seu celular, que o melhor teste é usar no dia a dia."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 175, "depois": "Lança tudo que você gastar essa semana. E se acontecer alguma coisa estranha, anota a hora, o lugar e o que você fez. Isso ajuda demais."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 176, "depois": "Na quarta tem reunião com todo mundo. Até lá, mexe no app e lê as avaliações com a Lorena."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 178, "depois": "E dá uma volta antes de sentar. Aquela parede de vidro é o nosso mural de pedidos, e os celulares do Davi não mordem."}
+{"a": "rota_startup/st_01_chegada.rpy", "n": 192, "depois": "Sentiu como o mais velho demora? É por isso que eu sempre testo nele."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 17, "depois": "Pessoal, dois minutinhos, prometo! E você chegou agora, né? Eu sou o Vinícius, o CEO. Boas-vindas à revolução do trocado!"}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 20, "depois": "Eu era bolsista, sabia? Contava moeda no fim do mês. Meu, esse é o app que eu queria ter tido! Então bora fazer ele voar!"}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 23, "depois": "Opa, é o investidor. Tainá, toca aí pra mim? Depois me conta tudo!"}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 36, "depois": "Duas vezes “tração” em dois minutos! Ganhei a aposta, Lorena."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 39, "depois": "Ele quer o bem dos estudantes, de verdade. É que ele só sabe falar em pitch, e a gente traduz."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 48, "depois": "Na faculdade você deve ter visto isso num projeto comprido, uma etapa depois da outra. Aqui o ciclo é o mesmo."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 49, "depois": "Só que ele encolhe: cada volta dura uma semana."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 51, "depois": "Na segunda a gente decide o que entra. Na sexta já tem alguma coisa na mão de estudante, ou pelo menos num teste com alguém de verdade."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 60, "depois": "Esse é o nosso quadro. São cinco colunas: descoberta, pronto para desenvolver, fazendo, revisão e pronto."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 61, "depois": "Repara na coluna Fazendo, que ela tem limite: no máximo duas tarefas por pessoa. Se quiser puxar a terceira, antes termina uma ou pede ajuda."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 62, "depois": "Esse limite já me salvou. Se deixar, eu abro seis coisas e não fecho nenhuma!"}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 63, "depois": "Do Scrum a gente pegou só três rituais: o planejamento na segunda, uma conversa em pé todo dia, de dez minutos, e a revisão na sexta, pra mostrar o que ficou pronto."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 64, "depois": "O resto a gente deixou na prateleira. Com sete pessoas, se tiver ritual demais, não sobra tempo pra construir."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 74, "depois": "Deixa eu pôr o pé no freio um instante. Startup tem fama de pular etapa: especificação ninguém faz, e o teste fica pra depois."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 75, "depois": "Veja bem, restaurante pequeno também lava panela. Tem menos panela, mas lava."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 76, "depois": "MVP não é desculpa pra pular etapa. A gente faz todas, só que menores."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 81, "depois": "E tem uma coisa que pega todo mundo que vem da web: app não é site."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 82, "depois": "Cada versão passa pela revisão da Apple e do Google, e isso pode levar horas ou dias. Depois cada pessoa ainda tem que atualizar."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 83, "depois": "Mano, não dá pra dar F5 no celular de 800 pessoas! Se sair com bug, ele fica lá até a próxima versão passar na loja."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 91, "depois": "Lançou? Tá, mas o estudante voltou a usar? Ele confiou no total? Se a gente não sabe responder, só publicou e não aprendeu nada."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 97, "depois": "Aqui todo mundo fala MVP o tempo todo. Quero saber o que você entende por isso."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 101, "depois": "E aí, pra gente, o que é um MVP?"}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 104, "depois": "Isso! O “mínimo” é no escopo. Na qualidade a gente não mexe."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 105, "depois": "Se o app só lança gasto e mostra o total, mas mostra o total certo, a gente já aprende um monte. Com vinte telas e o total errado, não aprende nada."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 108, "depois": "Aí a gente entrega tudo meio quebrado e nem sabe qual parte falhou. Foi assim que apareceu o total errado."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 109, "depois": "E o estudante nem sabe que é MVP, só sabe que a conta dele não bate. A nota 3,4 vem daí."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 113, "depois": "Mas se ninguém usa o protótipo, a gente não mede nada. E no demo day vão perguntar quem usa e quem voltou."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 120, "depois": "Agora junta tudo que você ouviu. O que sobra?"}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 123, "depois": "Se o MVP só lança gasto e mostra o total certo, já dá pra saber o que interessa: o estudante confia e volta a usar? E isso a gente consegue medir."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 124, "depois": "Medalha e tela bonita podem vir depois, se os dados mostrarem que precisa."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 126, "depois": "Anota aí: a gente faz o ciclo inteiro, em voltas curtas. O MVP é pequeno no escopo, nunca na qualidade. E lembra que app ainda tem que passar pela loja a cada volta."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 134, "depois": "Última pergunta, e essa não tem resposta certa: como você prefere aprender as coisas por aqui?"}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 137, "depois": "Fechou! Amanhã a gente pareia: eu dirijo, você navega, e depois troca."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 140, "depois": "Boa! Anota tudo e me traz as dúvidas no fim do dia. Pode trazer até a que parecer boba."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 143, "depois": "Oxe, gostei! Quando eu for ver estudante usando o app, te chamo. Aparece cada coisa que ninguém conta em reunião."}
+{"a": "rota_startup/st_02_reuniao_ciclo.rpy", "n": 150, "depois": "Por hoje é isso, gente. Segunda tem planejamento, e a coluna de descoberta tá cheia de pergunta sem resposta."}
+{"a": "rota_startup/st_03_casa_sem1.rpy", "n": 67, "depois": "(mensagem) Sério? Então você já sentiu na pele o que a gente leu nas avaliações. Guarda essa anotação, que segunda a gente vai usar. Bom descanso!"}
+{"a": "rota_startup/st_03_casa_sem1.rpy", "n": 86, "depois": "E aí! Sobreviveu à primeira semana na startup?"}
+{"a": "rota_startup/st_03_casa_sem1.rpy", "n": 92, "depois": "Pô, por isso que eu controlo tudo numa planilha. App nenhum acerta! Na planilha, se der errado, pelo menos o erro é meu."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 27, "depois": "Bom dia! Juntei tudo que o pessoal do beta mandou até agora, avaliação da loja e mensagem do suporte. Deu 37."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 28, "depois": "Tem 14 falando de total errado e 9 que não conseguem apagar um gasto. Depois vêm 6 pedindo pra conectar o banco e 3 querendo modo escuro."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 35, "depois": "Bom dia, gente! Nossa, olha essa parede. Só de bater o olho já dá pra ver onde dói."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 36, "depois": "Hoje à tarde tem a entrevista, e vai ser com os dois juntos: a [NOME_ST_ESTUDANTE], que usa o app todo dia, e o [NOME_ST_CEO], que decide o que vai pro demo day."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 38, "depois": "E já te aviso que os dois vão discordar, faz parte. A gente não vai lá escolher um lado, vai entender do que cada um precisa."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 41, "depois": "Ah, e entrevista é só uma das técnicas. Essas avaliações também contam, o painel de métricas conta, ver alguém usando o app no bandejão conta."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 43, "depois": "Cada uma mostra um pedaço, né? A avaliação diz o que irritou, a métrica diz quantos foram embora, e a conversa é que diz por quê."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 51, "depois": "Oxe, aconteceu com você também? Então é mais uma evidência! E com horário e lugar, que quase nenhuma avaliação traz."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 59, "depois": "Viu só? Você já virou fonte de dado. Agora bora montar o roteiro da tarde."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 77, "depois": "Isso! Pelos dados a gente já sabe onde cavar. Falta ouvir deles por quê."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 78, "depois": "Se a [NOME_ST_ESTUDANTE] contar alguma coisa que bate com os post-its, ótimo. Se ela vier com outra história, a gente vai atrás."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 83, "depois": "Eles vão acabar falando do seu desenho, e o problema deles ninguém conta. A conversa fica presa na sua ideia."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 88, "depois": "Agora sim. O desenho fica pra depois, quando a gente souber o que ele tem que resolver."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 92, "depois": "Ih, todo mundo vai dizer sim pra tudo. A gente sai de lá com 20 prioridades e não sabe o porquê de nenhuma."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 93, "depois": "Com pergunta de sim ou não, a conversa morre ali. A gente quer que eles contem as coisas."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 97, "depois": "Perfeito! Com um caso de verdade fica bem mais fácil entender esses números."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 119, "depois": "Ah, obrigada! Sem açúcar, por favor. Eu trabalhei em atendimento de banco, lá a gente aprende a tomar café de qualquer jeito."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 124, "depois": "A de uma estudante que desinstalou porque achou que tinha perdido dinheiro. E ela não tinha perdido nada, foi o app que mostrou o gasto duas vezes."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 125, "depois": "Mas o susto que ela levou foi de verdade. Toda vez que alguém me diz que isso é detalhe, eu leio essa de novo."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 128, "depois": "Tá certo, concentra aí. Só não esquece de beber uma água antes da entrevista."}
+{"a": "rota_startup/st_04_preparacao.rpy", "n": 131, "depois": "Bora almoçar cedo? A [NOME_ST_ESTUDANTE] chega do campus às duas, e logo depois ela tem monitoria."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 16, "depois": "Lembra: a gente pergunta mais e fala menos. Se ela parar pra pensar, segura a ansiedade e espera."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 26, "depois": "Imagina, [NOME_ST_ESTUDANTE]! Obrigada por vir. [player_name] chegou na equipe semana passada e hoje vai puxar a conversa junto comigo.", "nota": "só texto"}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 27, "depois": "Prazer! Já vou avisando que eu sou chata com esse app, porque eu uso todo dia."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 29, "depois": "Melhor ainda! Era você que a gente queria ouvir."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 44, "depois": "Olha, vou direto: a gente precisa de um jeito fácil de controlar os gastos. E tem que impressionar no demo day!"}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 63, "depois": "(baixinho) Assim você já dá as duas respostas prontas. A [NOME_ST_ESTUDANTE] escolhe uma e a gente não descobre o que tá incomodando de verdade."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 73, "depois": "(baixinho) Ela pode ter dito sim só por educação. Menos botão é hipótese nossa, ela não reclamou disso."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 82, "depois": "Eu tava no ônibus, voltando do campus, e fui lançar o almoço. R$ 20, do prato feito lá perto do bloco."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 83, "depois": "Aí a internet caiu, ficou aquela rodinha girando, girando, e eu toquei em Salvar de novo."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 84, "depois": "Quando o sinal voltou, o almoço tava lá duas vezes. E o total, com R$ 20 a mais."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 88, "depois": "Égua, eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 92, "depois": "(baixinho) Viu? Ela almoçou uma vez, o app contou duas, e ela passou três dias sem usar."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 98, "depois": "Se fosse fácil, isso não acontecia, né?"}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 107, "depois": "Boa, isso já dá pra escrever e pra testar. Só \\\"fácil\\\" não dava."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 112, "depois": "(baixinho) O [NOME_ST_MOBILE] vai entender uma coisa, a [NOME_ST_QUALIDADE], outra, e a [NOME_ST_ESTUDANTE] tá pensando numa terceira. Como é que a gente testa \\\"fácil\\\"?"}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 116, "depois": "Eu preciso conseguir apagar o gasto que eu lancei errado. Mas com uma pergunta antes, pra eu não apagar o certo sem querer. E o total tem que mudar na hora."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 118, "depois": "Boa. Essa regra já resolve uma parte. Agora, se o botão vai ser fácil de achar, só vendo gente de verdade usando."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 123, "depois": "(baixinho) Tá, e o que a [NOME_ST_ESTUDANTE] tem que conseguir fazer no aplicativo pra gente dizer que ficou fácil?", "nota": "só o nome vira variável, como nas falas vizinhas; o texto dito é o mesmo"}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 127, "depois": "Eu preciso conseguir apagar o gasto que eu lancei errado. Mas com uma pergunta antes, pra eu não apagar o certo sem querer. E o total tem que mudar na hora."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 129, "depois": "Boa. Essa regra já resolve uma parte. Agora, se o botão vai ser fácil de achar, só vendo gente de verdade usando."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 135, "depois": "É isso! Se tivesse isso aí, eu nem tinha desinstalado."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 143, "depois": "A gente puxa os gastos direto do banco, pelo Open Finance, e põe umas medalhas pra engajar. Investidor ama engajamento!"}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 146, "depois": "Olha, com todo o respeito, eu não vou dar acesso ao meu banco pra um app que erra o total."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 148, "depois": "Mas pensa na praticidade, você não ia precisar digitar mais nada..."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 166, "depois": "Espera aí. Se a gente não ouvir a [NOME_ST_ESTUDANTE], quantos mais vão largar o app pelo mesmo motivo? E como é que fica a retenção, [NOME_ST_CEO]?"}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 177, "depois": "Calma. Digitar gasto por gasto cansa mesmo, nisso o [NOME_ST_CEO] tem razão. Se a gente só descartar, ele vai voltar com esse pedido, e mais forte."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 186, "depois": "E eu quero que os estudantes voltem, né? Que usem no segundo mês, no terceiro..."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 189, "depois": "Ué, então vocês dois querem a mesma coisa: estudante que confia no total e volta a usar."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 191, "depois": "É, isso é a retenção. É bem o que o fundo vai perguntar."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 194, "depois": "Vou abrir o jogo: a retenção de 30 dias tá em 22%%. Era 40! Eu tô assustado, gente."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 195, "depois": "Ah, então não fui só eu que larguei."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 200, "depois": "Pronto, ninguém saiu perdendo. O total a gente resolve primeiro, e o banco a gente investiga com calma."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 204, "depois": "Gente, eu preciso ir, que a monitoria começa às quatro. Mas olha, gostei. Nunca ninguém do app tinha me perguntado o que aconteceu, só o que eu queria."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 208, "depois": "O meu também! E se eu estiver pedindo coisa demais, me diz o que vai atrasar. Eu escuto."}
+{"a": "rota_startup/st_05_entrevista.rpy", "n": 218, "depois": "Ufa, achei que aqueles dois iam brigar! Bora passar isso a limpo enquanto tá fresco."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 19, "depois": "Bora organizar isso em quatro colunas."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 25, "depois": "Funcional é o que o app faz. Não funcional é como ele faz: se é rápido, seguro, acessível. Restrição é regra que vem de fora, a gente não escolhe. E ideia a validar é aposta, ainda não tem evidência."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 30, "depois": "E separar tem um motivo bem prático: cada tipo a gente testa de um jeito."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 31, "depois": "O funcional a gente testa executando, o não funcional a gente mede. A restrição a gente confere com a regra de fora, e a ideia tem que validar com os usuários."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 32, "depois": "Se o post-it for pra coluna errada, a gente testa do jeito errado. E o pior é que passa, e todo mundo acha que tá tudo certo."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 46, "depois": "Isso! Pra testar, eu toco em Excluir, confirmo e olho a lista e o total."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 51, "depois": "Quando você exclui, o gasto some e o total muda. Pra testar, eu vou lá e faço isso. Se fosse não funcional, eu ia medir o tempo, ou quanta gente o app aguenta."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 55, "depois": "Então é funcional. Aí o teste é executar mesmo: eu excluo, confirmo e vejo se o gasto saiu e o total mudou."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 60, "depois": "Mas a gente já tem um caso contado em detalhe e nove avaliações. Isso já é necessidade confirmada."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 65, "depois": "É funcional. A [NOME_ST_ESTUDANTE] contou o que aconteceu, com valor e tudo! Ideia a validar é pro que ninguém contou ainda."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 78, "depois": "Oxe, já veio com a medida! Com isso eu monto o teste amanhã mesmo."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 83, "depois": "Ter a lista é funcional. Agora, ela abrir rápido é uma qualidade, e qualidade a gente mede."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 87, "depois": "Então é não funcional. E escreve o número junto: até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Sem o número, como é que eu meço?"}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 92, "depois": "Pro [NOME_ST_MOBILE] vai ser rápido, que o celular dele é top de linha. Pra [NOME_ST_ESTUDANTE], com aquele celular de 2019, não vai ser, não."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 96, "depois": "A coluna tava certa, só faltava a medida. Até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Agora dá pra medir."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 111, "depois": "Exato. E a gente cola três post-its de restrição do lado, com uma seta, pra ninguém esquecer do que essa ideia depende."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 116, "depois": "Só que até agora ninguém contou um caso que precisasse disso, e ainda depende de um parceiro autorizado. Se virar obrigatório, toma o lugar da exclusão segura."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 121, "depois": "Então vai pra ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. E antes de escrever código, a gente conversa com estudante."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 126, "depois": "A [NOME_ST_ESTUDANTE] não quer agora, com o total errado. Mas tem seis avaliações de gente querendo digitar menos, então fica como hipótese."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 131, "depois": "Então vai pra ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. E fica na parede até a gente ter evidência, pra um lado ou pro outro."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 154, "depois": "Tô lendo suas anotações da entrevista. Ficaram boas! Só teve uma coisa aqui que me pegou."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 157, "depois": "Confuso onde? Em qual passo? \\\"Confuso\\\" ainda não é um defeito, é o que ela sentiu, e isso eu não consigo testar!"}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 166, "depois": "Claro. Eu volto no que ela contou e escrevo só o que dá pra ver acontecendo."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 169, "depois": "Pronto, agora tem o lugar, o que ela fez e o que deu errado."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 175, "depois": "(da mesa ao lado) Pode e deve! Voltar no stakeholder pra confirmar faz parte do trabalho."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 190, "depois": "Ih, daqui a três semanas ninguém lembra mais. E todo mundo aqui vai usar essa anotação, eu inclusive."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 192, "depois": "Pelo que você contou da entrevista, dá pra escrever assim:"}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 204, "depois": "Olha que bonito! De um lado tá o que é necessidade confirmada, do outro o que ainda é aposta."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 206, "depois": "E só de olhar a coluna eu já sei como vou testar. Era isso que eu queria."}
+{"a": "rota_startup/st_06_classificacao.rpy", "n": 208, "depois": "Amanhã o [NOME_ST_TECHLEAD] passa aqui pra olhar as restrições. LGPD é com ele."}
+{"a": "rota_startup/st_07_social.rpy", "n": 17, "depois": "Bora descer? O café do térreo tira o pão de queijo do forno às cinco e meia, e quem chega primeiro pega quentinho!"}
+{"a": "rota_startup/st_07_social.rpy", "n": 22, "depois": "Vou junto! Eu li avaliação o dia inteiro, tô precisando de comida e de gente."}
+{"a": "rota_startup/st_07_social.rpy", "n": 47, "depois": "Pô, eu tinha 17 anos. Era uma calculadora de nota: você botava as provas e ela dizia quanto faltava pra passar."}
+{"a": "rota_startup/st_07_social.rpy", "n": 50, "depois": "Foi ali que eu entendi: o usuário sempre acha o caminho que você não testou. Até hoje é assim."}
+{"a": "rota_startup/st_07_social.rpy", "n": 51, "depois": "Já eu, a primeira coisa que testei na vida foi uma pilha de redação. Eu era professora de Português antes daqui."}
+{"a": "rota_startup/st_07_social.rpy", "n": 56, "depois": "Eu dava aula de Português em Campina Grande e corrigia umas oitenta redações por semana."}
+{"a": "rota_startup/st_07_social.rpy", "n": 57, "depois": "E sabe que corrigir redação ensina a ler requisito? Primeiro: a frase diz o que parece dizer? Segundo: dá pra entender de dois jeitos? Terceiro: tem prova do que ela tá afirmando?"}
+{"a": "rota_startup/st_07_social.rpy", "n": 59, "depois": "Quando eu vi um documento de requisitos pela primeira vez, pensei: oxe, mas isso é uma redação! Só que com consequência."}
+{"a": "rota_startup/st_07_social.rpy", "n": 60, "depois": "E eu fiz meu primeiro app aos 17, sem nunca ter lido um requisito. Era uma calculadora de nota. Teve três usuários."}
+{"a": "rota_startup/st_07_social.rpy", "n": 65, "depois": "Mano, o que pede pra atualizar toda vez que eu abro. Eu só queria ver o saldo!"}
+{"a": "rota_startup/st_07_social.rpy", "n": 66, "depois": "O meu esconde o extrato atrás de três menus! Toda vez eu acho que mudaram de lugar."}
+{"a": "rota_startup/st_07_social.rpy", "n": 69, "depois": "Mas repara: tudo isso que a gente reclamou agora dava pra virar requisito."}
+{"a": "rota_startup/st_07_social.rpy", "n": 70, "depois": "Pô, isso me lembra meu primeiro app, uma calculadora de nota que eu fiz aos 17. Tinha três usuários. Um reclamou, e foi a primeira correção que eu fiz na vida."}
+{"a": "rota_startup/st_07_social.rpy", "n": 77, "depois": "Pequeno de verdade! PR pequeno o pessoal revisa, PR gigante o pessoal aprova sem ler."}
+{"a": "rota_startup/st_07_social.rpy", "n": 78, "depois": "Anota essa, que daqui a duas semanas ele mesmo vai esquecer."}
+{"a": "rota_startup/st_07_social.rpy", "n": 82, "depois": "Outra coisa que eu aprendi aqui foi testar também no celular mais barato da loja. É nele que o app engasga primeiro."}
+{"a": "rota_startup/st_07_social.rpy", "n": 83, "depois": "O meu é rápido demais, ele mente pra mim."}
+{"a": "rota_startup/st_07_social.rpy", "n": 85, "depois": "E a [NOME_ST_ESTUDANTE] usa um de 2019. É nesse que a gente tem que pensar."}
+{"a": "rota_startup/st_07_social.rpy", "n": 90, "depois": "E vocês, vão descansar no fim de semana? Porque startup tem essa mania de achar que sábado é dia útil."}
+{"a": "rota_startup/st_07_social.rpy", "n": 93, "depois": "Ah, e mês que vem eu vou fazer um teste de usabilidade com calouros. São cinco estudantes usando o app na minha frente, e eu sem poder ajudar!"}
+{"a": "rota_startup/st_07_social.rpy", "n": 94, "depois": "E sábado tem a partida, hein? Ainda tem vaga no time."}
+{"a": "rota_startup/st_07_social.rpy", "n": 102, "depois": "Oba! Só tem uma regra: a gente não ajuda, nem apontando com o dedinho. Dá uma agonia, mas vale a pena."}
+{"a": "rota_startup/st_07_social.rpy", "n": 108, "depois": "Fechou! Te mando o link. Só te aviso que eu sou péssimo, mas falo muito."}
+{"a": "rota_startup/st_07_social.rpy", "n": 125, "depois": "Até amanhã, gente! Obrigada pela companhia."}
+{"a": "rota_startup/st_08_casa_sem2.rpy", "n": 69, "depois": "(mensagem) Perfeito. Com o horário eu já sei onde procurar. Vou cruzar com os registros e te chamo quando tiver uma resposta."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 23, "depois": "Bom dia! Bora transformar aquele post-it em trabalho de verdade?"}
+{"a": "rota_startup/st_09_historias.rpy", "n": 24, "depois": "Aqui cada cartão do Kanban é uma história de usuário. É uma frase curta que diz quem precisa, o que quer fazer e pra quê."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 30, "depois": "Quando o fluxo tem muito caminho, a gente escreve o caso de uso completo, com os desvios. Pra excluir um gasto, a história e os critérios já dão conta."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 35, "depois": "Mas antes, um aquecimento. Na sexta o Vinícius colou isso aqui no quadro de ideias."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 40, "depois": "Parece, né? Agora tenta escrever o teste disso. Marca as palavras que cada um aqui ia entender de um jeito."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 44, "depois": "Agora sim! O Vinícius ainda reconhece o pedido dele, e a Lorena consegue testar cada pedaço."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 49, "depois": "Eu rabisquei três versões do cartão no fim de semana. Me diz qual delas vai pro quadro."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 56, "depois": "Essa mesma. Tem a pessoa, a ação e o motivo. Se amanhã aparecer outro cartão disputando a vaga, a gente compara pelo \\\"para quê\\\"."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 60, "depois": "Essa só descreve uma tela. Cadê a pessoa? E sem o \\\"para quê\\\", ninguém sabe dizer se ela vale mais que outro cartão."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 65, "depois": "Isso. \\\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\\\" Agora dá pra priorizar."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 69, "depois": "Isso é um épico do tamanho do app inteiro! Não cabe numa semana e nem tem como testar. Lembra do \\\"fácil\\\", na conversa com a Bia?"}
+{"a": "rota_startup/st_09_historias.rpy", "n": 74, "depois": "Isso. \\\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\\\" Cabe numa semana e dá pra conferir."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 80, "depois": "Agora vem a parte que me interessa: como é que eu sei que terminei?"}
+{"a": "rota_startup/st_09_historias.rpy", "n": 87, "depois": "Pô, esse eu transformo em teste quase do jeito que tá. Tinha cem, exclui vinte, sobra oitenta."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 88, "depois": "Dado, quando, então. Tem a situação inicial com número, a ação e um resultado que qualquer pessoa consegue conferir."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 92, "depois": "Mano, com esse critério eu entrego um painel lindo, o total continua errado e o teste passa!"}
+{"a": "rota_startup/st_09_historias.rpy", "n": 98, "depois": "Agora sim! Isso vira teste."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 102, "depois": "Esse só confere se o botão existe. O que acontece com o gasto e com o total depois do toque, ele não diz."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 108, "depois": "Agora sim! Isso vira teste."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 130, "depois": "Ficou ótimo, Davi! Vou mandar um print pra Bia junto com o critério, que quem tem que confirmar é ela."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 136, "depois": "(mensagem) Égua, ficou bonito! Mas e se eu tocar em Excluir e depois cancelar? Às vezes eu toco errado no ônibus."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 141, "depois": "Ela achou o caso limite antes da gente! E agora, o que a gente responde e escreve no cartão?"}
+{"a": "rota_startup/st_09_historias.rpy", "n": 149, "depois": "Perfeito! Se ela cancelou, é porque desistiu, então nada muda. Esse vira o segundo critério, junto do primeiro."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 153, "depois": "Mas se ela cancelou, é porque desistiu. Se o gasto some mesmo assim, a confirmação vira enfeite! E total errado é a reclamação que mais aparece nas avaliações."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 158, "depois": "Isso. Se ela cancelar, o gasto continua na lista e o total fica em R$ 100. Esse vira o segundo critério."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 162, "depois": "A janela fechar não prova nada. Já vi app que apagava por trás e só mostrava depois. O teste tem que olhar a lista e o total."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 167, "depois": "Isso. Se ela cancelar, o gasto continua na lista e o total fica em R$ 100. Esse vira o segundo critério."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 172, "depois": "Dá pra deixar o total em cima ou já mostrar os lançamentos de cara. Quer organizar os três módulos antes de mandar pra Bia?"}
+{"a": "rota_startup/st_09_historias.rpy", "n": 179, "depois": "A gente pede pra Bia achar o almoço e conferir o total. A tela abre em [_st_primeiro_modulo], vamos ver se isso ajuda.", "nota": "o módulo varia: uma gravação para cada um dos três, ou só texto"}
+{"a": "rota_startup/st_09_historias.rpy", "n": 184, "depois": "Boa. Agora eu não sei responder, e não quero chutar."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 185, "depois": "Vou deixar anotado como pergunta aberta pra arquitetura. O Otávio vai querer olhar isso junto com o gasto duplicado."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 196, "depois": "Agora a regra da casa: cartão só vai pra \\\"Pronto para desenvolver\\\" quando tem história, critério com valores e a confirmação de quem pediu."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 197, "depois": "Sem isso, o Davi ia codar em cima de suposição."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 203, "depois": "(mensagem) É isso! Cem, tira vinte, fica oitenta. E se eu desistir, fica tudo como tava. Pode fazer!"}
+{"a": "rota_startup/st_09_historias.rpy", "n": 213, "depois": "E aí, bora parear no protótipo hoje à tarde? Quero ligar a confirmação na lista de verdade."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 220, "depois": "Fechou! Às duas, então. Eu levo o café e você leva os critérios."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 222, "depois": "Beleza, fica pra amanhã. Mas revisa mesmo, que eu vou cobrar."}
+{"a": "rota_startup/st_09_historias.rpy", "n": 225, "depois": "Mandou bem! Numa manhã só, a gente foi do post-it ao cartão pronto."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 20, "depois": "Chegou na hora! Pega um prato antes que o Davi repita pela terceira vez."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 23, "depois": "Segunda! É a segunda vez. E eu tô em fase de crescimento."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 43, "depois": "Senta aí! O Davi acabou de me dizer que SMS é coisa de museu."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 44, "depois": "Eu falei que é coisa de código de verificação! Quem falou em museu foi você."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 46, "depois": "Veja bem, em 2004 eu ajudei a fazer um internet banking que funcionava por SMS. O cliente mandava \\\"SALDO\\\" e recebia o saldo de volta."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 47, "depois": "Funcionava... quase sempre. Quando a operadora engasgava, a mensagem chegava duas vezes. E o saldo também!"}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 49, "depois": "Pera, o banco mandava o saldo duas vezes ou descontava duas vezes?"}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 51, "depois": "Dependia do dia. Por isso que eu tenho cabelo branco onde ainda tenho cabelo."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 59, "depois": "Mal. A gente comparava o texto e o horário, e torcia."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 60, "depois": "A versão certa eu te conto um dia desses. Tem a ver com o que a Bia viu no ônibus."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 63, "depois": "Só se o meu celular virasse um tijolo! Mas pensa que rodava em qualquer aparelho, sem precisar de internet boa."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 64, "depois": "É isso que eu tento fazer no GranaGo. Quero ver como ele se vira no aparelho mais simples, com a conexão falhando."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 68, "depois": "Sabe que eu gosto de ensinar quem pergunta o porquê? Quase ninguém pergunta."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 70, "depois": "E você já é oficialmente da roda do almoço! Semana que vem vai ter que trazer um prato, hein?"}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 83, "depois": "Pelo menos essa é engraçada. As reclamações do banco não eram."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 85, "depois": "Eu passei cinco anos no atendimento, e todo dia alguém ligava achando que tinha perdido dinheiro. Igualzinho à Bia."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 87, "depois": "Quase sempre o dinheiro tava lá, mas a pessoa já não confiava mais. Eu saí porque queria consertar a causa, e não ficar atendendo quem já tinha levado o susto."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 96, "depois": "Que ninguém liga pra reclamar de botão. A pessoa liga porque ficou com medo."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 97, "depois": "Por isso eu sempre pergunto: o que essa pessoa tava tentando fazer quando ficou com medo?"}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 101, "depois": "Primeiro você dá uma tarefa, tipo \\\"lança o almoço de hoje e apaga o que saiu errado\\\". Segundo, fica em silêncio, só olhando. Terceiro, anota onde a pessoa travou."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 102, "depois": "O mais difícil é o segundo. Dá uma vontade de apontar o botão! Mas, oxe, aí você estraga o teste."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 106, "depois": "Eu gosto de almoçar com você, sabia? Você pergunta porque quer saber mesmo."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 109, "depois": "No teste com os calouros, eu vou guardar uma cadeira pra você na sala de observação."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 133, "depois": "Tração, ele diz! E cadê a evidência de que alguém volta a usar o app depois da primeira semana?"}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 134, "depois": "Calma. Ele vai perguntar isso pra gente antes de o fundo perguntar pra ele. Dá tempo de ter a resposta."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 136, "depois": "Primeiro a gente acerta o total, depois o pessoal volta a usar. Aí sim, o fundo."}
+{"a": "rota_startup/st_10_almoco.rpy", "n": 138, "depois": "Essa ordem eu assino. Só não conta pra ele que eu concordei tão rápido."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 24, "depois": "Juntei tudo num documento só, a \\\"Especificação GranaGo 1.0\\\". Tem as histórias, as regras e os critérios de segunda."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 25, "depois": "Antes de ir pro Davi e pro Otávio, a Lorena vai fazer uma inspeção com a gente. Me conta o que você achar, sem dó."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 29, "depois": "O checklist é curtinho, são quatro perguntas. Primeira: falta alguma coisa? Segunda: dá pra entender de dois jeitos?"}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 30, "depois": "Terceira: contradiz outra regra? E a quarta: dá pra testar?"}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 36, "depois": "Se um requisito falhar em alguma delas, a gente já corrige aqui. Hoje isso custa uma tarde. Depois do lançamento, custa uma versão nova na loja."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 46, "depois": "Isso. O \\\"muito\\\" de quem ganha R$ 600 de bolsa é bem diferente do \\\"muito\\\" de quem ganha R$ 2.000."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 50, "depois": "Contradizer, não contradiz. O problema é que cada um entende \\\"muito\\\" de um jeito. A Bia ia receber alerta todo dia, ou nunca."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 55, "depois": "Olha a segunda pergunta: dá pra entender de dois jeitos? Dá. Então é ambíguo."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 59, "depois": "Aí o Davi escolhe 50, o próximo dev escolhe 90, e o limite muda a cada versão. Como é que a gente testa se o alerta tá certo?"}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 64, "depois": "Olha a segunda pergunta: dá pra entender de dois jeitos? Dá. Então é ambíguo. E quem escolhe o número é quem usa o app, não quem coda."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 80, "depois": "Isso. Do jeito que tava, o principal da conversa com a Bia ficava de fora."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 84, "depois": "Mas é diferente: se eu erro editando, o valor muda. Se eu erro excluindo, o gasto some!"}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 89, "depois": "Vai na primeira pergunta: falta alguma coisa? Falta! A confirmação, o cancelamento e o total. Então é ausente."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 93, "depois": "Dá pra testar, sim, e passa com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 98, "depois": "Vai na primeira pergunta: falta alguma coisa? Falta! A confirmação, o cancelamento e o total. Então é ausente."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 112, "depois": "Oxe, e eu passei batido nesse na primeira leitura! Os dois não podem valer ao mesmo tempo."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 116, "depois": "Mas não adianta dizer o lugar. Num banco ou no outro, um diz \\\"para sempre\\\" e o outro diz \\\"apaga em 15 dias\\\". Não tem como os dois valerem ao mesmo tempo."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 121, "depois": "Agora a terceira pergunta: contradiz outra regra? Contradiz. Então é inconsistente."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 125, "depois": "Só que guardar dado financeiro sem finalidade e sem prazo vai contra a LGPD. E a gente ainda quebra a promessa que fez pra quem apaga a conta."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 130, "depois": "Agora a terceira pergunta: contradiz outra regra? Contradiz. Então é inconsistente."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 133, "depois": "Esse eu não consigo corrigir sozinha. Quem decide quanto tempo um dado fica guardado, e pra quê, é o Otávio. Vou mandar pra ele."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 146, "depois": "Dos três defeitos, você achou [st_inspecao_acertos] de primeira! Já tem olho pra inspeção.", "nota": "o número é 2 ou 3: duas gravações, \"dois\" e \"três\""}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 148, "depois": "Na primeira inspeção todo mundo erra o nome do defeito. Mas agora você já sabe o que perguntar em cada linha."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 154, "depois": "E agora uma coisa diferente: a Bia mandou um pedido novo hoje de manhã."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 155, "depois": "Ela lançou o bandejão como R$ 45, só que era R$ 4,50, e não conseguiu corrigir. Queria acertar o valor sem ter que apagar e lançar de novo."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 156, "depois": "Quero que você escreva o requisito e o critério de aceitação, por conta própria, do seu jeito. Depois a gente lê junto."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 157, "depois": "Quando terminar, confere quatro pontos. Tá claro quem faz a ação? A condição que limita essa ação tá escrita?"}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 158, "depois": "O critério tem os dados do começo e um resultado que dá pra observar? E tem alguma coisa que o app deve recusar, tipo valor zero ou negativo?"}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 159, "depois": "E escreve com número! Com \\\"corrigir o valor\\\" eu não testo nada. Com \\\"de R$ 45 para R$ 4,50\\\" eu testo."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 161, "depois": "Sem pressa, tá? Se não fechar hoje, deixa como pendente e retoma depois."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 175, "depois": "Conferiu os quatro pontos e guardou? Ótimo. Não precisa ficar perfeito, só claro o bastante pra gente discutir."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 176, "depois": "Quando eu falar com a Bia de novo, levo o seu texto, e a gente vê se era isso que ela queria."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 179, "depois": "O pedido fica no seu notebook, e quando quiser você retoma de onde parou."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 192, "depois": "Por hoje chega! Amanhã o Davi recebe uma especificação que dá pra testar linha por linha."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 199, "depois": "Que bom que ajudou! Eu copiei de uma ficha de correção de redação, sabia? Só troquei \\\"coesão\\\" por \\\"testável\\\"."}
+{"a": "rota_startup/st_11_inspecao.rpy", "n": 202, "depois": "Cansa, mas consertar em produção cansa muito mais. Pergunta pro Otávio daquela sexta-feira de 2009."}

@@ -201,3 +201,19 @@ Em 29/12/2026, um protótipo correto quando aberto sozinho ficou espremido na p�
 ## Leia as instruções do modelo de voz antes de dirigir a fala
 
 Em 29/12/2026, as falas geradas no Higgs Audio v3 saíram lentas e picotadas. Havia uma marca de pausa entre quase todas as frases, e cada uma vale meio segundo ou mais. Além disso, uma marca de emoção no meio apagava a velocidade e a expressividade pedidas no começo, porque o grupo novo substitui o anterior inteiro. Parte do problema era o texto, com frases curtas cortadas por ponto. Leia a documentação do fabricante, repita o conjunto de marcas quando mudar a emoção e escreva a fala para ser dita. Gerar as cinco tentativas em um lote foi várias vezes mais rápido do que uma por vez. Detalhes em [voz da rodada 7](evolucao-2026-12-28/achados/rodada-7/voz.md).
+
+## Dois modelos de voz não cabem juntos na placa de 16 GB
+
+Em 29/12/2026, o Higgs (cerca de 10 GB) e o VoxCPM2 (cerca de 8 GB) rodaram ao mesmo tempo. A memória da placa encheu e os dois ficaram parados, sem mensagem de erro. Rode um de cada vez. Medir com o Whisper ao mesmo tempo que um deles funcionou.
+
+## Guarde no repositório a gravação usada como referência de voz
+
+Em 29/12/2026, as referências da versão H, aprovada pelo dono, estavam só na pasta temporária e foram apagadas na limpeza. Deu para continuar usando os próprios mp3 da H. Referência de voz nova vai para `vozes/rodada-N/referencias/` antes de limpar.
+
+## Meça a idade da voz, não só a semelhança
+
+Em 29/12/2026, o dono recusou três vozes da Vó porque não soavam idosas. Um modelo que estima idade dava 27, 40 e 45 anos a elas, e a terceira soava masculina. As novas foram escolhidas entre trinta por essa medida, mais voz feminina e palavras certas. A estimativa serve para comparar candidatas, não para provar idade. Script: `docs/evolucao-2026-12-28/achados/rodada-8/ferramentas/mede8.py`.
+
+## Alongar letras não dá ênfase na voz
+
+Em 29/12/2026, "Éééégua" e "Huuum" fizeram o Higgs errar a palavra nas oito tentativas. O que funcionou foi `<|style:shouting|>` só no trecho de impacto, com ponto de exclamação, e outro grupo de marcas para o resto da frase.

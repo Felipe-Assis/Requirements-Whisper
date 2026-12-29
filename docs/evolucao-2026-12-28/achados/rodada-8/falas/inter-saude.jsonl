@@ -1,0 +1,460 @@
+{"a": "intermissoes/saude/comum.rpy", "n": 83, "depois": "Reparou nas aspas? Quando tem aspas, foi a própria pessoa que falou, palavra por palavra."}
+{"a": "intermissoes/saude/comum.rpy", "n": 85, "depois": "Olha essa aqui, de um projeto antigo: 'Perdi tudo de novo e ninguém acredita em mim.' Foi uma recepcionista que me disse, quase chorando."}
+{"a": "intermissoes/saude/comum.rpy", "n": 86, "depois": "E no relatório da equipe virou 'usuária relata instabilidade ao salvar'. Tá correto, mas quem lê isso não sente nada."}
+{"a": "intermissoes/saude/comum.rpy", "n": 90, "depois": "Porque é ela que decide o que vem primeiro. 'Instabilidade' todo mundo joga pro fim da fila. 'Perdi tudo de novo' ninguém tem coragem de jogar."}
+{"a": "intermissoes/saude/comum.rpy", "n": 93, "depois": "Uns cinco minutos, na hora. E me economiza uma semana quando alguém pergunta: 'mas foi isso mesmo que pediram?'"}
+{"a": "intermissoes/saude/comum.rpy", "n": 108, "depois": "Sabe onde eu aprendi a fazer entrevista? Nem foi na faculdade. Foi atendendo telefone, três anos no suporte!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 110, "depois": "Eram oito horas por dia de gente irritada. E ninguém ligava pra dizer 'preciso de um campo de data com validação'."}
+{"a": "intermissoes/saude/comum.rpy", "n": 112, "depois": "A pessoa ligava e dizia: 'o sistema comeu meu relatório', 'apareceu uma tela vermelha', 'ontem tava funcionando'."}
+{"a": "intermissoes/saude/comum.rpy", "n": 114, "depois": "Quem liga pro suporte conta o que deu errado. O requisito, a gente é que tem que descobrir."}
+{"a": "intermissoes/saude/comum.rpy", "n": 118, "depois": "Eu fazia uma pergunta só: 'o que você tava tentando fazer?'. E a resposta quase nunca era sobre a tela vermelha."}
+{"a": "intermissoes/saude/comum.rpy", "n": 121, "depois": "Da pressa, não. Das pessoas eu sinto um pouco. Lá eu ouvia a reclamação inteira, antes de alguém transformar em documento."}
+{"a": "intermissoes/saude/comum.rpy", "n": 123, "depois": "Quando alguém chegar reclamando assim, escuta primeiro. Foi desse jeito que eu aprendi."}
+{"a": "intermissoes/saude/comum.rpy", "n": 131, "depois": "Pedido novo. Urgente, claro! E não cabe no que a gente combinou."}
+{"a": "intermissoes/saude/comum.rpy", "n": 133, "depois": "No começo da carreira eu dizia 'não dá' e me achava muito firme. Eu só tava batendo a porta na cara da pessoa."}
+{"a": "intermissoes/saude/comum.rpy", "n": 136, "depois": "Hoje eu mostro a troca: 'se isso entrar agora, aquilo ali sai da entrega. Qual dos dois vale mais pra você?'"}
+{"a": "intermissoes/saude/comum.rpy", "n": 140, "depois": "Às vezes fica. Só que fica chateada com a escolha, e quem escolheu foi ela. Comigo ela continua falando."}
+{"a": "intermissoes/saude/comum.rpy", "n": 143, "depois": "Eu ponho tudo numa lista, na ordem que ela disser, e marco até onde dá. Ninguém briga com uma lista que montou."}
+{"a": "intermissoes/saude/comum.rpy", "n": 145, "depois": "Quando eu digo só 'não dá', a conversa morre ali. Com 'se entrar isso, sai aquilo', a pessoa começa a negociar."}
+{"a": "intermissoes/saude/comum.rpy", "n": 160, "depois": "É um modelo que avisa a médica antes do paciente recair. Sono, humor, cigarro por dia... a IA olha isso tudo e acende um alerta!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 164, "depois": "Do app, do prontuário... Pô, só que o prontuário a gente ainda vai construir, e o app ainda não manda nada.", "nota": "vale também na semana 8, com o sistema no ar"}
+{"a": "intermissoes/saude/comum.rpy", "n": 167, "depois": "Putz, o consentimento. Ninguém assinou nada dizendo que o sono dele podia virar alerta."}
+{"a": "intermissoes/saude/comum.rpy", "n": 169, "depois": "É, nem dá pra começar pelo modelo. Primeiro eu preciso de dado limpo, com permissão, e de meses disso."}
+{"a": "intermissoes/saude/comum.rpy", "n": 170, "depois": "Com dado ruim, a IA só vai errar mais rápido."}
+{"a": "intermissoes/saude/comum.rpy", "n": 172, "depois": "Mas o rabisco eu vou guardar, hein? Daqui a um ano a gente conversa de novo."}
+{"a": "intermissoes/saude/comum.rpy", "n": 180, "depois": "Ontem à noite eu fiz um teste. Pedi pra uma assistente de IA revisar uns requisitos de exemplo."}
+{"a": "intermissoes/saude/comum.rpy", "n": 181, "depois": "E botei um lá de propósito: 'O sistema deve ser rápido'. Queria ver se ela reclamava."}
+{"a": "intermissoes/saude/comum.rpy", "n": 183, "depois": "Sabe o que ela respondeu? 'Ótimo requisito! Claro e objetivo.'"}
+{"a": "intermissoes/saude/comum.rpy", "n": 187, "depois": "Pô, rápido pra quem? Fazendo o quê, em quantos segundos? Não tem como testar 'rápido'."}
+{"a": "intermissoes/saude/comum.rpy", "n": 190, "depois": "Não! Só mudei a pergunta. Quando eu pedi 'aponte as palavras que não dá para medir', ela achou na hora!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 193, "depois": "Ela concorda com tudo! Parece eu no primeiro mês."}
+{"a": "intermissoes/saude/comum.rpy", "n": 195, "depois": "Ajudar, ela ajuda. Mas quem tem que saber o que perguntar é a gente."}
+{"a": "intermissoes/saude/comum.rpy", "n": 204, "depois": "Ficou sabendo do hackathon? O time da [NOME_DEVELOPER_QUALITY] ganhou. De novo!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 206, "depois": "E o nosso app funcionava melhor, sério! Tinha até teste automatizado."}
+{"a": "intermissoes/saude/comum.rpy", "n": 210, "depois": "Eles começaram contando o problema de uma pessoa de verdade, com nome e história. Em três minutos o júri já tinha entendido pra que servia."}
+{"a": "intermissoes/saude/comum.rpy", "n": 213, "depois": "Eu também achava. Só que, se ninguém entende pra que serve, ninguém nem chega a ver que funciona."}
+{"a": "intermissoes/saude/comum.rpy", "n": 215, "depois": "Eles ensaiaram a apresentação, e a gente ficou lá ensaiando o código."}
+{"a": "intermissoes/saude/comum.rpy", "n": 216, "depois": "Da próxima vez eu te chamo pra ensaiar com a gente. Você faz pergunta de quem não sabe nada, e isso ajuda muito."}
+{"a": "intermissoes/saude/comum.rpy", "n": 228, "depois": "Já fez risoto? Mas risoto de verdade, não aquele de pacote."}
+{"a": "intermissoes/saude/comum.rpy", "n": 229, "depois": "Não dá pra jogar o caldo todo de uma vez. É uma concha, mexe, espera secar, aí vem outra. São quarenta minutos prestando atenção."}
+{"a": "intermissoes/saude/comum.rpy", "n": 233, "depois": "Tudo. Revisar código é igualzinho. Se alguém me manda duas mil linhas de uma vez, eu não reviso nada, eu passo o olho e aprovo."}
+{"a": "intermissoes/saude/comum.rpy", "n": 236, "depois": "Então você vai sofrer com revisão. Brincadeira... Mais ou menos. Revisão também é de concha em concha."}
+{"a": "intermissoes/saude/comum.rpy", "n": 238, "depois": "Duas mil linhas ninguém revisa. Vinte dá, e com atenção."}
+{"a": "intermissoes/saude/comum.rpy", "n": 240, "depois": "É por isso que eu vivo pedindo mudança pequena. Parece chatice, mas é pra eu conseguir ler de verdade."}
+{"a": "intermissoes/saude/comum.rpy", "n": 243, "depois": "Um dia eu trago risoto pra equipe e você vai entender."}
+{"a": "intermissoes/saude/comum.rpy", "n": 253, "depois": "Todo mundo aqui já me ouviu falar 'nada de deploy na sexta à noite'. Sabe de onde veio isso?"}
+{"a": "intermissoes/saude/comum.rpy", "n": 254, "depois": "Foi num emprego antigo, no sistema de uma rede de farmácias. Sexta, oito da noite, uma mudança 'pequena' no cálculo de desconto."}
+{"a": "intermissoes/saude/comum.rpy", "n": 256, "depois": "Às nove, nenhuma farmácia conseguia fechar venda. Às dez a gente foi atrás do gerente que aprovou, e ele tava num casamento, sem celular."}
+{"a": "intermissoes/saude/comum.rpy", "n": 257, "depois": "A gente passou o fim de semana inteiro tentando voltar a versão. Ninguém tinha ensaiado como é que volta."}
+{"a": "intermissoes/saude/comum.rpy", "n": 261, "depois": "Deploy agora é de manhã, com todo mundo acordado e um jeito de desfazer que já foi testado. Parece óbvio, né? Eu só achei óbvio depois."}
+{"a": "intermissoes/saude/comum.rpy", "n": 273, "depois": "Posso te contar uma coisa? Não me orgulho muito dela."}
+{"a": "intermissoes/saude/comum.rpy", "n": 274, "depois": "Uns anos atrás eu tinha um estagiário, bom, esforçado. E eu revisava o código dele com uma palavra só: 'refazer'."}
+{"a": "intermissoes/saude/comum.rpy", "n": 275, "depois": "Eu achava que ele ia descobrir o porquê sozinho. Em dois meses ele pediu pra sair. Disse que não sabia o que eu queria."}
+{"a": "intermissoes/saude/comum.rpy", "n": 279, "depois": "Hoje todo comentário meu leva o motivo junto: 'troca esse nome, porque ninguém vai saber que x é a idade do paciente'."}
+{"a": "intermissoes/saude/comum.rpy", "n": 282, "depois": "Custou, e ainda custa. Mas eu prefiro contar do que fazer de novo."}
+{"a": "intermissoes/saude/comum.rpy", "n": 284, "depois": "Quem só lê 'refazer' não tem como adivinhar o resto. Eu demorei pra entender isso."}
+{"a": "intermissoes/saude/comum.rpy", "n": 287, "depois": "Então, se eu comentar seu código e esquecer de dizer o porquê, me pergunta. Pode cobrar mesmo."}
+{"a": "intermissoes/saude/comum.rpy", "n": 300, "depois": "Sabe com quantos anos eu virei gerente? Vinte e oito! O [NOME_DEVELOPER_CODING] já programava há mais tempo do que eu."}
+{"a": "intermissoes/saude/comum.rpy", "n": 301, "depois": "E na primeira reunião eu quis parecer que sabia tudo. Decidi a arquitetura sozinho, em cinco minutos."}
+{"a": "intermissoes/saude/comum.rpy", "n": 303, "depois": "O [NOME_DEVELOPER_PROJECT] ficou quieto. Duas semanas depois a gente tava refazendo tudo, do jeito que ele teria sugerido se eu tivesse perguntado."}
+{"a": "intermissoes/saude/comum.rpy", "n": 307, "depois": "Eu pergunto antes, e pra quem entende do assunto, mesmo que seja o mais quieto da sala. Depois eu decido, e a responsabilidade é minha."}
+{"a": "intermissoes/saude/comum.rpy", "n": 310, "depois": "Toda semana. A diferença é que hoje eu falo. Quando eu escondia, acabava decidindo mal."}
+{"a": "intermissoes/saude/comum.rpy", "n": 311, "depois": "Eles sabem muito mais do que eu. O que eu sei é pra quem perguntar cada coisa."}
+{"a": "intermissoes/saude/comum.rpy", "n": 313, "depois": "E isso também é uma habilidade, pode anotar."}
+{"a": "intermissoes/saude/comum.rpy", "n": 322, "depois": "Já reparou na regra? São dois cartões em andamento por pessoa, nem um a mais."}
+{"a": "intermissoes/saude/comum.rpy", "n": 326, "depois": "Parece, mas é assim que as coisas terminam. Quando eu deixava seis pra cada um, chegava sexta com trinta cartões em andamento e nenhum pronto."}
+{"a": "intermissoes/saude/comum.rpy", "n": 329, "depois": "Alguém para um cartão e escreve por quê. Se a urgência entra e nada sai, o trabalho só acumula."}
+{"a": "intermissoes/saude/comum.rpy", "n": 331, "depois": "Com tudo em andamento, nada fica pronto."}
+{"a": "intermissoes/saude/comum.rpy", "n": 334, "depois": "E cartão parado a gente chama de bloqueio. Bloqueio se fala na hora, não dá pra esperar a reunião da semana que vem."}
+{"a": "intermissoes/saude/comum.rpy", "n": 344, "depois": "É a diretoria do Instituto. Querem saber por que o sistema não fica pronto 'logo'."}
+{"a": "intermissoes/saude/comum.rpy", "n": 345, "depois": "Essa chuva quem toma sou eu, antes que ela chegue em vocês. Faz parte do meu trabalho."}
+{"a": "intermissoes/saude/comum.rpy", "n": 349, "depois": "Com número: o que já tá pronto, o que falta, quanto a equipe entrega por semana. Quando eles veem o número, a ansiedade diminui."}
+{"a": "intermissoes/saude/comum.rpy", "n": 352, "depois": "Boa pergunta. Eu corro no domingo, e tenho uma colega de outra empresa que escuta as minhas reclamações. Recomendo as duas coisas."}
+{"a": "intermissoes/saude/comum.rpy", "n": 353, "depois": "Prazo apertado eu consigo negociar. Agora, gente esgotada eu não sei consertar."}
+{"a": "intermissoes/saude/comum.rpy", "n": 354, "depois": "Se a semana pesar demais, me fala. Isso também entra no planejamento."}
+{"a": "intermissoes/saude/comum.rpy", "n": 365, "depois": "Antes de trabalhar com QA eu dava aula, sabia? Matemática, no ensino médio, pra seis turmas."}
+{"a": "intermissoes/saude/comum.rpy", "n": 366, "depois": "Aluno com pressa pula etapa, isso eu aprendi rápido. E erra bem na etapa que pulou."}
+{"a": "intermissoes/saude/comum.rpy", "n": 370, "depois": "O sistema de notas da escola fechou a média errada da turma inteira, e fui eu que achei o erro. Gostei de achar!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 373, "depois": "O tempo todo. Se alguém me diz 'era óbvio', eu já penso: óbvio pra quem?"}
+{"a": "intermissoes/saude/comum.rpy", "n": 376, "depois": "Os meus checklists vêm daí. É uma aula curtinha, pra quem não tem tempo de assistir à aula inteira."}
+{"a": "intermissoes/saude/comum.rpy", "n": 378, "depois": "Com a lista na mão, nem quem tá com pressa pula etapa."}
+{"a": "intermissoes/saude/comum.rpy", "n": 380, "depois": "Vou te mandar o meu de revisão de requisitos. São doze itens, e o décimo segundo é 'releia o primeiro'."}
+{"a": "intermissoes/saude/comum.rpy", "n": 390, "depois": "Você já sabe da tradição? Quem conta o melhor bug do mês ganha pudim, e sou eu que faço!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 393, "depois": "Um sistema de agendamento aceitou consulta no dia 30 de fevereiro. Por dois anos!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 396, "depois": "O paciente recebia a confirmação, aparecia lá no dia 2 de março, e cadê a consulta? Ninguém tinha nada marcado."}
+{"a": "intermissoes/saude/comum.rpy", "n": 400, "depois": "Porque ninguém testou uma data impossível. Todo mundo testou o que esperava que a pessoa digitasse."}
+{"a": "intermissoes/saude/comum.rpy", "n": 403, "depois": "Lendo a regra da data. Ela dizia 'dia entre 1 e 31' e mais nada."}
+{"a": "intermissoes/saude/comum.rpy", "n": 404, "depois": "E ninguém tinha escrito que não podia, né?"}
+{"a": "intermissoes/saude/comum.rpy", "n": 406, "depois": "Se você achar um melhor, o pudim é seu. Mas já aviso que a régua tá alta."}
+{"a": "intermissoes/saude/comum.rpy", "n": 413, "depois": "Sabe por que eu vou nas reuniões desde a primeira do projeto? Tem muita gente que acha que eu só devia aparecer na semana de testes."}
+{"a": "intermissoes/saude/comum.rpy", "n": 415, "depois": "Num emprego antigo era assim. Eu recebia o sistema pronto e uma lista de requisitos que ninguém conseguia testar."}
+{"a": "intermissoes/saude/comum.rpy", "n": 418, "depois": "Eu achava o problema e ouvia: 'agora não dá mais pra mudar'."}
+{"a": "intermissoes/saude/comum.rpy", "n": 422, "depois": "Eu repito a mesma pergunta: 'como é que a gente vai saber que isso tá certo?'. Se ninguém sabe responder, o requisito ainda não tá pronto."}
+{"a": "intermissoes/saude/comum.rpy", "n": 425, "depois": "Estranhou, até o primeiro mês sem bug grave em produção. Depois disso começaram a me chamar!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 444, "depois": "Quer dizer 'muitos'. Um paciente, muitos atendimentos."}
+{"a": "intermissoes/saude/comum.rpy", "n": 447, "depois": "Porque essas duas vêm primeiro. O resto a gente pendura nelas."}
+{"a": "intermissoes/saude/comum.rpy", "n": 448, "depois": "O paciente tem muitos atendimentos, e cada atendimento é de um paciente só. O resto é detalhe."}
+{"a": "intermissoes/saude/comum.rpy", "n": 450, "depois": "E aqui, é uma escala por atendimento ou são várias?"}
+{"a": "intermissoes/saude/comum.rpy", "n": 460, "depois": "Uma pergunta: se a médica corrige o peso do paciente, o que o sistema faz com o peso antigo?"}
+{"a": "intermissoes/saude/comum.rpy", "n": 464, "depois": "É o que quase todo sistema faz. E tá errado."}
+{"a": "intermissoes/saude/comum.rpy", "n": 467, "depois": "Isso. Guarda os dois, com a data e com quem mudou."}
+{"a": "intermissoes/saude/comum.rpy", "n": 470, "depois": "Prontuário a gente nunca sobrescreve. Mudou alguma coisa, vira uma versão nova, e a antiga continua lá."}
+{"a": "intermissoes/saude/comum.rpy", "n": 471, "depois": "Se daqui a um ano alguém perguntar 'o que a médica sabia naquele dia?', a resposta tem que existir."}
+{"a": "intermissoes/saude/comum.rpy", "n": 472, "depois": "Se alguém apaga, depois ninguém sabe o que aconteceu."}
+{"a": "intermissoes/saude/comum.rpy", "n": 484, "depois": "Já joguei mais, campeonato e tudo, na adolescência. Hoje é só uma partida por semana, por correspondência."}
+{"a": "intermissoes/saude/comum.rpy", "n": 487, "depois": "Minha. Faz três dias."}
+{"a": "intermissoes/saude/comum.rpy", "n": 489, "depois": "No xadrez, cada lance muda o tabuleiro inteiro. Você pensa antes de mexer."}
+{"a": "intermissoes/saude/comum.rpy", "n": 491, "depois": "Em reunião é igual. Tudo que eu falo vira tarefa de alguém."}
+{"a": "intermissoes/saude/comum.rpy", "n": 492, "depois": "Por isso eu falo pouco. Acham que é timidez, mas é cuidado."}
+{"a": "intermissoes/saude/comum.rpy", "n": 506, "depois": "As pessoas acham que eu sou lento. Eu sou é devagar, e de propósito."}
+{"a": "intermissoes/saude/comum.rpy", "n": 507, "depois": "No meu primeiro incidente, invadiram um servidor, e todo mundo correu pra 'limpar' a máquina."}
+{"a": "intermissoes/saude/comum.rpy", "n": 510, "depois": "Reiniciaram, apagaram os arquivos estranhos, trocaram as senhas. Em uma hora o servidor tava limpo."}
+{"a": "intermissoes/saude/comum.rpy", "n": 516, "depois": "Primeiro isolar e copiar tudo. Depois investigar, e só no fim limpar. Tem que ser nessa ordem."}
+{"a": "intermissoes/saude/comum.rpy", "n": 519, "depois": "Se repetiu. Três semanas depois."}
+{"a": "intermissoes/saude/comum.rpy", "n": 520, "depois": "Num incidente, quem sai correndo acaba apagando a prova."}
+{"a": "intermissoes/saude/comum.rpy", "n": 531, "depois": "Esse aí tem doze anos. Era do meu avô."}
+{"a": "intermissoes/saude/comum.rpy", "n": 536, "depois": "Dá, sim. Permissão de acesso cresce igualzinho. Alguém precisa entrar num sistema por uma semana, e depois ninguém lembra de tirar."}
+{"a": "intermissoes/saude/comum.rpy", "n": 539, "depois": "No começo eu ficava. Mas o galho que eu não corto tira força do resto. Com acesso esquecido acontece a mesma coisa."}
+{"a": "intermissoes/saude/comum.rpy", "n": 540, "depois": "Se ninguém poda, a permissão vai crescendo pra onde não devia."}
+{"a": "intermissoes/saude/comum.rpy", "n": 542, "depois": "Cada pessoa fica com o mínimo que precisa pro trabalho dela. Nem um galho a mais."}
+{"a": "intermissoes/saude/comum.rpy", "n": 550, "depois": "Você já deve ter reparado que eu insisto muito nessa história de dado de paciente. Vou te contar por quê."}
+{"a": "intermissoes/saude/comum.rpy", "n": 551, "depois": "Num emprego antigo, uma colega mandou uma planilha pro e-mail errado. Tinha nome, telefone e diagnóstico de quatrocentas pessoas."}
+{"a": "intermissoes/saude/comum.rpy", "n": 553, "depois": "Ela não fez por mal. O nome do destinatário era parecido, e o sistema completou sozinho."}
+{"a": "intermissoes/saude/comum.rpy", "n": 555, "depois": "Eu ajudei a ligar pra cada paciente, um por um, pra avisar. A gente levou duas semanas."}
+{"a": "intermissoes/saude/comum.rpy", "n": 559, "depois": "Uma senhora me perguntou se o patrão dela ia ver. E eu não sabia responder."}
+{"a": "intermissoes/saude/comum.rpy", "n": 562, "depois": "Nunca mais saiu planilha de paciente por e-mail. Devia ter sido sempre assim."}
+{"a": "intermissoes/saude/comum.rpy", "n": 574, "depois": "Hoje eu corri dez quilômetros antes das seis da manhã! E ainda achei dois casos de teste no caminho."}
+{"a": "intermissoes/saude/comum.rpy", "n": 578, "depois": "Correndo, a cabeça fica solta. Aí eu imagino alguém usando o sistema e fazendo justo o que não devia."}
+{"a": "intermissoes/saude/comum.rpy", "n": 581, "depois": "Prefiro! Só que a minha cabeça pensa melhor depois do quinto quilômetro. Antes disso é só sofrimento."}
+{"a": "intermissoes/saude/comum.rpy", "n": 584, "depois": "A de hoje foi: e se a médica abrir o mesmo paciente em duas abas e salvar nas duas? Qual é que vale?"}
+{"a": "intermissoes/saude/comum.rpy", "n": 585, "depois": "Ninguém tinha pensado nisso. Agora tem um teste só pras duas abas."}
+{"a": "intermissoes/saude/comum.rpy", "n": 588, "depois": "Tem gente que corre ouvindo música. Eu corro pensando: e se o usuário fizer o contrário?"}
+{"a": "intermissoes/saude/comum.rpy", "n": 595, "depois": "Já te contei que eu apaguei uma base de dados? Foi só metade, na verdade, mas na hora parecia que tinha sido tudo."}
+{"a": "intermissoes/saude/comum.rpy", "n": 596, "depois": "Eu achei que era a base de testes, e era a de produção! Os dois terminais eram idênticos."}
+{"a": "intermissoes/saude/comum.rpy", "n": 598, "depois": "Eu lembro do silêncio. Fiquei uns cinco segundos olhando pra tela, sem respirar."}
+{"a": "intermissoes/saude/comum.rpy", "n": 602, "depois": "Com o backup da noite anterior. A gente perdeu meio dia de cadastro, e eu liguei pra cada pessoa que tinha cadastrado alguma coisa."}
+{"a": "intermissoes/saude/comum.rpy", "n": 605, "depois": "O chefe só perguntou: 'o que a gente muda pra isso não acontecer de novo?'. Foi pior que bronca."}
+{"a": "intermissoes/saude/comum.rpy", "n": 607, "depois": "Hoje, no meu terminal, produção tem fundo vermelho. Aprendi do pior jeito."}
+{"a": "intermissoes/saude/comum.rpy", "n": 610, "depois": "Agora eu conto rindo, mas na época não teve graça nenhuma."}
+{"a": "intermissoes/saude/comum.rpy", "n": 620, "depois": "Quer saber qual é o meu teste favorito? Idade: duzentos anos!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 621, "depois": "Tem também CPF com letra, nome com emoji, data de nascimento no ano que vem... E colar um texto de três páginas no campo 'telefone'."}
+{"a": "intermissoes/saude/comum.rpy", "n": 625, "depois": "Faria, mas sem querer. A pessoa cola o que já tava copiado, o gato pisa no teclado..."}
+{"a": "intermissoes/saude/comum.rpy", "n": 628, "depois": "Tô! É isso mesmo que eu faço. Melhor eu achar agora do que a médica achar com o paciente na frente dela."}
+{"a": "intermissoes/saude/comum.rpy", "n": 630, "depois": "O caminho feliz todo mundo testa. Eu fico com a bagunça."}
+{"a": "intermissoes/saude/comum.rpy", "n": 631, "depois": "Usuário não lê manual, ele sai apertando tudo!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 642, "depois": "Quer saber por que eu escolhi tabagismo? Todo mundo pergunta. Não é a área mais charmosa, eu sei."}
+{"a": "intermissoes/saude/comum.rpy", "n": 643, "depois": "Meu avô parou de fumar sete vezes. Sete! A família inteira já tinha desistido de acreditar."}
+{"a": "intermissoes/saude/comum.rpy", "n": 645, "depois": "E na sétima deu certo. Sabe o que mudou? Uma enfermeira do posto ligava pra ele toda semana, só pra perguntar como ele tava."}
+{"a": "intermissoes/saude/comum.rpy", "n": 648, "depois": "Soube! Ele foi na minha formatura, sem cigarro no bolso, e chorou mais do que eu."}
+{"a": "intermissoes/saude/comum.rpy", "n": 650, "depois": "Ela não esquecia dele, só isso. Parece pouco, mas pra quem tá tentando parar é quase tudo."}
+{"a": "intermissoes/saude/comum.rpy", "n": 653, "depois": "Olha, parar de fumar é a coisa mais difícil que eu já vi alguém tentar."}
+{"a": "intermissoes/saude/comum.rpy", "n": 655, "depois": "Quando eu peço um sistema que lembre dos pacientes, eu tô pensando naquela ligação de toda semana."}
+{"a": "intermissoes/saude/comum.rpy", "n": 665, "depois": "Ontem eu fiz plantão de vinte e quatro horas, e essa aqui já é a quarta caneca. Não conta pra ninguém, viu?"}
+{"a": "intermissoes/saude/comum.rpy", "n": 667, "depois": "Sabe como é plantão? Eu esqueço de almoçar, esqueço de beber água... E às vezes eu esqueço um exame pendente."}
+{"a": "intermissoes/saude/comum.rpy", "n": 670, "depois": "É post-it no monitor, lembrete no celular e sorte. Essa parte da sorte é que me preocupa."}
+{"a": "intermissoes/saude/comum.rpy", "n": 672, "depois": "Foi. A [NOME_DOUTORA_1] acha que é pressa minha, mas é cansaço. Cansada eu não lembro de nada."}
+{"a": "intermissoes/saude/comum.rpy", "n": 674, "depois": "Se no plantão eu esqueço até o almoço, o sistema não pode ficar dependendo da minha memória."}
+{"a": "intermissoes/saude/comum.rpy", "n": 675, "depois": "Agora deixa eu tomar esse café antes que esfrie. Do café eu não esqueço nunca!"}
+{"a": "intermissoes/saude/comum.rpy", "n": 683, "depois": "Lembra da tela verdinha que eu pedi de brincadeira? Então, tem uma história por trás."}
+{"a": "intermissoes/saude/comum.rpy", "n": 685, "depois": "O Dr. Paulo, aqui do Instituto, é daltônico. Pra ele, vermelho e verde são quase a mesma cor."}
+{"a": "intermissoes/saude/comum.rpy", "n": 686, "depois": "E no sistema antigo o paciente atrasado ficava com o nome em vermelho, só isso, sem nada escrito."}
+{"a": "intermissoes/saude/comum.rpy", "n": 689, "depois": "Ele pedia pra recepção ler a lista pra ele. Todo dia! E nunca reclamou, a gente é que demorou pra perceber."}
+{"a": "intermissoes/saude/comum.rpy", "n": 691, "depois": "Uma palavrinha do lado do nome: 'Atrasado', 'Exame pendente'. A cor pode até continuar, mas sozinha não serve."}
+{"a": "intermissoes/saude/comum.rpy", "n": 693, "depois": "Se o aviso for só a cor, o Dr. Paulo não vê. Escreve o que é, tá?"}
+{"a": "intermissoes/saude/comum.rpy", "n": 696, "depois": "E a tela inicial pode deixar verdinha, se quiser. Só não esquece de escrever o aviso."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 18, "depois": "O combinado é esse: você fica no canto, não anota o nome de ninguém e, se o paciente não quiser você na sala, sai sem drama, tá?"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 19, "depois": "Na entrevista eu te contei como devia ser. Aqui você vai ver como é."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 22, "depois": "Cinco minutos depois de acordar? Então é antes até do café."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 30, "depois": "Se eu insisto, ele mente. Ou nem volta mais. Eu prefiro a escala pela metade e ele aqui no retorno."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 32, "depois": "O problema vem depois. Com duas em branco o escore não fecha, e eu fico sem saber se ele tá no limite ou longe dele."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 33, "depois": "E o papel não me avisa de nada. Daqui a três meses alguém pega essa folha e acha que o escore é baixo, quando na verdade tá faltando resposta."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 35, "depois": "Isso. Anota o que aconteceu e deixa o nome de fora. Ele confiou em deixar você na sala."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 39, "depois": "Você volta outro dia? Tem muita coisa que eu nunca ia lembrar de te contar numa sala de reunião."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 49, "depois": "Hoje é dia de retorno! Vou te apresentar o paciente mais teimoso e mais querido do programa."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 53, "depois": "É da turma do computador? Então senta aí e aprende comigo o que não fazer! (risos)"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 58, "depois": "Voltei pros vinte, doutora. Meu irmão faleceu mês passado. No velório tava todo mundo fumando lá fora... e eu fui junto."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 60, "depois": "Sinto muito pelo seu irmão. E obrigada por me contar, viu? Muita gente some quando recai."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 61, "depois": "Vamos partir de como o senhor tá agora, então, e não de como tava antes."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 65, "depois": "E o senhor tava mesmo. Quem já chegou a três por dia conhece o caminho."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 69, "depois": "Reparou no que eu fiz com as fichas?"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 71, "depois": "Exato. E olha que ele é organizado, veio em todos os retornos."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 72, "depois": "O Seu Ivo teve uma recaída, mas o que ele já conseguiu continua valendo. Se eu só vejo o número de hoje, como é que eu vou comparar?"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 74, "depois": "Gráfico fica bonito no relatório. Aqui eu queria abrir a ficha e ver, numa linha só, o que mudou desde a última consulta."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 75, "depois": "Cigarro, estágio, remédio, o que aconteceu na vida dele. O resto eu descubro conversando."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 79, "depois": "E sabe do que eu mais tenho medo? Do paciente que recai e não volta mais. O Seu Ivo, pelo menos, voltou."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 80, "depois": "O outro eu só descubro semanas depois, quando alguém estranha a pasta parada."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 93, "depois": "Hoje eu quero te mostrar o caminho que um prontuário faz, da porta até a pesquisa. Vem comigo."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 105, "depois": "Isso aqui, só a médica que acompanha pode ver. E a pesquisa da [NOME_DOUTORA_1] recebe os números, sem saber de quem são."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 107, "depois": "É o mínimo necessário. A LGPD fala bonito, mas na prática é isso: cada um vê só o que precisa pra fazer o próprio trabalho."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 118, "depois": "E sem agenda eu não marco retorno. Aí a doutora me passou a senha dela. Já faz tempo."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 127, "depois": "Ninguém aqui tá querendo burlar nada, viu? Emprestar a senha foi o jeito que a gente achou de conseguir trabalhar."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 128, "depois": "Eu pedi três vezes pra abrirem a agenda no perfil da recepção. Três! Nunca veio."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 131, "depois": "Você vai contar pro pessoal de segurança, né?"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 134, "depois": "Então pode contar! Se for pra Sônia ter a agenda dela, eu mesma levo o café na reunião."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 155, "depois": "Nossa, você tá com cara de fim de plantão! Senta aí, que hoje o trabalho é leve."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 156, "depois": "Eu quero te pedir um favor esquisito: cronometra a minha consulta. Inteira!"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 157, "depois": "Todo mundo me pergunta quanto tempo eu perco no sistema, e eu nunca sei responder."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 165, "depois": "E aí, qual é o veredito?"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 169, "depois": "Eu ia chutar dois. Juro pra você, dois!"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 171, "depois": "Esse campo é da época de outro programa, ninguém usa mais. Só que, se ficar em branco, o sistema não deixa salvar."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 172, "depois": "Digitando, eu paro de perguntar. E se eu paro de perguntar, ele para de contar."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 173, "depois": "Enquanto eu olho pra tela, eu não tô olhando pra ele. E é olhando que eu percebo quando alguém tá pra desistir."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 176, "depois": "Faz isso de novo quando o sistema novo estiver no ar? Eu quero ver esse seis virar três!"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 181, "depois": "Olha só, engenharia de software com cronômetro! Vou contar pra [NOME_DOUTORA_1], que adora um número."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 192, "depois": "Último encontro, e já com o sistema no ar! Hoje quem vai trabalhar é uma paciente, eu só olho."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 195, "depois": "Último encontro! Hoje quem vai trabalhar é uma paciente, eu só olho."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 198, "depois": "A Dona Célia topou responder a escala sozinha. Ela tem sessenta e dois anos e nunca mexeu num tablet."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 200, "depois": "As regras: ela pensa em voz alta, você anota onde ela trava, e ninguém ajuda. Nem eu, nem você. Combinado?"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 207, "depois": "Bom, vamos ver. Pergunta um... 'Eu me sinto tensa ou contraída.' Ah, às vezes, né? É esse aqui."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 210, "depois": "Ué, cadê o próximo? Essa letra é tão pequenininha..."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 214, "depois": "Ah, tava escondido! Por que é que esconderam?"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 220, "depois": "Olha, que educado! Nem brigou comigo."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 229, "depois": "São duas coisas, então: a letra maior e o botão Próximo sempre ali embaixo, parado, sem precisar rolar."}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 230, "depois": "Eu nunca ia descobrir isso, porque eu já sei usar o tablet. Ela não sabe, e é pra ela que a gente fez!"}
+{"a": "intermissoes/saude/mentoria_encontros.rpy", "n": 233, "depois": "Cinco encontros, hein? Teve triagem, retorno, recepção, cronômetro e agora a Dona Célia."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 8, "depois": "Olha o pessoal do computador de volta! Só não me pede entrevista sobre o meu time, que tá difícil defender."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 11, "depois": "E aquela história das fichas? Você entendeu por que a doutora espalhou tudo na mesa?"}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 15, "depois": "Isso. O que eu contei naquele dia continua valendo. E como eu tô hoje, ninguém adivinha olhando um número antigo."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 18, "depois": "O que eu já contei e ficou na outra folha. Agora, o que mudou, isso eu quero contar."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 20, "depois": "Só não vai botar minha vida num gráfico pra mostrar em palestra, hein? Eu deixei você ficar na consulta, não virei cartaz."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 22, "depois": "Aí tá certo. Anota o trabalho que deu e deixa a minha vida quieta."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 27, "depois": "E quando você voltar, pode vir me cumprimentar. Nem precisa ser a trabalho."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 45, "depois": "Hoje eu já sei que esse negócio não morde! Posso olhar de novo? Mas sem pergunta de saúde, só os botões."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 48, "depois": "Da outra vez o Próximo tava escondido lá embaixo. Deixa eu ver se eu lembro..."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 51, "depois": "Achei! Também, depois da vergonha que eu passei procurando da outra vez..."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 55, "depois": "Um botão que apareça, ué! Do jeito que tá, só acha quem já sabe o segredo."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 58, "depois": "Resolveu nada! A letra continua pequena, e eu continuo afastando e trazendo pra perto."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 61, "depois": "Se vocês mudarem, peçam pra outra pessoa tentar, sem dica nenhuma. Eu já sei a resposta."}
+{"a": "intermissoes/saude/retornos_pessoas.rpy", "n": 63, "depois": "Por hoje chega de tela. Até você tá apertando os olhos."}
+{"a": "intermissoes/saude/s01.rpy", "n": 11, "depois": "Hoje ninguém vai te passar tarefa até as seis. Primeiro dia é pra conhecer a casa."}
+{"a": "intermissoes/saude/s01.rpy", "n": 12, "depois": "Esse é o mapa da cidade. Por enquanto, o que interessa é o nosso canto do campus. Em cada lugar aparece quem tá lá e o que dá pra fazer."}
+{"a": "intermissoes/saude/s01.rpy", "n": 14, "depois": "Tudo gasta tempo: conversar leva meia hora, estudar leva uma hora, e andar até a praça também conta. Não vai caber tudo, e tudo bem, o resto fica pra outro dia."}
+{"a": "intermissoes/saude/s01.rpy", "n": 15, "depois": "E fica de olho na sua energia, embaixo do relógio. Ajudar alguém cansa, e descansar recupera."}
+{"a": "intermissoes/saude/s01.rpy", "n": 18, "depois": "Às vezes você vai reparar num detalhe que vira pista e ajuda numa decisão lá na frente."}
+{"a": "intermissoes/saude/s01.rpy", "n": 21, "depois": "E o mais importante: nada aqui é obrigatório pra aprender. O que o projeto precisar, a gente faz junto no expediente. Esse tempo é seu."}
+{"a": "intermissoes/saude/s01.rpy", "n": 32, "depois": "Quer saber por onde começar? Começa por aqui, pela página 'Glossário'."}
+{"a": "intermissoes/saude/s01.rpy", "n": 35, "depois": "Pois é, ninguém mexe nela. E toda semana tem alguém usando a mesma palavra com outro sentido."}
+{"a": "intermissoes/saude/s01.rpy", "n": 37, "depois": "Carga tabágica é a conta que as médicas fazem: maços por dia vezes anos fumando. Vinte cigarros por dia, durante dez anos, dá dez maços-ano."}
+{"a": "intermissoes/saude/s01.rpy", "n": 38, "depois": "E 'retorno', pra elas, é a consulta de acompanhamento. Pro [NOME_DEVELOPER_CODING], já foi o valor que uma função devolve. Imagina a confusão numa reunião!"}
+{"a": "intermissoes/saude/s01.rpy", "n": 41, "depois": "Gostei que você deixou as perguntas em aberto. Assim a gente vê também o que ainda não sabe."}
+{"a": "intermissoes/saude/s01.rpy", "n": 42, "depois": "Se você mantiver isso em dia, vira a página mais lida do wiki."}
+{"a": "intermissoes/saude/s02.rpy", "n": 22, "depois": "Chegou na hora certa. O lint tá configurado, o modelo de mensagem de commit tá pronto... Falta a parte que eu mais adio."}
+{"a": "intermissoes/saude/s02.rpy", "n": 23, "depois": "O README. Pra ser exato, a seção 'Como rodar o projeto'."}
+{"a": "intermissoes/saude/s02.rpy", "n": 25, "depois": "E você é a pessoa perfeita, porque chegou agora e não conhece o ambiente. Sem ofensa. Pra README, isso é elogio."}
+{"a": "intermissoes/saude/s02.rpy", "n": 30, "depois": "Tá, 'rode o projeto'... Mas com qual comando? Em qual pasta? E o que aparece quando dá certo?"}
+{"a": "intermissoes/saude/s02.rpy", "n": 31, "depois": "Pensa em alguém que chega daqui a seis meses, numa sexta à tarde, sem ninguém por perto. A pessoa lê isso e faz o quê?"}
+{"a": "intermissoes/saude/s02.rpy", "n": 35, "depois": "Viu? Você escreveu de memória, e pulou bem o passo que parece óbvio pra quem já sabe."}
+{"a": "intermissoes/saude/s02.rpy", "n": 43, "depois": "Melhorou. Agora a última pergunta: como é que a pessoa sabe que deu certo?"}
+{"a": "intermissoes/saude/s02.rpy", "n": 46, "depois": "Agora sim, dá pra conferir. Quem ler vai saber se chegou lá ou em que passo se perdeu."}
+{"a": "intermissoes/saude/s02.rpy", "n": 48, "depois": "Requisito, README, mensagem de commit, é tudo a mesma coisa, né? Se não dá pra conferir, não tá pronto."}
+{"a": "intermissoes/saude/s02.rpy", "n": 49, "depois": "Valeu pela ajuda! Vou pedir pra próxima pessoa que chegar testar o seu README. Se ela travar, a culpa é sua."}
+{"a": "intermissoes/saude/s02.rpy", "n": 63, "depois": "Caminho principal: o paciente chega, tem documento, é cadastrado."}
+{"a": "intermissoes/saude/s02.rpy", "n": 65, "depois": "Esse desvio ainda chega lá."}
+{"a": "intermissoes/saude/s02.rpy", "n": 68, "depois": "Esse outro não chega. E o sistema tem que dizer o que fazer."}
+{"a": "intermissoes/saude/s02.rpy", "n": 83, "depois": "Instituto, boa tarde! Retorno? Só um minutinho, que o sistema tá pensando."}
+{"a": "intermissoes/saude/s02.rpy", "n": 88, "depois": "Ih, senhor, sem documento eu não consigo abrir a ficha. O sistema não deixa salvar sem CPF."}
+{"a": "intermissoes/saude/s02.rpy", "n": 92, "depois": "Faz assim: o senhor é atendido hoje e eu cadastro depois. Na próxima vez o senhor traz o documento, tá?"}
+{"a": "intermissoes/saude/s02.rpy", "n": 98, "depois": "Quando dá, eu cadastro no fim do dia. Quando não dá, eles ficam aí... Uns caem atrás da mesa."}
+{"a": "intermissoes/saude/s02.rpy", "n": 103, "depois": "Ah, você veio! Viu os papéis?"}
+{"a": "intermissoes/saude/s02.rpy", "n": 105, "depois": "Esses papéis somem. Aí o paciente volta e é como se fosse a primeira vez, sem histórico, sem nada."}
+{"a": "intermissoes/saude/s02.rpy", "n": 107, "depois": "Às vezes ele ainda ganha uma ficha nova, com outro número. Ficam dois pacientes no sistema, e é a mesma pessoa!"}
+{"a": "intermissoes/saude/s02.rpy", "n": 114, "depois": "Se vocês descobrirem um jeito de não perder esses papéis, me chamem que eu testo!"}
+{"a": "intermissoes/saude/s02.rpy", "n": 124, "depois": "Que bom que você veio. Eu queria mesmo falar com alguém da equipe sem a sala cheia."}
+{"a": "intermissoes/saude/s02.rpy", "n": 126, "depois": "Na entrevista eu contei dos dois dias conferindo ficha de papel. Só não contei a pior parte."}
+{"a": "intermissoes/saude/s02.rpy", "n": 128, "depois": "O número errado já tinha ido para o relatório da diretoria. E para um resumo de pesquisa, enviado a um congresso!"}
+{"a": "intermissoes/saude/s02.rpy", "n": 129, "depois": "Tive que escrever para os organizadores, corrigindo o dado. Você imagina a vergonha."}
+{"a": "intermissoes/saude/s02.rpy", "n": 132, "depois": "Nunca descobri. E, sinceramente, isso é o que menos me importa."}
+{"a": "intermissoes/saude/s02.rpy", "n": 134, "depois": "Uma linha. Uma só: 'Este campo mudou de 12 para 21, em tal dia, a partir de tal tela.' Eu teria resolvido em dez minutos."}
+{"a": "intermissoes/saude/s02.rpy", "n": 135, "depois": "Eu não vou atrás de quem errou. Eu preciso saber o que mudou, quando e de onde veio."}
+{"a": "intermissoes/saude/s02.rpy", "n": 136, "depois": "Gente erra, troca um dígito, acontece. Agora, o sistema esconder o erro de quem precisa corrigir, isso não pode!"}
+{"a": "intermissoes/saude/s02.rpy", "n": 138, "depois": "Isso. Escreve exatamente assim que eu assino embaixo."}
+{"a": "intermissoes/saude/s03.rpy", "n": 22, "depois": "Vamos começar pelo UC1, que é o cadastro de paciente, e pelo UC5, a escala HAD."}
+{"a": "intermissoes/saude/s03.rpy", "n": 24, "depois": "Pega esse cartão aqui, 'Fazer o cadastro'. Quanto tempo você acha que leva?"}
+{"a": "intermissoes/saude/s03.rpy", "n": 27, "depois": "Pode ser. Ou três. Ninguém sabe, porque ninguém sabe o que tem dentro dele."}
+{"a": "intermissoes/saude/s03.rpy", "n": 29, "depois": "Exato. Quando ninguém consegue estimar, é porque o cartão tá grande demais."}
+{"a": "intermissoes/saude/s03.rpy", "n": 30, "depois": "E como é que você dividiria?"}
+{"a": "intermissoes/saude/s03.rpy", "n": 37, "depois": "Gostei! Cada cartão tem começo e fim, e dá pra testar cada um separado."}
+{"a": "intermissoes/saude/s03.rpy", "n": 39, "depois": "E esse do paciente sem CPF veio daquela tarde na recepção, não foi? Dá pra ver, tá escrito do jeito que acontece."}
+{"a": "intermissoes/saude/s03.rpy", "n": 43, "depois": "O cálculo separado da tela... O [NOME_DEVELOPER_PROJECT] vai gostar disso."}
+{"a": "intermissoes/saude/s03.rpy", "n": 46, "depois": "Sabe o que era aquele cartão gigante? Uma preocupação. Com esses aqui dá pra trabalhar."}
+{"a": "intermissoes/saude/s03.rpy", "n": 47, "depois": "Se ninguém consegue terminar o cartão numa semana, eu só anotei uma preocupação e dei um nome bonito pra ela."}
+{"a": "intermissoes/saude/s03.rpy", "n": 49, "depois": "Semana que vem a gente estima esses cartões com a equipe toda. Você vai ver como os números brigam!"}
+{"a": "intermissoes/saude/s03.rpy", "n": 60, "depois": "'Melhor separar a persistência de dados da lógica de negócios.' Eu concordo. Mas, sinceramente? Só sei explicar o porquê pela metade."}
+{"a": "intermissoes/saude/s03.rpy", "n": 62, "depois": "Você estuda e depois me explica? É uma hora, e eu pago o café!"}
+{"a": "intermissoes/saude/s03.rpy", "n": 70, "depois": "Ah, tá! Então era isso a 'dependência circular'. Se o cálculo conhece a tabela e a tabela chama o cálculo, eu não mexo num sem quebrar o outro."}
+{"a": "intermissoes/saude/s03.rpy", "n": 81, "depois": "O próximo paciente deixou você assistir, eu perguntei antes. Fica ali naquele canto e, por favor, não fala nada durante a consulta, tá?"}
+{"a": "intermissoes/saude/s03.rpy", "n": 90, "depois": "O senhor me desculpa, viu? O sistema perdeu tudo que a gente fez. Vou ter que perguntar de novo."}
+{"a": "intermissoes/saude/s03.rpy", "n": 92, "depois": "Desde o começo... Mas agora eu vou mais rápido, prometo."}
+{"a": "intermissoes/saude/s03.rpy", "n": 100, "depois": "Viu? Era disso que eu tava falando!"}
+{"a": "intermissoes/saude/s03.rpy", "n": 101, "depois": "Internet cai em qualquer lugar, eu sei. Só que aqui, se cair antes de eu clicar em salvar, lá no fim, eu perco tudo!"}
+{"a": "intermissoes/saude/s03.rpy", "n": 106, "depois": "Isso, sem nome. Nome de paciente não sai daqui."}
+{"a": "intermissoes/saude/s04.rpy", "n": 27, "depois": "Senta aí. A cadeira do [NOME_DEVELOPER_CODING] tá livre, ele desceu pro refeitório."}
+{"a": "intermissoes/saude/s04.rpy", "n": 28, "depois": "Eu prefiro comer aqui. Sexta-feira o refeitório parece estação de metrô."}
+{"a": "intermissoes/saude/s04.rpy", "n": 36, "depois": "Então... o log de acesso do sistema antigo."}
+{"a": "intermissoes/saude/s04.rpy", "n": 37, "depois": "Ele guarda quem entrou e a que horas. O que a pessoa abriu, ele não guarda."}
+{"a": "intermissoes/saude/s04.rpy", "n": 38, "depois": "Se um prontuário vazar, a gente sabe que alguém entrou, mas não sabe em qual ficha."}
+{"a": "intermissoes/saude/s04.rpy", "n": 39, "depois": "No sistema novo, toda vez que alguém abrir um histórico vai ficar o rastro: quem foi, quando e de qual paciente. Sem isso, auditoria vira adivinhação."}
+{"a": "intermissoes/saude/s04.rpy", "n": 44, "depois": "Obrigado pela companhia. O bonsai é ótimo pra almoçar junto, mas não discute log."}
+{"a": "intermissoes/saude/s04.rpy", "n": 56, "depois": "Pode sentar. Só não mexe nessa pilha, que ela está em ordem. Na minha ordem."}
+{"a": "intermissoes/saude/s04.rpy", "n": 57, "depois": "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Eu sei, não foi o melhor momento."}
+{"a": "intermissoes/saude/s04.rpy", "n": 59, "depois": "Fiquei chateada, confesso. Mas à noite eu pensei melhor, e o autosave é mais urgente mesmo. A [NOME_DOUTORA_2] perde formulário toda semana."}
+{"a": "intermissoes/saude/s04.rpy", "n": 61, "depois": "Obrigada por não me prometer uma coisa que ninguém sabia se dava. Melhor esperar uns dias pela investigação do que descobrir o problema na véspera."}
+{"a": "intermissoes/saude/s04.rpy", "n": 63, "depois": "Mas vocês me ouviram, e ninguém prometeu nada no impulso. Isso já é mais do que eu costumo ter."}
+{"a": "intermissoes/saude/s04.rpy", "n": 66, "depois": "Fornecedor já me disse muito 'sim'. Sim para tudo, prazo para nada. O último sistema chegou um ano depois, sem metade do que tinham prometido."}
+{"a": "intermissoes/saude/s04.rpy", "n": 68, "depois": "Eu prefiro ouvir um 'ainda não sei' do que ouvir 'sim' e esperar um ano."}
+{"a": "intermissoes/saude/s04.rpy", "n": 71, "depois": "São da pesquisa do Instituto: recaídas por mês, por faixa de idade e por estágio de motivação."}
+{"a": "intermissoes/saude/s04.rpy", "n": 72, "depois": "Se um número sai errado aqui, sai errado num artigo. Com o meu nome em cima!"}
+{"a": "intermissoes/saude/s04.rpy", "n": 74, "depois": "São duas horas toda sexta. No mês, dá oito horas em que eu não atendo ninguém."}
+{"a": "intermissoes/saude/s04.rpy", "n": 75, "depois": "Por isso eu pedi a integração. Parece capricho, mas é tempo de consulta."}
+{"a": "intermissoes/saude/s04.rpy", "n": 77, "depois": "Agora vai almoçar. O [NOME_DEVELOPER_MANAGEMENT] deu até as três, e eu não quero levar a culpa pela sua fome."}
+{"a": "intermissoes/saude/s04.rpy", "n": 91, "depois": "Eu diria 3. É só salvar um rascunho de tempos em tempos."}
+{"a": "intermissoes/saude/s04.rpy", "n": 93, "depois": "8? Mas isso é quase o tamanho do cadastro inteiro!"}
+{"a": "intermissoes/saude/s04.rpy", "n": 95, "depois": "A conexão cai no meio da gravação. O que fica salvo? Metade do formulário, a versão anterior, as duas?"}
+{"a": "intermissoes/saude/s04.rpy", "n": 97, "depois": "Ah... Eu tava estimando o caminho feliz."}
+{"a": "intermissoes/saude/s04.rpy", "n": 98, "depois": "E eu, a internet do ambulatório."}
+{"a": "intermissoes/saude/s04.rpy", "n": 100, "depois": "Então fica 5, e a queda de conexão vira outro cartão. Isso é tamanho relativo, não é hora. Depois a gente compara com o que a equipe entrega numa semana."}
+{"a": "intermissoes/saude/s04.rpy", "n": 102, "depois": "E na próxima rodada a gente vota junto. Você também mostra a carta."}
+{"a": "intermissoes/saude/s04.rpy", "n": 114, "depois": "Me salva! Segunda eu começo a escrever os testes do cálculo da HAD, antes do código, e quero chegar com a massa de testes pronta."}
+{"a": "intermissoes/saude/s04.rpy", "n": 115, "depois": "Você tava na especificação. Me lembra como é a regra?"}
+{"a": "intermissoes/saude/s04.rpy", "n": 119, "depois": "Beleza. Agora, o que eu quero saber: onde é que eu testo?"}
+{"a": "intermissoes/saude/s04.rpy", "n": 120, "depois": "Se eu testar 3, 9 e 15, passa tudo, e eu não aprendo nada."}
+{"a": "intermissoes/saude/s04.rpy", "n": 124, "depois": "E o que não devia nem entrar?"}
+{"a": "intermissoes/saude/s04.rpy", "n": 126, "depois": "Essa da resposta faltando é a minha favorita. O que o sistema faz? Soma como zero?"}
+{"a": "intermissoes/saude/s04.rpy", "n": 129, "depois": "Pois é. Esse é o tipo de erro que ninguém vê na tela, porque o número parece certinho."}
+{"a": "intermissoes/saude/s04.rpy", "n": 130, "depois": "Se faltou resposta, o sistema avisa que a escala tá incompleta. Inventar o que faltou, nunca!"}
+{"a": "intermissoes/saude/s04.rpy", "n": 132, "depois": "Não adianta eu testar só pra ver funcionar, eu tenho que ir atrás de onde quebra."}
+{"a": "intermissoes/saude/s04.rpy", "n": 135, "depois": "Esse aqui vai pro bolso! Segunda cedo vira teste automatizado."}
+{"a": "intermissoes/saude/s04.rpy", "n": 152, "depois": "Porque eu já perdi tanta coisa que agora faço tudo duas vezes."}
+{"a": "intermissoes/saude/s04.rpy", "n": 153, "depois": "O papel não trava, não cai e não me pede login de novo."}
+{"a": "intermissoes/saude/s04.rpy", "n": 162, "depois": "À noite eu digito isso em casa, cansada, e erro número. Aí o relatório da pesquisa sai torto, e lá vou eu de volta para as fichas."}
+{"a": "intermissoes/saude/s04.rpy", "n": 163, "depois": "Perder já é ruim. O pior é o trabalho que vem depois."}
+{"a": "intermissoes/saude/s04.rpy", "n": 167, "depois": "Sem nome, gostei. Nome de paciente não sai desta sala."}
+{"a": "intermissoes/saude/s05.rpy", "n": 27, "depois": "Chega aqui. Quero uma segunda opinião antes de botar a culpa no código errado."}
+{"a": "intermissoes/saude/s05.rpy", "n": 29, "depois": "O servidor de testes é rápido de manhã e lento à tarde. E hoje, com todo mundo subindo código, tá pior ainda."}
+{"a": "intermissoes/saude/s05.rpy", "n": 31, "depois": "O servidor de testes é rápido de manhã e lento à tarde. Todo dia! Com o mesmo código e a mesma carga."}
+{"a": "intermissoes/saude/s05.rpy", "n": 32, "depois": "Palpite eu já tenho vários, agora eu quero número."}
+{"a": "intermissoes/saude/s05.rpy", "n": 36, "depois": "Três da manhã não tem ninguém mexendo em nada. Por que é que cai?"}
+{"a": "intermissoes/saude/s05.rpy", "n": 39, "depois": "Pra limpar o quê?"}
+{"a": "intermissoes/saude/s05.rpy", "n": 41, "depois": "Então ele fica lento à tarde, reinicia de madrugada e amanhece novinho. E todo mundo acha normal!"}
+{"a": "intermissoes/saude/s05.rpy", "n": 43, "depois": "Espera aí. Se reinicia todo dia, o que cresce devagar nunca passa de um dia."}
+{"a": "intermissoes/saude/s05.rpy", "n": 44, "depois": "Pode ter alguma coisa enchendo a memória aos poucos, e a gente nunca vê, porque o reinício limpa antes."}
+{"a": "intermissoes/saude/s05.rpy", "n": 47, "depois": "Com a entrega chegando, e sem saber o que essa rotina segura em pé? Não vou mexer no escuro."}
+{"a": "intermissoes/saude/s05.rpy", "n": 48, "depois": "Se eu desligo hoje e amanhã o servidor cai no meio dos testes do [NOME_DEVELOPER_TEST], ninguém vai me agradecer pela descoberta."}
+{"a": "intermissoes/saude/s05.rpy", "n": 50, "depois": "Anotar, com o gráfico, a rotina e o horário. Do jeito que a gente achou, porque daqui a um mês eu já vou lembrar errado."}
+{"a": "intermissoes/saude/s05.rpy", "n": 53, "depois": "Agora a prioridade é o módulo de cadastro. Mas isso aqui não sai do quadro."}
+{"a": "intermissoes/saude/s05.rpy", "n": 56, "depois": "Valeu! Eu ia passar a tarde otimizando consulta que não tinha culpa nenhuma."}
+{"a": "intermissoes/saude/s05.rpy", "n": 62, "depois": "Antes que você pergunte: a rotina das três continua lá. Tá no quadro, pra depois do deploy. Eu não esqueci."}
+{"a": "intermissoes/saude/s05.rpy", "n": 63, "depois": "Hoje eu preciso de outra coisa, uma revisão. É pouco código, mas é do cadastro."}
+{"a": "intermissoes/saude/s05.rpy", "n": 70, "depois": "Dado de paciente no log... Se o [NOME_DEVELOPER_SECURITY] vê isso, me olha daquele jeito dele, devagar."}
+{"a": "intermissoes/saude/s05.rpy", "n": 74, "depois": "Revisão boa é assim, com a pergunta que eu não tinha feito."}
+{"a": "intermissoes/saude/s05.rpy", "n": 84, "depois": "Topa um desafio? A equipe da agenda pediu alguém de fora pra revisar um PR pequeno, e eu indiquei você!"}
+{"a": "intermissoes/saude/s05.rpy", "n": 85, "depois": "É o lembrete por SMS na véspera da consulta. Tem um roteiro de revisão no wiki, começa por ele."}
+{"a": "intermissoes/saude/s05.rpy", "n": 90, "depois": "E aí, achou o quê?"}
+{"a": "intermissoes/saude/s05.rpy", "n": 92, "depois": "Paciente que cancelou recebendo lembrete... Depois a pessoa acha que o Instituto não sabe o que faz, e com razão."}
+{"a": "intermissoes/saude/s05.rpy", "n": 96, "depois": "É isso! Você comentou o código, sem cutucar a pessoa. E começou pelo que o paciente ia sentir."}
+{"a": "intermissoes/saude/s05.rpy", "n": 98, "depois": "O espaço sobrando depois do parêntese, deixa que o lint reclama. Ele não se ofende."}
+{"a": "intermissoes/saude/s05.rpy", "n": 109, "depois": "Eu ando pra pensar. Lá em cima, com o monitor na frente, eu tiro conclusão rápido demais."}
+{"a": "intermissoes/saude/s05.rpy", "n": 110, "depois": "Me ajuda com uma coisa que eu vi no log de acesso do sistema antigo? Vou contar de memória, sem nome de paciente."}
+{"a": "intermissoes/saude/s05.rpy", "n": 112, "depois": "Terça, às 7h02, o login da [NOME_DOUTORA_2] abre a agenda no computador da recepção."}
+{"a": "intermissoes/saude/s05.rpy", "n": 113, "depois": "Às 7h05, o mesmo login registra uma evolução no computador do plantão. Que fica no outro prédio."}
+{"a": "intermissoes/saude/s05.rpy", "n": 120, "depois": "Então a recepção usa a senha dela pra trabalhar. E tudo que a recepção faz fica registrado como se fosse a médica."}
+{"a": "intermissoes/saude/s05.rpy", "n": 121, "depois": "Até abrir histórico. Com senha de médica, abre o de qualquer um."}
+{"a": "intermissoes/saude/s05.rpy", "n": 122, "depois": "Ninguém empresta senha por maldade. Se emprestou, é sinal de que o perfil de alguém não deixa trabalhar."}
+{"a": "intermissoes/saude/s05.rpy", "n": 125, "depois": "Se eu brigo com a recepção, amanhã ela arruma outra senha. Se eu conserto o perfil, ela usa a dela."}
+{"a": "intermissoes/saude/s05.rpy", "n": 127, "depois": "Nada com pressa. Log a gente lê duas vezes antes de apontar pra alguém."}
+{"a": "intermissoes/saude/s05.rpy", "n": 128, "depois": "Primeiro eu anoto o que vi, do jeito que tava. Depois isso entra na revisão dos papéis de acesso."}
+{"a": "intermissoes/saude/s05.rpy", "n": 131, "depois": "Então você já tinha visto isso de perto. Agora tem o log também."}
+{"a": "intermissoes/saude/s05.rpy", "n": 132, "depois": "São duas fontes dizendo a mesma coisa. Já deixou de ser palpite."}
+{"a": "intermissoes/saude/s05.rpy", "n": 134, "depois": "Se um dia você passar pela recepção do ambulatório, repara. Sem julgar ninguém, só repara."}
+{"a": "intermissoes/saude/s05.rpy", "n": 138, "depois": "Obrigado. Eu já tava quase botando a culpa no relógio do servidor."}
+{"a": "intermissoes/saude/s05.rpy", "n": 153, "depois": "Ela tá grávida, senhor, e gestante entra antes. Tá escrito aqui, ó."}
+{"a": "intermissoes/saude/s05.rpy", "n": 158, "depois": "Esse cartão já evitou muita briga, viu? E muita injustiça também."}
+{"a": "intermissoes/saude/s05.rpy", "n": 161, "depois": "Quem recaiu essa semana tá por um fio. Se ficar duas horas esperando na cadeira, vai embora e não volta mais."}
+{"a": "intermissoes/saude/s05.rpy", "n": 162, "depois": "Já quem veio pela primeira vez ainda tá com a coragem do primeiro dia, aguenta esperar um pouquinho."}
+{"a": "intermissoes/saude/s05.rpy", "n": 169, "depois": "Antes do cartão, dependia de quem tava no balcão e de quem reclamava mais alto."}
+{"a": "intermissoes/saude/s05.rpy", "n": 170, "depois": "Agora tá escrito, e ninguém decide pelo humor do dia."}
+{"a": "intermissoes/saude/s05.rpy", "n": 176, "depois": "E o cartão tem que continuar valendo quando eu saio, hein? Se forem botar na tela, lembrem disso."}
+{"a": "intermissoes/saude/s06.rpy", "n": 38, "depois": "No sistema antigo era assim: teste só na mão, pela tela, e quarenta minutos pra saber que quebrou."}
+{"a": "intermissoes/saude/s06.rpy", "n": 54, "depois": "Ué, salvou ou não salvou?"}
+{"a": "intermissoes/saude/s06.rpy", "n": 60, "depois": "Dez minutos! Ela veio de longe, de ônibus, e passou dez minutos me vendo ouvir musiquinha."}
+{"a": "intermissoes/saude/s06.rpy", "n": 62, "depois": "Qualquer coisa que uma pessoa entenda!"}
+{"a": "intermissoes/saude/s06.rpy", "n": 63, "depois": "Se salvou ou não salvou. Se eu perdi alguma coisa, o que foi. E o que é que eu faço agora. Só isso."}
+{"a": "intermissoes/saude/s06.rpy", "n": 66, "depois": "Esse número eu já sei de cor. Aparece pra tudo: rede, senha, impressora."}
+{"a": "intermissoes/saude/s06.rpy", "n": 67, "depois": "Se é o mesmo erro pra tudo, eu continuo sem saber o que aconteceu."}
+{"a": "intermissoes/saude/s06.rpy", "n": 73, "depois": "Escreve isso em letra grande! E manda pro [NOME_DEVELOPER_CODING] antes que ele invente outro código de erro."}
+{"a": "intermissoes/saude/s06.rpy", "n": 86, "depois": "Chegou ajuda! Pega a ponta dessa caixa, por favor. Devagar, que tem cabo por baixo."}
+{"a": "intermissoes/saude/s06.rpy", "n": 89, "depois": "Dois anos sem falhar. Toda noite, às onze, ele copia o banco inteiro pro outro prédio."}
+{"a": "intermissoes/saude/s06.rpy", "n": 95, "depois": "O verde só diz que a cópia foi gravada. Se ela abre, eu não sei."}
+{"a": "intermissoes/saude/s06.rpy", "n": 96, "depois": "Se ninguém nunca restaurou, a gente só tá torcendo pra esse arquivo estar certo."}
+{"a": "intermissoes/saude/s06.rpy", "n": 99, "depois": "Restaurar o banco inteiro leva horas, e a homologação tá ocupada com os testes de hoje."}
+{"a": "intermissoes/saude/s06.rpy", "n": 100, "depois": "Hoje não dá. Mas eu não vou fingir que não ouvi."}
+{"a": "intermissoes/saude/s06.rpy", "n": 102, "depois": "Tudo que ninguém lembrou de incluir. O backup copia o que mandaram copiar, e pode não ser o que a gente precisa."}
+{"a": "intermissoes/saude/s06.rpy", "n": 104, "depois": "Pronto, escrevi. Assim não fica só na minha cabeça."}
+{"a": "intermissoes/saude/s06.rpy", "n": 108, "depois": "Obrigado pela força. Arrumar sala de servidor é a parte do trabalho que ninguém vê."}
+{"a": "intermissoes/saude/s07.rpy", "n": 26, "depois": "Olha isso! É um teste de resistência no cadastro, um robô cadastrando paciente sem parar, quarenta e oito horas seguidas."}
+{"a": "intermissoes/saude/s07.rpy", "n": 27, "depois": "Só que ele nunca passa da madrugada. Deu três da manhã, morre! Foi assim anteontem, ontem e hoje."}
+{"a": "intermissoes/saude/s07.rpy", "n": 29, "depois": "Nada, nenhum erro. Parece que alguém puxou a tomada."}
+{"a": "intermissoes/saude/s07.rpy", "n": 32, "depois": "Ali, ó! 'Rotina de manutenção: reinício agendado.' Toda madrugada, desde... desde sempre."}
+{"a": "intermissoes/saude/s07.rpy", "n": 33, "depois": "Alguém criou isso pro servidor não ficar lento e esqueceu de avisar o resto do mundo!"}
+{"a": "intermissoes/saude/s07.rpy", "n": 37, "depois": "E produção não reinicia de madrugada, fica ligada semanas."}
+{"a": "intermissoes/saude/s07.rpy", "n": 39, "depois": "Se tiver alguma coisa crescendo devagar, tipo memória, conexão aberta, arquivo temporário, o reinício esconde. Ele limpa a sujeira todo dia, antes de alguém ver."}
+{"a": "intermissoes/saude/s07.rpy", "n": 42, "depois": "Pedido feito. Prioridade alta, pra semana do deploy. Se demorar, eu fico de olho na memória na mão mesmo."}
+{"a": "intermissoes/saude/s07.rpy", "n": 44, "depois": "Peraí, é a mesma rotina que o [NOME_DEVELOPER_CODING] achou! Ninguém desligou."}
+{"a": "intermissoes/saude/s07.rpy", "n": 45, "depois": "Se ninguém fica com o problema, ele continua aí. Dessa vez eu boto o meu nome no pedido."}
+{"a": "intermissoes/saude/s07.rpy", "n": 48, "depois": "Valeu! Eu já ia desmontar a configuração do robô inteira, achando que o problema era ele."}
+{"a": "intermissoes/saude/s07.rpy", "n": 62, "depois": "Voltou pro subsolo? Senta aí. Hoje eu aceito ajuda e aceito cobrança."}
+{"a": "intermissoes/saude/s07.rpy", "n": 64, "depois": "Não consegui. Semana passada foi só código, e essa tá sendo só teste."}
+{"a": "intermissoes/saude/s07.rpy", "n": 65, "depois": "O painel continua verde, e eu continuo sem saber se é verdade."}
+{"a": "intermissoes/saude/s07.rpy", "n": 67, "depois": "Chegou na hora. O servidor novo vem amanhã e esse rack tá uma bagunça."}
+{"a": "intermissoes/saude/s07.rpy", "n": 69, "depois": "Dois anos sem falhar. É a única coisa nessa sala que nunca me deu trabalho."}
+{"a": "intermissoes/saude/s07.rpy", "n": 74, "depois": "O verde só diz que o arquivo foi gravado. Se ele abre, eu não sei."}
+{"a": "intermissoes/saude/s07.rpy", "n": 75, "depois": "Se ninguém nunca restaurou, a gente só tá torcendo pra esse arquivo estar certo."}
+{"a": "intermissoes/saude/s07.rpy", "n": 79, "depois": "Etiqueta parece bobagem, eu sei. Mas às três da manhã, com o sistema fora do ar, é por ela que você acha o cabo certo."}
+{"a": "intermissoes/saude/s07.rpy", "n": 80, "depois": "No meio de um incidente ninguém lembra de nada. A gente só segue o que já tava escrito."}
+{"a": "intermissoes/saude/s07.rpy", "n": 82, "depois": "Foram três noites lendo log de acesso. Eu já não confio nem no meu relógio."}
+{"a": "intermissoes/saude/s07.rpy", "n": 96, "depois": "Se o deploy da semana que vem der errado, quem é que decide voltar? E em quanto tempo?"}
+{"a": "intermissoes/saude/s07.rpy", "n": 98, "depois": "Pois é, ninguém sabe. Nem eu!"}
+{"a": "intermissoes/saude/s07.rpy", "n": 100, "depois": "E os dados? Paciente cadastrado no dia do deploy não pode sumir na volta."}
+{"a": "intermissoes/saude/s07.rpy", "n": 101, "depois": "Deu quinze minutos de problema sem solução à vista, a gente volta. Quem decide sou eu. Se eu não atender, é o [NOME_DEVELOPER_PROJECT]."}
+{"a": "intermissoes/saude/s07.rpy", "n": 105, "depois": "E antes do deploy a gente ensaia a volta em homologação. Rollback que nunca foi testado é só esperança."}
+{"a": "intermissoes/saude/s07.rpy", "n": 118, "depois": "Pode sentar. Só não repara, que isso é planilha de pesquisa. É a parte chata da ciência."}
+{"a": "intermissoes/saude/s07.rpy", "n": 124, "depois": "Pronto, sem nome e sem CPF. Agora posso mandar."}
+{"a": "intermissoes/saude/s07.rpy", "n": 130, "depois": "Nossa! Eu ia mandar isso hoje."}
+{"a": "intermissoes/saude/s07.rpy", "n": 131, "depois": "Sabe que ninguém nunca me explicou o que é 'anonimizar' na prática? Todo mundo fala, e ninguém mostra."}
+{"a": "intermissoes/saude/s07.rpy", "n": 133, "depois": "Faixa de idade já serve para a pesquisa. Ninguém precisa saber o dia do aniversário de ninguém."}
+{"a": "intermissoes/saude/s07.rpy", "n": 136, "depois": "Obrigada. E obrigada por falar com jeito. Detesto quando me apontam um erro como se fosse crime."}
+{"a": "intermissoes/saude/s07.rpy", "n": 148, "depois": "Me ajuda numa coisa? Depois da entrega, eu vou apresentar o sistema para as colegas do Instituto."}
+{"a": "intermissoes/saude/s07.rpy", "n": 150, "depois": "Se eu não conseguir explicar em uma frase, elas não vão usar."}
+{"a": "intermissoes/saude/s07.rpy", "n": 155, "depois": "Essa a [NOME_DOUTORA_2] vai contar com lágrimas nos olhos! Aqui todo mundo já perdeu um formulário."}
+{"a": "intermissoes/saude/s07.rpy", "n": 157, "depois": "Essa é a minha! Foram dois dias conferindo ficha de papel por causa de um número. Nunca mais."}
+{"a": "intermissoes/saude/s07.rpy", "n": 159, "depois": "Bonito. Mas 'ouvimos vocês' não convence médica nenhuma. O que convence é economizar tempo."}
+{"a": "intermissoes/saude/s07.rpy", "n": 162, "depois": "Vou começar contando um caso, antes de abrir a tela. Aprendi com vocês na entrevista como isso rende."}
+{"a": "intermissoes/saude/s07.rpy", "n": 181, "depois": "Tô indo pro Instituto agora. Combinei com a Sônia, da recepção, de simular uma hora sem sistema. Quer ver o começo?"}
+{"a": "intermissoes/saude/s07.rpy", "n": 187, "depois": "Tudo bem. Depois eu trago o papel de volta e te mostro."}
+{"a": "intermissoes/saude/s07.rpy", "n": 201, "depois": "O sistema caiu! É de mentira, pode respirar. Quem é o próximo da fila?"}
+{"a": "intermissoes/saude/s07.rpy", "n": 204, "depois": "É o seu Antônio, retorno das quatro. Eu sei porque eu imprimi a agenda hoje cedo. Isso vale?"}
+{"a": "intermissoes/saude/s07.rpy", "n": 205, "depois": "Vale, é isso mesmo. Todo dia, antes de abrir, a agenda no papel."}
+{"a": "intermissoes/saude/s07.rpy", "n": 207, "depois": "E depois? Quem é que passa isso pro sistema?"}
+{"a": "intermissoes/saude/s07.rpy", "n": 210, "depois": "Boa pergunta, isso não tava escrito. Quem você acha que devia ser?"}
+{"a": "intermissoes/saude/s07.rpy", "n": 214, "depois": "Combinado, agora tá escrito."}
+{"a": "intermissoes/saude/s07.rpy", "n": 220, "depois": "Um dia vai cair, por defeito, por ataque, por falta de luz. E o paciente continua chegando igual."}
+{"a": "intermissoes/saude/s08.rpy", "n": 11, "depois": "A apresentação tá pronta. Até o almoço, cada um faz o que precisar."}
+{"a": "intermissoes/saude/s08.rpy", "n": 25, "depois": "Último dia, hein? Eu sempre faço a mesma pergunta pra quem passa por aqui."}
+{"a": "intermissoes/saude/s08.rpy", "n": 27, "depois": "O que é que você leva dessas oito semanas? Uma coisa só."}
+{"a": "intermissoes/saude/s08.rpy", "n": 31, "depois": "Lembra da entrevista com as doutoras? O roteiro tinha um monte de perguntas, e o que salvou a gente foi uma história de plantão."}
+{"a": "intermissoes/saude/s08.rpy", "n": 32, "depois": "Lista de função a pessoa inventa na hora. A história ela viveu."}
+{"a": "intermissoes/saude/s08.rpy", "n": 35, "depois": "Essa me deixa orgulhosa! No começo, 'o cadastro deve ser prático' ia direto pro documento."}
+{"a": "intermissoes/saude/s08.rpy", "n": 36, "depois": "Se ninguém consegue testar, ninguém consegue cobrar. Nem a gente mesmo."}
+{"a": "intermissoes/saude/s08.rpy", "n": 39, "depois": "E quando alguém do time travou, você tava por perto. Isso também conta."}
+{"a": "intermissoes/saude/s08.rpy", "n": 40, "depois": "Eu nunca fiz um requisito bom sem alguém pra responder e alguém pra testar."}
+{"a": "intermissoes/saude/s08.rpy", "n": 42, "depois": "Toma, é pra você. Comprei dois na papelaria da esquina e esse ficou sobrando."}
+{"a": "intermissoes/saude/s08.rpy", "n": 45, "depois": "Foi a primeira coisa que me ensinaram, num suporte por telefone, quando eu nem sabia o que era requisito."}
+{"a": "intermissoes/saude/s08.rpy", "n": 46, "depois": "No resumo a dor some. 'O sistema apresentou instabilidade' é bem diferente de 'eu perdi tudo'."}
+{"a": "intermissoes/saude/s08.rpy", "n": 48, "depois": "Agora vai! Hoje à tarde as doutoras vão falar, e você vai querer anotar cada palavra."}
+{"a": "intermissoes/saude/s08.rpy", "n": 59, "depois": "Chegou na hora certa! É o primeiro paciente da manhã no sistema novo. E paciente de verdade, não é o [NOME_DEVELOPER_TEST] fingindo que tem sessenta anos!"}
+{"a": "intermissoes/saude/s08.rpy", "n": 62, "depois": "Olha só! Antes eu folheava três fichas pra saber isso."}
+{"a": "intermissoes/saude/s08.rpy", "n": 66, "depois": "Tudo bem, a gente volta nela outro dia."}
+{"a": "intermissoes/saude/s08.rpy", "n": 70, "depois": "Opa! Quase."}
+{"a": "intermissoes/saude/s08.rpy", "n": 73, "depois": "E aí, o que você viu?"}
+{"a": "intermissoes/saude/s08.rpy", "n": 76, "depois": "Do botão eu nem ia lembrar de falar. Ia só reclamar baixinho daqui a um mês."}
+{"a": "intermissoes/saude/s08.rpy", "n": 78, "depois": "Na entrevista você ouviu como devia ser. Hoje você viu como é."}

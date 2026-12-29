@@ -1,0 +1,508 @@
+intermissoes/corporativo/mentoria.rpy	20	co_legado	[player_name]. Pergunta importante: o crachá definitivo chegou?
+intermissoes/corporativo/mentoria.rpy	22	co_legado	Então já posso te contar a história da Tia Neide. Aqui a gente só conta pra quem tem crachá definitivo.
+intermissoes/corporativo/mentoria.rpy	23	co_legado	A Tia Neide. Talvez alguém já tenha contado a parte do ar-condicionado. Hoje é a outra metade: quem batizou.
+intermissoes/corporativo/mentoria.rpy	24	co_legado	Em 2008 a equipe tinha dois DBAs. Andavam de camiseta preta, inverno e verão.
+intermissoes/corporativo/mentoria.rpy	25	co_legado	Um deles chamava todo mundo da limpeza de tia. A dona Neide era a tia favorita dele.
+intermissoes/corporativo/mentoria.rpy	26	co_legado	Quando a gente descobriu que era ela que desligava o ar às três, ele não ficou bravo. Fez um cartaz e deu o nome dela para o servidor.
+intermissoes/corporativo/mentoria.rpy	27	co_legado	A justificativa oficial: as duas esquentavam, faziam barulho e nunca iam dormir antes da gente. A dona Neide adorou. Pediu foto.
+intermissoes/corporativo/mentoria.rpy	29	co_legado	Agora a caneca.
+intermissoes/corporativo/mentoria.rpy	31	co_legado	Ela viu o lançamento, com pão de queijo e o servidor caindo às onze da noite.
+intermissoes/corporativo/mentoria.rpy	33	co_legado	Viu a greve de 2013, quando a fila de senha passou de três mil. Viu a reescrita de 2016 nascer e ser cancelada catorze meses depois.
+intermissoes/corporativo/mentoria.rpy	34	co_legado	Nada disso está no manual. Está aqui.
+intermissoes/corporativo/mentoria.rpy	36	co_legado	Metade do SGC é código. A outra metade é causo.
+intermissoes/corporativo/mentoria.rpy	39	co_legado	Do mesmo jeito que você fez com o [NOME_CO_SOLICITANTE] na entrevista. Pergunta pelo episódio.
+intermissoes/corporativo/mentoria.rpy	40	co_legado	'Quando foi a última vez que isso aconteceu?' Com essa pergunta eu lembro a data, o nome, até o cheiro da sala.
+intermissoes/corporativo/mentoria.rpy	41	co_legado	Se você perguntar 'como funciona a rotina', eu te dou o manual. E o manual mente, você já viu.
+intermissoes/corporativo/mentoria.rpy	42	co_legado	Me pergunta 'por que', não 'o quê'. O 'o quê' está no banco.
+intermissoes/corporativo/mentoria.rpy	44	co_legado	Fechado. Vou ter que dizer menos, senão não tem caderno que chegue.
+intermissoes/corporativo/mentoria.rpy	47	co_legado	Da próxima vez tem mais. Traz o caderno e uma pergunta boa.
+intermissoes/corporativo/mentoria.rpy	49	co_legado	Até março tem mais. Traz o caderno e uma pergunta boa.
+intermissoes/corporativo/mentoria.rpy	64	co_legado	Achei. Sabia que estava aqui. Isso aí tem história.
+intermissoes/corporativo/mentoria.rpy	66	co_legado	Boa. A regra está valendo.
+intermissoes/corporativo/mentoria.rpy	68	co_legado	Lê a primeira linha. Parece palavrão em outra língua, né?
+intermissoes/corporativo/mentoria.rpy	69	co_legado	2014. O SGC saiu da Tia Neide e foi para o Oracle novo. Servidor grande, sala refrigerada, ninguém desligava o ar.
+intermissoes/corporativo/mentoria.rpy	71	co_legado	Na migração, o DBA trocou a codificação do banco. É o jeito de guardar cada letra, principalmente as com acento.
+intermissoes/corporativo/mentoria.rpy	72	co_legado	Tudo o que foi escrito depois ficou certo. O que veio de antes, em alguns campos, passou pela conversão duas vezes.
+intermissoes/corporativo/mentoria.rpy	73	co_legado	Aí o 'ç' vira 'Ã§', o 'ã' vira 'Ã£', e o relatório parece escrito por um robô nervoso.
+intermissoes/corporativo/mentoria.rpy	76	co_legado	Porque ninguém lê chamado velho. Era a frase da época.
+intermissoes/corporativo/mentoria.rpy	77	co_legado	Ninguém lê chamado velho. Até a auditoria ler.
+intermissoes/corporativo/mentoria.rpy	78	co_legado	Em 2017 a auditoria pediu os chamados de uma filial de 2010. Metade dos textos veio assim. Passei um fim de semana explicando acento para auditor.
+intermissoes/corporativo/mentoria.rpy	79	co_legado	Todo dado tem sotaque. O de 2008 fala outra língua.
+intermissoes/corporativo/mentoria.rpy	82	co_legado	Isso. E não é só codificação. Tem formato de data, que aqui dentro já foi dia-mês e mês-dia.
+intermissoes/corporativo/mentoria.rpy	83	co_legado	Tem campo reaproveitado: o 'observação' que virou 'número de patrimônio' em 2012, porque ninguém quis pedir campo novo.
+intermissoes/corporativo/mentoria.rpy	84	co_legado	E tem valor mágico. Chamado com abertura em primeiro de janeiro de 1900 não é viagem no tempo. É 'não sei'.
+intermissoes/corporativo/mentoria.rpy	86	co_legado	Lembra da carga do histórico? Duzentas mil descrições. Todas com sotaque, algumas com três.
+intermissoes/corporativo/mentoria.rpy	87	co_legado	Por isso eu disse que nem toda história ali é bonita.
+intermissoes/corporativo/mentoria.rpy	89	co_legado	Guarda isso. Um dia alguém vai querer levar essas descrições para um lugar novo. Vai ser bom ter perguntado antes.
+intermissoes/corporativo/mentoria.rpy	92	co_legado	Fica com ele. Um exemplo na mão vale mais que um parágrafo no wiki.
+intermissoes/corporativo/mentoria.rpy	110	co_legado	Hoje é causo com número. A [NOME_CO_QUALIDADE] disse que você gosta de número.
+intermissoes/corporativo/mentoria.rpy	111	co_legado	Lembra da rotina das 72 h? A que fecha sozinha chamado de senha sem resposta.
+intermissoes/corporativo/mentoria.rpy	112	co_legado	Em 2014, na mesma migração dos acentos, o servidor novo veio no horário de Brasília. E a rotina passou a gravar o fechamento nesse horário.
+intermissoes/corporativo/mentoria.rpy	113	co_legado	Em Manaus, o relógio está uma hora atrás. O chamado abre às dez, no horário de lá. A rotina fecha 72 horas depois e grava onze, no horário daqui.
+intermissoes/corporativo/mentoria.rpy	114	co_legado	No relatório das filiais do Norte, chamado de senha leva 73 horas. Uma a mais que a regra. Sempre.
+intermissoes/corporativo/mentoria.rpy	117	co_legado	Em 2015 a supervisora de Manaus ligou reclamando. Disse que a equipe dela parecia mais lenta, e não era.
+intermissoes/corporativo/mentoria.rpy	118	co_legado	A gente olhou, entendeu e riu. Apelidou de 'hora do Norte'. Virou piada de corredor.
+intermissoes/corporativo/mentoria.rpy	120	co_legado	E ninguém registrou. Nem um e-mail. Nem eu.
+intermissoes/corporativo/mentoria.rpy	121	co_legado	Bug que vira apelido nunca mais é consertado.
+intermissoes/corporativo/mentoria.rpy	124	co_legado	Não precisava consertar naquele dia. Ninguém morre de uma hora a mais num relatório.
+intermissoes/corporativo/mentoria.rpy	125	co_legado	Precisava escrever: o que acontece, desde quando, quem sofre com isso. E quem decide.
+intermissoes/corporativo/mentoria.rpy	126	co_legado	Aí alguém, um dia, com tempo e teste, decide. Sem registro, a decisão some junto com quem lembra.
+intermissoes/corporativo/mentoria.rpy	129	co_legado	'A definir' já é melhor do que piada. Pelo menos alguém vai perguntar quem.
+intermissoes/corporativo/mentoria.rpy	133	co_legado	Ainda tenho uma papelada do RH para assinar hoje. Coisa chata, nada de mais.
+intermissoes/corporativo/mentoria.rpy	134	co_legado	Tem coisa que eu preciso contar para alguém antes de... bom. Antes de esquecer.
+intermissoes/corporativo/mentoria.rpy	135	co_legado	Enfim. Me pergunta outra coisa, vai. Qualquer coisa que não seja o RH.
+intermissoes/corporativo/mentoria.rpy	137	co_legado	E agora a hora do Norte tem prova. O teste de caracterização de vocês pegou a hora a mais.
+intermissoes/corporativo/mentoria.rpy	138	co_legado	Nove anos de piada, e foi um teste que finalmente levou a sério.
+intermissoes/corporativo/mentoria.rpy	139	co_legado	Até março eu quero ver isso registrado direito. Depois, quem decide é quem fica.
+intermissoes/corporativo/mentoria.rpy	141	co_legado	Até março eu quero contar todos esses. Depois, quem lembra é o caderno.
+intermissoes/corporativo/mentoria.rpy	159	co_legado	Março está aí. Quero começar pelo causo que mais me preocupa: a rotina das 72 h.
+intermissoes/corporativo/mentoria.rpy	161	co_legado	Na quarta depois da festa eu gravei o da Tia Neide com a [NOME_CO_QUALIDADE]. Ficou ótimo. Rimos muito.
+intermissoes/corporativo/mentoria.rpy	162	co_legado	Ficou divertido e inútil. Ninguém sabe o que fazer com aquilo.
+intermissoes/corporativo/mentoria.rpy	163	co_legado	Se a Tia Neide parar amanhã, o causo não diz onde fica o rack, o que roda nela nem para quem ligar.
+intermissoes/corporativo/mentoria.rpy	165	co_legado	Desde a festa eu fico pensando. Vinte e cinco anos de casa, e quase nada escrito.
+intermissoes/corporativo/mentoria.rpy	166	co_legado	Não quero mais adiar. Quero começar hoje, e pelo que dá mais medo.
+intermissoes/corporativo/mentoria.rpy	168	co_legado	Causo bom diverte. Página boa tem que responder outra pergunta: o que eu faço com isso?
+intermissoes/corporativo/mentoria.rpy	171	co_legado	Fecha sozinha o chamado de senha sem resposta do solicitante depois de 72 horas. Uns trezentos por semana.
+intermissoes/corporativo/mentoria.rpy	173	co_legado	Março de 2013. Greve, central pela metade, fila de senha com mais de três mil chamados. Escrevi numa quinta, subi na sexta.
+intermissoes/corporativo/mentoria.rpy	175	co_legado	TRG_FECHA_SENHA_72H, no banco. Roda num job às duas da manhã. Quem procurar na tela não acha.
+intermissoes/corporativo/mentoria.rpy	177	co_legado	Há poucas semanas, vocês decidiram: a rotina grava uma descrição padrão, e o autor aparece como 'sistema'. Escreve com a data.
+intermissoes/corporativo/mentoria.rpy	180	co_legado	A fila de senha, que volta a crescer. O relatório mensal da diretoria, que conta esses fechamentos.
+intermissoes/corporativo/mentoria.rpy	181	co_legado	E a hora do Norte. Mexeu no horário da rotina, mexeu no relatório de Manaus.
+intermissoes/corporativo/mentoria.rpy	184	co_legado	No campo ‘quem sabe mais’, eu pus meu nome. Põe o seu logo embaixo, com a data.
+intermissoes/corporativo/mentoria.rpy	186	co_legado	História boa diverte. Registro bom avisa.
+intermissoes/corporativo/mentoria.rpy	187	co_legado	Daqui a cinco anos, alguém vai querer desligar essa rotina numa sexta à tarde. Essa página vai dizer: espera, lê isto antes.
+intermissoes/corporativo/mentoria.rpy	188	co_legado	E vai dizer por quê. Regra sem porquê é a que todo mundo tem medo de tocar. Ou toca sem medo nenhum, que é pior.
+intermissoes/corporativo/mentoria.rpy	190	co_legado	Da próxima vez a gente olha o resto. Tudo o que ainda só existe aqui dentro.
+intermissoes/corporativo/mentoria.rpy	208	co_legado	Hoje é o último da série. Quero fazer uma lista que me assusta: tudo o que, hoje, só eu sei.
+intermissoes/corporativo/mentoria.rpy	209	co_legado	Eu vou falando, você escreve. Depois a gente organiza.
+intermissoes/corporativo/mentoria.rpy	211	co_legado	A rotina das 72 h. Essa já tem página, graças a nós dois.
+intermissoes/corporativo/mentoria.rpy	212	co_legado	O cálculo do SLA com os feriados escritos à mão. Sexta à noite, 2010, Carnaval contado como dia útil.
+intermissoes/corporativo/mentoria.rpy	213	co_legado	A integração com o RH, que bloqueia o acesso de quem sai da empresa. Ninguém lembra dela até o dia em que ela para.
+intermissoes/corporativo/mentoria.rpy	214	co_legado	A réplica na Tia Neide. Pelo menos três relatórios leem dela, e eu não juro que são só três.
+intermissoes/corporativo/mentoria.rpy	215	co_legado	E os 14 relatórios. Um deles vai para a diretoria todo dia primeiro.
+intermissoes/corporativo/mentoria.rpy	219	co_legado	Integração com o RH: quebra o bloqueio de acesso. Quem percebe é a auditoria, tarde demais. Acontece a cada desligamento.
+intermissoes/corporativo/mentoria.rpy	220	co_legado	Feriados: quebra o prazo do SLA. Quem percebe é a [NOME_CO_SUPERVISORA], no relatório. Uma vez por ano, na virada.
+intermissoes/corporativo/mentoria.rpy	221	co_legado	Relatórios: quebra a reunião da diretoria. Quem percebe é todo mundo, no dia primeiro. Todo mês.
+intermissoes/corporativo/mentoria.rpy	222	co_legado	Tia Neide: quebra um relatório ou outro. Quem percebe? Ninguém sabe. Esse é o problema.
+intermissoes/corporativo/mentoria.rpy	225	co_legado	Integração com o RH: o [NOME_CO_DEV]. Ele já leu o código e não fugiu.
+intermissoes/corporativo/mentoria.rpy	226	co_legado	Relatórios e a réplica, que andam juntos: a [NOME_CO_QUALIDADE]. Ela vai documentar até a cor da fonte.
+intermissoes/corporativo/mentoria.rpy	227	co_legado	Regras da central, com os feriados do SLA: a [NOME_CO_MENTORA]. Ela começou na central. Sabe onde dói.
+intermissoes/corporativo/mentoria.rpy	228	co_legado	A página das 72 h fica com você, [player_name], enquanto durar o estágio. Metade você já escreveu.
+intermissoes/corporativo/mentoria.rpy	229	co_legado	E eu reviso tudo até março. Um assunto por semana. Sem pressa e sem desculpa.
+intermissoes/corporativo/mentoria.rpy	231	co_legado	Fator ônibus não se resolve com um documento de quinhentas páginas. Ninguém lê.
+intermissoes/corporativo/mentoria.rpy	232	co_legado	Se resolve assim: o mais arriscado primeiro, e ninguém sozinho em nada.
+intermissoes/corporativo/mentoria.rpy	234	co_legado	Em 2008 eu era o SGC. Agora sou só um dos autores. Melhor assim.
+intermissoes/corporativo/mentoria.rpy	236	co_legado	Março ficou menos assustador.
+intermissoes/corporativo/mentoria.rpy	238	co_legado	E hoje à noite tem janela. Vamos ver se o meu mapa aguenta a primeira prova.
+intermissoes/corporativo/s01.rpy	15	co_mentora	Sexta à tarde a torre fica mais calma. Até as cinco, o tempo é seu.
+intermissoes/corporativo/s01.rpy	16	co_mentora	Vamos por partes. No mapa, cada lugar mostra quem está lá e o que dá para fazer. Cada ação diz quanto tempo custa.
+intermissoes/corporativo/s01.rpy	18	co_mentora	Não cabe tudo. Escolher o que fica de fora também é planejamento. Você vai ver isso de novo no projeto.
+intermissoes/corporativo/s01.rpy	19	co_mentora	A energia aparece embaixo do relógio. Ajudar e estudar cansam. Descansar recupera.
+intermissoes/corporativo/s01.rpy	21	co_mentora	Se você observar alguém usando o sistema de verdade, pode sair com uma pista. Ela volta numa conversa mais adiante.
+intermissoes/corporativo/s01.rpy	22	co_mentora	E nada aqui é obrigatório para aprender. O que o projeto precisa acontece no trabalho. Aqui é o seu tempo.
+intermissoes/corporativo/s01.rpy	23	co_mentora	Eu vou descer para o café do térreo. Se quiser companhia, já sabe onde me achar.
+intermissoes/corporativo/s01.rpy	39	co_dev	Bora! Senta aí. Se o [NOME_CO_LEGADO] perguntar, eu estava lendo documentação do Oracle.
+intermissoes/corporativo/s01.rpy	40	co_dev	Olha esse aqui: um modelo que tenta adivinhar a fila da central de manhã. Ia ser lindo. Ia ser inútil, provavelmente, mas lindo.
+intermissoes/corporativo/s01.rpy	42	co_dev	O pato é para explicar o código em voz alta. Às vezes ele acha o bug antes de mim.
+intermissoes/corporativo/s01.rpy	45	co_dev	Sinceridade? Num fim de semana bem dormido, eu reescrevia o SGC inteiro.
+intermissoes/corporativo/s01.rpy	46	co_dev	Tá, talvez dois. E o [NOME_CO_LEGADO] ia me olhar daquele jeito.
+intermissoes/corporativo/s01.rpy	48	co_dev	E aí, o que você achou da Tia Neide? Pode falar a verdade.
+intermissoes/corporativo/s01.rpy	51	co_dev	Barulhenta, gelada e segurando dezesseis anos de chamado. Respeito. Um pouco de medo, mas respeito.
+intermissoes/corporativo/s01.rpy	63	co_dev	Sua máquina nova chegou? Então hoje a gente monta o ambiente. Em pair: eu digito, você pergunta.
+intermissoes/corporativo/s01.rpy	65	co_dev	Primeiro o acesso ao repositório. Depois o banco de teste. Depois a parte divertida.
+intermissoes/corporativo/s01.rpy	67	co_dev	Esse é o Compasso. Tudo com teste. Se alguém quebrar alguma coisa, a tela fica vermelha antes do café esfriar.
+intermissoes/corporativo/s01.rpy	70	co_dev	E aqui mora o mistério. É o código que conversa com o SGC. Quem escreveu metade disso já saiu da empresa.
+intermissoes/corporativo/s01.rpy	72	co_dev	Esse configura o acesso ao banco de teste. Esse baixa as dependências. Esse...
+intermissoes/corporativo/s01.rpy	76	co_dev	Peraí. Ela vem... de um arquivo que eu criei na minha máquina em março. E nunca anotei no wiki.
+intermissoes/corporativo/s01.rpy	78	co_dev	Ou seja: todo mundo que chegou depois de mim passou uma tarde travado nisso. E ninguém reclamou.
+intermissoes/corporativo/s01.rpy	79	co_dev	Ou reclamaram baixinho. Pior ainda.
+intermissoes/corporativo/s01.rpy	82	co_dev	Pronto. Agora existe. Se não está registrado, não aconteceu, como diz a [NOME_CO_QUALIDADE].
+intermissoes/corporativo/s01.rpy	84	co_dev	Pair é isso: um digita, o outro pergunta. Quem pergunta acha os bugs.
+intermissoes/corporativo/s01.rpy	85	co_dev	Valeu, sério. Você me poupou de explicar esse erro para a próxima pessoa que chegar.
+intermissoes/corporativo/s01.rpy	100	co_supervisora	Você é da equipe do Compasso? Sou a [NOME_CO_SUPERVISORA], supervisora da central. Fala rápido, que a fila não espera.
+intermissoes/corporativo/s01.rpy	102	co_supervisora	Me avisaram que vem gente da TI conversar comigo na quarta.
+intermissoes/corporativo/s01.rpy	104	co_supervisora	Meu tempo médio de atendimento está em seis minutos e quarenta. Cada minuto a mais vira fila às nove da manhã.
+intermissoes/corporativo/s01.rpy	105	co_supervisora	Então um pedido: traz pergunta boa. Já veio muita gente aqui com tela pronta perguntando se a gente gostou.
+intermissoes/corporativo/s01.rpy	108	co_supervisora	Quarta a gente conversa direito. Traz pergunta, não traz solução pronta.
+intermissoes/corporativo/s01.rpy	119	co_supervisora	Pode. Senta do lado do Paulo e não toca em nada. Ele está na fila de cobrança hoje.
+intermissoes/corporativo/s01.rpy	120	co_supervisora	E nada de nome de ninguém no seu caderno. Nem dele, nem de quem liga.
+intermissoes/corporativo/s01.rpy	147	co_supervisora	Viu o post-it? Ele faz isso há meses. Eu nunca perguntei o total.
+intermissoes/corporativo/s01.rpy	166	co_mentora	Senta. Primeira semana inteira. O que ficou de dúvida?
+intermissoes/corporativo/s01.rpy	170	co_mentora	E por que você acha que ninguém escreveu?
+intermissoes/corporativo/s01.rpy	172	co_mentora	Pode ser. Pode ser outra coisa. Vamos por partes. Primeiro, o que você viu. Depois, o que você acha.
+intermissoes/corporativo/s01.rpy	175	co_mentora	Estou separando uns chamados reais para a gente ler junto na segunda. Sem dados pessoais, claro.
+intermissoes/corporativo/s01.rpy	179	co_mentora	Se quiser adiantar alguma coisa, tem uma apostila velha de ITIL lá no arquivo. As anotações a lápis na margem valem mais do que o texto.
+intermissoes/corporativo/s01.rpy	180	co_mentora	Mas é sexta. Não precisa adiantar nada.
+intermissoes/corporativo/s01.rpy	219	co_legado	[player_name]! Me ajuda com os olhos. Uma caixa de CDs com a etiqueta \"Renova 2016\".
+intermissoes/corporativo/s01.rpy	220	co_legado	É o que sobrou da reescrita cancelada. Código, atas, apresentação bonita. Tudo em CD, que em 2016 já era coisa de museu.
+intermissoes/corporativo/s01.rpy	224	co_legado	Talvez seja melhor assim. Tem coisa que a gente procura mais por saudade do que por necessidade.
+intermissoes/corporativo/s01.rpy	226	co_legado	Essa história só com crachá definitivo. Regra é regra.
+intermissoes/corporativo/s01.rpy	227	co_legado	Isso aí tem história. E caixa perdida também é história.
+intermissoes/corporativo/s02.rpy	15	co_mentora	Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem.
+intermissoes/corporativo/s02.rpy	21	co_mentora	Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo.
+intermissoes/corporativo/s02.rpy	37	co_dev	Opinião sincera: a moldura está exagerada ou está no ponto?
+intermissoes/corporativo/s02.rpy	40	co_dev	Verdade! Plaquinha embaixo: \"Patrimônio tombado\". Vou pedir para a [NOME_CO_QUALIDADE] registrar como ativo.
+intermissoes/corporativo/s02.rpy	42	co_dev	Sabe por que eu gosto daqui? Todo arquivo do SGC tem um mistério. Você abre achando que é uma consulta e descobre uma greve de 2013.
+intermissoes/corporativo/s02.rpy	43	co_dev	No Compasso tudo faz sentido. No SGC tudo faz sentido para alguém que já saiu da empresa.
+intermissoes/corporativo/s02.rpy	46	co_dev	Patrimônio tombado. Hoje à noite eu te mando, pode esperar.
+intermissoes/corporativo/s02.rpy	59	co_qualidade	Foto de quadro branco some em duas semanas. Ninguém acha, ninguém lê. Por isso eu passo a limpo.
+intermissoes/corporativo/s02.rpy	62	co_qualidade	Está. O que fica fora hoje volta na próxima rodada. Se estiver registrado, volta com nome e motivo. Se não, volta como briga.
+intermissoes/corporativo/s02.rpy	64	co_qualidade	Desejo também é registro. Só não tem data.
+intermissoes/corporativo/s02.rpy	67	co_qualidade	Fiz em 2019, depois de uma sexta em que uma mudança pequena zerou o relatório da diretoria. Era para lembrar de conferir tudo.
+intermissoes/corporativo/s02.rpy	69	co_qualidade	Agora o pulso tem checklist e eu tenho fama de chata. Os dois itens estão marcados.
+intermissoes/corporativo/s02.rpy	84	co_supervisora	[player_name], aquele número da quarta não saiu da minha cabeça. Fui puxar o ano passado.
+intermissoes/corporativo/s02.rpy	85	co_supervisora	Dezessete. Dezessete de cada cem ligações eram cobrança de andamento.
+intermissoes/corporativo/s02.rpy	86	co_supervisora	Dezoito este ano, dezessete no passado. Isso não é acaso, é rotina.
+intermissoes/corporativo/s02.rpy	89	co_supervisora	Agora me diz uma coisa, com sinceridade: quanto tempo essa descrição vai custar por chamado?
+intermissoes/corporativo/s02.rpy	92	co_supervisora	Resposta honesta. Gosto mais disso do que de número inventado.
+intermissoes/corporativo/s02.rpy	93	co_supervisora	Quando tiver o modelo, eu cronometro com a minha equipe. Aí a gente conversa com número de verdade.
+intermissoes/corporativo/s02.rpy	103	co_supervisora	Troca de turno. Pior hora do dia para visita. Melhor hora para aprender.
+intermissoes/corporativo/s02.rpy	104	co_supervisora	Fica do meu lado. Hoje você observa a fila inteira, não um atendente só.
+intermissoes/corporativo/s02.rpy	115	co_supervisora	Fim de turno. É disso que eu falava. Ninguém aqui é preguiçoso; a fila é que não acaba.
+intermissoes/corporativo/s02.rpy	116	co_supervisora	Ela está aqui desde as oito. Se eu dou bronca agora, amanhã ela digita um ponto em vez de três espaços. Não muda nada.
+intermissoes/corporativo/s02.rpy	117	co_supervisora	O que muda é o tempo que leva para escrever. Se escrever custa um minuto no fim do turno, alguém vai pular.
+intermissoes/corporativo/s02.rpy	120	co_supervisora	Uma coisa, [player_name]. O nome dela não vai para lugar nenhum. Nem caderno, nem documento, nem conversa na TI.
+intermissoes/corporativo/s02.rpy	121	co_supervisora	Eu deixei você ver porque confio que você entende a diferença entre o problema e a pessoa.
+intermissoes/corporativo/s02.rpy	125	co_supervisora	Isso. É assim que a gente trata incidente aqui também.
+intermissoes/corporativo/s02.rpy	144	co_solicitante	Fala! Vim deixar o notebook do Wellington na TI. De novo. Aproveitei o café, que o da subestação é um crime.
+intermissoes/corporativo/s02.rpy	146	co_solicitante	Semana dura. Choveu na Baixada e uma subestação alagou. Passei a terça inteira com água na canela.
+intermissoes/corporativo/s02.rpy	147	co_solicitante	E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo. Dessa vez eu não liguei. Vim pessoalmente.
+intermissoes/corporativo/s02.rpy	150	co_solicitante	E aí, quando eu vejo uma tela de verdade? Desenho no quadro eu entendo pouco.
+intermissoes/corporativo/s02.rpy	154	co_solicitante	Se for para testar, me chama. Se for para imaginar, chama a diretoria.
+intermissoes/corporativo/s02.rpy	179	co_mentora	Pega um. Lanche de sexta é sagrado.
+intermissoes/corporativo/s02.rpy	180	co_mentora	O que mais te surpreendeu esta semana?
+intermissoes/corporativo/s02.rpy	185	co_mentora	Eu também me surpreendi. Fazia anos que ela não olhava o relatório por esse lado.
+intermissoes/corporativo/s02.rpy	186	co_mentora	Na segunda a gente pega aquele episódio e transforma numa frase. Uma frase que a equipe inteira leia igual.
+intermissoes/corporativo/s02.rpy	188	co_mentora	Segunda a gente transforma conversa em especificação. Hoje, só come.
+intermissoes/corporativo/s02.rpy	225	co_legado	Ainda pensando na figueira, [player_name]? Eu também. O [NOME_CO_DEV] me deixou com isso na cabeça.
+intermissoes/corporativo/s02.rpy	228	co_legado	Eu vi a reescrita de 2016 morrer. Não morreu de tecnologia ruim. Morreu de regra que ninguém escreveu.
+intermissoes/corporativo/s02.rpy	229	co_legado	Toda semana alguém achava uma. Feriado no código, rotina de madrugada, campo que guardava duas coisas. Cada uma custava um mês.
+intermissoes/corporativo/s02.rpy	230	co_legado	No fim, a equipe nova tinha medo de apagar qualquer linha. E com razão.
+intermissoes/corporativo/s02.rpy	232	co_legado	Por isso hoje eu fico feliz quando alguém pergunta antes de apagar. Como vocês fizeram com a rotina das 72 h.
+intermissoes/corporativo/s02.rpy	234	co_legado	Se a regra parece esquisita, pergunta o que aconteceu na época antes de tirar.
+intermissoes/corporativo/s03.rpy	14	co_mentora	Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem.
+intermissoes/corporativo/s03.rpy	20	co_mentora	Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo.
+intermissoes/corporativo/s03.rpy	38	co_mentora	Senta aí. Ontem foram quatro horas de inspeção. Como você saiu dela?
+intermissoes/corporativo/s03.rpy	40	co_mentora	Li seu texto sobre reabrir chamado. Tem coisa boa ali.
+intermissoes/corporativo/s03.rpy	42	co_mentora	Mas quem vai dizer se está claro não sou eu. É o [NOME_CO_SOLICITANTE]. Na semana que vem ele lê e conta o que entendeu.
+intermissoes/corporativo/s03.rpy	43	co_mentora	Se ele entender o mesmo que você, ótimo. Se entender outra coisa, melhor ainda: a gente descobre agora, e não na tela pronta.
+intermissoes/corporativo/s03.rpy	46	co_mentora	Seu texto sobre reabrir chamado ficou pendente. Tudo bem.
+intermissoes/corporativo/s03.rpy	47	co_mentora	Pendência registrada não se perde. Pendência esquecida, sim. A sua está anotada, com dono e assunto.
+intermissoes/corporativo/s03.rpy	50	co_mentora	Ninguém escreve requisito bom sozinho. A gente escreve, o outro lê, a gente reescreve.
+intermissoes/corporativo/s03.rpy	51	co_mentora	Terça tem reunião de arquitetura. Vamos decidir como o Compasso conversa com o SGC.
+intermissoes/corporativo/s03.rpy	53	co_mentora	E o [NOME_CO_DEV] vai chegar com slide. Já estou avisando.
+intermissoes/corporativo/s03.rpy	68	co_supervisora	[player_name]. Sobre a rotina das 72 h.
+intermissoes/corporativo/s03.rpy	69	co_supervisora	Respondi rápido, pelo chat, no meio da tarde. Depois passei a noite inteira pensando se tinha decidido certo.
+intermissoes/corporativo/s03.rpy	71	co_supervisora	Decidi que sim. Sem a rotina, minha fila de senha explode. Com a frase padrão e o \"sistema\" na trilha, a auditoria entende.
+intermissoes/corporativo/s03.rpy	73	co_supervisora	Mas minha equipe vai precisar de um treinamento curto. Quinze minutos, na troca de turno, com exemplo na tela.
+intermissoes/corporativo/s03.rpy	74	co_supervisora	Senão alguém acha que foi colega que fechou e vem me perguntar quem foi.
+intermissoes/corporativo/s03.rpy	76	co_supervisora	Decidi rápido, mas não decidi sozinha. Perguntaram para mim. Isso é raro.
+intermissoes/corporativo/s03.rpy	91	co_solicitante	Fala! O [NOME_CO_DEV] me mandou um print da tela nova. Mandei na hora para o Wellington.
+intermissoes/corporativo/s03.rpy	94	co_solicitante	O Wellington olhou dois segundos e perguntou: e se não resolver de novo?
+intermissoes/corporativo/s03.rpy	95	co_solicitante	Nem perguntou da cor, do tamanho da letra. Foi direto no botão de reabrir. Quer saber o que acontece depois que aperta: a solução velha some? Precisa explicar por quê?
+intermissoes/corporativo/s03.rpy	98	co_solicitante	Olha só. Então vocês já estavam pensando nisso antes de ele perguntar.
+intermissoes/corporativo/s03.rpy	99	co_solicitante	É por isso que eu gosto de ver tela. No quadro eu concordo com tudo. Na tela eu vejo o que falta.
+intermissoes/corporativo/s03.rpy	101	co_solicitante	Quando der pra testar a reabertura, me avisa. O Wellington vira testador oficial.
+intermissoes/corporativo/s03.rpy	115	co_supervisora	Primeira vez que alguém de campo pede para ver isso aqui. Senta. Headset no ouvido, boca fechada.
+intermissoes/corporativo/s03.rpy	117	co_solicitante	Fechada. Prometo.
+intermissoes/corporativo/s03.rpy	124	co_supervisora	É a terceira vez hoje. E a tarde nem acabou.
+intermissoes/corporativo/s03.rpy	129	co_solicitante	Então é isso que acontece quando eu ligo.
+intermissoes/corporativo/s03.rpy	130	co_solicitante	Eu só via o meu lado. Eu ligo, alguém atende, alguém demora. Eu nunca pensei que do outro lado tinha essa fila.
+intermissoes/corporativo/s03.rpy	131	co_supervisora	E eu nunca pensei que do seu lado tinha um técnico parado na base o dia inteiro.
+intermissoes/corporativo/s03.rpy	134	co_solicitante	Faz o seguinte: quando a VPN cair, meu técnico escreve no chamado o que já tentou. Antes de ligar.
+intermissoes/corporativo/s03.rpy	136	co_supervisora	E quando a gente resolver, escreve o que fez. Aí ninguém precisa ligar de novo para perguntar.
+intermissoes/corporativo/s03.rpy	137	co_solicitante	Ligar menos, escrever mais.
+intermissoes/corporativo/s03.rpy	138	co_supervisora	Ligar menos, escrever mais. Vou colar isso no painel.
+intermissoes/corporativo/s03.rpy	157	co_dev	Ensaio da apresentação de terça. Microsserviços. Olha esse primeiro slide. Fala que não arrepiou.
+intermissoes/corporativo/s03.rpy	160	co_dev	Agora, sinceridade: o [NOME_CO_LEGADO] vai acabar comigo?
+intermissoes/corporativo/s03.rpy	162	co_dev	Porque eu já sei a primeira pergunta dele. \"E a rotina das 72 h, vai para qual caixinha?\"
+intermissoes/corporativo/s03.rpy	163	co_dev	Slide bonito eu tenho. Resposta para o [NOME_CO_LEGADO] eu não tenho.
+intermissoes/corporativo/s03.rpy	167	co_dev	Tudo bem, tudo bem. Pelo menos o foguete fica. O foguete é inegociável.
+intermissoes/corporativo/s03.rpy	193	co_qualidade	O [NOME_CO_DEV] passou aqui faz dez minutos. Reclamou do avatar 3D. Registrei a reclamação. Prioridade baixa, como prometido.
+intermissoes/corporativo/s03.rpy	195	co_qualidade	Sabe que eu gosto dele? Ele testa os limites do documento. Alguém tem que testar.
+intermissoes/corporativo/s03.rpy	199	co_qualidade	Desde 2019. Teve uma sexta em que uma mudança pequena zerou o relatório da diretoria. Dali em diante, eu decidi que prefiro incomodar na quinta a ver alguém trabalhando no sábado.
+intermissoes/corporativo/s03.rpy	200	co_qualidade	Mudança mal planejada não cai na minha mesa. Cai na madrugada de alguém. Geralmente de quem não opinou.
+intermissoes/corporativo/s03.rpy	202	co_qualidade	Chata na quinta, para ninguém chorar no sábado. É o meu acordo comigo mesma.
+intermissoes/corporativo/s03.rpy	242	co_legado	Meia hora de PL/SQL? Senta aí. A rotina das 72 h merece.
+intermissoes/corporativo/s03.rpy	245	co_legado	Março de 2013. A central em greve, a fila de senha passando de três mil. Eu escrevi isso numa quinta à noite.
+intermissoes/corporativo/s03.rpy	246	co_legado	Olha a linha doze. Setenta e duas horas. O código diz o que ela faz. Não diz quem pediu, o que a gente discutiu nem o que ficou de fora.
+intermissoes/corporativo/s03.rpy	247	co_legado	Isso não está em tabela nenhuma. Está aqui.
+intermissoes/corporativo/s03.rpy	250	co_legado	O código conta metade. A outra metade eu conto, enquanto lembro.
+intermissoes/corporativo/s03.rpy	255	co_legado	Lançamento do SGC, 2008. Achei no armário. Repara no cabelo. Eu também tinha.
+intermissoes/corporativo/s03.rpy	257	co_legado	Depois te mando. Tem gente nessa foto que vai ficar brava se eu mostrar sem aviso.
+intermissoes/corporativo/s03.rpy	259	co_legado	Cada pessoa aí sabia uma parte do sistema. Hoje, algumas dessas partes só existem na minha cabeça.
+intermissoes/corporativo/s03.rpy	260	co_legado	O código conta metade. A outra metade eu conto, enquanto lembro.
+intermissoes/corporativo/s04.rpy	18	co_mentora	Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem.
+intermissoes/corporativo/s04.rpy	24	co_mentora	Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo.
+intermissoes/corporativo/s04.rpy	36	co_legado	Papelada do RH. Coisa chata, não repara.
+intermissoes/corporativo/s04.rpy	37	co_legado	Senta aí, [player_name]. A reunião de terça foi boa. A figueira mata-pau ganhou nome técnico.
+intermissoes/corporativo/s04.rpy	39	co_legado	Em 2016 a gente chamava de reescrita e prometia tudo para um sábado. Deu catorze meses e uma caixa de CDs no arquivo.
+intermissoes/corporativo/s04.rpy	42	co_legado	Bonito. Sério. Ele desenha melhor que eu.
+intermissoes/corporativo/s04.rpy	43	co_legado	Só que desenho não mostra o que está pendurado no sistema. Quem mostra é quem já foi acordado por ele às 3h da manhã.
+intermissoes/corporativo/s04.rpy	47	co_legado	Às quatro tenho diretoria. Se eu não voltar, a Tia Neide herda a caneca.
+intermissoes/corporativo/s04.rpy	62	co_supervisora	Fiquei sabendo da terça. Uma tabela que guarda quem mudou o quê, e ninguém apaga. É isso mesmo?
+intermissoes/corporativo/s04.rpy	64	co_supervisora	Então olha isso.
+intermissoes/corporativo/s04.rpy	67	co_supervisora	Uma semana inteira cruzando e-mail, print e memória de atendente para explicar chamado fechado.
+intermissoes/corporativo/s04.rpy	69	co_supervisora	Só um pedido. Essa trilha tem que ser lida por quem não é da TI. Pela auditoria, por mim, pela Neusa.
+intermissoes/corporativo/s04.rpy	70	co_supervisora	Se eu precisar de alguém do lado traduzindo código, não me serve.
+intermissoes/corporativo/s04.rpy	73	co_supervisora	Catorze abas. Se essa trilha funcionar, eu apago essa planilha com prazer.
+intermissoes/corporativo/s04.rpy	88	co_supervisora	Hoje são sete atendentes para catorze posições. Repara no painel.
+intermissoes/corporativo/s04.rpy	91	co_supervisora	Paulo, você almoça agora ou no próximo turno?
+intermissoes/corporativo/s04.rpy	94	co_supervisora	Então segura até o próximo. A Neusa almoça primeiro, que ela já está na terceira de senha seguida.
+intermissoes/corporativo/s04.rpy	98	co_supervisora	Ninguém trabalhou mais rápido. Eu só mudei quem senta onde, e quando.
+intermissoes/corporativo/s04.rpy	99	co_supervisora	Quando o Compasso entrar, quero ver se ele me ajuda nisso ou se é só mais uma aba para abrir.
+intermissoes/corporativo/s04.rpy	100	co_supervisora	Hora do almoço é quando o SLA mostra quem planejou e quem torceu.
+intermissoes/corporativo/s04.rpy	118	co_mentora	O [NOME_CO_DEV] já marcou conversa com o jurídico sobre o WhatsApp. Pela primeira vez, ele pediu reunião antes de abrir o editor.
+intermissoes/corporativo/s04.rpy	119	co_mentora	E o [NOME_CO_SOLICITANTE] avisou a equipe dele que vai ter piloto. Agora é cumprir o que foi combinado.
+intermissoes/corporativo/s04.rpy	121	co_mentora	O [NOME_CO_SOLICITANTE] mandou um joinha no acordo de terça. Hoje cedo já perguntou quando começa a próxima rodada.
+intermissoes/corporativo/s04.rpy	122	co_mentora	Quem pergunta da próxima rodada aceitou esta. É um bom sinal.
+intermissoes/corporativo/s04.rpy	123	co_mentora	E você? O que achou de conduzir aquela conversa?
+intermissoes/corporativo/s04.rpy	127	co_mentora	Eu aprendi isso do outro lado, quando era atendente na central. A TI dizia \"não dá\" para tudo que a gente pedia, e ninguém explicava o motivo.
+intermissoes/corporativo/s04.rpy	128	co_mentora	Um dia um analista levou uma folha: para caber o nosso pedido, saía isso e isso. Pela primeira vez, a central aceitou esperar.
+intermissoes/corporativo/s04.rpy	131	co_mentora	Se a gente só disser que não cabe, a conversa para aí. Mostra o que teria que sair e vê se eles concordam.
+intermissoes/corporativo/s04.rpy	142	co_qualidade	Já abri a RFC do Compasso. Preenchi o título. É um começo.
+intermissoes/corporativo/s04.rpy	143	co_qualidade	Semana que vem é semana de calendário: janela, CAB, quem fica de plantão. Eu chamo de semana de agenda cheia e unha roída.
+intermissoes/corporativo/s04.rpy	147	co_qualidade	Pelo fim. O CAB lê primeiro o plano de volta. Se não tem, nem lê o resto.
+intermissoes/corporativo/s04.rpy	148	co_qualidade	Depois o impacto: quem usa, que tabela mexe, o que para se der errado. O que muda, todo mundo sabe escrever.
+intermissoes/corporativo/s04.rpy	150	co_qualidade	RFC é como mala de viagem. Você descobre o que esqueceu quando já está longe.
+intermissoes/corporativo/s04.rpy	152	co_qualidade	Por isso eu faço lista. Registrada, claro.
+intermissoes/corporativo/s04.rpy	168	co_dev	Bora, senta! Almoço atrasado. O melhor horário: ninguém na fila do bufê.
+intermissoes/corporativo/s04.rpy	171	co_dev	Estou lendo as regras do provedor. Tem mais termo de uso do que código. O jurídico vai se divertir.
+intermissoes/corporativo/s04.rpy	173	co_dev	Vou ser sincero. Ainda sinto falta da reescrita. Eu tinha desenhado até o nome de cada serviço.
+intermissoes/corporativo/s04.rpy	174	co_dev	Mas pensei nisso a semana toda. Talvez os serviços sejam o destino, e a figueira do [NOME_CO_LEGADO] seja o caminho. Um não precisa matar o outro.
+intermissoes/corporativo/s04.rpy	178	co_dev	Traduzir estado. O SGC fala código 3, o Compasso fala Em atendimento. Parece bobo, mas é ali que mora metade dos bugs.
+intermissoes/corporativo/s04.rpy	179	co_dev	Perdi a reescrita, ganhei um tradutor. Camada anticorrupção parece nome de série policial.
+intermissoes/corporativo/s05.rpy	19	co_mentora	Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem.
+intermissoes/corporativo/s05.rpy	25	co_mentora	Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo.
+intermissoes/corporativo/s05.rpy	40	co_dev	Opa. Cara de quem dormiu pouco. Pega meu café, eu já tomei três.
+intermissoes/corporativo/s05.rpy	41	co_dev	Dois vírgula sete. Não sai da minha cabeça.
+intermissoes/corporativo/s05.rpy	42	co_dev	Quarta, quando a validação acusou os acentos quebrados, eu jurei que o erro era meu. Passei uma hora caçando.
+intermissoes/corporativo/s05.rpy	44	co_dev	Achei que era bug meu. Era bug de 2014. Mesmo assim, o script é meu.
+intermissoes/corporativo/s05.rpy	47	co_dev	Agora ele confere cada descrição antes de gravar. Se achar um caractere estranho, separa e avisa. Não engole calado.
+intermissoes/corporativo/s05.rpy	48	co_dev	A minha primeira RFC voltou três vezes. Na primeira, faltava o impacto. Na segunda, o responsável. Na terceira, o plano de volta.
+intermissoes/corporativo/s05.rpy	50	co_dev	Desta vez a [NOME_CO_QUALIDADE] devolveu com dois comentários pequenos. Para mim, isso é medalha.
+intermissoes/corporativo/s05.rpy	67	co_supervisora	Os modelos de descrição. Pedi na entrevista e resolvi escrever eu mesma. Quem atende sabe o que cabe.
+intermissoes/corporativo/s05.rpy	68	co_supervisora	Faz um favor. Lê esse aqui em voz alta, como se fosse um atendente com cliente na linha.
+intermissoes/corporativo/s05.rpy	72	co_supervisora	Vinte e oito segundos. Passou de vinte, tem que reescrever.
+intermissoes/corporativo/s05.rpy	73	co_supervisora	Neusa, corta o \"prezado colaborador\". Ninguém fala assim com a fila cheia.
+intermissoes/corporativo/s05.rpy	77	co_supervisora	Agora sim, Neusa. Dá pra ler de uma vez, mesmo com a fila cheia.
+intermissoes/corporativo/s05.rpy	89	co_solicitante	Fala! Olha aqui. O Wellington pegou aquele print do Compasso e mostrou para dois colegas na base.
+intermissoes/corporativo/s05.rpy	90	co_solicitante	Um perguntou se dava para ver quem atendeu. Dava. O outro perguntou o que fazer se o problema voltar. Aí eu mostrei o Reabrir.
+intermissoes/corporativo/s05.rpy	93	co_solicitante	E o WhatsApp? O [NOME_CO_DEV] me disse que o jurídico pediu vinte dias.
+intermissoes/corporativo/s05.rpy	95	co_solicitante	Piloto já é muito. Meu pessoal vai ser o primeiro a apanhar do sistema novo. Melhor nós do que a central inteira.
+intermissoes/corporativo/s05.rpy	97	co_solicitante	E o WhatsApp? Sei que ficou para depois, mas o meu pessoal pergunta toda segunda.
+intermissoes/corporativo/s05.rpy	99	co_solicitante	Tá certo. Sem data inventada. Eu prefiro esperar a ouvir mentira bonita.
+intermissoes/corporativo/s05.rpy	101	co_solicitante	Se não der agora, me explica o porquê. Eu explico para o meu pessoal.
+intermissoes/corporativo/s05.rpy	116	co_supervisora	Hoje é teste de verdade. Fila real, modelo em papel. Eu marco o tempo, ela atende.
+intermissoes/corporativo/s05.rpy	118	co_supervisora	Quarenta e um segundos só na descrição. Tudo bem. Primeira vez.
+intermissoes/corporativo/s05.rpy	120	co_supervisora	Trinta e dois.
+intermissoes/corporativo/s05.rpy	126	co_supervisora	Vinte e três segundos. Cabe no meu TMA.
+intermissoes/corporativo/s05.rpy	127	co_supervisora	Viu o que aconteceu? O modelo não ficou bom na minha mesa. Ficou bom na terceira ligação, na mão dela.
+intermissoes/corporativo/s05.rpy	129	co_supervisora	Segunda eu passo a versão da Neusa para o [NOME_CO_DEV]. A dela, não a minha.
+intermissoes/corporativo/s05.rpy	143	co_mentora	Semana cheia. Calendário, capacidade, RFC, ensaio. Como você está?
+intermissoes/corporativo/s05.rpy	147	co_mentora	Você cortou o tema de cores sem dó. Eu vi.
+intermissoes/corporativo/s05.rpy	148	co_mentora	Muita gente guarda o item bonito porque dá pena. Você olhou para o problema do [NOME_CO_SOLICITANTE] e decidiu por ele.
+intermissoes/corporativo/s05.rpy	151	co_mentora	O plano de segunda não fechou de primeira, e tudo bem. Me conta: o que você olhou primeiro, os itens ou o problema?
+intermissoes/corporativo/s05.rpy	153	co_mentora	Vamos por partes, então. Primeiro o problema que a entrevista trouxe. Depois o item que resolve. Nessa ordem, a escolha fica mais fácil.
+intermissoes/corporativo/s05.rpy	155	co_mentora	Sempre sobra pedido e falta gente. O plano é o jeito de dizer isso em voz alta.
+intermissoes/corporativo/s05.rpy	157	co_mentora	Semana que vem você mexe no fechamento. Pergunta muito ao [NOME_CO_LEGADO]. Ele gosta mais de pergunta do que diz.
+intermissoes/corporativo/s05.rpy	171	co_legado	Março chega rápido. Mais rápido que RFC no CAB, pelo menos.
+intermissoes/corporativo/s05.rpy	173	co_legado	Quarta eu gravei o primeiro causo. A Tia Neide, claro. A [NOME_CO_QUALIDADE] levou o gravador e criou a página no wiki.
+intermissoes/corporativo/s05.rpy	175	co_legado	Ouvi de novo ontem. Ficou divertido. E meio inútil: quem ouvir não sabe o que fazer com aquilo.
+intermissoes/corporativo/s05.rpy	176	co_legado	Tem que ter um jeito melhor de contar. Ainda não sei qual.
+intermissoes/corporativo/s05.rpy	179	co_legado	Desde a festa eu penso em como guardar o que sei. Está tudo aqui, ó. Na cabeça e nessas caixas.
+intermissoes/corporativo/s05.rpy	180	co_legado	Escrever um documento gigante? Ninguém lê. Gravar vídeo? Ninguém acha depois.
+intermissoes/corporativo/s05.rpy	181	co_legado	Ainda não sei o jeito certo. Mas sei que não dá para deixar para fevereiro.
+intermissoes/corporativo/s05.rpy	184	co_legado	Isso aí tem história. Tudo aqui tem. O problema é saber qual vale a pena contar primeiro.
+intermissoes/corporativo/s05.rpy	209	co_qualidade	Boas-vindas ao templo. Brincadeira. É só uma sala com mesa comprida e café ruim.
+intermissoes/corporativo/s05.rpy	210	co_qualidade	A RFC do Compasso entra na quinta da semana 7. Hoje eu monto a pauta das outras.
+intermissoes/corporativo/s05.rpy	213	co_qualidade	Três tipos. Padrão: trocar a senha de um usuário de integração. Risco baixo, passo a passo aprovado uma vez, vale para as próximas.
+intermissoes/corporativo/s05.rpy	215	co_qualidade	Normal: o Compasso. Passa por aqui, com evidência, e espera a janela.
+intermissoes/corporativo/s05.rpy	216	co_qualidade	Emergencial: o SGC caiu às dez da manhã e a correção precisa subir hoje para a central voltar a atender. Aí não dá para esperar quinta.
+intermissoes/corporativo/s05.rpy	218	co_qualidade	Emergencial é para restaurar serviço. Pressa não é emergência.
+intermissoes/corporativo/s05.rpy	220	co_qualidade	Toda semana alguém tenta. Toda semana eu devolvo. Registrado como tentativa, prioridade baixa.
+intermissoes/corporativo/s05.rpy	231	co_qualidade	Antes de escrever como o Compasso controla acesso, eu quero ver como o SGC faz hoje. De verdade, não pelo manual.
+intermissoes/corporativo/s05.rpy	232	co_qualidade	Tem um usuário de teste na homologação, perfil atendente. Entra com ele e me mostra o que um atendente vê.
+intermissoes/corporativo/s05.rpy	235	co_qualidade	Agora um chamado de outro setor. Manutenção de campo, por exemplo.
+intermissoes/corporativo/s05.rpy	237	co_qualidade	Hum. Volta no da central.
+intermissoes/corporativo/s05.rpy	243	co_qualidade	Interessante.
+intermissoes/corporativo/s05.rpy	247	co_qualidade	Calma. Escreve primeiro o que você viu. Perfil, chamado, botão, endereço, resultado. Nessa ordem.
+intermissoes/corporativo/s05.rpy	248	co_qualidade	Anota o que você viu, não o que você acha. O que achar fica para a semana de testes.
+intermissoes/corporativo/s05.rpy	251	co_qualidade	E agora para. Você está piscando devagar demais. Tem coisa que eu só aceito de quem dormiu.
+intermissoes/corporativo/s05.rpy	253	co_qualidade	Boa. Vou terminar a seção de perfis com isso aberto do lado.
+intermissoes/corporativo/s05.rpy	254	co_qualidade	Obrigada pela tarde. Se não está registrado, não aconteceu. E agora está.
+intermissoes/corporativo/s06.rpy	18	co_mentora	Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem.
+intermissoes/corporativo/s06.rpy	24	co_mentora	Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo.
+intermissoes/corporativo/s06.rpy	39	co_dev	Bora, senta! Estou montando o teste de carga. Mil e quinhentos usuários de mentira acessando a consulta ao mesmo tempo.
+intermissoes/corporativo/s06.rpy	41	co_dev	Roda de madrugada, semana que vem. Se rodar no horário do expediente, a [NOME_CO_SUPERVISORA] me demite antes da [NOME_CO_QUALIDADE].
+intermissoes/corporativo/s06.rpy	44	co_dev	E valeu de novo pela revisão de segunda. Eu tinha trancado a porta da frente e deixado a dos fundos aberta.
+intermissoes/corporativo/s06.rpy	45	co_dev	Se você não pega, a integração do SGC ia mandar chamado sem descrição direto para o Compasso. Na frente do CAB.
+intermissoes/corporativo/s06.rpy	47	co_dev	Sobre segunda: a gente chegou lá junto, e foi isso que importou. Eu também não vi a API na primeira olhada.
+intermissoes/corporativo/s06.rpy	48	co_dev	Revisão é isso. Dois olhando, um pergunta, o outro descobre.
+intermissoes/corporativo/s06.rpy	50	co_dev	Agora toda regra nova eu escrevo duas vezes: na tela e no servidor. Com teste nas duas.
+intermissoes/corporativo/s06.rpy	52	co_dev	Botão desabilitado é só a porta da frente. Agora eu tranco as duas.
+intermissoes/corporativo/s06.rpy	66	co_dev	Me ajuda numa coisa chata? A configuração da integração para os testes de segunda. Sozinho eu esqueço metade.
+intermissoes/corporativo/s06.rpy	67	co_dev	A credencial nova do Compasso já está no cofre de segredos da homologação. Ninguém vê a senha. Nem eu.
+intermissoes/corporativo/s06.rpy	68	co_dev	Falta conferir se o build pega tudo do lugar certo. Você lê, eu explico.
+intermissoes/corporativo/s06.rpy	72	co_dev	Peraí. Lê de novo.
+intermissoes/corporativo/s06.rpy	75	co_dev	Esse arquivo é do usuário de serviço do SGC. Sempre esteve aí. Eu nunca abri. Nunca precisei.
+intermissoes/corporativo/s06.rpy	76	co_dev	Provisória de 2012. Provisória há mais tempo do que eu tenho de carteira assinada.
+intermissoes/corporativo/s06.rpy	80	co_dev	É. Se eu abro, vira \"o [NOME_CO_DEV] viu a senha\". Se eu registro, vira trabalho da equipe.
+intermissoes/corporativo/s06.rpy	84	co_dev	Não abre, não copia, não manda print. Segunda, com testemunha e com a [NOME_CO_QUALIDADE].
+intermissoes/corporativo/s06.rpy	86	co_dev	E vai descansar um pouco depois disso. Achado bom com sono vira print no grupo errado. Já vi acontecer.
+intermissoes/corporativo/s06.rpy	88	co_dev	Agora volta comigo para o resto do script. Se tinha um, pode ter dois.
+intermissoes/corporativo/s06.rpy	102	co_mentora	O [NOME_CO_LEGADO] me contou da revisão de segunda. Dois comentários, um causo e nenhuma nota. Ele revisa assim desde 2008.
+intermissoes/corporativo/s06.rpy	103	co_mentora	E você? Como foi estar do outro lado, recebendo?
+intermissoes/corporativo/s06.rpy	107	co_mentora	Nome de teste é carta para alguém que você nunca vai conhecer. Ele sabe disso melhor que ninguém.
+intermissoes/corporativo/s06.rpy	108	co_mentora	Semana que vem a [NOME_CO_QUALIDADE] traz o plano de testes. Não vou dizer o que tem nele.
+intermissoes/corporativo/s06.rpy	109	co_mentora	Leva as perguntas que você já tem. Aí dá pra começar por elas.
+intermissoes/corporativo/s06.rpy	111	co_mentora	Revisão boa é a que você agradece e corrige. Vale para quem recebe e para quem faz.
+intermissoes/corporativo/s06.rpy	125	co_supervisora	Aprovados. Os três modelos. A equipe votou ontem, e a Neusa ganhou: ficou a versão dela.
+intermissoes/corporativo/s06.rpy	128	co_supervisora	Agora a minha pergunta. Quanto o Compasso vai somar no meu TMA? E não me responde \"pouco\".
+intermissoes/corporativo/s06.rpy	130	co_supervisora	Semana passada a Neusa fez em vinte e poucos segundos. Vinte segundos eu aguento. Mas eu quero ver com a fila cheia, não com o andar vazio.
+intermissoes/corporativo/s06.rpy	133	co_supervisora	Seis e quarenta hoje. Se virar sete, eu quero saber por quê antes da diretoria.
+intermissoes/corporativo/s06.rpy	148	co_supervisora	Senta aí e escuta. Hoje é dia de VPN caindo.
+intermissoes/corporativo/s06.rpy	152	co_supervisora	Paulo, quantos?
+intermissoes/corporativo/s06.rpy	155	co_supervisora	Onze desde o almoço. Todo mundo voltou a funcionar. E ninguém sabe por que caiu.
+intermissoes/corporativo/s06.rpy	159	co_supervisora	Minha equipe faz voltar. Isso a gente sabe fazer de olho fechado.
+intermissoes/corporativo/s06.rpy	160	co_supervisora	Descobrir por que cai não é com a central. Eu abro o problema e mando para a infraestrutura, com os onze números.
+intermissoes/corporativo/s06.rpy	164	co_supervisora	Hoje a gente resolve o que está dando problema. Segunda a gente vê como começou.
+intermissoes/corporativo/s06.rpy	181	co_solicitante	Fala! Passei na diretoria e me disseram que o Compasso já roda na homologação. Quero testar.
+intermissoes/corporativo/s06.rpy	185	co_solicitante	E o meu pessoal? O piloto entra na janela, né?
+intermissoes/corporativo/s06.rpy	187	co_solicitante	Então eu separo o Wellington e mais dois. Gente que reclama com educação. É raro.
+intermissoes/corporativo/s06.rpy	189	co_solicitante	E o meu pessoal? Também vê a consulta depois da janela, né?
+intermissoes/corporativo/s06.rpy	191	co_solicitante	Tá bom. Já aviso o Wellington. Mas sem ficar dando F5 no sábado de madrugada.
+intermissoes/corporativo/s06.rpy	194	co_solicitante	Sabe o que eu falo para eles? Que agora vai ter que ter descrição. E que isso é bom para nós.
+intermissoes/corporativo/s06.rpy	195	co_solicitante	Três linhas de solução valem mais que três ligações. Isso eu já ensinei lá no campo.
+intermissoes/corporativo/s06.rpy	211	co_legado	Achei. A reclamação da supervisora de Manaus. Ela circulou o número e mandou por malote.
+intermissoes/corporativo/s06.rpy	212	co_legado	Esse tempo todo a gente desconfiando. Bastou um teste com nome decente.
+intermissoes/corporativo/s06.rpy	214	co_legado	E por falar em nome decente. Trocou o nome do teste_fechamento_2?
+intermissoes/corporativo/s06.rpy	219	co_legado	Agora sim. Daqui a cinco anos, alguém vê isso falhar e sabe o que quebrou. Sem me ligar.
+intermissoes/corporativo/s06.rpy	221	co_legado	Faz. Teste com nome de número é bilhete sem remetente.
+intermissoes/corporativo/s06.rpy	222	co_legado	Segunda eu pergunto de novo. Sou velho, mas não esqueço.
+intermissoes/corporativo/s06.rpy	224	co_legado	Abri o registro do problema e anexei o teste que mostra o erro e a reclamação de 2015. Agora dá pra ver desde quando o fuso do Norte dá problema e quem cuida disso.
+intermissoes/corporativo/s06.rpy	226	co_legado	Abri o registro do problema com o teste que mostra o erro. Vou anexar esta folha de 2015. Assim dá pra ver o histórico do fuso do Norte e quem cuida disso.
+intermissoes/corporativo/s06.rpy	250	co_qualidade	Versão final. Seis blocos. Cada um com dono, data e evidência. Segunda eu apresento para a equipe.
+intermissoes/corporativo/s06.rpy	255	co_qualidade	Nervosa? Eu devolvo RFC dos outros toda quinta. Sou a chata do CAB, lembra?
+intermissoes/corporativo/s06.rpy	257	co_qualidade	É que desta vez eu assino a RFC junto. Se eu devolvo a dos outros, tenho que aguentar a pergunta chata na minha.
+intermissoes/corporativo/s06.rpy	260	co_qualidade	Não estou nervosa. Estou preparada. É diferente. Registrado como ansiedade, prioridade baixa.
+intermissoes/corporativo/s06.rpy	271	co_qualidade	Ensaio. Você é o CAB. Eu apresento a RFC do Compasso, você me faz as perguntas que eu não quero ouvir.
+intermissoes/corporativo/s06.rpy	272	co_qualidade	Sem dó. Se o comitê achar um buraco que você não achou, eu volto aqui e te cobro.
+intermissoes/corporativo/s06.rpy	278	co_qualidade	Boa. Tem plano de volta, mas sem tempo medido. Vou cronometrar cada volta antes da janela e mostrar o número na tela.
+intermissoes/corporativo/s06.rpy	280	co_qualidade	Boa. O critério está escrito, mas o nome de quem decide estava só na minha cabeça. Vou pôr no slide.
+intermissoes/corporativo/s06.rpy	282	co_qualidade	Boa. Se o Compasso travar, a central ainda atende pelo SGC. Vou abrir a apresentação com isso.
+intermissoes/corporativo/s06.rpy	284	co_qualidade	Agora a parte de perfis. Pergunta.
+intermissoes/corporativo/s06.rpy	287	co_qualidade	Pergunta justa. Deixa eu mostrar o risco com o sistema de hoje, que é o exemplo mais honesto que eu tenho.
+intermissoes/corporativo/s06.rpy	292	co_qualidade	Interessante.
+intermissoes/corporativo/s06.rpy	294	co_qualidade	Anota o que você viu, não o que você acha. O que achar fica para a semana de testes.
+intermissoes/corporativo/s06.rpy	297	co_qualidade	Lembra do que a gente viu semana passada na homologação? Está anotado aqui, na seção de perfis. Palavra por palavra.
+intermissoes/corporativo/s06.rpy	299	co_qualidade	Por causa daquela tarde, a seção ganhou uma linha: os testes de perfil vão ser planejados com o que vimos no SGC aberto do lado.
+intermissoes/corporativo/s06.rpy	300	co_qualidade	Como planejar, a gente decide segunda. Hoje eu só não quero esquecer.
+intermissoes/corporativo/s06.rpy	302	co_qualidade	Mais uma. Agora faz uma pergunta bem chata. O CAB não vai ser mais gentil que você.
+intermissoes/corporativo/s06.rpy	304	co_qualidade	Aí a gente vai para a janela seguinte, com o motivo registrado. Perder a janela é ruim. Subir sem aprovação é pior.
+intermissoes/corporativo/s06.rpy	306	co_qualidade	Chega por hoje. Você está fazendo pergunta de olho fechado. Obrigada, de verdade.
+intermissoes/corporativo/s06.rpy	308	co_qualidade	Obrigada. Três perguntas que eu não tinha previsto. Na quinta, quem perguntar vai achar resposta.
+intermissoes/corporativo/s07.rpy	19	co_mentora	Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem.
+intermissoes/corporativo/s07.rpy	25	co_mentora	Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo.
+intermissoes/corporativo/s07.rpy	39	co_dev	Teste de carga de madrugada. Mil e quinhentos usuários, igual ao pico das nove.
+intermissoes/corporativo/s07.rpy	40	co_dev	2,4 segundos no percentil 95. Passou com folga.
+intermissoes/corporativo/s07.rpy	44	co_dev	Esse aqui é meu. Duzentas mil descrições. Se der ruim no sábado, é o meu nome no histórico do arquivo.
+intermissoes/corporativo/s07.rpy	46	co_dev	Passou no teste e mesmo assim eu sonhei com acento quebrado.
+intermissoes/corporativo/s07.rpy	49	co_dev	Pelo menos a senha de 2012 virou história com começo, meio e fim. O [NOME_CO_LEGADO] contando foi melhor que qualquer log.
+intermissoes/corporativo/s07.rpy	51	co_dev	E depois da senha de 2012 eu leio cada linha do repositório com lupa. Ainda bem que a [NOME_CO_QUALIDADE] segurou aquele post a tempo.
+intermissoes/corporativo/s07.rpy	53	co_dev	Pelo menos a gente trocou a senha de 2012. A nova já está no cofre. Um pesadelo a menos.
+intermissoes/corporativo/s07.rpy	55	co_dev	Você também está com cara de quem sonhou com script. Bora os dois dormir cedo hoje?
+intermissoes/corporativo/s07.rpy	57	co_dev	Vou rodar mais uma vez à noite. Não porque precise. Porque eu durmo melhor.
+intermissoes/corporativo/s07.rpy	70	co_supervisora	Treinamento amanhã. Quinze minutos por turno, como a [NOME_CO_QUALIDADE] registrou.
+intermissoes/corporativo/s07.rpy	71	co_supervisora	Manhã eu faço às oito, antes do pico. Tarde, às duas, quando a fila respira.
+intermissoes/corporativo/s07.rpy	72	co_supervisora	Manhã e tarde eu garanto. A noite é a minha dor de cabeça.
+intermissoes/corporativo/s07.rpy	76	co_supervisora	São doze atendentes. Entram às seis, e às seis eu estou presa no trânsito da Presidente Vargas.
+intermissoes/corporativo/s07.rpy	77	co_supervisora	Se eles pegarem o Compasso sem ter visto, quem atende é a confusão. E quem leva a culpa é a ferramenta.
+intermissoes/corporativo/s07.rpy	78	co_supervisora	Vou tentar uma sessão por vídeo amanhã, às seis e meia. Se a VPN deixar.
+intermissoes/corporativo/s07.rpy	79	co_supervisora	Anota aí, [player_name]: se a noite ficar sem treino, eu vou falar disso na reunião de segunda.
+intermissoes/corporativo/s07.rpy	81	co_supervisora	E vai para casa cedo hoje. Gente com sono erra tecla. Na central e na TI.
+intermissoes/corporativo/s07.rpy	108	co_supervisora	Neusa, você está na pausa.
+intermissoes/corporativo/s07.rpy	110	co_supervisora	[player_name], leva essa lista para a reunião de segunda. Do jeito que ela falou, sem enfeite.
+intermissoes/corporativo/s07.rpy	126	co_mentora	O CAB aprovou. Senta. Hoje eu me dou dez minutos de comemoração.
+intermissoes/corporativo/s07.rpy	128	co_mentora	Sabe a minha primeira janela? 2011. Troca de versão do banco do SGC.
+intermissoes/corporativo/s07.rpy	129	co_mentora	Começamos à meia-noite. Às três, deu erro. Ninguém tinha combinado quando parar.
+intermissoes/corporativo/s07.rpy	130	co_mentora	Então ninguém parou. Fomos tentando. Às sete da manhã a central chegou, e a gente ainda estava lá.
+intermissoes/corporativo/s07.rpy	132	co_mentora	Em 2011 a gente não tinha plano de volta. Tinha café e fé. Não recomendo.
+intermissoes/corporativo/s07.rpy	133	co_mentora	Deu certo no fim. Mas ninguém lembra direito como. Isso me incomoda até hoje.
+intermissoes/corporativo/s07.rpy	135	co_mentora	Por isso eu sou chata com roteiro e a [NOME_CO_QUALIDADE] é chata com registro. Assim a equipe toda dorme.
+intermissoes/corporativo/s07.rpy	138	co_mentora	E você está com cara de quem não dormiu a semana inteira. Hoje, casa cedo. Na sexta da janela eu quero você aqui com sono em dia.
+intermissoes/corporativo/s07.rpy	140	co_mentora	Um pedido: na sexta da janela, chega com sono em dia. Janela pede cabeça descansada, não coragem.
+intermissoes/corporativo/s07.rpy	163	co_solicitante	Fala! Acabei de sair da reunião do piloto. Meus técnicos vão ser os primeiros a usar o Compasso no sábado.
+intermissoes/corporativo/s07.rpy	164	co_solicitante	Já avisei o pessoal: achou problema, abre chamado. Nada de me ligar. Quero ver o sistema funcionando.
+intermissoes/corporativo/s07.rpy	167	co_solicitante	Fala! Reunião na diretoria. Me chamaram para contar o caso do Wellington de novo.
+intermissoes/corporativo/s07.rpy	168	co_solicitante	Contei. Agora todo diretor sabe o nome do Wellington. Ele vai ficar famoso.
+intermissoes/corporativo/s07.rpy	169	co_solicitante	Por falar nele: o notebook ainda falha de vez em quando. Ontem perdeu a VPN duas vezes.
+intermissoes/corporativo/s07.rpy	170	co_solicitante	O chamado está Resolvido, com a solução escrita. Mas o notebook não leu a solução.
+intermissoes/corporativo/s07.rpy	172	co_solicitante	O notebook do Wellington tem personalidade. Se voltar a dar problema, eu vou querer reabrir.
+intermissoes/corporativo/s07.rpy	174	co_solicitante	Com o Compasso dá, né? Reabrir com motivo, sem ligar para ninguém.
+intermissoes/corporativo/s07.rpy	178	co_solicitante	Então pode deixar. Se ele aprontar, eu testo isso na rua. Valeu.
+intermissoes/corporativo/s07.rpy	203	co_legado	Senta, [player_name]. Antes de tudo: obrigado por me perguntar antes de registrar.
+intermissoes/corporativo/s07.rpy	204	co_legado	Era minha. 'Só até segunda.' A segunda durou doze anos.
+intermissoes/corporativo/s07.rpy	205	co_legado	Como você perguntou, eu pude contar o porquê. Integração com o RH, entrega numa sexta, pressa.
+intermissoes/corporativo/s07.rpy	206	co_legado	Registro sem porquê vira caça ao culpado. Com o porquê, vira lição.
+intermissoes/corporativo/s07.rpy	208	co_legado	Senta, [player_name]. Tenho uma confissão sobre a senha de 2012.
+intermissoes/corporativo/s07.rpy	209	co_legado	Era minha. 'Só até segunda.' A segunda durou doze anos.
+intermissoes/corporativo/s07.rpy	210	co_legado	Integração com o RH, entrega numa sexta, pressa. A desculpa de sempre.
+intermissoes/corporativo/s07.rpy	211	co_legado	Li o registro da [NOME_CO_QUALIDADE]. O que aconteceu, desde quando, o que foi feito. Nenhum nome.
+intermissoes/corporativo/s07.rpy	212	co_legado	Gostei. Se tivesse meu nome, eu ia me defender. Sem nome, eu fui ajudar.
+intermissoes/corporativo/s07.rpy	214	co_legado	Provisório, aqui no Grupo Vértice, é uma unidade de tempo. Vai de três dias a dezesseis anos.
+intermissoes/corporativo/s07.rpy	215	co_legado	Agora a senha mora no cofre. A Tia Neide nunca teve cofre. Ela tinha um post-it.
+intermissoes/corporativo/s07.rpy	239	co_qualidade	Oi. Estou só conferindo.
+intermissoes/corporativo/s07.rpy	241	co_qualidade	Tá bom. Terceira vez. Mas a terceira é a que conta.
+intermissoes/corporativo/s07.rpy	243	co_qualidade	Backup às dez da noite de sexta. À meia-noite, a gente confere a cópia antes de qualquer outra coisa.
+intermissoes/corporativo/s07.rpy	245	co_qualidade	Eu disse para descansar. Eu disse para vocês, não para mim.
+intermissoes/corporativo/s07.rpy	246	co_qualidade	Daqui a pouco eu subo. Prometo. Está registrado, e você é testemunha.
+intermissoes/corporativo/s07.rpy	250	co_qualidade	E você nem pensa em ficar aqui comigo. Com essa cara, quem precisa de backup é você.
+intermissoes/corporativo/s07.rpy	263	co_qualidade	Quer ajudar no último ensaio? É o ensaio da volta.
+intermissoes/corporativo/s07.rpy	266	co_qualidade	Duas semanas atrás, a gente ensaiou voltar só a carga. Voltar a janela inteira, ninguém ensaiou. E eu não confio em plano que só foi lido.
+intermissoes/corporativo/s07.rpy	267	co_qualidade	Cópia de produção, aqui no subsolo. Já está como estaria às duas da manhã de sábado, com os quatro primeiros passos aplicados.
+intermissoes/corporativo/s07.rpy	268	co_qualidade	Duas voltas possíveis. Você cronometra, eu executo.
+intermissoes/corporativo/s07.rpy	270	co_qualidade	Primeira volta: desfazer a janela inteira. Restaurar tudo pelo backup, como se nada tivesse acontecido. Pode soltar.
+intermissoes/corporativo/s07.rpy	276	co_qualidade	Quarenta. Numa janela de quatro horas, isso é um sexto da noite.
+intermissoes/corporativo/s07.rpy	277	co_qualidade	Segunda volta: só a carga do histórico. O script de reversão do passo quatro, que o [NOME_CO_DEV] escreveu junto com a carga.
+intermissoes/corporativo/s07.rpy	278	co_qualidade	Na cópia eu ponho de volta a publicação, a camada e a regra. Aí rodo a carga de novo pra ter o que desfazer.
+intermissoes/corporativo/s07.rpy	282	co_qualidade	[co_volta_min!c]. Sem tocar em mais nada.
+intermissoes/corporativo/s07.rpy	284	co_qualidade	Quarenta para voltar tudo, [co_volta_min] para voltar um passo. Agora a gente sabe quanto custa cada volta.
+intermissoes/corporativo/s07.rpy	286	co_qualidade	[player_name], confere minha anotação. Número errado em roteiro é pior que número nenhum.
+intermissoes/corporativo/s07.rpy	289	co_qualidade	Bateu. Registrado. Agora existe.
+intermissoes/corporativo/s07.rpy	291	co_qualidade	E agora você sobe e vai para casa. Eu prometi que ia descansar, mas hoje quem cumpre primeiro é você.
+intermissoes/corporativo/s07.rpy	293	co_qualidade	Obrigada. Sozinha, eu ia cronometrar e executar ao mesmo tempo. E ia errar um dos dois.
+intermissoes/corporativo/s08.rpy	20	co_mentora	Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem.
+intermissoes/corporativo/s08.rpy	26	co_mentora	Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo.
+intermissoes/corporativo/s08.rpy	40	co_dev	Duas grandes. Meia calabresa, meia marguerita. E uma de frango com catupiry para o [NOME_CO_LEGADO], que finge que não gosta.
+intermissoes/corporativo/s08.rpy	41	co_dev	Chega às onze. Fria à meia-noite. Tradição de sala de guerra, segundo a [NOME_CO_QUALIDADE].
+intermissoes/corporativo/s08.rpy	45	co_dev	Quinta vez. Eu sei. Cada vez eu acho uma vírgula que podia estar em outro lugar, e não mudo nada.
+intermissoes/corporativo/s08.rpy	46	co_dev	O ensaio passou. A reversão está testada. O roteiro está impresso.
+intermissoes/corporativo/s08.rpy	48	co_dev	Bora... Bora. Falei duas vezes para ver se acredito.
+intermissoes/corporativo/s08.rpy	51	co_dev	Você tá com cara de quem precisa de um cochilo antes. Tem um sofá na sala ao lado. Eu acordo você quando a pizza chegar.
+intermissoes/corporativo/s08.rpy	53	co_dev	Fica aí um pouco? Ler o script com alguém do lado é diferente. Parece menos script e mais plano.
+intermissoes/corporativo/s08.rpy	64	co_qualidade	Seis passos. Uma cópia para cada pessoa. A sua está aqui, com seu nome em cima.
+intermissoes/corporativo/s08.rpy	65	co_qualidade	Lê comigo o critério de parada da carga. Em voz alta, do jeito que está na RFC.
+intermissoes/corporativo/s08.rpy	67	co_qualidade	Isso. Nem uma palavra a mais, nem uma a menos.
+intermissoes/corporativo/s08.rpy	70	co_qualidade	Hoje à noite ninguém inventa nada. A gente lê, executa e registra.
+intermissoes/corporativo/s08.rpy	71	co_qualidade	Guarda a pergunta para a hora em que ela for necessária. Se ninguém precisar dela, melhor ainda.
+intermissoes/corporativo/s08.rpy	73	co_qualidade	Agora me ajuda a grampear o resto. Cinco cópias. Seis, com a da [NOME_CO_SUPERVISORA], que vai acompanhar por telefone.
+intermissoes/corporativo/s08.rpy	77	co_qualidade	E hoje você lê o roteiro, não digita. Quem está com sono confere. Quem dormiu executa.
+intermissoes/corporativo/s08.rpy	111	co_mentora	Come agora. Às duas da manhã, ninguém pensa direito com fome.
+intermissoes/corporativo/s08.rpy	113	co_mentora	E se der, cochila. Sofá da sala de reunião, uma hora. Alarme no celular, não na boa vontade.
+intermissoes/corporativo/s08.rpy	114	co_mentora	Vamos por partes, inclusive o jantar.
+intermissoes/corporativo/s08.rpy	116	co_mentora	Uma coisa que eu levei anos para entender.
+intermissoes/corporativo/s08.rpy	117	co_mentora	Em janela, a pessoa mais útil não é a que digita mais rápido. É a que lê o roteiro com calma.
+intermissoes/corporativo/s08.rpy	118	co_mentora	Quem digita olha para o terminal. Quem lê olha para o plano. As duas precisam estar na sala.
+intermissoes/corporativo/s08.rpy	120	co_mentora	Se alguém pular uma linha hoje, quero que você seja quem diz: espera, o passo é este.
+intermissoes/corporativo/s08.rpy	123	co_mentora	Principalmente hoje. Com a semana que você teve, ler com calma é o melhor que dá para fazer. E é muito.
+intermissoes/corporativo/s08.rpy	125	co_mentora	Agora termina o sanduíche. O resto, às onze e meia.
+intermissoes/corporativo/s08.rpy	147	co_legado	A última janela antes de março. Já fiz mais de cem. Essa eu quero lembrar direito.
+intermissoes/corporativo/s08.rpy	150	co_legado	Pus aqui, onde o próximo curioso vai procurar primeiro. O wiki é para quem já sabe o que procura. A estante é para quem chega.
+intermissoes/corporativo/s08.rpy	151	co_legado	Cada causo tem uma segunda pessoa. Se eu sumir amanhã, o SGC ainda tem com quem conversar.
+intermissoes/corporativo/s08.rpy	153	co_legado	Nossos causos ainda estão pela metade. Não tem problema. Até março dá tempo.
+intermissoes/corporativo/s08.rpy	154	co_legado	Eu trago o café, você traz o caderno.
+intermissoes/corporativo/s08.rpy	156	co_legado	Tenho uma pilha de causo que ninguém pediu ainda. Até março dá tempo, se você quiser ouvir.
+intermissoes/corporativo/s08.rpy	157	co_legado	Isso aí tem história. Muita. E quase nada está em papel.
+intermissoes/corporativo/s08.rpy	160	co_legado	Hoje a Tia Neide fica de plantão comigo. Ela não sabe que é a última vez.
+intermissoes/corporativo/s08.rpy	162	co_legado	Última janela com crachá. A próxima eu acompanho de casa, de pijama.

@@ -1,0 +1,352 @@
+rota_startup/st_01_chegada.rpy	30	st_mentora	Oi! [player_name], né? Eu sou a Tainá, head de produto. Boas-vindas à GranaGo!
+rota_startup/st_01_chegada.rpy	33	st_mentora	A gente é sete pessoas. Aqui todo mundo faz um pouco de tudo.
+rota_startup/st_01_chegada.rpy	34	st_mentora	Eu cuido do produto e dos requisitos, mas já respondi suporte, já escrevi texto de botão e já carreguei caixa na mudança.
+rota_startup/st_01_chegada.rpy	36	st_mentora	Bora conhecer o time? Começando por quem tem menos tempo.
+rota_startup/st_01_chegada.rpy	45	st_mentora	Esse é o Otávio, nosso CTO e cofundador. Aproveita agora, que daqui a dez minutos ele some em outra reunião.
+rota_startup/st_01_chegada.rpy	46	st_techlead	Prazer, [player_name]. Cuido da API, da infraestrutura e de tudo que guarda dado de alguém.
+rota_startup/st_01_chegada.rpy	50	st_techlead	Veja bem: aqui você vai ouvir muita ideia boa. Antes de construir qualquer uma, pergunta que caminho o dado faz. Isso já evita metade dos problemas.
+rota_startup/st_01_chegada.rpy	52	st_techlead	Agora me dão licença. Investidor não espera, e o café esfria.
+rota_startup/st_01_chegada.rpy	68	st_mentora	O Davi faz o app. Na prática, é com ele que você vai parear mais.
+rota_startup/st_01_chegada.rpy	69	st_mobile	Fala, [player_name]! Chegou na hora certa, o build acabou de passar.
+rota_startup/st_01_chegada.rpy	72	st_mobile	Esses três são meus celulares de teste: um top de linha, um médio e um que trava se você olhar torto.
+rota_startup/st_01_chegada.rpy	73	st_mobile	Se roda no mais barato, roda em qualquer um. É o que a maioria dos estudantes tem no bolso.
+rota_startup/st_01_chegada.rpy	81	st_mentora	E a Lorena cuida da qualidade e da pesquisa com usuários. Ela lê todas as avaliações das lojas. Todas mesmo.
+rota_startup/st_01_chegada.rpy	82	st_qualidade	Oi, [player_name], prazer. Desculpa a cara, tô no meio de uma avaliação de uma estrela.
+rota_startup/st_01_chegada.rpy	85	st_qualidade	Primeiro eu leio, segundo eu agrupo, terceiro eu trago para a equipe. E já aviso: minha pergunta favorita é “cadê a evidência?”.
+rota_startup/st_01_chegada.rpy	93	st_mentora	Davi, mostra o app? Melhor que qualquer apresentação.
+rota_startup/st_01_chegada.rpy	94	st_mobile	Bora. O GranaGo é simples: você lança um gasto, ele entra na lista do mês e o total sobe.
+rota_startup/st_01_chegada.rpy	99	st_mobile	Toca no mais, digita o valor, escolhe a categoria e salva. Uns cinco segundos.
+rota_startup/st_01_chegada.rpy	100	st_mobile	A tela da direita é um rascunho da Tainá. Ainda não existe no app. Hoje, se você lança errado, não tem como apagar.
+rota_startup/st_01_chegada.rpy	101	st_mentora	Ainda. Guarda essa palavra.
+rota_startup/st_01_chegada.rpy	110	st_qualidade	Agora a parte menos bonita. Separei duas avaliações reais do beta, de ontem.
+rota_startup/st_01_chegada.rpy	111	st_qualidade	Primeira, uma estrela: “Meu total está errado. Não sei mais quanto gastei.”
+rota_startup/st_01_chegada.rpy	112	st_qualidade	Segunda, duas estrelas: “Lancei o almoço duas vezes e não consigo apagar.”
+rota_startup/st_01_chegada.rpy	113	st_qualidade	Não são casos isolados. Essas duas queixas voltam toda semana, com outras palavras.
+rota_startup/st_01_chegada.rpy	122	st_mentora	Me conta: você confiaria num app que erra a sua conta? Pois é. Os números dizem a mesma coisa.
+rota_startup/st_01_chegada.rpy	125	st_mentora	Hoje são 800 estudantes no beta. A nota nas lojas está em 3,4.
+rota_startup/st_01_chegada.rpy	126	st_mentora	E esse é o número que me tira o sono: retenção de 30 dias. De cada cem estudantes que começam, quantos ainda lançam gasto um mês depois.
+rota_startup/st_01_chegada.rpy	127	st_mentora	Era 40%%. Agora está em 22%%.
+rota_startup/st_01_chegada.rpy	129	st_mentora	Download a gente consegue com anúncio. Gente voltando a usar, só se o app ajudar de verdade.
+rota_startup/st_01_chegada.rpy	137	st_mentora	Agora o desafio. Daqui a oito semanas começa o semestre. Os calouros chegam, procuram um jeito de controlar a bolsa, e quem estiver nas lojas ganha essa turma.
+rota_startup/st_01_chegada.rpy	138	st_mentora	A gente precisa publicar a versão 1.0 antes disso. E, na mesma semana, o Vinícius, nosso CEO, apresenta a GranaGo no demo day da Aceleradora Maré, para investidores.
+rota_startup/st_01_chegada.rpy	141	st_mobile	Oito semanas, sete pessoas e um celular que trava. Tranquilo.
+rota_startup/st_01_chegada.rpy	142	st_mobile	O app é Go. O celular é que ainda tá no loading.
+rota_startup/st_01_chegada.rpy	144	st_mentora	Ignora o Davi. Ou não, às vezes ele acerta.
+rota_startup/st_01_chegada.rpy	148	st_mentora	E você, [player_name]? O que mais chamou sua atenção até agora?
+rota_startup/st_01_chegada.rpy	151	st_mentora	Começou pelo lugar certo.
+rota_startup/st_01_chegada.rpy	152	st_mentora	Cada avaliação daquelas é uma pessoa que tentou fazer alguma coisa e não conseguiu. Nosso trabalho é descobrir o quê.
+rota_startup/st_01_chegada.rpy	156	st_mobile	Pô, falou minha língua!
+rota_startup/st_01_chegada.rpy	158	st_mobile	Essa pasta de testes aqui tá pedindo ajuda. Depois a gente olha junto.
+rota_startup/st_01_chegada.rpy	164	st_techlead	Fazendo menos coisas, mas direito.
+rota_startup/st_01_chegada.rpy	165	st_techlead	Em 2009 eu tentei fazer tudo ao mesmo tempo e derrubei um banco de dados numa sexta. Desde então, escolho.
+rota_startup/st_01_chegada.rpy	172	st_mobile	Já te mandei o convite do repositório. E instala o beta no seu celular. Melhor teste que existe é usar no dia a dia.
+rota_startup/st_01_chegada.rpy	175	st_mentora	Lança tudo que gastar essa semana. E se algo estranho acontecer, anota: hora, lugar e o que você fez. Isso vale ouro.
+rota_startup/st_01_chegada.rpy	176	st_mentora	Quarta tem reunião com o time inteiro. Até lá, explora o app e lê as avaliações com a Lorena.
+rota_startup/st_01_chegada.rpy	178	st_mentora	E dá uma volta antes de sentar. A parede de vidro é o nosso mural de pedidos, e os celulares do Davi não mordem.
+rota_startup/st_01_chegada.rpy	192	st_mobile	Sentiu o atraso no mais velho? Se fica bom nele, fica bom em qualquer um.
+rota_startup/st_01_chegada.rpy	198	st_mentora	Viu a parede, né? Ninguém tem coragem de tirar um post-it dali. Logo, logo a gente vai ter que escolher.
+rota_startup/st_02_reuniao_ciclo.rpy	17	st_ceo	Pessoal, dois minutos, prometo! [player_name], né? Vinícius, CEO. Boas-vindas à revolução do trocado!
+rota_startup/st_02_reuniao_ciclo.rpy	18	st_ceo	Notícia quente: o fundo da Maré quer ver tração no demo day. Tração! Gente usando, gente voltando, gráfico subindo.
+rota_startup/st_02_reuniao_ciclo.rpy	20	st_ceo	Eu era bolsista, sabia? Contava moeda no fim do mês. Esse app é o que eu queria ter tido. Então bora fazer ele voar!
+rota_startup/st_02_reuniao_ciclo.rpy	23	st_ceo	É o investidor. Tainá, conduz? Depois me conta tudo!
+rota_startup/st_02_reuniao_ciclo.rpy	36	st_mobile	Duas vezes “tração” em dois minutos. Ganhei a aposta, Lorena.
+rota_startup/st_02_reuniao_ciclo.rpy	39	st_mentora	Ele quer o bem dos estudantes, viu? Só fala em pitch. A gente traduz.
+rota_startup/st_02_reuniao_ciclo.rpy	48	st_mentora	Na faculdade você deve ter visto isso como um projeto longo, uma etapa depois da outra. Aqui o ciclo é o mesmo.
+rota_startup/st_02_reuniao_ciclo.rpy	49	st_mentora	Ele não some, ele encolhe. Cada volta dura uma semana.
+rota_startup/st_02_reuniao_ciclo.rpy	51	st_mentora	Segunda a gente decide o que entra. Na sexta, alguma coisa já está na mão de estudante, ou pelo menos num teste com alguém de verdade.
+rota_startup/st_02_reuniao_ciclo.rpy	60	st_mentora	Esse é o nosso quadro. Cinco colunas: descoberta, pronto para desenvolver, fazendo, revisão e pronto.
+rota_startup/st_02_reuniao_ciclo.rpy	61	st_mentora	Repara no limite da coluna Fazendo: no máximo duas tarefas por pessoa. Quer puxar a terceira? Primeiro termina uma ou pede ajuda.
+rota_startup/st_02_reuniao_ciclo.rpy	62	st_mobile	Esse limite já me salvou de mim mesmo. Eu abro seis coisas e não fecho nenhuma.
+rota_startup/st_02_reuniao_ciclo.rpy	63	st_mentora	Do Scrum a gente pegou só três rituais: planejamento na segunda, uma conversa de dez minutos todo dia, em pé, e revisão na sexta, mostrando o que ficou pronto.
+rota_startup/st_02_reuniao_ciclo.rpy	64	st_mentora	O resto a gente deixou na prateleira. Somos sete. Ritual demais come o tempo de quem constrói.
+rota_startup/st_02_reuniao_ciclo.rpy	74	st_techlead	Deixa eu pôr um pé no freio. Startup tem fama de pular etapa: especificação nunca, teste depois.
+rota_startup/st_02_reuniao_ciclo.rpy	75	st_techlead	Veja bem: cozinha de restaurante pequeno também lava a panela. Só lava menos panelas.
+rota_startup/st_02_reuniao_ciclo.rpy	76	st_techlead	MVP não é desculpa para pular etapa. É para fazer cada etapa menor.
+rota_startup/st_02_reuniao_ciclo.rpy	81	st_mobile	E tem um detalhe que pega todo mundo que vem de web: app não é site.
+rota_startup/st_02_reuniao_ciclo.rpy	82	st_mobile	Cada versão passa pela revisão da Apple e do Google. Pode levar horas, pode levar dias. Depois, cada pessoa ainda precisa atualizar.
+rota_startup/st_02_reuniao_ciclo.rpy	83	st_mobile	Mano, não dá para dar F5 no celular de 800 pessoas. Se sair bug, ele fica lá até a próxima versão passar na loja.
+rota_startup/st_02_reuniao_ciclo.rpy	90	st_qualidade	E o ciclo só termina quando a gente mede.
+rota_startup/st_02_reuniao_ciclo.rpy	91	st_qualidade	Primeiro: lançou. Segundo: o estudante voltou a usar? Terceiro: ele confiou no total? Sem essas respostas, a gente só publicou. Não aprendeu nada.
+rota_startup/st_02_reuniao_ciclo.rpy	97	st_mentora	[player_name], todo mundo aqui fala MVP o tempo todo. Quero saber o que você entende por isso.
+rota_startup/st_02_reuniao_ciclo.rpy	101	st_mentora	Para a equipe, o que é um MVP?
+rota_startup/st_02_reuniao_ciclo.rpy	104	st_mentora	Isso. O “mínimo” é sobre escopo, não sobre qualidade.
+rota_startup/st_02_reuniao_ciclo.rpy	105	st_mentora	Um app que só lança gasto e mostra o total, mas mostra o total certo, já ensina muita coisa. Um app com vinte telas e o total errado não ensina nada.
+rota_startup/st_02_reuniao_ciclo.rpy	108	st_techlead	Aí a gente entrega tudo meio quebrado e não sabe qual parte falhou. Foi assim que nasceu o total errado.
+rota_startup/st_02_reuniao_ciclo.rpy	109	st_techlead	E o estudante não sabe que é MVP. Ele só sabe que a conta dele não bate. A nota 3,4 vem daí.
+rota_startup/st_02_reuniao_ciclo.rpy	113	st_qualidade	Protótipo sem usuário não mede nada. No demo day vão perguntar quem usa e quem voltou.
+rota_startup/st_02_reuniao_ciclo.rpy	114	st_qualidade	E tela bonita não conserta o total errado de ninguém.
+rota_startup/st_02_reuniao_ciclo.rpy	120	st_mentora	Junta o que eles disseram. O que sobra?
+rota_startup/st_02_reuniao_ciclo.rpy	122	st_mentora	Exato. Pensa no total do mês.
+rota_startup/st_02_reuniao_ciclo.rpy	123	st_mentora	Um MVP que só lança gasto e mostra o total certo já responde a pergunta que importa: o estudante confia e volta a usar? Isso a gente mede.
+rota_startup/st_02_reuniao_ciclo.rpy	124	st_mentora	Medalha e tela bonita podem vir depois, se os dados pedirem.
+rota_startup/st_02_reuniao_ciclo.rpy	126	st_mentora	Anota aí: ciclo inteiro, em voltas curtas. MVP pequeno no escopo, não na qualidade. E, em app, cada volta ainda passa pela loja.
+rota_startup/st_02_reuniao_ciclo.rpy	134	st_mentora	Última pergunta, essa sem resposta certa. Como você prefere aprender por aqui?
+rota_startup/st_02_reuniao_ciclo.rpy	137	st_mobile	Fechou! Amanhã a gente pareia. Eu dirijo, você navega, depois troca.
+rota_startup/st_02_reuniao_ciclo.rpy	140	st_mentora	Bom. Anota tudo e me traz as dúvidas no fim do dia. Dúvida anotada não se perde.
+rota_startup/st_02_reuniao_ciclo.rpy	143	st_qualidade	Oxe, gostei. Quando eu for observar estudante usando o app, te chamo. Você vai ver coisa que nenhuma reunião mostra.
+rota_startup/st_02_reuniao_ciclo.rpy	150	st_mentora	Por hoje é isso. Segunda tem planejamento, e a coluna de descoberta está cheia de pergunta sem resposta.
+rota_startup/st_03_casa_sem1.rpy	65	st_mentora	(mensagem) Oi, [player_name]! Primeira semana fechada. Segunda de manhã a gente prepara a entrevista com a Bia, uma estudante que usa o beta desde o começo, e com o Vinícius.
+rota_startup/st_03_casa_sem1.rpy	67	st_mentora	(mensagem) Sério? Então você já sentiu na pele o que a gente leu nas avaliações. Guarda essa anotação, segunda ela vai ser útil. Bom descanso!
+rota_startup/st_03_casa_sem1.rpy	86	npc_roommate	E aí, [player_name]! Sobreviveu à primeira semana na startup?
+rota_startup/st_03_casa_sem1.rpy	92	npc_roommate	Por isso eu controlo tudo numa planilha. App nenhum acerta. Na planilha, se der errado, pelo menos o erro é meu.
+rota_startup/st_04_preparacao.rpy	27	st_qualidade	Bom dia, [player_name]! Juntei tudo o que o beta mandou até agora: avaliações da loja e mensagens do suporte. São 37.
+rota_startup/st_04_preparacao.rpy	28	st_qualidade	Primeiro: 14 falam de total errado. Segundo: 9 dizem que não conseguem apagar um gasto. Terceiro: 6 pedem para conectar o banco. E 3 querem modo escuro.
+rota_startup/st_04_preparacao.rpy	29	st_qualidade	Oxe, o modo escuro sempre aparece. Mas reparou no tamanho dos dois primeiros montinhos?
+rota_startup/st_04_preparacao.rpy	35	st_mentora	Bom dia, gente! Olha só essa parede. Só de bater o olho já dá pra ver onde dói.
+rota_startup/st_04_preparacao.rpy	36	st_mentora	[player_name], hoje à tarde tem a entrevista. Vai ser conjunta: a [NOME_ST_ESTUDANTE], que usa o app todo dia, e o [NOME_ST_CEO], que decide o que vai para o demo day.
+rota_startup/st_04_preparacao.rpy	38	st_mentora	Já te aviso: os dois vão discordar. Faz parte. A gente não está lá para escolher um lado, e sim para entender o que cada um precisa.
+rota_startup/st_04_preparacao.rpy	41	st_mentora	E outra coisa. Entrevista é uma técnica entre várias. Essas avaliações contam, o painel de métricas conta, ver alguém usando o app no bandejão também conta.
+rota_startup/st_04_preparacao.rpy	43	st_qualidade	Cada fonte mostra um pedaço. A avaliação diz o que irritou. A métrica diz quantos foram embora. A conversa diz por quê.
+rota_startup/st_04_preparacao.rpy	51	st_qualidade	Oxe! Aconteceu com você também? Então é mais uma evidência. E com horário e lugar, que é o que quase nenhuma avaliação traz.
+rota_startup/st_04_preparacao.rpy	59	st_mentora	Viu? Você já é fonte de dado. Agora bora montar o roteiro da tarde.
+rota_startup/st_04_preparacao.rpy	77	st_mentora	Isso. Os dados dizem onde cavar; a conversa diz por quê.
+rota_startup/st_04_preparacao.rpy	78	st_mentora	Se a [NOME_ST_ESTUDANTE] contar algo que bate com os post-its, ótimo. Se trouxer outra coisa, a gente vai atrás.
+rota_startup/st_04_preparacao.rpy	83	st_qualidade	Eles vão opinar sobre o seu desenho, não sobre o problema deles. A conversa fica presa na sua ideia.
+rota_startup/st_04_preparacao.rpy	84	st_qualidade	E se o desenho resolver a coisa errada, a gente só descobre depois de construir.
+rota_startup/st_04_preparacao.rpy	88	st_mentora	Agora sim. Desenho vem depois, quando a gente souber o que ele precisa resolver.
+rota_startup/st_04_preparacao.rpy	92	st_mentora	Todo mundo responde sim para tudo. Saímos com 20 prioridades e nenhuma razão.
+rota_startup/st_04_preparacao.rpy	93	st_mentora	Pergunta de sim ou não fecha a conversa. A gente quer que ela abra.
+rota_startup/st_04_preparacao.rpy	97	st_mentora	Perfeito. Com uma história de verdade, os números ganham sentido.
+rota_startup/st_04_preparacao.rpy	119	st_mentora	Ah, obrigada! Sem açúcar, por favor. Quem trabalhou em atendimento de banco aprende a tomar café de qualquer jeito.
+rota_startup/st_04_preparacao.rpy	124	st_qualidade	Uma estudante que desinstalou porque achou que tinha perdido dinheiro. Ela não tinha perdido nada. O app é que mostrou o gasto duas vezes.
+rota_startup/st_04_preparacao.rpy	125	st_qualidade	Mas, para ela, o susto foi real. Essa eu leio toda vez que alguém diz que é só um detalhe.
+rota_startup/st_04_preparacao.rpy	128	st_mentora	Concentração também vale. Só não esquece de beber água antes da tarde.
+rota_startup/st_04_preparacao.rpy	131	st_mentora	Bora almoçar cedo. Às duas a [NOME_ST_ESTUDANTE] chega do campus, e ela tem monitoria logo depois.
+rota_startup/st_05_entrevista.rpy	16	st_mentora	Lembra: a gente pergunta mais e fala menos. Se der silêncio, deixa o silêncio trabalhar.
+rota_startup/st_05_entrevista.rpy	24	st_estudante	Oi, gente. Desculpa a correria, saí agora da aula de Cálculo. Tenho até umas três e meia.
+rota_startup/st_05_entrevista.rpy	26	st_mentora	Imagina, [NOME_ST_ESTUDANTE]! Obrigada por vir. [player_name] chegou na equipe semana passada e vai conduzir a conversa comigo.
+rota_startup/st_05_entrevista.rpy	27	st_estudante	Prazer. Já aviso: eu sou chata com esse app. Uso todo dia.
+rota_startup/st_05_entrevista.rpy	29	st_mentora	Melhor ainda. É de gente assim que a gente precisa.
+rota_startup/st_05_entrevista.rpy	42	st_ceo	Fechado, falamos quinta! ... Pronto, desculpa. Fundo de investimento não dorme.
+rota_startup/st_05_entrevista.rpy	44	st_ceo	Olha, vou direto: precisamos de um jeito fácil de controlar os gastos. E que impressione no demo day!
+rota_startup/st_05_entrevista.rpy	57	st_estudante	Posso. Foi semana passada, inclusive.
+rota_startup/st_05_entrevista.rpy	61	st_estudante	Hum... modo escuro, acho?
+rota_startup/st_05_entrevista.rpy	63	st_mentora	(baixinho) Essa pergunta oferece duas soluções prontas. A [NOME_ST_ESTUDANTE] escolhe uma e a gente não descobre o que dói.
+rota_startup/st_05_entrevista.rpy	67	st_estudante	Ah, isso eu conto. Foi semana passada.
+rota_startup/st_05_entrevista.rpy	71	st_estudante	Acho que sim, né?
+rota_startup/st_05_entrevista.rpy	73	st_mentora	(baixinho) Ela pode dizer sim por educação. Menos botões é uma hipótese nossa, não um relato dela.
+rota_startup/st_05_entrevista.rpy	77	st_estudante	Tá. Então deixa eu contar o que aconteceu semana passada.
+rota_startup/st_05_entrevista.rpy	82	st_estudante	Tipo assim: eu estava no ônibus, voltando do campus. Lancei o almoço, R$ 20, que foi o prato feito do restaurante perto do bloco.
+rota_startup/st_05_entrevista.rpy	83	st_estudante	A internet caiu. Ficou aquela rodinha girando. Eu toquei em Salvar de novo.
+rota_startup/st_05_entrevista.rpy	84	st_estudante	Quando o sinal voltou, o almoço estava lá duas vezes. O total ficou R$ 20 acima.
+rota_startup/st_05_entrevista.rpy	88	st_estudante	Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.
+rota_startup/st_05_entrevista.rpy	92	st_mentora	(baixinho) Agora a gente sabe quem, o quê e qual consequência.
+rota_startup/st_05_entrevista.rpy	98	st_estudante	Se fosse fácil, isso não acontecia.
+rota_startup/st_05_entrevista.rpy	105	st_estudante	Naquela hora? Apagar o almoço repetido, sem medo de apagar o certo. E ver o total voltar ao normal.
+rota_startup/st_05_entrevista.rpy	107	st_mentora	Isso já dá para escrever e para testar. \"Fácil\" sozinho, não.
+rota_startup/st_05_entrevista.rpy	112	st_mentora	(baixinho) [NOME_ST_MOBILE] vai entender uma coisa, [NOME_ST_QUALIDADE] outra e a [NOME_ST_ESTUDANTE] uma terceira. Ninguém consegue testar \"fácil\".
+rota_startup/st_05_entrevista.rpy	116	st_estudante	Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora.
+rota_startup/st_05_entrevista.rpy	118	st_mentora	Boa. Essa regra resolve uma parte. Se o botão vai ser fácil de achar, a gente só confirma vendo gente de verdade usando.
+rota_startup/st_05_entrevista.rpy	123	st_mentora	(baixinho) Tá, e o que a Bia tem que conseguir fazer no aplicativo pra gente dizer que ficou fácil?
+rota_startup/st_05_entrevista.rpy	127	st_estudante	Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora.
+rota_startup/st_05_entrevista.rpy	129	st_mentora	Boa. Essa regra resolve uma parte. Se o botão vai ser fácil de achar, a gente só confirma vendo gente de verdade usando.
+rota_startup/st_05_entrevista.rpy	135	st_estudante	É isso. Simples assim.
+rota_startup/st_05_entrevista.rpy	141	st_ceo	Concordo que tem que funcionar. Mas, pra mim, fácil de verdade é nem precisar lançar nada!
+rota_startup/st_05_entrevista.rpy	143	st_ceo	A gente importa os gastos direto do banco, via Open Finance. E coloca medalhas para engajar. Investidor ama engajamento.
+rota_startup/st_05_entrevista.rpy	146	st_estudante	Com todo respeito, eu não dou acesso ao meu banco para um app que erra o total.
+rota_startup/st_05_entrevista.rpy	147	st_estudante	E medalha não paga almoço.
+rota_startup/st_05_entrevista.rpy	148	st_ceo	Mas pensa na praticidade...
+rota_startup/st_05_entrevista.rpy	164	st_estudante	...
+rota_startup/st_05_entrevista.rpy	166	st_mentora	Espera. Se a gente não ouvir a [NOME_ST_ESTUDANTE], quem mais vai largar o app pelo mesmo motivo? E a retenção, [NOME_ST_CEO]?
+rota_startup/st_05_entrevista.rpy	175	st_ceo	Descartar? Assim, sem conversar?
+rota_startup/st_05_entrevista.rpy	177	st_mentora	A vontade de não lançar tudo à mão é real, e o [NOME_ST_CEO] vai trazer o pedido de volta mais forte. Descartar não resolve.
+rota_startup/st_05_entrevista.rpy	185	st_estudante	Eu quero abrir o app e confiar no número. Saber quanto sobra até a bolsa cair.
+rota_startup/st_05_entrevista.rpy	186	st_ceo	Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...
+rota_startup/st_05_entrevista.rpy	189	st_mentora	Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.
+rota_startup/st_05_entrevista.rpy	191	st_ceo	Retenção. É exatamente o que o fundo vai perguntar.
+rota_startup/st_05_entrevista.rpy	194	st_ceo	Vou abrir o jogo: a retenção de 30 dias está em 22%%. Era 40. É isso que me tira o sono.
+rota_startup/st_05_entrevista.rpy	195	st_estudante	Égua. Então não sou só eu.
+rota_startup/st_05_entrevista.rpy	200	st_mentora	Ninguém perdeu nada aqui. Um pedido virou prioridade e o outro virou pergunta que a gente vai responder com calma.
+rota_startup/st_05_entrevista.rpy	204	st_estudante	Preciso ir, que a monitoria começa às quatro. Mas olha, foi a primeira vez que alguém do app me perguntou o que aconteceu, e não o que eu queria.
+rota_startup/st_05_entrevista.rpy	205	st_estudante	Anota meu número. Se precisar conferir alguma coisa, me chama.
+rota_startup/st_05_entrevista.rpy	208	st_ceo	O meu também, [player_name]! Se eu estiver pedindo coisa demais, me diz o que vai atrasar. Eu escuto.
+rota_startup/st_05_entrevista.rpy	218	st_mentora	Viu? Duas vozes, um app. Bora passar isso a limpo enquanto está fresco.
+rota_startup/st_06_classificacao.rpy	19	st_mentora	Bora organizar isso. Quatro colunas.
+rota_startup/st_06_classificacao.rpy	25	st_mentora	Funcional é o que o app faz. Não funcional é como ele faz: rapidez, segurança, acessibilidade. Restrição é regra que vem de fora e a gente não escolhe. E ideia a validar é aposta, ainda sem evidência.
+rota_startup/st_06_classificacao.rpy	30	st_qualidade	E tem um motivo prático para separar, [player_name]. Cada tipo vira um teste diferente.
+rota_startup/st_06_classificacao.rpy	31	st_qualidade	Primeiro: funcional se testa executando. Segundo: não funcional se mede. Terceiro: restrição se confere com a regra externa. Quarto: ideia se valida com usuários.
+rota_startup/st_06_classificacao.rpy	32	st_qualidade	Se o post-it vai para a coluna errada, a gente testa do jeito errado. E passa achando que está tudo certo.
+rota_startup/st_06_classificacao.rpy	46	st_qualidade	Isso. Eu testo tocando em Excluir, confirmando e olhando a lista e o total.
+rota_startup/st_06_classificacao.rpy	51	st_qualidade	Quando você exclui, o gasto some e o total muda. Eu testo fazendo isso. Se fosse não funcional, eu ia medir tempo, ou quanta gente o app aguenta.
+rota_startup/st_06_classificacao.rpy	55	st_qualidade	Funcional, então. Aí o teste é executar: excluir, confirmar e conferir se o gasto saiu e o total mudou.
+rota_startup/st_06_classificacao.rpy	60	st_mentora	Já temos um episódio e nove avaliações. Isso é necessidade confirmada.
+rota_startup/st_06_classificacao.rpy	65	st_qualidade	Funcional. A [NOME_ST_ESTUDANTE] contou o que aconteceu, com valor e tudo. Ideia a validar é pro que ninguém contou ainda.
+rota_startup/st_06_classificacao.rpy	78	st_qualidade	Oxe, já veio com a medida! Com isso eu monto o teste amanhã.
+rota_startup/st_06_classificacao.rpy	83	st_qualidade	A lista existir é funcional. A velocidade é uma qualidade, e qualidade se mede.
+rota_startup/st_06_classificacao.rpy	87	st_qualidade	Não funcional. E escreve o número junto: até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Sem número, não tem como medir.
+rota_startup/st_06_classificacao.rpy	92	st_qualidade	[NOME_ST_MOBILE] vai achar rápido no celular dele, de topo de linha. A [NOME_ST_ESTUDANTE], com o celular de 2019, não.
+rota_startup/st_06_classificacao.rpy	96	st_qualidade	A coluna estava certa; faltava a medida. Até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Agora dá para medir.
+rota_startup/st_06_classificacao.rpy	111	st_mentora	Exato. E a gente cola três post-its de restrição do lado, ligados por uma seta. Assim ninguém esquece do que essa ideia depende.
+rota_startup/st_06_classificacao.rpy	116	st_mentora	Ninguém contou um episódio sobre isso ainda, e depende de um parceiro autorizado. Se virar obrigatório agora, ocupa o espaço da exclusão segura.
+rota_startup/st_06_classificacao.rpy	121	st_qualidade	Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Ideia se testa conversando com estudante, não com código.
+rota_startup/st_06_classificacao.rpy	126	st_mentora	A [NOME_ST_ESTUDANTE] não quer agora, com o total errado. A vontade de digitar menos aparece em seis avaliações. Fica como hipótese.
+rota_startup/st_06_classificacao.rpy	131	st_qualidade	Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Fica na parede até a gente ter evidência para um lado ou para o outro.
+rota_startup/st_06_classificacao.rpy	154	st_qualidade	Estou lendo suas anotações da entrevista. Estão boas. Só uma coisa aqui me pegou.
+rota_startup/st_06_classificacao.rpy	155	st_qualidade	\"[NOME_ST_ESTUDANTE] achou confuso.\"
+rota_startup/st_06_classificacao.rpy	157	st_qualidade	Confuso onde? Em qual passo? \"Confuso\" não é defeito, é uma sensação. Eu não consigo testar uma sensação.
+rota_startup/st_06_classificacao.rpy	166	st_qualidade	Claro. Eu volto ao que ela contou e escrevo só o que dá para ver acontecendo.
+rota_startup/st_06_classificacao.rpy	169	st_qualidade	Viu? Agora tem um lugar, uma ação e o que deu errado.
+rota_startup/st_06_classificacao.rpy	175	st_mentora	(da mesa ao lado) Pode e deve. Voltar ao stakeholder é parte do trabalho.
+rota_startup/st_06_classificacao.rpy	180	st_estudante	(mensagem) Foi na lista. Eu arrastei o gasto pro lado, segurei o dedo em cima, e nada. Não achei onde apagar.
+rota_startup/st_06_classificacao.rpy	190	st_qualidade	Daqui a três semanas ninguém lembra. Anotação é memória da equipe.
+rota_startup/st_06_classificacao.rpy	192	st_qualidade	Pelo que você contou da entrevista, dá para escrever assim:
+rota_startup/st_06_classificacao.rpy	204	st_mentora	Olha que bonito. De um lado, o que é necessidade confirmada. Do outro, o que ainda é aposta.
+rota_startup/st_06_classificacao.rpy	206	st_qualidade	E cada coluna já diz como a gente vai testar. É isso que eu queria ver.
+rota_startup/st_06_classificacao.rpy	208	st_mentora	Amanhã o [NOME_ST_TECHLEAD] passa aqui para olhar as restrições. LGPD é com ele.
+rota_startup/st_07_social.rpy	17	st_mobile	Bora descer? O café do térreo tira o pão de queijo do forno às cinco e meia. Quem chega primeiro pega o quentinho.
+rota_startup/st_07_social.rpy	22	st_qualidade	Eu vou junto. Li avaliação o dia inteiro, preciso de comida e de gente.
+rota_startup/st_07_social.rpy	47	st_mobile	Pô, foi aos 17. Uma calculadora de nota: você botava as provas e ela dizia quanto faltava para passar.
+rota_startup/st_07_social.rpy	48	st_mobile	Três colegas usaram. Três! E um deles achou um bug no primeiro dia: se a prova valia zero, o app travava.
+rota_startup/st_07_social.rpy	50	st_mobile	Foi ali que eu entendi que usuário sempre acha o caminho que você não testou. Até hoje.
+rota_startup/st_07_social.rpy	51	st_qualidade	No meu caso, o primeiro sistema que eu testei foi uma pilha de redação. Eu era professora de Português antes.
+rota_startup/st_07_social.rpy	56	st_qualidade	Eu dava aula de Português em Campina Grande. Corrigia umas oitenta redações por semana.
+rota_startup/st_07_social.rpy	57	st_qualidade	E corrigir redação ensina a ler requisito, sabia? Primeiro: a frase diz o que parece dizer? Segundo: dá para entender de dois jeitos? Terceiro: tem prova do que está afirmando?
+rota_startup/st_07_social.rpy	59	st_qualidade	Quando vi um documento de requisitos pela primeira vez, pensei: oxe, é uma redação com consequência.
+rota_startup/st_07_social.rpy	60	st_mobile	E eu, que fiz meu primeiro app aos 17 sem ler nada disso. Uma calculadora de nota. Três usuários.
+rota_startup/st_07_social.rpy	65	st_mobile	Mano, o que pede para atualizar toda vez que eu abro. Eu só queria ver o saldo!
+rota_startup/st_07_social.rpy	66	st_qualidade	O meu esconde o extrato atrás de três menus. Toda vez eu acho que mudaram de lugar.
+rota_startup/st_07_social.rpy	69	st_qualidade	Mas repara: tudo o que a gente acabou de falar é requisito. Reclamação é requisito disfarçado.
+rota_startup/st_07_social.rpy	70	st_mobile	Isso me lembra meu primeiro app, aos 17: uma calculadora de nota. Três usuários. A primeira reclamação virou a primeira correção.
+rota_startup/st_07_social.rpy	74	st_mobile	Falando em bug, amanhã eu abro um PR. Pequeno, prometo.
+rota_startup/st_07_social.rpy	75	st_qualidade	Pequeno de verdade?
+rota_startup/st_07_social.rpy	77	st_mobile	Pequeno de verdade! PR pequeno é PR revisado. PR gigante é PR aprovado sem ler.
+rota_startup/st_07_social.rpy	78	st_qualidade	Anota essa, [player_name]. Ele mesmo vai esquecer daqui a duas semanas.
+rota_startup/st_07_social.rpy	82	st_mobile	Outra coisa que aprendi aqui: testo também no celular mais barato da loja. É nele que os engasgos aparecem primeiro.
+rota_startup/st_07_social.rpy	83	st_mobile	O meu celular é rápido demais. Ele mente para mim.
+rota_startup/st_07_social.rpy	85	st_qualidade	A [NOME_ST_ESTUDANTE] usa um de 2019. É nele que a gente tem que pensar.
+rota_startup/st_07_social.rpy	90	st_qualidade	E vocês, vão descansar no fim de semana? Startup tem esse costume ruim de achar que sábado é dia útil.
+rota_startup/st_07_social.rpy	91	st_mobile	Sábado tem partida online. Isso conta como descanso, né?
+rota_startup/st_07_social.rpy	92	st_qualidade	Depende de quanto você grita no microfone.
+rota_startup/st_07_social.rpy	93	st_qualidade	Ah, mês que vem eu faço um teste de usabilidade com calouros. Cinco estudantes usando o app na minha frente, sem eu ajudar.
+rota_startup/st_07_social.rpy	94	st_mobile	E sábado, a partida. Tem vaga no time, [player_name].
+rota_startup/st_07_social.rpy	102	st_qualidade	Oba! Só tem uma regra: a gente não ajuda. Nem um dedinho apontando. O silêncio dói, mas ensina.
+rota_startup/st_07_social.rpy	108	st_mobile	Fechou! Te mando o link. Aviso: eu sou péssimo, mas falo muito.
+rota_startup/st_07_social.rpy	112	st_mobile	Justo. Descanso também entra na sprint.
+rota_startup/st_07_social.rpy	113	st_qualidade	Melhor resposta da mesa, inclusive.
+rota_startup/st_07_social.rpy	124	st_mobile	Bora? Amanhã tem conversa diária às dez, e eu quero chegar antes do café acabar.
+rota_startup/st_07_social.rpy	125	st_qualidade	Até amanhã, [player_name]. Obrigada pela companhia.
+rota_startup/st_08_casa_sem2.rpy	48	st_estudante	(mensagem) Lembra do caderno que você viu hoje? Achei a página do almoço duplicado.
+rota_startup/st_08_casa_sem2.rpy	50	st_estudante	(mensagem) Oi! Lembrei de uma coisa depois da entrevista. Olha isso.
+rota_startup/st_08_casa_sem2.rpy	52	st_estudante	(mensagem) É aqui que eu confiro quando o app erra. Toda noite. Minha colega de república faz igual.
+rota_startup/st_08_casa_sem2.rpy	63	st_techlead	(mensagem) Boa noite, [player_name]. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel.
+rota_startup/st_08_casa_sem2.rpy	64	st_techlead	(mensagem) Veja bem: fiquei curioso. Você lembra o horário exato? Se tiver, quero cruzar com os registros do servidor.
+rota_startup/st_08_casa_sem2.rpy	69	st_techlead	(mensagem) Perfeito. Com horário, um bug deixa de ser fantasma. Vou cruzar com os registros e te chamo quando tiver uma resposta.
+rota_startup/st_09_historias.rpy	23	st_mentora	Bom dia, [player_name]! Bora transformar aquele post-it em trabalho de verdade?
+rota_startup/st_09_historias.rpy	24	st_mentora	Aqui cada cartão do Kanban é uma história de usuário. Uma frase curta: quem precisa, o que quer fazer e para quê.
+rota_startup/st_09_historias.rpy	25	st_mentora	Embaixo vão os critérios de aceitação. É com eles que a Lorena vai dizer se o cartão ficou pronto.
+rota_startup/st_09_historias.rpy	29	st_mobile	E é com eles que eu não invento moda. Bom dia, gente!
+rota_startup/st_09_historias.rpy	30	st_mentora	Quando o fluxo tem muitos caminhos, a gente escreve o caso de uso completo, com os desvios. Pra excluir um gasto, a história e os critérios dão conta.
+rota_startup/st_09_historias.rpy	35	st_mentora	Antes do cartão, um aquecimento. Na sexta, o Vinícius colou isso no quadro de ideias.
+rota_startup/st_09_historias.rpy	38	st_mobile	Pô, parece ótimo.
+rota_startup/st_09_historias.rpy	40	st_mentora	Parece. Agora tenta escrever o teste. Marca as palavras que cada um aqui leria de um jeito.
+rota_startup/st_09_historias.rpy	44	st_mentora	Agora o Vinícius lê e reconhece o pedido dele. E a Lorena consegue testar cada pedaço.
+rota_startup/st_09_historias.rpy	45	st_mobile	\"Rapidamente\" era minha palavra favorita. Era.
+rota_startup/st_09_historias.rpy	49	st_mentora	Rabisquei três versões do cartão no fim de semana. Me diz qual vai para o quadro.
+rota_startup/st_09_historias.rpy	56	st_mentora	Essa. Tem a pessoa, a ação e o motivo. Se amanhã aparecer outro cartão disputando a vaga, a gente compara pelo \"para quê\".
+rota_startup/st_09_historias.rpy	60	st_mentora	Essa descreve uma tela, não uma pessoa. E sem o \"para quê\", ninguém sabe dizer se ela vale mais que outro cartão.
+rota_startup/st_09_historias.rpy	65	st_mentora	Isso. \"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\" Agora dá para priorizar.
+rota_startup/st_09_historias.rpy	69	st_mentora	Isso é um épico do tamanho do app inteiro. Não cabe numa semana e não tem como testar. Lembra o que a Bia ensinou sobre \"fácil\"?
+rota_startup/st_09_historias.rpy	74	st_mentora	Isso. \"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\" Cabe numa semana e dá para conferir.
+rota_startup/st_09_historias.rpy	80	st_mobile	Agora a parte que me interessa. Como eu sei que terminei?
+rota_startup/st_09_historias.rpy	87	st_mobile	Pô, esse eu consigo transformar em teste quase do jeito que está. Cem, exclui vinte, sobra oitenta.
+rota_startup/st_09_historias.rpy	88	st_mentora	Dado, quando, então. Situação inicial com número, a ação e um resultado que qualquer pessoa confere.
+rota_startup/st_09_historias.rpy	92	st_mobile	Mano, eu entrego um painel lindo e o total continua errado. E esse critério passa.
+rota_startup/st_09_historias.rpy	97	st_mentora	Então fica: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\"
+rota_startup/st_09_historias.rpy	98	st_mobile	Agora sim. Isso vira teste.
+rota_startup/st_09_historias.rpy	102	st_mobile	Esse confere que o botão existe. Não diz nada do que acontece com o gasto e com o total depois do toque.
+rota_startup/st_09_historias.rpy	107	st_mentora	Então fica: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\"
+rota_startup/st_09_historias.rpy	108	st_mobile	Agora sim. Isso vira teste.
+rota_startup/st_09_historias.rpy	120	st_mobile	Aproveitei o domingo e fiz um protótipo rapidinho da confirmação. Olha só.
+rota_startup/st_09_historias.rpy	130	st_mentora	Ficou ótimo, Davi. Vou mandar um print para a Bia junto com o critério. Quem usa é quem confirma.
+rota_startup/st_09_historias.rpy	136	st_estudante	(mensagem) Égua, ficou bonito! Mas tipo assim: e se eu tocar em Excluir e depois cancelar? Às vezes eu toco errado no ônibus.
+rota_startup/st_09_historias.rpy	141	st_mentora	Ela achou o caso limite antes da gente. O que a gente responde e escreve no cartão?
+rota_startup/st_09_historias.rpy	149	st_mentora	Perfeito. Cancelar é desistir, então nada muda. Vira um segundo critério, ao lado do primeiro.
+rota_startup/st_09_historias.rpy	153	st_mentora	Cancelar é desistir. Se o gasto some mesmo assim, a confirmação vira enfeite. E o total errado é a queixa que mais apareceu nas avaliações.
+rota_startup/st_09_historias.rpy	158	st_mentora	Isso: ao cancelar, o gasto continua na lista e o total fica em R$ 100. Vira um segundo critério.
+rota_startup/st_09_historias.rpy	162	st_mobile	Fechar a janela não prova nada. Já vi app que apagava no fundo e só mostrava depois. O teste tem que olhar a lista e o total.
+rota_startup/st_09_historias.rpy	167	st_mentora	Isso: ao cancelar, o gasto continua na lista e o total fica em R$ 100. Vira um segundo critério.
+rota_startup/st_09_historias.rpy	172	st_mobile	Posso deixar o total primeiro, ou mostrar logo os lançamentos. Quer organizar os três módulos antes de mandar para a Bia?
+rota_startup/st_09_historias.rpy	179	st_mentora	Vamos pedir pra Bia achar o almoço e conferir o total. A tela abre em [_st_primeiro_modulo]. Vamos ver se ajuda?
+rota_startup/st_09_historias.rpy	182	st_mobile	Pergunta chata, mas alguém tem que fazer: e se ela excluir sem internet? No ônibus, no túnel?
+rota_startup/st_09_historias.rpy	184	st_mentora	Boa. Não sei responder agora, e não quero chutar.
+rota_startup/st_09_historias.rpy	185	st_mentora	Vou anotar como pergunta aberta para a arquitetura. O Otávio vai querer olhar isso junto com o duplicado.
+rota_startup/st_09_historias.rpy	196	st_mentora	Agora a regra da casa: cartão só vai para \"Pronto para desenvolver\" quando tem história, critério com valores e a confirmação de quem pediu.
+rota_startup/st_09_historias.rpy	197	st_mentora	Antes disso, o Davi começaria a codar em cima de suposição.
+rota_startup/st_09_historias.rpy	203	st_estudante	(mensagem) É isso. Cem, tira vinte, fica oitenta. E se eu desistir, fica tudo como estava. Pode fazer!
+rota_startup/st_09_historias.rpy	213	st_mobile	[player_name], bora parear no protótipo à tarde? Quero ligar a confirmação na lista de verdade.
+rota_startup/st_09_historias.rpy	220	st_mobile	Fechou! Duas da tarde. Eu levo o café, você leva os critérios.
+rota_startup/st_09_historias.rpy	222	st_mobile	Fechou, amanhã. Revisa mesmo, que eu vou te cobrar.
+rota_startup/st_09_historias.rpy	225	st_mentora	Bom trabalho, [player_name]. Do post-it ao cartão pronto numa manhã.
+rota_startup/st_10_almoco.rpy	20	st_mentora	Chegou na hora, [player_name]! Pega um prato antes que o Davi repita pela terceira vez.
+rota_startup/st_10_almoco.rpy	23	st_mobile	Segunda vez. É a segunda. Tô em fase de crescimento.
+rota_startup/st_10_almoco.rpy	43	st_techlead	Senta aí. O Davi acabou de dizer que SMS é coisa de museu.
+rota_startup/st_10_almoco.rpy	44	st_mobile	Eu disse que é coisa de código de verificação. Museu foi você que falou.
+rota_startup/st_10_almoco.rpy	46	st_techlead	Veja bem: em 2004 eu ajudei a construir um internet banking por SMS. O cliente mandava \"SALDO\" e recebia o saldo de volta.
+rota_startup/st_10_almoco.rpy	47	st_techlead	Funcionava. Quase sempre. Quando a operadora engasgava, a mensagem chegava duas vezes. E o saldo também.
+rota_startup/st_10_almoco.rpy	49	st_mobile	Pera. O banco mandava o saldo duas vezes ou descontava duas vezes?
+rota_startup/st_10_almoco.rpy	51	st_techlead	Depende do dia. É por isso que eu tenho cabelo branco onde ainda tenho cabelo.
+rota_startup/st_10_almoco.rpy	59	st_techlead	Mal. A gente comparava o texto e o horário e torcia.
+rota_startup/st_10_almoco.rpy	60	st_techlead	Um dia te conto a versão certa. Ela tem a ver com o que a Bia viu no ônibus.
+rota_startup/st_10_almoco.rpy	63	st_mobile	Só se o meu celular virasse um tijolo. Mas pensa: rodava em qualquer aparelho, sem internet boa.
+rota_startup/st_10_almoco.rpy	64	st_mobile	É o que eu tento fazer no GranaGo. Quero ver como ele se sai no aparelho mais simples, com a conexão falhando.
+rota_startup/st_10_almoco.rpy	68	st_techlead	Sabe, [player_name]? É bom ensinar alguém que pergunta o porquê. Pouca gente pergunta.
+rota_startup/st_10_almoco.rpy	70	st_mobile	E você já é oficialmente da roda do almoço. Vai ter que trazer um prato semana que vem, viu?
+rota_startup/st_10_almoco.rpy	82	st_qualidade	Senta aqui. A gente tava lendo uma avaliação: \"o app é bom, mas meu total tem personalidade própria\".
+rota_startup/st_10_almoco.rpy	83	st_mentora	Pelo menos é engraçada. As do banco não eram.
+rota_startup/st_10_almoco.rpy	85	st_mentora	Passei cinco anos no atendimento. Todo dia alguém ligava achando que tinha perdido dinheiro. Igual a Bia.
+rota_startup/st_10_almoco.rpy	87	st_mentora	Na maioria das vezes o dinheiro estava lá. O que sumia era a confiança. Saí quando percebi que queria consertar a causa, não atender a consequência.
+rota_startup/st_10_almoco.rpy	89	st_qualidade	E eu saí da sala de aula pelo mesmo motivo, só que com redação.
+rota_startup/st_10_almoco.rpy	96	st_mentora	Que ninguém liga para reclamar de botão. A pessoa liga porque ficou com medo.
+rota_startup/st_10_almoco.rpy	97	st_mentora	Então eu sempre pergunto: o que essa pessoa estava tentando fazer quando sentiu medo?
+rota_startup/st_10_almoco.rpy	101	st_qualidade	Primeiro, você dá uma tarefa: \"lance o almoço de hoje e apague o que saiu errado\". Segundo, fica em silêncio e observa. Terceiro, anota onde a pessoa travou.
+rota_startup/st_10_almoco.rpy	102	st_qualidade	O mais difícil é o segundo. Dá vontade de apontar o botão. Oxe, mas aí você estraga o teste.
+rota_startup/st_10_almoco.rpy	106	st_mentora	Gosto de almoçar com você, [player_name]. Você pergunta como quem quer mesmo saber a resposta.
+rota_startup/st_10_almoco.rpy	109	st_qualidade	Quando tiver o teste com os calouros, guardo uma cadeira para você na sala de observação.
+rota_startup/st_10_almoco.rpy	115	st_ceo	Time! Não posso ficar, só vim pegar farofa.
+rota_startup/st_10_almoco.rpy	117	st_ceo	Notícia quente: consegui reunião com um fundo na semana que vem! Eles querem ver tração!
+rota_startup/st_10_almoco.rpy	133	st_qualidade	Tração, ele disse. Cadê a evidência de que alguém volta a usar o app depois da primeira semana?
+rota_startup/st_10_almoco.rpy	134	st_techlead	Calma. Ele vai perguntar isso para a gente antes de o fundo perguntar para ele. Dá tempo de ter a resposta.
+rota_startup/st_10_almoco.rpy	136	st_qualidade	Primeiro, o total certo. Segundo, gente voltando. Terceiro, aí sim, o fundo.
+rota_startup/st_10_almoco.rpy	138	st_techlead	Essa ordem eu assino. Só não conta para ele que eu concordei tão rápido.
+rota_startup/st_10_almoco.rpy	141	st_techlead	Davi, quem trouxe esse bolo?
+rota_startup/st_11_inspecao.rpy	24	st_mentora	Juntei tudo num documento só: \"Especificação GranaGo 1.0\". Histórias, regras, os critérios de segunda.
+rota_startup/st_11_inspecao.rpy	25	st_mentora	Antes de passar para o Davi e o Otávio, a Lorena vai conduzir uma inspeção. Me conta o que você achar, sem dó.
+rota_startup/st_11_inspecao.rpy	29	st_qualidade	Checklist curto, quatro perguntas. Primeiro: falta alguma coisa? Segundo: dá para entender de dois jeitos?
+rota_startup/st_11_inspecao.rpy	30	st_qualidade	Terceiro: contradiz outra regra? Quarto: dá para testar?
+rota_startup/st_11_inspecao.rpy	36	st_qualidade	Se um requisito falha numa delas, a gente corrige aqui. Hoje custa uma tarde. Depois do lançamento, custa uma versão nova na loja.
+rota_startup/st_11_inspecao.rpy	46	st_qualidade	Isso. \"Muito\" para quem ganha R$ 600 de bolsa é diferente de \"muito\" para quem ganha R$ 2.000.
+rota_startup/st_11_inspecao.rpy	50	st_qualidade	Não contradiz nada. O problema é que cada um entende \"muito\" de um jeito. A Bia ia receber alerta todo dia ou nunca.
+rota_startup/st_11_inspecao.rpy	55	st_qualidade	Segunda pergunta: dá para entender de dois jeitos? Dá. Então é ambíguo.
+rota_startup/st_11_inspecao.rpy	59	st_mentora	Aí o limite muda a cada versão, e ninguém consegue testar se o alerta está certo. O Davi escolhe 50, o próximo dev escolhe 90.
+rota_startup/st_11_inspecao.rpy	64	st_qualidade	Segunda pergunta: dá para entender de dois jeitos? Dá. Então é ambíguo, e quem decide o número é quem usa, não quem coda.
+rota_startup/st_11_inspecao.rpy	72	st_mentora	Esse aqui é o nosso cartão de segunda. Olha com carinho.
+rota_startup/st_11_inspecao.rpy	80	st_mentora	Isso. Do jeito que estava, o principal da conversa com a Bia ficou de fora.
+rota_startup/st_11_inspecao.rpy	84	st_qualidade	Se eu erro ao editar, mudo o valor. Se eu erro ao excluir, o gasto some.
+rota_startup/st_11_inspecao.rpy	89	st_qualidade	Primeira pergunta: falta alguma coisa? Falta a confirmação, o cancelamento e o total. Então é ausente.
+rota_startup/st_11_inspecao.rpy	93	st_qualidade	Dá para testar e passar com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou.
+rota_startup/st_11_inspecao.rpy	98	st_qualidade	Primeira pergunta: falta alguma coisa? Falta a confirmação, o cancelamento e o total. Então é ausente.
+rota_startup/st_11_inspecao.rpy	112	st_qualidade	Oxe, e eu tinha passado batido nesse na primeira leitura. Os dois não podem ser verdade ao mesmo tempo.
+rota_startup/st_11_inspecao.rpy	116	st_qualidade	O lugar não resolve. Num banco ou noutro, um diz \"para sempre\" e o outro diz \"apaga em 15 dias\". Os dois não podem ser verdade ao mesmo tempo.
+rota_startup/st_11_inspecao.rpy	121	st_qualidade	Terceira pergunta: contradiz outra regra? Contradiz. Então é inconsistente.
+rota_startup/st_11_inspecao.rpy	125	st_mentora	Guardar dado financeiro sem finalidade e sem prazo vai contra a LGPD. E quebra a promessa feita a quem apaga a conta.
+rota_startup/st_11_inspecao.rpy	130	st_qualidade	Terceira pergunta: contradiz outra regra? Contradiz. Então é inconsistente.
+rota_startup/st_11_inspecao.rpy	133	st_mentora	Esse não dá para eu corrigir sozinha. Quem decide quanto tempo um dado fica e para quê é o Otávio. Vou mandar para ele.
+rota_startup/st_11_inspecao.rpy	138	st_techlead	(mensagem) Veja bem: dado que você não guarda não vaza. Marca o RF08 como bloqueado. Semana que vem a gente define finalidade e prazo.
+rota_startup/st_11_inspecao.rpy	146	st_qualidade	Três requisitos, [st_inspecao_acertos] defeitos achados de primeira. Isso é olho de inspeção.
+rota_startup/st_11_inspecao.rpy	148	st_qualidade	Quem inspeciona pela primeira vez erra o nome do defeito. O que importa é que agora você sabe qual pergunta fazer a cada linha.
+rota_startup/st_11_inspecao.rpy	154	st_mentora	Agora uma coisa diferente. A Bia mandou um pedido novo hoje de manhã.
+rota_startup/st_11_inspecao.rpy	155	st_mentora	Ela lançou o bandejão como R$ 45 em vez de R$ 4,50 e não conseguiu corrigir. Queria poder acertar o valor sem ter que apagar e lançar de novo.
+rota_startup/st_11_inspecao.rpy	156	st_mentora	Quero que você escreva o requisito e o critério de aceitação. Por conta própria, do seu jeito. Depois a gente lê junto.
+rota_startup/st_11_inspecao.rpy	157	st_mentora	Quando terminar, confere quatro pontos. Fica claro quem age? A condição que limita a ação está escrita?
+rota_startup/st_11_inspecao.rpy	158	st_mentora	O critério tem dados iniciais e um resultado que dá para observar? E tem algo que deve ser recusado, como valor zero ou negativo?
+rota_startup/st_11_inspecao.rpy	159	st_qualidade	E escreve com número. \"Corrigir o valor\" não testa nada; \"de R$ 45 para R$ 4,50\" testa.
+rota_startup/st_11_inspecao.rpy	161	st_mentora	Sem pressa. Se não fechar hoje, guarda como pendente e retoma depois.
+rota_startup/st_11_inspecao.rpy	175	st_mentora	Conferiu os quatro pontos e guardou? Ótimo. Não precisa estar perfeito: precisa estar claro o bastante para a gente discutir.
+rota_startup/st_11_inspecao.rpy	176	st_mentora	Na próxima conversa com a Bia, eu levo o seu texto e a gente vê se ela se reconhece nele.
+rota_startup/st_11_inspecao.rpy	178	st_mentora	Ficou pendente, tudo bem. Escrever requisito do zero é outra coisa, né?
+rota_startup/st_11_inspecao.rpy	179	st_mentora	O pedido continua no seu notebook. Quando quiser, retoma de onde parou.
+rota_startup/st_11_inspecao.rpy	192	st_qualidade	Por hoje é isso. Amanhã o Davi recebe uma especificação que dá para testar linha por linha.
+rota_startup/st_11_inspecao.rpy	199	st_qualidade	Que bom que serviu. Eu copiei de uma ficha de correção de redação, sabia? Só troquei \"coesão\" por \"testável\".
+rota_startup/st_11_inspecao.rpy	202	st_qualidade	Cansa menos do que consertar em produção. Pergunta para o Otávio sobre a sexta-feira de 2009.
+rota_startup/st_12_casa_sem3.rpy	76	st_qualidade	(mensagem no grupo) Colei o checklist no monitor. Primeiro: falta algo? Segundo: dá para entender de dois jeitos? Terceiro: contradiz outra regra? Quarto: dá para testar?
+rota_startup/st_12_casa_sem3.rpy	77	st_qualidade	(mensagem no grupo) Segunda ninguém escapa. Bom fim de semana, gente!

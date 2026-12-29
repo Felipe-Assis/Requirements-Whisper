@@ -1,0 +1,391 @@
+rota_startup/evolucao_vinicius.rpy	13	st_ceo	Pegou no flagra! Eu guardo toda nota. Não é para a contabilidade, não. É mania de família.
+rota_startup/evolucao_vinicius.rpy	14	st_ceo	Minha mãe contava as moedas na mesa da cozinha, no fim do mês. As notas ficavam numa lata de biscoito. Eu achava que toda casa tinha uma lata.
+rota_startup/evolucao_vinicius.rpy	18	st_ceo	Instalou no primeiro dia! Me ligou para dizer que faltava lugar para anotar o que pode esperar. Eu ri. Hoje acho que ela estava certa.
+rota_startup/evolucao_vinicius.rpy	21	st_ceo	Mais do que eu queria e menos do que eu ia dizer. Ela ia gostar dessa pergunta. É a primeira que ela faz sobre tudo.
+rota_startup/evolucao_vinicius.rpy	24	st_ceo	Mil pessoas, né? Se cada uma tiver uma lata dessas em casa, a gente está cuidando de muita coisa.
+rota_startup/evolucao_vinicius.rpy	35	st_ceo	Três. O meu pitch tem cinco. Eu ensaiei cinco. Eu sonhei com cinco.
+rota_startup/evolucao_vinicius.rpy	38	st_ceo	É da minha mãe. Ela está na primeira fila. Quando eu quase larguei a faculdade, foi aqui que ela fez a conta para eu ficar.
+rota_startup/evolucao_vinicius.rpy	41	st_ceo	Oito slides e três minutos. Me ajuda. O que fica?
+rota_startup/evolucao_vinicius.rpy	46	st_ceo	O problema, a prova e a pessoa. O resto é ‘se der’. E não vai dar.
+rota_startup/evolucao_vinicius.rpy	50	st_ceo	Eu mesmo não entendi o que falei. E cortei justo a melhor parte, que vinha no fim.
+rota_startup/evolucao_vinicius.rpy	55	st_ceo	Eu teria três minutos de futuro e nenhum de agora. Já fiz esse pitch. Foi aquele do silêncio.
+rota_startup/evolucao_vinicius.rpy	57	st_ceo	O slide dos concorrentes pode esperar. O do tamanho do mercado também. Open Finance vira uma frase só.
+rota_startup/evolucao_vinicius.rpy	58	st_ceo	Era isso que ela fazia aqui. Não era a conta do que a gente tinha. Era a escolha do que vinha primeiro.
+rota_startup/evolucao_vinicius.rpy	60	st_ceo	Tá. E se eu subir lá e esquecer o nome da empresa?
+rota_startup/evolucao_vinicius.rpy	62	st_ceo	Verdade. Então eu só preciso não olhar para trás. Segura o caderno para mim?
+rota_startup/evolucao_vinicius.rpy	72	st_ceo	Quem descobriu que dava para eu ficar foi a minha mãe, com um lápis e três colunas. Ela está ali, filmando na vertical.
+rota_startup/evolucao_vinicius.rpy	86	st_ceo	Meu caderno. Obrigado. Você ficou segurando com as duas mãos o tempo todo, eu vi do palco.
+rota_startup/evolucao_vinicius.rpy	87	st_ceo	Vieram me perguntar quem cortou o pitch. Falei que foi a equipe. A minha mãe achou que foi ela. Os dois estão certos.
+rota_startup/evolucao_vinicius.rpy	89	st_ceo	No começo eu só queria mostrar o gráfico subindo. Você vinha com “quantos voltam?”. Hoje, se ninguém pergunta, eu mesmo pergunto.
+rota_startup/evolucao_vinicius.rpy	93	st_ceo	Ela pediu para você escrever alguma coisa aqui, na coluna do ‘tem que’. Escreve ‘voltar para visitar’.
+rota_startup/evolucao_vinicius.rpy	96	st_ceo	Quando você passar por uma loja de aplicativos e vir a gente lá, conta para alguém que tinha um lápis no meio.
+rota_startup/st_13_arquitetura.rpy	22	st_techlead	Bom dia, [player_name]. Puxa uma cadeira. Hoje a gente descobre por que o almoço da Bia aparece duas vezes.
+rota_startup/st_13_arquitetura.rpy	26	st_mobile	Trouxe três celulares de teste e um carregador. Se é pra quebrar o app, que seja aqui e não no ônibus.
+rota_startup/st_13_arquitetura.rpy	30	st_mentora	Eu vim de ouvinte. Quero entender a causa antes de prometer qualquer coisa pra Bia.
+rota_startup/st_13_arquitetura.rpy	40	st_techlead	Veja bem. Começa no celular. O app guarda cada lançamento num banco local, dentro do aparelho. Por isso a Bia consegue lançar o bandejão mesmo sem sinal.
+rota_startup/st_13_arquitetura.rpy	41	st_techlead	Quando a internet volta, uma fila de sincronização manda os lançamentos para a nuvem, um por um.
+rota_startup/st_13_arquitetura.rpy	42	st_techlead	Na nuvem não tem servidor ligado o dia inteiro. São funções que acordam quando chega um pedido, fazem o trabalho e voltam a dormir. A gente paga só pelo que roda.
+rota_startup/st_13_arquitetura.rpy	43	st_techlead	No fim do caminho fica o banco relacional, cuidado pelo provedor. É ali que mora o total do mês.
+rota_startup/st_13_arquitetura.rpy	45	st_techlead	Essa caixa pontilhada ainda é só uma possibilidade. Daqui a pouco ela volta.
+rota_startup/st_13_arquitetura.rpy	56	st_techlead	Agora, o bug. Lembra do horário que você me mandou na semana 2?
+rota_startup/st_13_arquitetura.rpy	66	st_mobile	Deixa eu reproduzir. Ou melhor: escolhe você onde o sinal cai.
+rota_startup/st_13_arquitetura.rpy	70	st_techlead	Fui no registro daquele minuto. Dois pedidos iguais, com poucos segundos de diferença. Mesmo valor, mesma descrição, mesmo celular.
+rota_startup/st_13_arquitetura.rpy	73	st_techlead	Aí está. O app enviou, a resposta se perdeu no caminho e ele não sabe se o servidor recebeu. Na dúvida, reenvia.
+rota_startup/st_13_arquitetura.rpy	74	st_techlead	E o servidor acha que cada envio é um gasto novo. É como pedir uma pizza, a ligação cair e você ligar de novo. Se a pizzaria não perguntar o número do pedido, chegam duas.
+rota_startup/st_13_arquitetura.rpy	76	st_mobile	E a Bia paga as duas, pelo menos na tela.
+rota_startup/st_13_arquitetura.rpy	79	st_techlead	Então, [player_name]. Como você evitaria o gasto duplicado? Testa antes de me responder.
+rota_startup/st_13_arquitetura.rpy	81	st_techlead	Então, [player_name]. Como você evitaria o gasto duplicado?
+rota_startup/st_13_arquitetura.rpy	97	st_mobile	A Bia lança no ônibus e no bandejão, justamente onde o sinal some. Sem poder salvar, ela esquece o gasto e o total fica errado para menos.
+rota_startup/st_13_arquitetura.rpy	98	st_techlead	Trocamos um total alto demais por um total baixo demais. Pensa no número do pedido da pizza.
+rota_startup/st_13_arquitetura.rpy	101	st_techlead	Isso. Agora o servidor consegue reconhecer um pedido repetido.
+rota_startup/st_13_arquitetura.rpy	106	st_techlead	Isso tem nome: idempotência. Pode repetir à vontade que o resultado é o mesmo.
+rota_startup/st_13_arquitetura.rpy	111	st_techlead	E os dois cafés de R$ 5 que a Bia toma no mesmo dia? Viram um só. Trocamos um erro por outro.
+rota_startup/st_13_arquitetura.rpy	112	st_mobile	Valor e data não dizem quem é quem. Precisa de algo que seja só daquele lançamento.
+rota_startup/st_13_arquitetura.rpy	115	st_techlead	Isso. Agora o servidor consegue reconhecer um pedido repetido.
+rota_startup/st_13_arquitetura.rpy	119	st_techlead	O id nasce no celular, antes do primeiro envio. Se o mesmo pedido chegar três vezes, o servidor vê que já conhece aquele id e devolve a mesma resposta, sem criar gasto novo.
+rota_startup/st_13_arquitetura.rpy	121	st_techlead	Isso tem nome: idempotência. Pode repetir o pedido quantas vezes for, o resultado é o mesmo.
+rota_startup/st_13_arquitetura.rpy	122	st_mobile	Tipo o número do pedido da pizza. Fechou, eu monto isso na fila.
+rota_startup/st_13_arquitetura.rpy	131	st_techlead	Agora os dados. Cada Gasto tem o id que nasce no celular, o valor, a data e a categoria. A gente guarda também a origem, manual ou banco, e as datas de criação e de exclusão.
+rota_startup/st_13_arquitetura.rpy	133	st_techlead	Antes de seguir, uma pergunta que parece boba. Como a gente guarda o valor?
+rota_startup/st_13_arquitetura.rpy	141	st_mobile	Aí pra somar o total eu converto tudo de volta. E na hora de ordenar, R$ 100 aparece antes de R$ 20, porque o texto compara letra por letra.
+rota_startup/st_13_arquitetura.rpy	144	st_techlead	Isso. O banco guarda número; a tela mostra o “R$”.
+rota_startup/st_13_arquitetura.rpy	148	st_techlead	Some 0,10 com 0,20 no computador e veja o que dá. Dá 0,30000000000000004.
+rota_startup/st_13_arquitetura.rpy	149	st_techlead	Num lançamento, ninguém percebe. Em mil, o centavo some ou aparece do nada. E é justamente de total errado que a Bia reclama.
+rota_startup/st_13_arquitetura.rpy	152	st_techlead	Isso. Conta com inteiro não tem sobra.
+rota_startup/st_13_arquitetura.rpy	157	st_techlead	Exato. Dinheiro em float é como medir farinha com régua. Centavo é inteiro.
+rota_startup/st_13_arquitetura.rpy	158	st_mobile	E a vírgula só aparece na tela. Fechou.
+rota_startup/st_13_arquitetura.rpy	161	st_techlead	Mais dois detalhes. “Excluído em” guarda a data em que a Bia apagou o gasto. Assim, se um envio atrasado chegar depois, o servidor não ressuscita o almoço.
+rota_startup/st_13_arquitetura.rpy	162	st_techlead	Depois de um prazo combinado, apagamos de vez. Foi o que a Tainá e eu decidimos para o RF08 depois da inspeção: nada de guardar para sempre.
+rota_startup/st_13_arquitetura.rpy	163	st_techlead	E o Consentimento guarda a instituição, o que a pessoa autorizou, a validade e quando ela revogou. Só existe se um dia houver importação.
+rota_startup/st_13_arquitetura.rpy	164	st_mobile	Precisa de tanto cuidado assim? A lei nem coloca dado financeiro na lista de dados sensíveis.
+rota_startup/st_13_arquitetura.rpy	165	st_techlead	Não coloca. Mas um vazamento mostra quanto a pessoa ganha, onde come e quando atrasa o aluguel. É dado pessoal e é sério. Guarda só o necessário.
+rota_startup/st_13_arquitetura.rpy	166	st_techlead	Dado que você não guarda não vaza.
+rota_startup/st_13_arquitetura.rpy	185	st_ceo	Time! Acabei de sair da reunião com o fundo. Eles amaram a história da Bia!
+rota_startup/st_13_arquitetura.rpy	187	st_ceo	Mas perguntaram uma coisa: e a importação bancária? Todo mundo tá falando de Open Finance. Quero isso na 1.0. Imagina a Bia sem precisar lançar nada!
+rota_startup/st_13_arquitetura.rpy	199	st_mobile	Pô, Vinícius, deixa eu mostrar o que tem dentro desse pedido.
+rota_startup/st_13_arquitetura.rpy	200	st_mobile	Primeiro, precisa de parceria com uma instituição autorizada. Segundo, uma tela de consentimento com prazo e com jeito de revogar. Terceiro, tratar falha: banco fora do ar, consentimento vencido, gasto que chega repetido do banco.
+rota_startup/st_13_arquitetura.rpy	201	st_mobile	Se entra agora, a exclusão segura e a correção do duplicado vão pra depois do semestre. Não cabe tudo em quatro semanas com o mesmo time.
+rota_startup/st_13_arquitetura.rpy	203	st_ceo	Mas sem novidade eu chego no demo day com o quê?
+rota_startup/st_13_arquitetura.rpy	205	st_mentora	[player_name], você estava na entrevista com os dois. Como a gente conduz isso?
+rota_startup/st_13_arquitetura.rpy	217	st_mobile	Pra caber, eu corto o teste do cancelamento e a correção do duplicado. A Bia continua vendo o almoço duas vezes.
+rota_startup/st_13_arquitetura.rpy	219	st_ceo	Então eu mostraria uma novidade em cima de um total errado. Não é isso que eu quero.
+rota_startup/st_13_arquitetura.rpy	221	st_mentora	Tenta de novo. Impacto dito em voz alta, e um caminho que proteja o que a Bia pediu.
+rota_startup/st_13_arquitetura.rpy	227	st_ceo	O documento não é contrato com o universo. O fundo vai perguntar de novo.
+rota_startup/st_13_arquitetura.rpy	229	st_mentora	A necessidade continua lá: seis avaliações pedem pra digitar menos. Precisamos decidir quando investigar, não se ela existe.
+rota_startup/st_13_arquitetura.rpy	235	st_ceo	Um protótipo do consentimento... Investidor gosta de ver que a gente sabe o próximo passo. E eu não prometo data que não posso cumprir.
+rota_startup/st_13_arquitetura.rpy	237	st_mobile	E eu entrego a base sem cortar teste.
+rota_startup/st_13_arquitetura.rpy	247	st_mobile	Uma semana dá pra saber se o parceiro existe e quanto custa. Construir, não dá. Mas a base fica protegida.
+rota_startup/st_13_arquitetura.rpy	249	st_ceo	Data nova eu converso com o fundo, desde que a gente chegue no semestre com o total certo.
+rota_startup/st_13_arquitetura.rpy	263	st_mentora	Fechado. Vou escrever no documento quem pediu, o que foi combinado e por quê. Daqui a um mês ninguém vai lembrar da conversa, mas vai lembrar do registro.
+rota_startup/st_13_arquitetura.rpy	265	st_ceo	Então no demo day eu mostro a Bia confiando no total e o consentimento como próximo passo. Gostei. Dá pra contar essa história.
+rota_startup/st_13_arquitetura.rpy	267	st_ceo	Então o Otávio me traz uma resposta em uma semana e eu ajusto a conversa com o fundo. Combinado.
+rota_startup/st_13_arquitetura.rpy	268	st_ceo	E, [player_name], se eu estiver pedindo coisa demais, me mostra o que vai atrasar, como hoje. Eu escuto.
+rota_startup/st_13_arquitetura.rpy	292	st_techlead	Obrigado você, que anotou o horário. Sem isso eu ainda estaria procurando.
+rota_startup/st_13_arquitetura.rpy	293	st_techlead	Já te contaram do internet banking por SMS que eu ajudei a fazer em 2004? A mensagem chegava duas vezes, e o saldo também.
+rota_startup/st_13_arquitetura.rpy	294	st_techlead	A versão certa da história é esta: depois de três meses apanhando, cada SMS ganhou um número. Se chegasse de novo, o sistema respondia “já feito”. Foi o que a gente desenhou hoje de manhã.
+rota_startup/st_13_arquitetura.rpy	299	st_mobile	Cada lançamento entra na fila com o id dele. O app tenta enviar; se falhar, espera um pouco mais a cada tentativa.
+rota_startup/st_13_arquitetura.rpy	300	st_mobile	E só tira da fila quando o servidor confirma. Amanhã a gente pareia nisso, bora?
+rota_startup/st_13_arquitetura.rpy	305	st_mentora	Registro de decisão é ouro daqui a seis meses.
+rota_startup/st_14_comemoracao.rpy	28	st_ceo	Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui.
+rota_startup/st_14_comemoracao.rpy	30	st_ceo	A pizza chega em vinte minutos. Até lá, todo mundo ajuda a deixar isso aqui com cara de festa!
+rota_startup/st_14_comemoracao.rpy	35	st_mobile	Eu cuido do som. Alguém me salva dessa playlist de pitch do Vinícius?
+rota_startup/st_14_comemoracao.rpy	36	st_mentora	E alguém precisa lembrar que copo não nasce sozinho na mesa.
+rota_startup/st_14_comemoracao.rpy	43	st_mobile	Bora! Regra única: nada de música de elevador. E uma do jogo de sábado, pra dar sorte.
+rota_startup/st_14_comemoracao.rpy	52	st_qualidade	Oxe... Você leu as avaliações pra montar isso?
+rota_startup/st_14_comemoracao.rpy	54	st_qualidade	Desculpa, me pegou. Essas pessoas escrevem pra gente às onze da noite, irritadas, e ainda assim explicam direitinho o que aconteceu. Quase ninguém agradece a elas.
+rota_startup/st_14_comemoracao.rpy	58	st_mentora	Salvou a festa. Sabe que no banco a gente comemorava meta com bolo seco na copa? Isso aqui é outro nível.
+rota_startup/st_14_comemoracao.rpy	80	st_qualidade	Tô feliz, juro. Mas mil cadastros não quer dizer mil pessoas usando. Cadê a evidência de que elas voltam?
+rota_startup/st_14_comemoracao.rpy	81	st_qualidade	A retenção ainda tá em 22%%. Primeiro, a gente comemora. Segundo, a gente não confunde as duas coisas.
+rota_startup/st_14_comemoracao.rpy	83	st_techlead	Concordo. Segunda isso entra na pauta. Hoje é dia de pizza.
+rota_startup/st_14_comemoracao.rpy	97	st_ceo	Atenção, time! Brinde! E quem faz o brinde é a pessoa mais nova da casa. [player_name], a palavra é sua!
+rota_startup/st_14_comemoracao.rpy	109	st_techlead	Essa é a métrica certa.
+rota_startup/st_14_comemoracao.rpy	116	st_mentora	Ah, assim não vale. Agora todo mundo vai ficar com cara de emoção.
+rota_startup/st_14_comemoracao.rpy	123	st_qualidade	Esse brinde é meu. Vou imprimir e colar no monitor.
+rota_startup/st_14_comemoracao.rpy	126	st_ceo	Aos mil! E aos próximos!
+rota_startup/st_14_comemoracao.rpy	145	st_techlead	Startup cansa, viu. Dá vontade de provar alguma coisa virando a noite.
+rota_startup/st_14_comemoracao.rpy	146	st_techlead	Veja bem: ninguém aqui precisa disso. Código escrito às quatro da manhã eu revejo às dez, e sempre acho alguma coisa.
+rota_startup/st_14_comemoracao.rpy	147	st_techlead	Vai pra casa cedo hoje. Segunda a gente precisa da sua cabeça descansada, não de heroísmo.
+rota_startup/st_14_comemoracao.rpy	149	st_techlead	E pelo seu jeito, você sabe do que eu tô falando. Pega um pedaço de pizza pra viagem e vai.
+rota_startup/st_14_comemoracao.rpy	168	st_estudante	(mensagem) Égua, mil! Metade da minha república tá lá agora. Tipo assim: não me façam passar vergonha, hein?
+rota_startup/st_14_comemoracao.rpy	196	st_mobile	Não fui eu. Eu só encostei na tomada, com muito carinho.
+rota_startup/st_14_comemoracao.rpy	198	st_techlead	É cordão em série: queima uma, apagam todas. Tenho uma garra de teste na gaveta. Quer achar a queimada com a gente?
+rota_startup/st_14_comemoracao.rpy	211	st_ceo	Voltou! Vou contar essa no próximo pitch. A gente resolveu antes de a pizza chegar!
+rota_startup/st_14_comemoracao.rpy	213	st_techlead	Procurar defeito em programa é igual. A versão de segunda funciona, a de sexta não. Testa a de quarta.
+rota_startup/st_14_comemoracao.rpy	214	st_techlead	Leva a queimada, se quiser. Eu guardo a minha primeira até hoje.
+rota_startup/st_14_comemoracao.rpy	218	st_techlead	Deixa comigo. São uns quatro testes.
+rota_startup/st_15_gestao.rpy	22	st_mentora	Bom dia, gente. Bora começar pelo que dói: quanto cabe nessas três semanas.
+rota_startup/st_15_gestao.rpy	33	st_mentora	Esse é o quadro de hoje. O duplicado já está em Fazendo, com o id único que o Davi montou na fila.
+rota_startup/st_15_gestao.rpy	36	st_mentora	E, pelo acordo da semana passada, uma semana do Otávio vai inteira para a investigação da parceria do Open Finance.
+rota_startup/st_15_gestao.rpy	38	st_mentora	A importação ficou como investigação, como combinamos: não ocupa vaga. O protótipo do consentimento é coisa de uma tarde.
+rota_startup/st_15_gestao.rpy	40	st_mentora	Davi sozinho no app, Otávio dividido com os investidores. Fazendo a conta com honestidade: cabem dois. E tem quatro pedidos na mesa.
+rota_startup/st_15_gestao.rpy	46	st_qualidade	Primeiro, os quatro pedidos. Segundo, de onde veio cada um. Tem coisa que veio da Bia e das avaliações, e tem coisa que veio de reunião.
+rota_startup/st_15_gestao.rpy	52	st_mentora	[player_name], monta o plano. Duas vagas. Depois a gente confere junto.
+rota_startup/st_15_gestao.rpy	68	st_mentora	Se a Bia quiser excluir, o app pede confirmação. Se ela cancelar, o gasto fica. E o total recalcula depois da exclusão ou da sincronização.
+rota_startup/st_15_gestao.rpy	69	st_mentora	Vou mandar o plano pra ela.
+rota_startup/st_15_gestao.rpy	73	st_estudante	(mensagem) Isso! Se eu desistir de excluir, o gasto fica. Se eu excluir, o total muda na hora. É só isso que eu quero, tipo assim, de verdade.
+rota_startup/st_15_gestao.rpy	75	st_mentora	Medalhas e compartilhar nas redes podem ter valor um dia. Hoje, não resolvem o problema de ninguém.
+rota_startup/st_15_gestao.rpy	77	st_mentora	Antes de fechar, deixa eu mostrar pra quem vai usar.
+rota_startup/st_15_gestao.rpy	84	st_estudante	(mensagem) Medalha e post nas redes? Égua. Medalha não paga almoço.
+rota_startup/st_15_gestao.rpy	86	st_estudante	(mensagem) E se eu tocar em Excluir sem querer? Aí eu volto pro caderno.
+rota_startup/st_15_gestao.rpy	88	st_estudante	(mensagem) Consigo apagar, mas o total não muda? Aí não adianta nada.
+rota_startup/st_15_gestao.rpy	91	st_mentora	Viu? Cada vaga que foi para um extra tirou uma parte do que a Bia confirmou como necessidade. O extra não é ruim; só não é para agora.
+rota_startup/st_15_gestao.rpy	107	st_mentora	Plano fechado. Agora a parte que ninguém gosta: o que pode dar errado nessas três semanas.
+rota_startup/st_15_gestao.rpy	108	st_mobile	Pô, dá pra fazer uma lista de cem coisas.
+rota_startup/st_15_gestao.rpy	109	st_mentora	Por isso mesmo. [player_name], como a gente trata os riscos?
+rota_startup/st_15_gestao.rpy	117	st_mentora	Isso. Poucos riscos, cada um com alguém cuidando.
+rota_startup/st_15_gestao.rpy	122	st_mobile	A revisão da loja pode levar dias. Se rejeitarem na véspera, a gente lança depois que os calouros já escolheram outro app.
+rota_startup/st_15_gestao.rpy	123	st_mobile	Rapidez não resolve o que depende dos outros.
+rota_startup/st_15_gestao.rpy	126	st_mentora	Isso. Poucos riscos, cada um com alguém cuidando.
+rota_startup/st_15_gestao.rpy	132	st_qualidade	Sessenta linhas que ninguém abre. Risco sem dono é decoração.
+rota_startup/st_15_gestao.rpy	137	st_mentora	Isso. Poucos riscos, cada um com alguém cuidando.
+rota_startup/st_15_gestao.rpy	145	st_mobile	Três linhas. Essas eu leio.
+rota_startup/st_15_gestao.rpy	158	st_ceo	Bom dia! Preciso fechar o slide principal do demo day. Qual número eu mostro?
+rota_startup/st_15_gestao.rpy	174	st_ceo	O gráfico de cadastros é lindo, né? Mas a Lorena me lembrou da retenção na sexta. [player_name], qual número a gente leva?
+rota_startup/st_15_gestao.rpy	184	st_qualidade	Download sobe com anúncio e com festa de mil cadastros. Não mostra se o app ajudou alguém.
+rota_startup/st_15_gestao.rpy	185	st_qualidade	Cadê a evidência de que a pessoa voltou?
+rota_startup/st_15_gestao.rpy	189	st_ceo	Gente voltando e confiando. Isso responde a pergunta que todo fundo faz.
+rota_startup/st_15_gestao.rpy	194	st_ceo	Isso responde a pergunta que todo fundo faz: as pessoas voltam?
+rota_startup/st_15_gestao.rpy	201	st_techlead	Mede nosso esforço, não o resultado de quem usa. Podemos entregar vinte coisas e a Bia continuar no caderno.
+rota_startup/st_15_gestao.rpy	208	st_ceo	Gente voltando e confiando. Isso responde a pergunta que todo fundo faz.
+rota_startup/st_15_gestao.rpy	211	st_qualidade	Pra medir o total conferido, no fim do mês o app pergunta: “Seu total bate com o que você gastou?”. Um toque, sim ou não. Dá pra contar.
+rota_startup/st_15_gestao.rpy	212	st_ceo	Downloads eu mostro num slide pequeno. O grande fica pra retenção. Fechado!
+rota_startup/st_15_gestao.rpy	219	st_qualidade	Mais uma coisa, antes de todo mundo levantar. Quero mudar a nossa definição de pronto.
+rota_startup/st_15_gestao.rpy	221	st_qualidade	Primeiro: um cartão só está pronto se o teste do caso limite passou. Cancelar a exclusão e o total continuar em R$ 100.
+rota_startup/st_15_gestao.rpy	222	st_qualidade	Segundo: o botão Excluir precisa ter um nome que o leitor de tela fale. Hoje ele é só um ícone de lixeira.
+rota_startup/st_15_gestao.rpy	224	st_qualidade	Quem me mostrou isso foi a Joana, no clube.
+rota_startup/st_15_gestao.rpy	226	st_mentora	Aprovado. Escreve no quadro, Lorena.
+rota_startup/st_15_gestao.rpy	231	st_qualidade	Essa é a medida que acabamos de combinar, mesmo que a primeira ideia tenha sido outra. A retenção de trinta dias continua separada da semanal.
+rota_startup/st_15_gestao.rpy	254	st_mentora	Ficaram no ciclo: [st_av_itens]. A definição de pronto vale para esses cartões; os adiados continuam fora desta entrega.
+rota_startup/st_15_gestao.rpy	256	st_mentora	Ei, [player_name]. Antes de você ir: como você tá com essa pressão toda? Três semanas, lojas, demo day...
+rota_startup/st_15_gestao.rpy	265	st_mentora	Obrigada por falar. Agora a gente pode ver o que dá pra mudar.
+rota_startup/st_15_gestao.rpy	266	st_mentora	E se apertar, me chama. Prefiro tirar um item do plano a perder alguém do time.
+rota_startup/st_15_gestao.rpy	270	st_mentora	Que bom. Se mudar, me fala.
+rota_startup/st_16_codificacao.rpy	24	st_mobile	Bom dia! Pô, chegou o dia. Primeiro cartão seu indo para o código.
+rota_startup/st_16_codificacao.rpy	26	st_mobile	Pera. Tá com olheira de sprint, hein? Toma, café forte da copa. Hoje é PR pequeno, não maratona.
+rota_startup/st_16_codificacao.rpy	27	st_techlead	Tem mais empolgação no Davi do que em você, [player_name]. Pode ser bom sinal. Ainda não sei.
+rota_startup/st_16_codificacao.rpy	30	st_mobile	Olha o protótipo de novo, pra gente lembrar do que combinou com a Bia.
+rota_startup/st_16_codificacao.rpy	38	st_mobile	Dois caminhos. Confirmou: o almoço sai e o total vai para R$ 80. Cancelou: nada muda e o total fica em R$ 100.
+rota_startup/st_16_codificacao.rpy	45	st_techlead	Veja bem. Obra começa pela fundação, não pela pintura. Por onde você começa esse cartão?
+rota_startup/st_16_codificacao.rpy	53	st_techlead	Gosto disso. O teste é a planta da casa: diz o que precisa ficar de pé antes do primeiro tijolo.
+rota_startup/st_16_codificacao.rpy	54	st_mobile	E PR pequeno eu reviso hoje mesmo. Fechou.
+rota_startup/st_16_codificacao.rpy	59	st_techlead	E se a sincronização chegar depois da exclusão? Isso você só vê testando de propósito, não clicando no celular de alguém.
+rota_startup/st_16_codificacao.rpy	60	st_techlead	Se a Lorena descobrir só depois que o total não atualiza quando sincroniza, são dois dias de retrabalho. Logo na semana mais apertada.
+rota_startup/st_16_codificacao.rpy	65	st_mobile	Mano, eu amo biblioteca nova. Mas olha o tamanho disso.
+rota_startup/st_16_codificacao.rpy	66	st_mobile	Vira um PR de 40 arquivos. Ninguém revisa direito e o cancelamento se perde no meio.
+rota_startup/st_16_codificacao.rpy	70	st_techlead	Calma. Ninguém escreveu código ainda, então trocar de caminho agora sai barato.
+rota_startup/st_16_codificacao.rpy	71	st_techlead	Começa pelo que a Bia combinou com a gente. Um teste para confirmar, outro para cancelar. Depois, só o código que faz os dois passarem.
+rota_startup/st_16_codificacao.rpy	78	st_techlead	Perdemos meio dia, não dois.
+rota_startup/st_16_codificacao.rpy	79	st_techlead	E o teste fica lá para sempre. Quando alguém mexer na lista daqui a seis meses, ele avisa se o total quebrar.
+rota_startup/st_16_codificacao.rpy	93	st_mobile	Vermelho é bom nessa hora, viu? Prova que o teste testa alguma coisa.
+rota_startup/st_16_codificacao.rpy	94	st_mobile	Separei uma bancada com dados fictícios. O recibo é um só, mas AL-17 e AL-18 repetem o almoço. O transporte tem o mesmo preço e está certo.
+rota_startup/st_16_codificacao.rpy	95	st_mobile	Na versão antiga, o erro está no momento de remover. Dá para abrir, cancelar, confirmar e desfazer; depois comparar os casos no candidato.
+rota_startup/st_16_codificacao.rpy	119	st_mobile	Olha o recibo do primeiro teste. Você cancelou e o almoço [_st_alvo] ficou na lista. Antes, [_st_antes]. Depois, [_st_depois].
+rota_startup/st_16_codificacao.rpy	121	st_mobile	Olha o recibo do seu primeiro teste. A tela disse que cancelou, mas o almoço [_st_alvo] sumiu da lista. O total passou de [_st_antes] para [_st_depois].
+rota_startup/st_16_codificacao.rpy	123	st_mobile	Aí sim: na versão antiga, abrir já removia. No candidato, cancelar preservou as quatro linhas; confirmar tirou só AL-18 e desfazer trouxe de volta. Está no rastro.
+rota_startup/st_16_codificacao.rpy	125	st_mobile	Guardei a bancada como pendente. Não vou apresentar isso como um ensaio concluído. O PR da equipe segue em revisão, e o rastro mostra o que você ainda precisa conferir.
+rota_startup/st_16_codificacao.rpy	146	st_mobile	Seu PR tá na minha fila. Mas antes: abri o meu, da fila de sincronização. Cada lançamento sai do celular com um id único, e o servidor ignora repetição.
+rota_startup/st_16_codificacao.rpy	148	st_mobile	É o fim do almoço duplicado da Bia. Revisa pra mim? Quem chegou agora vê coisa que a gente já não enxerga.
+rota_startup/st_16_codificacao.rpy	157	st_techlead	Não olha pra mim. Hoje quem revisa é você.
+rota_startup/st_16_codificacao.rpy	166	st_mobile	Pô, nem vi. Botei esse log pra depurar e esqueci lá.
+rota_startup/st_16_codificacao.rpy	167	st_mobile	E o teste do id repetido é literalmente o motivo do PR existir. Corrigindo.
+rota_startup/st_16_codificacao.rpy	169	st_techlead	Problema, motivo e sugestão. Dá vontade de imprimir esse comentário e pendurar na parede.
+rota_startup/st_16_codificacao.rpy	174	st_techlead	O CI passou porque ninguém escreveu o teste que falharia. Ele só confere o que a gente pediu.
+rota_startup/st_16_codificacao.rpy	175	st_techlead	E esse log iria para o serviço de monitoramento, fora da nossa base. Dado financeiro de mil estudantes num lugar que ninguém controla.
+rota_startup/st_16_codificacao.rpy	180	st_mobile	Estranho onde? Sem dizer o problema e o motivo, eu fico chutando.
+rota_startup/st_16_codificacao.rpy	181	st_mobile	Posso refazer tudo e deixar o log lá do mesmo jeito.
+rota_startup/st_16_codificacao.rpy	185	st_techlead	Vamos ler juntos. Primeiro, a linha do log: o que ela grava sobre a Bia?
+rota_startup/st_16_codificacao.rpy	186	st_techlead	Depois, o túnel: qual teste mostraria que o mesmo lançamento chegando duas vezes vira um gasto só?
+rota_startup/st_16_codificacao.rpy	194	st_mobile	Agora sim. Sei onde, sei por quê e sei o que fazer. Corrigindo.
+rota_startup/st_16_codificacao.rpy	197	st_techlead	Log não é diário. Não escreva nele o que você não mostraria para a Bia.
+rota_startup/st_16_codificacao.rpy	203	st_mobile	Teu PR tá ótimo, li em dez minutos. Só um comentário: a função se chama tratarExclusao(). Tratar como? Sugiro excluirGasto().
+rota_startup/st_16_codificacao.rpy	204	st_mobile	Nome bom poupa comentário. Nome ruim custa reunião.
+rota_startup/st_16_codificacao.rpy	212	st_mobile	Fechou! Aprovado.
+rota_startup/st_16_codificacao.rpy	218	st_mobile	Discussão boa. Fica o seu, com um comentário explicando os dois caminhos.
+rota_startup/st_16_codificacao.rpy	222	st_mobile	Tudo certo, mas um \"ok\" ajuda a fechar a conversa.
+rota_startup/st_16_codificacao.rpy	228	st_mobile	Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso.
+rota_startup/st_16_codificacao.rpy	229	st_mobile	Põe o nome e o valor no rótulo: \"Excluir Almoço, R$ 20\". Aprovado com louvor.
+rota_startup/st_16_codificacao.rpy	240	st_techlead	Antes de os dois PRs irem para a Lorena, um hábito da casa: o quadro.
+rota_startup/st_16_codificacao.rpy	241	st_techlead	Cada critério, de qual requisito veio e qual teste cobre. Se um elo falta, é por ali que o bug entra.
+rota_startup/st_16_codificacao.rpy	246	st_techlead	Bem visto. Critério sem teste é porta destrancada. Vira cartão: a Lorena escreve esse teste semana que vem, com o plano.
+rota_startup/st_16_codificacao.rpy	248	st_techlead	Quadro conferido. Agora os PRs vão para a Lorena.
+rota_startup/st_16_codificacao.rpy	262	st_qualidade	Cheguei! Tava no primeiro teste de usabilidade com os calouros. O segundo é sexta, e tem cadeira para você.
+rota_startup/st_16_codificacao.rpy	263	st_qualidade	Me passa os dois PRs, que eu trouxe o celular perfeito pra isso.
+rota_startup/st_16_codificacao.rpy	267	st_qualidade	Primeiro: rede lenta. Segundo: modo avião no meio da exclusão. Terceiro: cancelar, porque usuário desiste o tempo todo.
+rota_startup/st_16_codificacao.rpy	270	st_qualidade	Li também o seu ensaio. AL-18 saiu pelo ID e TR-09 ficou. Mesmo preço não era motivo para excluir o transporte. Agora vou conferir a integração do PR no celular.
+rota_startup/st_16_codificacao.rpy	272	st_qualidade	Sua bancada ainda tem pendências. Deixei isso separado no relatório; estes testes no celular são da versão do PR da equipe.
+rota_startup/st_16_codificacao.rpy	288	st_qualidade	Excluí o almoço de R$ 20 com a rede lenta: o total foi para R$ 80. Toquei em Excluir e cancelei: o almoço ficou e o total ficou em R$ 100.
+rota_startup/st_16_codificacao.rpy	289	st_qualidade	Lancei um café de R$ 5 e cortei a rede no meio do envio, igual no túnel. Quando a rede voltou, o app reenviou sozinho. Apareceu um café só.
+rota_startup/st_16_codificacao.rpy	291	st_qualidade	Oxe, passou tudo. E o leitor de tela fala \"Excluir Almoço, R$ 20\". O Davi disse que a ideia veio do clube. A Joana vai gostar de saber.
+rota_startup/st_16_codificacao.rpy	294	st_qualidade	Oxe, passou tudo. E o leitor de tela já fala \"Excluir Almoço, R$ 20\", não só \"botão\".
+rota_startup/st_16_codificacao.rpy	297	st_mobile	Os testes da manhã já tinham pegado o cancelamento antes de chegar na Lorena. Sobrou tempo até pra eu errar o meu log.
+rota_startup/st_16_codificacao.rpy	299	st_techlead	A gente perdeu meio dia de manhã, mas ganhou tempo com os testes. A Lorena não achou nada pra devolver.
+rota_startup/st_16_codificacao.rpy	302	st_techlead	Ninguém fez nada heroico hoje. Foi teste, PR pequeno e revisão. É assim que dá certo.
+rota_startup/st_16b_duas_noites.rpy	23	st_ceo	Boa tarde, pessoal! Para tudo rapidinho, que eu preciso mostrar uma coisa. Eu programei!
+rota_startup/st_16b_duas_noites.rpy	32	st_techlead	Você programou.
+rota_startup/st_16b_duas_noites.rpy	38	st_ceo	Duas noites, meu! Eu descrevia, a IA escrevia, eu testava. O nome é \"Caiu?\". Ele avisa quando a bolsa cai na conta.
+rota_startup/st_16b_duas_noites.rpy	39	st_ceo	Quando eu era bolsista, abria o aplicativo do banco umas dez vezes por dia. Ninguém avisava nada. E sabe o que eu descobri conversando com o pessoal? A bolsa atrasa direto.
+rota_startup/st_16b_duas_noites.rpy	40	st_mobile	Pô, isso eu não sabia. A gente nunca perguntou.
+rota_startup/st_16b_duas_noites.rpy	41	st_techlead	Nem eu. E como você testou?
+rota_startup/st_16b_duas_noites.rpy	42	st_ceo	Cliquei em tudo, em dois celulares. Só não li o código. Isso tem até nome, é vibe coding.
+rota_startup/st_16b_duas_noites.rpy	43	st_techlead	Veja bem. Dois celulares é um bom começo. Os dois eram seus?
+rota_startup/st_16b_duas_noites.rpy	49	st_ceo	E você, [player_name]? Se recebesse bolsa, ia usar?
+rota_startup/st_16b_duas_noites.rpy	53	st_ceo	Está vendo, pessoal? Não era só eu, meu!
+rota_startup/st_16b_duas_noites.rpy	55	st_ceo	Ele guarda para mandar o aviso. Acho que é só isso. Boa pergunta, eu não fui olhar.
+rota_startup/st_16b_duas_noites.rpy	58	st_mobile	Eu gostei. Já me inscrevi. Só que... Vinícius, eu estou vendo o telefone da Bia.
+rota_startup/st_16b_duas_noites.rpy	59	st_ceo	Como assim, vendo?
+rota_startup/st_16b_duas_noites.rpy	60	st_mobile	Aqui, ó. O dela e o de todo mundo. É só apertar em \"Quem se inscreveu\".
+rota_startup/st_16b_duas_noites.rpy	63	st_ceo	Mas eu perguntei para a IA se estava seguro. Ela disse que sim.
+rota_startup/st_16b_duas_noites.rpy	66	st_techlead	Me empresta? Eu nem me inscrevi, só abri o link que você mandou. E a lista apareceu inteira.
+rota_startup/st_16b_duas_noites.rpy	68	st_mobile	Eu uso IA todo dia. Ontem ela escreveu uma tela para mim. Eu li, achei um erro na soma, arrumei e aceitei o resto. E na minha lista de teste só tem jogador de futebol.
+rota_startup/st_16b_duas_noites.rpy	70	st_ceo	São pessoas que confiaram em mim. Eu pedi o telefone delas, e elas deram.
+rota_startup/st_16b_duas_noites.rpy	77	st_mobile	O app de verdade já saiu do ar. Fiz uma cópia só com nome inventado. Quer achar o que deu errado?
+rota_startup/st_16b_duas_noites.rpy	90	st_techlead	A lista está aberta para quem tiver o link. O que você faria agora, [player_name]?
+rota_startup/st_16b_duas_noites.rpy	96	st_mobile	Coloquei o endereço da lista direto no navegador. Abriu. E até segunda são três dias.
+rota_startup/st_16b_duas_noites.rpy	102	st_ceo	Se eu apagar, como eu aviso essas pessoas? O contato delas só está ali.
+rota_startup/st_16b_duas_noites.rpy	103	st_techlead	E, se alguém copiou a lista ontem, apagar a nossa não resolve a cópia.
+rota_startup/st_16b_duas_noites.rpy	111	st_techlead	Já me aconteceu parecido, com uma planilha. O que ajudou foi separar: o que a gente fecha agora, o que a gente guarda para entender e quem precisa saber.
+rota_startup/st_16b_duas_noites.rpy	120	st_techlead	O app não guardou quem abriu a lista, mas a hospedagem guarda. Vou olhar com você, Vinícius. Traz a cadeira.
+rota_startup/st_16b_duas_noites.rpy	121	st_ceo	Eu já escrevi para a Tainá. Contei tudo, inclusive a parte ruim.
+rota_startup/st_16b_duas_noites.rpy	132	st_mobile	Na cópia, o Vinícius apertava os botões e tudo dava certo. Quando eu apertei, vi o telefone dos outros. E ainda consegui mudar um.
+rota_startup/st_16b_duas_noites.rpy	133	st_techlead	Senha na entrada não resolveu, porque a lista abria por fora. Trancar a lista inteira parou o aviso da bolsa.
+rota_startup/st_16b_duas_noites.rpy	134	st_mobile	Aí a gente pôs a regra em cada nome: cada pessoa só abre o dela. E testou tudo de novo, os três.
+rota_startup/st_16b_duas_noites.rpy	149	st_ceo	Tá. A lista está fechada. E o resto? Foram duas noites. Dá para aproveitar alguma coisa?
+rota_startup/st_16b_duas_noites.rpy	153	st_ceo	E você, [player_name]? O que você guardaria do \"Caiu?\"?
+rota_startup/st_16b_duas_noites.rpy	161	st_mobile	Procurei onde ele usa o telefone. São nove lugares, e em três eu não sei dizer por quê. Mexi em um, e o aviso da bolsa parou.
+rota_startup/st_16b_duas_noites.rpy	166	st_techlead	Quem descobriu que a bolsa atrasa foi ele, não a gente. E eu conheço programador que publica sem ler. Com essa regra, passava.
+rota_startup/st_16b_duas_noites.rpy	171	st_mobile	Pensa na tela que a IA fez para mim ontem. Por que aquela eu pude usar?
+rota_startup/st_16b_duas_noites.rpy	179	st_techlead	Em duas noites você descobriu uma coisa que a gente ia levar um mês para descobrir. Para isso o protótipo serviu, e muito bem.
+rota_startup/st_16b_duas_noites.rpy	181	st_ceo	Eu queria que servisse para mais coisa. Mas eu não sei explicar o que tem ali dentro. Se quebrar, eu não sei consertar.
+rota_startup/st_16b_duas_noites.rpy	182	st_mobile	Eu refaço com você. Uma hora por semana, depois do lançamento. Você descreve, a IA escreve, e a gente lê junto.
+rota_startup/st_16b_duas_noites.rpy	195	st_mentora	Li a sua mensagem no caminho. A gente escreve para as 212 pessoas até as seis. O que elas precisam saber?
+rota_startup/st_16b_duas_noites.rpy	196	st_ceo	Que o telefone delas ficou aberto desde quarta à noite. Que já fechou. E que, se alguém ligar falando da bolsa, não sou eu.
+rota_startup/st_16b_duas_noites.rpy	197	st_mentora	Bom. Põe o que ainda falta descobrir, também. O Otávio está olhando os acessos.
+rota_startup/st_16b_duas_noites.rpy	200	st_ceo	Eu assino. Fui eu que pedi o telefone delas.
+rota_startup/st_16b_duas_noites.rpy	202	st_mentora	E o aviso da bolsa eu ponho na lista de pedidos. Não entra na 1.0, mas alguém ia pedir isso mais cedo ou mais tarde.
+rota_startup/st_17_testes_seguranca.rpy	24	st_qualidade	Bom dia, [player_name]! Senta aqui. Hoje é dia de plano de testes, e eu trouxe desenho.
+rota_startup/st_17_testes_seguranca.rpy	27	st_qualidade	O rastro da sua bancada continua válido: cancelar, confirmar por ID e desfazer. Ele cobre a amostra; hoje ampliamos para rede, carga e segurança.
+rota_startup/st_17_testes_seguranca.rpy	29	st_qualidade	Anotei o que falta na sua bancada de exclusão. Tem que rodar os três casos nessa versão antes de dizer que passou. Os testes do PR ficam à parte.
+rota_startup/st_17_testes_seguranca.rpy	31	st_qualidade	Oxe, cansaço dá pra ver de longe. Primeiro: água. Segundo: começamos pelo que é rápido. Terceiro: ninguém fica depois das seis.
+rota_startup/st_17_testes_seguranca.rpy	34	st_qualidade	Primeiro, a base: muitos testes de unidade. São rápidos e rodam a cada PR. É ali que mora o \"R$ 100 vira R$ 80\" que você escreveu.
+rota_startup/st_17_testes_seguranca.rpy	35	st_qualidade	Segundo, o meio: alguns testes de integração, com o app falando com a API de verdade. É onde aparece o id repetido chegando duas vezes.
+rota_startup/st_17_testes_seguranca.rpy	36	st_qualidade	Terceiro, o topo: poucos testes de ponta a ponta no celular. São lentos e quebram à toa, então ficam só os caminhos que não podem falhar.
+rota_startup/st_17_testes_seguranca.rpy	37	st_qualidade	Fora do triângulo, mas na lista: teste exploratório em modo avião, leitor de tela no botão Excluir e um teste de carga.
+rota_startup/st_17_testes_seguranca.rpy	39	st_qualidade	E o C4, que você achou no quadro? Falta testar o total depois da sincronização. Escrevo à tarde, depois do exploratório.
+rota_startup/st_17_testes_seguranca.rpy	40	st_qualidade	O teste de carga é seu. Quarta que vem o semestre começa e os calouros chegam. Como a gente testa o pico?
+rota_startup/st_17_testes_seguranca.rpy	49	st_qualidade	Isso. Volume real, horário real e uma meta para comparar. Sem meta, teste vira opinião.
+rota_startup/st_17_testes_seguranca.rpy	50	st_qualidade	O bandejão abre às 11h30. É ali que todo mundo lança o almoço ao mesmo tempo.
+rota_startup/st_17_testes_seguranca.rpy	55	st_qualidade	Cinco pessoas não são o pico de mil calouros. O teste passa e não diz nada.
+rota_startup/st_17_testes_seguranca.rpy	56	st_qualidade	Pior: a gente sai daqui achando que está tudo bem.
+rota_startup/st_17_testes_seguranca.rpy	61	st_techlead	Escala, sim. As funções. O banco, não.
+rota_startup/st_17_testes_seguranca.rpy	62	st_techlead	Mil funções abrindo conexão ao mesmo tempo derrubam o banco. É como abrir mil torneiras numa casa com um cano só.
+rota_startup/st_17_testes_seguranca.rpy	66	st_qualidade	Vamos montar juntos. Primeiro, quanto: um dia normal tem uns três mil lançamentos, então o pico é dez vezes isso.
+rota_startup/st_17_testes_seguranca.rpy	67	st_qualidade	Segundo, quando: na hora do almoço. Terceiro, contra o quê: os 2 segundos da lista que a gente escreveu lá na classificação.
+rota_startup/st_17_testes_seguranca.rpy	74	st_qualidade	Agora o resultado diz alguma coisa, passe ou falhe. Roda à tarde, depois dos outros testes.
+rota_startup/st_17_testes_seguranca.rpy	80	st_techlead	Limite de conexões. Exatamente o que eu temia. Melhor descobrir hoje do que na quarta que vem.
+rota_startup/st_17_testes_seguranca.rpy	81	st_techlead	Vou pôr um limite nas funções. Elas esperam a vez em vez de afogar o banco.
+rota_startup/st_17_testes_seguranca.rpy	91	st_techlead	Agora a parte que mais me tira o sono.
+rota_startup/st_17_testes_seguranca.rpy	94	st_techlead	A investigação da parceria terminou. A importação bancária não entra na 1.0, mas o desenho dela fica pronto agora, e ele começa pela segurança.
+rota_startup/st_17_testes_seguranca.rpy	96	st_techlead	A importação bancária ainda é só protótipo. Não entra na 1.0. Mas, veja bem, onde guardar a chave se decide antes de construir a casa.
+rota_startup/st_17_testes_seguranca.rpy	98	st_techlead	A Bia não digita a senha do banco no nosso app. Nunca. O app manda ela para o próprio banco, e lá ela autoriza: o que compartilhar, para quê e por quanto tempo.
+rota_startup/st_17_testes_seguranca.rpy	99	st_techlead	Isso é o consentimento do Open Finance. Tem finalidade, tem prazo e pode ser revogado quando ela quiser.
+rota_startup/st_17_testes_seguranca.rpy	101	st_techlead	Em troca, a gente recebe um token: uma chave temporária que só abre o extrato, e só pelo tempo combinado. A pergunta é onde guardar essa chave.
+rota_startup/st_17_testes_seguranca.rpy	108	st_techlead	Isso. O cofre do sistema é feito para guardar chave. Se o celular for perdido, a chave vence logo e a Bia revoga no banco.
+rota_startup/st_17_testes_seguranca.rpy	113	st_techlead	Facilita para todo mundo, inclusive para quem não devia.
+rota_startup/st_17_testes_seguranca.rpy	114	st_techlead	Qualquer backup ou celular desbloqueado expõe o token. Com ele, alguém lê o extrato da Bia.
+rota_startup/st_17_testes_seguranca.rpy	119	st_techlead	Open Finance existe justamente para ninguém precisar da senha.
+rota_startup/st_17_testes_seguranca.rpy	120	st_techlead	Guardar senha de banco é o pior risco que a gente poderia criar. E quebra a confiança que a Bia pediu desde a entrevista.
+rota_startup/st_17_testes_seguranca.rpy	124	st_techlead	Pensa em quem tem a chave. A senha fica com a Bia e com o banco. O token fica no lugar que o sistema do celular protege. E tudo tem validade.
+rota_startup/st_17_testes_seguranca.rpy	131	st_techlead	Isso. Dado que você não guarda não vaza. E chave guardada no cofre vaza bem menos.
+rota_startup/st_17_testes_seguranca.rpy	139	st_estudante	(mensagem) Oi! Tipo assim: uma amiga da república perguntou e eu fiquei sem saber. Se eu apagar minha conta, meus gastos somem mesmo?
+rota_startup/st_17_testes_seguranca.rpy	144	st_qualidade	Pergunta ótima. E não é só resposta: é comportamento do app. O que acontece quando ela apaga a conta?
+rota_startup/st_17_testes_seguranca.rpy	151	st_techlead	Exato. Até 15 dias, como está no RNF02. Se existir consentimento com banco, ele é revogado junto. Fica só o que a lei manda guardar, como os registros de acesso, e mais nada.
+rota_startup/st_17_testes_seguranca.rpy	152	st_qualidade	E a gente diz isso para ela com as mesmas palavras na tela de exclusão. Promessa escrita tem que ser promessa cumprida.
+rota_startup/st_17_testes_seguranca.rpy	157	st_techlead	Contradiz o RNF02 e a LGPD. Lembra da inspeção? Foi exatamente esse o conflito.
+rota_startup/st_17_testes_seguranca.rpy	158	st_techlead	E as lojas exigem que app com cadastro ofereça exclusão de conta de verdade. Sem isso, a 1.0 nem passa na revisão.
+rota_startup/st_17_testes_seguranca.rpy	163	st_qualidade	No servidor continua tudo. Ela acha que apagou e não apagou.
+rota_startup/st_17_testes_seguranca.rpy	164	st_qualidade	Oxe, isso é pior do que não ter o botão.
+rota_startup/st_17_testes_seguranca.rpy	168	st_techlead	Vamos por partes. Onde estão os gastos da Bia? No celular e no servidor. O que ela autorizou no banco? O consentimento. O que a lei obriga a guardar? Os registros de acesso que o Marco Civil pede por seis meses, e quase nada além disso.
+rota_startup/st_17_testes_seguranca.rpy	175	st_techlead	Isso. E vira uma tela de verdade: Configurações, Minha conta, Excluir conta. Com o prazo escrito.
+rota_startup/st_17_testes_seguranca.rpy	182	st_estudante	(mensagem) Égua, que bom. Então apaga de verdade. Posso falar pras meninas sem medo.
+rota_startup/st_17_testes_seguranca.rpy	189	st_techlead	Dado financeiro é emprestado. Guarda pouco, protege bem e devolve quando pedirem.
+rota_startup/st_17_testes_seguranca.rpy	211	st_qualidade	Achei uma. Lancei o bandejão, R$ 4,50, em modo avião. Liguei a rede. O gasto aparece na lista, mas o total continua o de antes.
+rota_startup/st_17_testes_seguranca.rpy	212	st_qualidade	Só atualiza se eu fechar e abrir o app. Para a Bia, é o \"meu total está errado\" de novo.
+rota_startup/st_17_testes_seguranca.rpy	214	st_qualidade	Oxe, espera. Lembra do quadro da semana passada? O C4: total depois da sincronização offline. Nenhum teste cobria. O bug morava nesse elo.
+rota_startup/st_17_testes_seguranca.rpy	223	st_qualidade	Bora. Primeiro o que eu fiz, segundo o que aconteceu, terceiro o que eu esperava.
+rota_startup/st_17_testes_seguranca.rpy	226	st_qualidade	Bug com passo a passo é bug pela metade.
+rota_startup/st_17_testes_seguranca.rpy	233	st_techlead	Vamos ver. E repara: graças ao seu review, o log só tem id e status. Dá para ler sem ver a vida de ninguém.
+rota_startup/st_17_testes_seguranca.rpy	236	st_techlead	Viu? Log bom conta o que aconteceu sem contar demais.
+rota_startup/st_17_testes_seguranca.rpy	250	st_qualidade	(mensagem) Ainda aí? Pedir ajuda cedo é técnica, não fraqueza. Amanhã às 9h a gente reproduz junto.
+rota_startup/st_17_testes_seguranca.rpy	260	st_qualidade	Se esse bug voltar, o teste pega. Sobrou a tarde pro leitor de tela.
+rota_startup/st_17_testes_seguranca.rpy	270	st_techlead	E o relatório de falhas... olha aí: o e-mail em cada erro, indo para o monitoramento. O log o Davi limpou; esse aqui ficou.
+rota_startup/st_17_testes_seguranca.rpy	271	st_techlead	Corrijo agora, antes da 1.0. Dado que você não manda não vaza.
+rota_startup/st_18_lancamento.rpy	25	st_mentora	Bom dia, gente! Bora, que hoje a 1.0 sai de casa.
+rota_startup/st_18_lancamento.rpy	27	st_mentora	E você, [player_name], dormiu? Semana de lançamento não é semana de heroísmo. Hoje ninguém fica depois das sete.
+rota_startup/st_18_lancamento.rpy	28	st_mentora	A versão foi para a revisão das lojas na semana passada, como a gente combinou nos riscos. Falta decidir como liberar.
+rota_startup/st_18_lancamento.rpy	30	st_mobile	Quarta o semestre começa. Os calouros chegam, baixam três apps de finanças e ficam com um. Tem que ser o nosso.
+rota_startup/st_18_lancamento.rpy	32	st_techlead	E na quinta tem demo day. Muita coisa numa semana só. Veja bem, [player_name]: como você soltaria essa versão?
+rota_startup/st_18_lancamento.rpy	42	st_techlead	Isso. Se der problema com 10%%, atinge poucos, a gente desliga a novidade e respira.
+rota_startup/st_18_lancamento.rpy	43	st_mobile	E a flag deixa eu desligar a exclusão nova sem mandar outra versão pra loja. Fechou.
+rota_startup/st_18_lancamento.rpy	48	st_techlead	Em 2009, publiquei tudo de uma vez numa sexta, às seis da tarde. Às sete, o sistema caiu.
+rota_startup/st_18_lancamento.rpy	49	st_techlead	Se der problema de madrugada, quem vai atender? Hoje não tem plantão. E quem atualizar vai ficar com o bug até a loja aprovar a correção. As aulas começam na quarta.
+rota_startup/st_18_lancamento.rpy	54	st_mentora	O semestre começa na quarta. É quando o estudante decide como vai controlar o dinheiro.
+rota_startup/st_18_lancamento.rpy	55	st_mentora	Se a gente lança depois, perde a janela. E o Vinícius sobe no palco sem nada novo nas mãos.
+rota_startup/st_18_lancamento.rpy	59	st_mobile	Pensa no celular de mil pessoas. Não dá pra dar F5. O que você quer é poder ver o problema cedo e desligar rápido.
+rota_startup/st_18_lancamento.rpy	60	st_mentora	E sem perder a quarta-feira.
+rota_startup/st_18_lancamento.rpy	67	st_mentora	Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar.
+rota_startup/st_18_lancamento.rpy	70	st_mobile	Só um detalhe de loja: no Google eu escolho a porcentagem. Na Apple, a liberação em fases segue um calendário de sete dias.
+rota_startup/st_18_lancamento.rpy	71	st_mobile	Então quem manda no ritmo é a flag. A exclusão nova liga para 10%%, depois 50%%, depois todo mundo, sem mandar versão nova.
+rota_startup/st_18_lancamento.rpy	91	st_qualidade	Oxe, mas já está lá! Configurações, Minha conta, Excluir conta. A gente fez semana passada por causa da pergunta da Bia.
+rota_startup/st_18_lancamento.rpy	92	st_techlead	Mando o passo a passo com as telas. Às vezes o revisor só não achou.
+rota_startup/st_18_lancamento.rpy	96	st_techlead	Está quase. A tela existe desde que a gente revisou o que acontece quando a Bia apaga a conta. Falta o atalho no menu e o texto com o prazo.
+rota_startup/st_18_lancamento.rpy	97	st_mobile	Meio dia de ajuste. Dá tempo.
+rota_startup/st_18_lancamento.rpy	132	st_techlead	Veja bem: igualzinho ao teste da semana passada. O banco está usando metade das conexões. O limite que a gente pôs segura o resto.
+rota_startup/st_18_lancamento.rpy	133	st_qualidade	Lista abrindo em 1,4 segundo no celular de entrada. Nenhuma reclamação nova na loja.
+rota_startup/st_18_lancamento.rpy	142	st_mobile	Mano, tá lento. Tô vendo gente reclamando no grupo da república da Bia.
+rota_startup/st_18_lancamento.rpy	143	st_techlead	O banco está no limite de conexões. O teste que a gente refez semana passada mostrou isso, mas o ajuste ficou na fila. Faltou aplicar antes do pico.
+rota_startup/st_18_lancamento.rpy	147	st_qualidade	Ninguém perdeu dado. Mas foram vinte minutos de gente esperando no bandejão.
+rota_startup/st_18_lancamento.rpy	148	st_techlead	Anota para a retrospectiva: teste que acha problema só ajuda se a correção entrar antes do pico.
+rota_startup/st_18_lancamento.rpy	184	st_ceo	Time! Faltam vinte minutos. Somos a quarta startup. Eu tô ótimo. Tô ótimo, né?
+rota_startup/st_18_lancamento.rpy	185	st_estudante	Eu é que vou subir num palco pela primeira vez, e você que tá nervoso?
+rota_startup/st_18_lancamento.rpy	204	st_mentora	Conta como contou pra gente na entrevista, Bia. Com o valor e com o ônibus. Não precisa enfeitar.
+rota_startup/st_18_lancamento.rpy	205	st_estudante	R$ 20 do almoço. Isso eu não esqueço nunca.
+rota_startup/st_18_lancamento.rpy	211	st_techlead	Número no telão tem que bater com o número no banco. Investidor pergunta, e a gente responde com a mesma consulta.
+rota_startup/st_18_lancamento.rpy	218	st_mobile	Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. Se a rede cair, melhor: é a nossa demo.
+rota_startup/st_18_lancamento.rpy	219	st_mobile	Trocadilho de palco: esse app não dá branco, dá saldo.
+rota_startup/st_18_lancamento.rpy	225	st_qualidade	Primeiro, o gráfico verde em fundo verde: troca. Segundo, o vídeo da demo: legenda. Terceiro, tem gente no fundo da sala: fonte maior.
+rota_startup/st_18_lancamento.rpy	226	st_qualidade	Pronto. Agora todo mundo consegue ler, não só quem sentou na frente.
+rota_startup/st_18_lancamento.rpy	235	st_mentora	Se a pergunta é sempre essa, a resposta tem que caber numa frase.
+rota_startup/st_18_lancamento.rpy	236	st_ceo	Quantos voltam: 57%% na semana. E os calouros de ontem a gente mostra em trinta dias, por coorte. Uma frase. Consigo!
+rota_startup/st_18_lancamento.rpy	258	st_ceo	Boa tarde! Eu quase larguei a faculdade por falta de dinheiro. A GranaGo é o app que eu queria ter tido.
+rota_startup/st_18_lancamento.rpy	260	st_ceo	Poderia mostrar cadastros. Hoje são mais de três mil, depois de ontem. Mas número de cadastro sobe com festa e com anúncio.
+rota_startup/st_18_lancamento.rpy	271	st_ceo	O que importa é quem volta. Desde que a correção do lançamento duplicado chegou ao beta, a retenção semanal subiu de 41%% para 57%%. E 312 estudantes fecharam o último mês com o total conferido.
+rota_startup/st_18_lancamento.rpy	279	st_ceo	A coorte do semestre a gente mostra em trinta dias. Hoje, a do beta: 57%% voltam toda semana.
+rota_startup/st_18_lancamento.rpy	283	st_ceo	Próximo passo: importação bancária via Open Finance. Passamos uma semana investigando a parceria. O parceiro autorizado existe. Ela entra depois do semestre, começando pelo consentimento.
+rota_startup/st_18_lancamento.rpy	285	st_ceo	Próximo passo: importação bancária via Open Finance. Hoje mostro só o protótipo do consentimento, sem dados reais. Data? Quando estiver redondo.
+rota_startup/st_18_lancamento.rpy	295	st_ceo	Mas quem melhor explica a GranaGo não sou eu.
+rota_startup/st_18_lancamento.rpy	303	st_estudante	Oi. Eu sou a Bia, faço Engenharia Ambiental e sou bolsista.
+rota_startup/st_18_lancamento.rpy	310	st_estudante	Uns dois meses atrás, lancei o almoço de R$ 20 no ônibus. A internet caiu, toquei de novo, e o almoço apareceu duas vezes. Achei que tinha perdido dinheiro. Desinstalei por três dias.
+rota_startup/st_18_lancamento.rpy	311	st_estudante	Semana passada lancei o bandejão, R$ 4,50, dentro do túnel. Apareceu uma vez só. E quando lancei errado, consegui apagar.
+rota_startup/st_18_lancamento.rpy	312	st_estudante	Tipo assim: eu só quero saber quanto sobra até a bolsa cair. Agora eu sei.
+rota_startup/st_18_lancamento.rpy	321	st_estudante	Vou abrir a prévia. Se der pra ver os gastos, vou procurar o almoço e conferir o total.
+rota_startup/st_18_lancamento.rpy	327	st_estudante	Na amostra, vocês mostraram uma coisa que eu queria ver: cancelar deixa tudo no lugar. Até o transporte de vinte reais continua lá.
+rota_startup/st_18_lancamento.rpy	329	st_estudante	A Lorena disse que a bancada de vocês ainda tem uma conferência pendente. Obrigada por separar isso do que a gente já usa no app.
+rota_startup/st_18_lancamento.rpy	331	st_estudante	E agora eu, a Joana e a Rayane testamos cada versão antes de chegar em vocês. A gente até tem nome: Clube das Testers.
+rota_startup/st_18_lancamento.rpy	363	st_mentora	Na versão que a gente mostrou, testamos cancelar, confirmar e desfazer. Os três passaram.
+rota_startup/st_18_lancamento.rpy	365	st_mentora	A demonstração tem uma falha crítica. Primeiro corrigimos a operação que perde ou altera um lançamento; depois repetimos os casos.
+rota_startup/st_18_lancamento.rpy	367	st_mentora	Tem caso que a gente ainda precisa conferir. É por aí que a gente começa na próxima rodada.
+rota_startup/st_18_lancamento.rpy	369	st_mentora	A oficina ficou fora da demo. Tá no painel. A Bia contou como foi usar o app.
+rota_startup/st_18_lancamento.rpy	374	st_mentora	A Lorena me contou da agenda da sala. Com a reserva das 18h30, a versão da equipe perdia o horário; sem reserva, passava. Você viu a diferença antes de alguém precisar contar.
+rota_startup/st_18_lancamento.rpy	376	st_mentora	A Lorena me contou da agenda da sala. A versão corrigida manteve as 18h30 e, sem reserva, continuou sem. O defeito antigo você não chegou a ver acontecer.
+rota_startup/st_18_lancamento.rpy	378	st_mentora	A agenda da sala ficou pendente: o ensaio rodou, mas a versão corrigida ainda não passou nas duas situações. Não conto como testada.
+rota_startup/st_18_lancamento.rpy	380	st_mentora	Três coisas diferentes: o que você estudou na aula, o que você provou nos ensaios e o que foi para o ar. O relatório se apoia só no que foi ensaiado.
+rota_startup/st_18_lancamento.rpy	390	st_mentora	Lembra das avaliações que a [NOME_ST_QUALIDADE] mostrou no seu primeiro dia? Olha quanta coisa a gente resolveu desde então.
+rota_startup/st_18_lancamento.rpy	398	st_techlead	Faz tempo que eu não ensinava alguém que pergunta \"e se o 4G cair?\" antes de mim. Obrigado por isso.
+rota_startup/st_18_lancamento.rpy	406	st_mobile	Melhor dupla de pair programming que eu tive. E você riu dos meus trocadilhos. Quase todos.
+rota_startup/st_18_lancamento.rpy	414	st_qualidade	Gostei de trabalhar com você. Quando voltar, aparece para um suco e me conta como estão as coisas.
+rota_startup/st_18_lancamento.rpy	426	st_mentora	A gente conversou e decidiu uma coisa. Nas férias, tem vaga aqui. Se você quiser voltar.
+rota_startup/st_18_lancamento.rpy	428	st_mobile	E se quiser jogar no sábado, tem vaga no time. Com ou sem férias.
+rota_startup/st_18_lancamento.rpy	429	st_techlead	Só não publique nada na sexta.
+rota_startup/st_18_lancamento.rpy	478	st_ceo	Ninguém vai embora sem foto. Meu celular fica ali na cadeira, disparando sozinho.
+rota_startup/st_18_lancamento.rpy	480	st_mentora	Sozinho, vinte e quatro vezes. Alguém vai ter que escolher uma.
+rota_startup/st_18_lancamento.rpy	494	st_mentora	Vou escolher uma em que eu esteja de olho aberto. É critério de aceitação.

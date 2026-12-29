@@ -1,0 +1,283 @@
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 26, "depois": "Oi! É você que começa no estágio hoje, certo? Eu sou a [NOME_CO_MENTORA] Nogueira, analista de sistemas, e vou acompanhar você. Boas-vindas!"}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 53, "depois": "Este é o [NOME_CO_LEGADO] Takeda. Ele cuida do SGC, o nosso Sistema de Gestão de Chamados, desde o começo."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 55, "depois": "Desde 2008, eu e esta caneca. Ela já sobreviveu a três reestruturações. Eu, a duas e meia."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 63, "depois": "E aí! Eu sou o [NOME_CO_DEV] e cuido do módulo novo, o Compasso. Bora, que eu tenho muita coisa pra te mostrar!"}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 70, "depois": "Eu sou a [NOME_CO_QUALIDADE]. Cuido de qualidade, testes e gestão de mudanças. Por aqui me chamam de \\\"a pessoa do CAB\\\"."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 71, "depois": "O CAB é o comitê que aprova as mudanças em produção. Você vai ouvir muito essa sigla."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 92, "depois": "Isso. Agora pensa em quem abriu o chamado: a pessoa vê \\\"Resolvido\\\" e mais nada. Se o problema continua, o que é que ela faz?"}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 95, "depois": "Exato. São 140 atendentes para uns 1.300 chamados por dia, e boa parte das ligações é gente perguntando \\\"e o meu chamado?\\\"."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 102, "depois": "É para isso que existe o Projeto Compasso, um módulo novo que a gente está construindo ao lado do SGC."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 103, "depois": "Quem abriu o chamado vai consultar pelo número e ver o estado, quem está atendendo e o que já foi feito, sem precisar ligar."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 104, "depois": "A gente tem oito semanas. A implantação vai ser numa janela de sábado, de madrugada, com a central fechada."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 108, "depois": "Só um detalhe: o SGC tem dezesseis anos e nenhum teste automatizado. Mexer nele é andar no escuro. Com lanterna, se der sorte."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 112, "depois": "É por isso que um dia vai ter que reescrever tudo. Não dá pra viver de remendo pra sempre!"}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 123, "depois": "Eu vou pedir as suas senhas, então fica à vontade. A mesa da janela é sua, e o manual do SGC está na bandeja, se bater a coragem."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 132, "depois": "Ah, você arrumou a plaquinha! Agora a mesa é oficialmente sua, pelo menos até sair o crachá definitivo."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 138, "depois": "Chegou no capítulo quatro? “Recomendado”... Quem escreveu essa palavra fui eu, em 2011. Não me orgulho dela."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 158, "depois": "Isso aí tem história. Em 2008 o SGC rodava num servidor bege, que depois a gente apelidou de Tia Neide. Fazia um barulho de liquidificador."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 159, "depois": "No dia do lançamento, eram dez da manhã e a central já tinha aberto quinhentos chamados. A Tia Neide esquentou tanto que eu trouxe um ventilador de casa."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 160, "depois": "Por que Tia Neide? Ah, essa eu só conto quando você tiver crachá definitivo."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 168, "depois": "Por enquanto, só um protótipo da tela de consulta. Fiz em duas noites, tipo speedrun."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 178, "depois": "São as janelas de mudança. Cada sábado em vermelho é uma madrugada em que alguma coisa sobe para produção."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 179, "depois": "E nada sobe sem passar por aqui. Precisa ter pedido registrado, comitê de acordo, plano de volta e gente de plantão."}
+{"a": "rota_corporativo/co_01_chegada.rpy", "n": 180, "depois": "O cinza com um X é mudança que precisou voltar. Essa também está registrada, claro."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 18, "depois": "Na faculdade, o ciclo de vida costuma começar do zero: você levanta, especifica, projeta, codifica, testa e implanta."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 19, "depois": "Só que aqui o sistema já existe e atende a empresa inteira todo dia, então o ciclo muda um pouco. Vamos por partes."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 25, "depois": "O teste de regressão confere se o que já funcionava continua funcionando depois da mudança."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 29, "depois": "E manutenção tem tipos. A corretiva conserta um defeito. A adaptativa acompanha uma mudança de ambiente, como quando sai uma versão nova do banco de dados."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 30, "depois": "A evolutiva acrescenta ou melhora uma função, e a preventiva reduz um risco antes que ele vire defeito."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 31, "depois": "E o Compasso? Em qual delas você acha que ele entra?"}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 34, "depois": "Isso. O SGC continua fazendo o que já faz, e a gente acrescenta uma função ao lado dele."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 45, "depois": "Agora a minha parte. Aqui a gente usa o ITIL, um conjunto de boas práticas para operar serviços de TI. Inteiro, não. Só o pedaço útil."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 46, "depois": "Incidente é quando alguma coisa parou e precisa voltar a funcionar. Problema é a causa, e a mesma causa pode dar em vários incidentes."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 47, "depois": "Mudança é qualquer alteração planejada em produção. Ela começa com uma RFC, o pedido de mudança, que diz o que muda, o impacto, a janela, os testes, o plano de volta e os responsáveis."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 48, "depois": "A RFC vai para o CAB, que se reúne às quintas. Se for aprovada, a mudança entra numa janela, um horário combinado. A nossa é no sábado, da meia-noite às quatro."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 50, "depois": "E se der errado, a gente faz o rollback e volta tudo ao estado anterior. Falando assim, parece chato. Na madrugada de sábado, é o que deixa todo mundo dormir no domingo."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 56, "depois": "Posso ser sincero? É muito processo pra mexer num sistema de 2008... Era mais fácil reescrever tudo em microsserviços e começar limpo, sem herdar nada."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 59, "depois": "Isso aí tem história, [NOME_CO_DEV]. Em 2016 a diretoria aprovou uma reescrita, com equipe nova, tecnologia nova e uma apresentação muito bonita."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 61, "depois": "Catorze meses depois, cancelaram tudo. Toda semana alguém descobria uma regra do SGC que não estava em documento nenhum."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 68, "depois": "Agora, o Compasso vai depender do fechamento de chamados do SGC. O que você faria primeiro?"}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 76, "depois": "A gente ia herdar justo o pior problema, que é não saber o que o velho fazia. Tem regra lá dentro que nenhum documento cita."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 81, "depois": "É por aí mesmo. Primeiro a gente conhece o que existe, depois protege com teste, e só então muda."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 82, "depois": "E a regressão avisa se alguma coisa que funcionava parou. Sem ela, quem avisa é a central, às nove da manhã, com a fila cheia."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 86, "depois": "Em 2019 também era uma mudança pequena no fechamento, e ela quebrou o relatório mensal da diretoria."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 87, "depois": "Eram só três linhas. Ser pequena no código não quer dizer que o efeito é pequeno."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 90, "depois": "Tudo bem, é para isso que a gente conversa. O que a gente precisa saber antes de mudar qualquer coisa?"}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 95, "depois": "Exato. A gente conhece como o sistema funciona hoje e deixa os testes prontos para avisar se alguma coisa quebrar. Só depois disso a gente muda."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 110, "depois": "Tem três jeitos: eu olho os dados, leio o código e pergunto para quem usa. Quando um não bate com o outro, tem coisa escondida."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 111, "depois": "E tem o quarto, que é a memória deste senhor aqui. É o menos confiável. Pode perguntar para a minha esposa."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 118, "depois": "Foi numa sexta-feira de 2019. Subiram três linhas no fechamento sem passar pelo CAB, e na segunda o relatório mensal da diretoria saiu zerado."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 119, "depois": "Ninguém foi demitido. Em vez de procurar quem errou, a gente procurou o que no processo deixou aquilo passar. Dali veio a regra: nada sobe sem RFC."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 120, "depois": "E foi assim que eu ganhei a fama de chata do CAB. Registrada e aceita."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 126, "depois": "Pode e deve! Eu comecei lá, atendendo telefone, em 2004. Quem usa o sistema sabe de coisa que ninguém nunca escreveu."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 127, "depois": "Logo a gente passa uma manhã ao lado de uma atendente. Leva o caderno."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 132, "depois": "Antes de todo mundo ir embora, alguém quer conhecer a Tia Neide?"}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 133, "depois": "Ah, não, lá vem!"}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 155, "depois": "Pessoal, esta é a Tia Neide. Rodou o SGC sozinha durante anos. Hoje ela guarda uma réplica do banco, só para consulta."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 157, "depois": "Uma vez, em 2015, tentaram desligar. Naquela noite choveu dentro do prédio. Coincidência, claro."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 162, "depois": "Ele conta essa pra todo mundo que entra no estágio. Já faz parte do onboarding."}
+{"a": "rota_corporativo/co_02_ciclo_legado.rpy", "n": 167, "depois": "Antes que eu esqueça, anota o ciclo de hoje no notebook, com os tipos de manutenção e o caminho de uma mudança."}
+{"a": "rota_corporativo/co_03_casa_sem1.rpy", "n": 37, "depois": "E aí! Primeira semana em empresa grande, hein? Me conta, é só reunião mesmo?"}
+{"a": "rota_corporativo/co_03_casa_sem1.rpy", "n": 44, "depois": "De madrugada? Que horror!"}
+{"a": "rota_corporativo/co_03_casa_sem1.rpy", "n": 84, "depois": "(mensagem) Ótimo. Traz as dúvidas na segunda, que a gente começa por elas. Bom descanso!"}
+{"a": "rota_corporativo/co_03_casa_sem1.rpy", "n": 87, "depois": "(mensagem) Não, segunda a gente lê junto. Aproveita o fim de semana para descansar."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 19, "depois": "Bom dia! Vamos por partes: primeiro a gente lê, depois conversa."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 34, "depois": "Nove em trinta, quase um terço! Quem abriu esses chamados não sabe o que foi feito, e a central também não."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 36, "depois": "Até lá, a gente precisa descobrir o que o sistema faz de verdade. Com legado, a preparação começa por aí."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 41, "depois": "Falaram o meu nome? Não, falaram \\\"SGC\\\". Dá no mesmo."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 46, "depois": "Chegou na hora, [NOME_CO_LEGADO]! Mas antes me diz você: onde é que a gente descobre o que o SGC faz de verdade?"}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 55, "depois": "O manual diz que existe o estado Pendente. Só que ele sumiu em 2015."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 56, "depois": "Você ia perguntar para a [NOME_CO_SUPERVISORA] de um estado que não existe, e ela ia achar que a TI nem conhece o próprio sistema."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 61, "depois": "Boa, é cruzando que aparece. Cada fonte mostra um pedaço, e quando duas discordam a gente já tem uma pergunta boa para a entrevista."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 68, "depois": "Agradeço a confiança, mas eu só lembro do que eu fiz. O que os outros mudaram depois, eu já não sei."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 69, "depois": "E eu não vou estar aqui para sempre. Se a resposta está só na minha cabeça, o projeto tem um problema."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 73, "depois": "Com uma fonte só, a gente se engana. Tenta de novo, como é que você confirmaria?"}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 78, "depois": "Agora sim! A gente compara os dados, o código e o que as pessoas contam. O que não bater vira dúvida para anotar."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 80, "depois": "Então vamos conferir com quem usa o SGC. Antes do almoço, a gente passa uma hora com a Neusa, na central."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 118, "depois": "Isso aí tem história. Se existe papel sobre o SGC, está nesta sala. Agora, se está certo, é outra conversa."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 125, "depois": "Está vendo? No manual ficou o que alguém planejou um dia. O que roda mesmo está no banco."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 134, "depois": "72 horas cravadas? Isso não é gente fechando chamado. Ninguém é tão pontual!"}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 137, "depois": "Não é gente mesmo. É uma rotina do banco, a TRG_FECHA_SENHA_72H."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 138, "depois": "Ela nasceu em 2013, depois de uma greve. A fila de senha tinha passado de três mil chamados, e a gente fez a rotina para fechar sozinha o que ficasse 72 horas sem resposta."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 151, "depois": "Foi em março de 2013. A central estava pela metade, e era depois do Carnaval, quando todo mundo esquece a senha."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 152, "depois": "Eu escrevi a rotina numa quinta à noite, testei no servidor da Tia Neide e subi na sexta. Em uma semana, a fila caiu pela metade."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 153, "depois": "Era para ser provisória. Aqui, o provisório dura onze anos."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 158, "depois": "Agora mesmo! Se a gente deixar para depois, vira mais uma regra que só o [NOME_CO_LEGADO] sabe."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 170, "depois": "Agora, o roteiro de quarta. Faz pergunta aberta e pede um episódio concreto, uma coisa que aconteceu mesmo. E fica de olho em palavra vaga, tipo \\\"fácil\\\"."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 173, "depois": "E pode esperar um conflito. A [NOME_CO_SUPERVISORA] cuida da fila, o [NOME_CO_SOLICITANTE] cuida do campo, e cada um vai puxar para o seu lado."}
+{"a": "rota_corporativo/co_04_preparacao.rpy", "n": 176, "depois": "Leva o dado das 72 horas. Pergunta difícil fica mais fácil de fazer com um número na mão."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 20, "depois": "Lembra do combinado: você conduz e eu vou anotando. Se precisar, eu entro."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 25, "depois": "Bom dia! Eu tenho até meio-dia, que a minha equipe tá no pico e eu deixei a fila com o Paulo."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 26, "depois": "SLA é o prazo combinado de atendimento. Na central, ele manda em tudo."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 33, "depois": "Fala, pessoal! Desculpa o colete, é que eu vim direto de uma subestação em Nova Iguaçu."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 35, "depois": "[player_name] está no estágio do Projeto Compasso e é quem vai conduzir a conversa hoje. Pode começar.", "nota": "só texto"}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 55, "depois": "Isso já é solução. A gente ainda nem sabe o que precisa mudar para eles. Se responderem \\\"aplicativo\\\", a gente vai construir uma coisa sem saber para quê."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 61, "depois": "Boa. Quando a pessoa conta um episódio, já aparece quem sofre, o que acontece e quanto custa."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 67, "depois": "Essa pergunta já leva a resposta junto. O [NOME_CO_SOLICITANTE] pode dizer que sim por educação, e a gente continua sem saber qual é o problema."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 70, "depois": "Volta um passo. Em vez de pedir opinião, pede para eles contarem uma vez que aconteceu."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 75, "depois": "Isso. Agora deixa ele falar."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 78, "depois": "Foi semana passada. O notebook do Wellington, um técnico meu, ficou sem VPN. E sem VPN ele não baixa as ordens de serviço."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 79, "depois": "Liguei pra central de manhã e me disseram que tava com o grupo de rede. Liguei de tarde, aí já tava em análise."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 81, "depois": "No outro dia cedo eu liguei de novo, e a terceira pessoa me disse que tinha sido resolvido na véspera. Na véspera! E ninguém tinha escrito nada."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 82, "depois": "E o Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido!"}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 97, "depois": "Assim a equipe entende \\\"fácil\\\" de um jeito, o [NOME_CO_SOLICITANTE] entende de outro, e ninguém consegue testar."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 107, "depois": "Conseguir fazer? Hum... Abrir o chamado pelo número e ver o estado, quem pegou e o que foi feito."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 111, "depois": "\\\"Fácil\\\" é como ele quer se sentir. Falta saber o que ele precisa conseguir fazer."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 116, "depois": "Eu conseguir abrir o chamado pelo número e ver o estado, quem pegou e o que foi feito. Só isso!"}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 119, "depois": "Essa regra já resolve uma parte. Agora, se a tela é fácil de usar, a gente só descobre vendo alguém usar. Fica para o teste com o protótipo."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 123, "depois": "Posso falar? Pra ele ver o que foi feito, o atendente vai ter que escrever a solução. E eu já sei onde isso vai parar."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 124, "depois": "Descrição obrigatória aumenta o TMA. A minha equipe hoje tá em seis minutos e quarenta por chamado, já tá no limite."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 126, "depois": "Eu preciso é de um relatório de SLA em que dê pra confiar. Mais um campo pra preencher, não!"}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 128, "depois": "Mas se ninguém escreve, eu ligo! E cada ligação minha também é tempo da sua equipe, [NOME_CO_SUPERVISORA]."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 129, "depois": "E cada minuto que o atendente passa escrevendo é um minuto a menos na próxima ligação!"}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 140, "depois": "Evitar? Eu quero evitar fila. E retrabalho, atendente respondendo a mesma coisa três vezes."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 141, "depois": "Eu quero parar de ter que ligar. E não quero mais técnico meu perdendo o dia."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 148, "depois": "Aí o que o [NOME_CO_SOLICITANTE] precisa some do registro, as ligações continuam, e o projeto perde o motivo de existir."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 153, "depois": "Desse jeito o documento fica com uma regra contradizendo a outra, e quem vai decidir é alguém que não conhece a central. Na inspeção, isso volta mais caro."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 157, "depois": "Cada um quer uma coisa, mas talvez os dois estejam com medo da mesma. Pergunta isso para eles."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 162, "depois": "Fila, claro. E retrabalho, atendente respondendo a mesma coisa três vezes."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 163, "depois": "Pra mim, é ter que ficar ligando. E técnico meu perdendo o dia."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 167, "depois": "Cobrança de andamento... 18\\%. É quase uma em cada cinco ligações."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 170, "depois": "Isso é fila, é retrabalho... Olha, eu nunca tinha visto por esse lado."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 172, "depois": "Então, se a pessoa vê o que foi feito, ela não liga. E a sua fila diminui!"}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 174, "depois": "Tá, descrição obrigatória eu aceito, se for curta e se já tiver modelo pronto pros casos de sempre: senha, VPN, notebook."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 175, "depois": "Fechado! Três linhas já tá ótimo, hoje não vem nenhuma."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 177, "depois": "Anotei: descrição curta e obrigatória, com modelo pronto. E o motivo, que são os 18\\% das ligações."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 181, "depois": "Tem outra coisa. Às vezes o chamado aparece como resolvido, e no dia seguinte o problema volta. Eu quero poder reabrir."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 182, "depois": "E eu quero saber quem mudou o quê. Na auditoria interna de 2021 eu passei uma semana inteira montando planilha, só pra explicar chamado fechado."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 183, "depois": "Atendente não pode ver o mesmo que supervisor, e admin já é outra história."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 184, "depois": "E a consulta tem que aguentar as nove da manhã, que é quando todo mundo liga ao mesmo tempo."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 186, "depois": "Ah, e se der, um aviso pelo WhatsApp! Técnico de campo não abre intranet, abre o celular."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 187, "depois": "Está tudo anotado. Só um ponto importante: o SGC continua sendo o sistema de registro. O Compasso mostra o que está nele, mas não substitui."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 190, "depois": "Bom, gente, meio-dia eu preciso estar na fila."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 192, "depois": "E eu na estrada. Olha, gostei. O pessoal da TI sempre me pergunta o que eu quero. Hoje quiseram saber o que aconteceu."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 200, "depois": "Pode vir! Senta do lado da Neusa de novo, que ela gostou de você. Só não marca nada às nove."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 205, "depois": "Opa, manda que eu testo! O Wellington vai ser o primeiro."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 208, "depois": "Obrigada por ouvirem a gente."}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 209, "depois": "Valeu, pessoal!"}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 229, "depois": "Olha o que a gente leva daqui: um caso de verdade, o que ele quer dizer com \\\"fácil\\\" e os dois de acordo por causa de um número. Bela manhã!"}
+{"a": "rota_corporativo/co_05_entrevista.rpy", "n": 230, "depois": "Agora passa tudo para o notebook, enquanto está fresco."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 22, "depois": "Vamos por partes. Antes do que a gente ouviu ontem, eu quero falar do que você fez."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 25, "depois": "Você começou pedindo um episódio, e foi por isso que o Wellington e o dia perdido apareceram na conversa."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 27, "depois": "Com uma ajuda, você chegou no episódio. Da próxima vez, já começa por ele. A história do Wellington rendeu mais do que qualquer opinião."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 30, "depois": "Quando o [NOME_CO_SOLICITANTE] falou \\\"fácil\\\", você perguntou o que ele precisava conseguir fazer, e ele mesmo disse o que queria ver."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 32, "depois": "No \\\"fácil\\\", você precisou de uma segunda pergunta, e tudo bem. O importante é que a tarefa ficou escrita."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 35, "depois": "E no conflito você foi atrás do que os dois queriam evitar. Foi dali que saíram os 18\\%."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 37, "depois": "No conflito eu dei uma força, e você chegou no que os dois queriam evitar. Guarda essa: quando os dois aceitam o mesmo dado, a briga acalma."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 51, "depois": "O primeiro eu dou de graça: \\\"a consulta mostra estado, atendente e solução\\\". Isso é uma coisa que o sistema faz, então é funcional."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 59, "depois": "Agora é com você. Este aqui veio da [NOME_CO_SUPERVISORA]."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 69, "depois": "A consulta em si é funcional. Só que este trecho fala da rapidez com que ela responde, e com que carga."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 70, "depois": "Se entrar como funcional, ninguém planeja teste de carga, e a gente vai descobrir o problema às nove da manhã, em produção."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 75, "depois": "Se a consulta pesar no Oracle no pico das 9h, a tela do atendente trava junto. São 140 pessoas paradas! Isso não é enfeite."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 80, "depois": "Certo. Fala de como o sistema se comporta, e tem número. Dá para medir e dá para reprovar."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 83, "depois": "Eu sempre faço a mesma pergunta: isso descreve uma ação ou um jeito de se comportar?"}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 88, "depois": "Pronto, vai para a coluna dois, já com teste de carga marcado."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 95, "depois": "O próximo é meu, confesso."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 105, "depois": "Exato. Ninguém vai clicar nisso na tela. É uma cerca em volta de como a gente pode construir."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 110, "depois": "Isso só limita onde a gente pode mexer. Consultar um chamado, por exemplo, é uma coisa que o Compasso faz. Essa, sim, vai na coluna funcional."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 115, "depois": "Se for desejo, alguém altera a tabela \\\"só um pouquinho\\\" numa sexta, e a rotina das 72 h para de funcionar sem ninguém perceber."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 123, "depois": "É restrição, então. Coluna três."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 130, "depois": "Isso está fora do problema. Ninguém pediu na entrevista, e não diminui nem ligação nem fila. Coluna quatro, desejo."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 133, "depois": "E o aviso pelo WhatsApp, que o [NOME_CO_SOLICITANTE] pediu? Esse resolve uma necessidade real, mas a gente ainda não sabe quanto custa nem que regra precisa seguir."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 135, "depois": "Por enquanto, desejo também. Anota aí que a gente volta nisso, sem data marcada."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 140, "depois": "As colunas servem para isto: cada tipo se confere de um jeito. No funcional, a gente testa se a consulta funciona. O não funcional, como os três segundos no pico, vai para o teste de carga."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 141, "depois": "A restrição a gente confere na revisão de arquitetura. E o desejo, conversando com quem pediu."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 144, "depois": "E ninguém acerta tudo de primeira. Uma vez eu classifiquei \\\"relatório em PDF\\\" como restrição e passei vergonha no CAB."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 152, "depois": "Gostei. Senta aqui que eu mostro coluna por coluna. Os erros a gente registra também."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 158, "depois": "Lembro! Foi em 2009, no meu primeiro mês na TI. Eu escrevi: \\\"o sistema deve ser ágil\\\"."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 159, "depois": "O desenvolvedor me perguntou \\\"ágil quanto?\\\", e eu não sabia responder! Guardo esse papel até hoje."}
+{"a": "rota_corporativo/co_06_avaliacao.rpy", "n": 164, "depois": "Parece mesmo. Mas lembra dos 3 s no pico? Se esse item vai para a coluna errada, o teste de carga nem entra no plano."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 22, "depois": "Olha isso aqui que eu achei hoje, lendo o código do fechamento!"}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 30, "depois": "JT, de [NOME_CO_LEGADO] Takeda! Tô certo ou tô certo?"}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 33, "depois": "Culpado. Foi numa sexta à noite, em 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 34, "depois": "Toda virada de ano alguém vai lá e acrescenta uma linha. Trocar por uma tabela, ninguém nunca teve coragem."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 36, "depois": "Catorze anos de feriado, linha por linha! Isso já é sítio arqueológico."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 46, "depois": "Era Java 6, servidor no subsolo e deploy de madrugada, copiando arquivo na mão."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 47, "depois": "E teste era ligar para a central e perguntar se a tela tinha aberto. Se a Neusa dissesse que sim, estava aprovado."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 54, "depois": "Sinceridade? Eu precisava do emprego."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 56, "depois": "Depois eu fui ficando, porque descobri que gosto de mistério. Cada rotina estranha daqui parece episódio de série policial."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 63, "depois": "Ah, aí eu conto a história da Tia Neide inteira. Em 2009, o servidor do SGC caía todo dia, às três da tarde."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 65, "depois": "A gente levou três semanas para descobrir. A dona Neide, da limpeza, desligava o ar-condicionado da sala às três, para economizar luz."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 66, "depois": "Aí o servidor esquentava e desmaiava. A gente fez um cartaz, ela virou a nossa maior aliada, e o servidor ganhou o nome dela."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 74, "depois": "Mas falando sério, um dia o SGC vai ter que morrer. Não dá pra depender de comentário \\\"não mexer\\\" a vida inteira!"}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 77, "depois": "Sistema grande não morre de uma vez, [NOME_CO_DEV]. Vai sendo substituído aos pedaços."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 79, "depois": "Já viu uma figueira mata-pau? Ela nasce em cima de uma árvore velha e vai descendo raiz em volta dela."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 80, "depois": "Passam os anos, a árvore velha some lá dentro e a figueira fica de pé sozinha. E ninguém precisou derrubar nada num dia só."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 83, "depois": "Tipo pôr só a consulta no Compasso primeiro, e a central continua no SGC enquanto isso?"}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 84, "depois": "Isso. E a central atendendo o tempo todo, que essa ninguém aqui pode parar."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 94, "depois": "Se ela funcionar fora do SGC, despenca aquele monte de \\\"e meu chamado?\\\" que a [NOME_CO_SUPERVISORA] recebe. Bora!"}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 100, "depois": "Se alguém mexe sem teste, o relatório do mês seguinte sai errado, e ninguém percebe até ser tarde."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 104, "depois": "Muito prudente."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 105, "depois": "Prudente até demais! Mas tudo bem, até o fim do estágio a gente te convence."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 120, "depois": "Vou pedir pra tombarem aquele comentário. Patrimônio histórico do Grupo Vértice!"}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 140, "depois": "Ela só acorda no tapa. Mas tem que ser o tapa certo, na hora certa. Está tudo aqui, na minha mão."}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 142, "depois": "E quando você tá de férias, a gente fica sem café! Bora escrever isso?"}
+{"a": "rota_corporativo/co_07_cafe.rpy", "n": 155, "depois": "Pronto, colado! Agora ela tem documentação, coisa que muita rotina do SGC não tem."}
+{"a": "rota_corporativo/co_08_casa_sem2.rpy", "n": 55, "depois": "(mensagem) Já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 22, "depois": "Bom dia! Vamos por partes: hoje a gente pega a conversa e transforma em especificação.", "nota": "troca aprovada na rodada 6, que cita o solicitante aqui"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 24, "depois": "Lembra do episódio do [NOME_CO_SOLICITANTE], né? O notebook do Wellington sem VPN, três ligações e um dia de campo perdido.", "nota": "troca aprovada na rodada 6, o nome passou para a fala anterior"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 28, "depois": "E este aqui você já conhece, o chamado 48213. Está como Resolvido, com o campo Solução em branco. Para quem abriu, é como se nada tivesse acontecido."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 32, "depois": "A história de usuário diz quem precisa, do que precisa e para quê. Monta uma comigo."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 36, "depois": "Repara no \\\"para\\\", que é onde fica o motivo. Se a tela ficar bonita e as ligações continuarem, a gente errou."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 42, "depois": "Bom dia! Ouvi falar em história e já tô dentro. Cheguei na parte boa?"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 53, "depois": "Olha só, os atores já são os perfis: solicitante, atendente, supervisor e admin. Metade do controle de acesso saiu daqui!"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 55, "depois": "Exatamente. Vamos para as exceções do UC01. O que pode dar errado quando alguém consulta?"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 56, "depois": "O SGC cair! Ele cai toda madrugada de domingo, já é tradição da casa."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 57, "depois": "Então a consulta mostra o último estado sincronizado, com data e hora, para a pessoa saber que a informação pode estar atrasada."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 62, "depois": "Acesso negado. No chamado tem nome, telefone, endereço de subestação. Proteger isso também é requisito."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 69, "depois": "Ué, parece ótimo. Eu assinava embaixo."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 70, "depois": "Por isso mesmo. Marca as palavras que cada pessoa ia entender de um jeito."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 74, "depois": "Três segundos, quatro campos e um modelo, isso eu sei programar. 'Rápida' eu não sabia!"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 82, "depois": "Agora a parte que mais importa: como é que a gente sabe que essa história ficou pronta? Que critério você escreveria?"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 88, "depois": "É um objetivo importante, mas não diz o que observar no sistema. Quem for testar vai olhar para onde? Cada pessoa ia aprovar por um motivo diferente."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 91, "depois": "Só que clicar não garante o que o [NOME_CO_SOLICITANTE] vai ver do outro lado. No 48213, alguém também clicou em Resolver."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 95, "depois": "Muito bom! Tem a situação inicial, a ação e um resultado que qualquer pessoa confere na tela. Dá para aprovar ou reprovar sem discussão."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 98, "depois": "Um critério precisa dizer três coisas: de onde a gente parte, o que acontece e o que dá para conferir no fim."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 103, "depois": "Então fica assim: dado um chamado Em atendimento, quando o suporte registra a solução e muda para Resolvido, a consulta mostra Resolvido e o texto registrado."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 104, "depois": "Agora qualquer pessoa da equipe testa do mesmo jeito. Você chegou lá!"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 108, "depois": "Pera, e se o atendente tentar resolver sem escrever nada? É fim de turno, a fila tá cheia, ele só quer fechar!"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 109, "depois": "Boa, [NOME_CO_DEV]! Isso é um caso limite. E você, o que propõe?"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 119, "depois": "Repetir o estado não explica nada. O [NOME_CO_SOLICITANTE] ia abrir a consulta e ler \\\"Resolvido: Resolvido\\\". É o chamado 48213 de novo, com outra roupa."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 123, "depois": "Perfeito. Com a solução vazia, o chamado não muda de estado e a tela diz o que falta. E quem decide a regra da central é a [NOME_CO_SUPERVISORA]."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 126, "depois": "Aí voltam as ligações que o [NOME_CO_SOLICITANTE] quer evitar, e o que foi explicado por telefone não fica registrado em lugar nenhum."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 129, "depois": "Pensa no que o [NOME_CO_SOLICITANTE] ia ver na consulta em cada caso. E em quem é a dona do processo da central."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 134, "depois": "Agora sim. O caso fica escrito, todo mundo sabe o que a tela vai fazer, e a [NOME_CO_SUPERVISORA] confirma, porque é a equipe dela que vai preencher."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 137, "depois": "Só tem um porém: a rotina das 72 h fecha chamado de senha sem descrição nenhuma. Esse caso limite briga com ela."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 139, "depois": "Vou anotar para a inspeção de quinta. Hoje a gente não resolve, mas também não deixa sumir."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 142, "depois": "Guarda os três no notebook: a história, o critério e o caso limite. Você ainda vai voltar neles muitas vezes."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 159, "depois": "Eu tenho um protótipo da tela de consulta desde antes de você chegar, e mexi nele no fim de semana. Só não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 171, "depois": "Ficou bonito, [NOME_CO_DEV]! Manda um print para o [NOME_CO_SOLICITANTE] hoje e pergunta se ele acha ali o que faltou no dia do Wellington."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 172, "depois": "Só lembra que protótipo serve para conversar. Ele mostra a ideia e ajuda a achar o que falta, mas não vai para produção."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 184, "depois": "Justo. Melhor esperar dois dias do que codar duas vezes. Bora revisar!"}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 188, "depois": "Falta a inspeção, que é na quinta, com a [NOME_CO_QUALIDADE]. A gente lê requisito por requisito e procura o que falta, o que tem duas leituras e o que briga com outra regra."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 189, "depois": "O conflito com a rotina das 72 h também vai para a pauta. É melhor achar o problema agora, no papel, do que depois, no código."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 190, "depois": "Faz sentido. Então até quinta eu só brinco no protótipo."}
+{"a": "rota_corporativo/co_09_historias.rpy", "n": 195, "depois": "Calma, gente! No protótipo pode mexer à vontade. Código de produção, só depois da inspeção de quinta."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 48, "depois": "Senta aí! Esta é a mesa dos veteranos e dos desconfiados."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 50, "depois": "Eu sou a desconfiada, ele é o veterano. Divisão justa."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 52, "depois": "Este estrogonofe não falha desde 2008. É o único sistema da empresa sem incidente registrado."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 61, "depois": "O de 2019. Era sexta, cinco da tarde, e subiu uma mudança pequena no fechamento, sem plano de volta."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 63, "depois": "No post-mortem, ninguém foi atrás de quem errou. A gente perguntou o que tinha deixado o erro passar. Foi dali que veio a regra de nada subir sem RFC."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 70, "depois": "A gente passa tanto tempo num lugar que ele vira casa, e nem percebe. Que pergunta difícil para uma terça... Come, que esfria."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 73, "depois": "É a reunião que a gente faz depois de um incidente. Conta o que aconteceu, hora a hora, e procura o que falhou no processo, em vez de procurar um culpado."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 74, "depois": "Se a pessoa tem medo de ser punida, ela esconde o erro, e a gente nunca fica sabendo o que consertar."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 82, "depois": "Chega mais! O [NOME_CO_DEV] está me mostrando o pico das nove como se fosse novidade."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 84, "depois": "É novidade em gráfico! Olha essa curva, segunda depois de feriado parece uma montanha."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 100, "depois": "IA pra prever pico de chamado. Se eu souber antes que na segunda depois do feriado vem muito mais pedido de senha, a central escala mais gente."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 102, "depois": "E a primeira coisa que a [NOME_CO_SUPERVISORA] vai perguntar é de onde saiu o número."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 103, "depois": "É por isso que eu já tô montando a planilha! Aprendi com ela que número sem fonte nem entra na reunião."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 106, "depois": "Primeiro a gente olha o que resolve o problema de quem sofre com ele. Depois, o que cabe no tempo que a equipe tem de verdade."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 124, "depois": "Quer ver o PL/SQL da rotina das 72 h? Isso aí tem história. Metade está no código, a outra metade eu conto."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 127, "depois": "Foi um bom almoço. Agora é digestão e PL/SQL, nessa ordem."}
+{"a": "rota_corporativo/co_10_almoco.rpy", "n": 133, "depois": "Quinta de manhã tem CAB. Se você quiser assistir, eu ponho o seu nome na lista de ouvintes. Leva caneta, porque sempre aparece pergunta difícil."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 22, "depois": "Boas-vindas! Todo mundo diz que esta parte é chata, mas é a que mais economiza retrabalho."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 26, "depois": "Quem conduz é a [NOME_CO_QUALIDADE]. Eu observo e dou palpite quando ela deixar."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 31, "depois": "O checklist é curto. Para cada requisito, a gente faz cinco perguntas:"}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 37, "depois": "Você começa. Primeiro item."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 46, "depois": "Exato, isso é informação ausente. A frase é curta, parece completa, e deixa quatro perguntas sem resposta."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 49, "depois": "O [NOME_CO_DEV] ia escolher 30 dias, e a [NOME_CO_SUPERVISORA] espera 7. Essa diferença só ia aparecer no teste de aceitação, com a tela pronta e a central olhando."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 52, "depois": "Aí a pessoa ia ser obrigada a reabrir, e isso não faz sentido. Trocar o verbo não preenche a lacuna: continua sem prazo, sem motivo e sem regra para a solução anterior."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 55, "depois": "Lê de novo como se você fosse testar isso amanhã. O que você ia precisar perguntar antes?"}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 60, "depois": "São essas. O que a gente deixar em branco, quem pegar o código vai ter que decidir na pressa. Anota aí."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 64, "depois": "Vamos ao próximo."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 72, "depois": "Continua sem número. Como é que alguém reprova esse teste? Para o [NOME_CO_DEV], dez segundos é rápido. Para o atendente com cliente na linha, é uma eternidade."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 79, "depois": "Anotado: até 3 s em 95\\% das consultas, com 1.500 usuários simultâneos no pico das 9h. Agora dá para testar."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 82, "depois": "Procura as palavras que cada pessoa ia ler de um jeito diferente."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 87, "depois": "Pronto. Ambiguidade a gente resolve assim, com um número que a [NOME_CO_SUPERVISORA] e o [NOME_CO_DEV] leem igual."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 91, "depois": "É o mesmo 'rápida' que vocês caçaram no termo de abertura. Alguém copiou a frase velha, e ela voltou."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 96, "depois": "Agora, o que a [NOME_CO_MENTORA] anotou na segunda. São dois itens, lado a lado."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 105, "depois": "Ela fecha uns 300 chamados de senha por semana. Sem ela, a fila da central volta a crescer. É velha, mas tem motivo: nasceu de uma greve."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 109, "depois": "Exatamente. Isso é inconsistência, e a equipe não decide sozinha. A gente leva para a dona do processo, já com uma sugestão."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 112, "depois": "Aí tudo depende da ordem de execução. Um teste aprova, outro reprova, e ninguém sabe qual está certo."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 115, "depois": "As duas regras têm motivo para existir. Quem é que tem autoridade para escolher?"}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 120, "depois": "Ela mesma. A gente mostra o conflito e leva uma proposta, mas quem decide é quem responde pela central."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 123, "depois": "A proposta é a rotina continuar, só que gravando uma descrição padrão e registrando a ação na trilha. Manda para ela."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 142, "depois": "Registrei a exceção da RF-03, com responsável, motivo e data. Agora as duas regras podem conviver."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 149, "depois": "O último é bônus. Apareceu no documento ontem à noite:"}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 152, "depois": "O autor é o [NOME_CO_DEV], com o comentário \\\"brincadeira, mas e se?\\\". É estranho ao contexto, e ninguém precisa disso. Está cortado."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 161, "depois": "Agora é a sua vez de escrever. O [NOME_CO_SOLICITANTE] pediu para reabrir o chamado quando a solução não funciona. Escreve o requisito e um critério de aceitação."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 162, "depois": "Depois confere se dá para saber quem pode reabrir, em que situação, o que você espera ver e em que caso o sistema tem que recusar."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 181, "depois": "Tudo bem deixar em aberto. Outro dia, com mais calma, a gente escreve."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 201, "depois": "Pois é, cada um reparou numa coisa. Melhor descobrir agora, antes de começar a programar."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 206, "depois": "Nem eu acerto tudo, por isso a gente inspeciona junto. Em 2009 eu escrevi \\\"o sistema deve ser ágil\\\", e ninguém me demitiu."}
+{"a": "rota_corporativo/co_11_inspecao.rpy", "n": 208, "depois": "É cansativo mesmo. Mas um defeito achado no papel custa uma conversa. No código, custa uma RFC."}

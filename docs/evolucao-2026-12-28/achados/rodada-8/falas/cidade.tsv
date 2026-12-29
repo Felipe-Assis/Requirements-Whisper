@@ -1,0 +1,732 @@
+cartaz_sopa.rpy	42	favor_guto	(mensagem) Fala! Fiz o cartaz da sopa. Vem ver aqui na cozinha? Preciso de um olho q não seja o meu 😅
+cartaz_sopa.rpy	47	favor_guto	(mensagem) Blz, a gente se vira. Quinta tem sopa, hein
+cartaz_sopa.rpy	61	favor_guto	Oi! Você é [player_name], né? Eu sou o Guto. Faço a sopa de quinta aqui na cozinha, para quem aparecer.
+cartaz_sopa.rpy	64	favor_guto	Sabe aquele desenho que você prendeu na geladeira? Pedi para a IA fazer flores iguais. Era uma homenagem.
+cartaz_sopa.rpy	66	favor_guto	Pode falar. O que você achou?
+cartaz_sopa.rpy	71	favor_guto	Não perguntei para ninguém. Perguntei para a máquina.
+cartaz_sopa.rpy	73	favor_guto	É da Joice? Eu conheço a Joice e nem percebi! Pior ainda.
+cartaz_sopa.rpy	75	favor_guto	Joice? Aquela do ‘é urgente’, que estava indo para a aula? Eu achei que o desenho tinha vindo com o ímã.
+cartaz_sopa.rpy	77	favor_guto	Joice? O desenho tem dona? Achei que tinha vindo com o ímã.
+cartaz_sopa.rpy	80	favor_guto	Então eu copiei a flor de alguém e nem sabia. Não vou pendurar isso sem falar com ela.
+cartaz_sopa.rpy	83	favor_guto	Você me ajuda? Eu não sei nem como começar.
+cartaz_sopa.rpy	95	joice	(mensagem) Ué. Essa folha é minha?? Tô indo aí
+cartaz_sopa.rpy	97	joice	(mensagem) Outro dia era urgente, hoje nem legenda tem kkk Pera. Essa folha é minha?? Tô indo aí
+cartaz_sopa.rpy	99	joice	(mensagem) Olha, dessa vez vc explicou kkk Pera. Essa folha é minha?? Tô indo aí
+cartaz_sopa.rpy	102	favor_guto	Ela pôs dois pontos de interrogação. Isso é bom?
+cartaz_sopa.rpy	114	joice	Oi, [player_name]. Oi, Guto. Vim de chinelo e sem pão. Cadê a folha?
+cartaz_sopa.rpy	117	joice	Oi, [player_name]. Vim de chinelo mesmo. Cadê a folha?
+cartaz_sopa.rpy	119	favor_guto	Prazer! Eu fiz o cartaz, mas pelo visto a folha eu peguei de você.
+cartaz_sopa.rpy	121	favor_guto	Prazer, Joice. Então era com você que eu tinha que ter falado.
+cartaz_sopa.rpy	124	joice	Está bonito, Guto. E é a minha folha torta mesmo, ó.
+cartaz_sopa.rpy	125	joice	Sabe por que ela é torta? Porque eu erro essa curva. Faz anos que eu tento acertar.
+cartaz_sopa.rpy	126	joice	Só não tem o meu nome. Pera, não é que eu queira meu nome em tudo. Mas dava para perguntar, né? [player_name] sabia onde me achar.
+cartaz_sopa.rpy	129	favor_guto	Eu quis fazer surpresa. Nem pensei que a IA aprendeu isso com o desenho dos outros. E eu ainda fui lá e dei o seu para ela copiar.
+cartaz_sopa.rpy	130	favor_guto	Então esse eu não penduro. Desculpa, Joice.
+cartaz_sopa.rpy	132	favor_guto	E você, [player_name]? Se o desenho fosse seu, o que você ia querer?
+cartaz_sopa.rpy	136	joice	É. Uma mensagem já bastava. Eu ia dizer que sim e ainda ia mandar foto.
+cartaz_sopa.rpy	138	favor_guto	Então eu estou perguntando agora. Pode?
+cartaz_sopa.rpy	141	favor_guto	Isso eu resolvo já. Cadê a caneta?
+cartaz_sopa.rpy	142	joice	Calma. O nome ajuda, mas essa flor aí não fui eu que fiz.
+cartaz_sopa.rpy	143	joice	Vamos fazer outro, com tesoura e papel. Pode ficar torto. [player_name], você cola?
+cartaz_sopa.rpy	145	favor_guto	Eu escrevo. Minha letra é feia, mas dá para ler.
+cartaz_sopa.rpy	149	favor_guto	Hoje somos só nós três. [player_name], se eu cortar torto demais, me avisa antes da cola.
+cartaz_sopa.rpy	165	joice	A cola é com você, [player_name]. Guto, isso aí era para ser o quê?
+cartaz_sopa.rpy	166	favor_guto	Uma pétala. Faz de conta.
+cartaz_sopa.rpy	168	npc_roommate	Faz muito de conta, hein.
+cartaz_sopa.rpy	170	favor_lia	[player_name], cola o caule por baixo da flor. Por cima, vira cerca.
+cartaz_sopa.rpy	172	npc_roommate	[player_name], o caule da Lia saiu retinho. A minha folha você cola meio escondida.
+cartaz_sopa.rpy	184	joice	Ficou meio torto. Eu gostei assim.
+cartaz_sopa.rpy	185	favor_guto	E tem o nome de quem fez. Os dois.
+cartaz_sopa.rpy	189	npc_roommate	Meu nome não precisa, não. Eu só cortei. Quem fez foram vocês.
+cartaz_sopa.rpy	191	favor_lia	O meu não precisa. Eu só dobrei uns caules, e já vou voltar para o meu livro.
+cartaz_sopa.rpy	192	favor_guto	Da próxima vez eu pergunto antes. Mesmo se for surpresa.
+cartaz_sopa.rpy	193	joice	Aí deixa de ser surpresa.
+cartaz_sopa.rpy	194	favor_guto	É, essa parte eu ainda não resolvi. Obrigado, [player_name]. Sozinho eu tinha pendurado.
+cartaz_sopa.rpy	219	npc_roommate	[player_name], hoje não tem planilha, né? Então eu ajudo.
+cartaz_sopa.rpy	220	favor_guto	Só papel. Aqui você pode escrever ‘reais’ à vontade.
+cartaz_sopa.rpy	222	npc_roommate	[player_name], sabe quando eu falei que o outro tava bom? Retiro metade. Me dá essa tesoura.
+cartaz_sopa.rpy	227	favor_lia	Barulho de tesoura a esta hora. É comida ou é papel?
+cartaz_sopa.rpy	228	favor_guto	Papel. Ninguém cozinha.
+cartaz_sopa.rpy	230	favor_lia	Então eu fico. No jantar você lavou a louça, [player_name], e eu comi sentada. Hoje eu faço os caules.
+cartaz_sopa.rpy	232	favor_lia	Então eu fico. No jantar você pôs a mesa, [player_name], e eu comi sentada. Hoje eu faço os caules.
+cartaz_sopa.rpy	242	npc_roommate	(mensagem) Ei, desce na cozinha. O Guto, aquele q faz a sopa de quinta, quer opinião num cartaz
+cartaz_sopa.rpy	243	npc_roommate	(mensagem) Eu disse q tava bom e ele não acreditou
+cartaz_sopa.rpy	249	npc_roommate	(mensagem) Blz. Então ele vai ter q acreditar em mim
+encontros_semana7.rpy	53	saude_npc_recepcao	Oi, [player_name]. Vamos pegar logo aquela mesa? Hoje eu quero almoçar sentada.
+encontros_semana7.rpy	60	saude_npc_recepcao	Este arroz está bom, mas é só arroz. No domingo eu faço risoto lá em casa, e ninguém deixa nem um grão na panela.
+encontros_semana7.rpy	64	saude_npc_recepcao	Difícil nada. Eu escrevo para você, quer ver?
+encontros_semana7.rpy	67	saude_npc_recepcao	Refogue a cebola. Ponha o arroz. Caldo aos poucos. No fim, queijo.
+encontros_semana7.rpy	72	saude_npc_recepcao	Pronto. Está tudo aí.
+encontros_semana7.rpy	79	saude_npc_recepcao	Então é a receita certa para começar. Eu faço isso de olho fechado.
+encontros_semana7.rpy	81	saude_npc_recepcao	É o melhor lugar. Na minha casa, papel que não está na geladeira some.
+encontros_semana7.rpy	84	saude_npc_recepcao	Mas não vai dar errado, tá? Agora come, que o seu está esfriando.
+encontros_semana7.rpy	101	joice	(mensagem) Meu fogão quebrou. Posso cozinhar hoje aí na sua república? Levo os ingredientes e deixo um prato para você.
+encontros_semana7.rpy	102	joice	(mensagem) Quero fazer o risoto da receita que tá na sua geladeira. Aquela que a Sônia, da recepção, escreveu pra você.
+encontros_semana7.rpy	109	joice	(mensagem) Tranquilo, vou de pão hoje. Amanhã eu resolvo o fogão
+encontros_semana7.rpy	121	joice	Eu segui tudo e virou parede. A colher fica em pé no meio da panela. Sozinha.
+encontros_semana7.rpy	126	saude_npc_recepcao	Boa noite. Cadê a panela?
+encontros_semana7.rpy	127	joice	Ali. Está escrito ‘arroz’, eu usei arroz. ‘Caldo aos poucos’, eu pus aos poucos.
+encontros_semana7.rpy	130	saude_npc_recepcao	Ué. Lá em casa dá certo toda vez.
+encontros_semana7.rpy	137	saude_npc_recepcao	Faz assim: você lê, e eu não falo nada.
+encontros_semana7.rpy	138	joice	Se eu puser fogo, você pode falar.
+encontros_semana7.rpy	143	joice	Maravilhoso. E amanhã, quando você não estiver aqui, eu faço o quê? Ligo para o arroz?
+encontros_semana7.rpy	144	saude_npc_recepcao	É. O jantar eu resolvi. O papel continua errado.
+encontros_semana7.rpy	149	saude_npc_recepcao	Mudou tudo de uma vez. Agora não dá para saber qual era o problema.
+encontros_semana7.rpy	155	joice	‘Refogue a cebola.’ Certo. ‘Ponha o arroz.’ Este aqui, do pote.
+encontros_semana7.rpy	159	joice	Ela quase falou. Isso conta como falar.
+encontros_semana7.rpy	160	saude_npc_recepcao	Esse é o do feijão. Para risoto é o arbóreo. Lá em casa eu separo antes, nem pensei em escrever.
+encontros_semana7.rpy	163	joice	‘Caldo aos poucos.’ Direto da geladeira.
+encontros_semana7.rpy	166	saude_npc_recepcao	Ah. Quente! Eu deixo o caldo numa panelinha do lado, em fogo baixo. Faço isso de memória. No papel não tem.
+encontros_semana7.rpy	168	joice	Quanto é ‘aos poucos’?
+encontros_semana7.rpy	169	saude_npc_recepcao	Uma concha. Espera secar. Aí, outra.
+encontros_semana7.rpy	170	joice	Concha de quem? A daqui parece um balde.
+encontros_semana7.rpy	181	saude_npc_recepcao	Agora, sim. A colher caiu.
+encontros_semana7.rpy	183	joice	Hum. Tá. Agora eu entendi por que você quis passar isso adiante.
+encontros_semana7.rpy	186	saude_npc_recepcao	Aprendi olhando minha mãe. Eu perguntava quanto, e ela dizia: até ficar bom.
+encontros_semana7.rpy	188	joice	Ela escreveu alguma vez?
+encontros_semana7.rpy	189	saude_npc_recepcao	Não. Aí eu escrevi igual ela falava: para quem já sabe.
+encontros_semana7.rpy	194	saude_npc_recepcao	Isso. É igual documento: melhor saber antes de entrar na fila.
+encontros_semana7.rpy	197	joice	Meu nome numa receita! Minha avó vai pedir para ver a panela antes de acreditar.
+encontros_semana7.rpy	198	saude_npc_recepcao	E embaixo o que precisa ter em mãos, tá? Nome não esquenta caldo.
+encontros_semana7.rpy	200	saude_npc_recepcao	Me dá uma cópia? A minha também está sem essa parte.
+encontros_semana7.rpy	202	joice	Dou. Mas você leva o papel com a mancha. O limpo fica na geladeira.
+encontros_semana7.rpy	217	st_ceo	(mensagem) Tá por perto? Dá um pulo no coworking? Tô perdendo uma briga pra 80 caracteres.
+encontros_semana7.rpy	224	st_ceo	(mensagem) Tranquilo! As letras também não vão a lugar nenhum. Descansa.
+encontros_semana7.rpy	238	st_ceo	Plataforma inteligente de saúde financeira para potencializar a jornada do universitário!
+encontros_semana7.rpy	242	st_ceo	Oi! É... não. É o texto da loja. Oitenta caracteres pra convencer alguém a instalar. E agora eu só consigo ler xampu.
+encontros_semana7.rpy	244	st_ceo	Se você, que conhece o app, não entendeu, imagina quem nunca viu. Senta! Quer água? Só tem água.
+encontros_semana7.rpy	249	st_ceo	E ainda passou do limite. São oitenta e nove caracteres para não dizer nada.
+encontros_semana7.rpy	257	st_ceo	Tem verbo! Dá para imaginar o dedo na tela. E é tudo verdade, eu vi funcionar hoje.
+encontros_semana7.rpy	261	st_ceo	Uau. Essa vende.
+encontros_semana7.rpy	263	st_ceo	Aí é uma estrela. E a pessoa tem razão. A gente soma gasto, não cria dinheiro.
+encontros_semana7.rpy	270	st_ceo	E ‘metas’ nem entra na 1.0. Eu acabei de anunciar uma coisa que não existe. Em voz alta. De novo.
+encontros_semana7.rpy	276	st_ceo	Sabe o que é engraçado? Eu falo difícil quando estou com medo de acharem pequeno.
+encontros_semana7.rpy	278	st_ceo	É um total que está certo. Para quem conta moeda, isso é enorme.
+encontros_semana7.rpy	280	st_ceo	Falei sem pensar. Acho que o truque é esse: falar antes de o medo chegar.
+encontros_semana7.rpy	284	st_ceo	‘Um total que está certo.’ Na loja vão perguntar ‘total de quê?’. Mas gostei. Me manda a gravação depois?
+encontros_semana7.rpy	286	st_ceo	Minha mãe. Se ela perguntar ‘e para que serve?’, eu reescrevo. Ela não tem dó. É a melhor revisora que existe.
+encontros_semana7.rpy	287	st_ceo	A Tainá ainda lê antes de ir para a loja, eu não publico texto sozinho. Aprendi. Na segunda vez, mas aprendi.
+encontros_semana7.rpy	288	st_ceo	Agora vamos comer. O pastel da esquina se descreve numa palavra e tem fila. Eu tenho inveja daquele texto.
+encontros_semana7.rpy	301	co_dev	(mensagem) Já foi embora? Estou no café do térreo com o pato. Ele concorda com tudo que eu digo. Preciso de outra opinião.
+encontros_semana7.rpy	308	co_dev	(mensagem) O pato agradece. Descansa.
+encontros_semana7.rpy	323	co_dev	Bora, senta! Eu não estou trabalhando. Isto é o salão da minha madrinha. É quase lazer.
+encontros_semana7.rpy	324	co_dev	Primeira pergunta: botão azul combina com salão? Pensa com calma. O pato já votou que sim.
+encontros_semana7.rpy	325	co_dev	Consertei a agenda dela. Agora estou limpando os dados. Olha a bagunça que ela faz no campo do nome.
+encontros_semana7.rpy	327	co_dev	Os nomes aqui são inventados, tá? A bagunça é verdadeira. ‘Lourdes ALERGIA AMÔNIA.’ ‘Téia só quinta.’ ‘Rosa mãe da Rosinha.’
+encontros_semana7.rpy	328	co_dev	Campo de nome é para nome! Vou passar um script que tira tudo depois da primeira palavra. Fica limpinho.
+encontros_semana7.rpy	331	co_dev	Fica Lourdes.
+encontros_semana7.rpy	342	co_dev	Ela não está usando errado. Ela está me dizendo o que falta. Há oito anos. Em maiúsculas.
+encontros_semana7.rpy	347	co_dev	Ficou lindo. E perigoso. Agora ela teria que lembrar de cabeça, no meio de quatorze clientes.
+encontros_semana7.rpy	352	co_dev	Funcionou porque quem lê é ela. Mês passado entrou uma ajudante. Leu ‘só quinta’ e achou que era sobrenome.
+encontros_semana7.rpy	356	co_dev	E eu chamando de bagunça. Era um pedido. Só não veio escrito ‘pedido’.
+encontros_semana7.rpy	358	co_dev	Então um campo de cuidado, que aparece antes do horário. E um de preferência. O nome fica sendo o nome.
+encontros_semana7.rpy	361	co_dev	Eu ia adivinhar. Com muito carinho.
+encontros_semana7.rpy	366	co_dev	Rapidinho, madrinha. Quando a senhora escreve ‘só quinta’, é porque a pessoa pediu ou porque a senhora prefere?
+encontros_semana7.rpy	368	co_dev	Não era preferência. Era o único dia dela.
+encontros_semana7.rpy	370	co_dev	Sabe por que eu quero reescrever tudo? Porque código meu, novo, eu entendo. O dos outros, eu tenho que perguntar.
+encontros_semana7.rpy	372	co_dev	Dá. Mas olha o que eu ia apagar.
+encontros_semana7.rpy	375	co_dev	Segunda, com o salão fechado. Eu levo um desenho no papel. Se eu levar pronto, ela diz que está ótimo só para me agradar.
+encontros_semana7.rpy	377	co_dev	Que ficou feio e que funcionou oito anos. E que da próxima vez ele assine e escreva o porquê. E que durma.
+encontros_semana7.rpy	380	co_dev	Anotado. No campo certo.
+epilogue/desfecho.rpy	85	developer_requirements	[texto]
+epilogue/desfecho.rpy	87	st_mentora	[texto]
+epilogue/desfecho.rpy	89	co_mentora	[texto]
+epilogue/desfecho.rpy	119	npc_roommate	Eu chamei três pessoas. Elas também chamaram três pessoas. É matemática.
+epilogue/desfecho.rpy	123	npc_roommate	Essa eu já ouvi pela metade. Conta de novo, que agora tem público.
+epilogue/desfecho.rpy	125	npc_roommate	Viu? É por isso que todo mundo veio. E é por isso que vai faltar arroz.
+epilogue/desfecho.rpy	138	joice	Guardei o lado que tem sombra. Senta aqui e me conta tudo, sem resumir.
+epilogue/desfecho.rpy	141	joice	Eu desenhei enquanto você falava. Ficou com cara de quem descansou. Demorou oito semanas.
+epilogue/desfecho.rpy	143	joice	Pode. A gente começa pelo silêncio. O resto do mundo espera cinco minutos.
+epilogue/desfecho.rpy	144	joice	Semana que vem eu apresento um desenho. Depois a gente compara os medos? Eu conto o meu e você conta o seu.
+epilogue/desfecho.rpy	152	joice	Um lápis é seu. Hoje você desenha, e eu dou opinião sem ter preparado nada.
+epilogue/desfecho.rpy	155	joice	Parece um pão de forma com foto. Adorei. Assina embaixo.
+epilogue/desfecho.rpy	157	joice	Você esqueceu uma perna. Deixa. Agora ele tem personalidade.
+epilogue/desfecho.rpy	158	joice	Companhia de caderno é difícil de achar. Não some só porque o estágio acabou, hein?
+interiores/cenarios_novos.rpy	101	developer_test	Valeu pela companhia, [player_name]. Eu teria parado na terceira página.
+interiores/cenarios_novos.rpy	103	st_estudante	Obrigada pela companhia, [player_name]. Sem você eu já estaria no celular.
+interiores/cenarios_novos.rpy	105	co_dev	Valeu, [player_name]. Fazia tempo que eu não lia nada sem abrir outra aba.
+interiores/cidade_aberta.rpy	38	developer_quality	Temos quarenta e cinco minutos. Vamos escolher um primeiro passo para ajudar quem chega à mostra a encontrar uma atividade.
+interiores/cidade_aberta.rpy	40	developer_quality	Na sua última visita, você começou ouvindo as pessoas. Hoje dá para aproveitar aquelas perguntas ou experimentar um rascunho.
+interiores/cidade_aberta.rpy	42	developer_quality	Na sua última visita, você começou pelo rascunho. Podemos comparar outra versão ou voltar às perguntas que ele deixou.
+interiores/cidade_aberta.rpy	54	developer_quality	Uma pergunta concreta ajuda a não preencher o cartaz com a resposta errada.
+interiores/cidade_aberta.rpy	59	developer_quality	O rascunho deixa uma dúvida visível. Depois precisamos conferir se ela também aparece com quem vai usar o cartaz.
+interiores/cidade_aberta.rpy	62	developer_quality	Por hoje, paramos aqui. Sua escolha fica como lembrança da oficina; você decide se quer voltar em outra semana.
+interiores/rede.rpy	27	npc_roommate	Você ainda está de pé? Preciso de ajuda. Lembra do cartaz falso da matrícula? Colaram outro, no bandejão, com um código para ler no celular.
+interiores/rede.rpy	28	npc_roommate	Eu entrei nele e digitei minha senha.
+interiores/rede.rpy	30	npc_roommate	Você ainda está de pé? Preciso de ajuda. Sabe o cartaz da matrícula, com um código para ler no celular?
+interiores/rede.rpy	31	npc_roommate	Era falso. Eu entrei nele e digitei minha senha.
+interiores/rede.rpy	32	npc_roommate	A professora [NOME_FAVOR_HELENA] está no laboratório com a equipe da rede no telefone. Ela pediu gente para ajudar.
+interiores/rede.rpy	36	npc_roommate	Valeu. Vou assim mesmo, de chinelo.
+interiores/rede.rpy	45	npc_roommate	Tranquilo, eu vou lá. A equipe da rede segura hoje. O painel fica no laboratório didático, se você quiser ver depois.
+interiores/rede.rpy	49	npc_roommate	Beleza. Na volta eu conto.
+interiores/rede.rpy	61	npc_roommate	Conseguiram fechar. Nenhuma proteção deu conta de tudo. A senha barrou um, o código barrou outros. Só a chave de acesso parou a página falsa.
+interiores/rede.rpy	62	npc_roommate	E já tinha alguém lá dentro. Ainda bem que cada conta dava acesso a pouca coisa, o alerta veio e encerraram as sessões.
+interiores/rede.rpy	63	npc_roommate	E o que saiu não volta. Amanhã a universidade avisa todo mundo. Eu já troquei minha senha.
+interiores/rede.rpy	65	npc_roommate	Se quiser ver com os próprios olhos, o painel ficou no laboratório didático.
+interiores/rede.rpy	82	npc_roommate	Cheguei com reforço. É aquele cartaz da matrícula, o do código. Digitei minha senha.
+interiores/rede.rpy	84	favor_helena	Você e mais 41 pessoas, [NOME_NPC_ROOMMATE]. Agora alguém de fora usa essas senhas no Portal do Aluno. Está levando fichas de matrícula: {b}nome, telefone, CPF e foto{/b}.
+interiores/rede.rpy	86	npc_roommate	Agora? Tipo, agora agora?
+interiores/rede.rpy	90	favor_helena	Agora. [player_name], que bom que você veio. Senta aqui.
+interiores/rede.rpy	91	favor_helena	A equipe da rede está no telefone comigo. Este painel desenha o que acontece lá dentro. {b}Você é a seta.{/b} As camadas que ficarem ligadas no fim passam a valer no portal.
+interiores/rede.rpy	92	favor_helena	Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. {b}Feche a saída.{/b}
+interiores/rede.rpy	100	favor_helena	O portal fica com as camadas que vocês ligaram. Agora vão dormir.
+interiores/rede.rpy	102	favor_helena	Sem problema. A equipe da rede segura o resto por hoje. O painel fica aqui no laboratório, quando você quiser voltar.
+interiores/rede.rpy	117	favor_helena	O painel continua ligado com o que aconteceu naquela noite. Pode refazer do seu jeito.
+interiores/rede.rpy	120	favor_helena	Tá tudo no painel. [NOME_NPC_ROOMMATE] e mais 41 pessoas digitaram a senha numa página falsa. Alguém usou essas senhas pra levar fichas do Portal do Aluno.
+interiores/rede.rpy	121	favor_helena	{b}Você é a seta.{/b} Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. {b}Feche a saída.{/b}
+intermissoes/convivencia.rpy	47	favor_nina	Senta um minuto? Vim buscar um lanche antes de sair. Se eu decidir pelo cheiro, compro a vitrine inteira.
+intermissoes/convivencia.rpy	48	favor_nina	Hoje não tem peça para experimentar. Trouxe um retalho meu na bolsa e prometi não transformar o intervalo em trabalho.
+intermissoes/convivencia.rpy	52	favor_nina	Gosto quando posso escolher uma coisa só porque quero usar. Estou pensando numa saia com bolsos enormes.
+intermissoes/convivencia.rpy	53	favor_nina	Não aqueles que cabem só uma chave. Bolsos de sair sem bolsa. É uma ambição muito séria.
+intermissoes/convivencia.rpy	55	favor_nina	Finalmente uma orientação que cabe no meu intervalo. Vou seguir essa.
+intermissoes/convivencia.rpy	56	favor_nina	Só não me deixa acrescentar 'olhar uma costura rapidinho' depois do café.
+intermissoes/convivencia.rpy	61	favor_nina	Aliás, combinei de levantar o braço mais uma vez, devagar. Uma só. Hoje ele só vai até a vitrine.
+intermissoes/convivencia.rpy	63	favor_nina	Aliás, gostei de só poder contar onde a roupa puxava, sem levantar o braço de novo. Hoje ele só vai até a vitrine.
+intermissoes/convivencia.rpy	64	favor_nina	E você, conseguiu descansar um pouco essa semana? Pode sentar aqui mesmo sem ter terminado nada.
+intermissoes/convivencia.rpy	71	favor_nina	Hoje escolho pelo filme. Se alguém perguntar da roupa, vou responder que o figurino da plateia já está resolvido.
+intermissoes/convivencia.rpy	72	favor_nina	Gosto quando uma história deixa uma pergunta no ar. Só não gosto quando o som não deixa a gente ouvir qual era a pergunta.
+intermissoes/convivencia.rpy	76	favor_nina	Muito. Até quando eu e a outra pessoa vimos filmes completamente diferentes na mesma tela.
+intermissoes/convivencia.rpy	77	favor_nina	Melhor se tiver um banco do lado de fora. Discussão de pé vira despedida em três frases.
+intermissoes/convivencia.rpy	79	favor_nina	Também vale. A gente pode guardar a primeira impressão sem defender uma tese na porta.
+intermissoes/convivencia.rpy	80	favor_nina	Depois, se quiser, me manda uma cena que ficou na cabeça. Uma cena já dá conversa.
+intermissoes/convivencia.rpy	85	favor_nina	Já fui peça de prova uma vez, levantando o braço devagar. Hoje só quero ser plateia: poltrona boa é a que não puxa costura.
+intermissoes/convivencia.rpy	87	favor_nina	Já tive minha rodada de contar onde a roupa puxava. Hoje só quero ser plateia e não apontar nada para ninguém.
+intermissoes/convivencia.rpy	88	favor_nina	Ainda vou conferir o horário antes de comprar. Ter vontade de ir e ter ingresso são duas etapas diferentes.
+intermissoes/convivencia.rpy	94	favor_aline	Hoje vim comprar um presente. Se eu oferecer uma oficina sem perceber, pode me devolver à condição de visitante.
+intermissoes/convivencia.rpy	95	favor_aline	Quero uma imagem que a pessoa tenha vontade de deixar perto da mesa. Mas só sei escolher as que eu colocaria na minha.
+intermissoes/convivencia.rpy	99	favor_aline	Essa janela torta. Parece que alguém abriu para ouvir a rua, não para mostrar uma casa perfeita.
+intermissoes/convivencia.rpy	100	favor_aline	Pronto. Você perguntou uma coisa e eu descobri por que fiquei aqui tanto tempo.
+intermissoes/convivencia.rpy	102	favor_aline	Uma dedicatória sem explicar como a pessoa deve gostar da imagem. Isso eu consigo fazer.
+intermissoes/convivencia.rpy	103	favor_aline	E nada de escrever no verso sem perguntar à galeria. Aprendi a desconfiar das minhas ideias com cola.
+intermissoes/convivencia.rpy	109	favor_aline	Desta vez ele veio passear fechado. Nem tudo que cabe num caderno precisa entrar nele hoje.
+intermissoes/convivencia.rpy	110	favor_aline	Desde aquele sábado, tenho tentado guardar também o tempo de não organizar nada para ninguém.
+intermissoes/convivencia.rpy	114	favor_aline	No começo eu fazia uma lista de coisas para descansar. Virou mais uma lista para cumprir.
+intermissoes/convivencia.rpy	115	favor_aline	Agora tento começar sentando. O resto eu vejo depois.
+intermissoes/convivencia.rpy	117	favor_aline	Boa proposta. E se aparecer uma ideia, ela pode esperar a água terminar o que estava fazendo.
+intermissoes/convivencia.rpy	120	favor_aline	Obrigada por parar. Gostei de uma conversa que não terminou comigo distribuindo tarefa.
+intermissoes/convivencia.rpy	126	favor_guto	Eu vinha só ler um capítulo. Aí um pombo começou a fiscalizar meu lanche. Estou tentando negociar sem abrir o pacote.
+intermissoes/convivencia.rpy	130	favor_guto	Um romance emprestado. Eu disse que devolvia logo, então tenho evitado a pessoa com muita educação.
+intermissoes/convivencia.rpy	131	favor_guto	Vou terminar. Tô gostando da história, aí vou devagar.
+intermissoes/convivencia.rpy	133	favor_guto	Quero aprender uma massa que eu possa fazer sem ocupar todas as panelas da casa.
+intermissoes/convivencia.rpy	134	favor_guto	Receita em que a pia aparece antes do prato principal não me representa esta semana.
+intermissoes/convivencia.rpy	139	favor_guto	Depois daquele jantar de um prato só, aprendi a perguntar quem cozinha antes de chamar gente. Até para ler na praça eu pergunto se o banco é de alguém.
+intermissoes/convivencia.rpy	141	favor_guto	Desde o jantar, eu pergunto o que cada um traz antes de mandar o convite. Promessa não entra na conta do pão.
+intermissoes/convivencia.rpy	143	favor_guto	Desde o jantar, combino o segundo grupo antes de mandar o convite. É bem mais fácil do que correr atrás de cadeira depois.
+intermissoes/convivencia.rpy	144	favor_guto	Se conhecer um livro curto, me indica depois. Curto de verdade, sem contar o tamanho da letra.
+intermissoes/convivencia.rpy	150	favor_guto	Hoje eu escolhi a sessão. Não vale dizer que vim só para acompanhar a [NOME_FAVOR_LIA]. Ela nem decidiu se vem.
+intermissoes/convivencia.rpy	151	favor_guto	Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar.
+intermissoes/convivencia.rpy	155	favor_guto	Mandar um áudio para o grupo errado. Esperar que ninguém ouça e receber uma resposta de seis minutos.
+intermissoes/convivencia.rpy	156	favor_guto	Estou usando um exemplo totalmente hipotético. Por favor, respeite a pesquisa.
+intermissoes/convivencia.rpy	158	favor_guto	Eu já fiz isso e saí de um filme muito diferente. O cartaz sabia guardar segredo.
+intermissoes/convivencia.rpy	159	favor_guto	Hoje vou ler a sinopse. Pelo menos saber em que tipo de confusão estou entrando.
+intermissoes/convivencia.rpy	164	favor_guto	O jantar de um prato só me deixou um hábito: antes de chamar alguém para qualquer coisa, pergunto quem vem. Até para sessão de filme.
+intermissoes/convivencia.rpy	166	favor_guto	Outro hábito do jantar: perguntar o que cada um traz. Para o cinema, a pergunta vira quem leva a pipoca.
+intermissoes/convivencia.rpy	168	favor_guto	Desde o jantar, eu combino o horário antes de convidar. Sessão com chegada combinada é outro nível de conforto.
+intermissoes/convivencia.rpy	174	favor_ademar	Esta tem uma cozinha inteira em três linhas. Na minha, para achar uma colher, preciso de bem mais.
+intermissoes/convivencia.rpy	175	favor_ademar	Quero levar uma para perto da mesa de casa. Hoje estou comprando para mim mesmo, sem ocasião especial.
+intermissoes/convivencia.rpy	179	favor_ademar	A mais clara. De manhã bate um sol ali que muda tudo. Vou perguntar como fica a impressão naquela luz.
+intermissoes/convivencia.rpy	181	favor_ademar	Você viu isso também? Tem uma cadeira meio virada. Parece que a pessoa levantou só para atender a porta.
+intermissoes/convivencia.rpy	183	favor_ademar	No cinema eu aceito uma história que já escolheram. Aqui vou passar um tempo escolhendo a minha parede.
+intermissoes/convivencia.rpy	189	favor_malu	Se você veio pedir uma série de exercícios, aviso que a colher encerrou meu expediente. Hoje eu sou o homem comendo na paisagem.
+intermissoes/convivencia.rpy	193	favor_malu	Uma sobra muito bem tratada. A parte boa de cozinhar demais é o eu de hoje agradecer ao eu de ontem.
+intermissoes/convivencia.rpy	194	favor_malu	A parte ruim é comer a mesma coisa até parar de ter opinião sobre ela.
+intermissoes/convivencia.rpy	196	favor_malu	Quando consigo sair sem arrastar uma conversa de trabalho comigo. Gosto de ouvir os barcos e errar o nome deles.
+intermissoes/convivencia.rpy	197	favor_malu	Não repare: todos os barcos, para mim, acabam se chamando 'aquele ali'.
+intermissoes/convivencia.rpy	202	favor_malu	A página do grupo agora mostra horário e contato antes de qualquer botão. Meu dedo ainda procura o botão no lugar antigo, mas está aprendendo.
+intermissoes/convivencia.rpy	204	favor_malu	Na página do grupo, o pedido fica registrado e a resposta vem depois. Quem pede sabe que aquilo ainda não é vaga. Aqui na mureta, pelo menos, ninguém me pede confirmação.
+intermissoes/convivencia.rpy	210	favor_malu	Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro.
+intermissoes/convivencia.rpy	214	favor_malu	Boa. Se eu sair marcando tempo no ponto de ônibus, volto para o modo instrutor sem querer.
+intermissoes/convivencia.rpy	215	favor_malu	Vou deixar uma bem lenta no fim. Só para o corpo entender o recado.
+intermissoes/convivencia.rpy	217	favor_malu	A janela do ônibus vai conhecer minha carreira. Prometo cantar baixo no primeiro refrão.
+intermissoes/convivencia.rpy	218	favor_malu	Me manda a sua sugestão depois. Vale música que você gosta, não precisa impressionar ninguém.
+intermissoes/convivencia.rpy	223	favor_malu	Lembrei da sua visita ao grupo: você só observou a montagem, sem atrapalhar a circulação. Foi um ótimo jeito de chegar.
+intermissoes/convivencia.rpy	225	favor_malu	Lembrei da sua visita ao grupo: você entrou na conversa sem precisar contar nada de saúde. Foi um ótimo jeito de chegar.
+intermissoes/convivencia.rpy	231	favor_sergio	Hoje estou deste lado do balcão. É bom lembrar que dá para olhar uma coisa sem precisar consertá-la.
+intermissoes/convivencia.rpy	235	favor_sergio	Essa emenda. A pessoa deixou a junção aparecendo. Não fingiu que o objeto nunca tinha quebrado.
+intermissoes/convivencia.rpy	237	favor_sergio	Consigo. Às vezes demora uns cinco minutos. Depois encontro uma coisa de que gosto e perco o rigor.
+intermissoes/convivencia.rpy	242	favor_sergio	Lembra da luminária verde? Já passei pro arquivo. A caixa continua lá na frente.
+intermissoes/convivencia.rpy	244	favor_sergio	A luminária verde já foi. Deixei a história lá e escrevi ‘Já entregue’ do lado.
+intermissoes/convivencia.rpy	246	favor_sergio	Não comprei nada ainda. Estou fazendo a parte mais demorada, que é escolher uma só.
+intermissoes/convivencia.rpy	252	favor_bento	Hoje saí sem uma pauta. Já é a segunda árvore em que paro só porque achei a sombra boa.
+intermissoes/convivencia.rpy	256	favor_bento	Muito. Gosto de conversar sobre os bichos, mas tenho outras qualidades. Sei escolher um banco excepcional, por exemplo.
+intermissoes/convivencia.rpy	257	favor_bento	Esse perde pontos porque o vento leva o guardanapo. A vista está tentando compensar.
+intermissoes/convivencia.rpy	259	favor_bento	O pedaço em que não preciso atravessar rua. Posso pensar numa coisa até o fim sem procurar sinal.
+intermissoes/convivencia.rpy	260	favor_bento	Hoje a coisa é o que vou fazer para o jantar. Nada grandioso.
+intermissoes/convivencia.rpy	265	favor_bento	O Pingo ainda relê aquele cantinho da rua de acesso. Hoje a guia ficou em casa, e a pressa também.
+intermissoes/convivencia.rpy	267	favor_bento	Naquele trechinho que você acompanhou, o Pingo escolheu o ritmo. Hoje o ritmo é meu, e eu escolhi esta sombra.
+intermissoes/convivencia.rpy	269	favor_bento	Aquele dia no banco, só conversando, foi bom. Não registrei passeio nenhum por isso, e ninguém ficou devendo nada ao Pingo.
+intermissoes/convivencia.rpy	275	favor_nara	A sombra muda mais rápido do que eu desenho. Acho que ela sabe e está fazendo de propósito.
+intermissoes/convivencia.rpy	279	favor_nara	É o que vou fazer. Uma curva que eu consiga reconhecer depois, sem precisar levar o parque inteiro.
+intermissoes/convivencia.rpy	281	favor_nara	Pode. Mas sem procurar a árvore certa: eu já misturei três. Isso aqui não serve de mapa.
+intermissoes/convivencia.rpy	286	favor_nara	A plaquinha da galeria abre pela janela às seis. Desde então eu olho sombra de árvore como se fosse começo de história.
+intermissoes/convivencia.rpy	288	favor_nara	A plaquinha da galeria abre pelas duas impressões, a torta e a outra. Sombra de árvore também é tentativa: nenhuma sai igual.
+intermissoes/convivencia.rpy	289	favor_nara	Gosto de desenhar uma coisa que não precisa virar vitrine. Posso errar e continuar gostando dela.
+intermissoes/convivencia.rpy	295	favor_dora	Vim olhar as mesas e já achei uma xícara que não preciso. A feira começou forte.
+intermissoes/convivencia.rpy	299	favor_dora	Cabe bem na mão. Parece pouco até você ter uma que é linda e quase impossível de segurar.
+intermissoes/convivencia.rpy	301	favor_dora	Gostei dessa ideia. Par que combina sem ser igual dá menos trabalho à minha cristaleira imaginária.
+intermissoes/convivencia.rpy	303	favor_dora	Vou dar outra volta antes de decidir. Se ela ainda estiver aqui, a gente continua a conversa.
+intermissoes/convivencia.rpy	309	favor_iara	Estou escolhendo uma sessão que termine antes do último ônibus que me serve. Meu gosto por filme também sabe ler tabela de horário.
+intermissoes/convivencia.rpy	313	favor_iara	Curto se ele tiver o que dizer naquele tempo. Filme comprido também pode passar rápido. O trajeto depois é que não encurta.
+intermissoes/convivencia.rpy	315	favor_iara	Na luz das janelas. Tenho uma distração muito específica. Às vezes preciso rever uma fala porque fiquei olhando a parede.
+intermissoes/convivencia.rpy	317	favor_iara	Se a gente assistir à mesma sessão, depois me conta o que eu perdi olhando uma janela.
+intermissoes/convivencia.rpy	323	favor_lia	Saí da cozinha e consegui passar uma hora sem pensar em onde guardar uma panela. Estou comemorando.
+intermissoes/convivencia.rpy	327	favor_lia	Andar sem escolher o caminho mais curto. Descobri uma rua de que eu gosto porque uma vez errei a saída.
+intermissoes/convivencia.rpy	329	favor_lia	Espero que sim. E se ninguém achar uma tampa, é uma oportunidade de investigação independente.
+intermissoes/convivencia.rpy	334	favor_lia	Sabe o que ficou daquele jantar? Agora olho o caminho até a pia antes de sentar em qualquer mesa. A passagem livre foi mérito seu.
+intermissoes/convivencia.rpy	336	favor_lia	Fiquei com uma mania do jantar: se os utensílios do preparo já estão secando quando a gente levanta, a noite foi boa. Você deixou o padrão alto.
+intermissoes/convivencia.rpy	337	favor_lia	E você, está passeando ou atravessando a praça no caminho de outra tarefa? Pode me dar a resposta honesta.
+intermissoes/convivencia.rpy	343	favor_helena	Pode sentar. Hoje o livro é por gosto, não tem questão escondida na última página.
+intermissoes/convivencia.rpy	347	favor_helena	Quando percebo que estou lendo só para poder dizer que terminei. Já tenho compromisso suficiente sem transformar a estante em obrigação.
+intermissoes/convivencia.rpy	349	favor_helena	Consigo até alguém começar uma história interessante na mesa ao lado. Aí perco a concentração com muita dignidade.
+intermissoes/convivencia.rpy	351	favor_helena	Guarde algum assunto de que você goste fora do estágio. Ele também vai merecer tempo quando as entregas acabarem.
+intermissoes/convivencia.rpy	357	favor_nair	Estou procurando uma moldura. O desenho é pequeno, mas quero conseguir olhar de longe sem ele desaparecer na parede.
+intermissoes/convivencia.rpy	361	favor_nair	Vou pôr do lado para comparar. Vai que eu gosto tanto da moldura que nem reparo mais no desenho.
+intermissoes/convivencia.rpy	363	favor_nair	Perto da cadeira em que tomo café. É onde tenho tempo de olhar. Não vou enfeitar só a passagem.
+intermissoes/convivencia.rpy	368	favor_nair	Obrigada por trazer a luminária de volta. Hoje eu só quero carregar uma moldura.
+intermissoes/convivencia.rpy	370	favor_nair	Da luminária a gente ainda precisa combinar a entrega. Hoje eu vim escolher a moldura.
+intermissoes/convivencia.rpy	372	favor_nair	Hoje ninguém precisa carregar nada para mim. Vim com a bolsa vazia justamente para não sair daqui com uma estante.
+intermissoes/convivencia.rpy	378	favor_celina	Se ouvir um estalo, hoje é o banco da praça. Minha cabeça ainda está tentando achar a origem de cada ruído.
+intermissoes/convivencia.rpy	382	favor_celina	Consigo, mas primeiro passo cinco minutos pensando no som. Depois uma cena me pega e eu lembro por que gosto disso.
+intermissoes/convivencia.rpy	384	favor_celina	E não fui eu que precisei ligar. Essa parte é excelente.
+intermissoes/convivencia.rpy	389	favor_celina	Doze minutos, o ônibus vira a esquina e pronto. Do jeitinho que tava no cartaz.
+intermissoes/convivencia.rpy	391	favor_celina	Na sessão comentada, o intervalo ficou à mostra: de um lado o filme da Rita, do outro o trecho autorizado depois dos créditos. Eu gosto de programa que não mistura as coisas.
+intermissoes/convivencia.rpy	393	favor_celina	A roda teve, sim. Mas a cópia do longa da Rita ainda não chegou. Como é que eu vou marcar como visto um filme que ninguém viu?
+intermissoes/convivencia.rpy	394	favor_celina	Vou ficar mais um pouco aqui. O programa de hoje aceita atraso e ninguém precisa correr para uma cabine.
+intermissoes/convivencia.rpy	400	copa_tomas	Saí sem a prancheta. Minha mão demorou um quarteirão para aceitar que não estava faltando nada.
+intermissoes/convivencia.rpy	404	copa_tomas	Gosto de caminhar ouvindo música. Só preciso não transformar a caminhada numa competição comigo mesmo.
+intermissoes/convivencia.rpy	406	copa_tomas	Gosto mais ainda. Quero aparecer, jogar e deixar outra pessoa decidir onde fica a garrafa d'água.
+intermissoes/convivencia.rpy	408	copa_tomas	Hoje o único horário que estou olhando é o do pôr do sol. Esse eu não vou remarcar.
+intermissoes/convivencia.rpy	414	copa_danilo	Estou comparando dois bolos. Gostaria de registrar que esta análise tem consequências imediatas para o meu café.
+intermissoes/convivencia.rpy	418	copa_danilo	O que eu estiver com vontade de comer. Se eu começar a montar uma planilha, pode tomar a caneta.
+intermissoes/convivencia.rpy	420	copa_danilo	Essa é uma proposta forte. Só vamos conferir o tamanho antes de prometer metade de uma lasca.
+intermissoes/convivencia.rpy	427	copa_danilo	Chegou na hora certa. Ainda estou entre os dois bolos, mas queria te contar uma coisa.
+intermissoes/convivencia.rpy	436	copa_danilo	Lembra do time que ficou na fila? Mostrei a hora em que cada pedido ficou completo. Agora, se me dá licença, é a minha vez de pedir bolo.
+intermissoes/convivencia.rpy	438	copa_danilo	Mostrei o registro do sorteio pro quinto time. Eles ainda queriam a vaga, claro. Bom, de bolo acho que tem pra todo mundo.
+intermissoes/convivencia.rpy	440	copa_danilo	Brincadeiras à parte, gostei de sair para conversar sem precisar conferir uma tabela antes.
+intermissoes/convivencia.rpy	446	copa_renato	Hoje não vim fazer relato nem tirar foto para grupo nenhum. Estou tentando olhar uma imagem sem pensar na legenda.
+intermissoes/convivencia.rpy	450	copa_renato	Aquela porta entreaberta. Parece que alguma coisa aconteceu fora do quadro. Estou inventando uma história inteira.
+intermissoes/convivencia.rpy	452	copa_renato	É o plano. Se eu começar a falar 'pessoal, atualização rápida', você aponta outra parede.
+intermissoes/convivencia.rpy	454	copa_renato	Quer dar uma volta? Eu prometo não transformar o passeio numa cobertura ao vivo.
+intermissoes/convivencia.rpy	460	npc_roommate	Eu ia direto para casa. Aí achei um banco com sombra e lembrei que ninguém estava cronometrando meu caminho.
+intermissoes/convivencia.rpy	464	npc_roommate	Estou. O problema é que comprei no impulso e agora quero comentar com alguém que ainda nem começou.
+intermissoes/convivencia.rpy	466	npc_roommate	Ainda não. Se eu disser 'qualquer coisa', me lembra que essa frase sempre acaba numa ida ao mercado.
+intermissoes/convivencia.rpy	468	npc_roommate	Se a gente se desencontrar em casa, me manda mensagem. Posso até responder antes de dormir no sofá.
+intermissoes/convivencia.rpy	474	saude_npc_recepcao	Hoje o café veio numa xícara de verdade. No balcão eu quase sempre percebo que esfriou antes de lembrar de beber.
+intermissoes/convivencia.rpy	478	saude_npc_recepcao	Café pequeno e um pedaço de bolo. Simples, mas só se eu puder comer sentada. Isso faz diferença.
+intermissoes/convivencia.rpy	480	saude_npc_recepcao	Agora estou. Não vou trocar uma fila por uma lista de coisas para resolver no intervalo.
+intermissoes/convivencia.rpy	482	saude_npc_recepcao	Senta, se tiver tempo. Aqui dá para terminar uma frase sem atender outra chamada no meio.
+intermissoes/convivencia.rpy	488	saude_npc_ivo	Estou tentando descobrir o nome dessa árvore. Se eu chamar só de 'a da sombra boa', vai ficar difícil procurar depois.
+intermissoes/convivencia.rpy	492	saude_npc_ivo	Boa. Mas sem perder o banco enquanto a gente resolve a curiosidade. A sombra também tem concorrência.
+intermissoes/convivencia.rpy	494	saude_npc_ivo	É um nome muito respeitável. Diz exatamente o que me trouxe até aqui.
+intermissoes/convivencia.rpy	496	saude_npc_ivo	Gosto de vir devagar. A praça não é só o caminho até outro lugar.
+intermissoes/convivencia.rpy	502	saude_npc_celia	Quero um cartão bonito, mas com espaço para escrever. Tem uns que já disseram tudo e ainda ocuparam a folha inteira.
+intermissoes/convivencia.rpy	506	saude_npc_celia	Para alguém que guarda os bilhetes dentro dos livros. Uma hora acha de novo e me telefona rindo.
+intermissoes/convivencia.rpy	508	saude_npc_celia	Esse aqui, então. A figura fica de um lado e eu ainda consigo contar uma novidade do outro.
+intermissoes/convivencia.rpy	510	saude_npc_celia	Você também guarda algum bilhete? Tem papel pequeno que ocupa um lugar enorme na gaveta.
+intermissoes/convivencia.rpy	516	st_npc_joana	Parei num trecho do livro que eu quero reler com calma. Não é dificuldade: às vezes uma frase merece duas passagens.
+intermissoes/convivencia.rpy	520	st_npc_joana	Aqui eu consigo esquecer o monte de coisa que deixei sobre a mesa. Em casa elas ficam me olhando.
+intermissoes/convivencia.rpy	522	st_npc_joana	Gosto. Só não me pede a moral da história antes de eu acabar. Eu também estou descobrindo.
+intermissoes/convivencia.rpy	524	st_npc_joana	Depois me indica alguma coisa de que você gostou. Pode ser conto, crônica, o que tiver ficado na cabeça.
+intermissoes/convivencia.rpy	530	st_npc_rayane	Hoje eu deixei a bicicleta de lado e vim descansar um pouco. Não tenho entrega pra fazer.
+intermissoes/convivencia.rpy	534	st_npc_rayane	Gosto, se eu puder escolher parar. Agora mesmo achei uma paisagem excelente para não fazer nada.
+intermissoes/convivencia.rpy	536	st_npc_rayane	O que tem menos disputa por espaço. Gosto de voltar com a perna cansada e a cabeça tranquila.
+intermissoes/convivencia.rpy	538	st_npc_rayane	Quando a gente se encontrar de novo, pode perguntar de outra coisa além do celular. Eu tenho até histórias sem bateria acabando.
+intermissoes/convivencia.rpy	544	st_npc_italo	Saí da aula e continuei pensando na discussão. Aí bateu a fome. Vou comer antes de voltar a discutir sozinho.
+intermissoes/convivencia.rpy	548	st_npc_italo	Que eu devia ter feito uma pergunta em vez de ensaiar cinco respostas na cabeça. Semana que vem eu tento de novo.
+intermissoes/convivencia.rpy	549	st_npc_italo	Posso pensar um pouco e te responder depois? Se eu tentar falar agora, vou esquecer a pergunta que eu queria fazer.
+intermissoes/convivencia.rpy	551	st_npc_italo	Fui descoberto. Vou pegar o primeiro que eu estava com vontade de comer, antes de inventar outra reunião.
+intermissoes/convivencia.rpy	553	st_npc_italo	Senta um pouco? Prometo uma conversa que não vale nota.
+intermissoes/convivencia.rpy	559	co_supervisora	Minha irmã gravou uma fita pra mim com esse disco. Bem no meio da minha música preferida, entrou a voz dela pedindo pra virar o lado.
+intermissoes/convivencia.rpy	563	co_supervisora	Eu sei cantar até o ponto em que ela fala. Depois dali, alguém vai ter que me ensinar.
+intermissoes/convivencia.rpy	565	co_supervisora	Toca, mas o radinho agora mastiga a fita. Já tive que salvar minha irmã com uma caneta duas vezes.
+intermissoes/presenca_elenco.rpy	22	developer_coding	Estou fechando o notebook. Fiquei com uma dúvida: quando alguém diz que o sistema travou, o que você pergunta primeiro?
+intermissoes/presenca_elenco.rpy	25	developer_coding	Isso. Eu já ia pedir o log antes de entender a tarefa. Depois a gente junta as duas coisas.
+intermissoes/presenca_elenco.rpy	27	developer_coding	Ajuda bastante. E vou perguntar o que ela queria terminar. Às vezes eu conserto a mensagem e deixo o problema.
+intermissoes/presenca_elenco.rpy	28	developer_coding	Pronto, anotei para segunda. Agora vou jantar antes que vire café da manhã.
+intermissoes/presenca_elenco.rpy	30	developer_coding	Li uma frase do documento de dois jeitos. Melhor levar a dúvida para a equipe do que escolher sozinho no código.
+intermissoes/presenca_elenco.rpy	31	developer_coding	Não precisa abrir o arquivo agora. Só queria dizer que perguntar não atrasa o projeto. Eu demorei para aprender isso.
+intermissoes/presenca_elenco.rpy	32	developer_coding	Você leva essa comigo na segunda, [player_name]?
+intermissoes/presenca_elenco.rpy	35	developer_coding	Boa. Assim ninguém responde só ao que imaginou.
+intermissoes/presenca_elenco.rpy	37	developer_coding	Começo. Se eu enrolar, você me corta.
+intermissoes/presenca_elenco.rpy	39	developer_test	Meu caderno está cheio de setas. Toda vez que escrevo ‘funciona’, preciso voltar e perguntar: funciona como?
+intermissoes/presenca_elenco.rpy	42	developer_test	Eu ainda fico. Mas, quando pergunto, costuma ter mais alguém esperando a resposta.
+intermissoes/presenca_elenco.rpy	44	developer_test	Leva. Uma situação pequena, com começo e resultado, rende mais do que uma lista de adjetivos.
+intermissoes/presenca_elenco.rpy	45	developer_test	Só não transforma o descanso em tarefa. O exemplo pode esperar até segunda.
+intermissoes/presenca_elenco.rpy	47	developer_ai	Eu estava tentando explicar o projeto para um amigo. Na terceira sigla, ele perguntou se eu tinha engolido um teclado.
+intermissoes/presenca_elenco.rpy	48	developer_ai	Tentei de novo: ajudar quem atende a encontrar a informação de que precisa. A conversa finalmente andou.
+intermissoes/presenca_elenco.rpy	49	developer_ai	Como você explicaria o projeto para o meu amigo, [player_name]?
+intermissoes/presenca_elenco.rpy	52	developer_ai	Pronto, sem nenhuma sigla.
+intermissoes/presenca_elenco.rpy	54	developer_ai	Isso explica melhor do que eu.
+intermissoes/presenca_elenco.rpy	55	developer_ai	Vou mandar para ele agora. Boa noite.
+intermissoes/presenca_elenco.rpy	57	developer_requirements	Uma coisa que eu queria te dizer sem o barulho do escritório: pode trazer uma dúvida pela metade. A gente termina de formular junto.
+intermissoes/presenca_elenco.rpy	58	developer_requirements	Ficou alguma dúvida pela metade, [player_name]?
+intermissoes/presenca_elenco.rpy	61	developer_requirements	Traz assim mesmo na segunda.
+intermissoes/presenca_elenco.rpy	63	developer_requirements	Então descansa.
+intermissoes/presenca_elenco.rpy	64	developer_requirements	Eu também vou fechar minhas anotações.
+intermissoes/presenca_elenco.rpy	66	st_mobile	Fiquei pensando no botão de confirmação. Quem toca nele precisa saber o que vai acontecer, sem adivinhar o que eu programei.
+intermissoes/presenca_elenco.rpy	69	st_mobile	Boa. Vou guardar a pergunta, não inventar a resposta por ela.
+intermissoes/presenca_elenco.rpy	71	st_mobile	Com o valor antes e depois. Se a gente discordar no papel, ainda dá para apagar fácil.
+intermissoes/presenca_elenco.rpy	72	st_mobile	Mas segunda. Hoje meu próximo botão é o do micro-ondas.
+intermissoes/presenca_elenco.rpy	74	st_techlead	Anotar o caminho até o erro faz diferença. A pessoa que programou nem sempre faz o mesmo caminho de quem usa.
+intermissoes/presenca_elenco.rpy	75	st_techlead	Quando você acha um erro, [player_name], o que anota primeiro?
+intermissoes/presenca_elenco.rpy	78	st_techlead	Isso. É a parte que eu nunca consigo adivinhar.
+intermissoes/presenca_elenco.rpy	80	st_techlead	Ajuda. Só escreve embaixo o que você queria fazer.
+intermissoes/presenca_elenco.rpy	81	st_techlead	Não estou te passando trabalho para o fim de semana. Só agradecendo pelo cuidado com o relato. Descansa.
+intermissoes/presenca_elenco.rpy	83	st_qualidade	Guardei uma dúvida para segunda. Melhor uma pergunta anotada do que quatro soluções inventadas de madrugada.
+intermissoes/presenca_elenco.rpy	84	st_qualidade	E a sua lista, [player_name], cresceu também?
+intermissoes/presenca_elenco.rpy	87	st_qualidade	Deixa ela ali. Segunda a gente lê junto.
+intermissoes/presenca_elenco.rpy	89	st_qualidade	Melhor ainda. Me ensina.
+intermissoes/presenca_elenco.rpy	91	co_dev	Estou tentando explicar uma mudança sem começar pelo desenho da arquitetura. É mais difícil do que fazer o desenho.
+intermissoes/presenca_elenco.rpy	94	co_dev	O que essa pessoa consegue fazer depois da mudança. Tá. O desenho entra quando ajudar a explicar isso.
+intermissoes/presenca_elenco.rpy	96	co_dev	Boa. Se eu esqueço a central funcionando, a proposta nasce faltando metade. Vou anotar.
+intermissoes/presenca_elenco.rpy	97	co_dev	Obrigado. Agora chega de slide por hoje.
+intermissoes/presenca_elenco.rpy	99	co_legado	Achei uma foto antiga da equipe aqui em casa. Quanta decisão ficou só na conversa. A gente achava que todo mundo ia continuar ali para explicar.
+intermissoes/presenca_elenco.rpy	100	co_legado	Quando você anotar uma regra, põe o motivo junto. E pergunta se o motivo ainda vale. Não é porque fui eu que escrevi que virou lei.
+intermissoes/presenca_elenco.rpy	101	co_legado	Você perguntaria o quê para essa turma da foto, [player_name]?
+intermissoes/presenca_elenco.rpy	104	co_legado	Metade ia responder ‘porque era sexta’. A outra metade ia lembrar do motivo de verdade.
+intermissoes/presenca_elenco.rpy	106	co_legado	Eu mudaria o nome de umas quarenta tabelas. Uma tem o apelido do meu cachorro.
+intermissoes/presenca_elenco.rpy	107	co_legado	Pronto, conversa de sexta entregue. Vou procurar alguma coisa para jantar.
+intermissoes/presenca_elenco.rpy	109	co_mentora	Se alguma regra ficou parecendo sem sentido, guarda a pergunta. Tem regra com uma história por trás e tem regra que já perdeu a razão.
+intermissoes/presenca_elenco.rpy	110	co_mentora	Teve alguma assim esta semana, [player_name]?
+intermissoes/presenca_elenco.rpy	113	co_mentora	Pergunta. Na pior das hipóteses, ninguém sabe, e aí a gente descobriu uma coisa.
+intermissoes/presenca_elenco.rpy	115	co_mentora	Vai aparecer. Quando aparecer, anota onde você viu.
+intermissoes/presenca_elenco.rpy	116	co_mentora	Pode deixar essa dúvida comigo também. Segunda a gente procura quem sabe e descobre qual é qual.
+intermissoes/temas_opcionais.rpy	17	developer_test	Antes de você ir. Trinta testes do protótipo passaram ontem. Isso é bom, né? E se eu disser que não?
+intermissoes/temas_opcionais.rpy	23	developer_test	Combinado. Eles continuam passando até lá. O problema é esse.
+intermissoes/temas_opcionais.rpy	29	developer_test	Pedi para uma IA escrever testes do protótipo do cadastro. Vieram trinta, bem organizados, com nome bonito. Aí eu quebrei o cadastro de propósito.
+intermissoes/temas_opcionais.rpy	30	developer_test	Tirei a gravação. A ficha não salvava mais em lugar nenhum. Rodei de novo e passaram os trinta. Como pode?
+intermissoes/temas_opcionais.rpy	33	developer_test	Isso! Nenhum deles abre a ficha depois para ver se ela existe. Eles testam se o botão aperta.
+intermissoes/temas_opcionais.rpy	34	developer_test	Eu quase mandei para o Joseph dizendo que estava tudo coberto. E você, o que faria com esses trinta?
+intermissoes/temas_opcionais.rpy	38	developer_test	Eu pensei nisso! Mas os nomes estavam bons. Quem nomeia bem já me adiantou metade, não acha?
+intermissoes/temas_opcionais.rpy	40	developer_test	Foi o que eu fiz. E sabe quantos deu?
+intermissoes/temas_opcionais.rpy	42	developer_test	Ficaram quatro, com o final refeito. Agora, todo teste novo, eu quebro o código antes e vejo se ele reclama. Se não reclama, para que ele serve?
+intermissoes/temas_opcionais.rpy	56	st_mobile	Bia, posso te mostrar um negócio? É só um teste meu, não está no app.
+intermissoes/temas_opcionais.rpy	62	st_mobile	Fechou. Depois eu te conto se ela brigou comigo.
+intermissoes/temas_opcionais.rpy	66	st_mobile	A IA lê os seus gastos do mês e diz onde dá para economizar. Olha o seu.
+intermissoes/temas_opcionais.rpy	69	st_estudante	Tipo assim, ela mandou eu cortar o ônibus. Égua, e eu vou como?
+intermissoes/temas_opcionais.rpy	70	st_mobile	Ela não sabe que a pé você leva uma hora e meia. Só viu que o ônibus era o maior gasto.
+intermissoes/temas_opcionais.rpy	71	st_estudante	E aqui ela diz que eu gasto muito com almoço. São quatro e cinquenta, no bandejão!
+intermissoes/temas_opcionais.rpy	74	st_mobile	Pô. Eu achei que você ia gostar. O que você queria que ele fizesse?
+intermissoes/temas_opcionais.rpy	76	st_estudante	Eu queria abrir e o total estar certo. O que cortar, eu já sei. Eu só não sei quanto sobrou.
+intermissoes/temas_opcionais.rpy	77	st_estudante	E você, ia querer um desses no seu celular?
+intermissoes/temas_opcionais.rpy	81	st_estudante	Pois é. Aí eu também ia. Chato é ele se meter sem ninguém chamar.
+intermissoes/temas_opcionais.rpy	83	st_mobile	Dois a zero. Tá bom, eu sei perder.
+intermissoes/temas_opcionais.rpy	84	st_mobile	Tá. Então isso aqui fica no meu celular. E, se um dia entrar, vem desligado, e só liga quem quiser.
+intermissoes/temas_opcionais.rpy	96	co_solicitante	Fala, gente! É verdade que vão pôr um robô no lugar da Neusa?
+intermissoes/temas_opcionais.rpy	102	co_supervisora	Isso é assunto para depois, Edson. Hoje eu ainda tenho modelo para escrever.
+intermissoes/temas_opcionais.rpy	108	co_supervisora	A empresa está estudando um atendente automático. Quase um terço das ligações é para trocar senha. Essas ele poderia pegar.
+intermissoes/temas_opcionais.rpy	110	co_solicitante	Se ele souber onde está o meu chamado, eu falo com ele, né? Se não souber, eu quero a Neusa.
+intermissoes/temas_opcionais.rpy	111	co_solicitante	E você? Se o seu computador parasse agora, ia querer falar com quem?
+intermissoes/temas_opcionais.rpy	115	co_solicitante	É, para senha eu também falo com ele. Só não me deixa preso lá.
+intermissoes/temas_opcionais.rpy	117	co_solicitante	Fala para eles, então! Comigo eles acham que é implicância.
+intermissoes/temas_opcionais.rpy	118	co_supervisora	Foi o que eu pus na proposta. Duas tentativas. Na terceira, alguém atende e recebe o que você já contou.
+intermissoes/temas_opcionais.rpy	121	co_supervisora	Vocês. Coloquei isso no papel também. E perguntei à diretoria o que acontece com a equipe. Ainda não responderam.
+intermissoes/temas_opcionais.rpy	122	co_supervisora	Enquanto não responderem por escrito, eu não assino. Já disse isso para todo mundo da central, para ninguém saber pelo corredor.
+intermissoes/temas_opcionais.rpy	124	co_solicitante	Se precisar de gente para reclamar junto, me chama. Nisso eu tenho prática.
+intermissoes/temas_opcionais.rpy	137	co_legado	Menino, a Valéria disse que você entendeu a rotina do fechamento em dez minutos. Eu levei uns três meses.
+intermissoes/temas_opcionais.rpy	143	co_dev	Vai lá. Se eu passar vergonha, prefiro sem plateia.
+intermissoes/temas_opcionais.rpy	149	co_dev	Pedi para a IA explicar linha por linha. São 214 linhas. Ficou muito claro, olha isso!
+intermissoes/temas_opcionais.rpy	151	co_legado	Então explica você para mim. Essa aqui, o que ela faz?
+intermissoes/temas_opcionais.rpy	152	co_dev	Junta os chamados do dia. Essa pula feriado. E essa busca o prazo na tabela de contratos antigos.
+intermissoes/temas_opcionais.rpy	154	co_legado	Que tabela?
+intermissoes/temas_opcionais.rpy	157	co_dev	Não existe. Ela inventou a tabela! E eu ia escrever um teste em cima disso.
+intermissoes/temas_opcionais.rpy	158	co_dev	Você também ia acreditar nela, [player_name]? Ou só eu?
+intermissoes/temas_opcionais.rpy	162	co_dev	Obrigado! 213 linhas certas e uma inventada. Como é que eu ia desconfiar?
+intermissoes/temas_opcionais.rpy	164	co_dev	É. São dez segundos no banco. Eu nem pensei nisso.
+intermissoes/temas_opcionais.rpy	165	co_legado	O resto está certo. O prazo vem de um arquivo que o Osvaldo, que trabalhava comigo e já se aposentou, deixava na rede em 2009. Isso não está escrito em lugar nenhum, então ela não tinha como saber.
+intermissoes/temas_opcionais.rpy	168	co_dev	Vou continuar usando. Me poupou um dia. Agora eu confiro o que ela diz no código e nos dados. E já vou anotar essa do arquivo.
+intermissoes/temas_opcionais.rpy	169	co_legado	Põe o nome do Osvaldo. Ele ia gostar.
+joice.rpy	13	joice	(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer.
+joice.rpy	14	joice	(mensagem) Vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?
+joice.rpy	51	joice	Oi. Eu sou a [NOME_JOICE]. Vim comparar uns desenhos com o pessoal. Senta aqui, se estiver com um tempinho.
+joice.rpy	52	joice	Estudo as coisas que a gente veste, mas reparo em quase tudo. Inclusive em cadeira bonita que dá dor nas costas.
+joice.rpy	54	joice	Prazer, [player_name]. Pode empurrar a pasta, ela não morde.
+joice.rpy	66	joice	Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada.
+joice.rpy	89	joice	Tem dias em que eu estudo em casa. Se você quiser aparecer, a gente combina antes. Também pode ficar só nos encontros daqui, sem cerimônia.
+joice.rpy	93	joice	Então olha nossa combinação no mapa. Quando eu estiver fora, a gente se encontra em outro lugar.
+joice.rpy	96	joice	Combinado. Eu levo meu caderno, você leva sua companhia.
+joice.rpy	98	joice	Até a próxima, [player_name]. Obrigada pela companhia.
+joice.rpy	125	joice	É um estudo para a minha coleção. Eu queria mostrar tudo de uma vez. Aí olhei de longe e não enxerguei nada. Um sucesso ao contrário.
+joice.rpy	136	joice	Pronto. Virei a folha e o ombro continuou mandando na conversa.
+joice.rpy	139	joice	Era aqui que eu queria que o olho chegasse. Onde o seu parou?
+joice.rpy	149	joice	Gostei. Você não disse só 'bonito'. Me contou o que viu. Agora consigo decidir o que quero mudar.
+joice.rpy	153	joice	Acho que as duas coisas pedem uma escolha. O que a pessoa precisa perceber primeiro? Se tudo grita, eu só quero sair.
+joice.rpy	158	joice	Obrigada por falar. Eu guardo os desenhos. Me conta uma coisa pequena do seu dia; até um almoço bom vale.
+joice.rpy	161	joice	Com sobremesa? Então o dia já está ganho.
+joice.rpy	163	joice	Essa eu vou guardar. Amanhã eu conto para alguém como se fosse minha.
+joice.rpy	166	joice	Minha caneta resolveu falhar bem no título. Você pode emprestar a sua até o próximo encontro? Se precisar dela, eu uso o lápis.
+joice.rpy	172	joice	Vou guardar no estojo. E devolver. Essa parte é importante.
+joice.rpy	175	joice	Claro. O lápis está aqui justamente para essas horas.
+joice.rpy	186	joice	Eu pedi um café e já olhei três vezes se veio o meu. A moça está atendendo cinco mesas. Minha ansiedade não faz o café correr.
+joice.rpy	188	joice	Trouxe café na garrafa e já abri três vezes para ver se ainda está quente. Não sei se quero beber ou só arrumar o que fazer com as mãos.
+joice.rpy	201	joice	Agora me conta: quer falar do estágio, quer me ouvir reclamar do meu prazo ou quer dividir o silêncio um pouquinho?
+joice.rpy	209	joice	Eu prometi ajudar numa apresentação justo na semana de rever a coleção. Agora estou ensaiando como pedir mais uns dias sem mandar um áudio de dez minutos.
+joice.rpy	211	joice	Pronto. Mandar ainda é a parte difícil. Pelo menos agora está escrito como eu falo.
+joice.rpy	225	joice	Essa cadeira é confortável ou a gente está com medo de levantar?
+joice.rpy	227	joice	Retiro a pergunta. Ela já deu opinião.
+joice.rpy	232	joice	Vou respeitar. Raramente um móvel me entende.
+joice.rpy	234	joice	Então fica. Não precisa inventar assunto.
+joice.rpy	249	joice	Pode deixar a mochila ali. Só cuidado com a cadeira: metade dos meus planos está empilhada nela.
+joice.rpy	252	joice	Trouxe só três. Se eu trouxesse tudo, a gente precisava pedir outra sala.
+joice.rpy	260	joice	Estou tentando fazer uma peça que seja bonita em movimento. Parada no desenho é fácil. Quero que alguém consiga sentar, andar e pegar uma coisa no alto.
+joice.rpy	265	joice	Quero observar com uma peça de teste e uma pessoa de verdade. E deixar a pessoa dizer que está apertando, mesmo se eu estiver apaixonada pelo desenho.
+joice.rpy	266	joice	Aceito a ajuda. Vamos anotar as perguntas? Eu escolho os movimentos que fazem sentido pra peça.
+joice.rpy	272	joice	Eu gosto quando alguém veste uma coisa e continua sendo a pessoa. Não quando passa o dia inteiro ajeitando a roupa para caber na foto.
+joice.rpy	273	joice	Ainda tenho muito para aprender a fazer. Mas é nessa direção que eu quero ir.
+joice.rpy	276	joice	Obrigada por levar meu trabalho a sério. Às vezes falam de moda como se fosse só escolher uma cor bonita.
+joice.rpy	284	joice	Lembra que eu estava tentando fazer tudo? Hoje trouxe uma lista menor. Não virei uma pessoa organizada de repente; só tirei duas coisas da semana.
+joice.rpy	286	joice	Eu estava tentando fazer tudo na mesma semana. Hoje trouxe uma lista menor. Não virei uma pessoa organizada de repente; só tirei duas coisas da semana.
+joice.rpy	288	joice	E você, [player_name]? Como ficou a sua semana? Sobrou um respiro no meio do estágio?
+joice.rpy	297	joice	Então eu fico aqui. Quer um abraço ou só companhia quietinha do seu lado?
+joice.rpy	316	joice	Está bem. Eu guardo os desenhos e fico aqui com você.
+joice.rpy	319	joice	Fiquei com o que eu tinha combinado de verdade. O resto era uma promessa que eu tinha feito na minha cabeça e ninguém mais sabia.
+joice.rpy	321	joice	Minha cabeça é uma chefe bem inconveniente. Estou tentando negociar com ela.
+joice.rpy	324	joice	E mandei aquela mensagem que te mostrei. A pessoa respondeu 'tudo bem'. Passei dois dias com medo de duas palavras.
+joice.rpy	329	joice	Semana que vem posso estar enrolada com os tecidos. Se não der para sair, a gente combina outro dia.
+joice.rpy	336	joice	Chegou antes da pior parte da chuva. Pode sentar; hoje o canto de criação vai ficar fechado por meia hora.
+joice.rpy	339	joice	Bom. A previsão do tempo decidiu que hoje tem pausa.
+joice.rpy	349	joice	Não quero passar esse intervalo inteiro olhando uma tela. Quer me ouvir contar uma pequena frustração ou prefere falar da sua?
+joice.rpy	353	joice	Separei um tecido lindo que não funciona para a peça. Passei tanto tempo escolhendo que quase tentei fingir que funcionava. Vou guardar para outra coisa.
+joice.rpy	369	joice	Aquela parece uma bolsa que eu teria vergonha de vender.
+joice.rpy	371	joice	Ficou pior. Agora parece que eu tentei.
+joice.rpy	377	joice	Só se tiver fundo. Hoje eu trouxe bastante.
+joice.rpy	379	joice	Prioridade correta. A minha ia sair com fome e uma ideia ruim.
+joice.rpy	392	joice	Pode entrar. Separei o desenho antigo e o novo aqui na mesa. Quero te mostrar uma coisa.
+joice.rpy	394	joice	Trouxe o desenho antigo e o novo na pasta. Olha o que mudou.
+joice.rpy	405	joice	Eu tinha medo de simplificar e parecer que tinha trabalhado menos. Mas foi justamente o trabalho que me deixou tirar isso.
+joice.rpy	425	joice	Essa linha estava em tudo. Tirei e fiquei procurando onde ela tinha ido.
+joice.rpy	427	joice	Aqui ficou melhor para mover o braço. Mas eu precisei daquela bagunça para perceber.
+joice.rpy	432	joice	Sim. Não quero que pareça que comecei sabendo.
+joice.rpy	434	joice	A costura puxava. No papel eu só via a forma; com movimento, vi o problema.
+joice.rpy	441	joice	Hoje consegui parar numa versão. Amanhã ainda posso mudar de ideia, mas não vou passar a noite mexendo só para sentir que mereci descansar.
+joice.rpy	443	joice	Quer escolher uma música antes de ir? Agora essa é a decisão mais difícil da mesa.
+joice.rpy	447	joice	Boa. Hoje o dia já fez barulho demais.
+joice.rpy	450	joice	Então canta mesmo, hein? Eu começo errado, e você me corrige.
+joice.rpy	463	joice	Gosto dessa sombra. Parece uma estampa que muda toda vez que a gente tenta olhar de novo.
+joice.rpy	471	joice	Ficou boa. Durou meio segundo.
+joice.rpy	472	joice	Hoje essa pode existir sem virar arquivo.
+joice.rpy	477	joice	Hoje eu queria sair sem trazer os desenhos. Fiquei com medo de não ter assunto. Engraçado como a gente começa a se resumir ao que está fazendo.
+joice.rpy	482	joice	Um lugar onde eu queria passar uma tarde? Uma feira de coisas antigas. Não para comprar tudo. Para descobrir quem resolveu desenhar cada coisa daquele jeito.
+joice.rpy	483	joice	E você, [player_name]? Onde passaria uma tarde inteira?
+joice.rpy	486	joice	Vou junto. Eu levo a canga, e você escolhe onde tem sombra.
+joice.rpy	488	joice	Também vale. Nesse dia eu nem mando mensagem. Mando no dia seguinte.
+joice.rpy	492	joice	Eu também. Até ficar olhando essas folhas fica melhor com você aqui.
+joice.rpy	496	joice	Gostei de ouvir. Agora vamos deixar o projeto lá e escolher por onde a gente volta?
+joice.rpy	511	joice	Terminei uma sequência dos meus estudos. Ainda não é uma coleção pronta. Mas é um pedaço do caminho que eu queria comemorar.
+joice.rpy	514	joice	E você, [player_name]? Como está fechando essas semanas? O que ficou mais na sua cabeça?
+joice.rpy	518	joice	O primeiro e esse daqui. Um me lembra por que comecei; o outro, o que precisei mudar. Posso gostar dos dois.
+joice.rpy	525	joice	A gente vai conversando. Pega seu copo, que eu já estou pronta para brindar.
+joice.rpy	528	joice	E está tudo copiado. Testei hoje cedo: abri a cópia no computador da biblioteca antes de comprar os copos.
+joice.rpy	532	joice	E a Dona Amparo, como vai? Ainda tem noventa e sete, espero.
+joice.rpy	534	joice	Contei para a turma que testei um aplicativo parada, olhando para um garfo. Ninguém acreditou que eu ajudei.
+joice.rpy	536	joice	Se encontrar o [NOME_CO_SOLICITANTE], pergunta da alça do colete. Eu costurei, mas quem diz se ficou bom é ele.
+joice.rpy	540	joice	Eu gosto de ter você por perto. Nos dias de desenho bom e nos dias em que eu só quero guardar tudo numa gaveta.
+joice.rpy	561	joice	[joice_comentario!t]
+joice.rpy	563	joice	Gosto de ver o que você está fazendo. Depois me conta o que resolveu mudar.
+joice.rpy	565	joice	Tudo bem. Depois você me mostra com calma.
+joice.rpy	572	joice	E o que mais está te dando frio na barriga?
+joice.rpy	575	joice	Esse eu conheço. Eu erro primeiro na frente do manequim, que não comenta.
+joice.rpy	577	joice	Então pergunta isso: ‘o que eu devia estar perguntando?’ Já me salvou numa aula.
+joice.rpy	584	joice	Eu fico pensando no cuidado para uma pessoa conseguir dizer o que precisa. Às vezes uma tela parece organizada para quem fez e difícil para quem está com medo ou com pressa.
+joice.rpy	586	joice	Um número na tela parece pequeno. Mas pode ser a pessoa decidindo se tem dinheiro para almoçar. Eu queria ouvir esse lado antes de escolher o que destacar.
+joice.rpy	588	joice	Quando já tem uma rotina inteira funcionando, mexer numa coisa também mexe no trabalho de alguém. Eu perguntaria o que a pessoa precisa continuar conseguindo fazer.
+joice.rpy	590	joice	Isso é o que eu entendi do que você contou. Posso estar entendendo só um pedaço. O que você achou mais difícil?
+joice.rpy	593	joice	Eu ensaio essa frase no espelho. Na hora sai outra coisa.
+joice.rpy	595	joice	Sei como é. Antes de cortar tecido, eu meço três vezes e ainda corto de olho meio fechado.
+joice.rpy	598	joice	Obrigada por dividir comigo. Da próxima também pode me contar uma coisa que deu alegria, viu?
+joice_celular.rpy	26	joice	(mensagem) Vc que passa o dia nisso, me ajuda. Saia prática é o quê? Ter bolso? Não amassar? Dar pra vestir com uma mão só?
+joice_celular.rpy	29	joice	(mensagem) Perguntei. Ela pedala e a outra saia prendeu na corrente. E eu aqui pensando em botar quatro bolsos 😅
+joice_celular.rpy	31	joice	(mensagem) Circulei. Ela viu e contou que pedala e que a outra saia prendeu na corrente. Viva a caneta vermelha.
+joice_celular.rpy	41	joice	(áudio) Oi. Estou escrevendo como se usa a máquina de costura do ateliê. Passo um, passo dois, passo três. Uma beleza.
+joice_celular.rpy	42	joice	(áudio) Aí a caloura perguntou: e se a linha arrebentar no dois? Eu ia dizer que não arrebenta. Arrebentou enquanto eu falava.
+joice_celular.rpy	44	joice	(áudio) Então me diz que tem fim. Eu já estou no ‘e se faltar luz’.
+joice_celular.rpy	47	joice	(áudio) Então a falta de luz sai. Sem luz ninguém costura mesmo.
+joice_celular.rpy	49	joice	(áudio) Escolhi: linha, agulha e dedo. O resto a caloura me pergunta na hora.
+joice_celular.rpy	62	joice	(no viva-voz) Você está perto de alguém que entende de impressora? A do ateliê se recusa a imprimir o molde. Já desliguei e liguei três vezes. Com raiva crescente.
+joice_celular.rpy	66	developer_coding	Com raiva não muda o resultado. [player_name], o que você perguntaria para ela primeiro?
+joice_celular.rpy	71	developer_coding	Isso. Lê para a gente. O que aparece na tela?
+joice_celular.rpy	73	developer_coding	Pode ser. Mas a impressora já deve estar dizendo. O que aparece na tela?
+joice_celular.rpy	75	joice	(no viva-voz) Uma mensagem de erro. Eu fechei.
+joice_celular.rpy	76	developer_coding	Abre de novo. E desta vez lê para mim. Ela está tentando te contar uma coisa.
+joice_celular.rpy	77	joice	(no viva-voz) ‘Papel carregado: A4. Papel do arquivo: A3.’ Ah. Ela foi até educada.
+joice_celular.rpy	79	developer_coding	Quase sempre são. A gente é que fecha a janela na cara delas.
+joice_celular.rpy	80	joice	(no viva-voz) Quem é esse, [player_name]? Gostei. Pergunta se ele sabe consertar jantar também. Ontem eu queimei macarrão.
+joice_celular.rpy	82	developer_coding	Jantar eu documento. Vou escrever uma receita de risoto e mando por você. Não tem como errar.
+joice_celular.rpy	95	joice	(enquete) Tecido caro, molde novo. Opção um: cortar logo. Opção dois: testar primeiro no lençol velho.
+joice_celular.rpy	98	joice	(mensagem) Ganhou o lençol. Ainda bem, pq a manga ficou curta 😅
+joice_celular.rpy	100	joice	(mensagem) Desculpa, ignorei seu voto 😅 Testei no lençol e a manga ficou curta. A amizade continua, né?
+joice_celular.rpy	113	joice	(mensagem) Perguntei pra cinco amigas se usariam minha capa de chuva. As cinco disseram que sim. Já tô rica? 😅
+joice_celular.rpy	116	joice	(mensagem) Três correram, uma usou sacola de mercado e a outra nem saiu. Ninguém falou em capa. Não gostei da resposta, mas valeu por perguntar 😅
+joice_celular.rpy	118	joice	(mensagem) Dizem mesmo. Perguntei então o que elas vestiram na última chuva. Uma usou sacola de mercado. A sacola é a minha concorrente.
+joice_celular.rpy	130	joice	(no viva-voz) Emergência. Como é que se desfaz um corte?
+joice_celular.rpy	134	st_mobile	Em tecido? Pô, não desfaz. Por isso que eu trabalho com tela.
+joice_celular.rpy	135	joice	(no viva-voz) Quem falou isso tem toda a razão e nenhum tato.
+joice_celular.rpy	136	st_mobile	Foi mal! Aqui, antes de apagar, a gente pergunta. E, se a pessoa muda de ideia, volta tudo como estava.
+joice_celular.rpy	137	joice	(no viva-voz) Então eu preciso de uma tesoura que pergunte ‘tem certeza?’.
+joice_celular.rpy	138	st_mobile	Precisa mesmo! E aí, [player_name]? O que ela já tem na mesa que pergunta isso antes do corte?
+joice_celular.rpy	143	st_mobile	Isso!
+joice_celular.rpy	145	st_mobile	Serve! Se errar, sai com a mão. Só não segura o pano. Para segurar...
+joice_celular.rpy	147	st_mobile	Alfinete! Prende, olha, e só depois corta. É a janelinha de confirmação de vocês.
+joice_celular.rpy	149	joice	(no viva-voz) Hum. Eu tenho duzentos alfinetes e nunca pensei neles como uma janelinha. Vou almoçar. O corte vira gola.
+joice_celular.rpy	164	joice	(mensagem) Dividi um metro de fita em três. Deu 33,3. Marquei 33, 33 e 33. Faz dez minutos que tô tentando decidir qual das três vai levar o centímetro que sobrou
+joice_celular.rpy	167	joice	(mensagem) Tá. Vou escolher um antes que eles briguem 😅
+joice_celular.rpy	169	joice	(mensagem) Em três de novo? Vc quer que eu não almoce hj 😅
+joice_celular.rpy	173	st_techlead	Esse centímetro me persegue, [player_name]. Em dinheiro, ele some e ninguém sabe onde. Ela decidiu quem fica com a sobra?
+joice_celular.rpy	174	joice	(mensagem) A do meio ficou com 34. Anotei no molde, para ninguém achar que foi erro.
+joice_celular.rpy	176	st_techlead	Regra escrita e soma de cem. Diz a ela que tem gente do ramo que não faz isso.
+joice_celular.rpy	189	joice	(mensagem) Quatrocentas e doze! Sabe quantas pessoas perguntaram o tamanho? Duas. Uma era a minha tia.
+joice_celular.rpy	192	joice	(mensagem) As duas perguntas. Adorei as 412 curtidas, mas vou responder à minha tia
+joice_celular.rpy	194	joice	(mensagem) Comemorei as 412 curtidas e as duas perguntas tb. Aí fui responder. Vai que alguém encomenda a jaqueta
+joice_celular.rpy	208	joice	(mensagem) Molde antigo do ateliê. Todo mundo tira dois centímetros da manga e ninguém sabe por quê. Posso parar?
+joice_celular.rpy	211	joice	(mensagem) Tá, vc venceu. Vou perguntar para as mais antigas daqui.
+joice_celular.rpy	213	joice	(mensagem) Testei sem tirar nada. Ficou certinha! Agora quero saber por que mandaram tirar 😅
+joice_celular.rpy	216	co_legado	Amiga sua, [player_name]? Diz para ela não parar antes de achar quem escreveu. Todo ‘sempre’ desses nasceu num dia ruim.
+joice_celular.rpy	217	joice	(mensagem) Achei! Foi uma senhora que ainda mora aqui perto. O tecido daquela época esticava. O de hoje não estica. Posso parar.
+joice_celular.rpy	219	co_legado	Agora sim. E ela apaga o recado ou escreve embaixo?
+joice_celular.rpy	220	joice	(mensagem) Anotei embaixo, com data. Quem é esse senhor? Parece que conhece o molde melhor que eu 😅
+joice_celular.rpy	222	co_legado	Vou aceitar como elogio.
+joice_celular.rpy	234	joice	(mensagem) Vestido de mentira! Pano barato, só para ver onde puxa. Minha colega achou tão bonito que quer usar na festa de sábado.
+joice_celular.rpy	237	co_dev	Não deixa! Eu conheço essa história. O protótipo sai uma vez e nunca mais volta para casa.
+joice_celular.rpy	238	joice	(mensagem) Avisei que tem alfinete. Ela disse que toma cuidado ao sentar.
+joice_celular.rpy	241	co_dev	Obrigado, [player_name]. Alguém aqui tem juízo.
+joice_celular.rpy	242	joice	(mensagem) Vou tentar. Ela já escolheu o sapato 😅
+joice_celular.rpy	244	joice	(mensagem) Foi o que ela disse! Com essas palavras.
+joice_celular.rpy	245	co_dev	Até você, [player_name]?
+joice_celular.rpy	246	co_dev	É assim que começa. ‘Só este fim de semana.’ Quando você vê, já estão usando o protótipo há oito anos.
+joice_celular.rpy	248	joice	(mensagem) Vou esconder o vestido. E dizer que um menino do seu trabalho ficou muito nervoso.
+joice_celular.rpy	258	joice	(áudio) Vitória do dia: a calça do meu avô e um cós novo. Um não conversa com o outro. Medida diferente, tecido diferente, temperamento diferente.
+joice_celular.rpy	259	joice	(áudio) Costurei uma faixa no meio. De um lado ela fala com a calça, do outro fala com o cós. Ninguém precisou mudar de personalidade.
+joice_celular.rpy	263	joice	(áudio) Olha aí a minha faixa! Ficou meio quadrada em você, mas é ela.
+joice_celular.rpy	265	joice	(áudio) Aguenta se eu cuidar das duas costuras. É nelas que arrebenta. No meio ninguém puxa.
+joice_celular.rpy	275	joice	(mensagem) Alinhavei a bainha em vez de costurar.
+joice_celular.rpy	276	joice	(mensagem) A cliente experimentou e mudou de ideia.
+joice_celular.rpy	277	joice	(mensagem) Puxei a linha. Trinta segundos. Se eu tivesse costurado, estaria descosturando até domingo.
+joice_celular.rpy	281	co_legado	Li por cima do ombro, desculpa. Trinta segundos para voltar atrás. Eu queria ter essa bainha em 2013.
+joice_celular.rpy	282	co_legado	E você, [player_name]? Alinhavaria também?
+joice_celular.rpy	285	co_legado	Então você já começa melhor do que eu. Costurei muita coisa direto.
+joice_celular.rpy	287	co_legado	Toda cliente é. Umas avisam.
+joice_noite.rpy	9	joice	A chuva apertou. Se quiser esperar passar aqui, tem manta e tem biscoito de polvilho.
+joice_noite.rpy	24	joice	Vai. Leva meu guarda-chuva e me devolve um dia. Ou não devolve, que eu tenho um rosa.
+joice_noite.rpy	26	joice	Eu gosto da minha casa com esse barulho. Parece que a cidade está fritando alguma coisa.
+joice_noite.rpy	35	joice	Acabou a luz, e meu celular está sem bateria. Ilumina com o seu?
+joice_noite.rpy	48	joice	Também serve. No escuro ninguém repara que a manta é de três crochês diferentes.
+joice_noite.rpy	62	joice	Não mexe. Tô desenhando a arara. Sua cara tá fazendo a sombra.
+joice_noite.rpy	63	joice	No claro eu apago tudo. No escuro não dá para ver o erro, então ele fica. Acho que gosto mais assim.
+joice_noite.rpy	67	joice	A arara aceitou um café. Eu achei educado oferecer.
+joice_noite.rpy	75	joice	Deixa a vela acesa mais um pouco. A luz que se acostume.
+joice_projetos.rpy	34	joice	(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?
+joice_projetos.rpy	39	joice	(mensagem) Tranquilo. Continuo anotando no canto do caderno, onde ninguém soma.
+joice_projetos.rpy	51	st_mobile	Então você é a [NOME_JOICE]! Eu sou o [NOME_ST_MOBILE], faço o app no celular. Se travar, a culpa é minha.
+joice_projetos.rpy	53	joice	Prazer. Eu faço roupa. Se apertar, a culpa é minha.
+joice_projetos.rpy	56	st_mobile	Fechou. Para testar, ela precisa entrar com alguma conta. Qual eu abro, [player_name]?
+joice_projetos.rpy	61	joice	Coitada da Estela. Nem existe e já está no vermelho.
+joice_projetos.rpy	66	joice	Trinta e oito reais de pastel às duas da manhã. Não julgo. Mas agora eu sei.
+joice_projetos.rpy	68	st_mobile	Pô. E essa é só a minha. Se fosse a de uma usuária, eu tinha acabado de mostrar a vida dela.
+joice_projetos.rpy	73	st_mobile	Aí não dá, mano. A pessoa deixou a gente guardar os gastos dela. Não deixou a gente mostrar.
+joice_projetos.rpy	76	joice	No meu extrato nem precisa de nome. É só procurar quem compra linha preta três vezes na semana.
+joice_projetos.rpy	86	joice	Linha, zíper e dois botões. Posso falar sozinha?
+joice_projetos.rpy	87	st_mobile	Deve. Quanto mais alto, melhor.
+joice_projetos.rpy	90	joice	Botão de mais, achei. Dezoito. Agora ele quer uma categoria. Alimentação, transporte... Isto é um garfo ou um pente?
+joice_projetos.rpy	91	joice	Não é comida, não é ônibus. É zíper. Onde mora o zíper?
+joice_projetos.rpy	95	st_mobile	Ah, é só tocar no...
+joice_projetos.rpy	101	joice	Esperava escrever. ‘Aviamento’, e pronto. Ou salvar assim mesmo e decidir depois.
+joice_projetos.rpy	107	joice	Pronto. Facílimo.
+joice_projetos.rpy	109	st_mobile	Facílimo com você do lado. Em casa ninguém aponta.
+joice_projetos.rpy	111	joice	Esperava escrever ‘aviamento’, e pronto. Ou salvar assim mesmo e decidir depois.
+joice_projetos.rpy	115	joice	É bonito. O roxo é corajoso.
+joice_projetos.rpy	117	st_mobile	Valeu! Só que isso não me diz o que mudar na segunda.
+joice_projetos.rpy	119	joice	Ah. Esperava escrever ‘aviamento’, e pronto. Ou salvar assim mesmo e decidir depois.
+joice_projetos.rpy	122	st_mobile	Já sei! Crio a categoria Aviamento agora. Dois minutos.
+joice_projetos.rpy	124	joice	Só para mim? E quem compra corda de violão?
+joice_projetos.rpy	126	st_mobile	Tá. O problema não é o zíper. É que quem não acha a categoria não consegue salvar o gasto.
+joice_projetos.rpy	129	joice	E eu achando que o problema era eu.
+joice_projetos.rpy	131	st_mobile	Nunca é. Foi mal pelo garfo, aliás. Era um garfo.
+joice_projetos.rpy	133	joice	Posso testar uma coisa também? Esse seu bolso. O celular cai toda vez que você senta.
+joice_projetos.rpy	135	st_mobile	Toda vez! Como você sabe?
+joice_projetos.rpy	138	joice	Fiquei quieta e olhei. Aprendi hoje.
+joice_projetos.rpy	167	developer_test	[player_name], que bom que você veio. Me ajuda a sair do lugar.
+joice_projetos.rpy	168	developer_test	Preciso de dez pacientes inventados para os testes. No terceiro, todo mundo já se chamava Fulano.
+joice_projetos.rpy	173	joice	Oi! Fulano tem quantos anos?
+joice_projetos.rpy	174	developer_test	Trinta. Todos têm trinta.
+joice_projetos.rpy	176	joice	Ninguém tem trinta anos com essa frequência.
+joice_projetos.rpy	178	developer_test	O jeito rápido seria pegar uma cópia da base da clínica e trocar os nomes. Aí eu lembro que não pode, e volto para o Fulano.
+joice_projetos.rpy	179	joice	Trocar o nome não resolve?
+joice_projetos.rpy	180	developer_test	Explica para ela, [player_name]. Eu já me enrolei nessa hoje.
+joice_projetos.rpy	183	developer_test	Isso. O nome sai e a pessoa fica.
+joice_projetos.rpy	185	developer_test	E aí eu troco a idade, o trabalho, a data da consulta... Se esquecer um, ainda dá para achar a pessoa.
+joice_projetos.rpy	188	joice	Lá no prédio, ‘a costureira do terceiro andar que parou de fumar em março’ é uma pessoa só. Eu saberia quem é. E ela ia odiar.
+joice_projetos.rpy	189	joice	Quando eu desenho, invento quem vai vestir. Posso inventar uns pacientes?
+joice_projetos.rpy	192	developer_test	Por favor. Inventado do zero, eu aceito.
+joice_projetos.rpy	194	joice	Dona Amparo Sant'Anna d'Ávila, noventa e sete anos. Não tem celular. Tem vizinha.
+joice_projetos.rpy	196	developer_test	Apóstrofo no nome, idade quase de três dígitos e telefone vazio! São três casos de teste numa senhora só!
+joice_projetos.rpy	197	joice	E o Seu Jó. Só Jó.
+joice_projetos.rpy	199	developer_test	Duas letras... Será que o cadastro aceita? Esse eu testo primeiro.
+joice_projetos.rpy	201	developer_test	Agora um seu, [player_name]. Quem mais aparece na recepção?
+joice_projetos.rpy	205	developer_test	E qual é o telefone atual? Ninguém me disse. Anotado!
+joice_projetos.rpy	208	developer_test	Sem documento. E veio com a neta. Dois casos. Anotado!
+joice_projetos.rpy	211	joice	E uma moça que parou de fumar, voltou e parou de novo. Ela não quer explicar isso em voz alta na recepção.
+joice_projetos.rpy	215	developer_test	Duas datas de parada. Eu só tinha pensado em quem para de primeira.
+joice_projetos.rpy	218	developer_test	Depois eu conto se a Dona Amparo conseguiu se cadastrar.
+joice_projetos.rpy	221	joice	Se ela não conseguir, quero falar com o responsável.
+joice_projetos.rpy	234	joice	(mensagem) Vim comprar botão no Centro e tô no café do térreo da torre onde vc trabalha. Ainda dá tempo de um café?
+joice_projetos.rpy	239	joice	(mensagem) Tranquilo, vou esperar o ônibus por aqui mesmo
+joice_projetos.rpy	257	co_solicitante	Fala, [player_name]! Vim da rua. Cinco minutos de ar-condicionado e eu volto para o trânsito.
+joice_projetos.rpy	259	joice	Prazer. Você trabalha com [player_name]?
+joice_projetos.rpy	261	co_solicitante	Eu peço, eles consertam. Aliás, olha só o que me aparece aqui...
+joice_projetos.rpy	265	co_solicitante	Opa. Tem razão, isso não sai da empresa. Conto sem a tela, que o problema cabe numa frase.
+joice_projetos.rpy	266	co_solicitante	Eu peço um conserto e volta escrito ‘Resolvido’. Só isso. Meu técnico chega lá sem saber no que mexeram.
+joice_projetos.rpy	267	co_solicitante	[player_name], me diz você: o que tinha de vir escrito no lugar de ‘Resolvido’?
+joice_projetos.rpy	271	co_solicitante	Isso! Trocou cabo, escreve ‘troquei o cabo’.
+joice_projetos.rpy	273	co_solicitante	Ajuda. Eu ligo para a pessoa certa. Mas ainda chego lá sem saber no que mexeram.
+joice_projetos.rpy	275	co_solicitante	Testar o quê? Aí eu ligo de novo.
+joice_projetos.rpy	278	joice	No ateliê da faculdade tinha uma arara assim. A etiqueta dizia ‘pronto’. Pronto o quê? A bainha? O zíper? A pessoa vestia para descobrir.
+joice_projetos.rpy	280	co_solicitante	E descobria na rua!
+joice_projetos.rpy	282	joice	Uma vez foi na escada rolante.
+joice_projetos.rpy	284	joice	Agora quem conserta escreve o que fez e prende na peça. Dá um trabalhinho. Menos do que refazer.
+joice_projetos.rpy	288	joice	E quem diz que ficou bom? Quem costurou ou quem veste? O que você acha, [player_name]?
+joice_projetos.rpy	292	co_solicitante	Quem veste. Se não ficou, eu quero poder devolver a peça.
+joice_projetos.rpy	295	co_solicitante	Quem costurou acha que ficou. Quem está na rua com a peça sou eu. Se não ficou, eu quero poder devolver.
+joice_projetos.rpy	299	joice	Falando em peça, a alça do seu colete está por um fio. Tenho agulha na bolsa. Posso?
+joice_projetos.rpy	302	joice	Alça esquerda costurada com linha dupla. Puxa para ver se prendeu.
+joice_projetos.rpy	305	co_solicitante	Prendeu! Isso, sim, é um chamado bem fechado.
+joice_tintas.rpy	28	joice	(mensagem) Tá no campus? Abri minhas tintas aqui na sala de estudo e metade secou 😭 Vem salvar o resto comigo?
+joice_tintas.rpy	30	joice	(mensagem) Vem logo que o amarelo tá nas últimas
+joice_tintas.rpy	35	joice	(mensagem) Tranquilo! Vou salvando o que der por aqui
+joice_tintas.rpy	53	joice	Olha o estado disso. Esse aqui eu abri no dente. Não conta pra ninguém.
+joice_tintas.rpy	54	joice	Preciso de verde, laranja e rosa, e não tenho nenhum dos três. Mistura comigo?
+joice_tintas.rpy	60	joice	Salvamos! Tem tinta até no meu cotovelo. Como é que chegou no cotovelo?
+joice_tintas.rpy	63	joice	Deixa que eu misturo o resto. Fica aí me fazendo companhia, que já ajuda.
+joice_tintas.rpy	70	joice	E esse tubo aqui eu não misturo com nada. É [jt_cor]. A sua cor, lembra?
+joice_tintas.rpy	73	joice	Ué, claro. Aniversário eu esqueço. Cor, não.
+joice_tintas.rpy	75	joice	Nada. Guardar. Por enquanto.
+joice_tintas.rpy	78	joice	Ih, pode isso? Pode, vai. Cor não é tatuagem.
+joice_tintas.rpy	82	joice	Agora me fala uma coisa. Se fosse pra escolher uma cor só, a sua. Qual?
+joice_tintas.rpy	86	joice	Amarelo! Justo o que tá acabando. Tá. Esse eu guardo.
+joice_tintas.rpy	90	joice	Vermelho. Nem piscou! Tá bom, tá bom. Anotei.
+joice_tintas.rpy	94	joice	Azul! Eu ia chutar azul. Juro. Quer dizer, era azul ou verde.
+joice_tintas.rpy	98	joice	Rosa? Olha só. Essa eu não esperava, e gostei.
+joice_tintas.rpy	102	joice	Marrom! Ninguém escolhe marrom. Coitado do tubo, tá cheio até a tampa.
+joice_tintas.rpy	105	joice	Então fica. O tubo nem chegou a sair da minha mão.
+joice_tintas.rpy	108	joice	Tudo bem. Eu também mudo toda semana.
+joice_tintas.rpy	113	joice	Pra nada. Curiosidade. Nossa, olha a hora.
+joice_tintas.rpy	115	joice	Hoje? A que não saiu da minha unha. Me passa o pano?
+joice_tintas.rpy	117	joice	Me ajuda com esse jornal, vai. Se a gente manchar a mesa da faculdade, eu nego tudo.
+momentos_curtos.rpy	49	joice	(mensagem) Oii, vc entende de IA? Pedi um molde de blusa e segui certinho
+momentos_curtos.rpy	50	joice	(mensagem) Olha como ficou 😅
+momentos_curtos.rpy	54	joice	(mensagem) O texto era ótimo. Tinha até dica de tecido
+momentos_curtos.rpy	55	joice	(mensagem) Eu tava prendendo a do meio e pensei: ué, falta braço?
+momentos_curtos.rpy	56	joice	(mensagem) Vc usaria?
+momentos_curtos.rpy	60	joice	(mensagem) Kkkk então a próxima é sua. Me manda sua medida. Pera, das três mangas ou das duas?
+momentos_curtos.rpy	62	joice	(mensagem) Testei agora, cabe! Cabe o carregador tb 😅
+momentos_curtos.rpy	63	joice	(mensagem) Vou usar em casa msm. Mas da próxima eu leio o molde inteiro antes de cortar o pano
+momentos_curtos.rpy	117	npc_roommate	E aí, você ainda está de pé? Meu primo trocou de número e bateu o carro. Ele precisa de quatrocentos reais agora.
+momentos_curtos.rpy	118	npc_roommate	É a foto dele, é o jeito dele. Ele até me chamou de Rafinha. Eu mando, né?
+momentos_curtos.rpy	122	npc_roommate	Não. Ele disse que está sem áudio. Pô, falando assim fica esquisito.
+momentos_curtos.rpy	124	npc_roommate	Ele pediu para não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca.
+momentos_curtos.rpy	134	npc_roommate	Alô? Léo? Você está em casa? ... Vendo novela? E o carro? ... Que carro?
+momentos_curtos.rpy	136	npc_roommate	Tá. Não, nada. Depois eu te explico. Dá um beijo na tia.
+momentos_curtos.rpy	138	npc_roommate	Ele nem dirige. Eu sabia disso, pô. Li \"agora\" e já fui abrindo o aplicativo do banco.
+momentos_curtos.rpy	329	npc_roommate	(mensagem) a IA me deu uma fórmula pra planilha das contas. Funcionou de primeira 😂
+momentos_curtos.rpy	330	npc_roommate	(mensagem) só agora eu vi q ela somou a luz do mês passado. Te cobrei 30 a mais, já devolvi, blz?
+momentos_curtos.rpy	334	npc_roommate	(mensagem) somei no papel pq achei caro. O papel ganhou 😂
+momentos_curtos.rpy	336	npc_roommate	(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk

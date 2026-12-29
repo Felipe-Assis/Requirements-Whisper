@@ -1,0 +1,363 @@
+favores/01_mostra.rpy	23	favor_helena	[player_name], que bom que você passou. Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe.
+favores/01_mostra.rpy	25	favor_helena	Semana que vem, na Aceleradora Maré: três minutos para mostrar uma tentativa. Pode falar ou ajudar na montagem. Hoje são trinta minutos; o evento leva uma hora, além da viagem.
+favores/01_mostra.rpy	28	favor_helena	Está bem. Se passar por lá, não vou te puxar para o palco.
+favores/01_mostra.rpy	33	favor_helena	Problema, tentativa e resultado. Se o resultado ainda é uma pergunta, escreva a pergunta.
+favores/01_mostra.rpy	36	favor_helena	A mesa também fala. Vamos dar o crédito a quem fez o exemplo, e o da montagem a você.
+favores/01_mostra.rpy	39	favor_helena	Deixo os cartões separados. Ainda não vou chamar isso de ensaio pronto.
+favores/01_mostra.rpy	43	favor_helena	Entendi para que serve. Agora fiquei esperando você mostrar a etiqueta.
+favores/01_mostra.rpy	45	favor_helena	Achei que fosse etiqueta de preço. Conta logo o que está sendo emprestado.
+favores/01_mostra.rpy	47	favor_helena	Duas pessoas conseguiram. Duas de quantas? Pode ser uma pergunta para deixar aqui.
+favores/01_mostra.rpy	51	favor_helena	E quem fez essa parte com você?
+favores/01_mostra.rpy	59	favor_helena	Sem resposta, continua coletivo. Agora conseguimos ler o começo de longe.
+favores/01_mostra.rpy	79	favor_helena	Ainda temos os cartões. Não vamos gastar seus três minutos discutindo com a persiana.
+favores/01_mostra.rpy	87	favor_helena	Posso segurar seu lugar enquanto você decide. Não vou anunciar que você apresentou.
+favores/01_mostra.rpy	97	favor_helena	Agora dá para ver até do ponto de ônibus.
+favores/01_mostra.rpy	102	favor_helena	Gostei do sinal com o cartão. Eu já ia continuar a sua parte.
+favores/01_mostra.rpy	107	favor_helena	Uma pergunta que veio do fundo: e se a pessoa devolver em outra sala?
+favores/01_mostra.rpy	113	favor_helena	Essa pergunta não estava no ensaio. Vamos guardar.
+favores/01_mostra.rpy	126	favor_helena	Obrigada pela apresentação. Você cuidou do tempo e do que a gente podia dizer.
+favores/01_mostra.rpy	128	favor_helena	Obrigada pela montagem. Você cuidou dos cartões e do que a gente podia dizer.
+favores/01_mostra.rpy	143	favor_helena	Trouxe a pergunta que sobrou. Quer conversar ou guardar?
+favores/01_mostra.rpy	148	favor_helena	Eu ia dizer ‘na nossa ficha’. Mas a outra sala tem outra ficha. Primeiro precisamos ouvir quem recebe.
+favores/01_mostra.rpy	151	favor_helena	Então fica como pergunta. Não vou escrever ‘resolvido’ por cima.
+favores/01_mostra.rpy	155	favor_helena	A seta gigante aparece na foto do mural. Ocupa quase tanto espaço quanto a caixa.
+favores/01_mostra.rpy	157	favor_helena	Na foto, dá para ver o semicírculo que vocês fizeram em volta da mesa.
+favores/01_mostra.rpy	159	favor_helena	Na foto dá pra ver onde cada um ficou, com os cartões no meio.
+favores/01_mostra.rpy	161	favor_helena	Na foto, os três cartões aparecem em cima da mesa, na ordem em que vocês os deixaram.
+favores/01_mostra.rpy	164	favor_helena	A legenda do mural diz ‘grupo da optativa’. Os nomes entram quando cada pessoa confirmar; não escrevi nenhum por palpite.
+favores/01_mostra.rpy	166	favor_helena	A legenda do mural diz ‘grupo da optativa’, com a montagem identificada. Os outros nomes continuam coletivos.
+favores/01_mostra.rpy	180	favor_helena	Guardei os três cartões. Hoje vamos olhar pela porta por onde o público entra.
+favores/01_mostra.rpy	182	favor_helena	Trouxe os três cartões? Hoje vamos olhar pela porta por onde o público entra.
+favores/01_mostra.rpy	198	favor_helena	A etiqueta vem primeiro e ninguém sabe ainda o que está sendo emprestado. Hoje a gente cola uma frase embaixo dela. Obrigada.
+favores/01_mostra.rpy	200	favor_helena	O resultado vem primeiro, então o ‘duas de quantas?’ chega antes do problema. Hoje a gente deixa o problema mais perto da frente. Obrigada.
+favores/01_mostra.rpy	202	favor_helena	Hoje o primeiro cartão não precisa gritar. Obrigada.
+favores/02_prova.rpy	22	favor_helena	Chegou na hora, [player_name]. A prova são dois casos curtos. Quero entender o que vocês fariam e o que ainda precisariam perguntar. Podem trazer os próprios resumos.
+favores/02_prova.rpy	24	favor_helena	A mesa é pequena, então tragam poucos papéis. E deixem o resumo em ordem, para achar as coisas na hora. A nota é só desta optativa.
+favores/02_prova.rpy	27	favor_helena	As conversas abertas continuam abertas. Não participar não vira nota zero.
+favores/02_prova.rpy	34	favor_colega	Não consegui vir na explicação. Podemos voltar ao começo?
+favores/02_prova.rpy	40	favor_colega	Tudo bem. Eu vou relendo daqui, e a gente estuda outra hora.
+favores/02_prova.rpy	45	favor_colega	Hoje nem eu estou entendendo a minha letra. Vamos fechar?
+favores/02_prova.rpy	47	favor_colega	Agora eu sei o que perguntar. Antes eu só lia ‘confirmar com a pessoa’ seis vezes.
+favores/02_prova.rpy	56	favor_helena	Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês.
+favores/02_prova.rpy	70	favor_helena	Na primeira questão, faz no suporte o que você escreveria. Eu leio o que ficou na ficha.
+favores/02_prova.rpy	74	favor_helena	Guardo como rascunho. Se quiser, combine a reposição; isto ainda não é uma prova entregue.
+favores/02_prova.rpy	82	favor_helena	Então paramos aqui. Se quiser, combine a reposição comigo.
+favores/02_prova.rpy	94	favor_helena	Tudo bem. A gente combina outra janela. O rascunho não recebe nota de conclusão.
+favores/02_prova.rpy	103	favor_helena	Recebi. Vou devolver com os comentários ao lado das suas respostas.
+favores/02_prova.rpy	113	favor_helena	Sua nota da biblioteca separa fonte, interpretação e pergunta. Pode ajudar a reler meus comentários; a nota da prova continua dependendo das respostas que você entregou.
+favores/02_prova.rpy	117	favor_helena	‘Faltou contexto no enunciado.’ Essa observação é sobre meu texto, não sobre você.
+favores/02_prova.rpy	120	favor_helena	Consigo repetir sua situação e comparar o resultado. Sua resposta ficou forte aqui.
+favores/02_prova.rpy	122	favor_helena	Tira um guarda-chuva do desenho. Qual número a próxima pessoa encontra? E como você confere?
+favores/02_prova.rpy	124	favor_helena	De onde vieram as seis? Pode fazer sentido como hipótese. Faltou dizer que era uma.
+favores/02_prova.rpy	126	favor_helena	Você mostrou um caminho e onde precisava confirmar.
+favores/02_prova.rpy	128	favor_helena	Sua pergunta deixou visível o que faltava.
+favores/02_prova.rpy	136	favor_helena	Nota cheia, não sobrou ponto pra completar. As duas respostas já dizem o que conferir e o que falta confirmar.
+favores/02_prova.rpy	144	favor_helena	Vou considerar esta versão. A primeira continua aqui para a gente ver o caminho.
+favores/02_prova.rpy	149	favor_helena	Pode. Não precisa resolver tudo agora.
+favores/02_prova.rpy	161	favor_helena	Trouxe o exemplo para conferir de onde veio aquele horário? Quem poderia confirmar?
+favores/02_prova.rpy	163	favor_helena	Vamos pegar sua hipótese do fechamento. Quem poderia confirmar?
+favores/02_prova.rpy	165	favor_helena	Você perguntou do prazo e de quem recebe o aviso. Quem sabe responder?
+favores/02_prova.rpy	168	favor_helena	Boa, [player_name]. Essa pessoa sabe a hora sem olhar a regra.
+favores/02_prova.rpy	170	favor_helena	Também. E sabe onde anota.
+favores/02_prova.rpy	172	favor_helena	O cartaz diz o que alguém decidiu um dia. Falta saber se ainda vale.
+favores/02_prova.rpy	182	favor_helena	E, na próxima prova, vou pedir que alguém leia meu enunciado primeiro.
+favores/03_concurso_joice.rpy	24	joice	Tem um concurso no Mercado das Oficinas. Passei duas vezes pelo cartaz fingindo que olhava a loja do lado. Na terceira, peguei o regulamento.
+favores/03_concurso_joice.rpy	25	joice	Quero levar aquela peça que venho estudando. Quarenta e cinco minutos no ateliê: você anota enquanto eu observo?
+favores/03_concurso_joice.rpy	28	joice	Se não der, eu vou mesmo assim e depois te conto.
+favores/03_concurso_joice.rpy	39	favor_nina	Posso sentar antes de vocês me olharem com cara de pesquisa?
+favores/03_concurso_joice.rpy	40	favor_nina	Você é [player_name], né? A [NOME_JOICE] avisou que você anota tudo. Então anota: vim de sapato confortável.
+favores/03_concurso_joice.rpy	43	joice	Por favor. Essa é justamente uma das coisas.
+favores/03_concurso_joice.rpy	52	favor_nina	Aqui puxa quando levanto o braço. Em pé, parada, eu gosto. Quando sento, tenho que ficar ajeitando a roupa.
+favores/03_concurso_joice.rpy	56	joice	Tudo bem. A gente continua a prova outro dia.
+favores/03_concurso_joice.rpy	61	joice	Posso escolher um ângulo bonito. A costura vai continuar puxando. Quero resolver a roupa antes da foto.
+favores/03_concurso_joice.rpy	66	favor_nina	Uma vez, devagar. Depois quero tirar.
+favores/03_concurso_joice.rpy	70	favor_nina	Melhor. Assim consigo apontar sem puxar minha própria roupa.
+favores/03_concurso_joice.rpy	74	favor_nina	Combinado. Me pergunta quando não entender. Minha careta também pode ser fome.
+favores/03_concurso_joice.rpy	77	joice	Vou pensar e dormir antes de desmanchar. Hoje estou defendendo essa linha como se ela pagasse aluguel.
+favores/03_concurso_joice.rpy	84	joice	A linha saiu. Testei, desmanchei e precisei dormir antes de aceitar. Agora quero escolher como mostrar a versão simplificada.
+favores/03_concurso_joice.rpy	88	joice	Tudo bem. A gente decide isso outro dia.
+favores/03_concurso_joice.rpy	95	joice	Quero esse caminho. Sua opinião ajudou; quem assina sou eu.
+favores/03_concurso_joice.rpy	105	joice	[player_name], falo primeiro do que mudei ou mostro logo a peça?
+favores/03_concurso_joice.rpy	108	joice	Boa. Aí eles me perguntam, e eu só respondo.
+favores/03_concurso_joice.rpy	110	joice	Então fica com o desenho antigo na mão. Se eu travar, você levanta ele.
+favores/03_concurso_joice.rpy	112	joice	Isso eu tinha esquecido.
+favores/03_concurso_joice.rpy	115	joice	Passei a semana tirando excesso e vim vestida de sobra.
+favores/03_concurso_joice.rpy	123	joice	Reduzi os recortes para acompanhar os dois movimentos que observamos: sentar e levantar o braço.
+favores/03_concurso_joice.rpy	125	joice	Me contaram onde a costura puxava. Olhei no desenho e reduzi os recortes ali.
+favores/03_concurso_joice.rpy	127	joice	Reduzi os recortes que mais prendiam.
+favores/03_concurso_joice.rpy	131	joice	Era justamente o que tirei para conseguir terminar. Estou um pouco frustrada. Ainda gosto dela.
+favores/03_concurso_joice.rpy	134	joice	Essa parte está resolvida nesta versão. O acabamento aqui ainda está em estudo.
+favores/03_concurso_joice.rpy	138	joice	Pode. Ele veio junto.
+favores/03_concurso_joice.rpy	144	joice	Você tem cinco minutos?
+favores/03_concurso_joice.rpy	147	joice	Finalmente uma resposta perigosa.
+favores/03_concurso_joice.rpy	149	joice	Na prova, a costura puxava quando a pessoa sentava ou levantava o braço. Por isso tirei aquela linha.
+favores/03_concurso_joice.rpy	151	joice	Foi por um relato de quem provou a peça: contou onde puxava e eu conferi no desenho.
+favores/03_concurso_joice.rpy	165	joice	Senti falta da sua companhia, mas consegui apresentar. Levei os dois desenhos e a peça no manequim. Depois quero te mostrar o comentário que recebi.
+favores/03_concurso_joice.rpy	167	joice	O que você quer saber primeiro, [player_name]?
+favores/03_concurso_joice.rpy	170	joice	Vou contar sem enfeitar.
+favores/03_concurso_joice.rpy	172	joice	Tremi no começo. Depois me perguntaram da costura, e aí eu esqueci de tremer.
+favores/03_concurso_joice.rpy	175	joice	O júri elogiou a clareza e pediu mais variedade. Não fiquei entre as premiadas.
+favores/03_concurso_joice.rpy	177	joice	O júri gostou de ver como eu fiz, mas disse que faltava acabamento. Não levei prêmio.
+favores/03_concurso_joice.rpy	179	joice	Foi uma mostra sem júri. Conversei bastante com quem parou para olhar.
+favores/03_concurso_joice.rpy	189	joice	Queria gostar de tudo ao mesmo tempo. Da peça, do resultado, de como falei. Por enquanto gostei de partes.
+favores/03_concurso_joice.rpy	191	joice	E você, [player_name]? O que viu, olhando de longe?
+favores/03_concurso_joice.rpy	194	joice	Não saiu mesmo! Eu olhei para ela o tempo todo.
+favores/03_concurso_joice.rpy	196	joice	Depressa eu sei. Do ‘bem’ eu vou me lembrar.
+favores/03_concurso_joice.rpy	198	joice	Falta. Pelo menos agora eu sei onde.
+favores/03_concurso_joice.rpy	200	joice	E você, [player_name]? Quando termina uma coisa, gosta dela logo ou demora?
+favores/03_concurso_joice.rpy	203	joice	Que alívio. Achei que fosse defeito meu.
+favores/03_concurso_joice.rpy	205	joice	Eu faço ao contrário. Se a gente tirar a média, dá uma pessoa tranquila.
+favores/03_concurso_joice.rpy	207	joice	Ainda fiquei curiosa com o concurso. Posso ficar curiosa e ter gostado de ir assim.
+favores/03_concurso_joice.rpy	209	joice	Não fiquei entre as premiadas. Quero falar um pouco disso; depois quero escolher um lanche.
+favores/03_concurso_joice.rpy	213	joice	Parece pouca coisa olhando rápido. Eu sei o trabalho que deu.
+favores/03_concurso_joice.rpy	225	favor_nina	Hoje vim só olhar o retalho.
+favores/03_concurso_joice.rpy	228	joice	Olha como a dobra muda quando prende só uma ponta.
+favores/03_concurso_joice.rpy	232	favor_nina	Dá para comparar as dobras sem vestir de novo.
+favores/03_concurso_joice.rpy	233	favor_nina	Você está segurando a ponta, [player_name]. Qual das duas dobras puxa menos?
+favores/03_concurso_joice.rpy	236	favor_nina	Também acho. É a que eu ia querer vestir.
+favores/03_concurso_joice.rpy	238	favor_nina	Com o pano parado, sim. Agora levanta um pouco a ponta. Viu?
+favores/03_concurso_joice.rpy	241	favor_nina	Assim eu acompanho sem virar prova outra vez.
+favores/03_concurso_joice.rpy	244	favor_nina	Da outra vez eu levantei o braço e a costura puxou de novo. Hoje o retalho faz isso por mim.
+favores/03_concurso_joice.rpy	246	favor_nina	Da outra vez eu só contei onde puxava. Hoje dá para ver sem eu precisar contar.
+favores/03_concurso_joice.rpy	248	joice	Foi bom terminar uma sequência dos estudos. Não virou uma coleção inteira de repente.
+favores/04_feira.rpy	24	favor_nair	Pode olhar. Só tem um detalhe com o rádio. Ele funciona, mas nem sempre pega a estação que a gente quer.
+favores/04_feira.rpy	28	favor_nair	Tem uma hora para passear? Não precisa levar nada para a visita valer.
+favores/04_feira.rpy	32	favor_nair	Tudo bem. O rádio continua tentando escolher uma estação por nós.
+favores/04_feira.rpy	36	favor_nair	Gostou de alguma coisa ou tá só de olho, meu bem? Senta aí. Tem uma cadeira que ninguém quis carregar.
+favores/04_feira.rpy	47	favor_nair	Até a semana que vem. Se couber no seu canto, também volta. Aí a gente combina outra coisa.
+favores/04_feira.rpy	53	favor_nair	Sem uma devolução possível, vamos experimentar só aqui na mesa.
+favores/04_feira.rpy	57	favor_nair	Não trouxe nada pra trocar? Chega mais. Vamos olhar o que tem na mesa.
+favores/04_feira.rpy	66	favor_nair	A troca eu aceito. A divisória continua por sua conta.
+favores/04_feira.rpy	70	favor_nair	Troquei o apoio. Agora fica em pé sem encostar em outra coisa.
+favores/04_feira.rpy	88	favor_nair	Essa não precisa de sacola. A luminária continua aqui.
+favores/04_feira.rpy	94	favor_nair	O tempo sumiu debaixo da mancha. Escreve ‘conferir’, não inventa um forno obediente.
+favores/04_feira.rpy	107	favor_nair	Chegou, [player_name]. Hoje deixei espaço na mesa para conferir as devoluções.
+favores/04_feira.rpy	112	favor_nair	Coube?
+favores/04_feira.rpy	114	favor_nair	Às vezes o canto é que estava grande demais. Vamos acertar a devolução?
+favores/04_feira.rpy	124	favor_nair	Então continua emprestada. Não vou transformar o prazo numa troca que não fizemos.
+favores/04_feira.rpy	127	favor_nair	O apoio ficou firme?
+favores/04_feira.rpy	130	favor_nair	Então ele já está trabalhando.
+favores/04_feira.rpy	132	favor_nair	Sem pressa. Vazio ele também para em pé.
+favores/04_feira.rpy	135	favor_nair	A divisória e os botões fizeram as pazes?
+favores/04_feira.rpy	138	favor_nair	O que você trouxe seguiu para alguém que precisava. E a divisória e os botões, fizeram as pazes?
+favores/04_feira.rpy	141	favor_nair	Que bom. Aqui viviam brigando.
+favores/04_feira.rpy	143	favor_nair	Põe um pano no fundo. Era o que eu fazia.
+favores/04_feira.rpy	145	favor_nair	Ficou com a curva da luminária, né? Ela mesma continua por aqui.
+favores/04_feira.rpy	147	favor_nair	Ainda estou procurando o tempo do forno debaixo daquela mancha. Sua cópia ficou mais honesta que a minha.
+favores/04_feira.rpy	149	favor_nair	Pode olhar à vontade. Nada saiu da mesa sem combinar.
+favores/04_feira.rpy	151	favor_nair	Quer olhar mais alguma coisa, [player_name]?
+favores/04_feira.rpy	154	favor_nair	Chegou um bule sem tampa e uma tampa sem bule. Não são um do outro, já testei.
+favores/04_feira.rpy	156	favor_nair	Então senta. Essa cadeira continua sem ninguém querer carregar.
+favores/04_feira.rpy	160	favor_nair	Aqui na mesa continua o que você deixou: [fh_nome_oferecido].
+favores/04_feira.rpy	163	favor_nair	Quando quiser olhar de novo, pode chegar sem trazer nada. O que ficou combinado continua valendo.
+favores/05_jantar.rpy	66	npc_roommate	Vai comer por aqui, [player_name]? A gente está fazendo uma coisa pequena.
+favores/05_jantar.rpy	72	favor_guto	Pequena com sete pessoas.
+favores/05_jantar.rpy	75	favor_lia	Como assim sete?
+favores/05_jantar.rpy	78	npc_roommate	O número acabou de ser atualizado.
+favores/05_jantar.rpy	80	favor_lia	Você tem uma hora? Me diz o que topa fazer antes de eu te entregar uma faca.
+favores/05_jantar.rpy	83	npc_roommate	Fechado. Não vou guardar prato como se você tivesse confirmado.
+favores/05_jantar.rpy	92	favor_lia	Eu combinei macarrão para três. Para sete, vai ser macarrão com lembrança de molho.
+favores/05_jantar.rpy	94	favor_guto	Achei que cada um ia trazer alguma coisa.
+favores/05_jantar.rpy	96	favor_lia	Você falou isso para eles?
+favores/05_jantar.rpy	106	favor_lia	Quero comer com vocês. Não ficar aqui ouvindo vocês comerem.
+favores/05_jantar.rpy	114	favor_lia	Eu assumo daqui. Depois a gente conta o que conseguiu combinar.
+favores/05_jantar.rpy	119	favor_guto	Conferi: dois chegam depois mesmo. Eu sirvo o segundo grupo e lavo a tábua.
+favores/05_jantar.rpy	120	npc_roommate	Eu fico para limpar e guardar as cadeiras. A Lia come no primeiro.
+favores/05_jantar.rpy	121	favor_lia	Isso, por favor.
+favores/05_jantar.rpy	123	favor_guto	Pão confirmado, fruta confirmada. E um ‘vejo o que consigo’.
+favores/05_jantar.rpy	124	npc_roommate	Esse é o prato mais comum daqui. Vamos contar só os outros.
+favores/05_jantar.rpy	126	favor_guto	Corto os legumes. Se alguém mostrar o tamanho.
+favores/05_jantar.rpy	127	favor_lia	Mostro. E depois sento.
+favores/05_jantar.rpy	151	favor_lia	Eu estava quase com raiva de alguém que nem sabia que precisava trazer pão.
+favores/05_jantar.rpy	153	favor_guto	Pode ficar um pouco com raiva de mim. Eu fiz o convite.
+favores/05_jantar.rpy	154	favor_lia	Posso pedir que lave a tábua?
+favores/05_jantar.rpy	155	favor_guto	Muito mais concreto.
+favores/05_jantar.rpy	157	npc_roommate	Uma hora, lembra? Você já fez sua parte. Pode ir.
+favores/05_jantar.rpy	173	npc_roommate	Obrigado. Amanhã cedo eu preciso dela.
+favores/05_jantar.rpy	179	npc_roommate	Vamos deixar por aqui. Assim não fica uma entrega que não cabe no seu horário.
+favores/05_jantar.rpy	183	npc_roommate	Combinado. Volta limpa até a semana [fh_prazo_panela].
+favores/05_jantar.rpy	192	favor_lia	Pode entrar, [player_name]. Hoje dá para conversar sem disputar a pia.
+favores/05_jantar.rpy	195	favor_guto	Dessa vez vou perguntar antes de contar gente.
+favores/05_jantar.rpy	201	npc_roommate	Opa. A sobrevivente.
+favores/05_jantar.rpy	206	npc_roommate	Dos dois.
+favores/05_jantar.rpy	214	favor_guto	Voltou limpa! Mais limpa do que foi.
+favores/05_jantar.rpy	216	npc_roommate	Então vamos acertar isso antes da próxima refeição.
+favores/05_jantar.rpy	220	favor_lia	O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa.
+favores/05_jantar.rpy	224	npc_roommate	O segundo grupo veio depois que você saiu. Guardamos as cadeiras, como combinado.
+favores/05_jantar.rpy	226	favor_lia	Sobrou pão. Não sobrou tudo para mim.
+favores/05_jantar.rpy	229	favor_lia	Ninguém esbarrou em cadeira para chegar na pia. A mesa ficou onde precisava.
+favores/05_jantar.rpy	231	favor_lia	Quando a gente levantou, a louça que a gente usou pra cozinhar já tava seca no escorredor. Comi sem ficar de olho na pia.
+favores/05_jantar.rpy	235	favor_guto	O segundo grupo foi combinado. Quero fazer isso antes do convite da próxima vez.
+favores/05_jantar.rpy	237	favor_guto	Confirmar o que cada um traz funcionou melhor que contar promessa.
+favores/05_jantar.rpy	239	favor_guto	Um prato só já deu trabalho. Preciso contar também quem prepara.
+favores/05_jantar.rpy	242	favor_lia	O pessoal topou separar uma prateleira pra todo mundo. Aí a gente combina o que pôr lá sem mexer nos potes dos outros.
+favores/05_jantar.rpy	243	favor_lia	O que você poria nessa prateleira, [player_name]?
+favores/05_jantar.rpy	246	favor_lia	Arroz some primeiro. Compra dois.
+favores/05_jantar.rpy	248	favor_lia	Aí o Guto não sai mais daqui.
+favores/05_jantar.rpy	250	favor_lia	Finalmente alguém.
+favores/05_jantar.rpy	252	favor_guto	Combinado tem menos surpresa. Ainda pode ter conversa.
+favores/05_jantar.rpy	255	favor_lia	Planejar já ajuda. A comida a gente combina antes.
+favores/05_jantar.rpy	262	favor_lia	Escrevi ‘uma panela’ na receita e esqueci de dizer qual tamanho. Para sete pessoas, qual você usaria?
+favores/05_jantar.rpy	265	favor_lia	A funda. E ainda vai respingar no fogão.
+favores/05_jantar.rpy	267	favor_lia	Dois fogos, então. Gostei, sai na metade do tempo.
+favores/05_jantar.rpy	273	npc_roommate	A minha voltou limpa. Hoje podemos planejar com a pequena.
+favores/05_jantar.rpy	279	npc_roommate	Antes de outra, precisamos acertar quando a minha volta.
+favores/05_jantar.rpy	285	npc_roommate	Agora sim. A minha já está em casa; a gente planeja com a pequena.
+favores/05_jantar.rpy	287	npc_roommate	Então fica para antes da próxima refeição.
+favores/06_cineclube.rpy	33	favor_celina	Chegou na hora de eu fingir que está tudo pronto. Quer conferir a sessão comigo? Hoje são quarenta e cinco minutos; a sessão leva uma hora, em outro dia.
+favores/06_cineclube.rpy	38	favor_celina	Sem reservar cadeira até você confirmar. O cartaz continua por aqui.
+favores/06_cineclube.rpy	46	favor_celina	Ué. Acabou. Eu lembrava de outra última cena.
+favores/06_cineclube.rpy	49	favor_ademar	Minha filha perguntou se eu tinha tempo de fala.
+favores/06_cineclube.rpy	56	favor_celina	Na cópia que chegou, sua conversa não aparece. Devia ter conferido antes de convidar você desse jeito.
+favores/06_cineclube.rpy	57	favor_ademar	Ah. Eu nem lembrava o que disse. Lembrava de quem estava do meu lado.
+favores/06_cineclube.rpy	58	favor_ademar	Eu fico para combinar isso.
+favores/06_cineclube.rpy	61	favor_ademar	Se tiver conversa, prefiro saber antes.
+favores/06_cineclube.rpy	63	favor_ademar	Assim venho sem ensaiar uma fala que ninguém pediu.
+favores/06_cineclube.rpy	68	favor_celina	Então o cartaz espera. Não anuncio nada antes de decidir.
+favores/06_cineclube.rpy	75	favor_celina	Agora o cartaz consegue dizer o que a gente de fato tem.
+favores/06_cineclube.rpy	85	favor_ademar	Conferi o programa antes de sair. Agora sei para que conversa eu vim.
+favores/06_cineclube.rpy	91	favor_celina	Sem colar como se fosse uma montagem da Rita. O intervalo fica visível.
+favores/06_cineclube.rpy	104	favor_ademar	Ela chegou atrasada nesse dia. No trecho, fica esperando comigo para sempre.
+favores/06_cineclube.rpy	109	favor_ademar	Tiraram a placa para pintar o muro. Fiquei segurando. Um moço perguntou se eu era o endereço.
+favores/06_cineclube.rpy	111	favor_celina	A roda aconteceu. A longa ainda depende da cópia e de uma data; não vou anunciar como assistida.
+favores/06_cineclube.rpy	115	favor_celina	Antes de apagar a luz: esta é a versão de doze minutos. Termina no ônibus; a conversa da parada não está nesta cópia.
+favores/06_cineclube.rpy	126	favor_ademar	A rua ficou bonita. Mais apressada do que eu lembro.
+favores/06_cineclube.rpy	130	favor_celina	Sua tarefa terminou, [player_name]. Obrigada por ajudar a conferir e ficar até encerrarmos.
+favores/06_cineclube.rpy	133	favor_celina	Posso fazer uma foto para o arquivo do cineclube? Se alguém não quiser aparecer, fotografo só as cadeiras.
+favores/06_cineclube.rpy	142	favor_ademar	Pode anotar o que eu contei no seu caderno. Não precisa me fazer famoso.
+favores/06_cineclube.rpy	146	favor_ademar	Escreveu ‘ponto’ onde eu disse ‘parada’? Deixa. O ônibus era o mesmo.
+favores/06_cineclube.rpy	149	favor_ademar	Melhor ainda. Se esquecer um pedaço, me pergunta.
+favores/06_cineclube.rpy	165	favor_celina	O cartaz da roda ficou aqui. A longa continua esperando confirmação.
+favores/06_cineclube.rpy	169	favor_celina	Guardei o programa que você ajudou a corrigir. Da próxima confiro a duração antes de ligar o projetor.
+favores/06_cineclube.rpy	171	favor_celina	Ele ficou com as duas partes identificadas: os doze minutos de Rita e, depois dos créditos, o trecho que ela e o Ademar autorizaram.
+favores/06_cineclube.rpy	183	favor_celina	A lembrança do grupo ficou no arquivo do cineclube porque todo mundo que aparece autorizou. Fora dali, eu não mostro.
+favores/06_cineclube.rpy	185	favor_celina	Ficamos com a foto das cadeiras vazias. Quem estava na sessão pode ficar à vontade.
+favores/06_cineclube.rpy	190	favor_celina	O que ficou da sessão para você, [player_name]?
+favores/06_cineclube.rpy	193	favor_celina	O Ademar pergunta desse ônibus até hoje.
+favores/06_cineclube.rpy	195	favor_celina	Para mim também. É a parte que não cabe no cartaz.
+favores/06_cineclube.rpy	197	favor_celina	Eu também. Quando houver data, eu escrevo a data.
+favores/06_cineclube.rpy	206	favor_celina	Confirmamos esta janela. Pode entrar comigo. Os arquivos pessoais da montadora ficam fechados.
+favores/06_cineclube.rpy	208	favor_celina	Hoje temos outra programação: Maré de Estrelas, um filme original apresentado em três quadros. Se preferir, ficamos só na visita combinada.
+favores/06_cineclube.rpy	218	favor_celina	Uma linha tão pequena, e mudou aquela tarde inteira.
+favores/06_cineclube.rpy	221	favor_celina	Marquei Maré de Estrelas como assistida. A cópia longa de Quando a rua acorda segue sem chegar; nela eu não marco nada.
+favores/06_cineclube.rpy	223	favor_celina	Maré de Estrelas fica só anunciada no programa. Eu só conto como assistida depois que alguém vê até o fim.
+favores/06_cineclube.rpy	233	favor_celina	Ninguém levantou ainda. Com a luminária acesa na frente da tela, dá para fazer um filme de sombras. Quer tentar?
+favores/06_cineclube.rpy	235	favor_celina	O projetor ainda está ligado e sobrou uma tela enorme. Quer fazer um filme de sombras com o que tem na mesa?
+favores/06_cineclube.rpy	239	favor_ademar	Esperei tanto ônibus ali e nunca reparei que eu dava sombra.
+favores/06_cineclube.rpy	241	favor_celina	Então eu desligo tudo. A mesa eu arrumo depois.
+favores/07_varal.rpy	20	favor_dora	Veio ver a mostra? Ela ficou menor no caminho. A parte de fora não dá para usar hoje.
+favores/07_varal.rpy	23	favor_iara	E o meu trabalho é a parte comprida.
+favores/07_varal.rpy	28	favor_dora	Quer ajudar por quarenta e cinco minutos? Sem carregar nada molhado. Essas peças vão para secagem comigo.
+favores/07_varal.rpy	32	favor_iara	Vai por ali, que o chão está menos encharcado. A gente decide a montagem por aqui.
+favores/07_varal.rpy	36	favor_iara	São três fotos da minha janela. Tirando duas, parece que só fotografei janela. Com as três, parece que passei o dia fazendo isso.
+favores/07_varal.rpy	38	favor_iara	Mas dá para ver o dia mudando. É essa parte que quero mostrar.
+favores/07_varal.rpy	47	favor_dora	As molhadas vão para secagem. Não vou pendurar só para parecer que coube tudo.
+favores/07_varal.rpy	55	favor_iara	Quero comparar as três. Uma sozinha conta outra coisa.
+favores/07_varal.rpy	58	favor_iara	Se não couber hoje, prefiro combinar o que acontece depois.
+favores/07_varal.rpy	64	favor_dora	Pode ir, e obrigada pela ajuda. A gente ainda não decidiu como vai ficar, e tudo bem.
+favores/07_varal.rpy	70	favor_iara	Minha mãe só chega depois. Para mim, o segundo funciona. Quero as três juntas.
+favores/07_varal.rpy	72	favor_dora	Já falei com as outras autoras. Quando sua mãe chegar, eu ponho as três juntas e aviso lá na entrada.
+favores/07_varal.rpy	75	favor_iara	De manhã fotografei a cortina. À tarde, a sombra. À noite, descobri meu reflexo nas três.
+favores/07_varal.rpy	80	favor_iara	Prefiro mostrar juntas, mesmo que não seja hoje.
+favores/07_varal.rpy	81	favor_dora	Vou pedir o abrigo. O aviso fica ‘data em confirmação’, sem número inventado.
+favores/07_varal.rpy	101	favor_dora	Que bom que voltou, [player_name]. Vamos conferir o que ficou combinado.
+favores/07_varal.rpy	104	favor_iara	Trouxe as cópias separadas dos originais.
+favores/07_varal.rpy	109	favor_dora	Fiz a troca quando a mãe da Iara chegou. As três ficaram juntas.
+favores/07_varal.rpy	114	favor_iara	Minha mãe achou meu reflexo antes de mim. Pediu uma cópia e perguntou por que nunca abro a janela.
+favores/07_varal.rpy	115	favor_iara	Você tinha visto meu reflexo na foto da noite, [player_name]?
+favores/07_varal.rpy	118	favor_iara	Então minha mãe ganhou de nós três.
+favores/07_varal.rpy	120	favor_iara	Podia ter falado. Eu ia rir.
+favores/07_varal.rpy	122	favor_dora	A identificação ficou com a foto. Quem chega depois também precisa saber de quem é.
+favores/07_varal.rpy	126	favor_iara	Deixei a história escrita. Contei seis vezes e comecei a trocar manhã por noite. Minha janela ganhou fuso horário.
+favores/07_varal.rpy	127	favor_iara	Você contaria também, ou deixaria só a foto?
+favores/07_varal.rpy	130	favor_iara	Então confere os horários. Eu troco.
+favores/07_varal.rpy	132	favor_iara	Também pensei. Aí perguntaram seis vezes.
+favores/07_varal.rpy	134	favor_dora	Ainda não liberaram o abrigo. Iara preferiu esperar a levar o conjunto para um lugar pior.
+favores/07_varal.rpy	135	favor_iara	Está protegido. Não quero trocar cuidado por uma data inventada.
+favores/07_varal.rpy	139	favor_dora	Fica como está: ‘data em confirmação’. Quando o abrigo liberar, eu aviso Iara primeiro.
+favores/07_varal.rpy	142	favor_dora	Então eu tiro o seu lembrete. O conjunto segue protegido, e ninguém marcou a segunda etapa como feita.
+favores/07_varal.rpy	145	favor_iara	Mandei fazer algumas cópias. Esta é da janela da tarde; os originais continuam comigo.
+favores/07_varal.rpy	147	favor_dora	Leva só se quiser.
+favores/07_varal.rpy	157	favor_iara	Achou um canto para a janela da tarde? Na minha parede faz companhia para a janela de verdade.
+favores/07_varal.rpy	163	favor_iara	Na parede, então. Se a luz da tarde bater nela, a janela repete a janela.
+favores/07_varal.rpy	167	favor_iara	Na mochila, longe de chuva e de cotovelo. Também serve.
+favores/07_varal.rpy	170	favor_iara	A cópia que te mostrei ficou comigo. Trouxe junto das outras. Quer ver de novo, agora sem chuva?
+favores/07_varal.rpy	175	favor_iara	Também serve. Senta aqui.
+favores/08_campus_avesso.rpy	36	joice	Agora o cartaz está reto e o prédio parece torto. O convite é contar o campus em três imagens. Concurso, mural ou álbum: a gente escolhe depois.
+favores/08_campus_avesso.rpy	37	joice	Meia hora hoje, outro passeio em outra semana e quinze minutos para escolher. Sem sair correndo atrás de foto.
+favores/08_campus_avesso.rpy	40	joice	O campus aguenta ficar sem nosso ensaio.
+favores/08_campus_avesso.rpy	62	joice	A sombra mudou enquanto esperava. Podemos ficar com ela assim.
+favores/08_campus_avesso.rpy	68	joice	Olha esse pedaço da parede. Não aparecia antes.
+favores/08_campus_avesso.rpy	80	joice	Ele recebeu decoração.
+favores/08_campus_avesso.rpy	82	joice	Se começar a falar, a gente para de fotografar e escuta.
+favores/08_campus_avesso.rpy	96	joice	Gosto de ver a mesma coisa em outra hora. Não precisa virar pôr do sol para valer.
+favores/08_campus_avesso.rpy	103	joice	Ainda falta nosso segundo passeio. Não vou preencher os espaços com fotos que a gente não tirou.
+favores/08_campus_avesso.rpy	110	joice	‘O campus que ninguém vê’? Tem gente que passa aqui todo dia.
+favores/08_campus_avesso.rpy	112	joice	Agora parece você falando.
+favores/08_campus_avesso.rpy	114	joice	Põe na mesa. A ordem conta outra coisa.
+favores/08_campus_avesso.rpy	131	joice	[fh_abre!t]
+favores/08_campus_avesso.rpy	132	joice	[fh_fecha!t]
+favores/08_campus_avesso.rpy	136	joice	Essas podem entrar na mostra do campus. Assinamos as partes que fizemos.
+favores/08_campus_avesso.rpy	140	joice	Topo mostrar a série assim. Sem lista de classificação.
+favores/08_campus_avesso.rpy	144	joice	Pode guardar para a gente rever. Não vai para o mural.
+favores/08_campus_avesso.rpy	150	joice	Combinado. Vou lembrar das nossas voltas mesmo sem as fotos.
+favores/08_campus_avesso.rpy	159	joice	Olhei a lista duas vezes. Nossos nomes continuaram sem aparecer. Eu ainda gosto das fotos. Quer deixar até o fim da mostra?
+favores/08_campus_avesso.rpy	163	joice	Vi alguém voltar para olhar a última, “[fh_ultima!t]”. Reconheci nossa ordem de longe.
+favores/08_campus_avesso.rpy	165	joice	Vi alguém voltar para olhar a última. Reconheci nossa ordem de longe.
+favores/08_campus_avesso.rpy	167	joice	Quer rever no celular? A série ficou só para nós.
+favores/08_campus_avesso.rpy	170	joice	Passei pelo banco de novo. O remendo continua lá. Não precisamos de uma cópia para lembrar.
+favores/08_campus_avesso.rpy	177	joice	Fica até o fim, então. Eu passo por lá para ver se a ordem aguenta.
+favores/08_campus_avesso.rpy	183	joice	Combinado: sai do mural. A série ficou no álbum privado, só nossa, e eu não deixo cópia solta.
+favores/08_campus_avesso.rpy	207	joice	Não liberaram a câmera pra hoje. A gente volta outro dia.
+favores/08_campus_avesso.rpy	213	joice	A série fica no álbum e hoje ela fica de fora. A cadeira serve.
+favores/08_campus_avesso.rpy	215	joice	A série segue exposta e hoje ela fica de fora. A cadeira serve.
+favores/08_campus_avesso.rpy	217	joice	Sem série para consultar, a gente começa do zero. A cadeira serve.
+favores/08_campus_avesso.rpy	223	joice	Vamos comparar a mesma cadeira com espaço dos dois lados e depois encostada na borda?
+favores/08_campus_avesso.rpy	229	joice	O espaço vazio também faz parte da imagem.
+favores/08_campus_avesso.rpy	232	joice	O corte também fala.
+favores/09_foto_joice.rpy	39	joice	Tenho um monte de foto dos trabalhos e quase nenhuma minha de que gosto. Topa passear e tirar umas, sem transformar isso numa produção?
+favores/09_foto_joice.rpy	41	joice	Queria uma foto em que não estivesse segurando alguma coisa para provar que fiz alguma coisa.
+favores/09_foto_joice.rpy	44	joice	Outra hora a gente passeia sem câmera. A moldura não tem pressa.
+favores/09_foto_joice.rpy	48	joice	Obrigada por combinar o café quando a chuva apertou. A janela resolveu fazer metade do cenário.
+favores/09_foto_joice.rpy	54	joice	Achei que ia ser fácil sem o desenho. Agora não sei o que fazer com as mãos.
+favores/09_foto_joice.rpy	58	joice	Esse braço parecia emprestado. Prefiro assim.
+favores/09_foto_joice.rpy	61	joice	Pode começar. Depois a gente olha junto.
+favores/09_foto_joice.rpy	69	joice	Um homem discutia com um saco de pão que não abria. Eu estava torcendo pelo pão.
+favores/09_foto_joice.rpy	72	joice	Assim está bom.
+favores/09_foto_joice.rpy	79	joice	Gosto de onde estou, mas não dessa cara. Tentamos mais uma e paramos?
+favores/09_foto_joice.rpy	89	joice	Guardamos a escolha para depois. Ainda não tem retrato aprovado.
+favores/09_foto_joice.rpy	93	joice	Hoje nenhuma parece minha. Podemos apagar e ficar com a volta?
+favores/09_foto_joice.rpy	98	joice	Ainda valeu. Gostei de ter pedido.
+favores/09_foto_joice.rpy	105	joice	Revendo, quero o riso. Lembro do pão e começo de novo. Essa pode ficar.
+favores/09_foto_joice.rpy	107	joice	Revendo, quero o riso. Ele apareceu sem ninguém pedir. Essa pode ficar.
+favores/09_foto_joice.rpy	110	joice	Quero a tranquila. Parece que eu estava bem sem precisar provar.
+favores/09_foto_joice.rpy	112	joice	Pode guardar uma cópia dessa só para você. Não quero em perfil nem enviada para grupo.
+favores/09_foto_joice.rpy	118	joice	Combinado. Fica comigo; a lembrança do passeio é dos dois.
+favores/09_foto_joice.rpy	124	joice	Deixei a moldura vazia por enquanto. Gostei mais do passeio que das fotos. A parte do passeio a gente conseguiu.
+favores/09_foto_joice.rpy	127	joice	Pus perto do copo de lápis. Ele escondia metade; mudei o copo. A foto ganhou espaço.
+favores/09_foto_joice.rpy	129	joice	Ainda me preocupo com aquele pão.
+favores/09_foto_joice.rpy	131	joice	Ainda gosto do riso dessa foto, mesmo sem saber de onde ele veio.
+favores/09_foto_joice.rpy	133	joice	Gosto do silêncio desse pedaço. Não precisou combinar com os desenhos.
+favores/09_foto_joice.rpy	135	joice	Quer uma moldurinha com essa foto? É pra ficar só com você. Se preferir, te dou um bilhete.
+favores/09_foto_joice.rpy	141	joice	Fica só para você, como combinamos. Perfil e grupo continuam de fora.
+favores/09_foto_joice.rpy	145	joice	Então vai o bilhete. A moldura fica comigo.
+favores/09_foto_joice.rpy	148	joice	Tudo bem. A impressão fica comigo.
+favores/09_foto_joice.rpy	156	joice	Eu faria aquele passeio de novo. Da próxima vez a câmera pode ficar em casa.
+favores/09_foto_joice.rpy	160	joice	A moldura achou um canto ou ficou disputando espaço com os cabos?
+favores/09_foto_joice.rpy	162	joice	O bilhete achou um canto ou ficou disputando espaço com os cabos?
+favores/09_foto_joice.rpy	171	joice	Foi bom sair sem a pasta de desenhos. Quero repetir essa parte, mesmo sem fotografia.
+favores/09_foto_joice.rpy	204	joice	Pode vir comigo para a área comum. Olha quem está à sombra do vaso. O pessoal do prédio cuida dele.
+favores/09_foto_joice.rpy	213	joice	Hoje sem câmera, nem a do celular. Só a gente e o gato.
+favores/09_foto_joice.rpy	218	joice	Às vezes. Vamos deixar ele decidir.
+favores/09_foto_joice.rpy	220	joice	Tudo bem. Ele continua podendo ficar por aqui.
+favores/09_foto_joice.rpy	225	joice	Já ouvi três nomes. Quer pensar num apelido nosso? Sem obrigação de ele atender.
+favores/09_foto_joice.rpy	229	joice	Acho que ele não aprovou nem rejeitou. Está esperando proposta de trabalho melhor.
+favores/09_foto_joice.rpy	232	joice	Quem cuida dele pediu esta tigela vazia no ponto de água combinado. Você quer ajudar a entregar?
+favores/09_foto_joice.rpy	241	joice	A entrega não ficou confirmada. Vou conservar a tigela comigo por enquanto.
+favores/09_foto_joice.rpy	243	joice	Pode. A entrega continua comigo.
+favores/09_foto_joice.rpy	248	joice	O [fh_nome!q] apareceu de novo. Ficou no mesmo canto do vaso.
+favores/09_foto_joice.rpy	250	joice	O gato do jardim apareceu de novo. Ainda não escolhemos um apelido.
+favores/09_foto_joice.rpy	252	joice	A tigela ficou onde combinaram. Ele continua preferindo a sombra.
+favores/09_foto_joice.rpy	276	joice	Podemos deixar para outro dia. Nenhum nome foi trocado.
+favores/09_foto_joice.rpy	278	joice	Vamos chamar de [fh_nome!q] entre a gente?
+favores/09_foto_joice.rpy	283	joice	[fh_nome!q]. Pronto. Sem obrigação de responder.

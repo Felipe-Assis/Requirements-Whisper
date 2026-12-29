@@ -1,0 +1,519 @@
+intermissoes/saude/comum.rpy	83	developer_requirements	Reparou nas aspas? Não é mania. Quer dizer que foi a própria pessoa que falou.
+intermissoes/saude/comum.rpy	85	developer_requirements	Olha esta, de um projeto antigo: 'Perdi tudo de novo e ninguém acredita em mim.' Uma recepcionista me disse isso quase chorando.
+intermissoes/saude/comum.rpy	86	developer_requirements	No relatório da equipe, virou 'usuária relata instabilidade ao salvar'. Está correto. E não dói em ninguém.
+intermissoes/saude/comum.rpy	90	developer_requirements	Porque é a dor que decide a prioridade. 'Instabilidade' vai para o fim da fila. 'Perdi tudo de novo' não espera.
+intermissoes/saude/comum.rpy	93	developer_requirements	Cinco minutos na hora. Economiza uma semana quando alguém pergunta: 'mas foi isso mesmo que pediram?'
+intermissoes/saude/comum.rpy	96	developer_requirements	Eu anoto do jeito que a pessoa falou. Resumo eu faço depois.
+intermissoes/saude/comum.rpy	108	developer_requirements	Sabe onde eu aprendi a fazer entrevista? Não foi na faculdade. Foi em três anos de suporte por telefone.
+intermissoes/saude/comum.rpy	110	developer_requirements	Oito horas por dia de gente irritada. Ninguém ligava para dizer 'preciso de um campo de data com validação'.
+intermissoes/saude/comum.rpy	112	developer_requirements	Ligavam para dizer 'o sistema comeu meu relatório'. 'Apareceu uma tela vermelha'. 'Ontem funcionava'.
+intermissoes/saude/comum.rpy	114	developer_requirements	Quem liga para o suporte nunca diz o requisito. Diz o que deu errado.
+intermissoes/saude/comum.rpy	118	developer_requirements	Com uma pergunta só: 'o que você estava tentando fazer?'. A resposta quase nunca é sobre a tela vermelha.
+intermissoes/saude/comum.rpy	121	developer_requirements	Da pressa, não. Das pessoas, um pouco. Lá eu ouvia a reclamação antes de ela virar documento.
+intermissoes/saude/comum.rpy	123	developer_requirements	Quando alguém chegar reclamando assim, escuta primeiro. Foi assim que eu aprendi.
+intermissoes/saude/comum.rpy	131	developer_requirements	Pedido novo. Urgente, claro. E não cabe no que a gente combinou.
+intermissoes/saude/comum.rpy	133	developer_requirements	No começo da carreira eu dizia 'não dá' e achava que estava sendo firme. Só estava sendo porta.
+intermissoes/saude/comum.rpy	136	developer_requirements	Hoje eu mostro a troca. 'Se entrar isso agora, aquilo sai da entrega. Qual vale mais para você?'
+intermissoes/saude/comum.rpy	140	developer_requirements	Às vezes fica. Mas fica chateada com a escolha, não comigo. E a escolha é dela, como deve ser.
+intermissoes/saude/comum.rpy	143	developer_requirements	Coloco tudo numa lista, na ordem que ela disser. A linha de corte aparece sozinha. Ninguém discute com uma lista que ela mesma montou.
+intermissoes/saude/comum.rpy	145	developer_requirements	'Não dá' fecha a conversa. 'Se entrar isso, sai aquilo' abre.
+intermissoes/saude/comum.rpy	157	developer_ai	Posso te mostrar uma ideia? Promete não rir.
+intermissoes/saude/comum.rpy	160	developer_ai	Um modelo que avisa a médica antes de o paciente recair. Sono, humor, cigarros por dia. A IA olha tudo e acende um alerta.
+intermissoes/saude/comum.rpy	164	developer_ai	Do app, do prontuário... Bom, do prontuário que a gente ainda vai construir. Do app que ainda não manda nada.
+intermissoes/saude/comum.rpy	167	developer_ai	Consentimento. Pois é. Ninguém assinou nada dizendo que o sono dele pode virar alerta.
+intermissoes/saude/comum.rpy	169	developer_ai	Então o primeiro passo nem é o modelo. É ter dado limpo, com permissão, por meses.
+intermissoes/saude/comum.rpy	170	developer_ai	Sem dado bom, IA só erra mais rápido.
+intermissoes/saude/comum.rpy	172	developer_ai	Vou guardar o rabisco. Daqui a um ano a gente conversa de novo.
+intermissoes/saude/comum.rpy	180	developer_ai	Fiz um teste ontem à noite. Pedi para um assistente de IA revisar uns requisitos de exemplo.
+intermissoes/saude/comum.rpy	181	developer_ai	Coloquei de propósito: 'O sistema deve ser rápido'. Queria ver se ela reclamava.
+intermissoes/saude/comum.rpy	183	developer_ai	Ela respondeu: 'Ótimo requisito! Claro e objetivo.'
+intermissoes/saude/comum.rpy	187	developer_ai	Rápido para quem? Fazendo o quê? Em quantos segundos? Ninguém consegue testar 'rápido'.
+intermissoes/saude/comum.rpy	190	developer_ai	Não! Só mudei a pergunta. Quando eu pedi 'aponte as palavras que não dá para medir', ela achou na hora.
+intermissoes/saude/comum.rpy	193	developer_ai	Ela concorda com tudo. Parece eu no primeiro mês.
+intermissoes/saude/comum.rpy	195	developer_ai	A ferramenta ajuda. Mas quem sabe o que perguntar ainda é a gente.
+intermissoes/saude/comum.rpy	204	developer_ai	Você soube do hackathon? O time da [NOME_DEVELOPER_QUALITY] ganhou. De novo.
+intermissoes/saude/comum.rpy	206	developer_ai	O nosso app funcionava melhor. Sério. Tinha até teste automatizado.
+intermissoes/saude/comum.rpy	210	developer_ai	Eles começaram pela dor de uma pessoa de verdade, com nome e história. Em três minutos, o júri entendeu para que servia.
+intermissoes/saude/comum.rpy	213	developer_ai	Eu também achava. Mas, se ninguém entende para que serve, ninguém chega a ver que funciona.
+intermissoes/saude/comum.rpy	215	developer_ai	Eles ensaiaram a apresentação. A gente ensaiou o código.
+intermissoes/saude/comum.rpy	216	developer_ai	Próxima vez eu chamo você para ensaiar com a gente. Você faz pergunta de quem não sabe nada, e isso ajuda muito.
+intermissoes/saude/comum.rpy	228	developer_coding	Já fez risoto? Não aquele de pacote. O de verdade.
+intermissoes/saude/comum.rpy	229	developer_coding	Você não pode jogar o caldo todo de uma vez. Uma concha, mexe, espera secar. Outra concha. Quarenta minutos de atenção.
+intermissoes/saude/comum.rpy	233	developer_coding	Tudo. Revisão de código é igual. Se alguém me manda duas mil linhas de uma vez, eu não reviso. Eu passo o olho e aprovo.
+intermissoes/saude/comum.rpy	236	developer_coding	Então você vai sofrer com revisão. Brincadeira. Mais ou menos. Revisão também é de concha em concha.
+intermissoes/saude/comum.rpy	238	developer_coding	Ninguém revisa duas mil linhas. Revisa vinte, com atenção.
+intermissoes/saude/comum.rpy	240	developer_coding	Por isso eu peço mudança pequena. Não é chatice. É para eu conseguir ler de verdade.
+intermissoes/saude/comum.rpy	243	developer_coding	Um dia eu levo risoto para a equipe. Aí você entende.
+intermissoes/saude/comum.rpy	253	developer_coding	Todo mundo aqui já me ouviu dizer 'nada de deploy na sexta à noite'. Sabe de onde veio?
+intermissoes/saude/comum.rpy	254	developer_coding	Emprego antigo. Sistema de uma rede de farmácias. Sexta, oito da noite, uma mudança 'pequena' no cálculo de desconto.
+intermissoes/saude/comum.rpy	256	developer_coding	Às nove, nenhuma farmácia fechava venda. Às dez, o gerente que aprovou estava num casamento, sem celular.
+intermissoes/saude/comum.rpy	257	developer_coding	Passamos o fim de semana inteiro tentando voltar a versão. Ninguém tinha ensaiado a volta.
+intermissoes/saude/comum.rpy	261	developer_coding	Deploy de manhã, com gente acordada, e um jeito testado de desfazer. Parece óbvio. Só ficou óbvio depois.
+intermissoes/saude/comum.rpy	264	developer_coding	Medo, não. Respeito. Deploy é a hora em que o código encontra gente de verdade.
+intermissoes/saude/comum.rpy	266	developer_coding	Desde então, sexta à noite eu só faço risoto.
+intermissoes/saude/comum.rpy	273	developer_coding	Posso te contar uma coisa que não me orgulha?
+intermissoes/saude/comum.rpy	274	developer_coding	Uns anos atrás eu tinha um estagiário. Bom, esforçado. Eu revisava o código dele com uma palavra: 'refazer'.
+intermissoes/saude/comum.rpy	275	developer_coding	Achava que ele ia descobrir sozinho o porquê. Em dois meses ele pediu para sair. Disse que não sabia o que eu queria.
+intermissoes/saude/comum.rpy	279	developer_coding	Todo comentário meu tem um motivo. 'Troca esse nome, porque ninguém vai saber que x é a idade do paciente.'
+intermissoes/saude/comum.rpy	282	developer_coding	Custou. Ainda custa. Mas eu prefiro contar a repetir.
+intermissoes/saude/comum.rpy	284	developer_coding	Crítica sem motivo é só barulho. Eu aprendi tarde.
+intermissoes/saude/comum.rpy	287	developer_coding	Então, quando eu comentar seu código, pergunta o porquê se eu esquecer de dizer. Pode cobrar.
+intermissoes/saude/comum.rpy	300	developer_management	Sabe quantos anos eu tinha quando virei gerente? Vinte e oito. O [NOME_DEVELOPER_CODING] programava havia mais tempo do que eu.
+intermissoes/saude/comum.rpy	301	developer_management	Na primeira reunião, eu quis parecer que sabia tudo. Decidi a arquitetura sozinho, em cinco minutos.
+intermissoes/saude/comum.rpy	303	developer_management	O [NOME_DEVELOPER_PROJECT] ficou quieto. Duas semanas depois, a gente refez tudo do jeito que ele teria sugerido.
+intermissoes/saude/comum.rpy	307	developer_management	Pergunto antes. Para quem entende do assunto, não para quem fala mais alto. Depois eu decido e assumo.
+intermissoes/saude/comum.rpy	310	developer_management	Toda semana. A diferença é que hoje eu não escondo. Insegurança escondida vira decisão ruim.
+intermissoes/saude/comum.rpy	311	developer_management	Eu não sei mais que eles. Eu só sei quem sabe o quê.
+intermissoes/saude/comum.rpy	313	developer_management	E isso também é uma habilidade. Pode anotar.
+intermissoes/saude/comum.rpy	322	developer_management	Já reparou na regra? Dois cartões em andamento por pessoa. Nem um a mais.
+intermissoes/saude/comum.rpy	326	developer_management	Parece. Mas faz as coisas terminarem. Quando eu deixava cada um com seis, tinha trinta cartões em andamento e nenhum pronto na sexta.
+intermissoes/saude/comum.rpy	329	developer_management	Alguém para um cartão e escreve por quê. Urgência que não tira nada do lugar não é urgência, é acúmulo.
+intermissoes/saude/comum.rpy	331	developer_management	Se tudo está em andamento, nada está pronto.
+intermissoes/saude/comum.rpy	334	developer_management	E cartão parado tem nome: é bloqueio. Bloqueio a gente fala na hora, não na reunião da semana que vem.
+intermissoes/saude/comum.rpy	344	developer_management	Diretoria do Instituto. Querem saber por que o sistema não fica pronto 'logo'.
+intermissoes/saude/comum.rpy	345	developer_management	Faz parte do meu trabalho receber essa chuva antes que ela chegue em vocês.
+intermissoes/saude/comum.rpy	349	developer_management	Números. O que está pronto, o que falta, quanto a equipe entrega por semana. Contra número, a ansiedade diminui.
+intermissoes/saude/comum.rpy	352	developer_management	Boa pergunta. Corrida no domingo, e uma colega de outra empresa que escuta minhas reclamações. Recomendo as duas.
+intermissoes/saude/comum.rpy	353	developer_management	Prazo apertado eu negocio. Gente esgotada eu não consigo consertar.
+intermissoes/saude/comum.rpy	354	developer_management	Então, se a semana pesar demais para você, me fala. Isso também entra no planejamento.
+intermissoes/saude/comum.rpy	365	developer_quality	Antes de QA eu dava aula. Matemática, para o ensino médio. Seis turmas.
+intermissoes/saude/comum.rpy	366	developer_quality	Aprendi rápido que aluno com pressa pula etapa. E erra exatamente na etapa que pulou.
+intermissoes/saude/comum.rpy	370	developer_quality	Um sistema de notas da escola fechou a média errada da turma inteira. Fui eu que achei o erro. Gostei de achar.
+intermissoes/saude/comum.rpy	373	developer_quality	O tempo todo. Toda vez que alguém diz 'era óbvio', eu penso: óbvio para quem?
+intermissoes/saude/comum.rpy	376	developer_quality	Meus checklists são isso. Uma aula curta para quem não tem tempo de assistir à aula inteira.
+intermissoes/saude/comum.rpy	378	developer_quality	Checklist é aula para quem está com pressa.
+intermissoes/saude/comum.rpy	380	developer_quality	Te mando o meu de revisão de requisitos. Tem doze itens. O décimo segundo é 'releia o primeiro'.
+intermissoes/saude/comum.rpy	390	developer_quality	Você já sabe da tradição? Quem conta o melhor bug do mês ganha pudim. Feito por mim.
+intermissoes/saude/comum.rpy	391	developer_quality	E o recorde ainda é meu. Quer ouvir?
+intermissoes/saude/comum.rpy	393	developer_quality	Um sistema de agendamento aceitou consulta no dia 30 de fevereiro. Por dois anos.
+intermissoes/saude/comum.rpy	396	developer_quality	Os pacientes recebiam a confirmação, apareciam no dia 2 de março, e ninguém tinha a consulta marcada.
+intermissoes/saude/comum.rpy	400	developer_quality	Porque ninguém testou uma data impossível. Todo mundo testou o que esperava que o usuário digitasse.
+intermissoes/saude/comum.rpy	403	developer_quality	Lendo a regra de data. Ela dizia 'dia entre 1 e 31'. Só isso. Mais nada.
+intermissoes/saude/comum.rpy	404	developer_quality	Ninguém tinha escrito que não podia.
+intermissoes/saude/comum.rpy	406	developer_quality	Se você achar um melhor, o pudim é seu. Mas eu aviso: a régua está alta.
+intermissoes/saude/comum.rpy	413	developer_quality	Sabe por que eu vou às reuniões desde a primeira do projeto? Muita gente acha que eu só devia aparecer na semana de testes.
+intermissoes/saude/comum.rpy	415	developer_quality	Num emprego antigo eu só aparecia lá. Recebia o sistema pronto e uma lista de requisitos que ninguém conseguia testar.
+intermissoes/saude/comum.rpy	418	developer_quality	Eu encontrava o problema. E ouvia: 'agora não dá mais para mudar'.
+intermissoes/saude/comum.rpy	422	developer_quality	Uma pergunta só, repetida: 'como a gente vai saber que isso está certo?'. Se ninguém sabe responder, o requisito ainda não está pronto.
+intermissoes/saude/comum.rpy	425	developer_quality	Estranhou. Até o primeiro mês sem bug grave em produção. Depois, começaram a me chamar.
+intermissoes/saude/comum.rpy	426	developer_quality	Hoje eu prefiro perguntar logo no começo, enquanto ainda dá pra mudar.
+intermissoes/saude/comum.rpy	444	developer_project	'Muitos'. Um paciente, muitos atendimentos.
+intermissoes/saude/comum.rpy	447	developer_project	Porque é o que importa primeiro. O resto vem pendurado nelas.
+intermissoes/saude/comum.rpy	448	developer_project	Paciente tem muitos atendimentos. Atendimento tem um paciente. O resto é detalhe.
+intermissoes/saude/comum.rpy	450	developer_project	Uma escala por atendimento? Ou várias?
+intermissoes/saude/comum.rpy	452	developer_project	Isso. Pode ficar com o guardanapo.
+intermissoes/saude/comum.rpy	460	developer_project	Pergunta. Se a médica corrige o peso do paciente, o que o sistema faz com o peso antigo?
+intermissoes/saude/comum.rpy	464	developer_project	É o que quase todo sistema faz. E é o erro.
+intermissoes/saude/comum.rpy	467	developer_project	Isso. Guarda os dois, com data e com quem mudou.
+intermissoes/saude/comum.rpy	470	developer_project	Prontuário não se sobrescreve. Cada mudança vira uma versão nova. A antiga continua lá.
+intermissoes/saude/comum.rpy	471	developer_project	Se alguém perguntar daqui a um ano 'o que a médica sabia naquele dia?', a resposta tem que existir.
+intermissoes/saude/comum.rpy	472	developer_project	Se apagar do prontuário, depois ninguém sabe o que aconteceu.
+intermissoes/saude/comum.rpy	484	developer_project	Jogava. Campeonato, na adolescência. Hoje é só uma partida por semana, por correspondência.
+intermissoes/saude/comum.rpy	487	developer_project	Minha. Há três dias.
+intermissoes/saude/comum.rpy	489	developer_project	Xadrez ensina uma coisa. Cada lance muda o tabuleiro inteiro. Então você pensa antes de mexer.
+intermissoes/saude/comum.rpy	491	developer_project	Em reunião é igual. Cada palavra que eu digo numa reunião vira tarefa de alguém.
+intermissoes/saude/comum.rpy	492	developer_project	Por isso eu falo pouco. Não é timidez. É cuidado.
+intermissoes/saude/comum.rpy	506	developer_security	As pessoas acham que eu sou lento. Não sou. Eu sou devagar de propósito.
+intermissoes/saude/comum.rpy	507	developer_security	No meu primeiro incidente, um servidor foi invadido. Todo mundo correu para 'limpar' a máquina.
+intermissoes/saude/comum.rpy	510	developer_security	Reiniciaram, apagaram arquivos estranhos, trocaram senhas. Em uma hora, o servidor estava limpo.
+intermissoes/saude/comum.rpy	512	developer_security	E a gente nunca soube por onde a pessoa entrou.
+intermissoes/saude/comum.rpy	516	developer_security	Primeiro isolar e copiar tudo. Depois investigar. Só no fim, limpar. A ordem importa.
+intermissoes/saude/comum.rpy	519	developer_security	Sim. Três semanas depois.
+intermissoes/saude/comum.rpy	520	developer_security	Em incidente, quem corre apaga a prova.
+intermissoes/saude/comum.rpy	531	developer_security	Doze anos. Era do meu avô.
+intermissoes/saude/comum.rpy	532	developer_security	Toda semana eu tiro um ou dois galhos. Se eu esqueço um mês, ele cresce torto e não volta mais.
+intermissoes/saude/comum.rpy	536	developer_security	Dá. Permissão de acesso cresce igual. Alguém precisa de acesso por uma semana, e ninguém tira depois.
+intermissoes/saude/comum.rpy	539	developer_security	No começo, sim. Mas o galho que eu não corto rouba força do resto. Com acesso esquecido é a mesma coisa.
+intermissoes/saude/comum.rpy	540	developer_security	Permissão é igual galho: se ninguém poda, cresce para onde não devia.
+intermissoes/saude/comum.rpy	542	developer_security	Cada pessoa com o mínimo que precisa para o trabalho dela. Nem um galho a mais.
+intermissoes/saude/comum.rpy	550	developer_security	Você deve ter reparado que eu insisto muito em dado de paciente. Vou te contar por quê.
+intermissoes/saude/comum.rpy	551	developer_security	Emprego antigo. Uma colega mandou uma planilha para o e-mail errado. Nome, telefone, diagnóstico. Quatrocentas pessoas.
+intermissoes/saude/comum.rpy	553	developer_security	Ninguém fez por mal. O nome do destinatário era parecido. O sistema completou sozinho.
+intermissoes/saude/comum.rpy	555	developer_security	Eu ajudei a ligar para cada paciente para avisar. Levamos duas semanas.
+intermissoes/saude/comum.rpy	559	developer_security	Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder.
+intermissoes/saude/comum.rpy	562	developer_security	Planilha de paciente parou de sair por e-mail. Devia ter sido sempre assim.
+intermissoes/saude/comum.rpy	563	developer_security	Do outro lado de cada linha tem alguém que confiou na gente.
+intermissoes/saude/comum.rpy	574	developer_test	Hoje corri dez quilômetros antes das seis da manhã! E achei dois casos de teste no caminho.
+intermissoes/saude/comum.rpy	578	developer_test	Correndo a cabeça fica solta. Aí eu imagino alguém usando o sistema e penso no contrário do que essa pessoa devia fazer.
+intermissoes/saude/comum.rpy	581	developer_test	Prefiro! Mas o meu cérebro pensa melhor depois do quinto quilômetro. Antes disso é só sofrimento.
+intermissoes/saude/comum.rpy	584	developer_test	Hoje foi: e se a médica abrir o mesmo paciente em duas abas e salvar nas duas? Qual vale?
+intermissoes/saude/comum.rpy	585	developer_test	Ninguém tinha pensado nisso. Agora tem um teste pras duas abas.
+intermissoes/saude/comum.rpy	588	developer_test	Correndo eu penso: e se o usuário fizer o contrário?
+intermissoes/saude/comum.rpy	595	developer_test	Já te contei que eu apaguei uma base de dados? Pela metade, na verdade. Mas parece que foi inteira.
+intermissoes/saude/comum.rpy	596	developer_test	Achei que era a base de testes. Era a de produção. Os dois terminais eram idênticos.
+intermissoes/saude/comum.rpy	598	developer_test	Eu lembro do silêncio. Uns cinco segundos olhando para a tela, sem respirar.
+intermissoes/saude/comum.rpy	602	developer_test	Backup da noite anterior. Perdemos meio dia de cadastros. Eu liguei para cada pessoa que tinha cadastrado alguma coisa.
+intermissoes/saude/comum.rpy	605	developer_test	O chefe só perguntou: 'o que a gente muda para isso não acontecer de novo?'. Foi pior que bronca.
+intermissoes/saude/comum.rpy	607	developer_test	Hoje produção tem fundo vermelho no meu terminal. Aprendi do pior jeito.
+intermissoes/saude/comum.rpy	610	developer_test	Hoje eu conto rindo. Na época, nem um pouco.
+intermissoes/saude/comum.rpy	620	developer_test	Quer saber meu teste favorito? Idade: duzentos anos.
+intermissoes/saude/comum.rpy	621	developer_test	CPF com letras. Nome com emoji. Data de nascimento no ano que vem. Colar um texto de três páginas no campo 'telefone'.
+intermissoes/saude/comum.rpy	625	developer_test	Faria! Não de propósito. A pessoa cola o que estava na área de transferência. O gato pisa no teclado.
+intermissoes/saude/comum.rpy	628	developer_test	Estou! É exatamente isso. Melhor eu achar agora do que a médica achar com o paciente na frente dela.
+intermissoes/saude/comum.rpy	630	developer_test	O caminho feliz todo mundo testa. Eu fico com o caminho bagunçado.
+intermissoes/saude/comum.rpy	631	developer_test	Usuário não lê manual. Usuário aperta tudo.
+intermissoes/saude/comum.rpy	642	doutora_2	Você quer saber por que eu escolhi tabagismo? Todo mundo pergunta. Não é a área mais charmosa.
+intermissoes/saude/comum.rpy	643	doutora_2	Meu avô parou de fumar sete vezes. Sete. A família inteira já tinha desistido de acreditar.
+intermissoes/saude/comum.rpy	645	doutora_2	Na sétima, deu certo. Sabe o que mudou? Uma enfermeira do posto ligava para ele toda semana. Só para perguntar como estava.
+intermissoes/saude/comum.rpy	648	doutora_2	Soube. Foi na minha formatura, sem cigarro no bolso. Chorou mais que eu.
+intermissoes/saude/comum.rpy	650	doutora_2	Não esquecia dele. Só isso. Parece pouco. Para quem está tentando parar, é quase tudo.
+intermissoes/saude/comum.rpy	653	doutora_2	Parar de fumar é a coisa mais difícil que eu já vi alguém tentar.
+intermissoes/saude/comum.rpy	655	doutora_2	Então, quando eu peço um sistema que lembre dos pacientes, não é capricho. É aquela ligação de toda semana.
+intermissoes/saude/comum.rpy	665	doutora_2	Plantão de vinte e quatro horas ontem. Esta é a quarta caneca. Não conta para ninguém.
+intermissoes/saude/comum.rpy	667	doutora_2	Sabe o que acontece no plantão? Eu esqueço de almoçar. Esqueço de beber água. E, às vezes, esqueço um exame pendente.
+intermissoes/saude/comum.rpy	670	doutora_2	Post-it no monitor. Lembrete no celular. E sorte. A sorte é a parte que me preocupa.
+intermissoes/saude/comum.rpy	672	doutora_2	Foi. A [NOME_DOUTORA_1] acha que é pressa minha. É cansaço. Cansaço não lembra de nada.
+intermissoes/saude/comum.rpy	674	doutora_2	No plantão eu esqueço até de almoçar. O sistema não pode depender da minha memória.
+intermissoes/saude/comum.rpy	675	doutora_2	Agora vou tomar esse café antes que esfrie. Esse eu não esqueço nunca.
+intermissoes/saude/comum.rpy	683	doutora_2	Lembra da tela verdinha que eu pedi de brincadeira? Pois tem uma história aí.
+intermissoes/saude/comum.rpy	685	doutora_2	O Dr. Paulo, aqui do Instituto, é daltônico. Vermelho e verde, para ele, são quase a mesma cor.
+intermissoes/saude/comum.rpy	686	doutora_2	No sistema antigo, paciente atrasado ficava com o nome em vermelho. Só isso. Nenhum texto.
+intermissoes/saude/comum.rpy	689	doutora_2	Pedia para a recepção ler a lista para ele. Todo dia. Ele nunca reclamou. A gente é que demorou a perceber.
+intermissoes/saude/comum.rpy	691	doutora_2	Uma palavra do lado do nome. 'Atrasado'. 'Exame pendente'. A cor pode continuar, mas não pode ser a única coisa.
+intermissoes/saude/comum.rpy	693	doutora_2	Se o aviso for só cor, o Dr. Paulo não vê. Escreve o que é.
+intermissoes/saude/comum.rpy	696	doutora_2	Pode deixar verdinha a tela inicial, se quiser. Mas o aviso, escreve.
+intermissoes/saude/mentoria_encontros.rpy	17	doutora_2	Veio mesmo! Achei que o pessoal da computação tinha alergia a ambulatório. (risos)
+intermissoes/saude/mentoria_encontros.rpy	18	doutora_2	O combinado é este: você fica no canto, não anota nome de ninguém e, se o paciente não quiser você na sala, sai sem drama.
+intermissoes/saude/mentoria_encontros.rpy	19	doutora_2	Na entrevista eu te contei como deveria ser. Aqui você vê como é.
+intermissoes/saude/mentoria_encontros.rpy	22	doutora_2	Cinco minutos depois de acordar? Antes do café, então.
+intermissoes/saude/mentoria_encontros.rpy	28	doutora_2	Viu as duas que ele pulou?
+intermissoes/saude/mentoria_encontros.rpy	30	doutora_2	Se eu insisto, ele mente. Ou não volta. Prefiro escala pela metade e paciente no retorno.
+intermissoes/saude/mentoria_encontros.rpy	32	doutora_2	O problema é depois. Com duas em branco, o escore não fecha. Eu não sei se ele está no limite ou longe dele.
+intermissoes/saude/mentoria_encontros.rpy	33	doutora_2	E o papel não me avisa de nada. Daqui a três meses, alguém pega essa folha e acha que o escore é baixo, quando na verdade está faltando resposta.
+intermissoes/saude/mentoria_encontros.rpy	35	doutora_2	Isso. Anota o que aconteceu, não quem. Ele confiou em deixar você na sala.
+intermissoes/saude/mentoria_encontros.rpy	39	doutora_2	Volta outro dia? Tem muita coisa que eu nunca ia lembrar de te contar numa sala de reunião.
+intermissoes/saude/mentoria_encontros.rpy	49	doutora_2	Hoje é dia de retorno. Vou te apresentar o paciente mais teimoso e mais querido do programa.
+intermissoes/saude/mentoria_encontros.rpy	53	saude_npc_ivo	Da turma do computador? Então senta aí e aprende comigo o que não fazer. (risos)
+intermissoes/saude/mentoria_encontros.rpy	56	doutora_2	E agora, Seu Ivo?
+intermissoes/saude/mentoria_encontros.rpy	58	saude_npc_ivo	Voltei pros vinte, doutora. Meu irmão faleceu mês passado. No velório todo mundo fumando lá fora... eu fui junto.
+intermissoes/saude/mentoria_encontros.rpy	60	doutora_2	Sinto muito pelo seu irmão. E obrigada por me contar. Muita gente some quando recai.
+intermissoes/saude/mentoria_encontros.rpy	61	doutora_2	Vamos ver onde o senhor está agora, então. Não onde estava.
+intermissoes/saude/mentoria_encontros.rpy	64	saude_npc_ivo	Da outra vez a senhora disse que eu tava quase lá.
+intermissoes/saude/mentoria_encontros.rpy	65	doutora_2	E o senhor estava. Quem chegou a três por dia uma vez conhece o caminho.
+intermissoes/saude/mentoria_encontros.rpy	69	doutora_2	Viu o que eu fiz com as fichas?
+intermissoes/saude/mentoria_encontros.rpy	71	doutora_2	Exato. E olha que ele é organizado e veio em todos os retornos.
+intermissoes/saude/mentoria_encontros.rpy	72	doutora_2	O Seu Ivo teve uma recaída. Isso não apaga o que ele já conseguiu. Se eu só vir o número de hoje, como é que eu vou comparar?
+intermissoes/saude/mentoria_encontros.rpy	74	doutora_2	Gráfico fica bonito em relatório. Aqui eu preciso de outra coisa: abrir a ficha e ver, numa linha, o que mudou desde a última consulta.
+intermissoes/saude/mentoria_encontros.rpy	75	doutora_2	Cigarro, estágio, remédio, o que aconteceu na vida. O resto eu converso.
+intermissoes/saude/mentoria_encontros.rpy	79	doutora_2	E sabe qual é o meu maior medo? Não é o Seu Ivo recair. É o paciente que recai e não volta mais.
+intermissoes/saude/mentoria_encontros.rpy	80	doutora_2	Esse eu só descubro semanas depois, quando alguém estranha a pasta parada.
+intermissoes/saude/mentoria_encontros.rpy	93	doutora_2	Hoje eu quero te mostrar o caminho de um prontuário, da porta até a pesquisa. Vem comigo.
+intermissoes/saude/mentoria_encontros.rpy	105	doutora_2	Isso aqui, só a médica que acompanha. E a pesquisa da [NOME_DOUTORA_1] recebe os números, sem saber de quem são.
+intermissoes/saude/mentoria_encontros.rpy	107	doutora_2	Mínimo necessário. A LGPD fala bonito, mas na prática é isso: cada um vê o que precisa para fazer o próprio trabalho.
+intermissoes/saude/mentoria_encontros.rpy	116	saude_npc_recepcao	Ah, é que o meu perfil não abre a agenda.
+intermissoes/saude/mentoria_encontros.rpy	118	saude_npc_recepcao	Sem agenda eu não marco retorno. Aí a doutora me passou a senha dela. Faz tempo já.
+intermissoes/saude/mentoria_encontros.rpy	120	doutora_2	Eu sei, eu sei.
+intermissoes/saude/mentoria_encontros.rpy	127	doutora_2	Ninguém aqui quer burlar nada. A senha emprestada é o jeito que a gente achou de trabalhar.
+intermissoes/saude/mentoria_encontros.rpy	128	doutora_2	Pedi três vezes para o perfil da recepção abrir a agenda. Nunca veio.
+intermissoes/saude/mentoria_encontros.rpy	131	doutora_2	Você vai contar para o pessoal de segurança, né?
+intermissoes/saude/mentoria_encontros.rpy	134	doutora_2	Então pode contar. Se for para a Sônia ter a agenda dela, eu mesma levo o café na reunião.
+intermissoes/saude/mentoria_encontros.rpy	155	doutora_2	Você está com cara de fim de plantão. Senta aí; hoje você só cronometra.
+intermissoes/saude/mentoria_encontros.rpy	156	doutora_2	Hoje eu quero um favor esquisito. Cronometra a minha consulta. Inteira.
+intermissoes/saude/mentoria_encontros.rpy	157	doutora_2	Todo mundo me pergunta quanto tempo eu perco no sistema. Eu nunca sei responder.
+intermissoes/saude/mentoria_encontros.rpy	165	doutora_2	E aí? Dá o veredito.
+intermissoes/saude/mentoria_encontros.rpy	168	doutora_2	Seis...
+intermissoes/saude/mentoria_encontros.rpy	169	doutora_2	Eu chutaria dois. Juro que chutaria dois.
+intermissoes/saude/mentoria_encontros.rpy	171	doutora_2	Esse campo é da época de outro programa. Ninguém usa. Mas, se ficar em branco, o sistema não deixa salvar.
+intermissoes/saude/mentoria_encontros.rpy	172	doutora_2	Quando eu digito, eu paro de perguntar. Quando eu paro de perguntar, ele para de contar.
+intermissoes/saude/mentoria_encontros.rpy	173	doutora_2	Cada minuto que eu olho a tela é um minuto que eu não olho para ele. E é olhando que eu percebo quando alguém está para desistir.
+intermissoes/saude/mentoria_encontros.rpy	176	doutora_2	Faz isso de novo quando o sistema novo estiver no ar? Quero ver esse seis virar três.
+intermissoes/saude/mentoria_encontros.rpy	181	doutora_2	Olha só, engenharia de software com cronômetro. Vou contar para a [NOME_DOUTORA_1]. Ela adora um número.
+intermissoes/saude/mentoria_encontros.rpy	192	doutora_2	Último encontro, e com o sistema no ar. Hoje quem trabalha não sou eu: é uma paciente.
+intermissoes/saude/mentoria_encontros.rpy	195	doutora_2	Último encontro. Hoje quem trabalha não sou eu: é uma paciente.
+intermissoes/saude/mentoria_encontros.rpy	198	doutora_2	A Dona Célia aceitou responder a escala sozinha no tablet. Sessenta e dois anos, primeira vez num tablet.
+intermissoes/saude/mentoria_encontros.rpy	200	doutora_2	Regras: ela pensa em voz alta, você anota onde ela trava, e ninguém ajuda. Nem eu, nem você. Combinado?
+intermissoes/saude/mentoria_encontros.rpy	207	saude_npc_celia	Bom. Vamos ver. Pergunta um... 'Eu me sinto tensa ou contraída.' Às vezes, né? Esse aqui.
+intermissoes/saude/mentoria_encontros.rpy	210	saude_npc_celia	Cadê o próximo? A letra é tão pequenininha...
+intermissoes/saude/mentoria_encontros.rpy	214	saude_npc_celia	Ah! Estava escondido. Por que esconderam?
+intermissoes/saude/mentoria_encontros.rpy	217	saude_npc_celia	Essa eu não vou responder, não. Pula.
+intermissoes/saude/mentoria_encontros.rpy	220	saude_npc_celia	Olha que educado. Nem brigou comigo.
+intermissoes/saude/mentoria_encontros.rpy	223	saude_npc_celia	Se até eu consegui, qualquer um consegue.
+intermissoes/saude/mentoria_encontros.rpy	229	doutora_2	Duas coisas, então. Letra maior. E o botão Próximo sempre embaixo, parado, sem precisar rolar.
+intermissoes/saude/mentoria_encontros.rpy	230	doutora_2	Eu nunca ia descobrir isso. Eu sei usar o tablet. Ela não sabe, e é para ela que a gente fez.
+intermissoes/saude/mentoria_encontros.rpy	233	doutora_2	Cinco encontros, hein? Triagem, retorno, recepção, cronômetro e agora a Dona Célia.
+intermissoes/saude/mentoria_encontros.rpy	234	doutora_2	Agora você sabe olhar um ambulatório.
+intermissoes/saude/retornos_pessoas.rpy	8	saude_npc_ivo	O pessoal do computador voltou. Hoje não vou dar entrevista sobre o meu time. Está difícil defender.
+intermissoes/saude/retornos_pessoas.rpy	11	saude_npc_ivo	E aquilo das fichas? Você entendeu por que a doutora espalhou tudo na mesa?
+intermissoes/saude/retornos_pessoas.rpy	15	saude_npc_ivo	Isso. O que eu contei naquele dia não apaga o resto. Nem dá para adivinhar como estou hoje só olhando um número antigo.
+intermissoes/saude/retornos_pessoas.rpy	18	saude_npc_ivo	O que já contei e ficou na outra folha. Agora, o que mudou, eu quero contar. São coisas diferentes.
+intermissoes/saude/retornos_pessoas.rpy	20	saude_npc_ivo	Só não põe minha vida num gráfico para mostrar em palestra. Eu deixei você ficar na consulta, não virei cartaz.
+intermissoes/saude/retornos_pessoas.rpy	22	saude_npc_ivo	Aí está certo. Anota o trabalho que deu, não a minha vida.
+intermissoes/saude/retornos_pessoas.rpy	24	saude_npc_ivo	Pode guardar esse caderno. Com essa cara, você tá precisando do ônibus mais do que eu.
+intermissoes/saude/retornos_pessoas.rpy	27	saude_npc_ivo	Quando você voltar, pode cumprimentar. Não precisa estar trabalhando toda vez.
+intermissoes/saude/retornos_pessoas.rpy	45	saude_npc_celia	Hoje eu já sei que esse negócio não morde. Posso olhar de novo? Sem responder pergunta de saúde, só os botões.
+intermissoes/saude/retornos_pessoas.rpy	48	saude_npc_celia	Da outra vez o Próximo estava escondido lá embaixo. Deixa eu ver se lembro...
+intermissoes/saude/retornos_pessoas.rpy	51	saude_npc_celia	Achei. Mas achei porque já passei vergonha procurando antes.
+intermissoes/saude/retornos_pessoas.rpy	55	saude_npc_celia	Um botão que apareça. Não um que só aparece para quem sabe o segredo.
+intermissoes/saude/retornos_pessoas.rpy	58	saude_npc_celia	Não. Lembrar onde fica não aumenta a letra. Continuo afastando e trazendo para perto.
+intermissoes/saude/retornos_pessoas.rpy	61	saude_npc_celia	Se vocês mudarem, peçam para outra pessoa tentar sem dica. Eu já sei a resposta.
+intermissoes/saude/retornos_pessoas.rpy	63	saude_npc_celia	Por hoje chega de tela. Até você está apertando os olhos.
+intermissoes/saude/retornos_pessoas.rpy	65	saude_npc_celia	Da próxima eu cobro essa letra maior. Com carinho, mas cobro.
+intermissoes/saude/s01.rpy	11	developer_requirements	Hoje ninguém vai te passar tarefa até as seis. Primeiro dia é para conhecer a casa.
+intermissoes/saude/s01.rpy	12	developer_requirements	Esse é o mapa da cidade. Por enquanto, o que interessa é o nosso canto do campus. Em cada lugar aparece quem está lá e o que dá para fazer.
+intermissoes/saude/s01.rpy	14	developer_requirements	Cada coisa custa tempo: conversar, meia hora; estudar, uma hora. Andar até a praça também conta. Não cabe tudo, e tudo bem. Escolher é deixar algo para outro dia.
+intermissoes/saude/s01.rpy	15	developer_requirements	Fica de olho na sua energia, embaixo do relógio. Ajudar alguém cansa; descansar recupera.
+intermissoes/saude/s01.rpy	18	developer_requirements	Às vezes você vai ver um detalhe que vira pista e ajuda numa decisão lá na frente.
+intermissoes/saude/s01.rpy	21	developer_requirements	E o mais importante: nada aqui é obrigatório para aprender. O que o projeto precisa, a gente faz junto no expediente. Esse tempo é seu.
+intermissoes/saude/s01.rpy	32	developer_management	Quer começar por algum lugar? Começa por aqui. A página 'Glossário'.
+intermissoes/saude/s01.rpy	35	developer_management	Pois é. Ninguém mexe nela. E toda semana alguém usa a mesma palavra com sentido diferente.
+intermissoes/saude/s01.rpy	37	developer_management	Carga tabágica é a conta que as médicas fazem: maços por dia vezes anos fumando. Vinte cigarros por dia durante dez anos dá dez maços-ano.
+intermissoes/saude/s01.rpy	38	developer_management	E 'retorno', para elas, é a consulta de acompanhamento. Para o [NOME_DEVELOPER_CODING], já foi o valor que uma função devolve. Imagina a confusão numa reunião.
+intermissoes/saude/s01.rpy	41	developer_management	Gostei das perguntas abertas. Glossário bom também mostra o que a gente ainda não sabe.
+intermissoes/saude/s01.rpy	42	developer_management	Se você mantiver isso vivo, vira a página mais lida do wiki.
+intermissoes/saude/s02.rpy	22	developer_coding	Chegou na hora certa. Lint configurado, modelo de mensagem de commit pronto. Falta a parte que eu mais adio.
+intermissoes/saude/s02.rpy	23	developer_coding	O README. Mais exatamente, a seção 'Como rodar o projeto'.
+intermissoes/saude/s02.rpy	25	developer_coding	E você é a pessoa perfeita: chegou agora e não conhece o ambiente. Sem ofensa. Para um README, isso é elogio.
+intermissoes/saude/s02.rpy	29	developer_coding	Hum.
+intermissoes/saude/s02.rpy	30	developer_coding	'Rode o projeto' não é instrução. Qual comando? Em qual pasta? O que aparece quando dá certo?
+intermissoes/saude/s02.rpy	31	developer_coding	Pensa em alguém que chega daqui a seis meses, numa sexta à tarde, sem ninguém por perto. Essa pessoa lê isso e faz o quê?
+intermissoes/saude/s02.rpy	35	developer_coding	Viu? Você escreveu de memória. E a memória pula justamente o passo que parece óbvio para quem já sabe.
+intermissoes/saude/s02.rpy	38	developer_coding	Repara: eu copiei o arquivo de configuração sem nem pensar. Se isso não estiver escrito, ninguém mais vai saber que precisa.
+intermissoes/saude/s02.rpy	43	developer_coding	Melhor. Agora a última pergunta: como a pessoa sabe que deu certo?
+intermissoes/saude/s02.rpy	46	developer_coding	Agora sim. Dá para conferir. Quem ler sabe se chegou lá ou em que passo se perdeu.
+intermissoes/saude/s02.rpy	48	developer_coding	É tudo a mesma coisa, né? Requisito, README, mensagem de commit. Se não dá para conferir, não está pronto.
+intermissoes/saude/s02.rpy	49	developer_coding	Valeu pela ajuda. Vou pedir para a próxima pessoa que chegar testar o seu README. Se ela travar, a culpa é sua.
+intermissoes/saude/s02.rpy	52	developer_coding	Brincadeira. Metade é minha.
+intermissoes/saude/s02.rpy	63	developer_project	Caminho principal. O paciente chega, tem documento, é cadastrado.
+intermissoes/saude/s02.rpy	65	developer_project	Um desvio ainda chega lá.
+intermissoes/saude/s02.rpy	68	developer_project	O outro não chega. E o sistema tem que dizer o que fazer.
+intermissoes/saude/s02.rpy	71	developer_project	Pode ficar com o desenho. Eu apago amanhã.
+intermissoes/saude/s02.rpy	83	saude_npc_recepcao	Instituto, boa tarde. Retorno? Só um minutinho, que o sistema está pensando.
+intermissoes/saude/s02.rpy	88	saude_npc_recepcao	Sem documento eu não consigo abrir a ficha, senhor. O sistema não deixa salvar sem CPF.
+intermissoes/saude/s02.rpy	92	saude_npc_recepcao	Faz assim: o senhor é atendido, e eu cadastro depois. Na próxima vez, traz o documento, tá?
+intermissoes/saude/s02.rpy	98	saude_npc_recepcao	Quando dá, eu cadastro no fim do dia. Quando não dá... eles ficam aí. Uns caem atrás da mesa.
+intermissoes/saude/s02.rpy	103	doutora_2	Veio mesmo! Viu os papéis?
+intermissoes/saude/s02.rpy	105	doutora_2	Esses papéis somem. Aí o paciente volta e é como se fosse a primeira vez. Sem histórico, sem nada.
+intermissoes/saude/s02.rpy	107	doutora_2	E às vezes ele ganha uma ficha nova, com outro número. Pronto: dois pacientes no sistema que são a mesma pessoa.
+intermissoes/saude/s02.rpy	114	saude_npc_recepcao	Se encontrarem um jeito de não perder esses papéis, me chamem para testar.
+intermissoes/saude/s02.rpy	124	doutora_1	[player_name]. Que bom. Queria falar com alguém da equipe sem a sala cheia.
+intermissoes/saude/s02.rpy	126	doutora_1	Na entrevista eu contei dos dois dias conferindo fichas de papel. Não contei a pior parte.
+intermissoes/saude/s02.rpy	128	doutora_1	O número errado já tinha ido para o relatório da diretoria. E para um resumo de pesquisa, enviado a um congresso.
+intermissoes/saude/s02.rpy	129	doutora_1	Tive que escrever para os organizadores corrigindo o dado. Você imagina a vergonha.
+intermissoes/saude/s02.rpy	132	doutora_1	Nunca. E, sinceramente, isso é o que menos importa.
+intermissoes/saude/s02.rpy	134	doutora_1	Uma linha. Uma só. 'Este campo mudou de 12 para 21, em tal dia, a partir de tal tela.' Eu teria resolvido em dez minutos.
+intermissoes/saude/s02.rpy	135	doutora_1	Não quero saber quem errou. Quero saber o que mudou, quando e de onde veio.
+intermissoes/saude/s02.rpy	136	doutora_1	Gente erra. Dígito trocado acontece. O que não pode é o sistema esconder o erro de quem precisa corrigir.
+intermissoes/saude/s02.rpy	138	doutora_1	Isso. Escreve exatamente assim, que eu assino embaixo.
+intermissoes/saude/s03.rpy	21	developer_management	A especificação ficou boa. Agora preciso transformar isso em trabalho que caiba numa semana. Me ajuda?
+intermissoes/saude/s03.rpy	22	developer_management	Vamos começar pelo UC1, o cadastro de paciente, e pelo UC5, a escala HAD.
+intermissoes/saude/s03.rpy	24	developer_management	Esse cartão aqui, 'Fazer o cadastro'. Quanto tempo você acha que leva?
+intermissoes/saude/s03.rpy	27	developer_management	Talvez. Ou três. Ninguém sabe, porque ninguém sabe o que tem dentro dele.
+intermissoes/saude/s03.rpy	29	developer_management	Exato. Quando ninguém consegue estimar, o cartão está grande demais.
+intermissoes/saude/s03.rpy	30	developer_management	Como você dividiria?
+intermissoes/saude/s03.rpy	37	developer_management	Gostei. Cada cartão tem começo e fim. E cada um dá para testar separado.
+intermissoes/saude/s03.rpy	39	developer_management	E esse do paciente sem CPF veio daquela tarde na recepção, não foi? Dá para ver. Está escrito do jeito que acontece.
+intermissoes/saude/s03.rpy	41	developer_management	E o UC5?
+intermissoes/saude/s03.rpy	43	developer_management	O cálculo separado da tela. O [NOME_DEVELOPER_PROJECT] vai gostar disso.
+intermissoes/saude/s03.rpy	46	developer_management	Sabe o que era aquele cartão gigante? Uma preocupação. Isto aqui é trabalho.
+intermissoes/saude/s03.rpy	47	developer_management	Cartão que ninguém consegue terminar numa semana é só uma preocupação com nome bonito.
+intermissoes/saude/s03.rpy	49	developer_management	Na semana que vem a gente estima esses cartões juntos, com a equipe toda. Você vai ver como os números brigam.
+intermissoes/saude/s03.rpy	60	developer_requirements	'Melhor separar a persistência de dados da lógica de negócios.' Concordo. Mas, sinceramente? Só sei explicar o porquê pela metade.
+intermissoes/saude/s03.rpy	62	developer_requirements	Você estuda e me explica? Uma hora. Eu pago o café.
+intermissoes/saude/s03.rpy	70	developer_requirements	Ah, tá. Então era isso a 'dependência circular'. Se o cálculo conhece a tabela e a tabela chama o cálculo, eu não mexo num sem quebrar o outro.
+intermissoes/saude/s03.rpy	71	developer_requirements	Escreve do jeito que você me explicou, com as escalas. Ficou melhor que o livro.
+intermissoes/saude/s03.rpy	81	doutora_2	O próximo paciente deixou você assistir. Perguntei antes. Fica naquele canto e, por favor, não fala nada durante a consulta.
+intermissoes/saude/s03.rpy	90	doutora_2	O senhor me desculpa. O sistema perdeu o que a gente fez. Vou precisar perguntar tudo de novo.
+intermissoes/saude/s03.rpy	92	doutora_2	Desde o começo. Mas agora eu vou mais rápido, prometo.
+intermissoes/saude/s03.rpy	100	doutora_2	Viu? É disso que eu falava.
+intermissoes/saude/s03.rpy	101	doutora_2	Internet cai em qualquer lugar. Só que aqui eu perco tudo se cair antes de eu clicar em salvar, lá no fim.
+intermissoes/saude/s03.rpy	106	doutora_2	Boa. Nome de paciente não sai daqui.
+intermissoes/saude/s04.rpy	27	developer_security	Senta aí, [player_name]. A cadeira do [NOME_DEVELOPER_CODING] está livre, ele desceu para o refeitório.
+intermissoes/saude/s04.rpy	28	developer_security	Eu prefiro comer aqui. Refeitório na sexta parece estação de metrô.
+intermissoes/saude/s04.rpy	31	developer_security	Um dia comum. Log, café, mais log.
+intermissoes/saude/s04.rpy	36	developer_security	Então. O log de acesso do sistema antigo.
+intermissoes/saude/s04.rpy	37	developer_security	Ele guarda quem entrou e a que horas. Não guarda o que a pessoa abriu.
+intermissoes/saude/s04.rpy	38	developer_security	Se um prontuário vazar, a gente sabe que alguém entrou. Não sabe em qual ficha.
+intermissoes/saude/s04.rpy	39	developer_security	No sistema novo, cada vez que alguém abrir um histórico fica o rastro: quem, quando e de qual paciente. Sem isso, auditoria vira adivinhação.
+intermissoes/saude/s04.rpy	44	developer_security	Obrigado pela companhia. O bonsai é ótimo para almoçar junto, mas não discute log.
+intermissoes/saude/s04.rpy	56	doutora_1	[player_name]. Pode sentar. Só não mexe nessa pilha, que ela está em ordem. Na minha ordem.
+intermissoes/saude/s04.rpy	57	doutora_1	Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Não foi o melhor momento.
+intermissoes/saude/s04.rpy	59	doutora_1	Fiquei chateada, confesso. Mas pensei à noite e o autosave é mais urgente mesmo. A [NOME_DOUTORA_2] perde formulário toda semana.
+intermissoes/saude/s04.rpy	61	doutora_1	Obrigada por não prometer o que ninguém sabia se dava. Prefiro esperar uns dias pela investigação a descobrir o problema na véspera.
+intermissoes/saude/s04.rpy	63	doutora_1	Mas vocês me ouviram sem prometer nada no impulso. Isso já é mais do que eu costumo ter.
+intermissoes/saude/s04.rpy	66	doutora_1	Já ouvi muito 'sim' de fornecedor. Sim para tudo, prazo para nada. O último sistema chegou um ano depois, sem metade do que tinham prometido.
+intermissoes/saude/s04.rpy	68	doutora_1	Prefiro ouvir 'ainda não sei' a ouvir 'sim' e esperar um ano.
+intermissoes/saude/s04.rpy	71	doutora_1	Pesquisa do Instituto. Recaídas por mês, por faixa de idade, por estágio de motivação.
+intermissoes/saude/s04.rpy	72	doutora_1	Se um número sai errado, sai errado num artigo. Com o meu nome em cima.
+intermissoes/saude/s04.rpy	74	doutora_1	Duas horas toda sexta. Oito horas por mês em que eu não atendo ninguém.
+intermissoes/saude/s04.rpy	75	doutora_1	Por isso eu pedi a integração. Não é capricho, é tempo de consulta.
+intermissoes/saude/s04.rpy	77	doutora_1	Agora vai almoçar. O [NOME_DEVELOPER_MANAGEMENT] deu até as três, e eu não quero ser a culpada pela sua fome.
+intermissoes/saude/s04.rpy	91	developer_management	Eu diria 3. É salvar um rascunho de tempos em tempos.
+intermissoes/saude/s04.rpy	92	developer_project	8.
+intermissoes/saude/s04.rpy	93	developer_management	8? É quase o tamanho do cadastro inteiro.
+intermissoes/saude/s04.rpy	95	developer_project	A conexão cai no meio da gravação. O que fica salvo? Metade do formulário? A versão anterior? As duas?
+intermissoes/saude/s04.rpy	97	developer_management	Eu estava estimando o caminho feliz.
+intermissoes/saude/s04.rpy	98	developer_project	Eu estava estimando a internet do ambulatório.
+intermissoes/saude/s04.rpy	100	developer_management	Fica 5, e a queda de conexão vira um cartão separado. Tamanho relativo, não horas. Depois a gente compara com o que a equipe entrega numa semana.
+intermissoes/saude/s04.rpy	102	developer_management	E na próxima rodada a gente vota junto, [player_name]. Você também mostra a carta.
+intermissoes/saude/s04.rpy	114	developer_test	[player_name], me salva. Segunda eu começo a escrever os testes do cálculo da HAD, antes do código, e quero chegar com a massa de testes pronta.
+intermissoes/saude/s04.rpy	115	developer_test	Você estava na especificação. Me lembra a regra?
+intermissoes/saude/s04.rpy	119	developer_test	Beleza. Agora a pergunta que importa: onde eu testo?
+intermissoes/saude/s04.rpy	120	developer_test	Se eu testar 3, 9 e 15, tudo passa. E eu não aprendo nada.
+intermissoes/saude/s04.rpy	123	developer_test	Isso! Bug adora morar na borda. Alguém escreve 'menor que 7' quando queria 'até 7', e o 7 cai na faixa errada.
+intermissoes/saude/s04.rpy	124	developer_test	E o que não devia entrar?
+intermissoes/saude/s04.rpy	126	developer_test	A resposta faltando é a minha favorita. O que o sistema faz? Soma como zero?
+intermissoes/saude/s04.rpy	129	developer_test	Pois é. É o tipo de erro que ninguém vê na tela. O número parece certinho.
+intermissoes/saude/s04.rpy	130	developer_test	Faltou resposta, o sistema avisa que está incompleta. Nunca inventa o que faltou.
+intermissoes/saude/s04.rpy	132	developer_test	Teste bom não confirma que funciona. Procura onde não funciona.
+intermissoes/saude/s04.rpy	135	developer_test	Esse vai para o bolso. Segunda cedo vira teste automatizado.
+intermissoes/saude/s04.rpy	152	doutora_1	Porque já perdi tanta coisa que agora faço duas vezes.
+intermissoes/saude/s04.rpy	153	doutora_1	O papel não trava. Não cai. Não pede para fazer login de novo.
+intermissoes/saude/s04.rpy	157	doutora_1	Pronto. Viu?
+intermissoes/saude/s04.rpy	159	doutora_1	Pelo menos não precisei perguntar tudo de novo para ele.
+intermissoes/saude/s04.rpy	162	doutora_1	À noite eu digito isso em casa. Cansada, eu erro número. Aí o relatório da pesquisa sai torto e eu volto para as fichas.
+intermissoes/saude/s04.rpy	163	doutora_1	O problema não é só perder. É o que vem depois de perder.
+intermissoes/saude/s04.rpy	167	doutora_1	Sem nome. Gostei. Nome de paciente não sai desta sala.
+intermissoes/saude/s05.rpy	27	developer_coding	[player_name], chega aqui. Quero uma segunda opinião antes de culpar o código errado.
+intermissoes/saude/s05.rpy	29	developer_coding	O servidor de testes é rápido de manhã e lento à tarde. Hoje, com todo mundo subindo código, está pior ainda.
+intermissoes/saude/s05.rpy	31	developer_coding	O servidor de testes é rápido de manhã e lento à tarde. Todo dia. Mesmo código, mesma carga.
+intermissoes/saude/s05.rpy	32	developer_coding	Opinião eu tenho várias. Quero número.
+intermissoes/saude/s05.rpy	36	developer_coding	Às três da manhã ninguém está mexendo em nada. Por que cai?
+intermissoes/saude/s05.rpy	39	developer_coding	Para limpar o quê?
+intermissoes/saude/s05.rpy	41	developer_coding	Então o servidor fica lento à tarde, reinicia de madrugada e amanhece novinho. E todo mundo acha normal.
+intermissoes/saude/s05.rpy	43	developer_coding	Espera. Então qualquer coisa que cresce devagar nunca passa de um dia.
+intermissoes/saude/s05.rpy	44	developer_coding	Se tem alguma coisa enchendo a memória aos poucos, a gente nunca vê. O reinício limpa antes.
+intermissoes/saude/s05.rpy	47	developer_coding	Com a entrega chegando, sem saber o que ela segura em pé? Nada de mexer no escuro.
+intermissoes/saude/s05.rpy	48	developer_coding	Se eu desligo hoje e o servidor cai amanhã no meio dos testes do [NOME_DEVELOPER_TEST], ninguém vai agradecer a descoberta.
+intermissoes/saude/s05.rpy	50	developer_coding	Anotar. Com o gráfico, a rotina e o horário. Do jeito que a gente achou, não do jeito que eu vou lembrar daqui a um mês.
+intermissoes/saude/s05.rpy	53	developer_coding	Agora o módulo de cadastro é a prioridade. Mas isso aqui não sai do quadro.
+intermissoes/saude/s05.rpy	56	developer_coding	Valeu, [player_name]. Eu ia passar a tarde otimizando consulta que não tinha culpa nenhuma.
+intermissoes/saude/s05.rpy	62	developer_coding	A rotina das três continua lá, antes que você pergunte. Está no quadro, para depois do deploy. Não esqueci.
+intermissoes/saude/s05.rpy	63	developer_coding	Hoje eu preciso de outra coisa: revisão. Pouco código, mas é do cadastro.
+intermissoes/saude/s05.rpy	68	developer_coding	Passa na conta e não existe. Bem lembrado.
+intermissoes/saude/s05.rpy	70	developer_coding	Dado de paciente no log. Se o [NOME_DEVELOPER_SECURITY] vê isso, me olha daquele jeito dele, devagar.
+intermissoes/saude/s05.rpy	74	developer_coding	Revisão boa é essa: a pergunta que eu não tinha feito.
+intermissoes/saude/s05.rpy	84	developer_requirements	[player_name], topa um desafio? A equipe da agenda pediu alguém de fora para revisar um PR pequeno. Eu indiquei você.
+intermissoes/saude/s05.rpy	85	developer_requirements	É o lembrete por SMS na véspera da consulta. Tem um roteiro de revisão no wiki. Começa por ele.
+intermissoes/saude/s05.rpy	90	developer_requirements	E aí? Achou o quê?
+intermissoes/saude/s05.rpy	92	developer_requirements	Paciente que cancelou recebendo lembrete... É assim que a pessoa passa a achar que o Instituto não sabe o que faz.
+intermissoes/saude/s05.rpy	96	developer_requirements	Comentou o código, não a pessoa. E começou pelo que o paciente ia sentir. É isso.
+intermissoes/saude/s05.rpy	98	developer_requirements	O espaço sobrando depois do parêntese fica para o lint reclamar. Ele não se ofende.
+intermissoes/saude/s05.rpy	109	developer_security	Eu ando para pensar. Lá em cima, com o monitor na frente, eu tiro conclusão rápido demais.
+intermissoes/saude/s05.rpy	110	developer_security	Me ajuda com uma coisa que eu vi no log de acesso do sistema antigo? Eu conto de memória. Sem nome de paciente.
+intermissoes/saude/s05.rpy	112	developer_security	Terça, 7h02. O login da [NOME_DOUTORA_2] abre a agenda no computador da recepção.
+intermissoes/saude/s05.rpy	113	developer_security	7h05. O mesmo login registra uma evolução no computador do plantão. No outro prédio.
+intermissoes/saude/s05.rpy	115	developer_security	Pois é. Ou a doutora tem uma irmã gêmea, ou não era ela na recepção.
+intermissoes/saude/s05.rpy	117	developer_security	Boa pergunta. Deixa eu ver.
+intermissoes/saude/s05.rpy	120	developer_security	Então a recepção usa a senha dela para trabalhar. E tudo o que a recepção faz fica registrado como se fosse a médica.
+intermissoes/saude/s05.rpy	121	developer_security	Inclusive abrir histórico. Com senha de médica, abre qualquer um.
+intermissoes/saude/s05.rpy	122	developer_security	Senha emprestada não é maldade. É sinal de que o perfil de alguém não deixa trabalhar.
+intermissoes/saude/s05.rpy	125	developer_security	Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela pode usar a dela.
+intermissoes/saude/s05.rpy	127	developer_security	Nada com pressa. Log a gente lê duas vezes antes de apontar para alguém.
+intermissoes/saude/s05.rpy	128	developer_security	Primeiro eu anoto o que vi, do jeito que estava. Depois isso entra na revisão dos papéis de acesso.
+intermissoes/saude/s05.rpy	131	developer_security	Você já tinha visto isso de perto, então. Agora tem o log também.
+intermissoes/saude/s05.rpy	132	developer_security	Duas fontes dizendo a mesma coisa. Deixou de ser palpite.
+intermissoes/saude/s05.rpy	134	developer_security	Se um dia você passar pela recepção do ambulatório, repara. Sem julgar ninguém. Só repara.
+intermissoes/saude/s05.rpy	138	developer_security	Obrigado. Sozinho, eu ia passar a tarde achando que o relógio do servidor estava errado.
+intermissoes/saude/s05.rpy	153	saude_npc_recepcao	Ela está grávida, senhor. Gestante entra antes. Está escrito aqui, ó.
+intermissoes/saude/s05.rpy	158	doutora_2	Esse cartão já evitou muita briga. E muita injustiça também.
+intermissoes/saude/s05.rpy	161	doutora_2	Quem recaiu esta semana está por um fio. Se esperar duas horas na cadeira, vai embora e não volta.
+intermissoes/saude/s05.rpy	162	doutora_2	Quem veio pela primeira vez ainda tem a coragem do primeiro dia. Aguenta esperar um pouco.
+intermissoes/saude/s05.rpy	169	doutora_2	Antes do cartão, dependia de quem estava no balcão e de quem reclamava mais alto.
+intermissoes/saude/s05.rpy	170	doutora_2	Critério escrito é para ninguém decidir no humor do dia.
+intermissoes/saude/s05.rpy	172	doutora_2	Isso. Se o sistema ignorar o cartão, a Sônia imprime outra lista e ignora o sistema.
+intermissoes/saude/s05.rpy	176	saude_npc_recepcao	O cartão precisa continuar valendo quando eu saio. Se forem pôr na tela, lembrem disso.
+intermissoes/saude/s06.rpy	36	developer_project	Agora vira.
+intermissoes/saude/s06.rpy	38	developer_project	Sistema antigo. Teste só na mão, pela tela. Quarenta minutos para saber que quebrou.
+intermissoes/saude/s06.rpy	41	developer_project	O nosso não vai ser assim.
+intermissoes/saude/s06.rpy	54	doutora_2	Salvou ou não salvou?
+intermissoes/saude/s06.rpy	56	doutora_2	Se eu clicar em Salvar de novo, pode duplicar a consulta. Se eu não clicar, pode não ter salvado nada.
+intermissoes/saude/s06.rpy	60	doutora_2	Dez minutos. Ela veio de ônibus, de longe, e passou dez minutos me vendo ouvir musiquinha.
+intermissoes/saude/s06.rpy	62	doutora_2	Qualquer coisa que uma pessoa entenda.
+intermissoes/saude/s06.rpy	63	doutora_2	Salvou ou não. Se perdi alguma coisa, o quê. E o que eu faço agora. Só isso.
+intermissoes/saude/s06.rpy	66	doutora_2	Esse número eu já decorei. Aparece para tudo: rede, senha, impressora.
+intermissoes/saude/s06.rpy	67	doutora_2	Um erro que serve para tudo não diz nada.
+intermissoes/saude/s06.rpy	69	doutora_2	Na dúvida, eu anoto no papel e digito de novo à noite. O papel é o meu botão de desfazer.
+intermissoes/saude/s06.rpy	73	doutora_2	Escreve isso em letra grande. E manda para o [NOME_DEVELOPER_CODING] antes que ele invente outro código de erro.
+intermissoes/saude/s06.rpy	86	developer_security	Chegou ajuda. Pega a ponta dessa caixa, por favor. Devagar, que tem cabo por baixo.
+intermissoes/saude/s06.rpy	89	developer_security	Dois anos sem falhar. Toda noite, às onze, copia o banco inteiro para o outro prédio.
+intermissoes/saude/s06.rpy	92	developer_security	...
+intermissoes/saude/s06.rpy	93	developer_security	Boa pergunta.
+intermissoes/saude/s06.rpy	95	developer_security	Verde quer dizer que a cópia foi gravada. Não quer dizer que ela abre.
+intermissoes/saude/s06.rpy	96	developer_security	Backup que nunca foi restaurado é um arquivo que a gente torce para estar certo.
+intermissoes/saude/s06.rpy	99	developer_security	Restaurar o banco inteiro leva horas, e a homologação está ocupada com os testes de hoje.
+intermissoes/saude/s06.rpy	100	developer_security	Hoje não dá. Mas não vou fingir que não ouvi.
+intermissoes/saude/s06.rpy	102	developer_security	Tudo o que ninguém lembrou de incluir. O backup copia o que mandaram copiar, não o que a gente precisa.
+intermissoes/saude/s06.rpy	104	developer_security	Escrevi. Assim não fica só na minha cabeça.
+intermissoes/saude/s06.rpy	108	developer_security	Obrigado, [player_name]. Arrumar sala de servidor é a parte do trabalho que ninguém vê.
+intermissoes/saude/s07.rpy	26	developer_test	Olha isso. Teste de resistência no cadastro: um robô cadastrando paciente sem parar, quarenta e oito horas seguidas.
+intermissoes/saude/s07.rpy	27	developer_test	Só que ele nunca passa da madrugada. Três da manhã, morre. Ontem, anteontem, hoje.
+intermissoes/saude/s07.rpy	29	developer_test	Nada. Nenhum erro. Parece que alguém puxou a tomada.
+intermissoes/saude/s07.rpy	32	developer_test	Ali. 'Rotina de manutenção: reinício agendado.' Toda madrugada. Desde... desde sempre.
+intermissoes/saude/s07.rpy	33	developer_test	Alguém criou isso para o servidor não ficar lento e esqueceu de avisar o resto do mundo.
+intermissoes/saude/s07.rpy	35	developer_test	...
+intermissoes/saude/s07.rpy	36	developer_test	Então a gente nunca testou o sistema por mais de um dia.
+intermissoes/saude/s07.rpy	37	developer_test	E produção não reinicia de madrugada. Produção fica ligada semanas.
+intermissoes/saude/s07.rpy	39	developer_test	Se tiver alguma coisa crescendo devagar, memória, conexão aberta, arquivo temporário, o reinício esconde. Todo dia ele limpa a sujeira antes de alguém ver.
+intermissoes/saude/s07.rpy	42	developer_test	Pedido feito. Prioridade alta, para a semana do deploy. Se demorar, eu fico de olho na memória na mão mesmo.
+intermissoes/saude/s07.rpy	44	developer_test	Espera. É a mesma rotina que o [NOME_DEVELOPER_CODING] achou. Ninguém desligou.
+intermissoes/saude/s07.rpy	45	developer_test	Achar o problema não adianta se ninguém fica com ele. Desta vez eu ponho meu nome no pedido.
+intermissoes/saude/s07.rpy	48	developer_test	Valeu, [player_name]. Sozinho eu ia passar a tarde mexendo na configuração do robô, achando que o problema era ele.
+intermissoes/saude/s07.rpy	49	developer_test	Usuário não lê manual. Pelo visto, servidor também não.
+intermissoes/saude/s07.rpy	62	developer_security	Voltou para o subsolo, [player_name]? Senta. Hoje eu aceito ajuda e aceito cobrança.
+intermissoes/saude/s07.rpy	64	developer_security	Não. A semana passada virou a semana do código. Esta virou a semana dos testes.
+intermissoes/saude/s07.rpy	65	developer_security	O painel continua verde. E eu continuo sem saber se ele está dizendo a verdade.
+intermissoes/saude/s07.rpy	67	developer_security	Chegou na hora. O servidor novo vem amanhã e este rack está uma bagunça.
+intermissoes/saude/s07.rpy	69	developer_security	Dois anos sem falhar. É a única coisa nesta sala que nunca me deu trabalho.
+intermissoes/saude/s07.rpy	72	developer_security	...
+intermissoes/saude/s07.rpy	74	developer_security	Verde quer dizer que o arquivo foi gravado. Não quer dizer que ele abre.
+intermissoes/saude/s07.rpy	75	developer_security	Backup que nunca foi restaurado é um arquivo que a gente torce para estar certo.
+intermissoes/saude/s07.rpy	79	developer_security	Etiqueta parece bobagem. Às três da manhã, com o sistema fora do ar, é o que separa o cabo certo do errado.
+intermissoes/saude/s07.rpy	80	developer_security	Em incidente ninguém lembra de nada. A gente só segue o que estava escrito antes.
+intermissoes/saude/s07.rpy	82	developer_security	Três noites lendo log de acesso. Eu já não confio nem no meu relógio.
+intermissoes/saude/s07.rpy	84	developer_security	Semana que vem, sem falta.
+intermissoes/saude/s07.rpy	96	developer_management	Se o deploy da semana que vem der errado, quem decide voltar? E em quanto tempo?
+intermissoes/saude/s07.rpy	97	developer_project	...
+intermissoes/saude/s07.rpy	98	developer_management	Pois é. Ninguém sabe. Nem eu.
+intermissoes/saude/s07.rpy	100	developer_project	Os dados. Paciente cadastrado no dia do deploy não pode sumir na volta.
+intermissoes/saude/s07.rpy	101	developer_management	Quinze minutos de problema sem solução à vista, e a gente volta. Quem decide sou eu. Se eu não atender, o [NOME_DEVELOPER_PROJECT].
+intermissoes/saude/s07.rpy	105	developer_management	Antes do deploy, a gente ensaia a volta em homologação. Rollback que nunca foi testado é só uma esperança.
+intermissoes/saude/s07.rpy	118	doutora_1	Pode sentar, [player_name]. Só não repara: é planilha de pesquisa. A parte chata da ciência.
+intermissoes/saude/s07.rpy	120	doutora_1	Me pediram 'dados anonimizados'. Então eu apago os nomes.
+intermissoes/saude/s07.rpy	124	doutora_1	Pronto. Sem nome, sem CPF. Agora posso mandar.
+intermissoes/saude/s07.rpy	128	doutora_1	...
+intermissoes/saude/s07.rpy	130	doutora_1	Nossa. Eu ia mandar isso hoje.
+intermissoes/saude/s07.rpy	131	doutora_1	Sabe que ninguém nunca me explicou o que 'anonimizar' quer dizer na prática? Todo mundo fala. Ninguém mostra.
+intermissoes/saude/s07.rpy	133	doutora_1	Faixa de idade serve para a pesquisa. Ninguém precisa saber o dia do aniversário de ninguém.
+intermissoes/saude/s07.rpy	136	doutora_1	Obrigada, [player_name]. E obrigada por falar com jeito. Detesto quando apontam erro como se fosse crime.
+intermissoes/saude/s07.rpy	148	doutora_1	[player_name], me ajuda numa coisa. Depois da entrega, eu vou apresentar o sistema para as colegas do Instituto.
+intermissoes/saude/s07.rpy	149	doutora_1	São doze médicas, meia hora de reunião e nenhuma paciência para slide.
+intermissoes/saude/s07.rpy	150	doutora_1	Se eu não consigo explicar em uma frase, as minhas colegas não vão usar.
+intermissoes/saude/s07.rpy	152	doutora_1	Então me diz: em uma frase, o que muda para elas?
+intermissoes/saude/s07.rpy	155	doutora_1	Essa a [NOME_DOUTORA_2] vai contar com lágrimas nos olhos. Todo mundo aqui já perdeu um formulário.
+intermissoes/saude/s07.rpy	157	doutora_1	Essa é a minha. Dois dias conferindo ficha de papel por causa de um número. Nunca mais.
+intermissoes/saude/s07.rpy	159	doutora_1	Bonito. Mas médica não se convence com 'ouvimos vocês'. Médica se convence com o que economiza tempo.
+intermissoes/saude/s07.rpy	160	doutora_1	Me dá um exemplo, que a frase vem junto.
+intermissoes/saude/s07.rpy	162	doutora_1	Vou começar com uma história, não com a tela. Aprendi com vocês na entrevista: caso real rende.
+intermissoes/saude/s07.rpy	164	doutora_1	Depois eu mostro um botão. Um só.
+intermissoes/saude/s07.rpy	181	developer_security	Vou ao Instituto agora. Combinei com a Sônia, da recepção, de simular uma hora sem sistema. Quer ver o começo?
+intermissoes/saude/s07.rpy	187	developer_security	Tudo bem. O papel eu trago de volta e te mostro.
+intermissoes/saude/s07.rpy	201	developer_security	O sistema caiu. É de mentira, pode respirar. Quem é o próximo da fila?
+intermissoes/saude/s07.rpy	204	saude_npc_recepcao	O próximo é o seu Antônio, retorno das quatro. Eu sei porque eu imprimi a agenda hoje cedo. Isso vale?
+intermissoes/saude/s07.rpy	205	developer_security	Isso é a resposta certa. Todo dia, antes de abrir, a agenda no papel.
+intermissoes/saude/s07.rpy	207	saude_npc_recepcao	E depois? Quem passa isso para o sistema?
+intermissoes/saude/s07.rpy	210	developer_security	Boa pergunta. Não estava escrito. [player_name], quem devia ser?
+intermissoes/saude/s07.rpy	214	developer_security	Agora está escrito.
+intermissoes/saude/s07.rpy	216	developer_security	Pode ser. Mas outra pessoa confere, senão eu não durmo.
+intermissoes/saude/s07.rpy	218	saude_npc_recepcao	Então deixa a pasta aqui. Se cair de verdade, eu já sei onde ela mora.
+intermissoes/saude/s07.rpy	220	developer_security	Um dia cai. Defeito, ataque, falta de luz. O paciente continua chegando igual.
+intermissoes/saude/s08.rpy	11	developer_management	A apresentação está pronta. Até o almoço, cada um faz o que precisa.
+intermissoes/saude/s08.rpy	13	developer_management	E quem estiver no limite: hoje não precisa provar nada.
+intermissoes/saude/s08.rpy	25	developer_requirements	Último dia. Eu sempre faço a mesma pergunta para quem passa por aqui.
+intermissoes/saude/s08.rpy	27	developer_requirements	O que você leva destas oito semanas? Uma coisa só.
+intermissoes/saude/s08.rpy	31	developer_requirements	A entrevista com as doutoras, lembra? O roteiro tinha um monte de perguntas, e o que salvou a gente foi uma história de plantão.
+intermissoes/saude/s08.rpy	32	developer_requirements	A lista de funções a pessoa inventa na hora. A história ela viveu.
+intermissoes/saude/s08.rpy	35	developer_requirements	Essa me deixa orgulhosa. No começo, 'o cadastro deve ser prático' ia direto para o documento.
+intermissoes/saude/s08.rpy	36	developer_requirements	Se ninguém consegue testar, ninguém consegue cobrar. Nem a gente de nós mesmos.
+intermissoes/saude/s08.rpy	39	developer_requirements	E toda vez que alguém do time travou, você estava por perto. Isso também conta.
+intermissoes/saude/s08.rpy	40	developer_requirements	Requisito bom nunca é de uma pessoa só. É de quem perguntou, de quem respondeu e de quem testou.
+intermissoes/saude/s08.rpy	42	developer_requirements	Toma. Comprei dois na papelaria da esquina, e esse ficou sobrando.
+intermissoes/saude/s08.rpy	45	developer_requirements	Foi a primeira coisa que me ensinaram, num suporte por telefone, muito antes de eu saber o que era requisito.
+intermissoes/saude/s08.rpy	46	developer_requirements	O resumo perde a dor. 'O sistema apresentou instabilidade' não é a mesma coisa que 'eu perdi tudo'.
+intermissoes/saude/s08.rpy	48	developer_requirements	Agora vai. Hoje à tarde as doutoras vão falar, e você vai querer anotar cada palavra.
+intermissoes/saude/s08.rpy	59	doutora_2	Chegou na hora certa! Primeiro paciente da manhã no sistema novo. Paciente de verdade, não o [NOME_DEVELOPER_TEST] fingindo que tem sessenta anos.
+intermissoes/saude/s08.rpy	62	doutora_2	Olha só. Antes eu folheava três fichas para saber isso.
+intermissoes/saude/s08.rpy	66	doutora_2	Tudo bem. A gente volta nela outro dia.
+intermissoes/saude/s08.rpy	70	doutora_2	Opa. Quase.
+intermissoes/saude/s08.rpy	73	doutora_2	E aí? O que você viu?
+intermissoes/saude/s08.rpy	76	doutora_2	O botão eu nem ia lembrar de falar. Ia só reclamar baixinho daqui a um mês.
+intermissoes/saude/s08.rpy	78	doutora_2	Na entrevista você ouviu como deveria ser. Hoje viu como é.

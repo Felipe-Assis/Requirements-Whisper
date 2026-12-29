@@ -198,12 +198,12 @@ function montaVivo7(el){const id=el.dataset.vivo7,cf=CENA[id];if(!cf||el.dataset
  <div class="v7ct"><div class="v7g v7mo" role="group" aria-label="Momento da história"><span class="v7r">Momento</span>${cf.mom.map((m,i)=>`<button type="button" data-k="mom" data-i="${i}">${m.n}</button>`).join('')}</div></div>
  <div class="v7ct"><div class="v7g" role="group" aria-label="Hora do dia"><span class="v7r">Hora</span><button type="button" data-k="hora" data-i="0">De tarde</button><button type="button" data-k="hora" data-i="1">De noite</button></div>
   <div class="v7g" role="group" aria-label="Direção da luz"><span class="v7r">Luz</span><button type="button" data-k="luz" data-i="1">Como na rodada 6</button><button type="button" data-k="luz" data-i="0">Para a frente</button></div>
-  <label>Força da luz <input type="range" min="0" max="200" step="5" value="100" data-k="forca"><output>100%</output></label></div>
+  <label>Força da luz <input type="range" min="0" max="200" step="5" value="${100*(window.FORCA_LUZ||1)}" data-k="forca"><output>${100*(window.FORCA_LUZ||1)}%</output></label></div>
  <div class="v7ct"><button type="button" data-k="mov"></button><button type="button" data-k="esc">Mostrar uma escolha</button><label>Chegar perto de <select data-k="perto"><option value="">a sala inteira</option>${lugares.map(k=>`<option value="${k}">${cf.lugar[k][0]}</option>`).join('')}</select></label>
   <button type="button" data-k="puro" aria-pressed="false">Ver a arte do jogo, sem nada por cima</button><button type="button" data-k="apaga" aria-pressed="false">Só as telas acesas (a arte escurecida)</button><button type="button" data-k="cheia">Tela cheia</button></div>
  <details class="v7l"><summary>O que cada tela mostra neste momento</summary><ul></ul></details>`;
  const palco=el.querySelector('.v7p'),cv=el.querySelector('canvas'),b=k=>el.querySelectorAll(`[data-k="${k}"]`);
- const S={id,mom:0,hora:cf.hora,no:cf.hora,velha:0,forca:1,mov:!quieto.matches,vel:quieto.matches?0:1,esc:0,puro:0,apaga:0,ap:0,alvo:cf.cam.slice(),cam:cf.cam.slice(),vis:false,ok:false,suja:1,nq:0,t:[]};VIVO7[id]=S;let gl,u,D,at,cg,mini,mg,atW,atH;
+ const S={id,mom:0,hora:cf.hora,no:cf.hora,velha:0,forca:window.FORCA_LUZ||1,mov:!quieto.matches,vel:quieto.matches?0:1,esc:0,puro:0,apaga:0,ap:0,alvo:cf.cam.slice(),cam:cf.cam.slice(),vis:false,ok:false,suja:1,nq:0,t:[]};VIVO7[id]=S;let gl,u,D,at,cg,mini,mg,atW,atH;
  /* tempo de cada tela: começa em ponto diferente e anda em passo diferente, para nunca trocarem juntas */
  function troca(prim){const M=cf.mom[S.mom].t;D.ids.forEach((k,i)=>{const L=le(M[k]||'-'),j=.5+rnd(i*3+1)*1.1,s={L,i:0,n:0,x:0,f:0,s:i*5+S.mom*3,ri:.86+rnd(i+20)*.34,espera:prim||!S.mov||S.esc?0:.15+rnd(i*7+S.mom)*1.5,k,novo:1};
    if(L.length)inicia(s,0,Math.floor(rnd(i*11+S.mom)*7)+2);const v=S.t[i];if(v&&s.espera){v.vem=s}else{S.t[i]=s;s.lig=v?v.lig:0;s.cor=v?v.cor:[0,0,0]}if(!S.t[i].cor){S.t[i].cor=[0,0,0]}});S.suja=1}

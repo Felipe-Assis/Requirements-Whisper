@@ -1,0 +1,457 @@
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 20, "depois": "Antes de tudo, uma pergunta importante: o seu crachá definitivo chegou?"}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 22, "depois": "Então já posso te contar a história da Tia Neide. Essa a gente só conta para quem tem crachá definitivo."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 23, "depois": "A parte do ar-condicionado talvez alguém tenha te contado. Hoje eu conto a outra metade: quem batizou."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 24, "depois": "Em 2008 a equipe tinha dois DBAs, que andavam de camiseta preta no inverno e no verão."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 25, "depois": "Um deles chamava todo mundo da limpeza de tia, e a dona Neide era a favorita dele."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 26, "depois": "Quando a gente descobriu que era ela que desligava o ar às três, ele nem ficou bravo. Fez um cartaz e deu o nome dela para o servidor."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 27, "depois": "Ele dizia que as duas esquentavam, faziam barulho e nunca iam dormir antes da gente. A dona Neide adorou, pediu até foto!"}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 31, "depois": "Esta aqui viu o lançamento, com pão de queijo e o servidor caindo às onze da noite."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 33, "depois": "Viu a greve de 2013, com a fila de senha passando de três mil, e viu a reescrita de 2016 nascer e ser cancelada catorze meses depois."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 34, "depois": "Procura isso no manual para você ver. Só tem aqui."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 39, "depois": "Do mesmo jeito que você fez com o [NOME_CO_SOLICITANTE] na entrevista: pede para a pessoa contar um episódio."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 40, "depois": "Se você me pergunta 'quando foi a última vez que isso aconteceu?', eu lembro a data, o nome, até o cheiro da sala."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 41, "depois": "Agora, se me pergunta 'como funciona a rotina?', eu te dou o manual. E o manual mente, você já viu."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 42, "depois": "Então me pergunta o porquê. O que a rotina faz você acha no banco."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 44, "depois": "Fechado! Mas aí eu vou ter que falar menos essa frase, senão não tem caderno que chegue."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 64, "depois": "Achei! Eu sabia que estava aqui. Isso aí tem história."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 69, "depois": "Isso é de 2014, quando o SGC saiu da Tia Neide e foi para o Oracle novo. Servidor grande, sala refrigerada, e ninguém desligava o ar."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 71, "depois": "Na migração, o DBA trocou a codificação do banco, que é o jeito de guardar cada letra, principalmente as que têm acento."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 72, "depois": "O que foi escrito depois ficou certo. Mas o que veio de antes, em alguns campos, passou pela conversão duas vezes."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 73, "depois": "Aí o 'ç' e o 'ã' viram dois rabiscos cada um, e o relatório parece escrito por um robô nervoso.", "nota": "a voz não diz os caracteres trocados; o exemplo já está na narração da linha 67. Na gravação: cê-cedilha e a com til"}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 76, "depois": "Porque ninguém lê chamado velho. Era o que se dizia na época."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 77, "depois": "Até o dia em que a auditoria leu."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 78, "depois": "Em 2017 pediram os chamados de uma filial, de 2010, e metade dos textos veio assim. Passei um fim de semana explicando acento para auditor!"}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 79, "depois": "Todo dado tem sotaque, sabia? O de 2008 fala até outra língua."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 82, "depois": "Isso mesmo. E além da codificação tem o formato de data, que aqui dentro já foi dia e mês e já foi mês e dia."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 83, "depois": "Tem campo reaproveitado, como o 'observação', que em 2012 virou 'número de patrimônio' porque ninguém quis pedir campo novo."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 84, "depois": "E tem valor mágico. Se você achar um chamado aberto em primeiro de janeiro de 1900, ninguém viajou no tempo. É que alguém não sabia a data."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 86, "depois": "Lembra da carga do histórico? São duzentas mil descrições, todas com sotaque, e algumas com três!"}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 89, "depois": "Guarda isso. Um dia alguém vai querer levar essas descrições para um lugar novo, e vai ser bom ter perguntado antes."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 92, "depois": "Fica com ele. Quando alguém duvidar, você mostra a folha."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 110, "depois": "Hoje o causo tem número. A [NOME_CO_QUALIDADE] me disse que você gosta de número."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 111, "depois": "Lembra da rotina das 72 h, que fecha sozinha chamado de senha sem resposta?"}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 112, "depois": "Em 2014, naquela migração dos acentos, o servidor novo veio no horário de Brasília, e a rotina passou a gravar o fechamento nesse horário."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 113, "depois": "Manaus está uma hora atrás da gente. O chamado abre às dez, no horário de lá, e 72 horas depois a rotina fecha e grava onze, no horário daqui."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 114, "depois": "Aí, no relatório das filiais do Norte, chamado de senha leva 73 horas. Uma hora a mais que a regra, sempre."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 117, "depois": "Em 2015 a supervisora de Manaus ligou reclamando que a equipe dela parecia mais lenta, e não era."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 118, "depois": "A gente olhou, entendeu e riu. Pôs o apelido de 'hora do Norte', e virou piada de corredor."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 120, "depois": "E ninguém registrou, nem por e-mail. Nem eu."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 121, "depois": "Depois que o bug ganha apelido, ninguém conserta mais."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 124, "depois": "Nem precisava consertar naquele dia. Ninguém morre por causa de uma hora a mais num relatório."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 125, "depois": "Mas precisava escrever o que acontece, desde quando, quem sofre com isso e quem decide."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 126, "depois": "Aí um dia alguém, com tempo e com teste, vai lá e decide. Sem o registro, quando a pessoa que lembra vai embora, acabou."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 135, "depois": "Enfim, me pergunta outra coisa, vai. Qualquer coisa, menos o RH."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 137, "depois": "E agora a hora do Norte tem prova! O teste de caracterização de vocês pegou a hora a mais."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 138, "depois": "Foram nove anos de piada, até um teste levar a sério."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 139, "depois": "Até março eu quero ver isso registrado direito. Depois quem decide é quem ficar."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 141, "depois": "Até março eu quero contar todos esses. Depois vai depender do caderno."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 159, "depois": "Março está aí, e eu quero começar pelo causo que mais me preocupa: a rotina das 72 h."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 161, "depois": "Na quarta depois da festa eu gravei o da Tia Neide com a [NOME_CO_QUALIDADE]. A gente riu muito."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 162, "depois": "Ficou divertido, mas na hora do aperto não ajuda ninguém."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 165, "depois": "Vinte e cinco anos de casa, e quase nada escrito. Não paro de pensar nisso desde a festa."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 166, "depois": "Chega de adiar. Quero começar hoje, e pelo que dá mais medo."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 168, "depois": "O causo a pessoa ouve e ri. Já a página tem que responder outra pergunta: o que eu faço com isso?"}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 171, "depois": "Ela fecha sozinha o chamado de senha que está há 72 horas sem resposta do solicitante. São uns trezentos por semana."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 173, "depois": "Em março de 2013, por causa da greve. A central estava pela metade, e a fila de senha tinha mais de três mil chamados. Escrevi numa quinta e subi na sexta."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 175, "depois": "No banco, com o nome TRG_FECHA_SENHA_72H. Roda num job às duas da manhã. Quem procurar na tela não acha.", "nota": "nome técnico: combinar a leitura antes de gravar"}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 177, "depois": "Faz poucas semanas, vocês decidiram que a rotina grava uma descrição padrão e que o autor aparece como 'sistema'. Escreve com a data."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 180, "depois": "A fila de senha volta a crescer. E o relatório mensal da diretoria conta esses fechamentos, então muda também."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 181, "depois": "E tem a hora do Norte: mexeu no horário da rotina, mexeu no relatório de Manaus."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 184, "depois": "Aqui eu pus o meu nome. Põe o seu logo embaixo, com a data."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 186, "depois": "Olha aí. Não tem graça nenhuma, mas agora ajuda."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 187, "depois": "Daqui a cinco anos alguém vai querer desligar essa rotina numa sexta à tarde, e a página vai dizer: espera, lê isto antes."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 188, "depois": "E vai dizer por quê. Quando a regra não tem motivo escrito, todo mundo tem medo de mexer. Ou mexe sem medo nenhum, que é pior."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 190, "depois": "Da próxima vez a gente olha o resto, tudo o que ainda só existe aqui dentro."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 208, "depois": "Hoje é o último da série, e eu quero fazer uma lista que me assusta: tudo o que hoje só eu sei."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 209, "depois": "Eu vou falando e você escreve, depois a gente organiza."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 211, "depois": "Primeiro, a rotina das 72 h. Essa já tem página, a gente fez."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 212, "depois": "Depois, o cálculo do SLA, com os feriados escritos à mão. Foi numa sexta à noite, em 2010, com o Carnaval contando como dia útil."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 213, "depois": "Tem a integração com o RH, que bloqueia o acesso de quem sai da empresa. Dessa ninguém lembra, até o dia em que ela para."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 214, "depois": "A réplica na Tia Neide, que alimenta pelo menos três relatórios. E eu não juro que são só três."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 215, "depois": "E os 14 relatórios. Tem um que vai para a diretoria todo dia primeiro."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 219, "depois": "Se a integração com o RH parar, ninguém bloqueia o acesso de quem saiu. Quem percebe é a auditoria, tarde demais. E acontece a cada desligamento."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 220, "depois": "Nos feriados, o que quebra é o prazo do SLA, e quem percebe é a [NOME_CO_SUPERVISORA], no relatório. Isso é uma vez por ano, na virada."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 221, "depois": "Se o relatório não sai, a diretoria fica sem reunião, e todo mundo percebe no dia primeiro. Esse é todo mês."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 222, "depois": "E se a Tia Neide parar, quebra um relatório ou outro. Quem é que percebe? Ninguém sabe, e esse é o problema."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 225, "depois": "A integração com o RH fica com o [NOME_CO_DEV]. Ele já leu o código e não fugiu!"}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 226, "depois": "Os relatórios e a réplica andam juntos, então vão os dois para a [NOME_CO_QUALIDADE]. Ela vai documentar até a cor da fonte."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 227, "depois": "As regras da central, com os feriados do SLA, vão para a [NOME_CO_MENTORA]. Ela começou na central, sabe onde dói."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 228, "depois": "E a página das 72 h fica com você, enquanto durar o estágio. Metade dela você já escreveu."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 229, "depois": "Eu reviso tudo até março, um assunto por semana, sem pressa e sem desculpa."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 231, "depois": "Quinhentas páginas não resolvem o fator ônibus, porque ninguém lê quinhentas páginas."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 232, "depois": "Assim resolve: o mais arriscado primeiro, e ninguém cuidando de nada sozinho."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 234, "depois": "Em 2008 o SGC era eu. Agora eu sou só um dos autores, e é melhor assim."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 236, "depois": "Março já não me assusta tanto."}
+{"a": "intermissoes/corporativo/mentoria.rpy", "n": 238, "depois": "E hoje à noite tem janela. Vamos ver como é que o nosso mapa se sai."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 16, "depois": "Vamos por partes. No mapa você vê quem está em cada lugar, o que dá para fazer lá e quanto tempo leva."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 18, "depois": "Não vai caber tudo, então você escolhe o que fica de fora. No projeto vai ser igualzinho."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 19, "depois": "A sua energia aparece embaixo do relógio. Ajudar alguém e estudar cansam, e descansando você recupera."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 21, "depois": "E se você parar para ver alguém usando o sistema no dia a dia, pode sair de lá com uma pista. Ela vai servir numa conversa mais para a frente."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 22, "depois": "Nada disso é obrigatório. O que você precisar aprender para o projeto a gente vê trabalhando."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 39, "depois": "Bora, senta aí! Se o [NOME_CO_LEGADO] perguntar, eu tava lendo documentação do Oracle."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 40, "depois": "Olha esse aqui: é um modelo que tenta adivinhar a fila da central de manhã. Ia ser lindo! Inútil, provavelmente, mas lindo."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 42, "depois": "O pato é pra eu explicar o código em voz alta. Às vezes ele acha o bug antes de mim."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 51, "depois": "Barulhenta, gelada e segurando dezesseis anos de chamado! Eu tenho respeito. Um pouco de medo também, mas respeito."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 63, "depois": "Sua máquina nova chegou, né? Então bora montar o ambiente. A gente faz em pair: eu digito e você pergunta."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 65, "depois": "Primeiro o acesso ao repositório, depois o banco de teste, e aí vem a parte divertida."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 67, "depois": "Esse é o Compasso, tudo com teste. Se alguém quebra alguma coisa, a tela fica vermelha antes do café esfriar."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 70, "depois": "Já aqui é que mora o mistério. É o código que conversa com o SGC, e quem escreveu metade disso já saiu da empresa."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 72, "depois": "Esse configura o acesso ao banco de teste, esse outro baixa as dependências, e esse..."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 76, "depois": "Peraí. Ela vem... Ih, ela vem de um arquivo que eu criei na minha máquina em março e nunca anotei no wiki!"}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 78, "depois": "Então todo mundo que chegou depois de mim passou uma tarde travado aqui, e ninguém reclamou."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 79, "depois": "Ou reclamaram baixinho, que é pior ainda."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 82, "depois": "Pronto, tá no wiki. Se não está registrado, não aconteceu, como diz a [NOME_CO_QUALIDADE]."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 84, "depois": "Viu por que eu prefiro pair? Eu digitando não ia reparar nisso nunca, e você achou só de perguntar."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 85, "depois": "Valeu, sério! Agora eu não preciso explicar esse erro pra próxima pessoa que chegar."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 104, "depois": "Meu tempo médio de atendimento tá em seis minutos e quarenta. Cada minuto a mais vira fila às nove da manhã."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 105, "depois": "Então eu só te peço uma coisa: traz pergunta boa. Já veio muita gente aqui com a tela pronta, perguntando se a gente gostou."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 108, "depois": "Quarta a gente conversa direito. Traz pergunta, e a solução pronta você deixa em casa, hein?"}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 119, "depois": "Pode, mas senta do lado do Paulo e não toca em nada. Hoje ele tá na fila de cobrança."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 120, "depois": "E não quero nome de ninguém no seu caderno, nem o dele nem o de quem liga."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 147, "depois": "Viu o post-it? Faz meses que ele marca isso, e eu nunca perguntei quanto dava."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 166, "depois": "Senta aqui. Você sobreviveu à primeira semana! O que ficou de dúvida?"}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 172, "depois": "Pode ser, e pode ser outra coisa. Vamos por partes: primeiro você me diz o que viu, depois o que acha."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 175, "depois": "Estou separando uns chamados de verdade para a gente ler na segunda. Sem dado pessoal, claro."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 179, "depois": "Se quiser adiantar alguma coisa, tem uma apostila velha de ITIL lá no arquivo. O melhor dela são as anotações a lápis na margem."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 219, "depois": "Chegou em boa hora, me empresta os seus olhos. Estou atrás de uma caixa de CDs com a etiqueta \\\"Renova 2016\\\"."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 220, "depois": "É o que sobrou da reescrita cancelada: código, ata, apresentação bonita. Tudo em CD, que em 2016 já era coisa de museu."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 224, "depois": "Deixa para lá. Nem sei o que eu ia fazer com ela. Acho que era saudade."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 226, "depois": "Ah, essa história é só com crachá definitivo. Regra é regra."}
+{"a": "intermissoes/corporativo/s01.rpy", "n": 227, "depois": "Isso aí tem história. A caixa sumida também, pelo jeito."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 15, "depois": "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 21, "depois": "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 37, "depois": "Opinião sincera: a moldura tá exagerada ou tá no ponto?"}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 40, "depois": "É verdade! Vou botar uma plaquinha embaixo, \\\"Patrimônio tombado\\\", e pedir pra [NOME_CO_QUALIDADE] registrar como ativo."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 42, "depois": "Sabe por que eu gosto daqui? Todo arquivo do SGC tem um mistério. Você abre achando que é só uma consulta e dá de cara com uma greve de 2013."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 43, "depois": "No Compasso tudo faz sentido. No SGC também, só que pra alguém que já saiu da empresa."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 46, "depois": "Patrimônio tombado! Hoje à noite eu te mando, pode esperar."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 59, "depois": "Foto de quadro branco some em duas semanas, e depois ninguém acha mais. Por isso eu passo a limpo."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 62, "depois": "Está aí, sim. O que fica fora hoje volta na próxima rodada. Se estiver registrado, volta com nome e motivo. Se não estiver, volta como briga."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 64, "depois": "Desejo eu também registro. Só não ponho data."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 67, "depois": "Fiz em 2019, depois de uma sexta em que uma mudança pequena zerou o relatório da diretoria. Foi para eu não esquecer de conferir tudo."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 69, "depois": "Agora eu tenho um checklist no pulso e fama de chata. Os dois itens estão marcados."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 84, "depois": "Aquele número de quarta não saiu da minha cabeça, então fui puxar o do ano passado."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 85, "depois": "Dezessete! De cada cem ligações, dezessete eram cobrança de andamento."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 86, "depois": "Dezoito esse ano, dezessete no ano passado. Coincidência é que não é."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 89, "depois": "Agora me diz uma coisa, com sinceridade: quanto tempo essa descrição vai custar a mais em cada chamado?"}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 92, "depois": "Gostei. Prefiro ouvir isso do que um número inventado."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 103, "depois": "Você chegou bem na troca de turno. É a pior hora do dia pra visita e a melhor pra aprender."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 104, "depois": "Fica aqui do meu lado. Hoje você vai ver a fila inteira, e não um atendente só."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 115, "depois": "Fim de turno, era disso que eu falava. Ninguém aqui é preguiçoso, a fila é que não acaba."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 116, "depois": "Ela tá aqui desde as oito. Se eu der bronca agora, amanhã ela digita um ponto em vez de três espaços, e não mudou nada."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 117, "depois": "Tem que ser rápido de escrever. Se levar um minuto no fim do turno, alguém vai pular."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 120, "depois": "Só uma coisa: o nome dela não vai pra lugar nenhum. Nem pro caderno, nem pra documento, nem pra conversa lá na TI."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 121, "depois": "Eu só deixei você ver porque confio que você vai olhar pro problema, e não vai apontar pra ela."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 144, "depois": "Fala! Vim deixar o notebook do Wellington na TI, de novo. Aí aproveitei o café, porque o da subestação é um crime."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 146, "depois": "A semana foi dura. Choveu na Baixada, alagou uma subestação, e eu passei a terça inteira com água na canela."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 147, "depois": "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo! Dessa vez eu nem liguei, vim pessoalmente."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 150, "depois": "E aí, quando é que eu vejo uma tela de verdade? De desenho no quadro eu não entendo quase nada."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 154, "depois": "Se for pra testar, me chama! Se for pra imaginar, chama a diretoria."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 179, "depois": "Pega um, que lanche de sexta é sagrado."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 180, "depois": "Me conta, o que mais te surpreendeu essa semana?"}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 185, "depois": "Eu também me surpreendi! Fazia anos que ela não olhava o relatório por esse lado."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 186, "depois": "Segunda a gente pega o caso do Wellington e põe numa frase só, que a equipe inteira leia do mesmo jeito."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 188, "depois": "Segunda a conversa vira especificação. Hoje, come."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 225, "depois": "Ainda pensando na figueira? Eu também. O [NOME_CO_DEV] me deixou com isso na cabeça."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 228, "depois": "Eu vi a reescrita de 2016 morrer. A tecnologia nem era o problema. O que matou foi regra que ninguém tinha escrito."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 229, "depois": "Toda semana alguém achava mais uma: feriado no código, rotina de madrugada, campo que guardava duas coisas. E cada uma custava um mês."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 232, "depois": "Por isso eu fico feliz quando alguém pergunta antes de apagar, como vocês fizeram com a rotina das 72 h."}
+{"a": "intermissoes/corporativo/s02.rpy", "n": 234, "depois": "Se achar uma regra esquisita, antes de tirar, pergunta o que aconteceu na época."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 14, "depois": "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 20, "depois": "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 38, "depois": "Senta aqui. Ontem foram quatro horas de inspeção! Como você saiu de lá?"}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 40, "depois": "Li o seu texto sobre reabrir chamado, e tem coisa boa ali."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 42, "depois": "Mas quem vai dizer se está claro é o [NOME_CO_SOLICITANTE]. Semana que vem ele lê e conta para a gente o que entendeu."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 43, "depois": "Se ele entender o mesmo que você, ótimo. E se entender outra coisa, melhor ainda, porque a gente descobre antes de a tela ficar pronta."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 46, "depois": "O seu texto sobre reabrir chamado ficou pendente, e tudo bem."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 47, "depois": "A pendência está anotada no seu nome, com o assunto. Assim ninguém esquece."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 50, "depois": "Ninguém acerta requisito de primeira. A gente escreve, alguém lê, a gente escreve de novo."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 51, "depois": "Terça tem reunião de arquitetura, para decidir como o Compasso vai conversar com o SGC."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 53, "depois": "E já vou avisando que o [NOME_CO_DEV] vem com slide."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 68, "depois": "Que bom que você apareceu. É sobre a rotina das 72 h."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 69, "depois": "Eu respondi correndo, pelo chat, no meio da tarde. Depois passei a noite inteira pensando se tinha decidido certo."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 71, "depois": "E decidi que sim. Sem a rotina, a minha fila de senha explode. E com a frase padrão e o \\\"sistema\\\" na trilha, a auditoria entende."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 73, "depois": "Só que a minha equipe vai precisar de um treinamento curto, de quinze minutos, na troca de turno, com exemplo na tela."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 74, "depois": "Senão vão achar que foi um colega que fechou, e vêm me perguntar quem foi."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 76, "depois": "E olha, gostei que me perguntaram antes de decidir. Isso é raro."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 91, "depois": "Fala! O [NOME_CO_DEV] me mandou um print da tela nova, e eu mandei na hora pro Wellington."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 94, "depois": "Ele olhou dois segundos e já perguntou: e se não resolver de novo?"}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 95, "depois": "Nem falou da cor, do tamanho da letra, foi direto no botão de reabrir. Ele quer saber o que acontece depois que aperta. A solução velha some? Tem que explicar por quê?"}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 98, "depois": "Olha só! Então vocês já tavam pensando nisso antes de ele perguntar."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 99, "depois": "É por isso que eu gosto de ver a tela. No quadro eu concordo com tudo, e só na tela eu vejo o que falta."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 101, "depois": "Quando der pra testar a reabertura, me avisa, que o Wellington vira testador oficial!"}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 115, "depois": "É a primeira vez que alguém de campo pede pra ver isso aqui. Senta. Headset no ouvido e boca fechada."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 124, "depois": "É a terceira vez hoje, e a tarde nem acabou."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 130, "depois": "Eu só via o meu lado, né? Eu ligo, alguém atende, demora... Nunca pensei que tinha essa fila toda do outro lado."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 134, "depois": "Vamos fazer o seguinte: quando a VPN cair, meu técnico escreve no chamado o que já tentou, antes de ligar."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 136, "depois": "E quando a gente resolver, escreve o que fez. Aí ninguém precisa ligar de novo pra perguntar."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 138, "depois": "Gostei. Vou colar isso no painel!"}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 157, "depois": "Tô ensaiando a apresentação de terça, a dos microsserviços. Olha esse primeiro slide e fala que não arrepiou!"}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 160, "depois": "Agora fala sério: o [NOME_CO_LEGADO] vai acabar comigo, não vai?"}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 162, "depois": "Porque eu já sei a primeira pergunta dele: \\\"e a rotina das 72 h, vai pra qual caixinha?\\\""}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 163, "depois": "Slide bonito eu tenho, só não tenho resposta pro [NOME_CO_LEGADO]."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 167, "depois": "Tudo bem, tudo bem. Mas o foguete fica! O foguete é inegociável."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 193, "depois": "O [NOME_CO_DEV] passou aqui faz dez minutos e reclamou do avatar 3D. Registrei a reclamação com prioridade baixa, como prometido."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 195, "depois": "Sabe que eu gosto dele? Ele vive testando os limites do documento, e alguém tem que testar."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 199, "depois": "É de 2019. Uma mudança pequena, numa sexta, zerou o relatório da diretoria. Desde então eu prefiro incomodar na quinta a ver alguém trabalhando no sábado."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 200, "depois": "Quando a mudança é mal planejada, quem perde a madrugada é outra pessoa. Geralmente alguém que nem opinou."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 202, "depois": "Eu sou chata na quinta para ninguém chorar no sábado. É o meu acordo comigo mesma."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 242, "depois": "Tem meia hora para um PL/SQL? Senta aí, que a rotina das 72 h merece."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 245, "depois": "Isso é de março de 2013. A central em greve, a fila de senha passando de três mil, e eu escrevendo isso numa quinta à noite."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 246, "depois": "Olha a linha doze: setenta e duas horas. O que ela faz está aí. Quem pediu, o que a gente discutiu, o que ficou de fora, disso o código não fala."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 250, "depois": "Então aproveita e pergunta, enquanto eu ainda lembro."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 255, "depois": "É do lançamento do SGC, em 2008. Achei no armário. Repara no cabelo, eu também tinha!"}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 257, "depois": "Depois eu te mando. Tem gente aí que vai ficar brava se eu mostrar sem avisar."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 259, "depois": "Cada um nessa foto sabia um pedaço do sistema. Hoje tem pedaço que só existe na minha cabeça."}
+{"a": "intermissoes/corporativo/s03.rpy", "n": 260, "depois": "Então vai perguntando, enquanto eu ainda lembro."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 18, "depois": "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 24, "depois": "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 36, "depois": "Não repara, é papelada do RH. Coisa chata."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 37, "depois": "Senta aí. A reunião de terça foi boa, hein? Até a figueira mata-pau ganhou nome técnico."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 39, "depois": "Em 2016 a gente chamava de reescrita e prometia entregar tudo num sábado. No fim foram catorze meses e uma caixa de CDs no arquivo."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 42, "depois": "Bonito, de verdade. Ele desenha melhor do que eu."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 43, "depois": "Só que o desenho não mostra o que está pendurado no sistema. Disso sabe quem já foi acordado por ele às 3h da manhã."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 47, "depois": "Às quatro eu tenho diretoria. Se eu não voltar, a caneca fica para a Tia Neide."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 62, "depois": "Fiquei sabendo da reunião de terça. Vai ter uma tabela que guarda quem mudou o quê, e ninguém consegue apagar. É isso mesmo?"}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 67, "depois": "Foi uma semana inteira cruzando e-mail, print e memória de atendente pra conseguir explicar chamado fechado."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 69, "depois": "Agora, essa trilha tem que dar pra ler sem ser da TI. A auditoria vai ler, eu vou ler, a Neusa vai ler."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 70, "depois": "Se eu precisar de alguém do lado pra traduzir código, não me serve."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 73, "depois": "São catorze abas! Se essa trilha funcionar, eu apago essa planilha com o maior prazer."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 88, "depois": "Hoje eu tô com sete atendentes pra catorze posições. Repara no painel."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 94, "depois": "Então segura até o próximo. A Neusa vai primeiro, que ela já tá na terceira de senha seguida."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 98, "depois": "Ninguém teve que correr mais. Eu só mudei quem senta onde, e a que horas."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 99, "depois": "Quando o Compasso entrar, eu quero ver se ele me ajuda nisso ou se vai ser só mais uma aba pra abrir."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 100, "depois": "É na hora do almoço que o SLA mostra quem planejou e quem só torceu pra dar certo."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 118, "depois": "O [NOME_CO_DEV] já marcou uma conversa com o jurídico sobre o WhatsApp. É a primeira vez que ele pede reunião antes de abrir o editor!"}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 119, "depois": "E o [NOME_CO_SOLICITANTE] avisou a equipe dele que vai ter piloto. Agora a gente tem que cumprir o combinado."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 121, "depois": "O [NOME_CO_SOLICITANTE] respondeu o acordo de terça com um joinha, e hoje cedo já perguntou quando começa a próxima rodada."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 122, "depois": "É um bom sinal. Se ele está pensando na próxima, é porque aceitou esta."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 123, "depois": "E você, o que achou de conduzir aquela conversa?"}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 127, "depois": "Eu aprendi isso do outro lado, quando era atendente na central. Tudo o que a gente pedia, a TI dizia que não dava, e ninguém explicava por quê."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 128, "depois": "Um dia um analista apareceu com uma folha e mostrou: para caber o pedido de vocês, sai isso e isso. Foi a primeira vez que a central aceitou esperar."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 131, "depois": "Se você só disser que não cabe, a conversa acaba ali. Mostra o que teria que sair e vê se eles concordam."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 142, "depois": "Já abri a RFC do Compasso. Por enquanto só preenchi o título, mas é um começo."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 143, "depois": "Semana que vem é só calendário: janela, CAB, quem fica de plantão. Eu chamo de semana da unha roída."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 147, "depois": "Pelo fim. A primeira coisa que o CAB lê é o plano de volta, e se não tiver, ninguém lê o resto."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 148, "depois": "Depois vem o impacto: quem usa, em que tabela mexe, o que para se der errado. Dizer o que muda é a parte fácil, isso todo mundo escreve."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 150, "depois": "RFC é igual a mala de viagem, você só descobre o que esqueceu quando já está longe."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 168, "depois": "Senta aí! Tô almoçando atrasado, mas é o melhor horário, não tem ninguém na fila do bufê."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 171, "depois": "Tô lendo as regras do provedor. Tem mais termo de uso do que código, o jurídico vai se divertir!"}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 173, "depois": "Vou ser sincero, eu ainda sinto falta da reescrita. Pô, eu já tinha dado nome pra cada serviço!"}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 174, "depois": "Mas pensei nisso a semana toda, e talvez dê pra chegar nos serviços pela figueira do [NOME_CO_LEGADO], um pedaço de cada vez. Um não precisa matar o outro."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 178, "depois": "Traduzir estado. O SGC fala código 3 e o Compasso fala Em atendimento. Parece bobo, mas metade dos bugs mora ali."}
+{"a": "intermissoes/corporativo/s04.rpy", "n": 179, "depois": "Perdi a reescrita e ganhei um tradutor. E o nome é camada anticorrupção, parece até série policial!"}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 19, "depois": "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 25, "depois": "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 40, "depois": "Opa, que cara de quem dormiu pouco! Pega o meu café, que eu já tomei três."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 41, "depois": "Dois vírgula sete por cento. Esse número não sai da minha cabeça."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 42, "depois": "Quarta, quando a validação acusou os acentos quebrados, eu jurava que o erro era meu. Fiquei uma hora caçando."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 44, "depois": "E era um bug de 2014! Mas o script é meu, então quem tem que tratar sou eu."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 47, "depois": "Agora ele confere cada descrição antes de gravar. Se achar caractere estranho, separa e avisa, não engole mais calado."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 48, "depois": "A minha primeira RFC voltou três vezes, sabia? Primeiro faltava o impacto, depois o responsável, depois o plano de volta."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 50, "depois": "Dessa vez a [NOME_CO_QUALIDADE] devolveu só com dois comentários pequenos. Pra mim isso é medalha!"}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 67, "depois": "São os modelos de descrição. Eu pedi na entrevista e acabei escrevendo eu mesma, porque quem tá na central é que sabe o que cabe."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 68, "depois": "Me faz um favor: lê esse aqui em voz alta, como se fosse atendente, com cliente na linha."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 73, "depois": "Neusa, corta esse \\\"prezado colaborador\\\"! Ninguém fala assim com a fila cheia."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 77, "depois": "Agora sim, Neusa! Dá pra ler de um fôlego só."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 89, "depois": "Fala! Olha isso aqui. O Wellington pegou aquele print do Compasso e mostrou pra dois colegas lá na base."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 90, "depois": "Um perguntou se dava pra ver quem atendeu, e dava. O outro quis saber o que fazer se o problema voltasse, aí eu mostrei o Reabrir."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 95, "depois": "Piloto já tá bom demais. Meu pessoal vai ser o primeiro a apanhar do sistema novo, mas melhor a gente do que a central inteira."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 97, "depois": "E o WhatsApp? Eu sei que ficou pra depois, mas toda segunda o meu pessoal me pergunta."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 99, "depois": "Tá certo, melhor esperar. Data inventada eu já ouvi bastante."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 101, "depois": "Se não der agora, me explica por quê, que eu passo pro meu pessoal."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 116, "depois": "Hoje é teste de verdade, com a fila andando e o modelo no papel. Ela atende e eu marco o tempo."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 118, "depois": "Quarenta e um segundos só na descrição. Tudo bem, é a primeira vez."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 120, "depois": "Trinta e dois. Melhorou."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 126, "depois": "Vinte e três segundos! Cabe no meu TMA."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 127, "depois": "Viu só? Na minha mesa eu achava que o modelo tava pronto. Ele só ficou bom agora, na terceira ligação, na mão dela."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 129, "depois": "Segunda eu passo pro [NOME_CO_DEV] a versão da Neusa. A minha pode jogar fora."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 143, "depois": "Que semana cheia! Foi calendário, capacidade, RFC, ensaio... Como é que você está?"}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 147, "depois": "Eu vi que você cortou o tema de cores sem dó."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 148, "depois": "Muita gente fica com o item bonito porque dá pena de cortar. Você olhou para o problema do [NOME_CO_SOLICITANTE] e decidiu por ele."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 153, "depois": "Vamos por partes, então: primeiro o problema que apareceu na entrevista, depois o item que resolve. Nessa ordem fica mais fácil escolher."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 155, "depois": "Sempre vai ter mais pedido do que gente. Com o plano, pelo menos, todo mundo sabe o que ficou de fora."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 157, "depois": "Semana que vem você mexe no fechamento. Pergunta bastante para o [NOME_CO_LEGADO], que ele gosta mais do que admite."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 171, "depois": "Março está chegando rápido. Mais rápido que RFC no CAB, pelo menos."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 173, "depois": "Quarta eu gravei o primeiro causo, o da Tia Neide, claro. A [NOME_CO_QUALIDADE] levou o gravador e criou a página no wiki."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 175, "depois": "Ontem eu ouvi de novo. Ficou divertido e meio inútil, porque quem ouvir não vai saber o que fazer com aquilo."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 179, "depois": "Desde a festa eu ando pensando em como guardar o que eu sei. Está tudo aqui, ó, na cabeça e nessas caixas."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 180, "depois": "Se eu escrever um documento gigante, ninguém lê. Se eu gravar vídeo, ninguém acha depois."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 181, "depois": "O jeito certo eu ainda não sei. Só sei que não dá para deixar para fevereiro."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 184, "depois": "Isso aí tem história. Aliás, tudo aqui tem. O difícil é saber qual eu conto primeiro."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 209, "depois": "Boas-vindas ao templo! Brincadeira, é só uma sala com uma mesa comprida e café ruim."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 210, "depois": "A RFC do Compasso só entra na quinta da semana 7. Hoje eu estou montando a pauta das outras."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 213, "depois": "São três tipos. Trocar a senha de um usuário de integração, por exemplo, é mudança padrão. O risco é baixo, e o passo a passo, aprovado uma vez, vale para as próximas."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 215, "depois": "A normal é o caso do Compasso: passa por aqui, com evidência, e espera a janela."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 216, "depois": "E a emergencial é quando o SGC cai às dez da manhã, e a correção precisa subir no mesmo dia para a central voltar a atender. Aí não dá para esperar quinta."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 218, "depois": "Mas é só para restaurar serviço. Estar com pressa não conta."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 220, "depois": "Toda semana alguém tenta, e toda semana eu devolvo. Registro como tentativa, prioridade baixa."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 231, "depois": "Antes de escrever como o Compasso vai controlar o acesso, eu quero ver como o SGC faz hoje. No sistema mesmo, não no manual."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 232, "depois": "Tem um usuário de teste na homologação, com perfil de atendente. Entra com ele e me mostra o que um atendente vê."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 235, "depois": "Agora abre um de outro setor. Pode ser da manutenção de campo."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 247, "depois": "Calma, primeiro escreve o que você viu: perfil, chamado, botão, endereço e resultado. Nessa ordem."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 248, "depois": "O que você acha que aconteceu a gente deixa para a semana de testes."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 251, "depois": "E agora chega. Você está piscando devagar demais, e anotação de quem não dormiu eu não aceito."}
+{"a": "intermissoes/corporativo/s05.rpy", "n": 254, "depois": "Obrigada pela ajuda. Se não está registrado, não aconteceu, e agora está."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 18, "depois": "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 24, "depois": "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 39, "depois": "Bora, senta! Tô montando o teste de carga: mil e quinhentos usuários de mentira abrindo a consulta ao mesmo tempo."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 41, "depois": "Ele roda semana que vem, de madrugada. Se eu rodar no expediente, a [NOME_CO_SUPERVISORA] me demite antes da [NOME_CO_QUALIDADE]."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 44, "depois": "E valeu de novo pela revisão de segunda! Eu tinha trancado a porta da frente e deixado a dos fundos aberta."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 45, "depois": "Se você não pega, a integração do SGC ia mandar chamado sem descrição direto pro Compasso. Imagina isso na frente do CAB!"}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 47, "depois": "E segunda, hein? A gente demorou, mas chegou lá junto. Eu também não vi a API na primeira olhada."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 48, "depois": "Ainda bem que tinha mais gente olhando. Um pergunta e o outro descobre."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 50, "depois": "Agora toda regra nova eu ponho nos dois lugares, na tela e no servidor, e com teste nos dois."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 52, "depois": "Porque botão desabilitado só tranca a porta da frente, e alguém sempre tenta a dos fundos."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 66, "depois": "Me ajuda numa coisa chata? Tenho que conferir a configuração da integração pros testes de segunda, e sozinho eu esqueço metade."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 67, "depois": "A credencial nova do Compasso já tá no cofre de segredos da homologação. Ninguém vê a senha, nem eu."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 68, "depois": "Falta ver se o build tá pegando tudo do lugar certo. Você lê e eu explico."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 72, "depois": "Peraí, peraí. Lê de novo."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 75, "depois": "Esse arquivo é do usuário de serviço do SGC. Sempre ficou aí, eu é que nunca abri. Nunca precisei."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 76, "depois": "Provisória de 2012! Ela é provisória há mais tempo do que eu tenho de carteira assinada."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 80, "depois": "É, tem razão. Se eu abrir, a história vira \\\"o [NOME_CO_DEV] viu a senha\\\". Se eu registrar, vira trabalho da equipe."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 84, "depois": "Então ninguém abre, ninguém copia e ninguém manda print. Segunda a gente vê isso com a [NOME_CO_QUALIDADE] de testemunha."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 86, "depois": "E depois disso vai descansar. Com sono, a pessoa acha uma coisa dessas e manda print no grupo errado. Já vi acontecer."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 88, "depois": "Agora bora ler o resto do script, porque se tinha um, pode ter dois."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 102, "depois": "O [NOME_CO_LEGADO] me contou da revisão de segunda: dois comentários, um causo e nenhuma nota. Ele revisa assim desde 2008."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 103, "depois": "E para você, como foi receber a revisão?"}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 107, "depois": "É que quem for ler esse nome daqui a uns anos não vai ter para quem perguntar. Ele sabe bem como é isso."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 108, "depois": "Semana que vem a [NOME_CO_QUALIDADE] traz o plano de testes. O que tem nele eu não vou contar."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 109, "depois": "Leva as perguntas que você já tem, que a gente começa por elas."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 111, "depois": "E não se chateia com comentário, agradece e corrige. Vale para quem revisa também."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 125, "depois": "Aprovados, os três modelos! A equipe votou ontem e a Neusa ganhou, ficou a versão dela."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 128, "depois": "Agora quem pergunta sou eu: quanto o Compasso vai somar no meu TMA? E não me responde \\\"pouco\\\"."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 130, "depois": "Semana passada a Neusa fez em vinte e poucos segundos, e isso eu aguento. Mas quero ver com a fila cheia, não com o andar vazio."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 133, "depois": "Hoje eu tô em seis e quarenta. Se virar sete, quero saber por quê antes da diretoria."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 148, "depois": "Senta aí e escuta, que hoje é dia de VPN caindo."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 155, "depois": "Onze desde o almoço! Todo mundo voltou a funcionar, e ninguém sabe por que caiu."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 159, "depois": "Fazer voltar, a minha equipe faz até de olho fechado."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 160, "depois": "Descobrir por que cai já não é com a central. Eu abro o problema e mando pra infraestrutura, com os onze números."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 164, "depois": "Hoje a gente atende o que aparecer. Segunda, com a infraestrutura, a gente vê de onde isso vem."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 181, "depois": "Fala! Passei na diretoria e me disseram que o Compasso já tá rodando na homologação. Eu quero testar!"}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 187, "depois": "Então eu separo o Wellington e mais dois. É gente que reclama com educação, coisa rara."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 191, "depois": "Tá bom, já vou avisar o Wellington. E vou falar pra ele não ficar dando F5 no sábado de madrugada."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 194, "depois": "Sabe o que eu falo pra eles? Que agora o chamado vai ter que ter descrição, e que isso é bom pra gente."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 195, "depois": "Se tiver três linhas de solução escritas, ninguém precisa ligar três vezes. Isso eu já ensinei lá no campo."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 211, "depois": "Achei! É a reclamação da supervisora de Manaus. Ela circulou o número e mandou por malote."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 212, "depois": "A gente desconfiando esse tempo todo, e bastou um teste com nome decente."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 214, "depois": "E por falar em nome decente, você trocou o nome do teste_fechamento_2?"}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 219, "depois": "Agora sim! Daqui a cinco anos alguém vê isso falhar e já sabe o que quebrou, sem precisar me ligar."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 221, "depois": "Faz isso. Daqui a um ano ninguém mais vai saber o que era esse dois."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 222, "depois": "E segunda eu pergunto de novo. Estou velho, mas não esqueço."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 224, "depois": "Abri o registro do problema e anexei o teste que mostra o erro, junto com a reclamação de 2015. Agora dá para ver desde quando o fuso do Norte dá problema e quem cuida disso."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 226, "depois": "Abri o registro do problema com o teste que mostra o erro, e vou anexar esta folha de 2015. Assim dá para ver o histórico do fuso do Norte e quem cuida disso."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 250, "depois": "Esta é a versão final: seis blocos, cada um com dono, data e evidência. Segunda eu apresento para a equipe."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 255, "depois": "Nervosa, eu? Eu devolvo RFC dos outros toda quinta. Sou a chata do CAB, lembra?"}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 257, "depois": "É que desta vez eu assino a RFC também. Se eu faço pergunta chata para os outros, vou ter que aguentar na minha."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 260, "depois": "Eu não estou nervosa, estou preparada. Tudo bem, vou registrar como ansiedade, prioridade baixa."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 271, "depois": "Vamos ensaiar. Você é o CAB. Eu apresento a RFC do Compasso e você faz as perguntas que eu não quero ouvir."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 272, "depois": "E sem dó. Se o comitê achar um buraco que você não achou, eu volto aqui e cobro de você."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 278, "depois": "Boa. Tem plano de volta, mas ninguém mediu o tempo. Vou cronometrar cada volta antes da janela e mostrar o número na tela."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 280, "depois": "Boa. O critério está escrito, mas quem decide estava só na minha cabeça. Vou pôr o nome no slide."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 282, "depois": "Boa. Se o Compasso travar, a central continua atendendo pelo SGC. Vou abrir a apresentação com isso."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 284, "depois": "Agora a parte de perfis. Pode perguntar."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 287, "depois": "É uma pergunta justa. Deixa eu te mostrar o risco no sistema de hoje, que é o melhor exemplo que eu tenho."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 294, "depois": "Anota só o que você viu. O que você acha que aconteceu a gente deixa para a semana de testes."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 297, "depois": "Lembra do que a gente viu na homologação semana passada? Está aqui, na seção de perfis, palavra por palavra."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 299, "depois": "Por causa daquela tarde, eu acrescentei uma linha: os testes de perfil vão ser planejados com o que a gente viu no SGC aberto do lado."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 300, "depois": "Como planejar a gente decide segunda. Hoje eu só não quero esquecer."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 302, "depois": "Mais uma, e agora bem chata. O CAB não vai ser mais gentil que você."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 304, "depois": "Aí a gente vai para a janela seguinte, com o motivo registrado. Perder a janela é ruim, mas subir sem aprovação é pior."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 306, "depois": "Chega por hoje, você já está fazendo pergunta de olho fechado. Obrigada, de verdade."}
+{"a": "intermissoes/corporativo/s06.rpy", "n": 308, "depois": "Obrigada! Foram três perguntas que eu não tinha previsto. Se alguém fizer na quinta, eu já tenho a resposta."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 19, "depois": "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 25, "depois": "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 39, "depois": "O teste de carga rodou de madrugada, com mil e quinhentos usuários, igual ao pico das nove."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 40, "depois": "Deu 2,4 segundos no percentil 95. Passou com folga."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 44, "depois": "Já esse aqui é meu. São duzentas mil descrições, e se der ruim no sábado, é o meu nome que tá no histórico do arquivo."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 46, "depois": "Passou no teste, e mesmo assim eu sonhei com acento quebrado!"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 49, "depois": "Pelo menos a senha de 2012 já virou história. E o [NOME_CO_LEGADO] contando foi melhor que qualquer log."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 51, "depois": "E depois da senha de 2012 eu leio cada linha do repositório com lupa. Ainda bem que a [NOME_CO_QUALIDADE] segurou aquele post a tempo!"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 53, "depois": "Pelo menos a gente trocou a senha de 2012, e a nova já tá no cofre. É um pesadelo a menos."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 55, "depois": "Você também tá com cara de quem sonhou com script. Bora nós dois dormir cedo hoje?"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 57, "depois": "À noite eu vou rodar mais uma vez. Nem precisa, mas aí eu durmo melhor."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 70, "depois": "O treinamento é amanhã, quinze minutos por turno, do jeito que a [NOME_CO_QUALIDADE] registrou."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 71, "depois": "O da manhã eu faço às oito, antes do pico, e o da tarde às duas, quando a fila dá uma respirada."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 72, "depois": "Esses dois eu garanto. A minha dor de cabeça é a noite."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 76, "depois": "São doze atendentes que entram às seis, e às seis eu tô presa no trânsito da Presidente Vargas."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 77, "depois": "Se eles pegarem o Compasso sem nunca ter visto, vai ser uma confusão. E quem vai levar a culpa é a ferramenta."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 78, "depois": "Amanhã eu vou tentar uma sessão por vídeo, às seis e meia. Isso se a VPN deixar."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 79, "depois": "E pode anotar aí: se a noite ficar sem treino, eu vou falar disso na reunião de segunda."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 81, "depois": "E você, vai pra casa cedo hoje. Gente com sono erra tecla, na central e na TI."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 108, "depois": "Neusa, você tá na pausa."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 110, "depois": "E você, que anotou tudo, leva essa lista pra reunião de segunda, do jeito que ela falou, sem enfeite."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 126, "depois": "O CAB aprovou! Senta aqui, que hoje eu me dou dez minutos de comemoração."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 128, "depois": "Já te contei da minha primeira janela? Foi em 2011, para trocar a versão do banco do SGC."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 129, "depois": "A gente começou à meia-noite, e às três deu erro. Só que ninguém tinha combinado a hora de parar."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 130, "depois": "Então ninguém parou, todo mundo foi tentando. Às sete da manhã a central chegou, e a gente ainda estava lá!"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 132, "depois": "Plano de volta não tinha. Tinha café e fé. Não recomendo.", "nota": "o ano já está na linha 128"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 133, "depois": "No fim deu certo, mas ninguém lembra direito como. Isso me incomoda até hoje."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 135, "depois": "Por isso eu sou chata com roteiro, e a [NOME_CO_QUALIDADE] é chata com registro. Pelo menos a equipe dorme."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 138, "depois": "E você está com cara de quem não dormiu a semana inteira. Hoje vai cedo para casa, porque na sexta da janela eu quero você aqui com o sono em dia."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 140, "depois": "Na sexta da janela, chega com o sono em dia, por favor. De madrugada, cabeça cansada erra."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 163, "depois": "Fala! Acabei de sair da reunião do piloto. Meus técnicos vão ser os primeiros a usar o Compasso no sábado!"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 164, "depois": "Já avisei o pessoal: achou problema, abre chamado, nada de me ligar. Eu quero ver o sistema funcionando."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 167, "depois": "Fala! Tava numa reunião na diretoria. Me chamaram pra contar o caso do Wellington de novo."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 168, "depois": "Agora todo diretor sabe o nome dele. O Wellington vai ficar famoso!"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 169, "depois": "E o notebook do Wellington ainda falha de vez em quando. Ontem perdeu a VPN duas vezes.", "nota": "no ramo do piloto ninguém tinha citado o Wellington, e \"por falar nele\" ficava solto"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 170, "depois": "O chamado tá lá, Resolvido, com a solução escrita. Só que o notebook não leu a solução!"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 172, "depois": "Aquele notebook tem personalidade. Se der problema de novo, eu vou querer reabrir."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 174, "depois": "Com o Compasso dá, né? Eu escrevo o motivo e reabro, sem ligar pra ninguém."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 178, "depois": "Então pode deixar. Se ele aprontar, eu testo isso na rua mesmo. Valeu!"}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 203, "depois": "Senta aqui. Antes de mais nada, obrigado por me perguntar antes de registrar."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 204, "depois": "Aquela senha era minha. Era para ficar 'só até segunda', e a segunda durou doze anos."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 205, "depois": "Como você perguntou, eu pude contar o porquê: integração com o RH, entrega numa sexta, pressa."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 206, "depois": "Sem o motivo, todo mundo ia querer saber quem foi. Com o motivo, dá para aprender alguma coisa."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 208, "depois": "Senta aqui. Tenho uma confissão a fazer sobre a senha de 2012."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 209, "depois": "Fui eu que deixei ali. Era 'só até segunda', e a segunda durou doze anos."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 210, "depois": "Era a integração com o RH, entrega numa sexta, todo mundo com pressa. A desculpa de sempre."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 211, "depois": "Li o registro da [NOME_CO_QUALIDADE]. Está lá o que aconteceu, desde quando e o que foi feito. Nome, nenhum."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 212, "depois": "Gostei. Se tivesse o meu nome, eu ia querer me defender. Como não tinha, eu fui ajudar."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 214, "depois": "Aqui no Grupo Vértice, provisório é unidade de tempo. Vai de três dias a dezesseis anos."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 215, "depois": "Agora a senha fica no cofre. A Tia Neide nunca teve cofre. Tinha um post-it."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 241, "depois": "Está bem, é a terceira vez. Mas a terceira é a que conta."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 243, "depois": "O backup roda às dez da noite de sexta. À meia-noite a gente confere a cópia, antes de qualquer outra coisa."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 246, "depois": "Daqui a pouco eu subo, prometo. Está registrado, e você é testemunha."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 263, "depois": "Quer me ajudar no último ensaio? É o da volta."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 266, "depois": "Duas semanas atrás a gente ensaiou voltar só a carga. A janela inteira ninguém ensaiou, e eu não confio em plano que só foi lido."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 267, "depois": "Esta é uma cópia de produção, aqui no subsolo. Já está como estaria às duas da manhã de sábado, com os quatro primeiros passos aplicados."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 268, "depois": "São duas voltas possíveis. Eu executo e você cronometra."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 270, "depois": "A primeira é desfazer a janela inteira: restaurar tudo pelo backup, como se nada tivesse acontecido. Pode soltar."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 276, "depois": "Quarenta minutos. Numa janela de quatro horas, lá se vai um sexto da noite."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 277, "depois": "A segunda é só a carga do histórico, com o script de reversão do passo quatro, que o [NOME_CO_DEV] escreveu junto com a carga."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 278, "depois": "Antes eu ponho de volta na cópia a publicação, a camada e a regra. Aí rodo a carga de novo, para ter o que desfazer."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 282, "depois": "[co_volta_min!c], e sem tocar em mais nada."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 284, "depois": "Então são quarenta para voltar tudo e [co_volta_min] para voltar um passo. Agora a gente sabe quanto custa cada volta."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 286, "depois": "Confere a minha anotação, por favor. Número errado no roteiro é pior do que número nenhum."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 289, "depois": "Bateu! Então está registrado."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 291, "depois": "E agora você sobe e vai para casa. Eu também preciso descansar, mas você vai primeiro."}
+{"a": "intermissoes/corporativo/s07.rpy", "n": 293, "depois": "Obrigada. Sozinha, eu ia executar e cronometrar ao mesmo tempo, e ia acabar errando um dos dois."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 20, "depois": "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 26, "depois": "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 40, "depois": "Isso, duas grandes, meia calabresa, meia marguerita. E uma de frango com catupiry pro [NOME_CO_LEGADO], que finge que não gosta."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 41, "depois": "Chega às onze, e à meia-noite já tá fria. A [NOME_CO_QUALIDADE] diz que é tradição de sala de guerra."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 45, "depois": "É a quinta vez, eu sei. Toda vez eu acho uma vírgula que podia ficar em outro lugar, e não mudo nada."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 46, "depois": "O ensaio passou, a reversão foi testada, o roteiro tá impresso. Não falta nada, né?"}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 48, "depois": "Bora... Bora! Falei duas vezes pra ver se eu acredito."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 51, "depois": "Você tá com cara de quem precisa de um cochilo antes. Tem um sofá na sala ao lado, e eu te acordo quando a pizza chegar."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 53, "depois": "Fica aí um pouco? Com alguém do lado eu paro de procurar defeito onde não tem."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 64, "depois": "São seis passos, e uma cópia para cada pessoa. A sua está aqui, com o seu nome em cima."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 65, "depois": "Lê comigo o critério de parada da carga, em voz alta, do jeito que está na RFC."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 67, "depois": "Isso. É essa frase, sem tirar nem pôr."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 71, "depois": "Guarda essa pergunta para a hora em que a gente precisar dela. Se não precisar, melhor ainda."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 73, "depois": "Agora me ajuda a grampear o resto. São cinco cópias. Aliás, seis, com a da [NOME_CO_SUPERVISORA], que vai acompanhar por telefone."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 77, "depois": "E hoje você só lê o roteiro, não digita. Com esse sono, você confere e deixa outra pessoa executar."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 111, "depois": "Come agora, que às duas da manhã ninguém pensa direito com fome."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 113, "depois": "E se der, cochila uma hora no sofá da sala de reunião. Mas põe alarme no celular, não confia na boa vontade."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 116, "depois": "Tem uma coisa que eu levei anos para entender."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 117, "depois": "Numa janela, quem mais ajuda é quem lê o roteiro com calma, e não quem digita rápido."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 118, "depois": "Quem está digitando só enxerga o terminal. Alguém tem que ficar de olho no plano."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 120, "depois": "Então, se alguém pular uma linha hoje, eu quero que você fale: espera, o passo é este."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 123, "depois": "Ainda mais hoje. Com a semana que você teve, ler com calma já é muita coisa."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 125, "depois": "Agora termina o sanduíche. O resto fica para as onze e meia."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 147, "depois": "É a última janela antes de março. Já fiz mais de cem, e dessa eu quero lembrar direito."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 150, "depois": "Pus aqui porque é onde o próximo curioso vai procurar primeiro. Quem acabou de chegar ainda não sabe o que procurar no wiki."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 153, "depois": "Os nossos causos ainda estão pela metade, mas até março dá tempo."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 157, "depois": "Isso aí tem história, e muita. No papel não tem quase nada."}
+{"a": "intermissoes/corporativo/s08.rpy", "n": 162, "depois": "Na próxima eu já não tenho crachá. Vou acompanhar de casa, de pijama."}

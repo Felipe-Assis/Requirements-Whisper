@@ -1,0 +1,469 @@
+{"a": "intermissoes/startup/mentoria.rpy", "n": 22, "depois": "Gente, essa é a Lorena, da GranaGo, e aqui é [player_name], que trabalha com ela. Lorena, essas são a Joana e a Rayane.", "nota": "só texto"}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 25, "depois": "Oi, eu sou a Joana, da Letras. Tenho baixa visão, então eu uso leitor de tela e fonte gigante."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 33, "depois": "Rayane, Educação Física. Faço entrega de bicicleta no sábado. Meu celular é de 2018, com a tela trincada, e o plano acaba todo dia 20."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 34, "depois": "Oxe, perfeito! Vocês usam o celular de uns jeitos que ninguém lá da GranaGo usa."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 35, "depois": "O combinado é um teste curto por semana, de uns vinte minutos. Vocês usam o app e a gente observa."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 36, "depois": "Antes de cada teste tem um termo simples. Ele diz o que a gente observa, que só a tela é gravada, nunca o rosto, e que os gastos são de mentira."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 37, "depois": "E dá pra parar quando quiser, sem explicar por quê."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 45, "depois": "Olha que beleza: três aparelhos, três jeitos de ter internet e um leitor de tela. Cada uma vai achar um problema diferente."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 46, "depois": "Agora a regra de ouro, e essa é pra você."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 47, "depois": "Durante o teste, a gente não ajuda. Se alguém travar, você anota onde travou e não aponta o botão."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 51, "depois": "Principalmente se você xingar o app! Xingamento é dado."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 53, "depois": "Isso precisa de um nome, gente. Que tal... Clube das Testers?"}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 60, "depois": "Clube das Testers, então. Sem camisa. O primeiro teste fica pro próximo encontro."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 62, "depois": "E você, toma um suco antes de ir. Observar cansa mais do que parece."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 83, "depois": "Hoje o cronômetro é seu. São cinco tarefas, uma pessoa de cada vez. Eu leio, você marca o tempo e anota onde travou."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 84, "depois": "E elas vão pensando em voz alta. Passou pela cabeça, falou."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 99, "depois": "Acho que é arrastando. Tô arrastando... e não vai."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 100, "depois": "(baixinho) Isso, devolveu a pergunta. A tarefa é dela."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 103, "depois": "Aqui? Ah, tá! Vou tentar."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 105, "depois": "(baixinho) Oxe... Agora a gente nunca vai saber se ela ia achar sem ajuda."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 106, "depois": "Tudo bem, acontece com todo mundo. Anota aí \\\"precisou de ajuda\\\". Da próxima vez, você devolve: \\\"o que você acha?\\\""}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 114, "depois": "Agora o relato. E não vale \\\"foi confuso\\\", hein? Tem que ter número."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 122, "depois": "E repara que ninguém disse que o app é ruim. Elas foram mostrando onde ele não fala a língua delas."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 127, "depois": "Conta como relatório, que é melhor que camisa."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 148, "depois": "Hoje eu mostro como eu uso, e vocês só escutam. Aviso logo: eu ouço no dobro da velocidade."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 151, "depois": "Na velocidade normal eu durmo."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 155, "depois": "Imagem de quê? Se é a categoria, diz a categoria: alimentação, transporte. Não é segredo!"}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 160, "depois": "Botão. Botão de quê? Eu vou apagar qual gasto, o almoço? Ou a conta inteira?"}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 162, "depois": "App especial eu dispenso. Eu só preciso que o botão diga o nome."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 165, "depois": "Anotado. Isso vai pra definição de pronto: nenhum botão sai sem um nome que o leitor fale. Semana que vem eu levo pra equipe."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 167, "depois": "Anotado! Hoje cedo eu levei isso pra definição de pronto. Agora eu tenho a prova, com a sua voz."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 174, "depois": "App especial eu dispenso, eu só preciso que o botão diga o nome. Esse aprendeu. O ícone da categoria, ainda não."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 176, "depois": "Anotado. Na próxima versão, a categoria também ganha nome, igual à lixeira."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 177, "depois": "Então vamos lá. Primeiro: o rótulo diz a ação e o objeto. É \\\"Excluir Almoço, R$ 20\\\", e não \\\"lixeira\\\"."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 178, "depois": "Segundo: nada só por ícone, nada só por cor. Terceiro: botão grande, que dê pra acertar com o polegar no ônibus."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 179, "depois": "Quarto: a ordem de leitura segue a ordem da tela. Se o leitor pula do topo pro rodapé, a pessoa se perde."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 183, "depois": "Oxe, o quinto é o melhor! Vou roubar."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 207, "depois": "Gente, esse é o Ítalo, meu primo. Ele veio do interior pra matrícula de Engenharia e nunca usou app de finanças."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 211, "depois": "Eu anoto num caderno... quando eu lembro."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 212, "depois": "Perfeito. São as mesmas cinco tarefas. Com quem nunca usou, já é outro teste."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 216, "depois": "Achei que o mais era pra pôr dinheiro, tipo depósito."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 222, "depois": "A gente reescreve a tarefa com as palavras dele. Ítalo, quanto você já gastou esse mês?"}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 224, "depois": "Viu? A gente tinha escrito a tarefa com as nossas palavras, e quem chega não conhece."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 227, "depois": "E ele achou três problemas que a gente nem vê mais!"}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 228, "depois": "Com cinco pessoas já aparece a maioria dos problemas. Nem precisa de cem, precisa é de gente diferente."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 231, "depois": "E hoje foi o primeiro dia de aula, vocês viram? O bandejão abriu às 11h30 e a fila foi até a escada."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 233, "depois": "Todo mundo lançou o almoço no mesmo minuto. Só do meu lado tinha três celulares com o GranaGo aberto."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 237, "depois": "E todo mundo lança o almoço no mesmo minuto, na saída do caixa. Eu faço isso, todo mundo faz."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 240, "depois": "Então eu vou fazer também, agora que eu sei onde fica o \\\"quanto gastei\\\"."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 242, "depois": "Anota aí: comportamento coletivo. É quando mil pessoas fazem a mesma coisa ao mesmo tempo."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 243, "depois": "Se a gente testar com o app vazio, às três da tarde, não vai ver nada disso."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 273, "depois": "Oxe, bugou como?"}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 276, "depois": "Bugou, ué! Bugou bugado."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 278, "depois": "Mostra a receita pra ela."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 280, "depois": "Começa pelo que você fez, depois o que aconteceu e o que você esperava. O resto ajuda o Davi a chegar no mesmo lugar."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 284, "depois": "Égua! Tá melhor que os relatórios da minha monitoria."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 286, "depois": "Agora o Davi consegue repetir sem te ligar. Quem não tava lá lê isso e chega no mesmo lugar."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 300, "depois": "Viu? Com o passo a passo, metade do trabalho já tava feita."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 306, "depois": "Foi por isso que você achou. Num celular novo, ninguém ia ver.", "nota": "\"Celular novo\" no lugar de repetir 2018, que está na fala anterior"}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 311, "depois": "Vocês acham o que eu não acho, e ainda sabem relatar. Mas eu vou continuar aparecendo, que eu gosto do suco."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 313, "depois": "Então eu cuido do caderno, e a Rayane cuida da camisa."}
+{"a": "intermissoes/startup/mentoria.rpy", "n": 316, "depois": "FINALMENTE!"}
+{"a": "intermissoes/startup/retornos_pessoas.rpy", "n": 7, "depois": "Voltei! A [NOME_ST_NPC_RAYANE] disse que aqui pode errar de propósito. Na Engenharia ainda não me deram essa opção."}
+{"a": "intermissoes/startup/retornos_pessoas.rpy", "n": 10, "depois": "É pra lançar um almoço e dizer quanto eu gastei no mês, igual da outra vez?"}
+{"a": "intermissoes/startup/retornos_pessoas.rpy", "n": 14, "depois": "Eu lembro que o mais era gasto, e não depósito. Mas eu só lembro porque a gente conversou. Se um calouro chegar hoje, ele vai pensar o quê?"}
+{"a": "intermissoes/startup/retornos_pessoas.rpy", "n": 18, "depois": "Então não põe que todo mundo entende só porque eu consegui agora. Eu já tinha treinado."}
+{"a": "intermissoes/startup/retornos_pessoas.rpy", "n": 21, "depois": "Eu comprei o almoço, aí eu quero guardar quanto foi e ver quanto já saiu esse mês. Só que sem adivinhar o nome de cada botão."}
+{"a": "intermissoes/startup/retornos_pessoas.rpy", "n": 24, "depois": "Se quiser testar com outro calouro, eu pergunto se alguém topa. Só não manda as minhas contas pro grupo, combinado?"}
+{"a": "intermissoes/startup/retornos_pessoas.rpy", "n": 27, "depois": "Deixa o resto pra outro dia. Testar com sono só prova que a gente tá com sono."}
+{"a": "intermissoes/startup/retornos_pessoas.rpy", "n": 29, "depois": "Agora só falta decidir a camisa do clube. Essa tarefa eu faço sem cronômetro."}
+{"a": "intermissoes/startup/s01.rpy", "n": 15, "depois": "Sexta, três da tarde, e a semana já rendeu! Aqui a tarde de sexta é livre, cada um escolhe o que fazer com ela."}
+{"a": "intermissoes/startup/s01.rpy", "n": 17, "depois": "Esse aqui é o mapa. Cada lugar mostra quem tá lá e o que dá pra fazer. Só que tudo gasta uns minutos, e o relógio não volta."}
+{"a": "intermissoes/startup/s01.rpy", "n": 18, "depois": "Ajudar alguém cansa mais, e ficar observando gente usar o app também. Sua energia fica embaixo do relógio. E descansar também vale, tá?"}
+{"a": "intermissoes/startup/s01.rpy", "n": 19, "depois": "Às vezes você vai reparar em alguma coisa que vira pista, e ela pode te ajudar numa conversa lá na frente."}
+{"a": "intermissoes/startup/s01.rpy", "n": 22, "depois": "E o mais importante: nada aqui é obrigatório pra aprender. O que precisa, a gente faz junto durante a semana. Esse tempo é seu."}
+{"a": "intermissoes/startup/s01.rpy", "n": 23, "depois": "Hoje são duas horas, então não vai dar pra fazer tudo. Começa pelo que te der mais vontade."}
+{"a": "intermissoes/startup/s01.rpy", "n": 98, "depois": "Esse grandão é o Foguete, abre tudo em meio segundo. O do meio é o Tartaruga, que chega lá, mas sem pressa nenhuma."}
+{"a": "intermissoes/startup/s01.rpy", "n": 100, "depois": "E esse aqui é o Tijolo. É pesado, lento, quase não tem memória... E é o modelo que mais aparece nas avaliações do beta."}
+{"a": "intermissoes/startup/s01.rpy", "n": 101, "depois": "Quem descobriu isso foi a [NOME_ST_QUALIDADE]. Ela leu as avaliações uma por uma e foi anotando o aparelho de cada pessoa."}
+{"a": "intermissoes/startup/s01.rpy", "n": 104, "depois": "Então, mano, o Tijolo é meu chefe. Se ele aprova, ninguém reclama."}
+{"a": "intermissoes/startup/s01.rpy", "n": 106, "depois": "Viu? Cinco segundos! No Foguete eu nem ia perceber."}
+{"a": "intermissoes/startup/s01.rpy", "n": 108, "depois": "Celular de teste não tira férias, no máximo tira print."}
+{"a": "intermissoes/startup/s01.rpy", "n": 118, "depois": "Quer ajudar de verdade? Fechou. Primeiro você tem que rodar o projeto no seu notebook, e nessa parte todo mundo sofre."}
+{"a": "intermissoes/startup/s01.rpy", "n": 124, "depois": "Rodou? Agora vem o passeio. Lança um gasto de teste e toca em Salvar, que a gente vai atrás dele."}
+{"a": "intermissoes/startup/s01.rpy", "n": 125, "depois": "Você toca em Salvar, o app grava no celular e manda pra nuvem. Depois a lista lê tudo de novo e o total faz a soma."}
+{"a": "intermissoes/startup/s01.rpy", "n": 126, "depois": "São cinco paradas, e todo gasto passa por todas. Quando o total sai errado, foi alguma delas que falhou."}
+{"a": "intermissoes/startup/s01.rpy", "n": 128, "depois": "Pois é, três. Um testa se o app abre, o outro testa se o login aparece..."}
+{"a": "intermissoes/startup/s01.rpy", "n": 129, "depois": "O terceiro eu nem lembro. Tá na minha lista de coisas que dão vergonha."}
+{"a": "intermissoes/startup/s01.rpy", "n": 131, "depois": "Bora pro seu primeiro commit? Separei uma coisa boa pra começar."}
+{"a": "intermissoes/startup/s01.rpy", "n": 134, "depois": "Pronto, você já tá no histórico do GranaGo! Agora roda de novo pra conferir."}
+{"a": "intermissoes/startup/s01.rpy", "n": 137, "depois": "Olha isso: seis minutos pra ver uma letra mudar."}
+{"a": "intermissoes/startup/s01.rpy", "n": 138, "depois": "Agora imagina a cada ajuste. Seis minutos pra ver uma vírgula!"}
+{"a": "intermissoes/startup/s01.rpy", "n": 139, "depois": "Por isso a gente roda os testes antes de sair olhando na tela. Teste leva segundos, e o olho cansa."}
+{"a": "intermissoes/startup/s01.rpy", "n": 141, "depois": "Valeu pela tarde. No dia que aquela pasta passar de três arquivos, o primeiro brinde é seu."}
+{"a": "intermissoes/startup/s01.rpy", "n": 154, "depois": "Presente da minha primeira equipe, em 1998. A gente fazia folha de pagamento, com o servidor numa sala sem janela."}
+{"a": "intermissoes/startup/s01.rpy", "n": 157, "depois": "E você, já entendeu como o GranaGo funciona por dentro? Me explica."}
+{"a": "intermissoes/startup/s01.rpy", "n": 160, "depois": "O gasto nasce aqui, no celular. Quando tem sinal, ele vai pra nuvem, e de lá pro banco, que é onde ele mora."}
+{"a": "intermissoes/startup/s01.rpy", "n": 161, "depois": "Quando alguma coisa dá errado, eu pergunto sempre a mesma coisa: em qual seta ele se perdeu?"}
+{"a": "intermissoes/startup/s01.rpy", "n": 162, "depois": "Depois tenta desenhar você, num guardanapo também. Se não couber, é porque alguma parte ainda tá confusa."}
+{"a": "intermissoes/startup/s01.rpy", "n": 178, "depois": "Coral é dúvida de usuário, amarelo é dúvida técnica e verde é \\\"já sei\\\". Quanto mais verde na parede, melhor foi a semana."}
+{"a": "intermissoes/startup/s01.rpy", "n": 180, "depois": "Me conta, qual foi a sua dúvida da semana? Aquela que ficou martelando."}
+{"a": "intermissoes/startup/s01.rpy", "n": 182, "depois": "Essa é das boas. Aqui ninguém sabe responder ainda, só tem palpite."}
+{"a": "intermissoes/startup/s01.rpy", "n": 184, "depois": "Ótima. Por enquanto a gente só tem as reclamações, ninguém viu acontecer."}
+{"a": "intermissoes/startup/s01.rpy", "n": 186, "depois": "Ih, essa é a pergunta do meu trabalho inteiro. Bom começo."}
+{"a": "intermissoes/startup/s01.rpy", "n": 190, "depois": "Segunda a gente entrevista uma estudante do beta. Leva esse post-it."}
+{"a": "intermissoes/startup/s01.rpy", "n": 191, "depois": "Se a gente não anota, chega na hora e ninguém lembra mais."}
+{"a": "intermissoes/startup/s01.rpy", "n": 203, "depois": "Estudando o quadro? Vou dar só uma dica, sem entregar a resposta."}
+{"a": "intermissoes/startup/s01.rpy", "n": 205, "depois": "Repara em quantos cartões tão parados, esperando alguém."}
+{"a": "intermissoes/startup/s01.rpy", "n": 217, "depois": "Senta, senta. Olha essa: \\\"o app me julgou pelo café\\\". Seis palavras, e eu aqui na mesa, rindo sozinha."}
+{"a": "intermissoes/startup/s01.rpy", "n": 221, "depois": "Mas eu faço uma brincadeira com elas. Em cada queixa eu procuro o verbo: o que a pessoa queria fazer e não conseguiu?"}
+{"a": "intermissoes/startup/s01.rpy", "n": 222, "depois": "\\\"Meu total está errado\\\", por exemplo, tem um \\\"conferir\\\" escondido. Ela queria conferir o mês e não conseguiu."}
+{"a": "intermissoes/startup/s01.rpy", "n": 223, "depois": "Depois eu quero saber quando foi. Queixa sem dia eu nem sei por onde começar. Com o dia, já dá pra investigar."}
+{"a": "intermissoes/startup/s01.rpy", "n": 227, "depois": "Oxe, que rápido! E o \\\"quando\\\"? Não diz. Então essa vai pra pilha das que a gente precisa perguntar."}
+{"a": "intermissoes/startup/s01.rpy", "n": 240, "depois": "Ah! Plateia de verdade, finalmente! Os vasos não reagem muito."}
+{"a": "intermissoes/startup/s01.rpy", "n": 242, "depois": "São três minutos de pitch. Com sinceridade: o que ficou na cabeça?"}
+{"a": "intermissoes/startup/s01.rpy", "n": 244, "depois": "Ótimo! Número redondo gruda, era essa a ideia!"}
+{"a": "intermissoes/startup/s01.rpy", "n": 248, "depois": "Ai. Justo, muito justo. Eu falo de mercado antes de falar de quem usa."}
+{"a": "intermissoes/startup/s01.rpy", "n": 250, "depois": "Sério? Mas essa parte só dura quinze segundos! Talvez devesse durar mais..."}
+{"a": "intermissoes/startup/s01.rpy", "n": 253, "depois": "Sabe meu primeiro investidor? Me disse não em quatro minutos. Quatro, cronometrados!"}
+{"a": "intermissoes/startup/s01.rpy", "n": 254, "depois": "Ele só me fez uma pergunta: quem voltava a usar o app. E eu fiquei ali, sorrindo pra ele, sem número nenhum."}
+{"a": "intermissoes/startup/s01.rpy", "n": 256, "depois": "Eu não sabia, acredita? Mas nessa ninguém me pega mais!"}
+{"a": "intermissoes/startup/s02.rpy", "n": 22, "depois": "Chegou numa boa hora. Tô começando uma coisa que eu devia ter começado há um ano."}
+{"a": "intermissoes/startup/s02.rpy", "n": 26, "depois": "É uma página por decisão, com quatro partes: o contexto, as opções, a que a gente escolheu e o que a gente perde com ela."}
+{"a": "intermissoes/startup/s02.rpy", "n": 27, "depois": "Essa última parte ninguém escreve, e é a mais importante."}
+{"a": "intermissoes/startup/s02.rpy", "n": 28, "depois": "Tenho três decisões antigas pra passar a limpo. Eu conto, você pergunta e vai escrevendo. Topa?"}
+{"a": "intermissoes/startup/s02.rpy", "n": 30, "depois": "O contexto é equipe pequena, dinheiro curto e o uso todo concentrado no almoço. Servidor ligado de madrugada é luz acesa em casa vazia."}
+{"a": "intermissoes/startup/s02.rpy", "n": 31, "depois": "E o que a gente perde: quando a função fica um tempo parada, ela precisa acordar. Aí a primeira chamada demora mais."}
+{"a": "intermissoes/startup/s02.rpy", "n": 34, "depois": "Essa é porque estudante anda de ônibus, entra em túnel, almoça em subsolo. Sem isso, metade dos gastos nem ia ser lançada."}
+{"a": "intermissoes/startup/s02.rpy", "n": 35, "depois": "Em troca, ficam dois lugares guardando o mesmo dado. Toda vez que eles discordam, alguém tem que decidir quem tem razão."}
+{"a": "intermissoes/startup/s02.rpy", "n": 41, "depois": "[NOME_ST_MOBILE], por que foi que a gente escolheu React Native?"}
+{"a": "intermissoes/startup/s02.rpy", "n": 48, "depois": "Viu só? Ninguém anotou, virou lenda."}
+{"a": "intermissoes/startup/s02.rpy", "n": 49, "depois": "Deve ter sido uma boa escolha. Mas se hoje ninguém sabe dizer por quê, também não vai perceber quando ela deixar de ser boa."}
+{"a": "intermissoes/startup/s02.rpy", "n": 51, "depois": "Obrigado. Isso aqui é a planta da obra: quem vier reformar vai saber onde passa o cano."}
+{"a": "intermissoes/startup/s02.rpy", "n": 52, "depois": "E guarda uma cópia, que daqui a seis meses pode ser você procurando o cano."}
+{"a": "intermissoes/startup/s02.rpy", "n": 60, "depois": "Então, como foi a entrevista com a [NOME_ST_ESTUDANTE]?"}
+{"a": "intermissoes/startup/s02.rpy", "n": 65, "depois": "Só uma pergunta: ela disse a hora?"}
+{"a": "intermissoes/startup/s02.rpy", "n": 67, "depois": "Hum. Não tem problema, ela contou o que importava pra ela."}
+{"a": "intermissoes/startup/s02.rpy", "n": 68, "depois": "Mas repara: toda história boa tem hora e lugar. Bug também."}
+{"a": "intermissoes/startup/s02.rpy", "n": 70, "depois": "Na cozinha é igual. \\\"O molho azedou\\\" não ajuda ninguém. Se me dizem \\\"azedou na quarta, depois que trocaram o fornecedor\\\", já é meio caminho."}
+{"a": "intermissoes/startup/s02.rpy", "n": 72, "depois": "Se já aconteceu um bug desses com você, guarda a hora, que eu vou querer saber."}
+{"a": "intermissoes/startup/s02.rpy", "n": 85, "depois": "Foi no primeiro app que eu publiquei, um controle de mesada. O gasto que a pessoa lançava às 23h50 aparecia no dia seguinte."}
+{"a": "intermissoes/startup/s02.rpy", "n": 86, "depois": "Passei dois dias procurando, e era o fuso! O servidor tava em outro horário, aí dez minutos viravam um dia inteiro."}
+{"a": "intermissoes/startup/s02.rpy", "n": 89, "depois": "Mano, programador sofre com tempo de tudo que é jeito: é fuso, é relógio, é prazo..."}
+{"a": "intermissoes/startup/s02.rpy", "n": 91, "depois": "Amanhã tem a partida online. O link já tá no seu celular."}
+{"a": "intermissoes/startup/s02.rpy", "n": 94, "depois": "Mudando de assunto, sábado tem partida online de novo. A vaga continua aberta, hein?"}
+{"a": "intermissoes/startup/s02.rpy", "n": 96, "depois": "Fechou. Se não aparecer, eu digo pro time que você tava descansando. É a única desculpa que a [NOME_ST_QUALIDADE] aceita."}
+{"a": "intermissoes/startup/s02.rpy", "n": 106, "depois": "Acabei de sair de uma call com o fundo. Quarenta minutos! Falei \\\"tração\\\" umas dez vezes, acho que é recorde."}
+{"a": "intermissoes/startup/s02.rpy", "n": 109, "depois": "O que a [NOME_ST_ESTUDANTE] achou de mim na entrevista? Eu falei de Open Finance e ela fez uma cara..."}
+{"a": "intermissoes/startup/s02.rpy", "n": 111, "depois": "É, eu imaginei."}
+{"a": "intermissoes/startup/s02.rpy", "n": 112, "depois": "Sabe por que eu falo desse jeito, \\\"tração\\\", \\\"engajamento\\\", \\\"escala\\\"? É a língua do fundo. Se eu não falo assim, eles nem me escutam."}
+{"a": "intermissoes/startup/s02.rpy", "n": 115, "depois": "Mas quando eu fecho o olho, eu vejo a minha mãe contando moeda na mesa da cozinha, no fim do mês."}
+{"a": "intermissoes/startup/s02.rpy", "n": 116, "depois": "Acho que eu devia contar isso pra [NOME_ST_ESTUDANTE]. Dez segundos da minha mãe valem mais que cem slides!"}
+{"a": "intermissoes/startup/s02.rpy", "n": 141, "depois": "Senta aqui. Tô relendo a parte da discussão. Você lembra de alguma coisa que eu não anotei?"}
+{"a": "intermissoes/startup/s02.rpy", "n": 145, "depois": "Isso. Repara que os dois tavam brigando por solução: ele queria importar do banco, e ela queria apagar o gasto repetido."}
+{"a": "intermissoes/startup/s02.rpy", "n": 146, "depois": "Quando a briga é por solução, eu volto pro problema, porque pelo problema ninguém briga."}
+{"a": "intermissoes/startup/s02.rpy", "n": 147, "depois": "E repito com as palavras da pessoa, nunca com as minhas. \\\"Você quer abrir o app e confiar no número.\\\" Pronto, nisso os dois concordam."}
+{"a": "intermissoes/startup/s02.rpy", "n": 149, "depois": "Aprendi isso no banco, atendendo cliente bravo. Me conta, o que você teria feito?"}
+{"a": "intermissoes/startup/s02.rpy", "n": 151, "depois": "Todo mundo tenta, na primeira vez. A gente não convence ninguém, o que dá certo é achar o que os dois já querem."}
+{"a": "intermissoes/startup/s02.rpy", "n": 160, "depois": "Oi! Senta. Já almocei, ó: bandejão, R$ 4,50, lançado e conferido."}
+{"a": "intermissoes/startup/s02.rpy", "n": 164, "depois": "Minha avó mora na beira do Rio Negro. Lá, sinal de celular é luxo. Só pega num canto do quintal, e se não chover."}
+{"a": "intermissoes/startup/s02.rpy", "n": 165, "depois": "Ela anota tudo no papel: o que vendeu, o que comprou, quem ficou devendo... Eu cresci vendo isso."}
+{"a": "intermissoes/startup/s02.rpy", "n": 166, "depois": "Quando eu vim estudar no Rio, trouxe o costume. O caderno nunca ficou sem sinal, né?"}
+{"a": "intermissoes/startup/s02.rpy", "n": 169, "depois": "Foi ela que me deu. Disse que boto encanta gente, e eu disse que ia encantar o professor de Cálculo."}
+{"a": "intermissoes/startup/s02.rpy", "n": 170, "depois": "Ainda não funcionou. Mas faltam duas provas!"}
+{"a": "intermissoes/startup/s02.rpy", "n": 180, "depois": "A gente olha a tela, nunca o rosto, e não filma nada. E se ela quiser mandar a gente embora, pode mandar a qualquer hora."}
+{"a": "intermissoes/startup/s02.rpy", "n": 182, "depois": "Agora vem o mais difícil: a gente não ajuda. Nem com um dedinho apontando."}
+{"a": "intermissoes/startup/s02.rpy", "n": 198, "depois": "Cobaia nada! Você é especialista no próprio uso."}
+{"a": "intermissoes/startup/s02.rpy", "n": 201, "depois": "Ah... Nem percebi que eu fiz isso."}
+{"a": "intermissoes/startup/s02.rpy", "n": 202, "depois": "Depois daquele almoço duplicado, toda vez que eu desisto de um gasto, eu vou lá conferir se nada mudou."}
+{"a": "intermissoes/startup/s02.rpy", "n": 203, "depois": "Tipo assim, eu cancelei, mas será que o app fez o que eu mandei? Prefiro olhar."}
+{"a": "intermissoes/startup/s02.rpy", "n": 206, "depois": "Tá vendo? Isso ninguém conta numa entrevista."}
+{"a": "intermissoes/startup/s02.rpy", "n": 217, "depois": "Já provou o bandejão? R$ 4,50, com suco! Oxe, é o melhor negócio do Rio."}
+{"a": "intermissoes/startup/s02.rpy", "n": 221, "depois": "Ver é a parte fácil. Difícil é ficar quieta quando a pessoa erra."}
+{"a": "intermissoes/startup/s02.rpy", "n": 222, "depois": "Ela toca no botão errado, você sabe onde tá o certo, e a mão chega a coçar."}
+{"a": "intermissoes/startup/s02.rpy", "n": 223, "depois": "Só que, se eu ajudo, eu descubro como eu uso o app, e eu queria saber como ela usa."}
+{"a": "intermissoes/startup/s02.rpy", "n": 226, "depois": "Eu faço assim: sento bem longe, levo um caderno pra ocupar a mão e como devagar, que aí a boca também fica ocupada."}
+{"a": "intermissoes/startup/s03.rpy", "n": 23, "depois": "Foi bom o pareamento dessa semana, hein? Rendeu mais do que eu sozinho numa semana inteira."}
+{"a": "intermissoes/startup/s03.rpy", "n": 26, "depois": "Quando você navega, eu erro menos. E quando sou eu que navego, você pergunta tudo."}
+{"a": "intermissoes/startup/s03.rpy", "n": 27, "depois": "Teve umas três perguntas suas que eu fingi que sabia responder. Aí fui pesquisar, e agora eu sei de verdade."}
+{"a": "intermissoes/startup/s03.rpy", "n": 29, "depois": "Quer saber um segredo? Meu sonho é fazer um jogo. De ritmo, sobre pegar ônibus."}
+{"a": "intermissoes/startup/s03.rpy", "n": 31, "depois": "Realismo, mano! O chefão é a fase \\\"Botafogo às seis da tarde\\\"."}
+{"a": "intermissoes/startup/s03.rpy", "n": 33, "depois": "Fechou, entrou na lista! O jogo ainda não tem uma linha de código, mas já tem sete nomes. Prioridades!"}
+{"a": "intermissoes/startup/s03.rpy", "n": 42, "depois": "Viu aquele post-it sozinho no quadro? \\\"E se ela excluir sem internet?\\\" Foi o [NOME_ST_MOBILE] que perguntou."}
+{"a": "intermissoes/startup/s03.rpy", "n": 44, "depois": "Eu até tenho um palpite, mas não vou responder no chute."}
+{"a": "intermissoes/startup/s03.rpy", "n": 45, "depois": "Quem sabe como o gasto anda entre o celular e a nuvem é o [NOME_ST_TECHLEAD], e ele tá olhando os registros. A gente espera."}
+{"a": "intermissoes/startup/s03.rpy", "n": 47, "depois": "Atrasa um pouco. Mas não tem nada de errado em deixar uma pergunta aberta."}
+{"a": "intermissoes/startup/s03.rpy", "n": 48, "depois": "Errado é chutar a resposta e esquecer que chutou. Aí a gente constrói em cima do palpite e só descobre no lançamento."}
+{"a": "intermissoes/startup/s03.rpy", "n": 51, "depois": "Por isso que existe essa coluna: a dúvida fica à vista até alguém responder de verdade."}
+{"a": "intermissoes/startup/s03.rpy", "n": 52, "depois": "Bora, me ajuda a reler esse critério? Tem um \\\"rápido\\\" escondido aqui que a [NOME_ST_QUALIDADE] vai pegar."}
+{"a": "intermissoes/startup/s03.rpy", "n": 68, "depois": "Mas não vou contar. Não é pra fazer mistério, não."}
+{"a": "intermissoes/startup/s03.rpy", "n": 69, "depois": "Se eu contar, você só imagina. Segunda eu junto o [NOME_ST_MOBILE] e três celulares, e aí você vê."}
+{"a": "intermissoes/startup/s03.rpy", "n": 72, "depois": "Veja bem: bug a gente tem que reproduzir, fazer acontecer de novo na frente de todo mundo."}
+{"a": "intermissoes/startup/s03.rpy", "n": 73, "depois": "É como provar o molho antes de servir. Você confia em cozinheiro que diz \\\"tá bom, eu acho\\\"?"}
+{"a": "intermissoes/startup/s03.rpy", "n": 74, "depois": "Põe a colher na panela e todo mundo prova junto."}
+{"a": "intermissoes/startup/s03.rpy", "n": 76, "depois": "E obrigado pelo horário. Sem ele, eu ainda tava procurando agulha num palheiro de três semanas."}
+{"a": "intermissoes/startup/s03.rpy", "n": 98, "depois": "Lição de casa! Tá chegando a segunda reunião com o fundo, e dessa vez eu vou entrar sabendo os números."}
+{"a": "intermissoes/startup/s03.rpy", "n": 101, "depois": "Olha esse capítulo: métricas de vaidade. É o número que sobe, fica lindo no slide e não diz nada sobre o negócio."}
+{"a": "intermissoes/startup/s03.rpy", "n": 102, "depois": "Downloads, cadastros, seguidores... Eu tinha os três no meu pitch. Em destaque!"}
+{"a": "intermissoes/startup/s03.rpy", "n": 105, "depois": "Pois é, ainda não sei. Tô no capítulo quatro de doze."}
+{"a": "intermissoes/startup/s03.rpy", "n": 108, "depois": "O próximo capítulo é \\\"Como não se apaixonar pelo próprio gráfico\\\". Esse vai doer!"}
+{"a": "intermissoes/startup/s03.rpy", "n": 119, "depois": "Oi! Fala baixo, que aqui é minha sala de estudo. Ninguém desce pro subsolo, só eu e esse ar-condicionado barulhento."}
+{"a": "intermissoes/startup/s03.rpy", "n": 120, "depois": "Sabia que eu sou monitora de Cálculo? Explico derivada pra calouro duas vezes por semana."}
+{"a": "intermissoes/startup/s03.rpy", "n": 124, "depois": "Pensa na minha bolsa. Ela caiu faz vinte dias, eram R$ 600. Hoje eu tenho R$ 120."}
+{"a": "intermissoes/startup/s03.rpy", "n": 125, "depois": "Derivada é só quanto o saldo tá mudando agora, em reais por dia. O meu muda pra baixo, isso eu entendo bem."}
+{"a": "intermissoes/startup/s03.rpy", "n": 126, "depois": "Caiu R$ 480 em vinte dias, então são menos R$ 24 por dia, em média. Se começa a cair mais rápido, a derivada fica mais negativa, e eu, mais preocupada."}
+{"a": "intermissoes/startup/s03.rpy", "n": 128, "depois": "Com os calouros funciona na hora. É falar de dinheiro que todo mundo presta atenção."}
+{"a": "intermissoes/startup/s03.rpy", "n": 137, "depois": "A [NOME_ST_ESTUDANTE] chamou a gente pra descer. O combinado é o mesmo: a gente olha, anota e deixa ela mexer sozinha."}
+{"a": "intermissoes/startup/s03.rpy", "n": 151, "depois": "Égua, de novo!"}
+{"a": "intermissoes/startup/s03.rpy", "n": 158, "depois": "Oxe! Se eu olhasse só a lista, eu ia achar que os sucos também tavam errados."}
+{"a": "intermissoes/startup/s03.rpy", "n": 159, "depois": "Não, os sucos tão certos. Um é meu, o outro é da Rayane. Mas eu só sei porque eu lembro."}
+{"a": "intermissoes/startup/s03.rpy", "n": 160, "depois": "Na lista, um suco é igualzinho ao outro. Quem lembra a diferença é o caderno."}
+{"a": "intermissoes/startup/s03.rpy", "n": 172, "depois": "Percebeu? É forró, o pé não esquece."}
+{"a": "intermissoes/startup/s03.rpy", "n": 175, "depois": "Em Campina Grande, o São João é o maior do mundo. E a gente fala isso sem modéstia nenhuma!"}
+{"a": "intermissoes/startup/s03.rpy", "n": 176, "depois": "Com quinze anos eu organizei a quadrilha da escola. Eram trinta pares, um sanfoneiro e uma professora de Geografia gritando \\\"anarriê\\\"!"}
+{"a": "intermissoes/startup/s03.rpy", "n": 177, "depois": "Foi ali que eu aprendi a observar gente. Lá da frente dá pra ver tudo: quem sabe o passo, quem copia o vizinho, quem finge."}
+{"a": "intermissoes/startup/s03.rpy", "n": 179, "depois": "Oxe, quem organiza quadrilha sabe testar fluxo. Sempre tem um par que entra na hora errada."}
+{"a": "intermissoes/startup/s03.rpy", "n": 180, "depois": "E não adianta brigar com o par. Você muda a marcação, e da próxima vez ele entra certo."}
+{"a": "intermissoes/startup/s03.rpy", "n": 182, "depois": "Todo ano! Eu tiro férias em junho, ninguém marca reunião comigo, e eu volto com dois quilos de queijo coalho."}
+{"a": "intermissoes/startup/s04.rpy", "n": 25, "depois": "Chega aí! Tô montando o id único da fila, olha que lindo."}
+{"a": "intermissoes/startup/s04.rpy", "n": 27, "depois": "É tipo o número do pedido da pizza. Se a pizzaria recebe o pedido 42 duas vezes, ela não faz duas pizzas. Faz uma só e responde “já tá saindo”."}
+{"a": "intermissoes/startup/s04.rpy", "n": 28, "depois": "O servidor vai fazer igual. Chegou o mesmo id de novo? Ele ignora e responde que já tem."}
+{"a": "intermissoes/startup/s04.rpy", "n": 31, "depois": "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira... Talvez."}
+{"a": "intermissoes/startup/s04.rpy", "n": 50, "depois": "Você chegou na hora certa! Faltam seis cadastros pra mil. Seis!"}
+{"a": "intermissoes/startup/s04.rpy", "n": 51, "depois": "O post já tá pronto, só falta o número virar. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?"}
+{"a": "intermissoes/startup/s04.rpy", "n": 58, "depois": "Ficou mais curto e mais verdadeiro. Detesto quando isso acontece! Vai assim."}
+{"a": "intermissoes/startup/s04.rpy", "n": 62, "depois": "Tá, tá, quantos voltam. Eu sei que a Lorena vai me perguntar a mesma coisa daqui a pouco."}
+{"a": "intermissoes/startup/s04.rpy", "n": 63, "depois": "Segunda a gente olha esse número com calma, prometo. Mas hoje me deixa sorrir!"}
+{"a": "intermissoes/startup/s04.rpy", "n": 71, "depois": "Postado! Agora é pizza!"}
+{"a": "intermissoes/startup/s04.rpy", "n": 81, "depois": "Senta aqui um minuto, antes que o Vinícius me chame de novo por causa do post."}
+{"a": "intermissoes/startup/s04.rpy", "n": 82, "depois": "Como foi negociar com ele na segunda? O que tá no documento eu já sei, eu quero saber o que você achou."}
+{"a": "intermissoes/startup/s04.rpy", "n": 87, "depois": "Ficou de investigar agora, né? O Otávio já marcou a primeira call com a instituição, terça de manhã."}
+{"a": "intermissoes/startup/s04.rpy", "n": 88, "depois": "E a data nova da 1.0, o Vinícius vai conversar com o fundo. Foi ele que pediu pra ficar com essa parte."}
+{"a": "intermissoes/startup/s04.rpy", "n": 90, "depois": "Ficou a base primeiro, né? E o protótipo do consentimento já tem dono: é o Davi, uma tarde, semana que vem."}
+{"a": "intermissoes/startup/s04.rpy", "n": 91, "depois": "O Vinícius já contou o acordo pro fundo do mesmo jeito que tá aqui. Eu conferi."}
+{"a": "intermissoes/startup/s04.rpy", "n": 93, "depois": "Eu sempre pergunto do acordo uns dias depois. Se os dois ainda contam do mesmo jeito, é porque foi bom."}
+{"a": "intermissoes/startup/s04.rpy", "n": 123, "depois": "Vim antes do barulho. Lá em cima já tão testando o som."}
+{"a": "intermissoes/startup/s04.rpy", "n": 124, "depois": "Minha filha diz que eu sou o único pai que sai de festa pra descansar. Ela estuda Física em Niterói, e toda sexta me liga pra saber se o manjericão sobreviveu."}
+{"a": "intermissoes/startup/s04.rpy", "n": 126, "depois": "Veja bem: manjericão é igual a sistema em produção. Não pode faltar água, nem sobrar. E ninguém lembra dele até morrer."}
+{"a": "intermissoes/startup/s04.rpy", "n": 128, "depois": "E, pela sua cara, você também tá precisando ir mais devagar hoje. Ninguém vai te dar medalha por ficar até o fim."}
+{"a": "intermissoes/startup/s04.rpy", "n": 131, "depois": "Eu vou na festa, sim. Só que eu vou que nem servidor: ligado, mas em modo econômico."}
+{"a": "intermissoes/startup/s04.rpy", "n": 145, "depois": "Égua, olha isso! Metade da república baixou o app hoje. Sete pessoas, numa tarde só!"}
+{"a": "intermissoes/startup/s04.rpy", "n": 146, "depois": "Eu mostrei o caderno, mostrei o total, contei do almoço duplicado e falei que vocês tão consertando."}
+{"a": "intermissoes/startup/s04.rpy", "n": 148, "depois": "Agora eu tô com medo. Se duplicar pra elas, eu mudo de república!"}
+{"a": "intermissoes/startup/s04.rpy", "n": 152, "depois": "Então eu posso falar que tá chegando? Data eu não prometo, isso eu aprendi com vocês."}
+{"a": "intermissoes/startup/s04.rpy", "n": 174, "depois": "Eu só abro no dia 10, pra ver quanto eu tenho. Depois dá medo."}
+{"a": "intermissoes/startup/s04.rpy", "n": 179, "depois": "Nossa... Eu achava que todo mundo fazia igual a mim."}
+{"a": "intermissoes/startup/s04.rpy", "n": 184, "depois": "Anota do jeitinho que ela falou: “depois dá medo”. Não traduz."}
+{"a": "intermissoes/startup/s04.rpy", "n": 185, "depois": "E repara: uma coisa é quem instala, outra é quem usa. E abrir uma vez por mês também não é usar todo dia."}
+{"a": "intermissoes/startup/s04.rpy", "n": 198, "depois": "Eu contei quem mandou mais e depois fui ver quem explicou melhor. A Bia ganha nos dois."}
+{"a": "intermissoes/startup/s04.rpy", "n": 201, "depois": "Hoje ainda eu mando uma mensagem pra cada um. É gente que escreve pra gente às onze da noite, irritada, e ainda conta o passo a passo."}
+{"a": "intermissoes/startup/s04.rpy", "n": 202, "depois": "Quase ninguém agradece quem reclama direitinho, né? Pois eu vou agradecer."}
+{"a": "intermissoes/startup/s04.rpy", "n": 204, "depois": "A da Bia eu deixo por último, pra escrever com calma. Ela merece."}
+{"a": "intermissoes/startup/s05.rpy", "n": 23, "depois": "Puxa uma cadeira. O risco do pico ficou comigo hoje de manhã, e eu prefiro olhar isso antes que comece a doer."}
+{"a": "intermissoes/startup/s05.rpy", "n": 24, "depois": "Vou abrir o painel do banco da noite da festa dos mil. Entrou muita gente de uma vez, e eu quero saber o que o banco achou disso."}
+{"a": "intermissoes/startup/s05.rpy", "n": 31, "depois": "Isso. E olha que nem foram duas mil pessoas. Foram duzentas!"}
+{"a": "intermissoes/startup/s05.rpy", "n": 32, "depois": "Veja bem: cada função que acorda na nuvem abre uma conexão só dela com o banco. Acordaram duzentas, foram duzentas conexões. É uma cozinha onde cada garçom traz o próprio fogão."}
+{"a": "intermissoes/startup/s05.rpy", "n": 35, "depois": "Agora pensa no primeiro dia de aula. O bandejão abre e todo mundo lança o almoço no mesmo minuto."}
+{"a": "intermissoes/startup/s05.rpy", "n": 38, "depois": "Pois é. Com duzentas pessoas a gente quase bateu no limite. Anota aí, que esse risco é meu."}
+{"a": "intermissoes/startup/s05.rpy", "n": 39, "depois": "A solução eu ainda não sei. Mas agora pelo menos eu sei o que perguntar."}
+{"a": "intermissoes/startup/s05.rpy", "n": 54, "depois": "Veja bem: dizer sim é fácil. Todo mundo sai feliz da reunião, e três semanas depois tá todo mundo infeliz."}
+{"a": "intermissoes/startup/s05.rpy", "n": 55, "depois": "Dizer não pra medalha é o trabalho mais difícil dessa empresa. E o mais barato."}
+{"a": "intermissoes/startup/s05.rpy", "n": 57, "depois": "Você fez a conta com o que cabe, e não com o que a gente queria que coubesse. Isso vai pro meu registro de decisões."}
+{"a": "intermissoes/startup/s05.rpy", "n": 73, "depois": "Vai lá, que o gráfico não foge. Infelizmente."}
+{"a": "intermissoes/startup/s05.rpy", "n": 77, "depois": "Isso é a fatura da madrugada. Uma função nossa deu erro e tentou de novo, e de novo, a noite toda."}
+{"a": "intermissoes/startup/s05.rpy", "n": 79, "depois": "A nuvem não dorme. A conta também não."}
+{"a": "intermissoes/startup/s05.rpy", "n": 82, "depois": "Foi a primeira coisa que eu olhei, e não foi. Era só a gente mesmo, insistindo no erro."}
+{"a": "intermissoes/startup/s05.rpy", "n": 84, "depois": "Sabe quem avisou? Cliente não foi, monitor de erro também não. Foi o limite de gasto que eu pus lá no começo do projeto."}
+{"a": "intermissoes/startup/s05.rpy", "n": 85, "depois": "Passou do valor, chega mensagem no meu celular. Consertar, ele não conserta, mas pelo menos eu não descubro só no fim do mês."}
+{"a": "intermissoes/startup/s05.rpy", "n": 88, "depois": "E você, quantas vezes tenta antes de chamar alguém?"}
+{"a": "intermissoes/startup/s05.rpy", "n": 94, "depois": "Eu também. Na nuvem eu já pus limite. Em mim, ainda não."}
+{"a": "intermissoes/startup/s05.rpy", "n": 102, "depois": "Mano, chegou na hora! Tem uma falha na fila de sincronização que tá me tirando do sério."}
+{"a": "intermissoes/startup/s05.rpy", "n": 103, "depois": "Se o app fecha no meio do envio, a fila trava. Aí o gasto fica preso no celular e não sobe nunca mais."}
+{"a": "intermissoes/startup/s05.rpy", "n": 114, "depois": "É, eu sei... Botei isso lá no começo do beta, pra saber quem tava com problema."}
+{"a": "intermissoes/startup/s05.rpy", "n": 115, "depois": "Pô, depois eu tiro. Anota aí pra me cobrar."}
+{"a": "intermissoes/startup/s05.rpy", "n": 118, "depois": "Agora, a fila. O app marca o gasto como “enviando” e, se ele fecha no meio, nunca mais desmarca."}
+{"a": "intermissoes/startup/s05.rpy", "n": 120, "depois": "Aê! Agora pode fechar o app, que a fila anda."}
+{"a": "intermissoes/startup/s05.rpy", "n": 131, "depois": "Eu fiz doze medalhas. Doze! Tem até uma pra quem lança o bandejão cinco dias seguidos."}
+{"a": "intermissoes/startup/s05.rpy", "n": 135, "depois": "Né? Levei uma tarde nesse pão de queijo! Tem até brilho."}
+{"a": "intermissoes/startup/s05.rpy", "n": 138, "depois": "Pra depois, eu sei, eu sei. Eu tava na sala.", "nota": "\"Depois da 1.0\" fica para a fala 141, logo em seguida"}
+{"a": "intermissoes/startup/s05.rpy", "n": 141, "depois": "Tá bom, fica pra depois da 1.0. O que a Bia precisa agora é do total certo."}
+{"a": "intermissoes/startup/s05.rpy", "n": 142, "depois": "Mas quando chegar a hora, o pão de queijo dourado é o primeiro!"}
+{"a": "intermissoes/startup/s05.rpy", "n": 159, "depois": "No banco, eu trabalhava doente pra bater meta e achava bonito. Chegava antes de todo mundo, saía depois de todo mundo."}
+{"a": "intermissoes/startup/s05.rpy", "n": 160, "depois": "Eu achava que cansaço era prova de dedicação. Era só cansaço."}
+{"a": "intermissoes/startup/s05.rpy", "n": 163, "depois": "As próximas três semanas vão apertar: tem lançamento, loja, demo day. E eu quero todo mundo dormindo direito."}
+{"a": "intermissoes/startup/s05.rpy", "n": 165, "depois": "E, olhando pra você agora, eu diria: saindo daqui, casa. Sério."}
+{"a": "intermissoes/startup/s05.rpy", "n": 192, "depois": "Olha o slide novo! Antes era a curva de cadastros, subindo até o céu. Agora é esse aqui."}
+{"a": "intermissoes/startup/s05.rpy", "n": 194, "depois": "É mais feinho, mas é de verdade. O fundo vai gostar. Eu acho... Espero!"}
+{"a": "intermissoes/startup/s05.rpy", "n": 199, "depois": "Oi, mãe! Tô, tô trabalhando. É, aquele app. Não, não é banco."}
+{"a": "intermissoes/startup/s05.rpy", "n": 200, "depois": "Ela quer saber o que é “retenção”. Me ajuda, uma frase só!"}
+{"a": "intermissoes/startup/s05.rpy", "n": 202, "depois": "Mãe, é quantos voltam a usar. Isso! Não, não é empréstimo!"}
+{"a": "intermissoes/startup/s05.rpy", "n": 204, "depois": "Ela entendeu! Se a minha mãe entende, o investidor entende. Esse é o meu teste agora."}
+{"a": "intermissoes/startup/s05.rpy", "n": 218, "depois": "Égua, saiu a lista da monitoria! Sessenta calouros. Sessenta! Ano passado eram vinte e dois."}
+{"a": "intermissoes/startup/s05.rpy", "n": 221, "depois": "Eu ainda lembro de quando a perdida era eu. Na primeira semana, eu não achava nem a sala."}
+{"a": "intermissoes/startup/s05.rpy", "n": 224, "depois": "Talvez por isso eles me entendam. Eu sei onde a gente se perde."}
+{"a": "intermissoes/startup/s05.rpy", "n": 236, "depois": "Lança o café que você tomou agora. Foi três reais, né?"}
+{"a": "intermissoes/startup/s05.rpy", "n": 239, "depois": "Três e cinquenta. Mas meu 4G acabou. É pré-pago, acaba todo dia 20."}
+{"a": "intermissoes/startup/s05.rpy", "n": 243, "depois": "Salvou ou não salvou? Essa rodinha não me diz nada!"}
+{"a": "intermissoes/startup/s05.rpy", "n": 246, "depois": "Salvou no celular, eu acho. Quando a internet voltar, ele manda."}
+{"a": "intermissoes/startup/s05.rpy", "n": 252, "depois": "Ah, tá. Então eu vou anotar no papel também, por garantia."}
+{"a": "intermissoes/startup/s05.rpy", "n": 266, "depois": "Oxe, o planejamento foi bom, né? Só dois itens! Eu quase chorei de alegria."}
+{"a": "intermissoes/startup/s05.rpy", "n": 269, "depois": "Você viu que eu botei o leitor de tela na definição de pronto? Teve gente torcendo o nariz."}
+{"a": "intermissoes/startup/s05.rpy", "n": 270, "depois": "Mas se o botão não diz o nome, a pessoa não sabe o que vai apagar. Como é que isso é detalhe?"}
+{"a": "intermissoes/startup/s05.rpy", "n": 273, "depois": "Quem me convenceu foi a Joana, lá no clube. Depois daquela tarde, eu não consigo mais ver lixeira sem nome."}
+{"a": "intermissoes/startup/s05.rpy", "n": 275, "depois": "Tem gente que só usa o celular assim, com o leitor de tela, e usa muito bem."}
+{"a": "intermissoes/startup/s05.rpy", "n": 277, "depois": "Agora tá lá, na definição de pronto. Quero ver alguém esquecer."}
+{"a": "intermissoes/startup/s06.rpy", "n": 23, "depois": "Bora montar o pacote das lojas? É print, descrição, lista de envio... A parte chata do lançamento."}
+{"a": "intermissoes/startup/s06.rpy", "n": 24, "depois": "Regra número um: nada de gasto de verdade nos prints. Nem da Bia, nem de ninguém."}
+{"a": "intermissoes/startup/s06.rpy", "n": 34, "depois": "Ah, essa eu lembro. Perdi três dias por causa de um link. Um link!"}
+{"a": "intermissoes/startup/s06.rpy", "n": 35, "depois": "E a última ainda ficou dois dias na fila. Loja não tem pressa nenhuma."}
+{"a": "intermissoes/startup/s06.rpy", "n": 38, "depois": "Política de privacidade com link, confere. Prints sem dado real, confere. Pô, a gente tá ficando profissional!"}
+{"a": "intermissoes/startup/s06.rpy", "n": 39, "depois": "Loja boa é loja que revisa. Loja rápida, mano, isso aí é lenda."}
+{"a": "intermissoes/startup/s06.rpy", "n": 52, "depois": "Hoje foi o dia mais calmo de PR desde que eu entrei aqui. Sério! Ninguém gritou, ninguém reverteu nada."}
+{"a": "intermissoes/startup/s06.rpy", "n": 55, "depois": "O seu PR eu li em dez minutos. O meu, a Lorena testou em meia hora. Pequeno é outra vida."}
+{"a": "intermissoes/startup/s06.rpy", "n": 57, "depois": "E, mano, daqui a pouco vai pra casa. Amanhã a gente vai precisar de você."}
+{"a": "intermissoes/startup/s06.rpy", "n": 59, "depois": "Quem diria, hein? A gente aqui, comendo pizza, sem nada pegando fogo."}
+{"a": "intermissoes/startup/s06.rpy", "n": 68, "depois": "Chegou na hora do ensaio. Eu vou montar a ferramenta do teste de carga e queria alguém olhando junto."}
+{"a": "intermissoes/startup/s06.rpy", "n": 69, "depois": "Antes de tudo: dado real não entra aqui. Os usuários são de mentira, e os gastos também."}
+{"a": "intermissoes/startup/s06.rpy", "n": 72, "depois": "Lembra da festa? Duzentas pessoas, e as conexões foram pra 80%%. Vamos ver se acontece com menos gente."}
+{"a": "intermissoes/startup/s06.rpy", "n": 77, "depois": "Fica de olho nas conexões abertas do banco, que eu cuido do resto."}
+{"a": "intermissoes/startup/s06.rpy", "n": 81, "depois": "Sessenta. E isso com cinquenta pessoas de mentira, lançando um gasto cada uma."}
+{"a": "intermissoes/startup/s06.rpy", "n": 82, "depois": "Veja bem: é como ir provando o molho de colher em colher. A panela ainda não queimou, mas já deu pra sentir o gosto."}
+{"a": "intermissoes/startup/s06.rpy", "n": 84, "depois": "Se com cinquenta o banco já sentiu, imagina o bandejão no primeiro dia de aula."}
+{"a": "intermissoes/startup/s06.rpy", "n": 86, "depois": "Hoje foi só pra afinar a ferramenta. O cenário de verdade quem define é você, semana que vem: quantas pessoas, fazendo o quê, em que horário."}
+{"a": "intermissoes/startup/s06.rpy", "n": 97, "depois": "Às nove eu fecho o notebook, aconteça o que acontecer. Já avisei o Davi."}
+{"a": "intermissoes/startup/s06.rpy", "n": 101, "depois": "Eu não publico na sexta e não fico depois das nove. As duas regras nasceram na mesma noite."}
+{"a": "intermissoes/startup/s06.rpy", "n": 102, "depois": "Aquela sexta de 2009. Publiquei às seis da tarde, caiu às sete, e eu fiquei até de madrugada consertando sozinho. E quanto mais eu mexia, mais eu estragava."}
+{"a": "intermissoes/startup/s06.rpy", "n": 104, "depois": "Com a cabeça cansada a gente não conserta nada, só deixa mais trabalho pro dia seguinte."}
+{"a": "intermissoes/startup/s06.rpy", "n": 134, "depois": "Olha quem chegou! Você já conhece a Joana e a Rayane, né? Hoje a gente veio testar a versão nova antes de todo mundo."}
+{"a": "intermissoes/startup/s06.rpy", "n": 136, "depois": "Deixa eu te apresentar. Essa é a Joana, da Letras, e essa é a Rayane, da Educação Física. Elas moram comigo na república."}
+{"a": "intermissoes/startup/s06.rpy", "n": 140, "depois": "A gente começou ajudando a Lorena, e agora não para mais."}
+{"a": "intermissoes/startup/s06.rpy", "n": 142, "depois": "Quando a gente viu, tinha virado equipe de qualidade sem salário!"}
+{"a": "intermissoes/startup/s06.rpy", "n": 146, "depois": "Salário não tem. Mas o pão de queijo daqui conta como benefício."}
+{"a": "intermissoes/startup/s06.rpy", "n": 149, "depois": "Sexta tem teste do clube, com os calouros. Se você quiser vir, tem cadeira."}
+{"a": "intermissoes/startup/s06.rpy", "n": 165, "depois": "Ah, oi! Essas são a Joana e a Rayane, lá da minha república. Elas testam tudo comigo."}
+{"a": "intermissoes/startup/s06.rpy", "n": 166, "depois": "Pode olhar à vontade, a gente finge que você é a parede."}
+{"a": "intermissoes/startup/s06.rpy", "n": 171, "depois": "Olha só, agora ele diz o nome! Antes era só “botão”, e eu tinha que adivinhar."}
+{"a": "intermissoes/startup/s06.rpy", "n": 180, "depois": "Ficou! O café ficou, o total ficou... Não mudou nada!"}
+{"a": "intermissoes/startup/s06.rpy", "n": 182, "depois": "E com internet ruim e tudo. Antes eu não confiava nem com internet boa."}
+{"a": "intermissoes/startup/s06.rpy", "n": 185, "depois": "R$ 312,40 até a bolsa cair. E eu acredito nesse número."}
+{"a": "intermissoes/startup/s06.rpy", "n": 203, "depois": "Acabei de voltar da aceleradora. Foi uma hora de reunião que podia ter sido um e-mail."}
+{"a": "intermissoes/startup/s06.rpy", "n": 206, "depois": "Posso confessar uma coisa? Eu tô nervosa com a 1.0. Desde o banco eu não lançava nada tão grande."}
+{"a": "intermissoes/startup/s06.rpy", "n": 207, "depois": "Aí eu olho pro quadro e vejo cartão pequeno, teste escrito, risco com dono... e o nervoso diminui um pouco."}
+{"a": "intermissoes/startup/s06.rpy", "n": 209, "depois": "Sabe o que a gente vai fazer sexta? Revisão da semana com bolo. Cada um conta uma coisa que deu certo e uma que deu errado."}
+{"a": "intermissoes/startup/s06.rpy", "n": 210, "depois": "Virar a noite, ninguém precisa. Agora, faltar no bolo não pode!"}
+{"a": "intermissoes/startup/s06.rpy", "n": 220, "depois": "Senta aqui. Tô juntando as anotações do teste com os calouros."}
+{"a": "intermissoes/startup/s06.rpy", "n": 223, "depois": "A tarefa era “lance o almoço de hoje”. Aí quatro dos cinco foram no “+” e ficaram procurando onde botar o dinheiro que entrou."}
+{"a": "intermissoes/startup/s06.rpy", "n": 224, "depois": "Eles acharam que o “+” era pra adicionar dinheiro, e não gasto."}
+{"a": "intermissoes/startup/s06.rpy", "n": 225, "depois": "Oxe, eu nunca tinha pensado nisso! Pra quem tá chegando, “+” é dinheiro entrando."}
+{"a": "intermissoes/startup/s06.rpy", "n": 228, "depois": "A gente que fez o app lê “+” como “novo gasto” há meses, nem enxerga mais. Por isso que é tão bom testar com quem acabou de chegar."}
+{"a": "intermissoes/startup/s06.rpy", "n": 242, "depois": "Você veio! Eu preciso de alguém com cronômetro e coragem, porque eu vou tentar fazer o pitch em três minutos."}
+{"a": "intermissoes/startup/s06.rpy", "n": 243, "depois": "A mentora da aceleradora vai assistir. Ela foi investidora por dez anos, ninguém sai igual de um ensaio com ela."}
+{"a": "intermissoes/startup/s06.rpy", "n": 249, "depois": "E então? Pode falar, eu aguento!"}
+{"a": "intermissoes/startup/s06.rpy", "n": 253, "depois": "Ela ouviu quatro minutos de mim e só quis saber isso."}
+{"a": "intermissoes/startup/s06.rpy", "n": 258, "depois": "Quatro slides a menos. Dói... Mas dói menos que aquele silêncio."}
+{"a": "intermissoes/startup/s06.rpy", "n": 259, "depois": "Se a pergunta é essa, a resposta tem que estar no centro do pitch. No apêndice ninguém vê!"}
+{"a": "intermissoes/startup/s06.rpy", "n": 270, "depois": "Olha esse palco! No demo day, essas cadeiras vão estar todas ocupadas."}
+{"a": "intermissoes/startup/s06.rpy", "n": 273, "depois": "Sabe o que eu não conto pra ninguém? Eu tenho medo de palco. Muito!"}
+{"a": "intermissoes/startup/s06.rpy", "n": 274, "depois": "Em reunião eu falo sem parar. Aí eu subo num palco, a mão sua e eu esqueço o nome da empresa. Da minha empresa!"}
+{"a": "intermissoes/startup/s06.rpy", "n": 277, "depois": "Hoje eu ensaio até a voz cansar. No demo day, eu quero estar entediado de tanto saber o texto."}
+{"a": "intermissoes/startup/s07.rpy", "n": 24, "depois": "Senta. Arroz, feijão e um gráfico, o almoço dos campeões."}
+{"a": "intermissoes/startup/s07.rpy", "n": 25, "depois": "Esse gráfico me lembra uma sexta de 2009. Hoje eu te conto a história inteira."}
+{"a": "intermissoes/startup/s07.rpy", "n": 27, "depois": "Sexta-feira, seis da tarde. A gente publicou tudo junto: banco de dados novo, tela nova e cobrança nova. Era pra comemorar."}
+{"a": "intermissoes/startup/s07.rpy", "n": 28, "depois": "Às sete, caiu. A cobrança passou duas vezes pra metade dos clientes, e ninguém sabia qual das três mudanças era a culpada."}
+{"a": "intermissoes/startup/s07.rpy", "n": 29, "depois": "Onze da noite e eu ainda tava lá, sozinho, desfazendo uma coisa de cada vez. O resto da equipe tava num aniversário."}
+{"a": "intermissoes/startup/s07.rpy", "n": 33, "depois": "Saí de lá com três regras. As duas primeiras: não publicar na sexta e não publicar tudo junto."}
+{"a": "intermissoes/startup/s07.rpy", "n": 37, "depois": "Por isso, come direito hoje e vai cedo pra casa."}
+{"a": "intermissoes/startup/s07.rpy", "n": 51, "depois": "Que bom que você chegou! A loja quer saber tudo que o app coleta. Tudo! E pra quê, e como é que apaga."}
+{"a": "intermissoes/startup/s07.rpy", "n": 52, "depois": "Se a gente responder errado, volta rejeitado. E se responder certo e o app fizer diferente, é pior ainda."}
+{"a": "intermissoes/startup/s07.rpy", "n": 61, "depois": "Fechou. Agora o link da política de privacidade, que esse eu confiro três vezes."}
+{"a": "intermissoes/startup/s07.rpy", "n": 64, "depois": "Esse histórico você já viu comigo. Pô, aquela rejeição eu não quero repetir."}
+{"a": "intermissoes/startup/s07.rpy", "n": 67, "depois": "Dois dias de fila, e ainda rejeitaram a outra por causa de um link! Loja não tem pressa nenhuma."}
+{"a": "intermissoes/startup/s07.rpy", "n": 69, "depois": "Então é isso: o link funciona, o formulário bate com o app, e a gente envia hoje. Amanhã, não. Hoje!"}
+{"a": "intermissoes/startup/s07.rpy", "n": 70, "depois": "Só falta o exploratório da Lorena, agora à tarde. Se ela achar alguma coisa, a correção entra antes do envio."}
+{"a": "intermissoes/startup/s07.rpy", "n": 72, "depois": "Envia hoje e reza. Brincadeira! Envia hoje e acompanha."}
+{"a": "intermissoes/startup/s07.rpy", "n": 73, "depois": "Valeu. Se fosse só eu aqui, eu ia marcar \\\"não coleta nada\\\" só pra acabar logo. E ia estar mentindo pra loja."}
+{"a": "intermissoes/startup/s07.rpy", "n": 76, "depois": "Toma, o último biscoito. Hoje você precisa mais do que eu."}
+{"a": "intermissoes/startup/s07.rpy", "n": 85, "depois": "Fala! Vou ser sincero, eu tô nervoso. É a primeira versão grande que eu mando pra loja aqui na GranaGo."}
+{"a": "intermissoes/startup/s07.rpy", "n": 86, "depois": "Site você conserta, a pessoa dá F5 e pronto. No app, quem instalou fica com o que a gente mandou até a próxima versão passar na revisão."}
+{"a": "intermissoes/startup/s07.rpy", "n": 94, "depois": "Fechou. Se rejeitar, a gente lê o motivo, corrige e manda de novo. Eu tô nervoso, mas tem plano."}
+{"a": "intermissoes/startup/s07.rpy", "n": 107, "depois": "Tá lendo sobre liberação em etapas? Pô, melhor coisa já inventada! Deu problema com dez por cento, você para e respira."}
+{"a": "intermissoes/startup/s07.rpy", "n": 109, "depois": "E o que é novo fica atrás de uma flag. Aí eu desligo de longe, sem mandar outra versão."}
+{"a": "intermissoes/startup/s07.rpy", "n": 124, "depois": "Oi! Senta aí, que eu preciso da sua voz."}
+{"a": "intermissoes/startup/s07.rpy", "n": 125, "depois": "Lê isso aqui em voz alta pra mim, do jeito que tá."}
+{"a": "intermissoes/startup/s07.rpy", "n": 129, "depois": "Viu? Você tropeçou. Se tropeça quem tá lendo em voz alta, a Bia também vai tropeçar."}
+{"a": "intermissoes/startup/s07.rpy", "n": 130, "depois": "Agora lê a minha versão."}
+{"a": "intermissoes/startup/s07.rpy", "n": 132, "depois": "Melhor, né? Frase curta, palavra de todo dia e o prazo com número."}
+{"a": "intermissoes/startup/s07.rpy", "n": 133, "depois": "Eu passei cinco anos no atendimento do banco. Metade das ligações era gente com medo de um texto que ninguém entendia."}
+{"a": "intermissoes/startup/s07.rpy", "n": 135, "depois": "E me promete uma coisa: hoje você não fica até tarde. Ainda tem a semana que vem inteira."}
+{"a": "intermissoes/startup/s07.rpy", "n": 147, "depois": "Oi! Chegou na hora do feijão. Vem pra fila comigo!"}
+{"a": "intermissoes/startup/s07.rpy", "n": 148, "depois": "Ah, e obrigada pela resposta de hoje de manhã, sobre apagar a conta."}
+{"a": "intermissoes/startup/s07.rpy", "n": 149, "depois": "Eu mostrei pras meninas da república, e a Rayane, que mora comigo, quase chorou de alívio! Ela achava que o app ia guardar tudo pra sempre."}
+{"a": "intermissoes/startup/s07.rpy", "n": 151, "depois": "É que uma vez um site de sorteio vazou o CPF dela. Desde então ela desconfia de qualquer cadastro."}
+{"a": "intermissoes/startup/s07.rpy", "n": 152, "depois": "Quando eu falei \\\"em até 15 dias\\\", ela anotou no caderno. Com a data."}
+{"a": "intermissoes/startup/s07.rpy", "n": 156, "depois": "Bandejão, R$ 4,50. Lançado! Uma vez só."}
+{"a": "intermissoes/startup/s07.rpy", "n": 157, "depois": "Semana que vem chegam os calouros. Eu já tô até ensaiando o que dizer quando me perguntarem que app usar."}
+{"a": "intermissoes/startup/s07.rpy", "n": 168, "depois": "Senta aqui, que dá pra ver a fila inteira. É o melhor camarote do campus."}
+{"a": "intermissoes/startup/s07.rpy", "n": 177, "depois": "E isso é uma quarta qualquer, sem aula. Semana que vem já é o primeiro dia do semestre."}
+{"a": "intermissoes/startup/s07.rpy", "n": 178, "depois": "No primeiro dia a fila dobra, vai até lá fora, no ipê. E todo calouro baixa um app de finanças ali mesmo, porque o veterano mandou."}
+{"a": "intermissoes/startup/s07.rpy", "n": 180, "depois": "Viu? Ele nem esperou o app responder. Na hora do almoço, ninguém espera dois segundos."}
+{"a": "intermissoes/startup/s07.rpy", "n": 183, "depois": "Se o app aguentar essa fila em dobro, ele aguenta qualquer coisa."}
+{"a": "intermissoes/startup/s07.rpy", "n": 194, "depois": "Oi! Senta, que eu quero te mostrar uma coisa antes de me emocionar aqui sozinha."}
+{"a": "intermissoes/startup/s07.rpy", "n": 195, "depois": "Lembra do caderninho? Aquele das frases estranhas de avaliação, das queixas de total errado..."}
+{"a": "intermissoes/startup/s07.rpy", "n": 199, "depois": "Cinco palavras! Ela podia falar do botão, da cor, e foi falar de confiança."}
+{"a": "intermissoes/startup/s07.rpy", "n": 201, "depois": "Dá pra contar a história do app só pelas frases. Vai de \\\"meu total tem personalidade própria\\\" até \\\"agora eu confio no total\\\"."}
+{"a": "intermissoes/startup/s07.rpy", "n": 203, "depois": "Essa eu guardei pra reler no dia ruim."}
+{"a": "intermissoes/startup/s07.rpy", "n": 204, "depois": "Porque ele vem, viu? Toda versão tem um dia ruim. Oxe, pessimismo nada, é plano de testes!"}
+{"a": "intermissoes/startup/s07.rpy", "n": 217, "depois": "Chegou! Hoje é o segundo ensaio, só de perguntas e respostas. Nada de slide."}
+{"a": "intermissoes/startup/s07.rpy", "n": 218, "depois": "Você anota o que eu responder, palavra por palavra. Eu sempre acho que fui melhor do que eu fui."}
+{"a": "intermissoes/startup/s07.rpy", "n": 222, "depois": "No primeiro ensaio ela ouviu tudo e me perguntou uma coisa só. Uma! Tô curioso pra saber se muda."}
+{"a": "intermissoes/startup/s07.rpy", "n": 237, "depois": "Putz. Eu comecei pelos cadastros de novo. Ela perguntou de quem fica, e eu respondi de quem chega."}
+{"a": "intermissoes/startup/s07.rpy", "n": 239, "depois": "Tá, número primeiro. Da festa eu nem falo. Amanhã eu treino com o cronômetro."}
+{"a": "intermissoes/startup/s07.rpy", "n": 240, "depois": "Valeu mesmo! Nenhum investidor me diz onde eu enrolo. Você me disse em um minuto!"}
+{"a": "intermissoes/startup/s07.rpy", "n": 243, "depois": "Vai comer alguma coisa, que o pitch eu ensaio no espelho."}
+{"a": "intermissoes/startup/s07.rpy", "n": 254, "depois": "É quinta que vem, e a gente é o quarto da fila. Já decorei a ordem de todas as startups."}
+{"a": "intermissoes/startup/s07.rpy", "n": 257, "depois": "Eu vou levar a minha mãe. Ela pegou dois ônibus pra me ver formar, então essa ela também não perde."}
+{"a": "intermissoes/startup/s07.rpy", "n": 259, "depois": "E ela já avisou o grupo da família inteira. Tem tia que vai assistir pela transmissão e comentar em tempo real!"}
+{"a": "intermissoes/startup/s07.rpy", "n": 261, "depois": "Quando eu quase larguei a faculdade, foi ela que fez a conta do que faltava no mês. À mão, num caderno."}
+{"a": "intermissoes/startup/s07.rpy", "n": 262, "depois": "Eu nasci em Campinas. Quando eu volto lá, ela ainda me mostra o caderno onde fazia as contas da minha bolsa."}
+{"a": "intermissoes/startup/s08.rpy", "n": 28, "depois": "Três mil pessoas usaram hoje um botão que eu fiz. Três mil, mano!"}
+{"a": "intermissoes/startup/s08.rpy", "n": 31, "depois": "Tá, teve os vinte minutos de lista lenta, ainda tô digerindo. Mas ninguém perdeu gasto, e isso eu não troco por nada."}
+{"a": "intermissoes/startup/s08.rpy", "n": 33, "depois": "Quando eu entrei aqui, eram duzentas pessoas usando. Eu lia tanta avaliação que já sabia o nome de metade."}
+{"a": "intermissoes/startup/s08.rpy", "n": 36, "depois": "Não é o do jornal, é o do grupo da república da Bia. Mas deixa ela achar que é."}
+{"a": "intermissoes/startup/s08.rpy", "n": 49, "depois": "Ninguém escreveu no grupo da república, ninguém ligou, ninguém lembrou que o banco existe. Pra mim, isso é aplauso."}
+{"a": "intermissoes/startup/s08.rpy", "n": 50, "depois": "O teste da semana passada achou o limite de conexões antes dos calouros, e deu tempo de corrigir."}
+{"a": "intermissoes/startup/s08.rpy", "n": 53, "depois": "Foram vinte minutos de gente esperando a lista, com a bandeja na mão."}
+{"a": "intermissoes/startup/s08.rpy", "n": 54, "depois": "O teste achou o problema, e a correção ficou na fila. Aí não adianta ter testado."}
+{"a": "intermissoes/startup/s08.rpy", "n": 55, "depois": "Isso eu já sabia, e fui aprender de novo hoje, aos cinquenta."}
+{"a": "intermissoes/startup/s08.rpy", "n": 58, "depois": "Veja bem: obra boa é a que ninguém comenta. Se o vizinho reclamou, é porque alguma coisa caiu."}
+{"a": "intermissoes/startup/s08.rpy", "n": 60, "depois": "Hoje eu saio às seis. Amanhã tem palco, e palco eu deixo pro Vinícius."}
+{"a": "intermissoes/startup/s08.rpy", "n": 74, "depois": "Me conta: se a gente começasse tudo de novo amanhã, o que você ia fazer diferente?"}
+{"a": "intermissoes/startup/s08.rpy", "n": 78, "depois": "Boa. Pedir ajuda cedo dá cinco minutos de vergonha. Deixar pra depois custa uma noite inteira."}
+{"a": "intermissoes/startup/s08.rpy", "n": 79, "depois": "Vou pôr isso num post-it verde. Verde é \\\"já sei\\\", mas essa a gente vive esquecendo."}
+{"a": "intermissoes/startup/s08.rpy", "n": 83, "depois": "Tem coisa que a pessoa nem lembra de contar. Só vendo mesmo."}
+{"a": "intermissoes/startup/s08.rpy", "n": 86, "depois": "É verdade. A gente fez o teste, mas fez colado no lançamento."}
+{"a": "intermissoes/startup/s08.rpy", "n": 87, "depois": "Da próxima vez, o teste de carga entra no plano junto com a tela, e não no fim."}
+{"a": "intermissoes/startup/s08.rpy", "n": 90, "depois": "E sabe o que eu não mudaria? A gente ter ouvido antes de construir."}
+{"a": "intermissoes/startup/s08.rpy", "n": 91, "depois": "Ninguém vai sair culpado dessa parede. Eu só quero que a próxima vez seja mais leve."}
+{"a": "intermissoes/startup/s08.rpy", "n": 93, "depois": "E que ninguém chegue no fim com essa cara de semana longa. Hoje você sai cedo, combinado?"}
+{"a": "intermissoes/startup/s08.rpy", "n": 107, "depois": "Oi! Pode sentar. Eu tô ensaiando a fala de amanhã de cabeça, e a cada cinco minutos eu esqueço tudo."}
+{"a": "intermissoes/startup/s08.rpy", "n": 108, "depois": "Égua, eu nunca subi num palco! Na escola eu fugia até de apresentação de grupo."}
+{"a": "intermissoes/startup/s08.rpy", "n": 111, "depois": "Mas agora há pouco uma caloura me perguntou: \\\"Esse app aí, o total dele mente?\\\""}
+{"a": "intermissoes/startup/s08.rpy", "n": 112, "depois": "Dois meses atrás eu ia dizer que sim, por causa daquele almoço de R$ 20 que duplicou no ônibus."}
+{"a": "intermissoes/startup/s08.rpy", "n": 113, "depois": "Aí eu falei: agora não. E é verdade!"}
+{"a": "intermissoes/startup/s08.rpy", "n": 115, "depois": "Acho que amanhã eu conto só isso. Do jeito que aconteceu, com o valor e tudo."}
+{"a": "intermissoes/startup/s08.rpy", "n": 125, "depois": "Senta aqui do meu lado. É só olhar e anotar, sem ajudar."}
+{"a": "intermissoes/startup/s08.rpy", "n": 126, "depois": "São três calouros da minha monitoria. Eles tão comparando app de finanças desde a fila."}
+{"a": "intermissoes/startup/s08.rpy", "n": 136, "depois": "Ele vai perguntar pra mim, eu sei que vai."}
+{"a": "intermissoes/startup/s08.rpy", "n": 149, "depois": "Cadê a evidência? Tá aí: primeiro uso, sem ajuda, em um minuto e meio. E ele travou no mesmo lugar que o Ítalo."}
+{"a": "intermissoes/startup/s08.rpy", "n": 151, "depois": "Cadê a evidência? Tá aí: primeiro uso, sem ajuda, em um minuto e meio. E ele travou procurando um saldo."}
+{"a": "intermissoes/startup/s08.rpy", "n": 152, "depois": "Oxe, quem chega não fala \\\"total do mês\\\" mesmo. Isso vai pra retrospectiva."}
+{"a": "intermissoes/startup/s08.rpy", "n": 162, "depois": "Oi! Chegou a melhor hora: saíram as primeiras avaliações da 1.0."}
+{"a": "intermissoes/startup/s08.rpy", "n": 163, "depois": "Nota 4,6 nas últimas cinquenta. Cinquenta! Semana passada eu comemorava quando chegavam três."}
+{"a": "intermissoes/startup/s08.rpy", "n": 165, "depois": "E cadê a evidência? Tá aqui: das cinquenta, nenhuma falou de total errado."}
+{"a": "intermissoes/startup/s08.rpy", "n": 167, "depois": "Três falam de lista lenta na hora do almoço. É justo. Foram vinte minutos, eu também ia ficar brava."}
+{"a": "intermissoes/startup/s08.rpy", "n": 169, "depois": "A mais crítica reclama da cor do botão. Oxe, essa eu aceito sorrindo!"}
+{"a": "intermissoes/startup/s08.rpy", "n": 173, "depois": "É a frase do ano! Ela nem fala do que o app faz, fala de vergonha. Por isso que eu gosto de testar com gente."}
+{"a": "intermissoes/startup/s08.rpy", "n": 186, "depois": "Que bom que você veio! Eu preciso de alguém sem medo de me corrigir."}
+{"a": "intermissoes/startup/s08.rpy", "n": 187, "depois": "São duas tarefas. Você confere os números do slide com o painel, e depois me faz as perguntas mais chatas que conseguir."}
+{"a": "intermissoes/startup/s08.rpy", "n": 195, "depois": "Não. Não, não, não! Eu inverti os dígitos?"}
+{"a": "intermissoes/startup/s08.rpy", "n": 196, "depois": "Meu, imagina eu falando 75 no palco e alguém da primeira fila abrindo o nosso painel. Fim de carreira!"}
+{"a": "intermissoes/startup/s08.rpy", "n": 203, "depois": "No beta, cinquenta e sete por cento voltam toda semana. Quem entrou há um mês eu ainda preciso separar, e dos calouros de hoje eu te digo em trinta dias."}
+{"a": "intermissoes/startup/s08.rpy", "n": 205, "depois": "Viu? Número primeiro! Treinei com o cronômetro, como a gente combinou."}
+{"a": "intermissoes/startup/s08.rpy", "n": 210, "depois": "No beta, cinquenta e sete por cento voltam toda semana. Só dos que entraram há um mês eu ainda não sei."}
+{"a": "intermissoes/startup/s08.rpy", "n": 213, "depois": "Ela só pergunta isso, né? Sempre a mesma coisa! Amanhã eu já vou subir com a resposta pronta."}
+{"a": "intermissoes/startup/s08.rpy", "n": 217, "depois": "Vai pra casa dormir! Amanhã eu quero você na plateia, de cabeça descansada."}
+{"a": "intermissoes/startup/s08.rpy", "n": 237, "depois": "Não? Então fica."}
+{"a": "intermissoes/startup/s08.rpy", "n": 238, "depois": "Ontem eu tinha doze slides, hoje eu tenho oito. Cada um que eu cortei me deixou mais calmo."}
+{"a": "intermissoes/startup/s08.rpy", "n": 239, "depois": "E essa história é verdade, nem precisa enfeitar. A Tainá vive dizendo isso da Bia, acho que vale pra mim também."}
+{"a": "intermissoes/startup/s08.rpy", "n": 240, "depois": "Amanhã a gente é o quarto da fila, com a minha mãe lá na frente, filmando na vertical. Tô pronto. Tô pronto, né?"}

@@ -1,0 +1,497 @@
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 21, "depois": "Oi! É você que tá começando hoje, né? Que bom que chegou!"}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 25, "depois": "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software. Nesse projeto, eu cuido dos requisitos."}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 31, "depois": "Hoje eu vou te apresentar pra equipe. Vem conhecer quem vai trabalhar com você!"}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 45, "depois": "Oi, mais gente no time, que bom! Eu adoro um teste difícil, então nem estranha se me vir automatizando até o café!"}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 71, "depois": "Esse aqui é o [NOME_DEVELOPER_PROJECT]. A arquitetura do sistema e o banco de dados ficam com ele."}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 73, "depois": "Se tiver dúvida de modelagem ou de banco, me chama. Eu tô ajudando a desenhar a arquitetura do ByeByeFumo."}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 81, "depois": "Essa é a [NOME_DEVELOPER_QUALITY], que cuida da qualidade do software. E ela adora ensinar, pode perguntar à vontade!"}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 83, "depois": "Oi! É verdade, eu adoro mesmo. Teste, documentação, requisito... Ficou na dúvida, me procura!"}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 90, "depois": "E esse é o [NOME_DEVELOPER_AI], que quer pôr IA em tudo."}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 93, "depois": "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama, que eu quero ver se dá pra testar aqui!"}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 101, "depois": "E, pra fechar o time, o [NOME_DEVELOPER_SECURITY], da segurança."}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 103, "depois": "Oi. Eu cuido da segurança. A gente usa checklist, log e criptografia pra proteger os seus dados e os dos pacientes."}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 118, "depois": "Daqui a pouco você já entra nas reuniões também. Teve uma ideia, pode falar!"}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 129, "depois": "Fica à vontade pra olhar a sala. O quadro da sprint é aquele ali, e as cópias do NETT ficam na estante."}
+{"a": "act1_descoberta/scene_2_escritorio.rpy", "n": 137, "depois": "Ah, alguém colou o lembrete da reunião de volta? Valeu! Sem ele, metade do time ia chegar atrasada."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 26, "depois": "Eu já! É por ele que eu sei em que hora dá pra testar uma ideia nova sem atrasar o resto."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 34, "depois": "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders, pra descobrir do que eles precisam."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 35, "depois": "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todo mundo entenda."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 55, "depois": "Uma depende da outra. Se a gente entende errado no começo, o erro vai passando de fase em fase, e lá na frente dá muito mais trabalho consertar."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 58, "depois": "Isso, e a equipe tá em todas. Na elicitação, por exemplo, a gente confere o roteiro de entrevista e o formulário dos stakeholders, pra ver se faltou alguma coisa."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 64, "depois": "Já vi projeto que pulou teste, já vi projeto que pulou documentação, e foi só problema! Por isso a gente tem o {i}plano de testes{/i}, e nas reuniões de sprint eu fico cobrando."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 65, "depois": "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 69, "depois": "A gente adapta. O jeito é ágil, com sprint a cada quinze dias, tá lá no {i}plano de gestão{/i}. Mas a gente documenta bem, porque tem revisão e auditoria, e os stakeholders acompanham tudo."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 70, "depois": "É. Mudar no meio do caminho pode, só não pode virar bagunça."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 77, "depois": "Posso dar um toque? Banco mal desenhado agora é retrabalho depois. Antes de codificar, a gente vai modelar tudo no {i}DBDiagram{/i}."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 78, "depois": "Boa, [NOME_DEVELOPER_PROJECT]! E nessas decisões técnicas todo mundo vai poder dar palpite."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 86, "depois": "Gente, e os testes automatizados? Quanto antes começar a rodar, melhor! Vai ser {i}Cypress{/i} e {i}Jest{/i}, como tá no {i}plano de testes{/i}."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 87, "depois": "Só um pedido: código limpo e no padrão. Alguém vai ter que revisar e mexer nele depois. O repositório no GitLab já tá organizado pra isso."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 96, "depois": "Às vezes a parte técnica nem é a mais difícil. Difícil é todo mundo entender a mesma coisa, né? Nisso os documentos de requisitos ajudam muito."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 97, "depois": "Segurança também não dá pra deixar pro fim. Tem que pensar nela desde o começo, e isso já tá na {i}especificação técnica{/i}."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 107, "depois": "Falando nisso, alguém aqui já mexeu com deploy automatizado? Eu queria testar umas integrações de CI/CD, tipo Jenkins ou GitLab CI, igual tá no plano do projeto."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 108, "depois": "Se for seguro e bem testado, tô dentro. Mas eu vou querer revisar cada linha desse pipeline."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 117, "depois": "E você, como prefere aprender? Pondo a mão na massa ou acompanhando os colegas nas reuniões?"}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 125, "depois": "Faz bem. Se travar em alguma coisa, me chama e a gente olha o código junto."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 129, "depois": "Adoro gente organizada! Nesse começo, anotar tudo ajuda muito."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 134, "depois": "Opa, vou cobrar, hein? Quando tiver teste pra rodar, eu te chamo."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 151, "depois": "Deixa eu perguntar uma coisa. Por que a gente traz a segurança já pro começo do ciclo?"}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 159, "depois": "E sai mesmo. Custa tempo, dinheiro e a confiança das pessoas. Por isso, no ByeByeFumo, criptografia e controle de acesso já entram na arquitetura."}
+{"a": "act1_descoberta/scene_3_reuniao_inicial.rpy", "n": 161, "depois": "Então já começou bem. A gente vai falar bastante disso no projeto, até revisando log e acesso, como pede a LGPD."}
+{"a": "act1_descoberta/scene_4_retorno_casa.rpy", "n": 79, "depois": "E aí, sobreviveu ao primeiro dia? Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!"}
+{"a": "act2_levantamento/scene_5_preparacao_entrevista.rpy", "n": 49, "depois": "Bom dia! Achei que você não vinha mais... Tá tudo bem?"}
+{"a": "act2_levantamento/scene_5_preparacao_entrevista.rpy", "n": 53, "depois": "Imagina, ônibus é assim mesmo. Você chegou, é o que importa."}
+{"a": "act2_levantamento/scene_5_preparacao_entrevista.rpy", "n": 58, "depois": "Relaxa, eu nem sou sua chefe pra brigar por isso! Só não vai virar rotina, hein?"}
+{"a": "act2_levantamento/scene_5_preparacao_entrevista.rpy", "n": 67, "depois": "Poxa, valeu! Com café e companhia o dia até começa melhor."}
+{"a": "act2_levantamento/scene_5_preparacao_entrevista.rpy", "n": 83, "depois": "Faz pergunta aberta, que rende mais. Pede um caso que aconteceu mesmo, anota o principal e pode perguntar do dia a dia delas. Às vezes o requisito mais importante nem tá no roteiro!"}
+{"a": "act2_levantamento/scene_5_preparacao_entrevista.rpy", "n": 84, "depois": "O roteiro e o questionário do Instituto você já tem no notebook. E se alguma resposta te deixar com dúvida, pergunta mais."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 25, "depois": "Doutoras, [player_name] acabou de entrar na nossa equipe de desenvolvimento. Hoje a gente veio mais pra ouvir vocês.", "nota": "só texto"}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 28, "depois": "Prazer! Olha, se preparem para ouvir, porque a gente já passou por muito sistema problemático aqui..."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 29, "depois": "Se tiver café eu fico mais calma, viu? (risos) Mas, falando sério, a rotina aqui é puxada. A gente precisa de alguma coisa que ajude de verdade."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 40, "depois": "(baixinho) Elas até vão dar a lista, mas a gente fica sem saber que problema tem por trás de cada pedido. Aí corre o risco de construir a função errada."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 47, "depois": "(baixinho) Essa pergunta já leva a solução pronta. Elas escolhem uma das duas, e a gente continua sem saber o que atrapalha de verdade."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 55, "depois": "Ih, semana passada mesmo! Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente, e o sistema travou."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 58, "depois": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia. E o sistema nem mostra quais campos são obrigatórios, você só descobre na hora de salvar."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 61, "depois": "Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 62, "depois": "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 69, "depois": "Viu só como um caso rende? A gente já sabe com quem acontece, o que acontece e o que se perde."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 71, "depois": "Agora sim! Com um caso de verdade, a gente já sabe com quem acontece, o que acontece e o que se perde."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 76, "depois": "Eu começo cadastrando quem chega. Às vezes a pessoa já veio antes e eu tenho que digitar tudo de novo: nome, data de nascimento, tudo."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 77, "depois": "Aí vou registrando a evolução, coloco os exames, vejo o que ficou pendente... E acompanho as tentativas de parar de fumar."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 79, "depois": "Já eu uso mais os relatórios clínicos, nas reuniões com a diretoria e nas pesquisas. Preciso filtrar por estágio motivacional e por carga tabágica, e exportar em PDF ou Excel. Hoje, para exportar, é um sofrimento."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 83, "depois": "Mas, [NOME_DOUTORA_2], você acha mesmo que notificação é prioridade? Para mim, relatório e painel vêm primeiro. Sem os indicadores, como é que eu presto contas?"}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 84, "depois": "Relatório é importante, doutora, eu sei. Mas sem aviso eu deixo passar coisa urgente no plantão! Exame, retorno, situação de risco, isso eu preciso saber rápido."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 86, "depois": "Pelo visto a gente vai ter que dar conta dos dois lados. O que você acha?"}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 97, "depois": "Finalmente alguém me entende! Sem indicador clínico e sem relatório que eu possa personalizar, o sistema perde o sentido para mim. Eu tenho que prestar contas e publicar pesquisa."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 98, "depois": "Só não me deixa de fora, hein? Eu preciso dos avisos de rotina!"}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 101, "depois": "Obrigada! Sem aviso a rotina não anda. Eu esqueço retorno, esqueço exame pendente..."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 102, "depois": "Tudo bem, mas eu continuo precisando dos relatórios para validar os dados. Principalmente nas pesquisas."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 108, "depois": "No fim das contas, o que eu queria mesmo era um cadastro mais prático, sabe?"}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 115, "depois": "(baixinho) Se a gente anota só \\\"prático\\\", cada um da equipe entende de um jeito, e a doutora, de outro. Melhor descobrir agora o que ela espera."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 119, "depois": "(baixinho) Assim a gente já tá dando a solução, e pode cortar campo que o atendimento exige. E \\\"moderno\\\" é tão vago quanto \\\"prático\\\"."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 129, "depois": "Eu queria parar de digitar de novo o que o sistema já tem das outras visitas. O endereço podia vir pelo CEP. E os campos obrigatórios eu quero ver marcados antes de clicar em salvar, não depois!"}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 130, "depois": "E o sistema tinha que avisar quando o CPF já está cadastrado. Hoje tem paciente duplicado, com o histórico dividido em duas fichas."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 132, "depois": "Pronto, agora \\\"prático\\\" virou coisa que dá pra conferir: aproveitar os dados que já existem, puxar o endereço pelo CEP, mostrar os campos obrigatórios e avisar do CPF duplicado."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 140, "depois": "É difícil manter tudo em dia. O sistema podia sugerir o preenchimento com base nas consultas passadas, e aceitar exame digitalizado. E a parte das comorbidades psiquiátricas, das escalas HAD e AUDIT, ainda é quase toda na mão."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 141, "depois": "É, muita coisa a gente ainda anota no papel, e depois eu tenho que digitar. Ia ser ótimo poder anexar arquivo e ver a data da última atualização do histórico."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 143, "depois": "Tem, sim. Eu preciso de um alerta quando o paciente tá em risco por álcool ou outras drogas. E de campo pra anotar a frequência, a quantidade e as tentativas de parar."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 144, "depois": "E para mim seria útil um gráfico da evolução do consumo, para ver quem está conseguindo reduzir e quem já parou de fumar."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 149, "depois": "A escala HAD é essencial no acompanhamento. Se desse pra aplicar e já calcular direto no sistema, ia economizar um tempão!"}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 150, "depois": "O cálculo da carga tabágica também é prioridade, tinha que ser automático. Outra coisa: muito paciente já usa um app, o Adeus Cigarro. Eu queria uma integração, para puxar os dados de recaída e de consumo."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 151, "depois": "E backup frequente, pelo amor de Deus! Perder tudo no meio do plantão de novo, ninguém merece."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 152, "depois": "E, no acompanhamento, um painel com a evolução dos principais indicadores de cada paciente. Isso ia facilitar muito."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 155, "depois": "Muito bom! A gente podia ter saído daqui só com uma lista de pedidos, e saiu com casos de verdade. Agora é organizar isso tudo pra próxima etapa."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 164, "depois": "Qualquer dúvida, me chama pelo app. Prefiro resolver direto com quem está fazendo o sistema."}
+{"a": "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "n": 166, "depois": "Pode contar comigo também, viu? Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)"}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 24, "depois": "Oi, chegou! Senta aqui, vamos ver com calma o que saiu da entrevista."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 25, "depois": "Trouxe café pra todo mundo? (sorri) Porque revisar isso tudo vai dar trabalho!"}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 32, "depois": "Você começou pedindo um caso concreto, e quando ela falou \\\"prático\\\" você quis saber o que era isso. Foi daí que veio o melhor da entrevista."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 34, "depois": "Começar pedindo um caso concreto foi o melhor da entrevista. No \\\"prático\\\" você precisou de um empurrão, mas chegou em tarefas que dá pra conferir."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 36, "depois": "O \\\"prático\\\" você destrinchou muito bem. Pra abrir a conversa, precisou de uma ajuda, mas o caso do plantão acabou aparecendo e rendeu muito."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 38, "depois": "Nas duas perguntas principais você precisou de ajuda, e tudo bem, as respostas vieram. Na próxima entrevista, tenta já começar pedindo um caso que aconteceu."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 40, "depois": "Olha, gostei do seu jeito de perguntar! Você foi fundo no que atrapalha as duas e anotou muito detalhe importante."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 43, "depois": "E ainda anotou as sugestões delas, que ótimo! Mas posso sugerir uma coisa?"}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 62, "depois": "Antes de documentar, a gente tem que separar o que é requisito funcional, o que é não funcional e o que é só opinião ou desejo."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 63, "depois": "Vamos treinar com três itens que saíram da entrevista. Você me diz o que é cada um."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 65, "depois": "Funcional é o que o sistema faz. Não funcional é como ele se comporta: se é rápido, se é seguro, se é fácil de usar. E desejo é quando a pessoa prefere assim, mas não tem uma necessidade clara por trás."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 77, "depois": "Não funcional fala de como o sistema se comporta, tipo rapidez ou segurança. Aqui é uma coisa que ele faz: entra o consumo, sai a carga tabágica."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 81, "depois": "Isso! É uma coisa que o sistema faz: recebe os dados e devolve um resultado. Dá até pra escrever um teste com números."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 85, "depois": "A [NOME_DOUTORA_1] pediu isso por um motivo bem concreto: hoje essa conta é feita na mão. Se tem uma necessidade clara por trás, já é mais que desejo."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 91, "depois": "Isso mesmo. Próximo!"}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 105, "depois": "Mas repara, tem número e tem condição de uso. Se dá pra medir, já é mais que preferência."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 109, "depois": "Abrir o prontuário é a função. O que esse item põe a mais é o tempo e a carga, e isso é qualidade de desempenho."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 113, "depois": "Certo! Fala de desempenho e já vem com o número e a carga. Dá pra medir."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 119, "depois": "Isso. E esse já nasce pronto pra testar."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 128, "depois": "Aparência até pode virar requisito, se tiver uma necessidade, como contraste pra quem lê no plantão. Aqui é gosto dela mesmo."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 132, "depois": "A cor não muda o que o sistema faz. Ela prefere assim, mas não tem um problema por trás."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 136, "depois": "Isso! Ninguém precisa do verde, ela só gosta. A gente anota e confirma com as duas antes de decidir."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 142, "depois": "Combinado. A gente não joga o desejo fora, só não deixa ele passar na frente do que é necessário."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 146, "depois": "Separando assim, fica mais fácil decidir o que entra primeiro e como testar cada coisa."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 149, "depois": "Ficou alguma dúvida? Pergunta de novo pros stakeholders, nem que seja por mensagem. E se mudou alguma coisa no projeto, atualiza o documento de requisitos também."}
+{"a": "act2_levantamento/scene_7_avaliacao_requisitos.rpy", "n": 167, "depois": "Bom trabalho! Agora vai tomar um café, que parte do pessoal tá lá na copa."}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 17, "depois": "Ei, vem sentar com a gente! A cabeça já não tá rendendo, é hora de parar um pouco."}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 18, "depois": "E aproveitar pra falar de bug e de meme, né?"}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 36, "depois": "Já trabalhei em projeto grande, e cada time é de um jeito. O que dá pra fazer é aprender com o erro dos outros. E com os nossos, claro."}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 38, "depois": "Eu entrei nessa porque desde pequeno eu adorava resolver problema. Até hoje, bug pra mim é diversão!"}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 42, "depois": "Já viu aquele framework novo de teste automatizado? Viciei! O deploy fica muito mais seguro."}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 44, "depois": "Eu desconfio um pouco de novidade... Mas admito: quando a escolha é boa, lá na frente faz diferença."}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 49, "depois": "Eu gosto de cozinhar, acredita? Depois de um dia de deploy tenso, não tem nada melhor que um risoto."}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 51, "depois": "Eu corro todo dia. Às vezes eu travo num problema, saio pra correr e volto com a resposta!"}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 55, "depois": "Checklist. Eu tenho checklist até pra lembrar de tomar café. E tento fechar o que comecei antes de abrir coisa nova."}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 57, "depois": "Eu ponho umas metas pequenas no dia, tipo: hoje eu resolvo pelo menos um bug cabeludo!"}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 62, "depois": "Eu já rodei a limpeza na base errada! Passei o resto da tarde restaurando o backup."}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 64, "depois": "Depois a gente ri. Mas deploy na sexta à noite, nunca. Nunca!"}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 72, "depois": "Aliás, você prefere revisar seu código por conta própria ou já passa pra outra pessoa dar uma olhada?"}
+{"a": "act2_levantamento/scene_8_cafe_informal.rpy", "n": 88, "depois": "É. Eu dou uma olhada primeiro, depois peço pra alguém pegar do zero."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 21, "depois": "Bom dia! Vamos começar pelo que acontece mais? Pensa em quem tá chegando pra atender: o que essa pessoa faz primeiro no sistema?"}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 25, "depois": "Só que antes olha esse rascunho, que saiu das anotações da entrevista. Se o caso de uso nascer de palavra vaga, ele já nasce com o problema."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 28, "depois": "Agora dá pra testar cada pedaço. Os 3 minutos são proposta nossa, a gente confirma com a [NOME_DOUTORA_2] antes de fechar."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 39, "depois": "Os campos obrigatórios têm que aparecer destacados. E se a pessoa já tem ficha, o sistema puxa o que já sabe, pra ninguém digitar de novo."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 46, "depois": "Agora o UC2, registro do histórico de saúde. O profissional entra no prontuário e preenche tratamento em andamento, medicamento, gravidez, essas coisas. E tem que dar pra atualizar em toda consulta."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 52, "depois": "Um detalhe importante: na escala HAD, que é o UC5, o sistema tem que calcular o resultado sozinho, o de ansiedade e o de depressão. E tem que dar pra salvar pela metade, se o paciente não terminar de primeira."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 71, "depois": "E se a gente usasse esses dados pra disparar alerta sozinho? Dá pra ir juntando como cada paciente evolui, e lá na frente a IA sugere uma intervenção, monta um relatório..."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 74, "depois": "Ia ser incrível! Mas primeiro o básico tem que funcionar. Vou anotar como caso de uso desejável, junto com a integração com o Adeus Cigarro e os indicadores automáticos."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 82, "depois": "Já quero ver isso rodando com teste automatizado! Só detalha bem os fluxos alternativos e as exceções. Faltou um campo, caiu a conexão, e aí, o que acontece? É disso que eu faço teste."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 84, "depois": "Deixa comigo, [NOME_DEVELOPER_TEST]! Eu separo os fluxos alternativos e as exceções e te passo pra revisar."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 94, "depois": "Já vi sistema em que ninguém pensou no fluxo alternativo. O paciente esquecia o CPF e o cadastro travava inteiro! Desde então eu reviso com quem usa antes de fechar caso de uso."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 97, "depois": "O que ajuda é jogar limpo com o time e comemorar as entregas pequenas também. E ir trocando de tarefa quando dá, pra ninguém ficar com peso demais."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 100, "depois": "Que legal ouvir isso! Eu uso a teoria todo dia, ainda mais quando tenho que explicar pros stakeholders por que a gente decidiu alguma coisa."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 104, "depois": "Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 105, "depois": "Vamos escrever agora: fluxo alternativo do UC1, paciente sem documento. Faz um cadastro provisório com nome, data de nascimento e nome da mãe. O CPF fica pendente, e o sistema lembra na próxima visita."}
+{"a": "act3_especificacao/scene_10_criacao_casos_uso.rpy", "n": 113, "depois": "(mensagem pelo chat) Quando terminar, me manda esses casos de uso? Quero revisar antes de a gente documentar tudo. Ah, e capricha nos fluxos alternativos e nas exceções!"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 19, "depois": "Sem pressa! Ainda dá tempo, se aquele relógio da cozinha estiver certo. E vê se a placa fala de pudim!"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 28, "depois": "Tá atrasado de novo, esse relógio? Ele já me fez perder o começo de uma reunião. Valeu por conferir no celular."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 53, "depois": "Sabia que você ia sentar aqui! Me diz uma coisa: tem algum padrão de arquitetura que você curte mais?"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 55, "depois": "E aí, gostando do projeto? A gente tava aqui discutindo padrão de arquitetura. Você tem algum preferido?"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 62, "depois": "Boa escolha. É simples, e eu já sei o que esperar dele."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 66, "depois": "O MVC resolve muita coisa. Só compara com as outras opções antes de decidir."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 69, "depois": "MVC é seguro. Mas, se o sistema tiver que crescer, pensa em alguma coisa mais modular também."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 72, "depois": "Desculpa me meter, gente! Se precisarem de checklist pra revisar arquitetura, eu tenho!"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 78, "depois": "Bom que você quer ir além do que já conhece. Depois eu te passo uns artigos."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 81, "depois": "Gosto dessa curiosidade. A gente pode estudar junto o que disso serve pro nosso caso."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 83, "depois": "Se quiser simular uns fluxos com IA, eu topo ajudar! Vai que sai uma ideia boa."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 88, "depois": "Relaxa, você aprende rápido. Eu te passo uns materiais que usei no começo da carreira."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 91, "depois": "Sem pressa. Esse projeto é bom pra ir testando e pegando o jeito."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 93, "depois": "Se quiser um material bem básico, eu te passo depois!"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 116, "depois": "Ei! Tava te esperando pra animar isso aqui!"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 118, "depois": "Senta aí! Sabia que eu já automatizei o teste de uma cafeteria inteira? Imagina o que dá pra fazer aqui no sistema..."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 120, "depois": "Eu tava falando de usar IA pra prever demanda e deixar os fluxos do Instituto mais rápidos. Já pensou?", "nota": "\"hospital\" virou \"Instituto\", que é o cliente do projeto"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 127, "depois": "Ah, eu tava torcendo pra você perguntar! Já deixei uns exemplos prontos, te mostro depois do almoço."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 130, "depois": "Depois do almoço, se quiser, eu abro uns scripts e umas ferramentas pra você ver!"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 133, "depois": "Código de teste também segue o padrão, hein. Qualquer dúvida, me chama."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 139, "depois": "Pô, que legal você curtir isso! Tenho um artigo salvo só pra você, depois te mando no chat."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 142, "depois": "Tá surgindo muita coisa nova! Se quiser ler, eu separo uns artigos legais."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 145, "depois": "Mas valida os dados antes. Se entra informação ruim, a IA responde ruim."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 149, "depois": "Justo! Come em paz, então."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 151, "depois": "Um almoço inteiro sem falar de bug? Será que eu consigo?"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 173, "depois": "Senta aqui! A gente tá contando os bugs mais estranhos que já pegou."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 175, "depois": "A gente tava falando dos piores bugs que já pegou em produção... e olha, tem cada caso cabeludo!"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 177, "depois": "E a maioria era bobagem: permissão errada, senha fraca."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 184, "depois": "Você não deixa escapar nada, né? Depois eu te passo o meu checklist, e esse eu não mostro pra qualquer um!"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 187, "depois": "Revisão, teste e um checklist bem feito. Depois eu te mostro como é a nossa rotina."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 190, "depois": "É verdade! E anota todo caso de erro, que depois fica muito mais fácil de corrigir."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 196, "depois": "Os principais eu te ensino. Dá até pra simular um ataque, só de treino. Mas depois do almoço."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 199, "depois": "Phishing, senha fraca, SQL injection... Eu posso te mostrar uns exemplos, e como se proteger de cada um."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 202, "depois": "Eu adoro isso! Um dia desses eu tentei hackear meu próprio sistema, só pra treinar."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 207, "depois": "Caso que a pessoa viveu é o melhor de todos! Se topar, depois você conta pro time inteiro?"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 210, "depois": "Quem aqui nunca passou um perrengue desses? Eu mesma aprendi muito assim."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 213, "depois": "Conta isso no grupo depois! Tem gente ali que vai se reconhecer."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 226, "depois": "Gente, depois do almoço a gente fecha a especificação. Se surgiu ideia aqui, eu quero ouvir."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 229, "depois": "Pode apostar, as melhores ideias pra resolver bug aparecem no almoço!"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 237, "depois": "Me chama depois. Eu te mostro o que a gente vai conferir antes de publicar."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 239, "depois": "E se quiser conversar sobre proteção de dados, é só me procurar."}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 245, "depois": "Pudim só pra quem contar bug engraçado, hein! Quem tem o melhor de hoje?"}
+{"a": "act3_especificacao/scene_11_almoco_equipe.rpy", "n": 247, "depois": "E eu tô de olho na sobremesa. Alguém racha um pudim comigo?"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 35, "depois": "Vamos revisar uns exemplos reais? Em cada um, procura o problema que mais pesa."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 49, "depois": "Muito bom! Agora olha esse aqui."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 57, "depois": "Tá claro pra você? O que será que falta aqui?"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 65, "depois": "Mas se ninguém escrever, cada um programa de um jeito. E tem uma pergunta que o texto não responde: e se faltar resposta?"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 69, "depois": "\\\"Bonita\\\" e \\\"intuitiva\\\" a gente não consegue testar. E o buraco maior continua: o que acontece quando o paciente não termina?"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 74, "depois": "Boa! É isso que a gente chama de informação ausente."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 91, "depois": "Esse parece completo, mas... será que tem alguma coisa estranha, ou faltando?"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 99, "depois": "Isso! Sem a lista, eu penso num formulário e quem vai programar pensa em outro."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 103, "depois": "Citar o formulário ajuda. Mas quem lê só o requisito não sabe quais substâncias entram, nem o que fazer quando aparece uma que não tá lá."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 107, "depois": "\\\"Rápido\\\" é vago, e o problema desse requisito é outro: ninguém disse o que entra no cadastro."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 115, "depois": "Agora o requisito lista uns exemplos, como álcool, maconha e cocaína, e tem um campo \\\"outra\\\", com descrição."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 127, "depois": "Esse tá mais detalhado, mas ainda dá pra melhorar. Você mexeria em quê?"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 134, "depois": "O texto até pode ficar melhor, mas o sistema ia continuar fazendo a mesma coisa. O risco tá nos valores que a tabela não cobre."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 138, "depois": "Sem a tabela, cada um pode pegar uma versão da escala. É por ela que a gente confere se o cálculo tá certo."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 143, "depois": "Isso é importantíssimo! É nas bordas que o cálculo costuma errar."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 151, "depois": "No critério de aceitação entram os valores de fronteira: 2 e 3, 4 e 5, 7 e 8. E um valor inválido, como 11, que o sistema tem que recusar."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 153, "depois": "A revisão fica na ficha, e na hora de testar a gente confere esses casos. Por enquanto o critério tá só escrito, o teste ainda ninguém rodou."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 165, "depois": "Agora um de desempenho. Dá pra ler de dois jeitos? Falta alguma informação?"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 172, "depois": "Fica mais simples, mas aí não dá pra testar. Número o texto já tem, o que falta é outra coisa."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 177, "depois": "Boa! Sem isso, eu meço aqui, você mede aí, e cada número sai diferente."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 181, "depois": "Mudar o número sem falar com as doutoras é decidir por elas. E ainda ia faltar dizer como medir."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 189, "depois": "E o que é \\\"carga normal\\\" a gente acerta com o Instituto, pra medir do jeito que elas vão usar."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 198, "depois": "Posso inspecionar também? Requisito estranho ou fora do padrão a gente corta agora, antes que complique a vida do time!"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 201, "depois": "Combinado! Com mais gente olhando, passa menos erro."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 205, "depois": "Aliás, já ouviu falar das categorias clássicas? Informação ausente, ambígua, inconsistente, redundante, estranha... Toda vez que for revisar, tenta achar pelo menos uma!"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 219, "depois": "Que bom! Eu prefiro ser chata agora do que todo mundo ter dor de cabeça depois."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 222, "depois": "Todo mundo já esqueceu um detalhe, eu também. Por isso a gente revisa em grupo!"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 225, "depois": "É chato mesmo, eu sei. Mas um requisito mal escrito dá problema por meses!"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 229, "depois": "Ficou ótimo! Ainda bem que a gente parou pra ler tudo de novo."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 237, "depois": "(mensagem no grupo) Curti a revisão! Um dia ainda automatizo parte desse checklist com IA, podem esperar 😅"}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 247, "depois": "Pedido novo, e chegou na hora certa! Quer escrever esse? Um requisito e um critério de aceitação, usando o checklist."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 249, "depois": "É aquele alerta que a gente destrinchou na caça à ambiguidade. Agora ela contou o motivo, então escreve inteiro, com critério."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 257, "depois": "Ficou guardado. Vou mostrar pra [NOME_DOUTORA_2] e ver se o critério bate com o que ela imagina."}
+{"a": "act3_especificacao/scene_12_especificacao_requisitos.rpy", "n": 259, "depois": "Pode deixar pendente, sem problema. O rascunho tá guardado, e depois a gente fecha junto."}
+{"a": "act3_especificacao/scene_13_retorno_casa_sem3.rpy", "n": 67, "depois": "(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente fala de arquitetura 🙂"}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 16, "depois": "Você tem dez minutos? Eu preciso escrever uma coisa e tô enrolando. Já organizei até os cabos."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 18, "depois": "Eu testei a biblioteca de datas que a gente quer usar. Marquei um retorno pro dia 10, às 21h30, e ela me devolveu dia 11."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 21, "depois": "Ela converte pro horário universal, que tá três horas na frente, e depois mostra só a data. Aí o paciente da noite aparece no dia errado."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 24, "depois": "O defeito é fácil. O difícil é quem cuida da biblioteca, o Renan. Ele foi meu estagiário."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 25, "depois": "Eu revisava o código dele com uma palavra só: refazer. Ele durou dois meses. E agora eu tenho que avisar que ele errou. De novo."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 39, "depois": "Mas a correção eu já tenho, são quatro linhas. Mando e pronto."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 41, "depois": "Se eu mando só a resposta, ele nem tem como ver que eu respondi a pergunta errada."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 53, "depois": "Os nomes das funções são ótimos, dá pra ler sem manual. Eu passei dois meses sem dizer uma coisa dessas pra ele. Vou escrever agora."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 57, "depois": "Só Joseph. Sem cargo, sem ‘à disposição’. Se ele quiser responder pra mim, eu tô ali. Se quiser falar só do defeito, também serve."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 59, "depois": "Enviei. Não dá pra desfazer. Isso eu também já testei uma vez."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 62, "depois": "Vai pra casa. Eu fico mais um minuto, pra ver se chega resposta. Um minuto, pode cronometrar."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 74, "depois": "Risoto. Eu tinha prometido pra um dia de deploy, e tá escrito em algum lugar que hoje foi um."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 76, "depois": "Quarenta minutos mexendo, uma concha de cada vez. E eu trouxe prato, que ninguém vai comer isso num guardanapo."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 87, "depois": "O Renan respondeu. Corrigiu em dois dias, com um teste pras 21h30. E outro pra Manaus, que eu nem pedi."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 90, "depois": "Eu passei anos revisando código sem explicar o motivo. Hoje, no meio do deploy, todo mundo perguntou, todo mundo respondeu, e deu certo."}
+{"a": "act4_arquitetura/evolucao_joseph.rpy", "n": 93, "depois": "Agora come. Tá no ponto por mais quatro minutos. Isso eu testei."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 26, "depois": "Hoje a gente define a arquitetura base do sistema. O que a gente escolher agora fica difícil de mudar depois, então nada de pressa."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 31, "depois": "Eu sempre digo: sistema bom é o que a equipe consegue manter. Moda a gente vê depois. Primeiro ele tem que ficar de pé e dar pra entender."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 34, "depois": "Pra testar, quanto mais modular e desacoplado, melhor! Eu automatizo cada pedaço e acho o bug mais rápido."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 37, "depois": "(baixinho) Tá com cara de sono. Pega um café, que essa discussão vai longe."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 49, "depois": "Falando em banco, eu começaria pelas tabelas principais: paciente, atendimento, exame, histórico clínico, tentativa de parada e escala tabágica."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 51, "depois": "Concordo. Paciente e atendimento é um-para-muitos, e o exame aponta pros dois. As tabelas de escala a gente normaliza, pra facilitar na hora de juntar os números."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 54, "depois": "Cada registro de evolução pode apontar pra um exame ou pra uma tentativa de parada. Ah, e log de alteração tem que ter tabela própria! Senão, como é que eu rastreio quem mexeu?"}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 56, "depois": "E se depois a gente quiser fazer análise preditiva? Já bota timestamp nas tabelas principais, que ajuda muito na mineração de dados!"}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 62, "depois": "Agora, o que vocês preferem? Monolito, que é mais simples e mais fácil de entender, ou microsserviços, já pensando em crescer depois?"}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 64, "depois": "Monolito é mais fácil de implantar e de debugar. Menos dependência, menos dor de cabeça no começo."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 66, "depois": "Mas com microsserviços eu testo cada um separado! E dá pra escalar só a parte crítica, sem mexer no sistema todo."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 71, "depois": "Posso jogar uma ideia? E se alguns módulos fossem funções serverless? Custa pouco e atualiza rapidinho!"}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 74, "depois": "Só não vamos reinventar a roda... Cada escolha dessas é mais uma coisa pra monitorar e pra integrar."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 82, "depois": "Vai ser mais fácil pra quem entrar no projeto depois. Mas a documentação tem que ser clara."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 84, "depois": "Menos armadilha no caminho. Gostei."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 89, "depois": "Adoro! Vai dar pra brincar com teste automatizado em cada serviço. Só que a integração entre eles tem que ficar caprichada."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 91, "depois": "Com a nuvem bem configurada, cada módulo cresce conforme o uso. A gente só precisa bolar um jeito bom de monitorar isso tudo."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 96, "depois": "Interessante. A gente começa simples e vai separando os módulos críticos aos poucos."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 98, "depois": "Vai dar mais trabalho de revisão. Mas a gente entrega rápido e ainda consegue crescer depois."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 100, "depois": "Gostei! Se for pra automatizar a migração, eu ajudo com os scripts e os pipelines."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 109, "depois": "Qualquer uma tem seu lado ruim. Eu quero saber onde vai doer e deixar anotado por que a gente escolheu."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 112, "depois": "E os critérios de aceitação da arquitetura, já anotou? Fácil de integrar, coberta por teste, monitorada e com rollback automático."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 115, "depois": "No banco, eu quero índice pra CPF e pra data de exame, e um campo ativo, pra busca ficar rápida. E versão em cada registro, porque em histórico clínico a gente não apaga nada por cima."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 139, "depois": "É simples, direto, e dá pra evoluir. Só não me esqueçam do versionamento."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 143, "depois": "Bora testar as integrações automatizadas desde já! Eu até já tenho um template pronto pra deploy."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 147, "depois": "É um pouco dos dois, e funciona se a equipe combinar direito. Vamos documentar o plano de migração."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 163, "depois": "Lembram do app Adeus Cigarro? Muito paciente meu já usa. Eu quero que o sistema puxe de lá as recaídas e o consumo de cada um, já nesta primeira entrega."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 165, "depois": "Doutora, a ideia é boa. Mas o app é de outra empresa: a gente precisa de autorização, de acesso aos dados, e ninguém aqui conhece essa API ainda."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 167, "depois": "Se a integração entrar agora, eu tiro tempo do autosave do histórico e do cálculo das escalas. E foi isso que vocês pediram primeiro."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 168, "depois": "Eu entendo. Mas hoje eu passo horas copiando esses números na mão para as planilhas da pesquisa. Horas."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 178, "depois": "Pra caber no prazo, eu ia ter que cortar os testes do autosave. As duas coisas, com segurança, eu não consigo prometer."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 180, "depois": "Então eu ganho um recurso novo e continuo perdendo histórico no meio do plantão? Assim não serve."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 184, "depois": "A especificação é da semana passada. E eu continuo copiando número por número na mão. Isso não some só porque ninguém anotou."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 186, "depois": "Ela tem razão. Requisito muda. O que a gente precisa é mostrar o que essa mudança custa e combinar o que vem primeiro."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 192, "depois": "Combinado. O autosave, as escalas e os testes ficam. A integração eu anotei pra gente estudar, mas data eu ainda não tenho, doutora."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 202, "depois": "Eu prefiro esperar alguns dias a receber o sistema sem isso. Enquanto vocês investigam, eu sigo com as planilhas."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 204, "depois": "Vou ver o que a API oferece, que autorização a gente precisa e quanto trabalho dá. Mas já aviso: pode ser que a gente investigue e descubra que não dá."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 215, "depois": "Tá anotado o que muda e o que vem primeiro. Agora a equipe sabe no que tá entrando."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 216, "depois": "E eu já sei o que vou continuar fazendo na mão enquanto isso. Obrigada pela franqueza."}
+{"a": "act4_arquitetura/scene_14_discussao_arquitetura.rpy", "n": 224, "depois": "Boa, gente! Já dá pra começar a escrever os testes disso."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 16, "depois": "Gente, acho que ninguém lembrou do bolo... Se der tempo, dá pra improvisar alguma coisa."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 18, "depois": "Se cada um trouxer um docinho, já vira festa! Quem consegue buscar refrigerante?"}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 28, "depois": "Genial! O bolo é o principal, todo mundo vai adorar."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 58, "depois": "Boa. Cartão a pessoa guarda. Eu ajudo a desenhar."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 73, "depois": "Ai, adorei! Com balão já fica com cara de festa."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 79, "depois": "Que nostalgia! Boa ideia pra gente dar umas boas risadas juntos."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 84, "depois": "Vai ficar demais! E todo mundo ajudou, do jeitinho que a gente gosta."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 107, "depois": "Pessoal? Por que tá tudo tão quieto aqui...?"}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 117, "depois": "Tudo de bom, cara! E nenhum sistema invadido esse ano!"}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 129, "depois": "Nossa, gente... Eu nem sei o que dizer. Vocês são demais!"}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 131, "depois": "E eu juro que olhei pra dentro e não vi ninguém."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 145, "depois": "Valeu, de verdade. É muito bom trabalhar com você."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 150, "depois": "Haha, boa! Pode testar um pedaço grande, que o controle de qualidade aqui é sério."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 155, "depois": "Nossa, essa é piada de deploy em sexta à noite!"}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 199, "depois": "O [NOME_DEVELOPER_SECURITY] volta em dez minutos e ninguém se escondeu! Da porta dá pra ver a sala inteira."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 203, "depois": "Eu seguro ele no corredor. Vou perguntar do teclado novo, isso rende dez minutos, fácil."}
+{"a": "act4_arquitetura/scene_15_aniversario_surpresa.rpy", "n": 213, "depois": "Combinado. Cada um acha um canto e reza pro [NOME_DEVELOPER_AI] não rir."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 19, "depois": "Bom dia, gente. Hoje a gente revisa o cronograma e olha os riscos do projeto. Decidir o que vem primeiro conta tanto quanto codar."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 21, "depois": "Se a semana pesou, me fala. O descanso de vocês também entra no planejamento."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 23, "depois": "Trouxe a lista de funcionalidades e requisitos, já em ordem de prioridade. Só que nem tudo cabe na primeira entrega."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 29, "depois": "Mudou uma coisa desde a reunião de arquitetura: a integração com o Adeus Cigarro entrou no cronograma como investigação, na próxima rodada, como a gente combinou com a [NOME_DOUTORA_1]. Data ninguém prometeu."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 31, "depois": "Mudou uma coisa desde a reunião de arquitetura: eu reservei dois dias pra investigar a integração com o Adeus Cigarro, e a primeira entrega ficou pra depois, como a gente combinou com a [NOME_DOUTORA_1]."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 35, "depois": "Mas antes eu quero ouvir vocês. Como é que o projeto tá indo até aqui?"}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 40, "depois": "Bom ouvir isso! Mas se aparecer um obstáculo, anota, mesmo que seja pequeno. Isso cresce rápido."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 42, "depois": "Ótimo. A gente segue nas prioridades do sprint."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 45, "depois": "Que bom que você falou. Vamos olhar o que tá pendente e onde tá travando, antes que o problema cresça."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 47, "depois": "Me passem o que ainda falta entregar. Se alguma coisa não couber no prazo, a gente conversa sobre a data."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 52, "depois": "Se a documentação não tá clara, ou se a gente não tá se falando direito, vale separar um tempo pra acertar isso."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 56, "depois": "E o prazo? Alguém acha que o cronograma tá ficando apertado?"}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 61, "depois": "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas, mas em outras acho que a gente vai ter que mudar a data."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 66, "depois": "Se quiserem, eu faço um alerta automático de progresso e de pendência."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 68, "depois": "Boa, assim ninguém leva susto. E qualquer dúvida, me tragam antes de virar urgência."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 71, "depois": "Gosto assim! Têm mais cenário de teste pra mim? Eu topo."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 73, "depois": "Só cuidado pra não encurtar demais e depois faltar tempo pra testar."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 87, "depois": "Dá pra automatizar uma parte do acompanhamento também. Uns scripts, uns alertas... Se quiserem, eu monto."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 97, "depois": "Faz sentido. A gente entrega o que mais importa e já mostra resultado."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 98, "depois": "Só que esses requisitos têm que ficar bem refinados, senão a gente vai fazer duas vezes!"}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 103, "depois": "Entregar rápido anima o time. Mas não dá pra perder de vista o que é mais crítico."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 104, "depois": "Cuidado pra tarefa grande não ficar toda pro final, hein?"}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 109, "depois": "Gosto da ideia. Em dupla, um ensina o outro."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 110, "depois": "Gostei também, ninguém fica com o peso todo nas costas!"}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 116, "depois": "Agora, na prática: pra primeira entrega, a equipe dá conta de dois itens. Só dois."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 118, "depois": "Na entrevista, as doutoras confirmaram duas coisas que atrapalham muito: perder o histórico quando o sistema trava e calcular a escala HAD na mão."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 120, "depois": "Monta o plano pra gente? Quais itens entram?"}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 133, "depois": "O extra pode até ser bom, mas a vaga vai primeiro pro que já foi confirmado."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 136, "depois": "As duas vagas foram pra extras. Os gráficos 3D nem passaram na inspeção, lembra? E a integração não tá no que a gente combinou pra essa entrega."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 137, "depois": "Na primeira entrega, o que pesa é o problema que as doutoras já têm hoje."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 155, "depois": "Ótimo. Se a gente se fala todo dia, problema nenhum chega de surpresa."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 156, "depois": "Surgiu dúvida, a gente já resolve na hora!"}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 161, "depois": "Boa. Toda semana a gente olha de novo, e ninguém esquece os pontos críticos."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 162, "depois": "Cada um podia anotar também os riscos que enxerga nas próprias tarefas."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 167, "depois": "O time é bom, eu confio. Só não quero a gente vivendo de apagar incêndio."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 168, "depois": "A experiência ajuda, mas eu ainda prefiro ter um plano."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 185, "depois": "Cronograma fechado! Vou anotar o que entra primeiro e o que a gente combinou fazer se der problema."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 186, "depois": "Vamos manter esse ritmo. Se alguma coisa travar, me chama e eu vejo quem pode resolver."}
+{"a": "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy", "n": 192, "depois": "Põe tudo no nosso wiki, gente! Quem entrar depois vai precisar. Documentação de gestão também é qualidade."}
+{"a": "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy", "n": 111, "depois": "Ah, eu tenho um modelo de checklist pra revisar requisito e código. Vou te mandar por e-mail!"}
+{"a": "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy", "n": 117, "depois": "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico."}
+{"a": "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy", "n": 118, "depois": "Ah, e tem um monte de dataset público pra você brincar com algoritmo sem medo!"}
+{"a": "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy", "n": 129, "depois": "Quer revisar uns testes? Me chama! Praticando você pega muito mais rápido."}
+{"a": "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy", "n": 131, "depois": "Aliás, já que você tá aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado no requisito de onde veio e no teste que cobre."}
+{"a": "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy", "n": 136, "depois": "C3 sem teste... Bem visto! Hoje mesmo eu escrevo um que tenta abrir o histórico com o perfil da recepção. Amanhã já entra na pipeline.", "nota": "nome técnico do teste virou descrição, para a voz conseguir dizer"}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 10, "depois": "Antes de fechar o módulo, bora testar duas fichas novas, cada uma numa cópia do cadastro? Já deixei duas fichas em cada cópia, pra gente comparar."}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 11, "depois": "A ficha A veio completa, e a B veio com o nome em branco. Com a sequência que tá na bancada agora, o que sobra no cadastro depois da ficha B?"}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 32, "depois": "Olha aqui. Na cópia A, eu tentei cadastrar a ficha completa. Na B, a ficha sem nome."}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 39, "depois": "O aviso diz que recusou, mas não diz o que ficou gravado. Pra saber, só olhando as fichas de antes e de depois."}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 41, "depois": "Foi isso mesmo! Se a gente confere antes de gravar, ficha recusada nem entra no cadastro."}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 43, "depois": "Você leu direitinho a sequência. O aviso vem, mas a ficha já tava gravada. Quem olha só a mensagem acha que deu certo."}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 47, "depois": "Fazia sentido, mas nessa sequência a gravação vem antes da conferência. A ficha em branco ficou lá no cadastro."}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 64, "depois": "Agora sim! A ficha B foi recusada, e o cadastro ficou como tava."}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 66, "depois": "Ih, ainda sobra uma ficha em branco. Vou deixar anotado como pendência."}
+{"a": "act5_implementacao/evolucao_saude.rpy", "n": 68, "depois": "Anotado. Na demonstração, isso aparece como coisa que ainda falta corrigir."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 27, "depois": "Senta aqui com a gente! A Dra. Nathalia ligou e disse que tem uma novidade."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 32, "depois": "(chamada) Posso contar uma coisa e vocês não ficam bravos comigo? Eu fiz os resumos do grupo de quarta num chat de IA. Catorze, em dez minutos! Eu costumo levar a noite inteira."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 33, "depois": "Que bom! E qual você usou? ... Espera. O que foi que você colou lá, exatamente?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 40, "depois": "(chamada) Com tudo. E ficou bonito! Só que um deles diz que o paciente usa adesivo e goma, e eu suspendi o adesivo faz duas semanas, porque deu alergia nele."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 41, "depois": "E esse texto chegou nele?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 42, "depois": "(chamada) Não, eu li antes de salvar. Mas li cansada, tá? Podia ter passado."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 44, "depois": "Eu falei dessas ferramentas pra todo mundo aqui. Contei tudo que elas fazem, e não contei o que não dá pra colar nelas."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 45, "depois": "Então são duas coisas. O texto saiu do Instituto com dado de saúde, e a resposta veio errada com cara de certa."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 46, "depois": "(chamada) E enquanto vocês resolvem, eu volto pra noite inteira?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 47, "depois": "Por enquanto, volta pra anotação, que tá certa. E a gente te devolve uma regra que dê pra testar."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 50, "depois": "(chamada) E você? Já colou num chat desses uma coisa que não devia?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 56, "depois": "(chamada) Podia mesmo. Eram onze da noite, eu tava cansada, e a página tava ali, aberta."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 80, "depois": "Entrou na lista de pedidos futuros. Não muda a entrega desse mês, mas agora tá escrito."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 81, "depois": "E dá pra testar. Foi o que eu pedi."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 84, "depois": "Na próxima vez que eu recomendar uma ferramenta, eu começo contando pra onde o texto vai. Me cobra, tá?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 109, "depois": "Eu tapei o nome da ficha. Sobraram a idade, o trabalho, o bairro e o dia do grupo, e só um senhor do grupo combina com tudo isso."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 111, "depois": "E se eu tapar a alergia também, a IA volta a sugerir o adesivo. Ela não tem como saber."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 114, "depois": "Agora o texto. Eu conferi frase por frase na anotação: duas batem, uma diz o contrário e uma não tá escrita em lugar nenhum."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 127, "depois": "Eu ia abrir uma discussão sobre qual é a melhor. ChatGPT, Claude, Gemini, um modelo aberto rodando aqui dentro... Só que eu tava começando pela pergunta errada."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 146, "depois": "E aí, o que você diz pra ela fazer hoje?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 151, "depois": "Idade, bairro, trabalho, grupo de quarta. A gente acabou de fazer isso com a ficha inventada, e sobrou uma pessoa só. Com as de verdade vai ser igual."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 160, "depois": "Dá vontade, porque o texto não ia mais sair de lá. Mas quem cuida dessa máquina na semana que vem? E quem pode entrar nela?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 161, "depois": "E o adesivo ia continuar errado. Rodar aqui dentro não faz a resposta ficar certa."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 166, "depois": "Falta uma coisa que nenhuma ferramenta resolve. Catorze anotações já saíram do Instituto. Quem precisa saber disso?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 172, "depois": "(chamada) Eu tenho a lista do que mandei, com a hora, passo pra ela agora. E vou pedir a ferramenta pra direção, por escrito, porque eu quero usar, viu?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 174, "depois": "E tem que querer mesmo! Uma noite inteira de resumo é muita coisa. Eu te ajudo a escrever o pedido."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 182, "depois": "Agora a minha parte. \\\"O sistema sugere um resumo.\\\" O que é que eu testo aí?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 186, "depois": "Escreve comigo. O que precisa ter no pedido?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 189, "depois": "(chamada) Que pode ter erro eu já sei. O que eu não sei é onde ele tá. Com esse aviso eu ia ler do mesmo jeito, cansada."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 193, "depois": "95%% de quê? Se eu conto por frase, trocar uma vírgula pesa igual a trocar um remédio. E os outros cinco, quem confere?"}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 208, "depois": "São dois testes. Frase sem origem aparece marcada, e rascunho sem assinatura não entra no prontuário. Esses eu sei escrever."}
+{"a": "act5_implementacao/scene_17b_resumos_ia.rpy", "n": 209, "depois": "(chamada) E o paciente precisa saber antes que eu uso isso, tá? Se ele não quiser, eu escrevo na mão."}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 18, "depois": "Foco total agora. Vai revisando aos poucos, porque detalhe pequeno também derruba cadastro."}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 21, "depois": "Quer revisar junto? Eu tô por aqui. Dois olhando acham mais bug que um!"}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 41, "depois": "Agora sim. Daqui a um ano você abre esse código e ainda entende."}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 47, "depois": "Boa! Sem validação, qualquer coisa que a pessoa digita errado passa. Agora não passa mais."}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 53, "depois": "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar."}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 59, "depois": "Se quiser, eu te passo um script que roda os cenários de teste sozinho!"}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 60, "depois": "Mas ele só ajuda a achar o bug, tá? Corrigir o que já tá no diff ainda é com você."}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 85, "depois": "Confere com os requisitos antes de entregar, gente! Qualquer dúvida, me chama."}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 94, "depois": "Boa. Na demo todo mundo vê, e quem tiver reclamação já fala na hora."}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 96, "depois": "Assim a gente ainda aprende como você resolveu!"}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 107, "depois": "Avisar é bom, mas da próxima chama alguém pra revisar antes. Evita susto!"}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 152, "depois": "Parabéns! Dá gosto de ver o cuidado que você tem com isso."}
+{"a": "act5_implementacao/scene_18_2_codificacao_final.rpy", "n": 156, "depois": "Na próxima sprint, bora automatizar mais um pedaço desse fluxo?"}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 15, "depois": "Antes de começar: a investigação do Adeus Cigarro terminou. Pra gente ter acesso, a empresa do app precisa autorizar. A [NOME_DOUTORA_1] já tem a resposta por escrito, com a nova data da entrega."}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 24, "depois": "Vamos direto ao ponto. Aqui o código tem que ser limpo, eficiente e seguro. Nada de gambiarra, nada de copia e cola!"}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 28, "depois": "Terminou um pedaço, me chama! Quero testar cada parte assim que ficar pronta."}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 53, "depois": "Rodar, roda. Mas não dá pra entender. E se eu não entendo, quem é que vai?"}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 56, "depois": "Já achei uns bugs nos testes automatizados. Bora corrigir junto?"}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 63, "depois": "Excelente! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, que o prazo não perdoa."}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 66, "depois": "Testar código assim é uma alegria! Os testes que eu rodei passaram."}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 73, "depois": "Se precisar de um snippet pra validar dado, ou até de automação, eu te mando agora!"}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 75, "depois": "E aproveita pra usar o checklist de qualidade! Ele segura muito bug bobo."}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 80, "depois": "O código ficou bom. Mas revisa mais uma vez, vê se tá claro e se tá no padrão."}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 90, "depois": "Ideia nova é legal, mas aqui eu preciso saber o que vai acontecer. Essa aí você vai ter que explicar pro time todo!"}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 93, "depois": "Achei umas falhas que eu nem esperava. E se a gente simplificar antes de entregar?"}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 123, "depois": "E esses bugs, a gente acerta antes de fechar o dia? Eu te ajudo."}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 127, "depois": "Os testes do jeito que você escolheu passaram de primeira! O que faltou na bancada eu deixei anotado à parte."}
+{"a": "act5_implementacao/scene_18_codificacao_implementacao.rpy", "n": 176, "depois": "Escrevi mais um teste pro cadastro. Roda comigo? Quero comparar com os primeiros resultados."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 24, "depois": "Hoje é sem pressa. Uma brecha pequena já dá muita dor de cabeça."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 28, "depois": "Os pares 2 e 3, 4 e 5, 7 e 8 e a recusa do 11 vieram lá da inspeção. A ficha diz o que a gente tem que testar. Mas caso escrito ainda não é caso aprovado, né?"}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 39, "depois": "Rodei de novo a sequência que você guardou. A tentativa foi interrompida, mas a ficha já tinha entrado na cópia. Mexer só no aviso não resolve, tem que acertar a ordem da gravação."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 41, "depois": "Rodei de novo o caso sem CPF, e a regra ainda depende da confirmação clínica. Esse ensaio não dá pra contar como cadastro aprovado."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 43, "depois": "Rodei de novo um caso na sequência guardada e comparei as fichas de antes e de depois. Tá tudo no notebook. Ajuda, mas hoje ainda tem os testes de acesso e de segurança."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 68, "depois": "Boa! Teste de unidade pega a falha logo de cara. Olha aí, já achei um bug na função de cadastro de paciente!"}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 76, "depois": "Boa escolha! Aqui a gente pega o erro na conversa entre os módulos: o relatório que não exporta, a notificação que não chega."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 84, "depois": "A recepção abrindo o histórico, o teste do quadro já tinha pegado. Sobrou outro: o perfil administrativo vê relatório clínico sem precisar. Esse tem que corrigir logo."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 86, "depois": "Olha aqui, um usuário comum entrando onde não devia. Papel mal definido dá problema sério, corrige isso logo."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 94, "depois": "Achou um campo vulnerável a SQL Injection. Anota, que esse a gente corrige já!"}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 103, "depois": "Passou de 80\\%. Agora abre a parte dos relatórios comigo, que eu quero ver o que ficou sem teste."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 110, "depois": "Confere duas coisas: se o link de recuperar a senha expira direito e se o login bloqueia depois de algumas tentativas erradas."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 119, "depois": "Com log bem feito, fica fácil entender um incidente e rastrear bug. E se der pra mandar isso automático pra um SIEM, melhor ainda!"}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 126, "depois": "E restaurar, você testou? Só simulando pra saber se o backup funciona."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 140, "depois": "Funciona assim: cada teste de segurança de hoje vale dois pontos, no máximo seis. Depois vêm três perguntas sobre como o time trabalha."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 141, "depois": "Prática adequada vale 2 pontos, meia solução vale 1 e o resto vale 0. Sem chutar pra cima, combinado?"}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 151, "depois": "Isso. A pesquisa precisa dos números, ninguém ali precisa saber quem é o paciente. É o que a LGPD pede."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 154, "depois": "Ajuda, mas é meia solução. Se a senha vaza, vai tudo junto, com nome e CPF."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 156, "depois": "Eu confio nela, mas isso não protege o arquivo. Planilha se perde, vai pro e-mail errado, fica num pendrive."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 162, "depois": "Exato. Em dado clínico, rastreabilidade é requisito."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 165, "depois": "Assim você vê o que mudou, mas não quem mudou. E dá um trabalho enorme."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 167, "depois": "Aí depende da memória de cada um. Não dá pra auditar assim."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 173, "depois": "Isso. Com o plano escrito, ninguém precisa improvisar no meio da confusão."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 175, "depois": "Esconder piora tudo. A LGPD manda comunicar, e o Instituto perde a confiança no sistema."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 178, "depois": "Pelo menos é sincero. Fica como pendência: esse plano tem que existir antes do deploy."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 201, "depois": "Pra chegar no Excelente, falta testar mais a segurança ou fechar o que ficou pela metade."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 206, "depois": "Quanto mais a gente cuida disso agora, menos risco lá na frente. Só mantenham o checklist atualizado."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 220, "depois": "Boa notícia! Lembra do teste do quadro? Ele pegou a recepção abrindo o histórico inteiro, e o [NOME_DEVELOPER_CODING] corrigiu no mesmo dia."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 226, "depois": "Antes do almoço eu rodei a revisão de papéis. A falha mais séria é que o perfil da recepção abre o histórico de saúde inteiro. Diagnóstico, escalas, tudo."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 228, "depois": "Voltei naquele quadro de rastreabilidade que a gente montou duas semanas atrás. O critério tava lá, C3: recepção abre o histórico, acesso negado. Só que nenhum teste cobria. Foi aí que passou."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 230, "depois": "Já escrevi o teste que faltava. Agora ele roda em todo commit, e a correção só entra se ele passar."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 239, "depois": "Vamos ver isso junto, linha por linha. Nessa parte eu também prefiro mais alguém olhando."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 243, "depois": "Eu tenho um script de fuzzing que acha falha bem mais rápido. Vou te mandar!"}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 251, "depois": "A senha emprestada... O teste garante que o perfil da recepção não abre o histórico. Mas se a recepção entra com a senha da doutora, o teste passa e o problema continua."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 253, "depois": "A senha emprestada... Então corrigir o perfil não basta. Se a recepção continuar com a senha da doutora, a pessoa errada abre o histórico e na trilha fica o nome da médica."}
+{"a": "act5_implementacao/scene_19_testes_seguranca.rpy", "n": 254, "depois": "São duas coisas pra fazer: um login pra cada pessoa da recepção, com agenda e cadastro, e uma conversa com a [NOME_DOUTORA_2] sobre senha emprestada."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 16, "depois": "Pessoal, antes de colocar o sistema em produção, vamos conferir se tá tudo em ordem?"}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 19, "depois": "Quem estiver no limite me avisa antes. Com cansaço, a gente erra no deploy."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 22, "depois": "Vamos passar pelo checklist final, item por item! E anotando tudo, que depois ninguém lembra o que fez."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 40, "depois": "Ótimo! Isso ajuda até quem chegar na equipe depois. Se der, guarda as versões da documentação também."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 44, "depois": "Ih, cuidado! Documento espalhado vira confusão. Escolhe um lugar só e deixa tudo lá."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 57, "depois": "Maravilha! Com teste bem feito, eu fico bem mais tranquilo no deploy. E a pipeline do CI/CD, já olhou?"}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 61, "depois": "Se o teste falhou, tem coisa ali. Anota o que aconteceu, corrige a causa e roda a suíte de novo."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 71, "depois": "Ótimo. Agora testa se dá pra restaurar os dados. E repete esse teste de tempos em tempos."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 75, "depois": "Isso não pode ficar pra depois. Backup salva projeto e salva emprego. E anota sempre o hash dele."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 81, "depois": "Eu tinha deixado isso pra depois do deploy. Ia ser tarde."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 98, "depois": "E aí, quem quer café antes do grande momento? Prometo só falar de IA se for na pausa!"}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 100, "depois": "Café de deploy é tradição! E o checklist vem junto!"}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 121, "depois": "Dá pra ir pelo tradicional, que é servidor próprio. A gente controla tudo, mas a manutenção e a segurança ficam na nossa mão."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 123, "depois": "Ou alugar uma instância na nuvem. É mais flexível, mas tem que cuidar da escala, do custo e das configurações automáticas."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 134, "depois": "Gosto. Bem configurado, é seguro. Só tem que manter tudo atualizado, com firewall e log ligados."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 138, "depois": "Boa escolha pra um sistema que vai crescer. Só fica de olho na conta no fim do mês. E escolhe região no Brasil, porque é dado de saúde."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 142, "depois": "Amo! Acabou o 'funciona só na minha máquina'! E automatiza os secrets e os tokens também, hein."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 157, "depois": "(no viva-voz) Pode ficar tranquila, [NOME_DOUTORA_1]! A gente tá conferindo tudo, daqui a pouco tá no ar!"}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 177, "depois": "Mandou bem, e foi rápido! Agora documenta como você resolveu, pra gente não cair nessa de novo."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 184, "depois": "Em três vai mais rápido! Já botei o profiling pra rodar e tô olhando o heap."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 185, "depois": "Achei uma query lenta, tô otimizando agora. Valeu pela ajuda."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 192, "depois": "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão, tá?"}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 201, "depois": "Então tem alguma coisa crescendo devagar, e o reinício escondia. É vazamento de memória."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 203, "depois": "Deixa eu ver a memória na listagem de pacientes... Achei! Cada busca guarda a lista inteira num cache que ninguém limpa."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 224, "depois": "Parabéns, equipe, tá no ar! Amanhã a gente mostra o resultado pro pessoal do Instituto."}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 231, "depois": "Hoje os bugs perderam! Que orgulho desse time!"}
+{"a": "act5_implementacao/scene_20_deploy_final.rpy", "n": 232, "depois": "Bora comemorar! A pizza hoje é por minha conta. Mas só depois de um último backup!"}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 16, "depois": "Pessoal, caprichem na apresentação, hein? É a nossa chance de mostrar o trabalho pro Instituto!"}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 18, "depois": "Ontem foi puxado, eu sei. Hoje você só precisa contar o que a gente fez, do jeito que viveu."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 29, "depois": "Ficou aquela pergunta do cadastro sem CPF. Vou levar a dúvida e as suas anotações dos testes pra equipe clínica."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 59, "depois": "Chegamos! Olha lá a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2] esperando. Respira fundo, gente, que o trabalho tá pronto!"}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 95, "depois": "Na cópia que vocês mostraram, o cadastro completo entrou, e as recusas não mexeram nas outras fichas. Sem CPF, funcionou como a gente combinou."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 96, "depois": "E ficou tudo registrado, os cinco casos. Isso ajuda a revisar essa parte, e os outros módulos têm os testes deles."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 98, "depois": "Eu vi uma falha crítica nessa cópia. Enquanto ela estiver aí, a gente não aprova esse cadastro."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 99, "depois": "Corrijam isso separado e rodem os casos de novo. E no relatório deixem o que a gente viu hoje, tá?"}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 101, "depois": "A demonstração ainda tem pendências. Quero conferir os casos que faltam antes de dizer se essa parte está boa."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 102, "depois": "O que ficou sem resposta vai pro documento, e depois a gente confirma."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 104, "depois": "Vocês não trouxeram a revisão da bancada para a demonstração. Só pelos slides, eu não tenho como avaliar esses casos."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 105, "depois": "Então a gente escreve no relatório que esses casos ficaram sem avaliação."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 112, "depois": "E obrigada por terem investigado a integração com o Adeus Cigarro antes de prometer. Valeu esperar alguns dias. Agora eu sei o que dá para fazer e o que depende do outro app."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 117, "depois": "E repitam aqueles cinco casos quando mexerem no cadastro, viu? Agora eu entendi como acompanhar isso com vocês."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 119, "depois": "Mas primeiro eu quero conferir esse cadastro com vocês. Só depois eu levo a revisão pro plantão."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 122, "depois": "Quando a equipe conversa de verdade com a gente, todo mundo sai ganhando."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 125, "depois": "Gostei de acompanhar vocês conferindo o cadastro. Deu pra entender o que mudou e o que cada teste mostrou."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 127, "depois": "Obrigada por escutarem a nossa rotina. Mesmo quando falta uma resposta, é bom poder conversar sem pressa."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 128, "depois": "Vocês se organizaram e ouviram a gente. Isso é o melhor desse projeto."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 134, "depois": "Obrigada por continuarem ouvindo a gente. Vamos marcar logo a próxima revisão?"}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 136, "depois": "Obrigada pelo trabalho. Com esse relatório, a próxima conversa já começa pelo que aconteceu."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 145, "depois": "O que tá no relatório você rodou e conferiu na sua sequência, é evidência sua. E a correção não apaga o que você tentou primeiro."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 147, "depois": "Uma parte você conferiu com a equipe. Na próxima, tenta repetir sem ajuda, e a gente vê o que já ficou claro."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 149, "depois": "Você leu, anotou, conversou, mas a cópia não chegou a ser demonstrada. Isso é revisão, e tá escrito assim no relatório."}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 159, "depois": "Ainda tem trabalho pela frente. [_sa_pend]"}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 165, "depois": "Gostei de trabalhar com você! Depois da apresentação a gente continua essa conversa?"}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 209, "depois": "Espera! A equipe inteira na recepção, no mesmo horário? Isso nunca aconteceu. Foto!"}
+{"a": "act5_implementacao/scene_21_avaliacao_final.rpy", "n": 225, "depois": "Deixa comigo. Levo as vinte e quatro pra casa e volto com uma."}
