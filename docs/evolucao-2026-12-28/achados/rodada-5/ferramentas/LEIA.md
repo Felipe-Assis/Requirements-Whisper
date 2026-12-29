@@ -7,4 +7,5 @@ Scripts usados para gerar as amostras de voz, medir sotaque e semelhança, monta
 - `sotaque.py`: vogais mantidas por fonemas. Controles: pt-BR perto de 1, pt-PT 0,79. Não substitui a escuta.
 - `semelha.py` e `confere.py`: semelhança com a voz de referência e transcrição.
 - `monta.py`: volume em -17 LUFS e montagem das cenas.
+- `cenas/`: máscaras e texturas das seis chegadas animadas.
 - `pagina5.py`, `nav.py`, `vivo.json`: página e capturas.
