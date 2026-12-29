@@ -28,6 +28,7 @@ O guia descreve a versão **1.8.2**, declarada em `game/options.rpy`. As histór
 | Teclado no itch.io, acessibilidade, continuidade de cena, mixagem e ideias para as três rotas | [Revisão de jogabilidade de 19 de novembro, com capturas e critérios de aceite](validacao/revisao-jogo-2026-11-19/README.md) |
 | Feedback do playtest até S4 da Saúde, 21 capturas e evolução da jogabilidade | [Revisão e anexos](reviews/2026-11-14-playtest-jogabilidade.md), [direção proposta](design/2026-11-14-evolucao-jogabilidade.md) e [plano para o jogo inteiro](superpowers/plans/2026-11-14-evolucao-jogabilidade.md) |
 | Evolução do celular, ajuda e identidades do elenco | [Convivência e celular](roteiros/convivencia.md) e [validação desta entrega](validacao/convivencia-chat-ajuda-2026-11-14.md) |
+| Vozes do elenco: gravação de cada pessoa, fichas e como gerar uma fala nova | [Vozes](vozes/README.md) |
 | Como simular uma revisão com objetivos de jogadores diferentes | [Personas e regras de simulação](PERSONAS.md) |
 | Telas e ações do jogo | [Galeria de interações](catalogo/interacoes.html) |
 | Cuidados ao trocar cenas, telas e imagens | [Aprendizados de manutenção](APRENDIZADOS.md) |

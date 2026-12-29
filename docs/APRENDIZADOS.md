@@ -220,7 +220,7 @@ Em 29/12/2026, "Éééégua" e "Huuum" fizeram o Higgs errar a palavra nas oito 
 
 ## Cada pessoa tem uma gravação de referência só
 
-Em 29/12/2026, o dono ouviu duas falas do Edson e achou que eram pessoas diferentes. Cada fala da rodada 8 partia de uma referência diferente (a gravação do elenco, uma tomada aprovada, outra tomada). Toda fala de uma pessoa sai da mesma matriz, guardada em `docs/evolucao-2026-12-28/vozes/blueprint/matrizes/`. A matriz sozinha não bastou: com `elation` as duas falas seguiam em 0,896 de semelhança; com `amusement` foram a 0,945. Para medir a constância, compare áudios com o mesmo tratamento: o filtro de telefone sozinho derruba a semelhança.
+Em 29/12/2026, o dono ouviu duas falas do Edson e achou que eram pessoas diferentes. Cada fala da rodada 8 partia de uma referência diferente (a gravação do elenco, uma tomada aprovada, outra tomada). Toda fala de uma pessoa sai da mesma matriz, guardada em `docs/vozes/matrizes/`. A matriz sozinha não bastou: com `elation` as duas falas seguiam em 0,896 de semelhança; com `amusement` foram a 0,945. Para medir a constância, compare áudios com o mesmo tratamento: o filtro de telefone sozinho derruba a semelhança.
 
 ## Descreva a voz a partir da ficha, sem inventar biografia
 
@@ -229,3 +229,15 @@ Em 29/12/2026, sete descrições de voz contradiziam os personagens: Dora virou 
 ## Três VoxCPM2 na mesma placa ficam mais lentos que um
 
 Em 29/12/2026, dois processos do VoxCPM2 ocuparam 13 a 14 GB dos 16 e andaram bem. O terceiro encheu a placa, e todos ficaram cerca de dez vezes mais lentos. No máximo dois.
+
+## Escreva para o ouvido só no texto enviado à voz
+
+Em 29/12/2026, o dono ouviu falas engessadas quando havia muitas vírgulas ou um termo curto entre vírgulas. A tela pode manter a pontuação da escrita. O texto que vai para o gerador passa por `docs/vozes/fala.py`, que troca só a pontuação e confere que nenhuma palavra mudou. Cuidado com "Espera, não" e com enumerações: tirar a vírgula dali muda o sentido. Os casos estão em `docs/vozes/testes.py`.
+
+## Marca de emoção em toda frase achata a voz
+
+Em 29/12/2026, as mesmas falas foram geradas com e sem marcas no Higgs Audio v3, 42 tomadas de cada. Sem marca nenhuma e com pontuação de fala, a melodia abriu mais (9,0 semitons contra 8,4), o final desceu mais (7,3 contra 6,1) e a voz ficou mais parecida com a da pessoa. Em pergunta, "???" fez a voz subir 3,7 semitons contra 0,9 de "?". A expressão da fala vem da gravação de referência: ela precisa ter ponto, pergunta e exclamação.
+
+## Meça como cada frase termina, não só o áudio inteiro
+
+Em 29/12/2026, as falas marcadas como "Entonação ruim" tinham passado por todas as conferências. A nota olhava semelhança, palavras e variação geral, e nenhuma medida dizia se a última frase descia. O corte de silêncio ainda comia até um quarto de segundo da última sílaba. `docs/vozes/mede.py` agora mede cada frase e preserva a cauda.

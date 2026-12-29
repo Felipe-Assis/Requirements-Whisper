@@ -1,0 +1,1244 @@
+{
+ "bt1": {
+  "quem": "favor_bento",
+  "estado": "pronta",
+  "falado": "Você veio mesmo, que maneiro! Não repara, é provisório. O cadarço é do meu tênis. A gente tá andando meio solto, eu e ele.",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.8,
+   "ritmo": 5.1,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -10.4,
+     "pico": 5.3,
+     "abre": 13.8
+    },
+    {
+     "sinal": ".",
+     "desce": -11.3,
+     "pico": 6.1,
+     "abre": 16.6
+    },
+    {
+     "sinal": ".",
+     "desce": -9.5,
+     "pico": 1.8,
+     "abre": 11.8
+    },
+    {
+     "sinal": ".",
+     "desce": -10.1,
+     "pico": 1.4,
+     "abre": 12.0
+    }
+   ]
+  }
+ },
+ "bt2": {
+  "quem": "favor_bento",
+  "estado": "pronta",
+  "falado": "Arrebentou na terça, naquela chuva, e o Pingo sumiu. Foi vinte minutos, pô. Vinte minutos.",
+  "agora": {
+   "ent": 1.0,
+   "var": 5.6,
+   "ritmo": 4.5,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -11.3,
+     "pico": 3.0,
+     "abre": 13.5
+    },
+    {
+     "sinal": ".",
+     "desce": -12.4,
+     "pico": -4.5,
+     "abre": 15.1
+    },
+    {
+     "sinal": ".",
+     "desce": -9.0,
+     "pico": 5.4,
+     "abre": 13.2
+    }
+   ]
+  }
+ },
+ "bt3": {
+  "quem": "favor_bento",
+  "estado": "pronta",
+  "falado": "De boa! O cadarço aguenta mais um pouco. E hoje ele nem tem plano nenhum.",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.3,
+   "ritmo": 5.3,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -11.0,
+     "pico": 3.2,
+     "abre": 12.6
+    },
+    {
+     "sinal": ".",
+     "desce": -11.6,
+     "pico": 1.5,
+     "abre": 10.5
+    }
+   ]
+  }
+ },
+ "dv1": {
+  "quem": "st_mobile",
+  "estado": "pronta",
+  "falado": "Quer ajudar de verdade? Fechou. Primeiro você tem que rodar o projeto no seu notebook. E nessa parte todo mundo sofre.",
+  "agora": {
+   "ent": 0.86,
+   "var": 6.4,
+   "ritmo": 5.3,
+   "finais": [
+    {
+     "sinal": "?",
+     "desce": -10.7,
+     "pico": -10.7,
+     "abre": 21.4
+    },
+    {
+     "sinal": ".",
+     "desce": -10.7,
+     "pico": 8.3,
+     "abre": 19.0
+    },
+    {
+     "sinal": ".",
+     "desce": -10.7,
+     "pico": -4.6,
+     "abre": 14.0
+    },
+    {
+     "sinal": ".",
+     "desce": -9.5,
+     "pico": 8.1,
+     "abre": 16.4
+    }
+   ]
+  }
+ },
+ "dv2": {
+  "quem": "st_mobile",
+  "estado": "pronta",
+  "falado": "Pronto, você já tá no histórico do GranaGo! Agora roda de novo pra conferir.",
+  "agora": {
+   "ent": 0.6,
+   "var": 4.9,
+   "ritmo": 6.0,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -13.9,
+     "pico": 1.2,
+     "abre": 14.3
+    },
+    {
+     "sinal": ".",
+     "desce": -1.4,
+     "pico": 0.4,
+     "abre": 11.7
+    }
+   ]
+  }
+ },
+ "fc1": {
+  "quem": "copa_tomas",
+  "estado": "pronta",
+  "falado": "Aí ó! Campo reservado, folha reservada! Só falta reservar a minha tarde pra jogar!",
+  "agora": {
+   "ent": 0.71,
+   "var": 3.6,
+   "ritmo": 4.6,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -5.1,
+     "pico": 1.4,
+     "abre": 6.1
+    },
+    {
+     "sinal": "!",
+     "desce": -11.8,
+     "pico": 0.1,
+     "abre": 10.6
+    },
+    {
+     "sinal": "!",
+     "desce": -8.2,
+     "pico": -2.6,
+     "abre": 8.0
+    }
+   ]
+  }
+ },
+ "fc10": {
+  "quem": "copa_tomas",
+  "estado": "pronta",
+  "falado": "Narra o meu time, vai! Só não narra quando eu chutar pra fora.",
+  "agora": {
+   "ent": 0.781,
+   "var": 3.3,
+   "ritmo": 5.3,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -12.0,
+     "pico": 2.5,
+     "abre": 11.5
+    },
+    {
+     "sinal": ".",
+     "desce": -6.8,
+     "pico": -1.9,
+     "abre": 6.2
+    }
+   ]
+  }
+ },
+ "fc11": {
+  "quem": "copa_renato",
+  "estado": "ouvir",
+  "falado": "Pô aí acabou a transmissão!",
+  "agora": {
+   "ent": 0.792,
+   "var": 4.0,
+   "ritmo": 6.4,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -13.3,
+     "pico": 1.6,
+     "abre": 8.4
+    }
+   ]
+  }
+ },
+ "fc2": {
+  "quem": "copa_renato",
+  "estado": "pronta",
+  "falado": "Calma, campeão. Qual dos dois sábados você reservou? O cartaz diz um dia e a página diz outro.",
+  "agora": {
+   "ent": 0.79,
+   "var": 4.2,
+   "ritmo": 5.0,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -11.5,
+     "pico": -3.2,
+     "abre": 15.4
+    },
+    {
+     "sinal": "?",
+     "desce": -11.5,
+     "pico": -1.1,
+     "abre": 7.7
+    },
+    {
+     "sinal": ".",
+     "desce": -12.4,
+     "pico": 3.4,
+     "abre": 10.5
+    }
+   ]
+  }
+ },
+ "fc3": {
+  "quem": "copa_tomas",
+  "estado": "pronta",
+  "falado": "Ih esse aí era o cartaz de ensaio!",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.9,
+   "ritmo": 4.0,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -14.1,
+     "pico": -1.8,
+     "abre": 10.4
+    }
+   ]
+  }
+ },
+ "fc4": {
+  "quem": "copa_danilo",
+  "estado": "pronta",
+  "falado": "Só que teve gente que ensaiou se inscrever nele, pô!",
+  "agora": {
+   "ent": 0.909,
+   "var": 3.9,
+   "ritmo": 5.8,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -15.2,
+     "pico": -0.4,
+     "abre": 9.3
+    }
+   ]
+  }
+ },
+ "fc5": {
+  "quem": "copa_danilo",
+  "estado": "pronta",
+  "falado": "E aí, dá uma força pra gente? Hoje a gente só combina o que entra nela, coisa de trinta minutos.",
+  "agora": {
+   "ent": 0.767,
+   "var": 4.1,
+   "ritmo": 5.4,
+   "finais": [
+    {
+     "sinal": "?",
+     "desce": -3.2,
+     "pico": -0.6,
+     "abre": 10.9
+    },
+    {
+     "sinal": ".",
+     "desce": -13.3,
+     "pico": 5.4,
+     "abre": 10.0
+    }
+   ]
+  }
+ },
+ "fc6": {
+  "quem": "copa_tomas",
+  "estado": "pronta",
+  "falado": "Eu preenchi a primeira linha e já copiei pra segunda, pra adiantar!",
+  "agora": {
+   "ent": 0.784,
+   "var": 3.5,
+   "ritmo": 4.8,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -5.4,
+     "pico": -0.6,
+     "abre": 9.2
+    }
+   ]
+  }
+ },
+ "fc7": {
+  "quem": "copa_renato",
+  "estado": "pronta",
+  "falado": "E clonou o horário junto, gênio!",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.6,
+   "ritmo": 5.1,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -11.0,
+     "pico": 0.5,
+     "abre": 11.3
+    }
+   ]
+  }
+ },
+ "fc8": {
+  "quem": "copa_tomas",
+  "estado": "pronta",
+  "falado": "Pior que o campo não veio junto!",
+  "agora": {
+   "ent": 1.0,
+   "var": 5.2,
+   "ritmo": 5.2,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -12.5,
+     "pico": -1.6,
+     "abre": 14.2
+    }
+   ]
+  }
+ },
+ "fc9": {
+  "quem": "copa_renato",
+  "estado": "pronta",
+  "falado": "Duas partidas entram em campo! O gramado pede demissão!",
+  "agora": {
+   "ent": 0.879,
+   "var": 4.3,
+   "ritmo": 5.4,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -14.0,
+     "pico": 0.0,
+     "abre": 13.8
+    },
+    {
+     "sinal": "!",
+     "desce": -12.5,
+     "pico": 0.5,
+     "abre": 8.6
+    }
+   ]
+  }
+ },
+ "jo1": {
+  "quem": "joice",
+  "estado": "pronta",
+  "falado": "Pera. É um jogo de louça? E você joga por vontade própria?",
+  "agora": {
+   "ent": 0.668,
+   "var": 2.4,
+   "ritmo": 4.5,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -7.4,
+     "pico": 0.0,
+     "abre": 7.0
+    },
+    {
+     "sinal": "?",
+     "desce": -2.2,
+     "pico": 6.4,
+     "abre": 7.0
+    },
+    {
+     "sinal": "?",
+     "desce": -3.4,
+     "pico": 3.9,
+     "abre": 2.4
+    }
+   ]
+  }
+ },
+ "jo2": {
+  "quem": "joice",
+  "estado": "pronta",
+  "falado": "Ah então é arquitetura! Me empresta.",
+  "agora": {
+   "ent": 0.76,
+   "var": 3.9,
+   "ritmo": 5.3,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -5.3,
+     "pico": 6.6,
+     "abre": 10.7
+    },
+    {
+     "sinal": ".",
+     "desce": -6.5,
+     "pico": 0.4,
+     "abre": 7.0
+    }
+   ]
+  }
+ },
+ "jo3": {
+  "quem": "joice",
+  "estado": "pronta",
+  "falado": "Eu vi o copo. Mas olha isso! A panela e o prato ficaram tortos pro mesmo lado. Se eu puser mais um, estraga.",
+  "agora": {
+   "ent": 0.699,
+   "var": 3.6,
+   "ritmo": 4.8,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -4.5,
+     "pico": 3.9,
+     "abre": 10.3
+    },
+    {
+     "sinal": "!",
+     "desce": -4.9,
+     "pico": 6.8,
+     "abre": 11.7
+    },
+    {
+     "sinal": ".",
+     "desce": -5.3,
+     "pico": 6.7,
+     "abre": 7.2
+    },
+    {
+     "sinal": ".",
+     "desce": -6.5,
+     "pico": 0.0,
+     "abre": 6.8
+    }
+   ]
+  }
+ },
+ "jo4": {
+  "quem": "joice",
+  "estado": "pronta",
+  "falado": "Eu avisei! Mas foi uma queda linda.",
+  "agora": {
+   "ent": 0.922,
+   "var": 3.5,
+   "ritmo": 4.7,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -6.5,
+     "pico": 4.9,
+     "abre": 11.1
+    },
+    {
+     "sinal": ".",
+     "desce": -6.7,
+     "pico": 2.6,
+     "abre": 9.2
+    }
+   ]
+  }
+ },
+ "jp1": {
+  "quem": "developer_coding",
+  "estado": "pronta",
+  "falado": "O servidor de testes é rápido de manhã e lento à tarde. Todo dia! Com o mesmo código e a mesma carga.",
+  "agora": {
+   "ent": 0.883,
+   "var": 4.8,
+   "ritmo": 5.2,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -10.2,
+     "pico": 3.8,
+     "abre": 11.2
+    },
+    {
+     "sinal": "!",
+     "desce": -13.1,
+     "pico": -6.1,
+     "abre": 6.4
+    },
+    {
+     "sinal": ".",
+     "desce": -13.1,
+     "pico": 0.7,
+     "abre": 12.0
+    }
+   ]
+  }
+ },
+ "jp2": {
+  "quem": "developer_coding",
+  "estado": "pronta",
+  "falado": "Se não dá pra conferir, não tá pronto.",
+  "agora": {
+   "ent": 0.928,
+   "var": 3.7,
+   "ritmo": 4.9,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -11.6,
+     "pico": 3.1,
+     "abre": 9.1
+    }
+   ]
+  }
+ },
+ "jp3": {
+  "quem": "developer_coding",
+  "estado": "pronta",
+  "falado": "Três da manhã não tem ninguém mexendo em nada. Por que é que cai?",
+  "agora": {
+   "ent": 0.763,
+   "var": 4.3,
+   "ritmo": 5.4,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -13.4,
+     "pico": 0.1,
+     "abre": 10.5
+    },
+    {
+     "sinal": "?",
+     "desce": -3.2,
+     "pico": 4.6,
+     "abre": 3.8
+    }
+   ]
+  }
+ },
+ "rb1": {
+  "quem": "developer_management",
+  "estado": "pronta",
+  "falado": "Pessoal, caprichem na apresentação hein? É a nossa chance de mostrar o trabalho pro Instituto!",
+  "agora": {
+   "ent": 0.879,
+   "var": 4.7,
+   "ritmo": 5.0,
+   "finais": [
+    {
+     "sinal": "?",
+     "desce": -1.9,
+     "pico": 2.4,
+     "abre": 13.1
+    },
+    {
+     "sinal": "!",
+     "desce": -11.7,
+     "pico": -0.5,
+     "abre": 10.6
+    }
+   ]
+  }
+ },
+ "rb2": {
+  "quem": "developer_management",
+  "estado": "pronta",
+  "falado": "Se o deploy da semana que vem der errado, quem é que decide voltar? E em quanto tempo?",
+  "agora": {
+   "ent": 0.767,
+   "var": 5.9,
+   "ritmo": 5.2,
+   "finais": [
+    {
+     "sinal": "?",
+     "desce": -10.1,
+     "pico": -0.5,
+     "abre": 15.6
+    },
+    {
+     "sinal": "?",
+     "desce": -9.8,
+     "pico": 8.3,
+     "abre": 18.9
+    }
+   ]
+  }
+ },
+ "rf1": {
+  "quem": "npc_roommate",
+  "estado": "pronta",
+  "falado": "Cheguei com reforço! Sabe aquele cartaz da matrícula, o do código? Então... eu digitei a minha senha.",
+  "agora": {
+   "ent": 0.903,
+   "var": 3.7,
+   "ritmo": 5.5,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -7.7,
+     "pico": 0.0,
+     "abre": 10.2
+    },
+    {
+     "sinal": "?",
+     "desce": -6.5,
+     "pico": 3.6,
+     "abre": 11.5
+    },
+    {
+     "sinal": ".",
+     "desce": -6.6,
+     "pico": 1.1,
+     "abre": 7.0
+    },
+    {
+     "sinal": ".",
+     "desce": -7.1,
+     "pico": 5.6,
+     "abre": 10.0
+    }
+   ]
+  }
+ },
+ "rf2": {
+  "quem": "npc_roommate",
+  "estado": "pronta",
+  "falado": "Deixa ela aí mesmo! Com esse seu horário, a coitada nunca mais voltava.",
+  "agora": {
+   "ent": 0.783,
+   "var": 4.1,
+   "ritmo": 5.7,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -7.8,
+     "pico": -3.7,
+     "abre": 3.6
+    },
+    {
+     "sinal": ".",
+     "desce": -8.1,
+     "pico": 2.3,
+     "abre": 10.5
+    }
+   ]
+  }
+ },
+ "rf3": {
+  "quem": "npc_roommate",
+  "estado": "pronta",
+  "falado": "Epa, outra panela? E a minha, volta quando?",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.1,
+   "ritmo": 4.3,
+   "finais": [
+    {
+     "sinal": "?",
+     "desce": -6.3,
+     "pico": 6.5,
+     "abre": 10.9
+    }
+   ]
+  }
+ },
+ "s1": {
+  "quem": "doutora_2",
+  "estado": "pronta",
+  "falado": "Ih semana passada mesmo! Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente. E o sistema travou!",
+  "agora": {
+   "ent": 0.77,
+   "var": 3.7,
+   "ritmo": 4.6,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -6.4,
+     "pico": -2.7,
+     "abre": 13.3
+    },
+    {
+     "sinal": ".",
+     "desce": -6.7,
+     "pico": 2.0,
+     "abre": 9.3
+    },
+    {
+     "sinal": "!",
+     "desce": -3.6,
+     "pico": 7.7,
+     "abre": 8.8
+    }
+   ]
+  },
+  "antes": {
+   "ent": 0.797,
+   "var": 4.0,
+   "ritmo": 5.0,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -8.6,
+     "pico": 0.6,
+     "abre": 16.3
+    },
+    {
+     "sinal": "!",
+     "desce": -6.0,
+     "pico": 6.0,
+     "abre": 8.2
+    }
+   ]
+  }
+ },
+ "s2": {
+  "quem": "doutora_2",
+  "estado": "pronta",
+  "falado": "Perdi tudo! Aí tive que perguntar tudo de novo pra ele coitado com a sala de espera cheia. E o sistema nem mostra quais campos são obrigatórios, você só descobre na hora de salvar!",
+  "agora": {
+   "ent": 0.826,
+   "var": 3.3,
+   "ritmo": 5.3,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -7.4,
+     "pico": 6.3,
+     "abre": 12.3
+    },
+    {
+     "sinal": ".",
+     "desce": -8.0,
+     "pico": 1.4,
+     "abre": 7.8
+    },
+    {
+     "sinal": "!",
+     "desce": -8.0,
+     "pico": 3.8,
+     "abre": 8.0
+    }
+   ]
+  },
+  "antes": {
+   "ent": 0.418,
+   "var": 3.2,
+   "ritmo": 4.7,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -3.5,
+     "pico": 0.7,
+     "abre": 3.2
+    },
+    {
+     "sinal": ".",
+     "desce": -1.8,
+     "pico": -1.3,
+     "abre": 7.7
+    },
+    {
+     "sinal": "!",
+     "desce": -7.7,
+     "pico": 3.8,
+     "abre": 7.5
+    }
+   ]
+  }
+ },
+ "s3": {
+  "quem": "doutora_1",
+  "estado": "pronta",
+  "falado": "Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria. E ninguém conseguiu me dizer quem tinha mexido no registro nem quando.",
+  "agora": {
+   "ent": 0.831,
+   "var": 3.3,
+   "ritmo": 5.4,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -7.3,
+     "pico": 4.6,
+     "abre": 11.2
+    },
+    {
+     "sinal": ".",
+     "desce": -6.1,
+     "pico": -3.3,
+     "abre": 6.0
+    },
+    {
+     "sinal": ".",
+     "desce": -6.9,
+     "pico": 6.0,
+     "abre": 8.6
+    }
+   ]
+  },
+  "antes": {
+   "ent": 0.837,
+   "var": 4.0,
+   "ritmo": 5.2,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -6.4,
+     "pico": -2.6,
+     "abre": 9.9
+    },
+    {
+     "sinal": ".",
+     "desce": -5.3,
+     "pico": 5.6,
+     "abre": 10.5
+    }
+   ]
+  }
+ },
+ "s4": {
+  "quem": "doutora_1",
+  "estado": "pronta",
+  "falado": "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias!",
+  "agora": {
+   "ent": 0.875,
+   "var": 3.4,
+   "ritmo": 4.4,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -5.8,
+     "pico": -0.0,
+     "abre": 8.0
+    },
+    {
+     "sinal": "!",
+     "desce": -6.5,
+     "pico": 6.2,
+     "abre": 11.6
+    }
+   ]
+  },
+  "antes": {
+   "ent": 0.196,
+   "var": 2.4,
+   "ritmo": 4.7,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -2.3,
+     "pico": 3.9,
+     "abre": 5.6
+    },
+    {
+     "sinal": ".",
+     "desce": -4.1,
+     "pico": -2.4,
+     "abre": 1.5
+    }
+   ]
+  }
+ },
+ "t1": {
+  "quem": "st_estudante",
+  "estado": "pronta",
+  "falado": "Eu tava no ônibus, voltando do campus, e fui lançar o almoço. Vinte reais, do prato feito lá perto do bloco.",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.8,
+   "ritmo": 4.6,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -8.8,
+     "pico": 3.6,
+     "abre": 12.4
+    },
+    {
+     "sinal": ".",
+     "desce": -8.9,
+     "pico": 0.1,
+     "abre": 13.5
+    }
+   ]
+  },
+  "antes": {
+   "ent": 1.0,
+   "var": 3.9,
+   "ritmo": 4.2,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -7.1,
+     "pico": 2.1,
+     "abre": 10.3
+    },
+    {
+     "sinal": ".",
+     "desce": -7.3,
+     "pico": 1.0,
+     "abre": 11.3
+    }
+   ]
+  }
+ },
+ "t2": {
+  "quem": "st_estudante",
+  "estado": "pronta",
+  "falado": "Aí a internet caiu, ficou aquela rodinha girando, girando, e eu toquei em salvar de novo.",
+  "agora": {
+   "ent": 1.0,
+   "var": 5.0,
+   "ritmo": 4.8,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -8.3,
+     "pico": 4.5,
+     "abre": 13.2
+    }
+   ]
+  },
+  "antes": {
+   "ent": 1.0,
+   "var": 4.5,
+   "ritmo": 4.8,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -8.2,
+     "pico": 6.3,
+     "abre": 11.7
+    }
+   ]
+  }
+ },
+ "t3": {
+  "quem": "st_estudante",
+  "estado": "pronta",
+  "falado": "Égua! Eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar!",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.9,
+   "ritmo": 4.9,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": -10.4,
+     "pico": 0.5,
+     "abre": 10.3
+    },
+    {
+     "sinal": "!",
+     "desce": -10.7,
+     "pico": 3.0,
+     "abre": 12.9
+    },
+    {
+     "sinal": ".",
+     "desce": -11.0,
+     "pico": 5.1,
+     "abre": 13.0
+    },
+    {
+     "sinal": "!",
+     "desce": -10.9,
+     "pico": 4.6,
+     "abre": 12.1
+    }
+   ]
+  },
+  "antes": {
+   "ent": 0.48,
+   "var": 6.1,
+   "ritmo": 4.6,
+   "finais": [
+    {
+     "sinal": "!",
+     "desce": 3.4,
+     "pico": 8.4,
+     "abre": 5.0
+    },
+    {
+     "sinal": "!",
+     "desce": 3.1,
+     "pico": 6.7,
+     "abre": 3.8
+    },
+    {
+     "sinal": ".",
+     "desce": -1.2,
+     "pico": 1.5,
+     "abre": 13.0
+    },
+    {
+     "sinal": "!",
+     "desce": -13.3,
+     "pico": 4.3,
+     "abre": 15.9
+    }
+   ]
+  }
+ },
+ "tn1": {
+  "quem": "co_legado",
+  "estado": "ouvir",
+  "falado": "Já que está tudo registrado, falta um chamado meu. Quem é a TIA NEIDE que está em primeiro naquele jogo de pombo do celular?",
+  "agora": {
+   "ent": 0.556,
+   "var": 3.4,
+   "ritmo": 5.4,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -8.8,
+     "pico": -1.4,
+     "abre": 10.1
+    },
+    {
+     "sinal": "?",
+     "desce": -7.4,
+     "pico": 1.4,
+     "abre": 7.3
+    }
+   ]
+  }
+ },
+ "tn2": {
+  "quem": "co_qualidade",
+  "estado": "ouvir",
+  "falado": "Está em apuração.",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.4,
+   "ritmo": 5.7,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -10.8,
+     "pico": 0.7,
+     "abre": 11.1
+    }
+   ]
+  }
+ },
+ "tn3": {
+  "quem": "co_legado",
+  "estado": "pronta",
+  "falado": "Então eu ajudo. O recorde foi às onze e dez da noite. Hoje eu abri o registro do backup. E nessa mesma noite tem um visto às onze e doze. No seu nome.",
+  "agora": {
+   "ent": 0.713,
+   "var": 3.1,
+   "ritmo": 5.1,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -4.7,
+     "pico": 2.7,
+     "abre": 6.6
+    },
+    {
+     "sinal": ".",
+     "desce": -9.0,
+     "pico": 0.4,
+     "abre": 7.7
+    },
+    {
+     "sinal": ".",
+     "desce": -4.6,
+     "pico": 0.0,
+     "abre": 7.0
+    },
+    {
+     "sinal": ".",
+     "desce": -5.3,
+     "pico": 3.9,
+     "abre": 6.8
+    },
+    {
+     "sinal": ".",
+     "desce": -9.7,
+     "pico": 1.1,
+     "abre": 10.6
+    }
+   ]
+  }
+ },
+ "tn4": {
+  "quem": "co_qualidade",
+  "estado": "pronta",
+  "falado": "Eu terminei a rodada e fui conferir a cópia. Não me orgulho da ordem.",
+  "agora": {
+   "ent": 0.984,
+   "var": 4.4,
+   "ritmo": 5.0,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -7.1,
+     "pico": -3.5,
+     "abre": 11.7
+    },
+    {
+     "sinal": ".",
+     "desce": -6.8,
+     "pico": -4.3,
+     "abre": 10.8
+    }
+   ]
+  }
+ },
+ "tn5": {
+  "quem": "co_qualidade",
+  "estado": "ouvir",
+  "falado": "Eu troco o apelido hoje.",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.7,
+   "ritmo": 6.7,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -9.0,
+     "pico": -2.6,
+     "abre": 11.8
+    }
+   ]
+  }
+ },
+ "tn6": {
+  "quem": "co_legado",
+  "estado": "pronta",
+  "falado": "Não troca não. Em março eu vou para casa. Quero abrir esse jogo de pijama e ver a Tia Neide em primeiro.",
+  "agora": {
+   "ent": 0.661,
+   "var": 3.0,
+   "ritmo": 5.7,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -9.4,
+     "pico": 2.4,
+     "abre": 9.6
+    },
+    {
+     "sinal": ".",
+     "desce": -2.9,
+     "pico": 2.8,
+     "abre": 4.8
+    },
+    {
+     "sinal": ".",
+     "desce": -7.3,
+     "pico": 2.2,
+     "abre": 7.3
+    }
+   ]
+  }
+ },
+ "tn7": {
+  "quem": "co_qualidade",
+  "estado": "pronta",
+  "falado": "Então eu vou ter que continuar jogando.",
+  "agora": {
+   "ent": 1.0,
+   "var": 4.2,
+   "ritmo": 5.6,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -7.8,
+     "pico": 2.3,
+     "abre": 12.7
+    }
+   ]
+  }
+ },
+ "tn8": {
+  "quem": "co_legado",
+  "estado": "pronta",
+  "falado": "Vai. Mas confere a cópia primeiro.",
+  "agora": {
+   "ent": 0.984,
+   "var": 4.0,
+   "ritmo": 4.7,
+   "finais": [
+    {
+     "sinal": ".",
+     "desce": -8.1,
+     "pico": 2.8,
+     "abre": 9.8
+    }
+   ]
+  }
+ },
+ "_copa_antes": [
+  0.856,
+  0.456,
+  0.411,
+  0.36,
+  1.0,
+  0.368,
+  0.233,
+  0.2,
+  0.832
+ ]
+}

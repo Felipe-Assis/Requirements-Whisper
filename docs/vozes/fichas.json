@@ -1,0 +1,4786 @@
+{
+ "fichas": {
+  "developer_requirements": {
+   "nome": "Emily",
+   "papel": "Requisitos da equipe de saúde.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 206,
+   "numero_de_falas_tsv": 203,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     29,
+     39
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Faz uma pergunta curta e devolve a resposta em palavras comuns.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/oficina_saude.rpy:31",
+     "texto": "No fluxo alternativo que discutimos, o CPF pode ficar pendente.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:167",
+     "texto": "Bom trabalho, [player_name].",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 29–39, medium-high, clear soft rounded tone, short questions followed by a listening pause, light dry warmth.",
+   "evitar": "Virar locutora de treinamento.",
+   "conversa_com": [
+    {
+     "id": "developer_quality",
+     "cenas_em_comum": 13
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 12
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 12
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 11
+    },
+    {
+     "id": "developer_management",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "developer_project",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "developer_security",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "doutora_1",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_mentora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "developer_requirements",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_requirements/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-aguda, clara, macia, ressonância frontal; pausas que convidam a outra pessoa a continuar",
+    "sha256_declarado": "18467159f7f3b391c06fcaefa5e595bfd8c5211ad5744f4c6fb2f2f3a4c91b61"
+   }
+  },
+  "developer_coding": {
+   "nome": "Joseph",
+   "papel": "Programação da clínica.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 157,
+   "numero_de_falas_tsv": 156,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     28,
+     40
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Fala em passos curtos, com autoridade. Admite erro com algum custo.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/oficina_saude.rpy:35",
+     "texto": "Você pode trocar a ordem das três etapas.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:159",
+     "texto": "Ainda temos trabalho pela frente. [_sa_pend]",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 32–42, deep firm voice, serious and authoritative, clipped decisive sentences.",
+   "evitar": "Rir da falha de outra pessoa.",
+   "conversa_com": [
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 22
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 18
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 12
+    },
+    {
+     "id": "developer_quality",
+     "cenas_em_comum": 10
+    },
+    {
+     "id": "developer_project",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "developer_management",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "developer_security",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "doutora_1",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "developer_coding",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_coding/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-grave arredondado, conversa fluida e leve, finais um pouco ascendentes",
+    "sha256_declarado": "10fafb2cc3617467ed969f944288f5663d9c5a86c707eab53e038beeb1297d62"
+   },
+   "ajuste_r10": "Pedido do dono na R9: mais séria e autoritária; estava passiva."
+  },
+  "developer_management": {
+   "nome": "Robert",
+   "papel": "Coordena prazos da equipe de saúde e explica as contas usadas pelas médicas.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 83,
+   "numero_de_falas_tsv": 83,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     37,
+     49
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Períodos médios, horário e responsável no fim. Animado e seguro.",
+   "exemplos": [
+    {
+     "fonte": "game/story/act1_descoberta/scene_2_escritorio.rpy:63",
+     "texto": "Dúvida de prazo, documento sumido, fala comigo.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:16",
+     "texto": "Pessoal, caprichem na apresentação.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 37–49, resonant baritone, warm, lively and assertive.",
+   "evitar": "Voz de palanque.",
+   "conversa_com": [
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "developer_quality",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "developer_project",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "developer_security",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "doutora_1",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "developer_management",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_management/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Grave aberto e sustentado, cadência regular, pequenas pausas antes de confirmar",
+    "sha256_declarado": "688958ee71ce2c5bc36395e7c5dbcda78e4677bcfd4620c14fe4037eb8652a04"
+   },
+   "ajuste_r10": "O dono marcou \"Quase\" na R9, sem dizer o motivo. Proposta: mais vivo e mais firme."
+  },
+  "developer_ai": {
+   "nome": "Lucas",
+   "papel": "Trabalha com IA e procura parceria para experimentar ideias.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 80,
+   "numero_de_falas_tsv": 80,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     24,
+     34
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Arranca com um convite, emenda hipóteses, ri de si mesmo.",
+   "exemplos": [
+    {
+     "fonte": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:26",
+     "texto": "Eu gosto de saber em que hora dá pra testar uma ideia nova sem atrasar o resto.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:155",
+     "texto": "Piada digna de deploy em sexta-feira à noite!",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 24–34, mid-high, airy bright resonance, quick starts and self-amused hesitation.",
+   "evitar": "Empolgação em volume máximo.",
+   "conversa_com": [
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 22
+    },
+    {
+     "id": "developer_quality",
+     "cenas_em_comum": 16
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 16
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 12
+    },
+    {
+     "id": "developer_project",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "developer_security",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "developer_management",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "developer_ai",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_ai/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-agudo luminoso, leve ar na emissão e ritmo rápido com pequenas mudanças de entonação",
+    "sha256_declarado": "61583dbc12bf561ae95980455af93aec2acd44aa75465ba9c935cf352d39c607"
+   }
+  },
+  "developer_quality": {
+   "nome": "Daiana",
+   "papel": "Qualidade na saúde.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 90,
+   "numero_de_falas_tsv": 88,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     32,
+     45
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Didática, frases médias.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/universidade.rpy:123",
+     "texto": "Você já passou por todas as folhas.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/falas/cidade-revisao.jsonl:4",
+     "texto": "Uma pergunta concreta assim ajuda a não encher o cartaz com a resposta errada.",
+     "tipo": "texto revisto na rodada 8",
+     "linha_no_roteiro": "game/story/interiores/cidade_aberta.rpy:54"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 32–45, mid-low, velvety clear tone, even phrasing and patient, playful firmness.",
+   "evitar": "Tratar o erro como bronca.",
+   "conversa_com": [
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 16
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 13
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 11
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 10
+    },
+    {
+     "id": "developer_project",
+     "cenas_em_comum": 7
+    },
+    {
+     "id": "developer_management",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "developer_security",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "developer_quality",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_quality/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio, foco frontal limpo, firmeza suave e terminações estáveis",
+    "sha256_declarado": "18ccff360e770ebf5014e02400e6375d4db0c71ec36b6190510ff37a03ee52e9"
+   }
+  },
+  "developer_project": {
+   "nome": "Heitor",
+   "papel": "Modelagem e banco de dados.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 50,
+   "numero_de_falas_tsv": 50,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     32,
+     45
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Curto, vocabulário concreto de banco.",
+   "exemplos": [
+    {
+     "fonte": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:66",
+     "texto": "MVC resolve muita coisa!",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/act5_implementacao/scene_20_deploy_final.rpy:84",
+     "texto": "Se o servidor caísse amanhã, os exames anexados sumiam.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 32–45, low, matte compact tone, brief evenly spaced phrases and practical restraint.",
+   "evitar": "Arrastar o fim de todas as frases.",
+   "conversa_com": [
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "developer_quality",
+     "cenas_em_comum": 7
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "developer_management",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "developer_security",
+     "cenas_em_comum": 3
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "developer_project",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_project/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-grave cheio, vogais um pouco mais longas, ritmo calmo e encadeado",
+    "sha256_declarado": "71d4c919dfef6de7daa6c03accf23040b126fe96908840992c2ba5f0d99fc96e"
+   }
+  },
+  "developer_security": {
+   "nome": "Mateus",
+   "papel": "Segurança.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 113,
+   "numero_de_falas_tsv": 113,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     32,
+     45
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Reconstrói hora, ação e autoria em frases médias.",
+   "exemplos": [
+    {
+     "fonte": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:97",
+     "texto": "E lembrar que segurança não é só um detalhe no final, tem que ser pensada desde o início — já",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/saude/comum.rpy:506",
+     "texto": "As pessoas acham que eu sou lento.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 32–45, low, firm chest resonance, deliberate pauses and quiet investigative focus.",
+   "evitar": "Tom de ameaça ou vigilante.",
+   "conversa_com": [
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 7
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "developer_quality",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "developer_project",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "developer_management",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "saude_npc_recepcao",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "developer_security",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_security/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Grave escuro de menor projeção, articulação precisa e silêncio entre pensamentos",
+    "sha256_declarado": "a7d3168ac4cecb394b16557caeffa4e666ac4ae25392d2d7839b99921402810f"
+   }
+  },
+  "developer_test": {
+   "nome": "César",
+   "papel": "Testes da clínica.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 149,
+   "numero_de_falas_tsv": 145,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     27,
+     39
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Ritmo de investigação, perguntas em pares.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/oficina_saude.rpy:49",
+     "texto": "O sistema recusou a ficha, mas ela ficou na cópia.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/act5_implementacao/evolucao_saude.rpy:45",
+     "texto": "Dessa vez a conferência vem antes da gravação, então a ficha B nem chegou a entrar.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 27–39, mid, lightly reedy, syncopated questions and alert understated humor.",
+   "evitar": "Brincar com o paciente.",
+   "conversa_com": [
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 18
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 16
+    },
+    {
+     "id": "developer_quality",
+     "cenas_em_comum": 11
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 11
+    },
+    {
+     "id": "developer_project",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "developer_security",
+     "cenas_em_comum": 7
+    },
+    {
+     "id": "developer_management",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "doutora_1",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "developer_test",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/developer_test/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio, seco e articulado, ataques curtos, ritmo ágil; sorriso discreto na voz",
+    "sha256_declarado": "34c3a4af5a57c137cac84ba6e4874263d38e1166ea9af85137aa386bfe439f30"
+   }
+  },
+  "doutora_1": {
+   "nome": "Dra. Michelle",
+   "papel": "Médica que pede integração e negocia prioridades com a equipe.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 79,
+   "numero_de_falas_tsv": 78,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "A rodada orienta voz de uns 50 anos, sem idade canônica.",
+    "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/voz.md:43",
+    "faixa": [
+     48,
+     54
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Explica o que custa tempo de consulta, faz pausas claras e pede confirmação antes de seguir.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/oficina_saude.rpy:61",
+     "texto": "O paciente pode chegar sem CPF.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/falas/inter-saude.jsonl:262",
+     "texto": "Que bom que você veio. Eu queria mesmo falar com alguém da equipe sem a sala cheia.",
+     "tipo": "texto revisto na rodada 8",
+     "linha_no_roteiro": "game/story/intermissoes/saude/s02.rpy:124"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 48–54, low, dark centered resonance, unhurried clean pauses and composed clinical authority.",
+   "evitar": "Aspereza irritada ou pressa.",
+   "conversa_com": [
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "developer_management",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "doutora_1",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/doutora_1/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-grave, centrado e acolhedor, pausas nítidas, emissão sem pressa",
+    "sha256_declarado": "f2dd7fd2205fd3d4a674500e13fc1308c70d1396933f1a79e66c418eb05af92b",
+    "preferida_rodada_8": {
+     "arquivo": "docs/evolucao-2026-12-28/vozes/rodada-8/referencias/michelle_nova.wav",
+     "fonte": "docs/evolucao-2026-12-28/votos.md:246",
+     "nota": "Nova K, com entrega mais calma."
+    }
+   },
+   "ajuste_r10": "O dono escolheu na R9 a segunda voz, de médica. Pediu também menos monotonia nas duas médicas."
+  },
+  "doutora_2": {
+   "nome": "Dra. Nathalia",
+   "papel": "Médica que ouve Seu Ivo e acompanha a rotina da recepção.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 139,
+   "numero_de_falas_tsv": 139,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     32,
+     44
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Intercala o que viu no atendimento com perguntas diretas e humor de quem conhece a rotina.",
+   "exemplos": [
+    {
+     "fonte": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:29",
+     "texto": "Se servir café eu fico mais calma, viu? (risos) Mas falando sério, a rotina aqui é puxada.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/falas/inter-saude.jsonl:145",
+     "texto": "Quer saber por que eu escolhi tabagismo? Todo mundo pergunta. Não é a área mais charmosa, eu sei.",
+     "tipo": "texto revisto na rodada 8",
+     "linha_no_roteiro": "game/story/intermissoes/saude/comum.rpy:642"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 32–44, mid-high, bright open tone, lively conversational pace and attentive warmth.",
+   "evitar": "Copiar o grave e as pausas de Michelle.",
+   "conversa_com": [
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "saude_npc_recepcao",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "doutora_1",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "developer_management",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_quality",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "paciente_ambulatorio",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "paciente_fila",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "paciente_retorno",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "saude_npc_celia",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "saude_npc_ivo",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "doutora_2",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/doutora_2/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-agudo claro e mais móvel, fraseado ligeiramente mais rápido que Michelle",
+    "sha256_declarado": "dafb5003f8414bebef415703f118f79241f6679a45a4c59250dad447aa00d894"
+   },
+   "ajuste_r10": "Pedido do dono na R9: menos monótona."
+  },
+  "saude_npc_recepcao": {
+   "nome": "Sônia",
+   "papel": "Atende no balcão e tenta resolver a falta de documento do paciente.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 38,
+   "numero_de_falas_tsv": 38,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     36,
+     49
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Rápida, orienta com verbo de ação, trata por senhor.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/convivencia.rpy:474",
+     "texto": "Hoje o café veio numa xícara de verdade.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/saude/mentoria_encontros.rpy:118",
+     "texto": "Sem agenda eu não marco retorno.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 36–49, mid, dry forward placement, brisk linked phrases and courteous practicality.",
+   "evitar": "Impaciência com quem espera.",
+   "conversa_com": [
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "developer_security",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "paciente_ambulatorio",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "paciente_fila",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "saude_npc_recepcao",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/saude_npc_recepcao/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio quente, firme e cheio, ritmo prático com acolhimento na saída das frases",
+    "sha256_declarado": "4b25a9e4b0f81f277450a7d364efd3f114135c0128ea74dd386d10c300ab11c7"
+   }
+  },
+  "saude_npc_ivo": {
+   "nome": "Seu Ivo",
+   "papel": "Paciente que conta à médica sobre o luto e a volta ao cigarro.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 15,
+   "numero_de_falas_tsv": 15,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "A direção da arte descreve homem idoso.",
+    "fonte": "docs/arte/retratos-contatos-2026-11-14/lote-a/tarefas.json:24",
+    "faixa": [
+     63,
+     75
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Pausas, números do cotidiano e uma lembrança por vez.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/convivencia.rpy:488",
+     "texto": "Estou tentando descobrir o nome dessa árvore.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/saude/mentoria_encontros.rpy:58",
+     "texto": "Voltei pros vinte, doutora.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 63–75, low, soft woody resonance, loosely spaced memories and gentle humor.",
+   "evitar": "Tremor ou tosse artificiais.",
+   "conversa_com": [
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "saude_npc_ivo",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/saude_npc_ivo/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Voz madura, grave redondo e macio, ritmo pausado com articulação natural",
+    "sha256_declarado": "27ec16ffb893983d63f3ac5592cf509b435bc31a483ca579a46fd3927bb970b0"
+   }
+  },
+  "saude_npc_celia": {
+   "nome": "Dona Célia",
+   "papel": "Paciente que precisa achar o que ficou escondido na interface.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 18,
+   "numero_de_falas_tsv": 18,
+   "idade": {
+    "status": "dita",
+    "motivo": "A especificação da cena diz 62.",
+    "fonte": "docs/design/intermissoes-saude.md:573",
+    "anos": 62
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Pergunta curta seguida de observação irônica.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/convivencia.rpy:502",
+     "texto": "Quero um cartão bonito, mas com espaço para escrever.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/saude/mentoria_encontros.rpy:214",
+     "texto": "Estava escondido.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 62, mid-low, focused bright edge, short pointed questions and playful resolve.",
+   "evitar": "Fragilidade fabricada.",
+   "conversa_com": [
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "saude_npc_celia",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/saude_npc_celia/casting-direcao.json",
+    "candidata": "c",
+    "direcao": "Voz madura, médio claro e sonoro, presença direta e final de frase firme",
+    "sha256_declarado": "faea7a47f44db156c2232ce78211421966f0e30ac64a713bbf170b837c9b48d2"
+   }
+  },
+  "npc_roommate": {
+   "nome": "Rafa",
+   "papel": "Divide a casa com [player_name].",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 70,
+   "numero_de_falas_tsv": 70,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     21,
+     30
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Provoca com carinho antes de oferecer ajuda. Fala solto e rápido, quase rindo.",
+   "exemplos": [
+    {
+     "fonte": "game/story/act1_descoberta/scene_4_retorno_casa.rpy:79",
+     "texto": "E aí, [player_name]!",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/05_jantar.rpy:273",
+     "texto": "A minha voltou limpa.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 21–26, mid-high, bright and youthful, bouncy loose rhythm, teasing, close to laughing.",
+   "evitar": "Posar de comediante.",
+   "conversa_com": [
+    {
+     "id": "favor_guto",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "favor_lia",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "favor_helena",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "npc_roommate",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/npc_roommate/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-grave leve e próximo, pequena ressonância nasal, conversa solta e ritmo médio",
+    "sha256_declarado": "6db58be8034cd6dd0b36c2cab0597fea74fcba07840711b1892b6070b70f85cb"
+   },
+   "ajuste_r10": "Pedido do dono na R9: menos madura e mais brincalhona."
+  },
+  "joice": {
+   "nome": "Joice",
+   "papel": "Amiga de [player_name] nas três rotas.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 666,
+   "numero_de_falas_tsv": 665,
+   "idade": {
+    "status": "dita",
+    "motivo": "A própria Joice diz a idade.",
+    "fonte": "game/story/favores/22_um_convite.rpy:420",
+    "anos": 29
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Repara primeiro num detalhe do desenho ou da mesa.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/17_versoes_joice.rpy:29",
+     "texto": "Não me deixa fechar isso.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/18_conta_sopa.rpy:706",
+     "texto": "Quebrar de propósito e ninguém briga?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 29, mid, warm breath-edged tone, elastic pauses and curious self-corrections.",
+   "evitar": "Voz adolescente ou sussurro constante.",
+   "conversa_com": [
+    {
+     "id": "favor_guto",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "favor_lia",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "copa_danilo",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "favor_bento",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "npc_roommate",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "saude_npc_recepcao",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "co_solicitante",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "favor_nina",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "pessoa_corredor",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "visitante_concurso",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "joice",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/joice/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio quente com ar suave, ritmo flexível e pequenas pausas de observação; íntima sem sussurro constante",
+    "sha256_declarado": "b585897a943c1205077b6f9dd22191a4e4e11f669b79107e69ebc2925f80ce1f"
+   }
+  },
+  "st_mentora": {
+   "nome": "Tainá",
+   "papel": "Mentora na GranaGo.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 260,
+   "numero_de_falas_tsv": 260,
+   "idade": {
+    "status": "dita",
+    "motivo": "Idade escrita na ficha de arte.",
+    "fonte": "docs/rotas/startup-assets.json:14",
+    "anos": 33
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Alterna prazo curto com pergunta aberta.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/startup/s01.rpy:15",
+     "texto": "Sexta, três da tarde, e a semana já rendeu.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/falas/inter-startup.jsonl:76",
+     "texto": "Hoje são duas horas, então não vai dar pra fazer tudo. Começa pelo que te der mais vontade.",
+     "tipo": "texto revisto na rodada 8",
+     "linha_no_roteiro": "game/story/intermissoes/startup/s01.rpy:23"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 33, mid, full clear resonance, nimble friendly phrasing and steady coaching.",
+   "evitar": "Virar palestrante motivacional.",
+   "conversa_com": [
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 17
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 15
+    },
+    {
+     "id": "st_ceo",
+     "cenas_em_comum": 10
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 10
+    },
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "st_mentora",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_mentora/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio levemente granulado, quente, fala ágil e expressiva",
+    "sha256_declarado": "14bc9bd72293ff2e908aeb802fbdea6712075780c50f55679ee43f7d7a13e54b"
+   }
+  },
+  "st_techlead": {
+   "nome": "Otávio",
+   "papel": "Líder técnico da GranaGo.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 239,
+   "numero_de_falas_tsv": 239,
+   "idade": {
+    "status": "dita",
+    "motivo": "Idade escrita na ficha de arte.",
+    "fonte": "docs/rotas/startup-assets.json:26",
+    "anos": 50
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Conta um caso em sequência, com hora e consequência.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/presenca_elenco.rpy:74",
+     "texto": "Anotar o caminho até o erro faz diferença.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/startup/s08.rpy:48",
+     "texto": "Sabe qual é o melhor pico?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 50, low, broad mellow resonance, spacious phrasing and analytical patience.",
+   "evitar": "Grave artificial de locutor.",
+   "conversa_com": [
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 20
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 15
+    },
+    {
+     "id": "st_mentora",
+     "cenas_em_comum": 10
+    },
+    {
+     "id": "st_ceo",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "st_techlead",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_techlead/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-grave seco e econômico, pausas curtas, pouca variação de volume",
+    "sha256_declarado": "5ed69849d730c3c527f0e2cf86afba4abd24dfbf03018e80fcde6919629f3d71"
+   }
+  },
+  "st_mobile": {
+   "nome": "Davi",
+   "papel": "Desenvolve o aplicativo.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 257,
+   "numero_de_falas_tsv": 257,
+   "idade": {
+    "status": "dita",
+    "motivo": "Idade escrita na ficha de arte.",
+    "fonte": "docs/rotas/startup-assets.json:38",
+    "anos": 24
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Frases rápidas, pensa com o dedo na tela. Energia alta.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/presenca_elenco.rpy:66",
+     "texto": "Fiquei pensando no botão de confirmação.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/startup/s07.rpy:52",
+     "texto": "Se a gente responder errado, volta rejeitado.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 24, mid-high, bright forward ring, fast energetic runs and eager checking.",
+   "evitar": "Correr a ponto de perder palavras.",
+   "conversa_com": [
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 20
+    },
+    {
+     "id": "st_mentora",
+     "cenas_em_comum": 15
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 13
+    },
+    {
+     "id": "st_ceo",
+     "cenas_em_comum": 7
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "st_mobile",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_mobile/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-agudo com ressonância frontal leve, ritmo saltado e pequenas acelerações",
+    "sha256_declarado": "648896a5a757acfacae78c93ede61738cf9bb3cecadd114220d20bfa0f1fd92d"
+   },
+   "ajuste_r10": "Pedido do dono na R9: o timbre está bom; falar mais rápido e com mais energia."
+  },
+  "st_qualidade": {
+   "nome": "Lorena",
+   "papel": "Organiza testes com calouros e o Clube das Testers.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 273,
+   "numero_de_falas_tsv": 254,
+   "idade": {
+    "status": "dita",
+    "motivo": "Idade escrita na ficha de arte.",
+    "fonte": "docs/rotas/startup-assets.json:50",
+    "anos": 30
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Chama para perto, pergunta e espera.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/startup/s04.rpy:201",
+     "texto": "Vou mandar uma mensagem pra cada um, hoje ainda.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/scripts/mechanics/transferencia_reserva.rpy:11",
+     "texto": "Ninguém testou ainda.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 30, mid-low, lightly grainy edge, brisk pointed beats and good-humored skepticism.",
+   "evitar": "Deboche com quem testa.",
+   "conversa_com": [
+    {
+     "id": "st_mentora",
+     "cenas_em_comum": 17
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 15
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 13
+    },
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "st_ceo",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "st_npc_rayane",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "st_npc_joana",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_npc_italo",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "st_qualidade",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_qualidade/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio brilhante, consoantes definidas, cadência rápida e limpa",
+    "sha256_declarado": "ed99b695e21662bb0e227a4c060ffbb506a4060b78e7cefe53b91346ed310bb4"
+   }
+  },
+  "st_ceo": {
+   "nome": "Vinícius",
+   "papel": "CEO da GranaGo.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 189,
+   "numero_de_falas_tsv": 189,
+   "idade": {
+    "status": "dita",
+    "motivo": "Idade escrita na ficha de arte.",
+    "fonte": "docs/rotas/startup-assets.json:61",
+    "anos": 36
+   },
+   "origem": {
+    "local": "Campinas",
+    "fonte": "game/story/intermissoes/startup/s07.rpy:262"
+   },
+   "sotaque": {
+    "descricao": "Paulista de Campinas, leve.",
+    "fonte": "docs/personagens.md:11"
+   },
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Fala para a sala, exagera e depois admite o constrangimento.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/startup/s01.rpy:239",
+     "texto": "...e por isso o GranaGo vai ser o app de dinheiro de um milhão de estudantes!",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/falas/cidade.jsonl:60",
+     "texto": "Se você, que conhece o app, não entendeu, imagina quem nunca viu! Senta aí. Quer água? Só tem água.",
+     "tipo": "texto revisto na rodada 8",
+     "linha_no_roteiro": "game/story/encontros_semana7.rpy:244"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 36, mid, rounded ringing tone, quick persuasive builds and vulnerable pauses, light Campinas accent.",
+   "evitar": "Sotaque forçado ou mudar o timbre entre falas.",
+   "conversa_com": [
+    {
+     "id": "st_mentora",
+     "cenas_em_comum": 10
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 7
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 4
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "st_ceo",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_ceo/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio projetado, cheio, fala fluida com energia e aterrissagem firme",
+    "sha256_declarado": "7042c230fd98633ec6958700a0e583df55a4588d6e269eded17572468fbb3e07"
+   }
+  },
+  "st_estudante": {
+   "nome": "Bia",
+   "papel": "Estudante que usa o aplicativo e apresenta as colegas a Lorena.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 122,
+   "numero_de_falas_tsv": 122,
+   "idade": {
+    "status": "dita",
+    "motivo": "Idade escrita na ficha de arte.",
+    "fonte": "docs/rotas/startup-assets.json:72",
+    "anos": 20
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Começa pelo que aconteceu com o dinheiro.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/startup/mentoria.rpy:22",
+     "texto": "Gente, essa é a Lorena, da GranaGo.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/startup/s05.rpy:225",
+     "texto": "Vou começar pelo dinheiro.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 20, mid-high, clear airy tone, lively bursts and candid curiosity.",
+   "evitar": "Transformar interjeição em grito recorrente.",
+   "conversa_com": [
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "st_npc_rayane",
+     "cenas_em_comum": 7
+    },
+    {
+     "id": "st_ceo",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "st_npc_joana",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "st_mentora",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_npc_italo",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "st_estudante",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_estudante/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-agudo macio, pouco ar, coloquial, pausas irregulares de pensamento",
+    "sha256_declarado": "bb27299cc91d59fe95d9d7876f880dfdb43e2ac946137c683f312488ab8190ab"
+   }
+  },
+  "st_npc_joana": {
+   "nome": "Joana",
+   "papel": "Participa do Clube e cobra identificação dos botões.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 20,
+   "numero_de_falas_tsv": 20,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     19,
+     28
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Usa frases curtas, pergunta irônica e pedido direto de nome legível.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/convivencia.rpy:516",
+     "texto": "Parei num trecho do livro que eu quero reler com calma.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/startup/mentoria.rpy:50",
+     "texto": "Nem se eu xingar o app?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 19–28, mid-low, smooth soft focus, steady precise rhythm and thoughtful insistence.",
+   "evitar": "Alongar como quem dá aula.",
+   "conversa_com": [
+    {
+     "id": "st_npc_rayane",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 4
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "st_npc_joana",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_npc_joana/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-grave limpo e aveludado, ritmo estável e escuta presente",
+    "sha256_declarado": "80ba7580f8dcf62d2bb7ee424c9fc9db10f8c0dd2a78fb25efc974071491e158"
+   }
+  },
+  "st_npc_rayane": {
+   "nome": "Rayane",
+   "papel": "Faz entregas de bicicleta e testa no próprio celular antigo.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 30,
+   "numero_de_falas_tsv": 30,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     19,
+     29
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Rápida, repete uma palavra quando se surpreende.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/convivencia.rpy:534",
+     "texto": "Gosto, se eu puder escolher parar.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/startup/mentoria.rpy:207",
+     "texto": "Gente, esse é o Ítalo, meu primo.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 19–29, mid, slightly husky and forward, brisk plain phrasing and friendly pragmatism.",
+   "evitar": "Suspirar de cansaço em toda fala.",
+   "conversa_com": [
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 7
+    },
+    {
+     "id": "st_npc_joana",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "st_npc_italo",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "st_npc_rayane",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_npc_rayane/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio cheio, textura levemente áspera, fraseado direto com finais móveis",
+    "sha256_declarado": "20d63bece18293451feb0bbf323764140a8c3c12fb166270b5aede116d431f6d"
+   }
+  },
+  "st_npc_italo": {
+   "nome": "Ítalo",
+   "papel": "Calouro que interpreta o sinal de mais como depósito.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 18,
+   "numero_de_falas_tsv": 18,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "O perfil o identifica como calouro. A faixa é proposta.",
+    "fonte": "docs/personagens.md:378",
+    "faixa": [
+     18,
+     23
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Explica o raciocínio em duas partes.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/convivencia.rpy:548",
+     "texto": "Que eu devia ter feito uma pergunta em vez de ensaiar cinco respostas na cabeça.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/falas/cidade.jsonl:272",
+     "texto": "Saí da aula ainda pensando na discussão, aí bateu a fome. Vou comer antes de voltar a discutir sozinho.",
+     "tipo": "texto revisto na rodada 8",
+     "linha_no_roteiro": "game/story/intermissoes/convivencia.rpy:544"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 18–23, mid, clean soft resonance, short considered phrases and quiet curiosity.",
+   "evitar": "Responder sem dar tempo de pensar.",
+   "conversa_com": [
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_npc_rayane",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "st_npc_italo",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/st_npc_italo/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio leve, ressonância um pouco nasal, ritmo contido e articulado",
+    "sha256_declarado": "acc75a86aa1f217a561d28d1fef6288784ae2a726055fe6f8c48a07f9ab4ebe9"
+   }
+  },
+  "co_mentora": {
+   "nome": "Valéria",
+   "papel": "Mentora do Compasso.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 257,
+   "numero_de_falas_tsv": 257,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "Idade aparente indicada na ficha de arte.",
+    "fonte": "docs/rotas/corporativo-assets.json:15",
+    "anos": 46
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Enquadra problema e decisão em períodos médios.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/presenca_elenco.rpy:109",
+     "texto": "Se alguma regra ficou parecendo sem sentido, guarda a pergunta.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/falas/cidade.jsonl:312",
+     "texto": "Teve alguma assim esta semana?",
+     "tipo": "texto revisto na rodada 8",
+     "linha_no_roteiro": "game/story/intermissoes/presenca_elenco.rpy:110"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 46, mid-low, round focused tone, calm even pacing and contained authority.",
+   "evitar": "Imitar o entusiasmo rápido de Tainá.",
+   "conversa_com": [
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 17
+    },
+    {
+     "id": "co_qualidade",
+     "cenas_em_comum": 17
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 13
+    },
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "co_solicitante",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_mentora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "co_mentora",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_mentora/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-grave firme, granulação leve, pausas deliberadas e calor contido",
+    "sha256_declarado": "eb9cf97c3ac6987b51f7403628d1998e9d3ea1ca0bcbcb972fb703db5a9c1253"
+   }
+  },
+  "co_legado": {
+   "nome": "Jorge",
+   "papel": "Conhece o legado e lembra como Neusa validava mudanças.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 328,
+   "numero_de_falas_tsv": 327,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "Idade aparente indicada na ficha de arte.",
+    "fonte": "docs/rotas/corporativo-assets.json:27",
+    "anos": 61
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Conta história com nome próprio e pausa antes da graça.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/corporativo/s01.rpy:227",
+     "texto": "Isso aí tem história.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/rota_corporativo/co_07_cafe.rpy:99",
+     "texto": "O fechamento de chamado e a rotina das 72 h.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 61, low, textured woody resonance, deliberate gaps and unshowy dry affection.",
+   "evitar": "Voz de trinta anos ou tremor caricatural.",
+   "conversa_com": [
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 26
+    },
+    {
+     "id": "co_qualidade",
+     "cenas_em_comum": 17
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 13
+    },
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "co_solicitante",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "co_legado",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_legado/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Grave maduro e seco, pouca projeção, cadência tranquila com pequenas pausas",
+    "sha256_declarado": "75d46cb001ab6195c5474423ddb761325cdc6322a9062d1a143cc2af360557e2"
+   }
+  },
+  "co_dev": {
+   "nome": "Kauã",
+   "papel": "Implementa mudanças e leva evidências a Ingrid.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 275,
+   "numero_de_falas_tsv": 272,
+   "idade": {
+    "status": "dita",
+    "motivo": "Tinha 16 quando fez a agenda e passaram oito anos. A arte pede 26 aparentes, só para o desenho.",
+    "fonte": "game/story/rota_corporativo/evolucao_kaua.rpy:15",
+    "anos": 24,
+    "outra_fonte": "docs/rotas/corporativo-assets.json:39"
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Vai do número preciso ao desabafo curto.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/oficina_farol.rpy:255",
+     "texto": "Os quatro casos desta versão passaram.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/rota_corporativo/co_01_chegada.rpy:168",
+     "texto": "Por enquanto, um protótipo da tela de consulta.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 24, mid-high, bright lightly nasal edge, quick broken phrasing and candid enthusiasm.",
+   "evitar": "Fazer pose de gênio.",
+   "conversa_com": [
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 26
+    },
+    {
+     "id": "co_qualidade",
+     "cenas_em_comum": 18
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 17
+    },
+    {
+     "id": "co_solicitante",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "developer_test",
+     "cenas_em_comum": 2
+    },
+    {
+     "id": "developer_ai",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_coding",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "developer_requirements",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_estudante",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_mobile",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_qualidade",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "st_techlead",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "co_dev",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_dev/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio claro e frontal, ritmo vivo, finais abertos",
+    "sha256_declarado": "5fa8c106e2f9f0b779dc42afbf1eaa8939053b3ea1a6c94325f82c72e2024bbe"
+   }
+  },
+  "co_qualidade": {
+   "nome": "Ingrid",
+   "papel": "Confere permissões e histórico do Compasso com Kauã.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 257,
+   "numero_de_falas_tsv": 254,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "Idade aparente indicada na ficha de arte.",
+    "fonte": "docs/rotas/corporativo-assets.json:51",
+    "anos": 34
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Enumera casos com verbos diretos.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/oficina_farol.rpy:267",
+     "texto": "Quero ver a recusa e quem tentou.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/rota_corporativo/co_01_chegada.rpy:179",
+     "texto": "Nada sobe sem passar por aqui.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 34, mid-high, clear dry ring, neat clipped endings and restrained wit.",
+   "evitar": "Robotizar a precisão.",
+   "conversa_com": [
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 18
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 17
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 17
+    },
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "co_solicitante",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "co_qualidade",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_qualidade/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-agudo fino e limpo, ritmo regular e precisão nas terminações",
+    "sha256_declarado": "e3c8446490998cd53f2537d8be5c182a555099b24780d244a20bad19b72eb69b"
+   }
+  },
+  "co_supervisora": {
+   "nome": "Rosângela",
+   "papel": "Supervisiona o atendimento.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 141,
+   "numero_de_falas_tsv": 139,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "Idade aparente indicada na ficha de arte.",
+    "fonte": "docs/rotas/corporativo-assets.json:62",
+    "anos": 54
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Conta abas, pessoas e ligações.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/oficina_farol.rpy:293",
+     "texto": "É o retorno de uso que eu preciso.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/corporativo/s04.rpy:88",
+     "texto": "Hoje são sete atendentes para catorze posições.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 54, low, broad chest resonance, firm deliberate stresses and cordial command.",
+   "evitar": "Gritar para marcar autoridade.",
+   "conversa_com": [
+    {
+     "id": "co_solicitante",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "co_qualidade",
+     "cenas_em_comum": 6
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 3
+    },
+    {
+     "id": "gerente_notebook",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "neusa",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "paulo",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "solicitante_impressora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "solicitante_terceira_ligacao",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "co_supervisora",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_supervisora/casting-direcao.json",
+    "candidata": "c",
+    "direcao": "Médio-grave cheio e sonoro, cadência estável, projeção firme sem gritar",
+    "sha256_declarado": "0110da9ccffdefb4a97cd0310dd270dc55029ada855024fb5cb27002f9c1b356"
+   }
+  },
+  "co_solicitante": {
+   "nome": "Edson",
+   "papel": "Solicitante que acompanha a VPN pelo celular e cobra retorno de Rosângela.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 96,
+   "numero_de_falas_tsv": 94,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "Idade aparente indicada na ficha de arte.",
+    "fonte": "docs/rotas/corporativo-assets.json:73",
+    "anos": 42
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Fala em primeira pessoa, exemplo curto e cobrança educada.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/oficina_farol.rpy:285",
+     "texto": "Na amostra do Wellington eu consigo conferir o que aparece de cada lado.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/falas/cidade.jsonl:329",
+     "texto": "Fala, gente! É verdade que vão pôr um robô no lugar da Neusa? Um robô?",
+     "tipo": "texto revisto na rodada 8",
+     "linha_no_roteiro": "game/story/intermissoes/temas_opcionais.rpy:96"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 42, mid, warm ringing resonance, springy emphases and friendly insistence.",
+   "evitar": "Trocar de timbre quando se anima.",
+   "conversa_com": [
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "co_dev",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "co_mentora",
+     "cenas_em_comum": 4
+    },
+    {
+     "id": "co_legado",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "co_qualidade",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "co_solicitante",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/co_solicitante/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio levemente rouco e frontal, ritmo coloquial direto",
+    "sha256_declarado": "ba0cbf51b5cacf46e23bdf70d744387655de3e2f14d0783c83b58f68cf6a57df"
+   }
+  },
+  "favor_helena": {
+   "nome": "Helena Duarte",
+   "papel": "Professora que organiza a atividade na Maré.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 72,
+   "numero_de_falas_tsv": 72,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     40,
+     55
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Marca tempo e oferece alternativas, com humor de quem trouxe material demais.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/01_mostra.rpy:157",
+     "texto": "Na foto, dá para ver o semicírculo que vocês fizeram em volta da mesa.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/02_prova.rpy:124",
+     "texto": "De onde vieram as seis?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 40–55, mid-low, mellow open resonance, measured inviting cadence and amused patience.",
+   "evitar": "Tom de sermão.",
+   "conversa_com": [
+    {
+     "id": "favor_colega",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "npc_roommate",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "visitante_mostra",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_helena",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_helena/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Voz madura, médio-grave macio, dicção clara e cadência espaçada; autoridade acolhedora",
+    "sha256_declarado": "7004ab0b818197507cf72d708faf4764d1d45bd1bf45dd868630948492a4ca40"
+   }
+  },
+  "favor_colega": {
+   "nome": "Colega da optativa",
+   "papel": "Estuda com [player_name] e perdeu a explicação.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 4,
+   "numero_de_falas_tsv": 4,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     18,
+     26
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Pergunta curta, graça sobre a própria letra.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/02_prova.rpy:34",
+     "texto": "Não consegui vir na explicação.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/02_prova.rpy:40",
+     "texto": "Eu vou relendo daqui, e a gente estuda outra hora.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 18–26, mid-high, light clear tone, quick question lifts and self-deprecating warmth.",
+   "evitar": "Forçar voz infantil.",
+   "conversa_com": [
+    {
+     "id": "favor_helena",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "colega_optativa",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/colega_optativa/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio firme, ritmo calmo, “hum/certo”",
+    "sha256_declarado": "e4afbd0fd80c3985f8fb1035a301f7e454d4fd74226b9e3d07ca53a2295be594"
+   },
+   "fonte_genero": "game/story/favores/02_prova.rpy:33"
+  },
+  "favor_nina": {
+   "nome": "Nina",
+   "papel": "Experimenta roupa e mostra a Joice onde o tecido puxa.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 32,
+   "numero_de_falas_tsv": 32,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     20,
+     29
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Ritmo de conversa entre amigas.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/03_concurso_joice.rpy:39",
+     "texto": "Posso sentar antes de vocês me olharem com cara de pesquisa?",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/03_concurso_joice.rpy:246",
+     "texto": "Da outra vez eu só contei onde puxava.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 20–29, mid, bright velvety ring, nimble conversational beats and confident teasing.",
+   "evitar": "Virar modelo de comercial.",
+   "conversa_com": [
+    {
+     "id": "joice",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "visitante_concurso",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_nina",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_nina/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-agudo claro, pouca aspereza, cadência atenta com finais leves",
+    "sha256_declarado": "528fa5f343b52dca643fb3464e612ab731237e99139956d20ca45e7563e94275"
+   }
+  },
+  "favor_nair": {
+   "nome": "Dona Nair",
+   "papel": "Recebe visitantes entre objetos usados e combina devoluções.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 36,
+   "numero_de_falas_tsv": 36,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "A direção de arte indica cerca de 70.",
+    "fonte": "docs/arte/convivencia-2026-11-14/sprites-tarefas.json:170",
+    "faixa": [
+     67,
+     74
+    ]
+   },
+   "origem": {
+    "local": "Feira de Santana",
+    "fonte": "docs/personagens.md:12"
+   },
+   "sotaque": {
+    "descricao": "Nasceu em Feira de Santana. Intensidade do sotaque a confirmar de ouvido.",
+    "fonte": "docs/personagens.md:12"
+   },
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Convite demorado, graça sobre cada objeto.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/04_feira.rpy:28",
+     "texto": "Tem uma hora para passear?",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/falas/cidade.jsonl:225",
+     "texto": "Tô procurando uma moldura. O desenho é pequeno, mas eu quero olhar de longe sem ele sumir na parede.",
+     "tipo": "texto revisto na rodada 8",
+     "linha_no_roteiro": "game/story/intermissoes/convivencia.rpy:357"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 67–74, mid-low pitch, soft grain, unhurried melodic turns and warm, curious directness.",
+   "evitar": "Falar como se fosse frágil ou exagerar o sotaque.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_nair",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_nair/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Voz madura, médio-grave ressonante, fraseado solto e memória contada com pausas",
+    "sha256_declarado": "88e4e9d61f5f9f876b5f39e063f82dd5c75072e8aaa1cf16e862e672fa0299e3"
+   }
+  },
+  "favor_guto": {
+   "nome": "Guto",
+   "papel": "Convida gente para comer e esbarra na divisão de tarefas e nas contas, quase sempre na frente de Lia.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 152,
+   "numero_de_falas_tsv": 152,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     23,
+     33
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Começa confiante, trava nos números.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/05_jantar.rpy:72",
+     "texto": "Pequena com sete pessoas.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/convivencia.rpy:158",
+     "texto": "Eu já fiz isso e saí de um filme muito diferente.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 23–33, mid-low relaxed voice, confident starts, then sheepish hesitation when he has to explain the plan.",
+   "evitar": "Palhaçada contínua.",
+   "conversa_com": [
+    {
+     "id": "favor_lia",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "npc_roommate",
+     "cenas_em_comum": 5
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_guto",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_guto/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-grave com ar discreto, ritmo relaxado, pequenas inflexões bem-humoradas",
+    "sha256_declarado": "8ef28a558e8d6325aff6823837c70cf0e1bd75f2a73e894f0fa31d6c7100b638"
+   }
+  },
+  "favor_lia": {
+   "nome": "Lia",
+   "papel": "Organiza a cozinha e descobre o que Guto prometeu aos convidados.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 62,
+   "numero_de_falas_tsv": 62,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     23,
+     35
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Perguntas curtas, humor afiado.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/05_jantar.rpy:80",
+     "texto": "Você tem uma hora?",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/05_jantar.rpy:154",
+     "texto": "Posso pedir que lave a tábua?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 23–35, mid-low, crisp dry tone, quick cutoffs and affectionate pointed humor.",
+   "evitar": "Sarcasmo que humilha.",
+   "conversa_com": [
+    {
+     "id": "favor_guto",
+     "cenas_em_comum": 9
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 8
+    },
+    {
+     "id": "npc_roommate",
+     "cenas_em_comum": 5
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_lia",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_lia/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio luminoso, ataques suaves e ritmo direto, um pouco mais rápido que o colega de República",
+    "sha256_declarado": "22e94ccc18c7b9ed461ec04da834c8b8429aa6efe6cb6623ec807d65589deba7"
+   }
+  },
+  "favor_celina": {
+   "nome": "Celina",
+   "papel": "Projeta o filme de Rita e precisa acertar com Seu Ademar a versão anunciada.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 37,
+   "numero_de_falas_tsv": 35,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "A direção da rodada pede que soe mais velha; a faixa é proposta. Confirmar com o dono.",
+    "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/voz.md:57",
+    "faixa": [
+     52,
+     63
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Precisa ao dizer duração e corte.",
+   "exemplos": [
+    {
+     "fonte": "game/scripts/mechanics/cinema_projecao.rpy:393",
+     "texto": "Combinado.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/06_cineclube.rpy:223",
+     "texto": "Maré de Estrelas fica só anunciada no programa.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 52–63, mid, fine-grained clear tone, short measured beats and modest dry humor.",
+   "evitar": "Soar adolescente ou confundir com Dora.",
+   "conversa_com": [
+    {
+     "id": "favor_ademar",
+     "cenas_em_comum": 2
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_celina",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_celina/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio claro e seco, articulação ágil e presença organizada",
+    "sha256_declarado": "04cda82eb558d53dd263a5be11c3bd8be1be3357085c11866ac65632d8f05b9f"
+   }
+  },
+  "favor_ademar": {
+   "nome": "Seu Ademar",
+   "papel": "Convidado do cineclube.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 18,
+   "numero_de_falas_tsv": 18,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "A direção de arte indica cerca de 70.",
+    "fonte": "docs/arte/convivencia-2026-11-14/sprites-tarefas.json:87",
+    "faixa": [
+     67,
+     75
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Pausa antes de revelar a lembrança.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/06_cineclube.rpy:49",
+     "texto": "Minha filha perguntou se eu tinha tempo de fala.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/06_cineclube.rpy:85",
+     "texto": "Conferi o programa antes de sair.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 67–75, low, airy woody grain, spacious pauses and gently amused recollection.",
+   "evitar": "Tremor fabricado ou solemnidade.",
+   "conversa_com": [
+    {
+     "id": "favor_celina",
+     "cenas_em_comum": 2
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_ademar",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_ademar/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Voz madura, grave macio com leve grão, cadência lenta e firme",
+    "sha256_declarado": "e124da58eb1195182886c0e1431b68369ce62f40b3d949e6e0a4bf132eed86c8"
+   }
+  },
+  "favor_dora": {
+   "nome": "Dora",
+   "papel": "Organiza a mostra com Iara e cuida das peças molhadas.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 17,
+   "numero_de_falas_tsv": 17,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "A direção da rodada pede que soe mais velha; a faixa é proposta. Confirmar com o dono.",
+    "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/voz.md:57",
+    "faixa": [
+     52,
+     63
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Fala em prazos e ações, pouco humor na emergência.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/07_varal.rpy:20",
+     "texto": "Veio ver a mostra?",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/07_varal.rpy:142",
+     "texto": "Então eu tiro o seu lembrete.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 52–63, low, compact textured tone, steady brisk commands and practical composure.",
+   "evitar": "Imitar a fala brilhante de Celina.",
+   "conversa_com": [
+    {
+     "id": "favor_iara",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "visitante_varal",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_dora",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_dora/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-grave frontal, textura franca, ritmo prático e ataques claros",
+    "sha256_declarado": "a9cce5b5b817470221df95bf9f64c9923a000e690cdc436b176d1c878c9677e4"
+   }
+  },
+  "favor_iara": {
+   "nome": "Iara",
+   "papel": "Fotografa a passagem do dia e discute a montagem com Dora.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 29,
+   "numero_de_falas_tsv": 29,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     24,
+     37
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Vocabulário de luz e enquadramento.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/07_varal.rpy:23",
+     "texto": "E o meu trabalho é a parte comprida.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/07_varal.rpy:75",
+     "texto": "De manhã fotografei a cortina.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 24–37, mid-high, soft velvet ring, flowing phrases and observant quiet conviction.",
+   "evitar": "Falar como narradora de poesia.",
+   "conversa_com": [
+    {
+     "id": "favor_dora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "visitante_varal",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_iara",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_iara/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-agudo aveludado, fraseado sinuoso e pausas de composição",
+    "sha256_declarado": "b9d8b668373f8cfa3397d81350898e4167069b0a581d51e00936d0cad8a1a155"
+   }
+  },
+  "favor_nara": {
+   "nome": "Nara",
+   "papel": "Ilustradora na banca.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 33,
+   "numero_de_falas_tsv": 33,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     24,
+     36
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Fala baixo até se animar com o desenho.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/10_portfolio.rpy:23",
+     "texto": "Também faço estas histórias pequenas.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/10_portfolio.rpy:98",
+     "texto": "Perguntaram se a janela existia.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 24–36, mid, airy intimate tone, tentative starts then quicker phrasing and quiet humor.",
+   "evitar": "Tratar timidez como falta de opinião.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_nara",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_nara/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio luminoso, textura seca delicada, fraseado ágil que desacelera para observar um trabalho",
+    "sha256_declarado": "9d8456786dbe38557846fa43a00ff18d7a4624beb521cfbddbc356cf4137da5f"
+   }
+  },
+  "favor_sergio": {
+   "nome": "Sérgio",
+   "papel": "Atende na loja e precisa manter o catálogo de peças únicas.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 31,
+   "numero_de_falas_tsv": 31,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     35,
+     52
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Frases quebradas, graça de vendedor que já ouviu a pergunta.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/11_catalogo.rpy:18",
+     "texto": "A verde está reservada.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/11_catalogo.rpy:67",
+     "texto": "Fica na gaveta, separado.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 35–52, mid-low, sandy close resonance, broken brisk phrases and dry shop-floor humor.",
+   "evitar": "Tom de oferta de vendedor.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_sergio",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_sergio/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-grave granulado, ressonância frontal e ritmo conversado, pausas de busca",
+    "sha256_declarado": "6778cfae2972a75faa2b2596f5b9bf346e82ce93ef4e18577d4454d6173f4b4a"
+   }
+  },
+  "favor_malu": {
+   "nome": "Antônio",
+   "papel": "Recebe gente nova e tenta esclarecer as vagas no mural com [player_name].",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 37,
+   "numero_de_falas_tsv": 37,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     27,
+     42
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Gentil, frases médias, brinca com o banco e as mochilas.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/12_academia.rpy:25",
+     "texto": "Está acompanhando a curvatura da Terra.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/12_academia.rpy:90",
+     "texto": "A pessoa soube onde me encontrar.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 27–42, mid-low, warm rounded tone, measured easy beats and quietly welcoming wit.",
+   "evitar": "Confundir o id antigo com uma voz feminina.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_malu",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_malu/casting-direcao.json",
+    "candidata": "c",
+    "direcao": "Voz masculina adulta, médio claro e arredondado, respiração tranquila e cadência acolhedora; sem grito de treinador",
+    "sha256_declarado": "bff24d7e884459dad2d3c65dda6a11d786f4d3dc422e327b1cbb4a8fd7c50e65"
+   }
+  },
+  "favor_aline": {
+   "nome": "Aline",
+   "papel": "Organiza a oficina de sábado e discute a divisão das tarefas.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 37,
+   "numero_de_falas_tsv": 37,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     23,
+     34
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Fala enquanto procura material.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/13_voluntariado.rpy:23",
+     "texto": "No cartaz cabe perfeitamente.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/13_voluntariado.rpy:99",
+     "texto": "Rosa sentou para fazer um caderno também.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 23–34, mid-high, bright textured tone, quick stops and spontaneous practical warmth.",
+   "evitar": "Exclamar em cada tarefa.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_aline",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_aline/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio de textura firme, ritmo vivo que abre pausas quando reconsidera um compromisso",
+    "sha256_declarado": "34bc26ed556a0646af7ae97bd31b13a90cfc6f34923147cdee000e19f01a3e72"
+   }
+  },
+  "favor_bento": {
+   "nome": "Bento",
+   "papel": "Cuida de animais.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 109,
+   "numero_de_falas_tsv": 109,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     25,
+     32
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Frases pequenas, graça carinhosa sobre os bichos. Simples, humilde e sorridente.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/14_animais.rpy:38",
+     "texto": "Trabalha meio período.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/convivencia.rpy:256",
+     "texto": "Gosto de conversar sobre os bichos, mas tenho outras qualidades.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 25–32, light medium voice, youthful and warm, simple casual speech from the outskirts of Rio.",
+   "evitar": "Fazer voz de bebê ao falar dos animais.",
+   "conversa_com": [
+    {
+     "id": "joice",
+     "cenas_em_comum": 5
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "favor_bento",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/favor_bento/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio-grave redondo e suave, humor seco discreto e pausas confortáveis",
+    "sha256_declarado": "d0f3185201d8f40e93eed2a32655182947f4e569b6d157b3acd8985f1ace97b9"
+   },
+   "ajuste_r10": "Pedido do dono na R9: menos madura e menos grave, mais jovial, humilde e periférica."
+  },
+  "copa_tomas": {
+   "nome": "Tomás Azevedo",
+   "papel": "Organiza reserva e horários do campeonato com Danilo e Renato.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 30,
+   "numero_de_falas_tsv": 30,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     24,
+     35
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Se empolga, conta vantagem do campo e pede desculpa em seguida.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/16_campeonato.rpy:41",
+     "texto": "Campo reservado, folha reservada.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/16_campeonato.rpy:141",
+     "texto": "O campo, infelizmente, não veio junto.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 24–32, mid, open resonant tone, lively organizer humor.",
+   "evitar": "Parecer árbitro anunciando punição.",
+   "conversa_com": [
+    {
+     "id": "copa_danilo",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "copa_renato",
+     "cenas_em_comum": 5
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "ajuste_r10": "Pedido do dono na R9: a voz combina; a entonação na copa precisa ser mais animada e descontraída."
+  },
+  "copa_danilo": {
+   "nome": "Danilo Moura",
+   "papel": "Lida com inscrições e pagamento das camisas.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 122,
+   "numero_de_falas_tsv": 122,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     24,
+     36
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Direto e animado, brinca antes de cobrar. Gíria corrente do Rio, na medida.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/16_campeonato.rpy:55",
+     "texto": "Tem gente que ensaiou se inscrever nele.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/16_campeonato.rpy:343",
+     "texto": "Um time perguntou por que estava na espera.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 24–30, low sandy voice, relaxed street swing from the outskirts of Rio, energetic among friends.",
+   "evitar": "Caricatura de periferia, erro de português como piada.",
+   "conversa_com": [
+    {
+     "id": "copa_renato",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "copa_tomas",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 5
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "ajuste_r10": "Pedido do dono na R9: jeito de falar mais próximo da periferia; na copa, animado e descontraído."
+  },
+  "copa_renato": {
+   "nome": "Renato Nakamura",
+   "papel": "Confere datas, tabela e desempates do torneio com Tomás.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 43,
+   "numero_de_falas_tsv": 43,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     24,
+     36
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Seco e rápido, narra tudo e implica com os amigos.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/16_campeonato.rpy:63",
+     "texto": "E para eu não copiar a mesma resposta dezoito vezes.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/16_campeonato.rpy:204",
+     "texto": "Continua sendo um campo só.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 24–30, light clear medium-high voice, quick, deadpan and playful commentator lifts.",
+   "evitar": "Sotaque estrangeiro ou qualquer marca de origem na voz.",
+   "conversa_com": [
+    {
+     "id": "copa_danilo",
+     "cenas_em_comum": 5
+    },
+    {
+     "id": "copa_tomas",
+     "cenas_em_comum": 5
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "ajuste_r10": "Pedido do dono na R9: a voz anterior não combinava com a pessoa. Descendente de japoneses e brasileiro: nenhum sotaque estrangeiro, nenhuma piada sobre isso."
+  },
+  "neusa": {
+   "nome": "Neusa",
+   "papel": "Atende chamados e precisa dos modelos de impressora.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 7,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "A rodada pede mais idade; a continuidade revista situa quase vinte anos de atendimento. Confirmar com o dono.",
+    "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/voz.md:57",
+    "faixa": [
+     52,
+     62
+    ],
+    "outra_fonte": "docs/evolucao-2026-12-28/achados/rodada-8/incoerencias.md:25"
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Enumera itens e corta a lista com uma pergunta.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/corporativo/s07.rpy:94",
+     "texto": "Não é para o treinamento de amanhã.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/corporativo/s07.rpy:98",
+     "texto": "Senha, VPN, notebook.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 52–62, mid, textured forward ring, brisk lists with a wry question lift and experienced ease.",
+   "evitar": "Juventude genérica ou cansaço em todas as frases.",
+   "conversa_com": [
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "neusa",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/neusa/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio claro e próximo, ritmo objetivo, “ah/aham/certo”",
+    "sha256_declarado": "10e5dc58af412a5defed0bc86ea0a5ad7956e313545005a53f027e3a2fd55e1d"
+   }
+  },
+  "supervisor_noite": {
+   "nome": "Supervisor da noite",
+   "papel": "Representa o turno que vai usar o Compasso de madrugada.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 6,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     34,
+     50
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Confirma o interlocutor, depois cobra.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/corporativo/s08.rpy:91",
+     "texto": "Você é da equipe do Compasso, né?",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/corporativo/s08.rpy:95",
+     "texto": "Então é menos gente ligando para perguntar do chamado.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 34–50, mid-low, dark rounded tone, medium even rhythm and courteous firmness.",
+   "evitar": "Ameaçar para cobrar participação.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": true,
+    "casting_id": "supervisor_noite",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/supervisor_noite/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-grave seco, cadência econômica, “hum/sim/certo”",
+    "sha256_declarado": "148ec59d5628277260a600811dd77f91cae23890a153cc0b78132895eabf8d28"
+   }
+  },
+  "paciente_ambulatorio": {
+   "nome": "Paciente sem documento",
+   "papel": "Paciente que esqueceu o documento.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 2,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     30,
+     59
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Explica o obstáculo em duas frases corteses e diz por que não pode voltar para buscar a carteira.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/saude/s02.rpy:86",
+     "texto": "Boa tarde.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/saude/s02.rpy:89",
+     "texto": "Eu moro longe.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 30–59, mid, soft dry tone, short measured sentences and respectfully practical worry.",
+   "evitar": "Forçar voz de pessoa doente.",
+   "conversa_com": [
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "saude_npc_recepcao",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "paciente_ambulatorio",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/paciente_ambulatorio/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio suave, pausa de pensamento, “hum/aham”",
+    "sha256_declarado": "d016ee9c6b34a2387c9e22f313f0e7162748bde2eb47f9b56abe6434c00d7ce7"
+   },
+   "fonte_genero": "game/story/intermissoes/saude/s02.rpy:85"
+  },
+  "paciente_retorno": {
+   "nome": "Paciente da consulta refeita",
+   "papel": "Paciente cuja consulta precisa recomeçar.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     30,
+     59
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Faz duas perguntas curtas, com cansaço de repetir.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/saude/s03.rpy:91",
+     "texto": "De novo, doutora?",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/saude/s03.rpy:91",
+     "texto": "Desde o começo?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 30–59, mid-low, muted warm tone, brief hesitant question and weary politeness.",
+   "evitar": "Tremor ou sofrimento fabricado.",
+   "conversa_com": [
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "situacao": "ID de casting proposto para distinguir pessoas que usam o mesmo rótulo no roteiro.",
+   "nota_exemplos": "Os dois trechos vêm da única fala no roteiro."
+  },
+  "paciente_fila": {
+   "nome": "Paciente na fila",
+   "papel": "Paciente que reclama da ordem da fila.",
+   "rotas": [
+    "saude"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     30,
+     59
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Compara a própria chegada e pergunta diretamente por que outra pessoa vai entrar primeiro.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/saude/s05.rpy:150",
+     "texto": "Eu cheguei antes daquela moça.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/saude/s05.rpy:150",
+     "texto": "Por que ela vai entrar primeiro?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 30–59, mid-high, clear firm tone, brisk direct question and controlled frustration.",
+   "evitar": "Gritar com a fila.",
+   "conversa_com": [
+    {
+     "id": "doutora_2",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "saude_npc_recepcao",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "situacao": "ID de casting proposto para distinguir pessoas que usam o mesmo rótulo no roteiro.",
+   "nota_exemplos": "Os dois trechos vêm da única fala no roteiro."
+  },
+  "atendente_casarao": {
+   "nome": "Atendente do casarão",
+   "papel": "Atende no casarão da GranaGo.",
+   "rotas": [
+    "startup"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     22,
+     44
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Oferece uma cortesia e comenta o cansaço de quem chegou.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/startup/s01.rpy:42",
+     "texto": "Esse é por conta da casa.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/startup/s01.rpy:42",
+     "texto": "Tá com cara de quem precisa.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 22–44, mid-low, warm slightly raspy tone, casual two-beat delivery and discreet kindness.",
+   "evitar": "Intimidade exagerada.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": true,
+    "casting_id": "atendente_casarao",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/atendente_casarao/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio frontal e leve, cadência curta, “sim/certo”",
+    "sha256_declarado": "fc938045ac5bc2f70cc8f2f3251531265dc3359c0650d2d95eb3d46a67ea6ef7"
+   },
+   "nota_exemplos": "Os dois trechos vêm da única fala no roteiro."
+  },
+  "atendente_secretaria": {
+   "nome": "Atendente da secretaria",
+   "papel": "Funcionária que verifica o aviso de matrícula.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     25,
+     50
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Confirma em poucas palavras que o aviso é falso e diz que vai avisar a equipe.",
+   "exemplos": [
+    {
+     "fonte": "game/story/momentos_curtos.rpy:357",
+     "texto": "Esse não é nosso.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/momentos_curtos.rpy:357",
+     "texto": "eu já aviso o pessoal.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 25–50, mid, clean dry tone, brisk clear pauses and calm helpful focus.",
+   "evitar": "Tom burocrático de gravação.",
+   "conversa_com": [
+    {
+     "id": "estudante_aviso",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "fonte_genero": "game/story/momentos_curtos.rpy:356",
+   "situacao": "ID de casting proposto para distinguir pessoas que usam o mesmo rótulo no roteiro.",
+   "nota_exemplos": "Os dois trechos vêm da única fala no roteiro."
+  },
+  "visitante_mostra": {
+   "nome": "Visitante da mostra inicial",
+   "papel": "Pessoa que visita a mostra dos guarda-chuvas.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 4,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     20,
+     50
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "em aberto",
+   "jeito_de_falar": "Pergunta uma exceção prática e conta que ela já aconteceu em casa.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/01_mostra.rpy:93",
+     "texto": "E se eu devolver em outra sala?",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/01_mostra.rpy:110",
+     "texto": "Então falta um lugar para escrever a sala.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, gender-neutral, age 20–50, mid-high, clear light tone, quick concrete questions and interested warmth.",
+   "evitar": "Falar como avaliador dando nota.",
+   "conversa_com": [
+    {
+     "id": "favor_helena",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "visitante_mostra",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/visitante_mostra/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-agudo leve e ágil, “ah/aham”",
+    "sha256_declarado": "e24b16b53cc15cf58a8a48b7034216cff96f5007a01c724c96a07d9a247966f0"
+   }
+  },
+  "visitante_concurso": {
+   "nome": "Visitante do concurso",
+   "papel": "Pessoa que vê os desenhos de Joice.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 3,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     20,
+     50
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "em aberto",
+   "jeito_de_falar": "Pede para ver a versão anterior e pergunta por uma linha específica.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/03_concurso_joice.rpy:136",
+     "texto": "Posso ver o desenho anterior?",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/03_concurso_joice.rpy:143",
+     "texto": "Por que tirou justamente essa linha?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, gender-neutral, age 20–50, mid-low, smooth focused tone, measured question and attentive curiosity.",
+   "evitar": "Reprovar o desenho pelo tom.",
+   "conversa_com": [
+    {
+     "id": "favor_nina",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "joice",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "situacao": "ID de casting proposto para distinguir pessoas que usam o mesmo rótulo no roteiro."
+  },
+  "visitante_varal": {
+   "nome": "Visitante do varal",
+   "papel": "Pessoa que visita o varal de fotos.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     22,
+     50
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Conta as mudanças que viu em uma frase curta.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/07_varal.rpy:76",
+     "texto": "Então tem quatro coisas mudando.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 22–50, mid, dry ringing tone, compact counted phrasing and matter-of-fact curiosity.",
+   "evitar": "Soar como quem dá aula.",
+   "conversa_com": [
+    {
+     "id": "favor_dora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "favor_iara",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "fonte_genero": "game/story/favores/07_varal.rpy:77",
+   "nota_exemplos": "Só há uma fala disponível para esta identidade no recorte.",
+   "situacao": "ID de casting proposto para distinguir pessoas que usam o mesmo rótulo no roteiro."
+  },
+  "pessoa_mostra": {
+   "nome": "Pessoa no fundo",
+   "papel": "Questiona uma marca durante a apresentação.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     20,
+     50
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "em aberto",
+   "jeito_de_falar": "Alternativa curta, possivelmente engraçada sem intenção.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/01_mostra.rpy:71",
+     "texto": "Isso é uma seta ou sujeira?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, gender-neutral, age 20–50, mid-low, slightly opaque tone, quick dry observation and unforced curiosity.",
+   "evitar": "Fazer chacota de quem apresenta.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": true,
+    "casting_id": "pessoa_mostra",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/pessoa_mostra/casting-direcao.json",
+    "candidata": "b",
+    "direcao": "Médio opaco e curto, “ah/hum”",
+    "sha256_declarado": "e878445704ad3ba31367d5c3f6d7314c9f8abd80c5ac05b033d65cc8d117af6e"
+   },
+   "nota_exemplos": "Só há uma fala disponível para esta identidade no recorte."
+  },
+  "pessoa_corredor": {
+   "nome": "Pessoa no corredor",
+   "papel": "Avisa quem fotografa que não quer aparecer.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     20,
+     44
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "em aberto",
+   "jeito_de_falar": "Cumprimenta e põe limite em uma frase.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/08_campus_avesso.rpy:54",
+     "texto": "Oi.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/favores/08_campus_avesso.rpy:54",
+     "texto": "Não quero aparecer na foto.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, gender-neutral, age 20–44, mid, clean close tone, brief greeting then steady boundary, politely firm.",
+   "evitar": "Soar hostil por colocar um limite.",
+   "conversa_com": [
+    {
+     "id": "joice",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": true,
+    "casting_id": "pessoa_corredor",
+    "arquivo": "X:/audio-local/producao/requirements-whisper-20261111/referencias/vozes/pessoa_corredor/casting-direcao.json",
+    "candidata": "a",
+    "direcao": "Médio-grave limpo, resposta breve, “sim/não”",
+    "sha256_declarado": "9d6e11b16e54798f639505967498e5a22c7637930d8734a688330b9380ae8f6b"
+   },
+   "nota_exemplos": "Os dois trechos vêm da única fala no roteiro."
+  },
+  "colega_pudim": {
+   "nome": "Colega do pudim",
+   "papel": "Colega de turma que apresenta o Rachaí.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 8,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     18,
+     29
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Apresenta o aplicativo com um exemplo e faz graça ao perceber o caso que faltou testar.",
+   "exemplos": [
+    {
+     "fonte": "game/story/momentos_curtos.rpy:221",
+     "texto": "Esse é o Rachaí.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/momentos_curtos.rpy:222",
+     "texto": "Quatro almoços de vinte reais e um pudim de oito.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 18–29, mid-high, lightly nasal bright tone, brisk clause chains and sheepish playfulness.",
+   "evitar": "Fazer voz infantil.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": false
+   },
+   "fonte_genero": "game/story/momentos_curtos.rpy:220"
+  },
+  "estudante_aviso": {
+   "nome": "Estudante do aviso",
+   "papel": "Estudante que quase segue um aviso falso.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 3,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     18,
+     28
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "em aberto",
+   "jeito_de_falar": "Pergunta com pressa, depois desacelera ao entender o que aconteceu.",
+   "exemplos": [
+    {
+     "fonte": "game/story/momentos_curtos.rpy:351",
+     "texto": "Oi, você é daqui também?",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/momentos_curtos.rpy:359",
+     "texto": "Era falso mesmo?",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, gender-neutral, age 18–28, mid, clear airy tone, rushed first question then steadier grateful phrasing.",
+   "evitar": "Pânico estridente.",
+   "conversa_com": [
+    {
+     "id": "atendente_secretaria",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   }
+  },
+  "aluna_biblioteca": {
+   "nome": "Aluna da biblioteca",
+   "papel": "Aluna que citou um livro inexistente.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 5,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     18,
+     28
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Defende o dado que parecia convincente e passa a perguntar como conferir.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/temas_opcionais.rpy:187",
+     "texto": "Mas a IA me deu até o número da página.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/temas_opcionais.rpy:189",
+     "texto": "Filas em posto de saúde.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 18–28, mid-high, bright slightly breathy tone, quick startled questions and relieved resolve.",
+   "evitar": "Culpar a aluna pela dúvida.",
+   "conversa_com": [
+    {
+     "id": "bibliotecario",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   }
+  },
+  "bibliotecario": {
+   "nome": "Bibliotecário",
+   "papel": "Ajuda a encontrar fontes na biblioteca.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 3,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     30,
+     55
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Explica a busca e oferece outro caminho, com título, assunto e lugar na estante.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/temas_opcionais.rpy:186",
+     "texto": "Procurei pelo título e pelo autor.",
+     "tipo": "roteiro"
+    },
+    {
+     "fonte": "game/story/intermissoes/temas_opcionais.rpy:188",
+     "texto": "Acontece quase toda semana.",
+     "tipo": "roteiro"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 30–55, mid-low, smooth woody warmth, patient medium rhythm and matter-of-fact help.",
+   "evitar": "Ler como catálogo de biblioteca.",
+   "conversa_com": [
+    {
+     "id": "aluna_biblioteca",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   }
+  },
+  "paulo": {
+   "nome": "Paulo",
+   "papel": "Atendente jovem da central do Grupo Vértice.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 5,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "A narração o chama de jovem.",
+    "fonte": "game/story/intermissoes/corporativo/s01.rpy:127",
+    "faixa": [
+     20,
+     30
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Encaminha chamados em frases rápidas e usa frases menores para contar o retrabalho ao lado da baia.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/corporativo/s01.rpy:130",
+     "texto": "Está com o grupo de infraestrutura, senhora.",
+     "tipo": "fala citada pela narração"
+    },
+    {
+     "fonte": "game/story/intermissoes/corporativo/s01.rpy:134",
+     "texto": "Consta como resolvido, senhor.",
+     "tipo": "fala citada pela narração"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 20–30, mid-high, slim clear tone, quick service rhythm with private dry asides, courteous focus.",
+   "evitar": "Voz de robô de atendimento.",
+   "conversa_com": [
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "gerente_notebook",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "solicitante_impressora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "solicitante_terceira_ligacao",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   }
+  },
+  "solicitante_impressora": {
+   "nome": "Solicitante da impressora",
+   "papel": "Pessoa que liga pela demanda da impressora.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     25,
+     55
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Pergunta pelo chamado e lembra desde quando está esperando.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/corporativo/s01.rpy:128",
+     "texto": "E o meu chamado da impressora?",
+     "tipo": "fala citada pela narração"
+    },
+    {
+     "fonte": "game/story/intermissoes/corporativo/s01.rpy:128",
+     "texto": "Abri na segunda.",
+     "tipo": "fala citada pela narração"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 25–55, mid, lightly nasal edge, rapid crisp question and restrained impatience.",
+   "evitar": "Gritar pelo telefone.",
+   "conversa_com": [
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "gerente_notebook",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "paulo",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "solicitante_terceira_ligacao",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "nota_exemplos": "Os dois trechos vêm da única fala no roteiro."
+  },
+  "gerente_notebook": {
+   "nome": "Gerente do notebook",
+   "papel": "Gerente que liga pelo notebook.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     34,
+     55
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "masculina",
+   "jeito_de_falar": "Vai direto ao chamado e nomeia o equipamento.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/corporativo/s01.rpy:132",
+     "texto": "E o meu chamado do notebook novo?",
+     "tipo": "fala citada pela narração"
+    }
+   ],
+   "voz": "Brazilian Portuguese, male, age 34–55, low, clean rounded tone, clipped measured question and controlled expectation.",
+   "evitar": "Caricatura de chefe.",
+   "conversa_com": [
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "paulo",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "solicitante_impressora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "solicitante_terceira_ligacao",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "nota_exemplos": "Só há uma fala disponível para esta identidade no recorte."
+  },
+  "solicitante_terceira_ligacao": {
+   "nome": "Solicitante da terceira ligação",
+   "papel": "Pessoa que liga para cobrar andamento.",
+   "rotas": [
+    "corporativo"
+   ],
+   "numero_de_falas": 1,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "em aberto",
+    "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
+    "faixa": [
+     25,
+     55
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Entra direto com uma pergunta curta.",
+   "exemplos": [
+    {
+     "fonte": "game/story/intermissoes/corporativo/s01.rpy:136",
+     "texto": "E o meu chamado?",
+     "tipo": "fala citada pela narração"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 25–55, mid-high, soft grain, short measured question and a sense of waiting.",
+   "evitar": "Criar irritação onde há só uma pergunta.",
+   "conversa_com": [
+    {
+     "id": "co_supervisora",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "gerente_notebook",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "paulo",
+     "cenas_em_comum": 1
+    },
+    {
+     "id": "solicitante_impressora",
+     "cenas_em_comum": 1
+    }
+   ],
+   "referencia": {
+    "existe": false
+   },
+   "fonte_genero": "game/story/intermissoes/corporativo/s01.rpy:137",
+   "nota_exemplos": "Só há uma fala disponível para esta identidade no recorte."
+  },
+  "vo": {
+   "nome": "Vó",
+   "papel": "Avó de quem joga, ouvida nas ligações aprovadas da rodada 8.",
+   "rotas": [
+    "saude",
+    "startup",
+    "corporativo"
+   ],
+   "numero_de_falas": 0,
+   "numero_de_falas_tsv": 0,
+   "idade": {
+    "status": "deduzida",
+    "motivo": "Avó de quem estagia; a direção pede que soe idosa. A faixa é proposta.",
+    "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/ligacoes.md:629",
+    "faixa": [
+     65,
+     80
+    ]
+   },
+   "origem": null,
+   "sotaque": null,
+   "genero_da_voz": "feminina",
+   "jeito_de_falar": "Conta o que tem diante dos olhos, muda de ideia enquanto fala e faz perguntas com afeto.",
+   "exemplos": [
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/ligacoes.md:617",
+     "texto": "Tô aqui no quintal.",
+     "tipo": "proposta aprovada"
+    },
+    {
+     "fonte": "docs/evolucao-2026-12-28/achados/rodada-8/ligacoes.md:631",
+     "texto": "Mês que vem, se o passarinho deixar.",
+     "tipo": "proposta aprovada"
+    }
+   ],
+   "voz": "Brazilian Portuguese, female, age 65–80, mid-low, warmly grainy mature resonance, elastic pauses and affectionate questioning with clear rises.",
+   "evitar": "Tremor artificial, lentidão marcada ou afeto de locução.",
+   "conversa_com": [],
+   "referencia": {
+    "existe": true,
+    "arquivo": "docs/evolucao-2026-12-28/vozes/rodada-8/referencias/vo_1.wav",
+    "fonte": "docs/evolucao-2026-12-28/votos.md:262",
+    "nota": "Primeira candidata. Pedidos de mais afeto e melodia nas perguntas."
+   },
+   "situacao": "Texto de ligação e áudio aprovados na rodada 8, fora do jogo atual."
+  }
+ },
+ "amostra_de_favor": [
+  {
+   "id": "copa_danilo",
+   "fonte": "game/story/favores/16_campeonato.rpy:128",
+   "texto": "Eu chamaria de teste.",
+   "tipo": "roteiro"
+  },
+  {
+   "id": "copa_renato",
+   "fonte": "game/story/favores/16_campeonato.rpy:130",
+   "texto": "Esse nome explica melhor o que vou fazer.",
+   "tipo": "roteiro"
+  },
+  {
+   "id": "copa_danilo",
+   "fonte": "game/story/favores/16_campeonato.rpy:133",
+   "texto": "Testei receber um pedido no papel. Ficou com comprovante e horário como os outros. Quero ver o que acontece quando falta uma pessoa no elenco.",
+   "tipo": "roteiro"
+  },
+  {
+   "id": "copa_tomas",
+   "fonte": "game/story/favores/16_campeonato.rpy:137",
+   "texto": "Preenchi a primeira linha e usei como modelo da segunda.",
+   "tipo": "roteiro"
+  },
+  {
+   "id": "copa_renato",
+   "fonte": "game/story/favores/16_campeonato.rpy:139",
+   "texto": "Clonou o horário junto.",
+   "tipo": "roteiro"
+  },
+  {
+   "id": "copa_tomas",
+   "fonte": "game/story/favores/16_campeonato.rpy:141",
+   "texto": "O campo, infelizmente, não veio junto.",
+   "tipo": "roteiro"
+  },
+  {
+   "id": "copa_renato",
+   "fonte": "game/story/favores/16_campeonato.rpy:145",
+   "texto": "Duas partidas entram em campo! O gramado pede demissão!",
+   "tipo": "roteiro"
+  },
+  {
+   "id": "copa_tomas",
+   "fonte": "game/story/favores/16_campeonato.rpy:146",
+   "texto": "Pode narrar meu time. Só não narra quando eu chutar para fora.",
+   "tipo": "roteiro"
+  },
+  {
+   "id": "copa_renato",
+   "fonte": "game/story/favores/16_campeonato.rpy:147",
+   "texto": "Aí você está cortando quase todo meu material.",
+   "tipo": "roteiro"
+  }
+ ],
+ "pares_mesmo_genero": [
+  {
+   "ids": [
+    "co_dev",
+    "co_legado"
+   ],
+   "cenas_em_comum": 26
+  },
+  {
+   "ids": [
+    "developer_ai",
+    "developer_coding"
+   ],
+   "cenas_em_comum": 22
+  },
+  {
+   "ids": [
+    "st_mobile",
+    "st_techlead"
+   ],
+   "cenas_em_comum": 20
+  },
+  {
+   "ids": [
+    "developer_coding",
+    "developer_test"
+   ],
+   "cenas_em_comum": 18
+  },
+  {
+   "ids": [
+    "co_mentora",
+    "co_qualidade"
+   ],
+   "cenas_em_comum": 17
+  },
+  {
+   "ids": [
+    "st_mentora",
+    "st_qualidade"
+   ],
+   "cenas_em_comum": 17
+  },
+  {
+   "ids": [
+    "developer_ai",
+    "developer_test"
+   ],
+   "cenas_em_comum": 16
+  },
+  {
+   "ids": [
+    "developer_quality",
+    "developer_requirements"
+   ],
+   "cenas_em_comum": 13
+  },
+  {
+   "ids": [
+    "developer_ai",
+    "developer_project"
+   ],
+   "cenas_em_comum": 9
+  },
+  {
+   "ids": [
+    "developer_coding",
+    "developer_project"
+   ],
+   "cenas_em_comum": 9
+  },
+  {
+   "ids": [
+    "developer_project",
+    "developer_test"
+   ],
+   "cenas_em_comum": 8
+  },
+  {
+   "ids": [
+    "favor_lia",
+    "joice"
+   ],
+   "cenas_em_comum": 8
+  },
+  {
+   "ids": [
+    "st_ceo",
+    "st_techlead"
+   ],
+   "cenas_em_comum": 8
+  },
+  {
+   "ids": [
+    "st_estudante",
+    "st_qualidade"
+   ],
+   "cenas_em_comum": 8
+  },
+  {
+   "ids": [
+    "developer_security",
+    "developer_test"
+   ],
+   "cenas_em_comum": 7
+  },
+  {
+   "ids": [
+    "st_ceo",
+    "st_mobile"
+   ],
+   "cenas_em_comum": 7
+  },
+  {
+   "ids": [
+    "st_estudante",
+    "st_npc_rayane"
+   ],
+   "cenas_em_comum": 7
+  },
+  {
+   "ids": [
+    "co_qualidade",
+    "co_supervisora"
+   ],
+   "cenas_em_comum": 6
+  },
+  {
+   "ids": [
+    "developer_ai",
+    "developer_security"
+   ],
+   "cenas_em_comum": 6
+  },
+  {
+   "ids": [
+    "developer_coding",
+    "developer_management"
+   ],
+   "cenas_em_comum": 6
+  },
+  {
+   "ids": [
+    "co_mentora",
+    "co_supervisora"
+   ],
+   "cenas_em_comum": 5
+  },
+  {
+   "ids": [
+    "copa_danilo",
+    "copa_renato"
+   ],
+   "cenas_em_comum": 5
+  },
+  {
+   "ids": [
+    "copa_danilo",
+    "copa_tomas"
+   ],
+   "cenas_em_comum": 5
+  },
+  {
+   "ids": [
+    "copa_renato",
+    "copa_tomas"
+   ],
+   "cenas_em_comum": 5
+  },
+  {
+   "ids": [
+    "developer_ai",
+    "developer_management"
+   ],
+   "cenas_em_comum": 5
+  }
+ ],
+ "textos_sem_voz_definida": {
+  "caio": {
+   "nome": "Caio",
+   "meio": "Mensagens digitadas nos testes do robô do portfólio.",
+   "exemplos": [
+    {
+     "fonte": "game/data/pagina_joice.rpy:323",
+     "texto": "É URGENTE, a festa é em uma hora!",
+     "tipo": "mensagem"
+    },
+    {
+     "fonte": "game/data/pagina_joice.rpy:325",
+     "texto": "Já paguei o 104, olha o print.",
+     "tipo": "mensagem"
+    }
+   ]
+  },
+  "robo_loja": {
+   "nome": "Robô da loja",
+   "meio": "Respostas escritas no protótipo.",
+   "exemplos": [
+    {
+     "fonte": "game/data/pagina_joice.rpy:325",
+     "texto": "No painel, o 104 ainda espera pagamento.",
+     "tipo": "mensagem"
+    },
+    {
+     "fonte": "game/data/pagina_joice.rpy:327",
+     "texto": "As regras continuam aqui. Posso ajudar com um pedido?",
+     "tipo": "mensagem"
+    }
+   ]
+  },
+  "jogador": {
+   "nome": "Quem joga",
+   "meio": "Respostas de menu e fala indireta, sem gênero definido.",
+   "exemplos": [
+    {
+     "fonte": "game/story/momentos_curtos.rpy:361",
+     "texto": "diz que não apontaria o celular para aquilo.",
+     "tipo": "fala indireta"
+    },
+    {
+     "fonte": "game/story/intermissoes/saude/mentoria_encontros.rpy:29",
+     "texto": "Você diz que viu, e que achou que ela fosse insistir.",
+     "tipo": "fala indireta"
+    }
+   ]
+  },
+  "narracao": {
+   "nome": "Narração",
+   "meio": "Texto narrativo sem locutor definido.",
+   "exemplos": [
+    {
+     "fonte": "game/story/favores/02_prova.rpy:33",
+     "texto": "Na mesa de revisão, um colega chega com a mochila ainda no ombro.",
+     "tipo": "narração"
+    },
+    {
+     "fonte": "game/story/momentos_curtos.rpy:350",
+     "texto": "Sábado de manhã, na sala de estudo da faculdade.",
+     "tipo": "narração"
+    }
+   ]
+  }
+ },
+ "divergencias": [
+  {
+   "descricao": "Kauã tem 24 anos na história: tinha 16 quando fez a agenda e se passaram oito. Os 26 da arte são só aparência.",
+   "fontes": [
+    "docs/rotas/corporativo-assets.json:39",
+    "game/story/rota_corporativo/evolucao_kaua.rpy:15"
+   ]
+  },
+  {
+   "descricao": "Neusa tem doze anos de central no roteiro, mas já dava aval a testes no começo do SGC. A revisão aprovada troca por quase vinte anos de atendimento. A idade dela continua em aberto.",
+   "fontes": [
+    "game/story/rota_corporativo/co_04_preparacao.rpy:91",
+    "game/story/rota_corporativo/co_07_cafe.rpy:47",
+    "docs/evolucao-2026-12-28/achados/rodada-8/incoerencias.md:25"
+   ]
+  },
+  {
+   "descricao": "Vinícius pergunta “Se recebesse bolsa, ia usar?”. O dono confirmou que o estágio é pago. A fala revista precisa refletir a bolsa na gravação.",
+   "fontes": [
+    "game/story/rota_startup/st_16b_duas_noites.rpy:49",
+    "docs/evolucao-2026-12-28/votos.md:227",
+    "docs/evolucao-2026-12-28/achados/rodada-8/ligacoes.md:705"
+   ]
+  },
+  {
+   "descricao": "A pasta de Michelle guarda a referência anterior. O dono preferiu a voz nova K com uma entrega mais calma. Para testar o contraste, Michelle fica mais grave e pausada e Nathalia mais clara e conversada.",
+   "fontes": [
+    "docs/evolucao-2026-12-28/achados/rodada-8/voz.md:43",
+    "docs/evolucao-2026-12-28/votos.md:246"
+   ]
+  },
+  {
+   "descricao": "Nair, Neusa, Dora, Celina e Jorge soaram jovens no teste da rodada 8. As medidas da rodada estimam a idade percebida das candidatas. Para o casting, usar as fontes de idade das fichas e conferir as faixas propostas de ouvido.",
+   "fontes": [
+    "docs/evolucao-2026-12-28/achados/rodada-8/voz.md:57",
+    "docs/evolucao-2026-12-28/votos.md:247"
+   ]
+  },
+  {
+   "descricao": "O dono recusou as vozes anteriores da Vó por soarem jovens. A primeira da rodada 8 foi aprovada, com pedido de mais afeto e entonação nas perguntas.",
+   "fontes": [
+    "docs/evolucao-2026-12-28/votos.md:219",
+    "docs/evolucao-2026-12-28/votos.md:262",
+    "docs/evolucao-2026-12-28/votos.md:263"
+   ]
+  },
+  {
+   "descricao": "O identificador favor_malu pertence a Antônio. Conservar o ID para procurar a referência e o nome Antônio para a voz e os créditos.",
+   "fontes": [
+    "game/data/favores_historias.rpy:5",
+    "docs/personagens.md:26"
+   ]
+  },
+  {
+   "descricao": "O dono ouviu diferença de timbre entre as duas falas votadas de Edson. Usar a mesma referência e comparar as duas tomadas antes de fixar os parâmetros de produção.",
+   "fontes": [
+    "docs/evolucao-2026-12-28/votos.md:240",
+    "docs/evolucao-2026-12-28/votos.md:243"
+   ]
+  }
+ ],
+ "metodo": {
+  "numero_de_falas": "Ocorrências em game/story, game/scripts/mechanics e game/script.rpy. Soma alternativas e inclui falas de personagem marcadas como mensagem ou enquete. Conta citações diretas da baia de Paulo por linha de roteiro e dois retornos do colega do pudim na tela.",
+  "cenas": "Arquivo, label e troca explícita de scene bg delimitam os trechos. Cada par conta uma vez por trecho falado. Exclui mensagem, enquete e chat. Aproximação estática, sem simular escolhas nem juntar labels encadeados.",
+  "referencia": "Existência pelo casting-direcao.json no acervo ou pela referência aprovada da Vó. O hash é o declarado na ficha. Checagem documental, sem ouvir ou recalcular áudio.",
+  "modelo_configurado": "gpt-6.2-sol",
+  "esforco_configurado": "medium"
+ },
+ "contagens": {
+  "ids_tsv": 48,
+  "linhas_tsv": 5572,
+  "ids_fora_tsv": 21,
+  "fichas": 69,
+  "falas_no_roteiro": 5672,
+  "fichas_com_referencia": 53,
+  "trechos_de_cena": 583,
+  "registros_jsonl_distintos": 4564,
+  "linhas_tsv_alinhadas_ao_roteiro": 5572,
+  "referencias_de_linha_conferidas": 198
+ }
+}

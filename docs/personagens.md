@@ -18,8 +18,8 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 Este arquivo manda nos fatos: quem é a pessoa, de onde é, o que sabe e como fala. O som de cada voz está em dois lugares, que seguem daqui:
 
-- [Fichas de voz](evolucao-2026-12-28/achados/rodada-9/fichas-de-voz.md): idade aparente, tom, jeito de falar e o que evitar.
-- [Elenco gravado](evolucao-2026-12-28/vozes/blueprint/README.md): a gravação de referência de cada pessoa, como foi criada e como gerar uma fala nova.
+- [Fichas de voz](vozes/fichas.md): idade aparente, tom, jeito de falar e o que evitar.
+- [Elenco gravado](vozes/README.md): a gravação de referência de cada pessoa, como foi criada e como gerar uma fala nova.
 
 A idade usada para desenhar uma voz não é a idade da história. Se um fato mudar aqui, confira a ficha e o elenco no mesmo dia.
 
@@ -240,7 +240,7 @@ A idade usada para desenhar uma voz não é a idade da história. Se um fato mud
 - “Por isso eu controlo tudo numa planilha. App nenhum acerta. Na planilha, se der errado, pelo menos o erro é meu.” (main · game/story/rota_startup/st_03_casa_sem1.rpy:84)
 - “Agora? Tipo, agora agora?” (jogo-rede · game/story/interiores/rede.rpy:75)
 
-**Direção inferida** — Provoca com carinho antes de oferecer ajuda. Uma ou duas frases, cobrança direta com prazo.
+**Direção inferida** — Provoca com carinho antes de oferecer ajuda. Uma ou duas frases, cobrança direta com prazo. É o colega de casa brincalhão: ri de si mesmo e não soa mais velho que quem joga (rodada 9).
 
 **Evitar** — “Formalize a solicitação de empréstimo.”
 
@@ -706,7 +706,7 @@ A idade usada para desenhar uma voz não é a idade da história. Se um fato mud
 - “A Aline. A Marta, do prédio. E você, se não for incômodo. Três já é um grupo. Um grupo eu sei administrar.” (ext-favores · game/story/favores/20_plaquinha.rpy:184)
 - “Olha aí. Fugiu e voltou. Todo dia ele treina também.” (ext-favores · game/story/favores/20_plaquinha.rpy:330)
 
-**Direção inferida** — Frases pequenas, graça carinhosa sobre manias. Põe o limite pelo conforto do animal e pede que esperem.
+**Direção inferida** — Frases pequenas, graça carinhosa sobre manias. Põe o limite pelo conforto do animal e pede que esperem. Pedido do dono (rodada 9): jovem, humilde, de bairro de periferia. Fala simples, sem virar caricatura.
 
 **Evitar** — “Força a pose, a foto é mais importante.”
 
@@ -721,7 +721,7 @@ A idade usada para desenhar uma voz não é a idade da história. Se um fato mud
 - “Agora consigo explicar a troca sem dizer ‘olha a última mensagem’.” (main · game/story/favores/16_campeonato.rpy:261)
 - “Hoje o único horário que estou olhando é o do pôr do sol. Esse eu não vou remarcar.” (main · game/story/intermissoes/convivencia.rpy:360)
 
-**Direção inferida** — Faz a conta em voz alta. Humor de organizador sem tempo para jogar. Pede confirmação antes de mudar o cartaz.
+**Direção inferida** — Faz a conta em voz alta. Humor de organizador sem tempo para jogar. Pede confirmação antes de mudar o cartaz. No campo ele está entre amigos: fala animado e solto (rodada 9).
 
 **Evitar** — “Depois do jogo eu confirmo o campo.”
 
@@ -736,7 +736,7 @@ A idade usada para desenhar uma voz não é a idade da história. Se um fato mud
 - “O outro é de um jogador que prefere não se identificar neste momento.” (ext-favores · game/story/favores/19_camisas.rpy:167)
 - “Convidei meu irmão para ver um jogo. Ele não prometeu. Anotei como possível, e não como certo. Estou aprendendo a gostar de possível.” (ext-favores · game/story/favores/19_camisas.rpy:344)
 
-**Direção inferida** — Direto, ironia leve antes da cobrança. Recusa favorecimento e pede a regra antes da disputa.
+**Direção inferida** — Direto, ironia leve antes da cobrança. Recusa favorecimento e pede a regra antes da disputa. Pedido do dono (rodada 9): fala de quem é da periferia, solta e animada. Gíria na medida, sem errar por piada.
 
 **Evitar** — “Pra conhecido eu furo a fila.”
 
@@ -751,7 +751,7 @@ A idade usada para desenhar uma voz não é a idade da história. Se um fato mud
 - “Quatro confirmações e a reserva de Tomás. Publico a revisão pela organização, mantendo a v1 como substituída.” (main · game/story/favores/16_campeonato.rpy:258)
 - “Quer dar uma volta? Eu prometo não transformar o passeio numa cobertura ao vivo.” (main · game/story/intermissoes/convivencia.rpy:400)
 
-**Direção inferida** — Seco, brinca com o próprio sobrenome. Aponta divergência em duas fontes e pede que escolham a válida.
+**Direção inferida** — Narra o que acontece como se fosse transmissão de jogo. Aponta divergência em duas fontes e pede que escolham a válida. Tem ascendência oriental e fala como os amigos, sem sotaque e sem piada com o sobrenome (rodada 9).
 
 **Evitar** — “Desempata por ordem alfabética mesmo.”
 

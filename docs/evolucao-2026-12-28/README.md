@@ -3,10 +3,13 @@
 Versão 1.8.2 (`23a2d497`), Windows. **Nada foi implementado no jogo**; a escolha é do dono. Só os guias dos agentes foram trocados, em 29/12, com a aprovação dele.
 
 - **[decisoes.md](decisoes.md): tudo o que foi aprovado, ajustado, guardado e descartado nas rodadas anteriores.** As palavras do dono estão em [votos.md](votos.md).
-- [index.html](index.html): nona rodada, com uma voz fixa por pessoa, o elenco inteiro para ouvir, três cenas de favor com voz, dois joguinhos novos e a ligação deles com a história. Traz também a lista de tudo o que já foi aprovado. Comece por aqui.
+- [index.html](index.html): décima rodada, com a entonação refeita, as vozes trocadas, os garotos da copa, os dois joguinhos com fases, a Joice nos jogos e o Jorge descobrindo a TIA NEIDE. Traz também a lista de tudo o que já foi aprovado. Comece por aqui.
 - **[Plano de implementação](../plans/2026-12-29-evolucao-implementacao.md)**: ondas, frentes, modelos, donos de arquivo e testes. Só começa com o ok do dono.
-- [propostas-rodada-9.md](propostas-rodada-9.md): a página em texto. `vozes/rodada-9/` tem as falas, as cenas e a apresentação de cada pessoa (`elenco_*`) e, em `referencias/`, as vozes criadas nesta rodada.
-- **[vozes/blueprint/](vozes/blueprint/README.md): como recriar as vozes.** Tem a gravação matriz de cada pessoa, a configuração exata, os programas e a conferência.
+- [propostas-rodada-10.md](propostas-rodada-10.md): a página em texto. `vozes/rodada-10/` tem as falas, as cenas e as vozes trocadas.
+- [achados/rodada-10/](achados/rodada-10/): [voz](achados/rodada-10/voz.md), [joguinhos com fases](achados/rodada-10/jogos.md), [a Joice, os jogos e a TIA NEIDE](achados/rodada-10/joice-e-jogos.md), [falas da copa e do Bento](achados/rodada-10/copa-e-periferia.md), [o tom do Rafa](achados/rodada-10/rafa-tom.md), [revisão do plano](achados/rodada-10/revisao-do-plano.md) e os scripts em `ferramentas/`.
+- [rodada-9.html](rodada-9.html): nona rodada, com uma voz fixa por pessoa, o elenco inteiro para ouvir, três cenas de favor com voz e os dois joguinhos.
+- [propostas-rodada-9.md](propostas-rodada-9.md): a página dela em texto. `vozes/rodada-9/` tem as falas, as cenas e a apresentação de cada pessoa (`elenco_*`) e, em `referencias/`, as vozes criadas nesta rodada.
+- **[docs/vozes/](../vozes/README.md): como gerar falas com as mesmas vozes.** Tem a gravação de cada pessoa, as fichas, a regra de pontuação, os programas e a conferência.
 - [achados/rodada-9/](achados/rodada-9/): [voz](achados/rodada-9/voz.md), [fichas de voz](achados/rodada-9/fichas-de-voz.md) dos 69 personagens, [conferência das descrições de voz](achados/rodada-9/auditoria-vozes.md), [joguinhos na história](achados/rodada-9/jogos-na-historia.md), [conversa das personas](achados/rodada-9/personas.md) (simulação), [revisão do código](achados/rodada-9/revisao-codigo.md) e os scripts em `ferramentas/`.
 - [rodada-8.html](rodada-8.html): oitava rodada, com as vozes mais fortes, as falas do jogo inteiro, a câmera, o joguinho, as ligações e a Vó.
 - [propostas-rodada-8.md](propostas-rodada-8.md): a página dela em texto. `vozes/rodada-8/` tem as amostras novas (`j` equilibrada, `k` mais viva) e, em `referencias/`, as vozes criadas nesta rodada.
@@ -49,3 +52,5 @@ Sexta rodada: levantamentos no código e na história em GPT-6.2-Sol (médio); p
 Oitava rodada: reescrita das falas, ligações, celular, protótipos, síntese e página em Claude Opus 5.6; pesquisa, revisão das falas e três personas em Claude Sonnet 5.6. Vozes geradas localmente com Higgs Audio v3 (pesquisa e uso sem fim comercial, com crédito à Boson AI); vozes novas criadas por descrição no VoxCPM2.
 
 Nona rodada: joguinhos, conversas, vozes, síntese e página em Claude Opus 5.6; fichas de voz, programa do blueprint, conferência das descrições e revisão do código em GPT-6.2-Sol (médio), com quem revisa separado de quem fez; três personas e conferência da documentação em Claude Sonnet 5.6. Vozes geradas localmente com Higgs Audio v3 (pesquisa e uso sem fim comercial, com crédito à Boson AI); vozes novas criadas por descrição no VoxCPM2.
+
+Décima rodada: conversas, falas, joguinhos, vozes, síntese e página em Claude Opus 5.6; revisão do plano contra o código em GPT-6.3-Astra (alto); revisão do plano, do programa das vozes e dos jogos em Claude Sonnet 5.6, que não escreveu nenhum deles. Vozes geradas localmente com Higgs Audio v3 (pesquisa e uso sem fim comercial, com crédito à Boson AI); vozes novas criadas por descrição no VoxCPM2.

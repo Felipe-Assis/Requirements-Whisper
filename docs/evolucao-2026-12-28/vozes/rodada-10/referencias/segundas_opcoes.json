@@ -1,0 +1,20 @@
+{
+ "copa_renato": {
+  "arquivo": "copa_renato_segunda_opcao.flac",
+  "tomada": "mz_copa_renato.a-3",
+  "semente": 11,
+  "texto": "Calma, campeão! Qual dos dois sábados você reservou? O cartaz diz um dia e a página diz outro. Três responderam. O Palmeiras, nada! Eu não copio a mesma resposta dezoito vezes."
+ },
+ "developer_coding": {
+  "arquivo": "developer_coding_segunda_opcao.flac",
+  "tomada": "mz_developer_coding-2",
+  "semente": 11,
+  "texto": "Cuidado com o relógio, que o prazo não perdoa. Três da manhã não tem ninguém mexendo em nada. Por que é que cai? Anota o gráfico, a rotina e o horário. Se não dá pra conferir, não tá pronto!"
+ },
+ "developer_management": {
+  "arquivo": "developer_management_segunda_opcao.flac",
+  "tomada": "mz_developer_management.a-2",
+  "semente": 11,
+  "texto": "Pessoal, caprichem na apresentação! É a nossa chance de mostrar o trabalho pro Instituto. E o prazo? Alguém acha que o cronograma tá ficando apertado? Cada cartão tem começo e fim."
+ }
+}

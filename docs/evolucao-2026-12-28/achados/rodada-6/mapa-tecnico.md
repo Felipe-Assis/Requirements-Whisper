@@ -307,4 +307,6 @@ O registro recebeu a seção de comportamento aprovado durante este levantamento
 | C15 | `scripts/mechanics/cabe_mais_um.rpy`, `story/louca.rpy` | [celular.md](../rodada-8/celular.md), partes d e f |
 | C16 | `data/tempo.rpy`; leitores em `data/cidade_viva.rpy`, `story/joice.rpy`, `scene_18` | [celular.md](../rodada-8/celular.md), parte c |
 | H12 | Arquivo próprio de ligações, `default ligacoes` e `default chamadas_recentes` | [ligacoes.md](../rodada-8/ligacoes.md) |
+| C17 | `scripts/mechanics/joguinhos.rpy`, `frescobol.rpy`, `xo_pombo.rpy`, `data/joguinhos.rpy`, `story/joguinhos.rpy` | [jogos.md](../rodada-10/jogos.md), [joice-e-jogos.md](../rodada-10/joice-e-jogos.md), [jogos-na-historia.md](../rodada-9/jogos-na-historia.md) |
+| V05 | Fora de `game/`: ferramenta local em `docs/vozes/`. O áudio pronto entra por V01 | [docs/vozes](../../../vozes/README.md) |
 | H13 | Os arquivos citados linha a linha | [incoerencias.md](../rodada-8/incoerencias.md) |

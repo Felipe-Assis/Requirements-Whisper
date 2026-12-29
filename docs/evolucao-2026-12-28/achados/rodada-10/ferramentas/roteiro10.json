@@ -1,0 +1,518 @@
+[
+{
+"id": "s1",
+"quem": "doutora_2",
+"trechos": [
+[
+"n",
+"neutral",
+"Ih, semana passada mesmo! Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente, e o sistema travou!"
+]
+],
+"telefone": false
+},
+{
+"id": "s2",
+"quem": "doutora_2",
+"trechos": [
+[
+"n",
+"neutral",
+"Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia. E o sistema nem mostra quais campos são obrigatórios, você só descobre na hora de salvar!"
+]
+],
+"telefone": false
+},
+{
+"id": "s3",
+"quem": "doutora_1",
+"trechos": [
+[
+"n",
+"neutral",
+"Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."
+]
+],
+"telefone": false
+},
+{
+"id": "s4",
+"quem": "doutora_1",
+"trechos": [
+[
+"n",
+"neutral",
+"Passei dois dias conferindo ficha de papel para acertar os números. Dois dias!"
+]
+],
+"telefone": false
+},
+{
+"id": "t1",
+"quem": "st_estudante",
+"trechos": [
+[
+"n",
+"neutral",
+"Eu tava no ônibus, voltando do campus, e fui lançar o almoço. Vinte reais, do prato feito lá perto do bloco."
+]
+],
+"telefone": false
+},
+{
+"id": "t2",
+"quem": "st_estudante",
+"trechos": [
+[
+"n",
+"neutral",
+"Aí a internet caiu, ficou aquela rodinha girando, girando, e eu toquei em salvar de novo."
+]
+],
+"telefone": false
+},
+{
+"id": "t3",
+"quem": "st_estudante",
+"trechos": [
+[
+"n",
+"neutral",
+"Égua! Eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar!"
+]
+],
+"telefone": false
+},
+{
+"id": "dv1",
+"quem": "st_mobile",
+"trechos": [
+[
+"n",
+"neutral",
+"Quer ajudar de verdade? Fechou. Primeiro você tem que rodar o projeto no seu notebook, e nessa parte todo mundo sofre."
+]
+],
+"telefone": false
+},
+{
+"id": "dv2",
+"quem": "st_mobile",
+"trechos": [
+[
+"n",
+"neutral",
+"Pronto, você já tá no histórico do GranaGo! Agora roda de novo pra conferir."
+]
+],
+"telefone": false
+},
+{
+"id": "jp1",
+"quem": "developer_coding",
+"trechos": [
+[
+"n",
+"neutral",
+"O servidor de testes é rápido de manhã e lento à tarde. Todo dia! Com o mesmo código e a mesma carga."
+]
+],
+"telefone": false
+},
+{
+"id": "jp2",
+"quem": "developer_coding",
+"trechos": [
+[
+"n",
+"neutral",
+"Se não dá pra conferir, não tá pronto."
+]
+],
+"telefone": false
+},
+{
+"id": "jp3",
+"quem": "developer_coding",
+"trechos": [
+[
+"n",
+"neutral",
+"Três da manhã não tem ninguém mexendo em nada. Por que é que cai?"
+]
+],
+"telefone": false
+},
+{
+"id": "rb1",
+"quem": "developer_management",
+"trechos": [
+[
+"n",
+"neutral",
+"Pessoal, caprichem na apresentação, hein? É a nossa chance de mostrar o trabalho pro Instituto!"
+]
+],
+"telefone": false
+},
+{
+"id": "rb2",
+"quem": "developer_management",
+"trechos": [
+[
+"n",
+"neutral",
+"Se o deploy da semana que vem der errado, quem é que decide voltar? E em quanto tempo?"
+]
+],
+"telefone": false
+},
+{
+"id": "fc1",
+"quem": "copa_tomas",
+"trechos": [
+[
+"n",
+"neutral",
+"Aí, ó! Campo reservado, folha reservada! Só falta reservar a minha tarde pra jogar!"
+]
+],
+"telefone": false
+},
+{
+"id": "fc2",
+"quem": "copa_renato",
+"trechos": [
+[
+"n",
+"neutral",
+"Calma, campeão. Qual dos dois sábados você reservou? O cartaz diz um dia e a página diz outro."
+]
+],
+"telefone": false
+},
+{
+"id": "fc3",
+"quem": "copa_tomas",
+"trechos": [
+[
+"n",
+"neutral",
+"Ih, esse aí era o cartaz de ensaio!"
+]
+],
+"telefone": false
+},
+{
+"id": "fc4",
+"quem": "copa_danilo",
+"trechos": [
+[
+"n",
+"neutral",
+"Só que teve gente que ensaiou se inscrever nele, pô!"
+]
+],
+"telefone": false
+},
+{
+"id": "fc5",
+"quem": "copa_danilo",
+"trechos": [
+[
+"n",
+"neutral",
+"E aí, dá uma força pra gente? Hoje a gente só combina o que entra nela, coisa de trinta minutos."
+]
+],
+"telefone": false
+},
+{
+"id": "fc6",
+"quem": "copa_tomas",
+"trechos": [
+[
+"n",
+"neutral",
+"Eu preenchi a primeira linha e já copiei pra segunda, pra adiantar!"
+]
+],
+"telefone": false
+},
+{
+"id": "fc7",
+"quem": "copa_renato",
+"trechos": [
+[
+"n",
+"neutral",
+"E clonou o horário junto, gênio!"
+]
+],
+"telefone": false
+},
+{
+"id": "fc8",
+"quem": "copa_tomas",
+"trechos": [
+[
+"n",
+"neutral",
+"Pior que o campo não veio junto!"
+]
+],
+"telefone": false
+},
+{
+"id": "fc9",
+"quem": "copa_renato",
+"trechos": [
+[
+"n",
+"neutral",
+"Duas partidas entram em campo! O gramado pede demissão!"
+]
+],
+"telefone": false
+},
+{
+"id": "fc10",
+"quem": "copa_tomas",
+"trechos": [
+[
+"n",
+"neutral",
+"Narra o meu time, vai! Só não narra quando eu chutar pra fora."
+]
+],
+"telefone": false
+},
+{
+"id": "fc11",
+"quem": "copa_renato",
+"trechos": [
+[
+"n",
+"neutral",
+"Pô, aí acabou a transmissão!"
+]
+],
+"telefone": false
+},
+{
+"id": "bt1",
+"quem": "favor_bento",
+"trechos": [
+[
+"n",
+"neutral",
+"Você veio mesmo, que maneiro! Não repara, é provisório. O cadarço é do meu tênis. A gente tá andando meio solto, eu e ele."
+]
+],
+"telefone": false
+},
+{
+"id": "bt2",
+"quem": "favor_bento",
+"trechos": [
+[
+"n",
+"neutral",
+"Arrebentou na terça, naquela chuva, e o Pingo sumiu. Foi vinte minutos, pô. Vinte minutos."
+]
+],
+"telefone": false
+},
+{
+"id": "bt3",
+"quem": "favor_bento",
+"trechos": [
+[
+"n",
+"neutral",
+"De boa! O cadarço aguenta mais um pouco. E hoje ele nem tem plano nenhum."
+]
+],
+"telefone": false
+},
+{
+"id": "rf1",
+"quem": "npc_roommate",
+"trechos": [
+[
+"n",
+"neutral",
+"Cheguei com reforço! Sabe aquele cartaz da matrícula, o do código? Então... eu digitei a minha senha."
+]
+],
+"telefone": false
+},
+{
+"id": "rf2",
+"quem": "npc_roommate",
+"trechos": [
+[
+"n",
+"neutral",
+"Deixa ela aí mesmo! Com esse seu horário, a coitada nunca mais voltava."
+]
+],
+"telefone": false
+},
+{
+"id": "rf3",
+"quem": "npc_roommate",
+"trechos": [
+[
+"n",
+"neutral",
+"Epa, outra panela? E a minha, volta quando?"
+]
+],
+"telefone": false
+},
+{
+"id": "jo1",
+"quem": "joice",
+"trechos": [
+[
+"n",
+"neutral",
+"Pera. É um jogo de louça? E você joga por vontade própria?"
+]
+],
+"telefone": false
+},
+{
+"id": "jo2",
+"quem": "joice",
+"trechos": [
+[
+"n",
+"neutral",
+"Ah, então é arquitetura! Me empresta."
+]
+],
+"telefone": false
+},
+{
+"id": "jo3",
+"quem": "joice",
+"trechos": [
+[
+"n",
+"neutral",
+"Eu vi o copo. Mas olha isso! A panela e o prato ficaram tortos pro mesmo lado. Se eu puser mais um, estraga."
+]
+],
+"telefone": false
+},
+{
+"id": "jo4",
+"quem": "joice",
+"trechos": [
+[
+"n",
+"neutral",
+"Eu avisei! Mas foi uma queda linda."
+]
+],
+"telefone": false
+},
+{
+"id": "tn1",
+"quem": "co_legado",
+"trechos": [
+[
+"n",
+"neutral",
+"Já que está tudo registrado, falta um chamado meu. Quem é a TIA NEIDE que está em primeiro naquele jogo de pombo do celular?"
+]
+],
+"telefone": false
+},
+{
+"id": "tn2",
+"quem": "co_qualidade",
+"trechos": [
+[
+"n",
+"neutral",
+"Está em apuração."
+]
+],
+"telefone": false
+},
+{
+"id": "tn3",
+"quem": "co_legado",
+"trechos": [
+[
+"n",
+"neutral",
+"Então eu ajudo. O recorde foi às onze e dez da noite. Hoje eu abri o registro do backup, e nessa mesma noite tem um visto às onze e doze. No seu nome."
+]
+],
+"telefone": false
+},
+{
+"id": "tn4",
+"quem": "co_qualidade",
+"trechos": [
+[
+"n",
+"neutral",
+"Eu terminei a rodada e fui conferir a cópia. Não me orgulho da ordem."
+]
+],
+"telefone": false
+},
+{
+"id": "tn5",
+"quem": "co_qualidade",
+"trechos": [
+[
+"n",
+"neutral",
+"Eu troco o apelido hoje."
+]
+],
+"telefone": false
+},
+{
+"id": "tn6",
+"quem": "co_legado",
+"trechos": [
+[
+"n",
+"neutral",
+"Não troca, não. Em março eu vou para casa. Quero abrir esse jogo de pijama e ver a Tia Neide em primeiro."
+]
+],
+"telefone": false
+},
+{
+"id": "tn7",
+"quem": "co_qualidade",
+"trechos": [
+[
+"n",
+"neutral",
+"Então eu vou ter que continuar jogando."
+]
+],
+"telefone": false
+},
+{
+"id": "tn8",
+"quem": "co_legado",
+"trechos": [
+[
+"n",
+"neutral",
+"Vai. Mas confere a cópia primeiro."
+]
+],
+"telefone": false
+}
+]

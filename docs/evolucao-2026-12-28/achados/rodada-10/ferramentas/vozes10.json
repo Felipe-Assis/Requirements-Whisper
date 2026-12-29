@@ -1,0 +1,163 @@
+{
+ "marcas": "Tirei as marcas: nas mesmas falas, a melodia abriu mais e o final desceu mais.",
+ "nota": "Nas sete falas das doutoras e da Bia, a nota média de entonação foi de 0,68 para 0,90, numa escala de 0 a 1. A s1 e a s3 ficaram praticamente iguais.",
+ "vozes": {
+  "copa_renato": {
+   "texto": "Voz mais leve e clara, sem sotaque. Fiz duas opções.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_copa_renato"
+    ],
+    [
+     "Primeira opção",
+     "rodada-10/elenco_copa_renato"
+    ],
+    [
+     "Segunda opção",
+     "rodada-10/elenco_copa_renato_2"
+    ]
+   ],
+   "votos": [
+    "Prefiro a primeira",
+    "Prefiro a segunda",
+    "Nenhuma"
+   ]
+  },
+  "copa_danilo": {
+   "texto": "Mais solto, com jeito de rua do Rio.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_copa_danilo"
+    ],
+    [
+     "Agora",
+     "rodada-10/elenco_copa_danilo"
+    ]
+   ]
+  },
+  "favor_bento": {
+   "texto": "Mais jovem e menos grave. O programa que estima idade dava 41 anos à antiga e dá 28 a esta.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_favor_bento"
+    ],
+    [
+     "Agora",
+     "rodada-10/elenco_favor_bento"
+    ]
+   ]
+  },
+  "npc_roommate": {
+   "texto": "Mais novo e brincalhão. A estimativa caiu de 26 para 22 anos.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_npc_roommate"
+    ],
+    [
+     "Agora",
+     "rodada-10/elenco_npc_roommate"
+    ]
+   ]
+  },
+  "developer_coding": {
+   "texto": "A primeira é uma voz nova, que soa mais velha e segura: o programa dava 21 anos à antiga e dá 39 a esta. Ela é mais aguda. A segunda é a voz antiga lendo com firmeza: mais grave, mas parecida com a do César, que divide muitas cenas com Joseph.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_developer_coding"
+    ],
+    [
+     "Primeira opção",
+     "rodada-10/elenco_developer_coding"
+    ],
+    [
+     "Segunda opção",
+     "rodada-10/elenco_developer_coding_2"
+    ]
+   ],
+   "votos": [
+    "Prefiro a primeira",
+    "Prefiro a segunda",
+    "Nenhuma"
+   ]
+  },
+  "developer_management": {
+   "texto": "A mesma voz, com mais vida e final firme. A segunda opção é uma voz nova.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_developer_management"
+    ],
+    [
+     "Primeira opção",
+     "rodada-10/elenco_developer_management"
+    ],
+    [
+     "Segunda opção",
+     "rodada-10/elenco_developer_management_2"
+    ]
+   ],
+   "votos": [
+    "Prefiro a primeira",
+    "Prefiro a segunda",
+    "Nenhuma"
+   ]
+  },
+  "st_mobile": {
+   "texto": "A mesma voz, 20% mais rápida.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_st_mobile"
+    ],
+    [
+     "Agora",
+     "rodada-10/elenco_st_mobile"
+    ]
+   ]
+  },
+  "copa_tomas": {
+   "texto": "Você disse que combina. É a mesma voz, regravada com mais ânimo.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_copa_tomas"
+    ],
+    [
+     "Agora",
+     "rodada-10/elenco_copa_tomas"
+    ]
+   ]
+  },
+  "doutora_1": {
+   "texto": "A voz nova de médica, que você escolheu, com menos monotonia.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_doutora_1_b"
+    ],
+    [
+     "Agora",
+     "rodada-10/elenco_doutora_1"
+    ]
+   ]
+  },
+  "doutora_2": {
+   "texto": "A mesma voz, com menos monotonia.",
+   "ouvir": [
+    [
+     "Antes",
+     "rodada-9/elenco_doutora_2"
+    ],
+    [
+     "Agora",
+     "rodada-10/elenco_doutora_2"
+    ]
+   ]
+  }
+ }
+}

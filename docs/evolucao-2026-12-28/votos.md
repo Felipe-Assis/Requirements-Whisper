@@ -267,3 +267,45 @@ Antes dos votos, ele escreveu: "Estamos quase la, acredito que mais uma rodada e
 > - Começar a implementar: sem resposta
 
 Durante a rodada 9, ele escreveu: "Veja se as descricoes dos audios estao coerentes com a doc dos personagens, documente tudo, revise documentacao, garanta consistencia, etc".
+
+Depois de ver a página, perguntou se os créditos da OpenAI serviriam para gerar as vozes. Com a resposta, decidiu: "Ok, entao seguimos com o plano original".
+
+## Rodada 9, 29/12/2026
+
+> - As vozes: Quase. Falas: Dra. Nathalia s1 Boa, Dra. Nathalia s2 Entonação ruim, Dra. Michelle s3 Entonação ruim, Dra. Michelle s4 Entonação ruim, Bia t1 Boa, Bia t2 Boa, Bia t3 Timbre diferente, Vinícius t4 Boa, Tainá t5 Boa, Vinícius t6 Boa, Vinícius t7 Boa, Emily elenco Combina, Joseph elenco Quase, Robert elenco Quase, Lucas elenco Combina, Daiana elenco Combina, Heitor elenco Combina, Mateus elenco Combina, César elenco Combina, Dra. Nathalia elenco Combina, Sônia elenco Combina, Seu Ivo elenco Combina, Dona Célia elenco Combina, Otávio elenco Combina, Davi elenco Quase, Lorena elenco Combina, Vinícius elenco Combina, Bia elenco Combina, Joana elenco Combina, Rayane elenco Combina, Ítalo elenco Combina, Valéria elenco Combina, Jorge elenco Combina, Kauã elenco Combina, Ingrid elenco Combina, Rosângela elenco Combina, Edson elenco Combina, Neusa elenco Combina, Rafa elenco Não combina, Joice elenco Combina, Vó elenco Combina, Helena Duarte elenco Combina, Colega da optativa elenco Combina, Nina elenco Combina, Dona Nair elenco Combina, Guto elenco Combina, Lia elenco Combina, Celina elenco Combina, Seu Ademar elenco Combina, Dora elenco Combina, Iara elenco Combina, Nara elenco Combina, Sérgio elenco Combina, Antônio elenco Combina, Aline elenco Combina, Bento elenco Quase, Tomás Azevedo elenco Combina, Danilo Moura elenco Combina, Renato Nakamura elenco Quase, Danilo Moura fc1 Entonação ruim, Renato Nakamura fc2 Timbre diferente, Danilo Moura fc3 Entonação ruim, Tomás Azevedo fc4 Entonação ruim, Renato Nakamura fc5 Timbre diferente, Tomás Azevedo fc6 Entonação ruim, Renato Nakamura fc7 Timbre diferente, Tomás Azevedo fc8 Entonação ruim, Celina fi1 Boa, Seu Ademar fi2 Boa, Celina fi3 Boa, Seu Ademar fi4 Boa. As vozes em si estao boas. só notei uma alteração do timbre no áudio da Bia.
+> As Médicas parecem muito monotonas. Percebo siso nas pausas e nos encerramentos das frases. normalmente o encerramento das falas está com o mesmo tom que o meio. Então parece q termina de forma abrupta.
+> - A voz da Michelle: A nova de médica. É, a nova voz está mais profissional mesmo.
+> - O elenco: Combinam. Está quase lá, marquei algumas com QUASE.
+> Renato Nakamura é oriental e a voz não combina
+> Danilo Moura podia ter um aspecto de falar mais proximo de alguem da periferia.
+> Bento tem uma voz madura demais, poderia ser mais periferico e humilde tambem e mais jovial, um pouco menos grave.
+> Rafa é um colega e deveria ter uma voz menos madura tambem, mais brincalhao.
+> Davi tem um timbre bom mas poderia falar mais rapido, para parecer mais energico.
+> Joseph deveria ter uma voz mais seria e autoritaria, parece muito passivo nas suas geracoes.
+>
+> Mas de modo geral, eu gostei da direção, apenas documente para poder reproduzir e gerar mais falas consistentes depois (crie uma pasta em docs, se necessario)
+> - Os favores com voz: Aprovo com mudanças. Ficou legal até mas os garotos da copa estão com uma entonação muito engessada e deveriam ser mais animados e descontraídos pelo ambiente. parecem muito formais ainda.
+> - A Vó: nada marcado
+> - As ligações: nada marcado
+> - Frescobol: Entra. Legal, mas poderia ter mais fases ou mudanças ou eventos ao longo do jogo.
+> - Xô, Pombo!: Entra, com mudanças. nao entendi se os paes sao uma boa ideia. Pode manter, podendo ter fases com e sem. ou variacoes
+> - Os recordes e as conversas: Aprovo. Gostei das interações, fazem sentido.
+> Poderia colocar para ter interações sobre os jogos com a Joice também (opcionais)
+> - A narração tem voz?: Só os outros têm voz
+> - O primo Léo: Pode ser assim
+> - A TIA NEIDE do placar: Ele descobre na semana 8
+> - A idade de três pessoas: Pode
+> - Fatos novos: Pode usar todos
+> - Começar a implementar: Quero mais uma rodada antes
+
+E no fim:
+
+> Esta quase pronto, acho q so precisa de pequenos ajustes nas vozes e principalmente nas entonações. Tenho notado resultados ruins quando tem muitas virgulas ou um termo no meio de virgulas. Isso parece prejudicar bastante a naturalidade da entonação falada e fica com menos cara de uma fala natural do dia a dia.
+>
+> Siga para mais essa rodada de revisao e atualize a documentação e plano de orquestração
+>
+> Na proxima eu provavelmente irei executar o plano (use openai (astra 6.3) e claude).
+
+Durante a rodada 10, ele escreveu: "Na escrita na tela pode manter a virgula mas na hora de gerar precisa considerar esses detalhes para tentar ficar mais natural".
+
+E depois: "E nao eh apenas a virgula, a entonacao ao final com exclamacoes e interracoes estao fracas".
