@@ -167,6 +167,8 @@ Por mensagem: “corri pra bola errada umas 5 vezes. me diverti nas 5”.
 
 ## A TIA NEIDE, semana 8
 
+> **Refeito na rodada 11.** Vale o diálogo de [tia-neide.md](../rodada-11/tia-neide.md). O texto abaixo fica como histórico.
+
 Você votou: “Ele descobre na semana 8”.
 
 **A graça:** quem entrega a Ingrid é o rigor da própria Ingrid. Ela registra tudo, até o visto de dois minutos depois do recorde. **O afeto:** o Jorge conversa com aquela máquina há anos, vai embora em março e descobre que ela tem companhia à noite.

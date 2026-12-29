@@ -234,9 +234,15 @@ Em 29/12/2026, dois processos do VoxCPM2 ocuparam 13 a 14 GB dos 16 e andaram be
 
 Em 29/12/2026, o dono ouviu falas engessadas quando havia muitas vírgulas ou um termo curto entre vírgulas. A tela pode manter a pontuação da escrita. O texto que vai para o gerador passa por `docs/vozes/fala.py`, que troca só a pontuação e confere que nenhuma palavra mudou. Cuidado com "Espera, não" e com enumerações: tirar a vírgula dali muda o sentido. Os casos estão em `docs/vozes/testes.py`.
 
-## Marca de emoção em toda frase achata a voz
+## Exclamação e pergunta sem emoção saem monótonas
 
-Em 29/12/2026, as mesmas falas foram geradas com e sem marcas no Higgs Audio v3, 42 tomadas de cada. Sem marca nenhuma e com pontuação de fala, a melodia abriu mais (9,0 semitons contra 8,4), o final desceu mais (7,3 contra 6,1) e a voz ficou mais parecida com a da pessoa. Em pergunta, "???" fez a voz subir 3,7 semitons contra 0,9 de "?". A expressão da fala vem da gravação de referência: ela precisa ter ponto, pergunta e exclamação.
+Em 29/12/2026, tirei todas as marcas de emoção do Higgs porque a melodia média abria mais sem elas. O dono ouviu exclamações e perguntas monótonas e preferiu a versão anterior. A medida premiava variação e queda no fim, não ânimo. Agora toda frase com `!` ou `?` leva emoção no começo dela, como manda o guia oficial, e o `gera.py` recusa a que vier sem. As regras estão em `docs/vozes/diretrizes-higgs.md`, e os casos, em `docs/vozes/testes.py`.
+
+**Regra prática:** antes de adotar uma medida nova, confira se ela dá nota maior ao que o dono já preferiu. Se contrariar o ouvido dele, a medida está errada.
+
+## Confira cada tag no vocabulário do modelo que roda aqui
+
+Em 29/12/2026, `<|reset|>` estava na página oficial de tags do Higgs, mas só vale na versão 3.1. O modelo local não a conhece e falou "reset" no meio da fala. A conferência de palavras pegou parte dos casos, não todos. Agora o `docs/vozes/hig.py` compara as tags com o vocabulário e para antes de gerar. Na nossa versão, a tag vale só para a própria frase, então a frase comum vai sem nenhuma.
 
 ## Meça como cada frase termina, não só o áudio inteiro
 

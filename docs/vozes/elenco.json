@@ -1,5 +1,5 @@
 {
-  "versao": 2,
+  "versao": 3,
   "motor": {
     "repositorio": "multimodalart/higgs-audio-v3-tts-4b-transformers",
     "revisao": "30f01593ee6a12efa586c92455afe4b76e45095d",
@@ -11,7 +11,8 @@
   },
   "medidor": {
     "chatterbox": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
-    "whisper": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
+    "whisper": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+    "energia": "6eba34a2485ea31cb03600241787c3a5edab8626"
   },
   "caminhos": {
     "python_motor": "X:/audio-local/repos/MOSS-TTS/.venv/Scripts/python.exe",
@@ -20,32 +21,11 @@
     "cache_hf": "X:/audio-local/cache/huggingface",
     "temporarios": "X:/dev-tmp/requirements-whisper/blueprint"
   },
-  "tipos": {
-    "n": {
-      "nome": "natural",
-      "marcas": ""
-    },
-    "f": {
-      "nome": "fala",
-      "marcas": "<|emotion:{emocao}|><|prosody:expressive_high|>"
-    },
-    "r": {
-      "nome": "fala rápida",
-      "marcas": "<|emotion:{emocao}|><|prosody:speed_fast|><|prosody:expressive_high|>"
-    },
-    "g": {
-      "nome": "impacto",
-      "marcas": "<|style:shouting|><|emotion:{emocao}|><|prosody:expressive_high|>",
-      "ganho_db": 2.5
-    },
-    "p": {
-      "nome": "pergunta ou apoio",
-      "marcas": "<|emotion:{emocao}|><|prosody:expressive_high|>"
-    },
-    "b": {
-      "nome": "grave",
-      "marcas": "<|emotion:{emocao}|><|prosody:pitch_low|><|prosody:expressive_high|>"
-    }
+  "tags": {
+    "!": "<|style:shouting|><|emotion:{emocao}|><|prosody:expressive_high|>",
+    "?": "<|emotion:{emocao}|><|prosody:expressive_high|>",
+    "q": "<|emotion:{emocao}|><|prosody:expressive_high|>",
+    ".": "<|emotion:{emocao}|>"
   },
   "padrao": {
     "palavras_min": 0.95,
@@ -57,7 +37,10 @@
     ],
     "margem_semelhanca": 0.06,
     "fim_min_semitons": -18,
-    "entonacao_min": 0.6
+    "entonacao_min": 0.6,
+    "animo_min": 0.4,
+    "grito_palavras": 6,
+    "ganho_db": 2.0
   },
   "vozes": {
     "favor_guto": {
@@ -108,7 +91,9 @@
       ],
       "semelhanca_min": 0.87,
       "direcao": "Repara primeiro num detalhe do desenho ou da mesa. Evite: voz adolescente ou sussurro constante.",
-      "emocoes_evitar": []
+      "emocoes_evitar": [
+        "surprise"
+      ]
     },
     "npc_roommate": {
       "nome": "Rafa",
@@ -940,26 +925,27 @@
     "developer_coding": {
       "nome": "Joseph",
       "matriz": "matrizes/developer_coding.flac",
-      "sha256": "0dd75acc7bd115dafd6dc5d74288221afdc6034470db1d5e14d9862601fcd9c1",
-      "texto_matriz": "Cuidado com o relógio, que o prazo não perdoa. Três da manhã não tem ninguém mexendo em nada. Por que é que cai? Anota o gráfico, a rotina e o horário. Se não dá pra conferir, não tá pronto!",
+      "sha256": "3f403aa7194aeb630c1f3eabdf628c3f9c8a09880b093243d77ae5ea286c0a6f",
+      "texto_matriz": "Cuidado com o relógio, que o prazo não perdoa! Três da manhã não tem ninguém mexendo em nada. Por que é que cai? Anota o gráfico, a rotina e o horário. Se não dá pra conferir, não tá pronto!",
       "origem": {
-        "descricao": "Homem brasileiro de 40 anos, programador experiente, voz grave, firme e séria, autoridade, frases curtas e decididas",
+        "descricao": "Brazilian man, 54 years old, low baritone voice, dry and serious, strict veteran, energetic and direct, gives orders, natural conversation at work, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
-        "semente": 5,
-        "registro": "achados/rodada-10/ferramentas/desenha10.py, pessoa developer_coding, descrição 1, semente 5; CFG 2.0, 10 passos.",
+        "semente": 1,
+        "registro": "achados/rodada-11/ferramentas/desenha11.py, descrição 1, semente 1; CFG 2.0, 10 passos.",
         "matriz": {
           "motor": "Higgs Audio v3",
-          "tomada": "mz_developer_coding.b-3",
+          "tomada": "joseph-1-1-5",
           "semente": 11,
-          "marcas": "",
-          "referencia": "vozes/rodada-10/referencias/developer_coding-1-5.flac",
-          "texto_da_referencia": "Para tudo. Ninguém mexe nesse código até a gente entender o que aconteceu. Anota a hora, guarda o registro e me mostra. Depois a gente conversa."
+          "marcas": "<|style:shouting|><|emotion:determination|><|prosody:expressive_high|>Cuidado com o relógio, que o prazo não perdoa! <|reset|>Três da manhã não tem ninguém mexendo em nada. <|emotion:determination|><|prosody:expressive_high|>Por que é que cai? <|reset|>Anota o gráfico, a rotina e o horário. <|style:shouting|><|emotion:determination|><|prosody:expressive_high|>Se não dá pra conferir, não tá pronto!",
+          "referencia": "vozes/rodada-11/referencias/joseph-1-1.flac",
+          "texto_da_referencia": "Para tudo! Ninguém mexe nesse código até a gente entender o que aconteceu. Quem rodou isso ontem? Anota a hora, guarda o registro e me mostra. Depois a gente conversa.",
+          "observacao": "O texto enviado levava <|reset|>, que este modelo não conhece. A transcrição e o ritmo mostram que ela não foi falada. O hig.py de hoje recusa essa tag; para refazer, tire-a."
         }
       },
-      "idade_aparente": 34,
+      "idade_aparente": 55,
       "tom_hz": [
-        122,
-        234
+        116,
+        223
       ],
       "semelhanca_min": 0.87,
       "direcao": "Fala em passos curtos, com autoridade. Admite erro com algum custo. Evite: rir da falha de outra pessoa.",

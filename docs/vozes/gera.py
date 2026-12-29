@@ -4,18 +4,17 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
 
-from fala import para_voz
+from fala import EMOCOES, NEUTRA, dirige, frases, limpa, sem_marcas, sinal
 from confere import ELENCO, PASTA, grava_json, id_valido, le_json, sha256, texto, valida_elenco
 
 
 # Aumente quando mudar a escolha, a medição ou a montagem: as falas antigas passam a ser refeitas.
-RECEITA = 2
+RECEITA = 3
 
 
 def valida_falas(falas, dados):
@@ -37,41 +36,53 @@ def valida_falas(falas, dados):
         trechos = fala.get("trechos")
         if not isinstance(trechos, list) or not trechos:
             raise ValueError(f"{nome}: faltam trechos.")
+        evitar = dados["vozes"][quem]["emocoes_evitar"]
         for trecho in trechos:
-            if not isinstance(trecho, list) or len(trecho) != 3:
-                raise ValueError(f"{nome}: use [tipo, emoção, texto] em cada trecho.")
-            tipo, emocao, frase = trecho
-            if not all(map(texto, trecho)) or tipo not in dados["tipos"]:
-                raise ValueError(f"{nome}: tipo, emoção ou texto inválido.")
-            if not re.fullmatch(r"[a-z_]+", emocao) or "<|" in frase or not any(map(str.isalnum, frase)):
-                raise ValueError(f"{nome}: use emoção simples e texto falado sem marcas.")
+            if not isinstance(trecho, list) or len(trecho) != 2 or not all(map(texto, trecho)):
+                raise ValueError(f"{nome}: use [emoção, texto] em cada trecho.")
+            emocao, falado = trecho
+            if emocao != NEUTRA and emocao not in EMOCOES:
+                raise ValueError(f"{nome}: a emoção {emocao} não existe no Higgs.")
+            if emocao in evitar:
+                raise ValueError(f"{nome}: {emocao} leva a voz de {quem} para longe dela.")
+            if "<|" in falado or not frases(sem_marcas(limpa(falado))):
+                raise ValueError(f"{nome}: escreva só o texto falado, sem tags.")
+            if "[" in sem_marcas(falado):
+                raise ValueError(f"{nome}: só existem [riso], [suspiro] e [pausa]; o nome de quem joga não é falado.")
+            # Trava contra a regressão da rodada 10: sem emoção, exclamação e pergunta saem monótonas.
+            if emocao == NEUTRA and any(sinal(f) != "." for f in frases(limpa(falado))):
+                raise ValueError(f'{nome}: frase com "!" ou "?" precisa de uma emoção.')
+
+
+def limita(valor):
+    return max(0, min(1, valor))
+
+
+def nota_da_frase(f):
+    """De 0 a 1. Exclamação precisa de energia, pico e volume; pergunta de sim ou não sobe no fim;
+    pergunta com "quem", "quando" ou "por que" começa alta; ponto final desce."""
+    energia = limita((f.get("energia", .6) - .45) / .3)
+    topo = limita((f["topo"] - 2) / 7)
+    if f["sinal"] == "!":
+        return .4 * energia + .35 * topo + .25 * limita((f["volume"] + 1) / 4)
+    if f["sinal"] == "?":
+        return .3 * energia + .7 * limita(f["ponta"] / 6)
+    if f["sinal"] == "q":
+        return .4 * energia + .6 * topo
+    return .6 * limita((-f["desce"] - 2) / 5) + .4 * limita((f["abre"] - 5) / 5)
 
 
 def entonacao(finais):
-    """De 0 a 1, o quanto cada frase termina como fala. A última vale o dobro.
-
-    Os pontos de corte vêm das falas em que o dono votou "Boa" ou "Entonação ruim" na rodada 9:
-    nas boas, a última frase desce 5,7 semitons ou mais e a melodia abre 7,4 ou mais.
-    """
+    """Média das frases. Exclamação e pergunta valem o dobro: foi delas que o dono sentiu falta."""
     if not finais:
         return None
-    limita = lambda v: max(0, min(1, v))
-    notas = []
-    for f in finais:
-        desce, abre = limita((-f["desce"] - 2) / 5), limita((f["abre"] - 5) / 5)
-        if f["sinal"] == "?":
-            notas.append(.7 * limita(f["pico"] / 5) + .3 * abre)
-        elif f["sinal"] == "!":
-            notas.append(.35 * desce + .65 * abre)
-        else:
-            notas.append(.6 * desce + .4 * abre)
-    return round((sum(notas) + notas[-1]) / (len(notas) + 1), 3)
+    pesos = [1 if f["sinal"] == "." else 2 for f in finais]
+    return round(sum(p * nota_da_frase(f) for p, f in zip(pesos, finais)) / sum(pesos), 3)
 
 
-def expressao(medida):
-    topo = medida.get("topo") or 0
-    forca = medida.get("forca") or 0
-    return .02 * max(-3, min(9, topo)) + .03 * max(-3, min(5, forca)) + .03 * min(medida["var"], 6)
+def animo(finais):
+    """A exclamação ou pergunta mais fraca da fala. Uma frase chapada não se esconde na média."""
+    return min((round(nota_da_frase(f), 3) for f in finais or [] if f["sinal"] != "."), default=1)
 
 
 def escolhe(tomadas, voz, padrao):
@@ -111,22 +122,21 @@ def escolhe(tomadas, voz, padrao):
         if not curta and medida["sem"] < limite:
             tomada["rejeitada_por"].append("abaixo da faixa de semelhança das melhores")
         tomada["entonacao"] = entonacao(medida.get("finais"))
+        tomada["animo"] = animo(medida.get("finais"))
         # Na fala curta, o valor instável de semelhança não entra na nota.
         sem_nota = voz["semelhanca_min"] if curta else medida["sem"]
-        tomada["nota"] = (sem_nota + .5 * expressao(medida) + .25 * (tomada["entonacao"] or 0)
+        tomada["nota"] = (sem_nota + .015 * min(medida["var"], 6) + .3 * (tomada["entonacao"] or 0)
+                          + .15 * tomada["animo"]
                           - .08 * abs(medida["ritmo"] - voz.get("ritmo", 5.2))
                           - .1 * max(0, (medida.get("pausa") or 0) - .5))
+    # Quem passa nos mínimos de ânimo vem antes; a nota desempata.
     return max((t for t in aprovadas if not t["rejeitada_por"]),
-               key=lambda t: t["nota"], default=None)
-
-
-def sinais(frase):
-    # Um "?" sozinho quase não faz a voz subir (0,9 semitom na média); três fazem (3,7).
-    return re.sub(r"\?+", "???", frase)
+               key=lambda t: (termina_bem(t, padrao), t["nota"]), default=None)
 
 
 def termina_bem(escolha, padrao):
-    return escolha is not None and (escolha["entonacao"] or 0) >= padrao["entonacao_min"]
+    return (escolha is not None and (escolha["entonacao"] or 0) >= padrao["entonacao_min"]
+            and escolha["animo"] >= padrao["animo_min"])
 
 
 def gerar(arquivo, destino, elenco=ELENCO, motor_script=PASTA / "hig.py", medidor_script=PASTA / "mede.py"):
@@ -139,13 +149,17 @@ def gerar(arquivo, destino, elenco=ELENCO, motor_script=PASTA / "hig.py", medido
     if any((destino / f"{fala['id']}.json").resolve() == arquivo.resolve() for fala in falas):
         raise ValueError("A pasta de saída faria um recibo sobrescrever o arquivo de falas.")
     destino.mkdir(parents=True, exist_ok=True)
-    caminhos, motor, tipos, padrao = (dados[chave] for chave in ("caminhos", "motor", "tipos", "padrao"))
+    caminhos, motor, tags, padrao = (dados[chave] for chave in ("caminhos", "motor", "tags", "padrao"))
     pendentes = {}
     falhou = False
     for fala in falas:
         nome, quem = fala["id"], fala["quem"]
         voz = dados["vozes"][quem]
-        ficha = {"entrada": fala, "falado": [para_voz(t[2]) for t in fala["trechos"]], "ritmo": voz.get("ritmo"), "motor": motor, "medidor": dados["medidor"], "receita": RECEITA, "versao": dados["versao"], "tipos": tipos, "padrao": padrao,
+        dirigidas = dirige(fala["trechos"], tags)
+        partes = [{"texto": f["texto"], "sinal": f["sinal"],
+                   "forte": f["sinal"] == "!" and len(f["texto"].split()) <= padrao["grito_palavras"]} for f in dirigidas]
+        ficha = {"entrada": fala, "enviado": " ".join(f["enviado"] for f in dirigidas), "partes": partes, "ritmo": voz.get("ritmo"),
+                 "motor": motor, "medidor": dados["medidor"], "receita": RECEITA, "versao": dados["versao"], "padrao": padrao,
                  "matriz_sha256": voz["sha256"], "texto_matriz": voz["texto_matriz"],
                  "tom_hz": voz["tom_hz"], "semelhanca_min": voz["semelhanca_min"]}
         canonico = json.dumps(ficha, sort_keys=True, ensure_ascii=False).encode("utf-8")
@@ -166,14 +180,12 @@ def gerar(arquivo, destino, elenco=ELENCO, motor_script=PASTA / "hig.py", medido
                         and audio.is_file() and sha256(audio) == anterior.get("audio_sha256")):
                     print(f"{nome}: pulada.")
                     continue
-        trechos = fala["trechos"]
-        falado = [[tipo, emocao, para_voz(frase)] for tipo, emocao, frase in trechos]
-        frase = " ".join(t[2] for t in falado)
-        fila = {"id": nome, "t": " ".join(tipos[t]["marcas"].format(emocao=e) + sinais(f) for t, e, f in falado),
+        frase = " ".join(f["texto"] for f in dirigidas)
+        fila = {"id": nome, "t": ficha["enviado"],
                 "rt": voz["texto_matriz"], "ref": str((elenco.parent / voz["matriz"]).resolve()),
                 "semente": (motor["semente_base"] + int.from_bytes(hashlib.sha256(nome.encode()).digest()[:8], "big"))
                 % 2**63, "max": max(420, 14 * len(frase.split()))}
-        pendentes[nome] = (ficha, chave, fila, frase)
+        pendentes[nome] = (ficha, chave, fila, frase, partes)
     if not pendentes:
         return int(falhou)
 
@@ -196,12 +208,12 @@ def gerar(arquivo, destino, elenco=ELENCO, motor_script=PASTA / "hig.py", medido
             subprocess.run([caminhos["python_motor"], "-B", str(motor_script), str(entrada), str(lote)], check=True)
             fila_medidas = []
             for nome in faltam:
-                ficha, _, fila, frase = pendentes[nome]
+                _, _, fila, frase, partes = pendentes[nome]
                 for i in range(motor["tentativas"]):
                     arq = lote / f"{nome}-{i}.wav"
                     if arq.is_file():
                         fila_medidas.append({"id": arq.stem, "arq": str(arq), "ref": fila["ref"],
-                                             "texto": frase, "trechos": ficha["entrada"]["trechos"]})
+                                             "texto": frase, "frases": partes})
             medidas = {}
             if fila_medidas:
                 grava_json(entrada, {"caminhos": caminhos, "medidor": dados["medidor"], "falas": fila_medidas})
@@ -213,7 +225,7 @@ def gerar(arquivo, destino, elenco=ELENCO, motor_script=PASTA / "hig.py", medido
                 escolhas[nome] = escolhe(tentativas[nome], dados["vozes"][pendentes[nome][0]["entrada"]["quem"]], padrao)
 
         publicacao, montagem = [], []
-        for nome, (ficha, chave, fila, frase) in pendentes.items():
+        for nome, (ficha, chave, fila, frase, partes) in pendentes.items():
             fala, quem = ficha["entrada"], ficha["entrada"]["quem"]
             escolha = escolhas[nome]
             recibo = dict(ficha, id=nome, quem=quem, chave=chave, semente=fila["semente"],
@@ -225,18 +237,19 @@ def gerar(arquivo, destino, elenco=ELENCO, motor_script=PASTA / "hig.py", medido
             else:
                 indice, medida = escolha["tentativa"], escolha["medidas"]
                 curta = medida["dur"] < padrao["fala_curta_s"]
-                fraca = not termina_bem(escolha, padrao)
+                fraca = not termina_bem(escolha, padrao) or medida.get("sem_medida", False)
                 recibo.update(estado="ouvir" if curta or fraca else "pronta", rodada=escolha["rodada"],
-                              tentativa=indice, medidas=medida, entonacao=escolha["entonacao"],
+                              tentativa=indice, medidas=medida, entonacao=escolha["entonacao"], animo=escolha["animo"],
                               motivo="Maior nota de timbre, entonação e ritmo."
                               + (" Fala curta; conferir o timbre de ouvido." if curta else "")
-                              + (" Final de frase fraco; conferir a entonação de ouvido." if fraca else ""))
+                              + (" Exclamação, pergunta ou final fraco; conferir de ouvido." if fraca else ""))
                 montagem.append({"arq": str(pasta / f"rodada-{escolha['rodada']}" / f"{nome}-{indice}.wav"),
-                                 "saida": str(pasta / f"{nome}.final.wav"), **fala})
+                                 "saida": str(pasta / f"{nome}.final.wav"),
+                                 "frases": partes, "telefone": fala["telefone"]})
             publicacao.append(recibo)
 
         if montagem:
-            grava_json(entrada, {"falas": montagem, "padrao": padrao, "ganho_db": tipos["g"]["ganho_db"]})
+            grava_json(entrada, {"falas": montagem, "padrao": padrao, "ganho_db": padrao["ganho_db"]})
             subprocess.run([*medidor, "montar", str(entrada)], check=True)
         for recibo in publicacao:
             nome = recibo["id"]

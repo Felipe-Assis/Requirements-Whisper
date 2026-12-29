@@ -121,8 +121,8 @@
     "status": "em aberto",
     "motivo": "O texto situa a pessoa pelo papel, sem fixar sua idade. Faixa proposta para o casting.",
     "faixa": [
-     28,
-     40
+     50,
+     60
     ]
    },
    "origem": null,
@@ -141,7 +141,7 @@
      "tipo": "roteiro"
     }
    ],
-   "voz": "Brazilian Portuguese, male, age 32–42, deep firm voice, serious and authoritative, clipped decisive sentences.",
+   "voz": "Brazilian Portuguese, male, sounds about 55, low firm voice, dry, serious and authoritative, clipped decisive sentences.",
    "evitar": "Rir da falha de outra pessoa.",
    "conversa_com": [
     {
@@ -217,7 +217,8 @@
     "direcao": "Médio-grave arredondado, conversa fluida e leve, finais um pouco ascendentes",
     "sha256_declarado": "10fafb2cc3617467ed969f944288f5663d9c5a86c707eab53e038beeb1297d62"
    },
-   "ajuste_r10": "Pedido do dono na R9: mais séria e autoritária; estava passiva."
+   "ajuste_r10": "Pedido do dono na R9: mais séria e autoritária; estava passiva.",
+   "ajuste_r11": "O dono não gostou da voz da R10, de 40 anos. A nova soa como uns 55, como no desenho: seca, séria e com comando. A idade é só da voz; a história não a diz."
   },
   "developer_management": {
    "nome": "Robert",

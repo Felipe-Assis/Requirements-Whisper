@@ -17,8 +17,9 @@ def idade(ficha):
 def bloco(chave, ficha, voz):
     linhas = [f"### {ficha['nome']} (`{chave}`)", "", f"{ficha['papel']} {idade(ficha)[:1].upper()}{idade(ficha)[1:]}.", "",
               f"- **Como soa:** {ficha['voz']}", f"- **Jeito de falar:** {ficha['jeito_de_falar']}", f"- **Evitar:** {ficha['evitar']}"]
-    if ficha.get("ajuste_r10"):
-        linhas.append(f"- **Rodada 10:** {ficha['ajuste_r10']}")
+    for rodada in (10, 11):
+        if ficha.get(f"ajuste_r{rodada}"):
+            linhas.append(f"- **Rodada {rodada}:** {ficha[f'ajuste_r{rodada}']}")
     if voz:
         origem = voz["origem"]
         de_onde = "criada por descrição no VoxCPM2" if "semente" in origem else "escolhida no casting de novembro"

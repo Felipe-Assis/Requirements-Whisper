@@ -2,6 +2,8 @@
 
 Tudo o que é preciso para gerar uma fala nova de qualquer pessoa do elenco com a mesma voz de sempre, ou para recriar a voz do zero.
 
+**Antes de gerar, leia [Como dirigir o Higgs](diretrizes-higgs.md).** Lá estão as tags oficiais e a regra que mais custou caro: exclamação e pergunta sempre levam emoção.
+
 **A regra que resolve a troca de timbre:** cada pessoa tem uma gravação de referência só, a matriz. Toda fala dela parte dessa matriz, nunca de outra fala.
 
 ## O que manda em quê
@@ -21,7 +23,8 @@ Quando dois discordarem, vale o de cima. A idade de uma descrição de voz é um
 | `elenco.json` | Uma entrada por pessoa, mais as versões dos modelos e os limites |
 | `matrizes/` | A matriz de cada pessoa em FLAC, sem perda |
 | `fichas.json`, `fichas.md` | Como cada pessoa soa e o que evitar. O `monta_fichas.py` escreve o `.md` |
-| `fala.py` | Troca a pontuação da tela pela pontuação de quem fala |
+| `diretrizes-higgs.md` | As regras oficiais das tags e o que os votos ensinaram |
+| `fala.py` | Troca a pontuação da tela pela de quem fala e põe as tags em cada frase |
 | `gera.py` | Gera um lote de falas, escolhe a melhor tomada e monta o áudio final |
 | `confere.py` | Confere elenco e matrizes, e compara as falas prontas com a matriz |
 | `hig.py`, `mede.py` | O motor de voz e a medição. O `gera.py` chama os dois |
@@ -47,22 +50,21 @@ py -3 -B confere.py --consistencia saida
     "id": "entrevista_michelle_01",
     "quem": "doutora_1",
     "trechos": [
-      ["n", "neutral", "Eu conferi os dados duas vezes. Quem mexeu no registro?"]
+      ["neutral", "Eu conferi os dados duas vezes."],
+      ["determination", "Quem mexeu no registro?"]
     ],
     "telefone": false
   }
 ]
 ```
 
-**Use sempre o tipo `n`**, com o texto igual ao da tela. Ele vai sem marca de emoção: a voz copia o jeito da gravação de referência e entende a frase pela pontuação.
+Cada trecho é `[emoção, texto da tela]`. Troque de trecho quando a emoção mudar.
 
-Os outros tipos existem para uma fala que o `n` não resolveu. Eles pedem uma emoção, e a emoção pedida achata a melodia e pode mudar a voz.
+- **Frase comum:** `neutral`. A voz copia o jeito da gravação de referência.
+- **Frase com `!` ou `?`:** uma das 21 emoções do catálogo. Com `neutral`, o programa para e diz qual fala corrigir.
+- **Riso, suspiro e pausa:** escreva `[riso]`, `[suspiro]` ou `[pausa]` no texto. Só onde a pessoa faria isso.
 
-| Tipo | Quando usar |
-|---|---|
-| `g` | Grito ou susto. Só a palavra, num trecho separado: `["g", "surprise", "Égua!"]` |
-| `r` | Fala mais rápida que o normal da pessoa |
-| `f`, `p`, `b` | Emoção forçada em fala comum, pergunta e fala grave |
+Você não escreve tags. O `fala.py` monta o grupo certo para cada frase, e o recibo guarda o texto enviado, em `enviado`.
 
 ## Entonação
 
@@ -76,9 +78,19 @@ Os outros tipos existem para uma fala que o `n` não resolveu. Eles pedem uma em
 | Frase comprida, e outra ideia. | Frase comprida. E outra ideia. | A primeira ideia precisa fechar |
 | Paciente, consulta, exame e retorno. | Igual | Enumeração |
 | Não, não troquei. Espera, não. | Igual | Sem a vírgula, o sentido muda |
-| Quem mexeu? | Quem mexeu??? | Um sinal só quase não faz a voz subir |
 
-**Cada frase precisa terminar.** O `gera.py` mede as frases da tomada e dá uma nota de 0 a 1: queda no ponto final, abertura na exclamação, subida na pergunta. A última frase vale o dobro. Abaixo de `entonacao_min`, a fala volta para a fila, até `rodadas` vezes. Se nenhuma passar, sai a melhor, marcada como `ouvir`. O `mede.py` lê o tom três vezes e fica com a leitura do meio, porque uma leitura só às vezes pula uma oitava.
+**O programa cobra ânimo, frase por frase.** Cada uma recebe uma nota de 0 a 1:
+
+| Frase | O que conta |
+|---|---|
+| Exclamação | Energia da voz, pico do tom e volume |
+| Pergunta de sim ou não: “Você vem?” | Subir no fim |
+| Pergunta com quem, quando, por que: “Quem mexeu?” | Começar alta |
+| Ponto final | Descer no fim |
+
+Exclamação e pergunta valem o dobro na média (`entonacao_min`). A mais fraca delas também tem mínimo próprio (`animo_min`), para uma frase chapada não se esconder no meio da fala. Abaixo de um dos dois, a fala volta para a fila, até `rodadas` vezes. Se nenhuma passar, sai a melhor, marcada como `ouvir`.
+
+A energia vem de um modelo treinado com fala real. Ele foi adotado porque concorda com os votos: dá nota maior às falas que o dono preferiu.
 
 **Como escrever o texto**
 
@@ -89,8 +101,8 @@ Os outros tipos existem para uma fala que o `n` não resolveu. Eles pedem uma em
 **O que sai.** Um WAV e um recibo JSON por fala. O recibo guarda matriz, semente, tomada escolhida, medidas e versões. Rodar de novo pula o que já está pronto e refaz só o que mudou.
 
 - `pronta`: passou em tudo.
-- `ouvir`: menos de 1,5 s, curta demais para medir, ou com final de frase fraco. Alguém precisa ouvir.
-- `revisar`: nenhuma tomada passou. Não sai áudio, e o lote termina com código 1. Tente outra pontuação. Se usou marca, tire. Euforia (`elation`) e surpresa em frase curta costumam levar a voz para longe da pessoa. Se a fala estava certa e o erro era do transcritor, ajuste `EQUIVALENCIAS`, apague o recibo dela e rode de novo.
+- `ouvir`: menos de 1,5 s, curta demais para medir, ou com exclamação, pergunta ou final fraco. Alguém precisa ouvir.
+- `revisar`: nenhuma tomada passou. Não sai áudio, e o lote termina com código 1. Tente outra emoção próxima ou outra pontuação. Não tire a emoção. Euforia (`elation`) e surpresa em frase curta podem levar a voz para longe da pessoa. Se a fala estava certa e o erro era do transcritor, ajuste `EQUIVALENCIAS`, apague o recibo dela e rode de novo.
 
 Se mudar a regra de escolha, a medição ou a montagem, aumente `RECEITA` no `gera.py`.
 
@@ -98,7 +110,7 @@ Se mudar a regra de escolha, a medição ou a montagem, aumente `RECEITA` no `ge
 
 A matriz em FLAC já basta para gerar falas. Isto é para refazer a própria matriz.
 
-1. **Voz desenhada nas rodadas 8, 9 e 10.** `origem.descricao`, `origem.semente` e `origem.registro` dizem o texto, a semente e o script do VoxCPM2 (CFG 2.0, 10 passos). O áudio que saiu dele está em `docs/evolucao-2026-12-28/vozes/`, na pasta `referencias/` de cada rodada.
+1. **Voz desenhada nas rodadas 8 a 11.** `origem.descricao`, `origem.semente` e `origem.registro` dizem o texto, a semente e o script do VoxCPM2 (CFG 2.0, 10 passos). O áudio que saiu dele está em `docs/evolucao-2026-12-28/vozes/`, na pasta `referencias/` de cada rodada.
 2. **Voz do casting de novembro.** `origem.gravacao_casting` aponta a gravação que você escolheu. O casting está em `docs/design/audio-casting-escolhas.json`.
 3. **Matriz.** `origem.matriz` diz a gravação de partida, o texto dela, a semente e a tomada. O Higgs lê o `texto_matriz` da pessoa seis vezes, e fica a tomada mais fiel, viva e parecida.
 
@@ -108,7 +120,7 @@ Com a mesma placa e as mesmas versões, a mesma semente devolve o mesmo áudio. 
 
 1. Leia a pessoa em `docs/personagens.md` e a ficha. Escreva a descrição a partir das duas. Não invente profissão, história nem temperamento.
 2. Gere cinco sementes, meça e compare com quem divide cena com ela. Acima de 0,85 de semelhança, as duas se confundem.
-3. Gere a matriz sem marca de emoção, com um texto vivo da própria pessoa que tenha **ponto, pergunta e exclamação**. Toda fala vai copiar o jeito dessa gravação: matriz monótona dá elenco monótono. Atualize `matriz`, `sha256`, `texto_matriz` e `origem`.
+3. Gere a matriz com um texto vivo da própria pessoa que tenha **ponto, pergunta e exclamação**. Toda fala vai copiar o jeito dessa gravação: matriz monótona dá elenco monótono. Atualize `matriz`, `sha256`, `texto_matriz` e `origem`.
 4. Rode `monta_fichas.py` e `confere.py`. As falas antigas dessa pessoa passam a ser refeitas.
 
 ## Limites

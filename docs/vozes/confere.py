@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 
+from fala import EMOCOES
+
 PASTA = Path(__file__).resolve().parent
 ELENCO = PASTA / "elenco.json"
 
@@ -58,11 +60,11 @@ def campos(dados, regras, prefixo, erros):
 def valida_elenco(dados, pasta):
     erros = []
     campos(dados, {
-        "versao": lambda v: type(v) is int and v == 2,
+        "versao": lambda v: type(v) is int and v == 3,
         "motor": lambda v: isinstance(v, dict),
         "medidor": lambda v: isinstance(v, dict),
         "caminhos": lambda v: isinstance(v, dict),
-        "tipos": lambda v: isinstance(v, dict) and set(v) == set("nfrgpb"),
+        "tags": lambda v: isinstance(v, dict) and set(v) == {"!", "?", "q", "."},
         "padrao": lambda v: isinstance(v, dict),
         "vozes": lambda v: isinstance(v, dict) and bool(v),
     }, "elenco", erros)
@@ -81,7 +83,7 @@ def valida_elenco(dados, pasta):
         "semente_base": lambda v: type(v) is int and 0 <= v < 2**63,
     }, "motor", erros)
     campos(dados["medidor"], dict.fromkeys(
-        ("chatterbox", "whisper"), lambda v: isinstance(v, str) and re.fullmatch(r"[a-f0-9]{40}", v)
+        ("chatterbox", "whisper", "energia"), lambda v: isinstance(v, str) and re.fullmatch(r"[a-f0-9]{40}", v)
     ), "medidor", erros)
     campos(dados["caminhos"], dict.fromkeys(
         ("python_motor", "python_medidor", "cache_hf", "chatterbox_src", "temporarios"), texto
@@ -94,17 +96,15 @@ def valida_elenco(dados, pasta):
         "margem_semelhanca": fracao,
         "fim_min_semitons": numero,
         "entonacao_min": fracao,
+        "animo_min": fracao,
+        "grito_palavras": inteiro,
+        "ganho_db": numero,
     }, "padrao", erros)
-    for tipo, entrada in dados["tipos"].items():
-        regras = {
-            "nome": texto,
-            "marcas": (lambda v: v == "") if tipo == "n" else (
-                lambda v: texto(v) and v.count("{emocao}") == 1
-                and not any(c in v.replace("{emocao}", "") for c in "{}")),
-        }
-        if tipo == "g":
-            regras["ganho_db"] = numero
-        campos(entrada, regras, f"tipos.{tipo}", erros)
+    for tipo, grupo in dados["tags"].items():
+        # Só as tags do catálogo oficial, com a emoção sempre presente.
+        if not texto(grupo) or grupo.count("<|emotion:{emocao}|>") != 1 or re.sub(
+                r"<\|(?:emotion:\{emocao\}|style:shouting|prosody:(?:expressive_high|pitch_high|speed_fast))\|>", "", grupo):
+            erros.append(f"tags.{tipo}: grupo ausente ou com tag fora do guia.")
 
     for quem, voz in dados["vozes"].items():
         if not id_valido(quem):
@@ -123,7 +123,7 @@ def valida_elenco(dados, pasta):
             "tom_hz": faixa,
             "semelhanca_min": fracao,
             "direcao": texto,
-            "emocoes_evitar": lambda v: isinstance(v, list) and all(map(texto, v)),
+            "emocoes_evitar": lambda v: isinstance(v, list) and set(map(str, v)) <= EMOCOES,
         }, f"vozes.{quem}", erros)
         if not isinstance(voz, dict) or not texto(voz.get("matriz")):
             continue

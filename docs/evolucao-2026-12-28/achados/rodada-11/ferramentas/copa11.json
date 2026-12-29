@@ -1,0 +1,218 @@
+[
+ [
+  "fc1",
+  "copa_tomas",
+  [
+   [
+    "enthusiasm",
+    "Aí, ó! Campo reservado, folha reservada! Só falta reservar a minha tarde pra jogar!"
+   ]
+  ]
+ ],
+ [
+  "fc2",
+  "copa_renato",
+  [
+   [
+    "amusement",
+    "Calma, campeão."
+   ],
+   [
+    "confusion",
+    "Qual dos dois sábados você reservou?"
+   ],
+   [
+    "neutral",
+    "O cartaz diz um dia e a página diz outro."
+   ]
+  ]
+ ],
+ [
+  "fc3",
+  "copa_tomas",
+  [
+   [
+    "shame",
+    "Ih, vacilei!"
+   ],
+   [
+    "amusement",
+    "Esse aí era o cartaz de ensaio!"
+   ]
+  ]
+ ],
+ [
+  "fc4",
+  "copa_danilo",
+  [
+   [
+    "amusement",
+    "Pois é, mané. Teve gente que ensaiou se inscrever nele!"
+   ]
+  ]
+ ],
+ [
+  "fc5",
+  "copa_danilo",
+  [
+   [
+    "enthusiasm",
+    "E aí, fortalece a gente?"
+   ],
+   [
+    "neutral",
+    "Hoje é só combinar o que entra nela, coisa de trinta minutos."
+   ]
+  ]
+ ],
+ [
+  "fc6",
+  "copa_tomas",
+  [
+   [
+    "pride",
+    "Preenchi a primeira linha e já copiei pra segunda, pra adiantar o lado!"
+   ]
+  ]
+ ],
+ [
+  "fc7",
+  "copa_renato",
+  [
+   [
+    "amusement",
+    "E clonou o horário junto, gênio!"
+   ]
+  ]
+ ],
+ [
+  "fc8",
+  "copa_tomas",
+  [
+   [
+    "amusement",
+    "[riso] Pior que o campo não veio junto!"
+   ]
+  ]
+ ],
+ [
+  "fc9",
+  "copa_renato",
+  [
+   [
+    "enthusiasm",
+    "Duas partidas entram em campo! O gramado pede demissão!"
+   ]
+  ]
+ ],
+ [
+  "fc10",
+  "copa_tomas",
+  [
+   [
+    "enthusiasm",
+    "Narra o meu time, vai! Só não narra quando eu isolar a bola."
+   ]
+  ]
+ ],
+ [
+  "fc11",
+  "copa_renato",
+  [
+   [
+    "amusement",
+    "Pô, aí acabou a transmissão!"
+   ]
+  ]
+ ],
+ [
+  "fd1",
+  "copa_danilo",
+  [
+   [
+    "confusion",
+    "Qual foi, Renato? Isso aí tem nome."
+   ],
+   [
+    "amusement",
+    "É teste!"
+   ]
+  ]
+ ],
+ [
+  "fd2",
+  "copa_renato",
+  [
+   [
+    "amusement",
+    "Prefiro ‘estragar’. É mais honesto!"
+   ]
+  ]
+ ],
+ [
+  "bt1",
+  "favor_bento",
+  [
+   [
+    "enthusiasm",
+    "Tu veio mesmo, que maneiro!"
+   ],
+   [
+    "amusement",
+    "Não repara, é provisório. O cadarço é do meu tênis."
+   ]
+  ]
+ ],
+ [
+  "bt2",
+  "favor_bento",
+  [
+   [
+    "fear",
+    "Arrebentou na terça, naquela chuva, e o Pingo sumiu."
+   ],
+   [
+    "sadness",
+    "Foi vinte minutos, pô. [pausa] Vinte minutos."
+   ]
+  ]
+ ],
+ [
+  "bt3",
+  "favor_bento",
+  [
+   [
+    "affection",
+    "Tu me dá uma moral?"
+   ],
+   [
+    "neutral",
+    "Sozinho eu não consigo decidir o que botar nessa plaquinha."
+   ]
+  ]
+ ],
+ [
+  "bt4",
+  "favor_bento",
+  [
+   [
+    "amusement",
+    "Qual foi? Eu só tô piscando! Piscar pode."
+   ]
+  ]
+ ],
+ [
+  "bt5",
+  "favor_bento",
+  [
+   [
+    "pride",
+    "Olha lá o cria! Fugiu e voltou."
+   ],
+   [
+    "amusement",
+    "Esse aí treina todo dia."
+   ]
+  ]
+ ]
+]

@@ -3,9 +3,12 @@
 Versão 1.8.2 (`23a2d497`), Windows. **Nada foi implementado no jogo**; a escolha é do dono. Só os guias dos agentes foram trocados, em 29/12, com a aprovação dele.
 
 - **[decisoes.md](decisoes.md): tudo o que foi aprovado, ajustado, guardado e descartado nas rodadas anteriores.** As palavras do dono estão em [votos.md](votos.md).
-- [index.html](index.html): décima rodada, com a entonação refeita, as vozes trocadas, os garotos da copa, os dois joguinhos com fases, a Joice nos jogos e o Jorge descobrindo a TIA NEIDE. Traz também a lista de tudo o que já foi aprovado. Comece por aqui.
+- [index.html](index.html): décima primeira rodada, com exclamações e perguntas refeitas em todo o elenco, a voz nova do Joseph, as gírias da copa e do Bento, os itens do Xô, Pombo! e o diálogo da TIA NEIDE. Traz também a lista de tudo o que já foi aprovado. Comece por aqui.
 - **[Plano de implementação](../plans/2026-12-29-evolucao-implementacao.md)**: ondas, frentes, modelos, donos de arquivo e testes. Só começa com o ok do dono.
-- [propostas-rodada-10.md](propostas-rodada-10.md): a página em texto. `vozes/rodada-10/` tem as falas, as cenas e as vozes trocadas.
+- [propostas-rodada-11.md](propostas-rodada-11.md): a página em texto. `vozes/rodada-11/` tem as falas novas.
+- [achados/rodada-11/](achados/rodada-11/): [voz](achados/rodada-11/voz.md), [TIA NEIDE](achados/rodada-11/tia-neide.md), [itens do Xô, Pombo!](achados/rodada-11/itens-do-pombo.md), [gírias da copa e do Bento](achados/rodada-11/girias.md) e os scripts em `ferramentas/`.
+- [rodada-10.html](rodada-10.html): décima rodada, com as vozes trocadas, os joguinhos com fases, a Joice nos jogos e o Jorge descobrindo a TIA NEIDE.
+- [propostas-rodada-10.md](propostas-rodada-10.md): a página dela em texto. `vozes/rodada-10/` tem as falas, as cenas e as vozes trocadas.
 - [achados/rodada-10/](achados/rodada-10/): [voz](achados/rodada-10/voz.md), [joguinhos com fases](achados/rodada-10/jogos.md), [a Joice, os jogos e a TIA NEIDE](achados/rodada-10/joice-e-jogos.md), [falas da copa e do Bento](achados/rodada-10/copa-e-periferia.md), [o tom do Rafa](achados/rodada-10/rafa-tom.md), [revisão do plano](achados/rodada-10/revisao-do-plano.md) e os scripts em `ferramentas/`.
 - [rodada-9.html](rodada-9.html): nona rodada, com uma voz fixa por pessoa, o elenco inteiro para ouvir, três cenas de favor com voz e os dois joguinhos.
 - [propostas-rodada-9.md](propostas-rodada-9.md): a página dela em texto. `vozes/rodada-9/` tem as falas, as cenas e a apresentação de cada pessoa (`elenco_*`) e, em `referencias/`, as vozes criadas nesta rodada.

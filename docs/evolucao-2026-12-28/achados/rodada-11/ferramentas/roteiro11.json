@@ -1,0 +1,1198 @@
+[
+ {
+  "id": "s1",
+  "quem": "doutora_2",
+  "trechos": [
+   [
+    "amusement",
+    "Ih, semana passada mesmo!"
+   ],
+   [
+    "neutral",
+    "Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente,"
+   ],
+   [
+    "anger",
+    "e o sistema travou!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "s2",
+  "quem": "doutora_2",
+  "trechos": [
+   [
+    "helplessness",
+    "Perdi tudo!"
+   ],
+   [
+    "helplessness",
+    "Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia."
+   ],
+   [
+    "neutral",
+    "E o sistema nem mostra quais campos são obrigatórios,"
+   ],
+   [
+    "anger",
+    "você só descobre na hora de salvar!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "s3",
+  "quem": "doutora_1",
+  "trechos": [
+   [
+    "neutral",
+    "Comigo foi outra coisa."
+   ],
+   [
+    "determination",
+    "Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "s4",
+  "quem": "doutora_1",
+  "trechos": [
+   [
+    "neutral",
+    "Passei dois dias conferindo ficha de papel para acertar os números."
+   ],
+   [
+    "anger",
+    "Dois dias!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t1",
+  "quem": "st_estudante",
+  "trechos": [
+   [
+    "neutral",
+    "Eu tava no ônibus, voltando do campus, e fui lançar o almoço. Vinte reais, do prato feito lá perto do bloco."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t2",
+  "quem": "st_estudante",
+  "trechos": [
+   [
+    "neutral",
+    "Aí a internet caiu, ficou aquela rodinha girando, girando, e eu toquei em salvar de novo."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "t3",
+  "quem": "st_estudante",
+  "trechos": [
+   [
+    "surprise",
+    "Égua! Eu achei que tinha perdido dinheiro!"
+   ],
+   [
+    "neutral",
+    "Fui procurar onde apagava e não achei."
+   ],
+   [
+    "amusement",
+    "Aí desinstalei e fiquei três dias sem usar!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "dv1",
+  "quem": "st_mobile",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Quer ajudar de verdade? Fechou."
+   ],
+   [
+    "amusement",
+    "Primeiro você tem que rodar o projeto no seu notebook, e nessa parte todo mundo sofre."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "dv2",
+  "quem": "st_mobile",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Pronto, você já tá no histórico do GranaGo!"
+   ],
+   [
+    "neutral",
+    "Agora roda de novo pra conferir."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "jp1",
+  "quem": "developer_coding",
+  "trechos": [
+   [
+    "neutral",
+    "O servidor de testes é rápido de manhã e lento à tarde."
+   ],
+   [
+    "anger",
+    "Todo dia!"
+   ],
+   [
+    "neutral",
+    "Com o mesmo código e a mesma carga."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "jp2",
+  "quem": "developer_coding",
+  "trechos": [
+   [
+    "determination",
+    "Se não dá pra conferir, não tá pronto."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "jp3",
+  "quem": "developer_coding",
+  "trechos": [
+   [
+    "neutral",
+    "Três da manhã não tem ninguém mexendo em nada."
+   ],
+   [
+    "determination",
+    "Por que é que cai?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "rb1",
+  "quem": "developer_management",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Pessoal, caprichem na apresentação, hein? É a nossa chance de mostrar o trabalho pro Instituto!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "rb2",
+  "quem": "developer_management",
+  "trechos": [
+   [
+    "determination",
+    "Se o deploy da semana que vem der errado, quem é que decide voltar? E em quanto tempo?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc1",
+  "quem": "copa_tomas",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Aí, ó! Campo reservado, folha reservada! Só falta reservar a minha tarde pra jogar!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc2",
+  "quem": "copa_renato",
+  "trechos": [
+   [
+    "amusement",
+    "Calma, campeão."
+   ],
+   [
+    "confusion",
+    "Qual dos dois sábados você reservou?"
+   ],
+   [
+    "neutral",
+    "O cartaz diz um dia e a página diz outro."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc3",
+  "quem": "copa_tomas",
+  "trechos": [
+   [
+    "shame",
+    "Ih, vacilei!"
+   ],
+   [
+    "amusement",
+    "Esse aí era o cartaz de ensaio!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc4",
+  "quem": "copa_danilo",
+  "trechos": [
+   [
+    "amusement",
+    "Pois é, mané. Teve gente que ensaiou se inscrever nele!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc5",
+  "quem": "copa_danilo",
+  "trechos": [
+   [
+    "enthusiasm",
+    "E aí, fortalece a gente?"
+   ],
+   [
+    "neutral",
+    "Hoje é só combinar o que entra nela, coisa de trinta minutos."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc6",
+  "quem": "copa_tomas",
+  "trechos": [
+   [
+    "pride",
+    "Preenchi a primeira linha e já copiei pra segunda, pra adiantar o lado!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc7",
+  "quem": "copa_renato",
+  "trechos": [
+   [
+    "amusement",
+    "E clonou o horário junto, gênio!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc8",
+  "quem": "copa_tomas",
+  "trechos": [
+   [
+    "amusement",
+    "[riso] Pior que o campo não veio junto!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc9",
+  "quem": "copa_renato",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Duas partidas entram em campo! O gramado pede demissão!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc10",
+  "quem": "copa_tomas",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Narra o meu time, vai! Só não narra quando eu isolar a bola."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fc11",
+  "quem": "copa_renato",
+  "trechos": [
+   [
+    "amusement",
+    "Pô, aí acabou a transmissão!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fd1",
+  "quem": "copa_danilo",
+  "trechos": [
+   [
+    "confusion",
+    "Qual foi, Renato? Isso aí tem nome."
+   ],
+   [
+    "amusement",
+    "É teste!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "fd2",
+  "quem": "copa_renato",
+  "trechos": [
+   [
+    "amusement",
+    "Prefiro ‘estragar’. É mais honesto!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "bt1",
+  "quem": "favor_bento",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Tu veio mesmo, que maneiro!"
+   ],
+   [
+    "amusement",
+    "Não repara, é provisório. O cadarço é do meu tênis."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "bt2",
+  "quem": "favor_bento",
+  "trechos": [
+   [
+    "fear",
+    "Arrebentou na terça, naquela chuva, e o Pingo sumiu."
+   ],
+   [
+    "sadness",
+    "Foi vinte minutos, pô. [pausa] Vinte minutos."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "bt3",
+  "quem": "favor_bento",
+  "trechos": [
+   [
+    "affection",
+    "Tu me dá uma moral?"
+   ],
+   [
+    "neutral",
+    "Sozinho eu não consigo decidir o que botar nessa plaquinha."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "bt4",
+  "quem": "favor_bento",
+  "trechos": [
+   [
+    "amusement",
+    "Qual foi? Eu só tô piscando! Piscar pode."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "bt5",
+  "quem": "favor_bento",
+  "trechos": [
+   [
+    "pride",
+    "Olha lá o cria! Fugiu e voltou."
+   ],
+   [
+    "amusement",
+    "Esse aí treina todo dia."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "rf1",
+  "quem": "npc_roommate",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Cheguei com reforço!"
+   ],
+   [
+    "amusement",
+    "Sabe aquele cartaz da matrícula, o do código?"
+   ],
+   [
+    "shame",
+    "Então... eu digitei a minha senha."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "rf2",
+  "quem": "npc_roommate",
+  "trechos": [
+   [
+    "amusement",
+    "Deixa ela aí mesmo! Com esse seu horário, a coitada nunca mais voltava."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "rf3",
+  "quem": "npc_roommate",
+  "trechos": [
+   [
+    "surprise",
+    "Epa, outra panela?"
+   ],
+   [
+    "amusement",
+    "E a minha, volta quando?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "jo1",
+  "quem": "joice",
+  "trechos": [
+   [
+    "confusion",
+    "Pera. É um jogo de louça?"
+   ],
+   [
+    "amusement",
+    "E você joga por vontade própria?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "jo2",
+  "quem": "joice",
+  "trechos": [
+   [
+    "amusement",
+    "Ah, então é arquitetura!"
+   ],
+   [
+    "neutral",
+    "Me empresta."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "jo3",
+  "quem": "joice",
+  "trechos": [
+   [
+    "neutral",
+    "Eu vi o copo."
+   ],
+   [
+    "amusement",
+    "Mas olha isso!"
+   ],
+   [
+    "neutral",
+    "A panela e o prato ficaram tortos pro mesmo lado. Se eu puser mais um, estraga."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "jo4",
+  "quem": "joice",
+  "trechos": [
+   [
+    "amusement",
+    "Eu avisei! [riso] Mas foi uma queda linda."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn1",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "confusion",
+    "Ué."
+   ],
+   [
+    "confusion",
+    "Você estava aqui às onze e doze da noite?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn2",
+  "quem": "co_qualidade",
+  "trechos": [
+   [
+    "neutral",
+    "Estava."
+   ],
+   [
+    "neutral",
+    "Fui conferir a cópia."
+   ],
+   [
+    "confusion",
+    "Por quê?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn3",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "surprise",
+    "Olha a hora disso!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn4",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "amusement",
+    "Pois é."
+   ],
+   [
+    "amusement",
+    "Ingrid?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn5",
+  "quem": "co_qualidade",
+  "trechos": [
+   [
+    "shame",
+    "Tá."
+   ],
+   [
+    "shame",
+    "Sou eu."
+   ],
+   [
+    "shame",
+    "Eu jogo lá embaixo, esperando a cópia terminar."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn6",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "surprise",
+    "Você bate o recorde e vai registrar o backup?!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn7",
+  "quem": "co_qualidade",
+  "trechos": [
+   [
+    "neutral",
+    "Eu conferi."
+   ],
+   [
+    "confusion",
+    "Ia deixar sem registro?"
+   ],
+   [
+    "shame",
+    "Eu troco esse nome hoje."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn8",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "affection",
+    "Não, deixa."
+   ],
+   [
+    "affection",
+    "Eu achava que a máquina passava a noite sozinha."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn9",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "longing",
+    "Depois de março eu quero abrir o jogo e achar esse nome aí."
+   ],
+   [
+    "enthusiasm",
+    "E me ensina, vai!"
+   ],
+   [
+    "amusement",
+    "Eu nunca cheguei a seiscentos."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "tn10",
+  "quem": "co_qualidade",
+  "trechos": [
+   [
+    "surprise",
+    "Agora?"
+   ],
+   [
+    "amusement",
+    "São quatro da manhã!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_guto",
+  "quem": "favor_guto",
+  "trechos": [
+   [
+    "surprise",
+    "É da Joice? Eu conheço a Joice e nem percebi!"
+   ],
+   [
+    "amusement",
+    "Pior ainda."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_lia",
+  "quem": "favor_lia",
+  "trechos": [
+   [
+    "amusement",
+    "É o pior tipo. Quando a gente vê, cadê a planilha?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_sonia",
+  "quem": "saude_npc_recepcao",
+  "trechos": [
+   [
+    "affection",
+    "Mas não vai dar errado, tá? Agora come, que o seu está esfriando."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_vinicius",
+  "quem": "st_ceo",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Time! Faltam vinte minutos."
+   ],
+   [
+    "fear",
+    "Eu tô ótimo. Tô ótimo, né?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_kaua",
+  "quem": "co_dev",
+  "trechos": [
+   [
+    "relief",
+    "Obrigado!"
+   ],
+   [
+    "neutral",
+    "Duzentas linhas certas e uma inventada."
+   ],
+   [
+    "confusion",
+    "Como é que eu ia desconfiar?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_emily",
+  "quem": "developer_requirements",
+  "trechos": [
+   [
+    "amusement",
+    "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_taina",
+  "quem": "st_mentora",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Viu? Você já é fonte de dado. Agora bora montar o roteiro da tarde!"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_valeria",
+  "quem": "co_mentora",
+  "trechos": [
+   [
+    "amusement",
+    "O desenvolvedor me perguntou: ágil quanto? Eu não sabia."
+   ],
+   [
+    "pride",
+    "Guardo esse papel até hoje."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_cesar",
+  "quem": "developer_test",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Eu pensei nisso!"
+   ],
+   [
+    "neutral",
+    "Mas os nomes estavam bons."
+   ],
+   [
+    "amusement",
+    "Quem nomeia bem já me adiantou metade, não acha?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_daiana",
+  "quem": "developer_quality",
+  "trechos": [
+   [
+    "amusement",
+    "Pudim só pra quem compartilha bugs engraçados, hein! Quem vai contar o melhor hoje?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_helena",
+  "quem": "favor_helena",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Trouxe os três cartões?"
+   ],
+   [
+    "neutral",
+    "Hoje vamos olhar pela porta por onde o público entra."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_nina",
+  "quem": "favor_nina",
+  "trechos": [
+   [
+    "neutral",
+    "Com o pano parado, sim. Agora levanta um pouco a ponta."
+   ],
+   [
+    "contentment",
+    "Viu?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_aline",
+  "quem": "favor_aline",
+  "trechos": [
+   [
+    "amusement",
+    "Nós três atrás da mesma tesoura. Era só um ter pedido pro outro, né?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_ademar",
+  "quem": "favor_ademar",
+  "trechos": [
+   [
+    "surprise",
+    "Você viu isso também?"
+   ],
+   [
+    "neutral",
+    "Tem uma cadeira meio virada."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_antonio",
+  "quem": "favor_malu",
+  "trechos": [
+   [
+    "neutral",
+    "Hoje alguém entendeu que a vaga estava certa."
+   ],
+   [
+    "affection",
+    "Você me ajuda a organizar a página?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_sergio",
+  "quem": "favor_sergio",
+  "trechos": [
+   [
+    "pride",
+    "Ouviu? Antes raspava. Agora só faz o barulho dela."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_nara",
+  "quem": "favor_nara",
+  "trechos": [
+   [
+    "neutral",
+    "Quando mostro, fico falando baixinho. Até na página."
+   ],
+   [
+    "affection",
+    "Me ajuda por quarenta e cinco minutos?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_dora",
+  "quem": "favor_dora",
+  "trechos": [
+   [
+    "surprise",
+    "Veio ver a mostra?"
+   ],
+   [
+    "neutral",
+    "Ela ficou menor no caminho."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_iara",
+  "quem": "favor_iara",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Achou um canto para a janela da tarde?"
+   ],
+   [
+    "affection",
+    "Na minha parede faz companhia para a janela de verdade."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_nair",
+  "quem": "favor_nair",
+  "trechos": [
+   [
+    "affection",
+    "Não trouxe nada pra trocar? Chega mais. Vamos olhar o que tem na mesa."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_celina",
+  "quem": "favor_celina",
+  "trechos": [
+   [
+    "neutral",
+    "Ninguém levantou ainda."
+   ],
+   [
+    "enthusiasm",
+    "Dá para fazer um filme de sombras. Quer tentar?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_ivo",
+  "quem": "saude_npc_ivo",
+  "trechos": [
+   [
+    "amusement",
+    "E aquilo das fichas? Você entendeu por que a doutora espalhou tudo na mesa?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_celia",
+  "quem": "saude_npc_celia",
+  "trechos": [
+   [
+    "surprise",
+    "Ah! Estava escondido."
+   ],
+   [
+    "confusion",
+    "Por que esconderam?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_joana",
+  "quem": "st_npc_joana",
+  "trechos": [
+   [
+    "confusion",
+    "Botão do quê?"
+   ],
+   [
+    "anger",
+    "Eu vou apagar qual gasto? O almoço? A conta inteira?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_rayane",
+  "quem": "st_npc_rayane",
+  "trechos": [
+   [
+    "confusion",
+    "Salvou ou não salvou?"
+   ],
+   [
+    "anger",
+    "A rodinha não me diz nada."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_italo",
+  "quem": "st_npc_italo",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Posso voltar no próximo?"
+   ],
+   [
+    "amusement",
+    "Gostei de errar de propósito."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_rosangela",
+  "quem": "co_supervisora",
+  "trechos": [
+   [
+    "determination",
+    "Agora me diz uma coisa, com sinceridade: quanto tempo essa descrição vai custar por chamado?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_lucas",
+  "quem": "developer_ai",
+  "trechos": [
+   [
+    "amusement",
+    "Se cada um trouxer um docinho, já vira festa! Alguém consegue buscar refrigerante?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_otavio",
+  "quem": "st_techlead",
+  "trechos": [
+   [
+    "neutral",
+    "Obra começa pela fundação, não pela pintura."
+   ],
+   [
+    "enthusiasm",
+    "Por onde você começa esse cartão?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_lorena",
+  "quem": "st_qualidade",
+  "trechos": [
+   [
+    "surprise",
+    "Oxe! Aconteceu com você também?"
+   ],
+   [
+    "pride",
+    "Então é mais uma evidência."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_edson",
+  "quem": "co_solicitante",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Fala, gente!"
+   ],
+   [
+    "surprise",
+    "É verdade que vão pôr um robô no lugar da Neusa?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_colega",
+  "quem": "favor_colega",
+  "trechos": [
+   [
+    "amusement",
+    "Hoje nem eu estou entendendo a minha letra. Vamos fechar?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_heitor",
+  "quem": "developer_project",
+  "trechos": [
+   [
+    "enthusiasm",
+    "Gosto desse espírito inovador!"
+   ],
+   [
+    "neutral",
+    "Podemos estudar juntos como adaptar isso ao nosso contexto."
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_mateus",
+  "quem": "developer_security",
+  "trechos": [
+   [
+    "amusement",
+    "O sistema caiu. É de mentira, pode respirar."
+   ],
+   [
+    "determination",
+    "Quem é o próximo da fila?"
+   ]
+  ],
+  "telefone": false
+ },
+ {
+  "id": "e_vo",
+  "quem": "vo",
+  "trechos": [
+   [
+    "affection",
+    "Sabe o mamoeiro que o vento quebrou?"
+   ],
+   [
+    "surprise",
+    "Soltou folha!"
+   ],
+   [
+    "elation",
+    "Uma só. Não, duas, tem outra aqui atrás!"
+   ]
+  ],
+  "telefone": true
+ }
+]

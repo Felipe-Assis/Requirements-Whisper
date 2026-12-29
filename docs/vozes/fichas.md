@@ -64,13 +64,14 @@ Modelagem e banco de dados. 32 a 45 anos, proposta para a voz.
 
 ### Joseph (`developer_coding`)
 
-Programação da clínica. 28 a 40 anos, proposta para a voz.
+Programação da clínica. 50 a 60 anos, proposta para a voz.
 
-- **Como soa:** Brazilian Portuguese, male, age 32–42, deep firm voice, serious and authoritative, clipped decisive sentences.
+- **Como soa:** Brazilian Portuguese, male, sounds about 55, low firm voice, dry, serious and authoritative, clipped decisive sentences.
 - **Jeito de falar:** Fala em passos curtos, com autoridade. Admite erro com algum custo.
 - **Evitar:** Rir da falha de outra pessoa.
 - **Rodada 10:** Pedido do dono na R9: mais séria e autoritária; estava passiva.
-- **Gravação:** [developer_coding.flac](matrizes/developer_coding.flac), criada por descrição no VoxCPM2. Tom entre 122 e 234 Hz.
+- **Rodada 11:** O dono não gostou da voz da R10, de 40 anos. A nova soa como uns 55, como no desenho: seca, séria e com comando. A idade é só da voz; a história não a diz.
+- **Gravação:** [developer_coding.flac](matrizes/developer_coding.flac), criada por descrição no VoxCPM2. Tom entre 116 e 223 Hz.
 
 ### Lucas (`developer_ai`)
 
@@ -513,6 +514,7 @@ Amiga de [player_name] nas três rotas. 29 anos.
 - **Jeito de falar:** Repara primeiro num detalhe do desenho ou da mesa.
 - **Evitar:** Voz adolescente ou sussurro constante.
 - **Gravação:** [joice.flac](matrizes/joice.flac), escolhida no casting de novembro. Tom entre 152 e 291 Hz.
+- **Marcas que mudam a voz:** surprise
 
 ### Lia (`favor_lia`)
 

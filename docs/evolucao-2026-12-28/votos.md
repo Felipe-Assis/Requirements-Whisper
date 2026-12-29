@@ -309,3 +309,32 @@ E no fim:
 Durante a rodada 10, ele escreveu: "Na escrita na tela pode manter a virgula mas na hora de gerar precisa considerar esses detalhes para tentar ficar mais natural".
 
 E depois: "E nao eh apenas a virgula, a entonacao ao final com exclamacoes e interracoes estao fracas".
+
+## Rodada 10, 29/12/2026
+
+> - A entonação: Quase. Está quase, melhorou mas em alguns casos deixou a desejar como na entonação da Dr.Nathalia na frase "Ih, semana passada mesmo! Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente, e o sistema travou!" Antes a entonação estava até melhor.
+> Me parece que as falas novas não estão dando ênfase às exclamaçõs e interrogações? Resolveu o problema da vírgula mas criou outro.
+> - As vozes trocadas: Combinam. Combinam mas novamente, dou o mesmo feedback: as frases que tem pontos de exclamação e interrogação estão monótonas demais.
+> Não gostei da voz do Joseph, o resto está ok.
+> - Os garotos da copa: nada marcado
+> - Frescobol: Aprovo assim. Gostei, ficou legalzinho.
+> - Xô, Pombo!: Deu, aprovo assim. Gostei sim. Mas nao entendi a diferença dos itens ou se são apenas cosméticos
+> - A Joice e os jogos: Aprovo. Eu gostei das falas da joice mas a entonação pode melhorar, vou repetir o mesmo feedback das interrogações e exclamações. Você não está usando as tags de efeitos do higs? Deve usar. reveja globalmente e use as diretrizes, documente para não esquecer e não regredir. As vozes em si estão boas.
+> - O Jorge descobre: Aprovo com mudanças. Legal mas o dialogo parece um pouco estrnaho, um pouco forçado, pode melhorar o script para soar mais natural eu acho.
+> - Quem vê a cena da TIA NEIDE?: Todo mundo do Corporativo
+> - As gírias da copa e do Bento: Pode mais
+> - O Bento: Pode
+> - Arquivos de outras sessões: Pode incluir os documentos todos
+> - Detalhes novos: Pode
+> - Começar a implementar: Quero mais uma rodada antes. Só falta pequenos ajustes em algumas vozes e já vamos poder implementar
+> Atenção redobrada para as entonações, as tags do higs, e as exclamações e interrogações
+
+## Autorização para implementar, 29/12/2026
+
+Palavras do dono, durante a rodada 11:
+
+> Eu estarei ausente, entao pedirei que voce faça uma analise do que gerar com o Fable 5.2 e AStra 6.3 e delibere sobre qual decisao seguir onde eu tiver que escolher algo. Das rodadas anteriores, voce ja sabe a minha preferencia.
+>
+> Em seguida, detalhar melhor o plano de orquestracao e partir para implementacao com subagentes, seguindo as diretrizes
+
+> Boa parte ja esta aprovado e o q nao fica perfeito eu reviso apos. mas e melhor do q ficar com tempo ocioso

@@ -1,0 +1,150 @@
+[
+ {
+  "id": "tn1",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "confusion",
+    "Ué."
+   ],
+   [
+    "confusion",
+    "Você estava aqui às onze e doze da noite?"
+   ]
+  ]
+ },
+ {
+  "id": "tn2",
+  "quem": "co_qualidade",
+  "trechos": [
+   [
+    "nenhuma",
+    "Estava."
+   ],
+   [
+    "nenhuma",
+    "Fui conferir a cópia."
+   ],
+   [
+    "confusion",
+    "Por quê?"
+   ]
+  ]
+ },
+ {
+  "id": "tn3",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "surprise",
+    "Olha a hora disso!"
+   ]
+  ]
+ },
+ {
+  "id": "tn4",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "amusement",
+    "Pois é."
+   ],
+   [
+    "amusement",
+    "Ingrid?"
+   ]
+  ]
+ },
+ {
+  "id": "tn5",
+  "quem": "co_qualidade",
+  "trechos": [
+   [
+    "shame",
+    "Tá."
+   ],
+   [
+    "shame",
+    "Sou eu."
+   ],
+   [
+    "shame",
+    "Eu jogo lá embaixo, esperando a cópia terminar."
+   ]
+  ]
+ },
+ {
+  "id": "tn6",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "surprise",
+    "Você bate o recorde e vai registrar o backup?!"
+   ]
+  ]
+ },
+ {
+  "id": "tn7",
+  "quem": "co_qualidade",
+  "trechos": [
+   [
+    "nenhuma",
+    "Eu conferi."
+   ],
+   [
+    "confusion",
+    "Ia deixar sem registro?"
+   ],
+   [
+    "shame",
+    "Eu troco esse nome hoje."
+   ]
+  ]
+ },
+ {
+  "id": "tn8",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "affection",
+    "Não, deixa."
+   ],
+   [
+    "affection",
+    "Eu achava que a máquina passava a noite sozinha."
+   ]
+  ]
+ },
+ {
+  "id": "tn9",
+  "quem": "co_legado",
+  "trechos": [
+   [
+    "longing",
+    "Depois de março eu quero abrir o jogo e achar esse nome aí."
+   ],
+   [
+    "enthusiasm",
+    "E me ensina, vai!"
+   ],
+   [
+    "amusement",
+    "Eu nunca cheguei a seiscentos."
+   ]
+  ]
+ },
+ {
+  "id": "tn10",
+  "quem": "co_qualidade",
+  "trechos": [
+   [
+    "surprise",
+    "Agora?"
+   ],
+   [
+    "amusement",
+    "São quatro da manhã!"
+   ]
+  ]
+ }
+]

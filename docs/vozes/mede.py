@@ -2,6 +2,7 @@
 
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
+import math
 import os
 from pathlib import Path
 import re
@@ -16,18 +17,34 @@ TAXA_MEDIDA = 16000
 PASSO = 320
 TAXA_FINAL = 44100
 EQUIVALENCIAS = {
-    "está": "tá", "estava": "tava", "para": "pra", "18%": "dezoito por cento",
-    "22%": "vinte e dois por cento", "40": "quarenta",
-    "20 reais": "vinte reais", "r$ 20": "vinte reais", "vpn": "vê pê ene",
+    "está": "tá", "estava": "tava", "estou": "tô", "para": "pra", "vpn": "vê pê ene",
     "grana go": "granago", "11h10": "onze e dez", "11h12": "onze e doze",
     "pra os": "pros", "pra o": "pro", "pra as": "pras",
 }
+UNIDADES = ("zero um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze "
+            "dezesseis dezessete dezoito dezenove").split()
+DEZENAS = "vinte trinta quarenta cinquenta sessenta setenta oitenta noventa".split()
+
+
+def por_extenso(numero):
+    """O Whisper devolve algarismo; a fala tem a palavra. Até 999 basta para o elenco."""
+    n = int(numero)
+    if n < 20:
+        return UNIDADES[n]
+    if n < 100:
+        return DEZENAS[n // 10 - 2] + (f" e {UNIDADES[n % 10]}" if n % 10 else "")
+    centenas = "cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos".split()
+    return "cem" if n == 100 else centenas[n // 100 - 1] + (f" e {por_extenso(n % 100)}" if n % 100 else "")
 
 
 def palavras(frase):
     frase = frase.lower()
     for original, equivalente in EQUIVALENCIAS.items():
         frase = re.sub(r"(?<!\w)" + re.escape(original) + r"(?!\w)", equivalente, frase)
+    frase = re.sub(r"r\$ ?(\d+)", r"\1 reais", frase).replace("%", " por cento")
+    frase = re.sub(r"\b\d{1,3}\b", lambda m: por_extenso(m[0]), frase)
+    # O riso e o suspiro das tags não estão na tela; saem dos dois lados da comparação. "Há" fica.
+    frase = re.sub(r"\b(?:a?(?:ha)+h*|ah+)\b", " ", frase)
     sem_acentos = "".join(c for c in unicodedata.normalize("NFD", frase)
                          if not unicodedata.combining(c))
     return re.findall(r"[a-z0-9]+", sem_acentos)
@@ -37,42 +54,46 @@ def silabas(frase):
     return len(re.findall(r"[aeiouáéíóúâêôãõàü]+", frase.lower()))
 
 
-def intervalos(trechos, silencio, comprimento, taxa):
-    # Como na rodada 8, estima a divisão por sílabas e encaixa na pausa interna mais próxima.
-    pesos = [max(1, silabas(frase)) for _, _, frase in trechos]
-    total = sum(pesos)
-    pausas = [(a[1] + b[0]) / 2 for a, b in zip(silencio, silencio[1:])]
-    pontos = [sum(pesos[:i]) / total * comprimento for i in range(len(pesos) + 1)]
-    cortes = [0]
-    for i in range(1, len(pesos)):
-        ponto = pontos[i]
-        # Cada fronteira só usa pausa da sua vizinhança, para nenhum trecho ficar vazio.
-        antes, depois = (pontos[i - 1] + ponto) / 2, (ponto + pontos[i + 1]) / 2
-        perto = min((p for p in pausas if antes < p < depois), key=lambda p: abs(p - ponto), default=ponto)
-        cortes.append(int(perto if abs(perto - ponto) < .6 * taxa else ponto))
-    cortes.append(comprimento)
+def intervalos(textos, silencio, comprimento, taxa):
+    """Onde começa e termina cada frase. Escolhe as pausas que deixam as frases com ritmo parecido."""
+    pesos = [max(1, silabas(texto)) for texto in textos]
+    cabe = comprimento / sum(pesos)
+    pausas = [((a[1] + b[0]) / 2, (b[0] - a[1]) / taxa) for a, b in zip(silencio, silencio[1:])]
+
+    def custo(escolha):
+        pontos = [0, *(p for p, _ in escolha), comprimento]
+        trechos = list(zip(pontos, pontos[1:], pesos))
+        # Um respiro no fim não é uma frase: cada uma precisa de fala que caiba nas suas sílabas.
+        if any(sum(max(0, min(b, y) - max(a, x)) for x, y in silencio) < .08 * peso * taxa for a, b, peso in trechos):
+            return math.inf
+        ritmos = [abs(math.log((b - a) / peso / cabe)) for a, b, peso in trechos]
+        # Exclamação curta sai bem mais lenta que o resto, então a pausa mais longa também conta.
+        return sum(ritmos) - 2 * sum(duracao for _, duracao in escolha)
+
+    falta = len(pesos) - 1
+    if len(pausas) >= falta:
+        maiores = sorted(sorted(pausas, key=lambda p: -p[1])[:max(10, falta)])
+        cortes = [int(p) for p, _ in min(combinations(maiores, falta), key=custo)]
+    else:
+        # Frases emendadas: divide pelo número de sílabas.
+        cortes = [int(sum(pesos[:i]) * cabe) for i in range(1, len(pesos))]
+    cortes = [0, *cortes, comprimento]
     return list(zip(cortes, cortes[1:]))
 
 
-def frases(texto):
-    return [f for f in re.split(r"(?<=[.!?])\s+", texto.strip()) if any(map(str.isalnum, f))]
-
-
-def desenho(semitons, inicio, fim, sinal):
-    """Como a frase termina, em semitons a partir do tom médio da pessoa. Quadros de 20 ms."""
+def desenho(semitons, volume, inicio, fim, sinal):
+    """O que a voz faz numa frase, a partir do tom médio e do volume da fala. Quadros de 20 ms."""
     import numpy as np
 
     trecho = semitons[inicio:fim]
-    com_voz = np.flatnonzero(np.isfinite(trecho))
-    if len(com_voz) < 8:
+    com_voz = trecho[np.isfinite(trecho)]
+    if len(com_voz) < 5:
         return None
-    ultimo = com_voz[-1] + 1
-    cauda = trecho[max(0, ultimo - 15):ultimo]
-    ponta = trecho[max(0, ultimo - 30):ultimo]
-    cauda, ponta = cauda[np.isfinite(cauda)], ponta[np.isfinite(ponta)]
-    return {"sinal": sinal, "desce": round(float(np.min(cauda)), 1),
-            "pico": round(float(np.percentile(ponta, 90)), 1),
-            "abre": round(float(np.percentile(trecho[com_voz], 90) - np.percentile(trecho[com_voz], 10)), 1)}
+    alto, baixo = np.percentile(com_voz, [95, 5])
+    return {"sinal": sinal, "topo": round(float(alto), 1), "abre": round(float(alto - baixo), 1),
+            "desce": round(float(np.min(com_voz[-12:])), 1),
+            "ponta": round(float(np.percentile(com_voz[-15:], 90)), 1),
+            "volume": round(float(np.percentile(volume[inicio:fim], 95) - np.percentile(volume, 95)), 1)}
 
 
 def cache_modelo(caminhos, nome, revisao, arquivo):
@@ -106,6 +127,39 @@ def codificador(caminhos, revisoes):
     return vetor
 
 
+def medidor_de_energia(caminhos, revisoes):
+    """Energia da voz, de 0 a 1, por um modelo treinado em fala real. Concordou com os votos do dono; ver README."""
+    import numpy as np
+    import torch
+    from safetensors.torch import load_file
+    from transformers import Wav2Vec2Config
+    from transformers.models.wav2vec2.modeling_wav2vec2 import Wav2Vec2Model
+
+    local = cache_modelo(caminhos, "audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim",
+                         revisoes["energia"], "model.safetensors")
+    config = Wav2Vec2Config.from_pretrained(local)
+    dispositivo = "cuda" if torch.cuda.is_available() else "cpu"
+    base = Wav2Vec2Model(config)
+    pesos = {n.replace("weight_g", "parametrizations.weight.original0")
+             .replace("weight_v", "parametrizations.weight.original1"): v
+             for n, v in load_file(str(local / "model.safetensors")).items()}
+    prefixo = "wav2vec2."
+    base.load_state_dict({n[len(prefixo):]: v for n, v in pesos.items() if n.startswith(prefixo)})
+    base.to(dispositivo).eval()
+    pesos = {n: v.to(dispositivo) for n, v in pesos.items() if n.startswith("classifier.")}
+    linear = torch.nn.functional.linear
+
+    @torch.inference_mode()
+    def energia(onda):
+        onda = np.pad(onda, (0, max(0, TAXA_MEDIDA // 4 - len(onda))))
+        onda = (onda - onda.mean()) / (onda.std() + 1e-7)
+        x = base(torch.tensor(onda[None], dtype=torch.float32, device=dispositivo))[0].mean(1)
+        x = torch.tanh(linear(x, pesos["classifier.dense.weight"], pesos["classifier.dense.bias"]))
+        return round(float(linear(x, pesos["classifier.out_proj.weight"], pesos["classifier.out_proj.bias"])[0, 0]), 3)
+
+    return energia
+
+
 def semelhanca(a, b):
     return round(float(a @ b), 3) if a is not None and b is not None else None
 
@@ -125,13 +179,18 @@ def medir_tom(onda, fala):
     medida = {"dur": dur, "tom": 0, "var": 0, "ritmo": silabas(fala["texto"]) / dur if dur else 0}
     if not len(onda) or not np.any(onda):
         return medida
-    tom, _, _ = librosa.pyin(onda, fmin=75, fmax=520, sr=TAXA_MEDIDA, hop_length=PASSO)
+    partes = librosa.effects.split(onda, top_db=35)
+    # Um trecho de fala por vez: no áudio inteiro, o detector às vezes perde uma frase toda.
+    tom = np.full(len(onda) // PASSO + 1, np.nan)
+    for a, b in partes:
+        if b - a >= 4 * PASSO:
+            a -= a % PASSO
+            lido, _, _ = librosa.pyin(onda[a:b], fmin=75, fmax=520, sr=TAXA_MEDIDA, hop_length=PASSO)
+            tom[a // PASSO:a // PASSO + len(lido)] = lido[:len(tom) - a // PASSO]
     frequencias = tom[np.isfinite(tom)]
     if len(frequencias) < 8:
         return medida
     mediana = np.median(frequencias)
-    rms = 20 * np.log10(librosa.feature.rms(y=onda, hop_length=PASSO)[0] + 1e-6)
-    partes = librosa.effects.split(onda, top_db=35)
     medida.update(tom=round(float(mediana)), var=round(float(np.std(12 * np.log2(frequencias / mediana))), 1))
     medida["ritmo"] = round(medida["ritmo"], 1)
     medida["pausa"] = round(max((b[0] - a[1] for a, b in zip(partes, partes[1:])), default=0) / TAXA_MEDIDA, 2)
@@ -140,23 +199,13 @@ def medir_tom(onda, fala):
     if len(ultimo):
         medida["fim"] = round(float(12 * np.log2(np.max(ultimo) / mediana)), 1)
     semitons = np.where(np.isfinite(tom), 12 * np.log2(np.where(np.isfinite(tom), tom, 1) / mediana), np.nan)
-    lista = frases(fala["texto"])
-    limites = intervalos([("n", "", f) for f in lista], partes, len(onda), TAXA_MEDIDA)
-    finais = [desenho(semitons, a // PASSO, b // PASSO, f[-1]) for f, (a, b) in zip(lista, limites)]
-    medida["finais"] = [f for f in finais if f]
-    cortes = intervalos(fala["trechos"], partes, len(onda), TAXA_MEDIDA)
-    n = min(len(tom), len(rms))
-    impacto = np.zeros(n, dtype=bool)
-    for (tipo, _, _), (inicio, fim) in zip(fala["trechos"], cortes):
-        if tipo == "g":
-            impacto[inicio // PASSO:fim // PASSO] = True
-    tom = tom[:n]
-    rms = rms[:n]
-    validos = np.isfinite(tom)
-    dentro, fora = impacto & validos, ~impacto & validos
-    if dentro.sum() > 2 and fora.sum() > 4:
-        medida["topo"] = round(float(12 * np.log2(np.percentile(tom[dentro], 90) / np.median(tom[fora]))), 1)
-        medida["forca"] = round(float(np.percentile(rms[impacto], 90) - np.percentile(rms[~impacto], 90)), 1)
+    volume = 20 * np.log10(librosa.feature.rms(y=onda, hop_length=PASSO)[0] + 1e-6)
+    limites = intervalos([f["texto"] for f in fala["frases"]], partes, len(onda), TAXA_MEDIDA)
+    finais = [(desenho(semitons, volume, a // PASSO, b // PASSO, f["sinal"]), [a, b])
+              for f, (a, b) in zip(fala["frases"], limites)]
+    medida["finais"] = [dict(d, corte=corte) for d, corte in finais if d]
+    # Exclamação ou pergunta curta demais para medir não pode passar em silêncio.
+    medida["sem_medida"] = any(f["sinal"] != "." and not d for f, (d, _) in zip(fala["frases"], finais))
     return medida
 
 
@@ -177,6 +226,7 @@ def medir(dados):
 
     caminhos, falas = dados["caminhos"], dados["falas"]
     encoder = codificador(caminhos, dados["medidor"])
+    energia = medidor_de_energia(caminhos, dados["medidor"])
     matrizes = {}
     ondas = {f["id"]: le_para_medir(f["arq"]) for f in falas}
     medidas = {}
@@ -188,6 +238,9 @@ def medir(dados):
             matrizes[ref] = encoder(librosa.load(ref, sr=TAXA_MEDIDA)[0])
         onda = ondas[fala["id"]]
         medida.update(sem=semelhanca(matrizes[ref], encoder(onda)), igual=0, ouviu="")
+        for final in medida.get("finais", []):
+            inicio, fim = final.pop("corte")
+            final["energia"] = energia(onda[inicio:fim])
         medidas[fala["id"]] = medida
 
     com_som = [fala for fala in falas if medidas[fala["id"]]["dur"] > 0]
@@ -303,12 +356,12 @@ def monta(dados):
 
     for fala in dados["falas"]:
         onda = apara(fala["arq"])
-        if any(t[0] == "g" for t in fala["trechos"]):
+        if any(f["forte"] for f in fala["frases"]):
             partes = librosa.effects.split(onda, top_db=35)
-            cortes = intervalos(fala["trechos"], partes, len(onda), TAXA_FINAL)
+            cortes = intervalos([f["texto"] for f in fala["frases"]], partes, len(onda), TAXA_FINAL)
             ganhos = np.ones(len(onda))
-            for (tipo, _, _), (inicio, fim) in zip(fala["trechos"], cortes):
-                if tipo == "g":
+            for frase, (inicio, fim) in zip(fala["frases"], cortes):
+                if frase["forte"]:
                     ganhos[inicio:fim] = ganho
             # Suaviza as trocas de ganho para evitar estalos nas emendas.
             transicoes = np.flatnonzero(np.diff(ganhos)) + 1

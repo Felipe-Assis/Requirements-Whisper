@@ -1,0 +1,26 @@
+{
+ "texto": "No desenho ele tem uns 55 anos, barba grisalha e braços cruzados. Eu pedia uma voz de 38 a 40. Agora são três opções mais velhas, sérias e com comando, lendo o mesmo texto.",
+ "opcoes": [
+  {
+   "nome": "Antes",
+   "como": "A voz da rodada 10.",
+   "arq": "rodada-10/elenco_developer_coding",
+   "vota": 0
+  },
+  {
+   "nome": "Primeira",
+   "como": "Seca e séria. É a que está nas cenas abaixo.",
+   "arq": "rodada-11/joseph_1"
+  },
+  {
+   "nome": "Segunda",
+   "como": "Mais encorpada e enérgica.",
+   "arq": "rodada-11/joseph_2"
+  },
+  {
+   "nome": "Terceira",
+   "como": "Rouca e impaciente, a mais grave das três.",
+   "arq": "rodada-11/joseph_3"
+  }
+ ]
+}

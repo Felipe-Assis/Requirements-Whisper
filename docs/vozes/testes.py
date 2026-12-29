@@ -10,11 +10,13 @@ import tempfile
 from unittest.mock import patch
 
 from confere import ELENCO, PASTA, consistencia, grava_json, le_json, sha256, valida_elenco
-from fala import para_voz
-from gera import entonacao, escolhe, gerar
-from mede import intervalos, medir_firme
+from fala import dirige, para_voz, sinal
+from gera import animo, entonacao, escolhe, gerar
+from mede import intervalos, medir_firme, palavras
 
 SCRIPT = Path(__file__).resolve()
+ANIMADA = {"sinal": "!", "topo": 10, "abre": 14, "desce": -5, "ponta": 0, "volume": 3, "energia": .75}
+CHAPADA = {"sinal": "!", "topo": 1, "abre": 8, "desce": -8, "ponta": -3, "volume": -1, "energia": .5}
 
 
 def falso(modo, entrada, saida=None):
@@ -30,7 +32,7 @@ def falso(modo, entrada, saida=None):
         for fala in dados["falas"]:
             id_fala, indice = fala["id"].rsplit("-", 1)
             assert le_json(Path(fala["arq"]))["ref"] == fala["ref"]
-            medida = dict(dur=2, tom=185, sem=.91, igual=1, ritmo=5, var=4, fim=1)
+            medida = dict(dur=2, tom=185, sem=.91, igual=1, ritmo=5, var=4, fim=1, finais=[ANIMADA])
             if id_fala == "curta":
                 medida.update(dur=.7, sem=.45, tom=0)
             if id_fala == "reprova":
@@ -39,11 +41,10 @@ def falso(modo, entrada, saida=None):
             elif indice == "0":
                 medida["sem"] = .6 if id_fala != "curta" else .3
             if id_fala == "teimosa":
-                # A primeira rodada termina reta; a segunda desce.
-                desce = -1 if "rodada-0" in fala["arq"] else -7
-                medida["finais"] = [{"sinal": ".", "desce": desce, "pico": 0, "abre": 10}]
+                # A primeira rodada sai chapada; a segunda, animada.
+                medida["finais"] = [ANIMADA if "rodada-0" not in fala["arq"] else CHAPADA]
             if id_fala == "plana":
-                medida["finais"] = [{"sinal": ".", "desce": 1, "pico": 1, "abre": 5}]
+                medida["finais"] = [ANIMADA, ANIMADA, CHAPADA]
             medidas[fala["id"]] = medida
         grava_json(Path(saida), medidas)
     elif modo == "consistencia":
@@ -65,7 +66,7 @@ def motor_falso():
 
 def exemplo(nome, quem="doutora_1", telefone=False):
     return {"id": nome, "quem": quem, "telefone": telefone,
-            "trechos": [["g", "surprise", "Nossa!"], ["p", "confusion", "Foi assim, né?"]]}
+            "trechos": [["surprise", "Nossa!"], ["confusion", "Foi assim, né?"]]}
 
 
 def roda():
@@ -96,7 +97,9 @@ def roda():
         fila = le_json(pasta / "motor.log")
         assert fila[0]["ref"] == str(matriz.resolve())
         assert fila[0]["rt"] == voz["texto_matriz"]
-        assert fila[0]["t"].count("<|prosody:expressive_high|>") == 2
+        tags = dados["tags"]
+        assert fila[0]["t"] == (tags["!"].format(emocao="surprise") + "Nossa! "
+                                + tags["?"].format(emocao="confusion") + "Foi assim né?")
         assert recibo("segunda")["tentativa"] == 1
         assert le_json(saida / "segunda.wav")["telefone"]
         print("OK: referência fixa, marcas, escolha e pedido de telefone")
@@ -142,13 +145,24 @@ def roda():
         assert plana["estado"] == "ouvir" and len(plana["tentativas"]) == dados["motor"]["rodadas"] * dados["motor"]["tentativas"]
         print("OK: final fraco ganha nova rodada e, se continuar fraco, fica para ouvir")
 
-        natural = dict(exemplo("natural"), trechos=[["n", "neutral", "Olha, o campo, infelizmente, não veio junto."]])
+        natural = dict(exemplo("natural"), trechos=[["neutral", "Olha, o campo, infelizmente, não veio junto."]])
         assert lote(natural) == 0
         assert le_json(pasta / "motor.log")[0]["t"] == "Olha o campo infelizmente não veio junto."
-        assert lote(dict(exemplo("duvida"), trechos=[["n", "neutral", "Quem mexeu?"]])) == 0
-        assert le_json(pasta / "motor.log")[0]["t"] == "Quem mexeu???" and recibo("duvida")["texto_falado"] == "Quem mexeu?"
-        assert recibo("natural")["entrada"]["trechos"][0][2].count(",") == 3
+        assert recibo("natural")["entrada"]["trechos"][0][1].count(",") == 3
         print("OK: a vírgula fica no texto da tela e sai do texto falado")
+
+        for trechos, motivo in (([["neutral", "Égua!"]], "precisa de uma emoção"),
+                                ([["neutral", "Tá bom. Quem mexeu?"]], "precisa de uma emoção"),
+                                ([["alegria", "Oba!"]], "não existe no Higgs"),
+                                ([["surprise", "<|sfx:sigh|>Ah!"]], "sem tags"),
+                                ([["surprise", "Oi, [player_name]!"]], "não é falado")):
+            try:
+                lote(dict(exemplo("trava"), trechos=trechos))
+            except ValueError as erro:
+                assert motivo in str(erro), erro
+            else:
+                raise AssertionError(f"Passou sem erro: {trechos}")
+        print("OK: exclamação ou pergunta sem emoção não é gerada")
 
         try:
             lote(exemplo("outra", quem="desconhecido"))
@@ -194,10 +208,48 @@ def roda():
     assert escolhe(tomadas, dict(voz, tom_hz=[150, 220], semelhanca_min=.87), dados["padrao"])["tentativa"] == 0
     print("OK: a tomada com o texto certo não é descartada pela semelhança das outras")
 
-    sobe = {"sinal": ".", "desce": 1, "pico": 3, "abre": 6}
-    cai = {"sinal": ".", "desce": -8, "pico": 0, "abre": 11}
-    assert entonacao([cai]) == 1 and entonacao([sobe]) < .2 and entonacao([sobe, cai]) > entonacao([cai, sobe])
-    print("OK: a última frase pesa mais e ponto final desce")
+    ponto = {"sinal": ".", "topo": 5, "abre": 11, "desce": -8, "ponta": -5, "volume": 0, "energia": .5}
+    assert entonacao([ANIMADA]) > .9 and entonacao([CHAPADA]) < .15 and entonacao([ponto]) == 1
+    assert animo([ponto, ANIMADA, CHAPADA]) < .15 and animo([ponto]) == 1
+    sim_ou_nao = {"sinal": "?", "topo": 6, "abre": 9, "desce": 2, "ponta": 6, "volume": 0, "energia": .6}
+    assert entonacao([sim_ou_nao]) > .8 > entonacao([dict(sim_ou_nao, ponta=-3)]) + .4
+    print("OK: exclamação pede energia, pergunta de sim ou não pede subida e a frase chapada aparece")
+
+    def tomada(sem, energia):
+        medida = {"dur": 2, "tom": 185, "sem": sem, "igual": 1, "ritmo": 5.2, "var": 4, "finais": [dict(CHAPADA, energia=energia, topo=energia * 10)]}
+        return {"medidas": medida}
+
+    minimos = dict(dados["padrao"], animo_min=.4, entonacao_min=.4)
+    fiel, viva = tomada(.99, .5), tomada(.94, .75)
+    assert escolhe([fiel, viva], voz, minimos) is viva and fiel["nota"] and not fiel["rejeitada_por"]
+    print("OK: a tomada que passa no mínimo de ânimo vem antes da mais parecida")
+
+    for texto_, tipos_ in {'Ela gritou: "Fogo!"': "!", "Sério?”": "?", 'Ele disse: "Pronto." Ela riu!': ".!",
+                           "Foi lindo! [riso]": "!", "[riso] Foi lindo!": "!",
+                           "Quem foi que mexeu no sistema inteiro ontem à noite, e por que ninguém avisou a equipe toda?": "q",
+                           }.items():
+        assert "".join(f["sinal"] for f in dirige([["surprise", texto_]], dados["tags"])) == tipos_, texto_
+    assert dirige([["amusement", "Foi lindo! [riso]"]], {"!": ""})[0]["enviado"] == "Foi lindo! <|sfx:laughter|>Haha."
+    assert dirige([["amusement", "[riso] ACM fechou."]], {".": ""})[0]["enviado"].endswith("Haha, ACM fechou.")
+    print("OK: aspas, riso no fim e pergunta comprida não escondem o sinal")
+
+    assert palavras("Não há erro.") != palavras("Não erro.") and palavras("Haha, ahh, tá.") == palavras("Tá.")
+    assert palavras("Vinte reais, às onze e doze, dezoito por cento.") == palavras("R$ 20 às 11h12, 18%.")
+    print("OK: o riso sai da comparação, e a palavra 'há' fica")
+
+    dirigidas = dirige([["surprise", "Eu avisei! Caiu."], ["neutral", "Me empresta. Vai."],
+                        ["amusement", "[riso] Mas foi lindo."], ["sadness", "[pausa] Enfim."]], {k: "<" + k + "{emocao}>" for k in "!?q."})
+    assert [f["enviado"] for f in dirigidas] == [
+        "<!surprise>Eu avisei!", "<.surprise>Caiu.", "Me empresta.", "Vai.",
+        "<.amusement><|sfx:laughter|>Haha, mas foi lindo.", "<|prosody:pause|> <.sadness>Enfim."]
+    assert [f["texto"] for f in dirigidas[-2:]] == ["Mas foi lindo.", "Enfim."]
+    print("OK: um grupo de tags no começo de cada frase, e a neutra vai sem tag")
+
+    for pergunta, tipo in {"Quem mexeu?": "q", "E em quanto tempo?": "q", "Se der errado, quem é que decide voltar?": "q",
+                           "É um jogo de louça?": "?", "Você sabe quando ele volta?": "?", "E a minha, volta quando?": "?",
+                           "Vai registrar o backup?!": "?", "Nossa!": "!"}.items():
+        assert sinal(pergunta) == tipo, pergunta
+    print("OK: os dois tipos de pergunta")
 
     for tela, voz_ in {
         "Não, não troquei de número!": "Não, não troquei de número!",
@@ -216,17 +268,17 @@ def roda():
         assert para_voz(tela) == voz_, (tela, para_voz(tela))
     print("OK: pontuação de fala")
 
-    cortes = intervalos([["f", "x", "a" * 40], ["g", "x", "e" * 1], ["f", "x", "i o"], ["f", "x", "a e i"]],
+    cortes = intervalos(["a" * 40, "e", "i o", "a e i"],
                         [(0, 69), (71, 100)], 100, 1000)
     assert all(fim > inicio for inicio, fim in cortes)
     print("OK: uma pausa só não esvazia um trecho")
 
-    leituras = iter([{"var": v, "finais": [{"sinal": ".", "desce": d, "pico": 0, "abre": 10}]} for v, d in ((3, -7), (1, 0), (2, -4))])
+    leituras = iter([{"var": v, "finais": [dict(ponto, desce=d)]} for v, d in ((3, -7), (1, 0), (2, -4))])
     with patch("mede.medir_tom", lambda onda, fala: next(leituras)):
         assert medir_firme([0] * 300, {})["var"] == 2
     print("OK: a leitura do meio vale")
 
-    print("16 verificações passaram.")
+    print("22 verificações passaram.")
 
 
 if __name__ == "__main__":

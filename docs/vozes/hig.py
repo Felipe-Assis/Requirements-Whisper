@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+import re
 import sys
 
 from confere import le_json
@@ -18,6 +19,11 @@ def main(entrada, pasta):
 
     local = snapshot_download(motor["repositorio"], revision=motor["revisao"], local_files_only=True)
     tokenizer = AutoTokenizer.from_pretrained(local, local_files_only=True)
+    # Tag que o modelo não conhece é lida em voz alta, como aconteceu com <|reset|>.
+    conhecidas = tokenizer.get_vocab()
+    estranhas = {t for f in dados["falas"] for t in re.findall(r"<\|[^|]*\|>", f["t"]) if t not in conhecidas}
+    if estranhas:
+        raise SystemExit(f"O modelo não conhece: {', '.join(sorted(estranhas))}")
     modelo = AutoModelForCausalLM.from_pretrained(
         local, trust_remote_code=True, dtype=torch.bfloat16, local_files_only=True
     ).to("cuda").eval()

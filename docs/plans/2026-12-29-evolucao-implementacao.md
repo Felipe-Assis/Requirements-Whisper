@@ -1,14 +1,23 @@
 # Plano de implementação da evolução
 
-**Planejado em 29/12/2026. A execução espera o ok explícito do dono.** A [rodada 9 foi votada](../evolucao-2026-12-28/votos.md#rodada-9-29122026). A [rodada 10 está na página](../evolucao-2026-12-28/index.html). O dono cogitou pedir a execução na próxima sessão com Astra 6.3 e Claude.
+**Em execução desde 29/12/2026, com autorização do dono.** Ele estará ausente e revisa depois. Ver [Execução sem o dono](#execução-sem-o-dono). A [rodada 9 foi votada](../evolucao-2026-12-28/votos.md#rodada-9-29122026). A [rodada 10 foi votada](../evolucao-2026-12-28/votos.md#rodada-10-29122026). A [rodada 11 está na página](../evolucao-2026-12-28/index.html).
 
 ## Antes de começar
 
-1. Registrar a autorização e se o dono quer uma parada ao fim de cada onda. Sem escolha sobre a parada, mostrar a entrega e esperar.
-2. O dono decide se [restrições e decisões](../restricoes-e-decisoes.md), `.claude/README.md` e os demais documentos alterados por outras sessões entram no commit. Preservar essas mudanças até a decisão.
-3. Conferir `git status --short`, `git rev-parse HEAD` na `main` local, `git show HEAD:docs/evolucao-2026-12-28/votos.md | Select-Object -Last 12` e `git ls-files --error-unmatch docs/restricoes-e-decisoes.md`. Confirmar as decisões da R9 e as fontes da R10. Se alguma ficar fora da base, fornecer a versão autorizada para consulta no despacho. Ninguém começa com referência faltando.
+1. Autorização registrada em [votos.md](../evolucao-2026-12-28/votos.md). Não há parada por onda.
+2. Os documentos de outras sessões entraram no commit `1eb8c9d3`, como o dono pediu.
+3. Conferir `git status --short`, `git rev-parse HEAD` na `main` local, `git show HEAD:docs/evolucao-2026-12-28/votos.md | Select-Object -Last 12` e `git ls-files --error-unmatch docs/restricoes-e-decisoes.md`. Confirmar as decisões da R9 e da R10 e as fontes da R11. Se alguma ficar fora da base, fornecer a versão autorizada para consulta no despacho. Ninguém começa com referência faltando.
 4. Anotar o SHA da base e criar `git branch backup/antes-da-evolucao HEAD` uma vez. Se já existir, conferir o destino e preservar a cópia. Criar pelo Orca uma pasta por frente a partir dessa base. Conferir o SHA e as fontes em cada uma.
 5. Em cópia isolada, guardar o inventário de IDs de `localizacao`, partidas sintéticas e resultados das três rotas para comparação. Incluir duas rotas com saves manuais e automáticos sem o novo contexto.
+
+## Execução sem o dono
+
+- Onde o plano diz que o dono escolhe, lê, joga ou ouve antes de seguir, a coordenação decide e segue. Consulta Claude Fable 5.2 e GPT-6.3-Astra, compara com os votos e registra a escolha, o motivo e como desfazer em `docs/evolucao-2026-12-28/decisoes-na-ausencia.md`.
+- Voto do dono vence parecer. Nenhum parecer reabre o que ele aprovou.
+- Só ficam para ele: push, publicação, gasto, abrir mão de algo aprovado, fato de história que contradiga o roteiro e teste em aparelho físico.
+- Cada escolha vira commit separado quando der, para poder sair com `git revert`.
+- **Ciclo de cada onda:** reservar arquivos, abrir uma pasta por frente a partir da `main`, implementar com prova, revisar em outra execução, corrigir, juntar uma por vez, rodar a fila conjunta e as nove partidas, atualizar a tabela final. A frente seguinte cujos arquivos já estão livres começa sem esperar a onda inteira.
+- Até quatro frentes escrevendo ao mesmo tempo. As pastas ficam sem a mídia pesada de `docs/`. Testes e capturas vão para o X:.
 
 ## Como trabalhar
 
@@ -163,7 +172,7 @@ Suítes: `interface`, `retomada_interface`, `plano_retomada`, `paletas_interface
 
 1. Corrigir primeiro `data/emotes_cenas.json:705`, que cita `scene_20_deploy_final.rpy:226` em vez de 224 na base conferida. Rodar `py -3 -B -m unittest tools.test_linhas_citadas tools.test_audio_npc_direction tools.test_emotes` antes e depois de cada lote.
 2. Criar o aplicador em modo de conferência. Validar os 11 pares TSV/JSONL e as 4.554 chaves da base `a651dc6c`, excluindo `*-revisao.jsonl`. Cruzar arquivo, linha original, locutor, texto e contexto do ramo. Há 31 repetições com o mesmo locutor no arquivo. Parar em divergência ou ambiguidade.
-3. Nas mesmas chaves, [Copa e Bento](../evolucao-2026-12-28/achados/rodada-10/copa-e-periferia.jsonl) e [Rafa](../evolucao-2026-12-28/achados/rodada-10/rafa-tom.md) da R10 prevalecem sobre a R8. Incluir as duas mensagens do Rafa em `data/chat_roteiros.rpy:38,581`. Conciliar H01, H02, H03 e H13 antes de escrever. Validar o texto final das três chaves D5 já resolvidas pela 0B.
+3. Nas mesmas chaves, [Copa e Bento](../evolucao-2026-12-28/achados/rodada-11/copa-e-periferia.jsonl) da R11 e [Rafa](../evolucao-2026-12-28/achados/rodada-10/rafa-tom.md) da R10 prevalecem sobre a R8. Incluir as duas mensagens do Rafa em `data/chat_roteiros.rpy:38,581`. Conciliar H01, H02, H03 e H13 antes de escrever. Validar o texto final das três chaves D5 já resolvidas pela 0B.
 4. Atualizar posição e texto em `audio_voice_cues.json` e `emotes_cenas.json`. Conferir `audio_sfx_cues.json`. O reparo de `tools/linhas_citadas.py` só ajusta linhas. Preservar IDs e revisar traduções. Texto, índices, traduções e esperas dos testes do lote entram no mesmo commit.
 5. Buscar esperas por fala em todos os testes afetados. Manter as provas de estado e as preparações históricas de `tests/compatibilidade_continuidade.rpy:106,113` da base `76dda90`. A 1D ajusta primeiro a espera por “Guardei” em `tests/oficina_trocado.rpy` para verificar a pendência mesmo com “Deixei”.
 6. Rodar `revisao_percursos` inteira com `RW_COBERTURA_DIR` inédito. Conferir os 13 arquivos e `alcance-consolidado.json`.
@@ -203,7 +212,7 @@ Opus High cuida das telas e falas. Sol High cuida da fila, fotos e persistência
 - 2E mostra os aplicativos já apresentados. Vagas permanece. Contas lança valor no celular e só edita fórmula no notebook. Suítes: `portal_vagas`, `universidade`, `music_player`, `pagina_joice`, `campeonato`.
 - 2F testa JPEG em memória no Windows, Linux e web antes de montar a tela. Se falhar, usar PNG menor e 12 fotos. Com JPEG, testar 24. Capturar sem interface e com câmera 2.5D parada. Conferir seis filtros, legenda, falas de Joseph e Kauã, tempo de salvar com álbum cheio, carregar e voltar. Fotos só no save da partida. Ver [celular da R8](../evolucao-2026-12-28/achados/rodada-8/celular.md).
 
-**2G.** Seguir [jogos](../evolucao-2026-12-28/achados/rodada-10/jogos.md), [Joice e jogos](../evolucao-2026-12-28/achados/rodada-10/joice-e-jogos.md) e [protótipos da R10](../evolucao-2026-12-28/prototipos/jogos10.js). Completar com [história da R9](../evolucao-2026-12-28/achados/rodada-9/jogos-na-historia.md) e resolver os pontos de jogos da [revisão de código](../evolucao-2026-12-28/achados/rodada-9/revisao-codigo.md).
+**2G.** Seguir [jogos](../evolucao-2026-12-28/achados/rodada-10/jogos.md), [Joice e jogos](../evolucao-2026-12-28/achados/rodada-10/joice-e-jogos.md) e os [protótipos da R11](../evolucao-2026-12-28/prototipos/jogos11.js). No Xô, Pombo!, coisa leve sobe mais rápido: ver [itens do pombo](../evolucao-2026-12-28/achados/rodada-11/itens-do-pombo.md). A cena da TIA NEIDE é a [da R11](../evolucao-2026-12-28/achados/rodada-11/tia-neide.md), para todo mundo do Corporativo. Completar com [história da R9](../evolucao-2026-12-28/achados/rodada-9/jogos-na-historia.md) e resolver os pontos de jogos da [revisão de código](../evolucao-2026-12-28/achados/rodada-9/revisao-codigo.md).
 
 - Um ícone reúne os três jogos. Manter dificuldade e cinco níveis de Cabe Mais Um. No trabalho, uma partida gasta a pausa. Frescobol ganha fases e eventos. Xô, Pombo! tem fases com e sem pão. Comparar resultados em Python e JavaScript com entradas iguais. Medir os níveis dos dois novos com gente jogando.
 - Incluir os dez fatos aprovados e o primo Léo. **Jorge descobre na semana 8 que TIA NEIDE é a Ingrid.** Testar as cinco interações opcionais de Joice, sem prêmio. Ela só aparece na tabela em dupla.
@@ -253,9 +262,9 @@ Suítes: `joice_celular`, `mundo_rotina`, `dispositivos`, `rolagem_toque`.
 
 **4A.** Depois do ok, pode andar em paralelo. A regra única é [docs/vozes/README.md](../vozes/README.md). A R9 aprovou o método de uma matriz por pessoa. O dono ainda confere os timbres. Usar `elenco.json`, `fichas.md` e `fichas.json` em `docs/vozes/`.
 
-- Usar a receita 2 no Higgs Audio v3, tipo `n`, sem marca de emoção. Ela substitui a K. `docs/vozes/fala.py` muda só a pontuação enviada ao gerador. Manter o texto da tela intacto. `gera.py` já cobra o fim de cada frase, a pergunta e a exclamação, e refaz a fala fraca até três vezes. Ver [voz da R10](../evolucao-2026-12-28/achados/rodada-10/voz.md). Conferir vírgulas, impacto de “Égua”, HAD e AUDIT ditas como palavras e timbre estável.
+- Usar a receita 3 no Higgs Audio v3 e seguir [Como dirigir o Higgs](../vozes/diretrizes-higgs.md). Toda frase com `!` ou `?` leva uma das emoções do catálogo, escolhida pela cena; a frase comum vai `neutral`. `gera.py` recusa a que vier sem e refaz a exclamação ou pergunta fraca até três vezes. Manter o texto da tela intacto. **Não voltar à receita 2, sem emoção:** o dono a achou monótona. Ver [voz da R11](../evolucao-2026-12-28/achados/rodada-11/voz.md). Conferir vírgulas, impacto de “Égua”, HAD e AUDIT ditas como palavras e timbre estável.
 - Aplicar voz ou direção nova às cenas da Copa e a dez pessoas conforme as fichas. Michelle usa a segunda voz, de médica, calma e distinta de Nathalia. A Vó usa a primeira voz idosa, com mais afeto e pergunta viva. A R9 não trouxe comentário sobre as novas amostras de H04 e H12.
-- Conferir em especial o timbre de Bia e Renato, a entonação de Danilo e Tomás e a idade aparente de Bento e Rafa. Rafa fala em tom brincalhão. Rever também Joseph, Robert e Davi.
+- Conferir em especial o timbre de Bia e Renato, a entonação de Danilo e Tomás e a idade aparente de Bento e Rafa. Rafa fala em tom brincalhão. Joseph usa a voz que o dono escolher na R11.
 - Antes do volume, regravar com texto vivo as gravações mais monótonas: Sérgio, Neusa, Jorge, Dona Nair, Dona Célia, Ítalo, Daiana, Seu Ivo, Heitor, Joice e Emily. Partir da própria gravação, exigir semelhança de 0,95 ou mais e mostrar ao dono, porque ele já aprovou o timbre delas.
 - Em `docs/vozes/`, rodar `py -3 -B confere.py --consistencia saida`. Exigir recibo por fala, zero `revisar` e escuta pelo dono de todas as marcadas `ouvir`. Sem timbres aprovados, 4B e 4C esperam e a onda entrega versões e créditos. Nesse caso, a 4D recebe `screens.rpy` direto.
 
@@ -297,7 +306,7 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | 3C | a fazer | | | |
 | 3D | a fazer | | | |
 | 3E | a fazer | | | |
-| 4A | em andamento, só amostras | | Elenco aprovado na rodada 9, menos sete vozes; receita e vozes novas na rodada 10 | escuta do dono |
+| 4A | em andamento, só amostras | | Elenco aprovado na rodada 9, menos sete vozes; na 10, só faltou o Joseph; receita 3 na rodada 11 | escuta do dono |
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
 | 4D | a fazer | | | |
