@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-29 13:50 -03 | Claude Code (coordenação) | Claude Opus 5.6; Claude Sonnet 5.6 em pesquisa, personas e revisão | — | f9602128 | Main local, sem push: oitava rodada de propostas em `docs/evolucao-2026-12-28/` (vozes, falas do jogo inteiro, celular com câmera e joguinho, ligações, voz da Vó) e plano atualizado. Nada mudou em `game/`.
 2026-12-29 12:25 -03 | Claude Code (coordenação) | Claude Opus 5.6; revisão Claude Sonnet 5.6; imagens pelo Codex | — | 0aac5fbf | Main local, sem push: sétima rodada das propostas de evolução, com vozes e falas refeitas, telas acesas, celular que se arruma, teste animado e cenas da Saúde e da Vó; nada mudou no jogo.
 2026-12-29 10:51 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | c1d3bacd | Main local, sem push: scripts de voz da sexta rodada passam a carregar só a revisão dos modelos que foi revisada; nada mudou no jogo.
 2026-12-29 10:48 -03 | Claude Code (coordenação) | Claude Opus 5.6; levantamentos GPT-6.2-Sol; personas e revisão Claude Sonnet 5.6 | — | 8daf3ce1 | Main local, sem push: sexta rodada das propostas de evolução, com aplicativos, chegadas, ligação, curta, falas e vozes revistos, e o plano de implementação em docs/plans/2026-12-29-evolucao-implementacao.md; nada mudou no jogo.
