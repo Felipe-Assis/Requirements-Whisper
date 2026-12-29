@@ -189,3 +189,11 @@ Em 29/12/2026, `renpy.register_shader` recusou `variables` com várias declaraç
 ## Voz de referência brasileira não garante sotaque brasileiro
 
 Em 29/12/2026, o dono ouviu sotaque de Portugal nas falas geradas com o Qwen3-TTS, embora as referências do elenco fossem brasileiras. A medida por fonemas confirmou: vogais mantidas em 0,87 nas falas, perto de 1 nas referências e 0,79 num controle de Portugal. Com as mesmas referências, o Chatterbox Multilingual pt-BR deu 0,99 e ficou mais parecido com cada voz. Antes de gerar falas em volume, meça o sotaque com controles pt-BR e pt-PT (`docs/evolucao-2026-12-28/achados/rodada-5/ferramentas/sotaque.py`) e peça uma escuta.
+
+## Queda de luz pode deixar downloads com conteúdo zerado
+
+Em 29/12/2026, o PC reiniciou durante um download. O cache do Hugging Face dava os arquivos como completos, com o tamanho certo, mas alguns tinham só bytes nulos. O sintoma foi "source code string cannot contain null bytes". Depois de uma queda, confira os arquivos pelo hash publicado e baixe de novo só os que não batem.
+
+## Protótipo embutido precisa ser testado na página final
+
+Em 29/12/2026, um protótipo correto quando aberto sozinho ficou espremido na página de propostas, porque usava `main` e `section` e herdou margens da página. A primeira comparação de capturas deu "0 diferentes" porque as duas já tinham o defeito. Use classes próprias no protótipo, teste dentro da página que vai para o dono e confirme que o teste acusa o defeito quando ele é recolocado.

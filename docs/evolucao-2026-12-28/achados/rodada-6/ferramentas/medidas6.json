@@ -1,0 +1,3115 @@
+{
+"fr-01_doutora_2_0-21": {
+"texto": "Tenho uma bem fresca.",
+"sem": 0.85,
+"igual": 0.0,
+"ouviu": "Semarang... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De... De...",
+"vogais": 1.71,
+"tom": 2.8,
+"pausas": [
+0.35,
+0.19
+],
+"dur": 3.5
+},
+"fr-01_doutora_2_0-42": {
+"texto": "Tenho uma bem fresca.",
+"sem": 0.839,
+"igual": 0.6,
+"ouviu": "É, não? Há uma bem fresca.",
+"vogais": 1.14,
+"tom": 3.7,
+"pausas": [],
+"dur": 2.4
+},
+"fr-01_doutora_2_0-7": {
+"texto": "Tenho uma bem fresca.",
+"sem": 0.809,
+"igual": 0.75,
+"ouviu": "tendo uma bem fresca.",
+"vogais": 0.86,
+"tom": 0.7,
+"pausas": [],
+"dur": 1.3
+},
+"fr-01_doutora_2_1-21": {
+"texto": "Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.863,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.97,
+"tom": 3.1,
+"pausas": [
+0.22
+],
+"dur": 5.9
+},
+"fr-01_doutora_2_1-42": {
+"texto": "Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.911,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 1.5,
+"pausas": [],
+"dur": 5.8
+},
+"fr-01_doutora_2_1-7": {
+"texto": "Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.876,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 2.8,
+"pausas": [
+0.42
+],
+"dur": 7.2
+},
+"fr-02_doutora_2_0-21": {
+"texto": "Perdi tudo.",
+"sem": 0.74,
+"igual": 0.0,
+"ouviu": "Pergê-t-sut.",
+"vogais": 0.75,
+"tom": 2.9,
+"pausas": [],
+"dur": 1.3
+},
+"fr-02_doutora_2_0-42": {
+"texto": "Perdi tudo.",
+"sem": 0.758,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 0.9,
+"pausas": [],
+"dur": 1.0
+},
+"fr-02_doutora_2_0-7": {
+"texto": "Perdi tudo.",
+"sem": 0.634,
+"igual": 0.4,
+"ouviu": "Peço ter tudo.",
+"vogais": 1.0,
+"tom": 4.1,
+"pausas": [],
+"dur": 1.1
+},
+"fr-02_doutora_2_1-21": {
+"texto": "Tive que refazer a entrevista com ele, com a sala de espera cheia.",
+"sem": 0.838,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.83,
+"tom": 3.7,
+"pausas": [],
+"dur": 3.0
+},
+"fr-02_doutora_2_1-42": {
+"texto": "Tive que refazer a entrevista com ele, com a sala de espera cheia.",
+"sem": 0.907,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.87,
+"tom": 2.7,
+"pausas": [
+0.32
+],
+"dur": 4.8
+},
+"fr-02_doutora_2_1-7": {
+"texto": "Tive que refazer a entrevista com ele, com a sala de espera cheia.",
+"sem": 0.727,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 2.9,
+"pausas": [],
+"dur": 3.8
+},
+"fr-02_doutora_2_2-21": {
+"texto": "E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.854,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.2,
+"pausas": [],
+"dur": 4.6
+},
+"fr-02_doutora_2_2-42": {
+"texto": "E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.838,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 4.0,
+"pausas": [],
+"dur": 3.8
+},
+"fr-02_doutora_2_2-7": {
+"texto": "E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.835,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.04,
+"tom": 1.2,
+"pausas": [],
+"dur": 4.3
+},
+"fr-03_doutora_1_0-21": {
+"texto": "O meu caso é outro.",
+"sem": 0.83,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.86,
+"tom": 1.6,
+"pausas": [],
+"dur": 1.8
+},
+"fr-03_doutora_1_0-42": {
+"texto": "O meu caso é outro.",
+"sem": 0.717,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.86,
+"tom": 3.5,
+"pausas": [],
+"dur": 1.4
+},
+"fr-03_doutora_1_0-7": {
+"texto": "O meu caso é outro.",
+"sem": 0.71,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.86,
+"tom": 4.8,
+"pausas": [],
+"dur": 2.1
+},
+"fr-03_doutora_1_1-21": {
+"texto": "Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro,",
+"sem": 0.864,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.7,
+"pausas": [
+0.22
+],
+"dur": 7.5
+},
+"fr-03_doutora_1_1-42": {
+"texto": "Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro,",
+"sem": 0.876,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.05,
+"tom": 3.3,
+"pausas": [
+0.19
+],
+"dur": 7.4
+},
+"fr-03_doutora_1_1-7": {
+"texto": "Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro,",
+"sem": 0.823,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 3.8,
+"pausas": [],
+"dur": 7.4
+},
+"fr-03_doutora_1_2-21": {
+"texto": "nem quando.",
+"sem": 0.828,
+"igual": 0.5,
+"ouviu": "né? Quando...",
+"vogais": 1.0,
+"tom": 1.8,
+"pausas": [],
+"dur": 1.1
+},
+"fr-03_doutora_1_2-42": {
+"texto": "nem quando.",
+"sem": 0.831,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.8,
+"pausas": [],
+"dur": 1.6
+},
+"fr-03_doutora_1_2-7": {
+"texto": "nem quando.",
+"sem": 0.732,
+"igual": 0.5,
+"ouviu": "Tem quando.",
+"vogais": 1.0,
+"tom": 4.2,
+"pausas": [],
+"dur": 1.1
+},
+"fr-05_st_ceo_0-21": {
+"texto": "Eu quero que os estudantes voltem.",
+"sem": 0.844,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.2,
+"pausas": [],
+"dur": 2.4
+},
+"fr-05_st_ceo_0-42": {
+"texto": "Eu quero que os estudantes voltem.",
+"sem": 0.87,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.91,
+"tom": 2.2,
+"pausas": [],
+"dur": 1.8
+},
+"fr-05_st_ceo_0-7": {
+"texto": "Eu quero que os estudantes voltem.",
+"sem": 0.791,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.91,
+"tom": 3.3,
+"pausas": [],
+"dur": 1.9
+},
+"fr-05_st_ceo_1-21": {
+"texto": "Que usem no segundo mês,",
+"sem": 0.843,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 1.6,
+"pausas": [],
+"dur": 1.6
+},
+"fr-05_st_ceo_1-42": {
+"texto": "Que usem no segundo mês,",
+"sem": 0.866,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.25,
+"tom": 3.9,
+"pausas": [
+0.38
+],
+"dur": 2.6
+},
+"fr-05_st_ceo_1-7": {
+"texto": "Que usem no segundo mês,",
+"sem": 0.859,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.8,
+"pausas": [],
+"dur": 1.8
+},
+"fr-05_st_ceo_2-21": {
+"texto": "no terceiro...",
+"sem": 0.74,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 1.7,
+"pausas": [],
+"dur": 1.3
+},
+"fr-05_st_ceo_2-42": {
+"texto": "no terceiro...",
+"sem": 0.807,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.3,
+"pausas": [
+0.29,
+0.32
+],
+"dur": 3.5
+},
+"fr-05_st_ceo_2-7": {
+"texto": "no terceiro...",
+"sem": 0.8,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 1.9,
+"pausas": [],
+"dur": 1.3
+},
+"fr-06_st_mentora_0-21": {
+"texto": "Então os dois querem a mesma coisa:",
+"sem": 0.832,
+"igual": 0.93,
+"ouviu": "Então os dois querem a mesma coisa, Ani.",
+"vogais": 1.0,
+"tom": 2.2,
+"pausas": [
+0.26
+],
+"dur": 2.4
+},
+"fr-06_st_mentora_0-42": {
+"texto": "Então os dois querem a mesma coisa:",
+"sem": 0.836,
+"igual": 0.93,
+"ouviu": "Então os dois querem a mesma coisa. Ah!",
+"vogais": 1.18,
+"tom": 4.5,
+"pausas": [
+0.96
+],
+"dur": 3.8
+},
+"fr-06_st_mentora_0-7": {
+"texto": "Então os dois querem a mesma coisa:",
+"sem": 0.697,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.91,
+"tom": 6.7,
+"pausas": [],
+"dur": 2.4
+},
+"fr-06_st_mentora_1-21": {
+"texto": "estudante que confia no total e volta a usar.",
+"sem": 0.834,
+"igual": 0.89,
+"ouviu": "Sonde que confia no total e volta a usar.",
+"vogais": 0.88,
+"tom": 2.1,
+"pausas": [],
+"dur": 2.7
+},
+"fr-06_st_mentora_1-42": {
+"texto": "estudante que confia no total e volta a usar.",
+"sem": 0.829,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.88,
+"tom": 2.2,
+"pausas": [],
+"dur": 2.7
+},
+"fr-06_st_mentora_1-7": {
+"texto": "estudante que confia no total e volta a usar.",
+"sem": 0.855,
+"igual": 0.9,
+"ouviu": "É de estudante que confia no total e volta a usar.",
+"vogais": 0.88,
+"tom": 1.8,
+"pausas": [],
+"dur": 2.9
+},
+"fr-07_st_ceo_0-21": {
+"texto": "Retenção.",
+"sem": 0.785,
+"igual": 0.0,
+"ouviu": "E atenção!",
+"vogais": 1.0,
+"tom": 1.5,
+"pausas": [],
+"dur": 1.0
+},
+"fr-07_st_ceo_0-42": {
+"texto": "Retenção.",
+"sem": 0.756,
+"igual": 0.0,
+"ouviu": "Atenção.",
+"vogais": 1.0,
+"tom": 1.9,
+"pausas": [],
+"dur": 0.8
+},
+"fr-07_st_ceo_0-7": {
+"texto": "Retenção.",
+"sem": 0.788,
+"igual": 0.0,
+"ouviu": "Étenção!",
+"vogais": 1.0,
+"tom": 4.9,
+"pausas": [],
+"dur": 0.8
+},
+"fr-07_st_ceo_1-21": {
+"texto": "É exatamente o que o fundo vai perguntar.",
+"sem": 0.841,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.93,
+"tom": 2.0,
+"pausas": [],
+"dur": 2.6
+},
+"fr-07_st_ceo_1-42": {
+"texto": "É exatamente o que o fundo vai perguntar.",
+"sem": 0.876,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.8,
+"tom": 4.4,
+"pausas": [],
+"dur": 2.4
+},
+"fr-07_st_ceo_1-7": {
+"texto": "É exatamente o que o fundo vai perguntar.",
+"sem": 0.861,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.93,
+"tom": 3.9,
+"pausas": [],
+"dur": 2.6
+},
+"fr-08_st_estudante_0-21": {
+"texto": "Égua, eu achei que tinha perdido dinheiro.",
+"sem": 0.721,
+"igual": 0.86,
+"ouviu": "Yegua, eu achei que tinha perdido dinheiro.",
+"vogais": 1.0,
+"tom": 3.3,
+"pausas": [
+0.26
+],
+"dur": 2.9
+},
+"fr-08_st_estudante_0-42": {
+"texto": "Égua, eu achei que tinha perdido dinheiro.",
+"sem": 0.655,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.93,
+"tom": 4.1,
+"pausas": [
+0.19
+],
+"dur": 2.9
+},
+"fr-08_st_estudante_0-7": {
+"texto": "Égua, eu achei que tinha perdido dinheiro.",
+"sem": 0.655,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.9,
+"pausas": [
+0.16
+],
+"dur": 2.6
+},
+"fr-08_st_estudante_1-21": {
+"texto": "Fui procurar como apagar e não achei.",
+"sem": 0.835,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.3,
+"pausas": [],
+"dur": 2.2
+},
+"fr-08_st_estudante_1-42": {
+"texto": "Fui procurar como apagar e não achei.",
+"sem": 0.661,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.92,
+"tom": 2.9,
+"pausas": [],
+"dur": 1.9
+},
+"fr-08_st_estudante_1-7": {
+"texto": "Fui procurar como apagar e não achei.",
+"sem": 0.791,
+"igual": 0.86,
+"ouviu": "E procurar como apagar e não achei.",
+"vogais": 0.92,
+"tom": 4.1,
+"pausas": [],
+"dur": 1.9
+},
+"fr-08_st_estudante_2-21": {
+"texto": "Desinstalei e fiquei três dias sem usar.",
+"sem": 0.733,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 3.3,
+"pausas": [],
+"dur": 3.0
+},
+"fr-08_st_estudante_2-42": {
+"texto": "Desinstalei e fiquei três dias sem usar.",
+"sem": 0.715,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 2.6,
+"pausas": [],
+"dur": 2.1
+},
+"fr-08_st_estudante_2-7": {
+"texto": "Desinstalei e fiquei três dias sem usar.",
+"sem": 0.669,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 1.5,
+"pausas": [],
+"dur": 2.6
+},
+"fr-09_co_supervisora_0-21": {
+"texto": "Isso é fila.",
+"sem": 0.767,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.8,
+"tom": 3.7,
+"pausas": [
+0.83
+],
+"dur": 2.1
+},
+"fr-09_co_supervisora_0-42": {
+"texto": "Isso é fila.",
+"sem": 0.775,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.8,
+"tom": 2.8,
+"pausas": [],
+"dur": 1.3
+},
+"fr-09_co_supervisora_0-7": {
+"texto": "Isso é fila.",
+"sem": 0.856,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.8,
+"tom": 3.2,
+"pausas": [
+0.29
+],
+"dur": 1.4
+},
+"fr-09_co_supervisora_1-21": {
+"texto": "E é retrabalho.",
+"sem": 0.757,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.83,
+"tom": 6.1,
+"pausas": [],
+"dur": 1.1
+},
+"fr-09_co_supervisora_1-42": {
+"texto": "E é retrabalho.",
+"sem": 0.788,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.67,
+"tom": 3.0,
+"pausas": [],
+"dur": 1.3
+},
+"fr-09_co_supervisora_1-7": {
+"texto": "E é retrabalho.",
+"sem": 0.772,
+"igual": 0.4,
+"ouviu": "Tenha retrabalho!",
+"vogais": 1.0,
+"tom": 3.8,
+"pausas": [],
+"dur": 1.0
+},
+"fr-09_co_supervisora_2-21": {
+"texto": "Eu nunca tinha olhado por esse lado.",
+"sem": 0.836,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.92,
+"tom": 3.3,
+"pausas": [],
+"dur": 2.6
+},
+"fr-09_co_supervisora_2-42": {
+"texto": "Eu nunca tinha olhado por esse lado.",
+"sem": 0.731,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.92,
+"tom": 4.6,
+"pausas": [],
+"dur": 1.6
+},
+"fr-09_co_supervisora_2-7": {
+"texto": "Eu nunca tinha olhado por esse lado.",
+"sem": 0.871,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 1.3,
+"pausas": [],
+"dur": 2.7
+},
+"fr-10_co_solicitante_0-21": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga.",
+"sem": 0.888,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.59,
+"tom": 2.8,
+"pausas": [],
+"dur": 2.2
+},
+"fr-10_co_solicitante_0-42": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga.",
+"sem": 0.851,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 3.3,
+"pausas": [
+0.22
+],
+"dur": 2.9
+},
+"fr-10_co_solicitante_0-7": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga.",
+"sem": 0.855,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.9,
+"pausas": [],
+"dur": 3.0
+},
+"fr-10_co_solicitante_1-21": {
+"texto": "E sua fila diminui.",
+"sem": 0.82,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.14,
+"tom": 2.5,
+"pausas": [],
+"dur": 1.4
+},
+"fr-10_co_solicitante_1-42": {
+"texto": "E sua fila diminui.",
+"sem": 0.833,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.14,
+"tom": 1.9,
+"pausas": [],
+"dur": 1.4
+},
+"fr-10_co_solicitante_1-7": {
+"texto": "E sua fila diminui.",
+"sem": 0.848,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.14,
+"tom": 0,
+"pausas": [],
+"dur": 1.4
+},
+"fr-11_co_supervisora_0-21": {
+"texto": "Eu aceito descrição obrigatória se for curta.",
+"sem": 0.763,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 4.4,
+"pausas": [],
+"dur": 3.5
+},
+"fr-11_co_supervisora_0-42": {
+"texto": "Eu aceito descrição obrigatória se for curta.",
+"sem": 0.748,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.06,
+"tom": 3.5,
+"pausas": [],
+"dur": 2.9
+},
+"fr-11_co_supervisora_0-7": {
+"texto": "Eu aceito descrição obrigatória se for curta.",
+"sem": 0.773,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.7,
+"pausas": [],
+"dur": 3.4
+},
+"fr-11_co_supervisora_1-21": {
+"texto": "E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.826,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.19,
+"tom": 3.8,
+"pausas": [
+0.19
+],
+"dur": 5.6
+},
+"fr-11_co_supervisora_1-42": {
+"texto": "E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.792,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.05,
+"tom": 3.2,
+"pausas": [],
+"dur": 4.8
+},
+"fr-11_co_supervisora_1-7": {
+"texto": "E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.783,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 1.19,
+"tom": 1.6,
+"pausas": [],
+"dur": 3.7
+},
+"fr-12_co_supervisora_0-21": {
+"texto": "Já conversei com quem estava aqui.",
+"sem": 0.796,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.82,
+"tom": 1.2,
+"pausas": [],
+"dur": 1.9
+},
+"fr-12_co_supervisora_0-42": {
+"texto": "Já conversei com quem estava aqui.",
+"sem": 0.839,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.82,
+"tom": 1.2,
+"pausas": [],
+"dur": 1.9
+},
+"fr-12_co_supervisora_0-7": {
+"texto": "Já conversei com quem estava aqui.",
+"sem": 0.785,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.91,
+"tom": 1.5,
+"pausas": [],
+"dur": 1.8
+},
+"fr-12_co_supervisora_1-21": {
+"texto": "Ninguém sai por causa disso.",
+"sem": 0.732,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 5.5,
+"pausas": [],
+"dur": 1.6
+},
+"fr-12_co_supervisora_1-42": {
+"texto": "Ninguém sai por causa disso.",
+"sem": 0.804,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.5,
+"pausas": [],
+"dur": 1.6
+},
+"fr-12_co_supervisora_1-7": {
+"texto": "Ninguém sai por causa disso.",
+"sem": 0.819,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.5,
+"pausas": [],
+"dur": 1.6
+},
+"fr-12_co_supervisora_2-21": {
+"texto": "A meta era minha, e a regra não existia.",
+"sem": 0.796,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.3,
+"pausas": [],
+"dur": 3.0
+},
+"fr-12_co_supervisora_2-42": {
+"texto": "A meta era minha, e a regra não existia.",
+"sem": 0.811,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.93,
+"tom": 2.3,
+"pausas": [
+0.26
+],
+"dur": 2.6
+},
+"fr-12_co_supervisora_2-7": {
+"texto": "A meta era minha, e a regra não existia.",
+"sem": 0.823,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.07,
+"tom": 2.8,
+"pausas": [],
+"dur": 3.0
+},
+"hf-01_doutora_2-21": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.972,
+"igual": 0.93,
+"ouviu": "Tem uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto preenchia o histórico de saúde de um paciente.",
+"vogais": 0.98,
+"tom": 2.9,
+"pausas": [
+0.64,
+0.26
+],
+"dur": 10.2
+},
+"hf-01_doutora_2-42": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.961,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 2.7,
+"pausas": [
+0.48
+],
+"dur": 9.1
+},
+"hf-01_doutora_2-7": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.96,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.95,
+"tom": 3.2,
+"pausas": [
+0.58,
+0.26
+],
+"dur": 9.4
+},
+"hf-02_doutora_2-21": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.962,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 2.5,
+"pausas": [
+0.42,
+0.22,
+0.26
+],
+"dur": 10.1
+},
+"hf-02_doutora_2-42": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.966,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 2.9,
+"pausas": [
+0.48,
+0.32,
+0.7
+],
+"dur": 11.7
+},
+"hf-02_doutora_2-7": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.969,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 3.2,
+"pausas": [
+0.51,
+0.29,
+0.48
+],
+"dur": 10.9
+},
+"hf-03_doutora_1-21": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.934,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.4,
+"pausas": [
+0.35
+],
+"dur": 10.2
+},
+"hf-03_doutora_1-42": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.934,
+"igual": 0.98,
+"ouviu": "",
+"vogais": 1.06,
+"tom": 2.8,
+"pausas": [
+0.35,
+0.22,
+0.16
+],
+"dur": 11.2
+},
+"hf-03_doutora_1-7": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.942,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.04,
+"tom": 3.5,
+"pausas": [
+0.74,
+0.26
+],
+"dur": 11.2
+},
+"hf-05_st_ceo-21": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.931,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 4.1,
+"pausas": [
+0.58
+],
+"dur": 5.6
+},
+"hf-05_st_ceo-42": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.934,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 3.8,
+"pausas": [
+0.99
+],
+"dur": 5.6
+},
+"hf-05_st_ceo-7": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.91,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 4.4,
+"pausas": [
+0.86,
+0.29
+],
+"dur": 6.2
+},
+"hf-06_st_mentora-21": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.955,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.8,
+"pausas": [
+0.26
+],
+"dur": 5.6
+},
+"hf-06_st_mentora-42": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.94,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 4.6,
+"pausas": [
+0.58
+],
+"dur": 6.7
+},
+"hf-06_st_mentora-7": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.951,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 1.5,
+"pausas": [
+0.45
+],
+"dur": 6.1
+},
+"hf-07_st_ceo-21": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.915,
+"igual": 0.94,
+"ouviu": "É exatamente o que o fundo vai perguntar.",
+"vogais": 0.94,
+"tom": 3.6,
+"pausas": [
+0.93
+],
+"dur": 4.5
+},
+"hf-07_st_ceo-42": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.925,
+"igual": 0.89,
+"ouviu": "Airetenção. É exatamente o que o fundo vai perguntar.",
+"vogais": 0.94,
+"tom": 3.7,
+"pausas": [
+0.48
+],
+"dur": 4.2
+},
+"hf-07_st_ceo-7": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.934,
+"igual": 0.89,
+"ouviu": "Atenção! É exatamente o que o fundo vai perguntar.",
+"vogais": 0.89,
+"tom": 3.3,
+"pausas": [
+1.06
+],
+"dur": 5.1
+},
+"hf-08_st_estudante-21": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.931,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.9,
+"pausas": [
+0.19
+],
+"dur": 6.7
+},
+"hf-08_st_estudante-42": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.931,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.9,
+"pausas": [
+0.16,
+0.19
+],
+"dur": 6.7
+},
+"hf-08_st_estudante-7": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.904,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.03,
+"tom": 5.6,
+"pausas": [
+0.19,
+0.48
+],
+"dur": 7.4
+},
+"hf-09_co_supervisora-21": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.934,
+"igual": 0.85,
+"ouviu": "Isso é fila. E era trabalho. Eu nunca tinha olhado por esse lado.",
+"vogais": 0.96,
+"tom": 3.4,
+"pausas": [
+0.86,
+0.8
+],
+"dur": 6.7
+},
+"hf-09_co_supervisora-42": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.924,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 3.9,
+"pausas": [
+1.09,
+0.83
+],
+"dur": 7.2
+},
+"hf-09_co_supervisora-7": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.939,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.6,
+"pausas": [
+0.86,
+0.8
+],
+"dur": 6.9
+},
+"hf-10_co_solicitante-21": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.888,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 6.1,
+"pausas": [
+0.16,
+0.35
+],
+"dur": 4.3
+},
+"hf-10_co_solicitante-42": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.887,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.88,
+"tom": 5.1,
+"pausas": [
+0.19,
+0.19
+],
+"dur": 4.3
+},
+"hf-10_co_solicitante-7": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.881,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 6.5,
+"pausas": [],
+"dur": 4.0
+},
+"hf-11_co_supervisora-21": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.945,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.14,
+"tom": 3.2,
+"pausas": [
+0.64,
+0.54,
+0.29,
+0.19
+],
+"dur": 11.0
+},
+"hf-11_co_supervisora-42": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.934,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.11,
+"tom": 2.7,
+"pausas": [
+0.8,
+0.42,
+0.45,
+0.32
+],
+"dur": 11.4
+},
+"hf-11_co_supervisora-7": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.94,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 2.9,
+"pausas": [
+0.77,
+0.64,
+0.35,
+0.16
+],
+"dur": 11.0
+},
+"hf-12_co_supervisora-21": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.948,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 2.9,
+"pausas": [
+0.77,
+1.06,
+0.64
+],
+"dur": 9.9
+},
+"hf-12_co_supervisora-42": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.943,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.97,
+"tom": 3.7,
+"pausas": [
+0.64,
+0.8,
+0.38
+],
+"dur": 9.1
+},
+"hf-12_co_supervisora-7": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.943,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 1.8,
+"pausas": [
+0.7,
+0.77,
+0.45
+],
+"dur": 9.1
+},
+"in-01_doutora_2-21": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.865,
+"igual": 0.93,
+"ouviu": "Tenham-a bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"vogais": 0.91,
+"tom": 2.4,
+"pausas": [
+0.19
+],
+"dur": 7.5
+},
+"in-01_doutora_2-7": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.885,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 2.7,
+"pausas": [
+0.19,
+0.16
+],
+"dur": 8.0
+},
+"in-02_doutora_2-21": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.795,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.92,
+"tom": 2.1,
+"pausas": [
+0.29,
+0.29
+],
+"dur": 8.8
+},
+"in-02_doutora_2-7": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.758,
+"igual": 0.91,
+"ouviu": "Perde tudo. Tive que refazer a entrevista com ele e com a sala de espera cheia. E nem dava pra saber quais campos eram obrigatórios antes de salvar.",
+"vogais": 0.94,
+"tom": 3.7,
+"pausas": [
+0.16
+],
+"dur": 6.9
+},
+"in-03_doutora_1-21": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.907,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.7,
+"pausas": [
+0.19
+],
+"dur": 10.4
+},
+"in-03_doutora_1-7": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.745,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 3.2,
+"pausas": [
+0.29
+],
+"dur": 9.6
+},
+"in-05_st_ceo-21": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.871,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.0,
+"pausas": [
+0.35
+],
+"dur": 4.8
+},
+"in-05_st_ceo-7": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.851,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 2.5,
+"pausas": [
+0.35
+],
+"dur": 4.2
+},
+"in-06_st_mentora-21": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.832,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.9,
+"pausas": [
+0.19
+],
+"dur": 5.0
+},
+"in-06_st_mentora-7": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.755,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 3.3,
+"pausas": [],
+"dur": 4.6
+},
+"in-07_st_ceo-21": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.867,
+"igual": 0.89,
+"ouviu": "Atenção. É exatamente o que o fundo vai perguntar.",
+"vogais": 0.83,
+"tom": 2.1,
+"pausas": [
+0.64
+],
+"dur": 4.0
+},
+"in-07_st_ceo-7": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.878,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.78,
+"tom": 6.7,
+"pausas": [
+0.38
+],
+"dur": 2.9
+},
+"in-08_st_estudante-21": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.844,
+"igual": 0.98,
+"ouviu": "",
+"vogais": 0.97,
+"tom": 3.4,
+"pausas": [
+0.35,
+0.29
+],
+"dur": 6.7
+},
+"in-08_st_estudante-7": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.766,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.03,
+"tom": 3.5,
+"pausas": [
+0.32,
+0.29
+],
+"dur": 7.7
+},
+"in-09_co_supervisora-21": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.89,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.83,
+"tom": 4.4,
+"pausas": [
+0.48,
+0.45
+],
+"dur": 4.8
+},
+"in-09_co_supervisora-7": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.856,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.92,
+"tom": 4.1,
+"pausas": [],
+"dur": 4.2
+},
+"in-10_co_solicitante-21": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.865,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.5,
+"pausas": [
+0.22
+],
+"dur": 3.5
+},
+"in-10_co_solicitante-7": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.869,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 5.2,
+"pausas": [
+0.29,
+0.26
+],
+"dur": 4.8
+},
+"in-11_co_supervisora-21": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.893,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.14,
+"tom": 3.1,
+"pausas": [
+0.48,
+0.26,
+0.19,
+0.16
+],
+"dur": 9.4
+},
+"in-11_co_supervisora-7": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.852,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 3.6,
+"pausas": [
+0.45,
+0.26
+],
+"dur": 8.2
+},
+"in-12_co_supervisora-21": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.884,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.88,
+"tom": 3.2,
+"pausas": [
+0.64
+],
+"dur": 5.8
+},
+"in-12_co_supervisora-7": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.892,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.91,
+"tom": 2.9,
+"pausas": [
+0.35,
+0.42,
+0.26
+],
+"dur": 6.2
+},
+"at-01_doutora_2-21": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.919,
+"igual": 0.91,
+"ouviu": "Tem uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchi o histórico de saúde de um paciente.",
+"vogais": 1.0,
+"tom": 3.5,
+"pausas": [
+1.18,
+0.16
+],
+"dur": 9.3
+},
+"at-01_doutora_2-42": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.922,
+"igual": 0.91,
+"ouviu": "Tem uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchi o histórico de saúde de um paciente.",
+"vogais": 0.93,
+"tom": 4.2,
+"pausas": [
+1.22,
+0.26
+],
+"dur": 9.9
+},
+"at-01_doutora_2-7": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.91,
+"igual": 0.91,
+"ouviu": "Tem uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchi o histórico de saúde de um paciente.",
+"vogais": 0.98,
+"tom": 3.2,
+"pausas": [
+0.32,
+0.32
+],
+"dur": 8.6
+},
+"at-02_doutora_2-21": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.83,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 2.9,
+"pausas": [
+0.42,
+0.32
+],
+"dur": 9.4
+},
+"at-02_doutora_2-42": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.853,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 3.1,
+"pausas": [
+0.16,
+0.32,
+0.42
+],
+"dur": 9.4
+},
+"at-02_doutora_2-7": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.86,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 3.3,
+"pausas": [
+0.42,
+0.32,
+0.45
+],
+"dur": 10.2
+},
+"at-03_doutora_1-21": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.872,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 3.5,
+"pausas": [
+0.19
+],
+"dur": 9.4
+},
+"at-03_doutora_1-42": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.866,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.9,
+"pausas": [
+0.26,
+0.22,
+0.26
+],
+"dur": 9.9
+},
+"at-03_doutora_1-7": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.863,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.04,
+"tom": 2.8,
+"pausas": [
+0.16,
+0.22
+],
+"dur": 9.6
+},
+"at-05_st_ceo-21": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.883,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.91,
+"tom": 3.9,
+"pausas": [
+0.32
+],
+"dur": 4.3
+},
+"at-05_st_ceo-42": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.856,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 3.9,
+"pausas": [
+0.16
+],
+"dur": 4.3
+},
+"at-05_st_ceo-7": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.852,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 5.0,
+"pausas": [
+0.38,
+0.45
+],
+"dur": 5.6
+},
+"at-06_st_mentora-21": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.85,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 4.3,
+"pausas": [
+0.83,
+0.19
+],
+"dur": 6.7
+},
+"at-06_st_mentora-42": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.882,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 3.6,
+"pausas": [
+0.54
+],
+"dur": 5.9
+},
+"at-06_st_mentora-7": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.839,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.7,
+"pausas": [
+0.22
+],
+"dur": 5.3
+},
+"at-07_st_ceo-21": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.911,
+"igual": 0.84,
+"ouviu": "Concento... Não é exatamente o que o fundo vai perguntar.",
+"vogais": 0.83,
+"tom": 3.7,
+"pausas": [
+0.67
+],
+"dur": 5.1
+},
+"at-07_st_ceo-42": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.889,
+"igual": 0.94,
+"ouviu": "É exatamente o que o fundo vai perguntar.",
+"vogais": 0.83,
+"tom": 2.8,
+"pausas": [
+1.06
+],
+"dur": 5.0
+},
+"at-07_st_ceo-7": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.897,
+"igual": 0.89,
+"ouviu": "Detenção. É exatamente o que o fundo vai perguntar.",
+"vogais": 0.83,
+"tom": 4.9,
+"pausas": [
+0.29
+],
+"dur": 4.2
+},
+"at-08_st_estudante-21": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.795,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.03,
+"tom": 2.3,
+"pausas": [],
+"dur": 6.6
+},
+"at-08_st_estudante-42": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.775,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.8,
+"pausas": [
+0.19,
+0.19
+],
+"dur": 7.2
+},
+"at-08_st_estudante-7": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.764,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.95,
+"tom": 2.3,
+"pausas": [],
+"dur": 6.1
+},
+"at-09_co_supervisora-21": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.809,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 4.4,
+"pausas": [],
+"dur": 4.3
+},
+"at-09_co_supervisora-42": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.802,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 5.3,
+"pausas": [],
+"dur": 4.5
+},
+"at-09_co_supervisora-7": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.804,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 4.9,
+"pausas": [],
+"dur": 4.2
+},
+"at-10_co_solicitante-21": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.838,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.9,
+"pausas": [
+0.22
+],
+"dur": 4.8
+},
+"at-10_co_solicitante-42": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.849,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.6,
+"pausas": [
+0.16
+],
+"dur": 4.5
+},
+"at-10_co_solicitante-7": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.859,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.04,
+"tom": 3.2,
+"pausas": [],
+"dur": 4.3
+},
+"at-11_co_supervisora-21": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.874,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.14,
+"tom": 2.6,
+"pausas": [
+0.35,
+0.16
+],
+"dur": 9.4
+},
+"at-11_co_supervisora-42": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.858,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 2.4,
+"pausas": [
+0.45,
+0.48,
+0.26,
+0.19
+],
+"dur": 11.4
+},
+"at-11_co_supervisora-7": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.868,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 2.6,
+"pausas": [
+0.77,
+0.61,
+0.35,
+0.22
+],
+"dur": 11.7
+},
+"at-12_co_supervisora-21": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.828,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 3.6,
+"pausas": [
+0.19
+],
+"dur": 6.4
+},
+"at-12_co_supervisora-42": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.818,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 3.9,
+"pausas": [
+0.19
+],
+"dur": 6.6
+},
+"at-12_co_supervisora-7": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.795,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.97,
+"tom": 4.1,
+"pausas": [],
+"dur": 6.6
+},
+"mo-01_doutora_2-21": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.928,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.93,
+"tom": 1.7,
+"pausas": [
+0.45,
+0.26
+],
+"dur": 8.4
+},
+"mo-01_doutora_2-42": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.955,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 0.93,
+"tom": 2.8,
+"pausas": [
+0.45
+],
+"dur": 8.4
+},
+"mo-01_doutora_2-7": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.921,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 0.95,
+"tom": 1.9,
+"pausas": [
+0.51,
+0.16
+],
+"dur": 8.9
+},
+"mo-02_doutora_2-21": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.938,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.82,
+"tom": 2.3,
+"pausas": [
+0.58,
+0.22
+],
+"dur": 10.2
+},
+"mo-02_doutora_2-42": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.961,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.74,
+"tom": 2.4,
+"pausas": [
+0.7,
+0.38
+],
+"dur": 9.8
+},
+"mo-02_doutora_2-7": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.913,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.12,
+"tom": 3.4,
+"pausas": [
+0.64,
+0.22,
+0.22,
+0.48,
+0.42,
+0.38,
+0.32,
+0.35,
+0.22,
+0.45,
+0.58,
+0.42,
+0.35,
+0.35,
+0.7,
+0.35,
+0.48,
+0.32
+],
+"dur": 32.0
+},
+"mo-03_doutora_1-21": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.93,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 3.6,
+"pausas": [
+0.51,
+0.45
+],
+"dur": 10.9
+},
+"mo-03_doutora_1-42": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.923,
+"igual": 0.98,
+"ouviu": "",
+"vogais": 1.04,
+"tom": 3.1,
+"pausas": [
+0.48,
+0.22,
+0.35
+],
+"dur": 10.1
+},
+"mo-03_doutora_1-7": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.934,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 3.6,
+"pausas": [
+0.58,
+0.22,
+0.19,
+0.42
+],
+"dur": 10.6
+},
+"mo-05_st_ceo-21": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.706,
+"igual": 0.79,
+"ouviu": "Eu quero que os estudantes voltem. Que usem no segundo mês. No terceiro... Que usem no segundo mês. No terceiro...",
+"vogais": 1.26,
+"tom": 6.1,
+"pausas": [
+0.61,
+0.51,
+0.54,
+2.24,
+8.35,
+1.34,
+9.41
+],
+"dur": 32.0
+},
+"mo-05_st_ceo-42": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.889,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.78,
+"tom": 1.9,
+"pausas": [
+0.42,
+0.22
+],
+"dur": 5.3
+},
+"mo-05_st_ceo-7": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.923,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 0.78,
+"tom": 2.9,
+"pausas": [
+0.29,
+0.29
+],
+"dur": 5.2
+},
+"mo-06_st_mentora-21": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.918,
+"igual": 0.94,
+"ouviu": "Então os dois querem a mesma coisa. Estudante que confia no total e volta a ousar.",
+"vogais": 0.81,
+"tom": 1.8,
+"pausas": [
+0.54,
+0.16
+],
+"dur": 5.4
+},
+"mo-06_st_mentora-42": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.933,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.85,
+"tom": 1.8,
+"pausas": [
+0.64,
+0.26
+],
+"dur": 6.2
+},
+"mo-06_st_mentora-7": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.946,
+"igual": 0.94,
+"ouviu": "Então os dois querem a mesma coisa, estudante que confia no total e volta a ousar.",
+"vogais": 0.93,
+"tom": 1.8,
+"pausas": [
+0.38
+],
+"dur": 5.4
+},
+"mo-07_st_ceo-21": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.897,
+"igual": 0.89,
+"ouviu": "Atenção. É exatamente o que o fundo vai perguntar.",
+"vogais": 0.78,
+"tom": 4.4,
+"pausas": [
+0.54
+],
+"dur": 3.6
+},
+"mo-07_st_ceo-42": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.885,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.89,
+"tom": 3.4,
+"pausas": [
+0.64
+],
+"dur": 4.1
+},
+"mo-07_st_ceo-7": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.895,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.89,
+"tom": 3.3,
+"pausas": [
+0.8
+],
+"dur": 3.8
+},
+"mo-08_st_estudante-21": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.851,
+"igual": 0.93,
+"ouviu": "É, guá, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"vogais": 0.97,
+"tom": 3.0,
+"pausas": [
+0.48,
+0.48
+],
+"dur": 7.8
+},
+"mo-08_st_estudante-42": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.884,
+"igual": 0.95,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.7,
+"pausas": [
+0.38,
+0.45,
+0.38
+],
+"dur": 8.1
+},
+"mo-08_st_estudante-7": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.883,
+"igual": 0.95,
+"ouviu": "",
+"vogais": 0.95,
+"tom": 3.4,
+"pausas": [
+0.22,
+0.54,
+0.61
+],
+"dur": 9.1
+},
+"mo-09_co_supervisora-21": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.786,
+"igual": 0.7,
+"ouviu": "Picotes, isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado. E... Nunca tinha olhado por esse lado. É a ria.",
+"vogais": 1.54,
+"tom": 2.8,
+"pausas": [
+0.19,
+0.42,
+0.58,
+1.47,
+0.19,
+0.29,
+0.19,
+0.16,
+0.16,
+0.26,
+0.26,
+0.22,
+0.58,
+0.16,
+0.16,
+0.22,
+0.22,
+0.16,
+0.26,
+2.24,
+0.45,
+1.09
+],
+"dur": 32.0
+},
+"mo-09_co_supervisora-42": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.89,
+"igual": 0.92,
+"ouviu": "Isso é fila. E é trabalho. Eu nunca tinha olhado por esse lado.",
+"vogais": 0.79,
+"tom": 3.9,
+"pausas": [
+0.35,
+0.61
+],
+"dur": 5.3
+},
+"mo-09_co_supervisora-7": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.895,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 3.7,
+"pausas": [
+0.38,
+1.12,
+0.67
+],
+"dur": 6.3
+},
+"mo-10_co_solicitante-21": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.882,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 5.8,
+"pausas": [
+0.42
+],
+"dur": 4.1
+},
+"mo-10_co_solicitante-42": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.869,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.88,
+"tom": 4.6,
+"pausas": [
+0.32
+],
+"dur": 3.7
+},
+"mo-10_co_solicitante-7": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.883,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 4.1,
+"pausas": [
+0.48
+],
+"dur": 4.6
+},
+"mo-11_co_supervisora-21": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.801,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 3.4,
+"pausas": [
+0.51,
+0.16
+],
+"dur": 8.8
+},
+"mo-11_co_supervisora-42": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.858,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.03,
+"tom": 2.9,
+"pausas": [
+0.58,
+0.19,
+0.16
+],
+"dur": 8.6
+},
+"mo-11_co_supervisora-7": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.894,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.11,
+"tom": 3.2,
+"pausas": [
+0.61,
+0.19
+],
+"dur": 8.6
+},
+"mo-12_co_supervisora-21": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.891,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.97,
+"tom": 3.1,
+"pausas": [
+0.48,
+0.48,
+0.22,
+0.22
+],
+"dur": 8.2
+},
+"mo-12_co_supervisora-42": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.87,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 3.5,
+"pausas": [
+0.32,
+0.19,
+0.74
+],
+"dur": 7.8
+},
+"mo-12_co_supervisora-7": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.903,
+"igual": 0.93,
+"ouviu": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia. É que... E?",
+"vogais": 1.0,
+"tom": 3.2,
+"pausas": [
+0.86,
+0.77,
+1.73,
+2.43
+],
+"dur": 13.8
+},
+"hi-01_doutora_2-21": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.879,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.98,
+"tom": 3.8,
+"pausas": [
+0.38,
+0.29
+],
+"dur": 10.6
+},
+"hi-01_doutora_2-42": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.929,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 3.2,
+"pausas": [
+0.54,
+0.29,
+0.35,
+0.29
+],
+"dur": 11.0
+},
+"hi-01_doutora_2-7": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.927,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 3.7,
+"pausas": [
+0.45,
+0.19,
+0.26
+],
+"dur": 10.2
+},
+"hi-02_doutora_2-21": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.927,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 4.3,
+"pausas": [
+0.26,
+1.12,
+0.45,
+0.74
+],
+"dur": 12.2
+},
+"hi-02_doutora_2-42": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.912,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.98,
+"tom": 2.8,
+"pausas": [
+0.35,
+0.8,
+0.38,
+0.51
+],
+"dur": 11.2
+},
+"hi-02_doutora_2-7": {
+"texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+"sem": 0.926,
+"igual": 0.98,
+"ouviu": "",
+"vogais": 0.98,
+"tom": 2.5,
+"pausas": [
+0.29,
+0.7,
+0.35,
+0.51
+],
+"dur": 11.0
+},
+"hi-03_doutora_1-21": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.934,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.04,
+"tom": 3.1,
+"pausas": [
+0.22,
+0.67,
+0.61,
+0.42
+],
+"dur": 11.8
+},
+"hi-03_doutora_1-42": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.923,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.04,
+"tom": 5.0,
+"pausas": [
+0.7,
+0.42,
+0.48
+],
+"dur": 12.2
+},
+"hi-03_doutora_1-7": {
+"texto": "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando.",
+"sem": 0.931,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.08,
+"tom": 2.4,
+"pausas": [
+0.22,
+0.74,
+0.42,
+0.45
+],
+"dur": 11.8
+},
+"hi-05_st_ceo-21": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.909,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 2.2,
+"pausas": [
+0.61
+],
+"dur": 5.9
+},
+"hi-05_st_ceo-42": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.922,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 2.4,
+"pausas": [
+0.58,
+0.19
+],
+"dur": 6.0
+},
+"hi-05_st_ceo-7": {
+"texto": "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro...",
+"sem": 0.897,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 3.0,
+"pausas": [
+0.58,
+0.48
+],
+"dur": 5.8
+},
+"hi-06_st_mentora-21": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.926,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 2.3,
+"pausas": [
+0.7,
+0.26
+],
+"dur": 6.8
+},
+"hi-06_st_mentora-42": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.928,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.0,
+"pausas": [
+0.7
+],
+"dur": 7.0
+},
+"hi-06_st_mentora-7": {
+"texto": "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar.",
+"sem": 0.931,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 3.9,
+"pausas": [
+0.61
+],
+"dur": 6.4
+},
+"hi-07_st_ceo-21": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.924,
+"igual": 0.94,
+"ouviu": "É exatamente o que o fundo vai perguntar.",
+"vogais": 0.83,
+"tom": 2.7,
+"pausas": [
+1.25
+],
+"dur": 5.2
+},
+"hi-07_st_ceo-42": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.916,
+"igual": 0.94,
+"ouviu": "É exatamente o que o fundo vai perguntar.",
+"vogais": 0.83,
+"tom": 5.1,
+"pausas": [
+1.5
+],
+"dur": 5.1
+},
+"hi-07_st_ceo-7": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.94,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.83,
+"tom": 2.3,
+"pausas": [
+1.25
+],
+"dur": 4.8
+},
+"hi-08_st_estudante-21": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.82,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.03,
+"tom": 3.4,
+"pausas": [
+0.54,
+0.38
+],
+"dur": 7.9
+},
+"hi-08_st_estudante-42": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.808,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.5,
+"pausas": [
+0.26,
+0.45,
+0.32
+],
+"dur": 8.2
+},
+"hi-08_st_estudante-7": {
+"texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+"sem": 0.805,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.03,
+"tom": 2.4,
+"pausas": [
+0.26,
+0.42,
+0.32,
+0.19
+],
+"dur": 8.4
+},
+"hi-09_co_supervisora-21": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.766,
+"igual": 0.38,
+"ouviu": "Isso é fila.",
+"vogais": 0.17,
+"tom": 1.7,
+"pausas": [],
+"dur": 27.7
+},
+"hi-09_co_supervisora-42": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.831,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.92,
+"tom": 2.1,
+"pausas": [
+0.74,
+4.64
+],
+"dur": 10.0
+},
+"hi-09_co_supervisora-7": {
+"texto": "Isso é fila. E é retrabalho. Eu nunca tinha olhado por esse lado.",
+"sem": 0.801,
+"igual": 0.63,
+"ouviu": "Isso é fila. E é retrabalho.",
+"vogais": 0.42,
+"tom": 3.6,
+"pausas": [
+1.06
+],
+"dur": 27.7
+},
+"hi-10_co_solicitante-21": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.87,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.04,
+"tom": 3.4,
+"pausas": [
+0.35,
+0.67
+],
+"dur": 5.3
+},
+"hi-10_co_solicitante-42": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.884,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.96,
+"tom": 4.7,
+"pausas": [
+0.29,
+0.67
+],
+"dur": 5.0
+},
+"hi-10_co_solicitante-7": {
+"texto": "Então se a pessoa vê o que foi feito, ela não liga. E sua fila diminui.",
+"sem": 0.816,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.04,
+"tom": 3.9,
+"pausas": [
+0.19,
+0.7
+],
+"dur": 5.3
+},
+"hi-11_co_supervisora-21": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.884,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.11,
+"tom": 3.2,
+"pausas": [
+0.83,
+0.29,
+0.19
+],
+"dur": 10.3
+},
+"hi-11_co_supervisora-42": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.838,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.14,
+"tom": 2.9,
+"pausas": [
+0.54,
+0.22
+],
+"dur": 9.2
+},
+"hi-11_co_supervisora-7": {
+"texto": "Eu aceito descrição obrigatória se for curta. E se tiver modelo pronto para os casos comuns: senha, VPN, notebook.",
+"sem": 0.866,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.11,
+"tom": 2.8,
+"pausas": [
+0.61,
+0.35,
+0.16,
+0.19
+],
+"dur": 9.9
+},
+"hi-12_co_supervisora-21": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.912,
+"igual": 0.69,
+"ouviu": "Ah, já conversei com quem estava aqui. Ninguém sai por causa disso.",
+"vogais": 0.53,
+"tom": 5.2,
+"pausas": [
+0.35,
+0.77
+],
+"dur": 27.7
+},
+"hi-12_co_supervisora-42": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.892,
+"igual": 0.98,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 2.7,
+"pausas": [
+0.35,
+0.7,
+0.99,
+0.22
+],
+"dur": 9.4
+},
+"hi-12_co_supervisora-7": {
+"texto": "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia.",
+"sem": 0.926,
+"igual": 0.98,
+"ouviu": "",
+"vogais": 0.97,
+"tom": 2.5,
+"pausas": [
+0.22,
+0.67,
+1.12,
+0.45
+],
+"dur": 9.4
+},
+"at-01_doutora_2-201": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.86,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.02,
+"tom": 2.9,
+"pausas": [
+0.19
+],
+"dur": 8.5
+},
+"at-01_doutora_2-202": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.855,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 0.95,
+"tom": 2.6,
+"pausas": [
+0.26,
+0.16
+],
+"dur": 9.0
+},
+"at-01_doutora_2-203": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.87,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 1.0,
+"tom": 2.8,
+"pausas": [
+0.26
+],
+"dur": 8.5
+},
+"at-01_doutora_2-211": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.847,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 0.95,
+"tom": 2.5,
+"pausas": [],
+"dur": 7.0
+},
+"at-01_doutora_2-212": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.836,
+"igual": 0.91,
+"ouviu": "Tem uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchi o histórico de saúde de um paciente.",
+"vogais": 0.93,
+"tom": 2.4,
+"pausas": [
+0.26
+],
+"dur": 7.7
+},
+"at-01_doutora_2-213": {
+"texto": "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente.",
+"sem": 0.843,
+"igual": 0.96,
+"ouviu": "",
+"vogais": 0.93,
+"tom": 2.5,
+"pausas": [
+0.22
+],
+"dur": 7.7
+},
+"at-07_st_ceo-201": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.841,
+"igual": 0.94,
+"ouviu": "É exatamente o que o fundo vai perguntar.",
+"vogais": 0.83,
+"tom": 6.3,
+"pausas": [
+0.16
+],
+"dur": 2.9
+},
+"at-07_st_ceo-202": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.849,
+"igual": 0.94,
+"ouviu": "É exatamente o que o fundo vai perguntar.",
+"vogais": 0.89,
+"tom": 4.5,
+"pausas": [
+0.26
+],
+"dur": 3.0
+},
+"at-07_st_ceo-203": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.842,
+"igual": 0.94,
+"ouviu": "É exatamente o que o fundo vai perguntar.",
+"vogais": 0.83,
+"tom": 5.6,
+"pausas": [
+0.16
+],
+"dur": 2.9
+},
+"at-07_st_ceo-211": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.828,
+"igual": 0.89,
+"ouviu": "Atenção! É exatamente o que o fundo vai perguntar.",
+"vogais": 0.83,
+"tom": 2.6,
+"pausas": [
+0.67
+],
+"dur": 5.3
+},
+"at-07_st_ceo-212": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.83,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.83,
+"tom": 1.7,
+"pausas": [
+0.38
+],
+"dur": 4.0
+},
+"at-07_st_ceo-213": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.826,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.83,
+"tom": 2.2,
+"pausas": [
+0.48
+],
+"dur": 4.3
+},
+"hf-07_st_ceo-101": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.921,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.89,
+"tom": 3.2,
+"pausas": [
+1.06
+],
+"dur": 4.6
+},
+"hf-07_st_ceo-102": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.932,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 3.7,
+"pausas": [
+1.18
+],
+"dur": 5.1
+},
+"hf-07_st_ceo-103": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.909,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 3.8,
+"pausas": [
+1.31
+],
+"dur": 5.0
+},
+"hf-07_st_ceo-104": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.908,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.83,
+"tom": 5.1,
+"pausas": [
+0.9
+],
+"dur": 5.1
+},
+"hf-07_st_ceo-105": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.915,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.94,
+"tom": 2.9,
+"pausas": [
+1.41
+],
+"dur": 5.3
+},
+"hf-07_st_ceo-106": {
+"texto": "Retenção. É exatamente o que o fundo vai perguntar.",
+"sem": 0.897,
+"igual": 1.0,
+"ouviu": "",
+"vogais": 0.83,
+"tom": 5.9,
+"pausas": [
+0.86
+],
+"dur": 5.3
+}
+}

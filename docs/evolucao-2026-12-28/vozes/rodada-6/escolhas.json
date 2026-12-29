@@ -1,0 +1,142 @@
+{
+"duracao": {
+"01_doutora_2c": 8.7,
+"01_doutora_2d": 8.2,
+"01_doutora_2e": 8.4,
+"01_doutora_2f": 10.4,
+"02_doutora_2c": 10.9,
+"02_doutora_2d": 10.2,
+"02_doutora_2e": 10.5,
+"02_doutora_2f": 11.6,
+"03_doutora_1c": 10.5,
+"03_doutora_1d": 9.5,
+"03_doutora_1e": 10.6,
+"03_doutora_1f": 12.0,
+"05_st_ceoc": 4.8,
+"05_st_ceod": 5.3,
+"05_st_ceoe": 5.3,
+"05_st_ceof": 5.7,
+"06_st_mentorac": 6.4,
+"06_st_mentorad": 7.3,
+"06_st_mentorae": 6.8,
+"06_st_mentoraf": 6.6,
+"07_st_ceoc": 4.3,
+"07_st_ceod": 3.6,
+"07_st_ceoe": 4.0,
+"07_st_ceof": 4.3,
+"08_st_estudantec": 7.3,
+"08_st_estudanted": 6.5,
+"08_st_estudantee": 8.2,
+"08_st_estudantef": 7.7,
+"09_co_supervisorac": 6.7,
+"09_co_supervisorad": 4.9,
+"09_co_supervisorae": 6.8,
+"09_co_supervisoraf": 5.9,
+"10_co_solicitantec": 4.0,
+"10_co_solicitanted": 4.4,
+"10_co_solicitantee": 4.7,
+"10_co_solicitantef": 4.9,
+"11_co_supervisorac": 10.1,
+"11_co_supervisorad": 11.5,
+"11_co_supervisorae": 8.7,
+"11_co_supervisoraf": 10.1,
+"12_co_supervisorac": 9.3,
+"12_co_supervisorad": 7.4,
+"12_co_supervisorae": 9.3,
+"12_co_supervisoraf": 9.0,
+"cena_saude_c": 31.0,
+"cena_saude_d": 28.9,
+"cena_saude_e": 30.5,
+"cena_saude_f": 35.0,
+"cena_startup_c": 24.4,
+"cena_startup_d": 24.3,
+"cena_startup_e": 25.9,
+"cena_startup_f": 25.8,
+"cena_corporativo_c": 31.6,
+"cena_corporativo_d": 29.6,
+"cena_corporativo_e": 31.0,
+"cena_corporativo_f": 31.4
+},
+"escolha": {
+"01_doutora_2c": "hf-01_doutora_2-7",
+"01_doutora_2d": "at-01_doutora_2-203",
+"01_doutora_2e": "mo-01_doutora_2-21",
+"01_doutora_2f": "hi-01_doutora_2-21",
+"02_doutora_2c": [
+"suspiro",
+"hf-02_doutora_2-7"
+],
+"02_doutora_2d": [
+"suspiro",
+"at-02_doutora_2-7"
+],
+"02_doutora_2e": [
+"suspiro",
+"mo-02_doutora_2-42"
+],
+"02_doutora_2f": "hi-02_doutora_2-21",
+"03_doutora_1c": "hf-03_doutora_1-7",
+"03_doutora_1d": "at-03_doutora_1-21",
+"03_doutora_1e": "mo-03_doutora_1-7",
+"03_doutora_1f": "hi-03_doutora_1-42",
+"05_st_ceoc": "hf-05_st_ceo-21",
+"05_st_ceod": "at-05_st_ceo-7",
+"05_st_ceoe": "mo-05_st_ceo-42",
+"05_st_ceof": "hi-05_st_ceo-7",
+"06_st_mentorac": [
+"percepcao",
+"hf-06_st_mentora-42"
+],
+"06_st_mentorad": [
+"percepcao",
+"at-06_st_mentora-21"
+],
+"06_st_mentorae": [
+"percepcao",
+"mo-06_st_mentora-42"
+],
+"06_st_mentoraf": "hi-06_st_mentora-7",
+"07_st_ceoc": "hf-07_st_ceo-102",
+"07_st_ceod": "at-07_st_ceo-213",
+"07_st_ceoe": "mo-07_st_ceo-7",
+"07_st_ceof": "hi-07_st_ceo-7",
+"08_st_estudantec": "hf-08_st_estudante-7",
+"08_st_estudanted": "at-08_st_estudante-21",
+"08_st_estudantee": "mo-08_st_estudante-42",
+"08_st_estudantef": "hi-08_st_estudante-21",
+"09_co_supervisorac": [
+"percepcao",
+"hf-09_co_supervisora-7"
+],
+"09_co_supervisorad": [
+"percepcao",
+"at-09_co_supervisora-21"
+],
+"09_co_supervisorae": [
+"percepcao",
+"mo-09_co_supervisora-7"
+],
+"09_co_supervisoraf": "hi-09_co_supervisora-42",
+"10_co_solicitantec": "hf-10_co_solicitante-21",
+"10_co_solicitanted": "at-10_co_solicitante-42",
+"10_co_solicitantee": "mo-10_co_solicitante-7",
+"10_co_solicitantef": "hi-10_co_solicitante-42",
+"11_co_supervisorac": "hf-11_co_supervisora-21",
+"11_co_supervisorad": "at-11_co_supervisora-7",
+"11_co_supervisorae": "mo-11_co_supervisora-7",
+"11_co_supervisoraf": "hi-11_co_supervisora-21",
+"12_co_supervisorac": [
+"suspiro",
+"hf-12_co_supervisora-42"
+],
+"12_co_supervisorad": [
+"suspiro",
+"at-12_co_supervisora-21"
+],
+"12_co_supervisorae": [
+"suspiro",
+"mo-12_co_supervisora-21"
+],
+"12_co_supervisoraf": "hi-12_co_supervisora-7"
+}
+}

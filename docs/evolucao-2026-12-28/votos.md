@@ -1,0 +1,179 @@
+# Votos e pedidos do dono, com as palavras originais
+
+Cópia literal do que o dono escreveu em cada rodada. Não reescrever: serve para conferir o [registro de decisões](decisoes.md).
+
+## Pedido inicial, 28/12
+
+> # TASK: Fazer uma varredura no jogo utilizando as multiplas personas em @docs/PERSONAS.md  e promor oportunidades de evolução do jogo.
+> Use as skills adequadas para brainstorming e design criativo. Pode buscar novas skills na internet também.
+> /superpowers:brainstorming 
+> /product-management:brainstorm 
+> /design:design-critique 
+> /ui-ux-pro-max:design-system 
+> E multiplos agentes, orquestrando com claude e openai
+
+## Depois da rodada 1, 28/12
+
+> Estou lendo o html, mas me parece que as imagens de "Como poderia ser" nao fazem muito sentido? Me parece um pouco difíceis de acompanhar. Pode contextualizar ou explicar melhor a mensgagem q vc está me querendo passar? Nao consigo aprovar uma sugestao sem entender ela
+>
+> Passar por uma nova rodada, busque tambem ideias na internet, alem de ferramentas, skills, plugins, etc que possam ser uteis para analisar o meu jogo e propor ideias (i.e., comfyUI, geradores de videos, voz, etc).
+>
+> Pode ser mais ambicioso (nao necessariamente descartar as propostas atuais, mas trazer outras tambem).
+>
+> Exemplo, qual o custo para adicionar voice over em todos os personagens?
+> Quanto aumentaria de espaço de armazenamento?
+> O jogo esta grande?
+> Daria para gerar uma versao mais compacta antes de publicar?
+> etc
+
+## Votos da rodada 2, 28/12
+
+> Eu revisei e vou exigir mais um rodada, aprofundando as propostas, principlamente em como seria a UI proposta, a tela, etc.
+>
+> Quero: Voz nas cenas importantes, começando pela Startup; O plantão da GranaGo; Uma manhã no balcão da clínica; O aplicativo do trabalho no seu celular; A semana acontece mesmo quando você não está; Três empresas, um problema só; Acertar precisa exigir leitura; A Bia responde ao que você escreveu; Onde a gente estava?; Comece fazendo, não ouvindo; Testar os números de perto; Corrigir os 12 defeitos
+> Talvez: Compactar o jogo antes da próxima publicação; Modo turma; Crie um caso para alguém resolver; O curta do seu estágio; Todas as telas com a mesma cara; Toque na palavra difícil; Por que terminou assim?; Aonde eu vou agora?
+> Não: nenhuma
+> Sem resposta: 0
+>
+> Algumas observacoes extra:
+> * Modo turma e Crie um caso para alguem resolver: Nao sei se faz sentido, eu pensei na pessoa jogando sozinha e nao sendo usada pelo professor ativamente durante uma aula. Me corrija se eu tiver entendido errado.
+> * Nao sei sobre o video curto pq n sei se o modelo de video proposto é bom, me parece um modelo com mais de 1 ano de idade, entao talvez nao seja tao bom para padroes atuais
+> * Todas as telas com a mesma cara: nao entendi o q vc ta sugerindo. Esta sugerindo uniformizar as telas? Esta sugerindo texto maior sempre ligado? Nao sei se texto maior deveria ficar sempre ligado, eu particularmente n gosto tanto.
+
+## Votos da rodada 3, 29/12
+
+> Ok, e sobre animações próprias como as que existem atualmente? Há espaço para melhorias? evolucão? Adiciona paralax? Efeito do tempo, movimento nas telas de plano de fundo, vento, etc?
+>
+> Sobre o html que voce ja havia proposto, eu ja revisei:
+>
+> Rodada 3
+> - O plantão da GranaGo: Aprovo
+> - Uma tarde no balcão da clínica: Aprovo
+> - O aplicativo do trabalho no seu celular: Aprovo (Em particular, eu gostei da ideia do celular desenhado aqui com os icones dos apps.
+> Acho que isso poderia ser usado para outras partes da historia, outros apps q acaba desenvolvendo, etc. E tambem ver como melhorar o design do notebook.
+> Talvez deixar o app de mensagens mais proximo ao whatsapp, por exemplo. Coisas que tragam familiaridade para o jogador.)
+> - A semana acontece mesmo quando você não está: Aprovo
+> - Três empresas, um problema só: Aprovo
+> - Voz nas cenas importantes: Aprovo (Aprovo sim ,mas vai fazer apenas em 1 das rotas? E deveria poder habilitar e desabilitar.
+> Cuidado com entonacoes, consistencia, transicoes, etc.
+> Nao era melhor um pouco em cada 1 das 3 rotas?)
+> - Comece fazendo, não ouvindo: Aprovo
+> - Acertar precisa exigir leitura: Aprovo
+> - A Bia responde ao que você escreveu: Aprovo
+> - Testar os números de perto, com o desafio do Kauã: Aprovo
+> - Onde a gente estava?: Aprovo (Ideia muito boa)
+> - Corrigir os 12 defeitos: Aprovo com mudanças (Ok, vi que fez um redesign da tela do app, ficou até legal mas me parece mais genérico e com menos personalidade, não tem como ter um intermediário? Ou voltar os ícones? Me parece que as partes de UI do GranaGo ficaram sem o highlight verde q existia antes tambem.)
+> - Todas as telas com a mesma cara: Aprovo com mudanças (Eu gostei.
+> Mas me parece que as partes de UI do GranaGo ficaram sem o highlight verde q existia antes tambem.
+> Eu entendi as melhorias da UI mas apenas gostaria q os apps de cada rota tivessem alguma identidade. Mesmo q fosse o mesmo layout geral mas tivessem uma diferença pelas cores.
+> Mas em geral eu gostei)
+> - O curta do seu estágio, sem vídeo gerado: Aprovo (Gostei, pode ate fazer brainstorming para evoluir ou expandir essa ideia.)
+> - Compactar o jogo: Depois (Legal mas eu nao quero substituir os arquivos por uma versao comprimida, eu quero ter ambos no meu projeto e poder gerar 2 versoes (uma light e um full). Com arquivos comprimidos e com arquivos sem compressao.
+> Usaria a com arquivos comprimidos na web e a com arquivos completos para baixar para a melhor experiencia.)
+> - Aonde eu vou agora?: Aprovo
+> - Toque na palavra difícil: Aprovo
+> - Por que terminou assim?: Aprovo
+>
+> Faça mais outra rodada de revisao, podendo aprofundar as propostas, com ja previas das telas, cenas, efeitos, etc. Talvez uma amostra do audio gerado tambem.
+>
+> E passe mais outra rodada com as personas, conversando, discutindo, fazendo brainstorming para propor mais coisas (nao necessariamente mudar ou descardar o q ja foi revisado e aceito por mim ~ emborapossa ser expandido e melhorado e aperfeiçoado).
+>
+> Eu gerei sepadamente um guia que pode ajudar a atualizar o claude.md e agent.md do projeto (assim como outros docs) com diretrizes:
+>
+> [kit de ferramentas, avaliado em achados/rodada-4/avaliacao-kit.md]
+>
+> Entenda que esse guia não é um hard guide, voce deve ler e avaliar o que faz sentido ou nao (ele foi gerado separado do projeto entao nem tudo pode fazer sentido). 
+> Mas a vantagem é q ele já dá uma lista de ferramentas que podem ser uteis na evolução q estamos planejando.
+>
+> Prossiga, usando multiplos modelos, codex e anthropic
+
+## Votos da rodada 4, 29/12
+
+> - Cenas que se mexem: Ônibus na chuva, Casarão, Terraço, República, Servidores, Quarto, Escritório da Saúde, Comemoração. Eu gostei e seus pontos de atenção são válidos, evitar exagerar para não causar distorções como colocar vendo excessivo em tudo.
+> Eu gostei particularmente da Chegada nos lugares, ficam muito boas.
+> - A regra do movimento: Aprovo com mudanças. Ficou bom, e pode evoluir para demais cenas e telas.
+> - Momentos da história: Varal de chuva, Reunião do incidente, Ônibus parado, Última mesa acesa, Quem está filmando, Ônibus da tarde, Conversa no terraço, O mural do campus, Jardim da Joice, A etiqueta no servidor, Chegada na Saúde, A terceira manga. Todos ficaram bons, eu acho que pode fazer um brainstorming para enxergar outras oportunidades.
+> Não é referente a essa funcionalidade mas a parte da "Terceira manga" tem um diálogo pouco estranho (revisar essa quest no geral ~ e n sei o quão realista seria uma IA ter gerado um erro tão grotesco ~ o jogo fica muito caricato).
+> - Celular e mensagens: Aprovo com mudanças. Eu gostei bastante e acho que dá pra evoluir mais.
+> Gostei da proposta de incluir um grupo de conversa além das conversas individuais.
+> Gostei do mapa, e poderia ter a opção de abrir o mapa em tela cheia q levaria par ao mapa do jogo em si?
+> Ter algumas mensagens novas ocasionalmente nas conversas é interessante. acho q hj apenas há mensagem se o jogador manda, não?
+> Eu gostei que cada rota tem seu app, e como eles ficaram bons, seria interessante poder testar o app da rota que nao escolheu em alguma parte ao longo do jogo? (alguma quest opcional? ? ~ eu trabalho no projeto da Saúde mas fico sabendo do GranaGo e consigo testá-lo em algum momento? Mesmo q seja uma versão diluída?
+>
+> E como eu falei, existem outros projetos de sites, apps, IA, ao longo do jogo? Poderiam aparecer no celular também
+> - Notebook: Aprovo com mudanças. Eu gostei muito, as conversas sao compartilhadas entre o celular e o notebook, certo? 
+> Repito o q eu disse sobre ter outros apps (e algum dos outros poderiam estar disponiveis tambem para desktop?) Faz sentido no contexto da historia?
+> - Uma cara por empresa: Aprovo com mudanças. Eu gostei bastante, a ideia é ter os apps "cobrindo"/simulando todas as funcionalidades? 
+> E ele vai evoluindo ao longo da história? Digo, o app vai melhorando à medida q a equipe corrige bugs, evolui design, etc.
+> Então pode ser interessante os apps terem versões mais rudimentares antes de chegar nesta final.
+> - Desligar voz e movimento: Aprovo com mudanças. Faz sentido, e ok deixar as vozes desligadas por padrão.
+> - Amostras de voz: Depois. Nao consigo escolher agora, as falas parecem ter sotaque portugues de portugal e nao brasileiro do rio de janeiro. Procure outro modelo q suporte o portugues brasileiro e possa ser utilizado com qualidade igual ou superior se nao for possivel ajustar os parametros do atual.
+> - O curta do estágio: Aprovo com mudanças. Legal mas qual o proposito? colocar em rede social? Compartilhar na conversa com algum outro personagem? Ganha algum ponto de afinidade? Desbloqueia algum final?
+> Faria sentido ter algum app de rede social? (talvez um lugar q o jogador pudesse receber noticia?) Teria conflito de utilidade com as notificacoes e bate-papo ja existentes?
+> - Passagem de bastão: Aprovo com mudanças. Legal, entendo nao ter certo ou errado mas nao fica meio sem proposito? Existe algum takeway depois das escolhas?
+> - Ao pé da letra: Aprovo
+> - Por que isso está aqui?: Aprovo
+> - Deixe o silêncio trabalhar: Aprovo com mudanças. Voce decide e pode fazer brainstorming e conversar com personas.
+> - A ligação inteira: Aprovo
+> - Ideias guardadas: Ligação para casa, Livro do estágio. Uma ligação parece ok, pq descrever a atividade é algo q realmente mt gente tem dificuldade
+> gente do caminho nao sei, pq dependeria muita das historias pequenas q eles contamm e eu acho q já temos personagens suficientes.
+> caderno de visitas eu n sei, pq desenhar é mais a praia da joice e n do jogador.
+> - Ajustes às aprovadas: Comece fazendo, Testar os números, A Bia responde, Por que terminou assim, A semana acontece sem você, Bancada do GranaGo
+> - Versão leve e completa: Aprovo
+> - CLAUDE.md e AGENTS.md novos: Aprovo
+> - Três perguntas dos guias: 1. Deixa muda por enqunato (posteriormente pode ser dlc ou outra versao)
+> 2. Pode ser nos creditos, ou voce decide.
+> 3. Voce deve decidir
+
+## Votos da rodada 5, 29/12
+
+> - Chegadas animadas: Torre, Fachada da Saúde, Mercado das Oficinas, Cineclube, Café da esquina, Copa da Torre
+> - Regra do movimento: Aprovo com mudanças. Pelo o q eu já tinha visto, as telas existentes estavam boas, não precisa colocar um hard limite e limitar a criatividade. Só disse para fazer algo coerente.
+> Em alguns telas cabem mais movimentos do q outra, vapor do café é legal
+> glow effect e iluminação saindo de algumas telas ou PCs que tem conteudo que mudam no plano de fundo (similar as luzes do servidor) sao ideias legais
+> Nuvens de movimentando, folhas caindo, arvores de movimentando, sao legais tbm.
+> Algumas chegadas ainda estao bem discretas e poderiam ate ser mais dinamicas.
+> - A blusa no lugar da manga: Aprovo
+> - Outras cenas com IA: Aprovo
+> - As pausas que escolhi: Aprovo
+> - Mensagens nos dois aparelhos: Aprovo
+> - Mapa em tela cheia: Aprovo
+> - Outros aplicativos: Aprovo com mudanças. Legal, mas entendo que ainda teremos os apps das empresas (rotas principais), certo?
+> As ideias estao boas mas os aplicativos elaborados estoa muito mais simples do que os das rotas principais. Poderia usa-los como inspiracao
+> Sempre brainstorming nessas partes
+> - O aplicativo que evolui: Aprovo com mudanças. Eu gostei da ideia de evoluir mas em todos os 3 casos os apps começam bem rudimentares, não?
+> Parece q você começa bem no início do desenvolvimento de ambos. Pode fazer sentido mas verificar se está coerente com os diálogos.
+> Ou se em algum caso cabe ser mudanças mais de funcionalidades, organizações do que apenas o detalhamento do design e cores.
+> Ideia aqui é fazer brainstorming e ver se tem como melhorar essa ideia ainda mais.
+> - O aplicativo da outra rota: Aprovo. Legal e pode dar curiosidade para rejogar a outra rota depois
+> - Rede social: Aprovo. Faz sentido
+> - Vozes brasileiras: B, VoxCPM2, Nenhuma ainda serve. B) melhorou bastante, não sei se as vozes estão coerentes com os sons q eu já tinha das interjeições dos personagens e achei que ficou pecando um pouco nas pausas, intonações e inflexões durante o diálogo. Mas (B) foi melhor od q ANTES e (A).
+> Mas ainda pode melhorar, esse é de fato o melhor modelo? Dá para evoluir e tornar menos robótica? Tem outro modelo melhor para portugues do Brasil e q aceita instruções, pausas, etc? E que dê uma qualidade mais próxima ao q eu conseguiria pelo eleven labs?
+> - O curta com destino: Aprovo com mudanças. Legal, pode ter a marcação do coração da foto depois.
+> Outra coisa é revisar esses diálogos com cara de IA ("A foto fica"). Procure outros chavões nessas frases de efeito para preencher espaço vazio e use um humanizer ou diretrizes para tornar mais limpa, natural, etc. Uma verdadeira localização. para portugues brasileiro.
+> - O bastão com retorno: Aprovo
+> - Ligação para casa: Aprovo com mudanças. Legal, acho q dá para fazer um brainstorming e elaborar mais e fazer parecer menos forçado.
+> - Livro do estágio: Aprovo
+> - Onde eu parei e outras: Onde eu parei, Tem exceção?, Tocar nas coisas do quarto, Print com o dedo
+> - Começar a implementar: Quero mais uma rodada antes. Vamos revisar mais uma vez, checar as documentações, gerar uma doc de orquestração e planejamento mais detalhada (se ainda não existir) antes de começar a implementação.
+
+## Orientação para a documentação, 29/12
+
+> Ok e na escrita na documentação,a atenção ao que já discutimos e aprovamos previamente nos outros html, cuidado para não perder informação e apenas documentar o q foir mais recente. tem bastante trabalho a ser feito
+
+## Durante a rodada 6, 29/12/2026
+
+Sobre o plano: "Ok e na escrita na documentação,a atenção ao que já discutimos e aprovamos previamente nos outros html, cuidado para não perder informação e apenas documentar o q foir mais recente. tem bastante trabalho a ser feito"
+
+Sobre dúvidas: "Se estiver em duvidas sobre o q fazer ou se esquecer de algo, me apresente e me pergunte"
+
+Perguntas feitas: (1) gerar umas quatro falas no ElevenLabs só para comparar; (2) mudar só as frases com problema claro ou reescrever com mais liberdade.
+
+> 1. Nao tenho recursos no eleven labs
+> 2. pode ter um pouco mais de liberdade, desde que seja natural e humano.
+
+Sobre o que já foi aprovado: "E voce pode manter as coisas que ja aprovamos dos htmls anteriores (e o q foi aprovado ja esta no doc de planejamento/orquestracao)?"
+
+Sobre o Higgs Audio v3, depois de saber que a licença limita o uso comercial: "Mas meu caso é pesquisa mesmo"
+
+Sobre os modelos de voz a testar: "Pode usar esse o MOSS"

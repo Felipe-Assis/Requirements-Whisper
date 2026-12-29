@@ -2,8 +2,13 @@
 
 Versão 1.8.2 (`23a2d497`), Windows. **Nada foi implementado no jogo**; a escolha é do dono. Só os guias dos agentes foram trocados, em 29/12, com a aprovação dele.
 
-- [index.html](index.html): quinta rodada, com seis chegadas animadas, vozes brasileiras, aplicativos que evoluem e as respostas às dúvidas da quarta. Comece por aqui.
-- [propostas-rodada-5.md](propostas-rodada-5.md): o mesmo conteúdo em texto. `vozes/rodada-5/` tem as amostras novas (sem sufixo, Chatterbox pt-BR; com `b`, VoxCPM2).
+- **[decisoes.md](decisoes.md): tudo o que foi aprovado, ajustado, guardado e descartado nas rodadas anteriores.** As palavras do dono estão em [votos.md](votos.md).
+- [index.html](index.html): sexta rodada, com os ajustes pedidos na quinta, a lista de tudo o que já foi aprovado e o resumo do plano. Comece por aqui.
+- **[Plano de implementação](../plans/2026-12-29-evolucao-implementacao.md)**: ondas, frentes, modelos, donos de arquivo e testes. Só começa com o ok do dono.
+- [propostas-rodada-6.md](propostas-rodada-6.md): a página em texto. `vozes/rodada-6/` tem as amostras novas: `c` e `d` são VoxCPM2, `e` é MOSS e `f` é Higgs Audio v3.
+- [achados/rodada-6/](achados/rodada-6/): [guia de texto](achados/rodada-6/guia-de-texto.md), [falas antes e depois](achados/rodada-6/textos-antes-e-depois.md), [mapa técnico](achados/rodada-6/mapa-tecnico.md), [linha do tempo dos produtos](achados/rodada-6/linha-do-tempo-produtos.md), [aplicativos que evoluem](achados/rodada-6/aplicativos-evoluem.md), [outros aplicativos](achados/rodada-6/outros-aplicativos.md), [ligação e curta](achados/rodada-6/ligacao-e-curta.md), [movimento](achados/rodada-6/movimento.md), [voz](achados/rodada-6/voz.md), [textos artificiais](achados/rodada-6/textos-artificiais.md) e [conversa das personas](achados/rodada-6/conversa-personas.md) (simulação). `ferramentas/` tem os scripts da voz, da página e da conferência do plano.
+- [rodada-5.html](rodada-5.html): quinta rodada, com seis chegadas animadas, vozes brasileiras e aplicativos que evoluem.
+- [propostas-rodada-5.md](propostas-rodada-5.md): o mesmo conteúdo em texto. `vozes/rodada-5/` tem as amostras dela (sem sufixo, Chatterbox pt-BR; com `b`, VoxCPM2).
 - [achados/rodada-5/](achados/rodada-5/): [história](achados/rodada-5/base-historia.md), [aplicativos e mensagens](achados/rodada-5/base-aplicativos.md) e [conversa das personas](achados/rodada-5/conversa-personas.md).
 - [rodada-4.html](rodada-4.html): quarta rodada, com cenas animadas, celular, notebook, amostras de voz, curta e ideias novas.
 - [propostas-rodada-4.md](propostas-rodada-4.md): o mesmo conteúdo em texto. `vozes/rodada-4/` tem as amostras de voz e de ambiente.
@@ -29,3 +34,5 @@ Terceira rodada: levantamentos e revisão de fatos em GPT-6.2-Sol (médio); pesq
 Quarta rodada: levantamentos de movimento, kit e voz em GPT-6.2-Sol (médio); parecer de movimento em GPT-6.3-Astra (médio); personas, pesquisas, leitura e conferência de fatos em Claude Sonnet 5.6; protótipos, cenas animadas, amostras, síntese e página em Claude Opus 5.6. Vozes geradas localmente com Qwen3-TTS 1.7B Base.
 
 Quinta rodada: levantamentos de história e aplicativos e as duas fotos da blusa em GPT-6.2-Sol (médio); sete personas e revisão em Claude Sonnet 5.6; protótipos, chegadas animadas, amostras, síntese e página em Claude Opus 5.6. Vozes geradas localmente com Chatterbox Multilingual pt-BR (MIT) e VoxCPM2 (Apache 2.0).
+
+Sexta rodada: levantamentos no código e na história em GPT-6.2-Sol (médio); personas, conferência do registro e revisão da página e do plano em Claude Sonnet 5.6; protótipos, movimento, guia de texto, plano, amostras, síntese e página em Claude Opus 5.6. Vozes geradas localmente com VoxCPM2 e MOSS-TTS (Apache 2.0) e Higgs Audio v3 (licença própria, para pesquisa e uso não comercial; pede crédito visível à Boson AI).
