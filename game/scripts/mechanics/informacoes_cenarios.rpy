@@ -69,42 +69,46 @@ init python:
         elif ((store.cenario_local_ativo == "laboratorio" and not renpy.get_attributes("bg"))
                 or renpy.showing("bg laboratorio_dia_ativo") or renpy.showing("bg laboratorio_noite_ativo")):
             tamanho = (1671, 941)
-            quadro = Composite((650, 390), (0, 0), Solid("#e5e7df", xysize=(650, 390)),
-                (25, 25), Text(texto, size=42, color="#263c40", xmaximum=600))
-            monitor = Composite((500, 320), (0, 0), Solid("#d9e7ed", xysize=(500, 320)),
-                (30, 30), Text(_("Cancelado\n\n1 · Lembrete A\n2 · Lembrete B"), size=42, color="#254052", xmaximum=440))
+            quadro = letreiro_texto(texto, 650, 390, 42, "#2b494d", False)
+            monitor = Composite((500, 320), (0, 0), Solid("#16344adc", xysize=(500, 320)),
+                (30, 20), letreiro_texto(_("Cancelado\n\n1 · Lembrete A\n2 · Lembrete B"), 440, 280, 45, "#e2f2ec", False))
             return Composite((1920, 1080), (0, 0), localidade_material_projetado(quadro,
-                ((696, 280), (904, 280), (904, 401), (696, 401)), tamanho),
+                ((699, 285), (901, 285), (901, 403), (699, 403)), tamanho),
                 (0, 0), localidade_material_projetado(monitor,
-                ((575, 378), (679, 378), (679, 445), (575, 445)), tamanho)), None
+                ((573, 375), (683, 375), (683, 447), (573, 447)), tamanho)), None
         elif renpy.showing("bg favor_praca_feira_ocupada") or renpy.showing("bg favor_praca_feira_ocupada_noite"):
             quad = ((1048, 274), (1261, 247), (1260, 331), (1047, 347))
             material = Composite((800, 260), (0, 0), Solid("#00000000", xysize=(800, 260)),
                 (35, 30), Text(_("Feira das coisas\nque ainda servem"), size=68, color="#514131", xmaximum=730, text_align=0.5))
             return localidade_material_projetado(material, quad), None
         elif any(renpy.showing("bg " + nome) for nome in ("favor_pontes_sala_janela", "favor_pontes_sala_plantao", "favor_pontes_sala_janela_noite", "favor_pontes_sala_plantao_noite")):
-            quad = ((215, 330), (310, 340), (310, 415), (215, 430))
+            # O fundo diurno usa fit="cover" preso ao rodapé. O noturno tem recorte central.
+            y = 410 if plano_nome().endswith("_noite") else 330
+            quad = ((203, y), (312, y + 4), (312, y + 92), (203, y + 103))
         elif renpy.showing("bg favor_academia_recepcao_manha") or renpy.showing("bg favor_academia_recepcao_tarde") or renpy.showing("bg favor_academia_recepcao_noite"):
-            quad = ((398, 245), (574, 245), (574, 350), (398, 350))
+            quad = ((416, 234), (567, 237), (565, 356), (414, 354))
             texto = _("Terça · 10h\nQuarta · 16h\nSexta · 15h\n\nCombine com Antônio.\nPedido não confirma vaga.")
         elif renpy.showing("bg favor_galeria_balcao") or renpy.showing("bg favor_galeria_balcao_noite"):
-            quad = ((310, 630), (550, 630), (590, 665), (320, 665))
-            texto = _("Peças únicas\nConsulte Sérgio sobre a disponibilidade.\nReservas e reparos têm estados próprios.")
+            # No balcão, a folha deitada duplicava a consulta e só mostrava riscos.
+            return Null(), None
         elif store.cenario_local_ativo == "saude_recepcao":
             tamanho = (1672, 941)
-            quad = ((1334, 205), (1415, 178), (1422, 290), (1343, 303))
+            quad = ((1331, 204), (1415, 172), (1423, 291), (1340, 305))
             texto = _("Recepção\n\nConfira cadastro e agenda com a equipe.\n\nSem dados de pacientes neste painel.")
+            monitor = Composite((440, 600), (0, 0), Solid("#193b43ca", xysize=(440, 600)),
+                (32, 32), letreiro_texto(texto, 376, 536, 40, "#e2f2ec"))
+            return localidade_material_projetado(monitor, quad, tamanho), None
         else:
             tamanho = (1671, 941) if renpy.showing("bg refeitorio_noite_ocupado") else (1672, 941)
             if renpy.showing("bg bandejao_universitario_tarde_ocupado") or renpy.showing("bg bandejao_universitario_noite_ocupado"):
                 oferta = ((1119, 479), (1290, 498), (1290, 560), (1119, 529))
                 devolucao = ((1536, 507), (1653, 517), (1653, 567), (1536, 553))
             elif renpy.showing("bg refeitorio_torre_tarde_ocupado") or renpy.showing("bg refeitorio_torre_noite_ocupado"):
-                oferta = ((170, 525), (295, 525), (295, 580), (170, 580))
-                devolucao = ((485, 445), (540, 445), (540, 475), (485, 475))
+                oferta = ((143, 523), (238, 523), (238, 570), (143, 570))
+                devolucao = ((480, 352), (552, 352), (552, 381), (480, 381))
             elif renpy.showing("bg refeitorio_tarde_perto"):
-                oferta = ((1325, 154), (1513, 154), (1513, 218), (1325, 218))
-                devolucao = ((1593, 193), (1649, 190), (1649, 225), (1593, 228))
+                oferta = ((1323, 152), (1514, 152), (1514, 221), (1323, 221))
+                devolucao = ((1591, 193), (1653, 189), (1653, 225), (1591, 229))
             else:
                 oferta = ((580, 245), (695, 245), (695, 292), (580, 292))
                 devolucao = ((1460, 470), (1550, 493), (1550, 540), (1460, 515))
@@ -116,8 +120,10 @@ init python:
                     placa = Transform(placa, matrixcolor=TintMatrix("#dad8cf"))
                 placas += [(0, 0), localidade_material_projetado(placa, pontos, tamanho)]
             return Composite((1920, 1080), *placas), None
-        material = Composite((600, 440), (0, 0), Solid("#eee4cc", xysize=(600, 440)),
-            (30, 24), Text(texto, size=42, color="#28322f", xmaximum=540))
+        material = Composite((600, 490), (0, 0), letreiro_suporte("aviso", 600, 490),
+            (64, 76), letreiro_texto(texto, 456, 343, 41, "#3e3732", False))
+        if plano_nome().endswith("_noite"):
+            material = Transform(material, matrixcolor=TintMatrix("#e7caab"))
         return localidade_material_projetado(material, quad, tamanho), None
 
     def cenario_servico_mostrar():

@@ -114,14 +114,14 @@ init python:
         titulo = {"curta": _("Quando a rua acorda\n12 minutos"),
                   "roda": _("Roda de relatos\nLonga sem data"),
                   "comentada": (_("Sessão comentada\nTrecho autorizado") if escolhas.get("trecho_autorizado") else _("Sessão comentada\nAguardando autorização"))}.get(formato, _("Cineclube\nPrograma em preparação"))
-        partes = [(0, 0), Solid("#eee2c9", xysize=(600, 900)),
-                  (35, 35), Text(titulo, size=42, color="#30291f", xmaximum=530, text_align=0.5)]
+        # A moldura já traz o papel iluminado pelo saguão.
+        partes = [(36, 22), letreiro_texto(titulo, 528, 191, 49, "#633321")]
         if conteudo and conteudo.get("imagem"):
             partes += [(40, 240), Transform(conteudo["imagem"], xysize=(520, 600), fit="contain")]
         else:
             # Uma imagem de divulgação não confirma formato, licença ou sessão.
             partes += [(40, 240), Transform("images/favores/artefatos/cine_quadro_portao.png", xysize=(520, 480), fit="contain"),
-                       (40, 770), Text(_("Imagem de divulgação\nPrograma a confirmar"), size=30, color="#30291f", xmaximum=520, text_align=0.5)]
+                       (40, 747), letreiro_texto(_("Imagem de divulgação\nPrograma a confirmar"), 520, 126, 35, "#523828")]
         material = Composite((600, 900), *partes)
         quad = ((1221, 233), (1411, 172), (1411, 506), (1221, 500))
         return localidade_material_projetado(material, quad), None
