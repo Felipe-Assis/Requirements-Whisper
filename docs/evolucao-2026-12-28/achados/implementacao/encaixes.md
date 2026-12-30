@@ -118,8 +118,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 ## Anotado em 30/12, 15:00
 
 - **Nome alegre com imagem pensativa.** `developer_management positive` e `enthusiastic` e `developer_security enthusiastic` mostravam `thinking.png`. O Encaixe troca para as imagens `base_positive`, que já existem, usa a pose alegre em `scene_20` ("Parabéns, equipe!") e soma um teste. Conferir também `st_18:475` e `epilogue/desfecho.rpy:96` e `98`.
-- **Sinais (1F).** Os 21 desenhos, os gestos e a direção foram vistos e aprovados pela coordenação. Faltam: tamanho mínimo no plano aberto, `irritado` sempre no mesmo canto e `suspiro` ao lado do rosto. Depois, abrir a página para o dono.
-- **Bancadas (1D), `evo/1d` em `a5a921b8`,** em revisão. Na junção: em `game/data/audio_local.json` vale o lado da main; não aplicar de novo o papel do GranaGo (`e8832861`).
+- **Sinais (1F).** Os 21 desenhos, os gestos e a direção foram vistos e aprovados pela coordenação. Tamanho mínimo e lugar corrigidos em `4f697312`. Página `sinais-em-movimento.html` aberta para o dono em 30/12. Falta a revisão do código e a junção depois de 1C, Encaixe e 2A.
+- **Bancadas (1D), `evo/1d` em `a5a921b8`,** voltou da revisão com seis ajustes: a régua substitui o botão fixo, a hora do fechamento é sempre a das 72 h completas, carregar no meio do toque, movimento só enquanto a tela está aberta, alvo zero e duas capturas. Na junção: em `game/data/audio_local.json` vale o lado da main; não aplicar de novo o papel do GranaGo (`e8832861`).
 - **1C depois da 1D:** `st_01_chegada.rpy:96` passa a usar `st_app_gastos_beta.png`; `st_09_historias.rpy:123` fala os gastos que a imagem mostra (dois almoços, livros e transporte); conferir as falas do SGC em `co_01:87`, `co_04:25` e `co_09:26`.
 - **2E:** trocar "Ideias da aula" por "Material de apoio" em `universidade.rpy:691` e `transferencia_reserva.rpy:136`.
 - **3A, 3B e 3C:** chamar `teste_animado` nas cenas e criar o segundo caso de cada rota. Antes disso, ensinar o autopiloto a responder a `teste_animado_tela`.
