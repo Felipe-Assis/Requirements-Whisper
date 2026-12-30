@@ -81,7 +81,7 @@ label jc_foto_jogo(rota):
     $ renpy.retain_after_load()
     call screen jc_foto_tela
     $ jc_concluir("foto", jc_foto["i"])
-    $ rw_audio_sfx("camera_shutter")
+    $ rw_audio_sfx("camera_unica")
     call screen jc_foto_fim
     window auto
     return

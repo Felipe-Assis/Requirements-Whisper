@@ -18,14 +18,14 @@ label scene_10_criacao_casos_uso:
     with dissolve
 
     show developer_requirements thinking at sa_lugar(left_zoom)
-    developer_requirements "Bom dia, [player_name]! Que tal começarmos pelos fluxos mais comuns do usuário? Pense em como o profissional de saúde interage com o sistema logo ao chegar para o atendimento."
+    developer_requirements "Bom dia! Vamos começar pelo que acontece mais? Pensa em quem tá chegando pra atender: o que essa pessoa faz primeiro no sistema?" id scene_10_criacao_casos_uso_f4251f29
     $ advance_minutes(3)
 
     # Caça à ambiguidade: o rascunho de requisito que saiu da entrevista.
-    developer_requirements "Antes, olha esse rascunho que saiu das anotações da entrevista. Se o caso de uso nascer de palavra vaga, ele herda o problema."
+    developer_requirements "Só que antes olha esse rascunho, que saiu das anotações da entrevista. Se o caso de uso nascer de palavra vaga, ele já nasce com o problema."
     call amb_atividade("saude_amb_historico") from _amb_s10
     show developer_requirements positive at sa_lugar(left_zoom)
-    developer_requirements "Agora dá para testar cada pedaço. E os 3 minutos são uma proposta nossa: a gente confirma com a [NOME_DOUTORA_2] antes de fechar."
+    developer_requirements "Agora dá pra testar cada pedaço. Os 3 minutos são proposta nossa, a gente confirma com a [NOME_DOUTORA_2] antes de fechar."
     $ advance_minutes(7)
 
     "{i}Você senta ao lado de [NOME_DEVELOPER_REQUIREMENTS] e abre o notebook. Juntos, começam a mapear os passos do cadastro de pacientes, histórico de saúde e registro de atendimentos.{/i}"
@@ -36,20 +36,20 @@ label scene_10_criacao_casos_uso:
     with corte_com_gente
     $ cam25_foco(0.42, 0.34, 1.12)
     developer_requirements "Vamos pelo UC1, Cadastro de Paciente. Que dados entram? Nome, idade, endereço, profissão, escolaridade, telefone, por aí vai."
-    developer_requirements "O sistema precisa garantir que campos obrigatórios estejam destacados e facilitar o preenchimento — puxando informações anteriores, quando houver."
+    developer_requirements "Os campos obrigatórios têm que aparecer destacados. E se a pessoa já tem ficha, o sistema puxa o que já sabe, pra ninguém digitar de novo." id scene_10_criacao_casos_uso_423e1e1d
     $ cam25_sai()
     $ advance_minutes(7)
 
     "{i}Vocês discutem o fluxo principal: profissional logado, acessa 'Novo Paciente', preenche formulário, salva, sistema armazena e confirma. Também anotam exceções: e se faltar conexão? E se faltar campo obrigatório?{/i}"
 
     show developer_requirements mesa neutral
-    developer_requirements "Agora vamos para o UC2, registro do histórico de saúde. O profissional entra no prontuário e preenche detalhes como tratamentos em andamento, uso de medicamentos, gravidez, etc. Campos precisam ser atualizáveis a cada consulta."
+    developer_requirements "Agora o UC2, registro do histórico de saúde. O profissional entra no prontuário e preenche tratamento em andamento, medicamento, gravidez, essas coisas. E tem que dar pra atualizar em toda consulta." id scene_10_criacao_casos_uso_d67aa784
     $ advance_minutes(6)
 
     "{i}Vocês já visualizam os próximos casos de uso essenciais: registro de comorbidades clínicas (UC3), psiquiátricas (UC4), uso de substâncias (UC6, UC7), escalas HAD, AUDIT e Fagerström.{/i}"
 
     show developer_requirements mesa enthusiastic
-    developer_requirements "Detalhe importante: a aplicação da escala HAD (UC5) deve calcular o resultado automaticamente, tanto para ansiedade quanto depressão. E precisa permitir salvar parcialmente, caso o paciente não conclua de primeira."
+    developer_requirements "Um detalhe importante: na escala HAD, que é o UC5, o sistema tem que calcular o resultado sozinho, o de ansiedade e o de depressão. E tem que dar pra salvar pela metade, se o paciente não terminar de primeira." id scene_10_criacao_casos_uso_c098a72a
 
     # Interação via notebook com developer_project
     $ advance_minutes(3)
@@ -68,10 +68,10 @@ label scene_10_criacao_casos_uso:
     show developer_ai positive at sa_lugar(right_zoom)
     with dissolve
     $ cam25_foco(0.76, 0.34, 1.16)
-    developer_ai "Vocês já pensaram em usar esses dados para automatizar alertas? Se a gente coletar padrões de evolução clínica, podemos sugerir intervenções com IA ou gerar relatórios inteligentes no futuro!"
+    developer_ai "E se a gente usasse esses dados pra disparar alerta sozinho? Dá pra ir juntando como cada paciente evolui, e lá na frente a IA sugere uma intervenção, monta um relatório..." id scene_10_criacao_casos_uso_df600a74
     show developer_requirements mesa enthusiastic
     $ cam25_foco(0.33, 0.34, 1.14)
-    developer_requirements "Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app Adeus Cigarro e a geração automática de indicadores."
+    developer_requirements "Ia ser incrível! Mas primeiro o básico tem que funcionar. Vou anotar como caso de uso desejável, junto com a integração com o Adeus Cigarro e os indicadores automáticos."
     hide developer_ai
     $ advance_minutes(2)
 
@@ -79,9 +79,9 @@ label scene_10_criacao_casos_uso:
     show developer_test enthusiastic at sa_lugar(right_zoom2)
     with dissolve
     $ cam25_sai()
-    developer_test "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes."
+    developer_test "Já quero ver isso rodando com teste automatizado! Só detalha bem os fluxos alternativos e as exceções. Faltou um campo, caiu a conexão, e aí, o que acontece? É disso que eu faço teste." id scene_10_criacao_casos_uso_8eecc5a4
     show developer_requirements mesa thinking
-    developer_requirements "Boa, [NOME_DEVELOPER_TEST]! Já vou separar os fluxos alternativos e as exceções pra você revisar."
+    developer_requirements "Deixa comigo, [NOME_DEVELOPER_TEST]! Eu separo os fluxos alternativos e as exceções e te passo pra revisar." id scene_10_criacao_casos_uso_cbc9d2fc
     hide developer_test
 
     $ advance_minutes(110)
@@ -91,26 +91,27 @@ label scene_10_criacao_casos_uso:
         "Durante a pausa, sobre o que você quer conversar com [NOME_DEVELOPER_REQUIREMENTS]?"
         "Pergunto sobre desafios enfrentados em projetos antigos.":
             show developer_requirements mesa serious
-            developer_requirements "Já vi sistemas em que ignoraram fluxos alternativos — resultado: quando o paciente esquecia o CPF, travava todo cadastro! Aprendi a revisar sempre com usuários reais antes de finalizar os casos de uso."
+            developer_requirements "Já vi sistema em que ninguém pensou no fluxo alternativo. O paciente esquecia o CPF e o cadastro travava inteiro! Desde então eu reviso com quem usa antes de fechar caso de uso." id scene_10_criacao_casos_uso_25410a8c
         "Pergunto como manter o time motivado em tarefas repetitivas.":
             show developer_requirements mesa thinking
-            developer_requirements "Transparência e celebrar pequenas entregas ajudam muito. E variar tarefas quando possível, pra ninguém ficar sobrecarregado."
+            developer_requirements "O que ajuda é jogar limpo com o time e comemorar as entregas pequenas também. E ir trocando de tarefa quando dá, pra ninguém ficar com peso demais." id scene_10_criacao_casos_uso_9827dded
         "Falo sobre como a universidade está ajudando no trabalho.":
             show developer_requirements mesa positive
-            developer_requirements "Legal ouvir isso! Saber teoria de Engenharia de Software e análise de requisitos faz diferença todo dia, ainda mais quando temos que justificar uma decisão para os stakeholders."
+            developer_requirements "Que legal ouvir isso! Eu uso a teoria todo dia, ainda mais quando tenho que explicar pros stakeholders por que a gente decidiu alguma coisa." id scene_10_criacao_casos_uso_5ac71608
         "Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel" (tipo="pista") if pista_tem("saude_p_cpf"):
             $ pista_usar("saude_p_cpf")
             show developer_requirements mesa serious
-            developer_requirements "Num papel? Então o paciente existe para a recepção e não existe para o sistema. Foi esse buraco que eu já vi travar um cadastro inteiro."
-            developer_requirements "Vamos escrever agora: fluxo alternativo do UC1, paciente sem documento. Cadastro provisório com nome, data de nascimento e nome da mãe; o CPF fica pendente e o sistema lembra na próxima visita."
+            developer_requirements "Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
+            developer_requirements "Vamos escrever agora: fluxo alternativo do UC1, paciente sem documento. Faz um cadastro provisório com nome, data de nascimento e nome da mãe. O CPF fica pendente, e o sistema lembra na próxima visita."
             "{i}O UC1 ganha o fluxo alternativo FA1, com o passo onde começa e como termina. Ao lado, você anota a origem: observação na recepção.{/i}"
             $ add_friendship_point("developer_requirements", 0.5)
     $ advance_minutes(4)
 
     # Recebe uma mensagem de developer_quality sugerindo revisão futura
-    play sound "audio/effects/cell_vibration.ogg"
+    $ rw_audio_sfx("cell_vibration_message", 1.0)
     show developer_quality portrait at retrato_remoto
-    developer_quality "(mensagem pelo chat) Assim que terminar, me manda esses casos de uso! Vou revisar antes de documentarmos tudo oficialmente. Ah, capriche nos fluxos alternativos e exceções!"
+    developer_quality "(mensagem pelo chat) Quando terminar, me manda esses casos de uso? Quero revisar antes de a gente documentar tudo. Ah, e capricha nos fluxos alternativos e nas exceções!" id scene_10_criacao_casos_uso_8fde23fd
+    stop sound fadeout .015
     hide developer_quality
     show developer_requirements mesa enthusiastic
     $ cam25_foco(0.35, 0.32, 1.18, t=4.0)

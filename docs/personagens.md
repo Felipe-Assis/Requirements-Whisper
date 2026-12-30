@@ -310,9 +310,9 @@ A idade usada para desenhar uma voz não é a idade da história. Se um fato mud
 
 ## Lorena
 
-**No texto** — Organiza testes com calouros e o Clube das Testers.
+**No texto** — Foi professora de Português em Campina Grande, onde também organizou a quadrilha da escola (`st_07_social.rpy`, `intermissoes/startup/s03.rpy`). Organiza testes com estudantes do primeiro ano e o Clube das Testers.
 
-- “Antes de eu ir. Sexta tem o segundo teste com os calouros, e a agenda da sala de teste ganhou um botão novo: \"Desistir da troca\".” (main · game/scripts/mechanics/transferencia_reserva.rpy:10)
+- “Antes de eu ir. Sexta tem o segundo teste com o pessoal do primeiro ano, e a agenda da sala de teste ganhou um botão novo: \"Desistir da troca\".” (main · game/scripts/mechanics/transferencia_reserva.rpy:10)
 - “Vou mandar uma mensagem pra cada um, hoje ainda. Gente que escreve pra gente às onze da noite, irritada, e ainda conta o passo a passo.” (main · game/story/intermissoes/startup/s04.rpy:188)
 - “Senta aqui. A gente tava lendo uma avaliação: \"o app é bom, mas meu total tem personalidade própria\".” (main · game/story/rota_startup/st_10_almoco.rpy:74)
 - “Oxe, 'confuso' não é defeito. Confuso onde, em qual passo?” (main · game/data/friends_data.rpy:114)

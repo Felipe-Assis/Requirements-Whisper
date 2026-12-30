@@ -199,7 +199,7 @@ init 2 python:
         renpy.scene()
         if nome == "central_atendimento_baia":
             # A baia só tem dia e sol baixo.
-            renpy.show(("bg", nome + ("_poente" if store.game_hour >= 17 else "")))
+            renpy.show(("bg", nome + ("_poente" if sol_baixo() or time_period() == "noite" else "")))
             return
         fundo = nome + "_" + time_period()
         # O quadro não tem arte à noite; o plano aberto tem a mesma câmera.

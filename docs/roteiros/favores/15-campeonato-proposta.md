@@ -120,19 +120,19 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
 | `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 67 | Ajudo. Futebol eu acompanho melhor pela tabela. | `favor_iniciar("copa_aterro")` |
-| `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 70 | Hoje não cabe; quero guardar o convite. | `favor_escolher("copa_aterro", "convite", "adiado")`; `return False` |
+| `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 70 | Hoje não cabe. Quero guardar o convite. | `favor_escolher("copa_aterro", "convite", "adiado")`; `return False` |
 | `copa_encontro_combinar` · `if not favor_aceito("copa_aterro")` · linha 74 | Não consigo assumir esse trabalho. | `favor_escolher("copa_aterro", "convite", "recusado")`; `return False` |
 | `copa_encontro_combinar` · linha 89 | Ordem dos pedidos completos, com comprovante de recebimento. | `copa_alterar("politica", "ordem_completos")` |
-| `copa_encontro_combinar` · linha 94 | Janela de recebimento; mais de quatro, sorteio registrado. | `copa_alterar("politica", "janela_sorteio")` |
-| `copa_encontro_combinar` · linha 100 | Trocar ‘Garantir vaga’ por ‘Enviar pedido’ e explicar a confirmação. | Resposta: copa_danilo "A organização confere elenco e disponibilidade antes de confirmar. Agora o botão cabe no que conseguimos fazer." |
+| `copa_encontro_combinar` · linha 94 | Janela de recebimento. Mais de quatro, sorteio registrado. | `copa_alterar("politica", "janela_sorteio")` |
+| `copa_encontro_combinar` · linha 100 | Trocar ‘Garantir vaga’ por ‘Enviar pedido’ e explicar a confirmação. | Resposta: copa_danilo "Ficou brabo! A gente vê o elenco, vê se o time tá disponível e só depois confirma. Agora o botão só promete o que a gente dá conta de fazer." |
 | `copa_encontro_combinar` · linha 102 | Manter o botão e explicar só no rodapé. | `favor_escolher("copa_aterro", "primeira_redacao", "promessa_no_botao")`; `copa_ajuda("Danilo · redação")` |
 | `copa_encontro_combinar` · linha 106 | Vamos pôr o limite perto da ação. | Resposta: "{i}Ao lado do botão ‘Enviar pedido’, vocês escrevem: ‘Recebido ainda não é confirmado’.{/i}" |
 | `copa_encontro_combinar` · linha 108 | Prefiro que vocês revisem esse trecho. | `copa_ajuda("Danilo · redação")` |
-| `copa_encontro_conferir` · linha 156 | A narração fica. | Resposta: copa_renato "Contrato verbal, testemunhas presentes." |
-| `copa_encontro_conferir` · linha 158 | Eu fico com a sombra do banco. | Resposta: copa_renato "Ótimo lugar para notar o que a gente não viu." |
-| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` · linha 259 | O Renato, que cuida dos avisos | Resposta: copa_renato "Eu ligo. Já tenho o número." |
-| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` · linha 261 | O Danilo, que conhece o goleiro | Resposta: copa_danilo "Conheço. Ele responde de madrugada, mas responde. Para hoje, melhor o Renato ligar para a responsável." |
-| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` · linha 263 | Eu falo | Resposta: copa_renato "Deixa que eu ligo, eles já têm meu número. Você confere o aviso comigo." |
+| `copa_encontro_conferir` · linha 156 | A narração fica. | Resposta: copa_renato "Falou, tá falado! Tem até testemunha." |
+| `copa_encontro_conferir` · linha 158 | Eu fico com a sombra do banco. | Resposta: copa_renato "Camarote! De lá dá pra ver tudo que a gente deixou passar." |
+| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` · linha 259 | O Renato, que cuida dos avisos | Resposta: copa_renato "Deixa comigo. O número eu tenho." |
+| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` · linha 261 | O Danilo, que conhece o goleiro | Resposta: copa_danilo "Conheço o goleiro. O cara só responde de madrugada, tá ligado? Mas responde! Como é pra hoje, melhor o Renato ligar pra responsável." |
+| `copa_encontro_remarcar` · `if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]` · linha 263 | Eu falo | Resposta: copa_renato "Deixa que eu ligo, que eles já têm o meu número. Mas confere o aviso comigo." |
 | `copa_encontro_retorno` · linha 364 | Pode usar meu nome escolhido. | `copa_alterar("credito", player_name)` |
 | `copa_encontro_retorno` · linha 366 | Prefiro revisão em conjunto. | `copa_alterar("credito", "revisão em conjunto")` |
 | `copa_encontro_retorno` · linha 377 | Aceitar o cartão. | `favor_entregar("copa_aterro", "copa_cartao")`; `favor_escolher("copa_aterro", "presente_copa_cartao", True)`; `favor_item_destino("copa_cartao", "mochila")`; `favor_item_destino("copa_cartao", "quarto")` |
@@ -306,12 +306,12 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 418 | `copa_outra_voz` | `call convivencia_trocar_contato(_copa_cid) from _copa_outra_voz_contato` |
 | 428 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_tomas")` |
 | 432 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_danilo")` |
-| 434 | `copa_visita_publica` | `call copa_outra_voz(_("O combinado que você ajudou a escrever ficou. Para abrir, conferimos nós três. Seu rascunho não virou teste feito por você.")) from _copa_voz_combinado` |
+| 434 | `copa_visita_publica` | `call copa_outra_voz(_("O combinado que você ajudou a escrever tá valendo. Só que, pra abrir, quem conferiu foi a gente, nós três. O seu rascunho não entrou como teste seu.")) from _copa_voz_combinado` |
 | 438 | `copa_visita_publica` | `call convivencia_trocar_contato("copa_renato")` |
-| 440 | `copa_visita_publica` | `call copa_outra_voz(_("A remarcação saiu por conversa com cada time e um aviso novo. Deixei o histórico junto. Nós assumimos essa atualização depois da sua revisão.")) from _copa_voz_remarcacao` |
-| 446 | `copa_visita_publica` | `call copa_outra_voz(_("O que já foi revisado está guardado. O próximo encontro continua com seu prazo e seu custo; esta consulta não marca presença nele.")) from _copa_voz_revisado` |
-| 451 | `copa_visita_publica` | `call copa_outra_voz(_("Fechamos as três rodadas. Agora estamos guardando os avisos. O histórico continua aberto.")) from _copa_voz_fechamento` |
-| 455 | `copa_visita_publica` | `call copa_outra_voz(_("A terceira rodada ainda vai acontecer neste sábado. Por enquanto, o relato é da segunda.")) from _copa_voz_terceira` |
+| 440 | `copa_visita_publica` | `call copa_outra_voz(_("A remarcação já saiu. A gente falou com cada time e soltou um aviso novo, com o histórico junto. Depois da sua revisão, essa atualização ficou com a gente.")) from _copa_voz_remarcacao` |
+| 446 | `copa_visita_publica` | `call copa_outra_voz(_("O que você já revisou tá guardado. O próximo encontro tem o prazo dele e gasta o tempo dele. Só passar aqui pra dar uma olhada não conta.")) from _copa_voz_revisado` |
+| 451 | `copa_visita_publica` | `call copa_outra_voz(_("As três rodadas já foram. Agora é só guardar os avisos. O histórico fica aberto pra quem quiser ver.")) from _copa_voz_fechamento` |
+| 455 | `copa_visita_publica` | `call copa_outra_voz(_("A terceira rodada é nesse sábado. Por enquanto só dá pra contar da segunda.")) from _copa_voz_terceira` |
 | 457 | `copa_visita_publica` | `call copa_consultar` |
 
 </details>

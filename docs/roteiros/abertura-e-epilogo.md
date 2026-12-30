@@ -26,12 +26,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_1_quarto_curriculo_legado` · linha 180 | Feminino | `player_gender = "Feminino"` |
-| `scene_1_quarto_curriculo_legado` · linha 182 | Masculino | `player_gender = "Masculino"` |
-| `scene_1_quarto_curriculo_legado` · linha 184 | Outro | `player_gender = "Outro"` |
-| `scene_1_quarto_vaga_legado` · linha 194 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
-| `scene_1_quarto_vaga_legado` · linha 200 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
-| `scene_1_quarto_vaga_legado` · linha 205 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
+| `scene_1_quarto_curriculo_legado` · linha 181 | Feminino | `player_gender = "Feminino"` |
+| `scene_1_quarto_curriculo_legado` · linha 183 | Masculino | `player_gender = "Masculino"` |
+| `scene_1_quarto_curriculo_legado` · linha 185 | Outro | `player_gender = "Outro"` |
+| `scene_1_quarto_vaga_legado` · linha 195 | 1. Participar do desenvolvimento de um sistema web para a área da saúde, em parceria com uma universidade | `chosen_job = "saude"` |
+| `scene_1_quarto_vaga_legado` · linha 201 | 2. Desenvolvimento mobile em uma startup de tecnologia voltada para educação financeira | `chosen_job = "startup"` |
+| `scene_1_quarto_vaga_legado` · linha 206 | 3. Estágio em manutenção de sistemas legados em uma grande corporação nacional | `chosen_job = "corporativo"` |
 
 </details>
 
@@ -71,10 +71,9 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 61 | `show item caneta as caneta at objeto_detalhe` |
 | 76 | `show item notebook_aberto as notebook at notebook_na_mesa` |
 | 91 | `play sound "audio/effects/computer_typing.ogg"` |
-| 133 | `play sound "audio/effects/computer_typing.ogg"` |
-| 140 | `show item mochila as mochila at objeto_detalhe` |
-| 149 | `show item garrafinha as garrafinha at objeto_detalhe` |
-| 163 | `scene black with fade` |
+| 141 | `show item mochila as mochila at objeto_detalhe` |
+| 150 | `show item garrafinha as garrafinha at objeto_detalhe` |
+| 164 | `scene black with fade` |
 
 </details>
 
@@ -92,8 +91,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 108 | `scene_1_quarto` | `call joice_apresentacao from _joice_antes_vagas` |
 | 114 | `scene_1_quarto` | `call portal_vagas_candidatura from _scene_1_portal_vagas` |
 | 129 | `scene_1_quarto` | `call scene_1_quarto_vaga_legado from _scene_1_vaga_legado` |
-| 137 | `scene_1_quarto` | `call convite_candidatura from _scene_1_convite` |
-| 144 | `scene_1_quarto` | `call tutorial_guiado from _scene_1_guia` |
+| 138 | `scene_1_quarto` | `call convite_candidatura from _scene_1_convite` |
+| 145 | `scene_1_quarto` | `call tutorial_guiado from _scene_1_guia` |
 
 </details>
 
@@ -210,12 +209,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `finais_desfecho` · `if fd_carreira == "correcao"` · linha 39 | Perguntar por onde começar | `fd_a = finais_txt(FINAIS_RESPOSTAS["comecar"][fd_rota])` |
 | `finais_desfecho` · `else` · linha 43 | Aceitar na hora | `fd_a = finais_txt(FINAIS_RESPOSTAS["sim"][fd_rota])` |
 | `finais_desfecho` · `else` · linha 45 | Pedir uns dias para pensar | `fd_a = finais_txt(FINAIS_RESPOSTAS["pensar"][fd_rota])` |
-| `finais_fim_de_tarde` · `if vida == "turma"` · linha 122 | Contar a melhor história das oito semanas | Resposta: npc_roommate "Essa eu já ouvi pela metade. Conta de novo, que agora tem público." |
-| `finais_fim_de_tarde` · `if vida == "turma"` · linha 124 | Perguntar da semana de cada um | Resposta: npc_roommate "Viu? É por isso que todo mundo veio. E é por isso que vai faltar arroz." |
-| `finais_fim_de_tarde` · `if vida == "joice_namoro"` · linha 140 | Contar tudo, sem resumir | Resposta: joice "Eu desenhei enquanto você falava. Ficou com cara de quem descansou. Demorou oito semanas." |
+| `finais_fim_de_tarde` · `if vida == "turma"` · linha 122 | Contar a melhor história das oito semanas | Resposta: npc_roommate "Essa eu só ouvi pela metade. Conta de novo, que agora tem público." |
+| `finais_fim_de_tarde` · `if vida == "turma"` · linha 124 | Perguntar da semana de cada um | Resposta: npc_roommate "Foi por isso que todo mundo veio. E é por isso que vai faltar arroz!" |
+| `finais_fim_de_tarde` · `if vida == "joice_namoro"` · linha 140 | Contar tudo, sem resumir | Resposta: joice "Eu fui desenhando enquanto você falava. Saiu com cara de quem descansou. Demorou oito semanas." |
 | `finais_fim_de_tarde` · `if vida == "joice_namoro"` · linha 142 | Dizer que antes você quer só ficar ali | Resposta: joice "Pode. A gente começa pelo silêncio. O resto do mundo espera cinco minutos." |
-| `finais_fim_de_tarde` · `else` · linha 154 | Desenhar o crachá que você devolveu | Resposta: joice "Parece um pão de forma com foto. Adorei. Assina embaixo." |
-| `finais_fim_de_tarde` · `else` · linha 156 | Desenhar o banco da praça | Resposta: joice "Você esqueceu uma perna. Deixa. Agora ele tem personalidade." |
+| `finais_fim_de_tarde` · `else` · linha 154 | Pedir o crachá que você devolveu | Resposta: joice "Ih, saiu um pão de forma com foto! Adorei. Vou assinar embaixo." |
+| `finais_fim_de_tarde` · `else` · linha 156 | Pedir o banco da praça | Resposta: joice "Esqueci uma perna! Não, deixa. Agora ele tem personalidade." |
 
 </details>
 

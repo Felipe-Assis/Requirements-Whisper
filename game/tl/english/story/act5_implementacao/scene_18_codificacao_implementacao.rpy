@@ -15,14 +15,14 @@ translate english scene_18_codificacao_implementacao_7d286999:
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:15
 translate english scene_18_codificacao_implementacao_12ab9b39:
 
-    # developer_coding "Vamos direto ao ponto, [player_name]. Aqui o código precisa ser limpo, eficiente e seguro. Nada de 'gambiarra' ou copia e cola!"
-    developer_coding "Vamos direto ao ponto, [player_name]. Aqui o código precisa ser limpo, eficiente e seguro. Nada de 'gambiarra' ou copia e cola!"
+    # developer_coding "Vamos direto ao ponto. Aqui o código tem que ser limpo, eficiente e seguro. Nada de gambiarra, nada de copia e cola!"
+    developer_coding "Vamos direto ao ponto. Aqui o código tem que ser limpo, eficiente e seguro. Nada de gambiarra, nada de copia e cola!"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:18
 translate english scene_18_codificacao_implementacao_66a3bc52:
 
-    # developer_test "Qualquer coisa, já me chama — quero testar cada pedaço assim que ficar pronto!"
-    developer_test "Qualquer coisa, já me chama — quero testar cada pedaço assim que ficar pronto!"
+    # developer_test "Terminou um pedaço, me chama! Quero testar cada parte assim que ficar pronta."
+    developer_test "Terminou um pedaço, me chama! Quero testar cada parte assim que ficar pronta."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:22
 translate english scene_18_codificacao_implementacao_727b10ec:
@@ -39,44 +39,44 @@ translate english scene_18_codificacao_implementacao_b58f3676:
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:42
 translate english scene_18_codificacao_implementacao_36562075:
 
-    # developer_coding "Esse código tá rodando, mas falta clareza. Se eu não entender, ninguém mais vai!"
-    developer_coding "Esse código tá rodando, mas falta clareza. Se eu não entender, ninguém mais vai!"
+    # developer_coding "Rodar, roda. Mas não dá pra entender. E se eu não entendo, quem é que vai?"
+    developer_coding "Rodar, roda. Mas não dá pra entender. E se eu não entendo, quem é que vai?"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:45
 translate english scene_18_codificacao_implementacao_39c1b0ea:
 
-    # developer_test "Já achei alguns bugs nos testes automatizados. Bora corrigir juntos?"
-    developer_test "Já achei alguns bugs nos testes automatizados. Bora corrigir juntos?"
+    # developer_test "Já achei uns bugs nos testes automatizados. Bora corrigir junto?"
+    developer_test "Já achei uns bugs nos testes automatizados. Bora corrigir junto?"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:52
 translate english scene_18_codificacao_implementacao_726b4f37:
 
-    # developer_coding "Excelente padrão! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, o prazo não perdoa."
-    developer_coding "Excelente padrão! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, o prazo não perdoa."
+    # developer_coding "Excelente! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, que o prazo não perdoa."
+    developer_coding "Excelente! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, que o prazo não perdoa."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:55
 translate english scene_18_codificacao_implementacao_f65dfe32:
 
-    # developer_test "Testar código assim é uma alegria. Os que eu rodei passaram!"
-    developer_test "Testar código assim é uma alegria. Os que eu rodei passaram!"
+    # developer_test "Testar código assim é uma alegria! Os testes que eu rodei passaram."
+    developer_test "Testar código assim é uma alegria! Os testes que eu rodei passaram."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:62
 translate english scene_18_codificacao_implementacao_3bc4bd61:
 
-    # developer_ai "Se precisar de snippet pra validação de dados ou até automação, te mando agora!"
-    developer_ai "Se precisar de snippet pra validação de dados ou até automação, te mando agora!"
+    # developer_ai "Se precisar de um snippet pra validar dado, ou até de automação, eu te mando agora!"
+    developer_ai "Se precisar de um snippet pra validar dado, ou até de automação, eu te mando agora!"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:64
 translate english scene_18_codificacao_implementacao_871df06f:
 
-    # developer_quality "Aproveita pra usar o checklist de qualidade! Diminui o risco de bug bobo."
-    developer_quality "Aproveita pra usar o checklist de qualidade! Diminui o risco de bug bobo."
+    # developer_quality "E aproveita pra usar o checklist de qualidade! Ele segura muito bug bobo."
+    developer_quality "E aproveita pra usar o checklist de qualidade! Ele segura muito bug bobo."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:69
 translate english scene_18_codificacao_implementacao_528ed94b:
 
-    # developer_coding "O código ficou bom, mas revise mais uma vez para garantir clareza e padrão."
-    developer_coding "O código ficou bom, mas revise mais uma vez para garantir clareza e padrão."
+    # developer_coding "O código ficou bom. Mas revisa mais uma vez, vê se tá claro e se tá no padrão."
+    developer_coding "O código ficou bom. Mas revisa mais uma vez, vê se tá claro e se tá no padrão."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:72
 translate english scene_18_codificacao_implementacao_0aa1fd74:
@@ -87,14 +87,14 @@ translate english scene_18_codificacao_implementacao_0aa1fd74:
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:79
 translate english scene_18_codificacao_implementacao_9fd3dd50:
 
-    # developer_coding "Inovação é legal, mas aqui precisamos de previsibilidade. Vai ter que explicar essa abordagem para o time todo!"
-    developer_coding "Inovação é legal, mas aqui precisamos de previsibilidade. Vai ter que explicar essa abordagem para o time todo!"
+    # developer_coding "Ideia nova é legal, mas aqui eu preciso saber o que vai acontecer. Essa aí você vai ter que explicar pro time todo!"
+    developer_coding "Ideia nova é legal, mas aqui eu preciso saber o que vai acontecer. Essa aí você vai ter que explicar pro time todo!"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:82
 translate english scene_18_codificacao_implementacao_d238f357:
 
-    # developer_test "Detectei falhas inesperadas. Melhor simplificar antes de entregar!"
-    developer_test "Detectei falhas inesperadas. Melhor simplificar antes de entregar!"
+    # developer_test "Achei umas falhas que eu nem esperava. E se a gente simplificar antes de entregar?"
+    developer_test "Achei umas falhas que eu nem esperava. E se a gente simplificar antes de entregar?"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:86
 translate english scene_18_codificacao_implementacao_4eaa8d33:
@@ -123,26 +123,20 @@ translate english scene_18_codificacao_implementacao_fb53800f:
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:102
 translate english scene_18_codificacao_implementacao_8afc532b:
 
-    # developer_test "Vamos ajustar esses bugs juntos antes de fechar o dia?"
-    developer_test "Vamos ajustar esses bugs juntos antes de fechar o dia?"
+    # developer_test "E esses bugs, a gente acerta antes de fechar o dia? Eu te ajudo."
+    developer_test "E esses bugs, a gente acerta antes de fechar o dia? Eu te ajudo."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:106
 translate english scene_18_codificacao_implementacao_64b18b31:
 
-    # developer_quality "Escrevi mais um teste pro cadastro, [player_name]. Roda comigo? Quero comparar com os primeiros resultados."
-    developer_quality "Escrevi mais um teste pro cadastro, [player_name]. Roda comigo? Quero comparar com os primeiros resultados."
+    # developer_quality "Escrevi mais um teste pro cadastro. Roda comigo? Quero comparar com os primeiros resultados."
+    developer_quality "Escrevi mais um teste pro cadastro. Roda comigo? Quero comparar com os primeiros resultados."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:136
 translate english scene_18_codificacao_implementacao_586fc5c5:
 
     # developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
     developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
-
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:139
-translate english scene_18_codificacao_implementacao_9bbd94e9:
-
-    # "{i}Você percebe como cada escolha de implementação influencia não só o produto final, mas todo o andamento do projeto — inclusive sua rotina, saúde e a relação com os colegas.{/i}"
-    "{i}Você percebe como cada escolha de implementação influencia não só o produto final, mas todo o andamento do projeto — inclusive sua rotina, saúde e a relação com os colegas.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:142
 translate english scene_18_codificacao_implementacao_1b28c681:
@@ -174,23 +168,11 @@ translate english scene_18_codificacao_implementacao_631f441e:
     # "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
     "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
 
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:162
-translate english scene_18_codificacao_implementacao_e285b47b:
-
-    # "{i}A teoria da faculdade, finalmente, faz sentido na prática.{/i}"
-    "{i}A teoria da faculdade, finalmente, faz sentido na prática.{/i}"
-
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:168
 translate english scene_18_codificacao_implementacao_9efe23bb:
 
-    # "{i}Fim da Semana 6\n\nAprendizado: Conceitos avançados de programação e atenção à qualidade tornam o desenvolvimento mais eficiente e menos estressante.{/i}"
-    "{i}Fim da Semana 6\n\nAprendizado: Conceitos avançados de programação e atenção à qualidade tornam o desenvolvimento mais eficiente e menos estressante.{/i}"
-
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:169
-translate english scene_18_codificacao_implementacao_526a3d6c:
-
-    # "{i}Aplicar teoria na prática transforma desafios em crescimento real.{/i}"
-    "{i}Aplicar teoria na prática transforma desafios em crescimento real.{/i}"
+    # "{i}Fim da Semana 6\n\nO cadastro de pacientes já tem código. Semana que vem é a vez dos testes.{/i}"
+    "{i}Fim da Semana 6\n\nO cadastro de pacientes já tem código. Semana que vem é a vez dos testes.{/i}"
 
 translate english strings:
 

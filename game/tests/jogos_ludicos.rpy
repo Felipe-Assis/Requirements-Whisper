@@ -551,7 +551,7 @@ testsuite jogos_ludicos:
         click id "jl_continuar"
         pause until screen "jl_shiu_fim"
         click id "jl_continuar"
-        advance until "olhei para dentro" timeout 30
+        advance until "olhei pra dentro" timeout 30
         if eval rw_jogos.CAPTURA:
             pause 0.5
             screenshot rw_jogos.foto("shiu_9_festa")
@@ -590,7 +590,7 @@ testsuite jogos_ludicos:
         # A volta para casa cita o número da lâmpada: o texto precisa abrir, não só o jogo.
         advance until screen "choice" timeout 30
         click "Ao time que me recebeu"
-        advance until "toda casa tinha uma lata" timeout 30
+        advance until "as notas ficavam numa lata de biscoito" timeout 30
         advance until screen "choice" timeout 30
         click "Perguntar quanto deu a pizza"
         advance until "queimada na mesa, ao lado do notebook" timeout 30

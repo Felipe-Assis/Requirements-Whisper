@@ -12,7 +12,7 @@ init python:
     RETRO_TITULOS = {
         "semanas": _("Oito semanas, em imagens"),
         "conquistas": _("O que você conquistou"),
-        "numeros": _("A sua jornada em números"),
+        "numeros": _("Seu estágio em números"),
         "pessoas": _("Quem ficou por perto"),
         "final": _("O que vem agora"),
         "ranking": _("O resultado"),

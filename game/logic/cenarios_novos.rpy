@@ -9,17 +9,16 @@ default cenario_local_ativo = None
 
 init python:
     def cenario_cafe_luz(bg):
-        hora = store.game_hour
         if bg.startswith("aterro_parque_"):
-            return "aterro_parque_" + ("noite" if hora >= 18 or hora < 6 else "tarde" if hora >= 16 else "dia")
+            return "aterro_parque_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "dia")
         if bg.startswith("startup_coworking_"):
-            return "startup_coworking_" + ("noite" if hora >= 18 or hora < 6 else "tarde" if hora >= 16 else "manha")
+            return "startup_coworking_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "manha")
         if bg.startswith("cafe_esquina_") and bg != "cafe_esquina_chuva":
-            return "cafe_esquina_" + ("noite" if hora >= 18 or hora < 6 else "tarde" if hora >= 16 else "manha")
+            return "cafe_esquina_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "manha")
         if bg.startswith("cafe_casarao_"):
-            return "cafe_casarao_" + ("noite" if hora >= 18 or hora < 6 else "tarde" if hora >= 16 else "dia")
+            return "cafe_casarao_" + ("noite" if time_period() == "noite" else "tarde" if sol_baixo() else "dia")
         if bg.startswith("cafe_torre_terreo_"):
-            return "cafe_torre_terreo_" + ("noite" if hora >= 18 or hora < 6 else "dia")
+            return "cafe_torre_terreo_" + ("noite" if time_period() == "noite" else "dia")
         return None
 
     def compasso_posicao(padrao):
@@ -137,7 +136,7 @@ init python:
         periodo = cenario_periodo(fim)
         sufixo = ""
         if meio in ("onibus", "escada"):
-            sufixo = "_noite" if periodo == "noite" else ("" if 16 <= (fim // 60) % 24 < 18 else "_dia")
+            sufixo = "_noite" if periodo == "noite" else ("" if sol_baixo(fim) else "_dia")
         elif meio in ("calcada", "campus", "elevador") and periodo == "noite":
             sufixo = "_noite"
         return "images/bg/transicao_%s%s.png" % (meio, sufixo)

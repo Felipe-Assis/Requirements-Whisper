@@ -25,10 +25,10 @@ testsuite prof_reuniao_capturas:
 
     testcase entrevista:
         run Jump("co_05_entrevista")
-        advance until "Lembra: você conduz"
+        advance until "Lembra do combinado: você conduz"
         pause 1.8
         $ ev_foto("1-valeria")
-        advance until "Bom dia. Tenho até"
+        advance until "Bom dia! Eu tenho até"
         pause 1.8
         $ ev_foto("2-rosangela")
         advance until "Fala, pessoal"
@@ -39,7 +39,7 @@ testsuite prof_reuniao_capturas:
         $ ev_foto("4-tres")
         advance until screen "choice"
         click "Peço que contem a última vez"
-        advance until "Liguei no outro dia cedo"
+        advance until "No outro dia cedo eu liguei"
         # O aviso da resposta some antes: o teste lê mais rápido que a pessoa.
         pause 6.0
         $ ev_foto("5-episodio")
@@ -58,7 +58,7 @@ testsuite prof_reuniao_capturas:
         advance until "Antes de sair, os dois"
         pause 1.8
         $ ev_foto("7-despedida")
-        advance until "Passa tudo para o notebook"
+        advance until "Agora passa tudo para o notebook"
         pause 1.8
         $ ev_foto("8-fim")
 
@@ -68,9 +68,9 @@ testsuite prof_reuniao_capturas:
         run Jump("co_05_entrevista")
         advance until screen "choice"
         click "Peço que contem a última vez"
-        advance until "Liguei para a central de manhã"
+        advance until "Liguei pra central de manhã"
         pause 6.0
-        advance until "Liguei no outro dia cedo"
+        advance until "No outro dia cedo eu liguei"
         $ renpy.show_screen("ev_trava")
         $ renpy._cam25_gravador.inicia(_ev_os.environ["RW_EV_DIR"], "anima")
         $ renpy._cam25_gravador.fala(60)

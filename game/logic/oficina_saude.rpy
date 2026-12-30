@@ -5,6 +5,8 @@ default sa_cadastro_selecionado = None
 default sa_cadastro_revisao = 0
 default sa_cadastro_resultados = {}
 default sa_cadastro_caso = ""
+# Casos que valiam até a última troca de ordem. O último da lista é o que estava na tela.
+default sa_cadastro_perdidos = []
 
 init python:
     SA_CADASTRO_PASSOS = {
@@ -97,6 +99,10 @@ init python:
         ordem = list(store.sa_cadastro_ordem)
         origem = ordem.index(store.sa_cadastro_selecionado)
         if origem != posicao:
+            valiam = [c for c, r in store.sa_cadastro_resultados.items() if sa_cadastro_evidencia_atual(r)]
+            if valiam:
+                ultimo = store.sa_cadastro_caso if store.sa_cadastro_caso in valiam else valiam[-1]
+                store.sa_cadastro_perdidos = [c for c in valiam if c != ultimo] + [ultimo]
             ordem[origem], ordem[posicao] = ordem[posicao], ordem[origem]
             store.sa_cadastro_ordem = ordem
             store.sa_cadastro_revisao += 1
@@ -108,6 +114,24 @@ init python:
                     "observacoes": {"foco": __("Ao reorganizar a ficha, deixei as etapas nesta ordem: {ordem}.").format(
                         ordem=" → ".join(__(SA_CADASTRO_PASSOS[p]) for p in ordem))}})
         return True
+
+    def sa_cadastro_aviso():
+        """Só fala do que a troca de ordem invalidou; vazio quando não há teste a repetir."""
+        perdidos = [c for c in store.sa_cadastro_perdidos if c not in store.sa_cadastro_resultados]
+        if not perdidos:
+            return ""
+        texto = __("Ordem alterada. Teste de novo “{caso}”.").format(caso=__(SA_CADASTRO_CASOS[perdidos[-1]]))
+        if len(perdidos) > 1:
+            texto += " " + __("{n} testes perderam a validade.").format(n=len(perdidos))
+        return texto
+
+    def sa_cadastro_passo():
+        """Passo de agora na bancada: ver a ordem atual, trocar, repetir. 3 quer dizer tudo feito."""
+        if sa_cadastro_pronto():
+            return 3
+        if store.sa_cadastro_revisao:
+            return 2
+        return 1 if store.sa_cadastro_resultados else 0
 
     def sa_cadastro_evidencia_atual(relatorio):
         return (relatorio["ordem"] == store.sa_cadastro_ordem
@@ -154,6 +178,7 @@ init python:
         for posicao, passo in enumerate(("validar", "duplicidade", "gravar")):
             sa_cadastro_selecionar(passo)
             sa_cadastro_posicionar(posicao)
+        store.sa_cadastro_perdidos = []
         for caso in SA_CADASTRO_CASOS:
             sa_cadastro_ensaiar(caso)
         return sa_cadastro_pronto()
