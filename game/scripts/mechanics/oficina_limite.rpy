@@ -62,14 +62,15 @@ screen co_limite_controle(tam):
 # O mesmo instante nos dois relógios. O prazo conta o tempo que passou, não a hora escrita.
 screen co_limite_relogios(minutos, tam):
     $ linhas = ((_("Aviso ao [NOME_CO_SOLICITANTE]"), CO_LIMITE_AVISO), (_("Este teste"), CO_LIMITE_AVISO + minutos))
+    $ letra = 29 if tam > 30 else 26
     vbox:
         spacing 4
         for rotulo, instante in linhas:
             hbox:
-                text rotulo style "compasso_meta" size (tam - 2) min_width (300 if tam > 30 else 250)
+                text rotulo style "compasso_meta" size letra min_width 250
                 for cidade, fuso in CO_LIMITE_FUSOS:
                     $ dia, hora = co_limite_relogio(instante, fuso)
-                    text "[cidade]: [dia!t], [hora]" style "compasso_texto" size (tam - 2) min_width (340 if tam > 30 else 350)
+                    text "[cidade]: [dia!t], [hora]" style "compasso_texto" size letra min_width 350
         $ passou = co_limite_horas(minutos)
         text _("Passaram [passou] no Rio e em Manaus.") style "compasso_texto" size (tam - 2) bold True
 
@@ -194,7 +195,7 @@ screen co_limite_tela(chamada=False):
                                         use co_limite_regua(co_limite_testes, tam=tam)
                                     else:
                                         text _("Nenhum ainda.") style "compasso_texto" size tam
-                                    text _("O relatório antigo do Norte mostra uma hora a mais porque mistura os dois relógios. Isso está em outro registro.") style "compasso_meta" size (tam - 4)
+                                    text _("O relatório antigo do Norte mostra uma hora a mais porque mistura os dois relógios. Isso está em outro registro.") style "compasso_meta" size (28 if tam > 30 else 24)
             hbox:
                 xfill True
                 if d and d["veredito"]:
