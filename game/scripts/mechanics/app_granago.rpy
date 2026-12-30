@@ -47,9 +47,12 @@ init python:
         lados = lados_de(aparelho, dict(momentos)[momento])
         atual = next((l for l in lados if l["id"] == lado), lados[0])
         chave = "%s-%s-%s" % (rota, momento, atual["id"])
+        uso = rw_app_uso.get(chave) or atual["inicio"]
+        if atual["id"] == "beta":
+            # O gasto repetido pode chegar depois do primeiro toque. O beta não apaga nada.
+            uso = dict(uso, linhas=atual["inicio"]["linhas"] + [l for l in uso["linhas"] if l["id"].startswith("NV-")])
         return dict(rota=rota, aparelho=aparelho, momentos=momentos, momento=momento, lados=lados,
-                    lado=atual, fase=atual["fase"], chave=chave,
-                    uso=rw_app_uso.get(chave) or atual["inicio"])
+                    lado=atual, fase=atual["fase"], chave=chave, uso=uso)
 
     def app_usar(vista, operar, *args):
         uso = deepcopy(vista["uso"])
@@ -119,7 +122,7 @@ init python:
         dicas = [_("Toque na lixeira de um almoço e cancele. Confira o total."),
                  _("Agora confirme e use Desfazer."),
                  _("Lance um café no túnel com dois toques em Salvar.")]
-        if fase["desde"] == 8 and st_versao_bia():
+        if fase["desde"] == 8:
             sem = rw_fase_produto("startup", semana, outro_lado=True)
             return [app_lado("com", _("Com Excluir"),
                              __("{n} em cada 10, com a versão {v}").format(n=fase["percentual"] // 10, v=fase["versao"]),
@@ -131,7 +134,7 @@ init python:
                               _("Procure como apagar um dos almoços."),
                               _("Abra Minha conta, no alto da tela.")], escolha)]
         lados = []
-        for f in (fase, rw_fase_produto("startup", semana, outro_lado=True)) if fase["desde"] == 6 else (fase,):
+        for f in (fase, rw_fase_produto("startup", semana, outro_lado=True)):
             lados.append(app_lado(f["versao"], _("Versão A") if f["versao"] == "A" else _("Versão B"),
                                   _("Cópia A, só para a equipe") if f["versao"] == "A" else _("Cópia B, só para a equipe"),
                                   "frasco", f, app_st_inicio(f), dicas, escolha))
@@ -178,6 +181,12 @@ init python:
             uso["novos"] += 1
             uso["linhas"].append(dict(id="NV-%02d" % uso["novos"], nome=nome, valor=valor, icone=uso["categoria"]))
         uso.update(fila=0, tela="lista")
+
+    def app_st_tela(uso, fase):
+        """A conta pode ficar aberta numa versão que, revista depois, ainda não tem a tela."""
+        if uso["tela"] in ("conta", "pedido") and "excluir_conta" not in fase["acoes"]:
+            return "lista"
+        return uso["tela"]
 
     def app_st_dinheiro(centavos):
         """O valor não quebra no meio da linha."""
@@ -328,7 +337,7 @@ screen app_momentos_botoes(vista, tam):
         box_wrap True
         box_wrap_spacing 10
         for m, s in vista["momentos"]:
-            textbutton APP_QUANDO[m]:
+            textbutton (_("Semanas 6 a 8") if (m, s) == (6, 8) else APP_QUANDO[m]):
                 style "app_chip"
                 text_size tam
                 id "app_momento_%d" % m
@@ -452,6 +461,7 @@ screen app_granago(vista, tam):
     $ uso, fase = vista["uso"], vista["fase"]
     $ livre = not uso["pendente"]
     $ topo = 68 if not uso["sinal"] or "excluir_conta" in fase["acoes"] else 0
+    $ tela = app_st_tela(uso, fase)
     vbox:
         if topo:
             hbox:
@@ -459,21 +469,21 @@ screen app_granago(vista, tam):
                 xpos 16
                 spacing 14
                 if "excluir_conta" in fase["acoes"]:
-                    textbutton (_("Minha conta") if uso["tela"] == "lista" else _("Gastos")):
+                    textbutton (_("Minha conta") if tela == "lista" else _("Gastos")):
                         style "app_st_claro"
                         padding (26, 8, 18, 8)
                         yalign 0.5
                         text_size (tam - 3)
                         id "app_conta"
                         sensitive livre
-                        action app_toque(vista, app_st_operar, "tela", "conta" if uso["tela"] == "lista" else "lista")
+                        action app_toque(vista, app_st_operar, "tela", "conta" if tela == "lista" else "lista")
                 if not uso["sinal"]:
                     hbox:
                         yalign 0.5
                         spacing 8
                         add rw_icone("sem_sinal", "#8f1d2c", 32, yalign=0.5)
                         text _("sem sinal") style "miudo_texto" color "#8f1d2c" bold True size (tam - 2) yalign 0.5
-        if uso["tela"] == "lista":
+        if tela == "lista":
             viewport:
                 xysize (612, 858 - topo - (96 if uso["aviso"] else 0))
                 mousewheel True

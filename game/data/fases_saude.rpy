@@ -17,8 +17,9 @@ init python:
         elif desde == 6:
             fase.update(selo=_("Cópia de teste"), autor=NOME_DEVELOPER_TEST,
                         mudanca=_("O rascunho guarda os campos preenchidos e avisa o que falta."),
-                        pendencia=_("A última resposta pode voltar pela metade.") if semana == 7 else
-                                  _("Falta testar a queda da conexão na consulta."),
+                        pendencia={6: _("Falta testar a queda da conexão na consulta."),
+                                   7: _("A última resposta pode voltar pela metade."),
+                                   8: _("Falta a conferência final antes de publicar.")}[semana],
                         ordem=tuple(sa_cadastro_ordem))
         else:
             fase.update(selo=_("Publicado"), autor=NOME_DEVELOPER_CODING,

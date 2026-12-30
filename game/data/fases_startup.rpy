@@ -56,10 +56,11 @@ init python:
                 fase.update(selo=_("Demonstração"), versao=None, original=None, rafa=None,
                             revisao=None, patch="confirmar", mudanca=_("Cancelar mantém o total."),
                             pendencia=_("A pergunta não distingue os dois almoços."))
+            if desde == 8 or (semana == 8 and st_d17_exclusao):
+                # st_18: ou a tela da conta ficou pronta na semana 7, ou só sai junto com a 1.0.
+                fase.update(acoes=fase["acoes"] + ("excluir_conta",), prazo_conta_dias=15)
             if desde == 8:
-                fase.update(autor=NOME_ST_MOBILE, percentual=st_granago_percentual,
-                            selo=_("Publicado") if st_versao_bia() else _("Em revisão"),
-                            acoes=fase["acoes"] + ("excluir_conta",), prazo_conta_dias=15)
+                fase.update(autor=NOME_ST_MOBILE, percentual=st_granago_percentual, selo=_("Publicado"))
                 if outro_lado:
                     fase.update(versao=None, percentual=100 - st_granago_percentual, patch=None,
                                 acoes=("lancar", "excluir_conta"),

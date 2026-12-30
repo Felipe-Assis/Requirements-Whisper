@@ -24,6 +24,7 @@ init python in rw_produtos:
                 store.st_enviar_revisao()
                 store.st_liberar_granago()
             store.rw_app_apresentar("implantacao_compasso", rota, 8)
+            store.rw_app_apresentar("publicacao_byebyefumo", rota, 8)
 
     LADOS = {"startup": "app_st_lados", "saude": "app_sa_lados", "corporativo": "app_co_lados", "sgc": "app_sgc_lados"}
 
@@ -35,6 +36,14 @@ init python in rw_produtos:
         for toque in toques:
             store.app_usar(vista(rota, **lugar), operar, *(toque if isinstance(toque, tuple) else (toque,)))
         return vista(rota, **lugar)["uso"]
+
+    def textos(tela):
+        """Tudo o que está escrito na tela aberta, tenha foco ou não."""
+        from renpy.text.text import Text
+        achados = []
+        store.renpy.get_screen(tela).visit_all(
+            lambda d: achados.append("".join(str(t) for t in d.text)) if isinstance(d, Text) else None)
+        return " | ".join(achados)
 
     def total(uso):
         return sum(l["valor"] for l in uso["linhas"])
@@ -167,7 +176,7 @@ testsuite evo_produtos:
             assert [l["id"] for l in r.vista("startup")["lados"]] == ["A", "B"]
             store.agenda_semana_atual = 8
             assert r.vista("startup", "celular")["lado"]["id"] == "beta"
-            assert r.vista("startup")["fase"]["selo"] == _("Em revisão")
+            assert r.vista("startup")["fase"]["selo"] == _("Cópia de teste")
 
     testcase saude_quatro_momentos:
         python:
@@ -193,16 +202,18 @@ testsuite evo_produtos:
             store.agenda_semana_atual = 6
             store.sa_cadastro_ordem = ["validar", "duplicidade", "gravar"]
             u = r.usar("saude", "abrir", "preencher", "queda", "abrir")
-            assert u["campos"]["tentativas"] == "2 vezes" and u["aviso"] == "retomada"
+            assert u["campos"]["tentativas"] == 2 and u["aviso"] == "retomada"
             u = r.usar("saude", "repetido", "salvar")
             assert u["aviso"] == "repetido" and not u["indevida"]
             store.sa_cadastro_ordem = ["gravar", "validar", "duplicidade"]
             assert r.usar("saude", "salvar")["indevida"]
             store.rw_app_uso, store.agenda_semana_atual = {}, 7
-            assert r.usar("saude", "abrir", "preencher", "queda", "abrir")["campos"]["tentativas"] == "2 v"
-            assert r.usar("saude", ("campo", "tentativas"))["campos"]["tentativas"] == "2 vezes"
+            u = r.usar("saude", "abrir", "preencher", "queda", "abrir")
+            assert app_sa_valor(u["campos"], "tentativas", u["cortadas"]) == "2 v"
+            u = r.usar("saude", ("campo", "tentativas"))
+            assert app_sa_valor(u["campos"], "tentativas", u["cortadas"]) == "2 vezes"
             # Publicado: o CPF completa a ficha. No teste final, a busca trava tudo.
-            store.agenda_semana_atual = 8
+            r.preparar("saude", 8)
             assert r.usar("saude", "buscar", "abrir", ("campo", "documento"), "salvar")["situacao"] == "completa"
             assert r.usar("saude", "buscar", "abrir", lado="teste")["tela"] == "lista"
             assert r.vista("saude", lado="teste")["uso"]["travou"]
@@ -214,27 +225,185 @@ testsuite evo_produtos:
             assert r.usar("corporativo", ("chamado", "48213"))["chamados"]["48213"]["solucao"] == ""
             store.agenda_semana_atual = 3
             u = r.usar("corporativo", ("chamado", "48213"), "reabrir")
-            assert u["aviso"] == "sem_reabrir" and u["chamados"]["48213"]["solucao"]
+            assert u["onde"]["notebook"]["aviso"] == "sem_reabrir" and u["chamados"]["48213"]["solucao"]
             assert r.vista("sgc")["uso"]["chamados"]["48213"]["solucao"] == ""
             # A mesma tentativa nos dois: o SGC fecha em branco, o Compasso recusa.
             store.agenda_semana_atual = 6
             toques = (("chamado", "48213"), ("texto", "espacos"), "resolver")
-            u = r.usar("sgc", *toques)
+            u = r.usar("sgc", *toques, lado="teste")
             assert u["chamados"]["48213"]["estado"] == _("Resolvido") and not u["chamados"]["48213"]["solucao"]
             u = r.usar("corporativo", *toques)
-            assert u["aviso"] == "recusado" and u["chamados"]["48213"]["estado"] == _("Em atendimento")
+            assert u["onde"]["notebook"]["aviso"] == "recusado" and u["chamados"]["48213"]["estado"] == _("Em atendimento")
             u = r.usar("corporativo", "prazo")
-            assert u["aviso"] == "prazo_vpn" and u["chamados"]["48215"]["solucao"] == CO_FAROL_RN07
+            assert u["onde"]["notebook"]["aviso"] == "prazo_vpn" and u["chamados"]["48215"]["solucao"] == CO_FAROL_RN07
             assert u["chamados"]["48213"]["estado"] == _("Em atendimento")
             assert r.usar("corporativo", ("texto", "ok"), "resolver")["chamados"]["48213"]["solucao"] == "ok"
-            assert r.vista("corporativo", "celular")["uso"] == r.vista("corporativo")["uso"]
-            assert not r.usar("sgc", "prazo")["chamados"]["48215"]["solucao"]
+            assert r.vista("corporativo", "celular")["uso"]["chamados"]["48213"]["solucao"] == "ok"
+            assert not r.usar("sgc", "prazo", lado="teste")["chamados"]["48215"]["solucao"]
             # Na última semana, reabrir num aparece no outro, sem perder a solução anterior.
             assert "reabrir" not in r.vista("corporativo", "celular")["fase"]["acoes"]
             r.preparar("corporativo", 8)
             r.usar("corporativo", ("chamado", "48213"), "reabrir", "enviar", aparelho="celular")
             c = r.vista("sgc")["uso"]["chamados"]["48213"]
             assert c["reaberto"] and c["solucao"] and c["estado"] == _("Em atendimento")
+
+    # O repetido só aparece na história depois. Ter mexido antes não pode escondê-lo.
+    testcase toque_antes_do_tunel_nao_esconde_o_repetido:
+        python:
+            r = rw_produtos
+            r.preparar("startup", 1)
+            store.st_viu_duplicado = False
+            r.usar("startup", ("item", "CA-01"), aparelho="celular")
+            store.st_viu_duplicado = True
+            u = r.vista("startup", "celular")["uso"]
+            assert r.total(u) == 1900 and [l["id"] for l in u["linhas"]] == ["CA-01", "LA-01", "LA-02"]
+            # O que a pessoa lançou antes também fica, uma vez só.
+            store.rw_app_uso, store.st_viu_duplicado = {}, False
+            r.usar("startup", "novo", ("categoria", "cafe"), "salvar", aparelho="celular")
+            store.st_viu_duplicado = True
+            r.usar("startup", ("item", "LA-02"), aparelho="celular")
+            u = r.usar("startup", ("item", "LA-02"), aparelho="celular")
+            assert r.total(u) == 2400 and [l["id"] for l in u["linhas"]] == ["CA-01", "LA-01", "LA-02", "NV-01"]
+
+    testcase resposta_cortada_precisa_ser_conferida:
+        parameter pista = [False, True]
+        python:
+            r = rw_produtos
+            store.sa_cadastro_ordem = ["validar", "duplicidade", "gravar"]
+            r.preparar("saude", 7)
+            store.pistas_usadas = {"saude_p_cpf"} if pista else set()
+            u = r.usar("saude", "abrir", "preencher", "repetido", "queda", "abrir", "salvar")
+            assert u["situacao"] == "rascunho" and u["erros"] == ["documento"], u
+            # Cair de novo, ou responder outro campo, não confirma o que veio cortado.
+            u = r.usar("saude", ("campo", "nome"), ("campo", "nome"), "queda", "abrir", "salvar")
+            assert u["situacao"] == "rascunho" and set(u["erros"]) == {"nome", "documento"}, u
+            u = r.usar("saude", ("campo", "nome"), "repetido", "salvar")
+            assert u["aviso"] == "repetido" and u["situacao"] == "rascunho"
+            u = r.usar("saude", ("campo", "documento"), "salvar")
+            assert (u["situacao"], u["aviso"]) == (("provisoria", "provisoria") if pista else ("rascunho", "sem_resposta"))
+
+    # A frase com o número só existe na tela: trocar o idioma depois não deixa texto antigo no save.
+    testcase resposta_guardada_sem_idioma:
+        python:
+            r = rw_produtos
+            r.preparar("saude", 6)
+            u = r.usar("saude", "abrir", "preencher")
+            assert (u["guardada"]["cigarros"], u["guardada"]["anos"], u["guardada"]["tentativas"]) == (20, 15, 2)
+            assert app_sa_valor(u["campos"], "anos") == __("{n} anos").format(n=15)
+
+    # A central escreve no notebook; quem abriu o chamado só lê depois de enviado.
+    testcase rascunho_da_central_fica_na_central:
+        python:
+            rw_produtos.preparar("corporativo", 6)
+            modelo = "VPN configurada; confira"
+        run Show("app_empresa", aparelho="notebook")
+        click id "app_chamado_48213"
+        click id "app_texto_modelo"
+        pause 0.3
+        assert eval modelo in rw_produtos.textos("app_empresa")
+        run Hide("app_empresa")
+        run Show("app_empresa", aparelho="celular")
+        if eval renpy.get_widget("app_empresa", "app_chamado_48213"):
+            click id "app_chamado_48213"
+        pause 0.3
+        assert eval "O que foi feito" in rw_produtos.textos("app_empresa")
+        assert eval modelo not in rw_produtos.textos("app_empresa")
+        click id "app_voltar"
+        run Hide("app_empresa")
+        run Show("app_empresa", aparelho="notebook")
+        if eval renpy.get_widget("app_empresa", "app_chamado_48213"):
+            click id "app_chamado_48213"
+        pause 0.3
+        assert eval modelo in rw_produtos.textos("app_empresa")
+        click id "app_resolver"
+        run Hide("app_empresa")
+        run Show("app_empresa", aparelho="celular")
+        if eval renpy.get_widget("app_empresa", "app_chamado_48213"):
+            click id "app_chamado_48213"
+        pause 0.3
+        assert eval modelo in rw_produtos.textos("app_empresa")
+
+    testcase sgc_de_teste_e_sgc_em_uso:
+        python:
+            r = rw_produtos
+            r.preparar("corporativo", 6)
+            r.usar("corporativo", ("chamado", "48213"), ("texto", "modelo"), "resolver", "sgc")
+        run Show("app_empresa", aparelho="notebook")
+        pause 0.3
+        assert eval "SGC de teste" in rw_produtos.textos("app_empresa") and "O SGC em uso não muda" in rw_produtos.textos("app_empresa")
+        run Hide("app_empresa")
+        run Show("app_sgc")
+        click id "app_chamado_48213"
+        pause 0.3
+        assert eval "O registro oficial dos chamados" in rw_produtos.textos("app_sgc") and "VPN configurada" not in rw_produtos.textos("app_sgc")
+        assert eval not renpy.get_widget("app_sgc", "app_resolver")
+        python:
+            r = rw_produtos
+            oficial = dict(r.vista("sgc")["uso"]["chamados"]["48213"])
+            r.usar("sgc", ("chamado", "48213"), ("texto", "ok"), "resolver", lado="teste")
+            assert r.vista("sgc")["uso"]["chamados"]["48213"] == oficial
+            assert oficial["estado"] == _("Resolvido") and not oficial["solucao"]
+            # Na semana 8, só a implantação muda o registro oficial.
+            store.agenda_semana_atual = 8
+            assert not r.vista("sgc")["uso"]["chamados"]["48213"]["solucao"]
+            r.preparar("corporativo", 8)
+            assert r.vista("sgc")["uso"]["chamados"] == r.vista("corporativo")["uso"]["chamados"]
+            assert r.vista("sgc")["uso"]["chamados"]["48213"]["solucao"]
+
+    testcase prazo_chega_a_72_horas:
+        $ rw_produtos.preparar("corporativo", 6)
+        run Show("app_empresa", aparelho="notebook")
+        pause 0.3
+        assert eval "sem retorno há 71" in rw_produtos.textos("app_empresa")
+        click id "app_prazo"
+        pause 0.3
+        assert eval "sem retorno há 72" in rw_produtos.textos("app_empresa") and "sem retorno há 71" not in rw_produtos.textos("app_empresa")
+
+    # A semana vira antes das cenas. Quem publica é a história.
+    testcase semana_8_espera_a_publicacao:
+        parameter rota = ["startup", "saude", "corporativo"]
+        python:
+            r = rw_produtos
+            r.preparar(rota, 7, "B")
+            store.agenda_semana_atual = 8
+            for aparelho in ("celular", "notebook"):
+                vista = r.vista(rota, aparelho)
+                assert vista["momento"] == 6 and vista["fase"]["semana"] == 8
+                for lado in vista["lados"]:
+                    assert lado["fase"]["selo"] not in (_("Publicado"), _("Piloto")), lado["id"]
+                    assert lado["id"] not in ("publicado", "teste", "com", "sem")
+            if rota == "saude":
+                assert "travou" not in repr(app_sa_pagina_linhas(r.vista("saude", "celular")["fase"]))
+            r.preparar(rota, 8, "B")
+            assert [r.vista(rota, a)["momento"] for a in ("celular", "notebook")] == [8, 8]
+            assert r.vista(rota, momento=6)["fase"]["semana"] == 7
+
+    testcase minha_conta_so_quando_existe:
+        parameter pronta = [False, True]
+        python:
+            r = rw_produtos
+            store.st_d17_exclusao = pronta
+            r.preparar("startup", 7, "B")
+            assert "excluir_conta" not in r.vista("startup")["fase"]["acoes"]
+            store.agenda_semana_atual = 8
+            for lado in r.vista("startup")["lados"]:
+                assert ("excluir_conta" in lado["fase"]["acoes"]) == pronta == ("prazo_conta_dias" in lado["fase"])
+        run Show("app_empresa", aparelho="notebook")
+        pause 0.3
+        assert eval bool(renpy.get_widget("app_empresa", "app_conta")) == pronta
+        if eval pronta:
+            click id "app_conta"
+            pause 0.3
+            assert eval "15 dias" in rw_produtos.textos("app_empresa")
+        run Hide("app_empresa")
+        python:
+            r.preparar("startup", 8, "B")
+            assert all("excluir_conta" in l["fase"]["acoes"] for l in r.vista("startup")["lados"])
+        # A versão da semana 7 não tinha a tela, mesmo que a conta tenha ficado aberta nela.
+        run Show("app_empresa", aparelho="notebook")
+        click id "app_momento_6"
+        pause 0.3
+        assert eval "Total" in rw_produtos.textos("app_empresa") and not renpy.get_widget("app_empresa", "app_conta")
 
     # Usar tudo, em toda semana, e a história continua igual.
     testcase nao_muda_a_historia:
@@ -335,11 +504,14 @@ testsuite evo_produtos_capturas:
             ("pergunta_b", "app_empresa", "startup", 6, "celular", (("abrir", "AL-18"),)),
             ("tunel", "app_empresa", "startup", 2, "celular", ("novo", "tunel", "salvar", "salvar")),
             ("conta", "app_empresa", "startup", 8, "celular", (("tela", "conta"),)),
+            ("saude_cortada", "app_empresa", "saude", 7, "notebook", ("abrir", "preencher", "queda", "abrir", "salvar")),
             ("saude_cpf", "app_empresa", "saude", 6, "notebook", ("abrir", "preencher", "repetido", "salvar")),
             ("compasso_resolver", "app_empresa", "corporativo", 6, "notebook", (("chamado", "48213"), ("texto", "espacos"), "resolver")),
             ("compasso_lista", "app_empresa", "corporativo", 6, "celular", ()),
             ("sgc_semana2", "app_sgc", "sgc", 2, "notebook", (("chamado", "48213"),)),
-            ("sgc_semana6", "app_sgc", "sgc", 6, "notebook", (("chamado", "48213"), ("texto", "espacos"))),
+            ("sgc_semana6", "app_sgc", "sgc", 6, "notebook", (("chamado", "48213"),)),
+            ("compasso_sgc_teste", "app_empresa", "corporativo", 6, "notebook", (("chamado", "48213"), ("texto", "modelo"), "resolver", "sgc")),
+            ("compasso_rascunho", "app_empresa", "corporativo", 6, "celular", (("chamado", "48213"), ("texto", "modelo"))),
             ("sgc_semana8", "app_sgc", "sgc", 8, "notebook", (("chamado", "48213"), "reabrir", "enviar"))]
         python:
             persistent.texto_maior = maior

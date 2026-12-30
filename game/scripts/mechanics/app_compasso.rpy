@@ -3,13 +3,17 @@
 
 init python:
     def app_co_inicio(vpn, senha):
-        return dict(numero=None, texto="", aviso=None, sgc=False, motivo=False, chamados={
+        """Os chamados são os mesmos em todo lugar. O que está aberto na tela é de cada aparelho,
+        e o rascunho da solução só aparece para a central até ser enviado."""
+        return dict(horas=senha["horas"] - 1, chamados={
             "48213": dict(titulo=vpn["titulo"], estado=vpn["estado"], solucao=vpn["solucao"],
-                          atendente=vpn["atendente"], reaberto=None),
-            "48215": dict(titulo=senha["titulo"], estado=senha["estado"], solucao="", atendente="", reaberto=None)})
+                          atendente=vpn["atendente"], reaberto=None, rascunho=""),
+            "48215": dict(titulo=senha["titulo"], estado=senha["estado"], solucao="", atendente="",
+                          reaberto=None, rascunho="")},
+            onde={l: dict(numero=None, aviso=None, sgc=False, motivo=False) for l in ("celular", "notebook", "sgc")})
 
     def app_co_lados(aparelho, semana):
-        fase = rw_fase_produto("corporativo", semana)
+        fase = dict(rw_fase_produto("corporativo", semana), lugar=aparelho)
         desde, celular = fase["desde"], aparelho == "celular"
         nome, icone, decisao = _("A consulta que [NOME_CO_DEV] fez em duas noites"), "lapis", None
         if desde == 1:
@@ -35,63 +39,69 @@ init python:
     def app_sgc_lados(aparelho, semana):
         fase = rw_fase_produto("corporativo", semana)
         desde = fase["desde"]
-        sgc = dict(fase, selo=_("Em uso desde 2008"), acoes=("consultar",), patch=None, autor=NOME_CO_LEGADO,
-                   mudanca=_("O SGC continua sendo o registro oficial dos chamados."),
-                   pendencia=_("O 48213 está resolvido e a solução está em branco."))
-        dicas = [_("Abra o 48213 e procure a solução."), _("Compare com o 48215.")]
-        icone = "predio"
-        if desde == 6:
-            sgc.update(selo=_("Cópia de teste"), acoes=("consultar", "resolver"),
-                       mudanca=_("Esta cópia guarda a regra antiga do SGC."),
-                       pendencia=_("Dá para fechar um chamado sem dizer o que foi feito."))
-            icone = "frasco"
-            dicas = [_("Escreva três espaços e resolva o 48213."), _("Deixe o prazo de 72 h passar e abra o 48215."),
-                     _("Repita os mesmos toques no Compasso.")]
-        elif desde == 8:
-            sgc["pendencia"] = _("A carga dos chamados antigos foi desfeita e remarcada.")
-            dicas = [_("Abra o 48213 e leia a solução."), _("Reabra pelo Compasso e volte aqui.")]
+        # O registro oficial só muda quando a história implanta o Compasso.
+        registro = fase if desde == 8 else rw_fase_produto("corporativo", 1)
+        oficial = dict(fase, lugar="sgc", selo=_("Em uso desde 2008"), acoes=("consultar",), patch=None, autor=NOME_CO_LEGADO,
+                       mudanca=_("O SGC continua sendo o registro oficial dos chamados."),
+                       pendencia=_("A carga dos chamados antigos foi desfeita e remarcada.") if desde == 8 else
+                                 _("O 48213 está resolvido e a solução está em branco."))
+        dicas = {6: [_("Abra o 48213 e procure a solução."), _("Passe para o SGC de teste e tente resolver.")],
+                 8: [_("Abra o 48213 e leia a solução."), _("Reabra pelo Compasso e volte aqui.")]}.get(
+                     desde, [_("Abra o 48213 e procure a solução."), _("Compare com o 48215.")])
         # Na semana 8 os dois sistemas mostram o mesmo chamado: o que se faz num aparece no outro.
-        return [app_lado("compasso" if desde == 8 else "sgc", _("SGC"), _("O registro oficial dos chamados") if desde != 6 else _("SGC com a regra antiga"),
-                         icone, sgc, app_co_inicio(fase["sgc"], fase["senha"]), dicas)]
+        lados = [app_lado("compasso" if desde == 8 else "sgc", _("SGC em uso"), _("O registro oficial dos chamados"),
+                          "predio", oficial, app_co_inicio(registro["sgc"], registro["senha"]), dicas)]
+        if desde == 6:
+            teste = dict(oficial, selo=_("Cópia de teste"), acoes=("consultar", "resolver"),
+                         mudanca=_("Esta cópia guarda a regra antiga do SGC."),
+                         pendencia=_("Dá para fechar um chamado sem dizer o que foi feito."))
+            lados.append(app_lado("teste", _("SGC de teste"), _("Cópia de teste, com a regra antiga"), "frasco", teste,
+                                  app_co_inicio(fase["sgc"], fase["senha"]),
+                                  [_("Escreva três espaços e resolva o 48213."),
+                                   _("Deixe o prazo de 72 h passar e abra o 48215."),
+                                   _("Repita os mesmos toques no Compasso.")]))
+        return lados
 
     def app_co_operar(uso, fase, acao, valor=None):
-        uso["aviso"] = None
-        chamado = uso["chamados"].get(uso["numero"])
+        onde = uso["onde"][fase["lugar"]]
+        onde["aviso"] = None
+        chamado = uso["chamados"].get(onde["numero"])
         regra = fase.get("patch") == "atomico" or fase["desde"] == 8
         if acao == "chamado":
-            uso.update(numero=valor, texto="", sgc=False, motivo=False)
+            onde.update(numero=valor, sgc=False, motivo=False)
         elif acao == "texto":
-            uso["texto"] = {"espacos": "   ", "ok": "ok"}.get(valor) or (
-                _("VPN configurada; confira a conexão na subestação.") if uso["numero"] == "48213" else
+            chamado["rascunho"] = {"espacos": "   ", "ok": "ok"}.get(valor) or (
+                _("VPN configurada; confira a conexão na subestação.") if onde["numero"] == "48213" else
                 _("Senha redefinida. A pessoa já entrou no sistema."))
         elif acao == "resolver":
-            if regra and not uso["texto"].strip():
-                uso["aviso"] = "recusado"
+            if regra and not chamado["rascunho"].strip():
+                onde["aviso"] = "recusado"
             else:
-                chamado.update(estado=_("Resolvido"), solucao=uso["texto"].strip(), atendente=NOME_CO_DEV)
-                uso.update(texto="", aviso="resolvido")
+                chamado.update(estado=_("Resolvido"), solucao=chamado["rascunho"].strip(), atendente=NOME_CO_DEV, rascunho="")
+                onde["aviso"] = "resolvido"
         elif acao == "prazo":
             senha = uso["chamados"]["48215"]
             if senha["estado"] == _("Resolvido"):
                 return False
             senha.update(estado=_("Resolvido"), solucao=fase["senha"]["motivo"] if regra else "",
-                         atendente=fase["senha"]["autor"] if regra else "")
-            uso["aviso"] = "prazo_vpn" if uso["numero"] == "48213" and chamado["estado"] != _("Resolvido") else "prazo"
+                         atendente=fase["senha"]["autor"] if regra else "", rascunho="")
+            uso["horas"] = fase["senha"]["horas"]
+            onde["aviso"] = "prazo_vpn" if onde["numero"] == "48213" and chamado["estado"] != _("Resolvido") else "prazo"
         elif acao == "sgc":
-            uso["sgc"] = not uso["sgc"]
+            onde["sgc"] = not onde["sgc"]
         elif acao == "reabrir":
             if "reabrir" in fase["acoes"]:
-                uso["motivo"] = True
+                onde["motivo"] = True
             else:
-                uso["aviso"] = "sem_reabrir"
+                onde["aviso"] = "sem_reabrir"
         elif acao == "desistir":
-            uso["motivo"] = False
+            onde["motivo"] = False
         elif acao == "enviar":
             chamado.update(estado=_("Em atendimento"), reaberto=co_consulta_wellington()["historico"][1]["motivo"])
-            uso.update(motivo=False, aviso="reaberto")
+            onde.update(motivo=False, aviso="reaberto")
         return True
 
-    def app_co_aviso(uso):
+    def app_co_aviso(onde):
         return {
             None: "",
             "recusado": _("Não fechou. Descreva o que foi feito."),
@@ -100,13 +110,12 @@ init python:
             "prazo_vpn": _("O prazo fechou o 48215. Este, de VPN, continua aberto."),
             "sem_reabrir": _("Reabrir ainda não funciona no protótipo."),
             "reaberto": _("Reaberto. O motivo foi para a central."),
-        }[uso["aviso"]]
+        }[onde["aviso"]]
 
-    def app_co_escrito(uso):
-        """Mostra os espaços que a pessoa digitou, que de outro jeito não aparecem."""
-        if uso["texto"] and not uso["texto"].strip():
-            return __("(só três espaços)")
-        return __(uso["texto"])
+    def app_co_escrito(chamado):
+        """O rascunho da central. Mostra até os espaços, que de outro jeito não aparecem."""
+        texto = chamado["rascunho"]
+        return __("(só três espaços)") if texto and not texto.strip() else __(texto)
 
 
 style app_co_cartao is frame:
@@ -145,8 +154,8 @@ screen app_sgc(aparelho="notebook"):
 
 screen app_co_controles(vista, tam, realce):
     $ fase, uso = vista["fase"], vista["uso"]
-    if fase["desde"] == 6 and vista["aparelho"] == "notebook":
-        text _("48215, sem retorno há 71 h") style "app_painel_texto" size tam color realce
+    if fase["desde"] == 6 and "resolver" in fase["acoes"] and vista["aparelho"] == "notebook":
+        text __("48215, sem retorno há {n} h").format(n=uso["horas"]) style "app_painel_texto" size tam color realce
         textbutton _("Chegar a 72 h"):
             style "app_chip"
             text_size tam
@@ -176,7 +185,8 @@ screen app_co_resolver(vista, tam, claro, forte):
 screen app_compasso(vista, tam):
     $ uso, fase, celular = vista["uso"], vista["fase"], vista["aparelho"] == "celular"
     $ largura = 612 if celular else 1118
-    $ chamado = uso["chamados"].get(uso["numero"])
+    $ onde = uso["onde"][fase["lugar"]]
+    $ chamado = uso["chamados"].get(onde["numero"])
     vbox:
         viewport:
             xysize (largura, 858 if celular else 640)
@@ -203,9 +213,9 @@ screen app_compasso(vista, tam):
                                 spacing 4
                                 text (numero + "  " + __(c["titulo"])) style "compasso_texto" size tam bold True
                                 text c["estado"] style "compasso_texto" size tam
-                elif uso["sgc"]:
+                elif onde["sgc"]:
                     use app_co_no_sgc(vista, tam, chamado)
-                elif uso["motivo"]:
+                elif onde["motivo"]:
                     text _("Por que reabrir o 48213?") style "compasso_titulo" size (tam + 2)
                     frame:
                         style "app_co_cartao"
@@ -222,7 +232,7 @@ screen app_compasso(vista, tam):
                         action app_toque(vista, app_co_operar, "desistir")
                 else:
                     use app_co_chamado(vista, tam, chamado)
-                if chamado and not uso["sgc"] and not uso["motivo"]:
+                if chamado and not onde["sgc"] and not onde["motivo"]:
                     textbutton _("Ver os chamados"):
                         style "app_co_claro"
                         text_size tam
@@ -230,12 +240,13 @@ screen app_compasso(vista, tam):
                         action app_toque(vista, app_co_operar, "chamado", None)
 
 screen app_co_chamado(vista, tam, chamado):
-    $ uso, fase, celular = vista["uso"], vista["fase"], vista["aparelho"] == "celular"
+    $ fase, celular = vista["fase"], vista["aparelho"] == "celular"
+    $ onde = vista["uso"]["onde"][fase["lugar"]]
     $ aberto = chamado["estado"] != _("Resolvido")
-    $ escrito = app_co_escrito(uso)
-    $ aviso = app_co_aviso(uso)
+    $ escrito = "" if celular else app_co_escrito(chamado)
+    $ aviso = app_co_aviso(onde)
     $ leitura = fase["vpn"]["leitura"]
-    use produto_destaque("corporativo", uso["numero"] + "  " + __(chamado["titulo"]), chamado["estado"], tam)
+    use produto_destaque("corporativo", onde["numero"] + "  " + __(chamado["titulo"]), chamado["estado"], tam)
     frame:
         style "app_co_cartao"
         vbox:
@@ -268,14 +279,14 @@ screen app_co_chamado(vista, tam, chamado):
         spacing 12
         box_wrap True
         box_wrap_spacing 10
-        if not aberto and uso["numero"] == "48213" and fase["desde"] in (3, 8):
+        if not aberto and onde["numero"] == "48213" and fase["desde"] in (3, 8):
             textbutton _("Reabrir chamado"):
                 style "compasso_principal"
                 text_size tam
                 id "app_reabrir"
                 action app_toque(vista, app_co_operar, "reabrir")
         if fase["desde"] != 1:
-            textbutton _("Ver no SGC"):
+            textbutton (_("Ver no SGC de teste") if fase["desde"] == 6 else _("Ver no SGC")):
                 style "app_co_claro"
                 text_size tam
                 id "app_ver_sgc"
@@ -291,9 +302,15 @@ screen app_co_chamado(vista, tam, chamado):
 
 screen app_co_no_sgc(vista, tam, chamado):
     # Só no protótipo da semana 3 o registro real difere do que o Compasso mostra.
-    $ real = vista["fase"]["sgc"] if vista["fase"]["desde"] == 3 and vista["uso"]["numero"] == "48213" else chamado
-    text _("O mesmo chamado, no SGC") style "compasso_titulo" size (tam + 2)
-    for rotulo, valor in ((_("Número"), vista["uso"]["numero"]), (_("Situação"), real["estado"]),
+    $ fase = vista["fase"]
+    $ numero = vista["uso"]["onde"][fase["lugar"]]["numero"]
+    $ real = fase["sgc"] if fase["desde"] == 3 and numero == "48213" else chamado
+    if fase["desde"] == 6:
+        text _("O mesmo chamado, no SGC de teste") style "compasso_titulo" size (tam + 2)
+        text _("Esta cópia é só da equipe. O SGC em uso não muda.") style "compasso_texto" size tam
+    else:
+        text _("O mesmo chamado, no SGC") style "compasso_titulo" size (tam + 2)
+    for rotulo, valor in ((_("Número"), numero), (_("Situação"), real["estado"]),
                           (_("Solução"), real["solucao"] or _("em branco")), (_("Motivo da reabertura"), real.get("reaberto"))):
         if valor:
             frame:
@@ -309,8 +326,9 @@ screen app_co_no_sgc(vista, tam, chamado):
 
 screen app_sgc_janela(vista, tam):
     $ uso, fase = vista["uso"], vista["fase"]
-    $ chamado = uso["chamados"].get(uso["numero"])
-    $ aviso = app_co_aviso(uso)
+    $ onde = uso["onde"][fase["lugar"]]
+    $ chamado = uso["chamados"].get(onde["numero"])
+    $ aviso = app_co_aviso(onde)
     frame:
         background Solid("#d9d9d9")
         padding (0, 0)
@@ -345,7 +363,7 @@ screen app_sgc_janela(vista, tam):
                     null height 2
                     vbox:
                         for numero, c in uso["chamados"].items():
-                            $ on = numero == uso["numero"]
+                            $ on = numero == onde["numero"]
                             button:
                                 style "app_sgc_botao"
                                 background Solid("#24548f" if on else "#ffffff")
@@ -369,7 +387,7 @@ screen app_sgc_janela(vista, tam):
                                     vbox:
                                         text rotulo style "app_sgc_texto" size (tam - 4)
                                         text valor style "app_sgc_texto" size (tam - 1)
-                        use app_sgc_campo(_("Solução"), chamado["solucao"] or app_co_escrito(uso), tam)
+                        use app_sgc_campo(_("Solução"), chamado["solucao"] or app_co_escrito(chamado), tam)
                         if chamado["reaberto"]:
                             use app_sgc_campo(_("Reaberto, motivo"), chamado["reaberto"], tam)
                         if "resolver" in fase["acoes"] and chamado["estado"] != _("Resolvido"):

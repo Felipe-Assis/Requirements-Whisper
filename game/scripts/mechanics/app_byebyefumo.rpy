@@ -10,19 +10,24 @@ define APP_SA_CAMPOS = {
 define APP_SA_LINHAS = (("nome", "mae"), ("nascimento", "documento"), ("cigarros", "anos", "tentativas"))
 
 init python:
-    def app_sa_valor(ficha, campo):
-        valor = ficha[campo]
+    def app_sa_valor(campos, campo, cortadas=()):
+        """A resposta fica guardada como foi dada. A frase, no idioma de agora, só existe na tela."""
+        valor = campos.get(campo)
+        if not valor:
+            return ""
         if campo == "anos":
-            return __("{n} anos").format(n=valor)
-        if campo == "tentativas":
-            return __("{n} vezes").format(n=valor)
-        return str(valor)
+            texto = __("{n} anos").format(n=valor)
+        elif campo == "tentativas":
+            texto = __("{n} vezes").format(n=valor)
+        else:
+            texto = __(str(valor))
+        return texto[:max(1, len(texto) // 2)] if campo in cortadas else texto
 
     def app_sa_inicio(fase, cheia=False):
         guardada = None
         if cheia:
-            guardada = {c: app_sa_valor(fase["ficha"], c) for c in APP_SA_CAMPOS if c != "documento"}
-        return dict(tela="lista", campos={}, guardada=guardada, ultimo=None, erros=[], aviso=None,
+            guardada = {c: fase["ficha"][c] for c in APP_SA_CAMPOS if c != "documento"}
+        return dict(tela="lista", campos={}, guardada=guardada, ultimo=None, cortadas=[], erros=[], aviso=None,
                     situacao=("provisoria" if fase["provisorio"] else "rascunho") if cheia else None,
                     travou=False, indevida=False)
 
@@ -80,6 +85,8 @@ init python:
             return False
         uso["aviso"] = None
         campos = uso["campos"]
+        tocados = {"campo": [valor], "repetido": ["documento"],
+                   "preencher": [c for c in APP_SA_CAMPOS if c != "documento"]}.get(acao, [])
         if acao == "abrir":
             uso["campos"] = dict(uso["guardada"]) if uso["guardada"] and not fase["legado"] else {}
             uso.update(tela="ficha", erros=[],
@@ -87,24 +94,23 @@ init python:
         elif acao == "lista":
             uso.update(tela="lista", erros=[])
         elif acao == "campo":
-            inteiro = fase.get("documento_demo") if valor == "documento" else app_sa_valor(fase["ficha"], valor)
+            inteiro = fase.get("documento_demo") if valor == "documento" else fase["ficha"][valor]
             if not inteiro and not campos.get(valor):
                 uso["aviso"] = "nao_trouxe"
-            elif campos.get(valor) == inteiro or not inteiro:
+            elif not inteiro or (campos.get(valor) == inteiro and valor not in uso["cortadas"]):
                 del campos[valor]
             else:
                 campos[valor] = inteiro
         elif acao == "repetido":
             campos["documento"] = "DEMO-001"
         elif acao == "preencher":
-            campos.update({c: app_sa_valor(fase["ficha"], c) for c in APP_SA_CAMPOS if c != "documento"})
+            campos.update({c: fase["ficha"][c] for c in tocados})
         elif acao == "queda":
             if fase["rascunho"]:
                 # H11: na semana 7, a última resposta volta cortada.
                 cortada = fase["semana"] == 7 and uso["ultimo"] in campos
-                if cortada:
-                    texto = uso["guardada"][uso["ultimo"]]
-                    uso["guardada"][uso["ultimo"]] = texto[:max(1, len(texto) // 2)]
+                if cortada and uso["ultimo"] not in uso["cortadas"]:
+                    uso["cortadas"].append(uso["ultimo"])
                 uso.update(tela="lista", campos={}, aviso="guardou_cortado" if cortada else "guardou")
             else:
                 uso.update(campos={}, aviso="em_branco")
@@ -114,9 +120,11 @@ init python:
         elif acao == "buscar":
             uso["travou"] = bool(fase.get("trava"))
             uso["aviso"] = None if uso["travou"] else "achou" if uso["guardada"] else "nao_achou"
-        if acao in ("campo", "repetido", "preencher"):
-            uso["erros"] = [e for e in uso["erros"] if e not in campos]
-            uso["ultimo"] = {"campo": valor, "repetido": "documento", "preencher": "tentativas"}[acao]
+        if tocados:
+            # Responder de novo é o que confirma a resposta que voltou cortada.
+            uso["cortadas"] = [c for c in uso["cortadas"] if c not in tocados]
+            uso["erros"] = [e for e in uso["erros"] if e not in campos or e in uso["cortadas"]]
+            uso["ultimo"] = tocados[-1]
             if fase["rascunho"]:
                 uso.update(guardada=dict(campos), situacao="rascunho")
         return True
@@ -125,7 +133,9 @@ init python:
         campos = uso["campos"]
         faltam = [c for c, (nome, pede) in APP_SA_CAMPOS.items() if pede and not campos.get(c)]
         recusa = None
-        if not fase["legado"] and campos.get("documento") == "DEMO-001":
+        if uso["cortadas"]:
+            faltam, recusa = list(uso["cortadas"]), "conferir"
+        elif not fase["legado"] and campos.get("documento") == "DEMO-001":
             faltam, recusa = ["documento"], "repetido"
         elif not faltam or (faltam == ["documento"] and fase["provisorio"] and not fase["legado"]):
             uso.update(guardada=dict(campos), situacao="provisoria" if faltam else "completa", tela="lista",
@@ -152,6 +162,7 @@ init python:
             "guardou": _("A conexão voltou. O que foi digitado ficou guardado."),
             "guardou_cortado": _("A conexão voltou. Confira a última resposta, que veio cortada."),
             "em_branco": _("A conexão voltou. A ficha recarregou em branco."),
+            "conferir": _("Não salvou. Toque na resposta cortada e responda de novo."),
             "nao_salvou": _("Não foi possível salvar. Preencha os campos obrigatórios."),
             "repetido": _("Recusado: esse documento já é da Pessoa Alfa (fictícia)."),
             "sem_resposta": _("Pendente: confirmar com a clínica como registrar sem CPF."),
@@ -295,14 +306,15 @@ screen app_sa_ficha(vista, tam, largura):
                 spacing 12
                 for campo in linha:
                     $ nome, pede = APP_SA_CAMPOS[campo]
-                    $ valor = uso["campos"].get(campo, "")
+                    $ valor = app_sa_valor(uso["campos"], campo, uso["cortadas"])
                     $ erro = campo in uso["erros"]
+                    $ cortada = campo in uso["cortadas"]
                     $ marca = pede and not legado
                     button:
                         style "app_sa_campo"
                         id "app_campo_" + campo
                         xsize um
-                        alt (__(nome) + (", " + __("obrigatório") if marca else "") + ": " + (valor or __("vazio")))
+                        alt (__(nome) + (", " + __("obrigatório") if marca else "") + ": " + (valor or __("vazio")) + (", " + __("cortada") if cortada else ""))
                         action app_toque(vista, app_sa_operar, "campo", campo)
                         vbox:
                             spacing 2
@@ -311,13 +323,17 @@ screen app_sa_ficha(vista, tam, largura):
                                 text nome style "byebyefumo_texto" size (tam - 2)
                                 if marca:
                                     text "*" style "byebyefumo_texto" color "#a3172b" bold True size (tam - 2)
-                                if erro:
+                                if erro and not cortada:
                                     text (_("repetido") if uso["aviso"] == "repetido" else _("falta")) style "byebyefumo_texto" color "#a3172b" bold True size (tam - 2)
                             frame:
                                 background (pal_caixa("#ffffff", "#a3172b", 4) if erro else pal_caixa("#ffffff", "#6c7c8d", 2))
                                 padding (12, 7)
                                 xfill True
-                                text (valor or "—") style "byebyefumo_texto" size tam
+                                hbox:
+                                    spacing 12
+                                    text (valor or "—") style "byebyefumo_texto" size tam
+                                    if cortada:
+                                        text _("cortada") style "byebyefumo_texto" color "#a3172b" bold True size (tam - 2) yalign 0.5
 
 screen app_sa_velho(vista, tam):
     $ uso = vista["uso"]
@@ -468,7 +484,7 @@ screen app_sa_novo(vista, tam):
                     elif guardada:
                         use produto_destaque("saude", {"completa": _("Completo"), "provisoria": _("Provisório, falta o CPF"),
                                                        "rascunho": _("Rascunho")}[uso["situacao"]],
-                                             guardada.get("nome") or _("Sem nome"), tam)
+                                             app_sa_valor(guardada, "nome", uso["cortadas"]) or _("Sem nome"), tam)
                     else:
                         text _("Nenhuma ficha aberta.") style "byebyefumo_texto" size tam
                     if uso["indevida"]:
