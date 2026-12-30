@@ -386,13 +386,14 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | Encaixe (D13) | pronto, em revisão pelo Astra | `ef0ca29d` a `e4003554` | lint, 24 suítes e `tools/test_encaixe.py` | posição do Kauã na praça; conflito com a 1C em `st_02` e `st_15` |
 | 1A | em andamento, base corrigida após a revisão | até `d7398adc` | piloto do Mercado aprovado no visual | enquadramento da chegada ao prédio da equipe; pular a partir da segunda vez; demais fachadas (M08) |
 | 1B | estilos, pausa, J10 e Preferências na main; Salvar, Carregar e retomada em andamento | junções `6db0c62b` e `c3b10941` | lint e suítes a cada junção | marca de escolhido; revisão Astra da frente inteira |
-| 1C | em andamento | ferramenta em `2381dae6` a `17627f4a` | 4.595 falas prontas para aplicar | H01, H02, H03 e H13; depois os 11 lotes; 252 traduções a rever |
+| 1C | primeiro ponto em revisão | `4ed88ad0` | lint, rotas, testes Python, áudio e 22 percursos | revisão Astra em duas partes; depois finais, imagens de semana, hora do céu e tradução |
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | em andamento | | | |
 | 1E | luz na main; sombra e nitidez em revisão pelo Opus | luz `dd0279c4`, junção `08c9d999`; sombra `c80b1206` e `1137cfa1`; nitidez `2f627447` | lint, `evo_luz`, `evo_sombra`, `evo_sombra_fluxo`, vizinhas | medir os pés de novo e conferir apoios depois do Encaixe |
 | 1F | pronta e revisada pelo Opus | `020daf47` | `evo_emotes` 28, `evo_emotes_encaixe`, `emotes_personagens` 27 | aplicar os textos da 1C por ID; três do celular com a 2A |
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
 | 1H | pronta em onze cenas | `da8d853b` | lint, 90 casos, onze chamadas conferidas sobre a 1C, onze pranchas aceitas pela coordenação | aplicar o patch com a 1C |
+| Fonte (D14) | estudo em andamento | | | página para o dono votar; Opus nas telas, personas às cegas, Astra como segunda opinião |
 | 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
 | Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
 | Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |

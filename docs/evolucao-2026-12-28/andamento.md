@@ -56,7 +56,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P02 | Sombra projetada | Em revisão | ajuste para a web feito |
 | P03 | Objetos pequenos na aproximação | Sendo feito | prontos em onze cenas; entram junto com os textos da 1C |
 | P05 | Emotes sem rosto | Em revisão | aplicar depois das falas e do encaixe |
-| D13 | Personagens que não encaixam | Em revisão | juntar com os textos da 1C |
+| D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |
+| D14 | Fonte padrão do jogo | Em estudo | página para o dono votar |
 
 ## História e falas
 

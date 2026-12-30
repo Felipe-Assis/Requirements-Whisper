@@ -49,6 +49,10 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Faixa da feira.** O texto vem da camada `servico_local` e já aparece na cena; a prova antiga mostrava só o fundo.
 - [ ] **Hora do céu (1C, segundo lote).** A história se passa em janeiro e fevereiro; no Rio escurece perto das 19h. Regra e faixas em [consistencia.md](consistencia.md). Terraço da Startup às 18:00 com noite fechada é erro certo; a lista completa vem no `consistencia-1.md`.
 
+- [ ] **Junção da 1C, ponto `4ed88ad0`.** Conflito só com o Encaixe, em `17_versoes_joice`, `18_conta_sopa`, `21_pagina_joice`, `evolucao_kaua`, `st_02` e `st_15`: pose e câmera do Encaixe, texto da 1C. Paulo (`s01`) e Edson (`s03`) já vieram na 1C.
+- [ ] **Avisos sobre artefatos (1B).** Passam a esperar em onze cenas com artefato na tela e na pausa dramática. O rosto da mentora em `co_18:351` ficou como está: o cartão não cabe acima dele.
+- [ ] **Fonte (D14).** Depois do voto, trocar em `gui.rpy`, `screens.rpy`, joguinhos e cartazes, e medir de novo os textos em Texto maior nas telas novas.
+
 ## Chuva e horários
 
 - [ ] **1A, arte:** `bg transito_noite` é pintado com chuva e aparece em sextas secas. Fazer a versão seca.

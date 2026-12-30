@@ -466,3 +466,9 @@ Respostas à página [para-aprovar-2.html](para-aprovar-2.html):
 ## Guia visual, 30/12/2026
 
 “O Guia visual ainda vai ser atualizado no final, certo? Vi que faltam as atualziacoes do smartphone, notebook, etc. Coisas q vc ainda esta fazendo. Deixe agendado”. Lista e datas por onda em [guia-visual.md](achados/implementacao/guia-visual.md).
+
+## Fonte do jogo, 30/12/2026
+
+“E acho que mais uma coisa que precisa ser revista é a fonte padrão utilizada ao longo do jogo, voce pode debater com os agentes e personas e sugerir algumas ideias e montar um html para eu aprovar”.
+
+**Como a coordenação leu.** Estudo com telas reais: a fonte atual e quatro conjuntos, avaliados às cegas pelas personas e por outro modelo. Nada muda no jogo antes do voto. A letra do nome dos lugares (M09) continua como está e serve de referência.
