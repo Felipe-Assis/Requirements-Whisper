@@ -165,4 +165,4 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] Depois de 2A e 1F na main, todas as frentes abertas trazem a main, para os testes mostrarem a conversa e os sinais novos.
 - [ ] No fim da onda 1, uma busca confirma que não sobrou carinha antiga, tela antiga de conversa nem função retirada em uso.
 - [ ] **Sinais (1F), `c85fcfd5`: liberado na releitura.** Na junção, ligar as medidas à pose da cena e medir de novo as falas 19 e 88.
-- [ ] **Bancadas (1D), `b277d0ae`:** seis ajustes e a leitura em voz alta corrigidos; em releitura.
+- [ ] **Bancadas (1D), `b277d0ae`: liberada na releitura.** Junta a main e a 1C na própria branch e entra logo depois das falas.
