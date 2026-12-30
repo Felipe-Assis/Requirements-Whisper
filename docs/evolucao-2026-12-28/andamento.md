@@ -29,14 +29,14 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C04 | Mensagens que chegam sozinhas | Pendente | 2C |
 | C05 | Mapa em tela cheia no celular | Sendo feito | 2A |
 | C06 | GranaGo no seu celular, com o Rafa | Pendente | 3A |
-| C07 | Aplicativo da empresa que evolui | Em revisão | aplicativos prontos na 2D (`0afcb0d7`), Astra revisa; falta a história chamar cada um |
+| C07 | Aplicativo da empresa que evolui | Na main, em `df8573a6` | a história já publica os três; falta conferir com o celular e o notebook novos |
 | C08 | O aplicativo da outra rota | Pendente | 3E |
 | C09 | Outros aplicativos da história | Sendo feito | tabela de quando aparecem; telas na 2E |
 | C10 | Notebook como mesa | Sendo feito | 2B |
 | C11 | O que vive em cada aparelho | Sendo feito | telas na 2A e 2B |
 | C12 | Linha embaixo do nome, mural e fotos do grupo | Sendo feito | 2A e 2C |
 | C13 | Aonde eu vou agora? | Sendo feito | 2A |
-| C14 | Câmera em Fotos, filtros e álbum | Sendo feito | ajustes da revisão; tentar voltar a 24 fotos |
+| C14 | Câmera em Fotos, filtros e álbum | Na main, em `e7d325a2` | 24 fotos no álbum; mostrar a mais gente espera o voto do dono |
 | C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
 | C16 | Tempo do jogo numa tabela | Sendo feito | celular e mapa na 2A |
 | C17 | Frescobol e Xô, Pombo! | Base pronta | ícone na 2A, convites após a 2C |

@@ -208,6 +208,7 @@ label co_18_implantacao_avaliacao:
         "{i}Passo seis: às 3h52, o Compasso é ligado para a central e para o piloto da equipe do [NOME_CO_SOLICITANTE]. A liberação para todos fica para a janela seguinte, como combinado.{/i}"
     else:
         "{i}Passo seis: às 3h52, o Compasso é ligado para todos os funcionários do Grupo Vértice.{/i}"
+    $ rw_app_apresentar("implantacao_compasso", "corporativo", 8)
 
     $ telas_etapa = "janela_ligado"
     $ set_time(4, 15)

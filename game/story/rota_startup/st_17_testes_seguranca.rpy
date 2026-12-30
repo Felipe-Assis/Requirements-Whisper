@@ -297,6 +297,7 @@ label st_17_testes_seguranca:
 
     $ telas_etapa = "teste"
     call st_17_envio_quinta from _st17_envio_quinta
+    $ st_enviar_revisao()
 
     show ultima_imagem st_7
     with dissolve
