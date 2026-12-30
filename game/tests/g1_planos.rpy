@@ -59,7 +59,7 @@ testsuite g1_planos:
             ("favor_historia_concurso_joice", "preparar", 4, "favor_mercado_atelie", 15, "Quero levar aquela", "atelie_livre", ("joice", "concurso_objeto")),
             ("favor_historia_concurso_joice", "relato", 8, "campus_sala", 19, "Levei os dois desenhos", "campus_sala_quadro_noite", ("joice",)),
             ("favor_historia_concurso_joice", "continuidade", 8, "favor_mercado_atelie", 19, "Olha como a dobra", "atelie_mesa_noite", ("joice", "favor_nina")),
-            ("favor_historia_campus_avesso", "preparar", 4, "campus_sala", 15, "Agora sim o cartaz", "campus_sala_quadro", ("joice",)),
+            ("favor_historia_campus_avesso", "preparar", 4, "campus_sala", 15, "Pronto, agora o cartaz", "campus_sala_quadro", ("joice",)),
             ("favor_historia_campus_avesso", "evento", 6, "campus_sala", 15, "Olha só, decoraram", "favor_praca_tarde", ("joice", "g1_folhas")),
             ("favor_historia_foto_joice", "preparar", 5, "favor_orla", 15, "Eu queria uma foto minha", "favor_orla_tarde", ("joice",)),
             ("favor_historia_foto_joice", "continuidade", 7, "campus_sala", 15, "Foi tão bom sair sem", "campus_sala_quadro", ("joice",)),
