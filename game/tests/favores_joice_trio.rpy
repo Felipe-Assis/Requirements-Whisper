@@ -167,9 +167,9 @@ testsuite favores_joice_trio:
             ("plaquinha", "preparar", 4, "Pingo, um telefone", "gravar", "minimo", "E atrás vai um código"),
             ("plaquinha", "preparar", 4, "Tudo o que está na lista", "gravar", "tudo", "E atrás vai um código"),
             ("plaquinha", "preparar", 4, "Só um código QR", "gravar", "qr", "E atrás vai um código"),
-            ("plaquinha", "retorno", 5, "Fixar um endereço", "endereco", "fixo", "Eu regravo o verso"),
-            ("plaquinha", "retorno", 5, "Gravar outra plaquinha", "endereco", "regravar", "Eu regravo o verso"),
-            ("plaquinha", "retorno", 5, "Combinar que ninguém", "endereco", "congelar", "Eu regravo o verso"),
+            ("plaquinha", "retorno", 5, "Fixar um endereço", "endereco", "fixo", "Só o verso dá pra regravar"),
+            ("plaquinha", "retorno", 5, "Gravar outra plaquinha", "endereco", "regravar", "Só o verso dá pra regravar"),
+            ("plaquinha", "retorno", 5, "Combinar que ninguém", "endereco", "congelar", "Só o verso dá pra regravar"),
         ]
         $ rw_tr_texto, rw_tr_chave, rw_tr_valor, rw_tr_fala = caso[3:]
         $ rw_tr_montar(*caso[:3])
