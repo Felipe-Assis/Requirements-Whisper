@@ -68,7 +68,7 @@ init 8 python:
         if favor_historia_valor("versoes_joice", "rotina") == "dia":
             junta(__("Sexta, depois do almoço"), __("Cópia dos arquivos da {nome}").format(nome=im_nome("joice")), __("Lembrete que vocês combinaram."))
         for favor in favores_lista_dados():
-            onde = None if favor.get("concluido") else favor_aonde(favor["id"])
+            onde = favor_aonde(favor["id"])
             if onde and onde["aberta"]:
                 junta(__("Até a semana {n}").format(n=onde["ate"]) if onde["ate"] > semana else __("Só até esta semana"), onde["etapa"], __(favor["titulo"]))
         if favor_historia_valor("varal_chuva", "etapa_posterior") == "pendente":

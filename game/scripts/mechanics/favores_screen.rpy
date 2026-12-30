@@ -61,22 +61,22 @@ screen favor_concluido_aviso(favor_id):
         timer 4.0 action Hide("favor_concluido_aviso")
 
 init 7 python:
+    # Faltas que ainda se resolvem dentro do prazo: a etapa continua no cartão, com o motivo.
+    FAVOR_FALTAS_PASSAGEIRAS = (None, "bloco", "joice", "encontros", "joice_semana_6")
+
     def favor_proxima(favor_id):
-        """A primeira etapa que ainda falta, sem adiantar o que a história não contou."""
+        """A primeira etapa que ainda pode abrir, desta semana em diante, pela mesma regra do mapa."""
         if favor_id not in FAVORES_HISTORIAS:
             return None
-        registro = _favor_ler(favor_id)
         semana = max(1, store.im_semana_atual or cel_semana())
         for etapa in favor_etapas_ids(favor_id):
-            if etapa in registro["etapas"] or etapa == "relato" or etapa.startswith("filme_"):
-                continue
-            if etapa == "continuidade" and registro["escolhas"].get("acesso") is not True:
+            if etapa.startswith("filme_"):
                 continue
             a = favor_alvo("%s:%s" % (favor_id, etapa))
-            if a and semana <= favor_etapa_info(a)["semana_max"]:
-                anterior = _favor_anterior(favor_id, etapa)
-                # Se o passo de antes se perdeu, não há para onde mandar a pessoa.
-                return a if not anterior or anterior in registro["etapas"] or "relato" in registro["etapas"] else None
+            info = favor_etapa_info(a)
+            if any(favor_etapa_bloqueio(a, s) in FAVOR_FALTAS_PASSAGEIRAS
+                   for s in range(max(semana, info["semana_min"]), info["semana_max"] + 1)):
+                return a
         return None
 
     def _favor_prazo_texto(info, semana):
@@ -164,6 +164,8 @@ screen favor_proximo_passo(favor_id, tamanho, pequeno):
                             text onde["sala"] style "nb_documento_texto" size pequeno bold True substitute False
                             text onde["quando"] style "nb_documento_texto" size pequeno substitute False
                             text onde["custo"] style "nb_documento_meta" size pequeno substitute False
+                            if onde["motivo"]:
+                                text onde["motivo"] style "nb_documento_texto" size pequeno bold True id ("favor_motivo_" + favor_id) substitute False
                 for nome, dono in devolver:
                     text __("O que ficou comigo: {nome}, de {dono}.").format(nome=nome, dono=dono) style "nb_documento_texto" size pequeno substitute False
                 if onde:
