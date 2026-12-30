@@ -140,7 +140,7 @@ testsuite tutorial_preferencias:
         pause until screen "main_menu"
 
     testcase menu_inicial_mostra_o_botao_desativado:
-        run ShowMenu("preferences")
+        run ShowMenu("preferences", pagina="salvar")
         pause until screen "preferences"
         assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is not None
         assert eval not renpy.get_widget("preferences", "pref_rever_guia", base=True).is_sensitive()
@@ -151,12 +151,9 @@ testsuite tutorial_preferencias:
         pause until screen "say"
         $ add_to_inventory("mochila")
         $ renpy._rw_tut_antes = rw_tutorial_estado()
-        run ShowMenu("preferences")
+        run ShowMenu("preferences", pagina="salvar")
         pause until screen "preferences"
         assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True).is_sensitive()
-        # O botão fica abaixo da dobra das Preferências.
-        scroll amount 10 pos (1400, 500)
-        pause 0.3
         click id "pref_rever_guia"
         pause until screen "tutorial_passo"
         assert eval renpy.get_screen("tutorial_passo").scope["rever"]

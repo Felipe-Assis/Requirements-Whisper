@@ -64,11 +64,133 @@
   ],
   "cenas": [
     {
+      "id": "joice-comeco",
+      "titulo": "Uma mensagem antes das vagas",
+      "texto": [
+        "Vocês já se conhecem do campus. No primeiro dia, antes de você escolher uma vaga, ela manda a foto de um caderno cheio de recortes e um áudio curto.",
+        "Dá para ouvir na hora ou deixar para depois. O campus continua sendo um lugar para conversar quando houver tempo."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/joice_abertura.png",
+          "legenda": "O áudio dela chega no dia das candidaturas."
+        }
+      ]
+    },
+    {
+      "id": "joice-apagao",
+      "titulo": "A noite em que a luz acabou",
+      "texto": [
+        "Na semana 5, a chuva aperta quando você está no sofá dela. Dá para ir embora antes que piore ou esperar ali, com manta e biscoito de polvilho.",
+        "À noite a luz acaba. Vocês procuram uma vela só com a lanterna do seu celular, e ela desenha quase no escuro. No claro, apagaria os erros. Quem preferir espera a luz voltar no sofá."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/joice-1-convite-True.png",
+          "legenda": "A chuva apertou, e o convite é para esperar."
+        },
+        {
+          "quadro": "suites/joice-3-apagao.png",
+          "legenda": "Sem luz, você decide se procura a vela ou fica no sofá."
+        },
+        {
+          "quadro": "suites/joice-4-vela.png",
+          "legenda": "Com a vela acesa, a sala vira outra."
+        },
+        {
+          "quadro": "suites/joice-5-desenho.png",
+          "legenda": "A sala saiu torta, e a vela saiu bonita."
+        }
+      ]
+    },
+    {
+      "id": "joice-favores",
+      "titulo": "O que vocês fazem juntos",
+      "texto": [
+        "Joice pede ajuda com coisas dela: uma peça que precisa se mexer, uma foto em que ela apareça, um arquivo que sumiu, uma página com o nome dela.",
+        "Todos esses favores são opcionais. As conversas no celular, os encontros da semana e as histórias do estágio que você conta também aproximam vocês."
+      ],
+      "veja": [
+        [
+          "Bonita quando se move",
+          "favor-concurso_joice"
+        ],
+        [
+          "Uma foto só minha",
+          "favor-foto_joice"
+        ],
+        [
+          "Final, agora vai",
+          "favor-versoes_joice"
+        ],
+        [
+          "Uma página para os desenhos",
+          "favor-pagina_joice"
+        ]
+      ],
+      "quadros": [
+        {
+          "quadro": "guia/cenas/favor-concurso_joice-1.webp",
+          "legenda": "Bonita quando se move."
+        },
+        {
+          "quadro": "guia/cenas/favor-foto_joice-1.webp",
+          "legenda": "Uma foto só minha."
+        },
+        {
+          "quadro": "guia/cenas/favor-versoes_joice-1.webp",
+          "legenda": "Final, agora vai."
+        },
+        {
+          "quadro": "guia/cenas/favor-pagina_joice-1.webp",
+          "legenda": "Uma página para os desenhos."
+        }
+      ]
+    },
+    {
+      "id": "joice-tintas",
+      "titulo": "As tintas e a sua cor",
+      "texto": [
+        "Numa sexta, Joice chama você para salvar as tintas que estão secando. No fim, ela separa o tubo da cor que você disser e guarda no bolso.",
+        "A cor volta no encontro: é ela que decide a roupa de Joice. Quem prefere não escolher também encontra Joice, de preto."
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/ti_cor_maior.png",
+          "legenda": "Cinco cores, ou nenhuma. Ela não diz para que quer saber."
+        },
+        {
+          "quadro": "suites/lk_lembranca_amarelo.png",
+          "legenda": "Quem disse amarelo."
+        },
+        {
+          "quadro": "suites/lk_lembranca_vermelho.png",
+          "legenda": "Quem disse vermelho."
+        },
+        {
+          "quadro": "suites/lk_lembranca_azul.png",
+          "legenda": "Quem disse azul."
+        },
+        {
+          "quadro": "suites/lk_lembranca_rosa.png",
+          "legenda": "Quem disse rosa."
+        },
+        {
+          "quadro": "suites/lk_lembranca_marrom.png",
+          "legenda": "Quem disse marrom."
+        },
+        {
+          "quadro": "suites/lk_lembranca_preto.png",
+          "legenda": "Quem não escolheu."
+        }
+      ]
+    },
+    {
       "id": "joice-convite",
       "titulo": "Um convite pelo celular",
       "texto": [
-        "Com 10 de afinidade, a conversa com Joice ganha o botão do convite. Você escolhe aonde ir e o que levar. Os lugares dependem do que vocês já viveram.",
-        "Ela também decide: pode aceitar, pedir calma ou preferir a amizade. Veja o encontro em Um convite, no fim dos favores."
+        "O convite é surpresa. Quando a amizade já cresceu, a conversa com Joice ganha um botão, sem aviso e sem contagem de quanto falta. No fim da semana, o jogo também pode oferecer o encontro.",
+        "Você escolhe aonde ir, quando e o que levar. Os lugares dependem do que vocês já viveram, e nada disso muda o projeto."
       ],
       "quadros": [
         {
@@ -82,6 +204,39 @@
         {
           "quadro": "suites/nm_chat_marcado.png",
           "legenda": "Encontro marcado para o fim de semana."
+        }
+      ]
+    },
+    {
+      "id": "joice-encontro",
+      "titulo": "O encontro e o ônibus que vocês deixam passar",
+      "texto": [
+        "No encontro, ela lembra coisas que vocês viveram. No fim, você diz o que quer: namorar, marcar outro encontro ou ficar na amizade. Ela também decide, e pode pedir calma.",
+        "Se der namoro, o dia acaba no ponto. O ônibus encosta, e vocês deixam passar para ficar mais vinte minutos. Você pode pedir um beijo, chegar mais perto e esperar por ela ou ficar de mãos dadas. Nenhuma resposta tira nada.",
+        "Já em casa, você liga para ela ou deixa o celular do lado e espera a ligação."
+      ],
+      "veja": [
+        [
+          "Um convite, cena a cena",
+          "favor-convite_joice"
+        ]
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/nm_atividade_orla.png",
+          "legenda": "Na orla, quem se molhar primeiro paga o milho."
+        },
+        {
+          "quadro": "suites/nm_onibus_orla.png",
+          "legenda": "O ônibus chega cedo demais."
+        },
+        {
+          "quadro": "suites/nm_deixa_orla.png",
+          "legenda": "A escolha é sua, e dá para não ter pressa."
+        },
+        {
+          "quadro": "suites/nm_ligacao_menu_orla.png",
+          "legenda": "Em casa, o celular ainda tem assunto."
         }
       ]
     },
@@ -104,6 +259,26 @@
         {
           "quadro": "suites/nm_casal_saude_rafa.png",
           "legenda": "Rafa já estava escrevendo o discurso."
+        }
+      ]
+    },
+    {
+      "id": "joice-final",
+      "titulo": "Quando o estágio termina",
+      "texto": [
+        "Se vocês namoram, ou se a amizade ficou forte, a última cena fora do trabalho pode ser com ela. Joice guarda um lugar para você e quer ouvir como foram as oito semanas, sem resumir.",
+        "É um dos finais da vida, separado do trabalho: o namoro não vale ponto na avaliação do estágio."
+      ],
+      "veja": [
+        [
+          "Os finais",
+          "final"
+        ]
+      ],
+      "quadros": [
+        {
+          "quadro": "suites/final_joice_2.png",
+          "legenda": "Contar tudo ou começar pelo silêncio."
         }
       ]
     }

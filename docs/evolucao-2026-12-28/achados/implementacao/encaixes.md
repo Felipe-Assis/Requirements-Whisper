@@ -10,7 +10,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Web (1A e 4C).** Em `progressive_download.txt`, pôr `- image game/images/movimento/**` antes de `+ image game/**`.
 - [ ] **Folhas da prova (1C).** Em `story/favores/02_prova.rpy`, `favor_prova_mostrar_folha`: sombra curta atrás de cada folha e `TintMatrix("#e9bc97")` em `bg campus_sala_noite`. Avisado em 30/12.
 - [ ] **Encaixe e 1C.** Conflito em `favores/18_conta_sopa.rpy` e `rota_corporativo/evolucao_kaua.rpy`: pose e posição do Encaixe, texto da 1C.
-- [ ] **Guia e 1C.** As duas mexem em `tools/guia/curadoria/*.json`: texto da 1C, itens novos do guia.
+- [ ] **Guia e 1C.** O guia já está na main. Ao juntar a 1C, conciliar `tools/guia/curadoria/*.json` e gerar a página de novo.
 - [ ] **Cabeçalho "Consentimento" (depois do Encaixe).** `st_vidro_coluna` em `planos_startup.rpy`: título branco cortado.
 - [ ] **Emotes (1F, depois da 1C e do Encaixe).** Rodar [aplicar.py](entregas/1f/aplicar.py) com o [mapa](entregas/1f/mapa.json), somar as trocas da revisão e aplicar os [ajustes de testes](entregas/1f/encaixe-testes.patch). Em `chat_screen.rpy`, `CHAT_EMOTES_ROTEIRO`: `developer_requirements` reticencias, `st_mentora` gota, `st_mobile` exclamacao.
 - [ ] **Luz (1E, depois do Encaixe).** Conferir âncoras se pose ou escala mudou em `planos_startup`, `cenarios_g1` e `evolucao25d_g3`.
@@ -20,7 +20,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Palavra tocável de J10 (1B entrega, 1C usa).**
 - [ ] **Bancadas de `co_16` (1D).** Já estão no fluxo; falta ligar as imagens.
 
-- [ ] **Aplicativos (2A, 2B, 2D, 2E e 2F).** Combinado: cada um é uma screen `app_<id>` com parâmetro opcional `aparelho`. As telas iniciais só mostram o que já existe. Conferir ao juntar.
+- [ ] **Aplicativos (2A, 2B, 2D, 2E e 2F).** Cada um é `app_<id>(aparelho="celular")`, modal, zorder 115, e termina com `Return()`. Uma moldura só por aparelho: `celular_moldura` é da 2A e `notebook_moldura`, da 2B. Cena abre com `call celular_abrir("<id>")`. Textos de aviso em `CEL_AVISOS`. Ao juntar, conferir que 2D e 2E não ficaram com moldura própria. As peças do celular estão na main em `6e1659d9`; a tela só aparece no jogo quando a 2A trocar o botão da mochila.
 - [ ] **Estilos (1B para 1D, 2A, 2B, 2D e 2E).** `ui/styles/produtos.rpy`, `icones.rpy` e `gui/icones/` vêm da 1B. As outras seguem os nomes e só ligam depois da junção.
 - [ ] **Papel do GranaGo (1G e 1D).** O commit `7f14f04d` entra pela branch da 1D; não aplicar duas vezes.
 - [ ] **Objetos pequenos (1H, aprovados em 30/12).** Quatro cenas e outras parecidas. A 1H entrega arte, peça e patch das cenas; a 1C ou a coordenação aplica depois da junção. A faixa da feira está sem letras: conferir se a cena deveria pôr o texto.
@@ -31,7 +31,20 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Palavras guardadas (1B, para a 2B).** `use glossario_palavras(tam)` na aba Registros.
 - [ ] **"Limpar motivo" (1B, para a 1D).** Em `oficina_farol.rpy`, `selected False` no botão, que hoje parece escolhido com o campo vazio.
 
-- [ ] **Emotes, depois da [revisão](entregas/1f/rev-1f.md).** 1F: dez trocas, folha na frente do sinal, aplicador e leitura em voz. Encaixe: medida da cabeça em 90 poses, a começar pela Dra. Michelle. Ao juntar: atualizar no mapa os textos que a 1C mudou.
+- [ ] **Emotes (1F), prontos em `90ae0e20`.** Faltam a medida da cabeça em nove poses (Encaixe) e aplicar por ID os textos da 1C. As poses são `doutora_1` (`telao neutral`, `telao serious`, `retorno`), `st_qualidade thinking`, `joice` (`casual_preto_neutral`, `praia_neutral`, `praia_thinking`), `st_estudante retorno_thinking` e `co_supervisora retorno_positive`. Conferir o momento 73 com os olhos depois da medida. **Medidas entregues em `485327f3`**; a 1F está conferindo. Resta aplicar por ID os textos da 1C e ligar os três do celular.
+
+- [ ] **Guia visual.** Atualizações agendadas em [guia-visual.md](guia-visual.md): fim das ondas 1, 2 e 3 e antes de publicar.
+- [ ] **Final com Joice (3D).** `finais_fim_de_tarde`, em `epilogue/desfecho.rpy`: a fala diz banco da praça e caderno no colo; a ilustração mostra terraço ao pôr do sol, vestido de festa e copo. Escolher um lugar só.
+- [ ] **Marcos do salvamento automático (1B).** São cinco no computador e três no celular, mais a saída. Conferir os textos que dizem outro número.
+
+- [ ] **Câmera (2F), pronta em `d0f08c9b` revisada pelo Opus e em ajuste.** Guarda 12 fotos por partida, não 24: o Ren'Py não gravou JPEG em memória, e o PNG pesa mais (contingência já aprovada). Patches em `X:\dev-tmp\requirements-whisper\evolucao\provas\2f\`: papel de parede (2A), botão e tecla C na barra (2B) e marcas de privacidade nas cenas (2C, depois da 1C). GranaGo com gasto real marca `foto_restricao = "restrita"` (2D). Acabamento a corrigir: marca de escolhido sobre o texto, quadro “Tirar foto” e frase de ajuda no álbum. **Depois da revisão:** a câmera não abre em ligação; o pedido “Quer que eu te mande?” marca `enviada_a`, e a 2C mostra a foto no Papo; nova tentativa de JPEG para voltar às 24.
+
+- [ ] **Sombra (1E) e Encaixe.** Depois de juntar o Encaixe, medir de novo os pés das poses mudadas e conferir os apoios. No terraço da Startup, na posição `roda`, o pé direito já coincide com a mesa sem a sombra: a posição é do Encaixe. Rodar `py -3 tools/sombra_solas.py` e `py -3 -m unittest tools.test_sombra_solas` depois da junção. Kauã correndo na praça (`co_18_implantacao_avaliacao.rpy:391`): `foto_vem(1330, 1115, 0.60)`, testado pelo Astra.
+- [ ] **Imagem lida pelo código na web.** `renpy.load_surface` recebe imagem provisória enquanto a verdadeira não baixou. Conferir `atelie.rpy`, que lê os moldes das tintas assim, no pacote web (4C).
+
+- [ ] **Marca de escolhido (1B).** ✓ da altura da letra, junto do texto, e botão sem marca com texto centrado. Peça comum `painel_botao` e `rw_marcas`: notebook, bancadas, celular, câmera (2F) e menus usam a mesma.
+- [x] **Ligação recebida.** Vibra e só toca se a pessoa ligou o toque. Na main em `6edb5f45`.
+- [ ] **Encaixe × 1C.** Conflito previsto em `st_02_reuniao_ciclo.rpy` e `st_15_gestao.rpy`: câmera e posição do Encaixe, falas da 1C. Depois, `python tools/linhas_citadas.py --corrige`. O Edson em pé (`corporativo/s03.rpy:90`) e o `zorder 41` do Paulo (`s01.rpy:124`) foram passados à 1C.
 
 ## Chuva e horários
 

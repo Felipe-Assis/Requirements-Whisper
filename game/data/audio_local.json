@@ -234,7 +234,13 @@
       "rede_lampiao": "audio/local/sfx/rede_lampiao.wav",
       "rede_traca": "audio/local/sfx/rede_traca.wav",
       "rede_varre": "audio/local/sfx/rede_varre.wav",
-      "rede_fecha": "audio/local/sfx/rede_fecha.wav"
+      "rede_fecha": "audio/local/sfx/rede_fecha.wav",
+      "paper_slide": "audio/local/sfx/paper_slide.wav",
+      "cell_vibration_message": "audio/local/sfx/cell_vibration_message.wav",
+      "typing_application": "audio/local/sfx/typing_application.wav",
+      "camera_unica": "audio/local/sfx/camera_unica.wav",
+      "cabo_garra": "audio/local/sfx/cabo_garra.wav",
+      "candidatura_enviada": "audio/local/ui/message_send.wav"
     },
     "ui": {
       "achievement_unlocked": "audio/local/ui/achievement_unlocked.wav",
@@ -3813,6 +3819,15 @@
       "reference_sha256": null
     },
     {
+      "path": "audio/local/sfx/paper_slide.wav",
+      "sha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17",
+      "source_id": "foley-paper-slide",
+      "reference_sha256": null,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-slide.wav",
+      "author": "Wyzowl • SFX Kit 1.0.0",
+      "license": "CC0-1.0"
+    },
+    {
       "path": "audio/local/sfx/paws.wav",
       "sha256": "059a287e9c0a6443038aa21f613d99f886216bf732b168e6fa68bfcd567e9fee",
       "source_id": "sfx__paws__01",
@@ -5620,9 +5635,13 @@
     },
     {
       "path": "audio/local/voice/saude_npc_celia/suspiro.wav",
-      "sha256": "aec9e637868bc451399bcf355b0178bd2f163bae595237beaf68ba91bcb07acd",
+      "sha256": "9eb5baec584bb2bc1203e3c744315fc1f379c92c43f6d31f3c508c451ecf53f3",
       "source_id": "vocalization__saude_npc_celia__suspiro__01",
-      "reference_sha256": "faea7a47f44db156c2232ce78211421966f0e30ac64a713bbf170b837c9b48d2"
+      "reference_sha256": "faea7a47f44db156c2232ce78211421966f0e30ac64a713bbf170b837c9b48d2",
+      "source_sha256": "bad7b37333d089bdd883ea4ed49297c054e11fccc2aa957afc7a0cef4bac3a09",
+      "model": "ResembleAI/chatterbox-turbo",
+      "model_license": "MIT",
+      "editing": "raw 105-730 ms, expansão suave, fade, +37.46 dB"
     },
     {
       "path": "audio/local/voice/saude_npc_celia/risadinha.wav",
@@ -6322,9 +6341,13 @@
     },
     {
       "path": "audio/local/voice/co_dev/suspiro.wav",
-      "sha256": "a3dfb1154dda9f49fac16c18771834f8b6909b0cdf7aa8a692d7e38586e2ebf0",
+      "sha256": "7ef9121af545f704f9ec22bd9a4b9ee8f2b192326a40794018ee3eee25b4b837",
       "source_id": "vocalization__co_dev__suspiro__02",
-      "reference_sha256": "5fa8c106e2f9f0b779dc42afbf1eaa8939053b3ea1a6c94325f82c72e2024bbe"
+      "reference_sha256": "5fa8c106e2f9f0b779dc42afbf1eaa8939053b3ea1a6c94325f82c72e2024bbe",
+      "source_sha256": "6dbc9a6167cf00aec9ccf679891ecacb8818cdc22ffce1a8a64db2b942d0d6dc",
+      "model": "ResembleAI/chatterbox-turbo",
+      "model_license": "MIT",
+      "editing": "raw 82-545 ms, expansão suave, fade, +39.09 dB"
     },
     {
       "path": "audio/local/voice/co_dev/risadinha.wav",
@@ -6946,9 +6969,13 @@
     },
     {
       "path": "audio/local/voice/favor_malu/suspiro.wav",
-      "sha256": "0f9a11906928cbc83c5099579e77473e3b4f9d8ce5769ca4c032e721092b7d11",
-      "source_id": "vocalization__favor_malu__suspiro__01",
-      "reference_sha256": "bff24d7e884459dad2d3c65dda6a11d786f4d3dc422e327b1cbb4a8fd7c50e65"
+      "sha256": "2b15e247d4208023e2dd305b99c26fe6f32f457b45d6b9de007508c1a3fda53e",
+      "source_id": "vocalization__favor_malu__suspiro__02",
+      "reference_sha256": "bff24d7e884459dad2d3c65dda6a11d786f4d3dc422e327b1cbb4a8fd7c50e65",
+      "source_sha256": "caa78477450fa7ab640f9c00504c889b424151f36bc109a109140c74487bf3e8",
+      "model": "ResembleAI/chatterbox-turbo",
+      "model_license": "MIT",
+      "editing": "raw 128-706 ms, fade, +5.69 dB"
     },
     {
       "path": "audio/local/voice/favor_malu/risadinha.wav",
@@ -7960,9 +7987,13 @@
     },
     {
       "path": "audio/local/voice/paciente_ambulatorio/suspiro.wav",
-      "sha256": "2517dcbeff73c2b746995ce28260764843a56f828d40c80283d297ce14817a27",
+      "sha256": "4d7bc9bea7dcc264646540bb9e9d4e89cd42ca3ed0b89abf3f5390c7b6cefcfa",
       "source_id": "vocalization__paciente_ambulatorio__suspiro__01",
-      "reference_sha256": "d016ee9c6b34a2387c9e22f313f0e7162748bde2eb47f9b56abe6434c00d7ce7"
+      "reference_sha256": "d016ee9c6b34a2387c9e22f313f0e7162748bde2eb47f9b56abe6434c00d7ce7",
+      "source_sha256": "93d333fd3ed8412c48b17b07f3a1c91640ec5f2d96d945b83314768037389778",
+      "model": "ResembleAI/chatterbox-turbo",
+      "model_license": "MIT",
+      "editing": "raw 44-590 ms, expansão suave, fade, +41.82 dB"
     },
     {
       "path": "audio/local/voice/paciente_ambulatorio/risadinha.wav",
@@ -8584,9 +8615,13 @@
     },
     {
       "path": "audio/local/voice/julio/suspiro.wav",
-      "sha256": "8a9d3dce17e32918533a3d84c07468bc7d48e5390872b0a359232968c2ed2e2f",
+      "sha256": "a9a30a0f046374e94d2391616e024e9d2a03b903c6ec803ecf9e60abe35459c6",
       "source_id": "vocalization__julio__suspiro__02",
-      "reference_sha256": "fb2f7c16f4411cc1214d0ec1996d1aab962108c0308cb8e9bc81262a5efadb7c"
+      "reference_sha256": "fb2f7c16f4411cc1214d0ec1996d1aab962108c0308cb8e9bc81262a5efadb7c",
+      "source_sha256": "58058d084526e300b319b4d8f1bee24756340cd652746db00a1ff3d3878d909d",
+      "model": "ResembleAI/chatterbox-turbo",
+      "model_license": "MIT",
+      "editing": "raw 95-505 ms, expansão suave, fade, +37.43 dB"
     },
     {
       "path": "audio/local/voice/julio/risadinha.wav",
@@ -10003,6 +10038,46 @@
       "sha256": "7be31e743032b004226a60c9c84d6b9b685af54a5902290c1223783cd98e8d49",
       "source_id": "music__favor_campeonato_agitada",
       "reference_sha256": "26dc51f71abc35f02c97288aaacadbbf814699717c896fd265a3293f08740c17"
+    },
+    {
+      "path": "audio/local/sfx/cell_vibration_message.wav",
+      "sha256": "55e5e3410d3a67400550a65c074ad75dbdd32a88d7477448a84c0a74dc278bdf",
+      "source_id": "sfx__cell_vibration__01",
+      "reference_sha256": null,
+      "source_sha256": "52f58f532cc8872152c32709774e150f36a452edd695d1bae03c22653120a31c",
+      "model": "stabilityai/stable-audio-3-small-sfx",
+      "model_license": "Stability AI Community License",
+      "editing": "245-720 ms, fade, +9.0 dB"
+    },
+    {
+      "path": "audio/local/sfx/typing_application.wav",
+      "sha256": "0efdff1448e4bae9d486364a2f622afd4b35a69c0d74c21c9d1dfc62969f6544",
+      "source_id": "sfx__typing_short__01",
+      "reference_sha256": null,
+      "source_sha256": "dc3a5d9b433930c6a109b13190d669c400d33c73f31b1e879c918623db29922d",
+      "model": "stabilityai/stable-audio-3-small-sfx",
+      "model_license": "Stability AI Community License",
+      "editing": "861-4502 ms, fade, +0.0 dB"
+    },
+    {
+      "path": "audio/local/sfx/camera_unica.wav",
+      "sha256": "ce61dc2a780adbae0b51237b719429d37309307a04d45bbe4aa4a10cf9a77c90",
+      "source_id": "sfx__camera_shutter__01",
+      "reference_sha256": null,
+      "source_sha256": "48c0f57a3a0063ee022cd22c1e5794e9a30681085dbf1b6d629ff34d56039dbe",
+      "model": "stabilityai/stable-audio-3-small-sfx",
+      "model_license": "Stability AI Community License",
+      "editing": "12-146 ms, fade, +0.0 dB"
+    },
+    {
+      "path": "audio/local/sfx/cabo_garra.wav",
+      "sha256": "ddf5be9f0b71f0b5dcbcc46bd34ae3282f33c1778d179a3582732840e6680496",
+      "source_id": "sfx__cable_connect__01",
+      "reference_sha256": null,
+      "source_sha256": "41b6dd9e35ea8c05b18afe99a99286771f3d35aec5711d340d3d3e5b6d5f21a2",
+      "model": "stabilityai/stable-audio-3-small-sfx",
+      "model_license": "Stability AI Community License",
+      "editing": "105-273 ms, fade, +0.0 dB"
     }
   ],
   "voice_variants": {

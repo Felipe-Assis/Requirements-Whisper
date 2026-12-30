@@ -458,3 +458,11 @@ Respostas à página [para-aprovar-2.html](para-aprovar-2.html):
 > - Em qual suspiro dá para ouvir chiado?: sem resposta. Da pra ouvir um chiado bem leve mas nao é problema
 
 **Como a coordenação leu.** Sombra forte onde o sol ou o poste marcam o chão, suave onde a luz se espalha. Vale para todas as cenas em que os pés aparecem. Objetos pequenos nas quatro cenas e em outras parecidas, com a mesma medida: um detalhe por cena, só enquanto a câmera anda. Os cinco suspiros entram como estão.
+
+## Consistência, 30/12/2026
+
+“Sim, muito importante ter validacoes de consistencia, cenarios, personagens, UI, etc”. Virou etapa obrigatória do fim de cada onda: [conferência de consistência](achados/implementacao/consistencia.md).
+
+## Guia visual, 30/12/2026
+
+“O Guia visual ainda vai ser atualizado no final, certo? Vi que faltam as atualziacoes do smartphone, notebook, etc. Coisas q vc ainda esta fazendo. Deixe agendado”. Lista e datas por onda em [guia-visual.md](achados/implementacao/guia-visual.md).
