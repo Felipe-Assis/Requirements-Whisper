@@ -13,7 +13,6 @@ label scene_14_discussao_arquitetura:
     $ set_time(9, 0)
     $ advance_minutes(10)
     "{i}Na segunda-feira que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.{/i}" id scene_14_discussao_arquitetura_8670431f
-    play sound "audio/effects/ambiente_reuniao.ogg"
 
     # Junto do quadro: três distâncias entre a parede e as mesas.
     scene bg escritorio_manha_quadro
@@ -128,9 +127,10 @@ label scene_14_discussao_arquitetura:
     "{i}Horas se passam, a luz do escritório muda. O grupo faz pausas para café e logo todos voltam animados para finalizar os detalhes.{/i}"
 
     # Pequena interrupção casual
-    play sound "audio/effects/cell_vibration.ogg"
+    $ rw_audio_sfx("cell_vibration_message", 1.0)
     show developer_quality portrait at retrato_remoto
     developer_quality "(mensagem no chat) Se precisarem de revisão de documentação técnica, me avisem! Quero ver esses diagramas bem feitos!"
+    stop sound fadeout .015
     hide developer_quality
 
     # Feedback de acordo com flag escolhida

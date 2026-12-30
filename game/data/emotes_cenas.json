@@ -66,7 +66,7 @@
    "reason": "Log, café, mais log."
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:93",
+   "source": "game/story/intermissoes/saude/s04.rpy:94",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "surpresa",
@@ -74,7 +74,7 @@
    "reason": "Estimativa 8 inesperada no planning poker."
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:115",
+   "source": "game/story/intermissoes/saude/s04.rpy:116",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "duvida",
@@ -82,7 +82,7 @@
    "reason": "Pede para lembrar a regra da HAD."
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:152",
+   "source": "game/story/intermissoes/saude/s04.rpy:153",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "preocupacao",
@@ -178,7 +178,7 @@
    "reason": "Relaxa os ombros ao saber de quem é a decisão."
   },
   {
-   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:123",
+   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:124",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "afeto",
@@ -582,7 +582,7 @@
    "reason": "Pede desculpas ao paciente pelo historico perdido."
   },
   {
-   "source": "game/story/intermissoes/saude/s04.rpy:61",
+   "source": "game/story/intermissoes/saude/s04.rpy:62",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "afeto",

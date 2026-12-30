@@ -108,9 +108,10 @@ label scene_10_criacao_casos_uso:
     $ advance_minutes(4)
 
     # Recebe uma mensagem de developer_quality sugerindo revisão futura
-    play sound "audio/effects/cell_vibration.ogg"
+    $ rw_audio_sfx("cell_vibration_message", 1.0)
     show developer_quality portrait at retrato_remoto
     developer_quality "(mensagem pelo chat) Quando terminar, me manda esses casos de uso? Quero revisar antes de a gente documentar tudo. Ah, e capricha nos fluxos alternativos e nas exceções!" id scene_10_criacao_casos_uso_8fde23fd
+    stop sound fadeout .015
     hide developer_quality
     show developer_requirements mesa enthusiastic
     $ cam25_foco(0.35, 0.32, 1.18, t=4.0)

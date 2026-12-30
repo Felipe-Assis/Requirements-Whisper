@@ -116,14 +116,14 @@
     "text": "[NOME_CO_LEGADO] ri, tira os óculos de leitura e fica um tempo olhando para a caneca.",
     "reaction": "risada_contida",
     "reason": "Riso emocionado ao receber a caneca.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:70"
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:71"
   },
   {
     "character": "co_legado",
     "text": "A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.",
     "reaction": "risada_aberta",
     "reason": "Texto diz que ri mais alto que a sala.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:128"
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:129"
   },
   {
     "character": "joice",
@@ -221,7 +221,7 @@
     "text": "Concordo. Paciente e atendimento é um-para-muitos, e o exame aponta pros dois. As tabelas de escala a gente normaliza, pra facilitar na hora de juntar os números.",
     "reaction": "concordancia_aham",
     "reason": "Concorda explicitamente com as entidades de banco propostas pelo colega e desenvolve as relações.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:51"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:50"
   },
   {
     "character": "developer_project",
@@ -424,14 +424,14 @@
     "text": "Gostei! Se for pra automatizar a migração, eu ajudo com os scripts e os pipelines.",
     "reaction": "concordancia",
     "reason": "Aceita a proposta híbrida e oferece colaboração com migração.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:100"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:99"
   },
   {
     "character": "developer_project",
     "text": "Interessante. A gente começa simples e vai separando os módulos críticos aos poucos.",
     "reaction": "percepcao",
     "reason": "Percebe como a proposta híbrida pode começar simples e separar módulos gradualmente.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:96"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:95"
   },
   {
     "character": "developer_coding",
@@ -908,7 +908,7 @@
     "text": "Obrigado pela companhia. O bonsai é ótimo pra almoçar junto, mas não discute log.",
     "reaction": "risadinha",
     "reason": "Piada do bonsai que não discute log.",
-    "source": "game/story/intermissoes/saude/s04.rpy:44",
+    "source": "game/story/intermissoes/saude/s04.rpy:45",
     "curation": "e7-20261114"
   },
   {
@@ -916,7 +916,7 @@
     "text": "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Eu sei, não foi o melhor momento.",
     "reaction": "suspiro",
     "reason": "Reconhece que interrompeu a reunião no pior momento.",
-    "source": "game/story/intermissoes/saude/s04.rpy:57",
+    "source": "game/story/intermissoes/saude/s04.rpy:58",
     "curation": "e7-20261114"
   },
   {
@@ -924,7 +924,7 @@
     "text": "Agora vai almoçar. O [NOME_DEVELOPER_MANAGEMENT] deu até as três, e eu não quero levar a culpa pela sua fome.",
     "reaction": "risadinha",
     "reason": "Manda almoçar para não ser culpada da fome.",
-    "source": "game/story/intermissoes/saude/s04.rpy:77",
+    "source": "game/story/intermissoes/saude/s04.rpy:78",
     "curation": "e7-20261114"
   },
   {
@@ -932,7 +932,7 @@
     "text": "8? Mas isso é quase o tamanho do cadastro inteiro!",
     "reaction": "surpresa",
     "reason": "Espanto com a estimativa 8 no planning poker.",
-    "source": "game/story/intermissoes/saude/s04.rpy:93",
+    "source": "game/story/intermissoes/saude/s04.rpy:94",
     "curation": "e7-20261114"
   },
   {
@@ -940,7 +940,7 @@
     "text": "E eu, a internet do ambulatório.",
     "reaction": "risadinha",
     "reason": "Resposta irônica sobre a internet do ambulatório.",
-    "source": "game/story/intermissoes/saude/s04.rpy:98",
+    "source": "game/story/intermissoes/saude/s04.rpy:99",
     "curation": "e7-20261114"
   },
   {
@@ -948,7 +948,7 @@
     "text": "Essa da resposta faltando é a minha favorita. O que o sistema faz? Soma como zero?",
     "reaction": "risadinha",
     "reason": "A resposta faltando é a favorita do testador.",
-    "source": "game/story/intermissoes/saude/s04.rpy:126",
+    "source": "game/story/intermissoes/saude/s04.rpy:127",
     "curation": "e7-20261114"
   },
   {
@@ -956,7 +956,7 @@
     "text": "Porque eu já perdi tanta coisa que agora faço tudo duas vezes.",
     "reaction": "suspiro",
     "reason": "Explica por que faz tudo duas vezes depois de perder fichas.",
-    "source": "game/story/intermissoes/saude/s04.rpy:152",
+    "source": "game/story/intermissoes/saude/s04.rpy:153",
     "curation": "e7-20261114"
   },
   {
@@ -964,7 +964,7 @@
     "text": "Sem nome, gostei. Nome de paciente não sai desta sala.",
     "reaction": "concordancia",
     "reason": "Aprova a ficha sem nome de paciente.",
-    "source": "game/story/intermissoes/saude/s04.rpy:167",
+    "source": "game/story/intermissoes/saude/s04.rpy:168",
     "curation": "e7-20261114"
   },
   {
@@ -1308,7 +1308,7 @@
     "text": "Obrigado, gente. E até março eu prometo responder qualquer pergunta, até as bobas.",
     "reaction": "risadinha",
     "reason": "Promete responder até as perguntas bobas.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:123",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:124",
     "curation": "e7-20261114"
   },
   {
@@ -1316,7 +1316,7 @@
     "text": "Você ri, mas a pergunta é séria. A gente precisa guardar o que vocês dois sabem.",
     "reaction": "risadinha",
     "reason": "Ri, mas a pergunta é séria.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:131",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:132",
     "curation": "e7-20261114"
   },
   {

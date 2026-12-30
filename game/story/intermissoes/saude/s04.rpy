@@ -29,8 +29,9 @@ label im_saude_s4_conversar_developer_security:
     "{i}Você pergunta como está o dia dele.{/i}"
     show developer_security thinking
     developer_security "Um dia comum. Log, café, mais log."
-    play sound "audio/effects/cell_vibration.ogg"
+    $ rw_audio_sfx("cell_vibration_message", 1.0)
     "{i}O celular dele vibra em cima da mesa. Ele vira a tela para baixo rápido, mas não tão rápido.{/i}"
+    stop sound fadeout .015
     "{i}Deu para ler: \"Parabéns, filho. Vem jantar?\"{/i}"
     show developer_security serious
     developer_security "Então... o log de acesso do sistema antigo."

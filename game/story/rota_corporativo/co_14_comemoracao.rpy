@@ -64,9 +64,10 @@ label co_14_comemoracao:
     show co_legado neutral at corp_pos(700, 0.66)
     $ corp_foco(0.60, 1.12, t=0, desfoque=0)
     with corp_corte
-    play sound "audio/effects/cell_vibration.ogg"
+    $ rw_audio_sfx("cell_vibration_message", 1.0)
     $ corp_foco("co_legado", 1.10, t=3.5)
     "{i}O grupo da equipe vibra. É um áudio da [NOME_CO_SUPERVISORA]: a central inteira cantando parabéns, desafinada, com o barulho dos headsets ao fundo.{/i}"
+    stop sound fadeout .015
     "{i}[NOME_CO_LEGADO] ri, tira os óculos de leitura e fica um tempo olhando para a caneca.{/i}"
 
     show co_legado serious at corp_pos(700, 0.66)
