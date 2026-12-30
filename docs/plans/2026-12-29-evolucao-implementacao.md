@@ -395,6 +395,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1H | pronta em onze cenas | `da8d853b` | lint, 90 casos, onze chamadas conferidas sobre a 1C, onze pranchas aceitas pela coordenação | aplicar o patch com a 1C |
 | Fonte (D14) | opção A aprovada; letra dos aparelhos em comparação | `d37ea6ac` (página) | página conferida em 1500 e 390 px | troca depois de 2A, 2B, 2D e 2E na main e antes das imagens do guia |
 | 1I | na main, ainda desligada | b2bcc4a9 | Astra Medium, junto com os dois patches | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
+| Caixa (T07) | em andamento | | | Opus High; Astra revisa; sobre `48823662` da 1B, `screen say` só |
 | Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
 | Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
 | 2A | peças comuns na main; Papo, Contatos e troca do botão em andamento | `b133a3d4`, junção `6e1659d9` | lint e seis suítes | revisão Astra da frente inteira |

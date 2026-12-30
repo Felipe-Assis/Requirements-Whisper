@@ -86,6 +86,7 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | T04 | Carregar que explica | aprovado, R2 e R3 | Semana, assunto e o que ficou em aberto. Automáticos em aba própria. | `volta.js` |
 | T05 | Onde eu parei | aprovado, R5, R6 e R7 | **Uma tela só, com a fala do colega dentro.** Tela curta ao retomar: o que você acabou de fazer, o que ficou no meio, o que vem agora. A fala aparece para quem volta depois de três dias ou mais. Pode ser desligada. | `volta5`; versão com a fala em `parei7` (R7) |
 | T06 | Marca de rota concluída no portal | aprovado em 29/12 | A vaga que a pessoa já viveu aparece marcada, com nome ou símbolo junto da cor. Usa a rota concluída que já atravessa partidas. Sem contador nem cobrança. | texto da R1 |
+| T07 | Só o texto na tela | pedido em 30/12, em desenvolvimento | Escolha nas Preferências: "Com caixa" (padrão) ou "Só o texto", sem fundo nem moldura, com contorno e sombra que leiam em qualquer cenário. O dono vê as imagens antes de entrar. |
 
 ## Movimento
 
