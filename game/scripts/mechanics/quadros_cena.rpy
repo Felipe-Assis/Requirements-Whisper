@@ -175,7 +175,7 @@ init python:
                 if plano in ST_VIDRO_PLANOS:
                     coluna = st_vidro_coluna(i, coluna)
                 if plano.endswith("_tarde"):
-                    coluna = Transform(coluna, matrixcolor=TintMatrix("#ffd2ac"))
+                    coluna = Transform(coluna, matrixcolor=TintMatrix("#fff5ed"))
                 partes += [(0, 0), localidade_material_projetado(coluna, quad, tamanho)]
             return Composite((1920, 1080), *partes), None
         perto = QUADRO_S14_QUADS.get(plano)

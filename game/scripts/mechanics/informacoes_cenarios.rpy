@@ -61,7 +61,7 @@ init python:
             mural = Composite((700, 440), (0, 0), letreiro_suporte("aviso", 700, 440),
                 (76, 69), letreiro_texto(regra, 534, 304, 37, "#463c34", False))
             if renpy.showing("bg central_atendimento_noite"):
-                mural = Transform(mural, matrixcolor=TintMatrix("#bfc6dc"))
+                mural = Transform(mural, matrixcolor=TintMatrix("#f4e4cf"))
             return Composite((1920, 1080), (0, 0), localidade_material_projetado(televisao,
                 ((609, 251), (893, 251), (893, 382), (609, 382)), tamanho),
                 (0, 0), localidade_material_projetado(mural,
