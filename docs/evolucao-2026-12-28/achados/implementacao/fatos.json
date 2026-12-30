@@ -240,6 +240,7 @@
     },
     "scripts de reversão": {"autor": "Jorge", "quantidade": 2, "fonte": "game/story/rota_corporativo/co_ensaio.rpy:262"},
     "bloqueio de descrição vazia": {"semana": 6, "dia": "Segunda", "fonte": "game/story/rota_corporativo/co_16_codificacao.rpy:16", "regra": "game/story/rota_corporativo/co_16_codificacao.rpy:118"},
+    "janela do CAB": {"dia": "Sábado da semana 8", "inicio": "00:00", "fim": "04:00", "chegada": "Sexta às 23h30", "fonte": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:301"},
     "visto de Ingrid": {"hora": "23h12", "fonte": "docs/evolucao-2026-12-28/decisoes.md:131"},
     "liberação": {"fracao": "1 a cada 10", "fonte": "docs/evolucao-2026-12-28/decisoes.md:40"},
     "exclusão": {"id": "AL-18", "antes": 100, "depois": 80, "fonte": "game/story/rota_startup/st_16_codificacao.rpy:87"},

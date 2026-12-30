@@ -34,7 +34,7 @@ aprender fica só no tempo livre: os 8 registros, as 21 decisões, a escrita liv
    ensaio; −1 para quem revisa o rollback com o Jorge; 0 para quem vai descansar. A linha entra dentro de cada opção do
    menu, porque a cena não guarda a escolha numa variável.
 3. **Locais fechados na semana 8** (sexta à noite): Refeitório ("Fechado depois das 18h") e Sala de servidores
-   ("Reservada para a janela, abre às 23h30"). O SIS permite `fechados` com motivo; ninguém da agenda está neles.
+   ("Reservada para a janela, de 0h às 4h"). O SIS permite `fechados` com motivo; ninguém da agenda está neles.
 4. **Observar na central nas semanas 1 a 7** dá amizade +0,5 à Rosângela. Os atendentes observados (Paulo, Neusa) não
    têm id de amizade; a Rosângela autoriza e acompanha a observação. Na semana 8 (turno da noite) não há amizade.
 5. **Rastreabilidade:** o quadro tem um teste isca que nenhum critério usa (`T6`, que só confere se o botão some) e um
@@ -128,7 +128,7 @@ textura de papel, fundo transparente, sem texto. A forma muda de um para outro (
 - No mapa: corredor estreito de racks pretos com LEDs azuis e verdes, piso elevado de placas perfuradas e, no canto, o
   rack bege antigo da Tia Neide com uma etiqueta de papel amarelada (sem texto legível). Mesa dobrável com notebook.
 - Ícone: um rack visto de frente, com três fileiras de pontinhos de luz.
-- Estado nas semanas 1 a 6: "Abre na semana 7". Na semana 8: "Reservada para a janela (abre às 23h30)".
+- Estado nas semanas 1 a 6: "Abre na semana 7". Na semana 8: "Reservada para a janela, de 0h às 4h".
 
 ### 1.3 Dados (`game/data/intermissoes/corporativo.rpy`, `init 3 python`)
 
@@ -195,7 +195,7 @@ init 3 python:
         8: {"dia": _("Sexta"), "inicio": (18, 0), "bloco": 180, "mesmo_dia": False,
             "agenda": {"baia": ["co_dev", "co_qualidade"], "cafe": ["co_mentora"], "arquivo": ["co_legado"]},
             "fechados": {"refeitorio": _("Fechado depois das 18h"),
-                         "servidores": _("Reservada para a janela (abre às 23h30)")},
+                         "servidores": _("Reservada para a janela, de 0h às 4h")},
             "ajudar": {}, "observar": {"central": None}, "estudar": None},
     }
 ```
