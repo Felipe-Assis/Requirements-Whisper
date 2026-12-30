@@ -61,6 +61,7 @@ init -1 python:
                 trans.matrixcolor = TintMatrix(Color(rgb=(f, f, f))) * SaturationMatrix(1.0 - 0.25 * n)
             else:
                 trans.matrixcolor = None
+            luz_aplicar(trans, self.tag)
             return 0 if n != alvo else self.TICK
 
     # Tags de personagem com sprite: preenchido em init 3 com todo Character
