@@ -206,6 +206,10 @@ init python:
 
     def cel_papel(w=612, h=1008):
         cid = store.rw_papel_parede
+        if cid == "foto_camera" and foto_papel() is not None:
+            imagem = Transform(foto_papel(), xysize=(w, h), fit="cover", align=(.5, .5))
+            return AlphaMask(Fixed(imagem, Solid("#0a0e1880"), xysize=(w, h)),
+                             Transform("gui/celular/mascara.png", xysize=(w, h)))
         if cid in CGS and cg_disponivel(cid):
             imagem = Transform(CGS[cid]["arquivo"], xysize=(w, h), fit="cover", align=(CEL_PAPEL_X.get(cid, .5), .5))
             return AlphaMask(Fixed(imagem, Solid("#0a0e1880"), xysize=(w, h)),

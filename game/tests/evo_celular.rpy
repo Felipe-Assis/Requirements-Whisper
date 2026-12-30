@@ -339,6 +339,24 @@ testsuite evo_celular:
         click id "celular_guardar"
         pause until "Celular guardado."
 
+    testcase foto_tirada_no_jogo_como_papel:
+        $ rw_celular_preparar("startup")
+        $ renpy._rw_cel_foto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), (0, 0, 1280, 720), False, "normal", {})
+        run Jump("rw_celular_cena")
+        advance until screen "celular_inicio"
+        pause 0.4
+        $ renpy._rw_cel_cor = renpy.screenshot_to_bytes((480, 270))
+        $ fotos_minhas.guardar(renpy._rw_cel_foto)
+        $ foto_usar_papel(0)
+        run Function(renpy.restart_interaction)
+        pause 0.4
+        assert eval (rw_papel_parede == "foto_camera")
+        screenshot rw_insp.cap("celular_papel_foto")
+        # Sem o desenho da foto, a tela continuava com a cor lisa.
+        assert eval (renpy.screenshot_to_bytes((480, 270)) != renpy._rw_cel_cor)
+        click id "celular_guardar"
+        pause until "Celular guardado."
+
     testcase partida_nova_sem_empresa:
         $ chosen_job = ""
         assert eval (cel_rota() is None and cel_tempo() is None)
