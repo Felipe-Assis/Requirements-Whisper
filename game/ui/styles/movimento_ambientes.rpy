@@ -160,11 +160,12 @@ init python:
             return [self.parado] + (self.camadas() if im_animacoes_ligadas() else [])
 
         def per_interact(self):
-            # Outra instrução na vez é quem joga avançando: a chegada acaba ali. A transição de entrada não conta.
+            # Outra instrução na vez é quem joga avançando: a chegada acaba ali, já na entrada da janela de texto.
+            # A transição que traz o próprio lugar não conta.
+            vez = renpy.game.context().current
+            if self.vez not in (None, vez):
+                self.chegando = False
             if renpy.get_mode() != "with":
-                vez = renpy.game.context().current
-                if self.vez not in (None, vez):
-                    self.chegando = False
                 self.vez = vez
             # Sem isto, ligar o movimento em Preferências só valeria no lugar seguinte.
             if self.ligado != bool(im_animacoes_ligadas()):

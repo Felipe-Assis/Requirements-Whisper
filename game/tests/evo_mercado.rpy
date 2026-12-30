@@ -28,7 +28,47 @@ label rw_mercado_fundo:
     "Depois da escolha."
     return
 
+label rw_mercado_sem_vida:
+    $ rw_ambiente(rw_merc_arte)
+    $ renpy.scene()
+    $ renpy.show("bg mercado_exterior_dia", what=cenario_cobrir(rw_merc_arte))
+    menu:
+        "Seguir pela rua":
+            pass
+    "Rua parada."
+    return
+
+init 5 python:
+    RwAmbiente.quadros = 0
+    _rw_merc_render = RwAmbiente.render
+    def _rw_merc_conta(self, *args):
+        RwAmbiente.quadros += 1
+        return _rw_merc_render(self, *args)
+    RwAmbiente.render = _rw_merc_conta
+
+    RW_MERC_PARTES = {}
+    def rw_merc_recusa(recusa):
+        """Troca os programas do movimento por um que o driver não aceita, e desfaz."""
+        from renpy.gl2.gl2shadercache import shader_part
+        if recusa:
+            RW_MERC_PARTES.update((n, p) for n, p in shader_part.items() if n.startswith("rw.movimento"))
+            for nome in RW_MERC_PARTES:
+                renpy.register_shader(nome, fragment_300="gl_FragColor = nao_existe;")
+        else:
+            shader_part.update(RW_MERC_PARTES)
+        guardados = renpy.display.draw.shader_cache.cache
+        for partes in list(guardados):
+            if any(n.startswith("rw.movimento") for n in partes):
+                del guardados[partes]
+        getattr(store, "RW_MOVIMENTO_PROGRAMAS", {}).clear()
+
 init python:
+    def rw_merc_camera():
+        return rw_merc_vivo().modelo.uniforms["u_rw_cam"]
+
+    def rw_merc_desenhado():
+        return rw_merc_vivo().modelo.uniforms["u_rw_tempo"]
+
     def rw_merc_foto():
         return renpy.screenshot_to_bytes(None)
 
@@ -129,6 +169,74 @@ testsuite evo_mercado:
         pause until "Fim da visita."
         assert eval len(cenarios_fachadas_vistas) == 1
 
+    testcase avancar_para_a_camera:
+        # A primeira fala já começa no enquadramento final.
+        run Jump("rw_mercado_chegada")
+        pause until screen "cenario_endereco"
+        pause 0.3
+        assert eval rw_merc_camera() != RW_AMBIENTES["mercado"]["fim"]
+        keysym "K_RETURN"
+        pause until "Dentro do Mercado."
+        assert eval rw_merc_camera() == RW_AMBIENTES["mercado"]["fim"]
+
+    testcase avanco_rapido_nao_viaja:
+        $ renpy.config.skipping = "slow"
+        run Jump("rw_mercado_chegada")
+        pause until screen "cenario_endereco"
+        pause 0.1
+        $ renpy.config.skipping = None
+        assert eval rw_merc_camera() == RW_AMBIENTES["mercado"]["fim"]
+
+    testcase suspensao_num_so_tempo:
+        # A aba dormiu 30 s: nuvem, folha e bando seguem de onde estavam, juntos.
+        run Jump("rw_mercado_fundo")
+        pause until "Ilustração de sempre."
+        advance until "Lugar com vento."
+        pause 1.0
+        $ rw_merc_t = rw_merc_desenhado()
+        $ rw_movimento_marco = (rw_movimento_marco[0] - 30, rw_movimento_marco[1], 1.0)
+        pause 0.4
+        assert eval rw_merc_t < rw_merc_desenhado() < rw_merc_t + 1.5
+
+    testcase horas_no_mesmo_lugar:
+        # Meia precisão guarda pouco: as fases voltam ao começo sem salto.
+        run Jump("rw_mercado_fundo")
+        pause until "Ilustração de sempre."
+        $ rw_ciclo = 200 * math.pi
+        advance until "Lugar com vento."
+        $ rw_movimento_marco = (rw_movimento_marco[0], 7200.0, 1.0)
+        pause 0.4
+        assert eval 0 <= rw_merc_desenhado() < rw_ciclo
+        assert eval 0 <= rw_merc_vivo().modelo.uniforms["u_rw_perto"][3] < 2048
+
+    testcase escolha_sem_lugar_vivo:
+        run Jump("rw_mercado_sem_vida")
+        pause until screen "choice"
+        pause 0.4
+        assert eval rw_movimento_pausas == set() and rw_movimento_marco == (0.0, 0.0, 1.0)
+        click "Seguir pela rua"
+        pause until "Rua parada."
+        assert eval rw_movimento_marco == (0.0, 0.0, 1.0)
+
+    testcase driver_recusa_o_programa:
+        run Jump("rw_mercado_fundo")
+        pause until "Ilustração de sempre."
+        pause 0.2
+        keysym "K_h"
+        pause 0.2
+        $ rw_merc_base = rw_merc_foto()
+        keysym "K_h"
+        $ rw_merc_recusa(True)
+        advance until "Lugar com vento."
+        pause 0.2
+        keysym "K_h"
+        pause 0.2
+        $ rw_merc_a = rw_merc_foto()
+        $ rw_merc_recusa(False)
+        assert eval rw_merc_vivo().falhou
+        assert eval rw_merc_a == rw_merc_base
+        keysym "K_h"
+
     testcase escolha_para:
         run Jump("rw_mercado_fundo")
         pause until "Ilustração de sempre."
@@ -138,7 +246,10 @@ testsuite evo_mercado:
         pause 0.6
         $ rw_merc_t = rw_merc_tempo()
         $ rw_merc_a = rw_merc_foto()
+        # Parado não pede quadro novo.
+        $ rw_merc_n = RwAmbiente.quadros
         pause 0.6
+        assert eval RwAmbiente.quadros == rw_merc_n
         assert eval rw_merc_tempo() == rw_merc_t and rw_merc_t > 0.5
         assert eval rw_merc_foto() == rw_merc_a
         click "Olhar as bancas"
