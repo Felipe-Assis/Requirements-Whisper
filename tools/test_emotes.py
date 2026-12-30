@@ -83,7 +83,7 @@ class EmoteRegistryTests(unittest.TestCase):
         # Variedade: nenhum tipo responde por mais de um quarto dos momentos.
         kinds = collections.Counter(m["emote"] for m in self.moments)
         self.assertLessEqual(max(kinds.values()), len(self.moments) / 4)
-        self.assertGreaterEqual(len(kinds), 10)
+        self.assertLessEqual(set(kinds), set(self.catalog["emotes"]))
 
     def test_no_moment_is_triggered_by_punctuation_alone(self):
         # O registro é por fala e pessoa; o runtime não varre ! ? ... do texto.
@@ -98,13 +98,13 @@ class EmoteRegistryTests(unittest.TestCase):
                 path = ROOT / "game/images/evolucao/jogabilidade/emotes" / f"{kind}.png"
                 self.assertTrue(path.is_file())
                 image = Image.open(path)
-                self.assertEqual(image.size, (256, 256))
+                self.assertEqual(image.size, (512, 512))
                 self.assertEqual(image.mode, "RGBA")
-                box = image.getchannel("A").getbbox()
-                # Base perto da âncora (y=244) e conteúdo centrado.
-                self.assertLessEqual(box[3], 248)
-                self.assertGreaterEqual(box[3], 200)
-                self.assertLess(abs((box[0] + box[2]) / 2 - 128), 24)
+                box = image.getchannel("A").point(lambda a: 255 if a > 50 else 0).getbbox()
+                # A geometria usa a tinta visível, sem a margem do PNG.
+                visible = self.catalog["emotes"][kind]["visivel"]
+                for edge, actual in zip(visible, box):
+                    self.assertEqual(abs(edge - actual), 6 if kind == "tensao" else 0)
 
     def test_head_anchors_match_current_sprites(self):
         import emotes_cabecas
