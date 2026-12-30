@@ -37,6 +37,7 @@ testsuite autosave_marcos:
         assert eval renpy.can_load("rw-autosave-marcos-1") == ligado
         if eval ligado:
             assert eval renpy.slot_json("rw-autosave-marcos-1")["_save_name"].startswith("Conquista")
+            assert eval FileJson("rw-autosave-marcos-1", "rw_retomada", slot=True) == retomada_contexto()
             assert screen "autosave_feedback"
             pause until not screen "autosave_feedback"
         else:
@@ -48,13 +49,34 @@ testsuite autosave_marcos:
         assert eval renpy.can_load("rw-autosave-marcos-2") == ligado
         if eval ligado:
             assert eval renpy.slot_json("rw-autosave-marcos-1")["_save_name"] == "Semana 1 concluída"
+            assert eval FileJson("rw-autosave-marcos-1", "rw_retomada", slot=True)["semana_concluida"] == 1
             assert screen "autosave_feedback"
+            $ renpy._rw_conquista = renpy.slot_json("rw-autosave-marcos-2")
+            run Rollback()
+            pause until screen "agenda_virada"
+            click id "agenda_virada_comecar"
+            pause until screen "im_parada"
+            assert not screen "autosave_feedback"
+            assert eval renpy.slot_json("rw-autosave-marcos-2") == renpy._rw_conquista
+            assert eval not renpy.can_load("rw-autosave-marcos-3")
+            $ renpy._rw_semana = renpy.slot_json("rw-autosave-marcos-1")
+            $ inventario.remove("medalha_estudioso")
+            run FileLoad("rw-autosave-marcos-1", slot=True, confirm=False)
+            pause until eval "medalha_estudioso" in inventario
+            run Function(renpy.restart_interaction)
+            pause 0.2
+            assert screen "im_parada"
+            assert eval renpy.slot_json("rw-autosave-marcos-1") == renpy._rw_semana
+            assert eval autosave_pendente is None
+            assert not screen "autosave_feedback"
             $ inventario.remove("medalha_estudioso")
             run FileLoad("rw-autosave-marcos-2", slot=True, confirm=False)
             pause until eval "medalha_estudioso" in inventario
+            run Function(renpy.restart_interaction)
+            pause 0.2
             assert eval renpy.get_screen("say") is not None or renpy.get_screen("choice") is not None
-            assert eval "medalha_estudioso" in inventario
-            assert eval renpy.slot_json("rw-autosave-marcos-1")["_save_name"] == "Semana 1 concluída"
+            assert eval renpy.slot_json("rw-autosave-marcos-1") == renpy._rw_semana
+            assert eval autosave_pendente is None
             assert not screen "autosave_feedback"
 
     testcase conclusao_da_ultima_semana:

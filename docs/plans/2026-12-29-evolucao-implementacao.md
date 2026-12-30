@@ -244,6 +244,32 @@ Suítes: `temas_restantes`, `joice_celular`, `revisao_percursos`, `revisao_apren
 
 Suítes: `oficina_trocado`, `oficina_farol`, `oficina_saude`, `st_fluxo_duplicado`.
 
+### Acabamento e vontade de continuar, rodada 12
+
+Os aceites estão em [decisões, P01 a P16](../evolucao-2026-12-28/decisoes.md). Quem já é dono do arquivo recebe o item. Só quatro frentes são novas.
+
+| Frente | Códigos | Execução | Revisão | Depende de |
+|---|---|---|---|---|
+| 1E Luz e sombra | P01; prova de P02 | Astra High | Opus High | P01 já; dados de plano depois do Encaixe |
+| 1F Emotes | P05 | Astra High | Opus Medium | arte e tela já; lista de falas depois da 1C |
+| 1G Sons | P07, P08; vibração e foto de P09 | Astra High | Opus Medium e escuta do dono | amostras já; entram depois da escuta |
+| 1H Detalhes próximos | prova de P03 | Astra High | dono vê | vaga livre na máquina |
+
+| Item | Vai para |
+|---|---|
+| P06, restante das placas | Letreiros; o cabeçalho de `st_vidro_coluna` depois do Encaixe |
+| P09, retorno nas três bancadas | 1D |
+| P09, mochila e favores | 2A |
+| P09, foto do quarto | 3D |
+| P10 e P16, textos dos cartões | 1C |
+| P10 e P16, tela do fim da semana | 2A; lição no caderno pela 2B |
+| P11 e relatórios da Saúde | 3B |
+| P12, P13 (papel da Lorena) e P14 | 3A |
+| P13 (placa do Kauã) | 3C |
+| P15 | 3E guarda a vaga vista; 3D mostra no epílogo |
+
+P02, P03 e P07 passam pelo dono antes de entrar. As outras não esperam.
+
 ### Onda 2. Celular, notebook e cidade
 
 Opus High cuida das telas e falas. Sol High cuida da fila, fotos e persistência. Astra High diagnostica falha de JPEG, retomada web ou duplicação entre Papo e cenas. Outro Sol High revisa C03, C09, C14 e progresso salvo. Sonnet Medium revisa as demais regras e telas.
@@ -343,21 +369,26 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | Frente | Estado | Commit | Provas | Pendências |
 |---|---|---|---|---|
 | 0A, primeiro lote | junto na main | `9c9f418b` a `a6c59b53` | 80/80 casos na branch; revisão do Opus corrigida e relida | cabeçalho sem linha vazia na 2A; ID fixo das entregas na 2C; tradução por lote |
-| 0A, segundo lote | em andamento | | | contratos de fases, aparelhos, movimento, tempo e bastão |
+| 0A, segundo lote | junto na main | até `0ccbbe4d` | 17/17 nas suítes da frente e lint limpo; revisão do Opus corrigida e relida | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
 | 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
-| 0C | D3 e D9 juntos na main; D4 em andamento | `f2bf37f3`, `16a73e38` | 167/167 casos, lint limpo, capturas conferidas; D4 reproduzido em 10 casos | revisão de D4 |
+| 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
 | Encaixe (D13) | em andamento | | captura do dono com o Guto na conta da sopa | varrer todas as poses sentadas ou recortadas |
-| 1A | a fazer | | | |
-| 1B | a fazer | | | |
-| 1C | ferramenta de H10 junto na main | `2381dae6` a `17627f4a` | revisão do Opus corrigida; 4.595 de 4.598 falas prontas; 17 testes; 12 lotes desfeitos byte a byte | aplicar os textos depois da 0B; 252 traduções a rever |
+| 1A | em andamento, piloto do Mercado | | | aprovar o piloto antes dos lotes |
+| 1B | em andamento | | | |
+| 1C | em andamento | ferramenta em `2381dae6` a `17627f4a` | 4.595 falas prontas para aplicar | H01, H02, H03 e H13; depois os 11 lotes; 252 traduções a rever |
+| Letreiros | em revisão | `ba09e6a2` a `76ca7d06` | 257 casos em 20 suítes; 103 pares de capturas | revisão do Opus; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | a fazer | | | |
+| 1E | em andamento | | | |
+| 1F | em andamento | | | |
+| 1G | em andamento, amostras | | | escuta do dono |
+| 1H | a fazer | | | |
 | 2A | a fazer | | | |
 | 2B | a fazer | | | |
 | 2C | a fazer | | | |
 | 2D | a fazer | | | |
 | 2E | a fazer | | | |
 | 2F | a fazer | | | |
-| 2G | em andamento, Frescobol e Xô, Pombo! | | | cenas e convites depois da 2C |
+| 2G | em revisão | até `959a1890` | 30 casos de `evo_jogos`; 0 diferenças no comparador | segunda leitura do Astra; cenas e convites depois da 2C |
 | 3A | a fazer | | | |
 | 3B | a fazer | | | |
 | 3C | a fazer | | | |

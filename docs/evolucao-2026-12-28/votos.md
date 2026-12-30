@@ -409,3 +409,27 @@ Em paralelo à implementação, e **com página HTML antes de aplicar**:
 - “Auditoria nos áudios e sons e VFX”, brainstorming e o que serve do `wyzowl/sfx-kit`, “pensando em como aumentar engajamento do jogador”.
 - Revisar os emotes: “evite emotes que já são uma face (pois a propria face do personagem deveria transmitir isso)”. Ficam exclamação, confusão, interrogação, reticências, nuvem, lâmpada e parecidos. Pode gerar iconografia nova com o Codex e o Astra.
 - “De resto, siga a implementação que já estava fazendo.”
+
+Sobre a placa “OFERTA” do bandejão, com captura: “às vezes fica torto e um retangulo branco destoa das demais coisas. […] Deve evoluir para algo melhor (ou até mesmo gerar uma imagem separada no codex e depois aplicar por cima). Voce decide”. Vale para todos os cartões e papéis postos por cima do cenário.
+
+## Rodada 12, 30/12/2026
+
+Palavras do dono, coladas da [página](rodada-12.html):
+
+> - Luz do lugar no personagem: Suave, com a forte onde ficar bem. Eu gostei, em algumas o forte parece q deixa a imagem mais escura? Como é o caso do Vinícius (Startup, terraço à noite), então o leve naqueles casos. Mas em outros o forte ficou bom como em Corporativo, janela no fim da tarde. Parece q misturou bem. Em Corporativo, sala de servidores, o forte tambem ficou legal, os personagens se misturam melhor. Na realidade, na maioria dos casos o forte é melhor, eu gostei dessa direção.
+> - Sombra embaixo do sapato: Pode aplicar. Concordo que a sombra precisa evoluir, não é possível pegar a silhueta do personagem e projeta uma sombra de acordo com a direção que está vindo a luz e esmecer/distorcer um pouco? Confesso que o depois ficou discreto demais e parece n'ao combinar com o ângulo em que a luz está entrando. Qual a melhor forma de fazer isso?
+> - Móveis na frente do personagem: Não fazer. Ficaram horríveis, honestamente. Não precisa colocar os personagens no fundo e algum móvel grande na frente. Mas falo sobre talvez redesenhar ou desenhar coisas pequenas q possam dar uma sensação de profundidade nas aproximações ou movimentações de câmera
+> - Ferramentas e nitidez: Concordo, não instalar nada
+> - Desenho dos emotes: Gostei
+> - Quantos momentos com emote: 41, com os extras. Manter os que ja existem, trocando para o novo modelo, e pode fazer os extras.
+> - Placas e cartazes: Pode seguir assim. Essa direção está boa, pode fazer para o restante que precisar
+> - Em quais a proposta ficou melhor?: Desfazer no GranaGo. O som de vibração proposto ainda está mt baixo nos exemplos mostrados. Eu gosto do som do teclado, não é questão de apenas ajustar o timing? Um som de confirmação após é legal (candidatura notebook). Sendo honesto, algumas do Hoje eu preferi. Os sons novos estão mt abafados
+> - Qual suspiro usar: A outra gravação. O atual ficou melhor exceto para Malu
+> - Respostas na tela: Fazer os oito
+> - Quais ideias fazer?: A última imagem da semana, O combinado aparece na hora do aperto, O túnel, de novo na sua mão, A brincadeira que virou objeto, A sua frase no aviso, A vaga que você quase escolheu
+> - Cena do túnel: sem resposta
+> - Cortes no fim da semana e nos relatórios: Pode cortar
+
+E pediu para "considerar e ajustar os planos de orquestracao, etc para incluir tbm apos os ajustes".
+
+**Como a coordenação leu dois trechos.** Emotes: ele marcou 41, mas escreveu para manter os que já existem. Nenhum momento atual sai; todos trocam de desenho. Suspiros: a gravação de hoje fica para todos, em volume audível, e Malu usa a outra.

@@ -44,6 +44,49 @@ default st_pareou_confirmacao = False
 default st_bug_adiado = False
 default st_incidente_sabado = False
 
+# None distingue quem não passou pela bancada de quem escolheu A.
+default st_candidata_original = None
+default st_rafa_resultado = None
+default st_granago_revisao = None
+default st_granago_percentual = 0
+
+init python:
+    def st_escolher_candidata(versao):
+        """Semana 6, na confirmação da escolha da bancada."""
+        if versao not in ("A", "B") or st_candidata_original or st_rafa_resultado or st_granago_revisao:
+            return False
+        store.st_candidata_original = versao
+        return True
+
+    def st_resultado_rafa(resultado):
+        """Registrar o desfecho uma vez, após a recusa, o teste ou o conserto."""
+        if st_rafa_resultado or st_granago_revisao or resultado not in ("recusou", "testou", "conserto"):
+            return False
+        if resultado == "conserto" and st_candidata_original == "B":
+            return False
+        store.st_rafa_resultado = resultado
+        return True
+
+    def st_candidata_efetiva():
+        return "B" if st_rafa_resultado == "conserto" else (st_candidata_original or "A")
+
+    def st_enviar_revisao():
+        """Semana 7. A loja recebe exatamente a cópia testada."""
+        if st_granago_revisao:
+            return False
+        store.st_granago_revisao = st_candidata_efetiva()
+        return True
+
+    def st_liberar_granago():
+        """Na aprovação da loja, na semana 8. O plantão decide se amplia."""
+        if not st_granago_revisao or st_granago_percentual:
+            return False
+        store.st_granago_percentual = 10
+        return True
+
+    def st_versao_bia():
+        return st_granago_revisao if st_granago_percentual else None
+
 default st_d02_mvp = False
 default st_d04_roteiro = False
 default st_d05_episodio = False
