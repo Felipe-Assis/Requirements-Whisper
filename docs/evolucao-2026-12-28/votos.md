@@ -350,3 +350,13 @@ Depois da queda de luz das 20h05:
 > Continue a orquestracao e o trabalho dos subagentes que foi interrompido por uma queda de luz. Continue documentando e explorando e implementando. De continuidade aos trabalhos
 
 > Por favor, revise tudo o que foi discutido desde o inicio da sessao e documentado, e atencao para nao esquecer nada que foi decidido e aprovado
+
+> Sim, mas voce tem os htmls anteriores como referencia? la ja tinha um esboço dos aplicativos, telas, backgrounds, efeitos, etc
+
+> Existe algo q eu precise aprovar ainda? Me mostre
+
+Resposta em [para-aprovar.html](para-aprovar.html).
+
+Jogando, com uma captura da cozinha da república (`story/favores/18_conta_sopa.rpy`):
+
+> A proposito, algumas telas podem ter alguns personagens nao encaixando corretamente como eh o caso do Guto

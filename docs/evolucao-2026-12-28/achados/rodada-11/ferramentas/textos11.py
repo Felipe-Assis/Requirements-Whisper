@@ -6,7 +6,7 @@ fala=lambda i:re.sub(r"\[(riso|suspiro|pausa)\]\s*","","  ".join(t[1] for t in R
 tem=lambda r,i:os.path.exists(D+f"vozes/rodada-{r}/{i}.mp3")
 def bt(r,a,q): return f'<button type="button" class="ouvir" data-ouve="../{a}" aria-pressed="false" aria-label="Ouvir {_e(r)}, {_e(q)}">{_e(r)}</button>'
 def sel(i,n,ops=("Boa","Entonação ruim","Exagerada","Timbre diferente","Não serve")): return f'<select data-fala="{_e(n)} {i}" aria-label="O que achou da fala {i} de {_e(n)}?"><option value="">O que achou?</option>{"".join(f"<option>{o}</option>" for o in ops)}</select>'
-def linha(i,antes=()): q=RO[i]["quem"]; return f'<li><div><b>{_e(nome(q))}</b>{_e(fala(i))}</div><span>{"".join(bt(f"Rodada {r}",f"rodada-{r}/{i}",nome(q)) for r in antes if tem(r,i))}{bt("Agora" if antes else "Ouvir","rodada-11/"+i,nome(q))}{sel(i,nome(q))}</span></li>'
+def linha(i,antes=()): q=RO[i]["quem"]; return f'<li><div><b>{_e(nome(q))}</b>{_e(fala(i).replace('[baixo]',''))}</div><span>{"".join(bt(f"Rodada {r}",f"rodada-{r}/{i}",nome(q)) for r in antes if tem(r,i))}{bt("Agora" if antes else "Ouvir","rodada-11/"+i,nome(q))}{sel(i,nome(q))}</span></li>'
 def cena(t,leg,ids,seg=None,antes=()):
     c=f'<p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px">{bt("A cena inteira","rodada-11/cena_"+seg,t)}</p>' if seg else ""
     return f"<figure><h3>{t}</h3><figcaption>{leg}</figcaption>{c}<ol>{''.join(linha(i,antes) for i in ids if i in M['falas'])}</ol></figure>"

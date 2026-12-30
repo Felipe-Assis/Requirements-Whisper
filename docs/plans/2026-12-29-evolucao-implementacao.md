@@ -24,6 +24,7 @@
 ## Como trabalhar
 
 - O aceite de cada código vem de “Vale hoje” e de [Comportamento aprovado, item a item](../evolucao-2026-12-28/decisoes.md#comportamento-aprovado-item-a-item). Valem as regras G01 a G20 de [decisoes.md](../evolucao-2026-12-28/decisoes.md). As fontes da R10 indicadas abaixo atualizam os pontos correspondentes. Divergências voltam à coordenação. A frente só fecha com prova de cada código. O que não couber volta com o motivo, e ninguém corta sozinho. As suítes somam ao aceite, não o substituem.
+- **Toda tela, cena ou efeito segue um esboço aprovado.** [esbocos.md](../evolucao-2026-12-28/achados/implementacao/esbocos.md) diz qual protótipo vale para cada código, em que página ele está e que imagens abrir. A entrega traz a captura do jogo ao lado do esboço, e a revisão compara as duas.
 - Usar o [mapa técnico](../evolucao-2026-12-28/achados/rodada-6/mapa-tecnico.md) para localizar o código. As reservas e os testes deste plano já incluem os ajustes da [revisão com evidências](../evolucao-2026-12-28/achados/rodada-10/revisao-do-plano.md). Caminhos do jogo partem de `game/`. Telas sem pasta ficam em `scripts/mechanics/`.
 - Um responsável por arquivo de cada vez. Pedir os encaixes a ele. A coordenação confere as reservas antes de distribuir. Uma pessoa cuida do autopiloto. Integrar uma frente por vez, com um commit local por funcionalidade. Usar `git revert` da entrega local para desfazer. Push e publicação exigem pedido próprio.
 - Preservar labels, variáveis salvas, retornos `from` e `id` de fala traduzida. Declarar cada estado novo uma vez com `default`. Testar salvar, carregar e voltar a fala. O dono aceita recomeçar sem conversão. Conferir data e miniatura dos saves antigos e a falta de contexto.
@@ -341,6 +342,7 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | 0A | em andamento | `4e76eb79` na branch | 62 casos da fila aprovados antes da queda de luz | validar indicador da semana e perfil da base; revisão do Opus |
 | 0B | em andamento | | | fila, capturas e commit |
 | 0C | junto na main (D3 e D9) | `f2bf37f3`, `16a73e38` | 167/167 casos, lint limpo, capturas conferidas; D4 reproduzido em 10 casos | D4 depois da 0A |
+| Encaixe (D13) | em andamento | | captura do dono com o Guto na conta da sopa | varrer todas as poses sentadas ou recortadas |
 | 1A | a fazer | | | |
 | 1B | a fazer | | | |
 | 1C | em andamento, só o aplicador de H10 | | 8 testes focais | conferência completa e ensaio |
