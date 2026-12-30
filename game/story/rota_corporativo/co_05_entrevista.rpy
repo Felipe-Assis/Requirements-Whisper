@@ -75,7 +75,7 @@ label co_05_entrevista:
                 co_mentora "Isso. Agora deixa ele falar."
 
     show co_solicitante mesa_thinking at torre_mesa_direita
-    co_solicitante "Foi semana passada. O notebook do Wellington, um técnico meu, ficou sem VPN. E sem VPN ele não baixa as ordens de serviço."
+    co_solicitante "Foi semana retrasada. O notebook do Wellington, um técnico meu, ficou sem VPN. E sem VPN ele não baixa as ordens de serviço."
     co_solicitante "Liguei pra central de manhã e me disseram que tava com o grupo de rede. Liguei de tarde, aí já tava em análise."
     $ cam25_foco(0.8, y=0.6, z=1.12)
     co_solicitante "No outro dia cedo eu liguei de novo, e a terceira pessoa me disse que tinha sido resolvido na véspera. Na véspera! E ninguém tinha escrito nada."

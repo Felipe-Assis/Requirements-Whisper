@@ -2793,7 +2793,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 87 | `co_16b_incidente` | `call co_16b_chamado from _co_16b_chamado` |
 | 88 | `co_16b_incidente` | `call co_16b_aviso from _co_16b_aviso` |
 | 89 | `co_16b_incidente` | `call co_16b_regra from _co_16b_regra` |
-| 177 | `co_16b_chamado` | `call pausa_de_conversa("nada") from _co_16b_pausa` |
+| 177 | `co_16b_chamado` | `call pausa_de_conversa from _co_16b_pausa` |
 | 285 | `co_16b_regra` | `call mensagem_recebida_entrada("co_qualidade") from _co_16b_mensagem_ingrid` |
 
 </details>

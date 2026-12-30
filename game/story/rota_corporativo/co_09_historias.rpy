@@ -25,7 +25,7 @@ label co_09_historias:
 
     show expression "images/artifacts/co_sgc_legado.png" as tela_sgc at corp_artefato zorder 45
     with dissolve
-    co_mentora "E este aqui você já conhece, o chamado 48213. Está como Resolvido, com o campo Solução em branco. Para quem abriu, é como se nada tivesse acontecido."
+    co_mentora "E o chamado dele você já conhece, é o 48213. Está como Resolvido, com o campo Solução em branco. Para ele, é como se nada tivesse acontecido."
     hide tela_sgc
     with dissolve
 

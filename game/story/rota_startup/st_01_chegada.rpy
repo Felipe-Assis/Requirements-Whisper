@@ -93,7 +93,7 @@ label st_01_chegada:
     st_mentora "Davi, mostra o app? Explica melhor que qualquer apresentação."
     st_mobile "Bora! É bem simples: você lança um gasto, ele entra na lista do mês e o total sobe."
 
-    show expression "images/artifacts/st_app_gastos.png" as st_tela_app at artefato_tela
+    show expression "images/artifacts/st_app_gastos_beta.png" as st_tela_app at artefato_tela
     with dissolve
     "{i}Na tela da esquerda, a lista de janeiro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.{/i}"
     st_mobile "Toca no mais, digita o valor, escolhe a categoria e salva. Dá uns cinco segundos."

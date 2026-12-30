@@ -34,8 +34,8 @@ label st_16_codificacao:
     show expression "images/artifacts/st_app_gastos.png" as tela_app at artefato_tela
     with dissolve
 
-    "{i}Na tela da esquerda, a lista do mês: total de R$ 100,00 e o almoço de R$ 20,00 no topo. Na da direita, a caixa que pergunta \"Excluir Almoço, R$ 20,00?\", com os botões Cancelar e Excluir.{/i}"
-    st_mobile "São dois caminhos. Se ela confirmar, o almoço sai e o total vai pra R$ 80. Se cancelar, não muda nada e o total fica em R$ 100."
+    "{i}Na tela da esquerda, a lista do mês: total de R$ 100,00 e dois almoços de R$ 20,00 no topo. Na da direita, a caixa que pergunta \"Excluir Almoço, R$ 20,00?\", com os botões Cancelar e Excluir.{/i}"
+    st_mobile "São dois caminhos. Se ela confirmar, o almoço repetido sai e o total vai pra R$ 80. Se cancelar, não muda nada e o total fica em R$ 100."
 
     hide tela_app
     show st_mobile sentado at st_lugar("digitando")

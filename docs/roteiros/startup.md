@@ -135,7 +135,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 66 | `show st_mobile chegada at planos_posicao(right_zoom)` |
 | 79 | `show st_qualidade thinking at planos_posicao(right_zoom)` |
 | 91 | `show st_mobile thinking at planos_posicao(right_zoom)` |
-| 96 | `show expression "images/artifacts/st_app_gastos.png" as st_tela_app at artefato_tela` |
+| 96 | `show expression "images/artifacts/st_app_gastos_beta.png" as st_tela_app at artefato_tela` |
 | 106 | `show st_mobile neutral at planos_posicao(right_zoom)` |
 | 108 | `show st_qualidade serious at planos_posicao(center_zoom)` |
 | 121 | `show st_mentora thinking at planos_posicao(left_zoom)` |
