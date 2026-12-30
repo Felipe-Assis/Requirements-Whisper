@@ -76,6 +76,12 @@ init python:
     def rw_merc_foto():
         return renpy.screenshot_to_bytes(None)
 
+    def rw_merc_borda():
+        """Onde começa o quadro, em pixels da arte."""
+        lugar = rw_merc_vivo()
+        cam = rw_chegada(RW_AMBIENTES["mercado"], min(1.0, lugar.ultimo / RW_AMBIENTES["mercado"]["chega"]) if lugar.chegando else 1.0)[0]
+        return cam[0] - cam[2] / 2.0
+
     def rw_merc_vivo():
         fundo = renpy.game.context().scene_lists.get_displayable_by_tag("master", "bg")
         while isinstance(fundo, renpy.display.motion.Transform):
@@ -293,7 +299,8 @@ testsuite evo_mercado:
         keysym "K_h"
 
     testcase escolha_para:
-        assert eval all(renpy.has_screen(tela) for tela in RW_MOVIMENTO_TELAS)
+        # As duas últimas são da frente 1D e chegam na junção.
+        assert eval all(renpy.has_screen(tela) for tela in RW_MOVIMENTO_TELAS[:-2])
         run Jump("rw_mercado_fundo")
         pause until "Ilustração de sempre."
         advance until "Lugar com vento."
@@ -373,11 +380,14 @@ testsuite evo_mercado:
         assert eval rw_merc_guardada("mercado_exterior_dia") == (hora == 17)
 
     testcase bando_logo_na_chegada:
-        # O céu entra no quadro perto dos 2 s: o bando já precisa estar nele, fora do painel.
+        # O bando entra voando pela borda, e não no meio do céu; perto dos 2 s já está no quadro.
+        $ rw_merc_hora = 15
         run Jump("rw_mercado_chegada")
+        pause until eval rw_merc_vivo() and rw_merc_vivo().bando
+        assert eval rw_merc_vivo().bando.x < rw_merc_borda() + 15
         pause until screen "cenario_endereco"
-        pause 2.2
-        assert eval 700 < rw_merc_vivo().bando.x < 1100
+        pause 1.4
+        assert eval rw_merc_borda() + 60 < rw_merc_vivo().bando.x < rw_merc_borda() + 500
 
     testcase falha_mostra_ilustracao:
         run Jump("rw_mercado_fundo")
@@ -427,6 +437,6 @@ testsuite evo_mercado_sequencia:
         screenshot rw_insp.cap("mercado_%d_4" % hora)
         pause 2.0
         screenshot rw_insp.cap("mercado_%d_5" % hora)
-        # O bando sai de trás do painel por volta dos 9 s; à noite não passa nenhum.
+        # De dia o bando já está longe da borda; à noite não passa nenhum.
         pause 4.0
         screenshot rw_insp.cap("mercado_%d_6" % hora)

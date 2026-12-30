@@ -17,7 +17,7 @@
 
 # Telas que param o lugar enquanto estão abertas.
 define RW_MOVIMENTO_TELAS = ("choice", "chat_with_backend", "escrita_input", "escrita_revisao", "escrita_exemplo",
-    "planejamento_quadro", "aprendizagem_oficina_orientacao", "glossario_termo")
+    "planejamento_quadro", "aprendizagem_oficina_orientacao", "glossario_termo", "teste_animado_tela", "co_limite_tela")
 
 default persistent.rw_chegadas = set()
 
@@ -276,7 +276,7 @@ init python:
             largura, altura = config.screen_width, config.screen_height
             cam, junto = rw_chegada(dados, min(1.0, tempo / dados["chega"]) if self.chegando else 1.0)
             rajada = .55 * (1 - rw_liso((tempo - .6) / 2.6))
-            self.passa_tempo(dados, tempo, rajada)
+            self.passa_tempo(dados, tempo, rajada, cam[0] - cam[2] / 2.0)
 
             if self.modelo is None:
                 self.modelo = Model(size=(largura, altura)).shader(self.programa())
@@ -299,7 +299,7 @@ init python:
             self.desenha_soltas(rv, dados, tempo, zoom, tela)
             return rv
 
-        def passa_tempo(self, dados, tempo, rajada):
+        def passa_tempo(self, dados, tempo, rajada, borda):
             if self.ultimo is None or tempo < self.ultimo:
                 self.sorteio = _RwSorteio(int(tempo * 60) + len(self.lugar))
                 self.soltas = [RwSolta(self.sorteio, regra, i) for regra in dados["solta"] for i in range(regra[3])]
@@ -316,8 +316,8 @@ init python:
                 if self.bando.x > 1900:
                     self.bando, self.proximo_bando = None, tempo + 9 + self.sorteio.random() * 8
             elif "aves" in dados and not self.noite and tempo >= self.proximo_bando:
-                # Quem só lê o nome do lugar e avança também precisa ver o bando.
-                self.bando = RwBando(self.sorteio, dados["aves"], dados["aves"][2] if self.primeiro else -60.0)
+                # O primeiro entra pela borda do quadro da hora: quem só lê o nome do lugar e avança também o vê.
+                self.bando = RwBando(self.sorteio, dados["aves"], borda - 20 if self.primeiro else -60.0)
                 self.primeiro = False
 
         def desenha_soltas(self, rv, dados, tempo, zoom, tela):

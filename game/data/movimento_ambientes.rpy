@@ -11,7 +11,7 @@
 #   "por_hora": camadas que têm uma versão de dia e outra à noite, além do fundo e do céu;
 #   "luz": entrada de RW_MOVIMENTO_LUZ, só para o lugar que tem luz própria;
 #   "solta": (figura, de onde sai, onde pousa, quantas, tamanho);
-#   "aves": faixa do céu por onde um bando passa de dia e de onde sai o primeiro, atrás do painel com o nome;
+#   "aves": faixa do céu por onde um bando passa de dia;
 #   "luzinhas": (x, y, alcance) dos insetos em volta das lâmpadas, à noite.
 define RW_AMBIENTES = {
     "mercado": {
@@ -19,7 +19,7 @@ define RW_AMBIENTES = {
         "perto": (.80, -78, 30, -120), "alto": (.52, 18, 15, 500), "sombra": -420, "luz": "luminaria",
         "solta": [("petala", (20, 215, 320, 400), (708, 818), 15, (8, 12)),
                   ("folha", (1150, 30, 1500, 110), (690, 815), 5, (9, 13))],
-        "aves": (20, 95, 590),
+        "aves": (20, 95),
         "luzinhas": [(621, 292, 34), (1138, 386, 24), (700, 446, 22)],
     },
     "torre": {
@@ -27,14 +27,14 @@ define RW_AMBIENTES = {
         "perto": (1.0, -40, 34, 300), "alto": (.60, 150, 17, 900), "sombra": -300,
         "luz": "torre", "por_hora": ("longe", "luzes"),
         "solta": [("amarela", (60, 60, 480, 380), (858, 892), 19, (7, 11))],
-        "aves": (60, 240, 560),
+        "aves": (60, 240),
     },
     # O prédio da equipe, na Saúde.
     "saude": {
         "cam": (768, 588, 1536), "fim": (768, 432, 1420), "chega": 3.4,
         "perto": (.92, -60, 32, 120), "alto": (.62, 150, 16, 300), "sombra": -150, "luz": "janelas",
         "solta": [("amarela", (30, 20, 500, 170), (715, 822), 16, (7, 11))],
-        "aves": (24, 100, 560),
+        "aves": (24, 100),
         "luzinhas": [(1240, 548, 24)],
     },
     "cineclube": {
@@ -51,7 +51,7 @@ define RW_AMBIENTES = {
         "perto": (.45, -50, 20, 200), "alto": (.30, 10, 10, 700), "sombra": -200, "luz": "vitrine",
         "solta": [("folha", (1240, 40, 1500, 260), (800, 885), 8, (8, 12)),
                   ("folha", (180, 60, 900, 120), (850, 905), 5, (9, 13))],
-        "aves": (10, 60, 900),
+        "aves": (10, 60),
     },
     # A casa aparece muitas vezes: uma entrada curta, de quem vem pela calçada.
     "republica": {
@@ -59,14 +59,14 @@ define RW_AMBIENTES = {
         "perto": (.70, -60, 24, 300), "alto": (.45, 40, 12, 900), "sombra": -300,
         "solta": [("petala", (110, 260, 560, 520), (850, 915), 12, (8, 12)),
                   ("folha", (20, 40, 380, 150), (880, 930), 4, (9, 13))],
-        "aves": (30, 120, 1150),
+        "aves": (30, 120),
     },
     # Desce da copa do ipê até a rua.
     "bandejao": {
         "cam": (460, 270, 900), "fim": (768, 510, 1520), "chega": 3.4,
         "perto": (.60, -40, 26, 700), "alto": (.40, 10, 13, 200), "sombra": -500,
         "solta": [("amarela", (40, 90, 440, 380), (650, 735), 18, (7, 11))],
-        "aves": (20, 70, 700),
+        "aves": (20, 70),
     },
     # Abre no portão da entrada e sobe pela fachada.
     "casarao": {
@@ -74,21 +74,21 @@ define RW_AMBIENTES = {
         "perto": (.70, -70, 26, 500), "alto": (.42, 20, 13, 100), "sombra": -250,
         "solta": [("petala", (20, 240, 420, 500), (870, 930), 14, (8, 12)),
                   ("folha", (30, 40, 620, 130), (885, 940), 5, (9, 13))],
-        "aves": (20, 90, 640),
+        "aves": (20, 90),
     },
     # Sai de trás da árvore da calçada.
     "instituto": {
         "cam": (560, 330, 1120), "fim": (768, 470, 1500), "chega": 3.4,
         "perto": (.80, -60, 30, 100), "alto": (.50, 40, 15, 800), "sombra": -100,
         "solta": [("folha", (60, 60, 760, 160), (800, 900), 12, (8, 12))],
-        "aves": (20, 80, 780),
+        "aves": (20, 80),
     },
     # Vem do cais, da direita para a porta.
     "aceleradora": {
         "cam": (1030, 420, 1010), "fim": (768, 500, 1530), "chega": 3.6,
         "perto": (.95, -40, 36, 0), "alto": (.60, 30, 18, 600), "sombra": -600,
         "solta": [("folha", (30, 60, 480, 180), (760, 900), 9, (8, 12))],
-        "aves": (40, 170, 900),
+        "aves": (40, 170),
     },
     # Começa no fundo do corredor, pelo arco aberto.
     "galeria": {
@@ -96,7 +96,7 @@ define RW_AMBIENTES = {
         "perto": (.75, -60, 24, 400), "alto": (.45, 20, 12, 0), "sombra": -350,
         "solta": [("petala", (40, 380, 340, 580), (900, 950), 11, (8, 12)),
                   ("folha", (40, 40, 560, 160), (905, 960), 5, (9, 13))],
-        "aves": (20, 90, 380),
+        "aves": (20, 90),
     },
     # Desce do telhado, varanda por varanda, até a porta de vidro.
     "academia": {
@@ -104,7 +104,7 @@ define RW_AMBIENTES = {
         "perto": (.80, -50, 28, 600), "alto": (.50, 60, 14, 300), "sombra": -450,
         "solta": [("petala", (90, 360, 520, 600), (905, 960), 13, (8, 12)),
                   ("folha", (1330, 60, 1520, 400), (900, 950), 5, (9, 13))],
-        "aves": (60, 170, 1180),
+        "aves": (60, 170),
     },
     # Sai de trás das flores, na sombra da árvore.
     "praca": {
@@ -112,21 +112,21 @@ define RW_AMBIENTES = {
         "perto": (.75, -50, 26, 300), "alto": (.45, 20, 13, 900), "sombra": -300,
         "solta": [("petala", (20, 60, 260, 220), (640, 900), 10, (8, 12)),
                   ("folha", (200, 40, 760, 180), (760, 980), 9, (9, 13))],
-        "aves": (40, 160, 640),
+        "aves": (40, 160),
     },
     # Desce da copa até o calçadão.
     "orla": {
         "cam": (560, 290, 1020), "fim": (768, 500, 1500), "chega": 3.4,
         "perto": (.85, -40, 28, 500), "alto": (.50, 20, 14, 100), "sombra": -200, "luz": "mar",
         "solta": [("folha", (40, 60, 700, 220), (700, 980), 12, (8, 12))],
-        "aves": (60, 200, 760),
+        "aves": (60, 200),
     },
     # Abre no Pão de Açúcar e recua para a sombra da árvore.
     "aterro": {
         "cam": (1130, 400, 800), "fim": (768, 480, 1500), "chega": 3.6,
         "perto": (.85, -30, 28, 200), "alto": (.50, 40, 14, 800), "sombra": -350, "luz": "mar",
         "solta": [("folha", (100, 60, 1200, 220), (720, 980), 14, (8, 12))],
-        "aves": (80, 220, 900),
+        "aves": (80, 220),
     },
     # Dobra a curva da ladeira e encontra a porta aberta.
     "pontes": {
@@ -134,7 +134,7 @@ define RW_AMBIENTES = {
         "perto": (.50, -40, 20, 800), "alto": (.34, 10, 10, 100), "sombra": -200,
         "solta": [("petala", (1340, 220, 1520, 420), (640, 760), 8, (7, 10)),
                   ("folha", (40, 60, 560, 320), (860, 950), 10, (9, 13))],
-        "aves": (10, 60, 900),
+        "aves": (10, 60),
     },
 }
 
