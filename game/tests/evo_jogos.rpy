@@ -56,6 +56,26 @@ init python in jogos_prova:
             raise Exception("%s: a partida está em pausa." % nome)
         return store.rw_insp.cap(nome, maior)
 
+    def disse_pontos():
+        """A última fala termina com um total que a partida já teve."""
+        import re
+        r = re.search(r"(\d+) pontos\.$", jogos.mesa.escrito)
+        return bool(r) and int(r.group(1)) <= jogos.mesa.J.pts
+
+    def depois_da_dica():
+        """Pede os pontos com uma dica no ar. Devolve o que a voz disse na hora e depois."""
+        m = jogos.mesa
+        m.diz("Dica de teste com umas palavras.")
+        m.fala_tudo()
+        m.pontos()
+        m.anda(1 / 60.0)
+        antes = m.escrito
+        for i in range(60 * 5):
+            if disse_pontos():
+                break
+            m.anda(1 / 60.0)
+        return antes
+
     def fim():
         anda(ate=lambda J: J.fase == "fim")
         anda(3, joga=False)
@@ -230,6 +250,7 @@ testsuite evo_jogos:
 
     after testcase:
         $ renpy.display.interface.keyboard_focused = True
+        $ _preferences.self_voicing = False
         $ persistent.texto_maior, persistent.vida_movimento, config.variants = renpy._rw_jogos_prefs
 
     testcase regras_e_limites:
@@ -412,6 +433,32 @@ testsuite evo_jogos:
         run Function(jogos_prova.tecla, 27)
         pause until eval jogos.mesa.para
         assert eval not renpy.music.get_playing("jogos_colunas")
+
+    testcase pontos_de_ouvido:
+        parameter jogo = ["louca", "frescobol", "pombo"]
+        parameter modo = ["jogos_jogar", "jogos_calma"]
+        $ _preferences.self_voicing = "debug"
+        run Call("joguinhos_abrir", jogo)
+        pause until screen "joguinhos"
+        click id modo
+        pause until eval jogos_prova.pag() == "jogo"
+        run Function(jogos_prova.anda, None, lambda J: J.pts > 30)
+        run Function(jogos_prova.tecla, 113)
+        pause until eval jogos_prova.disse_pontos()
+        # A dica que está sendo lida vai até o fim.
+        $ rw_jogos_r = jogos_prova.depois_da_dica()
+        assert eval "Dica de teste" in rw_jogos_r and jogos_prova.disse_pontos()
+        # O botão e a pausa dizem o mesmo.
+        $ jogos.mesa.escrito = ""
+        click id "jogos_pontos"
+        pause until eval jogos_prova.disse_pontos()
+        run Function(jogos.mesa.pausa, True)
+        pause until eval jogos.mesa.escrito == "Pausa."
+        run Function(jogos_prova.tecla, 113)
+        pause until eval jogos_prova.disse_pontos()
+        run Preference("self voicing", "disable")
+        pause .1
+        assert not id "jogos_pontos"
 
     testcase save_no_meio_e_no_fim:
         parameter jogo = ["louca", "frescobol", "pombo"]

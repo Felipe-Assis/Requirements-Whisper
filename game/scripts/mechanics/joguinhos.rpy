@@ -373,6 +373,8 @@ init -1 python in jogos:
             self.fala = self.dica = self.anun = self.placa = self.caida = self.pv = None
             self.bv = self.bp = self.pulo = self.alegre = self.triste = self.susto = self.sind0 = self.fim = 0.0
             self.quem, self.gente, self.recado = "", par, ""
+            # Até quando a última fala deve durar, no relógio da tela.
+            self.livre = 0.0
             self.la, self.ld, self.pvx, self.pvn, self.mira = 1, 1.0, -1, -1, False
             self.nivel, self.rec = nivel(jogo), escada(jogo)
             self.mov = movimento()
@@ -479,7 +481,7 @@ init -1 python in jogos:
             """Toda saída passa por aqui: botão Sair, fim, outra rodada, carregar um save."""
             self.J = self.T = self.arte = self.pede = None
             self.jogo = self.modo = self.par = ""
-            self.para = self.gravou = self.parado = self.toque = False
+            self.para = self.gravou = self.parado = self.toque = self.quer = False
             self.ac = self.ult = 0.0
             self.escrito = ""
             self.alvos = python_dict()
@@ -518,11 +520,24 @@ init -1 python in jogos:
                 self.T.dica = Estado(t=__(t), v=d)
                 self.diz(__(t))
 
+        def pontos(self):
+            """Diz o total de agora. Espera a dica que está sendo lida, ou vai junto com a próxima."""
+            if self.J is not None and self.J.fase != "fim":
+                self.quer = True
+                if self.para:
+                    self.fala_tudo()
+
         def fala_tudo(self):
+            if self.quer and (self.frases or self.para or self.T.t >= self.T.livre):
+                self.quer = False
+                self.diz(__("%s pontos.") % self.J.pts)
             if self.frases:
                 t = " ".join(self.frases).replace("|", " ")
                 del self.frases[:]
                 self.escrito = t
+                if self.T is not None:
+                    # O motor não avisa quando a voz termina. Umas 14 letras por segundo é o ritmo comum.
+                    self.T.livre = self.T.t + min(6, len(t) / 14.0)
                 renpy.display.tts.speak(t, translate=False)
 
         def anda(self, dt):
@@ -579,7 +594,7 @@ init -1 python in jogos:
             """Uma vez por partida, com a dupla do começo. Voltar falas ou carregar não repete o recorde."""
             if self.gravou:
                 return
-            self.gravou = True
+            self.gravou, self.quer = True, False
             J, jogo, r = self.J, self.jogo, store.jogos_recorde
             antes, nivel_antes = recorde(jogo), nivel(jogo)
             passou = passados(jogo, antes or 0, J.pts)
@@ -656,6 +671,10 @@ init -1 python in jogos:
                         self.pede = "fim"
                     else:
                         self.pausa(not self.para)
+                return True
+            if k == pygame.K_q:
+                if baixou and not repete:
+                    self.pontos()
                 return True
             if self.para:
                 return False
@@ -780,7 +799,7 @@ init -1 python in jogos:
                 raise renpy.IgnoreEvent()
 
         def _tts_all(self, raw=False):
-            return __(NOMES[mesa.jogo]) + ". " + mesa.arte.ajuda(mesa) if mesa.J is not None and not mesa.para else ""
+            return __(NOMES[mesa.jogo]) + ". " + mesa.arte.ajuda(mesa) + " " + __("Q diz os seus pontos.") if mesa.J is not None and not mesa.para else ""
 
         _tts = _tts_all
 
@@ -1092,7 +1111,7 @@ style jogos_b_text is jogos_t:
     textalign .5
     align (.5, .5)
 
-screen jogos_botao(rot, acao, c, pri=False, h=86, p=28, voz=None, icone=None, foco=False, nome=None, larg=None):
+screen jogos_botao(rot, acao, c, pri=False, h=86, p=28, voz=None, icone=None, foco=False, nome=None, larg=None, teclado=True):
     button:
         style "jogos_b"
         id (nome or "jogos_" + rot)
@@ -1104,6 +1123,7 @@ screen jogos_botao(rot, acao, c, pri=False, h=86, p=28, voz=None, icone=None, fo
         action acao
         alt (voz or __(rot))
         default_focus (100 if foco else 0)
+        keyboard_focus teclado
         background jogos.Caixa(c.c if pri else c.b, c.a, sombra=True)
         hover_background jogos.Caixa("#ffe08f" if pri else "#fff", c.a, sombra=True, anel=True)
         hbox:
@@ -1560,6 +1580,9 @@ screen jogos_ao_lado(pag, j, c, parceiro, pausa):
                 if solto:
                     use jogos_paragrafo(solto, c)
     elif pag == "jogo":
+        if _preferences.self_voicing:
+            # Durante a partida, Enter e setas são do jogo: ali o botão é do dedo e do mouse, e o teclado usa Q.
+            use jogos_botao(_("Ouvir os pontos (Q)"), Function(jogos.mesa.pontos), c, icone="som", voz=_("Ouvir os pontos. Tecla Q"), nome="jogos_pontos", larg=460, teclado=jogos.mesa.para)
         $ titulo, l, solto = jogos.COMANDOS[j][jogos.mesa.modo or "tempo"]
         if j == "pombo" and jogos.mesa.modo == "calma":
             use jogos_quadro(_("Agora"), c, dest=True):
