@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-30 19:03 -03 | Claude Code (coordenação) e frente Encaixe | Claude Opus 5.6, revisão GPT-6.3-Astra | — | 691e0b1f, junção 1fbb231e | Personagens, móveis e lembranças encaixados nos cenários, na main local. Lint e cinco suítes na junção
 2026-12-30 18:19 -03 | Claude Code (coordenação) e frente 1C | Claude Opus 5.6 | — | 44f9b3b6, junção f44a8d2a | Quadro e mural da sala de estudo às 19h10 e nove módulos de testes Python acertados, na main local. Lint e três suítes na junção
 2026-12-30 17:45 -03 | Claude Code (coordenação) e frente 1H | GPT-6.3-Astra; ajuste e testes da coordenação | — | da8d853b, 16070d96, aa9bf57c, junção db9db138 | Objetos próximos da câmera em onze cenas, na main local. Lint e quatro suítes na junção
 2026-12-30 17:38 -03 | Claude Code (coordenação) e frente 1D | Claude Opus 5.6, revisão GPT-6.3-Astra | — | b277d0ae, 2175f853, junção 95f8aa4c | Bancadas com teste animado, régua das 72 horas e aviso do que falta, na main local. Lint e quatro suítes na junção

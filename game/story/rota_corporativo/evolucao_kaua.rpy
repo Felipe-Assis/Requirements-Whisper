@@ -66,7 +66,7 @@ label evolucao_kaua_saida:
     if co_kaua_agenda:
         co_dev "O salão tá de pé, e a terça também. Troquei o ‘não mexer’ por quatro linhas explicando a segunda-feira."
         co_dev "E eu contei pro [NOME_CO_LEGADO]. Ele nem riu, só perguntou pra quem a pessoa liga se der problema."
-        show co_legado neutral at corp_pos(1320, 0.50)
+        show co_legado neutral at corp_pos(1320, 0.62)
         with dissolve
         $ corp_foco(0.60, 1.08, t=1.8)
         co_legado "Ele deixou o próprio telefone, igual eu fiz em 2010. O meu toca até hoje."

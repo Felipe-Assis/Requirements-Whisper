@@ -123,7 +123,7 @@
     "text": "A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.",
     "reaction": "risada_aberta",
     "reason": "Texto diz que ri mais alto que a sala.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:130"
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:132"
   },
   {
     "character": "joice",
@@ -270,7 +270,7 @@
     "text": "Perfeito! Se ela cancelou, é porque desistiu, então nada muda. Esse vira o segundo critério, junto do primeiro.",
     "reaction": "concordancia_aham",
     "reason": "Confirma que cancelar a exclusão mantém o gasto e transforma a proposta num critério.",
-    "source": "game/story/rota_startup/st_09_historias.rpy:149"
+    "source": "game/story/rota_startup/st_09_historias.rpy:153"
   },
   {
     "character": "st_techlead",
@@ -305,7 +305,7 @@
     "text": "Boa. Agora eu não sei responder, e não quero chutar.",
     "reaction": "duvida",
     "reason": "Diante da pergunta sobre exclusão sem internet, admite não saber e evita chutar; Hum é ponderação dessa lacuna.",
-    "source": "game/story/rota_startup/st_09_historias.rpy:184"
+    "source": "game/story/rota_startup/st_09_historias.rpy:188"
   },
   {
     "character": "co_mentora",
@@ -1308,7 +1308,7 @@
     "text": "Obrigado, gente. E até março eu prometo responder qualquer pergunta, até as bobas.",
     "reaction": "risadinha",
     "reason": "Promete responder até as perguntas bobas.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:125",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:126",
     "curation": "e7-20261114"
   },
   {
@@ -1316,7 +1316,7 @@
     "text": "Você ri, mas a pergunta é séria. A gente precisa guardar o que vocês dois sabem.",
     "reaction": "risadinha",
     "reason": "Ri, mas a pergunta é séria.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:133",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:135",
     "curation": "e7-20261114"
   },
   {

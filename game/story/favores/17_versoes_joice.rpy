@@ -110,10 +110,10 @@ label favor_versoes_joice_conferir:
     # O café inteiro primeiro; a câmera chega à mesa quando ela mostra o HD.
     $ joice_plano("cafe")
     $ joice_cafe_mesa()
-    show joice hd_neutral at planos_pessoa(1075, 1010, 0.52)
+    show joice hd_neutral at planos_pessoa(*JOICE_LUGARES["cafe"][3:6])
     with corte_g1
     "{i}No café da esquina, [NOME_JOICE] já escolheu a mesa. Quando vê você, ergue um HD pequeno como quem mostra um brinco novo.{/i}"
-    $ cam25_foco(0.57, 0.34, z=1.26, t=2.6)
+    $ cam25_foco(0.52, 0.53, z=1.26, t=2.6)
     if favor_historia_valor("versoes_joice", "rotina") == "peca":
         joice "Terminei uma peça, copiei a peça! Tô insuportável."
     else:
@@ -131,21 +131,21 @@ label favor_versoes_joice_conferir:
         "Confiar no aviso de cópia concluída":
             $ favor_escolher("versoes_joice", "conferir", "aviso")
             joice "Eu queria. Mas vamos fingir que eu perdi o molde do ombro hoje."
-            $ cam25_foco(0.60, 0.34, z=1.38, t=1.8, desfoque=6.0)
+            $ cam25_foco(0.53, 0.54, z=1.38, t=1.8, desfoque=6.0)
             "{i}Vocês procuram no HD. A pasta dos moldes não está lá. O aviso só dizia que o programa tinha terminado, e tinha mesmo.{/i}"
             joice "Ele copiou tudo o que eu marquei. Eu é que marquei pouco."
             "{i}Vocês fazem o teste que faltava: trazem um desenho para uma pasta vazia e abrem em tamanho real no seu notebook.{/i}"
         "Contar os arquivos e ver se o número bate":
             $ favor_escolher("versoes_joice", "conferir", "contar")
             "{i}Duzentos e doze de um lado, duzentos e doze do outro. Por curiosidade, vocês abrem um. Nada aparece: ele tem 0 KB.{/i}"
-            $ cam25_foco(0.60, 0.34, z=1.38, t=1.8, desfoque=6.0)
+            $ cam25_foco(0.53, 0.54, z=1.38, t=1.8, desfoque=6.0)
             joice "Esse assinou a lista de presença e foi embora."
             "{i}O número bate mesmo com um arquivo vazio, e não conta o que ficou fora da lista: a pasta dos moldes nunca foi copiada.{/i}"
             "{i}Vocês fazem o teste que faltava: trazem um desenho para uma pasta vazia e abrem em tamanho real no seu notebook.{/i}"
     show joice hd_neutral
     "{i}Ela inclui a pasta dos moldes, refaz a cópia e repete o teste. Desta vez, o molde abre.{/i}"
     show joice hd_positive
-    $ cam25_foco(0.57, 0.34, z=1.18, t=2.4)
+    $ cam25_foco(0.52, 0.52, z=1.18, t=2.4)
     joice "Então cópia só conta depois que volta. Vou anotar isso num lugar onde eu não consiga salvar por cima."
     $ favor_retornar("versoes_joice", "retorno")
     $ favor_concluir("versoes_joice", "copia_testada")

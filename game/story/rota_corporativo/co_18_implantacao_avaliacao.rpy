@@ -224,9 +224,9 @@ label co_18_implantacao_avaliacao:
     $ cenario_servico_mostrar()
     "{i}Segunda-feira, três da tarde.{fast} Na central, o painel de filas parece mais calmo do que na semana passada.{/i}" id co_18_implantacao_avaliacao_52255fb9 with (fade if im_animacoes_ligadas() else None)
 
-    show co_supervisora neutral at corp_pos(640, 0.62)
+    show co_supervisora neutral at corp_pos(640, 0.70)
     show co_mentora neutral at corp_pos(930, 0.56)
-    show co_solicitante neutral at corp_pos(1220, 0.58)
+    show co_solicitante neutral at corp_pos(1240, 0.70)
     with dissolve
 
     $ corp_foco("co_mentora", 1.16)
@@ -255,9 +255,9 @@ label co_18_implantacao_avaliacao:
     hide screen co_consulta_solicitante
     scene bg central_atendimento_tarde
     $ cenario_servico_mostrar()
-    show co_supervisora neutral at corp_pos(640, 0.62)
+    show co_supervisora neutral at corp_pos(640, 0.70)
     show co_mentora neutral at corp_pos(930, 0.56)
-    show co_solicitante neutral at corp_pos(1220, 0.58)
+    show co_solicitante neutral at corp_pos(1240, 0.70)
     with corte_de_plano
     $ corp_foco("co_solicitante", 1.18, t=2.0, desfoque=4.0)
     co_solicitante "E ninguém precisou ligar pra ninguém! Pela primeira vez."
@@ -305,8 +305,8 @@ label co_18_implantacao_avaliacao:
     $ cam25_sai()
     if co_ensaio_reversao:
         "{i}[NOME_CO_QUALIDADE] e [NOME_CO_LEGADO] chegam com a lista do que ficou em aberto.{/i}"
-        show co_qualidade neutral at corp_pos(330, 0.56)
-        show co_legado neutral at corp_pos(1560, 0.56)
+        show co_qualidade neutral at corp_pos(290, 0.70)
+        show co_legado neutral at corp_pos(1610, 0.70)
         with dissolve
     call co_acompanhamento_cena from _co18_acompanhamento
     hide co_qualidade
@@ -352,8 +352,8 @@ label co_18_implantacao_avaliacao:
 
     if co_amizade_total >= 28:
         show co_mentora neutral at corp_pos(560, 0.66)
-        show co_dev neutral at corp_pos(960, 0.50)
-        show co_qualidade neutral at corp_pos(1310, 0.58)
+        show co_dev neutral at corp_pos(960, 0.62)
+        show co_qualidade neutral at corp_pos(1330, 0.62)
         with dissolve
         $ corp_foco("co_mentora", 1.08)
         co_mentora "Nós conversamos aqui. Vai ter uma próxima rodada do Compasso, e a gente quer você nela."
@@ -387,7 +387,7 @@ label co_18_foto:
     hide co_dev
     with dissolve
     show co_mentora neutral at corp_pos(620, 0.62)
-    show co_dev neutral at corp_pos(1250, 0.60)
+    show co_dev neutral at corp_pos(1250, 0.62)
     with dissolve
     $ cam25_sai()
     $ corp_foco("co_dev", 1.10)
@@ -400,7 +400,7 @@ label co_18_foto:
             hide co_mentora
             hide co_dev
             with dissolve
-            show co_dev corrida at foto_vem(1330, 1072, 0.60)
+            show co_dev corrida at foto_vem(1330, 1115, 0.60)
             "{i}[NOME_CO_DEV] apoia o celular no canteiro, aciona o disparo e corre. O capuz chega um pouco depois dele.{/i}"
             hide co_dev
             with dissolve
