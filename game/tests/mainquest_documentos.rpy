@@ -99,7 +99,7 @@ testsuite mainquest_documentos:
         assert eval "C6" in str(notebook_documento("co_doc_arquitetura_visual"))
         screenshot rw_insp.cap("consumidor_compasso_trilha", False)
         keysym "K_ESCAPE"
-        advance until "Critério sem teste. Bem achado."
+        advance until "Ó, um critério sem teste. Bem achado!"
 
     testcase fichas_persistentes_sem_efeito:
         parameter rota = ["saude", "startup", "corporativo"]

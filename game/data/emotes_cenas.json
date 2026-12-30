@@ -182,7 +182,7 @@
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "afeto",
-   "text": "Obrigado, pessoal. E até março eu prometo responder qualquer pergunta. Até as bobas.",
+   "text": "Obrigado, gente. E até março eu prometo responder qualquer pergunta, até as bobas.",
    "reason": "Agradece a homenagem antes da aposentadoria."
   },
   {
@@ -190,7 +190,7 @@
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "determinacao",
-   "text": "Vamos de novo, com calma. O que você precisa ter nas mãos antes de alterar?",
+   "text": "Vamos de novo, com calma. O que você precisa ter na mão antes de mexer?",
    "reason": "Retoma o roteiro com calma antes de alterar o legado."
   },
   {
@@ -198,7 +198,7 @@
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "reflexao",
-   "text": "Calma. O que o plano aprovado diz para esse caso?",
+   "text": "Calma. O que é que o plano aprovado manda fazer nesse caso?",
    "reason": "Pede para consultar o plano antes de agir."
   },
   {
@@ -206,7 +206,7 @@
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "preocupacao",
-   "text": "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.",
+   "text": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
    "reason": "Assume que o script de carga era dele."
   },
   {
@@ -386,7 +386,7 @@
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "ideia",
-   "text": "Bora! Tenho uma ideia de bolo que vai entrar para a história.",
+   "text": "Bora! Eu tenho uma ideia de bolo que vai entrar pra história.",
    "reason": "Sugere um bolo para a surpresa."
   },
   {
@@ -666,7 +666,7 @@
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "preocupacao",
-   "text": "Chegou cedo. Que bom. Olha isso e me diz que eu estou lendo errado.",
+   "text": "Que bom que você chegou cedo. Olha isso aqui e me diz que eu tô lendo errado.",
    "reason": "Pede outra leitura do download suspeito."
   },
   {

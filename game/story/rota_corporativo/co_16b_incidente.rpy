@@ -44,17 +44,17 @@ label co_16b_incidente:
     show co_dev serious at corp_pos(1080, 0.62)
     with dissolve
     $ corp_foco("co_dev", 1.14)
-    co_dev "Chegou cedo. Que bom. Olha isso e me diz que eu estou lendo errado."
+    co_dev "Que bom que você chegou cedo. Olha isso aqui e me diz que eu tô lendo errado."
     "{i}A conta de Edson está baixando a agenda de contatos da empresa. Quatro mil nomes desde as 3h40.{/i}"
-    co_dev "O Edson está em campo desde ontem. Esse homem não baixa nem a foto da festa junina."
+    co_dev "O Edson tá em campo desde ontem. E esse homem não baixa nem a foto da festa junina!"
     $ cam25_sai()
     "{i}Ele liga para o [NOME_CO_LEGADO], põe no viva-voz e volta para a tela. A lista continua descendo.{/i}"
 
     hide co_dev
     $ cg_mostrar("c4")
-    co_dev "Meu dedo está no botão de desligar o servidor. Fala alguma coisa antes que eu aperte."
-    co_legado "(telefone) Tira o dedo, menino. O registro de hoje ainda não foi copiado. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro."
-    co_dev "Então eu fico olhando ele levar tudo?"
+    co_dev "Eu tô com o dedo no botão de desligar o servidor. Fala alguma coisa antes que eu aperte."
+    co_legado "(telefone) Tira o dedo daí, menino. Ninguém copiou o registro de hoje ainda. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro."
+    co_dev "E eu fico aqui olhando ele levar tudo?"
     co_legado "(telefone) Não. Fecha a porta e deixa a luz acesa."
     $ cg_retirar(animar=False)
 
@@ -69,18 +69,18 @@ label co_16b_incidente:
     show co_dev mesa_neutral at corp_mesa(1240, 230, 0.44)
     with corp_corte
     if co_porta_feita:
-        co_dev "O Edson desceu da escada e está ligando de volta. É o número do cadastro. Eu conferi."
+        co_dev "É o Edson. Ele desceu da escada e tá ligando de volta. O número é o do cadastro, eu conferi."
     else:
-        co_dev "Agora o dono da conta. Eu ligo para o número do cadastro dele, não para o que está no chamado."
+        co_dev "Agora falta o dono da conta. Eu vou ligar pro número do cadastro dele, não pro que tá no chamado."
     show co_solicitante campo zorder 45 at co_quadro_ligacao_chega()
-    co_solicitante "(telefone) Fala! Disseram que eu estou roubando a empresa. Eu estou numa subestação, com um sanduíche na mão."
-    co_dev "Edson, confirma para eu anotar: você não ligou para a central esta madrugada?"
-    co_solicitante "(telefone) De madrugada eu estava trocando um disjuntor. Pedi café, e nem isso veio."
+    co_solicitante "(telefone) Fala! Como assim, eu tô roubando a empresa? Eu tô numa subestação, com um sanduíche na mão!"
+    co_dev "Edson, só confirma pra eu anotar: você não ligou pra central essa madrugada, ligou?"
+    co_solicitante "(telefone) Eu? De madrugada eu tava trocando um disjuntor. A única coisa que eu pedi foi café, e nem isso veio."
     show co_dev mesa_serious at corp_mesa(1240, 230, 0.44)
-    co_dev "Alguém ligou dizendo que era você. Saiu com a senha em dois minutos e levou a agenda da empresa."
+    co_dev "Então alguém ligou dizendo que era você. Saiu com a senha em dois minutos e levou a agenda da empresa."
     show co_solicitante campo_serio zorder 45 at co_quadro_ligacao
-    co_solicitante "(telefone) A agenda tem o telefone da minha equipe inteira. O que eu digo para eles?"
-    co_dev "Me dá uma hora. Quando você souber, vai ser por mim, e não pelo corredor."
+    co_solicitante "(telefone) Mas na agenda tem o telefone da minha equipe inteira. O que é que eu digo pra eles?"
+    co_dev "Me dá uma hora. Quem vai te contar sou eu, você não vai ficar sabendo pelo corredor."
     hide co_solicitante
     with dissolve
 
@@ -96,16 +96,16 @@ label co_16b_incidente:
     show co_legado neutral at corp_pos(690, 0.60)
     with fade
     $ corp_foco("co_dev", 1.14, t=2.4)
-    co_dev "Recuperado: senha nova do Edson, com ele do outro lado da linha. E o alerta agora toca no celular do plantão, não numa caixa vazia."
+    co_dev "Pronto, o Edson já tá de senha nova, trocada com ele do outro lado da linha. E o alerta agora toca no celular do plantão, não mais numa caixa de e-mail que ninguém abre."
     $ corp_foco("co_legado", 1.14)
     if co_porta_caiu:
         co_legado "O servidor caiu, voltou e já esqueceu. A Tia Neide nem piscou. Mulher forte."
     else:
         co_legado "A central não parou um minuto."
     if co_porta_perdeu:
-        co_legado "O começo do registro a gente perdeu. O que sobrou está guardado, e na próxima a cópia vem primeiro."
+        co_legado "O começo do registro a gente perdeu, paciência. O que sobrou está guardado, e na próxima a cópia vem primeiro."
     else:
-        co_legado "E o registro está guardado, inteiro."
+        co_legado "E o registro está guardado, inteirinho."
     show co_dev mesa_thinking at corp_mesa(1215, 225, 0.33)
     $ corp_foco("co_dev", 1.18, t=2.0, desfoque=4.0)
     if co_porta_caiu:
@@ -113,13 +113,13 @@ label co_16b_incidente:
         $ corp_foco("co_legado", 1.16)
         co_legado "Depois arrumou, menino. Agora você sabe a ordem certa."
     else:
-        co_dev "De manhã eu ia ser rápido. Ia desligar tudo e me sentir ótimo."
+        co_dev "De manhã eu queria ser rápido. Eu ia desligar tudo e me sentir ótimo."
         $ corp_foco("co_legado", 1.16)
-        co_legado "Você foi rápido, menino. Só que na ordem certa."
+        co_legado "E foi rápido, menino. Só que na ordem certa."
     $ im_registrar_extra("co_extra_incidente")
     $ cam25_sai()
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
-    co_dev "O Edson mandou uma foto. É o sanduíche. Legenda: \"este sou eu mesmo\"."
+    co_dev "Ó, o Edson mandou uma foto. É o sanduíche, com a legenda: \"esse sou eu mesmo\"."
 
     hide co_dev
     hide co_legado
@@ -135,7 +135,7 @@ label co_16b_contencao:
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
     with corp_corte
     $ corp_foco("co_dev", 1.12, t=2.4)
-    co_dev "São sete e quinze e somos dois. Primeiro a luz: você copia o registro da noite, antes que ele se apague sozinho."
+    co_dev "São sete e quinze e só tem a gente aqui. Primeiro a luz: você copia o registro da noite, antes que ele se apague sozinho."
     "{i}Você copia o registro para uma pasta que ninguém consegue alterar e anota a hora da cópia.{/i}"
     co_dev "Agora a porta. Troquei a senha... e a lista continua descendo. Como assim?"
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
@@ -143,7 +143,7 @@ label co_16b_contencao:
     co_dev "Ah. Quem já entrou não precisa da senha de novo. Tem que encerrar a sessão também."
     "{i}Vocês encerram as sessões abertas da conta. A lista para no meio de um nome. Na central, os telefones continuam atendendo.{/i}"
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
-    co_dev "Parou. Porta fechada, luz acesa. Entendi o que ele quis dizer."
+    co_dev "Parou! Porta fechada, luz acesa... Agora eu entendi o que ele quis dizer."
     $ cam25_sai()
     return
 
@@ -164,25 +164,25 @@ label co_16b_chamado:
     $ cam25_sai(3.0)
     "{i}Quinze minutos depois, na sala de reunião. [NOME_CO_LEGADO] veio direto do metrô, e [NOME_CO_SUPERVISORA] trouxe o chamado impresso.{/i}"
     $ cam25_foco(0.40, y=0.36, z=1.16)
-    co_supervisora "O chamado foi resolvido em dois minutos. A descrição tem três espaços. Ontem eu elogiei esse tempo na reunião."
+    co_supervisora "O chamado foi resolvido em dois minutos, e na descrição só tem três espaços. E eu ontem, na reunião, elogiando justo esse tempo."
     if "co_p_vazio" in pistas:
         "{i}Três espaços. Você já viu isso num fim de turno na central, na semana 2.{/i}"
-    co_legado "Então ninguém sabe como a central conferiu quem era. Nem a gente, nem quem atendeu vai lembrar direito."
+    co_legado "Então ninguém sabe como foi que a central conferiu quem era. A gente não sabe, e quem atendeu não vai lembrar direito."
     $ cam25_foco(0.54, y=0.36, z=1.18)
-    co_dev "O alerta tocou às 4h20. Foi para uma caixa de e-mail que ninguém abre de madrugada. E já procurei: teve outra senha trocada por telefone esta noite. Bloqueei também."
+    co_dev "O alerta tocou às 4h20, só que foi pra uma caixa de e-mail que ninguém abre de madrugada. E eu já procurei: teve outra senha trocada por telefone essa noite. Bloqueei também."
     # A pergunta fica no plano com todos: é para Rosângela que ela vai se voltar.
     $ cam25_sai(1.0)
     co_dev "E a ligação do Edson falso, quem foi que atendeu?"
     call pausa_de_conversa("nada") from _co_16b_pausa
     show co_supervisora neutral at corp_ponta(760)
     $ cam25_foco(0.40, y=0.36, z=1.20, t=2.0)
-    co_supervisora "Quem atendeu fez o que eu cobro: rápido. Então a pergunta é para mim."
+    co_supervisora "Quem atendeu fez o que eu cobro, que é ser rápido. Então essa pergunta é pra mim."
     $ cam25_foco(0.54, y=0.36, z=1.14)
     show co_dev thinking at corp_ponta(1030)
-    co_dev "Justo. E o provedor da nuvem, não viu milhares de nomes saindo?"
+    co_dev "É, justo. E o provedor da nuvem? Não viu milhares de nomes saindo?"
     show co_qualidade ilha_neutral at corp_tela
     $ corp_foco("co_qualidade", 1.14)
-    co_qualidade "O provedor cuida da infraestrutura. A gente controla quem usa as nossas credenciais."
+    co_qualidade "O provedor cuida da infraestrutura. Controlar quem usa as nossas credenciais é com a gente."
     $ cam25_sai()
     return
 
@@ -200,7 +200,7 @@ label co_16b_aviso:
     with corp_corte
     "{i}[NOME_CO_MENTORA] ouve tudo de pé, sem interromper. Depois abre o notebook numa página em branco.{/i}"
     $ corp_foco("co_mentora", 1.14)
-    co_mentora "A conta está fechada, mas a agenda saiu. O que eu digo, e para quem?"
+    co_mentora "Então a conta está fechada, mas a agenda saiu. O que é que eu digo, e para quem?"
     $ cam25_sai()
 
     menu (tipo="trabalho", questao="co_inc_ok_avisar"):
@@ -216,7 +216,7 @@ label co_16b_aviso:
             with dissolve
             "{i}Às dez, um técnico da equipe do [NOME_CO_SOLICITANTE] recebe uma ligação. A pessoa sabe o nome dele, o setor e o nome do chefe.{/i}"
             $ corp_foco("co_dev", 1.18)
-            co_dev "Ele ficou dez minutos conversando. Se alguém tivesse avisado, desligava no \"bom dia\"."
+            co_dev "Ele ficou dez minutos conversando! Se a gente tivesse avisado, ele desligava no \"bom dia\"."
         "Avisar agora quem decide, com o que já se sabe e o que ainda falta saber." (ajuda=True, orientacao=_("Quem decide precisa saber cedo, mesmo com informação incompleta. Um bom aviso separa o que já se sabe do que falta saber, diz o que cada pessoa deve fazer e marca a hora da próxima notícia.")):
             $ co_inc_ok_avisar = True
             $ decisao("co_inc_ok_avisar", True)
@@ -226,7 +226,7 @@ label co_16b_aviso:
             show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)
             "{i}Às nove, no pico, o prédio inteiro liga para a central pedindo senha nova. No elevador, só se fala do [NOME_CO_SOLICITANTE].{/i}"
             $ corp_foco("co_dev", 1.18)
-            co_dev "Ele virou assunto sem ter feito nada. E a diretoria soube pelo grupo, junto com todo mundo."
+            co_dev "Ele virou assunto sem ter feito nada, coitado. E a diretoria ficou sabendo pelo grupo, junto com todo mundo."
 
     if not co_inc_ok_avisar:
         $ corp_foco("co_qualidade", 1.14)
@@ -238,17 +238,17 @@ label co_16b_aviso:
                 $ co_inc_ok_avisar = True
 
     $ corp_foco("co_mentora", 1.14)
-    co_mentora "Quatro linhas. O que aconteceu e o que já fizemos. O que falta saber. O que cada um faz agora. A hora da próxima notícia."
+    co_mentora "Então são quatro linhas: o que aconteceu e o que já fizemos, o que falta saber, o que cada um faz agora e a hora da próxima notícia."
     "{i}O aviso vai para a encarregada de dados, que cuida das informações pessoais na empresa, para o jurídico e para a diretoria.{/i}"
     show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
     $ corp_foco("co_qualidade", 1.14)
-    co_qualidade "Anotei: a equipe soube às sete e dez. Se houver prazo na lei, ele conta daí. Se é preciso avisar a autoridade e as pessoas, quem decide é a encarregada, com o jurídico."
+    co_qualidade "Anotei: a equipe soube às sete e dez. Se houver prazo na lei, conta daí. E se for preciso avisar a autoridade e as pessoas, quem decide é a encarregada, junto com o jurídico."
     show co_dev mesa_neutral at corp_mesa(930, 270, 0.33)
     $ corp_foco("co_dev", 1.18, t=1.8)
     if game_hour >= 9:
-        co_dev "Prometi ligar pro Edson e já passou da hora. Vou pedir desculpa. Se ligarem pra equipe dele de novo, é pra desligar e confirmar pelo contato que já têm."
+        co_dev "Prometi ligar pro Edson e já passou da hora. Vou pedir desculpa. E se alguém ligar pra equipe dele, é pra desligar e confirmar pelo contato que já têm."
     else:
-        co_dev "E eu ligo pro Edson, como prometi. Se ligarem pra equipe dele de novo, é pra desligar e confirmar pelo contato que já têm."
+        co_dev "E eu ligo pro Edson, como prometi. Se alguém ligar pra equipe dele, é pra desligar e confirmar pelo contato que já têm."
     $ cam25_sai()
     return
 
@@ -265,12 +265,12 @@ label co_16b_regra:
     $ corp_foco(0.36, 1.10, t=4.0, y=0.45, desfoque=0)
     "{i}Duas da tarde, na central. A cadeira vazia é do turno da noite.{/i}"
     $ corp_foco("co_supervisora", 1.14)
-    co_supervisora "Já conversei com quem estava aqui. Ninguém sai por causa disso. A meta era minha, e a regra não existia."
+    co_supervisora "Já falei com quem tava aqui, e ninguém vai ser mandado embora por causa disso. A meta era minha, e regra pra isso nem existia."
     $ corp_foco("co_dev", 1.14)
     if co_porta_caiu:
-        co_dev "A gente desligou a central inteira hoje cedo. Então não vim dar bronca em ninguém."
+        co_dev "A gente desligou a central inteira hoje cedo, então eu não vim dar bronca em ninguém."
     else:
-        co_dev "Eu quase desliguei a central inteira hoje cedo. Então não vim dar bronca em ninguém."
+        co_dev "Eu quase desliguei a central inteira hoje cedo, então eu não vim dar bronca em ninguém."
     show co_supervisora thinking at corp_pos(930, 0.60)
     $ corp_foco("co_supervisora", 1.18, t=2.0, desfoque=4.0)
     co_supervisora "Quero uma regra que funcione às três da manhã, com gente cansada."
@@ -289,18 +289,18 @@ label co_16b_regra:
         "Fazer um treinamento e pedir mais atenção à equipe.":
             $ decisao("co_inc_ok_regra", False)
             co_supervisora "Treinamento ajuda, e eu vou fazer. Mas na semana que vem a meta é a mesma e a fila também."
-            co_dev "Sem mudar a regra, a pressa ganha de novo. Eu sei bem como é."
+            co_dev "Se a regra não muda, a pressa ganha de novo. Eu sei bem como é."
         "Ligar de volta para o número do cadastro ou confirmar com o gestor. Sem confirmação, não troca: vai para o plantão." (ajuda=True, orientacao=_("Uma boa conferência usa um caminho que a empresa já conhecia antes da ligação, como o número do cadastro ou o gestor. E ela precisa dizer o que fazer quando não dá para confirmar, para ninguém decidir com pressa.")):
             $ co_inc_ok_regra = True
             $ decisao("co_inc_ok_regra", True)
             show co_supervisora neutral at corp_pos(930, 0.60)
             $ corp_foco("co_supervisora", 1.14)
-            co_supervisora "Essa funciona com sono. Dá para seguir sem ter que adivinhar."
+            co_supervisora "Essa funciona até com sono. Dá pra seguir sem ter que adivinhar nada."
             $ cam25_sai()
 
     if not co_inc_ok_regra:
         $ corp_foco("co_dev", 1.16)
-        co_dev "Hoje de manhã eu falei com o Edson de verdade. Como eu tinha certeza de que era ele?"
+        co_dev "Hoje de manhã eu falei com o Edson de verdade. Como é que eu tinha certeza de que era ele?"
         $ cam25_sai()
         menu (tipo="trabalho", questao="co_inc_ok_regra"):
             "Como fica a regra?"
@@ -317,8 +317,8 @@ label co_16b_regra:
     show co_dev serious at corp_pos(1250, 0.54)
     with dissolve
     $ corp_foco("co_supervisora", 1.14)
-    co_supervisora "E esse tempo aparece separado no relatório. A meta não castiga quem confere, e ninguém esconde chamado parado ali."
+    co_supervisora "E esse tempo aparece separado no relatório. Aí a meta não castiga quem confere, e ninguém esconde chamado parado ali."
     $ corp_foco("co_dev", 1.16)
-    co_dev "E a descrição com três espaços já não passa. Essa a gente resolveu ontem, sem saber para quê."
+    co_dev "E descrição com três espaços já não passa mais. Isso a gente resolveu ontem, sem nem saber pra quê."
     $ cam25_sai()
     return

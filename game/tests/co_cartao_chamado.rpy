@@ -34,7 +34,7 @@ testsuite co_cartao_chamado:
         assert eval renpy.get_screen("co_cartao_auditoria").scope["chamado"]["estado"] == "Resolvido"
         advance until screen "choice"
         assert eval not renpy.get_screen("co_cartao_auditoria")
-        run Jump(rw_teste_fala_interna("co_17_testes_seguranca", "Vinte segundos. Isso cabe"))
+        run Jump(rw_teste_fala_interna("co_17_testes_seguranca", "Vinte segundos! Isso cabe"))
         advance until screen "co_cartao_auditoria"
         advance until "Na auditoria interna de 2021"
         assert eval not renpy.get_screen("co_cartao_auditoria")
@@ -57,7 +57,7 @@ testsuite co_cartao_chamado:
         $ co_farol_escolher_patch("tela")
         $ co_farol_ensaiar("vazio")
         $ rw_antes = (repr(co_farol_amostra), repr(co_farol_testes), game_hour, game_minute)
-        run Jump(rw_teste_fala_interna("co_16_codificacao", "Abri meu pull request"))
+        run Jump(rw_teste_fala_interna("co_16_codificacao", "Abri o pull request"))
         advance until "Na homologação, o Compasso mostra"
         pause until screen "co_cartao_chamado"
         $ r = rw_co_cartao.registro()
@@ -108,7 +108,7 @@ testsuite co_cartao_chamado_capturas:
         screenshot rw_co_cartao.captura("prototipo" + sufixo)
         $ co_farol_escolher_patch("tela")
         $ co_farol_ensaiar("vazio")
-        run Jump(rw_teste_fala_interna("co_16_codificacao", "Abri meu pull request"))
+        run Jump(rw_teste_fala_interna("co_16_codificacao", "Abri o pull request"))
         advance until "Na homologação, o Compasso mostra"
         pause 0.5
         screenshot rw_co_cartao.captura("homologacao" + sufixo)

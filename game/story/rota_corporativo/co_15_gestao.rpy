@@ -16,35 +16,35 @@ label co_15_gestao:
 
     show co_mentora neutral at corp_pos(700, 0.62)
     with dissolve
-    co_mentora "Vamos por partes. A janela reservada para nós é no sábado da semana 8, das 0h às 4h."
-    co_mentora "O CAB se reúne às quintas. Nossa RFC precisa entrar até a quinta da semana 7. Se perder, só na janela seguinte."
+    co_mentora "Vamos por partes. A nossa janela é no sábado da semana 8, das 0h às 4h."
+    co_mentora "O CAB se reúne toda quinta, e a nossa RFC precisa entrar até a quinta da semana 7. Se a gente perder essa, só na janela seguinte."
     scene bg torre_reuniao_mesa
     show co_mentora neutral at torre_mesa_de_pe
     show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
     $ corp_foco(0.30, 1.12, t=0)
     with corp_corte
     $ corp_foco("co_qualidade", 1.14, t=2.6)
-    co_qualidade "Uma semana para código, uma para testes e CAB, e a janela logo depois. Quem quiser mudar de ideia, muda hoje."
+    co_qualidade "É uma semana para código, uma para testes e CAB, e a janela logo depois. Quem quiser mudar de ideia, muda hoje."
 
     show co_dev mesa_thinking at corp_mesa(930, 270, 0.33)
     with dissolve
 
     $ corp_foco("co_mentora", 1.10)
     if co_negociacao_opcao == "investigar_agora":
-        co_mentora "Antes, o acordo da semana passada. [NOME_CO_DEV], como foi a investigação do WhatsApp?"
+        co_mentora "Antes disso, o acordo da semana passada. [NOME_CO_DEV], como foi a investigação do WhatsApp?"
         $ corp_foco("co_dev", 1.18, t=2.0)
-        co_dev "Achei os dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. O jurídico pediu 20 dias."
-        co_mentora "Então seguimos o combinado. Na janela da semana 8 entram a central e o piloto da equipe do [NOME_CO_SOLICITANTE]. A liberação para todos fica para a janela seguinte."
+        co_dev "Bati em dois muros: o contrato com o provedor oficial e o parecer do jurídico sobre telefone pessoal. E o jurídico pediu 20 dias."
+        co_mentora "Então segue o combinado: na janela da semana 8 entram a central e o piloto da equipe do [NOME_CO_SOLICITANTE], e a liberação para todos fica para a janela seguinte."
     else:
-        co_mentora "Antes, o acordo da semana passada: consulta e bloqueio primeiro, para todos. O WhatsApp fica para a próxima rodada, sem data."
+        co_mentora "Antes disso, o acordo da semana passada: a consulta e o bloqueio vêm primeiro, para todos, e o WhatsApp fica para a próxima rodada, sem data."
         show co_dev mesa_neutral at corp_mesa(930, 270, 0.33)
         $ corp_foco("co_dev", 1.18, t=2.0)
-        co_dev "O [NOME_CO_SOLICITANTE] já me perguntou quando a gente começa a investigar. Respondi: depois da janela. Ele mandou um joinha."
+        co_dev "O [NOME_CO_SOLICITANTE] já me perguntou quando a gente começa a investigar. Eu falei que é depois da janela, e ele mandou um joinha."
     $ advance_minutes(20)
 
     $ corp_foco(0.26, 1.14)
-    co_mentora "Agora a capacidade. A camada, a trilha e a reabertura de chamado já estão em andamento. Até a janela, cabem só mais dois itens grandes, e temos quatro candidatos."
-    co_mentora "[player_name], monta o plano. Depois a gente confere junto."
+    co_mentora "Agora, a capacidade. A camada, a trilha e a reabertura de chamado já estão em andamento. Até a janela só cabem mais dois itens grandes, e a gente tem quatro candidatos."
+    co_mentora "Monta o plano, e depois a gente confere junto."
 
     $ cam25_sai()
     call atividade_planejamento("co_plano", CO_PLANO_ITENS, [0, 1], capacidade=2)
@@ -53,43 +53,43 @@ label co_15_gestao:
     $ co_plano_completo = True
 
     if co_plano_cobertura == 2:
-        co_mentora "Consulta e bloqueio. O [NOME_CO_SOLICITANTE] diria que é exatamente o que faltou no dia do Wellington."
-        co_mentora "E a [NOME_CO_SUPERVISORA] diria que o bloqueio, com a exceção das 72 h registrada, é o que ela aprovou na inspeção."
-        co_qualidade "Tema de cores e relatório em PDF vão para o backlog, registrados. Ninguém perde a ideia, só a vaga."
+        co_mentora "Consulta e bloqueio. É bem o que faltou para o [NOME_CO_SOLICITANTE] no dia do Wellington."
+        co_mentora "E o bloqueio, com a exceção das 72 h registrada, foi o que a [NOME_CO_SUPERVISORA] aprovou na inspeção."
+        co_qualidade "O tema de cores e o relatório em PDF vão para o backlog, registrados. A ideia ninguém perde, só a vaga."
     else:
         if co_plano_cobertura == 1 and 0 in co_plano_selecionados:
-            co_mentora "A consulta entrou, mas o bloqueio ficou de fora. A [NOME_CO_SUPERVISORA] diria que, sem ele, o [NOME_CO_SOLICITANTE] consulta e encontra \"Resolvido\" com a Solução vazia, igual a hoje."
+            co_mentora "A consulta entrou, mas o bloqueio ficou de fora. Aí o [NOME_CO_SOLICITANTE] consulta e encontra \"Resolvido\" com a Solução vazia, igual a hoje. A [NOME_CO_SUPERVISORA] ia reclamar disso na hora."
         elif co_plano_cobertura == 1:
-            co_mentora "O bloqueio entrou, mas a consulta ficou de fora. O [NOME_CO_SOLICITANTE] diria que a solução fica bem escrita num lugar que ele não consegue ver. Ele continuaria ligando para a central."
+            co_mentora "O bloqueio entrou, mas a consulta ficou de fora. A solução vai ficar bem escrita num lugar que o [NOME_CO_SOLICITANTE] não consegue ver, e ele continua ligando para a central."
         else:
-            co_mentora "Nenhum dos dois necessários entrou. O tema de cores ninguém pediu. E o SGC já emite um relatório mensal parecido. O [NOME_CO_SOLICITANTE] e a [NOME_CO_SUPERVISORA] continuariam com o mesmo problema de antes."
-        co_mentora "O comitê de produto fechou o recorte com a consulta e o bloqueio, que vieram da entrevista. A gente segue com os dois, e o seu plano fica anotado para a conversa de revisão."
+            co_mentora "Os dois que fazem falta ficaram de fora. O tema de cores ninguém pediu, e o SGC já emite um relatório mensal parecido. O [NOME_CO_SOLICITANTE] e a [NOME_CO_SUPERVISORA] iam continuar com o mesmo problema de antes."
+        co_mentora "O comitê de produto fechou com a consulta e o bloqueio, que vieram da entrevista. A gente segue com os dois, e o seu plano fica anotado para a conversa de revisão."
     $ advance_minutes(25)
 
     show co_qualidade mesa_thinking at corp_mesa(1500, 190, 0.48)
     $ corp_foco("co_qualidade", 1.12)
-    co_qualidade "Próximo ponto: o CAB. [player_name], como você levaria a implantação até lá?"
+    co_qualidade "Próximo ponto, o CAB. Como você levaria a implantação até lá?"
 
     $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_cab"):
         "Como levar a implantação ao CAB?"
         "Registrar uma RFC normal: o que muda, impacto, janela de sábado, testes de regressão, plano de rollback e responsáveis." (ajuda=True, orientacao=_("A RFC reúne mudança, impacto, janela, responsáveis, testes e reversão. Esses elementos permitem aprovar uma alteração sabendo como executá-la e como recuperar o serviço se houver falha.")):
             $ co_acerto("co_ok_cab")
-            co_qualidade "Isso. RFC normal, com tudo o que o comitê precisa para decidir sem adivinhar."
-            co_qualidade "Plano de rollback é a primeira coisa que eu leio. Se não tem, devolvo antes do CAB. Nada pessoal."
+            co_qualidade "Isso, uma RFC normal, com tudo o que o comitê precisa para decidir sem adivinhar."
+            co_qualidade "O plano de rollback é a primeira coisa que eu leio. Se não tem, eu devolvo antes do CAB. Nada pessoal."
         "Pedir como mudança emergencial, para não esperar a reunião de quinta.":
             $ co_erro("co_ok_cab")
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
-            co_qualidade "Emergencial é para restaurar serviço parado. Usar para furar fila faz o CAB desconfiar de todo pedido nosso."
-            co_qualidade "Em 2019, uma mudança sem registro zerou o relatório da diretoria. Aí foram seis meses revisando cada RFC duas vezes. Não quero repetir."
+            co_qualidade "Mudança emergencial é para restaurar serviço parado. Se a gente usa para furar fila, o CAB passa a desconfiar de todo pedido nosso."
+            co_qualidade "Em 2019, uma mudança sem registro zerou o relatório da diretoria. Foram seis meses revisando cada RFC duas vezes, e eu não quero repetir."
         "Implantar numa terça às 15h e avisar por e-mail; é um módulo novo.":
             $ co_erro("co_ok_cab")
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
-            co_qualidade "O Compasso lê o mesmo Oracle da central, no meio do expediente, sem plano de volta combinado."
-            co_qualidade "Se travar, 140 atendentes param. E um e-mail não pergunta a ninguém se pode."
+            co_qualidade "O Compasso lê o mesmo Oracle da central. Você ia mexer nisso no meio do expediente, sem plano de volta combinado."
+            co_qualidade "Se travar, 140 atendentes param. E por e-mail você só avisa, ninguém autorizou nada."
 
     if not co_ok_cab:
-        co_mentora "Imagina você do outro lado da mesa, no CAB. O que precisa saber para aprovar uma mudança?"
+        co_mentora "Imagina que você está do outro lado da mesa, no CAB. O que você precisa saber para aprovar uma mudança?"
         menu (tipo="trabalho", questao="co_ok_cab"):
             "Como você reformula?"
             "O que muda, o impacto, quando, como testamos e como voltamos." (ajuda=True, orientacao=_("A RFC reúne mudança, impacto, janela, responsáveis, testes e reversão. Esses elementos permitem aprovar uma alteração sabendo como executá-la e como recuperar o serviço se houver falha.")):
@@ -108,7 +108,7 @@ label co_15_gestao:
     $ cam25_foco(0.70, y=0.42, z=1.16, t=0)
     with corp_corte
     $ cam25_sai(2.5)
-    co_legado "Agora o que me tira o sono: a carga do histórico. São 200 mil descrições do SGC indo para a tabela nova."
+    co_legado "Agora a parte que me preocupa de verdade, a carga do histórico. São 200 mil descrições do SGC indo para a tabela nova."
     $ corp_foco("co_legado", 1.18, t=2.4, desfoque=4.0)
     co_legado "Tem texto de 2008, tem gente que colou do Word, tem campo com 4 mil caracteres. Isso aí tem história, e nem toda é bonita."
 
@@ -120,31 +120,31 @@ label co_15_gestao:
         "Como tratar o risco da carga do histórico?"
         "Deixar o [NOME_CO_LEGADO] de sobreaviso; ele resolve se der problema.":
             $ co_erro("co_ok_risco")
-            co_legado "Em março eu não tô aqui. Quem ficar de plantão vai saber quando parar a carga? Já treinou como desfazer?"
-            co_legado "Risco comigo de sobreaviso é sorte. E sorte não entra em RFC."
+            co_legado "Em março eu não estou mais aqui. Quem ficar de plantão vai saber a hora de parar a carga? Já treinou como desfazer?"
+            co_legado "Me deixar de sobreaviso é contar com a sorte, e sorte não entra em RFC."
         "Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
             $ co_acerto("co_ok_risco")
             show co_legado ilha_neutral at corp_tela
             co_legado "Isso. E com dado de verdade, porque aqueles 50 chamados que o [NOME_CO_DEV] escreveu na sexta são muito bonitinhos."
-            co_qualidade "E o critério de parada combinado antes. Ninguém decide nada às 2h da manhã."
+            co_qualidade "E com o critério de parada combinado antes. Às 2h da manhã ninguém decide nada direito."
         "Rodar a carga direto na janela; o script funcionou com 50 chamados de teste.":
             $ co_erro("co_ok_risco")
             co_legado "Os 50 de teste foram escritos na sexta. Os de 2008 têm acento de outro padrão, texto colado do Word e campo com 4 mil caracteres."
-            co_legado "O script passa no teste e quebra na janela, com a central esperando."
+            co_legado "Aí o script passa no teste e quebra na janela, com a central esperando."
 
     if not co_ok_risco:
-        co_mentora "Como descobrir o problema antes da janela, e não durante?"
+        co_mentora "Como é que a gente descobre o problema antes da janela, em vez de descobrir no meio dela?"
         menu (tipo="trabalho", questao="co_ok_risco"):
             "Como você reformula?"
             "Ensaiar com dados reais e combinar quando parar e como voltar." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
                 show co_legado ilha_neutral at corp_tela
-                co_legado "Isso. Ensaio numa cópia de produção, critério de parada combinado e script de reversão testado."
-                co_qualidade "Fica como risco na RFC, com o ensaio como resposta."
+                co_legado "Isso. A gente ensaia numa cópia de produção, combina o critério de parada e testa o script de reversão."
+                co_qualidade "Eu ponho na RFC como risco, e o ensaio como resposta."
 
     $ corp_foco("co_qualidade", 1.14)
     co_qualidade "Então tem ensaio na quarta à noite, numa cópia de produção. Quem fica comigo?"
     if energia_cansaco():
-        co_qualidade "E você, pensa bem antes de ficar. Está com olheira de quem já fez a janela."
+        co_qualidade "E você pensa bem antes de ficar, que está com olheira de quem já fez a janela."
 
     # Energia: o ensaio pesa mais e tira 30 min do tempo livre de sexta; a
     # revisão do rollback pesa menos; descansar não gasta.
@@ -156,7 +156,7 @@ label co_15_gestao:
             $ add_friendship_point("co_qualidade", 1)
             $ energia_gastar(2, _("ensaio de quarta até tarde"))
             $ im_hora_extra_somar(30)
-            co_qualidade "Ótimo. Eu levo o checklist, você leva a paciência. Pizza por conta do projeto, já pedi."
+            co_qualidade "Ótimo. Eu levo o checklist e você leva a paciência. A pizza é por conta do projeto, já pedi."
         "\"Reviso o roteiro de rollback com o [NOME_CO_LEGADO].\"":
             $ co_ensaio_papel = "rollback"
             $ add_friendship_point("co_legado", 1)
@@ -164,7 +164,7 @@ label co_15_gestao:
             co_legado "Combinado. Te mostro onde o script costuma escorregar. Traz caneta, que eu falo rápido quando o assunto é PL/SQL."
         "\"Vou descansar; tenho prova na quinta.\"":
             $ co_ensaio_papel = "descanso"
-            co_qualidade "Descanso também é gestão de risco. Boa prova. Eu te mando o resultado do ensaio."
+            co_qualidade "Pode ir, descansar também é gestão de risco. Boa prova! Eu te mando o resultado do ensaio."
 
     hide co_mentora
     hide co_legado
@@ -188,7 +188,7 @@ label co_15_gestao:
     $ corp_foco(0.35, 1.12, t=0, desfoque=0)
     with corte_de_plano
     $ corp_foco("co_dev", 1.14, t=3.0)
-    co_dev "Primeira RFC da sua vida? A minha voltou três vezes. Na terceira eu aprendi o que era plano de rollback."
+    co_dev "É a sua primeira RFC? A minha voltou três vezes. Só na terceira eu aprendi o que era plano de rollback."
     hide co_dev
     with dissolve
     $ cam25_sai()

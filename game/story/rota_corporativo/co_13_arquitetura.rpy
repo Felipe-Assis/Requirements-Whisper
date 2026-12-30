@@ -18,8 +18,8 @@ label co_13_arquitetura:
     show co_dev neutral at corp_pos(730, 0.62)
     with dissolve
     $ corp_foco("co_dev", 1.10, t=2.0)
-    co_dev "Bora! Fiz uma proposta no fim de semana. Um microsserviço para cada parte: chamados, perfis, histórico, notificações."
-    co_dev "A gente reescreve o SGC inteiro, liga tudo num sábado e aposenta o Java 6 de vez. Código limpo e teste desde o primeiro dia."
+    co_dev "Bora! Fiz uma proposta no fim de semana: um microsserviço pra cada parte. Chamados, perfis, histórico, notificações, tudo separado."
+    co_dev "A gente reescreve o SGC inteiro, liga tudo num sábado e aposenta o Java 6 de vez! Com código limpo e teste desde o primeiro dia."
 
     $ cam25_corta()
     scene bg torre_reuniao_ilha
@@ -30,15 +30,15 @@ label co_13_arquitetura:
     with corp_corte
     co_legado "Isso aí tem história, [NOME_CO_DEV]. Deixa eu contar o que está pendurado no SGC hoje."
     $ corp_foco("co_legado", 1.22, t=3.0, desfoque=4.0)
-    co_legado "São 14 relatórios. Um deles vai para a diretoria todo dia primeiro. Tem a rotina das 72 h, que fecha uns 300 chamados de senha por semana."
-    co_legado "E tem a integração com o RH, que bloqueia o acesso de quem sai da empresa. Essa ninguém lembra até o dia em que ela para."
+    co_legado "São 14 relatórios, e um deles vai para a diretoria todo dia primeiro. Tem a rotina das 72 h, que fecha uns 300 chamados de senha por semana."
+    co_legado "E tem a integração com o RH, que bloqueia o acesso de quem sai da empresa. Dessa ninguém lembra, até o dia em que ela para."
     $ advance_minutes(20)
 
     show co_mentora neutral at corp_ponta(1030)
     with dissolve
     $ corp_foco("co_mentora", 1.12)
-    co_mentora "Vamos por partes. Ninguém aqui discorda de que o SGC precisa mudar. A pergunta é como mudar sem parar a central."
-    co_mentora "[player_name], você ouviu os dois. Qual estratégia faz sentido para o Compasso?"
+    co_mentora "Vamos por partes. Que o SGC precisa mudar, todo mundo aqui concorda. O que a gente tem que resolver é como mudar sem parar a central."
+    co_mentora "Você ouviu os dois. Que estratégia você usaria no Compasso?"
     $ cam25_sai()
 
     menu (tipo="trabalho", questao="co_ok_arquitetura"):
@@ -46,39 +46,39 @@ label co_13_arquitetura:
         "Construir o Compasso dentro do SGC, acrescentando telas no JSF antigo.":
             $ co_erro("co_ok_arquitetura")
             show co_qualidade ilha_serious at corp_tela
-            co_qualidade "Sem testes automatizados, cada tela nova mexe em código que ninguém entende inteiro."
-            co_qualidade "E cada ajuste vira RFC no coração do sistema. A gente passaria as oito semanas na fila do CAB."
+            co_qualidade "O SGC não tem teste automatizado. Cada tela nova ia mexer em código que ninguém entende inteiro."
+            co_qualidade "E cada ajuste ia virar uma RFC no coração do sistema. A gente ia passar as oito semanas na fila do CAB."
             show co_qualidade ilha_neutral at corp_tela
         "Construir o Compasso ao lado do SGC, atrás de uma camada que traduz os dados, e assumir uma função por vez." (ajuda=True, orientacao=_("A camada de tradução separa o módulo novo das particularidades do SGC. Migrar uma função por vez permite comparar os resultados e reduz o alcance de uma falha no legado.")):
             $ co_acerto("co_ok_arquitetura")
             show co_legado ilha_neutral at corp_tela
-            co_legado "A figueira mata-pau. Agora tem nome técnico: estrangulamento."
+            co_legado "É a figueira mata-pau. Agora ela tem nome técnico: estrangulamento."
             co_mentora "O sistema novo cresce em volta do velho e assume uma função de cada vez. Se uma parte der errado, o resto continua de pé."
         "Reescrever tudo em microsserviços e desligar o SGC num grande dia de virada.":
             $ co_erro("co_ok_arquitetura")
             show co_legado ilha_serious at corp_tela
-            co_legado "São 16 anos de regra, 14 relatórios e a rotina das 72 h. Num único dia de virada, qualquer esquecimento para a central inteira."
-            co_legado "E oito semanas não dão nem para listar tudo. A reescrita de 2016 morreu assim, depois de 14 meses."
+            co_legado "São 16 anos de regra, 14 relatórios e a rotina das 72 h. Se tudo vira num dia só e a gente esquece uma coisa, a central inteira fica parada."
+            co_legado "E em oito semanas não dá nem para listar tudo. A reescrita de 2016 morreu assim, depois de 14 meses."
 
     if not co_ok_arquitetura:
-        co_mentora "Vamos olhar por outro lado. A central atende 1.300 chamados por dia e não pode parar nem um sábado inteiro. Como trocar uma parte sem parar o resto?"
+        co_mentora "Vamos olhar por outro lado. A central atende 1.300 chamados por dia e não pode parar nem um sábado inteiro. Como é que a gente troca uma parte sem parar o resto?"
         menu (tipo="trabalho", questao="co_ok_arquitetura"):
             "Como você reformula?"
             "Uma parte por vez, ao lado do sistema velho, com um tradutor no meio." (ajuda=True, orientacao=_("A camada de tradução separa o módulo novo das particularidades do SGC. Migrar uma função por vez permite comparar os resultados e reduz o alcance de uma falha no legado.")):
                 show co_legado ilha_neutral at corp_tela
                 co_legado "Isso. Lembra da figueira mata-pau? Agora tem nome técnico: estrangulamento."
-                co_mentora "O Compasso cresce ao lado do SGC e assume uma função por vez. Se algo falhar, a central continua no sistema de sempre."
+                co_mentora "O Compasso cresce ao lado do SGC e assume uma função por vez. Se alguma coisa falhar, a central continua no sistema de sempre."
 
     show co_dev thinking at corp_ponta(730)
     $ corp_foco("co_dev", 1.12)
     co_dev "Tá, e esse tradutor no meio?"
     $ corp_foco("co_mentora", 1.14)
-    co_mentora "É a camada anticorrupção. Ela conversa com o SGC na língua dele e entrega para o Compasso os dados já arrumados."
+    co_mentora "É a camada anticorrupção. Ela conversa com o SGC na língua dele e entrega os dados já arrumados para o Compasso."
     $ corp_foco("co_dev", 1.14)
-    co_dev "Nome de série policial. Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3."
+    co_dev "Parece nome de série policial! Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3."
     $ advance_minutes(25)
     $ corp_foco("co_mentora", 1.14)
-    co_mentora "Se o [NOME_CO_SOLICITANTE] voltar ao assunto do WhatsApp, você conduz, [player_name]: mostra o impacto, combina a prioridade e registra o acordo."
+    co_mentora "E se o [NOME_CO_SOLICITANTE] voltar com o assunto do WhatsApp, quem conduz é você. Mostra o impacto, combina a prioridade e registra o acordo."
 
     hide co_legado
     hide co_mentora
@@ -98,8 +98,8 @@ label co_13_arquitetura:
     with dissolve
     $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Agora os dados. O chamado continua no SGC: o Compasso manda o pedido, e quem grava é o SGC. Ninguém escreve no banco dele por fora."
-    co_qualidade "Depois vêm solicitante, atendente, perfil e usuario_perfil, que liga cada pessoa aos perfis dela. E a tabela nova de histórico."
-    co_qualidade "A [NOME_CO_SUPERVISORA] quer saber quem mudou o quê em cada chamado. A auditoria interna também. Como a gente guarda isso?"
+    co_qualidade "Depois vêm as tabelas de solicitante, atendente, perfil e usuario_perfil, que liga cada pessoa aos perfis dela. E a tabela nova, a de histórico."
+    co_qualidade "A [NOME_CO_SUPERVISORA] quer saber quem mudou o quê em cada chamado, e a auditoria interna também. Como a gente guarda isso?"
     $ cam25_sai()
 
     menu (tipo="trabalho", questao="co_ok_auditoria"):
@@ -109,26 +109,26 @@ label co_13_arquitetura:
             show co_legado serious at corp_pos(430, 0.52)
             with dissolve
             co_legado "Arquivo de log gira e some. Não dá para consultar por chamado, e qualquer administrador edita."
-            co_legado "Em 2017 a gente perdeu três meses de log numa troca de disco. Ninguém percebeu até a auditoria pedir."
+            co_legado "Em 2017 a gente perdeu três meses de log numa troca de disco, e ninguém percebeu até a auditoria pedir."
         "Uma coluna \"última alteração\" na tabela de chamados.":
             $ co_erro("co_ok_auditoria")
-            co_qualidade "Guarda só a última. Se o chamado mudou cinco vezes, perdemos quatro."
-            co_qualidade "E a tabela é do SGC. Mexer nela precisaria de RFC, que é justamente o que combinamos evitar."
+            co_qualidade "Assim guarda só a última. Se o chamado mudou cinco vezes, a gente perdeu quatro."
+            co_qualidade "E essa tabela é do SGC. Para mexer nela precisa de RFC, que é justamente o que a gente combinou de evitar."
         "Uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo; ninguém altera nem apaga." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
             $ co_acerto("co_ok_auditoria")
-            co_qualidade "Isso. Cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá."
+            co_qualidade "Isso, cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá."
             co_qualidade "Registro que dá para apagar não serve para auditoria."
 
     if not co_ok_auditoria:
-        co_qualidade "Pensa na [NOME_CO_SUPERVISORA] sentada com a auditoria interna, como em 2021. O que ela precisaria mostrar?"
+        co_qualidade "Pensa na [NOME_CO_SUPERVISORA] sentada com a auditoria interna, como foi em 2021. O que ela ia precisar mostrar?"
         menu (tipo="trabalho", questao="co_ok_auditoria"):
             "Como você reformula?"
             "Cada mudança, com autor e horário, sem possibilidade de edição." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
-                co_qualidade "Então é uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo."
-                co_qualidade "Ninguém altera, ninguém apaga. Erro se corrige com uma linha nova."
+                co_qualidade "Então é uma tabela de histórico só de inclusão, com quem fez, o perfil, quando, a ação, o valor anterior e o novo."
+                co_qualidade "Ninguém altera e ninguém apaga. Se tiver erro, corrige com uma linha nova."
 
     $ cam25_foco(0.42, y=0.30, z=1.12)
-    co_qualidade "A rotina das 72 h também grava ali, com o usuário \"sistema\". Do jeito que a [NOME_CO_SUPERVISORA] decidiu na inspeção."
+    co_qualidade "A rotina das 72 h também grava ali, com o usuário \"sistema\", do jeito que a [NOME_CO_SUPERVISORA] decidiu na inspeção."
     $ advance_minutes(40)
 
     hide co_qualidade
@@ -140,7 +140,7 @@ label co_13_arquitetura:
     show co_legado neutral at corp_pos(430, 0.52)
     with dissolve
     $ corp_foco("co_dev", 1.18, t=2.0, desfoque=4.0)
-    co_dev "Passei o domingo desenhando aquilo. Eu entendi o motivo, de verdade. Mas dá uma pena."
+    co_dev "Passei o domingo desenhando aquilo. Eu entendi o motivo, de verdade, mas pô, dá uma pena."
 
     $ cam25_sai()
     menu (tipo="conversa"):
@@ -148,14 +148,14 @@ label co_13_arquitetura:
         "\"Sua ideia de serviços pode ser o destino. O estrangulamento é o caminho até lá.\"":
             $ add_friendship_point("co_dev", 1)
             show co_dev neutral at corp_pos(820, 0.64)
-            co_dev "Destino e caminho. Gostei. Então eu guardo o desenho para daqui a uns anos."
-            co_dev "E faço a primeira parte direito, para o resto ter onde se apoiar."
+            co_dev "Destino e caminho, gostei. Então eu guardo o desenho pra daqui a uns anos."
+            co_dev "E faço a primeira parte direito, pro resto ter onde se apoiar."
         "\"[NOME_CO_LEGADO], valeu por mostrar as dependências antes de a gente começar.\"":
             $ add_friendship_point("co_legado", 1)
             $ corp_foco("co_legado", 1.18)
             co_legado "Alguém tinha que estragar a festa. Melhor hoje do que num sábado às 3h da manhã."
             $ corp_foco("co_legado", 1.14)
-            co_legado "E, [NOME_CO_DEV], seu desenho não foi à toa. Metade daquelas caixas vai existir um dia."
+            co_legado "E o seu desenho não foi à toa, [NOME_CO_DEV]. Metade daquelas caixas vai existir um dia."
         "Deixar o assunto morrer e voltar para a mesa.":
             co_dev "Tá. Bora almoçar, que eu tô com fome de microsserviço."
 
@@ -177,17 +177,17 @@ label co_13_arquitetura:
     show co_solicitante neutral at corp_chega(640, 0.57)
     with dissolve
     $ corp_foco("co_solicitante", 1.12)
-    co_solicitante "Fala! Vim entregar um relatório na diretoria e aproveitei para passar aqui."
-    co_solicitante "Vou direto: dá para colocar o aviso por WhatsApp na primeira entrega? Meu técnico não abre a intranet. Abre o celular."
+    co_solicitante "Fala! Vim entregar um relatório na diretoria e aproveitei pra passar aqui."
+    co_solicitante "Vou direto: dá pra botar o aviso por WhatsApp já na primeira entrega? Meu técnico não abre intranet, ele abre o celular."
 
     show co_dev mesa_thinking at corp_mesa(1000, 230, 0.44)
     $ corp_foco("co_dev", 1.12)
-    co_dev "Dá para fazer, [NOME_CO_SOLICITANTE], mas não é só um botão."
-    co_dev "Precisa de contrato com um provedor oficial da API. Precisa de parecer do jurídico, porque é telefone pessoal do funcionário, dado pessoal na LGPD. E precisa de teste de segurança."
-    co_dev "Se entrar agora, a consulta e o bloqueio da descrição vazia atrasam. Não cabe tudo em oito semanas."
+    co_dev "Dá pra fazer, [NOME_CO_SOLICITANTE], só que é bem mais que um botão."
+    co_dev "Tem que ter contrato com um provedor oficial da API e teste de segurança. E o jurídico precisa dar um parecer, porque é telefone pessoal do funcionário, e isso é dado pessoal na LGPD."
+    co_dev "Se isso entrar agora, atrasa a consulta e o bloqueio da descrição vazia. Tudo em oito semanas não cabe."
     show co_solicitante thinking at corp_pos(640, 0.57)
     $ cam25_foco(0.36, y=0.32, z=1.14)
-    co_solicitante "Entendi o tamanho. Mas meu problema continua lá na Baixada."
+    co_solicitante "Tá, entendi o tamanho. Mas o meu problema continua lá na Baixada, né?"
     $ cam25_sai()
     "{i}Os dois olham para você. De manhã, [NOME_CO_MENTORA] pediu que você conduzisse essa conversa se ela aparecesse: mostrar o impacto, combinar a prioridade e registrar o acordo.{/i}"
     $ co_negociacao_sem_atalho = True
@@ -197,28 +197,28 @@ label .negociar:
         "Como você conduz o pedido do WhatsApp?"
         "Incluir o WhatsApp e manter o prazo sem falar de capacidade.":
             $ co_negociacao_sem_atalho = False
-            co_dev "Eu teria de cortar o bloqueio da descrição vazia. Não sobra semana para os dois."
+            co_dev "Pra isso eu ia ter que cortar o bloqueio da descrição vazia. Não sobra semana pros dois."
             $ corp_foco("co_solicitante", 1.14)
-            co_solicitante "Aí eu recebo aviso de um chamado que diz \"Resolvido\" sem dizer nada. Isso eu já tenho hoje."
+            co_solicitante "Aí eu recebo um aviso de que o chamado tá \"Resolvido\" e não diz mais nada? Isso eu já tenho hoje!"
             "{i}Prometer tudo no mesmo prazo só esconde o corte. Vale tentar outro caminho.{/i}"
             $ cam25_sai()
             jump .negociar
         "Entregar consulta e bloqueio primeiro; investigar o WhatsApp na próxima rodada, sem data." (ajuda=True, orientacao=_("Entregar consulta e bloqueio primeiro protege a base já combinada. O aviso por WhatsApp fica para investigação posterior; o custo desta opção é adiar essa melhoria sem inventar uma data.")):
             $ co_negociacao_opcao = "base_primeiro"
             $ co_negociacao_acordo = __("Entregar primeiro a consulta e o bloqueio sem descrição para todos. {solicitante} e {dev} investigam o aviso por WhatsApp na próxima rodada, antes de estimar uma data.").format(solicitante=NOME_CO_SOLICITANTE, dev=NOME_CO_DEV)
-            co_solicitante "Então primeiro eu vejo o que fizeram no chamado. O aviso vem depois, quando souberem o tamanho."
-            co_dev "E sem data inventada. A gente investiga junto e só depois estima."
+            co_solicitante "Então primeiro eu consigo ver o que fizeram no chamado, e o aviso vem depois, quando vocês souberem o tamanho."
+            co_dev "E sem inventar data. A gente investiga junto e só depois estima."
         "Recusar porque o escopo já foi escrito.":
             $ co_negociacao_sem_atalho = False
-            co_solicitante "Meu técnico continua sem abrir a intranet."
-            co_dev "O registro pode mudar. A gente precisa é mostrar o efeito de cada escolha."
+            co_solicitante "E o meu técnico? Continua sem abrir a intranet."
+            co_dev "O que tá escrito pode mudar. O que a gente tem que mostrar é o efeito de cada escolha."
             "{i}Escopo escrito não é muro. O pedido merece uma resposta com o impacto, não um não seco.{/i}"
             jump .negociar
         "Investigar o WhatsApp agora e renegociar a data de liberação." (ajuda=True, orientacao=_("Investigar o aviso agora atende mais cedo à necessidade de uso fora da intranet. O custo é renegociar a liberação para todos, mantendo consulta e bloqueio e começando com um piloto explícito.")):
             $ co_negociacao_opcao = "investigar_agora"
             $ co_negociacao_acordo = __("{dev} investiga agora o aviso por WhatsApp. Na janela da semana 8, o Compasso entra para a central e para o piloto da equipe de {solicitante}; a liberação para todos fica para a janela seguinte, preservando a consulta e o bloqueio.").format(solicitante=NOME_CO_SOLICITANTE, dev=NOME_CO_DEV)
-            co_solicitante "Piloto com a minha equipe? Melhor ainda. A gente testa na rua, não na imaginação."
-            co_dev "E a consulta e o bloqueio continuam no plano. Só a liberação para todos espera uma janela."
+            co_solicitante "Piloto com a minha equipe? Melhor ainda! A gente testa na rua, com o pessoal trabalhando."
+            co_dev "E a consulta e o bloqueio continuam no plano. Só a liberação pra todo mundo é que espera uma janela."
 
     "{i}Você escreve o acordo no quadro e lê em voz alta:{/i}"
     "\"[co_negociacao_acordo]\""
@@ -231,10 +231,10 @@ label .negociar:
             $ co_negociacao_completa = True
             show co_solicitante neutral at corp_pos(640, 0.57)
             $ corp_foco("co_solicitante", 1.12)
-            co_solicitante "Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não."
+            co_solicitante "Fechado! Normalmente eu só escuto um não. Hoje pelo menos me explicaram o porquê."
             show co_dev mesa_neutral at corp_mesa(1000, 230, 0.44)
             $ corp_foco("co_dev", 1.12)
-            co_dev "Vou colar esse texto na página do Compasso no wiki. A [NOME_CO_QUALIDADE] vai gostar: está registrado."
+            co_dev "Vou colar esse texto na página do Compasso no wiki. A [NOME_CO_QUALIDADE] vai adorar, tá registrado."
             $ co_conceder("co_conq_acordo")
             $ cam25_sai(0)
 

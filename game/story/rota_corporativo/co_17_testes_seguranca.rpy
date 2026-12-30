@@ -20,19 +20,19 @@ label co_17_testes_seguranca:
     with dissolve
 
     $ corp_foco("co_qualidade", 1.12)
-    co_qualidade "Bom dia. Plano de testes, versão final. Seis blocos."
-    co_qualidade "Um: unidade. Dois: integração com o SGC em homologação. Três: perfis. Quatro: trilha de auditoria."
+    co_qualidade "Bom dia. Este é o plano de testes, versão final, com seis blocos."
+    co_qualidade "O primeiro é unidade, o segundo é a integração com o SGC em homologação, o terceiro são os perfis e o quarto é a trilha de auditoria."
     show quadro_corp testes_1 at corp_tela
     with dissolve
     $ corp_foco(0.30, 1.18, t=2.0, y=0.42, desfoque=0)
-    co_qualidade "Cinco: carga do pico das nove, com 1.500 usuários. Seis: regressão."
+    co_qualidade "O quinto é a carga do pico das nove, com 1.500 usuários, e o sexto é a regressão."
     co_qualidade "Cada bloco tem responsável, data e evidência. Sem o registro, como eu vou conferir?"
     $ cam25_sai()
     show co_qualidade neutral at corp_pos(1010, 0.64)
     $ corp_foco("co_dev", 1.14)
-    co_dev "Unidade e integração são comigo. A carga eu rodo à noite, para não assustar a central."
+    co_dev "Unidade e integração é comigo. A carga eu rodo de noite, pra não assustar a central."
     $ corp_foco("co_qualidade", 1.12)
-    co_qualidade "[player_name], perfis e regressão ficam com você e comigo. Começa pelos perfis."
+    co_qualidade "E você fica comigo em perfis e regressão. Começa pelos perfis."
 
     $ cam25_corta()
     scene bg compasso_escritorio_telas_manha
@@ -48,7 +48,7 @@ label co_17_testes_seguranca:
     show co_dev neutral at corp_pos(1480, 0.50)
     with corte_de_plano
     $ corp_foco("co_qualidade", 1.18, t=2.0, desfoque=4.0)
-    co_qualidade "Quatro perfis. Como você prova que essa matriz vale de verdade?"
+    co_qualidade "São quatro perfis. Como você prova que essa matriz vale de verdade?"
 
     # Pista de ajudar a Ingrid (semanas 5 e 6) e lembrete do quadro da co_16.
     # Os dois ficam fora da contagem e não mudam o menu.
@@ -63,35 +63,35 @@ label co_17_testes_seguranca:
             $ co_acerto("co_ok_rbac")
             show co_qualidade neutral at corp_pos(1010, 0.64)
             co_qualidade "Isso. Perfil se testa pelo lado do não."
-            co_qualidade "E a tentativa negada também vai para a trilha: quem tentou, com qual perfil, quando."
+            co_qualidade "E a tentativa negada também vai para a trilha: quem tentou, com qual perfil e quando."
 
         "Testar com o usuário administrador, que acessa tudo.":
             $ co_erro("co_ok_rbac")
             show co_qualidade serious at corp_pos(1010, 0.64)
-            co_qualidade "Prova que funciona para quem pode tudo. Não prova que alguém é impedido."
+            co_qualidade "Isso só prova que funciona para quem pode tudo. Não mostra se alguém é barrado."
             co_qualidade "E se um atendente conseguir abrir a trilha? Com o administrador você nunca ia descobrir."
 
         "Esconder os botões de quem não tem permissão.":
             $ co_erro("co_ok_rbac")
             show co_qualidade serious at corp_pos(1010, 0.64)
-            co_qualidade "Botão escondido não é controle de acesso. Quem souber o endereço da API chama direto."
+            co_qualidade "Esconder o botão não controla acesso. Quem souber o endereço da API chama direto."
             co_dev "É o meu erro da semana passada, só que com permissão no lugar de descrição."
 
     if not co_ok_rbac:
         show co_qualidade thinking at corp_pos(1010, 0.64)
-        co_qualidade "Vamos pelo outro lado. Como provar que alguém não consegue fazer uma coisa?"
+        co_qualidade "Inverte a pergunta: como é que você prova que alguém não consegue fazer uma coisa?"
         menu (tipo="trabalho", questao="co_ok_rbac"):
             "Como você reformula?"
 
             "Entrar com cada perfil e tentar o que ele não pode. O esperado é acesso negado, registrado na trilha." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
                 show co_qualidade neutral at corp_pos(1010, 0.64)
-                co_qualidade "Isso. Teste de permissão pergunta: e se tentar? Anotado no plano."
+                co_qualidade "Isso. No teste de permissão a gente entra e tenta. Já anotei no plano."
 
     $ advance_minutes(80)
     "{i}Você escreve doze casos negativos. O solicitante tenta abrir um chamado de outra pessoa: acesso negado. O atendente tenta abrir a trilha: acesso negado.{/i}"
     "{i}Um caso falha: o perfil supervisor consegue editar perfis, função que é só do admin. [NOME_CO_DEV] corrige antes do almoço, e o caso entra na suíte.{/i}"
     $ corp_foco("co_dev", 1.16)
-    co_dev "Esse teria virado manchete na auditoria. Bem achado."
+    co_dev "Esse aí ia virar manchete na auditoria. Boa!"
 
     $ cam25_sai()
     call co_oficina_perfis from _co17_oficina_perfis
@@ -100,13 +100,13 @@ label co_17_testes_seguranca:
     # caminhos chegam ao mesmo ponto e nada muda em decisões ou conquistas.
     if rast_lacuna_achada("co_rast_farol"):
         "{i}O teste que nasceu do quadro já está na suíte. Na segunda rodada, com a correção no servidor, ele passa: pela URL, o atendente recebe acesso negado, e a tentativa aparece na trilha.{/i}"
-        co_qualidade "Lembra do buraco no quadro? Agora tá fechado: requisito, critério e teste. É assim que eu gosto de achar bug, uma semana antes."
+        co_qualidade "Lembra do buraco no quadro? Agora está fechado: requisito, critério e teste. É assim que eu gosto de achar bug, uma semana antes."
     else:
         "{i}Antes do almoço, [NOME_CO_QUALIDADE] tenta por conta própria os endereços diretos das ações. Com o perfil atendente, ela cola a URL da reabertura de um chamado de outro setor. A reabertura acontece.{/i}"
         co_qualidade "Abre o quadro de rastreabilidade da semana passada."
         "{i}A linha está lá: o critério do atendente que abre a reabertura pela URL. Na coluna do teste, nada que prove o acesso negado por esse caminho.{/i}"
-        co_qualidade "O critério existia. O teste que provava o 'não' não existia. O elo que faltou virou bug."
-        co_dev "Corrijo no servidor e escrevo o teste que faltou. Ainda bem que foi aqui, e não depois da janela."
+        co_qualidade "O critério existia, mas ninguém escreveu o teste que provava o 'não'. Foi por aí que o bug passou."
+        co_dev "Vou corrigir no servidor e escrever o teste que faltou. Ainda bem que apareceu aqui, e não depois da janela."
 
     $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Agora a regressão. A RFC pede a lista do que roda antes da janela. O que entra?"
@@ -118,28 +118,28 @@ label co_17_testes_seguranca:
         "Só os testes do Compasso; o SGC não foi alterado.":
             $ co_erro("co_ok_regressao")
             show co_dev serious at corp_pos(1480, 0.50)
-            co_dev "O Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."
+            co_dev "Só que o Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."
 
         "Os fluxos do SGC que o Compasso toca: abrir, resolver, a rotina das 72 h e o relatório mensal da diretoria, além dos testes novos." (ajuda=True, orientacao=_("O módulo compartilha dados e rotinas com o SGC. Reexecutar abertura, resolução, rotina das 72 horas e relatório permite detectar efeitos sobre fluxos antigos, além de validar as funções novas.")):
             $ co_acerto("co_ok_regressao")
             show co_qualidade neutral at corp_pos(1010, 0.64)
-            co_qualidade "Isso. Regressão olha para o que já funcionava, inclusive o que o Compasso só toca de leve."
-            co_qualidade "E os testes de caracterização da semana passada entram direto. Já estão prontos."
+            co_qualidade "Isso. A regressão confere o que já funcionava, inclusive o que o Compasso só toca de leve."
+            co_qualidade "E os testes de caracterização da semana passada entram direto, que já estão prontos."
 
         "Testar manualmente em produção depois da janela.":
             $ co_erro("co_ok_regressao")
             show co_qualidade serious at corp_pos(1010, 0.64)
-            co_qualidade "Depois da janela, defeito vira incidente com a central aberta. Regressão serve para descobrir antes."
+            co_qualidade "Depois da janela, qualquer defeito vira incidente com a central aberta. A regressão é para a gente descobrir antes."
 
     if not co_ok_regressao:
         show co_qualidade thinking at corp_pos(1010, 0.64)
-        co_qualidade "Pensa no que já funcionava e pode ser afetado."
+        co_qualidade "Pensa no que já funcionava e pode quebrar com essa mudança."
         menu (tipo="trabalho", questao="co_ok_regressao"):
             "Como você reformula?"
 
             "Tudo que usa as mesmas tabelas ou a rotina das 72 h: abrir, resolver, a rotina e o relatório mensal, mais os testes novos." (ajuda=True, orientacao=_("O módulo compartilha dados e rotinas com o SGC. Reexecutar abertura, resolução, rotina das 72 horas e relatório permite detectar efeitos sobre fluxos antigos, além de validar as funções novas.")):
                 show co_qualidade neutral at corp_pos(1010, 0.64)
-                co_qualidade "Fechado. Lista registrada na RFC."
+                co_qualidade "Fechado. Vou registrar essa lista na RFC."
 
     $ advance_minutes(45)
     $ cam25_corta()
@@ -149,19 +149,19 @@ label co_17_testes_seguranca:
     $ cam25_foco(0.53, y=0.36, z=1.12, t=0)
     with corp_corte
     if pista_tem("co_p_senha"):
-        co_dev "Está na hora daquele registro de sexta. [NOME_CO_QUALIDADE], senta aqui com a gente."
+        co_dev "Tá na hora daquele registro de sexta. [NOME_CO_QUALIDADE], senta aqui com a gente."
         $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
         "{i}Com ela ao lado, [NOME_CO_DEV] abre o arquivo. Na linha marcada como \"provisório\" está a senha do usuário de integração do SGC.{/i}"
     else:
-        co_dev "Gente. Olha isso aqui."
+        co_dev "Gente, olha isso aqui."
         $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
         "{i}Procurando a configuração da integração, [NOME_CO_DEV] abre um arquivo antigo do repositório. Numa linha marcada como \"provisório\" está a senha do usuário de integração do SGC.{/i}"
     "{i}O histórico do arquivo mostra a data: 2012.{/i}"
-    co_dev "Provisório desde 2012. É mais velho que meu primeiro celular."
+    co_dev "Provisório desde 2012! Isso é mais velho que o meu primeiro celular."
     $ cam25_sai()
     show co_qualidade serious at corp_pos(620, 0.58)
     $ corp_foco("co_qualidade", 1.14)
-    co_qualidade "Respira. Ninguém copia, ninguém posta print. A gente decide como relatar."
+    co_qualidade "Respira. Ninguém copia e ninguém posta print. Primeiro a gente decide como relatar."
 
     $ cam25_sai()
     menu (tipo="trabalho"):
@@ -171,7 +171,7 @@ label co_17_testes_seguranca:
             $ co_senha_relato = "registro"
             $ add_friendship_point("co_qualidade", 1)
             show co_qualidade neutral at corp_pos(620, 0.58)
-            co_qualidade "Era exatamente o que eu ia pedir. Registro primeiro, conversa depois."
+            co_qualidade "Era o que eu ia pedir. Primeiro o registro, depois a conversa."
 
         "Pergunto ao [NOME_CO_LEGADO] como a senha foi parar ali antes de registrar.":
             $ co_senha_relato = "historia"
@@ -186,7 +186,7 @@ label co_17_testes_seguranca:
 
         "Posto no grupo geral da TI para todo mundo ver.":
             $ co_senha_relato = "grupo"
-            co_qualidade "Espera. Expor um segredo para 300 pessoas aumenta o problema. Vamos trocar a senha agora."
+            co_qualidade "Espera! Se você mostra um segredo para 300 pessoas, o problema só aumenta. Vamos trocar essa senha agora."
 
         # Pista de ajudar o Kauã (semana 6), formato 2. "registro" é o mesmo
         # valor da primeira opção; nenhuma conquista lê co_senha_relato.
@@ -195,20 +195,20 @@ label co_17_testes_seguranca:
             $ co_senha_relato = "registro"
             $ add_friendship_point("co_qualidade", 1)
             show co_qualidade neutral at corp_pos(620, 0.58)
-            co_qualidade "Dois lugares, não um. Sem isso, a gente trocava a senha e o build da madrugada quebrava no sábado."
-            co_dev "E o registro já existia desde sexta. Só faltava abrir o arquivo com testemunha."
+            co_qualidade "Então são dois lugares. Sem isso, a gente trocava a senha e o build da madrugada ia quebrar no sábado."
+            co_dev "E o registro tá feito desde sexta. Só faltava abrir o arquivo com testemunha."
 
     $ corp_foco("co_qualidade", 1.12, t=2.0)
-    co_qualidade "Passo a passo. Um: a senha vai para o cofre de segredos, e a integração passa a ler de lá."
-    co_qualidade "Apagar a linha do arquivo não basta. A senha antiga continua no histórico do repositório, para quem quiser procurar."
-    co_qualidade "Dois: por isso trocamos a senha do usuário de integração. É mudança padrão, pré-aprovada. Não espera o CAB."
+    co_qualidade "Vamos pela ordem. Primeiro, a senha vai para o cofre de segredos, e a integração passa a ler de lá."
+    co_qualidade "Só apagar a linha do arquivo não adianta, porque a senha antiga continua no histórico do repositório, para quem quiser procurar."
+    co_qualidade "Por isso, em segundo lugar, a gente troca a senha do usuário de integração. É mudança padrão, pré-aprovada, não precisa esperar o CAB."
     if "co_p_senha" in pistas_usadas:
-        co_qualidade "E o script de build passa a ler do cofre também. Entra na mesma mudança padrão."
-    co_qualidade "Três: registramos o caso. O que aconteceu, desde quando, o que fizemos. Sem nome de culpado."
+        co_qualidade "E o script de build passa a ler do cofre também, na mesma mudança padrão."
+    co_qualidade "E por último a gente registra o caso: o que aconteceu, desde quando e o que a gente fez. Sem nome de culpado."
     $ corp_foco("co_dev", 1.12)
-    co_dev "Sem caça às bruxas. Gostei."
+    co_dev "Sem caça às bruxas, gostei."
     $ corp_foco("co_qualidade", 1.18, t=2.0, desfoque=4.0)
-    co_qualidade "Caça às bruxas só ensina as pessoas a esconder. Eu quero que me contem."
+    co_qualidade "Com caça às bruxas as pessoas aprendem a esconder. Eu quero que me contem."
 
     $ co_registrar("co_reg_verificacao")
 
@@ -234,9 +234,9 @@ label co_17_testes_seguranca:
     with dissolve
 
     $ corp_foco("co_supervisora", 1.14)
-    co_supervisora "Tenho quarenta minutos. Depois disso, minha equipe volta para a fila. Vamos ver esse Compasso."
+    co_supervisora "Eu tenho quarenta minutos, depois minha equipe volta pra fila. Vamos ver esse Compasso."
     $ corp_foco("co_qualidade", 1.18)
-    co_qualidade "Três roteiros: bloqueio da descrição vazia, modelos de descrição e trilha."
+    co_qualidade "São três roteiros: o bloqueio da descrição vazia, os modelos de descrição e a trilha."
 
     $ cam25_corta()
     scene bg central_atendimento_baia
@@ -256,7 +256,7 @@ label co_17_testes_seguranca:
 
     $ corp_foco("co_supervisora", 1.16, y=0.3)
     show co_supervisora thinking at corp_pos(960, 0.60)
-    co_supervisora "Vinte segundos. Isso cabe no meu TMA. Paulo, de novo, agora com o modelo de VPN."
+    co_supervisora "Vinte segundos! Isso cabe no meu TMA. Paulo, tenta de novo, agora com o modelo de VPN."
 
     hide co_supervisora
     hide co_qualidade
@@ -273,12 +273,12 @@ label co_17_testes_seguranca:
     with dissolve
 
     $ corp_foco("co_supervisora", 1.18, t=2.6, desfoque=4.0)
-    co_supervisora "Isso aqui. Na auditoria interna de 2021, passei uma semana montando planilha para explicar quem fechou o quê."
-    co_supervisora "Com essa tela, eu teria economizado a semana inteira."
+    co_supervisora "Era disso que eu precisava! Na auditoria interna de 2021 eu passei uma semana montando planilha pra explicar quem fechou o quê."
+    co_supervisora "Se eu tivesse essa tela, tinha economizado a semana inteira!"
     show co_supervisora neutral at corp_pos(960, 0.60)
-    co_supervisora "Aprovado pela central. Mas o treinamento da minha equipe é antes da janela, não depois."
+    co_supervisora "A central aprova. Mas a minha equipe treina antes da janela, não depois."
     $ corp_foco("co_qualidade", 1.18, t=1.6)
-    co_qualidade "Registrado. Treinamento na sexta, quinze minutos por turno."
+    co_qualidade "Registrado. O treinamento é na sexta, quinze minutos por turno."
 
     hide co_supervisora
     hide co_qualidade
@@ -298,18 +298,18 @@ label co_17_testes_seguranca:
     with dissolve
 
     if co_ok_cab:
-        co_qualidade "Aprovada. Janela de sábado, da meia-noite às quatro."
-        co_qualidade "E a RFC passou sem nenhuma pergunta. Isso quase nunca acontece. Tirei print."
+        co_qualidade "Aprovada! A janela é no sábado, da meia-noite às quatro."
+        co_qualidade "E a RFC passou sem nenhuma pergunta. Isso quase nunca acontece, eu até tirei print."
     else:
-        co_qualidade "Aprovada. Janela de sábado, da meia-noite às quatro."
-        co_qualidade "Teve duas perguntas sobre o plano de volta. Respondi com o roteiro que a gente revisou. Passou."
+        co_qualidade "Aprovada! A janela é no sábado, da meia-noite às quatro."
+        co_qualidade "Fizeram duas perguntas sobre o plano de volta. Eu respondi com o roteiro que a gente revisou, e passou."
 
     $ corp_foco("co_dev", 1.16)
     co_dev "Bora! Agora é a semana 8."
     $ corp_foco("co_qualidade", 1.10)
     co_qualidade "Agora é descansar antes da sexta que vem. Eu não quero ninguém com sono numa janela de madrugada."
     if energia_cansaco():
-        co_qualidade "[player_name], isso vale em dobro para você. Hoje, nada de ficar até tarde."
+        co_qualidade "E isso vale em dobro para você. Hoje, nada de ficar até tarde."
 
     $ co_conceder("co_conq_rede")
     $ co_conceder("co_conq_trilha")

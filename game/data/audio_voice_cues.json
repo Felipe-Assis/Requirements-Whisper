@@ -344,14 +344,14 @@
   },
   {
     "character": "co_qualidade",
-    "text": "Fechado. Lista registrada na RFC.",
+    "text": "Fechado. Vou registrar essa lista na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
     "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:142"
   },
   {
     "character": "co_solicitante",
-    "text": "Entendi o tamanho. Mas meu problema continua lá na Baixada.",
+    "text": "Tá, entendi o tamanho. Mas o meu problema continua lá na Baixada, né?",
     "reaction": "percepcao",
     "reason": "Entende o tamanho e o efeito no prazo da integração pedida, embora preserve sua demanda; percepção sem fingir concordância total.",
     "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:190"
@@ -582,49 +582,49 @@
   },
   {
     "character": "co_dev",
-    "text": "Nome de série policial. Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3.",
+    "text": "Parece nome de série policial! Mas entendi: o Compasso nem precisa saber que o SGC chama \"Em atendimento\" de código 3.",
     "reaction": "percepcao",
     "reason": "Compreende que a camada traduz o código 3 do legado; gesto de descoberta, sem dizer Certo.",
     "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:78"
   },
   {
     "character": "co_qualidade",
-    "text": "Isso. Cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá.",
+    "text": "Isso, cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá.",
     "reaction": "concordancia_aham",
     "reason": "Valida histórico só de inclusão no ramo que o propõe.",
     "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:119"
   },
   {
     "character": "co_dev",
-    "text": "Destino e caminho. Gostei. Então eu guardo o desenho para daqui a uns anos.",
+    "text": "Destino e caminho, gostei. Então eu guardo o desenho pra daqui a uns anos.",
     "reaction": "concordancia",
     "reason": "Aceita guardar os microsserviços como destino e começar pelo caminho gradual.",
     "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:151"
   },
   {
     "character": "co_solicitante",
-    "text": "Fechado. Pela primeira vez alguém me explica o porquê em vez de só dizer não.",
+    "text": "Fechado! Normalmente eu só escuto um não. Hoje pelo menos me explicaram o porquê.",
     "reaction": "concordancia_aham",
     "reason": "Confirma o acordo depois da revisão com os dois, sem prometer WhatsApp fora do ramo escolhido.",
     "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:234"
   },
   {
     "character": "co_legado",
-    "text": "Isso. Primeiro você fotografa o que o sistema faz, certo ou errado. Depois mexe.",
+    "text": "Isso. Primeiro você tira uma foto do que o sistema faz, certo ou errado, e depois mexe.",
     "reaction": "concordancia",
     "reason": "Concorda com caracterizar o comportamento antes da mudança pequena.",
     "source": "game/story/rota_corporativo/co_16_codificacao.rpy:58"
   },
   {
     "character": "co_dev",
-    "text": "Pegou. Os testes passavam porque nenhum chamava a API direto.",
+    "text": "Boa, pegou! Os testes passavam porque nenhum chamava a API direto.",
     "reaction": "percepcao",
     "reason": "Reconhece a falha descoberta no review: nenhum teste chamava a API diretamente.",
     "source": "game/story/rota_corporativo/co_16_codificacao.rpy:177"
   },
   {
     "character": "co_dev",
-    "text": "Isso. Eu escrevi a regra onde eu via o botão. Erro meu, sem drama.",
+    "text": "Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
     "source": "game/story/rota_corporativo/co_16_codificacao.rpy:188"
@@ -1305,7 +1305,7 @@
   },
   {
     "character": "co_legado",
-    "text": "Obrigado, pessoal. E até março eu prometo responder qualquer pergunta. Até as bobas.",
+    "text": "Obrigado, gente. E até março eu prometo responder qualquer pergunta, até as bobas.",
     "reaction": "risadinha",
     "reason": "Promete responder até as perguntas bobas.",
     "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:123",
@@ -1313,7 +1313,7 @@
   },
   {
     "character": "co_mentora",
-    "text": "Ri, mas a pergunta é séria. Precisamos guardar o que vocês dois sabem.",
+    "text": "Você ri, mas a pergunta é séria. A gente precisa guardar o que vocês dois sabem.",
     "reaction": "risadinha",
     "reason": "Ri, mas a pergunta é séria.",
     "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:131",
@@ -1329,7 +1329,7 @@
   },
   {
     "character": "co_dev",
-    "text": "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.",
+    "text": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
     "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:164",
@@ -1337,7 +1337,7 @@
   },
   {
     "character": "co_legado",
-    "text": "Vão para casa. A Tia Neide e eu cuidamos do resto. Brincadeira, eu também vou.",
+    "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
     "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:216",
