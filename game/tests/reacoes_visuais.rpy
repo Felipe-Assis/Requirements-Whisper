@@ -117,24 +117,21 @@ init python:
 
     def rw_emote_caixas():
         caixas = []
-        tamanho = VN_EMOTES_CONF["tamanho"]
         for item in vn_emote_ativos():
-            ponto = vn_emote_ancora(item["tag"])
-            if ponto is None:
-                continue
-            x, y = ponto
-            caixas.append((item["tag"], x - tamanho / 2, y - tamanho, x + tamanho / 2, y))
+            p = vn_emote_lugar(item["tag"], item["tipo"])
+            assert p is not None, (item["tag"], item["tipo"], renpy.get_filename_line())
+            caixas.append((item["tag"],) + p.caixa)
         return caixas
 
     def rw_emote_caixas_validas(caixas):
-        topo = VN_EMOTES_CONF["margem_topo"]
+        topo = VN_EMOTES_CONF["margem_lateral"]
         for i, (tag, x0, y0, x1, y1) in enumerate(caixas):
             if x0 < 0 or x1 > config.screen_width or y0 < topo - 1:
                 return False
-            # Não desce sobre o rosto: base no máximo ~0,6 emote abaixo do topo da cabeça.
-            bx, by, bw, bh = renpy.get_image_bounds(tag, layer="master")
-            cabeca = VN_EMOTES_CABECAS.get(tag, {}).get("default", (.5, .03, .22))
-            if y1 > by + cabeca[1] * bh + VN_EMOTES_CONF["tamanho"] * .6:
+            if x1 > config.screen_width - 200 and y0 < VN_EMOTES_CONF["margem_topo"] - 1:
+                return False
+            a, b, c, d = vn_emote_cabeca(tag)
+            if _vn_sinais.cruza((x0, y0, x1, y1), (a+.1*(c-a), b+.275*(c-a), c-.1*(c-a), d)):
                 return False
             for outro in caixas[i + 1:]:
                 if not (x1 <= outro[1] or outro[3] <= x0 or y1 <= outro[2] or outro[4] <= y0):
@@ -172,7 +169,7 @@ label rw_emote_convivencia(cid, rotulo):
 label rw_emote_n2:
     $ favor_historia_pessoa("helena", "neutral")
     "Helena chega."
-    $ vn_emote_mostrar("favor_helena", "surpresa")
+    $ vn_emote_mostrar("favor_helena", "exclamacao")
     "Helena reage."
     $ favor_historia_pessoa("malu", "neutral")
     "Malu chega."
@@ -180,38 +177,38 @@ label rw_emote_n2:
 
 label rw_emote_favor:
     $ favor_historia_pessoa("helena", "neutral")
-    $ vn_emote_mostrar("favor_helena", "surpresa")
+    $ vn_emote_mostrar("favor_helena", "exclamacao")
     "Favor com pessoa genérica."
     $ favor_historia_pessoa("malu", "retorno_neutral")
-    $ vn_emote_mostrar("favor_malu", "constrangimento")
+    $ vn_emote_mostrar("favor_malu", "gota")
     "Malu sentada no banco."
-    $ vn_emote_mostrar("favor_helena", "duvida")
+    $ vn_emote_mostrar("favor_helena", "interrogacao")
     "Helena já saiu de cena."
     return
 
 label rw_emote_camera_teste:
     "Sem câmera."
-    $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
+    $ vn_emote_mostrar(rw_emote_alvos[0], "exclamacao")
     "Sem câmera, com emote."
     "Pausa sem emote."
-    $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
+    $ vn_emote_mostrar(rw_emote_alvos[0], "exclamacao")
     "Sem câmera, segundo emote."
     $ cam_foco(0.3, z=1.2, t=0)
     "Com câmera."
-    $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
+    $ vn_emote_mostrar(rw_emote_alvos[0], "exclamacao")
     "Com câmera, com emote."
     $ cam_reset(0)
     "Fim do teste de câmera."
     return
 
 label rw_emote_teste:
-    $ vn_emote_mostrar(rw_emote_alvos[0], "surpresa")
+    $ vn_emote_mostrar(rw_emote_alvos[0], "exclamacao")
     "Emote na fala."
     "Fala seguinte."
-    $ vn_emote_mostrar(rw_emote_alvos[0], "duvida")
-    $ vn_emote_mostrar(rw_emote_alvos[1], "reflexao")
+    $ vn_emote_mostrar(rw_emote_alvos[0], "interrogacao")
+    $ vn_emote_mostrar(rw_emote_alvos[1], "pensamento")
     if len(rw_emote_alvos) > 2:
-        $ vn_emote_mostrar(rw_emote_alvos[2], "riso")
+        $ vn_emote_mostrar(rw_emote_alvos[2], "pensamento")
     "Três reações."
     "Reação registrada."
     "Fim do teste de emote."
@@ -244,7 +241,7 @@ testsuite emotes_personagens:
         $ rw_vn_antes = rw_vn_estado()
         run Jump("rw_emote_teste")
         pause until "Emote na fala."
-        assert eval [i["tipo"] for i in vn_emote_ativos()] == ["surpresa"]
+        assert eval [i["tipo"] for i in vn_emote_ativos()] == ["exclamacao"]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
         assert eval rw_vn_estado() == rw_vn_antes
         advance until "Fala seguinte."
@@ -274,10 +271,10 @@ testsuite emotes_personagens:
 
     testcase sem_alvo_desativado_e_tipo_desconhecido_nao_mostram:
         $ rw_emote_alvos = rw_emote_preparar("saude")
-        assert eval vn_emote_mostrar("joice", "surpresa") is False
+        assert eval vn_emote_mostrar("joice", "exclamacao") is False
         assert eval vn_emote_mostrar(rw_emote_alvos[0], "tipo_que_nao_existe") is False
         $ persistent.vn_emotes = False
-        assert eval vn_emote_mostrar(rw_emote_alvos[0], "surpresa") is False
+        assert eval vn_emote_mostrar(rw_emote_alvos[0], "exclamacao") is False
         $ persistent.vn_emotes = True
         run Jump("rw_emote_teste")
         pause until "Emote na fala."
@@ -287,7 +284,7 @@ testsuite emotes_personagens:
         $ renpy.hide(rw_emote_alvos[0])
         assert eval vn_emote_ativos() == []
 
-    testcase modal_skip_load_e_rollback_removem:
+    testcase modal_load_e_rollback_removem_skip_nao_anima:
         $ rw_emote_alvos = rw_emote_preparar("startup")
         run Jump("rw_emote_teste")
         pause until "Emote na fala."
@@ -298,7 +295,7 @@ testsuite emotes_personagens:
         run Hide("inventory_screen")
         pause .1
         $ config.skipping = "fast"
-        assert eval vn_emote_ativos() == []
+        assert eval len(vn_emote_ativos()) == 1 and not _vn_emote_movimento()
         $ config.skipping = None
         run Function(_vn_emote_apos_carregar)
         assert eval vn_emote_ativos() == []
@@ -312,7 +309,7 @@ testsuite emotes_personagens:
 
     testcase save_load_real_nao_reapresenta_sinal:
         $ rw_emote_alvos = rw_emote_preparar("saude")
-        $ VN_EMOTES_CENAS.append({"source": "game/tests/reacoes_visuais.rpy:0", "character": rw_emote_alvos[1], "text": "Reação registrada.", "emote": "ideia", "reason": "teste"})
+        $ VN_EMOTES_CENAS.append({"source": "game/tests/reacoes_visuais.rpy:0", "character": rw_emote_alvos[1], "text": "Reação registrada.", "emote": "lampada", "reason": "teste"})
         run Jump("rw_emote_teste")
         advance until "Reação registrada."
         assert eval len(vn_emote_ativos()) == 1
@@ -345,16 +342,26 @@ testsuite emotes_personagens:
         $ persistent.vida_movimento = True
         run Jump("rw_emote_camera_teste")
         advance until "Sem câmera, com emote."
-        $ rw_emote_sem_camera = vn_emote_ancora(rw_emote_alvos[0])
+        $ rw_emote_sem_camera = rw_emote_caixas()
+        assert eval len(rw_emote_sem_camera) == 1 and rw_emote_caixas_validas(rw_emote_sem_camera)
         assert eval not cam_ativo and not renpy.game.context().scene_lists.camera_list["master"][1]
         advance until "Com câmera, com emote."
         assert eval cam_ativo and len(renpy.game.context().scene_lists.camera_list["master"][1]) == 1
         # Tela na camada master: a mesma câmera transforma sprite e sinal.
         assert eval renpy.get_screen("vn_emotes", layer="master") is not None
         assert eval renpy.get_screen("vn_emotes", layer="screens") is None
-        assert eval [i["tipo"] for i in vn_emote_ativos()] == ["surpresa"]
-        # Âncora na camada não muda; a câmera transforma a camada inteira.
-        assert eval vn_emote_ancora(rw_emote_alvos[0]) == rw_emote_sem_camera
+        assert eval [i["tipo"] for i in vn_emote_ativos()] == ["exclamacao"]
+        # O sinal pode trocar de lado para caber. Projetar a caixa em torno
+        # do foco de cam_aproxima sem recorrer ao cálculo de limites do sinal.
+        $ rw_emote_caixa = rw_emote_caixas()[0]
+        assert eval rw_emote_caixa[0] == rw_emote_alvos[0] and rw_emote_caixas_validas([rw_emote_caixa])
+        python hide:
+            tag, a, b, c, d = rw_emote_caixa
+            x, y, x1, y1 = vn_emote_cabeca(tag)
+            assert max(a-x1, x-c, b-y1, y-d) <= (x1-x)*.13
+            fx, fy = .3*config.screen_width, .35*config.screen_height
+            assert 0 <= fx+(a-fx)*1.2 < fx+(c-fx)*1.2 <= config.screen_width
+            assert 0 <= fy+(b-fy)*1.2 < fy+(d-fy)*1.2 <= config.screen_height-altura_caixa_fala(texto_maior_ativo())
         advance until "Fim do teste de câmera."
         assert eval not cam_ativo
 
@@ -367,9 +374,9 @@ testsuite emotes_personagens:
         pause until "Emote na fala."
         assert eval len(_vn_emote_obstaculos()) >= 1
         $ rw_emote_hud = _vn_emote_obstaculos()[-1]
-        $ rw_emote_ponto = vn_emote_ancora(rw_emote_alvos[0])
+        $ rw_emote_p = vn_emote_lugar(rw_emote_alvos[0], "exclamacao")
         # Ou fica fora da coluna de avisos, ou espera oculto (nunca sob a HUD).
-        assert eval rw_emote_ponto is None or rw_emote_ponto[0] - 56 >= rw_emote_hud[2] or rw_emote_ponto[1] <= rw_emote_hud[1] or rw_emote_ponto[1] - 112 >= rw_emote_hud[3]
+        assert eval rw_emote_p is None or not _vn_sinais.cruza(rw_emote_p.caixa, rw_emote_hud)
         # Sem avisos, volta a aparecer junto da cabeça.
         $ hud_avisos_limpar()
         pause .2
@@ -377,10 +384,10 @@ testsuite emotes_personagens:
 
     testcase registro_editorial_por_fala:
         $ rw_emote_alvos = rw_emote_preparar("saude")
-        $ VN_EMOTES_CENAS.append({"source": "game/tests/reacoes_visuais.rpy:0", "character": rw_emote_alvos[1], "text": "Reação registrada.", "emote": "ideia", "reason": "teste"})
+        $ VN_EMOTES_CENAS.append({"source": "game/tests/reacoes_visuais.rpy:0", "character": rw_emote_alvos[1], "text": "Reação registrada.", "emote": "lampada", "reason": "teste"})
         run Jump("rw_emote_teste")
         advance until "Reação registrada."
-        assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [(rw_emote_alvos[1], "ideia")]
+        assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [(rw_emote_alvos[1], "lampada")]
         advance until "Fim do teste de emote."
         assert eval vn_emote_ativos() == []
         $ VN_EMOTES_CENAS.pop()
@@ -389,7 +396,7 @@ testsuite emotes_personagens:
         parameter rota = ["saude", "startup", "corporativo"]
         $ rw_vn_rota = rota
         $ rw_vn_tags = rw_vn_preparar(rota)
-        $ rw_emote_esperado = {"saude": ("developer_quality", "ideia"), "startup": ("st_mentora", "ideia"), "corporativo": ("co_qualidade", "alivio")}[rota]
+        $ rw_emote_esperado = {"saude": ("developer_quality", "lampada"), "startup": ("st_mentora", "pensamento"), "corporativo": ("co_qualidade", "lampada")}[rota]
         $ rw_vn_antes = rw_vn_estado()
         run Jump("rw_vn_teste")
         advance until screen "vn_folha"
@@ -408,7 +415,7 @@ testsuite emotes_personagens:
         run Jump("joice_encontro")
         advance until "Ah, antes que eu esqueça: sua caneta" timeout 20
         pause .1
-        assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [("joice", "lembranca_caneta")]
+        assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [("joice", "pensamento")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
 
     testcase n2_load_atravessando_troca_de_pessoa:
@@ -428,7 +435,7 @@ testsuite emotes_personagens:
         assert eval vn_emote_cabeca("favor_pessoa") is not None
         # Primeira reação depois do load, antes de nova chamada ao wrapper.
         advance until "Helena reage."
-        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_helena", "surpresa")]
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_helena", "exclamacao")]
 
     testcase n2_rollback_atravessando_troca_de_pessoa:
         $ rw_emote_alvos = rw_emote_preparar("startup")
@@ -444,7 +451,7 @@ testsuite emotes_personagens:
         assert eval _vn_emote_alvo("favor_malu") is None
         # Avançar de novo até a reação: o sinal precisa ser o de Helena.
         advance until "Helena reage."
-        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_helena", "surpresa")]
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_helena", "exclamacao")]
 
     testcase favor_pessoa_generica_resolve_quem_esta_em_cena:
         $ rw_emote_alvos = rw_emote_preparar("startup")
@@ -452,11 +459,11 @@ testsuite emotes_personagens:
         $ renpy.hide(rw_emote_alvos[1])
         run Jump("rw_emote_favor")
         pause until "Favor com pessoa genérica."
-        assert eval [(i["tag"], i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_pessoa", "favor_helena", "surpresa")]
+        assert eval [(i["tag"], i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_pessoa", "favor_helena", "exclamacao")]
         assert eval vn_emote_ancora("favor_pessoa") is not None
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
         advance until "Malu sentada no banco."
-        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_malu", "constrangimento")]
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_malu", "gota")]
         assert eval vn_emote_ancora("favor_pessoa") is not None
         advance until "Helena já saiu de cena."
         # Outra pessoa ocupa favor_pessoa: o pedido para Helena não vira sinal solto.
@@ -469,7 +476,7 @@ testsuite emotes_personagens:
         run Call("rw_emote_convivencia", "favor_nina", "convivencia_nina_cafe")
         advance until "Senta um minuto? Vim buscar um lanche antes de sair. Se eu for decidir pelo cheiro, levo a vitrine inteira." timeout 20
         pause .1
-        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_nina", "riso")]
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_nina", "pensamento")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
 
     testcase convivencia_real_guto:
@@ -479,7 +486,7 @@ testsuite emotes_personagens:
         run Call("rw_emote_convivencia", "favor_guto", "convivencia_guto_cine")
         advance until "Eu tenho uma teoria: comédia boa começa numa situação que a pessoa ia ter vergonha de contar." timeout 20
         pause .1
-        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_guto", "ideia")]
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_guto", "lampada")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
 
     testcase convivencia_real_malu:
@@ -489,7 +496,7 @@ testsuite emotes_personagens:
         run Call("rw_emote_convivencia", "favor_malu", "convivencia_antonio_cafe")
         advance until "Tô montando uma lista de músicas pra ouvir no caminho de casa. Juro que não é pra aula." timeout 20
         pause .1
-        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_malu", "constrangimento")]
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_malu", "nota")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
 
     testcase convivencia_real_joana:
@@ -499,7 +506,7 @@ testsuite emotes_personagens:
         run Call("rw_emote_convivencia", "st_npc_joana", "convivencia_joana_cafe")
         advance until "Parei num trecho que eu quero reler com calma. E nem é difícil, é que a frase é boa mesmo." timeout 20
         pause .1
-        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("st_npc_joana", "reflexao")]
+        assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("st_npc_joana", "pensamento")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
 
     testcase segundo_emote_da_cena_nasce_com_tempo_proprio:

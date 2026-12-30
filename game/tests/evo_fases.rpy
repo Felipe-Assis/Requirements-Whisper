@@ -58,6 +58,10 @@ testsuite evo_fases:
 
     testcase doze_momentos:
         python:
+            for rota in ("startup", "saude", "corporativo"):
+                assert rw_fase_produto(rota, 8)["desde"] == 6
+            store.st_granago_revisao, store.st_granago_percentual = "A", 10
+            rw_app_apresentar("publicacao_byebyefumo", "saude", 8)
             rw_app_apresentar("implantacao_compasso", "corporativo", 8)
             for rota in ("startup", "saude", "corporativo"):
                 for semana, inicio in enumerate((1, 1, 3, 3, 3, 6, 6, 8), 1):
