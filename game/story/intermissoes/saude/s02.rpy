@@ -83,10 +83,10 @@ label im_saude_s2_observar_ambulatorio:
     saude_npc_recepcao "Instituto, boa tarde! Retorno? Só um minutinho, que o sistema tá pensando."
     "{i}O sistema pensa por quase um minuto. Ela aproveita para entregar uma senha a quem acabou de chegar.{/i}"
     "{i}Um senhor se aproxima do balcão, meio sem jeito, com uma sacola de farmácia na mão.{/i}"
-    "Paciente" "Boa tarde. A doutora mandou eu vir hoje. Mas esqueci a carteira em casa."
+    "Paciente" "Boa tarde. A doutora mandou eu vir hoje, mas eu esqueci a carteira em casa."
     show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao
     saude_npc_recepcao "Ih, senhor, sem documento eu não consigo abrir a ficha. O sistema não deixa salvar sem CPF."
-    "Paciente" "Eu moro longe. Se eu voltar para buscar, não chego mais hoje."
+    "Paciente" "Eu moro longe. Se eu voltar pra buscar, hoje eu não chego mais."
     "{i}Sônia olha para a fila, depois para ele. Pega um papel de rascunho e escreve o nome dele em letra de forma.{/i}"
     show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao
     saude_npc_recepcao "Faz assim: o senhor é atendido hoje e eu cadastro depois. Na próxima vez o senhor traz o documento, tá?"

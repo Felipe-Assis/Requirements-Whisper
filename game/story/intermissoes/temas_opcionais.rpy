@@ -183,7 +183,7 @@ label biblioteca_livro_que_nao_existe:
             pass
         "Procurar um livro para ler":
             return
-    "Bibliotecário" "Achei o autor no catálogo. Esse título, não. Que assunto você precisa cobrir?"
+    "Bibliotecário" "Achei o autor no catálogo, mas esse título, não. Que assunto você precisa cobrir?"
     "Aluna" "Mas a IA me deu até o número da página! Eu já citei no trabalho. É sobre fila em posto de saúde, pra amanhã."
     "Bibliotecário" "Sobre isso a gente tem. Estante quatro, e dois artigos que dá pra abrir daqui. Vem, eu te mostro como procurar pelo assunto."
     "{i}Ela passa pela sua mesa e para.{/i}"
@@ -191,7 +191,7 @@ label biblioteca_livro_que_nao_existe:
     menu (tipo="conversa"):
         "Ela está um pouco sem graça."
         "Já. Agora eu procuro o título antes de citar":
-            "Aluna" "Vou fazer isso hoje mesmo. Tenho mais seis para conferir."
+            "Aluna" "Vou fazer isso hoje mesmo. Ainda tenho mais seis pra conferir."
         "Ainda não, mas eu também teria acreditado":
             "Aluna" "Tinha até número de página! Quem inventa número de página?"
     "{i}Ela apaga a citação do trabalho e segue o bibliotecário até as estantes, com o caderno aberto.{/i}"

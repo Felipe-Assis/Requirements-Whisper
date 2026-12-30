@@ -91,22 +91,22 @@ label im_corporativo_s7_observar_central:
     $ corp_plano("central_atendimento_baia")
     show co_neusa baia at corp_tela
     with corte_de_plano
-    "Neusa" "Não é para o treinamento de amanhã. É para eu não passar vergonha na frente do Paulo."
+    "Neusa" "Não é pro treinamento de amanhã, não. É pra eu não passar vergonha na frente do Paulo!"
     "{i}Ela escolhe o modelo de Reset de senha, troca duas palavras e resolve. Depois o de VPN. Depois o de notebook.{/i}"
-    "Neusa" "Esses três estão lindos. Vinte segundos cada, no máximo."
+    "Neusa" "Esses três tão lindos! Dá vinte segundos cada, no máximo."
     "{i}Ela abre a fila real em outra aba e conta os chamados de hoje com a ponta da caneta.{/i}"
-    "Neusa" "Senha, VPN, notebook. E a impressora, que é metade da minha fila de sexta?"
+    "Neusa" "Senha, VPN, notebook... E a impressora? É metade da minha fila de sexta!"
     "{i}Você olha a lista de modelos do Compasso. Não tem impressora.{/i}"
-    "Neusa" "Sexta à tarde todo mundo quer imprimir relatório. A do quarto andar trava, a do sexto come papel."
-    "Neusa" "Eu escrevo 'impressora reiniciada' umas vinte vezes. Com modelo, era um clique e duas palavras."
+    "Neusa" "Sexta de tarde todo mundo quer imprimir relatório. Aí a do quarto andar trava e a do sexto come papel."
+    "Neusa" "Eu escrevo 'impressora reiniciada' umas vinte vezes. Com o modelo, era um clique e duas palavras."
     "{i}Você anota no caderno, sem nome: \"Modelo de descrição para impressora. Pedido da central. Pico na sexta à tarde.\"{/i}"
-    "Neusa" "E acesso a sistema de campo. Esse o pessoal do [NOME_CO_SOLICITANTE] pede toda segunda de manhã."
+    "Neusa" "E tem acesso a sistema de campo. Esse o pessoal do [NOME_CO_SOLICITANTE] pede toda segunda de manhã."
     "{i}Mais uma linha no caderno. Ela espia e aprova com a cabeça.{/i}"
     show co_supervisora neutral at corp_chega(1070, 0.58) behind co_neusa
     with dissolve
     $ corp_foco(0.56, 1.10)
     co_supervisora "Neusa, você tá na pausa."
-    "Neusa" "Estou na pausa treinando, chefe. É diferente."
+    "Neusa" "Tô na pausa treinando, chefe. É diferente!"
     co_supervisora "E você, que anotou tudo, leva essa lista pra reunião de segunda, do jeito que ela falou, sem enfeite."
     hide co_supervisora
     with dissolve

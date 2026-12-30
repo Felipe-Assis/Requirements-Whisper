@@ -107,13 +107,13 @@ label favor_historia_mostra_cena(etapa="preparar"):
             favor_helena "Ó, perguntaram ali do fundo: e se a pessoa devolver em outra sala?"
         menu (tipo="conversa"):
             "Aí alguém precisa anotar em qual":
-                "Visitante" "Então falta um lugar para escrever a sala."
+                "Visitante" "Então falta um lugar pra escrever a sala."
             "Por enquanto, só nesta":
-                "Visitante" "Podia estar no cartaz. Eu ia errar."
+                "Visitante" "Isso podia tá no cartaz. Eu ia errar."
         favor_helena "Essa não tava no ensaio! Vamos guardar essa pergunta."
         $ favor_pose("helena", "positive", 610, 0.74)
         $ cam25_sai(1.6)
-        "Visitante" "Tenho um guarda-chuva em casa que nunca descobri de quem era."
+        "Visitante" "Eu tenho um guarda-chuva em casa que até hoje não sei de quem é!"
         "{i}Uma segunda pessoa olha para a própria mochila. A sala ri antes da próxima mesa.{/i}"
         # O formato escolhido decide o que quem estava na sala conseguiu acompanhar.
         if favor_historia_valor("mostra", "formato") == "mesa":

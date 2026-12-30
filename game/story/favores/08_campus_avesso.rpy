@@ -51,7 +51,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         show colega_optativa neutral at g1_pe(470, 0.62)
         with dissolve
         $ cam25_foco(0.24, 0.28, z=1.2, t=1.0)
-        "Pessoa no corredor" "Oi. Não quero aparecer na foto."
+        "Pessoa no corredor" "Oi! Eu não quero aparecer na foto, tá?"
         "{i}Você baixa o celular: ainda não tinha fotografado.{/i}"
         menu (tipo="conversa"):
             "Esperar a pessoa passar":
@@ -244,15 +244,15 @@ init python:
                               ("banco", "corrimao", "sala", "silencio", "cadeiras", "cartaz", "janelas", "sombra", "reflexo"))
     # Joice comenta só a primeira e a última imagem da série confirmada. As frases não comparam ordens.
     CAMPUS_REACAO = {
-        "banco": (_("Começa com alguém que já cuidou do lugar."), _("Termina sentado. Gosto.")),
-        "corrimao": (_("Abre pela mão de quem passa."), _("Fecha com um caminho que continua.")),
-        "sala": (_("Começa convidando."), _("A porta aberta no fim fica parecendo pergunta.")),
-        "silencio": (_("Começar pela placa é quase uma piada."), _("Termina pedindo silêncio. Quem olhar vai rir baixo.")),
-        "cadeiras": (_("Abre com uma plateia sem palco."), _("Fecha olhando para uma parede vazia. Corajoso.")),
-        "cartaz": (_("Começa torto de propósito."), _("O torto no fim fica parecendo assinatura.")),
-        "janelas": (_("Abre pela repetição."), _("A persiana no fim quebra tudo de um jeito bom.")),
-        "sombra": (_("Começa pela hora do dia."), _("Termina quando a luz muda.")),
-        "reflexo": (_("Abre pelo lado de dentro do vidro."), _("Fecha com o corredor olhando de volta.")),
+        "banco": (_("Começa com alguém que já cuidou do lugar."), _("E termina sentado. Gostei!")),
+        "corrimao": (_("Começa pela mão de quem passa."), _("E termina num caminho que continua.")),
+        "sala": (_("Já começa convidando!"), _("Com a porta aberta no fim, parece que ficou uma pergunta.")),
+        "silencio": (_("Começar pela placa é quase uma piada!"), _("E termina pedindo silêncio. Quem olhar vai rir baixinho.")),
+        "cadeiras": (_("Começa com uma plateia sem palco."), _("E termina olhando pra uma parede vazia. Corajoso!")),
+        "cartaz": (_("Começa torto de propósito!"), _("Com o torto no fim, fica parecendo assinatura.")),
+        "janelas": (_("Começa pela repetição."), _("Aí a persiana no fim quebra tudo, de um jeito bom.")),
+        "sombra": (_("Começa pela hora do dia."), _("E termina quando a luz muda.")),
+        "reflexo": (_("Começa pelo lado de dentro do vidro."), _("E termina com o corredor olhando de volta.")),
     }
     _CAMPUS_TINTA = "#293b43"
     _CAMPUS_LAPIS = "#8a9a9e"

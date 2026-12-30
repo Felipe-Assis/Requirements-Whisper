@@ -226,21 +226,21 @@ label momento_o_pudim:
     scene bg bandejao_universitario_tarde_ocupado
     with dissolve
     "{i}No sábado, você almoça no bandejão com Ana, Beto e um colega de turma. Quando as bandejas já estão vazias, ele apoia o celular no copo, virado para a mesa.{/i}"
-    "Colega" "Esse é o Rachaí. Ele divide a conta. Fiz ontem, entre o almoço e a aula, pedindo para uma IA."
-    "Colega" "Quatro almoços de vinte reais e um pudim de oito. Diz para ele quem comeu o pudim."
+    "Colega" "Esse é o Rachaí, ele divide a conta. Fiz ontem, entre o almoço e a aula, pedindo pra uma IA."
+    "Colega" "São quatro almoços de vinte reais e um pudim de oito. Fala pra ele quem comeu o pudim."
     window hide
     call screen momento_pudim_mesa
     window auto
     $ momento_pudim = {}
-    "Colega" "Eu só tinha testado com quatro almoços iguais. Faltou uma conta em que nem todo mundo pede a mesma coisa. Você usaria, mesmo assim?"
+    "Colega" "Eu só tinha testado com quatro almoços iguais. Nem pensei em testar com alguém pedindo uma coisa a mais. Você usaria mesmo assim?"
     menu (tipo="conversa"):
         "Ele parece querer saber de verdade."
         "Para dividir igual, usaria":
-            "Colega" "Então hoje ninguém pede sobremesa."
+            "Colega" "Então hoje ninguém pede sobremesa!"
         "Só depois que ele cobrar de quem comeu":
             "Colega" "É, ele até anota de quem é o pudim. Só não usa isso na conta."
     "{i}Vocês fazem a conta do pudim de cabeça. Leva uns dez segundos.{/i}"
-    "Colega" "Para dividir igual, entre nós quatro, ele serve. Se eu fosse passar para outras pessoas, ia ter que ler o que ele fez. E eu não li nada."
+    "Colega" "Pra dividir igual, entre nós quatro, ele serve. Mas pra passar pra outras pessoas eu ia ter que ler o que ele fez, e eu não li nada."
     scene black
     with dissolve
     return
@@ -355,20 +355,20 @@ label momento_o_aviso:
     scene bg campus_sala_dia
     with dissolve
     "{i}Sábado de manhã, na sala de estudo da faculdade. Duas pessoas olham um papel novo no mural, e uma delas já está com o celular na mão.{/i}"
-    "Estudante" "Oi, você é daqui também? Isso é verdade? Eu paguei tudo e aqui diz que cancelam hoje."
+    "Estudante" "Oi! Você é daqui também? Isso é verdade? Eu paguei tudo, e aqui diz que vão cancelar hoje!"
     window hide
     call screen momento_aviso_papel
     window auto
     if _return == "tirinha":
         "{i}Você arranca uma tirinha e leva até a secretaria. A atendente compara com um papel dela e balança a cabeça.{/i}"
-        "Atendente" "Esse não é nosso. Que bom que você trouxe, eu já aviso o pessoal."
+        "Atendente" "Esse aqui não é nosso, não. Que bom que você trouxe, eu já aviso o pessoal."
         "{i}Quando você volta, alguém já está tirando o cartaz do mural.{/i}"
-        "Estudante" "Era falso mesmo? Eu ia pôr a senha. Ainda bem que você apareceu."
+        "Estudante" "Era falso mesmo? Eu ia botar a senha! Ainda bem que você apareceu."
     else:
         "{i}Você mostra o endereço, com uma letra sobrando, e diz que não apontaria o celular para aquilo.{/i}"
-        "Estudante" "Nossa, eu nem li o endereço. Vou passar na secretaria antes da aula."
+        "Estudante" "Nossa, eu nem li o endereço! Vou passar na secretaria antes da aula."
         "{i}Mais tarde, a estudante passa de novo pela sala. O cartaz não está mais no mural.{/i}"
-        "Estudante" "Mostrei o endereço pra atendente. Ela veio aqui na mesma hora e tirou."
+        "Estudante" "Mostrei o endereço pra atendente, e ela veio aqui na mesma hora e tirou."
     "{i}Quando você sai, há um aviso escrito à mão no lugar: \"Confirme pedidos de matrícula no balcão\".{/i}"
     scene black
     with dissolve

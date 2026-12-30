@@ -140,7 +140,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             $ favor_escolher("concurso_joice", "resultado", "processo_acabamento_pendente")
         else:
             show concurso_visitante at concurso_visita
-            "Visitante" "Por que tirou justamente essa linha?"
+            "Visitante" "Por que você tirou justo essa linha?"
             joice "Você tem cinco minutos?"
             "Visitante" "Tenho."
             $ cam25_foco(0.55, 0.25, z=1.1, t=1.4)

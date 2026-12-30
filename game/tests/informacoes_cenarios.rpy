@@ -183,7 +183,7 @@ testsuite informacoes_cenarios:
             advance until screen "choice" timeout 30
             click "Por enquanto, só nesta"
             pause until not screen "choice" timeout 30
-            advance until "Tenho um guarda-chuva" timeout 30
+            advance until "Eu tenho um guarda-chuva" timeout 30
         click "Ler painel"
         screenshot rw_insp.cap("mostra_leitura_" + str(variante), maior)
         click "Fechar leitura"

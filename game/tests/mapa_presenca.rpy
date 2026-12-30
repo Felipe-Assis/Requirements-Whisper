@@ -92,7 +92,7 @@ testsuite mapa_presenca:
         $ rw_mp_etapas("camisas", 4)
         $ im_local = "copa_mesa"
         run Call("copa_visita_publica")
-        advance until "O que tu já revisou tá guardado"
+        advance until "O que você já revisou tá guardado"
         assert eval renpy.get_screen("say").scope["who"] == NOME_COPA_TOMAS
 
     testcase copa_com_a_mesa_vazia:
@@ -103,7 +103,7 @@ testsuite mapa_presenca:
         $ im_local = "copa_mesa"
         run Call("copa_visita_publica")
         advance until "um recado do trio"
-        advance until "O combinado que tu ajudou a escrever tá valendo"
+        advance until "O combinado que você ajudou a escrever tá valendo"
 
     # Achado 3: o painel do cineclube segue a mesma regra do fundo.
     testcase celina_na_praca_ou_no_foyer:

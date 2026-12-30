@@ -47,7 +47,7 @@ label scene_18_codificacao_implementacao:
         "Implementar rápido, mas sem muitos comentários e testes.":
             $ tempo_gasto += 2
             $ bugs_detectados += 2
-            $ feedback_coding = "A primeira versão saiu rápido. Os testes pegaram duas falhas."
+            $ feedback_coding = "A primeira versão saiu rápido, mas os testes pegaram duas falhas."
             hide developer_coding
             show developer_coding mesa serious at sa_lugar(left_zoom)
             developer_coding "Rodar, roda. Mas não dá pra entender. E se eu não entendo, quem é que vai?" id scene_18_codificacao_implementacao_36562075
@@ -57,7 +57,7 @@ label scene_18_codificacao_implementacao:
         "Seguir à risca as boas práticas: testes, documentação, padrão, mas demora mais.":
             $ tempo_gasto += 3
             $ bugs_detectados += 0
-            $ feedback_coding = "Trabalho impecável, mas demorou além do previsto. O prazo ficou apertado!"
+            $ feedback_coding = "Ficou impecável, mas demorou mais do que a gente tinha previsto. O prazo apertou!"
             hide developer_coding
             show developer_coding mesa positive at sa_lugar(left_zoom)
             developer_coding "Excelente! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, que o prazo não perdoa." id scene_18_codificacao_implementacao_726b4f37
@@ -67,7 +67,7 @@ label scene_18_codificacao_implementacao:
         "Buscar ajuda do time, fazer pair programming por notebook/telefone.":
             $ tempo_gasto += 2
             $ bugs_detectados += 1
-            $ feedback_coding = "Colaboração rendeu bons resultados, mas ainda restam detalhes para revisar."
+            $ feedback_coding = "Com o time junto andou bem, mas ainda tem uns detalhes pra revisar."
             play sound "audio/effects/cell_vibration.ogg"
             show developer_ai positive at sa_lugar(center_zoom)
             developer_ai "Se precisar de um snippet pra validar dado, ou até de automação, eu te mando agora!" id scene_18_codificacao_implementacao_3bc4bd61
@@ -84,7 +84,7 @@ label scene_18_codificacao_implementacao:
         "Tentar uma solução super inovadora, mas mais arriscada e difícil de manter.":
             $ tempo_gasto += 4
             $ bugs_detectados += 2
-            $ feedback_coding = "Ideia criativa! Mas o código ficou difícil de entender e corrigir."
+            $ feedback_coding = "A ideia é criativa! Só que o código ficou difícil de entender e de corrigir."
             hide developer_coding
             show developer_coding mesa serious at sa_lugar(left_zoom)
             developer_coding "Ideia nova é legal, mas aqui eu preciso saber o que vai acontecer. Essa aí você vai ter que explicar pro time todo!" id scene_18_codificacao_implementacao_9fd3dd50

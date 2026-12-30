@@ -769,7 +769,7 @@ testsuite temas_restantes:
         run Call("rw_tr_sub", "biblioteca_livro_que_nao_existe")
         advance until screen "choice"
         click "Prestar atenção"
-        advance until "Esse título, não"
+        advance until "mas esse título, não"
         pause 0.4
         screenshot rw_insp.cap("conversa_livro")
         advance until screen "choice"

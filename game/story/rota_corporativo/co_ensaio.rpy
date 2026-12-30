@@ -135,8 +135,8 @@ init python:
     def co_fila_fala_edson(ids):
         r = co_fila_simular_ordem(ids)
         if ids.index("48301") < ids.index("48303"):
-            return _("A VPN da subestação ficou esperando a impressora. O Wellington ficaria sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
-        return _("A VPN da subestação ainda passa do prazo. O Wellington ficaria sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+            return _("A VPN da subestação ficou esperando a impressora! O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+        return _("A VPN da subestação ainda passa do prazo. O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
 
     def co_fila_quadro():
         linhas = []
@@ -152,9 +152,9 @@ init python:
         r = co_fila_simular(regra)
         ordem = ", ".join(c["id"] for c in r["ordem"])
         if not r["atrasados"]:
-            return _("Ordem: {ordem}. Todos saem dentro do prazo.").format(ordem=ordem)
+            return _("A ordem fica {ordem}. Todos saem dentro do prazo.").format(ordem=ordem)
         c = next(c for c in CO_FILA_CHAMADOS if c["id"] == r["atrasados"][0])
-        return _("Ordem: {ordem}. O {id} ({titulo}) termina {m} min depois do prazo.").format(
+        return _("A ordem fica {ordem}. O {id} ({titulo}) termina {m} minutos depois do prazo.").format(
             ordem=ordem, id=c["id"], titulo=__(c["titulo"]), m=r["atraso_max"])
 
     def co_triagem_comparar():

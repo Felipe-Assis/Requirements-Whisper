@@ -431,28 +431,28 @@ label copa_visita_publica(resultado_anterior=None):
             copa_danilo "O combinado que tu ajudou a escrever tá valendo, hein? Só que, pra abrir, quem conferiu foi a gente, nós três. O seu rascunho não entrou como teste seu."
             call convivencia_trocar_contato("copa_danilo")
         else:
-            call copa_outra_voz(_("O combinado que você ajudou a escrever ficou. Para abrir, conferimos nós três. Seu rascunho não virou teste feito por você.")) from _copa_voz_combinado
+            call copa_outra_voz(_("O combinado que você ajudou a escrever tá valendo. Só que, pra abrir, quem conferiu foi a gente, nós três. O seu rascunho não entrou como teste seu.")) from _copa_voz_combinado
     elif "remarcar" not in _copa_registro["etapas"] and im_semana_atual > 6:
         if "copa_renato" in favor_presentes("copa_mesa", im_semana_atual):
             copa_renato "A remarcação já saiu. A gente falou com cada time e soltou um aviso novo, com o histórico junto. Depois da sua revisão, essa atualização ficou com a gente."
             call convivencia_trocar_contato("copa_renato")
         else:
-            call copa_outra_voz(_("A remarcação saiu por conversa com cada time e um aviso novo. Deixei o histórico junto. Nós assumimos essa atualização depois da sua revisão.")) from _copa_voz_remarcacao
+            call copa_outra_voz(_("A remarcação já saiu. A gente falou com cada time e soltou um aviso novo, com o histórico junto. Depois da sua revisão, essa atualização ficou com a gente.")) from _copa_voz_remarcacao
         $ copa_relato_publico()
     elif "retorno" not in _copa_registro["etapas"]:
         if "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual):
             copa_danilo "O que tu já revisou tá guardado. O próximo encontro tem o prazo dele e gasta o tempo dele. Só passar aqui pra dar uma olhada não conta."
         else:
-            call copa_outra_voz(_("O que já foi revisado está guardado. O próximo encontro continua com seu prazo e seu custo; esta consulta não marca presença nele.")) from _copa_voz_revisado
+            call copa_outra_voz(_("O que você já revisou tá guardado. O próximo encontro tem o prazo dele e gasta o tempo dele. Só passar aqui pra dar uma olhada não conta.")) from _copa_voz_revisado
     elif im_semana_atual >= 8:
         if "copa_renato" in favor_presentes("copa_mesa", im_semana_atual):
             copa_renato "As três rodadas já foram. Agora é só guardar os avisos. O histórico fica aberto pra quem quiser matar a saudade."
         else:
-            call copa_outra_voz(_("Fechamos as três rodadas. Agora estamos guardando os avisos. O histórico continua aberto.")) from _copa_voz_fechamento
+            call copa_outra_voz(_("As três rodadas já foram. Agora é só guardar os avisos. O histórico fica aberto pra quem quiser ver.")) from _copa_voz_fechamento
     elif "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual):
         copa_danilo "A terceira rodada é nesse sábado. Por enquanto só dá pra contar da segunda."
     else:
-        call copa_outra_voz(_("A terceira rodada ainda vai acontecer neste sábado. Por enquanto, o relato é da segunda.")) from _copa_voz_terceira
+        call copa_outra_voz(_("A terceira rodada é nesse sábado. Por enquanto só dá pra contar da segunda.")) from _copa_voz_terceira
     if _copa_registro["etapas"]:
         call copa_consultar
     return resultado_anterior
