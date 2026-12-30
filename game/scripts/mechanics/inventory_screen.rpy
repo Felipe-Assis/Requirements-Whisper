@@ -48,7 +48,7 @@ screen inventory_tile(item_id):
             hovered SetVariable("selected_item_description", ITENS_DESC[item_id])
             unhovered SetVariable("selected_item_description", "")
             if item_id == "celular":
-                action [Hide("inventory_screen"), Show("contacts_screen")]
+                action [Hide("inventory_screen"), Call("celular_abrir")]
             elif item_id == "notebook":
                 action [Hide("inventory_screen"), Show("notebook_registros")]
             elif item_id in ("garrafinha", "caneta"):
@@ -118,7 +118,8 @@ screen inventory_screen():
                             style "nb_botao"
                             id "inventory_tocador"
                             action Show("music_player")
-                    elif rw_player_reward_available():
+                    elif rw_player_reward_available() and not renpy.has_screen("app_tocador"):
+                        # Com o aplicativo Tocador, a novidade chega pelo celular.
                         textbutton _("Recompensa disponível · receber o tocador"):
                             style "nb_botao"
                             id "inventory_receber_tocador"

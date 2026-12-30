@@ -12,6 +12,7 @@ init python:
         persistent.rw_apps_lugares = {}
         store.chosen_job = rota
         store.agenda_semana_atual = semana
+        store.im_noites_inicio = {rota: 1}
         store.game_hour, store.game_minute = 17, 40
         store.rw_apps_eventos, store.rw_apps_recados = {}, {}
         store.rw_apps_lidos, store.cel_avisos_vistos = set(), set()
@@ -25,6 +26,15 @@ init python:
         if semana >= 5:
             rw_app_apresentar("primeiro_favor", rota, 5)
             rw_app_avisar("copa", "sabado", rota, 5)
+
+    def rw_cel_pessoas(rota):
+        for cid in route_contacts_order():
+            setattr(store, "contato_" + cid, True)
+            setattr(store, "disponivel_" + cid, True)
+        store.joice_conhecida = True
+
+    def rw_cel_texto(tela, wid):
+        return renpy.get_widget(tela, wid).text[0]
 
     def rw_cel_lugar(app):
         return rw_apps_lugares(cel_rota(), cel_semana())[app]
@@ -230,3 +240,90 @@ testsuite evo_celular:
         assert eval all(a not in cel_apps() for a in ("granago", "byebyefumo", "compasso", "copa"))
         click id "celular_guardar"
         pause until "Celular guardado."
+
+    testcase papo_e_contatos:
+        parameter rota = ["startup", "saude", "corporativo"]
+        parameter maior = [False, True]
+        $ rw_celular_preparar(rota)
+        $ persistent.texto_maior = maior
+        $ rw_cel_pessoas(rota)
+        $ rw_cel_quem = {"startup": "st_mobile", "saude": "developer_requirements", "corporativo": "co_dev"}[rota]
+        $ rw_cel_outro = {"startup": "st_techlead", "saude": "doutora_1", "corporativo": "co_legado"}[rota]
+        $ rw_cel_grupo = "grupo_" + rota
+        $ setattr(store, "disponivel_" + rw_cel_outro, False)
+        $ conversa_entregar(rw_cel_grupo, "g1", rw_cel_quem, "Consegui a entrevista!")
+        $ conversa_entregar(rw_cel_grupo, "g2", rw_cel_outro, "Que horas?", citacao="g1")
+        $ conversa_entregar(rw_cel_grupo, "g3", "user", "Às dez.")
+        $ conversa_entregar("joice", "j1", "joice", "Tá livre ou tá sendo profissional?")
+        run Jump("rw_celular_cena")
+        advance until screen "celular_inicio"
+        pause 0.3
+        screenshot rw_insp.cap("celular_com_papo_" + rota, maior)
+        assert eval ([a["app"] for a in cel_novidades()].count("papo") == 2)
+        click id "celular_app_papo"
+        pause until screen "app_papo"
+        pause 0.3
+        screenshot rw_insp.cap("papo_lista_" + rota, maior)
+        assert eval (rw_cel_texto("app_papo", "papo_novas_" + rw_cel_grupo) == "2 novas")
+        # Ler o grupo não exige resposta e volta para a lista.
+        click id ("papo_" + rw_cel_grupo)
+        pause until screen "chat_with_backend"
+        pause 0.3
+        screenshot rw_insp.cap("papo_grupo_" + rota, maior)
+        assert not id "chat_escolhas_rolagem"
+        assert eval (conversa_nao_lidas(rw_cel_grupo) == 0)
+        click id "chat_fechar"
+        pause until screen "app_papo"
+        click id "papo_joice"
+        pause until screen "chat_with_backend"
+        pause 0.3
+        screenshot rw_insp.cap("papo_joice_" + rota, maior)
+        $ rw_cel_assunto = chat_roteiro_assuntos("joice")[0]
+        click id ("chat_assunto_" + rw_cel_assunto["id"])
+        pause until eval (chat_roteiro_pendente("joice") is None)
+        pause 0.3
+        screenshot rw_insp.cap("papo_joice_resposta_" + rota, maior)
+        keysym "K_ESCAPE"
+        pause until screen "app_papo"
+        click id "celular_voltar"
+        pause until screen "celular_inicio"
+        assert eval ("papo" not in [a["app"] for a in cel_avisos()])
+        click id ("celular_app_" + ("ligacoes" if rota == "corporativo" else "contatos"))
+        pause until screen "app_contatos"
+        pause 0.3
+        screenshot rw_insp.cap("contatos_" + rota, maior)
+        assert eval (rw_cel_texto("app_contatos", "contato_recado_" + rw_cel_quem) == contato_recado(rw_cel_quem))
+        # Sem conversa salva, quem está ocupado não abre.
+        assert eval (renpy.get_widget("app_contatos", "contato_" + rw_cel_outro).action is None)
+        click id "contatos_aba_recentes"
+        pause 0.2
+        assert id "contatos_recentes_vazio"
+        $ rw_ligacao_registrar("joice", "perdida", "terca")
+        $ rw_ligacao_registrar(None, "recebida", "quinta", "2 min", nome="Número desconhecido")
+        run Function(renpy.restart_interaction)
+        pause 0.3
+        screenshot rw_insp.cap("ligacoes_" + rota, maior)
+        click id "contatos_aba_pessoas"
+        pause 0.2
+        run Function(renpy.set_focus, "app_contatos", "contato_" + rw_cel_quem)
+        pause 0.3
+        click id ("contato_" + rw_cel_quem)
+        pause until screen "chat_with_backend"
+        click id "chat_fechar"
+        pause until screen "app_contatos"
+        click id "celular_voltar"
+        pause until screen "celular_inicio"
+        click id "celular_guardar"
+        pause until "Celular guardado."
+
+    testcase linha_do_nome_em_todas_as_semanas:
+        parameter rota = ["startup", "saude", "corporativo"]
+        $ chosen_job = rota
+        python:
+            rw_cel_faltas = []
+            for agenda_semana_atual in range(1, 9):
+                for cid in route_contacts_order():
+                    frase = contato_recado(cid)
+                    if not frase or len(frase) > 60 or (frase.startswith(im_nome(cid) + " ") and " e " not in frase):
+                        rw_cel_faltas.append((agenda_semana_atual, cid, frase))
+        assert eval (rw_cel_faltas == [])
