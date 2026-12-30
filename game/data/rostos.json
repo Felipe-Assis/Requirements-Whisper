@@ -3292,6 +3292,22 @@
    ]
   }
  },
+ "images/characters/favor_guto/mesa_conta.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_guto__mesa__olhos.webp",
+   "pos": [
+    336,
+    122
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_guto__mesa__boca.webp",
+   "pos": [
+    375,
+    186
+   ]
+  }
+ },
  "images/characters/favor_guto/mesa_positive.png": {
   "olhos": {
    "arquivo": "images/rostos/favor_guto__mesa_positive__olhos.webp",
@@ -3902,14 +3918,14 @@
   "olhos": {
    "arquivo": "images/rostos/figurantes_corp__neusa__olhos.webp",
    "pos": [
-    803,
+    643,
     430
    ]
   },
   "boca": {
    "arquivo": "images/rostos/figurantes_corp__neusa__boca.webp",
    "pos": [
-    813,
+    653,
     521
    ]
   }
@@ -3918,7 +3934,7 @@
   "olhos": {
    "arquivo": "images/rostos/figurantes_corp__paulo__olhos.webp",
    "pos": [
-    773,
+    713,
     375
    ]
   }

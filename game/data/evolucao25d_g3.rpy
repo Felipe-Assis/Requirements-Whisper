@@ -17,6 +17,8 @@ image favor_lia mesa = "images/characters/favor_lia/mesa.png"
 image favor_lia mesa_conta_neutral = "images/characters/favor_lia/mesa_conta_neutral.png"
 image favor_lia mesa_conta_positive = "images/characters/favor_lia/mesa_conta_positive.png"
 image favor_guto mesa = "images/characters/favor_guto/mesa.png"
+# "mesa" é recortada no contorno do prato e do copo do jantar; esta é inteira, para ficar atrás do móvel.
+image favor_guto mesa_conta = "images/characters/favor_guto/mesa_conta.png"
 image npc_roommate jantar = "images/characters/amigo/mesa.png"
 image favor_ademar poltrona = "images/characters/favor_ademar/poltrona.png"
 # Do tamanho da tela: a câmera refaz a posição do que recua com o fundo, e uma imagem com "at" seria cortada.
