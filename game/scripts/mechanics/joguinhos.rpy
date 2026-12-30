@@ -812,7 +812,7 @@ init -1 python in jogos:
                 raise renpy.IgnoreEvent()
 
         def _tts_all(self, raw=False):
-            return __(NOMES[mesa.jogo]) + ". " + mesa.arte.ajuda(mesa) + " " + __("Q diz os seus pontos.") if mesa.J is not None and not mesa.para else ""
+            return __(NOMES[mesa.jogo]) + ". " + mesa.arte.ajuda(mesa) + " " + __("Aperte Q para ouvir seus pontos.") if mesa.J is not None and not mesa.para else ""
 
         _tts = _tts_all
 
