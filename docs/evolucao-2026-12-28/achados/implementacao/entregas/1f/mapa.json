@@ -247,8 +247,8 @@
     "falante": null,
     "texto": "[NOME_CO_QUALIDADE] volta à mensagem de [NOME_CO_SUPERVISORA], compara com o documento e relaxa os ombros.",
     "antigo": "alivio",
-    "novo": "reticencias",
-    "motivo": "Ingrid relaxa ao conferir a mensagem."
+    "novo": "lampada",
+    "motivo": "Ela entende de quem é a decisão e relaxa."
   },
   {
     "id": 23,
@@ -354,27 +354,25 @@
   },
   {
     "id": 32,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/favores/02_prova.rpy",
     "quem_reage": "favor_helena",
     "falante": "favor_helena",
     "texto": "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês.",
     "antigo": "riso",
-    "novo": "gota",
-    "motivo": "Helena brinca com a possibilidade de ter confundido a turma."
+    "novo": "interrogacao",
+    "motivo": "Helena convida a turma a perguntar e brinca à vontade."
   },
   {
     "id": 33,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/favores/10_portfolio.rpy",
     "quem_reage": "favor_nara",
     "falante": "favor_nara",
     "texto": "Agora parece que sou eu falando, sem aquela vergonha toda. E a arara ainda aparece, só que menos.",
     "antigo": "alegria",
-    "novo": "reticencias",
-    "motivo": "Nara respira aliviada ao se reconhecer na gravação."
+    "novo": "lampada",
+    "motivo": "Nara acaba de achar a frase que soa como ela."
   },
   {
     "id": 34,
@@ -457,7 +455,6 @@
   },
   {
     "id": 41,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/joice.rpy",
     "quem_reage": "joice",
@@ -486,8 +483,8 @@
     "falante": "st_qualidade",
     "texto": "Até amanhã, [player_name]. Obrigada pela companhia.",
     "antigo": "afeto",
-    "novo": "reticencias",
-    "motivo": "A pausa acompanha o agradecimento de despedida."
+    "novo": "exclamacao",
+    "motivo": "É uma despedida alegre para o grupo."
   },
   {
     "id": 44,
@@ -708,15 +705,14 @@
   },
   {
     "id": 63,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/rota_corporativo/co_11_inspecao.rpy",
     "quem_reage": "co_qualidade",
     "falante": "co_qualidade",
     "texto": "Autor: [NOME_CO_DEV]. Comentário dele: \"brincadeira, mas e se?\". Estranho ao contexto, sem necessidade de ninguém. Cortado.",
     "antigo": "riso",
-    "novo": "interrogacao",
-    "motivo": "Ingrid cita a hipótese inesperada de Kauã."
+    "novo": "reticencias",
+    "motivo": "Ingrid corta o item sem discussão."
   },
   {
     "id": 64,
@@ -737,8 +733,8 @@
     "falante": "developer_test",
     "texto": "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes.",
     "antigo": "alegria",
-    "novo": "pensamento",
-    "motivo": "César já imagina os fluxos rodando nos testes."
+    "novo": "exclamacao",
+    "motivo": "César chega animado, acenando."
   },
   {
     "id": 66,
@@ -900,15 +896,14 @@
   },
   {
     "id": 80,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
     "quem_reage": "developer_ai",
     "falante": "developer_ai",
     "texto": "Que bom! E qual você usou? ... Espera. O que você colou lá, exatamente?",
     "antigo": "preocupacao",
-    "novo": "tensao",
-    "motivo": "Lucas se dá conta do risco de expor dados."
+    "novo": "exclamacao",
+    "motivo": "O sinal nasce em “Que bom!”, com Lucas sorrindo."
   },
   {
     "id": 81,
@@ -968,27 +963,25 @@
   },
   {
     "id": 86,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
     "quem_reage": "developer_test",
     "falante": "developer_test",
     "texto": "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!",
     "antigo": "alegria",
-    "novo": "lampada",
-    "motivo": "O teste de César acaba de revelar uma falha no cadastro."
+    "novo": "exclamacao",
+    "motivo": "César comemora ter achado uma falha no teste."
   },
   {
     "id": 87,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
     "quem_reage": "developer_test",
     "falante": "developer_test",
     "texto": "Só não derruba no notebook, hein! (risos)",
     "antigo": "riso",
-    "novo": "gota",
-    "motivo": "César brinca com o risco de derramar a bebida."
+    "novo": "exclamacao",
+    "motivo": "César ri ao brincar com o risco de molhar o notebook."
   },
   {
     "id": 88,
@@ -1009,8 +1002,8 @@
     "falante": "developer_requirements",
     "texto": "Pode mandar uma pergunta de cada vez 🙂 Já organizo reunião no trabalho. Pra tomar café com vc não preciso de pauta",
     "antigo": "alegria",
-    "novo": "reticencias",
-    "motivo": "Emily sugere conversar sem pressa, uma pergunta por vez."
+    "novo": "exclamacao",
+    "motivo": "Emily dá as boas-vindas sem parecer que ainda está digitando."
   },
   {
     "id": 90,

@@ -144,7 +144,7 @@
          $ rw_vn_rota = rota
          $ rw_vn_tags = rw_vn_preparar(rota)
 -        $ rw_emote_esperado = {"saude": ("developer_quality", "ideia"), "startup": ("st_mentora", "ideia"), "corporativo": ("co_qualidade", "alivio")}[rota]
-+        $ rw_emote_esperado = {"saude": ("developer_quality", "lampada"), "startup": ("st_mentora", "pensamento"), "corporativo": ("co_qualidade", "reticencias")}[rota]
++        $ rw_emote_esperado = {"saude": ("developer_quality", "lampada"), "startup": ("st_mentora", "pensamento"), "corporativo": ("co_qualidade", "lampada")}[rota]
          $ rw_vn_antes = rw_vn_estado()
          run Jump("rw_vn_teste")
          advance until screen "vn_folha"

@@ -19,8 +19,8 @@ screen vn_folha(titulo, texto, origem):
     frame:
         style "doc_folha"
         xalign 0.5
-        ypos 175
-        xsize 660
+        ypos VN_FOLHA_TOPO
+        xsize VN_FOLHA_LARGURA
         vbox:
             spacing 14
             text _("TRECHO DO DOCUMENTO") style "doc_meta" size 21
@@ -137,12 +137,13 @@ init 1 python:
             return "favor_pessoa"
         return None
     VN_EMOTES_CENAS = _vn_dados("data/emotes_cenas.json")["momentos"]
+    VN_FOLHA_TOPO, VN_FOLHA_LARGURA = 175, 660
     VN_EMOTE_ARTE = "images/evolucao/jogabilidade/emotes/{}.png"
     VN_EMOTE_LEITURA = {
         "exclamacao": _("Surpresa"), "interrogacao": _("Pergunta em aberto"),
-        "reticencias": _("Pausa"), "pensamento": _("Pensando"),
+        "reticencias": _("Faz uma pausa"), "pensamento": _("Pensando"),
         "lampada": _("Ideia"), "rabisco": _("Confusão"),
-        "gota": _("Sem graça"), "tensao": _("Tensão"), "coracao": _("Carinho"),
+        "gota": _("Sem graça"), "tensao": _("Fica sob tensão"), "coracao": _("Carinho"),
     }
     # Fora do store revertível: não vai para save nem volta com rollback.
     _vn_emote_itens = _vn_colecoes.deque()
@@ -162,6 +163,11 @@ init 1 python:
         tamanho = vn_emote_tamanho()
         caminho = VN_EMOTE_ARTE.format(tipo)
         if renpy.loadable(caminho):
+            if tipo == "tensao":
+                # Mais 1–2 px de marfim em torno dos traços sobre vigas claras.
+                borda = AlphaMask(Solid("#fff6e8", xysize=(512, 512)), caminho)
+                caminho = Composite((512, 512), (-6, 0), borda, (6, 0), borda,
+                                    (0, -6), borda, (0, 6), borda, (0, 0), caminho)
             corpo = Transform(caminho, xysize=(tamanho, tamanho), anchor=(0.5, 488 / 512.0))
         else:
             corpo = Text(VN_EMOTES[tipo]["glifo"], size=int(tamanho * .62), bold=True,
@@ -193,6 +199,10 @@ init 1 python:
     def _vn_emote_obstaculos():
         """Caixas da interface que o emote não pode cobrir."""
         caixas = [tuple(o["box"]) for o in VN_EMOTES_CONF.get("obstaculos", ()) if renpy.get_screen(o["screen"])]
+        if renpy.get_screen("vn_folha"):
+            # A folha é centralizada e cresce com o texto.
+            inicio = (config.screen_width - VN_FOLHA_LARGURA) // 2
+            caixas.append((inicio, VN_FOLHA_TOPO, inicio + VN_FOLHA_LARGURA, config.screen_height))
         # Coluna de avisos da HUD (cartões à esquerda, abaixo da faixa superior).
         if renpy.get_screen("hud_avisos") and not renpy.get_screen("im_mapa"):
             try:
@@ -228,14 +238,21 @@ init 1 python:
                     if outro != tag and outro != "vn_emotes" and outro in VN_EMOTES_CABECAS
                     for c in [vn_emote_cabeca(outro)] if c]
         interface = _vn_emote_obstaculos()
-        acima = topo - 8 - tamanho >= VN_EMOTES_CONF["margem_topo"]
+        folha = renpy.get_screen("vn_folha")
+        acima = not folha and topo - 8 - tamanho >= VN_EMOTES_CONF["margem_topo"]
         preferido = 1 if cabeca_x < config.screen_width / 2 else -1
 
         # A faixa superior só precisa ficar livre junto ao relógio. No centro,
         # reservá-la inteira empurraria o sinal de uma pose alta até os olhos.
         interface.append((config.screen_width - 200, 0, config.screen_width, VN_EMOTES_CONF["margem_topo"]))
-        for lado in (preferido, -preferido):
-            if acima:
+        lados = (preferido, -preferido, 0) if folha else (preferido, -preferido)
+        for lado in lados:
+            if lado == 0:
+                # Num enquadramento central, as duas laterais ficam sob a folha.
+                px, base = cabeca_x, min(topo, VN_FOLHA_TOPO) - 8
+                if base - tamanho < margem:
+                    continue
+            elif acima:
                 px, base = cabeca_x + lado * tamanho * .35, topo - 8
             else:
                 px = cabeca_x + lado * (meia + tamanho / 2 + 2)
@@ -244,6 +261,13 @@ init 1 python:
             base = int(base)
             # A âncora fica 24 px acima da borda inferior na arte de 512.
             fundo = base + tamanho * 24 / 512.0
+            if folha and lado > 0:
+                # Na mesa de Tainá, o lado livre ainda pode bater na plaquinha.
+                for a, b, c, d in interface:
+                    if a > cabeca_x and px + tamanho / 2 > a and fundo > b and fundo - tamanho < d:
+                        px = max(px, int(c + tamanho / 2))
+                if px + tamanho / 2 > config.screen_width - margem:
+                    continue
             if fundo > config.screen_height - margem:
                 continue
             if not any(px + tamanho / 2 > a and px - tamanho / 2 < c and
@@ -333,8 +357,13 @@ init 1 python:
         # pela pontuação do texto.
         texto = _vn_re.sub(r"\{[^}]*\}", "", what or "").strip()
         arquivo = agora[0].replace("\\", "/")
+        # Em tl/ o texto e o arquivo mudam. O ID da tradução aponta para a
+        # fala original cuja linha o aplicador conferiu.
+        original = renpy.get_translation_info() if "/tl/" in arquivo else None
+        origem = ("%s:%s" % (original.filename.replace("\\", "/"), original.linenumber)) if original else None
         for momento in VN_EMOTES_CENAS:
-            if arquivo.endswith(momento["source"].rsplit(":", 1)[0]) and texto == renpy.substitute(momento["text"]):
+            if (origem == momento["source"] or
+                    (arquivo.endswith(momento["source"].rsplit(":", 1)[0]) and texto == renpy.substitute(momento["text"]))):
                 if vn_emote_mostrar(momento["character"], momento["emote"]):
                     _vn_emote_itens[-1]["fala"] = agora
                     _vn_emote_itens[-1]["ler"] = momento.get("ler", False)
