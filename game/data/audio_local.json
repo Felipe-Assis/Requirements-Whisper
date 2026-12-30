@@ -234,7 +234,8 @@
       "rede_lampiao": "audio/local/sfx/rede_lampiao.wav",
       "rede_traca": "audio/local/sfx/rede_traca.wav",
       "rede_varre": "audio/local/sfx/rede_varre.wav",
-      "rede_fecha": "audio/local/sfx/rede_fecha.wav"
+      "rede_fecha": "audio/local/sfx/rede_fecha.wav",
+      "paper_slide": "audio/local/sfx/paper_slide.wav"
     },
     "ui": {
       "achievement_unlocked": "audio/local/ui/achievement_unlocked.wav",
@@ -3811,6 +3812,15 @@
       "sha256": "373989322934e1f9fde1d1016f7cc7b83f39c6b2dba08c70f3ffdae033588f87",
       "source_id": "sfx__paper_handle__01",
       "reference_sha256": null
+    },
+    {
+      "path": "audio/local/sfx/paper_slide.wav",
+      "sha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17",
+      "source_id": "foley-paper-slide",
+      "reference_sha256": null,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-slide.wav",
+      "author": "Wyzowl • SFX Kit 1.0.0",
+      "license": "CC0-1.0"
     },
     {
       "path": "audio/local/sfx/paws.wav",
