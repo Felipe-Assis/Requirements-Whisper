@@ -1,7 +1,9 @@
 """py -3 -B tools/consistencia/pranchas.py <lote> [--percursos saude startup]
 
-Um processo por vez na fila. Para continuar um lote, indique os percursos
-restantes. --montar apenas refaz as folhas com os quadros já fotografados.
+Um processo por vez na fila. Sem filtro, percorre as rotas, inspeções, favores,
+visitas, convite e últimas escolhas. --todas inclui também as demais suítes de
+captura isoláveis. Para continuar um lote, indique os percursos restantes.
+--montar apenas refaz as folhas com os quadros já fotografados.
 """
 import argparse
 from functools import cache
@@ -25,14 +27,52 @@ BASE = Path("X:/dev-tmp/requirements-whisper/evolucao")
 PROVAS = BASE / "provas/consistencia"
 ROTAS = ("saude", "startup", "corporativo")
 PLANOS = dict(PERCURSOS)
-SUITES = ("inspecao", "inspecao_integracao", "inspecao_joice", "inspecao_continuidade")
+INSPECOES = ("inspecao", "inspecao_integracao", "inspecao_joice", "inspecao_continuidade",
+             "dispositivos_capturas", "chat_roteiro", "retomada_interface", "teclado_toque")
 for rota in ROTAS:
     PLANOS[rota + "-ultima"] = PLANOS[rota]
 
 
+def suites_de_captura():
+    # Um mesmo arquivo pode definir várias suítes. Excluir destinos fixos,
+    # gravações próprias e capturas que não passam por rw_insp.cap.
+    suites = {}
+    for arquivo in sorted((RAIZ / "game/tests").glob("*.rpy")):
+        texto = arquivo.read_text(encoding="utf-8-sig")
+        if "screenshot rw_insp.cap(" not in texto:
+            continue
+        codigo = re.sub(r"(?m)^\s*#.*$", "", texto)
+        if arquivo.name != "inspecao.rpy" and re.search(
+                r"""(?m)["'][A-Za-z]:[/\\]|\bopen\(|\bscreenshot\(|^\s*screenshot (?!rw_insp\.cap\()""", codigo):
+            continue
+        for m in re.finditer(r"(?ms)^testsuite (\w+):.*?(?=^\S|\Z)", codigo):
+            if "screenshot rw_insp.cap(" in m[0]:
+                suites[m[1]] = arquivo.name
+    return suites
+
+
+SUITES = suites_de_captura()
+
+# Nas suítes o nome do PNG identifica o caso, mas só o motor sabe quais
+# telas estavam abertas. Guardar as tags no instante da captura.
+TELAS = """
+init 1002 python in rw_insp:
+    import store
+    def com_linha(linha, nome, maior=False):
+        caminho = cap(str(linha) + "-" + nome, maior)
+        tags = sorted(store.renpy.get_showing_tags("screens"))
+        with open(os.path.join(os.path.dirname(caminho), "tags.tsv"), "a", encoding="utf-8") as f:
+            print(os.path.basename(caminho), ",".join(tags), sep="\\t", file=f)
+        return caminho
+"""
+
+
 def fotografar(nome, pasta):
     modo = "ultima" if nome.endswith("-ultima") else "primeira"
-    pasta.mkdir(parents=True)
+    # Se a fila expirou antes de abrir o motor, a pasta reservada segue vazia.
+    pasta.mkdir(parents=True, exist_ok=True)
+    if pasta.resolve() != pasta or any(pasta.iterdir()):
+        raise FileExistsError(f"Use um destino vazio e sem redirecionamento: {pasta}")
     with TemporaryDirectory(dir=BASE, prefix="consistencia-") as tmp:
         projeto = Path(tmp) / "projeto"
         print(nome, projeto, flush=True)
@@ -51,17 +91,20 @@ def fotografar(nome, pasta):
                SDK / "renpy.py", projeto]
         if nome in SUITES:
             # Prefixar o nome no destino, inclusive em casos parametrizados.
-            fonte = game / "tests" / (nome + ".rpy")
+            fonte = game / "tests" / SUITES[nome]
             linhas = fonte.read_text(encoding="utf-8").splitlines(True)
             fonte.write_text("".join(l.replace("screenshot rw_insp.cap(",
-                             f'screenshot rw_insp.cap("{i}-" + ') for i, l in enumerate(linhas, 1)),
+                             f'screenshot rw_insp.com_linha({i}, ') for i, l in enumerate(linhas, 1)),
                              encoding="utf-8")
+            (game / "tests/telas_fotografadas.rpy").write_text(TELAS, encoding="utf-8")
             cmd.extend(["test", nome, "--overwrite-screenshots", "--report-detailed"])
         else:
             rota, grupo, filtro = PLANOS[nome]
             foto = (GUIA / "fotografo.rpy").read_text(encoding="utf-8")
             # O piloto já corta as transições. Deixar o motor desenhar antes do print.
             foto = foto.replace("ESPERA = 6", "ESPERA = 3")
+            # top_right_clock permanece na camada mesmo quando show_clock é falso.
+            foto = foto.replace('"hora": "%02d:%02d"', '"relogio": store.show_clock, "hora": "%02d:%02d"')
             (game / "tests/fotografo.rpy").write_text(foto, encoding="utf-8")
             env.update(RW_AUTOPILOTO=f"{rota}:{modo}", RW_AUTOPILOTO_RELATORIO=str(rel),
                        RW_FOTO_DIR=str(pasta), RW_FOTO_CONJUNTO=grupo, RW_FOTO_SO=filtro,
@@ -85,9 +128,12 @@ def fotografar(nome, pasta):
 
 def quadros(pasta):
     if pasta.name in SUITES:
+        tags = pasta / "tags.tsv"
+        telas = dict(l.split("\t", 1) for l in tags.read_text(encoding="utf-8").splitlines()) if tags.exists() else {}
         for f in sorted(pasta.glob("*.png")):
-            yield dict(arquivo=f"game/tests/{pasta.name}.rpy", linha=int(f.name.split("-")[0]),
-                       quadro=f.name, telas=[], cena={}, fala=None)
+            yield dict(arquivo=f"game/tests/{SUITES[pasta.name]}", linha=int(f.name.split("-")[0]),
+                       quadro=f.name, telas=telas.get(f.name, "").split(",") if telas.get(f.name) else [],
+                       cena={}, fala=None)
     else:
         yield from ler(pasta)
 
@@ -115,6 +161,9 @@ def montar(base, nomes=None):
         if not pasta.is_dir() or not (pasta.name in SUITES or (pasta / "quadros.jsonl").exists()):
             continue
         for q in quadros(pasta):
+            if "_console" in q["telas"]:
+                print(f"{pasta.name}/{q['quadro']}: console aberto, captura não comprova a tela", file=sys.stderr)
+                continue
             for tag in q["telas"]:
                 telas.setdefault(tag, (pasta.name, q["quadro"]))
         if nomes and pasta.name not in nomes:
@@ -166,14 +215,19 @@ def montar(base, nomes=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("lote")
-    p.add_argument("--percursos", nargs="+", choices=[*PLANOS, *SUITES])
+    grupo = p.add_mutually_exclusive_group()
+    grupo.add_argument("--percursos", nargs="+", choices=[*PLANOS, *SUITES])
+    grupo.add_argument("--todas", action="store_true")
     p.add_argument("--montar", action="store_true")
     args = p.parse_args()
     pasta = (PROVAS / args.lote).resolve()
     if pasta.parent != PROVAS.resolve():
         p.error("Dê apenas um nome para o lote.")
     if not args.montar:
-        for nome in args.percursos or [*ROTAS, *SUITES, *(n for n in PLANOS if n not in ROTAS)]:
+        nomes = [*ROTAS, *INSPECOES, *(n for n in PLANOS if n not in ROTAS)]
+        if args.todas:
+            nomes.extend(n for n in SUITES if n not in INSPECOES)
+        for nome in args.percursos or nomes:
             fotografar(nome, pasta / nome)
             montar(pasta, [nome])
     else:
