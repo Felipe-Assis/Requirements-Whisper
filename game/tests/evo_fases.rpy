@@ -58,6 +58,7 @@ testsuite evo_fases:
 
     testcase doze_momentos:
         python:
+            rw_app_apresentar("implantacao_compasso", "corporativo", 8)
             for rota in ("startup", "saude", "corporativo"):
                 for semana, inicio in enumerate((1, 1, 3, 3, 3, 6, 6, 8), 1):
                     fase = rw_fase_produto(rota, semana)
@@ -77,10 +78,52 @@ testsuite evo_fases:
             assert rw_fase_produto("saude", 7)["ficha"]["documento"] == ""
             assert rw_fase_produto("corporativo", 1)["vpn"]["solucao"] == ""
             assert rw_fase_produto("corporativo", 6)["senha"]["id"] == "48215"
-            store.co_negociacao_opcao = "investigar_agora"
+
+    testcase compasso_antes_e_depois_da_implantacao:
+        python:
+            rw_app_apresentar("chegada_corporativo", "corporativo", 1)
+            sexta = rw_fase_produto("corporativo", 8)
+            assert sexta["desde"] == 6 and "reabrir" not in sexta["acoes"]
+            assert rw_apps("celular", "corporativo", 8)["compasso"] == "consulta"
+            assert rw_app_apresentar("implantacao_compasso", "corporativo", 8)
             janela = rw_fase_produto("corporativo", 8)
-            assert janela["piloto"] and janela["vpn"]["historico"][1]["motivo"]
-            assert janela["vpn"]["id"] == "48213" and janela["vpn"]["solicitante"] == NOME_CO_SOLICITANTE
+            assert janela["desde"] == 8 and janela["selo"] == _("Publicado")
+            assert "reabrir" in janela["acoes"]
+            assert rw_apps("celular", "corporativo", 8)["compasso"] == "reabrir"
+            assert rw_apps("celular", "corporativo", 7)["compasso"] == "consulta"
+            store.co_negociacao_opcao = "investigar_agora"
+            assert rw_fase_produto("corporativo", 8)["piloto"]
+
+    testcase chamado_nas_quatro_fases:
+        python:
+            chaves = set(rw_fase_produto("corporativo", 1)["vpn"])
+            for semana in (1, 3, 6, 7, 8):
+                if semana == 8:
+                    rw_app_apresentar("implantacao_compasso", "corporativo", 8)
+                fase = rw_fase_produto("corporativo", semana)
+                vpn, sgc = fase["vpn"], fase["sgc"]
+                assert set(vpn) == set(sgc) == chaves and vpn is not sgc
+                assert vpn["id"] == "48213" and vpn["solicitante"] == NOME_CO_SOLICITANTE
+                if semana in (6, 7):
+                    assert vpn == sgc and vpn["estado"] == _("Em atendimento")
+                if semana == 8:
+                    assert vpn == sgc and vpn["estado"] == _("Resolvido")
+                    assert vpn["solucao"] and vpn["atendente"] == NOME_CO_DEV
+                    assert "historico" not in vpn
+
+    testcase outro_lado_sem_mudar_a_candidata:
+        python:
+            for original, outra in (("A", "B"), ("B", "A")):
+                store.st_candidata_original = original
+                lado = rw_fase_produto("startup", 6, outro_lado=True)
+                assert lado["versao"] == outra and st_candidata_efetiva() == original
+                assert lado["patch"] != rw_fase_produto("startup", 6)["patch"]
+            st_enviar_revisao()
+            st_liberar_granago()
+            lado = rw_fase_produto("startup", 8, outro_lado=True)
+            assert lado["percentual"] == 90 and lado["patch"] is None and lado["versao"] is None
+            assert lado["acoes"] == ("lancar", "excluir_conta") and lado["reenvio_unico"]
+            assert rw_fase_produto("startup", 8)["percentual"] == 10 and st_versao_bia() == "B"
 
     testcase amostras_em_centavos:
         python:

@@ -25,9 +25,11 @@ init python:
         return dict(selo=_("Rascunho interno"), autor=NOME_ST_MENTORA,
                     linhas=st_amostra_granago(), patch="abrir", pendente=None, desfazer=None)
 
-    def _st_fase(desde, semana):
+    def _st_fase(desde, semana, outro_lado):
         excluir = ("abrir", "cancelar", "confirmar", "desfazer")
         versao = st_candidata_efetiva() if desde >= 6 else None
+        if outro_lado and semana == 6:
+            versao = "B" if versao == "A" else "A"
         fase = dict(linhas=st_amostra_granago(), pendente=None, desfazer=None,
                     ordem=tuple(st_interface_ordem) if desde >= 3 else ("total", "lancamentos"),
                     versao=versao, percentual=0, reenvio_unico=desde >= 6)
@@ -58,4 +60,9 @@ init python:
                 fase.update(autor=NOME_ST_MOBILE, percentual=st_granago_percentual,
                             selo=_("Publicado") if st_versao_bia() else _("Em revisão"),
                             acoes=fase["acoes"] + ("excluir_conta",), prazo_conta_dias=15)
+                if outro_lado:
+                    fase.update(versao=None, percentual=100 - st_granago_percentual, patch=None,
+                                acoes=("lancar", "excluir_conta"),
+                                mudanca=_("Reenviar o mesmo gasto não duplica o lançamento."),
+                                pendencia=_("A exclusão de gastos ainda não chegou para este grupo."))
         return fase

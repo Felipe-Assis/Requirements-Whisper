@@ -12,6 +12,7 @@ define RW_APPS_EVENTOS = {
     "chegada_startup": (1, "startup", {"granago": ("beta", "bancada")}),
     "chegada_saude": (1, "saude", {"byebyefumo": ("pagina", "projeto")}),
     "chegada_corporativo": (1, "corporativo", {"compasso": ("consulta", "projeto"), "sgc": (None, "central")}),
+    "implantacao_compasso": (8, "corporativo", {"compasso": ("reabrir", "projeto")}),
     "wiki_central": (2, "corporativo", {"wiki": ("ler", "editar")}),
     "combinar_copa": (3, None, {"copa": ("ler", "organizar")}),
     "pagina_joice": (3, None, {"joice": ("ler", "pagina")}),
@@ -50,8 +51,6 @@ init python:
                 apps["byebyefumo"] = "ler"
             if "granago" in apps and semana >= 6:
                 apps["granago"] = "publicado" if st_versao_bia() and semana == 8 else "teste"
-            if "compasso" in apps and semana == 8:
-                apps["compasso"] = "reabrir"
         return apps
 
     def _rw_app_id(app):
