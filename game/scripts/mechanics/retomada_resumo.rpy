@@ -17,9 +17,15 @@ init 13 python:
     # O motor não diz às callbacks de carga qual espaço foi aberto.
     class FileLoad(FileLoad):
         def __call__(self):
+            slot = _retomada_slot(self.name, self.page, self.slot)
+            # O arquivo pode ter se estragado depois de a lista abrir: aqui a leitura é nova.
+            _partidas_lidas.pop(slot, None)
+            if renpy.can_load(slot) and not partida_abre(slot):
+                renpy.notify(__("Esta partida não pode ser aberta."))
+                return
             # Com pergunta antes, quem carrega é outra ação igual a esta, já sem confirm.
             if main_menu or not self.confirm:
-                retomada_volta.slot = _retomada_slot(self.name, self.page, self.slot)
+                retomada_volta.slot = slot
             return super().__call__()
 
     def _retomada_slot(nome, pagina, slot):
@@ -29,7 +35,7 @@ init 13 python:
         return autosave_slot(pagina, str(nome))
 
     def retomada_ausente(salvo_em, agora):
-        return salvo_em is not None and agora - salvo_em >= RETOMADA_AUSENCIA
+        return isinstance(salvo_em, (int, float)) and agora - salvo_em >= RETOMADA_AUSENCIA
 
     def retomada_feito(c):
         """Frase inteira: o save guarda só um título, da semana ou do registro."""
@@ -49,7 +55,7 @@ init 13 python:
         r["quem"] = r["fala"] = ""
         # Só a partida antiga mostra a foto. Montada na tela, o motor a leria sempre, por previsão.
         r["foto"] = Null() if c else Crop((0, 60, 1080, 440), Transform(partida_foto(slot), xysize=(1080, 608)))
-        salvo_em = (renpy.slot_json(slot) or {}).get("_ctime")
+        salvo_em = partida_dados(slot).get("_ctime")
         # Na primeira semana não há fala: a pessoa pode ainda não conhecer quem orienta. No epílogo, a da oitava
         # semana anunciaria a implantação que já passou.
         if c and c["rota"] and c["semana_concluida"] != 8 and retomada_ausente(salvo_em, _retomada_time.time() if agora is None else agora):

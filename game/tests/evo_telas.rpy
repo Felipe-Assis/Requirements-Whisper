@@ -331,7 +331,40 @@ testsuite evo_preferencias:
         pause until not screen "preferences"
 
 init python:
-    import time
+    import io, time, zipfile
+
+    def rw_partida_escrever(slot, conteudo):
+        """Põe o conteúdo no lugar do arquivo, como um disco com defeito deixaria."""
+        for local in renpy.loadsave.location.active_locations():
+            with open(local.filename(slot), "wb") as arquivo:
+                arquivo.write(conteudo)
+        renpy.loadsave.location.scan()
+        renpy.loadsave.clear_slot(slot)
+
+    def rw_partida_datar(datas):
+        for slot, quando in datas.items():
+            for local in renpy.loadsave.location.active_locations():
+                os.utime(local.filename(slot), (quando, quando))
+        renpy.loadsave.location.scan()
+
+    def rw_partida_defeito(caso, slot):
+        """Os bytes de uma partida boa com um defeito de arquivo ou outra raiz no JSON."""
+        bons = rw_partida_bytes(slot)
+        if caso == "zero":
+            return b""
+        if caso == "truncado":
+            return bons[:len(bons) // 2]
+        novo = io.BytesIO()
+        with zipfile.ZipFile(io.BytesIO(bons)) as antigo, zipfile.ZipFile(novo, "w") as z:
+            for nome in antigo.namelist():
+                z.writestr(nome, caso if nome == "json" and caso != "miolo" else antigo.read(nome))
+        if caso == "miolo":
+            # O arquivo abre e lista o conteúdo; só a partida lá dentro está estragada.
+            bons = bytearray(novo.getvalue())
+            meio = bons.index(zipfile.ZipFile(novo).read("log")) + 50
+            bons[meio:meio + 8] = b"\0" * 8
+            return bytes(bons)
+        return novo.getvalue()
 
     def rw_partida_bytes(slot):
         for local in renpy.loadsave.location.active_locations():
@@ -366,9 +399,13 @@ init python:
     def rw_partida_titulo(tela):
         return renpy.get_widget(tela, "partida_titulo").text[0]
 
+    def rw_partida_marcado(tela, nome):
+        """Num textbutton, o id leva ao texto; o estilo dele acompanha o do botão."""
+        return renpy.get_widget(tela, nome).style.prefix.startswith("selected_")
+
     class _RwPartidaFora(NoRollback):
         """O que o teste precisa lembrar depois de carregar: variáveis da partida voltam ao que eram."""
-        escolha = None
+        escolha = nove = vinte = None
 
     rw_partida_fora = _RwPartidaFora()
 
@@ -478,7 +515,7 @@ testsuite evo_partidas:
         $ persistent._file_page = "1"
         python:
             rw_partida_lenta(False)
-            for rw_slot in ["8-1", "8-2", "8-3", "8-4", "1-4", "rw-telas-1", "rw-telas-saida"] + ["7-%d" % n for n in range(1, 7)]:
+            for rw_slot in ["8-1", "8-2", "8-3", "8-4", "1-4", "9-1", "10-1", "10-2", "23-2", "quick-1", "rw-telas-1", "rw-telas-saida"] + ["7-%d" % n for n in range(1, 7)]:
                 renpy.unlink_save(rw_slot)
 
     testcase folha_so_usa_o_espaco:
@@ -492,6 +529,10 @@ testsuite evo_partidas:
         run ShowMenu("load")
         pause until screen "load"
         pause 0.5
+        # Em Carregar, abre a mais recente da página.
+        assert eval rw_partida_titulo("load").startswith("Partida de ")
+        click id "slot_1"
+        pause 0.3
         $ rw_telas_captura("carregar" + ("_maior" if maior else ""))
         assert eval renpy.get_widget("load", "partida_titulo").text == ["Semana 3, 9h"]
         click id "slot_3"
@@ -758,10 +799,12 @@ testsuite evo_partidas:
         python:
             rw_erros = []
             for rw_bloco in ({"rw_onde": {"hora": 9}}, {"rw_retomada": "texto"}, {"rw_retomada": {"rota": "outra"}},
-                             {"rw_retomada": rw_partida_contexto("startup", 3), "rw_onde": {"hora": 9}}, {"rw_retomada": {"rota": "startup"}}):
+                             {"rw_retomada": rw_partida_contexto("startup", 3), "rw_onde": {"hora": 9}},
+                             {"rw_retomada": dict(rw_partida_contexto("startup", 3), pendencia=[1], proxima_semana=[4]), "_ctime": "ontem", "_save_name": 7},
+                             {"rw_retomada": {"rota": "startup"}}):
                 rw_partida_gravar("8-4", foto=False, **rw_bloco)
-                rw_erros.append(rw_partida_erro(partida_resumo, "8-4"))
-        assert eval rw_erros == [""] * 5
+                rw_erros.append(rw_partida_erro(retomada_montar, "8-4"))
+        assert eval rw_erros == [""] * 6
         $ persistent.rw_retomada_ativa = True
         run ShowMenu("load")
         pause until screen "load"
@@ -776,6 +819,225 @@ testsuite evo_partidas:
         click id "retomada_continuar"
         pause until eval retomada_volta.dados is None
 
+    # O jogo antigo deixava passar da página 9.
+    testcase pagina_alem_da_nove:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ renpy.copy_save("8-1", "9-1")
+        $ renpy.copy_save("8-2", "10-1")
+        $ renpy.copy_save("8-1", "23-2")
+        $ rw_partida_fora.nove, rw_partida_fora.vinte = rw_partida_bytes("9-1"), rw_partida_bytes("23-2")
+        $ persistent._file_page = "10"
+        run ShowMenu("save")
+        pause until screen "save"
+        pause 0.3
+        assert eval persistent._file_page == "10" and rw_partida_titulo("save") == "Semana 4, 14h30"
+        $ rw_telas_captura("pagina_10" + ("_maior" if maior else ""))
+        click id "slot_2"
+        pause until eval renpy.can_load("10-2")
+        click id "slot_1"
+        click id "partida_salvar"
+        pause until screen "confirm"
+        assert eval "Semana 4, 14h30, Compasso, " in rw_partida_pergunta()
+        click "Não"
+        pause until not screen "confirm"
+        click id "slot_2"
+        click id "partida_apagar"
+        pause until screen "confirm"
+        click "Sim"
+        pause until not screen "confirm"
+        assert eval not renpy.can_load("10-2") and renpy.can_load("10-1")
+        keysym "K_ESCAPE"
+        pause until not screen "save"
+        # Da página 1 às ocupadas mais adiante, só com cliques, e a volta pela roda.
+        $ persistent._file_page = "1"
+        run ShowMenu("load")
+        pause until screen "load"
+        click id "paginas_seguintes"
+        pause 0.2
+        click id "paginas_seguintes"
+        pause 0.2
+        click id "paginas_seguintes"
+        pause 0.2
+        assert eval persistent._file_page == "22" and not rw_partida_marcado("load", "paginas_anteriores") and rw_partida_marcado("load", "pagina_22")
+        click id "pagina_23"
+        pause 0.3
+        assert eval persistent._file_page == "23" and rw_partida_titulo("load") == "Semana 3, 9h"
+        $ rw_telas_captura("pagina_23" + ("_maior" if maior else ""))
+        move pos (100, 1000)
+        scroll amount 1
+        pause 0.2
+        assert eval persistent._file_page == "23"
+        click id "paginas_anteriores"
+        pause 0.2
+        assert eval persistent._file_page == "21"
+        click id "paginas_anteriores"
+        pause 0.2
+        click id "pagina_10"
+        pause 0.3
+        $ rw_telas_captura("pagina_10_carregar" + ("_maior" if maior else ""))
+        click id "slot_1"
+        click id "partida_continuar"
+        pause until screen "confirm"
+        click "Sim"
+        pause until not screen "load"
+        pause until "Ponto da partida."
+        assert eval chosen_job == "corporativo"
+        assert eval rw_partida_bytes("9-1") == rw_partida_fora.nove and rw_partida_bytes("23-2") == rw_partida_fora.vinte
+
+    testcase apagar_a_ultima_nao_troca_de_pagina:
+        $ renpy.copy_save("8-1", "9-1")
+        $ renpy.copy_save("8-2", "10-1")
+        $ persistent._file_page = "10"
+        run ShowMenu("load")
+        pause until screen "load"
+        click id "partida_apagar"
+        pause until screen "confirm"
+        click "Sim"
+        pause until not screen "confirm"
+        pause 0.2
+        assert eval not renpy.can_load("10-1") and renpy.can_load("9-1")
+        assert eval partidas_pagina_atual(False) == "10"
+        assert eval renpy.get_widget("load", "partida_titulo") is None
+        keysym "K_ESCAPE"
+        pause until not screen "load"
+
+    testcase carregar_abre_na_mais_recente:
+        python:
+            rw_agora = time.time()
+            rw_partida_escrever("8-3", b"")
+            # A 8-1 e a 8-2 empatam, e o arquivo estragado é o mais novo.
+            rw_partida_datar({"8-1": rw_agora - 60, "8-2": rw_agora - 60, "8-3": rw_agora})
+        run ShowMenu("load")
+        pause until screen "load"
+        assert eval rw_partida_titulo("load") == "Semana 3, 9h"
+        $ rw_partida_datar({"8-2": rw_agora - 30})
+        $ renpy.restart_interaction()
+        pause 0.2
+        assert eval rw_partida_titulo("load") == "Semana 4, 14h30"
+        # Só há arquivos ilegíveis na página.
+        $ rw_partida_escrever("8-1", b"")
+        $ rw_partida_escrever("8-2", b"")
+        $ renpy.restart_interaction()
+        pause 0.2
+        assert eval rw_partida_titulo("load") == "Não pode ser aberta"
+        assert eval renpy.get_widget("load", "slot_1").is_selected() and renpy.get_widget("load", "partida_continuar") is None
+        keysym "K_ESCAPE"
+        pause until not screen "load"
+
+    testcase salvar_abre_na_primeira:
+        run ShowMenu("save")
+        pause until screen "save"
+        assert eval rw_partida_titulo("save") == "Semana 3, 9h"
+        keysym "K_ESCAPE"
+        pause until not screen "save"
+
+    testcase arquivo_ilegivel:
+        parameter caso = ["zero", "truncado", "miolo"]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ renpy.copy_save("8-2", "8-4")
+        $ rw_ruim = rw_partida_defeito(caso, "8-1")
+        $ rw_partida_escrever("8-1", rw_ruim)
+        $ rw_partida_escrever("quick-1", rw_ruim)
+        $ rw_h_marca = "partida aberta"
+        run ShowMenu("load")
+        pause until screen "load"
+        click id "slot_1"
+        pause 0.3
+        $ rw_telas_captura("ilegivel_" + caso + ("_maior" if maior else ""))
+        assert eval rw_partida_titulo("load") == "Não pode ser aberta"
+        assert eval renpy.get_widget("load", "partida_continuar") is None
+        # Nem pela ação direta nem pelo atalho de carregar rápido.
+        run FileLoad("8-1", slot=True)
+        pause 0.2
+        assert not screen "confirm"
+        run FileLoad("8-1", slot=True, confirm=False)
+        run QuickLoad(confirm=False)
+        pause 0.2
+        assert screen "load"
+        assert eval rw_h_marca == "partida aberta" and rw_partida_bytes("8-1") == rw_ruim
+        click id "partida_apagar"
+        pause until screen "confirm"
+        assert eval "Partida de " in rw_partida_pergunta()
+        click "Não"
+        pause until not screen "confirm"
+        assert eval rw_partida_bytes("8-1") == rw_ruim
+        keysym "K_ESCAPE"
+        pause until not screen "load"
+        run ShowMenu("save")
+        pause until screen "save"
+        click id "slot_1"
+        pause 0.3
+        $ rw_telas_captura("ilegivel_salvar_" + caso + ("_maior" if maior else ""))
+        click id "partida_salvar"
+        pause until screen "confirm"
+        click "Não"
+        pause until not screen "confirm"
+        assert eval rw_partida_bytes("8-1") == rw_ruim
+        click id "partida_salvar"
+        pause until screen "confirm"
+        click "Sim"
+        pause until not screen "confirm"
+        pause 0.2
+        assert eval rw_partida_bytes("8-1") != rw_ruim and partida_resumo("8-1")["contexto"]
+        $ rw_partida_escrever("8-1", rw_ruim)
+        $ renpy.restart_interaction()
+        pause 0.2
+        click id "partida_apagar"
+        pause until screen "confirm"
+        click "Sim"
+        pause until not screen "confirm"
+        assert eval not renpy.can_load("8-1") and renpy.can_load("8-4")
+        keysym "K_ESCAPE"
+        pause until not screen "save"
+
+    testcase json_que_nao_e_objeto:
+        parameter raiz = ["[1]", '"texto"', "null", "3"]
+        $ rw_vizinha = partida_resumo("8-2")
+        $ rw_partida_escrever("8-4", rw_partida_defeito(raiz, "8-1"))
+        $ persistent.rw_retomada_ativa = True
+        run ShowMenu("load")
+        pause until screen "load"
+        click id "slot_2"
+        pause 0.2
+        assert eval rw_partida_titulo("load") == "Semana 4, 14h30" and partida_resumo("8-2") == rw_vizinha
+        click id "slot_4"
+        pause 0.2
+        keysym "K_ESCAPE"
+        pause until not screen "load"
+        # Gravar por cima passa pela leitura do motor, que também espera um objeto.
+        run ShowMenu("save")
+        pause until screen "save"
+        click id "slot_4"
+        click id "partida_salvar"
+        pause until screen "confirm"
+        click "Sim"
+        pause until not screen "confirm"
+        pause 0.2
+        assert eval partida_resumo("8-4")["contexto"] and not rw_partida_marcado("save", "partida_salvar")
+        keysym "K_ESCAPE"
+        pause until not screen "save"
+        $ rw_partida_escrever("8-4", rw_partida_defeito(raiz, "8-1"))
+        run ShowMenu("load")
+        pause until screen "load"
+        click id "slot_4"
+        pause 0.2
+        # Sem um texto ou uma lista ali, o motor não consegue carregar.
+        if eval raiz in ("null", "3"):
+            assert eval rw_partida_titulo("load") == "Não pode ser aberta"
+            keysym "K_ESCAPE"
+            pause until not screen "load"
+        else:
+            assert eval rw_partida_titulo("load").startswith("Partida de ")
+            click id "partida_continuar"
+            pause until screen "confirm"
+            click "Sim"
+            pause until eval retomada_volta.dados is not None
+            assert eval retomada_volta.dados["contexto"] is None and chosen_job == "startup"
+            click id "retomada_continuar"
+            pause until eval retomada_volta.dados is None
+
     testcase sem_fala_na_primeira_semana_nem_no_epilogo:
         python:
             rw_falas = {}
@@ -789,7 +1051,7 @@ testsuite evo_partidas:
         $ renpy.restart_interaction()
         pause 0.4
         assert eval renpy.get_widget("retomada_resumo", "retomada_continuar") is not None
-        assert not "Próximo passo do teste."
+        assert eval retomada_volta.dados["proximo"] == "" and retomada_volta.dados["contexto"]["proximo"]
         $ rw_telas_captura("parei_epilogo")
         click id "retomada_continuar"
         pause until eval retomada_volta.dados is None
