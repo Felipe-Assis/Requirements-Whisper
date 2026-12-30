@@ -2,6 +2,41 @@
 
 Lista dos textos que não existiam antes da frente. Os que mudaram aparecem aqui já na forma nova.
 
+## game/scripts/mechanics/celular_agenda_notas.rpy
+
+- Terça, 10h
+- Reunião
+- Sábado, 14h e 14h30
+- Sábado, 16h
+- Copa do Aterro, no horário novo
+- Refogue a cebola.
+- Ponha o arroz.
+- Caldo aos poucos.
+- No fim, queijo.
+- Do lado, a lápis: o arroz certo, caldo quente e uma concha por vez.
+- Risoto da {nome}
+- O 60 está sublinhado duas vezes. Atrás, está escrito: prova de que não era o queijo.
+- {dia}, {janela}
+- Você já foi.
+- {dia}, a partir das {hora}
+- É agora, até as {hora}.
+- Já passou.
+- Até as {hora}, se nada atrasar.
+- Com {nome}.
+- Sexta, depois do almoço
+- Cópia dos arquivos da {nome}
+- Lembrete que vocês combinaram.
+- Até a semana {n}
+- Só até esta semana
+- Data em confirmação
+- Segunda parte do varal
+- {nome} avisa quando o abrigo liberar.
+- Nada marcado para esta semana.
+- Terça e quinta à noite
+- Voltar ao celular
+- Nada anotado ainda. Receitas e contas que alguém passar para você ficam aqui.
+- semana {n}
+
 ## game/scripts/mechanics/celular_home.rpy
 
 - segunda
@@ -315,40 +350,5 @@ Lista dos textos que não existiam antes da frente. Os que mudaram aparecem aqui
 - Fechar o resumo
 - Ver o resumo
 - mensagem nova
-
-## game/scripts/mechanics/celular_agenda_notas.rpy
-
-- Terça, 10h
-- Reunião
-- Sábado, 14h e 14h30
-- Sábado, 16h
-- Copa do Aterro, no horário novo
-- Refogue a cebola.
-- Ponha o arroz.
-- Caldo aos poucos.
-- No fim, queijo.
-- Do lado, a lápis: o arroz certo, caldo quente e uma concha por vez.
-- Risoto da {nome}
-- O 60 está sublinhado duas vezes. Atrás, está escrito: prova de que não era o queijo.
-- {dia}, {janela}
-- Você já foi.
-- {dia}, a partir das {hora}
-- É agora, até as {hora}.
-- Já passou.
-- Até as {hora}, se nada atrasar.
-- Com {nome}.
-- Sexta, depois do almoço
-- Cópia dos arquivos da {nome}
-- Lembrete que vocês combinaram.
-- Até a semana {n}
-- Só até esta semana
-- Data em confirmação
-- Segunda parte do varal
-- {nome} avisa quando o abrigo liberar.
-- Nada marcado para esta semana.
-- Terça e quinta à noite
-- Voltar ao celular
-- Nada anotado ainda. Receitas e contas que alguém passar para você ficam aqui.
-- semana {n}
 
 Total: 331

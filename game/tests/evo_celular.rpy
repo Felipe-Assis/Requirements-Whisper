@@ -452,26 +452,28 @@ testsuite evo_celular:
         parameter maior = [False, True]
         $ rw_celular_preparar("startup", 3)
         $ persistent.texto_maior = maior
-        run Jump("rw_celular_livre")
-        advance until screen "im_abertura_cartao"
-        click id "im_abrir_mapa"
-        advance until screen "im_mapa"
+        $ im_iniciar(3)
         $ rw_cel_teto, store._im_amizade_teto = _im_amizade_teto, lambda *a: True
         $ rw_cel_op = next(o for o in im_opcoes(3) if o["aviso"] and o["ok"])
-        run Return(("visitar", rw_cel_op["poi"]))
-        advance until screen "im_interior"
+        $ im_local = rw_cel_op["poi"]
+        run Show("im_interior", semana=3)
+        pause until screen "im_interior"
         $ rw_cel_aviso = "im_aviso_%s_%s" % (rw_cel_op["poi"], rw_cel_op["alvo"])
         $ rw_cel_botao = "im_acao_%s_%s_%s" % (rw_cel_op["poi"], rw_cel_op["acao"], rw_cel_op["alvo"])
-        pause until id (rw_cel_aviso)
-        # Mouse e teclado usam o mesmo foco. Fundo do botão com foco e sem foco: nb_botao.
+        # Os fundos são os de nb_botao: claro com foco, escuro sem foco.
         run Function(renpy.set_focus, "im_interior", rw_cel_botao)
         pause 0.3
-        screenshot rw_insp.cap("aviso_foco", maior)
         assert eval (rw_cel_contraste(renpy.get_widget("im_interior", rw_cel_aviso).style.color, gui.accent_color) >= 4.5)
         run Function(renpy.set_focus, "im_interior", "im_interior_encerrar")
         pause 0.3
         assert eval (rw_cel_contraste(renpy.get_widget("im_interior", rw_cel_aviso).style.color, "#2a333d") >= 4.5)
+        move id rw_cel_botao
+        pause 0.3
+        assert eval (renpy.get_widget("im_interior", rw_cel_botao).style.prefix.startswith(("hover_", "selected_hover_")))
+        assert eval (rw_cel_contraste(renpy.get_widget("im_interior", rw_cel_aviso).style.color, gui.accent_color) >= 4.5)
+        screenshot rw_insp.cap("aviso_foco", maior)
         $ store._im_amizade_teto = rw_cel_teto
+        run Hide("im_interior")
 
     testcase aonde_ir_do_favor:
         parameter maior = [False, True]
@@ -519,6 +521,17 @@ testsuite evo_celular:
         assert eval (favor_aonde("jantar")["motivo"] and not favor_aonde("jantar")["ir"])
         $ im_semana_atual = agenda_semana_atual = 5
         assert eval (favor_aonde("jantar") is None or favor_aonde("jantar")["etapa"] != "Preparar e dividir a refeição")
+
+    testcase joguinhos_abrem_e_voltam_ao_aparelho:
+        $ rw_celular_preparar("startup", 5)
+        run Jump("rw_celular_cena")
+        advance until screen "celular_inicio"
+        click id "celular_app_joguinhos"
+        pause until screen "joguinhos"
+        click id "jogos_fechar"
+        pause until screen "celular_inicio"
+        click id "celular_guardar"
+        pause until "Celular guardado."
 
     testcase agenda_e_notas:
         parameter rota = ["startup", "saude", "corporativo"]
