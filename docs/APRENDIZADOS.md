@@ -263,3 +263,7 @@ Em 29/12/2026, o dono escolheu a "Terceira" voz do Joseph. A gravação guardada
 ## Ao resumir um item aprovado, leve o detalhe que dá sentido a ele
 
 Na auditoria de 29/12/2026, o plano dizia que a ficha da Saúde "retoma o rascunho com os dados digitados". Na cena aprovada, a última resposta volta cortada, e um rascunho perfeito apagaria o motivo dela. O mesmo resumo tirou a voz da versão web. Copie para o plano o que faria a entrega ser recusada e ligue o esboço aprovado.
+
+## Recurso do SDK que não vai no pacote
+
+Em 30/12/2026, os letreiros usavam a Quicksand de `_theme_awt`, do SDK. Vinte suítes passaram, mas o pacote do Windows parou com `Could not find font`, porque `gui.init` deixa os temas antigos fora da distribuição. Copie para `game/` a fonte ou imagem que o jogo usa, com a licença, e teste que o arquivo existe ali. Mudança em fonte ou recurso compartilhado precisa abrir ao menos uma cena no pacote gerado, não só no SDK.
