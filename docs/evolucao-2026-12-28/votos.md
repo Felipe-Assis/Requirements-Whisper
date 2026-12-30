@@ -498,3 +498,9 @@ O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Ch
 “Uma outra coisa quie percebi é que muitas vezes a caixa de dialogo pode cobrir muito da tela, poderia ter uma opcao nas configuracoes para poder deixar transparente a caixa e exibir apenas o texto (mas por padrao vai a caixa de dialogo). E talvez tenha q ajustar a borda ou sobmreamento da letra para ela ficar legivel direto no cenario. Ataque isso em paralelo”.
 
 **Como a coordenação leu.** Uma escolha nas Preferências, com a caixa de hoje como padrão. A letra ganha contorno e sombra só no modo sem caixa. Conferir também o que a caixa escondia na parte de baixo das cenas (T07).
+
+## Cuidado com versão antiga, 30/12/2026
+
+“Estou percebendo durante as sessoes que estao jogando, que tem algumas coisas aparecendo e q ja corrigimos teoricamente (exemplo o rosto como emoji no lugar dos sinais […]). Ou telas antigas do chat, etc. Cuidado para nao pegar uma versao antiga como base para montar o worktree e gerar desvios ou regressoes”.
+
+**Resposta.** Conferidas as 14 frentes: nenhuma junção devolveria arquivo do jogo à versão antiga. O antigo aparece nos testes porque os sinais e a conversa nova ainda não estão na main. Papo e sinais passam à frente na fila de junção.

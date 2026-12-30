@@ -157,3 +157,12 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Notebook com Texto maior (2B).** Dois casos de `notebook_acoes` não alcançam "Revisitar bancada" sem rolar; já era assim antes da 1C.
 - [ ] **Falas (1C), ponto `c8951f46`.** Junção provada em `ca781356`: lint e quatro suítes, cinco avisos de consistência (quatro ruas com chuva, da 1A, e a liberação J01, da 3A). Entra na main quando as suítes longas terminarem.
 - [ ] **Só o texto (T07).** Sem a caixa, a parte de baixo das cenas fica à mostra. A lista de pés cortados, emendas e objetos que a caixa escondia vai para o Encaixe. A receita de contorno precisa ler também com a letra A.
+
+## Contra a volta de versão antiga, 30/12
+
+- [ ] Antes de cada junção, conferir se algum arquivo da main voltaria ao estado antigo (`sem_volta.py` na pasta de trabalho) e ler à mão os que mudaram dos dois lados. Hoje são quatro na 1C e dois na 1D.
+- [ ] Toda frente junta a main antes da última rodada de testes e das capturas.
+- [ ] Depois de 2A e 1F na main, todas as frentes abertas trazem a main, para os testes mostrarem a conversa e os sinais novos.
+- [ ] No fim da onda 1, uma busca confirma que não sobrou carinha antiga, tela antiga de conversa nem função retirada em uso.
+- [ ] **Sinais (1F), `c85fcfd5`: liberado na releitura.** Na junção, ligar as medidas à pose da cena e medir de novo as falas 19 e 88.
+- [ ] **Bancadas (1D), `b277d0ae`:** seis ajustes e a leitura em voz alta corrigidos; em releitura.
