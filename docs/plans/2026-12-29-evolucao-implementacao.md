@@ -401,8 +401,8 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 2A | frente inteira entregue em `bc44f752`, em revisão | `b133a3d4`, junção `6e1659d9`; `c724a24b`, `7cd15573` | lint e 21 suítes; faltam 10 | Astra; passa à frente na junção, depois da 1C |
 | 2B | em andamento, primeiro lote | | | |
 | 2C | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) | | | espera: 1C junta |
-| 2D | entregue em `0afcb0d7`, em revisão | `f1c4b70a`, `0afcb0d7` | Astra | junta depois da 2A e da 2B |
-| 2E | em andamento, primeiro lote | | | |
+| 2D | sete achados corrigidos em `20d83223`, em releitura | `f1c4b70a`, `0afcb0d7`, `20d83223` | lint, `evo_produtos` 61, `evo_fases` 7 | liga as quatro cenas de publicação sobre a main nova |
+| 2E | sete aplicativos prontos em `7d42c67d`, em revisão | `c219b479` a `7d42c67d` | lint, `evo_aplicativos` 30, cinco suítes vizinhas | Astra; liga as cinco cenas que eram da 2C |
 | 2F | revisada, em ajuste | `d0f08c9b` | lint, 13 casos de `evo_camera`, 3 com os patches | oito consertos da revisão, com um grave no save; patches na 2A, 2B e 2C; Linux e toque físico |
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | espera: 1C e 2D juntas; Astra revisa J05 e a cadeia J01 e C06 |
