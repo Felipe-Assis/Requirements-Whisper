@@ -390,3 +390,41 @@ testsuite evo_aplicativos:
         assert eval portal_senha == "frase" and not portal_chave
         keysym "K_ESCAPE"
         pause until not screen "app_portal"
+
+    testcase tocador_por_musica:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_apl_semana(5)
+        $ rw_player_found = []
+        $ rw_player_owned = False
+        $ rw_apl_app = ("tocador", "celular")
+        run Call("rw_apl_tela")
+        pause until screen "app_tocador"
+        screenshot rw_insp.cap("tocador_antes", maior)
+        keysym "K_ESCAPE"
+        pause until not screen "app_tocador"
+        $ rw_player_owned = True
+        $ rw_player_found = ["joice_calma", "joice_media", "jogador_calma", "emily_media", "favor_campeonato", "onibus"]
+        assert eval [j[2] for j in tocador_jeitos("Linha e agulha")] == [True, True, False]
+        assert eval tocador_listas() == (["Linha e agulha", "Tempo de escuta"], ["A janela", "Um campo, quatro times", "Pela janela"])
+        assert eval tocador_de("favor_campeonato") == ("Um campo, quatro times", "média")
+        $ rw_player_select("joice_calma")
+        $ rw_apl_app = ("tocador", "celular")
+        run Call("rw_apl_tela")
+        pause until screen "app_tocador"
+        screenshot rw_insp.cap("tocador_lista", maior)
+        click id "tocador_faixa_joice_media"
+        pause 0.1
+        assert eval rw_player_selected == "joice_media"
+        assert not id "tocador_faixa_joice_agitada"
+        click id "tocador_agora"
+        pause 0.1
+        screenshot rw_insp.cap("tocador_capa", maior)
+        click id "tocador_proxima"
+        pause 0.1
+        assert eval rw_player_selected == "jogador_calma"
+        click id "tocador_trilha"
+        pause 0.1
+        assert eval rw_player_selected is None
+        keysym "K_ESCAPE"
+        pause until not screen "app_tocador"
