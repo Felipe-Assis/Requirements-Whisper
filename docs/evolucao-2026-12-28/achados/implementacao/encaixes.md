@@ -40,6 +40,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 ## Textos fora das frentes
 
+- [ ] **H14, sem dona até 30/12.** 2C: Neusa, Dora e Celina com perto de 60 anos em falas e `docs/personagens.md`. 3C: o visto da Ingrid às 23h12, dois minutos depois do recorde da TIA NEIDE (23h10), em `co_18`. Bento e gírias da Copa: conferir nas falas da 1C.
 - [ ] `data/finais.rpy` e `epilogo_vivo.rpy` dizem "O primeiro dia no prédio do projeto"; usar o mesmo nome do mapa.
 - [ ] Falas ainda não revistas: `logic/evolucao_saude.rpy`, `logic/joice_previa.rpy`, `logic/universidade.rpy`, `agenda_semanal.rpy`, `mundo_rotina.rpy`, `objetos_uso.rpy` e retornos dos interiores.
 - [ ] Três falas sobre a energia (D5), recusadas pelo aplicador: conferir com o texto que a 0B deixou.

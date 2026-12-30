@@ -364,7 +364,7 @@ Se faltar prova ou uma mudança afetar outra frente, registrar a pendência e ch
 
 ## Acompanhamento
 
-O que uma frente deixa para outra fica em [encaixes](../evolucao-2026-12-28/achados/implementacao/encaixes.md). Antes de abrir ou juntar uma frente, leia as linhas dela; ao fechar, marque o que foi cumprido e acrescente o que surgiu. A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono. Base das partidas automáticas: 9 de 9 com epílogo e sem erro em `22ca5e7c`.
+O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.md). O que uma frente deixa para outra fica em [encaixes](../evolucao-2026-12-28/achados/implementacao/encaixes.md). Antes de abrir ou juntar uma frente, leia as linhas dela; ao fechar, marque o que foi cumprido e acrescente o que surgiu. A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono. Base das partidas automáticas: 9 de 9 com epílogo e sem erro em `22ca5e7c`.
 
 | Frente | Estado | Commit | Provas | Pendências |
 |---|---|---|---|---|

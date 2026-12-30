@@ -1,0 +1,128 @@
+# Andamento das propostas
+
+Todas as propostas aprovadas desde a primeira página, com o estado conferido no código em 30/12/2026. O que cada código quer dizer está nas [decisões](decisoes.md). O que uma frente deve à outra está nos [encaixes](achados/implementacao/encaixes.md). Atualizar a cada junção.
+
+**Estados.** *No jogo*: dá para ver jogando. *Base pronta*: o código entrou, mas ainda falta a tela ou a cena. *Em revisão*: feito numa cópia, outro agente confere. *Sendo feito*. *Espera o dono*. *Pendente*: aprovado e sem começar.
+
+## Telas e identidade
+
+| Código | Item | Estado | Falta |
+|---|---|---|---|
+| T01 | Uma cara por empresa | Sendo feito | 1B, no começo |
+| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | Sendo feito | bancadas na 1D |
+| T03 | Desligar voz e movimento, com botão de teste | Sendo feito | |
+| T04 | Carregar que explica | Base pronta | tela na 1B |
+| T05 | Onde eu parei | Base pronta | tela na 1B |
+| T06 | Marca de rota concluída no portal | Pendente | 2E |
+| J10 | Toque na palavra difícil | Sendo feito | ligar às falas |
+| P06 | Placas, cartazes e papéis | No jogo | folhas da prova na 1C |
+| P09 | Oito respostas na tela | Pendente | 1D, 2A e 3D; vibração e foto na 1G |
+
+## Celular, notebook e aplicativos
+
+| Código | Item | Estado | Falta |
+|---|---|---|---|
+| C01 | Celular com ícones | Pendente | 2A |
+| C02 | Mensagens com lista, citação, áudio e tiques | Pendente | 2A |
+| C03 | Uma conversa só nos dois aparelhos | Base pronta | assunto no cabeçalho já aparece; telas na 2A e 2C |
+| C04 | Mensagens que chegam sozinhas | Pendente | 2C |
+| C05 | Mapa em tela cheia no celular | Pendente | 2A |
+| C06 | GranaGo no seu celular, com o Rafa | Pendente | 3A |
+| C07 | Aplicativo da empresa que evolui | Base pronta | quatro fases definidas; telas na 1D e 2D |
+| C08 | O aplicativo da outra rota | Pendente | 3E |
+| C09 | Outros aplicativos da história | Base pronta | tabela de quando aparecem; telas na 2E |
+| C10 | Notebook como mesa | Pendente | 2B |
+| C11 | O que vive em cada aparelho | Base pronta | telas na 2A e 2B |
+| C12 | Linha embaixo do nome, mural e fotos do grupo | Pendente | 2A e 2C |
+| C13 | Aonde eu vou agora? | Pendente | 2A |
+| C14 | Câmera em Fotos, filtros e álbum | Pendente | 2F |
+| C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
+| C16 | Tempo do jogo numa tabela | Base pronta | celular e mapa na 2A |
+| C17 | Frescobol e Xô, Pombo! | Base pronta | ícone na 2A, convites após a 2C |
+
+## Movimento, luz e transições
+
+| Código | Item | Estado | Falta |
+|---|---|---|---|
+| M01 | Oito cenas vivas | Sendo feito | na fila da 1A |
+| M02 | Seis chegadas | Sendo feito | Mercado pronto na cópia; Torre, Saúde e Cineclube em andamento; Café e Copa da Torre na fila |
+| M03 | Doze momentos da história | Pendente | 1A |
+| M04 | Próximos lugares | Pendente | 1A |
+| M05 | Vapor, telas, nuvens, folhas e árvores | Sendo feito | junto das cenas |
+| M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
+| M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
+| P01 | Luz do lugar no personagem | Em revisão | encaixe final |
+| P02 | Sombra projetada | Espera o dono | prova pronta, em revisão antes de mostrar |
+| P03 | Objetos pequenos na aproximação | Sendo feito | prova para o dono |
+| P05 | Emotes sem rosto | Em revisão | aplicar depois das falas e do encaixe |
+| D13 | Personagens que não encaixam | Sendo feito | revisão |
+
+## História e falas
+
+| Código | Item | Estado | Falta |
+|---|---|---|---|
+| H01 | A blusa no lugar da terceira manga | Sendo feito | pronta na cópia; revisão |
+| H02 | Onze falas com IA | Sendo feito | idem |
+| H03 | Pausas dramáticas | Sendo feito | idem |
+| H04 | Ligação para casa | Pendente | 3E |
+| H05 | Curta do estágio | Pendente | 3D |
+| H06 | Livro do estágio | Pendente | 2B |
+| H07 | Tem exceção? | Pendente | 2B |
+| H08 | Tocar nas coisas do quarto | Pendente | 3D |
+| H09 | Print com o dedo | Pendente | 3E |
+| H10 | Falas naturais no jogo inteiro | Sendo feito | onze lotes aplicados na cópia; revisão e tradução |
+| H11 | A ficha que volta | Pendente | 3B |
+| H12 | Ligações de outras pessoas | Pendente | 3E |
+| H13 | 31 contradições | Sendo feito | pronta na cópia; revisão |
+| H14 | Fatos pequenos | Base pronta, em parte | Joice, Bento e TIA NEIDE estão nos joguinhos; idades e visto da Ingrid não tinham frente e passam à 2C e à 3C |
+| H15 | Telefone da recepção na Saúde | Pendente | 3B |
+| P10, P16 | Última imagem da semana e cortes | Sendo feito | textos na 1C; tela na 2A; lição no caderno na 2B |
+| P11 | O combinado na hora do aperto | Pendente | 3B |
+| P12 | O túnel, de novo na sua mão | Pendente | 3A |
+| P13 | A brincadeira que virou objeto | Pendente | 3A e 3C |
+| P14 | A sua frase no aviso | Pendente | 3A; leitura de proteção de dados |
+| P15 | A vaga que você quase escolheu | Pendente | 3E e 3D |
+
+## O que se joga
+
+| Código | Item | Estado | Falta |
+|---|---|---|---|
+| J01 | Plantão da GranaGo | Pendente | regra das versões pronta; 3A |
+| J02 | Uma tarde no balcão da clínica | Pendente | 3B |
+| J03 | A semana acontece sem você | Pendente | 3A |
+| J04 | Três empresas, um problema só | Pendente | 3D |
+| J05 | Acertar precisa exigir leitura | Pendente | 3A, 3B e 3C |
+| J06 | A Bia responde ao que você escreveu | Pendente | 3A |
+| J07, J08 | Números de perto e desafio do Kauã | Pendente | 1D |
+| J09 | Comece fazendo | Pendente | 3A |
+| J11 | Por que terminou assim? | Pendente | 3D |
+| J12 | Ao pé da letra | Pendente | 3A |
+| J13 | Por que isso está aqui? | Pendente | 3C |
+| J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
+| J15 | Bancada sem "Ideias da aula" | Pendente | 1D |
+| J16 | Defender a mudança no comitê | Pendente | 3C |
+
+## Som, voz e entrega
+
+| Código | Item | Estado | Falta |
+|---|---|---|---|
+| P07, P08 | Sons e suspiros | Espera o dono | 17 pares prontos para ouvir |
+| V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
+| V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
+| V03, V04 | Ligação do incidente e ordem | Pendente | 4C |
+| E01 | Versão leve e versão completa | Pendente | 4D |
+| E02 | Créditos de arte e voz | Pendente | 4D |
+| E03 | Guias dos agentes | Feito | |
+| E04 | Voz em inglês | Guardado | |
+
+## Defeitos encontrados
+
+| Código | Item | Estado |
+|---|---|---|
+| D1, D2, D3, D4, D5, D6, D8, D9, D11 | Joseph e os "0 casos", contagem de decisões, botão cortado, salvamentos, energia, favor sem nome, prédio trocado, prazo inexistente, cabeçalho do celular | No jogo |
+| D7, D12 | Aviso do que falta na bancada do GranaGo e total que não soma | Pendente, 1D |
+| D10 | Aba do notebook na leitura em voz | Pendente, 2B |
+
+## Fora
+
+P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [decisões](decisoes.md#fora).
