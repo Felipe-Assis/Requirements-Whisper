@@ -140,7 +140,7 @@ label im_corporativo_s6_observar_central:
     "{i}Sexta à tarde. O painel da central está vermelho. Todas as barras com o mesmo assunto: VPN.{/i}"
     "{i}[NOME_CO_SUPERVISORA] passa por você sem parar e aponta uma cadeira atrás do Paulo.{/i}"
     $ corp_plano("central_atendimento_baia")
-    show co_paulo baia at corp_tela
+    show co_paulo baia at corp_tela zorder 41
     with corte_de_plano
     show co_supervisora serious at corp_pos(1070, 0.60) behind co_paulo
     with dissolve

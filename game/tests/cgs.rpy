@@ -525,7 +525,7 @@ testsuite cgs_capturas:
         run Jump("rw_cgs_captura")
         advance until "Uma fala longa"
         pause 0.3
-        screenshot "X:/dev-tmp/requirements-whisper/cgs-onda1/" + cid + ("_maior" if maior else "") + ".png"
+        screenshot rw_insp.cap(cid, maior)
         advance until "Fim da captura"
 
     # O gesto positivo de Joice, já com a CG fora da tela, no menu que vem depois de "Pode começar".
@@ -544,4 +544,4 @@ testsuite cgs_capturas:
         pause 0.3
         assert eval cg_ativa is None and not renpy.showing("cg_j2_" + local, layer="cg")
         assert eval rw_cgs_gesto() == "passeio_positive"
-        screenshot "X:/dev-tmp/requirements-whisper/cgs-onda1/j2_positivo_" + local + ("_maior" if maior else "") + ".png"
+        screenshot rw_insp.cap("j2_positivo_" + local, maior)
