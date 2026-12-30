@@ -235,7 +235,12 @@
       "rede_traca": "audio/local/sfx/rede_traca.wav",
       "rede_varre": "audio/local/sfx/rede_varre.wav",
       "rede_fecha": "audio/local/sfx/rede_fecha.wav",
-      "paper_slide": "audio/local/sfx/paper_slide.wav"
+      "paper_slide": "audio/local/sfx/paper_slide.wav",
+      "cell_vibration_message": "audio/local/sfx/cell_vibration_message.wav",
+      "typing_application": "audio/local/sfx/typing_application.wav",
+      "camera_unica": "audio/local/sfx/camera_unica.wav",
+      "cabo_garra": "audio/local/sfx/cabo_garra.wav",
+      "candidatura_enviada": "audio/local/ui/message_send.wav"
     },
     "ui": {
       "achievement_unlocked": "audio/local/ui/achievement_unlocked.wav",
@@ -10033,6 +10038,46 @@
       "sha256": "7be31e743032b004226a60c9c84d6b9b685af54a5902290c1223783cd98e8d49",
       "source_id": "music__favor_campeonato_agitada",
       "reference_sha256": "26dc51f71abc35f02c97288aaacadbbf814699717c896fd265a3293f08740c17"
+    },
+    {
+      "path": "audio/local/sfx/cell_vibration_message.wav",
+      "sha256": "55e5e3410d3a67400550a65c074ad75dbdd32a88d7477448a84c0a74dc278bdf",
+      "source_id": "sfx__cell_vibration__01",
+      "reference_sha256": null,
+      "source_sha256": "52f58f532cc8872152c32709774e150f36a452edd695d1bae03c22653120a31c",
+      "model": "stabilityai/stable-audio-3-small-sfx",
+      "model_license": "Stability AI Community License",
+      "editing": "245-720 ms, fade, +9.0 dB"
+    },
+    {
+      "path": "audio/local/sfx/typing_application.wav",
+      "sha256": "0efdff1448e4bae9d486364a2f622afd4b35a69c0d74c21c9d1dfc62969f6544",
+      "source_id": "sfx__typing_short__01",
+      "reference_sha256": null,
+      "source_sha256": "dc3a5d9b433930c6a109b13190d669c400d33c73f31b1e879c918623db29922d",
+      "model": "stabilityai/stable-audio-3-small-sfx",
+      "model_license": "Stability AI Community License",
+      "editing": "861-4502 ms, fade, +0.0 dB"
+    },
+    {
+      "path": "audio/local/sfx/camera_unica.wav",
+      "sha256": "ce61dc2a780adbae0b51237b719429d37309307a04d45bbe4aa4a10cf9a77c90",
+      "source_id": "sfx__camera_shutter__01",
+      "reference_sha256": null,
+      "source_sha256": "48c0f57a3a0063ee022cd22c1e5794e9a30681085dbf1b6d629ff34d56039dbe",
+      "model": "stabilityai/stable-audio-3-small-sfx",
+      "model_license": "Stability AI Community License",
+      "editing": "12-146 ms, fade, +0.0 dB"
+    },
+    {
+      "path": "audio/local/sfx/cabo_garra.wav",
+      "sha256": "ddf5be9f0b71f0b5dcbcc46bd34ae3282f33c1778d179a3582732840e6680496",
+      "source_id": "sfx__cable_connect__01",
+      "reference_sha256": null,
+      "source_sha256": "41b6dd9e35ea8c05b18afe99a99286771f3d35aec5711d340d3d3e5b6d5f21a2",
+      "model": "stabilityai/stable-audio-3-small-sfx",
+      "model_license": "Stability AI Community License",
+      "editing": "105-273 ms, fade, +0.0 dB"
     }
   ],
   "voice_variants": {
