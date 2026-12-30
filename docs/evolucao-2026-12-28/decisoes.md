@@ -149,13 +149,13 @@ Rodada 12. "Ajustar" quer dizer aprovado, mas a versão nova volta para ele ver 
 | Código | Item | Situação | Vale hoje |
 |---|---|---|---|
 | P01 | Luz do lugar na roupa | aprovado, R12 | A **forte** é a regra. Onde ela escurece a imagem, fica a suave, como no terraço à noite com Vinícius. Começa pelas seis cenas da página. |
-| P02 | Sombra no chão | ajustar, R12 | A do estudo ficou discreta e fora do ângulo da luz. Projetar a silhueta da própria pessoa no chão, na direção oposta à luz, mais fraca e desfocada com a distância, com um contato escuro sob cada sapato. Só onde os pés aparecem. |
-| P03 | Detalhes próximos | ajustar, R12 | **Nada de móvel grande na frente nem personagem empurrado para o fundo.** Objetos pequenos desenhados para dar profundidade quando a câmera se aproxima ou anda. |
+| P02 | Sombra no chão | aprovado em 30/12: “Eu gostei bastante” | Silhueta da própria pessoa projetada no chão, na direção oposta à luz, mais fraca e desfocada com a distância, com contato escuro sob cada sapato. **Forte** na Saúde, na Startup e no ponto; **suave** no Corporativo e no café. Nas outras cenas, forte onde a luz marca o chão e suave onde ela se espalha. Só onde os pés aparecem. |
+| P03 | Detalhes próximos | aprovado em 30/12 | Objetos pequenos e levemente desfocados na frente enquanto a câmera anda: luminária na Startup, ramo na feira, bandeirinhas na festa surpresa e folhagem no café da Torre. Pode ir a outras cenas em que faça sentido. **Nada de móvel grande na frente nem personagem empurrado para o fundo.** |
 | P04 | Ferramentas 3D e nitidez | fora, R12 | Não instalar nada. |
 | P05 | Emotes sem rosto | aprovado, R12 | Os nove sinais da família A. Todo momento que já existe continua, com o desenho novo, e entram os extras. |
 | P06 | Placas e cartazes | aprovado, R12 | A direção serve para o restante que precisar. |
-| P07 | Sons | ajustar, R12 | Entra o papel do GranaGo. Nos outros, **partir do som de hoje**: acertar o tempo e o volume, sem abafar. Vibração bem mais alta que a da proposta. Teclado de hoje mantido na candidatura, com um som de confirmação depois. |
-| P08 | Suspiros | aprovado, R12 | A gravação de hoje, em volume audível. Malu usa a outra. |
+| P07 | Sons | aprovado em 30/12 | Papel do GranaGo. Vibração curta de hoje no volume **C**, o mais alto. Teclado de hoje sem atraso na candidatura, com o som **A**, de mensagem enviada. Ajustes da reunião, da foto e do cordão de luz. Tudo parte dos sons de hoje, sem abafar. |
+| P08 | Suspiros | aprovado, R12 e 30/12 | A gravação de hoje, em volume audível. Malu usa a outra. O chiado leve não é problema. |
 | P09 | Oito respostas na tela | aprovado, R12 | As oito do [estudo](achados/rodada-12/som-e-visual.md). |
 | P10 | A última imagem da semana | aprovado, R12 | Uma imagem e uma pergunta no lugar da lição. A lição vai para o caderno. |
 | P11 | O combinado na hora do aperto | aprovado, R12 | Na Saúde, a escolha da semana 5 aparece na crise da 8. |
