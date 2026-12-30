@@ -1352,8 +1352,23 @@
     {
       "path": "story/act1_descoberta/scene_4_retorno_casa.rpy",
       "legacy_id": "scene_4_retorno_casa_53ae6554",
-      "current_id": "scene_4_retorno_casa_53ae6554",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_4_retorno_casa_53ae6554",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_4_retorno_casa_53ae6554"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act1_descoberta/scene_4_retorno_casa.rpy",
@@ -1376,8 +1391,23 @@
     {
       "path": "story/act1_descoberta/scene_4_retorno_casa.rpy",
       "legacy_id": "scene_4_retorno_casa_7d6feb35",
-      "current_id": "scene_4_retorno_casa_7d6feb35",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_4_retorno_casa_7d6feb35",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_4_retorno_casa_7d6feb35"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão bcf43b75 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
@@ -2727,8 +2757,23 @@
     {
       "path": "story/act3_especificacao/scene_11_almoco_equipe.rpy",
       "legacy_id": "scene_11_almoco_equipe_9bc94cfc",
-      "current_id": "scene_11_almoco_equipe_9bc94cfc",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_11_almoco_equipe_9bc94cfc",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_11_almoco_equipe_9bc94cfc"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act3_especificacao/scene_11_almoco_equipe.rpy",
@@ -3121,8 +3166,23 @@
     {
       "path": "story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
       "legacy_id": "scene_13_retorno_casa_sem3_62daf4a5",
-      "current_id": "scene_13_retorno_casa_sem3_62daf4a5",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_13_retorno_casa_sem3_62daf4a5",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_13_retorno_casa_sem3_62daf4a5"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act3_especificacao/scene_13_retorno_casa_sem3.rpy",
@@ -3547,8 +3607,23 @@
     {
       "path": "story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
       "legacy_id": "scene_15_aniversario_surpresa_152733b8",
-      "current_id": "scene_15_aniversario_surpresa_152733b8",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_15_aniversario_surpresa_152733b8",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_15_aniversario_surpresa_152733b8"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão 1e4c4cb8 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
@@ -3560,8 +3635,23 @@
     {
       "path": "story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
       "legacy_id": "scene_15_aniversario_surpresa_459426bb",
-      "current_id": "scene_15_aniversario_surpresa_459426bb",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_15_aniversario_surpresa_459426bb",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_15_aniversario_surpresa_459426bb"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act4_arquitetura/scene_15_aniversario_surpresa.rpy",
@@ -3884,8 +3974,23 @@
     {
       "path": "story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
       "legacy_id": "scene_16_reuniao_gerenciamento_905ecd82",
-      "current_id": "scene_16_reuniao_gerenciamento_905ecd82",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_16_reuniao_gerenciamento_905ecd82",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_16_reuniao_gerenciamento_905ecd82"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
@@ -4483,8 +4588,23 @@
     {
       "path": "story/act5_implementacao/scene_18_2_codificacao_final.rpy",
       "legacy_id": "scene_18_2_codificacao_final_c15d887d",
-      "current_id": "scene_18_2_codificacao_final_c15d887d",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_18_2_codificacao_final_c15d887d",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_18_2_codificacao_final_c15d887d"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_18_2_codificacao_final.rpy",
@@ -4495,8 +4615,23 @@
     {
       "path": "story/act5_implementacao/scene_18_2_codificacao_final.rpy",
       "legacy_id": "scene_18_2_codificacao_final_3c0db312",
-      "current_id": "scene_18_2_codificacao_final_3c0db312",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_18_2_codificacao_final_3c0db312",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_18_2_codificacao_final_3c0db312"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_18_2_codificacao_final.rpy",
@@ -4685,8 +4820,23 @@
     {
       "path": "story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
       "legacy_id": "scene_18_codificacao_implementacao_9bbd94e9",
-      "current_id": "scene_18_codificacao_implementacao_9bbd94e9",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_18_codificacao_implementacao_9bbd94e9",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_18_codificacao_implementacao_9bbd94e9"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
@@ -4741,8 +4891,23 @@
     {
       "path": "story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
       "legacy_id": "scene_18_codificacao_implementacao_e285b47b",
-      "current_id": "scene_18_codificacao_implementacao_e285b47b",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_18_codificacao_implementacao_e285b47b",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_18_codificacao_implementacao_e285b47b"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
@@ -4753,8 +4918,23 @@
     {
       "path": "story/act5_implementacao/scene_18_codificacao_implementacao.rpy",
       "legacy_id": "scene_18_codificacao_implementacao_526a3d6c",
-      "current_id": "scene_18_codificacao_implementacao_526a3d6c",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_18_codificacao_implementacao_526a3d6c",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_18_codificacao_implementacao_526a3d6c"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_19_testes_seguranca.rpy",
@@ -5508,8 +5688,23 @@
     {
       "path": "story/act5_implementacao/scene_20_deploy_final.rpy",
       "legacy_id": "scene_20_deploy_final_541e13a8",
-      "current_id": "scene_20_deploy_final_541e13a8",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_20_deploy_final_541e13a8",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_20_deploy_final_541e13a8"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/act5_implementacao/scene_20_deploy_final.rpy",
@@ -5855,8 +6050,23 @@
     {
       "path": "story/act5_implementacao/scene_21_avaliacao_final.rpy",
       "legacy_id": "scene_21_avaliacao_final_4ddab31f",
-      "current_id": "scene_21_avaliacao_final_4ddab31f",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "previous_current_id": "scene_21_avaliacao_final_4ddab31f",
+      "reason": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+      "historico": [
+        {
+          "data": "2026-12-30",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_21_avaliacao_final_4ddab31f"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A lição que fechava a semana saiu. A cena termina com o que aconteceu.",
+          "prova": "A revisão da31cf96 removeu a fala do roteiro e o bloco da tradução, que ainda repetia o português."
+        }
+      ]
     },
     {
       "path": "story/epilogue/scene_epilogo_conquistas_final.rpy",
@@ -5967,5 +6177,5 @@
       "status": "mantido"
     }
   ],
-  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado. Em 2026-11-19, três falas substituídas na abertura e no epílogo foram arquivadas. O histórico de cada entrada identifica a frase sucessora. Em 2026-12-12, quatro blocos retirados em bba6983f foram classificados como arquivados. Os textos originais continuam em files. Em 2026-12-24, a revisão de naturalidade dos diálogos trocou o ID de 15 blocos mantidos; o histórico de cada entrada guarda o anterior."
+  "mapping_note": "Inventário real do RenPy 8.5.3, reexportado pela suíte localizacao em 2026-11-09: 554 blocos ativos e 174 arquivados, sendo 32 por revisão narrativa posterior a 76dda90. Reatribuição exige mesmo texto e falante, ignorando atributos de expressão legados, e único ID na mesma cena. IDs ativos anteriores arquivados ficam em previous_current_id; fonte integral original permanece em files. Revisão 2026-11-15 (E8 i18n): 19 entradas 'mantido' reclassificadas com histórico append — 6 falas do tutorial de scene_1 arquivadas (guia interativo) e 13 linhas de lista de scene_4/17/19 'migrado_para_strings' (documentos consultáveis). files[] não foi alterado. Em 2026-11-19, três falas substituídas na abertura e no epílogo foram arquivadas. O histórico de cada entrada identifica a frase sucessora. Em 2026-12-12, quatro blocos retirados em bba6983f foram classificados como arquivados. Os textos originais continuam em files. Em 2026-12-24, a revisão de naturalidade dos diálogos trocou o ID de 15 blocos mantidos; o histórico de cada entrada guarda o anterior. Em 2026-12-30, 14 falas de lição do fim da semana, removidas na revisão das três rotas, foram arquivadas."
 }

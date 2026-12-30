@@ -178,4 +178,4 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **2B com 2D:** o ✓ cobre o começo do texto nos botões de semana dos aplicativos. Pôr `selected_padding (48, 11, 18, 11)` em `app_chip`.
 - [ ] **Conversa no Texto maior (2A):** não separar "R$" do valor na quebra de linha.
 - [ ] **Aplicativos pessoais (2E), `7d42c67d`,** em revisão pelo Astra; as onze telas foram vistas e aprovadas pela coordenação. A própria 2E liga as cinco cenas que eram da 2C.
-- [ ] **Aplicativos das empresas (2D), `20d83223`,** em releitura; a frente junta a main e liga as quatro cenas de publicação.
+- [ ] **Aplicativos das empresas (2D), `20d83223`,** seis de sete achados resolvidos. Falta dar nomes diferentes às duas cópias do SGC, "com a regra nova" e "com a regra antiga"; a frente junta a main e liga as quatro cenas de publicação.
