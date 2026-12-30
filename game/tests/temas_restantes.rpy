@@ -609,16 +609,21 @@ testsuite temas_restantes:
         run Call("rw_tr_sub", "momentos_da_semana", 1)
         advance until screen "momento_foto"
         pause 0.4
+        assert eval renpy.get_widget("momento_foto", "momento_foto_ponto") is None
         screenshot rw_insp.cap("momento_1_mangas", maior)
         click id "momento_foto_ver"
         pause 0.3
-        screenshot rw_insp.cap("momento_1_mangas_perto", maior)
+        screenshot rw_insp.cap("momento_1_mangas_braco", maior)
+        click id "momento_foto_ponto"
+        pause 0.3
+        assert eval renpy.get_screen_variable("achou", screen="momento_foto") is True
+        screenshot rw_insp.cap("momento_1_mangas_ponto", maior)
         click id "momento_foto_voltar"
         advance until screen "choice"
         if eval maior:
-            click "Usaria, com"
+            click "O que mudou de uma"
         else:
-            click "Só se der"
+            click "Solta aí atrás"
         advance until "Fim do trecho."
         run Call("rw_tr_sub", "momento_mudei_de_numero")
         advance until "Meu primo trocou de número"

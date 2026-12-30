@@ -1,5 +1,5 @@
 # momentos_curtos.rpy
-# Cinco momentos que toda rota vê: três mangas (semana 1), mudei de número (2), o pudim (3),
+# Cinco momentos que toda rota vê: a blusa (semana 1), mudei de número (2), o pudim (3),
 # a fórmula (passagem para a 5) e o aviso (caminho da 6). Quatro entram em im_ponto_parada, por onde
 # as três rotas passam mesmo com o tempo livre pulado; o de Rafa entra na noite em casa da semana 2.
 # Nenhum tem resposta certa nem recompensa, nenhum mexe no relógio, e nenhuma fala futura depende
@@ -35,8 +35,9 @@ label momentos_da_semana(semana):
     return
 
 
-# ---------------- semana 1: três mangas ----------------
+# ---------------- semana 1: a blusa que só serve parada ----------------
 
+# O nome do label e a marca "mangas" vêm da primeira versão da cena e continuam nos saves.
 label momento_tres_mangas:
     $ momento_marcar("mangas")
     $ cam25_corta()
@@ -46,59 +47,65 @@ label momento_tres_mangas:
     call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem
     show joice portrait at retrato_remoto
     with dissolve
-    joice "(mensagem) Oii, vc entende de IA? Pedi um molde de blusa e segui certinho"
-    joice "(mensagem) Olha como ficou 😅"
+    joice "(mensagem) Oii. Pedi pra IA passar uma blusa minha de malha pra algodão. Testei num lençol velho."
+    joice "(mensagem) Parada eu sou uma modelo. Me mexi, acabou 😅"
     window hide
     call screen momento_foto
     window auto
-    joice "(mensagem) O texto era ótimo. Tinha até dica de tecido"
-    joice "(mensagem) Eu tava prendendo a do meio e pensei: ué, falta braço?"
-    joice "(mensagem) Vc usaria?"
     menu (tipo="conversa"):
-        "Joice espera a sua resposta."
-        "Usaria, com orgulho":
-            joice "(mensagem) Kkkk então a próxima é sua. Me manda sua medida. Pera, das três mangas ou das duas?"
-        "Só se der para guardar o celular na do meio":
-            joice "(mensagem) Testei agora, cabe! Cabe o carregador tb 😅"
-    joice "(mensagem) Vou usar em casa msm. Mas da próxima eu leio o molde inteiro antes de cortar o pano"
+        "O que você responde a Joice?"
+        "O que mudou de uma pra outra?":
+            joice "(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto."
+        "Solta aí atrás e experimenta de novo.":
+            joice "(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk"
+    joice "(mensagem) Vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado."
     hide joice
     with dissolve
     scene black
     with dissolve
     return
 
-# A foto de Joice: só olhar, e tocar para ver de perto.
+# As duas fotos de Joice. Dá para responder sem achar o ponto que abriu.
 screen momento_foto():
     modal True
     zorder 125
-    default perto = False
-    $ tam = 32 if texto_maior_ativo() else 26
-    add Solid("#10201eee")
-    button:
-        id "momento_foto_ver"
-        align (0.5, 0.42)
-        padding (12, 12)
-        background Solid("#fff8e6")
-        hover_background Solid("#ffe2a0")
-        alt (__("Foto da blusa de Joice, amarela com flores pequenas. Ela tem três mangas: duas nos lados e uma no meio da frente.") + " " + (__("Toque para ver inteira.") if perto else __("Toque para ver de perto.")))
-        action ToggleScreenVariable("perto")
-        if perto:
-            add Transform("images/momentos/blusa.webp", crop=(300, 260, 300, 380), xysize=(645, 817))
-        else:
-            add Transform("images/momentos/blusa.webp", xysize=(645, 860))
-    hbox:
-        align (0.5, 0.97)
-        spacing 18
-        textbutton (__("Ver inteira") if perto else __("Ver de perto")):
-            id "momento_foto_zoom"
-            style "co_porta_botao"
-            text_size tam
-            action ToggleScreenVariable("perto")
-        textbutton __("Voltar para a conversa"):
-            id "momento_foto_voltar"
+    default braco = False
+    default achou = False
+    $ tam = 34 if texto_maior_ativo() else 28
+    add Solid("#0a0e12e6")
+    fixed:
+        pos (330, 40)
+        xysize (930, 950)
+        add Transform(("images/momentos/blusa_braco.webp" if braco else "images/momentos/blusa_parada.webp"), xysize=(930, 950), fit="cover", align=(0.5, 0.0)):
+            alt (__("Joice de costas no espelho, com um braço esticado até a fita métrica. A blusa faz rugas nas costas e a costura abriu embaixo do braço.") if braco else __("Joice de costas no espelho, com os braços abaixados. A blusa cai lisa."))
+        if braco:
+            button:
+                id "momento_foto_ponto"
+                pos (488, 470)
+                xysize (130, 130)
+                padding (0, 0)
+                background Transform("images/momentos/blusa_ponto.png", alpha=(1.0 if achou else 0.8))
+                hover_background "images/momentos/blusa_ponto_foco.png"
+                alt __("Onde a blusa puxa")
+                action SetScreenVariable("achou", True)
+    vbox:
+        pos (1320, 150)
+        xsize 520
+        spacing 26
+        textbutton (__("Ver com os braços abaixados") if braco else __("Ver com o braço esticado")):
+            id "momento_foto_ver"
             style "co_porta_botao"
             text_size tam
             default_focus 10
+            action [ToggleScreenVariable("braco"), SetScreenVariable("achou", False)]
+        if achou:
+            text __("O lençol não estica. Quando o braço sobe, ele puxa as costas inteiras, e o ponto solta aqui.") style "co_porta_texto" size (tam + 2)
+        else:
+            text (__("O que mudou nas costas?") if braco else __("Foto 1 de 2")) style "co_porta_texto" size tam
+        textbutton __("Responder à Joice"):
+            id "momento_foto_voltar"
+            style "co_porta_botao"
+            text_size tam
             action Return(True)
 
 

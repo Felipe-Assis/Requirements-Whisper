@@ -601,11 +601,18 @@ label namoro_bom_dia:
     "{i}O celular acende antes do despertador.{/i}"
     call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem
     show joice portrait at retrato_remoto
+    if "mangas" in momentos_vistos:
+        joice "(mensagem) Bom diaaa 💛 Sonhei que vc pegava a fita lá no alto com a minha blusa"
+    else:
+        joice "(mensagem) Bom diaaa 💛 Sonhei com vc"
     menu (tipo="conversa"):
-        joice "(mensagem) Bom diaaa 💛 Sonhei que vc tinha três mangas"
-        "Bom dia. E servia bem?":
+        "O que você responde a Joice?"
+        "Bom dia. E servia bem?" if "mangas" in momentos_vistos:
             $ namoro_mensagem(_("Bom dia. E servia bem?"))
-            joice "(mensagem) Servia sim. Fiquei com inveja 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
+            joice "(mensagem) Servia. No sonho eu acertei de primeira 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
+        "Bom dia. O sonho foi bom?" if "mangas" not in momentos_vistos:
+            $ namoro_mensagem(_("Bom dia. O sonho foi bom?"))
+            joice "(mensagem) Foi, só acabou cedo 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
         "Bom dia. Dormi pensando em você.":
             $ namoro_mensagem(_("Bom dia. Dormi pensando em você."))
             joice "(mensagem) Para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três"
