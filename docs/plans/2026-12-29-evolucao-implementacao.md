@@ -342,13 +342,14 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 
 | Frente | Estado | Commit | Provas | Pendências |
 |---|---|---|---|---|
-| 0A | em andamento | `4e76eb79` na branch | 62 casos da fila aprovados antes da queda de luz | validar indicador da semana e perfil da base; revisão do Opus |
+| 0A, primeiro lote | em correção | `d63a7575` na branch | 64/64; revisão do Opus: entra com ajustes, nada grave | cabeçalho em inglês, rascunho, “feito” e agenda |
+| 0A, segundo lote | em andamento | | | contratos de fases, aparelhos, movimento, tempo e bastão |
 | 0B | em andamento | | | fila, capturas e commit |
 | 0C | junto na main (D3 e D9) | `f2bf37f3`, `16a73e38` | 167/167 casos, lint limpo, capturas conferidas; D4 reproduzido em 10 casos | D4 depois da 0A |
 | Encaixe (D13) | em andamento | | captura do dono com o Guto na conta da sopa | varrer todas as poses sentadas ou recortadas |
 | 1A | a fazer | | | |
 | 1B | a fazer | | | |
-| 1C | em andamento, só o aplicador de H10 | | 8 testes focais | conferência completa e ensaio |
+| 1C | em correção, só o aplicador de H10 | `41dc8d91` na branch | 4.331 falas aplicadas e desfeitas byte a byte pelo revisor | esperas curtas dos testes e as 263 falas sem o nome |
 | 1D | a fazer | | | |
 | 2A | a fazer | | | |
 | 2B | a fazer | | | |
