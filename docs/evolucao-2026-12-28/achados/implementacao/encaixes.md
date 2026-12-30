@@ -63,6 +63,9 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 - [ ] **Sinais novos (1F, segunda entrega):** [pedido](pedidos/1f-novos-sinais.md). A junção dos emotes espera por ela. O sinal pequeno no canto da foto fica com a 2A, e a 2C marca quais mensagens têm sentimento.
 - [ ] **2C, emojis no texto:** livres e conforme a personalidade. Anotar em `docs/personagens.md` quem usa muito, pouco ou nenhum, e conferir as conversas por essa lista.
+- [ ] **História (1C), duas revisões completas em 30/12:** falas (62 propostas) e lógica (oito ajustes), as duas "entra com ajustes" e já repassadas. Próximo passo é a junção, no SHA que ela avisar. A lista de tradução deve ser gerada depois da última fala.
+- [ ] **1D, tela do GranaGo da semana 1:** sem lixeira, com sinal de que a lista continua. Conferir na junção.
+- [ ] **Câmera (2F), corrigida em `5300c57e`:** 24 fotos em JPEG, 33 casos passando. Falta a segunda conferência do Opus. Os patches novos estão em `provas/2f-b/`, e valem no lugar dos de `provas/2f/`.
 - [ ] **2A, conversa nova:** nenhum caminho pode continuar abrindo a tela escura antiga (`chat_with_backend` com a moldura velha), nem nas suítes. O sinal ao lado do retrato precisa caber na moldura nova, no Texto normal e no maior. Corrigir os cantos tortos da borda das respostas e o vazio embaixo delas.
 - [ ] **2A:** ícone dos joguinhos com `call joguinhos_abrir`. Cabeçalho do chat sem a linha vazia. Pausa ao abrir menu continua valendo.
 - [ ] **2A, 2C, 2D, 2E, 2G:** ligar `RW_APPS_EVENTOS` no instante em que o aplicativo é apresentado, também nos favores opcionais.
