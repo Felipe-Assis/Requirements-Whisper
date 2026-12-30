@@ -383,7 +383,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1D | em andamento | | | |
 | 1E | luz em ajuste; sombra aprovada | `bdb39a35` | `evo_luz` 2/2, `rostos_vivos` 6/6 e lint limpo | pele nos servidores; ligar a sombra nas cenas |
 | 1F | em revisão | `1352bf50` | 56 casos e 36 capturas | aplicar o mapa depois da 1C e do Encaixe |
-| 1G | aprovada, em junção | `7f14f04d` a `46ddbce9` | 17 pares para ouvir | trecho das cenas com a 1C |
+| 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
 | 1H | aprovada, em implementação | | | quatro cenas e outras parecidas |
 | 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
 | 2A | em andamento, primeiro lote | | | |
