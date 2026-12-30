@@ -25,7 +25,7 @@ Modelo: Claude Opus 5.6, esforço high. Branch `evo/2a`.
 
 ## Correções da revisão de `bc44f752`
 
-Cada caso novo falhou em `bc44f752` pelo defeito descrito e passa agora. Os registros das falhas estão em `evolucao/provas/2a/correcoes-antes`.
+Cada caso novo falhou no código anterior pelo defeito descrito e passa agora. Os registros das falhas estão em `evolucao/provas/2a/correcoes-antes`.
 
 | Ponto | O que mudou |
 |---|---|
@@ -50,6 +50,8 @@ Percorri por programa todos os favores, em todas as ordens possíveis de etapas,
 ### Sinais (1F)
 
 `chat_sinal(cid)` serve ao teste da 1F. Para Emily, Tainá e Davi, com a resposta da apresentação entregue, devolve o desenho com 56 por 56. O teste precisa entregar a mensagem na conversa antes de chamar.
+
+**A 1F precisa aplicar um patch junto com esta entrega.** Na main de hoje, `evo_emotes::retratos` ainda usa as funções da conversa antiga e falha com a nova. O patch está em `evolucao/provas/2a/evo_emotes-1f.patch`, tem três pontos e só muda o teste. Não editei o arquivo, que é da 1F.
 
 ### Testes em Python
 
@@ -92,7 +94,7 @@ Semana sem resposta na história mostra só "Fim da semana N" e os botões.
 | `logic/inventory.rpy:59-66` e `hud_faixa.rpy:258-263` | Último objeto e "Kit preparado" num só aviso e som | 1D ou 2B |
 | `logic/audio_local.rpy:662-666` | Som de abrir e guardar o celular | 1E |
 | `scripts/mechanics/tutorial_guiado.rpy` | O tutorial ainda fala da lista de contatos | 1C |
-| `tests/evo_emotes.rpy:91` | Trocar `chat_emote_roteiro` e `_chat_resposta_curada`, que saíram, por `chat_sinal(contato)` | 1F |
+| `tests/evo_emotes.rpy`, caso `retratos` | Aplicar `evolucao/provas/2a/evo_emotes-1f.patch` | 1F |
 | `conversa_entregar` | Usar as chaves de `CEL_GRUPOS` nos grupos | 2C |
 | Ligações na história | `rw_ligacao_registrar(...)` alimenta Recentes | 3E |
 | Lugares onde não se fotografa | `rw_nota_guardar(titulo, corpo)` no botão "Escrever em Notas" | 2B, 2D |
@@ -117,9 +119,8 @@ Semana sem resposta na história mostra só "Fim da semana N" e os botões.
 
 Numa cópia limpa, pela fila, com até 20 minutos por suíte.
 
-- Com a main até `b6c733f5`: lint limpo; `evo_celular` 107, em duas cópias; `favores`, `chat_contextual`, `evo_conversas` e `mapa_presenca`.
-- Com a main até `efafcc08`, sem falhas: `dispositivos` 10, `contatos_completos` 45, `chat_roteiro` 13, `chat_contextual` 9, `chat_presenca` 4, `celular_feedback` 9, `evo_conversas` 7, `mapa_convites` 13, `mapa_presenca` 19, `favores` 7, `agenda_semanal` 61, `intermissoes` 47, `tutorial_guiado` 9, `evo_retomada` 13, `dispositivos_capturas` 27, `evo_telas` 8, `mundo_rotina` 26, `teste_animado` 16 e `inspecao` 27. A junção seguinte não mudou código do celular.
-- Antes dela, também `autosave_marcos` 4, `namoro` 33, `evo_apps` 7 e `evo_lugar_titulo` 17.
+SUITES2
+- Antes das três últimas junções, também `autosave_marcos` 4, `namoro` 33, `evo_apps` 7 e `evo_lugar_titulo` 17.
 - Não roda: `temas_restantes_save` pede um save da versão `80b1ce68`, que não existe aqui.
 - Não rodei o autopiloto pelas rotas inteiras; o encaixe dele foi conferido pelo teste em Python.
 
