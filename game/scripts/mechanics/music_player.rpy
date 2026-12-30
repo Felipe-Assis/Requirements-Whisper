@@ -310,10 +310,18 @@ screen tocador_jeitos(base, escolhida, larg):
                         text nome style "app_t" size app_tam(22) color "#e9dfe3" xalign .5
                         text _("ainda não tocou") style "app_t" size 22 color "#e9dfe3" xalign .5 layout "nobreak" at app_aperta(.78)
 
+init python:
+    def tocador_som(key):
+        """"tocando" só com o som começado; antes disso, a escolhida espera."""
+        if rw_player_inicio_confirmado() == RW_AUDIO_ASSETS["music"][key]:
+            return _("tocando")
+        return _("na espera") if key == rw_player_escolhida() else None
+
 screen tocador_linha(base, atual, escolhida, aberta):
     $ jeitos = [j for j in tocador_jeitos(base) if j[2]]
     $ agora = next((j for j in jeitos if j[1] == atual), None)
     $ ref = (agora or jeitos[0])[1]
+    $ som = tocador_som(agora[1]) if agora else None
     $ on = aberta == base
     vbox:
         spacing 4
@@ -325,20 +333,21 @@ screen tocador_linha(base, atual, escolhida, aberta):
             background None
             hover_background app_fundo("#4b3a44", "#ffffff", "#ffd45e")
             action SetScreenVariable("aberta", None if on else base)
-            alt (__(base) + ". " + tocador_origem(ref) + (". " + __("Tocando") if agora else "") + ". " + (__("Aberto") if on else __("Abrir")))
+            alt (__(base) + ". " + tocador_origem(ref) + (". " + __(som).capitalize() if som else "") + ". " + (__("Aberto") if on else __("Abrir")))
             hbox:
                 spacing 16
                 add tocador_capa(ref, 62) yalign .5
                 vbox:
                     yalign .5
-                    xsize (360 if agora else 460)
+                    xsize (360 if som else 460)
                     text base style "app_t" size app_tam(26) bold True color "#ffffff"
                     text (tocador_origem(ref) + (", " + tocador_jeito_nome(agora[0]) if agora and agora[0] else "")) style "app_t" size app_tam(22) color "#f3e6ea"
-                if agora:
+                if som:
                     vbox:
                         yalign .5
-                        add tocador_onda(agora[0], 8, "#ffffff") xalign .5
-                        text _("tocando") style "app_t" size 22 color "#ffffff" at app_aperta(.86)
+                        if som == "tocando":
+                            add tocador_onda(agora[0], 8, "#ffffff") xalign .5
+                        text som id "tocador_som" style "app_t" layout "nobreak" size 22 color "#ffffff" at app_aperta(.86)
         if on:
             use tocador_jeitos(base, escolhida, 560)
 

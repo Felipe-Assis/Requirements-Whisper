@@ -25,7 +25,8 @@ def player():
     renpy.music.get_pause.return_value = False
     ns.update(store=store, renpy=renpy, RW_AUDIO_ASSETS={'music': {'a': 'a.ogg', 'b': 'b.ogg', 'menu': 'menu.ogg'}},
               rw_audio_allowed=lambda: True, rw_audio_background=lambda: 'bg campus_sala_dia',
-              rw_audio_music_stop=Mock(), rw_audio_tick=Mock(), rw_audio_ui=Mock(), __=lambda s: s,
+              rw_audio_music_stop=Mock(), rw_audio_tick=Mock(), rw_audio_ui=Mock(), __=lambda s: s, rw_app_apresentar=Mock(),
+              cel_rota=lambda: 'saude', cel_semana=lambda: 1,
               persistent=SimpleNamespace(rw_player_dica_vista=False), **data())
     return ns, store, renpy
 
@@ -47,6 +48,7 @@ class MusicPlayerTests(unittest.TestCase):
         self.assertTrue(s.rw_player_owned)
         self.assertFalse(ns['rw_player_receive']())
         ns['rw_audio_ui'].assert_called_once_with('reward_object', 2)
+        ns['rw_app_apresentar'].assert_called_once_with('primeiro_favor', 'saude', 1)
 
     def test_collection_requires_real_start_and_excludes_menu_skip_and_pause(self):
         ns, s, r = player()

@@ -5,6 +5,8 @@
 # Cada página aparece quando a cena dela aconteceu: a tarde com Kauã, a regra das 72 h (co_04), a
 # decisão (co_11), o causo gravado e os encontros com Jorge, que podem cair em semanas diferentes.
 # O celular só lê. O notebook completa as duas pendências, guardadas em `wiki_feito`.
+# A semana em que a wiki entrou no aparelho diz quem abriu a página das 72 h: na 2, a Valéria, a pedido de
+# quem joga; na 3, a Ingrid, com a decisão. Texto padrão, autor "sistema" e fuso só viram fato na co_16.
 
 default wiki_feito = []
 
@@ -33,14 +35,22 @@ init python:
             paginas.append("neide")
         if wiki_encontro(4):
             paginas.append("norte")
-        if semana >= 2:
+        if wiki_da_valeria() or wiki_decidida():
             paginas.append("trg")
         if any([a[1] == "ajudar" and a[2] == "co_dev" for a in wiki_acoes(1)]):
             paginas.append("instalar")
         return paginas
 
+    def wiki_da_valeria():
+        """Quem joga pediu para registrar a regra na hora (co_04)?"""
+        return app_semana() >= 2 and store.rw_apps_eventos.get("wiki_central") == 2
+
     def wiki_decidida():
         return app_semana() > 3 or store.co_reg_inspecao or bool(wiki_encontro(4))
+
+    def wiki_provada():
+        """A mudança da rotina e o teste do fuso já aconteceram (co_16, segunda da semana 6)?"""
+        return app_semana() > 6 or app_semana() == 6 and (store.co_farol_iniciado or store.im_semana_atual == 6)
 
     def wiki_falta(pag):
         return (pag == "trg" and wiki_decidida() and not wiki_encontro(4) and "data" not in store.wiki_feito
@@ -51,18 +61,10 @@ init python:
 
     def wiki_ficha(pag):
         """(quem contou, quem editou por último, quando, para que vale)"""
-        jorge, ingrid, kaua, valeria = [__(n) for n in (NOME_CO_LEGADO, NOME_CO_QUALIDADE, NOME_CO_DEV, NOME_CO_MENTORA)]
-        dupla = __("{nome} e você").format(nome=jorge)
-        if pag == "instalar":
-            return kaua, kaua, wiki_quando(1), __("quem chega na equipe")
-        if pag == "trg":
-            ultimo = (dupla, wiki_quando(wiki_encontro(4))) if wiki_encontro(4) else (ingrid, wiki_quando(3)) if wiki_decidida() else (valeria, wiki_quando(2))
-            return (jorge,) + ultimo + (__("chamado de reset de senha sem resposta"),)
-        if pag == "norte":
-            return jorge, __("você"), wiki_quando(wiki_encontro(4)), __("relatório das filiais do Norte")
-        if pag == "neide":
-            return jorge, ingrid, wiki_quando(5), __("quem gosta de uma boa história")
-        return jorge, dupla, wiki_quando(wiki_encontro(5)), __("toda a equipe")
+        quando, ultimo = wiki_historico(pag)[0][:2]
+        vale = {"instalar": __("quem chega na equipe"), "trg": __("chamado de reset de senha sem resposta"), "norte": __("relatório das filiais do Norte"),
+                "neide": __("quem gosta de uma boa história"), "mapa": __("toda a equipe")}[pag]
+        return __(NOME_CO_DEV if pag == "instalar" else NOME_CO_LEGADO), ultimo, quando, vale
 
     def wiki_texto(pag):
         """Os blocos da página: (tipo, conteúdo)."""
@@ -74,8 +76,9 @@ init python:
         if pag == "trg" and wiki_encontro(4):
             return [("campos", ((_("O que faz"), _("Fecha o chamado de senha sem resposta depois de 72 horas. Uns trezentos por semana.")),
                                 (_("Quando e por que nasceu"), _("Março de 2013. Greve, central pela metade, mais de três mil chamados na fila.")),
-                                (_("Onde está"), _("No banco, num job às duas da manhã. Na tela ninguém acha.")),
-                                (_("O que mudou depois"), _("Desde a semana 3, grava uma descrição padrão e o autor é “sistema”.")),
+                                (_("Onde está"), _("No banco, num job que roda de hora em hora. Grava o momento em que as 72 horas se completaram. Na tela ninguém acha.")),
+                                (_("O que mudou depois"), _("Semana 3: ficou decidido gravar uma descrição padrão, com “sistema” como autor. Semana 6: programado e testado.") if wiki_provada()
+                                 else _("Semana 3: ficou decidido gravar uma descrição padrão, com “sistema” como autor. Falta programar.")),
                                 (_("O que quebra se mexer"), _("A fila de senha, o relatório mensal da diretoria e a hora do Norte.")),
                                 (_("Quem sabe mais"), __("{jorge}. E você, desde a semana {n}.").format(n=wiki_encontro(4), **nomes)))),
                     ("chamado", None)]
@@ -84,11 +87,16 @@ init python:
                       ("p", __("Nasceu em março de 2013, depois de uma greve. A central estava pela metade e a fila de senha passou de três mil chamados. O {jorge} escreveu numa quinta, testou no servidor da Tia Neide e subiu na sexta. Era para ser provisória.").format(**nomes))]
             if wiki_decidida():
                 decisao = __("{b}Decisão da {rosangela}, semana 3:{/b}") if "data" in store.wiki_feito else __("{b}Decisão da {rosangela}:{/b}")
-                blocos += [("nova", decisao.replace("{rosangela}", nomes["rosangela"]) + " " + __("a rotina fica. No campo Solução entra a frase “Encerrado automaticamente após 72 h sem retorno do solicitante”, e o autor aparece como “sistema”.")),
+                blocos += [("nova", decisao.replace("{rosangela}", nomes["rosangela"]) + " " + __("a rotina fica. O campo Solução passa a levar a frase “Encerrado automaticamente após 72 h sem retorno do solicitante”, com “sistema” como autor.")),
+                           ("p", _("Programado e testado na semana 6.") if wiki_provada() else _("Ainda é proposta: falta programar. Hoje a rotina fecha e deixa a Solução vazia.")),
                            ("chamado", None)]
             return blocos
         if pag == "norte":
-            return [("p", _("Em 2014 o servidor passou a gravar no horário de Brasília. Em Manaus o relógio está uma hora atrás. Por isso o relatório mostra 73 horas onde a regra diz 72.")),
+            causa = [("p", _("O relatório mostra 73 horas onde a regra diz 72. A rotina grava o fechamento no horário de Brasília. Um chamado que completa as 72 horas às 10h00 em Manaus fica gravado às 11h00, a hora do Rio.")),
+                     ("p", _("Provado por um teste na semana 6. O conserto ficou para a próxima rodada, com registro de problema aberto."))] if wiki_provada() else \
+                    [("p", _("O relatório mostra 73 horas onde a regra diz 72, e ninguém provou por quê.")),
+                     ("p", __("{b}Suspeita do {jorge}:{/b} desde a troca de servidor, em 2014, a rotina gravaria o fechamento no horário de Brasília. Em Manaus o relógio está uma hora atrás.").replace("{jorge}", nomes["jorge"]))]
+            return causa + [
                     ("tabela", (("{b}Manaus{/b}", _("73 h")), ("{b}Porto Velho{/b}", _("73 h")), ("{b}Belém{/b}", _("72 h, usa o horário de Brasília")))),
                     ("falta", __("{b}Quem decide:{/b}") + " " + (__("pergunta aberta para a {rosangela}, que cuida da central.").format(**nomes) if "dono" in store.wiki_feito else __("a definir")))]
         if pag == "neide":
@@ -109,15 +117,20 @@ init python:
         dupla = __("{nome} e você").format(nome=jorge)
         if pag == "instalar":
             return [(wiki_quando(1), kaua, __("acrescentou o passo 5, que só existia na máquina dele desde março"))]
+        encontro = wiki_encontro(4)
+        # Quem passou a página a limpo depois da prova já escreveu com ela.
+        prova = [(wiki_quando(6), __("{nome} e você").format(nome=kaua), __("anotaram o que o teste mostrou"))] if wiki_provada() and (encontro or 0) < 6 else []
         if pag == "trg":
-            h = [(wiki_quando(2), valeria, __("criou a página com a data e o motivo que o {nome} contou").format(nome=jorge))]
-            if wiki_decidida():
-                h.insert(0, (wiki_quando(3), ingrid, __("registrou a decisão da {nome} e a exceção").format(nome=rosangela)))
-            if wiki_encontro(4):
-                h.insert(0, (wiki_quando(wiki_encontro(4)), dupla, __("reescreveram a página com seis perguntas")))
-            return h
+            h = [(wiki_quando(encontro), dupla, __("reescreveram a página com seis perguntas"))] if encontro else []
+            if wiki_da_valeria():
+                abriu = [(wiki_quando(2), valeria, __("criou a página com a data e o motivo que o {nome} contou").format(nome=jorge))]
+                if wiki_decidida():
+                    abriu.insert(0, (wiki_quando(3), ingrid, __("registrou a decisão da {nome} e a exceção").format(nome=rosangela)))
+            else:
+                abriu = [(wiki_quando(3), ingrid, __("abriu a página com a decisão da {nome} e a exceção").format(nome=rosangela))]
+            return prova + h + abriu
         if pag == "norte":
-            return [(wiki_quando(wiki_encontro(4)), __("você"), __("passou a limpo o caderno: causa, impacto e dono"))]
+            return prova + [(wiki_quando(encontro), __("você"), __("passou a limpo o caderno: causa, impacto e dono"))]
         if pag == "neide":
             return [(wiki_quando(5), ingrid, __("gravou o causo com o {nome} e fez a página").format(nome=jorge))]
         return [(wiki_quando(wiki_encontro(5)), dupla, __("fizeram a lista e puseram uma segunda pessoa em cada assunto"))]
@@ -130,7 +143,7 @@ init python:
             if wiki_encontro(4):
                 return "co_legado", _("Daqui a cinco anos alguém vai querer desligar isto numa sexta à tarde. Lê antes."), None, None
             if wiki_decidida():
-                return ("co_qualidade", _("Obrigada. Com a data, dá para auditar."), None, _("✓ Data preenchida por você")) if "data" in store.wiki_feito else ("co_qualidade", _("Falta a data da decisão."), "data", _("Preencher: semana 3"))
+                return ("co_qualidade", _("Obrigada. Agora a cópia tem a mesma data do documento."), None, _("✓ Data preenchida por você")) if "data" in store.wiki_feito else ("co_qualidade", _("A data está no documento da exceção. Só faltou copiar para esta página."), "data", _("Preencher: semana 3"))
             return "co_mentora", __("Se a gente deixar para depois, vira mais uma regra que só o {nome} sabe.").format(nome=__(NOME_CO_LEGADO)), None, None
         if pag == "norte":
             fala = _("“A definir” já é melhor do que piada. Pelo menos alguém vai perguntar quem.")
@@ -172,7 +185,8 @@ screen wiki_corpo(pag, aba, chamado, larg, tam):
             xsize larg
             vbox:
                 spacing 12
-                text _("Chamado de reset de senha") style "app_t" size (tam + 2) bold True color "#202122"
+                text (_("Chamado de reset de senha") if wiki_provada() else _("Proposta: como o chamado vai ficar")) id "wiki_chamado_titulo" style "app_t" size (tam + 2) bold True color "#202122"
+                text (_("Aberto em Manaus. As 72 horas se completaram às 10h00 de lá, e o SGC gravou 11h00, a hora do Rio.") if wiki_provada() else _("Fechado no momento em que as 72 horas se completam.")) style "app_t" size tam color "#202122"
                 text _("Situação: Resolvido. Autor: sistema.") style "app_t" size tam color "#202122"
                 text _("Solução: Encerrado automaticamente após 72 h sem retorno do solicitante.") style "app_t" size tam color "#202122"
                 use wiki_link(_("Voltar para a página"), SetScreenVariable("chamado", False), "wiki_chamado_volta", tam)
@@ -216,7 +230,7 @@ screen wiki_corpo(pag, aba, chamado, larg, tam):
                                     text celula style "app_t" size tam color "#202122"
                     add Solid("#a2a9b1") ysize 1
             elif tipo == "chamado":
-                use wiki_link(_("Ver um chamado fechado por esta rotina"), SetScreenVariable("chamado", True), "wiki_chamado", tam)
+                use wiki_link(_("Ver um chamado fechado por esta rotina") if wiki_provada() else _("Ver como vai ficar o chamado fechado"), SetScreenVariable("chamado", True), "wiki_chamado", tam)
 
 screen wiki_pagina(pag, aba, chamado, larg, tam):
     $ quem, ultimo, quando, vale = wiki_ficha(pag)
@@ -268,7 +282,7 @@ screen wiki_lado(pag, paginas, larg, tam, edita):
         for p in citam:
             use wiki_link(WIKI_TITULOS[p], wiki_abre(p), "wiki_cita_" + p, tam)
 
-screen app_wiki(aparelho="notebook"):
+screen app_wiki(aparelho="celular"):
     modal True
     zorder 115
     $ paginas = wiki_paginas()

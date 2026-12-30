@@ -26,11 +26,17 @@ init python:
             _contas_potes[c] = Composite((13 * c + 1, 9 * c + 1), *partes)
         return _contas_potes[c]
 
-    def contas_num(v):
-        return float(v.replace(",", ".")) if re.match(r"^\s*\d+([.,]\d+)?\s*$", v) else None
+    # Tudo em centavos inteiros: float perde centavo em valor grande.
+    CONTAS_LIMITE = 9999999
+    CONTAS_PAPEL = [26000, 8000, 6000, 8000]
 
-    def contas_brl(n):
-        return str(int(n)) if n == int(n) else ("%.2f" % n).replace(".", ",")
+    def contas_num(v):
+        """O valor em centavos, ou None quando a célula não é um número."""
+        m = re.match(r"^\s*(\d+)(?:[.,](\d{1,2}))?\s*$", v)
+        return int(m.group(1)) * 100 + int((m.group(2) or "").ljust(2, "0")) if m else None
+
+    def contas_brl(centavos):
+        return "%d" % (centavos // 100) if centavos % 100 == 0 else "%d,%02d" % divmod(centavos, 100)
 
     def contas_folha(qual):
         """A planilha que vale, contada pela história, ou a cópia de quem joga."""
@@ -57,10 +63,14 @@ init python:
         return len([v for i, v in enumerate(f["v"]) if contas_dentro(f, i) and contas_num(v) is not None])
 
     def contas_faltam(f):
-        return [__(n) for i, n in enumerate(SOPA_CONTAS) if contas_num(f["v"][i]) is None or not contas_dentro(f, i)]
+        return [__(n) for i, n in enumerate(SOPA_CONTAS) if contas_num(f["v"][i]) is None or not contas_dentro(f, i)] + \
+               ([__("outra conta")] if f["v"][4] and (contas_num(f["v"][4]) is None or not contas_dentro(f, 4)) else [])
+
+    def contas_esperadas(f):
+        return 5 if f["v"][4] else 4
 
     def contas_cada(f):
-        return "60" if f["cima"] else contas_brl(contas_total(f) / 8.0)
+        return "60" if f["cima"] else contas_brl((contas_total(f) + 4) // 8)
 
     def contas_formula(f, cel):
         if cel in ("B7", "B8"):
@@ -82,7 +92,8 @@ init python:
         """O que a coluna C diz de cada linha."""
         if cel == "B8":
             faltam = contas_faltam(f)
-            return "" if not f["trava"] else __("de 4. Falta: {nomes}").format(nomes=", ".join(faltam).lower()) if faltam else __("de 4 contas")
+            n = contas_esperadas(f)
+            return "" if not f["trava"] else __("de {n}. Falta: {nomes}").format(n=n, nomes=", ".join(faltam).lower()) if faltam else __("de {n} contas").format(n=n)
         if cel == "B9":
             return __("toda quinta")
         if cel == "B10":
@@ -94,7 +105,7 @@ init python:
         if i == 4 and not v:
             return __("próxima conta") if f["ate"] > 5 else ""
         if v and contas_num(v) is None:
-            return __("tem palavra junto")
+            return __("não é só número")
         if not contas_dentro(f, i):
             return __("fora da soma")
         return "" if v else __("vazia")
@@ -110,37 +121,61 @@ init python:
         v = f["v"][i]
         return (contas_num(v) is None and (i < 4 or bool(v))) or (bool(v) and not contas_dentro(f, i))
 
+    def contas_soma_diz(f):
+        """O que a fórmula do total pega e o que ela pula, lido das células."""
+        nomes = [__(n) for n in SOPA_CONTAS] + [__("Outra conta")]
+        cheias = [i for i in range(5) if contas_num(f["v"][i]) is not None]
+        soma = [i for i in cheias if contas_dentro(f, i)]
+        fora = [i for i in cheias if i not in soma]
+        if soma == [0, 1, 2, 3]:
+            frase = __("Soma as quatro contas.")
+        elif len(soma) == 5:
+            frase = __("Soma as cinco contas.")
+        else:
+            frase = __("Soma: {nomes}.").format(nomes=", ".join([nomes[i] for i in soma])) if soma else __("Não achou nenhum número para somar.")
+        for i in fora:
+            frase += " " + __("{conta} está na linha {n} e ficou de fora.").format(conta=nomes[i], n=i + 2)
+        for i, v in enumerate(f["v"]):
+            if v and i not in cheias and contas_dentro(f, i):
+                frase += " " + __("Pula “{valor}”, que não é só número.").format(valor=v)
+        if not f["v"][4] and soma == [0, 1, 2, 3]:
+            frase += " " + (__("Uma quinta conta ficaria de fora.") if f["ate"] == 5 else __("E já deixa uma linha para a próxima."))
+        return frase
+
     def contas_explica(f, cel):
         faltam = contas_faltam(f)
         if cel == "B7":
-            if f["ate"] < 5:
-                return __("Soma Mercado, Feira e Pão. O Gás está na linha 5 e ficou de fora.")
-            for i, v in enumerate(f["v"]):
-                if v and contas_num(v) is None:
-                    return __("Soma a coluna, mas pula uma linha: “{valor}” é texto.").format(valor=v)
-            return __("Soma as quatro contas. Uma quinta conta ficaria de fora.") if f["ate"] == 5 else __("Soma as quatro contas e já deixa uma linha para a próxima.")
+            return contas_soma_diz(f)
         if cel == "B8":
             return __("Conta quantas linhas têm número.") + (" " + __("Falta: {nomes}.").format(nomes=", ".join(faltam).lower()) if faltam else "") if f["trava"] else __("Célula vazia.")
         if cel == "B9":
             return __("Oito pessoas toda quinta.")
         if cel == "B10":
-            return __("Alguém digitou 60 por cima da fórmula. No mês que vem vai continuar 60.") if f["cima"] else __("Divide o total pelas pessoas da célula B9.")
+            return __("Tem um 60 digitado por cima da fórmula. No mês que vem vai continuar 60.") if f["cima"] else __("Divide o total pelas pessoas da célula B9.")
         i = int(cel[1:]) - 2
         v = f["v"][i]
         if v and contas_num(v) is None:
-            return __("Tem uma palavra junto do número. A soma pula esta linha.")
+            return __("Tem outra coisa junto do número. A soma pula esta linha.") if re.search(r"\d", v) else __("Aqui não tem número. A soma pula esta linha.")
         if i == 4:
             return __("Linha livre, para a próxima coisa que alguém esquecer.") if not v else __("Uma conta a mais no mês.")
+        if not v:
+            return __("Ninguém lançou {conta} ainda.").format(conta=__(SOPA_CONTAS[i]).lower())
         if i == 3:
             return __("O Guto criou esta linha depois, quando o botijão acabou no meio da sopa de ervilha.")
         return __("{conta} do mês, em reais.").format(conta=__(SOPA_CONTAS[i]))
 
+    def contas_igual(f):
+        """A planilha está igual ao papel, conta por conta e no resultado?"""
+        return [contas_num(v) for v in f["v"][:4]] == CONTAS_PAPEL and contas_total(f) == 48000 and not f["cima"]
+
     def contas_bate(f):
         """A comparação com a conta feita à mão."""
         t = contas_total(f)
-        if t == 480 and not f["cima"]:
+        if contas_igual(f):
             return __("✓ A planilha bate com o papel.")
-        if t == 480:
+        if t == 48000 and not f["cima"]:
+            return __("O total é o mesmo, mas as contas são outras.")
+        if t == 48000:
             return __("Bate, mas o 60 está digitado.")
         return __("A planilha diz {total} e {cada}.").format(total=contas_brl(t), cada=contas_cada(f))
 
@@ -156,17 +191,27 @@ init python:
             tela.scope["diz"] = diz
 
     def contas_ate(n):
-        contas_muda(("favor_guto", {4: _("Voltou a dar 50. Era aqui que eu perdia."), 5: _("O gás! Eu pus essa linha embaixo para não bagunçar."),
-                                    6: _("Igual ao papel. E cabe mais uma conta sem mexer em nada.")}[n]), ate=n)
+        f = dict(contas_folha("copia"), ate=n)
+        gas = contas_num(f["v"][3])
+        if n == 4 and contas_total(f) == 40000 and gas and not f["cima"]:
+            fala = _("Voltou a dar 50. Era aqui que eu perdia.")
+        elif n == 5 and gas:
+            fala = _("O gás! Eu pus essa linha embaixo para não bagunçar.")
+        elif n == 6 and contas_igual(f):
+            fala = _("Igual ao papel. E cabe mais uma conta sem mexer em nada.") if not f["v"][4] else _("Igual ao papel.")
+        else:
+            fala = __("Agora a soma vai até a linha {n}. O total é {total}.").format(n=n, total=contas_brl(contas_total(f)))
+        contas_muda(("favor_guto", fala), ate=n)
 
     def contas_por_cima():
-        cima = not contas_folha("copia")["cima"]
-        contas_muda(("favor_guto", _("Deu 60! Mas o total continua o mesmo. Mês que vem ela erra de novo.") if cima
-                     else _("Tirei. Agora ela faz a conta outra vez.")), cima=cima)
+        f = contas_folha("copia")
+        f["cima"] = not f["cima"]
+        fala = __("Ficou 60, com o total em {total}. Mês que vem ela continua dizendo 60.") if f["cima"] else __("Tirei. Agora ela faz a conta outra vez, e deu {cada}.")
+        contas_muda(("favor_guto", fala.format(total=contas_brl(contas_total(f)), cada=contas_cada(f))), cima=f["cima"])
 
     def contas_travar():
         f = contas_folha("copia")
-        texto = [__(SOPA_CONTAS[i]).lower() for i in range(4) if contas_num(f["v"][i]) is None]
+        texto = [__(n).lower() for v, n in zip(f["v"], SOPA_CONTAS + (__("outra conta"),)) if v and contas_num(v) is None]
         fala = _("Sem a trava, volta a aceitar qualquer coisa.")
         if not f["trava"]:
             fala = __("Agora ela reclama do que já estava escrito. Falta arrumar: {conta}.").format(conta=", ".join(texto)) if texto else _("Agora ela não engole mais palavra.")
@@ -178,18 +223,29 @@ init python:
         if f["trava"] and texto and contas_num(texto) is None:
             contas_diz((None, __("Recusado: em {cel} só entra número.").format(cel=cel)))
             return
+        if re.match(r"^\d+([.,]\d+)?$", texto) and (contas_num(texto) is None or contas_num(texto) > CONTAS_LIMITE):
+            contas_diz((None, __("Não coube: o valor vai até 99999,99, com até dois números depois da vírgula.")))
+            return
+        i = int(cel[1:]) - 2
         v = list(f["v"])
-        v[int(cel[1:]) - 2] = texto
+        antes, v[i] = v[i], texto
         f["v"] = tuple(v)
-        fala = _("Apagou. Conta esquecida também muda o total.") if not texto else _("Ela aceitou e não somou. Nem para ficar vermelha.") if contas_num(texto) is None \
-            else __("Entrou {valor}. O total agora é {total}.").format(valor=texto, total=contas_brl(contas_total(f)))
-        contas_muda(("favor_guto", fala), v=f["v"])
+        total = contas_brl(contas_total(f))
+        if not texto:
+            fala = __("Apagou. Conta esquecida também muda o total, que agora é {total}.") if antes else __("Já estava vazia. O total continua {total}.")
+        elif contas_num(texto) is None:
+            fala = __("Ela aceitou e não somou. O total agora é {total}.")
+        elif not contas_dentro(f, i):
+            fala = __("Entrou {valor} na linha {n}, mas a soma para na linha {ate}. O total continua {total}.")
+        else:
+            fala = __("Entrou {valor}. O total agora é {total}.")
+        contas_muda(("favor_guto", fala.format(valor=texto, total=total, n=i + 2, ate=f["ate"])), v=f["v"])
 
     def contas_tecla(texto, k):
-        """O teclado de lançar valor. Cabem 18 letras na célula."""
+        """O teclado de lançar valor. Cabem 14 letras na célula."""
         if k == "apaga":
             return texto[:-1]
-        return (texto + k)[:18]
+        return (texto + k)[:14]
 
 screen contas_topo(grande):
     frame:
@@ -233,6 +289,7 @@ screen contas_abas(aba, grande):
 screen contas_grade(f, cel, larg, grande):
     $ alt_l = 52 if jogos.grande() else 46 if grande else 41
     $ t = app_tam(23) if grande else 23
+    $ mini = 22
     $ nr, a, b = (50, 250, 200) if grande else (40, 196, 164)
     $ faixa = [i for i in range(5) if contas_dentro(f, i)]
     frame:
@@ -248,7 +305,7 @@ screen contas_grade(f, cel, larg, grande):
                         style "empty"
                         background Solid("#e6ebe8")
                         xysize (l, 28)
-                        text letra style "app_t" size 20 color "#46524c" align (.5, .5)
+                        text letra style "app_t" size mini color "#46524c" align (.5, .5)
             for n in range(1, 11):
                 $ c = "B%d" % n
                 $ conta = n - 2
@@ -261,7 +318,7 @@ screen contas_grade(f, cel, larg, grande):
                         style "empty"
                         background Solid("#e6ebe8")
                         xysize (nr, alt_l)
-                        text str(n) style "app_t" size 20 color "#46524c" align (.5, .5)
+                        text str(n) style "app_t" size mini color "#46524c" align (.5, .5)
                     frame:
                         style "empty"
                         background Solid(fundo)
@@ -288,13 +345,13 @@ screen contas_grade(f, cel, larg, grande):
                             hover_background app_fundo("#ffd45e")
                             action [SetScreenVariable("cel", c), SetScreenVariable("escreve", False), SetScreenVariable("texto", "")]
                             alt (__("Célula {cel}: {valor}").format(cel=c, valor=valor or __("vazia")) + (". " + nota if nota else "") + (". " + __("Escolhido") if cel == c else ""))
-                            text valor style "app_t" size (t if len(valor) < 11 else t - 5) bold forte color ("#8c1d17" if erro else "#1d2a30") hover_color "#1d2a30" align (1.0, .5) layout "nobreak" substitute False at app_aperta(1 if len(valor) < 11 else .72)
+                            text valor style "app_t" size t bold forte color ("#8c1d17" if erro else "#1d2a30") hover_color "#1d2a30" align (1.0, .5) layout "nobreak" substitute False at app_aperta(min(1, (b - 20) / max(1.0, Text(valor, style="app_t", size=t, bold=forte, substitute=False).size()[0])))
                     frame:
                         style "empty"
                         background Solid(fundo)
                         xysize (larg - nr - a - b - 3, alt_l)
                         padding (8, 0)
-                        text (_("Observação") if n == 1 else contas_nota(f, c)) style "app_t" size (app_tam(21) if grande else 21) bold (n == 1) color ("#8c1d17" if n > 1 and contas_erro(f, c) else "#46524c") yalign .5 layout "nobreak" substitute False at app_aperta(1 if grande else .86)
+                        text (_("Observação") if n == 1 else contas_nota(f, c)) style "app_t" size (app_tam(22) if grande else 22) bold (n == 1) color ("#8c1d17" if n > 1 and contas_erro(f, c) else "#46524c") yalign .5 layout "nobreak" substitute False at app_aperta(1 if grande else .86)
 
 screen contas_leia(larg):
     frame:
@@ -411,7 +468,8 @@ screen contas_ferramentas(f, cel, texto):
         text _("Jeito rápido") style "app_t" size app_tam(24) bold True color "#1d2a30"
         use app_botao(_("Desfazer o 60 digitado") if f["cima"] else _("Digitar 60 por cima da fórmula"), Function(ui_manter_tela, contas_por_cima), "contas_cima", fundo="#e1e8e4", letra="#1d2a30", h=56, t=22, negrito=False)
     elif n == 9:
-        text _("Quem avisa até terça sai da conta do mês.") style "app_t" size app_tam(22) color "#1d2a30"
+        if "continuidade" in favor_estado("conta_sopa")["etapas"]:
+            text _("Quem avisa até terça sai da conta do mês.") id "contas_regra" style "app_t" size app_tam(22) color "#1d2a30"
     else:
         use contas_teclado(cel, texto, 526)
     use app_botao(_("✓ Coluna B só aceita número") if f["trava"] else _("○ Coluna B aceita qualquer coisa"), Function(ui_manter_tela, contas_travar), "contas_trava", fundo=("#1d6b3a" if f["trava"] else "#e1e8e4"), letra=("#ffffff" if f["trava"] else "#1d2a30"), h=56, t=22, negrito=False, alin=0.0, sel=f["trava"])
@@ -497,7 +555,7 @@ screen contas_notebook(aba, cel, texto, diz):
                                     text "260 + 80 + 60 + 80 = 480" style "app_t" size app_tam(23) italic True color "#27337a"
                                     text "480 ÷ 8 = {u}60{/u}" style "app_t" size app_tam(23) italic True color "#27337a"
                                     if aba != "leia":
-                                        text contas_bate(f) id "contas_papel" style "app_t" size app_tam(22) bold True color ("#1d6b3a" if contas_total(f) == 480 and not f["cima"] else "#8c1d17")
+                                        text contas_bate(f) id "contas_papel" style "app_t" size app_tam(22) bold True color ("#1d6b3a" if contas_igual(f) else "#8c1d17")
 
 screen app_contas(aparelho="celular"):
     modal True

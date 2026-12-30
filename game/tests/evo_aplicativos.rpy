@@ -10,13 +10,123 @@ label rw_apl_tela:
     $ renpy.call_screen("app_" + rw_apl_app[0], aparelho=rw_apl_app[1])
     return
 
+# A cena de verdade, do começo ao fim, para ver se o aplicativo chega ao aparelho.
+label rw_apl_cena(cena, etapa=None):
+    "Antes da cena."
+    if etapa:
+        call expression cena pass (etapa) from _rw_apl_cena
+    else:
+        call expression cena from _rw_apl_cena_sem
+    $ rw_apl_ok = _return
+    $ autopiloto.desligar()
+    "Depois da cena."
+    return
+
 default rw_apl_app = ("copa", "celular")
+default rw_apl_ok = None
 
 init python:
     def rw_apl_semana(n, rota="saude"):
         store.chosen_job = rota
         im_iniciar(n)
         store.agenda_semana_atual = n
+
+    def rw_apl_tem(app):
+        """O aplicativo está no (celular, notebook)?"""
+        return tuple(app in rw_apps(ap, cel_rota(), cel_semana()) for ap in ("celular", "notebook"))
+
+    def rw_apl_rola(vid):
+        """Quanto do texto já passou, de 0 a 1."""
+        aj = renpy.get_widget("app_vagas", vid).yadjustment
+        return aj.value / float(aj.range) if aj.range else None
+
+    def rw_apl_semana4(arquivo):
+        """O ponto da rota em que a semana 4 começa, que não tem label próprio."""
+        return next(n.name for n in renpy.game.script.namemap.values() if isinstance(n, renpy.ast.Python)
+                    and n.filename.endswith(arquivo) and n.code.source.strip() == "agenda_entrar_semana(4)")
+
+    # Onde o teste clicou e o que tinha foco ali. O SDK clica no canto quando não acha um ponto dentro do alvo.
+    rw_apl_cliques = []
+
+    def rw_apl_foco(x, y):
+        f = renpy.display.render.focus_at_point(x, y)
+        return (getattr(f.widget, "id", None) or type(f.widget).__name__) if f else None
+
+    def rw_apl_espia():
+        import renpy.test.testast as ta
+        original = getattr(ta.click_mouse, "original", ta.click_mouse)
+        def clica(botao, x, y):
+            rw_apl_cliques.append((x, y, rw_apl_foco(x, y)))
+            return original(botao, x, y)
+        clica.original = original
+        ta.click_mouse = clica
+        del rw_apl_cliques[:]
+
+    def rw_apl_relata(alvo):
+        w = renpy.get_widget("app_joice", alvo)
+        caixas = [(f.x, f.y, f.w, f.h) for f in renpy.display.focus.focus_list if f.widget is w]
+        renpy.display.log.write("%s", "CLIQUE PERDIDO %s: caixa %s, cliques %s" % (alvo, caixas, rw_apl_cliques))
+        return False
+
+    def rw_apl_bordas(obras):
+        """Pontos da folha virada, inclusive os cantos, em que o clique não cai nela."""
+        import math
+        fora = []
+        for oid in obras:
+            w = renpy.get_widget("app_joice", "pagina_obra_" + oid)
+            f = next((f for f in renpy.display.focus.focus_list if f.widget is w), None)
+            if f is None:
+                fora.append((oid, "sem foco", repr(w), [getattr(g.widget, "id", None) or repr(g.widget) for g in renpy.display.focus.focus_list][:14]))
+                continue
+            giro, larg, alta = rw_apl_folha(oid)
+            # O Ren'Py encosta a caixa da folha virada em (0, fita) dentro do botão.
+            a, fita = math.radians(giro), 14 if larg > 100 else 8
+            cx = f.x + (larg * math.cos(a) + alta * abs(math.sin(a))) / 2
+            cy = f.y + fita + (larg * abs(math.sin(a)) + alta * math.cos(a)) / 2
+            for px, py in ((-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)):
+                dx, dy = px * (larg / 2.0 - 3), py * (alta / 2.0 - 3)
+                x, y = cx + dx * math.cos(a) - dy * math.sin(a), cy + dx * math.sin(a) + dy * math.cos(a)
+                # No celular, o que está fora da parte visível da rolagem fica para a outra conferência.
+                if store.rw_apl_app[1] == "celular" and not 356 <= y <= 1036:
+                    continue
+                achado = renpy.display.render.focus_at_point(int(x), int(y))
+                if achado is None or achado.widget is not w:
+                    fora.append((oid, px, py, int(x), int(y), rw_apl_foco(int(x), int(y))))
+        if fora:
+            renpy.display.log.write("%s", "FORA DA FOLHA %r" % fora)
+        return fora
+
+    def rw_apl_folha(oid):
+        """(giro, largura, altura) da folha como a tela a desenha."""
+        mesa = joice_mesa()
+        if store.rw_apl_app[1] == "notebook":
+            m = next(m for m in mesa if m[0] == oid)
+            larg, giro = m[3] * 13 // 12, m[4]
+        else:
+            i = [m[0] for m in mesa[1:]].index(oid)
+            larg, giro = 88 - (i % 3) * 6, (-2, 2, -1.5, 3)[i % 4]
+        borda = 9 if larg > 100 else 6
+        return giro, larg, joice_altura(oid, larg - 2 * borda) + 2 * borda + 3
+
+init 998 python in rw_apl_recusa:
+    # Anda pela cena e recusa o convite quando ele aparece.
+    import store
+    from store import renpy
+    ativo = False
+    NAO = ("Recusar este favor", "Não consigo assumir esse trabalho.")
+
+    def passo():
+        if not ativo or renpy.context()._menu or store._last_say_what == "Depois da cena.":
+            return
+        menu = renpy.get_screen("choice")
+        if menu:
+            itens = [i for i in menu.scope.get("items", ()) if i.action is not None]
+            if itens:
+                renpy.end_interaction(next((i for i in itens if str(i.caption) in NAO), itens[0]).action())
+        elif renpy.get_screen("say"):
+            renpy.end_interaction(True)
+
+    store.config.periodic_callbacks.append(passo)
 
 
 testsuite evo_aplicativos:
@@ -43,6 +153,85 @@ testsuite evo_aplicativos:
 
     after testcase:
         $ persistent.texto_maior = False
+        $ rw_fh_piloto.desligar()
+        $ rw_apl_recusa.ativo = False
+        $ autopiloto.desligar()
+
+    # Aceitar o favor põe o aplicativo no aparelho; recusar deixa tudo como estava.
+    testcase cena_do_favor_apresenta:
+        parameter caso = [("copa", "copa_aterro", "combinar", 3), ("joice", "pagina_joice", "preparar", 3), ("contas", "conta_sopa", "preparar", 4)]
+        parameter aceita = [True, False]
+        $ rw_apl_id, rw_apl_favor, rw_apl_etapa, rw_apl_n = caso
+        python:
+            rw_apps_repor()
+            for cid in AMIGOS_DATA:
+                setattr(store, "contato_" + cid, True)
+            rw_apl_semana(rw_apl_n)
+            joice_conhecida, joice_entrada_semana = True, 1
+            im_local = FAVORES_ETAPA_POI[rw_apl_favor][rw_apl_etapa]
+            im_mostrar_local({"poi": im_local})
+        assert eval rw_apl_tem(rw_apl_id) == (False, False)
+        if eval aceita:
+            $ rw_fh_piloto.ligar(0)
+        else:
+            $ rw_apl_recusa.ativo = True
+        run Call("rw_apl_cena", FAVORES_HISTORIAS[rw_apl_favor]["label"], rw_apl_etapa)
+        pause until eval (_last_say_what or "") == "Depois da cena." timeout 60
+        assert eval rw_apl_ok is aceita and favor_aceito(rw_apl_favor) is aceita
+        assert eval rw_apl_tem(rw_apl_id) == (aceita, aceita)
+        assert eval ((rw_apl_id, "novo") in rw_apps_avisos(cel_rota(), cel_semana())["avisos"]) is aceita
+        assert eval (rw_apl_id in cel_apps()) is aceita
+
+    # O portal é da faculdade: chega com a semana 4 nas três rotas, com ou sem a prova.
+    testcase portal_chega_na_semana_4:
+        parameter rota = [("saude", "script.rpy"), ("startup", "rota_startup.rpy"), ("corporativo", "rota_corporativo.rpy")]
+        parameter aceita = [True, False]
+        python:
+            rw_apps_repor()
+            chosen_job = rota[0]
+            im_iniciar(3)
+            agenda_semana_atual = 3
+            im_local = "campus_sala"
+            im_mostrar_local({"poi": im_local})
+        if eval aceita:
+            $ rw_fh_piloto.ligar(0)
+        else:
+            $ rw_apl_recusa.ativo = True
+        run Call("rw_apl_cena", "favor_historia_prova", "preparar")
+        pause until eval (_last_say_what or "") == "Depois da cena." timeout 60
+        $ rw_fh_piloto.desligar()
+        $ rw_apl_recusa.ativo = False
+        assert eval favor_aceito("prova") is aceita and rw_apl_tem("portal") == (False, False)
+        $ im_semana_atual = 0
+        run Function(renpy.jump, rw_apl_semana4(rota[1]))
+        pause until eval agenda_semana_atual == 4 and renpy.get_screen("say")
+        assert eval cel_rota() == rota[0] and rw_apl_tem("portal") == (True, True)
+        assert eval ("portal", "novo") in rw_apps_avisos(cel_rota(), 4)["avisos"] and "portal" in cel_apps()
+
+    # Quem pede o registro vê a página da Valéria na semana 2. Quem só anota encontra a wiki com a decisão da 3.
+    testcase wiki_chega_conforme_a_escolha:
+        parameter escolha = ["Vamos registrar isso no wiki agora", "Anoto e sigo.", "Me conta como essa regra"]
+        $ rw_apl_pediu = escolha.startswith("Vamos")
+        python:
+            rw_apps_repor()
+            rw_apl_semana(2, "corporativo")
+            # A co_04 abre a semana 2, antes de qualquer tempo livre dela.
+            im_semana_atual, im_feitas = 0, {}
+        assert eval cel_semana() == 2 and rw_apl_tem("wiki") == (False, False)
+        $ autopiloto.ligar("corporativo", "primeira", forcar=(escolha,), mapa="pular")
+        run Call("rw_apl_cena", "co_04_preparacao")
+        pause until eval (_last_say_what or "") == "Depois da cena." timeout 90
+        assert eval co_reg_legado and app_semana() == 2
+        assert eval any(escolha in str(e) for e in autopiloto.ap.escolhas)
+        assert eval rw_apl_tem("wiki") == (rw_apl_pediu, rw_apl_pediu) and wiki_paginas() == (["trg"] if rw_apl_pediu else [])
+        $ agenda_semana_atual = 3
+        $ autopiloto.ligar("corporativo", "primeira", mapa="pular")
+        run Call("rw_apl_cena", "co_11_inspecao")
+        pause until eval (_last_say_what or "") == "Depois da cena." and co_reg_inspecao timeout 90
+        assert eval app_semana() == 3
+        assert eval rw_apl_tem("wiki") == (True, True) and wiki_paginas() == ["trg"]
+        assert eval rw_apps_eventos["wiki_central"] == (2 if rw_apl_pediu else 3)
+        assert eval any("Valéria" in h[1] for h in wiki_historico("trg")) is rw_apl_pediu
 
     testcase copa_no_celular:
         parameter maior = [False, True]
@@ -164,17 +353,24 @@ testsuite evo_aplicativos:
         $ rw_apl_app = ("copa", "notebook")
         run Call("rw_apl_tela")
         pause until screen "app_copa"
+        # A mesa abre na proposta do Tomás. Com hora que não cabe, o Renato não liga.
+        assert eval copa_regua(2) == [960, 990] and copa_faltam() == ["D"]
         click id "copa_app_jogo_0"
-        click id "copa_app_hora_960"
+        click id "copa_app_hora_840"
         pause 0.1
         assert "Cabe um. Falta mudar o outro jogo também."
+        assert not id "copa_app_ligar"
         screenshot rw_insp.cap("copa_notebook_s6", maior)
-        click id "copa_app_jogo_1"
+        # A ordem trocada cabe, mas ninguém confirmou essa: as quatro confirmações caem.
         click id "copa_app_hora_990"
+        click id "copa_app_jogo_1"
+        click id "copa_app_hora_960"
+        pause 0.1
+        assert eval copa_faltam() == ["A", "B", "C", "D"]
         click id "copa_app_ligar"
         click id "copa_app_comparacao_curta"
         pause 0.1
-        assert eval copa_regua(2) == [960, 990] and copa_estado()["recebimentos"]["D"] == "Renato"
+        assert eval copa_regua(2) == [990, 960] and copa_estado()["recebimentos"]["D"] == "Renato"
         assert eval copa_estado()["formato"] == "comparacao_curta" and copa_estado()["publica"] == 1
         assert eval not copa_impedimentos(2)
         screenshot rw_insp.cap("copa_notebook_s6_pronto", maior)
@@ -186,6 +382,61 @@ testsuite evo_aplicativos:
         pause until screen "app_copa"
         assert not id "copa_app_ligar"
         screenshot rw_insp.cap("copa_notebook_s7", maior)
+
+    # O que a pessoa montou no notebook é o que a cena publica. O que não cabe não sai, e a página diz por quê.
+    testcase copa_a_cena_publica_a_tabela_da_mesa:
+        parameter tabela = [(960, 990), (990, 960), (840, 990), (960, 960)]
+        $ rw_apl_cabe = set(tabela) == {960, 990}
+        python:
+            for cid in ("copa_tomas", "copa_danilo", "copa_renato"):
+                setattr(store, "contato_" + cid, True)
+                contacts.add(cid)
+            rw_apl_semana(4)
+            favor_iniciar("copa_aterro")
+            favor_retornar("copa_aterro", "combinar")
+            copa_alterar("politica", "ordem_completos")
+            copa_alterar("botao", "Enviar pedido")
+            copa_ajudar_testes()
+            copa_horario(870, "Tomás")
+            copa_publicar(1, "organização")
+            favor_retornar("copa_aterro", "conferir")
+            rw_apl_semana(6)
+            im_local = "copa_mesa"
+            copa_preparar_revisao()
+            copa_regua_poe(2, 0, tabela[0])
+            copa_regua_poe(2, 1, tabela[1])
+            if rw_apl_cabe:
+                copa_confirmar_recebimento("D", "Renato")
+            else:
+                copa_alterar("esperando", True)
+            copa_alterar("formato", "comparacao_curta")
+        run Call("rw_apl_cena", "copa_encontro_remarcar")
+        advance until screen "copa_site" timeout 60
+        if eval rw_apl_cabe:
+            assert eval not copa_impedimentos(2)
+        else:
+            assert eval "Tem jogo fora da reserva do Tomás, que vai das 16h às 17h." in copa_impedimentos(2) or "Os dois jogos estão na mesma hora, e o campo é um só." in copa_impedimentos(2)
+            assert not id "copa_recebimento"
+            scroll amount 40 id "copa_conteudo"
+            pause 0.1
+            screenshot rw_insp.cap("copa_cena_nao_publica_%d_%d" % tabela)
+        scroll amount 40 id "copa_conteudo"
+        pause 0.1
+        click id "copa_publicar_v2"
+        pause 0.2
+        if eval not rw_apl_cabe:
+            advance until screen "copa_site"
+            assert eval copa_estado()["publica"] == 1
+            # "Resolver comigo" volta para a proposta que cabe.
+            click id "copa_resolver"
+            advance until screen "copa_site"
+            assert eval copa_regua(2) == [960, 990] and not copa_impedimentos(2)
+            scroll amount 40 id "copa_conteudo"
+            pause 0.1
+            click id "copa_publicar_v2"
+        advance until "Depois da cena." timeout 60
+        assert eval copa_estado()["publica"] == 2
+        assert eval copa_segunda_rodada() == (list(tabela) if rw_apl_cabe else [960, 990])
 
     testcase copa_salva_carrega_e_volta:
         $ rw_apl_semana(4)
@@ -218,7 +469,7 @@ testsuite evo_aplicativos:
         screenshot rw_insp.cap("contas_celular_s4", maior)
         click id "contas_aba_copia"
         pause 0.1
-        assert eval contas_total(contas_folha("copia")) == 400
+        assert eval contas_total(contas_folha("copia")) == 40000
         # O celular lança valor e não oferece nenhuma ferramenta de fórmula.
         assert not id "contas_ate_5"
         assert not id "contas_trava"
@@ -239,7 +490,7 @@ testsuite evo_aplicativos:
         screenshot rw_insp.cap("contas_celular_teclado", maior)
         click id "contas_lancar"
         pause 0.1
-        assert eval contas_folha("copia")["v"][2] == "60 reais" and contas_total(contas_folha("copia")) == 340
+        assert eval contas_folha("copia")["v"][2] == "60 reais" and contas_total(contas_folha("copia")) == 34000
         assert eval contas_folha("vale")["v"][2] == "60"
         screenshot rw_insp.cap("contas_celular_reais", maior)
         keysym "K_ESCAPE"
@@ -286,8 +537,12 @@ testsuite evo_aplicativos:
         pause 0.1
         click id "contas_cima"
         pause 0.1
-        assert eval contas_cada(contas_folha("copia")) == "60" and contas_total(contas_folha("copia")) == 400
+        assert eval contas_cada(contas_folha("copia")) == "60" and contas_total(contas_folha("copia")) == 40000
         click id "contas_cima"
+        click id "contas_B9"
+        pause 0.1
+        # A regra de terça só existe depois da visita em que eles combinam.
+        assert not id "contas_regra"
         click id "contas_B7"
         click id "contas_ate_6"
         pause 0.1
@@ -310,7 +565,7 @@ testsuite evo_aplicativos:
         click id "contas_tecla_reais"
         click id "contas_lancar"
         pause 0.1
-        assert eval contas_total(contas_folha("copia")) == 420
+        assert eval contas_total(contas_folha("copia")) == 42000
         screenshot rw_insp.cap("contas_notebook_reais", maior)
         $ rw_apl_semana(6)
         $ favor_retornar("conta_sopa", "retorno")
@@ -321,6 +576,23 @@ testsuite evo_aplicativos:
         run Call("rw_apl_tela")
         pause until screen "app_contas"
         screenshot rw_insp.cap("contas_notebook_leia", maior)
+        click id "contas_aba_copia"
+        click id "contas_B9"
+        pause 0.1
+        assert id "contas_regra"
+        # O valor que não cabe é recusado com o motivo, e o maior que cabe não encolhe a letra.
+        click id "contas_trava"
+        click id "contas_B2"
+        python:
+            contas_lanca("B2", "999999999999")
+            renpy.restart_interaction()
+        pause 0.1
+        assert "Não coube: o valor vai até 99999,99, com até dois números depois da vírgula."
+        python:
+            contas_lanca("B2", "99999,99")
+            renpy.restart_interaction()
+        pause 0.1
+        screenshot rw_insp.cap("contas_notebook_limite", maior)
 
     testcase contas_salva_carrega_e_volta:
         $ rw_apl_semana(4)
@@ -391,6 +663,43 @@ testsuite evo_aplicativos:
         keysym "K_ESCAPE"
         pause until not screen "app_portal"
 
+    # Salvar e carregar com o aplicativo aberto devolve a mesma partida e a mesma tela.
+    testcase portal_e_wiki_salvam_e_carregam:
+        parameter caso = [("portal", "celular"), ("portal", "notebook"), ("wiki", "celular"), ("wiki", "notebook")]
+        $ rw_apl_semana(8, "corporativo")
+        $ rede_convite = "contado"
+        $ portal_senha = None
+        $ wiki_feito = []
+        $ mentoria_passos = {}
+        $ rw_apps_eventos = {"wiki_central": 2, "portal_aluno": 4}
+        $ co_reg_inspecao = True
+        advance until "Depois da parada."
+        $ rw_apl_app = caso
+        run Call("rw_apl_tela")
+        pause until screen ("app_" + caso[0])
+        if eval caso[0] == "portal":
+            run Function(ui_manter_tela, portal_trocar, "frase")
+        else:
+            run Function(ui_manter_tela, wiki_completa, "data")
+        pause 0.1
+        run FileSave("evo_aberto", confirm=False)
+        $ portal_senha = None
+        $ wiki_feito = []
+        run FileLoad("evo_aberto", confirm=False)
+        pause until screen ("app_" + caso[0])
+        assert eval (portal_senha, wiki_feito) == (("frase", []) if caso[0] == "portal" else (None, ["data"]))
+        if eval caso[0] == "portal":
+            click id "portal_pag_senha"
+            pause 0.1
+            assert eval portal_roubo()
+        else:
+            click id "wiki_aba_hist"
+            pause 0.1
+            assert eval wiki_historico("trg")[0][0] == "semana 6"
+        keysym "K_ESCAPE"
+        pause until not screen ("app_" + caso[0])
+        run FileDelete("evo_aberto", confirm=False)
+
     testcase joice_nas_quatro_fases:
         parameter caso = [("celular", False), ("celular", True), ("notebook", False), ("notebook", True)]
         $ rw_apl_onde, rw_apl_maior = caso
@@ -418,8 +727,17 @@ testsuite evo_aplicativos:
         pause until screen "app_joice"
         assert eval len(joice_mesa()) == 9
         screenshot rw_insp.cap("joice_s8_" + rw_apl_onde, rw_apl_maior)
+        if eval rw_apl_onde == "notebook":
+            assert eval rw_apl_bordas([m[0] for m in joice_mesa()]) == []
+        else:
+            # No celular, a primeira folha da mesa é a que está aberta em cima, sem botão.
+            scroll amount 20 id "joice_rolagem"
+            pause 0.1
+            assert eval rw_apl_bordas([m[0] for m in joice_mesa()[1:]]) == []
+        $ rw_apl_espia()
         click id "pagina_obra_girassol"
         pause 0.1
+        assert eval renpy.get_screen("app_joice").scope["ob"] == "girassol" or rw_apl_relata("pagina_obra_girassol")
         click id "joice_copiar"
         pause 0.1
         assert id "joice_copiado"
@@ -457,6 +775,8 @@ testsuite evo_aplicativos:
         $ rw_apl_app = ("tocador", "celular")
         run Call("rw_apl_tela")
         pause until screen "app_tocador"
+        # Enquanto o canal não confirma o começo, a linha espera; depois, toca. Nunca diz o contrário do rodapé.
+        assert eval all((tocador_som(k) == "tocando") == (rw_player_inicio_confirmado() == RW_AUDIO_ASSETS["music"][k]) for k in rw_player_faixas())
         screenshot rw_insp.cap("tocador_lista", maior)
         click id "tocador_faixa_joice_media"
         pause 0.1
@@ -495,15 +815,55 @@ testsuite evo_aplicativos:
         pause 0.1
         screenshot rw_insp.cap("vagas_lendo_" + rw_apl_onde, rw_apl_maior)
         assert not id "vagas_recomecar"
-        $ epi_vaga = {"rota": "corporativo"}
+        if eval rw_apl_maior and rw_apl_onde == "notebook":
+            # O cartaz aberto rola pelo teclado até o fim, e a seta ainda anda no texto.
+            assert eval rw_apl_rola("vaga_texto_vagas_ler_corporativo") == 0
+            keysym "K_DOWN"
+            pause 0.1
+            assert eval rw_apl_rola("vaga_texto_vagas_ler_corporativo") > 0
+            keysym "K_PAGEDOWN" repeat 6
+            pause 0.1
+            assert eval rw_apl_rola("vaga_texto_vagas_ler_corporativo") == 1
+            screenshot rw_insp.cap("vagas_fim_do_texto", rw_apl_maior)
+            keysym "K_PAGEUP" repeat 6
+            pause 0.1
+            assert eval rw_apl_rola("vaga_texto_vagas_ler_corporativo") == 0
+        keysym "K_ESCAPE"
+        pause until not screen "app_vagas"
+
+        # O fim de verdade: a história define a outra vaga depois que a luz do quarto apaga.
         $ rw_apl_semana(8, "startup")
+        $ im_semana_atual = 0
         $ rw_apl_app = ("vagas", rw_apl_onde)
+        $ namoro_estado = None
+        $ joice_conhecida = False
+        run Jump("scene_epilogo_conquistas_final")
+        advance until screen "choice" timeout 60
+        if eval fd_carreira == "correcao":
+            click "Agradecer e guardar o plano"
+        else:
+            click "Aceitar na hora"
+        advance until screen "resumo_rota" timeout 60
+        run Return()
+        advance until screen "epilogo_quarto" timeout 60
+        assert eval epi_vaga is None and vagas_epilogo()
+        click id "epi_luz"
+        advance until "No escuro, o celular acende uma vez. É o portal de vagas." timeout 60
         run Call("rw_apl_tela")
-        pause 0.1
-        assert eval vagas_epilogo()
-        if eval rw_apl_onde == "notebook":
-            assert id "vagas_recomecar"
+        pause until screen "app_vagas"
+        assert eval epi_vaga["rota"] == "corporativo"
         screenshot rw_insp.cap("vagas_fim_" + rw_apl_onde, rw_apl_maior)
+        if eval rw_apl_onde == "notebook":
+            assert not id "vagas_recomecar"
+            click id "vagas_perguntar"
+            pause 0.1
+            assert id "vagas_recomecar"
+            assert eval renpy.get_widget("app_vagas", "vagas_rodape").text[0].startswith("O que você não salvou se perde.")
+            screenshot rw_insp.cap("vagas_aviso_" + rw_apl_onde, rw_apl_maior)
+            click id "vagas_salvar"
+            pause until screen "save"
+            keysym "K_ESCAPE"
+            pause until screen "app_vagas"
         keysym "K_ESCAPE"
         pause until not screen "app_vagas"
         $ persistent.rw_finais = None
@@ -535,6 +895,7 @@ testsuite evo_aplicativos:
         $ co_reg_inspecao = False
         $ co_homenagem_jorge = ""
         $ co_conq_memoria = False
+        $ rw_apps_eventos = {"wiki_central": 2}
         $ rw_apl_semana(2, "corporativo")
         assert eval wiki_paginas() == ["trg"] and not wiki_decidida()
         $ rw_apl_semana(3, "corporativo")
@@ -542,7 +903,7 @@ testsuite evo_aplicativos:
         $ rw_apl_app = ("wiki", rw_apl_onde)
         run Call("rw_apl_tela")
         pause until screen "app_wiki"
-        assert eval wiki_falta("trg") and wiki_conversa("trg")[1] == "Falta a data da decisão."
+        assert eval wiki_falta("trg") and wiki_conversa("trg")[1] == "A data está no documento da exceção. Só faltou copiar para esta página."
         screenshot rw_insp.cap("wiki_s3_" + rw_apl_onde, rw_apl_maior)
         if eval rw_apl_onde == "notebook":
             click id "wiki_completa_data"
@@ -550,6 +911,12 @@ testsuite evo_aplicativos:
             assert eval wiki_feito == ["data"] and not wiki_falta("trg")
         else:
             assert not id "wiki_completa_data"
+        scroll amount 20 id "wiki_rolagem"
+        pause 0.1
+        click id "wiki_chamado"
+        pause 0.1
+        assert "Proposta: como o chamado vai ficar"
+        screenshot rw_insp.cap("wiki_proposta_" + rw_apl_onde, rw_apl_maior)
         click id "wiki_aba_hist"
         pause 0.1
         screenshot rw_insp.cap("wiki_historico_" + rw_apl_onde, rw_apl_maior)

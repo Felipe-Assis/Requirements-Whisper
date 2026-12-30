@@ -27,8 +27,8 @@ init python:
     )
 
     def portal_roubo():
-        """O aviso sai depois da noite em que o Rafa pediu ajuda."""
-        return store.rede_convite is not None
+        """O aviso sai no dia seguinte à noite em que o Rafa pediu ajuda, a última da semana 7 (rede.rpy)."""
+        return store.rede_convite is not None and app_semana() >= 8
 
     def portal_avisos():
         """(id, data, título, texto), o mais novo primeiro."""

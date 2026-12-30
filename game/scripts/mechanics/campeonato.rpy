@@ -139,7 +139,7 @@ screen copa_site(etapa="consulta", aba_inicial="Inscrições", em_cena=True):
                             if site["revisao"]:
                                 if site["formato"] == "contexto_resumo":
                                     text _("A manutenção mudou a reserva. Tomás confirmou outra janela; Renato está conferindo a ciência dos times.") style "nb_documento_texto" size tam
-                                text _("Rodada 2 · v1: 14h / 14h30 → v2: 16h / 16h30") style "nb_documento_titulo" size tam
+                                text (_("Rodada 2 · v1: 14h / 14h30 → v2: {a} / {b}").format(a=copa_hora(copa_segunda_rodada()[0]), b=copa_hora(copa_segunda_rodada()[1]))) id "copa_v2_horarios" style "nb_documento_titulo" size tam
                                 text _("Motivo: manutenção. Campo confirmado por Tomás. Renato confirma a ciência de cada time; ciência não é presença.") style "nb_documento_texto" size tam
                                 for time in "ABCD":
                                     $ recebido = site["recebimentos"].get(time, "pendente")
@@ -147,9 +147,14 @@ screen copa_site(etapa="consulta", aba_inicial="Inscrições", em_cena=True):
                             if etapa == "remarcar" and versao == 1:
                                 # As duas versões no celular de Renato; os botões de formato ficam embaixo de cada uma.
                                 use copa_aviso_celulares(site["formato"], tam)
-                                textbutton _("Conferir com Renato pelo canal do time") style "nb_botao" text_size tam action Return(("recebimento", aba))
+                                if copa_regua_erros(2):
+                                    # Com horário que não cabe, ninguém liga nem publica: primeiro a tabela.
+                                    textbutton _("Voltar para 16h e 16h30, a proposta do Tomás") id "copa_regua_volta" style "nb_botao" text_size tam action Function(ui_manter_tela, copa_regua_volta)
+                                else:
+                                    textbutton _("Conferir com Renato pelo canal do time") id "copa_recebimento" style "nb_botao" text_size tam action Return(("recebimento", aba))
                                 textbutton _("Aguardar resposta e guardar proposta") style "nb_botao" text_size tam action Return(("aguardar", aba))
-                                textbutton _("Deixar Renato concluir a confirmação") style "nb_botao" text_size tam action Return(("delegar", aba))
+                                if not copa_regua_erros(2):
+                                    textbutton _("Deixar Renato concluir a confirmação") style "nb_botao" text_size tam action Return(("delegar", aba))
                                 textbutton _("Publicar revisão pela organização") id "copa_publicar_v2" style "nb_botao" text_size tam action Return(("publicar", 2))
                                 for motivo in copa_impedimentos(2):
                                     text motivo style "nb_documento_texto" size tam substitute False
@@ -169,7 +174,7 @@ screen copa_site(etapa="consulta", aba_inicial="Inscrições", em_cena=True):
                         style "nb_botao"
                         text_size tam
                         alt _("Mostra uma solução e resolve este desafio para você continuar.")
-                        action Return(("revisao" if etapa == "conferir" else "delegar", aba))
+                        action [If(etapa == "remarcar" and copa_regua_erros(2), Function(copa_regua_volta)), Return(("revisao" if etapa == "conferir" else "delegar", aba))]
                 textbutton (_("Voltar") if etapa == "consulta" else _("Guardar rascunho e sair")):
                     id "copa_guardar"
                     style "nb_botao"
@@ -220,7 +225,11 @@ init python:
         if versao == 2:
             return _("Mudou das 14h para as 16h"), _("A manutenção pediu o campo mais cedo. Os quatro times já sabem.")
         if copa_app_aberta(semana):
-            falta = copa_estado()["recebimentos"].get("D", "pendente") == "pendente"
+            falta = copa_faltam()
+            if copa_regua_erros(2):
+                return _("Só a organização vê"), _("A manutenção pediu o campo das 14h. Os horários novos ainda não cabem na reserva.")
+            if len(falta) == 4:
+                return _("Só a organização vê"), _("A manutenção pediu o campo das 14h. A ordem dos jogos mudou, e falta avisar os quatro times.")
             return _("Só a organização vê"), (_("A manutenção pediu o campo das 14h. Três times toparam as 16h. Falta o Palmeiras.") if falta
                                               else _("A manutenção pediu o campo das 14h. Os quatro times toparam as 16h. Falta publicar."))
         if semana == 6:
@@ -272,7 +281,7 @@ screen copa_confirmacoes(fundo, larg):
                     text ("✓✓" if sabe else "…") style "app_t" size 26 bold True color ("#ffffff" if sabe else "#f4c83a") yalign .5 min_width 40 at app_aperta(.8)
                     vbox:
                         text COPA_TIMES[t] style "app_t" size app_tam(22) bold True color "#ffffff" layout "nobreak" at app_aperta(.86 if texto_maior_ativo() else 1)
-                        text (_("confirmou") if sabe else _("sem resposta")) style "app_t" size app_tam(22) color "#d5e8db" layout "nobreak" at app_aperta(.92)
+                        text (_("confirmou") if sabe else _("falta avisar") if t in (copa_estado().get("ciencia") or {}) else _("sem resposta")) style "app_t" size app_tam(22) color "#d5e8db" layout "nobreak" at app_aperta(.92)
 
 screen copa_cartao(titulo, ao_lado=None):
     frame:
@@ -494,8 +503,8 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
                             hbox:
                                 spacing 10
                                 for h in ((840, 870, 960, 990) if rodada == 2 else (840, 870, 900)):
-                                    use app_botao(copa_hora(h), Function(ui_manter_tela, copa_regua_poe, rodada, sel, h), "copa_app_hora_%d" % h, fundo=("#ffffff" if regua[sel] == h else "#143f27"), letra=("#143f27" if regua[sel] == h else "#ffffff"), foco="#f4c83a", larg=150, sel=(regua[sel] == h), t=27)
-                        if ligou and rodada == 2:
+                                    use app_botao(copa_hora(h), [Function(ui_manter_tela, copa_regua_poe, rodada, sel, h), SetScreenVariable("ligou", False)], "copa_app_hora_%d" % h, fundo=("#ffffff" if regua[sel] == h else "#143f27"), letra=("#143f27" if regua[sel] == h else "#ffffff"), foco="#f4c83a", larg=150, sel=(regua[sel] == h), t=27)
+                        if ligou and rodada == 2 and not copa_faltam():
                             $ quem, fala = "copa_renato", _("Falei com a pessoa responsável. Leu os dois horários de volta para mim. Agora posso marcar que recebeu.")
                         else:
                             $ quem, fala = copa_regua_fala(rodada)
@@ -530,7 +539,7 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
                     if mexe and rodada == 2:
                         use copa_secao(_("Quem já sabe da hora nova"))
                         use copa_confirmacoes("#1d5b37", 264)
-                        if site["recebimentos"].get("D", "pendente") == "pendente":
+                        if copa_faltam() and not erros:
                             use app_botao(_("Pedir ao Renato para ligar"), [Function(ui_manter_tela, copa_confirmar_recebimento, "D", "Renato"), SetScreenVariable("ligou", True)], "copa_app_ligar", letra="#143f27", foco="#f4c83a", t=23)
                         use copa_secao(_("O que essa mudança derruba"))
                         use copa_item(_("Reserva das 14h"), _("Ficou com a manutenção"), True, True)
@@ -550,7 +559,8 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
                                 text next(f[2] for f in COPA_FORMATOS if f[0] == site["formato"]) id "copa_app_aviso" style "app_t" size app_tam(23) color "#1c1a08"
                         use copa_secao(_("Antes de publicar"))
                         use copa_item(_("Um jogo por vez, na reserva"), _("Certo") if not erros else _("Falta acertar os horários"), not erros)
-                        use copa_item(_("Os quatro times sabem"), _("Certo") if site["recebimentos"].get("D", "pendente") != "pendente" else _("Falta o Palmeiras"), site["recebimentos"].get("D", "pendente") != "pendente")
+                        $ faltam = copa_faltam()
+                        use copa_item(_("Os quatro times sabem"), _("Certo") if not faltam else _("Falta o Palmeiras") if faltam == ["D"] else _("Falta avisar os quatro"), not faltam)
                         use copa_item(_("O começo do aviso"), _("Certo") if site["formato"] else _("Falta escolher"), bool(site["formato"]))
                         $ pronto = not erros and not copa_impedimentos(2)
                         text (_("Está tudo certo. O Renato publica com vocês três na mesa do Aterro, até sábado.") if pronto else _("A página pública não mudou. Por enquanto vale a primeira tabela.")) id "copa_app_pronto" style "app_t" size app_tam(23) bold pronto color "#ffffff"

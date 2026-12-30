@@ -113,6 +113,7 @@ label copa_encontro_combinar:
     copa_renato "Na próxima a gente tenta quebrar a tabela! Com dado inventado, claro. Os times agradecem."
     $ favor_entregar("copa_aterro", "copa_casos")
     $ favor_retornar("copa_aterro", "combinar")
+    $ rw_app_apresentar("combinar_copa", cel_rota(), cel_semana())
     "{i}O notebook guarda ‘Acordos da copa — rascunho’. O público ainda vê inscrições em preparação. A conferência fica para outro dia.{/i}"
     return True
 

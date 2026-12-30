@@ -1514,28 +1514,28 @@
     "text": "O queijo! Coitado, era inocente esse tempo todo. Quinta ele volta, e eu ainda peço desculpa.",
     "reaction": "risada_contida",
     "reason": "Festeja a volta do queijo.",
-    "source": "game/story/favores/18_conta_sopa.rpy:754"
+    "source": "game/story/favores/18_conta_sopa.rpy:755"
   },
   {
     "character": "favor_guto",
     "text": "Ela reclamou! Olha, ficou vermelha! Que orgulho!",
     "reaction": "risada_curta",
     "reason": "Festeja o aviso da planilha.",
-    "source": "game/story/favores/18_conta_sopa.rpy:733"
+    "source": "game/story/favores/18_conta_sopa.rpy:734"
   },
   {
     "character": "joice",
     "text": "E você? Tem alguém pra quem você tá devendo uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:845"
+    "source": "game/story/favores/18_conta_sopa.rpy:846"
   },
   {
     "character": "npc_roommate",
     "text": "Ué, o que é que tem de errado? Tá em português!",
     "reaction": "duvida",
     "reason": "Rafa não vê o problema.",
-    "source": "game/story/favores/18_conta_sopa.rpy:670"
+    "source": "game/story/favores/18_conta_sopa.rpy:671"
   },
   {
     "character": "favor_lia",
@@ -1549,21 +1549,21 @@
     "text": "Se tá escrito, ninguém vem me perguntar. Gostei!",
     "reaction": "concordancia",
     "reason": "Aprova a regra escrita.",
-    "source": "game/story/favores/18_conta_sopa.rpy:820"
+    "source": "game/story/favores/18_conta_sopa.rpy:821"
   },
   {
     "character": "favor_lia",
     "text": "E você? Tem alguém esperando uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:857"
+    "source": "game/story/favores/18_conta_sopa.rpy:858"
   },
   {
     "character": "joice",
     "text": "Quebrar de propósito e ninguém briga? Quero ver! Você testa com jeito ou com raiva?",
     "reaction": "risadinha",
     "reason": "Topa a brincadeira na hora.",
-    "source": "game/story/favores/18_conta_sopa.rpy:706"
+    "source": "game/story/favores/18_conta_sopa.rpy:707"
   },
   {
     "character": "joice",

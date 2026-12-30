@@ -43,8 +43,11 @@ init python:
         menor = min(w, h)
         return app_redondo(Transform(arquivo, crop=((w - menor) // 2, 0, menor, menor), xysize=(lado, lado)), lado)
 
+# A letra de dentro do celular e do notebook. Para trocar, basta esta linha.
+define gui.aparelho_text_font = gui.interface_text_font
+
 style app_t is _text:
-    font gui.interface_text_font
+    font gui.aparelho_text_font
     size 25
     color "#1d2a30"
     layout "tex"
@@ -53,6 +56,24 @@ style app_b is _button:
     padding (18, 12)
     margin (0, 0)
     focus_mask None
+
+# Os estilos do caderno, com a letra do aparelho.
+style app_nb_titulo is nb_titulo:
+    font gui.aparelho_text_font
+
+style app_nb_texto is nb_texto:
+    font gui.aparelho_text_font
+
+style app_nb_secao is nb_secao:
+    font gui.aparelho_text_font
+
+style app_nb_dica is nb_dica:
+    font gui.aparelho_text_font
+
+style app_nb_botao is nb_botao
+
+style app_nb_botao_text is nb_botao_text:
+    font gui.aparelho_text_font
 
 style app_vscrollbar is nb_vscrollbar:
     xsize 10

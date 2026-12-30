@@ -756,7 +756,7 @@ init python:
          ("cogumelos", 800, 30, 192, 2), ("girassol", 420, 318, 226, -2), ("cerejas", 676, 298, 160, 2),
          ("bruxa_lua", 858, 350, 136, -2), ("moda_colete", 116, 590, 124, 2), ("moda_jaqueta", 690, 576, 120, -3)),
     )
-    JOICE_PODE = ((_("Mandar o link?"), _("Pode sempre.")), (_("Repostar?"), _("Pode, com o meu nome.")),
+    JOICE_PODE = ((_("Ver e mandar o link?"), _("Pode sempre.")), (_("Repostar?"), _("Pode, com o meu nome.")),
                   (_("Estampar ou vender cópia?"), _("Me pergunte antes.")), (_("Treinar gerador de imagem?"), _("Não.")))
     JOICE_ROBO = (("copia", _("Quanto custa uma cópia?"), _("R$ 40, pronta em até 5 dias.")),
                   ("gente", _("Quem desenha é gente ou é IA?"), _("Eu sou robô. O desenho é de Joice, feito à mão.")),
@@ -779,23 +779,44 @@ init python:
         w, h = renpy.image_size(pagina_obra(oid))
         return largura * h // w
 
-# Uma folha com fita. O botão inteiro gira com ela.
+init python:
+    import math
+
+    def joice_caixa(larg, alta, giro):
+        """O tamanho da caixa reta em volta da folha virada."""
+        s, c = abs(math.sin(math.radians(giro))), math.cos(math.radians(giro))
+        return larg * c + alta * s, larg * s + alta * c
+
+# Uma folha com fita. Só o desenho gira, dentro de uma caixa reta que o contém inteiro. O clique segue a
+# folha virada até a borda (focus_mask), porque as caixas de duas folhas vizinhas se cruzam.
 screen joice_folha(oid, x, y, larg, giro, acao, sel=False, prefixo="pagina_obra_"):
     $ borda = 9 if larg > 100 else 6
     $ alta = joice_altura(oid, larg - 2 * borda)
+    $ total = alta + 2 * borda + 3
+    $ caixa = joice_caixa(larg, total, giro)
+    $ fita = 14 if larg > 100 else 8
     button:
         style "app_b"
         id (prefixo + oid)
-        pos (x, y)
-        padding (borda, borda, borda, borda + 3)
-        xysize (larg, alta + 2 * borda + 3)
-        background Solid("#ffffff")
-        hover_background app_fundo("#ffd45e", "#ffffff", "#1b1512")
+        pos (x, y - fita)
+        padding (0, 0)
+        xysize (int(caixa[0]) + 1, int(caixa[1]) + 1 + fita)
+        background None
+        focus_mask True
         action acao
         alt (__(joice_obra(oid)[2]) + ". " + __(joice_descricao(oid)) + (" " + __("Escolhido") if sel else ""))
-        at Transform(rotate=giro, rotate_pad=False, subpixel=True)
-        add Transform(pagina_obra(oid), xysize=(larg - 2 * borda, alta))
-        add Solid("#f1e6b9d9") xysize (int(larg * .42), 28 if larg > 100 else 16) xalign .5 ypos (-borda - (14 if larg > 100 else 8)) xoffset 0
+        fixed:
+            pos (0, fita)
+            xysize (larg, total)
+            at Transform(rotate=giro, rotate_pad=False, subpixel=True)
+            frame:
+                style "empty"
+                padding (borda, borda, borda, borda + 3)
+                xysize (larg, total)
+                background Solid("#ffffff")
+                hover_background app_fundo("#ffd45e", "#ffffff", "#1b1512")
+                add Transform(pagina_obra(oid), xysize=(larg - 2 * borda, alta))
+            add Solid("#f1e6b9d9") xysize (int(larg * .42), 28 if larg > 100 else 16) xalign .5 ypos -fita
 
 screen joice_titulo(cel):
     frame:
@@ -918,6 +939,7 @@ screen joice_celular(ob, aba, copiou, robo):
     $ mesa = joice_mesa()
     $ grande = ob if ob in [m[0] for m in mesa] else mesa[0][0] if mesa else None
     vbox:
+        ysize 858
         use joice_titulo(True)
         hbox:
             for k, nome in (("desenhos", _("Desenhos")), ("pode", _("O que pode"))):
@@ -932,7 +954,8 @@ screen joice_celular(ob, aba, copiou, robo):
                     text nome style "app_t" size app_tam(24) bold (aba == k) color "#241a14" align (.5, .4)
         viewport:
             id "joice_rolagem"
-            xysize (612, 726)
+            xsize 612
+            yfill True
             mousewheel True
             draggable True
             pagekeys True
@@ -944,7 +967,7 @@ screen joice_celular(ob, aba, copiou, robo):
                     style "empty"
                     background Solid("#ffffff")
                     padding (26, 20, 26, 30)
-                    yminimum 726
+                    yminimum 858
                     vbox:
                         xsize 550
                         spacing 13
@@ -975,8 +998,9 @@ screen joice_celular(ob, aba, copiou, robo):
                                 text _("Desenho de Joice") style "app_t" size app_tam(22) bold True color "#241a14"
                                 use joice_copiar(grande, copiou, 262)
                         $ outros = [m for m in mesa if m[0] != grande]
+                        # Tocar numa folha de baixo volta ao topo, onde ela abre.
                         for i, m in enumerate(outros):
-                            use joice_folha(m[0], 26 + (i % 5) * 114, (720 if texto_maior_ativo() else 470) + (i // 5) * 145, 88 - (i % 3) * 6, (-2, 2, -1.5, 3)[i % 4], [SetScreenVariable("ob", m[0]), SetScreenVariable("copiou", None)])
+                            use joice_folha(m[0], 26 + (i % 5) * 114, (720 if texto_maior_ativo() else 470) + (i // 5) * 145, 88 - (i % 3) * 6, (-2, 2, -1.5, 3)[i % 4], [SetScreenVariable("ob", m[0]), SetScreenVariable("copiou", None), Scroll("joice_rolagem", "vertical decrease", amount=1000)])
 
 # Chamada pela história e pelo caderno: fechar devolve a conversa, e o ateliê é outra tela dela.
 screen pagina_joice():

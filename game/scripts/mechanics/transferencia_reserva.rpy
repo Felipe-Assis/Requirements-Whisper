@@ -133,7 +133,7 @@ screen st_reserva_tela():
                     xsize 1160
                     text _("Agenda da sala de teste") style "nb_titulo"
                     text _("Amostra fictícia. Nada aqui muda a sua agenda, o caderno ou a entrega.") style "nb_dica" size 26
-                textbutton _("Ideias da aula"):
+                textbutton _("Material de apoio"):
                     style "miudo_botao"
                     text_size 24
                     id "st_reserva_universidade"

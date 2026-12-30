@@ -52,6 +52,9 @@ init 998 python in rw_fh_piloto:
     def passo():
         if not estado.ativo or renpy.context()._menu:
             return
+        # O teste para aqui e confere a etapa; quem avança é ele.
+        if store._last_say_what == "Depois da cena.":
+            return
         estado.passos += 1
         if estado.passos > 1200:
             estado.ativo = False
