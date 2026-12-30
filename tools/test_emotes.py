@@ -2,6 +2,7 @@
 import collections
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -47,6 +48,14 @@ class EmoteRegistryTests(unittest.TestCase):
                 else:
                     self.assertIn(moment["character"], visible_at(relative, line))
                 self.assertTrue(moment["reason"].strip())
+
+    def test_nome_alegre_nao_mostra_cara_pensativa_ou_seria(self):
+        errados = []
+        for arquivo in (ROOT / "game").rglob("*.rpy"):
+            for nome, imagem in re.findall(r'^\s*image ([\w ]+?) *= [^"\n]*"(images/[^"]+)"', arquivo.read_text(encoding="utf-8"), re.M):
+                if re.search(r"(positive|enthusiastic)$", nome) and re.search(r"thinking|serious", Path(imagem).stem):
+                    errados.append("%s -> %s" % (nome, imagem))
+        self.assertEqual(errados, [])
 
     def test_distribution_covers_routes_and_joice_without_flooding(self):
         groups = collections.Counter()

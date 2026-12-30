@@ -216,7 +216,7 @@ label scene_20_deploy_final:
     show developer_coding neutral at sa_lugar(left_zoom, 640, 0.58)
     show developer_test positive at sa_lugar(center_zoom, 880, 0.52)
     show developer_ai positive at sa_lugar(center_zoom, 1110, 0.56)
-    show developer_management thinking at sa_lugar(left_zoom, 340, 0.78)
+    show developer_management positive at sa_lugar(left_zoom, 340, 0.78)
     show developer_quality positive at sa_lugar(right_zoom, 1450, 0.76)
     $ cam25_foco(0.5, 0.36, 1.18, t=0)
     with corte_com_gente

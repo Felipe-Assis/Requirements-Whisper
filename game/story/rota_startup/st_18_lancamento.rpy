@@ -472,7 +472,7 @@ label st_18_foto:
     hide st_ceo
     with dissolve
     show st_mentora neutral at st_lugar("lado")
-    show st_ceo positive at st_lugar("perto")
+    show st_ceo base_positive at st_lugar("perto")
     with dissolve
     $ cam25_sai(1.0)
     st_ceo "Ninguém vai embora sem foto. Meu celular fica ali na cadeira, disparando sozinho."
