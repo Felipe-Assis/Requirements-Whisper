@@ -15,7 +15,7 @@
  
      # Recebe uma mensagem de developer_quality sugerindo revisão futura
 -    play sound "audio/effects/cell_vibration.ogg"
-+    $ rw_audio_sfx("cell_vibration_message", .708)
++    $ rw_audio_sfx("cell_vibration_message", 1.0)
      show developer_quality portrait at retrato_remoto
      developer_quality "(mensagem pelo chat) Assim que terminar, me manda esses casos de uso! Vou revisar antes de documentarmos tudo oficialmente. Ah, capriche nos fluxos alternativos e exceções!"
 +    stop sound fadeout .015
@@ -33,7 +33,7 @@
  
      # Pequena interrupção casual
 -    play sound "audio/effects/cell_vibration.ogg"
-+    $ rw_audio_sfx("cell_vibration_message", .708)
++    $ rw_audio_sfx("cell_vibration_message", 1.0)
      show developer_quality portrait at retrato_remoto
      developer_quality "(mensagem no chat) Se precisarem de revisão de documentação técnica, me avisem! Quero ver esses diagramas bem feitos!"
 +    stop sound fadeout .015
@@ -45,7 +45,7 @@
      show developer_security thinking
      developer_security "Um dia comum. Log, café, mais log."
 -    play sound "audio/effects/cell_vibration.ogg"
-+    $ rw_audio_sfx("cell_vibration_message", .708)
++    $ rw_audio_sfx("cell_vibration_message", 1.0)
      "{i}O celular dele vibra em cima da mesa. Ele vira a tela para baixo rápido, mas não tão rápido.{/i}"
 +    stop sound fadeout .015
      "{i}Deu para ler: \"Parabéns, filho. Vem jantar?\"{/i}"
@@ -56,7 +56,7 @@
      $ corp_foco(0.60, 1.12, t=0, desfoque=0)
      with corp_corte
 -    play sound "audio/effects/cell_vibration.ogg"
-+    $ rw_audio_sfx("cell_vibration_message", .708)
++    $ rw_audio_sfx("cell_vibration_message", 1.0)
      $ corp_foco("co_legado", 1.10, t=3.5)
      "{i}O grupo da equipe vibra. É um áudio da [NOME_CO_SUPERVISORA]: a central inteira cantando parabéns, desafinada, com o barulho dos headsets ao fundo.{/i}"
 +    stop sound fadeout .015

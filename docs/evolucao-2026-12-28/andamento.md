@@ -14,7 +14,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | T04 | Carregar que explica | Base pronta | tela na 1B |
 | T05 | Onde eu parei | Base pronta | tela na 1B |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
-| J10 | Toque na palavra difícil | Sendo feito | ligar às falas |
+| J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |
 | P06 | Placas, cartazes e papéis | No jogo | folhas da prova na 1C |
 | P09 | Oito respostas na tela | Sendo feito | 1D, 2A e 3D; vibração e foto na 1G |
 
