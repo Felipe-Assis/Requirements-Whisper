@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-30 11:13 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | até 834d1438 | Onda 0 fechada (0A, 0B e 0C) e enviada ao GitHub, ramo main, com a autorização dada em 29/12. Nove partidas iguais à base em decisões e amizades, oito suítes e lint limpos; `rotas` estourou o limite de 5 s uma vez com a máquina cheia e passou três vezes seguidas depois.
 2026-12-30 10:48 -03 | Claude Code (coordenação) e estudos da rodada 12 | GPT-6.3-Astra High, Claude Opus 5.6 High e Claude Sonnet 5.6 (personas simuladas) | — | este commit | Main local, sem push: página de planejamento sobre luz, profundidade, ferramentas 3D, emotes, sons e engajamento. Nada aplicado ao jogo.
 2026-12-30 10:48 -03 | Claude Code (coordenação) e frente 0C | GPT-6.3-Astra High; revisão Claude Opus 5.6 High e coordenação | — | 032aba8f, 80633f94, 02d3f6c5 | Main local, sem push: saída pelo X sempre guarda a partida e o trecho refeito vai para o primeiro salvamento automático. 47/47 nas suítes da frente.
 2026-12-30 10:39 -03 | Claude Code (coordenação) e frente 0A, segundo lote | GPT-6.3-Astra High; revisão Claude Opus 5.6 High | — | 7ddb51af, 2c2db418, 8a2cf8e2, 0ccbbe4d | Main local, sem push: tabelas de tempo, fases dos produtos e aplicativos dos aparelhos. Frente 1A aberta pelo piloto do Mercado.
