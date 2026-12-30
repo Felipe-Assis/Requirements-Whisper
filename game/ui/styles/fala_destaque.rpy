@@ -42,6 +42,15 @@ init -1 python:
             return 0.0
 
         def __call__(self, trans, st, at):
+            # A dissolução ainda desenha a pose antiga, mesmo se a mesma tag
+            # já entrou no plano novo. Conserve nela a luz e o foco anteriores.
+            if trans.child is not None:
+                atual = renpy.game.context().scene_lists.get_displayable_by_tag("master", self.tag)
+                while isinstance(atual, renpy.display.motion.Transform) and atual is not trans:
+                    atual = atual.child
+                if atual is not trans:
+                    return self.TICK
+
             alvo = self.alvo()
             if self.ultimo is None or st < self.ultimo:
                 # Primeiro quadro (ou transform reiniciado): vai direto ao alvo.
@@ -61,6 +70,7 @@ init -1 python:
                 trans.matrixcolor = TintMatrix(Color(rgb=(f, f, f))) * SaturationMatrix(1.0 - 0.25 * n)
             else:
                 trans.matrixcolor = None
+            luz_aplicar(trans, self.tag)
             return 0 if n != alvo else self.TICK
 
     # Tags de personagem com sprite: preenchido em init 3 com todo Character

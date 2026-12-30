@@ -36,6 +36,15 @@ As capturas são temporárias; os prints escolhidos ficam em `docs/catalogo/guia
 - `elenco` e `luz` (`manha`, `tarde`, `noite`) só quando o valor tirado da captura estiver errado.
 - `cobre`: outros arquivos de roteiro contados nesta mesma cena.
 
+## Acrescentar um clipe ou um cartão
+
+Só entra o que já está na `main`.
+
+- **Clipe do capítulo O que se move**: acrescente um item no fim de um bloco de `curadoria/movimento.json` e rode `python tools/guia/filmar.py --saida <pasta nova em X:> --ffmpeg <ffmpeg.exe> --clipes <bloco>-<posição>`. O vídeo sai mudo, com capa, em `docs/catalogo/guia/clipes/`. Depois, `montar.py`. O arquivo leva a posição no nome: ao mudar a ordem, grave de novo ou renomeie o par.
+- Em `gravar`: `rota` e `cena` dizem aonde o piloto vai (para uma parte avulsa, crie um label em `filmador.rpy` e use o nome dele em `cena`); `quando` é a fala, o fundo ou a tela em que a gravação começa; `tempos` são os segundos até avançar cada fala; `capa` é o segundo da imagem parada; `corte` aproxima um pedaço da tela.
+- **Atividade**: acrescente um item em `curadoria/atividades.json`. `onde` lista pares de texto e id da cena ou do favor, e a cena ganha sozinha o link de volta. `fica` diz o que a pessoa guarda.
+- **Print avulso**, tirado por uma suíte de teste: salve em `<capturas>/suites/nome.png` e use `"quadro": "suites/nome.png"`.
+
 ## Como escrever
 
 - Presente, segunda pessoa, frases curtas. Conte a cena; não explique o sistema nem cite rótulos do código.
