@@ -114,8 +114,8 @@ init python:
     class RwAmbiente(renpy.Displayable):
         """Um lugar com vento. O tempo vem de rw_movimento_tempo, que para com escolha e bancada."""
 
-        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "primeiro"]
-        modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
+        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "primeiro", "vez"]
+        vez = modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
         falhou = chegando = primeiro = False
         atraso = proximo_bando = 0.0
 
@@ -124,7 +124,7 @@ init python:
             self.lugar, self.noite, self.arquivo = lugar, noite, arquivo
             self.parado = cenario_cobrir(arquivo)
             # Fora do save: quem carrega ou volta a fala encontra o lugar já no enquadramento final.
-            self.chegando = not renpy.in_rollback()
+            self.chegando = not (renpy.in_rollback() or renpy.is_skipping())
 
         def _equals(self, outro):
             return self is outro
@@ -143,6 +143,12 @@ init python:
             return [self.parado] + (self.camadas() if im_animacoes_ligadas() else [])
 
         def per_interact(self):
+            # Outra instrução na vez é quem joga avançando: a chegada acaba ali. A transição de entrada não conta.
+            if renpy.get_mode() != "with":
+                vez = renpy.game.context().current
+                if self.vez not in (None, vez):
+                    self.chegando = False
+                self.vez = vez
             # Sem isto, ligar o movimento em Preferências só valeria no lugar seguinte.
             if self.ligado != bool(im_animacoes_ligadas()):
                 renpy.redraw(self, 0)
