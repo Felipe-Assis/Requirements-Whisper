@@ -40,6 +40,19 @@ init python:
 
     config.start_interact_callbacks.append(rw_movimento_telas)
 
+    RW_MOVIMENTO_PROGRAMAS = {}
+
+    def rw_movimento_programa(nome):
+        """O motor só compila ao desenhar, quando já não dá para trocar pela ilustração."""
+        if nome not in RW_MOVIMENTO_PROGRAMAS:
+            try:
+                renpy.display.draw.shader_cache.get((nome,))
+                RW_MOVIMENTO_PROGRAMAS[nome] = True
+            except Exception as erro:
+                renpy.display.log.write("Programa %s recusado: %r", nome, erro)
+                RW_MOVIMENTO_PROGRAMAS[nome] = False
+        return RW_MOVIMENTO_PROGRAMAS[nome]
+
     def rw_liso(x):
         x = max(0.0, min(1.0, x))
         return x * x * (3 - 2 * x)
@@ -144,6 +157,8 @@ init python:
             if rw_movimento_pausas:
                 self.chegando = False
             self.ligado = tempo is not None
+            if self.ligado and not self.falhou and not self.aceito():
+                self.falhou = True
             if self.ligado and not self.falhou:
                 try:
                     rv = self.anima(tempo)
@@ -154,6 +169,10 @@ init python:
                     self.falhou = True
                     renpy.display.log.write("Movimento de %s: %r", self.lugar, erro)
             return renpy.render(self.parado, width, height, st, at)
+
+        def aceito(self):
+            nomes = ("rw.movimento_" + self.lugar, "rw.movimento_ave")
+            return all([rw_movimento_programa(nome) for nome in nomes])
 
         def anima(self, tempo):
             dados = RW_AMBIENTES[self.lugar]
@@ -268,7 +287,9 @@ init python:
         for periodo in (time_period(desl["hora_fim"] // 60 % 24), "dia"):
             arte = arte.rsplit("_", 1)[0] + "_" + periodo + ".png"
             if arte in RW_AMBIENTES_ARTE:
-                renpy.display.predict.displayable(RwAmbiente(*(RW_AMBIENTES_ARTE[arte] + (arte,))))
+                lugar = RwAmbiente(*(RW_AMBIENTES_ARTE[arte] + (arte,)))
+                if lugar.aceito():
+                    renpy.display.predict.displayable(lugar)
                 return
 
     config.predict_callbacks.append(rw_movimento_adiantar)
@@ -296,6 +317,9 @@ init python:
     # tex3 r peso do vento, g fase, b onde usar tex1; tex4 r peso e g fase das árvores de longe, b sombra
     # das folhas no chão; tex5 céu sem nuvem; tex6 nuvens; tex7 luzes.
     RW_MOVIMENTO_FORA = """
+#if defined(GL_ES) && !defined(GL_FRAGMENT_PRECISION_HIGH)
+#error Sem precisao para as coordenadas da arte: fica a ilustracao.
+#endif
         float rw_rajada(float x) {
             float a = u_rw_tempo * 0.62 - x * 0.0021;
             return clamp(0.46 + 0.36 * sin(a) + 0.24 * sin(a * 2.3 + 1.0) + u_rw_rajada, 0.05, 2.0);
