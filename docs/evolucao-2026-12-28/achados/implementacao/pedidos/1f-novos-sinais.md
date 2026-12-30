@@ -71,3 +71,45 @@ Os emojis escritos dentro das mensagens são outra coisa: seguem livres, conform
 - Para cada sinal, o antes e o depois do lugar em cena real, à esquerda e à direita da pessoa, no plano aberto e no próximo, com Texto normal e maior.
 - Suíte que falha se o desenho visível ficar longe da cabeça, cobrir o rosto ou apontar para o lado errado.
 - Lint limpo, `evo_emotes` e `emotes_personagens` passando, relatório curto em `provas/1f/relatorio-2.md`. Commit local, sem push.
+
+## Movimento de cada sinal
+
+Pedido do dono em 30/12/2026: “Em particular, nas cenas os emotes podem ate ser animados (por exemplo, girando, pulsando, etc). Veja se faz sentido”.
+
+Faz sentido. Hoje todos entram iguais, crescendo de 85% a 100% em 0,18 s, e ficam parados. Cada tipo passa a ter um gesto curto que ajuda a entender o sentimento.
+
+| Sinal | Gesto |
+|---|---|
+| `coracao` | Duas batidas |
+| `coracao_partido` | Entra inteiro, racha, e as metades se afastam um pouco |
+| `brilho` | As três estrelas acendem uma depois da outra, com um giro leve |
+| `forca` | O braço contrai uma vez |
+| `maos_juntas` | Uma inclinação curta, como quem agradece |
+| `sono` | Os Z sobem um por um e se desfazem |
+| `irritado` | Dois pulsos secos |
+| `bufando` | Os dois jatos saem da cabeça para fora, duas vezes |
+| `suspiro` | Desliza para fora e se desfaz |
+| `nota` | Balança de um lado para o outro |
+| `chuvinha` | Os pingos caem, a nuvem fica |
+| `foguinho` | A chama tremula |
+| `confete` | Estoura e cai devagar |
+| `lampada` | Acende e os raios abrem |
+| `exclamacao` | Um pulo curto |
+| `interrogacao` | Inclina e volta |
+| `reticencias` | Os três pontos aparecem um a um |
+| `pensamento` | As bolinhas aparecem primeiro, da cabeça para fora, e depois a nuvem |
+| `gota` | Escorre um pouco pela têmpora |
+| `rabisco` | Gira devagar |
+| `tensao` | Os riscos descem e tremem de leve uma vez |
+
+- O gesto acontece uma vez e o sinal descansa parado até sumir. Nada em repetição sem fim, nada piscando mais de duas vezes por segundo.
+- Cerca de 1,8 s a 2,4 s no total, conforme o gesto. A fala nunca espera por ele, e avançar a fala o encerra na hora.
+- Movimento pequeno: até 8% do tamanho no pulso, 10 graus na inclinação e 15 px no deslocamento. O giro do `rabisco` e o confete podem passar disso. Em nenhum instante o desenho cobre olhos ou boca.
+- O ponto de apoio do gesto é o lado preso à cabeça. A bolinha da nuvem e a ponta do balão não se soltam do cabelo.
+- Com o movimento desligado nas Preferências, transições desligadas ou avanço rápido, mostrar o desenho pronto e parado.
+- Peças separadas (estrelas, Z, pingos, metades do coração) saem da mesma arte aprovada. Se o gesto com peças ficar pior que o simples, fique com o simples.
+- No celular o sinal fica parado, para não disputar com a leitura.
+- Sem som próprio.
+- Não gastar processamento quando o sinal estiver parado.
+
+Na entrega, incluir uma tira de quadros por sinal e um vídeo curto com os 21, na cena clara e na escura, mais a captura com o movimento desligado. Olhe as tiras antes de entregar.

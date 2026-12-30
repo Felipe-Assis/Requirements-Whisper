@@ -484,3 +484,5 @@ O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Ch
 “Uma nova ideia de expressao é um coracao partido (💔), um brilho (✨), 💪 (pode deixar, confiança), 🙏 (rezando, alivio, agradecendo), 💤 (cansado ou com preguiça). Pode usar sua criatividade para elaborar outros tambem.” Pediu também um ícone de zangado ou irritado, o sinal pequeno por cima da foto nas conversas do celular, a nuvem com as bolinhas apontando para a cabeça, menos distância e um lugar próprio para cada tipo. Os emojis dentro das mensagens são outra coisa: “é livre de acordo com a personalidade de cada um”.
 
 **Como a coordenação leu.** São doze sinais: os seis pedidos e seis extras (bufando, suspiro, nota musical, nuvenzinha de chuva, foguinho e confete). Entram sem nova votação e aparecem numa página para ele ver. [Pedido completo](achados/implementacao/pedidos/1f-novos-sinais.md).
+
+**Movimento, no mesmo dia.** “Em particular, nas cenas os emotes podem ate ser animados (por exemplo, girando, pulsando, etc). Veja se faz sentido”. Faz: cada sinal ganha um gesto curto, uma vez só, e fica parado com o movimento desligado e no celular. Detalhes no mesmo pedido.
