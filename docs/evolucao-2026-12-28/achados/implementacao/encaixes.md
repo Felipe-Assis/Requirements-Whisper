@@ -174,3 +174,6 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Fotos (2F), `eeaf9c25`: liberadas na releitura.** A frente junta a main e liga as quatro cenas à mão, sem trazer falas antigas do patch; `encaixe-2a.patch` espera o celular novo. 37 casos na branch. Falta traduzir os textos de `provas/2f-c/textos.md` e testar na web e em celular.
 - [x] **Objetos próximos (1H) na main,** junção `db9db138`. O teste das salas aceita a luminária na chegada da Startup.
 - [ ] **Patches feitos antes das falas novas.** Todo patch de cena guardado em `provas/` ou `entregas/` antes de `820dd8b6` pode trazer fala velha. Conferir com `git apply --check` e, se falhar, pôr só as linhas novas à mão.
+- [ ] **Letra dos aparelhos,** à espera do voto em [letra-dos-aparelhos.html](../../letra-dos-aparelhos.html). Recomendação: opção 1 (Source Sans 3 ajustada) no celular e no notebook, DejaVu no SGC, letra do jogo nas bancadas. Os estilos `nb_documento_*`, `miudo_*`, `compasso_*` e `byebyefumo_*` precisam de versão própria para o aparelho. Arquivos e ligação em `provas/fonte/aparelhos/`.
+- [ ] **2B com 2D:** o ✓ cobre o começo do texto nos botões de semana dos aplicativos. Pôr `selected_padding (48, 11, 18, 11)` em `app_chip`.
+- [ ] **Conversa no Texto maior (2A):** não separar "R$" do valor na quebra de linha.
