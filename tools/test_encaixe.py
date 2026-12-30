@@ -1,6 +1,7 @@
 """Poses sentadas ou recortadas só aparecem nas cenas em que alguém conferiu o encaixe.
 
-A arte delas acaba antes dos pés: fora do móvel para o qual foi desenhada, o corte fica à vista.
+A arte delas acaba antes dos pés ou traz o próprio banco: fora do lugar para o qual foi desenhada,
+o corte fica à vista ou o banco flutua.
 Vai usar uma delas em outra cena? Olhe a cena no jogo, com a câmera e sem a caixa de fala,
 e só então acrescente o arquivo em LUGARES.
 
@@ -15,6 +16,7 @@ from pathlib import Path
 from PIL import Image
 
 GAME = Path(__file__).resolve().parents[1] / "game"
+ARQUIVO = "planos_g2/pessoas"
 EXPRESSAO = r"_(neutral|positive|serious|thinking|laugh|caring)$"
 
 LUGARES = {
@@ -50,6 +52,8 @@ LUGARES = {
     "co_solicitante campo_serio": ("rota_corporativo/co_16b_incidente.rpy",),
     "co_solicitante mesa_*": ("rota_corporativo/co_05_entrevista.rpy",),
     "co_supervisora mesa_*": ("rota_corporativo/co_05_entrevista.rpy",),
+    "copa_renato a_sentado": ("favores/16_campeonato.rpy",),
+    "copa_tomas b_sentado": ("favores/16_campeonato.rpy",),
     "developer_ai cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
     "developer_ai mesa": (
         "act1_descoberta/scene_3_reuniao_inicial.rpy", "act5_implementacao/scene_17b_resumos_ia.rpy",
@@ -79,6 +83,7 @@ LUGARES = {
         "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy"),
     "doutora_2 mesa": (
         "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy"),
+    "favor_guto banco": ("passeio guto_praca",),
     "favor_guto mesa": ("favores/05_jantar.rpy",),
     "favor_guto mesa_*": ("favores/18_conta_sopa.rpy",),
     "favor_guto mesa_conta": ("favores/18_conta_sopa.rpy",),
@@ -90,8 +95,13 @@ LUGARES = {
     "joice escrivaninha_*": ("favores/17_versoes_joice.rpy", "favores/21_pagina_joice.rpy"),
     "joice mesa_*": ("favores/18_conta_sopa.rpy", "favores/21_pagina_joice.rpy", "joice_tintas.rpy"),
     "joice mesa_conta_*": ("favores/18_conta_sopa.rpy",),
+    "npc_roommate banco": ("passeio rafa_praca",),
     "npc_roommate jantar": ("favores/05_jantar.rpy",),
     "npc_roommate mesa": ("act1_descoberta/scene_4_retorno_casa.rpy", "rota_corporativo/co_03_casa_sem1.rpy"),
+    "planos_g2/pessoas aline_banco": ("passeio aline_orla",),
+    "planos_g2/pessoas banco_vazio": ("favores/19_camisas.rpy",),
+    "planos_g2/pessoas bento_passeio": ("favores/14_animais.rpy",),
+    "planos_g2/pessoas bento_sentado": ("favores/14_animais.rpy", "favores/20_plaquinha.rpy"),
     "st_ceo mesa": (
         "encontros_semana7.rpy", "rota_startup/st_05_entrevista.rpy", "rota_startup/st_13_arquitetura.rpy",
         "rota_startup/st_15_gestao.rpy"),
@@ -114,7 +124,10 @@ LUGARES = {
 }
 
 
-def recortada(imagem):
+def presa_ao_lugar(imagem):
+    """A arte acaba antes dos pés ou traz o próprio banco, que não serve em qualquer chão."""
+    if re.search(r"planos_g2/pessoas/\w*(banco|sentad)", imagem):
+        return True
     with Image.open(GAME / imagem) as arte:
         if arte.mode != "RGBA":
             return False
@@ -127,28 +140,42 @@ def recortada(imagem):
         return fim < 0.94 * arte.height or base > arte.width / 2
 
 
-def poses_recortadas():
-    """(tag, atributos) das poses cuja arte acaba antes dos pés."""
+def poses_presas():
+    """(tag, atributos) das poses que só servem no lugar para o qual foram desenhadas."""
     achadas = {}
     for arquivo in (a for pasta in ("data", "ui", "story", "scripts") for a in (GAME / pasta).rglob("*.rpy")):
         for tag, atributos, imagem in re.findall(
-                r'^\s*image (\w+)((?: \w+)+) = [^"\n]*"(images/(?:characters|evolucao)/[^"]+\.(?:png|webp))"', arquivo.read_text(encoding="utf-8"), re.M):
+                r'^\s*image (\w+)((?: \w+)+) = [^"\n]*"(images/(?:characters|evolucao|planos_g2/pessoas)/[^"]+\.(?:png|webp))"', arquivo.read_text(encoding="utf-8"), re.M):
             if "portrait" not in atributos and tag not in ("favor_animal", "item"):
                 achadas[tag, atributos.strip()] = imagem
+    # g2_bento_pose() e trio_objeto() mostram estas pelo nome do arquivo.
+    for imagem in (GAME / "images/planos_g2/pessoas").glob("*.webp"):
+        achadas[ARQUIVO, imagem.stem] = imagem.relative_to(GAME).as_posix()
     with ThreadPoolExecutor() as fila:
-        return {pose for pose, corte in zip(achadas, fila.map(recortada, achadas.values())) if corte}
+        return {pose for pose, corte in zip(achadas, fila.map(presa_ao_lugar, achadas.values())) if corte}
 
 
 def nome(tag, atributos):
     """As expressões da mesma pose contam como uma só: "joice mesa_*", "doutora_1 mesa"."""
+    if tag == ARQUIVO:
+        return tag + " " + atributos
     return tag + " " + re.sub(EXPRESSAO, "_*", atributos.split()[0])
 
 
 def usos():
     achados = {}
     cenas = {a: a.read_text(encoding="utf-8") for a in sorted((GAME / "story").rglob("*.rpy"))}
-    for tag, atributos in poses_recortadas():
-        direto = re.compile(r'(?:\bshow |["\'])%s %s(?![\w])' % (tag, atributos))
+    # Quem passeia pela cidade senta pelo dicionário, não por uma cena.
+    dicionario = re.search(r"G2_PASSEIOS_BANCO = \{(.*?)\}", (GAME / "data/planos_g2.rpy").read_text(encoding="utf-8"), re.S).group(1)
+    passeios = re.findall(r'"(\w+)": "([^"]+)"', dicionario)
+    for tag, atributos in poses_presas():
+        for passeio, pose in passeios:
+            if pose == (atributos if tag == ARQUIVO else tag + " " + atributos):
+                achados.setdefault(nome(tag, atributos), set()).add("passeio " + passeio)
+        if tag == ARQUIVO:
+            direto = re.compile(r'["\'/]%s(?:\.webp)?["\']' % atributos)
+        else:
+            direto = re.compile(r'(?:\bshow |["\'])%s %s(?![\w])' % (tag, atributos))
         # renpy.show("favor_guto " + pose): a pose vem sozinha, entre aspas.
         montado, solta = re.compile(r'["\']%s ["\'] *\+' % tag), re.compile(r'(?<!== )["\']%s["\']' % atributos)
         for arquivo, texto in cenas.items():
