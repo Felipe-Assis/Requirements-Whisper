@@ -8,7 +8,9 @@ init python:
         return {s: renpy.slot_json(s) for s in renpy.list_slots("rw-d4-")}
 
     def rw_d4_falha(*args, **kwargs):
-        raise OSError(28, "Disco cheio")
+        if renpy._d4_disco:
+            raise OSError(28, "Disco cheio")
+        raise Exception("Sem destino para gravar")
 
 label rw_d4_marcos:
     $ chosen_job = "saude"
@@ -75,6 +77,13 @@ testsuite evo_d4:
         run FileSave("6", page="9", confirm=False)
         assert eval not rw_d4_slots()
         $ persistent._file_page = "9"
+        $ renpy._d4_manual = renpy.slot_json("9-6")
+        run ShowMenu("save")
+        click id "slot_6"
+        pause until screen "confirm"
+        click "Não"
+        pause until not screen "confirm"
+        assert eval renpy.slot_json("9-6") == renpy._d4_manual and not rw_d4_slots()
         run ShowMenu("load")
         click id "slot_6"
         pause until screen "confirm"
@@ -106,8 +115,37 @@ testsuite evo_d4:
         assert not screen "autosave_feedback"
         advance until "Depois do marco."
         assert eval rw_d4_slots() == renpy._d4_antes and autosave_pendente is None
+        if not eval carregar:
+            run Rollback() until "Antes do marco."
+            advance until "Primeiro marco."
+            assert not screen "autosave_feedback"
+            assert eval len(rw_d4_slots()) == 1
         advance until "Segundo marco."
         assert eval len(rw_d4_slots()) == 2 and renpy.slot_json("rw-d4-1")["_save_name"] == "Semana 2 concluída"
+
+    testcase refazer_marco_em_outro_caminho:
+        run Start("rw_d4_marcos")
+        pause until "Antes do marco."
+        run FileSave("6", page="9", confirm=False)
+        advance until "Segundo marco."
+        $ renpy._d4_segundo = renpy.slot_json("rw-d4-1")
+        run FileLoad("6", page="9", confirm=False)
+        pause until "Antes do marco."
+        $ player_name = "Outro caminho"
+        advance until "Primeiro marco."
+        assert not screen "autosave_feedback"
+        assert eval len(rw_d4_slots()) == 2 and renpy.slot_json("rw-d4-1") == renpy._d4_segundo
+        $ player_name = "Depois"
+        run FileLoad("rw-d4-2", slot=True, confirm=False)
+        pause until eval player_name == "Outro caminho"
+        assert not screen "autosave_feedback"
+        run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        assert eval not renpy.can_load("rw-d4-saida")
+        run Start("rw_d4_marcos")
+        advance until "Primeiro marco."
+        assert screen "autosave_feedback"
+        assert eval len(rw_d4_slots()) == 3 and renpy.slot_json("rw-d4-2") == renpy._d4_segundo
 
     testcase saida_preserva_marcos:
         run Start("rw_d4_marcos")
@@ -118,43 +156,60 @@ testsuite evo_d4:
         $ renpy._d4_antes = rw_d4_slots()
         assert eval len(renpy._d4_antes) == 10
         $ persistent.autosave_marcos = False
-        run config.quit_action
+        run Function(renpy.display.interface.quit_event)
         pause until screen "confirm"
-        assert eval rw_d4_slots() == renpy._d4_antes
-        # Executa a confirmação de fechar a janela, sem encerrar o runner.
-        python hide:
-            sair = renpy.quit
-            try:
-                renpy.quit = lambda **kwargs: None
-                renpy.run(renpy.get_screen("confirm").scope["yes_action"])
-            finally:
-                renpy.quit = sair
-        pause until not screen "confirm"
+        assert eval renpy.can_load("rw-d4-saida")
         assert eval renpy.slot_json("rw-d4-saida")["rw_retomada"] == retomada_contexto()
+        click "Não"
+        pause until not screen "confirm"
+        $ renpy._d4_saida = renpy.slot_json("rw-d4-saida")
         advance until "Depois do marco."
         run ShowMenu("load")
         pause until screen "load"
         run MainMenu()
+        pause until screen "confirm"
+        assert eval renpy.slot_json("rw-d4-saida") != renpy._d4_saida
+        $ renpy._d4_saida = renpy.slot_json("rw-d4-saida")
         click "Sim"
         pause until screen "main_menu"
+        assert eval renpy.slot_json("rw-d4-saida") == renpy._d4_saida
         assert eval len(rw_d4_slots()) == 11 and all(renpy.slot_json(s) == dados for s, dados in renpy._d4_antes.items())
         assert eval FileSaveName(gui.file_slot_cols * gui.file_slot_rows, page="auto") == "Ao sair do jogo"
         run FileLoad(gui.file_slot_cols * gui.file_slot_rows, page="auto")
         pause until "Depois do marco."
         assert not screen "autosave_feedback"
 
+    testcase partida_nova_sem_vaga:
+        run Start("rw_d4_marcos")
+        pause until "Antes do marco."
+        run MainMenu()
+        click "Sim"
+        pause until screen "main_menu"
+        $ renpy._d4_saida = renpy.slot_json("rw-d4-saida")
+        assert eval renpy._d4_saida["rw_retomada"]["rota"] == "saude"
+        run Start()
+        pause until screen "say"
+        assert eval not chosen_job
+        run MainMenu()
+        click "Sim"
+        pause until screen "main_menu"
+        assert eval renpy.slot_json("rw-d4-saida") == renpy._d4_saida
+
     testcase falha_de_gravacao:
+        parameter disco = [True, False]
         run Start("rw_d4_marcos")
         advance until "Primeiro marco."
         $ renpy._d4_antes = rw_d4_slots()
         advance until "Depois do marco."
+        $ renpy._d4_disco = disco
         python hide:
             destino = type(renpy.loadsave.location)
             gravar = destino.save
             try:
                 destino.save = rw_d4_falha
-                autosave_solicitar("Disco cheio")
+                autosave_solicitar("Teste de falha")
                 autosave_gravar_pendente()
+                autosave_saida()
             finally:
                 destino.save = gravar
         assert not screen "autosave_feedback"

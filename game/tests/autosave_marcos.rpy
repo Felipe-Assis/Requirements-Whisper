@@ -51,6 +51,14 @@ testsuite autosave_marcos:
             assert eval renpy.slot_json("rw-autosave-marcos-1")["_save_name"] == "Semana 1 concluída"
             assert eval FileJson("rw-autosave-marcos-1", "rw_retomada", slot=True)["semana_concluida"] == 1
             assert screen "autosave_feedback"
+            $ renpy._rw_conquista = renpy.slot_json("rw-autosave-marcos-2")
+            run Rollback()
+            pause until screen "agenda_virada"
+            click id "agenda_virada_comecar"
+            pause until screen "im_parada"
+            assert not screen "autosave_feedback"
+            assert eval renpy.slot_json("rw-autosave-marcos-2") == renpy._rw_conquista
+            assert eval not renpy.can_load("rw-autosave-marcos-3")
             $ renpy._rw_semana = renpy.slot_json("rw-autosave-marcos-1")
             $ inventario.remove("medalha_estudioso")
             run FileLoad("rw-autosave-marcos-1", slot=True, confirm=False)
