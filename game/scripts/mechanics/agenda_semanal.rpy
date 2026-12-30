@@ -1,5 +1,5 @@
 # Calendário: cabeçalho e retorno ficam fora da rolagem.
-screen agenda_semanal(semana=None, fechar_com_return=False):
+screen agenda_semanal(semana=None, fechar_com_return=False, voltar=None):
     modal True
     zorder 180
     default pagina = semana if semana is not None else agenda_semana_visivel()
@@ -86,7 +86,7 @@ screen agenda_semanal(semana=None, fechar_com_return=False):
                 ypos 850
                 spacing 8
                 text _("Reservar organiza a noite. Comparecer registra a atividade e cobra seu custo.") style "nb_dica" size 25
-                textbutton (_("Voltar à conversa") if fechar_com_return else _("Voltar ao notebook")) style "nb_botao" id "agenda_fechar" action (Return() if fechar_com_return else Hide("agenda_semanal"))
+                textbutton (voltar or (_("Voltar à conversa") if fechar_com_return else _("Voltar ao notebook"))) style "nb_botao" id "agenda_fechar" action (Return() if fechar_com_return else Hide("agenda_semanal"))
     key "game_menu" action (Return() if fechar_com_return else Hide("agenda_semanal"))
 
 screen agenda_faixa_horarios(atividade, janela):

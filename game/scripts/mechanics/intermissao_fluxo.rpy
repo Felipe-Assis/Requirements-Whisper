@@ -20,6 +20,11 @@
 # im_semana_atual e energia_cansaco(), e terminam com return. Não aplicam
 # recompensa: o motor faz isso depois.
 
+# Altura da pilha de chamadas enquanto a pessoa escolhe para onde ir; 0 fora disso. Só então o
+# celular e o notebook podem levá-la a outro lugar.
+default im_escolhendo = 0
+default im_destino = ""
+
 label im_intermissao(semana):
     if not im_dados(semana):
         $ renpy.log("im_intermissao: rota %s sem dados da semana %s" % (current_route(), semana))
@@ -50,7 +55,9 @@ label im_intermissao(semana):
     $ im_avisar_novos(semana)
 
 label .mapa:
+    $ im_escolhendo = renpy.call_stack_depth()
     call screen im_mapa(semana)
+    $ im_escolhendo = 0
     if _return == "encerrar":
         $ im_encerrar_cedo(semana)
         if im_volta_ao_trabalho(semana):
@@ -67,7 +74,9 @@ label .mapa:
 label .local:
     # Chegar pode gastar o último minuto. O lugar continua visível e as
     # saídas permanecem disponíveis mesmo sem outra atividade que caiba.
+    $ im_escolhendo = renpy.call_stack_depth()
     call screen im_interior(semana)
+    $ im_escolhendo = 0
     if _return == "mapa":
         jump .mapa
     if _return == "encerrar":
@@ -81,6 +90,14 @@ label .local:
         call im_visitar(semana, _return[1]) from _im_visitar_sala
     else:
         call im_executar(semana, _return) from _im_executar_local
+    jump .local
+
+label .destino:
+    # "Ir para lá", no mapa do celular ou de um favor (ver im_ir_para).
+    $ im_escolhendo = 0
+    hide screen mapa_aonde
+    hide screen notebook_registros
+    call im_visitar(semana, im_destino) from _im_visitar_destino
     jump .local
 
 label .fim:
@@ -230,6 +247,7 @@ label im_ponto_parada(semana):
     call agenda_planejar_proxima(semana + 1) from _agenda_proxima_semana
     $ renpy.dynamic("im_parada_novos")
     $ im_parada_novos = im_parada_preparar(semana)
+    $ im_gancho_entregar(semana)
     $ autosave_solicitar(_("Semana {n} concluída").format(n=semana))
     call screen im_parada(semana, im_parada_novos)
     $ renpy.dynamic("im_proxima_cena")

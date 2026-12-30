@@ -1,0 +1,354 @@
+# Textos novos para tradução (frente 2A)
+
+Lista dos textos que não existiam antes da frente. Os que mudaram aparecem aqui já na forma nova.
+
+## game/scripts/mechanics/celular_home.rpy
+
+- segunda
+- quarta
+- quinta
+- sexta
+- sábado
+- domingo
+- primeiro dia
+- dia dos testes
+- último dia
+- Papo
+- Ligações
+- Mapa
+- Fotos
+- Vagas
+- Wiki
+- Copa
+- Contas
+- Portal
+- Sua candidatura foi aceita
+- Beta instalado pela Tainá
+- A página do projeto está aqui
+- Consulta de chamados, só leitura
+- Cópia de teste instalada
+- Cópia com ficha fictícia
+- Edson reabriu o 48213
+- Valéria criou a página das 72 horas
+- Reunião na terça, às 10h
+- Rafa mandou um jogo
+- O botão virou “Enviar pedido”
+- Sábado, às 14h e às 14h30
+- Sábado passou para as 16h
+- As três rodadas terminaram
+- A página está no ar
+- Encomendas: duas por mês
+- As tulipas ficaram prontas
+- Agora o gás entra na soma
+- Prova com consulta na optativa
+- Aviso da secretaria sobre senhas
+- Novo no celular
+- Uma música nova na coleção
+- Projeto ByeByeFumo
+- TI do andar
+- {dia}, semana {n}
+- semana {n}
+- Tem novidade
+- Guardados
+- barra, lugar {n}
+- tela, lugar {n}
+- {app} foi para: {lugar}.
+- {app} ficou em: {lugar}.
+- Voltou como estava antes.
+- Arrumação original.
+- Voltar para o início
+- Início
+- Novidades
+- Já vi
+- e mais {n} nos ícones
+- Avisos
+- Guardados · {n}
+- 1 aviso
+- {n} avisos
+- Arrumar
+- Página {n}
+- aviso
+- novo
+- Nenhum aviso por enquanto.
+- Esta semana
+- por abrir
+- Vazio.
+- Sem novidade
+- Pôr na tela
+- {app}: para onde vai?
+- Toque no lugar novo ou em Guardar.
+- Escolha um app
+- Ou arraste direto para outro lugar.
+- Escolhido
+- Para cá
+- Guardar
+- {app}, escolhido. Largar aqui mesmo
+- Trocar com {app}, {lugar}
+- Mover para cá: {lugar}
+- {app}. Escolher para mover
+- Lugar vazio, {lugar}
+- Do seu jeito
+- Nada foi mexido ainda.
+- Voltar à arrumação original
+- Com o mouse
+- Arraste. Se cair em cima de outro app, os dois trocam.
+- Com teclado, controle ou toque
+- Escolha o app e depois o lugar. Esc larga.
+- O app vai para a pasta. Nenhum é apagado.
+- Papel de parede
+- Cor da empresa
+- Cor do aparelho
+- em uso
+- São cenas que você já viu nesta partida.
+
+## game/scripts/mechanics/chat_screen.rpy
+
+- semana {n}, {hora}
+- e você
+- Ouvir
+- Fechar a conversa
+- Ler sem responder é normal.
+
+## game/scripts/mechanics/contacts_screen.rpy
+
+- na mesa do campus, com o caderno
+- cortando molde
+- caçando botão verde
+- passando desenho a limpo
+- esperando a chuva dar uma trégua
+- com desenho espalhado pela casa
+- desenhando na sombra
+- arrumando a mesa de costura
+- fazendo café
+- na planilha
+- lavando a louça, juro
+- de pijama até tarde
+- procurando a chave
+- fugindo da pia
+- estudando para a prova
+- fazendo café de novo
+- relendo as perguntas da entrevista
+- marcando o que ficou pendente
+- conferindo um pedido com as médicas
+- lendo a lista em voz alta
+- disputando o cabo do monitor
+- de fone, no meio de um erro
+- programando, volta já
+- anotando para não esquecer
+- arrumando a pauta da daily
+- refazendo o cronograma
+- contando os dias da entrega
+- ensaiando a apresentação
+- com uma ideia nova
+- testando uma ideia, sem atrasar nada
+- procurando plateia para uma piada
+- ensaiando uma explicação
+- lendo o que ninguém leu
+- com a caneta vermelha na mão
+- conferindo duas vezes
+- na última revisão, a penúltima
+- desenhando caixinhas no quadro
+- comparando dois desenhos
+- de olho no banco de dados
+- testando se a cópia volta
+- lendo as regras de acesso
+- devagar, de propósito
+- trocando uma senha fraca
+- perguntando quem abriu a porta
+- escrevendo casos de teste
+- tentando quebrar um formulário
+- anotando onde deu errado
+- repetindo tudo desde o começo
+- em consulta
+- entre uma consulta e outra
+- atendendo, respondo depois
+- fechando a agenda do dia
+- no ambulatório
+- procurando café
+- com a sala de espera cheia
+- no ambulatório, até tarde
+- arrumando a coluna de descoberta
+- relendo entrevistas
+- mexendo na lista de prioridades
+- escrevendo a retrospectiva
+- com a caneca e o servidor
+- passando decisões a limpo
+- de olho no painel do banco
+- revisando um PR
+- esperando o build
+- testando no celular que trava
+- caçando um erro
+- tirando prints para a loja
+- lendo avaliações da loja
+- com o checklist no monitor
+- tentando quebrar o app
+- vendo gente usar o app
+- ensaiando o pitch
+- saindo de uma call
+- refazendo um slide
+- contando para alguém
+- entre uma aula e outra
+- no bandejão
+- com os calouros
+- fechando uma ata
+- em reunião, por partes
+- relendo uma regra antiga
+- juntando as pontas da entrega
+- procurando uma caixa no arquivo
+- lembrando por que aquilo é assim
+- explicando uma rotina antiga
+- contando uma história no café
+- com três abas abertas
+- tentando de novo
+- de fone, em modo speedrun
+- anexando evidência
+- montando uma lista
+- revisando o plano de testes
+- conferindo permissões
+- com o roteiro na mão
+- no pico das nove
+- de olho no painel
+- cobrindo uma posição
+- no balcão, respondo depois
+- na estrada, sem sinal
+- numa subestação
+- esperando a VPN voltar
+- em campo, com o celular na mão
+- Ninguém por aqui ainda.
+- Escolha alguém para conversar. De quem está indisponível, dá para reler a conversa.
+- Recebida
+- Você ligou
+- Perdida
+- Pessoas
+- Recentes
+- Nenhuma ligação por enquanto.
+- {dia}, semana {n}
+- Foto
+- Áudio
+- Nenhuma conversa ainda.
+- {n} por ler
+- 1 nova
+- {n} novas
+
+## game/scripts/mechanics/favores_screen.rpy
+
+- a partir da semana {n} (agora é a {s})
+- só até esta semana
+- até a semana {n} (agora é a {s})
+- Começa na semana {n}.
+- À noite não dá. Volte no próximo tempo livre.
+- Ainda não. Espere até a próxima semana.
+- Ainda não dá para ir.
+- {n} minutos
+- Já começou: não gasta mais tempo
+- {custo} e {n} de energia
+- Com {nomes}, {prazo}
+- Encontro com {nomes}. Local: {sala}.
+- Local: {sala}.
+- Favor: {etapa}
+- Agora: 
+- O que ficou comigo: {nome}, de {dono}.
+- Ver no mapa
+
+## game/scripts/mechanics/mapa_screen.rpy
+
+- {n} minutos de ônibus
+- {n} minutos de metrô
+- {n} minutos a pé
+- {n} minutos de elevador
+- {n} minutos pela escada
+- Você está livre até as {hora}.
+- Você está em casa. O mapa abre só para consulta.
+- Você está no trabalho. O mapa abre só para consulta.
+- Você ainda não tem tempo livre marcado.
+- O tempo livre desta semana já passou.
+- Seu tempo livre: {dia}, a partir das {hora}.
+- Você está aqui.
+- {como}. Você chega às {hora}.
+- Fica a {como}.
+- {nome} está lá.
+- {nomes} estão lá.
+- tempo livre
+- Você: {lugar}
+- Abrir em tela cheia
+- Voltar ao celular
+- Ir para casa encerra o tempo livre.
+- Fechado agora.
+- Termine o que está fazendo antes de sair.
+- Não dá tempo de ir agora.
+- Ir para lá
+- Ir: {sala}
+- GranaGo · lançamentos
+- 19h40 · Lanche
+- Você comprou um biscoito só.
+- Achei o lanche das 19h40. Davi, traz os três celulares segunda?
+- Painel da GranaGo
+- mais de 1.000
+- Voltam depois de 30 dias
+- 22%
+- Onde foram parar os outros?
+- Loja de aplicativos
+- GranaGo 1.0
+- Em análise
+- Ainda ninguém pode baixar.
+- Descobri um jeito de fazer os resumos rapidinho. Segunda eu conto 🙂
+- Teste de resistência do cadastro
+- Parou às
+- 03h00
+- Erro registrado
+- Ontem também parou às três.
+- Chamado 48213
+- Estado
+- Solução
+- em branco
+- Resolvido como?
+- Regras antigas do SGC
+- Quem sabe explicar
+- Até quando
+- março
+- E depois de março?
+- Portaria · janela de mudança
+- Entrada
+- sexta, 23h30
+- Nome na lista
+- O prédio vai estar quase vazio.
+- Fechar o resumo
+- Ver o resumo
+- mensagem nova
+
+## game/scripts/mechanics/celular_agenda_notas.rpy
+
+- Terça, 10h
+- Reunião
+- Sábado, 14h e 14h30
+- Sábado, 16h
+- Copa do Aterro, no horário novo
+- Refogue a cebola.
+- Ponha o arroz.
+- Caldo aos poucos.
+- No fim, queijo.
+- Do lado, a lápis: o arroz certo, caldo quente e uma concha por vez.
+- Risoto da {nome}
+- O 60 está sublinhado duas vezes. Atrás, está escrito: prova de que não era o queijo.
+- {dia}, {janela}
+- Você já foi.
+- {dia}, a partir das {hora}
+- É agora, até as {hora}.
+- Já passou.
+- Até as {hora}, se nada atrasar.
+- Com {nome}.
+- Sexta, depois do almoço
+- Cópia dos arquivos da {nome}
+- Lembrete que vocês combinaram.
+- Até a semana {n}
+- Só até esta semana
+- Data em confirmação
+- Segunda parte do varal
+- {nome} avisa quando o abrigo liberar.
+- Nada marcado para esta semana.
+- Terça e quinta à noite
+- Voltar ao celular
+- Nada anotado ainda. Receitas e contas que alguém passar para você ficam aqui.
+- semana {n}
+
+Total: 331

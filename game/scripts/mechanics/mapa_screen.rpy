@@ -487,6 +487,12 @@ style im_acao_detalhe is text:
     selected_hover_color "#101820"
     insensitive_color "#7d8894"
 
+# Laranja no botão escuro; com foco o botão fica claro, e o aviso escurece com ele.
+style im_acao_aviso is im_acao_detalhe:
+    color "#ffcf8a"
+    hover_color "#101820"
+    selected_hover_color "#101820"
+
 
 # ---------------- mapa ----------------
 
@@ -852,11 +858,11 @@ screen im_painel_conteudo(lg, focar=True, entrar=True):
                                 text o["rotulo"] style "im_acao_text" size (30 if texto_maior_ativo() else 24)
                                 text o["detalhe"] style "im_acao_detalhe" size (26 if texto_maior_ativo() else 20)
                                 if o["motivo"]:
-                                    text o["motivo"] style "im_acao_detalhe" color "#ffcf8a"
+                                    text o["motivo"] style "im_acao_aviso" size (22 if texto_maior_ativo() else 17)
                                 else:
                                     if o["aviso"]:
-                                        text o["aviso"] style "im_acao_detalhe" color "#ffcf8a"
-                                    text _("Depois disso sobram {n} min.").format(n=im_minutos - o["minutos"]) style "im_acao_detalhe"
+                                        text o["aviso"] style "im_acao_aviso" size (22 if texto_maior_ativo() else 17) id ("im_aviso_" + o["poi"] + "_" + str(o["alvo"]))
+                                    text _("Depois disso sobram {n} min.").format(n=im_minutos - o["minutos"]) style "im_acao_detalhe" size (22 if texto_maior_ativo() else 17)
 
 
 screen im_mapa_painel(est, lg):
@@ -920,6 +926,245 @@ screen im_mapa_lista(est):
                                         use im_pista_etiqueta(lg["pista_rotulo"], pw, ph)
                             text (" · ".join([x for x in (lg["bairro"], lg["trajeto"], lg["estado"]) if x])) style "nb_dica"
                             use im_painel_conteudo(lg, i == 0)
+
+
+# ---------------- o mapa no celular, em tela cheia e o "aonde ir" ----------------
+
+init python:
+    MAPA_EMPRESA = {"startup": "casarao", "saude": "predio_projeto", "corporativo": "torre_vertice"}
+    MAPA_COMO = {"onibus": _("{n} minutos de ônibus"), "metro": _("{n} minutos de metrô"),
+                 "calcada": _("{n} minutos a pé"), "campus": _("{n} minutos a pé"),
+                 "elevador": _("{n} minutos de elevador"), "escada": _("{n} minutos pela escada")}
+
+    def mapa_lugar_atual():
+        """Fora do tempo livre só dá para saber casa ou trabalho, pelo cenário."""
+        if store.im_semana_atual:
+            return im_lugar_do_poi(store.im_local) or MAPA_CASA
+        if (renpy.get_attributes("bg") or ("",))[0].startswith("quarto"):
+            return MAPA_CASA
+        return MAPA_EMPRESA[current_route()]
+
+    def mapa_nome_curto(lid):
+        return __(MAPA_LUGARES[lid].get("rotulo", MAPA_LUGARES[lid]["nome"])).split(" (")[0]
+
+    def mapa_situacao():
+        if store.im_semana_atual:
+            return __("Você está livre até as {hora}.").format(hora=im_hora_texto(store.im_fim))
+        if mapa_lugar_atual() == MAPA_CASA:
+            return __("Você está em casa. O mapa abre só para consulta.")
+        return __("Você está no trabalho. O mapa abre só para consulta.")
+
+    def mapa_quando_livre():
+        if cel_rota() is None:
+            return __("Você ainda não tem tempo livre marcado.")
+        semana = cel_semana()
+        dados = im_dados(semana)
+        if not dados or im_bloco_concluido(semana, "principal"):
+            return __("O tempo livre desta semana já passou.")
+        return __("Seu tempo livre: {dia}, a partir das {hora}.").format(dia=__(dados["dia"]).lower(), hora=im_hora_texto(dados["inicio"]))
+
+    def mapa_estado_celular():
+        """O mapa do tempo livre sem os balões: quem está em cada lugar fica no cartão."""
+        est = im_mapa_estado(cel_semana())
+        est["voce"] = mapa_lugar_atual()
+        for lg in est["lugares"].values():
+            lg["quem"] = [p["nome"] for p in lg["pessoas"] if not p["longe"]] if store.im_semana_atual else []
+            lg["pessoas"], lg["pista"] = [], None
+        return est
+
+    def mapa_caminho(lid):
+        """(texto, minutos) do lugar atual até lid."""
+        aqui = mapa_lugar_atual()
+        if aqui == lid:
+            return __("Você está aqui."), 0
+        minutos, meio = im_trajeto_lugares(aqui, lid) or (40, "onibus")
+        como = __(MAPA_COMO.get(meio, MAPA_COMO["calcada"])).format(n=minutos)
+        if store.im_semana_atual:
+            agora = store.game_hour * 60 + store.game_minute
+            return __("{como}. Você chega às {hora}.").format(como=como, hora=im_hora_texto(_im_hm(agora + minutos))), minutos
+        return __("Fica a {como}.").format(como=como), minutos
+
+    def mapa_lista_nomes(nomes):
+        return nomes[0] if len(nomes) == 1 else __("{a} e {b}").format(a=", ".join(nomes[:-1]), b=nomes[-1])
+
+    def mapa_quem_texto(lg):
+        if not lg["quem"]:
+            return ""
+        if len(lg["quem"]) == 1:
+            return __("{nome} está lá.").format(nome=lg["quem"][0])
+        return __("{nomes} estão lá.").format(nomes=mapa_lista_nomes(lg["quem"]))
+
+    def im_ir_para(poi):
+        """Fecha o celular, a mochila ou o notebook e faz a viagem no tempo livre."""
+        store.im_destino = poi
+        if len(renpy.game.contexts) > 1:
+            renpy.jump_out_of_context("im_intermissao.destino")
+        while renpy.call_stack_depth() > store.im_escolhendo:
+            renpy.pop_call()
+        renpy.jump("im_intermissao.destino")
+
+
+style mapa_cartao is empty:
+    background rw_placa("#fdf9ec")
+    padding (30, 24)
+
+
+screen app_mapa(aparelho="celular"):
+    modal True
+    zorder 110
+    default cheio = False
+    default foco = mapa_lugar_atual()
+    default aberto = None
+    $ est = mapa_estado_celular()
+    $ maior = texto_maior_ativo()
+    if cheio:
+        use mapa_cheio(est, foco, aberto)
+    else:
+        $ voce = est["voce"]
+        $ px, py = est["lugares"][voce]["cx"]["x"], est["lugares"][voce]["cx"]["y"]
+        $ corte_x, corte_y = max(0, min(1920 - 612, px - 306)), max(0, min(1080 - 628, py - 380))
+        use celular_moldura(cel_app_nome("mapa"), cel_cor(), sub=(__("tempo livre") if im_semana_atual else cel_dia_texto()), fundo="#fdfcf7"):
+            fixed:
+                xysize (612, 628)
+                fixed:
+                    xysize (1920, 1080)
+                    at Transform(crop=(corte_x, corte_y, 612, 628))
+                    use im_mapa_camadas(dict(est, voce=None), None, voce, None, False)
+                frame:
+                    style "empty"
+                    background rw_placa(cel_cor())
+                    padding (18, 8)
+                    pos (max(150, min(462, px - corte_x)), max(8, py - corte_y - est["lugares"][voce]["cx"]["h"] - 60))
+                    xanchor 0.5
+                    text __("Você: {lugar}").format(lugar=mapa_nome_curto(voce)) style "cel_texto" size (27 if maior else 23) bold True id "mapa_voce"
+            vbox:
+                pos (28, 646)
+                xsize 556
+                spacing 8
+                text mapa_nome_curto(voce) style "cel_escuro" size (32 if maior else 27) bold True
+                text mapa_situacao() style "cel_escuro" size (27 if maior else 23) id "mapa_situacao"
+                textbutton _("Abrir em tela cheia"):
+                    style "cel_folha_principal"
+                    id "mapa_tela_cheia"
+                    xfill True
+                    text_size (28 if maior else 25)
+                    default_focus True
+                    action SetScreenVariable("cheio", True)
+
+
+screen mapa_cheio(est, foco, aberto):
+    $ maior = texto_maior_ativo()
+    $ livre = bool(im_semana_atual)
+    key "game_menu" action SetScreenVariable("cheio", False)
+    add Solid("#101820")
+    use im_mapa_camadas(est, foco)
+    if not livre:
+        # Só para consulta: a cidade fica mais apagada, como no trabalho.
+        add Solid("#10182055")
+    frame:
+        style "im_barra"
+        xfill True
+        ysize IM_TOPO
+        padding (40, 0)
+        hbox:
+            yalign 0.5
+            spacing 26
+            text im_hora_texto((game_hour, game_minute)) style "cel_texto" size 34 bold True yalign 0.5
+            text ((cel_dia_texto().capitalize() + ". ") if livre else "") + mapa_situacao() style "cel_texto" size (30 if maior else 26) yalign 0.5 id "mapa_barra"
+        textbutton _("Voltar ao celular"):
+            style "cel_folha_botao"
+            id "mapa_voltar"
+            xalign 1.0
+            yalign 0.5
+            text_size (28 if maior else 24)
+            action SetScreenVariable("cheio", False)
+    $ lg = est["lugares"][aberto or est["voce"]]
+    $ caminho, minutos = mapa_caminho(lg["id"])
+    frame:
+        style "mapa_cartao"
+        xalign 0.99
+        yalign (0.97 if lg["cx"]["y"] < 700 or lg["cx"]["x"] < 1100 else 0.14)
+        xsize 640
+        vbox:
+            spacing 12
+            text mapa_nome_curto(lg["id"]) style "cel_escuro" size (40 if maior else 34) bold True id "mapa_cartao_nome"
+            if mapa_quem_texto(lg):
+                text mapa_quem_texto(lg) style "cel_escuro" size (30 if maior else 26)
+            text caminho style "cel_escuro" size (30 if maior else 26) bold livre id "mapa_cartao_caminho"
+            if not livre:
+                text mapa_quando_livre() style "cel_escuro" size (30 if maior else 26) bold True id "mapa_cartao_quando"
+            elif minutos or lg["id"] != est["voce"]:
+                $ salas = [s for s in lg["salas"] if s["estado"] == "aberto"]
+                if not salas:
+                    text (_("Ir para casa encerra o tempo livre.") if lg["casa"] else (lg["estado"] or _("Fechado agora."))) style "cel_escuro" size (28 if maior else 24)
+                elif not im_escolhendo:
+                    text _("Termine o que está fazendo antes de sair.") style "cel_escuro" size (28 if maior else 24)
+                elif not any(im_visita_disponivel(s["id"], im_semana_atual) for s in salas):
+                    text _("Não dá tempo de ir agora.") style "cel_escuro" size (28 if maior else 24)
+                else:
+                    viewport:
+                        id "mapa_salas"
+                        ysize min(len(salas) * (72 if maior else 66), 430)
+                        mousewheel True
+                        draggable True
+                        pagekeys True
+                        scrollbars "vertical"
+                        vscrollbar_unscrollable "hide"
+                        vscrollbar_xsize 14
+                        vscrollbar_base_bar Solid("#dcdfe5")
+                        vscrollbar_thumb Solid("#5d6472")
+                        vscrollbar_hover_thumb Solid("#17141f")
+                        vbox:
+                            xsize 560
+                            spacing 10
+                            for s in salas:
+                                textbutton (_("Ir para lá") if len(salas) == 1 else __("Ir: {sala}").format(sala=s["nome"])):
+                                    style "cel_folha_principal"
+                                    id ("mapa_ir_" + s["id"])
+                                    xfill True
+                                    text_size (28 if maior else 25)
+                                    sensitive im_visita_disponivel(s["id"], im_semana_atual)
+                                    action Function(im_ir_para, s["id"])
+
+
+# Aberto pelo cartão do favor, por cima do notebook. Só mostra: ir é outro botão, e nada é gasto aqui.
+screen mapa_aonde(favor_id):
+    modal True
+    zorder 190
+    $ onde = favor_aonde(favor_id)
+    $ maior = texto_maior_ativo()
+    if onde:
+        $ est = mapa_estado_celular()
+        $ cx = est["lugares"][onde["lugar"]]["cx"]
+        $ meio_y = cx["y"] - cx["h"] // 2
+        key "game_menu" action Hide("mapa_aonde")
+        use im_mapa_camadas(est, None, onde["lugar"], None, False)
+        add "gui/celular/foco_mapa.webp" pos (cx["x"], meio_y) anchor (0.5, 0.5)
+        frame:
+            style "mapa_cartao"
+            xsize 700
+            pos ((cx["x"] + 170) if cx["x"] < 1000 else (cx["x"] - 870), max(100, min(1080 - 460, meio_y - 130)))
+            vbox:
+                spacing 12
+                text mapa_nome_curto(onde["lugar"]) style "cel_escuro" size (38 if maior else 32) bold True id "aonde_lugar"
+                text onde["encontro"] style "cel_escuro" size (30 if maior else 26)
+                text onde["favor"] style "cel_escuro" size (27 if maior else 23) color "#4a5057"
+                if onde["motivo"]:
+                    text onde["motivo"] style "cel_escuro" size (28 if maior else 24) bold True id "aonde_motivo"
+                hbox:
+                    spacing 16
+                    if onde["ir"]:
+                        textbutton _("Ir para lá"):
+                            style "cel_folha_principal"
+                            id "aonde_ir"
+                            text_size (28 if maior else 25)
+                            action Function(im_ir_para, onde["poi"])
+                    textbutton _("Voltar ao notebook"):
+                        style "cel_folha_botao"
+                        id "aonde_voltar"
+                        text_size (28 if maior else 25)
+                        default_focus True
+                        action Hide("mapa_aonde")
 
 
 # ---------------- deslocamento ----------------
@@ -1076,43 +1321,146 @@ screen im_resumo(semana):
                 action Return(True)
 
 
+# A última imagem da semana: uma coisa que a semana seguinte responde. Semana sem resposta não entra
+# aqui e fica só com o fundo. "linhas" são pares (rótulo, valor); "de" é quem mandou a mensagem, que
+# também chega ao Papo, em "conversa".
+define IM_GANCHOS = {
+    ("startup", 1): {"fundo": "quarto_noite_mesa", "titulo": _("GranaGo · lançamentos"),
+        "linhas": ((_("19h40 · Lanche"), _("R$ 7,00")), (_("19h40 · Lanche"), _("R$ 7,00"))),
+        "texto": _("Você comprou um biscoito só.")},
+    ("startup", 3): {"fundo": "quarto_noite_mesa", "de": "st_techlead", "conversa": "grupo_startup",
+        "texto": _("Achei o lanche das 19h40. Davi, traz os três celulares segunda?")},
+    ("startup", 4): {"fundo": "startup_coworking_noite", "titulo": _("Painel da GranaGo"),
+        "linhas": ((_("Cadastros"), _("mais de 1.000")), (_("Voltam depois de 30 dias"), _("22%"))),
+        "texto": _("Onde foram parar os outros?")},
+    ("startup", 7): {"fundo": "quarto_noite_mesa", "titulo": _("Loja de aplicativos"),
+        "linhas": ((_("GranaGo 1.0"), _("Em análise")),),
+        "texto": _("Ainda ninguém pode baixar.")},
+    ("saude", 5): {"fundo": "quarto_noite_mesa", "de": "doutora_2", "conversa": "doutora_2",
+        "texto": _("Descobri um jeito de fazer os resumos rapidinho. Segunda eu conto 🙂")},
+    ("saude", 7): {"fundo": "escritorio_interior_noite", "titulo": _("Teste de resistência do cadastro"),
+        "linhas": ((_("Parou às"), _("03h00")), (_("Erro registrado"), _("nenhum"))),
+        "texto": _("Ontem também parou às três.")},
+    ("corporativo", 1): {"fundo": "quarto_noite_mesa", "titulo": _("Chamado 48213"),
+        "linhas": ((_("Estado"), _("Resolvido")), (_("Solução"), _("em branco"))),
+        "texto": _("Resolvido como?")},
+    ("corporativo", 4): {"fundo": "compasso_escritorio_noite", "titulo": _("Regras antigas do SGC"),
+        "linhas": ((_("Quem sabe explicar"), "[NOME_CO_LEGADO]"), (_("Até quando"), _("março"))),
+        "texto": _("E depois de março?")},
+    ("corporativo", 7): {"fundo": "compasso_escritorio_noite", "titulo": _("Portaria · janela de mudança"),
+        "linhas": ((_("Entrada"), _("sexta, 23h30")), (_("Nome na lista"), "[player_name]")),
+        "texto": _("O prédio vai estar quase vazio.")},
+}
+
+init python:
+    def im_gancho_entregar(semana):
+        gancho = IM_GANCHOS.get((current_route(), semana), {})
+        if "conversa" in gancho:
+            conversa_entregar(gancho["conversa"], "fim_semana_%d" % semana, gancho["de"], __(gancho["texto"]))
+
 screen im_parada(semana, novos):
-    # Ponto de parada de aula (fim da semana).
+    # Ponto de parada: uma imagem, o nome da semana e a saída. O resumo só abre a pedido.
     modal True
     zorder 50
+    default resumo = False
+    $ maior = texto_maior_ativo()
+    $ gancho = IM_GANCHOS.get((current_route(), semana))
+    if gancho:
+        add im_bg_disp(gancho["fundo"])
+        add Solid("#070d13b0")
+        if not resumo:
+            use im_parada_imagem(gancho)
+    else:
+        add Solid("#000000d8")
+    if resumo:
+        use im_parada_resumo(novos)
+    vbox:
+        xalign 0.5
+        yalign (0.93 if gancho or resumo else 0.5)
+        spacing 22
+        text _("Fim da semana [semana]") style "cel_texto" size (30 if maior else 25) color "#d7dde4" xalign 0.5 id "im_parada_titulo"
+        hbox:
+            xalign 0.5
+            spacing 20
+            textbutton _("Continuar"):
+                style "cel_principal"
+                id "im_parada_continuar"
+                padding (54, 18)
+                text_size (36 if maior else 31)
+                default_focus True
+                action Return(True)
+            textbutton _("Salvar"):
+                style "cel_botao"
+                id "im_parada_salvar"
+                yalign 0.5
+                text_size (28 if maior else 23)
+                action ShowMenu("save")
+            textbutton _("Voltar ao menu"):
+                style "cel_botao"
+                id "im_parada_menu"
+                yalign 0.5
+                text_size (28 if maior else 23)
+                action MainMenu(confirm=True)
+            textbutton (_("Fechar o resumo") if resumo else _("Ver o resumo")):
+                style "cel_botao"
+                id "im_parada_ver_resumo"
+                yalign 0.5
+                text_size (28 if maior else 23)
+                action ToggleScreenVariable("resumo")
+
+
+screen im_parada_imagem(gancho):
+    $ maior = texto_maior_ativo()
+    frame:
+        style "empty"
+        background rw_placa("#fdfcf7")
+        padding (44, 36)
+        xsize 860
+        xalign 0.5
+        yalign 0.38
+        id "im_parada_imagem"
+        vbox:
+            spacing 20
+            if "de" in gancho:
+                hbox:
+                    spacing 24
+                    add contato_redondo(gancho["de"], 120)
+                    vbox:
+                        yalign 0.5
+                        spacing 6
+                        text im_nome(gancho["de"]) style "cel_escuro" size (32 if maior else 27) bold True
+                        text _("mensagem nova") style "cel_escuro" size (26 if maior else 21) color "#4a5057"
+            else:
+                text gancho["titulo"] style "cel_escuro" size (29 if maior else 24) color "#4a5057"
+                for rotulo, valor in gancho["linhas"]:
+                    fixed:
+                        xsize 772
+                        yfit True
+                        text rotulo style "cel_escuro" size (36 if maior else 31)
+                        text valor style "cel_escuro" size (36 if maior else 31) bold True xalign 1.0
+                    add Solid("#dcdfe5", xysize=(772, 2))
+            text gancho["texto"] style "cel_escuro" size (38 if maior else 33) id "im_parada_texto"
+
+
+screen im_parada_resumo(novos):
     $ n_reg, total_reg = registros_contagem()
     $ adequadas, com_apoio = resumo_decisoes()
     $ tl = tempo_livre_resumo()
-    add Solid("#000000d8")
+    $ tamanho = 29 if texto_maior_ativo() else 24
     frame:
         style "nb_painel"
-        align (0.5, 0.5)
+        xalign 0.5
+        yalign 0.35
         xsize 1300
         vbox:
             spacing 12
-            text _("Fim da semana [semana]") style "nb_titulo"
             if novos:
                 text _("Registros desta semana") style "nb_secao"
                 for t in novos:
-                    text "· " + t style "nb_texto" size 24
-            text _("Notebook: [n_reg] de [total_reg] registros · Extras: {a} de {b}").format(a=tl["extras"][0], b=tl["extras"][1]) style "nb_texto" size 24
-            text _("Decisões adequadas na primeira tentativa: [adequadas] · com revisão orientada: [com_apoio]") style "nb_texto" size 24
-            text _("Pistas: {a} · {energia}").format(a=tl["pistas"], energia=energia_hud_texto()) style "nb_texto" size 24
-            hbox:
-                spacing 20
-                textbutton _("Continuar"):
-                    style "nb_botao"
-                    id "im_parada_continuar"
-                    default_focus True
-                    action Return(True)
-                textbutton _("Salvar"):
-                    style "nb_botao"
-                    id "im_parada_salvar"
-                    action ShowMenu("save")
-                textbutton _("Voltar ao menu"):
-                    style "nb_botao"
-                    id "im_parada_menu"
-                    action MainMenu(confirm=True)
+                    text "· " + t style "nb_texto" size tamanho
+            text _("Notebook: [n_reg] de [total_reg] registros · Extras: {a} de {b}").format(a=tl["extras"][0], b=tl["extras"][1]) style "nb_texto" size tamanho
+            text _("Decisões adequadas na primeira tentativa: [adequadas] · com revisão orientada: [com_apoio]") style "nb_texto" size tamanho
+            text _("Pistas: {a} · {energia}").format(a=tl["pistas"], energia=energia_hud_texto()) style "nb_texto" size tamanho id "im_parada_numeros"
 
 
 # ---------------- HUD e epílogo ----------------
