@@ -389,7 +389,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1C | em andamento | ferramenta em `2381dae6` a `17627f4a` | 4.595 falas prontas para aplicar | H01, H02, H03 e H13; depois os 11 lotes; 252 traduções a rever |
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | em andamento | | | |
-| 1E | luz pronta, em segunda revisão; sombra pronta, com um ajuste | luz `dd0279c4`, sombra `c80b1206` | lint, `evo_luz`, `evo_sombra`, `evo_sombra_fluxo`, vizinhas | pés medidos antes, numa tabela, por causa da web; revisão Opus da sombra; conferir apoios depois do Encaixe |
+| 1E | luz na main; sombra pronta, com um ajuste | luz `dd0279c4`, junção `08c9d999`; sombra `c80b1206` | lint, `evo_luz`, `evo_sombra`, `evo_sombra_fluxo`, vizinhas | pés medidos antes, numa tabela, por causa da web; revisão Opus da sombra; conferir apoios depois do Encaixe |
 | 1F | em revisão | `1352bf50` | 56 casos e 36 capturas | aplicar o mapa depois da 1C e do Encaixe |
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
 | 1H | aprovada, em implementação | | | quatro cenas e outras parecidas |

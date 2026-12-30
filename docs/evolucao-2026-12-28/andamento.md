@@ -35,7 +35,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C11 | O que vive em cada aparelho | Sendo feito | telas na 2A e 2B |
 | C12 | Linha embaixo do nome, mural e fotos do grupo | Sendo feito | 2A e 2C |
 | C13 | Aonde eu vou agora? | Sendo feito | 2A |
-| C14 | Câmera em Fotos, filtros e álbum | Sendo feito | 2F |
+| C14 | Câmera em Fotos, filtros e álbum | Em revisão | pronta, com 12 fotos por partida |
 | C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
 | C16 | Tempo do jogo numa tabela | Sendo feito | celular e mapa na 2A |
 | C17 | Frescobol e Xô, Pombo! | Base pronta | ícone na 2A, convites após a 2C |
@@ -52,8 +52,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Sendo feito | três estudos no jogo; encaixe com 1A e 1C |
-| P01 | Luz do lugar no personagem | Sendo feito | ajuste da pele nos servidores e da troca de cena, pedido pela revisão |
-| P02 | Sombra projetada | Sendo feito | aprovada; retoque da silhueta e ligação nas cenas |
+| P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
+| P02 | Sombra projetada | Sendo feito | ligada nas cenas; falta o ajuste para a web e a revisão |
 | P03 | Objetos pequenos na aproximação | Sendo feito | aprovados nas quatro cenas; procurar outras parecidas |
 | P05 | Emotes sem rosto | Em revisão | aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Sendo feito | revisão |
