@@ -6,7 +6,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 - [ ] **Chegadas (1A e 1C).** Em `story/interiores/cenarios_novos.rpy`, `cenario_chegada`, trocar o final `what=cenario_cobrir(cn_fachada)` por `what=rw_ambiente(cn_fachada)`.
 - [ ] **Pular a chegada (1A e 1C, M08).** Em `cenario_endereco`: na primeira vez, Continuar aparece quando a câmera para; depois, Pular desde o começo. A 1A entrega o patch.
-- [ ] **Letreiro do lugar (1I, 1A e 1C, M09).** Ligar `lugar_titulo` à chegada: surge com a câmera e some antes de o cartão com as orientações do lugar aparecer. Só na primeira visita da partida.
+- [ ] **Letreiro do lugar (1I, M09), na main em `b2bcc4a9`.** Só aparece depois de dois patches em [entregas/1i](entregas/1i/relatorio.md): `encaixe-1c-cartao.patch` (depois da 1A e da 1C, por cima do patch da 1A) e `encaixe-visitas.patch` (depois da 2A). Levar junto `evo_lugar_chegada.rpy`. Na mesma hora: nomes do mapa iguais aos do letreiro, primeiro bando de aves da 1A começando fora da tela, e "Instituto de Saúde Respiratória" no Texto maior sem encostar nos avisos.
 - [ ] **Web (1A e 4C).** Em `progressive_download.txt`, pôr `- image game/images/movimento/**` antes de `+ image game/**`.
 - [ ] **Folhas da prova (1C).** Em `story/favores/02_prova.rpy`, `favor_prova_mostrar_folha`: sombra curta atrás de cada folha e `TintMatrix("#e9bc97")` em `bg campus_sala_noite`. Avisado em 30/12.
 - [ ] **Guia e 1C.** O guia já está na main. Ao juntar a 1C, conciliar `tools/guia/curadoria/*.json` e gerar a página de novo.
@@ -110,7 +110,50 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 ## Espera o dono
 
 - [x] Votos da [página curta](../../para-aprovar-2.html): respondidos em 30/12, ver [votos](../../votos.md).
-- [ ] Estudos de letra do nome dos lugares (1I), só para ele ver.
+- [ ] Letreiros prontos nos 17 lugares e os três estudos de letra (1I), só para ele ver. Entram na página da fonte.
 - [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
 - [ ] Vozes: gravação parada a pedido dele. Faltam p4 em parte, p5, p6, pj e refazer jo2, jo4 e tn4. Só retomar se ele pedir.
 - [ ] Página da rodada 11, que depende das vozes.
+
+## Anotado em 30/12, 15:00
+
+- **Nome alegre com imagem pensativa.** `developer_management positive` e `enthusiastic` e `developer_security enthusiastic` mostravam `thinking.png`. O Encaixe troca para as imagens `base_positive`, que já existem, usa a pose alegre em `scene_20` ("Parabéns, equipe!") e soma um teste. Conferir também `st_18:475` e `epilogue/desfecho.rpy:96` e `98`.
+- **Sinais (1F).** Os 21 desenhos, os gestos e a direção foram vistos e aprovados pela coordenação. Tamanho mínimo e lugar corrigidos em `4f697312`. Página `sinais-em-movimento.html` aberta para o dono em 30/12. Falta a revisão do código e a junção depois de 1C, Encaixe e 2A.
+- **Bancadas (1D), `evo/1d` em `a5a921b8`,** voltou da revisão com seis ajustes: a régua substitui o botão fixo, a hora do fechamento é sempre a das 72 h completas, carregar no meio do toque, movimento só enquanto a tela está aberta, alvo zero e duas capturas. Na junção: em `game/data/audio_local.json` vale o lado da main; não aplicar de novo o papel do GranaGo (`e8832861`).
+- **1C depois da 1D:** `st_01_chegada.rpy:96` passa a usar `st_app_gastos_beta.png`; `st_09_historias.rpy:123` fala os gastos que a imagem mostra (dois almoços, livros e transporte); conferir as falas do SGC em `co_01:87`, `co_04:25` e `co_09:26`.
+- **2E:** trocar "Ideias da aula" por "Material de apoio" em `universidade.rpy:691` e `transferencia_reserva.rpy:136`.
+- **3A, 3B e 3C:** chamar `teste_animado` nas cenas e criar o segundo caso de cada rota. Antes disso, ensinar o autopiloto a responder a `teste_animado_tela`.
+- **1A e 1B:** somar `teste_animado_tela` e `co_limite_tela` a `RW_MOVIMENTO_TELAS`; `painel_principal` precisa de cor de texto para botão desligado; a etiqueta verde mostra emendas finas em algumas escalas.
+
+## Anotado em 30/12, 15:45
+
+- **1C pronta em `d433a5fc`,** em bateria final. O Encaixe já junta a `evo/1c` na branch dele. Ordem: 1C, objetos da 1H, Encaixe, sinais.
+- **Conferência sobre a main com a 1C:** de nove achados, restam quatro de chuva (1A), um de hora (1C) e o plantão J01 (3A).
+- **Sinais:** 77 das 92 falas do mapa mudaram. A lista atual está em `provas/1c/emotes-do-mapa.tsv`; usar com `aplicar.py --textos-1c`.
+- **Tradução:** `provas/1c/textos-para-traducao.tsv` e `ids-sem-ingles.tsv` (494 blocos do inglês são cópia do português e já eram assim).
+- **Folhas da prova à noite** ficam mais laranja que o livro ao lado. Ver na conferência final.
+
+## Anotado em 30/12, 16:00
+
+- [ ] **Fonte (D14), resultado às cegas.** Seis personas simuladas: A 12, B 13, C 18, hoje 23, D 24 (soma das posições, menor é melhor). O Astra, também às cegas: B, A, D, C, hoje. **O dono votou na A em 30/12** e pediu outra letra dentro do celular e do notebook.
+- [ ] **2E:** o estilo `app_t` está preso à `DejaVuSans.ttf`; usar `gui.interface_text_font`, para a troca da fonte valer lá também.
+- [ ] **2D para 2B:** o ícone do SGC no notebook abre `app_sgc`. A moldura `7ea0c61b` já está na 2D como `fbde76d8`.
+- [ ] **2D para 3A:** `rw_app_apresentar("copia_rafa", "startup", 6)` quando a cópia do Rafa for instalada.
+- [ ] **2D para 3C:** `rw_app_apresentar("implantacao_compasso", "corporativo", 8)`.
+- [ ] **2D para 2C e onda 3:** chamar os eventos `chegada_*` nas cenas em que cada aplicativo aparece; hoje a história ainda não chama.
+- [ ] **2D, tradução:** 252 textos em `relatorios/2d/textos.md` da pasta de trabalho.
+- [ ] **2D na versão conjunta:** repetir `evo_produtos` e `evo_celular` depois da 2A e da 2B.
+- [x] **Sombra (1E), revisão de `2f627447`.** Corrigido em `2b269d3f`, em releitura. Nitidez entra. Faltavam medidas de Valéria, Edson, Davi, Sérgio e colega da optativa, o lado da luz em alguns lugares e a borda entre as pernas. Não vista em web nem em celular: conferir antes de publicar.
+- [x] **Sinais (1F), revisão de `4f697312`.** Corrigido em `c85fcfd5`, em releitura. Eram: cinco falas em que o sinal some ou a câmera corta, teste que exige lugar em todas, pose alegre nas falas 19 e 88. Os 21 continuam na história.
+- [ ] **Sinais depois da 1C na main:** gerar de novo `encaixe-testes.patch`, usar `chat_sinal` no caso `retratos`, rever as poses das falas 23 e 66 e apagar as 15 imagens antigas (menos `riso`, do Frescobol, e `reflexao`, enquanto a 2A usar).
+- [ ] **Aplicativos (2D), revisão de `0afcb0d7`.** Sete ajustes, três graves: beta que esconde o gasto repetido, documento repetido aceito e rascunho da central visível no celular do Edson.
+- [ ] **2D para 3A, 3B e 3C:** "Publicado" passa a depender do acontecimento na história. As linhas vêm em `provas/2d/encaixe-historia.patch`.
+- [ ] **Câmera (2F), revisão de `5300c57e`.** Entra depois de três acertos: foto que não grava, falas de Davi, Joseph e Kauã sem a cabeça no quadro e teclado na legenda. Falta conferir na web e em celular.
+- [ ] **Partidas salvas (1B), `48823662`.** Entregue e em revisão. Falta repetir as suítes das bancadas e do `hud_modal` com a margem nova dos botões (`a2b5cf09`).
+- [ ] **"Onde eu parei", textos da história.** O esboço aprovado (`parei7`) lembrava o acontecimento: "Na sexta, a Bia mandou a foto do caderno". Hoje a frase é geral, como "Você terminou a semana 3." Depois das falas da 1C e das cenas da onda 3, escrever por semana e rota uma frase do que aconteceu, uma do que ficou no meio e uma do que vem, sem contar o que a pessoa ainda não viu.
+- [ ] **Peso dos saves:** com a foto maior, cada save vai de cerca de 165 KB para 330 KB. Conferir na web e no celular antes de publicar.
+- [ ] **Partidas salvas, revisão de `b1ef24fd`.** Não entra ainda: gravar por cima sem pergunta quando falta a foto, Delete no cartão errado e clique que passa por baixo do resumo. Mais quatro acertos menores. A 2B já trabalha sobre `48823662` e precisa juntar a correção depois.
+- [ ] **Letra dos aparelhos (D14).** Comparar nas telas de 2A, 2B e 2D: Nunito, Source Sans 3 e, no SGC, a DejaVu de hoje, com cara de sistema antigo. O dono escolhe. Na troca, uma ou duas variáveis de fonte lidas pelos estilos dos aparelhos.
+- [ ] **Notebook com Texto maior (2B).** Dois casos de `notebook_acoes` não alcançam "Revisitar bancada" sem rolar; já era assim antes da 1C.
+- [ ] **Falas (1C), ponto `c8951f46`.** Junção provada em `ca781356`: lint e quatro suítes, cinco avisos de consistência (quatro ruas com chuva, da 1A, e a liberação J01, da 3A). Entra na main quando as suítes longas terminarem.
+- [ ] **Só o texto (T07).** Sem a caixa, a parte de baixo das cenas fica à mostra. A lista de pés cortados, emendas e objetos que a caixa escondia vai para o Encaixe. A receita de contorno precisa ler também com a letra A.

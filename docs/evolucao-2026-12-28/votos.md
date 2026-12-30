@@ -486,3 +486,15 @@ O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Ch
 **Como a coordenação leu.** São doze sinais: os seis pedidos e seis extras (bufando, suspiro, nota musical, nuvenzinha de chuva, foguinho e confete). Entram sem nova votação e aparecem numa página para ele ver. [Pedido completo](achados/implementacao/pedidos/1f-novos-sinais.md).
 
 **Movimento, no mesmo dia.** “Em particular, nas cenas os emotes podem ate ser animados (por exemplo, girando, pulsando, etc). Veja se faz sentido”. Faz: cada sinal ganha um gesto curto, uma vez só, e fica parado com o movimento desligado e no celular. Detalhes no mesmo pedido.
+
+**Aprovados em 30/12/2026.** Depois de ver [os 21 sinais em movimento](sinais-em-movimento.html): “Eu gostei muito dos sinais, aprovados, pode seguir com a orquestração”. Vale para desenhos, gestos e lugares. A junção não muda isso; qualquer troca de desenho volta a ele.
+
+**Voto, 30/12/2026.** Depois de ver a [página da letra](letra-do-jogo.html): “Eu gostei da fonte (A), mas acredito que dentro da mensagem no smartphone e notebook, poderia ter outra fonte para diferenciar e ser mais imersivo. faz sentido?”.
+
+**Como a coordenação leu.** A opção A (Atkinson Hyperlegible Next) vale para o jogo. Dentro da tela do celular e do notebook entra outra letra, a do aparelho. Fala, narração, escolhas, Preferências, Salvar, HUD e joguinhos ficam na A. Comparação nas telas novas antes de escolher a letra dos aparelhos; ele vê e decide.
+
+## Caixa de fala transparente, 30/12/2026
+
+“Uma outra coisa quie percebi é que muitas vezes a caixa de dialogo pode cobrir muito da tela, poderia ter uma opcao nas configuracoes para poder deixar transparente a caixa e exibir apenas o texto (mas por padrao vai a caixa de dialogo). E talvez tenha q ajustar a borda ou sobmreamento da letra para ela ficar legivel direto no cenario. Ataque isso em paralelo”.
+
+**Como a coordenação leu.** Uma escolha nas Preferências, com a caixa de hoje como padrão. A letra ganha contorno e sombra só no modo sem caixa. Conferir também o que a caixa escondia na parte de baixo das cenas (T07).

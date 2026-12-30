@@ -1,5 +1,7 @@
 # 1J, hora do céu
 
+**Atualização de 30/12, 15:45.** A 1C fez quase tudo no commit `1fc704de`. Esta frente não abre mais. Restam: chuva pintada em `st_08`, `st_12`, `co_08` e `co_12`, que espera o fundo seco da 1A; `st_16b:196` às 15h50 e o fundo de duas imagens de fim de semana, com a 1C. A segunda conferência de consistência verifica o resto deste pedido.
+
 Começa depois que a 1C entrar na main. Implementa GPT-6.3-Astra High (quem fez a conferência); revisa Claude Opus 5.6 High.
 
 **Regra.** Janeiro e fevereiro no Rio: dia até 17h30, tarde dourada até 18h45, anoitecer até 19h05, noite depois disso. Muda a hora do relógio, não a arte. O relógio nunca anda para trás no mesmo dia.
