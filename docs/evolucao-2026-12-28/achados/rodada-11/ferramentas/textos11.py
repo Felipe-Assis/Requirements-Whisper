@@ -6,7 +6,7 @@ fala=lambda i:re.sub(r"\[(riso|suspiro|pausa)\]\s*","","  ".join(t[1] for t in R
 tem=lambda r,i:os.path.exists(D+f"vozes/rodada-{r}/{i}.mp3")
 def bt(r,a,q): return f'<button type="button" class="ouvir" data-ouve="../{a}" aria-pressed="false" aria-label="Ouvir {_e(r)}, {_e(q)}">{_e(r)}</button>'
 def sel(i,n,ops=("Boa","Entonação ruim","Exagerada","Timbre diferente","Não serve")): return f'<select data-fala="{_e(n)} {i}" aria-label="O que achou da fala {i} de {_e(n)}?"><option value="">O que achou?</option>{"".join(f"<option>{o}</option>" for o in ops)}</select>'
-def linha(i,antes=()): q=RO[i]["quem"]; return f'<li><div><b>{_e(nome(q))}</b>{_e(fala(i))}</div><span>{"".join(bt(f"Rodada {r}",f"rodada-{r}/{i}",nome(q)) for r in antes if tem(r,i))}{bt("Agora" if antes else "Ouvir","rodada-11/"+i,nome(q))}{sel(i,nome(q))}</span></li>'
+def linha(i,antes=()): q=RO[i]["quem"]; return f'<li><div><b>{_e(nome(q))}</b>{_e(fala(i).replace('[baixo]',''))}</div><span>{"".join(bt(f"Rodada {r}",f"rodada-{r}/{i}",nome(q)) for r in antes if tem(r,i))}{bt("Agora" if antes else "Ouvir","rodada-11/"+i,nome(q))}{sel(i,nome(q))}</span></li>'
 def cena(t,leg,ids,seg=None,antes=()):
     c=f'<p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px">{bt("A cena inteira","rodada-11/cena_"+seg,t)}</p>' if seg else ""
     return f"<figure><h3>{t}</h3><figcaption>{leg}</figcaption>{c}<ol>{''.join(linha(i,antes) for i in ids if i in M['falas'])}</ol></figure>"
@@ -14,11 +14,11 @@ cenas=lambda *f:'<div class="vozes">'+"".join(f)+"</div><!--v-->"
 MUDOU=[("Exclamações e perguntas monótonas","<b>O erro foi meu.</b> Na rodada 10 eu tirei as tags de emoção do Higgs. Elas voltaram, do jeito que o guia oficial manda, e <a href='#animo'>regravei as falas</a>."),
 ("“Documente para não esquecer e não regredir”","Escrevi <a href='../vozes/diretrizes-higgs.md'>Como dirigir o Higgs</a>. E o programa agora se recusa a gravar uma frase com ! ou ? sem emoção."),
 ("“Reveja globalmente”","Gravei uma fala do jogo com cada pessoa do <a href='#elenco'>elenco</a>, para você achar quem ainda soa chapado."),
-("Joseph","<a href='#joseph'>Vozes novas</a>. A nova é mais séria e dá ordens. Também envelheci: as anteriores soavam com 38 a 40 anos, e no desenho ele tem uns 55."),
+("Joseph","<a href='#joseph'>Vozes novas</a>. Você escolheu a terceira, rouca e impaciente. Também envelheci: as anteriores soavam com 38 a 40 anos, e no desenho ele tem uns 55."),
 ("Gírias da Copa e do Bento: “Pode mais”","Mudei 155 das 301 falas. <a href='#copa'>Ouça a cena</a>."),
 ("Diálogo da TIA NEIDE forçado","<a href='#neide'>Reescrito</a>. O Jorge descobre na hora, na sua frente."),
 ("Itens do Xô, Pombo!","Eram só aparência. <a href='#pombo'>Agora coisa leve sobe mais rápido</a>.")]
-B.append(f'''<header class="abre" id="inicio"><h1>As emoções voltaram para as vozes</h1><p>Esta página mostra o que mudou no que você marcou na décima rodada. O resto estava aprovado, e <b>a implementação já começou</b>, como você autorizou.</p></header>
+B.append(f'''<header class="abre" id="inicio"><h1>As emoções voltaram para as vozes</h1><p>Esta página mostra o que mudou no que você marcou na décima rodada. <b>Você já respondeu a tudo isto em 29/12</b>, e a implementação está em andamento. A página fica como registro, com o Joseph regravado na voz que você escolheu.</p></header>
 <section>{tab(["Você apontou","O que fiz"],MUDOU)}</section>''')
 B.append(prop("animo","Exclamações e perguntas","Compare as três versões da mesma fala.",
  cenas(cena("As doutoras","A primeira é a fala da Nathalia que você citou.",["s1","s2","s3","s4"],"saude",(9,10)),cena("A Bia","",["t1","t2","t3"],"startup",(9,10)),cena("A Joice e a pilha de louça","Você aprovou o texto e pediu mais entonação.",["jo1","jo2","jo3","jo4"],"joice",(10,)),cena("Robert, Davi e Rafa","",["rb1","rb2","dv1","dv2","rf1","rf2","rf3"],None,(10,)))
@@ -30,7 +30,7 @@ EE=[i for i in RO if i.startswith("e_") and i in M["falas"]]
 B.append(prop("elenco","O elenco todo","Uma fala do jogo por pessoa, com exclamação ou pergunta. Falta a Neusa, que ainda não tem fala própria no jogo. Não precisa ouvir todas: marque só quem incomodar.",
  cenas(cena("Quem não apareceu nas cenas acima",f"{len(EE)} pessoas, em ordem de história.",EE)),voto("elenco","O elenco todo","Como ficou?",["Pode gravar assim","Alguns ainda não"],"Quem? (opcional)")))
 B.append(prop("joseph","O Joseph",JS["texto"],
- cenas('<figure><ol>'+"".join(f'<li><div><b>{o["nome"]}</b>{_e(o["como"])}</div><span>{bt("Ouvir",o["arq"],"Joseph, "+o["nome"])}</span></li>' for o in JS["opcoes"])+'</ol></figure>',cena("Em cena, com a primeira opção","",["jp4","jp1","jp2","jp3"],None,(10,))),
+ cenas('<figure><ol>'+"".join(f'<li><div><b>{o["nome"]}</b>{_e(o["como"])}</div><span>{bt("Ouvir",o["arq"],"Joseph, "+o["nome"])}</span></li>' for o in JS["opcoes"])+'</ol></figure>',cena("Em cena, com a terceira, que você escolheu","",["jp4","jp1","jp2","jp3"],None,(10,))),
  esc("joseph","O Joseph","Qual combina?",[o["nome"] for o in JS["opcoes"] if o.get("vota",1)]+["Nenhuma"],"Se nenhuma: mais grave, mais jovem, mais seco? (opcional)")))
 B.append(prop("copa","A Copa e o Bento, com mais gíria","Danilo é o mais solto, Tomás é empolgado, Renato ironiza e o Bento é carinhoso.",
  cenas(cena("A Copa do bairro","Tomás, Renato e Danilo.",[f"fc{k}" for k in range(1,12)]+["fd1","fd2"],"copa"),cena("Danilo, com a gíria mais forte","Falas soltas do favor das camisas.",["fg1","fg2","fg3","fg4"]),cena("Bento","O cachorro Pingo fugiu na chuva.",[f"bt{k}" for k in range(1,6)],"bento"))
@@ -45,7 +45,7 @@ B.append(prop("pombo","Os itens do Xô, Pombo!","Você tinha razão: colher, cha
  tab(["O que o pombo pega","O que acontece"],[("Óculos e açúcar, leves","Ele sobe rápido, em 1,6 segundo. Molhe primeiro."),("Colher e chave, pesadas","Ele sobe devagar, em 3 segundos. Dá tempo.")])
  +"<p>Uma etiqueta embaixo de cada prato diz “leve” ou “pesada”. Os pontos não mudaram, mas as peças leves ficaram mais difíceis de salvar. O Frescobol ficou como você aprovou. Para ir direto, escolha a mesa 2.</p>"+P("pombo10"),
  esc("pombo","Os itens do pombo","Deu para sentir a diferença?",["Deu, aprovo","Deu, mas prefiro só aparência","Não deu"])))
-DEC=[("A voz do Joseph","A primeira: seca, séria, dá ordens.","Você pediu “mais séria e autoritária”. Os dois modelos concordaram."),
+DEC=[("A voz do Joseph","Eu tinha ficado com a primeira. Você trocou pela terceira.","Valeu o seu ouvido."),
 ("“Os cara acha a maior graça”","Fica.","Você pediu mais gíria, e o Danilo já fala “os cara” em outras cenas."),
 ("“Três já dá um bonde”, do Bento","Volta para “grupo”.","No Rio, “bonde” também é gente armada. E a graça da fala é ele saber cuidar de grupo."),
 ("“Caraca, mané!”, do Danilo","Fica só “Caraca!”.","Sem ouvir o tom, dá para ler como xingamento."),

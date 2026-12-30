@@ -15,7 +15,7 @@ label im_startup_abertura_1:
     st_mentora "Sexta, três da tarde, e a semana já rendeu. Aqui a tarde de sexta é livre: cada um escolhe onde pôr o tempo."
     show st_mentora thinking at planos_posicao(center_zoom)
     st_mentora "Esse é o mapa. Cada lugar mostra quem está lá e o que dá para fazer. Toda ação custa minutos, e o relógio não volta."
-    st_mentora "Ajudar alguém e observar gente usando o app cansam mais. Sua energia fica embaixo do relógio. Descansar também é escolha, viu?"
+    st_mentora "Ajudar alguém e observar gente usando o app cansam mais. No mapa, a energia aparece ao lado do relógio. Descansar também é escolha, viu?"
     st_mentora "Às vezes você vai ver alguma coisa que vira pista. Ela pode ajudar numa conversa mais para frente."
     show st_mentora neutral at planos_posicao(center_zoom)
     $ cam25_foco(0.50, 0.34, 1.14, t=1.8, desfoque=3.0)

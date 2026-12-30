@@ -324,14 +324,21 @@ init 7 python:
         renpy.show(("bg",) + (renpy.get_attributes("bg", layer="master") or ()),
                    what=Fixed(fundo, folha, xysize=(config.screen_width, config.screen_height)))
 
+    def _campus_foto_mural(arquivo, w, h):
+        # O ajuste cover sozinho deixa sobrar imagem por fora do papel.
+        largura, altura = renpy.image_size(arquivo)
+        escala = min(largura / w, altura / h)
+        cw, ch = round(w * escala), round(h * escala)
+        recorte = ((largura - cw) // 2, (altura - ch) // 2, cw, ch)
+        return Transform(Crop(recorte, arquivo), xysize=(w, h))
+
     def campus_mural_serie(ordem):
         """As três fotos na ordem escolhida, com o título embaixo."""
         partes = []
         for i, q in enumerate(ordem[:3]):
-            partes += [(20 + i * 325, 170), Solid("#fbf7ee", xysize=(310, 330)),
-                       (32 + i * 325, 182), Transform(CAMPUS_FOTO_QUADRO[q], xysize=(286, 230), fit="cover"),
-                       (20 + i * 325, 420), Fixed(Text(FAVOR_CAMPUS_QUADROS[q][0], size=30, color="#28322f", text_align=0.5, xalign=0.5, yalign=0.5),
-                                                  xysize=(310, 76))]
+            partes += [(20 + i * 325, 170), letreiro_suporte("nota", 310, 330, "#fff8eb"),
+                       (34 + i * 325, 185), _campus_foto_mural(CAMPUS_FOTO_QUADRO[q], 267, 218),
+                       (34 + i * 325, 405), letreiro_texto(FAVOR_CAMPUS_QUADROS[q][0], 265, 65, 30, "#463932")]
         campus_mural(Composite((1000, 740), *partes))
 
     def campus_avesso_lugar(destino):
@@ -373,6 +380,8 @@ init 7 python:
 
     def campus_mural(material):
         """Prende um material de 1000x740 no mural do plano do quadro."""
+        if plano_nome().endswith("_noite"):
+            material = Transform(material, matrixcolor=TintMatrix("#f6c9b9"))
         renpy.show("campus_mural", what=Fixed(
             localidade_material_projetado(material, ((1290, 195), (1715, 125), (1715, 485), (1290, 480)), (1920, 1080)),
             xysize=(config.screen_width, config.screen_height)))
@@ -380,15 +389,16 @@ init 7 python:
     def campus_mural_mostra():
         # A foto pronta mostra os dois lugares de fala; nos outros formatos ficam os cartões.
         if favor_historia_valor("mostra", "formato") == "dupla":
-            foto = [(50, 40), Solid("#fbf7ee", xysize=(900, 520)),
-                    (70, 58), Transform(CGS["favor_mostra"]["arquivo"], xysize=(860, 484), fit="cover")]
+            foto = [(50, 40), letreiro_suporte("nota", 900, 520, "#fff8eb"),
+                    (74, 56), _campus_foto_mural(CGS["favor_mostra"]["arquivo"], 814, 456)]
         else:
             foto = []
             for i, cor in enumerate(("petroleo", "amarelo", "branco")):
                 foto += [(-55 + i * 320, 40), Transform("images/favores/objetos/cartoes_mostra_%s.png" % cor, xysize=(470, 470), fit="contain")]
-        legenda = Text(_("Mostra dos três minutos\ngrupo da optativa"), size=46, color="#28322f", text_align=0.5, xalign=0.5, yalign=0.5)
+        legenda = __(_("Mostra dos três minutos\ngrupo da optativa")).replace("\n", " · ")
         campus_mural(Composite((1000, 740), *foto,
-            (190, 585), Fixed(Solid("#f2e2a8"), legenda, xysize=(620, 145))))
+            (45, 578), letreiro_suporte("nota", 910, 124, "#ffe9ab"),
+            (81, 585), letreiro_texto(legenda, 807, 96, 39, "#42382d", uma_linha=True)))
 
 # Os planos novos soam como a sala. RW_AUDIO é lido em init 20.
 init 21 python:

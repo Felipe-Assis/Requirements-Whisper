@@ -350,3 +350,119 @@ Depois da queda de luz das 20h05:
 > Continue a orquestracao e o trabalho dos subagentes que foi interrompido por uma queda de luz. Continue documentando e explorando e implementando. De continuidade aos trabalhos
 
 > Por favor, revise tudo o que foi discutido desde o inicio da sessao e documentado, e atencao para nao esquecer nada que foi decidido e aprovado
+
+> Sim, mas voce tem os htmls anteriores como referencia? la ja tinha um esboço dos aplicativos, telas, backgrounds, efeitos, etc
+
+> Existe algo q eu precise aprovar ainda? Me mostre
+
+Resposta em [para-aprovar.html](para-aprovar.html).
+
+Jogando, com uma captura da cozinha da república (`story/favores/18_conta_sopa.rpy`):
+
+> A proposito, algumas telas podem ter alguns personagens nao encaixando corretamente como eh o caso do Guto
+
+## Mensagens curtas que faltavam aqui
+
+Conferência do Astra em 29/12/2026, sobre as 37 primeiras mensagens. Todos os votos já estavam registrados. Faltavam estas, que não mudam nenhum voto:
+
+| Quando | O que ele escreveu | Situação |
+|---|---|---|
+| Início | "Deixando claro que voce nao deve implementar mudanças e sim coletar todos os achados em uma nova pasta em docs, e criar um html me explicando as propostas, a razao de cada proposicao, algum exemplo, etc" | Vale para as páginas. A parte de não implementar foi superada em 29/12 |
+| R2 | "use multiplos agentes, personas, etc" | Continua |
+| R4 | "Entenda que pode usar quantos subworkers precisar, escolha as skills de acordo, sem poupar recursos" | Continua |
+| R4 | "Pode usar quantos agentes for necessario, sem economias, instale o que for necessario de dependencias." | Continua |
+| R4 | "Parece q computador reiniciou, Pode continuar a exploracao que estava fazendo?" | Feito |
+| R6 | "Higgs v3 é gratuito? Se nao fosse a liença, ele poderia ser usado localmente?" | Respondido; roda neste computador |
+| R6 | "PC reiniciou por queda de luz, pode continuar os trabalhos, retomar os subagentes, workers, etc" | Feito |
+| R6 | "Vc tinha mencionado higsgield para uso de pesquisa? chegou a tentar usar?" | Testado: o Higgs Audio v3 |
+| R9 | "quem é danilo moura, me mostre uma foto" | Respondido na conversa |
+| R10 | "Uma pergunta, eu tenho creditos da openAI, a openAI nao permite gerar vozes nao?" | Respondido; ele manteve o plano original |
+| R10 | "Terminou? Abriu o html?" | Respondido na conversa |
+| R11 | "Passe mais uma rodada sobre estes pontos" | É a R11 |
+
+## Página do que faltava aprovar, 29/12/2026
+
+Palavras do dono, coladas da [página](para-aprovar.html):
+
+> - Exclamações e perguntas: Sim, pode gravar o jogo assim
+> - A voz do Joseph: Terceira. A primeira eu acho, é a que você usa como "agora" em "Em cena, com a primeira"
+> - O diálogo da TIA NEIDE: Aprovo
+> - Os itens do pombo: Deu, aprovo
+> - O que decidi por você: Concordo com tudo
+> - Ideias guardadas: Marca de rota concluída no portal, Telefone da recepção na chegada da Saúde, Defender a mudança no comitê com o ensaio
+> - Enviar para o repositório: Sim, enviar ao fechar cada onda
+> - Arquivos .codex/hooks: Deixe fora
+
+As ideias não marcadas ("Da outra vez, você...", "Janelas acesas" e "Carta do estágio anterior") continuam guardadas.
+
+Depois da segunda queda de luz, às 21h56:
+
+> Meu PC reiniciou por uma queda de luz no bairro, pode continuar a orquestracao e dar continuidade a todos os subagentes. nao economize tokens, siga ate o final
+
+Em 30/12, depois da terceira queda de luz (o computador voltou às 8h52), ele repetiu o mesmo pedido: continuar com todos os agentes, sem economizar, até o final.
+
+## Pedido novo, 30/12/2026
+
+Em paralelo à implementação, e **com página HTML antes de aplicar**:
+
+- Avaliar com o Astra 6.3 os 16 repositórios 3D de um post, para “deixar a imagem mais polida sem ter que regerar todas as imagens”, e dizer se a instrução de render “AAA” faz sentido numa visual novel.
+- “Auditoria nos áudios e sons e VFX”, brainstorming e o que serve do `wyzowl/sfx-kit`, “pensando em como aumentar engajamento do jogador”.
+- Revisar os emotes: “evite emotes que já são uma face (pois a propria face do personagem deveria transmitir isso)”. Ficam exclamação, confusão, interrogação, reticências, nuvem, lâmpada e parecidos. Pode gerar iconografia nova com o Codex e o Astra.
+- “De resto, siga a implementação que já estava fazendo.”
+
+Sobre a placa “OFERTA” do bandejão, com captura: “às vezes fica torto e um retangulo branco destoa das demais coisas. […] Deve evoluir para algo melhor (ou até mesmo gerar uma imagem separada no codex e depois aplicar por cima). Voce decide”. Vale para todos os cartões e papéis postos por cima do cenário.
+
+## Rodada 12, 30/12/2026
+
+Palavras do dono, coladas da [página](rodada-12.html):
+
+> - Luz do lugar no personagem: Suave, com a forte onde ficar bem. Eu gostei, em algumas o forte parece q deixa a imagem mais escura? Como é o caso do Vinícius (Startup, terraço à noite), então o leve naqueles casos. Mas em outros o forte ficou bom como em Corporativo, janela no fim da tarde. Parece q misturou bem. Em Corporativo, sala de servidores, o forte tambem ficou legal, os personagens se misturam melhor. Na realidade, na maioria dos casos o forte é melhor, eu gostei dessa direção.
+> - Sombra embaixo do sapato: Pode aplicar. Concordo que a sombra precisa evoluir, não é possível pegar a silhueta do personagem e projeta uma sombra de acordo com a direção que está vindo a luz e esmecer/distorcer um pouco? Confesso que o depois ficou discreto demais e parece n'ao combinar com o ângulo em que a luz está entrando. Qual a melhor forma de fazer isso?
+> - Móveis na frente do personagem: Não fazer. Ficaram horríveis, honestamente. Não precisa colocar os personagens no fundo e algum móvel grande na frente. Mas falo sobre talvez redesenhar ou desenhar coisas pequenas q possam dar uma sensação de profundidade nas aproximações ou movimentações de câmera
+> - Ferramentas e nitidez: Concordo, não instalar nada
+> - Desenho dos emotes: Gostei
+> - Quantos momentos com emote: 41, com os extras. Manter os que ja existem, trocando para o novo modelo, e pode fazer os extras.
+> - Placas e cartazes: Pode seguir assim. Essa direção está boa, pode fazer para o restante que precisar
+> - Em quais a proposta ficou melhor?: Desfazer no GranaGo. O som de vibração proposto ainda está mt baixo nos exemplos mostrados. Eu gosto do som do teclado, não é questão de apenas ajustar o timing? Um som de confirmação após é legal (candidatura notebook). Sendo honesto, algumas do Hoje eu preferi. Os sons novos estão mt abafados
+> - Qual suspiro usar: A outra gravação. O atual ficou melhor exceto para Malu
+> - Respostas na tela: Fazer os oito
+> - Quais ideias fazer?: A última imagem da semana, O combinado aparece na hora do aperto, O túnel, de novo na sua mão, A brincadeira que virou objeto, A sua frase no aviso, A vaga que você quase escolheu
+> - Cena do túnel: sem resposta
+> - Cortes no fim da semana e nos relatórios: Pode cortar
+
+E pediu para "considerar e ajustar os planos de orquestracao, etc para incluir tbm apos os ajustes".
+
+**Como a coordenação leu dois trechos.** Emotes: ele marcou 41, mas escreveu para manter os que já existem. Nenhum momento atual sai; todos trocam de desenho. Suspiros: a gravação de hoje fica para todos, em volume audível, e Malu usa a outra.
+
+## Chegadas, 30/12/2026
+
+Ao ver a janela de teste da chegada ao prédio da equipe: “Estou vendo a entrada da torre, e embora o enquadramento desse teste esteja errado. eu acho que essas entradas dramaticas e cinematograficas bem legais. pode ser replicado em outras (com a opcao de pular apos a primeira vez vista)”.
+
+**Como a coordenação leu.** Na primeira vez em cada lugar, a chegada toca inteira, em até uns 6 segundos. Da segunda em diante, dá para pular desde o começo. Com movimento desligado, avanço rápido ou leitura por voz, vai direto ao quadro final.
+
+## Letreiro com o nome do lugar, 30/12/2026
+
+“Ao chegar pela primeira vez em um predio, deveria ter um letreiro que aparece no topo do cenario com o titulo daquele lugar (e.g., "Predio XYZ"), com uma fonte mais bonita e adequada ao jogo, no mesmo padrao q tem em outros jogos, tipo Zelda, etc”.
+
+**Como a coordenação leu.** Na primeira visita de cada partida, o nome surge no alto enquanto a câmera entra, fica uns segundos e some sozinho. Nas outras visitas não aparece. A referência é o costume dos jogos de aventura, sem copiar letra nem desenho de nenhum.
+
+## Página curta de aprovação, 30/12/2026
+
+Respostas à página [para-aprovar-2.html](para-aprovar-2.html):
+
+> - Sombra no chão: Usar a recomendada em cada cena. Eu gostei bastante.
+> - Onde usar?: Startup, Feira, Festa surpresa, Café da Torre. Gostei da direção utilizadas nessas cenas. se encontrar outras em que isso faz sentido, pode implementar também.
+> - Vibração: C
+> - Confirmação da candidatura: A, mensagem enviada
+> - Quais podem entrar?: Reunião, Foto, Cordão de luz
+> - Em qual suspiro dá para ouvir chiado?: sem resposta. Da pra ouvir um chiado bem leve mas nao é problema
+
+**Como a coordenação leu.** Sombra forte onde o sol ou o poste marcam o chão, suave onde a luz se espalha. Vale para todas as cenas em que os pés aparecem. Objetos pequenos nas quatro cenas e em outras parecidas, com a mesma medida: um detalhe por cena, só enquanto a câmera anda. Os cinco suspiros entram como estão.
+
+## Consistência, 30/12/2026
+
+“Sim, muito importante ter validacoes de consistencia, cenarios, personagens, UI, etc”. Virou etapa obrigatória do fim de cada onda: [conferência de consistência](achados/implementacao/consistencia.md).
+
+## Guia visual, 30/12/2026
+
+“O Guia visual ainda vai ser atualizado no final, certo? Vi que faltam as atualziacoes do smartphone, notebook, etc. Coisas q vc ainda esta fazendo. Deixe agendado”. Lista e datas por onda em [guia-visual.md](achados/implementacao/guia-visual.md).

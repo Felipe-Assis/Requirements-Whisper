@@ -201,8 +201,9 @@ label favor_historia_convite(favor_id):
     if favor_id in favores_aceitos:
         $ rw_audio_direct("atividade")
         return True
+    $ renpy.dynamic(fh_convite=FAVORES[favor_id]["titulo"])
     menu (tipo="conversa"):
-        "Aceitar este favor":
+        "Aceitar este favor: [fh_convite!t]":
             $ favor_iniciar(favor_id)
             $ favor_escolher(favor_id, "convite", "aceito")
             $ rw_audio_direct("atividade")

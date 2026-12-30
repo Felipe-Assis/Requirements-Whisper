@@ -14,23 +14,25 @@
 
 - Onde o plano diz que o dono escolhe, lê, joga ou ouve antes de seguir, a coordenação decide e segue. Consulta Claude Fable 5.2 e GPT-6.3-Astra, compara com os votos e registra a escolha, o motivo e como desfazer em `docs/evolucao-2026-12-28/decisoes-na-ausencia.md`.
 - Voto do dono vence parecer. Nenhum parecer reabre o que ele aprovou.
-- Só ficam para ele: push, publicação, gasto, abrir mão de algo aprovado, fato de história que contradiga o roteiro e teste em aparelho físico.
+- **Push: autorizado ao fechar cada onda.** Antes, conferir segredos e tamanho. Os arquivos `.codex/hooks` ficam fora.
+- Só ficam para ele: publicação, gasto, abrir mão de algo aprovado, fato de história que contradiga o roteiro e teste em aparelho físico.
 - Cada escolha vira commit separado quando der, para poder sair com `git revert`.
 - As escolhas já feitas e os pareceres estão em [decisões na ausência](../evolucao-2026-12-28/decisoes-na-ausencia.md). Leia a parte da sua frente.
 - **Ciclo de cada onda:** reservar arquivos, abrir uma pasta por frente a partir da `main`, implementar com prova, revisar em outra execução, corrigir, juntar uma por vez, rodar a fila conjunta e as nove partidas, atualizar a tabela final. A frente seguinte cujos arquivos já estão livres começa sem esperar a onda inteira.
-- **Modelos, por ordem do dono:** implementam GPT-6.3-Astra e Claude Opus 5.6, sem economia. Onde as tabelas dizem Sol na execução, vale Astra High em regra, estado e concorrência, e Opus High em tela, texto e jornada. A revisão é do outro modelo: Opus revisa Astra, Astra revisa Opus.
+- **Modelos, por ordem do dono:** implementam GPT-6.3-Astra e Claude Opus 5.6, sem economia. Onde as tabelas dizem Sol na execução, vale Astra High em regra, estado e concorrência, e Opus High em tela, texto e jornada. A revisão é do outro modelo: Opus revisa Astra, Astra revisa Opus. Essa troca de revisor é escolha da coordenação, porque ele liberou os dois modelos sem economia. Vale no lugar de Sol e Sonnet nas tabelas abaixo.
 - Até quatro frentes escrevendo ao mesmo tempo. As pastas ficam sem a mídia pesada de `docs/`. Testes e capturas vão para o X:.
 
 ## Como trabalhar
 
-- O aceite de cada código vem de “Vale hoje” e de [Comportamento aprovado, item a item](../evolucao-2026-12-28/decisoes.md#comportamento-aprovado-item-a-item). Valem as regras G01 a G20 de [decisoes.md](../evolucao-2026-12-28/decisoes.md). As fontes da R10 indicadas abaixo atualizam os pontos correspondentes. Divergências voltam à coordenação. A frente só fecha com prova de cada código. O que não couber volta com o motivo, e ninguém corta sozinho. As suítes somam ao aceite, não o substituem.
+- O aceite de cada código vem de “Vale hoje” e de [Comportamento aprovado, item a item](../evolucao-2026-12-28/decisoes.md#comportamento-aprovado-item-a-item). Valem as regras G01 a G22 de [decisoes.md](../evolucao-2026-12-28/decisoes.md). As fontes da R10 indicadas abaixo atualizam os pontos correspondentes. Divergências voltam à coordenação. A frente só fecha com prova de cada código. O que não couber volta com o motivo, e ninguém corta sozinho. As suítes somam ao aceite, não o substituem.
+- **Toda tela, cena ou efeito segue um esboço aprovado.** [esbocos.md](../evolucao-2026-12-28/achados/implementacao/esbocos.md) diz qual protótipo vale para cada código, em que página ele está e que imagens abrir. A entrega traz a captura do jogo ao lado do esboço, e a revisão compara as duas.
 - Usar o [mapa técnico](../evolucao-2026-12-28/achados/rodada-6/mapa-tecnico.md) para localizar o código. As reservas e os testes deste plano já incluem os ajustes da [revisão com evidências](../evolucao-2026-12-28/achados/rodada-10/revisao-do-plano.md). Caminhos do jogo partem de `game/`. Telas sem pasta ficam em `scripts/mechanics/`.
 - Um responsável por arquivo de cada vez. Pedir os encaixes a ele. A coordenação confere as reservas antes de distribuir. Uma pessoa cuida do autopiloto. Integrar uma frente por vez, com um commit local por funcionalidade. Usar `git revert` da entrega local para desfazer. Push e publicação exigem pedido próprio.
-- Preservar labels, variáveis salvas, retornos `from` e `id` de fala traduzida. Declarar cada estado novo uma vez com `default`. Testar salvar, carregar e voltar a fala. O dono aceita recomeçar sem conversão. Conferir data e miniatura dos saves antigos e a falta de contexto.
+- Preservar labels, variáveis salvas, retornos `from` e `id` de fala traduzida. Declarar cada estado novo uma vez com `default`. Testar salvar, carregar e voltar a fala. O dono decidiu em 24/12/2026, em outra conversa, que saves de versões antigas não precisam funcionar. Dentro da mesma versão, salvar e carregar continuam valendo. Conferir data e miniatura dos saves antigos e a falta de contexto.
 - Cada frente entrega texto e IDs com a mudança. A coordenação faz uma extração por lote com `& $python $renpy $copia translate english`, revisa o diff em `tl/english/` e incorpora as traduções. Repetir `localizacao` e `traducao_abertura` em cópia atualizada.
 - Seguir [personagens](../personagens.md), [guia de texto](../evolucao-2026-12-28/achados/rodada-6/guia-de-texto.md) e protótipos. Manter função e acabamento. Joice é coadjuvante. Quem joga não desenha nem tem gênero definido. Tudo funciona sem internet, turma ou professor.
 - Conferir catálogo e cotas no Orca antes de distribuir. Registrar modelo e esforço pedidos e efetivos. Aqui Astra é GPT-6.3-Astra, Sol é GPT-6.2-Sol, Opus e Sonnet são Claude 5.6. GPT-6.1 Terra Low roda e coleta, Medium faz capturas. A sessão principal coordena.
-- Revisão independente, só leitura. Outro Sol High para estado salvo, concorrência e demais mudanças de alto risco. Sonnet ou Sol Medium para risco médio, uma vez por lote e depois só no que mudou. A coordenação confere testes e capturas de baixo risco.
+- Revisão independente, só leitura, em outra execução. High para estado salvo, concorrência e demais mudanças de alto risco. Medium basta para risco médio, uma vez por lote e depois só no que mudou. A coordenação confere testes e capturas de baixo risco.
 
 ### Verificação local
 
@@ -73,6 +75,14 @@ foreach ($nome in (@('lint') + $filas[$frente])) {
 - Depois de cada junção, rodar lint e as suítes da frente na versão junta.
 - Na junção, registrar por código a prova, revisão e pendência na tabela final. A coordenação mantém os guias comuns, `CHANGELOG.md` e aprendizados. Conferir a integração antes de retirar pastas de trabalho e temporários. Mostrar ao dono um roteiro curto por onda.
 - **Fechamento, depois da onda 4 e antes de dizer que terminou.** Percorrer as três rotas e conferir deslocamentos, fachadas, mapa e onde cada pessoa está. Conferir o equilíbrio de cenas do elenco. Rever cada código de `decisoes.md` contra o jogo, um por um, com prova. Rodar uma leitura com as personas de `docs/PERSONAS.md` sobre capturas reais, rotulada como simulação. O que não bater volta à frente dona.
+
+### Conferência de consistência
+
+Pedido do dono em 30/12. O roteiro está em [consistencia.md](../evolucao-2026-12-28/achados/implementacao/consistencia.md): personagens, encaixe, cenários, telas, fatos, falas, som e movimento. Roda por programa a cada junção e inteira no fim de cada onda, na versão conjunta. **A onda só fecha e só vai ao GitHub sem contradição grave em aberto.** Astra High prepara e confere; Opus High vê as mesmas pranchas em separado.
+
+### Guia visual
+
+Atualizado no fim de cada onda e fechado antes de publicar, pela lista em [guia-visual.md](../evolucao-2026-12-28/achados/implementacao/guia-visual.md). Opus High faz, a coordenação confere no navegador e abre para o dono. A onda não fecha sem a parte dela.
 
 ## Ondas
 
@@ -202,7 +212,7 @@ if ($LASTEXITCODE) { throw 'Conferir Playwright e Chromium' }
 node tools/verificar-toque-web.cjs http://127.0.0.1:8086/index.html (Join-Path $qa 'toque-web')
 ```
 
-O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Incluir o vapor e as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. M04 vem depois, em três lotes, sem parar para voto. Os dois primeiros lotes entram no roteiro que o dono vai rever.
+O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Além das duas chegadas da R5, conferir o interior do café da R6, com vapor nas xícaras e a árvore do lado de fora. Incluir as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. M04 vem depois, em três lotes, sem parar para voto. As demais fachadas ganham chegada própria (M08), com Pular a partir da segunda vez. Os dois primeiros lotes entram no roteiro que o dono vai rever.
 Suítes: `camera25d`, `cenarios_vida`, `cenarios_novos`, `cenarios_transicoes`, `quadros_cena`, `cenario_frente`, `cgs`, `rostos_vivos`.
 
 **1B.** Reservar `screens.rpy`, `logic/audio_local.rpy`, `ui/styles/produtos.rpy`, `chat_screen.rpy` e `learning_activities.rpy`. Entregar os estilos a 1D e a palavra tocável de J10 a 1C.
@@ -215,9 +225,9 @@ Suítes: `interface`, `retomada_interface`, `plano_retomada`, `paletas_interface
 
 **1C.** Reservar `story/` inteiro nesta onda, `data/chat_roteiros.rpy`, os índices de áudio e emotes e testes de texto, exceto os reservados. Encaixar o Mercado já no piloto, os termos de J10 e as bancadas em `co_16_codificacao.rpy`. Separar uma amostra das falas para o dono ler depois.
 
-- H01 traz a foto da blusa. H02 cobre as onze falas. H03 tem cinco momentos. São “Caiu?”, aposentadoria do Jorge, silêncio opcional na entrevista da Bia, incidente e entrevista das doutoras.
+- H01 traz a foto da blusa. H02 cobre as onze falas. H03 tem cinco momentos. São “Caiu?”, aposentadoria do Jorge, silêncio opcional na entrevista da Bia, incidente e entrevista das doutoras. Nesta, quem espera ouve a Nathalia contar que completou três respostas de cabeça. Com a Michelle, o silêncio não rende nada. Nenhum caminho perde requisito, e o sinal de continuar fica na tela.
 - Tainá rascunha a exclusão na semana 1 e Davi faz a tela clicável na 3. Contar a entrega do conserto do gasto repetido entre as semanas 6 e 7, antes do discurso que a cita. Nenhuma fala contradiz quem desenhou a tela. Em `co_13_arquitetura.rpy`, o Compasso envia o pedido e o chamado fica no SGC. Dizer quem da clínica confirmou a ficha sem CPF na semana 8.
-- Incluir os 31 consertos de [H13](../evolucao-2026-12-28/achados/rodada-8/incoerencias.md). Conferir também as 46 falas de figurantes e textos guardados em dados.
+- Incluir os 31 consertos de [H13](../evolucao-2026-12-28/achados/rodada-8/incoerencias.md). Conferir também as falas de figurantes e os textos guardados em dados. Uma contagem achou 46 falas fora dos lotes e outra, 49 entre os 19 figurantes sem voz definida. Cruzar as duas por pessoa, cena e ID. A revisão do texto cobre também opções de escolha e mensagens.
 
 **Aplicação de H10.** O que já soa natural fica. Preservar fatos, ramo, conhecimento de cada pessoa, efeito da escolha e exclamações aprovadas. Aplicar por [lote da R8](../evolucao-2026-12-28/achados/rodada-8/falas/LEIA.md).
 
@@ -238,9 +248,40 @@ Suítes: `temas_restantes`, `joice_celular`, `revisao_percursos`, `revisao_apren
 - D12 mostra os dados da 0A com verde e ícones, inclusive em `coworking_tela.rpy`. Conferir centavos na amostra. Iniciar com 10.000, cancelar mantém 10.000, confirmar AL-18 deixa 8.000 e desfazer volta a 10.000. Em `co_sgc_legado.png`, Edson abre a VPN 48213 do Wellington. A senha é 48215.
 - A 1C liga as imagens em `st_01_chegada.rpy`, `st_09_historias.rpy`, `st_16_codificacao.rpy`, `co_01_chegada.rpy`, `co_04_preparacao.rpy` e `co_09_historias.rpy`.
 
+- Conferir os três passos da bancada mostrados na [R3](../evolucao-2026-12-28/propostas-rodada-3.md), com as ações de hoje, os ícones e a cara de cada empresa. Registrar qualquer diferença.
+
 Suítes: `oficina_trocado`, `oficina_farol`, `oficina_saude`, `st_fluxo_duplicado`.
 
+### Acabamento e vontade de continuar, rodada 12
+
+Os aceites estão em [decisões, P01 a P16](../evolucao-2026-12-28/decisoes.md). Quem já é dono do arquivo recebe o item. Só quatro frentes são novas.
+
+| Frente | Códigos | Execução | Revisão | Depende de |
+|---|---|---|---|---|
+| 1E Luz e sombra | P01; prova de P02 | Astra High | Opus High | P01 já; dados de plano depois do Encaixe |
+| 1F Emotes | P05 | Astra High | Opus Medium | arte e tela já; lista de falas depois da 1C |
+| 1G Sons | P07, P08; vibração e foto de P09 | Astra High | Opus Medium e escuta do dono | amostras já; entram depois da escuta |
+| 1H Detalhes próximos | prova de P03 | Astra High | dono vê | vaga livre na máquina |
+| 1I Letreiro do lugar | M09 | Opus High | Astra Medium | junta com a 1A em `cenario_endereco` |
+
+| Item | Vai para |
+|---|---|
+| P06, restante das placas | Letreiros; o cabeçalho de `st_vidro_coluna` depois do Encaixe |
+| P09, retorno nas três bancadas | 1D |
+| P09, mochila e favores | 2A |
+| P09, foto do quarto | 3D |
+| P10 e P16, textos dos cartões | 1C |
+| P10 e P16, tela do fim da semana | 2A; lição no caderno pela 2B |
+| P11 e relatórios da Saúde | 3B |
+| P12, P13 (papel da Lorena) e P14 | 3A |
+| P13 (placa do Kauã) | 3C |
+| P15 | 3E guarda a vaga vista; 3D mostra no epílogo |
+
+P02, P03 e P07 foram aprovados em 30/12 ([votos](../evolucao-2026-12-28/votos.md)).
+
 ### Onda 2. Celular, notebook e cidade
+
+**Começo antecipado, 30/12.** 2A, 2B, 2D, 2E e 2F começam pelos arquivos próprios enquanto 1B e 1C terminam. Os arquivos ainda reservados às duas (`screens.rpy`, `chat_screen.rpy`, `produtos.rpy`, `story/`) ficam para o segundo lote de cada frente. Todos os testes passam pela fila `vez.sh`, com quatro jogos abertos no máximo.
 
 Opus High cuida das telas e falas. Sol High cuida da fila, fotos e persistência. Astra High diagnostica falha de JPEG, retomada web ou duplicação entre Papo e cenas. Outro Sol High revisa C03, C09, C14 e progresso salvo. Sonnet Medium revisa as demais regras e telas.
 
@@ -250,23 +291,23 @@ Opus High cuida das telas e falas. Sol High cuida da fila, fotos e persistência
 | 2B Notebook | C10, C11, D10, H06, H07 | `notebook_screen.rpy` e `screens.rpy`, incluindo Histórico e câmera nas duas barras |
 | 2C Mensagens | C03, C04 e mural de C12 | `logic/conversas.rpy` e os quatro arquivos existentes de 0A ligados a mensagens. Também `script.rpy` e cenas existentes em `story/`, incluindo entradas das rotas. |
 | 2D Empresas | C07 | Um arquivo por produto |
-| 2E Outros aplicativos | C09 | Um arquivo por aplicativo, incluindo `portal_vagas.rpy`, `pagina_joice.rpy`, `universidade.rpy` e `music_player.rpy` |
+| 2E Outros aplicativos | C09, T06 | Um arquivo por aplicativo, incluindo `portal_vagas.rpy`, `pagina_joice.rpy`, `universidade.rpy` e `music_player.rpy` |
 | 2F Câmera | C14 | `logic/fotos.rpy`, `scripts/mechanics/camera.rpy` e `story/fotos_retorno.rpy` |
 | 2G Joguinhos | C15, C17 | Sol Medium nas regras. Reservar `cabe_mais_um.rpy`, `joguinhos.rpy`, `frescobol.rpy`, `xo_pombo.rpy`, `data/joguinhos.rpy`, `story/louca.rpy`, `story/joguinhos.rpy` e atalho em `epilogo_vivo.rpy`. |
 
 **2A e 2B** entregam primeiro as telas que abrem os aplicativos. 2D e 2E podem testar cada aplicativo isolado até essa junção. 2C recebe os pedidos de encaixe de 2F e 2G nas cenas.
 
-- 2A aplica a arrumação inteira da [R7](../evolucao-2026-12-28/achados/rodada-7/celular.md#regras-da-arrumação): mudar de lugar, escolher os quatro da barra, guardar na pasta Guardados, trocar o papel de parede por cenas já vistas e voltar ao original com Desfazer. Tudo por teclado e toque, com a ordem guardada por ID. Novos avisos preservam as posições. O quadro some depois de visto. Incluir Avisos, tempo abaixo da hora, chamadas recentes em Contatos e câmera em Fotos. Suítes: `chat_roteiro`, `celular_feedback`, `contatos_completos`, `mapa_convites`, `mapa_presenca`, `favores`, `dispositivos`.
+- 2A aplica a arrumação inteira da [R7](../evolucao-2026-12-28/achados/rodada-7/celular.md#regras-da-arrumação): mudar de lugar, escolher os quatro da barra, guardar na pasta Guardados, trocar o papel de parede por cenas já vistas e voltar ao original com Desfazer. Tudo por teclado e toque, com a ordem guardada por ID. Novos avisos preservam as posições. O quadro some ao ver, abrir o aviso ou guardar o aparelho, e o histórico fica em Avisos. Guardar um aplicativo não o apaga nem impede uma cena de abri-lo. Em partida nova, lugares, barra e Guardados continuam; aplicativos disponíveis e papel de parede recomeçam. Por dentro dos aplicativos entram, com as [cenas da R8](../evolucao-2026-12-28/achados/rodada-8/celular.md): receitas e lista de compras em Notas; lembrete, cineclube, feira e aviso com data na Agenda; quanto demora o ônibus no Mapa. Nenhum vira ícone novo. Incluir Avisos, tempo abaixo da hora, chamadas recentes em Contatos e câmera em Fotos. Suítes: `chat_roteiro`, `celular_feedback`, `contatos_completos`, `mapa_convites`, `mapa_presenca`, `favores`, `dispositivos`.
 - 2B anuncia a aba ativa na leitura em voz. Conferir nota opcional, marca no Histórico, exceção junto do registro e reabertura no mesmo ponto. Manter por padrão o correio de trabalho separado de Papo. Suítes: `notebook`, `notebook_acoes`, `notebook_leitura`, `correspondencia`.
 - 2C liga as cenas à conversa única, uma rota por vez. Até três mensagens pessoais por semana, sem prazo, cobrança ou remetente na sala. Incluir a semana 8 de Startup e Corporativo. Testar cada entrega após carregar e voltar. Suítes: `chat_presenca`, `presenca_elenco`, `cronologia_semanal`, `joice_celular`.
 - 2D confere os quatro momentos e ações pela linha do tempo. SGC permanece. ByeByeFumo começa como página na semana 1.
-- 2E mostra os aplicativos já apresentados, com o mesmo capricho dos aplicativos das empresas: conteúdo da história, mais de uma tela e algo para fazer. O dono achou os da R5 "muito mais simples". Vagas permanece. Contas lança valor no celular e só edita fórmula no notebook. Suítes: `portal_vagas`, `universidade`, `music_player`, `pagina_joice`, `campeonato`.
-- 2F testa JPEG em memória no Windows, Linux e web antes de montar a tela. Se falhar, usar PNG menor e 12 fotos. Com JPEG, testar 24. Capturar sem interface e com câmera 2.5D parada. Conferir seis filtros, legenda, falas de Joseph e Kauã, tempo de salvar com álbum cheio, carregar e voltar. Fotos só no save da partida. Ver [celular da R8](../evolucao-2026-12-28/achados/rodada-8/celular.md).
+- 2E mostra os aplicativos já apresentados, com o mesmo capricho dos aplicativos das empresas: conteúdo da história, mais de uma tela e algo para fazer. O dono achou os da R5 "muito mais simples". Vagas permanece, com marca na rota já concluída (T06), e as três mostram “Estágio com bolsa”, coerente com a conversa com a Vó e a fala do Vinícius. Contas lança valor no celular e só edita fórmula no notebook. Suítes: `portal_vagas`, `universidade`, `music_player`, `pagina_joice`, `campeonato`.
+- 2F testa JPEG em memória no Windows, Linux e web antes de montar a tela. Se falhar, usar PNG menor e 12 fotos. Com JPEG, testar 24. Capturar sem interface e com câmera 2.5D parada. Conferir seis filtros, legenda, falas de Joseph e Kauã, tempo de salvar com álbum cheio, carregar e voltar. Fotos só no save da partida. O leitor de código fica dentro da câmera, serve à plaquinha do Pingo e ao golpe da rede, e mostra o endereço antes de abrir. Ver [celular da R8](../evolucao-2026-12-28/achados/rodada-8/celular.md).
 
-**2G.** Seguir [jogos](../evolucao-2026-12-28/achados/rodada-10/jogos.md), [Joice e jogos](../evolucao-2026-12-28/achados/rodada-10/joice-e-jogos.md) e os [protótipos da R11](../evolucao-2026-12-28/prototipos/jogos11.js). No Xô, Pombo!, coisa leve sobe mais rápido: ver [itens do pombo](../evolucao-2026-12-28/achados/rodada-11/itens-do-pombo.md). A cena da TIA NEIDE é a [da R11](../evolucao-2026-12-28/achados/rodada-11/tia-neide.md), para todo mundo do Corporativo. Completar com [história da R9](../evolucao-2026-12-28/achados/rodada-9/jogos-na-historia.md) e resolver os pontos de jogos da [revisão de código](../evolucao-2026-12-28/achados/rodada-9/revisao-codigo.md).
+**2G.** Seguir [jogos](../evolucao-2026-12-28/achados/rodada-10/jogos.md), [Joice e jogos](../evolucao-2026-12-28/achados/rodada-10/joice-e-jogos.md) e os [protótipos da R11](../evolucao-2026-12-28/prototipos/jogos11.js). No Xô, Pombo!, coisa leve sobe mais rápido (1,6 s) e coisa pesada, mais devagar (3 s), com a mesma pontuação e o rótulo legível. Aprovado em 29/12: ver [itens do pombo](../evolucao-2026-12-28/achados/rodada-11/itens-do-pombo.md). A cena da TIA NEIDE é a [da R11](../evolucao-2026-12-28/achados/rodada-11/tia-neide.md), para todo mundo do Corporativo. Completar com [história da R9](../evolucao-2026-12-28/achados/rodada-9/jogos-na-historia.md) e resolver os pontos de jogos da [revisão de código](../evolucao-2026-12-28/achados/rodada-9/revisao-codigo.md).
 
 - Um ícone reúne os três jogos. Manter dificuldade e cinco níveis de Cabe Mais Um. No trabalho, uma partida gasta a pausa. Frescobol ganha fases e eventos. Xô, Pombo! tem fases com e sem pão. Comparar resultados em Python e JavaScript com entradas iguais. Medir os níveis dos dois novos com gente jogando.
-- Incluir os dez fatos aprovados e o primo Léo. **Jorge descobre na semana 8 que TIA NEIDE é a Ingrid.** Testar as cinco interações opcionais de Joice, sem prêmio. Ela só aparece na tabela em dupla.
+- Incluir os dez fatos aprovados e o primo Léo. **Jorge descobre na semana 8 que TIA NEIDE é a Ingrid.** Testar as interações opcionais de Joice, sem prêmio: quatro com escolha de resposta e uma fala de retorno. Ela só aparece na tabela em dupla.
 - Usar a fila de 2C nas semanas 3, 4 e 5. Sem ela, entregar jogos e tabela, e os convites entram depois. Um convite por rota, semana e assunto, sem ocupar a resposta pendente do chat. Filtrar contatos pela grade e testar exceções. Conferir cada número falado com a tabela da rota e semana. Dar acesso pelo quarto no epílogo, independente da ligação da Vó.
 - A integração cria `evo_jogos`. Nas três rotas, testar sem jogar e com nível 5. Exigir estados atingidos e epílogo no JSON. Nenhuma habilidade bloqueia a história.
 
@@ -277,8 +318,8 @@ Opus High escreve as rotas. Sol High cuida da liberação e dos dados persistent
 | Frente | Códigos | Reserva |
 |---|---|---|
 | 3A Startup | J01, J03, J06, J09, J12, C06, J05, J14 | `story/rota_startup/`, `story/intermissoes/startup/`, bancada, fases da Startup e tela própria de J06 |
-| 3B Saúde | J02, H11, J05, J14 | `story/act1_*` até `story/act5_*`, `story/intermissoes/saude/`, bancada e fases da Saúde |
-| 3C Corporativo | J13, J05, J14 | `story/rota_corporativo/`, `story/intermissoes/corporativo/`, bancada, fases do Corporativo e tela própria de J13 |
+| 3B Saúde | J02, H11, H15, J05, J14 | `story/act1_*` até `story/act5_*`, `story/intermissoes/saude/`, bancada e fases da Saúde |
+| 3C Corporativo | J13, J16, J05, J14 | `story/rota_corporativo/`, `story/intermissoes/corporativo/`, bancada, fases do Corporativo e tela própria de J13 |
 | 3D Fim e quarto | J04, J11, H05, H08, leitura de J14 e reposição da ordem de C09 | `epilogo_vivo.rpy`, `finais_tela.rpy`, `logic/finais.rpy`, `story/epilogue/` e `quarto_objetos.rpy` |
 | 3E Cenas comuns | C08, H04, H09, H12 | Arquivos novos, incluindo ligações e o print riscado. Pedir encaixes à rota responsável. |
 
@@ -286,20 +327,20 @@ Cada rota encaixa os dois testes de C07 e os avisos de J14. No fim da onda, 1A c
 
 **3A.** Começar por J09 e J05. J05 vai às outras rotas depois que o piloto da Startup passar pela revisão. Seguir com J06, C06, J01, J12 e J03.
 
-- A integração cria `evo_plantao`. Combinar ausência de bancada (padrão A), A ou B com recusa ou participação com Rafa e com ou sem conserto quando possível. Consertar em casa leva B ao plantão sem apagar a candidata original.
+- A integração cria `evo_plantao`. Combinar ausência de bancada (padrão A), A ou B com recusa ou participação com Rafa e com ou sem conserto quando possível. Consertar em casa leva B ao plantão sem apagar a candidata original. Quem chega à Bia é a versão que vale depois desse conserto.
 - A perde o gasto ao abrir ou cancelar. B permite cancelar, mas precisa distinguir dois almoços. Conferir ID e data na correção com Bia. Só ampliar os 10% após a resposta da equipe. Exigir no JSON versão, evidência, resultado e epílogo.
 
 Suítes: `rotas`, `ponta_a_ponta`, `oficina_trocado`, `revisao_aprendizagem`, `kanban_granago`, `favores`, `cronologia_semanal`.
 
-**3B.** Manter o sistema antigo de C07 no balcão e a perda da ficha na semana 3. Em H11, retomar o rascunho com os dados digitados. Usar ficha fictícia. Suítes: `retornos_continuidade`, `oficina_saude`, `mentoria_saude_sonia`, `evolucao_saude`.
+**3B.** H15 abre a chegada da Saúde em `scene_2_escritorio`: ligação, pergunta à escolha, ponto do cadastro na tela e retorno na reunião. Testar as escolhas e a ausência de efeito nas outras rotas. Manter o sistema antigo de C07 no balcão e a perda da ficha na semana 3. H11 fica na sequência principal da semana 7. De manhã, o teste animado passa. À tarde, César faz o paciente, a Nathalia digita e quem joga escolhe quando tirar o cabo. **Quase tudo volta, e a última resposta volta cortada**, então ela pergunta só essa de novo. No fim, uma folha mostra o que o rascunho guarda e o que não guarda. Um rascunho perfeito apaga o motivo da cena. Usar ficha fictícia. Suítes: `retornos_continuidade`, `oficina_saude`, `mentoria_saude_sonia`, `evolucao_saude`.
 
-**3C.** Escolher duas das três fontes. Testar as três combinações. Suítes: `documentos`, `evolucao_corporativo`, `co_cartao_chamado`, `rotas`.
+**3C.** Escolher duas das três fontes. Testar as três combinações. J16 liga `co_15_gestao.rpy`, `co_17_testes_seguranca.rpy`, `co_18_implantacao_avaliacao.rpy` e a oficina do Farol: três anexos possíveis, validade perdida ao mudar a solução e retomada no sábado. Testar os três e a troca depois de anexar. Suítes: `documentos`, `evolucao_corporativo`, `co_cartao_chamado`, `rotas`.
 
-**3D.** O curta usa até três lembranças vistas. Uma imagem fica na parede, outra pode ser salva ou enviada com frase opcional. Após duas rotas, rever os dois curtas. Reutilizar `persistent.rw_finais`. Testar zerar separadamente rotas concluídas, coração da foto e ordem de aplicativos. Preservar álbum e preferências. Só esses três dados novos atravessam partidas. Fotos de C14 ficam na partida de origem.
+**3D.** O curta usa até três lembranças vistas. Uma imagem fica na parede, outra pode ser salva ou enviada com frase opcional. Quem recebe responde no Papo sobre aquela imagem, com as [66 respostas da R6](../evolucao-2026-12-28/achados/rodada-6/ligacao-e-curta.md). O coração só aparece na foto enviada quando o quarto volta, sem aviso. Sem envio, não há coração. Após duas rotas, rever os dois curtas. Reutilizar `persistent.rw_finais`. Testar zerar separadamente rotas concluídas, coração da foto e ordem de aplicativos. Preservar álbum e preferências. Só esses três dados novos atravessam partidas. Fotos de C14 ficam na partida de origem.
 Suítes: `epilogo_vivo`, `finais`, `finais_telas`, `quarto_interativo`, `quarto_progresso`.
 
 **3E.** Cenas opcionais, sem pontos ou prêmio. C08 identifica a demonstração da outra rota. Para [ligações](../evolucao-2026-12-28/achados/rodada-8/ligacoes.md), onze no catálogo e até cinco por partida, incluindo a Vó. Sônia depende do convite de Joice. Permitir “Agora não” sem efeito no final. Pode-se ouvir Jorge sem ele saber, sem guardar transcrição.
-A Vó usa o autorretrato torto. O estágio tem bolsa. Incluir áudio do mamoeiro na semana 2 e resposta ao recado na 8.
+A Vó usa o autorretrato torto. O estágio tem bolsa. A Vó manda áudio do mamoeiro na semana 2. Na 8, quem joga pode responder ao recado dela.
 Suítes: `joice_celular`, `mundo_rotina`, `dispositivos`, `rolagem_toque`.
 
 ### Onda 4. Voz e entrega
@@ -313,51 +354,61 @@ Suítes: `joice_celular`, `mundo_rotina`, `dispositivos`, `rolagem_toque`.
 
 **4A.** Depois do ok, pode andar em paralelo. A regra única é [docs/vozes/README.md](../vozes/README.md). A R9 aprovou o método de uma matriz por pessoa. O dono ainda confere os timbres. Usar `elenco.json`, `fichas.md` e `fichas.json` em `docs/vozes/`.
 
-- Usar a receita 3 no Higgs Audio v3 e seguir [Como dirigir o Higgs](../vozes/diretrizes-higgs.md). Toda frase com `!` ou `?` leva uma das emoções do catálogo, escolhida pela cena; a frase comum entra como `neutral` no pedido e chega ao modelo **sem tag nenhuma**. Exclamação dita baixo leva `[baixo]`. `gera.py` recusa a que vier sem e refaz a exclamação ou pergunta fraca até três vezes. Manter o texto da tela intacto. **Não voltar à receita 2, sem emoção:** o dono a achou monótona. Ver [voz da R11](../evolucao-2026-12-28/achados/rodada-11/voz.md). Conferir vírgulas, impacto de “Égua”, HAD e AUDIT ditas como palavras e timbre estável.
+- Usar a receita 3 no Higgs Audio v3 e seguir [Como dirigir o Higgs](../vozes/diretrizes-higgs.md). Toda frase com `!` ou `?` leva uma das emoções do catálogo, escolhida pela cena; a frase comum entra como `neutral` no pedido e chega ao modelo **sem tag nenhuma**. Exclamação dita baixo leva `[baixo]`. `gera.py` recusa a que vier sem e refaz a exclamação ou pergunta fraca até três vezes. Manter o texto da tela intacto. **Não voltar à receita 2, sem emoção:** o dono a achou monótona. Ver [voz da R11](../evolucao-2026-12-28/achados/rodada-11/voz.md). Português do Brasil natural, com o Rio como ambiente e a história de cada pessoa preservada: Lorena é de Campina Grande e diz “oxe”, Vinícius é de Campinas e Dona Nair, de Feira de Santana. Não inventar força de sotaque. Conferir vírgulas, impacto de “Égua”, HAD e AUDIT ditas como palavras e timbre estável.
 - Aplicar voz ou direção nova às cenas da Copa e a dez pessoas conforme as fichas. Michelle usa a segunda voz, de médica, calma e distinta de Nathalia. A Vó usa a primeira voz idosa, com mais afeto e pergunta viva. A R9 não trouxe comentário sobre as novas amostras de H04 e H12.
-- Conferir em especial o timbre de Bia e Renato, a entonação de Danilo e Tomás e a idade aparente de Bento e Rafa. Rafa fala em tom brincalhão. Joseph usa a primeira voz da R11, seca e séria, até o dono ouvir.
+- Conferir em especial o timbre de Bia e Renato, a entonação de Danilo e Tomás e a idade aparente de Bento e Rafa. Rafa fala em tom brincalhão. Joseph usa a terceira voz da R11, rouca e impaciente, escolhida pelo dono em 29/12. A da R10 foi recusada. Não reusar Rafa r1 nem Vinícius v2, da R8. Conferir a segunda ligação do Vinícius e as duas falas do Edson contra a gravação de cada um.
 - Antes do volume, regravar com texto vivo as gravações mais monótonas: Sérgio, Neusa, Jorge, Dona Nair, Dona Célia, Ítalo, Daiana, Seu Ivo, Heitor, Joice e Emily. Partir da própria gravação, exigir semelhança de 0,95 ou mais e mostrar ao dono, porque ele já aprovou o timbre delas.
-- Em `docs/vozes/`, rodar `py -3 -B confere.py --consistencia saida`. Exigir recibo por fala, zero `revisar` e escuta pelo dono de todas as marcadas `ouvir`. Sem timbres aprovados, a 4B e as três cenas piloto da 4C seguem mesmo assim, com a voz desligada por padrão. Só o volume da 4C espera a escuta do dono.
+- Em `docs/vozes/`, rodar `py -3 -B confere.py --consistencia saida`. Exigir recibo por fala e zero `revisar`. As marcadas `ouvir` ficam numa lista para a escuta do dono. **O dono aprovou a direção em 29/12: "Sim, pode gravar o jogo assim".** O volume da 4C não espera mais escuta. Espera só o texto fechado.
 
 **4B.** Criar o tocador em `logic/voz_cena.rpy` (não confundir com `data/music_player.rpy`). Reservar também `logic/audio_local.rpy` e `screens.rpy` para Repetir no Histórico. Integrar antes de passar `screens.rpy` à 4D. Voz de cena desligada por padrão. Testar avanço, retomada, repetição, inglês sem fala em português e reação curta sem sobrepor vozes. Astra High diagnostica concorrência, retomada ou peso se necessário.
 
-**4C.** Gravar só texto fechado. A narração, quem joga e falas com nome dinâmico de quem joga ficam sem voz. Recontar palavras, duração e peso pela lista de falas elegíveis, inclusive favores. Ligar clipe ao ID. Dar matriz aos figurantes e refazer reações curtas de quem mudou de voz. Antes do volume, medir idade e semelhança entre as vozes que dividem cena.
-Começar pela entrevista da Saúde, depois Bia e ligação do incidente com Kauã e Jorge. O dono ouve cenas inteiras. Só então avançar por lote e rota, com amostra por pessoa e o aceite de 4A. Uma cena só entra completa.
+**4C.** Gravar só texto fechado. A narração, quem joga, opções de escolha, mensagens escritas e falas com nome dinâmico de quem joga ficam sem voz. Recontar palavras, duração e peso pela lista de falas elegíveis, inclusive favores. Ligar clipe ao ID. Dar matriz aos figurantes e refazer reações curtas de quem mudou de voz. Antes do volume, medir idade e semelhança entre as vozes que dividem cena.
+Começar pela entrevista da Saúde, depois Bia e ligação do incidente com Kauã e Jorge. A coordenação confere cenas inteiras pelas medidas e avança por lote e rota, com amostra por pessoa para o dono ouvir quando quiser. Uma cena só entra completa.
 
-**4D.** Mesmos originais para web leve e computador completo. A voz do jogo inteiro vai só na versão completa. Conferir mídia, download e peso. Creditar arte e voz por IA na tela Sobre e na loja. Incluir Boson AI em destaque, registrar licenças e conferir de novo antes de venda.
+**4D.** Mesmos originais para web leve e computador completo. **As duas têm voz:** a leve baixa cada fala quando precisa, a completa já traz todas. Foi a [tabela aprovada na R4](../evolucao-2026-12-28/propostas-rodada-4.md#versão-leve-e-completa). A leve usa imagens comprimidas e menos partículas. Testar a leve com o cache vazio e com a rede lenta, sem travar a fala escrita. Se algo não for possível, registrar a pendência; ninguém corta a voz da web por conta própria. Conferir mídia, download e peso. Creditar arte e voz por IA na tela Sobre e na loja. Incluir Boson AI em destaque, registrar licenças e conferir de novo antes de venda.
 Suítes: `audio_direction`, `audio_reacoes`, `evolucao_corporativo`, `localizacao`. Rodar também `tools/test_build_itch_web.py`.
 
 ## Riscos e registro
 
 Se faltar prova ou uma mudança afetar outra frente, registrar a pendência e chamar a coordenação antes de fechar. Medir tempo de leitura e tamanho dos pacotes contra a base. Movimento e voz podem ser desligados separadamente.
-Cada frente aponta o que ficou desatualizado. A coordenação consolida `CLAUDE.md`, `AGENTS.md`, `docs/jogo-atual.md`, `docs/guia/mecanicas.md`, `docs/rotas/`, `docs/personagens.md`, `docs/PERSONAS.md`, `tools/audio/README.md` e `docs/itch/` conforme o impacto.
+**O guia visual acompanha cada junção.** O que quem joga percebe entra em `docs/catalogo/guia.html` no mesmo lote, pela curadoria de `tools/guia/`, sem retirar o que ainda vale. Só o que já está na `main`. Cada frente aponta o que ficou desatualizado. A coordenação consolida `CLAUDE.md`, `AGENTS.md`, `docs/jogo-atual.md`, `docs/guia/mecanicas.md`, `docs/rotas/`, `docs/personagens.md`, `docs/PERSONAS.md`, `tools/audio/README.md` e `docs/itch/` conforme o impacto.
 
 ## Acompanhamento
 
-A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono. Base das partidas automáticas: 9 de 9 com epílogo e sem erro em `22ca5e7c`.
+O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.md). O que uma frente deixa para outra fica em [encaixes](../evolucao-2026-12-28/achados/implementacao/encaixes.md). Antes de abrir ou juntar uma frente, leia as linhas dela; ao fechar, marque o que foi cumprido e acrescente o que surgiu. A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono. Base das partidas automáticas: 9 de 9 com epílogo e sem erro em `22ca5e7c`.
 
 | Frente | Estado | Commit | Provas | Pendências |
 |---|---|---|---|---|
-| 0A | em andamento | `4e76eb79` na branch | 62 casos da fila aprovados antes da queda de luz | validar indicador da semana e perfil da base; revisão do Opus |
-| 0B | em andamento | | | fila, capturas e commit |
-| 0C | junto na main (D3 e D9) | `f2bf37f3`, `16a73e38` | 167/167 casos, lint limpo, capturas conferidas; D4 reproduzido em 10 casos | D4 depois da 0A |
-| 1A | a fazer | | | |
-| 1B | a fazer | | | |
-| 1C | em andamento, só o aplicador de H10 | | 8 testes focais | conferência completa e ensaio |
-| 1D | a fazer | | | |
-| 2A | a fazer | | | |
-| 2B | a fazer | | | |
+| 0A, primeiro lote | junto na main | `9c9f418b` a `a6c59b53` | 80/80 casos na branch; revisão do Opus corrigida e relida | cabeçalho sem linha vazia na 2A; ID fixo das entregas na 2C; tradução por lote |
+| 0A, segundo lote | junto na main | até `0ccbbe4d` | 17/17 nas suítes da frente e lint limpo; revisão do Opus corrigida e relida | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
+| 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
+| 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
+| Encaixe (D13) | pronto, em revisão pelo Astra | `ef0ca29d` a `e4003554` | lint, 24 suítes e `tools/test_encaixe.py` | posição do Kauã na praça; conflito com a 1C em `st_02` e `st_15` |
+| 1A | em andamento, base corrigida após a revisão | até `d7398adc` | piloto do Mercado aprovado no visual | enquadramento da chegada ao prédio da equipe; pular a partir da segunda vez; demais fachadas (M08) |
+| 1B | estilos, pausa, J10 e Preferências na main; Salvar, Carregar e retomada em andamento | junções `6db0c62b` e `c3b10941` | lint e suítes a cada junção | marca de escolhido; revisão Astra da frente inteira |
+| 1C | em andamento | ferramenta em `2381dae6` a `17627f4a` | 4.595 falas prontas para aplicar | H01, H02, H03 e H13; depois os 11 lotes; 252 traduções a rever |
+| Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
+| 1D | em andamento | | | |
+| 1E | luz na main; sombra e nitidez em revisão pelo Opus | luz `dd0279c4`, junção `08c9d999`; sombra `c80b1206` e `1137cfa1`; nitidez `2f627447` | lint, `evo_luz`, `evo_sombra`, `evo_sombra_fluxo`, vizinhas | medir os pés de novo e conferir apoios depois do Encaixe |
+| 1F | pronta e revisada pelo Opus | `020daf47` | `evo_emotes` 28, `evo_emotes_encaixe`, `emotes_personagens` 27 | aplicar os textos da 1C por ID; três do celular com a 2A |
+| 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
+| 1H | pronta em onze cenas | `da8d853b` | lint, 90 casos, onze chamadas conferidas sobre a 1C, onze pranchas aceitas pela coordenação | aplicar o patch com a 1C |
+| 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
+| Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
+| Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
+| 2A | peças comuns na main; Papo, Contatos e troca do botão em andamento | `b133a3d4`, junção `6e1659d9` | lint e seis suítes | revisão Astra da frente inteira |
+| 2B | em andamento, primeiro lote | | | |
 | 2C | a fazer | | | |
-| 2D | a fazer | | | |
-| 2E | a fazer | | | |
-| 2F | a fazer | | | |
-| 2G | em andamento, Frescobol e Xô, Pombo! | | | cenas e convites depois da 2C |
+| 2D | em andamento | | | |
+| 2E | em andamento, primeiro lote | | | |
+| 2F | revisada, em ajuste | `d0f08c9b` | lint, 13 casos de `evo_camera`, 3 com os patches | oito consertos da revisão, com um grave no save; patches na 2A, 2B e 2C; Linux e toque físico |
+| 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | a fazer | | | |
 | 3B | a fazer | | | |
 | 3C | a fazer | | | |
 | 3D | a fazer | | | |
 | 3E | a fazer | | | |
-| 4A | em andamento, só amostras | | Elenco aprovado na rodada 9, menos sete vozes; na 10, só faltou o Joseph; receita 3 na rodada 11 | escuta do dono |
+| 4A | em andamento, só amostras | | Na R9, 42 de 48 vozes “Combina”, cinco “Quase” e uma “Não combina” (Rafa); trocas da R10 aceitas; Joseph terceira voz e direção aprovadas em 29/12 | regravar as onze monótonas |
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
 | 4D | a fazer | | | |

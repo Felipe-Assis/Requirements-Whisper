@@ -56,7 +56,7 @@ define RW_PLAYER_TITLES = {
     "republica": _("República"), "saude_celebracao": _("Mais uma etapa"),
     "saude_escritorio": _("Equipe de saúde"), "saude_escuta": _("Tempo de ouvir"),
     "saude_foco": _("Cuidar dos detalhes"), "servidores": _("Sala de servidores"),
-    "startup": _("Trocado"), "startup_apresentacao": _("Demonstração"),
+    "startup": _("GranaGo"), "startup_apresentacao": _("Demonstração"),
     "startup_celebracao": _("Encontro no terraço"), "startup_foco": _("Um cartão por vez"),
     "startup_tensao": _("Conferir antes de seguir"), "terraco": _("No terraço"),
     "varal": _("Depois da chuva"),
@@ -81,7 +81,7 @@ define RW_PLAYER_FAMILIAS = {
     "joice": {"capa": "bg joice_casa_tarde", "linha": _("Tema das histórias com a Joice, recortes e caminhos.")},
     "republica": {"capa": "bg favor_republica_cozinha", "linha": _("Tema da república, com cozinha dividida e mesa posta.")},
     "saude": {"capa": "bg escritorio_interior_manha", "linha": _("Tema da equipe de saúde, entre consultório e escritório.")},
-    "startup": {"capa": "bg startup_coworking_tarde", "linha": _("Tema do Trocado, entre o coworking e o terraço.")},
+    "startup": {"capa": "bg startup_coworking_tarde", "linha": _("Tema do GranaGo, entre o coworking e o terraço.")},
     "corporativo": {"capa": "bg compasso_escritorio_tarde", "linha": _("Tema do Grupo Vértice, entre central, arquivo e servidores.")},
     # Fallback temático: tema sem lugar único ou chave desconhecida.
     "caminho": {"capa": "bg quarto_manha", "linha": _("Um tema que não pertence a um lugar só.")},

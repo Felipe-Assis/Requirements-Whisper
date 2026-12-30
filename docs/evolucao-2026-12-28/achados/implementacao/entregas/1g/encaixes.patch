@@ -1,0 +1,73 @@
+--- a/game/story/act1_descoberta/scene_1_quarto.rpy
++++ b/game/story/act1_descoberta/scene_1_quarto.rpy
+@@ -130,6 +130,7 @@
+     $ advance_minutes(4)
+ 
++    $ rw_audio_sfx("typing_application", 1.0)
+     "Você anota os detalhes da vaga e manda a candidatura pelo notebook."
+-    play sound "audio/effects/computer_typing.ogg"
++    $ rw_audio_sfx("candidatura_enviada", 1.0)
+     $ advance_minutes(1)
+ 
+--- a/game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy
++++ b/game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy
+@@ -109,7 +109,8 @@
+ 
+     # Recebe uma mensagem de developer_quality sugerindo revisão futura
+-    play sound "audio/effects/cell_vibration.ogg"
++    $ rw_audio_sfx("cell_vibration_message", 1.0)
+     show developer_quality portrait at retrato_remoto
+     developer_quality "(mensagem pelo chat) Assim que terminar, me manda esses casos de uso! Vou revisar antes de documentarmos tudo oficialmente. Ah, capriche nos fluxos alternativos e exceções!"
++    stop sound fadeout .015
+     hide developer_quality
+     show developer_requirements mesa enthusiastic
+--- a/game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy
++++ b/game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy
+@@ -14,5 +14,4 @@
+     $ advance_minutes(10)
+     "{i}Na segunda-feira que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.{/i}" id scene_14_discussao_arquitetura_8670431f
+-    play sound "audio/effects/ambiente_reuniao.ogg"
+ 
+     # Junto do quadro: três distâncias entre a parede e as mesas.
+@@ -129,7 +128,8 @@
+ 
+     # Pequena interrupção casual
+-    play sound "audio/effects/cell_vibration.ogg"
++    $ rw_audio_sfx("cell_vibration_message", 1.0)
+     show developer_quality portrait at retrato_remoto
+     developer_quality "(mensagem no chat) Se precisarem de revisão de documentação técnica, me avisem! Quero ver esses diagramas bem feitos!"
++    stop sound fadeout .015
+     hide developer_quality
+ 
+--- a/game/story/intermissoes/saude/s04.rpy
++++ b/game/story/intermissoes/saude/s04.rpy
+@@ -30,6 +30,7 @@
+     show developer_security thinking
+     developer_security "Um dia comum. Log, café, mais log."
+-    play sound "audio/effects/cell_vibration.ogg"
++    $ rw_audio_sfx("cell_vibration_message", 1.0)
+     "{i}O celular dele vibra em cima da mesa. Ele vira a tela para baixo rápido, mas não tão rápido.{/i}"
++    stop sound fadeout .015
+     "{i}Deu para ler: \"Parabéns, filho. Vem jantar?\"{/i}"
+     show developer_security serious
+--- a/game/story/rota_corporativo/co_14_comemoracao.rpy
++++ b/game/story/rota_corporativo/co_14_comemoracao.rpy
+@@ -65,7 +65,8 @@
+     $ corp_foco(0.60, 1.12, t=0, desfoque=0)
+     with corp_corte
+-    play sound "audio/effects/cell_vibration.ogg"
++    $ rw_audio_sfx("cell_vibration_message", 1.0)
+     $ corp_foco("co_legado", 1.10, t=3.5)
+     "{i}O grupo da equipe vibra. É um áudio da [NOME_CO_SUPERVISORA]: a central inteira cantando parabéns, desafinada, com o barulho dos headsets ao fundo.{/i}"
++    stop sound fadeout .015
+     "{i}[NOME_CO_LEGADO] ri, tira os óculos de leitura e fica um tempo olhando para a caneca.{/i}"
+ 
+--- a/game/logic/jogos_ludicos.rpy
++++ b/game/logic/jogos_ludicos.rpy
+@@ -319,5 +319,5 @@
+             if i < e["q"]:
+                 e.update(acesas=i, lo=max(e["lo"], i))
+-                rw_audio_sfx("cable_connect")
++                rw_audio_sfx("cabo_garra")
+                 texto = __("Acendeu até a {i}. Dali para trás está tudo bom.").format(i=i)
+             else:

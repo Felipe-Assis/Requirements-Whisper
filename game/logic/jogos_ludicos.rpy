@@ -318,7 +318,7 @@ init python:
                 e["davi"] = min(12, e["davi"] + 1)
             if i < e["q"]:
                 e.update(acesas=i, lo=max(e["lo"], i))
-                rw_audio_sfx("cable_connect")
+                rw_audio_sfx("cabo_garra")
                 texto = __("Acendeu até a {i}. Dali para trás está tudo bom.").format(i=i)
             else:
                 e.update(acesas=0, hi=min(e["hi"], i))

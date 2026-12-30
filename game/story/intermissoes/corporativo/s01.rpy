@@ -16,7 +16,7 @@ label im_corporativo_abertura_1:
     co_mentora "Vamos por partes. No mapa, cada lugar mostra quem está lá e o que dá para fazer. Cada ação diz quanto tempo custa."
     show co_mentora thinking at corp_pos(660, 0.68)
     co_mentora "Não cabe tudo. Escolher o que fica de fora também é planejamento. Você vai ver isso de novo no projeto."
-    co_mentora "A energia aparece embaixo do relógio. Ajudar e estudar cansam. Descansar recupera."
+    co_mentora "No mapa, a energia aparece ao lado do relógio. Ajudar e estudar cansam. Descansar recupera."
     show co_mentora neutral at corp_pos(660, 0.68)
     co_mentora "Se você observar alguém usando o sistema de verdade, pode sair com uma pista. Ela volta numa conversa mais adiante."
     co_mentora "E nada aqui é obrigatório para aprender. O que o projeto precisa acontece no trabalho. Aqui é o seu tempo."
