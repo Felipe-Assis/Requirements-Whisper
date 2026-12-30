@@ -291,7 +291,11 @@ label scene_19_testes_seguranca:
 
     if pista_tem("saude_p_memoria"):
         # A resposta vem no travamento da semana 8.
+        show ultima_imagem sa_7
+        with dissolve
         "{i}Fim da Semana 7\n\nO servidor de testes ainda reinicia toda madrugada. Ninguém sabe o que isso esconde.{/i}"
+        hide ultima_imagem
+        with dissolve
     else:
         "{i}Fim da Semana 7\n\nAgora existe um teste que tenta abrir o histórico com o perfil da recepção. Tem que dar acesso negado.{/i}" id scene_19_testes_seguranca_5b9c180d
 

@@ -337,9 +337,12 @@ label st_16_codificacao:
     $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
     scene black
+    show ultima_imagem st_6
     with fade
 
     "{i}Fim da Semana 6\n\nO semestre está chegando. Ninguém sabe ainda se o app aguenta os calouros todos de uma vez.{/i}"
+    hide ultima_imagem
+    with dissolve
 
     window hide
     pause 1.0

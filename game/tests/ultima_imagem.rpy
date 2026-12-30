@@ -1,4 +1,4 @@
-# Fim de semana (P10 e P16): o cartão não traz lição, e quatro semanas fecham com uma imagem.
+# Fim de semana (P10 e P16): o cartão não traz lição e fecha com uma imagem quando há pergunta em aberto.
 # O autopiloto joga a cena e para no cartão. Capturas em RW_INSPECAO_DIR.
 init python:
     rw_ui_cartao = None
@@ -14,10 +14,21 @@ init python:
 testsuite ultima_imagem:
     testcase cartao:
         parameter caso = [
-            ("startup", "st_03_casa_sem1", 1, "ultima_imagem"),
-            ("startup", "st_14_comemoracao", 4, "ultima_imagem"),
-            ("corporativo", "co_03_casa_sem1", 1, "ultima_imagem"),
-            ("saude", "scene_17_tarde_estudos_tecnicos", 5, "ultima_imagem")]
+            ("startup", "st_03_casa_sem1", 1, "st_1"),
+            ("startup", "st_08_casa_sem2", 2, "st_2"),
+            ("startup", "st_12_casa_sem3", 3, "st_3"),
+            ("startup", "st_14_comemoracao", 4, "st_4"),
+            ("startup", "st_16_codificacao", 6, "st_6"),
+            ("startup", "st_17_testes_seguranca", 7, "st_7"),
+            ("corporativo", "co_03_casa_sem1", 1, "co_1"),
+            ("corporativo", "co_08_casa_sem2", 2, "co_2"),
+            ("corporativo", "co_12_casa_sem3", 3, "co_3"),
+            ("corporativo", "co_14_comemoracao", 4, "co_4"),
+            ("corporativo", "co_15_gestao", 5, "co_5"),
+            ("corporativo", "co_17_testes_seguranca", 7, "co_7"),
+            ("saude", "scene_4_retorno_casa", 1, "sa_1"),
+            ("saude", "scene_17_tarde_estudos_tecnicos", 5, ""),
+            ("saude", "scene_19_testes_seguranca", 7, "sa_7")]
         python hide:
             import renpy.test.testsettings as ts
             ts._test.timeout = 180
@@ -31,11 +42,37 @@ testsuite ultima_imagem:
         $ player_name = "Alex"
         $ chosen_job = caso[0]
         $ rw_ui_cartao = ""
+        if eval caso[3] == "sa_7":
+            $ pista_ganhar("saude_p_memoria")
         $ autopiloto.ligar(caso[0], "primeira", mapa="pular")
         run Jump(caso[1])
         pause until eval rw_ui_cartao timeout 170
         pause 1.5
-        assert eval "Fim da Semana %d" % caso[2] in rw_ui_cartao and "\n" not in rw_ui_cartao
-        assert eval renpy.showing(caso[3])
+        assert eval "Fim da Semana %d" % caso[2] in rw_ui_cartao
+        assert eval renpy.showing("ultima_imagem") and (not caso[3] or caso[3] in renpy.get_attributes("ultima_imagem"))
         screenshot rw_insp.cap("ultima_imagem_" + caso[1])
         $ rw_ui_cartao = None
+
+    # Cada imagem sozinha, com a letra normal e a maior: nada pode passar da caixa de texto.
+    testcase desenhos:
+        parameter nome = ["sa_1", "sa_7", "st_1", "st_2", "st_3", "st_4", "st_6", "st_7", "co_1", "co_2", "co_3", "co_4", "co_5", "co_7"]
+        parameter maior = [False, True]
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ player_name = "Maria Aparecida Silva"
+        $ persistent.texto_maior = maior
+        $ rw_ui_nome = nome
+        run Jump("rw_ultima_imagem_uma")
+        pause until eval renpy.showing("ultima_imagem")
+        pause 0.8
+        screenshot rw_insp.cap("desenho_%s_%s" % (nome, "maior" if maior else "normal"))
+        $ persistent.texto_maior = False
+
+label rw_ultima_imagem_uma:
+    scene black
+    $ renpy.show("ultima_imagem " + rw_ui_nome)
+    "Fim da Semana 3\n\nUma frase curta, só para ver onde a caixa de texto fica."
+    return

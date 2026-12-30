@@ -324,11 +324,14 @@ label co_17_testes_seguranca:
     call encontro_kaua from _co17_encontro_kaua
 
     scene black
+    show ultima_imagem co_7
     with fade
     window hide
     pause 1.0
     window show
 
     "Fim da Semana 7\n\nO seu nome já está na lista do vigia: sexta que vem, às onze e meia da noite."
+    hide ultima_imagem
+    with dissolve
 
     return

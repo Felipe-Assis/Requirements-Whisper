@@ -220,11 +220,14 @@ label co_15_gestao:
     call im_intermissao(5) from _im_corporativo_s5
 
     scene black
+    show ultima_imagem co_5
     with fade
     window hide
     pause 1.1
     window show
 
     "Fim da Semana 5\n\nO ensaio está feito e a RFC está escrita. Quem decide é o CAB, na quinta da semana 7."
+    hide ultima_imagem
+    with dissolve
 
     return

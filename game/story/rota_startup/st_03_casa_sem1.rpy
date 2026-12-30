@@ -101,7 +101,7 @@ label .chegou:
     stop music fadeout 1.5
     # A última imagem da semana: a lista do ônibus, com o lanche repetido.
     scene black
-    show st_lanche_repetido as ultima_imagem at Position(xalign=0.5, yanchor=0.5, ypos=330)
+    show ultima_imagem st_1
     with fade
     window hide
     pause 1.0
@@ -166,22 +166,6 @@ label st_incidente_onibus:
     $ st_incidente_sabado = True
     $ st_viu_duplicado = True
     return
-
-
-init python:
-    def st_lanche_repetido(st, at):
-        # A mesma lista de st_onibus_salvar, parada, para fechar a semana.
-        tam = 32 if texto_maior_ativo() else 26
-        def linha(a, b):
-            return Window(HBox(Text(a, style="st_app_texto", size=tam), Text(b, style="st_app_texto", size=tam, xalign=1.0), xfill=True),
-                style="miudo_cartao", xfill=True, yminimum=0)
-        lanche = [linha(__("Lanche · 19h40"), __("R$ 7,00")) for _n in range(2)]
-        topo = Window(Text(__("GranaGo"), style="miudo_marca", size=tam + 4), style="miudo_cabecalho", xfill=True, padding=(26, 14))
-        corpo = Window(VBox(Text(__("Lançamentos de hoje"), style="st_app_titulo", size=tam + 8), *lanche, spacing=16),
-            style="miudo_documento", xfill=True, yminimum=0)
-        return Fixed(VBox(topo, corpo), xsize=640, yfit=True), None
-
-image st_lanche_repetido = DynamicDisplayable(st_lanche_repetido)
 
 
 # Piloto do sábado: o primeiro Salvar fica preso no túnel; o segundo gera o

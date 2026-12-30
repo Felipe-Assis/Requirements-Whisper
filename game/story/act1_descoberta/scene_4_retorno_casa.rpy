@@ -96,7 +96,10 @@ label scene_4_retorno_casa:
 
     stop music fadeout 1.5
     scene black
+    show ultima_imagem sa_1
     with fade
     "Fim da Semana 1\n\nO roteiro da entrevista ainda está em branco." id scene_4_retorno_casa_6320f3ac
+    hide ultima_imagem
+    with dissolve
 
     return

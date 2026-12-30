@@ -87,11 +87,14 @@ label co_12_casa_sem3:
 
     $ set_time(22, 0)
     scene black
+    show ultima_imagem co_3
     with fade
     window hide
     pause 1.1
     window show
 
     "Fim da Semana 3\n\nO [NOME_CO_DEV] vai passar o fim de semana desenhando um sistema novo."
+    hide ultima_imagem
+    with dissolve
 
     return

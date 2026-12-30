@@ -166,11 +166,14 @@ label co_14_comemoracao:
     call screen contacts_screen
 
     scene black
+    show ultima_imagem co_4
     with fade
     window hide
     pause 1.1
     window show
 
     "Fim da Semana 4\n\nO [NOME_CO_LEGADO] se aposenta em março. Metade das rotinas noturnas do SGC não está em documento nenhum."
+    hide ultima_imagem
+    with dissolve
 
     return

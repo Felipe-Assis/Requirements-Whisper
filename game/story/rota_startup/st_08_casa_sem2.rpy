@@ -87,6 +87,7 @@ label st_08_casa_sem2:
     "{i}Você fecha o notebook. Na última página, uma frase escrita à mão: \"Perguntar pela última vez em que aconteceu.\"{/i}"
 
     scene black
+    show ultima_imagem st_2
     with fade
 
     window hide
@@ -94,5 +95,7 @@ label st_08_casa_sem2:
     window show
 
     "{i}Fim da Semana 2\n\nA [NOME_ST_ESTUDANTE] lança tudo no app e confere no caderno. Toda noite.{/i}"
+    hide ultima_imagem
+    with dissolve
 
     return

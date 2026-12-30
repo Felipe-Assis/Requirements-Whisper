@@ -95,6 +95,7 @@ label co_08_casa_sem2:
     $ set_time(22, 0)
 
     scene black
+    show ultima_imagem co_2
     with fade
 
     window hide
@@ -102,5 +103,7 @@ label co_08_casa_sem2:
     window show
 
     "Fim da Semana 2\n\nO [NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como."
+    hide ultima_imagem
+    with dissolve
 
     return

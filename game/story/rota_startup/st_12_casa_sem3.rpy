@@ -87,6 +87,7 @@ label st_12_casa_sem3:
 
     play music music_home_dreamy fadein 1.0
     scene black
+    show ultima_imagem st_3
     with fade
     $ set_time(22, 30)
     window hide
@@ -94,5 +95,7 @@ label st_12_casa_sem3:
     window show
 
     "{i}Fim da Semana 3\n\nO [NOME_ST_TECHLEAD] foi procurar o seu lanche nos registros do servidor. Ainda não disse o que achou.{/i}"
+    hide ultima_imagem
+    with dissolve
 
     return

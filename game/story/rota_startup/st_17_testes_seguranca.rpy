@@ -296,7 +296,11 @@ label st_17_testes_seguranca:
 
     call st_17_envio_quinta from _st17_envio_quinta
 
+    show ultima_imagem st_7
+    with dissolve
     "{i}Fim da Semana 7\n\nO total está certo e a 1.0 foi para as lojas. Agora é esperar a aprovação.{/i}"
+    hide ultima_imagem
+    with dissolve
 
     window hide
     pause 1.0

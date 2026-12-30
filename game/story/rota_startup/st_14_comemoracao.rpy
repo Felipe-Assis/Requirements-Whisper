@@ -175,7 +175,7 @@ label st_14_comemoracao:
 
     # A última imagem da semana: mil cadastros e, ao lado, quantos voltam.
     scene black
-    show expression "images/artifacts/st_painel_metricas.png" as ultima_imagem at artefato_tela
+    show ultima_imagem st_4
     with fade
     window hide
     pause 1.1

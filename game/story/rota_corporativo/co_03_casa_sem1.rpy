@@ -100,7 +100,7 @@ label co_03_casa_sem1:
     stop music fadeout 1.5
     # A última imagem da semana: Resolvido, com a solução em branco.
     scene black
-    show expression "images/artifacts/co_sgc_legado.png" as ultima_imagem at artefato_tela
+    show ultima_imagem co_1
     with fade
 
     window hide
