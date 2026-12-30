@@ -226,7 +226,7 @@ testsuite campeonato:
         keysym "K_PAGEDOWN"
         click id "copa_publicar_v2"
         advance until eval bool(cg_ativa)
-        assert eval cg_ativa == ("copa_aterro_revisao_noite" if rota == "startup" else "copa_aterro_revisao")
+        assert eval cg_ativa == "copa_aterro_revisao"
         run Function(hud_avisos_limpar)
         screenshot rw_insp.cap("revisao_cg_" + rota, maior)
         advance until "Fim do encontro da copa."
