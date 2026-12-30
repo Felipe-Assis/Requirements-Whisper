@@ -19,6 +19,11 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Palavra tocável de J10 (1B entrega, 1C usa).**
 - [ ] **Bancadas de `co_16` (1D).** Já estão no fluxo; falta ligar as imagens.
 
+- [ ] **Aplicativos (2A, 2B, 2D, 2E e 2F).** Combinado: cada um é uma screen `app_<id>` com parâmetro opcional `aparelho`. As telas iniciais só mostram o que já existe. Conferir ao juntar.
+- [ ] **Estilos (1B para 1D, 2A, 2B, 2D e 2E).** `ui/styles/produtos.rpy`, `icones.rpy` e `gui/icones/` vêm da 1B. As outras seguem os nomes e só ligam depois da junção.
+- [ ] **Papel do GranaGo (1G e 1D).** O commit `7f14f04d` entra pela branch da 1D; não aplicar duas vezes.
+- [ ] **Objetos pequenos (1H, depois do voto).** PNGs e posições em `provas/1h`; ligar só no trecho escolhido, na camada `frente`. A faixa da feira está sem letras: conferir se a cena deveria pôr o texto.
+
 ## Chuva e horários
 
 - [ ] **1A, arte:** `bg transito_noite` é pintado com chuva e aparece em sextas secas. Fazer a versão seca.
@@ -62,6 +67,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 ## Espera o dono
 
-- [ ] Página curta: sombra, objetos pequenos, sons e suspiros.
+- [ ] Votos da [página curta](../../para-aprovar-2.html), aberta em 30/12: sombra, objetos pequenos, sons e suspiros.
+- [ ] Estudos de letra do nome dos lugares (1I), só para ele ver.
+- [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
 - [ ] Vozes: gravação parada a pedido dele. Faltam p4 em parte, p5, p6, pj e refazer jo2, jo4 e tn4. Só retomar se ele pedir.
 - [ ] Página da rodada 11, que depende das vozes.

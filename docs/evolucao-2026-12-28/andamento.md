@@ -13,31 +13,31 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | T03 | Desligar voz e movimento, com botão de teste | Sendo feito | |
 | T04 | Carregar que explica | Base pronta | tela na 1B |
 | T05 | Onde eu parei | Base pronta | tela na 1B |
-| T06 | Marca de rota concluída no portal | Pendente | 2E |
+| T06 | Marca de rota concluída no portal | Sendo feito | 2E |
 | J10 | Toque na palavra difícil | Sendo feito | ligar às falas |
 | P06 | Placas, cartazes e papéis | No jogo | folhas da prova na 1C |
-| P09 | Oito respostas na tela | Pendente | 1D, 2A e 3D; vibração e foto na 1G |
+| P09 | Oito respostas na tela | Sendo feito | 1D, 2A e 3D; vibração e foto na 1G |
 
 ## Celular, notebook e aplicativos
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| C01 | Celular com ícones | Pendente | 2A |
-| C02 | Mensagens com lista, citação, áudio e tiques | Pendente | 2A |
+| C01 | Celular com ícones | Sendo feito | 2A |
+| C02 | Mensagens com lista, citação, áudio e tiques | Sendo feito | 2A |
 | C03 | Uma conversa só nos dois aparelhos | Base pronta | assunto no cabeçalho já aparece; telas na 2A e 2C |
 | C04 | Mensagens que chegam sozinhas | Pendente | 2C |
-| C05 | Mapa em tela cheia no celular | Pendente | 2A |
+| C05 | Mapa em tela cheia no celular | Sendo feito | 2A |
 | C06 | GranaGo no seu celular, com o Rafa | Pendente | 3A |
-| C07 | Aplicativo da empresa que evolui | Base pronta | quatro fases definidas; telas na 1D e 2D |
+| C07 | Aplicativo da empresa que evolui | Sendo feito | quatro fases definidas; telas na 1D e 2D |
 | C08 | O aplicativo da outra rota | Pendente | 3E |
-| C09 | Outros aplicativos da história | Base pronta | tabela de quando aparecem; telas na 2E |
-| C10 | Notebook como mesa | Pendente | 2B |
-| C11 | O que vive em cada aparelho | Base pronta | telas na 2A e 2B |
-| C12 | Linha embaixo do nome, mural e fotos do grupo | Pendente | 2A e 2C |
-| C13 | Aonde eu vou agora? | Pendente | 2A |
-| C14 | Câmera em Fotos, filtros e álbum | Pendente | 2F |
+| C09 | Outros aplicativos da história | Sendo feito | tabela de quando aparecem; telas na 2E |
+| C10 | Notebook como mesa | Sendo feito | 2B |
+| C11 | O que vive em cada aparelho | Sendo feito | telas na 2A e 2B |
+| C12 | Linha embaixo do nome, mural e fotos do grupo | Sendo feito | 2A e 2C |
+| C13 | Aonde eu vou agora? | Sendo feito | 2A |
+| C14 | Câmera em Fotos, filtros e álbum | Sendo feito | 2F |
 | C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
-| C16 | Tempo do jogo numa tabela | Base pronta | celular e mapa na 2A |
+| C16 | Tempo do jogo numa tabela | Sendo feito | celular e mapa na 2A |
 | C17 | Frescobol e Xô, Pombo! | Base pronta | ícone na 2A, convites após a 2C |
 
 ## Movimento, luz e transições
@@ -52,9 +52,9 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Sendo feito | três estudos no jogo; encaixe com 1A e 1C |
-| P01 | Luz do lugar no personagem | Em revisão | encaixe final |
-| P02 | Sombra projetada | Espera o dono | prova pronta, em revisão antes de mostrar |
-| P03 | Objetos pequenos na aproximação | Sendo feito | prova para o dono |
+| P01 | Luz do lugar no personagem | Sendo feito | ajuste da pele nos servidores e da troca de cena, pedido pela revisão |
+| P02 | Sombra projetada | Espera o dono | [página para votar](para-aprovar-2.html); retoque da silhueta em andamento |
+| P03 | Objetos pequenos na aproximação | Espera o dono | [página para votar](para-aprovar-2.html) |
 | P05 | Emotes sem rosto | Em revisão | aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Sendo feito | revisão |
 
@@ -67,8 +67,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | H03 | Pausas dramáticas | Sendo feito | idem |
 | H04 | Ligação para casa | Pendente | 3E |
 | H05 | Curta do estágio | Pendente | 3D |
-| H06 | Livro do estágio | Pendente | 2B |
-| H07 | Tem exceção? | Pendente | 2B |
+| H06 | Livro do estágio | Sendo feito | 2B |
+| H07 | Tem exceção? | Sendo feito | 2B |
 | H08 | Tocar nas coisas do quarto | Pendente | 3D |
 | H09 | Print com o dedo | Pendente | 3E |
 | H10 | Falas naturais no jogo inteiro | Sendo feito | onze lotes aplicados na cópia; revisão e tradução |
@@ -94,20 +94,20 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J04 | Três empresas, um problema só | Pendente | 3D |
 | J05 | Acertar precisa exigir leitura | Pendente | 3A, 3B e 3C |
 | J06 | A Bia responde ao que você escreveu | Pendente | 3A |
-| J07, J08 | Números de perto e desafio do Kauã | Pendente | 1D |
+| J07, J08 | Números de perto e desafio do Kauã | Sendo feito | 1D |
 | J09 | Comece fazendo | Pendente | 3A |
 | J11 | Por que terminou assim? | Pendente | 3D |
 | J12 | Ao pé da letra | Pendente | 3A |
 | J13 | Por que isso está aqui? | Pendente | 3C |
 | J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
-| J15 | Bancada sem "Ideias da aula" | Pendente | 1D |
+| J15 | Bancada sem "Ideias da aula" | Sendo feito | 1D |
 | J16 | Defender a mudança no comitê | Pendente | 3C |
 
 ## Som, voz e entrega
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| P07, P08 | Sons e suspiros | Espera o dono | 17 pares prontos para ouvir |
+| P07, P08 | Sons e suspiros | Espera o dono | [página para votar](para-aprovar-2.html) |
 | V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
 | V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |
@@ -121,8 +121,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | Código | Item | Estado |
 |---|---|---|
 | D1, D2, D3, D4, D5, D6, D8, D9, D11 | Joseph e os "0 casos", contagem de decisões, botão cortado, salvamentos, energia, favor sem nome, prédio trocado, prazo inexistente, cabeçalho do celular | No jogo |
-| D7, D12 | Aviso do que falta na bancada do GranaGo e total que não soma | Pendente, 1D |
-| D10 | Aba do notebook na leitura em voz | Pendente, 2B |
+| D7, D12 | Aviso do que falta na bancada do GranaGo e total que não soma | Sendo feito, 1D |
+| D10 | Aba do notebook na leitura em voz | Sendo feito, 2B |
 
 ## Fora
 
