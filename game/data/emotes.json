@@ -1,115 +1,764 @@
 {
-  "about": "Família própria de emotes (E7). Arte em game/images/evolucao/jogabilidade/emotes/<id>.png (PNG 256x256 RGBA, âncora centro-inferior 128,244), produzida pela frente de arte; enquanto o arquivo não existe o motor desenha o glifo de reserva com contorno. Repertório cumulativo: pontuação, sinais, rostos simplificados e balões coexistem.",
-  "tamanho": 112,
-  "duracao": 1.3,
-  "margem_topo": 100,
-  "margem_lateral": 16,
-  "modais": [
-    "inventory_screen",
-    "notebook_registros",
-    "contacts_screen",
-    "chat_with_backend",
-    "im_mapa",
-    "agenda_semanal",
-    "objeto_uso",
-    "av_documento_tela",
-    "artefatos_vivos_tela",
-    "escrita_input",
-    "escrita_revisao",
-    "planejamento_quadro",
-    "co_oficina_farol",
-    "sa_oficina_cadastro_tela",
-    "st_gastos_tela",
-    "st_interface_tela",
-    "favores_screen"
-  ],
-  "obstaculos": [
-    {
-      "screen": "vn_sinal_releitura",
-      "box": [
-        1392,
-        137,
-        1492,
-        201
-      ],
-      "motivo": "Sinal de releitura do documento: pertence ao papel, não a uma pessoa."
-    }
-  ],
-  "emotes": {
-    "surpresa": {
-      "familia": "sinal",
-      "glifo": "!",
-      "uso": "Percepção de um problema, notícia inesperada."
-    },
-    "duvida": {
-      "familia": "sinal",
-      "glifo": "?",
-      "uso": "Pergunta inesperada, regra pouco clara."
-    },
-    "reflexao": {
-      "familia": "balao",
-      "glifo": "...",
-      "uso": "Pausa antes de decisão, ponderação silenciosa."
-    },
-    "ideia": {
-      "familia": "objeto",
-      "glifo": "!",
-      "uso": "Compreensão após explicação."
-    },
-    "riso": {
-      "familia": "rosto",
-      "glifo": "^^",
-      "uso": "Riso curto em brincadeira."
-    },
-    "alegria": {
-      "familia": "sinal",
-      "glifo": "*",
-      "uso": "Encantamento, comemoração, boa notícia pessoal."
-    },
-    "preocupacao": {
-      "familia": "rosto",
-      "glifo": "~",
-      "uso": "Tensão antes de prazo ou risco percebido."
-    },
-    "constrangimento": {
-      "familia": "sinal",
-      "glifo": ";",
-      "uso": "Sem graça, gafe leve."
-    },
-    "frustracao": {
-      "familia": "sinal",
-      "glifo": "#",
-      "uso": "Frustração com retrabalho ou sistema legado."
-    },
-    "alivio": {
-      "familia": "sinal",
-      "glifo": "~",
-      "uso": "Alívio depois de resolver."
-    },
-    "afeto": {
-      "familia": "sinal",
-      "glifo": "<3",
-      "uso": "Carinho e gratidão em encontros pessoais."
-    },
-    "confusao": {
-      "familia": "composicao",
-      "glifo": "?",
-      "uso": "Confusão com termo técnico (rosto + ?)."
-    },
-    "lembranca_caneta": {
-      "familia": "composicao",
-      "glifo": "...",
-      "uso": "Lembrança de objeto que o protagonista conhece (balão + caneta + reticências)."
-    },
-    "cansaco": {
-      "familia": "sinal",
-      "glifo": "z",
-      "uso": "Fim de dia puxado."
-    },
-    "determinacao": {
-      "familia": "sinal",
-      "glifo": "!",
-      "uso": "Decisão tomada, retomar após revisão."
-    }
+ "about": "Sinais P05, 512 × 512 RGBA. Deslocamento a partir do topo central, distância e tamanho em larguras de cabeça. Apoio no recorte visível.",
+ "margem_topo": 100,
+ "margem_lateral": 16,
+ "modais": [
+  "inventory_screen",
+  "notebook_registros",
+  "contacts_screen",
+  "chat_with_backend",
+  "im_mapa",
+  "agenda_semanal",
+  "objeto_uso",
+  "av_documento_tela",
+  "artefatos_vivos_tela",
+  "escrita_input",
+  "escrita_revisao",
+  "planejamento_quadro",
+  "co_oficina_farol",
+  "sa_oficina_cadastro_tela",
+  "st_gastos_tela",
+  "st_interface_tela",
+  "favores_screen"
+ ],
+ "obstaculos": [
+  {
+   "screen": "vn_sinal_releitura",
+   "box": [
+    1392,
+    137,
+    1492,
+    201
+   ],
+   "motivo": "Sinal de releitura do documento: pertence ao papel, não a uma pessoa."
   }
+ ],
+ "emotes": {
+  "exclamacao": {
+   "familia": "sinal",
+   "uso": "Surpresa ou entusiasmo.",
+   "referencia": "alto",
+   "deslocamento": [
+    0.29,
+    0.045
+   ],
+   "distancia": 0.035,
+   "tamanho": 0.48,
+   "inclinacao": 8,
+   "espelhar": false,
+   "apoio": [
+    0.5,
+    1
+   ],
+   "duracao": 1.85,
+   "visivel": [
+    172,
+    77,
+    339,
+    434
+   ]
+  },
+  "interrogacao": {
+   "familia": "sinal",
+   "uso": "Curiosidade ou dúvida.",
+   "referencia": "alto",
+   "deslocamento": [
+    0.29,
+    0.045
+   ],
+   "distancia": 0.035,
+   "tamanho": 0.51,
+   "inclinacao": 5,
+   "espelhar": false,
+   "apoio": [
+    0.5,
+    1
+   ],
+   "duracao": 2,
+   "visivel": [
+    129,
+    77,
+    383,
+    434
+   ]
+  },
+  "reticencias": {
+   "familia": "sinal",
+   "uso": "Pausa.",
+   "referencia": "alto",
+   "deslocamento": [
+    0.25,
+    0.042
+   ],
+   "distancia": 0.016,
+   "tamanho": 0.62,
+   "inclinacao": 10,
+   "espelhar": true,
+   "apoio": [
+    0.503,
+    1
+   ],
+   "duracao": 2.1,
+   "visivel": [
+    70,
+    115,
+    442,
+    396
+   ],
+   "partes": [
+    [
+     70,
+     115,
+     372,
+     281
+    ],
+    [
+     155,
+     218,
+     47,
+     45
+    ],
+    [
+     236,
+     218,
+     46,
+     45
+    ],
+    [
+     317,
+     218,
+     46,
+     45
+    ]
+   ]
+  },
+  "pensamento": {
+   "familia": "sinal",
+   "uso": "Reflexão ou lembrança.",
+   "referencia": "alto",
+   "deslocamento": [
+    0.335,
+    0.104
+   ],
+   "distancia": 0.007,
+   "tamanho": 0.6,
+   "inclinacao": 0,
+   "espelhar": true,
+   "apoio": [
+    0.2,
+    1
+   ],
+   "duracao": 2.2,
+   "visivel": [
+    52,
+    54,
+    459,
+    459
+   ],
+   "partes": [
+    [
+     52,
+     54,
+     407,
+     315
+    ],
+    [
+     119,
+     332,
+     118,
+     86
+    ],
+    [
+     87,
+     377,
+     92,
+     82
+    ]
+   ]
+  },
+  "lampada": {
+   "familia": "sinal",
+   "uso": "Ideia ou descoberta.",
+   "referencia": "topo",
+   "deslocamento": [
+    0,
+    0
+   ],
+   "distancia": 0.024,
+   "tamanho": 0.56,
+   "inclinacao": 0,
+   "espelhar": false,
+   "apoio": [
+    0.5,
+    1
+   ],
+   "duracao": 2,
+   "visivel": [
+    62,
+    49,
+    449,
+    464
+   ],
+   "partes": [
+    [
+     133,
+     132,
+     242,
+     332
+    ],
+    [
+     228,
+     49,
+     63,
+     92
+    ],
+    [
+     115,
+     83,
+     88,
+     89
+    ],
+    [
+     314,
+     83,
+     89,
+     91
+    ],
+    [
+     62,
+     162,
+     92,
+     75
+    ],
+    [
+     359,
+     168,
+     90,
+     73
+    ]
+   ]
+  },
+  "rabisco": {
+   "familia": "sinal",
+   "uso": "Confusão.",
+   "referencia": "topo",
+   "deslocamento": [
+    0,
+    0
+   ],
+   "distancia": 0.027,
+   "tamanho": 0.54,
+   "inclinacao": 0,
+   "espelhar": false,
+   "apoio": [
+    0.5,
+    1
+   ],
+   "duracao": 2.1,
+   "visivel": [
+    68,
+    80,
+    443,
+    431
+   ]
+  },
+  "gota": {
+   "familia": "sinal",
+   "uso": "Sem graça.",
+   "referencia": "testa",
+   "deslocamento": [
+    0.49,
+    0.255
+   ],
+   "distancia": 0.008,
+   "tamanho": 0.34,
+   "inclinacao": 6,
+   "espelhar": true,
+   "apoio": [
+    0,
+    0.53
+   ],
+   "duracao": 1.9,
+   "visivel": [
+    137,
+    80,
+    374,
+    432
+   ]
+  },
+  "tensao": {
+   "familia": "sinal",
+   "uso": "Tensão.",
+   "referencia": "testa",
+   "deslocamento": [
+    0.455,
+    0.127
+   ],
+   "distancia": 0.008,
+   "tamanho": 0.4,
+   "inclinacao": 0,
+   "espelhar": true,
+   "apoio": [
+    0,
+    0.56
+   ],
+   "duracao": 1.95,
+   "visivel": [
+    175,
+    85,
+    337,
+    426
+   ]
+  },
+  "coracao": {
+   "familia": "sinal",
+   "uso": "Carinho.",
+   "referencia": "alto",
+   "deslocamento": [
+    0.33,
+    0.095
+   ],
+   "distancia": 0.028,
+   "tamanho": 0.46,
+   "inclinacao": 7,
+   "espelhar": true,
+   "apoio": [
+    0.5,
+    1
+   ],
+   "duracao": 2.2,
+   "visivel": [
+    83,
+    98,
+    428,
+    413
+   ]
+  },
+  "coracao_partido": {
+   "familia": "sinal",
+   "uso": "Decepção ou despedida.",
+   "referencia": "alto",
+   "deslocamento": [
+    0.32,
+    0.08
+   ],
+   "distancia": 0.022,
+   "tamanho": 0.51,
+   "inclinacao": 4,
+   "espelhar": true,
+   "apoio": [
+    0.5,
+    1
+   ],
+   "duracao": 2.2,
+   "visivel": [
+    55,
+    96,
+    456,
+    416
+   ],
+   "partes": [
+    [
+     55,
+     96,
+     212,
+     306
+    ],
+    [
+     240,
+     96,
+     217,
+     320
+    ]
+   ]
+  },
+  "brilho": {
+   "familia": "sinal",
+   "uso": "Encanto ou orgulho.",
+   "referencia": "testa",
+   "deslocamento": [
+    0.51,
+    0.17
+   ],
+   "distancia": 0.012,
+   "tamanho": 0.49,
+   "inclinacao": 0,
+   "espelhar": true,
+   "apoio": [
+    0,
+    0.56
+   ],
+   "duracao": 2.15,
+   "visivel": [
+    55,
+    58,
+    456,
+    454
+   ],
+   "partes": [
+    [
+     111,
+     58,
+     302,
+     298
+    ],
+    [
+     55,
+     268,
+     181,
+     183
+    ],
+    [
+     277,
+     270,
+     180,
+     184
+    ]
+   ]
+  },
+  "forca": {
+   "familia": "sinal",
+   "uso": "Confiança ou coragem.",
+   "referencia": "orelha",
+   "deslocamento": [
+    0.52,
+    0.42
+   ],
+   "distancia": 0.035,
+   "tamanho": 0.52,
+   "inclinacao": 0,
+   "espelhar": true,
+   "apoio": [
+    0,
+    0.53
+   ],
+   "duracao": 1.95,
+   "visivel": [
+    58,
+    56,
+    453,
+    456
+   ]
+  },
+  "maos_juntas": {
+   "familia": "sinal",
+   "uso": "Agradecimento ou pedido.",
+   "referencia": "orelha",
+   "deslocamento": [
+    0.52,
+    0.415
+   ],
+   "distancia": 0.026,
+   "tamanho": 0.49,
+   "inclinacao": 0,
+   "espelhar": false,
+   "apoio": [
+    0,
+    0.52
+   ],
+   "duracao": 2.05,
+   "visivel": [
+    56,
+    55,
+    456,
+    456
+   ]
+  },
+  "sono": {
+   "familia": "sinal",
+   "uso": "Cansaço ou preguiça.",
+   "referencia": "alto",
+   "deslocamento": [
+    0.365,
+    0.132
+   ],
+   "distancia": 0.026,
+   "tamanho": 0.51,
+   "inclinacao": 0,
+   "espelhar": false,
+   "apoio": [
+    0.12,
+    0.98
+   ],
+   "duracao": 2.35,
+   "visivel": [
+    56,
+    79,
+    457,
+    434
+   ],
+   "partes": [
+    [
+     55,
+     298,
+     130,
+     136
+    ],
+    [
+     148,
+     192,
+     154,
+     169
+    ],
+    [
+     261,
+     78,
+     196,
+     219
+    ]
+   ]
+  },
+  "irritado": {
+   "familia": "sinal",
+   "uso": "Irritação contida.",
+   "referencia": "testa",
+   "deslocamento": [
+    0.4,
+    0.075
+   ],
+   "distancia": 0.0,
+   "tamanho": 0.3,
+   "inclinacao": 0,
+   "espelhar": true,
+   "apoio": [
+    0.45,
+    0.52
+   ],
+   "duracao": 2.05,
+   "visivel": [
+    55,
+    60,
+    456,
+    455
+   ]
+  },
+  "bufando": {
+   "familia": "sinal",
+   "uso": "Raiva.",
+   "referencia": "orelha",
+   "deslocamento": [
+    0.515,
+    0.455
+   ],
+   "distancia": 0.03,
+   "tamanho": 0.48,
+   "inclinacao": 0,
+   "espelhar": true,
+   "apoio": [
+    0,
+    0.5
+   ],
+   "duracao": 2.2,
+   "visivel": [
+    81,
+    56,
+    432,
+    457
+   ],
+   "partes": [
+    [
+     80,
+     55,
+     352,
+     218
+    ],
+    [
+     82,
+     265,
+     342,
+     192
+    ]
+   ]
+  },
+  "suspiro": {
+   "familia": "sinal",
+   "uso": "Alívio ou desânimo leve.",
+   "referencia": "orelha",
+   "deslocamento": [
+    0.51,
+    0.48
+   ],
+   "distancia": 0.016,
+   "tamanho": 0.49,
+   "inclinacao": 0,
+   "espelhar": true,
+   "apoio": [
+    0,
+    0.74
+   ],
+   "duracao": 2.1,
+   "visivel": [
+    56,
+    125,
+    457,
+    386
+   ]
+  },
+  "nota": {
+   "familia": "sinal",
+   "uso": "Bom humor.",
+   "referencia": "alto",
+   "deslocamento": [
+    0.36,
+    0.12
+   ],
+   "distancia": 0.02,
+   "tamanho": 0.43,
+   "inclinacao": 0,
+   "espelhar": false,
+   "apoio": [
+    0.27,
+    0.98
+   ],
+   "duracao": 2.1,
+   "visivel": [
+    84,
+    55,
+    429,
+    457
+   ]
+  },
+  "chuvinha": {
+   "familia": "sinal",
+   "uso": "Desânimo.",
+   "referencia": "topo",
+   "deslocamento": [
+    0,
+    0
+   ],
+   "distancia": 0.028,
+   "tamanho": 0.56,
+   "inclinacao": 0,
+   "espelhar": false,
+   "apoio": [
+    0.5,
+    1
+   ],
+   "duracao": 2.25,
+   "visivel": [
+    55,
+    62,
+    456,
+    451
+   ],
+   "partes": [
+    [
+     55,
+     61,
+     402,
+     271
+    ],
+    [
+     304,
+     304,
+     110,
+     121
+    ],
+    [
+     92,
+     304,
+     110,
+     124
+    ],
+    [
+     197,
+     324,
+     113,
+     127
+    ]
+   ]
+  },
+  "foguinho": {
+   "familia": "sinal",
+   "uso": "Determinação.",
+   "referencia": "testa",
+   "deslocamento": [
+    0.51,
+    0.22
+   ],
+   "distancia": 0.024,
+   "tamanho": 0.48,
+   "inclinacao": 0,
+   "espelhar": true,
+   "apoio": [
+    0,
+    0.62
+   ],
+   "duracao": 2.1,
+   "visivel": [
+    79,
+    55,
+    434,
+    457
+   ]
+  },
+  "confete": {
+   "familia": "sinal",
+   "uso": "Comemoração.",
+   "referencia": "topo",
+   "deslocamento": [
+    0,
+    0
+   ],
+   "distancia": 0.04,
+   "tamanho": 0.63,
+   "inclinacao": 0,
+   "espelhar": false,
+   "apoio": [
+    0.5,
+    1
+   ],
+   "duracao": 2.3,
+   "visivel": [
+    55,
+    78,
+    457,
+    434
+   ],
+   "partes": [
+    [
+     229,
+     78,
+     127,
+     140
+    ],
+    [
+     81,
+     88,
+     154,
+     136
+    ],
+    [
+     318,
+     147,
+     139,
+     143
+    ],
+    [
+     183,
+     200,
+     123,
+     127
+    ],
+    [
+     55,
+     226,
+     128,
+     126
+    ],
+    [
+     285,
+     288,
+     154,
+     132
+    ],
+    [
+     130,
+     306,
+     122,
+     128
+    ]
+   ]
+  }
+ }
 }

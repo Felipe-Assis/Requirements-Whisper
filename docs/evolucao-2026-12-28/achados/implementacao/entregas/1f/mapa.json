@@ -1,15 +1,15 @@
 [
   {
     "id": 1,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
     "quem_reage": "doutora_2",
     "falante": "doutora_2",
-    "texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+    "texto": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.",
     "antigo": "frustracao",
-    "novo": "tensao",
-    "motivo": "A entrevista perdida pesa ainda mais com a sala de espera cheia."
+    "novo": "chuvinha",
+    "motivo": "Nathalia lamenta ter feito o paciente repetir a entrevista e se cala.",
+    "ler": true
   },
   {
     "id": 2,
@@ -17,7 +17,7 @@
     "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
     "quem_reage": "doutora_2",
     "falante": "doutora_2",
-    "texto": "Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
+    "texto": "Pode contar comigo também, viu? Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
     "antigo": "riso",
     "novo": "pensamento",
     "motivo": "Nathalia imagina como ficaria a tela verde."
@@ -28,7 +28,7 @@
     "arquivo": "game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy",
     "quem_reage": "developer_quality",
     "falante": "developer_quality",
-    "texto": "E anotou as sugestões de melhoria também, ótimo! Mas posso sugerir uma coisa?",
+    "texto": "E ainda anotou as sugestões delas, que ótimo! Mas posso sugerir uma coisa?",
     "antigo": "ideia",
     "novo": "interrogacao",
     "motivo": "Daiana pede espaço para dar uma sugestão."
@@ -51,7 +51,7 @@
     "arquivo": "game/story/act2_levantamento/scene_8_cafe_informal.rpy",
     "quem_reage": "developer_test",
     "falante": "developer_test",
-    "texto": "Eu já rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!",
+    "texto": "Eu já rodei a limpeza na base errada! Passei o resto da tarde restaurando o backup.",
     "antigo": "constrangimento",
     "novo": "gota",
     "motivo": "César conta, sem graça, que limpou a base errada."
@@ -62,10 +62,10 @@
     "arquivo": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
     "quem_reage": "developer_ai",
     "falante": "developer_ai",
-    "texto": "Curto bastante desafios de segurança! Um dia desses tentei hackear meu próprio sistema só para treinar.",
+    "texto": "Eu adoro isso! Um dia desses eu tentei hackear meu próprio sistema, só pra treinar.",
     "antigo": "constrangimento",
-    "novo": "exclamacao",
-    "motivo": "Lucas se empolga com o próprio desafio."
+    "novo": "foguinho",
+    "motivo": "Lucas transforma a segurança em um desafio pessoal."
   },
   {
     "id": 7,
@@ -73,22 +73,22 @@
     "arquivo": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy",
     "quem_reage": "developer_quality",
     "falante": "developer_quality",
-    "texto": "Revisar é chato, mas um requisito mal especificado causa problemas por meses!",
+    "texto": "É chato mesmo, eu sei. Mas um requisito mal escrito dá problema por meses!",
     "antigo": "cansaco",
     "novo": "tensao",
-    "motivo": "Daiana lembra o custo de uma revisão malfeita."
+    "motivo": "Daiana lembra o custo de uma revisão malfeita.",
+    "olhar": "esquerda"
   },
   {
     "id": 8,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/intermissoes/saude/s04.rpy",
     "quem_reage": "developer_security",
     "falante": "developer_security",
     "texto": "Um dia comum. Log, café, mais log.",
     "antigo": "cansaco",
-    "novo": "reticencias",
-    "motivo": "A pausa dá ritmo à rotina repetitiva de Mateus."
+    "novo": "sono",
+    "motivo": "O café entre duas rodadas de logs sugere o cansaço de Mateus."
   },
   {
     "id": 9,
@@ -97,7 +97,7 @@
     "arquivo": "game/story/intermissoes/saude/s04.rpy",
     "quem_reage": "developer_management",
     "falante": "developer_management",
-    "texto": "8? É quase o tamanho do cadastro inteiro.",
+    "texto": "8? Mas isso é quase o tamanho do cadastro inteiro!",
     "antigo": "surpresa",
     "novo": "exclamacao",
     "motivo": "Robert estranha o salto de três para oito."
@@ -108,7 +108,7 @@
     "arquivo": "game/story/intermissoes/saude/s04.rpy",
     "quem_reage": "developer_test",
     "falante": "developer_test",
-    "texto": "Você estava na especificação. Me lembra a regra?",
+    "texto": "Você tava na especificação. Me lembra como é a regra?",
     "antigo": "duvida",
     "novo": "interrogacao",
     "motivo": "César precisa lembrar a regra antes de escrever o teste."
@@ -119,10 +119,10 @@
     "arquivo": "game/story/intermissoes/saude/s04.rpy",
     "quem_reage": "doutora_1",
     "falante": "doutora_1",
-    "texto": "Porque já perdi tanta coisa que agora faço duas vezes.",
+    "texto": "Porque eu já perdi tanta coisa que agora faço tudo duas vezes.",
     "antigo": "preocupacao",
-    "novo": "tensao",
-    "motivo": "O medo de perder os dados leva Michelle a duplicar o trabalho."
+    "novo": "reticencias",
+    "motivo": "Michelle explica em voz baixa por que continua preenchendo o papel, sem interromper o atendimento."
   },
   {
     "id": 12,
@@ -131,7 +131,7 @@
     "arquivo": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy",
     "quem_reage": "doutora_1",
     "falante": "doutora_1",
-    "texto": "E eu sei o que ainda vou ter que fazer à mão enquanto isso. Obrigada pela franqueza.",
+    "texto": "E eu já sei o que vou continuar fazendo na mão enquanto isso. Obrigada pela franqueza.",
     "antigo": "reflexao",
     "novo": "pensamento",
     "motivo": "Michelle calcula quanto trabalho manual ainda resta."
@@ -143,7 +143,7 @@
     "arquivo": "game/story/rota_startup/st_05_entrevista.rpy",
     "quem_reage": "st_estudante",
     "falante": "st_estudante",
-    "texto": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+    "texto": "Égua, eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar.",
     "antigo": "confusao",
     "novo": "rabisco",
     "motivo": "Bia não encontra como desfazer o gasto duplicado."
@@ -166,7 +166,7 @@
     "arquivo": "game/story/rota_startup/st_10_almoco.rpy",
     "quem_reage": "st_mentora",
     "falante": "st_mentora",
-    "texto": "Pelo menos é engraçada. As do banco não eram.",
+    "texto": "Pelo menos essa é engraçada. As reclamações do banco não eram.",
     "antigo": "riso",
     "novo": "reticencias",
     "motivo": "Tainá faz uma pausa antes de comparar com o banco."
@@ -188,10 +188,10 @@
     "arquivo": "game/story/rota_startup/st_14_comemoracao.rpy",
     "quem_reage": "st_qualidade",
     "falante": "st_qualidade",
-    "texto": "Tô feliz, juro. Mas mil cadastros não quer dizer mil pessoas usando. Cadê a evidência de que elas voltam?",
+    "texto": "Tô feliz, juro. Mas ter mil cadastros não quer dizer que tem mil pessoas usando. Cadê a evidência de que elas voltam?",
     "antigo": "reflexao",
     "novo": "interrogacao",
-    "motivo": "Lorena ainda quer saber se os usuários voltam."
+    "motivo": "Lorena questiona se as pessoas voltam depois do cadastro."
   },
   {
     "id": 18,
@@ -200,7 +200,7 @@
     "arquivo": "game/story/rota_startup/st_16_codificacao.rpy",
     "quem_reage": "st_mobile",
     "falante": "st_mobile",
-    "texto": "Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso.",
+    "texto": "Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso!",
     "antigo": "surpresa",
     "novo": "exclamacao",
     "motivo": "Davi ouve o botão sem nome pela primeira vez."
@@ -211,10 +211,10 @@
     "arquivo": "game/story/intermissoes/startup/s04.rpy",
     "quem_reage": "st_ceo",
     "falante": "st_ceo",
-    "texto": "Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!",
+    "texto": "Segunda a gente olha esse número com calma, prometo. Mas hoje me deixa sorrir!",
     "antigo": "alegria",
-    "novo": "exclamacao",
-    "motivo": "Vinícius interrompe a análise para comemorar."
+    "novo": "confete",
+    "motivo": "Vinícius quer parar de analisar e comemorar."
   },
   {
     "id": 20,
@@ -222,10 +222,10 @@
     "arquivo": "game/story/rota_corporativo/co_05_entrevista.rpy",
     "quem_reage": "co_solicitante",
     "falante": "co_solicitante",
-    "texto": "O Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido.",
+    "texto": "E o Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido!",
     "antigo": "frustracao",
-    "novo": "tensao",
-    "motivo": "A espera custou a Wellington um dia de trabalho."
+    "novo": "chuvinha",
+    "motivo": "O dia perdido de Wellington desanima Edson."
   },
   {
     "id": 21,
@@ -234,7 +234,7 @@
     "arquivo": "game/story/rota_corporativo/co_07_cafe.rpy",
     "quem_reage": "co_legado",
     "falante": "co_legado",
-    "texto": "Culpado. Sexta à noite, 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
+    "texto": "Culpado. Foi numa sexta à noite, em 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
     "antigo": "constrangimento",
     "novo": "gota",
     "motivo": "Jorge admite que gravou os feriados direto no código."
@@ -247,20 +247,19 @@
     "falante": null,
     "texto": "[NOME_CO_QUALIDADE] volta à mensagem de [NOME_CO_SUPERVISORA], compara com o documento e relaxa os ombros.",
     "antigo": "alivio",
-    "novo": "reticencias",
-    "motivo": "Ingrid relaxa ao conferir a mensagem."
+    "novo": "lampada",
+    "motivo": "Ela entende de quem é a decisão e relaxa."
   },
   {
     "id": 23,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/rota_corporativo/co_14_comemoracao.rpy",
     "quem_reage": "co_legado",
     "falante": "co_legado",
-    "texto": "Obrigado, pessoal. E até março eu prometo responder qualquer pergunta. Até as bobas.",
+    "texto": "Obrigado, gente. E até março eu prometo responder qualquer pergunta, até as bobas.",
     "antigo": "afeto",
-    "novo": "coracao",
-    "motivo": "Jorge retribui o carinho da equipe no brinde."
+    "novo": "maos_juntas",
+    "motivo": "Com a voz embargada, Jorge agradece o brinde antes de oferecer ajuda."
   },
   {
     "id": 24,
@@ -268,7 +267,7 @@
     "arquivo": "game/story/rota_corporativo/co_16_codificacao.rpy",
     "quem_reage": "co_legado",
     "falante": "co_legado",
-    "texto": "Vamos de novo, com calma. O que você precisa ter nas mãos antes de alterar?",
+    "texto": "Vamos de novo, com calma. O que você precisa ter na mão antes de mexer?",
     "antigo": "determinacao",
     "novo": "interrogacao",
     "motivo": "Jorge convida a identificar o que falta antes da mudança."
@@ -280,7 +279,7 @@
     "arquivo": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
     "quem_reage": "co_mentora",
     "falante": "co_mentora",
-    "texto": "Calma. O que o plano aprovado diz para esse caso?",
+    "texto": "Calma. O que é que o plano aprovado manda fazer nesse caso?",
     "antigo": "reflexao",
     "novo": "pensamento",
     "motivo": "Valéria propõe uma pausa para consultar o plano."
@@ -291,7 +290,7 @@
     "arquivo": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy",
     "quem_reage": "co_dev",
     "falante": "co_dev",
-    "texto": "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.",
+    "texto": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
     "antigo": "preocupacao",
     "novo": "reticencias",
     "motivo": "A pausa respeita o pedido de desculpas de Kauã."
@@ -302,7 +301,7 @@
     "arquivo": "game/story/joice.rpy",
     "quem_reage": "joice",
     "falante": "joice",
-    "texto": "Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada.",
+    "texto": "Ah, antes que eu esqueça: sua caneta! Guardei num bolso separado, pra ela não sumir no meio dos meus recortes. Obrigada.",
     "antigo": "lembranca_caneta",
     "novo": "pensamento",
     "motivo": "Joice lembra onde guardou a caneta."
@@ -313,10 +312,10 @@
     "arquivo": "game/story/joice.rpy",
     "quem_reage": "joice",
     "falante": "joice",
-    "texto": "Obrigada por levar meu trabalho a sério. Às vezes falam de moda como se fosse só escolher uma cor bonita.",
+    "texto": "Obrigada por levar meu trabalho a sério. Tem gente que acha que moda é só escolher uma cor bonita.",
     "antigo": "afeto",
-    "novo": "reticencias",
-    "motivo": "A pausa acolhe a confidência sobre o trabalho de Joice."
+    "novo": "maos_juntas",
+    "motivo": "Joice agradece a quem levou a sério o trabalho dela."
   },
   {
     "id": 29,
@@ -324,7 +323,7 @@
     "arquivo": "game/story/joice.rpy",
     "quem_reage": "joice",
     "falante": "joice",
-    "texto": "Hoje eu queria sair sem trazer os desenhos. Fiquei com medo de não ter assunto. Engraçado como a gente começa a se resumir ao que está fazendo.",
+    "texto": "Hoje eu queria sair sem os desenhos, e fiquei com medo de não ter assunto. Engraçado, né? A gente começa a achar que é só aquilo que tá fazendo.",
     "antigo": "constrangimento",
     "novo": "pensamento",
     "motivo": "Joice reflete sobre quanto se define pelo trabalho."
@@ -336,7 +335,7 @@
     "arquivo": "game/story/favores/01_mostra.rpy",
     "quem_reage": "favor_helena",
     "falante": "favor_helena",
-    "texto": "[player_name], que bom que você passou. Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe.",
+    "texto": "Que bom que você passou! Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe.",
     "antigo": "constrangimento",
     "novo": "gota",
     "motivo": "Helena percebe que a caixa desmente a promessa de uma tarefa pequena."
@@ -347,34 +346,32 @@
     "arquivo": "game/story/favores/01_mostra.rpy",
     "quem_reage": "favor_helena",
     "falante": "favor_helena",
-    "texto": "Essa pergunta não estava no ensaio. Vamos guardar.",
+    "texto": "Essa não tava no ensaio! Vamos guardar essa pergunta.",
     "antigo": "surpresa",
     "novo": "exclamacao",
     "motivo": "A plateia surpreende Helena com uma pergunta nova."
   },
   {
     "id": 32,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/favores/02_prova.rpy",
     "quem_reage": "favor_helena",
     "falante": "favor_helena",
-    "texto": "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês.",
+    "texto": "Se tiver alguma coisa mal explicada, escrevam. Eu não ganho ponto por confundir vocês!",
     "antigo": "riso",
-    "novo": "gota",
-    "motivo": "Helena brinca com a possibilidade de ter confundido a turma."
+    "novo": "interrogacao",
+    "motivo": "Helena convida a turma a perguntar e brinca à vontade."
   },
   {
     "id": 33,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/favores/10_portfolio.rpy",
     "quem_reage": "favor_nara",
     "falante": "favor_nara",
     "texto": "Agora parece que sou eu falando, sem aquela vergonha toda. E a arara ainda aparece, só que menos.",
     "antigo": "alegria",
-    "novo": "reticencias",
-    "motivo": "Nara respira aliviada ao se reconhecer na gravação."
+    "novo": "lampada",
+    "motivo": "Nara acaba de achar a frase que soa como ela."
   },
   {
     "id": 34,
@@ -382,7 +379,7 @@
     "arquivo": "game/story/favores/10_portfolio.rpy",
     "quem_reage": "favor_nara",
     "falante": "favor_nara",
-    "texto": "Ainda estou pensando na diferença entre a primeira coisa que vi e a primeira que precisava fazer.",
+    "texto": "Sabe que eu ainda tô pensando nisso? A primeira coisa que eu vi não era a primeira que eu precisava fazer.",
     "antigo": "reflexao",
     "novo": "pensamento",
     "motivo": "Nara pondera a diferença entre ver e fazer."
@@ -393,7 +390,7 @@
     "arquivo": "game/story/favores/11_catalogo.rpy",
     "quem_reage": "favor_sergio",
     "falante": "favor_sergio",
-    "texto": "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. Também, olha a página. Até parece que tenho duas.",
+    "texto": "Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea. Também, olha a página... Até parece que eu tenho duas.",
     "antigo": "frustracao",
     "novo": "rabisco",
     "motivo": "A página dá a entender que Sérgio tem duas luminárias."
@@ -404,10 +401,10 @@
     "arquivo": "game/story/favores/11_catalogo.rpy",
     "quem_reage": "favor_sergio",
     "falante": "favor_sergio",
-    "texto": "Foi embora. E olha, [player_name]: troquei sozinho.",
+    "texto": "Foi embora! E olha, troquei na página sozinho.",
     "antigo": "alegria",
-    "novo": "exclamacao",
-    "motivo": "Sérgio comemora ter feito a troca sozinho."
+    "novo": "brilho",
+    "motivo": "Sérgio mostra com orgulho o que conseguiu trocar sozinho."
   },
   {
     "id": 37,
@@ -416,7 +413,7 @@
     "arquivo": "game/story/intermissoes/convivencia.rpy",
     "quem_reage": "favor_nina",
     "falante": "favor_nina",
-    "texto": "Senta um minuto? Vim buscar um lanche antes de sair. Se eu decidir pelo cheiro, compro a vitrine inteira.",
+    "texto": "Senta um minuto? Vim buscar um lanche antes de sair. Se eu for decidir pelo cheiro, levo a vitrine inteira.",
     "antigo": "riso",
     "novo": "pensamento",
     "motivo": "Nina se imagina comprando a vitrine inteira."
@@ -427,22 +424,21 @@
     "arquivo": "game/story/intermissoes/convivencia.rpy",
     "quem_reage": "favor_guto",
     "falante": "favor_guto",
-    "texto": "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar.",
+    "texto": "Eu tenho uma teoria: comédia boa começa numa situação que a pessoa ia ter vergonha de contar.",
     "antigo": "ideia",
     "novo": "lampada",
     "motivo": "Guto apresenta uma teoria sobre comédia."
   },
   {
     "id": 39,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/intermissoes/convivencia.rpy",
     "quem_reage": "favor_malu",
     "falante": "favor_malu",
-    "texto": "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro.",
+    "texto": "Tô montando uma lista de músicas pra ouvir no caminho de casa. Juro que não é pra aula.",
     "antigo": "constrangimento",
-    "novo": "gota",
-    "motivo": "Antônio se apressa a justificar a lista de músicas."
+    "novo": "nota",
+    "motivo": "Antônio já escolhe a trilha da volta para casa."
   },
   {
     "id": 40,
@@ -450,19 +446,18 @@
     "arquivo": "game/story/intermissoes/convivencia.rpy",
     "quem_reage": "st_npc_joana",
     "falante": "st_npc_joana",
-    "texto": "Parei num trecho do livro que eu quero reler com calma. Não é dificuldade: às vezes uma frase merece duas passagens.",
+    "texto": "Parei num trecho que eu quero reler com calma. E nem é difícil, é que a frase é boa mesmo.",
     "antigo": "reflexao",
     "novo": "pensamento",
     "motivo": "Joana saboreia a ideia de reler uma frase."
   },
   {
     "id": 41,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/joice.rpy",
     "quem_reage": "joice",
     "falante": "joice",
-    "texto": "A costura puxava. No papel eu só via a forma; com movimento, vi o problema.",
+    "texto": "A costura puxava. No papel eu via a forma, mas o problema só apareceu com movimento.",
     "antigo": "ideia",
     "novo": "lampada",
     "motivo": "Joice descobre o problema da costura ao ver a roupa em movimento."
@@ -473,7 +468,7 @@
     "arquivo": "game/story/rota_startup/st_04_preparacao.rpy",
     "quem_reage": "st_mentora",
     "falante": "st_mentora",
-    "texto": "Ah, obrigada! Sem açúcar, por favor. Quem trabalhou em atendimento de banco aprende a tomar café de qualquer jeito.",
+    "texto": "Ah, obrigada! Sem açúcar, por favor. Eu trabalhei em atendimento de banco, lá a gente aprende a tomar café de qualquer jeito.",
     "antigo": "afeto",
     "novo": "pensamento",
     "motivo": "O café traz a Tainá uma lembrança do banco."
@@ -484,10 +479,10 @@
     "arquivo": "game/story/rota_startup/st_07_social.rpy",
     "quem_reage": "st_qualidade",
     "falante": "st_qualidade",
-    "texto": "Até amanhã, [player_name]. Obrigada pela companhia.",
+    "texto": "Até amanhã, gente! Obrigada pela companhia.",
     "antigo": "afeto",
-    "novo": "reticencias",
-    "motivo": "A pausa acompanha o agradecimento de despedida."
+    "novo": "maos_juntas",
+    "motivo": "Lorena agradece ao grupo pela companhia antes de se despedir."
   },
   {
     "id": 44,
@@ -495,10 +490,11 @@
     "arquivo": "game/story/rota_startup/st_13_arquitetura.rpy",
     "quem_reage": "st_techlead",
     "falante": "st_techlead",
-    "texto": "Obrigado você, que anotou o horário. Sem isso eu ainda estaria procurando.",
+    "texto": "Eu que agradeço, você anotou o horário! Sem isso eu tava procurando até agora.",
     "antigo": "alivio",
-    "novo": "pensamento",
-    "motivo": "Otávio imagina quanto tempo teria perdido sem a anotação."
+    "novo": "suspiro",
+    "motivo": "A anotação do horário poupou Otávio de uma busca longa.",
+    "ler": true
   },
   {
     "id": 45,
@@ -506,7 +502,7 @@
     "arquivo": "game/story/rota_startup/st_17_testes_seguranca.rpy",
     "quem_reage": "st_qualidade",
     "falante": "st_qualidade",
-    "texto": "Achei uma. Lancei o bandejão, R$ 4,50, em modo avião. Liguei a rede. O gasto aparece na lista, mas o total continua o de antes.",
+    "texto": "Achei uma! Lancei o bandejão, R$ 4,50, em modo avião, e depois liguei a rede. O gasto aparece na lista, mas o total continua o de antes.",
     "antigo": "surpresa",
     "novo": "exclamacao",
     "motivo": "Lorena acaba de encontrar uma divergência no total."
@@ -518,10 +514,11 @@
     "arquivo": "game/story/rota_corporativo/co_04_preparacao.rpy",
     "quem_reage": "co_legado",
     "falante": "co_legado",
-    "texto": "E eu não vou estar aqui para sempre. Se a resposta mora só na minha cabeça, o projeto tem um problema.",
+    "texto": "E eu não vou estar aqui para sempre. Se a resposta está só na minha cabeça, o projeto tem um problema.",
     "antigo": "preocupacao",
     "novo": "tensao",
-    "motivo": "Jorge teme deixar a equipe sem uma resposta importante."
+    "motivo": "Jorge teme deixar a equipe sem uma resposta importante.",
+    "olhar": "direita"
   },
   {
     "id": 47,
@@ -530,7 +527,7 @@
     "arquivo": "game/story/rota_corporativo/co_06_avaliacao.rpy",
     "quem_reage": "co_qualidade",
     "falante": "co_qualidade",
-    "texto": "Próximo. Este é meu, confesso.",
+    "texto": "O próximo é meu, confesso.",
     "antigo": "constrangimento",
     "novo": "gota",
     "motivo": "Ingrid assume a autoria do próximo exemplo."
@@ -541,7 +538,7 @@
     "arquivo": "game/story/rota_corporativo/co_14_comemoracao.rpy",
     "quem_reage": "co_dev",
     "falante": "co_dev",
-    "texto": "Bora! Tenho uma ideia de bolo que vai entrar para a história.",
+    "texto": "Bora! Eu tenho uma ideia de bolo que vai entrar pra história.",
     "antigo": "ideia",
     "novo": "lampada",
     "motivo": "Kauã acaba de imaginar o bolo da surpresa."
@@ -552,7 +549,7 @@
     "arquivo": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy",
     "quem_reage": "developer_requirements",
     "falante": "developer_requirements",
-    "texto": "Bom dia, [player_name]! Achei que você não ia chegar... Tudo bem por aí?",
+    "texto": "Bom dia! Achei que você não vinha mais... Tá tudo bem?",
     "antigo": "preocupacao",
     "novo": "interrogacao",
     "motivo": "Emily quer saber se houve algum problema na chegada."
@@ -564,10 +561,10 @@
     "arquivo": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
     "quem_reage": "doutora_1",
     "falante": "doutora_1",
-    "texto": "Passei dois dias conferindo fichas de papel para corrigir os números.",
+    "texto": "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias.",
     "antigo": "cansaco",
-    "novo": "tensao",
-    "motivo": "Dois dias de conferência mostram o peso do retrabalho."
+    "novo": "bufando",
+    "motivo": "Michelle repete “Dois dias” ao lembrar quanto tempo perdeu conferindo as fichas de papel."
   },
   {
     "id": 51,
@@ -575,10 +572,10 @@
     "arquivo": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy",
     "quem_reage": "developer_ai",
     "falante": "developer_ai",
-    "texto": "Se quiser simular alguns fluxos com IA, topo ajudar. Pode render ideias legais!",
+    "texto": "Se quiser simular uns fluxos com IA, eu topo ajudar! Vai que sai uma ideia boa.",
     "antigo": "ideia",
-    "novo": "lampada",
-    "motivo": "Lucas propõe simular os fluxos com IA."
+    "novo": "forca",
+    "motivo": "Lucas se oferece para assumir as simulações."
   },
   {
     "id": 52,
@@ -586,10 +583,10 @@
     "arquivo": "game/story/intermissoes/startup/s01.rpy",
     "quem_reage": "st_mobile",
     "falante": "st_mobile",
-    "texto": "Então, mano: o Tijolo é meu chefe. Se ele aprova, ninguém reclama.",
+    "texto": "Então, mano, o Tijolo é meu chefe. Se ele aprova, ninguém reclama.",
     "antigo": "riso",
-    "novo": "exclamacao",
-    "motivo": "Davi inverte os papéis ao apresentar o Tijolo como chefe."
+    "novo": "nota",
+    "motivo": "Davi sorri e faz graça ao dar a palavra final ao Tijolo."
   },
   {
     "id": 53,
@@ -597,7 +594,7 @@
     "arquivo": "game/story/intermissoes/corporativo/s01.rpy",
     "quem_reage": "co_dev",
     "falante": "co_dev",
-    "texto": "O pato é para explicar o código em voz alta. Às vezes ele acha o bug antes de mim.",
+    "texto": "O pato é pra eu explicar o código em voz alta. Às vezes ele acha o bug antes de mim.",
     "antigo": "riso",
     "novo": "lampada",
     "motivo": "Kauã dá ao pato o mérito de descobrir o erro."
@@ -609,7 +606,7 @@
     "arquivo": "game/story/intermissoes/corporativo/s01.rpy",
     "quem_reage": "co_dev",
     "falante": "co_dev",
-    "texto": "Peraí. Ela vem... de um arquivo que eu criei na minha máquina em março. E nunca anotei no wiki.",
+    "texto": "Peraí. Ela vem... Ih, ela vem de um arquivo que eu criei na minha máquina em março e nunca anotei no wiki!",
     "antigo": "constrangimento",
     "novo": "gota",
     "motivo": "Kauã percebe que esqueceu de documentar o arquivo local."
@@ -620,7 +617,7 @@
     "arquivo": "game/story/intermissoes/saude/s01.rpy",
     "quem_reage": "developer_management",
     "falante": "developer_management",
-    "texto": "E 'retorno', para elas, é a consulta de acompanhamento. Para o [NOME_DEVELOPER_CODING], já foi o valor que uma função devolve. Imagina a confusão numa reunião.",
+    "texto": "E 'retorno', pra elas, é a consulta de acompanhamento. Pro [NOME_DEVELOPER_CODING], já foi o valor que uma função devolve. Imagina a confusão numa reunião!",
     "antigo": "confusao",
     "novo": "rabisco",
     "motivo": "Dois sentidos de “retorno” se misturam na reunião."
@@ -631,7 +628,7 @@
     "arquivo": "game/story/rota_startup/st_01_chegada.rpy",
     "quem_reage": "st_qualidade",
     "falante": "st_qualidade",
-    "texto": "Primeiro eu leio, segundo eu agrupo, terceiro eu trago para a equipe. E já aviso: minha pergunta favorita é “cadê a evidência?”.",
+    "texto": "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”.",
     "antigo": "duvida",
     "novo": "interrogacao",
     "motivo": "A pergunta resume o jeito de Lorena trabalhar."
@@ -642,22 +639,21 @@
     "arquivo": "game/story/rota_startup/st_02_reuniao_ciclo.rpy",
     "quem_reage": "st_mentora",
     "falante": "st_mentora",
-    "texto": "Um MVP que só lança gasto e mostra o total certo já responde a pergunta que importa: o estudante confia e volta a usar? Isso a gente mede.",
+    "texto": "Se o MVP só lança gasto e mostra o total certo, já dá pra saber o que interessa: o estudante confia e volta a usar? E isso a gente consegue medir.",
     "antigo": "reflexao",
     "novo": "interrogacao",
     "motivo": "Ainda falta medir se o estudante confia e volta."
   },
   {
     "id": 58,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/rota_startup/st_11_inspecao.rpy",
     "quem_reage": "st_qualidade",
     "falante": "st_qualidade",
-    "texto": "Dá para testar e passar com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou.",
+    "texto": "Dá pra testar, sim, e passa com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou.",
     "antigo": "surpresa",
-    "novo": "tensao",
-    "motivo": "Lorena percebe que o teste pode aprovar um total errado."
+    "novo": "exclamacao",
+    "motivo": "Com o dedo levantado, Lorena chama a atenção para o total errado que passaria no teste."
   },
   {
     "id": 59,
@@ -666,7 +662,7 @@
     "arquivo": "game/story/rota_corporativo/co_01_chegada.rpy",
     "quem_reage": "co_legado",
     "falante": "co_legado",
-    "texto": "Por que Tia Neide? Não pergunte. Essa história fica para quando você tiver crachá definitivo.",
+    "texto": "Por que Tia Neide? Ah, essa eu só conto quando você tiver crachá definitivo.",
     "antigo": "riso",
     "novo": "reticencias",
     "motivo": "Jorge deixa a história do apelido para depois."
@@ -678,7 +674,7 @@
     "arquivo": "game/story/rota_corporativo/co_02_ciclo_legado.rpy",
     "quem_reage": "co_legado",
     "falante": "co_legado",
-    "texto": "E tem o quarto jeito: a memória deste senhor aqui. É o menos confiável. Pergunte à minha esposa, [player_name].",
+    "texto": "E tem o quarto, que é a memória deste senhor aqui. É o menos confiável. Pode perguntar para a minha esposa.",
     "antigo": "riso",
     "novo": "gota",
     "motivo": "Jorge brinca com a própria memória."
@@ -689,34 +685,32 @@
     "arquivo": "game/story/rota_corporativo/co_09_historias.rpy",
     "quem_reage": "co_dev",
     "falante": "co_dev",
-    "texto": "Tenho um protótipo da tela de consulta desde antes de você chegar. Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo.",
+    "texto": "Eu tenho um protótipo da tela de consulta desde antes de você chegar, e mexi nele no fim de semana. Só não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo.",
     "antigo": "constrangimento",
     "novo": "reticencias",
     "motivo": "Kauã pede discrição sobre o trabalho de domingo."
   },
   {
     "id": 62,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/rota_corporativo/co_10_almoco.rpy",
     "quem_reage": "co_legado",
     "falante": "co_legado",
-    "texto": "Tem lugar que vira casa sem a gente perceber. Pergunta difícil para uma terça. Come, que esfria.",
+    "texto": "A gente passa tanto tempo num lugar que ele vira casa, e nem percebe. Que pergunta difícil para uma terça... Come, que esfria.",
     "antigo": "reflexao",
-    "novo": "reticencias",
-    "motivo": "Jorge interrompe a lembrança e volta ao almoço."
+    "novo": "coracao_partido",
+    "motivo": "A proximidade da despedida comove Jorge quando perguntam se vai sentir falta."
   },
   {
     "id": 63,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/rota_corporativo/co_11_inspecao.rpy",
     "quem_reage": "co_qualidade",
     "falante": "co_qualidade",
-    "texto": "Autor: [NOME_CO_DEV]. Comentário dele: \"brincadeira, mas e se?\". Estranho ao contexto, sem necessidade de ninguém. Cortado.",
+    "texto": "O autor é o [NOME_CO_DEV], com o comentário \"brincadeira, mas e se?\". É estranho ao contexto, e ninguém precisa disso. Está cortado.",
     "antigo": "riso",
-    "novo": "interrogacao",
-    "motivo": "Ingrid cita a hipótese inesperada de Kauã."
+    "novo": "reticencias",
+    "motivo": "Ingrid corta o item sem discussão."
   },
   {
     "id": 64,
@@ -724,10 +718,11 @@
     "arquivo": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy",
     "quem_reage": "developer_quality",
     "falante": "developer_quality",
-    "texto": "Já vi projetos em que ignoraram testes ou documentação... Foi só problema! O segredo é não pular etapas, como ficou claro no nosso plano de testes e nas reuniões de sprint.",
+    "texto": "Já vi projeto que pulou teste, já vi projeto que pulou documentação, e foi só problema! Por isso a gente vai ter um plano de testes, e nas reuniões de sprint eu vou ficar cobrando.",
     "antigo": "frustracao",
     "novo": "tensao",
-    "motivo": "Daiana lembra os problemas de pular etapas."
+    "motivo": "Daiana lembra os problemas de pular etapas.",
+    "olhar": "esquerda"
   },
   {
     "id": 65,
@@ -735,22 +730,21 @@
     "arquivo": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
     "quem_reage": "developer_test",
     "falante": "developer_test",
-    "texto": "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes.",
+    "texto": "Já quero ver isso rodando com teste automatizado! Só detalha bem os fluxos alternativos e as exceções. Faltou um campo, caiu a conexão, e aí, o que acontece? É disso que eu faço teste.",
     "antigo": "alegria",
-    "novo": "pensamento",
-    "motivo": "César já imagina os fluxos rodando nos testes."
+    "novo": "exclamacao",
+    "motivo": "César se anima com a ideia de testar os fluxos alternativos."
   },
   {
     "id": 66,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/intermissoes/startup/s02.rpy",
     "quem_reage": "st_mobile",
     "falante": "st_mobile",
     "texto": "Pô, achei que tinha sido ideia sua.",
     "antigo": "surpresa",
-    "novo": "rabisco",
-    "motivo": "Davi e Otávio não lembram quem escolheu a tecnologia."
+    "novo": "interrogacao",
+    "motivo": "Davi estranha a pergunta de Otávio. Achava que a ideia tinha partido dele."
   },
   {
     "id": 67,
@@ -758,7 +752,7 @@
     "arquivo": "game/story/intermissoes/startup/s03.rpy",
     "quem_reage": "st_mobile",
     "falante": "st_mobile",
-    "texto": "Você fez umas três perguntas que eu fingi que sabia responder. Fui pesquisar. Agora eu sei de verdade.",
+    "texto": "Teve umas três perguntas suas que eu fingi que sabia responder. Aí fui pesquisar, e agora eu sei de verdade.",
     "antigo": "constrangimento",
     "novo": "gota",
     "motivo": "Davi admite que fingiu saber as respostas."
@@ -769,10 +763,11 @@
     "arquivo": "game/story/intermissoes/startup/s04.rpy",
     "quem_reage": "st_estudante",
     "falante": "st_estudante",
-    "texto": "Agora eu tô com medo. Tipo assim: se duplicar pra elas, eu mudo de república.",
+    "texto": "Agora eu tô com medo. Se duplicar pra elas, eu mudo de república!",
     "antigo": "preocupacao",
     "novo": "tensao",
-    "motivo": "Bia teme que o erro aconteça com as colegas."
+    "motivo": "Bia teme que o erro aconteça com as colegas.",
+    "olhar": "direita"
   },
   {
     "id": 69,
@@ -780,7 +775,7 @@
     "arquivo": "game/story/intermissoes/corporativo/s02.rpy",
     "quem_reage": "co_dev",
     "falante": "co_dev",
-    "texto": "Verdade! Plaquinha embaixo: \"Patrimônio tombado\". Vou pedir para a [NOME_CO_QUALIDADE] registrar como ativo.",
+    "texto": "É verdade! Vou botar uma plaquinha embaixo, \"Patrimônio tombado\", e pedir pra [NOME_CO_QUALIDADE] registrar como ativo.",
     "antigo": "ideia",
     "novo": "lampada",
     "motivo": "Kauã inventa a plaquinha de patrimônio."
@@ -791,10 +786,10 @@
     "arquivo": "game/story/intermissoes/corporativo/s02.rpy",
     "quem_reage": "co_legado",
     "falante": "co_legado",
-    "texto": "Por isso hoje eu fico feliz quando alguém pergunta antes de apagar. Como vocês fizeram com a rotina das 72 h.",
+    "texto": "Por isso eu fico feliz quando alguém pergunta antes de apagar, como vocês fizeram com a rotina das 72 h.",
     "antigo": "alegria",
-    "novo": "pensamento",
-    "motivo": "Jorge lembra da decisão sobre as 72 horas."
+    "novo": "coracao",
+    "motivo": "Jorge demonstra carinho pela equipe que ouviu a explicação antes de apagar a rotina."
   },
   {
     "id": 71,
@@ -803,7 +798,7 @@
     "arquivo": "game/story/intermissoes/corporativo/s03.rpy",
     "quem_reage": "co_legado",
     "falante": "co_legado",
-    "texto": "Lançamento do SGC, 2008. Achei no armário. Repara no cabelo. Eu também tinha.",
+    "texto": "É do lançamento do SGC, em 2008. Achei no armário. Repara no cabelo, eu também tinha!",
     "antigo": "riso",
     "novo": "gota",
     "motivo": "Jorge brinca com a mudança no cabelo desde 2008."
@@ -814,7 +809,7 @@
     "arquivo": "game/story/intermissoes/saude/s03.rpy",
     "quem_reage": "doutora_2",
     "falante": "doutora_2",
-    "texto": "O senhor me desculpa. O sistema perdeu o que a gente fez. Vou precisar perguntar tudo de novo.",
+    "texto": "O senhor me desculpa, viu? O sistema perdeu tudo que a gente fez. Vou ter que perguntar de novo.",
     "antigo": "frustracao",
     "novo": "reticencias",
     "motivo": "A pausa respeita o pedido de desculpas ao paciente."
@@ -825,7 +820,7 @@
     "arquivo": "game/story/intermissoes/saude/s04.rpy",
     "quem_reage": "doutora_1",
     "falante": "doutora_1",
-    "texto": "Obrigada por não prometer o que ninguém sabia se dava. Prefiro esperar uns dias pela investigação a descobrir o problema na véspera.",
+    "texto": "Obrigada por não me prometer uma coisa que ninguém sabia se dava. Melhor esperar uns dias pela investigação do que descobrir o problema na véspera.",
     "antigo": "afeto",
     "novo": "pensamento",
     "motivo": "Michelle pondera o benefício de esperar a investigação."
@@ -848,7 +843,7 @@
     "arquivo": "game/story/intermissoes/saude/s02.rpy",
     "quem_reage": "doutora_1",
     "falante": "doutora_1",
-    "texto": "Tive que escrever para os organizadores corrigindo o dado. Você imagina a vergonha.",
+    "texto": "Tive que escrever para os organizadores, corrigindo o dado. Você imagina a vergonha.",
     "antigo": "constrangimento",
     "novo": "reticencias",
     "motivo": "A pausa preserva a intimidade do relato de Michelle."
@@ -859,10 +854,10 @@
     "arquivo": "game/story/intermissoes/corporativo/s04.rpy",
     "quem_reage": "co_supervisora",
     "falante": "co_supervisora",
-    "texto": "Catorze abas. Se essa trilha funcionar, eu apago essa planilha com prazer.",
+    "texto": "São catorze abas! Se essa trilha funcionar, eu apago essa planilha com o maior prazer.",
     "antigo": "alegria",
-    "novo": "pensamento",
-    "motivo": "Rosângela já se imagina dispensando a planilha."
+    "novo": "brilho",
+    "motivo": "Rosângela saboreia a possibilidade de se livrar das catorze abas."
   },
   {
     "id": 77,
@@ -870,7 +865,7 @@
     "arquivo": "game/story/intermissoes/corporativo/s04.rpy",
     "quem_reage": "co_dev",
     "falante": "co_dev",
-    "texto": "Mas pensei nisso a semana toda. Talvez os serviços sejam o destino, e a figueira do [NOME_CO_LEGADO] seja o caminho. Um não precisa matar o outro.",
+    "texto": "Mas pensei nisso a semana toda, e talvez dê pra chegar nos serviços pela figueira do [NOME_CO_LEGADO], um pedaço de cada vez. Um não precisa matar o outro.",
     "antigo": "reflexao",
     "novo": "pensamento",
     "motivo": "Kauã reconsidera a ideia de reescrever tudo."
@@ -881,34 +876,33 @@
     "arquivo": "game/story/intermissoes/startup/s03.rpy",
     "quem_reage": "st_techlead",
     "falante": "st_techlead",
-    "texto": "E obrigado pelo horário. Sem ele, eu estaria procurando agulha num palheiro de três semanas.",
+    "texto": "E obrigado pelo horário. Sem ele, eu ainda tava procurando agulha num palheiro de três semanas.",
     "antigo": "afeto",
-    "novo": "pensamento",
-    "motivo": "Otávio imagina a busca entre três semanas de registros."
+    "novo": "maos_juntas",
+    "motivo": "Otávio agradece a pista que encurtou a busca nos registros."
   },
   {
     "id": 79,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/intermissoes/corporativo/s02.rpy",
     "quem_reage": "co_solicitante",
     "falante": "co_solicitante",
-    "texto": "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo. Dessa vez eu não liguei. Vim pessoalmente.",
+    "texto": "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo! Dessa vez eu nem liguei, vim pessoalmente.",
     "antigo": "frustracao",
-    "novo": "tensao",
-    "motivo": "A nova queda da VPN levou Edson a ir pessoalmente."
+    "novo": "irritado",
+    "motivo": "A VPN caiu de novo. Edson faz uma cobrança educada, com uma ponta de irritação.",
+    "ler": true
   },
   {
     "id": 80,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
     "quem_reage": "developer_ai",
     "falante": "developer_ai",
-    "texto": "Que bom! E qual você usou? ... Espera. O que você colou lá, exatamente?",
+    "texto": "Que bom! E qual você usou? ... Espera. O que foi que você colou lá, exatamente?",
     "antigo": "preocupacao",
-    "novo": "tensao",
-    "motivo": "Lucas se dá conta do risco de expor dados."
+    "novo": "exclamacao",
+    "motivo": "O sinal nasce em “Que bom!”, com Lucas sorrindo."
   },
   {
     "id": 81,
@@ -918,8 +912,8 @@
     "falante": "st_ceo",
     "texto": "Boa tarde, pessoal! Para tudo rapidinho, que eu preciso mostrar uma coisa. Eu programei!",
     "antigo": "alegria",
-    "novo": "exclamacao",
-    "motivo": "Vinícius chama a atenção da equipe para o que programou."
+    "novo": "brilho",
+    "motivo": "Vinícius exibe com orgulho o que programou."
   },
   {
     "id": 82,
@@ -939,10 +933,11 @@
     "arquivo": "game/story/rota_corporativo/co_16b_incidente.rpy",
     "quem_reage": "co_dev",
     "falante": "co_dev",
-    "texto": "Chegou cedo. Que bom. Olha isso e me diz que eu estou lendo errado.",
+    "texto": "Que bom que você chegou cedo. Olha isso aqui e me diz que eu tô lendo errado.",
     "antigo": "preocupacao",
     "novo": "tensao",
-    "motivo": "Kauã pede uma segunda leitura antes de explicar o problema."
+    "motivo": "Kauã pede uma segunda leitura antes de explicar o problema.",
+    "olhar": "esquerda"
   },
   {
     "id": 84,
@@ -950,10 +945,10 @@
     "arquivo": "game/story/favores/19_camisas.rpy",
     "quem_reage": "joice",
     "falante": "joice",
-    "texto": "A3, grande, número 17. Serviu! Olha só. Uma pessoa inteira dentro de uma linha.",
+    "texto": "A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!",
     "antigo": "riso",
-    "novo": "exclamacao",
-    "motivo": "Joice comemora que a pessoa inteira coube na linha."
+    "novo": "brilho",
+    "motivo": "Joice se encanta com o resultado do desenho."
   },
   {
     "id": 85,
@@ -961,34 +956,32 @@
     "arquivo": "game/story/favores/22_um_convite.rpy",
     "quem_reage": "npc_roommate",
     "falante": "npc_roommate",
-    "texto": "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas.",
+    "texto": "Pô, finalmente! Eu já tava escrevendo o discurso. Tem duas páginas.",
     "antigo": "alegria",
     "novo": "exclamacao",
     "motivo": "Rafa exagera o tamanho do discurso para brincar com a espera."
   },
   {
     "id": 86,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
     "quem_reage": "developer_test",
     "falante": "developer_test",
-    "texto": "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!",
+    "texto": "Boa! Teste de unidade pega a falha logo de cara. Olha aí, já achei um bug na função de cadastro de paciente!",
     "antigo": "alegria",
-    "novo": "lampada",
-    "motivo": "O teste de César acaba de revelar uma falha no cadastro."
+    "novo": "exclamacao",
+    "motivo": "César comemora ter achado uma falha no teste."
   },
   {
     "id": 87,
-    "ler": true,
     "canal": "cena",
     "arquivo": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
     "quem_reage": "developer_test",
     "falante": "developer_test",
     "texto": "Só não derruba no notebook, hein! (risos)",
     "antigo": "riso",
-    "novo": "gota",
-    "motivo": "César brinca com o risco de derramar a bebida."
+    "novo": "exclamacao",
+    "motivo": "César ri ao brincar com o risco de molhar o notebook."
   },
   {
     "id": 88,
@@ -996,10 +989,10 @@
     "arquivo": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
     "quem_reage": "developer_management",
     "falante": "developer_management",
-    "texto": "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto.",
+    "texto": "Parabéns, equipe, tá no ar! Amanhã a gente mostra o resultado pro pessoal do Instituto.",
     "antigo": "alegria",
-    "novo": "exclamacao",
-    "motivo": "Robert comemora o fim do deploy com a equipe."
+    "novo": "confete",
+    "motivo": "O deploy concluído é uma conquista da equipe."
   },
   {
     "id": 89,
@@ -1009,8 +1002,8 @@
     "falante": "developer_requirements",
     "texto": "Pode mandar uma pergunta de cada vez 🙂 Já organizo reunião no trabalho. Pra tomar café com vc não preciso de pauta",
     "antigo": "alegria",
-    "novo": "reticencias",
-    "motivo": "Emily sugere conversar sem pressa, uma pergunta por vez."
+    "novo": "exclamacao",
+    "motivo": "Emily dá as boas-vindas sem parecer que ainda está digitando."
   },
   {
     "id": 90,

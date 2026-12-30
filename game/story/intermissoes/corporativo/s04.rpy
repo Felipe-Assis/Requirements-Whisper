@@ -210,7 +210,7 @@ label im_corporativo_s4_descansar_cafe:
     return
 
 label im_corporativo_s4_descansar_refeitorio:
-    "{i}O refeitório esvazia depois das duas. Sobram as bandejas empilhadas e a baía inteira na janela.{/i}"
+    "{i}O refeitório esvazia depois das duas. Sobram as bandejas empilhadas e a copa das árvores na janela.{/i}"
     "{i}Você pega um chá de máquina e escolhe a mesa mais longe do balcão.{/i}"
     if energia_cansaco():
         "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara.{/i}"

@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O começo do jogo e o mar</title><style>
+@font-face{font-family:Ja;src:url(r16/a-Normal.ttf)}@font-face{font-family:Ja;font-weight:700;src:url(r16/a-Negrito.ttf)}@font-face{font-family:Ja;font-style:italic;src:url(r16/a-Italico.ttf)}
+:root{--tinta:#10302f;--suave:#45605f;--mar:#0b5f78;--areia:#f3ead9;--papel:#fffdf8;--linha:#c9bfa9;--caixa:#1c3238;--ouro:#b0943f;--folha:#a3cf3a}
+*{box-sizing:border-box}body{margin:0;background:var(--areia);color:var(--tinta);font:19px/1.55 Ja,system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:44px clamp(14px,4vw,52px) 90px}section{margin-top:72px}p{max-width:68ch;margin:.7em 0}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(2rem,4.4vw,3.4rem);max-width:18ch}h2{font-size:clamp(1.55rem,3vw,2.2rem)}h3{font-size:1.2rem}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #d1602f;outline-offset:3px}
+.palco{position:relative;aspect-ratio:16/9;background:#071416;border-radius:10px;overflow:hidden;container-type:inline-size;margin-top:22px;user-select:none}
+.cam{position:absolute;inset:0;transition:transform 3s cubic-bezier(.3,0,.2,1);transform-origin:0 0}.cam>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cam .rafa{inset:auto;left:9%;bottom:-62%;width:auto;height:142%;object-fit:contain}
+.veu{position:absolute;inset:0;background:#071416;opacity:0;transition:opacity .45s;pointer-events:none}.veu.on{opacity:1}
+.lugar{position:absolute;left:4.5cqw;top:4cqw;color:#fff;text-shadow:0 .1cqw .5cqw #0009,0 0 2cqw #0006;opacity:0;transition:opacity .8s;pointer-events:none}.lugar.on{opacity:1}.lugar b{display:block;font-size:4.4cqw;line-height:1.1}.lugar span{font-size:1.9cqw}
+.caixa{position:absolute;left:2.5cqw;right:2.5cqw;bottom:2cqw;min-height:15cqw;background:#1c3238f2;border:.35cqw solid var(--ouro);border-radius:.4cqw;color:#fff;padding:1.6cqw 5cqw 1.4cqw;font-size:2.05cqw;line-height:1.42;text-align:left;cursor:pointer;display:none}.caixa.on{display:block}
+.caixa b{display:block;color:var(--folha);font-size:1.95cqw;margin-bottom:.2cqw}.caixa i{color:#e4efe9}.caixa .seta{position:absolute;right:1.6cqw;bottom:.8cqw;font-size:1.6cqw;opacity:.8}
+.op{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:grid;gap:1cqw;min-width:38cqw}.op.duas{grid-template-columns:1fr 1fr;width:78cqw}.op button{background:#fffdf8f5;border:.25cqw solid var(--ouro);border-radius:.6cqw;padding:1.1cqw 2cqw;font-size:2cqw;color:#10302f;min-height:44px}.op button:hover{background:#ffeeb8}
+.coisa{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);display:flex;gap:3cqw;align-items:center}
+.folha{background:#fdf8ea;color:#26302e;width:25cqw;padding:1.8cqw;box-shadow:0 .6cqw 1.8cqw #0007;transform:rotate(-2deg);position:relative;font-size:1.6cqw;line-height:1.3}.folha:before{content:"";position:absolute;left:50%;top:-1.1cqw;width:2.4cqw;height:2.4cqw;margin-left:-1.2cqw;border-radius:50%;background:#c8432f;box-shadow:0 .2cqw .4cqw #0006}
+.folha .qr{width:15cqw;height:15cqw;margin:.8cqw auto;display:block}.folha strong{display:block;text-align:center;font-size:2cqw}.mao{font-family:"Segoe Print","Comic Sans MS",cursive;color:#1f4fa8;font-size:2cqw;line-height:1.25;position:absolute;left:3.2cqw;top:8.2cqw;transform:rotate(-7deg);text-shadow:0 0 .5cqw #fdf8ea,0 0 .5cqw #fdf8ea,0 0 .6cqw #fdf8ea,0 0 .6cqw #fdf8ea}
+.amarela{background:#ffe889;width:18cqw;height:19cqw;transform:rotate(4deg)}.amarela .mao{position:static;color:#1f4fa8;font-size:2.4cqw;text-shadow:none;margin-top:1.5cqw}.extra:has(.op.canto) .coisa{left:66%}.extra:has(.op.pe) .coisa{top:24%}.op.pe{grid-template-columns:1fr 1fr;top:54%;width:62cqw}.op.canto{left:4cqw;top:13cqw;transform:none;min-width:26cqw}
+.sombra{position:absolute;inset:0 0 58%;background:linear-gradient(#0a2024b0,#0a202400);opacity:0;transition:opacity .8s;pointer-events:none}.lugar.on+.sombra,.sombra.on{opacity:1}.lugar{z-index:1}
+.fone{width:19cqw;height:33cqw;border-radius:2.4cqw;border:.7cqw solid #111;background:#f5f8f7;color:#10302f;padding:2cqw 1.5cqw;font-size:1.45cqw;line-height:1.35;box-shadow:0 .6cqw 1.8cqw #0008}.fone strong{font-size:1.9cqw;display:block;margin-bottom:.8cqw}.fone div{border-top:1px solid #c5d3cf;padding:.6cqw 0}.fone .n{font-size:3.6cqw;font-weight:700;line-height:1;color:var(--mar)}.fone small{font-size:1.2cqw;color:#45605f;display:block;margin-top:1.2cqw}
+.contas{background:#fffdf5;color:#26302e;padding:1.8cqw 2.4cqw;width:44cqw;font-size:1.8cqw;box-shadow:0 .6cqw 1.8cqw #0007;transform:rotate(1.2deg)}.contas table{width:100%;border-collapse:collapse}.contas td,.contas th{border:1px solid #a9b7a5;padding:.6cqw 1cqw;text-align:left}.contas .lap{font-family:"Segoe Print","Comic Sans MS",cursive;color:#686868;font-size:2.8cqw;line-height:1}
+.form{background:#fff;color:#10302f;border-radius:.8cqw;padding:2cqw 2.6cqw;width:64cqw;font-size:1.9cqw;box-shadow:0 .6cqw 1.8cqw #0008}.form em{font-style:normal;display:block;min-height:7cqw;border:.2cqw solid #7b9490;border-radius:.4cqw;padding:1cqw;margin-top:.8cqw;font-size:2.1cqw}
+.linha{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}.linha button{background:var(--papel);border:2px solid var(--linha);border-radius:8px;padding:9px 16px;min-height:46px}.linha button.p{background:var(--mar);border-color:var(--mar);color:#fff}.linha button[aria-pressed=true]{background:var(--mar);border-color:var(--mar);color:#fff}
+.nota{color:var(--suave);font-size:.95em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 36px;margin-top:22px}.cols.d{grid-template-columns:1fr 1fr}.cols p{margin:.4em 0}
+blockquote{margin:10px 0;padding-left:16px;border-left:4px solid var(--mar)}blockquote p{margin:.25em 0}
+dl{margin:18px 0 0;display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:0 26px}dt,dd{margin:0;padding:12px 0;border-top:1px solid var(--linha)}dt{font-weight:700}
+.voto{background:var(--papel);padding:28px clamp(18px,3vw,40px);border-radius:10px}.voto ol{padding-left:1.3em;margin-bottom:0}.voto li{margin:14px 0;max-width:72ch}
+@media(max-width:760px){.cols,.cols.d{grid-template-columns:1fr}dl{grid-template-columns:1fr}dd{border:0;padding-top:0}
+.palco{margin-left:-14px;margin-right:-14px;border-radius:0;aspect-ratio:4/5}.cam .rafa{height:80%;left:-18%;bottom:0}.lugar b{font-size:8cqw}.lugar span{font-size:4cqw}.caixa{font-size:4.1cqw;padding:3cqw 4cqw 6cqw;min-height:34cqw}.caixa b{font-size:3.9cqw}.caixa .seta{font-size:3.4cqw}.op{top:36%;width:86cqw}.op.duas{width:92cqw;gap:1.6cqw}.extra:has(.op.canto) .coisa{left:50%;top:27%}.extra:has(.op.pe) .coisa{top:22%}.op.pe{top:50%;width:92cqw}.op.canto{left:22cqw;top:54cqw;min-width:56cqw}.amarela{width:36cqw;height:40cqw}.amarela .mao{font-size:4.6cqw}.op button{font-size:3.8cqw;padding:2cqw}.coisa{top:34%;gap:4cqw}.folha{width:42cqw;font-size:2.7cqw}.folha strong{font-size:3.4cqw}.folha .qr{width:26cqw;height:26cqw}.mao{font-size:3.7cqw;top:15cqw;left:5cqw}.fone{width:36cqw;height:62cqw;font-size:2.8cqw;padding:3.4cqw 2.6cqw;border-radius:4cqw}.fone strong{font-size:3.5cqw}.fone .n{font-size:7cqw}.fone small{font-size:2.5cqw}.contas{width:86cqw;font-size:3.6cqw}.contas .lap{font-size:6cqw}.form{width:92cqw;font-size:3.8cqw;padding:4cqw}.form em{font-size:4cqw;min-height:22cqw}}
+@media(prefers-reduced-motion:reduce){.cam,.veu,.lugar{transition:none}}
+</style></head><body><main>
+<h1>O começo do jogo e o mar do Rio</h1>
+<p style="font-size:1.12em">Você pediu um começo que diga onde estamos, quem é a pessoa e por que ela procura o estágio. Pediu também o mar bem presente e bonito. Dá para jogar as duas cenas aqui. Nada disso entrou no jogo ainda.</p>
+
+<section id="s1" style="margin-top:36px"><h2>1. A abertura, para jogar</h2>
+<p>Dura cerca de um minuto e meio. Clique na caixa para avançar. Os sons são os que o jogo já tem. Na segunda partida, dá para pular tudo isto.</p>
+<div class="palco" id="pA"><div class="cam"></div><div class="veu"></div><div class="lugar"></div><div class="sombra"></div><div class="extra"></div><button type="button" class="caixa"></button></div>
+<div class="linha"><button type="button" class="p" id="iA">Começar</button><button type="button" id="iS" aria-pressed="false">Som ligado</button><button type="button" id="iF">Ir para a pergunta do formulário</button></div>
+<p class="nota">A água é uma animação de verdade sobre a ilustração do jogo. O papel, a planilha e o formulário são esboços; no jogo, seguem a arte e as telas de lá.</p></section>
+
+<section><h2>Por que esta ideia</h2>
+<p><strong>Um papel na geladeira conta quase tudo.</strong> Você fez um aplicativo para a louça, tirou 9,5, e em casa ninguém usou. Hoje ele segura a lista de compras. Aí estão o curso, a casa, o medo de não ter o que mostrar e a vontade de fazer algo que sirva.</p>
+<p>E é o assunto do jogo sem parecer aula: o programa funciona, mas ninguém perguntou às pessoas o que elas precisavam. A história só responde isso na praia.</p>
+<h3 style="margin-top:28px">Onde o papel volta</h3>
+<dl><dt>Semana 1, em casa</dt><dd>A lista continua lá, por cima da escala.</dd>
+<dt>Semana 2, na praia</dt><dd>Depois de aprender a entrevistar, você pergunta ao Rafa por que ele nunca usou. É a cena logo abaixo.</dd>
+<dt>Despedida da equipe</dt><dd>A sua folha de candidatura volta para a sua mão, com o motivo que você escreveu em janeiro.</dd>
+<dt>Epílogo, na cozinha</dt><dd>O papel é novo. O nome de quem lava está escrito à mão, bem grande, e é o que você escreveu na areia. O QR code ficou só para trocar o dia. Na planilha, março está separado.</dd></dl>
+<p class="nota">O motivo escolhido não dá ponto, não muda o final e não tem resposta certa. As três vagas combinam com todos.</p></section>
+
+<section id="s2"><h2>2. Domingo na praia, para jogar</h2>
+<p>Hoje ninguém pisa na praia sem escolher, em nenhuma das três histórias. Esta cena todo mundo vê, no domingo da semana 2, com o Rafa. São poucas falas. Aqui você descobre por que ninguém usou a escala, e no fim o dia vira noite sobre a água.</p>
+<div class="palco" id="pB"><div class="cam"></div><div class="veu"></div><div class="lugar"></div><div class="sombra"></div><div class="extra"></div><button type="button" class="caixa"></button></div>
+<div class="linha"><button type="button" class="p" id="iB">Começar</button><button type="button" id="iN">Ir para o anoitecer</button></div>
+<p class="nota">O Rafa fala fora do quadro porque hoje ele só tem roupa de casa. Se você aprovar, faço uma pose dele de bermuda e chinelo, com o mesmo rosto e a mesma proporção.</p></section>
+
+<section><h2>O mesmo mar em outras cenas</h2><p>As ilustrações são as que o jogo já tem. A onda sobe na areia, volta, e o chão molhado brilha um pouco antes de secar.</p>
+<div class="palco" id="pC"><div class="cam"></div></div>
+<div class="linha" id="mares"><button type="button" data-m="orla" aria-pressed="true">Fim de tarde com a Joice</button><button type="button" data-m="manha" aria-pressed="false">Manhã</button><button type="button" data-m="noite" aria-pressed="false">Noite</button><button type="button" id="mov" aria-pressed="false">Movimento desligado</button></div>
+<p>A água entra na visita livre à areia, no passeio com a Joice e no Aterro, onde passa a barca. Com o movimento desligado, fica a ilustração parada.</p>
+<p>Achei um erro no caminho: no refeitório da Torre, o texto fala em “a baía inteira na janela”, e a imagem mostra árvores e prédios. Já corrigi o texto nas três visitas.</p></section>
+
+<section><h2>3. As fotos e quem reage a elas</h2>
+<p><strong>Já existe, e faz sentido ter mais.</strong> Na câmera que vai entrar no jogo, Joice, Rafa, Davi, Joseph e Kauã comentam a foto. A fala muda se o rosto ficou de fora ou se está em preto e branco.</p>
+<p>Hoje há dois limites. Só dá para mostrar a foto a quem estava na cena. E as missões com foto, como “Uma foto só minha”, da Joice, são de escolher no menu, sem usar a câmera.</p>
+<h3 style="margin-top:26px">O que proponho</h3>
+<div class="cols d"><div><h3>Mostrar a foto a mais gente</h3><p>Cada pessoa repara em uma coisa:</p>
+<blockquote><p><strong>Rafa, foto da praia:</strong> “Ficou boa! Nem parece que eu tinha areia até na orelha.”</p><p><strong>Joseph, foto de fim de tarde:</strong> “Seis da tarde. Nessa hora eu tava procurando uma vírgula.”</p><p><strong>Lorena, foto do mar:</strong> “Oxe, que mar quietinho! Parece o Açude Velho.”</p><p><strong>Jorge, foto da cidade:</strong> “O morro está igual. Já os prédios embaixo, eu não garanto.”</p></blockquote></div>
+<div><h3>Usar a câmera na missão da Joice</h3><p>Em vez de criar outra missão, a que existe passa a ser de verdade. Ela quer um retrato na orla sem segurar nada. Você enquadra e tira duas fotos, e ela comenta as suas:</p>
+<blockquote><p><strong>De perto:</strong> “Pera, eu faço essa cara? Gostei dessa cara.”</p><p><strong>De longe:</strong> “Fiquei pequenininha, e a água ficou enorme. Tá certo, é assim mesmo.”</p></blockquote><p>A foto que você tirou vai para o porta-retrato dela. Quem não quiser usar a câmera segue como hoje.</p></div></div></section>
+
+<section><h2>As outras aberturas que ficaram pelo caminho</h2>
+<p>Quatro agentes criaram sem ver as ideias uns dos outros. Depois, três personas e o Astra criticaram a versão que junta o melhor de cada uma. As personas são simulações: ajudam a achar problema, mas não aprovam nada.</p>
+<div class="cols"><div><h3>A ponte às cinco e meia</h3><p>Você volta da casa da sua avó num ônibus, com o sol nascendo na ponte Rio–Niterói e oitocentos reais dela no bolso. É a mais emocionante. Pede uma imagem nova e faz tudo depender da avó. Trouxe dela a frase da gaveta.</p></div>
+<div><h3>A pergunta na praia</h3><p>No domingo, o Rafa pergunta por que você quer estágio, e você não sabe responder. Na segunda, o formulário faz a mesma pergunta. Fiquei com o formulário, e a praia foi para a semana 2.</p></div>
+<div><h3>Os dois pés no chão</h3><p>O Rafa só sai da porta quando ouvir você levantar, e você tenta enganar com um pé só. Entrou inteira.</p></div></div>
+<p><strong>O que a crítica mudou:</strong> a parte da geladeira ficou mais curta. As seis frases compridas viraram respostas curtas. O curso saiu da narração e foi para a tela do aplicativo. A resposta do Rafa saiu de uma mensagem e foi para a praia. “Antes das aulas” caiu, porque em uma das histórias as aulas voltam na última semana.</p></section>
+
+<section class="voto"><h2>Para você votar</h2><ol>
+<li><strong>A abertura.</strong> Fico com “O papel na geladeira”, como está aqui, ou você prefere a da ponte? <em>Eu ficaria com o papel.</em></li>
+<li><strong>Os fatos novos da pessoa.</strong> Ciência da Computação, quinto período terminado; R$ 780 por mês de casa; a avó oferecendo dinheiro que não tem. Mudaria algum?</li>
+<li><strong>A escolha do motivo.</strong> São as seis que você citou, em respostas curtas. Uma persona e o Astra deixariam só quatro, sem “Curiosidade” e “Ajudar alguém”. <em>Eu manteria as seis.</em></li>
+<li><strong>A praia na semana 2</strong>, com o Rafa e a pose nova dele. <em>Eu faria.</em></li>
+<li><strong>A água.</strong> Está boa assim, ou quer onda mais forte, mais calma ou mais brilho?</li>
+<li><strong>As fotos.</strong> Mostrar a quem não estava na cena e usar a câmera na missão da Joice. <em>Eu faria as duas.</em></li></ol></section>
+</main><script src="r18/mar.js"></script><script src="r18/cena.js"></script></body></html>
