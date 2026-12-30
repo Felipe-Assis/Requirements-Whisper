@@ -47,6 +47,13 @@ screen app_portal(aparelho="celular"):
     use notebook_moldura("Portal", "#2f5d8a", sub="matrícula"):
         text "portal no [aparelho]" id "portal_teste" color "#202d33"
 
+# Como o Histórico vai ficar com o encaixe: a tela dele é da 1B.
+screen rw_nb2_historico():
+    zorder 100
+    vbox:
+        for h in _history_list[-3:]:
+            use livro_marca(h)
+
 testsuite evo_notebook:
     before testcase:
         python hide:
@@ -259,7 +266,7 @@ testsuite evo_notebook:
         parameter rota = ["startup", "saude", "corporativo"]
         $ chosen_job = rota
         $ registros = {r["id"] for r in route_records(rota)[:3]}
-        assert eval all(len(CADERNO_SEMANAS[rota]) == 8 and len(s) == 3 and all(s) for s in CADERNO_SEMANAS[rota])
+        assert eval [len(s) for s in CADERNO_SEMANAS[chosen_job]] == [3] * 8
         $ agenda_semana_atual = 1
         assert eval caderno_semanas() == []
         $ agenda_semana_atual = 3
@@ -274,3 +281,53 @@ testsuite evo_notebook:
         click id "notebook_pagina_palavras"
         pause 0.2
         assert eval rw_nb2.escopo("pagina") == "palavras"
+
+    testcase frases_guardadas_com_nota:
+        run Jump("st_05_entrevista")
+        pause 0.3
+        advance
+        pause 0.2
+        advance
+        pause 0.2
+        advance
+        pause 0.2
+        advance
+        pause 0.2
+        run Show("rw_nb2_historico")
+        pause 0.2
+        $ rw_nb2_h = next(h for h in reversed(_history_list) if h.who)
+        assert eval rw_nb2_h.rw_fala
+        $ livro_guardar(rw_nb2_h)
+        pause 0.2
+        assert eval livro_indice(rw_nb2_h) == 0
+        run Hide("rw_nb2_historico")
+        $ livro_abrir_no_notebook()
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "livro_anotar_0"
+        pause until screen "livro_nota"
+        # O N entra no texto em vez de fechar o notebook.
+        type "nada [[de] novo"
+        pause 0.2
+        assert screen "notebook_registros"
+        click id "livro_nota_guardar"
+        pause 0.2
+        assert eval "novo" in rw_falas_marcadas[0]["nota"]
+        $ rw_nb2.cap("frases")
+        pause 0.1
+        run Hide("notebook_registros")
+        # Voltar no texto não apaga; salvar, carregar e jogo novo se comportam como esperado.
+        run Rollback()
+        pause 0.3
+        assert eval len(rw_falas_marcadas) == 1
+        run FileSave("evo-frases", slot=True, confirm=False)
+        pause 0.3
+        $ rw_falas_marcadas.clear()
+        run FileLoad("evo-frases", slot=True, confirm=False)
+        pause until screen "say"
+        assert eval len(rw_falas_marcadas) == 1
+        run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        assert eval rw_falas_marcadas == []

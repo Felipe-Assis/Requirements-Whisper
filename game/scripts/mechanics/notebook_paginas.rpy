@@ -4,6 +4,7 @@
 define NOTEBOOK_CADERNO = (
     ("registros", _("Registros")),
     ("semanas", _("Semanas")),
+    ("frases", _("Minhas frases")),
     ("palavras", _("Palavras")),
 )
 
@@ -250,6 +251,8 @@ screen notebook_caderno(pagina, registro_id, rolagem, cores, estilo, tam):
                 xsize 1326
                 if pagina == "semanas":
                     use notebook_semanas(cores, tam)
+                elif pagina == "frases":
+                    use livro_frases(cores, estilo, tam)
                 else:
                     frame:
                         style "nb_painel"
