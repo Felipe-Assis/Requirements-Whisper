@@ -384,13 +384,13 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
 | 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
 | Encaixe (D13) | na main | `691e0b1f`, junção `1fbb231e` | lint e cinco suítes na junção; revisão do Astra | sombra dos bancos em que Guto e Rafa se sentam |
-| 1A | em andamento, base corrigida após a revisão | até `d7398adc` | piloto do Mercado aprovado no visual | enquadramento da chegada ao prédio da equipe; pular a partir da segunda vez; demais fachadas (M08) |
+| 1A | entregue em `06858c73`, em revisão | `e31aa269` a `06858c73` | lint e 18 suítes na cópia com os encaixes | Astra; liga as cenas e o letreiro sobre a main nova |
 | 1B | estilos, pausa, J10 e Preferências na main; Salvar, Carregar e retomada em andamento | junções `6db0c62b` e `c3b10941` | lint e suítes a cada junção | marca de escolhido; revisão Astra da frente inteira |
 | 1C | encerrada na main | `ebd054be`, `44f9b3b6`, junções `820dd8b6` e `f44a8d2a` | lint, percursos, nove suítes nas junções e testes Python | falta a tradução, num lote só |
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | na main | `b277d0ae`, `2175f853`, junção `95f8aa4c` | lint e quatro suítes na junção; oito na branch | encaixes para 2A, 2B e 3A em `provas/1d/relatorio.md` |
 | 1E | luz, sombra e nitidez na main | luz `dd0279c4`, junção `08c9d999`; sombra e nitidez `2b269d3f`, junção `ed7f800f` | lint e quatro suítes na junção; duas revisões Opus | conferir na web e em celular |
-| 1F | pronta e revisada pelo Opus | `020daf47` | `evo_emotes` 28, `evo_emotes_encaixe`, `emotes_personagens` 27 | aplicar os textos da 1C por ID; três do celular com a 2A |
+| 1F | na main em `f68c5800` | `0bfb1a8f` | sete suítes na junção (`provas/1f-d/junta`), 0 falhas | três sinais do celular: aplicar `provas/1f-d/encaixe-testes.patch` depois da 2A |
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
 | 1H | na main | `da8d853b`, `aa9bf57c`, junção `db9db138` | lint e quatro suítes na junção; onze pranchas aceitas | — |
 | Fonte (D14) | aprovada: A no jogo e nas bancadas, opção 1 no celular e no notebook, DejaVu no SGC | `d37ea6ac` e `872eaf5b` (páginas) | páginas conferidas em 1500 e 390 px | troca depois de 2A, 2B, 2D e 2E na main e antes das imagens do guia |
@@ -414,3 +414,4 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
 | 4D | a fazer | | | |
+| Web (E01) | em andamento | | | gravação no navegador e tamanho do pacote; Astra |

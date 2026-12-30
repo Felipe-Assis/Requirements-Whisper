@@ -139,7 +139,7 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | D00 | Doze defeitos, D1 a D12 | aprovado, R2 e R3 | Lista em [propostas.md](propostas.md#defeitos-encontrados-não-são-propostas). D3 precisa ser visto numa partida antes. D7 está resolvido em parte. D4 anda com T04. D12 refaz o desenho com o verde e os ícones do GranaGo. |
 | D13 | Personagens que não encaixam na cena | pedido em 29/12, jogando | Na conta da sopa, o Guto aparece com o braço e a camisa cortados e a cadeira por cima da mesa. Consertar e procurar os outros casos nas três rotas. |
 | D14 | Fonte padrão do jogo e dos aparelhos | aprovado em 30/12 | Atkinson Hyperlegible Next (A) em falas, narração, menus e bancadas. Source Sans 3 ajustada (opção 1) dentro do celular e do notebook. DejaVu Sans, a de hoje, no SGC, com cara de programa antigo. Votos em [votos.md](votos.md). |
-| E01 | Versão leve e versão completa | aprovado, R4 ("Depois" na R3) | As duas saem dos mesmos originais. Leve no navegador, completa para baixar. **As duas têm voz:** a leve baixa cada fala quando precisa, a completa traz todas. |
+| E01 | Versão leve e versão completa | aprovado, R4 ("Depois" na R3), e confirmado em 30/12 | As duas saem dos mesmos originais. Leve no navegador, completa para baixar. **As duas têm voz:** a leve baixa cada fala quando precisa, a completa traz todas. |
 | E02 | Créditos com a origem de arte e voz | aprovado, R4 | Ver G11. O mesmo texto serve para a loja. |
 | E03 | Guias dos agentes | **feito**, R4 | `e6694f3d`. |
 | E04 | Voz em inglês | guardado, R4 | Pode virar pacote à parte. |
