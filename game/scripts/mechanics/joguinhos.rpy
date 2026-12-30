@@ -897,6 +897,15 @@ init -1 python in jogos:
         """A largura da primeira coluna nas caixas ao lado."""
         return (250 if c.lado == "vidro" else 220) + (30 if grande() else 0)
 
+    def pede_nivel(jogo, i):
+        """O que leva a cada nível. Na louça, jogar várias rodadas também sobe os níveis 2 e 3."""
+        pts = cortes(jogo)[i]
+        if not pts:
+            return __("Desde a primeira rodada")
+        if jogo == "louca" and i in (1, 2):
+            return __("%s pontos, ou %s rodadas") % (pts, 3 * i)
+        return __("%s pontos") % pts
+
     def barra(jogo, pts):
         """Nível, quanto encheu e o que falta."""
         N, nomes = cortes(jogo), NIVEIS[jogo]
@@ -1482,7 +1491,6 @@ screen jogos_niveis(j, c):
             vbox:
                 spacing 12
                 for i, t in enumerate(jogos.NIVEIS[j]):
-                    $ pontos = jogos.cortes(j)[i]
                     frame:
                         style "empty"
                         xfill True
@@ -1501,7 +1509,7 @@ screen jogos_niveis(j, c):
                                 yalign .5
                                 spacing 3
                                 text t style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(29) color c.a
-                                text (__("%s pontos") % pontos if pontos else __("Desde a primeira rodada")) style "jogos_t" size jogos.tam(25) color c.a
+                                text jogos.pede_nivel(j, i) style "jogos_t" size jogos.tam(25) color c.a
                                 if n == i + 1:
                                     frame:
                                         style "empty"

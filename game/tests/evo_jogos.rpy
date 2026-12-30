@@ -91,6 +91,12 @@ init python in jogos_prova:
     def pag():
         return jogos.tela("pag")
 
+    def textos():
+        """Tudo o que está escrito nas telas dos joguinhos."""
+        l = []
+        renpy.get_screen("joguinhos").visit_all(lambda d: l.append(" ".join([str(t) for t in d.text])) if isinstance(d, renpy.text.text.Text) else None)
+        return l
+
     def tecla(k, baixou=True):
         """A tecla entra pela fila do motor, como a de verdade."""
         pygame.event.post(pygame.event.Event(pygame.KEYDOWN if baixou else pygame.KEYUP, key=k, mod=0, unicode="", repeat=False))
@@ -418,6 +424,18 @@ testsuite evo_jogos:
         run ToggleScreen("_accessibility")
         pause .1
         assert eval jogos.mesa.para
+
+    testcase niveis_por_rodadas:
+        $ jogos_recorde["louca"] = 20
+        $ louca_rodadas = 3
+        run Call("joguinhos_abrir", "louca")
+        pause until screen "joguinhos"
+        click id "jogos_niveis"
+        pause until eval jogos_prova.pag() == "niveis"
+        pause .1
+        assert eval jogos.nivel("louca") == 2
+        assert eval "200 pontos, ou 3 rodadas" in jogos_prova.textos() and "450 pontos, ou 6 rodadas" in jogos_prova.textos()
+        assert eval "721 pontos" in jogos_prova.textos()
 
     testcase dois_dedos:
         run Call("joguinhos_abrir", "frescobol")
