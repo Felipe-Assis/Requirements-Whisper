@@ -273,7 +273,8 @@ class MusicDirectionTests(unittest.TestCase):
         ns.update(store=Mock(rw_audio_music_gain=.55), renpy=renpy,
                   _preferences=SimpleNamespace(get_volume=volumes.get, get_mute=muted.get),
                   _rw_audio_mix=None, rw_audio_music_volume=Mock(), rw_audio_allowed=lambda: True,
-                  rw_audio_voice_file=Mock(return_value='voice.wav'), rw_audio_log=Mock())
+                  rw_audio_voice_file=Mock(return_value='voice.wav'), rw_audio_log=Mock(),
+                  persistent=SimpleNamespace(rw_reacoes_curtas=True))
         tick = ns['rw_audio_volumes']
         renpy.music.get_playing.return_value = None
         renpy.music.get_pos.return_value = None

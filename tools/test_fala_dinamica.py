@@ -21,7 +21,7 @@ class FalaDinamicaTests(unittest.TestCase):
     def test_personagem_dinamico_recebe_foco_sem_mudar_posicao(self):
         pos = ["center_zoom"]
         self.ns["fala_show"]("expression", at_list=pos, tag="st_npc_joana", what="st_npc_joana retorno_thinking")
-        self.assertEqual(self.calls[0][1]["at_list"], ["center_zoom", ("foco", "st_npc_joana"), ("respira", "st_npc_joana")])
+        self.assertEqual(self.calls[0][1]["at_list"], [("foco", "st_npc_joana"), "center_zoom", ("respira", "st_npc_joana")])
         self.assertEqual(pos, ["center_zoom"])
 
     def test_objeto_nao_recebe_efeitos_de_pessoa(self):
@@ -35,7 +35,7 @@ class FalaDinamicaTests(unittest.TestCase):
     def test_movimento_desligado_conserva_apenas_foco(self):
         self.ns["persistent"].vida_movimento = False
         self.ns["fala_show"]("expression", at_list=["center_zoom"], tag="st_npc_joana", what="st_npc_joana neutral")
-        self.assertEqual(self.calls[0][1]["at_list"], ["center_zoom", ("foco", "st_npc_joana")])
+        self.assertEqual(self.calls[0][1]["at_list"], [("foco", "st_npc_joana"), "center_zoom"])
 
 
 if __name__ == "__main__":
