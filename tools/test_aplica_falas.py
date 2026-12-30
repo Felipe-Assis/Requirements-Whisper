@@ -65,13 +65,17 @@ class Casamento(unittest.TestCase):
             casar(proposta(1), raw, raw)
 
     def test_protecoes(self):
-        for antes, depois in (("[A]", "[B]"), ("[A] [A]", "[A]"), ("[player_name]", "Oi"),
+        for antes, depois in (("[A]", "[B]"), ("[A] [A]", "[A]"), ("[player_name] [A]", "Oi"),
+                              ("[player_name]", "[A]"), ("Oi", "[NOME_ST_ESTUDANTE]"),
                               ("Oi", "Olá [player_name]"), ("{b}a{/b}", "a"), ("a", "a ["),
                               ("a", 'ele disse "oi"'), ("a", "a\\"), ("a", "a\\q"), ("a", "5%"),
                               ("a", "a\njump fim"), ("a", "a\u2028jump fim")):
             with self.subTest(depois=depois):
                 self.assertIsNotNone(h.validar(antes, depois))
         self.assertIsNone(h.validar("[A] {i}oi{/i}", r'[A] {i}\"oi\" 10\% ou 20%%{/i}'))
+        self.assertIsNone(h.validar("[player_name], oi [A]", "Oi [A]"))
+        self.assertIsNotNone(h.validar("[player_name], oi", "Oi", so_texto=True))
+        self.assertIsNone(h.validar("[player_name], oi [player_name]", "Oi [player_name]", so_texto=True))
 
     def test_id_real_sufixo_local_e_id_explicito(self):
         fala = '    developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software responsável pela parte de requisitos desse projeto."\n'
@@ -92,6 +96,9 @@ class Casamento(unittest.TestCase):
         self.assertEqual(len({p.chave for p in ps}), 4554 + 42 + 2)
         self.assertEqual(sum(p.origem.startswith("R11") for p in ps), 301)
         self.assertEqual(sum(p.origem == "R10" for p in ps), 17)
+        nomes = [p for p in ps if p.so_texto and "[player_name]" in p.antes]
+        self.assertEqual(len(nomes), 6)
+        self.assertTrue(all("[player_name]" in p.depois for p in nomes))
         self.assertTrue(next(p for p in ps if p.chave == "story/interiores/rede.rpy:61").depois.startswith(
             "Conseguiram fechar! Mas nada"))
         for p in ps:
@@ -114,6 +121,13 @@ class Aplicacao(unittest.TestCase):
         self.voz = self.game / "data/audio_voice_cues.json"
         for nome in h.INDICES:
             (self.game / "data" / nome).write_bytes(b"[]\n")
+
+    def test_bia_so_vira_variavel_se_for_o_nome_padrao_do_projeto(self):
+        p = next(p for p in h.carregar() if p.chave == "story/rota_startup/st_05_entrevista.rpy:123")
+        base = h.ler_roteiro('label cena:\n' + '\n' * 121 + f'    {p.locutor} "{p.antes}"')
+        for nome, erro in (("Bia", None), ("Ana", "interpolação alterada")):
+            (self.game / "data/character_names.rpy").write_text(f'define NOME_ST_ESTUDANTE = _("{nome}")')
+            self.assertEqual(next(h.localizar([p], base, base, self.game))[2], erro)
 
     def test_conferir_aplicar_e_desfazer(self):
         base = 'label cena:\n    bia "Oi!" # comentário\n    menu:\n        "Sim":\n            pass\n'

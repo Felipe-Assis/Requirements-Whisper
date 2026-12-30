@@ -56,13 +56,14 @@ class Proposta:
     antes: str
     depois: str
     origem: str = "R8"
+    so_texto: bool = False
 
     @property
     def chave(self):
         return f"{self.arquivo}:{self.linha}"
 
 
-def ler_jsonl(path):
+def ler_jsonl(path, so_texto):
     linhas = {}
     for raw in path.read_text("utf-8").splitlines():
         j = json.loads(raw)
@@ -70,6 +71,8 @@ def ler_jsonl(path):
         if k in linhas or not isinstance(j["depois"], str):
             raise ValueError(f"{path.name}: chave repetida ou texto inválido {k}")
         linhas[k] = j["depois"]
+        if j.get("nota", "").startswith("só texto"):
+            so_texto.add(k)
     return linhas
 
 
@@ -80,6 +83,7 @@ def carregar():
     if len(pares) != 11 or fontes != {p.with_suffix(".jsonl") for p in pares}:
         raise ValueError("Esperados os 11 pares TSV/JSONL da R8")
     base, revisoes = {}, {}
+    so_texto = set()
     for p in pares:
         for raw in p.read_text("utf-8").splitlines():
             a, n, quem, texto = raw.split("\t")
@@ -87,14 +91,14 @@ def carregar():
             if k in base:
                 raise ValueError(f"TSV repetido: {k}")
             base[k] = (p.stem, quem, texto)
-        for k, texto in ler_jsonl(p.with_suffix(".jsonl")).items():
+        for k, texto in ler_jsonl(p.with_suffix(".jsonl"), so_texto).items():
             if k not in base or base[k][0] != p.stem:
                 raise ValueError(f"{p.stem}: chave fora do lote {k}")
             revisoes[k] = (texto, "R8")
     if len(revisoes) != 4554:
         raise ValueError(f"R8: {len(revisoes)} chaves em vez de 4554")
 
-    copa = ler_jsonl(DADOS / "rodada-11/copa-e-periferia.jsonl")
+    copa = ler_jsonl(DADOS / "rodada-11/copa-e-periferia.jsonl", so_texto)
     if len(copa) != 301 or copa.keys() - base.keys():
         raise ValueError("R11: esperadas 301 chaves presentes nos TSVs")
     for k, texto in copa.items():
@@ -113,7 +117,7 @@ def carregar():
     saida = [Proposta("chat", CHAT, int(n), "npc_roommate", t, novo, "R10") for n, t, novo in chat]
     for (a, n), (novo, origem) in revisoes.items():
         grupo, quem, t = base[a, n]
-        saida.append(Proposta(grupo, a, n, quem, t, D5.get((a, n), novo), origem))
+        saida.append(Proposta(grupo, a, n, quem, t, D5.get((a, n), novo), origem, (a, n) in so_texto))
     return sorted(saida, key=lambda p: (p.arquivo, p.linha))
 
 
@@ -124,19 +128,22 @@ def originais():
         return {a[5:]: z.read(a).decode("utf-8-sig") for a in z.namelist() if a.endswith(".rpy")}
 
 
-def validar(antes, depois):
+def validar(antes, depois, so_texto=False):
     if not depois.strip() or re.search(r'[\x00-\x1f\x85\u2028\u2029]', depois):
         return "texto vazio ou controle"
     if not re.fullmatch(r'(?:[^"\\%]|\\["\\n%]|%%)*', depois):
         return "aspas, percentual ou escape inválido"
     if depois.count("[player_name]") > antes.count("[player_name]"):
         return "nome de quem joga acrescentado"
-    for padrao, motivo in ((r"\[[^][]+\]", "interpolação"), (r"\{[^{}]+\}", "marca")):
-        a, b = re.findall(padrao, antes), re.findall(padrao, depois)
-        if Counter(a) != Counter(b) or (motivo == "marca" and a != b):
-            if motivo == "interpolação" and Counter(a) - Counter(b) == {"[player_name]": 1} and not Counter(b) - Counter(a):
-                return "remoção de [player_name]"
-            return motivo + " alterada"
+    a, b = (Counter(re.findall(r"\[[^][]+\]", s)) for s in (antes, depois))
+    if so_texto and a["[player_name]"] and not b["[player_name]"]:
+        return "remoção de [player_name] em fala só texto"
+    a.pop("[player_name]", None)
+    b.pop("[player_name]", None)
+    if a != b:
+        return "interpolação alterada"
+    if re.findall(r"\{[^{}]+\}", antes) != re.findall(r"\{[^{}]+\}", depois):
+        return "marca alterada"
     if re.search(r"[\[\]{}]", re.sub(r"\[[^][]+\]|\{[^{}]+\}", "", depois)):
         return "marca ou interpolação incompleta"
 
@@ -238,7 +245,7 @@ def ler_roteiro(raw, chat=False):
     return trechos
 
 
-def localizar(propostas, base, atual):
+def localizar(propostas, base, atual, game=None):
     """Usa a linha apenas na base. Duas ocorrências no mesmo ramo exigem vizinhas."""
     por_linha = {(t.linha, t.locutor, t.texto): i for i, t in enumerate(base)}
     contagem = Counter(t.chave for t in base)
@@ -254,7 +261,14 @@ def localizar(propostas, base, atual):
         if p.antes != p.depois:
             opcoes.extend(posicoes[original.ramo, p.locutor, p.depois])
         repetida = contagem[original.chave] > 1
-        motivo = validar(p.antes, p.depois)
+        antes = p.antes
+        if (p.chave == "story/rota_startup/st_05_entrevista.rpy:123" and game is not None
+                and antes.replace(" Bia ", " [NOME_ST_ESTUDANTE] ") == p.depois):
+            nomes = game / "data/character_names.rpy"
+            if nomes.is_file() and re.search(r'(?m)^define NOME_ST_ESTUDANTE = _\("Bia"\)\s*(?:#.*)?$',
+                                             nomes.read_text("utf-8-sig")):
+                antes = p.depois
+        motivo = validar(antes, p.depois, p.so_texto)
         if (p.arquivo, p.linha) in D5 and not any(atual[i].texto == p.depois for i in opcoes):
             motivo = "D5 reservado à 0B"
         elif not opcoes:
@@ -387,7 +401,7 @@ def conferir(game, propostas, fontes):
         for versao in (base, atual):
             contagens = Counter(chave_indice(arq, t) for t in versao if t.id)
             repetidas.update(chave for chave, n in contagens.items() if n > 1)
-        for p, t, motivo in localizar(lote, base, atual):
+        for p, t, motivo in localizar(lote, base, atual, game):
             if motivo:
                 recusadas[motivo].append(p)
             elif t.texto == p.depois:
