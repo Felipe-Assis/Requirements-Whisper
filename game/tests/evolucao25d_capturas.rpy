@@ -53,7 +53,7 @@ testsuite evolucao25d_capturas:
         advance until "Na recepção"
         pause 1.0
         $ ev_foto("1-chegada")
-        advance until "Olá! Você deve ser"
+        advance until "Oi! É você que tá"
         if eval bool(_ev_os.environ.get("RW_EV_ANIMA")):
             $ renpy.show_screen("ev_trava")
             $ renpy._cam25_gravador.inicia(_ev_os.environ["RW_EV_DIR"], "anima")
@@ -64,10 +64,10 @@ testsuite evolucao25d_capturas:
         else:
             pause 2.0
             $ ev_foto("2-emily")
-        advance until "Hoje vou te apresentar"
+        advance until "Hoje eu vou te apresentar"
         pause 1.2
         $ ev_foto("3-cg")
-        advance until "Oi! Que bom ter você aqui!"
+        advance until "Oi, mais gente no time"
         pause 0.6
         $ ev_foto("4-edson")
         advance until "Olá! Dúvida de prazo"
@@ -76,10 +76,10 @@ testsuite evolucao25d_capturas:
         advance until "E aí! Eu trabalho com IA"
         pause 2.0
         $ ev_foto("6-lucas")
-        advance until "Oi, eu cuido da segurança"
+        advance until "Oi. Eu cuido da segurança"
         pause 1.2
         $ ev_foto("7-seguranca")
-        advance until "Logo você vai participar"
+        advance until "Daqui a pouco você já"
         pause 2.0
         $ ev_foto("8-fechamento")
         advance until screen "cena_olhar"

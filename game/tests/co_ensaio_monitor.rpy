@@ -102,11 +102,11 @@ testsuite co_ensaio_monitor:
         assert eval c["id"] == "48213" and c["titulo"] == b["titulo"] and c["solicitante"] == b["solicitante"] == "Edson"
         assert eval c["estado"] == "Em atendimento"
         assert eval any(e.get("solucao_anterior") for e in c["historico"])
-        run Jump(rw_teste_fala_interna("co_18_implantacao_avaliacao", "Reabri pelo celular"))
+        run Jump(rw_teste_fala_interna("co_18_implantacao_avaliacao", "eu reabri pelo celular"))
         advance until "Na tela, o chamado do Wellington"
         pause until screen "co_consulta_solicitante"
         assert eval not renpy.showing("tela_farol")
-        advance until "Ninguém ligou para ninguém"
+        advance until "E ninguém precisou ligar pra ninguém"
         assert eval not renpy.get_screen("co_consulta_solicitante")
 
     # ---- Contraste e forma ----
@@ -151,7 +151,7 @@ testsuite co_ensaio_monitor_capturas:
         pause 0.3
         screenshot rw_co_monitor.captura("monitor_ensaio_pendente" + ("_maior" if maior else ""))
         click id "co_monitor_seguir"
-        run Jump(rw_teste_fala_interna("co_18_implantacao_avaliacao", "Reabri pelo celular"))
+        run Jump(rw_teste_fala_interna("co_18_implantacao_avaliacao", "eu reabri pelo celular"))
         advance until "Na tela, o chamado do Wellington"
         pause until screen "co_consulta_solicitante"
         pause 0.5

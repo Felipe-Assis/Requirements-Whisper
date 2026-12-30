@@ -295,7 +295,7 @@ testsuite retornos_continuidade:
         parameter caso = [("saude", 1), ("saude", 2), ("startup", 1), ("startup", 2), ("corporativo", 1), ("corporativo", 2)]
         run Jump("rw_export_" + caso[0] + str(caso[1]))
         if eval caso == ("saude", 1):
-            advance until "As luzes da cidade ainda estão na memória"
+            advance until "O caminho para casa passa rápido"
         elif eval caso == ("saude", 2):
             advance until "Na volta, você relembrou"
         elif eval caso == ("startup", 1):

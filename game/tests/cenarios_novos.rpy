@@ -78,7 +78,9 @@ testsuite cenarios_novos:
         $ hud_avisos_limpar()
 
     testcase cruzamento_noite:
-        assert eval cenario_transicao("onibus", 1070, 1100).endswith("onibus_noite.png")
+        assert eval cenario_transicao("onibus", 1115, 1145).endswith("onibus_noite.png")
+        assert eval cenario_transicao("onibus", 1070, 1100).endswith("onibus.png")
+        assert eval cenario_transicao("onibus", 960, 990).endswith("onibus_dia.png")
         assert eval cenario_transicao("escada", 540, 545).endswith("escada_dia.png")
         assert eval cenario_transicao("metro", 540, 1200).endswith("metro.png")
         assert eval cenario_transicao("elevador", 540, 545, "torre_vertice", "torre_vertice") is None
@@ -192,7 +194,7 @@ testsuite cenarios_novos:
         $ im_semana_atual = 0
         $ agenda_preparar_semana(3)
         $ agenda_reservar(3, "quinta", "aula")
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         $ im_iniciar(3, bloco="quinta")
         $ energia_semana = 8
         $ rw_cn_poi, rw_cn_acao = "campus_sala", "aula"
@@ -208,7 +210,7 @@ testsuite cenarios_novos:
         click id "uni_ideia_antes_depois"
         click id "uni_concluir"
         advance until "Visita encerrada"
-        assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
+        assert eval (game_hour, game_minute, im_minutos, energia_semana) == (20, 10, 30, 7)
         assert eval laboratorio_observado
 
     testcase retrato_e_notebook:

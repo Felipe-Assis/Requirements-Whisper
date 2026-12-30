@@ -437,7 +437,7 @@ testsuite jogos_convivencia:
             click "Esperar a chuva aliviar aqui (usa o resto da tarde)"
             advance until eval plano_nome() == "joice_sofa_chuva_noite" timeout 30
             pause 0.5
-            assert eval (game_hour, game_minute) == (18, 10) and im_minutos == 0
+            assert eval (game_hour, game_minute) == (19, 10) and im_minutos == 0
             if eval rw_convivio.CAPTURA:
                 screenshot rw_convivio.foto("joice-2-noite")
             advance until screen "choice" timeout 30
@@ -467,13 +467,13 @@ testsuite jogos_convivencia:
             click id "jc_desenho_fecha"
             pause until screen "say"
             advance until eval rw_convivio.passou timeout 30
-            assert eval plano_nome() == "joice_sofa_chuva_noite" and game_hour == 18
+            assert eval plano_nome() == "joice_sofa_chuva_noite" and game_hour == 19
 
     testcase desistir_da_lanterna_espera_a_luz:
         $ chosen_job = "startup"
         python hide:
             store.im_semana_atual, store.im_local, store.im_minutos, store.joice_lugar = 5, "joice_casa", 90, ""
-            set_time(18, 10)
+            set_time(19, 10)
             renpy.scene()
             renpy.show("bg joice_casa_chuva_noite")
             joice_sentar("sofa")
@@ -487,7 +487,7 @@ testsuite jogos_convivencia:
         advance until "Também serve." timeout 30
         assert eval renpy.showing("joice") and plano_nome() == "joice_sofa_apagao"
         advance until eval rw_convivio.passou timeout 30
-        assert eval plano_nome() == "joice_sofa_chuva_noite" and (game_hour, game_minute) == (18, 30)
+        assert eval plano_nome() == "joice_sofa_chuva_noite" and (game_hour, game_minute) == (19, 30)
         assert eval jc_feitos == {} and not jc_conq_lanterna
 
     testcase joice_chega_a_noite:
@@ -496,7 +496,9 @@ testsuite jogos_convivencia:
             store.im_semana_atual, store.joice_entrada_semana, store.joice_visita_local = 5, 1, "joice_casa"
             set_time(15, 0)
             assert im_poi_bg("joice_casa", 5) == "joice_casa_chuva"
-            set_time(18, 5)
+            set_time(18, 59)
+            assert im_poi_bg("joice_casa", 5) == "joice_casa_chuva"
+            set_time(19, 0)
             assert im_poi_bg("joice_casa", 5) == "joice_casa_chuva_noite"
             assert im_poi_bg("joice_casa", 6) != "joice_casa_chuva_noite"
 

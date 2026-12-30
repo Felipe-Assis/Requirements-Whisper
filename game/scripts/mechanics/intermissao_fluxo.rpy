@@ -271,11 +271,11 @@ init python:
                 4: ("segunda", (9, 0), "torre_reuniao_dia", _("Sala de reuniões")),
                 5: ("segunda", (9, 0), "compasso_escritorio_manha_ocupado", _("Escritório")),
                 6: ("segunda", (9, 15), "compasso_escritorio_manha_ocupado", _("Escritório")),
-                7: ("sexta", (18, 0), "compasso_escritorio_noite_ocupado", _("Escritório")),
+                7: ("sexta", (18, 0), "compasso_escritorio_tarde_ocupado", _("Escritório")),
             },
         }
         if rota == "saude" and semana == 2 and not persistent.im_pular and agenda_noite_disponivel(3, "terca") and not im_bloco_concluido(3, "terca"):
-            return ("terca", (18, 30), "campus_sala_noite", _("Campus"))
+            return ("terca", _im_hm(AGENDA_INICIO), "campus_sala_noite", _("Campus"))
         return cenas.get(rota, {}).get(semana)
 
 label im_indicador_dia(dia, semana, fundo="quarto_manha", contexto=None, fase=None):

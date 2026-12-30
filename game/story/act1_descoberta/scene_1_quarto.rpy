@@ -129,8 +129,9 @@ label scene_1_quarto:
         call scene_1_quarto_vaga_legado from _scene_1_vaga_legado
     $ advance_minutes(4)
 
+    $ rw_audio_sfx("typing_application", 1.0)
     "Você anota os detalhes da vaga e manda a candidatura pelo notebook."
-    play sound "audio/effects/computer_typing.ogg"
+    $ rw_audio_sfx("candidatura_enviada", 1.0)
     $ advance_minutes(1)
 
     "Pouco depois, uma resposta chega à sua caixa de entrada."

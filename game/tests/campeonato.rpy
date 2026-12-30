@@ -73,7 +73,7 @@ testsuite campeonato:
         $ rw_copa_antes = (im_minutos, energia_semana, game_hour, game_minute)
         run Jump("rw_copa_encontro")
         advance until screen "choice"
-        click "Hoje não cabe; quero guardar o convite."
+        click "Hoje não cabe. Quero guardar o convite."
         advance until "Fim do encontro da copa."
         assert eval (im_minutos, energia_semana, game_hour, game_minute) == rw_copa_antes
         assert eval not favor_aceito("copa_aterro")
@@ -226,7 +226,7 @@ testsuite campeonato:
         keysym "K_PAGEDOWN"
         click id "copa_publicar_v2"
         advance until eval bool(cg_ativa)
-        assert eval cg_ativa == ("copa_aterro_revisao_noite" if rota == "startup" else "copa_aterro_revisao")
+        assert eval cg_ativa == "copa_aterro_revisao"
         run Function(hud_avisos_limpar)
         screenshot rw_insp.cap("revisao_cg_" + rota, maior)
         advance until "Fim do encontro da copa."

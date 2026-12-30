@@ -62,7 +62,7 @@ testsuite cena_olhar:
         assert eval rw_co_estado() == rw_co_antes
         keysym "K_ESCAPE"
         pause until not screen "cena_olhar"
-        advance until "Alguém colou o lembrete"
+        advance until "Ah, alguém colou o lembrete"
         advance until "Você sente um misto"
         assert eval rw_co_estado()[1:] == rw_co_antes[1:]
 
@@ -129,7 +129,7 @@ testsuite cena_olhar:
         click id "cena_olhar_lista_caneca"
         click id "cena_olhar_seguir"
         pause until not screen "cena_olhar"
-        advance until "Sentiu o atraso"
+        advance until "Sentiu como o"
         advance until "Viu a parede"
         assert eval rw_co_estado()[1:] == rw_co_antes[1:]
         assert screen "conteudos_localidades"
@@ -182,7 +182,7 @@ testsuite cena_olhar_capturas:
         $ chosen_job = "saude"
         $ rw_co_limpar()
         run Jump("scene_2_escritorio")
-        advance until "Fica à vontade para olhar"
+        advance until "Fica à vontade pra olhar"
         pause 0.5
         screenshot rw_co_cap("saude_pista", maior)
         advance until screen "cena_olhar"

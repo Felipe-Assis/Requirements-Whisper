@@ -124,8 +124,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_conta_sopa_chamar_joice` · linha 543 | Escrever para Joice: ‘Corre aqui na cozinha, é urgente’ | `favor_escolher("conta_sopa", "convite_joice", "vago")`; `call mensagem_recebida_entrada("joice") from _favor_conta_sopa_mensagem_vago`; `return` |
 | `favor_conta_sopa_chamar_joice` · linha 553 | Escrever para Joice que Guto quer ensaiar uma conversa difícil e precisa de alguém sincero | `favor_escolher("conta_sopa", "convite_joice", "claro")` |
 | `favor_conta_sopa_chamar_joice` · linha 555 | Ficar só vocês três | `favor_escolher("conta_sopa", "convite_joice", "nenhum")`; `return` |
-| `favor_conta_sopa_chamar_joice` · `else` · linha 576 | Joice, esse é o Guto. Ele faz a sopa de quinta. | Resposta: favor_guto "Prazer. Eu faço a sopa e, pelo visto, também pago." |
-| `favor_conta_sopa_chamar_joice` · `else` · linha 578 | Guto, essa é a Joice. Pode contar. | Resposta: favor_guto "Prazer, Joice. Senta. É uma história curta e cara." |
+| `favor_conta_sopa_chamar_joice` · `else` · linha 576 | Joice, esse é o Guto. Ele faz a sopa de quinta. | Resposta: favor_guto "Prazer! Eu faço a sopa e, pelo visto, também pago." |
+| `favor_conta_sopa_chamar_joice` · `else` · linha 578 | Guto, essa é a Joice. Pode contar. | Resposta: favor_guto "Prazer, Joice! Senta, que é uma história curta e cara." |
 | `favor_conta_sopa_caminho` · linha 610 | Nem queira saber. É um problema enorme. | `favor_escolher("conta_sopa", "encontro_joice", "vago")` |
 | `favor_conta_sopa_caminho` · linha 613 | O Guto me chamou por causa da planilha da sopa. Quer vir? Quem olha de fora ajuda. | `favor_escolher("conta_sopa", "encontro_joice", "claro")`; `sopa_chega_joice("retorno")` |
 | `favor_conta_sopa_caminho` · linha 618 | Vou ali na cozinha e já volto. Boa aula! | `favor_escolher("conta_sopa", "encontro_joice", "nenhum")` |
