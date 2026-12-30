@@ -47,7 +47,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 - [ ] **Objetos pequenos (1H), em `6b3bfcab`.** Onze cenas; os lembretes do Compasso saíram porque o vidro não aparece. Entram por `objetos-1c.patch`, nas provas da `1h-b`, junto com a 1C.
 - [x] **Faixa da feira.** O texto vem da camada `servico_local` e já aparece na cena; a prova antiga mostrava só o fundo.
-- [ ] **Hora do céu.** No terraço da Startup (`st_14`), o relógio marca 18:00 com noite fechada; na festa de Jorge, 17:30 com pôr do sol. Conferir com o mês da história (conferência de consistência).
+- [ ] **Hora do céu (1C, segundo lote).** A história se passa em janeiro e fevereiro; no Rio escurece perto das 19h. Regra e faixas em [consistencia.md](consistencia.md). Terraço da Startup às 18:00 com noite fechada é erro certo; a lista completa vem no `consistencia-1.md`.
 
 ## Chuva e horários
 
