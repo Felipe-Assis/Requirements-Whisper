@@ -3292,6 +3292,22 @@
    ]
   }
  },
+ "images/characters/favor_guto/mesa_conta.png": {
+  "olhos": {
+   "arquivo": "images/rostos/favor_guto__mesa__olhos.webp",
+   "pos": [
+    336,
+    122
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/favor_guto__mesa__boca.webp",
+   "pos": [
+    375,
+    186
+   ]
+  }
+ },
  "images/characters/favor_guto/mesa_positive.png": {
   "olhos": {
    "arquivo": "images/rostos/favor_guto__mesa_positive__olhos.webp",

@@ -103,10 +103,10 @@ init python:
         etiqueta = Fixed(Solid("#fff6cf"), Text(texto, size=tam, color="#26343c", align=(0.5, 0.5)), xysize=(290, 64))
         return Transform(etiqueta, pos=(x + 14, y + 10)), 0
 
-    # Lugares à mesa: sem Joice e com ela. Guto apoia os braços no tampo; os outros ficam atrás do móvel.
+    # Lugares à mesa: sem Joice e com ela. Todos ficam atrás do móvel, que esconde a cadeira e a borda da pose.
     SOPA_LUGARES = (
-        {"guto": (912, 1646, 1.0), "rafa": (1150, 1120, 0.62), "lia": (1490, 1060, 0.63)},
-        {"guto": (860, 1646, 1.0), "rafa": (1090, 1110, 0.60), "lia": (1318, 1052, 0.61), "joice": (1600, 1250, 0.76)},
+        {"guto": (912, 1636, 1.0), "rafa": (1150, 1120, 0.62), "lia": (1490, 1060, 0.63)},
+        {"guto": (860, 1636, 1.0), "rafa": (1090, 1110, 0.60), "lia": (1318, 1052, 0.61), "joice": (1600, 1250, 0.76)},
     )
 
     def sopa_lugar(quem):
@@ -128,7 +128,7 @@ init python:
         if joice and store.sopa_joice_aqui:
             renpy.show("joice " + joice, at_list=[sopa_lugar("joice")], zorder=2)
         if guto:
-            renpy.show("favor_guto " + guto, at_list=[sopa_lugar("guto")], zorder=NO_MEIO_ZORDER)
+            renpy.show("favor_guto " + guto, at_list=[sopa_lugar("guto")], zorder=3)
 
     def sopa_fundo(nome):
         """Troca só o fundo: o da cozinha volta como o chamador deixou."""
@@ -363,7 +363,7 @@ label favor_conta_sopa_procurar:
     $ trio_tela("planilha_sopa", "erro")
     $ cam25_foco(0.62, 0.34, z=1.06, t=2.6)
     favor_guto "Olha. Mercado, feira, pão e gás. Ela soma tudo, divide por oito e manda cobrar 50."
-    $ sopa_mesa_pose("mesa")
+    $ sopa_mesa_pose("mesa_conta")
     favor_guto "Fui eu que fiz. Tem até uma panelinha no cabeçalho. Achei que quem faz panelinha não erra conta."
     menu (tipo="conversa"):
         favor_guto "Quem entende disso aqui é você. Por onde a gente começa?"
@@ -383,7 +383,7 @@ label favor_conta_sopa_procurar:
             $ favor_escolher("conta_sopa", "comeco", "nova")
             $ trio_tela("planilha_sopa", "nova")
             "{i}Vinte minutos depois, a planilha nova tem cores melhores. No fim da coluna, o resultado: 50.{/i}"
-            $ sopa_mesa_pose("mesa")
+            $ sopa_mesa_pose("mesa_conta")
             favor_guto "Ficou mais bonita e erra igualzinho. É que eu copiei a fórmula da antiga. Eu lá ia desconfiar da fórmula?"
             $ trio_tela("planilha_sopa", "erro")
             "{i}Vocês fecham a nova sem salvar. Para saber onde a conta erra, é preciso um resultado em que dê para confiar. Papel serve.{/i}"
@@ -398,7 +398,7 @@ label favor_conta_sopa_procurar:
     $ sopa_mesa_pose("mesa_positive")
     $ cam25_foco(0.55, 0.34, z=1.10, t=1.6)
     favor_guto "O gás! Eu criei essa linha depois, quando o botijão acabou no meio da sopa de ervilha. Pus embaixo, para não bagunçar."
-    $ sopa_mesa_pose("mesa")
+    $ sopa_mesa_pose("mesa_conta")
     favor_guto "Então ela nunca somou o gás! Eu fiquei três meses nisso, e ela nem para piscar, ficar vermelha, nada. Só me deixou pagar."
     "{i}Você conta que esse é o tipo de erro mais difícil de achar: a conta termina e parece certa. Ele só aparece quando alguém compara com um resultado que já conhece.{/i}"
     $ sopa_mesa_pose("mesa_thinking")
@@ -450,7 +450,7 @@ label favor_conta_sopa_procurar:
                 favor_lia "Justo. Era pergunta, não era intimação."
     favor_guto "Olha aí, eu faço igualzinho à minha avó. Copiei a conta errada dela também."
     $ cg_retirar(animar=False)
-    $ sopa_mesa("mesa", "mesa_conta_neutral", "mesa_conta_neutral")
+    $ sopa_mesa("mesa_conta", "mesa_conta_neutral", "mesa_conta_neutral")
     with corte_g1
     $ cam25_foco(0.50, 0.32, z=1.14, t=2.4)
     if sopa_joice_aqui:
@@ -484,7 +484,7 @@ label favor_conta_sopa_procurar:
 # Guto pede alguém de fora dos oito: Lia está ali do lado, e quem joga ajuda a pedir.
 label favor_conta_sopa_chamar:
     $ trio_tela()
-    $ sopa_mesa_pose("mesa")
+    $ sopa_mesa_pose("mesa_conta")
     favor_guto "Agora eu tenho que contar isso para os sete. E eu me conheço: vou pedir desculpa antes de chegar no número."
     menu (tipo="conversa"):
         favor_guto "Queria treinar antes, com alguém que não me deve nada e não vai ter pena. A Lia, que divide o fogão comigo, foge da quinta. Como é que eu peço, [player_name]?"
@@ -504,7 +504,7 @@ label favor_conta_sopa_chamar:
     "{i}[NOME_FAVOR_LIA] fecha o armário, põe o pão na mesa, pega a folha da conta e puxa a cadeira do seu lado.{/i}"
     hide favor_lia
     with g2_entra
-    $ sopa_mesa("mesa", "mesa_conta_neutral")
+    $ sopa_mesa("mesa_conta", "mesa_conta_neutral")
     with corte_g1
     $ cam25_foco(0.62, 0.32, z=1.06, t=2.2)
     if chat_pessoa_conhecida("favor_lia"):
@@ -563,7 +563,7 @@ label favor_conta_sopa_chamar_joice:
     favor_guto "Diz que sim. Pão é sempre sim."
     favor_lia "O do armário é de ontem. Deixa ela trazer."
     $ sopa_chega_joice("preparar")
-    $ sopa_mesa("mesa", "mesa_conta_neutral", "mesa_conta_neutral")
+    $ sopa_mesa("mesa_conta", "mesa_conta_neutral", "mesa_conta_neutral")
     with corte_g1
     $ cam25_foco(0.62, 0.32, z=1.06, t=2.2)
     "{i}Dez minutos depois, [NOME_JOICE] deixa um saco de pão na pia. [NOME_FAVOR_LIA] passa a folha da conta para ela e abre espaço na mesa.{/i}"
@@ -668,7 +668,7 @@ label favor_conta_sopa_conferir:
     "{i}As quatro linhas estão dentro da soma. No pão, em vez de um número, está escrito: 60 reais.{/i}"
     $ cam25_foco(0.64, 0.28, z=1.12, t=1.8)
     npc_roommate "Ué, o que tem de errado? Está em português."
-    $ sopa_mesa_pose("mesa")
+    $ sopa_mesa_pose("mesa_conta")
     favor_guto "Para você isso é um valor. Para ela é um bilhetinho. Ela leu, achou simpático e não somou."
     npc_roommate "[player_name], me defende. Ela não podia ter avisado?"
     favor_guto "Podia. Ela tem esse defeito."
