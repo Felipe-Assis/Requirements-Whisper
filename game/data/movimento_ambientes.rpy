@@ -53,19 +53,249 @@ define RW_AMBIENTES = {
                   ("folha", (180, 60, 900, 120), (850, 905), 5, (9, 13))],
         "aves": (10, 60, 900),
     },
+    # A casa aparece muitas vezes: uma entrada curta, de quem vem pela calçada.
+    "republica": {
+        "cam": (650, 545, 1240), "fim": (768, 440, 1500), "chega": 2.0,
+        "perto": (.70, -60, 24, 300), "alto": (.45, 40, 12, 900), "sombra": -300,
+        "solta": [("petala", (110, 260, 560, 520), (850, 915), 12, (8, 12)),
+                  ("folha", (20, 40, 380, 150), (880, 930), 4, (9, 13))],
+        "aves": (30, 120, 1150),
+    },
+    # Desce da copa do ipê até a rua.
+    "bandejao": {
+        "cam": (460, 270, 900), "fim": (768, 510, 1520), "chega": 3.4,
+        "perto": (.60, -40, 26, 700), "alto": (.40, 10, 13, 200), "sombra": -500,
+        "solta": [("amarela", (40, 90, 440, 380), (650, 735), 18, (7, 11))],
+        "aves": (20, 70, 700),
+    },
+    # Abre no portão da entrada e sobe pela fachada.
+    "casarao": {
+        "cam": (783, 735, 1000), "fim": (768, 438, 1500), "chega": 3.4,
+        "perto": (.70, -70, 26, 500), "alto": (.42, 20, 13, 100), "sombra": -250,
+        "solta": [("petala", (20, 240, 420, 500), (870, 930), 14, (8, 12)),
+                  ("folha", (30, 40, 620, 130), (885, 940), 5, (9, 13))],
+        "aves": (20, 90, 640),
+    },
+    # Sai de trás da árvore da calçada.
+    "instituto": {
+        "cam": (560, 330, 1120), "fim": (768, 470, 1500), "chega": 3.4,
+        "perto": (.80, -60, 30, 100), "alto": (.50, 40, 15, 800), "sombra": -100,
+        "solta": [("folha", (60, 60, 760, 160), (800, 900), 12, (8, 12))],
+        "aves": (20, 80, 780),
+    },
+    # Vem do cais, da direita para a porta.
+    "aceleradora": {
+        "cam": (1030, 420, 1010), "fim": (768, 500, 1530), "chega": 3.6,
+        "perto": (.95, -40, 36, 0), "alto": (.60, 30, 18, 600), "sombra": -600,
+        "solta": [("folha", (30, 60, 480, 180), (760, 900), 9, (8, 12))],
+        "aves": (40, 170, 900),
+    },
+    # Começa no fundo do corredor, pelo arco aberto.
+    "galeria": {
+        "cam": (785, 690, 760), "fim": (768, 462, 1520), "chega": 3.6,
+        "perto": (.75, -60, 24, 400), "alto": (.45, 20, 12, 0), "sombra": -350,
+        "solta": [("petala", (40, 380, 340, 580), (900, 950), 11, (8, 12)),
+                  ("folha", (40, 40, 560, 160), (905, 960), 5, (9, 13))],
+        "aves": (20, 90, 380),
+    },
+    # Desce do telhado, varanda por varanda, até a porta de vidro.
+    "academia": {
+        "cam": (770, 300, 1040), "fim": (768, 588, 1500), "chega": 3.4,
+        "perto": (.80, -50, 28, 600), "alto": (.50, 60, 14, 300), "sombra": -450,
+        "solta": [("petala", (90, 360, 520, 600), (905, 960), 13, (8, 12)),
+                  ("folha", (1330, 60, 1520, 400), (900, 950), 5, (9, 13))],
+        "aves": (60, 170, 1180),
+    },
+    # Sai de trás das flores, na sombra da árvore.
+    "praca": {
+        "cam": (470, 330, 900), "fim": (768, 470, 1500), "chega": 3.4,
+        "perto": (.75, -50, 26, 300), "alto": (.45, 20, 13, 900), "sombra": -300,
+        "solta": [("petala", (20, 60, 260, 220), (640, 900), 10, (8, 12)),
+                  ("folha", (200, 40, 760, 180), (760, 980), 9, (9, 13))],
+        "aves": (40, 160, 640),
+    },
+    # Desce da copa até o calçadão.
+    "orla": {
+        "cam": (560, 290, 1020), "fim": (768, 500, 1500), "chega": 3.4,
+        "perto": (.85, -40, 28, 500), "alto": (.50, 20, 14, 100), "sombra": -200, "luz": "mar",
+        "solta": [("folha", (40, 60, 700, 220), (700, 980), 12, (8, 12))],
+        "aves": (60, 200, 760),
+    },
+    # Abre no Pão de Açúcar e recua para a sombra da árvore.
+    "aterro": {
+        "cam": (1130, 400, 800), "fim": (768, 480, 1500), "chega": 3.6,
+        "perto": (.85, -30, 28, 200), "alto": (.50, 40, 14, 800), "sombra": -350, "luz": "mar",
+        "solta": [("folha", (100, 60, 1200, 220), (720, 980), 14, (8, 12))],
+        "aves": (80, 220, 900),
+    },
+    # Dobra a curva da ladeira e encontra a porta aberta.
+    "pontes": {
+        "cam": (1085, 470, 880), "fim": (768, 470, 1500), "chega": 3.4,
+        "perto": (.50, -40, 20, 800), "alto": (.34, 10, 10, 100), "sombra": -200,
+        "solta": [("petala", (1340, 220, 1520, 420), (640, 760), 8, (7, 10)),
+                  ("folha", (40, 60, 560, 320), (860, 950), 10, (9, 13))],
+        "aves": (10, 60, 900),
+    },
 }
 
 # A arte que já está no jogo e o lugar a que ela pertence. O segundo campo é True à noite.
 define RW_AMBIENTES_ARTE = {
     "images/bg/mercado_exterior_dia.png": ("mercado", False),
     "images/bg/mercado_exterior_noite.png": ("mercado", True),
-    # A arte da tarde da Torre e do prédio tem folhas em outra posição: as máscaras da manhã não servem nela.
     "images/bg/torre_vertice_exterior_manha.png": ("torre", False),
+    "images/bg/torre_vertice_exterior_tarde.png": ("torre", False),
     "images/bg/torre_vertice_exterior_noite.png": ("torre", True),
     "images/bg/empresa_exterior_manha.png": ("saude", False),
+    "images/bg/empresa_exterior_tarde.png": ("saude", False),
     "images/bg/empresa_exterior_noite.png": ("saude", True),
     "images/bg/cineclube_exterior_dia.png": ("cineclube", False),
     "images/bg/cineclube_exterior_noite.png": ("cineclube", True),
     "images/bg/cafe_esquina_exterior_dia.png": ("cafe", False),
     "images/bg/cafe_esquina_exterior_noite.png": ("cafe", True),
+    "images/bg/republica_exterior_manha.png": ("republica", False),
+    "images/bg/republica_exterior_noite.png": ("republica", True),
+    "images/bg/bandejao_exterior_dia.png": ("bandejao", False),
+    "images/bg/bandejao_exterior_noite.png": ("bandejao", True),
+    "images/bg/casarao_exterior_manha.png": ("casarao", False),
+    "images/bg/casarao_exterior_tarde.png": ("casarao", False),
+    "images/bg/casarao_exterior_noite.png": ("casarao", True),
+    "images/bg/fachada_instituto_manha.png": ("instituto", False),
+    "images/bg/fachada_instituto_tarde.png": ("instituto", False),
+    "images/bg/fachada_instituto_noite.png": ("instituto", True),
+    "images/bg/aceleradora_exterior_dia.png": ("aceleradora", False),
+    "images/bg/aceleradora_exterior_noite.png": ("aceleradora", True),
+    "images/bg/galeria_exterior_dia.png": ("galeria", False),
+    "images/bg/galeria_exterior_noite.png": ("galeria", True),
+    "images/bg/academia_exterior_dia.png": ("academia", False),
+    "images/bg/academia_exterior_noite.png": ("academia", True),
+    "images/favores/bg/praca_manha.png": ("praca", False),
+    "images/favores/bg/praca_tarde.png": ("praca", False),
+    "images/favores/bg/praca_noite.png": ("praca", True),
+    "images/favores/bg/orla_manha.png": ("orla", False),
+    "images/favores/bg/orla_tarde.png": ("orla", False),
+    "images/favores/bg/orla_noite.png": ("orla", True),
+    "images/bg/aterro_parque_dia.png": ("aterro", False),
+    "images/bg/aterro_parque_tarde.png": ("aterro", False),
+    "images/bg/aterro_parque_noite.png": ("aterro", True),
+    "images/favores/bg/pontes_exterior.png": ("pontes", False),
+    "images/favores/bg/pontes_exterior_noite.png": ("pontes", True),
+}
+
+# INTERIORES. Medidas em pixels de 1600x900, as dos esboços das rodadas 5 e 6.
+# Cada efeito: (nome em RW_VIVO_EFEITOS, quadro x y largura altura, texturas, valores). No vapor, "boca" é o
+# centro, a meia largura e a altura; "vapor" é a força, a semente e quanto ela cresce com o jato da máquina.
+define RW_VIVOS = {
+    # Copa da Torre: o primeiro café da fila, já servido.
+    "images/planos/copa_maquina_meio.webp": [
+        ("figura", (884, 532, 76, 28), ("images/movimento/mov_copa_cafe.webp",), {}),
+        ("fio", (862, 356, 120, 194), (), {"boca": (922.0, 546.0, 9.0, 190.0), "cor": (1.0, 0.985, 0.96)}),
+    ],
+    "images/planos/cafe_mesinha_meio.webp": [
+        ("sol", (0, 400, 1600, 500), ("images/planos/cafe_mesinha_meio.webp", "images/movimento/mov_mesinha_sol.webp"), {"corte": (0.0, 1.0)}),
+        ("vapor", (229, 192, 459, 370), (), {"boca": (459.0, 549.0, 50.0, 285.0), "vapor": (0.92, 1.0, 0.00), "cor": (1.0, 0.965, 0.89)}),
+        ("vapor", (891, 180, 459, 390), (), {"boca": (1121.0, 555.0, 50.0, 300.0), "vapor": (0.80, 2.6, 0.00), "cor": (1.0, 0.965, 0.89)}),
+    ],
+    "images/planos/cafe_mesinha_noite_meio.webp": [
+        ("vapor", (229, 192, 459, 370), (), {"boca": (459.0, 549.0, 50.0, 285.0), "vapor": (0.62, 1.0, 0.00), "cor": (1.0, 0.87, 0.68)}),
+        ("vapor", (891, 180, 459, 390), (), {"boca": (1121.0, 555.0, 50.0, 300.0), "vapor": (0.66, 2.6, 0.00), "cor": (1.0, 0.87, 0.68)}),
+    ],
+    "images/planos/cafe_mesinha_fundo.webp": [
+        ("janela", (144, 0, 512, 384), ("images/movimento/mov_mesinha_rua_dia.webp", "images/movimento/mov_mesinha_vidro.webp"), {"noite": 0.0}),
+    ],
+    "images/planos/cafe_mesinha_noite_fundo.webp": [
+        ("janela", (144, 0, 512, 384), ("images/movimento/mov_mesinha_rua_noite.webp", "images/movimento/mov_mesinha_vidro.webp"), {"noite": 1.0}),
+    ],
+    # Balcão do casarão: a máquina solta um jato de vapor a cada oito segundos e meio.
+    "images/bg/cafe_casarao_dia.png": [
+        ("vapor", (923, 242, 440, 128), (), {"boca": (1143.8, 366.7, 47.9, 99.0), "vapor": (0.10, 9.1, 0.30), "cor": (1.0, 0.96, 0.88)}),
+        ("vapor", (1059, 311, 115, 119), (), {"boca": (1116.7, 426.0, 12.5, 91.7), "vapor": (0.26, 5.3, 0.52), "cor": (1.0, 0.96, 0.88)}),
+        ("vapor", (1093, 311, 115, 119), (), {"boca": (1151.0, 426.0, 12.5, 91.7), "vapor": (0.26, 6.7, 0.52), "cor": (1.0, 0.96, 0.88)}),
+        ("vapor", (1138, 250, 162, 203), (), {"boca": (1219.8, 445.8, 17.7, 156.3), "vapor": (0.40, 4.0, 0.97), "cor": (1.0, 0.96, 0.88)}),
+        ("vapor", (1206, 328, 105, 142), (), {"boca": (1259.4, 465.6, 11.5, 109.4), "vapor": (0.76, 7.9, 0.00), "cor": (1.0, 0.96, 0.88)}),
+    ],
+    "images/bg/cafe_casarao_tarde.png": [
+        ("vapor", (923, 242, 440, 128), (), {"boca": (1143.8, 366.7, 47.9, 99.0), "vapor": (0.10, 9.1, 0.30), "cor": (1.0, 0.96, 0.88)}),
+        ("vapor", (1059, 311, 115, 119), (), {"boca": (1116.7, 426.0, 12.5, 91.7), "vapor": (0.26, 5.3, 0.52), "cor": (1.0, 0.96, 0.88)}),
+        ("vapor", (1093, 311, 115, 119), (), {"boca": (1151.0, 426.0, 12.5, 91.7), "vapor": (0.26, 6.7, 0.52), "cor": (1.0, 0.96, 0.88)}),
+        ("vapor", (1138, 250, 162, 203), (), {"boca": (1219.8, 445.8, 17.7, 156.3), "vapor": (0.40, 4.0, 0.97), "cor": (1.0, 0.96, 0.88)}),
+        ("vapor", (1206, 328, 105, 142), (), {"boca": (1259.4, 465.6, 11.5, 109.4), "vapor": (0.76, 7.9, 0.00), "cor": (1.0, 0.96, 0.88)}),
+    ],
+    "images/bg/cafe_casarao_noite.png": [
+        ("vapor", (923, 242, 440, 128), (), {"boca": (1143.8, 366.7, 47.9, 99.0), "vapor": (0.10, 9.1, 0.30), "cor": (1.0, 0.90, 0.74)}),
+        ("vapor", (1059, 311, 115, 119), (), {"boca": (1116.7, 426.0, 12.5, 91.7), "vapor": (0.26, 5.3, 0.52), "cor": (1.0, 0.90, 0.74)}),
+        ("vapor", (1093, 311, 115, 119), (), {"boca": (1151.0, 426.0, 12.5, 91.7), "vapor": (0.26, 6.7, 0.52), "cor": (1.0, 0.90, 0.74)}),
+        ("vapor", (1138, 250, 162, 203), (), {"boca": (1219.8, 445.8, 17.7, 156.3), "vapor": (0.40, 4.0, 0.97), "cor": (1.0, 0.90, 0.74)}),
+        ("vapor", (1206, 328, 105, 142), (), {"boca": (1259.4, 465.6, 11.5, 109.4), "vapor": (0.76, 7.9, 0.00), "cor": (1.0, 0.90, 0.74)}),
+    ],
+    # As oito cenas da rodada 4. corte: a faixa da arte 3:2 que o jogo mostra.
+    "images/planos/startup_janela_fundo.webp": [
+        ("copa", (100, 0, 720, 560), ("images/planos/startup_janela_fundo.webp", "images/movimento/vivo_casarao.webp"), {"corte": (0.0, 1.0), "pano": (0.0023, 0.0)}),
+        ("poeira", (0, 120, 1600, 620), (), {"pano": (0.62, 0.0)}),
+    ],
+    "images/planos/startup_janela_tarde_fundo.webp": [
+        ("copa", (100, 0, 720, 560), ("images/planos/startup_janela_tarde_fundo.webp", "images/movimento/vivo_casarao.webp"), {"corte": (0.0, 1.0), "pano": (0.0023, 0.0)}),
+        ("poeira", (0, 120, 1600, 620), (), {"pano": (0.45, 0.0)}),
+    ],
+    "images/planos/startup_janela_noite_fundo.webp": [
+        ("copa", (100, 0, 720, 560), ("images/planos/startup_janela_noite_fundo.webp", "images/movimento/vivo_casarao.webp"), {"corte": (0.0, 1.0), "pano": (0.0023, 0.0)}),
+    ],
+    "images/bg/startup_terraco_noite.png": [
+        ("terraco", (0, 0, 1600, 900), ("images/bg/startup_terraco_noite.png", "images/movimento/vivo_terraco.webp"), {"corte": (0.078125, 0.84375)}),
+    ],
+    "images/bg/sala_servidores.png": [
+        ("servidores", (80, 160, 1460, 640), ("images/bg/sala_servidores.png", "images/movimento/vivo_servidores.webp"), {"corte": (0.078125, 0.84375)}),
+    ],
+    "images/cidade/onibus_janela_chuva.webp": [
+        ("chuva", (60, 0, 1440, 740), ("images/cidade/onibus_janela_chuva.webp", "images/movimento/vivo_onibus.webp"), {"corte": (0.0, 1.0)}),
+    ],
+    "images/bg/planos/quarto_manha.webp": [
+        ("copa", (700, 60, 480, 400), ("images/bg/planos/quarto_manha.webp", "images/movimento/vivo_quarto.webp"), {"corte": (0.0, 0.99894), "pano": (0.0023, 0.0065)}),
+    ],
+    "images/evolucao/quarto/quarto_noite_base.png": [
+        ("copa", (700, 60, 480, 400), ("images/evolucao/quarto/quarto_noite_base.png", "images/movimento/vivo_quarto.webp"), {"corte": (0.0, 0.99894), "pano": (0.0023, 0.0065)}),
+    ],
+    "images/cgs/final_equipe_saude.png": [("confete", (0, 0, 1600, 900), ("images/movimento/vivo_final_saude.webp",), {"ate": 9.0})],
+    "images/cgs/final_equipe_startup.png": [("confete", (0, 0, 1600, 900), ("images/movimento/vivo_final_startup.webp",), {"ate": 9.0})],
+    "images/cgs/final_equipe_corporativo.png": [("confete", (0, 0, 1600, 900), ("images/movimento/vivo_final_corporativo.webp",), {"ate": 9.0})],
+    # Momentos de história (M03).
+    "images/cidade/onibus_janela_tarde.webp": [
+        ("palmeira", (0, 0, 533.34, 633.34), ("images/movimento/gesto_onibus_fundo.webp", "images/movimento/gesto_onibus_palmeira.webp", "images/movimento/gesto_onibus_vidro.webp"), {"ate": 4.0}),
+    ],
+    "images/cgs/j1_chuva.png": [("gota", (700, 450, 170, 90), (), {"boca": (785.0, 497.0, 0.0, 0.0), "ate": 4.0})],
+    "images/planos/terraco_mureta_fundo.webp": [("penumbra", (0, 0, 1600, 900), ("images/movimento/gesto_festa.webp",), {"gestos": ("festa_baixa", "festa_volta")})],
+    "images/bg/escritorio_interior_tarde_ocupado.png": [
+        ("sol_recua", (0, 0, 1600, 900), ("images/movimento/gesto_sol_tarde.webp",), {"gestos": ("sol", "sol")}),
+        ("poeira", (0, 120, 1600, 620), (), {"pano": (0.45, 0.0)}),
+    ],
+    "images/bg/escritorio_interior_manha_ocupado.png": [("poeira", (0, 120, 1600, 620), (), {"pano": (0.62, 0.0)})],
+    # Recorte da ilustração do palco, visto em rw_detalhe_celular.
+    "images/cgs/st_vinicius_palco.png": [("reflexo", (689, 271, 178, 317), (), {"boca": (778.0, 430.0, 0.0, 0.0), "ate": 3.0})],
+    # Outros lugares (M04).
+    "images/planos/servidores_neide_meio.webp": [("rack", (980, 320, 220, 460), (), {"boca": (1029.0, 515.0, 1029.0, 535.0), "gestos": ("bateu", "bateu")})],
+    "images/bg/empresa_cafe_tarde.png": [("vapor", (490, 300, 160, 142), (), {"boca": (571.0, 436.0, 17.0, 112.0), "vapor": (0.72, 3.3, 0.00), "cor": (1.0, 0.98, 0.94)})],
+    "images/planos/compasso_janela_poente_fundo.webp": [("vidraca", (0, 0, 1600, 900), ("images/movimento/gesto_vidro_compasso.webp",), {})],
+    "images/bg/demo_day_auditorio.png": [("sol", (0, 0, 1600, 900), ("images/bg/demo_day_auditorio.png", "images/movimento/gesto_auditorio_sol.webp"), {"corte": (0.078125, 0.84375)})],
+    "images/favores/bg/praca_tarde.png": [("sol", (0, 0, 1600, 1066.67), ("images/favores/bg/praca_tarde.png", "images/movimento/gesto_praca_sol.webp"), {"corte": (0.0, 0.84375)})],
+}
+# Fundos que passam a ser desenhados por rw_vivo. O móvel da frente entra por ui/styles/cenario_frente.rpy.
+define RW_VIVOS_FUNDOS = {
+    "cafe_casarao_mesinha": "images/planos/cafe_mesinha_fundo.webp",
+    "cafe_casarao_mesinha_noite": "images/planos/cafe_mesinha_noite_fundo.webp",
+    "cafe_casarao_dia": "images/bg/cafe_casarao_dia.png",
+    "cafe_casarao_tarde": "images/bg/cafe_casarao_tarde.png",
+    "cafe_casarao_noite": "images/bg/cafe_casarao_noite.png",
+    "startup_coworking_janela": "images/planos/startup_janela_fundo.webp",
+    "startup_coworking_janela_tarde": "images/planos/startup_janela_tarde_fundo.webp",
+    "startup_coworking_janela_noite": "images/planos/startup_janela_noite_fundo.webp",
+    "startup_terraco_noite": "images/bg/startup_terraco_noite.png",
+    "sala_servidores": "images/bg/sala_servidores.png",
+    "cidade_onibus_janela_chuva": "images/cidade/onibus_janela_chuva.webp",
+    "cidade_onibus_janela_tarde": "images/cidade/onibus_janela_tarde.webp",
+    "startup_terraco_mureta": "images/planos/terraco_mureta_fundo.webp",
+    "empresa_cafe_tarde": "images/bg/empresa_cafe_tarde.png",
+    "compasso_escritorio_janela_poente": "images/planos/compasso_janela_poente_fundo.webp",
+    "demo_day_auditorio": "images/bg/demo_day_auditorio.png",
+    "favor_praca_tarde": "images/favores/bg/praca_tarde.png",
+    "quarto_manha": "images/bg/planos/quarto_manha.webp",
+    "quarto_noite": "images/evolucao/quarto/quarto_noite_base.png",
 }

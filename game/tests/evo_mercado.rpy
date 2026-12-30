@@ -293,6 +293,7 @@ testsuite evo_mercado:
         keysym "K_h"
 
     testcase escolha_para:
+        assert eval all(renpy.has_screen(tela) for tela in RW_MOVIMENTO_TELAS)
         run Jump("rw_mercado_fundo")
         pause until "Ilustração de sempre."
         advance until "Lugar com vento."
@@ -364,7 +365,9 @@ testsuite evo_mercado:
         $ renpy.free_memory()
         run Jump("rw_mercado_trajeto")
         pause until "No caminho."
-        pause 1.5
+        # Com a máquina cheia, carregar leva mais que um instante.
+        pause until eval rw_merc_guardada("mov_mercado_camadas") and rw_merc_guardada("mov_soltas") timeout 10
+        pause 0.5
         assert eval rw_merc_guardada("mov_mercado_camadas") and rw_merc_guardada("mov_nuvens") and rw_merc_guardada("mov_soltas")
         assert eval rw_merc_guardada("mercado_exterior_noite") == (hora == 18)
         assert eval rw_merc_guardada("mercado_exterior_dia") == (hora == 17)

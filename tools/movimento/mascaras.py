@@ -20,7 +20,8 @@ L, A = 1536, 1024
 
 # "ceu": contorno folgado do céu, sem parede clara dentro. Cada planta: contorno folgado, "pe" (de onde ela
 # balança), "peso" na ponta, "fase", e "junto" quando está perto da câmera e anda mais que o lugar.
-# "flor" aceita também rosa; "fundo_ceu" pega tudo o que não é céu dentro do contorno.
+# "flor" aceita também rosa e "sombra", folha azulada; "matiz" e "matiz_fim" separam a folha de parede amarela ou verde; "so_azul" deixa de fora o que é branco
+# sem ser nuvem; "mar" é a água que brilha; "panos" são retângulos de roupa no varal, que balança por baixo.
 LUGARES = {
     "cafe": {
         "dia": "cafe_esquina_exterior_dia", "noite": "cafe_esquina_exterior_noite",
@@ -34,7 +35,174 @@ LUGARES = {
             {"contorno": [(0, 255), (170, 255), (200, 380), (150, 450), (0, 450)], "pe": (70, 640), "peso": .22, "fase": .30, "flor": True},
         ],
     },
+    "republica": {
+        "dia": "republica_exterior_manha", "noite": "republica_exterior_noite",
+        "ceu": [(0, 0), (1536, 0), (1536, 284), (1306, 376), (1152, 307), (1163, 98), (983, 8), (829, 54), (753, 12), (676, 54), (591, 92), (556, 154), (571, 307), (353, 330), (184, 315), (0, 361)],
+        "panos": [[(639, 424), (848, 495)]],
+        "plantas": [
+            {"contorno": [(0, 0), (553, 0), (545, 46), (461, 115), (253, 200), (138, 230), (69, 330), (0, 323)], "pe": (0, 92), "peso": 0.55, "fase": 0.1, "junto": True},
+            {"contorno": [(92, 361), (169, 253), (338, 215), (507, 261), (591, 369), (599, 461), (568, 538), (384, 599), (169, 538), (92, 492)], "pe": (392, 660), "peso": 0.45, "fase": 0.4, "flor": True},
+            {"contorno": [(1075, 507), (1167, 415), (1321, 415), (1321, 645), (1075, 637)], "pe": (1213, 660), "peso": 0.25, "fase": 0.7},
+            {"contorno": [(1129, 633), (1267, 633), (1252, 783), (1137, 768)], "pe": (1198, 622), "peso": 0.15, "fase": 0.2},
+            {"contorno": [(845, 407), (991, 399), (991, 515), (845, 492)], "pe": (914, 499), "peso": 0.3, "fase": 0.55},
+            {"contorno": [(1421, 169), (1536, 161), (1536, 284), (1428, 292)], "pe": (1521, 353), "peso": 0.2, "fase": 0.3},
+        ],
+    },
+    "bandejao": {
+        "dia": "bandejao_exterior_dia", "noite": "bandejao_exterior_noite",
+        "ceu": [(0, 0), (1536, 0), (1536, 154), (1452, 200), (1260, 161), (1252, 108), (983, 115), (975, 177), (829, 177), (369, 246), (0, 169)],
+        "plantas": [
+            {"contorno": [(0, 138), (46, 92), (184, 15), (353, 23), (461, 123), (484, 184), (438, 361), (261, 399), (154, 415), (0, 376)], "pe": (184, 660), "peso": 0.45, "fase": 0.35},
+            {"contorno": [(1060, 0), (1536, 0), (1536, 151), (1444, 146), (1275, 123), (1075, 61)], "pe": (1536, 31), "peso": 0.5, "fase": 0.1, "junto": True},
+            {"contorno": [(1306, 438), (1498, 438), (1498, 553), (1306, 538)], "pe": (1405, 561), "peso": 0.25, "fase": 0.6},
+            {"contorno": [(1344, 707), (1536, 591), (1536, 891), (1359, 860)], "pe": (1459, 899), "peso": 0.22, "fase": 0.2, "flor": True},
+            {"contorno": [(929, 660), (1129, 660), (1129, 753), (929, 753)], "pe": (1029, 760), "peso": 0.16, "fase": 0.75},
+            {"contorno": [(0, 0), (146, 0), (92, 84), (0, 131)], "pe": (46, 461), "peso": 0.2, "fase": 0.7},
+        ],
+    },
+    "casarao": {
+        "dia": "casarao_exterior_manha", "noite": "casarao_exterior_noite",
+        "ceu": [(0, 0), (1536, 0), (1536, 384), (1336, 384), (1352, 246), (1298, 169), (1198, 131), (1137, 92), (998, 61), (829, 108), (722, 84), (614, 100), (415, 177), (369, 108), (361, 261), (0, 253)],
+        "so_azul": [[(806, 0), (1290, 0), (1290, 138), (806, 138)]],
+        "plantas": [
+            {"contorno": [(0, 0), (768, 0), (722, 69), (507, 115), (200, 200), (61, 223), (0, 215)], "pe": (31, 46), "peso": 0.5, "fase": 0.1, "junto": True},
+            {"contorno": [(0, 292), (92, 215), (261, 200), (384, 307), (461, 445), (461, 507), (353, 530), (169, 614), (0, 522)], "pe": (215, 722), "peso": 0.45, "fase": 0.4, "flor": True, "matiz": 27},
+            {"contorno": [(845, 46), (968, 46), (968, 111), (845, 111)], "pe": (906, 123), "peso": 0.25, "fase": 0.7},
+            {"contorno": [(1152, 61), (1267, 61), (1267, 143), (1152, 143)], "pe": (1206, 146), "peso": 0.25, "fase": 0.2},
+            {"contorno": [(1198, 768), (1405, 753), (1405, 860), (1198, 860)], "pe": (1298, 868), "peso": 0.14, "fase": 0.55},
+            {"contorno": [(1344, 392), (1536, 384), (1536, 507), (1444, 476), (1344, 445)], "pe": (1475, 530), "peso": 0.14, "fase": 0.3},
+        ],
+    },
+    "instituto": {
+        "dia": "fachada_instituto_manha", "noite": "fachada_instituto_noite",
+        "ceu": [(0, 0), (1536, 0), (1536, 92), (1367, 169), (1336, 246), (1183, 154), (1167, 69), (998, 69), (983, 123), (899, 123), (899, 161), (207, 200), (154, 200), (0, 169)],
+        "plantas": [
+            {"contorno": [(0, 0), (860, 0), (852, 77), (614, 95), (445, 181), (353, 177), (184, 115), (92, 253), (0, 192)], "pe": (92, 92), "peso": 0.5, "fase": 0.1},
+            {"contorno": [(69, 384), (92, 307), (154, 253), (230, 253), (307, 276), (372, 353), (364, 445), (292, 402), (230, 461), (177, 461), (138, 415)], "pe": (204, 453), "peso": 0.5, "fase": 0.4},
+            {"contorno": [(776, 415), (1021, 407), (1021, 530), (906, 538), (776, 522)], "pe": (903, 535), "peso": 0.45, "fase": 0.65},
+            {"contorno": [(1352, 77), (1536, 38), (1536, 507), (1398, 507), (1352, 384)], "pe": (1513, 676), "peso": 0.35, "fase": 0.2},
+            {"contorno": [(69, 622), (330, 614), (330, 699), (69, 722)], "pe": (200, 730), "peso": 0.12, "fase": 0.5, "flor": True},
+        ],
+    },
+    "aceleradora": {
+        "dia": "aceleradora_exterior_dia", "noite": "aceleradora_exterior_noite",
+        "ceu": [(0, 0), (1536, 0), (1536, 507), (1336, 507), (1321, 445), (1229, 330), (1075, 253), (1060, 215), (937, 200), (906, 161), (768, 161), (730, 115), (553, 115), (538, 169), (276, 215), (92, 353), (77, 307), (0, 230)],
+        "plantas": [
+            {"contorno": [(0, 0), (568, 0), (561, 54), (253, 197), (92, 246), (0, 230)], "pe": (0, 46), "peso": 0.5, "fase": 0.1, "junto": True},
+            {"contorno": [(0, 230), (77, 246), (84, 461), (46, 614), (0, 645)], "pe": (15, 691), "peso": 0.3, "fase": 0.5},
+            {"contorno": [(15, 476), (169, 476), (200, 614), (169, 722), (38, 676)], "pe": (115, 637), "peso": 0.35, "fase": 0.3},
+            {"contorno": [(691, 545), (860, 538), (860, 660), (768, 722), (691, 660)], "pe": (783, 653), "peso": 0.35, "fase": 0.7},
+            {"contorno": [(1144, 568), (1233, 568), (1233, 637), (1144, 637)], "pe": (1190, 642), "peso": 0.25, "fase": 0.2},
+            {"contorno": [(1236, 571), (1295, 571), (1295, 627), (1236, 627)], "pe": (1264, 630), "peso": 0.25, "fase": 0.45},
+            {"contorno": [(0, 753), (138, 799), (253, 937), (253, 983), (92, 1025), (0, 1025)], "pe": (31, 1060), "peso": 0.3, "fase": 0.6},
+            {"contorno": [(1275, 937), (1382, 829), (1536, 806), (1536, 1025), (1306, 1025)], "pe": (1459, 1060), "peso": 0.3, "fase": 0.25},
+        ],
+    },
+    "galeria": {
+        "dia": "galeria_exterior_dia", "noite": "galeria_exterior_noite",
+        "ceu": [(0, 0), (1536, 0), (1536, 92), (1475, 92), (1436, 146), (1428, 307), (1382, 276), (1375, 154), (1352, 169), (1244, 108), (1167, 115), (1129, 31), (1014, 15), (722, 92), (722, 138), (599, 138), (384, 138), (369, 169), (353, 246), (276, 246), (154, 215), (0, 92)],
+        "plantas": [
+            {"contorno": [(0, 0), (599, 0), (591, 58), (438, 123), (292, 200), (154, 276), (61, 292), (0, 276)], "pe": (15, 61), "peso": 0.5, "fase": 0.1},
+            {"contorno": [(15, 438), (108, 361), (246, 361), (361, 445), (361, 553), (307, 630), (92, 645), (15, 568)], "pe": (161, 737), "peso": 0.4, "fase": 0.4, "flor": True, "matiz": 26},
+            {"contorno": [(427, 445), (541, 445), (530, 561), (461, 568)], "pe": (484, 453), "peso": 0.14, "fase": 0.7, "flor": True, "matiz": 26},
+            {"contorno": [(971, 445), (1094, 445), (1083, 561), (1006, 568)], "pe": (1032, 453), "peso": 0.14, "fase": 0.2, "flor": True, "matiz": 26},
+            {"contorno": [(1213, 799), (1421, 730), (1421, 799), (1221, 899)], "pe": (1321, 906), "peso": 0.12, "fase": 0.55, "flor": True, "matiz": 26},
+        ],
+    },
+    "academia": {
+        "dia": "academia_exterior_dia", "noite": "academia_exterior_noite",
+        "ceu": [(0, 0), (1536, 0), (1536, 384), (1321, 361), (1167, 353), (1163, 100), (945, 8), (860, 38), (783, 12), (614, 108), (576, 61), (568, 138), (530, 154), (530, 507), (154, 507), (0, 384)],
+        "panos": [[(694, 409), (839, 461)]],
+        "plantas": [
+            {"contorno": [(0, 0), (584, 0), (576, 69), (445, 200), (92, 264), (0, 261)], "pe": (0, 46), "peso": 0.5, "fase": 0.1, "junto": True},
+            {"contorno": [(54, 507), (92, 369), (276, 292), (445, 338), (538, 461), (553, 568), (461, 614), (307, 660), (92, 614)], "pe": (300, 799), "peso": 0.45, "fase": 0.4, "flor": True},
+            {"contorno": [(0, 276), (215, 276), (200, 353), (92, 384), (61, 492), (0, 507)], "pe": (92, 660), "peso": 0.22, "fase": 0.7},
+            {"contorno": [(1321, 123), (1475, 8), (1536, 15), (1536, 461), (1444, 507), (1382, 261)], "pe": (1551, 507), "peso": 0.35, "fase": 0.25},
+            {"contorno": [(1306, 115), (1475, 8), (1536, 15), (1536, 461), (1444, 507), (1382, 369), (1306, 261)], "pe": (1106, 929), "peso": 0.2, "fase": 0.55},
+            {"contorno": [(1198, 645), (1359, 645), (1505, 691), (1505, 768), (1198, 753)], "pe": (1321, 806), "peso": 0.15, "fase": 0.35, "flor": True},
+        ],
+    },
+    "pontes": {
+        "dia": "../favores/bg/pontes_exterior", "noite": "../favores/bg/pontes_exterior_noite",
+        "ceu": [(722, 0), (1536, 0), (1536, 154), (1475, 123), (1352, 169), (1275, 200), (1244, 154), (1137, 200), (1091, 169), (1029, 146), (922, 92), (722, 46), (614, 46)],
+        "panos": [[(1372, 450), (1464, 507)]],
+        "plantas": [
+            {"contorno": [(0, 0), (722, 0), (714, 38), (591, 61), (522, 92), (507, 154), (445, 169), (445, 230), (292, 246), (284, 369), (138, 468), (0, 476)], "pe": (31, 384), "peso": 0.5, "fase": 0.1, "matiz_fim": 58},
+            {"contorno": [(1329, 276), (1382, 200), (1536, 146), (1536, 476), (1475, 445), (1336, 384)], "pe": (1498, 584), "peso": 0.35, "fase": 0.4, "flor": True, "matiz": 28},
+            {"contorno": [(438, 561), (525, 561), (515, 657), (445, 657)], "pe": (476, 664), "peso": 0.2, "fase": 0.7, "matiz_fim": 58},
+        ],
+    },
+    "praca": {
+        "dia": "../favores/bg/praca_manha", "noite": "../favores/bg/praca_noite",
+        "ceu": [(0, 0), (1536, 0), (1536, 169), (1321, 307), (1075, 292), (691, 330), (445, 307), (200, 184), (92, 200)],
+        "tronco": [[(0, 480), (60, 300), (85, 250), (40, 235), (38, 205), (85, 240), (140, 190), (165, 160), (235, 130), (310, 92), (360, 50), (415, 0), (450, 0), (400, 52), (515, 32), (518, 46), (380, 92), (290, 138), (215, 190), (170, 215), (100, 340), (60, 480)],
+            [(1025, 150), (1055, 150), (1052, 460), (1020, 460)], [(1108, 100), (1148, 100), (1150, 460), (1108, 460)], [(1268, 0), (1326, 0), (1332, 460), (1266, 460)],
+            [(930, 225), (955, 225), (958, 400), (930, 400)], [(886, 270), (904, 270), (906, 400), (886, 400)]],
+        "plantas": [
+            {"contorno": [(0, 0), (837, 0), (829, 77), (691, 200), (507, 154), (384, 115), (276, 177), (169, 207), (92, 215), (0, 330)], "pe": (92, 276), "peso": 0.4, "fase": 0.1, "flor": True},
+            {"contorno": [(215, 177), (445, 151), (633, 261), (627, 341), (522, 364), (415, 307), (307, 238)], "pe": (476, 461), "peso": 0.22, "fase": 0.7},
+            {"contorno": [(737, 131), (837, 123), (983, 200), (983, 307), (768, 300)], "pe": (872, 253), "peso": 0.35, "fase": 0.3},
+            {"contorno": [(837, 69), (845, 0), (1060, 0), (1014, 92), (1075, 230), (983, 253), (860, 169)], "pe": (1032, 131), "peso": 0.4, "fase": 0.55},
+            {"contorno": [(1060, 0), (1229, 0), (1229, 215), (1075, 200), (1021, 92)], "pe": (1129, 69), "peso": 0.4, "fase": 0.8},
+            {"contorno": [(1160, 0), (1498, 0), (1498, 135), (1236, 77)], "pe": (1298, -23), "peso": 0.45, "fase": 0.2},
+            {"contorno": [(1329, 200), (1382, 146), (1536, 151), (1536, 384), (1382, 396), (1329, 330)], "pe": (1518, 522), "peso": 0.35, "fase": 0.45, "flor": True},
+        ],
+    },
+    "orla": {
+        "dia": "../favores/bg/orla_manha", "noite": "../favores/bg/orla_noite",
+        "ceu": [(0, 0), (1221, 0), (1221, 384), (1121, 384), (860, 300), (645, 369), (369, 438), (154, 415), (0, 422)],
+        "mar": [(0, 476), (1221, 476), (1221, 553), (0, 561)],
+        "tronco": [[(0, 45), (52, 108), (60, 0), (110, 0), (92, 100), (88, 180), (94, 194), (120, 140), (150, 60), (162, 0), (215, 0), (180, 85), (158, 140), (200, 118), (250, 68), (290, 0), (322, 0), (282, 42), (365, 28), (430, 10), (440, 20), (360, 44), (280, 60), (240, 104), (165, 160), (130, 215), (108, 300), (104, 640), (30, 640), (40, 300), (38, 180), (0, 102)]],
+        "plantas": [
+            {"contorno": [(0, 0), (783, 0), (776, 49), (607, 177), (399, 261), (261, 207), (169, 177), (92, 315), (0, 338)], "pe": (77, 200), "peso": 0.4, "fase": 0.1, "sombra": True},
+            {"contorno": [(802, 92), (852, 0), (1221, 0), (1221, 284), (1091, 200), (1060, 230), (983, 330), (852, 300)], "pe": (1063, 192), "peso": 0.5, "fase": 0.5, "sombra": True},
+        ],
+    },
+    "aterro": {
+        "dia": "aterro_parque_dia", "noite": "aterro_parque_noite",
+        "ceu": [(92, 0), (1536, 0), (1536, 384), (1382, 369), (1198, 315), (1075, 415), (983, 461), (614, 461), (384, 384), (384, 138), (92, 138)],
+        "mar": [(507, 473), (1536, 484), (1536, 645), (922, 530), (507, 488)],
+        "tronco": [[(0, 0), (22, 0), (55, 60), (110, 20), (135, 0), (225, 0), (160, 45), (110, 110), (92, 165), (160, 145), (225, 105), (242, 90), (240, 30), (255, 45), (262, 55), (290, 25), (262, 85), (310, 72), (330, 20), (345, 0), (378, 0), (352, 45), (420, 30), (450, 12), (545, 28), (560, 38), (600, 25), (640, 0), (665, 0), (600, 45), (595, 58), (700, 52), (700, 66), (590, 62), (520, 95), (440, 130), (330, 142), (270, 150), (200, 205), (130, 270), (95, 340), (78, 420), (90, 560), (0, 560), (0, 250), (20, 220), (0, 180)],
+            [(452, 272), (480, 272), (474, 330), (470, 430), (453, 430)]],
+        "plantas": [
+            {"contorno": [(0, 0), (1421, 0), (1413, 84), (1137, 123), (952, 215), (768, 264), (676, 207), (399, 146), (184, 192), (108, 246), (0, 276)], "pe": (92, 230), "peso": 0.4, "fase": 0.1},
+            {"contorno": [(138, 200), (369, 184), (461, 300), (445, 384), (307, 438), (154, 399), (92, 307)], "pe": (192, 522), "peso": 0.28, "fase": 0.4},
+            {"contorno": [(369, 166), (591, 154), (602, 269), (507, 361), (384, 307)], "pe": (465, 238), "peso": 0.45, "fase": 0.7},
+            {"contorno": [(530, 341), (642, 341), (642, 433), (530, 433)], "pe": (581, 392), "peso": 0.3, "fase": 0.2},
+        ],
+    },
+    "torre_tarde": {
+        "dia": "torre_vertice_exterior_tarde",
+        "ceu": [(0, 0), (1536, 0), (1536, 330), (1459, 369), (1336, 276), (1275, 369), (1075, 445), (860, 507), (860, 169), (845, 92), (768, 12), (645, 61), (507, 138), (507, 507), (307, 399), (246, 307), (154, 230), (0, 230)],
+        "plantas": [
+            {"contorno": [(0, 0), (584, 0), (576, 38), (445, 138), (353, 261), (154, 292), (92, 445), (31, 461), (0, 461)], "pe": (46, 92), "peso": 0.5, "fase": 0.1, "junto": True},
+            {"contorno": [(146, 599), (246, 522), (369, 530), (476, 630), (468, 707), (353, 737), (161, 722)], "pe": (315, 837), "peso": 0.4, "fase": 0.4},
+            {"contorno": [(845, 599), (922, 499), (1075, 492), (1160, 584), (1152, 684), (983, 714), (852, 645)], "pe": (1025, 837), "peso": 0.4, "fase": 0.65},
+            {"contorno": [(1283, 499), (1467, 492), (1467, 591), (1290, 599)], "pe": (1378, 730), "peso": 0.45, "fase": 0.2},
+            {"contorno": [(1201, 627), (1336, 627), (1336, 710), (1201, 710)], "pe": (1278, 776), "peso": 0.35, "fase": 0.8},
+            {"contorno": [(1452, 515), (1536, 476), (1536, 653), (1452, 633)], "pe": (1559, 722), "peso": 0.3, "fase": 0.5},
+        ],
+    },
+    "saude_tarde": {
+        "dia": "empresa_exterior_tarde",
+        "ceu": [(0, 0), (1536, 0), (1536, 445), (1306, 384), (1283, 276), (1137, 138), (1044, 138), (660, 115), (614, 177), (461, 108), (307, 115), (300, 415), (154, 399), (0, 307)],
+        "plantas": [
+            {"contorno": [(0, 0), (553, 0), (545, 43), (330, 69), (200, 61), (92, 115), (77, 177), (0, 177)], "pe": (0, 31), "peso": 0.5, "fase": 0.1, "junto": True},
+            {"contorno": [(0, 177), (77, 177), (92, 115), (200, 61), (261, 84), (300, 169), (300, 261), (230, 315), (92, 300), (0, 284)], "pe": (131, 253), "peso": 0.5, "fase": 0.4},
+            {"contorno": [(1152, 23), (1275, 0), (1536, 0), (1536, 207), (1444, 238), (1229, 238), (1152, 108)], "pe": (1409, 161), "peso": 0.5, "fase": 0.65},
+            {"contorno": [(412, 361), (591, 356), (596, 484), (412, 484)], "pe": (504, 473), "peso": 0.42, "fase": 0.2, "matiz": 28},
+            {"contorno": [(802, 338), (1011, 332), (1011, 473), (802, 479)], "pe": (912, 461), "peso": 0.42, "fase": 0.8, "matiz": 28},
+            {"contorno": [(1421, 280), (1536, 273), (1536, 445), (1425, 438)], "pe": (1498, 461), "peso": 0.35, "fase": 0.5},
+            {"contorno": [(0, 315), (92, 307), (207, 369), (197, 461), (92, 479), (0, 468)], "pe": (15, 660), "peso": 0.3, "fase": 0.3},
+        ],
+    },
 }
+# À tarde é o mesmo prédio, com as folhas noutra posição e as nuvens rosadas do casarão.
+LUGARES["casarao_tarde"] = {**LUGARES["casarao"], "dia": "casarao_exterior_tarde", "noite": None, "rosada": True}
+for _nome in ("praca", "orla", "aterro"):
+    LUGARES[_nome + "_tarde"] = {**LUGARES[_nome], "dia": LUGARES[_nome]["dia"].rsplit("_", 1)[0] + "_tarde", "noite": None, "rosada": True}
+LUGARES["orla_tarde"]["nuvens"] = [[(610, 355), (700, 355), (700, 385), (610, 385)]]
+LUGARES["instituto_tarde"] = {**LUGARES["instituto"], "dia": "fachada_instituto_tarde", "noite": None, "rosada": True}
 
 
 def le(nome):
@@ -51,28 +219,51 @@ def macia(m, raio=1.1):
     return cv2.GaussianBlur(m, (0, 0), raio)
 
 
-def ceu(arte, contorno):
+def ceu(arte, contorno, so_azul=(), rosada=False, nuvens=()):
     """Azul, ou claro sem cor: nuvem. Só o que fica ligado ao azul."""
     h, s, v = cv2.split(cv2.cvtColor(arte, cv2.COLOR_BGR2HSV))
     b, g, r = (c.astype(int) for c in cv2.split(arte))
     azul = (h > 92) & (h < 125) & (s > 28) & (v > 200) & (b > r + 14)
     nuvem = (s < 60) & (v > 205) & (b >= r - 4)
-    m = ((azul | nuvem) & (area(contorno) > 0)).astype(np.uint8)
+    if rosada:
+        nuvem |= (s < 90) & (v > 170) & (b > r - 70)
+    for pontos in so_azul:
+        nuvem &= area(pontos) == 0
+    # O contorno só diz onde começar: dali o céu vai pelo azul até encostar no telhado,
+    # senão a nuvem acaba numa linha reta antes do prédio.
+    perto = cv2.dilate(area(contorno), np.ones((181, 181), np.uint8)) > 0
+    m = ((azul & (b > r + 24) & perto) | ((azul | nuvem) & (area(contorno) > 0))).astype(np.uint8)
     n, rotulos = cv2.connectedComponents(m)
-    com_azul = np.bincount(rotulos[azul & (m > 0)], minlength=n) > 12
+    com_azul = np.bincount(rotulos[azul & (area(contorno) > 0)], minlength=n) > 12
     com_azul[0] = False
-    return com_azul[rotulos].astype(np.uint8) * 255
+    m = com_azul[rotulos].astype(np.uint8)
+    # Ponta de nuvem mais rosada que azul: ilha clara, pequena e cercada de céu.
+    n, rotulos, dados, _ = cv2.connectedComponentsWithStats(1 - m)
+    for i in np.nonzero(dados[:, cv2.CC_STAT_AREA] < 900)[0]:
+        ilha = rotulos == i
+        if np.median(v[ilha]) > 165 and np.median(s[ilha]) < 90 and np.median(g[ilha] - np.maximum(r, b)[ilha]) <= 0:
+            m[ilha] = 1
+    # A que encosta no morro não é ilha: vem marcada.
+    for pontos in nuvens:
+        m[(area(pontos) > 0) & (v > 165) & (s < 90) & (g <= np.maximum(r, b))] = 1
+    return m * 255
 
 
-def folhagem(arte, planta, m_ceu):
-    dentro = area(planta["contorno"]) > 0
+def folhagem(arte, planta, m_ceu, tronco):
+    dentro = (area(planta["contorno"]) > 0) & (tronco == 0)
     h, s, v = cv2.split(cv2.cvtColor(arte, cv2.COLOR_BGR2HSV))
     b, g, r = (c.astype(int) for c in cv2.split(arte))
-    cor = (h > 19) & (h < 92) & (s > 62) & (g > b + 12)
+    cor = (h > planta.get("matiz", 19)) & (h < planta.get("matiz_fim", 92)) & (s > 62) & (g > b + 12)
+    if planta.get("sombra"):
+        cor |= (h > 34) & (h < 108) & (s > 40) & (v < 175)
     if planta.get("flor"):
         cor |= ((h > 145) | (h < 9)) & (s > 45) & (v > 110) & (r > g + 25)
     m = (cor & dentro & (m_ceu == 0)).astype(np.uint8) * 255
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    # Casca com manchas verdes não é folha, e galho fino no meio da copa vai com ela.
+    fixo = np.where((m == 0) & (m_ceu == 0), 255, 0).astype(np.uint8)
+    copa = macia(m, 5).astype(float) / np.maximum(1, macia(m, 5).astype(float) + macia(fixo, 5))
+    m = np.where(((m > 0) & (copa > .35)) | ((fixo > 0) & dentro & (copa > .75)), 255, 0).astype(np.uint8)
     # O contorno escuro da folha faz parte dela.
     m = cv2.dilate(m, np.ones((3, 3), np.uint8)) & np.where(dentro & (m_ceu == 0), 255, 0).astype(np.uint8)
     n, rotulos, dados, _ = cv2.connectedComponentsWithStats(m)
@@ -138,10 +329,14 @@ def do_cafe():
 
 def lugar(nome):
     regra = LUGARES[nome]
-    dia, noite = le(regra["dia"]), le(regra["noite"])
+    dia = le(regra["dia"])
     zero = np.zeros((A, L), np.uint8)
-    m_ceu = ceu(dia, regra["ceu"])
-    mascaras = [folhagem(dia, p, m_ceu) for p in regra["plantas"]]
+    m_ceu = ceu(dia, regra["ceu"], regra.get("so_azul", ()), regra.get("rosada"), regra.get("nuvens", ()))
+    tronco = np.maximum.reduce([area(t) for t in regra.get("tronco", ())] or [zero])
+    # Tronco claro ao sol passa por nuvem: ali só o azul é céu.
+    m_ceu[(tronco > 0) & (dia[..., 0].astype(int) < dia[..., 2].astype(int) + 24)] = 0
+    verde = folhagem(dia, {"contorno": [(0, 0), (L, 0), (L, A), (0, A)], "flor": True}, m_ceu, zero)
+    mascaras = [folhagem(dia, p, m_ceu, tronco) for p in regra["plantas"]]
     longe, junto = zero.copy(), zero.copy()
     peso, fase, dona = np.zeros((A, L)), np.zeros((A, L)), np.full((A, L), 1e9)
     y, x = np.mgrid[0:A, 0:L]
@@ -152,31 +347,50 @@ def lugar(nome):
         d = cv2.distanceTransform(255 - m, cv2.DIST_L2, 5)
         dist = np.hypot(x - p["pe"][0], y - p["pe"][1])
         ponta = dist[m > 0].max()
+        # Onde o contorno corta uma planta pelo meio, os dois lados têm de estar parados.
+        corte = m & cv2.dilate(np.where(area(p["contorno"]) > 0, 0, verde).astype(np.uint8), np.ones((5, 5), np.uint8))
+        solta = np.clip(cv2.distanceTransform(255 - corte, cv2.DIST_L2, 5) / 30, 0, 1)
         meu = d < np.minimum(dona, 26)
-        peso = np.where(meu, p["peso"] * np.clip(dist / ponta, 0, 1.05) * np.clip((26 - d) / 12, 0, 1), peso)
+        peso = np.where(meu, p["peso"] * np.clip(dist / ponta, 0, 1.05) * np.clip((26 - d) / 12, 0, 1) * solta, peso)
         # A fase corre um pouco dentro da copa, para os galhos não irem todos juntos.
         fase = np.where(d < dona, p["fase"] + .12 * np.sin(x * .011) * np.sin(y * .013 + p["fase"] * 9), fase)
         dona = np.minimum(dona, d)
     pequeno = lambda m, modo=cv2.INTER_AREA: cv2.resize(m, (L // 4, A // 4), interpolation=modo)
     toda = cv2.max(longe, junto)
     # Atrás de folha contra o céu há céu.
-    perto_do_ceu = cv2.dilate(m_ceu, np.ones((41, 41), np.uint8)) & cv2.dilate(toda, np.ones((5, 5), np.uint8)) & area(regra["ceu"])
+    # A beirada escura entre a folha e o céu também; tronco ou folha que ficou parada, não.
+    um = np.ones((5, 5), np.uint8)
+    parado = np.where((toda == 0) & (m_ceu == 0), 255, 0).astype(np.uint8)
+    largo = cv2.dilate(cv2.morphologyEx(parado, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)) | (verde & parado), um)
+    beira = toda | (cv2.dilate(toda, um) & cv2.dilate(m_ceu, um) & ~largo)
+    longe_de = lambda m: cv2.distanceTransform(255 - m, cv2.DIST_L2, 5)
+    # Encostada no tronco ou em folha parada, o que aparece atrás é o vizinho pintado, não um risco de céu.
+    perto_do_ceu = np.where(longe_de(m_ceu) < np.minimum(20, longe_de(largo)), beira & area(regra["ceu"]), 0).astype(np.uint8)
     azul = cv2.max(m_ceu, perto_do_ceu)
     grava(nome + "_camadas", macia(longe), macia(azul, .9), macia(junto))
     p8 = np.round(suave(pequeno(peso) * 255, pequeno(toda) > 100)).astype(np.uint8)
     f8 = np.round(np.clip(pequeno(cv2.GaussianBlur(fase, (0, 0), 10)), 0, .92) * 255).astype(np.uint8)
     grava(nome + "_vento", p8, f8, pequeno(cv2.dilate(toda, np.ones((5, 5), np.uint8))))
-    for hora, arte in (("dia", dia), ("noite", noite)):
+    for hora, arte in (("_dia", dia), ("_noite", le(regra["noite"]))) if regra.get("noite") else (("", dia),):
         b, g, r = cv2.split(sem_planta(arte, toda))
-        grava("%s_tras_%s" % (nome, hora), r, g, b, 82)
+        grava("%s_tras%s" % (nome, hora), r, g, b, 82)
         b, g, r = cv2.split(sem_nuvem(arte, m_ceu))
-        grava("%s_ceu_%s" % (nome, hora), r, g, b)
+        grava("%s_ceu%s" % (nome, hora), r, g, b)
     meio = lambda m: cv2.resize(m, (L // 2, A // 2), interpolation=cv2.INTER_AREA)
     vidro, toldo = do_cafe() if nome == "cafe" else (zero, zero)
+    if "mar" in regra:
+        h, s, v = cv2.split(cv2.cvtColor(dia, cv2.COLOR_BGR2HSV))
+        vidro = np.where((h > 82) & (h < 120) & (s > 50) & (area(regra["mar"]) > 0), 255, 0).astype(np.uint8)
     # O toldo ondula: a fase corre ao longo dele, uma volta só.
     onda = np.round(np.tile(np.linspace(.04, .90, L), (A, 1)) * 255).astype(np.uint8)
-    grava(nome + "_longe", meio((toldo * .16).astype(np.uint8)), meio(onda), np.full((A // 2, L // 2), 255, np.uint8))
-    grava(nome + "_luzes", meio(vidro), meio(zero), meio(zero), 90)
+    balanco = toldo * .16
+    for (x0, y0), (x1, y1) in regra.get("panos", ()):
+        pano = np.where((x > x0) & (x < x1) & (y > y0) & (y < y1), (y - y0) / (y1 - y0), 0.)
+        balanco = np.maximum(balanco, cv2.GaussianBlur(pano, (0, 0), 3) * 50)
+        onda[y0 - 12:y1 + 12, x0 - 12:x1 + 12] = 247
+    grava(nome + "_longe", meio(balanco.astype(np.uint8)), meio(onda), np.full((A // 2, L // 2), 255, np.uint8))
+    if not nome.endswith("_tarde"):
+        grava(nome + "_luzes", meio(vidro), meio(zero), meio(zero), 90)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,320 @@
+# movimento_interiores.rpy
+# -------------------------------
+# INTERIORES QUE SE MEXEM: vapor, árvore atrás do vidro, sol na mesa
+# -------------------------------
+# A arte fica parada. Por cima dela entram só os quadros de RW_VIVOS (data/movimento_ambientes.rpy), presos
+# ao mesmo desenho: a câmera leva os dois juntos. Param com as mesmas pausas dos lugares de fora.
+#
+# Uso: rw_vivo(arquivo). Sem entrada em RW_VIVOS, com o movimento desligado ou se algo falhar,
+# aparece a imagem de sempre.
+init python:
+    class RwVivo(renpy.Displayable):
+        nosave = ["modelos", "atraso", "falhou", "ligado", "nasceu", "folga"]
+        modelos = ligado = None
+        falhou = chegando = vista = False
+        atraso = desde = 0.0
+        # Segundos entre um desenho e outro. Zero acompanha a tela.
+        cada = 0.0
+        # O que acontece uma vez só (confete, palmeira que passa) para de ser redesenhado depois de "ate" segundos.
+        ate = property(lambda self: max(e[3].get("ate", 1e9) for e in RW_VIVOS[self.arquivo]))
+        nasceu = None
+
+        def __init__(self, arquivo, parado=None, **properties):
+            super(RwVivo, self).__init__(**properties)
+            self.arquivo = arquivo
+            self.parado = parado or (bg_cobrir(arquivo) if arquivo.startswith("images/bg/") else Image(arquivo))
+
+        def _equals(self, outro):
+            return type(self) is type(outro) and self.arquivo == outro.arquivo
+
+        def para_camera(self):
+            pass
+
+        def programas(self):
+            return ["rw.vivo_" + efeito[0] for efeito in RW_VIVOS[self.arquivo]]
+
+        def figuras(self):
+            return [f for efeito in RW_VIVOS[self.arquivo] for f in efeito[2]]
+
+        def visit(self):
+            return [self.parado] + ([Image(f) for f in self.figuras()] if im_animacoes_ligadas() else [])
+
+        def per_interact(self):
+            # Fundo e móvel da frente podem estar vivos ao mesmo tempo: cada um recomeça depois da pausa.
+            self.folga = 3
+            renpy.redraw(self, 0)
+
+        def render(self, width, height, st, at):
+            if st + self.atraso < rw_movimento_marco[0]:
+                self.atraso = rw_movimento_marco[0] - st
+            agora = RW_RELOGIO.agora = st + self.atraso
+            tempo = rw_movimento_tempo(agora)
+            self.desde = st
+            if self.nasceu is None:
+                self.nasceu = renpy.display.core.get_time()
+            self.ligado = tempo is not None
+            base = renpy.render(self.parado, width, height, st, at)
+            if not self.ligado or self.falhou:
+                return base
+            largura, altura = base.get_size()
+            rv = renpy.Render(largura, altura)
+            rv.blit(base, (0, 0))
+            try:
+                if not all([rw_movimento_programa(nome) for nome in self.programas()]):
+                    raise Exception("programa recusado")
+                self.poe(rv, largura / 1600.0, tempo)
+            except Exception as erro:
+                self.falhou = True
+                renpy.display.log.write("Movimento de %s: %r", self.arquivo, erro)
+                return base
+            if st < self.ate and not (rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA):
+                rw_movimento_pede(self, self.cada)
+            return rv
+
+        def poe(self, rv, escala, tempo):
+            """As medidas dos efeitos são pixels dos esboços, 1600x900."""
+            if self.modelos is None:
+                self.modelos = []
+                for nome, onde, figuras, valores in RW_VIVOS[self.arquivo]:
+                    x, y, w, h = [n * escala for n in onde]
+                    modelo = Model(size=(int(w), int(h))).shader("rw.vivo_" + nome)
+                    for figura in figuras:
+                        modelo.texture(Image(figura))
+                    modelo.uniform("u_rw_onde", tuple(float(n) for n in onde))
+                    for chave, valor in valores.items():
+                        if chave not in ("ate", "gestos"):
+                            modelo.uniform("u_rw_" + chave, valor)
+                    self.modelos.append((modelo, int(x), int(y), int(w), int(h), valores.get("gestos")))
+            for modelo, x, y, w, h, gestos in self.modelos:
+                if gestos:
+                    modelo.uniform("u_rw_gesto", tuple(rw_gesto_desde(g, self.nasceu) for g in gestos))
+                # O ruído do vapor não fecha ciclo: recomeça uma vez por hora, e não a cada dez minutos.
+                modelo.uniform("u_rw_tempo", tempo % 3600)
+                modelo.uniform("u_rw_desde", self.desde)
+                rv.blit(modelo.render(w, h, 0, 0), (x, y))
+
+    def rw_vivo(arquivo):
+        return RwVivo(arquivo) if arquivo in RW_VIVOS else Image(arquivo)
+
+    RW_VIVO_VARIAVEIS = """
+        uniform sampler2D tex0;
+        uniform sampler2D tex1;
+        uniform sampler2D tex2;
+        uniform float u_rw_tempo;
+        uniform vec4 u_rw_onde;
+        uniform vec4 u_rw_boca;
+        uniform vec3 u_rw_vapor;
+        uniform vec3 u_rw_cor;
+        uniform float u_rw_noite;
+        uniform float u_rw_desde;
+        uniform vec2 u_rw_corte;
+        uniform vec2 u_rw_pano;
+        uniform vec2 u_rw_gesto;
+        uniform vec2 u_model_size;
+        attribute vec4 a_position;
+        varying vec2 v_tex_coord;
+    """
+    RW_VIVO_FUNCOES = """
+        float rw_vento1(float x, float t) {
+            float a = t * 0.62 - x * 0.0021;
+            return clamp(0.46 + 0.36 * sin(a) + 0.24 * sin(a * 2.3 + 1.0), 0.05, 2.0);
+        }
+        float rw_grao(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+        float rw_mancha(vec2 p) {
+            vec2 i = floor(p), f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(rw_grao(i), rw_grao(i + vec2(1.0, 0.0)), f.x), mix(rw_grao(i + vec2(0.0, 1.0)), rw_grao(i + vec2(1.0, 1.0)), f.x), f.y);
+        }
+        float rw_nuvem(vec2 p) { return rw_mancha(p) * 0.55 + rw_mancha(p * 2.03 + 7.1) * 0.28 + rw_mancha(p * 4.1 + 3.7) * 0.17; }
+        // boca: centro, meia largura e altura. vapor: força, semente, e quanto a força oscila com a máquina.
+        float rw_vapor(vec2 p, vec4 boca, vec3 v, float t0) {
+            float h = (boca.y - p.y) / boca.w, x = (p.x - boca.x) / boca.z, k = v.y;
+            if (h < -0.05 || h > 1.25 || abs(x) > 4.6) return 0.0;
+            h = max(h, 0.0);
+            float t = t0 + k * 13.0, w = mod(t0 + 2.0, 8.5);
+            float jato = smoothstep(0.0, 0.5, w) * (1.0 - smoothstep(3.2, 5.2, w));
+            x -= (rw_nuvem(vec2(k, h * 1.7 - t * 0.34)) - 0.5) * 3.6 * h + (rw_nuvem(vec2(k + 9.0, h * 4.4 - t * 0.62)) - 0.5) * 1.5 * h
+                + 0.55 * h * h * (rw_vento1(boca.x, t0) - 0.4);
+            float e = exp(-pow(abs(x) / mix(0.80, 1.75, h), 2.4) * 1.5);
+            vec2 q = vec2(x * 1.05 + k * 3.0, h * 2.5 - t * 0.55);
+            q += (vec2(rw_nuvem(q * 1.3 + t * 0.10), rw_nuvem(q * 1.3 + 5.2)) - 0.5) * 1.5;
+            float a = rw_nuvem(q), fio = pow(1.0 - abs(2.0 * rw_nuvem(q * vec2(1.5, 0.62) + 11.0) - 1.0), 4.0);
+            float d = smoothstep(0.26, 0.70, a) * 0.80 + fio * 0.70 * smoothstep(0.0, 0.16, h) + 0.30 * exp(-h * 16.0) * smoothstep(0.25, 0.6, a);
+            return clamp(d * e * smoothstep(0.0, 0.035, h) * (1.0 - smoothstep(0.34, 1.12, h + (a - 0.5) * 0.5)) * (v.x + v.z * jato), 0.0, 1.0);
+        }
+        // Daqui para baixo, as oito cenas da rodada 4. n vai de 0 a 1 no quadro; corte = faixa da arte que o jogo mostra.
+        vec2 rw_na_arte(vec2 n, vec2 corte) { return vec2(n.x, corte.x + n.y * corte.y); }
+        float rw_brisa(float t) { return 0.4 + 0.6 * smoothstep(-0.4, 1.0, sin(t * 0.42) + 0.4 * sin(t * 0.17 + 1.0)); }
+        vec2 rw_folha(vec2 n, float t) {
+            float f = n.x * 8.0 + n.y * 5.0;
+            return rw_brisa(t) * vec2(sin(t * 1.15 + f) + 0.45 * sin(t * 2.7 + f * 2.3), 0.45 * sin(t * 1.5 + f * 1.4));
+        }
+        // Gota que desce, para e deixa um fio. xy = desvio da imagem, z = brilho.
+        vec3 rw_gota(vec2 n, float quantas, float anda, float t) {
+            vec2 q = vec2(n.x * 1.78 * quantas, n.y);
+            float r = rw_grao(vec2(floor(q.x) + quantas, 3.1)), s = t * anda * (0.5 + r) + r * 7.0;
+            float y = fract(s + 0.06 * sin(s * 18.0 + r * 9.0)) * 1.25 - 0.1;
+            float x = fract(q.x) - 0.5 - (r - 0.5) * 0.55 - 0.09 * sin(n.y * 34.0 + r * 20.0) * step(n.y, y);
+            vec2 d = vec2(x / quantas, n.y - y);
+            float raio = 0.0075 + 0.004 * rw_grao(vec2(floor(q.x), 8.3));
+            float g = 1.0 - smoothstep(raio * 0.35, raio, length(d * vec2(1.0, 0.72)));
+            float fio = (1.0 - smoothstep(0.0, raio * 0.45, abs(d.x))) * smoothstep(y - 0.30, y, n.y) * step(n.y, y) * 0.55;
+            float k = step(0.35, rw_grao(vec2(floor(q.x) * 1.7, floor(s))));
+            return vec3(d * g * -3.2 + vec2(d.x * fio * -1.5, 0.0), g * 0.34 * (1.0 - smoothstep(-raio * 0.7, 0.0, d.y + d.x)) + fio * 0.13) * k;
+        }
+    """
+    # Todos devolvem cor já multiplicada pela transparência.
+    RW_VIVO_EFEITOS = {
+        "vapor": "float f = rw_vapor(p, u_rw_boca, u_rw_vapor, u_rw_tempo); gl_FragColor = vec4(u_rw_cor, 1.0) * f;",
+        # Três fios finos, do esboço da Copa.
+        "fio": """
+            float h = u_rw_boca.y - p.y, u = h / u_rw_boca.w, s = 0.0;
+            if (h > -3.0 && u < 1.0) {
+                for (int i = 0; i < 3; i++) {
+                    float k = float(i), x = (k - 1.0) * u_rw_boca.z * (1.0 - u * 0.6) + sin(h * 0.030 - u_rw_tempo * 1.15 + k * 2.1) * (3.0 + 20.0 * u)
+                        + sin(h * 0.071 - u_rw_tempo * 1.9 + k * 4.0) * (1.0 + 5.0 * u), l = 3.4 + 13.0 * u;
+                    s += exp(-pow((p.x - u_rw_boca.x - x) / l, 2.0)) * (0.55 + 0.45 * sin(h * 0.052 - u_rw_tempo * 2.2 + k * 1.7)) * (k > 0.5 && k < 1.5 ? 1.0 : 0.6);
+                }
+                s *= smoothstep(-3.0, 9.0, h) * pow(1.0 - u, 1.6);
+            }
+            gl_FragColor = vec4(u_rw_cor, 1.0) * clamp(s * 0.8, 0.0, 0.62);""",
+        "figura": "gl_FragColor = texture2D(tex0, v_tex_coord);",
+        # A copa balança atrás do caixilho. tex0 = a rua inteira, sem a janela; tex1 = vidro e quanto cada ponto balança.
+        "janela": """
+            vec2 m = texture2D(tex1, v_tex_coord).rg;
+            float g = rw_vento1(p.x, u_rw_tempo), k = m.g * 8.0;
+            vec2 d = vec2(0.45 * g + (0.35 + 0.55 * g) * sin(u_rw_tempo * 1.35 + p.y * 0.007 + p.x * 0.004), (0.12 + 0.3 * g) * sin(u_rw_tempo * 1.75 + p.x * 0.016)) * k;
+            d += vec2(sin(u_rw_tempo * 4.1 + p.y * 0.13 + p.x * 0.05), cos(u_rw_tempo * 3.7 + p.x * 0.15)) * 0.16 * (0.4 + g) * k;
+            vec2 u = (p - d - u_rw_onde.xy) / u_rw_onde.zw;
+            vec3 c = texture2D(tex0, vec2(u.x, abs(u.y))).rgb;
+            c *= 1.0 + (1.0 - 0.4 * u_rw_noite) * min(m.g * 1.6, 1.0) * g * 0.10 * sin(p.x * 0.05 - u_rw_tempo * 2.3 + p.y * 0.03);
+            gl_FragColor = vec4(c, 1.0) * m.r;""",
+        # As manchas de sol andam com a copa. tex0 = a própria imagem; tex1 = claridade do sol e onde ela vale.
+        "sol": """
+            float g = rw_vento1(p.x, u_rw_tempo);
+            vec2 o = vec2(7.0 * sin(u_rw_tempo * 1.1 + p.x * 0.004) + 5.0 * g, 4.0 * sin(u_rw_tempo * 0.9 + p.x * 0.007));
+            vec2 s = texture2D(tex1, v_tex_coord).rg;
+            float r = clamp(texture2D(tex1, v_tex_coord - o / u_rw_onde.zw).r / max(s.r, 0.2), 0.55, 1.7);
+            vec4 c = texture2D(tex0, rw_na_arte(p / vec2(1600.0, 900.0), u_rw_corte));
+            gl_FragColor = vec4(min(c.rgb * r, vec3(c.a)), c.a) * s.g;""",
+        # Nos cinco abaixo, tex0 = a própria arte e tex1 = a máscara do esboço (tools/movimento/vivos.py).
+        # pano: quanto a folha e o tecido andam.
+        "copa": """
+            vec2 n = p / vec2(1600.0, 900.0);
+            vec3 m = texture2D(tex1, n).rgb;
+            vec2 o = m.r * rw_folha(n, u_rw_tempo) * u_rw_pano.x + vec2(m.g * rw_brisa(u_rw_tempo) * sin(u_rw_tempo * 0.9 + n.y * 5.0) * u_rw_pano.y, 0.0);
+            gl_FragColor = vec4(texture2D(tex0, rw_na_arte(n - o, u_rw_corte)).rgb, 1.0) * smoothstep(0.0, 0.04, max(m.r, m.g));""",
+        # Varal de lâmpadas, plantas e o reflexo da cidade na água.
+        "terraco": """
+            vec2 n = p / vec2(1600.0, 900.0);
+            vec3 m = texture2D(tex1, n).rgb;
+            float t = u_rw_tempo, k = floor(n.x * 23.0), alto = step(n.y, 0.3) * step(0.2, n.x);
+            vec2 o = m.r * rw_folha(n, t) * mix(0.0023, 0.0016, alto);
+            o.y += m.r * alto * rw_brisa(t) * 0.0035 * sin(t * 0.9 + n.x * 5.0);
+            o.x += m.g * (1.0 - smoothstep(0.515, 0.527, n.y)) * (sin(n.y * 420.0 + t * 1.8) + 0.6 * sin(n.y * 190.0 - t * 1.1)) * 0.0014;
+            vec3 c = texture2D(tex0, rw_na_arte(n - o, u_rw_corte)).rgb;
+            c *= 1.0 + m.g * smoothstep(0.0, 0.25, c.b - c.r * 0.6) * 0.30 * sin(n.x * 150.0 + t * 1.4 + 3.0 * sin(n.y * 120.0 - t * 0.9));
+            c += m.b * vec3(0.30, 0.19, 0.05) * (0.15 + 0.5 * sin(t * (0.6 + rw_grao(vec2(k, 1.0))) + rw_grao(vec2(k, 2.0)) * 9.0));
+            gl_FragColor = vec4(c, 1.0) * smoothstep(0.0, 0.04, max(m.r, max(m.g, m.b)));""",
+        # As luzes acendem do rack mais perto para o do fundo e depois piscam cada uma no seu tempo.
+        "servidores": """
+            vec2 n = p / vec2(1600.0, 900.0);
+            float m = texture2D(tex1, n).b, dela = step(0.148, n.x) * step(n.x, 0.212);
+            vec2 q = floor(n * vec2(120.0, 68.0));
+            float r = rw_grao(q), on = mix(step(0.28, fract(r * 7.0 + u_rw_tempo * (0.18 + r * 0.5))), 0.5 + 0.5 * sin(u_rw_tempo * 1.25), dela);
+            float longe = 1.0 - abs(n.x - 0.5) * 2.0;
+            on *= smoothstep(0.0, 0.4, u_rw_desde - 0.4 - longe * 2.2 - 0.5 * step(0.5, n.x));
+            vec3 c = texture2D(tex0, rw_na_arte(n, u_rw_corte)).rgb;
+            c = mix(c * (0.25 + on * 1.15), vec3(1.0, 0.62, 0.14) * (0.35 + on * 0.9), dela);
+            gl_FragColor = vec4(c, 1.0) * m;""",
+        # Ônibus parado na chuva: quem anda é a água no vidro. O passageiro, o banco e o caixilho ficam de fora.
+        "chuva": """
+            vec2 n = p / vec2(1600.0, 900.0);
+            vec3 m = texture2D(tex1, n).rgb;
+            float t = u_rw_tempo, v = smoothstep(0.55, 0.95, m.g) * (1.0 - smoothstep(0.1, 0.5, m.r));
+            vec3 a = rw_gota(n, 11.0, 0.075, t) + rw_gota(n + vec2(0.37, 0.2), 17.0, 0.05, t) + rw_gota(n + vec2(0.11, 0.6), 24.0, 0.034, t) * 0.7;
+            vec3 c = texture2D(tex0, rw_na_arte(n - a.xy * v, u_rw_corte)).rgb;
+            c = c * (1.0 + m.b * 0.35 * sin(t * 0.8 + floor(n.x * 9.0) * 2.0)) + a.z * vec3(0.9, 0.95, 1.0);
+            gl_FragColor = vec4(c, 1.0) * v;""",
+        # Papel picado: cai uma vez, por trás de quem está na foto. tex0 = onde ele pode passar.
+        "confete": """
+            vec4 s = vec4(0.0);
+            for (int i = 0; i < 9; i++) {
+                float k = float(i), c = floor(p.x / 66.0) + mod(k, 3.0) - 1.0, j = floor(k / 3.0) + c * 7.0;
+                float r = rw_grao(vec2(c + 0.5, j + 0.5)), f = rw_grao(vec2(j, c)) * 6.28, y = -20.0 - fract(r * 13.0) * 700.0 + (170.0 + fract(r * 29.0) * 120.0) * u_rw_desde;
+                vec2 d = p - vec2((c + r) * 66.0 + sin(u_rw_desde * 2.0 + f) * 14.0, y);
+                float g = u_rw_desde * 2.0 + f, lado = 9.0 + fract(r * 7.0) * 8.0;
+                d = vec2(d.x * cos(g) + d.y * sin(g), d.y * cos(g) - d.x * sin(g));
+                vec2 meia = vec2(lado, lado * (abs(cos(u_rw_desde * 3.0 + f)) * 0.55 + 0.1)) * 0.5;
+                float a = clamp(meia.x - abs(d.x) + 0.5, 0.0, 1.0) * clamp(meia.y - abs(d.y) + 0.5, 0.0, 1.0), h = fract(r * 5.0) * 5.0;
+                vec3 cor = h < 1.0 ? vec3(0.96, 0.62, 0.78) : h < 2.0 ? vec3(0.47, 0.70, 0.96) : h < 3.0 ? vec3(1.0, 0.83, 0.37) : h < 4.0 ? vec3(1.0, 0.54, 0.36) : vec3(0.79, 0.95, 0.48);
+                s = mix(s, vec4(cor * 0.92, 1.0), a);
+            }
+            gl_FragColor = s * texture2D(tex0, v_tex_coord).r;""",
+        # Poeira na faixa de sol, no ar de quem olha.
+        "poeira": """
+            vec2 q = vec2(p.x, p.y + 5.0 * sin(u_rw_tempo * 0.5 + floor(p.x / 142.0)));
+            float linha = floor(q.y / 142.0), r0 = rw_grao(vec2(linha, 4.7)) ;
+            q.x -= u_rw_tempo * (4.0 + 7.0 * r0) - r0 * 900.0;
+            vec2 cel = vec2(mod(floor(q.x / 142.0), 97.0), linha), g = vec2(rw_grao(cel + 0.3), rw_grao(cel + 6.1));
+            float raio = 1.0 + 1.9 * fract(g.x * 9.0), a = 1.0 - smoothstep(raio * 0.6, raio * 1.3, length(q - (floor(q / 142.0) + 0.1 + 0.8 * g) * 142.0));
+            a *= max(0.0, sin((p.x + p.y * 1.7) / 170.0)) * (0.5 + 0.5 * sin(u_rw_tempo * 0.8 + g.y * 6.0));
+            gl_FragColor = vec4(1.0, 0.94, 0.78, 1.0) * a * u_rw_pano.x;""",
+        # Momentos de história (M03): cada um acontece uma vez. gesto = segundos desde que a cena o pediu, ou -1.
+        # A palmeira de perto sai devagar; o Pão de Açúcar fica. tex0 = o que havia atrás dela; tex1 = ela; tex2 = o vidro.
+        "palmeira": """
+            vec4 k = texture2D(tex1, v_tex_coord + vec2(0.0469 * smoothstep(0.3, 3.3, u_rw_desde), 0.0));
+            gl_FragColor = vec4(texture2D(tex0, v_tex_coord).rgb * (1.0 - k.a) + k.rgb, 1.0) * texture2D(tex2, v_tex_coord).r;""",
+        # Gota no piso molhado: dois anéis em perspectiva.
+        "gota": """
+            float r = length((p - u_rw_boca.xy) * vec2(1.0, 2.9)), a = 0.0;
+            for (int i = 0; i < 2; i++) {
+                float u = (u_rw_desde - 0.8 - float(i) * 0.35) / 1.6;
+                a += step(0.0, u) * step(u, 1.0) * (1.0 - u) * exp(-pow((r - mix(2.0, 26.0 - float(i) * 9.0, u)) / 1.7, 2.0));
+            }
+            gl_FragColor = vec4(0.80, 0.86, 0.95, 1.0) * a * 0.42;""",
+        # A festa perde luz enquanto a conversa baixa na mureta, e a ganha de volta.
+        "penumbra": "gl_FragColor = vec4(0.0, 0.0, 0.0, 0.16) * texture2D(tex0, v_tex_coord).r * smoothstep(0.0, 2.0, u_rw_gesto.x) * (1.0 - smoothstep(0.0, 1.0, u_rw_gesto.y));",
+        # O sol recua no piso. tex0 = onde ele bate.
+        "sol_recua": """
+            float s = texture2D(tex0, v_tex_coord).r, d = 12.0 * smoothstep(0.0, 1.0, u_rw_gesto.x);
+            gl_FragColor = vec4(0.10, 0.07, 0.16, 1.0) * 0.30 * clamp(s - texture2D(tex0, v_tex_coord - vec2(d, 0.0) / u_rw_onde.zw).r, 0.0, 1.0);""",
+        # O equipamento antigo da sala de servidores: dois LEDs que se revezam e o brilho das grades, que respira.
+        # gesto = "bateu": os dois piscam juntos três vezes.
+        "rack": """
+            float t = u_rw_tempo, junto = step(0.0, u_rw_gesto.x) * step(u_rw_gesto.x, 2.4), pisca = step(0.0, sin(u_rw_gesto.x * 7.85));
+            float a = 1.0 - smoothstep(6.0, 8.5, length(p - u_rw_boca.xy)), b = 1.0 - smoothstep(6.0, 8.5, length(p - u_rw_boca.zw));
+            float la = mix(step(0.0, sin(t * 1.7)), pisca, junto), lb = mix(step(0.0, -sin(t * 1.7)), pisca, junto);
+            float ha = exp(-pow(length(p - u_rw_boca.xy) / 15.0, 2.0)) * la, hb = exp(-pow(length(p - u_rw_boca.zw) / 15.0, 2.0)) * lb;
+            float quente = exp(-pow(length((p - vec2(1086.0, 378.0)) / vec2(62.0, 34.0)), 2.0)) + exp(-pow(length((p - vec2(1086.0, 698.0)) / vec2(56.0, 60.0)), 2.0));
+            gl_FragColor = vec4(0.13, 0.17, 0.11, 1.0) * 0.8 * (a * (1.0 - la) + b * (1.0 - lb))
+                + vec4(vec3(0.25, 0.55, 0.12) * (ha + hb) * (0.6 + junto * 0.5) + vec3(0.30, 0.16, 0.03) * quente * (0.5 + 0.5 * sin(t * 0.9)), 0.0);""",
+        # Fim de tarde: a claridade do céu anda devagar no vidro. tex0 = o vidro, sem os montantes.
+        "vidraca": """
+            float a = sin((p.x + p.y * 0.55) * 0.011 - u_rw_tempo * 0.24) * 0.5 + 0.5;
+            gl_FragColor = vec4(vec3(1.0, 0.80, 0.58) * 0.17 * pow(a, 5.0) * texture2D(tex0, v_tex_coord).r, 0.0);""",
+        # Um reflexo corre no vidro do celular.
+        "reflexo": """
+            float u = (u_rw_desde - 0.6) / 0.8, x = p.x - u_rw_boca.x + (p.y - u_rw_boca.y) * 0.35 - mix(-30.0, 30.0, u);
+            gl_FragColor = vec4(1.0) * 0.20 * exp(-pow(x / 16.0, 2.0)) * smoothstep(0.0, 0.2, u) * (1.0 - smoothstep(0.7, 1.0, u));""",
+    }
+    for _rw_efeito, _rw_corpo in RW_VIVO_EFEITOS.items():
+        renpy.register_shader("rw.vivo_" + _rw_efeito, private_uniforms=True, variables=RW_VIVO_VARIAVEIS, vertex_200="""
+            // Pela posição: efeito sem imagem própria não recebe coordenada de textura.
+            v_tex_coord = a_position.xy / u_model_size;
+        """, fragment_functions=RW_VIVO_FUNCOES, fragment_300="""
+            vec2 p = u_rw_onde.xy + v_tex_coord * u_rw_onde.zw;
+        """ + _rw_corpo)
+
+# Depois de todas as imagens do jogo: o nome continua o mesmo e nenhuma cena muda.
+init 900 python:
+    for _rw_nome, _rw_arquivo in RW_VIVOS_FUNDOS.items():
+        # Parada, é a imagem que já estava com esse nome. As da cidade passeavam pelo quadro: ficam na ilustração.
+        renpy.image("bg " + _rw_nome, RwVivo(_rw_arquivo,
+            None if _rw_nome.startswith("cidade_") else renpy.get_registered_image("bg " + _rw_nome)))
+    for _rw_rota in ("saude", "startup", "corporativo"):
+        _rw_nome = "final_equipe_" + _rw_rota
+        renpy.image("cg_" + _rw_nome, RwVivo(CGS[_rw_nome]["arquivo"], cg_cobrir(CGS[_rw_nome]["arquivo"])))
+    renpy.image("cg_j1_chuva", RwVivo(CGS["j1_chuva"]["arquivo"], cg_cobrir(CGS["j1_chuva"]["arquivo"])))
+    renpy.image("cg_detalhe_celular", RwVivo("images/cgs/st_vinicius_palco.png",
+        Transform("images/cgs/st_vinicius_palco.png", crop=(826, 303, 543, 305), xysize=(1920, 1080))))

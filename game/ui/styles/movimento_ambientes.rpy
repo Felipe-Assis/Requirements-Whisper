@@ -12,11 +12,12 @@
 # quadro final. Quem já viu fica em persistent.rw_chegadas, por lugar. A tela que a acompanha
 # pergunta a rw_chegada_andando() e rw_chegada_vista(), e é refeita quando a câmera para.
 #
-# Parar e seguir: rw_movimento_parar("motivo") e rw_movimento_seguir("motivo"). O menu de
-# escolhas já para sozinho (RW_MOVIMENTO_TELAS).
+# Parar e seguir: rw_movimento_parar("motivo") e rw_movimento_seguir("motivo"). As telas
+# de RW_MOVIMENTO_TELAS já param sozinhas.
 
 # Telas que param o lugar enquanto estão abertas.
-define RW_MOVIMENTO_TELAS = ("choice",)
+define RW_MOVIMENTO_TELAS = ("choice", "chat_with_backend", "escrita_input", "escrita_revisao", "escrita_exemplo",
+    "planejamento_quadro", "aprendizagem_oficina_orientacao", "glossario_termo")
 
 default persistent.rw_chegadas = set()
 
@@ -32,12 +33,19 @@ init python:
     RW_RELOGIO = RwRelogio()
 
     def rw_movimento_ativo():
-        for item in renpy.game.context().scene_lists.layers["master"]:
-            fundo = item.displayable
-            while isinstance(fundo, renpy.display.motion.Transform):
-                fundo = fundo.child
-            if isinstance(fundo, RwAmbiente):
-                return fundo
+        """O lugar vivo da cena, de fora (RwAmbiente) ou de dentro (RwVivo), também sob a câmera 2.5D."""
+        for camada in ("master", "meio"):
+            for item in renpy.game.context().scene_lists.layers[camada]:
+                fundo = item.displayable
+                while isinstance(fundo, (renpy.display.motion.Transform, renpy.display.layout.Container, renpy.display.image.ImageReference)):
+                    if isinstance(fundo, renpy.display.image.ImageReference):
+                        fundo = fundo.target or (fundo.find_target() and fundo.target)
+                    elif isinstance(fundo, renpy.display.motion.Transform):
+                        fundo = fundo.child
+                    else:
+                        fundo = (fundo.children or [None])[0]
+                if isinstance(fundo, (RwAmbiente, RwVivo)):
+                    return fundo
         return None
 
     # Todo seno do shader tem frequência em centésimos: a cada 200 pi segundos eles recomeçam juntos.
@@ -160,10 +168,17 @@ init python:
             self.aves = [(-((i + 1) // 2) * (30 + r() * 12), (-1 if i % 2 else 1) * ((i + 1) // 2) * (9 + r() * 7),
                           r() * 6, 9 + r() * 4) for i in range(5 + int(r() * 3))]
 
+    def rw_movimento_pede(quem, cada=0):
+        """Pede o próximo desenho. Pedir "já" a cada quadro ocupa a fila de eventos e o motor nunca chega a adiantar as
+        próximas imagens: os três primeiros quadros de cada clique deixam essa folga."""
+        folga = getattr(quem, "folga", 0)
+        quem.folga = max(0, folga - 1)
+        renpy.redraw(quem, max(cada, 0.04) if folga else cada)
+
     class RwAmbiente(renpy.Displayable):
         """Um lugar com vento. O tempo vem de rw_movimento_tempo, que para com escolha e bancada."""
 
-        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "vista", "primeiro", "vez", "lido", "salto"]
+        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "vista", "primeiro", "vez", "lido", "salto", "folga"]
         lido = vez = modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
         falhou = chegando = vista = primeiro = False
         atraso = proximo_bando = salto = 0.0
@@ -192,10 +207,13 @@ init python:
                 hora = "noite" if self.noite else "dia"
                 pasta = "images/movimento/mov_%s_" % self.lugar
                 horas = ("tras", "ceu") + RW_AMBIENTES[self.lugar].get("por_hora", ())
+                # A tarde tem máscaras próprias; só as luzes do prédio são as mesmas.
+                tarde = self.arquivo.endswith("_tarde.png")
                 # Oito, o que todo WebGL garante. A ordem é a do shader.
                 self.imagens = [Image(self.arquivo)] + [
-                    Image(pasta + nome + ("_" + hora if nome in horas else "") + ".webp" if nome != "nuvens" else
-                        "images/movimento/mov_nuvens.webp")
+                    Image("images/movimento/mov_nuvens.webp" if nome == "nuvens" else
+                        pasta + "tarde_" + nome + ".webp" if tarde and nome != "luzes" else
+                        pasta + nome + ("_" + hora if nome in horas else "") + ".webp")
                     for nome in ("tras", "camadas", "vento", "longe", "ceu", "nuvens", "luzes")]
                 self.imagens.append(Image("images/movimento/mov_soltas.webp"))
             return self.imagens
@@ -204,6 +222,7 @@ init python:
             return [self.parado] + (self.camadas() if im_animacoes_ligadas() else [])
 
         def per_interact(self):
+            self.folga = 3
             # Outra instrução na vez é quem joga avançando: a chegada acaba ali, já na entrada da janela de texto.
             # A transição que traz o próprio lugar não conta.
             vez = renpy.game.context().current
@@ -237,7 +256,7 @@ init python:
                     if tempo - self.salto >= RW_AMBIENTES[self.lugar]["chega"]:
                         self.para_camera(inteira=True)
                     if not (rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA):
-                        renpy.redraw(self, 0)
+                        rw_movimento_pede(self)
                     return rv
                 except Exception as erro:
                     self.falhou = True
@@ -362,7 +381,7 @@ init python:
         if not arte or not im_animacoes_ligadas():
             return
         # O relógio só anda depois do trajeto: vale a luz da hora de chegar.
-        for periodo in (time_period(desl["hora_fim"] // 60 % 24), "dia"):
+        for periodo in (time_period(desl["hora_fim"] // 60 % 24), "dia", "manha"):
             arte = arte.rsplit("_", 1)[0] + "_" + periodo + ".png"
             if arte in RW_AMBIENTES_ARTE:
                 lugar = RwAmbiente(*(RW_AMBIENTES_ARTE[arte] + (arte,)))
@@ -378,7 +397,12 @@ init python:
             return cenario_cobrir(arquivo)
         rw_movimento_iniciar()
         lugar, noite = RW_AMBIENTES_ARTE[arquivo]
-        return RwAmbiente(lugar, noite, arquivo)
+        fundo = RwAmbiente(lugar, noite, arquivo)
+        # Os passeios caem no dia livre da semana; de dia, a tabela não prevê chuva neles.
+        if noite and im_animacoes_ligadas() and 1 <= im_semana_atual <= 8 and rw_tempo(current_route(), im_semana_atual, "livre")["chove"]:
+            return Fixed(fundo, *[At(Fixed(gotas, Transform(gotas, ypos=1080), xysize=(1920, 2160)), cidade_cai(t))
+                for gotas, t in (("images/cidade/chuva_longe.webp", 0.95), ("images/cidade/chuva_perto.webp", 0.55))], xysize=(1920, 1080))
+        return fundo
 
     # Uma sala acesa que apaga por um trecho do período. O período é o ciclo inteiro dividido por vezes.
     RW_MOVIMENTO_ACESA = """
@@ -415,6 +439,12 @@ init python:
             float w = mod(u_rw_tempo, 14.95996502), o = p.x / 1536.0 - ((p.y - 80.0) / 864.0 - 0.5) * 0.42 - mix(0.02, 1.0, w / 7.4);
             float f = (1.0 - smoothstep(0.0, 0.085, abs(o)) + 0.55 * (1.0 - smoothstep(0.0, 0.022, abs(o - 0.125)))) * x.r * (1.0 - smoothstep(7.0, 7.4, w));
             return 1.0 - (1.0 - c) * (1.0 - f * mix(vec3(0.20, 0.195, 0.17), vec3(0.15, 0.12, 0.07), u_rw_noite));
+        }""",
+        # O brilho do mar, em riscos deitados que somem e voltam.
+        "mar": """
+        vec3 rw_luz(vec3 c, vec2 p, vec3 x) {
+            float b = sin(p.x * 0.045 + p.y * 0.9 + u_rw_tempo * 0.9) * sin(p.x * 0.017 - p.y * 0.55 - u_rw_tempo * 0.6);
+            return c * (1.0 + x.r * (0.16 + 0.24 * u_rw_noite) * smoothstep(0.25, 0.9, b));
         }""",
         # Salas que apagam e acendem à noite, em três grupos.
         "janelas": RW_MOVIMENTO_ACESA + """
