@@ -52,8 +52,9 @@ label joice_projeto_startup:
     show joice campus_positive
     joice "Prazer! Eu faço roupa. Se apertar, a culpa é minha."
     show st_mobile neutral at planos_posicao(right_zoom, x=690)
-    $ cam25_foco(0.27, 0.36, z=1.20, t=2.4)
+    $ objeto_foco("luminaria", 0.27, 0.36, z=1.20, t=2.4, deslocamento=-125)
     st_mobile "Fechou! Pra testar, ela precisa entrar com alguma conta. Qual eu abro?"
+    $ renpy.hide("objeto_perto", layer="frente")
     menu (tipo="conversa"):
         "A conta de ensaio, de uma estudante inventada":
             $ jp_conta = "ensaio"
@@ -163,9 +164,10 @@ label joice_projeto_saude:
     show developer_test retorno_thinking at g1_pe(1320, 0.48)
     with fade
     "{i}[NOME_DEVELOPER_TEST] está de pé na calçada, com o celular na mão e a cara de quem não consegue sair do lugar.{/i}"
-    $ cam25_foco(0.64, 0.34, z=1.20, t=2.4)
+    $ objeto_foco("flores", 0.64, 0.34, z=1.20, t=2.4)
     developer_test "Ainda bem que você veio! Me ajuda, que eu não saio do lugar."
     developer_test "Eu preciso de dez pacientes inventados pros testes. No terceiro, todo mundo já se chamava Fulano."
+    $ renpy.hide("objeto_perto", layer="frente")
     $ cam25_foco(0.52, 0.36, z=1.08, t=2.0)
     show joice campus_neutral at g1_vem(300, 0.34, 700, 0.58)
     with surge_g1
@@ -274,10 +276,11 @@ label joice_projeto_corporativo:
         "‘Pode testar’":
             co_solicitante "Testar o quê? Aí eu tenho que ligar de novo!"
     show joice campus_thinking
-    $ cam25_foco(0.35, 0.26, z=1.20, t=2.2)
+    $ objeto_foco("folhagem", 0.35, 0.26, z=1.20, t=2.2)
     joice "No ateliê da faculdade tinha uma arara assim. A etiqueta dizia ‘pronto’. Pronto o quê? A bainha? O zíper? A pessoa tinha que vestir pra descobrir."
     show co_solicitante retorno_positive at g1_pe(1180, 0.62)
     co_solicitante "E descobria na rua!"
+    $ renpy.hide("objeto_perto", layer="frente")
     show joice campus_laugh
     joice "Uma vez foi na escada rolante."
     show joice campus_neutral
