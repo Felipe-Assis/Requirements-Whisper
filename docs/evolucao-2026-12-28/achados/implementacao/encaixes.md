@@ -31,7 +31,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Palavras guardadas (1B, para a 2B).** `use glossario_palavras(tam)` na aba Registros.
 - [ ] **"Limpar motivo" (1B, para a 1D).** Em `oficina_farol.rpy`, `selected False` no botão, que hoje parece escolhido com o campo vazio.
 
-- [ ] **Emotes (1F), prontos em `90ae0e20`.** Faltam a medida da cabeça em nove poses (Encaixe) e aplicar por ID os textos da 1C. As poses são `doutora_1` (`telao neutral`, `telao serious`, `retorno`), `st_qualidade thinking`, `joice` (`casual_preto_neutral`, `praia_neutral`, `praia_thinking`), `st_estudante retorno_thinking` e `co_supervisora retorno_positive`. Conferir o momento 73 com os olhos depois da medida.
+- [ ] **Emotes (1F), prontos em `90ae0e20`.** Faltam a medida da cabeça em nove poses (Encaixe) e aplicar por ID os textos da 1C. As poses são `doutora_1` (`telao neutral`, `telao serious`, `retorno`), `st_qualidade thinking`, `joice` (`casual_preto_neutral`, `praia_neutral`, `praia_thinking`), `st_estudante retorno_thinking` e `co_supervisora retorno_positive`. Conferir o momento 73 com os olhos depois da medida. **Medidas entregues em `485327f3`**; a 1F está conferindo. Resta aplicar por ID os textos da 1C e ligar os três do celular.
 
 - [ ] **Guia visual.** Atualizações agendadas em [guia-visual.md](guia-visual.md): fim das ondas 1, 2 e 3 e antes de publicar.
 - [ ] **Final com Joice (3D).** `finais_fim_de_tarde`, em `epilogue/desfecho.rpy`: a fala diz banco da praça e caderno no colo; a ilustração mostra terraço ao pôr do sol, vestido de festa e copo. Escolher um lugar só.
