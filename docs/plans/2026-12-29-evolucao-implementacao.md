@@ -373,15 +373,15 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
 | 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
 | Encaixe (D13) | em andamento | | captura do dono com o Guto na conta da sopa | varrer todas as poses sentadas ou recortadas |
-| 1A | em andamento, piloto do Mercado | | | aprovar o piloto antes dos lotes |
+| 1A | em andamento, base corrigida após a revisão | até `d7398adc` | piloto do Mercado aprovado no visual | enquadramento da chegada ao prédio da equipe; pular a partir da segunda vez; demais fachadas (M08) |
 | 1B | em andamento | | | |
 | 1C | em andamento | ferramenta em `2381dae6` a `17627f4a` | 4.595 falas prontas para aplicar | H01, H02, H03 e H13; depois os 11 lotes; 252 traduções a rever |
-| Letreiros | em revisão | `ba09e6a2` a `76ca7d06` | 257 casos em 20 suítes; 103 pares de capturas | revisão do Opus; `coworking_tela.rpy` vai para a 1D depois |
+| Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | a fazer | | | |
-| 1E | em andamento | | | |
-| 1F | em andamento | | | |
-| 1G | em andamento, amostras | | | escuta do dono |
-| 1H | a fazer | | | |
+| 1E | em revisão | `bdb39a35` | `evo_luz` 2/2, `rostos_vivos` 6/6 e lint limpo | conferir a pele nos servidores; a sombra espera o voto do dono |
+| 1F | em revisão | `1352bf50` | 56 casos e 36 capturas | aplicar o mapa depois da 1C e do Encaixe |
+| 1G | amostras prontas | `7f14f04d` a `46ddbce9` | 17 pares para ouvir | escuta do dono |
+| 1H | em andamento, só prova | | | voto do dono |
 | 2A | a fazer | | | |
 | 2B | a fazer | | | |
 | 2C | a fazer | | | |
