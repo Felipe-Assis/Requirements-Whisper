@@ -72,8 +72,9 @@ label co_14_comemoracao:
 
     show co_legado serious at corp_pos(700, 0.66)
     co_legado "Eu entrei aqui em 1999, consertando planilha de folha de pagamento. Em 2008 me deram um sistema novo para cuidar, e eu achei que ia ficar dois anos."
-    $ cam25_foco(0.37, y=0.32, z=1.20, t=2.5)
+    $ objeto_foco("compasso", 0.37, y=0.32, z=1.20, t=2.5)
     co_legado "Já que estão todos aqui, vou aproveitar. Eu me aposento em março."
+    $ renpy.hide("objeto_perto", layer="frente")
 
     $ rw_audio_direct("silencio")
     $ cam25_foco(0.37, y=0.32, z=1.27, t=2.0)

@@ -193,12 +193,13 @@ label scene_15_aniversario_surpresa:
 label scene_15_shiu:
     show developer_quality serious at sa_lugar(left_zoom)
     with dissolve
-    $ cam25_foco(0.30, 0.36, 1.10, t=1.6)
+    $ objeto_foco("bandeirinhas", 0.30, 0.36, 1.10, t=1.6)
     developer_quality "O [NOME_DEVELOPER_SECURITY] volta em dez minutos e ninguém se escondeu! Da porta dá pra ver a sala inteira."
     show developer_coding positive at sa_lugar(right_zoom)
     with dissolve
     $ cam25_sai()
     developer_coding "Eu seguro ele no corredor. Vou perguntar do teclado novo, isso rende dez minutos, fácil."
+    $ renpy.hide("objeto_perto", layer="frente")
     hide developer_coding
     with dissolve
     developer_quality "Me ajuda a esconder todo mundo? Depois a gente olha da porta e do bebedouro pra ver se ele vai enxergar alguém."

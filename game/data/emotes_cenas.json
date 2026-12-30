@@ -130,7 +130,7 @@
    "reason": "Relê a regra de cancelamento e entende o que fica."
   },
   {
-   "source": "game/story/rota_startup/st_14_comemoracao.rpy:80",
+   "source": "game/story/rota_startup/st_14_comemoracao.rpy:81",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "reflexao",
@@ -178,7 +178,7 @@
    "reason": "Relaxa os ombros ao saber de quem é a decisão."
   },
   {
-   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:125",
+   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:126",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "afeto",
@@ -446,7 +446,7 @@
    "reason": "Compara sentidos diferentes da palavra retorno."
   },
   {
-   "source": "game/story/rota_startup/st_01_chegada.rpy:85",
+   "source": "game/story/rota_startup/st_01_chegada.rpy:86",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "duvida",
