@@ -171,3 +171,5 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Falas (1C) e bancadas (1D) na main,** junções `820dd8b6` e `95f8aa4c`.
 - [ ] **Testes Python na main.** Não vinham sendo rodados por todas as frentes. Sete eram testes atrasados e foram acertados. Restam: horas novas, traduções guardadas e volume da voz (1C); conversa (2A); contraste dos botões (1B); lembrança na dobra da cama (Encaixe). Toda entrega passa a rodar todos.
 - [ ] **Encaixes da 1D.** 2A: ensinar o autopiloto a responder `teste_animado_tela`. 2B: `coworking_tela_material("demonstracao")` tem dois desenhos, e o da 1D vale com revisão incorporada. 3A: `call teste_animado("st_excluir")` devolve "A" ou "B"; o caso da semana 4 é novo em `TESTES_ANIMADOS`.
+- [ ] **Fotos (2F), corrigidas em `eeaf9c25`,** em releitura. 37 casos na branch. Falta traduzir os textos de `provas/2f-c/textos.md` e testar na web e em celular.
+- [ ] **Objetos próximos (1H), `aa9bf57c`,** já sobre as falas da 1C, em prova de junção. O teste das salas passou a aceitar a luminária na chegada da Startup.
