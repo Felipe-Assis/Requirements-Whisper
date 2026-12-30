@@ -39,7 +39,7 @@ label im_startup_s2_ajudar_st_techlead:
     st_techlead "Contexto... hum."
     "{i}Ele bebe um gole de café. Depois outro. Então vira a cadeira para a outra ponta da mesa.{/i}"
     st_techlead "[NOME_ST_MOBILE], por que a gente escolheu React Native?"
-    show st_mobile neutral at planos_posicao(left_zoom)
+    show st_mobile serious at planos_posicao(left_zoom)
     with dissolve
     st_mobile "Pô, achei que tinha sido ideia sua."
     hide st_mobile

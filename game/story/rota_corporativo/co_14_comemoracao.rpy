@@ -101,8 +101,8 @@ label co_14_comemoracao:
         "\"Um wiki 'Causos do SGC': o [NOME_CO_LEGADO] conta, a gente grava e registra.\"":
             $ add_friendship_point("co_legado", 1)
             $ co_homenagem_jorge = "wiki"
+            show co_legado neutral at corp_pos(700, 0.66)
             if get_friendship_point("co_legado") >= 5:
-                show co_legado neutral at corp_pos(700, 0.66)
                 $ corp_foco("co_legado", 1.18, t=2.4, desfoque=4.0)
                 co_legado "Causos do SGC. Gostei do nome. Tem a greve de 2013, a Tia Neide, o comentário de 2010..."
                 co_legado "Fechado. Primeira sessão na quarta, depois do almoço. Quem quiser ouvir leva café."
@@ -116,6 +116,7 @@ label co_14_comemoracao:
         "\"Um brinde ao [NOME_CO_LEGADO] e um agradecimento de toda a equipe.\"":
             $ add_friendship_point("co_legado", 1)
             $ co_homenagem_jorge = "brinde"
+            show co_legado chegada at corp_pos(700, 0.66)
             "{i}Copos de refrigerante sobem. [NOME_CO_LEGADO] agradece com a voz um pouco embargada.{/i}"
             $ corp_foco("co_legado", 1.16, t=2.4)
             co_legado "Obrigado, pessoal. E até março eu prometo responder qualquer pergunta. Até as bobas."
@@ -123,6 +124,7 @@ label co_14_comemoracao:
             $ cam25_sai()
         "\"E agora a Tia Neide se aposenta junto?\"":
             $ co_homenagem_jorge = "piada"
+            show co_legado neutral at corp_pos(700, 0.66)
             "{i}A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.{/i}"
             $ corp_foco("co_legado", 1.14)
             co_legado "A Tia Neide vai durar mais do que eu. Ela nem toma café."
