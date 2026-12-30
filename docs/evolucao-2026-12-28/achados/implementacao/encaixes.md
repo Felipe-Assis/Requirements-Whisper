@@ -20,7 +20,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Palavra tocável de J10 (1B entrega, 1C usa).**
 - [ ] **Bancadas de `co_16` (1D).** Já estão no fluxo; falta ligar as imagens.
 
-- [ ] **Aplicativos (2A, 2B, 2D, 2E e 2F).** Cada um é `app_<id>(aparelho="celular")`, modal, zorder 115, e termina com `Return()`. Uma moldura só por aparelho: `celular_moldura` é da 2A e `notebook_moldura`, da 2B. Cena abre com `call celular_abrir("<id>")`. Textos de aviso em `CEL_AVISOS`. Ao juntar, conferir que 2D e 2E não ficaram com moldura própria.
+- [ ] **Aplicativos (2A, 2B, 2D, 2E e 2F).** Cada um é `app_<id>(aparelho="celular")`, modal, zorder 115, e termina com `Return()`. Uma moldura só por aparelho: `celular_moldura` é da 2A e `notebook_moldura`, da 2B. Cena abre com `call celular_abrir("<id>")`. Textos de aviso em `CEL_AVISOS`. Ao juntar, conferir que 2D e 2E não ficaram com moldura própria. As peças do celular estão na main em `6e1659d9`; a tela só aparece no jogo quando a 2A trocar o botão da mochila.
 - [ ] **Estilos (1B para 1D, 2A, 2B, 2D e 2E).** `ui/styles/produtos.rpy`, `icones.rpy` e `gui/icones/` vêm da 1B. As outras seguem os nomes e só ligam depois da junção.
 - [ ] **Papel do GranaGo (1G e 1D).** O commit `7f14f04d` entra pela branch da 1D; não aplicar duas vezes.
 - [ ] **Objetos pequenos (1H, aprovados em 30/12).** Quatro cenas e outras parecidas. A 1H entrega arte, peça e patch das cenas; a 1C ou a coordenação aplica depois da junção. A faixa da feira está sem letras: conferir se a cena deveria pôr o texto.
