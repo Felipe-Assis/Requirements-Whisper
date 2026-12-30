@@ -239,7 +239,7 @@ testsuite revisao_aprendizagem:
         else:
             click "Pergunto quais funções elas gostariam de ter no sistema novo."
         if eval caso[1]:
-            advance until "Tenho uma bem fresca."
+            advance until "Ih, semana passada mesmo!"
             assert not screen "choice"
         else:
             advance until screen "choice"

@@ -83,7 +83,7 @@ testsuite sa_cadastro_demonstracao:
     testcase dia_seguinte_mostra_a_entrega:
         $ entrega_pr = "demo"
         $ rw_antes = rw_sa_demo.estado()
-        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Gostei também, ninguém"))
+        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Assim a gente ainda aprende como"))
         advance until "Após a entrega para revisão"
         pause until screen "sa_cadastro_demonstracao"
         assert eval rw_sa_demo.tela().scope["tipo"] == "entrega"
@@ -127,7 +127,7 @@ testsuite sa_cadastro_demonstracao_capturas:
         screenshot rw_sa_demo.captura("listagem_vazia" + sufixo)
         $ sa_cadastro_ensaiar("duplicata")
         $ entrega_pr = "demo"
-        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Gostei também, ninguém"))
+        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Assim a gente ainda aprende como"))
         advance until "Após a entrega para revisão"
         pause 0.5
         screenshot rw_sa_demo.captura("entrega" + sufixo)

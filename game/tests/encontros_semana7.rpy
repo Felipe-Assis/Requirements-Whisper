@@ -98,7 +98,7 @@ testsuite encontros_semana7:
         assert not screen "receita_sonia"
         click expression rw_jv_a
         advance until eval (rw_jv_lido.append(_last_say_what or "") or _last_say_what == "Depois da cena.")
-        assert eval all(any(f in l for l in rw_jv_lido) for f in ("caldo aos poucos", "‘Se der errado, me chama.’", "geladeira da república"))
+        assert eval all(any(f in l for l in rw_jv_lido) for f in ("Caldo aos poucos", "‘Se der errado, me chama.’", "geladeira da república"))
         assert eval not any(f in l.lower() for l in rw_jv_lido for f in ("arbóreo", "quente", "concha"))
         assert eval rw_jv_avaliacao() == rw_jv["antes"] and rw_jv_disponiveis() == rw_jv["disp"] and not encontros_semana7
         assert eval (game_hour, game_minute) == (13, 30) and not cam_ativo
