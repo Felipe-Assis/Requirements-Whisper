@@ -124,3 +124,11 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - **2E:** trocar "Ideias da aula" por "Material de apoio" em `universidade.rpy:691` e `transferencia_reserva.rpy:136`.
 - **3A, 3B e 3C:** chamar `teste_animado` nas cenas e criar o segundo caso de cada rota. Antes disso, ensinar o autopiloto a responder a `teste_animado_tela`.
 - **1A e 1B:** somar `teste_animado_tela` e `co_limite_tela` a `RW_MOVIMENTO_TELAS`; `painel_principal` precisa de cor de texto para botão desligado; a etiqueta verde mostra emendas finas em algumas escalas.
+
+## Anotado em 30/12, 15:45
+
+- **1C pronta em `d433a5fc`,** em bateria final. O Encaixe já junta a `evo/1c` na branch dele. Ordem: 1C, objetos da 1H, Encaixe, sinais.
+- **Conferência sobre a main com a 1C:** de nove achados, restam quatro de chuva (1A), um de hora (1C) e o plantão J01 (3A).
+- **Sinais:** 77 das 92 falas do mapa mudaram. A lista atual está em `provas/1c/emotes-do-mapa.tsv`; usar com `aplicar.py --textos-1c`.
+- **Tradução:** `provas/1c/textos-para-traducao.tsv` e `ids-sem-ingles.tsv` (494 blocos do inglês são cópia do português e já eram assim).
+- **Folhas da prova à noite** ficam mais laranja que o livro ao lado. Ver na conferência final.
