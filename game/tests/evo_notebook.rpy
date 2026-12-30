@@ -47,13 +47,6 @@ screen app_portal(aparelho="celular"):
     use notebook_moldura("Portal", "#2f5d8a", sub="matrícula"):
         text "portal no [aparelho]" id "portal_teste" color "#202d33"
 
-# Como o Histórico vai ficar com o encaixe: a tela dele é da 1B.
-screen rw_nb2_historico():
-    zorder 100
-    vbox:
-        for h in _history_list[-3:]:
-            use livro_marca(h)
-
 testsuite evo_notebook:
     before testcase:
         python hide:
@@ -293,14 +286,11 @@ testsuite evo_notebook:
         pause 0.2
         advance
         pause 0.2
-        run Show("rw_nb2_historico")
-        pause 0.2
         $ rw_nb2_h = next(h for h in reversed(_history_list) if h.who)
         assert eval rw_nb2_h.rw_fala
         $ livro_guardar(rw_nb2_h)
         pause 0.2
         assert eval livro_indice(rw_nb2_h) == 0
-        run Hide("rw_nb2_historico")
         $ livro_abrir_no_notebook()
         run Show("notebook_registros")
         pause until screen "notebook_registros"
@@ -331,3 +321,37 @@ testsuite evo_notebook:
         run Start()
         pause until screen "say"
         assert eval rw_falas_marcadas == []
+
+    testcase historico_guarda_e_abre_as_frases:
+        parameter maior = [False, True]
+        run Jump("st_05_entrevista")
+        pause 0.3
+        $ persistent.texto_maior = maior
+        advance
+        pause 0.2
+        advance
+        pause 0.2
+        advance
+        pause 0.2
+        advance
+        pause 0.2
+        advance
+        pause 0.2
+        advance
+        pause 0.2
+        advance
+        pause 0.2
+        run ShowMenu("history")
+        pause until screen "history"
+        click "Guardar"
+        pause 0.3
+        assert eval len(rw_falas_marcadas) == 1
+        $ rw_nb2.cap("historico_%s" % maior)
+        pause 0.1
+        click id "historico_frases"
+        pause until screen "notebook_registros"
+        assert eval rw_nb2.escopo("pagina") == "frases"
+        $ rw_nb2.cap("historico_frases_%s" % maior)
+        pause 0.1
+        keysym "K_ESCAPE"
+        pause until screen "say"

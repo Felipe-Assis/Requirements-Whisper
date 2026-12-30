@@ -922,6 +922,14 @@ screen history():
                     substitute False
                     size (tamanho_texto_maior(gui.interface_text_size, 40) if maior else gui.interface_text_size)
 
+                use livro_marca(h)
+
+        if rw_falas_marcadas:
+            textbutton _("Ver minhas frases"):
+                style "painel_botao"
+                id "historico_frases"
+                action [Function(livro_abrir_no_notebook), ShowMenu("notebook_registros")]
+
         if not _history_list:
             label _("Nenhuma fala ainda.")
 
