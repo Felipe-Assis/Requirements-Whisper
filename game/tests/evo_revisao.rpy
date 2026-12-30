@@ -198,7 +198,7 @@ testsuite evo_revisao:
             click id "st_gastos_guardar"
             pause until "Depois da leitura."
         else:
-            keysym "K_n"
+            click id "co_farol_sair"
             pause until screen "say"
             advance until "Depois da leitura."
         pause 0.6
