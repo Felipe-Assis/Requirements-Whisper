@@ -34,6 +34,9 @@ init python:
                 return fundo
         return None
 
+    # Todo seno do shader tem frequência em centésimos: a cada 200 pi segundos eles recomeçam juntos.
+    RW_MOVIMENTO_CICLO = 200 * math.pi
+
     def rw_movimento_parar(motivo):
         # Sem lugar vivo não há o que parar, e a pausa iria à toa para o save.
         return bool(rw_movimento_ativo()) and rw_movimento_pausar(motivo, RW_RELOGIO.agora)
@@ -74,7 +77,7 @@ init python:
     def rw_vento(x, tempo, rajada):
         """A mesma rajada do shader, para as folhas soltas irem com as árvores."""
         a = tempo * .62 - x * .0021
-        return max(.05, min(2.0, .46 + .36 * math.sin(a) + .24 * math.sin(a * 2.3 + 1) + rajada))
+        return max(.05, min(2.0, .46 + .36 * math.sin(a) + .24 * math.sin(tempo * 1.43 - x * .0048 + 1) + rajada))
 
     class RwSolta(python_object):
         """Uma folha ou pétala: cai, pousa, descansa e recomeça."""
@@ -194,8 +197,11 @@ init python:
                     renpy.display.log.write("Movimento de %s: %r", self.lugar, erro)
             return renpy.render(self.parado, width, height, st, at)
 
+        def programa(self):
+            return "rw.movimento_" + RW_AMBIENTES[self.lugar].get("luz", "comum")
+
         def aceito(self):
-            nomes = ("rw.movimento_" + self.lugar, "rw.movimento_ave")
+            nomes = (self.programa(), "rw.movimento_ave")
             return all([rw_movimento_programa(nome) for nome in nomes])
 
         def anima(self, tempo):
@@ -209,13 +215,15 @@ init python:
             self.passa_tempo(dados, tempo, rajada)
 
             if self.modelo is None:
-                self.modelo = Model(size=(largura, altura)).shader("rw.movimento_" + self.lugar)
+                self.modelo = Model(size=(largura, altura)).shader(self.programa())
                 for imagem in self.camadas()[:8]:
                     self.modelo.texture(imagem)
-                for nome, valor in (("fim", dados["fim"]), ("perto", dados["perto"]), ("alto", dados["alto"]),
-                                    ("sombra", dados["sombra"]), ("noite", 1.0 if self.noite else 0.0)):
+                for nome, valor in (("fim", dados["fim"]), ("sombra", dados["sombra"]), ("noite", 1.0 if self.noite else 0.0)):
                     self.modelo.uniform("u_rw_" + nome, valor)
-            self.modelo.uniform("u_rw_cam", cam).uniform("u_rw_tempo", tempo).uniform("u_rw_rajada", rajada)
+            for nome in ("perto", "alto"):
+                tamanho, altura, vel, inicio = dados[nome]
+                self.modelo.uniform("u_rw_" + nome, (tamanho, altura, vel, (inicio - tempo * vel) % (2048 * tamanho)))
+            self.modelo.uniform("u_rw_cam", cam).uniform("u_rw_tempo", tempo % RW_MOVIMENTO_CICLO).uniform("u_rw_rajada", rajada)
             rv = renpy.Render(largura, altura)
             rv.blit(self.modelo.render(largura, altura, 0, 0), (0, 0))
 
@@ -326,10 +334,12 @@ init python:
         lugar, noite = RW_AMBIENTES_ARTE[arquivo]
         return RwAmbiente(lugar, noite, arquivo)
 
-    # O que muda de claridade em cada lugar. p em pixels da arte, x = camada "luzes".
+    # O que muda de claridade, escolhido por "luz" nos dados do lugar: um programa para cada entrada daqui.
+    # p em pixels da arte, x = camada "luzes".
     RW_MOVIMENTO_LUZ = {
+        "comum": "vec3 rw_luz(vec3 c, vec2 p, vec3 x) { return c; }",
         # A luminária da entrada balança: a luz vai e volta na porta de enrolar, no piso e nas bancas.
-        "mercado": """
+        "luminaria": """
         vec3 rw_luz(vec3 c, vec2 p, vec3 x) {
             float s = sin(u_rw_tempo * 1.7);
             return c * (1.0 + u_rw_noite * (x.r * (0.20 * s * (p.x - 640.0) / 220.0 + 0.05 * sin(u_rw_tempo * 3.1))
@@ -346,7 +356,7 @@ init python:
 #endif
         float rw_rajada(float x) {
             float a = u_rw_tempo * 0.62 - x * 0.0021;
-            return clamp(0.46 + 0.36 * sin(a) + 0.24 * sin(a * 2.3 + 1.0) + u_rw_rajada, 0.05, 2.0);
+            return clamp(0.46 + 0.36 * sin(a) + 0.24 * sin(u_rw_tempo * 1.43 - x * 0.0048 + 1.0) + u_rw_rajada, 0.05, 2.0);
         }
         vec2 rw_uv(vec2 p) { return 1.0 - abs(1.0 - abs(p / vec2(1536.0, 1024.0))); }
         vec2 rw_vento(vec2 p, vec2 w) {
@@ -362,7 +372,7 @@ init python:
         vec2 rw_nuvem(vec2 p, vec4 n) {
             float y = (p.y - n.y) / (512.0 * n.x);
             // Sem mipmap: na emenda do fract ele risca uma coluna no céu.
-            vec2 c = texture2D(tex6, vec2(fract((p.x - u_rw_tempo * n.z + n.w) / (2048.0 * n.x)), clamp(y, 0.0, 1.0)), -12.0).rg;
+            vec2 c = texture2D(tex6, vec2(fract((p.x + n.w) / (2048.0 * n.x)), clamp(y, 0.0, 1.0)), -12.0).rg;
             return vec2(max(0.0, c.r - 0.045) * 1.05 * step(0.004, y) * step(y, 0.996), c.g);
         }
         vec3 rw_ceu(vec2 p, vec2 q) {
@@ -374,8 +384,8 @@ init python:
             return mix(s, ca, a.x * mix(1.0, 0.85, u_rw_noite));
         }
         float rw_sombra(vec2 p) {
-            float u = (p.x + p.y * 0.45 - u_rw_tempo * 95.0 + u_rw_sombra) / 330.0;
-            return smoothstep(0.10, 0.80, sin(u) + 0.28 * sin(u * 2.7 + p.y * 0.011) + 0.12 * sin(p.x * 0.031 + p.y * 0.02)) * (1.0 - u_rw_noite);
+            float u = (p.x + p.y * 0.45 + u_rw_sombra) / 330.0;
+            return smoothstep(0.10, 0.80, sin(u - u_rw_tempo * 0.29) + 0.28 * sin(u * 2.7 - u_rw_tempo * 0.78 + p.y * 0.011) + 0.12 * sin(p.x * 0.031 + p.y * 0.02)) * (1.0 - u_rw_noite);
         }
         vec3 rw_folhas(vec2 p, vec2 w, vec2 q) {
             return texture2D(tex0, q).rgb * (1.0 + (1.0 - 0.4 * u_rw_noite) * min(w.x * 2.2, 1.0) * rw_rajada(p.x)
@@ -385,8 +395,8 @@ init python:
     """
 
 init 1 python:
-    for _rw_lugar in RW_AMBIENTES:
-        renpy.register_shader("rw.movimento_" + _rw_lugar, private_uniforms=True, variables="""
+    for _rw_luz in RW_MOVIMENTO_LUZ:
+        renpy.register_shader("rw.movimento_" + _rw_luz, private_uniforms=True, variables="""
             uniform sampler2D tex0;
             uniform sampler2D tex1;
             uniform sampler2D tex2;
@@ -407,7 +417,7 @@ init 1 python:
             varying vec2 v_tex_coord;
         """, vertex_200="""
             v_tex_coord = a_tex_coord;
-        """, fragment_functions=RW_MOVIMENTO_FORA + RW_MOVIMENTO_LUZ[_rw_lugar], fragment_300="""
+        """, fragment_functions=RW_MOVIMENTO_FORA + RW_MOVIMENTO_LUZ[_rw_luz], fragment_300="""
             // O motor só declara o que aparece aqui: tex5 tex6 u_rw_tempo u_rw_rajada u_rw_sombra u_rw_perto u_rw_alto
             vec2 p = rw_olhar(v_tex_coord, u_rw_cam);
             // O galho junto da câmera está a outra distância e anda mais na chegada.
