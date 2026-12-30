@@ -24,6 +24,12 @@
           "quadro": "saude/00143",
           "legenda": "No fim, o que você fez e o que ficou para outra vez."
         }
+      ],
+      "onde": [
+        [
+          "No tempo livre das três histórias",
+          "cidade"
+        ]
       ]
     },
     {
@@ -42,7 +48,22 @@
           "quadro": "saude/00424",
           "legenda": "O mesmo pedido, agora com números e condições."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Saúde, semana 3",
+          "saude-scene_10_criacao_casos_uso"
+        ],
+        [
+          "Startup, semana 3",
+          "startup-st_09_historias"
+        ],
+        [
+          "Corporativo, semana 3",
+          "corporativo-co_09_historias"
+        ]
+      ],
+      "fica": "A sua primeira tentativa, que conta no resumo do fim da semana. Dá para revisar sem perder nada."
     },
     {
       "id": "atividade-escrita",
@@ -60,7 +81,22 @@
           "quadro": "startup/00599",
           "legenda": "Na revisão, quatro pontos para conferir antes de guardar."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Saúde, semana 3",
+          "saude-scene_12_especificacao_requisitos"
+        ],
+        [
+          "Startup, semana 3",
+          "startup-st_11_inspecao"
+        ],
+        [
+          "Corporativo, semana 3",
+          "corporativo-co_11_inspecao"
+        ]
+      ],
+      "fica": "O seu texto, guardado no notebook. Na Startup, dá para revê-lo na sexta à noite."
     },
     {
       "id": "atividade-planejamento",
@@ -77,14 +113,28 @@
           "quadro": "saude/00851",
           "legenda": "Em outra equipe, o plano fechado e o que ficou de fora."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Saúde, semana 5",
+          "saude-scene_16_reuniao_gerenciamento"
+        ],
+        [
+          "Startup, semana 5",
+          "startup-st_15_gestao"
+        ],
+        [
+          "Corporativo, semana 5",
+          "corporativo-co_15_gestao"
+        ]
+      ],
+      "fica": "O seu plano, que a equipe comenta na mesma reunião."
     },
     {
       "id": "atividade-oficinas",
       "titulo": "Quebrar e consertar na bancada",
       "texto": [
-        "Cada produto tem uma bancada com dados de mentira, onde errar não custa nada. Você muda uma regra, roda os casos e compara com a versão anterior.",
-        "O que você decide aqui volta a aparecer na demonstração da última semana."
+        "Cada produto tem uma bancada com dados de mentira, onde errar não custa nada. Você muda uma regra, roda os casos e compara com a versão anterior."
       ],
       "quadros": [
         {
@@ -111,7 +161,26 @@
           "quadro": "corporativo/01588",
           "legenda": "Compasso: quatro chamados na fila e um deles vai atrasar."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Saúde, semana 6",
+          "saude-scene_18_codificacao_implementacao"
+        ],
+        [
+          "Startup, semana 3",
+          "startup-st_09_historias"
+        ],
+        [
+          "Corporativo, semana 6",
+          "corporativo-co_16_codificacao"
+        ],
+        [
+          "Corporativo, semana 8",
+          "corporativo-co_18_implantacao_avaliacao"
+        ]
+      ],
+      "fica": "As suas decisões, que voltam na demonstração da última semana."
     },
     {
       "id": "atividade-rastreio",
@@ -128,14 +197,29 @@
           "quadro": "corporativo/01073",
           "legenda": "No Compasso, a rotina de 72 horas também entra na conta."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Saúde, semana 5",
+          "saude-scene_17_tarde_estudos_tecnicos"
+        ],
+        [
+          "Startup, semana 6",
+          "startup-st_16_codificacao"
+        ],
+        [
+          "Corporativo, semana 6",
+          "corporativo-co_16_codificacao"
+        ]
+      ],
+      "fica": "O quadro com as suas ligações, guardado no notebook."
     },
     {
       "id": "atividade-celular",
       "titulo": "Mandar mensagem",
       "texto": [
         "Os contatos aparecem conforme você conhece as pessoas. Quem está na mesma sala fica indisponível: é só falar com a pessoa.",
-        "Conversar aproxima, e cada um responde do seu jeito."
+        "Cada pessoa ou grupo tem uma conversa só, que continua de onde parou. O alto da tela diz o assunto do trabalho que vocês têm em comum, e quem está ocupado deixa reler o que já foi dito."
       ],
       "quadros": [
         {
@@ -143,8 +227,8 @@
           "legenda": "No fim da primeira semana, os contatos já têm rosto e amizade."
         },
         {
-          "quadro": "capturas-interacoes/celular_conversa.png",
-          "legenda": "Emily prefere uma pergunta de cada vez."
+          "quadro": "suites/celular_assunto.png",
+          "legenda": "Emily prefere uma pergunta de cada vez. No alto, o assunto que vocês dividem."
         }
       ]
     },
@@ -162,6 +246,25 @@
         {
           "quadro": "capturas-interacoes/agenda_disponivel.jpg",
           "legenda": "Na agenda, duas noites no campus para usar como quiser."
+        }
+      ]
+    },
+    {
+      "id": "atividade-salvar",
+      "titulo": "Parar e continuar outro dia",
+      "texto": [
+        "Fechou a janela no meio de uma cena? A partida fica guardada num espaço só dela, antes mesmo de o jogo perguntar se você quer sair.",
+        "O jogo também salva sozinho quando você termina uma semana, conclui um favor ou ganha uma conquista. Um “Jogo salvo” aparece no canto. Quem não quiser desliga o salvamento automático em Preferências."
+      ],
+      "fica": "Em Carregar, na página Automáticos, cada espaço mostra a cena, a data e o momento da história.",
+      "quadros": [
+        {
+          "quadro": "suites/sair_confirmar.png",
+          "legenda": "Quando esta pergunta aparece, a partida já está guardada."
+        },
+        {
+          "quadro": "suites/salvos_automaticos.png",
+          "legenda": "Os momentos mais recentes e, no último espaço, o ponto em que você saiu."
         }
       ]
     },
@@ -210,7 +313,14 @@
           "quadro": "suites/fio_8_resumo.png",
           "legenda": "No fim, o que você tapou, ligou e corrigiu."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Saúde, semana 6: Catorze resumos",
+          "saude-scene_17b_resumos_ia"
+        ]
+      ],
+      "fica": "A conquista O Fio da Meada."
     },
     {
       "id": "atividade-passa",
@@ -231,7 +341,14 @@
           "quadro": "suites/celular_5_pronto.png",
           "legenda": "Cada pessoa vê só o seu."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Startup, semana 6: Programei em duas noites",
+          "startup-st_16b_duas_noites"
+        ]
+      ],
+      "fica": "A conquista De Mão em Mão."
     },
     {
       "id": "atividade-recortes",
@@ -252,7 +369,14 @@
           "quadro": "suites/cartaz_5_cozinha.png",
           "legenda": "Pronto, ele vai para a parede da cozinha."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Nas três histórias, no fim da semana 6, na cozinha da república, para quem já conhece Joice",
+          "lugar-republica"
+        ]
+      ],
+      "fica": "O cartaz na parede da cozinha e a conquista Dois Nomes no Cartaz."
     },
     {
       "id": "atividade-plantao",
@@ -269,8 +393,19 @@
         {
           "quadro": "corporativo/01110",
           "legenda": "Jorge avisa: desligar o servidor apaga o rastro."
+        },
+        {
+          "quadro": "suites/porta_1_ordem.png",
+          "legenda": "Duas pessoas, cinco lugares. A ordem é com você."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Corporativo, semana 6: Foi o Edson que ligou?",
+          "corporativo-co_16b_incidente"
+        ]
+      ],
+      "fica": "A conquista Plantão das Sete e Quinze e uma nota no notebook."
     },
     {
       "id": "atividade-tapa",
@@ -291,7 +426,14 @@
           "quadro": "suites/tapa-7-fim-False.png",
           "legenda": "Kauã consegue o próprio café."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Corporativo, semana 2, no café de sexta",
+          "corporativo-co_07_cafe"
+        ]
+      ],
+      "fica": "O bilhete no notebook e a conquista Tapa documentado."
     },
     {
       "id": "atividade-lanterna",
@@ -311,6 +453,42 @@
         {
           "quadro": "suites/joice-5-desenho.png",
           "legenda": "Com a vela acesa, ela desenha a noite."
+        }
+      ],
+      "onde": [
+        [
+          "Nas três histórias, na noite de chuva da semana 5 com Joice",
+          "joice-apagao"
+        ]
+      ],
+      "fica": "O desenho daquela noite no notebook e a conquista Meia hora sem luz."
+    },
+    {
+      "id": "atividade-tintas",
+      "titulo": "Salvar as tintas de Joice",
+      "texto": [
+        "As tintas de Joice estão secando, e ela precisa de verde, laranja e rosa. Você mistura dois tubos por vez na tigela até achar as três cores.",
+        "Depois ela pergunta qual cor você escolheria, uma só, e não conta para quê."
+      ],
+      "onde": [
+        [
+          "Nas três histórias, com Joice, numa sexta antes do convite",
+          "joice-tintas"
+        ]
+      ],
+      "fica": "A sua cor. Ela volta mais tarde, na roupa de Joice.",
+      "quadros": [
+        {
+          "quadro": "suites/ti_mensagem.png",
+          "legenda": "Joice chama no celular: dá para ajudar ou dizer que hoje não dá."
+        },
+        {
+          "quadro": "suites/ti_tigela_maior.png",
+          "legenda": "Uma cor pronta, duas para descobrir."
+        },
+        {
+          "quadro": "suites/ti_cor_maior.png",
+          "legenda": "A pergunta parece à toa."
         }
       ]
     },
@@ -333,7 +511,14 @@
           "quadro": "saude/00796",
           "legenda": "A foto da festa ganha uma legenda nova."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Saúde, semana 4: Surpresa para Mateus",
+          "saude-scene_15_aniversario_surpresa"
+        ]
+      ],
+      "fica": "A legenda na foto da festa e a conquista Shiu!"
     },
     {
       "id": "atividade-lampada",
@@ -354,7 +539,14 @@
           "quadro": "suites/lampada_7_fim.png",
           "legenda": "O varal acende, e a lâmpada queimada vai com você."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Startup, semana 4, na festa dos mil estudantes",
+          "startup-st_14_comemoracao"
+        ]
+      ],
+      "fica": "A lâmpada queimada no quarto do final e a conquista Metade por vez."
     },
     {
       "id": "atividade-sombra",
@@ -375,7 +567,14 @@
           "quadro": "suites/sombra_10_ademar.png",
           "legenda": "Seu Ademar entra no filme."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Nas três histórias, no favor do cineclube",
+          "favor-cineclube"
+        ]
+      ],
+      "fica": "A silhueta de Ademar no programa da sessão e a conquista Depois dos créditos."
     },
     {
       "id": "atividade-foto",
@@ -392,7 +591,22 @@
           "quadro": "saude/01548",
           "legenda": "A escolhida pode ir para o mural do quarto."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Saúde, semana 8",
+          "saude-scene_21_avaliacao_final"
+        ],
+        [
+          "Startup, semana 8",
+          "startup-st_18_lancamento"
+        ],
+        [
+          "Corporativo, semana 8",
+          "corporativo-co_18_implantacao_avaliacao"
+        ]
+      ],
+      "fica": "A foto que você escolheu, que pode ir para o mural do quarto, e a conquista Foto da equipe."
     },
     {
       "id": "atividade-rede",
@@ -414,7 +628,14 @@
           "quadro": "saude/01385",
           "legenda": "Na porta, cada camada mostra o que barra e o que deixa passar."
         }
-      ]
+      ],
+      "onde": [
+        [
+          "Nas três histórias, no fim da semana 7 e depois no laboratório do campus",
+          "lugar-predio_projeto"
+        ]
+      ],
+      "fica": "A conquista Saída fechada. O painel continua no laboratório até as 22h."
     },
     {
       "id": "atividade-momentos",

@@ -412,7 +412,7 @@ def joice():
     marcos = "".join(f'<li>{ampliavel(cg(m["cg"]), cg(m["cg"]), m["alt"], m["texto"])}<p><strong>{t(m["quando"])}</strong> {t(m["texto"])}</p></li>'
                      for m in d["marcos"])
     corpo = "".join(f'<article class="atividade" id="{c["id"]}">{palco(quadros_de(c["id"], c["quadros"]), c["id"], c["titulo"])}'
-                    f'<div><h3>{t(c["titulo"])}</h3>{paragrafos(c["texto"])}</div></article>' for c in d["cenas"])
+                    f'<div><h3>{t(c["titulo"])}</h3>{paragrafos(c["texto"])}{onde_e_fica(c)}{jogos_da(c["id"])}</div></article>' for c in d["cenas"])
     return capitulo("joice", "tarde", "Joice", d["lide"], f'<ol class="marcos">{marcos}</ol>{corpo}')
 
 
@@ -448,8 +448,9 @@ def objetos():
 def onde_e_fica(a):
     """Em que parte da história a atividade está e o que ela deixa."""
     linhas = []
-    if a.get("onde"):
-        linhas.append("<strong>Onde</strong> " + "; ".join(f'<a href="#{alvo}">{t(texto)}</a>' for texto, alvo in a["onde"]))
+    for campo, nome in (("onde", "Onde"), ("veja", "Veja")):
+        if a.get(campo):
+            linhas.append(f"<strong>{nome}</strong> " + "; ".join(f'<a href="#{alvo}">{t(texto)}</a>' for texto, alvo in a[campo]))
     if a.get("fica"):
         linhas.append("<strong>O que fica</strong> " + t(a["fica"]))
     return "".join(f'<p class="onde">{linha}</p>' for linha in linhas)
