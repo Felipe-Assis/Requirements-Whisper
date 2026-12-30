@@ -13,6 +13,10 @@ FATOS = json.loads((RAIZ / "docs/evolucao-2026-12-28/achados/implementacao/fatos
                    .read_text(encoding="utf-8"))
 PESSOAS = FATOS["pessoas"]
 LUGARES = FATOS["lugares"]
+BAIRROS = FATOS["bairros"]
+ENDERECOS = {l["nome"]: BAIRROS[l["bairro"]]["nome"] for l in LUGARES.values()}
+ENDERECO = re.compile(r'\b(' + '|'.join(map(re.escape, ENDERECOS)) + r'),? (?:na|no|em) ('
+                      + '|'.join(re.escape(b["nome"]) for b in BAIRROS.values()) + r')\b')
 IDS = FATOS["chamados"].keys() | FATOS["gastos"].keys()
 MIDIA = re.compile(r"""["']((?:images|gui|audio)/[\w .()/-]+\.(?:webp|png|jpg|svg|ogg|mp3|wav|opus))["']""")
 NOMES = re.compile(r'\[NOME_(\w+)\b')
@@ -109,6 +113,9 @@ def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
                 if (m[2], m[3], m[4].lower()) != (ficha["nome"], ficha["icone"], ficha["cor"]):
                     yield i, "app", f"nome, ícone ou cor de {m[1]} diverge de {ficha['fonte']}"
         for trecho in re.findall(r'"([^"]*)"', t):
+            for local, bairro in ENDERECO.findall(trecho):
+                if bairro != ENDERECOS[local]:
+                    yield i, "bairro", f"{local} em {bairro}, mapa indica {ENDERECOS[local]}"
             for produto in re.findall(r'\b(?:Grana[A-Z]\w*|ByeBye\w+|Compas[so]\w*)\b', trecho):
                 if produto not in PRODUTOS:
                     yield i, "produto", produto
@@ -133,6 +140,11 @@ def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
             if re.search(r'Na terça.*exclusão nova chega à metade', t):
                 yield i, "liberacao", "J01 mantém 1 a cada 10 até o plantão de quarta"
         m = re.match(r'"(\w+)": \{"nome": _\("([^"]+)"', t)
+        if m and '"pos":' in t and m[1] in BAIRROS and m[2] != BAIRROS[m[1]]["nome"]:
+            yield i, "bairro", f"{m[1]} aparece como {m[2]}"
+        if m and m[1] in LUGARES and (bairro := re.search(r'"bairro": "(\w+)"', t)):
+            if bairro[1] != LUGARES[m[1]]["bairro"]:
+                yield i, "bairro", f"{m[1]} em {bairro[1]}"
         if m and '"pos":' not in t and m[1] in LUGARES and m[2] != LUGARES[m[1]]["nome"]:
             yield i, "lugar", f"{m[1]} aparece como {m[2]}"
         for lugar in re.findall(r'"lugar": "(\w+)"', t):

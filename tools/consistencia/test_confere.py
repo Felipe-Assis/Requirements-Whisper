@@ -111,6 +111,13 @@ class ErrosPlantados(unittest.TestCase):
     def test_favor(self):
         self.comparar("lugar", '"lugar": "orla"', '"lugar": "orla_errada"')
 
+    def test_bairro(self):
+        self.comparar("bairro", '"Aceleradora Maré, no Cais da Maré."', '"Aceleradora Maré, no Centro."')
+        mapa = '"aceleradora": {"nome": _("Aceleradora Maré"), "bairro": "cais_mare"}'
+        self.comparar("bairro", mapa, mapa.replace("cais_mare", "centro"))
+        nome = '"cais_mare": {"nome": _("Cais da Maré"), "pos": (1590, 560)}'
+        self.comparar("bairro", nome, nome.replace("Maré", "Mar"))
+
     def test_arquivos(self):
         for tipo, caminho in [("imagem", "images/characters/st_mobile/neutral.png"),
                               ("som", "audio/effects/bus.ogg")]:

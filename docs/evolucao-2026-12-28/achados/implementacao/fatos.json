@@ -70,6 +70,15 @@
     "copa_danilo": {"uso": "camisa23 no favor das camisas", "fonte": "game/story/favores/19_camisas.rpy:337"},
     "Joice": {"uso": "Encontro na cor escolhida, preto sem escolha", "fonte": "game/logic/namoro.rpy:117", "looks": {"preto": "casual_preto", "amarelo": "passeio", "vermelho": "vermelho", "azul": "praia", "rosa": "celebracao", "marrom": "campus_livre"}, "arte": "game/data/namoro.rpy:47"}
   },
+  "bairros": {
+    "laranjeiras": {"nome": "Laranjeiras", "fonte": "game/data/mapa_cidade.rpy:33"},
+    "botafogo": {"nome": "Botafogo", "fonte": "game/data/mapa_cidade.rpy:34"},
+    "aterro": {"nome": "Aterro", "fonte": "game/data/mapa_cidade.rpy:35"},
+    "centro": {"nome": "Centro", "fonte": "game/data/mapa_cidade.rpy:36"},
+    "cais_mare": {"nome": "Cais da Maré", "fonte": "game/data/mapa_cidade.rpy:37"},
+    "cidade_universitaria": {"nome": "Cidade Universitária", "fonte": "game/data/mapa_cidade.rpy:38"},
+    "caju": {"nome": "Caju", "fonte": "game/data/mapa_cidade.rpy:39"}
+  },
   "lugares": {
     "republica": {"nome": "República das Amendoeiras", "bairro": "laranjeiras", "predio": true, "fonte": "game/data/mapa_cidade.rpy:48"},
     "predio_projeto": {"nome": "Prédio da equipe (Polo de Tecnologia)", "bairro": "cidade_universitaria", "predio": true, "fonte": "game/data/mapa_cidade.rpy:51"},
