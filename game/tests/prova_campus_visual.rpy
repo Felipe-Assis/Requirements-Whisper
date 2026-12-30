@@ -96,6 +96,8 @@ testsuite prova_campus_visual:
         assert eval favor_historia_valor("prova", "resposta_2") == "ambiguidade"
 
     testcase prova_devolutiva_corrigida_e_par_depois_da_revisao:
+        parameter noite = [False, True]
+        $ set_time(20 if noite else 14, 0)
         run Function(favor_iniciar, "prova")
         $ favor_escolher("prova", "resposta_1", "registro")
         $ favor_escolher("prova", "resposta_2", "regra")
@@ -110,7 +112,8 @@ testsuite prova_campus_visual:
         advance until screen "choice"
         click "Completar a resposta"
         advance until eval renpy.showing("prova_folha")
-        screenshot rw_insp.cap("pcv_prova_par")
+        assert eval bool(renpy.showing("bg campus_sala_noite")) == noite
+        screenshot rw_insp.cap("pcv_prova_par" + ("_noite" if noite else ""))
         assert eval favor_historia_valor("prova", "nota_revisada") == 10
         assert eval favor_historia_valor("prova", "nota_original") == rw_pcv_nota
         assert eval favor_historia_valor("prova", "revisao") == "registro_verificacao_ambiguidade"

@@ -213,10 +213,15 @@ init python:
         folha = favor_prova_folha(momento)
         if folha is None:
             return
-        # A mais recente fica junto da caneca.
+        # A mais recente fica junto da caneca. Cada folha leva uma sombra curta, e à noite o papel pega a luz quente da sala.
         pecas = folha[::-1] if isinstance(folha, tuple) else (folha,)
-        renpy.show("prova_folha", what=Fixed(*[localidade_material_projetado(Transform(c, xysize=(420, 580)), quad, (1920, 1080))
-                                               for c, quad in zip(pecas, FAVOR_PROVA_MESA)]))
+        luz = TintMatrix("#e9bc97") if renpy.showing("bg campus_sala_noite") else None
+        camadas = []
+        for c, quad in zip(pecas, FAVOR_PROVA_MESA):
+            sombra = Transform(c, xysize=(420, 580), matrixcolor=TintMatrix("#000000"), alpha=0.3)
+            camadas.append(localidade_material_projetado(sombra, tuple((x + 5, y + 4) for x, y in quad), (1920, 1080)))
+            camadas.append(localidade_material_projetado(Transform(c, xysize=(420, 580), matrixcolor=luz), quad, (1920, 1080)))
+        renpy.show("prova_folha", what=Fixed(*camadas))
 
     def favor_prova_anotacao(primeira, segunda):
         """Anotação de Helena na folha devolvida: o que cada resposta entregue fez. Sem resposta registrada, não comenta."""
