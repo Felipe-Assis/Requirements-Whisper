@@ -114,9 +114,11 @@ testsuite pausas_conversa:
         pause 2.2
         assert eval rw_audio_music_gain == 0.0
         assert eval (rw_pc.volume("rw_ambience") == 0.0) == (rota == "corporativo")
+        assert eval rw_pausa == (rota == "corporativo")
         screenshot rw_insp.cap(foto)
         advance until eval rw_pc.fala(depois)
         assert eval rw_audio_music_gain == rw_pc_ganho
+        assert eval not rw_pausa
         assert not screen "pausa_conversa"
         pause 0.8
         assert eval rw_pc.volume("rw_ambience") > 0

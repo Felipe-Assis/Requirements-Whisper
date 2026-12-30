@@ -173,7 +173,9 @@ label co_16b_chamado:
     # A pergunta fica no plano com todos: é para Rosângela que ela vai se voltar.
     $ cam25_sai(1.0)
     co_dev "E a ligação do Edson falso, quem foi que atendeu?"
+    $ rw_pausa_comeca()
     call pausa_de_conversa("nada") from _co_16b_pausa
+    $ rw_pausa_termina()
     show co_supervisora neutral at corp_ponta(760)
     $ cam25_foco(0.40, y=0.36, z=1.20, t=2.0)
     co_supervisora "Quem atendeu fez o que eu cobro, que é ser rápido. Então essa pergunta é pra mim."
