@@ -38,6 +38,9 @@ init python in jogos_prova:
     def anda(quanto=None, ate=None, joga=True):
         """Anda a partida em passos de 1/60. ate: para quando esta função disser que sim."""
         m, i = jogos.mesa, 0
+        # Outra janela na frente pausa o jogo, e ele tem razão. Aqui a partida segue.
+        renpy.display.interface.keyboard_focused = True
+        m.pausa(False)
         while m.J is not None and i < 60 * (quanto or 900):
             if ate and ate(m.J):
                 return True
@@ -46,6 +49,12 @@ init python in jogos_prova:
             m.anda(1 / 60.0)
             i += 1
         return ate is None
+
+    def foto(nome, maior=False):
+        """O arquivo da captura. Se o jogo pausou sozinho, a foto sairia errada."""
+        if jogos.mesa.para:
+            raise Exception("%s: a partida está em pausa." % nome)
+        return store.rw_insp.cap(nome, maior)
 
     def fim():
         anda(ate=lambda J: J.fase == "fim")
@@ -491,24 +500,24 @@ testsuite evo_jogos_capturas_frescobol:
         run Call("joguinhos_abrir")
         pause until screen "joguinhos"
         pause .4
-        screenshot rw_insp.cap("app", maior)
+        screenshot jogos_prova.foto("app", maior)
         click id "jogos_app_frescobol"
         pause until eval jogos_prova.pag() == "capa"
         pause .3
-        screenshot rw_insp.cap("frescobol-capa", maior)
+        screenshot jogos_prova.foto("frescobol-capa", maior)
         click id "jogos_jogar"
         pause until eval jogos_prova.pag() == "jogo"
         pause .2
-        screenshot rw_insp.cap("frescobol-pronto", maior)
+        screenshot jogos_prova.foto("frescobol-pronto", maior)
         run Function(jogos_prova.anda, 9)
         pause .1
-        screenshot rw_insp.cap("frescobol-9s", maior)
+        screenshot jogos_prova.foto("frescobol-9s", maior)
         run Function(jogos_prova.anda, None, lambda J: J.passa and J.passa.aviso <= 0 and 150 < J.passa.x < 450)
         pause .05
-        screenshot rw_insp.cap("frescobol-passa", maior)
+        screenshot jogos_prova.foto("frescobol-passa", maior)
         run Function(jogos_prova.anda, None, lambda J: J.mom == "sol")
         pause .05
-        screenshot rw_insp.cap("frescobol-sol", maior)
+        screenshot jogos_prova.foto("frescobol-sol", maior)
         run Function(jogos.mesa.pausa, True)
         pause .3
         screenshot rw_insp.cap("frescobol-pausa", maior)
@@ -516,15 +525,15 @@ testsuite evo_jogos_capturas_frescobol:
         run Function(jogos_prova.fim)
         pause until eval jogos_prova.pag() == "fim"
         pause .3
-        screenshot rw_insp.cap("frescobol-fim", maior)
+        screenshot jogos_prova.foto("frescobol-fim", maior)
         click id "jogos_recordes"
         pause .3
-        screenshot rw_insp.cap("frescobol-recordes", maior)
+        screenshot jogos_prova.foto("frescobol-recordes", maior)
         click id "jogos_voltar"
         pause until eval jogos_prova.pag() == "fim"
         click id "jogos_niveis"
         pause .3
-        screenshot rw_insp.cap("frescobol-niveis", maior)
+        screenshot jogos_prova.foto("frescobol-niveis", maior)
 
 testsuite evo_jogos_capturas_pombo:
     enabled False
@@ -548,28 +557,28 @@ testsuite evo_jogos_capturas_pombo:
         pause until screen "joguinhos"
         click id "jogos_app_pombo"
         pause .3
-        screenshot rw_insp.cap("pombo-capa", maior)
+        screenshot jogos_prova.foto("pombo-capa", maior)
         click id "jogos_calma"
         pause .3
-        screenshot rw_insp.cap("pombo-calma", maior)
+        screenshot jogos_prova.foto("pombo-calma", maior)
         run Function(jogos.joga, "tempo")
         pause .2
         run Function(jogos_prova.anda, 6)
         pause .1
-        screenshot rw_insp.cap("pombo-6s", maior)
+        screenshot jogos_prova.foto("pombo-6s", maior)
         run Function(jogos_prova.anda, None, lambda J: J.k == "coisas" and any([p.est == "desce" for p in J.pombos]))
         pause .05
-        screenshot rw_insp.cap("pombo-coisas", maior)
+        screenshot jogos_prova.foto("pombo-coisas", maior)
         run Function(jogos_prova.anda, None, lambda J: J.chefe is not None and J.chefe.hp < J.chefe.max)
         pause .05
-        screenshot rw_insp.cap("pombo-sindico", maior)
+        screenshot jogos_prova.foto("pombo-sindico", maior)
         run Function(jogos_prova.fim)
         pause until eval jogos_prova.pag() == "fim"
         pause .3
-        screenshot rw_insp.cap("pombo-fim", maior)
+        screenshot jogos_prova.foto("pombo-fim", maior)
         click id "jogos_recordes"
         pause .3
-        screenshot rw_insp.cap("pombo-recordes", maior)
+        screenshot jogos_prova.foto("pombo-recordes", maior)
 
 testsuite evo_jogos_capturas_parado:
     enabled False
@@ -593,23 +602,23 @@ testsuite evo_jogos_capturas_parado:
         run Function(jogos_prova.anda, None, lambda J: J.n == 5 and J.mov is None)
         assert eval not jogos.mesa.T.mov and not jogos.mesa.T.pedacos
         pause .05
-        screenshot rw_insp.cap("parado-louca")
+        screenshot jogos_prova.foto("parado-louca")
         run Function(jogos.vai, "capa", "frescobol")
         run Function(jogos.joga, "tempo")
         run Function(jogos_prova.anda, None, lambda J: J.vento is not None)
         pause .05
         assert eval not jogos.mesa.T.rastro
-        screenshot rw_insp.cap("parado-frescobol")
+        screenshot jogos_prova.foto("parado-frescobol")
         run Function(jogos.vai, "capa", "pombo")
         run Function(jogos.joga, "tempo")
         run Function(jogos_prova.anda, None, lambda J: J.chefe is not None and J.chefe.abre)
         pause .05
         assert eval not jogos.mesa.T.pedacos
-        screenshot rw_insp.cap("parado-pombo")
+        screenshot jogos_prova.foto("parado-pombo")
         run Function(jogos.sai)
         run Function(jogos.vai, "recordes", "pombo")
         pause .2
-        screenshot rw_insp.cap("recordes-corporativo")
+        screenshot jogos_prova.foto("recordes-corporativo")
 
 testsuite evo_jogos_capturas_louca:
     enabled False
@@ -632,26 +641,26 @@ testsuite evo_jogos_capturas_louca:
         run Call("joguinhos_abrir", "louca")
         pause until screen "joguinhos"
         pause .3
-        screenshot rw_insp.cap("louca-capa", maior)
+        screenshot jogos_prova.foto("louca-capa", maior)
         click id "jogos_jogar"
         pause .3
-        screenshot rw_insp.cap("louca-pronto", maior)
+        screenshot jogos_prova.foto("louca-pronto", maior)
         run Function(jogos_prova.anda, None, lambda J: J.n == 7 and J.mov is not None)
         pause .05
-        screenshot rw_insp.cap("louca-7", maior)
+        screenshot jogos_prova.foto("louca-7", maior)
         run Function(jogos_prova.anda, None, lambda J: J.alto > 760)
         pause .1
-        screenshot rw_insp.cap("louca-teto", maior)
+        screenshot jogos_prova.foto("louca-teto", maior)
         run Function(jogos_prova.anda, None, lambda J: J.alto > 1400 or J.fase == "fim")
         pause .1
-        screenshot rw_insp.cap("louca-telhado", maior)
+        screenshot jogos_prova.foto("louca-telhado", maior)
         run Function(jogos_prova.fim)
         pause until eval jogos_prova.pag() == "fim"
         pause .3
-        screenshot rw_insp.cap("louca-fim", maior)
+        screenshot jogos_prova.foto("louca-fim", maior)
         click id "jogos_niveis"
         pause .3
-        screenshot rw_insp.cap("louca-niveis", maior)
+        screenshot jogos_prova.foto("louca-niveis", maior)
         run Function(jogos.joga, "calma")
         pause .3
-        screenshot rw_insp.cap("louca-calma", maior)
+        screenshot jogos_prova.foto("louca-calma", maior)
