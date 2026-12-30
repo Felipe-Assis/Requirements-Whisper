@@ -302,6 +302,16 @@ screen notebook_registro(rec, cores, estilo, tam):
             xsize 670
             text __("{nome}: “{fala}”").format(nome=__(AMIGOS_DATA[ficha["contato"]]["name"]), fala=__(ficha["fala"])) style "caderno_texto" size tam substitute False id "notebook_quem_ensinou"
             text __("De onde veio, na semana {n}").format(n=ficha["semana"]) style "caderno_dica" size (tam - 4)
+    $ excecao = caderno_excecao(rec["id"])
+    if excecao is not None:
+        add Solid("#d9d2ba") ysize 2
+        text _("Tem exceção?") style "caderno_texto" size tam bold True
+        if excecao:
+            text __(excecao["texto"]) style "caderno_texto" size tam substitute False id "notebook_excecao"
+            $ quem_contou = __("{nome} contou").format(nome=__(AMIGOS_DATA[excecao["contato"]]["name"]))
+            text (quem_contou + ((", " + __("semana {n}").format(n=excecao["semana"])) if excecao["semana"] else "")) style "caderno_dica" size (tam - 4) substitute False
+        else:
+            text _("Ainda não sei.") style "caderno_dica" size tam id "notebook_excecao"
     $ evidencia = notebook_evidencia_doc(rec["id"])
     if evidencia:
         textbutton _("Ver evidência no projeto"):

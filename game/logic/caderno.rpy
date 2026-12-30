@@ -1,5 +1,5 @@
-# O que o notebook acrescenta aos registros: quem ensinou e onde a pessoa parou.
-# São consultas: abrir uma página não muda a partida.
+# O que o notebook acrescenta aos registros: quem ensinou, a exceção que a pessoa
+# encontrou e onde ela parou. São consultas: abrir uma página não muda a partida.
 
 init -1 python:
     # O dict do próprio Python não volta com o rollback: o notebook reabre onde a pessoa parou.
@@ -47,3 +47,40 @@ init python:
         rota = current_route()
         semana = dict(zip((r["id"] for r in route_records(rota)), SEMANAS_REGISTROS[rota]))[rec["id"]]
         return {"frases": frases, "marcada": marcada, "contato": contato, "fala": fala, "semana": semana}
+
+    # Exceção de um registro: como saber que a pessoa já a encontrou, o texto, quem contou e a semana.
+    CADERNO_EXCECOES = {
+        "saude_reg_casos_uso": (lambda: "saude_p_cpf" in store.pistas_usadas,
+            _("Paciente sem documento: entra um cadastro provisório, com nome, data de nascimento e nome da mãe. O CPF fica pendente."),
+            "developer_requirements", 3),
+        "saude_reg_arquitetura": (lambda: bool(store.joseph_relato),
+            _("Peça pronta também falha: depois das 21h, a biblioteca de datas mostrava o dia seguinte."),
+            "developer_coding", 4),
+        "st_reg_criterio": (lambda: "st_reg_mudanca" in store.registros,
+            _("O gasto excluído some da lista, mas a data da exclusão fica no servidor. Sem ela, um envio atrasado traria o almoço de volta."),
+            "st_techlead", 4),
+        "st_reg_lgpd": (lambda: "st_reg_lgpd" in store.registros,
+            _("Os registros de acesso ficam guardados por seis meses, mesmo depois que a pessoa apaga a conta. É a lei que manda."),
+            "st_techlead", 7),
+        "co_reg_manutencao": (lambda: "co_reg_verificacao" in store.registros,
+            _("Mudança padrão já nasce aprovada e não espera o CAB. Foi assim com a troca da senha antiga."),
+            "co_qualidade", 7),
+        "co_reg_criterio": (lambda: "co_reg_inspecao" in store.registros,
+            _("Chamado de senha sem resposta: a rotina das 72 h fecha sozinha e escreve uma descrição padrão."),
+            "co_supervisora", 3),
+        "co_reg_legado": (lambda: "co_p_norte" in store.pistas,
+            _("Chamado de Manaus: a rotina das 72 h grava a hora de Brasília, e o relatório mostra 73."),
+            "co_legado", None),
+    }
+
+    def caderno_excecao(registro_id):
+        """None: este registro não tem a pergunta. Dict vazio: ainda não sei."""
+        if registro_id not in CADERNO_EXCECOES:
+            return None
+        contada, texto, contato, semana = CADERNO_EXCECOES[registro_id]
+        if contada():
+            return {"texto": texto, "contato": contato, "semana": semana}
+        # Quem não ouviu o causo do Jorge encontra a mesma diferença no teste da semana 6.
+        if registro_id == "co_reg_legado" and store.co_farol_reproduzido:
+            return {"texto": texto, "contato": "co_dev", "semana": 6}
+        return {}

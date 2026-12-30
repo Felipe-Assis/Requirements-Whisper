@@ -228,3 +228,29 @@ testsuite evo_notebook:
         pause 0.1
         # Nada da barra invade o relógio nem passa da altura dela.
         assert eval rw_nb2.barra_cabe()
+
+    testcase excecao_so_aparece_depois_de_encontrada:
+        $ registrar("st_reg_criterio")
+        $ registrar("st_reg_mvp")
+        $ rw_notebook_lugar.update(aba="registros", registro_id="st_reg_criterio")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval renpy.get_widget("notebook_registros", "notebook_excecao").text[0] == __("Ainda não sei.")
+        $ rw_nb2.cap("excecao_antes")
+        pause 0.1
+        $ registrar("st_reg_mudanca")
+        pause 0.2
+        assert eval "almoço" in renpy.get_widget("notebook_registros", "notebook_excecao").text[0]
+        $ rw_nb2.cap("excecao_depois")
+        pause 0.1
+        click id "notebook_registro_st_reg_mvp"
+        pause 0.2
+        assert eval not rw_nb2.tem("notebook_excecao")
+
+    testcase excecao_do_legado_diz_quem_contou:
+        assert eval caderno_excecao("co_reg_legado") == {}
+        $ co_farol_reproduzido = True
+        assert eval caderno_excecao("co_reg_legado")["contato"] == "co_dev"
+        $ pistas = {"co_p_norte"}
+        assert eval caderno_excecao("co_reg_legado")["contato"] == "co_legado"
+        assert eval all(quem in AMIGOS_DATA for _c, _t, quem, _s in CADERNO_EXCECOES.values())
