@@ -37,6 +37,22 @@ def previsao():
 tempo = previsao()
 
 
+def minutos(hhmm):
+    h, m = hhmm.split(":")
+    return int(h) * 60 + int(m)
+
+
+CEU = {k: minutos(v) for k, v in FATOS["horario"]["ceu"].items() if k.startswith("inicio_")}
+
+
+def ceu_incompativel(fundo, instante):
+    if "poente" in fundo.split("_"):
+        return not CEU["inicio_tarde_dourada"] <= instante < CEU["inicio_anoitecer"]
+    if "noite" in fundo.split("_"):
+        return FATOS["horario"]["dia"][0] * 60 <= instante < CEU["inicio_noite"]
+    return False
+
+
 def blocos(texto):
     for m in re.finditer(r'^screen (\w+)[^\n]*:\n((?:[ \t].*(?:\n|$)|\n)*)', texto, re.M):
         corpo = re.sub(r'(?m)^\s*#.*$', '', m[2])
@@ -57,7 +73,7 @@ def blocos(texto):
 
 def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
     yield from blocos(texto)
-    hora = None
+    instante = None
     presentes = set()
     semana = re.search(r'_sem([1-8])\.rpy$', arquivo)
     rota = next((r for r in FATOS["semanas"] if "rota_" + r in arquivo), "saude")
@@ -133,20 +149,23 @@ def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
 
         # Esquecer ao mudar de ramo ou chamar outra cena. Não combinar caminhos exclusivos.
         if t.startswith(("label ", "if ", "elif ", "else:", "call ", "jump ", "return",
-                         "menu", "while ", "$ advance_minutes", "$ time_at_least")) or t.endswith(":"):
+                         "menu", "while ", "$ time_at_least")) or t.endswith(":"):
             presentes.clear()
-            hora = None
+            instante = None
         m = re.match(r'\$ set_time\((\d+),\s*(\d+)\)', t)
-        if m:
-            hora = int(m[1])
+        if t.startswith("$ set_time"):
+            instante = int(m[1]) * 60 + int(m[2]) if m else None
+        if t.startswith("$ advance_minutes"):
+            m = re.match(r'\$ advance_minutes\((\d+)\)', t)
+            instante = (instante + int(m[1])) % 1440 if m and instante is not None else None
         if t.startswith("scene "):
             presentes.clear()
         m = re.match(r'scene bg (\w+)', t)
         if m and fundos and m[1] not in fundos:
             yield i, "imagem", "bg " + m[1]
-        if m and hora is not None:
-            ini, fim = FATOS["horario"]["dia"]
-            noite = hora < ini or hora >= fim
+        if m and instante is not None:
+            hora, minuto = divmod(instante, 60)
+            noite = hora < FATOS["horario"]["dia"][0] or instante >= CEU["inicio_noite"]
             local, _, periodo = m[1].rpartition("_")
             luz = FATOS["horario"]["luz"]
             # O roteiro pode usar tarde desde o meio-dia (time_period).
@@ -154,9 +173,9 @@ def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
             troca = local in luz["locais"] and (
                 (periodo in ("manha", "dia") and hora >= luz["tarde"])
                 or (periodo == "tarde" and hora < 12))
-            if ((periodo == "noite" and not noite) or (periodo in ("manha", "tarde", "dia") and noite)
+            if (ceu_incompativel(m[1], instante) or (periodo in ("manha", "tarde", "dia") and noite)
                     or troca):
-                yield i, "hora", f"{hora}h com {m[1]}"
+                yield i, "hora", f"{hora:02}h{minuto:02} com {m[1]}"
             if semana and m[1] == "transito_noite" and not tempo(rota, int(semana[1]), "livre", hora)["chove"]:
                 yield i, "chuva", f"semana {semana[1]}, tempo seco com {m[1]} pintado com chuva"
         m = re.match(r'show (\w+) (\w+)', t)
@@ -179,20 +198,22 @@ def conferir_quadro(q):
     """Hora herdada de outra cena só pode ser provada pelo percurso."""
     t = q["fala"] or ""
     hora = q["hora"]
-    # Momentos curtos (inclusive o cartaz) escondem de propósito o relógio anterior.
-    if "top_right_clock" not in q["telas"] or not t:
-        return
-    if q["cena"].get("bg") == "quarto_noite" and "casa_sem" in q["arquivo"]:
-        inicio, fim = FATOS["horario"]["dia"]
-        if inicio <= int(hora[:2]) < fim:
-            yield "hora", f"{hora} com janela noturna na volta para casa"
-    m = re.search(r'Passo seis: às (\d+)h(\d+), o Compasso é ligado', t)
-    if m and hora != f"{int(m[1]):02}:{int(m[2]):02}":
-        yield "hora", f"relógio {hora}, ativação às {m[1]}h{m[2]}"
     if t.startswith("(mensagem)"):
         for cid, pose in q["cena"].items():
             if PESSOAS.get(cid, {}).get("nome") == q["quem"] and "portrait" not in pose and pose:
                 yield "mensagem", f"{q['quem']} em cena com pose {pose}"
+    # clock_screen.rpy mantém a tag mesmo em cenas com o relógio oculto.
+    if (not t or not q.get("relogio", True) or "top_right_clock" not in q["telas"]
+            or {"im_transicao", "im_mapa"}.intersection(q["telas"])):
+        return
+    fundo = q["cena"].get("bg", "")
+    if q.get("relogio") and ceu_incompativel(fundo, minutos(hora)):
+        yield "ceu", f"{hora} com {fundo}"
+    elif fundo == "quarto_noite" and "casa_sem" in q["arquivo"] and ceu_incompativel(fundo, minutos(hora)):
+        yield "hora", f"{hora} com janela noturna na volta para casa"
+    m = re.search(r'Passo seis: às (\d+)h(\d+), o Compasso é ligado', t)
+    if m and hora != f"{int(m[1]):02}:{int(m[2]):02}":
+        yield "hora", f"relógio {hora}, ativação às {m[1]}h{m[2]}"
 
 
 def main():
@@ -226,11 +247,17 @@ def main():
     quadros = 0
     if args.capturas:
         for arq in sorted(args.capturas.glob("*/quadros.jsonl")):
+            ceus = set()
             with arq.open(encoding="utf-8") as f:
                 for item in f:
                     q = json.loads(item)
                     quadros += 1
                     for codigo, msg in conferir_quadro(q):
+                        if codigo in ("ceu", "hora"):
+                            chave = q["arquivo"], msg
+                            if chave in ceus:
+                                continue
+                            ceus.add(chave)
                         erros += 1
                         print(f"{q['arquivo']}:{q['linha']} [{codigo}] {msg} ({arq.parent.name}/{q['quadro']})")
         if not quadros:

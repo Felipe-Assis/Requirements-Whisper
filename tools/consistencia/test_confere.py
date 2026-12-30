@@ -70,15 +70,28 @@ class ErrosPlantados(unittest.TestCase):
         self.comparar("hora", "$ set_time(12, 0)\nscene bg startup_coworking_tarde",
                        "$ set_time(11, 59)\nscene bg startup_coworking_tarde")
 
+    def test_ceu_de_verao(self):
+        noite = "$ set_time(18, 25)\n$ advance_minutes(40)\nscene bg startup_terraco_noite"
+        self.comparar("hora", noite, noite.replace("40", "39"))
+        self.assertFalse(list(confere.conferir("cena.rpy", noite.replace("40", "duracao"))))
+        poente = "$ set_time(17, 30)\nscene bg compasso_escritorio_janela_poente"
+        self.comparar("hora", poente, poente.replace("30", "29"))
+        self.comparar("hora", poente, poente.replace("17, 30", "18, 45"))
+
     def test_heranca_da_hora_e_mensagem_no_motor(self):
         q = dict(arquivo="st_03_casa_sem1.rpy", hora="17:15", fala="Cheguei.",
                  telas=["top_right_clock"], cena={"bg": "quarto_noite"})
         self.assertEqual([c for c, _ in confere.conferir_quadro(q)], ["hora"])
-        q.update(hora="18:15")
+        q.update(hora="19:15")
         self.assertFalse(list(confere.conferir_quadro(q)))
+        q.update(hora="18:15")
+        self.assertEqual([c for c, _ in confere.conferir_quadro(dict(q, relogio=True))], ["ceu"])
+        self.assertFalse(list(confere.conferir_quadro(dict(q, relogio=False))))
         q.update(fala="Passo seis: às 3h52, o Compasso é ligado.", hora="03:40", cena={})
         self.assertEqual([c for c, _ in confere.conferir_quadro(q)], ["hora"])
         q.update(hora="03:52")
+        self.assertFalse(list(confere.conferir_quadro(q)))
+        q.update(hora="03:40", relogio=False)
         self.assertFalse(list(confere.conferir_quadro(q)))
         q.update(quem="Davi", fala="(mensagem) Peraí.", cena={"st_mobile": "portrait"})
         self.assertFalse(list(confere.conferir_quadro(q)))

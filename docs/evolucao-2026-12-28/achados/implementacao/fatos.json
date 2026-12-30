@@ -163,6 +163,8 @@
     {"semana": 8, "graus": 24, "icone": "lua", "previsao": "Céu limpo", "fonte": "game/data/tempo.rpy:16"}
   ],
   "horario": {
+    "calendario": {"meses": ["janeiro", "fevereiro"], "cidade": "Rio de Janeiro", "fonte": "Orca msg_4a74cf2c1068, coordenação, 2026-12-30", "indicios": ["game/story/intermissoes/corporativo/s05.rpy:181", "game/story/intermissoes/corporativo/s08.rpy:147", "game/story/rota_startup/st_18_lancamento.rpy:117", "game/data/tempo.rpy:9"]},
+    "ceu": {"inicio_tarde_dourada": "17:30", "inicio_anoitecer": "18:45", "inicio_noite": "19:05", "fonte": "Orca msg_4a74cf2c1068, coordenação, 2026-12-30"},
     "dia": [
       6,
       18
