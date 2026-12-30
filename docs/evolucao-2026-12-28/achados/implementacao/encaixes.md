@@ -135,7 +135,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 ## Anotado em 30/12, 16:00
 
-- [ ] **Fonte (D14), resultado às cegas.** Seis personas simuladas: A 12, B 13, C 18, hoje 23, D 24 (soma das posições, menor é melhor). O Astra, também às cegas: B, A, D, C, hoje. Espera o voto do dono.
+- [ ] **Fonte (D14), resultado às cegas.** Seis personas simuladas: A 12, B 13, C 18, hoje 23, D 24 (soma das posições, menor é melhor). O Astra, também às cegas: B, A, D, C, hoje. **O dono votou na A em 30/12** e pediu outra letra dentro do celular e do notebook.
 - [ ] **2E:** o estilo `app_t` está preso à `DejaVuSans.ttf`; usar `gui.interface_text_font`, para a troca da fonte valer lá também.
 - [ ] **2D para 2B:** o ícone do SGC no notebook abre `app_sgc`. A moldura `7ea0c61b` já está na 2D como `fbde76d8`.
 - [ ] **2D para 3A:** `rw_app_apresentar("copia_rafa", "startup", 6)` quando a cópia do Rafa for instalada.
@@ -143,9 +143,28 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **2D para 2C e onda 3:** chamar os eventos `chegada_*` nas cenas em que cada aplicativo aparece; hoje a história ainda não chama.
 - [ ] **2D, tradução:** 252 textos em `relatorios/2d/textos.md` da pasta de trabalho.
 - [ ] **2D na versão conjunta:** repetir `evo_produtos` e `evo_celular` depois da 2A e da 2B.
-- [ ] **Sombra (1E), revisão de `2f627447`.** Nitidez entra. Faltam medidas de Valéria, Edson, Davi, Sérgio e colega da optativa, o lado da luz em alguns lugares e a borda entre as pernas. Não vista em web nem em celular: conferir antes de publicar.
-- [ ] **Sinais (1F), revisão de `4f697312`.** Entra com ajustes: cinco falas em que o sinal some ou a câmera corta, teste que exige lugar em todas, pose alegre nas falas 19 e 88. Os 21 continuam na história.
+- [x] **Sombra (1E), revisão de `2f627447`.** Corrigido em `2b269d3f`, em releitura. Nitidez entra. Faltavam medidas de Valéria, Edson, Davi, Sérgio e colega da optativa, o lado da luz em alguns lugares e a borda entre as pernas. Não vista em web nem em celular: conferir antes de publicar.
+- [x] **Sinais (1F), revisão de `4f697312`.** Corrigido em `c85fcfd5`, em releitura. Eram: cinco falas em que o sinal some ou a câmera corta, teste que exige lugar em todas, pose alegre nas falas 19 e 88. Os 21 continuam na história.
 - [ ] **Sinais depois da 1C na main:** gerar de novo `encaixe-testes.patch`, usar `chat_sinal` no caso `retratos`, rever as poses das falas 23 e 66 e apagar as 15 imagens antigas (menos `riso`, do Frescobol, e `reflexao`, enquanto a 2A usar).
 - [ ] **Aplicativos (2D), revisão de `0afcb0d7`.** Sete ajustes, três graves: beta que esconde o gasto repetido, documento repetido aceito e rascunho da central visível no celular do Edson.
 - [ ] **2D para 3A, 3B e 3C:** "Publicado" passa a depender do acontecimento na história. As linhas vêm em `provas/2d/encaixe-historia.patch`.
 - [ ] **Câmera (2F), revisão de `5300c57e`.** Entra depois de três acertos: foto que não grava, falas de Davi, Joseph e Kauã sem a cabeça no quadro e teclado na legenda. Falta conferir na web e em celular.
+- [ ] **Partidas salvas (1B), `48823662`.** Entregue e em revisão. Falta repetir as suítes das bancadas e do `hud_modal` com a margem nova dos botões (`a2b5cf09`).
+- [ ] **"Onde eu parei", textos da história.** O esboço aprovado (`parei7`) lembrava o acontecimento: "Na sexta, a Bia mandou a foto do caderno". Hoje a frase é geral, como "Você terminou a semana 3." Depois das falas da 1C e das cenas da onda 3, escrever por semana e rota uma frase do que aconteceu, uma do que ficou no meio e uma do que vem, sem contar o que a pessoa ainda não viu.
+- [ ] **Peso dos saves:** com a foto maior, cada save vai de cerca de 165 KB para 330 KB. Conferir na web e no celular antes de publicar.
+- [ ] **Partidas salvas, revisão de `b1ef24fd`.** Não entra ainda: gravar por cima sem pergunta quando falta a foto, Delete no cartão errado e clique que passa por baixo do resumo. Mais quatro acertos menores. A 2B já trabalha sobre `48823662` e precisa juntar a correção depois.
+- [ ] **Letra dos aparelhos (D14).** Comparar nas telas de 2A, 2B e 2D: Nunito, Source Sans 3 e, no SGC, a DejaVu de hoje, com cara de sistema antigo. O dono escolhe. Na troca, uma ou duas variáveis de fonte lidas pelos estilos dos aparelhos.
+- [ ] **Notebook com Texto maior (2B).** Dois casos de `notebook_acoes` não alcançam "Revisitar bancada" sem rolar; já era assim antes da 1C.
+- [ ] **Falas (1C), ponto `c8951f46`.** Junção provada em `ca781356`: lint e quatro suítes, cinco avisos de consistência (quatro ruas com chuva, da 1A, e a liberação J01, da 3A). Entra na main quando as suítes longas terminarem.
+- [ ] **Só o texto (T07).** Sem a caixa, a parte de baixo das cenas fica à mostra. A lista de pés cortados, emendas e objetos que a caixa escondia vai para o Encaixe. A receita de contorno precisa ler também com a letra A.
+
+## Contra a volta de versão antiga, 30/12
+
+- [ ] Antes de cada junção, conferir se algum arquivo da main voltaria ao estado antigo (`sem_volta.py` na pasta de trabalho) e ler à mão os que mudaram dos dois lados. Hoje são quatro na 1C e dois na 1D.
+- [ ] Toda frente junta a main antes da última rodada de testes e das capturas.
+- [ ] Depois de 2A e 1F na main, todas as frentes abertas trazem a main, para os testes mostrarem a conversa e os sinais novos.
+- [ ] No fim da onda 1, uma busca confirma que não sobrou carinha antiga, tela antiga de conversa nem função retirada em uso.
+- [ ] **Sinais (1F), `c85fcfd5`: liberado na releitura.** Na junção, ligar as medidas à pose da cena e medir de novo as falas 19 e 88.
+- [ ] **Bancadas (1D), `b277d0ae`: liberada na releitura.** Junta a main e a 1C na própria branch e entra logo depois das falas.
+- [ ] **Celular (2A), revisão de `bc44f752`.** Seis correções: conversa que troca de pessoa e dá amizade errada, semana da mensagem de sexta, lugar no mapa, relato do concurso da Joice, prévia e tiques. Só a 1F ainda chama função retirada da conversa antiga; nenhuma outra frente.
+- [x] **Sombra e nitidez (1E) na main,** junção `ed7f800f`. O Encaixe roda `tools/sombra_solas.py` depois de mexer em arte. Sobras antigas: os dois Joões das camisas e Bento passeando ficam fora do teste, por terem imagem de outro tamanho.

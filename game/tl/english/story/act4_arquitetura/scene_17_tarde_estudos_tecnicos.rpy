@@ -147,20 +147,20 @@ translate english scene_17_tarde_estudos_tecnicos_354b2bf4:
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:108
 translate english scene_17_tarde_estudos_tecnicos_c4cf07e1:
 
-    # developer_quality "Se quiser, tenho um template de checklist para revisar requisitos e código. Vou te enviar por e-mail!"
-    developer_quality "Se quiser, tenho um template de checklist para revisar requisitos e código. Vou te enviar por e-mail!"
+    # developer_quality "Ah, eu tenho um modelo de checklist pra revisar requisito e código. Vou te mandar por e-mail!"
+    developer_quality "Ah, eu tenho um modelo de checklist pra revisar requisito e código. Vou te mandar por e-mail!"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:114
 translate english scene_17_tarde_estudos_tecnicos_af359fe0:
 
-    # developer_ai "Topa uma call? Posso te mostrar notebooks práticos de classificação, clusterização e até uns exemplos reais de predição de exames médicos."
-    developer_ai "Topa uma call? Posso te mostrar notebooks práticos de classificação, clusterização e até uns exemplos reais de predição de exames médicos."
+    # developer_ai "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico."
+    developer_ai "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:115
 translate english scene_17_tarde_estudos_tecnicos_0acf9764:
 
-    # developer_ai "Ah, e tem vários datasets públicos para você experimentar algoritmos sem medo!"
-    developer_ai "Ah, e tem vários datasets públicos para você experimentar algoritmos sem medo!"
+    # developer_ai "Ah, e tem um monte de dataset público pra você brincar com algoritmo sem medo!"
+    developer_ai "Ah, e tem um monte de dataset público pra você brincar com algoritmo sem medo!"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:120
 translate english scene_17_tarde_estudos_tecnicos_4baa9303:
@@ -171,20 +171,20 @@ translate english scene_17_tarde_estudos_tecnicos_4baa9303:
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:123
 translate english scene_17_tarde_estudos_tecnicos_76d475db:
 
-    # developer_test "Se quiser revisar algum teste, me chama! Nada como aprender praticando."
-    developer_test "Se quiser revisar algum teste, me chama! Nada como aprender praticando."
+    # developer_test "Quer revisar uns testes? Me chama! Praticando você pega muito mais rápido."
+    developer_test "Quer revisar uns testes? Me chama! Praticando você pega muito mais rápido."
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:127
 translate english scene_17_tarde_estudos_tecnicos_79c995fa:
 
-    # "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. Agora entende, na prática, como o gerenciamento de riscos e o acompanhamento do cronograma são vitais para o sucesso de um projeto — bem além da teoria.{/i}"
-    "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. Agora entende, na prática, como o gerenciamento de riscos e o acompanhamento do cronograma são vitais para o sucesso de um projeto — bem além da teoria.{/i}"
+    # "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}"
+    "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:140
 translate english scene_17_tarde_estudos_tecnicos_3ea72cf3:
 
-    # "Fim da Semana 5\n\nAprendizado: Gestão de riscos e cronogramas não são só burocracia. Quando bem aplicados, garantem organização, transparência e qualidade no desenvolvimento de software."
-    "Fim da Semana 5\n\nAprendizado: Gestão de riscos e cronogramas não são só burocracia. Quando bem aplicados, garantem organização, transparência e qualidade no desenvolvimento de software."
+    # "Fim da Semana 5"
+    "Fim da Semana 5"
 
 translate english strings:
 

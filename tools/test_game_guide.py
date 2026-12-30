@@ -1,9 +1,12 @@
 """Falas e atividades acompanham a sintaxe das fontes Ren'Py."""
 import csv
 import io
+import sys
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_story_docs
 from build_game_guide import activity_outputs, spoken_lines
 

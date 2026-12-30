@@ -21,13 +21,13 @@ label co_16_codificacao:
     with dissolve
 
     $ corp_foco("co_legado", 1.12)
-    co_legado "Bom dia, [player_name]. Hoje você mexe no coração do fechamento. Sem pressão."
-    co_legado "Mentira. Tem pressão, sim. Mas a gente divide."
+    co_legado "Bom dia! Hoje você mexe no coração do fechamento. Sem pressão."
+    co_legado "Mentira, tem pressão sim. Mas a gente divide."
     if energia_cansaco():
-        co_legado "E você chegou com cara de quem não descansou no fim de semana. Café primeiro, código depois. Código com sono vira incidente."
+        co_legado "E você está com cara de quem não descansou no fim de semana. Primeiro o café, depois o código, que código com sono vira incidente."
     $ corp_foco("co_dev", 1.14)
-    co_dev "Bora! A camada já recebe os chamados do SGC e traduz para o modelo do Compasso. Falta a regra de verdade."
-    co_dev "Você implementa a validação da descrição e a exceção da rotina das 72 h. Eu sigo na tela de consulta."
+    co_dev "Bora! A camada já recebe os chamados do SGC e traduz pro modelo do Compasso. Agora falta a regra de verdade."
+    co_dev "Você faz a validação da descrição e a exceção da rotina das 72 h, e eu sigo na tela de consulta."
 
     $ cam25_corta()
     scene bg compasso_escritorio_telas_manha
@@ -40,7 +40,7 @@ label co_16_codificacao:
     show co_legado thinking at corp_pos(620, 0.58)
     with dissolve
     $ corp_foco("co_legado", 1.16)
-    co_legado "Antes de digitar a primeira linha, me conta. Por onde você começa?"
+    co_legado "Antes de digitar a primeira linha, me conta: por onde você começa?"
 
     $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_abordagem"):
@@ -49,24 +49,24 @@ label co_16_codificacao:
         "Aproveitar e refatorar a tela de fechamento do SGC, que é confusa.":
             $ co_erro("co_ok_abordagem")
             show co_legado serious at corp_pos(620, 0.58)
-            co_legado "São 4 mil linhas sem teste. Você mudaria o escopo da RFC e o risco de regressão sem ninguém pedir."
-            co_legado "A RFC que vai ao CAB fala da camada, não do JSF. Mexer na tela antiga seria outra mudança, com outro risco."
+            co_legado "São 4 mil linhas sem teste. Você ia mudar o escopo da RFC e aumentar o risco de regressão sem ninguém ter pedido."
+            co_legado "E a RFC que vai para o CAB fala da camada, não fala do JSF. Mexer na tela antiga é outra mudança, com outro risco."
 
         "Escrever primeiro testes de caracterização do que o SGC faz hoje, inclusive a rotina das 72 h, e depois fazer a mudança pequena na camada." (ajuda=True, orientacao=_("Testes de caracterização registram o comportamento que o SGC já executa, inclusive as 72 horas. Eles permitem conferir se uma alteração pequena preservou as regras existentes.")):
             $ co_acerto("co_ok_abordagem")
             show co_legado neutral at corp_pos(620, 0.58)
-            co_legado "Isso. Primeiro você fotografa o que o sistema faz, certo ou errado. Depois mexe."
+            co_legado "Isso. Primeiro você tira uma foto do que o sistema faz, certo ou errado, e depois mexe."
             co_legado "Se alguma coisa mudar sem querer, o teste avisa antes da central."
 
         "Copiar a consulta SQL do relatório antigo para ganhar tempo.":
             $ co_erro("co_ok_abordagem")
             show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
-            co_dev "Essa consulta varre a tabela inteira e tem o bug de fuso de 2014. Copiar é herdar os dois."
+            co_dev "Essa consulta varre a tabela inteira. E eu desconfio que ela erra a hora do Norte desde 2014. Se você copia, pode levar os dois problemas junto."
             co_dev "No pico das nove, com 140 atendentes lendo o mesmo Oracle, isso trava a tela de todo mundo."
 
     if not co_ok_abordagem:
         show co_legado thinking at corp_pos(620, 0.58)
-        co_legado "Vamos de novo, com calma. O que você precisa ter nas mãos antes de alterar?"
+        co_legado "Vamos de novo, com calma. O que você precisa ter na mão antes de mexer?"
         menu (tipo="trabalho", questao="co_ok_abordagem"):
             "Como você reformula?"
 
@@ -83,15 +83,15 @@ label co_16_codificacao:
     "{i}Você e [NOME_CO_DEV] fazem pair. Quando um escreve o teste, quem está do lado lê em voz alta o que ele confere.{/i}"
     $ corp_foco("co_dev", 1.12, t=2.0)
     co_dev "Primeiro teste: chamado de Reset de senha, aberto há 72 h, sem retorno do solicitante. O SGC resolve sozinho e deixa a Solução vazia."
-    co_dev "Passou. Acabamos de documentar o defeito mais famoso do prédio."
-    co_dev "Segundo: a data de fechamento da rotina. Espera aí."
+    co_dev "Passou! A gente acabou de documentar o defeito mais famoso do prédio."
+    co_dev "Segundo: a data de fechamento da rotina... Ih, espera aí."
 
     $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
     play sound "audio/effects/teclado.ogg"
     "{i}O teste falha. Um chamado de Manaus foi aberto no horário local, mas a rotina grava o fechamento sempre no fuso de Brasília, uma hora à frente.{/i}"
     "{i}No relatório das filiais do Norte, os chamados de senha parecem levar 73 horas para fechar, e não 72.{/i}"
 
-    co_dev "Olha isso. É o tal bug de fuso de 2014. Todo mundo desconfiava, ninguém tinha provado. Bora consertar?"
+    co_dev "Olha isso! É o tal bug de fuso de 2014. Todo mundo desconfiava e ninguém nunca tinha provado. Bora consertar?"
 
     # Pista do terceiro encontro da mentoria (formato 2): sem ela, a cena segue igual.
     $ cam25_sai()
@@ -101,8 +101,8 @@ label co_16_codificacao:
                 $ pista_usar("co_p_norte")
                 show co_legado neutral at corp_pos(620, 0.58)
                 with dissolve
-                co_legado "A hora do Norte. Em 2015 a gente riu, prometeu olhar e não registrou nada."
-                co_legado "Desta vez anota o causo junto. Desde quando acontece, quem reclamou, qual relatório e com quem ficou o problema."
+                co_legado "É a hora do Norte. Em 2015 a gente riu, prometeu olhar e não registrou nada."
+                co_legado "Desta vez anota o causo junto: desde quando acontece, quem reclamou, em qual relatório e com quem ficou o problema."
                 $ add_friendship_point("co_legado", 0.5)
                 hide co_legado
                 with dissolve
@@ -110,30 +110,30 @@ label co_16_codificacao:
                 pass
     "{i}Você lembra do cartão no quadro. A mudança da RFC é a regra da descrição. O fuso não está lá.{/i}"
     $ corp_foco("co_dev", 1.14)
-    co_dev "É, eu sei. Se eu mexer agora, o relatório do Norte muda e ninguém pediu. É chefão escondido no mapa: a gente marca e volta depois, com equipamento."
+    co_dev "É, eu sei. Se eu mexer agora, o relatório do Norte muda sem ninguém ter pedido. É tipo chefão escondido no mapa: a gente marca e volta depois, com equipamento."
     "{i}Vocês ajustam o teste para registrar o comportamento atual, fuso fixo e tudo, e abrem um registro de problema para a próxima rodada.{/i}"
     $ cam25_sai()
-    co_dev "Se não está registrado, não aconteceu. Falei igual à [NOME_CO_QUALIDADE]. Não conta para ela."
+    co_dev "Se não está registrado, não aconteceu. Nossa, falei igual à [NOME_CO_QUALIDADE]! Não conta pra ela."
 
     "{i}Com os testes escritos, a mudança cabe em poucas linhas. Sem descrição, o chamado continua Em atendimento. Na rotina das 72 h, entram o texto padrão e o autor \"sistema\".{/i}"
 
     call co_oficina_resolucao from _co16_oficina_resolucao
     call screen artefatos_vivos_tela(rota="corporativo", em_cena=True)
     $ co_av_mudanca = __(dict(CO_FAROL_PATCHES)[co_farol_patch])
-    co_dev "Você deixou a mudança “[co_av_mudanca]” na bancada. O histórico mostra os eventos dessa amostra; isso ainda não publica uma mudança no SGC."
+    co_dev "A mudança “[co_av_mudanca]” ficou na bancada. O histórico mostra o que aconteceu nessa amostra, mas no SGC mesmo ainda não mudou nada."
 
     # Quadro de rastreabilidade (docs/design/intermissoes-corporativo.md, seção 7.1).
     # A lacuna achada aqui decide como o bug aparece na co_17.
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
-    co_dev "Antes do almoço, a [NOME_CO_QUALIDADE] pediu o quadro de rastreabilidade do que a gente mexeu. Vai anexo na RFC."
-    co_dev "Cada critério liga num requisito e num teste. Se não liga, alguém pergunta no CAB."
+    co_dev "A [NOME_CO_QUALIDADE] pediu o quadro de rastreabilidade do que a gente mexeu, pra antes do almoço. Vai anexado na RFC."
+    co_dev "Cada critério tem que ligar num requisito e num teste. Se não ligar, alguém vai perguntar no CAB."
     call rast_atividade("co_rast_farol") from _rast_co16
     call screen av_documento_tela(notebook_documento("co_doc_arquitetura_visual"))
     if rast_lacuna_achada("co_rast_farol"):
-        co_dev "Critério sem teste. Bem achado. Escrevo agora: atendente pela URL, acesso negado, tentativa na trilha."
+        co_dev "Ó, um critério sem teste. Bem achado! Vou escrever agora: o atendente tenta pela URL, leva acesso negado, e a tentativa vai pra trilha."
         "{i}O teste novo entra na suíte. Ele falha, como devia: a verificação ainda está só na tela. O [NOME_CO_DEV] anota para corrigir no servidor.{/i}"
     else:
-        co_dev "Quadro fechado. Mando para a [NOME_CO_QUALIDADE]."
+        co_dev "Quadro fechado. Vou mandar pra [NOME_CO_QUALIDADE]."
 
     $ set_time(14, 0)
     scene bg compasso_escritorio_telas_tarde
@@ -142,7 +142,7 @@ label co_16_codificacao:
     show co_dev mesa_neutral at corp_mesa(1010, 375, 0.44)
     with dissolve
     $ corp_foco("co_dev", 1.12)
-    co_dev "Abri meu pull request da tela de consulta. Revisa para mim? Segundo olhar sempre acha alguma coisa."
+    co_dev "Abri o pull request da tela de consulta. Revisa pra mim? Quem olha de fora sempre acha alguma coisa."
 
     # Lê a amostra da bancada logo acima; o PNG antigo mostrava outra solicitante e outro estado.
     show screen co_cartao_chamado("homologacao")
@@ -167,29 +167,29 @@ label co_16_codificacao:
 
         "Comento nomes de variáveis e formatação.":
             $ co_erro("co_ok_review")
-            co_dev "Valeu, ajusto. Mas olha: passou batido que a API aceita descrição vazia vinda da integração."
+            co_dev "Valeu, vou ajustar. Mas olha, passou batido que a API aceita descrição vazia quando vem da integração."
             co_dev "A tela bloqueia, mas a integração do SGC passa direto."
 
         "A regra está só na tela. A API também precisa recusar descrição vazia, com um teste para isso." (ajuda=True, orientacao=_("A integração pode chamar a API sem usar a tela. Por isso a descrição obrigatória precisa ser validada no servidor, com teste direto da API, para impedir publicação que contorne a interface.")):
             $ co_acerto("co_ok_review")
             show co_dev mesa_thinking at corp_mesa(1010, 375, 0.44)
             $ corp_foco("co_dev", 1.16)
-            co_dev "Pegou. Os testes passavam porque nenhum chamava a API direto."
-            co_dev "Botão desabilitado é só a porta da frente. A integração entra pela porta dos fundos."
+            co_dev "Boa, pegou! Os testes passavam porque nenhum chamava a API direto."
+            co_dev "Eu tranquei a porta da frente, que é o botão, e a integração entra pela dos fundos."
             $ cam25_sai()
 
     if not co_ok_review:
         show co_dev mesa_thinking at corp_mesa(1010, 375, 0.44)
-        co_dev "Deixa eu fazer a pergunta que a [NOME_CO_QUALIDADE] faria. Por onde mais um chamado pode ser resolvido, além da tela?"
+        co_dev "Deixa eu fazer a pergunta que a [NOME_CO_QUALIDADE] ia fazer: fora a tela, por onde mais dá pra resolver um chamado?"
         menu (tipo="trabalho", questao="co_ok_review"):
             "Como você reformula o comentário?"
 
             "Pela API da integração. A validação precisa estar no servidor, com um teste que chame a API com descrição vazia." (ajuda=True, orientacao=_("A integração pode chamar a API sem usar a tela. Por isso a descrição obrigatória precisa ser validada no servidor, com teste direto da API, para impedir publicação que contorne a interface.")):
-                co_dev "Isso. Eu escrevi a regra onde eu via o botão. Erro meu, sem drama."
+                co_dev "Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama."
 
     $ corp_foco("co_dev", 1.12, t=2.4)
     "{i}[NOME_CO_DEV] escreve o teste novo. Ele falha, como devia. A regra vai para o servidor, e o teste passa.{/i}"
-    co_dev "Anotado: validação só na tela não vale. A API tem que recusar também."
+    co_dev "Anotado: validar só na tela não vale, a API tem que recusar também."
     $ cam25_sai()
 
     $ advance_minutes(120)
@@ -199,13 +199,13 @@ label co_16_codificacao:
     show co_legado neutral at corp_pos(690, 0.72)
     with corp_corte
     $ corp_foco("co_legado", 1.10)
-    co_legado "Sua vez de ouvir, [player_name]. Li seu pull request. Dois comentários."
-    co_legado "Primeiro: o teste se chama teste_fechamento_2. Daqui a cinco anos, alguém vê esse nome falhar e não sabe o que quebrou."
-    co_legado "Põe o comportamento no nome. Algo como: resolver sem descrição mantém Em atendimento."
+    co_legado "Agora é a sua vez de ouvir. Li o seu pull request e tenho dois comentários."
+    co_legado "O primeiro: o teste se chama teste_fechamento_2. Daqui a cinco anos alguém vê isso falhar e não sabe o que quebrou."
+    co_legado "Põe o comportamento no nome. Alguma coisa como \"resolver sem descrição mantém Em atendimento\"."
     show co_legado thinking at corp_pos(690, 0.72)
     $ corp_foco("co_legado", 1.18, t=2.4, desfoque=4.0)
-    co_legado "Segundo: descrição só com espaços. Esse caso eu conheço."
-    co_legado "Em 2011 um atendente descobriu que três espaços passavam na validação do SGC. Virou moda na central."
+    co_legado "O segundo: descrição só com espaços. Esse caso eu conheço bem."
+    co_legado "Em 2011 um atendente descobriu que três espaços passavam na validação do SGC, e virou moda na central."
     if "co_p_vazio" in pistas:
         "{i}Você lembra do fim de turno na central, na semana 2. Três espaços, e o SGC aceitou.{/i}"
 
@@ -217,19 +217,19 @@ label co_16_codificacao:
             $ add_friendship_point("co_legado", 1)
             show co_legado neutral at corp_pos(690, 0.72)
             $ corp_foco("co_legado", 1.12)
-            co_legado "É assim. Revisão não é nota, é conversa. Me chama quando subir de novo."
+            co_legado "É assim que se faz. Quando subir de novo, me chama que eu olho."
 
         "Pedir pair ao [NOME_CO_DEV] para o caso dos espaços.":
             $ add_friendship_point("co_dev", 1)
             show co_dev neutral at corp_vai(1080, 0.52)
             $ corp_foco("co_dev", 1.18, t=1.6)
-            co_dev "Bora! Fico devendo uma depois da API. Você escreve o teste, eu tento quebrar."
+            co_dev "Bora! Depois dessa da API eu te devo uma. Você escreve o teste e eu tento quebrar."
 
         "\"Mas funciona.\"":
             show co_legado serious at corp_pos(690, 0.72)
             $ corp_foco("co_legado", 1.18, t=2.0, desfoque=4.0)
-            co_legado "Funcionar hoje é o mínimo. O teste é para quem mexer aqui daqui a cinco anos."
-            co_legado "Pode ser você. Pode ser alguém que nunca vai poder me ligar."
+            co_legado "Funcionar hoje é o mínimo. Esse teste é para quem for mexer nisso daqui a cinco anos."
+            co_legado "Pode ser você, pode ser alguém que não vai ter como me ligar."
 
     play music music_office_relaxed fadein 1.5
     $ cam25_sai()
@@ -254,10 +254,10 @@ label co_16_codificacao:
     $ corp_foco("co_dev", 1.12)
     co_dev "Funciona na homologação! Semana que vem é com a [NOME_CO_QUALIDADE]."
     if co_negociacao_opcao == "investigar_agora":
-        co_dev "E à noite eu sigo com o WhatsApp. O provedor mandou o contrato, e o jurídico já está lendo."
+        co_dev "E à noite eu sigo com o WhatsApp. O provedor mandou o contrato, e o jurídico já tá lendo."
     $ corp_foco("co_legado", 1.14)
-    co_legado "Mudança pequena, rede grande. Em 2008 a gente fazia o contrário e chamava de coragem."
-    co_legado "Chamava de coragem até a primeira sexta-feira à noite."
+    co_legado "Mudança pequena e bastante teste em volta. Em 2008 a gente fazia o contrário e chamava de coragem."
+    co_legado "Isso até a primeira sexta-feira à noite."
 
     hide co_legado
     hide co_dev
@@ -280,6 +280,6 @@ label co_16_codificacao:
     pause 1.0
     window show
 
-    "Fim da Semana 6\n\nAprendizado: no legado, primeiro você testa o que o código faz hoje. Depois você mexe."
+    "Fim da Semana 6\n\nUm chamado com três espaços na descrição já é recusado. Falta ver o que acontece quando alguém entra com o perfil errado."
 
     return

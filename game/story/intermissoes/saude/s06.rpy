@@ -35,7 +35,7 @@ label im_saude_s6_estudar_sala_reunioes:
     show developer_project serious
     developer_project "Agora vira."
     "{i}Ele desenha o mesmo triângulo de ponta-cabeça: quase tudo de ponta a ponta em cima, quase nada de unidade embaixo.{/i}"
-    developer_project "Sistema antigo. Teste só na mão, pela tela. Quarenta minutos para saber que quebrou."
+    developer_project "No sistema antigo era assim: teste só na mão, pela tela, e quarenta minutos pra saber que quebrou."
     "{i}Você entende sem ele precisar dizer: com a pirâmide invertida, a pipeline demora e o erro aparece tarde, quando já custa caro.{/i}"
     $ cam25_sai()
     developer_project "O nosso não vai ser assim."
@@ -51,26 +51,26 @@ label im_saude_s6_observar_ambulatorio:
     with dissolve
     "{i}A consulta corre bem. Ela preenche o histórico, atualiza os cigarros por dia, marca o próximo retorno e clica em Salvar.{/i}"
     "{i}Na tela aparece uma caixa cinza: \"Erro 0x80004005\". Embaixo, um único botão: OK.{/i}"
-    doutora_2 "Salvou ou não salvou?"
+    doutora_2 "Ué, salvou ou não salvou?"
     "{i}Ela clica em OK. A ficha volta com os campos preenchidos. Gravados ou não, não dá para saber.{/i}"
     doutora_2 "Se eu clicar em Salvar de novo, pode duplicar a consulta. Se eu não clicar, pode não ter salvado nada."
     "{i}Ela liga para a TI. Música de espera. A paciente olha para o relógio na parede.{/i}"
     "{i}Dez minutos depois, alguém atende, pede o número do erro, consulta alguma coisa e diz que salvou, sim.{/i}"
     show doutora_2 serious at clinica_enquadramento(right_zoom)
-    doutora_2 "Dez minutos. Ela veio de ônibus, de longe, e passou dez minutos me vendo ouvir musiquinha."
+    doutora_2 "Dez minutos! Ela veio de longe, de ônibus, e passou dez minutos me vendo ouvir musiquinha."
     "{i}Depois que a paciente sai, você pergunta o que a mensagem deveria ter dito.{/i}"
-    doutora_2 "Qualquer coisa que uma pessoa entenda."
-    doutora_2 "Salvou ou não. Se perdi alguma coisa, o quê. E o que eu faço agora. Só isso."
+    doutora_2 "Qualquer coisa que uma pessoa entenda!"
+    doutora_2 "Se salvou ou não salvou. Se eu perdi alguma coisa, o que foi. E o que é que eu faço agora. Só isso."
     menu (tipo="conversa"):
         "Perguntar se esse erro aparece sempre":
-            doutora_2 "Esse número eu já decorei. Aparece para tudo: rede, senha, impressora."
-            doutora_2 "Um erro que serve para tudo não diz nada."
+            doutora_2 "Esse número eu já sei de cor. Aparece pra tudo: rede, senha, impressora."
+            doutora_2 "Se é o mesmo erro pra tudo, eu continuo sem saber o que aconteceu."
         "Perguntar o que ela fazia nas outras vezes":
             doutora_2 "Na dúvida, eu anoto no papel e digito de novo à noite. O papel é o meu botão de desfazer."
     $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Você anota no caderno, sem nome: mensagem de erro também é requisito. Ela precisa dizer o que aconteceu, se algo se perdeu e o que fazer agora, com palavras de gente.{/i}"
     $ cam25_sai()
-    doutora_2 "Escreve isso em letra grande. E manda para o [NOME_DEVELOPER_CODING] antes que ele invente outro código de erro."
+    doutora_2 "Escreve isso em letra grande! E manda pro [NOME_DEVELOPER_CODING] antes que ele invente outro código de erro."
     hide doutora_2
     with dissolve
     return
@@ -83,29 +83,29 @@ label im_saude_ajudar_developer_security:
     "{i}No subsolo, a sala de servidores está fria e barulhenta. [NOME_DEVELOPER_SECURITY] tira caixas do chão para abrir espaço num rack para o servidor novo.{/i}"
     show developer_security serious at sa_lugar(right_zoom)
     with dissolve
-    developer_security "Chegou ajuda. Pega a ponta dessa caixa, por favor. Devagar, que tem cabo por baixo."
+    developer_security "Chegou ajuda! Pega a ponta dessa caixa, por favor. Devagar, que tem cabo por baixo."
     "{i}Vocês passam meia hora tirando poeira, caixas vazias e um monitor de tubo que ninguém sabe de onde veio.{/i}"
     "{i}Na parede, uma tela pequena mostra o painel da rotina de backup: uma fileira de quadradinhos verdes, um por dia.{/i}"
-    developer_security "Dois anos sem falhar. Toda noite, às onze, copia o banco inteiro para o outro prédio."
+    developer_security "Dois anos sem falhar. Toda noite, às onze, ele copia o banco inteiro pro outro prédio."
     "{i}Você pergunta quando foi a última vez que alguém restaurou uma dessas cópias.{/i}"
     show developer_security thinking
     developer_security "..."
     developer_security "Boa pergunta."
     "{i}Ele procura no wiki: 'restauração', 'restore', 'recuperar'. Só aparece a página que explica como configurar a rotina, de dois anos atrás. Nenhum teste. Nenhuma data.{/i}"
-    developer_security "Verde quer dizer que a cópia foi gravada. Não quer dizer que ela abre."
-    developer_security "Backup que nunca foi restaurado é um arquivo que a gente torce para estar certo."
+    developer_security "O verde só diz que a cópia foi gravada. Se ela abre, eu não sei."
+    developer_security "Se ninguém nunca restaurou, a gente só tá torcendo pra esse arquivo estar certo."
     menu (tipo="conversa"):
         "Sugerir testar uma restauração agora":
-            developer_security "Restaurar o banco inteiro leva horas, e a homologação está ocupada com os testes de hoje."
-            developer_security "Hoje não dá. Mas não vou fingir que não ouvi."
+            developer_security "Restaurar o banco inteiro leva horas, e a homologação tá ocupada com os testes de hoje."
+            developer_security "Hoje não dá. Mas eu não vou fingir que não ouvi."
         "Perguntar o que poderia faltar numa cópia":
-            developer_security "Tudo o que ninguém lembrou de incluir. O backup copia o que mandaram copiar, não o que a gente precisa."
+            developer_security "Tudo que ninguém lembrou de incluir. O backup copia o que mandaram copiar, e pode não ser o que a gente precisa."
     "{i}Ele anota no caderno de capa preta: 'Testar restauração do backup. Depois do deploy.'{/i}"
-    developer_security "Escrevi. Assim não fica só na minha cabeça."
+    developer_security "Pronto, escrevi. Assim não fica só na minha cabeça."
     $ cam25_foco(0.5, 0.32, 1.18)
     "{i}Vocês voltam às caixas. No fim, o rack tem espaço, os cabos estão presos com velcro e o monitor de tubo foi para o corredor, à espera de alguém com coragem de levar embora.{/i}"
     $ cam25_sai()
-    developer_security "Obrigado, [player_name]. Arrumar sala de servidor é a parte do trabalho que ninguém vê."
+    developer_security "Obrigado pela força. Arrumar sala de servidor é a parte do trabalho que ninguém vê."
     hide developer_security
     with dissolve
     return

@@ -105,7 +105,7 @@ testsuite audio_cenarios:
             advance until "Chegou na hora"
         else:
             run Jump("co_07_cafe")
-            advance until "Achei hoje lendo"
+            advance until "Olha isso aqui que eu achei hoje"
         pause .3
         assert eval rw_audio_background() == ("bg copa_casarao_almoco" if rota == "startup" else "bg copa_torre_tarde")
         screenshot "X:/dev-tmp/requirements-whisper/audio-contextos/copa_%s_%s.png" % (rota, maior)

@@ -70,6 +70,7 @@ init -1 python:
             pose = pose.child
         pose = getattr(pose, "target", pose)
         trans.mesh = True
+        trans.gl_drawable_resolution = False
         trans.shader = "rw.luz"
         arquivo = getattr(pose, "filename", None)
         trans.u_luz_rosto = luz_rosto(arquivo)

@@ -60,17 +60,17 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `favor_historia_concurso_joice_cena` · `if etapa == "preparar"; if _return == "esconder"` · linha 63 | Pedir uma repetição confortável e encerrar | `favor_escolher("concurso_joice", "observacao", "repetir")` |
 | `favor_historia_concurso_joice_cena` · `if etapa == "preparar"; if _return == "esconder"` · linha 67 | Parar e guardar o relato | `favor_escolher("concurso_joice", "observacao", "relato")` |
-| `favor_historia_concurso_joice_cena` · `elif etapa == "evento"` · linha 107 | Mostra a peça | Resposta: joice "Boa. Aí eles me perguntam, e eu só respondo." |
+| `favor_historia_concurso_joice_cena` · `elif etapa == "evento"` · linha 107 | Mostra a peça | Resposta: joice "Boa! Aí eles me perguntam e eu só respondo." |
 | `favor_historia_concurso_joice_cena` · `elif etapa == "evento"` · linha 109 | Fala do que mudou | Resposta: joice "Então fica com o desenho antigo na mão. Se eu travar, você levanta ele." |
-| `favor_historia_concurso_joice_cena` · `elif etapa == "evento"` · linha 111 | Respira primeiro | Resposta: joice "Isso eu tinha esquecido." |
+| `favor_historia_concurso_joice_cena` · `elif etapa == "evento"` · linha 111 | Respira primeiro | Resposta: joice "Nossa, isso eu tinha esquecido." |
 | `favor_historia_concurso_joice_cena` · `elif etapa == "relato"` · linha 169 | O que falaram da peça | Resposta: joice "Vou contar sem enfeitar." |
 | `favor_historia_concurso_joice_cena` · `elif etapa == "relato"` · linha 171 | Como você ficou | Resposta: joice "Tremi no começo. Depois me perguntaram da costura, e aí eu esqueci de tremer." |
-| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("concurso_joice", "presenca_evento")` · linha 193 | Que a barra não saiu do lugar | Resposta: joice "Não saiu mesmo! Eu olhei para ela o tempo todo." |
-| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("concurso_joice", "presenca_evento")` · linha 195 | Que você falou depressa, mas bem | Resposta: joice "Depressa eu sei. Do ‘bem’ eu vou me lembrar." |
-| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("concurso_joice", "presenca_evento")` · linha 197 | Que ainda falta acabamento | Resposta: joice "Falta. Pelo menos agora eu sei onde." |
-| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; else` · linha 202 | Demoro para gostar | Resposta: joice "Que alívio. Achei que fosse defeito meu." |
-| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; else` · linha 204 | Gosto logo e me arrependo depois | Resposta: joice "Eu faço ao contrário. Se a gente tirar a média, dá uma pessoa tranquila." |
-| `favor_historia_concurso_joice_cena` · `elif etapa == "continuidade"` · linha 235 | A de cima | Resposta: favor_nina "Também acho. É a que eu ia querer vestir." |
+| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("concurso_joice", "presenca_evento")` · linha 193 | Que a barra não saiu do lugar | Resposta: joice "Não saiu mesmo! Eu fiquei olhando pra ela o tempo todo." |
+| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("concurso_joice", "presenca_evento")` · linha 195 | Que você falou depressa, mas bem | Resposta: joice "Depressa eu sei que foi. Mas esse ‘bem’ eu vou guardar." |
+| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; if favor_historia_valor("concurso_joice", "presenca_evento")` · linha 197 | Que ainda falta acabamento | Resposta: joice "Falta mesmo. Pelo menos agora eu sei onde." |
+| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; else` · linha 202 | Demoro para gostar | Resposta: joice "Ai, que alívio! Achei que era defeito meu." |
+| `favor_historia_concurso_joice_cena` · `elif etapa == "retorno"; else` · linha 204 | Gosto logo e me arrependo depois | Resposta: joice "Comigo é ao contrário! Tirando a média, dá uma pessoa tranquila." |
+| `favor_historia_concurso_joice_cena` · `elif etapa == "continuidade"` · linha 235 | A de cima | Resposta: favor_nina "Também acho! É essa que eu ia querer vestir." |
 | `favor_historia_concurso_joice_cena` · `elif etapa == "continuidade"` · linha 237 | A de baixo | Resposta: favor_nina "Com o pano parado, sim. Agora levanta um pouco a ponta. Viu?" |
 
 </details>

@@ -36,7 +36,7 @@ class EntregaTests(unittest.TestCase):
                    "get_friendship_point": lambda c: 10,
                    "route_data": lambda r: {"produto": r},
                    "route_records": lambda r: []}
-        for name in ("oficina_saude", "oficina_trocado", "oficina_farol", "entrega_projeto", "avaliacao_projeto"):
+        for name in ("finais", "oficina_saude", "oficina_trocado", "oficina_farol", "entrega_projeto", "avaliacao_projeto"):
             load("game/logic/" + name + ".rpy", self.ns)
 
     def f(self, name, *args):

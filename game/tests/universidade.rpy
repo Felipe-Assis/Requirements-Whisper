@@ -22,7 +22,7 @@ init python:
         # Sem a reserva a aula nem é oferecida (im_opcoes) e o fluxo volta sem abrir a folha.
         if not agenda_reservar(semana, "quinta", "aula"):
             raise Exception("fixture da universidade: reserva da aula recusada na rota %s, semana %d" % (rota, semana))
-        set_time(18, 30)
+        set_time(19, 10)
         im_iniciar(semana, bloco="quinta")
 
     def rw_universidade_tres_folhas(rota):
@@ -96,7 +96,7 @@ testsuite universidade:
         click id "uni_ideia_foco"
         click id "uni_concluir"
         advance until "Retorno da aula."
-        assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
+        assert eval (game_hour, game_minute, im_minutos, energia_semana) == (20, 10, 30, 7)
         assert eval ("universidade_" + rota + "_hierarquia") in registros
         assert eval universidade_caderno[rota]["hierarquia"]["aplicacao"] is None
         assert eval im_registro_semana(rw_universidade_semana(rota))["acoes"] == [["campus_sala", "aula", "campus_sala"]]
@@ -271,7 +271,7 @@ testsuite universidade:
         click id "uni_ideia_desempate"
         click id "uni_concluir"
         advance until "Retorno da aula."
-        assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
+        assert eval (game_hour, game_minute, im_minutos, energia_semana) == (20, 10, 30, 7)
         assert eval "universidade_startup_fila" in registros
         assert eval "P-09" in universidade_caderno["startup"]["fila"]["observacao"]
         assert eval universidade_caderno["startup"]["fila"]["primeira_acao"].startswith("Montei minha fila")

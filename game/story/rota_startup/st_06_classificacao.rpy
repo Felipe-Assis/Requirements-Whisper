@@ -16,20 +16,20 @@ label st_06_classificacao:
     scene bg startup_coworking_parede
     show st_mentora thinking at st_lugar("vidro")
     with corte_de_plano
-    st_mentora "Bora organizar isso. Quatro colunas."
+    st_mentora "Bora organizar isso em quatro colunas."
     "{i}[NOME_ST_MENTORA] recolhe os post-its antigos e escreve com caneta para vidro, em letra grande:{/i}"
     $ quadro_cena_mostrar("st06", 0)
     with dissolve
     $ cam25_foco(0.25, 0.45, 1.12, t=2.2)
     "Funcional · Não funcional · Restrição (lei, lojas, parceiros) · Ideia a validar"
-    st_mentora "Funcional é o que o app faz. Não funcional é como ele faz: rapidez, segurança, acessibilidade. Restrição é regra que vem de fora e a gente não escolhe. E ideia a validar é aposta, ainda sem evidência."
+    st_mentora "Funcional é o que o app faz. Não funcional é como ele faz: se é rápido, seguro, acessível. Restrição é regra que vem de fora, a gente não escolhe. E ideia a validar é aposta, ainda não tem evidência."
 
     show st_qualidade neutral at st_lugar("perto")
     with dissolve
     $ cam25_foco(0.74, 0.34, 1.10, t=2.0)
-    st_qualidade "E tem um motivo prático para separar, [player_name]. Cada tipo vira um teste diferente."
-    st_qualidade "Primeiro: funcional se testa executando. Segundo: não funcional se mede. Terceiro: restrição se confere com a regra externa. Quarto: ideia se valida com usuários."
-    st_qualidade "Se o post-it vai para a coluna errada, a gente testa do jeito errado. E passa achando que está tudo certo."
+    st_qualidade "E separar tem um motivo bem prático: cada tipo a gente testa de um jeito."
+    st_qualidade "O funcional a gente testa executando, o não funcional a gente mede. A restrição a gente confere com a regra de fora, e a ideia tem que validar com os usuários."
+    st_qualidade "Se o post-it for pra coluna errada, a gente testa do jeito errado. E o pior é que passa, e todo mundo acha que tá tudo certo."
 
     $ advance_minutes(20)
     $ rw_audio_direct("foco")
@@ -43,26 +43,26 @@ label st_06_classificacao:
         "Funcional: é um comportamento que o app executa." (ajuda=True, orientacao=_("Excluir com confirmação e atualizar o total são ações executadas pelo aplicativo. É funcional: o teste precisa confirmar a exclusão e observar a lista e o novo total.")):
             $ st_decidir("st_d06_funcional", True)
             show st_qualidade neutral at st_lugar("perto")
-            st_qualidade "Isso. Eu testo tocando em Excluir, confirmando e olhando a lista e o total."
+            st_qualidade "Isso! Pra testar, eu toco em Excluir, confirmo e olho a lista e o total."
 
         "Não funcional, porque é sobre a qualidade do total.":
             $ st_decidir("st_d06_funcional", False)
             show st_qualidade serious at st_lugar("perto")
-            st_qualidade "Quando você exclui, o gasto some e o total muda. Eu testo fazendo isso. Se fosse não funcional, eu ia medir tempo, ou quanta gente o app aguenta."
+            st_qualidade "Quando você exclui, o gasto some e o total muda. Pra testar, eu vou lá e faço isso. Se fosse não funcional, eu ia medir o tempo, ou quanta gente o app aguenta."
             menu (tipo="trabalho", questao="st_d06_funcional"):
                 "O que você faz com o post-it?"
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Excluir com confirmação e atualizar o total são ações executadas pelo aplicativo. É funcional: o teste precisa confirmar a exclusão e observar a lista e o novo total.")):
-                    st_qualidade "Funcional, então. Aí o teste é executar: excluir, confirmar e conferir se o gasto saiu e o total mudou."
+                    st_qualidade "Então é funcional. Aí o teste é executar mesmo: eu excluo, confirmo e vejo se o gasto saiu e o total mudou."
 
         "Ideia a validar.":
             $ st_decidir("st_d06_funcional", False)
             show st_mentora serious at st_lugar("vidro")
-            st_mentora "Já temos um episódio e nove avaliações. Isso é necessidade confirmada."
+            st_mentora "Mas a gente já tem um caso contado em detalhe e nove avaliações. Isso já é necessidade confirmada."
             menu (tipo="trabalho", questao="st_d06_funcional"):
                 "O que você faz com o post-it?"
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("Excluir com confirmação e atualizar o total são ações executadas pelo aplicativo. É funcional: o teste precisa confirmar a exclusão e observar a lista e o novo total.")):
                     show st_qualidade neutral at st_lugar("perto")
-                    st_qualidade "Funcional. A [NOME_ST_ESTUDANTE] contou o que aconteceu, com valor e tudo. Ideia a validar é pro que ninguém contou ainda."
+                    st_qualidade "É funcional. A [NOME_ST_ESTUDANTE] contou o que aconteceu, com valor e tudo! Ideia a validar é pro que ninguém contou ainda."
 
     $ quadro_cena_mostrar("st06", 1)
     $ advance_minutes(25)
@@ -75,25 +75,25 @@ label st_06_classificacao:
         "Não funcional, e precisa de número: abrir em até 2 segundos em 95%% das vezes, num celular de entrada com 4G." (ajuda=True, orientacao=_("A rapidez descreve uma qualidade da lista, não uma ação nova. O tempo, a frequência de atendimento e o aparelho/rede definidos tornam essa qualidade mensurável em condições reproduzíveis.")):
             $ st_decidir("st_d06_nao_funcional", True)
             show st_qualidade neutral at st_lugar("perto")
-            st_qualidade "Oxe, já veio com a medida! Com isso eu monto o teste amanhã."
+            st_qualidade "Oxe, já veio com a medida! Com isso eu monto o teste amanhã mesmo."
 
         "Funcional, porque fala da lista.":
             $ st_decidir("st_d06_nao_funcional", False)
             show st_qualidade serious at st_lugar("perto")
-            st_qualidade "A lista existir é funcional. A velocidade é uma qualidade, e qualidade se mede."
+            st_qualidade "Ter a lista é funcional. Agora, ela abrir rápido é uma qualidade, e qualidade a gente mede."
             menu (tipo="trabalho", questao="st_d06_nao_funcional"):
                 "O que você faz com o post-it?"
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A rapidez descreve uma qualidade da lista, não uma ação nova. O tempo, a frequência de atendimento e o aparelho/rede definidos tornam essa qualidade mensurável em condições reproduzíveis.")):
-                    st_qualidade "Não funcional. E escreve o número junto: até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Sem número, não tem como medir."
+                    st_qualidade "Então é não funcional. E escreve o número junto: até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Sem o número, como é que eu meço?"
 
         "Não funcional, e \"rápido\" já é suficiente.":
             $ st_decidir("st_d06_nao_funcional", False)
             show st_qualidade serious at st_lugar("perto")
-            st_qualidade "[NOME_ST_MOBILE] vai achar rápido no celular dele, de topo de linha. A [NOME_ST_ESTUDANTE], com o celular de 2019, não."
+            st_qualidade "Pro [NOME_ST_MOBILE] vai ser rápido, que o celular dele é top de linha. Pra [NOME_ST_ESTUDANTE], com aquele celular de 2019, não vai ser, não."
             menu (tipo="trabalho", questao="st_d06_nao_funcional"):
                 "O que você faz com o post-it?"
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A rapidez descreve uma qualidade da lista, não uma ação nova. O tempo, a frequência de atendimento e o aparelho/rede definidos tornam essa qualidade mensurável em condições reproduzíveis.")):
-                    st_qualidade "A coluna estava certa; faltava a medida. Até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Agora dá para medir."
+                    st_qualidade "A coluna tava certa, só faltava a medida. Até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Agora dá pra medir."
 
     $ quadro_cena_mostrar("st06", 2)
     $ advance_minutes(25)
@@ -108,27 +108,27 @@ label st_06_classificacao:
         "Ideia a validar, que depende de restrições: consentimento do Open Finance, parceiro autorizado e LGPD." (ajuda=True, orientacao=_("A importação automática ainda é uma hipótese, sem episódio confirmado como o da exclusão. Consentimento, parceiro autorizado e proteção dos dados são restrições que precisam ser investigadas antes de assumi-la.")):
             $ st_decidir("st_d06_ideia", True)
             show st_mentora neutral at st_lugar("vidro")
-            st_mentora "Exato. E a gente cola três post-its de restrição do lado, ligados por uma seta. Assim ninguém esquece do que essa ideia depende."
+            st_mentora "Exato. E a gente cola três post-its de restrição do lado, com uma seta, pra ninguém esquecer do que essa ideia depende."
 
         "Funcional obrigatório da 1.0, porque o CEO pediu.":
             $ st_decidir("st_d06_ideia", False)
             show st_mentora serious at st_lugar("vidro")
-            st_mentora "Ninguém contou um episódio sobre isso ainda, e depende de um parceiro autorizado. Se virar obrigatório agora, ocupa o espaço da exclusão segura."
+            st_mentora "Só que até agora ninguém contou um caso que precisasse disso, e ainda depende de um parceiro autorizado. Se virar obrigatório, toma o lugar da exclusão segura."
             menu (tipo="trabalho", questao="st_d06_ideia"):
                 "O que você faz com o post-it?"
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A importação automática ainda é uma hipótese, sem episódio confirmado como o da exclusão. Consentimento, parceiro autorizado e proteção dos dados são restrições que precisam ser investigadas antes de assumi-la.")):
                     show st_qualidade neutral at st_lugar("perto")
-                    st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Ideia se testa conversando com estudante, não com código."
+                    st_qualidade "Então vai pra ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. E antes de escrever código, a gente conversa com estudante."
 
         "Descartar, porque a [NOME_ST_ESTUDANTE] não quer.":
             $ st_decidir("st_d06_ideia", False)
             show st_mentora serious at st_lugar("vidro")
-            st_mentora "A [NOME_ST_ESTUDANTE] não quer agora, com o total errado. A vontade de digitar menos aparece em seis avaliações. Fica como hipótese."
+            st_mentora "A [NOME_ST_ESTUDANTE] não quer agora, com o total errado. Mas tem seis avaliações de gente querendo digitar menos, então fica como hipótese."
             menu (tipo="trabalho", questao="st_d06_ideia"):
                 "O que você faz com o post-it?"
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A importação automática ainda é uma hipótese, sem episódio confirmado como o da exclusão. Consentimento, parceiro autorizado e proteção dos dados são restrições que precisam ser investigadas antes de assumi-la.")):
                     show st_qualidade neutral at st_lugar("perto")
-                    st_qualidade "Ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. Fica na parede até a gente ter evidência para um lado ou para o outro."
+                    st_qualidade "Então vai pra ideia a validar, com as restrições do lado: consentimento do Open Finance, parceiro autorizado e LGPD. E fica na parede até a gente ter evidência, pra um lado ou pro outro."
 
     $ quadro_cena_mostrar("st06", 3)
     $ st_classif_acertos = st_contar("st_d06_funcional", "st_d06_nao_funcional", "st_d06_ideia")
@@ -151,10 +151,10 @@ label st_06_classificacao:
     show st_qualidade sentada at st_lugar("sentada")
     with dissolve
     $ cam25_foco(0.52, 0.35, 1.08, t=2.4)
-    st_qualidade "Estou lendo suas anotações da entrevista. Estão boas. Só uma coisa aqui me pegou."
+    st_qualidade "Tô lendo suas anotações da entrevista. Ficaram boas! Só teve uma coisa aqui que me pegou."
     st_qualidade "\"[NOME_ST_ESTUDANTE] achou confuso.\""
     show st_qualidade sentada at st_lugar("sentada")
-    st_qualidade "Confuso onde? Em qual passo? \"Confuso\" não é defeito, é uma sensação. Eu não consigo testar uma sensação."
+    st_qualidade "Confuso onde? Em qual passo? \"Confuso\" ainda não é um defeito, é o que ela sentiu, e isso eu não consigo testar!"
 
     $ cam25_sai()
     menu (tipo="conversa"):
@@ -163,16 +163,16 @@ label st_06_classificacao:
         "Me mostra como você anotaria?":
             $ add_friendship_point("st_qualidade", 1)
             show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Claro. Eu volto ao que ela contou e escrevo só o que dá para ver acontecendo."
+            st_qualidade "Claro. Eu volto no que ela contou e escrevo só o que dá pra ver acontecendo."
             "{i}[NOME_ST_QUALIDADE] apaga a frase e escreve outra:{/i}"
             "\"[NOME_ST_ESTUDANTE] procurou o botão de apagar na lista e não achou.\""
-            st_qualidade "Viu? Agora tem um lugar, uma ação e o que deu errado."
+            st_qualidade "Pronto, agora tem o lugar, o que ela fez e o que deu errado."
 
         "Posso mandar mensagem para a [NOME_ST_ESTUDANTE] confirmar onde foi?":
             $ add_friendship_point("st_mentora", 1)
             show st_mentora neutral at st_lugar("longe")
             with dissolve
-            st_mentora "(da mesa ao lado) Pode e deve. Voltar ao stakeholder é parte do trabalho."
+            st_mentora "(da mesa ao lado) Pode e deve! Voltar no stakeholder pra confirmar faz parte do trabalho."
             "{i}A resposta chega em poucos minutos.{/i}"
             call mensagem_recebida_entrada("st_estudante") from _feedback_st_06_classificacao_162
             show st_estudante portrait at retrato_remoto
@@ -187,9 +187,9 @@ label st_06_classificacao:
 
         "É só uma anotação, depois eu lembro.":
             show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Daqui a três semanas ninguém lembra. Anotação é memória da equipe."
+            st_qualidade "Ih, daqui a três semanas ninguém lembra mais. E todo mundo aqui vai usar essa anotação, eu inclusive."
             show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Pelo que você contou da entrevista, dá para escrever assim:"
+            st_qualidade "Pelo que você contou da entrevista, dá pra escrever assim:"
             "\"[NOME_ST_ESTUDANTE] procurou o botão de apagar na lista e não achou.\""
 
     hide st_qualidade
@@ -201,11 +201,11 @@ label st_06_classificacao:
     show st_qualidade positive at st_lugar("perto")
     with corte_de_plano
     "{i}No fim da tarde, vocês três param na frente da parede.{/i}"
-    st_mentora "Olha que bonito. De um lado, o que é necessidade confirmada. Do outro, o que ainda é aposta."
+    st_mentora "Olha que bonito! De um lado tá o que é necessidade confirmada, do outro o que ainda é aposta."
     $ cam25_foco(0.74, 0.36, 1.08, t=2.2)
-    st_qualidade "E cada coluna já diz como a gente vai testar. É isso que eu queria ver."
+    st_qualidade "E só de olhar a coluna eu já sei como vou testar. Era isso que eu queria."
     $ cam25_sai(1.2)
-    st_mentora "Amanhã o [NOME_ST_TECHLEAD] passa aqui para olhar as restrições. LGPD é com ele."
+    st_mentora "Amanhã o [NOME_ST_TECHLEAD] passa aqui pra olhar as restrições. LGPD é com ele."
 
     $ advance_minutes(25)
     hide st_mentora

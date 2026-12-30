@@ -5,7 +5,7 @@
 label st_12_casa_sem3:
     $ set_available("all")
     if im_retorno_apresentado(3):
-        $ time_at_least(19, 0)
+        $ time_at_least(19, 10)
         # A volta de sexta já foi mostrada ao encerrar o tempo livre.
         play music music_home_reflecting fadein 1.5
         scene bg quarto_noite
@@ -87,12 +87,15 @@ label st_12_casa_sem3:
 
     play music music_home_dreamy fadein 1.0
     scene black
+    show ultima_imagem st_3
     with fade
     $ set_time(22, 30)
     window hide
     pause 1.1
     window show
 
-    "{i}Fim da Semana 3\n\nRequisito bom tem quem, condição e resultado. Inspecionar antes de codar custa uma tarde; depois, custa um lançamento.{/i}"
+    "{i}Fim da Semana 3\n\nO [NOME_ST_TECHLEAD] foi procurar o seu lanche nos registros do servidor. Ainda não disse o que achou.{/i}"
+    hide ultima_imagem
+    with dissolve
 
     return

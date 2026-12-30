@@ -1,5 +1,5 @@
 # co_11_inspecao.rpy
-# Semana 3, quinta, 14h às 18h30. Inspeção (decisões 10 a 12), conflito com a
+# Semana 3, quinta, 14h às 19h25. Inspeção (decisões 10 a 12), conflito com a
 # rotina das 72 h decidido pela Rosângela, escrita livre (co_reabrir) e
 # conquista co_conq_inspetor. Fonte: docs/rotas/corporativo.md, co_11.
 
@@ -19,22 +19,22 @@ label co_11_inspecao:
     scene bg compasso_escritorio_janela_tarde
     show co_qualidade neutral at corp_pos(1240, 0.62)
     with corte_de_plano
-    co_qualidade "Boas-vindas à parte que todo mundo diz que é chata. E que mais economiza retrabalho."
+    co_qualidade "Boas-vindas! Todo mundo diz que esta parte é chata, mas é a que mais economiza retrabalho."
     show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
     with dissolve
     $ corp_foco("co_mentora", 1.12)
-    co_mentora "A [NOME_CO_QUALIDADE] conduz. Eu observo e dou palpite quando ela deixar."
+    co_mentora "Quem conduz é a [NOME_CO_QUALIDADE]. Eu observo e dou palpite quando ela deixar."
 
     $ corp_foco("co_qualidade", 1.12)
     show co_qualidade thinking at corp_pos(1240, 0.62)
     $ rw_audio_direct("foco")
-    co_qualidade "Checklist curto. Para cada requisito, cinco perguntas:"
+    co_qualidade "O checklist é curto. Para cada requisito, a gente faz cinco perguntas:"
     $ cam25_sai()
     $ co_checklist_disponivel = True
     window hide
     call screen av_documento_tela(checklist_outra_rota("corporativo"))
     window show
-    co_qualidade "[player_name], começa você. Primeiro item."
+    co_qualidade "Você começa. Primeiro item."
 
     "\"RF-05: O solicitante pode reabrir um chamado resolvido.\""
 
@@ -43,25 +43,25 @@ label co_11_inspecao:
         "Faltam as condições: quem pode reabrir, até quando, se o motivo é obrigatório e o que acontece com a solução anterior." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
             $ co_acerto("co_ok_insp_ausente")
             show co_qualidade neutral at corp_pos(1240, 0.62)
-            co_qualidade "Isso. Informação ausente. A frase parece completa porque é curta, mas deixa quatro perguntas sem resposta."
-        "Está completo; o desenvolvedor decide os detalhes.":
+            co_qualidade "Exato, isso é informação ausente. A frase é curta, parece completa, e deixa quatro perguntas sem resposta."
+        "Está completo. O desenvolvedor decide os detalhes.":
             $ co_erro("co_ok_insp_ausente")
-            co_qualidade "O [NOME_CO_DEV] escolheria 30 dias. A [NOME_CO_SUPERVISORA] espera 7. A diferença só aparece no teste de aceitação, com a tela pronta e a central olhando."
+            co_qualidade "O [NOME_CO_DEV] ia escolher 30 dias, e a [NOME_CO_SUPERVISORA] espera 7. Essa diferença só ia aparecer no teste de aceitação, com a tela pronta e a central olhando."
         "O problema é o verbo: troque 'pode' por 'deve'.":
             $ co_erro("co_ok_insp_ausente")
-            co_qualidade "Obrigar alguém a reabrir não faz sentido. E trocar o verbo não preenche a lacuna: continua sem prazo, sem motivo e sem regra para a solução anterior."
+            co_qualidade "Aí a pessoa ia ser obrigada a reabrir, e isso não faz sentido. Trocar o verbo não preenche a lacuna: continua sem prazo, sem motivo e sem regra para a solução anterior."
 
     if not co_ok_insp_ausente:
-        co_mentora "Lê de novo como se você fosse testar amanhã. O que você precisaria perguntar antes?"
+        co_mentora "Lê de novo como se você fosse testar isso amanhã. O que você ia precisar perguntar antes?"
         menu (tipo="trabalho", questao="co_ok_insp_ausente"):
             "Que perguntas o requisito não responde?"
             "Quem pode reabrir, até quando, se precisa informar o motivo e o que acontece com a solução anterior." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
                 show co_qualidade neutral at corp_pos(1240, 0.62)
-                co_qualidade "Isso. O que a gente deixar em branco, quem pegar o código vai ter que decidir na pressa. Anota aí."
+                co_qualidade "São essas. O que a gente deixar em branco, quem pegar o código vai ter que decidir na pressa. Anota aí."
 
     $ advance_minutes(25)
     $ corp_foco("co_qualidade", 1.12)
-    co_qualidade "Próximo."
+    co_qualidade "Vamos ao próximo."
     "\"RNF-01: A consulta do chamado deve ser rápida mesmo nos horários de pico.\""
 
     $ cam25_sai()
@@ -69,58 +69,58 @@ label co_11_inspecao:
         "O que fazer com o RNF-01?"
         "Trocar por 'deve ser muito rápida e eficiente'.":
             $ co_erro("co_ok_insp_ambiguo")
-            co_qualidade "Continua sem número. Como alguém reprova esse teste? Para o [NOME_CO_DEV], dez segundos é rápido. Para o atendente com cliente na linha, não é."
-        "Tirar o requisito; desempenho é problema da infraestrutura.":
+            co_qualidade "Continua sem número. Como é que alguém reprova esse teste? Para o [NOME_CO_DEV], dez segundos é rápido. Para o atendente com cliente na linha, é uma eternidade."
+        "Tirar o requisito. Desempenho é problema da infraestrutura.":
             $ co_erro("co_ok_insp_ambiguo")
             co_qualidade "O Compasso lê o mesmo Oracle da central. Sem requisito, ninguém testa carga, e no pico das nove a tela do atendente trava junto."
         "Definir tempo, percentual, carga e horário do pico, como fizemos na classificação." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
             $ co_acerto("co_ok_insp_ambiguo")
             show co_qualidade neutral at corp_pos(1240, 0.62)
-            co_qualidade "Isso. Até 3 s em 95\% das consultas, com 1.500 usuários simultâneos no pico das 9h. Agora dá pra testar."
+            co_qualidade "Anotado: até 3 s em 95\% das consultas, com 1.500 usuários simultâneos no pico das 9h. Agora dá para testar."
 
     if not co_ok_insp_ambiguo:
-        co_mentora "Procura as palavras que cada pessoa leria de um jeito."
+        co_mentora "Procura as palavras que cada pessoa ia ler de um jeito diferente."
         menu (tipo="trabalho", questao="co_ok_insp_ambiguo"):
             "Quais palavras têm mais de uma leitura?"
             "'Rápida' e 'pico': até 3 s para 95\% das consultas, com 1.500 usuários simultâneos no pico das 9h." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
                 show co_qualidade neutral at corp_pos(1240, 0.62)
-                co_qualidade "Isso. Ambiguidade se resolve com número que a [NOME_CO_SUPERVISORA] e o [NOME_CO_DEV] leem igual."
+                co_qualidade "Pronto. Ambiguidade a gente resolve assim, com um número que a [NOME_CO_SUPERVISORA] e o [NOME_CO_DEV] leem igual."
 
     # Eco da caça à ambiguidade da co_09, depois da decisão para não dar a resposta.
     if amb_resultados.get("co_amb_termo", {}).get("concluido"):
-        co_qualidade "É o mesmo 'rápida' que vocês caçaram no termo de abertura. Palavra vaga volta quando alguém copia frase velha."
+        co_qualidade "É o mesmo 'rápida' que vocês caçaram no termo de abertura. Alguém copiou a frase velha, e ela voltou."
 
     $ advance_minutes(25)
     show co_qualidade serious at corp_pos(1240, 0.62)
     $ corp_foco(0.60, 1.14, t=2.4, y=0.4)
-    co_qualidade "Agora o que a [NOME_CO_MENTORA] anotou na segunda. Dois itens lado a lado."
+    co_qualidade "Agora, o que a [NOME_CO_MENTORA] anotou na segunda. São dois itens, lado a lado."
     "\"RF-03: O sistema deve impedir que um chamado seja resolvido sem descrição.\""
     "\"RN-07 (herdada do SGC): chamados de Reset de senha são resolvidos automaticamente após 72 h sem retorno.\""
 
     $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_insp_inconsistente"):
         "O que fazer com RF-03 e RN-07?"
-        "Apagar a RN-07; é regra velha do legado.":
+        "Suspender a RN-07 até que todo chamado tenha uma descrição escrita por uma pessoa.":
             $ co_erro("co_ok_insp_inconsistente")
-            co_qualidade "Ela fecha uns 300 chamados de senha por semana. Sem ela, a fila da central volta a crescer. Regra velha tem motivo: essa nasceu de uma greve."
+            co_qualidade "Ela fecha uns 300 chamados de senha por semana. Se ela parar, a fila da central volta a crescer. A regra tem motivo: nasceu de uma greve."
         "Apontar o conflito e levar a decisão à [NOME_CO_SUPERVISORA], dona da regra, com uma proposta." (ajuda=True, orientacao=_("Duas regras incompatíveis não podem ser satisfeitas ao mesmo tempo. Mostrar o conflito e consultar a dona do processo permite decidir e registrar qual comportamento deve valer.")):
             $ co_acerto("co_ok_insp_inconsistente")
             show co_qualidade neutral at corp_pos(1240, 0.62)
-            co_qualidade "Isso. Inconsistência não se resolve na mesa da equipe. Leva para quem é dona do processo, já com uma sugestão."
-        "Manter as duas; o código decide qual roda primeiro.":
+            co_qualidade "Exatamente. Isso é inconsistência, e a equipe não decide sozinha. A gente leva para a dona do processo, já com uma sugestão."
+        "Manter as duas e deixar cada rotina conferir só a sua regra.":
             $ co_erro("co_ok_insp_inconsistente")
-            co_qualidade "Aí o comportamento depende da ordem de execução. Um teste aprova, outro reprova, e ninguém sabe qual está certo."
+            co_qualidade "Aí a rotina das 72 h cumpre a dela e quebra a outra. Um teste aprova, outro reprova, e ninguém sabe qual está certo."
 
     if not co_ok_insp_inconsistente:
-        co_mentora "As duas regras têm motivo. A pergunta é quem tem autoridade para escolher."
+        co_mentora "As duas regras têm motivo para existir. Quem é que tem autoridade para escolher?"
         menu (tipo="trabalho", questao="co_ok_insp_inconsistente"):
             "Quem pode decidir qual regra vale?"
             "Quem é dona do processo: a [NOME_CO_SUPERVISORA]." (ajuda=True, orientacao=_("Duas regras incompatíveis não podem ser satisfeitas ao mesmo tempo. Mostrar o conflito e consultar a dona do processo permite decidir e registrar qual comportamento deve valer.")):
                 show co_qualidade neutral at corp_pos(1240, 0.62)
-                co_qualidade "Isso. A gente mostra o conflito e uma proposta. Quem decide é quem responde pela central."
+                co_qualidade "Ela mesma. A gente mostra o conflito e leva uma proposta, mas quem decide é quem responde pela central."
 
     $ corp_foco("co_mentora", 1.14)
-    co_mentora "Proposta: a rotina continua, mas grava uma descrição padrão e registra a ação na trilha. Manda para ela, [player_name]."
+    co_mentora "A proposta é a rotina continuar, só que gravando uma descrição padrão e registrando a ação na trilha. Manda para ela."
     "{i}Você escreve para [NOME_CO_SUPERVISORA] com o conflito, a proposta e o motivo. A resposta chega antes do biscoito acabar.{/i}"
     $ cam25_sai()
 
@@ -139,17 +139,17 @@ label co_11_inspecao:
     show co_qualidade neutral at corp_pos(1480, 0.62)
     with dissolve
     $ corp_foco("co_qualidade", 1.12)
-    co_qualidade "Registrei a exceção da RF-03, com responsável, motivo e data. Agora uma regra não contradiz a outra."
+    co_qualidade "Registrei a exceção da RF-03, com responsável, motivo e data. Agora as duas regras podem conviver."
     $ cam25_sai()
     call vn_reacao_corporativo from _vn_corporativo_regra
 
     $ advance_minutes(30)
     show co_qualidade thinking at corp_pos(1480, 0.62)
     $ rw_audio_direct("social")
-    co_qualidade "Último, e esse é bônus. Apareceu no documento ontem à noite:"
+    co_qualidade "O último é bônus. Apareceu no documento ontem à noite:"
     "\"RF-12: O Compasso deve ter um chatbot com avatar 3D para receber o solicitante.\""
     $ corp_foco("co_qualidade", 1.14)
-    co_qualidade "Autor: [NOME_CO_DEV]. Comentário dele: \"brincadeira, mas e se?\". Estranho ao contexto, sem necessidade de ninguém. Cortado."
+    co_qualidade "O autor é o [NOME_CO_DEV], com o comentário \"brincadeira, mas e se?\". É estranho ao contexto, e ninguém precisa disso. Está cortado."
     $ corp_foco("co_mentora", 1.14)
     co_mentora "Ele vai reclamar no café."
     $ corp_foco("co_qualidade", 1.18, t=1.0)
@@ -158,8 +158,8 @@ label co_11_inspecao:
     $ advance_minutes(20)
     $ cam25_sai()
     show co_mentora mesa_neutral at corp_mesa(585, 225, 0.34)
-    co_mentora "Agora uma escrita sua. O [NOME_CO_SOLICITANTE] pediu para reabrir chamado quando a solução não funciona. Escreve o requisito e um critério de aceitação."
-    co_mentora "Depois confere. Quem pode reabrir? Em que situação? O que você espera ver? Em que caso o sistema tem que recusar?"
+    co_mentora "Agora é a sua vez de escrever. O [NOME_CO_SOLICITANTE] pediu para reabrir o chamado quando a solução não funciona. Escreve o requisito e um critério de aceitação."
+    co_mentora "Depois confere se dá para saber quem pode reabrir, em que situação, o que você espera ver e em que caso o sistema tem que recusar."
     "O jogo não corrige o texto. Ele guarda o que você escrever e a sua autoavaliação."
 
     hide co_mentora
@@ -169,6 +169,7 @@ label co_11_inspecao:
     call exercicio_escrita("co_reabrir", _("A pessoa solicitante precisa reabrir um chamado resolvido quando a solução falhar. Ela deve informar o motivo; o chamado volta a Em atendimento e preserva a solução anterior no histórico."))
     $ co_sincronizar_escrita()
 
+    $ time_at_least(17, 40)
     scene bg compasso_escritorio_janela_poente
     show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
     show co_qualidade neutral at corp_pos(1240, 0.62)
@@ -178,39 +179,39 @@ label co_11_inspecao:
     if co_escrita_status == "rascunho":
         co_mentora "Guardei o rascunho. Quando o [NOME_CO_SOLICITANTE] voltar, quero ouvir o que ele entendeu."
     else:
-        co_mentora "Tudo bem deixar em aberto. A gente volta com tempo e escreve direito."
+        co_mentora "Tudo bem deixar em aberto. Outro dia, com mais calma, a gente escreve."
 
     $ co_registrar("co_reg_inspecao")
 
     $ cam25_corta()
     scene bg compasso_escritorio_janela_noite
     with fade
-    $ set_time(18, 15)
+    $ set_time(19, 10)
     show co_mentora neutral at corp_pos(700, 0.60)
     show co_qualidade mesa_neutral at corp_mesa(1200, 225, 0.33)
     $ corp_foco(0.30, 1.14, t=0, desfoque=0)
     with dissolve
     $ cam25_sai(3.5)
     "{i}Lá fora, a cidade já acendeu as luzes. O documento tem marcas em quase toda página.{/i}"
-    co_qualidade "Quatro horas, três defeitos, uma regra resolvida com a dona e um avatar 3D a menos. Dia produtivo."
+    co_qualidade "Cinco horas, três defeitos, uma regra resolvida com a dona e um avatar 3D a menos. Dia produtivo."
 
     menu (tipo="conversa"):
         "Como você reage à inspeção?"
         "Agradeço o olhar crítico. Achei coisa que eu não veria por conta própria.":
             $ add_friendship_point("co_qualidade", 1)
-            co_qualidade "Pois é. Cada um reparou numa coisa. Melhor descobrir agora, antes de começar a programar."
+            co_qualidade "Pois é, cada um reparou numa coisa. Melhor descobrir agora, antes de começar a programar."
         "Sinto insegurança com tanto detalhe. Será que um dia acerto tudo?":
             $ add_friendship_point("co_mentora", 1)
             show co_mentora serious at corp_pos(700, 0.60)
             $ corp_foco("co_mentora", 1.16, t=2.0, desfoque=4.0)
-            co_mentora "Ninguém revisa sozinho. Por isso a gente inspeciona junto. Eu escrevi \"o sistema deve ser ágil\" em 2009 e ninguém me demitiu."
+            co_mentora "Nem eu acerto tudo, por isso a gente inspeciona junto. Em 2009 eu escrevi \"o sistema deve ser ágil\", e ninguém me demitiu."
         "Acho cansativo, mas entendo o motivo.":
-            co_qualidade "Chato hoje, barato amanhã. Defeito achado no papel custa uma conversa. No código, custa uma RFC."
+            co_qualidade "É cansativo mesmo. Mas um defeito achado no papel custa uma conversa. No código, custa uma RFC."
 
     $ co_conceder("co_conq_inspetor")
 
-    $ set_time(18, 30)
-    $ energia_gastar(1, _("inspeção até 18h30"))
+    $ set_time(19, 25)
+    $ energia_gastar(1, _("inspeção até 19h25"))
     hide co_mentora
     hide co_qualidade
     with dissolve
