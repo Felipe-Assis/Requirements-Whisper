@@ -98,6 +98,8 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | M05 | Sinais que ele quer ver | aprovado, R6 e R7 | Vapor do café, telas cujo conteúdo muda, nuvens, folhas caindo e árvores. Para as telas: **não redesenhar os fundos**, pôr conteúdo sobre os aparelhos que já existem; mais variedade, coerente com o lugar e o momento; luz para a frente da tela, não para todo lado. **R7:** luz para a frente aprovada, com **força de 150%**. Lugares da equipe na sala da Saúde aprovados. Protótipos: `vivo6.js` e `vivo7.js`. |
 | M06 | Quando para | aprovado, R4 | Escolha, mensagem, atividade e número para comparar param o fundo com suavidade. Avançar corta qualquer movimento. A hora muda com a história. |
 | M07 | O que não fazer | aprovado, R4 | Fundo que segue o mouse, vento na pintura inteira, uma pose virando outra com a câmera andando. |
+| M08 | Chegadas em mais lugares | aprovado em 30/12 | Depois das seis de M02, as outras fachadas do jogo, cada uma com um jeito próprio de entrar. Na primeira vez toca inteira; depois, dá para pular desde o começo. Movimento desligado vai direto ao quadro final. Nas chegadas, isto vale no lugar do “avançar corta” de M06. |
+| M09 | Letreiro com o nome do lugar | aprovado em 30/12 | Na primeira visita de cada partida, o nome do lugar surge no alto do cenário, com letra própria do jogo, e some sozinho. Entra com a chegada de M08. A letra vai dentro do jogo e tem licença livre. |
 
 ## Voz
 

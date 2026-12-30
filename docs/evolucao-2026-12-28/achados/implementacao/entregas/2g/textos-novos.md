@@ -1,0 +1,560 @@
+# Textos novos dos joguinhos (para a extração da coordenação)
+
+## game/data/joguinhos.rpy (130)
+
+- `Cabe Mais Um`
+- `Frescobol`
+- `Xô, Pombo!`
+- `baixa esse jogo aqui q eu preciso reclamar com alguém`
+- `e aí, bora de frescobol? no celular, calma 😅`
+- `é de dupla, a bola não pode cair. chamei o Robert e ele perguntou q horas`
+- `Meu, preciso de uma dupla. É frescobol, no celular`
+- `Sou de Campinas, meu, não tem praia. Jogo no ônibus mesmo. Já tentei com a Tainá e a gente fez três trocas. Três!`
+- `fala. preciso de alguém pra testar uma parada`
+- `é frescobol. joguei com o Jorge, ele segura o celular com as duas mãos e conta em voz alta`
+- `Fiz uma besteira. Baixei um jogo de pombo.`
+- `Égua, olha esse jogo. É pombo querendo roubar pão na chapa 😂`
+- `Fala! Achei um jogo que roda sem sinal. Isso é raro`
+- `Léo`
+- `Michelle e Nathalia`
+- `Otávio e filha`
+- `na sexta`
+- `Pingo`
+- `uma vez só`
+- `de manhã`
+- `ontem, 20h58`
+- `ontem, 23h10`
+- `Conversa no meio da rodada`
+- `Bate sempre igual`
+- `Inventa efeito e ri`
+- `Corre atrás de tudo`
+- `Bate forte e pede desculpa`
+- `Devolve no mesmo lugar`
+- `Acelera sem perceber`
+- `Pergunta antes de sacar`
+- `Promete e a bola faz curva`
+- `Joga para valer`
+- `Corre para a bola errada e ri`
+- `Manda sempre perto de você. Boa dupla para começar.`
+- `A bola faz curva no caminho. Mais 2 pontos por troca.`
+- `Mais rápido e mais aberto. Mais 3 pontos por troca.`
+- `Deixa de molho`
+- `Passa uma água`
+- `Lava e seca`
+- `Mão firme`
+- `Lenda do escorredor`
+- `Só busca a bola`
+- `Já dá pra conversar`
+- `Dupla de respeito`
+- `Manda na beira-mar`
+- `Patrimônio da areia`
+- `Café com pena`
+- `Vigia do farelo`
+- `Segurança da chapa`
+- `Terror do beiral`
+- `Até o Síndico respeita`
+- `A dica do cabo da panela.`
+- `A dica da sequência e o pote sem tampa.`
+- `A aposta da louça e a Louça azul.`
+- `O segredo do 720.`
+- `O áudio do Léo e a Louça dourada.`
+- `Você passa mais tempo na água do que na raquete.`
+- `A bola já fica no ar o bastante para uma conversa.`
+- `Quem passa no calçadão diminui o passo. Sua raquete fica azul.`
+- `A turma do quiosque pergunta que horas vocês jogam amanhã.`
+- `O frescobol é patrimônio do Rio. Você também quase é. Raquete dourada.`
+- `O pão tem pena. Pena de pombo.`
+- `Sobra pão. Não sobra muito, mas sobra.`
+- `A chapa trabalha em paz. Seu borrifador fica vermelho.`
+- `Tem pombo atravessando a rua para não passar aqui.`
+- `Ele abriu uma ata só para falar de você. Borrifador dourado.`
+- `Empilhe a louça da república`
+- `Soltar`
+- `Toque na tela, ou espaço`
+- `Trocar`
+- `Guarda a peça para depois. Botão Trocar, ou seta para cima`
+- `Encaixar`
+- `Centro com centro. Em sequência, vale mais`
+- `Acaba`
+- `Quando a visita chega, em 75 segundos, ou na terceira quebra. A última peça ainda vale: solte em 5 segundos, ou ela cai sozinha`
+- `Sem pressa`
+- `A peça espera a sua mão. Arraste ou use as setas, e solte quando quiser. São 24 peças, e os níveis são os mesmos.`
+- `Os dois jogam juntos`
+- `Rebater`
+- `É sozinho. Basta a raquete estar embaixo da bola`
+- `No meio`
+- `A bola vai reta e vale mais`
+- `Na ponta`
+- `A bola abre. Longe demais, a dupla não alcança`
+- `Forte`
+- `Botão Forte, clique ou espaço. Mais 10 pontos, e a volta vem mais rápida`
+- `O dia muda`
+- `Manhã calma, vento, maré alta, praia cheia e pôr do sol. Os três do meio trocam de ordem`
+- `Em 75 segundos. A última bola ainda vale. Bola no chão só zera a contagem`
+- `A bola espera você. São 36 trocas`
+- `Cardápio de pombo`
+- `O primeiro pombo de cada mesa`
+- `Os outros`
+- `Descendo, ou subindo com algo no bico`
+- `O Síndico, até ele ir embora`
+- `Mesa limpa, vezes o número dela`
+- `Se levarem uma parte, a mesa vale menos. Acertar em seguida vale mais. No Sem pressa, cada acerto ganha 8 a mais.`
+- `Para que serve o pão`
+- `É o que os pombos querem. Um desce, pega um pedaço e sobe com ele no bico. Molhe no caminho e ele devolve.\n\nNem toda mesa tem pão. Numa eles levam as coisas: óculos e açúcar são leves e sobem rápido, colher e chave pesam e sobem devagar. Na revoada não há nada a perder.`
+- `Como acaba`
+- `Quando o café esfria, em 75 segundos. Se levarem tudo de uma mesa, vem a próxima. Em Sem pressa são quatro mesas, os pombos só andam quando você borrifa, e dá para jogar só de ouvido.`
+- `A visita vem aí`
+- `Toque, ou espaço`
+- `Solta`
+- `Trocar, ou seta para cima`
+- `Troca com a guardada`
+- `P, ou Esc`
+- `Pausa e volta. Para sair, use o botão Sair`
+- `O tempo só começa quando você começar. Sair da janela pausa sozinho.`
+- `Arrastar, ou setas`
+- `Move a peça`
+- `Soltar, ou espaço`
+- `A peça espera a sua mão. São 24 peças.`
+- `Antes que o sol se ponha`
+- `Dedo, mouse ou setas`
+- `Move a raquete`
+- `Botão Forte, clique ou espaço`
+- `A próxima batida sai forte. Com o dedo, use o botão`
+- `Botão Rebater, clique ou espaço`
+- `Bate quando a raquete estiver embaixo da bola. Com o dedo, use o botão`
+- `A bola espera no ar até você chegar. Um círculo mostra onde ela cai. São 36 trocas.`
+- `Antes que o café esfrie`
+- `Move`
+- `Segurar na tela, ou espaço`
+- `Borrifa`
+- `Um jato. Os pombos só andam nessa hora`
+- `1 a 7`
+- `Vai para a coluna`
+- `O, ou o botão`
+- `Ouve as colunas. A batida dupla é você. Depois, uma nota por coluna com pombo, grave na esquerda e aguda na direita. A comprida é a mais perto`
+
+## game/scripts/mechanics/joguinhos.rpy (82)
+
+- `semana passada`
+- `faz uns dias`
+- `hoje`
+- `ontem`
+- `anteontem`
+- `%s e %s`
+- `Você`
+- `sua melhor rodada`
+- `Você e %s`
+- `a melhor de vocês`
+- `Próximo: %s`
+- `Recorde: %s`
+- `Vocês passaram %s.`
+- `Você passou %s.`
+- `Você está no alto da lista.`
+- `%s fizeram %s.`
+- `%s fez %s.`
+- `Você fez %s.`
+- `No alto!`
+- `De volta ao jogo.`
+- `%s pontos.`
+- `Pausa.`
+- `Fim da rodada. %s pontos.`
+- `Aperte Q para ouvir seus pontos.`
+- `Desde a primeira rodada`
+- `%s pontos, ou %s rodadas`
+- `%s pontos`
+- `Nível mais alto`
+- `Faltam %s pontos para “%s”`
+- `Toque para baixar`
+- `Seu recorde: %s`
+- `Você ainda não jogou`
+- `Recorde: %s, %s`
+- `Ninguém jogou ainda`
+- `Voltar` (já traduzido)
+- `Jogar`
+- `Joguinhos`
+- `Convite: %s, semana %s`
+- `Nenhum jogo por enquanto. Quando alguém mandar um, ele aparece aqui.`
+- `Fechar` (já traduzido)
+- `Pessoas anteriores`
+- `Mais pessoas`
+- `Continuar` (já traduzido)
+- `Voltar ao trabalho`
+- `Agora não`
+- `Voltar aos Joguinhos`
+- `Níveis`
+- `Recordes`
+- `Som`
+- `Mudo`
+- `Som ligado. Desligar`
+- `Som desligado. Ligar`
+- `Pausa`
+- `Começar de novo`
+- `Som ligado`
+- `Som desligado`
+- `Sair` (já traduzido)
+- `Seu novo recorde`
+- `pontos`
+- `Subiu de nível!`
+- `Nível %s de 5`
+- `De novo`
+- `Capa`
+- `Você está aqui`
+- `✓ Passou`
+- `%s seguidas`
+- `Jogue uma rodada para entrar na lista.`
+- `Quem mandou`
+- `%s, semana %s`
+- `Uma rodada usa a sua pausa`
+- `Você ainda não está no fim do expediente. Dá para jogar uma vez e voltar. Sair no meio também conta.`
+- `Ouvir os pontos (Q)`
+- `Ouvir os pontos. Tecla Q`
+- `Agora`
+- `Para passar`
+- `Para a próxima`
+- `O que dizem de você`
+- `O nível nunca desce`
+- `Vale a sua melhor rodada, nos dois modos.`
+- `Quem aparece aqui`
+- `O recorde é da dupla. Embaixo dos pontos vai a maior sequência sem a bola cair. Você tem uma linha para cada pessoa com quem jogou.`
+- `Quem está nos seus contatos e tem o jogo. Cada um escolheu o nome que aparece, e tem gente que não usou o próprio.`
+
+## game/scripts/mechanics/frescobol.rpy (158)
+
+- `Vai batendo|que eu vou contando.`
+- `Dez! Onde eu parei?`
+- `Vinte. E nem|terminei a história.`
+- `Trinta! Pô, perdi|o fio da conversa.`
+- `Cinquenta.|Me belisca.`
+- `Tranquilo. Onde|eu tava mesmo?`
+- `Pô, eu tava falando!`
+- `Opa! Que foi isso?`
+- `Começamos no horário.`
+- `Dez. Dentro do prazo.`
+- `Vinte. Acima da meta.`
+- `Trinta! Vou remarcar|o almoço.`
+- `Cinquenta.|Isso não estava previsto.`
+- `Sem problema.|Retomamos agora.`
+- `Essa fugiu do escopo.`
+- `Adiantou a entrega!`
+- `Bora testar uma coisa?`
+- `Dez! O efeito|era de propósito.`
+- `Vinte! Nem eu|acreditava.`
+- `Trinta! Bora|pra quarenta!`
+- `Cinquenta! Quem|vai acreditar?`
+- `Foi mal!|Inventei demais.`
+- `Quase! Eu tinha|uma teoria.`
+- `E aí, hein! Gostei!`
+- `Manda que eu corro!`
+- `Dez! Gente!`
+- `Vinte! Tá, agora|ficou sério.`
+- `Égua! Trinta!`
+- `Cinquenta!|Conta de novo.`
+- `Essa fez curva, né?|Desculpa.`
+- `Quase! Tem areia|até no meu bolso.`
+- `Ei! Avisa antes!`
+- `Vou bater fraquinho.|Prometo.`
+- `Dez! Pessoal,|olha isso!`
+- `Vinte! Meu,|a gente é bom.`
+- `Trinta! Isso dá|uma apresentação.`
+- `Cinquenta!|Fiquei sem fala.`
+- `Foi forte, né?|Desculpa!`
+- `Meu, fui pro|lado errado.`
+- `Boa! Agora eu posso?`
+- `Pode mandar.|Estou conferindo.`
+- `Dez. Conferi.`
+- `Vinte. Nenhuma falha.`
+- `Trinta. Vamos repetir|para ter certeza.`
+- `Cinquenta.|Está registrado.`
+- `Uma queda.|De novo.`
+- `Essa não estava|no roteiro.`
+- `Carga alta. Passou.`
+- `Se eu acelerar, fala.`
+- `Dez. Tô de boa.`
+- `Vinte. Acelerei?|Nem vi.`
+- `Trinta! Dá até|pena de parar.`
+- `Cinquenta! O Jorge|não vai acreditar.`
+- `Foi rápida, né?|Culpa minha.`
+- `Pô, essa eu|nem vi passar.`
+- `Aí sim!`
+- `Posso sacar?`
+- `Dez. Quem está|contando além de mim?`
+- `Vinte. Meu livro|pode esperar.`
+- `Trinta! Ninguém me|avisou que era sério.`
+- `Cinquenta!|Agora eu conto|pra todo mundo.`
+- `Essa eu mandei torto?|Me diz.`
+- `Essa era minha?|Era. Era minha.`
+- `Você avisou alguém|antes dessa?`
+- `Hoje a gente faz cem.|Pode anotar.`
+- `Dez! Faltam|só noventa.`
+- `Vinte! Eu falei|que dava.`
+- `Trinta! Isso|merece uma sopa.`
+- `Cinquenta! Eu nem|contava com isso.`
+- `Fez curva, né?|Não era pra fazer.`
+- `Essa eu prometi|e não entreguei.`
+- `Eita! Me diz antes!`
+- `Valendo desde|a primeira.`
+- `Dez. Aquecemos.`
+- `Vinte. Agora|sim, jogo.`
+- `Trinta! Isso já|passa de amistoso.`
+- `Cinquenta! Vai|pra súmula.`
+- `Foi aberta demais.|Culpa minha.`
+- `Essa eu devia|ter buscado.`
+- `Boa! Pode vir|mais uma.`
+- `Eu corro bem.|Só não sei pra onde.`
+- `Dez! Não para|que eu desmancho.`
+- `Vinte! Eu tô|até bonita nisso.`
+- `Trinta! Alguém|tira uma foto!`
+- `Cinquenta? Com|a minha raquete?`
+- `Era pra ser reta.|Eu juro.`
+- `Corri pra bola|errada de novo!`
+- `Ai! Gostei. Faz|outra vez.`
+- `Au! Au!`
+- `De focinho! +25`
+- `O caramelo tocou na bola. Mais 25.`
+- `Se a bola tocar no caramelo,|são mais 25 pontos`
+- `Caramelo passando.`
+- `Olha o mate!`
+- `No galão! +25`
+- `Bateu no galão de mate. Mais 25.`
+- `Se bater no galão do mate,|são mais 25 pontos`
+- `Vendedor de mate passando.`
+- `Dá licença!`
+- `Na boia! +25`
+- `Quicou na boia. Mais 25.`
+- `Se quicar na boia,|são mais 25 pontos`
+- `Menino com boia passando.`
+- `Manhã calma`
+- `Só bater e conversar`
+- `Vento`
+- `Maré alta`
+- `Menos areia, mais rápido`
+- `Praia cheia`
+- `Quem passa rebate: +25`
+- `Pôr do sol`
+- `Bola alta, tudo em dobro`
+- `Toque ou aperte espaço|para a dupla sacar`
+- `Setas movem, espaço rebate, P ou Esc pausa.`
+- `Setas movem, espaço bate forte, P ou Esc pausa.`
+- `Começar`
+- `Vai forte!`
+- `O sol se pôs. Aplausos na areia.`
+- `Maior sequência`
+- `%s trocas`
+- `Na medida`
+- `%s de %s`
+- `Bola no chão`
+- `Caramelo, mate e boia`
+- `Olhe para onde a bola vai, não para a raquete. Chegue antes e espere.`
+- `Já está firme? Use o Forte quando a dupla estiver no meio da areia.`
+- `Pare com a bolinha branca da raquete embaixo da bola. Cinco seguidas na medida valem mais 10 por troca.`
+- `Mire no caramelo. Ele adora, e são 25 pontos.`
+- `Efeito!`
+- `Ponha a raquete no caminho da bola`
+- `%s devolveu. A bola cai perto de você.`
+- `%s devolveu. A bola cai à direita.`
+- `%s devolveu. A bola cai à esquerda.`
+- `Na medida ×%s`
+- `Na medida!`
+- `Forte!`
+- `%s trocas seguidas.`
+- `No meio da raquete vale mais`
+- `Forte dá mais 10 pontos,|e a volta vem mais rápida`
+- `A bola caiu. Foram %s seguidas.`
+- `Ficou longe para %s.`
+- `Na ponta da raquete a bola abre.|No meio, ela vai reta`
+- `O vento virou`
+- `A bola vai para a direita`
+- `A bola vai para a esquerda`
+- `A raquete precisa ficar|embaixo da bola`
+- `A bola está mais à direita.`
+- `A bola está mais à esquerda.`
+- `Vinte ou mais!|Amanhã de novo?`
+- `Amanhã tem mais.`
+- `troca seguida`
+- `trocas seguidas`
+- `Vento para a direita ►`
+- `◄ Vento para a esquerda`
+- `Pôr do sol: vale em dobro`
+- `Última bola`
+- `%s s de sol`
+- `faltam %s`
+
+## game/scripts/mechanics/xo_pombo.rpy (112)
+
+- `Pão na chapa`
+- `Não deixe levarem o pão`
+- `pão na chapa`
+- `Mesa sem pão`
+- `Coisa leve sobe mais rápido`
+- `sem pão`
+- `Revoada`
+- `Nada a perder. Molhe quem der`
+- `revoada`
+- `O Síndico chegou!`
+- `Guarda-chuva aberto protege`
+- `o Síndico`
+- `O último pão`
+- `Todos querem o mesmo`
+- `o último pão`
+- `um pedaço de pão`
+- `a colher`
+- `a chave`
+- `os óculos`
+- `o açúcar`
+- `leves`
+- `leve`
+- `pesada`
+- `Que falta de respeito!`
+- `Eu ia pagar!`
+- `Vou reclamar!`
+- `Meu topete!`
+- `Nem queria mesmo.`
+- `Volto com a família.`
+- `Era só uma provinha!`
+- `Isso é jeito?`
+- `Vou abrir uma ata!`
+- `Isso dá multa!`
+- `Meu bigode!`
+- `Olha o regimento!`
+- `Os pombos querem este pão.|Eles só andam quando|você borrifa`
+- `Os pombos querem este pão.|Segure na tela, ou espaço,|e molhe antes que levem`
+- `Setas movem, espaço borrifa, P ou Esc pausa.`
+- `De 1 a 7 vai para a coluna. O ouve as colunas.`
+- `Borrifar`
+- `Ouvir as|colunas`
+- `O café esfriou.`
+- `Levaram tudo.`
+- `Acabou a água.`
+- `Mesa salva!`
+- `Pombos molhados`
+- `Fez devolver`
+- `Mesas limpas`
+- `Viu um subindo com pão no bico? Molhe esse primeiro. Ele devolve.`
+- `Menos água, mais mira. Do terceiro acerto seguido em diante, cada um vale mais.`
+- `Contra o Síndico, espere embaixo do vão e borrife assim que o guarda-chuva fechar.`
+- `Síndico de guarda-chuva aberto.`
+- `Síndico molhável.`
+- `Síndico, coluna %s.`
+- `Pombo, coluna %s.`
+- `Nenhum pombo livre. Borrife para eles andarem.`
+- `Você, coluna %s.`
+- `Na mira.`
+- `Revoada, nada a perder.`
+- `Nada sumiu da mesa.`
+- `%s de %s coisas na mesa.`
+- `Pão inteiro.`
+- `Pão com %s de %s pedaços.`
+- `Tem um levando, coluna %s.`
+- `Resta 1 jato.`
+- `Restam %s jatos.`
+- `Coluna %s.`
+- `Ninguém na mira.`
+- `O Síndico chegou. Molhe quando o guarda-chuva fechar.`
+- `Mesa %s.`
+- `No ar! +%d`
+- `Molhou um.`
+- `Asa aberta e “!”: esse vai|descer. A linha mostra onde`
+- `Nhac!`
+- `Pesada!`
+- `Leves!`
+- `Leve!`
+- `Um pombo pegou %s.`
+- `Pesa, ele sobe devagar.`
+- `É leve, ele sobe rápido.`
+- `Molhe antes que ele suba.`
+- `Molhe quem está levando:|ele solta na hora`
+- `Levaram %s. Restam %s.`
+- `Devolveu!`
+- `E devolveu %s.`
+- `Mesa interditada.`
+- `Levaram tudo!`
+- `Vem outra mesa aí`
+- `Levaram tudo da mesa.`
+- `Pousaram na mesa!`
+- `Entupiu!`
+- `Entupiu. Espere um instante.`
+- `Caroço de azeitona entope.|Saia de baixo quando cair`
+- `Ploc`
+- `Espere o guarda-chuva fechar`
+- `Isso vai constar em ata.`
+- `O Síndico foi embora.`
+- `Foram embora`
+- `Xô!`
+- `Mesa %s: +%s`
+- `Mesa %s limpa. Mais %s.`
+- `Acertar em seguida vale mais.|Errar zera a conta`
+- `1 mesa limpa`
+- `%s mesas limpas`
+- `Quem autorizou|esta mesa?`
+- `Na mira, coluna %s.`
+- `Fora da mira, coluna %s.`
+- `Mesa %s: %s`
+- `%s sem errar`
+- `1 jato`
+- `%s jatos`
+- `esfria em %s s`
+
+## game/scripts/mechanics/cabe_mais_um.rpy (62)
+
+- `Prato raso`
+- `Prato fundo`
+- `Tigela`
+- `Copo`
+- `Caneca`
+- `Panela`
+- `Pote`
+- `Tampa`
+- `Forma`
+- `Passou do teto!`
+- `Chegou no telhado!`
+- `Nas nuvens!`
+- `Oi, lua!`
+- `Cabe|Mais Um`
+- `Arraste ou use ◄ ►.|Depois, Soltar`
+- `Toque, ou aperte espaço,|para soltar`
+- `Espaço solta, seta para cima troca, P ou Esc pausa.`
+- `Setas para os lados movem.`
+- `A visita chegou. %s de pé.`
+- `Três quebras. A visita que lute.`
+- `Encaixes`
+- `Potes com tampa`
+- `Quebras`
+- `Agora falta só lavar a de verdade.`
+- `Quando a pilha pender, solte a próxima um pouco para o outro lado.`
+- `Dois encaixes seguidos já valem mais que quatro peças soltas.`
+- `Guarde uma peça larga para depois do copo.`
+- `direita`
+- `esquerda`
+- `Se acharam!`
+- `Encaixou! ×%s`
+- `Encaixou!`
+- `Centro com centro encaixa|e a sequência vale mais`
+- `Pendeu para a direita.|Conserte com a próxima do outro lado`
+- `Pendeu para a esquerda.|Conserte com a próxima do outro lado`
+- `Crec!`
+- `Foram %s!`
+- `Uma peça caiu.`
+- `%s peças caíram.`
+- `Quebra %s de 3.`
+- `Agora: %s.`
+- `Última peça!|Ela cai sozinha em %s segundos`
+- `O cabo pesa. Compense um pouco`
+- `Copo é base ruim.|Trocar guarda para depois`
+- `Pote quer tampa em cima`
+- `, cabo para a %s`
+- `Pilha pendendo para a %s.`
+- `Pilha firme.`
+- `Faltam %s.`
+- `Sua pilha mais alta`
+- `Quase caindo para a direita ►`
+- `Balançando para a direita ►`
+- `◄ Quase caindo para a esquerda`
+- `◄ Balançando para a esquerda`
+- `Passou o %s!`
+- `%s fez %s`
+- `Chegou!`
+- `Acabou`
+- `Última peça`
+- `Tá chegando! %s`
+- `%s s`
+- `quebras`

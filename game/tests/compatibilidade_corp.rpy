@@ -76,7 +76,7 @@ testsuite corp_save_carregado:
         pause 1.0
         $ rw_corp_foto("classificacao-0-carregado")
         assert eval not rw_corp_sem_movel()
-        advance until "Sem o registro, como eu vou conferir"
+        advance until "Se não está registrado, não aconteceu"
         pause 1.0
         $ rw_corp_foto("classificacao-1-ingrid")
         assert eval not rw_corp_sem_movel() and renpy.showing("co_qualidade neutral")

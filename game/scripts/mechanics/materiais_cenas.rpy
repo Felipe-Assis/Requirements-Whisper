@@ -1,14 +1,60 @@
 # Materiais destas cenas usam a projeção já adotada pelo coworking.
 # Permanecem no master, atrás do elenco; scene remove a camada na saída.
 init python:
+    # O atlas conserva a sombra de contato. O texto é composto antes da projeção.
+    LETREIRO_RECORTES = {
+        "lousa": (38, 202, 621, 232),
+        "aviso": (762, 46, 403, 502),
+        "nota": (145, 749, 361, 350),
+        "folha": (759, 667, 418, 524),
+    }
+    # O Quicksand do SDK não tem o ponto médio nem o indicador ordinal.
+    LETREIRO_FONTE = (FontGroup().add("fonts/letreiros/Quicksand-Bold.ttf", 32, 126)
+                       .add("fonts/letreiros/Quicksand-Bold.ttf", 192, 221)
+                       .add("fonts/letreiros/Quicksand-Bold.ttf", 223, 255)
+                       .add("fonts/letreiros/DejaVuSans.ttf", None, None))
+
+    def letreiro_suporte(tipo, w, h, cor=None):
+        atlas = "images/letreiros/suportes.png"
+        if cor and renpy.display.draw and renpy.get_renderer_info()["renderer"] == "sw":
+            # O desenho por software ignora matrixcolor. Preserve o contraste dos selos.
+            tinta = im.matrix.desaturate() * im.matrix.colorize("#342929", cor)
+            return Transform(im.MatrixColor(im.Crop(atlas, LETREIRO_RECORTES[tipo]), tinta), xysize=(w, h))
+        arte = Transform(atlas, crop=LETREIRO_RECORTES[tipo])
+        tinta = ColorizeMatrix("#342929", cor) * SaturationMatrix(0.0) if cor else None
+        return Transform(arte, xysize=(w, h), matrixcolor=tinta)
+
+    def letreiro_texto(texto, w, h, tam, cor, centro=True, uma_linha=False):
+        # A largura varia com a tradução, a revisão da bancada e o nome de quem joga.
+        linha = Text(texto, font=LETREIRO_FONTE, size=tam, color=cor,
+                     layout="nobreak" if uma_linha else "tex", xmaximum=w, text_align=0.5 if centro else 0.0)
+        return Fixed(Transform(linha, xysize=(w, h), fit="scale-down",
+                               xalign=0.5 if centro else 0.0, yalign=0.5), xysize=(w, h))
+
+    def letreiro_lousa(texto, distante=False):
+        titulo, _, detalhe = __(texto).partition("\n")
+        if distante:
+            return Composite((660, 250), (0, 0), letreiro_suporte("lousa", 660, 250),
+                (55, 42), letreiro_texto(titulo, 530, 148, 112, "#ffdf9c", uma_linha=True),
+                (163, 192), Solid("#f3efda99", xysize=(315, 7)))
+        return Composite((660, 250), (0, 0), letreiro_suporte("lousa", 660, 250),
+            (52, 30), letreiro_texto(titulo, 536, 78, 64, "#ffdf9c"),
+            (52, 108), letreiro_texto(detalhe, 536, 96, 43, "#f3efda"))
+
+    def _folha_de_mesa(titulo):
+        # Na perspectiva da mesa só o título é legível.
+        partes = [(0, 0), letreiro_suporte("folha", 600, 820),
+                  (83, 80), letreiro_texto(titulo, 450, 140, 92, "#35434a", uma_linha=True)]
+        for i, largura in enumerate((410, 354, 295, 394, 309, 367)):
+            partes += [(91, 268 + i * 69), Solid("#536069aa", xysize=(largura, 16))]
+        return Composite((600, 820), *partes)
+
     def polo_pauta_material():
-        folha = Composite((600, 820), (0, 0), Solid("#eee8d8", xysize=(600, 820)),
-            (40, 45), Text(_("ByeByeFumo\nReunião inicial\n\nRequisitos\nEspecificação\nArquitetura\nCodificação\nTestes\nImplantação"), size=44, color="#35434a", xmaximum=520))
+        folha = _folha_de_mesa(_("ByeByeFumo"))
         return localidade_material_projetado(folha, ((650, 568), (817, 540), (953, 574), (782, 608)))
 
     def saude_entrevista_material():
-        folha = Composite((600, 800), (0, 0), Solid("#eee9dc", xysize=(600, 800)),
-            (45, 45), Text(_("Entrevista\n\nRotina\nDificuldades\nPerguntas abertas\n\nAnotações da equipe"), size=45, color="#414b4c", xmaximum=510))
+        folha = _folha_de_mesa(_("Entrevista"))
         return Composite((1920, 1080),
             (0, 0), localidade_material_projetado(folha, ((520, 658), (687, 610), (839, 657), (674, 711)), (1672, 941)),
             (0, 0), localidade_material_projetado(folha, ((890, 553), (1026, 516), (1154, 553), (1015, 592)), (1672, 941)))
@@ -27,8 +73,8 @@ init python:
     def campus_aula_folhas(topo):
         partes = []
         for i, tema in enumerate((_("Hierarquia"), _("Critérios"), _("Capacidade"))):
-            folha = Composite((300, 450), (0, 0), Solid("#ede6d8", xysize=(300, 450)),
-                (20, 25), Text(tema, size=38, color="#37434a", xmaximum=260))
+            folha = Composite((300, 450), (0, 0), letreiro_suporte("folha", 300, 450),
+                (39, 28), letreiro_texto(tema, 226, 76, 40, "#37434a"))
             x = 780 + i * 115
             partes += [(0, 0), localidade_material_projetado(folha,
                 ((x, topo), (x+90, topo-7), (x+125, topo+95), (x+25, topo+105)), (1672, 941))]
@@ -108,5 +154,7 @@ init python:
 image polo_pauta = polo_pauta_material()
 image saude_entrevista = saude_entrevista_material()
 image campus_aula_material = DynamicDisplayable(campus_aula_material_dd)
-image campus_aula_folhas = Composite((1920, 1080), *campus_aula_folhas(770))
+image campus_aula_folhas = ConditionSwitch(
+    "renpy.showing('bg campus_sala_noite')", Transform(Composite((1920, 1080), *campus_aula_folhas(770)), matrixcolor=TintMatrix("#e9bc97")),
+    True, Composite((1920, 1080), *campus_aula_folhas(770)))
 image varal_exposicao = DynamicDisplayable(varal_exposicao_material)

@@ -66,9 +66,25 @@ init python:
     def coworking_tela_material(etapa, largura=960):
         resumo = coworking_tela_resumo(etapa)
         if resumo is not None:
-            titulo = _("1.0 · quarta\n") if etapa == "lancamento" else ""
-            return Composite((largura, 900), (0, 0), Solid("#151827", xysize=(largura, 900)),
-                (40, 35), Text(titulo + resumo, size=42, color="#ffffff", xmaximum=largura - 80))
+            # A faixa do Kanban traz a marca sem os dados de exemplo dos cartões.
+            marca = Crop((86, 34, 450, 93), "images/artifacts/st_quadro_kanban.png")
+            titulo, separador, conteudo = __(resumo).partition("\n")
+            if not separador:
+                titulo, conteudo = "GranaGo", titulo
+            if etapa == "lancamento":
+                titulo = __(_("1.0 · quarta")) + " · " + titulo
+            elif etapa == "demonstracao" and titulo == "GranaGo":
+                titulo = _("Demonstração da entrega")
+            return Composite((largura, 900),
+                (0, 0), Solid("#322554", xysize=(largura, 900)),
+                (24, 24), Solid("#f3effc", xysize=(largura - 48, 852)),
+                (64, 48), marca,
+                (24, 162), Solid("#6841ba", xysize=(largura - 48, 12)),
+                (24, 174), Solid("#ded0fb", xysize=(largura - 48, 156)),
+                (68, 178), letreiro_texto(titulo, largura - 136, 140, 82, "#372055", False),
+                (64, 360), Solid("#ffffff", xysize=(largura - 128, 470)),
+                (64, 360), Solid("#9fc654", xysize=(20, 470)),
+                (114, 375), letreiro_texto(conteudo, largura - 215, 420, 77, "#352552"))
         arquivos = {"metricas": "st_painel_metricas", "kanban": "st_quadro_kanban",
                     "lancamento": "st_quadro_kanban", "demonstracao": "st_app_gastos"}
         arquivo = "images/artifacts/" + arquivos[etapa] + ".png"
@@ -82,7 +98,32 @@ init python:
             partes += [(40, 25), Text(_("Protótipo GranaGo"), size=60, color="#ffffff")]
         return Composite((largura, 900), *partes)
 
+    def _localidade_sem_shader(material, quad, tamanho):
+        # Sem GPU, o motor ignora o shader e esticaria o papel sobre a cena toda.
+        # Inscreve a peça no plano pelo eixo médio das bordas de cima e de baixo.
+        import math
+        a, b, c, d = quad
+        escala = max(1920.0 / tamanho[0], 1080.0 / tamanho[1])
+        cx = 960 + (sum(p[0] for p in quad) / 4 - tamanho[0] / 2) * escala
+        cy = 540 + (sum(p[1] for p in quad) / 4 - tamanho[1] / 2) * escala
+        giro = math.atan2(b[1] - a[1] + c[1] - d[1], b[0] - a[0] + c[0] - d[0])
+        largura = min(math.dist(a, b), math.dist(d, c))
+        altura = min((q[1] - p[1]) * math.cos(giro) - (q[0] - p[0]) * math.sin(giro)
+                     for p, q in ((a, d), (b, c)))
+        tam = max(1, int(largura * escala)), max(1, int(altura * escala))
+        peca = Transform(material, xysize=tam, rotate=math.degrees(giro) or None,
+                         pos=(round(cx), round(cy)), anchor=(0.5, 0.5))
+        return Fixed(peca, xysize=(1920, 1080))
+
+    def _localidade_projecao_dd(st, at, material, quad, tamanho):
+        return localidade_material_projetado(material, quad, tamanho), None
+
     def localidade_material_projetado(material, quad, tamanho=(1536, 1024)):
+        # Imagens declaradas no init antecedem a escolha do renderizador.
+        if renpy.is_init_phase():
+            return DynamicDisplayable(_localidade_projecao_dd, material, quad, tamanho)
+        if renpy.display.draw and renpy.get_renderer_info()["renderer"] == "sw":
+            return _localidade_sem_shader(material, quad, tamanho)
         h0, h1, h2 = coworking_projecao(quad, tamanho)
         return Transform(material, mesh=True,
             shader="rw.coworking_tela", xysize=(1920, 1080),
@@ -114,14 +155,14 @@ init python:
         titulo = {"curta": _("Quando a rua acorda\n12 minutos"),
                   "roda": _("Roda de relatos\nLonga sem data"),
                   "comentada": (_("Sessão comentada\nTrecho autorizado") if escolhas.get("trecho_autorizado") else _("Sessão comentada\nAguardando autorização"))}.get(formato, _("Cineclube\nPrograma em preparação"))
-        partes = [(0, 0), Solid("#eee2c9", xysize=(600, 900)),
-                  (35, 35), Text(titulo, size=42, color="#30291f", xmaximum=530, text_align=0.5)]
+        # A moldura já traz o papel iluminado pelo saguão.
+        partes = [(36, 22), letreiro_texto(titulo, 528, 191, 49, "#633321")]
         if conteudo and conteudo.get("imagem"):
             partes += [(40, 240), Transform(conteudo["imagem"], xysize=(520, 600), fit="contain")]
         else:
             # Uma imagem de divulgação não confirma formato, licença ou sessão.
             partes += [(40, 240), Transform("images/favores/artefatos/cine_quadro_portao.png", xysize=(520, 480), fit="contain"),
-                       (40, 770), Text(_("Imagem de divulgação\nPrograma a confirmar"), size=30, color="#30291f", xmaximum=520, text_align=0.5)]
+                       (40, 747), letreiro_texto(_("Imagem de divulgação\nPrograma a confirmar"), 520, 126, 35, "#523828")]
         material = Composite((600, 900), *partes)
         quad = ((1221, 233), (1411, 172), (1411, 506), (1221, 500))
         return localidade_material_projetado(material, quad), None
