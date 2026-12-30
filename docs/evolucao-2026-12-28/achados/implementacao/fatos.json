@@ -232,7 +232,14 @@
     "incidente": {"nomes": 4000, "inicio": "03:40", "fonte": "game/story/rota_corporativo/co_16b_incidente.rpy:48"},
     "alerta do incidente": {"hora": "04:20", "fonte": "game/story/rota_corporativo/co_16b_incidente.rpy:172"},
     "telefones": {"valor": 212, "fonte": "game/logic/mj_celular.rpy:235"},
-    "RN-07": {"horas": 72, "fonte": "game/logic/oficina_farol.rpy:21"},
+    "RN-07": {
+      "horas": 72, "fonte": "game/logic/oficina_farol.rpy:21",
+      "execucao": "A cada hora cheia", "quando": "game/story/rota_corporativo/co_ensaio.rpy:289",
+      "registro": "Grava o instante em que as 72 h se completaram, no fuso de Brasília, com autor sistema.",
+      "fontes": ["game/story/rota_corporativo/co_04_preparacao.rpy:130", "game/story/rota_corporativo/co_ensaio.rpy:341", "game/story/rota_corporativo/co_ensaio.rpy:344", "game/story/rota_corporativo/co_16_codificacao.rpy:91", "game/story/rota_corporativo/co_16_codificacao.rpy:118", "Orca msg_56e4de19545d, coordenação, 2026-12-30"]
+    },
+    "scripts de reversão": {"autor": "Jorge", "quantidade": 2, "fonte": "game/story/rota_corporativo/co_ensaio.rpy:262"},
+    "bloqueio de descrição vazia": {"semana": 6, "dia": "Segunda", "fonte": "game/story/rota_corporativo/co_16_codificacao.rpy:16", "regra": "game/story/rota_corporativo/co_16_codificacao.rpy:118"},
     "visto de Ingrid": {"hora": "23h12", "fonte": "docs/evolucao-2026-12-28/decisoes.md:131"},
     "liberação": {"fracao": "1 a cada 10", "fonte": "docs/evolucao-2026-12-28/decisoes.md:40"},
     "exclusão": {"id": "AL-18", "antes": 100, "depois": 80, "fonte": "game/story/rota_startup/st_16_codificacao.rpy:87"},
