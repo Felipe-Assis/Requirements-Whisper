@@ -38,17 +38,19 @@ init python:
         # resolução dos exercícios guardado nos registros do notebook.
         return chat_contexto_publico(store.amigo_selecionado)["fatos"]
 
+    # Semanas das chamadas de registrar(), na ordem de route_records().
+    SEMANAS_REGISTROS = {"saude": (1, 2, 2, 3, 3, 4, 7, 8),
+                         "startup": (1, 2, 2, 3, 3, 4, 5, 7),
+                         "corporativo": (1, 2, 2, 2, 3, 3, 4, 7)}
+
     def chat_semana_contexto():
         if store.im_semana_atual:
             return store.im_semana_atual
         if current_route() in store.im_noites_inicio:
             return store.agenda_semana_atual
         # Saves anteriores à agenda só têm os marcos e as intermissões.
-        semanas = {"saude": (1, 2, 2, 3, 3, 4, 7, 8),
-                   "startup": (1, 2, 2, 3, 3, 4, 5, 7),
-                   "corporativo": (1, 1, 2, 2, 3, 3, 4, 7)}
-        marcos = [semanas[current_route()][i] for i, r in enumerate(route_records())
-                  if i < 8 and r["id"] in store.registros]
+        marcos = [s for s, r in zip(SEMANAS_REGISTROS[current_route()], route_records())
+                  if r["id"] in store.registros]
         feitas = list(store.im_feitas.get(current_route(), {}))
         return max(marcos + feitas + [1])
 

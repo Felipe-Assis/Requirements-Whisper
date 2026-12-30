@@ -26,25 +26,35 @@ init python:
         proxima = None
         if rota and not epilogo:
             proximo = __("Retomar o trabalho com a equipe.")
-            eid = {"saude": "saude_escrita", "startup": ST_ESCRITA_ID, "corporativo": "co_reabrir"}[rota]
-            if agenda_pendente(semana_agenda, rota):
+            escrita = store.escritas.get(ST_ESCRITA_ID, {})
+            if agenda_pendente(semana_agenda, rota) and any(
+                    agenda_editavel(semana_agenda, noite, rota) for noite in AGENDA_NOITES):
                 pendencia = __("A mudança na agenda ainda não foi combinada.")
                 proximo = __("Conferir a agenda com a mentoria.")
-            elif store.escritas.get(eid, {}).get("status") == "pendente":
+            # Só a Startup oferece uma segunda tentativa, na volta para casa da sexta.
+            elif (rota == "startup" and semana == 3 and not concluida
+                  and "_st_12_casa_sem3" not in retornos and "_pp_startup_s3" not in retornos
+                  and escrita.get("status") == "pendente"
+                  and (escrita.get("req", "").strip() or escrita.get("crit", "").strip())):
                 pendencia = __("O requisito ficou em rascunho.")
                 proximo = __("Rever o requisito e o critério de aceitação.")
 
         if concluida:
             feito = __("Semana {n} concluída").format(n=semana)
-            if semana == 8:
+            if "_epilogo_quarto" in retornos:
+                proximo = __("Explorar o quarto ou apagar a luz.")
+            elif semana == 8:
                 proximo = __("Ver como terminou o estágio.")
             else:
                 proxima = semana + 1
                 proximo = __(trabalho[proxima])
         elif rota:
             # Só títulos conhecidos. O texto escrito e as conversas ficam fora do JSON.
-            feito = next((__(r["title"]) for r in reversed(route_records(rota))
-                          if r["id"] in store.registros), "")
+            for s, registro in zip(SEMANAS_REGISTROS[rota], route_records(rota)):
+                if s == semana and registro["id"] in store.registros:
+                    feito = __(registro["title"])
+            if not feito and semana > 1:
+                feito = __("Semana {n} concluída").format(n=semana - 1)
             if store.im_semana_atual:
                 proximo = __("Voltar ao tempo livre.")
         else:
