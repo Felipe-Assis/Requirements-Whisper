@@ -108,7 +108,7 @@ testsuite audio_cenarios:
             advance until "Olha isso aqui que eu achei hoje"
         pause .3
         assert eval rw_audio_background() == ("bg copa_casarao_almoco" if rota == "startup" else "bg copa_torre_tarde")
-        screenshot "X:/dev-tmp/requirements-whisper/audio-contextos/copa_%s_%s.png" % (rota, maior)
+        screenshot rw_insp.cap("copa_%s" % rota, maior)
 
     testcase mixer_ativo_e_posicoes:
         run Function(rw_audio_music_stop, 0.)

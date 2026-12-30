@@ -62,7 +62,7 @@ testsuite seis_pontos_espaciais:
         assert eval renpy.showing("polo_pauta")
         $ hud_avisos_limpar()
         pause .2
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/polo_%s.png" % maior
+        screenshot rw_insp.cap("polo", maior)
         run Function(renpy.scene)
         assert not eval renpy.showing("polo_pauta")
 
@@ -74,7 +74,7 @@ testsuite seis_pontos_espaciais:
         assert eval renpy.showing("saude_entrevista")
         $ hud_avisos_limpar()
         pause .2
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/saude_%s.png" % maior
+        screenshot rw_insp.cap("saude", maior)
         run Function(renpy.scene)
         assert not eval renpy.showing("saude_entrevista")
 
@@ -86,10 +86,10 @@ testsuite seis_pontos_espaciais:
         assert eval renpy.showing("campus_aula_material")
         $ hud_avisos_limpar()
         pause .2
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/campus_%s.png" % maior
+        screenshot rw_insp.cap("campus", maior)
         keysym "K_h"
         pause .2
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/campus_apoio_%s.png" % maior
+        screenshot rw_insp.cap("campus_apoio", maior)
         keysym "K_h"
         advance until screen "universidade_aula"
         click id "uni_adiar"
@@ -105,7 +105,7 @@ testsuite seis_pontos_espaciais:
         assert eval _fitem("pontes_chave") == "emprestado"
         $ hud_avisos_limpar()
         pause .2
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/pontes_%s.png" % maior
+        screenshot rw_insp.cap("pontes", maior)
         advance until screen "choice"
         click "Manter a marca e terminar o caderno"
         advance until "Fim da sessão espacial"
@@ -128,7 +128,7 @@ testsuite seis_pontos_espaciais:
         pause .3
         $ hud_avisos_limpar()
         pause .2
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/varal_%s_%s.png" % (composicao, maior)
+        screenshot rw_insp.cap("varal_%s" % composicao, maior)
         run Function(renpy.scene)
         assert not eval renpy.showing("varal_exposicao")
 
@@ -140,7 +140,7 @@ testsuite seis_pontos_espaciais:
         advance until screen "projeto_painel"
         assert eval renpy.showing("bg escritorio_medica")
         assert not eval renpy.showing("saude_entrevista")
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/validacao_%s.png" % maior
+        screenshot rw_insp.cap("validacao", maior)
 
     testcase almoco_real:
         parameter maior = [False, True]
@@ -152,19 +152,19 @@ testsuite seis_pontos_espaciais:
         assert eval rw_audio_resolve("bg copa_casarao_almoco", "startup", "st_10_almoco") is not None
         $ hud_avisos_limpar()
         pause .3
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/almoco_%s.png" % maior
+        screenshot rw_insp.cap("almoco", maior)
         advance until screen "choice"
         click "Com Otávio e Davi."
         advance until screen "choice"
         click "Como vocês resolviam a mensagem duplicada?"
         advance until "agora vazia"
         pause 5
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/almoco_farofa_fora_%s.png" % maior
+        screenshot rw_insp.cap("almoco_farofa_fora", maior)
         advance until "Tração, ele diz"
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/almoco_conversa_%s.png" % maior
+        screenshot rw_insp.cap("almoco_conversa", maior)
         run Function(renpy.scene)
         run Function(renpy.show, "bg copa_casarao_tarde")
         run Function(renpy.with_statement, dissolve)
         pause .3
         assert eval renpy.get_attributes("bg") == ("copa_casarao_tarde",)
-        screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/almoco_retorno_%s.png" % maior
+        screenshot rw_insp.cap("almoco_retorno", maior)
