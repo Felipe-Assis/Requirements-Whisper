@@ -186,3 +186,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Catálogo desatualizado:** `docs/catalogo/data.js` e `map-manifest.json` ainda trazem o aviso antigo da sala de servidores. Gerar de novo no fim da onda 1.
 - [ ] **Sinais (1F)** se preparam sobre `1fbb231e`; a parte do chat espera a 2A.
 - [ ] **Sombra dos bancos** com assento na própria arte (Guto e Rafa), da frente Encaixe.
+- [ ] **Movimento (1A), `06858c73`,** em revisão pelo Astra; telas vistas pela coordenação. A própria 1A liga as chegadas, os momentos da história e o letreiro da 1I.
+- [ ] **Câmera (2F), `65123349`,** passou nas suítes; falta não abrir sobre o mapa do tempo livre e dar fundo ao motivo do bloqueio no celular.
+- [ ] **Navegador: "Warning: write error" ao gravar.** Frente Web investiga se o progresso se perde de verdade. Achado da 1A, também com o movimento desligado.
+- [ ] **Navegador: pacote com 2.639 arquivos e 559 MB,** acima do que o itch.io aceita (1.000 e 500 MB). Frente Web mede e propõe a versão leve (E01), antes das vozes.
