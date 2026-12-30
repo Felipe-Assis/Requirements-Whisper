@@ -64,6 +64,21 @@ class ErrosPlantados(unittest.TestCase):
         self.comparar("hora", "$ set_time(19, 5)\nscene bg quarto_noite",
                        "$ set_time(10, 5)\nscene bg quarto_noite")
 
+    def test_heranca_da_hora_e_mensagem_no_motor(self):
+        q = dict(arquivo="st_03_casa_sem1.rpy", hora="17:15", fala="Cheguei.",
+                 telas=["top_right_clock"], cena={"bg": "quarto_noite"})
+        self.assertEqual([c for c, _ in confere.conferir_quadro(q)], ["hora"])
+        q.update(hora="18:15")
+        self.assertFalse(list(confere.conferir_quadro(q)))
+        q.update(fala="Passo seis: às 3h52, o Compasso é ligado.", hora="03:40", cena={})
+        self.assertEqual([c for c, _ in confere.conferir_quadro(q)], ["hora"])
+        q.update(hora="03:52")
+        self.assertFalse(list(confere.conferir_quadro(q)))
+        q.update(quem="Davi", fala="(mensagem) Peraí.", cena={"st_mobile": "portrait"})
+        self.assertFalse(list(confere.conferir_quadro(q)))
+        q.update(cena={"st_mobile": "neutral"})
+        self.assertEqual([c for c, _ in confere.conferir_quadro(q)], ["mensagem"])
+
     def test_chuva(self):
         cena = "$ set_time(20, 0)\nscene bg transito_noite"
         self.comparar("chuva", cena.replace("transito", "quarto"), cena,

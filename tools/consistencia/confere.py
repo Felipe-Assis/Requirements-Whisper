@@ -1,4 +1,5 @@
-"""py -3 tools/consistencia/confere.py — lê só fontes locais, sai com 1 se houver achados."""
+"""py -3 tools/consistencia/confere.py [--capturas PASTA_DO_LOTE] — 1 se houver achados."""
+import argparse
 import ast
 import json
 from pathlib import Path
@@ -164,7 +165,30 @@ def conferir(arquivo, texto, fundos=(), sons=()):
             yield i, "mensagem", f"{m[1]} também em cena"
 
 
+def conferir_quadro(q):
+    """Hora herdada de outra cena só pode ser provada pelo percurso."""
+    t = q["fala"] or ""
+    hora = q["hora"]
+    # Momentos curtos (inclusive o cartaz) escondem de propósito o relógio anterior.
+    if "top_right_clock" not in q["telas"] or not t:
+        return
+    if q["cena"].get("bg") == "quarto_noite" and "casa_sem" in q["arquivo"]:
+        inicio, fim = FATOS["horario"]["dia"]
+        if inicio <= int(hora[:2]) < fim:
+            yield "hora", f"{hora} com janela noturna na volta para casa"
+    m = re.search(r'Passo seis: às (\d+)h(\d+), o Compasso é ligado', t)
+    if m and hora != f"{int(m[1]):02}:{int(m[2]):02}":
+        yield "hora", f"relógio {hora}, ativação às {m[1]}h{m[2]}"
+    if t.startswith("(mensagem)"):
+        for cid, pose in q["cena"].items():
+            if PESSOAS.get(cid, {}).get("nome") == q["quem"] and "portrait" not in pose and pose:
+                yield "mensagem", f"{q['quem']} em cena com pose {pose}"
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--capturas", type=Path)
+    args = parser.parse_args()
     inicio = time.monotonic()
     n = erros = 0
     fontes = {}
@@ -183,7 +207,19 @@ def main():
         for linha, codigo, msg in conferir(arq, texto, fundos, sons):
             erros += 1
             print(f"{arq}:{linha} [{codigo}] {msg}")
-    print(f"{n} fontes, {erros} achados, {time.monotonic() - inicio:.2f} s")
+    quadros = 0
+    if args.capturas:
+        for arq in sorted(args.capturas.glob("*/quadros.jsonl")):
+            with arq.open(encoding="utf-8") as f:
+                for item in f:
+                    q = json.loads(item)
+                    quadros += 1
+                    for codigo, msg in conferir_quadro(q):
+                        erros += 1
+                        print(f"{q['arquivo']}:{q['linha']} [{codigo}] {msg} ({arq.parent.name}/{q['quadro']})")
+        if not quadros:
+            parser.error("Lote sem quadros.jsonl nos percursos")
+    print(f"{n} fontes, {quadros} capturas, {erros} achados, {time.monotonic() - inicio:.2f} s")
     return int(bool(erros))
 
 
