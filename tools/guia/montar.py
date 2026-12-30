@@ -39,7 +39,7 @@ BAIRROS = {"laranjeiras": "Laranjeiras", "botafogo": "Botafogo", "aterro": "Ater
            "cais_mare": "Cais da Maré", "cidade_universitaria": "Cidade Universitária", "caju": "Caju"}
 KIT = {"notebook": "notebook_aberto", "celular": "celular", "bloco_de_notas": "bloco_de_notas",
        "caneta": "caneta", "garrafinha": "garrafinha"}
-CAPITULOS = [("abertura", "O começo"), ("campanha", "A história"), ("cidade", "A cidade"), ("elenco", "O elenco"),
+CAPITULOS = [("abertura", "O começo"), ("campanha", "A história"), ("cidade", "A cidade"), ("movimento", "O que se move"), ("elenco", "O elenco"),
              ("joice", "Joice"), ("favores", "Favores"), ("objetos", "Objetos"), ("atividades", "Atividades"), ("final", "O final")]
 
 erros, usados = [], set()
@@ -296,7 +296,7 @@ def cena(c):
 <div class="cena-texto"><p class="relogio"><time>{fato['hora']}</time> {onde}</p>
 <h3>{t(c['titulo'])}</h3>
 {paragrafos(c['texto'])}
-{escolha(c.get('escolha'), c['id'])}{rostos(ids)}{coisas(c.get('objetos'))}
+{escolha(c.get('escolha'), c['id'])}{jogos_da(c['id'])}{rostos(ids)}{coisas(c.get('objetos'))}
 <p class="fonte"><a href="../../{fato['arquivo']}">Roteiro desta cena</a></p></div>
 </article>'''
 
@@ -373,6 +373,22 @@ def cidade():
 <div class="lugares">{"".join(fichas)}</div>''')
 
 
+def movimento():
+    """Clipes mudos. A página só pede a capa; o vídeo é buscado quando a pessoa toca nele."""
+    d, partes = CURADORIA["movimento"], []
+    for b in d["blocos"]:
+        itens = []
+        for n, c in enumerate(b["clipes"], 1):
+            video, capa = (MIDIA / f"clipes/{b['id']}-{n}.{ext}" for ext in ("mp4", "webp"))
+            usados.update((video, capa))
+            caminho, segundos = video.relative_to(CATALOGO).as_posix(), f"{c['gravar']['segundos']:g}".replace(".", ",")
+            itens.append(f'''<li><figure><a class="clipe" href="{caminho}">{img(capa.relative_to(CATALOGO).as_posix(), c["alt"], extra=' width="960" height="540"')}
+<span class="tocar"><span class="so-leitor">{t(c["titulo"])}: </span>Ver clipe, {segundos} s</span></a>
+<figcaption><strong>{t(c["titulo"])}</strong> {t(c["texto"])} <a class="na-historia" href="#{c["cena"]}">{t(c["onde"])}</a></figcaption></figure></li>''')
+        partes.append(f'<section class="grupo" id="{b["id"]}"><h3>{t(b["titulo"])}</h3>{paragrafos(b["texto"])}<ul class="clipes">{"".join(itens)}</ul></section>')
+    return capitulo("movimento", "noite", "O que se move", d["lide"], "".join(partes))
+
+
 def elenco():
     blocos = []
     for titulo, rid, ids in GRUPOS:
@@ -415,7 +431,7 @@ def favor(fid, dados):
     return f'''<details class="cartaz" id="{c['id']}" name="cartaz"><summary>{img(capa)}<span class="cartaz-nome">{t(dados['titulo'])}</span>
 <span class="cartaz-resumo">{t(dados['resumo'])}</span></summary>
 <div class="cartaz-dentro">{palco(qs, c['id'], dados['titulo'])}<div class="cena-texto">{paragrafos(c['texto'])}
-{escolha(c.get('escolha'), c['id'])}{rostos(ids)}{coisas(c.get('objetos'))}</div>{f'<div class="passos"><h4>Etapas</h4><ol>{"".join(passos)}</ol></div>' if passos else ""}</div></details>'''
+{escolha(c.get('escolha'), c['id'])}{jogos_da(c['id'])}{rostos(ids)}{coisas(c.get('objetos'))}</div>{f'<div class="passos"><h4>Etapas</h4><ol>{"".join(passos)}</ol></div>' if passos else ""}</div></details>'''
 
 
 def favores():
@@ -429,11 +445,29 @@ def objetos():
     return capitulo("objetos", "manha", "Objetos com história", CURADORIA["textos"]["objetos"], corpo)
 
 
+def onde_e_fica(a):
+    """Em que parte da história a atividade está e o que ela deixa."""
+    linhas = []
+    if a.get("onde"):
+        linhas.append("<strong>Onde</strong> " + "; ".join(f'<a href="#{alvo}">{t(texto)}</a>' for texto, alvo in a["onde"]))
+    if a.get("fica"):
+        linhas.append("<strong>O que fica</strong> " + t(a["fica"]))
+    return "".join(f'<p class="onde">{linha}</p>' for linha in linhas)
+
+
+def jogos_da(ident):
+    """Na cena ou no favor, o caminho para a atividade que acontece ali."""
+    jogos = [a for a in CURADORIA["atividades"]["cenas"] if any(alvo == ident for _, alvo in a.get("onde", ()))]
+    if not jogos:
+        return ""
+    return '<p class="jogos-da-cena"><strong>Mãos na massa</strong> ' + "; ".join(f'<a href="#{a["id"]}">{t(a["titulo"])}</a>' for a in jogos) + "</p>"
+
+
 def atividades():
     itens = []
     for a in CURADORIA["atividades"]["cenas"]:
         fotos = quadros_de(a["id"], a["quadros"])
-        itens.append(f'<article class="atividade" id="{a["id"]}">{palco(fotos, a["id"], a["titulo"])}<div><h3>{t(a["titulo"])}</h3>{paragrafos(a["texto"])}</div></article>')
+        itens.append(f'<article class="atividade" id="{a["id"]}">{palco(fotos, a["id"], a["titulo"])}<div><h3>{t(a["titulo"])}</h3>{paragrafos(a["texto"])}{onde_e_fica(a)}</div></article>')
     itens.append('<p><a href="interacoes.html">Ver todas as interações e cada estado capturado</a></p>')
     return capitulo("atividades", "tarde", "Mãos na massa", CURADORIA["textos"]["atividades"], "".join(itens))
 
@@ -463,7 +497,7 @@ def pagina():
     textos = CURADORIA["textos"]
     capa = webp(RAIZ / "game/gui/main_menu_cidade_2026.png", "capa.webp", 1920, 84)
     menu = "".join(f'<li><a href="#{i}">{n}</a></li>' for i, n in CAPITULOS)
-    corpo = abertura() + campanha() + cidade() + elenco() + joice() + favores() + objetos() + atividades() + final()
+    corpo = abertura() + campanha() + cidade() + movimento() + elenco() + joice() + favores() + objetos() + atividades() + final()
     return f'''<!doctype html>
 <!-- Gerado por tools/guia/montar.py. Edite tools/guia/curadoria e gere de novo. -->
 <html lang="pt-BR">
@@ -543,14 +577,14 @@ def main():
     elif not destino.exists() or destino.read_text(encoding="utf-8") != html:
         erros.append("guia.html difere da curadoria; rode montar.py")
     conferir(html)
-    for f in sorted(MIDIA.rglob("*.webp")):
+    for f in sorted([*MIDIA.rglob("*.webp"), *MIDIA.rglob("*.mp4")]):
         if f not in usados:
             if a.check:
-                erros.append(f"imagem sem uso: {f.relative_to(RAIZ).as_posix()}")
+                erros.append(f"arquivo sem uso: {f.relative_to(RAIZ).as_posix()}")
             else:
                 f.unlink()
     peso = sum(f.stat().st_size for f in usados if f.exists()) / 2**20
-    print(f"{len(html) // 1024} KB de HTML, {len(usados)} imagens, {peso:.0f} MB")
+    print(f"{len(html) // 1024} KB de HTML, {len(usados)} arquivos de mídia, {peso:.0f} MB")
     for erro in erros:
         print("ERRO", erro)
     return 1 if erros else 0
