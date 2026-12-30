@@ -160,7 +160,7 @@ class CampusRoutineTests(unittest.TestCase):
         self.route['mapa']['pois'].append({'id': 'central', 'bg': 'central_atendimento_tarde', 'bg_noite': 'central_atendimento_noite'})
         aliases = {'bg central_atendimento_manha', 'bg central_atendimento_tarde', 'bg central_atendimento_noite'}
         self.ns['renpy'].has_image = lambda alias: alias in aliases
-        expected = ((5, 'noite'), (6, 'manha'), (11, 'manha'), (12, 'tarde'), (17, 'tarde'), (18, 'noite'), (23, 'noite'))
+        expected = ((5, 'noite'), (6, 'manha'), (11, 'manha'), (12, 'tarde'), (17, 'tarde'), (18, 'tarde'), (19, 'noite'), (23, 'noite'))
         for hour, period in expected:
             with self.subTest(hour=hour):
                 self.ns['set_time'](hour, 0)
@@ -180,8 +180,8 @@ class CampusRoutineTests(unittest.TestCase):
         self.ns['agenda_reservar'](2, 'terca', 'grupo')
         self.ns['agenda_reservar'](2, 'quinta', 'aula')
         for noite, atividade, hora, janela in (
-                ('terca', 'grupo', (18, 30), '18:30–20:00'),
-                ('quinta', 'aula', (19, 0), '19:00–20:30')):
+                ('terca', 'grupo', (18, 30), '19:10–20:40'),
+                ('quinta', 'aula', (19, 45), '19:45–21:15')):
             self.ns['set_time'](*hora)
             self.ns['im_iniciar'](2, bloco=noite)
             agenda = self.ns['campus_agenda'](2)
@@ -237,7 +237,7 @@ class WorldTimeTests(unittest.TestCase):
         load_init("game/logic/state_time.rpy", self.ns)
 
     def test_period_boundaries_follow_current_clock(self):
-        for hour, expected in ((5, "noite"), (6, "manha"), (11, "manha"), (12, "tarde"), (17, "tarde"), (18, "noite")):
+        for hour, expected in ((5, "noite"), (6, "manha"), (11, "manha"), (12, "tarde"), (17, "tarde"), (18, "tarde"), (19, "noite")):
             self.ns["set_time"](hour, 0)
             self.assertEqual(expected, self.ns["time_period"]())
 

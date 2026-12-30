@@ -24,10 +24,11 @@ label st_01_chegada:
     $ cam25_foco(0.30, 0.55, 1.12, t=0, desfoque=0.8)
     show st_mentora chegada at planos_posicao(center_zoom)
     with dissolve
-    $ cam25_foco(0.70, 0.55, 1.12, t=7.0, desfoque=0.8)
+    $ objeto_foco("luminaria", 0.70, 0.55, 1.12, t=7.0, desfoque=0.8)
     pause 1.5
     window auto
     st_mentora "Oi! [player_name], né? Eu sou a Tainá, head de produto aqui da GranaGo. Que bom que você chegou!"
+    $ renpy.hide("objeto_perto", layer="frente")
     $ add_contact("st_mentora")
     $ add_friendship_point("st_mentora", 1)
     st_mentora "A gente tá em sete, então todo mundo faz um pouco de tudo."

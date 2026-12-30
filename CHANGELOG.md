@@ -1,5 +1,7 @@
 # Operações
 
+2026-12-30 18:19 -03 | Claude Code (coordenação) e frente 1C | Claude Opus 5.6 | — | 44f9b3b6, junção f44a8d2a | Quadro e mural da sala de estudo às 19h10 e nove módulos de testes Python acertados, na main local. Lint e três suítes na junção
+2026-12-30 17:45 -03 | Claude Code (coordenação) e frente 1H | GPT-6.3-Astra; ajuste e testes da coordenação | — | da8d853b, 16070d96, aa9bf57c, junção db9db138 | Objetos próximos da câmera em onze cenas, na main local. Lint e quatro suítes na junção
 2026-12-30 17:38 -03 | Claude Code (coordenação) e frente 1D | Claude Opus 5.6, revisão GPT-6.3-Astra | — | b277d0ae, 2175f853, junção 95f8aa4c | Bancadas com teste animado, régua das 72 horas e aviso do que falta, na main local. Lint e quatro suítes na junção
 2026-12-30 17:38 -03 | Claude Code (coordenação) e frente 1C | Claude Opus 5.6, revisão GPT-6.3-Astra | — | ebd054be, junção 820dd8b6 | Falas revisadas das três rotas, última imagem da semana e hora do céu, na main local. Lint e seis suítes na junção; dez módulos de testes Python ficaram para acertar
 2026-12-30 17:20 -03 | Claude Code (coordenação) e frente 1E | Claude Opus 5.6, GPT-6.3-Astra | — | c80b1206, 1137cfa1, 2f627447, 2b269d3f, junção ed7f800f | Sombra dos personagens no piso, medida em 364 poses e virada para a luz de cada lugar, e traço dos rostos nítido sob a luz, na main local. Lint e quatro suítes na junção
