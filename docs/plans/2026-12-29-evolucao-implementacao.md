@@ -80,6 +80,10 @@ foreach ($nome in (@('lint') + $filas[$frente])) {
 
 Pedido do dono em 30/12. O roteiro está em [consistencia.md](../evolucao-2026-12-28/achados/implementacao/consistencia.md): personagens, encaixe, cenários, telas, fatos, falas, som e movimento. Roda por programa a cada junção e inteira no fim de cada onda, na versão conjunta. **A onda só fecha e só vai ao GitHub sem contradição grave em aberto.** Astra High prepara e confere; Opus High vê as mesmas pranchas em separado.
 
+### Guia visual
+
+Atualizado no fim de cada onda e fechado antes de publicar, pela lista em [guia-visual.md](../evolucao-2026-12-28/achados/implementacao/guia-visual.md). Opus High faz, a coordenação confere no navegador e abre para o dono. A onda não fecha sem a parte dela.
+
 ## Ondas
 
 | Ordem | Entrega | Depende de |
@@ -391,6 +395,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1H | aprovada, em implementação | | | quatro cenas e outras parecidas |
 | 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
 | Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
+| Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
 | 2A | em andamento, primeiro lote | | | |
 | 2B | em andamento, primeiro lote | | | |
 | 2C | a fazer | | | |

@@ -33,7 +33,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 - [ ] **Emotes (1F), prontos em `90ae0e20`.** Faltam a medida da cabeça em nove poses (Encaixe) e aplicar por ID os textos da 1C.
 
-- [ ] **Guia, segundo lote.** Cartões dos três joguinhos do celular e prints com as placas novas; depois, chegadas, luz, sombra, emotes, objetos e celular, conforme entrarem na main.
+- [ ] **Guia visual.** Atualizações agendadas em [guia-visual.md](guia-visual.md): fim das ondas 1, 2 e 3 e antes de publicar.
 - [ ] **Final com Joice (3D).** `finais_fim_de_tarde`, em `epilogue/desfecho.rpy`: a fala diz banco da praça e caderno no colo; a ilustração mostra terraço ao pôr do sol, vestido de festa e copo. Escolher um lugar só.
 - [ ] **Marcos do salvamento automático (1B).** São cinco no computador e três no celular, mais a saída. Conferir os textos que dizem outro número.
 

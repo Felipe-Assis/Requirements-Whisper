@@ -462,3 +462,7 @@ Respostas à página [para-aprovar-2.html](para-aprovar-2.html):
 ## Consistência, 30/12/2026
 
 “Sim, muito importante ter validacoes de consistencia, cenarios, personagens, UI, etc”. Virou etapa obrigatória do fim de cada onda: [conferência de consistência](achados/implementacao/consistencia.md).
+
+## Guia visual, 30/12/2026
+
+“O Guia visual ainda vai ser atualizado no final, certo? Vi que faltam as atualziacoes do smartphone, notebook, etc. Coisas q vc ainda esta fazendo. Deixe agendado”. Lista e datas por onda em [guia-visual.md](achados/implementacao/guia-visual.md).
