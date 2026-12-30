@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-30 13:25 -03 | Claude Code (coordenação) e frente 1B | Claude Opus 5.6 High; testes da coordenação | — | fcd91483, junção c3b10941, 6edb5f45 | Main local, sem push: Preferências em quatro páginas com botões de teste; a ligação recebida vibra e só toca se a pessoa escolheu. Lint e quinze execuções de suíte passaram. Falta a revisão independente da 1B.
 2026-12-30 13:01 -03 | Claude Code (coordenação) e frente 1E | GPT-6.3-Astra High; revisão Claude Opus 5.6 High, duas rodadas | — | bdb39a35 a dd0279c4, junção 08c9d999 | Main local, sem push: luz do lugar sobre os personagens (P01). Lint e oito suítes passaram. Sem prova em web, GLES2 e celular.
 2026-12-30 12:39 -03 | Claude Code (coordenação) e frente 2A | Claude Opus 5.6 High; testes da coordenação | — | b133a3d4, junção 6e1659d9 | Main local, sem push: peças comuns do celular (moldura, tela inicial, avisos, ícones). O botão da mochila ainda abre os Contatos antigos. Lint e seis suítes passaram. Falta a revisão independente da 2A.
 2026-12-30 12:32 -03 | Claude Code (coordenação) e frente guia | Claude Opus 5.6 High; conferência da coordenação no navegador | — | eca18c39 a 0ef97257, junção 7c12c93b | Main local, sem push: guia visual com 13 clipes, atividades ligadas às cenas e o caminho inteiro da Joice. Só documentação.

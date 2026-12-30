@@ -9,8 +9,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | Código | Item | Estado | Falta |
 |---|---|---|---|
 | T01 | Uma cara por empresa | Sendo feito | 1B, no começo |
-| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | Sendo feito | bancadas na 1D |
-| T03 | Desligar voz e movimento, com botão de teste | Sendo feito | |
+| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | Sendo feito | Preferências no jogo; Salvar e Carregar na 1B, bancadas na 1D |
+| T03 | Desligar voz e movimento, com botão de teste | No jogo | a voz das cenas ainda não tem gravação |
 | T04 | Carregar que explica | Base pronta | tela na 1B |
 | T05 | Onde eu parei | Base pronta | tela na 1B |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
@@ -53,10 +53,10 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Sendo feito | três estudos no jogo; encaixe com 1A e 1C |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
-| P02 | Sombra projetada | Sendo feito | ligada nas cenas; falta o ajuste para a web e a revisão |
+| P02 | Sombra projetada | Em revisão | ajuste para a web feito |
 | P03 | Objetos pequenos na aproximação | Sendo feito | aprovados nas quatro cenas; procurar outras parecidas |
 | P05 | Emotes sem rosto | Em revisão | aplicar depois das falas e do encaixe |
-| D13 | Personagens que não encaixam | Sendo feito | revisão |
+| D13 | Personagens que não encaixam | Em revisão | juntar com os textos da 1C |
 
 ## História e falas
 
