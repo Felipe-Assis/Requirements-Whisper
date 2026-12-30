@@ -924,14 +924,17 @@ screen history():
 
                 use livro_marca(h)
 
-        if rw_falas_marcadas:
-            textbutton _("Ver minhas frases"):
-                style "painel_botao"
-                id "historico_frases"
-                action [Function(livro_abrir_no_notebook), ShowMenu("notebook_registros")]
-
         if not _history_list:
             label _("Nenhuma fala ainda.")
+
+    ## Fora da lista, para ficar à vista em qualquer ponto da rolagem.
+    if rw_falas_marcadas:
+        textbutton _("Ver minhas frases"):
+            style "painel_botao"
+            align (1.0, 0.0)
+            offset (-60, 60)
+            id "historico_frases"
+            action [Function(livro_abrir_no_notebook), ShowMenu("notebook_registros")]
 
 
 ## This determines what tags are allowed to be displayed on the history screen.

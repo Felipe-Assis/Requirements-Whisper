@@ -374,10 +374,7 @@ testsuite evo_notebook:
         else:
             run Function(renpy.set_focus, "notebook_registros", "notebook_documento_voltar")
             pause 0.1
-            if eval maior:
-                keysym "K_DOWN"
-            else:
-                keysym "K_RIGHT"
+            keysym "K_RIGHT"
             pause 0.1
             keysym "K_RETURN"
         pause until screen "st_gastos_tela"

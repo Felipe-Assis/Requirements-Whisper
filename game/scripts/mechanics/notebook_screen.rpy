@@ -168,7 +168,8 @@ style caderno_botao is nb_botao:
     hover_foreground rw_marcas("#1f4a52", foco=True)
     selected_foreground rw_marcas("#1b2326", marcado=True)
     selected_hover_foreground rw_marcas("#1f4a52", foco=True, marcado=True)
-    padding (28, 14, 8, 14)
+    padding (18, 14)
+    selected_padding (46, 14, 16, 14)
 
 style caderno_botao_text is nb_botao_text:
     color "#1b2326"
@@ -274,7 +275,7 @@ screen notebook_registros():
                         align (0.5, 0.5)
                         spacing 2
                         add rw_icone(aba_icone, cor_aba, 46, xalign=0.5, alpha=(1.0 if aba_id != "agenda" or projeto_escolhido else 0.5))
-                        text __(aba_rotulo) font gui.interface_text_font size (tam_texto - 6) color cor_aba bold aberta xalign 0.5 alt ""
+                        text __(aba_rotulo) font gui.interface_text_font size (24 if texto_maior_ativo() else 22) color cor_aba bold aberta xalign 0.5 alt ""
                     if novas:
                         frame:
                             background rw_placa("#d0332e")

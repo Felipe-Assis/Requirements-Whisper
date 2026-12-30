@@ -73,7 +73,8 @@ screen livro_marca(entrada, tam=26):
             xpos gui.history_name_xpos
             xanchor 1.0
             ypos (72 if texto_maior_ativo() else 58)
-            padding (30, 8, 14, 8)
+            padding (20, 8)
+            selected_padding (48, 8, 14, 8)
             selected guardada
             alt __("Guardar nas minhas frases")
             selected_alt __("Guardada. Retirar das minhas frases")
