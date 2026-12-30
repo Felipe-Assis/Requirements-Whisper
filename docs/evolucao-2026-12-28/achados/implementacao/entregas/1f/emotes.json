@@ -1,7 +1,6 @@
 {
  "exclamacao": {
   "familia": "sinal",
-  "glifo": "!",
   "uso": "Surpresa ou entusiasmo.",
   "referencia": "alto",
   "deslocamento": [0.29, 0.045],
@@ -15,7 +14,6 @@
  },
  "interrogacao": {
   "familia": "sinal",
-  "glifo": "?",
   "uso": "Curiosidade ou dúvida.",
   "referencia": "alto",
   "deslocamento": [0.29, 0.045],
@@ -29,7 +27,6 @@
  },
  "reticencias": {
   "familia": "sinal",
-  "glifo": "...",
   "uso": "Pausa.",
   "referencia": "alto",
   "deslocamento": [0.25, 0.042],
@@ -49,7 +46,6 @@
  },
  "pensamento": {
   "familia": "sinal",
-  "glifo": "...",
   "uso": "Reflexão ou lembrança.",
   "referencia": "alto",
   "deslocamento": [0.335, 0.104],
@@ -68,7 +64,6 @@
  },
  "lampada": {
   "familia": "sinal",
-  "glifo": "!",
   "uso": "Ideia ou descoberta.",
   "referencia": "topo",
   "deslocamento": [0, 0],
@@ -90,7 +85,6 @@
  },
  "rabisco": {
   "familia": "sinal",
-  "glifo": "#",
   "uso": "Confusão.",
   "referencia": "topo",
   "deslocamento": [0, 0],
@@ -104,7 +98,6 @@
  },
  "gota": {
   "familia": "sinal",
-  "glifo": ";",
   "uso": "Sem graça.",
   "referencia": "testa",
   "deslocamento": [0.49, 0.255],
@@ -118,7 +111,6 @@
  },
  "tensao": {
   "familia": "sinal",
-  "glifo": "|||",
   "uso": "Tensão.",
   "referencia": "testa",
   "deslocamento": [0.455, 0.127],
@@ -132,7 +124,6 @@
  },
  "coracao": {
   "familia": "sinal",
-  "glifo": "♥",
   "uso": "Carinho.",
   "referencia": "alto",
   "deslocamento": [0.33, 0.095],
@@ -146,7 +137,6 @@
  },
  "coracao_partido": {
   "familia": "sinal",
-  "glifo": "</3",
   "uso": "Decepção ou despedida.",
   "referencia": "alto",
   "deslocamento": [0.32, 0.08],
@@ -164,7 +154,6 @@
  },
  "brilho": {
   "familia": "sinal",
-  "glifo": "*",
   "uso": "Encanto ou orgulho.",
   "referencia": "testa",
   "deslocamento": [0.51, 0.17],
@@ -183,7 +172,6 @@
  },
  "forca": {
   "familia": "sinal",
-  "glifo": "+",
   "uso": "Confiança ou coragem.",
   "referencia": "orelha",
   "deslocamento": [0.52, 0.42],
@@ -197,7 +185,6 @@
  },
  "maos_juntas": {
   "familia": "sinal",
-  "glifo": "/\\",
   "uso": "Agradecimento ou pedido.",
   "referencia": "orelha",
   "deslocamento": [0.52, 0.415],
@@ -211,7 +198,6 @@
  },
  "sono": {
   "familia": "sinal",
-  "glifo": "Z",
   "uso": "Cansaço ou preguiça.",
   "referencia": "alto",
   "deslocamento": [0.365, 0.132],
@@ -230,7 +216,6 @@
  },
  "irritado": {
   "familia": "sinal",
-  "glifo": "!",
   "uso": "Irritação contida.",
   "referencia": "testa",
   "deslocamento": [0.4, 0.075],
@@ -244,7 +229,6 @@
  },
  "bufando": {
   "familia": "sinal",
-  "glifo": "!!",
   "uso": "Raiva.",
   "referencia": "orelha",
   "deslocamento": [0.515, 0.455],
@@ -262,7 +246,6 @@
  },
  "suspiro": {
   "familia": "sinal",
-  "glifo": "~",
   "uso": "Alívio ou desânimo leve.",
   "referencia": "orelha",
   "deslocamento": [0.51, 0.48],
@@ -276,7 +259,6 @@
  },
  "nota": {
   "familia": "sinal",
-  "glifo": "♪",
   "uso": "Bom humor.",
   "referencia": "alto",
   "deslocamento": [0.36, 0.12],
@@ -290,7 +272,6 @@
  },
  "chuvinha": {
   "familia": "sinal",
-  "glifo": "...",
   "uso": "Desânimo.",
   "referencia": "topo",
   "deslocamento": [0, 0],
@@ -310,7 +291,6 @@
  },
  "foguinho": {
   "familia": "sinal",
-  "glifo": "!",
   "uso": "Determinação.",
   "referencia": "testa",
   "deslocamento": [0.51, 0.22],
@@ -324,7 +304,6 @@
  },
  "confete": {
   "familia": "sinal",
-  "glifo": "*",
   "uso": "Comemoração.",
   "referencia": "topo",
   "deslocamento": [0, 0],

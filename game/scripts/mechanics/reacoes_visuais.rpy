@@ -147,17 +147,6 @@ init 1 python:
     def _vn_emote_movimento():
         return bool(persistent.vida_movimento) and _preferences.transitions != 0 and not renpy.is_skipping()
 
-    def vn_emote_tamanho():
-        return 130 if texto_maior_ativo() else VN_EMOTES_CONF["tamanho"]
-
-    def _vn_emote_ficha(tipo):
-        # Projetos que ainda usam o catálogo anterior à migração da 1F.
-        if "visivel" not in VN_EMOTES[tipo]:
-            return dict(visivel=(0, 0, 256, 256), referencia="alto", apoio=(.5, 1.),
-                        tamanho=.68, inclinacao=0, distancia=.03, deslocamento=(.32, 0.),
-                        espelhar=False, duracao=1.83)
-        return VN_EMOTES[tipo]
-
     def vn_emote_cabeca(tag):
         """Caixa (x0, y0, x1, y1) da cabeça visível de `tag`, ou None."""
         if not renpy.showing(tag, layer="master"):
@@ -198,6 +187,27 @@ init 1 python:
                 caixas.append((0, topo, coluna["largura"], topo + quantos * coluna["altura_cartao"]))
         return caixas
 
+    def _vn_emote_cameras():
+        # Enquanto o sinal repousa, a câmera ainda pode estar se movendo.
+        # Reservar a parte visível tanto agora quanto no destino do foco.
+        cena = renpy.game.context().scene_lists
+        estado = getattr(cena.camera_transform.get("master"), "state", None)
+        distancia = config.perspective[1]
+        if estado and estado.perspective:
+            yield estado.xoffset, estado.yoffset, distancia / (distancia + estado.zpos)
+        elif estado and estado.zoom != 1:
+            k = 1.0 / estado.zoom
+            yield -estado.xoffset*k, -.15*config.screen_height*(1-k), estado.zoom
+        for transformacao in cena.camera_list.get("master", (None, []))[1]:
+            atl = getattr(transformacao, "atl", None)
+            if atl is cam25_move.atl:
+                p = transformacao.context.context
+                yield p["x"], p["y"], distancia / (distancia + p["z"])
+            elif atl is cam_aproxima.atl:
+                p = transformacao.context.context
+                corte = 1 - 1.0 / p["z"]
+                yield (p["x"]-.5)*config.screen_width*corte, -.15*config.screen_height*corte, p["z"]
+
     def vn_emote_lugar(tag, tipo, lado=None):
         # Em reações simultâneas, a ordem dos pedidos desempata o espaço
         # entre duas pessoas, mesmo se a tela as desenhar em outra ordem.
@@ -222,18 +232,20 @@ init 1 python:
             if tipo == "tensao":
                 olhar = next((i.get("olhar") for i in _vn_emote_itens if i["tag"] == tag), None)
                 lado = {"direita": -1, "esquerda": 1}.get(olhar, -lado)
-        obstaculos = _vn_emote_obstaculos() + ocupados
-        obstaculos.append((largura - 200, 0, largura, VN_EMOTES_CONF["margem_topo"]))
+        maior = texto_maior_ativo()
+        margem = VN_EMOTES_CONF["margem_lateral"]
+        limites = (margem, margem, largura-margem, altura-altura_caixa_fala(maior))
+        interface = _vn_emote_obstaculos()
+        interface.append((largura - 200, 0, largura, VN_EMOTES_CONF["margem_topo"]))
+        limites, obstaculos = _vn_sinais.enquadrar(limites, interface, (largura/2, altura/2), _vn_emote_cameras())
+        obstaculos.extend(ocupados)
         for outro in renpy.get_showing_tags("master"):
             if outro == tag or (outro not in VN_EMOTES_CABECAS and outro != "favor_pessoa"):
                 continue
             vizinha = vn_emote_cabeca(outro)
             if vizinha:
                 obstaculos.append(vizinha)
-        maior = texto_maior_ativo()
-        margem = VN_EMOTES_CONF["margem_lateral"]
-        limites = (margem, margem, largura-margem, altura-altura_caixa_fala(maior))
-        return _vn_sinais.lugar(tipo, _vn_emote_ficha(tipo), caixa, lado, maior, obstaculos, limites)
+        return _vn_sinais.lugar(tipo, VN_EMOTES[tipo], caixa, lado, maior, obstaculos, limites)
 
     def vn_emote_ancora(tag):
         """Centro da base visível, inclusive para os inspetores de cena."""
@@ -246,7 +258,7 @@ init 1 python:
 
     def _vn_emote_partes(tipo):
         if tipo not in _vn_emote_cache:
-            ficha = _vn_emote_ficha(tipo)
+            ficha = VN_EMOTES[tipo]
             a, b, c, d = ficha["visivel"]
             imagem = VN_EMOTE_ARTE.format(tipo)
             if tipo == "tensao":
@@ -284,7 +296,7 @@ init 1 python:
 
         def render(self, width, height, st, at):
             tela = renpy.Render(width, height)
-            ficha = _vn_emote_ficha(self.tipo)
+            ficha = VN_EMOTES[self.tipo]
             fim = ficha["duracao"]
             if st >= fim:
                 return tela
@@ -332,6 +344,9 @@ init 1 python:
         """
         if tipo not in VN_EMOTES:
             VN_EMOTE_LOG.append(("emote_desconhecido", personagem, tipo))
+            return False
+        if "visivel" not in VN_EMOTES[tipo]:
+            VN_EMOTE_LOG.append(("emote_sem_medidas", personagem, tipo))
             return False
         if not persistent.vn_emotes or renpy.in_rollback():
             return False
@@ -415,9 +430,6 @@ init 1 python:
         if not persistent.vn_emotes or tipo not in VN_EMOTES:
             return Null()
         caminho = VN_EMOTE_ARTE.format(tipo)
-        if not renpy.loadable(caminho):
-            return Text(VN_EMOTES[tipo]["glifo"], size=int(tamanho * .7), bold=True,
-                        color="#fff6e8", outlines=[(3, "#2b211c", 0, 0)], alt="")
         return Transform(caminho, xysize=(tamanho, tamanho))
 
 # Fragmento para a tela de Preferências (o dono de screens.rpy decide onde usar).

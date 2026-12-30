@@ -7,8 +7,8 @@
     "falante": "doutora_2",
     "texto": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
     "antigo": "frustracao",
-    "novo": "irritado",
-    "motivo": "A sala cheia e a entrevista perdida explicam a irritação contida de Nathalia.",
+    "novo": "chuvinha",
+    "motivo": "Nathalia lamenta ter feito o paciente repetir a entrevista e se cala.",
     "ler": true
   },
   {
@@ -88,8 +88,7 @@
     "texto": "Um dia comum. Log, café, mais log.",
     "antigo": "cansaco",
     "novo": "sono",
-    "motivo": "O café entre duas rodadas de logs sugere o cansaço de Mateus.",
-    "ler": true
+    "motivo": "O café entre duas rodadas de logs sugere o cansaço de Mateus."
   },
   {
     "id": 9,
@@ -565,9 +564,8 @@
     "falante": "doutora_1",
     "texto": "Passei dois dias conferindo fichas de papel para corrigir os números.",
     "antigo": "cansaco",
-    "novo": "tensao",
-    "motivo": "Dois dias de conferência mostram o peso do retrabalho.",
-    "olhar": "esquerda"
+    "novo": "bufando",
+    "motivo": "Michelle repete “Dois dias” ao lembrar quanto tempo perdeu conferindo as fichas de papel."
   },
   {
     "id": 51,
@@ -704,8 +702,7 @@
     "texto": "Tem lugar que vira casa sem a gente perceber. Pergunta difícil para uma terça. Come, que esfria.",
     "antigo": "reflexao",
     "novo": "coracao_partido",
-    "motivo": "A proximidade da despedida comove Jorge quando perguntam se vai sentir falta.",
-    "ler": true
+    "motivo": "A proximidade da despedida comove Jorge quando perguntam se vai sentir falta."
   },
   {
     "id": 63,
@@ -895,8 +892,8 @@
     "falante": "co_solicitante",
     "texto": "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo. Dessa vez eu não liguei. Vim pessoalmente.",
     "antigo": "frustracao",
-    "novo": "bufando",
-    "motivo": "Depois de mais uma queda da VPN, Edson perde a paciência e reclama pessoalmente.",
+    "novo": "irritado",
+    "motivo": "A VPN caiu de novo. Edson faz uma cobrança educada, com uma ponta de irritação.",
     "ler": true
   },
   {

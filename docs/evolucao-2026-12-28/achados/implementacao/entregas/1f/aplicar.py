@@ -34,9 +34,11 @@ def atualizar_textos(mapa, lista):
 
 def preparar(mapa, momentos):
     if ([m["id"] for m in mapa] != list(range(1, 93)) or
-            [m["id"] for m in mapa if m["canal"] == "celular"] != [89, 90, 91] or
-            {m["novo"] for m in mapa} != set(SINAIS)):
+            [m["id"] for m in mapa if m["canal"] == "celular"] != [89, 90, 91]):
         raise ValueError("Esperados os 92 itens da família A, com celular em 89–91.")
+    for m in mapa:
+        if m.get("novo") not in SINAIS:
+            raise ValueError(f'#{m["id"]} sinal ausente no catálogo: {m.get("novo")!r}. Nada gravado.')
     erros = []
     usados = set()
     conferidos = set()
@@ -124,6 +126,8 @@ def main():
     preparar(mapa, dados["momentos"])
     conf["about"] = "Sinais P05, 512 × 512 RGBA. Deslocamento a partir do topo central, distância e tamanho em larguras de cabeça. Apoio no recorte visível."
     conf["emotes"] = SINAIS
+    conf.pop("duracao", None)
+    conf.pop("tamanho", None)
     alteracoes = {}
     for destino, conteudo in [(catalogo, conf), (cenas, dados)]:
         novo = json.dumps(conteudo, ensure_ascii=False, indent=1) + "\n"

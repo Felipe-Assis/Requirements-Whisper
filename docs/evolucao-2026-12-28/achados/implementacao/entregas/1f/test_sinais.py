@@ -42,6 +42,43 @@ def posicao(tipo, d, lado, maior=False, obstaculos=()):
 
 
 class TestSinais(unittest.TestCase):
+    def test_mapa_inteiro_nos_dois_tamanhos(self):
+        pasta = Path(__file__).parent
+        mapa = json.loads((pasta / "mapa.json").read_text(encoding="utf8"))
+        # Para cada ID, medidas do Ren'Py em Texto normal e maior.
+        # Cada medida contém cabeça, vizinhas e câmera (offset x, offset y, zoom).
+        cenas = json.loads((pasta / "enquadramentos.json").read_text(encoding="utf8"))
+        falas = {str(m["id"]): m for m in mapa if m["canal"] == "cena"}
+        self.assertEqual(cenas.keys(), falas.keys())
+        for numero, m in falas.items():
+            tipo = m["novo"]
+            for maior in (False, True):
+                with self.subTest(fala=numero, maior=maior, sinal=tipo):
+                    cabeca, vizinhas, camera = cenas[numero][maior]
+                    x0, y0, x1, y1 = cabeca
+                    lado = 1 if x0+x1 < 1920 else -1
+                    if tipo == "tensao":
+                        lado = 1 if m["olhar"] == "esquerda" else -1
+                    altura = 1080 - (390 if maior else 310)
+                    limites = (16, 16, 1904, altura)
+                    relogio = (1720, 0, 1920, 100)
+                    limites, obstaculos = sinais.enquadrar(limites, [relogio], (960, 540),
+                                                            [camera] if camera else [])
+                    p = sinais.lugar(tipo, CATALOGO[tipo], cabeca, lado, maior,
+                                     obstaculos + vizinhas, limites)
+                    self.assertIsNotNone(p, "sinal sem lugar")
+                    # Projetar de volta independentemente do cálculo do motor.
+                    ox, oy, zoom = camera or (0, 0, 1)
+                    a, b, c, d = p.caixa
+                    tela = (960+(a-960-ox)*zoom, 540+(b-540-oy)*zoom,
+                            960+(c-960-ox)*zoom, 540+(d-540-oy)*zoom)
+                    self.assertGreaterEqual(min(tela[0], tela[1], 1920-tela[2], altura-tela[3]),
+                                            0, "sinal cortado pela câmera")
+                    self.assertFalse(sinais.cruza(tela, relogio))
+                    self.assertFalse(any(sinais.cruza(p.caixa, o) for o in vizinhas))
+                    self.assertFalse(sinais.cruza(p.caixa, (x0+.1*(x1-x0), y0+.275*(x1-x0),
+                                                            x1-.1*(x1-x0), y1)))
+
     def test_distancia_e_rosto_durante_o_gesto(self):
         for tipo, f in CATALOGO.items():
             formas = pecas(tipo, f)
@@ -86,6 +123,18 @@ class TestSinais(unittest.TestCase):
                 self.assertLess(np.hypot(x+dx-500, y+dy-397.5), 105)
         for tipo in ("exclamacao", "interrogacao", "nota", "sono"):
             self.assertFalse(posicao(tipo, 175, -1).vira)
+
+    def test_lateral_reserva_espaco_para_o_gesto_quando_falta_topo(self):
+        cabeca = (820, 15, 1010, 205)
+        for tipo, ficha in CATALOGO.items():
+            if ficha["referencia"] != "testa":
+                continue
+            for lado in (-1, 1):
+                with self.subTest(tipo=tipo, lado=lado):
+                    p = sinais.lugar(tipo, ficha, cabeca, lado, True, [], (16, 16, 1904, 690))
+                    self.assertIsNotNone(p)
+                    self.assertEqual(p.lado, lado)
+                    self.assertGreaterEqual(p.caixa[1], 16)
 
     def test_folha_corta_a_lateral_da_cabeca_de_taina(self):
         folha = (630, 175, 1290, 1080)

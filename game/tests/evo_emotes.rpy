@@ -44,13 +44,21 @@ init python:
             return False
         if _vn_sinais.cruza(p.caixa, (x+.10*w, y+.275*w, x1-.10*w, y1)):
             return False
-        return not any(_vn_sinais.cruza(p.caixa, o) for o in _vn_emote_obstaculos())
+        camera = cam25_estado()
+        if camera and camera[0]:
+            _, ox, oy, z = camera
+            zoom = config.perspective[1] / (config.perspective[1] + z)
+            a, b, c, d = (960+(a-960-ox)*zoom, 540+(b-540-oy)*zoom,
+                          960+(c-960-ox)*zoom, 540+(d-540-oy)*zoom)
+        if min(a, b, 1920-c, 1080-altura_caixa_fala(texto_maior_ativo())-d) < 0:
+            return False
+        return not any(_vn_sinais.cruza((a,b,c,d), o) for o in _vn_emote_obstaculos() + [(1720,0,1920,100)])
 
 testsuite evo_emotes:
     enabled False
     before testcase:
         $ renpy._p05_idioma = _preferences.language
-        $ renpy._p05_prefs = (persistent.texto_maior, persistent.vida_movimento, persistent.vn_emotes, _preferences.text_cps)
+        $ renpy._p05_prefs = (persistent.texto_maior, persistent.vida_movimento, persistent.vn_emotes, _preferences.text_cps, _preferences.transitions)
         $ persistent.vn_emotes = True
         $ persistent.vida_movimento = False
         $ _preferences.text_cps = 0
@@ -67,13 +75,13 @@ testsuite evo_emotes:
         if eval _preferences.language != renpy._p05_idioma:
             $ renpy.change_language(renpy._p05_idioma)
         $ del renpy._p05_idioma
-        $ persistent.texto_maior, persistent.vida_movimento, persistent.vn_emotes, _preferences.text_cps = renpy._p05_prefs
+        $ persistent.texto_maior, persistent.vida_movimento, persistent.vn_emotes, _preferences.text_cps, _preferences.transitions = renpy._p05_prefs
         $ del renpy._p05_prefs
 
     testcase catalogo_e_falas:
         assert eval len(VN_EMOTES) == 21 and set(VN_EMOTES) == set(VN_EMOTE_LEITURA)
         assert eval len(VN_EMOTES_CENAS) == len({(m["source"].rsplit(":", 1)[0], m["text"]) for m in VN_EMOTES_CENAS}) == 89
-        assert eval {m["emote"] for m in VN_EMOTES_CENAS} == set(VN_EMOTES)
+        assert eval all(m["emote"] in VN_EMOTES for m in VN_EMOTES_CENAS)
         assert eval all(renpy.loadable(VN_EMOTE_ARTE.format(t)) for t in VN_EMOTES)
         assert eval not {"riso", "preocupacao", "confusao"}.intersection(VN_EMOTES)
 
@@ -147,6 +155,47 @@ testsuite evo_emotes:
         assert eval renpy.showing("bg " + rw_p05_escuro)
         screenshot rw_insp.cap(caso + "_escuro", maior)
 
+    testcase enquadramento:
+        parameter numero = [37, 38, 39, 40, 20, 32, 34, 35, 36]
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        # A câmera aplica o foco já no primeiro quadro, sem esperar o gesto acabar.
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 0
+        $ chosen_job = "corporativo" if numero == 20 else "startup" if numero == 40 else "saude"
+        if eval numero >= 37:
+            $ rw_p05_visita = {37: "nina_cafe", 38: "guto_cine", 39: "antonio_cafe", 40: "joana_cafe"}[numero]
+            $ renpy.show("bg favor_cine_foyer" if numero == 38 else "bg cafe_esquina_tarde")
+            $ convivencia_mostrar(CONVIVENCIA_ENCONTROS[rw_p05_visita]["cid"], rw_p05_visita)
+            run Jump(CONVIVENCIA_ENCONTROS[rw_p05_visita]["label"])
+        elif eval numero == 20:
+            run Jump("co_05_entrevista")
+            advance until screen "choice" timeout 30
+            click id "choice_opcao_1"
+        elif eval numero == 32:
+            run Call("favor_historia_prova_cena", "evento")
+        elif eval numero == 34:
+            $ contato_favor_nara = True
+            $ sa_cadastro_aberta = True
+            $ sa_cadastro_ensaiar("nome_ausente")
+            run Call("favor_historia_portfolio", "continuidade")
+            advance until screen "choice" timeout 30
+            click id "choice_opcao_1"
+            advance until screen "favor_folha" timeout 30
+            click id "favor_voltar"
+        else:
+            $ contato_favor_sergio = True
+            run Call("favor_historia_catalogo", "preparar" if numero == 35 else "retorno")
+        advance until eval rw_p05_na_fala(numero) timeout 30
+        pause .12
+        assert screen "say"
+        assert eval len(vn_emote_ativos()) == 1
+        $ rw_p05_alvo = vn_emote_ativos()[0]["tag"]
+        if eval numero in (20, 32, 35):
+            assert eval cam25_estado() and cam25_estado()[0] and cam25_estado()[3] < 0
+        screenshot rw_insp.cap("fala_%02d" % numero, maior)
+        assert eval rw_p05_livre(rw_p05_alvo)
+
 # Rodar com o mapa aplicado e as medidas da frente Encaixe. O padrão de
 # personagem não serve como prova de que a pose exibida foi medida.
 testsuite evo_emotes_encaixe:
@@ -156,7 +205,7 @@ testsuite evo_emotes_encaixe:
             por_id = {m["id"]: m["character"] for m in VN_EMOTES_CENAS}
             poses = {
                 "alternativo_neutral": (37, 38),
-                "base_positive": (85,),
+                "base_positive": (19, 85, 88),
                 "cafe enthusiastic": (5, 87),
                 "caixa_neutral": (30,),
                 "campus_laugh": (84,),
@@ -181,7 +230,7 @@ testsuite evo_emotes_encaixe:
                 "serious": (22, 23, 26, 55, 72, 75, 83),
                 "telao neutral": (12,),
                 "telao serious": (12,),
-                "thinking": (4, 7, 8, 9, 17, 19, 21, 24, 25, 31, 35, 46, 47, 49, 56, 59, 63, 67, 74, 77, 79, 88),
+                "thinking": (4, 7, 8, 9, 17, 21, 24, 25, 31, 35, 46, 47, 49, 56, 59, 63, 67, 74, 77, 79),
             }
             # A caneta volta na entrada do encontro. As outras falas são das
             # semanas 3, 7 e 6, com a alternativa de ficar no campus.

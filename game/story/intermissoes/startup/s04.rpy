@@ -60,6 +60,7 @@ label im_startup_s4_conversar_st_ceo:
             show st_ceo thinking at planos_posicao(right_zoom)
             st_ceo "Mil! ..."
             st_ceo "Tá, tá. Quantos voltam. Eu sei que a Lorena vai perguntar a mesma coisa daqui a pouco."
+            show st_ceo base_positive at planos_posicao(right_zoom)
             st_ceo "Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!"
     show st_ceo neutral at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.10, t=2.2)

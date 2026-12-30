@@ -22,6 +22,24 @@ def girar(x, y, graus):
     return x * cos(a) - y * sin(a), x * sin(a) + y * cos(a)
 
 
+def enquadrar(limites, interface, centro, cameras):
+    """Traz os recortes da tela para o plano dos personagens (zpos = 0)."""
+    cx, cy = centro
+    esquerda, topo, direita, base = limites
+    obstaculos = list(interface)
+    for dx, dy, zoom in cameras:
+        def na_cena(rect):
+            x0, y0, x1, y1 = rect
+            return (cx + dx + (x0-cx)/zoom, cy + dy + (y0-cy)/zoom,
+                    cx + dx + (x1-cx)/zoom, cy + dy + (y1-cy)/zoom)
+
+        x0, y0, x1, y1 = na_cena(limites)
+        esquerda, topo = max(esquerda, x0), max(topo, y0)
+        direita, base = min(direita, x1), min(base, y1)
+        obstaculos.extend(na_cena(o) for o in interface)
+    return (esquerda, topo, direita, base), obstaculos
+
+
 def lugar(tipo, ficha, cabeca, lado, maior, obstaculos, limites):
     """Os deslocamentos usam a largura da cabeça. O apoio usa o alpha visível."""
     x0, y0, x1, y1 = cabeca
@@ -41,15 +59,11 @@ def lugar(tipo, ficha, cabeca, lado, maior, obstaculos, limites):
     if ref == "topo":
         tentativas = [("acima", 0), ("normal", lado), ("normal", -lado)]
         dx, dy = .39, .10
-    if ref in ("alto", "topo"):
-        tentativas += [("lateral", lado), ("lateral", -lado)]
+    tentativas += [("lateral", lado), ("lateral", -lado)]
     for modo, s in tentativas:
         vira = (s < 0 or (s == 0 and lado < 0)) and ficha["espelhar"]
         giro = s * ficha["inclinacao"]
-        if modo == "lateral":
-            x = meio + s * (.5 * d + folga + (u if vira or s > 0 else 1-u) * (c-a) * escala)
-            y = max(y0 + .22*d, limites[1] + tamanho + 4)
-        elif modo == "acima":
+        if modo == "acima":
             x, y = meio, y0 - folga - (1-v) * (e-b)*escala
         else:
             x = meio + s * (dx*d + (folga if ref in ("testa", "orelha") else 0))
@@ -65,12 +79,16 @@ def lugar(tipo, ficha, cabeca, lado, maior, obstaculos, limites):
             cy = min(cy, y0 + .23*d - h/2)
         ang = abs(radians(giro))
         rx, ry = (w*cos(ang)+h*sin(ang))/2, (h*cos(ang)+w*sin(ang))/2
-        caixa = (cx-rx, cy-ry, cx+rx, cy+ry)
         # Reservar o percurso também quando as preferências mudam durante a fala.
         extra = {"rabisco": .18, "confete": .15, "coracao_partido": .075}.get(tipo, .04)
         mx = tamanho*extra
         my = 18 if tipo == "confete" else 13 if tipo in ("exclamacao","sono","tensao","gota") else tamanho*extra
-        if modo == "acima":
+        if modo == "lateral":
+            # Descer só o necessário para caber a inclinação e o movimento.
+            # A borda interna fica junto ao cabelo.
+            cx = meio + s * (d/2 + folga + rx)
+            cy = max(y0 + .22*d, limites[1] + ry + my + 1)
+        elif modo == "acima":
             # A folha pode cortar a lateral do cabelo sem atingir o centro.
             # A ponta do balão deve ficar acima da borda também nesse caso.
             cx = meio
@@ -80,7 +98,7 @@ def lugar(tipo, ficha, cabeca, lado, maior, obstaculos, limites):
                     cy = min(cy, topo-ry-tamanho*extra-1)
             if y0-(cy+ry) > .36*d:
                 continue
-            caixa = (cx-rx, cy-ry, cx+rx, cy+ry)
+        caixa = (cx-rx, cy-ry, cx+rx, cy+ry)
         area = (cx-rx-mx, cy-ry-my, cx+rx+mx, cy+ry+tamanho*extra)
         if tipo in ("suspiro", "bufando"):
             # O ar só se desloca para fora. Reservar 15 px para dentro
