@@ -99,7 +99,7 @@ label favor_historia_catalogo(etapa="preparar"):
         $ cg_retirar(animar=False)
         with g3_passagem
         menu (tipo="conversa"):
-            "Usar Risco visível na tampa. Ver foto":
+            "Usar Risco visível na tampa; ver foto":
                 $ favor_escolher("catalogo", "risco", "visivel")
                 favor_sergio "Assim a pessoa já chega sabendo do risco."
             "Pedir foto mais próxima antes de mudar":

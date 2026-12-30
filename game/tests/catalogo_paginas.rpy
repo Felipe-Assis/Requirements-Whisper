@@ -248,7 +248,7 @@ testsuite catalogo_paginas:
         $ favor_entregar("catalogo", "sergio_folha_catalogo")
         assert eval "luminaria" not in rw_cp_balcao()
         assert eval rw_cp_balcao()["expositor"]["caminho"].endswith("sergio_expositor_" + formato + ".png")
-        assert eval ("Ver foto" in rw_cp_balcao()["caixa"]["texto"]()) == (risco == "visivel")
+        assert eval ("ver foto" in rw_cp_balcao()["caixa"]["texto"]()) == (risco == "visivel")
         assert eval ("pendente" in rw_cp_balcao()["caixa"]["texto"]()) == (risco == "detalhe_pendente")
         assert eval ("consultar agora" in favor_documento_corpo("sergio_folha_catalogo")) == (formato == "catalogo")
         assert eval ("histórias juntas" in favor_documento_corpo("sergio_folha_catalogo")) == (formato == "vitrine")
