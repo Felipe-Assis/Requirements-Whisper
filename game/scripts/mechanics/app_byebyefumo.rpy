@@ -45,7 +45,7 @@ init python:
         if desde == 1:
             # A equipe só fica sabendo de como o antigo falha na entrevista da semana 2.
             return [antigo, pagina] if contato_doutora_2 else [pagina]
-        decisao = _("Você contou o que viu na recepção. A ficha sem CPF entrou como provisória.") if fase["provisorio"] else None
+        decisao = _("Pelo que você viu na recepção, a ficha entra sem CPF.") if fase["provisorio"] else None
         if desde == 3:
             return [app_lado("desenho", _("Desenho"), _("O cadastro novo, para a equipe experimentar"), "lapis", fase,
                              app_sa_inicio(fase),
@@ -53,7 +53,7 @@ init python:
                               _("Preencha e salve sem o CPF."),
                               _("Deixe a conexão cair: o desenho ainda não resolve isso.")], decisao), antigo]
         if desde == 6:
-            ordem = _("Na sua bancada, a ordem é: {ordem}.").format(
+            ordem = __("Na sua bancada, a ordem é: {ordem}.").format(
                 ordem=", ".join(__(SA_CADASTRO_PASSOS[p]).lower() for p in fase["ordem"]))
             return [app_lado("copia", _("Sistema novo"), _("O cadastro novo, com fichas DEMO"), "frasco", fase,
                              app_sa_inicio(fase),

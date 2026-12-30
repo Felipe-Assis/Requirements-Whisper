@@ -20,7 +20,7 @@ init python:
         elif desde == 6:
             nome, icone = _("Homologação, separada do SGC"), "frasco"
             if co_farol_iniciado:
-                decisao = _("Na sua bancada, a mudança escolhida é: {mudanca}.").format(
+                decisao = __("Na sua bancada, a mudança escolhida é: {mudanca}.").format(
                     mudanca=__(dict(CO_FAROL_PATCHES)[fase["escolha"]]).lower())
             dicas = ([_("Resolva um chamado no notebook e confira aqui."), _("Abra o 48215 e veja quem fechou.")] if celular else
                      [_("Escreva três espaços e tente resolver."), _("Tente de novo com “ok” e com o modelo."),

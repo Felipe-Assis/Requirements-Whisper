@@ -98,7 +98,7 @@ init python:
         beta = app_st_seu_beta(semana)
         if fase["desde"] == 1:
             return [beta]
-        ordem = _("Na sua bancada, o que vem primeiro é: {modulo}.").format(
+        ordem = __("Na sua bancada, o que vem primeiro é: {modulo}.").format(
             modulo=__(ST_INTERFACE_MODULOS[fase["ordem"][0]]))
         if fase["desde"] == 3:
             return [app_lado("desenho", _("Desenho"), _("O desenho para a equipe experimentar"), "lapis", fase,
@@ -111,7 +111,7 @@ init python:
         if aparelho == "celular" and instalado not in ("teste", "publicado"):
             return [beta]
         if fase["original"]:
-            escolha = _("Na bancada, você escolheu a versão {v}.").format(v=fase["original"])
+            escolha = __("Na bancada, você escolheu a versão {v}.").format(v=fase["original"])
             if fase["versao"] and fase["versao"] != fase["original"]:
                 escolha += " " + __("Depois do conserto com o Rafa, vale a {v}.").format(v=fase["versao"])
         else:
@@ -122,10 +122,10 @@ init python:
         if fase["desde"] == 8 and st_versao_bia():
             sem = rw_fase_produto("startup", semana, outro_lado=True)
             return [app_lado("com", _("Com Excluir"),
-                             _("{n} em cada 10, com a versão {v}").format(n=fase["percentual"] // 10, v=fase["versao"]),
+                             __("{n} em cada 10, com a versão {v}").format(n=fase["percentual"] // 10, v=fase["versao"]),
                              "mundo", fase, app_st_inicio(fase),
                              dicas[:2] + [_("Abra Minha conta, no alto da tela.")], escolha),
-                    app_lado("sem", _("Sem Excluir"), _("{n} em cada 10, ainda sem Excluir").format(n=sem["percentual"] // 10),
+                    app_lado("sem", _("Sem Excluir"), __("{n} em cada 10, ainda sem Excluir").format(n=sem["percentual"] // 10),
                              "mundo", sem, app_st_inicio(sem),
                              [_("Lance um café no túnel com dois toques em Salvar."),
                               _("Procure como apagar um dos almoços."),
@@ -372,6 +372,7 @@ screen app_quem(vista, tam, largura):
     $ lado_a_lado = largura > 1000
     $ realce = APP_CORES[vista["rota"]]["realce"]
     vbox:
+        id "app_quem"
         xsize largura
         spacing (10 if lado_a_lado else 20)
         if not lado_a_lado:
@@ -392,7 +393,7 @@ screen app_quem(vista, tam, largura):
                         spacing 18
                         use app_selo(vista, tam, realce)
                         text fase["autor"] style "app_painel_texto" size tam bold True yalign 0.5
-                    use app_mudou(vista, tam - 2, realce)
+                    use app_mudou(vista, tam - 2, realce, junto=True)
             else:
                 text fase["autor"] style "app_painel_texto" size (tam + 2) bold True yalign 0.5
         if not lado_a_lado:
@@ -407,14 +408,19 @@ screen app_selo(vista, tam, realce):
             add rw_icone(vista["lado"]["icone"], "#1c1c24", 28, yalign=0.5)
             text vista["fase"]["selo"] style "app_painel_texto" color "#1c1c24" bold True size (tam - 2)
 
-screen app_mudou(vista, tam, realce):
+screen app_mudou(vista, tam, realce, junto=False):
     $ fase = vista["fase"]
+    $ decisao = vista["lado"]["decisao"]
+    $ falta = "{b}" + __("Pendência:") + "{/b} " + __(fase["pendencia"])
+    if decisao and junto:
+        # A faixa do notebook é baixa: a decisão segue na mesma frase.
+        $ falta += " {color=" + realce + "}" + __(decisao) + "{/color}"
     if vista["aparelho"] == "celular":
         text vista["lado"]["nome"] style "app_painel_texto" size tam color realce
     text fase["mudanca"] style "app_painel_texto" size tam
-    text ("{b}" + __("Ainda falta:") + "{/b} " + __(fase["pendencia"])) style "app_painel_texto" size tam
-    if vista["lado"]["decisao"]:
-        text vista["lado"]["decisao"] style "app_painel_texto" size tam color realce
+    text falta style "app_painel_texto" size tam
+    if decisao and not junto:
+        text decisao style "app_painel_texto" size tam color realce
 
 # ---------- GranaGo ----------
 screen app_st_controles(vista, tam, realce):
@@ -604,6 +610,8 @@ screen app_st_pergunta(vista, tam):
                 style "miudo_texto"
                 bold True
                 size (tam + 4)
+                # Sem isto, a quebra separa o R do $.
+                language "western"
             hbox:
                 spacing 14
                 textbutton _("Cancelar"):

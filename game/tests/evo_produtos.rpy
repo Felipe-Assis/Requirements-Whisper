@@ -264,6 +264,24 @@ testsuite evo_produtos:
             store.agenda_semana_atual = 8
             assert [m for m, _s in r.vista("corporativo")["momentos"]] == [1, 3, 6]
 
+    # A faixa de baixo do notebook vai de 746 a 966. A fala mais longa precisa caber nela.
+    testcase fala_cabe_no_notebook:
+        parameter maior = [False, True]
+        parameter (rota, semana) = [(r, s) for r in ("saude", "corporativo", "sgc") for s in (1, 3, 6, 8)]
+        python:
+            persistent.texto_maior = maior
+            store.pistas_usadas = {"saude_p_cpf"}
+            store.co_farol_iniciado, store.co_farol_patch = True, "atomico"
+            rw_produtos.preparar("corporativo" if rota == "sgc" else rota, semana)
+        run If(rota == "sgc", Show("app_sgc"), Show("app_empresa", aparelho="notebook"))
+        pause 0.3
+        python:
+            import renpy.display.render as rw_render
+            quem = renpy.get_widget("app_sgc" if rota == "sgc" else "app_empresa", "app_quem")
+            altura = rw_render.render(quem, 1118, 2000, 0, 0).get_size()[1]
+            persistent.texto_maior = False
+            assert altura <= 216, (rota, semana, maior, altura)
+
 testsuite evo_produtos_capturas:
     enabled False
 
