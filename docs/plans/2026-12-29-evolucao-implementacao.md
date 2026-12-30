@@ -383,7 +383,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 0A, segundo lote | junto na main | até `0ccbbe4d` | 17/17 nas suítes da frente e lint limpo; revisão do Opus corrigida e relida | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
 | 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
 | 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
-| Encaixe (D13) | pronto, em revisão pelo Astra | `ef0ca29d` a `e4003554` | lint, 24 suítes e `tools/test_encaixe.py` | posição do Kauã na praça; conflito com a 1C em `st_02` e `st_15` |
+| Encaixe (D13) | revisado pelo Astra, em ajuste | `ef0ca29d` a `e4003554` | lint, 24 suítes e `tools/test_encaixe.py` | copa da Startup, César no café, Kauã na praça, bordas de duas cadeiras; conflito com a 1C em seis arquivos |
 | 1A | em andamento, base corrigida após a revisão | até `d7398adc` | piloto do Mercado aprovado no visual | enquadramento da chegada ao prédio da equipe; pular a partir da segunda vez; demais fachadas (M08) |
 | 1B | estilos, pausa, J10 e Preferências na main; Salvar, Carregar e retomada em andamento | junções `6db0c62b` e `c3b10941` | lint e suítes a cada junção | marca de escolhido; revisão Astra da frente inteira |
 | 1C | primeiro ponto em revisão | `4ed88ad0` | lint, rotas, testes Python, áudio e 22 percursos | revisão Astra em duas partes; depois finais, imagens de semana, hora do céu e tradução |
