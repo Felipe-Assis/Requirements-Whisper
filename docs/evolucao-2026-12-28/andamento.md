@@ -96,13 +96,13 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J04 | Três empresas, um problema só | Pendente | 3D |
 | J05 | Acertar precisa exigir leitura | Pendente | 3A, 3B e 3C |
 | J06 | A Bia responde ao que você escreveu | Pendente | 3A |
-| J07, J08 | Números de perto e desafio do Kauã | Sendo feito | 1D |
+| J07, J08 | Números de perto e desafio do Kauã | No jogo | junção `95f8aa4c` |
 | J09 | Comece fazendo | Pendente | 3A |
 | J11 | Por que terminou assim? | Pendente | 3D |
 | J12 | Ao pé da letra | Pendente | 3A |
 | J13 | Por que isso está aqui? | Pendente | 3C |
 | J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
-| J15 | Bancada sem "Ideias da aula" | Sendo feito | 1D |
+| J15 | Bancada sem "Ideias da aula" | No jogo | junção `95f8aa4c` |
 | J16 | Defender a mudança no comitê | Pendente | 3C |
 
 ## Som, voz e entrega
