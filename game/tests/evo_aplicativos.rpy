@@ -479,3 +479,56 @@ testsuite evo_aplicativos:
         screenshot rw_insp.cap("vagas_abertura_detalhe", maior)
         run Hide("portal_vagas")
         $ persistent.rw_finais = None
+
+    testcase wiki_cresce_com_a_historia:
+        parameter caso = [("celular", False), ("celular", True), ("notebook", False), ("notebook", True)]
+        $ rw_apl_onde, rw_apl_maior = caso
+        $ persistent.texto_maior = rw_apl_maior
+        $ wiki_feito = []
+        $ mentoria_passos = {}
+        $ im_feitas = {}
+        $ co_reg_inspecao = False
+        $ co_homenagem_jorge = ""
+        $ co_conq_memoria = False
+        $ rw_apl_semana(2, "corporativo")
+        assert eval wiki_paginas() == ["trg"] and not wiki_decidida()
+        $ rw_apl_semana(3, "corporativo")
+        $ co_reg_inspecao = True
+        $ rw_apl_app = ("wiki", rw_apl_onde)
+        run Call("rw_apl_tela")
+        pause until screen "app_wiki"
+        assert eval wiki_falta("trg") and wiki_conversa("trg")[1] == "Falta a data da decisão."
+        screenshot rw_insp.cap("wiki_s3_" + rw_apl_onde, rw_apl_maior)
+        if eval rw_apl_onde == "notebook":
+            click id "wiki_completa_data"
+            pause 0.1
+            assert eval wiki_feito == ["data"] and not wiki_falta("trg")
+        else:
+            assert not id "wiki_completa_data"
+        click id "wiki_aba_hist"
+        pause 0.1
+        screenshot rw_insp.cap("wiki_historico_" + rw_apl_onde, rw_apl_maior)
+        keysym "K_ESCAPE"
+        pause until not screen "app_wiki"
+        python:
+            rw_apl_semana(8, "corporativo")
+            im_feitas = {"corporativo": {1: {"acoes": [["trabalho", "ajudar", "co_dev"]]}, 2: {"acoes": [["arquivo", "mentoria", "co_legado"]]},
+                         4: {"acoes": [["arquivo", "mentoria", "co_legado"], ["arquivo", "mentoria", "co_legado"]]},
+                         6: {"acoes": [["arquivo", "mentoria", "co_legado"]]}, 7: {"acoes": [["arquivo", "mentoria", "co_legado"]]}}}
+            mentoria_passos = {"corporativo": 5}
+            co_homenagem_jorge = "wiki"
+            co_conq_memoria = True
+        assert eval wiki_paginas() == ["mapa", "neide", "norte", "trg", "instalar"]
+        assert eval wiki_encontro(4) == 6 and wiki_encontro(5) == 7
+        $ rw_apl_app = ("wiki", rw_apl_onde)
+        run Call("rw_apl_tela")
+        pause until screen "app_wiki"
+        screenshot rw_insp.cap("wiki_mapa_" + rw_apl_onde, rw_apl_maior)
+        click id "wiki_pag_trg"
+        pause 0.1
+        screenshot rw_insp.cap("wiki_seis_" + rw_apl_onde, rw_apl_maior)
+        click id "wiki_pag_norte"
+        pause 0.1
+        screenshot rw_insp.cap("wiki_norte_" + rw_apl_onde, rw_apl_maior)
+        keysym "K_ESCAPE"
+        pause until not screen "app_wiki"
