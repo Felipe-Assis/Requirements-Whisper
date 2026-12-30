@@ -437,6 +437,8 @@ init -1 python in jogos:
         fixo = 1 / 120.0
         # Segurar o botão continua a ação, fora do Sem pressa.
         segura = False
+        # Segundos entre o fim da partida e a página do resultado.
+        espera = 2.2
 
         def inicio(self, m):
             pass
@@ -536,7 +538,7 @@ init -1 python in jogos:
             a.anima(self, dt)
             if self.J.fase == "fim":
                 self.T.fim += dt
-                self.pede = "fim" if self.T.fim > 2.2 else None if self.gravou else "grava"
+                self.pede = "fim" if self.T.fim > self.arte.espera else None if self.gravou else "grava"
             self.fala_tudo()
 
         def pausa(self, v):
@@ -666,8 +668,9 @@ init -1 python in jogos:
             self.atual()
             return True
 
-    def botao(id, x, w, rotulo="", icone=None, pri=False, aceso=False, p=36, y=864, h=126):
-        return Estado(id=id, x=x, y=y, w=w, h=h, rotulo=rotulo, icone=icone, pri=pri, aceso=aceso, p=p)
+    def botao(id, x, w, rotulo="", icone=None, pri=False, aceso=False, p=36, y=864, h=126, solto=False):
+        """solto: o próprio jogo desenha este."""
+        return Estado(id=id, x=x, y=y, w=w, h=h, rotulo=rotulo, icone=icone, pri=pri, aceso=aceso, p=p, solto=solto)
 
     class Quadro(renpy.Displayable):
         """A tela do jogo: anda, desenha e recebe o que a pessoa aperta."""
@@ -697,6 +700,8 @@ init -1 python in jogos:
         def controles(self, g, m):
             c = CORES[m.jogo]
             for b in m.arte.botoes(m):
+                if b.solto:
+                    continue
                 fundo = c.d if b.aceso else "#fff" if b.id in m.alvos.values() else c.c if b.pri else c.b
                 y = b.y + (3 if b.id in m.alvos.values() else 0)
                 if b.aceso:
@@ -864,6 +869,9 @@ init -1 python in jogos:
         """Nível, quanto encheu e o que falta."""
         N, nomes = cortes(jogo), NIVEIS[jogo]
         n = nivel_de(jogo, pts)
+        if jogo == "louca":
+            # Aqui o nível também conta as rodadas, e vale o recorde.
+            n, pts = nivel(jogo), recorde(jogo) or 0
         if n == 5:
             return n, 1.0, __("Nível mais alto")
         a, b = N[n - 1], N[n]
@@ -966,9 +974,11 @@ init python in jogos:
         g.img(jogo + "/capa", 0, 0, canto=True)
         if jogo == "frescobol":
             pessoa(g, par, 172, 578, 1.0, mx=52, my=-74, cara="riso")
+        elif jogo == "louca":
+            titulo_louca(g)
 
     def papel(g, jogo):
-        g.img(jogo + "/papel", 0, 0, canto=True)
+        g.img(jogo + ("/fim" if jogo == "louca" else "/papel"), 0, 0, canto=True)
 
     def enche(g, borda, cor, quanto):
         """A barra de nível."""
@@ -984,6 +994,9 @@ init python in jogos:
 
     def cor_titulo(c):
         return dict(giz="#ffd36b", vidro="#fff3dc").get(c.lado, c.a)
+
+    def cor_linha(c):
+        return dict(giz="#ffd36b", vidro="#ffd07a").get(c.lado, c.a)
 
     def cor_texto(c):
         return dict(giz="#fff4dc", vidro="#fff3dc").get(c.lado, c.a)
@@ -1109,8 +1122,8 @@ screen jogos_linhas(l, c, preco=False):
         xfill True
         spacing (4 if preco else 8)
         for a, b in l:
-            if c.lado == "canga":
-                add Solid("#1f2a4433") ysize 3
+            if c.lado in ("canga", "vidro"):
+                add Solid("#1f2a4433" if c.lado == "canga" else "#ffffff26") ysize 3
             if preco:
                 fixed:
                     yfit True
@@ -1119,7 +1132,7 @@ screen jogos_linhas(l, c, preco=False):
             else:
                 hbox:
                     spacing 24
-                    text a style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(27) color jogos.cor_titulo(c) min_width jogos.coluna(c) xmaximum jogos.coluna(c)
+                    text a style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(27) color jogos.cor_linha(c) min_width jogos.coluna(c) xmaximum jogos.coluna(c)
                     text b style "jogos_t" size jogos.tam(27) color jogos.cor_texto(c)
 
 screen jogos_mensagem(cid, em, falas, c):
@@ -1175,7 +1188,8 @@ screen joguinhos(jogo=None, parceiro=None, pausa=False, uma=False):
     if pag == "app":
         add Solid("#33506b")
     elif j == "louca":
-        add Solid("#0d1a20")
+        add "bg cozinha_noite"
+        add Solid("#0d1a20c7")
     else:
         add jogos.imagem("comum/fundo-" + j) xysize (1920, 1080)
 
@@ -1276,7 +1290,7 @@ screen jogos_capa(j, c, parceiro, pausa, uma, direto):
         background jogos.Caixa(c.a, c.a, raio=26, l=0)
         padding (22, 7, 22, 9)
         xalign .5
-        ypos dict(frescobol=312, pombo=384, louca=312)[j]
+        ypos dict(frescobol=312, pombo=384, louca=276)[j]
         text jogos.frase_capa(j) style "jogos_t" font "DejaVuSans-Bold.ttf" size jogos.tam(26) color c.b
     vbox:
         xpos 20

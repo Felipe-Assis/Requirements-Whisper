@@ -17,6 +17,12 @@ init python in jogos_prova:
             if J.bola and J.bola.para == "voce":
                 e.x = J.bola.alvo
                 e.acao = J.modo == "calma" and J.bola.p >= 1
+        elif m.jogo == "louca":
+            if J.mov and not J.mov.cai:
+                alvo = J.pilha[-1].dx if J.pilha else 306
+                if J.modo == "calma":
+                    R.louca_leva(J, alvo)
+                e.acao = abs(J.mov.x - alvo) < 6
         elif m.jogo == "pombo":
             if J.modo == "calma":
                 l = R.pombo_ouve(J)["pontos"] if R.pombo_parado(J) else []
@@ -111,12 +117,12 @@ init python in jogos_prova:
                 n = min(dt, passos - t)
                 m.anda(n / 120.0)
                 t += n
-            return m.J.pts, round(m.J.x, 6), m.J.fase, len(m.J.ev)
+            return m.J.pts, round(m.J.x if jogo != "louca" else m.J.mov.x, 6), m.J.fase, len(m.J.ev)
 
         som, store.jogos_som = store.jogos_som, False
-        for jogo, par in (("frescobol", "developer_ai"), ("pombo", None)):
+        for jogo, par in (("frescobol", "developer_ai"), ("pombo", None), ("louca", None)):
             for modo in ("tempo", "calma"):
-                l = [partida(jogo, modo, par, 3600, n) for n in (1, 2, 5)]
+                l = [partida(jogo, modo, par, 3600, n) for n in (2, 4, 6)]
                 ve("quadro muda a regra: %s %s %s" % (jogo, modo, l), l[0] == l[1] == l[2])
         # A última bola no ar depois do tempo ainda vale.
         m = jogos.Mesa()
@@ -292,6 +298,31 @@ testsuite evo_jogos:
         assert eval jogos.mesa.J is None and jogos_recorde == {}
         assert eval not [c for c in jogos.CANAIS if renpy.music.get_playing(c)]
 
+    testcase louca_teclado_e_arrasto:
+        run Call("joguinhos_abrir", "louca")
+        pause until screen "joguinhos"
+        click id "jogos_calma"
+        pause until eval jogos_prova.pag() == "jogo"
+        # Seta para cima troca uma vez por peça.
+        run Function(jogos_prova.tecla, 1073741906)
+        pause until eval jogos.mesa.J.mov.k == "copo" and jogos.mesa.J.guard == "raso"
+        run Function(jogos_prova.tecla, 1073741906)
+        pause .1
+        assert eval jogos.mesa.J.mov.k == "copo"
+        # O dedo arrasta e não solta. O botão solta.
+        $ rw_jogos_r = jogos.mesa.J.mov.x
+        run Function(jogos_prova.dedo, "DOWN", 1, 300, 500)
+        run Function(jogos_prova.dedo, "MOTION", 1, 340, 500)
+        pause until eval abs(jogos.mesa.J.mov.x - rw_jogos_r - 40) < 2
+        run Function(jogos_prova.dedo, "UP", 1, 340, 500)
+        assert eval not jogos.mesa.J.mov.cai and jogos.mesa.J.fase == "pronto"
+        run Function(jogos_prova.dedo, "DOWN", 1, 400, 920)
+        run Function(jogos_prova.dedo, "UP", 1, 400, 920)
+        pause until eval jogos.mesa.J.n == 1
+        run Function(jogos_prova.fim)
+        pause until eval jogos_prova.pag() == "fim"
+        assert eval louca_rodadas == 1 and louca_altura > 0 and jogos_recorde["louca"] == jogos.mesa.res.pts
+
     testcase dois_dedos:
         run Call("joguinhos_abrir", "frescobol")
         pause until screen "joguinhos"
@@ -333,7 +364,7 @@ testsuite evo_jogos:
         assert eval not renpy.music.get_playing("jogos_colunas")
 
     testcase save_no_meio_e_no_fim:
-        parameter jogo = ["frescobol", "pombo"]
+        parameter jogo = ["louca", "frescobol", "pombo"]
         run Call("joguinhos_abrir", jogo)
         pause until screen "joguinhos"
         run FileSave("rw_jogos_capa", confirm=False)
@@ -349,6 +380,8 @@ testsuite evo_jogos:
         pause until eval jogos_prova.pag() == "fim"
         $ rw_jogos_r = jogos.recorde(jogo)
         assert eval rw_jogos_r == jogos.mesa.res.pts and jogos_ultima["pontos"] == rw_jogos_r
+        # A voz leu os pontos.
+        assert eval "%s pontos" % rw_jogos_r in jogos.mesa.escrito
         run FileSave("rw_jogos_fim", confirm=False)
         # Voltar falas não desfaz nem repete o recorde.
         assert eval not renpy.can_rollback()
@@ -433,7 +466,7 @@ testsuite evo_jogos_tempo:
         run Call("joguinhos_abrir", "frescobol")
         pause until screen "joguinhos"
         python:
-            for rw_j, rw_p in (("frescobol", "st_ceo"), ("pombo", None)):
+            for rw_j, rw_p in (("frescobol", "st_ceo"), ("pombo", None), ("louca", None)):
                 jogos_prova.mede(rw_j, rw_p)
 
 testsuite evo_jogos_capturas_frescobol:
@@ -537,3 +570,88 @@ testsuite evo_jogos_capturas_pombo:
         click id "jogos_recordes"
         pause .3
         screenshot rw_insp.cap("pombo-recordes", maior)
+
+testsuite evo_jogos_capturas_parado:
+    enabled False
+
+    after testcase:
+        $ persistent.vida_movimento = renpy._rw_jogos_mov
+
+    # Movimento desligado: sem tremor, sem rastro, sem confete, sem balanço.
+    testcase capturas:
+        $ renpy._rw_jogos_mov = persistent.vida_movimento
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ jogos_prova.prepara("corporativo", 6)
+        $ persistent.vida_movimento = False
+        run Call("joguinhos_abrir", "louca")
+        pause until screen "joguinhos"
+        run Function(jogos.joga, "tempo")
+        run Function(jogos_prova.anda, None, lambda J: J.n == 5 and J.mov is None)
+        assert eval not jogos.mesa.T.mov and not jogos.mesa.T.pedacos
+        pause .05
+        screenshot rw_insp.cap("parado-louca")
+        run Function(jogos.vai, "capa", "frescobol")
+        run Function(jogos.joga, "tempo")
+        run Function(jogos_prova.anda, None, lambda J: J.vento is not None)
+        pause .05
+        assert eval not jogos.mesa.T.rastro
+        screenshot rw_insp.cap("parado-frescobol")
+        run Function(jogos.vai, "capa", "pombo")
+        run Function(jogos.joga, "tempo")
+        run Function(jogos_prova.anda, None, lambda J: J.chefe is not None and J.chefe.abre)
+        pause .05
+        assert eval not jogos.mesa.T.pedacos
+        screenshot rw_insp.cap("parado-pombo")
+        run Function(jogos.sai)
+        run Function(jogos.vai, "recordes", "pombo")
+        pause .2
+        screenshot rw_insp.cap("recordes-corporativo")
+
+testsuite evo_jogos_capturas_louca:
+    enabled False
+
+    before testcase:
+        $ renpy._rw_jogos_prefs = (persistent.texto_maior, persistent.vida_movimento, config.variants)
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+
+    after testcase:
+        $ persistent.texto_maior, persistent.vida_movimento, config.variants = renpy._rw_jogos_prefs
+
+    testcase capturas:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ jogos_prova.prepara()
+        run Call("joguinhos_abrir", "louca")
+        pause until screen "joguinhos"
+        pause .3
+        screenshot rw_insp.cap("louca-capa", maior)
+        click id "jogos_jogar"
+        pause .3
+        screenshot rw_insp.cap("louca-pronto", maior)
+        run Function(jogos_prova.anda, None, lambda J: J.n == 7 and J.mov is not None)
+        pause .05
+        screenshot rw_insp.cap("louca-7", maior)
+        run Function(jogos_prova.anda, None, lambda J: J.alto > 760)
+        pause .1
+        screenshot rw_insp.cap("louca-teto", maior)
+        run Function(jogos_prova.anda, None, lambda J: J.alto > 1400 or J.fase == "fim")
+        pause .1
+        screenshot rw_insp.cap("louca-telhado", maior)
+        run Function(jogos_prova.fim)
+        pause until eval jogos_prova.pag() == "fim"
+        pause .3
+        screenshot rw_insp.cap("louca-fim", maior)
+        click id "jogos_niveis"
+        pause .3
+        screenshot rw_insp.cap("louca-niveis", maior)
+        run Function(jogos.joga, "calma")
+        pause .3
+        screenshot rw_insp.cap("louca-calma", maior)

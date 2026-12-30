@@ -481,6 +481,11 @@ init python in jogos:
             f = lim(1 - J.rel / float(F["TEMPO"]) if J.modo == "tempo" else 1 - max(0, J.falta) / float(F["TROCAS"]), 0, 1)
             dy = J.yv - F["YV"]
             praia(g, f, T.t, dy, mov)
+            if J.vento:
+                l = sinal(J.vento.f)
+                for i in range(7):
+                    x = ((T.t * 260 if mov else 0) * l + i * 149) % 760 - 70
+                    g.img(k + "vento", x + 35 * l, 296 + i * 66, e=l, ey=1)
             # A contagem fica riscada na areia e sobe com a maré.
             n = J.maior if fim else J.seq
             avisa = T.anun if T.anun and not fim else None
@@ -494,11 +499,6 @@ init python in jogos:
                 g.txt(__("troca seguida") if n == 1 else __("trocas seguidas"), W / 2, 582 + dy, 27, "#5f3813")
             if T.dica and not fim:
                 g.aviso(T.dica.t, TRACO, "#fff6e0", 684 + dy)
-            if J.vento:
-                l = sinal(J.vento.f)
-                for i in range(7):
-                    x = ((T.t * 260 if mov else 0) * l + i * 149) % 760 - 70
-                    g.img(k + "vento", x + 35 * l, 296 + i * 66, e=l, ey=1)
             self.dupla(g, m)
             s = J.passa
             if s:
@@ -523,7 +523,7 @@ init python in jogos:
             if T.fala and not avisa:
                 g.balao(T.fala.t, J.px, 392, TRACO, "azul", baixo=True)
             if J.fase == "jogo":
-                t = (__("Vento para a direita ▶") if J.vento.f > 0 else __("◀ Vento para a esquerda")) if J.vento else __("Pôr do sol: vale em dobro") if J.mom == "sol" else __(MOMENTO[J.mom][0])
+                t = (__("Vento para a direita ►") if J.vento.f > 0 else __("◄ Vento para a esquerda")) if J.vento else __("Pôr do sol: vale em dobro") if J.mom == "sol" else __(MOMENTO[J.mom][0])
                 g.faixa(t, 112, "#ffc94d" if T.anun or J.mom == "sol" else "#fff", TRACO, TRACO)
             g.ret(0, 0, W, 104, 0, TRACO)
             g.ret(0, 848, W, 160, 0, TRACO)
