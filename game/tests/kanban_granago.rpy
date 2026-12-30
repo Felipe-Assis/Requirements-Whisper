@@ -284,7 +284,7 @@ testsuite kanban_granago_capturas:
         advance until "de onde veio cada um"
         pause 0.4
         screenshot rw_insp.cap("kg_manha_lorena", maior)
-        advance until "monta o plano"
+        advance until "Monta o plano"
         pause 0.4
         screenshot rw_insp.cap("kg_manha_origem", maior)
         advance until screen "planejamento_quadro"

@@ -60,9 +60,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_historia_mostra_cena` · `if etapa == "preparar"` · linha 31 | Apresentar uma tentativa com o exemplo da optativa | `favor_escolher("mostra", "papel", "apresentar")` |
 | `favor_historia_mostra_cena` · `if etapa == "preparar"` · linha 34 | Ajudar a montar a mesa do grupo | `favor_escolher("mostra", "papel", "montagem")` |
 | `favor_historia_mostra_cena` · `if etapa == "preparar"` · linha 55 | Usar crédito coletivo e identificar minha montagem | `favor_escolher("mostra", "credito", "grupo_optativa_montagem")` |
-| `favor_historia_mostra_cena` · `if etapa == "preparar"` · linha 57 | Pedir confirmação dos nomes; manter coletivo enquanto isso | `favor_escolher("mostra", "credito", "coletivo_nomes_pendentes")` |
-| `favor_historia_mostra_cena` · `elif etapa == "evento"` · linha 109 | Aí alguém precisa anotar em qual | Resposta: "Visitante" "Então falta um lugar para escrever a sala." |
-| `favor_historia_mostra_cena` · `elif etapa == "evento"` · linha 111 | Por enquanto, só nesta | Resposta: "Visitante" "Podia estar no cartaz. Eu ia errar." |
+| `favor_historia_mostra_cena` · `if etapa == "preparar"` · linha 57 | Pedir confirmação dos nomes. Manter coletivo enquanto isso | `favor_escolher("mostra", "credito", "coletivo_nomes_pendentes")` |
+| `favor_historia_mostra_cena` · `elif etapa == "evento"` · linha 109 | Aí alguém precisa anotar em qual | Resposta: "Visitante" "Então falta um lugar pra escrever a sala." |
+| `favor_historia_mostra_cena` · `elif etapa == "evento"` · linha 111 | Por enquanto, só nesta | Resposta: "Visitante" "Isso podia tá no cartaz. Eu ia errar." |
 | `favor_historia_mostra_cena` · `elif etapa == "retorno"` · linha 147 | Perguntar onde seria registrada a devolução em outra sala | `favor_escolher("mostra", "retorno_pergunta", "conversada")` |
 | `favor_historia_mostra_cena` · `elif etapa == "retorno"` · linha 150 | Guardar como pergunta em aberto | `favor_escolher("mostra", "retorno_pergunta", "guardada")` |
 | `favor_historia_mostra_cena` · `elif etapa == "continuidade"` · linha 186 | Ajudar a posicionar os cartões | `g1_tira_gente()`; `cam25_sai(0)`; `favor_pose("helena", "retorno_thinking", 610, 0.74)`; `mostra_cartoes_mostrar()` |

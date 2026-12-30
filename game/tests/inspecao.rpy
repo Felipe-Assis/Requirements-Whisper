@@ -228,7 +228,7 @@ testsuite inspecao:
         advance until "Na tela da esquerda"
         pause 0.5
         screenshot rw_insp.cap("st_01_artefato_app", maior)
-        advance until "Agora a parte menos bonita"
+        advance until "Agora vem a parte menos"
         pause 0.5
         screenshot rw_insp.cap("st_01_mobile_qualidade", maior)
         advance until "800 estudantes"
@@ -254,10 +254,10 @@ testsuite inspecao:
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         run Jump("st_13_arquitetura")
-        advance until "Eu vim de ouvinte"
+        advance until "Eu vim só pra ouvir"
         pause 0.5
         screenshot rw_insp.cap("st_13_tres", maior)
-        advance until "Começa no celular"
+        advance until "começa no celular"
         pause 0.5
         screenshot rw_insp.cap("st_13_diagrama", maior)
 
@@ -284,7 +284,7 @@ testsuite inspecao:
     testcase cena_co_17:
         $ chosen_job = "corporativo"
         run Jump("co_17_testes_seguranca")
-        advance until "Plano de testes"
+        advance until "Este é o plano de testes"
         pause 0.5
         screenshot rw_insp.cap("co_17_dupla")
         advance until "abre a tela da trilha"
@@ -294,7 +294,7 @@ testsuite inspecao:
     testcase cena_co_18:
         $ chosen_job = "corporativo"
         run Jump("co_18_implantacao_avaliacao")
-        advance until "Backup sem restauração"
+        advance until "Backup que ninguém testou"
         pause 0.5
         screenshot rw_insp.cap("co_18_servidores")
 

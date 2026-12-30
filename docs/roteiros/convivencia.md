@@ -46,63 +46,63 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `convivencia_trocar_contato` · linha 13 | Trocar contato com [cv_nome_contato!t] | `add_contact(cid)` |
 | `convivencia_trocar_contato` · linha 16 | Deixar a troca de contato para outra ocasião | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `convivencia_nina_cafe` · linha 51 | Você também gosta de costurar para si? | Resposta: favor_nina "Gosto quando posso escolher uma coisa só porque quero usar. Estou pensando numa saia com bolsos enormes." |
-| `convivencia_nina_cafe` · linha 54 | Eu escolheria um salgado e guardaria o retalho | Resposta: favor_nina "Finalmente uma orientação que cabe no meu intervalo. Vou seguir essa." |
-| `convivencia_nina_cine` · linha 75 | Você prefere sair discutindo o final? | Resposta: favor_nina "Muito. Até quando eu e a outra pessoa vimos filmes completamente diferentes na mesma tela." |
-| `convivencia_nina_cine` · linha 78 | Eu gosto de terminar a sessão em silêncio | Resposta: favor_nina "Também vale. A gente pode guardar a primeira impressão sem defender uma tese na porta." |
-| `convivencia_aline_galeria` · linha 98 | Qual detalhe te fez parar nesta? | Resposta: favor_aline "Essa janela torta. Parece que alguém abriu para ouvir a rua, não para mostrar uma casa perfeita." |
-| `convivencia_aline_galeria` · linha 101 | Você pode contar por que escolheu, junto do presente | Resposta: favor_aline "Uma dedicatória sem explicar como a pessoa deve gostar da imagem. Isso eu consigo fazer." |
-| `convivencia_aline_orla` · linha 113 | Como está sendo? | Resposta: favor_aline "No começo eu fazia uma lista de coisas para descansar. Virou mais uma lista para cumprir." |
-| `convivencia_aline_orla` · linha 116 | Podemos ficar um pouco olhando a água | Resposta: favor_aline "Boa proposta. E se aparecer uma ideia, ela pode esperar a água terminar o que estava fazendo." |
-| `convivencia_guto_praca` · linha 129 | O que você está lendo? | Resposta: favor_guto "Um romance emprestado. Eu disse que devolvia logo, então tenho evitado a pessoa com muita educação." |
-| `convivencia_guto_praca` · linha 132 | Qual vai ser a próxima invenção na cozinha? | Resposta: favor_guto "Quero aprender uma massa que eu possa fazer sem ocupar todas as panelas da casa." |
-| `convivencia_guto_cine` · linha 154 | Tipo que situação? | Resposta: favor_guto "Mandar um áudio para o grupo errado. Esperar que ninguém ouça e receber uma resposta de seis minutos." |
-| `convivencia_guto_cine` · linha 157 | Eu escolheria pelo cartaz | Resposta: favor_guto "Eu já fiz isso e saí de um filme muito diferente. O cartaz sabia guardar segredo." |
-| `convivencia_ademar_galeria` · linha 178 | Qual das duas combina mais com a sua mesa? | Resposta: favor_ademar "A mais clara. De manhã bate um sol ali que muda tudo. Vou perguntar como fica a impressão naquela luz." |
-| `convivencia_ademar_galeria` · linha 180 | Gosto da que parece uma conversa interrompida | Resposta: favor_ademar "Você viu isso também? Tem uma cadeira meio virada. Parece que a pessoa levantou só para atender a porta." |
-| `convivencia_antonio_orla` · linha 192 | O que veio no pote? | Resposta: favor_malu "Uma sobra muito bem tratada. A parte boa de cozinhar demais é o eu de hoje agradecer ao eu de ontem." |
-| `convivencia_antonio_orla` · linha 195 | Você costuma vir aqui? | Resposta: favor_malu "Quando consigo sair sem arrastar uma conversa de trabalho comigo. Gosto de ouvir os barcos e errar o nome deles." |
-| `convivencia_antonio_cafe` · linha 213 | Uma música calma para desacelerar | Resposta: favor_malu "Boa. Se eu sair marcando tempo no ponto de ônibus, volto para o modo instrutor sem querer." |
-| `convivencia_antonio_cafe` · linha 216 | Uma música para cantar junto | Resposta: favor_malu "A janela do ônibus vai conhecer minha carreira. Prometo cantar baixo no primeiro refrão." |
-| `convivencia_sergio_feira` · linha 234 | O que te chamou atenção? | Resposta: favor_sergio "Essa emenda. A pessoa deixou a junção aparecendo. Não fingiu que o objeto nunca tinha quebrado." |
-| `convivencia_sergio_feira` · linha 236 | Você consegue passear sem avaliar tudo? | Resposta: favor_sergio "Consigo. Às vezes demora uns cinco minutos. Depois encontro uma coisa de que gosto e perco o rigor." |
-| `convivencia_bento_aterro` · linha 255 | Você também precisa passear sem organizar passeio? | Resposta: favor_bento "Muito. Gosto de conversar sobre os bichos, mas tenho outras qualidades. Sei escolher um banco excepcional, por exemplo." |
-| `convivencia_bento_aterro` · linha 258 | Qual é a melhor parte deste caminho? | Resposta: favor_bento "O pedaço em que não preciso atravessar rua. Posso pensar numa coisa até o fim sem procurar sinal." |
-| `convivencia_nara_aterro` · linha 278 | Você pode guardar só um pedaço dela | Resposta: favor_nara "É o que vou fazer. Uma curva que eu consiga reconhecer depois, sem precisar levar o parque inteiro." |
-| `convivencia_nara_aterro` · linha 280 | Posso olhar o desenho? | Resposta: favor_nara "Pode. Mas sem procurar a árvore certa: eu já misturei três. Isso aqui não serve de mapa." |
-| `convivencia_dora_feira` · linha 298 | O que ela tem de especial? | Resposta: favor_dora "Cabe bem na mão. Parece pouco até você ter uma que é linda e quase impossível de segurar." |
-| `convivencia_dora_feira` · linha 300 | Se combinar com uma que você já tem, vira um par | Resposta: favor_dora "Gostei dessa ideia. Par que combina sem ser igual dá menos trabalho à minha cristaleira imaginária." |
-| `convivencia_iara_cine` · linha 312 | Você prefere um filme curto? | Resposta: favor_iara "Curto se ele tiver o que dizer naquele tempo. Filme comprido também pode passar rápido. O trajeto depois é que não encurta." |
-| `convivencia_iara_cine` · linha 314 | O que você gosta de reparar na tela? | Resposta: favor_iara "Na luz das janelas. Tenho uma distração muito específica. Às vezes preciso rever uma fala porque fiquei olhando a parede." |
-| `convivencia_lia_praca` · linha 326 | Com o que você gosta de ocupar essa hora? | Resposta: favor_lia "Andar sem escolher o caminho mais curto. Descobri uma rua de que eu gosto porque uma vez errei a saída." |
-| `convivencia_lia_praca` · linha 328 | A cozinha vai sobreviver sem você | Resposta: favor_lia "Espero que sim. E se ninguém achar uma tampa, é uma oportunidade de investigação independente." |
-| `convivencia_helena_cafe` · linha 346 | O que faz você abandonar um livro? | Resposta: favor_helena "Quando percebo que estou lendo só para poder dizer que terminei. Já tenho compromisso suficiente sem transformar a estante em obrigação." |
-| `convivencia_helena_cafe` · linha 348 | Você consegue ler com esse barulho? | Resposta: favor_helena "Consigo até alguém começar uma história interessante na mesa ao lado. Aí perco a concentração com muita dignidade." |
-| `convivencia_nair_galeria` · linha 360 | Uma moldura clara deixaria o desenho aparecer | Resposta: favor_nair "Vou pôr do lado para comparar. Vai que eu gosto tanto da moldura que nem reparo mais no desenho." |
-| `convivencia_nair_galeria` · linha 362 | Onde ele vai ficar? | Resposta: favor_nair "Perto da cadeira em que tomo café. É onde tenho tempo de olhar. Não vou enfeitar só a passagem." |
-| `convivencia_celina_praca` · linha 381 | Você consegue assistir a um filme sem trabalhar? | Resposta: favor_celina "Consigo, mas primeiro passo cinco minutos pensando no som. Depois uma cena me pega e eu lembro por que gosto disso." |
-| `convivencia_celina_praca` · linha 383 | Hoje o som está vindo das árvores | Resposta: favor_celina "E não fui eu que precisei ligar. Essa parte é excelente." |
-| `convivencia_tomas_orla` · linha 403 | O que você faz quando não está organizando jogo? | Resposta: copa_tomas "Gosto de caminhar ouvindo música. Só preciso não transformar a caminhada numa competição comigo mesmo." |
-| `convivencia_tomas_orla` · linha 405 | Você também gosta de jogar sem organizar? | Resposta: copa_tomas "Gosto mais ainda. Quero aparecer, jogar e deixar outra pessoa decidir onde fica a garrafa d'água." |
-| `convivencia_danilo_cafe` · linha 417 | Qual é o seu critério? | Resposta: copa_danilo "O que eu estiver com vontade de comer. Se eu começar a montar uma planilha, pode tomar a caneta." |
-| `convivencia_danilo_cafe` · linha 419 | Podemos pedir dois pedaços e dividir | Resposta: copa_danilo "Essa é uma proposta forte. Só vamos conferir o tamanho antes de prometer metade de uma lasca." |
-| `convivencia_renato_galeria` · linha 449 | Qual imagem te segurou aqui? | Resposta: copa_renato "Aquela porta entreaberta. Parece que alguma coisa aconteceu fora do quadro. Estou inventando uma história inteira." |
-| `convivencia_renato_galeria` · linha 451 | Você pode guardar a impressão só para você | Resposta: copa_renato "É o plano. Se eu começar a falar 'pessoal, atualização rápida', você aponta outra parede." |
-| `convivencia_rafa_praca` · linha 463 | Você está lendo alguma coisa boa? | Resposta: npc_roommate "Estou. O problema é que comprei no impulso e agora quero comentar com alguém que ainda nem começou." |
-| `convivencia_rafa_praca` · linha 465 | Já decidiu o que vai jantar? | Resposta: npc_roommate "Ainda não. Se eu disser 'qualquer coisa', me lembra que essa frase sempre acaba numa ida ao mercado." |
-| `convivencia_sonia_cafe` · linha 477 | Qual é a sua escolha aqui? | Resposta: saude_npc_recepcao "Café pequeno e um pedaço de bolo. Simples, mas só se eu puder comer sentada. Isso faz diferença." |
-| `convivencia_sonia_cafe` · linha 479 | Está conseguindo descansar um pouco? | Resposta: saude_npc_recepcao "Agora estou. Não vou trocar uma fila por uma lista de coisas para resolver no intervalo." |
-| `convivencia_ivo_praca` · linha 491 | Podemos procurar a plaquinha | Resposta: saude_npc_ivo "Boa. Mas sem perder o banco enquanto a gente resolve a curiosidade. A sombra também tem concorrência." |
+| `convivencia_nina_cafe` · linha 51 | Você também gosta de costurar para si? | Resposta: favor_nina "Gosto, quando eu faço só porque quero usar. Tô pensando numa saia com uns bolsos enormes." |
+| `convivencia_nina_cafe` · linha 54 | Eu escolheria um salgado e guardaria o retalho | Resposta: favor_nina "Finalmente um conselho que cabe no meu intervalo! Vou seguir." |
+| `convivencia_nina_cine` · linha 75 | Você prefere sair discutindo o final? | Resposta: favor_nina "Muito. Mesmo quando parece que eu e a outra pessoa vimos dois filmes diferentes na mesma tela." |
+| `convivencia_nina_cine` · linha 78 | Eu gosto de terminar a sessão em silêncio | Resposta: favor_nina "Também vale. Dá pra guardar a primeira impressão sem ter que defender uma tese na porta." |
+| `convivencia_aline_galeria` · linha 98 | Qual detalhe te fez parar nesta? | Resposta: favor_aline "Essa janela torta. Parece que alguém abriu pra ouvir a rua, e nem ligou se a casa tava arrumada." |
+| `convivencia_aline_galeria` · linha 101 | Você pode contar por que escolheu, junto do presente | Resposta: favor_aline "Uma dedicatória, sem explicar como a pessoa tem que gostar da imagem. Isso eu consigo." |
+| `convivencia_aline_orla` · linha 113 | Como está sendo? | Resposta: favor_aline "No começo eu fazia uma lista de coisas pra descansar. Aí virou mais uma lista pra cumprir." |
+| `convivencia_aline_orla` · linha 116 | Podemos ficar um pouco olhando a água | Resposta: favor_aline "Boa. E, se me aparecer uma ideia, ela que espere a água terminar o que tá fazendo." |
+| `convivencia_guto_praca` · linha 129 | O que você está lendo? | Resposta: favor_guto "Um romance emprestado. Eu disse que devolvia logo, então eu tô fugindo da pessoa com muita educação." |
+| `convivencia_guto_praca` · linha 132 | Qual vai ser a próxima invenção na cozinha? | Resposta: favor_guto "Quero aprender uma massa que dê pra fazer sem ocupar todas as panelas da casa." |
+| `convivencia_guto_cine` · linha 154 | Tipo que situação? | Resposta: favor_guto "Mandar um áudio pro grupo errado, torcer pra ninguém ouvir e receber uma resposta de seis minutos." |
+| `convivencia_guto_cine` · linha 157 | Eu escolheria pelo cartaz | Resposta: favor_guto "Já fiz isso e saí de um filme que não tinha nada a ver! O cartaz sabia guardar segredo." |
+| `convivencia_ademar_galeria` · linha 178 | Qual das duas combina mais com a sua mesa? | Resposta: favor_ademar "A mais clara. De manhã bate um sol ali que muda tudo. Vou perguntar como a impressão fica com aquela luz." |
+| `convivencia_ademar_galeria` · linha 180 | Gosto da que parece uma conversa interrompida | Resposta: favor_ademar "Você também viu isso? Tem uma cadeira meio virada. Parece que a pessoa só levantou pra atender a porta." |
+| `convivencia_antonio_orla` · linha 192 | O que veio no pote? | Resposta: favor_malu "Uma sobra muito bem tratada. O bom de cozinhar demais é que hoje eu agradeço a mim mesmo por ontem." |
+| `convivencia_antonio_orla` · linha 195 | Você costuma vir aqui? | Resposta: favor_malu "Quando eu consigo sair sem trazer conversa de trabalho comigo. Eu gosto de ouvir os barcos e errar o nome deles." |
+| `convivencia_antonio_cafe` · linha 213 | Uma música calma para desacelerar | Resposta: favor_malu "Boa. Se eu começar a marcar o tempo no ponto de ônibus, viro instrutor de novo sem querer." |
+| `convivencia_antonio_cafe` · linha 216 | Uma música para cantar junto | Resposta: favor_malu "A janela do ônibus vai conhecer minha carreira de cantor! Prometo cantar baixo no primeiro refrão." |
+| `convivencia_sergio_feira` · linha 234 | O que te chamou atenção? | Resposta: favor_sergio "Essa emenda aqui. A pessoa deixou a junção aparecendo, nem tentou fingir que nunca tinha quebrado." |
+| `convivencia_sergio_feira` · linha 236 | Você consegue passear sem avaliar tudo? | Resposta: favor_sergio "Consigo. Às vezes demora uns cinco minutos, aí eu acho uma coisa de que eu gosto e perco o rigor." |
+| `convivencia_bento_aterro` · linha 255 | Você também precisa passear sem organizar passeio? | Resposta: favor_bento "Preciso muito. Eu gosto de falar dos bichos, mas também tenho outros talentos. Escolher banco, por exemplo. Nisso eu sou brabo!" |
+| `convivencia_bento_aterro` · linha 258 | Qual é a melhor parte deste caminho? | Resposta: favor_bento "É o pedaço que não tem rua pra atravessar! Dá pra pensar numa coisa até o fim sem ficar procurando sinal." |
+| `convivencia_nara_aterro` · linha 278 | Você pode guardar só um pedaço dela | Resposta: favor_nara "É o que eu vou fazer. Só uma curva que eu consiga reconhecer depois, sem precisar levar o parque inteiro." |
+| `convivencia_nara_aterro` · linha 280 | Posso olhar o desenho? | Resposta: favor_nara "Pode. Só não procura a árvore certa, que eu já misturei três. Isso aqui não serve de mapa." |
+| `convivencia_dora_feira` · linha 298 | O que ela tem de especial? | Resposta: favor_dora "Ela cabe bem na mão. Parece bobagem, até você ter uma linda que é quase impossível de segurar." |
+| `convivencia_dora_feira` · linha 300 | Se combinar com uma que você já tem, vira um par | Resposta: favor_dora "Gostei. Par que combina sem ser igual dá menos trabalho pra minha cristaleira imaginária." |
+| `convivencia_iara_cine` · linha 312 | Você prefere um filme curto? | Resposta: favor_iara "Curto, se ele tiver o que dizer naquele tempo. Filme comprido também pode passar rápido. O trajeto da volta é que não encurta." |
+| `convivencia_iara_cine` · linha 314 | O que você gosta de reparar na tela? | Resposta: favor_iara "Na luz das janelas. É uma distração bem específica. Às vezes eu preciso rever uma fala porque fiquei olhando a parede." |
+| `convivencia_lia_praca` · linha 326 | Com o que você gosta de ocupar essa hora? | Resposta: favor_lia "Andar sem pegar o caminho mais curto. Tem uma rua que eu adoro e só descobri porque errei a saída." |
+| `convivencia_lia_praca` · linha 328 | A cozinha vai sobreviver sem você | Resposta: favor_lia "Espero que sim. E, se ninguém achar uma tampa, eles que investiguem." |
+| `convivencia_helena_cafe` · linha 346 | O que faz você abandonar um livro? | Resposta: favor_helena "Quando eu percebo que só tô lendo pra poder dizer que terminei. Eu já tenho compromisso demais, a estante não precisa ser mais um." |
+| `convivencia_helena_cafe` · linha 348 | Você consegue ler com esse barulho? | Resposta: favor_helena "Consigo, até alguém começar uma história interessante na mesa do lado. Aí eu perco a concentração com muita dignidade." |
+| `convivencia_nair_galeria` · linha 360 | Uma moldura clara deixaria o desenho aparecer | Resposta: favor_nair "Vou pôr do lado pra comparar. Vai que eu gosto tanto da moldura que nem reparo mais no desenho." |
+| `convivencia_nair_galeria` · linha 362 | Onde ele vai ficar? | Resposta: favor_nair "Perto da cadeira onde eu tomo café, que é onde eu tenho tempo de olhar. Enfeitar só a passagem, pra quê?" |
+| `convivencia_celina_praca` · linha 381 | Você consegue assistir a um filme sem trabalhar? | Resposta: favor_celina "Consigo, mas nos primeiros cinco minutos eu fico pensando no som. Depois uma cena me pega e eu lembro por que gosto disso." |
+| `convivencia_celina_praca` · linha 383 | Hoje o som está vindo das árvores | Resposta: favor_celina "E não fui eu que tive que ligar! Essa parte é excelente." |
+| `convivencia_tomas_orla` · linha 403 | O que você faz quando não está organizando jogo? | Resposta: copa_tomas "Eu ando ouvindo música. O problema é que, do nada, eu tô apostando corrida comigo mesmo." |
+| `convivencia_tomas_orla` · linha 405 | Você também gosta de jogar sem organizar? | Resposta: copa_tomas "Pô, me amarro mais ainda! Eu quero é chegar e jogar. Outra pessoa que decida onde fica a garrafa d'água." |
+| `convivencia_danilo_cafe` · linha 417 | Qual é o seu critério? | Resposta: copa_danilo "O que me der mais vontade. Se eu começar a montar planilha, pode tomar a caneta da minha mão." |
+| `convivencia_danilo_cafe` · linha 419 | Podemos pedir dois pedaços e dividir | Resposta: copa_danilo "Já é! Só deixa eu ver o tamanho antes, pra não prometer metade de uma lasca." |
+| `convivencia_renato_galeria` · linha 449 | Qual imagem te segurou aqui? | Resposta: copa_renato "Aquela porta entreaberta ali. Parece que rolou alguma coisa fora do quadro. Já inventei a novela inteira." |
+| `convivencia_renato_galeria` · linha 451 | Você pode guardar a impressão só para você | Resposta: copa_renato "É a ideia. Se eu soltar um 'pessoal, atualização rápida', você me vira pra outra parede." |
+| `convivencia_rafa_praca` · linha 463 | Você está lendo alguma coisa boa? | Resposta: npc_roommate "Tô! Comprei no impulso, e agora quero comentar com gente que nem começou a ler." |
+| `convivencia_rafa_praca` · linha 465 | Já decidiu o que vai jantar? | Resposta: npc_roommate "Ainda não. Se eu falar 'qualquer coisa', me segura! Isso sempre acaba em mercado." |
+| `convivencia_sonia_cafe` · linha 477 | Qual é a sua escolha aqui? | Resposta: saude_npc_recepcao "Café pequeno e um pedaço de bolo. Mas só se eu puder comer sentada, hein?" |
+| `convivencia_sonia_cafe` · linha 479 | Está conseguindo descansar um pouco? | Resposta: saude_npc_recepcao "Agora eu tô. Não vou sair de uma fila pra ficar resolvendo lista no intervalo." |
+| `convivencia_ivo_praca` · linha 491 | Podemos procurar a plaquinha | Resposta: saude_npc_ivo "Boa. Mas sem perder o banco, hein? Essa sombra é disputada." |
 | `convivencia_ivo_praca` · linha 493 | A da sombra boa já é um ótimo começo | Resposta: saude_npc_ivo "É um nome muito respeitável. Diz exatamente o que me trouxe até aqui." |
-| `convivencia_celia_galeria` · linha 505 | Para alguém que gosta de receber cartas? | Resposta: saude_npc_celia "Para alguém que guarda os bilhetes dentro dos livros. Uma hora acha de novo e me telefona rindo." |
-| `convivencia_celia_galeria` · linha 507 | O cartão mais simples deixa espaço para a sua mensagem | Resposta: saude_npc_celia "Esse aqui, então. A figura fica de um lado e eu ainda consigo contar uma novidade do outro." |
-| `convivencia_joana_cafe` · linha 519 | Você prefere ler aqui ou em casa? | Resposta: st_npc_joana "Aqui eu consigo esquecer o monte de coisa que deixei sobre a mesa. Em casa elas ficam me olhando." |
-| `convivencia_joana_cafe` · linha 521 | Você gosta de conversar sobre o que lê? | Resposta: st_npc_joana "Gosto. Só não me pede a moral da história antes de eu acabar. Eu também estou descobrindo." |
-| `convivencia_rayane_orla` · linha 533 | Você ainda gosta de pedalar por passeio? | Resposta: st_npc_rayane "Gosto, se eu puder escolher parar. Agora mesmo achei uma paisagem excelente para não fazer nada." |
-| `convivencia_rayane_orla` · linha 535 | Qual é seu caminho favorito por aqui? | Resposta: st_npc_rayane "O que tem menos disputa por espaço. Gosto de voltar com a perna cansada e a cabeça tranquila." |
+| `convivencia_celia_galeria` · linha 505 | Para alguém que gosta de receber cartas? | Resposta: saude_npc_celia "É pra uma pessoa que guarda os bilhetes dentro dos livros. Uma hora ela acha de novo e me telefona rindo." |
+| `convivencia_celia_galeria` · linha 507 | O cartão mais simples deixa espaço para a sua mensagem | Resposta: saude_npc_celia "Então é esse aqui. A figura fica de um lado, e do outro eu ainda consigo contar uma novidade." |
+| `convivencia_joana_cafe` · linha 519 | Você prefere ler aqui ou em casa? | Resposta: st_npc_joana "Aqui eu consigo esquecer o monte de coisa que deixei em cima da mesa. Em casa fica tudo me olhando." |
+| `convivencia_joana_cafe` · linha 521 | Você gosta de conversar sobre o que lê? | Resposta: st_npc_joana "Gosto. Só não me pede a moral da história antes de eu acabar, que eu também tô descobrindo." |
+| `convivencia_rayane_orla` · linha 533 | Você ainda gosta de pedalar por passeio? | Resposta: st_npc_rayane "Gosto, se eu puder parar quando quiser. Agora mesmo achei uma paisagem ótima pra não fazer nada." |
+| `convivencia_rayane_orla` · linha 535 | Qual é seu caminho favorito por aqui? | Resposta: st_npc_rayane "O que tem menos gente brigando por espaço. Gosto de voltar com a perna cansada e a cabeça tranquila." |
 | `convivencia_italo_cafe` · linha 547 | Conseguiu chegar a alguma conclusão? | Resposta: st_npc_italo "Que eu devia ter feito uma pergunta em vez de ensaiar cinco respostas na cabeça. Semana que vem eu tento de novo." |
-| `convivencia_italo_cafe` · linha 550 | Escolheu um lanche ou continua discutindo as opções? | Resposta: st_npc_italo "Fui descoberto. Vou pegar o primeiro que eu estava com vontade de comer, antes de inventar outra reunião." |
-| `convivencia_rosangela_praca` · linha 562 | Você lembra qual era a música? | Resposta: co_supervisora "Eu sei cantar até o ponto em que ela fala. Depois dali, alguém vai ter que me ensinar." |
+| `convivencia_italo_cafe` · linha 550 | Escolheu um lanche ou continua discutindo as opções? | Resposta: st_npc_italo "Fui descoberto! Vou pegar o primeiro que me deu vontade, antes que eu invente outra reunião." |
+| `convivencia_rosangela_praca` · linha 562 | Você lembra qual era a música? | Resposta: co_supervisora "Eu sei cantar até a hora em que ela fala. Dali pra frente, alguém vai ter que me ensinar." |
 | `convivencia_rosangela_praca` · linha 564 | E a fita, ainda toca? | Resposta: co_supervisora "Toca, mas o radinho agora mastiga a fita. Já tive que salvar minha irmã com uma caneta duas vezes." |
 
 </details>
@@ -190,14 +190,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `momento_tres_mangas` · linha 59 | Usaria, com orgulho | Resposta: joice "(mensagem) Kkkk então a próxima é sua. Me manda sua medida. Pera, das três mangas ou das duas?" |
-| `momento_tres_mangas` · linha 61 | Só se der para guardar o celular na do meio | Resposta: joice "(mensagem) Testei agora, cabe! Cabe o carregador tb 😅" |
-| `momento_mudei_de_numero` · linha 121 | Espera. Você ouviu a voz dele? | Resposta: npc_roommate "Não. Ele disse que está sem áudio. Pô, falando assim fica esquisito." |
-| `momento_mudei_de_numero` · linha 123 | Liga para ele antes, só para ter certeza | Resposta: npc_roommate "Ele pediu para não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca." |
-| `momento_o_pudim` · linha 230 | Para dividir igual, usaria | Resposta: "Colega" "Então hoje ninguém pede sobremesa." |
-| `momento_o_pudim` · linha 232 | Só depois que ele aprender o que é um pudim | Resposta: "Colega" "Eu ia ter que ensinar pudim, suco e metade de coxinha." |
-| `momento_a_formula` · linha 333 | Blz! Como vc descobriu? | Resposta: npc_roommate "(mensagem) somei no papel pq achei caro. O papel ganhou 😂" |
-| `momento_a_formula` · linha 335 | Valeu por devolver! Confere o mês q vem tb | Resposta: npc_roommate "(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk" |
+| `momento_tres_mangas` · linha 60 | O que mudou de uma pra outra? | Resposta: joice "(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto." |
+| `momento_tres_mangas` · linha 62 | Solta aí atrás e experimenta de novo. | Resposta: joice "(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk" |
+| `momento_mudei_de_numero` · linha 132 | Espera. Você ouviu a voz dele? | Resposta: npc_roommate "Não. Ele disse que tá sem áudio. Pô, falando assim fica esquisito." |
+| `momento_mudei_de_numero` · linha 134 | Liga para ele antes, só para ter certeza | Resposta: npc_roommate "Ele pediu pra não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca." |
+| `momento_o_pudim` · linha 242 | Para dividir igual, usaria | Resposta: "Colega" "Então hoje ninguém pede sobremesa!" |
+| `momento_o_pudim` · linha 244 | Só depois que ele cobrar de quem comeu | Resposta: "Colega" "É, ele até anota de quem é o pudim. Só não usa isso na conta." |
+| `momento_a_formula` · linha 344 | Blz! Como vc descobriu? | Resposta: npc_roommate "(mensagem) somei no papel pq achei caro. O papel ganhou 😂" |
+| `momento_a_formula` · linha 346 | Valeu por devolver! Confere o mês q vem tb | Resposta: npc_roommate "(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk" |
 
 </details>
 
@@ -209,35 +209,35 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 16 | `` | `if mid not in store.momentos_vistos` |
-| 24 | `momentos_da_semana` | `if semana == 1 and momento_falta("mangas") and joice_conhece()` |
-| 26 | `momentos_da_semana` | `elif semana == 3 and momento_falta("pudim")` |
-| 28 | `momentos_da_semana` | `elif semana == 4 and momento_falta("formula")` |
-| 30 | `momentos_da_semana` | `elif semana == 5 and momento_falta("aviso")` |
-| 32 | `momentos_da_semana` | `elif semana == 6 and not cartaz_sopa_visto and joice_conhece()` |
-| 85 | `momento_tres_mangas` | `if perto` |
-| 87 | `momento_tres_mangas` | `else` |
-| 108 | `momento_mudei_de_numero` | `if not momento_falta("numero")` |
-| 164 | `momento_mudei_de_numero` | `for t in (__("Oi Rafinha, é o Léo! troquei de número, salva esse aqui"), __("Bati o carro 😭 preciso de R$ 400 pro guincho AGORA"), __("Não liga q to sem áudio. Te devolvo amanhã cedo"))` |
-| 175 | `momento_mudei_de_numero` | `for cid, nome, extra in (("novo", __("Número da mensagem"), __("chegou hoje")), ("leo", __("Léo (primo)"), __("salvo há quatro anos")), ("vo", __("Vó Lúcia"), __("salva desde sempre")))` |
-| 188 | `momento_mudei_de_numero` | `if dito == "novo"` |
-| 190 | `momento_mudei_de_numero` | `elif dito == "vo"` |
-| 202 | `momento_mudei_de_numero` | `if s["vez"] < 2` |
-| 207 | `momento_mudei_de_numero` | `if pecas[0].drag_moved` |
-| 208 | `momento_mudei_de_numero` | `if lugar` |
-| 210 | `momento_mudei_de_numero` | `else` |
-| 252 | `momento_o_pudim` | `for i, (p, nome) in enumerate(PUDIM_GENTE)` |
-| 272 | `momento_o_pudim` | `if vez < 2 or s["quem"]` |
-| 299 | `momento_o_pudim` | `if vez` |
-| 300 | `momento_o_pudim` | `for p, nome in PUDIM_GENTE` |
-| 302 | `momento_o_pudim` | `if vez == 2` |
-| 306 | `momento_o_pudim` | `else` |
-| 308 | `momento_o_pudim` | `if vez == 2` |
-| 355 | `momento_o_aviso` | `if _return == "tirinha"` |
-| 360 | `momento_o_aviso` | `else` |
-| 389 | `momento_o_aviso` | `for pid, (x, y, l, a), nome, texto in pontos` |
-| 414 | `momento_o_aviso` | `if visto` |
-| 417 | `momento_o_aviso` | `else` |
+| 19 | `` | `if mid not in store.momentos_vistos` |
+| 27 | `momentos_da_semana` | `if semana == 1 and momento_falta("mangas") and joice_conhece()` |
+| 29 | `momentos_da_semana` | `elif semana == 3 and momento_falta("pudim")` |
+| 31 | `momentos_da_semana` | `elif semana == 4 and momento_falta("formula")` |
+| 33 | `momentos_da_semana` | `elif semana == 5 and momento_falta("aviso")` |
+| 35 | `momentos_da_semana` | `elif semana == 6 and not cartaz_sopa_visto and joice_conhece()` |
+| 85 | `momento_tres_mangas` | `if braco` |
+| 105 | `momento_tres_mangas` | `if achou` |
+| 107 | `momento_tres_mangas` | `else` |
+| 119 | `momento_mudei_de_numero` | `if not momento_falta("numero")` |
+| 175 | `momento_mudei_de_numero` | `for t in (__("Oi Rafinha, é o Léo! troquei de número, salva esse aqui"), __("Bati o carro 😭 preciso de R$ 400 pro guincho AGORA"), __("Não liga q to sem áudio. Te devolvo amanhã cedo"))` |
+| 186 | `momento_mudei_de_numero` | `for cid, nome, extra in (("novo", __("Número da mensagem"), __("chegou hoje")), ("leo", __("Léo (primo)"), __("salvo há quatro anos")), ("vo", __("Vó Lúcia"), __("salva desde sempre")))` |
+| 199 | `momento_mudei_de_numero` | `if dito == "novo"` |
+| 201 | `momento_mudei_de_numero` | `elif dito == "vo"` |
+| 213 | `momento_mudei_de_numero` | `if s["vez"] < 2` |
+| 219 | `momento_mudei_de_numero` | `if pecas[0].drag_moved` |
+| 220 | `momento_mudei_de_numero` | `if lugar` |
+| 222 | `momento_mudei_de_numero` | `else` |
+| 264 | `momento_o_pudim` | `for i, (p, nome) in enumerate(PUDIM_GENTE)` |
+| 284 | `momento_o_pudim` | `if vez < 2 or s["quem"]` |
+| 311 | `momento_o_pudim` | `if vez` |
+| 313 | `momento_o_pudim` | `for p, nome in PUDIM_GENTE` |
+| 317 | `momento_o_pudim` | `else` |
+| 319 | `momento_o_pudim` | `if vez == 2` |
+| 366 | `momento_o_aviso` | `if _return == "tirinha"` |
+| 371 | `momento_o_aviso` | `else` |
+| 401 | `momento_o_aviso` | `for pid, (x, y, l, a), nome, texto in pontos` |
+| 426 | `momento_o_aviso` | `if visto` |
+| 429 | `momento_o_aviso` | `else` |
 
 </details>
 
@@ -249,20 +249,20 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 43 | `scene bg quarto_noite` |
-| 47 | `show joice portrait at retrato_remoto` |
-| 66 | `scene black` |
-| 112 | `scene bg quarto_noite` |
-| 113 | `show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)` |
-| 130 | `show npc_roommate celular at planos_pessoa(1180, 1180, 0.76)` |
-| 137 | `show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)` |
-| 218 | `scene bg bandejao_universitario_tarde_ocupado` |
-| 236 | `scene black` |
-| 323 | `scene bg quarto_noite` |
-| 327 | `show npc_roommate portrait at retrato_remoto` |
-| 338 | `scene black` |
-| 348 | `scene bg campus_sala_dia` |
-| 365 | `scene black` |
+| 47 | `scene bg quarto_noite` |
+| 51 | `show joice portrait at retrato_remoto` |
+| 67 | `scene black` |
+| 123 | `scene bg quarto_noite` |
+| 124 | `show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)` |
+| 141 | `show npc_roommate celular at planos_pessoa(1180, 1180, 0.76)` |
+| 148 | `show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)` |
+| 230 | `scene bg bandejao_universitario_tarde_ocupado` |
+| 248 | `scene black` |
+| 334 | `scene bg quarto_noite` |
+| 338 | `show npc_roommate portrait at retrato_remoto` |
+| 349 | `scene black` |
+| 359 | `scene bg campus_sala_dia` |
+| 377 | `scene black` |
 
 </details>
 
@@ -274,17 +274,17 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 25 | `momentos_da_semana` | `call momento_tres_mangas from _momento_tres_mangas` |
-| 27 | `momentos_da_semana` | `call momento_o_pudim from _momento_o_pudim` |
-| 29 | `momentos_da_semana` | `call momento_a_formula from _momento_a_formula` |
-| 31 | `momentos_da_semana` | `call momento_o_aviso from _momento_o_aviso` |
-| 33 | `momentos_da_semana` | `call cartaz_sopa from _cartaz_sopa` |
-| 46 | `momento_tres_mangas` | `call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem` |
-| 52 | `momento_tres_mangas` | `call screen momento_foto` |
-| 128 | `momento_mudei_de_numero` | `call screen momento_contatos` |
-| 224 | `momento_o_pudim` | `call screen momento_pudim_mesa` |
-| 326 | `momento_a_formula` | `call mensagem_recebida_entrada("npc_roommate") from _momento_formula_mensagem` |
-| 353 | `momento_o_aviso` | `call screen momento_aviso_papel` |
+| 28 | `momentos_da_semana` | `call momento_tres_mangas from _momento_tres_mangas` |
+| 30 | `momentos_da_semana` | `call momento_o_pudim from _momento_o_pudim` |
+| 32 | `momentos_da_semana` | `call momento_a_formula from _momento_a_formula` |
+| 34 | `momentos_da_semana` | `call momento_o_aviso from _momento_o_aviso` |
+| 36 | `momentos_da_semana` | `call cartaz_sopa from _cartaz_sopa` |
+| 50 | `momento_tres_mangas` | `call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem` |
+| 56 | `momento_tres_mangas` | `call screen momento_foto` |
+| 139 | `momento_mudei_de_numero` | `call screen momento_contatos` |
+| 236 | `momento_o_pudim` | `call screen momento_pudim_mesa` |
+| 337 | `momento_a_formula` | `call mensagem_recebida_entrada("npc_roommate") from _momento_formula_mensagem` |
+| 364 | `momento_o_aviso` | `call screen momento_aviso_papel` |
 
 </details>
 
@@ -321,7 +321,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `cartaz_sopa` · linha 44 | Ir até a cozinha ver o cartaz | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `cartaz_sopa` · linha 46 | Responder que hoje você vai dormir cedo | `return` |
 | `cartaz_sopa` · linha 67 | Está bonito. E essa folha torta é da Joice. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `cartaz_sopa` · linha 69 | Você perguntou para a Joice antes? | Resposta: favor_guto "Não perguntei para ninguém. Perguntei para a máquina." |
+| `cartaz_sopa` · linha 69 | Você perguntou para a Joice antes? | Resposta: favor_guto "Não perguntei pra ninguém. Perguntei pra máquina." |
 | `cartaz_sopa` · linha 84 | Chamar Joice para ver o cartaz de perto | `cartaz_foto = False` |
 | `cartaz_sopa` · linha 87 | Mandar uma foto e deixar que ela decida se vem | `cartaz_foto = True` |
 | `cartaz_sopa` · `else` · linha 118 | Joice, esse é o Guto. O cartaz é dele. | Resposta: favor_guto "Prazer! Eu fiz o cartaz, mas pelo visto a folha eu peguei de você." |
@@ -454,29 +454,29 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `almoco_sonia` · linha 78 | Avisar que você quase não cozinha | Resposta: saude_npc_recepcao "Então é a receita certa para começar. Eu faço isso de olho fechado." |
-| `almoco_sonia` · linha 80 | Dizer que o papel vai direto para a porta da geladeira | Resposta: saude_npc_recepcao "É o melhor lugar. Na minha casa, papel que não está na geladeira some." |
+| `almoco_sonia` · linha 78 | Avisar que você quase não cozinha | Resposta: saude_npc_recepcao "Então é a receita certa pra começar. Eu faço isso de olho fechado." |
+| `almoco_sonia` · linha 80 | Dizer que o papel vai direto para a porta da geladeira | Resposta: saude_npc_recepcao "É o melhor lugar. Lá em casa, papel que não tá na geladeira some." |
 | `encontro_sonia` · linha 105 | Dizer que pode e ir para lá | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `encontro_sonia` · linha 107 | Dizer que hoje não dá | `return` |
 | `encontro_sonia` · linha 135 | [NOME_JOICE] segue a receita de novo, em voz alta, e [NOME_SAUDE_NPC_RECEPCAO] só observa, sem ajudar | `encontros_semana7["saude"] = "observar"` |
 | `encontro_sonia` · linha 139 | [NOME_SAUDE_NPC_RECEPCAO] cozinha desta vez | `encontros_semana7["saude"] = "ela_faz"` |
 | `encontro_sonia` · linha 146 | Pôr mais caldo e mais queijo até melhorar | `encontros_semana7["saude"] = "remendo"` |
-| `encontro_sonia` · linha 193 | ‘Antes de começar, confira se você tem’, com o arroz, o caldo quente e a medida | Resposta: saude_npc_recepcao "Isso. É igual documento: melhor saber antes de entrar na fila." |
-| `encontro_sonia` · linha 195 | ‘Testada por alguém que nunca tinha feito’, com o nome de [NOME_JOICE] | Resposta: joice "Meu nome numa receita! Minha avó vai pedir para ver a panela antes de acreditar." |
+| `encontro_sonia` · linha 193 | ‘Antes de começar, confira se você tem’, com o arroz, o caldo quente e a medida | Resposta: saude_npc_recepcao "Isso. É que nem documento, melhor saber antes de entrar na fila." |
+| `encontro_sonia` · linha 195 | ‘Testada por alguém que nunca tinha feito’, com o nome de [NOME_JOICE] | Resposta: joice "Meu nome numa receita! Minha avó vai pedir pra ver a panela antes de acreditar." |
 | `encontro_vinicius` · linha 220 | Voltar e ver a briga de perto | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `encontro_vinicius` · linha 222 | Dizer que hoje não dá | `return` |
-| `encontro_vinicius` · linha 254 | Dizer o que a pessoa faz: ‘Anote um gasto em segundos. Errou? Exclua e veja o total corrigido.’ | `encontros_semana7["startup"] = "acao"` |
-| `encontro_vinicius` · linha 258 | Prometer o resultado: ‘Nunca mais termine o mês no vermelho.’ | `encontros_semana7["startup"] = "promessa"` |
-| `encontro_vinicius` · linha 266 | Listar tudo: ‘Gastos, categorias, metas, gráficos, avisos, modo offline e mais.’ | `encontros_semana7["startup"] = "lista"` |
-| `encontro_vinicius` · linha 283 | Pedir que ele diga de novo, para gravar | Resposta: st_ceo "‘Um total que está certo.’ Na loja vão perguntar ‘total de quê?’. Mas gostei. Me manda a gravação depois?" |
-| `encontro_vinicius` · linha 285 | Perguntar quem mais podia ler antes de publicar | Resposta: st_ceo "Minha mãe. Se ela perguntar ‘e para que serve?’, eu reescrevo. Ela não tem dó. É a melhor revisora que existe." |
-| `encontro_kaua` · linha 304 | Descer para o café | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `encontro_kaua` · linha 306 | Mandar um abraço para o pato e ir para casa | `return` |
-| `encontro_kaua` · linha 340 | Descobrir por que ela escreve ali e criar um lugar para isso, antes de mexer | `encontros_semana7["corporativo"] = "perguntar"` |
-| `encontro_kaua` · linha 343 | Rodar o script e avisar a madrinha para não escrever mais ali | `encontros_semana7["corporativo"] = "limpar"` |
-| `encontro_kaua` · linha 350 | Deixar como está, porque sempre funcionou | `encontros_semana7["corporativo"] = "deixar"` |
-| `encontro_kaua` · linha 374 | Perguntar quando ele vai mostrar a tela nova para a madrinha | Resposta: co_dev "Segunda, com o salão fechado. Eu levo um desenho no papel. Se eu levar pronto, ela diz que está ótimo só para me agradar." |
-| `encontro_kaua` · linha 376 | Perguntar o que ele diria ao garoto de dezesseis anos | Resposta: co_dev "Que ficou feio e que funcionou oito anos. E que da próxima vez ele assine e escreva o porquê. E que durma." |
+| `encontro_vinicius` · linha 255 | Dizer o que a pessoa faz: ‘Anote um gasto em segundos. Errou? Exclua e veja o total corrigido.’ | `encontros_semana7["startup"] = "acao"` |
+| `encontro_vinicius` · linha 259 | Prometer o resultado: ‘Nunca mais termine o mês no vermelho.’ | `encontros_semana7["startup"] = "promessa"` |
+| `encontro_vinicius` · linha 267 | Listar tudo: ‘Gastos, categorias, metas, gráficos, avisos, modo offline e mais.’ | `encontros_semana7["startup"] = "lista"` |
+| `encontro_vinicius` · linha 284 | Pedir que ele diga de novo, para gravar | Resposta: st_ceo "‘Um total que tá certo.’ Na loja vão perguntar ‘total de quê?’, mas gostei. Me manda a gravação depois?" |
+| `encontro_vinicius` · linha 286 | Perguntar quem mais podia ler antes de publicar | Resposta: st_ceo "Minha mãe. Se ela perguntar ‘e pra que serve?’, eu reescrevo. Ela não tem dó, é a melhor revisora que existe." |
+| `encontro_kaua` · linha 305 | Descer para o café | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `encontro_kaua` · linha 307 | Mandar um abraço para o pato e ir para casa | `return` |
+| `encontro_kaua` · linha 342 | Descobrir por que ela escreve ali e criar um lugar para isso, antes de mexer | `encontros_semana7["corporativo"] = "perguntar"` |
+| `encontro_kaua` · linha 345 | Rodar o script e avisar a madrinha para não escrever mais ali | `encontros_semana7["corporativo"] = "limpar"` |
+| `encontro_kaua` · linha 352 | Deixar como está, porque sempre funcionou | `encontros_semana7["corporativo"] = "deixar"` |
+| `encontro_kaua` · linha 376 | Perguntar quando ele vai mostrar a tela nova para a madrinha | Resposta: co_dev "Segunda, com o salão fechado. E eu levo um desenho no papel, porque, se eu levar pronto, ela diz que tá ótimo só pra me agradar." |
+| `encontro_kaua` · linha 378 | Perguntar o que ele diria ao garoto de dezesseis anos | Resposta: co_dev "Que ficou feio e que funcionou oito anos. Que da próxima vez ele assine e escreva o porquê. E que vá dormir." |
 
 </details>
 
@@ -541,22 +541,22 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 216 | `show st_ceo portrait at retrato_remoto` |
 | 223 | `show st_ceo portrait at retrato_remoto` |
 | 230 | `play music music_home_reflecting fadein 1.0` |
-| 233 | `scene bg startup_coworking_noite` |
-| 234 | `show st_ceo thinking at st_lugar("longe")` |
-| 240 | `show st_ceo neutral at st_lugar("longe")` |
-| 246 | `scene bg startup_mesa_visita_noite` |
-| 247 | `show st_ceo mesa at st_lugar("sentada")` |
-| 300 | `show co_dev portrait at retrato_remoto` |
-| 307 | `show co_dev portrait at retrato_remoto` |
-| 314 | `play music music_home_reflecting fadein 1.0` |
-| 316 | `scene bg cafe_torre_terreo_noite` |
-| 320 | `scene bg cafe_torre_mesa_noite` |
-| 321 | `show co_dev mesa_neutral at visita_mesa_espelho(470, 120, 0.58)` |
-| 334 | `show co_dev mesa_serious at visita_mesa_espelho(470, 120, 0.58)` |
-| 355 | `show co_dev mesa_thinking at visita_mesa_espelho(470, 120, 0.58)` |
-| 363 | `show co_dev mesa_serious at visita_mesa_espelho(470, 120, 0.58)` |
-| 378 | `show co_dev mesa_neutral at visita_mesa_espelho(470, 120, 0.58)` |
-| 389 | `scene black` |
+| 234 | `scene bg startup_coworking_noite` |
+| 235 | `show st_ceo thinking at st_lugar("longe")` |
+| 241 | `show st_ceo neutral at st_lugar("longe")` |
+| 247 | `scene bg startup_mesa_visita_noite` |
+| 248 | `show st_ceo mesa at st_lugar("sentada")` |
+| 301 | `show co_dev portrait at retrato_remoto` |
+| 308 | `show co_dev portrait at retrato_remoto` |
+| 315 | `play music music_home_reflecting fadein 1.0` |
+| 318 | `scene bg cafe_torre_terreo_noite` |
+| 322 | `scene bg cafe_torre_mesa_noite` |
+| 323 | `show co_dev mesa_neutral at visita_mesa_espelho(470, 120, 0.58)` |
+| 336 | `show co_dev mesa_serious at visita_mesa_espelho(470, 120, 0.58)` |
+| 357 | `show co_dev mesa_thinking at visita_mesa_espelho(470, 120, 0.58)` |
+| 365 | `show co_dev mesa_serious at visita_mesa_espelho(470, 120, 0.58)` |
+| 380 | `show co_dev mesa_neutral at visita_mesa_espelho(470, 120, 0.58)` |
+| 391 | `scene black` |
 
 </details>
 
@@ -572,9 +572,9 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 99 | `encontro_sonia` | `call mensagem_recebida_entrada("joice") from _encontro_sonia_msg` |
 | 203 | `encontro_sonia` | `call encontro_terminar from _encontro_sonia_fim` |
 | 215 | `encontro_vinicius` | `call mensagem_recebida_entrada("st_ceo") from _encontro_vinicius_msg` |
-| 290 | `encontro_vinicius` | `call encontro_terminar from _encontro_vinicius_fim` |
-| 299 | `encontro_kaua` | `call mensagem_recebida_entrada("co_dev") from _encontro_kaua_msg` |
-| 382 | `encontro_kaua` | `call encontro_terminar from _encontro_kaua_fim` |
+| 291 | `encontro_vinicius` | `call encontro_terminar from _encontro_vinicius_fim` |
+| 300 | `encontro_kaua` | `call mensagem_recebida_entrada("co_dev") from _encontro_kaua_msg` |
+| 384 | `encontro_kaua` | `call encontro_terminar from _encontro_kaua_fim` |
 
 </details>
 
@@ -683,24 +683,24 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `im_saude_s5_trinta_testes` · linha 20 | Pedir para ver os trinta testes | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `im_saude_s5_trinta_testes` · linha 22 | Deixar para depois | `return` |
-| `im_saude_s5_trinta_testes` · linha 37 | Jogaria fora e começaria de novo | Resposta: developer_test "Eu pensei nisso! Mas os nomes estavam bons. Quem nomeia bem já me adiantou metade, não acha?" |
+| `im_saude_s5_trinta_testes` · linha 37 | Jogaria fora e começaria de novo | Resposta: developer_test "Eu pensei nisso! Mas dava pra salvar quatro começos. Faltava voltar e abrir a ficha de novo." |
 | `im_saude_s5_trinta_testes` · linha 39 | Aproveitaria os que desse para consertar | Resposta: developer_test "Foi o que eu fiz. E sabe quantos deu?" |
 | `im_startup_s7_conselho` · linha 59 | Sentar com os dois para ver | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `im_startup_s7_conselho` · linha 61 | Deixar os dois conversando | `return` |
-| `im_startup_s7_conselho` · linha 80 | Ia, se fosse eu que pedisse | Resposta: st_estudante "Pois é. Aí eu também ia. Chato é ele se meter sem ninguém chamar." |
+| `im_startup_s7_conselho` · linha 80 | Ia, se fosse eu que pedisse | Resposta: st_estudante "Pois é, aí eu também ia. Chato é ele se meter sem ninguém chamar." |
 | `im_startup_s7_conselho` · linha 82 | Não. Eu também só quero o total certo | Resposta: st_mobile "Dois a zero. Tá bom, eu sei perder." |
 | `im_corporativo_s5_robo_da_fila` · linha 99 | Perguntar que história é essa | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `im_corporativo_s5_robo_da_fila` · linha 101 | Voltar para os modelos de descrição | `return` |
-| `im_corporativo_s5_robo_da_fila` · linha 114 | Com o robô, se fosse só trocar a senha | Resposta: co_solicitante "É, para senha eu também falo com ele. Só não me deixa preso lá." |
-| `im_corporativo_s5_robo_da_fila` · linha 116 | Com uma pessoa | Resposta: co_solicitante "Fala para eles, então! Comigo eles acham que é implicância." |
+| `im_corporativo_s5_robo_da_fila` · linha 114 | Com o robô, se fosse só trocar a senha | Resposta: co_solicitante "É, pra senha eu também falo com ele. Só não me deixa preso lá." |
+| `im_corporativo_s5_robo_da_fila` · linha 116 | Com uma pessoa | Resposta: co_solicitante "Fala pra eles, então! Comigo eles acham que é implicância." |
 | `im_corporativo_s6_explica_a_linha` · linha 140 | Ficar para ouvir a explicação | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `im_corporativo_s6_explica_a_linha` · linha 142 | Deixar os dois com a rotina | `return` |
-| `im_corporativo_s6_explica_a_linha` · linha 161 | Ia. O texto dela é convincente | Resposta: co_dev "Obrigado! 213 linhas certas e uma inventada. Como é que eu ia desconfiar?" |
-| `im_corporativo_s6_explica_a_linha` · linha 163 | Eu teria procurado a tabela antes | Resposta: co_dev "É. São dez segundos no banco. Eu nem pensei nisso." |
+| `im_corporativo_s6_explica_a_linha` · linha 161 | Ia. O texto dela é convincente | Resposta: co_dev "Obrigado! As duas primeiras bateram. Na terceira eu já tava lendo no embalo." |
+| `im_corporativo_s6_explica_a_linha` · linha 163 | Eu teria procurado a tabela antes | Resposta: co_dev "É... São dez segundos no banco, e eu nem pensei nisso." |
 | `biblioteca_livro_que_nao_existe` · linha 182 | Prestar atenção na conversa | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `biblioteca_livro_que_nao_existe` · linha 184 | Procurar um livro para ler | `return` |
-| `biblioteca_livro_que_nao_existe` · linha 195 | Já. Agora eu procuro o título antes de citar | Resposta: "Aluna" "Vou fazer isso hoje mesmo. Tenho mais seis para conferir." |
-| `biblioteca_livro_que_nao_existe` · linha 197 | Ainda não, mas eu também teria acreditado | Resposta: "Aluna" "Tinha até número de página! Quem inventa número de página?" |
+| `biblioteca_livro_que_nao_existe` · linha 193 | Já. Agora eu procuro o título antes de citar | Resposta: "Aluna" "Vou fazer isso hoje mesmo. Ainda tenho mais seis pra conferir." |
+| `biblioteca_livro_que_nao_existe` · linha 195 | Ainda não, mas eu também teria acreditado | Resposta: "Aluna" "Tinha até número de página! Quem inventa número de página?" |
 
 </details>
 

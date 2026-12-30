@@ -100,26 +100,26 @@ label favor_camisas_procurar:
     "{i}No ateliê do Mercado, oito camisas cor de vinho esperam na arara. Ele conta de novo, com a caneta no ar.{/i}"
     $ cam25_foco(0.42, 0.26, z=1.10, t=2.8)
     menu (tipo="conversa"):
-        copa_danilo "[player_name], obrigado por vir. Preciso de uma segunda opinião. Você conta quantas camisas aqui?"
+        copa_danilo "Valeu por brotar! Preciso de mais um par de olhos aqui. Conta pra mim: tem quantas camisas?"
         "Oito.":
             $ favor_escolher("camisas", "contagem", "oito")
-            copa_danilo "Oito. Eu tinha esperança de que o problema fosse eu."
+            copa_danilo "Oito... Que fase! Eu tava torcendo pra ser eu que não sei contar."
         "Oito e um cabide vazio.":
             $ favor_escolher("camisas", "contagem", "cabide")
-            copa_danilo "O cabide vazio também me chamou a atenção. Ele parece decepcionado."
-    copa_danilo "Somos nove. Gostaria de registrar que alguém vai jogar de casaco."
+            copa_danilo "Tu viu também? Tadinho do cabide, olha a cara de decepção dele!"
+    copa_danilo "O time é de nove. Do jeito que tá, alguém vai jogar de casaco."
     call convivencia_trocar_contato("copa_danilo") from _favor_camisas_contato
     show copa_danilo a_papel at g1_pe(760, 0.70)
     if favor_aceito("copa_aterro"):
-        copa_danilo "Você já me conhece com prancheta. Hoje eu sou cliente. É uma posição muito mais desconfortável."
+        copa_danilo "Tu só me conhece de prancheta na mão, né? Hoje eu sou o cliente. Papo reto, é bem pior!"
     else:
-        copa_danilo "Prazer, [NOME_COPA_DANILO]. Jogo nas Amendoeiras e ajudo a organizar a Copa do Aterro. Hoje eu sou só o cliente preocupado."
-    copa_danilo "A costureira seguiu a minha lista. Oito linhas, oito camisas. A conta dela fecha. É o meu time que não cabe nela."
+        copa_danilo "Prazer, eu sou o [NOME_COPA_DANILO]! Jogo nas Amendoeiras e ajudo a organizar a Copa do Aterro. Hoje eu sou só um cliente bolado."
+    copa_danilo "A costureira foi na minha lista: oito linhas, oito camisas. A conta dela tá certa. O meu time é que não cabe nela."
     $ cam25_foco(0.50, 0.28, z=1.05, t=2.0)
-    copa_danilo "[player_name], precisamos de quarenta e cinco minutos e de alguém que não seja parente de nenhum jogador. Você serve nos dois critérios?"
+    copa_danilo "Preciso de quarenta e cinco minutos e de alguém que não seja parente de nenhum jogador. Tu passa nessa peneira?"
     call favor_historia_convite("camisas") from _favor_camisas_convite
     if not _return:
-        copa_danilo "Sem problema. Deixo anotado que faltou uma camisa, não que faltou você."
+        copa_danilo "Sem neurose! Na lista vai ficar que faltou uma camisa. Ninguém vai escrever que faltou você."
         return False
 
     # Corta para a mesa, com a lista ao lado.
@@ -129,68 +129,68 @@ label favor_camisas_procurar:
     $ trio_tela("lista_camisas", "oito")
     $ cam25_foco(0.62, 0.30, z=1.06, t=2.4)
     "{i}Você lê em voz alta: Bruno, Ruan, Ícaro, João, Léo, Vitor, Téo e Danilo. Cada nome com número e tamanho. O João é grande, camisa 7.{/i}"
-    copa_danilo "O João é médio. Camisa 7, tamanho médio."
+    copa_danilo "Grande? Que caô! O João é médio, pô! Camisa 7, tamanho médio."
     "{i}Na margem há um recado com a letra dele: ‘João é grande. Favor corrigir.’{/i}"
     show copa_danilo a_escuta at g1_pe(1010, 0.76)
-    copa_danilo "Eu mandei o tamanho do outro João."
+    copa_danilo "Ih, dei mole... Mandei o tamanho do outro João!"
     $ cam25_foco(0.60, 0.44, z=1.12, t=2.6)
     "{i}Silêncio. A caneta rola até a beira da mesa, e ele não se abaixa para pegar. Você pergunta se é sempre o mesmo João.{/i}"
-    copa_danilo "Não. Você tem razão, são dois. O João goleiro e o João que se atrasa. No campo ninguém confunde. Um deles está sempre chegando."
+    copa_danilo "Pera... São dois! O João goleiro e o João que se atrasa. No campo ninguém confunde, porque um deles tá sempre chegando."
     $ trio_tela("lista_camisas", "sobrepos")
     $ cam25_foco(0.44, 0.34, z=1.06, t=2.0)
     "{i}Você aponta a linha. O segundo João não entrou como pessoa nova. Entrou por cima do primeiro. A lista não reclamou: para ela, era a mesma linha.{/i}"
-    copa_danilo "Então ninguém errou o nome. O nome é que não dava conta."
+    copa_danilo "Então ninguém errou o nome. É que um nome só não dava conta dos dois."
     menu (tipo="conversa"):
-        copa_danilo "Você está vendo de fora, o que ajuda. Como a gente separa uma camisa da outra na lista?"
+        copa_danilo "Tu tá vendo de fora, isso ajuda. Como é que a gente separa uma camisa da outra na lista?"
         "Dar a cada camisa um código que nunca muda, e tratar nome, número e tamanho como informação dela":
             $ favor_escolher("camisas", "identificar", "codigo")
             $ trio_tela("lista_camisas", "codigo")
-            copa_danilo "Um código só para dizer qual é qual. Sem significado nenhum. Gosto. É difícil brigar por uma coisa sem significado."
+            copa_danilo "Um código só pra dizer qual é qual, sem significar nada? Sinistro! Ninguém arruma briga por causa de um código desses."
         "Usar o número da camisa, já que não se repete":
             $ favor_escolher("camisas", "identificar", "numero")
             $ trio_tela("lista_camisas", "numero")
             "{i}Vocês refazem a lista por número. Na sexta linha, para tudo: há dois pedidos de 10.{/i}"
             show copa_danilo a_pendencia at g1_pe(1010, 0.76)
-            copa_danilo "Pela regra não pode repetir. Na lista já repetiu. E, se alguém trocar de número no meio do ano, a camisa vira outra?"
+            copa_danilo "Ué, qual foi? A regra diz que não repete e já repetiu! E se o cara trocar de número no meio do ano, vira outra camisa?"
             "{i}Número é uma escolha, e escolha muda. Vocês criam um código curto por camisa, que não quer dizer nada e por isso pode ficar quieto.{/i}"
         "Escrever nome e sobrenome":
             $ favor_escolher("camisas", "identificar", "sobrenome")
             $ trio_tela("lista_camisas", "sobrenome")
-            copa_danilo "João Silva. E o outro é... João Silva. Eles também acham engraçado. Eu já não acho."
+            copa_danilo "João Silva. E o outro é... João Silva! Os cara acha a maior graça. Eu não acho nenhuma."
             "{i}Sobrenome diminui a chance de repetir, mas não garante. Vocês criam um código curto por camisa, que não quer dizer nada e por isso não precisa mudar.{/i}"
     $ trio_tela("lista_camisas", "codigo")
     call favor_camisas_quem_costura from _favor_camisas_quem_costura
     $ cam25_foco(0.74, 0.28, z=1.08, t=2.0)
-    joice "Eu corto a que falta e bordo o código na barra, por dentro. Ninguém vê, e ninguém mais é costurado em cima do outro."
+    joice "Eu corto a que falta e bordo o código na barra, por dentro. Ninguém vê, e ninguém mais é costurado em cima do outro!"
     show copa_danilo a_papel at g1_pe(1010, 0.76)
     $ cam25_foco(0.56, 0.30, z=1.08, t=1.8)
-    copa_danilo "Agora são nove linhas. Os dois Joões existem. Um deles vai ficar emocionado quando chegar."
+    copa_danilo "Agora foi, nove linhas! Os dois Joões existem. Um deles vai se emocionar quando chegar. Quando chegar, né?"
     $ rw_audio_direct("climax")
     "{i}Você confere linha por linha e para na sexta: há dois pedidos de 10.{/i}"
     "{i}[NOME_COPA_DANILO] arruma a prancheta, que já estava reta.{/i}"
-    copa_danilo "Um é do Ícaro."
+    copa_danilo "Um é do Ícaro, tranquilo."
     "{i}Você pergunta pelo outro.{/i}"
     show copa_danilo a_escuta at g1_pe(1010, 0.76)
     $ cam25_foco(0.36, 0.36, z=1.10, t=2.0)
     menu (tipo="conversa"):
-        copa_danilo "O outro é de um jogador que prefere não se identificar neste momento. Você por acaso conseguiu ler o nome?"
+        copa_danilo "O outro é de um jogador que pediu pra não ser identificado. Por acaso tu conseguiu ler o nome?"
         "Consegui. É você.":
             $ favor_escolher("camisas", "nome_lido", "direto")
-            copa_danilo "Direto. Eu respeito. Preferia menos, mas respeito."
+            copa_danilo "Eita, na lata! Eu respeito. Podia ser menos, mas eu respeito."
         "Está escrito Danilo. Deve ser outro Danilo.":
             $ favor_escolher("camisas", "nome_lido", "outro")
-            copa_danilo "Valeu por tentar. Mas quem tem xará no time é o João."
+            copa_danilo "Fortaleceu! Valeu por tentar me salvar. Mas quem tem xará no time é o João."
         "Não. Mas a letra é igual à da sua prancheta.":
             $ favor_escolher("camisas", "nome_lido", "letra")
-            copa_danilo "Nunca pensei que a minha caligrafia fosse depor contra mim."
+            copa_danilo "Caraca! A minha própria letra me dedurou!"
 
     $ rw_audio_direct("calma")
     $ trio_cg("favor_camisas")
-    copa_danilo "Eu cuido da regra do time. Se eu disser que a 10 é minha, a regra passa a ser eu."
-    copa_danilo "Era a camisa do meu irmão. Ele jogava aqui, antes de se mudar para o Norte. Eu ficava na grade segurando a garrafa de água."
-    copa_danilo "Não é um bom critério. Por isso eu escrevi pequeno."
-    joice "Está escrito enorme, Danilo."
-    copa_danilo "Para mim, isso é pequeno."
+    copa_danilo "Quem cuida da regra do time sou eu. Se eu chegar metendo que a 10 é minha, acabou a regra."
+    copa_danilo "Era a camisa do meu irmão. Ele jogava aqui antes de ir morar no Norte. Eu ficava na grade, segurando a garrafa d'água dele."
+    copa_danilo "Eu sei que isso não é critério. Por isso que eu escrevi pequenininho."
+    joice "Tá escrito enorme, Danilo!"
+    copa_danilo "Pra mim isso aí é pequeno."
     $ cg_retirar(animar=False)
 
     # De volta ao ateliê aberto: ele ainda está com a camisa nas mãos.
@@ -200,28 +200,28 @@ label favor_camisas_procurar:
     with corte_g1
     $ cam25_foco(0.36, 0.26, z=1.10, t=2.6)
     menu (tipo="conversa"):
-        copa_danilo "O que você faria no meu lugar?"
+        copa_danilo "E tu? No meu lugar, fazia o quê?"
         "Eu diria ao time que também quero a 10.":
             $ favor_escolher("camisas", "conversa", "contar")
-            copa_danilo "Declarar o interesse antes de decidir. Eu cobraria isso de qualquer um. É irritante quando a regra me encontra."
+            copa_danilo "Falar que eu quero antes de decidir... Pô, é o que eu ia cobrar de qualquer um! Dá mó raiva quando a regra vem atrás de mim."
         "Eu pediria para outra pessoa conduzir a escolha.":
             $ favor_escolher("camisas", "conversa", "outra_pessoa")
-            copa_danilo "O Bruno conduz. Ele quer a 4 desde criança e não tem ambição nenhuma na vida. Digo isso com respeito."
+            copa_danilo "Vou botar o Bruno pra conduzir! O cara quer a 4 desde moleque, ambição zero na vida. Falo com todo o respeito!"
     $ cam25_foco(0.62, 0.28, z=1.08, t=2.2)
-    joice "Eu corto a nona hoje. O número das duas eu deixo para o fim. Tecido não gosta de decisão pela metade."
+    joice "A nona eu corto hoje. O número das duas eu deixo pro fim, que tecido não gosta de decisão pela metade."
     menu (tipo="conversa"):
         joice "E você, tinha um número quando jogava na escola? Ou fugia da educação física?"
         "Tinha. Defendia aquele número com a vida.":
             $ favor_escolher("camisas", "escola", "numero")
-            copa_danilo "Então você entende a gravidade da situação."
+            copa_danilo "Então tu sabe que o papo aqui é sério."
         "Eu era do banco. Com muita dignidade.":
             $ favor_escolher("camisas", "escola", "banco")
-            copa_danilo "O banco é o melhor lugar para ver o jogo. Eu organizo campeonato por causa disso."
+            copa_danilo "O banco é o melhor lugar pra ver o jogo. Foi por isso que eu comecei a organizar campeonato."
         "Fugia. Com atestado e tudo.":
             $ favor_escolher("camisas", "escola", "fugia")
-            joice "Eu também! O meu era de tornozelo. Mudava de tornozelo toda semana."
+            joice "Eu também! O meu era de tornozelo. Eu mudava de tornozelo toda semana."
     $ cam25_sai(2.0)
-    copa_danilo "Então ficamos assim: código definido, número pendente, com data. Pendência com data me deixa dormir. Obrigado por ter vindo contar camisa comigo."
+    copa_danilo "Fechou, então. O código a gente já tem. O número fica pendente, mas com data. Com data eu durmo. Tamo junto! Valeu por vir contar camisa comigo."
     $ favor_retornar("camisas", "preparar")
     return True
 
@@ -230,18 +230,18 @@ label favor_camisas_procurar:
 label favor_camisas_quem_costura:
     show copa_danilo a_pendencia at g1_pe(1010, 0.76)
     $ cam25_foco(0.52, 0.28, z=1.06, t=2.0)
-    copa_danilo "A1 até A9. Só que o código precisa ir na camisa, e ainda falta uma camisa. A costureira viajou ontem. Deixou beijos e a máquina."
+    copa_danilo "Vai de A1 até A9! Só que o código tem que ir na camisa, e ainda falta uma. E a costureira meteu o pé ontem, foi viajar. Deixou um beijo e a máquina!"
     menu (tipo="conversa"):
-        copa_danilo "Você conhece alguém que costure e não tenha medo de time de futebol?"
+        copa_danilo "Tu conhece alguém que costure e não tenha medo de time de futebol?"
         "Joice. Ela gosta de costura que ninguém vê.":
             $ favor_escolher("camisas", "chamou_joice", "costura")
-            copa_danilo "Costura que ninguém vê. É exatamente o cargo."
+            copa_danilo "Costura que ninguém vê? Já é! A vaga é dela!"
         "Joice. Ela desmancha a mesma barra até acertar.":
             $ favor_escolher("camisas", "chamou_joice", "barra")
-            copa_danilo "Alguém que confere. Já me sinto menos sozinho."
+            copa_danilo "Mais alguém que confere tudo. Já tô me sentindo menos maluco."
         "Joice. Digo que é urgente?":
             $ favor_escolher("camisas", "chamou_joice", "urgente")
-            copa_danilo "Não. Diz que não é urgente. É um pouco urgente."
+            copa_danilo "Não, não! Fala que não é urgente. É um pouco urgente."
     call mensagem_recebida_entrada("joice") from _favor_camisas_mensagem
     show joice portrait at retrato_remoto
     joice "(mensagem) Camisa de time? Nunca fiz! Tô indo. Guarda um retalho pra mim"
@@ -251,13 +251,13 @@ label favor_camisas_quem_costura:
     with surge_g1
     $ cam25_foco(0.72, 0.28, z=1.06, t=2.0)
     menu (tipo="conversa"):
-        joice "Oi, [player_name]! Vim com a fita no pescoço. Quem é o cliente?"
+        joice "Oi! Vim com a fita no pescoço. Quem é o cliente?"
         "Joice, este é o Danilo. Ele cuida da lista do time.":
             $ favor_escolher("camisas", "apresentou", "danilo")
-            copa_danilo "Prazer. Da lista e dos problemas da lista."
+            copa_danilo "Satisfação! Cuido da lista e dos pepinos da lista."
         "Danilo, esta é a Joice. Pode deixar a camisa com ela.":
             $ favor_escolher("camisas", "apresentou", "joice")
-            copa_danilo "Prazer, Joice. São nove camisas, dois Joões e nenhum drama. Quase nenhum."
+            copa_danilo "Prazer, Joice! São nove camisas, dois Joões e nenhum drama. Tá, um draminha."
     return
 
 
@@ -271,61 +271,61 @@ label favor_camisas_conferir:
     "{i}[NOME_COPA_DANILO] pediu que você e [NOME_JOICE] conferissem os códigos na entrega.{/i}"
     "{i}Você e [NOME_JOICE] carregam a sacola até o abrigo do Aterro. Ela ocupa meio banco. As nove camisas saem dobradas, com o código virado para dentro.{/i}"
     $ cam25_foco(0.42, 0.24, z=1.08, t=2.8)
-    copa_danilo "Você chegou, [player_name]. Então eu conto do começo. O sorteio foi ontem. O Bruno segurou o boné. Eu fiquei do outro lado do campo, por precaução."
+    copa_danilo "Boa, tu chegou! Deixa eu te passar a visão desde o começo. O sorteio foi ontem, e quem segurou o boné foi o Bruno. Eu fiquei lá do outro lado do campo, pra não dar ruim."
     if favor_historia_valor("camisas", "conversa") == "contar":
-        copa_danilo "Antes, falei para todo mundo que eu também queria. Achei que ia pegar mal. O Ícaro disse que já sabia. Todos já sabiam."
+        copa_danilo "Antes eu mandei a real pra geral, que eu também queria. Achei que ia pegar mal, e o Ícaro falou que já sabia. Geral já sabia!"
     else:
-        copa_danilo "O Bruno perguntou por que eu não conduzia, como sempre. Aí tive que contar. Todos já sabiam."
+        copa_danilo "O Bruno perguntou por que não era eu que ia conduzir, como eu sempre faço. Aí tive que abrir o jogo. Geral já sabia."
     menu (tipo="conversa"):
-        copa_danilo "Você quer arriscar quem ficou com a 10?"
+        copa_danilo "Manda o palpite: quem ficou com a 10?"
         "O Ícaro.":
             $ favor_escolher("camisas", "palpite", "icaro")
-            copa_danilo "Acertou. Você podia ter demorado um pouco mais, por educação."
+            copa_danilo "Acertou... Pô, nem pra fingir que tava pensando!"
         "Você. Pela sua cara, não. Mas eu torci.":
             $ favor_escolher("camisas", "palpite", "danilo")
-            copa_danilo "Obrigado pela torcida. Ela não foi suficiente, mas foi anotada."
-    copa_danilo "Foi o Ícaro. Bem sorteado. Conferi o boné depois, e não havia nada de errado com o boné. Infelizmente."
+            copa_danilo "Valeu pela moral! Não deu, mas a torcida tá anotada."
+    copa_danilo "Foi o Ícaro, no sorteio, tudo certinho. Depois eu fui conferir o boné, e não tinha nada de errado com ele. Infelizmente."
     $ cam25_foco(0.40, 0.22, z=1.16, t=2.4, desfoque=4.0)
-    copa_danilo "Fiquei com a 23. Meu irmão respondeu que dois mais três dá cinco, que é metade de dez. Ele nunca foi bom com consolo."
+    copa_danilo "Fiquei com a 23. Meu irmão meteu essa: dois mais três dá cinco, e cinco é metade de dez. O cara nunca soube consolar ninguém."
     $ trio_tela("lista_camisas", "trocou", "direita")
     show copa_danilo a_papel at g1_pe(660, 0.71)
     show joice campus_neutral at g1_pe(1080, 0.60)
     $ cam25_foco(0.48, 0.28, z=1.05, t=2.2)
-    joice "Na lista foi rápido. A camisa A6 trocou de número. A camisa continua a mesma, com o mesmo tamanho e o mesmo sinal pago."
-    copa_danilo "Se a lista fosse por número, eu teria virado outra pessoa ontem à noite. Dormi bem, mas não tanto."
+    joice "Na lista foi rápido. A camisa A6 trocou de número, mas continua a mesma, com o mesmo tamanho e o mesmo sinal pago."
+    copa_danilo "Se a lista fosse por número, ontem à noite eu tinha virado outra pessoa. Dormi bem, mas nem tanto."
     show copa_danilo a_pendencia at g1_pe(660, 0.71)
-    copa_danilo "Agora o caso difícil, e por isso eu queria você aqui. O Téo saiu do time. Vai trabalhar aos sábados. E entrou o Caíque, que é do mesmo tamanho."
+    copa_danilo "Agora é que o bicho pega! Foi por isso que eu te chamei. O Téo saiu do time, vai trabalhar de sábado. Entrou o Caíque, que é do mesmo tamanho."
     show joice campus_thinking at g1_pe(1080, 0.60)
-    joice "A camisa do Téo é a A8. Está pronta, sem uso. O Téo pagou quarenta de sinal."
+    joice "A camisa do Téo é a A8. Tá pronta, sem uso, e ele pagou quarenta de sinal."
     menu (tipo="conversa"):
-        copa_danilo "Como você deixaria isso na lista?"
+        copa_danilo "Como é que tu deixava isso na lista?"
         "Marcar que o Téo saiu, guardar a data e o sinal, e registrar a A8 com o Caíque daqui em diante":
             $ favor_escolher("camisas", "saida", "historico")
             $ trio_tela("lista_camisas", "historico", "direita")
-            copa_danilo "Quem foi, quando saiu, o que pagou. E quem está agora. Dá para responder ao Téo e ao Caíque sem escolher um dos dois."
+            copa_danilo "Quem era, quando saiu, quanto pagou. E com quem tá a camisa agora. Boa! Assim eu respondo pros dois sem deixar ninguém na mão."
         "Apagar o Téo e escrever Caíque no lugar":
             $ favor_escolher("camisas", "saida", "por_cima")
             $ trio_tela("lista_camisas", "por_cima", "direita")
             "{i}Fica limpo. Dez minutos depois, chega uma mensagem do Téo perguntando do sinal. Na lista, quem pagou quarenta foi o Caíque.{/i}"
-            copa_danilo "O Caíque ficou feliz por ter pagado. O Téo, nem tanto. Volta, por favor."
+            copa_danilo "O Caíque se amarrou em saber que já pagou! O Téo, nem tanto. Volta, volta, por favor!"
             $ trio_tela("lista_camisas", "historico", "direita")
             "{i}Vocês desfazem. Téo continua na lista, com a data em que saiu. A camisa A8 passa para Caíque daquele dia em diante.{/i}"
         "Apagar a linha da A8 e criar uma A10 para o Caíque":
             $ favor_escolher("camisas", "saida", "apagar")
             $ trio_tela("lista_camisas", "apagar", "direita")
-            joice "A lista diz que a A8 não existe. Eu estou com ela na mão."
-            copa_danilo "E o sinal do Téo foi embora com a linha. Já vi time sumir de tabela por muito menos."
+            joice "A lista diz que a A8 não existe. E eu tô com ela na mão!"
+            copa_danilo "E o sinal do Téo foi pro ralo junto com a linha! Já vi time sumir de tabela por muito menos."
             $ trio_tela("lista_camisas", "historico", "direita")
             "{i}Vocês trazem a linha de volta. Téo fica registrado com a data em que saiu, e a mesma camisa passa para Caíque.{/i}"
     show joice campus_neutral at g1_pe(1080, 0.60)
     show copa_danilo a_papel at g1_pe(660, 0.71)
-    copa_danilo "Devolvo os quarenta do Téo hoje. Com comprovante. Ele vai dizer que não precisava, e eu vou mandar mesmo assim."
+    copa_danilo "Hoje eu devolvo os quarenta do Téo, com comprovante. Ele vai meter um ‘não precisava’. Vou mandar igual!"
     $ trio_tela()
     $ cam25_foco(0.60, 0.30, z=1.04, t=2.0)
     call favor_camisas_chamar from _favor_camisas_chamar
-    copa_danilo "Aquele é o João que se atrasa. A3. Você pode entregar sem perguntar o nome."
+    copa_danilo "Aquele ali é o João que se atrasa. A dele é a A3. Pode entregar que nem precisa perguntar o nome."
     show joice campus_laugh at g1_pe(1080, 0.60)
-    joice "A3, grande, número 17. Serviu! Olha só. Uma pessoa inteira dentro de uma linha."
+    joice "A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!"
 
     # Danilo volta vestido com a 23.
     hide joao_atrasado
@@ -338,19 +338,19 @@ label favor_camisas_conferir:
     with corte_de_plano
     $ cam25_foco(0.42, 0.24, z=1.12, t=2.6)
     menu (tipo="conversa"):
-        copa_danilo "Pode falar a verdade. Como ficou?"
+        copa_danilo "Manda a real, sem caô! Como é que ficou?"
         "Com cara de titular.":
             $ favor_escolher("camisas", "ficou", "titular")
-            copa_danilo "Titular. Vou fingir que não gostei tanto de ouvir isso."
+            copa_danilo "Titular? Para de graça... Vou fingir que nem gostei de ouvir isso."
         "A 23 combina mais com você do que a 10.":
             $ favor_escolher("camisas", "ficou", "combina")
-            copa_danilo "Não sei se é verdade. Vou anotar como se fosse."
+            copa_danilo "Nem sei se é verdade, mas vou anotar como se fosse."
         "Está apertada no ombro.":
             $ favor_escolher("camisas", "ficou", "ombro")
-            copa_danilo "Obrigado. É raro alguém responder à pergunta que foi feita."
-    copa_danilo "Sobre o ombro, vou dizer que é a camisa. A camisa vai dizer que é o ombro."
+            copa_danilo "Aí sim! Até que enfim alguém respondeu o que eu perguntei."
+    copa_danilo "No ombro tá pegando um pouco. Eu vou falar que é a camisa, e a camisa vai falar que é o ombro."
     $ cam25_foco(0.56, 0.24, z=1.08, t=2.0)
-    joice "É o ombro. Me dá aqui, eu solto um ponto."
+    joice "É o ombro! Me dá aqui, que eu solto um ponto."
     show copa_danilo camisa23_positive at g1_pe(780, 0.71)
     $ favor_retornar("camisas", "retorno")
     $ favor_concluir("camisas", "nove_camisas")
@@ -364,17 +364,17 @@ label favor_camisas_conferir:
 # leva ao mesmo ponto.
 label favor_camisas_chamar:
     menu (tipo="conversa"):
-        copa_danilo "A próxima camisa é do João. Você entrega? A minha voz já não assusta ninguém neste gramado."
+        copa_danilo "A próxima é do João. Entrega pra mim? A minha voz já não bota medo em ninguém nesse campo."
         "Chamar ‘João!’ para entregar a camisa":
             $ favor_escolher("camisas", "chamou", "nome")
             show joao_atrasado correndo at trio_corre(1180, 0.20, 1530, 0.50)
             show joao_goleiro verde at trio_corre(860, 0.20, 270, 0.50)
             "{i}Você chama. No gramado, duas cabeças se viram ao mesmo tempo.{/i}"
             show joice campus_laugh at g1_pe(1080, 0.60)
-            joice "Dois! Na lista eu já sabia. Ao vivo é muito melhor."
+            joice "Dois! Na lista eu já sabia, mas ao vivo é muito melhor."
             show joice campus_neutral at g1_pe(1080, 0.60)
             menu (tipo="conversa"):
-                copa_danilo "Os dois vieram correndo por você. Para mim eles pedem três mensagens. E agora, qual é o seu?"
+                copa_danilo "Pra tu os dois vêm voando! Pra mim, só depois de três mensagens. E agora, qual dos dois é?"
                 "Entregar a camisa do goleiro e chamar ‘João!’ outra vez":
                     $ favor_escolher("camisas", "chamou", "camisa_nova")
                     hide joao_atrasado
@@ -384,7 +384,7 @@ label favor_camisas_chamar:
                     show joao_goleiro vinho at trio_corre(860, 0.20, 270, 0.50)
                     "{i}O goleiro veste a dele e volta para o gramado. Você chama de novo. Vêm os dois.{/i}"
                     show joice campus_laugh at g1_pe(1080, 0.60)
-                    joice "Mudou a camisa e não mudou nada. O nome continua chamando dois."
+                    joice "Mudou a camisa e não mudou nada. O nome continua chamando os dois!"
                     show joice campus_neutral at g1_pe(1080, 0.60)
                 "Chamar pelo código":
                     pass
@@ -406,36 +406,36 @@ label favor_camisas_sobra:
     with corte_de_plano
     $ cam25_foco(0.50, 0.30, z=1.05, t=4.0)
     "{i}Você combinou de passar no ateliê para dar uma opinião, e [NOME_JOICE] veio junto buscar a tesoura. A mesa está quase vazia. Sobrou um pedaço de pano cor de vinho, dobrado com cuidado demais para um resto.{/i}"
-    joice "[player_name], olha isso. Esse pano dá mais uma. E ele acaba de me dizer que é economia de tecido."
-    copa_danilo "É também economia de tecido. Mas foi por causa da outra parte que eu pedi para você vir, [player_name]."
-    copa_danilo "Pensei em fazer uma 10. Não para jogar. Para mandar ao meu irmão. Mas aí existem duas 10, e eu passei três semanas explicando que não pode."
+    joice "Olha isso! Esse pano dá mais uma. E ele acabou de me dizer que é economia de tecido."
+    copa_danilo "Qual foi? É economia de tecido também! Mas eu te chamei por causa da outra parte."
+    copa_danilo "Tô querendo fazer uma 10. Não é pra jogar, é pra mandar pro meu irmão. Só que aí vai ter duas 10, e eu passei três semanas buzinando pra todo mundo que não pode."
     menu (tipo="conversa"):
-        copa_danilo "Você, que me ajudou a escrever a regra: eu estou furando a minha própria regra?"
+        copa_danilo "Tu me ajudou a escrever a regra, então dá o papo: eu tô furando a minha própria regra?"
         "Não. É outra camisa, com outro código e outro dono, fora do time.":
             $ favor_escolher("camisas", "sobra", "codigo")
-            copa_danilo "A regra é não repetir dentro do time. Ele não está no time. Está no Norte, reclamando do calor. Eu li a regra três vezes procurando isso."
+            copa_danilo "A regra é não repetir dentro do time, e o cara nem tá no time! Tá lá no Norte, reclamando do calor. Li essa regra três vezes caçando essa brecha."
         "E o seu irmão, que número ele gostaria de ver na camisa?":
             $ favor_escolher("camisas", "sobra", "perguntar")
-            copa_danilo "Boa pergunta. Eu decidi por ele e nem percebi. Vou ligar. Mando antes uma lista de assuntos, para ele não se assustar."
-    joice "Bordo A10 na barra. O número eu espero vocês dois decidirem. E aviso: irmão não tem desconto. Tem prazo maior."
+            copa_danilo "Caraca, vacilei! Decidi pelo cara e nem me toquei. Vou ligar! Mas antes eu mando a lista de assuntos, senão ele se assusta."
+    joice "Eu bordo A10 na barra. O número fica esperando vocês dois decidirem. E já aviso que irmão não tem desconto, tem prazo maior."
     $ cam25_foco(0.42, 0.26, z=1.10, t=5.0)
-    copa_danilo "Sabe o que eu mais gostava naquela grade? Ele vinha buscar a água e perguntava o que eu tinha visto do jogo. Eu tinha uns nove anos. Respondia com lista."
-    copa_danilo "Primeiro item: você está correndo torto. Ele ria e voltava correndo torto."
+    copa_danilo "Sabe o que eu mais gostava naquela grade? Ele vinha pegar a água e perguntava o que eu tinha visto do jogo. Eu tinha uns nove anos e respondia com lista."
+    copa_danilo "Primeiro item: tu tá correndo torto! Ele ria e voltava correndo torto."
     joice "Então você já organizava campeonato aos nove."
-    copa_danilo "Organizava um jogador. O resto foi crescimento desordenado."
+    copa_danilo "Organizava um jogador só. Depois o bagulho saiu do controle."
     menu (tipo="conversa"):
-        copa_danilo "E você? Quando era criança, quem ficava na grade por você?"
+        copa_danilo "E você? Quando era criança, quem é que ficava na grade por você?"
         "Alguém da família, gritando sempre na hora errada.":
             $ favor_escolher("camisas", "grade", "familia")
-            copa_danilo "Na hora errada, mas na grade. Isso vale presença."
+            copa_danilo "Gritava na hora errada, mas tava lá na grade. Vale presença."
         "Ninguém. Eu contava tudo depois, com efeitos sonoros.":
             $ favor_escolher("camisas", "grade", "contava")
-            joice "Então conta uma. Com os efeitos sonoros. A gente tem tempo."
+            joice "Então conta uma, com os efeitos sonoros! A gente tem tempo."
             "{i}Você conta. [NOME_COPA_DANILO] faz duas perguntas sobre o placar e ri na hora certa.{/i}"
         "Eu é que ficava na grade, por outra pessoa.":
             $ favor_escolher("camisas", "grade", "eu")
-            copa_danilo "Então você sabe como é segurar a garrafa de água. É um cargo sem substituto."
+            copa_danilo "Então tu sabe como é segurar a garrafa d'água. Esse cargo não tem reserva."
     $ cam25_sai(4.0)
-    copa_danilo "Convidei meu irmão para ver um jogo. Ele não prometeu. Anotei como possível, e não como certo. Estou aprendendo a gostar de possível."
+    copa_danilo "Chamei meu irmão pra ver um jogo. Ele não prometeu nada, aí eu anotei como possível. Tô aprendendo a gostar de possível."
     $ favor_retornar("camisas", "continuidade")
     return True

@@ -1,6 +1,7 @@
 """Geometria e regras do varal de Iara sem SDK; execução: python -m unittest tools.test_varal_serie."""
 import importlib.util
 import unittest
+from unittest.mock import MagicMock
 from types import SimpleNamespace
 
 from PIL import Image
@@ -27,6 +28,7 @@ class VaralSerieTests(unittest.TestCase):
         self.valores = {}
         self.ns = {"_": lambda s: s, "__": lambda s: s,
                    "favor_historia_valor": lambda favor, chave, padrao=None: self.valores.get(chave, padrao),
+                   "FontGroup": MagicMock(),
                    "renpy": SimpleNamespace(image_size=tamanho_do_arquivo)}
         load_init("game/scripts/mechanics/materiais_cenas.rpy", self.ns)
         self.medidor = carregar_medidor()

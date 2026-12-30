@@ -21,9 +21,9 @@ label joice_semana_5_noite:
                 with fade
                 $ joice_camera()
             "Ir embora antes que piore":
-                joice "Vai. Leva meu guarda-chuva e me devolve um dia. Ou não devolve, que eu tenho um rosa."
+                joice "Vai, corre! Leva meu guarda-chuva e me devolve um dia. Ou nem devolve, que eu tenho um rosa."
                 return
-    joice "Eu gosto da minha casa com esse barulho. Parece que a cidade está fritando alguma coisa."
+    joice "Eu gosto da minha casa com esse barulho. Parece que a cidade tá fritando alguma coisa."
     # A luz acaba: a figura sai antes de a sala mudar, para não aparecer dobrada.
     $ cam25_sai(0)
     $ rw_audio_story = "joice_semana_5_apagao"
@@ -32,7 +32,7 @@ label joice_semana_5_noite:
     show expression joice_sprite("thinking") as joice at joice_enquadramento(), jc_no_escuro
     with None
     pause 0.6
-    joice "Acabou a luz, e meu celular está sem bateria. Ilumina com o seu?"
+    joice "Ih, acabou a luz, e meu celular tá sem bateria. Ilumina com o seu?"
     menu (tipo="conversa"):
         "Procurar uma vela com ela":
             hide joice
@@ -60,7 +60,7 @@ label joice_semana_5_noite:
     $ cam25_foco(0.42, 0.34, z=1.10, t=3.0)
     "{i}[NOME_JOICE] ajeita os joelhos, apoia o caderno neles e começa a riscar. Ela olha para a sala, olha para você. Para o papel, quase nunca.{/i}"
     joice "Não mexe. Tô desenhando a arara. Sua cara tá fazendo a sombra."
-    joice "No claro eu apago tudo. No escuro não dá para ver o erro, então ele fica. Acho que gosto mais assim."
+    joice "No claro eu apago tudo. No escuro não dá pra ver o erro, então ele fica. Acho que eu gosto mais assim."
     $ cam25_sai(1.6)
     "{i}Ela vira o caderno. A sala saiu torta, a vela saiu bonita, e a arara está de visita.{/i}"
     call screen jc_desenho_tela(em_cena=True)

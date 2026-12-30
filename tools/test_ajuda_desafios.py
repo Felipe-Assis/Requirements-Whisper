@@ -28,10 +28,14 @@ class OrientacaoTests(unittest.TestCase):
         self.assertRegex(now, r'(renegoci|nova data)')
         self.assertRegex(now, r'não garante.*viável')
 
-    def test_preferences_reuses_optional_tutorial_screen(self):
-        source = (ROOT / 'game/screens.rpy').read_text(encoding='utf-8-sig')
-        preferences = source[source.index('screen preferences():'):source.index('style pref_label')]
-        self.assertRegex(preferences, r'if renpy.has_screen\("tutorial_rever_botao"\):\s+use (?:expression )?"?tutorial_rever_botao"?')
+    def test_preferences_offers_optional_tutorial(self):
+        source = (ROOT / 'game/scripts/mechanics/menus.rpy').read_text(encoding='utf-8-sig')
+        preferences = source[source.index('screen preferences('):source.index('screen pref_pagina_texto')]
+        self.assertIn('use pref_pagina_salvar', preferences)
+        page = source[source.index('screen pref_pagina_salvar'):source.index('screen pref_exemplo_movimento')]
+        guide = page[page.index('if renpy.has_screen("tutorial_rever_botao"):'):]
+        self.assertIn('sensitive not main_menu', guide)
+        self.assertIn('action Function(tutorial_rever_acao)', guide)
 
     def test_help_never_records_attempt_or_runs_action_even_repeated(self):
         calls = []

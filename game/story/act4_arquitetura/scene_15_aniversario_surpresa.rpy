@@ -13,9 +13,9 @@ label scene_15_aniversario_surpresa:
     "{i}Você percebe que a equipe está querendo organizar algo especial, mas ninguém se prontificou ainda.{/i}"
 
     show developer_requirements thinking at sa_lugar(left_zoom)
-    developer_requirements "Acho que ninguém lembrou de comprar bolo... Se der tempo, dá para improvisar alguma coisa."
+    developer_requirements "Gente, acho que ninguém lembrou do bolo... Se der tempo, dá pra improvisar alguma coisa." id scene_15_aniversario_surpresa_fc3d49d3
     show developer_ai positive at sa_lugar(right_zoom)
-    developer_ai "Se cada um trouxer um docinho, já vira festa! Alguém consegue buscar refrigerante?"
+    developer_ai "Se cada um trouxer um docinho, já vira festa! Quem consegue buscar refrigerante?" id scene_15_aniversario_surpresa_f41995c2
 
     "{i}Você decide ajudar com a surpresa.{/i}"
     menu (tipo="conversa"):
@@ -25,7 +25,7 @@ label scene_15_aniversario_surpresa:
             $ add_friendship_point("developer_requirements", 1)
             play sound "audio/effects/cell_vibration.ogg"
             show developer_quality positive at sa_lugar(center_zoom)
-            developer_quality "Genial, [player_name]! Bolo é o mais importante, todo mundo vai adorar."
+            developer_quality "Genial! O bolo é o principal, todo mundo vai adorar." id scene_15_aniversario_surpresa_80875d3c
             $ inventario.append("bolo")
             hide developer_quality with dissolve
             $ advance_minutes(20)
@@ -55,7 +55,7 @@ label scene_15_aniversario_surpresa:
             $ add_friendship_point("developer_security", 2)
             $ add_friendship_point("developer_project", 1)
             show developer_project confident at sa_lugar(center_zoom)
-            developer_project "Boa! Gestos simples valem muito. Eu topo ajudar a desenhar algo especial."
+            developer_project "Boa. Cartão a pessoa guarda. Eu ajudo a desenhar." id scene_15_aniversario_surpresa_63a0e290
             $ inventario.append("cartão")
             hide developer_project
 
@@ -70,25 +70,25 @@ label scene_15_aniversario_surpresa:
             hide developer_test
         "Providenciar balões e enfeites coloridos.":
             show developer_quality positive at sa_lugar(center_zoom)
-            developer_quality "Adorei a decoração! Vai deixar tudo mais alegre."
+            developer_quality "Ai, adorei! Com balão já fica com cara de festa." id scene_15_aniversario_surpresa_1d070892
             $ add_friendship_point("developer_quality", 1)
             hide developer_quality
         "Preparar uma apresentação de slides com fotos engraçadas da equipe.":
             hide developer_requirements
             show developer_coding positive at sa_lugar(left_zoom)
-            developer_coding "Que nostalgia, [player_name]! Boa ideia para dar boas risadas juntos."
+            developer_coding "Que nostalgia! Boa ideia pra gente dar umas boas risadas juntos." id scene_15_aniversario_surpresa_3e8d94f5
             $ add_friendship_point("developer_coding", 1)
             hide developer_coding
 
     show developer_requirements positive at sa_lugar(left_zoom)
-    developer_requirements "Vai ficar demais! E tudo feito em equipe, do jeitinho que a gente gosta."
+    developer_requirements "Vai ficar demais! E todo mundo ajudou, do jeitinho que a gente gosta." id scene_15_aniversario_surpresa_cfa1e7b2
     hide developer_requirements
 
     # TRANSIÇÃO VISUAL PARA O ESCRITÓRIO DECORADO
     play sound "audio/effects/ambiente_reuniao.ogg"
     scene bg escritorio_interior_festa
     with fade
-    "{i}A sala é fechada rapidinho para montar a surpresa. Cada um colabora: bolo, balões, música e cartões tomam conta do ambiente. O escritório, agora decorado, ganha vida com as cores e a expectativa do grupo.{/i}"
+    "{i}A sala é fechada rapidinho para montar a surpresa. Cada um cuida de uma coisa: bolo, balões, música, cartões. Em pouco tempo, está tudo pronto.{/i}" id scene_15_aniversario_surpresa_cf020e1e
     call scene_15_shiu from _jl_scene_15_shiu
     # A mesa do bolo em primeiro plano e a porta lá no fundo, por onde ele chega.
     scene bg escritorio_festa_bolo
@@ -104,7 +104,7 @@ label scene_15_aniversario_surpresa:
         pause 2.2
     else:
         show developer_security serious at sa_lugar(center_zoom)
-    developer_security "Pessoal, por que está tudo tão quieto por aqui...?"
+    developer_security "Pessoal? Por que tá tudo tão quieto aqui...?" id scene_15_aniversario_surpresa_750c29c5
     play sound "audio/effects/aplausos.ogg"
     "{i}De repente, todos surgem juntos:{/i}"
     $ cg_mostrar("s4")
@@ -114,7 +114,7 @@ label scene_15_aniversario_surpresa:
     show developer_quality positive at sa_lugar(right_zoom2)
     show developer_coding positive at sa_lugar(left_zoom)
     developer_ai "Parabéns, [NOME_DEVELOPER_SECURITY]!"
-    developer_test "Felicidades, muita segurança nos sistemas e alegria na vida!"
+    developer_test "Tudo de bom, cara! E nenhum sistema invadido esse ano!" id scene_15_aniversario_surpresa_65ddeecd
     developer_quality "O checklist de hoje é só felicidade!"
     developer_coding "Hoje ninguém fala de bug, só de brigadeiro!"
 
@@ -126,9 +126,9 @@ label scene_15_aniversario_surpresa:
     show developer_security base_positive at sa_lugar(center_zoom)
     $ cg_retirar()
     $ cam25_foco(0.5, 0.36, 1.20, t=2.5)
-    developer_security "Nossa, gente... Nem sei o que dizer. Vocês são demais!"
+    developer_security "Nossa, gente... Eu nem sei o que dizer. Vocês são demais!" id scene_15_aniversario_surpresa_8258b5e3
     if jl_feitos.get("shiu") == "limpo":
-        developer_security "E eu juro que olhei para dentro e não vi ninguém."
+        developer_security "E eu juro que olhei pra dentro e não vi ninguém."
     elif jl_feitos.get("shiu"):
         developer_security "E eu não vi nada antes da hora. Nada mesmo."
     $ cam25_sai()
@@ -142,17 +142,17 @@ label scene_15_aniversario_surpresa:
         "Desejo sucesso e agradeço pela parceria no projeto.":
             $ add_friendship_point("developer_security", 1)
             show developer_security enthusiastic at sa_lugar(center_zoom)
-            developer_security "Valeu, [player_name]! É uma honra trabalhar contigo."
+            developer_security "Valeu, de verdade. É muito bom trabalhar com você." id scene_15_aniversario_surpresa_71fa9fc7
             hide developer_security
         "Brinco sobre 'testar o bolo' para garantir qualidade.":
             $ add_friendship_point("developer_quality", 1)
             show developer_quality positive at sa_lugar(right_zoom)
-            developer_quality "Hahaha, essa foi boa! Pode confiar que o controle de qualidade aqui é sério."
+            developer_quality "Haha, boa! Pode testar um pedaço grande, que o controle de qualidade aqui é sério." id scene_15_aniversario_surpresa_9a810cff
             hide developer_quality
         "Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe.":
             $ add_friendship_point("developer_ai", 1)
             show developer_ai positive at sa_lugar(left_zoom)
-            developer_ai "Piada digna de deploy em sexta-feira à noite!"
+            developer_ai "Nossa, essa é piada de deploy em sexta à noite!" id scene_15_aniversario_surpresa_0db112cd
             hide developer_ai
 
     "{i}A conversa continua entre copos vazios e farelos na mesa. Alguém pede mais uma foto antes de guardar tudo.{/i}"
@@ -160,15 +160,14 @@ label scene_15_aniversario_surpresa:
     $ flag_festa_seguranca = True
 
     play music music_home_dreamy fadein 1.2
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     scene bg escritorio_noite_bancada
     with fade
-    "{i}No fim do dia, todos se despedem com abraços e sorrisos. Você percebe que celebrar juntos é tão importante quanto entregar bons resultados técnicos.{/i}"
+    "{i}No fim do dia, todos se despedem com abraços.{/i}" id scene_15_aniversario_surpresa_4b7dfeb7
 
     scene expression interior_exploracao_fundo("quarto") as bg
     with fade
-    "{i}Mais tarde, em casa, você repousa após um dia cheio de risadas e desafios.{/i}"
-    "{i}Revê mentalmente os momentos do evento surpresa, as conversas animadas, os olhares de gratidão e o quanto a equipe cresceu junta.{/i}"
+    "{i}Mais tarde, em casa, você larga a mochila na cadeira e senta.{/i}" id scene_15_aniversario_surpresa_b64932b0
     if renpy.showing("bg quarto_noite"):
         scene bg quarto_noite_mesa
         with corte_de_plano
@@ -178,7 +177,6 @@ label scene_15_aniversario_surpresa:
     pause 0.8
     window show
 
-    "{i}Lembra-se também das discussões técnicas, dos debates construtivos e das decisões tomadas em equipe para definir a arquitetura do sistema.{/i}"
     "{i}Fecha o notebook ainda lembrando das risadas.{/i}"
 
     scene black
@@ -187,7 +185,7 @@ label scene_15_aniversario_surpresa:
     pause 1.2
     window show
 
-    "{i}Fim da Semana 4\n\nAprendizado: O trabalho em equipe e a diversidade técnica são a base para a inovação e o sucesso. Saber ouvir, colaborar e celebrar juntos faz toda diferença — no software e na vida.{/i}"
+    "{i}Fim da Semana 4\n\nA equipe escolheu a arquitetura e ainda deu conta da festa do [NOME_DEVELOPER_SECURITY].{/i}" id scene_15_aniversario_surpresa_cbb316fc
 
     return
 
@@ -196,11 +194,11 @@ label scene_15_shiu:
     show developer_quality serious at sa_lugar(left_zoom)
     with dissolve
     $ cam25_foco(0.30, 0.36, 1.10, t=1.6)
-    developer_quality "[NOME_DEVELOPER_SECURITY] volta em dez minutos e ninguém se escondeu. Da porta, a sala inteira aparece."
+    developer_quality "O [NOME_DEVELOPER_SECURITY] volta em dez minutos e ninguém se escondeu! Da porta dá pra ver a sala inteira."
     show developer_coding positive at sa_lugar(right_zoom)
     with dissolve
     $ cam25_sai()
-    developer_coding "Eu seguro ele no corredor. Vou perguntar do teclado novo: rende dez minutos, fácil."
+    developer_coding "Eu seguro ele no corredor. Vou perguntar do teclado novo, isso rende dez minutos, fácil."
     hide developer_coding
     with dissolve
     developer_quality "Me ajuda a esconder todo mundo? Depois a gente olha da porta e do bebedouro pra ver se ele vai enxergar alguém."
@@ -210,7 +208,7 @@ label scene_15_shiu:
             with dissolve
             call jl_shiu_jogo from _jl_scene_15_shiu_jogo
         "Deixar cada um achar o seu canto.":
-            developer_quality "Combinado. Cada um acha um canto e reza para o [NOME_DEVELOPER_AI] não rir."
+            developer_quality "Combinado. Cada um acha um canto e reza pro [NOME_DEVELOPER_AI] não rir."
             hide developer_quality
             with dissolve
     return

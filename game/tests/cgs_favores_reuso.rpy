@@ -67,7 +67,7 @@ testsuite cgs_favores_reuso:
         assert eval not favor_historia_valor("concurso_joice", "resultado")
         pause .2
         screenshot rw_insp.cap("concurso_j3", maior)
-        advance until "Reduzi os recortes"
+        advance until "Reduzi os recortes que mais prendiam"
         assert eval cg_ativa is None
         screenshot rw_insp.cap("concurso_j3_retorno", maior)
 

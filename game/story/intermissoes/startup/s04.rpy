@@ -22,13 +22,13 @@ label im_startup_abertura_4:
 label im_startup_s4_conversar_st_mobile:
     show st_mobile neutral at planos_posicao(left_zoom)
     with dissolve
-    st_mobile "Chega aí. Tô montando o id único da fila. Olha que lindo."
+    st_mobile "Chega aí! Tô montando o id único da fila, olha que lindo."
     "{i}Na tela, cada gasto ganha um código comprido antes de sair do celular.{/i}"
-    st_mobile "É tipo o número do pedido da pizza. Se a pizzaria recebe o pedido 42 duas vezes, ela não faz duas pizzas. Faz uma e fala “já tá saindo”."
-    st_mobile "O servidor vai fazer igual. Mesmo id chegou de novo? Ignora e responde que já tem."
+    st_mobile "É tipo o número do pedido da pizza. Se a pizzaria recebe o pedido 42 duas vezes, ela não faz duas pizzas. Faz uma só e responde “já tá saindo”."
+    st_mobile "O servidor vai fazer igual. Chegou o mesmo id de novo? Ele ignora e responde que já tem."
     show st_mobile thinking at planos_posicao(left_zoom)
     st_mobile "Agora, assunto sério: a playlist da festa. Me dá uma sugestão, que a do Vinícius é só podcast de pitch."
-    st_mobile "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira. Talvez."
+    st_mobile "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira... Talvez."
     "{i}Você sugere uma música. Davi anota no celular de teste, entre dois prints do app.{/i}"
     show st_mobile neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.75, 0.36, 1.09, t=3.0)
@@ -47,20 +47,20 @@ label im_startup_s4_conversar_st_ceo:
     with dissolve
     # A notícia dos mil corre às 15h (st_14): antes disso o contador ainda não virou.
     if game_hour < 15:
-        st_ceo "Você chegou na hora certa! Faltam seis cadastros para mil. Seis!"
-        st_ceo "O post já está pronto, só falta o número virar. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?"
+        st_ceo "Você chegou na hora certa! Faltam seis cadastros pra mil. Seis!"
+        st_ceo "O post já tá pronto, só falta o número virar. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?"
     else:
         st_ceo "Você viu? Mil! Bateu às três em ponto, e eu ainda não parei de olhar o contador."
         st_ceo "O post sai daqui a pouco. Escuta: “Mil estudantes confiam na GranaGo para cuidar do dinheiro!” Forte, né?"
     menu (tipo="conversa"):
         "Ajudo a deixar o texto mais simples.":
             "{i}Você corta a parte da confiança e deixa “mil estudantes se cadastraram na GranaGo”. É isso que o painel conta.{/i}"
-            st_ceo "Mais curto e mais verdadeiro. Detesto quando isso acontece. Fica assim!"
+            st_ceo "Ficou mais curto e mais verdadeiro. Detesto quando isso acontece! Vai assim."
         "Pergunto quantos desses mil voltam a usar.":
             show st_ceo thinking at planos_posicao(right_zoom)
             st_ceo "Mil! ..."
-            st_ceo "Tá, tá. Quantos voltam. Eu sei que a Lorena vai perguntar a mesma coisa daqui a pouco."
-            st_ceo "Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!"
+            st_ceo "Tá, tá, quantos voltam. Eu sei que a Lorena vai me perguntar a mesma coisa daqui a pouco."
+            st_ceo "Segunda a gente olha esse número com calma, prometo. Mas hoje me deixa sorrir!"
     show st_ceo neutral at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.10, t=2.2)
     if game_hour < 15:
@@ -68,7 +68,7 @@ label im_startup_s4_conversar_st_ceo:
         st_ceo "Mil! Bateu! Posta, posta, posta!"
     else:
         "{i}Ele aperta Publicar e levanta os dois braços, como se o post fosse gol.{/i}"
-        st_ceo "Postado! Agora é pizza."
+        st_ceo "Postado! Agora é pizza!"
     hide st_ceo
     with dissolve
     $ cam25_sai(1.0)
@@ -78,19 +78,19 @@ label im_startup_s4_conversar_st_ceo:
 label im_startup_s4_conversar_st_mentora:
     show st_mentora neutral at planos_posicao(left_zoom)
     with dissolve
-    st_mentora "Senta aqui um minuto, antes que o Vinícius me chame de novo pro post."
-    st_mentora "Me conta: como foi negociar com ele na segunda? Por dentro, não o que ficou no documento."
+    st_mentora "Senta aqui um minuto, antes que o Vinícius me chame de novo por causa do post."
+    st_mentora "Como foi negociar com ele na segunda? O que tá no documento eu já sei, eu quero saber o que você achou."
     "{i}Você conta. Tainá escuta e abre o registro do acordo no notebook.{/i}"
     show st_mentora thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.34, 1.10, t=2.2)
     if st_acordo_opcao == "investigar_agora":
-        st_mentora "Investigar agora. O Otávio já marcou a primeira call com a instituição, terça de manhã."
-        st_mentora "E a data nova da 1.0 o Vinícius vai conversar com o fundo. Ele mesmo pediu para ficar com essa parte."
+        st_mentora "Ficou de investigar agora, né? O Otávio já marcou a primeira call com a instituição, terça de manhã."
+        st_mentora "E a data nova da 1.0, o Vinícius vai conversar com o fundo. Foi ele que pediu pra ficar com essa parte."
     else:
-        st_mentora "Base primeiro. E o protótipo do consentimento já tem dono: uma tarde do Davi, na semana que vem."
-        st_mentora "O Vinícius já contou o acordo para o fundo do mesmo jeito que está aqui. Eu conferi."
+        st_mentora "Ficou a base primeiro, né? E o protótipo do consentimento já tem dono: é o Davi, uma tarde, semana que vem."
+        st_mentora "O Vinícius já contou o acordo pro fundo do mesmo jeito que tá aqui. Eu conferi."
     show st_mentora neutral at planos_posicao(left_zoom)
-    st_mentora "Acordo bom é aquele que os dois contam do mesmo jeito uma semana depois."
+    st_mentora "Eu sempre pergunto do acordo uns dias depois. Se os dois ainda contam do mesmo jeito, é porque foi bom."
     st_mentora "Agora bora, que eu preciso tirar três exclamações daquele post."
     hide st_mentora
     with dissolve
@@ -120,15 +120,15 @@ label im_startup_s4_conversar_st_techlead:
     show st_techlead neutral at planos_posicao(right_zoom)
     with dissolve
     "{i}Otávio está na mesinha mais longe da escada, com um espresso e a caneca esmaltada vazia ao lado, só por companhia.{/i}"
-    st_techlead "Vim antes do barulho. Lá em cima já estão testando o som."
-    st_techlead "Minha filha diz que eu sou o único pai que sai de festa para descansar. Ela estuda Física em Niterói. Liga toda sexta para saber se o manjericão sobreviveu."
+    st_techlead "Vim antes do barulho. Lá em cima já tão testando o som."
+    st_techlead "Minha filha diz que eu sou o único pai que sai de festa pra descansar. Ela estuda Física em Niterói, e toda sexta me liga pra saber se o manjericão sobreviveu."
     show st_techlead thinking at planos_posicao(right_zoom)
-    st_techlead "Veja bem: manjericão é igual sistema em produção. Não pode ficar sem água, nem com água demais. E ninguém lembra dele até morrer."
+    st_techlead "Veja bem: manjericão é igual a sistema em produção. Não pode faltar água, nem sobrar. E ninguém lembra dele até morrer."
     if energia_cansaco():
-        st_techlead "E pela sua cara, você também precisa de um modo econômico hoje. Ninguém aqui ganha medalha por ficar até o fim."
+        st_techlead "E, pela sua cara, você também tá precisando ir mais devagar hoje. Ninguém vai te dar medalha por ficar até o fim."
     show st_techlead neutral at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.14, t=1.8, desfoque=3.0)
-    st_techlead "Eu vou à festa, sim. Festa eu frequento como servidor: ligado, mas em modo econômico."
+    st_techlead "Eu vou na festa, sim. Só que eu vou que nem servidor: ligado, mas em modo econômico."
     hide st_techlead
     with dissolve
     $ cam25_sai(1.2)
@@ -142,14 +142,14 @@ label im_startup_s4_conversar_st_estudante:
     show st_estudante retorno at planos_posicao(left_zoom)
     "{i}[NOME_ST_ESTUDANTE] está de moletom lilás e calça de bolsos. O boto-cor-de-rosa continua pendurado na mochila.{/i}"
     with dissolve
-    st_estudante "Égua, olha isso. Metade da república baixou o app hoje. Sete pessoas, numa tarde."
-    st_estudante "Eu mostrei o caderno, mostrei o total, contei do almoço duplicado e disse que vocês estão consertando."
+    st_estudante "Égua, olha isso! Metade da república baixou o app hoje. Sete pessoas, numa tarde só!"
+    st_estudante "Eu mostrei o caderno, mostrei o total, contei do almoço duplicado e falei que vocês tão consertando."
     show st_estudante retorno_thinking at planos_posicao(left_zoom)
-    st_estudante "Agora eu tô com medo. Tipo assim: se duplicar pra elas, eu mudo de república."
+    st_estudante "Agora eu tô com medo. Se duplicar pra elas, eu mudo de república!"
     "{i}Você conta, sem detalhe técnico, que a equipe está montando uma forma de o servidor reconhecer um gasto repetido.{/i}"
     show st_estudante retorno_positive at planos_posicao(left_zoom)
     $ cam25_foco(0.75, 0.36, 1.09, t=3.0)
-    st_estudante "Então eu posso falar que tá chegando? Não vou prometer data. Aprendi com vocês."
+    st_estudante "Então eu posso falar que tá chegando? Data eu não prometo, isso eu aprendi com vocês."
     hide st_estudante
     with dissolve
     $ cam25_sai(1.4)
@@ -171,18 +171,18 @@ label im_startup_s4_observar_bandejao:
     "{i}A quarta é a Rayane, colega de república da Bia. Ela nem abre.{/i}"
     $ npc_encontro_registrar("st_npc_rayane")
     show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at planos_posicao(center_zoom)
-    st_npc_rayane "Eu só abro no dia 10, pra ver quanto tenho. Depois dá medo."
+    st_npc_rayane "Eu só abro no dia 10, pra ver quanto eu tenho. Depois dá medo."
     "{i}A primeira colega concorda com a cabeça. A quinta também: abre quando a bolsa cai, olha o número e some até o mês seguinte.{/i}"
     show st_estudante thinking at planos_posicao(left_zoom)
     with dissolve
     $ cam25_sai(2.6)
-    st_estudante "Égua. Eu achava que todo mundo fazia igual a mim."
+    st_estudante "Nossa... Eu achava que todo mundo fazia igual a mim."
     hide st_estudante
     with dissolve
     show st_qualidade thinking at planos_posicao(right_zoom)
     with dissolve
-    st_qualidade "Anota exatamente como ela falou: “depois dá medo”. Não traduz."
-    st_qualidade "Primeiro: quem instala não é quem usa. Segundo: quem abre uma vez por mês não é quem usa todo dia."
+    st_qualidade "Anota do jeitinho que ela falou: “depois dá medo”. Não traduz."
+    st_qualidade "E repara: uma coisa é quem instala, outra é quem usa. E abrir uma vez por mês também não é usar todo dia."
     hide st_qualidade
     with dissolve
     "{i}No caderno, a conta da mesa fica assim: das cinco colegas, três só abrem no dia da bolsa e duas nunca lançaram nada. Só a Bia lança todo dia.{/i}"
@@ -195,13 +195,13 @@ label im_startup_s4_conversar_st_qualidade:
     with dissolve
     st_qualidade "Oxe, chegou! Senta, que eu tô fechando uma lista."
     "{i}No tablet, uma lista com os nomes de quem mais mandou feedback no beta. A Bia em primeiro, com trinta e uma mensagens.{/i}"
-    st_qualidade "Primeiro: quem mandou mais. Segundo: quem explicou melhor. A Bia ganha nos dois."
+    st_qualidade "Eu contei quem mandou mais e depois fui ver quem explicou melhor. A Bia ganha nos dois."
     show st_qualidade thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.10, t=2.2)
-    st_qualidade "Vou mandar uma mensagem pra cada um, hoje ainda. Gente que escreve pra gente às onze da noite, irritada, e ainda conta o passo a passo."
-    st_qualidade "Quase ninguém agradece a quem reclama direitinho. Hoje eu agradeço."
+    st_qualidade "Hoje ainda eu mando uma mensagem pra cada um. É gente que escreve pra gente às onze da noite, irritada, e ainda conta o passo a passo."
+    st_qualidade "Quase ninguém agradece quem reclama direitinho, né? Pois eu vou agradecer."
     show st_qualidade neutral at planos_posicao(right_zoom)
-    st_qualidade "A da Bia eu escrevo por último. Com calma, que ela merece."
+    st_qualidade "A da Bia eu deixo por último, pra escrever com calma. Ela merece."
     hide st_qualidade
     with dissolve
     $ cam25_sai(1.0)

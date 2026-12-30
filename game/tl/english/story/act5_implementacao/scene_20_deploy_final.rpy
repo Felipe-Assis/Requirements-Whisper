@@ -9,14 +9,14 @@ translate english scene_20_deploy_final_4cc5659b:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:14
 translate english scene_20_deploy_final_ed5d3359:
 
-    # developer_management "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto."
-    developer_management "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto."
+    # developer_management "Parabéns, equipe, tá no ar! Amanhã a gente mostra o resultado pro pessoal do Instituto."
+    developer_management "Parabéns, equipe, tá no ar! Amanhã a gente mostra o resultado pro pessoal do Instituto."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:17
 translate english scene_20_deploy_final_8869f259:
 
-    # developer_quality "Vamos passar pelo checklist final juntos! Documentar cada etapa é tão importante quanto programar."
-    developer_quality "Vamos passar pelo checklist final juntos! Documentar cada etapa é tão importante quanto programar."
+    # developer_quality "Vamos passar pelo checklist final, item por item! E anotando tudo, que depois ninguém lembra o que fez."
+    developer_quality "Vamos passar pelo checklist final, item por item! E anotando tudo, que depois ninguém lembra o que fez."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:24
 translate english scene_20_deploy_final_e1d5b953:
@@ -39,14 +39,14 @@ translate english scene_20_deploy_final_d1dc6727:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:35
 translate english scene_20_deploy_final_a4a3222b:
 
-    # developer_quality "Ótimo! Isso ajuda até quem chegar na equipe depois. Pense em versionamento de documentação, se puder."
-    developer_quality "Ótimo! Isso ajuda até quem chegar na equipe depois. Pense em versionamento de documentação, se puder."
+    # developer_quality "Ótimo! Isso ajuda até quem chegar na equipe depois. Se der, guarda as versões da documentação também."
+    developer_quality "Ótimo! Isso ajuda até quem chegar na equipe depois. Se der, guarda as versões da documentação também."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:39
 translate english scene_20_deploy_final_bddc4166:
 
-    # developer_quality "Cuidado! Documentação espalhada é receita para confusão no futuro — padronize e use um único repositório sempre."
-    developer_quality "Cuidado! Documentação espalhada é receita para confusão no futuro — padronize e use um único repositório sempre."
+    # developer_quality "Ih, cuidado! Documento espalhado vira confusão. Escolhe um lugar só e deixa tudo lá."
+    developer_quality "Ih, cuidado! Documento espalhado vira confusão. Escolhe um lugar só e deixa tudo lá."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:42
 translate english scene_20_deploy_final_73cae3d2:
@@ -57,14 +57,14 @@ translate english scene_20_deploy_final_73cae3d2:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:48
 translate english scene_20_deploy_final_e42716a6:
 
-    # developer_test "Maravilha! Deploy seguro começa em teste bem feito. Não esqueça de olhar a pipeline do CI/CD."
-    developer_test "Maravilha! Deploy seguro começa em teste bem feito. Não esqueça de olhar a pipeline do CI/CD."
+    # developer_test "Maravilha! Com teste bem feito, eu fico bem mais tranquilo no deploy. E a pipeline do CI/CD, já olhou?"
+    developer_test "Maravilha! Com teste bem feito, eu fico bem mais tranquilo no deploy. E a pipeline do CI/CD, já olhou?"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:52
 translate english scene_20_deploy_final_fcdbba09:
 
-    # developer_test "Um teste que falha é um alerta. Anote o que aconteceu, corrija a causa e rode a suíte de novo."
-    developer_test "Um teste que falha é um alerta. Anote o que aconteceu, corrija a causa e rode a suíte de novo."
+    # developer_test "Se o teste falhou, tem coisa ali. Anota o que aconteceu, corrige a causa e roda a suíte de novo."
+    developer_test "Se o teste falhou, tem coisa ali. Anota o que aconteceu, corrige a causa e roda a suíte de novo."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:55
 translate english scene_20_deploy_final_1365706c:
@@ -75,14 +75,14 @@ translate english scene_20_deploy_final_1365706c:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:61
 translate english scene_20_deploy_final_a9c47287:
 
-    # developer_project "Ótimo. Agora testa se consegue restaurar os dados. E repete esse teste de tempos em tempos."
-    developer_project "Ótimo. Agora testa se consegue restaurar os dados. E repete esse teste de tempos em tempos."
+    # developer_project "Ótimo. Agora testa se dá pra restaurar os dados. E repete esse teste de tempos em tempos."
+    developer_project "Ótimo. Agora testa se dá pra restaurar os dados. E repete esse teste de tempos em tempos."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:65
 translate english scene_20_deploy_final_4c7acfa0:
 
-    # developer_project "Nunca deixe para depois! Backup salva projetos e empregos. Documente sempre o hash do backup."
-    developer_project "Nunca deixe para depois! Backup salva projetos e empregos. Documente sempre o hash do backup."
+    # developer_project "Isso não pode ficar pra depois. Backup salva projeto e salva emprego. E anota sempre o hash dele."
+    developer_project "Isso não pode ficar pra depois. Backup salva projeto e salva emprego. E anota sempre o hash dele."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:68
 translate english scene_20_deploy_final_b144b1db:
@@ -93,14 +93,14 @@ translate english scene_20_deploy_final_b144b1db:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:75
 translate english scene_20_deploy_final_6743a943:
 
-    # developer_ai "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
-    developer_ai "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
+    # developer_ai "E aí, quem quer café antes do grande momento? Prometo só falar de IA se for na pausa!"
+    developer_ai "E aí, quem quer café antes do grande momento? Prometo só falar de IA se for na pausa!"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:77
 translate english scene_20_deploy_final_28a54cd7:
 
-    # developer_quality "Café de deploy é tradição! E sempre junto de checklist!"
-    developer_quality "Café de deploy é tradição! E sempre junto de checklist!"
+    # developer_quality "Café de deploy é tradição! E o checklist vem junto!"
+    developer_quality "Café de deploy é tradição! E o checklist vem junto!"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:79
 translate english scene_20_deploy_final_0f569de8:
@@ -123,14 +123,14 @@ translate english scene_20_deploy_final_c3cc995a:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:95
 translate english scene_20_deploy_final_dd92849d:
 
-    # developer_coding "Podemos ir pelo tradicional: servidor próprio, a gente controla tudo, mas depende da nossa manutenção e configuração de segurança."
-    developer_coding "Podemos ir pelo tradicional: servidor próprio, a gente controla tudo, mas depende da nossa manutenção e configuração de segurança."
+    # developer_coding "Dá pra ir pelo tradicional, que é servidor próprio. A gente controla tudo, mas a manutenção e a segurança ficam na nossa mão."
+    developer_coding "Dá pra ir pelo tradicional, que é servidor próprio. A gente controla tudo, mas a manutenção e a segurança ficam na nossa mão."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:96
 translate english scene_20_deploy_final_993011f4:
 
-    # developer_project "Ou alugar uma instância em nuvem. É mais flexível, mas exige cuidado com escalabilidade, custos e configurações automáticas."
-    developer_project "Ou alugar uma instância em nuvem. É mais flexível, mas exige cuidado com escalabilidade, custos e configurações automáticas."
+    # developer_project "Ou alugar uma instância na nuvem. É mais flexível, mas tem que cuidar da escala, do custo e das configurações automáticas."
+    developer_project "Ou alugar uma instância na nuvem. É mais flexível, mas tem que cuidar da escala, do custo e das configurações automáticas."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:98
 translate english scene_20_deploy_final_b2fefcae:
@@ -141,26 +141,26 @@ translate english scene_20_deploy_final_b2fefcae:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:105
 translate english scene_20_deploy_final_4f598485:
 
-    # developer_coding "Gosto! Se bem configurado, é seguro. Só lembre de atualizar tudo sempre, manter firewall e logs ativos."
-    developer_coding "Gosto! Se bem configurado, é seguro. Só lembre de atualizar tudo sempre, manter firewall e logs ativos."
+    # developer_coding "Gosto. Bem configurado, é seguro. Só tem que manter tudo atualizado, com firewall e log ligados."
+    developer_coding "Gosto. Bem configurado, é seguro. Só tem que manter tudo atualizado, com firewall e log ligados."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:109
 translate english scene_20_deploy_final_c137a167:
 
-    # developer_project "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde."
-    developer_project "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde."
+    # developer_project "Boa escolha pra um sistema que vai crescer. Só fica de olho na conta no fim do mês. E escolhe região no Brasil, porque é dado de saúde."
+    developer_project "Boa escolha pra um sistema que vai crescer. Só fica de olho na conta no fim do mês. E escolhe região no Brasil, porque é dado de saúde."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:113
 translate english scene_20_deploy_final_08e9efb6:
 
-    # developer_ai "Amo! Menos dependência, mais agilidade — e menos 'funciona só na minha máquina'! Automatize os secrets e tokens, hein."
-    developer_ai "Amo! Menos dependência, mais agilidade — e menos 'funciona só na minha máquina'! Automatize os secrets e tokens, hein."
+    # developer_ai "Amo! Acabou o 'funciona só na minha máquina'! E automatiza os secrets e os tokens também, hein."
+    developer_ai "Amo! Acabou o 'funciona só na minha máquina'! E automatiza os secrets e os tokens também, hein."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:119
 translate english scene_20_deploy_final_dfb059b2:
 
-    # "{i}O time troca olhares e sorri, sentindo a pressão e a responsabilidade do momento. Hora de unir forças para o grande push final!{/i}"
-    "{i}O time troca olhares e sorri, sentindo a pressão e a responsabilidade do momento. Hora de unir forças para o grande push final!{/i}"
+    # "{i}O time se olha e sorri. Falta pouco.{/i}"
+    "{i}O time se olha e sorri. Falta pouco.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:131
 translate english scene_20_deploy_final_bf019d48:
@@ -171,20 +171,20 @@ translate english scene_20_deploy_final_bf019d48:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:140
 translate english scene_20_deploy_final_c071a2dd:
 
-    # developer_ai "Em equipe vai mais rápido! Já rodando scripts de profiling e análise de heap."
-    developer_ai "Em equipe vai mais rápido! Já rodando scripts de profiling e análise de heap."
+    # developer_ai "Em três vai mais rápido! Já botei o profiling pra rodar e tô olhando o heap."
+    developer_ai "Em três vai mais rápido! Já botei o profiling pra rodar e tô olhando o heap."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:146
 translate english scene_20_deploy_final_a13ada31:
 
-    # developer_project "Localizei uma query lenta, otimizando agora. Valeu pela parceria!"
-    developer_project "Localizei uma query lenta, otimizando agora. Valeu pela parceria!"
+    # developer_project "Achei uma query lenta, tô otimizando agora. Valeu pela ajuda."
+    developer_project "Achei uma query lenta, tô otimizando agora. Valeu pela ajuda."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:151
 translate english scene_20_deploy_final_a7d41de1:
 
-    # developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão de entrega."
-    developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão de entrega."
+    # developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão, tá?"
+    developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão, tá?"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:154
 translate english scene_20_deploy_final_9fcc3b35:
@@ -201,32 +201,26 @@ translate english scene_20_deploy_final_47662cc5:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:165
 translate english scene_20_deploy_final_4ac0fcac:
 
-    # developer_test "Bugs não tiveram vez! Orgulho do time."
-    developer_test "Bugs não tiveram vez! Orgulho do time."
+    # developer_test "Hoje os bugs perderam! Que orgulho desse time!"
+    developer_test "Hoje os bugs perderam! Que orgulho desse time!"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:166
 translate english scene_20_deploy_final_0e8bd818:
 
-    # developer_ai "Vamos comemorar! Pizza hoje é por minha conta — mas só depois de um último backup!"
-    developer_ai "Vamos comemorar! Pizza hoje é por minha conta — mas só depois de um último backup!"
+    # developer_ai "Bora comemorar! A pizza hoje é por minha conta. Mas só depois de um último backup!"
+    developer_ai "Bora comemorar! A pizza hoje é por minha conta. Mas só depois de um último backup!"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:176
 translate english scene_20_deploy_final_bc533e92:
 
-    # "{i}Ao cair da noite, a equipe celebra. Você sente orgulho do caminho, das amizades e da carreira que começa a construir.{/i}"
-    "{i}Ao cair da noite, a equipe celebra. Você sente orgulho do caminho, das amizades e da carreira que começa a construir.{/i}"
-
-# game/story/act5_implementacao/scene_20_deploy_final.rpy:177
-translate english scene_20_deploy_final_541e13a8:
-
-    # "{i}Relembra cada desafio, cada sprint, cada conceito, cada apoio dos colegas e até os bugs superados com bom humor.{/i}"
-    "{i}Relembra cada desafio, cada sprint, cada conceito, cada apoio dos colegas e até os bugs superados com bom humor.{/i}"
+    # "{i}À noite, a equipe comemora com a pizza que o [NOME_DEVELOPER_AI] prometeu.{/i}"
+    "{i}À noite, a equipe comemora com a pizza que o [NOME_DEVELOPER_AI] prometeu.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:178
 translate english scene_20_deploy_final_b4708ea6:
 
-    # "{i}O projeto está online, mas a avaliação final ainda está por vir...{/i}"
-    "{i}O projeto está online, mas a avaliação final ainda está por vir...{/i}"
+    # "{i}Amanhã tem a apresentação para o pessoal do Instituto.{/i}"
+    "{i}Amanhã tem a apresentação para o pessoal do Instituto.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:184
 translate english strings:

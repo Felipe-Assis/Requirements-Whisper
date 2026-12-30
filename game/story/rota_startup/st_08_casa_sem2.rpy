@@ -4,7 +4,7 @@
 label st_08_casa_sem2:
     $ set_available("all")
     if im_retorno_apresentado(2):
-        $ time_at_least(19, 0)
+        $ time_at_least(19, 10)
         play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
         with (fade if im_animacoes_ligadas() else None)
@@ -66,7 +66,7 @@ label st_08_casa_sem2:
         "{i}Você confere a anotação da semana passada e responde: sábado, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
     else:
         "{i}Você confere a anotação da semana passada e responde: sexta, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
-    st_techlead "(mensagem) Perfeito. Com horário, um bug deixa de ser fantasma. Vou cruzar com os registros e te chamo quando tiver uma resposta."
+    st_techlead "(mensagem) Perfeito. Com o horário eu já sei onde procurar. Vou cruzar com os registros e te chamo quando tiver uma resposta."
     $ add_friendship_point("st_techlead", 1)
     hide st_techlead
     with dissolve
@@ -87,12 +87,15 @@ label st_08_casa_sem2:
     "{i}Você fecha o notebook. Na última página, uma frase escrita à mão: \"Perguntar pela última vez em que aconteceu.\"{/i}"
 
     scene black
+    show ultima_imagem st_2
     with fade
 
     window hide
     pause 1.0
     window show
 
-    "{i}Fim da Semana 2\n\nPergunte pela última vez em que aconteceu. Adjetivo vira tarefa; conflito vira objetivo comum.{/i}"
+    "{i}Fim da Semana 2\n\nA [NOME_ST_ESTUDANTE] lança tudo no app e confere no caderno. Toda noite.{/i}"
+    hide ultima_imagem
+    with dissolve
 
     return

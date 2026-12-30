@@ -83,7 +83,7 @@ testsuite corpos_favores_isolamento:
         $ rw_pv_label, rw_pv_etapa, rw_pv_poi = "favor_historia_jantar", "retorno", "favor_republica_cozinha"
         $ favor_escolher("jantar", "cardapio", "partes")
         run Jump("rw_pv_chamar")
-        advance until "Dessa vez vou perguntar antes de contar gente."
+        advance until "Dessa vez eu vou perguntar antes de sair contando gente."
         run FileSave("alternativa", page="corpos", confirm=False)
         advance until "Confirmar o que cada um traz"
         assert eval renpy.get_attributes("favor_guto") == ("alternativo_explicando",)

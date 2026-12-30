@@ -65,13 +65,13 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_convite` · linha 205 | Aceitar este favor | `favor_iniciar(favor_id)`; `favor_escolher(favor_id, "convite", "aceito")`; `return True` |
-| `favor_historia_convite` · linha 210 | Conferir a agenda e decidir depois | `favor_escolher(favor_id, "convite", "adiado")`; `return False` |
-| `favor_historia_convite` · linha 214 | Recusar este favor | `favor_escolher(favor_id, "convite", "recusado")`; `return False` |
-| `favor_historia_presente` · linha 222 | Aceitar a lembrança | `favor_entregar(favor_id, item_id)`; `favor_escolher(favor_id, "presente_" + item_id, True)` |
-| `favor_historia_presente` · linha 225 | Agradecer e deixar com quem ofereceu | `favor_escolher(favor_id, "presente_" + item_id, False)` |
-| `favor_historia_acesso` · linha 233 | Quero ver se dá pra marcar a visita | `favor_escolher(favor_id, "acesso", True)` |
-| `favor_historia_acesso` · linha 236 | Prefiro ficar com o encontro de hoje | `favor_escolher(favor_id, "acesso", False)` |
+| `favor_historia_convite` · linha 206 | Aceitar este favor: [fh_convite!t] | `favor_iniciar(favor_id)`; `favor_escolher(favor_id, "convite", "aceito")`; `return True` |
+| `favor_historia_convite` · linha 211 | Conferir a agenda e decidir depois | `favor_escolher(favor_id, "convite", "adiado")`; `return False` |
+| `favor_historia_convite` · linha 215 | Recusar este favor | `favor_escolher(favor_id, "convite", "recusado")`; `return False` |
+| `favor_historia_presente` · linha 223 | Aceitar a lembrança | `favor_entregar(favor_id, item_id)`; `favor_escolher(favor_id, "presente_" + item_id, True)` |
+| `favor_historia_presente` · linha 226 | Agradecer e deixar com quem ofereceu | `favor_escolher(favor_id, "presente_" + item_id, False)` |
+| `favor_historia_acesso` · linha 234 | Quero ver se dá pra marcar a visita | `favor_escolher(favor_id, "acesso", True)` |
+| `favor_historia_acesso` · linha 237 | Prefiro ficar com o encontro de hoje | `favor_escolher(favor_id, "acesso", False)` |
 
 </details>
 
@@ -123,7 +123,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | Linha | Recurso ou chamada |
 |---|---|
 | 202 | `$ rw_audio_direct("atividade")` |
-| 208 | `$ rw_audio_direct("atividade")` |
+| 209 | `$ rw_audio_direct("atividade")` |
 
 </details>
 

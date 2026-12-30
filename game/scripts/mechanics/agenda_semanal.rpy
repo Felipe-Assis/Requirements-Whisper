@@ -201,7 +201,7 @@ label agenda_noite(semana, noite, mesmo_dia=False):
     $ renpy.dynamic("agenda_desl")
     if persistent.im_pular:
         if not mesmo_dia:
-            $ set_time(18, 30)
+            $ set_time(*_im_hm(AGENDA_INICIO))
         else:
             $ agenda_desl = agenda_saida()
             if agenda_desl is not None:
@@ -216,7 +216,7 @@ label agenda_noite(semana, noite, mesmo_dia=False):
     $ agenda_musica = renpy.music.get_playing()
     $ renpy.say(None, __("{dia} · semana {n}\nNoite no campus").format(dia=agenda_dia, n=semana))
     if not mesmo_dia:
-        $ set_time(18, 30)
+        $ set_time(*_im_hm(AGENDA_INICIO))
     else:
         $ agenda_desl = agenda_saida()
         if agenda_desl is not None:

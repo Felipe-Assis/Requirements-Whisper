@@ -1,10 +1,10 @@
 label scene_4_retorno_casa:
     # Tempo livre da semana 1 (16h-18h), antes da volta para casa.
     call im_intermissao(1) from _im_saude_s1
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     $ set_available('all')
     if im_retorno_apresentado(1):
-        "{i}As luzes da cidade ainda estão na memória enquanto você relembra o primeiro dia no escritório.{/i}"
+        "{i}O caminho para casa passa rápido, com o primeiro dia no escritório ainda na cabeça.{/i}"
     else:
         # Transição: ônibus/cidade à noite
         play music music_streets_focused fadein 1.8
@@ -76,7 +76,7 @@ label scene_4_retorno_casa:
     show npc_roommate mesa at cozinha_mesa_rafa
     with corte_de_plano
     $ cam25_foco(0.55, 0.34, 1.16)
-    npc_roommate "E aí, [player_name]! Sobreviveu ao primeiro dia? Se precisar de dicas sobre transporte ou comida barata perto da empresa, só perguntar!"
+    npc_roommate "E aí, sobreviveu ao primeiro dia? Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!" id scene_4_retorno_casa_d48278f8
     call convivencia_trocar_contato("npc_roommate")
     $ cam25_sai()
     hide npc_roommate
@@ -87,24 +87,19 @@ label scene_4_retorno_casa:
     $ advance_minutes(5)
 
     "{i}Já na cama, você pega o celular novamente e faz uma pequena anotação para não esquecer:{/i}"
-    "Hoje percebi como a teoria sobre metodologias ágeis vista na faculdade realmente faz sentido no mundo real."
-    "A colaboração da equipe e a comunicação constante foram essenciais para entender como o trabalho flui na prática."
+    "Hoje a equipe me mostrou o caminho inteiro do projeto, da conversa com os usuários até pôr no ar." id scene_4_retorno_casa_a8c8b07c
 
     # Reflexão do jogador (monólogo)
-    "Talvez amanhã eu tente interagir mais com a equipe e observar melhor como cada um contribui para o projeto..."
+    "Amanhã eu quero conversar com mais gente da equipe." id scene_4_retorno_casa_6de06bb4
     "Por agora, é hora de descansar."
     $ advance_minutes(10)
 
     stop music fadeout 1.5
     scene black
+    show ultima_imagem sa_1
     with fade
-    "Fim da Semana 1"
-
-    window hide
-    pause 1.0
-    window show
-
-    # Reflexão acadêmica
-    "Aprendizado da semana: Metodologias ágeis não são só um tema de prova. São parte do dia a dia do desenvolvimento de software e fazem toda diferença para a equipe."
+    "Fim da Semana 1\n\nO roteiro da entrevista ainda está em branco." id scene_4_retorno_casa_6320f3ac
+    hide ultima_imagem
+    with dissolve
 
     return

@@ -493,7 +493,7 @@ testsuite pagina_joice:
     testcase salvar_carregar_e_desfazer:
         parameter caso = [
             ("preparar", 19, "Trouxe três folhas", "campus_sala_noite", ("joice",)),
-            ("catalogo", 15, "Está no ar! Mandei", "cafe_esquina_tarde", ("joice", "joice_movel")),
+            ("catalogo", 15, "Tá no ar! Mandei", "cafe_esquina_tarde", ("joice", "joice_movel")),
             ("cor", 19, "Sabe o que um conhecido", "joice_escrivaninha_noite", ("joice", "versoes_tela")),
             ("painel", 15, "Antes de tudo", "laboratorio_monitor", ("joice", "versoes_tela")),
             ("robo", 15, "Pensei num rob", "joice_escrivaninha_tarde", ("joice", "versoes_tela")),

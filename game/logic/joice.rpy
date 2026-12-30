@@ -59,8 +59,7 @@ init python:
             saida["motivo"] = (_("Visita somente com convite e na ocasião combinada") if poi["id"] == "joice_casa"
                                else _("Joice está em outro lugar nesta ocasião"))
         elif poi["id"] == "joice_casa":
-            hora = getattr(store, "game_hour", 15)
-            luz = ("chuva_noite" if hora >= 18 or hora < 6 else "chuva") if semana == 5 else ("noite" if hora >= 18 or hora < 6 else "dia" if hora < 12 else "tarde")
+            luz = ("chuva_noite" if time_period() == "noite" else "chuva") if semana == 5 else {"noite": "noite", "manha": "dia", "tarde": "tarde"}[time_period()]
             saida["bg"] = "joice_casa_" + luz
         return saida
 
