@@ -28,7 +28,7 @@
     "co_dev": {"nome": "Kauã", "fonte": "game/data/character_names.rpy:51", "papel": "Implementa mudanças e leva evidências a Ingrid (433)", "voz": "Vai do número preciso ao desabafo curto (440)", "visual": "escuro preso,morena,verde/jeans", "oculos": false, "altura": 97, "arte": ["game/data/characters.rpy:231", "game/data/figurinos_integracao.rpy:27"], "idade": "26 anos (referência visual)", "ref": "docs/rotas/corporativo-assets.json:39"},
     "co_qualidade": {"nome": "Ingrid", "fonte": "game/data/character_names.rpy:52", "papel": "Confere permissões e histórico do Compasso com Kauã (448)", "voz": "Enumera casos com verbos diretos (455)", "visual": "platinado curto,clara,xadrez/colete", "oculos": false, "altura": 97, "arte": ["game/data/characters.rpy:242", "game/data/figurinos_integracao.rpy:28"], "idade": "34 anos (referência visual)", "ref": "docs/rotas/corporativo-assets.json:51"},
     "co_supervisora": {"nome": "Rosângela", "fonte": "game/data/character_names.rpy:53", "papel": "Supervisiona o atendimento (463)", "voz": "Conta abas, pessoas e ligações (470)", "visual": "castanho ondulado,morena,verde/vinho", "oculos": false, "altura": 97, "arte": ["game/data/characters.rpy:252", "game/data/figurinos_integracao.rpy:29"], "idade": "54 anos (referência visual)", "ref": "docs/rotas/corporativo-assets.json:62"},
-    "co_solicitante": {"nome": "Edson", "fonte": "game/data/character_names.rpy:54", "papel": "Solicitante que acompanha a VPN pelo celular e cobra retorno de Rosângela (478)", "voz": "Fala em primeira pessoa, exemplo curto e cobrança educada (485)", "visual": "curto escuro,escura,colete laranja", "oculos": false, "altura": 100, "arte": ["game/data/characters.rpy:263", "game/images/characters/co_solicitante/campo.png"], "idade": "42 anos (referência visual)", "ref": "docs/rotas/corporativo-assets.json:73"},
+    "co_solicitante": {"nome": "Edson", "fonte": "game/data/character_names.rpy:54", "papel": "Solicitante que acompanha a VPN pelo celular e cobra retorno de Rosângela (478)", "voz": "Fala em primeira pessoa, exemplo curto e cobrança educada (485)", "visual": "curto escuro,escura,colete laranja", "oculos": false, "altura": 100, "arte": ["game/data/characters.rpy:263"], "idade": "42 anos (referência visual)", "ref": "docs/rotas/corporativo-assets.json:73"},
     "joice": {"nome": "Joice", "fonte": "game/data/joice.rpy:2", "papel": "Amiga de [player_name] nas três rotas (252)", "voz": "Repara primeiro num detalhe do desenho ou da mesa (260)", "visual": "preto cacheado longo,morena,marrom e jeans", "oculos": false, "altura": 99, "arte": ["game/data/cenarios_joice.rpy:36", "game/data/joice.rpy:62"], "idade": 29, "ref": "docs/personagens.md:14", "roupas": ["campus", "passeio", "casa", "campus", "chuva", "casa", "passeio", "celebracao"], "agenda": "game/data/joice.rpy:10"},
     "npc_roommate": {"nome": "Rafa", "fonte": "game/data/character_names.rpy:21", "papel": "Divide a casa com [player_name] (237)", "voz": "Provoca com carinho antes de oferecer ajuda (244)", "visual": "preto ondulado,morena,pijama/moletom", "oculos": false, "altura": 100, "arte": ["game/data/characters.rpy:31", "game/images/evolucao/figurinos/npc_roommate_retorno.png"]},
     "favor_lia": {"nome": "Lia", "fonte": "game/data/favores_historias.rpy:10", "papel": "Organiza a cozinha e descobre o que Guto prometeu aos convidados (567)", "voz": "Perguntas curtas, humor afiado (575)", "visual": "trança castanha,morena,avental/terracota", "oculos": false, "altura": 97, "arte": ["game/data/favores_corpos.rpy:33", "game/data/favores_corpos.rpy:36"]},
@@ -48,7 +48,6 @@
     "copa_tomas": {"nome": "Tomás Azevedo", "fonte": "game/data/campeonato.rpy:2", "papel": "Organiza reserva e horários do campeonato com Danilo e Renato (718)", "voz": "Faz a conta em voz alta (725)", "visual": "ruivo cacheado,clara,azul/amarelo", "oculos": false, "altura": 97, "arte": ["game/images/characters/copa_tomas/a_aberto.png", "game/images/characters/copa_tomas/b_banco.png"]},
     "copa_danilo": {"nome": "Danilo Moura", "fonte": "game/data/campeonato.rpy:3", "papel": "Lida com inscrições e pagamento das camisas (733)", "voz": "Direto, ironia leve antes da cobrança (740)", "visual": "crespo curto,escura,vinho 23/regata", "oculos": false, "altura": 98, "arte": ["game/data/characters.rpy:302", "game/images/characters/copa_danilo/a_escuta.png"]},
     "copa_renato": {"nome": "Renato Nakamura", "fonte": "game/data/campeonato.rpy:4", "papel": "Confere datas, tabela e desempates do torneio com Tomás (748)", "voz": "Narra o que acontece como se fosse transmissão de jogo (755)", "visual": "preto curto,clara,verde/azul", "oculos": true, "altura": 99, "arte": ["game/images/characters/copa_renato/a_anotando.png", "game/images/characters/copa_renato/b_celular.png"]},
-    "Colega da optativa": {"nome": "Colega da optativa", "fonte": "docs/personagens.md:506", "papel": "Estuda com [player_name] e perdeu a explicação (508)", "voz": "Pergunta curta, graça sobre a própria letra (514)"},
     "Neusa": {"nome": "Neusa", "fonte": "docs/personagens.md:761", "papel": "Atende chamados e precisa dos modelos de impressora (763)", "voz": "Enumera itens e corta a lista com uma pergunta (770)", "idade": "perto de 60", "ref": "docs/evolucao-2026-12-28/decisoes.md:131"},
     "Supervisor da noite": {"nome": "Supervisor da noite", "fonte": "docs/personagens.md:776", "papel": "Representa o turno que vai usar o Compasso de madrugada (778)", "voz": "Confirma o interlocutor, depois cobra (785)"},
     "Paciente": {"nome": "Paciente", "fonte": "docs/personagens.md:791", "papel": "Rótulo de atendimento (793)", "voz": "Frases curtas, respeitosas (800)"},
@@ -59,7 +58,8 @@
     "[player_name]": {"nome": "[player_name]", "fonte": "docs/personagens.md:863", "papel": "Pessoa que faz o estágio na rota escolhida (865)", "voz": "A escolha define o grau de assertividade (872)"},
     "Narração": {"nome": "Narração", "fonte": "docs/personagens.md:878", "papel": "Acompanha [player_name] em segunda pessoa e situa movimentos entre as falas (880)", "voz": "Observação breve e visível (887)"},
     "Caio": {"nome": "Caio", "fonte": "docs/personagens.md:893", "papel": "Cliente do protótipo do portfólio (895)", "voz": "Imperativos curtos, urgência e insistência (901)"},
-    "Robô da loja": {"nome": "Robô da loja", "fonte": "docs/personagens.md:907", "papel": "Atende clientes no protótipo de Joice (909)", "voz": "Consulta o pedido, informa o que sabe e pede ajuda a Joice (915)"}
+    "Robô da loja": {"nome": "Robô da loja", "fonte": "docs/personagens.md:907", "papel": "Atende clientes no protótipo de Joice (909)", "voz": "Consulta o pedido, informa o que sabe e pede ajuda a Joice (915)"},
+    "favor_colega": {"nome": "Colega da optativa", "fonte": "game/data/cenarios_g1.rpy:92", "papel": "Estuda com [player_name] e perdeu a explicação (508)", "voz": "Pergunta curta, graça sobre a própria letra (514)"}
   },
   "ficha": "docs/personagens.md (linhas entre parênteses em papel e voz)",
   "lugares": {
@@ -191,13 +191,43 @@
     "LA-01": {"nome": "Biscoito", "centavos": 700, "fonte": "game/data/fases_startup.rpy:9"},
     "LA-02": {"nome": "Biscoito", "centavos": 700, "fonte": "game/data/fases_startup.rpy:10"},
     "BA-01": {"nome": "Bandejão", "centavos": 450, "fonte": "game/data/fases_startup.rpy:13"},
-    "ON-01": {"nome": "Ônibus", "centavos": 430, "fonte": "game/data/fases_startup.rpy:14"}
+    "ON-01": {"nome": "Ônibus", "centavos": 430, "fonte": "game/data/fases_startup.rpy:14"},
+    "ME-01": {"nome": "Mercado", "centavos": 6200, "fonte": "game/data/fases_startup.rpy:18"},
+    "GA-01": {"nome": "Gás", "centavos": 3800, "fonte": "game/data/fases_startup.rpy:19"}
   },
   "numeros": {
     "telefones": {"valor": 212, "fonte": "game/logic/mj_celular.rpy:235"},
     "RN-07": {"horas": 72, "fonte": "game/logic/oficina_farol.rpy:21"},
     "visto de Ingrid": {"hora": "23h12", "fonte": "docs/evolucao-2026-12-28/decisoes.md:131"},
     "liberação": {"fracao": "1 a cada 10", "fonte": "docs/evolucao-2026-12-28/decisoes.md:40"},
-    "exclusão": {"id": "AL-18", "antes": 100, "depois": 80, "fonte": "game/story/rota_startup/st_16_codificacao.rpy:87"}
+    "exclusão": {"id": "AL-18", "antes": 100, "depois": 80, "fonte": "game/story/rota_startup/st_16_codificacao.rpy:87"},
+    "SGC em uso": {"valor": 2008, "fonte": "game/scripts/mechanics/portal_vagas.rpy:81"},
+    "descrições": {"valor": 200000, "fonte": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:64"},
+    "rejeições com risco previsto": {"valor": "0,4%", "fonte": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:76"},
+    "rejeições sem risco previsto": {"valor": "3,1%", "fonte": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:82"},
+    "ativação": {"valor": "03:52", "fonte": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:195"},
+    "registro": {"valor": "04:15", "fonte": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:206"},
+    "senhas do portal": {"valor": "Rafa e mais 41", "fonte": "game/story/interiores/rede.rpy:84"},
+    "relatório do Norte": {"valor": "73 h aparentes", "fonte": "game/story/rota_corporativo/co_16_codificacao.rpy:92"}
+  },
+  "icones": {
+    "papo": {"nome": "Papo", "icone": "balao", "cor": "#2f6f8f", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:23"},
+    "contatos": {"nome": "Contatos", "icone": "pessoa", "cor": "#4a5a6a", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:24"},
+    "ligacoes": {"nome": "Ligações", "icone": "fone", "cor": "#4a5a6a", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:25"},
+    "mapa": {"nome": "Mapa", "icone": "mapa", "cor": "#3c6f4a", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:26"},
+    "agenda": {"nome": "Agenda", "icone": "agenda", "cor": "#b4532f", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:27"},
+    "fotos": {"nome": "Fotos", "icone": "foto", "cor": "#8a3f6d", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:28"},
+    "notas": {"nome": "Notas", "icone": "nota", "cor": "#a07a1f", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:29"},
+    "vagas": {"nome": "Vagas", "icone": "prancheta", "cor": "#5d6e64", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:30"},
+    "granago": {"nome": "GranaGo", "icone": "images/brands/granago_icon.png", "cor": "#ffffff", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:31"},
+    "byebyefumo": {"nome": "ByeByeFumo", "icone": "images/brands/byebyefumo_icon.png", "cor": "#ffffff", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:32"},
+    "compasso": {"nome": "Compasso", "icone": "images/brands/compasso_icon.png", "cor": "#ffffff", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:33"},
+    "wiki": {"nome": "Wiki", "icone": "livro", "cor": "#e9e4d8", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:34"},
+    "copa": {"nome": "Copa", "icone": "medalha", "cor": "#1d5b37", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:35"},
+    "joice": {"nome": "Joice", "icone": "coracao", "cor": "#a8693a", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:36"},
+    "joguinhos": {"nome": "Joguinhos", "icone": "images/evolucao/joguinhos/comum/icone-louca@2.webp", "cor": "#ff6b57", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:37"},
+    "contas": {"nome": "Contas", "icone": "cesta", "cor": "#6d7f86", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:38"},
+    "portal": {"nome": "Portal", "icone": "livro", "cor": "#274b73", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:39"},
+    "tocador": {"nome": "Tocador", "icone": "som", "cor": "#2b2140", "fonte": "9e381ea7:game/scripts/mechanics/celular_home.rpy:40"}
   }
 }

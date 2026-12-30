@@ -15,7 +15,8 @@ LUGARES = FATOS["lugares"]
 IDS = FATOS["chamados"].keys() | FATOS["gastos"].keys()
 MIDIA = re.compile(r"""["']((?:images|gui|audio)/[\w .()/-]+\.(?:webp|png|jpg|svg|ogg|mp3|wav|opus))["']""")
 NOMES = re.compile(r'\[NOME_(\w+)\b')
-NUMEROS = re.compile(r'\b(?:48\d{3}|(?:AL|LI|TR|CA|LA|BA|ON)-\d+)\b')
+PREFIXOS = "|".join(sorted({k.split("-")[0] for k in FATOS["gastos"]}))
+NUMEROS = re.compile(rf'\b(?:48\d{{3}}|(?:{PREFIXOS})-\d+)\b')
 PRODUTOS = {p["nome"] for p in FATOS["produtos"].values()}
 LOCAL = re.compile(r'\b(?:Praça das|República das|Torre do Grupo|Parque do|Orla de|Mercado das|'
                    r'Cineclube do|Academia Passo|Centro Comunitário) [A-ZÁÉÍÓÚÂÊÔÃÕÇ]\w+')
@@ -82,8 +83,14 @@ def conferir(arquivo, texto, fundos=(), sons=()):
             if m[2] != esperado:
                 yield i, "nome", f"{m[2]} em vez de {esperado}"
         m = re.match(r'((?:st|co|developer|doutora|saude_npc|favor|copa)_\w+) "', t)
-        if m and m[1] not in PESSOAS and m[1] != "favor_colega":
+        if m and m[1] not in PESSOAS:
             yield i, "nome", m[1]
+        if arquivo.endswith("celular_home.rpy"):
+            m = re.match(r'"(\w+)": \(_\("([^"]+)"\), "([^"]+)", "(#[0-9a-fA-F]+)"', t)
+            if m and m[1] in FATOS["icones"]:
+                ficha = FATOS["icones"][m[1]]
+                if (m[2], m[3], m[4].lower()) != (ficha["nome"], ficha["icone"], ficha["cor"]):
+                    yield i, "app", f"nome, ícone ou cor de {m[1]} diverge de {ficha['fonte']}"
         for trecho in re.findall(r'"([^"]*)"', t):
             for produto in re.findall(r'\b(?:Grana[A-Z]\w*|ByeBye\w+|Compas[so]\w*)\b', trecho):
                 if produto not in PRODUTOS:
@@ -105,6 +112,9 @@ def conferir(arquivo, texto, fundos=(), sons=()):
             m = re.search(r'\b(\d{3}) pessoas', t)
         if m and int(m[1]) != FATOS["numeros"]["telefones"]["valor"]:
             yield i, "telefones", m[0]
+        if arquivo.endswith("st_18_lancamento.rpy") and t.startswith('"{i}'):
+            if re.search(r'Na terça.*exclusão nova chega à metade', t):
+                yield i, "liberacao", "J01 mantém 1 a cada 10 até o plantão de quarta"
         m = re.match(r'"(\w+)": \{"nome": _\("([^"]+)"', t)
         if m and '"pos":' not in t and m[1] in LUGARES and m[2] != LUGARES[m[1]]["nome"]:
             yield i, "lugar", f"{m[1]} aparece como {m[2]}"

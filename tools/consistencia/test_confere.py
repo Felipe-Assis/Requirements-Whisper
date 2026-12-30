@@ -25,6 +25,14 @@ class ErrosPlantados(unittest.TestCase):
         self.comparar("produto", '"GranaGo"', '"GranaGoo"')
         self.comparar("nome", 'st_mobile "Oi"', 'st_moblie "Oi"')
 
+    def test_celular(self):
+        app = '"papo": (_("Papo"), "balao", "#2f6f8f"),'
+        self.comparar("app", app, app.replace("balao", "fone"), "celular_home.rpy")
+
+    def test_liberacao(self):
+        self.comparar("liberacao", '"{i}Na terça, uma pessoa em dez ainda vê a exclusão."',
+                       '"{i}Na terça, a exclusão nova chega à metade."', "st_18_lancamento.rpy")
+
     def test_semana(self):
         linha = '1: {"dia": _("Sexta"), "inicio": (15, 0), "bloco": 120}'
         self.comparar("agenda", linha, linha.replace("Sexta", "Quinta"),
