@@ -1,5 +1,5 @@
 # Papel claro para o chamado; navegação e foco seguem o notebook.
-screen co_farol_chamado(registro, visao, tam):
+screen co_farol_chamado(registro, visao, tam, novidade=None):
     frame:
         style "compasso_documento"
         vbox:
@@ -15,12 +15,27 @@ screen co_farol_chamado(registro, visao, tam):
             else:
                 text _("A nota interna não faz parte da consulta pública.") style "compasso_meta" size (tam - 3)
             text _("Histórico do chamado") style "compasso_texto" size tam bold True
-            for evento in registro["historico"]:
+            if novidade:
+                $ antes, depois = novidade
+                if antes == depois:
+                    text _("Nada entrou no histórico nesta tentativa.") style "compasso_texto" size tam
+                else:
+                    text _("[antes] → [depois] entradas"):
+                        id "co_farol_entradas"
+                        style "compasso_titulo"
+                        size (tam + 4)
+                        alt _("O histórico foi de [antes] para [depois] entradas.")
+            for i, evento in enumerate(registro["historico"]):
                 hbox:
                     spacing 14
                     add Solid("#a85532") xysize (4, tam)
                     vbox:
                         spacing 6
+                        if novidade and i >= novidade[0]:
+                            hbox:
+                                spacing 10
+                                add rw_icone("mais", "#a85532", tam - 4, yalign=0.5)
+                                text _("Nova nesta tentativa") style "compasso_titulo" size (tam - 2)
                         text (evento["autor"] + ": " + evento["evento"]) style "compasso_meta" size (tam - 3)
                         if "motivo" in evento:
                             $ motivo_literal = evento["motivo"]
@@ -59,25 +74,17 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
         vbox:
             spacing 14
             hbox:
-                spacing 24
-                text _("Compasso · bancada do Grupo Vértice") style "nb_titulo" xsize 1110
-                textbutton _("Revisar entrega"):
-                    style "compasso_botao"
-                    text_size tam
-                    action Show("projeto_painel", rota="corporativo", publicar=True)
-                    id "co_farol_entrega"
-                textbutton _("Ideias da aula"):
-                    style "compasso_botao"
-                    text_size 24
-                    id "co_farol_universidade"
-                    action Show("universidade_apoio", rota="corporativo")
-            text _("Amostra fictícia do SGC. A janela de produção e a RFC seguem no roteiro.") style "nb_dica" size (tam - 4)
+                xfill True
+                text _("Compasso · bancada do Grupo Vértice") style "nb_titulo"
+                text _("Amostra fictícia do SGC") style "nb_dica" size (tam - 4) align (1.0, 0.5)
+            $ passos, passo_atual = co_farol_passos(etapa)
+            use painel_passos(passos, passo_atual, tam - 2)
             hbox:
                 spacing 24
                 frame:
                     style "nb_cartao"
                     xsize 570
-                    ysize 750
+                    ysize 725
                     padding (20, 18)
                     vbox:
                         spacing 10
@@ -96,6 +103,13 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                 spacing 14
                                 xsize 500
                                 if etapa != "reabertura":
+                                    if etapa == "resolucao":
+                                        textbutton _("Executar o fechamento antigo"):
+                                            id "co_farol_legado"
+                                            style "compasso_botao"
+                                            text_size tam
+                                            xfill True
+                                            action Function(ui_manter_tela, co_farol_ensaiar, "normal", legado=True)
                                     text _("Mudança em ensaio") style "nb_texto" size tam bold True
                                     for patch, titulo in CO_FAROL_PATCHES:
                                         textbutton titulo:
@@ -106,12 +120,6 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                             selected co_farol_patch == patch
                                             action Function(ui_manter_tela, co_farol_escolher_patch, patch)
                                     if etapa == "resolucao":
-                                        textbutton _("Executar o fechamento antigo"):
-                                            id "co_farol_legado"
-                                            style "compasso_botao"
-                                            text_size tam
-                                            xfill True
-                                            action Function(ui_manter_tela, co_farol_ensaiar, "normal", legado=True)
                                         $ casos = CO_FAROL_CASOS
                                     else:
                                         text _("Chamadas diretas: a operação deve negar o acesso mesmo com o botão oculto.") style "nb_texto" size tam
@@ -125,6 +133,13 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                             text_size tam
                                             xfill True
                                             action Function(ui_manter_tela, co_farol_ensaiar, caso)
+                                    if etapa == "resolucao":
+                                        textbutton _("Testar perto das 72 h"):
+                                            id "co_farol_limite"
+                                            style "compasso_botao"
+                                            text_size tam
+                                            xfill True
+                                            action Show("co_limite_tela")
                                 else:
                                     text _("Edson / solicitante · #48213") style "nb_texto" size tam bold True
                                     text _("Descreva o que continua impedindo o uso. O motivo não comprova reparo.") style "nb_texto" size tam
@@ -161,11 +176,12 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                         style "compasso_botao"
                                         text_size tam
                                         xfill True
+                                        selected False
                                         action SetVariable("co_farol_motivo", "")
                         viewport:
                             id "co_farol_feedback_rolagem"
                             style_prefix "nb"
-                            ysize 135
+                            ysize 118
                             xfill True
                             mousewheel True
                             draggable True
@@ -175,7 +191,7 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                 frame:
                     style "compasso_documento"
                     xsize 1182
-                    ysize 750
+                    ysize 725
                     padding (24, 18)
                     vbox:
                         spacing 10
@@ -189,8 +205,8 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                 action SetScreenVariable("chamado_id", numero)
                                 hbox:
                                     spacing 14
-                                    text ("#" + numero) style "compasso_texto" size tam xsize 135 bold True
-                                    text registro["titulo"] style "compasso_texto" size tam xsize 550
+                                    text ("#" + numero) style "compasso_texto" size tam min_width 135 bold True
+                                    text registro["titulo"] style "compasso_texto" size tam xmaximum 550 min_width 550
                                     text (registro["estado"] if visao == "interna" else registro["estado_publico"]) style "compasso_texto" size tam xsize 345
                         hbox:
                             spacing 14
@@ -209,7 +225,7 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                         viewport:
                             id "co_farol_chamado_rolagem"
                             style_prefix "nb"
-                            ysize (250 if texto_maior_ativo() else 300)
+                            ysize (225 if texto_maior_ativo() else 275)
                             xfill True
                             mousewheel True
                             draggable True
@@ -219,25 +235,38 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                             vbox:
                                 spacing 14
                                 xsize 1100
-                                use co_farol_chamado(registros[chamado_id], visao, tam)
+                                use co_farol_chamado(registros[chamado_id], visao, tam, None if etapa == "reabertura" else co_farol_novidade(chamado_id))
                                 if etapa == "perfis":
                                     text _("Tentativas na trilha de ensaio") style "compasso_titulo" size tam
                                     for evento in co_farol_auditoria[-8:]:
                                         text (evento["momento"] + " / " + evento["autor"] + " / " + evento["perfil"] + " / #" + evento["chamado"] + " / " + evento["operacao"] + ": " + evento["resultado"]) style "compasso_texto" size tam
                                 text co_farol_resumo()["pendencia"] style "compasso_meta" size tam
             hbox:
-                spacing 24
-                textbutton _("Ver uma orientação"):
-                    id "co_farol_resolver"
-                    style "compasso_botao"
+                xfill True
+                hbox:
+                    spacing 14
+                    textbutton (_("Guardar ensaio e voltar ao roteiro") if em_cena else _("Voltar ao documento")):
+                        id "co_farol_sair"
+                        style "painel_botao"
+                        text_size tam
+                        action (Return("guardado") if em_cena else Hide("co_oficina_farol"))
+                    textbutton _("Material de apoio"):
+                        id "co_farol_universidade"
+                        style "painel_botao"
+                        text_size tam
+                        action Show("universidade_apoio", rota="corporativo")
+                    textbutton _("Ver uma orientação"):
+                        id "co_farol_resolver"
+                        style "painel_botao"
+                        text_size tam
+                        alt _("Explica uma solução possível sem mudar seu ensaio.")
+                        action [Function(aprendizagem_orientar, "oficina_corporativo_" + etapa), Show("aprendizagem_oficina_orientacao", rota="corporativo", etapa=etapa, em_cena=em_cena)]
+                textbutton _("Revisar entrega"):
+                    id "co_farol_entrega"
+                    style "painel_botao"
                     text_size tam
-                    alt _("Explica uma solução possível sem mudar seu ensaio.")
-                    action [Function(aprendizagem_orientar, "oficina_corporativo_" + etapa), Show("aprendizagem_oficina_orientacao", rota="corporativo", etapa=etapa, em_cena=em_cena)]
-                textbutton (_("Guardar ensaio e voltar ao roteiro") if em_cena else _("Voltar ao documento")):
-                    id "co_farol_sair"
-                    style "compasso_botao"
-                    text_size tam
-                    action (Return("guardado") if em_cena else Hide("co_oficina_farol"))
+                    xalign 1.0
+                    action Show("projeto_painel", rota="corporativo", publicar=True)
 
 
 label co_oficina_resolucao:
@@ -246,11 +275,16 @@ label co_oficina_resolucao:
     $ rw_audio_activity_before = rw_audio_activity
     $ co_farol_iniciar()
     co_legado "Deixei três chamados na bancada. Compare o fechamento antigo com a mudança. Depois rode a RN-07 e confira o Histórico do chamado 48215. São 72 horas sem resposta. O fuso do Norte fica fora desta RFC." id co_oficina_resolucao_51e398db
+
+label co_oficina_resolucao_bancada:
     $ rw_audio_activity = True
     window hide
     call screen co_oficina_farol("resolucao")
     window auto
     $ rw_audio_activity = rw_audio_activity_before
+    if _return == "kaua":
+        call co_limite_convite from _co_oficina_limite_convite
+        jump co_oficina_resolucao_bancada
     if co_farol_testes_prontos():
         co_dev "Os quatro casos desta versão passaram. A alteração ficou no chamado escolhido e a RN-07 ganhou texto e autor sistema. Vou anexar esse ensaio para a Ingrid."
     elif not co_farol_reproduzido:

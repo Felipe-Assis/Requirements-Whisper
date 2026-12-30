@@ -250,6 +250,30 @@ init python:
             pendencia += " Completar os quatro casos da mudança atual."
         return {"iniciado": store.co_farol_iniciado, "patch": store.co_farol_patch, "testes": dict(store.co_farol_testes), "pronto": co_farol_testes_prontos(), "reaberto": reaberto, "pendencia": pendencia, "historico": copy.deepcopy(historico)}
 
+    def co_farol_novidade(chamado_id):
+        """(antes, depois) do histórico no último ensaio desta versão. None se a amostra na tela é outra."""
+        ultimo = store.co_farol_ultimas_operacoes.get("ensaio")
+        if not ultimo or ultimo["legado"] or ultimo["revisao"] != store.co_farol_revisao:
+            return None
+        prova = store.co_farol_evidencias.get(ultimo["caso"])
+        if not prova or prova["descricao"] != store.co_farol_descricao or prova["depois"] != store.co_farol_amostra:
+            return None
+        return len(prova["antes"][chamado_id]["historico"]), len(prova["depois"][chamado_id]["historico"])
+
+    def co_farol_passos(etapa):
+        """Passos da bancada e o de agora. Passar do último marca todos como feitos."""
+        if etapa == "reabertura":
+            reaberto = co_farol_resumo()["reaberto"]
+            return ([_("Escrever o motivo"), _("Reabrir o chamado"), _("Conferir o histórico")],
+                    2 if reaberto else 1 if store.co_farol_motivo.strip() else 0)
+        if etapa == "perfis":
+            feitos = all(caso in store.co_farol_testes for caso, titulo in CO_FAROL_PERFIS)
+            return [_("Tentar os três acessos"), _("Ler na trilha quem tentou")], 1 if feitos else 0
+        passos = [_("Executar o fechamento antigo"), _("Escolher a mudança"), _("Rodar os casos")]
+        if not store.co_farol_reproduzido:
+            return passos, 0
+        return passos, 3 if co_farol_testes_prontos() else 2 if store.co_farol_revisao or store.co_farol_testes else 1
+
     def co_farol_documento():
         resumo = co_farol_resumo()
         linhas = ["Compasso / Grupo Vértice — ensaio local do chamado 48213", "Mudança: " + dict(CO_FAROL_PATCHES)[resumo["patch"]]]

@@ -1,15 +1,16 @@
 # Régua da RN-07 e desafio do Kauã. Tudo roda em cópias do chamado 48215; nada muda no SGC.
-default co_limite_minutos = 4320
+default co_limite_parada = 5
 default co_limite_palpite = None
 default co_limite_testes = []
 default co_limite_ultimo = {}
 default co_limite_desafio = {}
 default co_limite_rodada = 0
 default co_limite_nota = False
+default co_limite_fala = ""
 
 init python:
-    # Longe do limite o passo é de uma hora; perto dele, de um minuto.
-    CO_LIMITE_PARADAS = [h * 60 for h in range(66, 72)] + [4319, 4320, 4321] + [h * 60 for h in range(73, 79)]
+    # Longe do limite o passo é de uma hora; perto dele, de um minuto. co_limite_parada é a posição aqui.
+    CO_LIMITE_PARADAS = [h * 60 for h in range(68, 72)] + [4319, 4320, 4321] + [h * 60 for h in range(73, 77)]
     CO_LIMITE_PERTO = (4319, 4320, 4321)
     # Instantes em minutos UTC, contados do domingo às 0h. O aviso ao Edson saiu na segunda,
     # às 11h do Rio, que são 10h em Manaus.
@@ -39,19 +40,20 @@ init python:
     def _co_limite_guardar(testes, minutos, fechou):
         return testes if any(t[0] == minutos for t in testes) else testes + [(minutos, fechou)]
 
-    def co_limite_escolher(minutos):
-        """Mudar o tempo pede palpite novo."""
-        if minutos not in CO_LIMITE_PARADAS:
-            return False
-        if minutos != store.co_limite_minutos:
-            store.co_limite_minutos = minutos
-            store.co_limite_palpite = None
-            store.co_limite_ultimo = {}
-        return True
+    def co_limite_minutos():
+        return CO_LIMITE_PARADAS[store.co_limite_parada]
+
+    def co_limite_mudou():
+        """Outro tempo pede palpite novo."""
+        store.co_limite_palpite = None
+        store.co_limite_ultimo = {}
 
     def co_limite_passo(passo):
-        i = CO_LIMITE_PARADAS.index(store.co_limite_minutos) + passo
-        return 0 <= i < len(CO_LIMITE_PARADAS) and co_limite_escolher(CO_LIMITE_PARADAS[i])
+        if not 0 <= store.co_limite_parada + passo < len(CO_LIMITE_PARADAS):
+            return False
+        store.co_limite_parada += passo
+        co_limite_mudou()
+        return True
 
     def co_limite_palpitar(fecha):
         store.co_limite_palpite = fecha
@@ -59,13 +61,14 @@ init python:
     def co_limite_testar():
         if store.co_limite_palpite is None:
             return False
-        fechou, chamado = co_limite_executar(store.co_limite_minutos)
-        store.co_limite_ultimo = {"minutos": store.co_limite_minutos, "fechou": fechou,
+        minutos = co_limite_minutos()
+        fechou, chamado = co_limite_executar(minutos)
+        store.co_limite_ultimo = {"minutos": minutos, "fechou": fechou,
             "previu": store.co_limite_palpite == fechou, "chamado": chamado}
-        store.co_limite_testes = _co_limite_guardar(store.co_limite_testes, store.co_limite_minutos, fechou)
+        store.co_limite_testes = _co_limite_guardar(store.co_limite_testes, minutos, fechou)
         store.co_limite_palpite = None
         # 72h00 é o mesmo caso da bancada: quem testou aqui não precisa repetir lá.
-        if store.co_limite_minutos == CO_FAROL_LIMITE and store.co_farol_patch == "atomico":
+        if minutos == CO_FAROL_LIMITE and store.co_farol_patch == "atomico":
             co_farol_ensaiar("rotina72")
         return True
 
@@ -79,7 +82,8 @@ init python:
 
     def _co_limite_abrir_copia(copia):
         store.co_limite_desafio = {"copia": copia, "testes": [], "veredito": None}
-        store.co_limite_minutos = 4320
+        store.co_limite_parada = 5
+        co_limite_mudou()
 
     def co_limite_desafiar():
         if not co_limite_perto_testado():
@@ -91,8 +95,8 @@ init python:
         d = store.co_limite_desafio
         if not d or d["veredito"]:
             return False
-        fechou, chamado = co_limite_executar(store.co_limite_minutos, co_limite_copia()[1])
-        store.co_limite_desafio = dict(d, testes=_co_limite_guardar(d["testes"], store.co_limite_minutos, fechou))
+        fechou, chamado = co_limite_executar(co_limite_minutos(), co_limite_copia()[1])
+        store.co_limite_desafio = dict(d, testes=_co_limite_guardar(d["testes"], co_limite_minutos(), fechou))
         return True
 
     def co_limite_julgar(veredito):
@@ -125,10 +129,11 @@ init python:
         d = store.co_limite_desafio
         if d and d["copia"] == 2 and d["veredito"]:
             store.co_limite_rodada += 1
-            if guardar:
+            if guardar and not store.co_limite_nota:
                 store.co_limite_nota = True
+                renpy.notify(__("Anotado no notebook: {titulo}").format(titulo=__(CO_LIMITE_NOTA[0])))
         store.co_limite_desafio = {}
-        store.co_limite_minutos = 4320
+        store.co_limite_parada = 5
 
     def co_limite_linhas():
         """Trecho do documento da bancada no notebook."""
@@ -145,3 +150,8 @@ init python:
         _("A regra muda em 72 horas. Então os testes que mais contam são 71h59, 72h00 e 72h01."),
         _("71h59 mostra se fecha cedo demais. 72h00 mostra se o próprio limite conta. 72h01 confirma que continua valendo depois."),
         _("Quem trabalha com teste chama isso de análise de valor limite."))
+
+    def co_limite_em_cena():
+        """A régua está sobre a bancada chamada pela história, e não sobre a do notebook."""
+        bancada = renpy.get_screen("co_oficina_farol")
+        return bool(bancada and bancada.scope.get("em_cena") and bancada.scope.get("etapa") == "resolucao")
