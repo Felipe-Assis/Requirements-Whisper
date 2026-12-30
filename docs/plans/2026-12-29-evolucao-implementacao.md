@@ -389,7 +389,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1C | primeiro ponto em revisão | `4ed88ad0` | lint, rotas, testes Python, áudio e 22 percursos | revisão Astra em duas partes; depois finais, imagens de semana, hora do céu e tradução |
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | em andamento | | | |
-| 1E | luz na main; sombra e nitidez em revisão pelo Opus | luz `dd0279c4`, junção `08c9d999`; sombra `c80b1206` e `1137cfa1`; nitidez `2f627447` | lint, `evo_luz`, `evo_sombra`, `evo_sombra_fluxo`, vizinhas | medir os pés de novo e conferir apoios depois do Encaixe |
+| 1E | luz, sombra e nitidez na main | luz `dd0279c4`, junção `08c9d999`; sombra e nitidez `2b269d3f`, junção `ed7f800f` | lint e quatro suítes na junção; duas revisões Opus | conferir na web e em celular |
 | 1F | pronta e revisada pelo Opus | `020daf47` | `evo_emotes` 28, `evo_emotes_encaixe`, `emotes_personagens` 27 | aplicar os textos da 1C por ID; três do celular com a 2A |
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
 | 1H | pronta em onze cenas | `da8d853b` | lint, 90 casos, onze chamadas conferidas sobre a 1C, onze pranchas aceitas pela coordenação | aplicar o patch com a 1C |
