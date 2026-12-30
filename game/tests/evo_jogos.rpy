@@ -439,6 +439,36 @@ testsuite evo_jogos:
         pause until screen "say"
         assert eval rw_jogos_r["jogo"] == "pombo" and rw_jogos_r["pontos"] == jogos_recorde["pombo"]
 
+    testcase pausa_usada_no_save:
+        parameter jogo = ["louca", "frescobol", "pombo"]
+        run Call("rw_jogos_pausa")
+        pause until screen "joguinhos"
+        click id ("jogos_app_" + jogo)
+        pause until eval jogos_prova.pag() == "capa"
+        click id "jogos_jogar"
+        pause until eval jogos_prova.pag() == "jogo"
+        run Function(jogos_prova.anda, 3)
+        run Function(jogos_prova.tecla, 1073741896)
+        pause until screen "save"
+        run FileSave("rw_jogos_pausa", confirm=False)
+        pause .1
+        run FileLoad("rw_jogos_pausa", confirm=False)
+        pause until eval screen_joguinhos_viva("app")
+        # A pausa foi gasta, sem pontos e sem partida. Nenhum jogo deixa começar outra.
+        assert eval jogos.mesa.J is None and jogos_recorde == {} and louca_rodadas == 0
+        assert eval jogos_ultima and jogos_ultima["jogo"] == jogo and jogos_ultima["pontos"] is None
+        click id "jogos_app_pombo"
+        pause until eval jogos_prova.pag() == "capa"
+        assert not id "jogos_jogar"
+        click id "jogos_voltar"
+        pause until eval jogos_prova.pag() == "app"
+        click id "jogos_app_louca"
+        pause until eval jogos_prova.pag() == "capa"
+        assert not id "jogos_calma"
+        click id "jogos_sair"
+        pause until screen "say"
+        assert eval rw_jogos_r["jogo"] == jogo and rw_jogos_r["pontos"] is None
+
     testcase dupla_com_a_joice:
         run Call("rw_jogos_dupla")
         pause until screen "joguinhos"

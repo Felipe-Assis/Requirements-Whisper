@@ -920,6 +920,8 @@ init -1 python in jogos:
         jogo = tela("j")
         par = (tela("parceiro") or dupla()) if jogo == "frescobol" else None
         store.jogos_ultima = dict(jogo=jogo, parceiro=par, pontos=None, seguidas=None)
+        # Salvar no meio e carregar não devolve a pausa: a rodada já conta como começada.
+        renpy.retain_after_load()
         mesa.comeca(jogo, modo, par)
         mesa.fala_tudo()
         vai("jogo")
@@ -1524,7 +1526,7 @@ screen jogos_ao_lado(pag, j, c, parceiro, pausa):
                         $ cid, falas = jogos.convite(x)
                         use jogos_mensagem(cid, __("%s, semana %s") % (jogos.nome(cid), jogos.COMECO[x]), falas, c)
     elif pag == "capa":
-        if pausa:
+        if pausa and not jogos.acabou():
             use jogos_quadro(_("Uma rodada usa a sua pausa"), c, dest=True):
                 use jogos_paragrafo(_("Você ainda não está no fim do expediente. Dá para jogar uma vez e voltar. Sair no meio também conta."), c)
         if j == "frescobol":
