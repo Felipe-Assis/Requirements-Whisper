@@ -91,10 +91,10 @@ init -1 python:
         # Só sprites de personagem com posição explícita ("at"). Sem "at", o
         # Ren'Py mantém os transforms de antes, inclusive o foco.
         if at_list and t in FALA_TAGS:
-            extra = [fala_foco(t)]
+            # Ilumina o rosto composto na resolução da arte, antes da escala da cena.
+            at_list = [fala_foco(t)] + list(at_list)
             if persistent.vida_movimento:
-                extra.append(vida_respira_para(t))
-            at_list = list(at_list) + extra
+                at_list.append(vida_respira_para(t))
         return _fala_show_original(name, at_list=at_list, layer=layer, what=what, zorder=zorder,
                                    tag=tag, behind=behind, atl=atl, **kwargs)
 
