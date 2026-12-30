@@ -50,14 +50,22 @@ init python:
         tamanho = (1536, 1024)
         if any(renpy.showing("bg central_atendimento_" + luz) for luz in ("manha", "tarde", "noite")):
             tamanho = (1672, 941)
-            televisao = Composite((900, 420), (0, 0), Solid("#e0edf3", xysize=(900, 420)),
-                (30, 25), Text(texto, size=42, color="#254052", xmaximum=840))
-            mural = Composite((700, 370), (0, 0), Solid("#eee4cc", xysize=(700, 370)),
-                (30, 25), Text(_("RN-07 · retorno do solicitante\n\nEncerramento automático após 72 h sem retorno no caso previsto.\nConfira o histórico antes de responder."), size=40, color="#28322f", xmaximum=640))
+            # O vidro e a cortiça pertencem à pintura. A regra fica no aviso,
+            # enquanto a TV passa da orientação inicial à amostra da bancada.
+            mensagem = texto.partition("RN-07")[0].strip()
+            televisao = Composite((900, 420), (0, 0), Solid("#142b42d5", xysize=(900, 420)),
+                (44, 18), letreiro_texto(titulo, 812, 68, 46, "#86dfd2", False),
+                (44, 87), Solid("#78baca99", xysize=(812, 4)),
+                (44, 96), letreiro_texto(mensagem, 812, 300, 39, "#f1f5f3", False))
+            regra = _("RN-07 · retorno do solicitante\n\nEncerramento automático após 72 h sem retorno no caso previsto.\nConfira o histórico antes de responder.")
+            mural = Composite((700, 440), (0, 0), letreiro_suporte("aviso", 700, 440),
+                (76, 69), letreiro_texto(regra, 534, 304, 37, "#463c34", False))
+            if renpy.showing("bg central_atendimento_noite"):
+                mural = Transform(mural, matrixcolor=TintMatrix("#bfc6dc"))
             return Composite((1920, 1080), (0, 0), localidade_material_projetado(televisao,
-                ((610, 254), (891, 254), (891, 381), (610, 381)), tamanho),
+                ((609, 251), (893, 251), (893, 382), (609, 382)), tamanho),
                 (0, 0), localidade_material_projetado(mural,
-                ((345, 302), (528, 302), (528, 393), (345, 393)), tamanho)), None
+                ((354, 290), (523, 294), (521, 401), (352, 398)), tamanho)), None
         elif ((store.cenario_local_ativo == "laboratorio" and not renpy.get_attributes("bg"))
                 or renpy.showing("bg laboratorio_dia_ativo") or renpy.showing("bg laboratorio_noite_ativo")):
             tamanho = (1671, 941)
@@ -89,8 +97,8 @@ init python:
         else:
             tamanho = (1671, 941) if renpy.showing("bg refeitorio_noite_ocupado") else (1672, 941)
             if renpy.showing("bg bandejao_universitario_tarde_ocupado") or renpy.showing("bg bandejao_universitario_noite_ocupado"):
-                oferta = ((1010, 485), (1170, 510), (1170, 560), (1010, 535))
-                devolucao = ((1545, 540), (1640, 545), (1640, 600), (1545, 592))
+                oferta = ((1119, 479), (1290, 498), (1290, 560), (1119, 529))
+                devolucao = ((1536, 507), (1653, 517), (1653, 567), (1536, 553))
             elif renpy.showing("bg refeitorio_torre_tarde_ocupado") or renpy.showing("bg refeitorio_torre_noite_ocupado"):
                 oferta = ((170, 525), (295, 525), (295, 580), (170, 580))
                 devolucao = ((485, 445), (540, 445), (540, 475), (485, 475))
@@ -103,8 +111,9 @@ init python:
             placas = []
             for texto_placa, pontos in ((_("OFERTA\nArroz · feijão · legumes"), oferta),
                                        (_("DEVOLUÇÃO\nLouça e bandejas"), devolucao)):
-                placa = Composite((600, 250), (0, 0), Solid("#f2eddf", xysize=(600, 250)),
-                    (25, 30), Text(texto_placa, size=52, color="#253d36", xmaximum=550, text_align=0.5))
+                placa = letreiro_lousa(texto_placa)
+                if "noite" in plano_nome():
+                    placa = Transform(placa, matrixcolor=TintMatrix("#dad8cf"))
                 placas += [(0, 0), localidade_material_projetado(placa, pontos, tamanho)]
             return Composite((1920, 1080), *placas), None
         material = Composite((600, 440), (0, 0), Solid("#eee4cc", xysize=(600, 440)),

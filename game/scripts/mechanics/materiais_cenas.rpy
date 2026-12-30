@@ -1,6 +1,37 @@
 # Materiais destas cenas usam a projeção já adotada pelo coworking.
 # Permanecem no master, atrás do elenco; scene remove a camada na saída.
 init python:
+    # O atlas conserva a sombra de contato. O texto é composto antes da projeção.
+    LETREIRO_RECORTES = {
+        "lousa": (38, 202, 621, 232),
+        "aviso": (762, 46, 403, 502),
+        "nota": (145, 749, 361, 350),
+        "folha": (759, 667, 418, 524),
+    }
+    # O Quicksand do SDK não tem o ponto médio nem o indicador ordinal.
+    LETREIRO_FONTE = (FontGroup().add("_theme_awt/Quicksand-Bold.ttf", 32, 126)
+                       .add("_theme_awt/Quicksand-Bold.ttf", 192, 221)
+                       .add("_theme_awt/Quicksand-Bold.ttf", 223, 255)
+                       .add("DejaVuSans.ttf", None, None))
+
+    def letreiro_suporte(tipo, w, h, cor=None):
+        arte = Transform("images/letreiros/suportes.png", crop=LETREIRO_RECORTES[tipo])
+        tinta = ColorizeMatrix("#342929", cor) * SaturationMatrix(0.0) if cor else None
+        return Transform(arte, xysize=(w, h), matrixcolor=tinta)
+
+    def letreiro_texto(texto, w, h, tam, cor, centro=True):
+        # A largura varia com a tradução, a revisão da bancada e o nome de quem joga.
+        linha = Text(texto, font=LETREIRO_FONTE, size=tam, color=cor,
+                     xmaximum=w, text_align=0.5 if centro else 0.0)
+        return Fixed(Transform(linha, xysize=(w, h), fit="scale-down",
+                               xalign=0.5 if centro else 0.0, yalign=0.5), xysize=(w, h))
+
+    def letreiro_lousa(texto):
+        titulo, _, detalhe = texto.partition("\n")
+        return Composite((660, 250), (0, 0), letreiro_suporte("lousa", 660, 250),
+            (52, 30), letreiro_texto(titulo, 536, 78, 64, "#ffdf9c"),
+            (52, 108), letreiro_texto(detalhe, 536, 96, 43, "#f3efda"))
+
     def polo_pauta_material():
         folha = Composite((600, 820), (0, 0), Solid("#eee8d8", xysize=(600, 820)),
             (40, 45), Text(_("ByeByeFumo\nReunião inicial\n\nRequisitos\nEspecificação\nArquitetura\nCodificação\nTestes\nImplantação"), size=44, color="#35434a", xmaximum=520))
