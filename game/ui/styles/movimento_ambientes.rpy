@@ -8,11 +8,17 @@
 # A arte não é redesenhada nem esticada: parede, telhado, poste e letreiro são lidos
 # sempre no mesmo ponto. Só o que a máscara marca muda de lugar, e atrás dele há fundo pintado.
 #
+# A chegada: na primeira visita a câmera entra inteira, sem corte. Depois, rw_chegada_pular() leva ao
+# quadro final. Quem já viu fica em persistent.rw_chegadas, por lugar. A tela que a acompanha
+# pergunta a rw_chegada_andando() e rw_chegada_vista(), e é refeita quando a câmera para.
+#
 # Parar e seguir: rw_movimento_parar("motivo") e rw_movimento_seguir("motivo"). O menu de
 # escolhas já para sozinho (RW_MOVIMENTO_TELAS).
 
 # Telas que param o lugar enquanto estão abertas.
 define RW_MOVIMENTO_TELAS = ("choice",)
+
+default persistent.rw_chegadas = set()
 
 init python:
     import math
@@ -56,6 +62,19 @@ init python:
                 rw_movimento_seguir("tela " + tela)
 
     config.start_interact_callbacks.append(rw_movimento_telas)
+
+    def rw_chegada_andando():
+        fundo = rw_movimento_ativo()
+        return bool(fundo and fundo.chegando)
+
+    def rw_chegada_vista():
+        fundo = rw_movimento_ativo()
+        return bool(fundo and fundo.vista)
+
+    def rw_chegada_pular():
+        fundo = rw_movimento_ativo()
+        if fundo:
+            fundo.para_camera()
 
     RW_MOVIMENTO_PROGRAMAS = {}
 
@@ -144,9 +163,9 @@ init python:
     class RwAmbiente(renpy.Displayable):
         """Um lugar com vento. O tempo vem de rw_movimento_tempo, que para com escolha e bancada."""
 
-        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "primeiro", "vez", "lido", "salto"]
+        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "vista", "primeiro", "vez", "lido", "salto"]
         lido = vez = modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
-        falhou = chegando = primeiro = False
+        falhou = chegando = vista = primeiro = False
         atraso = proximo_bando = salto = 0.0
 
         def __init__(self, lugar, noite, arquivo, **properties):
@@ -154,7 +173,16 @@ init python:
             self.lugar, self.noite, self.arquivo = lugar, noite, arquivo
             self.parado = cenario_cobrir(arquivo)
             # Fora do save: quem carrega ou volta a fala encontra o lugar já no enquadramento final.
-            self.chegando = not (renpy.in_rollback() or renpy.is_skipping())
+            self.chegando = bool(im_animacoes_ligadas()) and not (
+                renpy.in_rollback() or renpy.is_skipping() or _preferences.self_voicing)
+            self.vista = lugar in persistent.rw_chegadas
+
+        def para_camera(self, inteira=False):
+            if self.chegando:
+                self.chegando = False
+                if inteira:
+                    persistent.rw_chegadas = persistent.rw_chegadas | {self.lugar}
+                renpy.restart_interaction()
 
         def _equals(self, outro):
             return self is outro
@@ -179,7 +207,7 @@ init python:
             # Outra instrução na vez é quem joga avançando: a chegada acaba ali, já na entrada da janela de texto.
             # A transição que traz o próprio lugar não conta.
             vez = renpy.game.context().current
-            if self.vez not in (None, vez):
+            if self.vez not in (None, vez) or renpy.is_skipping():
                 self.chegando = False
             if renpy.get_mode() != "with":
                 self.vez = vez
@@ -195,7 +223,7 @@ init python:
             tempo = rw_movimento_tempo(agora)
             # Uma pausa não pode segurar a chegada no meio: a câmera já fica no lugar dela.
             if rw_movimento_pausas:
-                self.chegando = False
+                self.para_camera()
             self.ligado = tempo is not None
             if self.ligado and not self.falhou and not self.aceito():
                 self.falhou = True
@@ -206,12 +234,15 @@ init python:
                         self.salto += tempo - self.lido - .05
                     self.lido = tempo
                     rv = self.anima(tempo - self.salto)
+                    if tempo - self.salto >= RW_AMBIENTES[self.lugar]["chega"]:
+                        self.para_camera(inteira=True)
                     if not (rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA):
                         renpy.redraw(self, 0)
                     return rv
                 except Exception as erro:
                     self.falhou = True
                     renpy.display.log.write("Movimento de %s: %r", self.lugar, erro)
+            self.para_camera()
             return renpy.render(self.parado, width, height, st, at)
 
         def programa(self):

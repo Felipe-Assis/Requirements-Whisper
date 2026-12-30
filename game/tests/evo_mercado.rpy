@@ -7,6 +7,10 @@ label rw_mercado_chegada:
     "Fim da visita."
     return
 
+label rw_mercado_rua:
+    "Na rua."
+    jump rw_mercado_chegada
+
 label rw_mercado_trajeto:
     $ set_time(17, 40)
     $ renpy.dynamic("im_desl")
@@ -103,9 +107,12 @@ testsuite evo_mercado:
         $ rw_merc_hora = 10
         $ rw_merc_arte = "images/bg/mercado_exterior_dia.png"
         $ cenarios_fachadas_vistas = []
+        $ persistent.rw_chegadas = set()
     after testcase:
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 0
+        $ _preferences.self_voicing = False
+        $ renpy.config.skipping = None
 
     testcase preferencias:
         # Parado, é a ilustração de sempre, pixel por pixel. Ligado, o lugar anda.
@@ -150,42 +157,90 @@ testsuite evo_mercado:
         pause 0.4
         assert eval rw_merc_vivo().ligado
 
-    testcase avancar_corta_e_repete:
+    testcase primeira_visita_inteira:
+        # Sem corte e sem cartão até a câmera parar. Só então Continuar.
         parameter hora = [10, 21]
         $ rw_merc_hora = hora
         run Jump("rw_mercado_chegada")
         pause until screen "cenario_endereco"
         pause 0.3
-        assert eval rw_merc_vivo() is not None and rw_merc_vivo().noite == (hora == 21)
-        assert eval rw_merc_tempo() < 3.4
+        assert eval rw_merc_vivo().noite == (hora == 21)
+        assert eval rw_merc_camera() != RW_AMBIENTES["mercado"]["fim"]
+        assert not "Continuar · Enter"
+        assert eval not renpy.get_widget("cenario_endereco", "chegada_pular")
+        keysym "K_RETURN"
+        pause 0.2
+        assert eval rw_chegada_andando() and persistent.rw_chegadas == set()
+        pause until eval not rw_chegada_andando()
+        assert eval 3.3 < rw_merc_tempo() < 6
+        assert eval rw_merc_camera() == RW_AMBIENTES["mercado"]["fim"]
+        assert eval persistent.rw_chegadas == {"mercado"}
+        pause until "Continuar · Enter"
         keysym "K_RETURN"
         pause until "Dentro do Mercado."
         assert eval cenarios_fachadas_vistas == [("mercado", time_period())]
-        pause 1.0
-        advance until screen "cenario_endereco"
-        pause 0.3
-        assert eval rw_merc_tempo() < 1.5
-        keysym "K_RETURN"
-        pause until "Fim da visita."
-        assert eval len(cenarios_fachadas_vistas) == 1
 
-    testcase avancar_para_a_camera:
-        # A primeira fala já começa no enquadramento final.
+    testcase ja_vista_pode_pular:
+        # Vale entre partidas e para o lugar em qualquer hora. Enter, clique ou Esc: quadro final, e o cartão espera.
+        parameter tecla = ["K_RETURN", "K_ESCAPE", "clique", "botao"]
+        $ persistent.rw_chegadas = {"mercado"}
+        $ rw_merc_hora = 21
         run Jump("rw_mercado_chegada")
         pause until screen "cenario_endereco"
-        pause 0.3
+        pause 0.2
+        assert eval renpy.get_widget("cenario_endereco", "chegada_pular") is not None
         assert eval rw_merc_camera() != RW_AMBIENTES["mercado"]["fim"]
+        if eval tecla == "clique":
+            click pos (0.5, 0.55)
+        elif eval tecla == "botao":
+            click id "chegada_pular"
+        elif eval tecla == "K_ESCAPE":
+            keysym "K_ESCAPE"
+        else:
+            keysym "K_RETURN"
+        pause 0.3
+        assert eval rw_merc_camera() == RW_AMBIENTES["mercado"]["fim"]
+        assert screen "cenario_endereco"
+        assert "Continuar · Enter"
         keysym "K_RETURN"
         pause until "Dentro do Mercado."
-        assert eval rw_merc_camera() == RW_AMBIENTES["mercado"]["fim"]
 
-    testcase avanco_rapido_nao_viaja:
-        $ renpy.config.skipping = "slow"
+    testcase direto_ao_fim:
+        # Movimento ou transições desligados, avanço rápido e leitura por voz: nada de viagem, e a visita não conta como vista.
+        parameter caso = ["movimento", "transicoes", "avanco", "voz"]
+        $ persistent.vida_movimento = caso != "movimento"
+        $ _preferences.transitions = 0 if caso == "transicoes" else 2
+        $ renpy.config.skipping = "slow" if caso == "avanco" else None
+        $ _preferences.self_voicing = "debug" if caso == "voz" else False
         run Jump("rw_mercado_chegada")
         pause until screen "cenario_endereco"
         pause 0.1
         $ renpy.config.skipping = None
-        assert eval rw_merc_camera() == RW_AMBIENTES["mercado"]["fim"]
+        $ rw_merc_voz = rw_chegada_andando()
+        $ _preferences.self_voicing = False
+        assert eval not rw_merc_voz and persistent.rw_chegadas == set()
+        assert eval caso in ("movimento", "transicoes") or rw_merc_camera() == RW_AMBIENTES["mercado"]["fim"]
+        assert "Continuar · Enter"
+
+    testcase salvar_e_voltar_na_chegada:
+        run Jump("rw_mercado_rua")
+        pause until "Na rua."
+        advance until screen "cenario_endereco"
+        pause 0.5
+        assert eval rw_chegada_andando()
+        run FileSave("evo_chegada", confirm=False)
+        pause 0.3
+        assert eval rw_chegada_andando()
+        run Rollback()
+        pause until "Na rua."
+        run FileLoad("evo_chegada", confirm=False)
+        pause until screen "cenario_endereco"
+        pause 0.3
+        assert eval not rw_chegada_andando()
+        assert "Continuar · Enter"
+        keysym "K_RETURN"
+        pause until "Dentro do Mercado."
+        run FileDelete("evo_chegada", confirm=False)
 
     testcase suspensao_num_so_tempo:
         # A aba dormiu 30 s: nuvem, folha e bando seguem de onde estavam, juntos.

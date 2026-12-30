@@ -25,6 +25,10 @@ init python:
         w, h = tela.get_size()
         return [tela.get_at((w * x // 40, h * y // 40))[:3] for x in range(1, 40) for y in range(12, 37)]
 
+    def rw_lugar_vazios(pontos):
+        """Pontos com o xadrez cinza que o motor mostra onde não há nada desenhado."""
+        return sum(p in ((122, 122, 122), (140, 140, 140)) for p in pontos)
+
     def rw_lugar_iguais(vivo, parado):
         """Parte dos pontos com a cor da arte. A sombra das nuvens escurece até 26%."""
         return sum(all(q * .72 - 24 < p < q + 24 for p, q in zip(i, j)) for i, j in zip(vivo, parado)) / float(len(vivo))
@@ -45,6 +49,7 @@ testsuite evo_lugares:
         $ hud_avisos_limpar()
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
+        $ persistent.rw_chegadas = set()
     after testcase:
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 0
@@ -87,6 +92,25 @@ testsuite evo_lugares:
         $ print("IGUAL", rw_lugar_id, rw_lugar_hora, rw_lugar_igual)
         assert eval rw_lugar_igual > .7
 
+    testcase sem_vazio_em_cada_formato:
+        # 16:9, 16:10 e 21:9: a tela inteira tem arte do primeiro quadro ao último.
+        parameter janela = [(1600, 900), (1440, 900), (2100, 900)]
+        parameter lugar = ["torre_vertice", "predio_projeto"]
+        $ rw_lugar_id, rw_lugar_hora = lugar, 9
+        $ renpy.set_physical_size(janela)
+        run Jump("rw_lugar_chegada")
+        pause until screen "cenario_endereco"
+        assert eval rw_lugar_vazios(rw_lugar_pontos()) < 5
+        screenshot rw_insp.cap("%s_%d_inicio" % (lugar, janela[0]))
+        pause 1.3
+        assert eval rw_chegada_andando() and rw_lugar_vazios(rw_lugar_pontos()) < 5
+        screenshot rw_insp.cap("%s_%d_meio" % (lugar, janela[0]))
+        pause until eval not rw_chegada_andando()
+        pause 0.2
+        assert eval rw_lugar_vazios(rw_lugar_pontos()) < 5
+        screenshot rw_insp.cap("%s_%d_fim" % (lugar, janela[0]))
+        $ renpy.set_physical_size((1920, 1080))
+
     testcase camera_nunca_passa_da_borda:
         python:
             for lugar, dados in RW_AMBIENTES.items():
@@ -123,6 +147,7 @@ testsuite evo_lugares_sequencia:
         $ hud_avisos_limpar()
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
+        $ persistent.rw_chegadas = set()
 
     testcase sequencia:
         parameter lugar = ["torre_vertice", "predio_projeto", "cineclube"]
