@@ -388,7 +388,7 @@ O que uma frente deixa para outra fica em [encaixes](../evolucao-2026-12-28/acha
 | 2D | a fazer | | | |
 | 2E | a fazer | | | |
 | 2F | a fazer | | | |
-| 2G | em revisão | até `959a1890` | 30 casos de `evo_jogos`; 0 diferenças no comparador | segunda leitura do Astra; cenas e convites depois da 2C |
+| 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | a fazer | | | |
 | 3B | a fazer | | | |
 | 3C | a fazer | | | |
