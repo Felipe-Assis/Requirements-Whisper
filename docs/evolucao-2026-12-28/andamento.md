@@ -58,7 +58,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
 | P05 | Emotes sem rosto | Aprovado pelo dono, falta juntar | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |
-| D14 | Fonte padrão do jogo | Aprovado pelo dono, falta fazer | opção A no jogo; outra letra dentro do celular e do notebook, em comparação nas telas novas; troca depois de 2A, 2B, 2D e 2E |
+| D14 | Fonte padrão do jogo e dos aparelhos | Aprovado pelo dono, falta fazer | opção 1 (Source Sans 3 ajustada) dentro do celular e do notebook, DejaVu no SGC, opção A no resto, inclusive nas bancadas; troca depois de 2A, 2B, 2D e 2E |
 
 ## História e falas
 
