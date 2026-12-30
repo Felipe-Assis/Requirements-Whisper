@@ -8,13 +8,12 @@ default persistent.rw_reacoes_curtas = True
 # O celular sempre vibra. O toque é escolha: rw_audio_chamada confere.
 default persistent.rw_toque_celular = False
 
+# Espaço entre as linhas de cada página: o maior que cabe sem rolagem, no texto normal e no maior.
+define PREF_RESPIRO = {"texto": (15, 11), "som": (18, 11), "imagem": (28, 24), "salvar": (36, 34)}
+
 init python:
     def menu_tam():
         return 34 if texto_maior_ativo() else 28
-
-    def pref_frase_exemplo():
-        empresa = {"saude": "ISR-UG", "startup": "GranaGo", "corporativo": "Grupo Vértice"}.get(chosen_job)
-        return __("“Boas-vindas ao {empresa}!”").format(empresa=empresa) if empresa else __("“Boas-vindas ao estágio!”")
 
     def pref_reacao_exemplo():
         return rw_audio_voice_file("developer_requirements", "duvida")
@@ -27,7 +26,8 @@ style menu_painel is frame:
     ypos 20
 
 style menu_navegacao_button is button:
-    padding (30, 8, 14, 8)
+    padding (22, 8)
+    selected_padding (46, 8, 18, 8)
     background Solid("#101820cc")
     hover_background pal_caixa("#101820", "#99ccff", 4)
     selected_background Solid("#285a85")
@@ -78,6 +78,7 @@ screen menu_painel(titulo):
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
 
+# Linha e fio são dois itens da lista: quem dá o respiro é o vbox da página.
 screen pref_linha(rotulo, dica=None):
     $ tam = menu_tam()
     hbox:
@@ -85,13 +86,14 @@ screen pref_linha(rotulo, dica=None):
         vbox:
             xsize 760
             yalign 0.5
-            text rotulo style "nb_texto" size tam
+            text rotulo style "nb_texto" size tam bold True
             if dica:
                 text dica style "nb_dica" size (tam - 6)
         hbox:
             spacing 14
             yalign 0.5
             transclude
+    add Solid("#3a4652") ysize 2
 
 # Duas escolhas lado a lado. A da direita leva o id da preferência; a da esquerda, id + "_nao".
 screen pref_par(ident, ligado, ligar, desligar, nao=_("Desligado"), sim=_("Ligado"), rotulo=""):
@@ -125,7 +127,7 @@ screen preferences(pagina="texto"):
             ysize 700
             vbox:
                 id "pref_conteudo"
-                spacing (10 if texto_maior_ativo() else 14)
+                spacing PREF_RESPIRO[aberta][texto_maior_ativo()]
                 if aberta == "texto":
                     use pref_pagina_texto
                 elif aberta == "som":
@@ -143,7 +145,7 @@ screen pref_pagina_texto():
     use pref_linha(_("Tamanho do texto"), _("Maior aumenta falas, escolhas e telas.")):
         use pref_par("pref_texto_maior", persistent.texto_maior, SetField(persistent, "texto_maior", True),
                      SetField(persistent, "texto_maior", False), _("Normal"), _("Maior"), _("Tamanho do texto"))
-        text pref_frase_exemplo():
+        text _("“Boas-vindas!”"):
             style "nb_texto"
             size (42 if persistent.texto_maior else gui.text_size)
             yalign 0.5
@@ -217,6 +219,9 @@ screen pref_pagina_salvar():
     use pref_linha(_("Salvamento automático"), _("Guarda uma partida ao concluir cada semana e a cada conquista.")):
         use pref_par("pref_autosave_marcos", persistent.autosave_marcos, SetField(persistent, "autosave_marcos", True),
                      SetField(persistent, "autosave_marcos", False), rotulo=_("Salvamento automático"))
+    use pref_linha(_("Ao voltar, mostrar onde parei"), _("Um resumo curto depois de carregar uma partida.")):
+        use pref_par("pref_retomada", persistent.rw_retomada_ativa, SetField(persistent, "rw_retomada_ativa", True),
+                     SetField(persistent, "rw_retomada_ativa", False), rotulo=_("Ao voltar, mostrar onde parei"))
     if renpy.has_screen("tutorial_rever_botao"):
         use pref_linha(_("Guia de uso"), _("Mochila, celular e notebook. Não altera a partida.")):
             textbutton _("Rever guia de uso"):
