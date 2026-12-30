@@ -332,6 +332,47 @@ testsuite evo_jogos:
         pause until eval jogos_prova.pag() == "fim"
         assert eval louca_rodadas == 1 and louca_altura > 0 and jogos_recorde["louca"] == jogos.mesa.res.pts
 
+    testcase menu_solta_tudo:
+        parameter jogo = ["louca", "frescobol", "pombo"]
+        parameter modo = ["jogos_jogar", "jogos_calma"]
+        run Call("joguinhos_abrir", jogo)
+        pause until screen "joguinhos"
+        click id modo
+        pause until eval jogos_prova.pag() == "jogo"
+        run Function(jogos_prova.anda, 1)
+        run Function(jogos_prova.tecla, 32)
+        run Function(jogos_prova.tecla, 1073741903)
+        run Function(jogos_prova.tecla, 111)
+        pause until eval jogos.mesa.ent.dir == 1
+        # A tecla Pause abre o menu do jogo, e as teclas são soltas lá dentro.
+        run Function(jogos_prova.tecla, 1073741896)
+        pause until screen "save"
+        assert eval not jogos.mesa.dirs and not jogos.mesa.seg and not jogos.mesa.ent.segura and not jogos.mesa.ent.acao
+        assert eval not [c for c in jogos.CANAIS + ("jogos_colunas",) if renpy.music.get_playing(c)]
+        run Function(jogos_prova.tecla, 32, False)
+        run Function(jogos_prova.tecla, 1073741903, False)
+        pause .1
+        run Function(jogos_prova.tecla, 27)
+        pause until screen "joguinhos"
+        assert eval jogos.mesa.para
+        assert id "jogos_continuar"
+        $ rw_jogos_r = jogos.mesa.J.t
+        pause .2
+        assert eval jogos.mesa.J.t == rw_jogos_r
+        run Function(jogos_prova.tecla, 112)
+        pause until eval not jogos.mesa.para
+        pause .1
+        assert eval not jogos.mesa.dirs and not jogos.mesa.seg
+        # O menu de acessibilidade abre por cima da partida.
+        run Function(jogos_prova.tecla, 1073741903)
+        pause until eval jogos.mesa.ent.dir == 1
+        run ToggleScreen("_accessibility")
+        pause until eval jogos.mesa.para
+        assert eval not jogos.mesa.dirs
+        run ToggleScreen("_accessibility")
+        pause .1
+        assert eval jogos.mesa.para
+
     testcase dois_dedos:
         run Call("joguinhos_abrir", "frescobol")
         pause until screen "joguinhos"

@@ -554,6 +554,16 @@ init -1 python in jogos:
             renpy.redraw(quadro, 0)
             renpy.restart_interaction()
 
+        def interrompe(self):
+            """Um menu do jogo abriu por cima. A tecla será solta lá dentro, onde a partida não ouve."""
+            if self.J is None or self.para:
+                return
+            if self.J.fase == "fim":
+                self.solta()
+                cala(True)
+            else:
+                self.pausa(True)
+
         def atende(self):
             """O que um quadro pediu e só pode acontecer fora do desenho."""
             p, self.pede = self.pede, None
@@ -672,6 +682,9 @@ init -1 python in jogos:
         """solto: o próprio jogo desenha este."""
         return Estado(id=id, x=x, y=y, w=w, h=h, rotulo=rotulo, icone=icone, pri=pri, aceso=aceso, p=p, solto=solto)
 
+    # Telas do motor que abrem na mesma interação, por cima da partida.
+    POR_CIMA = ("_accessibility", "confirm")
+
     class Quadro(renpy.Displayable):
         """A tela do jogo: anda, desenha e recebe o que a pessoa aperta."""
         def render(self, w, h, st, at):
@@ -683,8 +696,8 @@ init -1 python in jogos:
             agora = time.time()
             dt, m.ult = agora - m.ult, agora
             if not m.para and not m.parado:
-                # Uma pausa longa entre dois quadros é menu aberto, janela minimizada ou aparelho dormindo.
-                if m.J.fase == "jogo" and (dt > 1 or not renpy.display.interface.keyboard_focused):
+                # Uma pausa longa entre dois quadros é janela minimizada ou aparelho dormindo.
+                if renpy.get_screen(POR_CIMA) or m.J.fase == "jogo" and (dt > 1 or not renpy.display.interface.keyboard_focused):
                     m.pede = "pausa"
                 else:
                     m.anda(lim(dt, 0, .05))
@@ -953,6 +966,13 @@ init -1 python in jogos:
         mesa.limpa()
 
     store.config.after_load_callbacks.append(ao_carregar)
+
+    def ao_interagir():
+        # Todo menu do jogo abre uma interação nova, em que a tela dos joguinhos não existe.
+        if mesa.J is not None and not renpy.get_screen("joguinhos"):
+            mesa.interrompe()
+
+    store.config.start_interact_callbacks.append(ao_interagir)
 
 init python:
     def jogos_ponto_de(quem, jogo):
