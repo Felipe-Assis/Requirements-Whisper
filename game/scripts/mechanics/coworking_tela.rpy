@@ -82,7 +82,32 @@ init python:
             partes += [(40, 25), Text(_("Protótipo GranaGo"), size=60, color="#ffffff")]
         return Composite((largura, 900), *partes)
 
+    def _localidade_sem_shader(material, quad, tamanho):
+        # Sem GPU, o motor ignora o shader e esticaria o papel sobre a cena toda.
+        # Inscreve a peça no plano pelo eixo médio das bordas de cima e de baixo.
+        import math
+        a, b, c, d = quad
+        escala = max(1920.0 / tamanho[0], 1080.0 / tamanho[1])
+        cx = 960 + (sum(p[0] for p in quad) / 4 - tamanho[0] / 2) * escala
+        cy = 540 + (sum(p[1] for p in quad) / 4 - tamanho[1] / 2) * escala
+        giro = math.atan2(b[1] - a[1] + c[1] - d[1], b[0] - a[0] + c[0] - d[0])
+        largura = min(math.dist(a, b), math.dist(d, c))
+        altura = min((q[1] - p[1]) * math.cos(giro) - (q[0] - p[0]) * math.sin(giro)
+                     for p, q in ((a, d), (b, c)))
+        tam = max(1, int(largura * escala)), max(1, int(altura * escala))
+        peca = Transform(material, xysize=tam, rotate=math.degrees(giro) or None,
+                         pos=(round(cx), round(cy)), anchor=(0.5, 0.5))
+        return Fixed(peca, xysize=(1920, 1080))
+
+    def _localidade_projecao_dd(st, at, material, quad, tamanho):
+        return localidade_material_projetado(material, quad, tamanho), None
+
     def localidade_material_projetado(material, quad, tamanho=(1536, 1024)):
+        # Imagens declaradas no init antecedem a escolha do renderizador.
+        if renpy.is_init_phase():
+            return DynamicDisplayable(_localidade_projecao_dd, material, quad, tamanho)
+        if renpy.display.draw and renpy.get_renderer_info()["renderer"] == "sw":
+            return _localidade_sem_shader(material, quad, tamanho)
         h0, h1, h2 = coworking_projecao(quad, tamanho)
         return Transform(material, mesh=True,
             shader="rw.coworking_tela", xysize=(1920, 1080),

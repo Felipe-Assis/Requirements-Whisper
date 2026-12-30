@@ -15,7 +15,12 @@ init python:
                        .add("DejaVuSans.ttf", None, None))
 
     def letreiro_suporte(tipo, w, h, cor=None):
-        arte = Transform("images/letreiros/suportes.png", crop=LETREIRO_RECORTES[tipo])
+        atlas = "images/letreiros/suportes.png"
+        if cor and renpy.display.draw and renpy.get_renderer_info()["renderer"] == "sw":
+            # O desenho por software ignora matrixcolor. Preserve o contraste dos selos.
+            tinta = im.matrix.desaturate() * im.matrix.colorize("#342929", cor)
+            return Transform(im.MatrixColor(im.Crop(atlas, LETREIRO_RECORTES[tipo]), tinta), xysize=(w, h))
+        arte = Transform(atlas, crop=LETREIRO_RECORTES[tipo])
         tinta = ColorizeMatrix("#342929", cor) * SaturationMatrix(0.0) if cor else None
         return Transform(arte, xysize=(w, h), matrixcolor=tinta)
 

@@ -63,6 +63,12 @@ testsuite evo_letreiros:
             # Limites dos azulejos sob o tampo e acima do rodapé na arte de 1672 × 941.
             assert eval all(1110 <= x <= 1310 and 475 + (x - 1119) * 0.10 <= y <= 533 + (x - 1119) * 0.20 for x, y in BANDEJAO_OFERTA)
 
+    testcase placa_sem_shader:
+        $ rw_placa = _localidade_sem_shader(Solid("#fff"), BANDEJAO_OFERTA, (1672, 941))
+        assert eval renpy.is_pixel_opaque(rw_placa, 1920, 1080, 0, 0, 1383, 593)
+        assert not eval renpy.is_pixel_opaque(rw_placa, 1920, 1080, 0, 0, 1383, 660)
+        assert not eval renpy.is_pixel_opaque(rw_placa, 1920, 1080, 0, 0, 960, 540)
+
     testcase bandejao_com_camera:
         $ persistent.vida_movimento = True
         $ rw_letreiro_local = "bandejao_universitario_tarde_ocupado"
