@@ -7,6 +7,13 @@ label rw_mercado_chegada:
     "Fim da visita."
     return
 
+label rw_mercado_trajeto:
+    $ set_time(17, 40)
+    $ renpy.dynamic("im_desl")
+    $ im_desl = {"para": "mercado", "hora_fim": rw_merc_hora * 60}
+    "No caminho."
+    return
+
 label rw_mercado_fundo:
     $ renpy.scene()
     $ renpy.show("bg mercado_exterior_dia", what=cenario_cobrir(rw_merc_arte))
@@ -30,6 +37,9 @@ init python:
         while isinstance(fundo, renpy.display.motion.Transform):
             fundo = fundo.child
         return fundo if isinstance(fundo, RwAmbiente) else None
+
+    def rw_merc_guardada(nome):
+        return any(nome in str(i.identity) for i in renpy.display.im.cache.cache)
 
     def rw_merc_tempo():
         return rw_movimento_tempo(RW_RELOGIO.agora)
@@ -180,6 +190,25 @@ testsuite evo_mercado:
         $ __import__("time").sleep(1.3)
         pause 0.3
         assert eval rw_merc_a == (id(rw_merc_vivo().bando), id(rw_merc_vivo().soltas))
+
+    testcase trajeto_adianta_as_camadas:
+        # Pela hora de chegar, e não pela de sair.
+        parameter hora = [17, 18]
+        $ rw_merc_hora = hora
+        $ renpy.free_memory()
+        run Jump("rw_mercado_trajeto")
+        pause until "No caminho."
+        pause 1.5
+        assert eval rw_merc_guardada("mov_mercado_nuvens") and rw_merc_guardada("mov_soltas")
+        assert eval rw_merc_guardada("mercado_exterior_noite") == (hora == 18)
+        assert eval rw_merc_guardada("mercado_exterior_dia") == (hora == 17)
+
+    testcase bando_logo_na_chegada:
+        # O céu entra no quadro perto dos 2 s: o bando já precisa estar nele, fora do painel.
+        run Jump("rw_mercado_chegada")
+        pause until screen "cenario_endereco"
+        pause 2.2
+        assert eval 700 < rw_merc_vivo().bando.x < 1100
 
     testcase falha_mostra_ilustracao:
         run Jump("rw_mercado_fundo")

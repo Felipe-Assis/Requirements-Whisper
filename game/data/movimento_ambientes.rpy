@@ -9,7 +9,7 @@
 #   "perto" e "alto": nuvens de baixo e de cima (tamanho, altura, pixels por segundo, início);
 #   "sombra": em que ponto da faixa de sombra das nuvens a cena abre;
 #   "solta": (figura, de onde sai, onde pousa, quantas, tamanho);
-#   "aves": faixa do céu por onde um bando passa de dia;
+#   "aves": faixa do céu por onde um bando passa de dia e de onde sai o primeiro, atrás do painel com o nome;
 #   "luzinhas": (x, y, alcance) dos insetos em volta das lâmpadas, à noite.
 define RW_AMBIENTES = {
     "mercado": {
@@ -17,7 +17,7 @@ define RW_AMBIENTES = {
         "perto": (.80, -78, 30, -120), "alto": (.52, 18, 15, 500), "sombra": -420,
         "solta": [("petala", (20, 215, 320, 400), (708, 818), 15, (8, 12)),
                   ("folha", (1150, 30, 1500, 110), (690, 815), 5, (9, 13))],
-        "aves": (20, 95),
+        "aves": (20, 95, 590),
         "luzinhas": [(621, 292, 34), (1138, 386, 24), (700, 446, 22)],
     },
 }

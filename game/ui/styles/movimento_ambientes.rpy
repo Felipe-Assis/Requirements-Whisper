@@ -92,18 +92,18 @@ init python:
                     self.recomeca()
 
     class RwBando(python_object):
-        def __init__(self, sorteio, faixa):
+        def __init__(self, sorteio, faixa, x):
             r = sorteio.random
-            self.x, self.y, self.v = -60.0, faixa[0] + r() * (faixa[1] - faixa[0]) + 30, 92 + r() * 24
+            self.x, self.y, self.v = x, faixa[0] + r() * (faixa[1] - faixa[0]) + 30, 92 + r() * 24
             self.aves = [(-((i + 1) // 2) * (30 + r() * 12), (-1 if i % 2 else 1) * ((i + 1) // 2) * (9 + r() * 7),
                           r() * 6, 9 + r() * 4) for i in range(5 + int(r() * 3))]
 
     class RwAmbiente(renpy.Displayable):
         """Um lugar com vento. O tempo vem de rw_movimento_tempo, que para com escolha e bancada."""
 
-        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando"]
+        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "primeiro"]
         modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
-        falhou = chegando = False
+        falhou = chegando = primeiro = False
         atraso = proximo_bando = 0.0
 
         def __init__(self, lugar, noite, arquivo, **properties):
@@ -187,7 +187,8 @@ init python:
             if self.ultimo is None or tempo < self.ultimo:
                 self.sorteio = _RwSorteio(int(tempo * 60) + len(self.lugar))
                 self.soltas = [RwSolta(self.sorteio, regra, i) for regra in dados["solta"] for i in range(regra[3])]
-                self.bando, self.proximo_bando, self.ultimo = None, tempo + 1.2, tempo
+                self.bando, self.proximo_bando, self.ultimo = None, tempo + .8, tempo
+                self.primeiro = True
             dt = min(.05, tempo - self.ultimo)
             self.ultimo = tempo
             if not dt:
@@ -199,7 +200,9 @@ init python:
                 if self.bando.x > 1900:
                     self.bando, self.proximo_bando = None, tempo + 9 + self.sorteio.random() * 8
             elif "aves" in dados and not self.noite and tempo >= self.proximo_bando:
-                self.bando = RwBando(self.sorteio, dados["aves"])
+                # Quem só lê o nome do lugar e avança também precisa ver o bando.
+                self.bando = RwBando(self.sorteio, dados["aves"], dados["aves"][2] if self.primeiro else -60.0)
+                self.primeiro = False
 
         def desenha_soltas(self, rv, dados, tempo, zoom, tela):
             folhas = renpy.render(self.camadas()[8], 704, 192, 0, 0)
@@ -254,6 +257,21 @@ init python:
                 peca = Model(size=(lado * zoom, lado * zoom)).texture(imagens[8]).texture(imagens[2]).shader("rw.movimento_ave")
                 peca.uniform("u_rw_celula", float(round((1 - asa) * 4))).uniform("u_rw_onde", (x - lado / 2, y - lado / 2, lado))
                 rv.subpixel_blit(peca.render(0, 0, 0, 0), tela(x - lado / 2, y - lado / 2))
+
+    def rw_movimento_adiantar():
+        """Carrega as camadas do destino enquanto o trajeto está na tela."""
+        desl = getattr(store, "im_desl", None)
+        arte = cenario_fachada(desl["para"]) if desl else None
+        if not arte or not im_animacoes_ligadas():
+            return
+        # O relógio só anda depois do trajeto: vale a luz da hora de chegar.
+        for periodo in (time_period(desl["hora_fim"] // 60 % 24), "dia"):
+            arte = arte.rsplit("_", 1)[0] + "_" + periodo + ".png"
+            if arte in RW_AMBIENTES_ARTE:
+                renpy.display.predict.displayable(RwAmbiente(*(RW_AMBIENTES_ARTE[arte] + (arte,))))
+                return
+
+    config.predict_callbacks.append(rw_movimento_adiantar)
 
     def rw_ambiente(arquivo):
         """O fundo de um lugar: vivo, se ele tiver camadas; senão, a ilustração de sempre."""
