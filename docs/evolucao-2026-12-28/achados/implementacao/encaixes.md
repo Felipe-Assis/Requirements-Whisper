@@ -180,3 +180,6 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Aplicativos pessoais (2E), `7d42c67d`,** revisados, com dez ajustes. Os dois graves: a wiki ensinava a rotina das 72 h errada, e a Copa publicava horário diferente do confirmado; as onze telas foram vistas e aprovadas pela coordenação. A própria 2E liga as cinco cenas que eram da 2C.
 - [ ] **Aplicativos das empresas (2D), `20d83223`,** seis de sete achados resolvidos. Falta dar nomes diferentes às duas cópias do SGC, "com a regra nova" e "com a regra antiga"; a frente junta a main e liga as quatro cenas de publicação.
 - [ ] **Tradução das falas (1C).** Lista em [1c-textos-para-traducao.tsv](entregas/1c-textos-para-traducao.tsv), mais o quadro e o mural de `provas/1c/testes-python.md`. Fazer num lote só, depois que as frentes da onda 1 entrarem.
+- [ ] **Notebook (2B), `615a25dc`,** em revisão pelo Astra; telas vistas pela coordenação. Junta depois da 1B, porque contém o `48823662`. Pedidos: "Para continuar" com o que falta de verdade e foto no Papo.
+- [ ] **Palavra "selected" em inglês** na leitura em voz dos botões escolhidos, no jogo inteiro. Da 1B.
+- [ ] **Pastas criadas por engano:** `C:\x` e `C:\Users\Felipe\dev-null`, de um comando da 2B. Só apagar com a palavra do dono.
