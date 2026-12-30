@@ -428,3 +428,54 @@ testsuite evo_aplicativos:
         assert eval rw_player_selected is None
         keysym "K_ESCAPE"
         pause until not screen "app_tocador"
+
+    testcase vagas_so_para_reler:
+        parameter caso = [("celular", False), ("celular", True), ("notebook", False), ("notebook", True)]
+        $ rw_apl_onde, rw_apl_maior = caso
+        $ persistent.texto_maior = rw_apl_maior
+        $ persistent.rw_finais = {"carreira": [], "vida": [], "rotas": {}, "faixas": {"saude": "B"}}
+        $ epi_vaga = None
+        $ rw_apl_semana(5, "startup")
+        $ rw_apl_app = ("vagas", rw_apl_onde)
+        run Call("rw_apl_tela")
+        pause until screen "app_vagas"
+        assert "Estágio com bolsa"
+        # T06: a marca é símbolo e texto, só na vaga já vivida.
+        assert eval vagas_marca("saude") == "✓ Você já viveu esta" and not vagas_marca("corporativo")
+        assert id "vaga_marca_saude"
+        assert not id "vaga_marca_corporativo"
+        assert not id "portal_candidatar"
+        screenshot rw_insp.cap("vagas_meio_" + rw_apl_onde, rw_apl_maior)
+        click id "vagas_ler_corporativo"
+        pause 0.1
+        screenshot rw_insp.cap("vagas_lendo_" + rw_apl_onde, rw_apl_maior)
+        assert not id "vagas_recomecar"
+        $ epi_vaga = {"rota": "corporativo"}
+        $ rw_apl_semana(8, "startup")
+        $ rw_apl_app = ("vagas", rw_apl_onde)
+        run Call("rw_apl_tela")
+        pause 0.1
+        assert eval vagas_epilogo()
+        if eval rw_apl_onde == "notebook":
+            assert id "vagas_recomecar"
+        screenshot rw_insp.cap("vagas_fim_" + rw_apl_onde, rw_apl_maior)
+        keysym "K_ESCAPE"
+        pause until not screen "app_vagas"
+        $ persistent.rw_finais = None
+        $ epi_vaga = None
+
+    testcase vagas_na_primeira_manha:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ persistent.rw_finais = {"carreira": [], "vida": [], "rotas": {}, "faixas": {"corporativo": "A"}}
+        $ chosen_job = ""
+        run Show("portal_vagas")
+        pause until screen "portal_vagas"
+        assert id "vaga_marca_corporativo"
+        assert not id "vaga_marca_saude"
+        screenshot rw_insp.cap("vagas_abertura", maior)
+        click id "portal_detalhes_corporativo"
+        pause 0.1
+        screenshot rw_insp.cap("vagas_abertura_detalhe", maior)
+        run Hide("portal_vagas")
+        $ persistent.rw_finais = None
