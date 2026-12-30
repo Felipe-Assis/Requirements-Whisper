@@ -484,3 +484,29 @@ O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Ch
 “Uma nova ideia de expressao é um coracao partido (💔), um brilho (✨), 💪 (pode deixar, confiança), 🙏 (rezando, alivio, agradecendo), 💤 (cansado ou com preguiça). Pode usar sua criatividade para elaborar outros tambem.” Pediu também um ícone de zangado ou irritado, o sinal pequeno por cima da foto nas conversas do celular, a nuvem com as bolinhas apontando para a cabeça, menos distância e um lugar próprio para cada tipo. Os emojis dentro das mensagens são outra coisa: “é livre de acordo com a personalidade de cada um”.
 
 **Como a coordenação leu.** São doze sinais: os seis pedidos e seis extras (bufando, suspiro, nota musical, nuvenzinha de chuva, foguinho e confete). Entram sem nova votação e aparecem numa página para ele ver. [Pedido completo](achados/implementacao/pedidos/1f-novos-sinais.md).
+
+**Movimento, no mesmo dia.** “Em particular, nas cenas os emotes podem ate ser animados (por exemplo, girando, pulsando, etc). Veja se faz sentido”. Faz: cada sinal ganha um gesto curto, uma vez só, e fica parado com o movimento desligado e no celular. Detalhes no mesmo pedido.
+
+**Aprovados em 30/12/2026.** Depois de ver [os 21 sinais em movimento](sinais-em-movimento.html): “Eu gostei muito dos sinais, aprovados, pode seguir com a orquestração”. Vale para desenhos, gestos e lugares. A junção não muda isso; qualquer troca de desenho volta a ele.
+
+**Voto, 30/12/2026.** Depois de ver a [página da letra](letra-do-jogo.html): “Eu gostei da fonte (A), mas acredito que dentro da mensagem no smartphone e notebook, poderia ter outra fonte para diferenciar e ser mais imersivo. faz sentido?”.
+
+**Como a coordenação leu.** A opção A (Atkinson Hyperlegible Next) vale para o jogo. Dentro da tela do celular e do notebook entra outra letra, a do aparelho. Fala, narração, escolhas, Preferências, Salvar, HUD e joguinhos ficam na A. Comparação nas telas novas antes de escolher a letra dos aparelhos; ele vê e decide.
+
+## Caixa de fala transparente, 30/12/2026
+
+“Uma outra coisa quie percebi é que muitas vezes a caixa de dialogo pode cobrir muito da tela, poderia ter uma opcao nas configuracoes para poder deixar transparente a caixa e exibir apenas o texto (mas por padrao vai a caixa de dialogo). E talvez tenha q ajustar a borda ou sobmreamento da letra para ela ficar legivel direto no cenario. Ataque isso em paralelo”.
+
+**Como a coordenação leu.** Uma escolha nas Preferências, com a caixa de hoje como padrão. A letra ganha contorno e sombra só no modo sem caixa. Conferir também o que a caixa escondia na parte de baixo das cenas (T07).
+
+## Cuidado com versão antiga, 30/12/2026
+
+“Estou percebendo durante as sessoes que estao jogando, que tem algumas coisas aparecendo e q ja corrigimos teoricamente (exemplo o rosto como emoji no lugar dos sinais […]). Ou telas antigas do chat, etc. Cuidado para nao pegar uma versao antiga como base para montar o worktree e gerar desvios ou regressoes”.
+
+**Resposta.** Conferidas as 14 frentes: nenhuma junção devolveria arquivo do jogo à versão antiga. O antigo aparece nos testes porque os sinais e a conversa nova ainda não estão na main. Papo e sinais passam à frente na fila de junção.
+
+## Letra do celular, do notebook e do SGC, 30/12/2026
+
+“Vou com sua sugestao. Aparelhos: 1. Sigo sua sugestao para o SGC”.
+
+Fica a opção 1 dentro do celular e do notebook, a letra larga de hoje no SGC e a letra A nas bancadas, como a página propunha.

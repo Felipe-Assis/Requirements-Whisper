@@ -34,7 +34,7 @@ aprender fica só no tempo livre: os 8 registros, as 21 decisões, a escrita liv
    ensaio; −1 para quem revisa o rollback com o Jorge; 0 para quem vai descansar. A linha entra dentro de cada opção do
    menu, porque a cena não guarda a escolha numa variável.
 3. **Locais fechados na semana 8** (sexta à noite): Refeitório ("Fechado depois das 18h") e Sala de servidores
-   ("Reservada para a janela, abre às 23h30"). O SIS permite `fechados` com motivo; ninguém da agenda está neles.
+   ("Reservada para a janela, de 0h às 4h"). O SIS permite `fechados` com motivo; ninguém da agenda está neles.
 4. **Observar na central nas semanas 1 a 7** dá amizade +0,5 à Rosângela. Os atendentes observados (Paulo, Neusa) não
    têm id de amizade; a Rosângela autoriza e acompanha a observação. Na semana 8 (turno da noite) não há amizade.
 5. **Rastreabilidade:** o quadro tem um teste isca que nenhum critério usa (`T6`, que só confere se o botão some) e um
@@ -128,7 +128,7 @@ textura de papel, fundo transparente, sem texto. A forma muda de um para outro (
 - No mapa: corredor estreito de racks pretos com LEDs azuis e verdes, piso elevado de placas perfuradas e, no canto, o
   rack bege antigo da Tia Neide com uma etiqueta de papel amarelada (sem texto legível). Mesa dobrável com notebook.
 - Ícone: um rack visto de frente, com três fileiras de pontinhos de luz.
-- Estado nas semanas 1 a 6: "Abre na semana 7". Na semana 8: "Reservada para a janela (abre às 23h30)".
+- Estado nas semanas 1 a 6: "Abre na semana 7". Na semana 8: "Reservada para a janela, de 0h às 4h".
 
 ### 1.3 Dados (`game/data/intermissoes/corporativo.rpy`, `init 3 python`)
 
@@ -195,7 +195,7 @@ init 3 python:
         8: {"dia": _("Sexta"), "inicio": (18, 0), "bloco": 180, "mesmo_dia": False,
             "agenda": {"baia": ["co_dev", "co_qualidade"], "cafe": ["co_mentora"], "arquivo": ["co_legado"]},
             "fechados": {"refeitorio": _("Fechado depois das 18h"),
-                         "servidores": _("Reservada para a janela (abre às 23h30)")},
+                         "servidores": _("Reservada para a janela, de 0h às 4h")},
             "ajudar": {}, "observar": {"central": None}, "estudar": None},
     }
 ```
@@ -257,8 +257,8 @@ Nenhum `set_time` das cenas precisa mudar (conferido com os horários de cada ce
 |---|---|---|---|---|---|
 | 1 | `co_02` (segunda) | 17h30 | sexta 15h–17h | `co_03` | sexta 19h30 |
 | 2 | `co_07` (sexta) | 16h15 | sexta 16h30–19h30 (`mesmo_dia`) | `co_08` | sexta 20h |
-| 3 | `co_11` (quinta) | 18h30 | sexta 15h–18h | `co_12` | sexta 19h |
-| 4 | `co_13` (terça) | 17h | sexta 13h–16h | `co_14` | sexta 16h |
+| 3 | `co_11` (quinta) | 19h25 | sexta 15h–18h | `co_12` | sexta 19h10 |
+| 4 | `co_13` (terça) | 17h45 | sexta 13h–16h | `co_14` | sexta 17h |
 | 5 | `co_15` (quarta 22h30, texto da sexta) | — | sexta 15h–18h | cartão da semana 5 | — |
 | 6 | `co_16` (quarta) | 16h30 | sexta 15h–18h | cartão da semana 6 | — |
 | 7 | `co_17` (quinta) | 11h40 | quinta 14h–17h | cartão da semana 7 | — |
@@ -419,7 +419,7 @@ Combinações que cabem em 120 min: observar + conversar; ajudar + conversar; es
 
 - **Gancho:** A, entre `co_11_inspecao` e `co_12_casa_sem3`.
 - **Contexto:** história, casos de uso, critério e caça à ambiguidade (segunda); almoço (terça); inspeção e escrita
-  livre (quinta, até 18h30, −1 de energia). Na semana 4 vêm arquitetura e os 25 anos do Jorge.
+  livre (quinta, até 19h25, −1 de energia). Na semana 4 vêm arquitetura e os 25 anos do Jorge.
 - **Para a aula:** ver o outro lado do chamado (Edson na central) e a origem histórica dos dados.
 
 | baia | central | café | refeitório | arquivo | sala_cab | servidores |
@@ -996,7 +996,7 @@ depois citam março. Local: Sala do arquivo, exceto na semana 4 (baia); a primei
   conta que já gravou a da Tia Neide na quarta e que "ficou divertido e inútil: ninguém sabe o que fazer com aquilo".
   Sem `co_conq_memoria`, ele diz que pensou desde a festa e quer começar. Os dois escrevem a página num modelo de seis
   campos: o que faz; quando e por que nasceu (greve, março de 2013, fila de três mil); onde está (`TRG_FECHA_SENHA_72H`,
-  job das 2h); o que mudou depois (descrição padrão e autor "sistema", decididos na semana 3); o que quebra se mexer
+  job de hora em hora); o que mudou depois (descrição padrão e autor "sistema", decididos na semana 3); o que quebra se mexer
   (fila de senha, relatório mensal, hora do Norte); quem sabe mais.
 - **O que se aprende:** causo vira documentação quando responde "o que eu faço com isso?". Registrar a decisão junto
   com o contexto (o porquê) é o que protege quem vem depois.
@@ -1250,7 +1250,7 @@ Só narrativa: nenhum contador, decisão ou conquista muda. Os dois caminhos che
 
 | Cena | Âncora | Linha | Efeito |
 |---|---|---|---|
-| `co_11_inspecao` | depois de `$ set_time(18, 30)` (fim da cena) | `$ energia_gastar(1, _("inspeção até 18h30"))` | −1 |
+| `co_11_inspecao` | depois de `$ set_time(19, 25)` (fim da cena) | `$ energia_gastar(1, _("inspeção até 19h25"))` | −1 |
 | `co_15_gestao` | dentro da opção "\"Eu fico com você no ensaio.\"" | `$ energia_gastar(2, _("ensaio de quarta até tarde"))` e `$ im_hora_extra_somar(30)` | −2, bloco da S5 −30 min |
 | `co_15_gestao` | dentro da opção "\"Reviso o roteiro de rollback com o [NOME_CO_LEGADO].\"" | `$ energia_gastar(1, _("revisão do rollback depois do expediente"))` | −1 |
 | `co_15_gestao` | opção "\"Vou descansar; tenho prova na quinta.\"" | nenhuma | 0 (ajuste 2) |

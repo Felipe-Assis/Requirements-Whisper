@@ -78,7 +78,7 @@
     "sfx": "laptop_open",
     "volume": 0.35,
     "reason": "Abre o computador para consultar roteiro e formulário na entrevista.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:32"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:35"
   },
   {
     "character": null,
@@ -150,7 +150,7 @@
     "sfx": "object_place",
     "volume": 0.32,
     "reason": "Luminária é devolvida e posta na mesa somente no ramo de entrega confirmada.",
-    "source": "game/story/favores/04_feira.rpy:120"
+    "source": "game/story/favores/04_feira.rpy:121"
   },
   {
     "character": null,

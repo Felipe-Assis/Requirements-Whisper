@@ -155,11 +155,11 @@ testsuite interiores_integracao:
 
     testcase fundo_segue_relogio_existente:
         parameter evidencia = ["saude_ficha", "trocado_roteiro", "farol_atendimento"]
-        parameter hora = [5, 6, 11, 12, 17, 18, 23]
+        parameter hora = [5, 6, 11, 12, 18, 19, 23]
         $ rw_interior_preparar(evidencia)
         $ set_time(hora, 0)
         $ rw_interior_caso = RW_INTERIOR_CASOS[evidencia]
         # A central tem um alias de manhã; os outros dois interiores usam
         # o mesmo alias diurno. A noite continua sendo uma imagem própria.
-        $ rw_interior_esperado = rw_interior_caso["noite"] if hora >= 18 or hora < 6 else rw_interior_caso.get("manha", rw_interior_caso["dia"]) if hora < 12 else rw_interior_caso["dia"]
+        $ rw_interior_esperado = rw_interior_caso["noite"] if hora >= 19 or hora < 6 else rw_interior_caso.get("manha", rw_interior_caso["dia"]) if hora < 12 else rw_interior_caso["dia"]
         assert eval im_poi_bg(rw_interior_caso["poi"], rw_interior_caso["semana"]) == rw_interior_esperado

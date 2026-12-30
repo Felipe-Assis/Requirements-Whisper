@@ -383,25 +383,26 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 0A, segundo lote | junto na main | até `0ccbbe4d` | 17/17 nas suítes da frente e lint limpo; revisão do Opus corrigida e relida | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
 | 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
 | 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
-| Encaixe (D13) | revisado pelo Astra, em ajuste | `ef0ca29d` a `e4003554` | lint, 24 suítes e `tools/test_encaixe.py` | copa da Startup, César no café, Kauã na praça, bordas de duas cadeiras; conflito com a 1C em seis arquivos |
+| Encaixe (D13) | na main | `691e0b1f`, junção `1fbb231e` | lint e cinco suítes na junção; revisão do Astra | sombra dos bancos em que Guto e Rafa se sentam |
 | 1A | em andamento, base corrigida após a revisão | até `d7398adc` | piloto do Mercado aprovado no visual | enquadramento da chegada ao prédio da equipe; pular a partir da segunda vez; demais fachadas (M08) |
 | 1B | estilos, pausa, J10 e Preferências na main; Salvar, Carregar e retomada em andamento | junções `6db0c62b` e `c3b10941` | lint e suítes a cada junção | marca de escolhido; revisão Astra da frente inteira |
-| 1C | primeiro ponto em revisão | `4ed88ad0` | lint, rotas, testes Python, áudio e 22 percursos | revisão Astra em duas partes; depois finais, imagens de semana, hora do céu e tradução |
+| 1C | encerrada na main | `ebd054be`, `44f9b3b6`, junções `820dd8b6` e `f44a8d2a` | lint, percursos, nove suítes nas junções e testes Python | falta a tradução, num lote só |
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
-| 1D | em andamento | | | |
-| 1E | luz na main; sombra e nitidez em revisão pelo Opus | luz `dd0279c4`, junção `08c9d999`; sombra `c80b1206` e `1137cfa1`; nitidez `2f627447` | lint, `evo_luz`, `evo_sombra`, `evo_sombra_fluxo`, vizinhas | medir os pés de novo e conferir apoios depois do Encaixe |
+| 1D | na main | `b277d0ae`, `2175f853`, junção `95f8aa4c` | lint e quatro suítes na junção; oito na branch | encaixes para 2A, 2B e 3A em `provas/1d/relatorio.md` |
+| 1E | luz, sombra e nitidez na main | luz `dd0279c4`, junção `08c9d999`; sombra e nitidez `2b269d3f`, junção `ed7f800f` | lint e quatro suítes na junção; duas revisões Opus | conferir na web e em celular |
 | 1F | pronta e revisada pelo Opus | `020daf47` | `evo_emotes` 28, `evo_emotes_encaixe`, `emotes_personagens` 27 | aplicar os textos da 1C por ID; três do celular com a 2A |
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
-| 1H | pronta em onze cenas | `da8d853b` | lint, 90 casos, onze chamadas conferidas sobre a 1C, onze pranchas aceitas pela coordenação | aplicar o patch com a 1C |
-| Fonte (D14) | estudo em andamento | | | página para o dono votar; Opus nas telas, personas às cegas, Astra como segunda opinião |
-| 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
+| 1H | na main | `da8d853b`, `aa9bf57c`, junção `db9db138` | lint e quatro suítes na junção; onze pranchas aceitas | — |
+| Fonte (D14) | aprovada: A no jogo e nas bancadas, opção 1 no celular e no notebook, DejaVu no SGC | `d37ea6ac` e `872eaf5b` (páginas) | páginas conferidas em 1500 e 390 px | troca depois de 2A, 2B, 2D e 2E na main e antes das imagens do guia |
+| 1I | na main, ainda desligada | b2bcc4a9 | Astra Medium, junto com os dois patches | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
+| Caixa (T07) | em andamento | | | Opus High; Astra revisa; sobre `48823662` da 1B, `screen say` só |
 | Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
 | Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
-| 2A | peças comuns na main; Papo, Contatos e troca do botão em andamento | `b133a3d4`, junção `6e1659d9` | lint e seis suítes | revisão Astra da frente inteira |
-| 2B | em andamento, primeiro lote | | | |
+| 2A | frente inteira entregue em `bc44f752`, em revisão | `b133a3d4`, junção `6e1659d9`; `c724a24b`, `7cd15573` | lint e 21 suítes; faltam 10 | Astra; passa à frente na junção, depois da 1C |
+| 2B | primeiro lote pronto em `615a25dc`, em revisão | `7af14468` a `615a25dc` | lint e 21 suítes na versão conjunta | Astra; junta depois da 1B; câmera nas duas barras depois da 2F |
 | 2C | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) | | | espera: 1C junta |
-| 2D | em andamento | | | |
-| 2E | em andamento, primeiro lote | | | |
+| 2D | sete achados corrigidos em `20d83223`, em releitura | `f1c4b70a`, `0afcb0d7`, `20d83223` | lint, `evo_produtos` 61, `evo_fases` 7 | liga as quatro cenas de publicação sobre a main nova |
+| 2E | sete aplicativos prontos em `7d42c67d`, em revisão | `c219b479` a `7d42c67d` | lint, `evo_aplicativos` 30, cinco suítes vizinhas | Astra; liga as cinco cenas que eram da 2C |
 | 2F | revisada, em ajuste | `d0f08c9b` | lint, 13 casos de `evo_camera`, 3 com os patches | oito consertos da revisão, com um grave no save; patches na 2A, 2B e 2C; Linux e toque físico |
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | espera: 1C e 2D juntas; Astra revisa J05 e a cadeia J01 e C06 |

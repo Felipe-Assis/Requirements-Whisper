@@ -43,7 +43,7 @@ testsuite mainquest_documentos:
         click id "av_documento_voltar"
         pause until screen "say"
         advance until screen "choice"
-        click "Tiraria a tabela do requisito; a equipe consulta a escala depois."
+        click "Tiraria a tabela do requisito. A equipe consulta a escala depois."
         advance until screen "choice"
         click "Acrescento a regra para valores fora de 0 a 10 e casos de teste nas fronteiras."
         advance until screen "av_documento_tela"
@@ -99,7 +99,7 @@ testsuite mainquest_documentos:
         assert eval "C6" in str(notebook_documento("co_doc_arquitetura_visual"))
         screenshot rw_insp.cap("consumidor_compasso_trilha", False)
         keysym "K_ESCAPE"
-        advance until "Critério sem teste. Bem achado."
+        advance until "Ó, um critério sem teste. Bem achado!"
 
     testcase fichas_persistentes_sem_efeito:
         parameter rota = ["saude", "startup", "corporativo"]

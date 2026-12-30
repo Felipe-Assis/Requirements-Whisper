@@ -63,14 +63,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `joice_semana_1` · linha 145 | Olhar os rascunhos e ouvir o que ela queria destacar | `joice_escolha = "ouvir"` |
 | `joice_semana_1` · linha 150 | Comparar o desenho com uma tela cheia de botões | `joice_escolha = "estudar"` |
 | `joice_semana_1` · linha 155 | Dizer que hoje você precisa de uma conversa mais leve | `joice_escolha = "pausa"` |
-| `joice_semana_1` · linha 160 | Contar do almoço | Resposta: joice "Com sobremesa? Então o dia já está ganho." |
-| `joice_semana_1` · linha 162 | Contar de uma bobagem que fez você rir | Resposta: joice "Essa eu vou guardar. Amanhã eu conto para alguém como se fosse minha." |
+| `joice_semana_1` · linha 160 | Contar do almoço | Resposta: joice "Com sobremesa? Então o dia já tá ganho!" |
+| `joice_semana_1` · linha 162 | Contar de uma bobagem que fez você rir | Resposta: joice "Essa eu vou guardar. Amanhã eu conto pra alguém como se fosse minha." |
 | `joice_semana_1` · `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` · linha 168 | Emprestar a caneta | `caneta_evento("emprestada", "joice")` |
-| `joice_semana_1` · `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` · linha 173 | Ficar com a caneta para suas anotações | Resposta: joice "Claro. O lápis está aqui justamente para essas horas." |
+| `joice_semana_1` · `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` · linha 173 | Ficar com a caneta para suas anotações | Resposta: joice "Claro. O lápis tá aqui pra essas horas." |
 | `joice_semana_2` · linha 203 | Contar uma experiência que você já viveu no estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_cafe_projeto` |
 | `joice_semana_2` · linha 206 | Ouvir o que está pesando no projeto dela | `joice_escolha = "ouvir"` |
 | `joice_semana_2` · linha 212 | Ficar um pouco sem discutir trabalho | `joice_escolha = "pausa"`; `g1_escurece("j7_casual_preto")`; `g1_escurece()` |
-| `joice_semana_2` · linha 231 | Ela pediu mais cinco minutos. | Resposta: joice "Vou respeitar. Raramente um móvel me entende." |
+| `joice_semana_2` · linha 231 | Ela pediu mais cinco minutos. | Resposta: joice "Vou respeitar. É raro um móvel me entender." |
 | `joice_semana_2` · linha 233 | Eu também precisava sentar. | Resposta: joice "Então fica. Não precisa inventar assunto." |
 | `joice_semana_3` · linha 263 | Oferecer ajuda para anotar os movimentos | `joice_escolha = "estudar"`; `favor_aceitar("concurso_joice")` |
 | `joice_semana_3` · linha 269 | Ouvir por que essa peça importa para ela | `joice_escolha = "ouvir"` |
@@ -82,17 +82,17 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `joice_semana_5` · linha 351 | Ouvir a frustração dela | `joice_escolha = "ouvir"` |
 | `joice_semana_5` · linha 355 | Falar do estágio sem pedir uma solução | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_chuva_projeto` |
 | `joice_semana_5` · linha 358 | Propor um intervalo sem assuntos de trabalho | `joice_escolha = "pausa"`; `joice_janela()`; `g1_escurece("j8_chuva")`; `joice_camera()`; `g1_escurece()` |
-| `joice_semana_5` · linha 376 | Serve para guardar preocupação. | Resposta: joice "Só se tiver fundo. Hoje eu trouxe bastante." |
-| `joice_semana_5` · linha 378 | Eu levaria um lanche. | Resposta: joice "Prioridade correta. A minha ia sair com fome e uma ideia ruim." |
+| `joice_semana_5` · linha 376 | Serve para guardar preocupação. | Resposta: joice "Só se tiver fundo, que hoje eu trouxe bastante." |
+| `joice_semana_5` · linha 378 | Eu levaria um lanche. | Resposta: joice "Faz mais sentido que a minha. Eu ia sair com fome e com uma ideia ruim." |
 | `joice_semana_6` · linha 416 | Pedir que ela conte a decisão que deu mais trabalho | `joice_escolha = "ouvir"`; `g1_escurece("j9_casa_noite" if time_period() == "noite" else "j9_casa")`; `g1_escurece()` |
-| `joice_semana_6` · linha 431 | Guardar as duas lado a lado. | Resposta: joice "Sim. Não quero que pareça que comecei sabendo." |
-| `joice_semana_6` · linha 433 | Pedir que conte o que mudou no teste. | Resposta: joice "A costura puxava. No papel eu só via a forma; com movimento, vi o problema." |
+| `joice_semana_6` · linha 431 | Guardar as duas lado a lado. | Resposta: joice "Isso. Não quero que pareça que eu já comecei sabendo." |
+| `joice_semana_6` · linha 433 | Pedir que conte o que mudou no teste. | Resposta: joice "A costura puxava. No papel eu via a forma, mas o problema só apareceu com movimento." |
 | `joice_semana_6` · linha 436 | Contar o que você precisou rever no estágio | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_revisao_projeto` |
 | `joice_semana_6` · linha 445 | Uma calma | Resposta: joice "Boa. Hoje o dia já fez barulho demais." |
 | `joice_semana_6` · linha 448 | Uma para cantar junto | Resposta: joice "Então canta mesmo, hein? Eu começo errado, e você me corrige." |
 | `joice_semana_7` · linha 479 | Perguntar uma coisa que não tenha relação com trabalho | `joice_escolha = "passear"` |
-| `joice_semana_7` · linha 485 | Perto do mar, sem hora para voltar | Resposta: joice "Vou junto. Eu levo a canga, e você escolhe onde tem sombra." |
-| `joice_semana_7` · linha 487 | Em casa, sem ninguém me chamar | Resposta: joice "Também vale. Nesse dia eu nem mando mensagem. Mando no dia seguinte." |
+| `joice_semana_7` · linha 485 | Perto do mar, sem hora para voltar | Resposta: joice "Eu vou junto. Levo a canga, e você escolhe onde tem sombra." |
+| `joice_semana_7` · linha 487 | Em casa, sem ninguém me chamar | Resposta: joice "Também vale. Nesse dia eu nem mando mensagem, mando no dia seguinte." |
 | `joice_semana_7` · linha 489 | Dizer que você gosta da companhia mesmo sem novidades | `joice_escolha = "pausa"` |
 | `joice_semana_7` · linha 493 | Falar do estágio e perguntar se ela quer mudar de assunto | `joice_escolha = "compartilhar"`; `call joice_compartilhar_projeto from _joice_passeio_projeto` |
 | `joice_semana_8` · linha 516 | Comemorar o trabalho dela e perguntar qual desenho ela vai guardar | `joice_escolha = "celebrar"` |
@@ -100,10 +100,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `joice_semana_8` · linha 522 | Dizer que ainda está organizando o que sente | `joice_escolha = "pausa"` |
 | `joice_compartilhar_projeto` · `if joice_previa is not None` · linha 554 | Mostrar uma cópia da interface | `call screen joice_previa_projeto(joice_previa)`; `joice_comentario = joice_previa_comentario(joice_previa)`; `return` |
 | `joice_compartilhar_projeto` · `if joice_previa is not None` · linha 567 | Falar do estágio sem mostrar a tela | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `joice_compartilhar_projeto` · `if joice_fato is None` · linha 574 | Errar na frente de todo mundo | Resposta: joice "Esse eu conheço. Eu erro primeiro na frente do manequim, que não comenta." |
+| `joice_compartilhar_projeto` · `if joice_fato is None` · linha 574 | Errar na frente de todo mundo | Resposta: joice "Ah, esse medo eu conheço. Eu erro primeiro na frente do manequim, que não comenta nada." |
 | `joice_compartilhar_projeto` · `if joice_fato is None` · linha 576 | Não saber o que perguntar | Resposta: joice "Então pergunta isso: ‘o que eu devia estar perguntando?’ Já me salvou numa aula." |
-| `joice_compartilhar_projeto` · linha 592 | Dizer que eu não sabia | Resposta: joice "Eu ensaio essa frase no espelho. Na hora sai outra coisa." |
-| `joice_compartilhar_projeto` · linha 594 | Decidir sem ter certeza | Resposta: joice "Sei como é. Antes de cortar tecido, eu meço três vezes e ainda corto de olho meio fechado." |
+| `joice_compartilhar_projeto` · linha 592 | Dizer que eu não sabia | Resposta: joice "Eu ensaio essa frase no espelho, e na hora sai outra coisa." |
+| `joice_compartilhar_projeto` · linha 594 | Decidir sem ter certeza | Resposta: joice "Sei como é. Antes de cortar tecido eu meço três vezes, e ainda corto de olho meio fechado." |
 | `joice_olhar_caderno` · linha 606 | Abrir o caderno de Joice | `joice_caderno_visto.add(im_semana_atual)`; `call screen joice_caderno`; `call pagina_joice_abrir from _pagina_joice_abrir_caderno` |
 | `joice_olhar_caderno` · linha 613 | Continuar a conversa | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 
@@ -138,7 +138,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 105 | `joice_encontro` | `if im_local == "joice_casa" and not (plano_nome() or "").startswith("joice_casa_")` |
 | 107 | `joice_encontro` | `elif (plano_nome() or "").startswith("campus_sala_quadro")` |
 | 116 | `joice_levanta` | `if campus_na_mesa() and joice_roupa() == "campus"` |
-| 129 | `joice_semana_1` | `if im_semana_atual == 1 and im_local == "joice_campus" and joice_roupa() == "campus" and 6 <= game_hour < 18` |
+| 129 | `joice_semana_1` | `if im_semana_atual == 1 and im_local == "joice_campus" and joice_roupa() == "campus" and time_period() != "noite"` |
 | 141 | `joice_semana_1` | `if not renpy.showing("joice")` |
 | 164 | `joice_semana_1` | `if item_caneta and not caneta_emprestada_para and "joice" not in caneta_gestos` |
 | 169 | `joice_semana_1` | `if joice_emprestar_caneta()` |
@@ -149,7 +149,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 197 | `joice_semana_2` | `if joice_lugar` |
 | 215 | `joice_semana_2` | `if im_local == "joice_cafe"` |
 | 217 | `joice_semana_2` | `else` |
-| 219 | `joice_semana_2` | `if im_semana_atual == 2 and im_local == "joice_cafe" and joice_roupa() == "casual_preto" and 6 <= game_hour < 18` |
+| 219 | `joice_semana_2` | `if im_semana_atual == 2 and im_local == "joice_cafe" and joice_roupa() == "casual_preto" and time_period() != "noite"` |
 | 236 | `joice_semana_2` | `if im_local == "joice_cafe"` |
 | 237 | `joice_semana_2` | `if joice_escolha != "pausa"` |
 | 241 | `joice_semana_2` | `else` |
@@ -166,7 +166,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 337 | `joice_semana_5` | `else` |
 | 340 | `joice_semana_5` | `if im_local == "joice_casa" and not joice_lugar` |
 | 347 | `joice_semana_5` | `else` |
-| 363 | `joice_semana_5` | `if im_semana_atual == 5 and im_local == "joice_casa" and joice_roupa() == "chuva" and 6 <= game_hour < 18` |
+| 363 | `joice_semana_5` | `if im_semana_atual == 5 and im_local == "joice_casa" and joice_roupa() == "chuva" and time_period() != "noite"` |
 | 382 | `joice_semana_5` | `if joice_lugar == "sofa"` |
 | 384 | `joice_semana_5` | `else` |
 | 391 | `joice_semana_6` | `if im_local == "joice_casa"` |
@@ -179,7 +179,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 453 | `joice_semana_6` | `else` |
 | 459 | `joice_semana_7` | `if im_local == "joice_passeio"` |
 | 461 | `joice_semana_7` | `else` |
-| 465 | `joice_semana_7` | `if im_semana_atual == 7 and im_local == "joice_passeio" and joice_roupa() == "praia" and 6 <= game_hour < 18` |
+| 465 | `joice_semana_7` | `if im_semana_atual == 7 and im_local == "joice_passeio" and joice_roupa() == "praia" and time_period() != "noite"` |
 | 498 | `joice_semana_7` | `if im_local == "joice_passeio"` |
 | 500 | `joice_semana_7` | `if namorando()` |
 | 507 | `joice_semana_8` | `if im_local == "joice_casa"` |
@@ -410,17 +410,17 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `joice_projeto_startup` · linha 112 | Perguntar se ela está gostando do app | `jp_apoio = "opiniao"`; `cam25_foco(0.42, 0.24, z=1.20, t=1.8)` |
 | `joice_projeto_saude` · linha 151 | Juntar os dois cafés num só | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `joice_projeto_saude` · linha 153 | Ficar em casa hoje | `return` |
-| `joice_projeto_saude` · linha 182 | A idade, o bairro e a data ainda apontam para alguém | Resposta: developer_test "Isso. O nome sai e a pessoa fica." |
-| `joice_projeto_saude` · linha 184 | Daria para trocar o bairro também | Resposta: developer_test "E aí eu troco a idade, o trabalho, a data da consulta... Se esquecer um, ainda dá para achar a pessoa." |
+| `joice_projeto_saude` · linha 182 | A idade, o bairro e a data ainda apontam para alguém | Resposta: developer_test "Isso! O nome sai, mas dá pra saber quem é." |
+| `joice_projeto_saude` · linha 184 | Daria para trocar o bairro também | Resposta: developer_test "E aí eu troco a idade, o trabalho, a data da consulta... Se eu esquecer um, ainda dá pra achar a pessoa." |
 | `joice_projeto_saude` · linha 203 | Alguém que trocou de telefone três vezes | Resposta: developer_test "E qual é o telefone atual? Ninguém me disse. Anotado!" |
 | `joice_projeto_saude` · linha 206 | Alguém que veio com a neta e esqueceu o documento | Resposta: developer_test "Sem documento. E veio com a neta. Dois casos. Anotado!" |
 | `joice_projeto_corporativo` · linha 236 | Descer para um café | Resposta: "{i}Você arruma a mochila e desce até o térreo.{/i}" |
 | `joice_projeto_corporativo` · linha 238 | Deixar para outro dia | `return` |
-| `joice_projeto_corporativo` · linha 269 | O que foi feito | Resposta: co_solicitante "Isso! Trocou cabo, escreve ‘troquei o cabo’." |
-| `joice_projeto_corporativo` · linha 272 | Quem mexeu e quando | Resposta: co_solicitante "Ajuda. Eu ligo para a pessoa certa. Mas ainda chego lá sem saber no que mexeram." |
-| `joice_projeto_corporativo` · linha 274 | ‘Pode testar’ | Resposta: co_solicitante "Testar o quê? Aí eu ligo de novo." |
-| `joice_projeto_corporativo` · linha 290 | Quem veste | Resposta: co_solicitante "Quem veste. Se não ficou, eu quero poder devolver a peça." |
-| `joice_projeto_corporativo` · linha 293 | Quem costurou | Resposta: co_solicitante "Quem costurou acha que ficou. Quem está na rua com a peça sou eu. Se não ficou, eu quero poder devolver." |
+| `joice_projeto_corporativo` · linha 269 | O que foi feito | Resposta: co_solicitante "Isso! Trocou o cabo, escreve ‘troquei o cabo’." |
+| `joice_projeto_corporativo` · linha 272 | Quem mexeu e quando | Resposta: co_solicitante "Ajuda, porque eu já ligo pra pessoa certa. Mas eu ainda chego lá sem saber no que mexeram." |
+| `joice_projeto_corporativo` · linha 274 | ‘Pode testar’ | Resposta: co_solicitante "Testar o quê? Aí eu tenho que ligar de novo!" |
+| `joice_projeto_corporativo` · linha 290 | Quem veste | Resposta: co_solicitante "Quem veste. Se não ficou bom, eu quero poder devolver a peça." |
+| `joice_projeto_corporativo` · linha 293 | Quem costurou | Resposta: co_solicitante "Quem costurou sempre acha que ficou bom. Só que quem tá na rua com a peça sou eu. Se não ficou, eu quero poder devolver." |
 
 </details>
 
@@ -436,7 +436,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 147 | `joice_projeto_saude` | `if not joice_projeto_pode("saude")` |
 | 232 | `joice_projeto_corporativo` | `if not joice_projeto_pode("corporativo")` |
 | 244 | `joice_projeto_corporativo` | `if game_hour < 17` |
-| 250 | `joice_projeto_corporativo` | `if game_hour >= 18` |
+| 250 | `joice_projeto_corporativo` | `if time_period() == "noite"` |
 
 </details>
 
@@ -530,27 +530,27 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `joice_cel_sa_s2` · linha 28 | Sugerir que ela pergunte quando a última saia atrapalhou | Resposta: joice "(mensagem) Perguntei. Ela pedala e a outra saia prendeu na corrente. E eu aqui pensando em botar quatro bolsos 😅" |
 | `joice_cel_sa_s2` · linha 30 | Responder que é o tipo de palavra que vocês circulam em vermelho | Resposta: joice "(mensagem) Circulei. Ela viu e contou que pedala e que a outra saia prendeu na corrente. Viva a caneta vermelha." |
-| `joice_cel_sa_s3` · linha 46 | Tem. Para quando o próximo ‘e se’ não muda nada | Resposta: joice "(áudio) Então a falta de luz sai. Sem luz ninguém costura mesmo." |
+| `joice_cel_sa_s3` · linha 46 | Tem. Para quando o próximo ‘e se’ não muda nada | Resposta: joice "(áudio) Ah, então a falta de luz sai. Sem luz ninguém costura mesmo." |
 | `joice_cel_sa_s3` · linha 48 | Não tem. Você só escolhe onde parar | Resposta: joice "(áudio) Escolhi: linha, agulha e dedo. O resto a caloura me pergunta na hora." |
-| `joice_cel_sa_s5` · linha 70 | O que está escrito na tela? | Resposta: developer_coding "Isso. Lê para a gente. O que aparece na tela?" |
-| `joice_cel_sa_s5` · linha 72 | Qual é o tamanho do papel? | Resposta: developer_coding "Pode ser. Mas a impressora já deve estar dizendo. O que aparece na tela?" |
+| `joice_cel_sa_s5` · linha 70 | O que está escrito na tela? | Resposta: developer_coding "Isso. Lê pra gente: o que aparece na tela?" |
+| `joice_cel_sa_s5` · linha 72 | Qual é o tamanho do papel? | Resposta: developer_coding "Pode ser, mas a impressora já deve estar reclamando de alguma coisa. O que aparece na tela?" |
 | `joice_cel_sa_s6` · linha 97 | Votar no lençol velho | Resposta: joice "(mensagem) Ganhou o lençol. Ainda bem, pq a manga ficou curta 😅" |
 | `joice_cel_sa_s6` · linha 99 | Votar em cortar logo | Resposta: joice "(mensagem) Desculpa, ignorei seu voto 😅 Testei no lençol e a manga ficou curta. A amizade continua, né?" |
 | `joice_cel_st_s2` · linha 115 | Perguntar o que elas vestiram na última chuva | Resposta: joice "(mensagem) Três correram, uma usou sacola de mercado e a outra nem saiu. Ninguém falou em capa. Não gostei da resposta, mas valeu por perguntar 😅" |
 | `joice_cel_st_s2` · linha 117 | Responder que amigas dizem sim para tudo | Resposta: joice "(mensagem) Dizem mesmo. Perguntei então o que elas vestiram na última chuva. Uma usou sacola de mercado. A sacola é a minha concorrente." |
 | `joice_cel_st_s3` · linha 142 | Um alfinete | Resposta: st_mobile "Isso!" |
-| `joice_cel_st_s3` · linha 144 | Um risco de giz | Resposta: st_mobile "Serve! Se errar, sai com a mão. Só não segura o pano. Para segurar..." |
+| `joice_cel_st_s3` · linha 144 | Um risco de giz | Resposta: st_mobile "Serve! Se errar, sai com a mão. Só não segura o pano. Pra segurar..." |
 | `joice_cel_st_s4` · linha 166 | É de um dos três, e você anota de qual | Resposta: joice "(mensagem) Tá. Vou escolher um antes que eles briguem 😅" |
 | `joice_cel_st_s4` · linha 168 | Divide o centímetro também | Resposta: joice "(mensagem) Em três de novo? Vc quer que eu não almoce hj 😅" |
 | `joice_cel_st_s5` · linha 191 | Perguntar qual dos números paga o tecido | Resposta: joice "(mensagem) As duas perguntas. Adorei as 412 curtidas, mas vou responder à minha tia" |
 | `joice_cel_st_s5` · linha 193 | Comemorar as curtidas e as duas perguntas | Resposta: joice "(mensagem) Comemorei as 412 curtidas e as duas perguntas tb. Aí fui responder. Vai que alguém encomenda a jaqueta" |
-| `joice_cel_co_s2` · linha 210 | Descobrir antes por que começou | Resposta: joice "(mensagem) Tá, vc venceu. Vou perguntar para as mais antigas daqui." |
+| `joice_cel_co_s2` · linha 210 | Descobrir antes por que começou | Resposta: joice "(mensagem) Tá, vc venceu. Vou perguntar pras mais antigas daqui" |
 | `joice_cel_co_s2` · linha 212 | Testar numa manga só | Resposta: joice "(mensagem) Testei sem tirar nada. Ficou certinha! Agora quero saber por que mandaram tirar 😅" |
-| `joice_cel_co_s3` · linha 240 | Fala para ela não usar | Resposta: co_dev "Obrigado, [player_name]. Alguém aqui tem juízo." |
+| `joice_cel_co_s3` · linha 240 | Fala para ela não usar | Resposta: co_dev "Obrigado! Alguém aqui tem juízo." |
 | `joice_cel_co_s3` · linha 243 | É só uma festa | Resposta: joice "(mensagem) Foi o que ela disse! Com essas palavras." |
-| `joice_cel_co_s4` · linha 262 | Mandar uma foto só da caixa | Resposta: joice "(áudio) Olha aí a minha faixa! Ficou meio quadrada em você, mas é ela." |
-| `joice_cel_co_s4` · linha 264 | Perguntar se a faixa aguenta | Resposta: joice "(áudio) Aguenta se eu cuidar das duas costuras. É nelas que arrebenta. No meio ninguém puxa." |
-| `joice_cel_co_s5` · linha 284 | Sempre que desse para voltar atrás | Resposta: co_legado "Então você já começa melhor do que eu. Costurei muita coisa direto." |
+| `joice_cel_co_s4` · linha 262 | Mandar uma foto só da caixa | Resposta: joice "(áudio) Olha aí a minha faixa! Ficou meio quadrada no seu desenho, mas é ela." |
+| `joice_cel_co_s4` · linha 264 | Perguntar se a faixa aguenta | Resposta: joice "(áudio) Aguenta, se eu cuidar das duas costuras, que é nelas que arrebenta. No meio ninguém puxa." |
+| `joice_cel_co_s5` · linha 284 | Sempre que desse para voltar atrás | Resposta: co_legado "Então você já começa melhor do que eu, que costurei muita coisa direto." |
 | `joice_cel_co_s5` · linha 286 | Só se a cliente fosse indecisa | Resposta: co_legado "Toda cliente é. Umas avisam." |
 
 </details>

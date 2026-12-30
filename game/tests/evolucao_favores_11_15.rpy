@@ -119,7 +119,7 @@ testsuite evolucao_favores_11_15:
         run Jump("rw_f1115_cena")
         pause until eval rw_f1115_fim timeout 60
         assert eval rw_f1115_retorno is False
-        assert eval rw_f1115.falou("segue com aquele")
+        assert eval rw_f1115.falou("segue lá na página com aquele")
         assert eval not favor_historia_valor("catalogo", "aprovado")
 
     # Academia · condição de participação: pedido, visita a combinar e presença são estados diferentes.
@@ -138,7 +138,7 @@ testsuite evolucao_favores_11_15:
         pause until eval rw_f1115_fim timeout 60
         assert eval favor_historia_valor("academia", "acesso") is False
         assert eval not favor_historia_valor("academia", "visita")
-        assert eval rw_f1115.falou("não vestiu fantasia")
+        assert eval rw_f1115.falou("ninguém leu ‘recebi’ e entendeu ‘pode vir’")
         $ rw_f1115_prefere = ("Quero ver se dá pra marcar",)
         run Jump("rw_f1115_cena")
         pause until eval rw_f1115_fim timeout 60
@@ -203,7 +203,7 @@ testsuite evolucao_favores_11_15:
         $ rw_f1115_prefere = ()
         run Jump("rw_f1115_cena")
         pause until eval rw_f1115_fim timeout 60
-        assert eval rw_f1115.falou("quando o pedido ficou completo") is (politica == "ordem_completos")
+        assert eval rw_f1115.falou("a hora que o pedido ficou completo") is (politica == "ordem_completos")
         assert eval rw_f1115.falou("Mostrei o sorteio pro quinto time") is (politica == "janela_sorteio")
         assert eval copa_estado()["relato"] is True
         assert eval copa_estado()["politica"] == politica

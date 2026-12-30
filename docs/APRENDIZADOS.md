@@ -275,3 +275,11 @@ Em 30/12/2026, a câmera punha `quick_menu`, `show_clock` e `inventory_enabled` 
 ## Espera em Git Bash que ocupa o processador
 
 Em 30/12/2026, a fila de testes da evolução chamava `find` e `cat` para cada senha a cada dois segundos. Com quatorze esperas, foram mais de mil processos novos em doze segundos, e o processador marcava 100% com os testes usando cerca de 20%. No Windows, abrir processo é caro: laço de espera em bash usa comandos internos (`read`, `kill -0`, `[ -d ]`) e deixa a limpeza com programa externo para uma vez por minuto.
+
+## Suíte parada sem a placa de vídeo
+
+Em 30/12/2026, `planos_startup` ficou 84 minutos no primeiro teste e segurou uma das quatro vagas da fila. O `log.txt` da cópia terminava em `Initializing sw renderer`: o jogo tinha aberto sem a placa de vídeo. Quando uma suíte não avança, leia esse arquivo antes de esperar mais. Encerre só o processo conferido pelo número e pela linha de comando, e repita com limite de tempo. O estouro é falha a investigar, não aprovação.
+
+## Teste de git com GIT_DIR gravou no repositório de verdade
+
+Em 30/12/2026, um teste que cria repositórios temporários (`test_full_catalog`) rodou numa cópia com `GIT_DIR` apontando para o repositório compartilhado. Por 40 segundos, `core.worktree` apontou para a cópia, e uma branch recebeu o commit "Fixture". Nada se perdeu; a conferência usou reflogs, configuração e `git fsck`. Não defina `GIT_DIR` nem `GIT_WORK_TREE` em testes. Rode esse teste em um clone ou na pasta principal.

@@ -22,14 +22,14 @@ label st_18_lancamento:
     with dissolve
 
     $ cam25_foco(0.40, 0.36, 1.10, t=2.2)
-    st_mentora "Bom dia, gente! Bora, que hoje a 1.0 sai de casa."
+    st_mentora "Bom dia, gente! Bora, que hoje a 1.0 sai de casa!"
     if energia_cansaco():
-        st_mentora "E você, [player_name], dormiu? Semana de lançamento não é semana de heroísmo. Hoje ninguém fica depois das sete."
-    st_mentora "A versão foi para a revisão das lojas na semana passada, como a gente combinou nos riscos. Falta decidir como liberar."
+        st_mentora "E você, dormiu? Semana de lançamento não é hora de bancar herói. Hoje ninguém fica depois das sete."
+    st_mentora "A versão foi pra revisão das lojas na semana passada, como a gente combinou nos riscos. Falta decidir como liberar."
     $ cam25_foco(0.54, 0.34, 1.10, t=2.0)
-    st_mobile "Quarta o semestre começa. Os calouros chegam, baixam três apps de finanças e ficam com um. Tem que ser o nosso."
+    st_mobile "Quarta o semestre começa. Os calouros chegam, baixam três apps de finanças e ficam com um. Tem que ser o nosso!"
     $ cam25_foco(0.27, 0.34, 1.12, t=2.4)
-    st_techlead "E na quinta tem demo day. Muita coisa numa semana só. Veja bem, [player_name]: como você soltaria essa versão?"
+    st_techlead "E na quinta tem demo day. É muita coisa numa semana só. Como é que você soltaria essa versão?"
     $ cam25_sai(1.0)
     call pista_lembrar("st_p_loja") from _pl_st18_rollout
 
@@ -39,24 +39,24 @@ label st_18_lancamento:
         "Com a 1.0 já enviada, esperar a aprovação das lojas. Ligar a exclusão nova por feature flag, aos poucos (10%%, 50%%, 100%%), e acompanhar falhas e tempo de abertura da lista." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
             $ st_decidir("st_d18_rollout", True)
             show st_techlead neutral at st_lugar("canto")
-            st_techlead "Isso. Se der problema com 10%%, atinge poucos, a gente desliga a novidade e respira."
-            st_mobile "E a flag deixa eu desligar a exclusão nova sem mandar outra versão pra loja. Fechou."
+            st_techlead "Isso. Se der problema com 10%%, pega pouca gente. A gente desliga a novidade e respira."
+            st_mobile "E com a flag eu desligo a exclusão nova sem mandar outra versão pra loja. Fechou."
 
         "Liberar para 100%% hoje à noite, de uma vez, para os números subirem antes do demo day.":
             $ st_decidir("st_d18_rollout", False)
             show st_techlead serious at st_lugar("canto")
-            st_techlead "Em 2009, publiquei tudo de uma vez numa sexta, às seis da tarde. Às sete, o sistema caiu."
-            st_techlead "Se der problema de madrugada, quem vai atender? Hoje não tem plantão. E quem atualizar vai ficar com o bug até a loja aprovar a correção. As aulas começam na quarta."
+            st_techlead "Em 2009, eu publiquei tudo de uma vez numa sexta, às seis da tarde. Às sete, o sistema caiu."
+            st_techlead "Se der problema de madrugada, quem atende? Hoje não tem plantão. Quem atualizar fica com o bug até a loja aprovar a correção, e as aulas começam na quarta."
 
         "Esperar o demo day passar para lançar com calma.":
             $ st_decidir("st_d18_rollout", False)
             show st_mentora serious at st_lugar("frente")
-            st_mentora "O semestre começa na quarta. É quando o estudante decide como vai controlar o dinheiro."
-            st_mentora "Se a gente lança depois, perde a janela. E o Vinícius sobe no palco sem nada novo nas mãos."
+            st_mentora "Mas o semestre começa na quarta! É quando o estudante decide como vai controlar o dinheiro."
+            st_mentora "Se a gente deixa pra depois, perde a janela. E o Vinícius sobe no palco sem nada novo na mão."
 
     if not st_d18_rollout:
         show st_mobile thinking at st_lugar("passagem")
-        st_mobile "Pensa no celular de mil pessoas. Não dá pra dar F5. O que você quer é poder ver o problema cedo e desligar rápido."
+        st_mobile "Pensa no celular de mil pessoas, não dá pra dar F5. O que você quer é ver o problema cedo e conseguir desligar rápido."
         st_mentora "E sem perder a quarta-feira."
 
         menu (tipo="trabalho", questao="st_d18_rollout"):
@@ -64,11 +64,11 @@ label st_18_lancamento:
 
             "Libero em etapas, com a novidade desligável e o painel aberto." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
                 show st_mentora neutral at st_lugar("frente")
-                st_mentora "Isso. Dez por cento hoje, metade amanhã, todo mundo na quarta cedo, se o painel deixar."
+                st_mentora "Isso. Dez por cento hoje, metade amanhã, e todo mundo na quarta cedo, se o painel deixar."
 
     show st_mobile neutral at st_lugar("passagem")
-    st_mobile "Só um detalhe de loja: no Google eu escolho a porcentagem. Na Apple, a liberação em fases segue um calendário de sete dias."
-    st_mobile "Então quem manda no ritmo é a flag. A exclusão nova liga para 10%%, depois 50%%, depois todo mundo, sem mandar versão nova."
+    st_mobile "Só um detalhe de loja: no Google eu escolho a porcentagem, mas na Apple a liberação em fases segue um calendário de sete dias."
+    st_mobile "Então quem manda no ritmo é a flag. A exclusão nova liga pra 10%%, depois 50%%, depois todo mundo, sem mandar versão nova."
 
     $ advance_minutes(120)
     "{i}Às 11h, chega o primeiro e-mail: a loja da Apple aprovou a 1.0.{/i}"
@@ -88,13 +88,13 @@ label st_18_lancamento:
 
     $ cam25_foco(0.52, 0.36, 1.10, t=2.4)
     if st_d17_exclusao:
-        st_qualidade "Oxe, mas já está lá! Configurações, Minha conta, Excluir conta. A gente fez semana passada por causa da pergunta da Bia."
+        st_qualidade "Oxe, mas já tá lá! Configurações, Minha conta, Excluir conta. A gente fez semana passada, por causa da pergunta da Bia."
         st_techlead "Mando o passo a passo com as telas. Às vezes o revisor só não achou."
         $ show_clock = False
         "{i}Às 16h, a loja do Google aprova. Às 17h, a 1.0 começa a sair e a exclusão nova é ligada para 10%% de quem já atualizou.{/i}"
     else:
-        st_techlead "Está quase. A tela existe desde que a gente revisou o que acontece quando a Bia apaga a conta. Falta o atalho no menu e o texto com o prazo."
-        st_mobile "Meio dia de ajuste. Dá tempo."
+        st_techlead "Tá quase. A tela existe desde que a gente reviu o que acontece quando a Bia apaga a conta. Só falta o atalho no menu e o texto com o prazo."
+        st_mobile "É meio dia de ajuste. Dá tempo."
         $ show_clock = False
         "{i}Davi termina o ajuste no fim da tarde. A loja do Google aprova na terça cedo. A 1.0 começa a sair logo depois, com a exclusão nova ligada para 10%% de quem atualiza.{/i}"
 
@@ -129,8 +129,8 @@ label st_18_lancamento:
 
     $ cam25_foco(0.74, 0.34, 1.10, t=2.2)
     if st_d17_carga:
-        st_techlead "Veja bem: igualzinho ao teste da semana passada. O banco está usando metade das conexões. O limite que a gente pôs segura o resto."
-        st_qualidade "Lista abrindo em 1,4 segundo no celular de entrada. Nenhuma reclamação nova na loja."
+        st_techlead "Veja bem, tá igualzinho ao teste da semana passada. O banco tá usando metade das conexões, e o limite que a gente pôs segura o resto."
+        st_qualidade "A lista tá abrindo em 1,4 segundo no celular de entrada. E nenhuma reclamação nova na loja."
         $ advance_minutes(40)
         "{i}Às 12h40 o pico passa, e ninguém precisou fazer nada. É a melhor coisa que pode acontecer num pico.{/i}"
     else:
@@ -139,13 +139,13 @@ label st_18_lancamento:
         "{i}Às 12h15, o tempo de abertura da lista sobe de 2 para 6 segundos.{/i}"
         show st_mobile sentado at st_lugar("lado")
         with dissolve
-        st_mobile "Mano, tá lento. Tô vendo gente reclamando no grupo da república da Bia."
-        st_techlead "O banco está no limite de conexões. O teste que a gente refez semana passada mostrou isso, mas o ajuste ficou na fila. Faltou aplicar antes do pico."
+        st_mobile "Mano, tá lento! Tô vendo gente reclamando no grupo da república da Bia."
+        st_techlead "O banco tá no limite de conexões. O teste que a gente refez semana passada mostrou isso, mas o ajuste ficou na fila. Era pra ter aplicado antes do pico."
         "{i}Otávio aplica o limite de conexões nas funções. Vinte minutos depois, a lista volta a abrir em 1,6 segundo.{/i}"
         $ advance_minutes(20)
         $ rw_audio_direct("recuperacao")
-        st_qualidade "Ninguém perdeu dado. Mas foram vinte minutos de gente esperando no bandejão."
-        st_techlead "Anota para a retrospectiva: teste que acha problema só ajuda se a correção entrar antes do pico."
+        st_qualidade "Pelo menos ninguém perdeu dado. Mas foram vinte minutos de gente esperando no bandejão."
+        st_techlead "Anota pra retrospectiva: o teste achou o problema, e a gente não corrigiu antes do pico."
         $ energia_gastar(1, _("pico do semestre sem o ajuste"))
         hide st_mobile
 
@@ -181,8 +181,8 @@ label st_18_lancamento:
     show st_estudante neutral at st_lugar("fila_direita")
     with dissolve
 
-    st_ceo "Time! Faltam vinte minutos. Somos a quarta startup. Eu tô ótimo. Tô ótimo, né?"
-    st_estudante "Eu é que vou subir num palco pela primeira vez, e você que tá nervoso?"
+    st_ceo "Time! Faltam vinte minutos, e a gente é a quarta startup. Eu tô ótimo. Tô ótimo, né?"
+    st_estudante "Ué, eu é que vou subir num palco pela primeira vez, e você que tá nervoso?"
 
     hide st_ceo
     hide st_estudante
@@ -201,29 +201,29 @@ label st_18_lancamento:
             show st_mentora neutral at st_lugar("lado")
             show st_estudante neutral at st_lugar("perto")
             with dissolve
-            st_mentora "Conta como contou pra gente na entrevista, Bia. Com o valor e com o ônibus. Não precisa enfeitar."
-            st_estudante "R$ 20 do almoço. Isso eu não esqueço nunca."
+            st_mentora "Conta do jeito que você contou pra gente na entrevista, Bia, com o valor, com o ônibus. Não precisa enfeitar."
+            st_estudante "R$ 20 do almoço. Isso eu não esqueço nunca!"
 
         "Confiro o painel de métricas com o Otávio.":
             $ add_friendship_point("st_techlead", 1)
             show st_techlead neutral at st_lugar("perto")
             with dissolve
-            st_techlead "Número no telão tem que bater com o número no banco. Investidor pergunta, e a gente responde com a mesma consulta."
+            st_techlead "O número do telão tem que bater com o do banco. Se o investidor perguntar, a gente responde com a mesma consulta."
             "{i}Vocês conferem os números um por um. Batem.{/i}"
 
         "Testo o celular da demo com o Davi.":
             $ add_friendship_point("st_mobile", 1)
             show st_mobile neutral at st_lugar("lado")
             with dissolve
-            st_mobile "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. Se a rede cair, melhor: é a nossa demo."
+            st_mobile "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. E, se a rede cair, melhor ainda, que essa é a nossa demo."
             st_mobile "Trocadilho de palco: esse app não dá branco, dá saldo."
 
         "Reviso com a Lorena se os slides têm contraste e legenda.":
             $ add_friendship_point("st_qualidade", 1)
             show st_qualidade thinking at st_lugar("perto")
             with dissolve
-            st_qualidade "Primeiro, o gráfico verde em fundo verde: troca. Segundo, o vídeo da demo: legenda. Terceiro, tem gente no fundo da sala: fonte maior."
-            st_qualidade "Pronto. Agora todo mundo consegue ler, não só quem sentou na frente."
+            st_qualidade "O gráfico verde em fundo verde tem que trocar. O vídeo da demo precisa de legenda. E aumenta a fonte, que tem gente no fundo da sala."
+            st_qualidade "Pronto! Agora todo mundo consegue ler, até quem sentar lá atrás."
 
         "Ensaio com o Vinícius e a Tainá a resposta sobre retenção, a única pergunta do ensaio na Maré" (tipo="pista") if pista_tem("st_p_retencao"):
             $ pista_usar("st_p_retencao")
@@ -232,8 +232,8 @@ label st_18_lancamento:
             show st_mentora neutral at st_lugar("lado")
             show st_ceo thinking at st_lugar("perto")
             with dissolve
-            st_mentora "Se a pergunta é sempre essa, a resposta tem que caber numa frase."
-            st_ceo "Quantos voltam: 57%% na semana. E os calouros de ontem a gente mostra em trinta dias, por coorte. Uma frase. Consigo!"
+            st_mentora "Se a pergunta é sempre a mesma, a resposta tem que caber numa frase."
+            st_ceo "Quantos voltam? 57%% na semana, e os calouros de ontem a gente mostra em trinta dias, por coorte. Uma frase! Consigo!"
 
     hide st_ceo
     hide st_mentora
@@ -255,9 +255,9 @@ label st_18_lancamento:
     with dissolve
     $ cam25_foco(0.60, 0.40, 1.10, t=2.4)
 
-    st_ceo "Boa tarde! Eu quase larguei a faculdade por falta de dinheiro. A GranaGo é o app que eu queria ter tido."
+    st_ceo "Boa tarde! Eu quase larguei a faculdade por falta de dinheiro, e a GranaGo é o app que eu queria ter tido naquela época."
     call evolucao_vinicius_palco from _st18_vinicius_palco
-    st_ceo "Poderia mostrar cadastros. Hoje são mais de três mil, depois de ontem. Mas número de cadastro sobe com festa e com anúncio."
+    st_ceo "Eu podia mostrar cadastros. Depois de ontem, já são mais de três mil! Mas cadastro sobe com festa, sobe com anúncio."
     # Os números, vistos da plateia. O telão fica à direita: quem apresenta ocupa o lado do púlpito.
     hide st_ceo
     with dissolve
@@ -268,7 +268,7 @@ label st_18_lancamento:
     $ demoday_slide_mostrar()
     show st_ceo neutral at demoday_palco
     with corte_de_plano
-    st_ceo "O que importa é quem volta. Desde que a correção do lançamento duplicado chegou ao beta, a retenção semanal subiu de 41%% para 57%%. E 312 estudantes fecharam o último mês com o total conferido."
+    st_ceo "O que importa é quem volta. Desde que a correção do lançamento duplicado chegou no beta, a retenção semanal subiu de 41%% pra 57%%. E 312 estudantes fecharam o último mês com o total conferido!"
     $ st_metricas_apresentadas = True
     call screen av_documento_tela(notebook_documento("st_doc_coorte"))
 
@@ -276,13 +276,13 @@ label st_18_lancamento:
 
     if "st_p_retencao" in pistas_usadas:
         "{i}Na primeira fila, uma investidora levanta a mão: \"E os calouros que entraram ontem?\"{/i}"
-        st_ceo "A coorte do semestre a gente mostra em trinta dias. Hoje, a do beta: 57%% voltam toda semana."
+        st_ceo "A coorte do semestre a gente mostra em trinta dias. Hoje eu tenho a do beta: 57%% voltam toda semana."
         "{i}A investidora fecha o caderno e sorri. Vinícius nem olha para o slide.{/i}"
 
     if st_acordo_opcao == "investigar_agora":
-        st_ceo "Próximo passo: importação bancária via Open Finance. Passamos uma semana investigando a parceria. O parceiro autorizado existe. Ela entra depois do semestre, começando pelo consentimento."
+        st_ceo "O próximo passo é a importação bancária, pelo Open Finance. A gente passou uma semana investigando a parceria, e o parceiro autorizado existe. Ela entra depois do semestre, começando pelo consentimento."
     else:
-        st_ceo "Próximo passo: importação bancária via Open Finance. Hoje mostro só o protótipo do consentimento, sem dados reais. Data? Quando estiver redondo."
+        st_ceo "O próximo passo é a importação bancária, pelo Open Finance. Hoje eu mostro só o protótipo do consentimento, sem dados reais. E a data? Quando tiver redondo."
 
     hide st_ceo
     with dissolve
@@ -292,7 +292,7 @@ label st_18_lancamento:
     show st_ceo neutral at st_lugar("pulpito")
     with corte_de_plano
     $ cam25_foco(0.62, 0.38, 1.10, t=2.0)
-    st_ceo "Mas quem melhor explica a GranaGo não sou eu."
+    st_ceo "Mas tem alguém que explica a GranaGo bem melhor do que eu."
 
     # Bia entra pela coxia e ele abre espaço.
     show st_ceo neutral at st_anda("pulpito", "longe", 1.4)
@@ -300,16 +300,16 @@ label st_18_lancamento:
     show st_estudante neutral at st_anda("perto", "lado", 1.4)
     with dissolve
     $ cam25_foco(0.52, 0.34, 1.12, t=2.6, desfoque=3.0)
-    st_estudante "Oi. Eu sou a Bia, faço Engenharia Ambiental e sou bolsista."
+    st_estudante "Oi! Eu sou a Bia, faço Engenharia Ambiental e sou bolsista."
     hide st_ceo
     hide st_estudante
     with dissolve
     $ cam25_corta()
 
     $ cg_mostrar("u5")
-    st_estudante "Uns dois meses atrás, lancei o almoço de R$ 20 no ônibus. A internet caiu, toquei de novo, e o almoço apareceu duas vezes. Achei que tinha perdido dinheiro. Desinstalei por três dias."
-    st_estudante "Semana passada lancei o bandejão, R$ 4,50, dentro do túnel. Apareceu uma vez só. E quando lancei errado, consegui apagar."
-    st_estudante "Tipo assim: eu só quero saber quanto sobra até a bolsa cair. Agora eu sei."
+    st_estudante "Uns dois meses atrás, eu tava no ônibus e fui lançar o almoço, R$ 20. A internet caiu, eu toquei de novo, e o almoço apareceu duas vezes. Achei que tinha perdido dinheiro! Desinstalei e fiquei três dias sem usar."
+    st_estudante "Semana passada eu lancei o bandejão, R$ 4,50, dentro do túnel, e apareceu uma vez só. E, quando eu lancei errado, consegui apagar!"
+    st_estudante "Eu só quero saber, tipo assim, quanto sobra até a bolsa cair. E agora eu sei."
     show st_ceo neutral at st_lugar("longe")
     show st_estudante neutral at st_lugar("lado")
     $ cg_retirar()
@@ -318,17 +318,17 @@ label st_18_lancamento:
     window auto
     $ _st_entrega = projeto_entrega("startup")
     $ _st_primeiro_modulo = ST_INTERFACE_MODULOS[_st_entrega["configuracao"]["ordem"][0]] if _st_entrega else _("nenhum módulo demonstrado")
-    st_estudante "Vou abrir a prévia. Se der pra ver os gastos, vou procurar o almoço e conferir o total."
+    st_estudante "Vou abrir a prévia. Se der pra ver os gastos, eu procuro o almoço e confiro o total."
     window hide
     call screen st_produto_previa
     window auto
     if _st_entrega:
         if projeto_avaliar("startup")["status"] == "consistente":
-            st_estudante "Na amostra, vocês mostraram uma coisa que eu queria ver: cancelar deixa tudo no lugar. Até o transporte de vinte reais continua lá."
+            st_estudante "Na amostra, vocês mostraram uma coisa que eu queria ver: se eu cancelo, fica tudo no lugar. Até o transporte de vinte reais continua lá."
         else:
-            st_estudante "A Lorena disse que a bancada de vocês ainda tem uma conferência pendente. Obrigada por separar isso do que a gente já usa no app."
+            st_estudante "A Lorena me disse que a bancada de vocês ainda tem uma conferência pendente. Obrigada por separar isso do que a gente já usa no app."
     if mentoria_conq_startup:
-        st_estudante "E agora eu, a Joana e a Rayane testamos cada versão antes de chegar em vocês. A gente até tem nome: Clube das Testers."
+        st_estudante "E agora eu, a Joana e a Rayane testamos cada versão antes de chegar em vocês. A gente até tem nome: Clube das Testers!"
 
     hide st_ceo
     hide st_estudante
@@ -360,24 +360,24 @@ label st_18_lancamento:
     $ rw_audio_direct("resultado")
     $ _st_status = projeto_avaliar("startup")["status"]
     if _st_status == "consistente":
-        st_mentora "Na versão que a gente mostrou, testamos cancelar, confirmar e desfazer. Os três passaram."
+        st_mentora "A gente testou cancelar, confirmar e desfazer na versão que mostrou hoje. Passaram os três!"
     elif _st_status == "revisao":
-        st_mentora "A demonstração tem uma falha crítica. Primeiro corrigimos a operação que perde ou altera um lançamento; depois repetimos os casos."
+        st_mentora "A demonstração tem uma falha crítica. Primeiro a gente corrige a operação que perde ou altera um lançamento, depois repete os casos."
     elif _st_status == "pendente":
-        st_mentora "Tem caso que a gente ainda precisa conferir. É por aí que a gente começa na próxima rodada."
+        st_mentora "Ainda tem caso que a gente precisa conferir. A próxima rodada começa por aí."
     else:
-        st_mentora "A oficina ficou fora da demo. Tá no painel. A Bia contou como foi usar o app."
+        st_mentora "A oficina ficou fora da demo, e isso tá no painel. A Bia contou como foi usar o app."
     # Retomada do caso da reserva (semana 6) e do que veio da aula: estudo, ensaio e lançamento são coisas diferentes.
     $ _st_reserva = st_reserva_resumo()
     if _st_reserva["estado"] == "concluido":
         if _st_reserva["defeito_visto"]:
-            st_mentora "A Lorena me contou da agenda da sala. Com a reserva das 18h30, a versão da equipe perdia o horário; sem reserva, passava. Você viu a diferença antes de alguém precisar contar."
+            st_mentora "A Lorena me contou da agenda da sala. Com a reserva das 18h30, a versão da equipe perdia o horário, e sem reserva passava. Você viu a diferença antes de alguém precisar contar."
         else:
-            st_mentora "A Lorena me contou da agenda da sala. A versão corrigida manteve as 18h30 e, sem reserva, continuou sem. O defeito antigo você não chegou a ver acontecer."
+            st_mentora "A Lorena me contou da agenda da sala. A versão corrigida manteve as 18h30 e, sem reserva, continuou sem. Só que o defeito antigo você não chegou a ver acontecer."
     elif _st_reserva["estado"] == "pendente":
-        st_mentora "A agenda da sala ficou pendente: o ensaio rodou, mas a versão corrigida ainda não passou nas duas situações. Não conto como testada."
+        st_mentora "A agenda da sala ficou pendente. O ensaio rodou, mas a versão corrigida ainda não passou nas duas situações, então eu não conto como testada."
     if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova":
-        st_mentora "Três coisas diferentes: o que você estudou na aula, o que você provou nos ensaios e o que foi para o ar. O relatório se apoia só no que foi ensaiado."
+        st_mentora "Uma coisa é o que você estudou na aula, outra é o que você provou nos ensaios, e outra é o que foi pro ar. No relatório, só vale o que foi ensaiado."
     $ _st_despedida = projeto_epilogo_texto("startup")
     "[_st_despedida]"
     hide st_mentora
@@ -387,7 +387,7 @@ label st_18_lancamento:
         show st_mentora neutral at st_lugar("lado")
         with dissolve
         $ cam25_foco(0.50, 0.34, 1.14, t=3.4, desfoque=3.0)
-        st_mentora "Lembra das avaliações que a [NOME_ST_QUALIDADE] mostrou no seu primeiro dia? Olha quanta coisa a gente resolveu desde então." id st_18_lancamento_651f40a1
+        st_mentora "Lembra das avaliações que a [NOME_ST_QUALIDADE] mostrou no seu primeiro dia? Olha quanta coisa a gente já resolveu." id st_18_lancamento_651f40a1
         hide st_mentora
         with dissolve
 
@@ -395,7 +395,7 @@ label st_18_lancamento:
         show st_techlead neutral at st_lugar("perto")
         with dissolve
         $ cam25_foco(0.76, 0.34, 1.08, t=5.0)
-        st_techlead "Faz tempo que eu não ensinava alguém que pergunta \"e se o 4G cair?\" antes de mim. Obrigado por isso."
+        st_techlead "Fazia tempo que eu não ensinava alguém que pergunta \"e se o 4G cair?\" antes de mim. Obrigado por isso."
         hide st_techlead
         with dissolve
 
@@ -403,7 +403,7 @@ label st_18_lancamento:
         show st_mobile neutral at st_lugar("lado")
         with dissolve
         $ cam25_sai(1.0)
-        st_mobile "Melhor dupla de pair programming que eu tive. E você riu dos meus trocadilhos. Quase todos."
+        st_mobile "Você foi a melhor dupla de pair programming que eu já tive. E riu dos meus trocadilhos! Quase todos..."
         hide st_mobile
         with dissolve
 
@@ -411,7 +411,7 @@ label st_18_lancamento:
         show st_qualidade neutral at st_lugar("perto")
         with dissolve
         $ cam25_foco(0.76, 0.34, 1.12, t=2.2)
-        st_qualidade "Gostei de trabalhar com você. Quando voltar, aparece para um suco e me conta como estão as coisas."
+        st_qualidade "Gostei demais de trabalhar com você. Quando voltar, aparece pra um suco e me conta como tão as coisas."
         hide st_qualidade
         with dissolve
 
@@ -423,10 +423,10 @@ label st_18_lancamento:
         show st_techlead neutral at st_lugar("longe")
         with dissolve
         $ cam25_foco(0.74, 0.36, 1.08, t=2.2)
-        st_mentora "A gente conversou e decidiu uma coisa. Nas férias, tem vaga aqui. Se você quiser voltar."
+        st_mentora "A gente conversou e decidiu uma coisa. Nas férias, tem vaga aqui, se você quiser voltar."
         $ cam25_foco(0.46, 0.36, 1.08, t=1.8)
-        st_mobile "E se quiser jogar no sábado, tem vaga no time. Com ou sem férias." id st_18_lancamento_190ff1c3
-        st_techlead "Só não publique nada na sexta."
+        st_mobile "E, se quiser jogar no sábado, tem vaga no time. Com ou sem férias!" id st_18_lancamento_190ff1c3
+        st_techlead "Só não publica nada na sexta."
         hide st_mentora
         hide st_mobile
         hide st_techlead
@@ -472,10 +472,10 @@ label st_18_foto:
     hide st_ceo
     with dissolve
     show st_mentora neutral at st_lugar("lado")
-    show st_ceo positive at st_lugar("perto")
+    show st_ceo base_positive at st_lugar("perto")
     with dissolve
     $ cam25_sai(1.0)
-    st_ceo "Ninguém vai embora sem foto. Meu celular fica ali na cadeira, disparando sozinho."
+    st_ceo "Ninguém vai embora sem foto! Meu celular fica ali na cadeira, disparando sozinho."
     $ cam25_foco(0.48, 0.36, 1.10, t=1.6)
     st_mentora "Sozinho, vinte e quatro vezes. Alguém vai ter que escolher uma."
     $ cam25_sai(1.0)
@@ -491,7 +491,7 @@ label st_18_foto:
             call jc_foto_jogo("startup") from _jc_st_18_foto_jogo
         "Deixar que [NOME_ST_MENTORA] escolha":
             "{i}O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}"
-            st_mentora "Vou escolher uma em que eu esteja de olho aberto. É critério de aceitação."
+            st_mentora "Vou escolher uma em que eu saí de olho aberto. É critério de aceitação."
     hide st_mentora
     hide st_ceo
     with dissolve

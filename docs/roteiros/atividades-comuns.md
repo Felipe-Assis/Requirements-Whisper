@@ -166,27 +166,27 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `presenca_elenco_conversa` · linha 9 | Conversar um pouco com [pe_nome] | `presenca_elenco_registrar(semana, pe_cid)` |
 | `presenca_elenco_conversa` · linha 11 | Deixar para outra hora | `return` |
 | `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; if semana == 2` · linha 24 | O que a pessoa estava tentando fazer. | Resposta: developer_coding "Isso. Eu já ia pedir o log antes de entender a tarefa. Depois a gente junta as duas coisas." |
-| `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; if semana == 2` · linha 26 | O que apareceu na tela. | Resposta: developer_coding "Ajuda bastante. E vou perguntar o que ela queria terminar. Às vezes eu conserto a mensagem e deixo o problema." |
-| `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; else` · linha 34 | Levo. Mostra os dois jeitos lado a lado | Resposta: developer_coding "Boa. Assim ninguém responde só ao que imaginou." |
-| `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; else` · linha 36 | Levo, mas começa você | Resposta: developer_coding "Começo. Se eu enrolar, você me corta." |
-| `presenca_elenco_conversa` · `elif pe_cid == "developer_test"` · linha 41 | Também fico com medo de perguntar uma coisa óbvia. | Resposta: developer_test "Eu ainda fico. Mas, quando pergunto, costuma ter mais alguém esperando a resposta." |
-| `presenca_elenco_conversa` · `elif pe_cid == "developer_test"` · linha 43 | Quero levar um exemplo concreto na próxima conversa. | Resposta: developer_test "Leva. Uma situação pequena, com começo e resultado, rende mais do que uma lista de adjetivos." |
+| `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; if semana == 2` · linha 26 | O que apareceu na tela. | Resposta: developer_coding "Ajuda bastante. E eu ia perguntar também o que ela queria terminar. Às vezes eu conserto a mensagem e o problema continua lá." |
+| `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; else` · linha 34 | Levo. Mostra os dois jeitos lado a lado | Resposta: developer_coding "Boa. Senão cada um responde o que imaginou." |
+| `presenca_elenco_conversa` · `if pe_cid == "developer_coding"; else` · linha 36 | Levo, mas começa você | Resposta: developer_coding "Eu começo. Se eu enrolar, você me corta." |
+| `presenca_elenco_conversa` · `elif pe_cid == "developer_test"` · linha 41 | Também fico com medo de perguntar uma coisa óbvia. | Resposta: developer_test "Eu ainda fico. Mas, quando eu pergunto, quase sempre tem mais alguém querendo saber." |
+| `presenca_elenco_conversa` · `elif pe_cid == "developer_test"` · linha 43 | Quero levar um exemplo concreto na próxima conversa. | Resposta: developer_test "Leva. Uma situação pequena, com começo e resultado, rende mais do que um monte de adjetivo." |
 | `presenca_elenco_conversa` · `elif pe_cid == "developer_ai"` · linha 51 | Ajuda quem atende a achar a informação | Resposta: developer_ai "Pronto, sem nenhuma sigla." |
 | `presenca_elenco_conversa` · `elif pe_cid == "developer_ai"` · linha 53 | Eu levaria ele para ver a recepção | Resposta: developer_ai "Isso explica melhor do que eu." |
 | `presenca_elenco_conversa` · `elif pe_cid == "developer_requirements"` · linha 60 | Ficou | Resposta: developer_requirements "Traz assim mesmo na segunda." |
 | `presenca_elenco_conversa` · `elif pe_cid == "developer_requirements"` · linha 62 | Hoje não | Resposta: developer_requirements "Então descansa." |
-| `presenca_elenco_conversa` · `elif pe_cid == "st_mobile"` · linha 68 | Eu perguntaria à Bia o que ela espera ver. | Resposta: st_mobile "Boa. Vou guardar a pergunta, não inventar a resposta por ela." |
-| `presenca_elenco_conversa` · `elif pe_cid == "st_mobile"` · linha 70 | Eu escreveria um exemplo antes de mexer na tela. | Resposta: st_mobile "Com o valor antes e depois. Se a gente discordar no papel, ainda dá para apagar fácil." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_mobile"` · linha 68 | Eu perguntaria à Bia o que ela espera ver. | Resposta: st_mobile "Boa. Vou guardar a pergunta e não vou responder por ela." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_mobile"` · linha 70 | Eu escreveria um exemplo antes de mexer na tela. | Resposta: st_mobile "Com o valor antes e depois. Se a gente discordar no papel, ainda dá pra apagar fácil." |
 | `presenca_elenco_conversa` · `elif pe_cid == "st_techlead"` · linha 77 | O que eu toquei antes de quebrar | Resposta: st_techlead "Isso. É a parte que eu nunca consigo adivinhar." |
-| `presenca_elenco_conversa` · `elif pe_cid == "st_techlead"` · linha 79 | Tiro uma foto da tela | Resposta: st_techlead "Ajuda. Só escreve embaixo o que você queria fazer." |
-| `presenca_elenco_conversa` · `elif pe_cid == "st_qualidade"` · linha 86 | Cresceu | Resposta: st_qualidade "Deixa ela ali. Segunda a gente lê junto." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_techlead"` · linha 79 | Tiro uma foto da tela | Resposta: st_techlead "Ajuda. Só escreve embaixo o que você tava querendo fazer." |
+| `presenca_elenco_conversa` · `elif pe_cid == "st_qualidade"` · linha 86 | Cresceu | Resposta: st_qualidade "Deixa ela quieta aí. Segunda a gente lê junto." |
 | `presenca_elenco_conversa` · `elif pe_cid == "st_qualidade"` · linha 88 | Hoje eu nem abri | Resposta: st_qualidade "Melhor ainda. Me ensina." |
-| `presenca_elenco_conversa` · `elif pe_cid == "co_dev"` · linha 93 | Começa por quem vai usar. | Resposta: co_dev "O que essa pessoa consegue fazer depois da mudança. Tá. O desenho entra quando ajudar a explicar isso." |
-| `presenca_elenco_conversa` · `elif pe_cid == "co_dev"` · linha 95 | Começa pelo que não pode parar. | Resposta: co_dev "Boa. Se eu esqueço a central funcionando, a proposta nasce faltando metade. Vou anotar." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_dev"` · linha 93 | Começa por quem vai usar. | Resposta: co_dev "O que a pessoa vai conseguir fazer depois da mudança... Tá. O desenho entra quando ajudar a explicar isso." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_dev"` · linha 95 | Começa pelo que não pode parar. | Resposta: co_dev "Boa. Se eu esqueço que a central tem que continuar funcionando, a proposta já nasce pela metade. Vou anotar." |
 | `presenca_elenco_conversa` · `elif pe_cid == "co_legado"` · linha 103 | Por que vocês fizeram assim | Resposta: co_legado "Metade ia responder ‘porque era sexta’. A outra metade ia lembrar do motivo de verdade." |
 | `presenca_elenco_conversa` · `elif pe_cid == "co_legado"` · linha 105 | O que vocês mudariam | Resposta: co_legado "Eu mudaria o nome de umas quarenta tabelas. Uma tem o apelido do meu cachorro." |
-| `presenca_elenco_conversa` · `elif pe_cid == "co_mentora"` · linha 112 | Teve, e eu não quis perguntar na hora | Resposta: co_mentora "Pergunta. Na pior das hipóteses, ninguém sabe, e aí a gente descobriu uma coisa." |
-| `presenca_elenco_conversa` · `elif pe_cid == "co_mentora"` · linha 114 | Ainda não | Resposta: co_mentora "Vai aparecer. Quando aparecer, anota onde você viu." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_mentora"` · linha 112 | Teve, e eu não quis perguntar na hora | Resposta: co_mentora "Pergunta. Na pior das hipóteses ninguém sabe, e aí a gente já descobriu uma coisa." |
+| `presenca_elenco_conversa` · `elif pe_cid == "co_mentora"` · linha 114 | Ainda não | Resposta: co_mentora "Vai aparecer. Quando for assim, anota onde você viu." |
 
 </details>
 
