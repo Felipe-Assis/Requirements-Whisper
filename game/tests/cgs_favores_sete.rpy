@@ -189,7 +189,7 @@ testsuite cgs_favores_sete:
         assert eval renpy.showing("cg_favor_varal_chuva_noite", layer="cg")
         # O roteiro expandido tem falas de Dora e Iara depois da CG: voltar a partir da folha cai numa fala
         # sem CG. O rollback que interessa é o de dentro da CG; o de fora tem o estado verdadeiro, sem CG.
-        advance until "Mas dá para ver o dia mudando."
+        advance until "Mas dá pra ver o dia mudando"
         run Rollback()
         pause until screen "say"
         assert eval cg_ativa == "favor_varal_chuva_noite"
@@ -232,7 +232,7 @@ testsuite cgs_favores_sete:
         advance until screen "choice" timeout 45
         click "Por enquanto, só nesta"
         pause until not screen "choice"
-        advance until "Tenho um guarda-chuva em casa"
+        advance until "Eu tenho um guarda-chuva em"
         assert eval cg_ativa is None and (("favor_mostra" in cg_vistas) == (formato == "dupla"))
         run Function(hud_avisos_limpar)
         run Hide("favor_aceito_aviso")

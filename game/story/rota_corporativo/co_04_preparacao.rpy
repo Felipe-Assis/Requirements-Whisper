@@ -16,7 +16,7 @@ label co_04_preparacao:
     scene bg compasso_escritorio_chegada
     show co_mentora chegada at planos_posicao(left_zoom)
     with corte_de_plano
-    co_mentora "Bom dia, [player_name]. Vamos por partes: primeiro a gente lê, depois conversa."
+    co_mentora "Bom dia! Vamos por partes: primeiro a gente lê, depois conversa."
 
     $ advance_minutes(40)
     "{i}VPN, senha, notebook sem rede, sistema de campo fora do ar. Você marca cada chamado estranho.{/i}"
@@ -31,53 +31,53 @@ label co_04_preparacao:
 
     show co_mentora thinking at planos_posicao(left_zoom)
     $ corp_foco("co_mentora", 1.12, t=2.0)
-    co_mentora "Nove em trinta. Quase um terço. Quem abriu esses chamados não sabe o que foi feito. E a central também não."
+    co_mentora "Nove em trinta, quase um terço! Quem abriu esses chamados não sabe o que foi feito, e a central também não."
     co_mentora "Na quarta a gente entrevista a [NOME_CO_SUPERVISORA], supervisora da central, e o [NOME_CO_SOLICITANTE], que abre chamado toda semana."
-    co_mentora "Num legado, a preparação começa descobrindo o que o sistema faz de verdade."
+    co_mentora "Até lá, a gente precisa descobrir o que o sistema faz de verdade. Com legado, a preparação começa por aí."
 
     show co_legado neutral at corp_chega(1290, 0.70) behind co_mentora
     with dissolve
     $ cam25_sai()
-    co_legado "Ouvi meu nome? Não ouvi, mas ouvi \"SGC\". Dá no mesmo."
+    co_legado "Falaram o meu nome? Não, falaram \"SGC\". Dá no mesmo."
     "{i}[NOME_CO_LEGADO] para ao lado da mesa, com a caneca de 2008 nas duas mãos.{/i}"
 
     show co_mentora neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.62, y=0.35, z=1.08)
-    co_mentora "Chegou na hora, [NOME_CO_LEGADO]. [player_name], me diz você: onde a gente busca isso?"
+    co_mentora "Chegou na hora, [NOME_CO_LEGADO]! Mas antes me diz você: onde é que a gente descobre o que o SGC faz de verdade?"
 
     $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_fontes"):
         "Onde buscar o comportamento real do SGC antes da entrevista?"
 
-        "No manual de 2011; é a documentação oficial.":
+        "No manual de 2011. É a documentação oficial.":
             $ co_erro("co_ok_fontes")
             show co_legado serious at corp_pos(1290, 0.70)
-            co_legado "O manual diz que existe o estado Pendente. Ele sumiu em 2015."
-            co_legado "Você ia perguntar à [NOME_CO_SUPERVISORA] sobre um estado que não existe. Ela ia achar que a TI nem conhece o próprio sistema."
+            co_legado "O manual diz que existe o estado Pendente. Só que ele sumiu em 2015."
+            co_legado "Você ia perguntar para a [NOME_CO_SUPERVISORA] de um estado que não existe, e ela ia achar que a TI nem conhece o próprio sistema."
 
         "Cruzar fontes: chamados reais, o código e as rotinas do banco, e quem usa no dia a dia." (ajuda=True, orientacao=_("Chamados mostram episódios, código e banco mostram regras em execução, e as pessoas explicam o trabalho. Cruzar essas fontes revela lacunas que uma delas, sozinha, pode esconder.")):
             $ co_acerto("co_ok_fontes")
             show co_mentora neutral at planos_posicao(left_zoom)
-            co_mentora "Isso. Cada fonte mostra um pedaço. Quando duas discordam, aí tem pergunta boa para a entrevista."
+            co_mentora "Boa, é cruzando que aparece. Cada fonte mostra um pedaço, e quando duas discordam a gente já tem uma pergunta boa para a entrevista."
             show co_legado neutral at corp_pos(1290, 0.70)
             co_legado "E quando as três concordam, desconfia um pouco. Mas só um pouco."
 
-        "Perguntar só ao [NOME_CO_LEGADO]; ele fez o sistema.":
+        "Perguntar só ao [NOME_CO_LEGADO]. Ele fez o sistema.":
             $ co_erro("co_ok_fontes")
             show co_legado thinking at corp_pos(1290, 0.70)
-            co_legado "Agradeço a confiança. Mas eu lembro do que eu fiz, não do que os outros mudaram depois."
-            co_legado "E eu não vou estar aqui para sempre. Se a resposta mora só na minha cabeça, o projeto tem um problema."
+            co_legado "Agradeço a confiança, mas eu só lembro do que eu fiz. O que os outros mudaram depois, eu já não sei."
+            co_legado "E eu não vou estar aqui para sempre. Se a resposta está só na minha cabeça, o projeto tem um problema."
 
     if not co_ok_fontes:
         show co_mentora thinking at planos_posicao(left_zoom)
-        co_mentora "Uma fonte sozinha engana. Como você reformula?"
+        co_mentora "Com uma fonte só, a gente se engana. Tenta de novo, como é que você confirmaria?"
         menu (tipo="trabalho", questao="co_ok_fontes"):
             "Como confirmar o que o sistema faz hoje?"
             "Comparar o que os dados mostram com o código e com o relato de quem usa." (ajuda=True, orientacao=_("Chamados mostram episódios, código e banco mostram regras em execução, e as pessoas explicam o trabalho. Cruzar essas fontes revela lacunas que uma delas, sozinha, pode esconder.")):
                 show co_mentora neutral at planos_posicao(left_zoom)
-                co_mentora "Agora sim. Dados, código e pessoas. Se uma das três discordar, a gente anota a dúvida."
+                co_mentora "Agora sim! A gente compara os dados, o código e o que as pessoas contam. O que não bater vira dúvida para anotar."
 
-    co_mentora "Agora vamos conferir com quem usa o SGC. Antes do almoço, uma hora com a Neusa na central."
+    co_mentora "Então vamos conferir com quem usa o SGC. Antes do almoço, a gente passa uma hora com a Neusa, na central."
     hide co_legado
     hide co_mentora
     with dissolve
@@ -88,7 +88,7 @@ label co_04_preparacao:
     $ cenario_servico_mostrar()
     with fade
 
-    "{i}A central ocupa o andar inteiro. Neusa, atendente há doze anos, puxa duas cadeiras para vocês.{/i}"
+    "{i}A central ocupa o andar inteiro. Neusa, atendente há quase vinte anos, puxa duas cadeiras para vocês.{/i}"
     "{i}Um técnico de Campos, uma analista de Recife, outro técnico. Todas as ligações começam igual: \"E meu chamado?\"{/i}"
     scene bg central_atendimento_baia
     show co_neusa baia at corp_tela
@@ -101,7 +101,7 @@ label co_04_preparacao:
     show co_mentora serious at corp_pos(985, 0.56)
     with dissolve
     $ cam25_foco(0.42, y=0.25, z=1.12)
-    co_mentora "Eu fazia exatamente isso em 2004. Só mudou a cor das abas."
+    co_mentora "Eu fazia exatamente isso em 2004, no sistema velho. Só mudou a cor das abas."
     hide co_mentora
     with dissolve
 
@@ -115,14 +115,14 @@ label co_04_preparacao:
     show co_legado thinking at corp_pos(560, 0.62)
     show co_mentora neutral at corp_pos(960, 0.44)
     with dissolve
-    co_legado "Isso aí tem história. Se existe um papel sobre o SGC, ele está nesta sala. Se está certo, aí é outra conversa."
+    co_legado "Isso aí tem história. Se existe papel sobre o SGC, está nesta sala. Agora, se está certo, é outra conversa."
     scene bg sala_arquivo_mesa
     show co_legado thinking at corp_pos(800, 0.62)
     with corp_corte
     $ corp_foco("co_legado", 1.12, t=2.4, desfoque=4.0)
     "{i}Ele puxa uma pasta encadernada em espiral: \"SGC_manual_v3_FINAL_revisado2.doc\", impresso em 2011.{/i}"
     "{i}Na página dos estados, lá está ele: Pendente. O estado que deixou de existir em 2015.{/i}"
-    co_legado "Viu? O manual mostra o que alguém planejou. O banco mostra o que roda."
+    co_legado "Está vendo? No manual ficou o que alguém planejou um dia. O que roda mesmo está no banco."
     $ cam25_sai()
 
     $ advance_minutes(90)
@@ -131,11 +131,11 @@ label co_04_preparacao:
 
     show co_mentora thinking at corp_pos(1190, 0.56)
     $ corp_foco("co_mentora", 1.14)
-    co_mentora "72 horas cravadas não é gente. Gente não é tão pontual."
+    co_mentora "72 horas cravadas? Isso não é gente fechando chamado. Ninguém é tão pontual!"
 
     show co_legado serious at corp_pos(800, 0.62)
-    co_legado "Não é gente. É a TRG_FECHA_SENHA_72H. Uma rotina do banco."
-    co_legado "Nasceu em 2013, depois de uma greve. A fila de senha passou de três mil chamados. A gente fez a rotina para fechar sozinha os chamados sem resposta em 72 horas."
+    co_legado "Não é gente mesmo. É uma rotina do banco, a TRG_FECHA_SENHA_72H."
+    co_legado "Ela nasceu em 2013, depois de uma greve. A fila de senha tinha passado de três mil chamados, e a gente fez a rotina para fechar sozinha o que ficasse 72 horas sem resposta."
     $ corp_foco("co_legado", 1.20, desfoque=4.0)
     co_legado "Funcionou. E ninguém registrou. Nem eu."
 
@@ -148,14 +148,14 @@ label co_04_preparacao:
         "Me conta como essa regra das 72 h nasceu.":
             $ add_friendship_point("co_legado", 1)
             show co_legado thinking at corp_pos(800, 0.62)
-            co_legado "Março de 2013. A central estava pela metade, e todo mundo esquecia a senha depois do Carnaval."
-            co_legado "Eu escrevi a rotina numa quinta à noite, testei no servidor da Tia Neide e subi na sexta. A fila caiu pela metade em uma semana."
-            co_legado "Era para ser provisória. Provisório aqui dura onze anos."
+            co_legado "Foi em março de 2013. A central estava pela metade, e era depois do Carnaval, quando todo mundo esquece a senha."
+            co_legado "Eu escrevi a rotina numa quinta à noite, testei no servidor da Tia Neide e subi na sexta. Em uma semana, a fila caiu pela metade."
+            co_legado "Era para ser provisória. Aqui, o provisório dura onze anos."
 
         "Vamos registrar isso no wiki agora, com a data e o motivo.":
             $ add_friendship_point("co_mentora", 1)
             show co_mentora neutral at corp_pos(1190, 0.56)
-            co_mentora "Agora mesmo. Se a gente deixar para depois, vira mais uma regra que só o [NOME_CO_LEGADO] sabe."
+            co_mentora "Agora mesmo! Se a gente deixar para depois, vira mais uma regra que só o [NOME_CO_LEGADO] sabe."
             "{i}[NOME_CO_MENTORA] abre o wiki no celular e cria a página \"TRG_FECHA_SENHA_72H: origem e motivo\". [NOME_CO_LEGADO] dita a data e você revisa o texto.{/i}"
 
         "Anoto e sigo.":
@@ -165,17 +165,17 @@ label co_04_preparacao:
 
     $ co_registrar("co_reg_legado")
 
-    $ set_time(16, 45)
+    $ set_time(17, 45)
     show co_mentora neutral at corp_pos(1190, 0.56)
-    co_mentora "Agora o roteiro de quarta. Perguntas abertas. Pedir um episódio concreto. Atenção a palavras vagas, tipo \"fácil\"."
+    co_mentora "Agora, o roteiro de quarta. Faz pergunta aberta e pede um episódio concreto, uma coisa que aconteceu mesmo. E fica de olho em palavra vaga, tipo \"fácil\"."
     show co_mentora thinking at corp_pos(1190, 0.56)
     $ corp_foco("co_mentora", 1.12, t=2.2)
-    co_mentora "E espere um conflito. A [NOME_CO_SUPERVISORA] cuida da fila, o [NOME_CO_SOLICITANTE] cuida do campo. Cada um vai puxar para um lado."
+    co_mentora "E pode esperar um conflito. A [NOME_CO_SUPERVISORA] cuida da fila, o [NOME_CO_SOLICITANTE] cuida do campo, e cada um vai puxar para o seu lado."
     show co_legado neutral at corp_pos(800, 0.62)
     $ corp_foco("co_legado", 1.12)
-    co_legado "Leva o dado das 72 horas. Pergunta difícil com dado na mão vira conversa."
+    co_legado "Leva o dado das 72 horas. Pergunta difícil fica mais fácil de fazer com um número na mão."
 
-    $ set_time(17, 30)
+    $ set_time(18, 30)
     $ cam25_sai()
     "{i}Você fecha o notebook. Três fontes, uma regra escondida e um roteiro pronto para quarta.{/i}"
 

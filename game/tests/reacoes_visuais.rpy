@@ -406,7 +406,7 @@ testsuite emotes_personagens:
     testcase caneta_de_joice_no_encontro_real:
         $ rw_emote_joice_caneta()
         run Jump("joice_encontro")
-        advance until "Antes que eu esqueça: sua caneta." timeout 20
+        advance until "Ah, antes que eu esqueça: sua caneta" timeout 20
         pause .1
         assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [("joice", "lembranca_caneta")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
@@ -467,7 +467,7 @@ testsuite emotes_personagens:
         $ renpy.hide("developer_requirements")
         $ renpy.hide("developer_quality")
         run Call("rw_emote_convivencia", "favor_nina", "convivencia_nina_cafe")
-        advance until "Senta um minuto? Vim buscar um lanche antes de sair. Se eu decidir pelo cheiro, compro a vitrine inteira." timeout 20
+        advance until "Senta um minuto? Vim buscar um lanche antes de sair. Se eu for decidir pelo cheiro, levo a vitrine inteira." timeout 20
         pause .1
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_nina", "riso")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
@@ -477,7 +477,7 @@ testsuite emotes_personagens:
         $ renpy.hide("developer_requirements")
         $ renpy.hide("developer_quality")
         run Call("rw_emote_convivencia", "favor_guto", "convivencia_guto_cine")
-        advance until "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar." timeout 20
+        advance until "Eu tenho uma teoria: comédia boa começa numa situação que a pessoa ia ter vergonha de contar." timeout 20
         pause .1
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_guto", "ideia")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
@@ -487,7 +487,7 @@ testsuite emotes_personagens:
         $ renpy.hide("developer_requirements")
         $ renpy.hide("developer_quality")
         run Call("rw_emote_convivencia", "favor_malu", "convivencia_antonio_cafe")
-        advance until "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro." timeout 20
+        advance until "Tô montando uma lista de músicas pra ouvir no caminho de casa. Juro que não é pra aula." timeout 20
         pause .1
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("favor_malu", "constrangimento")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
@@ -497,7 +497,7 @@ testsuite emotes_personagens:
         $ renpy.hide("developer_requirements")
         $ renpy.hide("developer_quality")
         run Call("rw_emote_convivencia", "st_npc_joana", "convivencia_joana_cafe")
-        advance until "Parei num trecho do livro que eu quero reler com calma. Não é dificuldade: às vezes uma frase merece duas passagens." timeout 20
+        advance until "Parei num trecho que eu quero reler com calma. E nem é difícil, é que a frase é boa mesmo." timeout 20
         pause .1
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("st_npc_joana", "reflexao")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
@@ -554,7 +554,7 @@ testsuite inspecao_emotes:
     testcase caneta_de_joice:
         $ rw_emote_joice_caneta()
         run Jump("joice_encontro")
-        advance until "Antes que eu esqueça: sua caneta." timeout 20
+        advance until "Ah, antes que eu esqueça: sua caneta" timeout 20
         pause 0.5
         screenshot rw_insp.cap("emote_joice_caneta")
 

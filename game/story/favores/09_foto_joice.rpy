@@ -36,26 +36,26 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
         with corte_de_plano
         $ cam25_foco(0.5, 0.2, z=1.12, t=2.8)
     if etapa == "preparar":
-        joice "Tenho um monte de foto dos trabalhos e quase nenhuma minha de que gosto. Topa passear e tirar umas, sem transformar isso numa produção?"
+        joice "Eu tenho um monte de foto dos trabalhos e quase nenhuma minha que eu goste. Topa passear e tirar umas, sem transformar isso numa produção?"
         $ cam25_foco(0.5, 0.25, z=1.12, t=2.4)
-        joice "Queria uma foto em que não estivesse segurando alguma coisa para provar que fiz alguma coisa."
+        joice "Eu queria uma foto minha sem segurar nada pra provar que fiz alguma coisa."
         call favor_historia_convite("foto_joice")
         if not _return:
-            joice "Outra hora a gente passeia sem câmera. A moldura não tem pressa."
+            joice "Outra hora a gente passeia sem câmera. A foto pode esperar."
             hide joice
             return False
         if favor_historia_valor("foto_joice", "local") == "cafe":
-            joice "Obrigada por combinar o café quando a chuva apertou. A janela resolveu fazer metade do cenário."
+            joice "Que bom que você combinou o café quando a chuva apertou. Essa janela já é metade do cenário!"
             $ g1_escurece("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
             $ cg_mostrar("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
             "{i}Vocês escolhem cadeira e reflexo no vidro, sem clientes identificáveis ao fundo.{/i}"
         else:
             show expression "joice passeio_thinking" as joice
-            joice "Achei que ia ser fácil sem o desenho. Agora não sei o que fazer com as mãos."
+            joice "Achei que ia ser fácil sem o desenho, e agora eu não sei o que fazer com as mãos!"
             $ g1_escurece("j2_orla")
             $ cg_mostrar("j2_orla")
             "{i}Vocês escolhem um banco. Ela apoia o cotovelo no encosto e então recolhe o braço.{/i}"
-            joice "Esse braço parecia emprestado. Prefiro assim."
+            joice "Credo, esse braço parecia emprestado. Prefiro assim."
         if favor_historia_valor("foto_joice", "duracao", 45) == 30:
             "{i}A saída curta fica neste mesmo lugar. A segunda composição muda só o ângulo.{/i}"
         joice "Pode começar. Depois a gente olha junto."
@@ -66,17 +66,17 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
         $ cam25_foco(0.56, 0.3, z=1.16, t=2.2)
         menu (tipo="conversa"):
             "Pedir que conte uma coisa pequena do dia":
-                joice "Um homem discutia com um saco de pão que não abria. Eu estava torcendo pelo pão."
+                joice "Eu vi um homem brigando com um saco de pão que não abria. E eu torcendo pelo pão!"
                 $ favor_escolher("foto_joice", "momento", "pao")
             "Oferecer um instante sem falar":
-                joice "Assim está bom."
+                joice "Assim tá bom."
                 $ favor_escolher("foto_joice", "momento", "silencio")
             "Mostrar a prévia antes de continuar":
                 $ foto_joice_lugar("thinking")
                 # Plano inteiro: o celular é da sua mão e não segue o zoom.
                 $ cam25_sai(0.8)
                 $ g1_celular(CGS[("j2_cafe_noite" if time_period() == "noite" else "j2_cafe") if favor_historia_valor("foto_joice", "local") == "cafe" else "j2_orla"]["arquivo"], 0.72 if favor_historia_valor("foto_joice", "local") == "cafe" else 0.26)
-                joice "Gosto de onde estou, mas não dessa cara. Tentamos mais uma e paramos?"
+                joice "Gostei de onde eu tô, mas não dessa cara. Vamos tentar mais uma e parar?"
                 $ g1_celular()
                 with dissolve
                 $ foto_joice_lugar("neutral")
@@ -86,66 +86,66 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
         "{i}Vocês fazem duas composições. Quando alguém entra ao fundo, você espera passar antes de fotografar.{/i}"
         call screen favor_folha(_("Duas fotografias, ainda sem destino"), [(_("Riso"), _("Ombros soltos, rosto voltado para a conversa.")), (_("Tranquila"), _("O olhar sai do quadro. Uma mecha de cabelo fica sobre a testa."))], [("tranquila", _("Ouvir qual Joice quer guardar"), _("Ela escolhe a tranquila: um momento em que estava bem sem precisar mostrar.")), ("rever", _("Pedir uma última revisão em conjunto"), _("Joice revê as duas. A escolha continua sendo dela.")), ("descartar", _("Perguntar se prefere ficar só com o passeio"), _("Joice pode recusar as duas. Confirmar descarte apaga as cópias e deixa apenas a lembrança textual."))], origem=_("Prévia privada · nada enviado ou publicado"), imagem=favor_historia_asset("foto_joice_versoes", "artefatos"))
         if _return is False:
-            joice "Guardamos a escolha para depois. Ainda não tem retrato aprovado."
+            joice "Vamos deixar pra escolher depois. Por enquanto eu não aprovei nenhuma."
             hide joice
             return False
         if _return == "descartar":
-            joice "Hoje nenhuma parece minha. Podemos apagar e ficar com a volta?"
+            joice "Hoje eu não me achei em nenhuma. A gente pode apagar e ficar só com o passeio?"
             menu (tipo="conversa"):
                 "Confirmar o descarte das duas":
                     $ favor_escolher("foto_joice", "versao", "descartada")
                     $ favor_escolher("foto_joice", "copia", False)
-                    joice "Ainda valeu. Gostei de ter pedido."
+                    joice "Valeu mesmo assim. Gostei de ter pedido."
                 "Deixar a decisão para outro momento":
                     hide joice
                     return False
         else:
             if _return == "rever":
                 if favor_historia_valor("foto_joice", "momento") == "pao":
-                    joice "Revendo, quero o riso. Lembro do pão e começo de novo. Essa pode ficar."
+                    joice "Olhando de novo, eu quero a do riso. É lembrar do pão que eu já começo a rir! Essa pode ficar."
                 else:
-                    joice "Revendo, quero o riso. Ele apareceu sem ninguém pedir. Essa pode ficar."
+                    joice "Olhando de novo, eu quero a do riso. Eu ri sem ninguém pedir. Essa pode ficar."
                 $ favor_escolher("foto_joice", "versao", "riso")
             else:
-                joice "Quero a tranquila. Parece que eu estava bem sem precisar provar."
+                joice "Quero a tranquila. Parece que eu tava bem, sem ter que provar nada."
                 $ favor_escolher("foto_joice", "versao", "tranquila")
-            joice "Pode guardar uma cópia dessa só para você. Não quero em perfil nem enviada para grupo."
+            joice "Pode guardar uma cópia dessa só pra você. Só não põe em perfil nem manda em grupo, tá?"
             menu (tipo="conversa"):
                 "Entregar e guardar a cópia privada autorizada":
                     $ favor_escolher("foto_joice", "copia", True)
                 "Entregar sem guardar cópia":
                     $ favor_escolher("foto_joice", "copia", False)
-                    joice "Combinado. Fica comigo; a lembrança do passeio é dos dois."
+                    joice "Combinado, fica comigo. O passeio é nosso do mesmo jeito."
         $ favor_escolher("foto_joice", "entrega_confirmada", True)
         $ favor_retornar("foto_joice", "preparar")
         $ favor_concluir("foto_joice", "passeio_e_destino_confirmado")
     elif etapa == "retorno":
         if favor_historia_valor("foto_joice", "versao") == "descartada":
-            joice "Deixei a moldura vazia por enquanto. Gostei mais do passeio que das fotos. A parte do passeio a gente conseguiu."
+            joice "Deixei a moldura vazia por enquanto. Gostei mais do passeio que das fotos, e o passeio a gente fez."
         else:
             $ cam25_foco(0.62, 0.36, z=1.12, t=2.2)
-            joice "Pus perto do copo de lápis. Ele escondia metade; mudei o copo. A foto ganhou espaço."
+            joice "Botei perto do copo de lápis. Ele escondia metade da foto, aí eu mudei o copo de lugar!"
             if favor_historia_valor("foto_joice", "versao") == "riso" and favor_historia_valor("foto_joice", "momento") == "pao":
-                joice "Ainda me preocupo com aquele pão."
+                joice "Eu ainda me preocupo com aquele pão."
             elif favor_historia_valor("foto_joice", "versao") == "riso":
-                joice "Ainda gosto do riso dessa foto, mesmo sem saber de onde ele veio."
+                joice "E eu ainda gosto desse riso, mesmo sem saber de onde ele veio."
             else:
-                joice "Gosto do silêncio desse pedaço. Não precisou combinar com os desenhos."
+                joice "Gosto dela ali, quietinha. Nem precisou combinar com os desenhos."
         if favor_historia_valor("foto_joice", "copia"):
-            joice "Quer uma moldurinha com essa foto? É pra ficar só com você. Se preferir, te dou um bilhete."
+            joice "Quer uma moldurinha com essa foto? Mas é pra ficar só com você. Se preferir, eu te dou um bilhete."
             menu (tipo="conversa"):
                 "Aceitar a moldura com impressão privada autorizada":
                     $ favor_escolher("foto_joice", "impressao_autorizada", True)
                     $ favor_entregar("foto_joice", "foto_joice_moldura")
                     $ favor_escolher("foto_joice", "presente", "moldura")
-                    joice "Fica só para você, como combinamos. Perfil e grupo continuam de fora."
+                    joice "É só pra você, como a gente combinou. Nada de perfil nem de grupo!"
                 "Preferir o bilhete":
                     $ favor_entregar("foto_joice", "foto_joice_bilhete")
                     $ favor_escolher("foto_joice", "presente", "bilhete")
                     joice "Então vai o bilhete. A moldura fica comigo."
                 "Agradecer e recusar o presente":
                     $ favor_escolher("foto_joice", "presente", None)
-                    joice "Tudo bem. A impressão fica comigo."
+                    joice "Tudo bem, a impressão fica comigo."
         else:
             call favor_historia_presente("foto_joice", "foto_joice_bilhete", _("Joice oferece um bilhete: ‘Obrigada pela tarde. Gostei de não precisar mostrar trabalho.’ Não há retrato anexado."))
             $ favor_escolher("foto_joice", "presente", "bilhete" if favor_historia_valor("foto_joice", "presente_foto_joice_bilhete") else None)
@@ -153,13 +153,13 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
     elif etapa == "continuidade":
         # Sem retrato guardado, o convite seguinte é para sair sem câmera.
         if favor_historia_valor("foto_joice", "versao") == "descartada":
-            joice "Eu faria aquele passeio de novo. Da próxima vez a câmera pode ficar em casa."
+            joice "Eu fazia aquele passeio de novo. Só que da próxima vez a câmera pode ficar em casa."
         $ cam25_foco(0.52, 0.2, z=1.14, t=2.0, desfoque=4.0)
         if favor_historia_valor("foto_joice", "presente"):
             if favor_historia_valor("foto_joice", "presente") == "moldura":
-                joice "A moldura achou um canto ou ficou disputando espaço com os cabos?"
+                joice "E a moldura, achou um canto ou tá disputando espaço com os cabos?"
             else:
-                joice "O bilhete achou um canto ou ficou disputando espaço com os cabos?"
+                joice "E o bilhete, achou um canto ou tá disputando espaço com os cabos?"
             menu (tipo="conversa"):
                 "Quero deixar na mesa do quarto":
                     if not favor_escolher("foto_joice", "destino_presente", "quarto"):
@@ -168,7 +168,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 "Vou conservar na mochila por enquanto":
                     $ favor_escolher("foto_joice", "destino_presente", "mochila")
         elif favor_historia_valor("foto_joice", "versao") != "descartada":
-            joice "Foi bom sair sem a pasta de desenhos. Quero repetir essa parte, mesmo sem fotografia."
+            joice "Foi tão bom sair sem a pasta de desenhos. Quero repetir isso, mesmo sem foto."
         $ favor_retornar("foto_joice", "continuidade")
     hide joice
     return True
@@ -201,7 +201,7 @@ label favor_jardim_joice_cena(etapa="conhecer"):
         show favor_animal gato at favor_chao(840, 692, 0.13)
     with corte_de_plano
     if etapa == "conhecer":
-        joice "Pode vir comigo para a área comum. Olha quem está à sombra do vaso. O pessoal do prédio cuida dele."
+        joice "Vem comigo aqui na área comum. Olha quem tá na sombra do vaso! O pessoal do prédio cuida dele."
         # A CG só tem o jardim e o gato: entra depois da fala, para não esconder quem fala.
         $ g1_escurece("j1_chuva" if favor_bg_jardim() == "favor_jardim_joice_chuva" else "j1_seco")
         $ cg_mostrar("j1_chuva" if favor_bg_jardim() == "favor_jardim_joice_chuva" else "j1_seco")
@@ -210,26 +210,26 @@ label favor_jardim_joice_cena(etapa="conhecer"):
         $ cg_retirar()
         $ cam25_foco(0.55, 0.42, z=1.12, t=2.4)
         if favor_historia_valor("foto_joice", "versao") == "descartada":
-            joice "Hoje sem câmera, nem a do celular. Só a gente e o gato."
+            joice "Hoje é sem câmera, nem a do celular. Só a gente e o gato."
         menu (tipo="conversa"):
             "Observar do banco":
                 "{i}Vocês sentam a uma distância confortável. O gato continua com seu próprio horário.{/i}"
             "Perguntar se ele costuma se aproximar":
-                joice "Às vezes. Vamos deixar ele decidir."
+                joice "Às vezes ele vem. Vamos deixar ele decidir."
             "Seguir o caminho sem se aproximar":
-                joice "Tudo bem. Ele continua podendo ficar por aqui."
+                joice "Tudo bem, a gente deixa ele quietinho aí."
                 $ favor_escolher("foto_joice", "jardim_encontro", True)
                 hide joice
                 return True
         $ cam25_foco(0.64, 0.3, z=1.16, t=2.0)
-        joice "Já ouvi três nomes. Quer pensar num apelido nosso? Sem obrigação de ele atender."
+        joice "Já ouvi três nomes pra ele. Quer pensar num apelido só nosso? Ele não é obrigado a atender."
         call favor_jardim_escolher_nome
         $ favor_escolher("foto_joice", "jardim_encontro", True)
         $ cam25_foco(0.5, 0.45, z=1.1, t=2.0)
-        joice "Acho que ele não aprovou nem rejeitou. Está esperando proposta de trabalho melhor."
+        joice "Acho que ele não aprovou nem rejeitou. Tá esperando uma proposta de trabalho melhor."
     elif etapa == "tigela":
         $ cam25_foco(0.62, 0.3, z=1.1, t=2.6)
-        joice "Quem cuida dele pediu esta tigela vazia no ponto de água combinado. Você quer ajudar a entregar?"
+        joice "Quem cuida dele pediu essa tigela vazia lá no ponto de água. Quer ajudar a entregar?"
         menu (tipo="conversa"):
             "Levar a tigela até a pessoa responsável":
                 $ fh_tigela = favor_emprestar("foto_joice", "jardim_tigela", _("Responsável pelo jardim"), im_semana_atual)
@@ -238,18 +238,18 @@ label favor_jardim_joice_cena(etapa="conhecer"):
                     $ favor_devolver("foto_joice", "jardim_tigela")
                     $ favor_escolher("foto_joice", "jardim_tigela_entregue", True)
                 else:
-                    joice "A entrega não ficou confirmada. Vou conservar a tigela comigo por enquanto."
+                    joice "Ih, não deu pra confirmar a entrega. Por enquanto eu guardo a tigela comigo."
             "Preferir só acompanhar Joice":
-                joice "Pode. A entrega continua comigo."
+                joice "Pode. A tigela eu entrego."
     else:
         $ fh_nome = favor_historia_valor("foto_joice", "gato_nome", "")
         $ cam25_foco(0.54, 0.42, z=1.12, t=2.6)
         if fh_nome:
-            joice "O [fh_nome!q] apareceu de novo. Ficou no mesmo canto do vaso."
+            joice "O [fh_nome!q] apareceu de novo. E no mesmo canto do vaso!"
         else:
-            joice "O gato do jardim apareceu de novo. Ainda não escolhemos um apelido."
+            joice "O gato do jardim apareceu de novo! E a gente ainda não escolheu um apelido."
         if favor_historia_valor("foto_joice", "jardim_tigela_entregue"):
-            joice "A tigela ficou onde combinaram. Ele continua preferindo a sombra."
+            joice "A tigela ficou onde combinaram, mas ele continua preferindo a sombra."
         menu (tipo="conversa"):
             "Pensar num nome ou rever o apelido":
                 call favor_jardim_escolher_nome
@@ -273,14 +273,14 @@ label favor_jardim_escolher_nome:
         "Deixar como está por enquanto":
             return
     if not fh_nome:
-        joice "Podemos deixar para outro dia. Nenhum nome foi trocado."
+        joice "A gente deixa pra outro dia. Fica como tava."
         return
     joice "Vamos chamar de [fh_nome!q] entre a gente?"
     menu (tipo="conversa"):
         "Confirmar este apelido":
             $ favor_escolher("foto_joice", "gato_nome_anterior", fh_anterior)
             $ favor_escolher("foto_joice", "gato_nome", fh_nome)
-            joice "[fh_nome!q]. Pronto. Sem obrigação de responder."
+            joice "[fh_nome!q], prazer! Não precisa responder."
         "Cancelar e manter o nome anterior":
             pass
     return

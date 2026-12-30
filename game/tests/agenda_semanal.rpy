@@ -131,7 +131,7 @@ testsuite agenda_semanal:
         $ rw_agenda_semana = 2
         run Jump("rw_agenda_virada")
         pause until screen "agenda_virada"
-        assert eval "19:30–21:00" in renpy.get_screen("agenda_virada").scope["abertura"]["noites"]
+        assert eval "19:45–21:15" in renpy.get_screen("agenda_virada").scope["abertura"]["noites"]
         screenshot rw_insp.cap("virada_startup_s2_decisao")
         click id "agenda_virada_rever"
         pause until screen "agenda_semanal"
@@ -221,7 +221,7 @@ testsuite agenda_semanal:
         assert eval agenda_estado(3)["reservas"] == {} and agenda_estado(3)["acordo"] == {"quinta": "aula"}
         click id "agenda_virada_comecar"
         advance until "Fim da virada."
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         run Jump("rw_agenda_quinta_inspecao")
         advance until screen "im_noite_escolha"
         assert eval renpy.get_widget("im_noite_escolha", "noite_aula") is not None
@@ -269,7 +269,7 @@ testsuite agenda_semanal:
         $ persistent.texto_maior = maior
         $ agenda_preparar_semana(3)
         $ agenda_reservar(3, "terca", "grupo")
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         run Jump("rw_agenda_noite_inspecao")
         advance until screen "im_noite_escolha"
         assert not screen "say"
@@ -314,7 +314,7 @@ testsuite agenda_semanal:
                     "ideia": dado["ideias"][0][0], "experimento": {}, "aplicacao": None}
         $ agenda_preparar_semana(3)
         $ agenda_reservar(3, "quinta", "aula")
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         run Jump("rw_agenda_quinta_inspecao")
         advance until screen "im_noite_escolha"
         click id "noite_aula"
@@ -345,7 +345,7 @@ testsuite agenda_semanal:
         $ chosen_job = rota
         $ agenda_preparar_semana(3)
         $ agenda_reservar(3, "quinta", atividade) if atividade == "aula" else agenda_reservar(3, "terca", atividade)
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         $ energia_semana = 8
         $ im_iniciar(3, bloco="quinta" if atividade == "aula" else "terca")
         $ rw_agenda_op = im_preparar(3, ("acao", "campus_sala", atividade, "campus_sala"))
@@ -355,7 +355,7 @@ testsuite agenda_semanal:
         $ im_aplicar_recompensa(rw_agenda_op)
         assert eval energia_semana == 7 and im_minutos == (30 if atividade == "aula" else 45)
         assert eval agenda_estado(3)["realizadas"][im_bloco_atual] == atividade
-        assert eval (game_hour, game_minute) == ((19, 30) if atividade == "aula" else (19, 15))
+        assert eval (game_hour, game_minute) == ((20, 10) if atividade == "aula" else (19, 55))
         assert eval any(d["id"] == "agenda_%s_3" % rota and "Presença" not in d["estado"] for d in agenda_documentos())
 
     testcase conflito_preserva_reserva:
@@ -384,11 +384,11 @@ testsuite agenda_semanal:
 
     testcase quinta_preserva_terca_e_teto:
         $ agenda_preparar_semana(2)
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         $ im_iniciar(2, bloco="terca")
         $ im_amizade("st_mobile", 1)
         $ im_encerrar(2)
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         $ im_iniciar(2, bloco="quinta")
         $ im_amizade("st_mobile", 1)
         assert eval set(im_blocos["startup"][2]) == {"terca", "quinta"}

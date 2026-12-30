@@ -323,8 +323,8 @@ testsuite favores_integracao:
         $ favor_retornar("portfolio", "retorno")
         assert eval not [p for p in im_mapa_estado(4)["lugares"]["galeria"]["pessoas"]]
 
-    testcase blocos_das_18h_oferecem_favores_com_fundo_noturno:
-        $ set_time(18, 20)
+    testcase blocos_das_19h_oferecem_favores_com_fundo_noturno:
+        $ set_time(19, 20)
         $ im_local = "favor_galeria_corredor"
         assert eval [o["alvo"] for o in im_opcoes(3, todas=True) if o["acao"] == "favor" and o["poi"] == "favor_galeria_corredor"] == ["portfolio:preparar"]
         assert eval [p["estado"] for p in im_pois(3) if p["id"] == "favor_praca"] == ["aberto"]

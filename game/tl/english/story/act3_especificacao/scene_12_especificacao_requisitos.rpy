@@ -21,8 +21,8 @@ translate english scene_12_especificacao_requisitos_086d8691:
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:19
 translate english scene_12_especificacao_requisitos_c09739a1:
 
-    # developer_requirements "Excelente! Agora veja esse:"
-    developer_requirements "Excelente! Agora veja esse:"
+    # developer_requirements "Muito bom! Agora olha esse aqui."
+    developer_requirements "Muito bom! Agora olha esse aqui."
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:43
 translate english scene_12_especificacao_requisitos_03f90d87:
@@ -39,32 +39,32 @@ translate english scene_12_especificacao_requisitos_11943f63:
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:67
 translate english scene_12_especificacao_requisitos_2cfdc286:
 
-    # developer_requirements "Esse parece completo, mas... há algo estranho ou ausente?"
-    developer_requirements "Esse parece completo, mas... há algo estranho ou ausente?"
+    # developer_requirements "Esse parece completo, mas... será que tem alguma coisa estranha, ou faltando?"
+    developer_requirements "Esse parece completo, mas... será que tem alguma coisa estranha, ou faltando?"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:74
 translate english scene_12_especificacao_requisitos_17bfdf2e:
 
-    # developer_requirements "Esse é mais detalhado, mas ainda pode ser melhor. Vê algum ponto a aprimorar?"
-    developer_requirements "Esse é mais detalhado, mas ainda pode ser melhor. Vê algum ponto a aprimorar?"
+    # developer_requirements "Esse tá mais detalhado, mas ainda dá pra melhorar. Você mexeria em quê?"
+    developer_requirements "Esse tá mais detalhado, mas ainda dá pra melhorar. Você mexeria em quê?"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:99
 translate english scene_12_especificacao_requisitos_91f141e1:
 
-    # developer_quality "Deixa eu inspecionar também? Requisito estranho ou fora do padrão a gente corta antes de complicar pro time!"
-    developer_quality "Deixa eu inspecionar também? Requisito estranho ou fora do padrão a gente corta antes de complicar pro time!"
+    # developer_quality "Posso inspecionar também? Requisito estranho ou fora do padrão a gente corta agora, antes que complique a vida do time!"
+    developer_quality "Posso inspecionar também? Requisito estranho ou fora do padrão a gente corta agora, antes que complique a vida do time!"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:139
 translate english scene_12_especificacao_requisitos_8f0d9c7d:
 
-    # developer_requirements "Combinado! Cada olhar extra diminui o risco de erro."
-    developer_requirements "Combinado! Cada olhar extra diminui o risco de erro."
+    # developer_requirements "Combinado! Com mais gente olhando, passa menos erro."
+    developer_requirements "Combinado! Com mais gente olhando, passa menos erro."
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:142
 translate english scene_12_especificacao_requisitos_6e6784da:
 
-    # developer_quality "Aliás, já ouviu falar nas categorias clássicas? Informação ausente, ambígua, inconsistente, redundante, estranha... Tente identificar pelo menos uma delas em cada revisão!"
-    developer_quality "Aliás, já ouviu falar nas categorias clássicas? Informação ausente, ambígua, inconsistente, redundante, estranha... Tente identificar pelo menos uma delas em cada revisão!"
+    # developer_quality "Aliás, já ouviu falar das categorias clássicas? Informação ausente, ambígua, inconsistente, redundante, estranha... Toda vez que for revisar, tenta achar pelo menos uma!"
+    developer_quality "Aliás, já ouviu falar das categorias clássicas? Informação ausente, ambígua, inconsistente, redundante, estranha... Toda vez que for revisar, tenta achar pelo menos uma!"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:143
 translate english scene_12_especificacao_requisitos_b83f4a1f:
@@ -81,32 +81,32 @@ translate english scene_12_especificacao_requisitos_a67f9cf9:
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:156
 translate english scene_12_especificacao_requisitos_43cfb098:
 
-    # developer_quality "É assim que se aprende! Inspeção rigorosa agora evita dor de cabeça depois."
-    developer_quality "É assim que se aprende! Inspeção rigorosa agora evita dor de cabeça depois."
+    # developer_quality "Que bom! Eu prefiro ser chata agora do que todo mundo ter dor de cabeça depois."
+    developer_quality "Que bom! Eu prefiro ser chata agora do que todo mundo ter dor de cabeça depois."
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:159
 translate english scene_12_especificacao_requisitos_985b42db:
 
-    # developer_quality "Todo mundo já esqueceu detalhe uma vez. Ninguém revisa sozinho, confie no processo!"
-    developer_quality "Todo mundo já esqueceu detalhe uma vez. Ninguém revisa sozinho, confie no processo!"
+    # developer_quality "Todo mundo já esqueceu um detalhe, eu também. Por isso a gente revisa em grupo!"
+    developer_quality "Todo mundo já esqueceu um detalhe, eu também. Por isso a gente revisa em grupo!"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:162
 translate english scene_12_especificacao_requisitos_21a4c94c:
 
-    # developer_quality "Revisar é chato, mas um requisito mal especificado causa problemas por meses!"
-    developer_quality "Revisar é chato, mas um requisito mal especificado causa problemas por meses!"
+    # developer_quality "É chato mesmo, eu sei. Mas um requisito mal escrito dá problema por meses!"
+    developer_quality "É chato mesmo, eu sei. Mas um requisito mal escrito dá problema por meses!"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:165
 translate english scene_12_especificacao_requisitos_57d34577:
 
-    # developer_requirements "Ótimo trabalho, [player_name]! Ainda bem que a gente parou pra ler tudo de novo."
-    developer_requirements "Ótimo trabalho, [player_name]! Ainda bem que a gente parou pra ler tudo de novo."
+    # developer_requirements "Ficou ótimo! Ainda bem que a gente parou pra ler tudo de novo."
+    developer_requirements "Ficou ótimo! Ainda bem que a gente parou pra ler tudo de novo."
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:172
 translate english scene_12_especificacao_requisitos_01edfd10:
 
-    # developer_ai "(mensagem no grupo) Fiquei animado com a revisão! Um dia quero automatizar parte desse checklist com IA, viu? (risos)"
-    developer_ai "(mensagem no grupo) Fiquei animado com a revisão! Um dia quero automatizar parte desse checklist com IA, viu? (risos)"
+    # developer_ai "(mensagem no grupo) Curti a revisão! Um dia ainda automatizo parte desse checklist com IA, podem esperar 😅"
+    developer_ai "(mensagem no grupo) Curti a revisão! Um dia ainda automatizo parte desse checklist com IA, podem esperar 😅"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:179
 translate english scene_12_especificacao_requisitos_6e357087:

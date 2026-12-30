@@ -137,6 +137,40 @@ testsuite evo_telas:
         run Function(glossario_fechar)
         assert eval len(rw_palavras) == 2
 
+    # Na cena, com Texto maior, as duas palavras ficam em linhas diferentes: a seta vai de uma à outra.
+    testcase segunda_palavra_pelo_teclado:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "saude"
+        run Jump("scene_3_reuniao_inicial")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until "Falando nisso, alguém"
+        pause 0.4
+        move pos (960, 200)
+        pause 0.1
+        python hide:
+            alvo = [f for f in renpy.display.focus.focus_list if isinstance(f.widget, TextoFala)][0]
+            renpy.display.focus.change_focus(alvo)
+        pause 0.2
+        $ rw_telas_primeira = renpy.display.focus.argument
+        keysym "K_RIGHT"
+        pause 0.2
+        assert eval renpy.display.focus.argument == rw_telas_primeira + 1
+        keysym "K_LEFT"
+        pause 0.2
+        assert eval renpy.display.focus.argument == rw_telas_primeira
+        keysym "K_RIGHT"
+        pause 0.2
+        $ rw_telas_captura("termo_ci" + ("_maior" if maior else ""))
+        keysym "K_RETURN"
+        pause until screen "glossario_termo"
+        assert eval rw_palavras[-1]["termo"] == "ci"
+        keysym "K_ESCAPE"
+        pause until not screen "glossario_termo"
+        assert "Falando nisso, alguém"
+        $ persistent.texto_maior = False
+
     testcase palavra_desligada_e_texto_maior:
         $ persistent.rw_glossario_ativo = False
         run Jump("rw_teste_termos")
@@ -221,3 +255,77 @@ testsuite evo_telas:
         pause 0.4
         $ rw_telas_captura("produtos_foco_painel")
         run Hide("rw_teste_produtos")
+
+testsuite evo_preferencias:
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        $ persistent.texto_maior = False
+        $ persistent.vida_movimento = True
+        run Start()
+        pause until screen "say"
+
+    after testcase:
+        $ persistent.texto_maior = False
+        $ persistent.vida_movimento = True
+        $ persistent.rw_reacoes_curtas = True
+        $ persistent.rw_toque_celular = False
+        $ _preferences.transitions = 0
+
+    testcase paginas_cabem_sem_rolagem:
+        parameter maior = [False, True]
+        parameter pagina = ["texto", "som", "imagem", "salvar"]
+        $ persistent.texto_maior = maior
+        run ShowMenu("preferences", pagina=pagina)
+        pause until screen "preferences"
+        pause 0.4
+        $ rw_telas_captura("prefs_" + pagina + ("_maior" if maior else ""))
+        assert eval renpy.render(renpy.get_widget("preferences", "pref_conteudo"), 1664, 3000, 0, 0).height <= 700
+        assert eval max([f.x + f.w for f in renpy.display.focus.focus_list if f.x]) <= 1840
+        assert eval max([f.y + f.h for f in renpy.display.focus.focus_list if f.x]) <= 1080
+        keysym "K_ESCAPE"
+        pause until not screen "preferences"
+
+    testcase escolhas_e_testes:
+        assert eval not persistent.texto_maior and not persistent.rw_voz_cenas and not persistent.rw_toque_celular and persistent.rw_reacoes_curtas
+        run ShowMenu("preferences")
+        pause until screen "preferences"
+        click id "pref_glossario_nao"
+        assert eval persistent.rw_glossario_ativo is False
+        click id "pref_glossario"
+        assert eval persistent.rw_glossario_ativo is True
+        click id "pref_pagina_som"
+        click id "pref_reacoes_testar"
+        pause 0.2
+        assert eval "voice" in renpy.music.get_playing("voice")
+        click id "pref_reacoes_nao"
+        assert eval not rw_audio_speak("developer_requirements", "duvida")
+        click id "pref_toque_testar"
+        pause 0.1
+        assert eval RW_AUDIO_LOG[-1] == ("chamada", False) and "cell_vibration" in renpy.music.get_playing("sound")
+        click id "pref_toque_celular"
+        click id "pref_toque_testar"
+        assert eval RW_AUDIO_LOG[-1] == ("chamada", True)
+        click id "pref_voz_cenas"
+        assert eval persistent.rw_voz_cenas is True
+        click id "pref_voz_cenas_nao"
+        click id "pref_pagina_imagem"
+        $ _preferences.transitions = 2
+        click id "pref_movimento_testar"
+        pause until screen "pref_exemplo_movimento"
+        pause 0.3
+        $ rw_telas_captura("prefs_movimento")
+        assert eval renpy.get_screen("pref_exemplo_movimento").scope["mexe"]
+        keysym "K_ESCAPE"
+        pause until not screen "pref_exemplo_movimento"
+        assert screen "preferences"
+        click id "pref_vida_movimento_nao"
+        click id "pref_movimento_testar"
+        pause until screen "pref_exemplo_movimento"
+        pause 0.2
+        assert eval not renpy.get_screen("pref_exemplo_movimento").scope["mexe"]
+        click id "pref_exemplo_fechar"
+        pause until not screen "pref_exemplo_movimento"
+        keysym "K_ESCAPE"
+        pause until not screen "preferences"

@@ -24,7 +24,11 @@ testsuite autosave_marcos:
         $ persistent.autosave_marcos = not ligado
         run ShowMenu("preferences")
         pause until screen "preferences"
-        click id "pref_autosave_marcos"
+        click id "pref_pagina_salvar"
+        if eval ligado:
+            click id "pref_autosave_marcos"
+        else:
+            click id "pref_autosave_marcos_nao"
         assert eval persistent.autosave_marcos == ligado
         click id "menu_voltar"
         pause until screen "main_menu"

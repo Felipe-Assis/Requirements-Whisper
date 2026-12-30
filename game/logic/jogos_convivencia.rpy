@@ -305,7 +305,7 @@ init python:
         advance_minutes(minutos)
 
     def jc_espera_a_noite():
-        jc_passa_tempo(max(0, 18 * 60 + 10 - store.game_hour * 60 - store.game_minute))
+        jc_passa_tempo(max(0, 19 * 60 + 10 - store.game_hour * 60 - store.game_minute))
 
     # ---------------------------------------------------------- Todo mundo de olho aberto
     FOTO_N = 24

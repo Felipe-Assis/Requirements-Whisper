@@ -206,6 +206,8 @@ init 20 python:
         return RW_AUDIO["voices"].get(cid, {}).get(reaction)
 
     def rw_audio_speak(cid, reaction):
+        if not persistent.rw_reacoes_curtas:
+            return False
         if not RW_AUDIO["voices"].get(cid, {}).get(reaction) or not rw_audio_allowed():
             return False
         path = rw_audio_voice_file(cid, reaction)
@@ -252,11 +254,20 @@ init 20 python:
                 return cue["character"], cue["reaction"]
         return None
 
-    def rw_audio_sfx(name):
+    def rw_audio_sfx(name, volume=.65):
         path = RW_AUDIO_ASSETS["sfx"].get(name)
         if path and rw_audio_allowed():
-            renpy.sound.play(path, relative_volume=.65)
+            renpy.sound.play(path, relative_volume=volume)
             rw_audio_log("sfx", name)
+
+    def rw_audio_chamada(teste=False):
+        """Ligação recebida: vibra sempre; toca só se a pessoa ligou o toque em Preferências."""
+        if not (teste or rw_audio_allowed()):
+            return
+        renpy.music.play(RW_AUDIO_ASSETS["sfx"]["cell_vibration"], channel="sound", loop=False)
+        if persistent.rw_toque_celular:
+            renpy.music.queue(RW_AUDIO_ASSETS["sfx"]["phone_ring_soft"], channel="sound", loop=False)
+        rw_audio_log("chamada", bool(persistent.rw_toque_celular))
 
     def rw_audio_use(action, sound):
         result = action()
@@ -588,7 +599,7 @@ init 20 python:
         local = getattr(store, "cenario_local_ativo", None)
         if local and renpy.showing("bg", layer="master"):
             hora = store.game_hour
-            periodo = "noite" if hora >= 18 or hora < 6 else "dia"
+            periodo = "noite" if time_period() == "noite" else "dia"
             if local == "praia_areia":
                 periodo = "noite" if periodo == "noite" else "tarde" if hora >= 12 else "manha"
             return "bg " + local + "_" + periodo
@@ -679,7 +690,7 @@ init 20 python:
         speaking = (renpy.music.get_pos(channel="voice") is not None
                     and all(_preferences.get_volume(m) > 0 and not _preferences.get_mute(m)
                             for m in ("voice", "main")))
-        gain = getattr(store, "rw_audio_music_gain", .55)
+        gain = 0 if getattr(store, "rw_pausa_musica", False) else getattr(store, "rw_audio_music_gain", .55)  # pausa_de_conversa.rpy
         parado = getattr(store, "rw_pausa", False)  # pausa_dramatica.rpy
         mix = (speaking, gain, parado)
         if mix == _rw_audio_mix:

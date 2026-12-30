@@ -106,8 +106,8 @@ testsuite cidade_compasso:
         $ persistent.vida_movimento = not rapido
         $ _preferences.transitions = 2
         $ set_time(4, 15)
-        run Jump(rw_teste_fala_interna("co_18_implantacao_avaliacao", "Vão para casa."))
-        pause until "Vão para casa."
+        run Jump(rw_teste_fala_interna("co_18_implantacao_avaliacao", "Vão para casa"))
+        pause until "Vão para casa"
         $ rw_teste_chegada = "Segunda-feira, três da tarde."
         if eval rapido:
             $ rw_teste_avancou = False

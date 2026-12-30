@@ -120,7 +120,7 @@ testsuite revisao_aprendizagem:
         advance until screen "choice"
         assert eval s14_acordo_escopo == "" and decisao_adequada("saude_negociacao_escopo") and aprendizagem["saude_negociacao_escopo"] is False
         click "Confirmar o acordo com os dois."
-        advance until "Com o efeito e a prioridade anotados"
+        advance until "Tá anotado o que muda e o que vem"
         assert eval s14_acordo_escopo == acordo
 
     testcase preferencias_funcionam_com_guia_opcional:
@@ -136,16 +136,13 @@ testsuite revisao_aprendizagem:
         if eval menu_inicial:
             run MainMenu(confirm=False)
             pause until screen "main_menu"
-        run ShowMenu("preferences")
+        run ShowMenu("preferences", pagina="salvar")
         pause until screen "preferences"
         if eval renpy._rw_review_guia_registrado and not simular_ausencia:
             assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is not None
             assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True).is_sensitive() == (not menu_inicial)
             if not eval menu_inicial:
                 $ renpy._rw_review_partida = (game_hour, game_minute, energia_diaria, dict(aprendizagem), set(registros))
-                # O botão fica abaixo da dobra das Preferências.
-                scroll amount 10 pos (1400, 500)
-                pause 0.3
                 click id "pref_rever_guia"
                 pause until screen "tutorial_passo"
                 assert eval renpy.get_screen("tutorial_passo").scope["rever"]
@@ -156,17 +153,21 @@ testsuite revisao_aprendizagem:
                 assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
         else:
             assert eval renpy.get_widget("preferences", "pref_rever_guia", base=True) is None
-        # Volta ao topo: a rolagem até o guia deixa estes botões fora da área visível.
-        scroll amount -20 pos (1400, 500)
-        pause 0.3
-        click id "pref_texto_maior"
-        pause until eval persistent.texto_maior != maior
-        click id "pref_texto_maior"
+        click id "pref_pagina_texto"
+        if eval maior:
+            click id "pref_texto_maior_nao"
+            pause until eval not persistent.texto_maior
+            click id "pref_texto_maior"
+        else:
+            click id "pref_texto_maior"
+            pause until eval persistent.texto_maior
+            click id "pref_texto_maior_nao"
         pause until eval persistent.texto_maior == maior
         $ renpy._rw_review_transicoes = _preferences.transitions
-        click id "pref_sem_transicoes"
+        click id "pref_pagina_imagem"
+        click id ("pref_transicoes_nao" if renpy._rw_review_transicoes else "pref_transicoes")
         pause until eval _preferences.transitions != renpy._rw_review_transicoes
-        click id "pref_sem_transicoes"
+        click id ("pref_transicoes" if renpy._rw_review_transicoes else "pref_transicoes_nao")
         pause until eval _preferences.transitions == renpy._rw_review_transicoes
         assert eval renpy._rw_review_preferencias == (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.fala_destaque, persistent.vida_movimento, dict(_preferences.volumes), dict(_preferences.mute))
         keysym "K_ESCAPE"
@@ -239,7 +240,7 @@ testsuite revisao_aprendizagem:
         else:
             click "Pergunto quais funções elas gostariam de ter no sistema novo."
         if eval caso[1]:
-            advance until "Tenho uma bem fresca."
+            advance until "Ih, semana passada mesmo!"
             assert not screen "choice"
         else:
             advance until screen "choice"

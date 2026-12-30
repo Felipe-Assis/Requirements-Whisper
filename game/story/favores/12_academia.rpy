@@ -22,50 +22,50 @@ label favor_historia_academia(etapa="preparar"):
         $ cam25_sai(0)
         $ renpy.hide("g3_movel")
         $ favor_historia_pessoa("malu", "positive", lugar=MALU_PERTO)
-        favor_malu "Está acompanhando a curvatura da Terra. Pode sentar no banco. Foi comprado para isso; até agora recebeu mais mochilas."
+        favor_malu "Ela tá acompanhando a curvatura da Terra. Pode sentar no banco. Foi comprado pra isso, só que até agora sentou mais mochila do que gente."
         call convivencia_trocar_contato("favor_malu")
         $ favor_historia_pessoa("malu", "neutral", lugar=MALU_PERTO)
         $ cam25_foco(0.25, 0.3, 1.1, t=2.0)
         "{i}No quadro: ‘Quarta, 16h — turma aberta’. Na mesa: ‘Conversar com Antônio para confirmar’.{/i}"
         $ cam25_sai()
-        favor_malu "‘Aberta’ queria dizer que recebe gente nova. Hoje alguém entendeu que a vaga estava certa. Você me ajuda a organizar a página? Quarenta e cinco minutos."
+        favor_malu "Eu escrevi ‘aberta’ pra dizer que recebe gente nova. Hoje uma pessoa entendeu que a vaga tava garantida. Você me ajuda a arrumar a página? Uns quarenta e cinco minutos."
         call favor_historia_convite("academia")
         if not _return:
-            favor_malu "Sem corrida. O banco continua disponível."
+            favor_malu "Sem correria. O banco continua aí."
             $ g3_fecha(fh_cena_antes)
             return False
         call screen favor_folha(_("Entrar sem adivinhar"), [(_("Quadro"), _("Horário regular separado da alteração desta semana. Novas pessoas precisam combinar antes.")), (_("Caminho observado"), _("Entrada → recepção → banco de apoio. Condições não verificadas continuam como pergunta.")), (_("Cartão de resposta"), _("Recebido significa lido. Confirmado significa que Antônio combinou a visita. Uma palavra não substitui a outra."))], origem=_("Passo Livre · recepção"), imagem=favor_historia_asset("academia_folha_mural", "artefatos"))
         $ renpy.hide("favor_pessoa")
         with None
         $ cg_mostrar("favor_academia")
-        favor_malu "Também prometo demais quando quero receber bem. ‘A gente adapta’ é fácil antes de ouvir o que precisa combinar."
+        favor_malu "E eu também prometo demais, quando quero receber bem. ‘A gente adapta’ é fácil de dizer antes de ouvir o que a pessoa precisa."
         $ favor_historia_pessoa("malu", "neutral", lugar=MALU_PERTO)
         $ cg_retirar(animar=False)
         with g3_passagem
         call screen favor_folha(_("Como pedir a primeira visita"), [(_("Horários demonstrativos"), _("Terça, 10h; quarta, 16h; sexta, 15h. Informação fictícia para comparar a página; não confirma vaga."))], [("horarios", _("Mostrar horários e contato"), _("Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas.")), ("pedido", _("Permitir pedido com confirmação posterior"), _("Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários."))], origem=_("Simulação local · sem envio ou dados de saúde"))
         if _return is False:
-            favor_malu "Deixa. O mural espera, e eu também."
+            favor_malu "Pode deixar. O mural espera, e eu também."
             $ g3_fecha(fh_cena_antes)
             return False
         $ favor_escolher("academia", "formato", _return)
         if _return == "pedido":
-            favor_malu "Ajuda a organizar quem perguntou. Mas responder não pode ficar escondido numa tela bonita."
+            favor_malu "Ajuda a organizar quem perguntou. Só que eu não posso esquecer de responder porque a tela ficou bonita."
         else:
-            favor_malu "Vou receber mais perguntas. Prefiro as que consigo responder a uma promessa que não fiz."
+            favor_malu "Vou receber mais pergunta, eu sei. Mas prefiro responder pergunta a desfazer promessa."
         menu (tipo="conversa"):
             "Destacar o caminho até a recepção":
                 $ favor_escolher("academia", "orientacao", "caminho")
-                favor_malu "Boa. Já teve gente que me procurou no vestiário."
+                favor_malu "Boa! Já teve gente me procurando no vestiário."
             "Destacar o que perguntar antes de vir":
                 $ favor_escolher("academia", "orientacao", "perguntas")
-                favor_malu "Boa. Pergunta por escrito eu respondo sentado."
+                favor_malu "Boa! Pergunta por escrito eu respondo sentado."
         call screen favor_folha(_("Conferência de chegada"), [(_("Quadro e página"), _("Recebe novas pessoas mediante confirmação.")), (_("Leitura ampliada"), _("Horário primeiro, condição da visita em seguida, ação depois da explicação inteira. Use a rolagem para conferir o fim.")), (_("Estado da demonstração"), _("Pedido registrado não vira vaga. Nenhum participante real foi inscrito."))], [("conferido", _("Conferir a página com o quadro"), _("Os dois mostram a mesma condição. Antônio aprova a revisão."))], origem=_("Demonstração sem inscrição real"))
         if _return is False:
-            favor_malu "Deixa para outro dia. A folha antiga fica no mural até lá."
+            favor_malu "Fica pra outro dia. A folha antiga continua no mural até lá."
             $ g3_fecha(fh_cena_antes)
             return False
         $ cam25_foco(0.56, 0.2, 1.14, t=1.6)
-        favor_malu "Eu procurava o botão onde ficava antes. Agora vem depois da explicação. Meu dedo que abandone o hábito."
+        favor_malu "Eu fui procurar o botão onde ele ficava antes. Agora ele vem depois da explicação. Meu dedo vai ter que se acostumar."
         $ cam25_sai()
         $ favor_escolher("academia", "fluxo_conferido", True)
         $ favor_retornar("academia", "preparar")
@@ -77,28 +77,28 @@ label favor_historia_academia(etapa="preparar"):
         $ cam25_foco(0.57, 0.4, 1.08, t=3.0)
         "{i}Antônio está sentado no banco com um pote e uma colher pequena demais. Levanta o pote como cumprimento.{/i}"
         $ favor_historia_pessoa("malu", "retorno_positive", lugar=MALU_BANCO)
-        favor_malu "Consegui sentar antes de guardar mochila aqui. Estou evoluindo."
+        favor_malu "Consegui sentar antes que alguém largasse uma mochila aqui! Tô evoluindo."
         call convivencia_trocar_contato("favor_malu")
         $ favor_historia_pessoa("malu", "retorno_neutral", lugar=MALU_BANCO)
         if favor_historia_valor("academia", "formato") == "pedido":
-            favor_malu "Recebi um pedido e respondi que preciso confirmar a quarta. Continua pendente. Dessa vez ‘recebi’ não vestiu fantasia de ‘pode vir’."
+            favor_malu "Recebi um pedido e respondi que ainda preciso confirmar a quarta. Tá pendente. Dessa vez ninguém leu ‘recebi’ e entendeu ‘pode vir’."
         else:
-            favor_malu "Alguém perguntou da quarta. Combinamos conversar na recepção. Ainda não veio; pelo menos a viagem ficou combinada."
+            favor_malu "Uma pessoa perguntou da quarta, e a gente combinou de conversar na recepção. Ainda não veio, mas pelo menos não vai dar viagem perdida."
         # Olha para a recepção e o quadro; depois volta para ele e a colher.
         $ cam25_foco(0.2, 0.35, 1.12, t=2.0)
         if favor_historia_valor("academia", "orientacao") == "caminho":
-            favor_malu "A pessoa soube onde me encontrar. A indicação da recepção ajudou."
+            favor_malu "E a pessoa já sabia onde me encontrar. Ajudou muito indicar a recepção."
         else:
-            favor_malu "Perguntou o horário de chegada antes de vir. Eu costumava explicar quando a pessoa já estava aqui."
-        favor_malu "E você, [player_name]? Teria perguntado o horário antes de vir?"
+            favor_malu "E me perguntou o horário de chegada antes de vir. Antes eu só explicava quando a pessoa já tava aqui na porta."
+        favor_malu "E você? Teria perguntado o horário antes de vir?"
         menu (tipo="conversa"):
             "Teria":
-                favor_malu "Então a página serviu para alguém como você."
+                favor_malu "Então a página serviu pra alguém como você."
             "Eu ia aparecer sem avisar":
-                favor_malu "Eu também ia. Por isso, embaixo do horário, eu pus que é pra combinar antes."
+                favor_malu "Eu também ia! Por isso, embaixo do horário, eu pus que é pra combinar antes."
         $ favor_historia_pessoa("malu", "retorno_thinking", lugar=MALU_BANCO)
         $ cam25_foco(0.57, 0.45, 1.24, t=1.8, desfoque=4)
-        favor_malu "A colher foi escolha minha. Confundi a gaveta. Nem toda falha precisa de uma página."
+        favor_malu "Já a colher foi culpa minha, eu errei de gaveta. Pra isso não precisa fazer página."
         $ favor_historia_pessoa("malu", "retorno_neutral", lugar=MALU_BANCO)
         $ cam25_sai()
         call favor_historia_acesso("academia", _("Antônio oferece uma apresentação do grupo no estúdio: trinta minutos, com horário confirmado. Pode observar a montagem ou participar da conversa; não há prescrição de exercício."))
@@ -110,7 +110,7 @@ label favor_historia_academia(etapa="preparar"):
         with corte_de_plano
         $ cam25_foco(0.62, 0.35, 1.06, t=3.0)
         "{i}No estúdio, o grupo arruma o espaço para a turma. Antônio vem receber você.{/i}"
-        favor_malu "Que bom que você veio, [player_name]. Pode deixar a mochila no gancho. Este horário é para você conhecer o grupo."
+        favor_malu "Que bom que você veio! Pode deixar a mochila no gancho. Esse horário é pra você conhecer o grupo."
         call convivencia_trocar_contato("favor_malu")
         menu (tipo="conversa"):
             "Observar como organizam o espaço":
@@ -124,9 +124,9 @@ label favor_historia_academia(etapa="preparar"):
         $ cam25_sai()
         $ favor_escolher("academia", "carimbo", bool(favor_historia_valor("academia", "presente_academia_cartao")))
         if favor_historia_valor("academia", "carimbo"):
-            favor_malu "Pronto, carimbo de hoje. Ele diz que você veio, não que a vaga é sua. Antes da visita, estava certo em ficar vazio."
+            favor_malu "Pronto, carimbo de hoje! Ele diz que você veio, só não garante a vaga. Por isso é que tava vazio até agora."
         else:
-            favor_malu "Sem o cartão, anoto no quadro que você veio hoje. Sua presença fica registrada do mesmo jeito."
+            favor_malu "Sem o cartão, eu anoto no quadro que você veio hoje. Fica registrado do mesmo jeito."
         $ favor_retornar("academia", "continuidade")
     $ renpy.hide("favor_pessoa")
     $ renpy.hide("favor_banco")

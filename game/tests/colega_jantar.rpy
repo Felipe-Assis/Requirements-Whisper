@@ -52,16 +52,16 @@ testsuite colega_jantar:
         $ rw_pv_etapa = "preparar"
         $ colega_custos = (game_hour, game_minute, energia_diaria)
         run Jump("rw_pv_chamar")
-        advance until "Vai comer por aqui"
+        advance until "vai comer por aqui"
         assert eval rw_colega_fala_ok()
         screenshot rw_insp.cap("colega_abertura", maior)
-        advance until "Como assim sete?"
+        advance until "Sete? Como assim, sete?"
         assert eval renpy.get_say_image_tag() == "favor_lia" and rw_colega_com("favor_lia", "favor_guto")
-        advance until "O número acabou de ser atualizado."
+        advance until "Era sete! Acabou de subir."
         assert eval rw_colega_fala_ok() and rw_colega_com("favor_lia", "favor_guto")
         advance until screen "choice"
         click "Recusar este favor"
-        advance until "Fechado. Não vou guardar prato"
+        advance until "Mas prato eu não guardo"
         assert eval rw_colega_fala_ok()
         screenshot rw_insp.cap("colega_recusa", maior)
         advance until "Fim da cena de teste."
@@ -70,7 +70,7 @@ testsuite colega_jantar:
 
     testcase prato_turnos_partes:
         parameter maior = [False, True]
-        parameter caso = [("prato", 0, None), ("turnos", 1, "Eu fico para limpar e guardar as cadeiras"), ("partes", 2, "Esse é o prato mais comum daqui")]
+        parameter caso = [("prato", 0, None), ("turnos", 1, "E eu fico pra limpar e guardar as cadeiras"), ("partes", 2, "Pô, esse é o prato que mais sai")]
         $ persistent.texto_maior = maior
         $ rw_pv_etapa = "preparar"
         $ colega_opcao = caso[1]
@@ -109,7 +109,7 @@ testsuite colega_jantar:
         click "Agradecer e deixar com quem ofereceu"
         advance until screen "choice"
         click "Deixar a panela lavada na cozinha"
-        advance until "Obrigado. Amanhã cedo eu preciso dela."
+        advance until "Valeu! Amanhã cedo eu preciso dela."
         assert eval rw_colega_fala_ok()
         advance until "Fim da cena de teste."
         assert eval rw_pv_retorno is True and not rw_colega_vazou()
@@ -125,14 +125,14 @@ testsuite colega_jantar:
             favor_escolher("jantar", "panela", "emprestada")
             favor_emprestar("jantar", "jantar_panela_funda", NOME_NPC_ROOMMATE, 8)
         run Jump("rw_pv_chamar")
-        advance until "Opa. A sobrevivente."
+        advance until "Opa, olha quem sobreviveu!"
         assert eval rw_colega_fala_ok() and rw_colega_com("favor_lia", "favor_guto")
         screenshot rw_insp.cap("colega_retorno", maior)
-        advance until "Dos dois."
+        advance until "Dos dois, ué."
         assert eval rw_colega_fala_ok()
         advance until screen "choice"
         click "Devolver a panela limpa"
-        advance until "O segundo grupo veio depois que você saiu."
+        advance until "O segundo grupo chegou depois que você saiu"
         assert eval rw_colega_fala_ok() and rw_colega_com("favor_lia", "favor_guto")
         advance until "O pessoal topou separar uma prateleira"
         assert eval renpy.get_say_image_tag() == "favor_lia" and rw_colega_com("favor_lia", "favor_guto")
@@ -155,7 +155,7 @@ testsuite colega_jantar:
         run Jump("rw_pv_chamar")
         advance until screen "choice"
         click "A funda"
-        advance until "A minha voltou limpa."
+        advance until "A minha panela voltou limpa"
         assert eval rw_colega_fala_ok() and rw_colega_com("favor_lia")
         screenshot rw_insp.cap("colega_continuidade", maior)
         advance until screen "favor_folha"

@@ -144,7 +144,7 @@ testsuite evolucao_favores_06_10:
         $ rw_ev.preparar()
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
-        assert eval rw_ev.disse("duas partes identificadas")
+        assert eval rw_ev.disse("as duas partes ficaram bem separadas")
         assert eval rw_ev.disse("autorizaram")
 
     testcase cineclube_retorno_da_curta_diz_o_que_o_programa_nao_tem:
@@ -168,11 +168,11 @@ testsuite evolucao_favores_06_10:
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
         if eval foto == "grupo_autorizado":
-            assert eval rw_ev.disse("lembrança do grupo")
+            assert eval rw_ev.disse("foto do grupo ficou no arquivo")
             assert eval not rw_ev.disse("cadeiras vazias")
         else:
             assert eval rw_ev.disse("cadeiras vazias")
-            assert eval not rw_ev.disse("lembrança do grupo")
+            assert eval not rw_ev.disse("foto do grupo ficou no arquivo")
         if eval relato:
             assert eval rw_ev.disse("transcrição autorizada")
         else:
@@ -187,8 +187,8 @@ testsuite evolucao_favores_06_10:
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
         assert eval not favor_historia_valor("cineclube", "mare_estrelas_assistido", False)
-        assert eval rw_ev.disse("só conto como assistida")
-        assert eval not rw_ev.disse("Marquei Maré de Estrelas")
+        assert eval rw_ev.disse("Pra eu marcar como assistida")
+        assert eval not rw_ev.disse("Maré de Estrelas eu marquei")
 
     testcase cineclube_continuidade_assistida_registra_e_mantem_a_longa_fora:
         $ favor_iniciar("cineclube")
@@ -198,8 +198,8 @@ testsuite evolucao_favores_06_10:
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
         assert eval favor_historia_valor("cineclube", "mare_estrelas_assistido", False) is True
-        assert eval rw_ev.disse("Marquei Maré de Estrelas")
-        assert eval rw_ev.disse("segue sem chegar")
+        assert eval rw_ev.disse("Maré de Estrelas eu marquei")
+        assert eval rw_ev.disse("ainda não chegou")
 
     testcase cineclube_cartao_descreve_o_formato_realizado:
         parameter formato = ["curta", "comentada", "roda"]
@@ -248,10 +248,10 @@ testsuite evolucao_favores_06_10:
         pause until eval rw_ev_fim timeout 60
         if eval decisao == "Manter a lembrança":
             assert eval favor_historia_valor("varal_chuva", "etapa_posterior") == "pendente"
-            assert eval rw_ev.disse("eu aviso Iara primeiro")
+            assert eval rw_ev.disse("eu aviso a Iara primeiro")
         else:
             assert eval favor_historia_valor("varal_chuva", "etapa_posterior") == "lembrete_encerrado"
-            assert eval rw_ev.disse("ninguém marcou a segunda etapa como feita")
+            assert eval rw_ev.disse("a segunda etapa ninguém marcou como feita")
 
     testcase varal_continuidade_responde_ao_destino_da_impressao:
         parameter destino = ["quarto", "mochila"]
@@ -264,7 +264,7 @@ testsuite evolucao_favores_06_10:
         pause until eval rw_ev_fim timeout 60
         assert eval favor_historia_valor("varal_chuva", "destino_impressao") == destino
         assert eval favores_itens["varal_impressao"]["destino"] == destino
-        assert eval rw_ev.disse("Na parede, então" if destino == "quarto" else "Na mochila, longe de chuva")
+        assert eval rw_ev.disse("Na parede, então" if destino == "quarto" else "Na mochila também serve")
 
     # ---------------- campus pelo avesso ----------------
 
@@ -298,7 +298,7 @@ testsuite evolucao_favores_06_10:
         pause until eval rw_ev_fim timeout 60
         assert eval favor_historia_valor("campus_avesso", "destino") == "privado"
         assert eval rw_ev.disse("sai do mural")
-        assert eval rw_ev.disse("ficou no álbum privado")
+        assert eval rw_ev.disse("Fica só no nosso álbum")
 
     testcase campus_retorno_manter_exposta_leva_os_titulos_para_o_suporte:
         $ favor_iniciar("campus_avesso")
@@ -334,13 +334,13 @@ testsuite evolucao_favores_06_10:
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
         assert eval favor_historia_valor("campus_avesso", "oficina") == "borda"
-        assert eval rw_ev.disse("O corte também fala")
+        assert eval rw_ev.disse("Cortando assim, parece que a sala continua")
         if eval destino == "descartado":
-            assert eval rw_ev.disse("Sem série para consultar")
+            assert eval rw_ev.disse("Como a gente não ficou com as fotos")
         elif eval destino == "privado":
-            assert eval rw_ev.disse("A série fica no álbum")
+            assert eval rw_ev.disse("As nossas fotos ficam no álbum")
         else:
-            assert eval rw_ev.disse("A série segue exposta")
+            assert eval rw_ev.disse("As nossas fotos continuam expostas")
 
     # ---------------- foto de Joice ----------------
 
@@ -366,7 +366,7 @@ testsuite evolucao_favores_06_10:
         pause until eval rw_ev_fim timeout 60
         assert eval rw_ev.disse("moldura vazia")
         assert eval rw_ev.disse("Não há retrato anexado")
-        assert eval not rw_ev.disse("Pus perto do copo")
+        assert eval not rw_ev.disse("Botei perto do copo")
         assert eval not favor_historia_valor("foto_joice", "impressao_autorizada", False)
 
     testcase foto_retorno_com_copia_responde_a_cada_decisao:
@@ -380,14 +380,14 @@ testsuite evolucao_favores_06_10:
         pause until eval rw_ev_fim timeout 60
         if eval decisao == "Aceitar a moldura":
             assert eval favor_historia_valor("foto_joice", "presente") == "moldura"
-            assert eval rw_ev.disse("Perfil e grupo continuam de fora")
+            assert eval rw_ev.disse("Nada de perfil nem de grupo")
         elif eval decisao == "Preferir o bilhete":
             assert eval favor_historia_valor("foto_joice", "presente") == "bilhete"
             assert eval not favor_historia_valor("foto_joice", "impressao_autorizada", False)
             assert eval rw_ev.disse("A moldura fica comigo")
         else:
             assert eval favor_historia_valor("foto_joice", "presente") is None
-            assert eval rw_ev.disse("A impressão fica comigo")
+            assert eval rw_ev.disse("a impressão fica comigo")
 
     testcase foto_continuidade_descartada_convida_para_sair_sem_camera:
         $ favor_iniciar("foto_joice")
@@ -398,7 +398,7 @@ testsuite evolucao_favores_06_10:
         $ rw_ev.preparar()
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
-        assert eval rw_ev.disse("Eu faria aquele passeio de novo. Da próxima vez a câmera pode ficar em casa.")
+        assert eval rw_ev.disse("Eu fazia aquele passeio de novo. Só que da próxima vez a câmera pode ficar em casa.")
         assert eval not rw_ev.disse("retrato")
 
     testcase foto_continuidade_nomeia_o_presente_aceito:
@@ -418,7 +418,7 @@ testsuite evolucao_favores_06_10:
         $ rw_ev.preparar(menus=["Quero deixar na mesa do quarto"])
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
-        assert eval rw_ev.disse("A moldura achou um canto" if presente == "moldura" else "O bilhete achou um canto")
+        assert eval rw_ev.disse("a moldura, achou um canto" if presente == "moldura" else "o bilhete, achou um canto")
         assert eval rw_ev.disse("A mesa está cheia") == (presente == "bilhete")
         $ rw_ev_destino = "mochila" if presente == "bilhete" else "quarto"
         assert eval favor_historia_valor("foto_joice", "destino_presente") == rw_ev_destino
@@ -433,7 +433,7 @@ testsuite evolucao_favores_06_10:
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
         assert eval favor_historia_valor("foto_joice", "jardim_encontro")
-        assert eval rw_ev.disse("Hoje sem câmera") == (versao == "descartada")
+        assert eval rw_ev.disse("Hoje é sem câmera") == (versao == "descartada")
         assert eval not rw_ev.disse("retrato")
 
     # ---------------- galeria de Nara ----------------
@@ -477,12 +477,12 @@ testsuite evolucao_favores_06_10:
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
         if eval legenda == "sombra":
-            assert eval rw_ev.disse("parou na frase")
+            assert eval rw_ev.disse("parou ali e quis saber")
         else:
-            assert eval rw_ev.disse("foi procurar o zine")
+            assert eval rw_ev.disse("foi direto procurar o zine")
         if eval sequencia.startswith("Acrescentar"):
             assert eval favor_historia_valor("portfolio", "historia_sequencia") is True
-            assert eval rw_ev.disse("a página diz que tem continuação")
+            assert eval rw_ev.disse("a página avisa que tem continuação")
         else:
             assert eval favor_historia_valor("portfolio", "historia_sequencia") is False
             assert eval rw_ev.disse("do jeito que a gente leu junto")

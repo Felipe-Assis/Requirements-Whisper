@@ -185,6 +185,17 @@ li[data-rota], .vaga, .grupo { background: none; }
 .marcos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--raio); }
 .marcos p { margin-top: .5rem; line-height: 1.45; }
 
+/* O que se move */
+.clipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 1.5rem; }
+.clipes figure { margin: 0; }
+.clipe { position: relative; display: block; }
+.clipes img, .clipes video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--raio); background: #061716; }
+.tocar { position: absolute; left: .75rem; bottom: .75rem; display: flex; align-items: center; gap: .5rem; padding: .375rem .875rem; background: var(--letreiro); color: #3b2412; font-size: 1rem; font-weight: 700; border-radius: var(--raio); }
+.tocar::before { content: ""; border-left: .75rem solid; border-block: .45rem solid transparent; }
+.clipe:hover .tocar { background: #fff; }
+.clipes figcaption { margin-top: .625rem; line-height: 1.45; }
+.na-historia { display: block; margin-top: .25rem; font-size: 1rem; }
+
 /* Favores: cartazes que abrem na própria grade */
 .cartazes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 1.5rem; margin-top: 2.5rem; grid-auto-flow: dense; }
 .cartaz[open] { grid-column: 1 / -1; background: var(--cartao); border-radius: var(--raio); padding: 1.25rem; }
@@ -210,6 +221,8 @@ li[data-rota], .vaga, .grupo { background: none; }
 .atividade:nth-of-type(even) .palco { order: 2; }
 .atividade p { margin-top: .75rem; }
 .capitulo > .atividade + p { margin-top: 3rem; }
+.atividade .onde, .jogos-da-cena { margin-top: 1rem; line-height: 1.45; }
+.atividade .onde + .onde { margin-top: .375rem; }
 
 /* Final */
 .spoiler { margin-top: 2.5rem; }
@@ -271,7 +284,7 @@ dialog[open] { display: grid; }
   .semana-capa { min-height: 60svh; }
   .semana-capa > div { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
   .semana-capa strong { grid-row: auto; margin-bottom: 1rem; }
-  .cartazes, .finais, .conquistas, .vistas { grid-template-columns: minmax(0, 1fr); }
+  .cartazes, .finais, .conquistas, .vistas, .clipes { grid-template-columns: minmax(0, 1fr); }
   .marcos li, .marcos li:nth-child(n) { grid-column: 1 / -1; }
   .fila, .prateleira { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fila img { height: 16rem; }

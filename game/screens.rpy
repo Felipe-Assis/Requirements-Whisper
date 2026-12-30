@@ -553,45 +553,51 @@ screen navigation():
 
         spacing gui.navigation_spacing
 
-        if main_menu:
+        use navegacao_itens
 
-            textbutton _("Começar") action Start()
 
-        else:
+## Os mesmos itens servem à coluna acima e à faixa de baixo dos painéis (menus.rpy).
+screen navegacao_itens():
 
-            textbutton _("Histórico") action ShowMenu("history")
+    if main_menu:
 
-            textbutton _("Salvar") action ShowMenu("save")
+        textbutton _("Começar") action Start()
 
-        textbutton _("Carregar") action ShowMenu("load")
+    else:
 
-        textbutton _("Preferências") action ShowMenu("preferences")
+        textbutton _("Histórico") action ShowMenu("history")
 
-        ## Só depois do primeiro final, para não anunciar nada a quem está começando.
-        if main_menu and finais_album_total()[0]:
+        textbutton _("Salvar") action ShowMenu("save")
 
-            textbutton _("Finais vistos") action Show("finais_album")
+    textbutton _("Carregar") action ShowMenu("load")
 
-        if _in_replay:
+    textbutton _("Preferências") action ShowMenu("preferences")
 
-            textbutton _("End Replay") action EndReplay(confirm=True)
+    ## Só depois do primeiro final, para não anunciar nada a quem está começando.
+    if main_menu and finais_album_total()[0]:
 
-        elif not main_menu:
+        textbutton _("Finais vistos") action Show("finais_album")
 
-            textbutton _("Menu principal") action MainMenu()
+    if _in_replay:
 
-        textbutton _("Sobre") action ShowMenu("about")
+        textbutton _("End Replay") action EndReplay(confirm=True)
 
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
+    elif not main_menu:
 
-            ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Ajuda") action ShowMenu("help")
+        textbutton _("Menu principal") action MainMenu()
 
-        if renpy.variant("pc"):
+    textbutton _("Sobre") action ShowMenu("about")
 
-            ## The quit button is banned on iOS and unnecessary on Android and
-            ## Web.
-            textbutton _("Sair") action Quit(confirm=not main_menu)
+    if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
+
+        ## Help isn't necessary or relevant to mobile devices.
+        textbutton _("Ajuda") action ShowMenu("help")
+
+    if renpy.variant("pc"):
+
+        ## The quit button is banned on iOS and unnecessary on Android and
+        ## Web.
+        textbutton _("Sair") action Quit(confirm=not main_menu)
 
 
 style navigation_button is gui_button
@@ -1009,214 +1015,7 @@ style slot_button_text:
     properties gui.text_properties("slot_button")
 
 
-## Preferences screen ##########################################################
-##
-## The preferences screen allows the player to configure the game to better suit
-## themselves.
-##
-## https://www.renpy.org/doc/html/screen_special.html#preferences
-
-screen preferences():
-
-    tag menu
-
-    use game_menu(_("Preferências"), scroll="viewport"):
-
-        vbox:
-
-            hbox:
-                box_wrap True
-
-                if renpy.variant("pc") or renpy.variant("web"):
-
-                    vbox:
-                        style_prefix "radio"
-                        label _("Tela")
-                        textbutton _("Janela") action Preference("display", "window")
-                        textbutton _("Tela cheia") action Preference("display", "fullscreen")
-
-                vbox:
-                    style_prefix "check"
-                    label _("Pular")
-                    textbutton _("Texto não lido") action Preference("skip", "toggle")
-                    textbutton _("Após escolhas") action Preference("after choices", "toggle")
-
-                vbox:
-                    style_prefix "radio"
-                    label _("Idioma")
-                    textbutton _("Português") action Language(None)
-                    textbutton _("English (parcial)") action Language("english")
-                    text _("As três rotas ainda não foram revisadas em inglês.") size 22 xmaximum 410
-
-                vbox:
-                    style_prefix "check"
-                    label _("Salvamento")
-                    textbutton (_("Salvamento automático ligado") if persistent.autosave_marcos else _("Salvamento automático desligado")):
-                        id "pref_autosave_marcos"
-                        action ToggleField(persistent, "autosave_marcos")
-                    text _("Guarda conquistas e semanas concluídas na página Automáticos.") size 22 xmaximum 420
-
-                ## Acessibilidade: o estado vem escrito no botão, não só na cor.
-                ## A explicação fica ao lado dos botões, visível sem rolar.
-                vbox:
-                    style_prefix "check"
-                    xsize 1300
-                    label _("Acessibilidade")
-                    hbox:
-                        spacing 40
-                        vbox:
-                            xsize 520
-                            textbutton (_("Texto maior: sim") if persistent.texto_maior else _("Texto maior: não")):
-                                id "pref_texto_maior"
-                                action ToggleField(persistent, "texto_maior")
-                            textbutton (_("Texto instantâneo: sim") if _preferences.text_cps == 0 else _("Texto instantâneo: não")):
-                                id "pref_texto_instantaneo"
-                                selected (_preferences.text_cps == 0)
-                                action If(_preferences.text_cps == 0, Preference("text speed", 40), Preference("text speed", 0))
-                            textbutton (_("Transições: desligadas") if _preferences.transitions == 0 else _("Transições: ligadas")):
-                                id "pref_sem_transicoes"
-                                action InvertSelected(Preference("transitions", "toggle"))
-                            textbutton (_("Destacar quem fala: sim") if persistent.fala_destaque else _("Destacar quem fala: não")):
-                                id "pref_fala_destaque"
-                                action ToggleField(persistent, "fala_destaque")
-                            textbutton (_("Destacar nomes e lugares: sim") if persistent.destaque_nomes else _("Destacar nomes e lugares: não")):
-                                id "pref_destaque_nomes"
-                                action ToggleField(persistent, "destaque_nomes")
-                            textbutton (_("Movimento dos personagens: sim") if persistent.vida_movimento else _("Movimento dos personagens: não")):
-                                id "pref_vida_movimento"
-                                action ToggleField(persistent, "vida_movimento")
-                            if renpy.has_screen("vn_emote_preferencia"):
-                                use expression "vn_emote_preferencia"
-                            if renpy.has_screen("tutorial_rever_botao"):
-                                use expression "tutorial_rever_botao"
-                        text _("Texto maior aumenta falas, nomes, escolhas, histórico e as telas de atividades. Sem transições desliga as transições do Ren'Py; algumas animações das cenas podem continuar. Destacar quem fala escurece um pouco quem está em silêncio. Movimento dos personagens liga a respiração e a câmera; vale a partir do próximo personagem que entrar em cena. Teclado: setas movem o foco, Enter confirma, Esc abre e fecha menus."):
-                            size 24
-                            color "#cccccc"
-                            xsize 700
-                            yalign 0.0
-
-            null height (4 * gui.pref_spacing)
-
-            hbox:
-                style_prefix "slider"
-                box_wrap True
-
-                vbox:
-
-                    label _("Velocidade do texto")
-
-                    bar value Preference("text speed")
-
-                    label _("Tempo do avanço automático")
-
-                    bar value Preference("auto-forward time")
-
-                vbox:
-
-                    if config.has_music:
-                        label _("Volume da música")
-
-                        hbox:
-                            bar value Preference("music volume")
-
-                    if config.has_sound:
-
-                        label _("Volume dos efeitos")
-
-                        hbox:
-                            bar value Preference("sound volume")
-
-                            if config.sample_sound:
-                                textbutton _("Testar") action Play("sound", config.sample_sound)
-
-
-                    if config.has_voice:
-                        label _("Volume da voz")
-
-                        hbox:
-                            bar value Preference("voice volume")
-
-                            if config.sample_voice:
-                                textbutton _("Testar") action Play("voice", config.sample_voice)
-
-                    if config.has_music or config.has_sound or config.has_voice:
-                        null height gui.pref_spacing
-
-                        textbutton _("Silenciar tudo"):
-                            action Preference("all mute", "toggle")
-                            style "mute_all_button"
-
-
-
-style pref_label is gui_label
-style pref_label_text is gui_label_text
-style pref_vbox is vbox
-
-style radio_label is pref_label
-style radio_label_text is pref_label_text
-style radio_button is gui_button
-style radio_button_text is gui_button_text
-style radio_vbox is pref_vbox
-
-style check_label is pref_label
-style check_label_text is pref_label_text
-style check_button is gui_button
-style check_button_text is gui_button_text
-style check_vbox is pref_vbox
-
-style slider_label is pref_label
-style slider_label_text is pref_label_text
-style slider_slider is gui_slider
-style slider_button is gui_button
-style slider_button_text is gui_button_text
-style slider_pref_vbox is pref_vbox
-
-style mute_all_button is check_button
-style mute_all_button_text is check_button_text
-
-style pref_label:
-    top_margin gui.pref_spacing
-    bottom_margin 3
-
-style pref_label_text:
-    yalign 1.0
-
-style pref_vbox:
-    xsize 338
-
-style radio_vbox:
-    spacing gui.pref_button_spacing
-
-style radio_button:
-    properties gui.button_properties("radio_button")
-    foreground "gui/button/radio_[prefix_]foreground.png"
-
-style radio_button_text:
-    properties gui.text_properties("radio_button")
-
-style check_vbox:
-    spacing gui.pref_button_spacing
-
-style check_button:
-    properties gui.button_properties("check_button")
-    foreground "gui/button/check_[prefix_]foreground.png"
-
-style check_button_text:
-    properties gui.text_properties("check_button")
-
-style slider_slider:
-    xsize 525
-
-style slider_button:
-    properties gui.button_properties("slider_button")
-    yalign 0.5
-    left_margin 15
-
-style slider_button_text:
-    properties gui.text_properties("slider_button")
-
-style slider_vbox:
-    xsize 675
+## A tela de Preferências fica em scripts/mechanics/menus.rpy.
 
 
 ## History screen ##############################################################
@@ -1870,10 +1669,6 @@ define bubble.expand_area = {
 ## Mobile Variants
 ################################################################################
 
-style pref_vbox:
-    variant "medium"
-    xsize 675
-
 ## Since a mouse may not be present, we replace the quick menu with a version
 ## that uses fewer and bigger buttons that are easier to touch.
 screen quick_menu():
@@ -1899,14 +1694,6 @@ style window:
     variant "small"
     background "gui/phone/textbox.png"
 
-style radio_button:
-    variant "small"
-    foreground "gui/phone/button/radio_[prefix_]foreground.png"
-
-style check_button:
-    variant "small"
-    foreground "gui/phone/button/check_[prefix_]foreground.png"
-
 style nvl_window:
     variant "small"
     background "gui/phone/nvl.png"
@@ -1926,10 +1713,6 @@ style game_menu_navigation_frame:
 style game_menu_content_frame:
     variant "small"
     top_margin 0
-
-style pref_vbox:
-    variant "small"
-    xsize 600
 
 style bar:
     variant "small"
@@ -1966,14 +1749,6 @@ style vslider:
     xsize gui.slider_size
     base_bar Frame("gui/phone/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
     thumb "gui/phone/slider/vertical_[prefix_]thumb.png"
-
-style slider_vbox:
-    variant "small"
-    xsize None
-
-style slider_slider:
-    variant "small"
-    xsize 900
 
 
 init -1 python:
