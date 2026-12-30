@@ -42,6 +42,8 @@ init python:
 
     config.overlay_screens.append("informacoes_cenarios")
 
+    BANDEJAO_OFERTA = ((1119, 479), (1290, 498), (1290, 560), (1119, 529))
+
     def cenario_servico_material(st, at):
         informacao = cenario_informacao_servico()
         if not informacao:
@@ -52,7 +54,7 @@ init python:
             tamanho = (1672, 941)
             # O vidro e a cortiça pertencem à pintura. A regra fica no aviso,
             # enquanto a TV passa da orientação inicial à amostra da bancada.
-            mensagem = texto.partition("RN-07")[0].strip()
+            mensagem = __(texto).partition("RN-07")[0].strip()
             televisao = Composite((900, 420), (0, 0), Solid("#142b42d5", xysize=(900, 420)),
                 (44, 18), letreiro_texto(titulo, 812, 68, 46, "#86dfd2", False),
                 (44, 87), Solid("#78baca99", xysize=(812, 4)),
@@ -101,7 +103,7 @@ init python:
         else:
             tamanho = (1671, 941) if renpy.showing("bg refeitorio_noite_ocupado") else (1672, 941)
             if renpy.showing("bg bandejao_universitario_tarde_ocupado") or renpy.showing("bg bandejao_universitario_noite_ocupado"):
-                oferta = ((1119, 479), (1290, 498), (1290, 560), (1119, 529))
+                oferta = BANDEJAO_OFERTA
                 devolucao = ((1536, 507), (1653, 517), (1653, 567), (1536, 553))
             elif renpy.showing("bg refeitorio_torre_tarde_ocupado") or renpy.showing("bg refeitorio_torre_noite_ocupado"):
                 oferta = ((143, 523), (238, 523), (238, 570), (143, 570))
