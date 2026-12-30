@@ -510,3 +510,9 @@ O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Ch
 “Vou com sua sugestao. Aparelhos: 1. Sigo sua sugestao para o SGC”.
 
 Fica a opção 1 dentro do celular e do notebook, a letra larga de hoje no SGC e a letra A nas bancadas, como a página propunha.
+
+## Versão completa e versão leve, 30/12/2026
+
+“Isso, uma versao full para o PC e outra leve para o web”.
+
+Confirma a E01, depois de saber que o pacote do navegador tem 559 MB e 2.639 arquivos.
