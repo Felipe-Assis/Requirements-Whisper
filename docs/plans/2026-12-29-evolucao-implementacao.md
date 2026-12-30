@@ -342,14 +342,15 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 
 | Frente | Estado | Commit | Provas | Pendências |
 |---|---|---|---|---|
-| 0A, primeiro lote | em correção | `d63a7575` na branch | 64/64; revisão do Opus: entra com ajustes, nada grave | cabeçalho em inglês, rascunho, “feito” e agenda |
-| 0A, segundo lote | em andamento | | | contratos de fases, aparelhos, movimento, tempo e bastão |
-| 0B | em andamento | | | fila, capturas e commit |
-| 0C | junto na main (D3 e D9) | `f2bf37f3`, `16a73e38` | 167/167 casos, lint limpo, capturas conferidas; D4 reproduzido em 10 casos | D4 depois da 0A |
+| 0A, primeiro lote | junto na main | `9c9f418b` a `a6c59b53` | 80/80 casos na branch; revisão do Opus corrigida e relida | cabeçalho sem linha vazia na 2A; ID fixo das entregas na 2C; tradução por lote |
+| 0A, segundo lote | em correção | `6c87a8f9` a `8a1826ec` na branch | 14/14; revisão do Opus: entra com ajustes | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
+| 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
+| 0C | D3 e D9 juntos na main; D4 em andamento | `f2bf37f3`, `16a73e38` | 167/167 casos, lint limpo, capturas conferidas; D4 reproduzido em 10 casos | revisão de D4 |
 | Encaixe (D13) | em andamento | | captura do dono com o Guto na conta da sopa | varrer todas as poses sentadas ou recortadas |
 | 1A | a fazer | | | |
 | 1B | a fazer | | | |
-| 1C | ferramenta de H10 junto na main | `2381dae6` a `17627f4a` | revisão do Opus corrigida; 4.595 de 4.598 falas prontas; 17 testes; 12 lotes desfeitos byte a byte | aplicar os textos depois da 0B; 252 traduções a rever |
+| 1C | em andamento | ferramenta em `2381dae6` a `17627f4a` | 4.595 falas prontas para aplicar | H01, H02, H03 e H13; depois os 11 lotes; 252 traduções a rever |
+| Letreiros | em andamento | | | placas, cartazes e papéis postos sobre o cenário, pedido do dono em 30/12; reserva `coworking_tela.rpy` antes da 1D |
 | 1D | a fazer | | | |
 | 2A | a fazer | | | |
 | 2B | a fazer | | | |

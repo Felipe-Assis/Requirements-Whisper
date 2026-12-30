@@ -77,8 +77,7 @@ init python:
 
     def projeto_aprendizagem(rota=None):
         rota = rota or current_route()
-        prefixo = {"saude": "saude", "startup": "st_", "corporativo": "co_"}[rota]
-        tentativas = {k: v for k, v in store.aprendizagem.items() if k.startswith(prefixo)}
+        tentativas = {k: v for k, v in store.aprendizagem.items() if k.startswith(FINAIS_PREFIXOS[rota])}
         # A primeira escolha é só leitura; uma correção não reescreve seu acerto.
         entrega = projeto_entrega(rota)
         casos = projeto_avaliar(rota)["casos"]

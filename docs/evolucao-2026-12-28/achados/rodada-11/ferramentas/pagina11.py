@@ -6,7 +6,7 @@ g=open(D+"achados/rodada-5/ferramentas/pagina5.py",encoding="utf8").read()
 exec(g[g.index("voto_n=[]"):g.index("VV=json")]); exec(g[g.index("def md(b):"):g.index('open(D+"propostas-rodada-5.md"')])
 g=open(D+"achados/rodada-9/ferramentas/pagina9.py",encoding="utf8").read(); exec(g[g.index("def esc(v,t"):g.index("def viva(")])
 NAV=[("",[("inicio","O que mudou")]),("Voz",[("animo","Exclamações e perguntas"),("elenco","O elenco todo"),("joseph","O Joseph")]),("Textos e jogos",[("copa","Copa e Bento"),("neide","A TIA NEIDE"),("pombo","Os itens do pombo")]),
-("Decidir",[("duvidas","Dúvidas para você"),("aprovado","Tudo o que já está aprovado"),("comecar","Posso começar?"),("fim","Suas respostas")])]
+("Decidir",[("decidi","O que decidi por você"),("aprovado","Tudo o que já está aprovado"),("fim","Suas respostas")])]
 exec(open(FE+"textos11.py",encoding="utf8").read())
 nav='<nav class="lado" aria-label="Nesta página"><details class="navm" open><summary>Nesta página</summary>'+"".join((f"<p>{t}</p>" if t else "")+"<ul>"+"".join(f'<li><a href="#{a}">{b}</a></li>' for a,b in l)+"</ul>" for t,l in NAV)+"</details></nav>"
 js=js.replace("evolucao-r10","evolucao-r11"); assert "evolucao-r11" in js
@@ -19,4 +19,4 @@ for q in re.findall(r'data-ouve="\.\./([^"]+)"',H):
     if not os.path.exists(D+"vozes/"+q+".mp3"): print("FALTA ÁUDIO",q)
 open(D+"index.html","w",encoding="utf8",newline="\n").write(H); print(len(H),len(voto_n),"votos")
 t="".join(B[:-1]); t=re.sub(r'<div class="vozes">.*?</div><!--v-->',"<p>As falas estão na página, com botão para ouvir. Os arquivos ficam em `vozes/rodada-11/`.</p>",t,flags=re.S); t=md(t); t=re.sub(r"</?details>|</?summary>|</?small>|<!--v-->","",t)
-open(D+"propostas-rodada-11.md","w",encoding="utf8",newline="\n").write("# Propostas da décima primeira rodada, 29/12/2026\n\nMesmo conteúdo da [página](index.html), em texto. Nada foi implementado no jogo.\n"+t.rstrip()+"\n")
+open(D+"propostas-rodada-11.md","w",encoding="utf8",newline="\n").write("# Propostas da décima primeira rodada, 29/12/2026\n\nMesmo conteúdo da [página](index.html), em texto. O dono já respondeu a tudo; as respostas estão em [votos.md](votos.md) e a implementação está em andamento.\n"+t.rstrip()+"\n")
