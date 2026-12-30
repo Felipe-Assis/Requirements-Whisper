@@ -124,6 +124,7 @@ screen st_gastos_modulo(modulo, tam):
             text_size tam
             id "st_gastos_desfazer"
             sensitive estado["desfazer"] is not None
+            activate_sound (RW_AUDIO_ASSETS["sfx"]["paper_slide"] if len(estado["desfazer"] or []) > len(estado["linhas"]) else RW_AUDIO_ASSETS["ui"]["ui_confirm"])
             action Function(ui_manter_tela, st_gastos_acao, "desfazer")
         textbutton _("Ensaiar transporte a R$ 15,00"):
             style "miudo_botao"
