@@ -138,6 +138,12 @@ init 1 python:
         return None
     VN_EMOTES_CENAS = _vn_dados("data/emotes_cenas.json")["momentos"]
     VN_EMOTE_ARTE = "images/evolucao/jogabilidade/emotes/{}.png"
+    VN_EMOTE_LEITURA = {
+        "exclamacao": _("Surpresa"), "interrogacao": _("Pergunta em aberto"),
+        "reticencias": _("Pausa"), "pensamento": _("Pensando"),
+        "lampada": _("Ideia"), "rabisco": _("Confusão"),
+        "gota": _("Sem graça"), "tensao": _("Tensão"), "coracao": _("Carinho"),
+    }
     # Fora do store revertível: não vai para save nem volta com rollback.
     _vn_emote_itens = _vn_colecoes.deque()
     _vn_emote_cache = {}
@@ -146,18 +152,20 @@ init 1 python:
     def _vn_emote_movimento():
         return bool(persistent.vida_movimento) and _preferences.transitions != 0
 
+    def vn_emote_tamanho():
+        return 130 if texto_maior_ativo() else VN_EMOTES_CONF["tamanho"]
+
     def vn_emote_desenho(tipo, animado=None):
         """Arte da frente de arte quando existir; senão glifo de reserva."""
         if animado is None:
             animado = _vn_emote_movimento()
-        tamanho = VN_EMOTES_CONF["tamanho"]
+        tamanho = vn_emote_tamanho()
         caminho = VN_EMOTE_ARTE.format(tipo)
         if renpy.loadable(caminho):
-            # Canvas 256 com âncora (128, 244): o motor só reduz.
-            corpo = Transform(caminho, zoom=tamanho / 256.0, anchor=(0.5, 244 / 256.0))
+            corpo = Transform(caminho, xysize=(tamanho, tamanho), anchor=(0.5, 488 / 512.0))
         else:
             corpo = Text(VN_EMOTES[tipo]["glifo"], size=int(tamanho * .62), bold=True,
-                         color="#fff6e8", outlines=[(5, "#2b211c", 0, 0)], anchor=(0.5, 1.0))
+                         color="#fff6e8", outlines=[(5, "#2b211c", 0, 0)], anchor=(0.5, 1.0), alt="")
         duracao = VN_EMOTES_CONF["duracao"]
         return At(corpo, vn_emote_entrada(duracao) if animado else vn_emote_estatico(duracao))
 
@@ -212,7 +220,7 @@ init 1 python:
         x0, topo, x1, _ = caixa
         cabeca_x = (x0 + x1) / 2
         meia = (x1 - x0) / 2
-        tamanho = VN_EMOTES_CONF["tamanho"]
+        tamanho = vn_emote_tamanho()
         margem = VN_EMOTES_CONF["margem_lateral"]
         # Só sprites de pessoas com cabeça medida; a própria tela dos emotes
         # também vive em master e não pode ser medida aqui (recursão).
@@ -220,31 +228,29 @@ init 1 python:
                     if outro != tag and outro != "vn_emotes" and outro in VN_EMOTES_CABECAS
                     for c in [vn_emote_cabeca(outro)] if c]
         interface = _vn_emote_obstaculos()
-        acima = topo - 6 - tamanho >= VN_EMOTES_CONF["margem_topo"]
+        acima = topo - 8 - tamanho >= VN_EMOTES_CONF["margem_topo"]
         preferido = 1 if cabeca_x < config.screen_width / 2 else -1
 
-        def sobreposicao(caixa_emote, caixas):
-            return sum(max(0, min(caixa_emote[2], v[2]) - max(caixa_emote[0], v[0])) *
-                       max(0, min(caixa_emote[3], v[3]) - max(caixa_emote[1], v[1])) for v in caixas)
-
-        def colocar(lado):
+        # A faixa superior só precisa ficar livre junto ao relógio. No centro,
+        # reservá-la inteira empurraria o sinal de uma pose alta até os olhos.
+        interface.append((config.screen_width - 200, 0, config.screen_width, VN_EMOTES_CONF["margem_topo"]))
+        for lado in (preferido, -preferido):
             if acima:
-                px, base = cabeca_x + lado * tamanho * .35, topo - 6
+                px, base = cabeca_x + lado * tamanho * .35, topo - 8
             else:
-                px = cabeca_x + lado * (meia + tamanho * .45)
-                base = max(VN_EMOTES_CONF["margem_topo"] + tamanho, topo + tamanho * .55)
-            px = min(max(px, margem + tamanho / 2), config.screen_width - margem - tamanho / 2)
-            caixa_emote = (px - tamanho / 2, base - tamanho, px + tamanho / 2, base)
-            return sobreposicao(caixa_emote, interface), sobreposicao(caixa_emote, vizinhas), int(px), int(base)
-
-        # Preferência: lado sem interface, depois sem cabeça vizinha; empate
-        # fica com o lado do centro (o primeiro).
-        melhor = min([colocar(preferido), colocar(-preferido)], key=lambda o: (o[0] > 0, o[1]))
-        if melhor[0] > 0:
-            # Os dois lados ficariam sob avisos da HUD: o sinal espera oculto
-            # (é complementar à fala) em vez de aparecer pela metade.
-            return None
-        return melhor[2], melhor[3]
+                px = cabeca_x + lado * (meia + tamanho / 2 + 2)
+                base = max(margem + tamanho, topo + tamanho * .55)
+            px = round(min(max(px, margem + tamanho / 2), config.screen_width - margem - tamanho / 2))
+            base = int(base)
+            # A âncora fica 24 px acima da borda inferior na arte de 512.
+            fundo = base + tamanho * 24 / 512.0
+            if fundo > config.screen_height - margem:
+                continue
+            if not any(px + tamanho / 2 > a and px - tamanho / 2 < c and
+                       fundo > b and fundo - tamanho < d
+                       for a, b, c, d in [caixa] + vizinhas + interface):
+                return px, base
+        return None
 
     def _vn_emote_posicionar(trans, st, at, tag=None):
         # Depois da saída o sinal já está invisível: para de pedir redesenho.
@@ -331,6 +337,7 @@ init 1 python:
             if arquivo.endswith(momento["source"].rsplit(":", 1)[0]) and texto == renpy.substitute(momento["text"]):
                 if vn_emote_mostrar(momento["character"], momento["emote"]):
                     _vn_emote_itens[-1]["fala"] = agora
+                    _vn_emote_itens[-1]["ler"] = momento.get("ler", False)
 
     def _vn_emote_interacao():
         # Pedido que não chegou a uma fala (menu, transição, tela) expira.
@@ -352,6 +359,9 @@ screen vn_emotes():
     zorder 4
     for item in vn_emote_ativos():
         add vn_emote_item(item)
+        # A fala já identifica a pessoa. Só ler nuances ausentes do diálogo.
+        if item.get("ler"):
+            null alt __(VN_EMOTE_LEITURA[item["tipo"]])
 
 init 1 python:
     def vn_emote_icone(tipo, tamanho=48):
@@ -365,8 +375,8 @@ init 1 python:
         caminho = VN_EMOTE_ARTE.format(tipo)
         if not renpy.loadable(caminho):
             return Text(VN_EMOTES[tipo]["glifo"], size=int(tamanho * .7), bold=True,
-                        color="#fff6e8", outlines=[(3, "#2b211c", 0, 0)])
-        return Transform(caminho, zoom=tamanho / 256.0)
+                        color="#fff6e8", outlines=[(3, "#2b211c", 0, 0)], alt="")
+        return Transform(caminho, xysize=(tamanho, tamanho))
 
 # Fragmento para a tela de Preferências (o dono de screens.rpy decide onde usar).
 screen vn_emote_preferencia():
