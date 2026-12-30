@@ -117,7 +117,7 @@ init 2 python:
     _CENA_RELOGIO_REFEITORIO = {"tipo": "selo", "rect": (1196, 212, 70, 28), "texto": "12:58", "tam": 40,
                                 "tam_sala": 24, "sala": True, "sala_texto": True}
     _CENA_PUDIM = {"tipo": "nota", "rect": (676, 280, 30, 18), "cor": "#f2d65c", "texto": _("pudim?"), "giro": 8, "tam": 18}
-    _CENA_ADESIVO_FUMO = {"tipo": "selo", "rect": (744, 324, 40, 9), "texto": _("área livre de fumo"), "tam": 14, "sala": True}
+    _CENA_ADESIVO_FUMO = {"tipo": "selo", "rect": (725, 322, 78, 12), "texto": _("área livre de fumo"), "tam": 19, "sala": True}
 
     CENA_OLHAR = {
         "saude_escritorio": {

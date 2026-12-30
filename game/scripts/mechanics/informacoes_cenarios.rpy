@@ -44,7 +44,7 @@ init python:
 
     BANDEJAO_OFERTA = ((1119, 479), (1290, 498), (1290, 560), (1119, 529))
 
-    def cenario_servico_material(st, at):
+    def cenario_servico_material(st, at, contexto="cena"):
         informacao = cenario_informacao_servico()
         if not informacao:
             return Solid("#00000000"), None
@@ -59,9 +59,9 @@ init python:
                 (44, 18), letreiro_texto(titulo, 812, 68, 46, "#86dfd2", False),
                 (44, 87), Solid("#78baca99", xysize=(812, 4)),
                 (44, 96), letreiro_texto(mensagem, 812, 300, 39, "#f1f5f3", False))
-            regra = _("RN-07 · retorno do solicitante\n\nEncerramento automático após 72 h sem retorno no caso previsto.\nConfira o histórico antes de responder.")
+            regra = _("RN-07 · 72 h\nConfira a regra antes de encerrar.")
             mural = Composite((700, 440), (0, 0), letreiro_suporte("aviso", 700, 440),
-                (76, 69), letreiro_texto(regra, 534, 304, 37, "#463c34", False))
+                (88, 72), letreiro_texto(regra, 510, 284, 62, "#463c34"))
             if renpy.showing("bg central_atendimento_noite"):
                 mural = Transform(mural, matrixcolor=TintMatrix("#f4e4cf"))
             return Composite((1920, 1080), (0, 0), localidade_material_projetado(televisao,
@@ -85,10 +85,12 @@ init python:
             return localidade_material_projetado(material, quad), None
         elif any(renpy.showing("bg " + nome) for nome in ("favor_pontes_sala_janela", "favor_pontes_sala_plantao", "favor_pontes_sala_janela_noite", "favor_pontes_sala_plantao_noite")):
             # O fundo diurno usa fit="cover" preso ao rodapé. O noturno tem recorte central.
-            y = 410 if plano_nome().endswith("_noite") else 330
+            y = 410 if plano_nome().endswith("_noite") else (490 if contexto == "mapa" else 330)
             quad = ((203, y), (312, y + 4), (312, y + 92), (203, y + 103))
         elif renpy.showing("bg favor_academia_recepcao_manha") or renpy.showing("bg favor_academia_recepcao_tarde") or renpy.showing("bg favor_academia_recepcao_noite"):
-            quad = ((416, 234), (567, 237), (565, 356), (414, 354))
+            # A tela prende ao topo o fundo 1920 × 1280 que na cena fica no rodapé.
+            y = 394 if contexto == "mapa" else 234
+            quad = ((416, y), (567, y + 3), (565, y + 122), (414, y + 120))
             texto = _("Terça · 10h\nQuarta · 16h\nSexta · 15h\n\nCombine com Antônio.\nPedido não confirma vaga.")
         elif renpy.showing("bg favor_galeria_balcao") or renpy.showing("bg favor_galeria_balcao_noite"):
             # No balcão, a folha deitada duplicava a consulta e só mostrava riscos.
@@ -117,13 +119,13 @@ init python:
             placas = []
             for texto_placa, pontos in ((_("OFERTA\nArroz · feijão · legumes"), oferta),
                                        (_("DEVOLUÇÃO\nLouça e bandejas"), devolucao)):
-                placa = letreiro_lousa(texto_placa)
+                placa = letreiro_lousa(texto_placa, distante=pontos[1][0] - pontos[0][0] < 155)
                 if "noite" in plano_nome():
                     placa = Transform(placa, matrixcolor=TintMatrix("#dad8cf"))
                 placas += [(0, 0), localidade_material_projetado(placa, pontos, tamanho)]
             return Composite((1920, 1080), *placas), None
         material = Composite((600, 490), (0, 0), letreiro_suporte("aviso", 600, 490),
-            (64, 76), letreiro_texto(texto, 456, 343, 41, "#3e3732", False))
+            (76, 76), letreiro_texto(texto, 438, 329, 43, "#3e3732"))
         if plano_nome().endswith("_noite"):
             material = Transform(material, matrixcolor=TintMatrix("#e7caab"))
         return localidade_material_projetado(material, quad, tamanho), None

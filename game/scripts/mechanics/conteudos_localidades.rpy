@@ -3,7 +3,7 @@
 # Estas telas redesenham o fundo e encobrem master; as camadas físicas precisam
 # participar da mesma composição, antes dos painéis de navegação/inspeção.
 screen localidade_camadas_visita(sala):
-    add DynamicDisplayable(cenario_servico_material)
+    add DynamicDisplayable(cenario_servico_material, contexto="mapa")
     if sala == "favor_cine_foyer":
         $ etapa_cartaz = "retorno" if "evento" in favor_estado("cineclube")["etapas"] else "preparar"
         add DynamicDisplayable(foyer_cartaz_dinamico, etapa_cartaz)

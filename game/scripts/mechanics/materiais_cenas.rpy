@@ -9,10 +9,10 @@ init python:
         "folha": (759, 667, 418, 524),
     }
     # O Quicksand do SDK não tem o ponto médio nem o indicador ordinal.
-    LETREIRO_FONTE = (FontGroup().add("_theme_awt/Quicksand-Bold.ttf", 32, 126)
-                       .add("_theme_awt/Quicksand-Bold.ttf", 192, 221)
-                       .add("_theme_awt/Quicksand-Bold.ttf", 223, 255)
-                       .add("DejaVuSans.ttf", None, None))
+    LETREIRO_FONTE = (FontGroup().add("fonts/letreiros/Quicksand-Bold.ttf", 32, 126)
+                       .add("fonts/letreiros/Quicksand-Bold.ttf", 192, 221)
+                       .add("fonts/letreiros/Quicksand-Bold.ttf", 223, 255)
+                       .add("fonts/letreiros/DejaVuSans.ttf", None, None))
 
     def letreiro_suporte(tipo, w, h, cor=None):
         atlas = "images/letreiros/suportes.png"
@@ -24,27 +24,37 @@ init python:
         tinta = ColorizeMatrix("#342929", cor) * SaturationMatrix(0.0) if cor else None
         return Transform(arte, xysize=(w, h), matrixcolor=tinta)
 
-    def letreiro_texto(texto, w, h, tam, cor, centro=True):
+    def letreiro_texto(texto, w, h, tam, cor, centro=True, uma_linha=False):
         # A largura varia com a tradução, a revisão da bancada e o nome de quem joga.
         linha = Text(texto, font=LETREIRO_FONTE, size=tam, color=cor,
-                     xmaximum=w, text_align=0.5 if centro else 0.0)
+                     layout="nobreak" if uma_linha else "tex", xmaximum=w, text_align=0.5 if centro else 0.0)
         return Fixed(Transform(linha, xysize=(w, h), fit="scale-down",
                                xalign=0.5 if centro else 0.0, yalign=0.5), xysize=(w, h))
 
-    def letreiro_lousa(texto):
+    def letreiro_lousa(texto, distante=False):
         titulo, _, detalhe = __(texto).partition("\n")
+        if distante:
+            return Composite((660, 250), (0, 0), letreiro_suporte("lousa", 660, 250),
+                (55, 42), letreiro_texto(titulo, 530, 148, 112, "#ffdf9c", uma_linha=True),
+                (163, 192), Solid("#f3efda99", xysize=(315, 7)))
         return Composite((660, 250), (0, 0), letreiro_suporte("lousa", 660, 250),
             (52, 30), letreiro_texto(titulo, 536, 78, 64, "#ffdf9c"),
             (52, 108), letreiro_texto(detalhe, 536, 96, 43, "#f3efda"))
 
+    def _folha_de_mesa(titulo):
+        # Na perspectiva da mesa só o título é legível.
+        partes = [(0, 0), letreiro_suporte("folha", 600, 820),
+                  (83, 80), letreiro_texto(titulo, 450, 140, 92, "#35434a", uma_linha=True)]
+        for i, largura in enumerate((410, 354, 295, 394, 309, 367)):
+            partes += [(91, 268 + i * 69), Solid("#536069aa", xysize=(largura, 16))]
+        return Composite((600, 820), *partes)
+
     def polo_pauta_material():
-        folha = Composite((600, 820), (0, 0), letreiro_suporte("folha", 600, 820),
-            (85, 54), letreiro_texto(_("ByeByeFumo\nReunião inicial\n\nRequisitos\nEspecificação\nArquitetura\nCodificação\nTestes\nImplantação"), 452, 668, 44, "#35434a", False))
+        folha = _folha_de_mesa(_("ByeByeFumo"))
         return localidade_material_projetado(folha, ((650, 568), (817, 540), (953, 574), (782, 608)))
 
     def saude_entrevista_material():
-        folha = Composite((600, 800), (0, 0), letreiro_suporte("folha", 600, 800),
-            (84, 48), letreiro_texto(_("Entrevista\n\nRotina\nDificuldades\nPerguntas abertas\n\nAnotações da equipe"), 452, 656, 44, "#414b4c", False))
+        folha = _folha_de_mesa(_("Entrevista"))
         return Composite((1920, 1080),
             (0, 0), localidade_material_projetado(folha, ((520, 658), (687, 610), (839, 657), (674, 711)), (1672, 941)),
             (0, 0), localidade_material_projetado(folha, ((890, 553), (1026, 516), (1154, 553), (1015, 592)), (1672, 941)))

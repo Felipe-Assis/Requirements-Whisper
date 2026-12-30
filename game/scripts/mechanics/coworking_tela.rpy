@@ -66,9 +66,25 @@ init python:
     def coworking_tela_material(etapa, largura=960):
         resumo = coworking_tela_resumo(etapa)
         if resumo is not None:
-            titulo = _("1.0 · quarta\n") if etapa == "lancamento" else ""
-            return Composite((largura, 900), (0, 0), Solid("#151827", xysize=(largura, 900)),
-                (40, 35), Text(titulo + resumo, size=42, color="#ffffff", xmaximum=largura - 80))
+            # A faixa do Kanban traz a marca sem os dados de exemplo dos cartões.
+            marca = Crop((86, 34, 450, 93), "images/artifacts/st_quadro_kanban.png")
+            titulo, separador, conteudo = __(resumo).partition("\n")
+            if not separador:
+                titulo, conteudo = "GranaGo", titulo
+            if etapa == "lancamento":
+                titulo = __(_("1.0 · quarta")) + " · " + titulo
+            elif etapa == "demonstracao" and titulo == "GranaGo":
+                titulo = _("Demonstração da entrega")
+            return Composite((largura, 900),
+                (0, 0), Solid("#322554", xysize=(largura, 900)),
+                (24, 24), Solid("#f3effc", xysize=(largura - 48, 852)),
+                (64, 48), marca,
+                (24, 162), Solid("#6841ba", xysize=(largura - 48, 12)),
+                (24, 174), Solid("#ded0fb", xysize=(largura - 48, 156)),
+                (68, 178), letreiro_texto(titulo, largura - 136, 140, 82, "#372055", False),
+                (64, 360), Solid("#ffffff", xysize=(largura - 128, 470)),
+                (64, 360), Solid("#9fc654", xysize=(20, 470)),
+                (114, 375), letreiro_texto(conteudo, largura - 215, 420, 77, "#352552"))
         arquivos = {"metricas": "st_painel_metricas", "kanban": "st_quadro_kanban",
                     "lancamento": "st_quadro_kanban", "demonstracao": "st_app_gastos"}
         arquivo = "images/artifacts/" + arquivos[etapa] + ".png"

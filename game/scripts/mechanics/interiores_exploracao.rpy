@@ -343,15 +343,21 @@ init python:
         else:
             fundo = {"fita": "#ebd8af", "selo": "#26353f"}.get(tipo, item.get("cor", "#f2d65c"))
             folha = tipo == "folha"
-            partes = [letreiro_suporte("folha" if folha else "nota", pw, ph, None if folha else fundo)]
+            if tipo == "selo":
+                partes = [Solid(fundo, xysize=(pw, ph))]
+            else:
+                partes = [letreiro_suporte("folha" if folha else "nota", pw, ph, None if folha else fundo)]
             if com_texto and item.get("texto"):
                 tinta = "#f8f5e8" if tipo == "selo" else "#39302b"
-                x0, y0 = int(pw * (0.13 if folha else 0.055)), int(ph * 0.055)
+                x0 = int(pw * (0.13 if folha else 0.055))
+                y0 = int(ph * (0.09 if tipo == "selo" else 0.055))
+                direita = x0 if tipo == "selo" else int(pw * 0.10)
                 conteudo = __(item["texto"])
-                if item.get("tarja"):
+                if item.get("tarja") and ":" in conteudo:
                     # A tarja acompanha o primeiro campo mesmo se o título quebrar linha.
-                    conteudo = conteudo.replace(":", ": {color=#1d1d1f}██████{/color}", 1)
-                texto = letreiro_texto(conteudo, pw - x0 - int(pw * 0.10), int(ph * 0.81),
+                    inicio, _, fim = conteudo.partition(":")
+                    conteudo = [inicio + ": ", Solid("#1d1d1f", xysize=(4 * tam, tam)), fim]
+                texto = letreiro_texto(conteudo, pw - x0 - direita, int(ph * 0.81),
                                         tam, tinta, not folha)
                 partes.append(Transform(texto, pos=(x0, y0)))
         peca = Fixed(*partes, xysize=(pw, ph))

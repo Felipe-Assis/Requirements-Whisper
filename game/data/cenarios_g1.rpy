@@ -323,12 +323,20 @@ init 7 python:
         renpy.show(("bg",) + (renpy.get_attributes("bg", layer="master") or ()),
                    what=Fixed(fundo, folha, xysize=(config.screen_width, config.screen_height)))
 
+    def _campus_foto_mural(arquivo, w, h):
+        # O ajuste cover sozinho deixa sobrar imagem por fora do papel.
+        largura, altura = renpy.image_size(arquivo)
+        escala = min(largura / w, altura / h)
+        cw, ch = round(w * escala), round(h * escala)
+        recorte = ((largura - cw) // 2, (altura - ch) // 2, cw, ch)
+        return Transform(Crop(recorte, arquivo), xysize=(w, h))
+
     def campus_mural_serie(ordem):
         """As três fotos na ordem escolhida, com o título embaixo."""
         partes = []
         for i, q in enumerate(ordem[:3]):
             partes += [(20 + i * 325, 170), letreiro_suporte("nota", 310, 330, "#fff8eb"),
-                       (34 + i * 325, 185), Transform(CAMPUS_FOTO_QUADRO[q], xysize=(267, 218), fit="cover"),
+                       (34 + i * 325, 185), _campus_foto_mural(CAMPUS_FOTO_QUADRO[q], 267, 218),
                        (34 + i * 325, 405), letreiro_texto(FAVOR_CAMPUS_QUADROS[q][0], 265, 65, 30, "#463932")]
         campus_mural(Composite((1000, 740), *partes))
 
@@ -381,14 +389,15 @@ init 7 python:
         # A foto pronta mostra os dois lugares de fala; nos outros formatos ficam os cartões.
         if favor_historia_valor("mostra", "formato") == "dupla":
             foto = [(50, 40), letreiro_suporte("nota", 900, 520, "#fff8eb"),
-                    (74, 56), Transform(CGS["favor_mostra"]["arquivo"], xysize=(814, 456), fit="cover")]
+                    (74, 56), _campus_foto_mural(CGS["favor_mostra"]["arquivo"], 814, 456)]
         else:
             foto = []
             for i, cor in enumerate(("petroleo", "amarelo", "branco")):
                 foto += [(-55 + i * 320, 40), Transform("images/favores/objetos/cartoes_mostra_%s.png" % cor, xysize=(470, 470), fit="contain")]
-        legenda = letreiro_texto(_("Mostra dos três minutos\ngrupo da optativa"), 548, 111, 46, "#42382d")
+        legenda = __(_("Mostra dos três minutos\ngrupo da optativa")).replace("\n", " · ")
         campus_mural(Composite((1000, 740), *foto,
-            (190, 585), Composite((620, 145), (0, 0), letreiro_suporte("nota", 620, 145, "#ffe9ab"), (22, 10), legenda)))
+            (45, 578), letreiro_suporte("nota", 910, 124, "#ffe9ab"),
+            (81, 585), letreiro_texto(legenda, 807, 96, 39, "#42382d", uma_linha=True)))
 
 # Os planos novos soam como a sala. RW_AUDIO é lido em init 20.
 init 21 python:

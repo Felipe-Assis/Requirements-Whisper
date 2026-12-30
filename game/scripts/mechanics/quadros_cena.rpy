@@ -91,7 +91,18 @@ init python:
                      Transform(Solid(cor), xysize=(esp, h)), Transform(Solid(cor), xysize=(esp, h), xpos=w - esp),
                      xysize=(w, h))
 
+    class _QcPercevejo(renpy.Displayable):
+        def render(self, width, height, st, at):
+            r = renpy.Render(38, 42)
+            tela = r.canvas()
+            tela.circle("#653920", (20, 23), 18)
+            tela.circle("#af3828", (18, 18), 17)
+            tela.circle("#f79c74", (13, 12), 5)
+            return r
+
     def _qc_postit(w, h, cor, novo=False, fixado=False):
+        if cor == "#9fd3e6":
+            cor = "#b9f4ff"
         partes = [letreiro_suporte("nota", w, h, cor)]
         # Traços de caneta na escala da sala. O painel dá a leitura completa.
         for y, largura in ((0.25, 0.62), (0.45, 0.71), (0.65, 0.44)):
@@ -100,8 +111,7 @@ init python:
         if novo:
             partes.append(Transform(_qc_contorno(w + 16, h + 16, "#fff1cb", 6), pos=(-8, -8)))
         if fixado:
-            partes.append(Transform(Text("●", size=40, color="#a83729", outlines=[(2, "#653920", 1, 3)]),
-                                    xalign=0.5, ypos=-14))
+            partes.append(Transform(_QcPercevejo(), xalign=0.5, ypos=-10))
         return Fixed(*partes, xysize=(w, h))
 
     def _qc_st06_coluna(indice, cartoes, lavagem):

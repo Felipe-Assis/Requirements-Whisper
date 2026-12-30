@@ -34,6 +34,20 @@ testsuite evo_letreiros:
             $ del renpy._letreiro_ingles
             run Language(None)
 
+    testcase fontes_do_jogo:
+        # O distribuidor exclui os temas antigos do SDK.
+        assert eval set(LETREIRO_FONTE.map.values()).issubset(renpy.list_files(common=False))
+
+    testcase formas_fora_da_leitura:
+        $ rw_ficha_voz = cena_olhar_zoom("saude_escritorio", "pastas")._tts_all(False)
+        assert eval "Nome:" in rw_ficha_voz and "█" not in rw_ficha_voz
+        assert eval "●" not in _qc_postit(200, 150, "#f2d65c", fixado=True)._tts_all(False)
+
+    testcase notebook_sem_revisao:
+        parameter etapa = ["kanban", "lancamento", "demonstracao"]
+        $ rw_notebook = coworking_tela_material(etapa, 1410)
+        assert eval renpy.render(rw_notebook, 1410, 900, 0, 0).get_size() == (1410, 900)
+
     testcase servico_na_visita:
         parameter local = [
             "bandejao_universitario_tarde_ocupado", "bandejao_universitario_noite_ocupado",

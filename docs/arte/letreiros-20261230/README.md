@@ -6,7 +6,7 @@ O atlas [suportes.png](../../../game/images/letreiros/suportes.png) é a saída 
 2. [Casarão](../../../game/images/planos/casarao_quadro_fundo.webp) para acabamento da sala da Startup.
 3. [Emily](../referencias/estilo-c-emily.png) para o traço do estilo C.
 
-O jogo usa os recortes de `LETREIRO_RECORTES` em `materiais_cenas.rpy`. No alto ficam a lousa e o aviso com fita. Embaixo ficam a nota adesiva e a folha de fichário. A cor da tinta, a luz e o texto entram no Ren’Py. Quicksand Bold é a fonte de Andrew Paglinawan incluída no SDK 8.5.3 em `renpy/common/_theme_awt`, com a licença OFL na mesma pasta. O SDK também fornece DejaVu Sans para os símbolos ausentes.
+O jogo usa os recortes de `LETREIRO_RECORTES` em `materiais_cenas.rpy`. No alto ficam a lousa e o aviso com fita. Embaixo ficam a nota adesiva e a folha de fichário. A cor da tinta, a luz e o texto entram no Ren’Py. A distribuição usa cópias locais das duas fontes do Ren’Py 8.5.3. [Quicksand Bold](../../../game/fonts/letreiros/Quicksand-Bold.ttf) veio de `renpy/common/_theme_awt` com a [OFL de Andrew Paglinawan](../../../game/fonts/letreiros/OFL.txt). [DejaVu Sans](../../../game/fonts/letreiros/DejaVuSans.ttf) cobre os símbolos ausentes e veio de `renpy/common` com [a licença original](../../../game/fonts/letreiros/DejaVuSans.txt). O pacote exclui os temas antigos do SDK.
 
 ## Prompt
 
