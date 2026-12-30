@@ -9,6 +9,43 @@ define config.autosave_on_choice = False
 define config.autosave_on_input = False
 define config.autosave_on_quit = False
 
+init python hide:
+    if renpy.emscripten:
+        import emscripten
+        import json
+
+        # A gravação no IndexedDB termina depois de renpy.save. O SDK relata a falha em Module.print.
+        aviso = _("Não foi possível salvar neste navegador. Confira o espaço livre e tente de novo.")
+        emscripten.run_script("""
+            (() => {
+                const print = Module.print;
+                Module.print = function (message) {
+                    if (!String(message).startsWith("Warning: write error:")) return print(message);
+                    console.error(message);
+                    if (document.getElementById("erro-gravacao")) return;
+                    const aviso = document.createElement("div");
+                    aviso.id = "erro-gravacao";
+                    aviso.setAttribute("role", "alert");
+                    aviso.style.cssText = "position:fixed;bottom:0;left:0;right:0;padding:6px;background:#661e21;color:white;text-align:center;font:16px sans-serif";
+                    aviso.textContent = %s;
+                    const fechar = document.createElement("button");
+                    fechar.textContent = %s;
+                    aviso.append(" ", fechar);
+                    document.body.append(aviso);
+                    const tamanho = new ResizeObserver(() => {
+                        Module.canvas.style.height = "calc(100%% - " + aviso.offsetHeight + "px)";
+                    });
+                    tamanho.observe(aviso);
+                    fechar.onclick = () => {
+                        tamanho.disconnect();
+                        aviso.remove();
+                        Module.canvas.style.height = "";
+                        Module.canvas.focus();
+                    };
+                };
+            })();
+        """ % (json.dumps(aviso), json.dumps(_("Fechar"))))
+
 init 11 python:
     from uuid import uuid4
 
@@ -109,18 +146,20 @@ init 11 python:
             posicao = autosave_localizar_marco(prefixo, motivo)
 
             # force_autosave(block=True) gira os dez espaços antes de tentar gravar.
-            temporario = "_" + prefixo + "marco"
-            if renpy.can_load(temporario):
-                renpy.unlink_save(temporario)
-            renpy.save(temporario, extra_info=motivo, extra_json={"rw_partida": autosave_partida})
-            gravado = renpy.slot_json(temporario)
-            if not gravado:
-                return
-            # Com uma lacuna logo antes do marco, cycle_saves deixa a cópia antiga no lugar.
-            if posicao and posicao > 1 and not renpy.can_load(prefixo + str(posicao - 1)):
-                renpy.unlink_save(prefixo + str(posicao))
-            renpy.loadsave.cycle_saves(prefixo, posicao or config.autosave_slots)
-            renpy.rename_save(temporario, prefixo + "1")
+            # No navegador, o IndexedDB s? deve ler os arquivos depois da rota??o.
+            with renpy.savelocation.SyncfsLock():
+                temporario = "_" + prefixo + "marco"
+                if renpy.can_load(temporario):
+                    renpy.unlink_save(temporario)
+                renpy.save(temporario, extra_info=motivo, extra_json={"rw_partida": autosave_partida})
+                gravado = renpy.slot_json(temporario)
+                if not gravado:
+                    return
+                # Com uma lacuna logo antes do marco, cycle_saves deixa a cópia antiga no lugar.
+                if posicao and posicao > 1 and not renpy.can_load(prefixo + str(posicao - 1)):
+                    renpy.unlink_save(prefixo + str(posicao))
+                renpy.loadsave.cycle_saves(prefixo, posicao or config.autosave_slots)
+                renpy.rename_save(temporario, prefixo + "1")
             if posicao is None and renpy.slot_json(prefixo + "1") == gravado:
                 renpy.show_screen("autosave_feedback")
         except Exception as erro:
