@@ -101,11 +101,13 @@ init python:
         if (store.cg_ativa or "").startswith("beijo_"):
             return "privada"
 
-    def foto_disponivel():
+    def foto_disponivel(pelo_app=False):
+        # Só o botão do próprio Fotos pode abrir a câmera dentro desse modal.
+        # Uma caixa de fala vazia pode continuar aberta atrás do tempo livre.
         return (store.item_celular and not main_menu and not renpy.get_ongoing_transition()
-                and not any(renpy.get_screen(t) for t in
-                    ("choice", "input", "im_transicao", "im_deslocamento", "rede_tela"))
-                and (renpy.get_screen("say") or renpy.get_screen("app_fotos")) is not None)
+                and renpy.get_screen("app_fotos" if pelo_app else "say") is not None
+                and not any(renpy.get_screen(t) for t in ("choice", "input"))
+                and not sala_modal_por_cima(ignorar=("app_fotos",) if pelo_app else ()))
 
     def foto_sem_interface(chamada, *args):
         # Os contextos da câmera já entram sem telas. Não recriar os overlays
@@ -117,8 +119,8 @@ init python:
         finally:
             config.overlay_screens = telas
 
-    def foto_abrir():
-        if foto_disponivel():
+    def foto_abrir(pelo_app=False):
+        if foto_disponivel(pelo_app):
             foto_sem_interface(renpy.invoke_in_new_context, abrir_camera, foto_bloqueio())
 
     def foto_lugar():

@@ -83,6 +83,18 @@ label evo_camera_palco:
     "Hora de voltar."
     return
 
+label evo_camera_tempo_livre:
+    # co_02_ciclo_legado mantém a caixa de fala aberta na semana 1.
+    $ chosen_job = "corporativo"
+    window show
+    "Fim da cena."
+    call im_intermissao(1) from _evo_camera_tempo_livre
+    return
+
+screen evo_camera_fundo_claro():
+    zorder 99
+    add Solid("#ffffff")
+
 testsuite evo_camera:
     before testcase:
         python hide:
@@ -92,7 +104,7 @@ testsuite evo_camera:
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
-        $ renpy._foto_prefs = (_preferences.text_cps, persistent.vida_movimento, persistent.texto_maior)
+        $ renpy._foto_prefs = (_preferences.text_cps, persistent.vida_movimento, persistent.texto_maior, persistent.im_pular, config.variants)
         $ persistent.vida_movimento = True
         $ persistent.texto_maior = False
         $ _preferences.text_cps = 0
@@ -102,7 +114,61 @@ testsuite evo_camera:
         advance until "A luz mudou."
 
     after testcase:
-        $ _preferences.text_cps, persistent.vida_movimento, persistent.texto_maior = renpy._foto_prefs
+        $ _preferences.text_cps, persistent.vida_movimento, persistent.texto_maior, persistent.im_pular, config.variants = renpy._foto_prefs
+
+    testcase caixa_aberta:
+        $ persistent.im_pular = False
+        run Jump("evo_camera_tempo_livre")
+        advance until screen "im_abertura_cartao"
+        assert eval renpy.get_screen("say") is not None
+        keysym "K_c"
+        pause 0.3
+        assert not screen "foto_visor"
+        assert not "Câmera  C"
+        click id "im_abrir_mapa"
+        advance until screen "im_mapa"
+        keysym "K_c"
+        pause 0.3
+        assert not screen "foto_visor"
+        assert not "Câmera  C"
+
+    testcase motivo_no_celular:
+        $ config.variants = ["touch", "small"] + config.variants
+        $ persistent.texto_maior = True
+        $ foto_restricao = "ficha"
+        run Show("quick_menu")
+        run Show("evo_camera_fundo_claro")
+        pause until "Câmera desligada. Tem ficha de paciente aqui."
+        assert "Menu"
+        pause 0.3
+        $ evo_camera_cap("motivo-toque")
+        python hide:
+            import io
+            import renpy.pygame as pg
+            tela = pg.image.load(io.BytesIO(renpy.screenshot_to_bytes((960, 540))), "barra.png")
+            assert max(tuple(tela.get_at((10, 530)))[:3]) < 80
+
+    testcase telas_tempo_livre:
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter tela = ["im_abertura_cartao", "im_mapa", "im_interior", "im_deslocamento", "im_transicao", "cenario_endereco", "im_resumo", "agenda_virada", "agenda_semanal", "im_noite_escolha", "im_parada", "im_indicador_dia"]
+        $ chosen_job = rota
+        $ im_iniciar(2)
+        $ trajeto = im_deslocamento_casa_info()
+        python:
+            argumentos = {
+                "im_deslocamento": (2, trajeto), "im_transicao": (trajeto,),
+                "cenario_endereco": ("republica", "República"),
+                "im_noite_escolha": (2, "terca"), "im_parada": (2, []),
+                "im_indicador_dia": ("segunda", 3),
+            }.get(tela, (2,))
+        assert eval foto_disponivel()
+        run Show(tela, None, *argumentos)
+        pause until eval renpy.get_screen(tela) is not None
+        assert eval renpy.get_screen("say") is not None
+        assert not eval foto_disponivel()
+        assert not "Câmera  C"
+        run Hide(tela)
+        assert eval foto_disponivel()
 
     testcase entrada:
         assert eval renpy.has_screen("app_fotos") and callable(abrir_camera)

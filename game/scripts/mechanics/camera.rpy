@@ -352,7 +352,7 @@ screen app_fotos(aparelho="celular"):
         vbox:
             pos (14, 14) xsize 584 spacing 12
             button:
-                action Function(foto_abrir)
+                action Function(foto_abrir, pelo_app=True)
                 xfill True
                 hbox:
                     xalign .5 spacing 14
