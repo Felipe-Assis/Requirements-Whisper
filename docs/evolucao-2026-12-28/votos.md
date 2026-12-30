@@ -486,3 +486,5 @@ O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Ch
 **Como a coordenação leu.** São doze sinais: os seis pedidos e seis extras (bufando, suspiro, nota musical, nuvenzinha de chuva, foguinho e confete). Entram sem nova votação e aparecem numa página para ele ver. [Pedido completo](achados/implementacao/pedidos/1f-novos-sinais.md).
 
 **Movimento, no mesmo dia.** “Em particular, nas cenas os emotes podem ate ser animados (por exemplo, girando, pulsando, etc). Veja se faz sentido”. Faz: cada sinal ganha um gesto curto, uma vez só, e fica parado com o movimento desligado e no celular. Detalhes no mesmo pedido.
+
+**Aprovados em 30/12/2026.** Depois de ver [os 21 sinais em movimento](sinais-em-movimento.html): “Eu gostei muito dos sinais, aprovados, pode seguir com a orquestração”. Vale para desenhos, gestos e lugares. A junção não muda isso; qualquer troca de desenho volta a ele.
