@@ -1,40 +1,6 @@
 init python:
-    from functools import lru_cache as _sombra_cache
-
-    @_sombra_cache(maxsize=256)
     def sombra_solas(arquivo):
-        # Só as poses de corpo inteiro têm o piso nesta faixa da arte.
-        pose = renpy.load_surface(arquivo)
-        if pose.get_size() != (1024, 1536):
-            return None
-        base = 1380 + pose.subsurface((0, 1380, 1024, 156)).get_bounding_rect(min_alpha=128).bottom
-        if not 1380 < base < 1536:
-            return None
-
-        # Procura o vão entre os sapatos. Um pé pode estar mais alto que o outro.
-        for altura in (54, 78, 36, 100):
-            faixa = [x for x in range(0, 1024, 4) if pose.get_at((x, base - altura))[3] >= 128]
-            vao, meio = max(((b - a, (a + b) // 2) for a, b in zip(faixa, faixa[1:])), default=(0, 0))
-            if vao >= 12:
-                break
-        else:
-            return None
-
-        pes = []
-        for inicio, largura in ((0, meio), (meio, 1024 - meio)):
-            parte = pose.subsurface((inicio, base - 94, largura, 94))
-            sola = parte.get_bounding_rect(min_alpha=128)
-            if not 42 <= sola.width <= 236 or sola.height < 36:
-                return None
-            x = inicio + sola.centerx
-            y = base - 94 + sola.bottom - 6
-            # A inclinação da canela na arte não muda a direção da luz no piso.
-            esquerda = max(inicio, int(x) - 150)
-            direita = min(inicio + largura, int(x) + 150)
-            perna = pose.subsurface((esquerda, y - 380, direita - esquerda, 8)).get_bounding_rect(min_alpha=128)
-            desvio = esquerda + perna.centerx - x if 32 < perna.width < 175 else 0
-            pes.append((x, y, sola.width * .54, desvio))
-        return tuple(pes)
+        return SOMBRA_SOLAS.get(arquivo)
 
     renpy.register_shader("rw.sombra_piso", variables="""
         uniform sampler2D tex0;
@@ -56,9 +22,15 @@ init python:
             float base = mix(pe.y, quadril, junta);
             float h = (p.y - base) / raio.y;
             float x = p.x - raio.x * h;
+            if (h < -.04 || h > 1.06) return 0.;
             x += pe.w * clamp(4. * h, 0., 1.20) * (1. - smoothstep(0., 1., junta));
             x = centro + (x - centro) / (1. + .13 * h);
-            if (h < -.04 || h > 1.06 || (x - centro) * (pe.x - centro) < 0.) return 0.;
+            // Os dois recortes precisam alcançar a mesma linha no piso, mesmo com solas desniveladas.
+            if ((x - centro) * (pe.x - centro) < 0.) {
+                float linha = centro + raio.x * (p.y - quadril) / raio.y;
+                if ((p.x - linha) * (pe.x - centro) < 0.) return 0.;
+                x = centro;
+            }
             vec2 uv = vec2(x, base - h * 1500.) / vec2(1024., 1536.);
             if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return 0.;
             vec2 r = vec2(.001, .0015) + max(h, 0.) * vec2(.013, .0225);
@@ -114,9 +86,7 @@ init python:
                     continue
                 pos = getattr(getattr(lugar, "context", None), "context", {})
                 antigo = mancha and set(pos) == {"x", "y", "z"}
-                solas = None
-                if piso and isinstance(arquivo, str) and arquivo.startswith(("images/characters/", "images/planos_g2/pessoas/")):
-                    solas = sombra_solas(arquivo)
+                solas = sombra_solas(arquivo) if piso and isinstance(arquivo, str) else None
                 if solas:
                     z = pos.get("z")
                     if getattr(lugar, "atl", None) is chegada_a.atl:
