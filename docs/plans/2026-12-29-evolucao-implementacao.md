@@ -401,7 +401,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 2C | a fazer | | | |
 | 2D | em andamento | | | |
 | 2E | em andamento, primeiro lote | | | |
-| 2F | pronta, em revisão independente | `d0f08c9b` | lint, 13 casos de `evo_camera`, 3 com os patches | revisão Opus; patches na 2A, 2B e 2C; Linux e toque físico |
+| 2F | revisada, em ajuste | `d0f08c9b` | lint, 13 casos de `evo_camera`, 3 com os patches | oito consertos da revisão, com um grave no save; patches na 2A, 2B e 2C; Linux e toque físico |
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | a fazer | | | |
 | 3B | a fazer | | | |

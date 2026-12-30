@@ -267,3 +267,7 @@ Na auditoria de 29/12/2026, o plano dizia que a ficha da Saúde "retoma o rascun
 ## Recurso do SDK que não vai no pacote
 
 Em 30/12/2026, os letreiros usavam a Quicksand de `_theme_awt`, do SDK. Vinte suítes passaram, mas o pacote do Windows parou com `Could not find font`, porque `gui.init` deixa os temas antigos fora da distribuição. Copie para `game/` a fonte ou imagem que o jogo usa, com a licença, e teste que o arquivo existe ali. Mudança em fonte ou recurso compartilhado precisa abrir ao menos uma cena no pacote gerado, não só no SDK.
+
+## Esconder a interface sem mexer em variável salva
+
+Em 30/12/2026, a câmera punha `quick_menu`, `show_clock` e `inventory_enabled` em `False` enquanto estava aberta. Se outra tela tinha chamado `retain_after_load` na mesma fala, o save feito ali guardava os valores desligados, e a barra, o relógio e a mochila não voltavam. Treze testes passaram sem ver isso. Tela temporária esconde a interface por condição própria, e o teste salva e carrega com ela aberta, depois de `retain_after_load`. Prova em `rev-2f.md`, item 1, nas provas da evolução.

@@ -35,7 +35,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C11 | O que vive em cada aparelho | Sendo feito | telas na 2A e 2B |
 | C12 | Linha embaixo do nome, mural e fotos do grupo | Sendo feito | 2A e 2C |
 | C13 | Aonde eu vou agora? | Sendo feito | 2A |
-| C14 | Câmera em Fotos, filtros e álbum | Em revisão | pronta, com 12 fotos por partida |
+| C14 | Câmera em Fotos, filtros e álbum | Sendo feito | ajustes da revisão; tentar voltar a 24 fotos |
 | C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
 | C16 | Tempo do jogo numa tabela | Sendo feito | celular e mapa na 2A |
 | C17 | Frescobol e Xô, Pombo! | Base pronta | ícone na 2A, convites após a 2C |
