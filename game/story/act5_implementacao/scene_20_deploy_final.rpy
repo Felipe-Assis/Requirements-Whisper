@@ -49,6 +49,9 @@ label scene_20_deploy_final:
     show developer_management serious at sa_lugar(left_zoom)
     with corte_com_gente
     "{i}A equipe passa agora à checagem dos testes.{/i}" id scene_20_deploy_final_73cae3d2
+    show developer_quality positive at sa_lugar(right_zoom)
+    developer_quality "Hoje cedo eu fechei os testes que faltavam nas telas de relatório. A cobertura passou de 85\%."
+    hide developer_quality
 
     menu (tipo="trabalho"):
         "Todos os testes passaram nos últimos commits?"

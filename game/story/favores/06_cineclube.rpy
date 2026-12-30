@@ -53,7 +53,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         show favor_ademar neutral at CINE_ADEMAR_PORTA
         with g3_passagem
         call convivencia_trocar_contato("favor_ademar")
-        favor_celina "Na cópia que chegou, sua conversa não aparece. Devia ter conferido antes de convidar você desse jeito."
+        favor_celina "Na cópia que chegou, a sua conversa não aparece. Desculpa, eu devia ter conferido antes de convidar o senhor desse jeito."
         favor_ademar "Ah. Eu nem lembrava o que disse. Lembrava de quem estava do meu lado."
         favor_ademar "Eu fico para combinar isso."
         $ cam25_foco(0.63, 0.35, 1.14)
@@ -168,7 +168,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         else:
             favor_celina "Guardei o programa que você ajudou a corrigir. Da próxima confiro a duração antes de ligar o projetor."
             if favor_historia_valor("cineclube", "formato") == "comentada" and favor_historia_valor("cineclube", "trecho_autorizado"):
-                favor_celina "Ele ficou com as duas partes identificadas: os doze minutos de Rita e, depois dos créditos, o trecho que ela e o Ademar autorizaram."
+                favor_celina "No programa, as duas partes ficaram bem separadas: os doze minutos da Rita e, depois dos créditos, o trecho que ela e o Seu Ademar autorizaram."
             else:
                 "{i}No programa colado ao cartaz: doze minutos, e o ônibus encerra o filme. A conversa da parada não consta.{/i}"
         $ cam25_sai()
@@ -190,7 +190,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         favor_celina "O que ficou da sessão para você, [player_name]?"
         menu (tipo="conversa"):
             "O ônibus indo embora" if favor_historia_valor("cineclube", "formato") != "roda":
-                favor_celina "O Ademar pergunta desse ônibus até hoje."
+                favor_celina "O Seu Ademar pergunta desse ônibus até hoje."
             "A conversa com o Ademar":
                 favor_celina "Para mim também. É a parte que não cabe no cartaz."
             "Quero ver a longa":

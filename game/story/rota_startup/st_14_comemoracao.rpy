@@ -96,7 +96,7 @@ label st_14_comemoracao:
     with dissolve
     st_ceo "Atenção, time! Brinde! E quem faz o brinde é a pessoa mais nova da casa. [player_name], a palavra é sua!"
     $ cam25_foco(0.50, 0.34, 1.08, t=2.6)
-    "{i}Sete copos de guaraná se erguem na sua direção. Você respira fundo.{/i}"
+    "{i}Seis copos de guaraná se erguem na sua direção. Você respira fundo.{/i}"
 
     $ cam25_sai(1.0)
     menu (tipo="conversa"):

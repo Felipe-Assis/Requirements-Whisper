@@ -341,7 +341,10 @@ label im_saude_fio_developer_management_3:
     $ cam25_foco(0.5, 0.32, 1.18, t=0)
     "{i}[NOME_DEVELOPER_MANAGEMENT] guarda o celular com um suspiro. A tela ainda mostrava um e-mail com três pontos de exclamação.{/i}"
     $ cam25_sai(3.5)
-    developer_management "Diretoria do Instituto. Querem saber por que o sistema não fica pronto 'logo'."
+    if im_semana_atual < 8:
+        developer_management "É a diretoria do Instituto. Querem saber por que o sistema não fica pronto 'logo'."
+    else:
+        developer_management "É a diretoria do Instituto. O sistema acabou de entrar no ar e já querem saber da próxima versão."
     developer_management "Faz parte do meu trabalho receber essa chuva antes que ela chegue em vocês."
     menu (tipo="conversa"):
         "Perguntar o que ele responde para a diretoria":

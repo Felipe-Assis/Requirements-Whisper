@@ -61,7 +61,7 @@ label scene_3_reuniao_inicial:
             $ add_friendship_point("developer_quality", 1)
             show developer_quality mesa serious at reuniao_meio
             with dissolve
-            developer_quality "Já vi projetos em que ignoraram testes ou documentação... Foi só problema! O segredo é não pular etapas, como ficou claro no nosso {i}plano de testes{/i} e nas reuniões de sprint."
+            developer_quality "Já vi projeto que pulou teste, já vi projeto que pulou documentação, e foi só problema! Por isso a gente vai ter um {i}plano de testes{/i}, e nas reuniões de sprint eu vou ficar cobrando." id scene_3_reuniao_inicial_d2fc8840
             developer_requirements "Perfeito, [NOME_DEVELOPER_QUALITY]! Tudo no ciclo tem um motivo."
             hide developer_quality
         "Vocês usam métodos ágeis ou tradicionais?":
@@ -83,7 +83,7 @@ label scene_3_reuniao_inicial:
     show developer_test mesa enthusiastic at reuniao_meio
     show developer_coding mesa serious at reuniao_perto
     with dissolve
-    developer_test "E não se esqueçam dos testes automatizados! Quanto antes a gente rodar testes, melhor. Vamos usar {i}Cypress{/i} e {i}Jest{/i} como no nosso {i}plano de testes{/i}."
+    developer_test "Gente, e os testes automatizados? Quanto antes começar a rodar, melhor! Vai ser {i}Cypress{/i} e {i}Jest{/i}, e isso vai entrar no nosso {i}plano de testes{/i}." id scene_3_reuniao_inicial_f6e991d8
     developer_coding "Quero só reforçar: código limpo e padronizado facilita tudo, inclusive para quem for revisar ou manter depois. O repositório do projeto no GitLab já está organizado pra isso."
     hide developer_test
     hide developer_coding
@@ -94,7 +94,7 @@ label scene_3_reuniao_inicial:
     show developer_security mesa serious at reuniao_meio
     with dissolve
     developer_quality "Às vezes, a maior dificuldade nem é técnica... É alinhar o entendimento entre todo mundo! Nossos documentos de requisitos ajudam muito nisso."
-    developer_security "E lembrar que segurança não é só um detalhe no final, tem que ser pensada desde o início — já está na {i}especificação técnica{/i}."
+    developer_security "Segurança também não dá pra deixar pro fim. Tem que pensar nela desde o começo, e ela vai entrar na {i}especificação técnica{/i}."
     hide developer_quality
     hide developer_security
     $ advance_minutes(2)

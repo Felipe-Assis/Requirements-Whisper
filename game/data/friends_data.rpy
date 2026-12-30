@@ -115,7 +115,7 @@ init python:
                 _("Teste o caminho de cancelar também. Usuário desiste o tempo todo."),
                 _("O botão de excluir precisa ter nome para o leitor de tela, não só um ícone."),
                 _("Cadê a evidência? Uma avaliação é um sinal; nove é um padrão."),
-                _("Mês que vem tem teste de usabilidade com calouros. Quer assistir?"),
+                _("Mês que vem tem teste de usabilidade com o pessoal do primeiro ano. Quer assistir?"),
                 _("Bom descanso! Amanhã eu te mostro o que achei."),
             ],
         },

@@ -259,7 +259,7 @@ label st_16_codificacao:
     show st_qualidade neutral at st_anda("longe", "corredor")
     with dissolve
 
-    st_qualidade "Cheguei! Tava no primeiro teste de usabilidade com os calouros. O segundo é sexta, e tem cadeira para você."
+    st_qualidade "Cheguei! Tava no primeiro teste de usabilidade com o pessoal do primeiro ano. O segundo é sexta, e tem cadeira pra você."
     st_qualidade "Me passa os dois PRs, que eu trouxe o celular perfeito pra isso."
     "{i}Ela tira da bolsa um Android de entrada, com a tela trincada no canto e pouca memória.{/i}"
     show st_qualidade thinking at st_lugar("corredor")

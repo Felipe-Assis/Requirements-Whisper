@@ -88,7 +88,7 @@ label co_04_preparacao:
     $ cenario_servico_mostrar()
     with fade
 
-    "{i}A central ocupa o andar inteiro. Neusa, atendente há doze anos, puxa duas cadeiras para vocês.{/i}"
+    "{i}A central ocupa o andar inteiro. Neusa, atendente há quase vinte anos, puxa duas cadeiras para vocês.{/i}"
     "{i}Um técnico de Campos, uma analista de Recife, outro técnico. Todas as ligações começam igual: \"E meu chamado?\"{/i}"
     scene bg central_atendimento_baia
     show co_neusa baia at corp_tela
@@ -101,7 +101,7 @@ label co_04_preparacao:
     show co_mentora serious at corp_pos(985, 0.56)
     with dissolve
     $ cam25_foco(0.42, y=0.25, z=1.12)
-    co_mentora "Eu fazia exatamente isso em 2004. Só mudou a cor das abas."
+    co_mentora "Eu fazia exatamente isso em 2004, no sistema velho. Só mudou a cor das abas."
     hide co_mentora
     with dissolve
 

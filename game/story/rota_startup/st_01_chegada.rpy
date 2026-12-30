@@ -95,7 +95,7 @@ label st_01_chegada:
 
     show expression "images/artifacts/st_app_gastos.png" as st_tela_app at artefato_tela
     with dissolve
-    "{i}Na tela da esquerda, a lista de outubro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.{/i}"
+    "{i}Na tela da esquerda, a lista de janeiro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.{/i}"
     st_mobile "Toca no mais, digita o valor, escolhe a categoria e salva. Uns cinco segundos."
     st_mobile "A tela da direita é um rascunho da Tainá. Ainda não existe no app. Hoje, se você lança errado, não tem como apagar."
     st_mentora "Ainda. Guarda essa palavra."

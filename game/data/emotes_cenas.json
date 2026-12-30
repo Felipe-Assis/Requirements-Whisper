@@ -194,7 +194,7 @@
    "reason": "Retoma o roteiro com calma antes de alterar o legado."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:123",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:131",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "reflexao",
@@ -202,7 +202,7 @@
    "reason": "Pede para consultar o plano antes de agir."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:156",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:164",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "preocupacao",
@@ -358,7 +358,7 @@
    "reason": "O registro ajudou a localizar o problema."
   },
   {
-   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:211",
+   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:212",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "surpresa",
@@ -514,7 +514,7 @@
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "frustracao",
-   "text": "Já vi projetos em que ignoraram testes ou documentação... Foi só problema! O segredo é não pular etapas, como ficou claro no nosso plano de testes e nas reuniões de sprint.",
+   "text": "Já vi projeto que pulou teste, já vi projeto que pulou documentação, e foi só problema! Por isso a gente vai ter um plano de testes, e nas reuniões de sprint eu vou ficar cobrando.",
    "reason": "Lembra de projetos que ignoraram testes e documentacao."
   },
   {
@@ -694,7 +694,7 @@
    "reason": "Comemora o primeiro bug achado pelo teste."
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:102",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:105",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "riso",
@@ -702,7 +702,7 @@
    "reason": "Brinca sobre o café no notebook (risos)."
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:224",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:227",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "alegria",

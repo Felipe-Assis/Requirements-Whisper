@@ -122,7 +122,7 @@ label st_09_historias:
     $ cam25_corta()
     show expression "images/artifacts/st_app_gastos.png" as st_prototipo at artefato_tela
     with dissolve
-    "{i}Na tela da esquerda, a lista de outubro: total de R$ 100, o almoço de R$ 20, o bandejão, o ônibus, o café.{/i}"
+    "{i}Na tela da esquerda, a lista de janeiro: total de R$ 100, o almoço de R$ 20, o bandejão, o ônibus, o café.{/i}"
     "{i}Na da direita, a mesma lista escurecida e uma caixa no meio: \"Excluir Almoço, R$ 20,00?\". Dois botões: Cancelar e Excluir.{/i}"
     hide st_prototipo
     with dissolve

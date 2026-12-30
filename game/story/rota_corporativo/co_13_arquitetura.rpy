@@ -97,7 +97,7 @@ label co_13_arquitetura:
     show co_qualidade thinking at corp_pos(800, 0.62)
     with dissolve
     $ corp_foco("co_qualidade", 1.12)
-    co_qualidade "Agora os dados. O chamado vem do SGC e, no Compasso, é só leitura. Ninguém escreve nele por fora."
+    co_qualidade "Agora os dados. O chamado continua no SGC: o Compasso manda o pedido, e quem grava é o SGC. Ninguém escreve no banco dele por fora."
     co_qualidade "Depois vêm solicitante, atendente, perfil e usuario_perfil, que liga cada pessoa aos perfis dela. E a tabela nova de histórico."
     co_qualidade "A [NOME_CO_SUPERVISORA] quer saber quem mudou o quê em cada chamado. A auditoria interna também. Como a gente guarda isso?"
     $ cam25_sai()

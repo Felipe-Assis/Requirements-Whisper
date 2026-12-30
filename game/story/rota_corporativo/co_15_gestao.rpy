@@ -125,11 +125,11 @@ label co_15_gestao:
         "Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
             $ co_acerto("co_ok_risco")
             show co_legado ilha_neutral at corp_tela
-            co_legado "Isso. Com dados de verdade, não com os 50 chamados bonitinhos que o [NOME_CO_DEV] escreveu ontem."
+            co_legado "Isso. E com dado de verdade, porque aqueles 50 chamados que o [NOME_CO_DEV] escreveu na sexta são muito bonitinhos."
             co_qualidade "E o critério de parada combinado antes. Ninguém decide nada às 2h da manhã."
         "Rodar a carga direto na janela; o script funcionou com 50 chamados de teste.":
             $ co_erro("co_ok_risco")
-            co_legado "Os 50 de teste foram escritos ontem. Os de 2008 têm acento de outro padrão, texto colado do Word e campo com 4 mil caracteres."
+            co_legado "Os 50 de teste foram escritos na sexta. Os de 2008 têm acento de outro padrão, texto colado do Word e campo com 4 mil caracteres."
             co_legado "O script passa no teste e quebra na janela, com a central esperando."
 
     if not co_ok_risco:

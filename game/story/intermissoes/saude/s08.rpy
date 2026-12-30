@@ -34,7 +34,7 @@ label im_saude_s8_conversar_developer_requirements:
             show developer_requirements positive
             developer_requirements "Essa me deixa orgulhosa. No começo, 'o cadastro deve ser prático' ia direto para o documento."
             developer_requirements "Se ninguém consegue testar, ninguém consegue cobrar. Nem a gente de nós mesmos."
-        "Não fazer nada sozinho. Toda vez que travei, alguém do time já tinha passado por aquilo.":
+        "Pedir ajuda antes de travar. Quase sempre alguém do time já tinha passado por aquilo.":
             show developer_requirements positive
             developer_requirements "E toda vez que alguém do time travou, você estava por perto. Isso também conta."
             developer_requirements "Requisito bom nunca é de uma pessoa só. É de quem perguntou, de quem respondeu e de quem testou."

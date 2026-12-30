@@ -93,8 +93,8 @@ translate english scene_3_reuniao_inicial_43090c33:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:47
 translate english scene_3_reuniao_inicial_d2fc8840:
 
-    # developer_quality "Já vi projetos em que ignoraram testes ou documentação... Foi só problema! O segredo é não pular etapas, como ficou claro no nosso {i}plano de testes{/i} e nas reuniões de sprint."
-    developer_quality "Já vi projetos em que ignoraram testes ou documentação... Foi só problema! O segredo é não pular etapas, como ficou claro no nosso {i}plano de testes{/i} e nas reuniões de sprint."
+    # developer_quality "Já vi projeto que pulou teste, já vi projeto que pulou documentação, e foi só problema! Por isso a gente vai ter um {i}plano de testes{/i}, e nas reuniões de sprint eu vou ficar cobrando."
+    developer_quality "Já vi projeto que pulou teste, já vi projeto que pulou documentação, e foi só problema! Por isso a gente vai ter um {i}plano de testes{/i}, e nas reuniões de sprint eu vou ficar cobrando."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:48
 translate english scene_3_reuniao_inicial_7d844e92:
@@ -129,8 +129,8 @@ translate english scene_3_reuniao_inicial_2626452e:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:67
 translate english scene_3_reuniao_inicial_f6e991d8:
 
-    # developer_test "E não se esqueçam dos testes automatizados! Quanto antes a gente rodar testes, melhor. Vamos usar {i}Cypress{/i} e {i}Jest{/i} como no nosso {i}plano de testes{/i}."
-    developer_test "E não se esqueçam dos testes automatizados! Quanto antes a gente rodar testes, melhor. Vamos usar {i}Cypress{/i} e {i}Jest{/i} como no nosso {i}plano de testes{/i}."
+    # developer_test "Gente, e os testes automatizados? Quanto antes começar a rodar, melhor! Vai ser {i}Cypress{/i} e {i}Jest{/i}, e isso vai entrar no nosso {i}plano de testes{/i}."
+    developer_test "Gente, e os testes automatizados? Quanto antes começar a rodar, melhor! Vai ser {i}Cypress{/i} e {i}Jest{/i}, e isso vai entrar no nosso {i}plano de testes{/i}."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:68
 translate english scene_3_reuniao_inicial_15297f1a:

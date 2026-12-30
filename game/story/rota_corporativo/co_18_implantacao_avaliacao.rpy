@@ -24,13 +24,18 @@ label co_18_implantacao_avaliacao:
     show co_mentora neutral at corp_pos(640, 0.70)
     show co_qualidade neutral at corp_pos(1160, 0.56)
 
-    co_mentora "Boa noite, gente. Vamos por partes: seis passos, um de cada vez, e ninguém pula nenhum."
+    if co_ensaio_reversao == "pausa":
+        co_mentora "Boa noite, gente. Vamos por partes: são sete passos, um de cada vez, e ninguém pula nenhum."
+    else:
+        co_mentora "Boa noite, gente. Vamos por partes: são seis passos, um de cada vez, e ninguém pula nenhum."
     $ cg_retirar(animar=False)
     with corp_corte
     call objeto_devolver_caneta("co_mentora") from _objeto_caneta_corporativo_implantacao
     $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Lendo. Um: backup verificado. Dois: publicar o Compasso desligado. Três: ativar a camada e a regra."
     co_qualidade "Quatro: carga do histórico. Cinco: testes de fumaça. Seis: ligar o Compasso para os usuários."
+    if co_ensaio_reversao == "pausa":
+        co_qualidade "E o sete, que entrou depois do ensaio: religar a rotina das 72 h antes das quatro."
     co_qualidade "Critério de parada da carga: zero registro corrompido. Está na RFC, assinado."
     $ corp_foco("co_mentora", 1.12)
     co_mentora "A [NOME_CO_SUPERVISORA] está de plantão no telefone. Ela disse que vai dormir de headset."
@@ -77,7 +82,10 @@ label co_18_implantacao_avaliacao:
         show co_legado thinking at corp_pos(500, 0.62)
         with dissolve
         $ corp_foco("co_legado", 1.14)
-        co_legado "Filial de Belém, aposto. Em 2009 eles tinham um servidor só deles. Isso aí tem história."
+        if "carga" in co_ensaio_dados_vistos:
+            co_legado "É Belém, o que você viu no registro do ensaio. Em 2009 eles tinham um servidor só deles, e a cópia veio sem ele."
+        else:
+            co_legado "É a filial de Belém, aposto. Em 2009 eles tinham um servidor só deles. Isso aí tem história."
     else:
         co_dev "São 3,1\% dos registros. Acento quebrado, aspas coladas do Word, texto cortado no meio."
         show co_legado serious at corp_pos(500, 0.62)
@@ -201,7 +209,7 @@ label co_18_implantacao_avaliacao:
     show co_legado neutral at corp_pos(1080, 0.56)
     with dissolve
     if co_ensaio_reversao == "pausa":
-        co_legado "Religuei a rotina das 72 h. Agora vamos conferir o que ficou na fila durante a pausa."
+        co_legado "Passo sete, feito. Religuei a rotina das 72 h antes das quatro. Agora a gente confere o que ficou na fila durante a pausa."
     $ corp_foco("co_qualidade", 1.10)
     co_qualidade "Mudança dentro da janela. Registro fechado às 4h15. Se não está registrado, não aconteceu. Está registrado."
     $ corp_foco("co_legado", 1.12)
@@ -227,7 +235,10 @@ label co_18_implantacao_avaliacao:
     $ cam25_sai()
     "{i}[NOME_CO_MENTORA] se senta e deixa a ponta da mesa para você. Você abre o relatório e começa pelo que aconteceu, não pelo que foi feito.{/i}"
     $ corp_foco("co_supervisora", 1.12, t=2.0)
-    co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11\%."
+    if co_negociacao_opcao == "investigar_agora":
+        co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Entre quem já usa o Compasso, caiu pra 11\%."
+    else:
+        co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11\%."
     co_supervisora "Em dois dias. Minha equipe percebeu antes do relatório."
     $ corp_foco("co_solicitante", 1.14)
     co_solicitante "Fala! Minha vez. Sábado à tarde, o notebook do Wellington voltou a perder a VPN."

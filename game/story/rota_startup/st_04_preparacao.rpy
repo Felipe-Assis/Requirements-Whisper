@@ -25,7 +25,7 @@ label st_04_preparacao:
     with corte_de_plano
     $ cam25_foco(0.25, 0.45, 1.10, t=2.4)
     st_qualidade "Bom dia, [player_name]! Juntei tudo o que o beta mandou até agora: avaliações da loja e mensagens do suporte. São 37."
-    st_qualidade "Primeiro: 14 falam de total errado. Segundo: 9 dizem que não conseguem apagar um gasto. Terceiro: 6 pedem para conectar o banco. E 3 querem modo escuro."
+    st_qualidade "Tem 14 falando de total errado e 9 que não conseguem apagar um gasto. Depois vêm 6 pedindo pra conectar o banco e 3 querendo modo escuro. E cinco são elogio, que eu guardei."
     st_qualidade "Oxe, o modo escuro sempre aparece. Mas reparou no tamanho dos dois primeiros montinhos?"
 
     $ advance_minutes(10)

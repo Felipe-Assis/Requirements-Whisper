@@ -144,7 +144,7 @@ testsuite evolucao_favores_06_10:
         $ rw_ev.preparar()
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
-        assert eval rw_ev.disse("duas partes identificadas")
+        assert eval rw_ev.disse("as duas partes ficaram bem separadas")
         assert eval rw_ev.disse("autorizaram")
 
     testcase cineclube_retorno_da_curta_diz_o_que_o_programa_nao_tem:

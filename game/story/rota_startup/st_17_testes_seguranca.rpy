@@ -22,6 +22,7 @@ label st_17_testes_seguranca:
 
     $ cam25_sai()
     st_qualidade "Bom dia, [player_name]! Senta aqui. Hoje é dia de plano de testes, e eu trouxe desenho."
+    st_qualidade "E uma notícia boa: o conserto do almoço repetido entrou no beta na quinta passada. Agora dá pra medir se o pessoal volta mais."
     if st_oficina_gastos:
         if st_oficina_gastos.get("concluido") and st_gastos_pronto():
             st_qualidade "O rastro da sua bancada continua válido: cancelar, confirmar por ID e desfazer. Ele cobre a amostra; hoje ampliamos para rede, carga e segurança."

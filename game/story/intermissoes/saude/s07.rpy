@@ -74,7 +74,10 @@ label im_saude_s7_ajudar_developer_security:
         developer_security "Verde quer dizer que o arquivo foi gravado. Não quer dizer que ele abre."
         developer_security "Backup que nunca foi restaurado é um arquivo que a gente torce para estar certo."
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
-    "{i}Vocês passam a hora seguinte arrumando o rack para o servidor novo. Ele fala pouco, mas explica o motivo de cada etiqueta.{/i}"
+    if pista_tem("saude_p_backup"):
+        "{i}O rack da semana passada continua em ordem. Vocês passam a hora seguinte no armário do lado, que ficou de fora. Ele fala pouco, mas explica o motivo de cada etiqueta.{/i}"
+    else:
+        "{i}Vocês passam a hora seguinte arrumando o rack para o servidor novo. Ele fala pouco, mas explica o motivo de cada etiqueta.{/i}"
     show developer_security serious
     developer_security "Etiqueta parece bobagem. Às três da manhã, com o sistema fora do ar, é o que separa o cabo certo do errado."
     developer_security "Em incidente ninguém lembra de nada. A gente só segue o que estava escrito antes."

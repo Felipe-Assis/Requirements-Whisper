@@ -18,7 +18,7 @@
     "text": "Só não derruba no notebook, hein! (risos)",
     "reaction": "risadinha",
     "reason": "Rubrica `(risos)` ao brincar sobre o notebook.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:102"
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:105"
   },
   {
     "character": "developer_requirements",
@@ -466,7 +466,7 @@
     "text": "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a opção de infraestrutura em nuvem, mantendo as condições sobre custo e região.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:138"
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:141"
   },
   {
     "character": "st_mentora",
@@ -1012,7 +1012,7 @@
     "text": "Lembra da tela verdinha que eu pedi de brincadeira? Pois tem uma história aí.",
     "reaction": "risadinha",
     "reason": "Retoma a brincadeira da tela verdinha.",
-    "source": "game/story/intermissoes/saude/comum.rpy:683",
+    "source": "game/story/intermissoes/saude/comum.rpy:686",
     "curation": "e7-20261114"
   },
   {
@@ -1044,7 +1044,7 @@
     "text": "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
     "reaction": "risadinha",
     "reason": "Promete só falar de IA na pausa.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:98",
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:101",
     "curation": "e7-20261114"
   },
   {
@@ -1092,7 +1092,7 @@
     "text": "Obrigada, [player_name]. E obrigada por falar com jeito. Detesto quando apontam erro como se fosse crime.",
     "reaction": "suspiro",
     "reason": "Detesta quando apontam erro como crime.",
-    "source": "game/story/intermissoes/saude/s07.rpy:136",
+    "source": "game/story/intermissoes/saude/s07.rpy:139",
     "curation": "e7-20261114"
   },
   {
@@ -1332,7 +1332,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga. Eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:156",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:164",
     "curation": "e7-20261114"
   },
   {
@@ -1340,12 +1340,12 @@
     "text": "Vão para casa. A Tia Neide e eu cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:208",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:216",
     "curation": "e7-20261114"
   },
   {
     "character": "co_legado",
-    "text": "A gente olhou, entendeu e riu. Apelidou de 'hora do Norte'. Virou piada de corredor.",
+    "text": "A gente desconfiou do fuso, riu e não foi atrás. Pôs o apelido de 'hora do Norte', e virou piada de corredor.",
     "reaction": "risadinha",
     "reason": "Lembra que todos riram da hora do Norte.",
     "source": "game/story/intermissoes/corporativo/mentoria.rpy:118",

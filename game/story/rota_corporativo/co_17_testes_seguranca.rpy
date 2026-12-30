@@ -307,7 +307,7 @@ label co_17_testes_seguranca:
     $ corp_foco("co_dev", 1.16)
     co_dev "Bora! Agora é a semana 8."
     $ corp_foco("co_qualidade", 1.10)
-    co_qualidade "Agora é descansar antes de sexta à noite. Janela de madrugada com sono é incidente esperando acontecer."
+    co_qualidade "Agora é descansar antes da sexta que vem. Eu não quero ninguém com sono numa janela de madrugada."
     if energia_cansaco():
         co_qualidade "[player_name], isso vale em dobro para você. Hoje, nada de ficar até tarde."
 

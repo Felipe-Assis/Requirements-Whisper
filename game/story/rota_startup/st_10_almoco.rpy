@@ -106,7 +106,7 @@ label st_10_almoco:
                 st_mentora "Gosto de almoçar com você, [player_name]. Você pergunta como quem quer mesmo saber a resposta."
             if get_friendship_point("st_qualidade") >= 4:
                 show st_qualidade sentada at st_lugar("direita")
-                st_qualidade "Quando tiver o teste com os calouros, guardo uma cadeira para você na sala de observação."
+                st_qualidade "No teste com o pessoal do primeiro ano, eu vou guardar uma cadeira pra você na sala de observação."
 
     $ advance_minutes(35)
 

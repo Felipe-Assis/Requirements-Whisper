@@ -109,13 +109,13 @@ label im_corporativo_mentoria_3:
     $ corp_foco(0.42, 1.12)
     co_legado "Hoje é causo com número. A [NOME_CO_QUALIDADE] disse que você gosta de número."
     co_legado "Lembra da rotina das 72 h? A que fecha sozinha chamado de senha sem resposta."
-    co_legado "Em 2014, na mesma migração dos acentos, o servidor novo veio no horário de Brasília. E a rotina passou a gravar o fechamento nesse horário."
+    co_legado "Em 2014, naquela migração dos acentos, o servidor novo veio no horário de Brasília. Eu desconfio que foi aí que a rotina passou a gravar o fechamento nesse horário."
     co_legado "Em Manaus, o relógio está uma hora atrás. O chamado abre às dez, no horário de lá. A rotina fecha 72 horas depois e grava onze, no horário daqui."
     co_legado "No relatório das filiais do Norte, chamado de senha leva 73 horas. Uma a mais que a regra. Sempre."
     "{i}Ele mostra uma folha com a coluna de tempo médio. Manaus: 73. Porto Velho: 73. Belém, que usa o horário de Brasília: 72.{/i}"
     show co_legado thinking at corp_pos(800, 0.62)
-    co_legado "Em 2015 a supervisora de Manaus ligou reclamando. Disse que a equipe dela parecia mais lenta, e não era."
-    co_legado "A gente olhou, entendeu e riu. Apelidou de 'hora do Norte'. Virou piada de corredor."
+    co_legado "Em 2015 a supervisora de Manaus ligou reclamando que a equipe dela parecia mais lenta, e não era. Depois ainda mandou o relatório por malote."
+    co_legado "A gente desconfiou do fuso, riu e não foi atrás. Pôs o apelido de 'hora do Norte', e virou piada de corredor."
     $ corp_foco(0.70, 1.12, t=3.2, desfoque=0)
     co_legado "E ninguém registrou. Nem um e-mail. Nem eu."
     co_legado "Bug que vira apelido nunca mais é consertado."
@@ -124,7 +124,7 @@ label im_corporativo_mentoria_3:
     co_legado "Não precisava consertar naquele dia. Ninguém morre de uma hora a mais num relatório."
     co_legado "Precisava escrever: o que acontece, desde quando, quem sofre com isso. E quem decide."
     co_legado "Aí alguém, um dia, com tempo e teste, decide. Sem registro, a decisão some junto com quem lembra."
-    "{i}No caderno, você abre três colunas: causa, impacto, dono. Na primeira linha: hora do Norte. Fuso gravado errado desde 2014. Relatório das filiais do Norte. Dono: a definir.{/i}"
+    "{i}No caderno, você abre três colunas: causa, impacto, dono. Na primeira linha: hora do Norte. Suspeita de fuso gravado errado desde 2014. Relatório das filiais do Norte. Dono: a definir.{/i}"
     $ corp_foco("co_legado", 1.16, t=2.0)
     co_legado "'A definir' já é melhor do que piada. Pelo menos alguém vai perguntar quem."
     if im_semana_atual == 4:

@@ -51,8 +51,8 @@ translate english scene_19_testes_seguranca_4fa433cf:
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:73
 translate english scene_19_testes_seguranca_91a8a086:
 
-    # developer_quality "Passou de 80%%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste."
-    developer_quality "Passou de 80%%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste."
+    # developer_quality "Passou de 80\%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste."
+    developer_quality "Passou de 80\%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:79
 translate english scene_19_testes_seguranca_b0adc981:
@@ -81,8 +81,8 @@ translate english scene_19_testes_seguranca_d606a842:
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:100
 translate english scene_19_testes_seguranca_ae69a02b:
 
-    # developer_quality "Deu [maturidade_percentual]%%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
-    developer_quality "Deu [maturidade_percentual]%%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
+    # developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
+    developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:125
 translate english scene_19_testes_seguranca_26108af3:

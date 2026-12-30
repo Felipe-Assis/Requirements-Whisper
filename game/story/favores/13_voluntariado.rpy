@@ -91,7 +91,7 @@ label favor_historia_voluntariado(etapa="preparar"):
             call screen favor_folha(_("Mural do sábado"), [(_("Manhã · realizada"), _("Cadernos, 10h–12h, com Aline e Rosa. A mesa foi guardada às 12h.")), (_("Tarde · sem data"), _("Os carimbos ficaram na caixa. A próxima data ainda está por combinar.")), (_("Você"), _("Ouviu o relato de Aline. Não esteve na oficina, e o mural não diz que esteve."))], origem=_("Aviso afixado depois do sábado"))
         $ favor_historia_pessoa("aline", "retorno_thinking", lugar=ALINE_MURAL)
         if favor_historia_valor("voluntariado", "mesa") == "comprida":
-            favor_aline "Nós três atrás da mesma tesoura. Era só um ter pedido pro outro, né?"
+            favor_aline "Ficamos nós duas atrás da mesma tesoura. Era só uma ter pedido pra outra, né?"
         else:
             favor_aline "Faltou cola de um lado. Alternamos os potes. Na próxima já sei o que separar."
         $ favor_historia_pessoa("aline", "retorno_positive", lugar=ALINE_MURAL)

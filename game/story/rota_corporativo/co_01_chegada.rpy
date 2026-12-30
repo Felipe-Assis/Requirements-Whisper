@@ -101,7 +101,7 @@ label co_01_chegada:
     with dissolve
     co_mentora "É para isso que existe o Projeto Compasso. Um módulo novo, construído ao lado do SGC."
     co_mentora "Quem abre chamado vai consultar pelo número e ver o estado, quem está atendendo e o que foi feito. Sem precisar ligar."
-    co_mentora "Temos oito semanas. A implantação vai ser numa janela de sábado, de madrugada, com a central fechada."
+    co_mentora "A gente tem oito semanas. A implantação vai ser numa janela de sábado, de madrugada, com a central mais vazia."
 
     show co_legado thinking at planos_posicao(center_zoom)
     with dissolve

@@ -140,7 +140,7 @@ label scene_17b_hoje:
     show doutora_2 portrait at retrato_remoto
     with dissolve
     "{i}A Dra. Nathalia continua na chamada.{/i}"
-    doutora_2 "(chamada) Tá, e hoje? Eu tenho grupo às cinco."
+    doutora_2 "(chamada) Tá, e hoje? Eu tenho o grupo de segunda, às cinco."
 
     menu (tipo="trabalho", questao="sa_ia_ok_hoje"):
         developer_ai "E aí, [player_name]? O que você diz para ela fazer hoje?"

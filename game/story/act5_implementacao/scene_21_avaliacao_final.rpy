@@ -92,7 +92,7 @@ label scene_21_avaliacao_final:
     with corte_com_gente
     $ cam25_foco(0.6, 0.38, 1.14, t=4.0)
     if _sa_avaliacao["status"] == "consistente":
-        doutora_1 "Na cópia demonstrada, o cadastro completo entrou e as recusas preservaram as fichas. A alternativa sem CPF seguiu o acordo."
+        doutora_1 "Na cópia que vocês mostraram, o cadastro completo entrou, e as recusas não mexeram nas outras fichas. E a ficha sem CPF está certa, eu mesma confirmo: nome, data de nascimento e nome da mãe bastam para abrir."
         doutora_2 "Os cinco casos estão registrados. Isso ajuda a revisar esse fluxo; os outros módulos têm seus próprios testes."
     elif _sa_avaliacao["status"] == "revisao":
         doutora_1 "Há uma falha crítica observada na cópia. Não vamos aprovar esse cadastro enquanto ela permanecer."

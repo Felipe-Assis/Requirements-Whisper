@@ -333,7 +333,7 @@ label joice_semana_4:
 label joice_semana_5:
     if im_local == "joice_casa":
         "{i}A chuva bate na janela da sala. [NOME_JOICE] acabou de chegar e deixa o guarda-chuva fechado perto da porta, longe dos tecidos.{/i}"
-        joice "Chegou antes da pior parte da chuva. Pode sentar; hoje o canto de criação vai ficar fechado por meia hora."
+        joice "A gente escapou da pior parte da chuva. Pode sentar, que hoje o canto de criação vai ficar fechado por meia hora."
     else:
         "{i}Uma chuva forte prende vocês no campus. Vocês puxam as cadeiras para longe da janela aberta e esperam o barulho diminuir.{/i}"
         joice "Bom. A previsão do tempo decidiu que hoje tem pausa."

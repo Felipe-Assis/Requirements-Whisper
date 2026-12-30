@@ -47,7 +47,7 @@ label joice_projeto_startup:
     show joice campus_neutral at g1_vem(430, 0.30, 380, 0.48)
     show st_mobile chegada at planos_posicao(right_zoom, x=690)
     with fade
-    "{i}Sexta, dez da manhã. [NOME_ST_QUALIDADE] está na sala de vidro com os calouros. [NOME_ST_MOBILE] ficou com a mesa comprida e com [NOME_JOICE], que olha os post-its como quem escolhe tecido.{/i}"
+    "{i}Sexta, dez da manhã. [NOME_ST_QUALIDADE] está na sala de vidro com estudantes do primeiro ano. [NOME_ST_MOBILE] ficou com a mesa comprida e com [NOME_JOICE], que olha os post-its como quem escolhe tecido.{/i}"
     st_mobile "Então você é a [NOME_JOICE]! Eu sou o [NOME_ST_MOBILE], faço o app no celular. Se travar, a culpa é minha."
     show joice campus_positive
     joice "Prazer. Eu faço roupa. Se apertar, a culpa é minha."

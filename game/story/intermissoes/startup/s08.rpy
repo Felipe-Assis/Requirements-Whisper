@@ -25,7 +25,7 @@ label im_startup_s8_conversar_st_mobile:
     show st_mobile neutral at planos_posicao(center_zoom)
     with dissolve
     st_mobile "Viu o número? Viu?"
-    st_mobile "Hoje três mil pessoas usaram um botão que eu fiz. Três mil, mano."
+    st_mobile "Já tem três mil pessoas cadastradas, e um botão ali fui eu que fiz. Três mil, mano!"
     if not st_d17_carga:
         show st_mobile thinking
         st_mobile "Tá, teve os vinte minutos de lista lenta. Ainda tô digerindo. Mas ninguém perdeu gasto, e isso eu não troco."
@@ -200,14 +200,14 @@ label im_startup_s8_ajudar_st_ceo:
     "{i}No fim do ensaio, a mentora da aceleradora levanta a mão de novo.{/i}"
     "{i}\"Dos estudantes que entraram há um mês, quantos ainda usam?\"{/i}"
     if pista_tem("st_p_retencao"):
-        st_ceo "No beta, cinquenta e sete por cento voltam toda semana. Quem entrou há um mês eu ainda preciso separar. Dos calouros de hoje eu te digo em trinta dias."
+        st_ceo "No beta, cinquenta e sete por cento voltam toda semana. Em trinta dias eram vinte e dois, mas isso é de todo mundo. De quem entrou depois do conserto eu ainda não sei, e dos calouros de hoje eu te digo em trinta dias."
         "{i}A mentora acena e baixa a mão.{/i}"
         st_ceo "Viu? Número primeiro. Treinei com o cronômetro, como a gente combinou."
     else:
         show st_ceo thinking
         st_ceo "Então, a gente teve a festa dos mil, depois os cadastros subiram muito, e hoje..."
         "{i}Você mostra o caderno com uma palavra escrita: \"número\". Ele para no meio da frase.{/i}"
-        st_ceo "No beta, cinquenta e sete por cento voltam toda semana. Só os de um mês atrás eu ainda não sei."
+        st_ceo "No beta, cinquenta e sete por cento voltam toda semana. De quem entrou depois do conserto eu ainda não sei."
         "{i}A mentora acena. Vinícius solta o ar devagar.{/i}"
         show st_ceo neutral
         st_ceo "Ela só pergunta isso, né? Sempre a mesma coisa. Então a resposta tem que estar pronta antes da pergunta."
@@ -235,7 +235,7 @@ label im_startup_s8_conversar_st_ceo:
     "{i}Você balança a cabeça.{/i}"
     show st_ceo neutral
     st_ceo "Não? Fica."
-    st_ceo "Ontem eu tinha doze slides. Hoje tenho oito. Cada slide cortado me deixou mais calmo."
+    st_ceo "De doze slides a gente já tinha ido pra oito. Cada um que eu cortei me deixou mais calmo."
     st_ceo "É verdade, então não precisa enfeitar. A Tainá vive dizendo isso da Bia. Acho que vale pra mim também."
     st_ceo "Amanhã, quarto da fila. Minha mãe na primeira fila, filmando na vertical. Tô pronto. Tô pronto, né?"
     hide st_ceo

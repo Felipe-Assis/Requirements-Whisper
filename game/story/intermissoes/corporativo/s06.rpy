@@ -208,7 +208,7 @@ label im_corporativo_s6_conversar_co_legado:
     show co_legado neutral at corp_pos(800, 0.62)
     with dissolve
     $ corp_foco(0.44, 1.12)
-    co_legado "Achei. A reclamação da supervisora de Manaus. Ela circulou o número e mandou por malote."
+    co_legado "Achei! É a reclamação da supervisora de Manaus. Primeiro ela ligou, depois circulou o número e mandou por malote."
     co_legado "Esse tempo todo a gente desconfiando. Bastou um teste com nome decente."
     show co_legado thinking at corp_pos(800, 0.62)
     co_legado "E por falar em nome decente. Trocou o nome do teste_fechamento_2?"

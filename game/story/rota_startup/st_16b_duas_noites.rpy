@@ -16,7 +16,7 @@ label st_16b_duas_noites:
     $ cam25_corta()
     scene bg startup_coworking_manha
     with fade
-    "{i}Sexta-feira, duas da tarde. A cadeira da Lorena está vazia: ela foi para a universidade, fazer com os calouros o teste da tarde.{/i}"
+    "{i}Sexta-feira, duas da tarde. A cadeira da Lorena está vazia: ela foi para a universidade, fazer com estudantes do primeiro ano o teste da tarde.{/i}"
     show st_ceo notebook at st_lugar("corredor")
     with dissolve
     $ cam25_foco(0.34, 0.34, 1.10, t=2.2)
@@ -46,7 +46,7 @@ label st_16b_duas_noites:
     show st_mobile sentado at st_lugar("digitando")
     show st_ceo notebook at st_lugar("atras")
     with dissolve
-    st_ceo "E você, [player_name]? Se recebesse bolsa, ia usar?"
+    st_ceo "E você, com a sua bolsa do estágio, ia usar?"
     menu (tipo="conversa"):
         "Vinícius vira a tela para você."
         "Ia, sim. Eu também ficaria abrindo o banco toda hora":

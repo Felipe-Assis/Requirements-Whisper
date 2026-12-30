@@ -72,8 +72,8 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
             favor_dora "Já falei com as outras autoras. Quando sua mãe chegar, eu ponho as três juntas e aviso lá na entrada."
         elif _return == "historia":
             $ cam25_foco(0.62, 0.30, 1.14, t=2.0)
-            favor_iara "De manhã fotografei a cortina. À tarde, a sombra. À noite, descobri meu reflexo nas três."
-            "Visitante" "Então tem quatro coisas mudando."
+            favor_iara "De manhã eu fotografei a cortina, e de tarde, a sombra. Aí de noite, com o vidro fechado, apareceu o meu reflexo!"
+            "Visitante" "Então são três coisas mudando na mesma janela."
             "{i}Uma visitante fica para perguntar; a outra segue. Iara olha as imagens de novo.{/i}"
         else:
             $ cam25_foco(0.62, 0.30, 1.14, t=2.0)

@@ -98,7 +98,7 @@ label im_startup_s6_conversar_st_techlead:
     "{i}Ele aponta para um post-it amarelo colado na tampa do notebook: “21h”.{/i}"
     show st_techlead thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.36, 1.07, t=5.0)
-    st_techlead "Não publico na sexta e não fico depois das nove. As duas regras nasceram na mesma noite."
+    st_techlead "Eu não publico na sexta, não publico tudo junto e não fico depois das nove. As três regras nasceram na mesma noite."
     st_techlead "Aquela sexta de 2009. Publiquei às seis da tarde, caiu às sete, e eu fiquei até de madrugada consertando sozinho. Tentando corrigir, fiz mais estrago ainda."
     show st_techlead neutral at planos_posicao(right_zoom)
     st_techlead "Cabeça cansada não conserta nada. Só cria trabalho para a cabeça descansada do dia seguinte."
@@ -146,7 +146,7 @@ label im_startup_s6_conversar_st_estudante:
     st_npc_rayane "Salário não. Mas o pão de queijo daqui conta como benefício."
     show st_estudante neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.75, 0.36, 1.09, t=3.0)
-    st_estudante "Sexta tem teste do clube, com os calouros. Tipo assim: tem cadeira pra você, se quiser vir."
+    st_estudante "Sexta tem teste do clube, com o pessoal do primeiro ano. Tipo assim: tem cadeira pra você, se quiser vir."
     hide st_estudante
     with dissolve
     $ cam25_sai(1.4)
@@ -217,8 +217,8 @@ label im_startup_s6_conversar_st_mentora:
 label im_startup_s6_conversar_st_qualidade:
     show st_qualidade neutral at planos_posicao(right_zoom)
     with dissolve
-    st_qualidade "Oxe, senta aqui. Tô juntando as anotações do teste com os calouros."
-    "{i}No tablet, cinco colunas, uma por calouro, e uma anotação repetida em quatro delas.{/i}"
+    st_qualidade "Oxe, senta aqui. Tô juntando as anotações do teste com o pessoal do primeiro ano."
+    "{i}No tablet, cinco colunas, uma por estudante, e uma anotação repetida em quatro delas.{/i}"
     show st_qualidade thinking at planos_posicao(right_zoom)
     st_qualidade "Primeiro, a tarefa: “lance o almoço de hoje”. Segundo, o que aconteceu: quatro de cinco foram no “+” e procuraram onde botar o dinheiro que entrou."
     st_qualidade "Eles acharam que o “+” era para adicionar dinheiro. Não gasto. Dinheiro."

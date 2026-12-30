@@ -90,13 +90,13 @@ label st_07_social:
     st_qualidade "E vocês, vão descansar no fim de semana? Startup tem esse costume ruim de achar que sábado é dia útil."
     st_mobile "Sábado tem partida online. Isso conta como descanso, né?"
     st_qualidade "Depende de quanto você grita no microfone."
-    st_qualidade "Ah, mês que vem eu faço um teste de usabilidade com calouros. Cinco estudantes usando o app na minha frente, sem eu ajudar."
+    st_qualidade "Ah, e mês que vem eu vou fazer um teste de usabilidade com o pessoal do primeiro ano. São cinco estudantes usando o app na minha frente, e eu sem poder ajudar!"
     st_mobile "E sábado, a partida. Tem vaga no time, [player_name]."
 
     menu (tipo="conversa"):
         "Os dois esperam sua resposta."
 
-        "Topo assistir ao teste de usabilidade com os calouros.":
+        "Topo assistir ao teste de usabilidade com o pessoal do primeiro ano.":
             $ add_friendship_point("st_qualidade", 1)
             show st_qualidade sentada at st_lugar("direita")
             st_qualidade "Oba! Só tem uma regra: a gente não ajuda. Nem um dedinho apontando. O silêncio dói, mas ensina."
