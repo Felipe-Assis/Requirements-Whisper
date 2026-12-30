@@ -24,6 +24,12 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Papel do GranaGo (1G e 1D).** O commit `7f14f04d` entra pela branch da 1D; não aplicar duas vezes.
 - [ ] **Objetos pequenos (1H, depois do voto).** PNGs e posições em `provas/1h`; ligar só no trecho escolhido, na camada `frente`. A faixa da feira está sem letras: conferir se a cena deveria pôr o texto.
 
+- [ ] **Pausa dramática (1B, para a 1A).** Em `movimento_ambientes.rpy`, somar a `RW_MOVIMENTO_TELAS`: `chat_with_backend`, `escrita_input`, `escrita_revisao`, `escrita_exemplo`, `planejamento_quadro`, `aprendizagem_oficina_orientacao` e `glossario_termo`. Em `rostos_vivos.rpy`, `trocas()` devolve `[], None` com `rw_pausa`. Em `hud_faixa.rpy`, `hud_avisos_esperam()` também segura os avisos com `rw_pausa`.
+- [ ] **Pausa do incidente (1B, para a 1C).** `$ rw_pausa_comeca()` antes da fala e `$ rw_pausa_termina()` depois, em `co_16b_incidente.rpy`, com as pessoas já em cena.
+- [ ] **Palavras tocáveis (1B, para a 1C).** `deploy` e `ci` na fala do Lucas em `scene_3_reuniao_inicial.rpy`; `sprint`, `homologacao` e `carga_tabagica` na folha da wiki de `intermissoes/saude/s01.rpy`. Manter o ID da tradução.
+- [ ] **Palavras guardadas (1B, para a 2B).** `use glossario_palavras(tam)` na aba Registros.
+- [ ] **"Limpar motivo" (1B, para a 1D).** Em `oficina_farol.rpy`, `selected False` no botão, que hoje parece escolhido com o campo vazio.
+
 ## Chuva e horários
 
 - [ ] **1A, arte:** `bg transito_noite` é pintado com chuva e aparece em sextas secas. Fazer a versão seca.
