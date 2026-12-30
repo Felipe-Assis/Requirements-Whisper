@@ -390,7 +390,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | na main | `b277d0ae`, `2175f853`, junção `95f8aa4c` | lint e quatro suítes na junção; oito na branch | encaixes para 2A, 2B e 3A em `provas/1d/relatorio.md` |
 | 1E | luz, sombra e nitidez na main | luz `dd0279c4`, junção `08c9d999`; sombra e nitidez `2b269d3f`, junção `ed7f800f` | lint e quatro suítes na junção; duas revisões Opus | conferir na web e em celular |
-| 1F | pronta e revisada pelo Opus | `020daf47` | `evo_emotes` 28, `evo_emotes_encaixe`, `emotes_personagens` 27 | aplicar os textos da 1C por ID; três do celular com a 2A |
+| 1F | na main em `f68c5800` | `0bfb1a8f` | sete suítes na junção (`provas/1f-d/junta`), 0 falhas | três sinais do celular: aplicar `provas/1f-d/encaixe-testes.patch` depois da 2A |
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
 | 1H | na main | `da8d853b`, `aa9bf57c`, junção `db9db138` | lint e quatro suítes na junção; onze pranchas aceitas | — |
 | Fonte (D14) | aprovada: A no jogo e nas bancadas, opção 1 no celular e no notebook, DejaVu no SGC | `d37ea6ac` e `872eaf5b` (páginas) | páginas conferidas em 1500 e 390 px | troca depois de 2A, 2B, 2D e 2E na main e antes das imagens do guia |
