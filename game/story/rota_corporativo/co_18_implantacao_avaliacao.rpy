@@ -388,7 +388,7 @@ label co_18_foto:
             hide co_mentora
             hide co_dev
             with dissolve
-            show co_dev corrida at foto_vem(1330, 1072, 0.60)
+            show co_dev corrida at foto_vem(1330, 1115, 0.60)
             "{i}[NOME_CO_DEV] apoia o celular no canteiro, aciona o disparo e corre. O capuz chega um pouco depois dele.{/i}"
             hide co_dev
             with dissolve
