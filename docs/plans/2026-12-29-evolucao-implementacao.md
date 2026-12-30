@@ -394,7 +394,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
 | 1H | pronta em onze cenas | `da8d853b` | lint, 90 casos, onze chamadas conferidas sobre a 1C, onze pranchas aceitas pela coordenação | aplicar o patch com a 1C |
 | Fonte (D14) | estudo em andamento | | | página para o dono votar; Opus nas telas, personas às cegas, Astra como segunda opinião |
-| 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
+| 1I | na main, ainda desligada | b2bcc4a9 | Astra Medium, junto com os dois patches | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
 | Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
 | Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
 | 2A | peças comuns na main; Papo, Contatos e troca do botão em andamento | `b133a3d4`, junção `6e1659d9` | lint e seis suítes | revisão Astra da frente inteira |
