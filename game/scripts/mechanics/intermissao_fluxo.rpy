@@ -244,10 +244,11 @@ label im_ponto_parada(semana):
     if semana == 7 and rede_convite is None:
         # Antes do resumo, para o registro novo aparecer nele.
         call rede_convite_semana7 from _rede_convite_semana7
+    # Antes da agenda: ela já passa para a semana seguinte, e a mensagem é desta.
+    $ im_gancho_entregar(semana)
     call agenda_planejar_proxima(semana + 1) from _agenda_proxima_semana
     $ renpy.dynamic("im_parada_novos")
     $ im_parada_novos = im_parada_preparar(semana)
-    $ im_gancho_entregar(semana)
     $ autosave_solicitar(_("Semana {n} concluída").format(n=semana))
     call screen im_parada(semana, im_parada_novos)
     $ renpy.dynamic("im_proxima_cena")
