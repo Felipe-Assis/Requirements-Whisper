@@ -57,7 +57,7 @@ Percorri por programa todos os favores, em todas as ordens possíveis de etapas,
 - Um caso cobrava a regra antiga, em que a resposta chegava mesmo com a pessoa indisponível. A regra atual, já conferida por `evo_conversas`, guarda a resposta e entrega uma vez quando a pessoa volta. O caso passou a cobrar isso.
 - `test_world_routine`: os dois casos de luz do mapa quebravam por minha causa e foram acertados.
 - O autopiloto decide em `teste_animado_tela`, como pedia o encaixe da 1D. O caso cobre primeira, última e sorteada.
-- Depois de juntar a main de 30/12 à noite, rodei os 76 arquivos. Restam dois com falha, já distribuídos: `test_identidades_ui` (contraste dos botões, 1B) e `test_tampos` (Encaixe; aqui para porque falta o `cv2`).
+- Depois de juntar a main de 30/12 à noite, rodei os 76 arquivos. Só `test_identidades_ui` falha (contraste dos botões, 1B). `test_tampos` não roda no Python que usei, que não tem `cv2`.
 - Sete testes leem `docs/arte`, `docs/catalogo` ou `docs/validacao`, que este worktree não traz. Passaram numa cópia completa em X:.
 - De `test_full_catalog` rodei 24 casos, que passaram. Não rodei a classe `CurrentCheckoutTests`, que exige um checkout inteiro; a coordenação já a rodou na main. `test_build_itch_web` se pula sozinho sem o FFMPEG.
 
@@ -115,6 +115,16 @@ Semana sem resposta na história mostra só "Fim da semana N" e os botões.
 
 ## Verificação final
 
-SUITES_FINAL
+Numa cópia limpa, pela fila, com até 20 minutos por suíte.
+
+- Com a main até `b6c733f5`: lint limpo; `evo_celular` 107, em duas cópias; `favores`, `chat_contextual`, `evo_conversas` e `mapa_presenca`.
+- Com a main até `efafcc08`, sem falhas: `dispositivos` 10, `contatos_completos` 45, `chat_roteiro` 13, `chat_contextual` 9, `chat_presenca` 4, `celular_feedback` 9, `evo_conversas` 7, `mapa_convites` 13, `mapa_presenca` 19, `favores` 7, `agenda_semanal` 61, `intermissoes` 47, `tutorial_guiado` 9, `evo_retomada` 13, `dispositivos_capturas` 27, `evo_telas` 8, `mundo_rotina` 26, `teste_animado` 16 e `inspecao` 27. A junção seguinte não mudou código do celular.
+- Antes dela, também `autosave_marcos` 4, `namoro` 33, `evo_apps` 7 e `evo_lugar_titulo` 17.
+- Não roda: `temas_restantes_save` pede um save da versão `80b1ce68`, que não existe aqui.
+- Não rodei o autopiloto pelas rotas inteiras; o encaixe dele foi conferido pelo teste em Python.
+
+**Em aberto:** em duas rodadas de `evo_celular`, alguns casos seguidos pararam porque o clique do teste não fez efeito: quatro de `fim_da_semana` numa, e `arrumar_com_mouse` e `papel_de_parede_e_save` na outra. Os mesmos casos passaram nas outras rodadas, e o caso só de teclado entre os dois últimos passou. Não achei a causa. Suspeito da janela do teste perder o mouse com a máquina em uso, mas não confirmei.
+
+`evo_conversas` e o teste da luz usavam o mesmo nome, `evo_grupo`, e o primeiro falhava ao salvar. Dei outro nome no teste da conversa.
 
 Também mexi, fora da lista reservada, em `agenda_semanal.rpy` (tela), que recebeu o parâmetro opcional `voltar`.
