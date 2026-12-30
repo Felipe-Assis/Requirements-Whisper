@@ -42,7 +42,7 @@ label st_15_gestao:
     show st_mentora thinking at st_lugar("quadro")
     show st_qualidade neutral at st_lugar("mesa")
     with dissolve
-    $ cam25_foco(0.66, 0.36, 1.10, t=2.0)
+    $ cam25_foco(0.50, 0.53, 1.05, t=2.0)  # borda da mesa, como na st_02
     st_qualidade "Primeiro, os quatro pedidos. Segundo, de onde veio cada um. Tem coisa que veio da Bia e das avaliações, e tem coisa que veio de reunião."
     hide st_mentora
     hide st_qualidade
@@ -103,7 +103,7 @@ label .feedback_plano:
     with None
     show st_mobile thinking at st_lugar("mesa")
     with dissolve
-    $ cam25_foco(0.30, 0.40, 1.10, t=3.0)
+    $ cam25_foco(0.30, 0.53, 1.05, t=3.0)
     st_mentora "Plano fechado. Agora a parte que ninguém gosta: o que pode dar errado nessas três semanas."
     st_mobile "Pô, dá pra fazer uma lista de cem coisas."
     st_mentora "Por isso mesmo. [player_name], como a gente trata os riscos?"

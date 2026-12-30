@@ -120,11 +120,15 @@ label st_09_historias:
     st_mobile "Aproveitei o domingo e fiz um protótipo rapidinho da confirmação. Olha só."
 
     $ cam25_corta()
-    show expression "images/artifacts/st_app_gastos.png" as st_prototipo at artefato_tela
+    hide st_mentora
+    hide st_mobile
+    show expression "images/artifacts/st_app_gastos.png" as st_prototipo at corp_artefato zorder 45
     with dissolve
     "{i}Na tela da esquerda, a lista de outubro: total de R$ 100, o almoço de R$ 20, o bandejão, o ônibus, o café.{/i}"
     "{i}Na da direita, a mesma lista escurecida e uma caixa no meio: \"Excluir Almoço, R$ 20,00?\". Dois botões: Cancelar e Excluir.{/i}"
     hide st_prototipo
+    show st_mentora neutral at st_lugar("atras")
+    show st_mobile sentado at st_lugar("digitando")
     with dissolve
 
     st_mentora "Ficou ótimo, Davi. Vou mandar um print para a Bia junto com o critério. Quem usa é quem confirma."
