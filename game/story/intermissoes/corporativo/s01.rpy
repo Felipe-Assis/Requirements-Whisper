@@ -13,13 +13,13 @@ label im_corporativo_abertura_1:
     show co_mentora neutral at corp_pos(660, 0.68)
     with dissolve
     co_mentora "Sexta à tarde a torre fica mais calma. Até as cinco, o tempo é seu."
-    co_mentora "Vamos por partes. No mapa, cada lugar mostra quem está lá e o que dá para fazer. Cada ação diz quanto tempo custa."
+    co_mentora "Vamos por partes. No mapa você vê quem está em cada lugar, o que dá para fazer lá e quanto tempo leva."
     show co_mentora thinking at corp_pos(660, 0.68)
-    co_mentora "Não cabe tudo. Escolher o que fica de fora também é planejamento. Você vai ver isso de novo no projeto."
+    co_mentora "Não vai caber tudo, então você escolhe o que fica de fora. No projeto vai ser igualzinho."
     co_mentora "No mapa, a energia aparece ao lado do relógio. Ajudar e estudar cansam. Descansar recupera."
     show co_mentora neutral at corp_pos(660, 0.68)
-    co_mentora "Se você observar alguém usando o sistema de verdade, pode sair com uma pista. Ela volta numa conversa mais adiante."
-    co_mentora "E nada aqui é obrigatório para aprender. O que o projeto precisa acontece no trabalho. Aqui é o seu tempo."
+    co_mentora "E se você parar para ver alguém usando o sistema no dia a dia, pode sair de lá com uma pista. Ela vai servir numa conversa mais para a frente."
+    co_mentora "Nada disso é obrigatório. O que você precisar aprender para o projeto a gente vê trabalhando."
     co_mentora "Eu vou descer para o café do térreo. Se quiser companhia, já sabe onde me achar."
     hide co_mentora
     with dissolve
@@ -36,10 +36,10 @@ label im_corporativo_s1_conversar_co_dev:
     with dissolve
     $ corp_foco(0.62, 1.14)
     "{i}[NOME_CO_DEV] está de fone, com três abas abertas sobre inteligência artificial para prever pico de chamados. O notebook prateado tem mais adesivo do que tampa.{/i}"
-    co_dev "Bora! Senta aí. Se o [NOME_CO_LEGADO] perguntar, eu estava lendo documentação do Oracle."
-    co_dev "Olha esse aqui: um modelo que tenta adivinhar a fila da central de manhã. Ia ser lindo. Ia ser inútil, provavelmente, mas lindo."
+    co_dev "Bora, senta aí! Se o [NOME_CO_LEGADO] perguntar, eu tava lendo documentação do Oracle."
+    co_dev "Olha esse aqui: é um modelo que tenta adivinhar a fila da central de manhã. Ia ser lindo! Inútil, provavelmente, mas lindo."
     "{i}Ele mostra os adesivos um por um: um foguete, um pato de borracha e um \"funciona na minha máquina\" meio descascado.{/i}"
-    co_dev "O pato é para explicar o código em voz alta. Às vezes ele acha o bug antes de mim."
+    co_dev "O pato é pra eu explicar o código em voz alta. Às vezes ele acha o bug antes de mim."
     show co_dev mesa_thinking at corp_mesa(1215, 225, 0.33)
     $ corp_foco(0.30, 1.14, t=3.2, desfoque=0)
     co_dev "Sinceridade? Num fim de semana bem dormido, eu reescrevia o SGC inteiro."
@@ -48,7 +48,7 @@ label im_corporativo_s1_conversar_co_dev:
     co_dev "E aí, o que você achou da Tia Neide? Pode falar a verdade."
     "\"Barulhenta\", você responde. \"E gelada.\""
     $ corp_foco("co_dev", 1.18, t=2.0)
-    co_dev "Barulhenta, gelada e segurando dezesseis anos de chamado. Respeito. Um pouco de medo, mas respeito."
+    co_dev "Barulhenta, gelada e segurando dezesseis anos de chamado! Eu tenho respeito. Um pouco de medo também, mas respeito."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -60,29 +60,29 @@ label im_corporativo_s1_ajudar_co_dev:
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     with dissolve
     $ corp_foco(0.52, 1.14)
-    co_dev "Sua máquina nova chegou? Então hoje a gente monta o ambiente. Em pair: eu digito, você pergunta."
+    co_dev "Sua máquina nova chegou, né? Então bora montar o ambiente. A gente faz em pair: eu digito e você pergunta."
     "{i}Vocês puxam duas cadeiras para a mesa dele. A caixa do notebook ainda tem cheiro de plástico.{/i}"
-    co_dev "Primeiro o acesso ao repositório. Depois o banco de teste. Depois a parte divertida."
+    co_dev "Primeiro o acesso ao repositório, depois o banco de teste, e aí vem a parte divertida."
     "{i}Ele abre duas pastas lado a lado. Uma se chama farol: arquivos novos, nomes claros e uma pasta de testes cheia.{/i}"
-    co_dev "Esse é o Compasso. Tudo com teste. Se alguém quebrar alguma coisa, a tela fica vermelha antes do café esfriar."
+    co_dev "Esse é o Compasso, tudo com teste. Se alguém quebra alguma coisa, a tela fica vermelha antes do café esfriar."
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
     "{i}A outra pasta se chama sgc-ponte. Tem arquivos com nomes como ajuste_final_2.sql e ajuste_final_2_agora_vai.sql.{/i}"
-    co_dev "E aqui mora o mistério. É o código que conversa com o SGC. Quem escreveu metade disso já saiu da empresa."
+    co_dev "Já aqui é que mora o mistério. É o código que conversa com o SGC, e quem escreveu metade disso já saiu da empresa."
     "{i}Você lê os passos da instalação em voz alta, um por um, e pergunta o que cada um faz.{/i}"
-    co_dev "Esse configura o acesso ao banco de teste. Esse baixa as dependências. Esse..."
+    co_dev "Esse configura o acesso ao banco de teste, esse outro baixa as dependências, e esse..."
     "{i}No quinto passo, a instalação para com um erro vermelho. Falta uma variável de ambiente que não aparece em lugar nenhum da lista.{/i}"
     "{i}Você pergunta de onde ela vem.{/i}"
     $ corp_foco("co_dev", 1.22, t=2.4, desfoque=4.0)
-    co_dev "Peraí. Ela vem... de um arquivo que eu criei na minha máquina em março. E nunca anotei no wiki."
+    co_dev "Peraí. Ela vem... Ih, ela vem de um arquivo que eu criei na minha máquina em março e nunca anotei no wiki!"
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
-    co_dev "Ou seja: todo mundo que chegou depois de mim passou uma tarde travado nisso. E ninguém reclamou."
-    co_dev "Ou reclamaram baixinho. Pior ainda."
+    co_dev "Então todo mundo que chegou depois de mim passou uma tarde travado aqui, e ninguém reclamou."
+    co_dev "Ou reclamaram baixinho, que é pior ainda."
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     "{i}Ele abre o wiki da equipe e acrescenta o passo que faltava, com um exemplo e o nome do arquivo.{/i}"
-    co_dev "Pronto. Agora existe. Se não está registrado, não aconteceu, como diz a [NOME_CO_QUALIDADE]."
+    co_dev "Pronto, tá no wiki. Se não está registrado, não aconteceu, como diz a [NOME_CO_QUALIDADE]."
     "{i}No fim da tarde, o Compasso roda na sua máquina pela primeira vez. Na tela de consulta, só tem um chamado de exemplo.{/i}"
-    co_dev "Pair é isso: um digita, o outro pergunta. Quem pergunta acha os bugs."
-    co_dev "Valeu, sério. Você me poupou de explicar esse erro para a próxima pessoa que chegar."
+    co_dev "Viu por que eu prefiro pair? Eu digitando não ia reparar nisso nunca, e você achou só de perguntar."
+    co_dev "Valeu, sério! Agora eu não preciso explicar esse erro pra próxima pessoa que chegar."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -101,11 +101,11 @@ label im_corporativo_s1_conversar_co_supervisora:
     $ cam25_sai(1.6)
     co_supervisora "Me avisaram que vem gente da TI conversar comigo na quarta."
     show co_supervisora thinking at corp_pos(790, 0.62)
-    co_supervisora "Meu tempo médio de atendimento está em seis minutos e quarenta. Cada minuto a mais vira fila às nove da manhã."
-    co_supervisora "Então um pedido: traz pergunta boa. Já veio muita gente aqui com tela pronta perguntando se a gente gostou."
+    co_supervisora "Meu tempo médio de atendimento tá em seis minutos e quarenta. Cada minuto a mais vira fila às nove da manhã."
+    co_supervisora "Então eu só te peço uma coisa: traz pergunta boa. Já veio muita gente aqui com a tela pronta, perguntando se a gente gostou."
     show co_supervisora neutral at corp_pos(790, 0.62)
     $ corp_foco("co_supervisora", 1.18, t=1.8)
-    co_supervisora "Quarta a gente conversa direito. Traz pergunta, não traz solução pronta."
+    co_supervisora "Quarta a gente conversa direito. Traz pergunta, e a solução pronta você deixa em casa, hein?"
     "{i}Um atendente levanta a mão do outro lado da fileira. Ela já está andando antes de terminar a frase.{/i}"
     hide co_supervisora
     with dissolve
@@ -116,12 +116,12 @@ label im_corporativo_s1_observar_central:
     show co_supervisora neutral at corp_pos(870, 0.58)
     with dissolve
     "{i}Você pede para ver como é o atendimento de perto. A supervisora da central olha o crachá provisório e pensa um segundo.{/i}"
-    co_supervisora "Pode. Senta do lado do Paulo e não toca em nada. Ele está na fila de cobrança hoje."
-    co_supervisora "E nada de nome de ninguém no seu caderno. Nem dele, nem de quem liga."
+    co_supervisora "Pode, mas senta do lado do Paulo e não toca em nada. Hoje ele tá na fila de cobrança."
+    co_supervisora "E não quero nome de ninguém no seu caderno, nem o dele nem o de quem liga."
     hide co_supervisora
     with dissolve
     $ corp_plano("central_atendimento_baia")
-    show co_paulo baia at corp_tela
+    show co_paulo baia at corp_tela zorder 41
     with corte_de_plano
     $ cam25_foco(0.62, y=0.40, z=1.10, t=6.0)
     "{i}Paulo é jovem, fala rápido e tem um post-it amarelo colado na borda do monitor. Ele aponta uma cadeira com o queixo e já atende.{/i}"
@@ -144,7 +144,7 @@ label im_corporativo_s1_observar_central:
     with dissolve
     $ cam25_sai()
     "{i}Na saída, a supervisora passa por você com uma prancheta.{/i}"
-    co_supervisora "Viu o post-it? Ele faz isso há meses. Eu nunca perguntei o total."
+    co_supervisora "Viu o post-it? Faz meses que ele marca isso, e eu nunca perguntei quanto dava."
     if energia_cansaco():
         "{i}Você sai com o caderno cheio e os ouvidos zumbindo de tanto telefone. Observar também cansa.{/i}"
     else:
@@ -163,20 +163,20 @@ label im_corporativo_s1_conversar_co_mentora:
     with dissolve
     $ corp_foco(0.52, 1.12)
     "{i}[NOME_CO_MENTORA] está numa mesinha perto da porta giratória, com um café coado e o caderno vinho fechado ao lado.{/i}"
-    co_mentora "Senta. Primeira semana inteira. O que ficou de dúvida?"
+    co_mentora "Senta aqui. Você sobreviveu à primeira semana! O que ficou de dúvida?"
     "{i}Você fala do chamado 48213, resolvido sem uma linha escrita.{/i}"
     show co_mentora thinking at corp_pos(1010, 0.58)
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
     co_mentora "E por que você acha que ninguém escreveu?"
     "{i}Você arrisca: preguiça? Pressa?{/i}"
-    co_mentora "Pode ser. Pode ser outra coisa. Vamos por partes. Primeiro, o que você viu. Depois, o que você acha."
+    co_mentora "Pode ser, e pode ser outra coisa. Vamos por partes: primeiro você me diz o que viu, depois o que acha."
     show co_mentora neutral at corp_pos(1010, 0.58)
     $ corp_foco("co_mentora", 1.16, t=2.0)
-    co_mentora "Estou separando uns chamados reais para a gente ler junto na segunda. Sem dados pessoais, claro."
+    co_mentora "Estou separando uns chamados de verdade para a gente ler na segunda. Sem dado pessoal, claro."
     $ cam25_sai()
     call objeto_emprestimo_caneta("co_mentora") from _objeto_caneta_corporativo
     "{i}Ela abre o caderno vinho e anota o número do chamado que você mencionou.{/i}"
-    co_mentora "Se quiser adiantar alguma coisa, tem uma apostila velha de ITIL lá no arquivo. As anotações a lápis na margem valem mais do que o texto."
+    co_mentora "Se quiser adiantar alguma coisa, tem uma apostila velha de ITIL lá no arquivo. O melhor dela são as anotações a lápis na margem."
     co_mentora "Mas é sexta. Não precisa adiantar nada."
     $ cam25_sai()
     call objeto_devolver_caneta("co_mentora") from _objeto_caneta_corporativo_volta
@@ -216,15 +216,15 @@ label im_corporativo_s1_conversar_co_legado:
     with dissolve
     $ corp_foco(0.34, 1.14)
     "{i}No subsolo, [NOME_CO_LEGADO] está de joelhos diante de uma estante, tirando e devolvendo caixas-arquivo.{/i}"
-    co_legado "[player_name]! Me ajuda com os olhos. Uma caixa de CDs com a etiqueta \"Renova 2016\"."
-    co_legado "É o que sobrou da reescrita cancelada. Código, atas, apresentação bonita. Tudo em CD, que em 2016 já era coisa de museu."
+    co_legado "Chegou em boa hora, me empresta os seus olhos. Estou atrás de uma caixa de CDs com a etiqueta \"Renova 2016\"."
+    co_legado "É o que sobrou da reescrita cancelada: código, ata, apresentação bonita. Tudo em CD, que em 2016 já era coisa de museu."
     "{i}Vocês procuram por uns dez minutos. Nada.{/i}"
     show co_legado neutral at corp_pos(560, 0.62)
     $ corp_foco("co_legado", 1.22, t=2.4, desfoque=4.0)
-    co_legado "Talvez seja melhor assim. Tem coisa que a gente procura mais por saudade do que por necessidade."
+    co_legado "Deixa para lá. Nem sei o que eu ia fazer com ela. Acho que era saudade."
     "{i}Você aproveita e pergunta por que o servidor se chama Tia Neide.{/i}"
-    co_legado "Essa história só com crachá definitivo. Regra é regra."
-    co_legado "Isso aí tem história. E caixa perdida também é história."
+    co_legado "Ah, essa história é só com crachá definitivo. Regra é regra."
+    co_legado "Isso aí tem história. A caixa sumida também, pelo jeito."
     hide co_legado
     with dissolve
     $ cam25_sai()

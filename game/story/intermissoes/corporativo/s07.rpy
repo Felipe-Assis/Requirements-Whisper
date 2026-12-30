@@ -16,13 +16,13 @@ label im_corporativo_abertura_7:
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem."
+        co_mentora "O CAB já aprovou. Pode sentar, que hoje ninguém vai te cobrar mais nada."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
         show co_mentora neutral at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo."
+        co_mentora "A aprovação já está no quadro. O tempo hoje é curto, e eu gastaria um pedaço dele descansando."
         hide co_mentora
         with dissolve
     return
@@ -36,25 +36,25 @@ label im_corporativo_s7_conversar_co_dev:
     with dissolve
     $ corp_foco(0.52, 1.16)
     "{i}[NOME_CO_DEV] tem dois gráficos abertos e o fone no pescoço. Numa das telas, uma curva sobe e fica reta.{/i}"
-    co_dev "Teste de carga de madrugada. Mil e quinhentos usuários, igual ao pico das nove."
-    co_dev "2,4 segundos no percentil 95. Passou com folga."
+    co_dev "O teste de carga rodou de madrugada, com mil e quinhentos usuários, igual ao pico das nove."
+    co_dev "Deu 2,4 segundos no percentil 95. Passou com folga."
     $ corp_foco(0.30, 1.16, t=3.2, desfoque=0)
     "{i}Ele não parece aliviado. Rola a tela até o script da carga do histórico e fica olhando.{/i}"
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
-    co_dev "Esse aqui é meu. Duzentas mil descrições. Se der ruim no sábado, é o meu nome no histórico do arquivo."
+    co_dev "Já esse aqui é meu. São duzentas mil descrições, e se der ruim no sábado, é o meu nome que tá no histórico do arquivo."
     $ corp_foco("co_dev", 1.20, t=2.0)
-    co_dev "Passou no teste e mesmo assim eu sonhei com acento quebrado."
+    co_dev "Passou no teste, e mesmo assim eu sonhei com acento quebrado!"
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     if co_senha_relato == "historia":
-        co_dev "Pelo menos a senha de 2012 virou história com começo, meio e fim. O [NOME_CO_LEGADO] contando foi melhor que qualquer log."
+        co_dev "Pelo menos a senha de 2012 já virou história. E o [NOME_CO_LEGADO] contando foi melhor que qualquer log."
     elif co_senha_relato == "grupo":
-        co_dev "E depois da senha de 2012 eu leio cada linha do repositório com lupa. Ainda bem que a [NOME_CO_QUALIDADE] segurou aquele post a tempo."
+        co_dev "E depois da senha de 2012 eu leio cada linha do repositório com lupa. Ainda bem que a [NOME_CO_QUALIDADE] segurou aquele post a tempo!"
     else:
-        co_dev "Pelo menos a gente trocou a senha de 2012. A nova já está no cofre. Um pesadelo a menos."
+        co_dev "Pelo menos a gente trocou a senha de 2012, e a nova já tá no cofre. É um pesadelo a menos."
     if energia_cansaco():
-        co_dev "Você também está com cara de quem sonhou com script. Bora os dois dormir cedo hoje?"
+        co_dev "Você também tá com cara de quem sonhou com script. Bora nós dois dormir cedo hoje?"
     else:
-        co_dev "Vou rodar mais uma vez à noite. Não porque precise. Porque eu durmo melhor."
+        co_dev "À noite eu vou rodar mais uma vez. Nem precisa, mas aí eu durmo melhor."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -67,18 +67,18 @@ label im_corporativo_s7_conversar_co_supervisora:
     with dissolve
     $ corp_foco(0.44, 1.12)
     "{i}[NOME_CO_SUPERVISORA] está de pé ao lado do painel de filas, com uma planilha impressa cheia de setas.{/i}"
-    co_supervisora "Treinamento amanhã. Quinze minutos por turno, como a [NOME_CO_QUALIDADE] registrou."
-    co_supervisora "Manhã eu faço às oito, antes do pico. Tarde, às duas, quando a fila respira."
-    co_supervisora "Manhã e tarde eu garanto. A noite é a minha dor de cabeça."
+    co_supervisora "O treinamento é amanhã, quinze minutos por turno, do jeito que a [NOME_CO_QUALIDADE] registrou."
+    co_supervisora "O da manhã eu faço às oito, antes do pico, e o da tarde às duas, quando a fila dá uma respirada."
+    co_supervisora "Esses dois eu garanto. A minha dor de cabeça é a noite."
     "{i}Ela aponta a última linha da planilha. Turno da noite: em branco.{/i}"
     show co_supervisora thinking at corp_pos(840, 0.60)
     $ corp_foco("co_supervisora", 1.20, t=2.4, desfoque=4.0)
-    co_supervisora "São doze atendentes. Entram às seis, e às seis eu estou presa no trânsito da Presidente Vargas."
-    co_supervisora "Se eles pegarem o Compasso sem ter visto, quem atende é a confusão. E quem leva a culpa é a ferramenta."
-    co_supervisora "Vou tentar uma sessão por vídeo amanhã, às seis e meia. Se a VPN deixar."
-    co_supervisora "Anota aí, [player_name]: se a noite ficar sem treino, eu vou falar disso na reunião de segunda."
+    co_supervisora "São doze atendentes que entram às seis, e às seis eu tô presa no trânsito da Presidente Vargas."
+    co_supervisora "Se eles pegarem o Compasso sem nunca ter visto, vai ser uma confusão. E quem vai levar a culpa é a ferramenta."
+    co_supervisora "Amanhã eu vou tentar uma sessão por vídeo, às seis e meia. Isso se a VPN deixar."
+    co_supervisora "E pode anotar aí: se a noite ficar sem treino, eu vou falar disso na reunião de segunda."
     if energia_cansaco():
-        co_supervisora "E vai para casa cedo hoje. Gente com sono erra tecla. Na central e na TI."
+        co_supervisora "E você, vai pra casa cedo hoje. Gente com sono erra tecla, na central e na TI."
     hide co_supervisora
     with dissolve
     $ cam25_sai()
@@ -91,23 +91,23 @@ label im_corporativo_s7_observar_central:
     $ corp_plano("central_atendimento_baia")
     show co_neusa baia at corp_tela zorder 41
     with corte_de_plano
-    "Neusa" "Não é para o treinamento de amanhã. É para eu não passar vergonha na frente do Paulo."
+    "Neusa" "Não é pro treinamento de amanhã, não. É pra eu não passar vergonha na frente do Paulo!"
     "{i}Ela escolhe o modelo de Reset de senha, troca duas palavras e resolve. Depois o de VPN. Depois o de notebook.{/i}"
-    "Neusa" "Esses três estão lindos. Vinte segundos cada, no máximo."
+    "Neusa" "Esses três tão lindos! Dá vinte segundos cada, no máximo."
     "{i}Ela abre a fila real em outra aba e conta os chamados de hoje com a ponta da caneta.{/i}"
-    "Neusa" "Senha, VPN, notebook. E a impressora, que é metade da minha fila de sexta?"
+    "Neusa" "Senha, VPN, notebook... E a impressora? É metade da minha fila de sexta!"
     "{i}Você olha a lista de modelos do Compasso. Não tem impressora.{/i}"
-    "Neusa" "Sexta à tarde todo mundo quer imprimir relatório. A do quarto andar trava, a do sexto come papel."
-    "Neusa" "Eu escrevo 'impressora reiniciada' umas vinte vezes. Com modelo, era um clique e duas palavras."
+    "Neusa" "Sexta de tarde todo mundo quer imprimir relatório. Aí a do quarto andar trava e a do sexto come papel."
+    "Neusa" "Eu escrevo 'impressora reiniciada' umas vinte vezes. Com o modelo, era um clique e duas palavras."
     "{i}Você anota no caderno, sem nome: \"Modelo de descrição para impressora. Pedido da central. Pico na sexta à tarde.\"{/i}"
-    "Neusa" "E acesso a sistema de campo. Esse o pessoal do [NOME_CO_SOLICITANTE] pede toda segunda de manhã."
+    "Neusa" "E tem acesso a sistema de campo. Esse o pessoal do [NOME_CO_SOLICITANTE] pede toda segunda de manhã."
     "{i}Mais uma linha no caderno. Ela espia e aprova com a cabeça.{/i}"
     show co_supervisora neutral at corp_chega(1070, 0.58) behind co_neusa
     with dissolve
     $ corp_foco(0.56, 1.10)
-    co_supervisora "Neusa, você está na pausa."
-    "Neusa" "Estou na pausa treinando, chefe. É diferente."
-    co_supervisora "[player_name], leva essa lista para a reunião de segunda. Do jeito que ela falou, sem enfeite."
+    co_supervisora "Neusa, você tá na pausa."
+    "Neusa" "Tô na pausa treinando, chefe. É diferente!"
+    co_supervisora "E você, que anotou tudo, leva essa lista pra reunião de segunda, do jeito que ela falou, sem enfeite."
     hide co_supervisora
     with dissolve
     $ cam25_sai()
@@ -123,21 +123,21 @@ label im_corporativo_s7_conversar_co_mentora:
     with dissolve
     $ corp_foco(0.57, 1.14)
     "{i}[NOME_CO_MENTORA] está no balcão do café com um pão de queijo e o tablet fechado. É a primeira vez na semana que ela não está digitando.{/i}"
-    co_mentora "O CAB aprovou. Senta. Hoje eu me dou dez minutos de comemoração."
+    co_mentora "O CAB aprovou! Senta aqui, que hoje eu me dou dez minutos de comemoração."
     $ cam25_sai(1.6)
-    co_mentora "Sabe a minha primeira janela? 2011. Troca de versão do banco do SGC."
-    co_mentora "Começamos à meia-noite. Às três, deu erro. Ninguém tinha combinado quando parar."
-    co_mentora "Então ninguém parou. Fomos tentando. Às sete da manhã a central chegou, e a gente ainda estava lá."
+    co_mentora "Já te contei da minha primeira janela? Foi em 2011, para trocar a versão do banco do SGC."
+    co_mentora "A gente começou à meia-noite, e às três deu erro. Só que ninguém tinha combinado a hora de parar."
+    co_mentora "Então ninguém parou, todo mundo foi tentando. Às sete da manhã a central chegou, e a gente ainda estava lá!"
     show co_mentora thinking at corp_pos(1120, 0.55)
-    co_mentora "Em 2011 a gente não tinha plano de volta. Tinha café e fé. Não recomendo."
-    co_mentora "Deu certo no fim. Mas ninguém lembra direito como. Isso me incomoda até hoje."
+    co_mentora "Plano de volta não tinha. Tinha café e fé. Não recomendo."
+    co_mentora "No fim deu certo, mas ninguém lembra direito como. Isso me incomoda até hoje."
     $ corp_foco("co_mentora", 1.20, t=1.8)
-    co_mentora "Por isso eu sou chata com roteiro e a [NOME_CO_QUALIDADE] é chata com registro. Assim a equipe toda dorme."
+    co_mentora "Por isso eu sou chata com roteiro, e a [NOME_CO_QUALIDADE] é chata com registro. Pelo menos a equipe dorme."
     show co_mentora neutral at corp_pos(1120, 0.55)
     if energia_cansaco():
-        co_mentora "E você está com cara de quem não dormiu a semana inteira. Hoje, casa cedo. Na sexta da janela eu quero você aqui com sono em dia."
+        co_mentora "E você está com cara de quem não dormiu a semana inteira. Hoje vai cedo para casa, porque na sexta da janela eu quero você aqui com o sono em dia."
     else:
-        co_mentora "Um pedido: na sexta da janela, chega com sono em dia. Janela pede cabeça descansada, não coragem."
+        co_mentora "Na sexta da janela, chega com o sono em dia, por favor. De madrugada, cabeça cansada erra."
     hide co_mentora
     with dissolve
     $ cam25_sai()
@@ -160,22 +160,22 @@ label im_corporativo_s7_conversar_co_solicitante:
     $ corp_foco(0.42, 1.12)
     if co_negociacao_opcao == "investigar_agora":
         "{i}[NOME_CO_SOLICITANTE] está no refeitório com a botina ainda suja de barro e um café de máquina. Veio para a conversa do piloto da equipe dele.{/i}"
-        co_solicitante "Fala! Acabei de sair da reunião do piloto. Meus técnicos vão ser os primeiros a usar o Compasso no sábado."
-        co_solicitante "Já avisei o pessoal: achou problema, abre chamado. Nada de me ligar. Quero ver o sistema funcionando."
+        co_solicitante "Fala! Acabei de sair da reunião do piloto. Meus técnicos vão ser os primeiros a usar o Compasso no sábado!"
+        co_solicitante "Já avisei o pessoal: achou problema, abre chamado, nada de me ligar. Eu quero ver o sistema funcionando."
     else:
         "{i}[NOME_CO_SOLICITANTE] está no refeitório de camisa social e botina, uma combinação que só ele usa. Veio a uma reunião na diretoria.{/i}"
-        co_solicitante "Fala! Reunião na diretoria. Me chamaram para contar o caso do Wellington de novo."
-        co_solicitante "Contei. Agora todo diretor sabe o nome do Wellington. Ele vai ficar famoso."
-    co_solicitante "Por falar nele: o notebook ainda falha de vez em quando. Ontem perdeu a VPN duas vezes."
-    co_solicitante "O chamado está Resolvido, com a solução escrita. Mas o notebook não leu a solução."
+        co_solicitante "Fala! Tava numa reunião na diretoria. Me chamaram pra contar o caso do Wellington de novo."
+        co_solicitante "Agora todo diretor sabe o nome dele. O Wellington vai ficar famoso!"
+    co_solicitante "E o notebook do Wellington ainda falha de vez em quando. Ontem perdeu a VPN duas vezes."
+    co_solicitante "O chamado tá lá, Resolvido, com a solução escrita. Só que o notebook não leu a solução!"
     show co_solicitante thinking at corp_pos(760, 0.58)
-    co_solicitante "O notebook do Wellington tem personalidade. Se voltar a dar problema, eu vou querer reabrir."
+    co_solicitante "Aquele notebook tem personalidade. Se der problema de novo, eu vou querer reabrir."
     $ corp_foco(0.70, 1.12, t=3.2, desfoque=0)
-    co_solicitante "Com o Compasso dá, né? Reabrir com motivo, sem ligar para ninguém."
+    co_solicitante "Com o Compasso dá, né? Eu escrevo o motivo e reabro, sem ligar pra ninguém."
     "{i}Você confirma: dá para reabrir com o motivo escrito, e a solução anterior fica guardada no histórico.{/i}"
     show co_solicitante neutral at corp_pos(760, 0.58)
     $ corp_foco("co_solicitante", 1.16, t=2.0)
-    co_solicitante "Então pode deixar. Se ele aprontar, eu testo isso na rua. Valeu."
+    co_solicitante "Então pode deixar. Se ele aprontar, eu testo isso na rua mesmo. Valeu!"
     hide co_solicitante
     with dissolve
     $ cam25_sai()
@@ -200,19 +200,19 @@ label im_corporativo_s7_conversar_co_legado:
     $ corp_foco(0.42, 1.16)
     "{i}[NOME_CO_LEGADO] está na mesa do arquivo, cercado de fichários, com a caneca de 2008 longe dos papéis.{/i}"
     if co_senha_relato == "historia":
-        co_legado "Senta, [player_name]. Antes de tudo: obrigado por me perguntar antes de registrar."
-        co_legado "Era minha. 'Só até segunda.' A segunda durou doze anos."
-        co_legado "Como você perguntou, eu pude contar o porquê. Integração com o RH, entrega numa sexta, pressa."
-        co_legado "Registro sem porquê vira caça ao culpado. Com o porquê, vira lição."
+        co_legado "Senta aqui. Antes de mais nada, obrigado por me perguntar antes de registrar."
+        co_legado "Fui eu que deixei aquela senha no arquivo. Era para ficar 'só até segunda', e a segunda durou doze anos."
+        co_legado "Como você perguntou, eu pude contar o porquê: integração com o RH, entrega numa sexta, pressa."
+        co_legado "Sem o motivo, todo mundo ia querer saber quem foi. Com o motivo, dá para aprender alguma coisa."
     else:
-        co_legado "Senta, [player_name]. Tenho uma confissão sobre a senha de 2012."
-        co_legado "Era minha. 'Só até segunda.' A segunda durou doze anos."
-        co_legado "Integração com o RH, entrega numa sexta, pressa. A desculpa de sempre."
-        co_legado "Li o registro da [NOME_CO_QUALIDADE]. O que aconteceu, desde quando, o que foi feito. Nenhum nome."
-        co_legado "Gostei. Se tivesse meu nome, eu ia me defender. Sem nome, eu fui ajudar."
+        co_legado "Senta aqui. Tenho uma confissão a fazer sobre a senha de 2012."
+        co_legado "Fui eu que deixei ali. Era 'só até segunda', e a segunda durou doze anos."
+        co_legado "Era a integração com o RH, entrega numa sexta, todo mundo com pressa. A desculpa de sempre."
+        co_legado "Li o registro da [NOME_CO_QUALIDADE]. Está lá o que aconteceu, desde quando e o que foi feito. Nome, nenhum."
+        co_legado "Gostei. Se tivesse o meu nome, eu ia querer me defender. Como não tinha, eu fui ajudar."
     show co_legado thinking at corp_pos(800, 0.62)
-    co_legado "Provisório, aqui no Grupo Vértice, é uma unidade de tempo. Vai de três dias a dezesseis anos."
-    co_legado "Agora a senha mora no cofre. A Tia Neide nunca teve cofre. Ela tinha um post-it."
+    co_legado "Aqui no Grupo Vértice, provisório é unidade de tempo. Vai de três dias a dezesseis anos."
+    co_legado "Agora a senha fica no cofre. A Tia Neide nunca teve cofre. Tinha um post-it."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -238,12 +238,12 @@ label im_corporativo_s7_conversar_co_qualidade:
     "{i}Na sala de servidores, o ar é frio e o zumbido não para. [NOME_CO_QUALIDADE] está numa mesa dobrável, com o notebook aberto no agendamento do backup.{/i}"
     co_qualidade "Oi. Estou só conferindo."
     "{i}Na tela, o agendamento tem três marcas de visto. As três de hoje.{/i}"
-    co_qualidade "Tá bom. Terceira vez. Mas a terceira é a que conta."
+    co_qualidade "Está bem, é a terceira vez. Mas a terceira é a que conta."
     $ corp_foco("co_qualidade", 1.22, t=2.4, desfoque=4.0)
-    co_qualidade "Backup às dez da noite de sexta. À meia-noite, a gente confere a cópia antes de qualquer outra coisa."
+    co_qualidade "O backup roda às dez da noite de sexta. À meia-noite a gente confere a cópia, antes de qualquer outra coisa."
     show co_qualidade thinking at corp_pos(700, 0.50)
     co_qualidade "Eu disse para descansar. Eu disse para vocês, não para mim."
-    co_qualidade "Daqui a pouco eu subo. Prometo. Está registrado, e você é testemunha."
+    co_qualidade "Daqui a pouco eu subo, prometo. Está registrado, e você é testemunha."
     "{i}No canto, o rack bege da Tia Neide pisca devagar, como se também estivesse conferindo.{/i}"
     if energia_cansaco():
         show co_qualidade neutral at corp_pos(700, 0.50)
@@ -260,37 +260,37 @@ label im_corporativo_s7_ajudar_co_qualidade:
     with dissolve
     $ corp_foco(0.38, 1.10)
     "{i}[NOME_CO_QUALIDADE] puxa uma segunda cadeira para a mesa dobrável e vira o notebook para você.{/i}"
-    co_qualidade "Quer ajudar no último ensaio? É o ensaio da volta."
+    co_qualidade "Quer me ajudar no último ensaio? É o da volta."
     # O mesmo tempo que o ensaio da semana 5 mediu para a reversão escolhida.
     $ renpy.dynamic(co_volta_min=__("quatro") if co_ensaio_reversao == "marca" else __("seis"))
-    co_qualidade "Duas semanas atrás, a gente ensaiou voltar só a carga. Voltar a janela inteira, ninguém ensaiou. E eu não confio em plano que só foi lido."
-    co_qualidade "Cópia de produção, aqui no subsolo. Já está como estaria às duas da manhã de sábado, com os quatro primeiros passos aplicados."
-    co_qualidade "Duas voltas possíveis. Você cronometra, eu executo."
+    co_qualidade "Duas semanas atrás a gente ensaiou voltar só a carga. A janela inteira ninguém ensaiou, e eu não confio em plano que só foi lido."
+    co_qualidade "Esta é uma cópia de produção, aqui no subsolo. Já está como estaria às duas da manhã de sábado, com os quatro primeiros passos aplicados."
+    co_qualidade "São duas voltas possíveis. Eu executo e você cronometra."
     "{i}Ela entrega o celular com o cronômetro aberto. No notebook, o roteiro da janela, passo a passo.{/i}"
-    co_qualidade "Primeira volta: desfazer a janela inteira. Restaurar tudo pelo backup, como se nada tivesse acontecido. Pode soltar."
+    co_qualidade "A primeira é desfazer a janela inteira: restaurar tudo pelo backup, como se nada tivesse acontecido. Pode soltar."
     $ cam25_sai(1.6)
     "{i}A barra de restauração anda devagar. O ar-condicionado zumbe. [NOME_CO_QUALIDADE] lê cada mensagem do log e marca um visto no papel.{/i}"
     "{i}Vinte minutos. Ela levanta para pegar água. Trinta. Você confere se o cronômetro não travou.{/i}"
     "{i}Quarenta minutos. O banco volta inteiro, e a consulta de teste responde.{/i}"
     show co_qualidade thinking at corp_pos(700, 0.62)
-    co_qualidade "Quarenta. Numa janela de quatro horas, isso é um sexto da noite."
-    co_qualidade "Segunda volta: só a carga do histórico. O script de reversão do passo quatro, que o [NOME_CO_DEV] escreveu junto com a carga."
-    co_qualidade "Na cópia eu ponho de volta a publicação, a camada e a regra. Aí rodo a carga de novo pra ter o que desfazer."
+    co_qualidade "Quarenta minutos. Numa janela de quatro horas, lá se vai um sexto da noite."
+    co_qualidade "A segunda é só a carga do histórico, com o script de reversão do passo quatro, que o [NOME_CO_LEGADO] escreveu para o ensaio."
+    co_qualidade "Antes eu ponho de volta na cópia a publicação, a camada e a regra. Aí rodo a carga de novo, para ter o que desfazer."
     "{i}A carga roda. Depois, o script de reversão. Você aperta o cronômetro.{/i}"
     "{i}A tabela de histórico volta ao estado de antes. O resto continua no lugar: a camada, a regra, a tela de consulta.{/i}"
     "{i}[co_volta_min!c] minutos.{/i}"
-    co_qualidade "[co_volta_min!c]. Sem tocar em mais nada."
+    co_qualidade "[co_volta_min!c], e sem tocar em mais nada."
     show co_qualidade neutral at corp_pos(700, 0.62)
-    co_qualidade "Quarenta para voltar tudo, [co_volta_min] para voltar um passo. Agora a gente sabe quanto custa cada volta."
+    co_qualidade "Então são quarenta para voltar tudo e [co_volta_min] para voltar um passo. Agora a gente sabe quanto custa cada volta."
     "{i}Ela escreve os dois tempos à caneta, na margem do roteiro impresso: um ao lado do passo um, outro ao lado do passo quatro.{/i}"
-    co_qualidade "[player_name], confere minha anotação. Número errado em roteiro é pior que número nenhum."
+    co_qualidade "Confere a minha anotação, por favor. Número errado no roteiro é pior do que número nenhum."
     "{i}Você compara com o cronômetro: quarenta minutos para a restauração completa, [co_volta_min] para a reversão da carga. Bate.{/i}"
     $ corp_foco("co_qualidade", 1.16, t=1.8)
-    co_qualidade "Bateu. Registrado. Agora existe."
+    co_qualidade "Bateu! Então está registrado."
     if energia_cansaco():
-        co_qualidade "E agora você sobe e vai para casa. Eu prometi que ia descansar, mas hoje quem cumpre primeiro é você."
+        co_qualidade "E agora você sobe e vai para casa. Eu também preciso descansar, mas você vai primeiro."
     else:
-        co_qualidade "Obrigada. Sozinha, eu ia cronometrar e executar ao mesmo tempo. E ia errar um dos dois."
+        co_qualidade "Obrigada. Sozinha, eu ia executar e cronometrar ao mesmo tempo, e ia acabar errando um dos dois."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano

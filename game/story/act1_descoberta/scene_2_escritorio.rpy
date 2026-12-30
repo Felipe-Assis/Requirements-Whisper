@@ -18,17 +18,17 @@ label scene_2_escritorio:
 
         show developer_requirements recepcao at chegada_a(700, 0.90)
         $ cam25_foco(0.0, 0.5, z=1.16, t=3.5)
-        developer_requirements "Olá! Você deve ser [player_name], certo? Que bom ter você no nosso time!"
+        developer_requirements "Oi! É você que tá começando hoje, né? Que bom que chegou!"
         $ add_contact("developer_requirements")
         $ advance_minutes(2)
 
-        developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software responsável pela parte de requisitos desse projeto."
+        developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software. Nesse projeto, eu cuido dos requisitos." id scene_2_escritorio_6fc90154
         $ add_friendship_point("developer_requirements")
         # Emily está pintada na ilustração: a figura sai antes e volta depois, para não aparecer dobrada.
         hide developer_requirements with Dissolve(0.3)
         $ cam25_sai()
         $ cg_mostrar("s1")
-        developer_requirements "Hoje vou te apresentar à equipe. Vamos conhecer quem vai te acompanhar nessa jornada?"
+        developer_requirements "Hoje eu vou te apresentar pra equipe. Vem conhecer quem vai trabalhar com você!"
         $ advance_minutes(1)
 
         "{i}Ela leva você até o meio da sala, entre computadores, quadros brancos e post-its.{/i}" id scene_2_escritorio_d94e3c95
@@ -42,7 +42,7 @@ label scene_2_escritorio:
         show developer_test enthusiastic at chegada_a(1120, 0.52)
         developer_requirements "Esse é o [NOME_DEVELOPER_TEST], dos testes. Se tiver defeito, ele acha."
         $ add_contact("developer_test")
-        developer_test "Oi! Que bom ter você aqui! Adoro um teste difícil. Não se assuste se me vir automatizando até o café!"
+        developer_test "Oi, mais gente no time, que bom! Eu adoro um teste difícil, então nem estranha se me vir automatizando até o café!"
         $ add_friendship_point("developer_test")
         pause 0.4
         hide developer_test with dissolve
@@ -68,9 +68,9 @@ label scene_2_escritorio:
         # developer_project - arquitetura, fala pouco, pontual
         hide developer_requirements
         show developer_project serious at chegada_a(960, 0.46)
-        developer_requirements "Aqui, [NOME_DEVELOPER_PROJECT], responsável pela arquitetura do sistema e banco de dados."
+        developer_requirements "Esse aqui é o [NOME_DEVELOPER_PROJECT]. A arquitetura do sistema e o banco de dados ficam com ele." id scene_2_escritorio_cc8efd37
         $ add_contact("developer_project")
-        developer_project "Se tiver dúvida de modelagem ou banco, me chama. Estou ajudando a desenhar a arquitetura do ByeByeFumo." id scene_2_escritorio_0062e3f4
+        developer_project "Se tiver dúvida de modelagem ou de banco, me chama. Eu tô ajudando a desenhar a arquitetura do ByeByeFumo." id scene_2_escritorio_0062e3f4
         $ add_friendship_point("developer_project")
         pause 0.3
         hide developer_project with dissolve
@@ -78,19 +78,19 @@ label scene_2_escritorio:
 
         # developer_quality - comunicativa, ensina, ajuda em requisitos
         show developer_quality positive at chegada_a(1240, 0.62)
-        developer_requirements "A [NOME_DEVELOPER_QUALITY] cuida da qualidade do software e adora compartilhar conhecimento!"
+        developer_requirements "Essa é a [NOME_DEVELOPER_QUALITY], que cuida da qualidade do software. E ela adora ensinar, pode perguntar à vontade!" id scene_2_escritorio_07531bbe
         $ add_contact("developer_quality")
-        developer_quality "Oi! Testes, documentação, requisitos... Se quiser conversar sobre qualidade ou aprender algo novo, pode me procurar!"
+        developer_quality "Oi! É verdade, eu adoro mesmo. Teste, documentação, requisito... Ficou na dúvida, me procura!" id scene_2_escritorio_e56d40fe
         $ add_friendship_point("developer_quality")
         pause 0.3
         hide developer_quality with dissolve
 
         # developer_ai - entusiasmado, rápido, ideias novas
         show developer_ai positive at chegada_a(1340, 0.82)
-        developer_requirements "Já [NOME_DEVELOPER_AI] é nosso entusiasta de IA e inovação."
+        developer_requirements "E esse é o [NOME_DEVELOPER_AI], que quer pôr IA em tudo." id scene_2_escritorio_b85610d0
         $ add_contact("developer_ai")
         $ cam25_foco(0.65, 0.5)
-        developer_ai "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!" id scene_2_escritorio_aa2c011e
+        developer_ai "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama, que eu quero ver se dá pra testar aqui!" id scene_2_escritorio_aa2c011e
         $ add_friendship_point("developer_ai")
         $ cam25_sai()
         pause 0.3
@@ -98,9 +98,9 @@ label scene_2_escritorio:
 
         # developer_security - sério, fala devagar
         show developer_security serious at chegada_a(1090, 0.44)
-        developer_requirements "E fechando o time, [NOME_DEVELOPER_SECURITY], segurança total!"
+        developer_requirements "E, pra fechar o time, o [NOME_DEVELOPER_SECURITY], da segurança." id scene_2_escritorio_c09a81d5
         $ add_contact("developer_security")
-        developer_security "Oi, eu cuido da segurança. A gente usa checklist, logs e criptografia pra proteger os seus dados e os dos pacientes." id scene_2_escritorio_a933aa93
+        developer_security "Oi. Eu cuido da segurança. A gente usa checklist, log e criptografia pra proteger os seus dados e os dos pacientes." id scene_2_escritorio_a933aa93
         $ add_friendship_point("developer_security")
         pause 0.3
         hide developer_security with dissolve
@@ -115,7 +115,7 @@ label scene_2_escritorio:
         with Dissolve(0.3)
         $ cam25_foco(0.8, 0.5, z=1.08, t=6.0, desfoque=3.0)
         developer_requirements "O pessoal tá animado com esse projeto! É um sistema pra acompanhar pacientes de saúde pulmonar, e a gente vai partir dos formulários do NETT."
-        developer_requirements "Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?"
+        developer_requirements "Daqui a pouco você já entra nas reuniões também. Teve uma ideia, pode falar!" id scene_2_escritorio_ab6cd9bd
         $ advance_minutes(4)
         # De volta ao plano aberto: ela aponta o quadro e a estante.
         hide developer_quality
@@ -126,7 +126,7 @@ label scene_2_escritorio:
         $ cena_olhar_adereco_mostrar("saude_escritorio")
         show developer_requirements enthusiastic at chegada_a(900, 0.62)
         with Dissolve(0.3)
-        developer_requirements "Fica à vontade para olhar a sala. O quadro da sprint é aquele ali, e as cópias do NETT estão na estante."
+        developer_requirements "Fica à vontade pra olhar a sala. O quadro da sprint é aquele ali, e as cópias do NETT ficam na estante."
         hide developer_requirements
 
         # Olhar é opcional e não muda progresso; só o post-it colado de volta muda a sala.
@@ -134,7 +134,7 @@ label scene_2_escritorio:
         if cena_olhar_feito("saude_escritorio", "colar"):
             show developer_management thinking at chegada_a(760, 0.55)
             with dissolve
-            developer_management "Alguém colou o lembrete da reunião de volta? Valeu. Sem ele, metade do time ia chegar atrasada."
+            developer_management "Ah, alguém colou o lembrete da reunião de volta? Valeu! Sem ele, metade do time ia chegar atrasada."
             hide developer_management
             with dissolve
         elif cena_olhar_visto("saude_escritorio", "postit"):

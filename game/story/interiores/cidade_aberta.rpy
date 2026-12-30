@@ -35,11 +35,11 @@ label cidade_oficina:
     # No corredor entre as fileiras: o piso à direita é das cadeiras da plateia.
     show developer_quality positive at g2_oficina_corredor
     $ cam25_foco(0.56, 0.40, 1.06, t=3.0)
-    developer_quality "Temos quarenta e cinco minutos. Vamos escolher um primeiro passo para ajudar quem chega à mostra a encontrar uma atividade."
+    developer_quality "A gente tem quarenta e cinco minutos. Vamos escolher por onde começar, pra ajudar quem chega na mostra a encontrar uma atividade."
     if cidade_ultima_escolha == "escuta":
-        developer_quality "Na sua última visita, você começou ouvindo as pessoas. Hoje dá para aproveitar aquelas perguntas ou experimentar um rascunho."
+        developer_quality "Da última vez você começou ouvindo as pessoas. Hoje dá pra aproveitar aquelas perguntas ou já testar um rascunho."
     elif cidade_ultima_escolha == "prototipo":
-        developer_quality "Na sua última visita, você começou pelo rascunho. Podemos comparar outra versão ou voltar às perguntas que ele deixou."
+        developer_quality "Da última vez você começou pelo rascunho. Dá pra comparar com outra versão ou voltar nas perguntas que ele deixou."
     # Ela chega para este lado das fileiras; o telão e o meio ficam livres para a escolha.
     hide developer_quality
     with g2_entra
@@ -51,15 +51,15 @@ label cidade_oficina:
             $ cidade_oficina_escolher("escuta")
             show developer_quality thinking
             "{i}Você faz o papel de visitante e outra pessoa lê o convite. A dúvida é simples: a atividade precisa de inscrição ou basta chegar? Vocês anotam a pergunta antes de desenhar uma solução.{/i}"
-            developer_quality "Uma pergunta concreta ajuda a não preencher o cartaz com a resposta errada."
+            developer_quality "Uma pergunta concreta assim ajuda a não encher o cartaz com a resposta errada."
         "Experimentar duas versões do cartaz":
             $ cidade_oficina_escolher("prototipo")
             show developer_quality thinking
             "{i}Vocês recortam dois cartazes de papel: um começa pela programação, outro pelo que a pessoa quer fazer. Ao trocar os papéis de visitante e organizador, fica claro qual orientação faltou.{/i}"
-            developer_quality "O rascunho deixa uma dúvida visível. Depois precisamos conferir se ela também aparece com quem vai usar o cartaz."
+            developer_quality "Com o rascunho a dúvida aparece, né? Agora falta ver se ela aparece também com quem vai usar o cartaz."
     show developer_quality positive
     $ cam25_foco(0.46, 0.44, 1.01, t=2.6)
-    developer_quality "Por hoje, paramos aqui. Sua escolha fica como lembrança da oficina; você decide se quer voltar em outra semana."
+    developer_quality "Por hoje a gente para aqui. Se você quiser voltar em outra semana, eu vou lembrar por onde você começou."
     $ cam25_corta()
     hide developer_quality
     return

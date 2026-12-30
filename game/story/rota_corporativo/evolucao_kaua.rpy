@@ -10,9 +10,9 @@ label evolucao_kaua_salao:
     show co_dev serious at corp_pos(700, 0.72)
     with dissolve
     "{i}No meio da RFC, o celular de [NOME_CO_DEV] vibra três vezes. Ele lê, faz uma careta e vira a tela para baixo.{/i}"
-    co_dev "Suporte. Não daqui. É a minha madrinha. Ela tem um salão, e a agenda parou de abrir no sábado."
+    co_dev "É suporte, mas não daqui. É a minha madrinha. Ela tem um salão, e a agenda parou de abrir no sábado."
     show co_dev thinking at corp_pos(700, 0.72)
-    co_dev "Fui eu que fiz. Tinha dezesseis anos e duas noites livres. Era para durar até ela comprar uma de verdade. Já são oito anos."
+    co_dev "Fui eu que fiz, com dezesseis anos e duas noites livres. Era pra durar só até ela comprar uma de verdade, e já tem oito anos."
     $ corp_foco("co_dev", 1.14)
     co_dev "Abri o código no almoço. Olha a terceira linha."
     show co_dev celular at corp_pos(700, 0.72)
@@ -21,7 +21,7 @@ label evolucao_kaua_salao:
     "{i}Na tela, em letras maiúsculas: NAO MEXER. SE MEXER A TERCA SOME.{/i}"
     co_dev "Eu escrevi isso. Eu! E não faço ideia de por que a terça some."
     "{i}Você lembra do comentário de 2010, do [NOME_CO_LEGADO], que ele quis tombar como patrimônio.{/i}"
-    co_dev "Não fala. Já ouvi a voz dele na minha cabeça dizendo ‘isso aí tem história’."
+    co_dev "Não fala nada. Eu já tô ouvindo ele aqui na minha cabeça: ‘isso aí tem história’."
     hide screen salao_antigo
     show co_dev thinking at corp_pos(700, 0.72)
     $ cam25_sai(1.2)
@@ -29,30 +29,30 @@ label evolucao_kaua_salao:
         "O que ele faz primeiro com a agenda?"
         "Guarda uma cópia, testa como ela funciona hoje e muda só o que quebrou":
             $ co_kaua_agenda = "cuidado"
-            co_dev "Uma cópia, um teste da terça e uma mudança. É o que a gente faz aqui com o SGC. Eu só não tinha visto que valia para mim."
+            co_dev "Uma cópia, um teste da terça e uma mudança só. É o que a gente faz aqui com o SGC, e eu nem tinha pensado em fazer com o meu."
         "Reescreve tudo no fim de semana, agora que sabe programar melhor":
             $ co_kaua_agenda = "reescrever"
-            co_dev "Bora! Eu faria isso em... Espera. Sábado ela tem quatorze clientes marcados. Dentro do que eu ia jogar fora."
+            co_dev "Bora! Eu faço isso em... Espera. Ela tem quatorze clientes marcados no sábado, e tá tudo dentro do que eu ia jogar fora."
             "{i}Ele fica olhando para a tela. A agenda feia é também a única cópia da semana dela.{/i}"
-            co_dev "Tá. Primeiro uma cópia. Depois um teste da terça. A reescrita que espere, como a outra."
+            co_dev "Tá, primeiro uma cópia, depois um teste da terça. A reescrita espera, né? Igual à outra."
         "Tira a linha que ele mandou deixar e vê o que acontece":
             $ co_kaua_agenda = "apagar"
             show co_dev celular at corp_pos(700, 0.72)
             show screen salao_antigo("sem_terca")
             "{i}Ele testa numa cópia. Sem aquela linha, a agenda abre mais rápido. A terça some.{/i}"
-            co_dev "O garoto de dezesseis anos avisou. Que falta de confiança a minha."
+            co_dev "O garoto de dezesseis anos avisou, e eu não acreditei nele!"
             "{i}Pelo menos era uma cópia. Vocês trazem a linha de volta e escrevem um teste que falha quando a terça some.{/i}"
     show co_dev celular at corp_pos(700, 0.72)
     show screen salao_antigo("semana")
-    co_dev "Achei. O salão fecha às segundas, e eu escondi a segunda tirando um dia da conta. Quem mexe na conta perde a terça."
+    co_dev "Achei! O salão fecha segunda, e eu escondi a segunda tirando um dia da conta. Se alguém mexe na conta, some a terça."
     hide screen salao_antigo
     show co_dev serious at corp_pos(700, 0.72)
     $ corp_foco("co_dev", 1.18, t=2.4, desfoque=4.0)
-    co_dev "Sabe o que pega? Eu cheguei aqui rindo do SGC. E tem uma mulher de sessenta anos abrindo o meu SGC toda manhã."
+    co_dev "Sabe o que pega? Eu cheguei aqui rindo do SGC, e tem uma mulher de sessenta anos que abre o meu SGC toda manhã."
     co_dev "Vou trocar o comentário. ‘Não mexer’ não ajuda ninguém. Vou escrever o porquê."
     show co_dev neutral at corp_pos(700, 0.72)
     $ cam25_sai(1.6)
-    co_dev "E não conta para o [NOME_CO_LEGADO]. Ele ia ficar tão feliz que eu não ia aguentar."
+    co_dev "E não conta pro [NOME_CO_LEGADO]. Ele ia ficar tão feliz que eu não ia aguentar."
     $ add_friendship_point("co_dev", 1)
     hide co_dev
     with dissolve
@@ -64,18 +64,18 @@ label evolucao_kaua_saida:
     with dissolve
     $ corp_foco("co_dev", 1.10, t=2.0)
     if co_kaua_agenda:
-        co_dev "O salão está de pé. A terça também. Troquei o ‘não mexer’ por quatro linhas explicando a segunda-feira."
-        co_dev "E contei para o [NOME_CO_LEGADO]. Ele não riu. Perguntou se eu tinha deixado alguém para quem ligar."
+        co_dev "O salão tá de pé, e a terça também. Troquei o ‘não mexer’ por quatro linhas explicando a segunda-feira."
+        co_dev "E eu contei pro [NOME_CO_LEGADO]. Ele nem riu, só perguntou pra quem a pessoa liga se der problema."
         show co_legado neutral at corp_pos(1320, 0.62)
         with dissolve
         $ corp_foco(0.60, 1.08, t=1.8)
-        co_legado "Deixou o próprio telefone. Eu fiz igual em 2010. Toca até hoje."
+        co_legado "Ele deixou o próprio telefone, igual eu fiz em 2010. O meu toca até hoje."
         hide co_legado
         with dissolve
     else:
-        co_dev "Descobri uma coisa nestas semanas. Todo sistema novo que eu escrever vai ser o legado de alguém. Espero que a pessoa seja paciente."
+        co_dev "Sabe o que eu descobri nessas semanas? Todo sistema novo que eu escrever vai ser o legado de alguém. Tomara que a pessoa tenha paciência."
     $ cam25_sai(2.0)
-    co_dev "Guardei o desenho da reescrita na gaveta. No verso escrevi o nome de seis pessoas para perguntar antes. O seu está lá, caso você volte."
+    co_dev "O desenho da reescrita tá na gaveta. No verso eu anotei seis pessoas pra perguntar antes de mexer. Seu nome tá lá, se você voltar."
     hide co_dev
     with dissolve
     return

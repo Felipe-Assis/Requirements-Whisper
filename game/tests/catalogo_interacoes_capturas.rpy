@@ -166,7 +166,7 @@ testsuite catalogo_interacoes_capturas:
         $ im_semana_atual = 3
         $ agenda_preparar_semana(3)
         $ agenda_reservar(3, "terca", "grupo")
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         $ energia_semana = 8
         $ im_iniciar(3, bloco="terca")
         $ rw_catalogo_op = im_preparar(3, ("acao", "campus_sala", "grupo", "campus_sala"))

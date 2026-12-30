@@ -225,7 +225,7 @@ testsuite teclado_toque:
         pause until screen "_touch_keyboard"
         $ rw_toque_digitar("Outro")
         click id "input_cancelar"
-        pause until "Nenhum nome foi trocado"
+        pause until "Fica como tava"
         assert not screen "_touch_keyboard"
         advance until "Fim do apelido."
         assert eval favor_historia_valor("foto_joice", "gato_nome", "") == "Mingau Pé"

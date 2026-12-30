@@ -70,7 +70,7 @@ testsuite oficina_trocado:
         $ energia_semana = 8
         $ agenda_preparar_semana(3)
         $ agenda_reservar(3, "quinta", "aula")
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         $ im_iniciar(3, bloco="quinta")
         if eval percurso == "ausente":
             $ im_pular(3)
@@ -98,7 +98,7 @@ testsuite oficina_trocado:
             else:
                 click id "uni_concluir_apoiar"
             advance until "Retorno da aula."
-            assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
+            assert eval (game_hour, game_minute, im_minutos, energia_semana) == (20, 10, 30, 7)
             assert eval im_registro_semana(3)["acoes"] == [["campus_sala", "aula", "campus_sala"]]
         if eval percurso == "sucesso":
             run FileSave("rw_st16_antes", confirm=False)
@@ -107,7 +107,7 @@ testsuite oficina_trocado:
             run FileLoad("rw_st16_antes", confirm=False)
             pause until "Retorno da aula."
             assert eval universidade_estado_tema("criterio") == "preparada"
-            assert eval (game_hour, game_minute, im_minutos, energia_semana) == (19, 30, 30, 7)
+            assert eval (game_hour, game_minute, im_minutos, energia_semana) == (20, 10, 30, 7)
             assert eval im_registro_semana(3)["acoes"] == [["campus_sala", "aula", "campus_sala"]]
         $ im_encerrar(3)
         $ agenda_entrar_semana(6)
@@ -137,10 +137,10 @@ testsuite oficina_trocado:
         click id "st_gastos_guardar"
         if eval percurso == "falha":
             advance until "AL-18 sumiu da lista"
-            assert "R$ 100,00 para R$ 80,00"
+            assert "R$ 100,00 pra R$ 80,00"
         if eval percurso == "sucesso":
             advance until "AL-18 ficou na lista"
-            assert "Antes, R$ 100,00. Depois, R$ 100,00"
+            assert "O total antes era R$ 100,00, e depois, R$ 100,00"
             run FileSave("rw_st16_depois", confirm=False)
             pause 0.3
             $ universidade_caderno.clear()
@@ -151,9 +151,9 @@ testsuite oficina_trocado:
             pause until "Aí sim"
             assert eval st_oficina_gastos["concluido"]
         elif eval percurso == "preparada":
-            pause until "Guardei a bancada como pendente"
+            pause until "Deixei a bancada como pendente"
         else:
-            advance until "Guardei a bancada como pendente"
+            advance until "Deixei a bancada como pendente"
         if eval percurso in ("ausente", "guardada", "preparada"):
             assert eval universidade_estado_tema("criterio") == {"ausente": "nova", "guardada": "guardada", "preparada": "preparada"}[percurso]
         else:

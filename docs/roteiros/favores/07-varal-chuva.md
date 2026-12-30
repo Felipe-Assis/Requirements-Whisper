@@ -55,16 +55,16 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; if favor_historia_valor("varal_chuva", "composicao") == "rodizio"` · linha 117 | Só agora | Resposta: favor_iara "Então minha mãe ganhou de nós três." |
-| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; if favor_historia_valor("varal_chuva", "composicao") == "rodizio"` · linha 119 | Vi, e não quis falar | Resposta: favor_iara "Podia ter falado. Eu ia rir." |
-| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; elif favor_historia_valor("varal_chuva", "composicao") == "historia"` · linha 129 | Contaria | Resposta: favor_iara "Então confere os horários. Eu troco." |
-| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; elif favor_historia_valor("varal_chuva", "composicao") == "historia"` · linha 131 | Só a foto | Resposta: favor_iara "Também pensei. Aí perguntaram seis vezes." |
+| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; if favor_historia_valor("varal_chuva", "composicao") == "rodizio"` · linha 117 | Só agora | Resposta: favor_iara "Então minha mãe ganhou de nós três!" |
+| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; if favor_historia_valor("varal_chuva", "composicao") == "rodizio"` · linha 119 | Vi, e não quis falar | Resposta: favor_iara "Ah, podia ter falado! Eu ia rir." |
+| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; elif favor_historia_valor("varal_chuva", "composicao") == "historia"` · linha 129 | Contaria | Resposta: favor_iara "Me confere os horários antes, que eu troco!" |
+| `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; elif favor_historia_valor("varal_chuva", "composicao") == "historia"` · linha 131 | Só a foto | Resposta: favor_iara "Eu também pensei nisso. Aí me perguntaram seis vezes." |
 | `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; else` · linha 137 | Manter a lembrança da segunda etapa pendente | `favor_escolher("varal_chuva", "etapa_posterior", "pendente")` |
 | `favor_historia_varal_chuva_cena` · `elif etapa == "retorno"; else` · linha 140 | Encerrar meu lembrete, sem marcar a etapa como realizada | `favor_escolher("varal_chuva", "etapa_posterior", "lembrete_encerrado")` |
 | `favor_historia_varal_chuva_cena` · `elif etapa == "continuidade"; if favor_historia_valor("varal_chuva", "presente_varal_impressao")` · linha 160 | Guardar a impressão para minha parede | `favor_escolher("varal_chuva", "destino_impressao", "quarto")`; `cam25_foco(0.40, 0.42, 1.12, t=3.0)` |
 | `favor_historia_varal_chuva_cena` · `elif etapa == "continuidade"; if favor_historia_valor("varal_chuva", "presente_varal_impressao")` · linha 164 | Continuar protegendo na mochila | `favor_escolher("varal_chuva", "destino_impressao", "mochila")`; `cam25_foco(0.80, 0.28, 1.14, t=2.0)` |
 | `favor_historia_varal_chuva_cena` · `elif etapa == "continuidade"; else` · linha 172 | Quero | Resposta: "{i}Ela segura a cópia contra a luz para você ver a sombra.{/i}" |
-| `favor_historia_varal_chuva_cena` · `elif etapa == "continuidade"; else` · linha 174 | Hoje só vim dar um oi | Resposta: favor_iara "Também serve. Senta aqui." |
+| `favor_historia_varal_chuva_cena` · `elif etapa == "continuidade"; else` · linha 174 | Hoje só vim dar um oi | Resposta: favor_iara "Oi pra você também! Senta aqui." |
 
 </details>
 

@@ -56,15 +56,15 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
 | `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 69 | Jujuba espera a bola com uma pessoa conhecida | `favor_escolher("animais", "legenda", "bola")` |
-| `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 72 | Um momento no acolhimento; conheça também sua rotina | `favor_escolher("animais", "legenda", "rotina")` |
+| `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 72 | Um momento no acolhimento. Conheça também sua rotina | `favor_escolher("animais", "legenda", "rotina")` |
 | `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 87 | Deixar Pingo descansar | `favor_escolher("animais", "pingo", "descanso")` |
 | `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 90 | Perguntar se a tigela deve ficar mais perto | `favor_escolher("animais", "pingo", "agua")` |
 | `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 93 | Pedir uma foto, sem chamar ou mover Pingo | `favor_escolher("animais", "pingo", "foto_autorizada")`; `favor_escolher("animais", "pingo", "descanso")` |
 | `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 96 | Guardar a foto consentida enquanto ele continua deitado | `favor_escolher("animais", "pingo", "foto_autorizada")` |
 | `favor_historia_animais_cena` · `if etapa == "preparar"` · linha 98 | Desistir da foto e só observar | `favor_escolher("animais", "pingo", "descanso")` |
-| `favor_historia_animais_cena` · `elif etapa == "retorno"` · linha 113 | Do que ela tem medo | Resposta: favor_bento "Barulho de portão. Ninguém tinha me perguntado isso." |
-| `favor_historia_animais_cena` · `elif etapa == "retorno"` · linha 115 | Como ela brinca | Resposta: favor_bento "Ela traz a bola e não devolve. É assim." |
-| `favor_historia_animais_cena` · `elif etapa == "retorno"` · linha 117 | Se ela gosta de gente nova | Resposta: favor_bento "Gosta depois de uns dez minutos. Eu espero junto." |
+| `favor_historia_animais_cena` · `elif etapa == "retorno"` · linha 113 | Do que ela tem medo | Resposta: favor_bento "De barulho de portão. Pô, ninguém nunca tinha me perguntado isso!" |
+| `favor_historia_animais_cena` · `elif etapa == "retorno"` · linha 115 | Como ela brinca | Resposta: favor_bento "Ela traz a bola e não devolve nem na moral. A brincadeira é essa!" |
+| `favor_historia_animais_cena` · `elif etapa == "retorno"` · linha 117 | Se ela gosta de gente nova | Resposta: favor_bento "Se amarra! Mas só depois de uns dez minutos. Eu espero junto com ela." |
 | `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 145 | Caminhar junto, deixando Bento segurar a guia | `call g2_passeio_na_rua from _g2_passeio_na_rua`; `favor_escolher("animais", "passeio", "caminhar")` |
 | `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 149 | Observar um pequeno trecho e voltar mais cedo | `call g2_passeio_na_rua from _g2_passeio_na_rua_1`; `favor_escolher("animais", "passeio", "curto")` |
 | `favor_historia_animais_cena` · `elif etapa == "continuidade"` · linha 153 | Preferir conversar no banco | `favor_escolher("animais", "passeio", "banco")` |

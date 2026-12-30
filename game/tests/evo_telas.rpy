@@ -137,6 +137,40 @@ testsuite evo_telas:
         run Function(glossario_fechar)
         assert eval len(rw_palavras) == 2
 
+    # Na cena, com Texto maior, as duas palavras ficam em linhas diferentes: a seta vai de uma à outra.
+    testcase segunda_palavra_pelo_teclado:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "saude"
+        run Jump("scene_3_reuniao_inicial")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until "Falando nisso, alguém"
+        pause 0.4
+        move pos (960, 200)
+        pause 0.1
+        python hide:
+            alvo = [f for f in renpy.display.focus.focus_list if isinstance(f.widget, TextoFala)][0]
+            renpy.display.focus.change_focus(alvo)
+        pause 0.2
+        $ rw_telas_primeira = renpy.display.focus.argument
+        keysym "K_RIGHT"
+        pause 0.2
+        assert eval renpy.display.focus.argument == rw_telas_primeira + 1
+        keysym "K_LEFT"
+        pause 0.2
+        assert eval renpy.display.focus.argument == rw_telas_primeira
+        keysym "K_RIGHT"
+        pause 0.2
+        $ rw_telas_captura("termo_ci" + ("_maior" if maior else ""))
+        keysym "K_RETURN"
+        pause until screen "glossario_termo"
+        assert eval rw_palavras[-1]["termo"] == "ci"
+        keysym "K_ESCAPE"
+        pause until not screen "glossario_termo"
+        assert "Falando nisso, alguém"
+        $ persistent.texto_maior = False
+
     testcase palavra_desligada_e_texto_maior:
         $ persistent.rw_glossario_ativo = False
         run Jump("rw_teste_termos")

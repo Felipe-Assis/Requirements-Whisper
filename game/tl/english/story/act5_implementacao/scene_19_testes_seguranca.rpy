@@ -15,8 +15,8 @@ translate english scene_19_testes_seguranca_bc7ac67a:
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:15
 translate english scene_19_testes_seguranca_da51d96a:
 
-    # developer_security "E qualquer brecha de segurança pode virar dor de cabeça. Atenção máxima aos detalhes!"
-    developer_security "E qualquer brecha de segurança pode virar dor de cabeça. Atenção máxima aos detalhes!"
+    # developer_security "Hoje é sem pressa. Uma brecha pequena já dá muita dor de cabeça."
+    developer_security "Hoje é sem pressa. Uma brecha pequena já dá muita dor de cabeça."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:18
 translate english scene_19_testes_seguranca_9d3b689f:
@@ -27,50 +27,50 @@ translate english scene_19_testes_seguranca_9d3b689f:
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:46
 translate english scene_19_testes_seguranca_c43d49ff:
 
-    # developer_test "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!"
-    developer_test "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!"
+    # developer_test "Boa! Teste de unidade pega a falha logo de cara. Olha aí, já achei um bug na função de cadastro de paciente!"
+    developer_test "Boa! Teste de unidade pega a falha logo de cara. Olha aí, já achei um bug na função de cadastro de paciente!"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:53
 translate english scene_19_testes_seguranca_59d071e0:
 
-    # developer_quality "Testes de integração pegam erros na comunicação entre módulos, como falhas na exportação de relatórios ou notificações não entregues. Boa escolha!"
-    developer_quality "Testes de integração pegam erros na comunicação entre módulos, como falhas na exportação de relatórios ou notificações não entregues. Boa escolha!"
+    # developer_quality "Boa escolha! Aqui a gente pega o erro na conversa entre os módulos: o relatório que não exporta, a notificação que não chega."
+    developer_quality "Boa escolha! Aqui a gente pega o erro na conversa entre os módulos: o relatório que não exporta, a notificação que não chega."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:59
 translate english scene_19_testes_seguranca_02231ca8:
 
-    # developer_security "Ótimo! Papéis mal definidos são porta de entrada para problemas sérios. Detectou um acesso indevido de usuário comum. Corrija isso logo!"
-    developer_security "Ótimo! Papéis mal definidos são porta de entrada para problemas sérios. Detectou um acesso indevido de usuário comum. Corrija isso logo!"
+    # developer_security "Olha aqui, um usuário comum entrando onde não devia. Papel mal definido dá problema sério, corrige isso logo."
+    developer_security "Olha aqui, um usuário comum entrando onde não devia. Papel mal definido dá problema sério, corrige isso logo."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:66
 translate english scene_19_testes_seguranca_4fa433cf:
 
-    # developer_security "Essencial! Encontrou campo vulnerável a SQL Injection. Anote para mitigar imediatamente!"
-    developer_security "Essencial! Encontrou campo vulnerável a SQL Injection. Anote para mitigar imediatamente!"
+    # developer_security "Achou um campo vulnerável a SQL Injection. Anota, que esse a gente corrige já!"
+    developer_security "Achou um campo vulnerável a SQL Injection. Anota, que esse a gente corrige já!"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:73
 translate english scene_19_testes_seguranca_91a8a086:
 
-    # developer_quality "Passou de 80%%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste."
-    developer_quality "Passou de 80%%. Agora abre a parte dos relatórios comigo. Quero ver o que ficou sem teste."
+    # developer_quality "Passou de 80\%. Agora abre a parte dos relatórios comigo, que eu quero ver o que ficou sem teste."
+    developer_quality "Passou de 80\%. Agora abre a parte dos relatórios comigo, que eu quero ver o que ficou sem teste."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:79
 translate english scene_19_testes_seguranca_b0adc981:
 
-    # developer_security "Valide que links de recuperação de senha expiram corretamente e que login inválido bloqueia após tentativas erradas."
-    developer_security "Valide que links de recuperação de senha expiram corretamente e que login inválido bloqueia após tentativas erradas."
+    # developer_security "Confere duas coisas: se o link de recuperar a senha expira direito e se o login bloqueia depois de algumas tentativas erradas."
+    developer_security "Confere duas coisas: se o link de recuperar a senha expira direito e se o login bloqueia depois de algumas tentativas erradas."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:86
 translate english scene_19_testes_seguranca_03f07b77:
 
-    # developer_ai "Logs bem feitos facilitam análise de incidentes e rastreamento de bugs. Automatize o envio para SIEM, se puder!"
-    developer_ai "Logs bem feitos facilitam análise de incidentes e rastreamento de bugs. Automatize o envio para SIEM, se puder!"
+    # developer_ai "Com log bem feito, fica fácil entender um incidente e rastrear bug. E se der pra mandar isso automático pra um SIEM, melhor ainda!"
+    developer_ai "Com log bem feito, fica fácil entender um incidente e rastrear bug. E se der pra mandar isso automático pra um SIEM, melhor ainda!"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:92
 translate english scene_19_testes_seguranca_ea57c31b:
 
-    # developer_test "E a restauração, testou também? Tem que simular pra saber se o backup funciona."
-    developer_test "E a restauração, testou também? Tem que simular pra saber se o backup funciona."
+    # developer_test "E restaurar, você testou? Só simulando pra saber se o backup funciona."
+    developer_test "E restaurar, você testou? Só simulando pra saber se o backup funciona."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:97
 translate english scene_19_testes_seguranca_d606a842:
@@ -81,14 +81,14 @@ translate english scene_19_testes_seguranca_d606a842:
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:100
 translate english scene_19_testes_seguranca_ae69a02b:
 
-    # developer_quality "Deu [maturidade_percentual]%%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
-    developer_quality "Deu [maturidade_percentual]%%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
+    # developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
+    developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:125
 translate english scene_19_testes_seguranca_26108af3:
 
-    # developer_security "Privacidade, segurança e testes: quanto mais investirmos, menos riscos teremos no futuro. Mantenham o checklist sempre atualizado!"
-    developer_security "Privacidade, segurança e testes: quanto mais investirmos, menos riscos teremos no futuro. Mantenham o checklist sempre atualizado!"
+    # developer_security "Quanto mais a gente cuida disso agora, menos risco lá na frente. Só mantenham o checklist atualizado."
+    developer_security "Quanto mais a gente cuida disso agora, menos risco lá na frente. Só mantenham o checklist atualizado."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:132
 translate english scene_19_testes_seguranca_eed9409d:
@@ -99,14 +99,14 @@ translate english scene_19_testes_seguranca_eed9409d:
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:139
 translate english scene_19_testes_seguranca_80efaa9a:
 
-    # developer_coding "Vamos revisar juntos linha a linha. Segurança se constrói em equipe!"
-    developer_coding "Vamos revisar juntos linha a linha. Segurança se constrói em equipe!"
+    # developer_coding "Vamos ver isso junto, linha por linha. Nessa parte eu também prefiro mais alguém olhando."
+    developer_coding "Vamos ver isso junto, linha por linha. Nessa parte eu também prefiro mais alguém olhando."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:143
 translate english scene_19_testes_seguranca_c246f349:
 
-    # developer_ai "Tenho um script de fuzzing que pode acelerar a detecção de falhas. Vou compartilhar contigo."
-    developer_ai "Tenho um script de fuzzing que pode acelerar a detecção de falhas. Vou compartilhar contigo."
+    # developer_ai "Eu tenho um script de fuzzing que acha falha bem mais rápido. Vou te mandar!"
+    developer_ai "Eu tenho um script de fuzzing que acha falha bem mais rápido. Vou te mandar!"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:146
 translate english scene_19_testes_seguranca_5c92d38c:
@@ -123,14 +123,14 @@ translate english scene_19_testes_seguranca_ba6bae72:
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:155
 translate english scene_19_testes_seguranca_24702855:
 
-    # "{i}Já em casa, você reflete sobre como aplicar práticas de teste, checklist, e governança é indispensável — e sente orgulho do amadurecimento profissional alcançado ao longo do projeto.{/i}"
-    "{i}Já em casa, você reflete sobre como aplicar práticas de teste, checklist, e governança é indispensável — e sente orgulho do amadurecimento profissional alcançado ao longo do projeto.{/i}"
+    # "{i}Já em casa, você ainda pensa na lista do que falta testar.{/i}"
+    "{i}Já em casa, você ainda pensa na lista do que falta testar.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:171
 translate english scene_19_testes_seguranca_5b9c180d:
 
-    # "{i}Fim da Semana 7\n\nAprendizado: Testes e segurança são processos contínuos, e a maturidade de um time depende tanto de técnica quanto de cultura de colaboração e transparência.{/i}"
-    "{i}Fim da Semana 7\n\nAprendizado: Testes e segurança são processos contínuos, e a maturidade de um time depende tanto de técnica quanto de cultura de colaboração e transparência.{/i}"
+    # "{i}Fim da Semana 7\n\nAgora existe um teste que tenta abrir o histórico com o perfil da recepção. Tem que dar acesso negado.{/i}"
+    "{i}Fim da Semana 7\n\nAgora existe um teste que tenta abrir o histórico com o perfil da recepção. Tem que dar acesso negado.{/i}"
 
 translate english strings:
 

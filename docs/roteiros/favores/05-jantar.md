@@ -62,14 +62,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 171 | Deixar a panela lavada na cozinha | `favor_escolher("jantar", "panela", "ficou")` |
 | `favor_historia_jantar_cena` · `if etapa == "preparar"` · linha 174 | Assumir a devolução da panela, se houver prazo possível | `fh_panela = favor_emprestar("jantar", "jantar_panela_funda", NOME_NPC_ROOMMATE, min(im_semana_atual + 1, 8))`; `favor_escolher("jantar", "panela", "emprestada" if fh_panela else "ficou")`; `fh_prazo_panela = favores_itens["jantar_panela_funda"]["prazo"]` |
 | `favor_historia_jantar_cena` · `elif etapa == "retorno"; if favor_historia_valor("jantar", "panela") == "emprestada"` · linha 209 | Devolver a panela limpa | `favor_devolver("jantar", "jantar_panela_funda")`; `favor_escolher("jantar", "panela", "devolvida")` |
-| `favor_historia_jantar_cena` · `elif etapa == "retorno"; if favor_historia_valor("jantar", "panela") == "emprestada"` · linha 215 | Manter a devolução pendente | Resposta: npc_roommate "Então vamos acertar isso antes da próxima refeição." |
-| `favor_historia_jantar_cena` · `elif etapa == "retorno"` · linha 245 | Arroz | Resposta: favor_lia "Arroz some primeiro. Compra dois." |
-| `favor_historia_jantar_cena` · `elif etapa == "retorno"` · linha 247 | Café | Resposta: favor_lia "Aí o Guto não sai mais daqui." |
-| `favor_historia_jantar_cena` · `elif etapa == "retorno"` · linha 249 | Etiqueta e caneta | Resposta: favor_lia "Finalmente alguém." |
-| `favor_historia_jantar_cena` · `elif etapa == "continuidade"` · linha 264 | A funda | Resposta: favor_lia "A funda. E ainda vai respingar no fogão." |
-| `favor_historia_jantar_cena` · `elif etapa == "continuidade"` · linha 266 | Duas pequenas | Resposta: favor_lia "Dois fogos, então. Gostei, sai na metade do tempo." |
+| `favor_historia_jantar_cena` · `elif etapa == "retorno"; if favor_historia_valor("jantar", "panela") == "emprestada"` · linha 215 | Manter a devolução pendente | Resposta: npc_roommate "Bora resolver isso antes da próxima refeição, que eu tô com saudade da minha panela!" |
+| `favor_historia_jantar_cena` · `elif etapa == "retorno"` · linha 245 | Arroz | Resposta: favor_lia "Arroz é o primeiro que some. Compra dois." |
+| `favor_historia_jantar_cena` · `elif etapa == "retorno"` · linha 247 | Café | Resposta: favor_lia "Ih, aí o Guto não sai mais daqui." |
+| `favor_historia_jantar_cena` · `elif etapa == "retorno"` · linha 249 | Etiqueta e caneta | Resposta: favor_lia "Etiqueta! Finalmente alguém falou em etiqueta." |
+| `favor_historia_jantar_cena` · `elif etapa == "continuidade"` · linha 264 | A funda | Resposta: favor_lia "A funda, é. E ainda vai respingar no fogão todo." |
+| `favor_historia_jantar_cena` · `elif etapa == "continuidade"` · linha 266 | Duas pequenas | Resposta: favor_lia "Duas bocas do fogão? Gostei, sai na metade do tempo." |
 | `favor_historia_jantar_cena` · `elif etapa == "continuidade"; elif favor_historia_valor("jantar", "panela") == "emprestada"` · linha 282 | Devolver a panela limpa agora | `favor_devolver("jantar", "jantar_panela_funda")`; `favor_escolher("jantar", "panela", "devolvida")` |
-| `favor_historia_jantar_cena` · `elif etapa == "continuidade"; elif favor_historia_valor("jantar", "panela") == "emprestada"` · linha 286 | Combinar a devolução depois | Resposta: npc_roommate "Então fica para antes da próxima refeição." |
+| `favor_historia_jantar_cena` · `elif etapa == "continuidade"; elif favor_historia_valor("jantar", "panela") == "emprestada"` · linha 286 | Combinar a devolução depois | Resposta: npc_roommate "Tá, mas antes da próxima refeição eu quero ela aqui." |
 
 </details>
 

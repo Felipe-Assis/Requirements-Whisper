@@ -1,6 +1,17 @@
 # Acertos do quiz extra; None quando o jogador não fez as perguntas extras.
 default acertos_extra = None
 
+init python:
+    def sa_mensagem_resumos(st, at):
+        # A mensagem da Nathalia fica na tela enquanto a semana fecha.
+        tam = 36 if texto_maior_ativo() else 30
+        return Window(VBox(
+            Text(NOME_DOUTORA_2, size=tam - 4, bold=True, color="#1f5f8b"),
+            Text(__("Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"), size=tam, color="#16212b"),
+            spacing=10), style="empty", background=Solid("#f4f8fb"), padding=(34, 28), xsize=860), None
+
+image sa_mensagem_resumos = DynamicDisplayable(sa_mensagem_resumos)
+
 label scene_17_tarde_estudos_tecnicos:
     $ set_available("developer_coding", "developer_management", "developer_requirements", "developer_project", "developer_security", "developer_test")
 
@@ -104,18 +115,18 @@ label scene_17_tarde_estudos_tecnicos:
         "Valeu o esforço! O importante é nunca parar de aprender."
 
     menu (tipo="conversa"):
-        "Gostaria de aprofundar algum tema?"
+        "Quer se aprofundar em alguma coisa?"
         "Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software.":
             show developer_quality positive at sa_lugar(right_zoom)
             developer_quality "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade."
-            developer_quality "Se quiser, tenho um template de checklist para revisar requisitos e código. Vou te enviar por e-mail!"
+            developer_quality "Ah, eu tenho um modelo de checklist pra revisar requisito e código. Vou te mandar por e-mail!" id scene_17_tarde_estudos_tecnicos_c4cf07e1
             $ add_friendship_point("developer_quality", 1)
             $ inventario.append("checklist_qualidade")
             hide developer_quality
         "Prefiro consultar [NOME_DEVELOPER_AI] para discutir machine learning.":
             show developer_ai positive at sa_lugar(right_zoom)
-            developer_ai "Topa uma call? Posso te mostrar notebooks práticos de classificação, clusterização e até uns exemplos reais de predição de exames médicos."
-            developer_ai "Ah, e tem vários datasets públicos para você experimentar algoritmos sem medo!"
+            developer_ai "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico." id scene_17_tarde_estudos_tecnicos_af359fe0
+            developer_ai "Ah, e tem um monte de dataset público pra você brincar com algoritmo sem medo!" id scene_17_tarde_estudos_tecnicos_0acf9764
             $ add_friendship_point("developer_ai", 1)
             $ inventario.append("notebook_ml_exemplo")
             hide developer_ai
@@ -126,14 +137,14 @@ label scene_17_tarde_estudos_tecnicos:
     show developer_test mesa enthusiastic at sa_lugar(left_zoom)
     with corte_de_plano
     $ cam25_foco(0.33, 0.34, 1.18)
-    developer_test "Se quiser revisar algum teste, me chama! Nada como aprender praticando."
+    developer_test "Quer revisar uns testes? Me chama! Praticando você pega muito mais rápido." id scene_17_tarde_estudos_tecnicos_76d475db
     $ cam25_foco(0.75, 0.42, 1.12, t=4.0)
-    developer_test "Aliás, já que você está aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado ao requisito de onde veio e ao teste que cobre."
+    developer_test "Aliás, já que você tá aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado no requisito de onde veio e no teste que cobre."
     $ cam25_sai()
     call rast_atividade("saude_rast_acesso") from _rast_s17
     call screen av_documento_tela(notebook_documento("sa_doc_trilha"))
     if rast_lacuna_achada("saude_rast_acesso"):
-        developer_test "C3 sem teste... bem visto. Escrevo hoje: teste_recepcao_nao_abre_historico. Entra na pipeline amanhã."
+        developer_test "C3 sem teste... Bem visto! Hoje mesmo eu escrevo um que tenta abrir o histórico com o perfil da recepção. Amanhã já entra na pipeline."
     else:
         developer_test "Quadro conferido. Semana que vem essa bateria roda inteira na pipeline."
     hide developer_test
@@ -141,7 +152,7 @@ label scene_17_tarde_estudos_tecnicos:
     $ inventario.append("anotacoes_tecnicas")
     "Você salva suas anotações, fecha o notebook e sente que tem base para os desafios dos próximos dias."
     call im_intermissao(5) from _im_saude_s5
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     $ set_available('all')
     play music music_home_reflecting fadein 1.3
     scene bg quarto_noite
@@ -151,13 +162,24 @@ label scene_17_tarde_estudos_tecnicos:
     scene bg quarto_noite_mesa
     with corte_de_plano
     $ cam25_foco(0.62, 0.45, 1.12, t=8.0, desfoque=0.0)
-    "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. Agora entende, na prática, como o gerenciamento de riscos e o acompanhamento do cronograma são vitais para o sucesso de um projeto — bem além da teoria.{/i}"
+    "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}" id scene_17_tarde_estudos_tecnicos_79c995fa
     $ cam25_sai()
+
+    # A última imagem da semana é a mensagem dela. A resposta vem na segunda, em scene_17b.
+    call mensagem_recebida_entrada("doutora_2") from _sa_s5_mensagem_nathalia
+    show doutora_2 portrait at retrato_remoto
+    with dissolve
+    doutora_2 "(mensagem) Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"
+    hide doutora_2
+    show sa_mensagem_resumos as ultima_imagem at Position(xalign=0.5, yanchor=0.5, ypos=330)
+    with dissolve
 
     window hide
     pause 1.1
     window show
 
-    "Fim da Semana 5\n\nAprendizado: Gestão de riscos e cronogramas não são só burocracia. Quando bem aplicados, garantem organização, transparência e qualidade no desenvolvimento de software."
+    "Fim da Semana 5" id scene_17_tarde_estudos_tecnicos_3ea72cf3
+    hide ultima_imagem
+    with dissolve
 
     return

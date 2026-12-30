@@ -82,7 +82,7 @@ init python:
             base["pendencia"] = ("co_legado", _("Reaplicar a rotina das 72 h nos nove chamados da madrugada e conferir na trilha. Hoje eles estão fechados, mas sem a linha de quem fechou."))
         elif reversao == "pausa":
             base["chamados_abertos"] = CO_JANELA_CHAMADOS_PAUSA
-            base["pendencia"] = ("co_qualidade", _("Pausar a rotina custou doze senhas abertas até as cinco da manhã. No próximo ensaio, testar a reversão pela marca e decidir se ainda precisa pausar."))
+            base["pendencia"] = ("co_qualidade", _("Com a rotina parada, a central fechou duas senhas à mão, e dez esperaram a rodada das quatro. No próximo ensaio, testar a reversão pela marca e decidir se ainda precisa pausar."))
         elif reversao == "marca":
             base["pendencia"] = ("co_legado", _("A marca id_carga entra em toda carga futura. Ela só desfaz inserção: se a carga um dia atualizar linha antiga, a marca não basta."))
         return base
@@ -135,8 +135,8 @@ init python:
     def co_fila_fala_edson(ids):
         r = co_fila_simular_ordem(ids)
         if ids.index("48301") < ids.index("48303"):
-            return _("A VPN da subestação ficou esperando a impressora. O Wellington ficaria sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
-        return _("A VPN da subestação ainda passa do prazo. O Wellington ficaria sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+            return _("A VPN da subestação ficou esperando a impressora! O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
+        return _("A VPN da subestação ainda passa do prazo. O Wellington ia ficar sem VPN até as {h}.").format(h=co_fila_hora(r["fim"]["48303"]))
 
     def co_fila_quadro():
         linhas = []
@@ -152,9 +152,9 @@ init python:
         r = co_fila_simular(regra)
         ordem = ", ".join(c["id"] for c in r["ordem"])
         if not r["atrasados"]:
-            return _("Ordem: {ordem}. Todos saem dentro do prazo.").format(ordem=ordem)
+            return _("A ordem fica {ordem}. Todos saem dentro do prazo.").format(ordem=ordem)
         c = next(c for c in CO_FILA_CHAMADOS if c["id"] == r["atrasados"][0])
-        return _("Ordem: {ordem}. O {id} ({titulo}) termina {m} min depois do prazo.").format(
+        return _("A ordem fica {ordem}. O {id} ({titulo}) termina {m} minutos depois do prazo.").format(
             ordem=ordem, id=c["id"], titulo=__(c["titulo"]), m=r["atraso_max"])
 
     def co_triagem_comparar():
@@ -260,7 +260,7 @@ label co_ensaio_registro:
         with corte_de_plano
         $ cam25_foco(0.51, y=0.34, z=1.14)
         "{i}Na mesa de [NOME_CO_LEGADO], o registro do ensaio chega em tempo real no notebook. Ao lado, os dois scripts de reversão que ele escreveu.{/i}"
-        co_legado "Escrevi os dois e só confio em um. Não vou dizer qual. Deixa o registro responder."
+        co_legado "Eu escrevi os dois e só confio em um. Não vou dizer qual, olha o registro e me fala."
     else:
         scene bg compasso_escritorio_telas_noite
         show co_qualidade neutral at corp_pos(900, 0.62)
@@ -279,9 +279,9 @@ label .abrir:
             "{i}Carga, rodada 1 · 200 mil descrições, só INSERT, nenhum UPDATE. Matriz de 2008 a 2012: 4.200 rejeitadas, acento de outro padrão. Matriz de 2013 a 2019: 1.200, aspas coladas do Word. Total: 5.400, os 2,7\%.{/i}"
             "{i}Linha das filiais: 0 rejeitadas em 2.000 lidas. Anotação ao lado: \"amostra; a cópia de produção não trouxe o servidor de Belém\".{/i}"
             if co_ensaio_papel == "rollback":
-                co_legado "Belém tinha servidor próprio em 2009. Eu devia ter lembrado de pedir a cópia."
+                co_legado "Belém tinha servidor próprio em 2009, e eu devia ter lembrado de pedir a cópia."
             else:
-                co_qualidade "O ensaio não prova o que não leu. Filial sem cobertura entra na RFC como risco aberto."
+                co_qualidade "O ensaio não prova nada sobre o que ele não leu. Filial sem cobertura entra na RFC como risco aberto."
             jump .abrir
 
         "A reversão A: restaurar a tabela de antes da carga." if "restauracao" not in co_ensaio_dados_vistos:
@@ -308,23 +308,23 @@ label .abrir:
         "Restaurar a tabela como estava antes da carga.":
             $ co_ensaio_reversao = "restauracao"
             if co_ensaio_papel == "rollback":
-                co_legado "A mais simples. Foi a primeira que eu escrevi também."
+                co_legado "É a mais simples. Foi a primeira que eu escrevi também."
             else:
-                co_qualidade "Registrado. No ensaio ela apagou 14 linhas da rotina. Na janela a conta pode ser outra."
+                co_qualidade "Registrado. Mas no ensaio ela apagou 14 linhas da rotina, e na janela esse número pode ser outro."
 
         "Apagar só as linhas com a marca da carga.":
             $ co_ensaio_reversao = "marca"
             if co_ensaio_papel == "rollback":
-                co_legado "Foi esse que eu escolheria. Só vale porque a carga só insere. Se um dia ela atualizar linha antiga, a marca não basta."
+                co_legado "Era esse que eu ia escolher. Mas ele só vale porque a carga só insere. Se um dia ela atualizar linha antiga, a marca não basta."
             else:
-                co_qualidade "Entra no roteiro: reversão pela marca id_carga. Só vale enquanto a carga só inserir."
+                co_qualidade "Então entra no roteiro a reversão pela marca id_carga. Ela serve enquanto a carga só inserir linha."
 
         "Pausar a rotina das 72 h durante a janela e restaurar a tabela.":
             $ co_ensaio_reversao = "pausa"
             if co_ensaio_papel == "rollback":
-                co_legado "Funciona. Mas alguém precisa lembrar de religar a rotina antes das quatro. Anoto como passo sete."
+                co_legado "Funciona, mas alguém tem que lembrar de religar a rotina antes das quatro. Vou anotar como passo sete."
             else:
-                co_qualidade "Dá certo, mas vira um passo a mais na RFC e quatro horas sem o fechamento automático da central. Eu mexo na RFC."
+                co_qualidade "Dá certo, mas é um passo a mais na RFC, e a central fica quatro horas sem o fechamento automático. Eu ajusto a RFC."
 
     $ co_ensaio_decidido_por = "voce"
     $ advance_minutes(20)
@@ -342,11 +342,11 @@ label co_janela_reversao:
         co_qualidade "Conferi a trilha: nove linhas da rotina, nenhuma a menos."
     elif co_ensaio_reversao == "restauracao":
         "{i}Em seis minutos, a tabela volta ao estado das 23h30. A rotina das 72 h tinha gravado nove linhas depois disso, à 1h e às 2h, e as nove saem junto.{/i}"
-        co_qualidade "Conferi a trilha: nove fechamentos automáticos sem a linha de quem fechou. Os chamados continuam fechados, mas a trilha não diz por quê."
-        co_legado "Anoto. Vou reaplicar a rotina nesses nove chamados e conferir a trilha." id co_janela_reversao_f4b814a3
+        co_qualidade "Conferi a trilha, e são nove fechamentos automáticos sem a linha de quem fechou. Os chamados continuam fechados, mas a trilha não diz por quê."
+        co_legado "Deixa comigo. Vou reaplicar a rotina nesses nove chamados e conferir a trilha." id co_janela_reversao_f4b814a3
     elif co_ensaio_reversao == "pausa":
         "{i}A rotina das 72 h está pausada desde a meia-noite, então não há linha dela para perder. A restauração leva seis minutos e só desfaz o que era da carga.{/i}"
-        co_qualidade "A pausa fez o serviço dela. O preço é a fila da central: até as quatro, senha vencida vai juntando sem ninguém fechar."
+        co_qualidade "A pausa funcionou. O preço é a fila da central, que vai juntando senha vencida até a rodada das quatro."
     else:
         "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Compasso continua no lugar.{/i}"
     return
@@ -355,14 +355,14 @@ label co_janela_reversao:
 # Semana 8 · segunda à tarde, na central. O que a equipe observa e o que fica com dono.
 label co_acompanhamento_cena:
     if co_ensaio_reversao == "marca":
-        co_supervisora "Conferi a trilha de sábado: as linhas da madrugada estão todas, com \"sistema\" e a hora. Nada para explicar em planilha."
+        co_supervisora "Conferi a trilha de sábado e tá tudo lá, cada linha da madrugada com \"sistema\" e a hora. Dessa vez eu não vou ter que explicar nada em planilha."
     elif co_ensaio_reversao == "restauracao":
-        co_supervisora "A trilha de sábado tem um buraco entre 1h e 2h: nove senhas fechadas sem dizer por quem. Em 2021 eu gastei uma semana de planilha com isso. Desta vez [NOME_CO_LEGADO] já me mandou a lista."
+        co_supervisora "A trilha de sábado tem um buraco entre 1h e 2h: nove senhas fechadas sem dizer por quem. Em 2021 isso me custou uma semana de planilha. Dessa vez o [NOME_CO_LEGADO] já me mandou a lista."
     elif co_ensaio_reversao == "pausa":
-        co_supervisora "Doze chamados de senha passaram das 72 h durante a pausa. Meu pessoal fechou dois à mão. O resto ficou na fila até as cinco. Foi combinado, mas conta como custo."
+        co_supervisora "Doze chamados de senha passaram das 72 h durante a pausa. Meu pessoal fechou dois na mão, e os outros dez esperaram a rodada das quatro. Foi combinado, eu sei, mas tem custo."
 
     if co_ensaio_reversao:
-        co_qualidade "Fica em aberto, cada coisa com dono."
+        co_qualidade "Isso aqui fica em aberto, e cada coisa tem dono."
         $ _co_itens = co_acompanhamento()
         $ _co_i = 0
         while _co_i < len(_co_itens):
@@ -375,7 +375,7 @@ label co_acompanhamento_cena:
 # A TV da central (piloto 3) é a terceira opção do primeiro menu: as duas primeiras e o laço
 # .regra continuam iguais. Na TV, ordem que coincide com uma regra conta como aquela regra.
 label co_retrospectiva_fila:
-    co_supervisora "Antes de vocês saírem: trouxe a fila de sábado de manhã. Quer olhar comigo? É coisa de dez minutos."
+    co_supervisora "Antes de vocês saírem, eu trouxe a fila de sábado de manhã. Quer olhar comigo? É coisa de dez minutos."
 
     menu (tipo="conversa"):
         "Olhar a fila com [NOME_CO_SUPERVISORA].":
@@ -403,9 +403,9 @@ label .regra:
 
         "Ordem de chegada: quem chegou primeiro é chamado primeiro." if "chegada" not in co_retro_fila_regras:
             $ _co_regra = "chegada"
-        "Prioridade; no empate, quem chegou primeiro." if "prioridade" not in co_retro_fila_regras:
+        "Prioridade, e no empate quem chegou primeiro." if "prioridade" not in co_retro_fila_regras:
             $ _co_regra = "prioridade"
-        "Prioridade; no empate, quem tem o prazo mais curto." if "prazo" not in co_retro_fila_regras:
+        "Prioridade, e no empate quem tem o prazo mais curto." if "prazo" not in co_retro_fila_regras:
             $ _co_regra = "prazo"
         "Ficar com esta regra." if co_retro_fila_regras:
             jump .fim_fila
@@ -417,14 +417,14 @@ label .regra:
     $ _co_resultado = co_fila_resultado(_co_regra)
     co_supervisora "[_co_resultado]"
     if _co_regra == "chegada" and co_fila_simular("chegada")["atrasados"]:
-        co_solicitante "A VPN da subestação ficou esperando a impressora. O Wellington ficaria sem VPN até as 9h45."
+        co_solicitante "Quer dizer que a VPN da subestação ficou esperando a impressora? O Wellington ia ficar sem VPN até as 9h45!"
     if len(co_retro_fila_regras) < 3:
         $ _co_pergunta = _("Quer testar outra regra com os mesmos quatro chamados?")
         jump .regra
 
 # TV da central: trocar dois cartões de lugar ou usar um atalho de regra. Amostra, sem chamado real.
 label .tv:
-    co_supervisora "Quatro chamados, um atendente. Monta a manhã. Toca num cartão e depois noutro para trocar os dois."
+    co_supervisora "São quatro chamados e um atendente só. Monta a manhã aí: toca num cartão e depois em outro pra trocar os dois de lugar."
     $ _co_ordem = [c["id"] for c in CO_FILA_CHAMADOS]
     $ _co_edson = False
     window hide
@@ -442,9 +442,9 @@ label .tv_laco:
         window auto
         if not co_fila_simular_ordem(_co_ordem)["atrasados"]:
             if co_fila_regra_da_ordem(_co_ordem) == "prazo":
-                co_supervisora "Agora todo mundo cabe. Repara que a regra não mudou. Mudou o desempate."
+                co_supervisora "Agora cabe todo mundo! E repara que a regra é a mesma, só mudou o desempate."
             else:
-                co_supervisora "Agora todo mundo cabe."
+                co_supervisora "Agora cabe todo mundo."
         jump .fim_fila
     $ _co_ordem = co_fila_aplicar(_co_ordem, _co_acao)
     $ _co_regra = co_fila_regra_da_ordem(_co_ordem)
@@ -468,7 +468,7 @@ label .fim_fila:
     $ _co_tv = False
     if co_retro_aula_aplicada("fila"):
         co_supervisora "Você já tinha mexido com desempate na aula. Olha como ele muda a espera nessa fila."
-    co_supervisora "Regra de fila é decisão sobre quem espera. Quando duas coisas empatam, alguém escolhe o desempate, mesmo que não saiba."
+    co_supervisora "Com regra de fila você tá decidindo quem espera. Quando dois chamados empatam, alguém escolhe o desempate, mesmo sem saber que escolheu."
     $ _co_obs = co_fila_observacao()
     if _co_obs:
         $ _co_novo = co_retro_aplicar("fila", _co_obs, {"desempate": _co_obs}, {"retrospectiva": "fila", "regras": list(co_retro_fila_regras)})
@@ -476,25 +476,25 @@ label .fim_fila:
             "{i}Você anota como o desempate mudou a espera na amostra.{/i}"
 
     $ _co_t = co_triagem_comparar()
-    co_supervisora "Segunda história. A central testou duas sugestões automáticas de triagem numa amostra de oito chamados, três deles urgentes."
+    co_supervisora "Tem outra história. A central testou duas sugestões automáticas de triagem numa amostra de oito chamados, e três deles eram urgentes."
     "{i}A sugestão A marcou como urgente só o servidor da diretoria. A sugestão B marcou os três urgentes e mais dois: a newsletter com URGENTE no assunto e o pedido com \"crítico\" na descrição.{/i}"
-    co_supervisora "As duas acertaram seis de oito. A deixou a folha e a VPN na fila normal. B deu dois alarmes falsos."
+    co_supervisora "As duas acertaram seis de oito. Só que a A deixou a folha e a VPN na fila normal, e a B deu dois alarmes falsos."
 
     menu (tipo="trabalho"):
         "Qual sugestão orienta a fila de segunda?"
 
         "A: não dá alarme falso, mesmo deixando dois urgentes passarem.":
             $ co_retro_triagem = "a"
-            co_supervisora "A fila fica limpa. A folha e a VPN esperam até alguém abrir. Boa regra se tiver quem abra todo chamado."
+            co_supervisora "A fila fica limpa, mas a folha e a VPN esperam até alguém abrir. Só serve se tiver gente pra abrir todo chamado."
         "B: pega os três urgentes, e alguém confere os cinco que ela marcou.":
             $ co_retro_triagem = "b"
-            co_supervisora "Cinco conferências curtas. Dois alarmes falsos descem e três urgentes sobem na hora. A sugestão orienta a fila. Quem fecha o chamado continua sendo gente."
+            co_supervisora "São cinco conferências curtas: dois alarmes falsos descem e três urgentes sobem na hora. A sugestão ajuda a ordenar a fila, mas quem fecha chamado continua sendo gente."
         "Nenhuma: abrir os oito à mão.":
             $ co_retro_triagem = "manual"
-            co_supervisora "Nada escapa. Em compensação, oito conferências, e a sugestão nem poupou trabalho. Dá certo com oito. Com oitocentos, não."
+            co_supervisora "Assim nada escapa. Em compensação são oito conferências, e a sugestão nem poupou trabalho. Com oito dá certo, com oitocentos não dá."
 
     if co_retro_aula_aplicada("ia"):
-        co_supervisora "Você já tinha comparado os erros na aula. Nesta amostra dá pra ver quem ficaria esperando."
+        co_supervisora "Você já tinha comparado os erros na aula. Nessa amostra dá pra ver quem ia ficar esperando."
     $ _co_obs = co_triagem_observacoes(co_retro_triagem)
     $ _co_novo = co_retro_aplicar("ia", _co_obs["tipo_erro"], _co_obs, {"retrospectiva": "ia", "escolha": co_retro_triagem})
     if _co_novo:

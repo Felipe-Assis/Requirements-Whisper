@@ -57,12 +57,12 @@ testsuite encontros_semana7:
         parameter caso = [("saude", "Dizer que pode", "segue a receita de novo", "Antes de começar", "observar", 60),
                           ("saude", "Dizer que pode", "cozinha desta vez", "Testada por", "ela_faz", 60),
                           ("saude", "Dizer que pode", "Pôr mais caldo", "Antes de começar", "remendo", 60),
-                          ("startup", "Voltar e ver", "Dizer o que a pessoa faz", "Pedir que ele diga", "acao", 60),
-                          ("startup", "Voltar e ver", "Prometer o resultado", "Perguntar quem mais", "promessa", 60),
-                          ("startup", "Voltar e ver", "Listar tudo", "Pedir que ele diga", "lista", 60),
-                          ("corporativo", "Descer para o café", "Descobrir por que", "Perguntar quando", "perguntar", 30),
-                          ("corporativo", "Descer para o café", "Rodar o script", "Perguntar o que ele", "limpar", 30),
-                          ("corporativo", "Descer para o café", "Deixar como está", "Perguntar quando", "deixar", 30)]
+                          ("startup", "Voltar e ver", "Dizer o que a pessoa faz", "Pedir que ele diga", "acao", 100),
+                          ("startup", "Voltar e ver", "Prometer o resultado", "Perguntar quem mais", "promessa", 100),
+                          ("startup", "Voltar e ver", "Listar tudo", "Pedir que ele diga", "lista", 100),
+                          ("corporativo", "Descer para o café", "Descobrir por que", "Perguntar quando", "perguntar", 100),
+                          ("corporativo", "Descer para o café", "Rodar o script", "Perguntar o que ele", "limpar", 100),
+                          ("corporativo", "Descer para o café", "Deixar como está", "Perguntar quando", "deixar", 100)]
         $ rw_jv_rota, rw_jv_a, rw_jv_b, rw_jv_c, rw_jv_valor, rw_jv_min = caso
         $ rw_jv_quem = {"saude": "saude_npc_recepcao", "startup": "st_ceo", "corporativo": "co_dev"}[rw_jv_rota]
         $ rw_jv = {"rota": rw_jv_rota, "label": "encontro_" + {"saude": "sonia", "startup": "vinicius", "corporativo": "kaua"}[rw_jv_rota]}
@@ -79,7 +79,7 @@ testsuite encontros_semana7:
         advance until "Depois da cena."
         assert eval encontros_semana7 == {rw_jv_rota: rw_jv_valor}
         assert eval rw_jv_avaliacao() == rw_jv["antes"] and rw_jv_disponiveis() == rw_jv["disp"]
-        # 18h na saída; startup espera até 18h30 e gasta meia hora.
+        # 18h na saída; startup e corporativo esperam escurecer, às 19h10, e gastam meia hora.
         assert eval game_hour * 60 + game_minute == rw_jv["dia"] + rw_jv_min
         assert eval not cam_ativo and not cg_ativa and not renpy.showing("joice") and not renpy.showing(rw_jv_quem)
         assert eval not any(renpy.get_screen(t) for t in ("loja_frase", "salao_clientes", "salao_antigo"))
@@ -91,7 +91,7 @@ testsuite encontros_semana7:
         $ rw_jv_lido = []
         run Jump("rw_jv_cena")
         advance until eval renpy.showing("saude_npc_recepcao") and not disponivel_saude_npc_recepcao
-        advance until eval (rw_jv_lido.append(_last_say_what or "") or "Está tudo aí" in (_last_say_what or ""))
+        advance until eval (rw_jv_lido.append(_last_say_what or "") or "Tá tudo aí" in (_last_say_what or ""))
         assert screen "receita_sonia"
         advance until screen "choice"
         # O papel não pode cobrir as respostas.
@@ -108,15 +108,15 @@ testsuite encontros_semana7:
         $ persistent.texto_maior, _preferences.transitions, persistent.vida_movimento = True, 0, False
         $ rw_jv = {"rota": "saude", "label": "almoco_sonia", "semana": 5, "bg": "escritorio_manha_quadro", "hora": (10, 0)}
         run Jump("rw_jv_cena")
-        advance until eval "Está tudo aí" in (_last_say_what or "")
+        advance until eval "Tá tudo aí" in (_last_say_what or "")
         assert eval plano_nome() == "refeitorio_almoco_sonia" and bool(renpy.get_screen("receita_sonia"))
         run FileSave("rw_jv", confirm=False)
         advance
         run FileLoad("rw_jv", confirm=False)
-        pause until eval "Está tudo aí" in (_last_say_what or "")
+        pause until eval "Tá tudo aí" in (_last_say_what or "")
         assert eval plano_nome() == "refeitorio_almoco_sonia" and bool(renpy.get_screen("receita_sonia"))
         run Rollback()
-        pause until eval "Está tudo aí" not in (_last_say_what or "")
+        pause until eval "Tá tudo aí" not in (_last_say_what or "")
         advance until screen "choice"
         click "quase não cozinha"
         advance until "Depois da cena."
@@ -185,10 +185,10 @@ testsuite encontros_semana7:
     # Cada desfecho com e sem a decisão anterior: vazio é save feito antes destas cenas.
     testcase desfechos_com_e_sem_memoria:
         parameter caso = [("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {"joseph_relato": "passos"}, {"saude": "observar"}, "Obrigado por explicar", "agora diz"),
-                          ("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {}, {}, "todo mundo respondeu", "Quarenta minutos, uma concha"),
-                          ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"st_pitch_corte": "essencial", "amizade_st_ceo": 8}, {}, "voltar para visitar", "Meu caderno"),
-                          ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"amizade_st_ceo": 2}, {}, "tinha um lápis no meio", "loja de aplicativos"),
-                          ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {"co_kaua_agenda": "apagar"}, {}, "O salão está de pé", "Toca até hoje"),
+                          ("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {}, {}, "todo mundo respondeu", "Quarenta minutos mexendo"),
+                          ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"st_pitch_corte": "essencial", "amizade_st_ceo": 8}, {}, "voltar pra visitar", "Meu caderno"),
+                          ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"amizade_st_ceo": 2}, {}, "teve um lápis no meio", "loja de aplicativos"),
+                          ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {"co_kaua_agenda": "apagar"}, {}, "O salão tá de pé", "toca até hoje"),
                           ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {}, {}, "o legado de alguém", "seis pessoas")]
         $ rw_jv = {"rota": caso[0], "label": caso[1], "bg": caso[2], "visitas": caso[4], "semana": 8, "valores": caso[3]}
         $ rw_jv_frases, rw_jv_lido = [caso[5], caso[6]], []
@@ -206,7 +206,7 @@ testsuite encontros_semana7:
         assert eval not cg_ativa and plano_nome() == "demo_day_coxia"
 
     testcase salvar_carregar_e_desfazer:
-        parameter caso = [("saude", "sonia", "Dizer que pode", "segue a receita", "Este aqui, do pote", "favor_republica_cozinha_noite", "saude_npc_recepcao"),
+        parameter caso = [("saude", "sonia", "Dizer que pode", "segue a receita", "Esse aqui, do pote", "favor_republica_cozinha_noite", "saude_npc_recepcao"),
                           ("startup", "vinicius", "Voltar e ver", "Prometer", "isso é enorme", "startup_mesa_visita_noite", "st_ceo"),
                           ("corporativo", "kaua", "Descer para", "Descobrir", "um campo de cuidado", "cafe_torre_mesa_noite", "co_dev")]
         $ rw_jv = {"rota": caso[0], "label": "encontro_" + caso[1]}

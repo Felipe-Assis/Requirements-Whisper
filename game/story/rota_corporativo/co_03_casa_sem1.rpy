@@ -5,7 +5,7 @@
 label co_03_casa_sem1:
     $ set_available('all')
     if im_retorno_apresentado(1):
-        $ time_at_least(19, 0)
+        $ time_at_least(19, 10)
         scene bg quarto_noite
         with (fade if im_animacoes_ligadas() else None)
         "{i}Sexta à noite. Em casa, você pensa no primeiro dia: o crachá provisório, a sala gelada dos servidores e o chamado 48213, marcado como Resolvido sem uma linha sobre o que foi feito.{/i}"
@@ -34,14 +34,14 @@ label co_03_casa_sem1:
     scene bg cozinha_noite_mesa
     show npc_roommate mesa at cozinha_mesa_rafa
     with corte_de_plano
-    npc_roommate "E aí, [player_name]! Primeira semana em empresa grande. Conta: é só reunião mesmo?"
+    npc_roommate "E aí! Primeira semana em empresa grande, hein? Me conta, é só reunião mesmo?"
     call convivencia_trocar_contato("npc_roommate")
     "\"Tem reunião, sim\", você responde. \"E até mudança tem formulário. Para mexer no sistema, tem pedido, comitê e horário marcado de madrugada.\""
     # Rafa se levanta para o café: volta o plano aberto, com ele de pé perto da geladeira.
     scene bg cozinha_noite
     show npc_roommate base_thinking at compasso_posicao(right_zoom)
     with corte_com_gente
-    npc_roommate "De madrugada? Que horror."
+    npc_roommate "De madrugada? Que horror!"
     "\"Uma mudança pequena no fechamento já zerou um relatório da diretoria. O formulário até parece pouco.\""
     show npc_roommate base_positive
     npc_roommate "Tá, me convenceu. Mas se pedirem formulário pra fazer café, você me avisa."
@@ -81,10 +81,10 @@ label co_03_casa_sem1:
 
         "\"Valeu! Vou dar uma olhada e anotar as dúvidas.\"":
             $ add_friendship_point("co_mentora", 1)
-            co_mentora "(mensagem) Ótimo. Dúvida anotada já é metade da conversa de segunda. Bom descanso!"
+            co_mentora "(mensagem) Ótimo. Traz as dúvidas na segunda, que a gente começa por elas. Bom descanso!"
 
         "\"Preciso ler tudo no fim de semana?\"":
-            co_mentora "(mensagem) Não. Segunda a gente lê junto. Fim de semana é descanso."
+            co_mentora "(mensagem) Não, segunda a gente lê junto. Aproveita o fim de semana para descansar."
 
         "Só curtir a mensagem.":
             "{i}Você curte a mensagem e deixa o celular de lado por um instante.{/i}"
@@ -98,13 +98,17 @@ label co_03_casa_sem1:
     "{i}Você apaga a luz pensando em quantas regras um sistema junta em dezesseis anos, e em quantas delas ninguém lembra.{/i}"
 
     stop music fadeout 1.5
+    # A última imagem da semana: Resolvido, com a solução em branco.
     scene black
+    show ultima_imagem co_1
     with fade
 
     window hide
     pause 1.0
     window show
 
-    "Fim da Semana 1\n\nAprendizado: num sistema legado, o ciclo começa entendendo o que já existe."
+    "Fim da Semana 1"
+    scene black
+    with dissolve
 
     return

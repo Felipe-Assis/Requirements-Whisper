@@ -105,7 +105,7 @@ init 3 python:
                 "st_techlead": ("programando", _("Otávio preparando o teste de carga")),
                 "st_estudante": ("observando", _("Bia, Joana e Rayane testando a versão nova")),
                 "st_mentora": ("descansando", _("Tainá respirando depois de uma reunião")),
-                "st_qualidade": ("estudando", _("Lorena anotando o teste com calouros")),
+                "st_qualidade": ("estudando", _("Lorena anotando o teste com o pessoal do primeiro ano")),
                 "st_ceo": ("reuniao", _("Vinícius ensaiando o pitch no palco")),
             }},
         7: {"dia": _("Quarta"), "inicio": (11, 30), "bloco": 180, "mesmo_dia": True,
