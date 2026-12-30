@@ -138,10 +138,10 @@ testsuite destaque_nomes:
         assert eval rw_destaque.tem_cor("say", "what")
         run ShowMenu("preferences")
         pause until screen "preferences"
-        assert "Destacar nomes e lugares: sim"
+        assert "Destacar nomes e lugares: Ligado, escolhido"
         screenshot rw_insp.cap("destaque_preferencia")
-        click id "pref_destaque_nomes"
-        assert "Destacar nomes e lugares: não"
+        click id "pref_destaque_nomes_nao"
+        assert "Destacar nomes e lugares: Desligado, escolhido"
         assert eval persistent.destaque_nomes is False
         keysym "game_menu"
         pause until not screen "preferences"

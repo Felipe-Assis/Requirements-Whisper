@@ -9,8 +9,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | Código | Item | Estado | Falta |
 |---|---|---|---|
 | T01 | Uma cara por empresa | Sendo feito | 1B, no começo |
-| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | Sendo feito | bancadas na 1D |
-| T03 | Desligar voz e movimento, com botão de teste | Sendo feito | |
+| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | Sendo feito | Preferências no jogo; Salvar e Carregar na 1B, bancadas na 1D |
+| T03 | Desligar voz e movimento, com botão de teste | No jogo | a voz das cenas ainda não tem gravação |
 | T04 | Carregar que explica | Base pronta | tela na 1B |
 | T05 | Onde eu parei | Base pronta | tela na 1B |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
@@ -35,7 +35,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C11 | O que vive em cada aparelho | Sendo feito | telas na 2A e 2B |
 | C12 | Linha embaixo do nome, mural e fotos do grupo | Sendo feito | 2A e 2C |
 | C13 | Aonde eu vou agora? | Sendo feito | 2A |
-| C14 | Câmera em Fotos, filtros e álbum | Sendo feito | 2F |
+| C14 | Câmera em Fotos, filtros e álbum | Sendo feito | ajustes da revisão; tentar voltar a 24 fotos |
 | C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
 | C16 | Tempo do jogo numa tabela | Sendo feito | celular e mapa na 2A |
 | C17 | Frescobol e Xô, Pombo! | Base pronta | ícone na 2A, convites após a 2C |
@@ -52,11 +52,12 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Sendo feito | três estudos no jogo; encaixe com 1A e 1C |
-| P01 | Luz do lugar no personagem | Sendo feito | ajuste da pele nos servidores e da troca de cena, pedido pela revisão |
-| P02 | Sombra projetada | Sendo feito | aprovada; retoque da silhueta e ligação nas cenas |
-| P03 | Objetos pequenos na aproximação | Sendo feito | aprovados nas quatro cenas; procurar outras parecidas |
-| P05 | Emotes sem rosto | Em revisão | aplicar depois das falas e do encaixe |
-| D13 | Personagens que não encaixam | Sendo feito | revisão |
+| P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
+| P02 | Sombra projetada | Em revisão | ajuste para a web feito |
+| P03 | Objetos pequenos na aproximação | Sendo feito | prontos em onze cenas; entram junto com os textos da 1C |
+| P05 | Emotes sem rosto | Sendo feito | nove prontos; doze novos, lugar e gesto próprios de cada um na 1F; aplicar depois das falas e do encaixe |
+| D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |
+| D14 | Fonte padrão do jogo | Em estudo | página para o dono votar |
 
 ## História e falas
 
@@ -107,7 +108,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| P07, P08 | Sons e suspiros | Sendo feito | aprovados; entrando no jogo |
+| P07, P08 | Sons e suspiros | Sendo feito | papel, foto, cordão e suspiros na main; vibração, candidatura e reunião faltam nas cenas (1C) |
 | V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
 | V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |
