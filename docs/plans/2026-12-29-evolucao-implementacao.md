@@ -360,7 +360,7 @@ Suítes: `audio_direction`, `audio_reacoes`, `evolucao_corporativo`, `localizaca
 ## Riscos e registro
 
 Se faltar prova ou uma mudança afetar outra frente, registrar a pendência e chamar a coordenação antes de fechar. Medir tempo de leitura e tamanho dos pacotes contra a base. Movimento e voz podem ser desligados separadamente.
-Cada frente aponta o que ficou desatualizado. A coordenação consolida `CLAUDE.md`, `AGENTS.md`, `docs/jogo-atual.md`, `docs/guia/mecanicas.md`, `docs/rotas/`, `docs/personagens.md`, `docs/PERSONAS.md`, `tools/audio/README.md` e `docs/itch/` conforme o impacto.
+**O guia visual acompanha cada junção.** O que quem joga percebe entra em `docs/catalogo/guia.html` no mesmo lote, pela curadoria de `tools/guia/`, sem retirar o que ainda vale. Só o que já está na `main`. Cada frente aponta o que ficou desatualizado. A coordenação consolida `CLAUDE.md`, `AGENTS.md`, `docs/jogo-atual.md`, `docs/guia/mecanicas.md`, `docs/rotas/`, `docs/personagens.md`, `docs/PERSONAS.md`, `tools/audio/README.md` e `docs/itch/` conforme o impacto.
 
 ## Acompanhamento
 
