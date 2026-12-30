@@ -240,14 +240,14 @@ label joice_projeto_corporativo:
             return
 
     $ joice_projeto_ausentes("co_solicitante")
-    # O tempo livre pode ter terminado antes ou depois das seis.
+    # O tempo livre pode ter terminado antes ou depois de escurecer.
     if game_hour < 17:
         $ set_time(17, 15)
     $ advance_minutes(5)
     play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     scene bg cafe_torre_terreo_dia
-    if game_hour >= 18:
+    if time_period() == "noite":
         scene bg cafe_torre_terreo_noite
     show joice campus_neutral at g1_pe(560, 0.60)
     with fade

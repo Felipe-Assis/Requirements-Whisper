@@ -174,7 +174,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_3_reuniao_inicial` · linha 130 | Posso ajudar no que for preciso! | `add_friendship_point("developer_test", 1)` |
 | `scene_3_reuniao_inicial` · linha 154 | Para evitar vulnerabilidades desde o começo. | `add_friendship_point("developer_security", 1)` |
 | `scene_3_reuniao_inicial` · linha 157 | Porque consertar bug de segurança no fim sai caro. | `add_friendship_point("developer_security", 1)` |
-| `scene_3_reuniao_inicial` · linha 160 | Nunca pensei nisso, mas quero aprender. | Resposta: developer_security "Ótimo! Já começamos bem, então. Vamos falar bastante sobre segurança durante o projeto, inclusive revisando logs e acessos, como pede a LGPD." |
+| `scene_3_reuniao_inicial` · linha 160 | Nunca pensei nisso, mas quero aprender. | Resposta: developer_security "Então já começou bem. A gente vai falar bastante disso no projeto, até revisando log e acesso, como pede a LGPD." id scene_3_reuniao_inicial_59ea5532 |
 
 </details>
 
@@ -261,7 +261,8 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 75 | `scene bg cozinha_noite_mesa` |
 | 76 | `show npc_roommate mesa at cozinha_mesa_rafa` |
 | 85 | `scene bg quarto_noite` |
-| 99 | `scene black` |
+| 98 | `scene black` |
+| 99 | `show ultima_imagem sa_1` |
 
 </details>
 
@@ -300,9 +301,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_5_preparacao_entrevista` · linha 52 | Desculpe o atraso, o ônibus demorou demais. | Resposta: developer_requirements "Sem problemas! Acontece com todo mundo. O importante é estar aqui agora." |
+| `scene_5_preparacao_entrevista` · linha 52 | Desculpe o atraso, o ônibus demorou demais. | Resposta: developer_requirements "Imagina, ônibus é assim mesmo. Você chegou, é o que importa." id scene_5_preparacao_entrevista_bf9b9fdb |
 | `scene_5_preparacao_entrevista` · linha 54 | Fiquei revisando as perguntas no caminho para não fazer feio na entrevista! | `add_friendship_point("developer_requirements", 1)` |
-| `scene_5_preparacao_entrevista` · linha 57 | Me atrasei. Prometo que foi só hoje! | Resposta: developer_requirements "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?" |
+| `scene_5_preparacao_entrevista` · linha 57 | Me atrasei. Prometo que foi só hoje! | Resposta: developer_requirements "Relaxa, eu nem sou sua chefe pra brigar por isso! Só não vai virar rotina, hein?" id scene_5_preparacao_entrevista_cc7754d1 |
 | `scene_5_preparacao_entrevista` · linha 64 | Sim, pego dois cafés e ofereço um para ela. | `add_friendship_point("developer_requirements", 1)` |
 | `scene_5_preparacao_entrevista` · linha 68 | Só pego para mim, preciso acordar! | Resposta: "{i}Você pega seu café e sente o calor da xícara ajudar a despertar.{/i}" id scene_5_preparacao_entrevista_cdde4bbd |
 | `scene_5_preparacao_entrevista` · linha 70 | Prefiro não tomar café agora. | Resposta: "{i}Você decide esperar mais um pouco antes de tomar café.{/i}" id scene_5_preparacao_entrevista_d796b2f2 |
@@ -367,19 +368,23 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_6_entrevista_stakeholders` · linha 37 | Pergunto quais funções elas gostariam de ter no sistema novo. | `decisao("saude_d6_abertura", False)` |
-| `scene_6_entrevista_stakeholders` · linha 41 | Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento. | `add_friendship_point("doutora_2", 1)` |
-| `scene_6_entrevista_stakeholders` · linha 44 | Pergunto se preferem um sistema com uma tela só ou com várias abas. | `decisao("saude_d6_abertura", False)` |
-| `scene_6_entrevista_stakeholders` · `if not decisao_adequada("saude_d6_abertura")` · linha 52 | Doutoras, podem me contar a última vez em que o sistema atrapalhou um atendimento? | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `scene_6_entrevista_stakeholders` · linha 90 | Priorizar notificações, mas sem esquecer relatórios. | `add_friendship_point("doutora_2", 1)`; `add_friendship_point("doutora_1", 1)` |
-| `scene_6_entrevista_stakeholders` · linha 95 | Concordo com a [NOME_DOUTORA_1], relatórios bem feitos são essenciais. | `add_friendship_point("doutora_1", 1)` |
-| `scene_6_entrevista_stakeholders` · linha 99 | Concordo com a [NOME_DOUTORA_2], notificações são urgentes para o dia a dia. | `add_friendship_point("doutora_2", 1)` |
-| `scene_6_entrevista_stakeholders` · linha 112 | Anoto "o cadastro deve ser prático" e deixo a equipe decidir o que isso quer dizer. | `decisao("saude_d6_ambiguidade", False)` |
-| `scene_6_entrevista_stakeholders` · linha 116 | Sugiro um cadastro mais moderno, com menos campos na tela. | `decisao("saude_d6_ambiguidade", False)` |
-| `scene_6_entrevista_stakeholders` · linha 120 | Pergunto o que ela precisa conseguir fazer no cadastro que hoje não consegue. | `decisao("saude_d6_ambiguidade", True)` |
-| `scene_6_entrevista_stakeholders` · `if not decisao_adequada("saude_d6_ambiguidade")` · linha 126 | Doutora, o que mais toma seu tempo no cadastro hoje? O que precisaria mudar? | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `scene_6_entrevista_stakeholders` · linha 139 | Como lidam com histórico de saúde, comorbidades e psiquiatria? | Resposta: doutora_1 "É difícil manter tudo atualizado. O sistema podia sugerir o preenchimento com base nas consultas passadas e aceitar exames digitalizados. A parte de comorbidades psiquiátricas e das escalas HAD e AUDIT ainda é muito manual." |
-| `scene_6_entrevista_stakeholders` · linha 142 | Sobre uso de outras substâncias, álcool e tabagismo: algum ponto crítico? | Resposta: doutora_2 "Preciso de alertas para pacientes em risco por uso de álcool ou outras drogas, com campos para frequência, quantidade e tentativas de parar." |
+| `scene_6_entrevista_stakeholders` · linha 40 | Pergunto quais funções elas gostariam de ter no sistema novo. | `decisao("saude_d6_abertura", False)` |
+| `scene_6_entrevista_stakeholders` · linha 44 | Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento. | `add_friendship_point("doutora_2", 1)` |
+| `scene_6_entrevista_stakeholders` · linha 47 | Pergunto se preferem um sistema com uma tela só ou com várias abas. | `decisao("saude_d6_abertura", False)` |
+| `scene_6_entrevista_stakeholders` · `if not decisao_adequada("saude_d6_abertura")` · linha 55 | Doutoras, podem me contar a última vez em que o sistema atrapalhou um atendimento? | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `scene_6_entrevista_stakeholders` · linha 65 | (Esperar.) | `saude_pausa_nathalia = True`; `cam25_foco(0.76, 0.36, 1.18, t=2.0)`; `call pausa_de_conversa from _pausa_nathalia`; `cam25_foco(0.49, 0.38, 1.18)`; `cam25_foco(0.76, 0.36, 1.14)` |
+| `scene_6_entrevista_stakeholders` · linha 78 | E o que mais atrapalhou nesse dia? | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `scene_6_entrevista_stakeholders` · linha 87 | (Esperar.) | `cam25_foco(0.49, 0.38, 1.24, t=2.0)`; `call pausa_de_conversa from _pausa_michelle` |
+| `scene_6_entrevista_stakeholders` · linha 92 | (Seguir com a entrevista.) | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `scene_6_entrevista_stakeholders` · linha 121 | Priorizar notificações, mas sem esquecer relatórios. | `add_friendship_point("doutora_2", 1)`; `add_friendship_point("doutora_1", 1)` |
+| `scene_6_entrevista_stakeholders` · linha 126 | Concordo com a [NOME_DOUTORA_1], relatórios bem feitos são essenciais. | `add_friendship_point("doutora_1", 1)` |
+| `scene_6_entrevista_stakeholders` · linha 130 | Concordo com a [NOME_DOUTORA_2], notificações são urgentes para o dia a dia. | `add_friendship_point("doutora_2", 1)` |
+| `scene_6_entrevista_stakeholders` · linha 143 | Anoto "o cadastro deve ser prático" e deixo a equipe decidir o que isso quer dizer. | `decisao("saude_d6_ambiguidade", False)` |
+| `scene_6_entrevista_stakeholders` · linha 147 | Sugiro um cadastro mais moderno, com menos campos na tela. | `decisao("saude_d6_ambiguidade", False)` |
+| `scene_6_entrevista_stakeholders` · linha 151 | Pergunto o que ela precisa conseguir fazer no cadastro que hoje não consegue. | `decisao("saude_d6_ambiguidade", True)` |
+| `scene_6_entrevista_stakeholders` · `if not decisao_adequada("saude_d6_ambiguidade")` · linha 157 | Doutora, o que mais toma seu tempo no cadastro hoje? O que precisaria mudar? | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `scene_6_entrevista_stakeholders` · linha 170 | Como lidam com histórico de saúde, comorbidades e psiquiatria? | Resposta: doutora_1 "É difícil manter tudo em dia. O sistema podia sugerir o preenchimento com base nas consultas passadas, e aceitar exame digitalizado. E a parte das comorbidades psiquiátricas, das escalas HAD e AUDIT, ainda é quase toda na mão." |
+| `scene_6_entrevista_stakeholders` · linha 173 | Sobre uso de outras substâncias, álcool e tabagismo: algum ponto crítico? | Resposta: doutora_2 "Tem, sim. Eu preciso de um alerta quando o paciente tá em risco por álcool ou outras drogas. E de campo pra anotar a frequência, a quantidade e as tentativas de parar." |
 
 </details>
 
@@ -391,11 +396,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 42 | `scene_6_entrevista_stakeholders` | `if decisao("saude_d6_abertura", True)` |
-| 49 | `scene_6_entrevista_stakeholders` | `if not decisao_adequada("saude_d6_abertura")` |
-| 68 | `scene_6_entrevista_stakeholders` | `if decisao_adequada("saude_d6_abertura")` |
-| 70 | `scene_6_entrevista_stakeholders` | `else` |
-| 123 | `scene_6_entrevista_stakeholders` | `if not decisao_adequada("saude_d6_ambiguidade")` |
+| 45 | `scene_6_entrevista_stakeholders` | `if decisao("saude_d6_abertura", True)` |
+| 52 | `scene_6_entrevista_stakeholders` | `if not decisao_adequada("saude_d6_abertura")` |
+| 99 | `scene_6_entrevista_stakeholders` | `if decisao_adequada("saude_d6_abertura")` |
+| 101 | `scene_6_entrevista_stakeholders` | `else` |
+| 154 | `scene_6_entrevista_stakeholders` | `if not decisao_adequada("saude_d6_ambiguidade")` |
 
 </details>
 
@@ -407,30 +412,35 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 6 | `play music music_office_relaxed fadein 1.0` |
-| 8 | `scene bg escritorio_medica` |
-| 9 | `show saude_entrevista` |
-| 19 | `scene bg escritorio_medica_mesa` |
-| 20 | `show developer_requirements entrevista neutral at cafe_lugar` |
-| 21 | `show doutora_1 mesa neutral at cafe_lugar` |
-| 22 | `show doutora_2 mesa neutral at cafe_lugar` |
-| 39 | `show developer_requirements entrevista thinking` |
-| 46 | `show developer_requirements entrevista thinking` |
-| 56 | `show doutora_2 mesa serious` |
+| 9 | `play music music_office_relaxed fadein 1.0` |
+| 11 | `scene bg escritorio_medica` |
+| 12 | `show saude_entrevista` |
+| 22 | `scene bg escritorio_medica_mesa` |
+| 23 | `show developer_requirements entrevista neutral at cafe_lugar` |
+| 24 | `show doutora_1 mesa neutral at cafe_lugar` |
+| 25 | `show doutora_2 mesa neutral at cafe_lugar` |
+| 42 | `show developer_requirements entrevista thinking` |
+| 49 | `show developer_requirements entrevista thinking` |
 | 59 | `show doutora_1 mesa serious` |
-| 66 | `show doutora_1 mesa thinking` |
-| 67 | `show developer_requirements entrevista enthusiastic` |
-| 75 | `show doutora_2 mesa neutral` |
-| 78 | `show doutora_1 mesa neutral` |
-| 85 | `show developer_requirements entrevista thinking` |
-| 93 | `show developer_requirements entrevista enthusiastic` |
-| 114 | `show developer_requirements entrevista thinking` |
-| 118 | `show developer_requirements entrevista thinking` |
-| 131 | `show developer_requirements entrevista positive` |
-| 154 | `show developer_requirements entrevista enthusiastic` |
-| 160 | `show doutora_1 neutral at center_zoom` |
-| 161 | `show doutora_2 neutral at right_zoom` |
-| 165 | `show doutora_2 positive` |
+| 60 | `show doutora_2 mesa serious` |
+| 72 | `show doutora_2 mesa neutral` |
+| 74 | `show doutora_1 mesa thinking` |
+| 76 | `show doutora_2 mesa serious` |
+| 81 | `show doutora_1 mesa serious` |
+| 90 | `show doutora_1 mesa thinking` |
+| 97 | `show doutora_1 mesa thinking` |
+| 98 | `show developer_requirements entrevista enthusiastic` |
+| 106 | `show doutora_2 mesa neutral` |
+| 109 | `show doutora_1 mesa neutral` |
+| 116 | `show developer_requirements entrevista thinking` |
+| 124 | `show developer_requirements entrevista enthusiastic` |
+| 145 | `show developer_requirements entrevista thinking` |
+| 149 | `show developer_requirements entrevista thinking` |
+| 162 | `show developer_requirements entrevista positive` |
+| 185 | `show developer_requirements entrevista enthusiastic` |
+| 191 | `show doutora_1 neutral at center_zoom` |
+| 192 | `show doutora_2 neutral at right_zoom` |
+| 196 | `show doutora_2 positive` |
 
 </details>
 
@@ -442,7 +452,9 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 7 | `scene_6_entrevista_stakeholders` | `call cidade_passagem("interno", "instituto") from _cv_sa_entrevista` |
+| 10 | `scene_6_entrevista_stakeholders` | `call cidade_passagem("interno", "instituto") from _cv_sa_entrevista` |
+| 68 | `scene_6_entrevista_stakeholders` | `call pausa_de_conversa from _pausa_nathalia` |
+| 89 | `scene_6_entrevista_stakeholders` | `call pausa_de_conversa from _pausa_michelle` |
 
 </details>
 
@@ -470,15 +482,15 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_7_avaliacao_requisitos` · linha 74 | Requisito não funcional. | `decisao("saude_d7_carga_tabagica", False)` |
 | `scene_7_avaliacao_requisitos` · linha 78 | Requisito funcional. | `decisao("saude_d7_carga_tabagica", True)` |
 | `scene_7_avaliacao_requisitos` · linha 82 | Desejo da médica. | `decisao("saude_d7_carga_tabagica", False)` |
-| `scene_7_avaliacao_requisitos` · `if not decisao_adequada("saude_d7_carga_tabagica")` · linha 90 | É funcional: descreve uma ação do sistema, com entrada e resultado. | Resposta: developer_requirements "Exato. Vamos ao próximo." |
+| `scene_7_avaliacao_requisitos` · `if not decisao_adequada("saude_d7_carga_tabagica")` · linha 90 | É funcional: descreve uma ação do sistema, com entrada e resultado. | Resposta: developer_requirements "Isso mesmo. Próximo!" |
 | `scene_7_avaliacao_requisitos` · linha 102 | Desejo da equipe clínica. | `decisao("saude_d7_desempenho", False)` |
 | `scene_7_avaliacao_requisitos` · linha 106 | Requisito funcional. | `decisao("saude_d7_desempenho", False)` |
 | `scene_7_avaliacao_requisitos` · linha 110 | Requisito não funcional. | `decisao("saude_d7_desempenho", True)` |
-| `scene_7_avaliacao_requisitos` · `if not decisao_adequada("saude_d7_desempenho")` · linha 118 | É não funcional: diz como o sistema precisa se comportar, com uma medida. | Resposta: developer_quality "Isso. E repare que ele já nasce testável." |
+| `scene_7_avaliacao_requisitos` · `if not decisao_adequada("saude_d7_desempenho")` · linha 118 | É não funcional: diz como o sistema precisa se comportar, com uma medida. | Resposta: developer_quality "Isso. E esse já nasce pronto pra testar." |
 | `scene_7_avaliacao_requisitos` · linha 125 | Requisito não funcional de aparência. | `decisao("saude_d7_tela_verde", False)` |
 | `scene_7_avaliacao_requisitos` · linha 129 | Requisito funcional. | `decisao("saude_d7_tela_verde", False)` |
 | `scene_7_avaliacao_requisitos` · linha 133 | Desejo, para confirmar depois. | `decisao("saude_d7_tela_verde", True)` |
-| `scene_7_avaliacao_requisitos` · `if not decisao_adequada("saude_d7_tela_verde")` · linha 141 | É desejo: anoto e confirmo com as médicas antes de virar requisito. | Resposta: developer_requirements "Combinado. Desejo não se joga fora, só não entra na frente do que é necessário." |
+| `scene_7_avaliacao_requisitos` · `if not decisao_adequada("saude_d7_tela_verde")` · linha 141 | É desejo: anoto e confirmo com as médicas antes de virar requisito. | Resposta: developer_requirements "Combinado. A gente não joga o desejo fora, só não deixa ele passar na frente do que é necessário." |
 
 </details>
 
@@ -699,9 +711,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_10_criacao_casos_uso` · linha 92 | Pergunto sobre desafios enfrentados em projetos antigos. | Resposta: developer_requirements "Já vi sistemas em que ignoraram fluxos alternativos — resultado: quando o paciente esquecia o CPF, travava todo cadastro! Aprendi a revisar sempre com usuários reais antes de finalizar os casos de uso." |
-| `scene_10_criacao_casos_uso` · linha 95 | Pergunto como manter o time motivado em tarefas repetitivas. | Resposta: developer_requirements "Transparência e celebrar pequenas entregas ajudam muito. E variar tarefas quando possível, pra ninguém ficar sobrecarregado." |
-| `scene_10_criacao_casos_uso` · linha 98 | Falo sobre como a universidade está ajudando no trabalho. | Resposta: developer_requirements "Legal ouvir isso! Saber teoria de Engenharia de Software e análise de requisitos faz diferença todo dia, ainda mais quando temos que justificar uma decisão para os stakeholders." |
+| `scene_10_criacao_casos_uso` · linha 92 | Pergunto sobre desafios enfrentados em projetos antigos. | Resposta: developer_requirements "Já vi sistema em que ninguém pensou no fluxo alternativo. O paciente esquecia o CPF e o cadastro travava inteiro! Desde então eu reviso com quem usa antes de fechar caso de uso." id scene_10_criacao_casos_uso_25410a8c |
+| `scene_10_criacao_casos_uso` · linha 95 | Pergunto como manter o time motivado em tarefas repetitivas. | Resposta: developer_requirements "O que ajuda é jogar limpo com o time e comemorar as entregas pequenas também. E ir trocando de tarefa quando dá, pra ninguém ficar com peso demais." id scene_10_criacao_casos_uso_9827dded |
+| `scene_10_criacao_casos_uso` · linha 98 | Falo sobre como a universidade está ajudando no trabalho. | Resposta: developer_requirements "Que legal ouvir isso! Eu uso a teoria todo dia, ainda mais quando tenho que explicar pros stakeholders por que a gente decidiu alguma coisa." id scene_10_criacao_casos_uso_5ac71608 |
 | `scene_10_criacao_casos_uso` · `visível se pista_tem("saude_p_cpf")` · linha 101 | Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel | `pista_usar("saude_p_cpf")`; `add_friendship_point("developer_requirements", 0.5)` |
 
 </details>
@@ -746,11 +758,10 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 96 | `show developer_requirements mesa thinking` |
 | 99 | `show developer_requirements mesa positive` |
 | 103 | `show developer_requirements mesa serious` |
-| 111 | `play sound "audio/effects/cell_vibration.ogg"` |
 | 112 | `show developer_quality portrait at retrato_remoto` |
-| 115 | `show developer_requirements mesa enthusiastic` |
-| 122 | `play music music_office_relaxed fadein 1.5` |
-| 123 | `scene bg escritorio_interior_tarde_ocupado` |
+| 116 | `show developer_requirements mesa enthusiastic` |
+| 123 | `play music music_office_relaxed fadein 1.5` |
+| 124 | `scene bg escritorio_interior_tarde_ocupado` |
 
 </details>
 
@@ -765,7 +776,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 6 | `scene_10_criacao_casos_uso` | `call cidade_trajeto("republica", "predio_projeto", hora=(9, 10)) from _cv_sa_quinta` |
 | 26 | `scene_10_criacao_casos_uso` | `call amb_atividade("saude_amb_historico") from _amb_s10` |
 | 59 | `scene_10_criacao_casos_uso` | `call mensagem_recebida_entrada("developer_project") from _feedback_scene_10_criacao_casos_uso_51` |
-| 129 | `scene_10_criacao_casos_uso` | `call joice_cel_sa_s3 from _jc_gancho_sa_s3` |
+| 130 | `scene_10_criacao_casos_uso` | `call joice_cel_sa_s3 from _jc_gancho_sa_s3` |
 
 </details>
 
@@ -790,15 +801,15 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_11_almoco_equipe` · linha 34 | Sentar com [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT]. | `cenario_servico_mostrar()`; `cam25_foco(0.4, y=0.45, z=1.08)`; `add_friendship_point("developer_coding", 1)`; `add_friendship_point("developer_project", 1)` |
 | `scene_11_almoco_equipe` · linha 59 | Gosto de padrões clássicos, como MVC. | `add_friendship_point("developer_coding", 1)` |
 | `scene_11_almoco_equipe` · linha 74 | Tenho curiosidade sobre microsserviços e coisas novas. | `add_friendship_point("developer_project", 1)` |
-| `scene_11_almoco_equipe` · linha 85 | Na verdade, ainda estou aprendendo sobre o assunto. | Resposta: developer_coding "Relaxa, você aprende rápido! Posso te passar uns materiais que usei no início da carreira." |
+| `scene_11_almoco_equipe` · linha 85 | Na verdade, ainda estou aprendendo sobre o assunto. | Resposta: developer_coding "Relaxa, você aprende rápido. Eu te passo uns materiais que usei no começo da carreira." id scene_11_almoco_equipe_91e45d9d |
 | `scene_11_almoco_equipe` · linha 98 | Sentar com [NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI]. | `cenario_servico_mostrar()`; `cam25_foco(0.4, y=0.45, z=1.08)`; `add_friendship_point("developer_test", 1)`; `add_friendship_point("developer_ai", 1)` |
 | `scene_11_almoco_equipe` · linha 123 | Quero aprender mais sobre testes automatizados. | `add_friendship_point("developer_test", 1)` |
 | `scene_11_almoco_equipe` · linha 135 | Tenho curiosidade sobre IA aplicada à saúde. | `add_friendship_point("developer_ai", 1)` |
-| `scene_11_almoco_equipe` · linha 147 | Prefiro só ouvir e aproveitar o clima descontraído. | Resposta: developer_ai "Justo! Às vezes é bom só relaxar." |
+| `scene_11_almoco_equipe` · linha 147 | Prefiro só ouvir e aproveitar o clima descontraído. | Resposta: developer_ai "Justo! Come em paz, então." id scene_11_almoco_equipe_ffe6f0ac |
 | `scene_11_almoco_equipe` · linha 155 | Sentar com [NOME_DEVELOPER_QUALITY] e [NOME_DEVELOPER_SECURITY]. | `cenario_servico_mostrar()`; `cam25_foco(0.4, y=0.45, z=1.08)`; `add_friendship_point("developer_quality", 1)`; `add_friendship_point("developer_security", 1)` |
 | `scene_11_almoco_equipe` · linha 180 | Pergunto como evitar esses bugs no futuro. | `add_friendship_point("developer_quality", 1)` |
 | `scene_11_almoco_equipe` · linha 192 | Quero saber sobre ataques de segurança mais comuns. | `add_friendship_point("developer_security", 1)` |
-| `scene_11_almoco_equipe` · linha 204 | Comento sobre bugs que já presenciei em outros projetos. | Resposta: developer_quality "Esses exemplos de campo são os melhores! Se topar, depois pode mostrar pro time inteiro." |
+| `scene_11_almoco_equipe` · linha 204 | Comento sobre bugs que já presenciei em outros projetos. | Resposta: developer_quality "Caso que a pessoa viveu é o melhor de todos! Se topar, depois você conta pro time inteiro?" id scene_11_almoco_equipe_5d1cb5d4 |
 
 </details>
 
@@ -895,8 +906,8 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 227 | `show developer_ai thinking at refeitorio_meio` |
 | 234 | `show developer_security serious at refeitorio_perto` |
 | 242 | `show developer_quality bandeja positive at refeitorio_bandeja` |
-| 257 | `play music music_office_focused fadein 1.5` |
-| 258 | `scene bg escritorio_interior_tarde_ocupado` |
+| 256 | `play music music_office_focused fadein 1.5` |
+| 257 | `scene bg escritorio_interior_tarde_ocupado` |
 
 </details>
 
@@ -939,7 +950,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_12_especificacao_requisitos` · linha 104 | Deveria dizer que o cadastro precisa ser rápido. | `decisao("saude_d12_substancias", False)` |
 | `scene_12_especificacao_requisitos` · `if not decisao_adequada("saude_d12_substancias")` · linha 112 | Peço a lista de substâncias e um campo "outra" para os casos fora dela. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `scene_12_especificacao_requisitos` · linha 131 | Trocaria os "==" por palavras, para o texto ficar mais elegante. | `decisao("saude_d12_fagerstrom", False)` |
-| `scene_12_especificacao_requisitos` · linha 135 | Tiraria a tabela do requisito; a equipe consulta a escala depois. | `decisao("saude_d12_fagerstrom", False)` |
+| `scene_12_especificacao_requisitos` · linha 135 | Tiraria a tabela do requisito. A equipe consulta a escala depois. | `decisao("saude_d12_fagerstrom", False)` |
 | `scene_12_especificacao_requisitos` · linha 139 | Falta dizer o que fazer com pontuação fora de 0 a 10 e testar as fronteiras. | `add_friendship_point("developer_requirements", 1)` |
 | `scene_12_especificacao_requisitos` · `if not decisao_adequada("saude_d12_fagerstrom")` · linha 148 | Acrescento a regra para valores fora de 0 a 10 e casos de teste nas fronteiras. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `scene_12_especificacao_requisitos` · linha 169 | Melhor trocar por "o sistema deve ser rápido", fica mais simples. | `decisao("saude_d12_desempenho", False)` |
@@ -947,8 +958,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_12_especificacao_requisitos` · linha 178 | Baixaria o limite para 1 segundo, por segurança. | `decisao("saude_d12_desempenho", False)` |
 | `scene_12_especificacao_requisitos` · `if not decisao_adequada("saude_d12_desempenho")` · linha 186 | Descrevo como medir: a ferramenta, o cenário de carga e as telas incluídas. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `scene_12_especificacao_requisitos` · linha 216 | Agradece e valoriza o olhar crítico do time. | `add_friendship_point("developer_quality", 1)` |
-| `scene_12_especificacao_requisitos` · linha 220 | Fica com receio de nunca acertar tudo. | Resposta: developer_quality "Todo mundo já esqueceu detalhe uma vez. Ninguém revisa sozinho, confie no processo!" |
-| `scene_12_especificacao_requisitos` · linha 223 | Acha cansativo, mas entende o valor. | Resposta: developer_quality "Revisar é chato, mas um requisito mal especificado causa problemas por meses!" |
+| `scene_12_especificacao_requisitos` · linha 220 | Fica com receio de nunca acertar tudo. | Resposta: developer_quality "Todo mundo já esqueceu um detalhe, eu também. Por isso a gente revisa em grupo!" id scene_12_especificacao_requisitos_985b42db |
+| `scene_12_especificacao_requisitos` · linha 223 | Acha cansativo, mas entende o valor. | Resposta: developer_quality "É chato mesmo, eu sei. Mas um requisito mal escrito dá problema por meses!" id scene_12_especificacao_requisitos_21a4c94c |
 
 </details>
 
@@ -1083,10 +1094,10 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 22 | `play music music_home_reflecting fadein 1.5` |
 | 25 | `scene bg quarto_noite` |
 | 29 | `scene bg quarto_noite_mesa` |
-| 66 | `show developer_requirements portrait at retrato_remoto` |
-| 72 | `scene bg quarto_noite` |
-| 78 | `play music music_home_dreamy fadein 1.0` |
-| 79 | `scene black` |
+| 64 | `show developer_requirements portrait at retrato_remoto` |
+| 70 | `scene bg quarto_noite` |
+| 76 | `play music music_home_dreamy fadein 1.0` |
+| 77 | `scene black` |
 
 </details>
 
@@ -1100,9 +1111,9 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 |---|---|---|
 | 3 | `scene_13_retorno_casa_sem3` | `call im_intermissao(3) from _im_saude_s3` |
 | 50 | `scene_13_retorno_casa_sem3` | `call screen av_documento_tela(anotacoes_documento("sa_doc_dicas_sem3"))` |
-| 65 | `scene_13_retorno_casa_sem3` | `call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_13_retorno_casa_sem3_52` |
-| 74 | `scene_13_retorno_casa_sem3` | `call presenca_elenco_conversa(3) from _presenca_saude_s3` |
-| 75 | `scene_13_retorno_casa_sem3` | `call screen contacts_screen` |
+| 63 | `scene_13_retorno_casa_sem3` | `call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_13_retorno_casa_sem3_52` |
+| 72 | `scene_13_retorno_casa_sem3` | `call presenca_elenco_conversa(3) from _presenca_saude_s3` |
+| 73 | `scene_13_retorno_casa_sem3` | `call screen contacts_screen` |
 
 </details>
 
@@ -1124,12 +1135,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_14_discussao_arquitetura` · linha 79 | Defendo o monolito, priorizando simplicidade e entrega rápida. | `flag_arquitetura = "monolito"` |
-| `scene_14_discussao_arquitetura` · linha 86 | Sugiro microsserviços, pensando na escalabilidade futura. | `flag_arquitetura = "microsservicos"` |
-| `scene_14_discussao_arquitetura` · linha 93 | Proponho uma abordagem híbrida, com base em modularização progressiva. | `flag_arquitetura = "hibrido"` |
+| `scene_14_discussao_arquitetura` · linha 78 | Defendo o monolito, priorizando simplicidade e entrega rápida. | `flag_arquitetura = "monolito"` |
+| `scene_14_discussao_arquitetura` · linha 85 | Sugiro microsserviços, pensando na escalabilidade futura. | `flag_arquitetura = "microsservicos"` |
+| `scene_14_discussao_arquitetura` · linha 92 | Proponho uma abordagem híbrida, com base em modularização progressiva. | `flag_arquitetura = "hibrido"` |
 | `scene_14_discussao_arquitetura` · `while not s14_acordo_escopo` · linha 175 | Aceitar a integração e manter o prazo, sem falar da capacidade da equipe. | `decisao("saude_negociacao_escopo", False)` |
 | `scene_14_discussao_arquitetura` · `while not s14_acordo_escopo` · linha 182 | Recusar, porque a integração não estava na especificação. | `decisao("saude_negociacao_escopo", False)` |
-| `scene_14_discussao_arquitetura` · `while not s14_acordo_escopo` · linha 188 | Entregar primeiro o autosave e as escalas; investigar a integração na próxima rodada. | `decisao("saude_negociacao_escopo", True)`; `s14_acordo_escopo = "base_primeiro"` |
+| `scene_14_discussao_arquitetura` · `while not s14_acordo_escopo` · linha 188 | Entregar primeiro o autosave e as escalas. Investigar a integração na próxima rodada. | `decisao("saude_negociacao_escopo", True)`; `s14_acordo_escopo = "base_primeiro"` |
 | `scene_14_discussao_arquitetura` · `while not s14_acordo_escopo` · linha 196 | Confirmar o acordo com os dois. | `s14_acordo_escopo = "base_primeiro"` |
 | `scene_14_discussao_arquitetura` · `while not s14_acordo_escopo` · linha 198 | Rever o acordo antes de confirmar. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `scene_14_discussao_arquitetura` · `while not s14_acordo_escopo` · linha 200 | Investigar a integração agora e renegociar a data da primeira entrega. | `decisao("saude_negociacao_escopo", True)`; `s14_acordo_escopo = "investigar_agora"` |
@@ -1146,7 +1157,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 36 | `scene_14_discussao_arquitetura` | `if energia_cansaco()` |
+| 35 | `scene_14_discussao_arquitetura` | `if energia_cansaco()` |
 | 137 | `scene_14_discussao_arquitetura` | `if flag_arquitetura == "monolito"` |
 | 141 | `scene_14_discussao_arquitetura` | `elif flag_arquitetura == "microsservicos"` |
 | 145 | `scene_14_discussao_arquitetura` | `elif flag_arquitetura == "hibrido"` |
@@ -1164,38 +1175,36 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 |---|---|
 | 8 | `play music music_office_concentrated_2 fadein 1.0` |
 | 9 | `scene bg escritorio_interior_manha_ocupado` |
-| 16 | `play sound "audio/effects/ambiente_reuniao.ogg"` |
-| 19 | `scene bg escritorio_manha_quadro` |
-| 21 | `show developer_project serious at sa_lugar(left_zoom)` |
-| 22 | `show developer_coding serious at sa_lugar(right_zoom)` |
-| 30 | `show developer_coding neutral at sa_lugar(right_zoom)` |
-| 33 | `show developer_test enthusiastic at sa_lugar(center_zoom)` |
-| 35 | `play sound "audio/effects/feedback_positive.ogg"` |
-| 48 | `show developer_project thinking at sa_lugar(left_zoom)` |
-| 50 | `show developer_coding serious at sa_lugar(right_zoom)` |
-| 53 | `show developer_test confident at sa_lugar(center_zoom)` |
-| 55 | `show developer_ai concentrated at sa_lugar(right_zoom2)` |
-| 60 | `show developer_project thinking at sa_lugar(left_zoom)` |
-| 61 | `show developer_coding serious at sa_lugar(right_zoom)` |
-| 65 | `show developer_test thinking at sa_lugar(center_zoom)` |
-| 69 | `show developer_ai positive at sa_lugar(right_zoom2)` |
-| 73 | `show developer_coding serious at sa_lugar(right_zoom)` |
-| 81 | `show developer_project serious at sa_lugar(left_zoom)` |
-| 83 | `show developer_coding thinking at sa_lugar(right_zoom)` |
-| 85 | `play sound "audio/effects/feedback_positive.ogg"` |
-| 88 | `show developer_test enthusiastic at sa_lugar(center_zoom)` |
-| 90 | `show developer_ai positive at sa_lugar(right_zoom2)` |
-| 92 | `play sound "audio/effects/feedback_positive.ogg"` |
-| 95 | `show developer_project thinking at sa_lugar(left_zoom)` |
-| 97 | `show developer_coding neutral at sa_lugar(right_zoom)` |
-| 99 | `show developer_ai thinking at sa_lugar(right_zoom2)` |
-| 101 | `play sound "audio/effects/feedback_positive.ogg"` |
-| 108 | `show developer_coding serious at sa_lugar(right_zoom)` |
-| 111 | `show developer_test confident at sa_lugar(center_zoom)` |
-| 114 | `show developer_project thinking at sa_lugar(left_zoom)` |
-| 124 | `scene bg escritorio_interior_tarde_ocupado` |
-| 131 | `play sound "audio/effects/cell_vibration.ogg"` |
-| 132 | `show developer_quality portrait at retrato_remoto` |
+| 18 | `scene bg escritorio_manha_quadro` |
+| 20 | `show developer_project serious at sa_lugar(left_zoom)` |
+| 21 | `show developer_coding serious at sa_lugar(right_zoom)` |
+| 29 | `show developer_coding neutral at sa_lugar(right_zoom)` |
+| 32 | `show developer_test enthusiastic at sa_lugar(center_zoom)` |
+| 34 | `play sound "audio/effects/feedback_positive.ogg"` |
+| 47 | `show developer_project thinking at sa_lugar(left_zoom)` |
+| 49 | `show developer_coding serious at sa_lugar(right_zoom)` |
+| 52 | `show developer_test confident at sa_lugar(center_zoom)` |
+| 54 | `show developer_ai concentrated at sa_lugar(right_zoom2)` |
+| 59 | `show developer_project thinking at sa_lugar(left_zoom)` |
+| 60 | `show developer_coding serious at sa_lugar(right_zoom)` |
+| 64 | `show developer_test thinking at sa_lugar(center_zoom)` |
+| 68 | `show developer_ai positive at sa_lugar(right_zoom2)` |
+| 72 | `show developer_coding serious at sa_lugar(right_zoom)` |
+| 80 | `show developer_project serious at sa_lugar(left_zoom)` |
+| 82 | `show developer_coding thinking at sa_lugar(right_zoom)` |
+| 84 | `play sound "audio/effects/feedback_positive.ogg"` |
+| 87 | `show developer_test enthusiastic at sa_lugar(center_zoom)` |
+| 89 | `show developer_ai positive at sa_lugar(right_zoom2)` |
+| 91 | `play sound "audio/effects/feedback_positive.ogg"` |
+| 94 | `show developer_project thinking at sa_lugar(left_zoom)` |
+| 96 | `show developer_coding neutral at sa_lugar(right_zoom)` |
+| 98 | `show developer_ai thinking at sa_lugar(right_zoom2)` |
+| 100 | `play sound "audio/effects/feedback_positive.ogg"` |
+| 107 | `show developer_coding serious at sa_lugar(right_zoom)` |
+| 110 | `show developer_test confident at sa_lugar(center_zoom)` |
+| 113 | `show developer_project thinking at sa_lugar(left_zoom)` |
+| 123 | `scene bg escritorio_interior_tarde_ocupado` |
+| 131 | `show developer_quality portrait at retrato_remoto` |
 | 138 | `show developer_coding positive at sa_lugar(right_zoom)` |
 | 142 | `show developer_ai enthusiastic at sa_lugar(right_zoom2)` |
 | 146 | `show developer_project confident at sa_lugar(left_zoom)` |
@@ -1254,8 +1263,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_15_aniversario_surpresa` · linha 142 | Desejo sucesso e agradeço pela parceria no projeto. | `add_friendship_point("developer_security", 1)` |
 | `scene_15_aniversario_surpresa` · linha 147 | Brinco sobre 'testar o bolo' para garantir qualidade. | `add_friendship_point("developer_quality", 1)` |
 | `scene_15_aniversario_surpresa` · linha 152 | Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe. | `add_friendship_point("developer_ai", 1)` |
-| `scene_15_shiu` · linha 208 | Esconder a equipe com [NOME_DEVELOPER_QUALITY]. | `call jl_shiu_jogo from _jl_scene_15_shiu_jogo` |
-| `scene_15_shiu` · linha 212 | Deixar cada um achar o seu canto. | Resposta: developer_quality "Combinado. Cada um acha um canto e reza para o [NOME_DEVELOPER_AI] não rir." |
+| `scene_15_shiu` · linha 206 | Esconder a equipe com [NOME_DEVELOPER_QUALITY]. | `call jl_shiu_jogo from _jl_scene_15_shiu_jogo` |
+| `scene_15_shiu` · linha 210 | Deixar cada um achar o seu canto. | Resposta: developer_quality "Combinado. Cada um acha um canto e reza pro [NOME_DEVELOPER_AI] não rir." |
 
 </details>
 
@@ -1272,7 +1281,7 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 130 | `scene_15_aniversario_surpresa` | `if jl_feitos.get("shiu") == "limpo"` |
 | 132 | `scene_15_aniversario_surpresa` | `elif jl_feitos.get("shiu")` |
 | 137 | `scene_15_aniversario_surpresa` | `if renpy.has_label("im_saude_s4_conversar_developer_security") and any(acao == "conversar" and alvo == "developer_security" for poi, acao, alvo in im_feitas.get("saude", {}).get(4, {}).get("acoes", []))` |
-| 172 | `scene_15_aniversario_surpresa` | `if renpy.showing("bg quarto_noite")` |
+| 171 | `scene_15_aniversario_surpresa` | `if renpy.showing("bg quarto_noite")` |
 
 </details>
 
@@ -1322,10 +1331,10 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 162 | `play music music_home_dreamy fadein 1.2` |
 | 164 | `scene bg escritorio_noite_bancada` |
 | 168 | `scene expression interior_exploracao_fundo("quarto") as bg` |
-| 173 | `scene bg quarto_noite_mesa` |
-| 184 | `scene black` |
-| 196 | `show developer_quality serious at sa_lugar(left_zoom)` |
-| 200 | `show developer_coding positive at sa_lugar(right_zoom)` |
+| 172 | `scene bg quarto_noite_mesa` |
+| 182 | `scene black` |
+| 194 | `show developer_quality serious at sa_lugar(left_zoom)` |
+| 198 | `show developer_coding positive at sa_lugar(right_zoom)` |
 
 </details>
 
@@ -1339,7 +1348,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 |---|---|---|
 | 3 | `scene_15_aniversario_surpresa` | `call im_intermissao(4) from _im_saude_s4` |
 | 92 | `scene_15_aniversario_surpresa` | `call scene_15_shiu from _jl_scene_15_shiu` |
-| 211 | `scene_15_shiu` | `call jl_shiu_jogo from _jl_scene_15_shiu_jogo` |
+| 209 | `scene_15_shiu` | `call jl_shiu_jogo from _jl_scene_15_shiu_jogo` |
 
 </details>
 
@@ -1361,12 +1370,12 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_16_reuniao_gerenciamento` · linha 38 | Acho que estamos no ritmo certo, entregando com qualidade. | Resposta: developer_requirements "Bom ouvir isso! Mas lembrem de sempre registrar obstáculos — mesmo pequenos, podem virar bola de neve." |
-| `scene_16_reuniao_gerenciamento` · linha 43 | Acredito que estamos ficando um pouco para trás no cronograma. | Resposta: developer_requirements "Ótima percepção! Melhor revisar tarefas pendentes e entender os gargalos antes que virem problema maior." |
+| `scene_16_reuniao_gerenciamento` · linha 38 | Acho que estamos no ritmo certo, entregando com qualidade. | Resposta: developer_requirements "Bom ouvir isso! Mas se aparecer um obstáculo, anota, mesmo que seja pequeno. Isso cresce rápido." id scene_16_reuniao_gerenciamento_29e6d711 |
+| `scene_16_reuniao_gerenciamento` · linha 43 | Acredito que estamos ficando um pouco para trás no cronograma. | Resposta: developer_requirements "Que bom que você falou. Vamos olhar o que tá pendente e onde tá travando, antes que o problema cresça." id scene_16_reuniao_gerenciamento_83d9e061 |
 | `scene_16_reuniao_gerenciamento` · linha 48 | Sinto que tem muito retrabalho ou dúvida sobre o que priorizar. | Resposta: developer_requirements "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto." |
-| `scene_16_reuniao_gerenciamento` · linha 59 | Sim, algumas tarefas estão demorando mais do que o previsto. | Resposta: developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas. Pra outras, acho que vamos ter de mudar a data." |
-| `scene_16_reuniao_gerenciamento` · linha 64 | Ainda está sob controle, mas precisamos de atenção redobrada. | Resposta: developer_ai "Se quiserem, posso ajudar automatizando alertas de progresso ou pendências." |
-| `scene_16_reuniao_gerenciamento` · linha 69 | Acho que alguns prazos estão folgados demais, dá para desafiar mais o time. | Resposta: developer_test "Gosto desse espírito! Se quiserem me passar mais cenários de teste, eu topo." |
+| `scene_16_reuniao_gerenciamento` · linha 59 | Sim, algumas tarefas estão demorando mais do que o previsto. | Resposta: developer_coding "Tem tarefa que cresceu no meio do caminho. Dá pra dividir algumas, mas em outras acho que a gente vai ter que mudar a data." id scene_16_reuniao_gerenciamento_e03ba09c |
+| `scene_16_reuniao_gerenciamento` · linha 64 | Ainda está sob controle, mas precisamos de atenção redobrada. | Resposta: developer_ai "Se quiserem, eu faço um alerta automático de progresso e de pendência." id scene_16_reuniao_gerenciamento_db5de1d2 |
+| `scene_16_reuniao_gerenciamento` · linha 69 | Acho que alguns prazos estão folgados demais, dá para desafiar mais o time. | Resposta: developer_test "Gosto assim! Têm mais cenário de teste pra mim? Eu topo." id scene_16_reuniao_gerenciamento_f13fa2e8 |
 | `scene_16_reuniao_gerenciamento` · linha 93 | Priorizar tarefas de maior impacto, mesmo que sejam mais complexas. | `flag_prioridade = "impacto"` |
 | `scene_16_reuniao_gerenciamento` · linha 99 | Atacar primeiro as tarefas mais rápidas para mostrar progresso. | `flag_prioridade = "entregaveis_rapidos"` |
 | `scene_16_reuniao_gerenciamento` · linha 105 | Dividir o time em duplas para que todos avancem juntos, equilibrando desafios. | `flag_prioridade = "colaborativo"` |
@@ -1449,8 +1458,8 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 182 | `show developer_requirements positive at sa_lugar(left_zoom)` |
 | 183 | `show developer_management thinking at sa_lugar(right_zoom)` |
 | 189 | `show developer_quality positive at sa_lugar(center_zoom)` |
-| 198 | `play music music_office_relaxed fadein 1.5` |
-| 199 | `scene bg escritorio_tarde_bancada` |
+| 196 | `play music music_office_relaxed fadein 1.5` |
+| 197 | `scene bg escritorio_tarde_bancada` |
 
 </details>
 
@@ -1487,23 +1496,23 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_17_tarde_estudos_tecnicos` · linha 31 | Deve ser objetivo, mensurável e validável. | `acertos_quiz += 1` |
-| `scene_17_tarde_estudos_tecnicos` · linha 34 | Deve ser bonito e agradar a equipe. | Resposta: "Errado! O importante é ser testável e objetivo." |
-| `scene_17_tarde_estudos_tecnicos` · linha 36 | Serve só para a documentação ficar mais completa. | Resposta: "Errado! O objetivo é garantir que o requisito seja atendido." |
-| `scene_17_tarde_estudos_tecnicos` · linha 41 | Revisão do código por um colega para identificar melhorias e evitar bugs. | `acertos_quiz += 1` |
-| `scene_17_tarde_estudos_tecnicos` · linha 44 | Adicionar comentários bonitos no código. | Resposta: "No code review, outra pessoa lê o que mudou e aponta o que precisa de ajuste. Comentário pode fazer parte disso." |
-| `scene_17_tarde_estudos_tecnicos` · linha 46 | Testar a performance do sistema. | Resposta: "Não exatamente! Isso é importante, mas não é code review." |
-| `scene_17_tarde_estudos_tecnicos` · linha 53 | Sim, quero responder mais perguntas! | `acertos_extra = 0`; `acertos_extra += 1` |
-| `scene_17_tarde_estudos_tecnicos` · linha 57 | Desenvolver testes antes do código de produção. | `acertos_extra += 1` |
-| `scene_17_tarde_estudos_tecnicos` · linha 60 | Testar apenas depois de tudo pronto. | Resposta: "Errado! No TDD, primeiro você escreve o teste. Depois, o código pra passar nele." |
-| `scene_17_tarde_estudos_tecnicos` · linha 62 | É um relatório de bugs. | Resposta: "Não, TDD é uma prática de programação orientada a testes." |
-| `scene_17_tarde_estudos_tecnicos` · linha 67 | Manutenibilidade. | `acertos_extra += 1` |
-| `scene_17_tarde_estudos_tecnicos` · linha 70 | Eficiência. | Resposta: "Eficiência é sobre performance, não manutenção." |
-| `scene_17_tarde_estudos_tecnicos` · linha 72 | Portabilidade. | Resposta: "Portabilidade está relacionada à capacidade de rodar em outros ambientes." |
-| `scene_17_tarde_estudos_tecnicos` · linha 82 | Prefiro avançar para as próximas tarefas. | Resposta: "{i}Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco.{/i}" id scene_17_tarde_estudos_tecnicos_366dfb95 |
-| `scene_17_tarde_estudos_tecnicos` · linha 108 | Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software. | `add_friendship_point("developer_quality", 1)`; `inventario.append("checklist_qualidade")` |
-| `scene_17_tarde_estudos_tecnicos` · linha 115 | Prefiro consultar [NOME_DEVELOPER_AI] para discutir machine learning. | `add_friendship_point("developer_ai", 1)`; `inventario.append("notebook_ml_exemplo")` |
-| `scene_17_tarde_estudos_tecnicos` · linha 122 | Vou pesquisar por conta própria por enquanto. | Resposta: "{i}Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.{/i}" id scene_17_tarde_estudos_tecnicos_4baa9303 |
+| `scene_17_tarde_estudos_tecnicos` · linha 42 | Deve ser objetivo, mensurável e validável. | `acertos_quiz += 1` |
+| `scene_17_tarde_estudos_tecnicos` · linha 45 | Deve ser bonito e agradar a equipe. | Resposta: "Errado! O importante é ser testável e objetivo." |
+| `scene_17_tarde_estudos_tecnicos` · linha 47 | Serve só para a documentação ficar mais completa. | Resposta: "Errado! O objetivo é garantir que o requisito seja atendido." |
+| `scene_17_tarde_estudos_tecnicos` · linha 52 | Revisão do código por um colega para identificar melhorias e evitar bugs. | `acertos_quiz += 1` |
+| `scene_17_tarde_estudos_tecnicos` · linha 55 | Adicionar comentários bonitos no código. | Resposta: "No code review, outra pessoa lê o que mudou e aponta o que precisa de ajuste. Comentário pode fazer parte disso." |
+| `scene_17_tarde_estudos_tecnicos` · linha 57 | Testar a performance do sistema. | Resposta: "Não exatamente! Isso é importante, mas não é code review." |
+| `scene_17_tarde_estudos_tecnicos` · linha 64 | Sim, quero responder mais perguntas! | `acertos_extra = 0`; `acertos_extra += 1` |
+| `scene_17_tarde_estudos_tecnicos` · linha 68 | Desenvolver testes antes do código de produção. | `acertos_extra += 1` |
+| `scene_17_tarde_estudos_tecnicos` · linha 71 | Testar apenas depois de tudo pronto. | Resposta: "Errado! No TDD, primeiro você escreve o teste. Depois, o código pra passar nele." |
+| `scene_17_tarde_estudos_tecnicos` · linha 73 | É um relatório de bugs. | Resposta: "Não, TDD é uma prática de programação orientada a testes." |
+| `scene_17_tarde_estudos_tecnicos` · linha 78 | Manutenibilidade. | `acertos_extra += 1` |
+| `scene_17_tarde_estudos_tecnicos` · linha 81 | Eficiência. | Resposta: "Eficiência é sobre performance, não manutenção." |
+| `scene_17_tarde_estudos_tecnicos` · linha 83 | Portabilidade. | Resposta: "Portabilidade está relacionada à capacidade de rodar em outros ambientes." |
+| `scene_17_tarde_estudos_tecnicos` · linha 93 | Prefiro avançar para as próximas tarefas. | Resposta: "{i}Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco.{/i}" id scene_17_tarde_estudos_tecnicos_366dfb95 |
+| `scene_17_tarde_estudos_tecnicos` · linha 119 | Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software. | `add_friendship_point("developer_quality", 1)`; `inventario.append("checklist_qualidade")` |
+| `scene_17_tarde_estudos_tecnicos` · linha 126 | Prefiro consultar [NOME_DEVELOPER_AI] para discutir machine learning. | `add_friendship_point("developer_ai", 1)`; `inventario.append("notebook_ml_exemplo")` |
+| `scene_17_tarde_estudos_tecnicos` · linha 133 | Vou pesquisar por conta própria por enquanto. | Resposta: "{i}Você decide seguir pelos seus próprios caminhos, mas anota dúvidas para discutir depois com a equipe.{/i}" id scene_17_tarde_estudos_tecnicos_4baa9303 |
 
 </details>
 
@@ -1515,13 +1524,13 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 88 | `scene_17_tarde_estudos_tecnicos` | `if acertos_extra is not None` |
-| 91 | `scene_17_tarde_estudos_tecnicos` | `else` |
-| 97 | `scene_17_tarde_estudos_tecnicos` | `if total_acertos == total_perguntas` |
-| 101 | `scene_17_tarde_estudos_tecnicos` | `elif total_acertos >= (total_perguntas // 2)` |
-| 103 | `scene_17_tarde_estudos_tecnicos` | `else` |
-| 135 | `scene_17_tarde_estudos_tecnicos` | `if rast_lacuna_achada("saude_rast_acesso")` |
-| 137 | `scene_17_tarde_estudos_tecnicos` | `else` |
+| 99 | `scene_17_tarde_estudos_tecnicos` | `if acertos_extra is not None` |
+| 102 | `scene_17_tarde_estudos_tecnicos` | `else` |
+| 108 | `scene_17_tarde_estudos_tecnicos` | `if total_acertos == total_perguntas` |
+| 112 | `scene_17_tarde_estudos_tecnicos` | `elif total_acertos >= (total_perguntas // 2)` |
+| 114 | `scene_17_tarde_estudos_tecnicos` | `else` |
+| 146 | `scene_17_tarde_estudos_tecnicos` | `if rast_lacuna_achada("saude_rast_acesso")` |
+| 148 | `scene_17_tarde_estudos_tecnicos` | `else` |
 
 </details>
 
@@ -1533,19 +1542,21 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 7 | `play music music_office_relaxed fadein 1.0` |
-| 8 | `scene bg escritorio_interior_tarde_ocupado` |
-| 14 | `play sound "audio/effects/notebook_open.ogg"` |
-| 15 | `show item notebook_aberto as notebook at notebook_na_mesa` |
-| 79 | `scene bg escritorio_interior_tarde_ocupado` |
-| 100 | `play sound "audio/effects/recompensa.ogg"` |
-| 109 | `show developer_quality positive at sa_lugar(right_zoom)` |
-| 116 | `show developer_ai positive at sa_lugar(right_zoom)` |
-| 125 | `scene bg escritorio_tarde_bancada` |
-| 126 | `show developer_test mesa enthusiastic at sa_lugar(left_zoom)` |
-| 146 | `play music music_home_reflecting fadein 1.3` |
-| 147 | `scene bg quarto_noite` |
-| 151 | `scene bg quarto_noite_mesa` |
+| 18 | `play music music_office_relaxed fadein 1.0` |
+| 19 | `scene bg escritorio_interior_tarde_ocupado` |
+| 25 | `play sound "audio/effects/notebook_open.ogg"` |
+| 26 | `show item notebook_aberto as notebook at notebook_na_mesa` |
+| 90 | `scene bg escritorio_interior_tarde_ocupado` |
+| 111 | `play sound "audio/effects/recompensa.ogg"` |
+| 120 | `show developer_quality positive at sa_lugar(right_zoom)` |
+| 127 | `show developer_ai positive at sa_lugar(right_zoom)` |
+| 136 | `scene bg escritorio_tarde_bancada` |
+| 137 | `show developer_test mesa enthusiastic at sa_lugar(left_zoom)` |
+| 157 | `play music music_home_reflecting fadein 1.3` |
+| 158 | `scene bg quarto_noite` |
+| 162 | `scene bg quarto_noite_mesa` |
+| 170 | `show doutora_2 portrait at retrato_remoto` |
+| 174 | `show sa_mensagem_resumos as ultima_imagem at Position(xalign=0.5, yanchor=0.5, ypos=330)` |
 
 </details>
 
@@ -1557,10 +1568,11 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 21 | `scene_17_tarde_estudos_tecnicos` | `call screen av_documento_tela(sa_material_estudos("sa_doc_topicos_tecnicos"))` |
-| 133 | `scene_17_tarde_estudos_tecnicos` | `call rast_atividade("saude_rast_acesso") from _rast_s17` |
-| 134 | `scene_17_tarde_estudos_tecnicos` | `call screen av_documento_tela(notebook_documento("sa_doc_trilha"))` |
-| 143 | `scene_17_tarde_estudos_tecnicos` | `call im_intermissao(5) from _im_saude_s5` |
+| 32 | `scene_17_tarde_estudos_tecnicos` | `call screen av_documento_tela(sa_material_estudos("sa_doc_topicos_tecnicos"))` |
+| 144 | `scene_17_tarde_estudos_tecnicos` | `call rast_atividade("saude_rast_acesso") from _rast_s17` |
+| 145 | `scene_17_tarde_estudos_tecnicos` | `call screen av_documento_tela(notebook_documento("sa_doc_trilha"))` |
+| 154 | `scene_17_tarde_estudos_tecnicos` | `call im_intermissao(5) from _im_saude_s5` |
+| 169 | `scene_17_tarde_estudos_tecnicos` | `call mensagem_recebida_entrada("doutora_2") from _sa_s5_mensagem_nathalia` |
 
 </details>
 
@@ -1582,10 +1594,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_18_codificacao_implementacao` · linha 47 | Implementar rápido, mas sem muitos comentários e testes. | `tempo_gasto += 2`; `bugs_detectados += 2`; `feedback_coding = "A primeira versão saiu rápido. Os testes pegaram duas falhas."` |
-| `scene_18_codificacao_implementacao` · linha 57 | Seguir à risca as boas práticas: testes, documentação, padrão, mas demora mais. | `tempo_gasto += 3`; `bugs_detectados += 0`; `feedback_coding = "Trabalho impecável, mas demorou além do previsto. O prazo ficou apertado!"` |
-| `scene_18_codificacao_implementacao` · linha 67 | Buscar ajuda do time, fazer pair programming por notebook/telefone. | `tempo_gasto += 2`; `bugs_detectados += 1`; `feedback_coding = "Colaboração rendeu bons resultados, mas ainda restam detalhes para revisar."` |
-| `scene_18_codificacao_implementacao` · linha 84 | Tentar uma solução super inovadora, mas mais arriscada e difícil de manter. | `tempo_gasto += 4`; `bugs_detectados += 2`; `feedback_coding = "Ideia criativa! Mas o código ficou difícil de entender e corrigir."` |
+| `scene_18_codificacao_implementacao` · linha 47 | Implementar rápido, mas sem muitos comentários e testes. | `tempo_gasto += 2`; `bugs_detectados += 2`; `feedback_coding = "A primeira versão saiu rápido, mas os testes pegaram duas falhas."` |
+| `scene_18_codificacao_implementacao` · linha 57 | Seguir à risca as boas práticas: testes, documentação, padrão, mas demora mais. | `tempo_gasto += 3`; `bugs_detectados += 0`; `feedback_coding = "Ficou impecável, mas demorou mais do que a gente tinha previsto. O prazo apertou!"` |
+| `scene_18_codificacao_implementacao` · linha 67 | Buscar ajuda do time, fazer pair programming por notebook/telefone. | `tempo_gasto += 2`; `bugs_detectados += 1`; `feedback_coding = "Com o time junto andou bem, mas ainda tem uns detalhes pra revisar."` |
+| `scene_18_codificacao_implementacao` · linha 84 | Tentar uma solução super inovadora, mas mais arriscada e difícil de manter. | `tempo_gasto += 4`; `bugs_detectados += 2`; `feedback_coding = "A ideia é criativa! Só que o código ficou difícil de entender e de corrigir."` |
 | `scene_18_codificacao_implementacao` · `if not finalizou_no_escritorio` · linha 153 | Continuar em casa e terminar de madrugada. | `call cidade_passagem("fachada", "republica", chuva=True) from _cv_sa_virada`; `energia_diaria = 1`; `energia_gastar(3, _("virou a noite"))`; `im_hora_extra_somar(60)` |
 | `scene_18_codificacao_implementacao` · `if not finalizou_no_escritorio` · linha 167 | Deixar para finalizar pela manhã, descansando e evitando erros por cansaço. | `call scene_18_2_codificacao_final from _scene_18_2_codificacao_final`; `return` |
 
@@ -1607,9 +1619,9 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 124 | `scene_18_codificacao_implementacao` | `else` |
 | 145 | `scene_18_codificacao_implementacao` | `if not finalizou_no_escritorio` |
 | 173 | `scene_18_codificacao_implementacao` | `if finalizou_no_escritorio` |
-| 190 | `scene_18_codificacao_implementacao` | `if bugs_detectados == 0` |
-| 195 | `scene_18_codificacao_implementacao` | `if finalizou_no_escritorio` |
-| 211 | `scene_18_codificacao_implementacao` | `else` |
+| 188 | `scene_18_codificacao_implementacao` | `if bugs_detectados == 0` |
+| 193 | `scene_18_codificacao_implementacao` | `if finalizou_no_escritorio` |
+| 208 | `scene_18_codificacao_implementacao` | `else` |
 
 </details>
 
@@ -1655,11 +1667,11 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 159 | `scene bg quarto_noite_mesa` |
 | 174 | `show developer_quality positive at sa_lugar(right_zoom2)` |
 | 178 | `show developer_ai positive at sa_lugar(center_zoom)` |
-| 194 | `play sound "audio/effects/feedback_positive.ogg"` |
-| 196 | `scene bg escritorio_noite_bancada` |
-| 203 | `play music music_home_reflecting fadein 1.3` |
-| 204 | `scene bg quarto_noite` |
-| 213 | `scene bg quarto_manha` |
+| 192 | `play sound "audio/effects/feedback_positive.ogg"` |
+| 194 | `scene bg escritorio_noite_bancada` |
+| 201 | `play music music_home_reflecting fadein 1.3` |
+| 202 | `scene bg quarto_noite` |
+| 210 | `scene bg quarto_manha` |
 
 </details>
 
@@ -1677,7 +1689,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 138 | `scene_18_codificacao_implementacao` | `call im_intermissao(6) from _im_saude_s6` |
 | 156 | `scene_18_codificacao_implementacao` | `call cidade_passagem("fachada", "republica", chuva=True) from _cv_sa_virada` |
 | 169 | `scene_18_codificacao_implementacao` | `call scene_18_2_codificacao_final from _scene_18_2_codificacao_final` |
-| 219 | `scene_18_codificacao_implementacao` | `call joice_projeto_saude from _joice_projeto_saude` |
+| 216 | `scene_18_codificacao_implementacao` | `call joice_projeto_saude from _joice_projeto_saude` |
 
 </details>
 
@@ -1761,8 +1773,8 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 154 | `show developer_ai mesa positive at sa_lugar(left_zoom)` |
 | 160 | `play sound "audio/effects/feedback_positive.ogg"` |
 | 163 | `scene bg escritorio_interior_tarde_ocupado` |
-| 170 | `play music music_home_reflecting fadein 1.2` |
-| 172 | `scene expression interior_exploracao_fundo("quarto") as bg` |
+| 169 | `play music music_home_reflecting fadein 1.2` |
+| 171 | `scene expression interior_exploracao_fundo("quarto") as bg` |
 
 </details>
 
@@ -1807,15 +1819,15 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `scene_19_testes_seguranca` · `while revisoes < 4; visível se "logs" in checklist_opcoes or "backup" in checklist_opcoes` · linha 113 | Verificação de logs e backups | `testes_realizados.append("logs")`; `checklist_opcoes.remove("logs")`; `testes_realizados.append("backup")`; `checklist_opcoes.remove("backup")` |
 | `scene_19_testes_seguranca` · linha 149 | Anonimiza antes de exportar: tira nome, CPF e contato e confere se ainda dá pra identificar alguém pelos outros dados. | `s19_pontos_maturidade += 2` |
 | `scene_19_testes_seguranca` · linha 152 | Coloca senha no arquivo exportado. | `s19_pontos_maturidade += 1` |
-| `scene_19_testes_seguranca` · linha 155 | Exporta tudo; quem recebe é médica e sabe o que faz. | Resposta: developer_security "Confiar na pessoa não protege o arquivo. Planilha se perde, vai para e-mail errado, fica em pendrive." |
+| `scene_19_testes_seguranca` · linha 155 | Exporta tudo. Quem recebe é médica e sabe o que faz. | Resposta: developer_security "Eu confio nela, mas isso não protege o arquivo. Planilha se perde, vai pro e-mail errado, fica num pendrive." |
 | `scene_19_testes_seguranca` · linha 160 | Pelo log de auditoria: usuário, data, campo e valor anterior. | `s19_pontos_maturidade += 2` |
 | `scene_19_testes_seguranca` · linha 163 | Restaurando o backup da véspera e comparando. | `s19_pontos_maturidade += 1` |
-| `scene_19_testes_seguranca` · linha 166 | Perguntando no grupo da equipe médica. | Resposta: developer_security "Aí depende da memória de cada um. Não dá para auditar assim." |
+| `scene_19_testes_seguranca` · linha 166 | Perguntando no grupo da equipe médica. | Resposta: developer_security "Aí depende da memória de cada um. Não dá pra auditar assim." |
 | `scene_19_testes_seguranca` · linha 171 | Seguir o plano de resposta: conter, avaliar o impacto e avisar o Instituto, os pacientes afetados e, se o risco for relevante, a ANPD. | `s19_pontos_maturidade += 2` |
-| `scene_19_testes_seguranca` · linha 174 | Corrigir a falha logo e avisar só se alguém perguntar. | Resposta: developer_security "Esconder piora tudo. A LGPD exige comunicar, e o Instituto perde a confiança no sistema." |
+| `scene_19_testes_seguranca` · linha 174 | Corrigir a falha logo e avisar só se alguém perguntar. | Resposta: developer_security "Esconder piora tudo. A LGPD manda comunicar, e o Instituto perde a confiança no sistema." |
 | `scene_19_testes_seguranca` · linha 176 | Ainda não temos plano, mas a gente resolve na hora. | `s19_pontos_maturidade += 1` |
-| `scene_19_testes_seguranca` · linha 237 | Chama [NOME_DEVELOPER_CODING] para revisar código seguro. | Resposta: developer_coding "Vamos revisar juntos linha a linha. Segurança se constrói em equipe!" |
-| `scene_19_testes_seguranca` · linha 241 | Solicita apoio de [NOME_DEVELOPER_AI] para automatizar testes de segurança. | Resposta: developer_ai "Tenho um script de fuzzing que pode acelerar a detecção de falhas. Vou compartilhar contigo." |
+| `scene_19_testes_seguranca` · linha 237 | Chama [NOME_DEVELOPER_CODING] para revisar código seguro. | Resposta: developer_coding "Vamos ver isso junto, linha por linha. Nessa parte eu também prefiro mais alguém olhando." id scene_19_testes_seguranca_80efaa9a |
+| `scene_19_testes_seguranca` · linha 241 | Solicita apoio de [NOME_DEVELOPER_AI] para automatizar testes de segurança. | Resposta: developer_ai "Eu tenho um script de fuzzing que acha falha bem mais rápido. Vou te mandar!" id scene_19_testes_seguranca_c246f349 |
 | `scene_19_testes_seguranca` · linha 245 | Procura documentação e fóruns especializados. | Resposta: "{i}Você encontra boas práticas, mas percebe que colaboração interna acelera ainda mais a solução.{/i}" |
 | `scene_19_testes_seguranca` · `visível se pista_tem("saude_p_papeis")` · linha 247 | Lembrar ao [NOME_DEVELOPER_SECURITY] da senha emprestada: a recepção entra com a senha da médica | `pista_usar("saude_p_papeis")`; `add_friendship_point("developer_security", 0.5)` |
 
@@ -1854,6 +1866,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 252 | `scene_19_testes_seguranca` | `else` |
 | 273 | `scene_19_testes_seguranca` | `if bugs_encontrados + vulnerabilidades >= 3` |
 | 277 | `scene_19_testes_seguranca` | `if maturidade_percentual >= 91` |
+| 292 | `scene_19_testes_seguranca` | `if pista_tem("saude_p_memoria")` |
+| 299 | `scene_19_testes_seguranca` | `else` |
 
 </details>
 
@@ -1896,6 +1910,7 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 276 | `play sound "audio/effects/recompensa.ogg"` |
 | 280 | `play sound "audio/effects/recompensa.ogg"` |
 | 284 | `scene bg quarto_noite` |
+| 294 | `show ultima_imagem sa_7` |
 
 </details>
 
@@ -1932,20 +1947,20 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_20_deploy_final` · linha 38 | Sim, revisamos e está no Wiki da equipe. | Resposta: developer_quality "Ótimo! Isso ajuda até quem chegar na equipe depois. Pense em versionamento de documentação, se puder." |
-| `scene_20_deploy_final` · linha 42 | Tem coisa solta no drive ainda... | Resposta: developer_quality "Cuidado! Documentação espalhada é receita para confusão no futuro — padronize e use um único repositório sempre." |
-| `scene_20_deploy_final` · linha 55 | Sim, cobertura acima de 85% e sem falhas. | Resposta: developer_test "Maravilha! Deploy seguro começa em teste bem feito. Não esqueça de olhar a pipeline do CI/CD." |
-| `scene_20_deploy_final` · linha 59 | Ficaram alguns testes quebrando, mas nada grave. | Resposta: developer_test "Um teste que falha é um alerta. Anote o que aconteceu, corrija a causa e rode a suíte de novo." id scene_20_deploy_final_fcdbba09 |
-| `scene_20_deploy_final` · linha 69 | Sim, já salvei o backup em nuvem e local. | Resposta: developer_project "Ótimo. Agora testa se consegue restaurar os dados. E repete esse teste de tempos em tempos." id scene_20_deploy_final_a9c47287 |
-| `scene_20_deploy_final` · linha 73 | Ainda não, mas vou fazer agora. | Resposta: developer_project "Nunca deixe para depois! Backup salva projetos e empregos. Documente sempre o hash do backup." |
-| `scene_20_deploy_final` · `visível se pista_tem("saude_p_backup")` · linha 78 | Contar o que você viu na sala de servidores: ninguém nunca restaurou esse backup. Pedir um teste de restauração antes | `pista_usar("saude_p_backup")`; `add_friendship_point("developer_security", 0.5)` |
-| `scene_20_deploy_final` · linha 132 | Servidor próprio, controle total sobre tudo. | Resposta: developer_coding "Gosto! Se bem configurado, é seguro. Só lembre de atualizar tudo sempre, manter firewall e logs ativos." |
-| `scene_20_deploy_final` · linha 136 | Nuvem, mais flexibilidade para crescer e menos dor de cabeça com hardware. | Resposta: developer_project "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde." |
-| `scene_20_deploy_final` · linha 140 | Docker, CI/CD e tudo automatizado, mirando o futuro! | `inventario.append("docker")`; `inventario.append("badge_devops")` |
-| `scene_20_deploy_final` · linha 177 | Identifico vazamento de memória e otimizo a função. | `inventario.append("badge_bug_buster")` |
-| `scene_20_deploy_final` · linha 183 | Divido a tarefa com [NOME_DEVELOPER_AI] e [NOME_DEVELOPER_PROJECT] para achar o gargalo. | `inventario.append("badge_team_work")` |
-| `scene_20_deploy_final` · linha 192 | Suspendo a publicação e aviso a equipe e a clínica. | `inventario.append("badge_resiliencia")` |
-| `scene_20_deploy_final` · `visível se pista_tem("saude_p_memoria")` · linha 200 | Contar o que você viu: o servidor de testes reinicia toda madrugada, e nenhum teste rodou mais de um dia | `pista_usar("saude_p_memoria")`; `inventario.append("badge_bug_buster")` |
+| `scene_20_deploy_final` · linha 38 | Sim, revisamos e está no Wiki da equipe. | Resposta: developer_quality "Ótimo! Isso ajuda até quem chegar na equipe depois. Se der, guarda as versões da documentação também." id scene_20_deploy_final_a4a3222b |
+| `scene_20_deploy_final` · linha 42 | Tem coisa solta no drive ainda... | Resposta: developer_quality "Ih, cuidado! Documento espalhado vira confusão. Escolhe um lugar só e deixa tudo lá." id scene_20_deploy_final_bddc4166 |
+| `scene_20_deploy_final` · linha 58 | Sim, cobertura acima de 85% e sem falhas. | Resposta: developer_test "Maravilha! Com teste bem feito, eu fico bem mais tranquilo no deploy. E a pipeline do CI/CD, já olhou?" id scene_20_deploy_final_e42716a6 |
+| `scene_20_deploy_final` · linha 62 | Ficaram alguns testes quebrando, mas nada grave. | Resposta: developer_test "Se o teste falhou, tem coisa ali. Anota o que aconteceu, corrige a causa e roda a suíte de novo." id scene_20_deploy_final_fcdbba09 |
+| `scene_20_deploy_final` · linha 72 | Sim, já salvei o backup em nuvem e local. | Resposta: developer_project "Ótimo. Agora testa se dá pra restaurar os dados. E repete esse teste de tempos em tempos." id scene_20_deploy_final_a9c47287 |
+| `scene_20_deploy_final` · linha 76 | Ainda não, mas vou fazer agora. | Resposta: developer_project "Isso não pode ficar pra depois. Backup salva projeto e salva emprego. E anota sempre o hash dele." id scene_20_deploy_final_4c7acfa0 |
+| `scene_20_deploy_final` · `visível se pista_tem("saude_p_backup")` · linha 81 | Contar o que você viu na sala de servidores: ninguém nunca restaurou esse backup. Pedir um teste de restauração antes | `pista_usar("saude_p_backup")`; `add_friendship_point("developer_security", 0.5)` |
+| `scene_20_deploy_final` · linha 135 | Servidor próprio, controle total sobre tudo. | Resposta: developer_coding "Gosto. Bem configurado, é seguro. Só tem que manter tudo atualizado, com firewall e log ligados." id scene_20_deploy_final_4f598485 |
+| `scene_20_deploy_final` · linha 139 | Nuvem, mais flexibilidade para crescer e menos dor de cabeça com hardware. | Resposta: developer_project "Boa escolha pra um sistema que vai crescer. Só fica de olho na conta no fim do mês. E escolhe região no Brasil, porque é dado de saúde." id scene_20_deploy_final_c137a167 |
+| `scene_20_deploy_final` · linha 143 | Docker, CI/CD e tudo automatizado, mirando o futuro! | `inventario.append("docker")`; `inventario.append("badge_devops")` |
+| `scene_20_deploy_final` · linha 178 | Identifico vazamento de memória e otimizo a função. | `inventario.append("badge_bug_buster")` |
+| `scene_20_deploy_final` · linha 184 | Divido a tarefa com [NOME_DEVELOPER_AI] e [NOME_DEVELOPER_PROJECT] para achar o gargalo. | `inventario.append("badge_team_work")` |
+| `scene_20_deploy_final` · linha 193 | Suspendo a publicação e aviso a equipe e a clínica. | `inventario.append("badge_resiliencia")` |
+| `scene_20_deploy_final` · `visível se pista_tem("saude_p_memoria")` · linha 201 | Contar o que você viu: o servidor de testes reinicia toda madrugada, e nenhum teste rodou mais de um dia | `pista_usar("saude_p_memoria")`; `inventario.append("badge_bug_buster")` |
 
 </details>
 
@@ -1958,10 +1973,10 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 18 | `scene_20_deploy_final` | `if energia_cansaco()` |
-| 144 | `scene_20_deploy_final` | `if "docker" not in inventario` |
-| 146 | `scene_20_deploy_final` | `if "badge_devops" not in inventario` |
-| 230 | `scene_20_deploy_final` | `if sa_cadastro_aberta and not sa_cadastro_pronto()` |
-| 232 | `scene_20_deploy_final` | `else` |
+| 147 | `scene_20_deploy_final` | `if "docker" not in inventario` |
+| 149 | `scene_20_deploy_final` | `if "badge_devops" not in inventario` |
+| 231 | `scene_20_deploy_final` | `if sa_cadastro_aberta and not sa_cadastro_pronto()` |
+| 233 | `scene_20_deploy_final` | `else` |
 
 </details>
 
@@ -1982,43 +1997,43 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 43 | `show developer_quality thinking at sa_lugar(right_zoom)` |
 | 48 | `scene bg escritorio_manha_quadro` |
 | 49 | `show developer_management serious at sa_lugar(left_zoom)` |
-| 56 | `show developer_test confident at sa_lugar(right_zoom)` |
-| 60 | `show developer_test thinking at sa_lugar(right_zoom)` |
-| 70 | `show developer_project positive at sa_lugar(right_zoom)` |
-| 74 | `show developer_project serious at sa_lugar(right_zoom)` |
-| 80 | `show developer_security serious at sa_lugar(right_zoom)` |
-| 83 | `show developer_project serious at sa_lugar(center_zoom)` |
-| 92 | `play sound "audio/effects/xicara_cafe.ogg"` |
-| 93 | `scene bg empresa_cafe_tarde_balcao` |
-| 97 | `show developer_ai cafe positive at cafe_lugar` |
-| 99 | `show developer_quality cafe positive at cafe_lugar` |
-| 101 | `show developer_test cafe enthusiastic at cafe_lugar` |
-| 110 | `scene bg escritorio_interior_tarde_ocupado` |
-| 116 | `scene bg escritorio_tarde_bancada` |
-| 117 | `show developer_coding mesa serious at sa_lugar(left_zoom)` |
-| 118 | `show developer_project thinking at sa_lugar(right_zoom)` |
-| 124 | `show developer_ai positive at sa_lugar(center_zoom)` |
-| 133 | `show developer_coding mesa positive` |
-| 137 | `show developer_project positive at sa_lugar(right_zoom)` |
-| 141 | `show developer_ai enthusiastic at sa_lugar(center_zoom)` |
-| 153 | `show item celular as celular_deploy at objeto_detalhe` |
-| 158 | `show developer_requirements positive at sa_lugar(left_zoom, 640, 0.84)` |
-| 166 | `scene bg escritorio_interior_tarde_ocupado` |
-| 171 | `show developer_test thinking at sa_lugar(left_zoom)` |
-| 178 | `show developer_coding positive at sa_lugar(left_zoom)` |
-| 184 | `show developer_ai positive at sa_lugar(center_zoom)` |
-| 185 | `show developer_project positive at sa_lugar(right_zoom)` |
-| 193 | `show developer_quality positive at sa_lugar(right_zoom)` |
-| 202 | `show developer_coding serious at sa_lugar(left_zoom)` |
-| 204 | `show developer_test enthusiastic at sa_lugar(right_zoom)` |
-| 212 | `$ rw_audio_direct("celebracao")` |
-| 216 | `play sound "audio/effects/aplausos.ogg"` |
-| 218 | `show developer_coding neutral at sa_lugar(left_zoom, 640, 0.58)` |
-| 219 | `show developer_test positive at sa_lugar(center_zoom, 880, 0.52)` |
-| 220 | `show developer_ai positive at sa_lugar(center_zoom, 1110, 0.56)` |
-| 221 | `show developer_management thinking at sa_lugar(left_zoom, 340, 0.78)` |
-| 222 | `show developer_quality positive at sa_lugar(right_zoom, 1450, 0.76)` |
-| 242 | `scene bg escritorio_noite_bancada` |
+| 52 | `show developer_quality positive at sa_lugar(right_zoom)` |
+| 59 | `show developer_test confident at sa_lugar(right_zoom)` |
+| 63 | `show developer_test thinking at sa_lugar(right_zoom)` |
+| 73 | `show developer_project positive at sa_lugar(right_zoom)` |
+| 77 | `show developer_project serious at sa_lugar(right_zoom)` |
+| 83 | `show developer_security serious at sa_lugar(right_zoom)` |
+| 86 | `show developer_project serious at sa_lugar(center_zoom)` |
+| 95 | `play sound "audio/effects/xicara_cafe.ogg"` |
+| 96 | `scene bg empresa_cafe_tarde_balcao` |
+| 100 | `show developer_ai cafe positive at cafe_lugar` |
+| 102 | `show developer_quality cafe positive at cafe_lugar` |
+| 104 | `show developer_test cafe enthusiastic at cafe_lugar` |
+| 113 | `scene bg escritorio_interior_tarde_ocupado` |
+| 119 | `scene bg escritorio_tarde_bancada` |
+| 120 | `show developer_coding mesa serious at sa_lugar(left_zoom)` |
+| 121 | `show developer_project thinking at sa_lugar(right_zoom)` |
+| 127 | `show developer_ai positive at sa_lugar(center_zoom)` |
+| 136 | `show developer_coding mesa positive` |
+| 140 | `show developer_project positive at sa_lugar(right_zoom)` |
+| 144 | `show developer_ai enthusiastic at sa_lugar(center_zoom)` |
+| 159 | `show developer_requirements positive at sa_lugar(left_zoom, 640, 0.84)` |
+| 167 | `scene bg escritorio_interior_tarde_ocupado` |
+| 172 | `show developer_test thinking at sa_lugar(left_zoom)` |
+| 179 | `show developer_coding positive at sa_lugar(left_zoom)` |
+| 185 | `show developer_ai positive at sa_lugar(center_zoom)` |
+| 186 | `show developer_project positive at sa_lugar(right_zoom)` |
+| 194 | `show developer_quality positive at sa_lugar(right_zoom)` |
+| 203 | `show developer_coding serious at sa_lugar(left_zoom)` |
+| 205 | `show developer_test enthusiastic at sa_lugar(right_zoom)` |
+| 213 | `$ rw_audio_direct("celebracao")` |
+| 217 | `play sound "audio/effects/aplausos.ogg"` |
+| 219 | `show developer_coding neutral at sa_lugar(left_zoom, 640, 0.58)` |
+| 220 | `show developer_test positive at sa_lugar(center_zoom, 880, 0.52)` |
+| 221 | `show developer_ai positive at sa_lugar(center_zoom, 1110, 0.56)` |
+| 222 | `show developer_management thinking at sa_lugar(left_zoom, 340, 0.78)` |
+| 223 | `show developer_quality positive at sa_lugar(right_zoom, 1450, 0.76)` |
+| 243 | `scene bg escritorio_noite_bancada` |
 
 </details>
 
@@ -2030,7 +2045,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 154 | `scene_20_deploy_final` | `call chamada_recebida_entrada("doutora_1") from _feedback_scene_20_deploy_final_140` |
+| 156 | `scene_20_deploy_final` | `call chamada_recebida_entrada("doutora_1") from _feedback_scene_20_deploy_final_140` |
 | 250 | `scene_20_deploy_final` | `call evolucao_joseph_risoto from _s20_joseph_risoto` |
 
 </details>
@@ -2053,8 +2068,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `scene_21_foto` · linha 214 | Escolher a foto da equipe | `call jc_foto_jogo("saude") from _jc_scene_21_foto_jogo` |
-| `scene_21_foto` · linha 223 | Deixar que [NOME_DEVELOPER_REQUIREMENTS] escolha | Resposta: "{i}[NOME_DEVELOPER_CODING] aperta o botão e corre. O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}" |
+| `scene_21_foto` · linha 212 | Escolher a foto da equipe | `call jc_foto_jogo("saude") from _jc_scene_21_foto_jogo` |
+| `scene_21_foto` · linha 221 | Deixar que [NOME_DEVELOPER_REQUIREMENTS] escolha | Resposta: "{i}[NOME_DEVELOPER_CODING] aperta o botão e corre. O celular dispara vinte e quatro vezes. Em quase todas, alguém está rindo ou de olho fechado.{/i}" |
 
 </details>
 
@@ -2130,9 +2145,9 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 175 | `play sound "audio/effects/aplausos.ogg"` |
 | 180 | `scene bg onibus_tarde` |
 | 184 | `scene expression interior_exploracao_fundo("quarto") as bg` |
-| 204 | `show developer_requirements enthusiastic at planos_pessoa(830, 1072, 0.585)` |
-| 205 | `show developer_coding neutral at planos_pessoa(1330, 1072, 0.585)` |
-| 218 | `show developer_coding corrida at foto_vem(1330, 1072, 0.585)` |
+| 202 | `show developer_requirements enthusiastic at planos_pessoa(830, 1072, 0.585)` |
+| 203 | `show developer_coding neutral at planos_pessoa(1330, 1072, 0.585)` |
+| 216 | `show developer_coding corrida at foto_vem(1330, 1072, 0.585)` |
 
 </details>
 
@@ -2148,7 +2163,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 | 44 | `scene_21_avaliacao_final` | `call cenario_chegada("instituto", forcar=True) from _cn_avaliacao_instituto` |
 | 69 | `scene_21_avaliacao_final` | `call screen projeto_painel("saude", em_cena=True, publicar=True)` |
 | 178 | `scene_21_avaliacao_final` | `call scene_21_foto from _jc_scene_21_foto` |
-| 222 | `scene_21_foto` | `call jc_foto_jogo("saude") from _jc_scene_21_foto_jogo` |
+| 220 | `scene_21_foto` | `call jc_foto_jogo("saude") from _jc_scene_21_foto_jogo` |
 
 </details>
 
@@ -2166,60 +2181,60 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_saude_fio_developer_requirements_1` · linha 88 | Perguntar por que a dor importa num requisito | Resposta: developer_requirements "Porque é a dor que decide a prioridade. 'Instabilidade' vai para o fim da fila. 'Perdi tudo de novo' não espera." |
-| `im_saude_fio_developer_requirements_1` · linha 91 | Perguntar se copiar tudo não toma tempo demais | Resposta: developer_requirements "Cinco minutos na hora. Economiza uma semana quando alguém pergunta: 'mas foi isso mesmo que pediram?'" |
-| `im_saude_fio_developer_requirements_2` · linha 116 | Perguntar como ela tirava o requisito disso | Resposta: developer_requirements "Com uma pergunta só: 'o que você estava tentando fazer?'. A resposta quase nunca é sobre a tela vermelha." |
-| `im_saude_fio_developer_requirements_2` · linha 119 | Perguntar se ela sente falta do suporte | Resposta: developer_requirements "Da pressa, não. Das pessoas, um pouco. Lá eu ouvia a reclamação antes de ela virar documento." |
-| `im_saude_fio_developer_requirements_3` · linha 138 | Perguntar se a pessoa não fica chateada mesmo assim | Resposta: developer_requirements "Às vezes fica. Mas fica chateada com a escolha, não comigo. E a escolha é dela, como deve ser." |
-| `im_saude_fio_developer_requirements_3` · linha 141 | Perguntar o que ela faz quando a pessoa quer tudo | Resposta: developer_requirements "Coloco tudo numa lista, na ordem que ela disser. A linha de corte aparece sozinha. Ninguém discute com uma lista que ela mesma montou." |
-| `im_saude_fio_developer_ai_1` · linha 162 | Perguntar de onde viriam esses dados | Resposta: developer_ai "Do app, do prontuário... Bom, do prontuário que a gente ainda vai construir. Do app que ainda não manda nada." |
-| `im_saude_fio_developer_ai_1` · linha 165 | Perguntar se os pacientes concordariam com isso | Resposta: developer_ai "Consentimento. Pois é. Ninguém assinou nada dizendo que o sono dele pode virar alerta." |
-| `im_saude_fio_developer_ai_2` · linha 185 | Perguntar o que estava errado na frase | Resposta: developer_ai "Rápido para quem? Fazendo o quê? Em quantos segundos? Ninguém consegue testar 'rápido'." |
-| `im_saude_fio_developer_ai_2` · linha 188 | Perguntar se ele desistiu da IA por isso | Resposta: developer_ai "Não! Só mudei a pergunta. Quando eu pedi 'aponte as palavras que não dá para medir', ela achou na hora." |
-| `im_saude_fio_developer_ai_3` · linha 208 | Perguntar o que o outro time fez de diferente | Resposta: developer_ai "Eles começaram pela dor de uma pessoa de verdade, com nome e história. Em três minutos, o júri entendeu para que servia." |
-| `im_saude_fio_developer_ai_3` · linha 211 | Dizer que funcionar melhor devia contar mais | Resposta: developer_ai "Eu também achava. Mas, se ninguém entende para que serve, ninguém chega a ver que funciona." |
-| `im_saude_fio_developer_coding_1` · linha 231 | Perguntar o que risoto tem a ver com código | Resposta: developer_coding "Tudo. Revisão de código é igual. Se alguém me manda duas mil linhas de uma vez, eu não reviso. Eu passo o olho e aprovo." |
-| `im_saude_fio_developer_coding_1` · linha 234 | Dizer que nunca teve paciência para cozinhar | Resposta: developer_coding "Então você vai sofrer com revisão. Brincadeira. Mais ou menos. Revisão também é de concha em concha." |
-| `im_saude_fio_developer_coding_2` · linha 259 | Perguntar o que mudou depois disso | Resposta: developer_coding "Deploy de manhã, com gente acordada, e um jeito testado de desfazer. Parece óbvio. Só ficou óbvio depois." |
-| `im_saude_fio_developer_coding_2` · linha 262 | Perguntar se ele ficou com medo de deploy | Resposta: developer_coding "Medo, não. Respeito. Deploy é a hora em que o código encontra gente de verdade." |
-| `im_saude_fio_developer_coding_3` · linha 277 | Perguntar o que ele faz diferente hoje | Resposta: developer_coding "Todo comentário meu tem um motivo. 'Troca esse nome, porque ninguém vai saber que x é a idade do paciente.'" |
-| `im_saude_fio_developer_coding_3` · linha 280 | Dizer que essa conversa deve ter custado | Resposta: developer_coding "Custou. Ainda custa. Mas eu prefiro contar a repetir." |
-| `im_saude_fio_developer_management_1` · linha 305 | Perguntar como ele decide hoje | Resposta: developer_management "Pergunto antes. Para quem entende do assunto, não para quem fala mais alto. Depois eu decido e assumo." |
-| `im_saude_fio_developer_management_1` · linha 308 | Perguntar se ainda se sente inseguro | Resposta: developer_management "Toda semana. A diferença é que hoje eu não escondo. Insegurança escondida vira decisão ruim." |
-| `im_saude_fio_developer_management_2` · linha 324 | Perguntar se isso não deixa a equipe mais lenta | Resposta: developer_management "Parece. Mas faz as coisas terminarem. Quando eu deixava cada um com seis, tinha trinta cartões em andamento e nenhum pronto na sexta." |
-| `im_saude_fio_developer_management_2` · linha 327 | Perguntar o que acontece quando chega algo urgente | Resposta: developer_management "Alguém para um cartão e escreve por quê. Urgência que não tira nada do lugar não é urgência, é acúmulo." |
-| `im_saude_fio_developer_management_3` · linha 347 | Perguntar o que ele responde para a diretoria | Resposta: developer_management "Números. O que está pronto, o que falta, quanto a equipe entrega por semana. Contra número, a ansiedade diminui." |
-| `im_saude_fio_developer_management_3` · linha 350 | Perguntar quem protege o próprio gerente | Resposta: developer_management "Boa pergunta. Corrida no domingo, e uma colega de outra empresa que escuta minhas reclamações. Recomendo as duas." |
-| `im_saude_fio_developer_quality_1` · linha 368 | Perguntar por que ela trocou a sala de aula pelo software | Resposta: developer_quality "Um sistema de notas da escola fechou a média errada da turma inteira. Fui eu que achei o erro. Gostei de achar." |
-| `im_saude_fio_developer_quality_1` · linha 371 | Perguntar se ela ainda pensa como professora | Resposta: developer_quality "O tempo todo. Toda vez que alguém diz 'era óbvio', eu penso: óbvio para quem?" |
-| `im_saude_fio_developer_quality_2` · linha 398 | Perguntar como ninguém percebeu por dois anos | Resposta: developer_quality "Porque ninguém testou uma data impossível. Todo mundo testou o que esperava que o usuário digitasse." |
-| `im_saude_fio_developer_quality_2` · linha 401 | Perguntar como ela achou o erro | Resposta: developer_quality "Lendo a regra de data. Ela dizia 'dia entre 1 e 31'. Só isso. Mais nada." |
-| `im_saude_fio_developer_quality_3` · linha 420 | Perguntar o que ela faz nas reuniões do começo | Resposta: developer_quality "Uma pergunta só, repetida: 'como a gente vai saber que isso está certo?'. Se ninguém sabe responder, o requisito ainda não está pronto." |
-| `im_saude_fio_developer_quality_3` · linha 423 | Perguntar se a equipe estranhou no começo | Resposta: developer_quality "Estranhou. Até o primeiro mês sem bug grave em produção. Depois, começaram a me chamar." |
-| `im_saude_fio_developer_project_1` · linha 442 | Perguntar o que é o tridente | Resposta: developer_project "'Muitos'. Um paciente, muitos atendimentos." |
-| `im_saude_fio_developer_project_1` · linha 445 | Perguntar por que só duas caixas | Resposta: developer_project "Porque é o que importa primeiro. O resto vem pendurado nelas." |
-| `im_saude_fio_developer_project_2` · linha 462 | Responder que troca pelo valor novo | Resposta: developer_project "É o que quase todo sistema faz. E é o erro." |
-| `im_saude_fio_developer_project_2` · linha 465 | Responder que guarda os dois | Resposta: developer_project "Isso. Guarda os dois, com data e com quem mudou." |
-| `im_saude_fio_developer_project_3` · linha 483 | Perguntar se ele joga muito | Resposta: developer_project "Jogava. Campeonato, na adolescência. Hoje é só uma partida por semana, por correspondência." |
-| `im_saude_fio_developer_project_3` · linha 485 | Perguntar de quem é a vez | Resposta: developer_project "Minha. Há três dias." |
-| `im_saude_fio_developer_security_1` · linha 514 | Perguntar o que devia ter sido feito | Resposta: developer_security "Primeiro isolar e copiar tudo. Depois investigar. Só no fim, limpar. A ordem importa." |
-| `im_saude_fio_developer_security_1` · linha 517 | Perguntar se a invasão se repetiu | Resposta: developer_security "Sim. Três semanas depois." |
-| `im_saude_fio_developer_security_2` · linha 534 | Perguntar se dá para comparar com o trabalho dele | Resposta: developer_security "Dá. Permissão de acesso cresce igual. Alguém precisa de acesso por uma semana, e ninguém tira depois." |
-| `im_saude_fio_developer_security_2` · linha 537 | Perguntar se ele não fica com pena de cortar | Resposta: developer_security "No começo, sim. Mas o galho que eu não corto rouba força do resto. Com acesso esquecido é a mesma coisa." |
-| `im_saude_fio_developer_security_3` · linha 557 | Perguntar o que ele aprendeu com as ligações | Resposta: developer_security "Uma senhora me perguntou se o patrão dela ia ver. Eu não sabia responder." |
-| `im_saude_fio_developer_security_3` · linha 560 | Perguntar o que mudou na empresa depois | Resposta: developer_security "Planilha de paciente parou de sair por e-mail. Devia ter sido sempre assim." |
-| `im_saude_fio_developer_test_1` · linha 576 | Perguntar como se acha caso de teste correndo | Resposta: developer_test "Correndo a cabeça fica solta. Aí eu imagino alguém usando o sistema e penso no contrário do que essa pessoa devia fazer." |
-| `im_saude_fio_developer_test_1` · linha 579 | Perguntar se ele não prefere dormir mais | Resposta: developer_test "Prefiro! Mas o meu cérebro pensa melhor depois do quinto quilômetro. Antes disso é só sofrimento." |
-| `im_saude_fio_developer_test_2` · linha 600 | Perguntar como eles recuperaram | Resposta: developer_test "Backup da noite anterior. Perdemos meio dia de cadastros. Eu liguei para cada pessoa que tinha cadastrado alguma coisa." |
-| `im_saude_fio_developer_test_2` · linha 603 | Perguntar se ele levou bronca | Resposta: developer_test "O chefe só perguntou: 'o que a gente muda para isso não acontecer de novo?'. Foi pior que bronca." |
-| `im_saude_fio_developer_test_3` · linha 623 | Perguntar se alguém de verdade faria isso | Resposta: developer_test "Faria! Não de propósito. A pessoa cola o que estava na área de transferência. O gato pisa no teclado." |
-| `im_saude_fio_developer_test_3` · linha 626 | Perguntar se ele não está procurando problema | Resposta: developer_test "Estou! É exatamente isso. Melhor eu achar agora do que a médica achar com o paciente na frente dela." |
-| `im_saude_fio_doutora_2_1` · linha 647 | Perguntar se ele chegou a saber que ela virou médica por isso | Resposta: doutora_2 "Soube. Foi na minha formatura, sem cigarro no bolso. Chorou mais que eu." |
-| `im_saude_fio_doutora_2_1` · linha 649 | Perguntar o que aquela enfermeira fazia de especial | Resposta: doutora_2 "Não esquecia dele. Só isso. Parece pouco. Para quem está tentando parar, é quase tudo." |
-| `im_saude_fio_doutora_2_2` · linha 669 | Perguntar como ela faz para não esquecer hoje | Resposta: doutora_2 "Post-it no monitor. Lembrete no celular. E sorte. A sorte é a parte que me preocupa." |
-| `im_saude_fio_doutora_2_2` · linha 671 | Perguntar se foi por isso que ela pediu notificações | Resposta: doutora_2 "Foi. A [NOME_DOUTORA_1] acha que é pressa minha. É cansaço. Cansaço não lembra de nada." |
-| `im_saude_fio_doutora_2_3` · linha 688 | Perguntar como ele se virava | Resposta: doutora_2 "Pedia para a recepção ler a lista para ele. Todo dia. Ele nunca reclamou. A gente é que demorou a perceber." |
-| `im_saude_fio_doutora_2_3` · linha 690 | Perguntar o que ela gostaria no lugar | Resposta: doutora_2 "Uma palavra do lado do nome. 'Atrasado'. 'Exame pendente'. A cor pode continuar, mas não pode ser a única coisa." |
+| `im_saude_fio_developer_requirements_1` · linha 88 | Perguntar por que a dor importa num requisito | Resposta: developer_requirements "Porque é ela que decide o que vem primeiro. 'Instabilidade' todo mundo joga pro fim da fila. 'Perdi tudo de novo' ninguém tem coragem de jogar." |
+| `im_saude_fio_developer_requirements_1` · linha 91 | Perguntar se copiar tudo não toma tempo demais | Resposta: developer_requirements "Uns cinco minutos, na hora. E me economiza uma semana quando alguém pergunta: 'mas foi isso mesmo que pediram?'" |
+| `im_saude_fio_developer_requirements_2` · linha 116 | Perguntar como ela tirava o requisito disso | Resposta: developer_requirements "Eu fazia uma pergunta só: 'o que você tava tentando fazer?'. E a resposta quase nunca era sobre a tela vermelha." |
+| `im_saude_fio_developer_requirements_2` · linha 119 | Perguntar se ela sente falta do suporte | Resposta: developer_requirements "Da pressa, não. Das pessoas eu sinto um pouco. Lá eu ouvia a reclamação inteira, antes de alguém transformar em documento." |
+| `im_saude_fio_developer_requirements_3` · linha 138 | Perguntar se a pessoa não fica chateada mesmo assim | Resposta: developer_requirements "Às vezes fica. Só que fica chateada com a escolha, e quem escolheu foi ela. Comigo ela continua falando." |
+| `im_saude_fio_developer_requirements_3` · linha 141 | Perguntar o que ela faz quando a pessoa quer tudo | Resposta: developer_requirements "Eu ponho tudo numa lista, na ordem que ela disser, e marco até onde dá. Ninguém briga com uma lista que montou." |
+| `im_saude_fio_developer_ai_1` · linha 162 | Perguntar de onde viriam esses dados | Resposta: developer_ai "Do app, do prontuário... Pô, só que o prontuário a gente ainda vai construir, e o app ainda não manda nada." |
+| `im_saude_fio_developer_ai_1` · linha 165 | Perguntar se os pacientes concordariam com isso | Resposta: developer_ai "Putz, o consentimento. Ninguém assinou nada dizendo que o sono dele podia virar alerta." |
+| `im_saude_fio_developer_ai_2` · linha 185 | Perguntar o que faltava na frase | Resposta: developer_ai "Pô, rápido pra quem? Fazendo o quê, em quantos segundos? Não tem como testar 'rápido'." |
+| `im_saude_fio_developer_ai_2` · linha 188 | Perguntar se ele desistiu da IA por isso | Resposta: developer_ai "Não! Só mudei a pergunta. Quando eu pedi 'aponte as palavras que não dá para medir', ela achou na hora!" |
+| `im_saude_fio_developer_ai_3` · linha 208 | Perguntar o que o outro time fez de diferente | Resposta: developer_ai "Eles começaram contando o problema de uma pessoa de verdade, com nome e história. Em três minutos o júri já tinha entendido pra que servia." |
+| `im_saude_fio_developer_ai_3` · linha 211 | Dizer que funcionar melhor devia contar mais | Resposta: developer_ai "Eu também achava. Só que, se ninguém entende pra que serve, ninguém nem chega a ver que funciona." |
+| `im_saude_fio_developer_coding_1` · linha 231 | Perguntar o que risoto tem a ver com código | Resposta: developer_coding "Tudo. Revisar código é igualzinho. Se alguém me manda duas mil linhas de uma vez, eu não reviso nada, eu passo o olho e aprovo." |
+| `im_saude_fio_developer_coding_1` · linha 234 | Dizer que nunca teve paciência para cozinhar | Resposta: developer_coding "Então você vai sofrer com revisão. Brincadeira... Mais ou menos. Revisão também é de concha em concha." |
+| `im_saude_fio_developer_coding_2` · linha 259 | Perguntar o que mudou depois disso | Resposta: developer_coding "Deploy agora é de manhã, com todo mundo acordado e um jeito de desfazer que já foi testado. Parece óbvio, né? Eu só achei óbvio depois." |
+| `im_saude_fio_developer_coding_2` · linha 262 | Perguntar se ele ficou com medo de deploy | Resposta: developer_coding "Medo, não. Mas antes de subir qualquer coisa eu pergunto como é que volta." |
+| `im_saude_fio_developer_coding_3` · linha 277 | Perguntar o que ele faz diferente hoje | Resposta: developer_coding "Hoje todo comentário meu leva o motivo junto: 'troca esse nome, porque ninguém vai saber que x é a idade do paciente'." |
+| `im_saude_fio_developer_coding_3` · linha 280 | Dizer que essa conversa deve ter custado | Resposta: developer_coding "Custou, e ainda custa. Mas eu prefiro contar do que fazer de novo." |
+| `im_saude_fio_developer_management_1` · linha 305 | Perguntar como ele decide hoje | Resposta: developer_management "Eu pergunto antes, e pra quem entende do assunto, mesmo que seja o mais quieto da sala. Depois eu decido, e a responsabilidade é minha." |
+| `im_saude_fio_developer_management_1` · linha 308 | Perguntar se ainda se sente inseguro | Resposta: developer_management "Toda semana. A diferença é que hoje eu falo. Quando eu escondia, acabava decidindo mal." |
+| `im_saude_fio_developer_management_2` · linha 324 | Perguntar se isso não deixa a equipe mais lenta | Resposta: developer_management "Parece, mas é assim que as coisas terminam. Quando eu deixava seis pra cada um, chegava sexta com trinta cartões em andamento e nenhum pronto." |
+| `im_saude_fio_developer_management_2` · linha 327 | Perguntar o que acontece quando chega algo urgente | Resposta: developer_management "Alguém para um cartão e escreve por quê. Se a urgência entra e nada sai, o trabalho só acumula." |
+| `im_saude_fio_developer_management_3` · linha 350 | Perguntar o que ele responde para a diretoria | Resposta: developer_management "Com número: o que já tá pronto, o que falta, quanto a equipe entrega por semana. Quando eles veem o número, a ansiedade diminui." |
+| `im_saude_fio_developer_management_3` · linha 353 | Perguntar quem protege o próprio gerente | Resposta: developer_management "Boa pergunta. Eu corro no domingo, e tenho uma colega de outra empresa que escuta as minhas reclamações. Recomendo as duas coisas." |
+| `im_saude_fio_developer_quality_1` · linha 371 | Perguntar por que ela trocou a sala de aula pelo software | Resposta: developer_quality "O sistema de notas da escola fechou a média errada da turma inteira, e fui eu que achei o erro. Gostei de achar!" |
+| `im_saude_fio_developer_quality_1` · linha 374 | Perguntar se ela ainda pensa como professora | Resposta: developer_quality "O tempo todo. Se alguém me diz 'era óbvio', eu já penso: óbvio pra quem?" |
+| `im_saude_fio_developer_quality_2` · linha 401 | Perguntar como ninguém percebeu por dois anos | Resposta: developer_quality "Porque ninguém testou uma data impossível. Todo mundo testou o que esperava que a pessoa digitasse." |
+| `im_saude_fio_developer_quality_2` · linha 404 | Perguntar como ela achou o erro | Resposta: developer_quality "Lendo a regra da data. Ela dizia 'dia entre 1 e 31' e mais nada." |
+| `im_saude_fio_developer_quality_3` · linha 423 | Perguntar o que ela faz nas reuniões do começo | Resposta: developer_quality "Eu repito a mesma pergunta: 'como é que a gente vai saber que isso tá certo?'. Se ninguém sabe responder, o requisito ainda não tá pronto." |
+| `im_saude_fio_developer_quality_3` · linha 426 | Perguntar se a equipe estranhou no começo | Resposta: developer_quality "Estranhou, até o primeiro mês sem bug grave em produção. Depois disso começaram a me chamar!" |
+| `im_saude_fio_developer_project_1` · linha 445 | Perguntar o que é o tridente | Resposta: developer_project "Quer dizer 'muitos'. Um paciente, muitos atendimentos." |
+| `im_saude_fio_developer_project_1` · linha 448 | Perguntar por que só duas caixas | Resposta: developer_project "Porque essas duas vêm primeiro. O resto a gente pendura nelas." |
+| `im_saude_fio_developer_project_2` · linha 465 | Responder que troca pelo valor novo | Resposta: developer_project "É o que quase todo sistema faz. E tá errado." |
+| `im_saude_fio_developer_project_2` · linha 468 | Responder que guarda os dois | Resposta: developer_project "Isso. Guarda os dois, com a data e com quem mudou." |
+| `im_saude_fio_developer_project_3` · linha 486 | Perguntar se ele joga muito | Resposta: developer_project "Já joguei mais, campeonato e tudo, na adolescência. Hoje é só uma partida por semana, por correspondência." |
+| `im_saude_fio_developer_project_3` · linha 488 | Perguntar de quem é a vez | Resposta: developer_project "Minha. Faz três dias." |
+| `im_saude_fio_developer_security_1` · linha 517 | Perguntar o que devia ter sido feito | Resposta: developer_security "Primeiro isolar e copiar tudo. Depois investigar, e só no fim limpar. Tem que ser nessa ordem." |
+| `im_saude_fio_developer_security_1` · linha 520 | Perguntar se a invasão se repetiu | Resposta: developer_security "Se repetiu. Três semanas depois." |
+| `im_saude_fio_developer_security_2` · linha 537 | Perguntar se dá para comparar com o trabalho dele | Resposta: developer_security "Dá, sim. Permissão de acesso cresce igualzinho. Alguém precisa entrar num sistema por uma semana, e depois ninguém lembra de tirar." |
+| `im_saude_fio_developer_security_2` · linha 540 | Perguntar se ele não fica com pena de cortar | Resposta: developer_security "No começo eu ficava. Mas o galho que eu não corto tira força do resto. Com acesso esquecido acontece a mesma coisa." |
+| `im_saude_fio_developer_security_3` · linha 560 | Perguntar o que ele aprendeu com as ligações | Resposta: developer_security "Uma senhora me perguntou se o patrão dela ia ver. E eu não sabia responder." |
+| `im_saude_fio_developer_security_3` · linha 563 | Perguntar o que mudou na empresa depois | Resposta: developer_security "Nunca mais saiu planilha de paciente por e-mail. Devia ter sido sempre assim." |
+| `im_saude_fio_developer_test_1` · linha 578 | Perguntar como se acha caso de teste correndo | Resposta: developer_test "Correndo, a cabeça fica solta. Aí eu imagino alguém usando o sistema e fazendo justo o que não devia." |
+| `im_saude_fio_developer_test_1` · linha 581 | Perguntar se ele não prefere dormir mais | Resposta: developer_test "Prefiro! Só que a minha cabeça pensa melhor depois do quinto quilômetro. Antes disso é só sofrimento." |
+| `im_saude_fio_developer_test_2` · linha 602 | Perguntar como eles recuperaram | Resposta: developer_test "Com o backup da noite anterior. A gente perdeu meio dia de cadastro, e eu liguei pra cada pessoa que tinha cadastrado alguma coisa." |
+| `im_saude_fio_developer_test_2` · linha 605 | Perguntar se ele levou bronca | Resposta: developer_test "O chefe só perguntou: 'o que a gente muda pra isso não acontecer de novo?'. Foi pior que bronca." |
+| `im_saude_fio_developer_test_3` · linha 625 | Perguntar se alguém de verdade faria isso | Resposta: developer_test "Faria, mas sem querer. A pessoa cola o que já tava copiado, o gato pisa no teclado..." |
+| `im_saude_fio_developer_test_3` · linha 628 | Perguntar se ele não está procurando problema | Resposta: developer_test "Tô! É isso mesmo que eu faço. Melhor eu achar agora do que a médica achar com o paciente na frente dela." |
+| `im_saude_fio_doutora_2_1` · linha 649 | Perguntar se ele chegou a saber que ela virou médica por isso | Resposta: doutora_2 "Soube! Ele foi na minha formatura, sem cigarro no bolso, e chorou mais do que eu." |
+| `im_saude_fio_doutora_2_1` · linha 651 | Perguntar o que aquela enfermeira fazia de especial | Resposta: doutora_2 "Ela não esquecia dele, só isso. Parece pouco, mas pra quem tá tentando parar é quase tudo." |
+| `im_saude_fio_doutora_2_2` · linha 671 | Perguntar como ela faz para não esquecer hoje | Resposta: doutora_2 "É post-it no monitor, lembrete no celular e sorte. Essa parte da sorte é que me preocupa." |
+| `im_saude_fio_doutora_2_2` · linha 673 | Perguntar se foi por isso que ela pediu notificações | Resposta: doutora_2 "Foi. A [NOME_DOUTORA_1] acha que é pressa minha, mas é cansaço. Cansada eu não lembro de nada." |
+| `im_saude_fio_doutora_2_3` · linha 690 | Perguntar como ele se virava | Resposta: doutora_2 "Ele pedia pra recepção ler a lista pra ele. Todo dia! E nunca reclamou, a gente é que demorou pra perceber." |
+| `im_saude_fio_doutora_2_3` · linha 692 | Perguntar o que ela gostaria no lugar | Resposta: doutora_2 "Uma palavrinha do lado do nome: 'Atrasado', 'Exame pendente'. A cor pode até continuar, mas sozinha não serve." |
 
 </details>
 
@@ -2234,10 +2249,12 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 19 | `` | `for sem in store.im_feitas.get("saude", {}).values()` |
 | 27 | `` | `if n <= 3 and renpy.has_label(fio)` |
 | 30 | `` | `if renpy.has_label(papo)` |
-| 706 | `im_saude_descansar_cafe` | `if im_semana_atual == 4` |
-| 709 | `im_saude_descansar_cafe` | `if energia_cansaco()` |
-| 716 | `im_saude_descansar_praca` | `if im_semana_atual == 4` |
-| 719 | `im_saude_descansar_praca` | `if energia_cansaco()` |
+| 344 | `im_saude_fio_developer_management_3` | `if im_semana_atual < 8` |
+| 346 | `im_saude_fio_developer_management_3` | `else` |
+| 708 | `im_saude_descansar_cafe` | `if im_semana_atual == 4` |
+| 711 | `im_saude_descansar_cafe` | `if energia_cansaco()` |
+| 717 | `im_saude_descansar_praca` | `if im_semana_atual == 4` |
+| 720 | `im_saude_descansar_praca` | `if energia_cansaco()` |
 
 </details>
 
@@ -2301,66 +2318,66 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 328 | `show developer_management retorno_thinking` |
 | 332 | `show developer_management retorno_positive` |
 | 340 | `show developer_management thinking at sa_lugar(center_zoom)` |
-| 348 | `show developer_management serious` |
 | 351 | `show developer_management serious` |
-| 364 | `show developer_quality positive at sa_lugar(center_zoom)` |
-| 369 | `show developer_quality thinking` |
+| 354 | `show developer_management serious` |
+| 367 | `show developer_quality positive at sa_lugar(center_zoom)` |
 | 372 | `show developer_quality thinking` |
-| 374 | `show developer_quality serious` |
-| 377 | `show developer_quality positive` |
-| 386 | `show developer_quality retorno at sa_lugar(center_zoom)` |
-| 394 | `show developer_quality retorno_thinking` |
-| 399 | `show developer_quality retorno_thinking` |
+| 375 | `show developer_quality thinking` |
+| 377 | `show developer_quality serious` |
+| 380 | `show developer_quality positive` |
+| 389 | `show developer_quality retorno at sa_lugar(center_zoom)` |
+| 397 | `show developer_quality retorno_thinking` |
 | 402 | `show developer_quality retorno_thinking` |
-| 405 | `show developer_quality retorno_positive` |
-| 412 | `show developer_quality serious at sa_lugar(center_zoom)` |
-| 416 | `show developer_quality thinking` |
-| 421 | `show developer_quality serious` |
-| 424 | `show developer_quality positive` |
-| 436 | `show developer_project thinking at sa_lugar(center_zoom)` |
-| 443 | `show developer_project confident` |
+| 405 | `show developer_quality retorno_thinking` |
+| 408 | `show developer_quality retorno_positive` |
+| 415 | `show developer_quality serious at sa_lugar(center_zoom)` |
+| 419 | `show developer_quality thinking` |
+| 424 | `show developer_quality serious` |
+| 427 | `show developer_quality positive` |
+| 439 | `show developer_project thinking at sa_lugar(center_zoom)` |
 | 446 | `show developer_project confident` |
-| 458 | `show developer_project retorno at sa_lugar(center_zoom)` |
-| 463 | `show developer_project retorno_thinking` |
-| 466 | `show developer_project retorno_positive` |
-| 468 | `show developer_project retorno_positive` |
-| 480 | `show developer_project thinking at sa_lugar(center_zoom)` |
-| 486 | `show developer_project confident` |
-| 490 | `show developer_project serious` |
-| 504 | `show developer_security serious at sa_lugar(center_zoom)` |
-| 508 | `show developer_security thinking` |
-| 515 | `show developer_security serious` |
+| 449 | `show developer_project confident` |
+| 461 | `show developer_project retorno at sa_lugar(center_zoom)` |
+| 466 | `show developer_project retorno_thinking` |
+| 469 | `show developer_project retorno_positive` |
+| 471 | `show developer_project retorno_positive` |
+| 483 | `show developer_project thinking at sa_lugar(center_zoom)` |
+| 489 | `show developer_project confident` |
+| 493 | `show developer_project serious` |
+| 507 | `show developer_security serious at sa_lugar(center_zoom)` |
+| 511 | `show developer_security thinking` |
 | 518 | `show developer_security serious` |
-| 526 | `show developer_security retorno at sa_lugar(center_zoom)` |
-| 535 | `show developer_security retorno_thinking` |
+| 521 | `show developer_security serious` |
+| 529 | `show developer_security retorno at sa_lugar(center_zoom)` |
 | 538 | `show developer_security retorno_thinking` |
-| 541 | `show developer_security retorno_positive` |
-| 548 | `show developer_security serious at sa_lugar(center_zoom)` |
-| 552 | `show developer_security thinking` |
-| 558 | `show developer_security serious` |
+| 541 | `show developer_security retorno_thinking` |
+| 544 | `show developer_security retorno_positive` |
+| 551 | `show developer_security serious at sa_lugar(center_zoom)` |
+| 555 | `show developer_security thinking` |
 | 561 | `show developer_security serious` |
-| 573 | `show developer_test enthusiastic at sa_lugar(center_zoom)` |
-| 577 | `show developer_test confident` |
-| 580 | `show developer_test confident` |
-| 582 | `show developer_test thinking` |
-| 586 | `show developer_test enthusiastic` |
-| 594 | `show developer_test serious at sa_lugar(center_zoom)` |
-| 597 | `show developer_test thinking` |
-| 601 | `show developer_test serious` |
-| 604 | `show developer_test serious` |
-| 608 | `show developer_test confident` |
-| 616 | `show developer_test retorno at sa_lugar(center_zoom)` |
-| 624 | `show developer_test retorno_thinking` |
-| 627 | `show developer_test retorno_positive` |
+| 564 | `show developer_security serious` |
+| 575 | `show developer_test enthusiastic at sa_lugar(center_zoom)` |
+| 579 | `show developer_test confident` |
+| 582 | `show developer_test confident` |
+| 584 | `show developer_test thinking` |
+| 588 | `show developer_test enthusiastic` |
+| 596 | `show developer_test serious at sa_lugar(center_zoom)` |
+| 599 | `show developer_test thinking` |
+| 603 | `show developer_test serious` |
+| 606 | `show developer_test serious` |
+| 610 | `show developer_test confident` |
+| 618 | `show developer_test retorno at sa_lugar(center_zoom)` |
+| 626 | `show developer_test retorno_thinking` |
 | 629 | `show developer_test retorno_positive` |
-| 641 | `show doutora_2 neutral at sa_lugar(center_zoom)` |
-| 644 | `show doutora_2 positive at sa_lugar(center_zoom)` |
-| 651 | `show doutora_2 serious at sa_lugar(center_zoom)` |
-| 661 | `show doutora_2 neutral at sa_lugar(center_zoom)` |
-| 673 | `show doutora_2 serious at sa_lugar(center_zoom)` |
-| 681 | `show doutora_2 retorno at sa_lugar(center_zoom)` |
-| 684 | `show doutora_2 retorno_thinking` |
-| 694 | `show doutora_2 retorno_positive` |
+| 631 | `show developer_test retorno_positive` |
+| 643 | `show doutora_2 neutral at sa_lugar(center_zoom)` |
+| 646 | `show doutora_2 positive at sa_lugar(center_zoom)` |
+| 653 | `show doutora_2 serious at sa_lugar(center_zoom)` |
+| 663 | `show doutora_2 neutral at sa_lugar(center_zoom)` |
+| 675 | `show doutora_2 serious at sa_lugar(center_zoom)` |
+| 683 | `show doutora_2 retorno at sa_lugar(center_zoom)` |
+| 686 | `show doutora_2 retorno_thinking` |
+| 696 | `show doutora_2 retorno_positive` |
 
 </details>
 
@@ -2471,10 +2488,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_saude_retorno_ivo` · linha 13 | Dizer que uma consulta não substitui as anteriores | Resposta: saude_npc_ivo "Isso. O que eu contei naquele dia não apaga o resto. Nem dá para adivinhar como estou hoje só olhando um número antigo." |
-| `im_saude_retorno_ivo` · linha 16 | Perguntar o que ele gostaria de não ter que repetir | Resposta: saude_npc_ivo "O que já contei e ficou na outra folha. Agora, o que mudou, eu quero contar. São coisas diferentes." |
-| `im_saude_retorno_celia` · linha 53 | Perguntar o que alguém usando pela primeira vez precisaria ver | Resposta: saude_npc_celia "Um botão que apareça. Não um que só aparece para quem sabe o segredo." |
-| `im_saude_retorno_celia` · linha 56 | Perguntar se conhecer o caminho resolveu a letra pequena | Resposta: saude_npc_celia "Não. Lembrar onde fica não aumenta a letra. Continuo afastando e trazendo para perto." |
+| `im_saude_retorno_ivo` · linha 13 | Dizer que uma consulta não substitui as anteriores | Resposta: saude_npc_ivo "Isso. O que eu contei naquele dia continua valendo. E como eu tô hoje, ninguém adivinha olhando um número antigo." |
+| `im_saude_retorno_ivo` · linha 16 | Perguntar o que ele gostaria de não ter que repetir | Resposta: saude_npc_ivo "O que eu já contei e ficou na outra folha. Agora, o que mudou, isso eu quero contar." |
+| `im_saude_retorno_celia` · linha 53 | Perguntar o que alguém usando pela primeira vez precisaria ver | Resposta: saude_npc_celia "Um botão que apareça, ué! Do jeito que tá, só acha quem já sabe o segredo." |
+| `im_saude_retorno_celia` · linha 56 | Perguntar se conhecer o caminho resolveu a letra pequena | Resposta: saude_npc_celia "Resolveu nada! A letra continua pequena, e eu continuo afastando e trazendo pra perto." |
 
 </details>
 
@@ -2569,10 +2586,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `im_saude_s2_ajudar_developer_coding` · linha 33 | Tentar rodar o projeto do zero, seguindo só o que escreveu | Resposta: "{i}Você abre uma pasta vazia e já trava no primeiro passo: que dependências? Instaladas onde?{/i}" |
 | `im_saude_s2_ajudar_developer_coding` · linha 36 | Pedir para [NOME_DEVELOPER_CODING] rodar do zero enquanto você anota cada passo | Resposta: "{i}Ele apaga a pasta, clona tudo de novo e vai devagar. Você anota cada passo, até o que parece bobo.{/i}" |
-| `im_saude_s2_observar_ambulatorio` · linha 96 | Perguntar à Sônia o que acontece com esses papéis | Resposta: saude_npc_recepcao "Quando dá, eu cadastro no fim do dia. Quando não dá... eles ficam aí. Uns caem atrás da mesa." |
+| `im_saude_s2_observar_ambulatorio` · linha 96 | Perguntar à Sônia o que acontece com esses papéis | Resposta: saude_npc_recepcao "Quando dá, eu cadastro no fim do dia. Quando não dá, eles ficam aí... Uns caem atrás da mesa." |
 | `im_saude_s2_observar_ambulatorio` · linha 99 | Só observar e anotar | Resposta: "{i}Você anota sem interromper. Sônia tira o papel mais antigo, olha, suspira e prende de novo no mesmo lugar.{/i}" |
-| `im_saude_s2_conversar_doutora_1` · linha 131 | Perguntar se ela descobriu quem mudou o dado | Resposta: doutora_1 "Nunca. E, sinceramente, isso é o que menos importa." |
-| `im_saude_s2_conversar_doutora_1` · linha 133 | Perguntar o que teria ajudado naquele dia | Resposta: doutora_1 "Uma linha. Uma só. 'Este campo mudou de 12 para 21, em tal dia, a partir de tal tela.' Eu teria resolvido em dez minutos." |
+| `im_saude_s2_conversar_doutora_1` · linha 131 | Perguntar se ela descobriu quem mudou o dado | Resposta: doutora_1 "Nunca descobri. E, sinceramente, isso é o que menos me importa." |
+| `im_saude_s2_conversar_doutora_1` · linha 133 | Perguntar o que teria ajudado naquele dia | Resposta: doutora_1 "Uma linha. Uma só: 'Este campo mudou de 12 para 21, em tal dia, a partir de tal tela.' Eu teria resolvido em dez minutos." |
 
 </details>
 
@@ -2642,8 +2659,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_saude_s3_ajudar_developer_management` · linha 26 | Arriscar: uma semana | Resposta: developer_management "Talvez. Ou três. Ninguém sabe, porque ninguém sabe o que tem dentro dele." |
-| `im_saude_s3_ajudar_developer_management` · linha 28 | Dizer que não dá para saber do jeito que está | Resposta: developer_management "Exato. Quando ninguém consegue estimar, o cartão está grande demais." |
+| `im_saude_s3_ajudar_developer_management` · linha 26 | Arriscar: uma semana | Resposta: developer_management "Pode ser. Ou três. Ninguém sabe, porque ninguém sabe o que tem dentro dele." |
+| `im_saude_s3_ajudar_developer_management` · linha 28 | Dizer que não dá para saber do jeito que está | Resposta: developer_management "Exato. Quando ninguém consegue estimar, é porque o cartão tá grande demais." |
 | `im_saude_s3_observar_ambulatorio` · linha 95 | Anotar as respostas que mudaram | Resposta: "{i}Você anota: na segunda vez, os cigarros por dia caíram de vinte para quinze. Pressa? Vergonha? O dado que fica no sistema é o da segunda vez.{/i}" |
 | `im_saude_s3_observar_ambulatorio` · linha 97 | Anotar quanto tempo levou para refazer | Resposta: "{i}Você cronometra: onze minutos para refazer o que tinha levado quinze. Com a sala de espera cheia.{/i}" |
 
@@ -2698,8 +2715,8 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_saude_s4_conversar_doutora_1` · linha 70 | Perguntar para que servem os números da pilha | Resposta: doutora_1 "Pesquisa do Instituto. Recaídas por mês, por faixa de idade, por estágio de motivação." |
-| `im_saude_s4_conversar_doutora_1` · linha 73 | Comentar que copiar tudo à mão deve tomar muito tempo | Resposta: doutora_1 "Duas horas toda sexta. Oito horas por mês em que eu não atendo ninguém." |
+| `im_saude_s4_conversar_doutora_1` · linha 71 | Perguntar para que servem os números da pilha | Resposta: doutora_1 "São da pesquisa do Instituto: recaídas por mês, por faixa de idade e por estágio de motivação." |
+| `im_saude_s4_conversar_doutora_1` · linha 74 | Comentar que copiar tudo à mão deve tomar muito tempo | Resposta: doutora_1 "São duas horas toda sexta. No mês, dá oito horas em que eu não atendo ninguém." |
 
 </details>
 
@@ -2712,11 +2729,11 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | Linha | Label | Condição da fonte |
 |---|---|---|
 | 17 | `im_saude_abertura_4` | `if energia_cansaco()` |
-| 58 | `im_saude_s4_conversar_doutora_1` | `if s14_acordo_escopo == "base_primeiro"` |
-| 60 | `im_saude_s4_conversar_doutora_1` | `elif s14_acordo_escopo == "investigar_agora"` |
-| 62 | `im_saude_s4_conversar_doutora_1` | `else` |
-| 168 | `im_saude_s4_observar_ambulatorio` | `if pista_tem("saude_p_autosave")` |
-| 170 | `im_saude_s4_observar_ambulatorio` | `else` |
+| 59 | `im_saude_s4_conversar_doutora_1` | `if s14_acordo_escopo == "base_primeiro"` |
+| 61 | `im_saude_s4_conversar_doutora_1` | `elif s14_acordo_escopo == "investigar_agora"` |
+| 63 | `im_saude_s4_conversar_doutora_1` | `else` |
+| 169 | `im_saude_s4_observar_ambulatorio` | `if pista_tem("saude_p_autosave")` |
+| 171 | `im_saude_s4_observar_ambulatorio` | `else` |
 
 </details>
 
@@ -2731,21 +2748,20 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 14 | `scene bg escritorio_interior_tarde_ocupado` |
 | 25 | `show developer_security serious at sa_lugar(right_zoom)` |
 | 30 | `show developer_security thinking` |
-| 32 | `play sound "audio/effects/cell_vibration.ogg"` |
-| 35 | `show developer_security serious` |
-| 53 | `show doutora_1 retorno at clinica_enquadramento(right_zoom)` |
-| 64 | `show doutora_1 retorno_thinking at clinica_enquadramento(right_zoom)` |
-| 76 | `show doutora_1 retorno_positive` |
-| 85 | `show developer_management thinking at sa_lugar(left_zoom)` |
-| 86 | `show developer_project serious at sa_lugar(right_zoom)` |
-| 96 | `show developer_management serious` |
-| 112 | `show developer_test enthusiastic at sa_lugar(right_zoom)` |
-| 118 | `show developer_test thinking` |
-| 122 | `show developer_test confident` |
-| 128 | `show developer_test serious` |
-| 131 | `show developer_test enthusiastic` |
-| 147 | `show doutora_1 neutral at clinica_enquadramento(right_zoom)` |
-| 161 | `show doutora_1 serious at clinica_enquadramento(right_zoom)` |
+| 36 | `show developer_security serious` |
+| 54 | `show doutora_1 retorno at clinica_enquadramento(right_zoom)` |
+| 65 | `show doutora_1 retorno_thinking at clinica_enquadramento(right_zoom)` |
+| 77 | `show doutora_1 retorno_positive` |
+| 86 | `show developer_management thinking at sa_lugar(left_zoom)` |
+| 87 | `show developer_project serious at sa_lugar(right_zoom)` |
+| 97 | `show developer_management serious` |
+| 113 | `show developer_test enthusiastic at sa_lugar(right_zoom)` |
+| 119 | `show developer_test thinking` |
+| 123 | `show developer_test confident` |
+| 129 | `show developer_test serious` |
+| 132 | `show developer_test enthusiastic` |
+| 148 | `show doutora_1 neutral at clinica_enquadramento(right_zoom)` |
+| 162 | `show doutora_1 serious at clinica_enquadramento(right_zoom)` |
 
 </details>
 
@@ -2757,7 +2773,7 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 174 | `im_saude_s4_observar_ambulatorio` | `call interior_examinar("saude_ficha") from _interior_saude_ficha` |
+| 175 | `im_saude_s4_observar_ambulatorio` | `call interior_examinar("saude_ficha") from _interior_saude_ficha` |
 
 </details>
 
@@ -2775,10 +2791,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_saude_ajudar_developer_coding` · linha 46 | Perguntar se não é melhor desligar a rotina agora | Resposta: developer_coding "Com a entrega chegando, sem saber o que ela segura em pé? Nada de mexer no escuro." |
-| `im_saude_ajudar_developer_coding` · linha 49 | Perguntar o que ele vai fazer com isso | Resposta: developer_coding "Anotar. Com o gráfico, a rotina e o horário. Do jeito que a gente achou, não do jeito que eu vou lembrar daqui a um mês." |
-| `im_saude_s5_ajudar_developer_security` · linha 124 | Perguntar se isso não é caso de advertência | Resposta: developer_security "Se eu brigo com a recepção, amanhã ela pega outra senha. Se eu conserto o perfil, ela pode usar a dela." |
-| `im_saude_s5_ajudar_developer_security` · linha 126 | Perguntar o que ele vai fazer agora | Resposta: developer_security "Nada com pressa. Log a gente lê duas vezes antes de apontar para alguém." |
+| `im_saude_ajudar_developer_coding` · linha 46 | Perguntar se não é melhor desligar a rotina agora | Resposta: developer_coding "Com a entrega chegando, e sem saber o que essa rotina segura em pé? Não vou mexer no escuro." |
+| `im_saude_ajudar_developer_coding` · linha 49 | Perguntar o que ele vai fazer com isso | Resposta: developer_coding "Anotar, com o gráfico, a rotina e o horário. Do jeito que a gente achou, porque daqui a um mês eu já vou lembrar errado." |
+| `im_saude_s5_ajudar_developer_security` · linha 124 | Perguntar se isso não é caso de advertência | Resposta: developer_security "Se eu brigo com a recepção, amanhã ela arruma outra senha. Se eu conserto o perfil, ela usa a dela." |
+| `im_saude_s5_ajudar_developer_security` · linha 126 | Perguntar o que ele vai fazer agora | Resposta: developer_security "Nada com pressa. Log a gente lê duas vezes antes de apontar pra alguém." |
 
 </details>
 
@@ -2840,10 +2856,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_saude_s6_observar_ambulatorio` · linha 65 | Perguntar se esse erro aparece sempre | Resposta: doutora_2 "Esse número eu já decorei. Aparece para tudo: rede, senha, impressora." |
+| `im_saude_s6_observar_ambulatorio` · linha 65 | Perguntar se esse erro aparece sempre | Resposta: doutora_2 "Esse número eu já sei de cor. Aparece pra tudo: rede, senha, impressora." |
 | `im_saude_s6_observar_ambulatorio` · linha 68 | Perguntar o que ela fazia nas outras vezes | Resposta: doutora_2 "Na dúvida, eu anoto no papel e digito de novo à noite. O papel é o meu botão de desfazer." |
-| `im_saude_ajudar_developer_security` · linha 98 | Sugerir testar uma restauração agora | Resposta: developer_security "Restaurar o banco inteiro leva horas, e a homologação está ocupada com os testes de hoje." |
-| `im_saude_ajudar_developer_security` · linha 101 | Perguntar o que poderia faltar numa cópia | Resposta: developer_security "Tudo o que ninguém lembrou de incluir. O backup copia o que mandaram copiar, não o que a gente precisa." |
+| `im_saude_ajudar_developer_security` · linha 98 | Sugerir testar uma restauração agora | Resposta: developer_security "Restaurar o banco inteiro leva horas, e a homologação tá ocupada com os testes de hoje." |
+| `im_saude_ajudar_developer_security` · linha 101 | Perguntar o que poderia faltar numa cópia | Resposta: developer_security "Tudo que ninguém lembrou de incluir. O backup copia o que mandaram copiar, e pode não ser o que a gente precisa." |
 
 </details>
 
@@ -2892,13 +2908,13 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_saude_s7_conversar_doutora_1` · linha 154 | O formulário se salva sozinho. Ninguém mais perde uma consulta pela metade. | Resposta: doutora_1 "Essa a [NOME_DOUTORA_2] vai contar com lágrimas nos olhos. Todo mundo aqui já perdeu um formulário." |
-| `im_saude_s7_conversar_doutora_1` · linha 156 | Cada mudança num dado fica registrada: quem mudou, quando e o que era antes. | Resposta: doutora_1 "Essa é a minha. Dois dias conferindo ficha de papel por causa de um número. Nunca mais." |
-| `im_saude_s7_conversar_doutora_1` · linha 158 | O sistema foi feito ouvindo vocês, então ele segue a rotina do ambulatório. | Resposta: doutora_1 "Bonito. Mas médica não se convence com 'ouvimos vocês'. Médica se convence com o que economiza tempo." |
-| `im_saude_s7_ensaio` · linha 184 | Ir com ele até a recepção | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
-| `im_saude_s7_ensaio` · linha 186 | Deixar para outro dia | `return` |
-| `im_saude_s7_ensaio` · linha 213 | Quem atendeu digita, e outra pessoa confere | Resposta: developer_security "Agora está escrito." |
-| `im_saude_s7_ensaio` · linha 215 | Quem voltar primeiro | Resposta: developer_security "Pode ser. Mas outra pessoa confere, senão eu não durmo." |
+| `im_saude_s7_conversar_doutora_1` · linha 157 | O formulário se salva sozinho. Ninguém mais perde uma consulta pela metade. | Resposta: doutora_1 "Essa a [NOME_DOUTORA_2] vai contar com lágrimas nos olhos! Aqui todo mundo já perdeu um formulário." |
+| `im_saude_s7_conversar_doutora_1` · linha 159 | Cada mudança num dado fica registrada: quem mudou, quando e o que era antes. | Resposta: doutora_1 "Essa é a minha! Foram dois dias conferindo ficha de papel por causa de um número. Nunca mais." |
+| `im_saude_s7_conversar_doutora_1` · linha 161 | O sistema foi feito ouvindo vocês, então ele segue a rotina do ambulatório. | Resposta: doutora_1 "Bonito. Mas 'ouvimos vocês' não convence médica nenhuma. O que convence é economizar tempo." |
+| `im_saude_s7_ensaio` · linha 187 | Ir com ele até a recepção | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
+| `im_saude_s7_ensaio` · linha 189 | Deixar para outro dia | `return` |
+| `im_saude_s7_ensaio` · linha 216 | Quem atendeu digita, e outra pessoa confere | Resposta: developer_security "Combinado, agora tá escrito." |
+| `im_saude_s7_ensaio` · linha 218 | Quem voltar primeiro | Resposta: developer_security "Pode ser. Mas outra pessoa confere, senão eu não durmo." |
 
 </details>
 
@@ -2916,6 +2932,8 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 46 | `im_saude_s7_ajudar_developer_test` | `else` |
 | 61 | `im_saude_s7_ajudar_developer_security` | `if pista_tem("saude_p_backup")` |
 | 66 | `im_saude_s7_ajudar_developer_security` | `else` |
+| 77 | `im_saude_s7_ajudar_developer_security` | `if pista_tem("saude_p_backup")` |
+| 79 | `im_saude_s7_ajudar_developer_security` | `else` |
 
 </details>
 
@@ -2933,21 +2951,21 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 | 47 | `show developer_test confident` |
 | 59 | `show developer_security serious at sa_lugar(right_zoom)` |
 | 71 | `show developer_security thinking` |
-| 78 | `show developer_security serious` |
-| 92 | `show developer_management thinking at sa_lugar(left_zoom)` |
-| 93 | `show developer_project serious at sa_lugar(right_zoom)` |
-| 116 | `show doutora_1 neutral at sa_lugar(right_zoom)` |
-| 129 | `show doutora_1 serious at sa_lugar(right_zoom)` |
-| 134 | `show doutora_1 positive at sa_lugar(right_zoom)` |
-| 146 | `show doutora_1 neutral at sa_lugar(right_zoom)` |
-| 151 | `show doutora_1 thinking at sa_lugar(right_zoom)` |
-| 179 | `show developer_security serious at sa_lugar(center_zoom)` |
-| 196 | `show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()` |
-| 197 | `show developer_security serious at clinica_enquadramento(right_zoom)` |
-| 202 | `show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao` |
-| 209 | `show developer_security thinking at clinica_enquadramento(right_zoom)` |
-| 217 | `show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao` |
-| 219 | `show developer_security serious at clinica_enquadramento(right_zoom)` |
+| 81 | `show developer_security serious` |
+| 95 | `show developer_management thinking at sa_lugar(left_zoom)` |
+| 96 | `show developer_project serious at sa_lugar(right_zoom)` |
+| 119 | `show doutora_1 neutral at sa_lugar(right_zoom)` |
+| 132 | `show doutora_1 serious at sa_lugar(right_zoom)` |
+| 137 | `show doutora_1 positive at sa_lugar(right_zoom)` |
+| 149 | `show doutora_1 neutral at sa_lugar(right_zoom)` |
+| 154 | `show doutora_1 thinking at sa_lugar(right_zoom)` |
+| 182 | `show developer_security serious at sa_lugar(center_zoom)` |
+| 199 | `show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao at clinica_recepcionista()` |
+| 200 | `show developer_security serious at clinica_enquadramento(right_zoom)` |
+| 205 | `show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao` |
+| 212 | `show developer_security thinking at clinica_enquadramento(right_zoom)` |
+| 220 | `show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao` |
+| 222 | `show developer_security serious at clinica_enquadramento(right_zoom)` |
 
 </details>
 
@@ -2959,8 +2977,8 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 172 | `im_saude_s7_conversar_developer_security` | `call im_saude_conversar_developer_security from _im_saude_s7_fio_security` |
-| 173 | `im_saude_s7_conversar_developer_security` | `call im_saude_s7_ensaio from _im_saude_s7_ensaio` |
+| 175 | `im_saude_s7_conversar_developer_security` | `call im_saude_conversar_developer_security from _im_saude_s7_fio_security` |
+| 176 | `im_saude_s7_conversar_developer_security` | `call im_saude_s7_ensaio from _im_saude_s7_ensaio` |
 
 </details>
 
@@ -2978,9 +2996,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `im_saude_s8_conversar_developer_requirements` · linha 29 | Ouvir casos reais. Quase tudo de importante veio de alguém contando o que aconteceu. | Resposta: developer_requirements "A entrevista com as doutoras, lembra? O roteiro tinha um monte de perguntas, e o que salvou a gente foi uma história de plantão." |
-| `im_saude_s8_conversar_developer_requirements` · linha 33 | Escrever o que dá para conferir. 'Rápido' e 'prático' não dizem nada até virarem número. | Resposta: developer_requirements "Essa me deixa orgulhosa. No começo, 'o cadastro deve ser prático' ia direto para o documento." |
-| `im_saude_s8_conversar_developer_requirements` · linha 37 | Não fazer nada sozinho. Toda vez que travei, alguém do time já tinha passado por aquilo. | Resposta: developer_requirements "E toda vez que alguém do time travou, você estava por perto. Isso também conta." |
+| `im_saude_s8_conversar_developer_requirements` · linha 29 | Ouvir casos reais. Quase tudo de importante veio de alguém contando o que aconteceu. | Resposta: developer_requirements "Lembra da entrevista com as doutoras? O roteiro tinha um monte de perguntas, e o que salvou a gente foi uma história de plantão." |
+| `im_saude_s8_conversar_developer_requirements` · linha 33 | Escrever o que dá para conferir. 'Rápido' e 'prático' não dizem nada até virarem número. | Resposta: developer_requirements "Essa me deixa orgulhosa! No começo, 'o cadastro deve ser prático' ia direto pro documento." |
+| `im_saude_s8_conversar_developer_requirements` · linha 37 | Pedir ajuda antes de travar. Quase sempre alguém do time já tinha passado por aquilo. | Resposta: developer_requirements "E quando alguém do time travou, você tava por perto. Isso também conta." |
 
 </details>
 
@@ -3035,7 +3053,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `sa_evo_comparar_fichas` · linha 16 | As duas de antes mais a ficha em branco, porque ela chegou a ser gravada. | `_sa_previsao = "gravada"` |
 | `sa_evo_comparar_fichas` · linha 18 | Depende só do aviso que aparecer na tela. | `_sa_previsao = "mensagem"` |
 | `sa_evo_comparar_fichas` · `if not _sa_cmp["intacto"]` · linha 52 | Voltar à bancada e trocar a ordem. | `sa_cadastro_aberta = True`; `call screen sa_oficina_cadastro_tela(em_cena=True)`; `call sa_cadastro_ajuda`; `_sa_cmp = sa_evo_reconferir()` |
-| `sa_evo_comparar_fichas` · `if not _sa_cmp["intacto"]` · linha 67 | Deixar anotado como pendência. | Resposta: developer_test "Anotado. Na demonstração, isso aparece como o que ainda precisa ser corrigido." |
+| `sa_evo_comparar_fichas` · `if not _sa_cmp["intacto"]` · linha 67 | Deixar anotado como pendência. | Resposta: developer_test "Anotado. Na demonstração, isso aparece como coisa que ainda falta corrigir." |
 
 </details>
 
@@ -3183,7 +3201,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
 | `scene_17b_resumos_ia` · linha 53 | Já. Só fui pensar nisso depois | Resposta: doutora_2 "(chamada) Então não fui só eu. Não conserta nada, mas é um alívio, viu?" |
-| `scene_17b_resumos_ia` · linha 55 | Ainda não, mas podia ter sido eu | Resposta: doutora_2 "(chamada) Podia mesmo. Eram onze da noite, eu estava cansada, e a página estava ali, aberta." |
+| `scene_17b_resumos_ia` · linha 55 | Ainda não, mas podia ter sido eu | Resposta: doutora_2 "(chamada) Podia mesmo. Eram onze da noite, eu tava cansada, e a página tava ali, aberta." |
 | `scene_17b_hoje` · linha 147 | Continuar usando, mas tirando o nome dos pacientes antes de colar. | `decisao("sa_ia_ok_hoje", False)`; `cam25_foco(0.66, 0.34, 1.14, t=1.8)`; `cam25_sai()` |
 | `scene_17b_hoje` · linha 153 | Parar por enquanto, avisar a encarregada de dados e pedir um ambiente aprovado. | `sa_ia_ok_hoje = True`; `decisao("sa_ia_ok_hoje", True)` |
 | `scene_17b_hoje` · linha 156 | Instalar um modelo aberto numa máquina do Instituto e trocar hoje mesmo. | `decisao("sa_ia_ok_hoje", False)`; `cam25_foco(0.38, 0.34, 1.14, t=1.8)`; `cam25_sai()` |

@@ -57,12 +57,12 @@ testsuite encontros_semana7:
         parameter caso = [("saude", "Dizer que pode", "segue a receita de novo", "Antes de começar", "observar", 60),
                           ("saude", "Dizer que pode", "cozinha desta vez", "Testada por", "ela_faz", 60),
                           ("saude", "Dizer que pode", "Pôr mais caldo", "Antes de começar", "remendo", 60),
-                          ("startup", "Voltar e ver", "Dizer o que a pessoa faz", "Pedir que ele diga", "acao", 60),
-                          ("startup", "Voltar e ver", "Prometer o resultado", "Perguntar quem mais", "promessa", 60),
-                          ("startup", "Voltar e ver", "Listar tudo", "Pedir que ele diga", "lista", 60),
-                          ("corporativo", "Descer para o café", "Descobrir por que", "Perguntar quando", "perguntar", 30),
-                          ("corporativo", "Descer para o café", "Rodar o script", "Perguntar o que ele", "limpar", 30),
-                          ("corporativo", "Descer para o café", "Deixar como está", "Perguntar quando", "deixar", 30)]
+                          ("startup", "Voltar e ver", "Dizer o que a pessoa faz", "Pedir que ele diga", "acao", 100),
+                          ("startup", "Voltar e ver", "Prometer o resultado", "Perguntar quem mais", "promessa", 100),
+                          ("startup", "Voltar e ver", "Listar tudo", "Pedir que ele diga", "lista", 100),
+                          ("corporativo", "Descer para o café", "Descobrir por que", "Perguntar quando", "perguntar", 100),
+                          ("corporativo", "Descer para o café", "Rodar o script", "Perguntar o que ele", "limpar", 100),
+                          ("corporativo", "Descer para o café", "Deixar como está", "Perguntar quando", "deixar", 100)]
         $ rw_jv_rota, rw_jv_a, rw_jv_b, rw_jv_c, rw_jv_valor, rw_jv_min = caso
         $ rw_jv_quem = {"saude": "saude_npc_recepcao", "startup": "st_ceo", "corporativo": "co_dev"}[rw_jv_rota]
         $ rw_jv = {"rota": rw_jv_rota, "label": "encontro_" + {"saude": "sonia", "startup": "vinicius", "corporativo": "kaua"}[rw_jv_rota]}
@@ -79,7 +79,7 @@ testsuite encontros_semana7:
         advance until "Depois da cena."
         assert eval encontros_semana7 == {rw_jv_rota: rw_jv_valor}
         assert eval rw_jv_avaliacao() == rw_jv["antes"] and rw_jv_disponiveis() == rw_jv["disp"]
-        # 18h na saída; startup espera até 18h30 e gasta meia hora.
+        # 18h na saída; startup e corporativo esperam escurecer, às 19h10, e gastam meia hora.
         assert eval game_hour * 60 + game_minute == rw_jv["dia"] + rw_jv_min
         assert eval not cam_ativo and not cg_ativa and not renpy.showing("joice") and not renpy.showing(rw_jv_quem)
         assert eval not any(renpy.get_screen(t) for t in ("loja_frase", "salao_clientes", "salao_antigo"))

@@ -5,7 +5,7 @@
 
 label co_14_comemoracao:
     $ set_available("co_supervisora", "co_solicitante")
-    $ time_at_least(16, 0)
+    $ time_at_least(17, 0)
 
     play music music_office_relaxed fadein 1.0
     scene bg compasso_escritorio_tarde_ocupado
@@ -16,7 +16,7 @@ label co_14_comemoracao:
     show co_mentora thinking at corp_pos(620, 0.70)
     with dissolve
     co_mentora "Você viu isso? A intranet está dizendo que o [NOME_CO_LEGADO] faz 25 anos de Grupo Vértice hoje!"
-    co_mentora "E ele não falou nada para ninguém, claro. Vamos fazer uma surpresa? Ele está numa reunião na diretoria e só volta às 17h30."
+    co_mentora "E ele não falou nada para ninguém, claro. Vamos fazer uma surpresa? Ele está numa reunião na diretoria e só volta às 18h30."
     show co_dev neutral at corp_pos(1190, 0.56)
     with dissolve
     $ corp_foco("co_dev", 1.12)
@@ -50,7 +50,7 @@ label co_14_comemoracao:
     hide co_qualidade
     with dissolve
 
-    $ set_time(17, 30)
+    $ set_time(18, 30)
     scene bg compasso_escritorio_festa
     with fade
     $ cg_mostrar("c2")

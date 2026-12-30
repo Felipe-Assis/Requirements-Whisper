@@ -1,5 +1,5 @@
 # co_11_inspecao.rpy
-# Semana 3, quinta, 14h às 18h30. Inspeção (decisões 10 a 12), conflito com a
+# Semana 3, quinta, 14h às 19h25. Inspeção (decisões 10 a 12), conflito com a
 # rotina das 72 h decidido pela Rosângela, escrita livre (co_reabrir) e
 # conquista co_conq_inspetor. Fonte: docs/rotas/corporativo.md, co_11.
 
@@ -169,6 +169,7 @@ label co_11_inspecao:
     call exercicio_escrita("co_reabrir", _("A pessoa solicitante precisa reabrir um chamado resolvido quando a solução falhar. Ela deve informar o motivo; o chamado volta a Em atendimento e preserva a solução anterior no histórico."))
     $ co_sincronizar_escrita()
 
+    $ time_at_least(17, 40)
     scene bg compasso_escritorio_janela_poente
     show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
     show co_qualidade neutral at corp_pos(1240, 0.62)
@@ -185,14 +186,14 @@ label co_11_inspecao:
     $ cam25_corta()
     scene bg compasso_escritorio_janela_noite
     with fade
-    $ set_time(18, 15)
+    $ set_time(19, 10)
     show co_mentora neutral at corp_pos(700, 0.60)
     show co_qualidade mesa_neutral at corp_mesa(1200, 225, 0.33)
     $ corp_foco(0.30, 1.14, t=0, desfoque=0)
     with dissolve
     $ cam25_sai(3.5)
     "{i}Lá fora, a cidade já acendeu as luzes. O documento tem marcas em quase toda página.{/i}"
-    co_qualidade "Quatro horas, três defeitos, uma regra resolvida com a dona e um avatar 3D a menos. Dia produtivo."
+    co_qualidade "Cinco horas, três defeitos, uma regra resolvida com a dona e um avatar 3D a menos. Dia produtivo."
 
     menu (tipo="conversa"):
         "Como você reage à inspeção?"
@@ -209,8 +210,8 @@ label co_11_inspecao:
 
     $ co_conceder("co_conq_inspetor")
 
-    $ set_time(18, 30)
-    $ energia_gastar(1, _("inspeção até 18h30"))
+    $ set_time(19, 25)
+    $ energia_gastar(1, _("inspeção até 19h25"))
     hide co_mentora
     hide co_qualidade
     with dissolve

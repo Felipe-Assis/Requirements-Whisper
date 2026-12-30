@@ -4,7 +4,7 @@
 
 label st_14_comemoracao:
     $ set_available("st_estudante")
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
 
     play music music_coffee_break_energized fadein 1.0
     $ cidade_mostrar("fachada", "casarao")
@@ -13,11 +13,11 @@ label st_14_comemoracao:
     scene bg startup_terraco_noite
     with fade
 
-    if (game_hour, game_minute) == (18, 0):
-        "{i}Às seis, você sobe a escada do casarão até o terraço.{/i}"
+    if (game_hour, game_minute) == (19, 10):
+        "{i}Pouco depois das sete, você sobe a escada do casarão até o terraço.{/i}"
     else:
         "{i}Você sobe a escada do casarão até o terraço, onde a equipe já se juntou.{/i}"
-    "{i}Sexta-feira, fim de tarde. A notícia correu pelo grupo da equipe às três da tarde: o beta passou de mil estudantes cadastrados.{/i}"
+    "{i}Sexta-feira, começo da noite. A notícia correu pelo grupo da equipe às três da tarde: o beta passou de mil estudantes cadastrados.{/i}"
     "{i}Ninguém comprou anúncio. Foi boca a boca, de república em república. Vinícius encomendou pizza e chamou todo mundo para o terraço do casarão.{/i}"
     $ cam25_foco(0.70, 0.30, 1.10, t=6.0, desfoque=0.6)
     "{i}Lá em cima, um varal de lâmpadas amarelas cruza o deck de madeira. Ao fundo, o Pão de Açúcar aparece escuro contra o céu de Botafogo.{/i}"

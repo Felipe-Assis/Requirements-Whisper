@@ -208,7 +208,7 @@ label encontro_sonia:
 # STARTUP: oitenta letras, com Vinícius
 # -------------------------------
 label encontro_vinicius:
-    $ time_at_least(18, 30)
+    $ time_at_least(18, 50)
     # Num dos caminhos a cena já disse que você foi embora: o recado chega na escada.
     if game_hour >= 20:
         "{i}Você ainda está na escada do casarão, de mochila nas costas, quando o celular vibra outra vez.{/i}"
@@ -230,6 +230,7 @@ label encontro_vinicius:
     play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
     # Ele fala sozinho lá no fundo; a câmera só chega perto quando ele percebe você.
+    $ time_at_least(19, 10)
     scene bg startup_coworking_noite
     show st_ceo thinking at st_lugar("longe")
     with fade
@@ -295,7 +296,7 @@ label encontro_vinicius:
 # CORPORATIVO: o campo errado, com Kauã
 # -------------------------------
 label encontro_kaua:
-    $ time_at_least(18, 0)
+    $ time_at_least(18, 50)
     call mensagem_recebida_entrada("co_dev") from _encontro_kaua_msg
     show co_dev portrait at retrato_remoto
     co_dev "(mensagem) Já foi embora? Tô no café do térreo com o pato. Ele concorda com tudo que eu digo, preciso de outra opinião"
@@ -313,6 +314,7 @@ label encontro_kaua:
     $ enc_antes, enc_musica = encontro_comecar("co_dev"), renpy.music.get_playing()
     play music music_home_reflecting fadein 1.0
     $ cam25_sai(0)
+    $ time_at_least(19, 10)
     scene bg cafe_torre_terreo_noite
     with fade
     pause (1.0 if im_animacoes_ligadas() else 0.1)

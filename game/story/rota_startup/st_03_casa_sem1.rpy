@@ -3,9 +3,10 @@ label st_03_casa_sem1:
     # Fora do coworking: a equipe toda pode receber mensagem.
     $ set_available("all")
     if im_retorno_apresentado(1):
+        $ time_at_least(19, 10)
         scene bg quarto_noite
         with fade
-        "{i}De volta à república, você guarda as coisas e descansa depois da semana.{/i}"
+        "{i}De volta à república, você guarda as coisas. Quando para e descansa da semana, já é noite.{/i}"
         jump .sabado
     # Um save antigo que pulou a intermissão ainda precisa voltar na sexta.
     jump .volta_pulada_legada

@@ -588,7 +588,7 @@ init 20 python:
         local = getattr(store, "cenario_local_ativo", None)
         if local and renpy.showing("bg", layer="master"):
             hora = store.game_hour
-            periodo = "noite" if hora >= 18 or hora < 6 else "dia"
+            periodo = "noite" if time_period() == "noite" else "dia"
             if local == "praia_areia":
                 periodo = "noite" if periodo == "noite" else "tarde" if hora >= 12 else "manha"
             return "bg " + local + "_" + periodo

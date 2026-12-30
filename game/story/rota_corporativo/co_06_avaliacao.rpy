@@ -1,5 +1,5 @@
 # co_06_avaliacao.rpy
-# Semana 2, quinta, 14h às 18h. Classificação dos requisitos em quatro colunas.
+# Semana 2, quinta, 14h às 19h10. Classificação dos requisitos em quatro colunas.
 # Decisões 6 e 7 (co_ok_class_nf, co_ok_class_restricao) e registro
 # co_reg_classificacao. Fonte: docs/rotas/corporativo.md, co_06.
 
@@ -165,12 +165,12 @@ label co_06_avaliacao:
 
     $ co_registrar("co_reg_classificacao")
 
-    $ set_time(18, 0)
+    $ set_time(19, 10)
     $ cam25_corta()
     scene bg compasso_escritorio_noite
     with fade
     $ corp_foco(0.62, 1.12, t=7.0, y=0.36, desfoque=0)
-    "{i}Às seis, o quadro está cheio e o documento está organizado. Quatro colunas, cada item com um jeito de ser conferido.{/i}"
+    "{i}Já passa das sete. O quadro está cheio e o documento está organizado. Quatro colunas, cada item com um jeito de ser conferido.{/i}"
     "{i}Lá fora, as luzes da cidade acendem. Pela primeira vez, o pedido de [NOME_CO_SOLICITANTE] e o de [NOME_CO_SUPERVISORA] cabem no mesmo papel.{/i}"
     $ cam25_sai()
 

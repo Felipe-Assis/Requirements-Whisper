@@ -5,7 +5,7 @@
 label co_03_casa_sem1:
     $ set_available('all')
     if im_retorno_apresentado(1):
-        $ time_at_least(19, 0)
+        $ time_at_least(19, 10)
         scene bg quarto_noite
         with (fade if im_animacoes_ligadas() else None)
         "{i}Sexta à noite. Em casa, você pensa no primeiro dia: o crachá provisório, a sala gelada dos servidores e o chamado 48213, marcado como Resolvido sem uma linha sobre o que foi feito.{/i}"

@@ -152,7 +152,7 @@ label scene_17_tarde_estudos_tecnicos:
     $ inventario.append("anotacoes_tecnicas")
     "Você salva suas anotações, fecha o notebook e sente que tem base para os desafios dos próximos dias."
     call im_intermissao(5) from _im_saude_s5
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     $ set_available('all')
     play music music_home_reflecting fadein 1.3
     scene bg quarto_noite

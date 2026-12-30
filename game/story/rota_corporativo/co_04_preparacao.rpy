@@ -165,7 +165,7 @@ label co_04_preparacao:
 
     $ co_registrar("co_reg_legado")
 
-    $ set_time(16, 45)
+    $ set_time(17, 45)
     show co_mentora neutral at corp_pos(1190, 0.56)
     co_mentora "Agora, o roteiro de quarta. Faz pergunta aberta e pede um episódio concreto, uma coisa que aconteceu mesmo. E fica de olho em palavra vaga, tipo \"fácil\"."
     show co_mentora thinking at corp_pos(1190, 0.56)
@@ -175,7 +175,7 @@ label co_04_preparacao:
     $ corp_foco("co_legado", 1.12)
     co_legado "Leva o dado das 72 horas. Pergunta difícil fica mais fácil de fazer com um número na mão."
 
-    $ set_time(17, 30)
+    $ set_time(18, 30)
     $ cam25_sai()
     "{i}Você fecha o notebook. Três fontes, uma regra escondida e um roteiro pronto para quarta.{/i}"
 

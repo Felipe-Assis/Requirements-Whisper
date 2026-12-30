@@ -243,7 +243,7 @@ label scene_20_deploy_final:
     scene bg escritorio_noite_bancada
     with fade
     $ advance_minutes(29)
-    $ time_at_least(18, 30)
+    $ time_at_least(19, 10)
     $ energia_gastar(2, _("dia de deploy"))
     "{i}À noite, a equipe comemora com a pizza que o [NOME_DEVELOPER_AI] prometeu.{/i}" id scene_20_deploy_final_bc533e92
     "{i}Amanhã tem a apresentação para o pessoal do Instituto.{/i}" id scene_20_deploy_final_b4708ea6

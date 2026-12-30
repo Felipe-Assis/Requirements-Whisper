@@ -180,7 +180,7 @@ label st_11_inspecao:
 
     scene bg startup_coworking_noite
     with fade
-    $ set_time(19, 0)
+    $ set_time(19, 10)
 
     "{i}Lá fora já escureceu. As luminárias pendentes acendem só sobre a mesa longa, e os outros lugares estão vazios.{/i}"
     "{i}O documento tem dois requisitos corrigidos, um bloqueado esperando o Otávio e o pedido novo da Bia em forma de rascunho.{/i}"

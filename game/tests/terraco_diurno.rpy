@@ -17,7 +17,7 @@ testsuite terraco_diurno:
         run Hide("quarto_ambiente")
 
     testcase luz_por_horario:
-        parameter caso = [(1, 15, "dia"), (1, 17, "dia"), (1, 18, "noite"), (1, 5, "noite"), (1, 6, "dia"), (6, 18, "noite"), (6, 15, "dia")]
+        parameter caso = [(1, 15, "dia"), (1, 17, "dia"), (1, 18, "dia"), (1, 19, "noite"), (1, 5, "noite"), (1, 6, "dia"), (6, 18, "dia"), (6, 19, "noite"), (6, 15, "dia")]
         $ semana, hora, luz = caso
         $ im_iniciar(semana)
         $ set_time(hora, 0)

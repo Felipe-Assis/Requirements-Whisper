@@ -138,7 +138,7 @@ testsuite mapa_presenca:
 
     # Achado 6: a noite no campus começa depois do trajeto, e a agenda mostra a mesma hora.
     testcase chegada_ao_campus_depois_do_trajeto:
-        parameter caso = [("corporativo", 3, "co_11_inspecao", (18, 30), "19:00–20:30"), ("startup", 2, "st_07_social", (19, 0), "19:30–21:00"), ("startup", 3, None, (13, 30), None), ("saude", 3, None, (18, 0), None)]
+        parameter caso = [("corporativo", 3, "co_11_inspecao", (19, 25), "19:55–21:25"), ("startup", 2, "st_07_social", (19, 15), "19:45–21:15"), ("startup", 3, None, (13, 30), None), ("saude", 3, None, (18, 0), None)]
         $ chosen_job = caso[0]
         $ agenda_preparar_semana(caso[1])
         $ set_time(*caso[3])
@@ -148,11 +148,11 @@ testsuite mapa_presenca:
         if eval caso[0] != "saude":
             advance until screen "im_transicao"
             assert eval renpy.get_screen("im_transicao").scope["desl"]["para"] == "predio_projeto"
-            assert eval rw_mp_horas(renpy.get_screen("im_transicao").scope["desl"])[1] == ((18, 30) if not caso[4] else tuple(int(x) for x in caso[4][:5].split(":")))
+            assert eval rw_mp_horas(renpy.get_screen("im_transicao").scope["desl"])[1] == ((19, 10) if not caso[4] else tuple(int(x) for x in caso[4][:5].split(":")))
         advance until "Você chega à sala de estudo"
         assert eval im_minutos == 90
-        assert eval agenda_janela(caso[1], im_bloco_atual) == (caso[4] or "18:30–20:00")
-        assert eval (game_hour, game_minute) == (tuple(int(x) for x in caso[4][:5].split(":")) if caso[4] else (18, 30))
+        assert eval agenda_janela(caso[1], im_bloco_atual) == (caso[4] or "19:10–20:40")
+        assert eval (game_hour, game_minute) == (tuple(int(x) for x in caso[4][:5].split(":")) if caso[4] else (19, 10))
 
     # Achado 7: a volta para casa e para o trabalho anda no relógio, sem gastar tempo livre.
     testcase volta_anda_o_relogio:
@@ -176,9 +176,11 @@ testsuite mapa_presenca:
         run Call("im_voltar_ao_trabalho", 4)
         advance until "Passa das quatro"
         assert eval (game_hour, game_minute) == (16, 30)
+        # A cena começa às 17h, mas não recua o relógio de quem voltou depois disso.
+        $ set_time(17, 20)
         run Jump("co_14_comemoracao")
         advance until "Sexta-feira, fim da semana 4"
-        assert eval (game_hour, game_minute) == (16, 30)
+        assert eval (game_hour, game_minute) == (17, 20)
 
     testcase almoco_longo_ainda_chega_ao_teste:
         $ chosen_job = "startup"

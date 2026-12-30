@@ -1,5 +1,5 @@
 # st_07_social.rpy
-# Rota Startup, semana 2, quinta, 17h30 a 19h00. Bíblia: docs/rotas/startup.md (st_07).
+# Rota Startup, semana 2, quinta, 17h30 a 19h15. Bíblia: docs/rotas/startup.md (st_07).
 
 label st_07_social:
     $ set_available("st_mentora", "st_techlead", "st_ceo", "st_estudante")
@@ -112,7 +112,7 @@ label st_07_social:
             st_mobile "Justo. Descanso também entra na sprint."
             st_qualidade "Melhor resposta da mesa, inclusive."
 
-    $ advance_minutes(25)
+    $ advance_minutes(40)
     $ cam25_sai(0)
     scene bg cafe_casarao_mesinha_noite
     show st_mobile sentado at st_lugar("esquerda")

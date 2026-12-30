@@ -126,7 +126,7 @@ label joice_semana_1:
     call joice_olhar_caderno from _joice_caderno_s1
     show expression joice_sprite("laugh") as joice at joice_enquadramento()
     "{i}Ela gira uma folha e a segura com a palma para que não deslize.{/i}"
-    if im_semana_atual == 1 and im_local == "joice_campus" and joice_roupa() == "campus" and 6 <= game_hour < 18:
+    if im_semana_atual == 1 and im_local == "joice_campus" and joice_roupa() == "campus" and time_period() != "noite":
         # Joice está pintada na ilustração: a figura sai antes e volta depois, para não aparecer dobrada.
         hide joice with dissolve
         $ cg_mostrar("j6_campus")
@@ -216,7 +216,7 @@ label joice_semana_2:
                 "{i}O café chega. Joice vira o celular para baixo e se recosta devagar.{/i}"
             else:
                 "{i}Joice fecha a garrafa e se recosta devagar.{/i}"
-            if im_semana_atual == 2 and im_local == "joice_cafe" and joice_roupa() == "casual_preto" and 6 <= game_hour < 18:
+            if im_semana_atual == 2 and im_local == "joice_cafe" and joice_roupa() == "casual_preto" and time_period() != "noite":
                 $ g1_escurece("j7_casual_preto")
                 $ cg_mostrar("j7_casual_preto")
                 window hide
@@ -360,7 +360,7 @@ label joice_semana_5:
             show expression joice_sprite("neutral") as joice at joice_enquadramento()
             $ joice_janela()
             "{i}Joice acompanha uma borda escura da nuvem com o dedo no ar.{/i}"
-            if im_semana_atual == 5 and im_local == "joice_casa" and joice_roupa() == "chuva" and 6 <= game_hour < 18:
+            if im_semana_atual == 5 and im_local == "joice_casa" and joice_roupa() == "chuva" and time_period() != "noite":
                 $ g1_escurece("j8_chuva")
                 $ cg_mostrar("j8_chuva")
                 window hide
@@ -462,7 +462,7 @@ label joice_semana_7:
         "{i}Pela janela da sala do campus, vocês veem a luz atravessar as folhas das palmeiras. [NOME_JOICE] deixa o celular guardado na bolsa.{/i}"
     joice "Gosto dessa sombra. Parece uma estampa que muda toda vez que a gente olha."
     "{i}Joice abre a mão sob uma faixa de sombra. Quando tenta alinhar os dedos, o vento desmonta a forma.{/i}"
-    if im_semana_atual == 7 and im_local == "joice_passeio" and joice_roupa() == "praia" and 6 <= game_hour < 18:
+    if im_semana_atual == 7 and im_local == "joice_passeio" and joice_roupa() == "praia" and time_period() != "noite":
         $ g1_escurece("j10_praia")
         $ cg_mostrar("j10_praia")
         window hide

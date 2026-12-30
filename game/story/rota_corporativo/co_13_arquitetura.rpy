@@ -238,18 +238,18 @@ label .negociar:
             $ co_conceder("co_conq_acordo")
             $ cam25_sai(0)
 
-    $ advance_minutes(90)
+    $ set_time(17, 35)
     scene bg compasso_escritorio_telas_poente
     with corte_de_plano
 
     $ corp_foco(0.40, 1.12, t=6.0, y=0.4, desfoque=0)
-    "{i}Perto das 17h, você abre o notebook e resume o dia: o Compasso cresce ao lado do SGC, atrás de um tradutor, e assume uma função por vez.{/i}"
+    "{i}Perto das seis, você abre o notebook e resume o dia: o Compasso cresce ao lado do SGC, atrás de um tradutor, e assume uma função por vez.{/i}"
     "{i}A trilha é uma tabela só de inclusão. E pedido novo no meio do caminho se trata assim: mostrar o impacto, combinar a prioridade e registrar o acordo.{/i}"
     $ cam25_sai()
     $ co_registrar("co_reg_transicao")
     call screen av_documento_tela(notebook_documento("co_doc_arquitetura_visual"))
     $ co_conceder("co_conq_transicao")
     call joice_cel_co_s4 from _jc_gancho_co_s4
-    $ set_time(17, 0)
+    $ set_time(17, 45)
 
     return

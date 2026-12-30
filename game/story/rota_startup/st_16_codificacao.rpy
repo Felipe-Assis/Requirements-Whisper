@@ -273,7 +273,7 @@ label st_16_codificacao:
 
     hide st_qualidade
     with dissolve
-    scene bg startup_coworking_mesa_noite
+    scene bg startup_coworking_mesa_tarde
     show st_qualidade sentada at st_lugar("sentada")
     with dissolve
     $ advance_minutes(50)

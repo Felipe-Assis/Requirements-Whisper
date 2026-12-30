@@ -1,20 +1,20 @@
 label scene_13_retorno_casa_sem3:
     # Tempo livre da semana 3 (sexta, 15h; a especificação foi na véspera).
     call im_intermissao(3) from _im_saude_s3
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     $ set_available('all')
 
     if im_retorno_apresentado(3):
         scene bg quarto_noite
         with fade
-        "{i}É sexta, fim de tarde. Já em casa, você tira o notebook da mochila.{/i}"
+        "{i}É sexta à noite. Já em casa, você tira o notebook da mochila.{/i}"
     else:
         play music music_streets_focused fadein 1.0
         scene bg transito_noite
         with (dissolve if im_animacoes_ligadas() else None)
 
         $ advance_minutes(32)
-        "{i}Sexta, fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}" id scene_13_retorno_casa_sem3_b8360a73
+        "{i}Sexta à noite. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}" id scene_13_retorno_casa_sem3_b8360a73
         scene bg onibus_noite
         with corte_de_plano
     "{i}Você ainda pensa na revisão de quinta. Como será que alguém de fora da equipe vai entender a especificação?{/i}" id scene_13_retorno_casa_sem3_406ccac4

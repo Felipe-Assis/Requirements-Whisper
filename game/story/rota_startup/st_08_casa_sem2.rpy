@@ -4,7 +4,7 @@
 label st_08_casa_sem2:
     $ set_available("all")
     if im_retorno_apresentado(2):
-        $ time_at_least(19, 0)
+        $ time_at_least(19, 10)
         play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
         with (fade if im_animacoes_ligadas() else None)

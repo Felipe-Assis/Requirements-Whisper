@@ -3,7 +3,7 @@
 # ponto de parada da semana 7 e a co_18. A janela começa às 23h30.
 # Roteiro: docs/design/intermissoes-corporativo.md, seção 2.9.
 # Sem registro extra nesta semana. Refeitório e sala de servidores fechados.
-# O motor (logic/intermissao.rpy) põe o fundo (a baia à noite), cobra tempo
+# O motor (logic/intermissao.rpy) põe o fundo (a baia na luz da hora), cobra tempo
 # e energia e aplica a recompensa depois do label; aqui ficam só as falas.
 # Ninguém discute o que fazer se o critério de parada estourar: isso é a
 # decisão da co_18.
@@ -83,7 +83,7 @@ label im_corporativo_s8_conversar_co_qualidade:
 # ---------------- Central de atendimento ----------------
 
 label im_corporativo_s8_observar_central:
-    "{i}Noite no terceiro andar. Metade das luzes está apagada. O turno da noite tem doze pessoas e um painel de fila que quase ninguém olha.{/i}"
+    "{i}O terceiro andar já trocou de turno. Metade das luzes está apagada. O turno da noite tem doze pessoas e um painel de fila que quase ninguém olha.{/i}"
     "{i}Você senta numa baia vazia e observa uma hora de atendimento: VPN de quem trabalha de casa, uma impressora, duas senhas.{/i}"
     "{i}Na baia da janela, um atendente pergunta baixinho para a colega: \"Esse Compasso começa hoje mesmo?\"{/i}"
     "{i}Ninguém aqui viu os modelos de descrição. O treinamento da noite ia ser por vídeo, na sexta passada, mas a VPN caiu duas vezes e não deu para remarcar.{/i}"
@@ -168,7 +168,10 @@ label im_corporativo_s8_conversar_co_legado:
 # ---------------- Parque do Aterro ----------------
 
 label im_corporativo_s8_descansar_aterro:
-    "{i}Quinze minutos a pé até o Aterro. À noite, os postes acendem o caminho de pedras, e a baía vira um espelho escuro com as luzes de Niterói do outro lado.{/i}"
+    if time_period() == "noite":
+        "{i}Quinze minutos a pé até o Aterro. À noite, os postes acendem o caminho de pedras, e a baía vira um espelho escuro com as luzes de Niterói do outro lado.{/i}"
+    else:
+        "{i}Quinze minutos a pé até o Aterro. O sol está quase atrás dos prédios, e a luz baixa chega até Niterói, do outro lado da baía.{/i}"
     if energia_cansaco():
         "{i}Você senta num banco perto da água e fecha os olhos. O barulho das ondas pequenas faz o que o café não conseguiu.{/i}"
     else:

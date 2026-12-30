@@ -3,8 +3,8 @@
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:9
 translate english scene_13_retorno_casa_sem3_b8360a73:
 
-    # "{i}Sexta, fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
-    "{i}Sexta, fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
+    # "{i}Sexta à noite. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
+    "{i}Sexta à noite. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}"
 
 # game/story/act3_especificacao/scene_13_retorno_casa_sem3.rpy:10
 translate english scene_13_retorno_casa_sem3_406ccac4:

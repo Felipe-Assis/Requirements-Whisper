@@ -277,7 +277,7 @@ label st_13_negociacao:
     hide st_mobile
     with dissolve
 
-    $ set_time(16, 50)
+    $ set_time(17, 40)
     "{i}O fim da tarde chega devagar. Otávio volta de uma call e se senta na ponta da mesa, ao lado de Davi.{/i}"
 
     show st_techlead sentado at st_lugar("sentada")
@@ -306,7 +306,7 @@ label st_13_negociacao:
             hide st_mentora
 
     $ st_checar_conquistas()
-    $ set_time(17, 0)
+    $ set_time(17, 50)
 
     hide st_techlead
     hide st_mobile

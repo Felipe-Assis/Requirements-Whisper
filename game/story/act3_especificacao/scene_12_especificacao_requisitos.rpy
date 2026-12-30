@@ -263,7 +263,7 @@ label scene_12_especificacao_requisitos:
     scene bg escritorio_noite_bancada
     with fade
     $ advance_minutes(18)
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     $ energia_gastar(1, _("especificação até a noite"))
     "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}" id scene_12_especificacao_requisitos_6e357087
     "{i}Você salva o checklist junto com o documento revisado para a equipe usar nos testes.{/i}"

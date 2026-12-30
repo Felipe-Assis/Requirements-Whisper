@@ -1,10 +1,10 @@
 label scene_4_retorno_casa:
     # Tempo livre da semana 1 (16h-18h), antes da volta para casa.
     call im_intermissao(1) from _im_saude_s1
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     $ set_available('all')
     if im_retorno_apresentado(1):
-        "{i}As luzes da cidade ainda estão na memória enquanto você relembra o primeiro dia no escritório.{/i}"
+        "{i}O caminho para casa passa rápido, com o primeiro dia no escritório ainda na cabeça.{/i}"
     else:
         # Transição: ônibus/cidade à noite
         play music music_streets_focused fadein 1.8

@@ -1,7 +1,7 @@
 label scene_9_retorno_casa_sem2:
     # Tempo livre da semana 2 (fim da tarde do dia da entrevista).
     call im_intermissao(2) from _im_saude_s2
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     $ set_available('all')
     if im_retorno_apresentado(2):
         "{i}Na volta, você relembrou as conversas com as profissionais e os pontos levantados na entrevista.{/i}"

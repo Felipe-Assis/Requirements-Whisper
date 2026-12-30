@@ -70,7 +70,7 @@ testsuite cena_olhar_leva2:
         $ agenda_semana_atual = 2
         $ im_semana_atual = 0
         $ agenda_preparar_semana(3)
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         run Jump("rw_col2_campus")
         advance until screen "im_noite_escolha"
         $ rw_col2_min = im_minutos

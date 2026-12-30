@@ -160,7 +160,7 @@ label scene_15_aniversario_surpresa:
     $ flag_festa_seguranca = True
 
     play music music_home_dreamy fadein 1.2
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     scene bg escritorio_noite_bancada
     with fade
     "{i}No fim do dia, todos se despedem com abraços.{/i}" id scene_15_aniversario_surpresa_4b7dfeb7

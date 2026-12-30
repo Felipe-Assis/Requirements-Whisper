@@ -156,7 +156,10 @@ init python:
             return [(_ultima_papel(__("Janela de mudança"), [(__("Sexta, 23h30"), None)] + [(n, None) for n in nomes], w=700, h=610, passo=76), 960, 325)]
 
     def _ultima_imagem(st, at, nome):
-        fundo = Transform(ULTIMAS[nome], xysize=(1920, 1080), fit="cover", blur=22, matrixcolor=BrightnessMatrix(-.18))
+        lugar = ULTIMAS[nome]
+        if time_period() != "noite" and renpy.loadable(lugar.replace("_noite", "_tarde")):
+            lugar = lugar.replace("_noite", "_tarde")
+        fundo = Transform(lugar, xysize=(1920, 1080), fit="cover", blur=22, matrixcolor=BrightnessMatrix(-.18))
         return Fixed(fundo, *[Transform(d, anchor=(.5, .5), pos=(x, y)) for d, x, y in _ultima_conteudo(nome)], xysize=(1920, 1080)), None
 
     for _nome in ULTIMAS:

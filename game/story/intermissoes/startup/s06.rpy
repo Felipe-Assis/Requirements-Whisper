@@ -7,15 +7,15 @@
 label im_startup_abertura_6:
     $ cam25_foco(0.30, 0.42, 1.08, t=7.0, desfoque=0.8)
     "{i}Terça, seis da tarde. Os dois PRs passaram no celular da Lorena. O coworking esvazia, mas quase ninguém foi para casa.{/i}"
-    "{i}No mapa, um lugar novo: a Aceleradora Maré, no Centro, onde o Vinícius ensaia o pitch hoje.{/i}"
+    "{i}No mapa, um lugar novo: a Aceleradora Maré, no Cais da Maré, onde o Vinícius ensaia o pitch hoje.{/i}"
     if energia_cansaco():
-        "{i}Você boceja olhando a tela escura da janela. O dia foi longo, e a noite livre vai ser mais curta.{/i}"
+        "{i}Você boceja olhando para a janela. O dia foi longo, e a noite livre vai ser mais curta.{/i}"
     $ cam25_sai(1.0)
     return
 
 
 # -------------------------------
-# Mesa da equipe (noite)
+# Mesa da equipe
 # -------------------------------
 label im_startup_s6_ajudar_st_mobile:
     show st_mobile neutral at planos_posicao(left_zoom)
@@ -199,7 +199,7 @@ label im_startup_s6_observar_cafe:
 label im_startup_s6_conversar_st_mentora:
     show st_mentora neutral at planos_posicao(left_zoom)
     with dissolve
-    "{i}Tainá está encostada no guarda-corpo, de casaco, olhando as luzes da enseada.{/i}"
+    "{i}Tainá está encostada no guarda-corpo, de casaco, olhando a enseada.{/i}"
     st_mentora "Acabei de voltar da aceleradora. Foi uma hora de reunião que podia ter sido um e-mail."
     show st_mentora thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.34, 1.10, t=2.2)

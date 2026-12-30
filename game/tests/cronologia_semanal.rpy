@@ -71,9 +71,9 @@ testsuite cronologia_semanal:
         else:
             if eval caso[1] == "em_casa":
                 advance until "Já em casa"
-                assert eval renpy.showing("bg quarto_noite") and (game_hour, game_minute) == (18, 0)
+                assert eval renpy.showing("bg quarto_noite") and (game_hour, game_minute) == (19, 10)
             else:
-                advance until "Sexta, fim de tarde"
+                advance until "Sexta à noite"
                 assert eval renpy.showing("bg transito_noite")
             advance until "Você ainda pensa na revisão de quinta"
             advance until "documento de ontem"
@@ -86,6 +86,8 @@ testsuite cronologia_semanal:
         run Jump("st_05_entrevista")
         advance until screen "choice"
         click id "choice_opcao_0"
+        advance until screen "choice"
+        click "Um botão de apagar"
         advance until "O ônibus, o sinal caindo"
         assert eval ("lanche de sábado" if sabado else "lanche de sexta") in renpy.get_screen("say").scope["what"]
 

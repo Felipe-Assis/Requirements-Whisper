@@ -210,7 +210,7 @@ testsuite fachadas_transporte:
         assert eval not rw_ft_tem_dinamico("im_transicao")
 
     testcase narrativa_viagem_sem_fade:
-        parameter cena = [("scene_5_preparacao_entrevista", "Enquanto espera o ônibus", "Achei que você não vinha mais", (11, 2), (11, 17)), ("st_12_casa_sem3", "Sexta à noite. O ônibus", "Em casa, você larga a mochila na cadeira", (20, 30), (21, 25)), ("co_12_casa_sem3", "Sexta-feira, sete da noite.", "Em casa, você larga a mochila e abre o notebook", (19, 0), (20, 15))]
+        parameter cena = [("scene_5_preparacao_entrevista", "Enquanto espera o ônibus", "Achei que você não vinha mais", (11, 2), (11, 17)), ("st_12_casa_sem3", "Sexta à noite. O ônibus", "Em casa, você larga a mochila na cadeira", (20, 30), (21, 25)), ("co_12_casa_sem3", "Sexta-feira, sete da noite.", "Em casa, você larga a mochila e abre o notebook", (19, 10), (20, 15))]
         parameter modo = [(2, True), (2, False), (0, True)]
         $ _preferences.transitions, persistent.vida_movimento = modo
         $ chosen_job = {"scene_5_preparacao_entrevista": "saude", "st_12_casa_sem3": "startup", "co_12_casa_sem3": "corporativo"}[cena[0]]

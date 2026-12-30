@@ -51,7 +51,7 @@ mapa (im_mapa) ──"Entrar e explorar"──▶ sala (im_interior) ◀──"O
 - **Transitividade:** a lista é um grafo completo. De qualquer sala aberta se chega direto a qualquer outra do prédio, sem passar por um corredor. As portas dos favores desenham adjacência (galeria: corredor → balcão → bancada), mas a lista continua permitindo ir do corredor direto à bancada.
 - **Saída:** "Mapa da cidade · Esc", tecla Esc (`game_menu`), clique direito ou Backspace voltam ao mapa no mesmo bloco de tempo. "Encerrar o tempo livre" termina o bloco e leva para casa. Não existe um "Sair do prédio" à parte. O mapa já faz esse papel.
 - **Condições de acesso:** `im_pois` (`intermissao.rpy:136`) marca a sala como `aberto`, `fechado` (motivo da semana) ou `futuro` (`abre` > semana). Dentro do prédio, só as abertas aparecem. A agenda (`agenda` de cada semana em `game/data/intermissoes_<rota>.rpy`) põe pessoas nas salas. Favores: salas a partir da semana 3, só no bloco principal ("Fechado à noite" nos blocos de terça/quinta). As salas reservadas (bancada, estúdio, sala de fazer) só aparecem na janela combinada (`favor_poi_estado`, `game/logic/favores_mundo.rpy:182`).
-- **Fundo por horário:** `im_poi_bg` (`intermissao.rpy:165`) usa `bg_noite` das 18h às 6h. Para um fundo com sufixo `_manha`/`_tarde`/`_noite`, troca pela variante do período (`time_period`) quando ela existe. Sem variante, fica o fundo original.
+- **Fundo por horário:** `im_poi_bg` (`intermissao.rpy:165`) usa `bg_noite` das 19h às 6h. Para um fundo com sufixo `_manha`/`_tarde`/`_noite`, troca pela variante do período (`time_period`) quando ela existe. Sem variante, fica o fundo original.
 
 ## Prédios com várias salas
 

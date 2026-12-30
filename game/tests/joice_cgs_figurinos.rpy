@@ -180,7 +180,7 @@ testsuite joice_cgs_figurinos:
     testcase retorno_noturno_rollback:
         $ chosen_job = "startup"
         $ im_iniciar(6)
-        $ set_time(18, 0)
+        $ set_time(19, 10)
         $ im_minutos = 240
         run Jump("rw_joice_cg_acao")
         advance until screen "choice"
