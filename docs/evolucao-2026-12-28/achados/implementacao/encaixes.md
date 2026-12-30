@@ -30,6 +30,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Palavras guardadas (1B, para a 2B).** `use glossario_palavras(tam)` na aba Registros.
 - [ ] **"Limpar motivo" (1B, para a 1D).** Em `oficina_farol.rpy`, `selected False` no botão, que hoje parece escolhido com o campo vazio.
 
+- [ ] **Emotes, depois da [revisão](entregas/1f/rev-1f.md).** 1F: dez trocas, folha na frente do sinal, aplicador e leitura em voz. Encaixe: medida da cabeça em 90 poses, a começar pela Dra. Michelle. Ao juntar: atualizar no mapa os textos que a 1C mudou.
+
 ## Chuva e horários
 
 - [ ] **1A, arte:** `bg transito_noite` é pintado com chuva e aparece em sextas secas. Fazer a versão seca.
