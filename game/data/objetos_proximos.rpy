@@ -2,7 +2,7 @@
 # sem registrar o fundo inteiro em CENARIO_FRENTE.
 define OBJETOS_PROXIMOS = {
     "luminaria": 300, "flores": 345, "bandeirinhas": 330, "folhagem": 310,
-    "compasso": 305, "lampadas": 320, "lembretes": 290, "jiboia": 300, "pregador": 320,
+    "compasso": 305, "lampadas": 320, "jiboia": 300, "pregador": 320,
 }
 
 transform objeto_trecho(t):
