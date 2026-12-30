@@ -23,7 +23,6 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Aplicativos (2A, 2B, 2D, 2E e 2F).** Cada um é `app_<id>(aparelho="celular")`, modal, zorder 115, e termina com `Return()`. Uma moldura só por aparelho: `celular_moldura` é da 2A e `notebook_moldura`, da 2B. Cena abre com `call celular_abrir("<id>")`. Textos de aviso em `CEL_AVISOS`. Ao juntar, conferir que 2D e 2E não ficaram com moldura própria. As peças do celular estão na main em `6e1659d9`; a tela só aparece no jogo quando a 2A trocar o botão da mochila.
 - [ ] **Estilos (1B para 1D, 2A, 2B, 2D e 2E).** `ui/styles/produtos.rpy`, `icones.rpy` e `gui/icones/` vêm da 1B. As outras seguem os nomes e só ligam depois da junção.
 - [ ] **Papel do GranaGo (1G e 1D).** O commit `7f14f04d` entra pela branch da 1D; não aplicar duas vezes.
-- [ ] **Objetos pequenos (1H, aprovados em 30/12).** Quatro cenas e outras parecidas. A 1H entrega arte, peça e patch das cenas; a 1C ou a coordenação aplica depois da junção. A faixa da feira está sem letras: conferir se a cena deveria pôr o texto.
 
 - [ ] **Pausa dramática (1B, para a 1A).** Em `movimento_ambientes.rpy`, somar a `RW_MOVIMENTO_TELAS`: `chat_with_backend`, `escrita_input`, `escrita_revisao`, `escrita_exemplo`, `planejamento_quadro`, `aprendizagem_oficina_orientacao` e `glossario_termo`. Em `rostos_vivos.rpy`, `trocas()` devolve `[], None` com `rw_pausa`. Em `hud_faixa.rpy`, `hud_avisos_esperam()` também segura os avisos com `rw_pausa`.
 - [ ] **Pausa do incidente (1B, para a 1C).** `$ rw_pausa_comeca()` antes da fala e `$ rw_pausa_termina()` depois, em `co_16b_incidente.rpy`, com as pessoas já em cena.
@@ -45,6 +44,10 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Marca de escolhido (1B).** ✓ da altura da letra, junto do texto, e botão sem marca com texto centrado. Peça comum `painel_botao` e `rw_marcas`: notebook, bancadas, celular, câmera (2F) e menus usam a mesma.
 - [x] **Ligação recebida.** Vibra e só toca se a pessoa ligou o toque. Na main em `6edb5f45`.
 - [ ] **Encaixe × 1C.** Conflito previsto em `st_02_reuniao_ciclo.rpy` e `st_15_gestao.rpy`: câmera e posição do Encaixe, falas da 1C. Depois, `python tools/linhas_citadas.py --corrige`. O Edson em pé (`corporativo/s03.rpy:90`) e o `zorder 41` do Paulo (`s01.rpy:124`) foram passados à 1C.
+
+- [ ] **Objetos pequenos (1H), em `6b3bfcab`.** Onze cenas; os lembretes do Compasso saíram porque o vidro não aparece. Entram por `objetos-1c.patch`, nas provas da `1h-b`, junto com a 1C.
+- [x] **Faixa da feira.** O texto vem da camada `servico_local` e já aparece na cena; a prova antiga mostrava só o fundo.
+- [ ] **Hora do céu.** No terraço da Startup (`st_14`), o relógio marca 18:00 com noite fechada; na festa de Jorge, 17:30 com pôr do sol. Conferir com o mês da história (conferência de consistência).
 
 ## Chuva e horários
 

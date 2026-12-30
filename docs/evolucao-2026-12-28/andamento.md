@@ -54,7 +54,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M09 | Letreiro com o nome do lugar | Sendo feito | três estudos no jogo; encaixe com 1A e 1C |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
 | P02 | Sombra projetada | Em revisão | ajuste para a web feito |
-| P03 | Objetos pequenos na aproximação | Sendo feito | aprovados nas quatro cenas; procurar outras parecidas |
+| P03 | Objetos pequenos na aproximação | Sendo feito | prontos em onze cenas; entram junto com os textos da 1C |
 | P05 | Emotes sem rosto | Em revisão | aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Em revisão | juntar com os textos da 1C |
 
