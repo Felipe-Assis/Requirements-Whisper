@@ -472,3 +472,9 @@ Respostas à página [para-aprovar-2.html](para-aprovar-2.html):
 “E acho que mais uma coisa que precisa ser revista é a fonte padrão utilizada ao longo do jogo, voce pode debater com os agentes e personas e sugerir algumas ideias e montar um html para eu aprovar”.
 
 **Como a coordenação leu.** Estudo com telas reais: a fonte atual e quatro conjuntos, avaliados às cegas pelas personas e por outro modelo. Nada muda no jogo antes do voto. A letra do nome dos lugares (M09) continua como está e serve de referência.
+
+## Conversa do celular e carinhas, 30/12/2026
+
+O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Chat nao seria refeita de acordo com os planos (junto com a evolucao do smartphone, etc)? E os Emojis antigos de carinhas nao seriam substituidos? Pode aproveitar e mostrar novamente os novos emojis/icones”.
+
+**Resposta.** Os dois continuam no plano (C02 e P05) e já estão feitos em frentes separadas. [Página com a conversa nova e os nove sinais em cena](conversa-e-sinais.html). A tela antiga e as carinhas saem do jogo quando essas frentes forem juntadas.
