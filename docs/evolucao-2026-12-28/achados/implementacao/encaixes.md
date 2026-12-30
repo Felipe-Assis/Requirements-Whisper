@@ -144,3 +144,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **2D, tradução:** 252 textos em `relatorios/2d/textos.md` da pasta de trabalho.
 - [ ] **2D na versão conjunta:** repetir `evo_produtos` e `evo_celular` depois da 2A e da 2B.
 - [ ] **Sombra (1E), revisão de `2f627447`.** Nitidez entra. Faltam medidas de Valéria, Edson, Davi, Sérgio e colega da optativa, o lado da luz em alguns lugares e a borda entre as pernas. Não vista em web nem em celular: conferir antes de publicar.
+- [ ] **Sinais (1F), revisão de `4f697312`.** Entra com ajustes: cinco falas em que o sinal some ou a câmera corta, teste que exige lugar em todas, pose alegre nas falas 19 e 88. Os 21 continuam na história.
+- [ ] **Sinais depois da 1C na main:** gerar de novo `encaixe-testes.patch`, usar `chat_sinal` no caso `retratos`, rever as poses das falas 23 e 66 e apagar as 15 imagens antigas (menos `riso`, do Frescobol, e `reflexao`, enquanto a 2A usar).
+- [ ] **Aplicativos (2D), revisão de `0afcb0d7`.** Sete ajustes, três graves: beta que esconde o gasto repetido, documento repetido aceito e rascunho da central visível no celular do Edson.
+- [ ] **2D para 3A, 3B e 3C:** "Publicado" passa a depender do acontecimento na história. As linhas vêm em `provas/2d/encaixe-historia.patch`.
