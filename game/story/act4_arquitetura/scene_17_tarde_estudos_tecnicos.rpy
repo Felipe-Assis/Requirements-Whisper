@@ -1,6 +1,17 @@
 # Acertos do quiz extra; None quando o jogador não fez as perguntas extras.
 default acertos_extra = None
 
+init python:
+    def sa_mensagem_resumos(st, at):
+        # A mensagem da Nathalia fica na tela enquanto a semana fecha.
+        tam = 36 if texto_maior_ativo() else 30
+        return Window(VBox(
+            Text(NOME_DOUTORA_2, size=tam - 4, bold=True, color="#1f5f8b"),
+            Text(__("Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"), size=tam, color="#16212b"),
+            spacing=10), style="empty", background=Solid("#f4f8fb"), padding=(34, 28), xsize=860), None
+
+image sa_mensagem_resumos = DynamicDisplayable(sa_mensagem_resumos)
+
 label scene_17_tarde_estudos_tecnicos:
     $ set_available("developer_coding", "developer_management", "developer_requirements", "developer_project", "developer_security", "developer_test")
 
@@ -154,10 +165,21 @@ label scene_17_tarde_estudos_tecnicos:
     "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}" id scene_17_tarde_estudos_tecnicos_79c995fa
     $ cam25_sai()
 
+    # A última imagem da semana é a mensagem dela. A resposta vem na segunda, em scene_17b.
+    call mensagem_recebida_entrada("doutora_2") from _sa_s5_mensagem_nathalia
+    show doutora_2 portrait at retrato_remoto
+    with dissolve
+    doutora_2 "(mensagem) Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"
+    hide doutora_2
+    show sa_mensagem_resumos as ultima_imagem at Position(xalign=0.5, yanchor=0.5, ypos=330)
+    with dissolve
+
     window hide
     pause 1.1
     window show
 
-    "Fim da Semana 5\n\nA primeira entrega leva o autosave do histórico e o cálculo da HAD. O resto ficou no backlog, com o motivo anotado." id scene_17_tarde_estudos_tecnicos_3ea72cf3
+    "Fim da Semana 5" id scene_17_tarde_estudos_tecnicos_3ea72cf3
+    hide ultima_imagem
+    with dissolve
 
     return

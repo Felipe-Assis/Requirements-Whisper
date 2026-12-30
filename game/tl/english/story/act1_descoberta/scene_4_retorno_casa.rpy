@@ -87,15 +87,8 @@ translate english scene_4_retorno_casa_1bfe9940:
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:77
 translate english scene_4_retorno_casa_6320f3ac:
 
-    # "Fim da Semana 1"
-    "Fim da Semana 1"
-
-# game/story/act1_descoberta/scene_4_retorno_casa.rpy:84
-translate english scene_4_retorno_casa_7d6feb35:
-
-    # "Na primeira reunião já se falou de banco de dados e de teste. E o [NOME_DEVELOPER_SECURITY] avisou que segurança não pode ficar para o fim."
-    "Na primeira reunião já se falou de banco de dados e de teste. E o [NOME_DEVELOPER_SECURITY] avisou que segurança não pode ficar para o fim."
-
+    # "Fim da Semana 1\n\nO roteiro da entrevista ainda está em branco."
+    "Fim da Semana 1\n\nO roteiro da entrevista ainda está em branco."
 
 translate english strings:
     old "• Etapas do ciclo de desenvolvimento\n• Importância de requisitos bem definidos\n• Valor da comunicação e integração da equipe\n• Primeiras impressões dos colegas"

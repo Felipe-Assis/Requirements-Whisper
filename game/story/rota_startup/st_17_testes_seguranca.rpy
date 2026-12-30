@@ -298,7 +298,7 @@ label st_17_testes_seguranca:
     if st_bug_adiado:
         "{i}Na quinta, às nove, você e Lorena reproduzem o erro e acertam o cálculo do total. Davi envia a 1.0 para as lojas no mesmo dia.{/i}"
 
-    "{i}Fim da Semana 7\n\nO total está certo e a 1.0 foi para as lojas.{/i}"
+    "{i}Fim da Semana 7\n\nO total está certo e a 1.0 foi para as lojas. Agora é esperar a aprovação.{/i}"
 
     window hide
     pause 1.0

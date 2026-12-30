@@ -98,13 +98,17 @@ label co_03_casa_sem1:
     "{i}Você apaga a luz pensando em quantas regras um sistema junta em dezesseis anos, e em quantas delas ninguém lembra.{/i}"
 
     stop music fadeout 1.5
+    # A última imagem da semana: Resolvido, com a solução em branco.
     scene black
+    show expression "images/artifacts/co_sgc_legado.png" as ultima_imagem at artefato_tela
     with fade
 
     window hide
     pause 1.0
     window show
 
-    "Fim da Semana 1\n\nAprendizado: num sistema legado, o ciclo começa entendendo o que já existe."
+    "Fim da Semana 1"
+    scene black
+    with dissolve
 
     return

@@ -329,6 +329,6 @@ label co_17_testes_seguranca:
     pause 1.0
     window show
 
-    "Fim da Semana 7\n\nAprendizado: teste de permissão se faz pelo lado do não."
+    "Fim da Semana 7\n\nO seu nome já está na lista do vigia: sexta que vem, às onze e meia da noite."
 
     return

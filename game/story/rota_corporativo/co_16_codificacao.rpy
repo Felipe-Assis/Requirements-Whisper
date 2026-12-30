@@ -280,6 +280,6 @@ label co_16_codificacao:
     pause 1.0
     window show
 
-    "Fim da Semana 6\n\nAprendizado: no legado, primeiro você testa o que o código faz hoje. Depois você mexe."
+    "Fim da Semana 6\n\nUm chamado com três espaços na descrição já é recusado. Falta ver o que acontece quando alguém entra com o perfil errado."
 
     return

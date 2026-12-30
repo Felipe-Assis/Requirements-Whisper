@@ -339,7 +339,7 @@ label st_16_codificacao:
     scene black
     with fade
 
-    "{i}Fim da Semana 6\n\nTeste primeiro, PR pequeno, revisão com motivo.{/i}"
+    "{i}Fim da Semana 6\n\nO semestre está chegando. Ninguém sabe ainda se o app aguenta os calouros todos de uma vez.{/i}"
 
     window hide
     pause 1.0

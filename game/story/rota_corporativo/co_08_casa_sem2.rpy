@@ -101,6 +101,6 @@ label co_08_casa_sem2:
     pause 1.0
     window show
 
-    "Fim da Semana 2\n\nAprendizado: antes de perguntar o que querem, pergunte o que aconteceu."
+    "Fim da Semana 2\n\nO [NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como."
 
     return

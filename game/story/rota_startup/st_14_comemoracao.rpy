@@ -173,13 +173,17 @@ label st_14_comemoracao:
 
     call screen contacts_screen
 
+    # A última imagem da semana: mil cadastros e, ao lado, quantos voltam.
     scene black
+    show expression "images/artifacts/st_painel_metricas.png" as ultima_imagem at artefato_tela
     with fade
     window hide
     pause 1.1
     window show
 
-    "{i}Fim da Semana 4\n\nTeve pizza pelos mil cadastros. A retenção continua em 22%%.{/i}"
+    "{i}Fim da Semana 4{/i}"
+    scene black
+    with dissolve
 
     return
 

@@ -225,6 +225,6 @@ label co_15_gestao:
     pause 1.1
     window show
 
-    "Fim da Semana 5\n\nAprendizado: mudança boa tem plano de ida e plano de volta. Capacidade limitada pede escolha, e risco conhecido pede ensaio antes da janela."
+    "Fim da Semana 5\n\nO ensaio está feito e a RFC está escrita. Quem decide é o CAB, na quinta da semana 7."
 
     return

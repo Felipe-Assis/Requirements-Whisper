@@ -93,6 +93,6 @@ label st_12_casa_sem3:
     pause 1.1
     window show
 
-    "{i}Fim da Semana 3\n\nRequisito bom tem quem, condição e resultado. Inspecionar antes de codar custa uma tarde; depois, custa um lançamento.{/i}"
+    "{i}Fim da Semana 3\n\nO [NOME_ST_TECHLEAD] foi procurar o seu lanche nos registros do servidor. Ainda não disse o que achou.{/i}"
 
     return

@@ -97,13 +97,6 @@ label scene_4_retorno_casa:
     stop music fadeout 1.5
     scene black
     with fade
-    "Fim da Semana 1"
-
-    window hide
-    pause 1.0
-    window show
-
-    # Reflexão acadêmica
-    "Na primeira reunião já se falou de banco de dados e de teste. E o [NOME_DEVELOPER_SECURITY] avisou que segurança não pode ficar para o fim." id scene_4_retorno_casa_7d6feb35
+    "Fim da Semana 1\n\nO roteiro da entrevista ainda está em branco." id scene_4_retorno_casa_6320f3ac
 
     return

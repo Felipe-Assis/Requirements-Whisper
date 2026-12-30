@@ -92,6 +92,6 @@ label co_12_casa_sem3:
     pause 1.1
     window show
 
-    "Fim da Semana 3\n\nAprendizado: requisito bom é aquele que duas pessoas leem e entendem a mesma coisa."
+    "Fim da Semana 3\n\nO [NOME_CO_DEV] vai passar o fim de semana desenhando um sistema novo."
 
     return
