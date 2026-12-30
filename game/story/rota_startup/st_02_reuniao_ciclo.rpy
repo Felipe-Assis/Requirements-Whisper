@@ -43,7 +43,7 @@ label st_02_reuniao_ciclo:
     with None
     $ st_quadro_ciclo()
     with dissolve
-    $ cam25_foco(0.47, 0.36, 1.14, t=2.4)
+    $ cam25_foco(0.47, 0.53, 1.05, t=2.4)  # altura da borda da mesa: mirar acima dela mostra a sobra do recorte no fundo
     "{i}Tainá pega a caneta e escreve seis palavras em círculo no quadro: descobrir, especificar, construir, testar, lançar, medir.{/i}"
     st_mentora "Na faculdade você deve ter visto isso num projeto comprido, uma etapa depois da outra. Aqui o ciclo é o mesmo."
     st_mentora "Só que ele encolhe: cada volta dura uma semana."
@@ -55,7 +55,7 @@ label st_02_reuniao_ciclo:
     hide st_techlead
     hide st_mobile
     hide st_mentora
-    show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at artefato_tela
+    show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at corp_artefato zorder 45
     with dissolve
     st_mentora "Esse é o nosso quadro. São cinco colunas: descoberta, pronto para desenvolver, fazendo, revisão e pronto."
     st_mentora "Repara na coluna Fazendo, que ela tem limite: no máximo duas tarefas por pessoa. Se quiser puxar a terceira, antes termina uma ou pede ajuda."
@@ -70,7 +70,7 @@ label st_02_reuniao_ciclo:
     show st_mentora neutral at st_lugar("quadro")
     show st_techlead sentado at st_lugar("sentado")
     with dissolve
-    $ cam25_foco(0.74, 0.34, 1.08, t=2.0)
+    $ cam25_foco(0.50, 0.53, 1.05, t=2.0)
     st_techlead "Deixa eu pôr o pé no freio um instante. Startup tem fama de pular etapa: especificação ninguém faz, e o teste fica pra depois."
     st_techlead "Veja bem, restaurante pequeno também lava panela. Tem menos panela, mas lava."
     st_techlead "MVP não é desculpa pra pular etapa. A gente faz todas, só que menores."
@@ -86,14 +86,14 @@ label st_02_reuniao_ciclo:
 
     show st_qualidade neutral at st_lugar("mesa") behind st_techlead
     with dissolve
-    $ cam25_foco(0.68, 0.34, 1.10, t=1.8)
+    $ cam25_foco(0.50, 0.53, 1.05, t=1.8)
     st_qualidade "E o ciclo só termina quando a gente mede."
     st_qualidade "Lançou? Tá, mas o estudante voltou a usar? Ele confiou no total? Se a gente não sabe responder, só publicou e não aprendeu nada."
     $ advance_minutes(20)
 
     # Decisão pedagógica: o que é MVP
     show st_mentora neutral at st_lugar("quadro")
-    $ cam25_foco(0.28, 0.36, 1.10, t=2.2)
+    $ cam25_foco(0.28, 0.53, 1.05, t=2.2)
     st_mentora "Aqui todo mundo fala MVP o tempo todo. Quero saber o que você entende por isso."
 
     $ cam25_sai(1.0)
@@ -151,7 +151,7 @@ label st_02_reuniao_ciclo:
     hide st_mentora
     with dissolve
     $ advance_minutes(30)
-    $ cam25_foco(0.51, 0.36, 1.20, t=3.0)
+    $ cam25_foco(0.51, 0.54, 1.20, t=3.0)
     "{i}Meio-dia. Tainá apaga o quadro, mas deixa as seis palavras em círculo no canto.{/i}"
     "{i}Você sai do aquário pensando que pequeno e malfeito não são a mesma coisa. E que alguém, em algum ônibus, está lançando um gasto agora sem saber se o total vai bater.{/i}"
     $ cam25_sai()

@@ -317,12 +317,13 @@ init 5 python:
                           "varal_impressao": (140, 95), "campus_suporte_fotos": (140, 95),
                           "cine_cartao_programa": (240, 110)}
     # (x do centro, y do pé, escala; na mesa, também a altura do objeto deitado, em fração) sobre a imagem do quarto em 1920x1080, manhã e noite.
-    # Mesa: ao lado do travesseiro, criado-mudo e colcha, longe de quem fica em pé no centro.
+    # Mesa: ao lado do travesseiro, criado-mudo e colcha. Na cama, sempre à esquerda de x = 836: a camada
+    # do quarto fica por cima das pessoas, e alguém pode parar em qualquer ponto dali até a escrivaninha.
     # Parede: o canto direito do mural é da foto do epílogo. Na escrivaninha, a cadeira e o notebook tomam o lugar.
     # Cavalete em pé: guarda a vaga de parede, mas é desenhado apoiado na escrivaninha.
     FAVORES_QUARTO_FIXO = {"campus_suporte_fotos": (1300, 578, 0.55)}
     FAVORES_QUARTO_SLOTS = {
-        "mesa": [(785, 655, 0.55, 0.42), (292, 670, 0.38, 0.26), (715, 712, 0.5, 0.42)],
+        "mesa": [(716, 656, 0.42, 0.34), (292, 670, 0.38, 0.26), (796, 660, 0.42, 0.34)],
         "parede": [(225, 355, 1.0), (1650, 205, 1.0), (405, 355, 1.0), (1630, 430, 1.0)],
     }
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.
