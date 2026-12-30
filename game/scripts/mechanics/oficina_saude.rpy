@@ -84,38 +84,27 @@ screen sa_oficina_cadastro_tela(em_cena=False):
     frame:
         style "nb_painel"
         xalign 0.5 yalign 0.5
-        xsize 1840 ysize 1000
+        xsize 1840 ysize 1010
         padding (32, 24)
         vbox:
             spacing 14
             hbox:
-                spacing 24
-                vbox:
-                    xsize 1100
-                    use produto_assinatura("saude", _("Bancada de cadastro"), tam)
-                textbutton _("Revisar entrega"):
-                    style "nb_botao"
-                    text_size tam
-                    action Show("projeto_painel", rota="saude", publicar=True)
-                    id "sa_cadastro_entrega"
-                textbutton _("Ideias da aula"):
-                    style "nb_botao"
-                    text_size 24
-                    id "sa_cadastro_universidade"
-                    action Show("universidade_apoio", rota="saude")
-            text (__(NOME_INSTITUTO_SAUDE) + _(" / revisão ") + str(sa_cadastro_revisao) + _(" / amostras fictícias · nenhuma ficha de produção")) style "nb_dica"
+                xfill True
+                text _("Bancada de cadastro") style "nb_titulo"
+                text (__(NOME_INSTITUTO_SAUDE) + _(" / revisão ") + str(sa_cadastro_revisao) + _(" / amostras fictícias · nenhuma ficha de produção")) style "nb_dica" size (tam - 6) align (1.0, 0.5)
+            use painel_passos([_("Ver o que a ordem atual grava"), _("Trocar a ordem"), _("Repetir os cinco casos")], sa_cadastro_passo(), tam - 2)
             hbox:
                 spacing 24
                 frame:
                     style "nb_cartao"
                     xsize 460
-                    ysize 640
+                    ysize 675
                     padding (20, 18)
                     viewport:
                         id "sa_cadastro_rolagem"
                         style_prefix "nb"
                         xfill True
-                        ysize 604
+                        ysize 639
                         mousewheel True
                         draggable True
                         arrowkeys True
@@ -142,6 +131,8 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                                     text_size tam
                                     xfill True
                                     sensitive sa_cadastro_selecionado is not None
+                                    # O papel encosta quando a ordem muda mesmo. O som não diz se ficou certa.
+                                    activate_sound (RW_AUDIO_ASSETS["sfx"]["card_place"] if sa_cadastro_selecionado != passo else None)
                                     action Function(ui_manter_tela, sa_cadastro_posicionar, posicao)
                                     id ("sa_cadastro_posicao_" + str(posicao))
                             text _("Mudar a ordem limpa os testes anteriores. Cada caso começa com as fichas intactas.") style "nb_dica" size tam
@@ -159,12 +150,12 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                 frame:
                     style "byebyefumo_documento"
                     xsize 500
-                    ysize 640
+                    ysize 675
                     padding (24, 22)
                     viewport:
                         id "sa_cadastro_ficha_rolagem"
                         style_prefix "nb"
-                        ysize 596
+                        ysize 631
                         xfill True
                         mousewheel True
                         draggable True
@@ -175,6 +166,7 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                         vbox:
                             xsize 425
                             spacing 14
+                            use produto_assinatura("saude", _("Cópia de teste"), tam)
                             text _("Ficha da tentativa") style "byebyefumo_titulo" size (tam + 4)
                             text SA_CADASTRO_CASOS[caso] style "byebyefumo_texto" size tam bold True
                             for campo, titulo in (("nome", _("Nome")), ("documento", _("Documento de demonstração")), ("nascimento", _("Data de nascimento")), ("mae", _("Nome da mãe"))):
@@ -190,12 +182,12 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                 frame:
                     style "byebyefumo_documento"
                     xsize 768
-                    ysize 640
+                    ysize 675
                     padding (26, 22)
                     viewport:
                         id "sa_cadastro_resultado_rolagem"
                         style_prefix "nb"
-                        ysize 596
+                        ysize 631
                         xfill True
                         mousewheel True
                         draggable True
@@ -207,6 +199,13 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                             xsize 690
                             spacing 16
                             text _("Rastro do ensaio") style "byebyefumo_titulo" size (tam + 4)
+                            $ aviso = sa_cadastro_aviso()
+                            if aviso:
+                                frame:
+                                    background pal_caixa("#fdf3d8", barra="#8a5a00")
+                                    padding (26, 14, 16, 14)
+                                    xfill True
+                                    text aviso id "sa_cadastro_aviso" style "byebyefumo_texto" size tam
                             if atual:
                                 text SA_CADASTRO_SITUACOES[relatorio["resultado"]] style "byebyefumo_texto" size tam bold True id "sa_cadastro_resultado"
                                 for indice, linha in enumerate(relatorio["rastro"], 1):
@@ -220,18 +219,30 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                                 text _("Execute um caso à esquerda. Aqui você confere cada etapa e as fichas que ficaram na cópia.") style "byebyefumo_texto" size tam
                                 if relatorio:
                                     text _("O resultado anterior perdeu validade após uma mudança. Execute novamente.") style "byebyefumo_meta" size tam
+            text sa_cadastro_resumo() style "nb_dica" size (tam - 6)
             hbox:
-                spacing 24
-                textbutton _("Ver uma orientação"):
-                    style "nb_botao"
+                xfill True
+                hbox:
+                    spacing 14
+                    textbutton _("Guardar e continuar"):
+                        style "painel_botao"
+                        text_size tam
+                        action fechar
+                        id "sa_cadastro_continuar"
+                    textbutton _("Material de apoio"):
+                        style "painel_botao"
+                        text_size tam
+                        id "sa_cadastro_universidade"
+                        action Show("universidade_apoio", rota="saude")
+                    textbutton _("Ver uma orientação"):
+                        style "painel_botao"
+                        text_size tam
+                        id "sa_cadastro_resolver"
+                        alt _("Explica uma solução possível sem mudar seu ensaio.")
+                        action [Function(aprendizagem_orientar, "oficina_saude_cadastro"), Show("aprendizagem_oficina_orientacao", rota="saude", em_cena=em_cena)]
+                textbutton _("Revisar entrega"):
+                    style "painel_botao"
                     text_size tam
-                    id "sa_cadastro_resolver"
-                    alt _("Explica uma solução possível sem mudar seu ensaio.")
-                    action [Function(aprendizagem_orientar, "oficina_saude_cadastro"), Show("aprendizagem_oficina_orientacao", rota="saude", em_cena=em_cena)]
-                text sa_cadastro_resumo() style "nb_dica" size (tam - 4) xsize 780
-                textbutton _("Guardar e continuar"):
-                    style "nb_botao"
-                    text_size tam
-                    xsize 530
-                    action fechar
-                    id "sa_cadastro_continuar"
+                    xalign 1.0
+                    action Show("projeto_painel", rota="saude", publicar=True)
+                    id "sa_cadastro_entrega"
