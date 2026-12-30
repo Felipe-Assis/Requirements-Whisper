@@ -112,19 +112,30 @@ testsuite pausas_conversa:
         advance until screen "pausa_conversa"
         assert not screen "say"
         pause 2.2
-        assert eval rw_audio_music_gain == 0.0
+        assert eval rw_pc.volume("music") == 0.0
         assert eval (rw_pc.volume("rw_ambience") == 0.0) == (rota == "corporativo")
         assert eval rw_pausa == (rota == "corporativo")
         screenshot rw_insp.cap(foto)
+        # Salvar, seguir e carregar no meio da pausa: o silêncio é o mesmo.
+        run FileSave("rw_pausa", confirm=False)
+        advance until eval rw_pc.fala(depois)
+        pause 0.8
+        assert eval rw_pc.volume("music") > 0
+        run FileLoad("rw_pausa", confirm=False)
+        pause until screen "pausa_conversa" timeout 10
+        pause 1.0
+        assert eval rw_pc.volume("music") == 0.0
+        assert eval (rw_pc.volume("rw_ambience") == 0.0) == (rota == "corporativo")
+        run FileDelete("rw_pausa", confirm=False)
         advance until eval rw_pc.fala(depois)
         assert eval rw_audio_music_gain == rw_pc_ganho
         assert eval not rw_pausa
         assert not screen "pausa_conversa"
         pause 0.8
-        assert eval rw_pc.volume("rw_ambience") > 0
+        assert eval rw_pc.volume("rw_ambience") > 0 and rw_pc.volume("music") > 0
 
     testcase jorge:
-        $ rw_pc.cena("corporativo", 5)
+        $ rw_pc.cena("corporativo", 4)
         run Jump("co_14_comemoracao")
         advance until screen "choice"
         click "com o bolo"

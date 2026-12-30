@@ -1,5 +1,6 @@
 # A última imagem da semana (P10 e P16): um objeto na frente do lugar desfocado, com uma pergunta em aberto.
-# Só entra o que a história já contou. A frase do cartão diz o mesmo para quem usa leitor de tela.
+# Só entra o que a história já contou. O leitor de tela lê o texto de cada peça; nas imagens prontas, o alt,
+# que fica na Image porque o Transform o perde ao ser duplicado.
 #     show ultima_imagem st_3
 init python:
     ULTIMAS = {
@@ -130,13 +131,15 @@ init python:
             return [(_ultima_papel(__("Registros do servidor"), [(__("19h40 · Lanche"), __("R$ 7,00")), (__("19h40"), "")], w=760, h=590, passo=120), 940, 325),
                     (_ultima_caneca(420), 1060, 470)]
         if nome == "st_4":
-            return [(Transform("images/artifacts/st_painel_metricas.png", xysize=(1100, 590), fit="contain"), 960, 325)]
+            return [(Transform(Image("images/artifacts/st_painel_metricas.png", alt=__("Painel do GranaGo: 1.000 cadastros e 22% de retenção em 30 dias.")),
+                xysize=(1100, 590), fit="contain"), 960, 325)]
         if nome == "st_6":
             return [(_ultima_quadro(tam), 960, 325)]
         if nome == "st_7":
             return [(_ultima_loja(tam), 960, 325)]
         if nome == "co_1":
-            return [(Transform("images/artifacts/co_sgc_legado.png", xysize=(1100, 590), fit="contain"), 960, 325)]
+            return [(Transform(Image("images/artifacts/co_sgc_legado.png", alt=__("Tela do SGC: chamado 48213, Resolvido, com a solução em branco.")),
+                xysize=(1100, 590), fit="contain"), 960, 325)]
         if nome == "co_2":
             nota = Composite((640, 590), (0, 0), letreiro_suporte("nota", 640, 590), *[p for i, t in enumerate((
                     _("Manhã: com o grupo de rede"), _("Tarde: em análise"), _("Outro dia: já resolvido"), _("Como resolveram?")))

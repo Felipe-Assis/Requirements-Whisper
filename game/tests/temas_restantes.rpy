@@ -610,14 +610,25 @@ testsuite temas_restantes:
         advance until screen "momento_foto"
         pause 0.4
         assert eval renpy.get_widget("momento_foto", "momento_foto_ponto") is None
+        assert eval "com os braços abaixados" in renpy.get_screen("momento_foto")._tts_all(False)
         screenshot rw_insp.cap("momento_1_mangas", maior)
         click id "momento_foto_ver"
         pause 0.3
         screenshot rw_insp.cap("momento_1_mangas_braco", maior)
         click id "momento_foto_ponto"
         pause 0.3
-        assert eval renpy.get_screen_variable("achou", screen="momento_foto") is True
+        assert eval momento_foto_braco and momento_foto_achou
         screenshot rw_insp.cap("momento_1_mangas_ponto", maior)
+        # Carregar volta à segunda foto, com o ponto já achado.
+        run FileSave("rw_blusa", confirm=False)
+        click id "momento_foto_voltar"
+        advance until screen "choice"
+        run FileLoad("rw_blusa", confirm=False)
+        pause until screen "momento_foto" timeout 10
+        assert eval momento_foto_braco and momento_foto_achou
+        assert eval renpy.get_widget("momento_foto", "momento_foto_ponto") is not None
+        assert eval momentos_vistos.count("mangas") == 1
+        run FileDelete("rw_blusa", confirm=False)
         click id "momento_foto_voltar"
         advance until screen "choice"
         if eval maior:

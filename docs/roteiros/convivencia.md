@@ -190,14 +190,14 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `momento_tres_mangas` · linha 57 | O que mudou de uma pra outra? | Resposta: joice "(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto." |
-| `momento_tres_mangas` · linha 59 | Solta aí atrás e experimenta de novo. | Resposta: joice "(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk" |
-| `momento_mudei_de_numero` · linha 128 | Espera. Você ouviu a voz dele? | Resposta: npc_roommate "Não. Ele disse que tá sem áudio. Pô, falando assim fica esquisito." |
-| `momento_mudei_de_numero` · linha 130 | Liga para ele antes, só para ter certeza | Resposta: npc_roommate "Ele pediu pra não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca." |
-| `momento_o_pudim` · linha 238 | Para dividir igual, usaria | Resposta: "Colega" "Então hoje ninguém pede sobremesa!" |
-| `momento_o_pudim` · linha 240 | Só depois que ele cobrar de quem comeu | Resposta: "Colega" "É, ele até anota de quem é o pudim. Só não usa isso na conta." |
-| `momento_a_formula` · linha 340 | Blz! Como vc descobriu? | Resposta: npc_roommate "(mensagem) somei no papel pq achei caro. O papel ganhou 😂" |
-| `momento_a_formula` · linha 342 | Valeu por devolver! Confere o mês q vem tb | Resposta: npc_roommate "(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk" |
+| `momento_tres_mangas` · linha 60 | O que mudou de uma pra outra? | Resposta: joice "(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto." |
+| `momento_tres_mangas` · linha 62 | Solta aí atrás e experimenta de novo. | Resposta: joice "(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk" |
+| `momento_mudei_de_numero` · linha 132 | Espera. Você ouviu a voz dele? | Resposta: npc_roommate "Não. Ele disse que tá sem áudio. Pô, falando assim fica esquisito." |
+| `momento_mudei_de_numero` · linha 134 | Liga para ele antes, só para ter certeza | Resposta: npc_roommate "Ele pediu pra não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca." |
+| `momento_o_pudim` · linha 242 | Para dividir igual, usaria | Resposta: "Colega" "Então hoje ninguém pede sobremesa!" |
+| `momento_o_pudim` · linha 244 | Só depois que ele cobrar de quem comeu | Resposta: "Colega" "É, ele até anota de quem é o pudim. Só não usa isso na conta." |
+| `momento_a_formula` · linha 344 | Blz! Como vc descobriu? | Resposta: npc_roommate "(mensagem) somei no papel pq achei caro. O papel ganhou 😂" |
+| `momento_a_formula` · linha 346 | Valeu por devolver! Confere o mês q vem tb | Resposta: npc_roommate "(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk" |
 
 </details>
 
@@ -209,35 +209,35 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 
 | Linha | Label | Condição da fonte |
 |---|---|---|
-| 16 | `` | `if mid not in store.momentos_vistos` |
-| 24 | `momentos_da_semana` | `if semana == 1 and momento_falta("mangas") and joice_conhece()` |
-| 26 | `momentos_da_semana` | `elif semana == 3 and momento_falta("pudim")` |
-| 28 | `momentos_da_semana` | `elif semana == 4 and momento_falta("formula")` |
-| 30 | `momentos_da_semana` | `elif semana == 5 and momento_falta("aviso")` |
-| 32 | `momentos_da_semana` | `elif semana == 6 and not cartaz_sopa_visto and joice_conhece()` |
-| 81 | `momento_tres_mangas` | `if braco` |
-| 101 | `momento_tres_mangas` | `if achou` |
-| 103 | `momento_tres_mangas` | `else` |
-| 115 | `momento_mudei_de_numero` | `if not momento_falta("numero")` |
-| 171 | `momento_mudei_de_numero` | `for t in (__("Oi Rafinha, é o Léo! troquei de número, salva esse aqui"), __("Bati o carro 😭 preciso de R$ 400 pro guincho AGORA"), __("Não liga q to sem áudio. Te devolvo amanhã cedo"))` |
-| 182 | `momento_mudei_de_numero` | `for cid, nome, extra in (("novo", __("Número da mensagem"), __("chegou hoje")), ("leo", __("Léo (primo)"), __("salvo há quatro anos")), ("vo", __("Vó Lúcia"), __("salva desde sempre")))` |
-| 195 | `momento_mudei_de_numero` | `if dito == "novo"` |
-| 197 | `momento_mudei_de_numero` | `elif dito == "vo"` |
-| 209 | `momento_mudei_de_numero` | `if s["vez"] < 2` |
-| 215 | `momento_mudei_de_numero` | `if pecas[0].drag_moved` |
-| 216 | `momento_mudei_de_numero` | `if lugar` |
-| 218 | `momento_mudei_de_numero` | `else` |
-| 260 | `momento_o_pudim` | `for i, (p, nome) in enumerate(PUDIM_GENTE)` |
-| 280 | `momento_o_pudim` | `if vez < 2 or s["quem"]` |
-| 307 | `momento_o_pudim` | `if vez` |
-| 309 | `momento_o_pudim` | `for p, nome in PUDIM_GENTE` |
-| 313 | `momento_o_pudim` | `else` |
-| 315 | `momento_o_pudim` | `if vez == 2` |
-| 362 | `momento_o_aviso` | `if _return == "tirinha"` |
-| 367 | `momento_o_aviso` | `else` |
-| 397 | `momento_o_aviso` | `for pid, (x, y, l, a), nome, texto in pontos` |
-| 422 | `momento_o_aviso` | `if visto` |
-| 425 | `momento_o_aviso` | `else` |
+| 19 | `` | `if mid not in store.momentos_vistos` |
+| 27 | `momentos_da_semana` | `if semana == 1 and momento_falta("mangas") and joice_conhece()` |
+| 29 | `momentos_da_semana` | `elif semana == 3 and momento_falta("pudim")` |
+| 31 | `momentos_da_semana` | `elif semana == 4 and momento_falta("formula")` |
+| 33 | `momentos_da_semana` | `elif semana == 5 and momento_falta("aviso")` |
+| 35 | `momentos_da_semana` | `elif semana == 6 and not cartaz_sopa_visto and joice_conhece()` |
+| 85 | `momento_tres_mangas` | `if braco` |
+| 105 | `momento_tres_mangas` | `if achou` |
+| 107 | `momento_tres_mangas` | `else` |
+| 119 | `momento_mudei_de_numero` | `if not momento_falta("numero")` |
+| 175 | `momento_mudei_de_numero` | `for t in (__("Oi Rafinha, é o Léo! troquei de número, salva esse aqui"), __("Bati o carro 😭 preciso de R$ 400 pro guincho AGORA"), __("Não liga q to sem áudio. Te devolvo amanhã cedo"))` |
+| 186 | `momento_mudei_de_numero` | `for cid, nome, extra in (("novo", __("Número da mensagem"), __("chegou hoje")), ("leo", __("Léo (primo)"), __("salvo há quatro anos")), ("vo", __("Vó Lúcia"), __("salva desde sempre")))` |
+| 199 | `momento_mudei_de_numero` | `if dito == "novo"` |
+| 201 | `momento_mudei_de_numero` | `elif dito == "vo"` |
+| 213 | `momento_mudei_de_numero` | `if s["vez"] < 2` |
+| 219 | `momento_mudei_de_numero` | `if pecas[0].drag_moved` |
+| 220 | `momento_mudei_de_numero` | `if lugar` |
+| 222 | `momento_mudei_de_numero` | `else` |
+| 264 | `momento_o_pudim` | `for i, (p, nome) in enumerate(PUDIM_GENTE)` |
+| 284 | `momento_o_pudim` | `if vez < 2 or s["quem"]` |
+| 311 | `momento_o_pudim` | `if vez` |
+| 313 | `momento_o_pudim` | `for p, nome in PUDIM_GENTE` |
+| 317 | `momento_o_pudim` | `else` |
+| 319 | `momento_o_pudim` | `if vez == 2` |
+| 366 | `momento_o_aviso` | `if _return == "tirinha"` |
+| 371 | `momento_o_aviso` | `else` |
+| 401 | `momento_o_aviso` | `for pid, (x, y, l, a), nome, texto in pontos` |
+| 426 | `momento_o_aviso` | `if visto` |
+| 429 | `momento_o_aviso` | `else` |
 
 </details>
 
@@ -249,20 +249,20 @@ Comandos literais identificam a composição prevista. Expressões, figurinos, c
 
 | Linha | Recurso ou chamada |
 |---|---|
-| 44 | `scene bg quarto_noite` |
-| 48 | `show joice portrait at retrato_remoto` |
-| 64 | `scene black` |
-| 119 | `scene bg quarto_noite` |
-| 120 | `show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)` |
-| 137 | `show npc_roommate celular at planos_pessoa(1180, 1180, 0.76)` |
-| 144 | `show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)` |
-| 226 | `scene bg bandejao_universitario_tarde_ocupado` |
-| 244 | `scene black` |
-| 330 | `scene bg quarto_noite` |
-| 334 | `show npc_roommate portrait at retrato_remoto` |
-| 345 | `scene black` |
-| 355 | `scene bg campus_sala_dia` |
-| 373 | `scene black` |
+| 47 | `scene bg quarto_noite` |
+| 51 | `show joice portrait at retrato_remoto` |
+| 67 | `scene black` |
+| 123 | `scene bg quarto_noite` |
+| 124 | `show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)` |
+| 141 | `show npc_roommate celular at planos_pessoa(1180, 1180, 0.76)` |
+| 148 | `show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)` |
+| 230 | `scene bg bandejao_universitario_tarde_ocupado` |
+| 248 | `scene black` |
+| 334 | `scene bg quarto_noite` |
+| 338 | `show npc_roommate portrait at retrato_remoto` |
+| 349 | `scene black` |
+| 359 | `scene bg campus_sala_dia` |
+| 377 | `scene black` |
 
 </details>
 
@@ -274,17 +274,17 @@ Estas chamadas indicam telas e interações cujas escolhas são definidas fora d
 
 | Linha | Label de origem | Chamada |
 |---|---|---|
-| 25 | `momentos_da_semana` | `call momento_tres_mangas from _momento_tres_mangas` |
-| 27 | `momentos_da_semana` | `call momento_o_pudim from _momento_o_pudim` |
-| 29 | `momentos_da_semana` | `call momento_a_formula from _momento_a_formula` |
-| 31 | `momentos_da_semana` | `call momento_o_aviso from _momento_o_aviso` |
-| 33 | `momentos_da_semana` | `call cartaz_sopa from _cartaz_sopa` |
-| 47 | `momento_tres_mangas` | `call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem` |
-| 53 | `momento_tres_mangas` | `call screen momento_foto` |
-| 135 | `momento_mudei_de_numero` | `call screen momento_contatos` |
-| 232 | `momento_o_pudim` | `call screen momento_pudim_mesa` |
-| 333 | `momento_a_formula` | `call mensagem_recebida_entrada("npc_roommate") from _momento_formula_mensagem` |
-| 360 | `momento_o_aviso` | `call screen momento_aviso_papel` |
+| 28 | `momentos_da_semana` | `call momento_tres_mangas from _momento_tres_mangas` |
+| 30 | `momentos_da_semana` | `call momento_o_pudim from _momento_o_pudim` |
+| 32 | `momentos_da_semana` | `call momento_a_formula from _momento_a_formula` |
+| 34 | `momentos_da_semana` | `call momento_o_aviso from _momento_o_aviso` |
+| 36 | `momentos_da_semana` | `call cartaz_sopa from _cartaz_sopa` |
+| 50 | `momento_tres_mangas` | `call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem` |
+| 56 | `momento_tres_mangas` | `call screen momento_foto` |
+| 139 | `momento_mudei_de_numero` | `call screen momento_contatos` |
+| 236 | `momento_o_pudim` | `call screen momento_pudim_mesa` |
+| 337 | `momento_a_formula` | `call mensagem_recebida_entrada("npc_roommate") from _momento_formula_mensagem` |
+| 364 | `momento_o_aviso` | `call screen momento_aviso_papel` |
 
 </details>
 

@@ -117,7 +117,7 @@ testsuite cenas_cafes:
         click id "cena_olhar_seguir"
         advance until screen "choice"
         click "Sentar com Joseph"
-        advance until "padrão de arquitetura"
+        advance until "E aí, gostando do projeto?"
         pause 1.8
         $ me_foto("refeitorio-2")
         advance until screen "choice"
@@ -172,7 +172,7 @@ testsuite cenas_cafes_antes:
         pause until "Sem pressa"
         pause 0.4
         $ me_foto("refeitorio-1")
-        advance until "padrão de arquitetura"
+        advance until "E aí, gostando do projeto?"
         pause 0.4
         $ me_foto("refeitorio-2")
         advance until "Desculpa me meter, gente"

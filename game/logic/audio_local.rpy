@@ -679,7 +679,7 @@ init 20 python:
         speaking = (renpy.music.get_pos(channel="voice") is not None
                     and all(_preferences.get_volume(m) > 0 and not _preferences.get_mute(m)
                             for m in ("voice", "main")))
-        gain = getattr(store, "rw_audio_music_gain", .55)
+        gain = 0 if getattr(store, "rw_pausa_musica", False) else getattr(store, "rw_audio_music_gain", .55)  # pausa_de_conversa.rpy
         parado = getattr(store, "rw_pausa", False)  # pausa_dramatica.rpy
         mix = (speaking, gain, parado)
         if mix == _rw_audio_mix:

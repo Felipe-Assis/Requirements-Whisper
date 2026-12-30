@@ -174,7 +174,7 @@ label co_16b_chamado:
     $ cam25_sai(1.0)
     co_dev "E a ligação do Edson falso, quem foi que atendeu?"
     $ rw_pausa_comeca()
-    call pausa_de_conversa("nada") from _co_16b_pausa
+    call pausa_de_conversa from _co_16b_pausa
     $ rw_pausa_termina()
     show co_supervisora neutral at corp_ponta(760)
     $ cam25_foco(0.40, y=0.36, z=1.20, t=2.0)

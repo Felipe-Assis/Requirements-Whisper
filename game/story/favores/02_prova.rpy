@@ -191,6 +191,8 @@ label favor_historia_prova_cena(etapa="preparar"):
 init python:
     config.tag_layer["prova_folha"] = "meio"
     FAVOR_PROVA_MESA = (((560, 660), (695, 658), (684, 720), (528, 723)), ((410, 663), (545, 661), (512, 723), (378, 726)))
+    # Com Texto maior a caixa de fala cobre a mesa: a folha fica na mão, na frente das mesas do fundo.
+    FAVOR_PROVA_MAO = (((520, 432), (694, 428), (700, 668), (526, 674)), ((336, 436), (508, 430), (514, 672), (342, 678)))
     FAVOR_PROVA_FOLHAS = {
         "branco": ("folha_prova_em_branco",),
         "entregue": ("folha_prova_respostas",),
@@ -217,7 +219,7 @@ init python:
         pecas = folha[::-1] if isinstance(folha, tuple) else (folha,)
         luz = TintMatrix("#e9bc97") if renpy.showing("bg campus_sala_noite") else None
         camadas = []
-        for c, quad in zip(pecas, FAVOR_PROVA_MESA):
+        for c, quad in zip(pecas, FAVOR_PROVA_MAO if texto_maior_ativo() else FAVOR_PROVA_MESA):
             sombra = Transform(c, xysize=(420, 580), matrixcolor=TintMatrix("#000000"), alpha=0.3)
             camadas.append(localidade_material_projetado(sombra, tuple((x + 5, y + 4) for x, y in quad), (1920, 1080)))
             camadas.append(localidade_material_projetado(Transform(c, xysize=(420, 580), matrixcolor=luz), quad, (1920, 1080)))

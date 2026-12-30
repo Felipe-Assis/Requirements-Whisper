@@ -60,7 +60,7 @@ label rw_joice_celular:
     "Depois do contato."
     # De novo, na mesma partida: não acontece nada.
     call expression "joice_cel_" + rw_jc["id"] from _rw_joice_celular_2
-    "Segunda! É a"
+    "Segunda vez."
     return
 
 testsuite joice_celular:
@@ -104,7 +104,7 @@ testsuite joice_celular:
         assert eval joice_celular == {rw_jc["id"]: True} and rw_jc_avaliacao() == rw_jc["antes"]
         assert eval not renpy.showing("joice") and not cam_ativo and not renpy.get_screen("chamada_recebida_aviso")
         advance
-        assert "Segunda! É a"
+        assert "Segunda vez."
 
     testcase joice_desconhecida_nao_escreve:
         $ joice_conhecida, joice_celular = False, {}

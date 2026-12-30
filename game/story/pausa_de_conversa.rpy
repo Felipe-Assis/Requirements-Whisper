@@ -1,31 +1,21 @@
 # pausa_de_conversa.rpy
 # A caixa de fala some e quem fala fica em silêncio até o próximo toque. O sinal de continuar
 # aparece desde o começo, e a pausa segue o avanço automático e o pular: ela nunca prende.
-# A câmera e as poses são da cena. som="sala" tira só a música; som="nada" tira também o ambiente.
+# A câmera e as poses são da cena. som="sala" tira só a música. Para tirar também o ambiente, a cena
+# põe rw_pausa_comeca() e rw_pausa_termina() em volta da pausa.
+
+# A mixagem lê este valor (rw_audio_volumes). Por ficar na partida, a música segue calada ao carregar no meio.
+default rw_pausa_musica = False
 
 label pausa_de_conversa(som=None):
-    $ renpy.dynamic("pausa_musica")
-    $ pausa_musica = rw_audio_music_gain
     window hide
-    if som:
-        $ pausa_som(0.0, som == "nada")
+    $ rw_pausa_musica = som == "sala"
     show screen pausa_conversa
     $ renpy.pause()
     hide screen pausa_conversa
-    if som:
-        $ pausa_som(pausa_musica, False)
+    $ rw_pausa_musica = False
     window auto
     return
-
-init python:
-    def pausa_som(musica, calar_sala):
-        # O volume da mixagem, e não o das Preferências. rw_audio_volumes repõe a sala no
-        # volume de sempre quando a música muda; por isso a sala é calada depois dele.
-        store.rw_audio_music_gain = musica
-        rw_audio_volumes()
-        if calar_sala:
-            for canal in ("music", "rw_music_tail", "rw_ambience", "rw_atmosphere"):
-                renpy.music.set_volume(0.0, delay=0.15, channel=canal)
 
 transform pausa_sinal:
     alpha 1.0

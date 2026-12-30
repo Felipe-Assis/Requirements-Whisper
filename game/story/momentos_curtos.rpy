@@ -7,6 +7,9 @@
 
 default momentos_vistos = []
 default momento_pudim = {}
+# A foto da blusa que está aberta e se o ponto já foi achado.
+default momento_foto_braco = False
+default momento_foto_achou = False
 
 init python:
     def momento_falta(mid):
@@ -69,8 +72,9 @@ label momento_tres_mangas:
 screen momento_foto():
     modal True
     zorder 125
-    default braco = False
-    default achou = False
+    # Sem isto, carregar no meio voltaria à primeira foto.
+    on "show" action Function(renpy.retain_after_load)
+    $ braco, achou = momento_foto_braco, momento_foto_achou
     $ tam = 34 if texto_maior_ativo() else 28
     add Solid("#0a0e12e6")
     fixed:
@@ -87,7 +91,7 @@ screen momento_foto():
                 background Transform("images/momentos/blusa_ponto.png", alpha=(1.0 if achou else 0.8))
                 hover_background "images/momentos/blusa_ponto_foco.png"
                 alt __("Onde a blusa puxa")
-                action SetScreenVariable("achou", True)
+                action SetVariable("momento_foto_achou", True)
     vbox:
         pos (1320, 150)
         xsize 520
@@ -97,7 +101,7 @@ screen momento_foto():
             style "co_porta_botao"
             text_size tam
             default_focus 10
-            action [ToggleScreenVariable("braco"), SetScreenVariable("achou", False)]
+            action [ToggleVariable("momento_foto_braco"), SetVariable("momento_foto_achou", False)]
         if achou:
             text __("O lençol não estica. Quando o braço sobe, ele puxa as costas inteiras, e o ponto solta aqui.") style "co_porta_texto" size (tam + 2)
         else:

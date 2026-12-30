@@ -117,15 +117,15 @@ Este índice permite localizar as ramificações condicionais além dos menus. A
 | 164 | `favor_historia_prova_cena` | `else` |
 | 175 | `favor_historia_prova_cena` | `if favor_historia_valor("prova", "resposta_1") == "registro_verificacao"` |
 | 177 | `favor_historia_prova_cena` | `else` |
-| 204 | `favor_historia_prova_cena` | `if momento == "devolvida"` |
-| 207 | `favor_historia_prova_cena` | `if not all(renpy.loadable(c) for c in caminhos)` |
-| 214 | `favor_historia_prova_cena` | `if folha is None` |
-| 220 | `favor_historia_prova_cena` | `for c, quad in zip(pecas, FAVOR_PROVA_MESA)` |
-| 240 | `favor_historia_prova_cena` | `if solucao == "registro_verificacao"` |
-| 242 | `favor_historia_prova_cena` | `elif solucao == "ambiguidade"` |
-| 244 | `favor_historia_prova_cena` | `else` |
-| 247 | `favor_historia_prova_cena` | `if mesa` |
-| 249 | `favor_historia_prova_cena` | `else` |
+| 206 | `favor_historia_prova_cena` | `if momento == "devolvida"` |
+| 209 | `favor_historia_prova_cena` | `if not all(renpy.loadable(c) for c in caminhos)` |
+| 216 | `favor_historia_prova_cena` | `if folha is None` |
+| 222 | `favor_historia_prova_cena` | `for c, quad in zip(pecas, FAVOR_PROVA_MAO if texto_maior_ativo() else FAVOR_PROVA_MESA)` |
+| 242 | `favor_historia_prova_cena` | `if solucao == "registro_verificacao"` |
+| 244 | `favor_historia_prova_cena` | `elif solucao == "ambiguidade"` |
+| 246 | `favor_historia_prova_cena` | `else` |
+| 249 | `favor_historia_prova_cena` | `if mesa` |
+| 251 | `favor_historia_prova_cena` | `else` |
 
 </details>
 
