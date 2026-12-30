@@ -1,5 +1,7 @@
 # Operações
 
+2026-12-29 21:38 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | 1d9b2919 | Main local, sem push: página do que falta aprovar, mapa dos esboços por frente e registro do defeito de encaixe dos personagens (D13).
+2026-12-29 21:38 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | b7bd07bf | Main local, sem push: mensagens do dono conferidas contra as decisões e o plano, com as correções.
 2026-12-29 21:21 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | c2bd4961 | Main local, sem push: andamento da onda 0 e aprendizados sobre pasta de trabalho enxuta e retomada depois de queda de luz.
 2026-12-29 20:02 -03 | Claude Code (coordenação) e frente 0C | GPT-6.3-Astra High; capturas conferidas pela coordenação | — | f2bf37f3, 16a73e38 | Main local, sem push: primeira junção da evolução: botões do quadro de planejamento dentro do painel (D3) e orientação do Compasso sem prazo inexistente (D9). 167/167 casos e lint limpo na branch.
 2026-12-29 19:54 -03 | Claude Code (coordenação) | Claude Opus 5.6; pareceres Claude Fable 5.2 e GPT-6.3-Astra | — | 6bd50858 | Main local, sem push: pareceres, decisões na ausência do dono e lotes das ondas 1 a 4.
