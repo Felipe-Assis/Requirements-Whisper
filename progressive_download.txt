@@ -4,6 +4,7 @@
 #
 # +/- type path
 - image game/gui/**
+- image game/images/characters/**
 - image game/images/movimento/**
 - image game/images/evolucao/portfolio/atelie/**
 + image game/**
