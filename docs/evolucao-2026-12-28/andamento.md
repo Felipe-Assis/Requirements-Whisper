@@ -44,7 +44,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| M01 | Oito cenas vivas | Sendo feito | na fila da 1A |
+| M01 | Oito cenas vivas | Pendente | na fila da 1A, depois das chegadas |
 | M02 | Seis chegadas | Sendo feito | Mercado pronto na cópia; Torre, Saúde e Cineclube em andamento; Café e Copa da Torre na fila |
 | M03 | Doze momentos da história | Pendente | 1A |
 | M04 | Próximos lugares | Pendente | 1A |
