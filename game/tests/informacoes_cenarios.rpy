@@ -192,8 +192,8 @@ testsuite informacoes_cenarios:
         $ rw_fh_piloto.desligar()
         assert not eval renpy.showing("mostra_cartoes")
         run Jump("rw_mostra_continuidade")
-        # Quem não quis guardar os cartões ouve "Guardei os três cartões".
-        advance until "os três cartões"
+        # Quem não quis guardar os cartões ouve "Os três cartões ficaram comigo".
+        advance until "Os três cartões ficaram"
         assert eval renpy.showing("mostra_cartoes")
         screenshot rw_insp.cap("mostra_continuidade_" + str(variante), maior)
         $ rw_fh_piloto.ligar(variante)

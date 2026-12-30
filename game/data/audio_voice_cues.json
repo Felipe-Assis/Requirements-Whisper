@@ -127,21 +127,21 @@
   },
   {
     "character": "joice",
-    "text": "Vou pensar e dormir antes de desmanchar. Hoje estou defendendo essa linha como se ela pagasse aluguel.",
+    "text": "Vou pensar e dormir antes de desmanchar qualquer coisa. Hoje eu tô defendendo essa linha como se ela pagasse aluguel!",
     "reaction": "risadinha",
     "reason": "Direção: autocrítica com a linha que pagaria aluguel.",
     "source": "game/story/favores/03_concurso_joice.rpy:77"
   },
   {
     "character": "joice",
-    "text": "Passei a semana tirando excesso e vim vestida de sobra.",
+    "text": "Passei a semana inteira tirando excesso e olha eu aqui, vestida de sobra!",
     "reaction": "risada_curta",
     "reason": "Direção: humor sobre tirar excesso e vir vestida de sobra.",
     "source": "game/story/favores/03_concurso_joice.rpy:115"
   },
   {
     "character": "joice",
-    "text": "Era justamente o que tirei para conseguir terminar. Estou um pouco frustrada. Ainda gosto dela.",
+    "text": "Variedade foi justo o que eu tirei pra conseguir terminar. Fiquei um pouco frustrada. Mas eu ainda gosto dela.",
     "reaction": "suspiro",
     "reason": "Direção: frustração declarada após não ganhar; tomada serena, sem dramatização.",
     "source": "game/story/favores/03_concurso_joice.rpy:131"
@@ -176,7 +176,7 @@
   },
   {
     "character": "favor_helena",
-    "text": "[player_name], que bom que você passou. Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe.",
+    "text": "Que bom que você passou! Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe.",
     "reaction": "risadinha",
     "reason": "Direção: caixa desmente o tamanho pequeno da atividade.",
     "source": "game/story/favores/01_mostra.rpy:23"
@@ -358,14 +358,14 @@
   },
   {
     "character": "npc_roommate",
-    "text": "Fechado. Não vou guardar prato como se você tivesse confirmado.",
+    "text": "Fechado! Mas prato eu não guardo, hein? Depois não vem chorar.",
     "reaction": "concordancia_aham",
     "reason": "Acolhe a recusa do convite sem reservar prato; assentimento ao limite do jogador, não confirmação de presença no jantar.",
     "source": "game/story/favores/05_jantar.rpy:83"
   },
   {
     "character": "favor_helena",
-    "text": "Entendi para que serve. Agora fiquei esperando você mostrar a etiqueta.",
+    "text": "Entendi pra que serve, e agora tô esperando você me mostrar a etiqueta.",
     "reaction": "percepcao",
     "reason": "Ao ouvir o ensaio, passa a entender a utilidade do objeto, mas ainda espera ver a etiqueta.",
     "source": "game/story/favores/01_mostra.rpy:43"
@@ -680,7 +680,7 @@
   },
   {
     "character": "favor_nina",
-    "text": "Combinado. Me pergunta quando não entender. Minha careta também pode ser fome.",
+    "text": "Combinado. E se não entender, me pergunta, que a minha careta também pode ser fome.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o formato de observação escolhido, sem transformar careta em diagnóstico.",
     "source": "game/story/favores/03_concurso_joice.rpy:74"
@@ -701,7 +701,7 @@
   },
   {
     "character": "joice",
-    "text": "Combinado. Vou lembrar das nossas voltas mesmo sem as fotos.",
+    "text": "Combinado. Eu vou lembrar das nossas voltas mesmo sem as fotos.",
     "reaction": "concordancia_aham",
     "reason": "Aceita descartar as imagens sem apagar o valor do passeio.",
     "source": "game/story/favores/08_campus_avesso.rpy:150"
@@ -1441,7 +1441,7 @@
   },
   {
     "character": "favor_lia",
-    "text": "O macarrão ficou para outro dia. Dessa vez eu não perdi a conversa.",
+    "text": "O macarrão ficou pra outro dia, mas pelo menos eu não perdi a conversa.",
     "reaction": "risadinha",
     "reason": "Desta vez não perdeu a conversa.",
     "source": "game/story/favores/05_jantar.rpy:220",
@@ -1449,7 +1449,7 @@
   },
   {
     "character": "joice",
-    "text": "Obrigada por combinar o café quando a chuva apertou. A janela resolveu fazer metade do cenário.",
+    "text": "Que bom que você combinou o café quando a chuva apertou. Essa janela já é metade do cenário!",
     "reaction": "risadinha",
     "reason": "A janela fez metade do cenário.",
     "source": "game/story/favores/09_foto_joice.rpy:48",

@@ -19,19 +19,19 @@ label favor_historia_prova_cena(etapa="preparar"):
         "{i}[NOME_FAVOR_HELENA], professora da sua optativa de Projeto e Sociedade, escreve o aviso da prova no quadro. A caneta falha em ‘COM CONSULTA’, e ela termina a palavra com outra cor.{/i}"
         $ campus_quadro_prova()
         $ cam25_foco(0.5, 0.2, z=1.22, t=2.2)
-        favor_helena "Chegou na hora, [player_name]. A prova são dois casos curtos. Quero entender o que vocês fariam e o que ainda precisariam perguntar. Podem trazer os próprios resumos."
+        favor_helena "Chegou na hora! A prova são dois casos curtos. Eu quero ver o que vocês fariam e o que ainda iam precisar perguntar. E podem trazer o resumo de vocês."
         call convivencia_trocar_contato("favor_helena")
-        favor_helena "A mesa é pequena, então tragam poucos papéis. E deixem o resumo em ordem, para achar as coisas na hora. A nota é só desta optativa."
+        favor_helena "Só que a mesa é pequena, então tragam pouco papel, com o resumo em ordem pra achar as coisas na hora. E a nota é só desta optativa."
         call favor_historia_convite("prova")
         if not _return:
-            favor_helena "As conversas abertas continuam abertas. Não participar não vira nota zero."
+            favor_helena "Sem problema. Quem não participa não fica com zero, e pra conversar eu continuo por aqui."
             return False
         $ campus_corte("estudo")
         show colega_optativa neutral at g1_pe(800, 0.72)
         with corte_de_plano
         $ cam25_foco(0.4, 0.3, z=1.12, t=2.6)
         "{i}Na mesa de revisão, um colega chega com a mochila ainda no ombro.{/i}"
-        favor_colega "Não consegui vir na explicação. Podemos voltar ao começo?"
+        favor_colega "Eu não consegui vir no dia da explicação. Dá pra gente voltar do começo?"
         # Do colega para os papéis na mesa, e de volta quando ele responde.
         $ cam25_foco(0.5, 0.4, z=1.14, t=1.8)
         "{i}Você abre o exemplo do guarda-chuva. Seu resumo repete ‘confirmar com a pessoa’ seis vezes, sem dizer o quê.{/i}"
@@ -42,9 +42,9 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ favor_escolher("prova", "estudo", _return)
         $ cam25_foco(0.42, 0.28, z=1.16, t=1.6, desfoque=4.0)
         if _return == "descanso":
-            favor_colega "Hoje nem eu estou entendendo a minha letra. Vamos fechar?"
+            favor_colega "Hoje nem eu tô entendendo a minha letra. Vamos fechar o caderno?"
         else:
-            favor_colega "Agora eu sei o que perguntar. Antes eu só lia ‘confirmar com a pessoa’ seis vezes."
+            favor_colega "Agora sim eu sei o que perguntar! Antes eu lia ‘confirmar com a pessoa’ seis vezes e não sabia confirmar o quê."
         $ favor_retornar("prova", "preparar")
     elif etapa == "evento":
         # Do outro lado da mesa, de pé: é ela quem recolhe a folha.
@@ -53,7 +53,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         with corte_de_plano
         $ cam25_foco(0.62, 0.25, z=1.1, t=2.4)
         "{i}É dia da prova. [NOME_FAVOR_HELENA] distribui as folhas e espera todo mundo se sentar.{/i}"
-        favor_helena "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês."
+        favor_helena "Se tiver alguma coisa mal explicada, escrevam. Eu não ganho ponto por confundir vocês!"
         call convivencia_trocar_contato("favor_helena")
         $ favor_pose("helena", "neutral", 1180, 0.74)
         # O que a pessoa fez no estudo aparece na mesa, sem mexer na nota.
@@ -67,11 +67,11 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ renpy.dynamic("fh_prova_entregue")
         $ fh_prova_entregue = False
         $ cam25_foco(0.61, 0.24, z=1.2, t=1.6)
-        favor_helena "Na primeira questão, faz no suporte o que você escreveria. Eu leio o que ficou na ficha."
+        favor_helena "Na primeira questão, em vez de descrever, você faz direto no suporte. Eu leio o que ficar na ficha."
         while not fh_prova_entregue:
             call screen prova_questao(_("Questão 1 · o que muda?"), [(_("Caso fictício"), _("Há quatro guarda-chuvas disponíveis. Uma pessoa retira um. Outra consulta o suporte. O que atualizar e como verificar?"))], [("registro_verificacao", _("Registrar, atualizar para três e comparar ficha e suporte"), _("Após a retirada, registrar três disponíveis. Outra pessoa consulta a mesma informação. Conferir a ficha contra o suporte.")), ("registro", _("Registrar a retirada e atualizar para três"), _("O número acompanha a retirada. A resposta ainda não descreve uma verificação.")), ("aparencia", _("Mudar a cor do título"), _("O título fica legível. Sem mudar o registro, ele ainda pode anunciar quatro guarda-chuvas."))], origem=_("Rascunho · pode ser revisto antes de entregar"), imagem=favor_prova_folha("branco"), solucao="registro_verificacao", mesa=True)
             if _return is False:
-                favor_helena "Guardo como rascunho. Se quiser, combine a reposição; isto ainda não é uma prova entregue."
+                favor_helena "Eu guardo como rascunho, isso ainda não conta como prova entregue. Se quiser, a gente combina a reposição."
                 $ favor_escolher("prova", "interrompida", True)
                 return False
             $ favor_escolher("prova", "resposta_1", _return)
@@ -79,7 +79,7 @@ label favor_historia_prova_cena(etapa="preparar"):
                 "Você registra três guarda-chuvas disponíveis e compara a ficha com o suporte: a próxima consulta precisa mostrar a retirada."
             call screen prova_questao(_("Questão 2 · atraso de quem?"), [(_("Enunciado"), _("Quando uma devolução for atrasada, avisar a pessoa responsável.")), (_("Esclarecimento de Helena"), _("O horário e a pessoa responsável não foram definidos. Anote a dúvida ou declare sua hipótese."))], [("ambiguidade", _("Perguntar prazo e responsável antes de definir o aviso"), _("Depois de qual prazo? Quem recebe o aviso? Confirmar essas duas informações.")), ("hipotese", _("Propor fechamento da sala, explicitamente como hipótese"), _("Suponho devolução até o fechamento e aviso a quem cuida da sala; confirmar antes de usar.")), ("regra", _("Definir aviso a quem pegou emprestado, às 18h"), _("Enviar o aviso às 18h. Esta resposta não explica de onde vieram horário e destinatário."))], origem=_("Mesmo esclarecimento para toda a turma"), imagem=favor_prova_folha("branco"), solucao="ambiguidade")
             if _return is False:
-                favor_helena "Então paramos aqui. Se quiser, combine a reposição comigo."
+                favor_helena "Tudo bem, a gente para aqui. Se quiser repor, me procura."
                 $ favor_escolher("prova", "interrompida", True)
                 return False
             $ favor_escolher("prova", "resposta_2", _return)
@@ -91,7 +91,7 @@ label favor_historia_prova_cena(etapa="preparar"):
                 "Rever as respostas":
                     pass
                 "Guardar rascunho e pedir reposição":
-                    favor_helena "Tudo bem. A gente combina outra janela. O rascunho não recebe nota de conclusão."
+                    favor_helena "Tudo bem, a gente combina outro dia. Só que rascunho não vale nota."
                     $ favor_escolher("prova", "interrompida", True)
                     return False
         $ favor_escolher("prova", "entregue", True)
@@ -100,7 +100,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         # A folha sai da sua mão com as respostas a lápis; a correção só aparece na devolutiva.
         $ cam25_sai()
         $ favor_prova_mostrar_folha("entregue")
-        favor_helena "Recebi. Vou devolver com os comentários ao lado das suas respostas."
+        favor_helena "Recebi. Eu devolvo com os comentários do lado das suas respostas."
         $ renpy.hide("prova_folha")
     elif etapa == "retorno":
         # Sentada, com as folhas na mão; sobra lugar à esquerda para a folha devolvida.
@@ -110,22 +110,22 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ cam25_foco(0.7, 0.4, z=1.12, t=2.6)
         "{i}Alguns dias depois, [NOME_FAVOR_HELENA] está com as folhas corrigidas na mão e separa a sua.{/i}"
         if biblioteca_nota:
-            favor_helena "Sua nota da biblioteca separa fonte, interpretação e pergunta. Pode ajudar a reler meus comentários; a nota da prova continua dependendo das respostas que você entregou."
+            favor_helena "Naquela sua anotação da biblioteca você separou o que é fonte, o que é interpretação e o que é pergunta. Usa ela pra reler os meus comentários. A nota da prova continua saindo só do que você entregou."
         $ g1_escurece("favor_prova")
         $ cg_mostrar("favor_prova")
         $ favor_pose("helena", "folhas_thinking", 1500, 0.5, 765)
-        favor_helena "‘Faltou contexto no enunciado.’ Essa observação é sobre meu texto, não sobre você."
+        favor_helena "Aqui eu escrevi ‘faltou contexto no enunciado’. Isso é bronca em mim, não em você. O enunciado é meu."
         call convivencia_trocar_contato("favor_helena")
         if favor_historia_valor("prova", "resposta_1") == "registro_verificacao":
-            favor_helena "Consigo repetir sua situação e comparar o resultado. Sua resposta ficou forte aqui."
+            favor_helena "Essa resposta ficou forte. Eu consigo repetir o que você fez e comparar o resultado."
         else:
-            favor_helena "Tira um guarda-chuva do desenho. Qual número a próxima pessoa encontra? E como você confere?"
+            favor_helena "Tira um guarda-chuva do desenho. Que número a próxima pessoa encontra? E como você confere?"
         if favor_historia_valor("prova", "resposta_2") == "regra":
-            favor_helena "De onde vieram as seis? Pode fazer sentido como hipótese. Faltou dizer que era uma."
+            favor_helena "E as seis da tarde, de onde saíram? Como hipótese até faz sentido, só faltou dizer que era hipótese."
         elif favor_historia_valor("prova", "resposta_2") == "hipotese":
-            favor_helena "Você mostrou um caminho e onde precisava confirmar."
+            favor_helena "Na segunda você propôs um caminho e disse o que ainda precisava confirmar. Gostei."
         else:
-            favor_helena "Sua pergunta deixou visível o que faltava."
+            favor_helena "Na segunda, a sua pergunta foi direto no que faltava."
         $ g1_escurece()
         $ cg_retirar()
         # Plano inteiro: a folha revista entra à esquerda dela.
@@ -133,7 +133,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · fica entre você e Helena; não altera a avaliação do estágio.")), (_("Anotação de Helena"), favor_prova_anotacao(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_prova_folha("devolvida"), tema="prova")
         if favor_historia_valor("prova", "nota_original", 0) >= 10:
             # Com a nota cheia não há o que completar: oferecer a revisão seria prometer uma melhora que não existe.
-            favor_helena "Nota cheia, não sobrou ponto pra completar. As duas respostas já dizem o que conferir e o que falta confirmar."
+            favor_helena "Nota cheia! Não sobrou ponto pra completar. Você já disse o que conferir e o que falta confirmar."
         else:
             menu (tipo="conversa"):
                 "Completar a resposta com verificação e pergunta explícita":
@@ -141,7 +141,7 @@ label favor_historia_prova_cena(etapa="preparar"):
                     $ fh_nota_antes = favor_historia_valor("prova", "nota_original", 0)
                     $ favor_escolher("prova", "revisao", "registro_verificacao_ambiguidade")
                     $ favor_escolher("prova", "nota_revisada", 10)
-                    favor_helena "Vou considerar esta versão. A primeira continua aqui para a gente ver o caminho."
+                    favor_helena "Essa versão eu vou considerar. E a primeira continua aqui do lado, pra gente ver por onde você passou."
                     $ favor_prova_mostrar_folha("devolvida")
                     "{i}Na folha, a revisão fica ao lado da primeira: [fh_nota_antes] de 10 de um lado, 10 de 10 do outro. Nada foi apagado.{/i}"
                     $ renpy.hide("prova_folha")
@@ -158,18 +158,18 @@ label favor_historia_prova_cena(etapa="preparar"):
         with corte_de_plano
         $ cam25_foco(0.57, 0.35, z=1.08, t=3.0)
         if favor_historia_valor("prova", "resposta_2") == "regra":
-            favor_helena "Trouxe o exemplo para conferir de onde veio aquele horário? Quem poderia confirmar?"
+            favor_helena "Trouxe o exemplo? Vamos ver de onde veio aquele horário. Quem podia confirmar isso pra gente?"
         elif favor_historia_valor("prova", "resposta_2") == "hipotese":
-            favor_helena "Vamos pegar sua hipótese do fechamento. Quem poderia confirmar?"
+            favor_helena "Vamos pegar a sua hipótese do fechamento da sala. Quem podia confirmar isso?"
         else:
-            favor_helena "Você perguntou do prazo e de quem recebe o aviso. Quem sabe responder?"
+            favor_helena "Você perguntou o prazo e quem recebe o aviso. E quem sabe responder isso?"
         menu (tipo="conversa"):
             "Quem fecha a sala no fim do dia":
-                favor_helena "Boa, [player_name]. Essa pessoa sabe a hora sem olhar a regra."
+                favor_helena "Boa! Essa pessoa sabe a hora de cor, nem precisa olhar a regra."
             "Quem recebe as devoluções":
-                favor_helena "Também. E sabe onde anota."
+                favor_helena "Também! E ainda sabe onde se anota."
             "O cartaz da porta":
-                favor_helena "O cartaz diz o que alguém decidiu um dia. Falta saber se ainda vale."
+                favor_helena "O cartaz mostra o que alguém decidiu um dia. Será que ainda vale?"
         call convivencia_trocar_contato("favor_helena")
         # Caso novo: a devolução. O que a pessoa fez na Questão 1 decide se Helena pede ou só acompanha o caminho.
         if favor_historia_valor("prova", "resposta_1") == "registro_verificacao":
@@ -179,7 +179,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ cam25_foco(0.4, 0.3, z=1.12, t=2.0)
         "{i}Vocês comparam o suporte e a ficha num balcão fictício. Helena faz o papel de quem recebe; você percebe que ainda precisa combinar onde registrar a devolução.{/i}"
         $ cam25_foco(0.57, 0.3, z=1.2, t=1.6, desfoque=4.0)
-        favor_helena "E, na próxima prova, vou pedir que alguém leia meu enunciado primeiro."
+        favor_helena "E na próxima prova eu vou pedir pra alguém ler o meu enunciado antes de vocês."
         $ cam25_sai()
         $ favor_retornar("prova", "continuidade")
     $ renpy.hide("prova_folha")

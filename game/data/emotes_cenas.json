@@ -238,7 +238,7 @@
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "constrangimento",
-   "text": "[player_name], que bom que você passou. Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe.",
+   "text": "Que bom que você passou! Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe.",
    "reason": "A caixa da atividade 'desmente' o anúncio pequeno que ela fez."
   },
   {
@@ -246,7 +246,7 @@
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "surpresa",
-   "text": "Essa pergunta não estava no ensaio. Vamos guardar.",
+   "text": "Essa não tava no ensaio! Vamos guardar essa pergunta.",
    "reason": "Pergunta do público que não estava no ensaio."
   },
   {
@@ -254,7 +254,7 @@
    "speaker": "favor_helena",
    "character": "favor_helena",
    "emote": "riso",
-   "text": "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês.",
+   "text": "Se tiver alguma coisa mal explicada, escrevam. Eu não ganho ponto por confundir vocês!",
    "reason": "Brinca que não ganha ponto por confundir a turma."
   },
   {

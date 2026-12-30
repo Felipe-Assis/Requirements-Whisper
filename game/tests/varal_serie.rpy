@@ -84,7 +84,7 @@ testsuite varal_serie:
         $ favor_concluir("varal_chuva", "montagem_confirmada")
         $ rw_pv_label, rw_pv_poi, rw_pv_etapa = "favor_historia_varal_chuva", "favor_aterro", "retorno"
         run Jump("rw_pv_chamar")
-        advance until "Fiz a troca quando a mãe da Iara chegou."
+        advance until "Quando a mãe da Iara chegou, eu fiz a troca"
         assert eval varal_periodos() == () and renpy.showing("varal_exposicao")
         advance until "Na linha do abrigo"
         assert eval varal_periodos() == ("manha", "tarde", "noite") and cg_ativa is None
