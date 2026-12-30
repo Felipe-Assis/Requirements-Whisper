@@ -39,6 +39,9 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 - [ ] **Câmera (2F), pronta em `d0f08c9b` e em revisão pelo Opus.** Guarda 12 fotos por partida, não 24: o Ren'Py não gravou JPEG em memória, e o PNG pesa mais (contingência já aprovada). Patches em `X:\dev-tmp\requirements-whisper\evolucao\provas\2f\`: papel de parede (2A), botão e tecla C na barra (2B) e marcas de privacidade nas cenas (2C, depois da 1C). GranaGo com gasto real marca `foto_restricao = "restrita"` (2D). Acabamento a corrigir: marca de escolhido sobre o texto, quadro “Tirar foto” e frase de ajuda no álbum.
 
+- [ ] **Sombra (1E) e Encaixe.** Depois de juntar o Encaixe, medir de novo os pés das poses mudadas e conferir os apoios. No terraço da Startup, na posição `roda`, o pé direito já coincide com a mesa sem a sombra: a posição é do Encaixe.
+- [ ] **Imagem lida pelo código na web.** `renpy.load_surface` recebe imagem provisória enquanto a verdadeira não baixou. Conferir `atelie.rpy`, que lê os moldes das tintas assim, no pacote web (4C).
+
 ## Chuva e horários
 
 - [ ] **1A, arte:** `bg transito_noite` é pintado com chuva e aparece em sextas secas. Fazer a versão seca.
