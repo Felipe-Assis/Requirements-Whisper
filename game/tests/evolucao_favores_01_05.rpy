@@ -246,7 +246,7 @@ testsuite evolucao_favores_01_05:
         advance until "E a divisória e os botões, fizeram as pazes?"
         advance until screen "choice"
         click "Fizeram, cada um no seu canto"
-        advance until "o que você deixou: Passe da edição da mostra"
+        advance until "continua aqui na mesa: Passe da edição da mostra"
 
     testcase feira_retorno_luminária_devolvida_risca_a_linha:
         $ rw_ef_preparar("feira", "retorno", 8, {"escolha": "luminaria"})
@@ -299,7 +299,7 @@ testsuite evolucao_favores_01_05:
         click "Agradecer e deixar com quem ofereceu"
         advance until eval rw_ef_menu_tem("Assumir a devolução da panela, se houver prazo possível")
         click "Assumir a devolução da panela, se houver prazo possível"
-        advance until "Volta limpa até a semana 5"
+        advance until "limpa de volta até a semana 5"
         assert eval favores_itens["jantar_panela_funda"]["prazo"] == 5
 
     testcase jantar_continuidade_permite_devolver_a_panela_pendente:
@@ -312,7 +312,7 @@ testsuite evolucao_favores_01_05:
         advance until "Epa, outra panela?"
         advance until eval rw_ef_menu_tem("Devolver a panela limpa agora")
         click "Devolver a panela limpa agora"
-        advance until "a minha já está em casa"
+        advance until "Com a minha em casa"
         assert eval favores_itens["jantar_panela_funda"]["estado"] == "devolvido" and favor_historia_valor("jantar", "panela") == "devolvida"
 
     testcase jantar_continuidade_pendência_pode_ficar_para_depois:

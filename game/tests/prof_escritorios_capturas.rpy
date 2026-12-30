@@ -45,7 +45,7 @@ testsuite prof_escritorios_capturas:
             advance until "Eu sou a Tainá"
             pause 2.0
             $ ev_foto("st-02-aberto-taina")
-            advance until "Prazer, Alex"
+            advance until "Prazer. Eu cuido da API"
             pause 1.2
             $ ev_foto("st-03-aberto-otavio")
             advance until "Agora me dão licença"
