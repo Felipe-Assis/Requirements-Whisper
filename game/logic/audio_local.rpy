@@ -206,6 +206,8 @@ init 20 python:
         return RW_AUDIO["voices"].get(cid, {}).get(reaction)
 
     def rw_audio_speak(cid, reaction):
+        if not persistent.rw_reacoes_curtas:
+            return False
         if not RW_AUDIO["voices"].get(cid, {}).get(reaction) or not rw_audio_allowed():
             return False
         path = rw_audio_voice_file(cid, reaction)
@@ -252,11 +254,20 @@ init 20 python:
                 return cue["character"], cue["reaction"]
         return None
 
-    def rw_audio_sfx(name):
+    def rw_audio_sfx(name, volume=.65):
         path = RW_AUDIO_ASSETS["sfx"].get(name)
         if path and rw_audio_allowed():
-            renpy.sound.play(path, relative_volume=.65)
+            renpy.sound.play(path, relative_volume=volume)
             rw_audio_log("sfx", name)
+
+    def rw_audio_chamada(teste=False):
+        """Ligação recebida: vibra sempre; toca só se a pessoa ligou o toque em Preferências."""
+        if not (teste or rw_audio_allowed()):
+            return
+        renpy.music.play(RW_AUDIO_ASSETS["sfx"]["cell_vibration"], channel="sound", loop=False)
+        if persistent.rw_toque_celular:
+            renpy.music.queue(RW_AUDIO_ASSETS["sfx"]["phone_ring_soft"], channel="sound", loop=False)
+        rw_audio_log("chamada", bool(persistent.rw_toque_celular))
 
     def rw_audio_use(action, sound):
         result = action()
@@ -680,11 +691,17 @@ init 20 python:
                     and all(_preferences.get_volume(m) > 0 and not _preferences.get_mute(m)
                             for m in ("voice", "main")))
         gain = getattr(store, "rw_audio_music_gain", .55)
-        mix = (speaking, gain)
+        parado = getattr(store, "rw_pausa", False)  # pausa_dramatica.rpy
+        mix = (speaking, gain, parado)
         if mix == _rw_audio_mix:
             return
         _rw_audio_mix = mix
         _rw_audio_duck = speaking
+        if parado:
+            rw_audio_music_volume(0, delay=.15)
+            for channel in ("rw_ambience", "rw_atmosphere"):
+                renpy.music.set_volume(0, delay=.15, channel=channel)
+            return
         rw_audio_music_volume(gain * .44 if speaking else gain, delay=.18 if speaking else .6)
         renpy.music.set_volume(.30 if speaking else .55, delay=.18 if speaking else .6, channel="rw_ambience")
         renpy.music.set_volume(.15 if speaking else .3, delay=.18 if speaking else .6, channel="rw_atmosphere")

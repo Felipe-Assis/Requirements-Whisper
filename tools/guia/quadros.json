@@ -330,6 +330,20 @@
   "fala": null,
   "cena": {}
  },
+ "atividade-salvar-1": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "atividade-salvar-2": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
  "atividade-noite-1": {
   "arquivo": "",
   "hora": "",
@@ -445,6 +459,13 @@
   },
   "percurso": "corporativo"
  },
+ "atividade-plantao-3": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
  "atividade-tapa-1": {
   "arquivo": "",
   "hora": "",
@@ -481,6 +502,27 @@
   "cena": {}
  },
  "atividade-lanterna-3": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "atividade-tintas-1": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "atividade-tintas-2": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "atividade-tintas-3": {
   "arquivo": "",
   "hora": "",
   "quem": null,
@@ -4078,6 +4120,118 @@
   },
   "percurso": "saude"
  },
+ "joice-comeco-1": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-apagao-1": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-apagao-2": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-apagao-3": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-apagao-4": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-favores-1": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-favores-2": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-favores-3": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-favores-4": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-tintas-1": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-tintas-2": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-tintas-3": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-tintas-4": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-tintas-5": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-tintas-6": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-tintas-7": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
  "joice-convite-1": {
   "arquivo": "",
   "hora": "",
@@ -4099,6 +4253,34 @@
   "fala": null,
   "cena": {}
  },
+ "joice-encontro-1": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-encontro-2": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-encontro-3": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-encontro-4": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
  "joice-namoro-1": {
   "arquivo": "",
   "hora": "",
@@ -4114,6 +4296,13 @@
   "cena": {}
  },
  "joice-namoro-3": {
+  "arquivo": "",
+  "hora": "",
+  "quem": null,
+  "fala": null,
+  "cena": {}
+ },
+ "joice-final-1": {
   "arquivo": "",
   "hora": "",
   "quem": null,

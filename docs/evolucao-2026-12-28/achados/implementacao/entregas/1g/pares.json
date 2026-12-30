@@ -1,0 +1,783 @@
+[
+  {
+    "id": "01-festa-a",
+    "titulo": "A mensagem antes da risada de Jorge · A (+3 dB)",
+    "hoje": "01-festa-hoje.ogg",
+    "proposta": "01-festa-a.ogg",
+    "arquivo": "01-festa-a.ogg",
+    "mudanca": "Aos 1 s, primeiro impulso da vibração de hoje, sem filtro. Dura 475 ms em vez de 4,43 s. Ganho de 3 dB.",
+    "segundo": 1,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/corporativo_celebracao.ogg",
+        "canal": "music",
+        "origem_s": 11,
+        "ganho_base": 0.44,
+        "ajuste": 1,
+        "ganho": 0.44,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/office_gathering.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 7,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 1,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/cell_vibration.wav",
+        "ganho": 1,
+        "evento": "Vibração atual",
+        "fim_s": 5.4301
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/cell_vibration_message.wav",
+        "segundo": 1,
+        "ganho": 0.5,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "01-festa-b",
+    "titulo": "A mensagem antes da risada de Jorge · B (+6 dB)",
+    "hoje": "01-festa-hoje.ogg",
+    "proposta": "01-festa-b.ogg",
+    "arquivo": "01-festa-b.ogg",
+    "mudanca": "Aos 1 s, primeiro impulso da vibração de hoje, sem filtro. Dura 475 ms em vez de 4,43 s. Ganho de 6 dB.",
+    "segundo": 1,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/corporativo_celebracao.ogg",
+        "canal": "music",
+        "origem_s": 11,
+        "ganho_base": 0.44,
+        "ajuste": 1,
+        "ganho": 0.44,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/office_gathering.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 7,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 1,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/cell_vibration.wav",
+        "ganho": 1,
+        "evento": "Vibração atual",
+        "fim_s": 5.4301
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/cell_vibration_message.wav",
+        "segundo": 1,
+        "ganho": 0.708,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "01-festa-c",
+    "titulo": "A mensagem antes da risada de Jorge · C (+9 dB)",
+    "hoje": "01-festa-hoje.ogg",
+    "proposta": "01-festa-c.ogg",
+    "arquivo": "01-festa-c.ogg",
+    "mudanca": "Aos 1 s, primeiro impulso da vibração de hoje, sem filtro. Dura 475 ms em vez de 4,43 s. Ganho de 9 dB.",
+    "segundo": 1,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/corporativo_celebracao.ogg",
+        "canal": "music",
+        "origem_s": 11,
+        "ganho_base": 0.44,
+        "ajuste": 1,
+        "ganho": 0.44,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/office_gathering.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 7,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 1,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/cell_vibration.wav",
+        "ganho": 1,
+        "evento": "Vibração atual",
+        "fim_s": 5.4301
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/cell_vibration_message.wav",
+        "segundo": 1,
+        "ganho": 1.0,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "02-saude-a",
+    "titulo": "A mensagem de Daiana no escritório · A (+3 dB)",
+    "hoje": "02-saude-hoje.ogg",
+    "proposta": "02-saude-a.ogg",
+    "arquivo": "02-saude-a.ogg",
+    "mudanca": "Aos 1 s, primeiro impulso da vibração de hoje, sem filtro. Dura 475 ms em vez de 4,43 s. Ganho de 3 dB.",
+    "segundo": 1,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/saude_foco.ogg",
+        "canal": "music",
+        "origem_s": 21,
+        "ganho_base": 0.4,
+        "ajuste": 1,
+        "ganho": 0.4,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/saude_escritorio.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 13,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 1,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/cell_vibration.wav",
+        "ganho": 1,
+        "evento": "Vibração atual",
+        "fim_s": 5.4301
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/cell_vibration_message.wav",
+        "segundo": 1,
+        "ganho": 0.5,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "02-saude-b",
+    "titulo": "A mensagem de Daiana no escritório · B (+6 dB)",
+    "hoje": "02-saude-hoje.ogg",
+    "proposta": "02-saude-b.ogg",
+    "arquivo": "02-saude-b.ogg",
+    "mudanca": "Aos 1 s, primeiro impulso da vibração de hoje, sem filtro. Dura 475 ms em vez de 4,43 s. Ganho de 6 dB.",
+    "segundo": 1,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/saude_foco.ogg",
+        "canal": "music",
+        "origem_s": 21,
+        "ganho_base": 0.4,
+        "ajuste": 1,
+        "ganho": 0.4,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/saude_escritorio.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 13,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 1,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/cell_vibration.wav",
+        "ganho": 1,
+        "evento": "Vibração atual",
+        "fim_s": 5.4301
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/cell_vibration_message.wav",
+        "segundo": 1,
+        "ganho": 0.708,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "02-saude-c",
+    "titulo": "A mensagem de Daiana no escritório · C (+9 dB)",
+    "hoje": "02-saude-hoje.ogg",
+    "proposta": "02-saude-c.ogg",
+    "arquivo": "02-saude-c.ogg",
+    "mudanca": "Aos 1 s, primeiro impulso da vibração de hoje, sem filtro. Dura 475 ms em vez de 4,43 s. Ganho de 9 dB.",
+    "segundo": 1,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/saude_foco.ogg",
+        "canal": "music",
+        "origem_s": 21,
+        "ganho_base": 0.4,
+        "ajuste": 1,
+        "ganho": 0.4,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/saude_escritorio.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 13,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 1,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/cell_vibration.wav",
+        "ganho": 1,
+        "evento": "Vibração atual",
+        "fim_s": 5.4301
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/cell_vibration_message.wav",
+        "segundo": 1,
+        "ganho": 1.0,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "03-candidatura-a",
+    "titulo": "Enviar a candidatura pelo notebook · A, envio",
+    "hoje": "03-candidatura-hoje.ogg",
+    "proposta": "03-candidatura-a.ogg",
+    "arquivo": "03-candidatura-a.ogg",
+    "mudanca": "A frase começa aos 0,6 s e termina aos 2,9 s. Teclado de hoje sem a espera de 861 ms, interrompido ao avançar. Confirmação de envio do celular (100 ms).",
+    "segundo": 0.6,
+    "duracao_s": 8,
+    "ganho_comum": 0.914908,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/jogador_media.ogg",
+        "canal": "music",
+        "origem_s": 6,
+        "ganho_base": 0.41,
+        "ajuste": 0.668,
+        "ganho": 0.27388,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/casa.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 12,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 2.9,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/typing_short.wav",
+        "ganho": 1,
+        "evento": "Digitação",
+        "fim_s": 7.402
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/typing_application.wav",
+        "segundo": 0.6,
+        "ganho": 1,
+        "limite": 2.3
+      },
+      {
+        "arquivo": "game/audio/local/ui/message_send.wav",
+        "segundo": 2.9,
+        "ganho": 1,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "03-candidatura-b",
+    "titulo": "Enviar a candidatura pelo notebook · B, botão",
+    "hoje": "03-candidatura-hoje.ogg",
+    "proposta": "03-candidatura-b.ogg",
+    "arquivo": "03-candidatura-b.ogg",
+    "mudanca": "A frase começa aos 0,6 s e termina aos 2,9 s. Teclado de hoje sem a espera de 861 ms, interrompido ao avançar. Confirmação dos botões do jogo (120 ms).",
+    "segundo": 0.6,
+    "duracao_s": 8,
+    "ganho_comum": 0.914908,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/jogador_media.ogg",
+        "canal": "music",
+        "origem_s": 6,
+        "ganho_base": 0.41,
+        "ajuste": 0.668,
+        "ganho": 0.27388,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/casa.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 12,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 2.9,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/typing_short.wav",
+        "ganho": 1,
+        "evento": "Digitação",
+        "fim_s": 7.402
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/typing_application.wav",
+        "segundo": 0.6,
+        "ganho": 1,
+        "limite": 2.3
+      },
+      {
+        "arquivo": "game/audio/local/ui/ui_confirm.wav",
+        "segundo": 2.9,
+        "ganho": 1,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "04-reuniao-ajuste",
+    "titulo": "Uma ou duas camadas na reunião",
+    "hoje": "04-reuniao-hoje.ogg",
+    "proposta": "04-reuniao-ajuste.ogg",
+    "arquivo": "04-reuniao-ajuste.ogg",
+    "mudanca": "Aos 1 s, sai só a camada extra de reunião. Continuam o escritório e a música da cena.",
+    "segundo": 1,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/saude_foco.ogg",
+        "canal": "music",
+        "origem_s": 8,
+        "ganho_base": 0.4,
+        "ajuste": 1,
+        "ganho": 0.4,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/saude_escritorio.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 5,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 1,
+        "canal": "sound",
+        "arquivo": "game/audio/local/ambience/cab.ogg",
+        "ganho": 1,
+        "evento": "Segunda camada de reunião",
+        "fim_s": 8.0
+      }
+    ],
+    "depois": []
+  },
+  {
+    "id": "05-granago-papel",
+    "titulo": "Desfazer a exclusão de AL-18",
+    "hoje": "05-granago-hoje.ogg",
+    "proposta": "05-granago-papel.ogg",
+    "arquivo": "05-granago-papel.ogg",
+    "mudanca": "Aos 2 s, o papel aprovado substitui o clique ao reinserir AL-18.",
+    "segundo": 2,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/startup_foco.ogg",
+        "canal": "music",
+        "origem_s": 28,
+        "ganho_base": 0.4,
+        "ajuste": 1,
+        "ganho": 0.4,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/startup.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 10,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 2,
+        "canal": "rw_ui",
+        "arquivo": "game/audio/local/ui/ui_confirm.wav",
+        "ganho": 1,
+        "evento": "Ativação padrão do botão",
+        "fim_s": 2.12
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/paper_slide.wav",
+        "segundo": 2,
+        "ganho": 1,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "06-foto-ajuste",
+    "titulo": "Ficar com a foto da equipe",
+    "hoje": "06-foto-hoje.ogg",
+    "proposta": "06-foto-ajuste.ogg",
+    "arquivo": "06-foto-ajuste.ogg",
+    "mudanca": "Aos 1,8 s, um disparo de 134 ms recortado da foto atual. Botão e conquista continuam iguais.",
+    "segundo": 1.8,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/startup_foco.ogg",
+        "canal": "music",
+        "origem_s": 35,
+        "ganho_base": 0.4,
+        "ajuste": 1,
+        "ganho": 0.4,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/startup.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 18,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 1.8,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/camera_shutter.wav",
+        "ganho": 0.65,
+        "evento": "Obturador longo",
+        "fim_s": 4.6264
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/camera_unica.wav",
+        "segundo": 1.8,
+        "ganho": 0.65,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "07-cordao-ajuste",
+    "titulo": "Testar o cordão no terraço",
+    "hoje": "07-cordao-hoje.ogg",
+    "proposta": "07-cordao-ajuste.ogg",
+    "arquivo": "07-cordao-ajuste.ogg",
+    "mudanca": "Aos 1,5 s, só a primeira conexão (168 ms) do cabo de hoje.",
+    "segundo": 1.5,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Montagem em cena com as camadas da R12.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/startup_foco.ogg",
+        "canal": "music",
+        "origem_s": 42,
+        "ganho_base": 0.4,
+        "ajuste": 1,
+        "ganho": 0.4,
+        "fim_s": 8.0
+      },
+      {
+        "arquivo": "game/audio/local/ambience/terraco.ogg",
+        "canal": "rw_ambience",
+        "origem_s": 6,
+        "ganho": 0.55,
+        "fim_s": 8.0
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 1.5,
+        "canal": "sound",
+        "arquivo": "game/audio/local/sfx/cable_connect.wav",
+        "ganho": 0.65,
+        "evento": "Conexão da garra",
+        "fim_s": 5.871
+      }
+    ],
+    "depois": [
+      {
+        "arquivo": "game/audio/local/sfx/cabo_garra.wav",
+        "segundo": 1.5,
+        "ganho": 0.65,
+        "limite": null
+      }
+    ]
+  },
+  {
+    "id": "08-co_dev-ajuste",
+    "titulo": "Suspiro de Kauã",
+    "hoje": "08-co_dev-hoje.ogg",
+    "proposta": "08-co_dev-ajuste.ogg",
+    "arquivo": "08-co_dev-ajuste.ogg",
+    "mudanca": "Mesma tomada, com as pausas baixas atenuadas. Aos 2 s, volume 1,5 dB abaixo da mediana das outras reações da pessoa.",
+    "segundo": 2,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Kauã assume a falha na carga, co_18:156. Deixa do jogo.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/corporativo_foco.ogg",
+        "canal": "music",
+        "origem_s": 6,
+        "ganho": 0.4
+      },
+      {
+        "arquivo": "game/audio/local/ambience/corporativo_noite.ogg",
+        "canal": "ambience",
+        "origem_s": 6,
+        "ganho": 0.55
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "../r12-som/comparar/co_dev-hoje.wav"
+      }
+    ],
+    "depois": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "game/audio/local/voice/co_dev/suspiro.wav"
+      }
+    ]
+  },
+  {
+    "id": "09-favor_malu-ajuste",
+    "titulo": "Suspiro de Malu",
+    "hoje": "09-favor_malu-hoje.ogg",
+    "proposta": "09-favor_malu-ajuste.ogg",
+    "arquivo": "09-favor_malu-ajuste.ogg",
+    "mudanca": "Segunda tomada de Malu. Aos 2 s, volume 1,5 dB abaixo da mediana das outras reações da pessoa.",
+    "segundo": 2,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Recepção da academia, visita de Malu. Ensaio sem deixa nova.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/favor_academia.ogg",
+        "canal": "music",
+        "origem_s": 6,
+        "ganho": 0.45
+      },
+      {
+        "arquivo": "game/audio/local/ambience/academia_recepcao.ogg",
+        "canal": "ambience",
+        "origem_s": 6,
+        "ganho": 0.55
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "../r12-som/comparar/favor_malu-hoje.wav"
+      }
+    ],
+    "depois": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "game/audio/local/voice/favor_malu/suspiro.wav"
+      }
+    ]
+  },
+  {
+    "id": "10-julio-ajuste",
+    "titulo": "Suspiro de Júlio",
+    "hoje": "10-julio-hoje.ogg",
+    "proposta": "10-julio-ajuste.ogg",
+    "arquivo": "10-julio-ajuste.ogg",
+    "mudanca": "Mesma tomada, com as pausas baixas atenuadas. Aos 2 s, volume 1,5 dB abaixo da mediana das outras reações da pessoa.",
+    "segundo": 2,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Ensaio no escritório. Júlio está no banco de vozes, sem fala encontrada no roteiro atual.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/saude_foco.ogg",
+        "canal": "music",
+        "origem_s": 6,
+        "ganho": 0.4
+      },
+      {
+        "arquivo": "game/audio/local/ambience/saude_escritorio.ogg",
+        "canal": "ambience",
+        "origem_s": 6,
+        "ganho": 0.55
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "../r12-som/comparar/julio-hoje.wav"
+      }
+    ],
+    "depois": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "game/audio/local/voice/julio/suspiro.wav"
+      }
+    ]
+  },
+  {
+    "id": "11-paciente_ambulatorio-ajuste",
+    "titulo": "Suspiro do paciente",
+    "hoje": "11-paciente_ambulatorio-hoje.ogg",
+    "proposta": "11-paciente_ambulatorio-ajuste.ogg",
+    "arquivo": "11-paciente_ambulatorio-ajuste.ogg",
+    "mudanca": "Mesma tomada, com as pausas baixas atenuadas. Aos 2 s, volume 1,5 dB abaixo da mediana das outras reações da pessoa.",
+    "segundo": 2,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Consultório, depois da perda do formulário em s03. Ensaio sem deixa nova.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/saude_escuta.ogg",
+        "canal": "music",
+        "origem_s": 6,
+        "ganho": 0.35
+      },
+      {
+        "arquivo": "game/audio/local/ambience/ambulatorio.ogg",
+        "canal": "ambience",
+        "origem_s": 6,
+        "ganho": 0.55
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "../r12-som/comparar/paciente_ambulatorio-hoje.wav"
+      }
+    ],
+    "depois": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "game/audio/local/voice/paciente_ambulatorio/suspiro.wav"
+      }
+    ]
+  },
+  {
+    "id": "12-saude_npc_celia-ajuste",
+    "titulo": "Suspiro de Dona Célia",
+    "hoje": "12-saude_npc_celia-hoje.ogg",
+    "proposta": "12-saude_npc_celia-ajuste.ogg",
+    "arquivo": "12-saude_npc_celia-ajuste.ogg",
+    "mudanca": "Mesma tomada, com as pausas baixas atenuadas. Aos 2 s, volume 1,5 dB abaixo da mediana das outras reações da pessoa.",
+    "segundo": 2,
+    "duracao_s": 8,
+    "ganho_comum": 1,
+    "contexto": "Sala de espera, teste do tablet na mentoria. Ensaio sem deixa nova.",
+    "fundo": [
+      {
+        "arquivo": "game/audio/local/music/ambulatorio.ogg",
+        "canal": "music",
+        "origem_s": 6,
+        "ganho": 0.55
+      },
+      {
+        "arquivo": "game/audio/local/ambience/ambulatorio.ogg",
+        "canal": "ambience",
+        "origem_s": 6,
+        "ganho": 0.55
+      }
+    ],
+    "antes": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "../r12-som/comparar/saude_npc_celia-hoje.wav"
+      }
+    ],
+    "depois": [
+      {
+        "segundo": 2,
+        "ganho": 1,
+        "arquivo": "game/audio/local/voice/saude_npc_celia/suspiro.wav"
+      }
+    ]
+  }
+]

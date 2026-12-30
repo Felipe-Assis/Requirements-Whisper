@@ -138,6 +138,30 @@ O dono aprovou o que viu nas páginas. **Quem implementa abre a página e as ima
 | H04 | A Vó | `vo7` ([R7](../../rodada-7.html), 6 imagens), `casa6` ([R6](../../rodada-6.html), 7 imagens) | `casa5` ([R5](../../rodada-5.html), 4 imagens) |
 | H12 | Ligações | `ligacoes8` ([R8](../../rodada-8.html), 8 imagens) | — |
 
+## Rodada 12 e pedidos de 29 e 30/12
+
+A página é a [rodada 12](../../rodada-12.html), com as imagens em `r12/`. Quando a referência é texto, o texto manda.
+
+| Código | Frente | O que seguir |
+|---|---|---|
+| P01, P02 | 1E | Seção "luz" e "sombra" da página; votos no fim de [votos.md](../../votos.md) |
+| P03 | 1H | Voto: nada de móvel grande; objetos pequenos nas aproximações |
+| P05 | 1F | Seção "emotes" e [emotes.md](../rodada-12/emotes.md) |
+| P07, P08 | 1G | [som-e-visual.md](../rodada-12/som-e-visual.md), corrigido pelo voto: partir do som de hoje |
+| P09 | 1D, 2A, 3D, 1G | As oito escolhas de [som-e-visual.md](../rodada-12/som-e-visual.md) |
+| P10, P16 | 1C, 2A, 2B | [Ideia 1](../rodada-12/engajamento.md), "O que eu cortaria" e o roteiro A, da caneca |
+| P11 | 3B | [Ideia 4](../rodada-12/engajamento.md) |
+| P12 | 3A | [Ideia 2](../rodada-12/engajamento.md) e o roteiro B, do túnel |
+| P13 | 3A, 3C | [Ideia 5](../rodada-12/engajamento.md) |
+| P14 | 3A | [Ideia 3](../rodada-12/engajamento.md) |
+| P15 | 3E, 3D | [Ideia 6](../rodada-12/engajamento.md) |
+| M08 | 1A | Mesmo jeito das seis chegadas de M02, uma entrada própria por lugar |
+| M09 | 1I | Pedido literal em [votos.md](../../votos.md) |
+| J16 | 3C | [Parecer, item 5](../parecer-design-e-aprendizagem.md) |
+| H15 | 3B | [Propostas, item 5](../../propostas.md) |
+| T06 | 2E | [Propostas](../../propostas.md), marca de rota feita, com o portal de `apps6` |
+| H14 | 2C, 3C | [R9](../../propostas-rodada-9.md) e [R10](../../propostas-rodada-10.md) |
+
 ## Sem protótipo próprio
 
 J15, C11, C12, D1 a D11, H02, H08, H09, H10, H13, M03, M04, M06, M07 e E01 valem pelo texto de [decisoes.md](../../decisoes.md) e das páginas em texto (`propostas-rodada-*.md`). Os doze momentos de M03 têm os tempos no [parecer de movimento](../rodada-4/parecer-movimento.md).

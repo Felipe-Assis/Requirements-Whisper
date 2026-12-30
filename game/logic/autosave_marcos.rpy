@@ -1,52 +1,134 @@
 default persistent.autosave_marcos = True
 default autosave_pendente = None
 default autosave_nome = ""
+default autosave_partida = uuid4().hex
 
-# Os automáticos são gravados nos marcos da partida, sem competir com o timer do SDK.
+# No SDK 8.5.3, autosave_on_quit também grava antes de confirmar FileLoad.
 define config.autosave_frequency = None
-define config.auto_save_extra_info = lambda: autosave_nome
+define config.autosave_on_choice = False
+define config.autosave_on_input = False
+define config.autosave_on_quit = False
 
 init 11 python:
+    from uuid import uuid4
+
+    def autosave_prefixo():
+        return config.autosave_prefix_callback() if config.autosave_prefix_callback else "auto-"
+
+    def autosave_slot(pagina, numero):
+        # A saída fica fora da rotação, no último botão da grade de automáticos.
+        if pagina != "auto":
+            return pagina + "-" + numero
+        prefixo = autosave_prefixo()
+        if numero == str(gui.file_slot_cols * gui.file_slot_rows) and renpy.can_load(prefixo + "saida"):
+            return prefixo + "saida"
+        return prefixo + numero
+
+    config.file_slotname_callback = autosave_slot
+
+    def autosave_permitido():
+        return config.save and config.has_autosave and store._autosave and not (main_menu or store._in_replay)
+
+    def autosave_falha(operacao, erro):
+        try:
+            renpy.display.log.write("Autosave (%s): %r", operacao, erro)
+        except OSError:
+            # O log pode estar no mesmo disco cheio.
+            pass
+
+    def autosave_saida():
+        if not autosave_permitido():
+            return
+        try:
+            slot = autosave_prefixo() + "saida"
+            anterior = renpy.slot_json(slot)
+            if not chosen_job and anterior and anterior.get("rw_partida") != autosave_partida:
+                return
+            # No menu, o SDK já capturou a cena. Na janela, pode ter guardado
+            # uma imagem anterior, inclusive a tela preta de abertura.
+            if not store._menu and not renpy.get_screen("confirm"):
+                renpy.take_screenshot()
+            renpy.save(slot, extra_info=_("Ao sair do jogo"), extra_json={"rw_partida": autosave_partida})
+        except Exception as erro:
+            autosave_falha("saída", erro)
+
+    # Um segundo clique no X encerra sem passar pelo "Sim". Salvar antes da
+    # pergunta também mantém a cena na miniatura e evita a segunda gravação.
+    class MainMenu(MainMenu):
+        def __call__(self):
+            if self.confirm and self.save and self.get_sensitive():
+                autosave_saida()
+            return super().__call__()
+
+    class Quit(Quit):
+        def __call__(self):
+            if self.confirm is not False:
+                autosave_saida()
+            return super().__call__()
+
+    config.quit_action = Quit()
+
     def autosave_solicitar(motivo):
-        if persistent.autosave_marcos and autosave_pendente is None:
+        if motivo and persistent.autosave_marcos and autosave_pendente is None:
             store.autosave_pendente = motivo
 
     def autosave_feedback_limpar():
         renpy.hide_screen("autosave_feedback", immediately=True)
 
+    def autosave_ao_voltar():
+        # O rollback restaura o pedido que precedeu a fala já gravada.
+        store.autosave_pendente = None
+        autosave_feedback_limpar()
+
+    def autosave_localizar_marco(prefixo, motivo):
+        # Cada semana, favor ou conquista tem um nome próprio dentro da rota.
+        for i in range(1, config.autosave_slots + 1):
+            slot = prefixo + str(i)
+            dados = renpy.slot_json(slot)
+            if (dados and dados.get("rw_partida") == autosave_partida
+                    and dados.get("_save_name") == motivo
+                    and dados.get("rw_retomada", {}).get("rota") == chosen_job):
+                return i
+
     def autosave_gravar_pendente():
-        if renpy.in_rollback() or renpy.game.after_rollback:
-            autosave_feedback_limpar()
+        if renpy.game.after_rollback:
+            autosave_ao_voltar()
             return
         if autosave_pendente is None:
             return
         if main_menu or store._menu or renpy.context_nesting_level() > 0:
             return
 
-        # Consome o pedido antes de salvar, para carregar sem gerar outro slot.
         motivo = autosave_pendente
         store.autosave_pendente = None
-        if not persistent.autosave_marcos:
+        if not persistent.autosave_marcos or not autosave_permitido():
             return
         autosave_feedback_limpar()
-        store.autosave_nome = motivo
         try:
-            prefixo = config.autosave_prefix_callback() if config.autosave_prefix_callback else "auto-"
-            slot = prefixo + "1"
-            anterior = (renpy.slot_json(slot) or {}).get("_ctime")
-            renpy.force_autosave(block=True)
-            # O SDK também pode retornar sem gravar, por exemplo em replay.
-            atual = (renpy.slot_json(slot) or {}).get("_ctime")
-            if atual is not None and atual != anterior:
+            prefixo = autosave_prefixo()
+            posicao = autosave_localizar_marco(prefixo, motivo)
+
+            # force_autosave(block=True) gira os dez espaços antes de tentar gravar.
+            temporario = "_" + prefixo + "marco"
+            if renpy.can_load(temporario):
+                renpy.unlink_save(temporario)
+            renpy.save(temporario, extra_info=motivo, extra_json={"rw_partida": autosave_partida})
+            gravado = renpy.slot_json(temporario)
+            if not gravado:
+                return
+            # Com uma lacuna logo antes do marco, cycle_saves deixa a cópia antiga no lugar.
+            if posicao and posicao > 1 and not renpy.can_load(prefixo + str(posicao - 1)):
+                renpy.unlink_save(prefixo + str(posicao))
+            renpy.loadsave.cycle_saves(prefixo, posicao or config.autosave_slots)
+            renpy.rename_save(temporario, prefixo + "1")
+            if posicao is None and renpy.slot_json(prefixo + "1") == gravado:
                 renpy.show_screen("autosave_feedback")
-        except OSError as erro:
-            renpy.log("Autosave: {}".format(erro))
-        finally:
-            store.autosave_nome = ""
+        except Exception as erro:
+            autosave_falha("marco", erro)
 
     # Depois da detecção de conquistas, grava no máximo um slot por interação.
     config.interact_callbacks.append(autosave_gravar_pendente)
-    config.after_load_callbacks.append(autosave_feedback_limpar)
+    config.after_load_callbacks.append(autosave_ao_voltar)
 
 
 transform autosave_feedback_entrada:

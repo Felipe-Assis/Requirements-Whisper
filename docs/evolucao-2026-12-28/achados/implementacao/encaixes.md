@@ -1,0 +1,106 @@
+# O que uma frente deixou para a outra
+
+Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e quando. Ao cumprir, marque e cite o commit; não apague. A tabela de andamento fica no [plano](../../../plans/2026-12-29-evolucao-implementacao.md). Conferida em 30/12/2026 contra todos os relatórios de entrega.
+
+## Aplicar logo que as duas partes estiverem na main
+
+- [ ] **Chegadas (1A e 1C).** Em `story/interiores/cenarios_novos.rpy`, `cenario_chegada`, trocar o final `what=cenario_cobrir(cn_fachada)` por `what=rw_ambiente(cn_fachada)`.
+- [ ] **Pular a chegada (1A e 1C, M08).** Em `cenario_endereco`: na primeira vez, Continuar aparece quando a câmera para; depois, Pular desde o começo. A 1A entrega o patch.
+- [ ] **Letreiro do lugar (1I, 1A e 1C, M09).** Ligar `lugar_titulo` à chegada: surge com a câmera e some antes de o cartão com as orientações do lugar aparecer. Só na primeira visita da partida.
+- [ ] **Web (1A e 4C).** Em `progressive_download.txt`, pôr `- image game/images/movimento/**` antes de `+ image game/**`.
+- [ ] **Folhas da prova (1C).** Em `story/favores/02_prova.rpy`, `favor_prova_mostrar_folha`: sombra curta atrás de cada folha e `TintMatrix("#e9bc97")` em `bg campus_sala_noite`. Avisado em 30/12.
+- [ ] **Guia e 1C.** O guia já está na main. Ao juntar a 1C, conciliar `tools/guia/curadoria/*.json` e gerar a página de novo.
+- [ ] **Cabeçalho "Consentimento" (depois do Encaixe).** `st_vidro_coluna` em `planos_startup.rpy`: título branco cortado.
+- [ ] **Emotes (1F, depois da 1C e do Encaixe).** Rodar [aplicar.py](entregas/1f/aplicar.py) com o [mapa](entregas/1f/mapa.json), somar as trocas da revisão e aplicar os [ajustes de testes](entregas/1f/encaixe-testes.patch). Em `chat_screen.rpy`, `CHAT_EMOTES_ROTEIRO`: `developer_requirements` exclamacao, `st_mentora` gota, `st_mobile` exclamacao (vale o `mapa.json`). Na mesma junção, retirar da pasta `emotes/` os desenhos antigos que ficarem sem uso, começando por `riso`, `preocupacao` e `confusao`, e procurar os nomes antigos em todo o `game/`. Frescobol usa `cara="riso"` para desenhar o próprio jogador, não é emote.
+- [ ] **Luz (1E, depois do Encaixe).** Conferir âncoras se pose ou escala mudou em `planos_startup`, `cenarios_g1` e `evolucao25d_g3`.
+- [ ] **Sombra (1E, aprovada em 30/12).** Ligar em todas as cenas com pés à mostra, depois que o Encaixe fechar poses e escalas.
+- [ ] **Sons (1G, aprovados em 30/12).** Arquivos e telas entram pela branch da 1G. A 1C aplica o trecho das cenas do [patch](entregas/1g/encaixes.patch), com a vibração em `1.0` (opção C) no lugar de `.708` e a confirmação A.
+- [ ] **Pausa do incidente (1A, 1B e 1C).** Falta parar respiração e piscada em `co_16b_incidente.rpy`. Os avisos do canto ainda aparecem na pausa.
+- [ ] **Palavra tocável de J10 (1B entrega, 1C usa).**
+- [ ] **Bancadas de `co_16` (1D).** Já estão no fluxo; falta ligar as imagens.
+
+- [ ] **Aplicativos (2A, 2B, 2D, 2E e 2F).** Cada um é `app_<id>(aparelho="celular")`, modal, zorder 115, e termina com `Return()`. Uma moldura só por aparelho: `celular_moldura` é da 2A e `notebook_moldura`, da 2B. Cena abre com `call celular_abrir("<id>")`. Textos de aviso em `CEL_AVISOS`. Ao juntar, conferir que 2D e 2E não ficaram com moldura própria. As peças do celular estão na main em `6e1659d9`; a tela só aparece no jogo quando a 2A trocar o botão da mochila.
+- [ ] **Estilos (1B para 1D, 2A, 2B, 2D e 2E).** `ui/styles/produtos.rpy`, `icones.rpy` e `gui/icones/` vêm da 1B. As outras seguem os nomes e só ligam depois da junção.
+- [ ] **Papel do GranaGo (1G e 1D).** O commit `7f14f04d` entra pela branch da 1D; não aplicar duas vezes.
+
+- [ ] **Pausa dramática (1B, para a 1A).** Em `movimento_ambientes.rpy`, somar a `RW_MOVIMENTO_TELAS`: `chat_with_backend`, `escrita_input`, `escrita_revisao`, `escrita_exemplo`, `planejamento_quadro`, `aprendizagem_oficina_orientacao` e `glossario_termo`. Em `rostos_vivos.rpy`, `trocas()` devolve `[], None` com `rw_pausa`. Em `hud_faixa.rpy`, `hud_avisos_esperam()` também segura os avisos com `rw_pausa`.
+- [ ] **Pausa do incidente (1B, para a 1C).** `$ rw_pausa_comeca()` antes da fala e `$ rw_pausa_termina()` depois, em `co_16b_incidente.rpy`, com as pessoas já em cena.
+- [ ] **Palavras tocáveis (1B, para a 1C).** `deploy` e `ci` na fala do Lucas em `scene_3_reuniao_inicial.rpy`; `sprint`, `homologacao` e `carga_tabagica` na folha da wiki de `intermissoes/saude/s01.rpy`. Manter o ID da tradução.
+- [ ] **Palavras guardadas (1B, para a 2B).** `use glossario_palavras(tam)` na aba Registros.
+- [ ] **"Limpar motivo" (1B, para a 1D).** Em `oficina_farol.rpy`, `selected False` no botão, que hoje parece escolhido com o campo vazio.
+
+- [ ] **Emotes (1F), prontos em `020daf47`**, com as medidas das nove poses e o momento 73 conferido. Resta aplicar por ID os textos da 1C (`provas/1f/aplicar.py`), aplicar `encaixe-testes.patch` e ligar os três do celular (2A).
+
+- [ ] **Guia visual.** Atualizações agendadas em [guia-visual.md](guia-visual.md): fim das ondas 1, 2 e 3 e antes de publicar.
+- [ ] **Final com Joice (3D).** `finais_fim_de_tarde`, em `epilogue/desfecho.rpy`: a fala diz banco da praça e caderno no colo; a ilustração mostra terraço ao pôr do sol, vestido de festa e copo. Escolher um lugar só.
+- [ ] **Marcos do salvamento automático (1B).** São cinco no computador e três no celular, mais a saída. Conferir os textos que dizem outro número.
+
+- [ ] **Câmera (2F), pronta em `d0f08c9b` revisada pelo Opus e em ajuste.** Guarda 12 fotos por partida, não 24: o Ren'Py não gravou JPEG em memória, e o PNG pesa mais (contingência já aprovada). Patches em `X:\dev-tmp\requirements-whisper\evolucao\provas\2f\`: papel de parede (2A), botão e tecla C na barra (2B) e marcas de privacidade nas cenas (2C, depois da 1C). GranaGo com gasto real marca `foto_restricao = "restrita"` (2D). Acabamento a corrigir: marca de escolhido sobre o texto, quadro “Tirar foto” e frase de ajuda no álbum. **Depois da revisão:** a câmera não abre em ligação; o pedido “Quer que eu te mande?” marca `enviada_a`, e a 2C mostra a foto no Papo; nova tentativa de JPEG para voltar às 24.
+
+- [ ] **Sombra (1E) e Encaixe.** Depois de juntar o Encaixe, medir de novo os pés das poses mudadas e conferir os apoios. No terraço da Startup, na posição `roda`, o pé direito já coincide com a mesa sem a sombra: a posição é do Encaixe. Rodar `py -3 tools/sombra_solas.py` e `py -3 -m unittest tools.test_sombra_solas` depois da junção. Kauã correndo na praça (`co_18_implantacao_avaliacao.rpy:391`): `foto_vem(1330, 1115, 0.60)`, testado pelo Astra.
+- [ ] **Imagem lida pelo código na web.** `renpy.load_surface` recebe imagem provisória enquanto a verdadeira não baixou. Conferir `atelie.rpy`, que lê os moldes das tintas assim, no pacote web (4C).
+
+- [ ] **Marca de escolhido (1B).** ✓ da altura da letra, junto do texto, e botão sem marca com texto centrado. Peça comum `painel_botao` e `rw_marcas`: notebook, bancadas, celular, câmera (2F) e menus usam a mesma.
+- [x] **Ligação recebida.** Vibra e só toca se a pessoa ligou o toque. Na main em `6edb5f45`.
+
+- [ ] **Objetos pequenos (1H), prontos em `da8d853b`.** Onze cenas; os lembretes do Compasso saíram porque o vidro não aparece. Ao juntar a 1C, aplicar `objetos-1c.patch`, nas provas da `1h-b`, provado sobre `aeeeb1b0`. Independe da posição da Emily no Encaixe.
+- [x] **Faixa da feira.** O texto vem da camada `servico_local` e já aparece na cena; a prova antiga mostrava só o fundo.
+- [ ] **Hora do céu (1C, segundo lote).** A história se passa em janeiro e fevereiro; no Rio escurece perto das 19h. Regra e faixas em [consistencia.md](consistencia.md). Terraço da Startup às 18:00 com noite fechada é erro certo; a lista completa vem no `consistencia-1.md`.
+
+- [ ] **Junção da 1C, ponto `4ed88ad0`.** Conflito só com o Encaixe, em `17_versoes_joice`, `18_conta_sopa`, `21_pagina_joice`, `evolucao_kaua`, `st_02` e `st_15`: pose e câmera do Encaixe, texto da 1C. Paulo (`s01`) e Edson (`s03`) já vieram na 1C. Depois, `python tools/linhas_citadas.py --corrige`.
+- [ ] **Avisos sobre artefatos (1B).** Passam a esperar em onze cenas com artefato na tela e na pausa dramática. O rosto da mentora em `co_18:351` ficou como está: o cartão não cabe acima dele.
+- [ ] **Fonte (D14).** Depois do voto, trocar em `gui.rpy`, `screens.rpy`, joguinhos e cartazes, e medir de novo os textos em Texto maior nas telas novas.
+
+- [ ] **Falas da 1C, dez contradições.** Achadas na leitura do Astra e conferidas pela coordenação em 30/12; correções com a 1C. Regra fixada: a rotina das 72 h roda de hora em hora e grava o momento em que as 72 h se completaram.
+
+## Chuva e horários
+
+- [ ] **1A, arte:** `bg transito_noite` é pintado com chuva e aparece em sextas secas. Fazer a versão seca.
+- [ ] **1C, texto:** escolher a versão conforme o tempo e conferir a fala de chuva em `favores/09_foto_joice.rpy:48`.
+- [ ] **1A:** na Saúde, a tabela prevê chuva em duas noites em que o Mercado está pintado seco (semana 1 e terça da semana 6).
+
+## Chamadas que as próximas frentes precisam fazer
+
+- [ ] **Sinais novos (1F, segunda entrega):** [pedido](pedidos/1f-novos-sinais.md). A junção dos emotes espera por ela. O sinal pequeno no canto da foto fica com a 2A, e a 2C marca quais mensagens têm sentimento.
+- [ ] **2C, emojis no texto:** livres e conforme a personalidade. Anotar em `docs/personagens.md` quem usa muito, pouco ou nenhum, e conferir as conversas por essa lista.
+- [ ] **2A, conversa nova:** nenhum caminho pode continuar abrindo a tela escura antiga (`chat_with_backend` com a moldura velha), nem nas suítes. O sinal ao lado do retrato precisa caber na moldura nova, no Texto normal e no maior. Corrigir os cantos tortos da borda das respostas e o vazio embaixo delas.
+- [ ] **2A:** ícone dos joguinhos com `call joguinhos_abrir`. Cabeçalho do chat sem a linha vazia. Pausa ao abrir menu continua valendo.
+- [ ] **2A, 2C, 2D, 2E, 2G:** ligar `RW_APPS_EVENTOS` no instante em que o aplicativo é apresentado, também nos favores opcionais.
+- [ ] **2C:** IDs fixos nas novas entregas, retorno de `conversa_entregar` conferido e reescrita do resto de `chat_roteiros.rpy`, que ainda soa escrito.
+- [ ] **2C e cenas, convites dos joguinhos:** `$ jogos_tem.add("frescobol")` (ou `"louca"`, `"pombo"`); `call joguinhos_abrir(pausa=True)` na pausa do trabalho; `call jogos_partida("frescobol", "joice")` dentro da conversa; `$ jogos_segredo = True` e `$ jogos_fixar_revanche()`. Pontos de entrada no [relatório da 2G](entregas/2g/relatorio.md).
+- [ ] **3A:** `rw_app_apresentar("copia_rafa", "startup", 6)` só na entrega da cópia em casa, em `st_16_codificacao.rpy`.
+- [ ] **3A, P14:** o texto do aviso dos telefones precisa de leitura de quem entende de proteção de dados.
+- [ ] **3C:** `rw_app_apresentar("implantacao_compasso", "corporativo", 8)` depois da fala das 3h52, nos dois caminhos.
+- [ ] **3A, 3B, 3C e 3D:** as rotas fornecem os IDs dos avisos; 3D usa o primeiro para o efeito e acha a omissão.
+- [ ] **3D:** `$ jogos_epilogo = True` antes da tabela em `epilogo_vivo.rpy`.
+- [ ] **1D e 2D:** `rw_fase_produto("startup", 6, outro_lado=True)` mostra a outra candidata sem mudar a escolha.
+- [ ] **1B, T04:** para mostrar os dez marcos e a saída na lista nova, usar `slot=True` e retirar o mapeamento da grade em `autosave_slot`.
+
+## Textos fora das frentes
+
+- [ ] **H14, sem dona até 30/12.** 2C: Neusa, Dora e Celina com perto de 60 anos em falas e `docs/personagens.md`. 3C: o visto da Ingrid às 23h12, dois minutos depois do recorde da TIA NEIDE (23h10), em `co_18`. Bento e gírias da Copa: conferir nas falas da 1C.
+- [ ] `data/finais.rpy` e `epilogo_vivo.rpy` dizem "O primeiro dia no prédio do projeto"; usar o mesmo nome do mapa.
+- [ ] Falas ainda não revistas: `logic/evolucao_saude.rpy`, `logic/joice_previa.rpy`, `logic/universidade.rpy`, `agenda_semanal.rpy`, `mundo_rotina.rpy`, `objetos_uso.rpy` e retornos dos interiores.
+- [ ] Três falas sobre a energia (D5), recusadas pelo aplicador: conferir com o texto que a 0B deixou.
+- [ ] `docs/arte/catalogo-final-elenco-copa-2026-11-13` ainda cita `blusa.webp`.
+- [ ] Joguinhos: decidir se a voz relê a coluna de regras ao voltar da pausa.
+
+## Tradução, no fim de cada etapa
+
+- [ ] Joguinhos: [538 textos](entregas/2g/textos-novos.md); "Aperte Q para ouvir seus pontos." substitui a frase antiga.
+- [ ] Falas da 1C: textos alterados e 511 blocos do inglês que ainda são cópia do português. As listas ficam com a entrega da frente até a junção.
+- [ ] Produtos e tempo (0A), "Ao sair do jogo" e "Explorar o quarto ou apagar a luz." (0C), orientação do Compasso (0C), mural "RN-07 · 72 h" (letreiros), nove leituras de emote (1F).
+
+## Provas que dependem de aparelho ou ambiente
+
+- [ ] Celular de verdade: movimento, luz, joguinhos e toque.
+- [ ] Web completa: pacote, toque e voz.
+- [ ] Mac, Linux e placa de vídeo sem suporte ao efeito.
+
+## Espera o dono
+
+- [x] Votos da [página curta](../../para-aprovar-2.html): respondidos em 30/12, ver [votos](../../votos.md).
+- [ ] Estudos de letra do nome dos lugares (1I), só para ele ver.
+- [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
+- [ ] Vozes: gravação parada a pedido dele. Faltam p4 em parte, p5, p6, pj e refazer jo2, jo4 e tn4. Só retomar se ele pedir.
+- [ ] Página da rodada 11, que depende das vozes.
