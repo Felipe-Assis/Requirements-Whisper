@@ -82,7 +82,7 @@ init python:
             base["pendencia"] = ("co_legado", _("Reaplicar a rotina das 72 h nos nove chamados da madrugada e conferir na trilha. Hoje eles estão fechados, mas sem a linha de quem fechou."))
         elif reversao == "pausa":
             base["chamados_abertos"] = CO_JANELA_CHAMADOS_PAUSA
-            base["pendencia"] = ("co_qualidade", _("Pausar a rotina custou doze senhas abertas até as cinco da manhã. No próximo ensaio, testar a reversão pela marca e decidir se ainda precisa pausar."))
+            base["pendencia"] = ("co_qualidade", _("Com a rotina parada, a central fechou duas senhas à mão, e dez esperaram a rodada das quatro. No próximo ensaio, testar a reversão pela marca e decidir se ainda precisa pausar."))
         elif reversao == "marca":
             base["pendencia"] = ("co_legado", _("A marca id_carga entra em toda carga futura. Ela só desfaz inserção: se a carga um dia atualizar linha antiga, a marca não basta."))
         return base
@@ -346,7 +346,7 @@ label co_janela_reversao:
         co_legado "Deixa comigo. Vou reaplicar a rotina nesses nove chamados e conferir a trilha." id co_janela_reversao_f4b814a3
     elif co_ensaio_reversao == "pausa":
         "{i}A rotina das 72 h está pausada desde a meia-noite, então não há linha dela para perder. A restauração leva seis minutos e só desfaz o que era da carga.{/i}"
-        co_qualidade "A pausa funcionou. O preço é a fila da central, que até as quatro vai juntando senha vencida sem ninguém fechar."
+        co_qualidade "A pausa funcionou. O preço é a fila da central, que vai juntando senha vencida até a rodada das quatro."
     else:
         "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Compasso continua no lugar.{/i}"
     return
@@ -359,7 +359,7 @@ label co_acompanhamento_cena:
     elif co_ensaio_reversao == "restauracao":
         co_supervisora "A trilha de sábado tem um buraco entre 1h e 2h: nove senhas fechadas sem dizer por quem. Em 2021 isso me custou uma semana de planilha. Dessa vez o [NOME_CO_LEGADO] já me mandou a lista."
     elif co_ensaio_reversao == "pausa":
-        co_supervisora "Doze chamados de senha passaram das 72 h durante a pausa. Meu pessoal fechou dois na mão, e o resto ficou na fila até as cinco. Foi combinado, eu sei, mas tem custo."
+        co_supervisora "Doze chamados de senha passaram das 72 h durante a pausa. Meu pessoal fechou dois na mão, e os outros dez esperaram a rodada das quatro. Foi combinado, eu sei, mas tem custo."
 
     if co_ensaio_reversao:
         co_qualidade "Isso aqui fica em aberto, e cada coisa tem dono."

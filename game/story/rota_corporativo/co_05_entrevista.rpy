@@ -116,7 +116,7 @@ label co_05_entrevista:
                 co_solicitante "Eu conseguir abrir o chamado pelo número e ver o estado, quem pegou e o que foi feito. Só isso!"
 
     show co_mentora neutral at torre_mesa_de_pe
-    co_mentora "Essa regra já resolve uma parte. Agora, se a tela é fácil de usar, a gente só descobre vendo alguém usar. Fica para o teste com o protótipo."
+    co_mentora "Então vamos combinar: quando o protótipo ficar pronto, você procura um chamado na nossa frente, e ninguém ajuda. Aí a gente descobre se ficou fácil."
 
     $ advance_minutes(20)
     show co_supervisora mesa_thinking at torre_mesa_centro

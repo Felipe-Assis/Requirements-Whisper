@@ -201,7 +201,7 @@ label scene_20_deploy_final:
         "Contar o que você viu: o servidor de testes reinicia toda madrugada, e nenhum teste rodou mais de um dia" (tipo="pista") if pista_tem("saude_p_memoria"):
             $ pista_usar("saude_p_memoria")
             show developer_coding serious at sa_lugar(left_zoom)
-            developer_coding "Então tem alguma coisa crescendo devagar, e o reinício escondia. É vazamento de memória."
+            developer_coding "Então pode ter alguma coisa crescendo devagar, e o reinício escondia. Tá com cara de vazamento de memória."
             show developer_test enthusiastic at sa_lugar(right_zoom)
             developer_test "Deixa eu ver a memória na listagem de pacientes... Achei! Cada busca guarda a lista inteira num cache que ninguém limpa."
             "{i}A correção leva vinte minutos. O servidor de testes deixa de reiniciar de madrugada e ganha um alerta de memória.{/i}"

@@ -50,7 +50,7 @@ label im_saude_mentoria_2:
     "{i}Seu Ivo tem setenta e poucos anos, um boné de time na mão e o jeito de quem conhece todo mundo no corredor. Ele aperta sua mão antes que você se apresente.{/i}"
     $ npc_encontro_registrar("saude_npc_ivo")
     show expression npc_sprite("saude_npc_ivo", "positive") as saude_npc_ivo at sa_lugar(left_zoom)
-    saude_npc_ivo "É da turma do computador? Então senta aí e aprende comigo o que não fazer! (risos)"
+    saude_npc_ivo "É do pessoal do computador? Então puxa uma cadeira, que hoje a conversa é comprida! (risos)"
     "{i}É o terceiro retorno dele. A [NOME_DOUTORA_2] abre a pasta e espalha três fichas na mesa: a do primeiro atendimento, a do primeiro retorno e a do segundo.{/i}"
     "{i}Ela passa o dedo pela linha de cigarros por dia em cada uma. Vinte. Oito. Três. Depois, levanta os olhos.{/i}"
     doutora_2 "E agora, Seu Ivo?"

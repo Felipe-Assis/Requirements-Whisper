@@ -66,7 +66,7 @@ label scene_11_almoco_equipe:
                         developer_project "O MVC resolve muita coisa. Só compara com as outras opções antes de decidir." id scene_11_almoco_equipe_39b2a22b
                     else:
                         show developer_project serious at refeitorio_meio
-                        developer_project "MVC é seguro. Mas, se o sistema tiver que crescer, pensa em alguma coisa mais modular também." id scene_11_almoco_equipe_edbf58a1
+                        developer_project "Com MVC dá pra separar a tela das regras. E se o cadastro crescer, como é que você dividiria o resto?" id scene_11_almoco_equipe_edbf58a1
                     # Interrupção de developer_quality
                     show developer_quality positive at refeitorio_fundo behind developer_coding, developer_project
                     developer_quality "Desculpa me meter, gente! Se precisarem de checklist pra revisar arquitetura, eu tenho!" id scene_11_almoco_equipe_e9f46732

@@ -207,7 +207,7 @@ label im_startup_s8_ajudar_st_ceo:
         show st_ceo thinking
         st_ceo "Então, a gente teve a festa dos mil, depois os cadastros subiram muito, e hoje..."
         "{i}Você mostra o caderno com uma palavra escrita: \"número\". Ele para no meio da frase.{/i}"
-        st_ceo "No beta, cinquenta e sete por cento voltam toda semana. De quem entrou depois do conserto eu ainda não sei."
+        st_ceo "Desse grupo de um mês atrás eu ainda não tenho o número. O que eu tenho é do beta: cinquenta e sete por cento voltam toda semana."
         "{i}A mentora acena. Vinícius solta o ar devagar.{/i}"
         show st_ceo neutral
         st_ceo "Ela só pergunta isso, né? Sempre a mesma coisa! Amanhã eu já vou subir com a resposta pronta."

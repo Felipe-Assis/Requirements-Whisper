@@ -75,7 +75,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         favor_lia "Sete? Como assim, sete?"
         call convivencia_trocar_contato("favor_lia")
         $ cam25_foco(0.72, 0.3, 1.05, t=1.0)
-        npc_roommate "Era sete! Acabou de subir."
+        npc_roommate "Agora são sete! Acabaram de confirmar no grupo."
         $ cam25_sai()
         favor_lia "Você tem uma hora? Me diz o que topa fazer antes de eu te entregar uma faca."
         call favor_historia_convite("jantar")

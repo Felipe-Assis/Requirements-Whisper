@@ -73,7 +73,7 @@ label co_16b_incidente:
     else:
         co_dev "Agora falta o dono da conta. Eu vou ligar pro número do cadastro dele, não pro que tá no chamado."
     show co_solicitante campo zorder 45 at co_quadro_ligacao_chega()
-    co_solicitante "(telefone) Fala! Como assim, eu tô roubando a empresa? Eu tô numa subestação, com um sanduíche na mão!"
+    co_solicitante "(telefone) Fala, [NOME_CO_DEV]! Tô numa subestação, com um sanduíche na mão. O que foi?"
     co_dev "Edson, só confirma pra eu anotar: você não ligou pra central essa madrugada, ligou?"
     co_solicitante "(telefone) Eu? De madrugada eu tava trocando um disjuntor. A única coisa que eu pedi foi café, e nem isso veio."
     show co_dev mesa_serious at corp_mesa(1240, 230, 0.44)

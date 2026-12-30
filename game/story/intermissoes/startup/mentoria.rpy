@@ -225,7 +225,7 @@ label im_startup_mentoria_4:
     hide st_npc_italo
     show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "E ele achou três problemas que a gente nem vê mais!"
-    st_qualidade "Com cinco pessoas já aparece a maioria dos problemas. Nem precisa de cem, precisa é de gente diferente."
+    st_qualidade "Três de uma vez! Por isso que eu queria gente diferente. Quem já conhece o app nem tropeça mais nessas coisas."
     show st_estudante thinking
     if im_semana_atual >= 8:
         st_estudante "E hoje foi o primeiro dia de aula, vocês viram? O bandejão abriu às 11h30 e a fila foi até a escada."
@@ -297,7 +297,7 @@ label im_startup_mentoria_5:
     show st_estudante neutral at planos_posicao(right_zoom)
     with dissolve
     show st_qualidade neutral
-    st_qualidade "Viu? Com o passo a passo, metade do trabalho já tava feita."
+    st_qualidade "De primeira, viu? O Davi nem precisou perguntar que celular era."
     show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "Eu achei um bug. Eu. Com um celular de 2018."
     $ npc_encontro_registrar("st_npc_joana")

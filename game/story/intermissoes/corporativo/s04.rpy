@@ -15,13 +15,13 @@ label im_corporativo_abertura_4:
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."
+        co_mentora "Puxa uma cadeira e descansa. O desenho não vai sair do quadro."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
         show co_mentora neutral at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."
+        co_mentora "Foi muita discussão para uma semana só. O tempo hoje é curto, então escolhe uma coisa e faz com calma."
         hide co_mentora
         with dissolve
     return
@@ -176,7 +176,7 @@ label im_corporativo_s4_conversar_co_dev:
     show co_dev neutral at corp_pos(1180, 0.58)
     $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
     co_dev "Traduzir estado. O SGC fala código 3 e o Compasso fala Em atendimento. Parece bobo, mas metade dos bugs mora ali."
-    co_dev "Perdi a reescrita e ganhei um tradutor. E o nome é camada anticorrupção, parece até série policial!"
+    co_dev "Perdi a reescrita e ganhei um tradutor. Esse eu ainda nem batizei!"
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano

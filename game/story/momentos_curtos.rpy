@@ -47,7 +47,7 @@ label momento_tres_mangas:
     call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem
     show joice portrait at retrato_remoto
     with dissolve
-    joice "(mensagem) Oii. Pedi pra IA passar uma blusa minha de malha pra algodão. Testei num lençol velho."
+    joice "(mensagem) Oii. Pedi pra IA adaptar o molde de uma blusa minha de malha pra um tecido que não estica. Testei num lençol velho."
     joice "(mensagem) Parada eu sou uma modelo. Me mexi, acabou 😅"
     window hide
     call screen momento_foto

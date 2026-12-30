@@ -999,9 +999,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `co_11_inspecao` · linha 73 | Tirar o requisito. Desempenho é problema da infraestrutura. | `co_erro("co_ok_insp_ambiguo")` |
 | `co_11_inspecao` · linha 76 | Definir tempo, percentual, carga e horário do pico, como fizemos na classificação. | `co_acerto("co_ok_insp_ambiguo")` |
 | `co_11_inspecao` · `if not co_ok_insp_ambiguo` · linha 85 | 'Rápida' e 'pico': até 3 s para 95% das consultas, com 1.500 usuários simultâneos no pico das 9h. | Resposta: co_qualidade "Pronto. Ambiguidade a gente resolve assim, com um número que a [NOME_CO_SUPERVISORA] e o [NOME_CO_DEV] leem igual." |
-| `co_11_inspecao` · linha 103 | Apagar a RN-07. É regra velha do legado. | `co_erro("co_ok_insp_inconsistente")` |
+| `co_11_inspecao` · linha 103 | Suspender a RN-07 até que todo chamado tenha uma descrição escrita por uma pessoa. | `co_erro("co_ok_insp_inconsistente")` |
 | `co_11_inspecao` · linha 106 | Apontar o conflito e levar a decisão à [NOME_CO_SUPERVISORA], dona da regra, com uma proposta. | `co_acerto("co_ok_insp_inconsistente")` |
-| `co_11_inspecao` · linha 110 | Manter as duas. O código decide qual roda primeiro. | `co_erro("co_ok_insp_inconsistente")` |
+| `co_11_inspecao` · linha 110 | Manter as duas e deixar cada rotina conferir só a sua regra. | `co_erro("co_ok_insp_inconsistente")` |
 | `co_11_inspecao` · `if not co_ok_insp_inconsistente` · linha 118 | Quem é dona do processo: a [NOME_CO_SUPERVISORA]. | Resposta: co_qualidade "Ela mesma. A gente mostra o conflito e leva uma proposta, mas quem decide é quem responde pela central." |
 | `co_11_inspecao` · linha 200 | Agradeço o olhar crítico. Achei coisa que eu não veria por conta própria. | `add_friendship_point("co_qualidade", 1)` |
 | `co_11_inspecao` · linha 203 | Sinto insegurança com tanto detalhe. Será que um dia acerto tudo? | `add_friendship_point("co_mentora", 1)`; `corp_foco("co_mentora", 1.16, t=2.0, desfoque=4.0)` |
@@ -1375,7 +1375,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `co_15_gestao` · linha 76 | Registrar uma RFC normal: o que muda, impacto, janela de sábado, testes de regressão, plano de rollback e responsáveis. | `co_acerto("co_ok_cab")` |
 | `co_15_gestao` · linha 80 | Pedir como mudança emergencial, para não esperar a reunião de quinta. | `co_erro("co_ok_cab")` |
-| `co_15_gestao` · linha 85 | Implantar numa terça às 15h e avisar por e-mail. É um módulo novo. | `co_erro("co_ok_cab")` |
+| `co_15_gestao` · linha 85 | Publicar numa terça às 15h, com a equipe toda aqui, e avisar a central por e-mail, já que o módulo é separado. | `co_erro("co_ok_cab")` |
 | `co_15_gestao` · `if not co_ok_cab` · linha 95 | O que muda, o impacto, quando, como testamos e como voltamos. | Resposta: co_qualidade "Então é uma RFC normal, com a janela de sábado, os testes de regressão, o plano de rollback e quem responde por cada passo." |
 | `co_15_gestao` · linha 121 | Deixar o [NOME_CO_LEGADO] de sobreaviso. Ele resolve se der problema. | `co_erro("co_ok_risco")` |
 | `co_15_gestao` · linha 125 | Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão. | `co_acerto("co_ok_risco")` |
@@ -2302,7 +2302,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `im_corporativo_s6_conversar_co_legado` · linha 217 | "Troquei. Agora o nome diz o comportamento: resolver sem descrição mantém Em atendimento." | Resposta: co_legado "Agora sim! Daqui a cinco anos alguém vê isso falhar e já sabe o que quebrou, sem precisar me ligar." |
 | `im_corporativo_s6_conversar_co_legado` · linha 220 | "Segunda eu confiro. Se ainda estiver com aquele número, eu troco." | Resposta: co_legado "Faz isso. Daqui a um ano ninguém mais vai saber o que era esse dois." |
-| `im_corporativo_s6_ajudar_co_qualidade` · linha 277 | "Quanto tempo leva para voltar, se der errado às 3h?" | Resposta: co_qualidade "Boa. Tem plano de volta, mas ninguém mediu o tempo. Vou cronometrar cada volta antes da janela e mostrar o número na tela." |
+| `im_corporativo_s6_ajudar_co_qualidade` · linha 277 | "Quanto tempo leva para voltar, se der errado às 3h?" | Resposta: co_qualidade "Boa. A volta da carga o ensaio já mediu. A do sistema inteiro, ninguém cronometrou. Vou fazer isso antes da janela e mostrar o número na tela." |
 | `im_corporativo_s6_ajudar_co_qualidade` · linha 279 | "Quem decide parar a carga, e até que horas dá para tentar?" | Resposta: co_qualidade "Boa. O critério está escrito, mas quem decide estava só na minha cabeça. Vou pôr o nome no slide." |
 | `im_corporativo_s6_ajudar_co_qualidade` · linha 281 | "O que acontece com a central se o Compasso travar no pico das nove?" | Resposta: co_qualidade "Boa. Se o Compasso travar, a central continua atendendo pelo SGC. Vou abrir a apresentação com isso." |
 

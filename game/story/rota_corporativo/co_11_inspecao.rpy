@@ -100,16 +100,16 @@ label co_11_inspecao:
     $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_insp_inconsistente"):
         "O que fazer com RF-03 e RN-07?"
-        "Apagar a RN-07. É regra velha do legado.":
+        "Suspender a RN-07 até que todo chamado tenha uma descrição escrita por uma pessoa.":
             $ co_erro("co_ok_insp_inconsistente")
-            co_qualidade "Ela fecha uns 300 chamados de senha por semana. Sem ela, a fila da central volta a crescer. É velha, mas tem motivo: nasceu de uma greve."
+            co_qualidade "Ela fecha uns 300 chamados de senha por semana. Se ela parar, a fila da central volta a crescer. A regra tem motivo: nasceu de uma greve."
         "Apontar o conflito e levar a decisão à [NOME_CO_SUPERVISORA], dona da regra, com uma proposta." (ajuda=True, orientacao=_("Duas regras incompatíveis não podem ser satisfeitas ao mesmo tempo. Mostrar o conflito e consultar a dona do processo permite decidir e registrar qual comportamento deve valer.")):
             $ co_acerto("co_ok_insp_inconsistente")
             show co_qualidade neutral at corp_pos(1240, 0.62)
             co_qualidade "Exatamente. Isso é inconsistência, e a equipe não decide sozinha. A gente leva para a dona do processo, já com uma sugestão."
-        "Manter as duas. O código decide qual roda primeiro.":
+        "Manter as duas e deixar cada rotina conferir só a sua regra.":
             $ co_erro("co_ok_insp_inconsistente")
-            co_qualidade "Aí tudo depende da ordem de execução. Um teste aprova, outro reprova, e ninguém sabe qual está certo."
+            co_qualidade "Aí a rotina das 72 h cumpre a dela e quebra a outra. Um teste aprova, outro reprova, e ninguém sabe qual está certo."
 
     if not co_ok_insp_inconsistente:
         co_mentora "As duas regras têm motivo para existir. Quem é que tem autoridade para escolher?"

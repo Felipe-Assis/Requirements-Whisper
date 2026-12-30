@@ -1176,7 +1176,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `st_13_arquitetura` · `if not _st13_bancada` · linha 114 | Faço cada lançamento ter uma identidade própria desde o celular. | Resposta: st_techlead "Isso! Agora, quando o pedido chega repetido, o servidor reconhece." |
 | `st_13_arquitetura` · linha 138 | Texto, do jeito que aparece na tela: “R$ 20,00”. | `st_decidir("st_d13_valor", False)` |
 | `st_13_arquitetura` · linha 143 | Guardo em centavos inteiros e formato só na tela. | Resposta: st_techlead "Isso. O banco guarda só o número, e quem põe o “R$” é a tela." |
-| `st_13_arquitetura` · linha 146 | Número decimal de ponto flutuante, que já aceita os centavos. | `st_decidir("st_d13_valor", False)` |
+| `st_13_arquitetura` · linha 146 | Número de ponto flutuante (float), que já aceita os centavos. | `st_decidir("st_d13_valor", False)` |
 | `st_13_arquitetura` · linha 151 | Guardo em centavos inteiros e formato só na tela. | Resposta: st_techlead "Isso. Com número inteiro não sobra nada na conta." |
 | `st_13_arquitetura` · linha 154 | Número inteiro em centavos: R$ 20,00 vira 2000. | `st_decidir("st_d13_valor", True)` |
 | `st_13_negociacao` · linha 214 | Incluir a importação e manter o prazo, sem falar de capacidade. | `st_acordo_ruins += 1`; `jump st_13_negociacao` |
@@ -1405,7 +1405,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 |---|---|---|
 | `st_15_gestao` · `else` · linha 93 | Refaço o plano com os dois itens que a Bia confirmou como necessidade. | Varia a conversa ou retorna à atividade; sem gravação explícita neste bloco. |
 | `st_15_gestao` · linha 115 | Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade. | `st_decidir("st_d15_riscos", True)` |
-| `st_15_gestao` · linha 119 | Resolver os riscos quando aparecerem. Somos rápidos. | `st_decidir("st_d15_riscos", False)` |
+| `st_15_gestao` · linha 119 | Deixar os dois últimos dias livres para resolver o que a loja apontar. | `st_decidir("st_d15_riscos", False)` |
 | `st_15_gestao` · linha 125 | Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um. | Resposta: st_mentora "Isso. Poucos riscos, e cada um com alguém cuidando." |
 | `st_15_gestao` · linha 128 | Fazer uma planilha com todos os riscos possíveis, sem dono. | `st_decidir("st_d15_riscos", False)` |
 | `st_15_gestao` · linha 136 | Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um. | Resposta: st_mentora "Isso. Poucos riscos, e cada um com alguém cuidando." |
@@ -1682,7 +1682,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `st_17_testes_seguranca` · linha 107 | No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta. O app nunca pede senha do banco. | `st_decidir("st_d17_token", True)` |
 | `st_17_testes_seguranca` · linha 111 | No armazenamento comum do app, para facilitar. | `st_decidir("st_d17_token", False)` |
 | `st_17_testes_seguranca` · linha 117 | Pedir a senha do banco e guardá-la criptografada no servidor. | `st_decidir("st_d17_token", False)` |
-| `st_17_testes_seguranca` · `if not st_d17_token` · linha 130 | Uso o cofre do sistema e o consentimento da instituição, sem senha. | Resposta: st_techlead "Isso. Senha a gente nem guarda, então não tem como vazar. E a chave fica bem mais segura no cofre." |
+| `st_17_testes_seguranca` · `if not st_d17_token` · linha 130 | Guardo o token no cofre do celular. Quem autoriza é a Bia, direto no banco, e o app não pede a senha dela. | Resposta: st_techlead "Isso. Senha a gente nem guarda, então não tem como vazar. E a chave fica bem mais segura no cofre." |
 | `st_17_testes_seguranca` · linha 150 | Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, se houver, manter só o que a lei obriga, e explicar isso a ela. | `st_decidir("st_d17_exclusao", True)` |
 | `st_17_testes_seguranca` · linha 155 | Desativar a conta, mas manter os gastos para métricas. | `st_decidir("st_d17_exclusao", False)` |
 | `st_17_testes_seguranca` · linha 161 | Apagar só do celular dela. | `st_decidir("st_d17_exclusao", False)` |

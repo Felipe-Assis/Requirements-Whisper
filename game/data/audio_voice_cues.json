@@ -36,7 +36,7 @@
   },
   {
     "character": "saude_npc_ivo",
-    "text": "É da turma do computador? Então senta aí e aprende comigo o que não fazer! (risos)",
+    "text": "É do pessoal do computador? Então puxa uma cadeira, que hoje a conversa é comprida! (risos)",
     "reaction": "risadinha",
     "reason": "Rubrica `(risos)` na fala de Ivo.",
     "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:53"
@@ -1369,9 +1369,9 @@
   },
   {
     "character": "co_dev",
-    "text": "Perdi a reescrita e ganhei um tradutor. E o nome é camada anticorrupção, parece até série policial!",
+    "text": "Perdi a reescrita e ganhei um tradutor. Esse eu ainda nem batizei!",
     "reaction": "risadinha",
-    "reason": "Nome de série policial.",
+    "reason": "Brinca com o tradutor que ainda não tem nome.",
     "source": "game/story/intermissoes/corporativo/s04.rpy:179",
     "curation": "e7-20261114"
   },

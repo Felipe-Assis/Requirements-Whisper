@@ -84,7 +84,7 @@ label scene_16_reuniao_gerenciamento:
     $ cam25_foco(0.33, 0.34, 1.18, t=4.0)
     developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora." id scene_16_reuniao_gerenciamento_dfb9f2e5
     $ cam25_sai()
-    developer_ai "Dá pra automatizar uma parte do acompanhamento também. Uns scripts, uns alertas... Se quiserem, eu monto." id scene_16_reuniao_gerenciamento_9c2929bb
+    developer_ai "Qual tarefa vocês querem acompanhar primeiro? Eu testo um aviso automático nela." id scene_16_reuniao_gerenciamento_9c2929bb
     hide developer_coding
     hide developer_ai
 

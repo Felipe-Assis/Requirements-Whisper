@@ -35,8 +35,8 @@ label im_saude_s4_conversar_developer_security:
     "{i}Deu para ler: \"Parabéns, filho. Vem jantar?\"{/i}"
     show developer_security serious
     developer_security "Então... o log de acesso do sistema antigo."
-    developer_security "Ele guarda quem entrou e a que horas. O que a pessoa abriu, ele não guarda."
-    developer_security "Se um prontuário vazar, a gente sabe que alguém entrou, mas não sabe em qual ficha."
+    developer_security "Ele guarda quem entrou, a hora e o que a pessoa fez. De qual paciente era a ficha, ele não diz."
+    developer_security "Se um prontuário vazar, a gente tem a lista de quem abriu algum. Quem abriu aquele, ninguém sabe."
     developer_security "No sistema novo, toda vez que alguém abrir um histórico vai ficar o rastro: quem foi, quando e de qual paciente. Sem isso, auditoria vira adivinhação."
     "{i}Ele fala devagar, como sempre, e não olha mais para o celular.{/i}"
     $ cam25_foco(0.5, 0.32, 1.18)

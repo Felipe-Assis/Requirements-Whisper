@@ -82,10 +82,10 @@ label co_15_gestao:
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
             co_qualidade "Mudança emergencial é para restaurar serviço parado. Se a gente usa para furar fila, o CAB passa a desconfiar de todo pedido nosso."
             co_qualidade "Em 2019, uma mudança sem registro zerou o relatório da diretoria. Foram seis meses revisando cada RFC duas vezes, e eu não quero repetir."
-        "Implantar numa terça às 15h e avisar por e-mail. É um módulo novo.":
+        "Publicar numa terça às 15h, com a equipe toda aqui, e avisar a central por e-mail, já que o módulo é separado.":
             $ co_erro("co_ok_cab")
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
-            co_qualidade "O Compasso lê o mesmo Oracle da central. Você ia mexer nisso no meio do expediente, sem plano de volta combinado."
+            co_qualidade "O módulo é separado, mas lê o mesmo Oracle da central. Você ia mexer nisso no meio do expediente, sem plano de volta combinado."
             co_qualidade "Se travar, 140 atendentes param. E por e-mail você só avisa, ninguém autorizou nada."
 
     if not co_ok_cab:

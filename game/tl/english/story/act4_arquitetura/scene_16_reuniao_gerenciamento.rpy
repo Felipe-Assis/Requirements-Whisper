@@ -111,8 +111,8 @@ translate english scene_16_reuniao_gerenciamento_dfb9f2e5:
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:70
 translate english scene_16_reuniao_gerenciamento_9c2929bb:
 
-    # developer_ai "Dá pra automatizar uma parte do acompanhamento também. Uns scripts, uns alertas... Se quiserem, eu monto."
-    developer_ai "Dá pra automatizar uma parte do acompanhamento também. Uns scripts, uns alertas... Se quiserem, eu monto."
+    # developer_ai "Qual tarefa vocês querem acompanhar primeiro? Eu testo um aviso automático nela."
+    developer_ai "Qual tarefa vocês querem acompanhar primeiro? Eu testo um aviso automático nela."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:80
 translate english scene_16_reuniao_gerenciamento_f0064e3c:

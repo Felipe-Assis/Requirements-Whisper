@@ -285,7 +285,7 @@ label st_16_codificacao:
     with dissolve
     $ cam25_foco(0.46, 0.35, 1.08, t=2.6)
 
-    st_qualidade "Com a rede lenta, eu excluí o almoço de R$ 20 e o total foi pra R$ 80. Já quando eu toquei em Excluir e cancelei, o almoço ficou lá, com o total em R$ 100."
+    st_qualidade "Com a rede lenta, eu excluí o almoço de R$ 20 e o total foi pra R$ 80. Aí voltei a lista pro começo, toquei em Excluir e cancelei. O almoço ficou lá, e o total continuou em R$ 100."
     st_qualidade "Também lancei um café de R$ 5 e cortei a rede no meio do envio, igual no túnel. Quando a rede voltou, o app reenviou sozinho, e apareceu um café só!"
     if "st_p_leitor" in pistas_usadas:
         st_qualidade "Oxe, passou tudo! E o leitor de tela fala \"Excluir Almoço, R$ 20\". O Davi disse que a ideia veio do clube. A Joana vai gostar de saber."

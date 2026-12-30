@@ -17,13 +17,13 @@ label im_corporativo_abertura_8:
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."
+        co_mentora "Senta um pouco. Ainda dá para descansar antes da janela."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
         show co_mentora neutral at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."
+        co_mentora "Come alguma coisa enquanto dá tempo. Às onze e meia a gente se encontra aqui."
         hide co_mentora
         with dissolve
     return

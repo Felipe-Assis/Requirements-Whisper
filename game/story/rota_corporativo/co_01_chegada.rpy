@@ -120,7 +120,7 @@ label co_01_chegada:
     hide co_qualidade
     with dissolve
 
-    co_mentora "Eu vou pedir as suas senhas, então fica à vontade. A mesa da janela é sua, e o manual do SGC está na bandeja, se bater a coragem."
+    co_mentora "Enquanto eu peço os seus acessos, fica à vontade. A mesa da janela é sua, e o manual do SGC está na bandeja, se bater a coragem."
     hide co_mentora
     with dissolve
 

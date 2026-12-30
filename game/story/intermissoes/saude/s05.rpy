@@ -117,7 +117,7 @@ label im_saude_s5_ajudar_developer_security:
     developer_security "Boa pergunta. Deixa eu ver."
     "{i}Ele confere no celular a tabela de permissões do sistema antigo. O perfil da recepção cadastra paciente. A agenda, não abre.{/i}"
     show developer_security serious
-    developer_security "Então a recepção usa a senha dela pra trabalhar. E tudo que a recepção faz fica registrado como se fosse a médica."
+    developer_security "Então pode ser alguém da recepção com a senha dela. Se for isso, tudo que essa pessoa faz fica registrado como se fosse a médica."
     developer_security "Até abrir histórico. Com senha de médica, abre o de qualquer um."
     developer_security "Ninguém empresta senha por maldade. Se emprestou, é sinal de que o perfil de alguém não deixa trabalhar."
     menu (tipo="conversa"):

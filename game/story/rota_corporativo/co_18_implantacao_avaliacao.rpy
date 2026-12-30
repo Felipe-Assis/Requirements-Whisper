@@ -236,7 +236,7 @@ label co_18_implantacao_avaliacao:
     "{i}[NOME_CO_MENTORA] se senta e deixa a ponta da mesa para você. Você abre o relatório e começa pelo que aconteceu, não pelo que foi feito.{/i}"
     $ corp_foco("co_supervisora", 1.12, t=2.0)
     if co_negociacao_opcao == "investigar_agora":
-        co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Entre quem já usa o Compasso, caiu pra 11\%."
+        co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. No piloto, foram 11\%. Só falta ver quanto dava antes nesse mesmo grupo."
     else:
         co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11\%."
     co_supervisora "Em dois dias! Minha equipe percebeu antes do relatório."

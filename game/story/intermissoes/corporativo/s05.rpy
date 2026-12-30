@@ -16,13 +16,13 @@ label im_corporativo_abertura_5:
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."
+        co_mentora "Por hoje chega de planilha. Senta aqui um minuto."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
         show co_mentora neutral at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."
+        co_mentora "A RFC voltou quase sem marca nenhuma. Aproveita e toma um café, que o tempo hoje é curto."
         hide co_mentora
         with dissolve
     return
@@ -178,7 +178,7 @@ label im_corporativo_s5_conversar_co_legado:
         show co_legado arquivo_thinking at corp_pos(560, 0.62)
         co_legado "Desde a festa eu ando pensando em como guardar o que eu sei. Está tudo aqui, ó, na cabeça e nessas caixas."
         co_legado "Se eu escrever um documento gigante, ninguém lê. Se eu gravar vídeo, ninguém acha depois."
-        co_legado "O jeito certo eu ainda não sei. Só sei que não dá para deixar para fevereiro."
+        co_legado "O jeito certo eu ainda não sei. Só sei que não dá para deixar para a última semana."
     "{i}Ele levanta uma caixa com a etiqueta \"SGC 2010\" e sopra a poeira da tampa.{/i}"
     show co_legado arquivo_positive at corp_pos(560, 0.62)
     co_legado "Isso aí tem história. Aliás, tudo aqui tem. O difícil é saber qual eu conto primeiro."

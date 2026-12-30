@@ -16,13 +16,13 @@ label im_corporativo_abertura_7:
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."
+        co_mentora "O CAB já aprovou. Pode sentar, que hoje ninguém vai te cobrar mais nada."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
         show co_mentora neutral at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."
+        co_mentora "A aprovação já está no quadro. O tempo hoje é curto, e eu gastaria um pedaço dele descansando."
         hide co_mentora
         with dissolve
     return
@@ -201,7 +201,7 @@ label im_corporativo_s7_conversar_co_legado:
     "{i}[NOME_CO_LEGADO] está na mesa do arquivo, cercado de fichários, com a caneca de 2008 longe dos papéis.{/i}"
     if co_senha_relato == "historia":
         co_legado "Senta aqui. Antes de mais nada, obrigado por me perguntar antes de registrar."
-        co_legado "Aquela senha era minha. Era para ficar 'só até segunda', e a segunda durou doze anos."
+        co_legado "Fui eu que deixei aquela senha no arquivo. Era para ficar 'só até segunda', e a segunda durou doze anos."
         co_legado "Como você perguntou, eu pude contar o porquê: integração com o RH, entrega numa sexta, pressa."
         co_legado "Sem o motivo, todo mundo ia querer saber quem foi. Com o motivo, dá para aprender alguma coisa."
     else:

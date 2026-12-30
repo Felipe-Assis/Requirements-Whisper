@@ -116,10 +116,10 @@ label .feedback_plano:
             $ st_decidir("st_d15_riscos", True)
             st_mentora "Isso. Poucos riscos, e cada um com alguém cuidando."
 
-        "Resolver os riscos quando aparecerem. Somos rápidos.":
+        "Deixar os dois últimos dias livres para resolver o que a loja apontar.":
             $ st_decidir("st_d15_riscos", False)
             show st_mobile serious at st_lugar("mesa")
-            st_mobile "A revisão da loja pode levar dias. Se rejeitarem na véspera, a gente só lança depois que os calouros já escolheram outro app."
+            st_mobile "Dois dias pode ser pouco pra loja revisar. Se rejeitarem na véspera, a gente só lança depois que os calouros já escolheram outro app."
             st_mobile "E não adianta a gente ser rápido, isso depende dos outros."
             menu (tipo="trabalho", questao="st_d15_riscos"):
                 "Escolho os riscos que podem atrasar o lançamento e dou um dono e um gatilho para cada um." (ajuda=True, orientacao=_("Dono, gatilho e plano tornam cada risco acionável: alguém acompanha um sinal e sabe o que fazer. Só listar pico de uso, lojas e privacidade não organiza a resposta da equipe.")):

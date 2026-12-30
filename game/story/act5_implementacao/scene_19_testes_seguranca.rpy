@@ -152,7 +152,7 @@ label scene_19_testes_seguranca:
         "Coloca senha no arquivo exportado.":
             $ s19_pontos_maturidade += 1
             developer_security "Ajuda, mas é meia solução. Se a senha vaza, vai tudo junto, com nome e CPF."
-        "Exporta tudo. Quem recebe é médica e sabe o que faz.":
+        "Envia a planilha completa só para a [NOME_DOUTORA_1], que é a responsável pela pesquisa.":
             developer_security "Eu confio nela, mas isso não protege o arquivo. Planilha se perde, vai pro e-mail errado, fica num pendrive."
 
     menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_2"):
@@ -172,7 +172,7 @@ label scene_19_testes_seguranca:
             $ s19_pontos_maturidade += 2
             developer_security "Isso. Com o plano escrito, ninguém precisa improvisar no meio da confusão."
         "Corrigir a falha logo e avisar só se alguém perguntar.":
-            developer_security "Esconder piora tudo. A LGPD manda comunicar, e o Instituto perde a confiança no sistema."
+            developer_security "E se ninguém perguntar, ninguém fica sabendo? O certo é avisar o Instituto, ver o que saiu e seguir o plano pra decidir quem mais precisa saber."
         "Ainda não temos plano, mas a gente resolve na hora.":
             $ s19_pontos_maturidade += 1
             developer_security "Pelo menos é sincero. Fica como pendência: esse plano tem que existir antes do deploy."

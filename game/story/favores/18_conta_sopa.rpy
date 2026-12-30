@@ -813,7 +813,7 @@ label favor_conta_sopa_regras:
             $ trio_tela("planilha_sopa", "perguntar")
             show favor_guto alternativo_reacao at g1_pe(1270, 0.62)
             $ cam25_foco(0.56, 0.26, z=1.08, t=1.8)
-            favor_guto "Meu telefone tocou onze vezes no jantar de um prato só! Eu atendi todas. Queimei o alho."
+            favor_guto "Uma vez meu telefone tocou onze vezes enquanto eu fazia a janta! Eu atendi todas. Queimei o alho."
             $ trio_tela("planilha_sopa", "exemplo")
             "{i}Vocês trocam o recado por uma frase com a regra e um exemplo: 480 no total e, se duas pessoas avisam, 80 para cada uma das outras seis.{/i}"
     show favor_lia alternativo_explicando at g1_pe(1640, 0.58)

@@ -60,7 +60,7 @@ label scene_7_avaliacao_requisitos:
     with corte_com_gente
     $ cam25_foco(0.26, 0.34, 1.14)
     developer_requirements "Antes de documentar, a gente tem que separar o que é requisito funcional, o que é não funcional e o que é só opinião ou desejo."
-    developer_requirements "Vamos treinar com três itens que saíram da entrevista. Você me diz o que é cada um."
+    developer_requirements "Separei três itens. Dois saíram da entrevista. O do tempo é meta nossa, e eu ainda vou conferir com as doutoras. Você me diz o que é cada um."
     $ cam25_foco(0.78, 0.34, 1.14)
     developer_quality "Funcional é o que o sistema faz. Não funcional é como ele se comporta: se é rápido, se é seguro, se é fácil de usar. E desejo é quando a pessoa prefere assim, mas não tem uma necessidade clara por trás."
     $ cam25_sai()
@@ -102,7 +102,7 @@ label scene_7_avaliacao_requisitos:
         "Desejo da equipe clínica.":
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)
-            developer_quality "Mas repara, tem número e tem condição de uso. Se dá pra medir, já é mais que preferência."
+            developer_quality "Aqui não é questão de gosto. Se a ficha demora a abrir, quem espera é o paciente, e o item diz até quanto dá pra esperar."
         "Requisito funcional.":
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)

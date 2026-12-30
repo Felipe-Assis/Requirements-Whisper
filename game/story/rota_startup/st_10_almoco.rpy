@@ -48,7 +48,7 @@ label st_10_almoco:
             $ cam25_foco(0.84, 0.34, 1.10, t=1.6)
             st_mobile "Pera, o banco mandava o saldo duas vezes ou descontava duas vezes?"
             show st_techlead sentado at st_lugar("esquerda")
-            st_techlead "Dependia do dia. Por isso que eu tenho cabelo branco onde ainda tenho cabelo."
+            st_techlead "O saldo, só mandava de novo. Agora, quando a mensagem era de pagamento... Por isso que eu tenho cabelo branco onde ainda tenho cabelo."
             $ cam25_sai(1.6)
             "{i}Davi ri alto. Você lembra do almoço da Bia aparecendo duas vezes no app.{/i}"
 

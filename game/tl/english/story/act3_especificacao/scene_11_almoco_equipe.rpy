@@ -45,8 +45,8 @@ translate english scene_11_almoco_equipe_39b2a22b:
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:49
 translate english scene_11_almoco_equipe_edbf58a1:
 
-    # developer_project "MVC é seguro. Mas, se o sistema tiver que crescer, pensa em alguma coisa mais modular também."
-    developer_project "MVC é seguro. Mas, se o sistema tiver que crescer, pensa em alguma coisa mais modular também."
+    # developer_project "Com MVC dá pra separar a tela das regras. E se o cadastro crescer, como é que você dividiria o resto?"
+    developer_project "Com MVC dá pra separar a tela das regras. E se o cadastro crescer, como é que você dividiria o resto?"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:52
 translate english scene_11_almoco_equipe_e9f46732:

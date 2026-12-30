@@ -104,7 +104,7 @@ label st_17_testes_seguranca:
     menu (tipo="trabalho", questao="st_d17_token"):
         "Onde guardar o token de acesso da importação bancária?"
 
-        "No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta. O app nunca pede senha do banco." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. Validade curta e consentimento da instituição limitam o acesso; a senha do banco não deve ser pedida pelo app.")):
+        "No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta. O app nunca pede senha do banco." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. A chave tem prazo curto e só dá o acesso que a Bia autorizou no banco. O app não deve pedir a senha dela.")):
             $ st_decidir("st_d17_token", True)
             st_techlead "Isso. O cofre do sistema é feito pra guardar chave. Se a Bia perder o celular, a chave vence logo, e ela ainda revoga no banco."
 
@@ -127,7 +127,7 @@ label st_17_testes_seguranca:
         menu (tipo="trabalho", questao="st_d17_token"):
             "O que você decide?"
 
-            "Uso o cofre do sistema e o consentimento da instituição, sem senha." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. Validade curta e consentimento da instituição limitam o acesso; a senha do banco não deve ser pedida pelo app.")):
+            "Guardo o token no cofre do celular. Quem autoriza é a Bia, direto no banco, e o app não pede a senha dela." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. A chave tem prazo curto e só dá o acesso que a Bia autorizou no banco. O app não deve pedir a senha dela.")):
                 show st_techlead neutral at st_lugar("ponta")
                 st_techlead "Isso. Senha a gente nem guarda, então não tem como vazar. E a chave fica bem mais segura no cofre."
 

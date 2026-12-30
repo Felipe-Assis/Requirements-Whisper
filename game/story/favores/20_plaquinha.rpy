@@ -136,11 +136,11 @@ label favor_plaquinha_procurar:
     "{i}Você relê a lista pensando em quem acabou de achar o Pingo na rua.{/i}"
     menu (tipo="conversa", coluna=(560, 760)):
         favor_bento "Se fosse tu que achasse o Pingo, o que é que tinha que tá escrito?"
-        "Pingo, um telefone e ‘tenho medo de guarda-chuva’. O resto só para quem ligar":
+        "Na frente, só Pingo, um telefone e ‘tenho medo de guarda-chuva’":
             $ favor_escolher("plaquinha", "gravar", "minimo")
             $ trio_tela("placa_pingo", "minimo", "direita")
             $ g2_bento("positive", 1150, 1202, 0.70)
-            favor_bento "Dá pra ligar, dá pra chamar pelo nome, e ninguém assusta ele. O remédio eu conto no telefone, pra uma pessoa só."
+            favor_bento "Dá pra ligar, dá pra chamar pelo nome, e ninguém assusta ele. O remédio nem precisa ir no metal."
         "Tudo o que está na lista, em letra pequena":
             $ favor_escolher("plaquinha", "gravar", "tudo")
             $ trio_tela("placa_pingo", "tudo", "direita")
@@ -326,7 +326,7 @@ label favor_plaquinha_conferir:
     show joice campus_neutral at g1_pe(1130, 0.58)
     $ trio_tela()
     $ g2_cam25_animal(0.62, 0.48, 1.10, t=2.0)
-    joice "Eu regravo o verso hoje. E passo o furo pro outro lado, que ela para de virar."
+    joice "Só o verso dá pra regravar hoje mesmo. E eu passo o furo pro outro lado, que ela para de virar."
     $ g2_cam25_animal(0.42, 0.44, 1.10, t=2.0)
     favor_bento "Ainda bem que o telefone da frente funciona. Se fosse só o código, hoje ele ia tá perdido de verdade."
     favor_bento "Falta testar com pouca luz, molhada e com outro telefone, que o meu já sabe o caminho. Bora com o seu?"

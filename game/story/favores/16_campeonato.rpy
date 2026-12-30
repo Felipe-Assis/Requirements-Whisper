@@ -239,7 +239,7 @@ label copa_encontro_remarcar:
     copa_tomas "Gente, a primeira rodada foi show, deu tudo certo! Só que pra segunda rodada a manutenção pediu a faixa das duas horas. Consegui o campo às quatro e às quatro e meia."
     call convivencia_trocar_contato("copa_tomas")
     $ cam25_foco(0.68, 0.38, 1.06, t=2.0)
-    copa_danilo "Os quatro times fecharam com a mudança. Só falta saber se todo mundo viu esses dois horários."
+    copa_danilo "Os quatro times toparam trocar de horário. Só falta saber se todo mundo viu esses dois."
     call convivencia_trocar_contato("copa_danilo")
     if copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
         copa_renato "Três responderam. O Palmeiras nem tchum! Se eu publicar agora, a página fica sabendo antes deles."
@@ -340,7 +340,7 @@ label copa_encontro_retorno:
     copa_danilo "E ninguém virou jogador fantasma porque esqueceu um dado. Só a inscrição que ficou pendente."
     call convivencia_trocar_contato("copa_danilo")
     if copa_estado()["politica"] == "ordem_completos":
-        copa_danilo "Um time veio bolado perguntar por que tava na espera. Mostrei a hora que o pedido ficou completo e a regra, que é a mesma pros quatro. Conhecido meu não passou na frente de ninguém."
+        copa_danilo "Um time veio bolado perguntar por que tava na espera. Mostrei a hora que cada um completou o pedido e a regra, que é a mesma pra todo mundo. Conhecido meu não passou na frente de ninguém."
     else:
         copa_danilo "Mostrei o sorteio pro quinto time. Ficar esperando é osso, eu sei, mas eles viram como saiu o resultado. Se abrir outra vaga, segue o combinado."
     if copa_estado()["formato"] == "comparacao_curta":

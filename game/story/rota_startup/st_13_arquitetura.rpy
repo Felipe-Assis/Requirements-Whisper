@@ -143,10 +143,10 @@ label st_13_arquitetura:
                 "Guardo em centavos inteiros e formato só na tela." (ajuda=True, orientacao=_("Guardar centavos inteiros evita diferenças de arredondamento ao somar e subtrair valores monetários. A formatação da moeda fica na tela, separada do cálculo do total.")):
                     st_techlead "Isso. O banco guarda só o número, e quem põe o “R$” é a tela."
 
-        "Número decimal de ponto flutuante, que já aceita os centavos.":
+        "Número de ponto flutuante (float), que já aceita os centavos.":
             $ st_decidir("st_d13_valor", False)
-            st_techlead "Soma 0,10 com 0,20 no computador pra você ver. Dá 0,30000000000000004."
-            st_techlead "Num lançamento só, ninguém percebe. Em mil, some centavo, aparece centavo do nada... E é justo do total errado que a Bia reclama."
+            st_techlead "Soma 0,10 com 0,20 em float pra você ver. Dá 0,30000000000000004."
+            st_techlead "Num lançamento só, ninguém percebe. Só que a sobra vai juntando, e uma hora o arredondamento pode cair pro lado errado. E é justo do total errado que a Bia reclama."
             menu (tipo="trabalho", questao="st_d13_valor"):
                 "Guardo em centavos inteiros e formato só na tela." (ajuda=True, orientacao=_("Guardar centavos inteiros evita diferenças de arredondamento ao somar e subtrair valores monetários. A formatação da moeda fica na tela, separada do cálculo do total.")):
                     st_techlead "Isso. Com número inteiro não sobra nada na conta."

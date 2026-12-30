@@ -15,13 +15,13 @@ label im_corporativo_abertura_6:
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."
+        co_mentora "Vamos sentar? Depois da quinta que a gente teve, eu também estou precisando."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
         show co_mentora neutral at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."
+        co_mentora "Você passou a semana na frente da tela. O tempo hoje é curto, mas dá para esticar as pernas."
         hide co_mentora
         with dissolve
     return
@@ -127,7 +127,7 @@ label im_corporativo_s6_conversar_co_supervisora:
     $ cam25_sai(1.6)
     co_supervisora "Agora quem pergunta sou eu: quanto o Compasso vai somar no meu TMA? E não me responde \"pouco\"."
     "{i}Você explica o que sabe: com modelo pronto, a descrição deve levar segundos, não minutos. O número de verdade vem do teste de aceitação.{/i}"
-    co_supervisora "Semana passada a Neusa fez em vinte e poucos segundos, e isso eu aguento. Mas quero ver com a fila cheia, não com o andar vazio."
+    co_supervisora "Semana passada a Neusa chegou a vinte e três segundos, e isso eu aguento. Mas quero ver no pico das nove, com a fila cheia."
     show co_supervisora neutral at corp_pos(1110, 0.56)
     $ corp_foco("co_supervisora", 1.20, t=1.8)
     co_supervisora "Hoje eu tô em seis e quarenta. Se virar sete, quero saber por quê antes da diretoria."
@@ -275,7 +275,7 @@ label im_corporativo_s6_ajudar_co_qualidade:
     menu (tipo="conversa"):
         "Qual pergunta você faz primeiro?"
         "\"Quanto tempo leva para voltar, se der errado às 3h?\"":
-            co_qualidade "Boa. Tem plano de volta, mas ninguém mediu o tempo. Vou cronometrar cada volta antes da janela e mostrar o número na tela."
+            co_qualidade "Boa. A volta da carga o ensaio já mediu. A do sistema inteiro, ninguém cronometrou. Vou fazer isso antes da janela e mostrar o número na tela."
         "\"Quem decide parar a carga, e até que horas dá para tentar?\"":
             co_qualidade "Boa. O critério está escrito, mas quem decide estava só na minha cabeça. Vou pôr o nome no slide."
         "\"O que acontece com a central se o Compasso travar no pico das nove?\"":
