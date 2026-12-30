@@ -12,21 +12,11 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path.cwd() / "tools"))
 from renpy_text import EMOTE_SAY, cue_text
 
-SINAIS = {
-    "exclamacao": ("!", "Surpresa ou entusiasmo."),
-    "interrogacao": ("?", "Pergunta em aberto."),
-    "reticencias": ("...", "Pausa."),
-    "pensamento": ("...", "Reflexão ou lembrança."),
-    "lampada": ("!", "Ideia ou descoberta."),
-    "rabisco": ("#", "Confusão."),
-    "gota": (";", "Sem graça."),
-    "tensao": ("|||", "Tensão."),
-    "coracao": ("♥", "Carinho."),
-}
-
-
 def ler(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+SINAIS = ler(Path(__file__).with_name("emotes.json"))
 
 
 def atualizar_textos(mapa, lista):
@@ -80,6 +70,10 @@ def preparar(mapa, momentos):
             continue
         conferidos.add(id(registro))
         registro.update(source=f"{origem}:{falas[0][0]}", emote=m["novo"], reason=m["motivo"], id=m["id"])
+        if m.get("olhar"):
+            registro["olhar"] = m["olhar"]
+        else:
+            registro.pop("olhar", None)
         if m.get("ler"):
             registro["ler"] = True
         else:
@@ -128,8 +122,8 @@ def main():
     if args.textos_1c:
         atualizar_textos(mapa, ler(args.textos_1c))
     preparar(mapa, dados["momentos"])
-    conf["about"] = "Sinais sem rosto (P05), família A final da R12. PNG RGBA 512 × 512, âncora (256, 488)."
-    conf["emotes"] = {k: dict(familia="sinal", glifo=g, uso=u) for k, (g, u) in SINAIS.items()}
+    conf["about"] = "Sinais P05, 512 × 512 RGBA. Deslocamento a partir do topo central, distância e tamanho em larguras de cabeça. Apoio no recorte visível."
+    conf["emotes"] = SINAIS
     alteracoes = {}
     for destino, conteudo in [(catalogo, conf), (cenas, dados)]:
         novo = json.dumps(conteudo, ensure_ascii=False, indent=1) + "\n"
@@ -138,7 +132,7 @@ def main():
             alteracoes[destino] = novo
     if args.aplicar and alteracoes:
         gravar(alteracoes)
-    print("89 cenas e 3 encaixes no chat. Nove sinais.")
+    print("89 cenas e 3 encaixes no chat. 21 sinais.")
 
 
 if __name__ == "__main__":

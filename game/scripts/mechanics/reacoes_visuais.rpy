@@ -78,25 +78,13 @@ label vn_reacao_corporativo:
 # Emotes de personagem (E7). Sinal transitório acima da cabeça de quem reage.
 # Só apresentação: não registra acerto, amizade, tempo nem posse, e nada disso
 # entra em save. Vale apenas para a fala em que foi pedido; some ao avançar,
-# em menus/telas modais, skip, rollback, load e sem o personagem em cena.
+# em menus/telas modais, rollback, load e sem o personagem em cena.
 # ---------------------------------------------------------------------------
 default persistent.vn_emotes = True
 
-transform vn_emote_entrada(duracao):
-    # Entrada suave a partir da base (perto da cabeça) e saída sem espera.
-    alpha 0.0 zoom 0.85
-    easein 0.18 alpha 1.0 zoom 1.0
-    pause duracao
-    linear 0.25 alpha 0.0
-
-transform vn_emote_estatico(duracao):
-    alpha 1.0
-    pause duracao + 0.43
-    alpha 0.0
-
 init 1 python:
     import collections as _vn_colecoes
-    import functools as _vn_functools
+    import vn_sinais as _vn_sinais
     import json as _vn_json
     import re as _vn_re
 
@@ -144,6 +132,12 @@ init 1 python:
         "reticencias": _("Faz uma pausa"), "pensamento": _("Pensando"),
         "lampada": _("Ideia"), "rabisco": _("Confusão"),
         "gota": _("Sem graça"), "tensao": _("Fica sob tensão"), "coracao": _("Carinho"),
+        "coracao_partido": _("Fica de coração partido"), "brilho": _("Se encanta"),
+        "forca": _("Mostra confiança"), "maos_juntas": _("Junta as mãos"),
+        "sono": _("Está com sono"), "irritado": _("Mostra irritação"),
+        "bufando": _("Solta um bufo"), "suspiro": _("Suspira"),
+        "nota": _("Cantarola"), "chuvinha": _("Desanima"),
+        "foguinho": _("Mostra determinação"), "confete": _("Comemora"),
     }
     # Fora do store revertível: não vai para save nem volta com rollback.
     _vn_emote_itens = _vn_colecoes.deque()
@@ -151,29 +145,18 @@ init 1 python:
     VN_EMOTE_LOG = _vn_colecoes.deque(maxlen=200)
 
     def _vn_emote_movimento():
-        return bool(persistent.vida_movimento) and _preferences.transitions != 0
+        return bool(persistent.vida_movimento) and _preferences.transitions != 0 and not renpy.is_skipping()
 
     def vn_emote_tamanho():
         return 130 if texto_maior_ativo() else VN_EMOTES_CONF["tamanho"]
 
-    def vn_emote_desenho(tipo, animado=None):
-        """Arte da frente de arte quando existir; senão glifo de reserva."""
-        if animado is None:
-            animado = _vn_emote_movimento()
-        tamanho = vn_emote_tamanho()
-        caminho = VN_EMOTE_ARTE.format(tipo)
-        if renpy.loadable(caminho):
-            if tipo == "tensao":
-                # Mais 1–2 px de marfim em torno dos traços sobre vigas claras.
-                borda = AlphaMask(Solid("#fff6e8", xysize=(512, 512)), caminho)
-                caminho = Composite((512, 512), (-6, 0), borda, (6, 0), borda,
-                                    (0, -6), borda, (0, 6), borda, (0, 0), caminho)
-            corpo = Transform(caminho, xysize=(tamanho, tamanho), anchor=(0.5, 488 / 512.0))
-        else:
-            corpo = Text(VN_EMOTES[tipo]["glifo"], size=int(tamanho * .62), bold=True,
-                         color="#fff6e8", outlines=[(5, "#2b211c", 0, 0)], anchor=(0.5, 1.0), alt="")
-        duracao = VN_EMOTES_CONF["duracao"]
-        return At(corpo, vn_emote_entrada(duracao) if animado else vn_emote_estatico(duracao))
+    def _vn_emote_ficha(tipo):
+        # Projetos que ainda usam o catálogo anterior à migração da 1F.
+        if "visivel" not in VN_EMOTES[tipo]:
+            return dict(visivel=(0, 0, 256, 256), referencia="alto", apoio=(.5, 1.),
+                        tamanho=.68, inclinacao=0, distancia=.03, deslocamento=(.32, 0.),
+                        espelhar=False, duracao=1.83)
+        return VN_EMOTES[tipo]
 
     def vn_emote_cabeca(tag):
         """Caixa (x0, y0, x1, y1) da cabeça visível de `tag`, ou None."""
@@ -215,82 +198,112 @@ init 1 python:
                 caixas.append((0, topo, coluna["largura"], topo + quantos * coluna["altura_cartao"]))
         return caixas
 
-    def vn_emote_ancora(tag):
-        """Ponto (x, y) da base do emote para a cabeça visível de `tag`.
+    def vn_emote_lugar(tag, tipo, lado=None):
+        # Em reações simultâneas, a ordem dos pedidos desempata o espaço
+        # entre duas pessoas, mesmo se a tela as desenhar em outra ordem.
+        ocupados = []
+        for item in _vn_emote_itens:
+            if item["tag"] == tag:
+                break
+            if item["fala"] == renpy.get_filename_line():
+                anterior = _vn_emote_posicionar(item["tag"], item["tipo"], None, ocupados)
+                if anterior:
+                    ocupados.append(anterior.caixa)
+        return _vn_emote_posicionar(tag, tipo, lado, ocupados)
 
-        Usa os limites atuais do sprite (posição, zoom, transformações) e a
-        proporção medida no alpha da pose. Fica acima e ao lado da cabeça; o
-        lado preferido é o do centro da tela, mas cede para o lado livre quando
-        a cabeça vizinha ficaria sob o sinal (quem reagiu não pode ser confundido).
-        Sem espaço sob a HUD, o sinal vai para o lado da cabeça.
-        """
+    def _vn_emote_posicionar(tag, tipo, lado, ocupados):
         caixa = vn_emote_cabeca(tag)
         if caixa is None:
             return None
-        x0, topo, x1, _ = caixa
-        cabeca_x = (x0 + x1) / 2
-        meia = (x1 - x0) / 2
-        tamanho = vn_emote_tamanho()
-        margem = VN_EMOTES_CONF["margem_lateral"]
-        # Só sprites de pessoas com cabeça medida; a própria tela dos emotes
-        # também vive em master e não pode ser medida aqui (recursão).
-        vizinhas = [c for outro in renpy.get_showing_tags("master")
-                    if outro != tag and outro != "vn_emotes" and outro in VN_EMOTES_CABECAS
-                    for c in [vn_emote_cabeca(outro)] if c]
-        interface = _vn_emote_obstaculos()
-        folha = renpy.get_screen("vn_folha")
-        acima = not folha and topo - 8 - tamanho >= VN_EMOTES_CONF["margem_topo"]
-        preferido = 1 if cabeca_x < config.screen_width / 2 else -1
-
-        # A faixa superior só precisa ficar livre junto ao relógio. No centro,
-        # reservá-la inteira empurraria o sinal de uma pose alta até os olhos.
-        interface.append((config.screen_width - 200, 0, config.screen_width, VN_EMOTES_CONF["margem_topo"]))
-        lados = (preferido, -preferido, 0) if folha else (preferido, -preferido)
-        for lado in lados:
-            if lado == 0:
-                # Num enquadramento central, as duas laterais ficam sob a folha.
-                px, base = cabeca_x, min(topo, VN_FOLHA_TOPO) - 8
-                if base - tamanho < margem:
-                    continue
-            elif acima:
-                px, base = cabeca_x + lado * tamanho * .35, topo - 8
-            else:
-                px = cabeca_x + lado * (meia + tamanho / 2 + 2)
-                base = max(margem + tamanho, topo + tamanho * .55)
-            px = round(min(max(px, margem + tamanho / 2), config.screen_width - margem - tamanho / 2))
-            base = int(base)
-            # A âncora fica 24 px acima da borda inferior na arte de 512.
-            fundo = base + tamanho * 24 / 512.0
-            if folha and lado > 0:
-                # Na mesa de Tainá, o lado livre ainda pode bater na plaquinha.
-                for a, b, c, d in interface:
-                    if a > cabeca_x and px + tamanho / 2 > a and fundo > b and fundo - tamanho < d:
-                        px = max(px, int(c + tamanho / 2))
-                if px + tamanho / 2 > config.screen_width - margem:
-                    continue
-            if fundo > config.screen_height - margem:
+        largura, altura = config.screen_width, config.screen_height
+        meio = (caixa[0] + caixa[2]) / 2
+        if lado is None:
+            lado = 1 if meio < largura/2 else -1
+            if tipo == "tensao":
+                olhar = next((i.get("olhar") for i in _vn_emote_itens if i["tag"] == tag), None)
+                lado = {"direita": -1, "esquerda": 1}.get(olhar, -lado)
+        obstaculos = _vn_emote_obstaculos() + ocupados
+        obstaculos.append((largura - 200, 0, largura, VN_EMOTES_CONF["margem_topo"]))
+        for outro in renpy.get_showing_tags("master"):
+            if outro == tag or (outro not in VN_EMOTES_CABECAS and outro != "favor_pessoa"):
                 continue
-            if not any(px + tamanho / 2 > a and px - tamanho / 2 < c and
-                       fundo > b and fundo - tamanho < d
-                       for a, b, c, d in [caixa] + vizinhas + interface):
-                return px, base
+            vizinha = vn_emote_cabeca(outro)
+            if vizinha:
+                obstaculos.append(vizinha)
+        maior = texto_maior_ativo()
+        margem = VN_EMOTES_CONF["margem_lateral"]
+        limites = (margem, margem, largura-margem, altura-altura_caixa_fala(maior))
+        return _vn_sinais.lugar(tipo, _vn_emote_ficha(tipo), caixa, lado, maior, obstaculos, limites)
+
+    def vn_emote_ancora(tag):
+        """Centro da base visível, inclusive para os inspetores de cena."""
+        tipo = next((i["tipo"] for i in _vn_emote_itens if i["tag"] == tag), None)
+        if tipo:
+            p = vn_emote_lugar(tag, tipo)
+            if p:
+                return p.x, p.caixa[3]
         return None
 
-    def _vn_emote_posicionar(trans, st, at, tag=None):
-        # Depois da saída o sinal já está invisível: para de pedir redesenho.
-        if st > VN_EMOTES_CONF["duracao"] + .9:
-            trans.alpha = 0.0
-            return None
-        ponto = vn_emote_ancora(tag)
-        if ponto is None:
-            trans.alpha = 0.0
-        else:
-            trans.alpha = 1.0
-            trans.pos = ponto
-        return 0
+    def _vn_emote_partes(tipo):
+        if tipo not in _vn_emote_cache:
+            ficha = _vn_emote_ficha(tipo)
+            a, b, c, d = ficha["visivel"]
+            imagem = VN_EMOTE_ARTE.format(tipo)
+            if tipo == "tensao":
+                borda = AlphaMask(Solid("#fff6e8", xysize=(512, 512)), imagem)
+                imagem = Composite((512, 512), (-6, 0), borda, (6, 0), borda,
+                                   (0, -6), borda, (0, 6), borda, (0, 0), imagem)
+            partes = {-1: Crop((a, b, c-a, d-b), imagem)}
+            if tipo == "coracao_partido":
+                partes[-2] = _vn_emote_partes("coracao")[-1]
+            # As peças da mesma arte estão empilhadas com 2 px de respiro.
+            linha = 2
+            for i, (_, _, w, h) in enumerate(ficha.get("partes", ())):
+                partes[i] = Crop((2, linha, w, h), "gui/emotes/%s.png" % tipo)
+                linha += h+4
+            _vn_emote_cache[tipo] = partes
+        return _vn_emote_cache[tipo]
+
+    def _vn_emote_pintar(tela, tipo, ficha, p, tempo):
+        width, height = tela.get_size()
+        partes = _vn_emote_partes(tipo)
+        for i,x,y,sx,sy,giro,alfa in _vn_sinais.quadro(tipo, ficha, p, tempo):
+            imagem = Transform(partes[i], xzoom=sx, yzoom=sy, rotate=giro,
+                               rotate_pad=False, alpha=alfa, subpixel=True)
+            r = renpy.render(imagem, width, height, tempo or 0, tempo or 0)
+            w, h = r.get_size()
+            tela.blit(r, (round(x-w/2), round(y-h/2)))
+
+    class _VnSinal(renpy.Displayable):
+        def __init__(self, tag, tipo, animado):
+            super(_VnSinal, self).__init__()
+            self.tag, self.tipo, self.animado = tag, tipo, animado
+
+        def visit(self):
+            return list(_vn_emote_partes(self.tipo).values())
+
+        def render(self, width, height, st, at):
+            tela = renpy.Render(width, height)
+            ficha = _vn_emote_ficha(self.tipo)
+            fim = ficha["duracao"]
+            if st >= fim:
+                return tela
+            animar = self.animado and _vn_emote_movimento()
+            p = vn_emote_lugar(self.tag, self.tipo)
+            if p:
+                _vn_emote_pintar(tela, self.tipo, ficha, p, st if animar else None)
+            # Durante o repouso, só acordar para a saída. A câmera transforma a
+            # camada inteira, sem precisar reposicionar o desenho quadro a quadro.
+            if animar and (st < 1.2 or st >= fim-.22):
+                renpy.redraw(self, 1/48.)
+            elif not p and st < .2:
+                renpy.redraw(self, .04)
+            else:
+                renpy.redraw(self, max(.001, fim-st-(.22 if animar else 0)))
+            return tela
 
     def vn_emote_ativos():
-        if not persistent.vn_emotes or renpy.is_skipping() or renpy.in_rollback():
+        if not persistent.vn_emotes or renpy.in_rollback():
             return []
         if any(renpy.get_screen(nome) for nome in VN_EMOTES_CONF["modais"]):
             return []
@@ -306,22 +319,21 @@ init 1 python:
         # cada redesenho da tela.
         if "desenho" not in item:
             item["animado"] = _vn_emote_movimento()
-            item["desenho"] = Transform(vn_emote_desenho(item["tipo"], item["animado"]),
-                                        function=_vn_functools.partial(_vn_emote_posicionar, tag=item["tag"]))
+            item["desenho"] = _VnSinal(item["tag"], item["tipo"], item["animado"])
         return item["desenho"]
 
     def vn_emote_mostrar(personagem, tipo):
         """Pede um emote de `tipo` para o personagem visível `personagem`.
 
         Vale para a próxima fala (ou a atual, se chamado no início dela).
-        Devolve False sem efeito quando desativado, em skip/rollback, com tipo
+        Devolve False sem efeito quando desativado, em rollback, com tipo
         desconhecido ou sem o personagem em cena: nunca há sinal solto.
         Não registra acerto, amizade, tempo ou posse.
         """
         if tipo not in VN_EMOTES:
             VN_EMOTE_LOG.append(("emote_desconhecido", personagem, tipo))
             return False
-        if not persistent.vn_emotes or renpy.is_skipping() or renpy.in_rollback():
+        if not persistent.vn_emotes or renpy.in_rollback():
             return False
         alvo = _vn_emote_alvo(personagem)
         if alvo is None:
@@ -367,6 +379,7 @@ init 1 python:
                 if vn_emote_mostrar(momento["character"], momento["emote"]):
                     _vn_emote_itens[-1]["fala"] = agora
                     _vn_emote_itens[-1]["ler"] = momento.get("ler", False)
+                    _vn_emote_itens[-1]["olhar"] = momento.get("olhar")
 
     def _vn_emote_interacao():
         # Pedido que não chegou a uma fala (menu, transição, tela) expira.

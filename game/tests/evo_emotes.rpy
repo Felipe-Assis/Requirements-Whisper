@@ -2,15 +2,15 @@
 init python:
     RW_P05_CENAS = {
         # Entrada real, ID no mapa, fundo claro, fundo escuro.
-        "reticencias": ("im_saude_s4_conversar_developer_security", 8, "escritorio_interior_tarde", "escritorio_interior_noite"),
+        "sono": ("im_saude_s4_conversar_developer_security", 8, "escritorio_interior_tarde", "escritorio_interior_noite"),
         "exclamacao": ("im_saude_s4_estudar_sala_reunioes", 9, "sala_reunioes_tarde", "escritorio_interior_noite"),
         "interrogacao": ("im_saude_s4_ajudar_developer_test", 10, "refeitorio_tarde", "escritorio_interior_noite"),
-        "rabisco": ("im_startup_s2_ajudar_st_techlead", 66, "startup_coworking_tarde", "startup_coworking_noite"),
+        "duvida_davi": ("im_startup_s2_ajudar_st_techlead", 66, "startup_coworking_tarde", "startup_coworking_noite"),
         "gota": ("im_startup_s3_conversar_st_mobile", 67, "startup_coworking_tarde", "startup_coworking_noite"),
         "tensao": ("im_startup_s4_conversar_st_estudante", 68, "bandejao_universitario_tarde", "startup_coworking_noite"),
         "lampada": ("co_14_comemoracao", 48, "compasso_escritorio_tarde_ocupado", "compasso_escritorio_noite"),
         "pensamento": ("im_corporativo_s4_conversar_co_dev", 77, "refeitorio_torre_mesa_meio", "compasso_escritorio_noite"),
-        "coracao": ("co_14_comemoracao", 23, "compasso_escritorio_festa_bolo", "compasso_escritorio_noite"),
+        "maos_juntas": ("co_14_comemoracao", 23, "compasso_escritorio_festa_bolo", "compasso_escritorio_noite"),
     }
 
     def rw_p05_na_fala(numero):
@@ -32,26 +32,19 @@ init python:
             config.show("co_mentora mesa_neutral", at_list=[corp_mesa(585, 225, .34)])
             config.show("co_qualidade neutral", at_list=[corp_pos(1480, .62)])
 
-    def rw_p05_livre(tag, lado):
-        ponto = vn_emote_ancora(tag)
-        if not ponto:
+    def rw_p05_livre(tag):
+        tipo = next(i["tipo"] for i in vn_emote_ativos() if i["tag"] == tag)
+        p = vn_emote_lugar(tag, tipo)
+        if not p:
             return False
-        x, y = ponto
-        base = y + lado * 24 / 512.0
-        if not (lado / 2 <= x <= config.screen_width - lado / 2 and lado <= base <= config.screen_height):
+        a,b,c,d = p.caixa
+        x,y,x1,y1 = vn_emote_cabeca(tag)
+        w = x1-x
+        if max(a-x1, x-c, b-y1, y-d) > w*.13:
             return False
-        if y > vn_emote_cabeca(tag)[1] + .6 * lado:
+        if _vn_sinais.cruza(p.caixa, (x+.10*w, y+.275*w, x1-.10*w, y1)):
             return False
-        if renpy.get_screen("vn_folha"):
-            for a, b, c, d in [(630, 175, 1290, 1080), (1400, 145, 1484, 193)]:
-                if x + lado / 2 > a and x - lado / 2 < c and base > b and base - lado < d:
-                    return False
-        for pessoa in renpy.get_showing_tags("master"):
-            if pessoa in VN_EMOTES_CABECAS:
-                a, b, c, d = vn_emote_cabeca(pessoa)
-                if x + lado / 2 > a and x - lado / 2 < c and base > b and base - lado < d:
-                    return False
-        return True
+        return not any(_vn_sinais.cruza(p.caixa, o) for o in _vn_emote_obstaculos())
 
 testsuite evo_emotes:
     enabled False
@@ -77,8 +70,8 @@ testsuite evo_emotes:
         $ persistent.texto_maior, persistent.vida_movimento, persistent.vn_emotes, _preferences.text_cps = renpy._p05_prefs
         $ del renpy._p05_prefs
 
-    testcase somente_os_nove_sinais:
-        assert eval set(VN_EMOTES) == set(RW_P05_CENAS) == set(VN_EMOTE_LEITURA)
+    testcase catalogo_e_falas:
+        assert eval len(VN_EMOTES) == 21 and set(VN_EMOTES) == set(VN_EMOTE_LEITURA)
         assert eval len(VN_EMOTES_CENAS) == len({(m["source"].rsplit(":", 1)[0], m["text"]) for m in VN_EMOTES_CENAS}) == 89
         assert eval {m["emote"] for m in VN_EMOTES_CENAS} == set(VN_EMOTES)
         assert eval all(renpy.loadable(VN_EMOTE_ARTE.format(t)) for t in VN_EMOTES)
@@ -103,7 +96,7 @@ testsuite evo_emotes:
         $ rw_p05_esperado = {"saude": ("developer_quality", "lampada"), "startup": ("st_mentora", "pensamento"), "corporativo": ("co_qualidade", "lampada")}[rota]
         assert eval [(i["tag"], i["tipo"]) for i in vn_emote_ativos()] == [rw_p05_esperado]
         screenshot rw_insp.cap("folha_" + rota, maior)
-        assert eval rw_p05_livre(rw_p05_esperado[0], vn_emote_tamanho())
+        assert eval rw_p05_livre(rw_p05_esperado[0])
 
     testcase fala_traduzida:
         $ renpy.change_language("english")
@@ -124,27 +117,26 @@ testsuite evo_emotes:
         assert eval vn_emote_ativos() == []
 
     testcase cena:
-        parameter sinal = ["reticencias", "exclamacao", "interrogacao", "rabisco", "gota", "tensao", "lampada", "pensamento", "coracao"]
+        parameter caso = ["sono", "exclamacao", "interrogacao", "duvida_davi", "gota", "tensao", "lampada", "pensamento", "maos_juntas"]
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
-        $ rw_p05_lado = 130 if maior else 112
-        $ rw_p05_label, rw_p05_id, rw_p05_claro, rw_p05_escuro = RW_P05_CENAS[sinal]
+        $ rw_p05_label, rw_p05_id, rw_p05_claro, rw_p05_escuro = RW_P05_CENAS[caso]
+        $ rw_p05_sinal = "interrogacao" if caso == "duvida_davi" else caso
         $ chosen_job = "saude" if "saude" in rw_p05_label else ("startup" if "startup" in rw_p05_label else "corporativo")
         $ renpy.show("bg " + rw_p05_claro)
         run Jump(rw_p05_label)
-        if eval sinal == "coracao":
+        if eval rw_p05_sinal == "maos_juntas":
             advance until screen "choice" timeout 30
             click id "choice_opcao_0"
             advance until screen "choice" timeout 30
             click id "choice_opcao_1"
         advance until eval rw_p05_na_fala(rw_p05_id) timeout 30
-        assert eval [i["tipo"] for i in vn_emote_ativos()] == [sinal]
+        assert eval [i["tipo"] for i in vn_emote_ativos()] == [rw_p05_sinal]
         $ rw_p05_item = vn_emote_ativos()[0]
         assert eval not rw_p05_item["animado"]
-        assert eval renpy.render(vn_emote_desenho(sinal), 1920, 1080, .5, .5).get_size() == (rw_p05_lado, rw_p05_lado)
-        assert eval rw_p05_livre(rw_p05_item["tag"], rw_p05_lado)
-        assert eval renpy.get_screen("vn_emotes", layer="master")._tts(False) == (__(VN_EMOTE_LEITURA[sinal]) if rw_p05_item["ler"] else "")
-        screenshot rw_insp.cap(sinal + "_claro", maior)
+        assert eval rw_p05_livre(rw_p05_item["tag"])
+        assert eval renpy.get_screen("vn_emotes", layer="master")._tts(False) == (__(VN_EMOTE_LEITURA[rw_p05_sinal]) if rw_p05_item["ler"] else "")
+        screenshot rw_insp.cap(caso + "_claro", maior)
         # A gravação do primeiro PNG pode consumir toda a duração do sinal.
         $ renpy.show("bg " + rw_p05_escuro, zorder=-1)
         $ renpy.hide_screen("vn_emotes", layer="master")
@@ -153,7 +145,7 @@ testsuite evo_emotes:
         $ renpy.restart_interaction()
         pause .1
         assert eval renpy.showing("bg " + rw_p05_escuro)
-        screenshot rw_insp.cap(sinal + "_escuro", maior)
+        screenshot rw_insp.cap(caso + "_escuro", maior)
 
 # Rodar com o mapa aplicado e as medidas da frente Encaixe. O padrão de
 # personagem não serve como prova de que a pose exibida foi medida.
