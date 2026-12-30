@@ -225,6 +225,7 @@ screen notebook_registros():
     default documento_id = rw_notebook_lugar.get("documento_id")
     default mensagem_id = rw_notebook_lugar.get("mensagem_id")
     default registro_id = rw_notebook_lugar.get("registro_id")
+    default pagina = rw_notebook_lugar.get("pagina", "registros")
     default contato_id = rw_notebook_lugar.get("contato_id")
     default rolagem = ui.adjustment(value=rw_notebook_lugar.get("rolagem", 0), changed=notebook_rolou)
     default rolagem_lista = ui.adjustment()
@@ -291,7 +292,7 @@ screen notebook_registros():
                 padding (28, 20)
                 vbox:
                     spacing 14
-                    use notebook_pagina(aba, documento_id, mensagem_id, registro_id, contato_id, rolagem, rolagem_lista, papo_rolagem, mensagens, cores, estilo, tam_texto)
+                    use notebook_pagina(aba, documento_id, mensagem_id, registro_id, pagina, contato_id, rolagem, rolagem_lista, papo_rolagem, mensagens, cores, estilo, tam_texto)
 
 
 screen notebook_titulo(titulo, dica, cores, tam):
@@ -301,7 +302,7 @@ screen notebook_titulo(titulo, dica, cores, tam):
             text dica style "caderno_dica" size (tam - 4)
 
 
-screen notebook_pagina(aba, documento_id, mensagem_id, registro_id, contato_id, rolagem, rolagem_lista, papo_rolagem, mensagens, cores, estilo, tam_texto):
+screen notebook_pagina(aba, documento_id, mensagem_id, registro_id, pagina, contato_id, rolagem, rolagem_lista, papo_rolagem, mensagens, cores, estilo, tam_texto):
     $ documentos = notebook_documentos()
     $ documento = notebook_documento(documento_id) if documento_id else None
     $ mensagem = next((msg for msg in mensagens if msg["id"] == mensagem_id), None)
@@ -327,7 +328,7 @@ screen notebook_pagina(aba, documento_id, mensagem_id, registro_id, contato_id, 
     if aba == "papo":
         use notebook_papo(contato_id, papo_rolagem, cores, estilo, tam_texto)
     elif aba == "registros":
-        use notebook_caderno(registro_id, rolagem, cores, estilo, tam_texto)
+        use notebook_caderno(pagina, registro_id, rolagem, cores, estilo, tam_texto)
     else:
         hbox:
             spacing 20

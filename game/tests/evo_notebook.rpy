@@ -254,3 +254,23 @@ testsuite evo_notebook:
         $ pistas = {"co_p_norte"}
         assert eval caderno_excecao("co_reg_legado")["contato"] == "co_legado"
         assert eval all(quem in AMIGOS_DATA for _c, _t, quem, _s in CADERNO_EXCECOES.values())
+
+    testcase licao_so_de_semana_encerrada:
+        parameter rota = ["startup", "saude", "corporativo"]
+        $ chosen_job = rota
+        $ registros = {r["id"] for r in route_records(rota)[:3]}
+        assert eval all(len(CADERNO_SEMANAS[rota]) == 8 and len(s) == 3 and all(s) for s in CADERNO_SEMANAS[rota])
+        $ agenda_semana_atual = 1
+        assert eval caderno_semanas() == []
+        $ agenda_semana_atual = 3
+        assert eval caderno_semanas() == [2, 1]
+        $ rw_notebook_lugar.update(aba="registros", pagina="semanas")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval rw_nb2.tem("notebook_semana_2") and rw_nb2.tem("notebook_semana_1") and not rw_nb2.tem("notebook_semana_3")
+        assert eval "aberta" in rw_nb2.fala("notebook_pagina_semanas")
+        $ rw_nb2.cap("semanas_" + rota)
+        pause 0.1
+        click id "notebook_pagina_palavras"
+        pause 0.2
+        assert eval rw_nb2.escopo("pagina") == "palavras"

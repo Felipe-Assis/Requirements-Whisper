@@ -1,6 +1,12 @@
 # Páginas do notebook: a mesa, o caderno de registros, o Papo, os favores e as conquistas.
 # A janela e a navegação ficam em notebook_screen.rpy.
 
+define NOTEBOOK_CADERNO = (
+    ("registros", _("Registros")),
+    ("semanas", _("Semanas")),
+    ("palavras", _("Palavras")),
+)
+
 define NOTEBOOK_BILHETES = {
     "startup": _("devolver a chave da sala de vidro"),
     "saude": _("levar o carregador do gravador"),
@@ -146,7 +152,7 @@ screen notebook_mesa(cores, estilo, tam):
                             text_size tam
                             id "notebook_continuar"
                             alt (__("Abrir o registro") + ": " + __(achados[-1]["title"]))
-                            action Function(notebook_ir, aba="registros", registro_id=achados[-1]["id"], documento_id=None, mensagem_id=None)
+                            action Function(notebook_ir, aba="registros", pagina="registros", registro_id=achados[-1]["id"], documento_id=None, mensagem_id=None)
                 else:
                     text _("Escolha uma vaga na história para abrir a agenda e os registros do projeto."):
                         style "caderno_texto"
@@ -205,7 +211,7 @@ screen notebook_mesa(cores, estilo, tam):
                             text nome_app font gui.interface_text_font size (tam - 6) color "#ffffff" xalign 0.5 text_align 0.5 alt ""
 
 
-screen notebook_caderno(registro_id, rolagem, cores, estilo, tam):
+screen notebook_caderno(pagina, registro_id, rolagem, cores, estilo, tam):
     $ projeto = notebook_projeto_escolhido()
     $ dados = registros_rota() if projeto else []
     $ achados = [rec for rec, ok in dados if ok]
@@ -218,6 +224,39 @@ screen notebook_caderno(registro_id, rolagem, cores, estilo, tam):
             size tam
             id "notebook_sem_projeto"
     else:
+        hbox:
+            spacing 12
+            for pagina_id, rotulo in NOTEBOOK_CADERNO:
+                textbutton __(rotulo):
+                    style (estilo + "_botao")
+                    text_size (tam - 2)
+                    id ("notebook_pagina_" + pagina_id)
+                    selected pagina == pagina_id
+                    alt __(rotulo)
+                    selected_alt (__(rotulo) + ", " + __("página aberta"))
+                    action Function(notebook_ir, pagina=pagina_id)
+    if projeto and pagina != "registros":
+        viewport:
+            style_prefix "caderno"
+            id "notebook_lista"
+            yadjustment rolagem
+            mousewheel True
+            draggable True
+            pagekeys True
+            scrollbars "vertical"
+            vscrollbar_unscrollable "hide"
+            vbox:
+                spacing 16
+                xsize 1326
+                if pagina == "semanas":
+                    use notebook_semanas(cores, tam)
+                else:
+                    frame:
+                        style "nb_painel"
+                        padding (30, 24)
+                        xfill True
+                        use glossario_palavras(tam)
+    elif projeto:
         hbox:
             spacing 24
             viewport:
@@ -277,6 +316,28 @@ screen notebook_caderno(registro_id, rolagem, cores, estilo, tam):
                             text _("O primeiro registro aparece quando a equipe explicar algo do trabalho.") style "caderno_texto" size tam
                         else:
                             use notebook_registro(aberto, cores, estilo, tam)
+
+
+screen notebook_semanas(cores, tam):
+    $ semanas = caderno_semanas()
+    if not semanas:
+        text _("Quando a semana terminar, o que ela ensinou fica guardado aqui.") style "caderno_texto" size tam id "notebook_semanas_vazio"
+    for semana in semanas:
+        $ licao = caderno_licao(semana)
+        frame:
+            background pal_caixa("#fffdf5", "#e2dcc6", 2)
+            padding (34, 24)
+            xfill True
+            vbox:
+                spacing 12
+                text caderno_semana_titulo(semana) style "caderno_texto" size (tam + 4) bold True id ("notebook_semana_%d" % semana) substitute False
+                for rotulo, texto in ((_("O que aconteceu"), licao["aconteceu"]), (_("A regra"), licao["regra"]), (_("Ficou em aberto"), licao["aberto"])):
+                    vbox:
+                        spacing 2
+                        text __(rotulo) style "caderno_dica" size (tam - 4) bold True color cores["cor"]
+                        text __(texto) style "caderno_texto" size tam
+                if licao["registros"]:
+                    text __("Registros da semana: {nomes}").format(nomes=", ".join(__(nome) for nome in licao["registros"])) style "caderno_dica" size (tam - 4) substitute False
 
 
 screen notebook_registro(rec, cores, estilo, tam):

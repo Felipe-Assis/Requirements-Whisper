@@ -37,6 +37,88 @@ init python:
         "co_reg_verificacao": ("co_qualidade", _("Sem o registro, como eu vou conferir?"), 1),
     }
 
+    # Lição de cada semana encerrada: o que aconteceu, a regra e o que ficou em aberto.
+    CADERNO_SEMANAS = {
+        "saude": (
+            (_("Você conheceu a equipe do ByeByeFumo e as seis etapas do projeto."),
+             _("Uma etapa depende da outra. O erro do começo reaparece lá na frente."),
+             _("O roteiro da entrevista ainda está em branco.")),
+            (_("[NOME_DOUTORA_2] contou que perdeu um histórico inteiro no meio do plantão."),
+             _("Peça um caso que aconteceu. Ele mostra com quem foi, onde foi e o que se perdeu."),
+             _("[NOME_DOUTORA_1] quer relatórios e [NOME_DOUTORA_2] quer avisos. Falta combinar o que vem primeiro.")),
+            (_("O documento passou a dizer o que fazer com uma pontuação 11 na escala de Fagerström: recusar."),
+             _("Um critério de aceitação inclui os valores de fronteira e o valor inválido."),
+             _("O critério está escrito, mas o teste ainda não rodou.")),
+            (_("A equipe escolheu a arquitetura e ainda deu conta da festa do [NOME_DEVELOPER_SECURITY]."),
+             _("Toda arquitetura tem um lado ruim. Anote qual é e por que a equipe escolheu assim."),
+             _("A integração com o Adeus Cigarro depende de autorização, e ninguém da equipe conhece a API.")),
+            (_("Nem tudo cabia na primeira entrega. A equipe escolheu dois itens e fechou o cronograma."),
+             _("Decidir o que vem primeiro conta tanto quanto programar."),
+             _("Falta começar o código do cadastro de pacientes.")),
+            (_("O cadastro de pacientes ganhou código e passou por revisão."),
+             _("Teste cada parte assim que ela ficar pronta. Duas pessoas olhando acham mais erros que uma."),
+             _("Falta tentar quebrar o sistema antes que alguém de fora tente.")),
+            (_("A equipe conferiu o resultado de cada teste e somou os pontos de segurança."),
+             _("Teste de acesso é tentar abrir o que aquele perfil não pode ver."),
+             _("O sistema ainda não foi para o ar.")),
+            (_("O ByeByeFumo foi ao ar depois que o cadastro de mais de mil pacientes passou no teste."),
+             _("Se o teste final falha, segure a publicação, ache a causa e repita."),
+             _("Falta ver o sistema na rotina do ambulatório.")),
+        ),
+        "startup": (
+            (_("Você lançou um lanche de R$ 7 no ônibus. Ele apareceu duas vezes, e não havia como apagar."),
+             _("Um MVP é pequeno no escopo, nunca na qualidade."),
+             _("Ninguém sabe ainda por que o gasto aparece repetido.")),
+            (_("Bia contou que almoçou uma vez, o app contou duas, e ela ficou três dias sem usar."),
+             _("Pergunte o que aconteceu, não o que a pessoa quer."),
+             _("Bia ainda confere no caderno tudo o que lança no app.")),
+            (_("Excluir um gasto virou uma história com critério e caso limite."),
+             _("Um bom critério diz a situação, a ação e um resultado que dá para conferir."),
+             _("[NOME_ST_TECHLEAD] foi procurar o seu lanche nos registros do servidor. Ainda não disse o que achou.")),
+            (_("A equipe achou a causa: o app mandava de novo, e o servidor contava outro gasto."),
+             _("Pedido novo no meio do caminho se negocia. Mostre o que vai atrasar e registre o acordo."),
+             _("Ninguém sabe se existe um parceiro para a importação bancária, nem quanto custa.")),
+            (_("Os downloads foram para o slide pequeno. O grande ficou para a retenção."),
+             _("Uma boa métrica mostra se a pessoa voltou e se confiou no total."),
+             _("A revisão das lojas pode levar dias, e isso não depende da equipe.")),
+            (_("O gasto repetido acabou nos testes: a rede caiu, voltou, e apareceu um café só."),
+             _("Teste primeiro, mudança pequena e revisão com motivo."),
+             _("Ninguém sabe ainda se o app aguenta os calouros todos de uma vez.")),
+            (_("Bia perguntou se apagar a conta apaga mesmo os gastos. Agora apaga, com o prazo escrito na tela."),
+             _("Guarde pouco, proteja bem e apague quando a pessoa pedir."),
+             _("A versão 1.0 foi para as lojas e espera a aprovação.")),
+            (_("Bia contou no palco que lançou o bandejão no túnel, e ele apareceu uma vez só."),
+             _("O ciclo só termina quando a equipe mede se as pessoas voltam."),
+             _("Falta saber quantos calouros continuam usando no segundo mês.")),
+        ),
+        "corporativo": (
+            (_("[NOME_CO_LEGADO] contou por que a reescrita do SGC em 2016 foi cancelada depois de catorze meses."),
+             _("Em sistema antigo, primeiro conheça o que existe. Depois proteja com testes, e só então mude."),
+             _("Ninguém sabe quantas regras do SGC estão fora dos documentos.")),
+            (_("[NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como."),
+             _("Quando dois pedidos brigam, procure um dado que os dois lados aceitem."),
+             _("O aviso pelo WhatsApp resolve uma necessidade real, mas ninguém sabe quanto custa.")),
+            (_("Duas regras brigaram: a descrição obrigatória e a rotina das 72 h. [NOME_CO_SUPERVISORA] decidiu a exceção."),
+             _("Conflito entre regras se resolve com quem é dono delas."),
+             _("[NOME_CO_DEV] vai passar o fim de semana desenhando um sistema novo.")),
+            (_("A equipe decidiu crescer ao lado do SGC, uma função por vez."),
+             _("Trilha de auditoria só recebe linha nova. Ninguém altera e ninguém apaga."),
+             _("[NOME_CO_LEGADO] se aposenta em março, e metade das rotinas noturnas do SGC não está em documento nenhum.")),
+            (_("O ensaio está feito e a RFC está escrita."),
+             _("Uma boa mudança tem plano de ida e plano de volta."),
+             _("Quem decide é o CAB, na quinta da semana 7.")),
+            (_("Um chamado sem descrição já não é resolvido, e a rotina das 72 h passou a escrever o motivo."),
+             _("Em sistema antigo, primeiro teste o que o código faz hoje. Depois mexa."),
+             _("Falta ver o que acontece quando alguém entra com o perfil errado.")),
+            (_("Uma senha de 2012 saiu do repositório, foi para o cofre e foi trocada."),
+             _("Teste de permissão se faz pelo lado do não."),
+             _("A janela é na sexta que vem, às onze e meia da noite.")),
+            (_("O Compasso foi ao ar ao lado do SGC, dentro da janela."),
+             _("A implantação não encerra o ciclo. Ela abre a próxima conversa."),
+             _("A carga das descrições antigas ficou para outra janela.")),
+        ),
+    }
+
     def caderno_registro(rec):
         """Texto com a frase em destaque e a autoria de um registro."""
         import re
@@ -84,3 +166,22 @@ init python:
         if registro_id == "co_reg_legado" and store.co_farol_reproduzido:
             return {"texto": texto, "contato": "co_dev", "semana": 6}
         return {}
+
+    def caderno_semanas():
+        """Semanas já encerradas, da mais nova para a mais antiga."""
+        if not notebook_projeto_escolhido():
+            return []
+        contexto = retomada_contexto()
+        ultima = contexto["semana_concluida"] or contexto["semana"] - 1
+        return list(range(ultima, 0, -1))
+
+    def caderno_licao(semana):
+        rota = current_route()
+        aconteceu, regra, aberto = CADERNO_SEMANAS[rota][semana - 1]
+        registros = [r["title"] for r, s in zip(route_records(rota), SEMANAS_REGISTROS[rota])
+                     if s == semana and r["id"] in store.registros]
+        return {"aconteceu": aconteceu, "regra": regra, "aberto": aberto, "registros": registros}
+
+    def caderno_semana_titulo(semana):
+        trabalho = AGENDA_SEMANA_TRABALHO.get(current_route(), {}).get(semana) or _("chegada ao estágio")
+        return __("Semana {n}, {trabalho}").format(n=semana, trabalho=__(trabalho))
