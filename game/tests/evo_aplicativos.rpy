@@ -391,6 +391,47 @@ testsuite evo_aplicativos:
         keysym "K_ESCAPE"
         pause until not screen "app_portal"
 
+    testcase joice_nas_quatro_fases:
+        parameter caso = [("celular", False), ("celular", True), ("notebook", False), ("notebook", True)]
+        $ rw_apl_onde, rw_apl_maior = caso
+        $ persistent.texto_maior = rw_apl_maior
+        $ atelie_pecas = []
+        $ rw_apl_semana(3)
+        $ favor_iniciar("pagina_joice")
+        $ favor_retornar("pagina_joice", "preparar")
+        $ favor_escolher("pagina_joice", "permissao", "usos")
+        $ rw_apl_app = ("joice", rw_apl_onde)
+        run Call("rw_apl_tela")
+        pause until screen "app_joice"
+        assert eval len(joice_mesa()) == 3 and joice_descricao("bruxa_lua") == "Ainda sem descrição."
+        screenshot rw_insp.cap("joice_s3_" + rw_apl_onde, rw_apl_maior)
+        assert eval pagina_titulo() == "Página sem título"
+        keysym "K_ESCAPE"
+        pause until not screen "app_joice"
+        $ favor_escolher("pagina_joice", "titulo", "claro")
+        python:
+            for etapa in ("catalogo", "cor", "bilhetes", "painel", "robo", "continuidade"):
+                rw_apl_semana(8)
+                favor_retornar("pagina_joice", etapa)
+        $ rw_apl_app = ("joice", rw_apl_onde)
+        run Call("rw_apl_tela")
+        pause until screen "app_joice"
+        assert eval len(joice_mesa()) == 9
+        screenshot rw_insp.cap("joice_s8_" + rw_apl_onde, rw_apl_maior)
+        click id "pagina_obra_girassol"
+        pause 0.1
+        click id "joice_copiar"
+        pause 0.1
+        assert id "joice_copiado"
+        screenshot rw_insp.cap("joice_perto_" + rw_apl_onde, rw_apl_maior)
+        if eval rw_apl_onde == "celular":
+            click id "joice_aba_pode"
+            pause 0.1
+            assert "Me pergunte antes."
+            screenshot rw_insp.cap("joice_pode_" + rw_apl_onde, rw_apl_maior)
+        keysym "K_ESCAPE"
+        pause until not screen "app_joice"
+
     testcase tocador_por_musica:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
