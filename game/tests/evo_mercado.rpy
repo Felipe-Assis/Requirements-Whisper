@@ -367,7 +367,7 @@ testsuite evo_mercado:
 
     testcase trajeto_adianta_as_camadas:
         # Pela hora de chegar, e não pela de sair.
-        parameter hora = [17, 18]
+        parameter hora = [18, 19]
         $ rw_merc_hora = hora
         $ renpy.free_memory()
         run Jump("rw_mercado_trajeto")
@@ -376,8 +376,8 @@ testsuite evo_mercado:
         pause until eval rw_merc_guardada("mov_mercado_camadas") and rw_merc_guardada("mov_soltas") timeout 10
         pause 0.5
         assert eval rw_merc_guardada("mov_mercado_camadas") and rw_merc_guardada("mov_nuvens") and rw_merc_guardada("mov_soltas")
-        assert eval rw_merc_guardada("mercado_exterior_noite") == (hora == 18)
-        assert eval rw_merc_guardada("mercado_exterior_dia") == (hora == 17)
+        assert eval rw_merc_guardada("mercado_exterior_noite") == (hora == 19)
+        assert eval rw_merc_guardada("mercado_exterior_dia") == (hora == 18)
 
     testcase bando_logo_na_chegada:
         # O bando entra voando pela borda, e não no meio do céu; perto dos 2 s já está no quadro.
