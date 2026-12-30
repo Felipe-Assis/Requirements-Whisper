@@ -6,6 +6,7 @@ default foto_detalhe = None
 
 init python:
     FOTO_LIMITE = 24
+    FOTO_LIMITE_PNG = 6
     FOTO_FILTROS = (
         ("normal", _("Sem filtro"), IdentityMatrix()),
         ("pb", _("Preto e branco"), SaturationMatrix(0)),
@@ -49,7 +50,15 @@ init python:
             self.avisos = frozenset()
             self.papel = None
 
+        def aceita_formato(self, foto, trocar=None):
+            if not foto["img"].startswith(b"\x89PNG"):
+                return True
+            return sum(f["img"].startswith(b"\x89PNG") for i, f in enumerate(self.fotos)
+                       if i != trocar) < FOTO_LIMITE_PNG
+
         def guardar(self, foto, trocar=None):
+            if not self.aceita_formato(foto, trocar):
+                return False
             if trocar is None:
                 if len(self.fotos) >= FOTO_LIMITE:
                     return False
@@ -171,22 +180,56 @@ init python:
         ui.interact(suppress_overlay=True, suppress_window=True)
         return renpy.screenshot_to_bytes((1280, 720))
 
-    def foto_revelar(imagem, quadro, vertical, filtro, rostos):
-        import io
+    def foto_remover_temporario(caminho):
+        import os
+        try:
+            os.remove(caminho)
+        except OSError:
+            # O antivírus pode segurar o arquivo depois da leitura.
+            pass
+
+    def foto_limpar_temporarios():
+        import os, re
+        try:
+            nomes = os.listdir(config.savedir)
+        except OSError:
+            return
+        for nome in nomes:
+            if re.fullmatch(r"rw_camera_[a-z0-9_]{8}\.jpg", nome):
+                foto_remover_temporario(os.path.join(config.savedir, nome))
+
+    def foto_jpeg(recorte):
         import renpy.pygame as pg
         import os, tempfile
-        superficie = pg.image.load(io.BytesIO(imagem), "visor.png")
-        tamanho = (360, 640) if vertical else (640, 360)
-        recorte = pg.transform.smoothscale(superficie.subsurface(quadro), tamanho)
         # pygame_sdl2 grava JPEG por caminho, mas não aceita BytesIO.
-        fd, caminho = tempfile.mkstemp(suffix=".jpg", dir=config.savedir)
+        fd, caminho = tempfile.mkstemp(prefix="rw_camera_", suffix=".jpg", dir=config.savedir)
         try:
             os.close(fd)
             pg.image.save(recorte, caminho)
             with open(caminho, "rb") as fluxo:
                 dados = fluxo.read()
+            if dados.startswith(b"\xff\xd8") and dados.endswith(b"\xff\xd9"):
+                return dados
         finally:
-            os.remove(caminho)
+            foto_remover_temporario(caminho)
+
+    def foto_revelar(imagem, quadro, vertical, filtro, rostos):
+        import io
+        import renpy.pygame as pg
+        from renpy.display.module import save_png
+        superficie = pg.image.load(io.BytesIO(imagem), "visor.png").subsurface(quadro)
+        tamanho = (360, 640) if vertical else (640, 360)
+        recorte = pg.transform.smoothscale(superficie, tamanho)
+        try:
+            dados = foto_jpeg(recorte)
+        except Exception:
+            # Tanto o sistema de arquivos quanto o codificador podem falhar.
+            dados = None
+        if not dados:
+            tamanho = (270, 480) if vertical else (480, 270)
+            with io.BytesIO() as fluxo:
+                save_png(pg.transform.smoothscale(superficie, tamanho), fluxo, 6)
+                dados = fluxo.getvalue()
         x, y, w, h = quadro
         dentro = tuple(tag for tag, (a, b, *_) in rostos.items() if x <= a < x+w and y <= b < y+h)
         # A caixa inclui a margem transparente. Na dúvida, evitar dizer que alguém sumiu.
@@ -204,8 +247,11 @@ init python:
     def foto_matriz(filtro):
         return next(m for chave, nome, m in FOTO_FILTROS if chave == filtro)
 
+    def foto_dados(foto):
+        return im.Data(foto["img"], "foto.png" if foto["img"].startswith(b"\x89PNG") else "foto.jpg")
+
     def foto_imagem(foto, largura, altura):
-        return Transform(im.Data(foto["img"], "foto.jpg"), xysize=(largura, altura),
+        return Transform(foto_dados(foto), xysize=(largura, altura),
                          fit="contain", matrixcolor=foto_matriz(foto["filtro"]))
 
     def foto_usar_papel(indice):
@@ -217,7 +263,7 @@ init python:
         i = fotos_minhas.papel
         if i is not None and rw_papel_parede == "foto_camera":
             foto = fotos_minhas.fotos[i]
-            return Transform(im.Data(foto["img"], "foto.jpg"), matrixcolor=foto_matriz(foto["filtro"]))
+            return Transform(foto_dados(foto), matrixcolor=foto_matriz(foto["filtro"]))
 
     def foto_descricao(foto):
         pessoas = [__(AMIGOS_DATA[tag]["name"]) for tag in foto["rosto"]]

@@ -51,7 +51,9 @@ label foto_retorno(indice_foto, pessoa):
                 npc_roommate "Já vi. O [NOME_FAVOR_GUTO] fez figurinha."
     elif pessoa == "st_mobile":
         "{i}Você mostra a foto para o [NOME_ST_MOBILE].{/i}"
-        if not com_rosto and pessoa not in corpo:
+        if not com_rosto and pessoa in corpo:
+            st_mobile "Só veio metade de mim. E eu acenei pra foto inteira."
+        elif not com_rosto:
             if detalhe == "bolo":
                 st_mobile "Cadê eu? Tá, o bolo saiu bem."
             else:
@@ -66,6 +68,8 @@ label foto_retorno(indice_foto, pessoa):
         menu (tipo="conversa"):
             "Quer uma sem acenar?" if com_rosto:
                 st_mobile "Não dá. A mão vai sozinha."
+            "Fica só aqui" if not com_rosto:
+                pass
             "Mandar para ele":
                 $ foto_enviar(indice_foto, pessoa)
                 if detalhe == "bolo" and com_rosto:
@@ -74,7 +78,9 @@ label foto_retorno(indice_foto, pessoa):
                     st_mobile "Valeu! Já chegou aqui."
     elif pessoa == "developer_coding":
         "{i}Você mostra a foto para o [NOME_DEVELOPER_CODING].{/i}"
-        if not com_rosto and pessoa not in corpo:
+        if not com_rosto and pessoa in corpo:
+            developer_coding "Sem a cabeça. Pelo menos a olheira não apareceu."
+        elif not com_rosto:
             developer_coding "Eu tava aí. Tenho testemunha."
         elif pb:
             developer_coding "Preto e branco. Dá pra dizer que essa olheira é sombra."
@@ -82,7 +88,9 @@ label foto_retorno(indice_foto, pessoa):
             developer_coding "De primeira? Eu programo o timer pra tirar vinte e quatro e escolho uma."
     elif pessoa == "co_dev":
         "{i}Você mostra a foto para o [NOME_CO_DEV].{/i}"
-        if not com_rosto and pessoa not in corpo:
+        if not com_rosto and pessoa in corpo:
+            co_dev "Pra crachá essa não serve, né? Faltou a cara."
+        elif not com_rosto:
             co_dev "Eu dei um passo pro lado e saí da foto inteira. Que talento."
         elif pb:
             co_dev "Em preto e branco parece que eu já tenho uns dez anos de firma."

@@ -17,7 +17,47 @@ init python:
     def evo_camera_dimensoes(foto):
         import io
         import renpy.pygame as pg
-        return pg.image.load(io.BytesIO(foto["img"]), "foto.jpg").get_size()
+        nome = "foto.png" if foto["img"].startswith(b"\x89PNG") else "foto.jpg"
+        return pg.image.load(io.BytesIO(foto["img"]), nome).get_size()
+
+    def evo_camera_falha(etapa, imagem):
+        import os, tempfile
+        import renpy.pygame as pg
+        def falhar(*args, **kwargs):
+            if etapa in ("meio", "truncado"):
+                with open(args[1], "wb") as f:
+                    f.write(b"\xff\xd8meio")
+            if etapa not in ("vazio", "truncado"):
+                raise OSError("falha simulada")
+        modulo, nome = {"criar": (tempfile, "mkstemp"), "apagar": (os, "remove")}.get(etapa, (pg.image, "save"))
+        original = getattr(modulo, nome)
+        try:
+            setattr(modulo, nome, falhar)
+            return foto_revelar(imagem, (0,0,1280,720), False, "normal", {})
+        finally:
+            setattr(modulo, nome, original)
+
+    def evo_camera_temporarios():
+        import os
+        return set(n for n in os.listdir(config.savedir) if n.endswith(".jpg"))
+
+    def evo_camera_sem_jpeg():
+        import os, tempfile
+        original = tempfile.mkstemp
+        def simular(*args, **kwargs):
+            if kwargs.get("prefix") == "rw_camera_":
+                raise PermissionError("pasta sem permissão (simulado)")
+            return original(*args, **kwargs)
+        with tempfile.NamedTemporaryFile(dir=config.savedir, prefix="rw_camera_outro-", suffix=".jpg", delete=False) as arquivo:
+            caminho = arquivo.name
+        try:
+            tempfile.mkstemp = simular
+            foto_abrir()
+            assert os.path.exists(caminho)
+        finally:
+            tempfile.mkstemp = original
+            if os.path.exists(caminho):
+                os.remove(caminho)
 
     def evo_camera_medir():
         import time, os
@@ -45,6 +85,10 @@ label evo_camera_palco:
 
 testsuite evo_camera:
     before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            # As telas da câmera interagem na mesma linha de roteiro.
+            ts._test.timeout = 20
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
@@ -72,7 +116,7 @@ testsuite evo_camera:
         assert eval anterior == (quick_menu, show_clock, inventory_enabled)
 
     testcase salvar_durante:
-        parameter ponto = ["visor", "legenda", "recusa", "retorno"]
+        parameter ponto = ["visor", "legenda", "recusa", "retorno", "album", "troca", "leitor"]
         assert eval quick_menu and show_clock and inventory_enabled
         $ renpy.retain_after_load()
         if eval ponto == "recusa":
@@ -85,12 +129,32 @@ testsuite evo_camera:
             run Function(foto_mostrar, 0, "joice")
             pause until "Você mostra a foto"
         else:
+            $ foto_codigo = "pingo"
             run Function(foto_abrir)
             pause until screen "foto_visor"
-            if eval ponto == "legenda":
+            if eval ponto == "album":
+                $ quadro = renpy.get_screen_variable("imagem", screen="foto_visor")
+                $ fotos_minhas.guardar(foto_revelar(quadro, (0,0,1280,720), False, "normal", {}))
+                keysym "K_a"
+                pause until screen "foto_album"
+            elif eval ponto == "leitor":
+                keysym "K_l"
+                pause until screen "foto_leitor"
+            elif eval ponto == "troca":
+                $ evo_camera_encher()
+                keysym "K_RETURN"
+                pause until screen "foto_legenda"
+                keysym "K_RETURN"
+                pause until screen "foto_album"
+                click id "foto_trocar_0"
+                pause until screen "foto_substituir"
+            elif eval ponto == "legenda":
                 keysym "K_RETURN"
                 pause until screen "foto_legenda"
         $ renpy._foto_sem_barra = not any(renpy.get_screen(t) for t in ("quick_menu", "top_right_clock", "inventory_button"))
+        if eval ponto in ("album", "troca", "leitor"):
+            pause 0.2
+            $ evo_camera_cap("durante-" + ponto)
         $ renpy.save("evo_camera_durante")
         run FileLoad("evo_camera_durante", confirm=False, slot=True)
         pause until "A luz mudou."
@@ -99,7 +163,45 @@ testsuite evo_camera:
         assert screen "quick_menu"
         assert screen "top_right_clock"
         assert screen "inventory_button"
+        assert eval len(fotos_minhas.fotos) == (FOTO_LIMITE if ponto == "troca" else int(ponto in ("retorno", "album")))
         $ evo_camera_cap("apos-save-" + ponto)
+
+    testcase gravacao:
+        $ quadro = renpy.screenshot_to_bytes((1280,720))
+        $ antes = evo_camera_temporarios()
+        python:
+            for etapa in ("criar", "gravar", "meio", "vazio", "truncado", "criar"):
+                f = evo_camera_falha(etapa, quadro)
+                assert f["img"].startswith(b"\x89PNG") and evo_camera_dimensoes(f) == (480,270)
+                assert fotos_minhas.guardar(f)
+        assert eval evo_camera_temporarios() == antes
+        $ aceitou = fotos_minhas.guardar(f)
+        assert eval len(fotos_minhas.fotos) == 6 and not aceitou
+        $ f = evo_camera_falha("apagar", quadro)
+        $ aceitou = fotos_minhas.guardar(f)
+        assert eval f["img"].startswith(b"\xff\xd8") and aceitou
+        assert eval len(evo_camera_temporarios() - antes) == 1
+        run Function(evo_camera_sem_jpeg)
+        pause until screen "foto_visor"
+        keysym "K_RETURN"
+        pause 0.4
+        $ evo_camera_cap("limite-png")
+        $ renpy._foto_aviso = renpy.get_screen("foto_visor")._tts_all(False) if renpy.get_screen("foto_visor") else ""
+        if screen "foto_legenda":
+            keysym "K_ESCAPE"
+            pause until screen "foto_visor"
+        keysym "K_ESCAPE"
+        pause until "A luz mudou."
+        assert eval "Não deu para guardar esta foto agora." in renpy._foto_aviso
+        assert eval evo_camera_temporarios() == antes
+        $ fotos_minhas.apagar(0)
+        $ aceitou = fotos_minhas.guardar(evo_camera_falha("criar", quadro))
+        assert eval aceitou and len(fotos_minhas.fotos) == 7
+        $ renpy.save("evo_camera_png")
+        run FileLoad("evo_camera_png", confirm=False, slot=True)
+        pause until "A luz mudou."
+        assert eval len(fotos_minhas.fotos) == 7
+        assert eval evo_camera_dimensoes(fotos_minhas.fotos[0]) == (480,270)
 
     testcase sem_celular:
         $ item_celular = False
@@ -156,9 +258,24 @@ testsuite evo_camera:
         $ evo_camera_cap("visor-pe-" + str(maior))
         keysym "K_RETURN"
         pause until screen "foto_legenda"
-        click "O morro torto"
+        if eval maior:
+            keysym "K_TAB"
+        else:
+            keysym "K_DOWN"
+        pause 0.2
+        $ evo_camera_cap("sugestao-" + str(maior))
+        keysym "K_RIGHT"
+        keysym "K_RETURN"
+        pause until screen "foto_legenda"
+        assert eval not fotos_minhas.fotos and renpy.get_screen_variable("legenda", screen="foto_legenda") == "Um banco na sombra"
+        keysym "K_DOWN"
+        keysym "K_RETURN"
         pause 0.2
         $ evo_camera_cap("legenda-pe-" + str(maior))
+        keysym "K_DOWN"
+        pause 0.2
+        $ evo_camera_cap("sugestao-marcada-" + str(maior))
+        keysym "K_UP"
         keysym "K_RETURN"
         pause until "A luz mudou."
         assert eval "A abre Fotos" in renpy._foto_ajuda and "L para Ler código" in renpy._foto_ajuda
@@ -183,6 +300,41 @@ testsuite evo_camera:
         advance until "Cadê minha cabeça?"
         click "Voltar para as fotos"
         pause until "A luz mudou."
+
+    testcase cintura:
+        parameter ator = ["st_mobile", "developer_coding", "co_dev"]
+        parameter filtro = ["normal", "pb"]
+        $ renpy.hide("joice")
+        $ renpy.show(ator + " neutral", at_list=[center_zoom])
+        run Function(foto_abrir)
+        pause until screen "foto_visor"
+        $ quadro = renpy.get_screen_variable("imagem", screen="foto_visor")
+        $ f = foto_revelar(quadro, (480,400,320,180), False, filtro, foto_rostos())
+        keysym "K_ESCAPE"
+        pause until "A luz mudou."
+        assert eval ator in f["corpo"] and not f["rosto"]
+        $ fotos_minhas.guardar(f)
+        run Function(foto_mostrar, 0, ator)
+        if eval ator == "st_mobile":
+            advance until "Só veio metade de mim."
+        elif eval ator == "developer_coding":
+            advance until "Sem a cabeça."
+        else:
+            advance until "Pra crachá essa não serve"
+        pause 0.2
+        $ evo_camera_cap(ator + "-" + filtro)
+        if eval ator == "st_mobile":
+            advance until screen "choice"
+            assert not "Quer uma sem acenar?"
+            if eval filtro == "pb":
+                click "Fica só aqui"
+            else:
+                click "Mandar para ele"
+            advance until "A luz mudou."
+            assert eval (ator in fotos_minhas.fotos[0]["enviada_a"]) == (filtro != "pb")
+        else:
+            click "Voltar para as fotos"
+            pause until "A luz mudou."
 
     testcase davi_sentado:
         $ cam25_corta()

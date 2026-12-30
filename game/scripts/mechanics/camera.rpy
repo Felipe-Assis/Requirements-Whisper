@@ -1,6 +1,7 @@
 init python:
     # Entrar num label dispararia cg_guarda_de_label e apagaria a ilustração.
     def abrir_camera(bloqueio):
+        foto_limpar_temporarios()
         if bloqueio:
             local = (foto_fundo(), bloqueio)
             fala = (bloqueio == "pedido"
@@ -14,8 +15,10 @@ init python:
             return
         imagem = foto_capturar()
         rostos = foto_rostos()
+        aviso = False
         while True:
-            acao = foto_tela("foto_visor", imagem)
+            acao = foto_tela("foto_visor", imagem, aviso)
+            aviso = False
             if acao is True:
                 return
             if acao == "album":
@@ -24,6 +27,9 @@ init python:
                 foto_tela("foto_leitor", foto_codigo)
             else:
                 foto = foto_revelar(imagem, *acao, rostos=rostos)
+                if not fotos_minhas.aceita_formato(foto):
+                    aviso = True
+                    continue
                 legenda = foto_tela("foto_legenda", foto)
                 if not isinstance(legenda, str):
                     continue
@@ -38,6 +44,13 @@ init python:
     def foto_tela(tela, *args, **kwargs):
         renpy.shown_window()
         return renpy.call_screen(tela, *args, **kwargs)
+
+    def foto_focar_legenda(indice):
+        alvo = "foto_campo" if indice < 0 else "foto_sugestao_" + str(indice)
+        return [SetScreenVariable("foco", indice), Function(renpy.set_focus, "foto_legenda", alvo)]
+
+    def foto_escolher_legenda(texto):
+        return [SetScreenVariable("legenda", texto[:40])] + foto_focar_legenda(-1)
 
     def foto_titulo(legenda, tamanho, largura):
         if not legenda:
@@ -118,7 +131,7 @@ style foto_text is default:
     color "#ffffff"
     size 26
 
-screen foto_visor(imagem):
+screen foto_visor(imagem, aviso=False):
     modal True
     zorder 200
     style_prefix "foto"
@@ -150,6 +163,8 @@ screen foto_visor(imagem):
     key "K_DOWN" action SetScreenVariable("py", min(1., py+.1))
     add im.Data(imagem, "visor.png") xysize (1920,1080)
     add Solid("#081820c9")
+    if aviso:
+        text _("Não deu para guardar esta foto agora.") xalign .5 ypos 8 size tam color "#ffdc90"
     fixed:
         xalign .5 ypos 58 xysize (w,h)
         add Transform(im.Data(imagem, "visor.png"), crop=corte, xysize=(w,h), matrixcolor=FOTO_FILTROS[filtro][2])
@@ -203,6 +218,8 @@ screen foto_legenda(foto):
     zorder 200
     style_prefix "foto"
     default legenda = ""
+    default foco = -1
+    $ sugestoes = [__(s) for s in foto_sugestoes(foto)]
     $ tam = 32 if texto_maior_ativo() else 27
     key "game_menu" action Return()
     add Solid("#071821c9")
@@ -225,24 +242,47 @@ screen foto_legenda(foto):
                 text _("Quer escrever uma legenda?") bold True size (tam+12)
                 if teclado_virtual_ativo():
                     button:
+                        id "foto_campo"
                         action Show("editor_toque", alvo=ScreenVariableInputValue("legenda", default=False), titulo=_("Legenda"), limite=40, excluir=None)
                         text (chat_texto_literal(legenda) or _("Escrever")) substitute False size tam
                 else:
                     frame:
+                        id "foto_campo"
                         background Solid("#fffdf8") padding (18,12) xfill True
                         input value ScreenVariableInputValue("legenda") length 40 exclude "" size tam color "#172129" xmaximum 920
-                text (__("%d de 40") % len(legenda)) size (tam-4)
+                hbox:
+                    spacing 34
+                    text (__("%d de 40") % len(legenda)) size (tam-4)
+                    if not teclado_virtual_ativo():
+                        text (_("Enter usa a sugestão. Seta para cima volta ao campo.") if foco >= 0 else _("Enter guarda. Tab ou seta para baixo abre as sugestões.")) size (tam-4)
                 hbox:
                     spacing 12
-                    for sugestao in foto_sugestoes(foto):
-                        textbutton __(sugestao) action SetScreenVariable("legenda", __(sugestao)[:40]) text_size (tam-3) xmaximum 306
+                    for i, sugestao in enumerate(sugestoes):
+                        textbutton sugestao:
+                            id ("foto_sugestao_" + str(i))
+                            action foto_escolher_legenda(sugestao)
+                            hovered SetScreenVariable("foco", i)
+                            unhovered SetScreenVariable("foco", -1)
+                            selected legenda == sugestao[:40]
+                            padding (34, 12, 20, 12) selected_padding (46, 12, 16, 12)
+                            text_size (tam-3) xmaximum 306 yminimum 76
+                            hover_foreground Transform(rw_marcas("#172129", foco=True), xoffset=7)
+                            selected_foreground Transform(rw_marcas("#172129", marcado=True), xoffset=7)
+                            selected_hover_foreground Transform(rw_marcas("#172129", foco=True, marcado=True), xoffset=7)
                 hbox:
                     spacing 18
                     textbutton _("Guardar") action Return(legenda) text_size tam background rw_placa("#ffd478") text_color "#132831"
                     textbutton _("Tirar outra") action Return() text_size tam
                 text _("Sem legenda também pode. A data e o lugar vão sozinhos.") size (tam-3)
-    # Receber Enter antes do botão de sugestão que ficou com o foco.
-    key ["K_RETURN", "K_KP_ENTER"] action Return(legenda)
+    # As teclas vêm depois do campo para que ele não consuma as setas primeiro.
+    key ["K_TAB", "K_DOWN"] action foto_focar_legenda(foco+1 if foco+1 < len(sugestoes) else -1)
+    if foco >= 0:
+        key "K_UP" action foto_focar_legenda(-1)
+        key "K_LEFT" action foto_focar_legenda((foco-1) % len(sugestoes))
+        key "K_RIGHT" action foto_focar_legenda((foco+1) % len(sugestoes))
+        key ["K_RETURN", "K_KP_ENTER"] action foto_escolher_legenda(sugestoes[foco])
+    else:
+        key ["K_RETURN", "K_KP_ENTER"] action Return(legenda)
 
 screen foto_na_mao(foto):
     zorder 5
@@ -359,7 +399,7 @@ screen foto_album(trocar=False):
                 text (__("%d de %d") % (len(fotos_minhas.fotos), FOTO_LIMITE)) size (tam+2) yalign .5
                 textbutton (_("Cancelar") if trocar else _("Voltar à câmera")) action Return() text_size tam
             use foto_grade(4, 414, 690, trocar)
-            text _("Quando o álbum enche, você escolhe qual foto sai. Ele nunca apaga sozinho.") size (tam-2)
+            text _("O álbum nunca apaga sozinho. Você escolhe qual foto sai. As cenas ilustradas ficam na outra aba.") size (tam-2)
 
 screen foto_grade(colunas, largura, altura, trocar):
     $ tam = 28 if texto_maior_ativo() else 23
