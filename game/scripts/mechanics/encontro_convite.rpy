@@ -3,11 +3,12 @@
 # O CONVITE NO CELULAR: onde, quando e o que levar. Antes de abrir, nada o anuncia: é surpresa.
 # -------------------------------
 
-style encontro_botao is chat_assunto_button:
+style encontro_botao is nb_botao:
+    padding (14, 10)
     background Solid("#a63a66")
     hover_background Solid("#f7b4cb")
 
-style encontro_botao_text is chat_assunto_button_text:
+style encontro_botao_text is nb_botao_text:
     color "#ffffff"
     hover_color "#3b1022"
     bold True

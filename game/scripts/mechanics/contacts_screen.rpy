@@ -357,7 +357,13 @@ screen app_papo(aparelho="celular"):
                             if grupo:
                                 add AlphaMask(Fixed(Solid("#ffffff"), Transform(CEL_APPS[RW_APP_EMPRESA[cel_rota() or "saude"]][1], xysize=(66, 66), fit="contain", align=(.5, .5)), xysize=(84, 84)), Transform("gui/celular/redondo.png", xysize=(84, 84))) yalign 0.5
                             else:
-                                add contato_redondo(cid, 84, not abre) yalign 0.5
+                                fixed:
+                                    xysize (84, 84)
+                                    yalign 0.5
+                                    add contato_redondo(cid, 84, not abre)
+                                    $ sinal = chat_sinal(cid, 48) if linha["novas"] else None
+                                    if sinal:
+                                        add sinal pos (54, -12) id ("papo_sinal_" + cid)
                             vbox:
                                 yalign 0.5
                                 xsize (320 if linha["ultima"] else 440)
