@@ -478,3 +478,9 @@ Respostas à página [para-aprovar-2.html](para-aprovar-2.html):
 O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Chat nao seria refeita de acordo com os planos (junto com a evolucao do smartphone, etc)? E os Emojis antigos de carinhas nao seriam substituidos? Pode aproveitar e mostrar novamente os novos emojis/icones”.
 
 **Resposta.** Os dois continuam no plano (C02 e P05) e já estão feitos em frentes separadas. [Página com a conversa nova e os nove sinais em cena](conversa-e-sinais.html). A tela antiga e as carinhas saem do jogo quando essas frentes forem juntadas.
+
+## Sinais novos e lugar de cada um, 30/12/2026
+
+“Uma nova ideia de expressao é um coracao partido (💔), um brilho (✨), 💪 (pode deixar, confiança), 🙏 (rezando, alivio, agradecendo), 💤 (cansado ou com preguiça). Pode usar sua criatividade para elaborar outros tambem.” Pediu também um ícone de zangado ou irritado, o sinal pequeno por cima da foto nas conversas do celular, a nuvem com as bolinhas apontando para a cabeça, menos distância e um lugar próprio para cada tipo. Os emojis dentro das mensagens são outra coisa: “é livre de acordo com a personalidade de cada um”.
+
+**Como a coordenação leu.** São doze sinais: os seis pedidos e seis extras (bufando, suspiro, nota musical, nuvenzinha de chuva, foguinho e confete). Entram sem nova votação e aparecem numa página para ele ver. [Pedido completo](achados/implementacao/pedidos/1f-novos-sinais.md).
