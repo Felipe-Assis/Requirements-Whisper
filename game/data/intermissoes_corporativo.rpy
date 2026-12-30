@@ -99,7 +99,7 @@ init 3 python:
         8: {"dia": _("Sexta"), "inicio": (18, 0), "bloco": 180, "mesmo_dia": False,
             "agenda": {"baia": ["co_dev", "co_qualidade"], "cafe": ["co_mentora"], "arquivo": ["co_legado"]},
             "fechados": {"refeitorio": _("Fechado depois das 18h"),
-                         "servidores": _("Reservada para a janela (abre às 23h30)")},
+                         "servidores": _("Reservada para a janela, de 0h às 4h")},
             "ajudar": {}, "observar": {"central": None}, "estudar": None,
             "atividade": {}},
     }
