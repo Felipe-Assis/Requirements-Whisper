@@ -142,7 +142,7 @@ define PLANOS_STARTUP = {
         "fundo": "images/bg/copa_casarao_almoco.png", "meio": "images/planos/copa_almoco_meio.webp",
         "piso": (500, 1120),
         "lugares": {"atras": (800, 0.345), "perto": (1640, 0.72)},
-        "pos": {"esquerda": (800, 0.345), "centro": (1080, 0.345), "direita": (1640, 0.72)},
+        "pos": {"esquerda": (800, 0.50), "centro": (1080, 0.50), "direita": (1640, 0.72)},
     },
     # Mesa comprida da copa, vista da ponta.
     "copa_casarao_mesa": {
