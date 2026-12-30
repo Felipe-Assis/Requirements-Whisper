@@ -317,8 +317,8 @@ init python:
         for entra, coluna, texto in itens:
             if etapa < entra or (qid == "equipe" and etapa and not entra):
                 continue
-            nota = Fixed(Solid("#00000040", xysize=(270, 190), xpos=8, ypos=8), Solid(CORP_POSTITS[coluna % 4], xysize=(270, 190)),
-                         Text(__(texto), size=38, color="#28241d", xysize=(246, 180), xpos=12, ypos=12), xysize=(280, 200))
+            nota = Composite((280, 200), (0, 0), letreiro_suporte("nota", 280, 200, CORP_POSTITS[coluna % 4]),
+                             (19, 12), letreiro_texto(__(texto), 228, 155, 38, "#37312c"))
             partes += [(coluna * largura + 24, altura[coluna]), nota]
             altura[coluna] += 220
         return Composite((1280, 640), *partes)

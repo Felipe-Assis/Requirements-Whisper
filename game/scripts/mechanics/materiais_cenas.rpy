@@ -27,19 +27,19 @@ init python:
                                xalign=0.5 if centro else 0.0, yalign=0.5), xysize=(w, h))
 
     def letreiro_lousa(texto):
-        titulo, _, detalhe = texto.partition("\n")
+        titulo, _, detalhe = __(texto).partition("\n")
         return Composite((660, 250), (0, 0), letreiro_suporte("lousa", 660, 250),
             (52, 30), letreiro_texto(titulo, 536, 78, 64, "#ffdf9c"),
             (52, 108), letreiro_texto(detalhe, 536, 96, 43, "#f3efda"))
 
     def polo_pauta_material():
-        folha = Composite((600, 820), (0, 0), Solid("#eee8d8", xysize=(600, 820)),
-            (40, 45), Text(_("ByeByeFumo\nReunião inicial\n\nRequisitos\nEspecificação\nArquitetura\nCodificação\nTestes\nImplantação"), size=44, color="#35434a", xmaximum=520))
+        folha = Composite((600, 820), (0, 0), letreiro_suporte("folha", 600, 820),
+            (85, 54), letreiro_texto(_("ByeByeFumo\nReunião inicial\n\nRequisitos\nEspecificação\nArquitetura\nCodificação\nTestes\nImplantação"), 452, 668, 44, "#35434a", False))
         return localidade_material_projetado(folha, ((650, 568), (817, 540), (953, 574), (782, 608)))
 
     def saude_entrevista_material():
-        folha = Composite((600, 800), (0, 0), Solid("#eee9dc", xysize=(600, 800)),
-            (45, 45), Text(_("Entrevista\n\nRotina\nDificuldades\nPerguntas abertas\n\nAnotações da equipe"), size=45, color="#414b4c", xmaximum=510))
+        folha = Composite((600, 800), (0, 0), letreiro_suporte("folha", 600, 800),
+            (84, 48), letreiro_texto(_("Entrevista\n\nRotina\nDificuldades\nPerguntas abertas\n\nAnotações da equipe"), 452, 656, 44, "#414b4c", False))
         return Composite((1920, 1080),
             (0, 0), localidade_material_projetado(folha, ((520, 658), (687, 610), (839, 657), (674, 711)), (1672, 941)),
             (0, 0), localidade_material_projetado(folha, ((890, 553), (1026, 516), (1154, 553), (1015, 592)), (1672, 941)))
@@ -58,8 +58,8 @@ init python:
     def campus_aula_folhas(topo):
         partes = []
         for i, tema in enumerate((_("Hierarquia"), _("Critérios"), _("Capacidade"))):
-            folha = Composite((300, 450), (0, 0), Solid("#ede6d8", xysize=(300, 450)),
-                (20, 25), Text(tema, size=38, color="#37434a", xmaximum=260))
+            folha = Composite((300, 450), (0, 0), letreiro_suporte("folha", 300, 450),
+                (39, 28), letreiro_texto(tema, 226, 76, 40, "#37434a"))
             x = 780 + i * 115
             partes += [(0, 0), localidade_material_projetado(folha,
                 ((x, topo), (x+90, topo-7), (x+125, topo+95), (x+25, topo+105)), (1672, 941))]
@@ -139,5 +139,7 @@ init python:
 image polo_pauta = polo_pauta_material()
 image saude_entrevista = saude_entrevista_material()
 image campus_aula_material = DynamicDisplayable(campus_aula_material_dd)
-image campus_aula_folhas = Composite((1920, 1080), *campus_aula_folhas(770))
+image campus_aula_folhas = ConditionSwitch(
+    "renpy.showing('bg campus_sala_noite')", Transform(Composite((1920, 1080), *campus_aula_folhas(770)), matrixcolor=TintMatrix("#e9bc97")),
+    True, Composite((1920, 1080), *campus_aula_folhas(770)))
 image varal_exposicao = DynamicDisplayable(varal_exposicao_material)

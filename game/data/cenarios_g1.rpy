@@ -327,10 +327,9 @@ init 7 python:
         """As três fotos na ordem escolhida, com o título embaixo."""
         partes = []
         for i, q in enumerate(ordem[:3]):
-            partes += [(20 + i * 325, 170), Solid("#fbf7ee", xysize=(310, 330)),
-                       (32 + i * 325, 182), Transform(CAMPUS_FOTO_QUADRO[q], xysize=(286, 230), fit="cover"),
-                       (20 + i * 325, 420), Fixed(Text(FAVOR_CAMPUS_QUADROS[q][0], size=30, color="#28322f", text_align=0.5, xalign=0.5, yalign=0.5),
-                                                  xysize=(310, 76))]
+            partes += [(20 + i * 325, 170), letreiro_suporte("nota", 310, 330, "#fff8eb"),
+                       (34 + i * 325, 185), Transform(CAMPUS_FOTO_QUADRO[q], xysize=(267, 218), fit="cover"),
+                       (34 + i * 325, 405), letreiro_texto(FAVOR_CAMPUS_QUADROS[q][0], 265, 65, 30, "#463932")]
         campus_mural(Composite((1000, 740), *partes))
 
     def campus_avesso_lugar(destino):
@@ -372,6 +371,8 @@ init 7 python:
 
     def campus_mural(material):
         """Prende um material de 1000x740 no mural do plano do quadro."""
+        if plano_nome().endswith("_noite"):
+            material = Transform(material, matrixcolor=TintMatrix("#f6c9b9"))
         renpy.show("campus_mural", what=Fixed(
             localidade_material_projetado(material, ((1290, 195), (1715, 125), (1715, 485), (1290, 480)), (1920, 1080)),
             xysize=(config.screen_width, config.screen_height)))
@@ -379,15 +380,15 @@ init 7 python:
     def campus_mural_mostra():
         # A foto pronta mostra os dois lugares de fala; nos outros formatos ficam os cartões.
         if favor_historia_valor("mostra", "formato") == "dupla":
-            foto = [(50, 40), Solid("#fbf7ee", xysize=(900, 520)),
-                    (70, 58), Transform(CGS["favor_mostra"]["arquivo"], xysize=(860, 484), fit="cover")]
+            foto = [(50, 40), letreiro_suporte("nota", 900, 520, "#fff8eb"),
+                    (74, 56), Transform(CGS["favor_mostra"]["arquivo"], xysize=(814, 456), fit="cover")]
         else:
             foto = []
             for i, cor in enumerate(("petroleo", "amarelo", "branco")):
                 foto += [(-55 + i * 320, 40), Transform("images/favores/objetos/cartoes_mostra_%s.png" % cor, xysize=(470, 470), fit="contain")]
-        legenda = Text(_("Mostra dos três minutos\ngrupo da optativa"), size=46, color="#28322f", text_align=0.5, xalign=0.5, yalign=0.5)
+        legenda = letreiro_texto(_("Mostra dos três minutos\ngrupo da optativa"), 548, 111, 46, "#42382d")
         campus_mural(Composite((1000, 740), *foto,
-            (190, 585), Fixed(Solid("#f2e2a8"), legenda, xysize=(620, 145))))
+            (190, 585), Composite((620, 145), (0, 0), letreiro_suporte("nota", 620, 145, "#ffe9ab"), (22, 10), legenda)))
 
 # Os planos novos soam como a sala. RW_AUDIO é lido em init 20.
 init 21 python:
