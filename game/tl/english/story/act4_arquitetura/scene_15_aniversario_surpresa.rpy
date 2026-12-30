@@ -153,14 +153,8 @@ translate english scene_15_aniversario_surpresa_4b7dfeb7:
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:129
 translate english scene_15_aniversario_surpresa_b64932b0:
 
-    # "{i}Mais tarde, em casa, você repousa após um dia cheio de risadas e desafios.{/i}"
-    "{i}Mais tarde, em casa, você repousa após um dia cheio de risadas e desafios.{/i}"
-
-# game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:130
-translate english scene_15_aniversario_surpresa_152733b8:
-
-    # "{i}Revê mentalmente os momentos do evento surpresa, as conversas animadas, os olhares de gratidão e o quanto a equipe cresceu junta.{/i}"
-    "{i}Revê mentalmente os momentos do evento surpresa, as conversas animadas, os olhares de gratidão e o quanto a equipe cresceu junta.{/i}"
+    # "{i}Mais tarde, em casa, você larga a mochila na cadeira e senta.{/i}"
+    "{i}Mais tarde, em casa, você larga a mochila na cadeira e senta.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:146
 translate english scene_15_aniversario_surpresa_cbb316fc:

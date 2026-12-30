@@ -167,8 +167,7 @@ label scene_15_aniversario_surpresa:
 
     scene expression interior_exploracao_fundo("quarto") as bg
     with fade
-    "{i}Mais tarde, em casa, você repousa após um dia cheio de risadas e desafios.{/i}"
-    "{i}Revê mentalmente os momentos do evento surpresa, as conversas animadas, os olhares de gratidão e o quanto a equipe cresceu junta.{/i}"
+    "{i}Mais tarde, em casa, você larga a mochila na cadeira e senta.{/i}" id scene_15_aniversario_surpresa_b64932b0
     if renpy.showing("bg quarto_noite"):
         scene bg quarto_noite_mesa
         with corte_de_plano
