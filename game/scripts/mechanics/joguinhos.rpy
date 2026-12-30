@@ -549,9 +549,9 @@ init -1 python in jogos:
                 renpy.display.tts.speak(t, translate=False)
             lendo = self.lendo()
             if self.quer and (self.para or not lendo):
+                # Fora de "escrito": o painel Agora continua com a última orientação.
                 self.quer = False
-                self.escrito = __("%s pontos.") % self.J.pts
-                renpy.display.tts.speak(self.escrito, translate=False)
+                renpy.display.tts.speak(__("%s pontos.") % self.J.pts, translate=False)
 
         def anda(self, dt):
             """dt segundos de tela. As regras andam em passos fixos, sempre do mesmo tamanho."""

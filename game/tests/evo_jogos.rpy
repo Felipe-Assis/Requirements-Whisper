@@ -548,6 +548,21 @@ testsuite evo_jogos:
         pause .1
         assert not id "jogos_pontos"
 
+    testcase agora_fica_com_a_orientacao:
+        $ jogos_prova.ouve(.2)
+        run Preference("self voicing", "enable")
+        run Call("joguinhos_abrir", "pombo")
+        pause until screen "joguinhos"
+        click id "jogos_calma"
+        pause until eval jogos_prova.pag() == "jogo"
+        run Function(jogos_prova.anda, None, lambda J: J.pts > 30)
+        pause .4
+        $ rw_jogos_r = jogos.mesa.arte.escrito(jogos.mesa)
+        assert eval "coluna" in rw_jogos_r[0] and "pontos" not in rw_jogos_r[0]
+        run Function(jogos_prova.tecla, 113)
+        pause until eval jogos_prova.totais()
+        assert eval jogos.mesa.arte.escrito(jogos.mesa) == rw_jogos_r
+
     # A voz do Windows, sem volume. Processo encerrado no meio devolve 1.
     testcase pontos_com_a_voz_do_sistema:
         if eval renpy.windows:
