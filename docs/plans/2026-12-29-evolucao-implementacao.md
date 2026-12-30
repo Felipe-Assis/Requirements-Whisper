@@ -269,9 +269,11 @@ Os aceites estão em [decisões, P01 a P16](../evolucao-2026-12-28/decisoes.md).
 | P13 (placa do Kauã) | 3C |
 | P15 | 3E guarda a vaga vista; 3D mostra no epílogo |
 
-P02, P03 e P07 passam pelo dono antes de entrar. As outras não esperam.
+P02, P03 e P07 foram aprovados em 30/12 ([votos](../evolucao-2026-12-28/votos.md)).
 
 ### Onda 2. Celular, notebook e cidade
+
+**Começo antecipado, 30/12.** 2A, 2B, 2D, 2E e 2F começam pelos arquivos próprios enquanto 1B e 1C terminam. Os arquivos ainda reservados às duas (`screens.rpy`, `chat_screen.rpy`, `produtos.rpy`, `story/`) ficam para o segundo lote de cada frente. Todos os testes passam pela fila `vez.sh`, com quatro jogos abertos no máximo.
 
 Opus High cuida das telas e falas. Sol High cuida da fila, fotos e persistência. Astra High diagnostica falha de JPEG, retomada web ou duplicação entre Papo e cenas. Outro Sol High revisa C03, C09, C14 e progresso salvo. Sonnet Medium revisa as demais regras e telas.
 
@@ -378,18 +380,18 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1B | em andamento | | | |
 | 1C | em andamento | ferramenta em `2381dae6` a `17627f4a` | 4.595 falas prontas para aplicar | H01, H02, H03 e H13; depois os 11 lotes; 252 traduções a rever |
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
-| 1D | a fazer | | | |
-| 1E | em revisão | `bdb39a35` | `evo_luz` 2/2, `rostos_vivos` 6/6 e lint limpo | conferir a pele nos servidores; a sombra espera o voto do dono |
+| 1D | em andamento | | | |
+| 1E | luz em ajuste; sombra aprovada | `bdb39a35` | `evo_luz` 2/2, `rostos_vivos` 6/6 e lint limpo | pele nos servidores; ligar a sombra nas cenas |
 | 1F | em revisão | `1352bf50` | 56 casos e 36 capturas | aplicar o mapa depois da 1C e do Encaixe |
-| 1G | amostras prontas | `7f14f04d` a `46ddbce9` | 17 pares para ouvir | escuta do dono |
-| 1H | em andamento, só prova | | | voto do dono |
+| 1G | aprovada, em junção | `7f14f04d` a `46ddbce9` | 17 pares para ouvir | trecho das cenas com a 1C |
+| 1H | aprovada, em implementação | | | quatro cenas e outras parecidas |
 | 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
-| 2A | a fazer | | | |
-| 2B | a fazer | | | |
+| 2A | em andamento, primeiro lote | | | |
+| 2B | em andamento, primeiro lote | | | |
 | 2C | a fazer | | | |
-| 2D | a fazer | | | |
-| 2E | a fazer | | | |
-| 2F | a fazer | | | |
+| 2D | em andamento | | | |
+| 2E | em andamento, primeiro lote | | | |
+| 2F | em andamento | | | |
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | a fazer | | | |
 | 3B | a fazer | | | |

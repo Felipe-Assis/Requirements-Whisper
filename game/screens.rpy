@@ -150,7 +150,7 @@ screen say(who, what):
                 padding (0, 0)
                 text who id "who" size (40 if maior else 34)
 
-        texto_destaque what:
+        texto_fala what:
             id "what"
             xpos inicio_texto
             ypos (92 if who is not None else 48)
