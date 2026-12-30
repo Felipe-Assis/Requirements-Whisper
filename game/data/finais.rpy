@@ -178,7 +178,7 @@ init -1 python:
     # As de favor usam o título do favor e a semana em que ele terminou.
     FINAIS_FOTOS = {
         "t1": (1, _("A manhã em que tudo começou"), 1),
-        "s1": (1, _("O primeiro dia no prédio do projeto"), 0),
+        "s1": (1, _("O primeiro dia no prédio da equipe"), 0),
         "s4": (4, _("O aniversário surpresa"), 0),
         "s6": (8, _("A avaliação final"), 0),
         "u1": (1, _("A chegada ao casarão"), 0),
