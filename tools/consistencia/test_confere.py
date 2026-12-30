@@ -109,3 +109,9 @@ class ErrosPlantados(unittest.TestCase):
         tela = 'screen exemplo():\n    modal True\n    text "Detalhes"\n'
         self.comparar("voltar", tela + '    textbutton "Voltar" action Return()\n', tela)
         self.assertFalse(list(confere.conferir("ui.rpy", tela + '    use navegacao\n')))
+
+    def test_pose(self):
+        def erros(trecho):
+            return list(confere.conferir("cena.rpy", trecho, poses={("st_mobile", "neutral")}))
+        self.assertFalse(erros("show st_mobile neutral at left\nshow st_mobile at right"))
+        self.assertEqual(erros("show st_mobile neutarl"), [(1, "imagem", "st_mobile neutarl")])

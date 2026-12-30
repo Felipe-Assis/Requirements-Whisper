@@ -55,7 +55,7 @@ def blocos(texto):
                         f"{pessoa} em {onde[pessoa]} e {sala}")
 
 
-def conferir(arquivo, texto, fundos=(), sons=()):
+def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
     yield from blocos(texto)
     hora = None
     presentes = set()
@@ -153,6 +153,10 @@ def conferir(arquivo, texto, fundos=(), sons=()):
                 yield i, "hora", f"{hora}h com {m[1]}"
             if semana and m[1] == "transito_noite" and not tempo(rota, int(semana[1]), "livre", hora)["chove"]:
                 yield i, "chuva", f"semana {semana[1]}, tempo seco com {m[1]} pintado com chuva"
+        m = re.match(r'show (\w+) (\w+)', t)
+        if (m and poses and m[1] in PESSOAS and m[2] not in {"at", "as", "behind", "with", "onlayer", "zorder"}
+                and m.groups() not in poses):
+            yield i, "imagem", f"{m[1]} {m[2]}"
         m = re.match(r'(show|hide) (\w+)\b', t)
         if m and m[2] in PESSOAS:
             if m[1] == "hide" or re.search(r'\b(?:portrait|retrato_remoto)\b', t):
@@ -202,9 +206,15 @@ def main():
     if 'renpy.image("bg laboratorio_" + _cn_luz + "_ativo"' in tudo:
         fundos.update(("laboratorio_dia_ativo", "laboratorio_noite_ativo"))
     sons = set(re.findall(r'^define (?:audio\.)?(\w+)', tudo, re.M))
+    poses = set(re.findall(r'^image (\w+) (\w+)', tudo, re.M))
+    copa = re.search(r'COPA_POSES = (\{[^{}]*\})', tudo)
+    if copa:
+        for pessoa, nomes in ast.literal_eval(copa[1]).items():
+            poses.update((pessoa, nome) for nome in nomes
+                         if (GAME / f"images/characters/{pessoa}/{nome}.png").is_file())
     for arq, texto in fontes.items():
         n += 1
-        for linha, codigo, msg in conferir(arq, texto, fundos, sons):
+        for linha, codigo, msg in conferir(arq, texto, fundos, sons, poses):
             erros += 1
             print(f"{arq}:{linha} [{codigo}] {msg}")
     quadros = 0
