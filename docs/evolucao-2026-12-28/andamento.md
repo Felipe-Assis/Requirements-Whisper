@@ -14,6 +14,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | T04 | Carregar que explica | Base pronta | tela na 1B |
 | T05 | Onde eu parei | Base pronta | tela na 1B |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
+| T07 | Só o texto na tela, opção nas Preferências | Sendo feito | frente `evo/caixa`; imagens para o dono ver antes de entrar |
 | J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |
 | P06 | Placas, cartazes e papéis | No jogo | folhas da prova na 1C |
 | P09 | Oito respostas na tela | Sendo feito | 1D, 2A e 3D; vibração e foto na 1G |
@@ -53,7 +54,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Base pronta | 17 lugares prontos; aparece no jogo depois da 1A, 1C e 2A |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
-| P02 | Sombra projetada | Sendo feito | nitidez aprovada; sombra corrigida em `2b269d3f`, em releitura e teste de junção |
+| P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
 | P03 | Objetos pequenos na aproximação | Sendo feito | prontos em onze cenas; entram junto com os textos da 1C |
 | P05 | Emotes sem rosto | Aprovado pelo dono, falta juntar | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |
