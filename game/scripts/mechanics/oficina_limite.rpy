@@ -59,9 +59,12 @@ screen co_limite_controle(tam):
             alt (__("Tempo sem resposta: ") + co_limite_horas(co_limite_minutos()))
         text _("Perto de 72 horas, cada passo vale 1 minuto.") style "nb_dica" size (tam - 4)
 
-# O mesmo instante nos dois relógios. O prazo conta o tempo que passou, não a hora escrita.
-screen co_limite_relogios(minutos, tam):
-    $ linhas = ((_("Aviso ao [NOME_CO_SOLICITANTE]"), CO_LIMITE_AVISO), (_("Este teste"), CO_LIMITE_AVISO + minutos))
+# Os mesmos instantes nos dois relógios. A hora da consulta é a do teste; a do fechamento é a que a rotina gravou.
+screen co_limite_relogios(minutos, fechamento, tam):
+    $ linhas = [(_("Aviso ao [NOME_CO_SOLICITANTE]"), CO_LIMITE_AVISO)]
+    if fechamento is not None:
+        $ linhas.append((_("Fechamento"), fechamento))
+    $ linhas.append((_("Sua consulta"), CO_LIMITE_AVISO + minutos))
     $ letra = 29 if tam > 30 else 26
     vbox:
         spacing 4
@@ -72,7 +75,7 @@ screen co_limite_relogios(minutos, tam):
                     $ dia, hora = co_limite_relogio(instante, fuso)
                     text "[cidade]: [dia!t], [hora]" style "compasso_texto" size letra min_width 350
         $ passou = co_limite_horas(minutos)
-        text _("Passaram [passou] no Rio e em Manaus.") style "compasso_texto" size (tam - 2) bold True
+        text _("Do aviso à consulta: [passou], no Rio e em Manaus.") style "compasso_texto" size (tam - 2) bold True
 
 screen co_limite_tela(chamada=False):
     modal True
@@ -82,26 +85,30 @@ screen co_limite_tela(chamada=False):
     $ fechar = Return() if chamada else Hide("co_limite_tela")
     $ largar = [Function(co_limite_encerrar), fechar] if chamada else Function(ui_manter_tela, co_limite_encerrar)
     $ copia = d["copia"] + 1 if d else 0
+    $ altura = 780 if d else 700 if tam > 30 else 740
     add Solid("#000000cc")
     key "game_menu" action (largar if d else fechar)
     key "K_n" action (largar if d else fechar)
     frame:
         style "nb_painel"
         align (0.5, 0.5)
-        xysize (1840, 1010)
+        xysize (1840, 1040)
         padding (32, 26)
         vbox:
             spacing 12
             text (_("Desafio do [NOME_CO_DEV] · cópia [copia] de 3") if d else _("Testar perto das 72 horas")) style "nb_titulo"
             text (_("O certo é fechar com 72 horas ou mais. Esta cópia faz isso?") if d else _("Regra RN-07: chamado de senha sem resposta de quem pediu fecha sozinho com 72 horas.")) style "nb_texto" size (tam - 2)
+            if not d:
+                $ vale, em_teste = co_limite_em_teste()
+                text em_teste id "co_limite_em_teste" style "nb_texto" size (28 if tam > 30 else 24) color ("#ffffff" if vale else "#ffd45e")
             hbox:
                 spacing 24
                 frame:
                     style "nb_cartao"
                     xsize 720
-                    ysize 760
+                    ysize altura
                     vbox:
-                        spacing (16 if tam > 30 else 22)
+                        spacing (12 if tam > 30 else 22)
                         text (_("Testar com") if d else _("Há quanto tempo o [NOME_CO_SOLICITANTE] não responde?")) style "nb_secao" size tam
                         use co_limite_controle(tam)
                         if d:
@@ -164,38 +171,53 @@ screen co_limite_tela(chamada=False):
                     style "compasso_documento"
                     padding (0, 0)
                     xsize 1032
-                    ysize 760
+                    ysize altura
                     vbox:
                         use produto_assinatura("corporativo", _("Gestão interna"), tam)
-                        frame:
-                            background None
-                            padding (26, 16)
-                            vbox:
-                                spacing (8 if tam > 30 else 12)
-                                if d:
-                                    $ feitos = len(d["testes"])
-                                    text _("Chamado de treino") style "compasso_titulo" size (tam + 2)
-                                    text _("Tempos testados: [feitos]") style "compasso_texto" size tam
-                                    text _("Seus testes nesta cópia") style "compasso_titulo" size tam
-                                    if d["testes"]:
-                                        use co_limite_regua(d["testes"], tam=tam)
+                        viewport:
+                            id "co_limite_ficha"
+                            style_prefix "nb"
+                            xfill True
+                            mousewheel True
+                            draggable True
+                            pagekeys True
+                            scrollbars "vertical"
+                            vscrollbar_unscrollable "hide"
+                            frame:
+                                background None
+                                padding (22, 16, 0, 16)
+                                xsize 1002
+                                vbox:
+                                    spacing (8 if tam > 30 else 10)
+                                    if d:
+                                        $ feitos = len(d["testes"])
+                                        text _("Chamado de treino") style "compasso_titulo" size (tam + 2)
+                                        text _("Tempos testados: [feitos]") style "compasso_texto" size tam
+                                        text _("Seus testes nesta cópia") style "compasso_titulo" size tam
+                                        if d["testes"]:
+                                            use co_limite_regua(d["testes"], tam=tam)
+                                        else:
+                                            text _("Comece por um número perto do limite.") style "compasso_texto" size tam
                                     else:
-                                        text _("Comece por um número perto do limite.") style "compasso_texto" size tam
-                                else:
-                                    text _("#48215 Troca de senha") style "compasso_titulo" size (tam + 2)
-                                    text _("Pediu: [NOME_CO_SOLICITANTE]") style "compasso_texto" size tam
-                                    if co_limite_ultimo.get("fechou"):
-                                        text _("Estado: {b}Resolvido pelo sistema{/b}") style "compasso_texto" size tam
-                                    else:
-                                        text _("Estado: {b}Em atendimento{/b}") style "compasso_texto" size tam
-                                    use co_limite_relogios(co_limite_minutos(), tam)
-                                    add Solid("#cfc4cd") xysize (970, 2)
-                                    text _("Seus testes") style "compasso_titulo" size tam
-                                    if co_limite_testes:
-                                        use co_limite_regua(co_limite_testes, tam=tam)
-                                    else:
-                                        text _("Nenhum ainda.") style "compasso_texto" size tam
-                                    text _("O relatório antigo do Norte mostra uma hora a mais porque mistura os dois relógios. Isso está em outro registro.") style "compasso_meta" size (28 if tam > 30 else 24)
+                                        $ fechamento = co_limite_fechamento(co_limite_ultimo["chamado"]) if co_limite_ultimo else None
+                                        text _("#48215 Troca de senha") style "compasso_titulo" size (tam + 2)
+                                        hbox:
+                                            spacing 40
+                                            text _("Pediu: [NOME_CO_SOLICITANTE]") style "compasso_texto" size tam
+                                            if fechamento is None:
+                                                text _("Estado: {b}Em atendimento{/b}") style "compasso_texto" size tam
+                                            else:
+                                                text _("Estado: {b}Resolvido pelo sistema{/b}") style "compasso_texto" size tam
+                                        use co_limite_relogios(co_limite_minutos(), fechamento, tam)
+                                        add Solid("#cfc4cd") xysize (970, 2)
+                                        text _("Seus testes") style "compasso_titulo" size tam
+                                        if co_limite_testes:
+                                            use co_limite_regua(co_limite_testes, tam=tam)
+                                        else:
+                                            text _("Nenhum ainda.") style "compasso_texto" size tam
+                                        if fechamento is not None:
+                                            text _("A rotina roda de hora em hora e grava quando as 72 horas se completaram.") style "compasso_texto" size (28 if tam > 30 else 24)
+                                        text _("O relatório antigo do Norte mostra uma hora a mais porque mistura os dois relógios. Isso está em outro registro.") style "compasso_meta" size (28 if tam > 30 else 24)
             hbox:
                 xfill True
                 if d and d["veredito"]:

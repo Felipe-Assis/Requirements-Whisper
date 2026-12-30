@@ -59,7 +59,11 @@ init python:
             if patch != "tela":
                 registro["estado_publico"] = "Resolvido"
                 registro["solucao"] = texto
-            registro["historico"] = registro["historico"] + [{"autor": registro["atendente"], "evento": "Resolução pela RN-07." if rotina else "Resolução registrada.", "solucao": registro["solucao"]}]
+            evento = {"autor": registro["atendente"], "evento": "Resolução pela RN-07." if rotina else "Resolução registrada.", "solucao": registro["solucao"]}
+            if rotina and patch == "atomico":
+                # A rotina roda de hora em hora e grava o instante em que o prazo se completou, não o da consulta.
+                evento["fechou_aos"] = limite
+            registro["historico"] = registro["historico"] + [evento]
         return alterados, "divergente" if patch == "tela" else "publicado"
 
     def co_farol_escolher_patch(patch):

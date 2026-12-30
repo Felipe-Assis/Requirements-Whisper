@@ -49,6 +49,15 @@ testsuite evo_bancadas:
             assert eval co_limite_relogio(CO_LIMITE_AVISO, -180) == ("segunda", "11:00")
             assert eval co_limite_relogio(CO_LIMITE_AVISO, -240) == ("segunda", "10:00")
 
+        testcase fechamento_gravado_nao_segue_a_consulta:
+            # A rotina roda de hora em hora e grava quando as 72 horas se completaram: 72h00, 72h01 e 73h têm o mesmo fechamento.
+            python:
+                for minutos in (4320, 4321, 73 * 60):
+                    gravado = co_limite_fechamento(co_limite_executar(minutos)[1])
+                    assert [co_limite_relogio(gravado, fuso) for nome, fuso in CO_LIMITE_FUSOS] == [("quinta", "11:00"), ("quinta", "10:00")]
+            assert eval co_limite_fechamento(co_limite_executar(4319)[1]) is None
+            assert eval co_limite_relogio(CO_LIMITE_AVISO + 4321, -180) == ("quinta", "11:01")
+
         testcase tres_copias_do_kaua:
             python:
                 vistos = {}
@@ -215,6 +224,78 @@ testsuite evo_bancadas:
             click id "co_farol_sair"
             advance until "Bancada do Compasso encerrada."
 
+        testcase quarto_teste_so_conta_com_palpite:
+            parameter maior = [False, True]
+            $ persistent.texto_maior = maior
+            $ co_farol_iniciar()
+            run Show("co_oficina_farol", etapa="resolucao", em_cena=False)
+            click id "co_farol_legado"
+            click id "co_farol_patch_atomico"
+            # A bancada não tem outro botão para as 72 horas: três casos e a régua.
+            assert eval renpy.get_widget("co_oficina_farol", "co_farol_caso_rotina72") is None
+            $ co_farol_ensaiar("normal")
+            $ co_farol_ensaiar("vazio")
+            $ co_farol_ensaiar("outro")
+            scroll id "co_farol_rolagem" amount 20
+            click id "co_farol_limite"
+            pause until screen "co_limite_tela"
+            click id "co_limite_executar"
+            assert eval "rotina72" not in co_farol_testes and not co_farol_testes_prontos()
+            assert eval "com palpite vale como evidência" in co_limite_em_teste()[1]
+            # 72h01 fecha, mas a evidência é o 72h00.
+            click id "co_limite_mais"
+            click id "co_limite_palpite_fecha"
+            click id "co_limite_executar"
+            assert eval co_limite_ultimo["fechou"] and "rotina72" not in co_farol_testes
+            $ renpy.restart_interaction()
+            pause 0.3
+            $ rw_lida = renpy.get_screen("co_limite_tela")._tts_all(False)
+            assert eval "Rio: quinta, 11:00" in rw_lida and "Rio: quinta, 11:01" in rw_lida and "Manaus: quinta, 10:00" in rw_lida
+            screenshot rw_insp.cap("limite_6_fechamento", maior)
+            click id "co_limite_menos"
+            click id "co_limite_palpite_aberto"
+            click id "co_limite_executar"
+            # Palpite errado também vale: o que conta é ter previsto antes de ver.
+            assert eval co_farol_testes["rotina72"] == "passou" and co_farol_testes_prontos()
+            assert eval "já vale como evidência" in co_limite_em_teste()[1]
+            click id "co_limite_voltar"
+            assert not screen "co_limite_tela"
+
+        testcase outra_mudanca_avisa_que_nao_vale:
+            parameter maior = [False, True]
+            $ persistent.texto_maior = maior
+            $ co_farol_iniciar()
+            $ co_farol_escolher_patch("todos")
+            run Show("co_oficina_farol", etapa="resolucao", em_cena=False)
+            scroll id "co_farol_rolagem" amount 20
+            click id "co_farol_limite"
+            pause until screen "co_limite_tela"
+            click id "co_limite_palpite_fecha"
+            click id "co_limite_executar"
+            assert eval co_limite_ultimo["fechou"] and co_farol_testes == {} and co_farol_evidencias == {}
+            assert eval "Não vale como evidência" in co_limite_em_teste()[1] and "Aplicar a todos os chamados" in co_limite_em_teste()[1]
+            assert eval renpy.get_widget("co_limite_tela", "co_limite_em_teste") is not None
+            $ renpy.restart_interaction()
+            pause 0.3
+            screenshot rw_insp.cap("limite_7_nao_vale", maior)
+
+        testcase regua_so_no_teclado:
+            $ co_farol_iniciar()
+            run Show("co_limite_tela")
+            pause until screen "co_limite_tela"
+            $ renpy.set_focus("co_limite_tela", "co_limite_menos")
+            pause 0.2
+            keysym "K_RETURN"
+            assert eval co_limite_minutos() == 4319
+            $ renpy.set_focus("co_limite_tela", "co_limite_palpite_aberto")
+            pause 0.2
+            keysym "K_RETURN"
+            keysym "K_DOWN"
+            keysym "K_RETURN"
+            assert eval co_limite_testes == [(4319, False)]
+            keysym "K_ESCAPE"
+            assert not screen "co_limite_tela"
+
         testcase desafio_pelo_notebook:
             $ co_farol_iniciar()
             $ co_limite_testes = [(4319, False), (4320, True), (4321, True)]
@@ -254,8 +335,16 @@ testsuite evo_bancadas:
             $ renpy.restart_interaction()
             pause 0.3
             assert eval renpy.get_widget("co_oficina_farol", "co_farol_entradas") is not None
+            $ rw_lida = renpy.get_screen("co_oficina_farol")._tts_all(False)
+            assert eval "O histórico foi de 1 para 2 entradas." in rw_lida and "Fechamento gravado: quinta, 11:00 no Rio e 10:00 em Manaus." in rw_lida
             scroll id "co_farol_chamado_rolagem" amount 8
+            if eval maior:
+                scroll id "co_farol_chamado_rolagem" amount 7
+            pause 0.2
             screenshot rw_insp.cap("farol_2_entradas", maior)
+            scroll id "co_farol_chamado_rolagem" amount 20
+            pause 0.2
+            screenshot rw_insp.cap("farol_3_fechamento", maior)
             click id "co_farol_chamado_48213"
             assert eval renpy.get_widget("co_oficina_farol", "co_farol_entradas") is None
             # Trocar a mudança tira a marca: ela era da revisão anterior.
@@ -336,6 +425,7 @@ testsuite evo_bancadas:
             assert eval st_gastos_mudanca["voltou"] == ["AL-18"] and st_gastos_mudanca["depois"] == 10000
             $ renpy.restart_interaction()
             pause 0.3
+            assert eval "O total foi de R$ 80,00 para R$ 100,00." in renpy.get_screen("st_gastos_tela")._tts_all(False)
             screenshot rw_insp.cap("granago_4_voltou", maior)
 
         testcase candidata_mantem_ao_cancelar:
@@ -367,6 +457,8 @@ testsuite evo_bancadas:
             # Três acertos na candidata, sem a versão anterior: continua pendente e diz por quê.
             assert eval all(c["ok"] for c in st_oficina_gastos["testes"]["casos"].values()) and not st_gastos_pronto()
             assert eval st_gastos_falta() == "Falta executar os três casos na versão anterior." and st_gastos_passo() == 0
+            $ renpy.restart_interaction()
+            pause 0.3
             screenshot rw_insp.cap("granago_6_falta", maior)
             $ st_gastos_patch("abrir")
             $ st_gastos_ensaiar()

@@ -12,11 +12,10 @@ testsuite teste_animado:
         python hide:
             import renpy.test.testsettings as ts
             ts._test.timeout = 60
-            renpy._rw_ta_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento, persistent.ta_movimento, persistent.ta_velocidade)
+            renpy._rw_ta_prefs = (persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento, persistent.ta_velocidade)
             _preferences.text_cps = 0
             _preferences.transitions = 2
             persistent.vida_movimento = True
-            persistent.ta_movimento = None
             persistent.ta_velocidade = 1.0
         if not screen "main_menu":
             run MainMenu(confirm=False)
@@ -28,7 +27,7 @@ testsuite teste_animado:
 
     after testcase:
         python hide:
-            persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento, persistent.ta_movimento, persistent.ta_velocidade = renpy._rw_ta_prefs
+            persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento, persistent.ta_velocidade = renpy._rw_ta_prefs
 
     testcase inteiro_ate_a_decisao:
         parameter maior = [False, True]
@@ -123,6 +122,150 @@ testsuite teste_animado:
         screenshot rw_insp.cap("ta_9_parado_fim", maior)
         click id "ta_movimento"
         assert eval ta_movimento() and not persistent.vida_movimento
+        # A escolha vale só para este teste: o próximo volta a seguir as Preferências.
+        $ ta_abrir("sa_ficha")
+        assert eval not ta_movimento()
+
+    testcase religar_no_teste_nao_vence_as_preferencias:
+        $ chosen_job = "startup"
+        run Call("rw_teste_animado", "st_excluir")
+        advance until screen "teste_animado_tela"
+        click id "ta_palpite_0"
+        click id "ta_movimento"
+        assert eval not ta_movimento() and not ta_estado["toca"]
+        click id "ta_movimento"
+        assert eval ta_movimento()
+        click id "ta_fazer"
+        click id "ta_decisao_0"
+        click id "ta_seguir"
+        pause until "Depois do teste animado."
+        $ persistent.vida_movimento = False
+        $ ta_vistos = []
+        run Call("rw_teste_animado", "st_excluir")
+        advance until screen "teste_animado_tela"
+        click id "ta_palpite_0"
+        assert eval not ta_movimento() and not ta_estado["toca"]
+        pause 1.5
+        assert eval ta_estado["quadro"] == 0
+
+    testcase carregar_no_meio_do_toque_sem_movimento:
+        parameter onde = ["save", "preferencias"]
+        $ chosen_job = "startup"
+        run Call("rw_teste_animado", "st_excluir")
+        advance until screen "teste_animado_tela"
+        $ persistent.ta_velocidade = 1.9
+        click id "ta_palpite_2"
+        pause until eval ta_estado["fase"] == "vai"
+        assert eval ta_dedo(0) == "AL-18" and len(ta_estado_app(0)["linhas"]) == 4
+        if eval onde == "save":
+            run FileSave("rw_ta_meio", confirm=False)
+            pause 0.2
+            assert eval ta_estado["fase"] == "vai"
+            $ persistent.vida_movimento = False
+            run FileLoad("rw_ta_meio", confirm=False)
+        else:
+            run ShowMenu("preferences")
+            pause until screen "preferences"
+            $ persistent.vida_movimento = False
+            keysym "game_menu"
+            pause until not screen "preferences"
+        pause until screen "teste_animado_tela"
+        pause 0.4
+        # Lista, aparelho e relógio contam a mesma coisa: o toque terminou e nada mais anda.
+        assert eval ta_estado["quadro"] == 1 and ta_estado["fase"] == "fez" and not ta_estado["toca"]
+        assert eval ta_dedo(0) is None and [len(ta_estado_app(l)["linhas"]) for l in (0, 1)] == [3, 4]
+        assert eval ta_etiqueta(0)[1] == "Já saiu, sem resposta"
+        screenshot rw_insp.cap("ta_13_meio_" + onde)
+        pause 1.5
+        assert eval ta_estado["quadro"] == 1
+        if eval onde == "save":
+            run FileDelete("rw_ta_meio", confirm=False)
+
+    testcase primeiro_campo_tambem_recebe_o_toque:
+        $ chosen_job = "saude"
+        $ persistent.ta_velocidade = 0.6
+        run Call("rw_teste_animado", "sa_ficha")
+        advance until screen "teste_animado_tela"
+        click id "ta_palpite_1"
+        pause until eval ta_estado["quadro"] == 1
+        assert eval ta_estado["fase"] == "vai" and ta_dedo(1) == 0 and ta_estado_app(1)["campos"] == 0
+
+    testcase so_no_teclado:
+        $ chosen_job = "startup"
+        run Call("rw_teste_animado", "st_excluir")
+        advance until screen "teste_animado_tela"
+        $ renpy.set_focus("teste_animado_tela", "ta_palpite_0")
+        pause 0.2
+        keysym "K_DOWN"
+        keysym "K_RETURN"
+        assert eval ta_palpites == {"st_excluir": 1}
+        $ renpy.set_focus("teste_animado_tela", "ta_parar")
+        pause 0.2
+        keysym "K_RETURN"
+        assert eval not ta_estado["toca"]
+        keysym "K_RIGHT"
+        keysym "K_RETURN"
+        assert eval ta_estado["quadro"] >= 1 and not ta_estado["toca"]
+        $ ta_praticar()
+        $ renpy.restart_interaction()
+        pause 0.3
+        $ renpy.set_focus("teste_animado_tela", "ta_excluir_AL-17")
+        pause 0.2
+        keysym "K_DOWN"
+        keysym "K_RETURN"
+        assert eval ta_estado["app"]["pendente"] == "AL-18"
+        $ renpy.set_focus("teste_animado_tela", "ta_decisao_0")
+        pause 0.2
+        keysym "K_RETURN"
+        $ renpy.set_focus("teste_animado_tela", "ta_seguir")
+        pause 0.2
+        keysym "K_RETURN"
+        pause until "Depois do teste animado."
+        assert eval rw_ta_retorno == "B"
+
+    testcase avanco_rapido_para_no_teste:
+        $ chosen_job = "startup"
+        $ rw_ta_pular = (_preferences.skip_unseen, _preferences.skip_after_choices)
+        $ _preferences.skip_unseen = True
+        $ _preferences.skip_after_choices = True
+        run Call("rw_teste_animado", "st_excluir")
+        pause until "Antes do teste animado."
+        run Skip()
+        pause until screen "teste_animado_tela"
+        pause 1.0
+        # O avanço rápido chega ao teste e espera a pessoa: nada foi palpitado nem decidido por ela.
+        assert screen "teste_animado_tela"
+        assert eval ta_estado["modo"] == "palpite" and ta_palpites == {} and rw_ta_retorno == "nada"
+        $ config.skipping = None
+        click id "ta_sem_palpite"
+        click id "ta_fazer"
+        click id "ta_decisao_1"
+        click id "ta_seguir"
+        pause until "Depois do teste animado."
+        assert eval rw_ta_retorno == "A"
+        $ _preferences.skip_unseen, _preferences.skip_after_choices = rw_ta_pular
+
+    testcase sair_no_meio_e_continuar:
+        $ chosen_job = "startup"
+        run Call("rw_teste_animado", "st_excluir")
+        advance until screen "teste_animado_tela"
+        click id "ta_palpite_2"
+        click id "ta_parar"
+        run FileSave("rw_ta_saida", confirm=False)
+        pause 0.2
+        keysym "game_menu"
+        pause until not screen "teste_animado_tela"
+        run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run FileLoad("rw_ta_saida", confirm=False)
+        pause until screen "teste_animado_tela"
+        assert eval ta_estado["modo"] == "ver" and ta_palpites == {"st_excluir": 2} and not ta_estado["toca"]
+        run FileDelete("rw_ta_saida", confirm=False)
+        click id "ta_fazer"
+        click id "ta_decisao_0"
+        click id "ta_seguir"
+        pause until "Depois do teste animado."
+        assert eval rw_ta_retorno == "B"
 
     testcase ficha_so_devolve_o_guardado:
         $ chosen_job = "saude"

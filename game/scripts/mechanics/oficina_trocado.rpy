@@ -112,7 +112,7 @@ screen st_gastos_efeito(tam):
                     style "st_app_texto"
                     size tam
                     bold True
-                    alt _("O total foi de [antes] para [depois].")
+                    alt __("O total foi de {antes} para {depois}.").format(antes=antes, depois=depois)
             if m["voltou"]:
                 $ ids = ", ".join(m["voltou"])
                 text (_("[ids] voltou") if len(m["voltou"]) == 1 else _("[ids] voltaram")) style "st_app_texto" size tam

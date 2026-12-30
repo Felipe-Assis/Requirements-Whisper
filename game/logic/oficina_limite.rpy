@@ -30,6 +30,25 @@ init python:
         local = instante + fuso
         return CO_LIMITE_DIAS[local // 1440 % 7], "%02d:%02d" % divmod(local % 1440, 60)
 
+    def co_limite_fechamento(chamado):
+        """Instante que a rotina gravou no histórico. None se o chamado continua aberto."""
+        minutos = chamado["historico"][-1].get("fechou_aos")
+        return None if minutos is None else CO_LIMITE_AVISO + minutos
+
+    def co_limite_hora_gravada(evento):
+        rio, manaus = [co_limite_relogio(CO_LIMITE_AVISO + evento["fechou_aos"], fuso) for cidade, fuso in CO_LIMITE_FUSOS]
+        return __("Fechamento gravado: {dia}, {rio} no Rio e {manaus} em Manaus.").format(dia=__(rio[0]), rio=rio[1], manaus=manaus[1])
+
+    def co_limite_em_teste():
+        """Qual mudança a régua roda e se o resultado vale para a que está escolhida na bancada: (vale, texto)."""
+        nomes = {codigo: __(titulo) for codigo, titulo in CO_FAROL_PATCHES}
+        if store.co_farol_patch != "atomico":
+            return False, __("Cópia em teste: “{certa}”. Não vale como evidência: sua mudança é “{sua}”.").format(
+                certa=nomes["atomico"], sua=nomes[store.co_farol_patch])
+        if store.co_farol_testes.get("rotina72") == "passou":
+            return True, __("Cópia em teste: “{certa}”, a sua mudança. O teste de 72h00 já vale como evidência.").format(certa=nomes["atomico"])
+        return True, __("Cópia em teste: “{certa}”, a sua mudança. O teste de 72h00 com palpite vale como evidência.").format(certa=nomes["atomico"])
+
     def co_limite_executar(minutos, limite=CO_FAROL_LIMITE):
         """Roda a RN-07 numa cópia do 48215. Devolve (fechou, chamado)."""
         copia = co_farol_dados_iniciais()
@@ -67,7 +86,7 @@ init python:
             "previu": store.co_limite_palpite == fechou, "chamado": chamado}
         store.co_limite_testes = _co_limite_guardar(store.co_limite_testes, minutos, fechou)
         store.co_limite_palpite = None
-        # 72h00 é o mesmo caso da bancada: quem testou aqui não precisa repetir lá.
+        # 72h00 é o quarto caso da bancada, e só vale para a mudança que a régua roda.
         if minutos == CO_FAROL_LIMITE and store.co_farol_patch == "atomico":
             co_farol_ensaiar("rotina72")
         return True

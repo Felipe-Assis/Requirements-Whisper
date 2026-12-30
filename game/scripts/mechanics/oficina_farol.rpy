@@ -24,7 +24,7 @@ screen co_farol_chamado(registro, visao, tam, novidade=None):
                         id "co_farol_entradas"
                         style "compasso_titulo"
                         size (tam + 4)
-                        alt _("O histórico foi de [antes] para [depois] entradas.")
+                        alt __("O histórico foi de {antes} para {depois} entradas.").format(antes=antes, depois=depois)
             for i, evento in enumerate(registro["historico"]):
                 hbox:
                     spacing 14
@@ -37,6 +37,8 @@ screen co_farol_chamado(registro, visao, tam, novidade=None):
                                 add rw_icone("mais", "#a85532", tam - 4, yalign=0.5)
                                 text _("Nova nesta tentativa") style "compasso_titulo" size (tam - 2)
                         text (evento["autor"] + ": " + evento["evento"]) style "compasso_meta" size (tam - 3)
+                        if "fechou_aos" in evento:
+                            text co_limite_hora_gravada(evento) style "compasso_texto" size (tam - 3)
                         if "motivo" in evento:
                             $ motivo_literal = evento["motivo"]
                             text _("Motivo: [motivo_literal!q]") style "compasso_texto" size tam
@@ -125,7 +127,8 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                         text _("Chamadas diretas: a operação deve negar o acesso mesmo com o botão oculto.") style "nb_texto" size tam
                                         $ casos = CO_FAROL_PERFIS
                                     text _("Casos da versão atual") style "nb_texto" size tam bold True
-                                    for caso, titulo in casos:
+                                    # O caso das 72 h se testa na régua, com palpite.
+                                    for caso, titulo in [c for c in casos if c[0] != "rotina72"]:
                                         $ prova = co_farol_testes.get(caso, "pendente")
                                         textbutton (titulo + " · " + prova):
                                             id ("co_farol_caso_" + caso)
@@ -134,7 +137,7 @@ screen co_oficina_farol(etapa="resolucao", em_cena=True):
                                             xfill True
                                             action Function(ui_manter_tela, co_farol_ensaiar, caso)
                                     if etapa == "resolucao":
-                                        textbutton _("Testar perto das 72 h"):
+                                        textbutton (__("Testar perto das 72 h") + " · " + co_farol_testes.get("rotina72", "pendente")):
                                             id "co_farol_limite"
                                             style "compasso_botao"
                                             text_size tam

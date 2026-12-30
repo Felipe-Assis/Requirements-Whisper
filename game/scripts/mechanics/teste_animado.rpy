@@ -309,6 +309,9 @@ screen teste_animado_tela():
         # Um relógio novo por passo: na mesma posição, o motor herda o estado do anterior, que já disparou.
         for passo index passo in [(e["quadro"], e["fase"])]:
             timer ta_espera() action Function(ui_manter_tela, ta_tique)
+    elif e["modo"] == "ver" and (e["toca"] or e["fase"] == "vai") and not movimento:
+        # Um save ou as Preferências desligaram o movimento no meio do teste: completa o toque e para.
+        timer 0.01 action Function(ui_manter_tela, ta_tocar, False)
     add Solid(fundo + "f2")
     hbox:
         pos (45, 14)

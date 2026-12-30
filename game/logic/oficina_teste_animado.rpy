@@ -19,8 +19,6 @@ default ta_palpites = {}
 default ta_conferidos = {}
 default ta_vistos = []
 default persistent.ta_velocidade = 1.0
-# None segue Preferências. O botão da tela grava a escolha só para este tipo de teste.
-default persistent.ta_movimento = None
 
 init -1 python:
     TESTES_ANIMADOS = {}
@@ -47,12 +45,14 @@ init python:
         return TESTES_ANIMADOS[store.ta_estado["caso"]]
 
     def ta_movimento():
-        return im_animacoes_ligadas() if persistent.ta_movimento is None else persistent.ta_movimento
+        """A escolha feita no botão vale até este teste fechar. Sem ela, valem as Preferências."""
+        escolha = store.ta_estado.get("movimento")
+        return im_animacoes_ligadas() if escolha is None else escolha
 
     def ta_abrir(caso):
         dados = TESTES_ANIMADOS[caso]
         store.ta_estado = {"caso": caso, "modo": "palpite", "quadro": 0, "maximo": 0, "fase": "fez",
-            "toca": False, "lado": 1, "app": None, "retorno": "", "decisao": None}
+            "toca": False, "lado": 1, "app": None, "retorno": "", "decisao": None, "movimento": None}
         if caso in store.ta_vistos and dados.get("conferir"):
             ta_praticar()
         elif not dados.get("palpite"):
@@ -89,7 +89,7 @@ init python:
         elif e["quadro"] < ta_ultimo():
             k = e["quadro"] + 1
             _ta_mudar(quadro=k, maximo=max(k, e["maximo"]),
-                fase="vai" if ta_movimento() and ta_caso()["quadros"][k].get("dedo") else "fez")
+                fase="vai" if ta_movimento() and ta_caso()["quadros"][k].get("dedo") is not None else "fez")
         _ta_marcar_visto()
 
     def ta_espera():
@@ -119,8 +119,8 @@ init python:
         ta_quadro(ta_ultimo())
 
     def ta_trocar_movimento():
-        persistent.ta_movimento = not ta_movimento()
-        if not persistent.ta_movimento and store.ta_estado["modo"] == "ver":
+        _ta_mudar(movimento=not ta_movimento())
+        if not ta_movimento() and store.ta_estado["modo"] == "ver":
             ta_tocar(False)
 
     def ta_estado_app(lado):
