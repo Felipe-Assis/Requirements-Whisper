@@ -680,11 +680,17 @@ init 20 python:
                     and all(_preferences.get_volume(m) > 0 and not _preferences.get_mute(m)
                             for m in ("voice", "main")))
         gain = getattr(store, "rw_audio_music_gain", .55)
-        mix = (speaking, gain)
+        parado = getattr(store, "rw_pausa", False)  # pausa_dramatica.rpy
+        mix = (speaking, gain, parado)
         if mix == _rw_audio_mix:
             return
         _rw_audio_mix = mix
         _rw_audio_duck = speaking
+        if parado:
+            rw_audio_music_volume(0, delay=.15)
+            for channel in ("rw_ambience", "rw_atmosphere"):
+                renpy.music.set_volume(0, delay=.15, channel=channel)
+            return
         rw_audio_music_volume(gain * .44 if speaking else gain, delay=.18 if speaking else .6)
         renpy.music.set_volume(.30 if speaking else .55, delay=.18 if speaking else .6, channel="rw_ambience")
         renpy.music.set_volume(.15 if speaking else .3, delay=.18 if speaking else .6, channel="rw_atmosphere")
