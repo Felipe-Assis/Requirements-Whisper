@@ -485,9 +485,9 @@
    "source": "game/story/intermissoes/startup/s01.rpy:103",
    "speaker": "st_mobile",
    "character": "st_mobile",
-   "emote": "reticencias",
+   "emote": "nota",
    "text": "Então, mano, o Tijolo é meu chefe. Se ele aprova, ninguém reclama.",
-   "reason": "Davi faz graça ao dar a palavra final ao Tijolo, sem mudar a expressão.",
+   "reason": "Davi sorri e faz graça ao dar a palavra final ao Tijolo.",
    "id": 52
   },
   {
