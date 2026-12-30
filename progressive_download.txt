@@ -5,6 +5,10 @@
 # +/- type path
 - image game/gui/**
 - image game/images/characters/**
+- image game/images/evolucao/figurinos/**
+- image game/images/evolucao/harmonizacao/**
+- image game/images/favores/personagens/**
+- image game/images/planos_g2/pessoas/**
 - image game/images/movimento/**
 - image game/images/evolucao/portfolio/atelie/**
 + image game/**
