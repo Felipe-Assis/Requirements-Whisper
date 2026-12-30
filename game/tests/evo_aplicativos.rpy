@@ -204,3 +204,138 @@ testsuite evo_aplicativos:
         run FileLoad("evo_aplicativos", confirm=False)
         pause until eval copa_estado()["segundo_horario"] == 870
         run FileDelete("evo_aplicativos", confirm=False)
+
+    testcase contas_no_celular_lanca_valor:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_apl_semana(4)
+        $ favor_iniciar("conta_sopa")
+        $ favor_retornar("conta_sopa", "preparar")
+        $ rw_apl_app = ("contas", "celular")
+        run Call("rw_apl_tela")
+        pause until screen "app_contas"
+        assert eval contas_brl(contas_total(contas_folha("vale"))) == "480" and contas_cada(contas_folha("vale")) == "60"
+        screenshot rw_insp.cap("contas_celular_s4", maior)
+        click id "contas_aba_copia"
+        pause 0.1
+        assert eval contas_total(contas_folha("copia")) == 400
+        # O celular lança valor e não oferece nenhuma ferramenta de fórmula.
+        assert not id "contas_ate_5"
+        assert not id "contas_trava"
+        click id "contas_B4"
+        pause 0.1
+        if eval maior:
+            scroll amount 20 id "contas_rolagem"
+            pause 0.1
+        click id "contas_abrir_teclado"
+        pause 0.1
+        if eval maior:
+            scroll amount 20 id "contas_rolagem"
+            pause 0.1
+        click id "contas_tecla_6"
+        click id "contas_tecla_0"
+        click id "contas_tecla_reais"
+        pause 0.1
+        screenshot rw_insp.cap("contas_celular_teclado", maior)
+        click id "contas_lancar"
+        pause 0.1
+        assert eval contas_folha("copia")["v"][2] == "60 reais" and contas_total(contas_folha("copia")) == 340
+        assert eval contas_folha("vale")["v"][2] == "60"
+        screenshot rw_insp.cap("contas_celular_reais", maior)
+        keysym "K_ESCAPE"
+        pause until not screen "app_contas"
+
+        # Na semana seguinte, o Rafa lança por extenso e a conta que vale cai.
+        $ rw_apl_semana(5)
+        $ rw_apl_app = ("contas", "celular")
+        run Call("rw_apl_tela")
+        pause until screen "app_contas"
+        assert eval contas_cada(contas_folha("vale")) == "52,50"
+        screenshot rw_insp.cap("contas_celular_s5", maior)
+        keysym "K_ESCAPE"
+        pause until not screen "app_contas"
+        $ favor_retornar("conta_sopa", "retorno")
+        $ rw_apl_semana(6)
+        $ favor_retornar("conta_sopa", "continuidade")
+        $ rw_apl_app = ("contas", "celular")
+        run Call("rw_apl_tela")
+        pause until screen "app_contas"
+        assert "Avisou até terça, não paga aquele mês."
+        screenshot rw_insp.cap("contas_celular_leia", maior)
+        click id "contas_aba_vale"
+        pause 0.1
+        assert eval contas_folha("vale")["trava"] and contas_quantas(contas_folha("vale")) == 4
+        keysym "K_ESCAPE"
+        pause until not screen "app_contas"
+
+    testcase contas_no_notebook_mexe_na_formula:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_apl_semana(4)
+        $ favor_iniciar("conta_sopa")
+        $ favor_retornar("conta_sopa", "preparar")
+        $ rw_apl_app = ("contas", "notebook")
+        run Call("rw_apl_tela")
+        pause until screen "app_contas"
+        assert not id "contas_ate_5"
+        click id "contas_ir_copia"
+        pause 0.1
+        assert "A planilha diz 400 e 50."
+        screenshot rw_insp.cap("contas_notebook_erro", maior)
+        click id "contas_B10"
+        click id "contas_cima"
+        pause 0.1
+        assert eval contas_cada(contas_folha("copia")) == "60" and contas_total(contas_folha("copia")) == 400
+        click id "contas_cima"
+        click id "contas_B7"
+        click id "contas_ate_6"
+        pause 0.1
+        assert "✓ A planilha bate com o papel."
+        click id "contas_trava"
+        click id "contas_B4"
+        pause 0.1
+        click id "contas_tecla_6"
+        click id "contas_tecla_0"
+        click id "contas_tecla_reais"
+        click id "contas_lancar"
+        pause 0.1
+        assert "Recusado: em B4 só entra número."
+        assert eval contas_folha("copia")["v"][2] == "60"
+        screenshot rw_insp.cap("contas_notebook_trava", maior)
+        # Sem a trava, a palavra entra e a soma pula a linha.
+        click id "contas_trava"
+        click id "contas_tecla_6"
+        click id "contas_tecla_0"
+        click id "contas_tecla_reais"
+        click id "contas_lancar"
+        pause 0.1
+        assert eval contas_total(contas_folha("copia")) == 420
+        screenshot rw_insp.cap("contas_notebook_reais", maior)
+        $ rw_apl_semana(6)
+        $ favor_retornar("conta_sopa", "retorno")
+        $ favor_retornar("conta_sopa", "continuidade")
+        keysym "K_ESCAPE"
+        pause until not screen "app_contas"
+        $ rw_apl_app = ("contas", "notebook")
+        run Call("rw_apl_tela")
+        pause until screen "app_contas"
+        screenshot rw_insp.cap("contas_notebook_leia", maior)
+
+    testcase contas_salva_carrega_e_volta:
+        $ rw_apl_semana(4)
+        $ favor_iniciar("conta_sopa")
+        $ favor_retornar("conta_sopa", "preparar")
+        advance until "Depois da parada."
+        $ rw_apl_app = ("contas", "notebook")
+        run Call("rw_apl_tela")
+        pause until screen "app_contas"
+        click id "contas_aba_copia"
+        click id "contas_ate_6"
+        pause 0.1
+        run FileSave("evo_contas", confirm=False)
+        click id "contas_ate_4"
+        pause 0.1
+        assert eval contas_folha("copia")["ate"] == 4
+        run FileLoad("evo_contas", confirm=False)
+        pause until eval contas_folha("copia")["ate"] == 6
+        run FileDelete("evo_contas", confirm=False)
