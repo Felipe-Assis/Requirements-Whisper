@@ -618,7 +618,7 @@ label namoro_bom_dia:
             joice "(mensagem) Para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três"
     $ namoro_mensagem()
     hide joice
-    show npc_roommate base_positive at center_zoom
+    show npc_roommate base_positive at right_zoom
     with dissolve
     menu (tipo="conversa"):
         npc_roommate "Você tá sorrindo pro celular às sete da manhã. Ou é meme, ou é a [NOME_JOICE]."

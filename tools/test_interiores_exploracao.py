@@ -313,7 +313,7 @@ class InteriorBackgroundTests(unittest.TestCase):
         load_init('game/data/joice.rpy', self.ns)
 
     def test_house_uses_its_declared_day_afternoon_and_night_background(self):
-        for hour, suffix in ((5, 'noite'), (6, 'dia'), (11, 'dia'), (12, 'tarde'), (17, 'tarde'), (18, 'noite'), (23, 'noite')):
+        for hour, suffix in ((5, 'noite'), (6, 'dia'), (11, 'dia'), (12, 'tarde'), (17, 'tarde'), (18, 'tarde'), (19, 'noite'), (23, 'noite')):
             with self.subTest(hour=hour):
                 self.ns['set_time'](hour, 0)
                 self.assertEqual('joice_casa_' + suffix, self.ns['im_poi_bg']('joice_casa', 3))

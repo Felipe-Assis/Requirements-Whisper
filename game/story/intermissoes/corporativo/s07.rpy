@@ -89,7 +89,7 @@ label im_corporativo_s7_observar_central:
     "{i}Neusa não gira. Ela abriu a homologação do Compasso numa aba e treina sozinha, chamado por chamado.{/i}"
     "{i}Você puxa uma cadeira ao lado da Neusa e acompanha em silêncio.{/i}"
     $ corp_plano("central_atendimento_baia")
-    show co_neusa baia at corp_tela
+    show co_neusa baia at corp_tela zorder 41
     with corte_de_plano
     "Neusa" "Não é pro treinamento de amanhã, não. É pra eu não passar vergonha na frente do Paulo!"
     "{i}Ela escolhe o modelo de Reset de senha, troca duas palavras e resolve. Depois o de VPN. Depois o de notebook.{/i}"
