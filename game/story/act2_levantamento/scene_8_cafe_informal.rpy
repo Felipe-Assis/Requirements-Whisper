@@ -14,8 +14,8 @@ label scene_8_cafe_informal:
     show developer_coding neutral at left_zoom
     show developer_test enthusiastic at right_zoom
 
-    developer_coding "Ei, [player_name], vem sentar com a gente! Precisamos de um intervalo para recarregar as ideias."
-    developer_test "E quem sabe a gente não aproveita para falar de bugs e de memes também?"
+    developer_coding "Ei, vem sentar com a gente! A cabeça já não tá rendendo, é hora de parar um pouco." id scene_8_cafe_informal_229ea684
+    developer_test "E aproveitar pra falar de bug e de meme, né?" id scene_8_cafe_informal_83f759d2
 
     # Aceitou o convite: o plano fecha no balcão.
     hide developer_coding
@@ -33,35 +33,35 @@ label scene_8_cafe_informal:
         "Pergunto sobre experiências em projetos anteriores.":
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe serious at cafe_lugar
-            developer_coding "Já trabalhei em projetos grandes, e te digo: cada time é único. O segredo é sempre aprender com os erros dos outros (e com os nossos, claro)."
+            developer_coding "Já trabalhei em projeto grande, e cada time é de um jeito. O que dá pra fazer é aprender com o erro dos outros. E com os nossos, claro." id scene_8_cafe_informal_449cebc9
             show developer_test cafe enthusiastic at cafe_lugar
-            developer_test "Eu entrei nesse mundo porque adorava resolver problemas desde pequeno. Hoje, cada bug é um desafio divertido pra mim."
+            developer_test "Eu entrei nessa porque desde pequeno eu adorava resolver problema. Até hoje, bug pra mim é diversão!" id scene_8_cafe_informal_a980f3c7
         "Falo sobre tecnologia nova ou tendências.":
             $ add_friendship_point("developer_test", 1)
             show developer_test cafe confident at cafe_lugar
-            developer_test "Já viu aquele novo framework de testes automatizados? Fiquei viciado, deixa o deploy muito mais seguro."
+            developer_test "Já viu aquele framework novo de teste automatizado? Viciei! O deploy fica muito mais seguro." id scene_8_cafe_informal_f566d03e
             show developer_coding cafe thinking at cafe_lugar
-            developer_coding "Sou um pouco cético com novidades... mas admito que tecnologia bem escolhida faz diferença no longo prazo."
+            developer_coding "Eu desconfio um pouco de novidade... Mas admito: quando a escolha é boa, lá na frente faz diferença." id scene_8_cafe_informal_b07a9850
         "Prefiro perguntar sobre hobbies e vida fora do trabalho.":
             $ add_friendship_point("developer_test", 1)
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe neutral at cafe_lugar
-            developer_coding "Gosto de cozinhar para relaxar, acredita? Nada como um bom risoto depois de um dia de deploy tenso."
+            developer_coding "Eu gosto de cozinhar, acredita? Depois de um dia de deploy tenso, não tem nada melhor que um risoto." id scene_8_cafe_informal_42b8c4eb
             show developer_test cafe confident at cafe_lugar
-            developer_test "Eu corro todo dia, inclusive para pensar melhor nos problemas. Esporte limpa a mente!"
+            developer_test "Eu corro todo dia. Às vezes eu travo num problema, saio pra correr e volto com a resposta!" id scene_8_cafe_informal_e6711942
         "Peço dicas de como não se perder com tantas tarefas.":
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe thinking at cafe_lugar
-            developer_coding "Organização é tudo! Uso checklist até para lembrar de tomar café. E sempre tento fechar o que comecei antes de abrir coisa nova."
+            developer_coding "Checklist. Eu tenho checklist até pra lembrar de tomar café. E tento fechar o que comecei antes de abrir coisa nova." id scene_8_cafe_informal_807143c1
             show developer_test cafe enthusiastic at cafe_lugar
-            developer_test "Eu faço mini-metas diárias, tipo: hoje resolvo pelo menos um bug cabeludo!"
+            developer_test "Eu ponho umas metas pequenas no dia, tipo: hoje eu resolvo pelo menos um bug cabeludo!" id scene_8_cafe_informal_eecaa9f7
         "Conto um perrengue engraçado que vivi em outro estágio.":
             $ add_friendship_point("developer_test", 1)
             "{i}Você conta do dia em que mandou um relatório de teste para a lista de e-mails inteira do antigo estágio. Os dois riem.{/i}"
             show developer_test cafe enthusiastic at cafe_lugar
-            developer_test "Eu já rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!"
+            developer_test "Eu já rodei a limpeza na base errada! Passei o resto da tarde restaurando o backup."
             show developer_coding cafe neutral at cafe_lugar
-            developer_coding "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!"
+            developer_coding "Depois a gente ri. Mas deploy na sexta à noite, nunca. Nunca!" id scene_8_cafe_informal_2a78faad
 
     $ advance_minutes(10)
     with dissolve
@@ -69,7 +69,7 @@ label scene_8_cafe_informal:
 
     # Segunda rodada de diálogo - o grupo propõe perguntas ao jogador
     show developer_test cafe thinking at cafe_lugar
-    developer_test "Aliás, [player_name], você prefere revisar seu código por conta própria ou já passar pra outra pessoa dar uma olhada?"
+    developer_test "Aliás, você prefere revisar seu código por conta própria ou já passa pra outra pessoa dar uma olhada?" id scene_8_cafe_informal_5b3bcb7f
 
     menu (tipo="conversa", coluna=(1052, 760)):
         "Como você responde?"
@@ -85,7 +85,7 @@ label scene_8_cafe_informal:
             $ add_friendship_point("developer_test", 1)
             $ add_friendship_point("developer_coding", 1)
             show developer_coding cafe neutral at cafe_lugar
-            developer_coding "É. Eu dou uma olhada primeiro. Depois peço pra alguém pegar do zero."
+            developer_coding "É. Eu dou uma olhada primeiro, depois peço pra alguém pegar do zero." id scene_8_cafe_informal_f73959c0
 
     $ advance_minutes(6)
     with dissolve

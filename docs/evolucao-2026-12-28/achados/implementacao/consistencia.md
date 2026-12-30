@@ -35,6 +35,19 @@ Cada achado tem lugar, imagem ou trecho, gravidade e dono. O conserto volta para
 | Antes de gravar vozes | Fatos e falas de novo, porque o texto fecha ali |
 | Antes de publicar | Tudo, no pacote do computador e da web |
 
+## Época e hora do céu
+
+Decisão da coordenação em 30/12/2026, porque o roteiro não fixa o mês. **As oito semanas acontecem entre janeiro e fevereiro**: Jorge fala de fevereiro no futuro na semana 5, a semana 8 é a última janela antes de março, as aulas voltam nela, e a tabela do tempo já é de verão.
+
+| Relógio | Céu |
+|---|---|
+| até 17:30 | dia |
+| 17:30 a 18:45 | tarde dourada e pôr do sol |
+| 18:45 a 19:05 | anoitecendo |
+| depois de 19:05 | noite |
+
+Quando não combinar, **muda a hora do relógio**, não a arte, desde que as falas e a agenda da cena permitam. A frente da história aplica, com a lista da conferência em mãos.
+
 ## Resultados
 
 | Data | Versão | Achados | Situação |

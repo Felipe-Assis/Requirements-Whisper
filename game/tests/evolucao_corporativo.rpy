@@ -122,7 +122,7 @@ testsuite evolucao_corporativo:
         click id "planejamento_concluir"
         advance until screen "choice"
         click id "choice_opcao_1"
-        advance until "Próximo ponto: o CAB"
+        advance until "Próximo ponto, o CAB"
         assert eval universidade_caderno["corporativo"]["capacidade"]["aplicacao"] is None
         $ universidade_caderno, universidade_apoios, planejamentos = {}, {}, {}
 
@@ -140,7 +140,7 @@ testsuite evolucao_corporativo:
         click id "planejamento_concluir"
         advance until screen "choice"
         click id "choice_opcao_0"
-        advance until "Próximo ponto: o CAB"
+        advance until "Próximo ponto, o CAB"
         assert eval universidade_caderno["corporativo"]["capacidade"]["aplicacao"]["operacao"] == "renegociar"
         $ universidade_caderno, universidade_apoios, planejamentos = {}, {}, {}
 
@@ -155,7 +155,7 @@ testsuite evolucao_corporativo:
         click id "planejamento_conferir"
         pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
         click id "planejamento_concluir"
-        advance until "Próximo ponto: o CAB"
+        advance until "Próximo ponto, o CAB"
 
     # ---- Semana 8: o que a equipe observa depende da reversão escolhida ----
 

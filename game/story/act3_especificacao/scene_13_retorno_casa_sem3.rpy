@@ -1,20 +1,20 @@
 label scene_13_retorno_casa_sem3:
     # Tempo livre da semana 3 (sexta, 15h; a especificação foi na véspera).
     call im_intermissao(3) from _im_saude_s3
-    $ time_at_least(18, 0)
+    $ time_at_least(19, 10)
     $ set_available('all')
 
     if im_retorno_apresentado(3):
         scene bg quarto_noite
         with fade
-        "{i}É sexta, fim de tarde. Já em casa, você tira o notebook da mochila.{/i}"
+        "{i}É sexta à noite. Já em casa, você tira o notebook da mochila.{/i}"
     else:
         play music music_streets_focused fadein 1.0
         scene bg transito_noite
         with (dissolve if im_animacoes_ligadas() else None)
 
         $ advance_minutes(32)
-        "{i}Sexta, fim de tarde. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}" id scene_13_retorno_casa_sem3_b8360a73
+        "{i}Sexta à noite. O ônibus está cheio, mas você encontra um assento e coloca os fones de ouvido, olhando as luzes da cidade.{/i}" id scene_13_retorno_casa_sem3_b8360a73
         scene bg onibus_noite
         with corte_de_plano
     "{i}Você ainda pensa na revisão de quinta. Como será que alguém de fora da equipe vai entender a especificação?{/i}" id scene_13_retorno_casa_sem3_406ccac4
@@ -58,13 +58,11 @@ label scene_13_retorno_casa_sem3:
     $ cam25_foco(0.35, 0.5, 1.16, t=6.0)
     "{i}Documentação não serve só para auditar ou apresentar: ela é memória coletiva, base para testes e para evoluir o sistema sem medo no futuro.{/i}"
 
-    "{i}Você reflete sobre como a prática do projeto faz tudo aquilo fazer sentido — e que, por mais que documentar pareça trabalhoso, é o que torna o desenvolvimento possível em equipe.{/i}"
-
     $ cam25_sai()
     "{i}Antes de dormir, recebe uma mensagem rápida do grupo da equipe:{/i}"
     call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_13_retorno_casa_sem3_52
     show developer_requirements portrait at retrato_remoto
-    developer_requirements "(mensagem no grupo) Pessoal, parabéns pelo empenho nesta semana! Documento ficou ótimo. Semana que vem, seguimos para a próxima etapa juntos!"
+    developer_requirements "(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente fala de arquitetura 🙂"
     hide developer_requirements
 
     "{i}O projeto está chegando na parte crítica. Talvez seja bom falar com mais alguém da equipe antes de dormir.{/i}"
@@ -82,6 +80,6 @@ label scene_13_retorno_casa_sem3:
     pause 1.1
     window show
 
-    "Fim da Semana 3\n\nAprendizado: A clareza na documentação é o elo entre a teoria da engenharia de software e a eficiência da equipe. Especificar bem hoje é evitar retrabalho e garantir qualidade amanhã."
+    "Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar." id scene_13_retorno_casa_sem3_5c1b70b4
 
     return

@@ -187,7 +187,7 @@ testsuite temas_ataque:
         run Jump("co_16b_incidente")
         advance until screen "co_porta_tela"
         click id "co_porta_pular"
-        advance until "confirma para eu anotar"
+        advance until "confirma pra eu anotar"
         assert eval renpy.showing("co_solicitante campo")
         run Rollback()
         pause until screen "say"
@@ -202,7 +202,7 @@ testsuite temas_ataque:
         if eval aviso != "Avisar agora":
             advance until screen "choice"
             click "Primeiro para quem decide"
-        advance until "Quatro linhas"
+        advance until "Então são quatro linhas"
         assert eval co_inc_ok_avisar and aprendizagem["co_inc_ok_avisar"] == (aviso == "Avisar agora")
         advance until screen "choice"
         if eval regra == "Ligar de volta":
@@ -216,7 +216,7 @@ testsuite temas_ataque:
             click "Quem liga de volta é a central"
         advance until screen "co_cartao_confirmacao"
         assert eval co_inc_ok_regra and aprendizagem["co_inc_ok_regra"] == (regra == "Ligar de volta")
-        advance until "O Edson mandou uma foto"
+        advance until "Ó, o Edson mandou uma"
         assert eval "co_extra_incidente" in registros and co_score == rw_antes and (game_hour, game_minute) == (15, 10)
 
     testcase aviso_espera_o_cartao:
@@ -246,7 +246,7 @@ testsuite temas_ataque:
         advance until screen "choice"
         if eval aceita:
             click "Perguntar o que é"
-            advance until "a nuvem não dorme"
+            advance until "A nuvem não dorme"
             pause 0.8
             screenshot rw_insp.cap("fatura")
             advance until screen "choice"

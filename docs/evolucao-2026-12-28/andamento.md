@@ -14,6 +14,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | T04 | Carregar que explica | Base pronta | tela na 1B |
 | T05 | Onde eu parei | Base pronta | tela na 1B |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
+| T07 | Só o texto na tela, opção nas Preferências | Sendo feito | frente `evo/caixa`; imagens para o dono ver antes de entrar |
 | J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |
 | P06 | Placas, cartazes e papéis | No jogo | folhas da prova na 1C |
 | P09 | Oito respostas na tela | Sendo feito | 1D, 2A e 3D; vibração e foto na 1G |
@@ -28,7 +29,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C04 | Mensagens que chegam sozinhas | Pendente | 2C |
 | C05 | Mapa em tela cheia no celular | Sendo feito | 2A |
 | C06 | GranaGo no seu celular, com o Rafa | Pendente | 3A |
-| C07 | Aplicativo da empresa que evolui | Sendo feito | quatro fases definidas; telas na 1D e 2D |
+| C07 | Aplicativo da empresa que evolui | Em revisão | aplicativos prontos na 2D (`0afcb0d7`), Astra revisa; falta a história chamar cada um |
 | C08 | O aplicativo da outra rota | Pendente | 3E |
 | C09 | Outros aplicativos da história | Sendo feito | tabela de quando aparecem; telas na 2E |
 | C10 | Notebook como mesa | Sendo feito | 2B |
@@ -51,12 +52,13 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M05 | Vapor, telas, nuvens, folhas e árvores | Sendo feito | junto das cenas |
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
-| M09 | Letreiro com o nome do lugar | Sendo feito | três estudos no jogo; encaixe com 1A e 1C |
+| M09 | Letreiro com o nome do lugar | Base pronta | 17 lugares prontos; aparece no jogo depois da 1A, 1C e 2A |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
-| P02 | Sombra projetada | Em revisão | ajuste para a web feito |
-| P03 | Objetos pequenos na aproximação | Sendo feito | aprovados nas quatro cenas; procurar outras parecidas |
-| P05 | Emotes sem rosto | Em revisão | aplicar depois das falas e do encaixe |
-| D13 | Personagens que não encaixam | Em revisão | juntar com os textos da 1C |
+| P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
+| P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
+| P05 | Emotes sem rosto | Aprovado pelo dono, falta juntar | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
+| D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |
+| D14 | Fonte padrão do jogo | Aprovado pelo dono, falta fazer | opção A no jogo; outra letra dentro do celular e do notebook, em comparação nas telas novas; troca depois de 2A, 2B, 2D e 2E |
 
 ## História e falas
 
@@ -94,20 +96,20 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J04 | Três empresas, um problema só | Pendente | 3D |
 | J05 | Acertar precisa exigir leitura | Pendente | 3A, 3B e 3C |
 | J06 | A Bia responde ao que você escreveu | Pendente | 3A |
-| J07, J08 | Números de perto e desafio do Kauã | Sendo feito | 1D |
+| J07, J08 | Números de perto e desafio do Kauã | No jogo | junção `95f8aa4c` |
 | J09 | Comece fazendo | Pendente | 3A |
 | J11 | Por que terminou assim? | Pendente | 3D |
 | J12 | Ao pé da letra | Pendente | 3A |
 | J13 | Por que isso está aqui? | Pendente | 3C |
 | J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
-| J15 | Bancada sem "Ideias da aula" | Sendo feito | 1D |
+| J15 | Bancada sem "Ideias da aula" | No jogo | junção `95f8aa4c` |
 | J16 | Defender a mudança no comitê | Pendente | 3C |
 
 ## Som, voz e entrega
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| P07, P08 | Sons e suspiros | Sendo feito | papel, foto, cordão e suspiros na main; vibração, candidatura e reunião faltam nas cenas (1C) |
+| P07, P08 | Sons e suspiros | No jogo | papel, foto, cordão, suspiros, vibração, candidatura e reunião; junções `cfa8dc11` e `820dd8b6` |
 | V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
 | V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |

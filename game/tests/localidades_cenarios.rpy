@@ -77,7 +77,7 @@ testsuite localidades_cenarios:
         assert eval cenario_cafe_luz("startup_coworking_tarde") == "startup_coworking_manha"
 
     testcase aterro_e_parque_no_destino:
-        parameter hora = [(13, "dia"), (17, "tarde"), (19, "noite")]
+        parameter hora = [(13, "dia"), (18, "tarde"), (19, "noite")]
         $ set_time(hora[0], 0)
         assert eval im_poi_bg("aterro", 8, "corporativo") == "aterro_parque_" + hora[1]
         assert eval im_poi("aterro", "corporativo")["lugar"] == "aterro"

@@ -7,7 +7,7 @@ label st_reserva_transferencia:
     $ renpy.dynamic("rw_audio_activity", "_st_res", "_st_resumo")
     show st_qualidade thinking at center_zoom
     with dissolve
-    st_qualidade "Antes de eu ir. Sexta tem o segundo teste com os calouros, e a agenda da sala de teste ganhou um botão novo: \"Desistir da troca\"."
+    st_qualidade "Antes de eu ir. Sexta tem o segundo teste com o pessoal do primeiro ano, e a agenda da sala de teste ganhou um botão novo: \"Desistir da troca\"."
     st_qualidade "Ninguém testou ainda. São uns vinte minutos, e ninguém é obrigado. Quer olhar comigo?"
 
     menu:

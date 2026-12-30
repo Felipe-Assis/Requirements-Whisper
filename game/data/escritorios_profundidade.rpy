@@ -113,16 +113,7 @@ init 1 python:
                 renpy.show("cenario_meio", what=Image(meio), zorder=MEIO_ZORDER)
             else:
                 renpy.hide("cenario_meio")
-        # O nome guarda onde estão os pés: só troca a sombra quando alguém entra, sai ou anda.
-        pes = _planos_pes() if dados and not meio else []
-        nome = tuple("p%d_%d" % (x, y) for x, y, z in pes)
-        if nome != tuple(renpy.get_attributes("planos_sombra", layer="master") or ()):
-            renpy.hide("planos_sombra")
-            if pes:
-                sombras = [Transform("images/planos/sombra.webp", zoom=z * 1.6, anchor=(0.5, 0.5), pos=(x, int(y - 30 * z)))
-                           for x, y, z in pes]
-                renpy.show(("planos_sombra",) + nome, what=Fixed(*sombras, xysize=(config.screen_width, config.screen_height)),
-                           behind=[t for t in renpy.get_showing_tags("master") if t not in CAM25_NO_FUNDO])
+        sombra_sincroniza(plano_nome() if not meio else None, bool(dados and not meio))
 
     config.start_interact_callbacks.append(planos_sincroniza)
 

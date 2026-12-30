@@ -1,12 +1,12 @@
 # co_12_casa_sem3.rpy
-# Semana 3, sexta, 19h às 22h. Releitura do rascunho (co_escrita_*), mensagem
+# Semana 3, sexta, 19h10 às 22h. Releitura do rascunho (co_escrita_*), mensagem
 # do Jorge com a foto de 2008, contatos e cartão da semana.
 # Fonte: docs/rotas/corporativo.md, co_12.
 
 label co_12_casa_sem3:
     $ set_available('all')
     if im_retorno_apresentado(3):
-        $ time_at_least(19, 0)
+        $ time_at_least(19, 10)
         # A volta de sexta já foi mostrada ao encerrar o tempo livre.
         play music music_home_reflecting fadein 1.5
         scene bg quarto_noite
@@ -16,7 +16,7 @@ label co_12_casa_sem3:
         else:
             "{i}Sexta à noite. Em casa, você larga a mochila perto da mesa.{/i}"
     else:
-        $ set_time(19, 0)
+        $ set_time(19, 10)
 
         play music music_streets_focused fadein 1.0
         scene bg transito_noite
@@ -32,7 +32,6 @@ label co_12_casa_sem3:
         "{i}Você relê o rascunho de olho em três coisas: quem pode reabrir, o que precisa informar e o que aparece depois. Falta ver se [NOME_CO_SOLICITANTE] lê do mesmo jeito.{/i}"
     else:
         "{i}O exercício de reabrir chamado ficou pendente na quinta. Você ainda pode rascunhar a regra.{/i}"
-        "{i}Sem pressa. Pendência registrada não se perde.{/i}"
 
     if im_retorno_apresentado(3):
         $ advance_minutes(15)
@@ -88,11 +87,14 @@ label co_12_casa_sem3:
 
     $ set_time(22, 0)
     scene black
+    show ultima_imagem co_3
     with fade
     window hide
     pause 1.1
     window show
 
-    "Fim da Semana 3\n\nAprendizado: requisito bom é aquele que duas pessoas leem e entendem a mesma coisa."
+    "Fim da Semana 3\n\nO [NOME_CO_DEV] vai passar o fim de semana desenhando um sistema novo."
+    hide ultima_imagem
+    with dissolve
 
     return

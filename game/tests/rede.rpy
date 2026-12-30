@@ -249,7 +249,7 @@ testsuite rede_capturas:
     testcase historia:
         $ set_time(19, 0)
         run Function(renpy.call, "rede_convite_semana7")
-        advance until "Você ainda está de pé"
+        advance until "Ainda bem que você tá de pé"
         pause 3.0
         $ rw_rede_foto("convite")
         advance until screen "choice"
@@ -261,7 +261,7 @@ testsuite rede_capturas:
         advance until "Você e mais 41"
         pause 2.5
         $ rw_rede_foto("laboratorio_helena")
-        advance until "que bom que você veio" timeout 30
+        advance until "que bom que veio mais gente" timeout 30
         pause 2.5
         $ rw_rede_foto("laboratorio_neutra")
         advance until screen "rede_escolha"
