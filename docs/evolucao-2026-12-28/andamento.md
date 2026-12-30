@@ -51,6 +51,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M05 | Vapor, telas, nuvens, folhas e árvores | Sendo feito | junto das cenas |
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
+| M09 | Letreiro com o nome do lugar | Sendo feito | três estudos no jogo; encaixe com 1A e 1C |
 | P01 | Luz do lugar no personagem | Em revisão | encaixe final |
 | P02 | Sombra projetada | Espera o dono | prova pronta, em revisão antes de mostrar |
 | P03 | Objetos pequenos na aproximação | Sendo feito | prova para o dono |

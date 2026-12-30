@@ -6,6 +6,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 - [ ] **Chegadas (1A e 1C).** Em `story/interiores/cenarios_novos.rpy`, `cenario_chegada`, trocar o final `what=cenario_cobrir(cn_fachada)` por `what=rw_ambiente(cn_fachada)`.
 - [ ] **Pular a chegada (1A e 1C, M08).** Em `cenario_endereco`: na primeira vez, Continuar aparece quando a câmera para; depois, Pular desde o começo. A 1A entrega o patch.
+- [ ] **Letreiro do lugar (1I, 1A e 1C, M09).** Ligar `lugar_titulo` à chegada: surge com a câmera e some antes de o cartão com as orientações do lugar aparecer. Só na primeira visita da partida.
 - [ ] **Web (1A e 4C).** Em `progressive_download.txt`, pôr `- image game/images/movimento/**` antes de `+ image game/**`.
 - [ ] **Folhas da prova (1C).** Em `story/favores/02_prova.rpy`, `favor_prova_mostrar_folha`: sombra curta atrás de cada folha e `TintMatrix("#e9bc97")` em `bg campus_sala_noite`. Avisado em 30/12.
 - [ ] **Encaixe e 1C.** Conflito em `favores/18_conta_sopa.rpy` e `rota_corporativo/evolucao_kaua.rpy`: pose e posição do Encaixe, texto da 1C.

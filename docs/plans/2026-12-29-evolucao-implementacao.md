@@ -254,6 +254,7 @@ Os aceites estão em [decisões, P01 a P16](../evolucao-2026-12-28/decisoes.md).
 | 1F Emotes | P05 | Astra High | Opus Medium | arte e tela já; lista de falas depois da 1C |
 | 1G Sons | P07, P08; vibração e foto de P09 | Astra High | Opus Medium e escuta do dono | amostras já; entram depois da escuta |
 | 1H Detalhes próximos | prova de P03 | Astra High | dono vê | vaga livre na máquina |
+| 1I Letreiro do lugar | M09 | Opus High | Astra Medium | junta com a 1A em `cenario_endereco` |
 
 | Item | Vai para |
 |---|---|
@@ -382,6 +383,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1F | em revisão | `1352bf50` | 56 casos e 36 capturas | aplicar o mapa depois da 1C e do Encaixe |
 | 1G | amostras prontas | `7f14f04d` a `46ddbce9` | 17 pares para ouvir | escuta do dono |
 | 1H | em andamento, só prova | | | voto do dono |
+| 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
 | 2A | a fazer | | | |
 | 2B | a fazer | | | |
 | 2C | a fazer | | | |

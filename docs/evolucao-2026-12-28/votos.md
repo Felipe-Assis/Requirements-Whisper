@@ -439,3 +439,9 @@ E pediu para "considerar e ajustar os planos de orquestracao, etc para incluir t
 Ao ver a janela de teste da chegada ao prédio da equipe: “Estou vendo a entrada da torre, e embora o enquadramento desse teste esteja errado. eu acho que essas entradas dramaticas e cinematograficas bem legais. pode ser replicado em outras (com a opcao de pular apos a primeira vez vista)”.
 
 **Como a coordenação leu.** Na primeira vez em cada lugar, a chegada toca inteira, em até uns 6 segundos. Da segunda em diante, dá para pular desde o começo. Com movimento desligado, avanço rápido ou leitura por voz, vai direto ao quadro final.
+
+## Letreiro com o nome do lugar, 30/12/2026
+
+“Ao chegar pela primeira vez em um predio, deveria ter um letreiro que aparece no topo do cenario com o titulo daquele lugar (e.g., "Predio XYZ"), com uma fonte mais bonita e adequada ao jogo, no mesmo padrao q tem em outros jogos, tipo Zelda, etc”.
+
+**Como a coordenação leu.** Na primeira visita de cada partida, o nome surge no alto enquanto a câmera entra, fica uns segundos e some sozinho. Nas outras visitas não aparece. A referência é o costume dos jogos de aventura, sem copiar letra nem desenho de nenhum.
