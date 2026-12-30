@@ -147,7 +147,7 @@ label st_17_testes_seguranca:
     menu (tipo="trabalho", questao="st_d17_exclusao"):
         "O que acontece quando a Bia apaga a conta?"
 
-        "Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, manter só o que a lei obriga, e explicar isso a ela." (ajuda=True, orientacao=_("Excluir só na tela deixa cópias e acessos ativos. O procedimento combinado precisa tratar aparelho, servidor e consentimentos, observando o prazo registrado e explicando o que ainda precisa ser mantido.")):
+        "Apagar conta e dados financeiros no prazo do RNF02, revogar consentimentos, se houver, manter só o que a lei obriga, e explicar isso a ela." (ajuda=True, orientacao=_("Excluir só na tela deixa cópias e acessos ativos. O procedimento combinado precisa tratar aparelho, servidor e consentimentos, observando o prazo registrado e explicando o que ainda precisa ser mantido.")):
             $ st_decidir("st_d17_exclusao", True)
             st_techlead "Exato. Em até 15 dias, como tá no RNF02. Se tiver consentimento com banco, ele é revogado junto. Só fica o que a lei manda guardar, tipo os registros de acesso, e mais nada."
             st_qualidade "E a gente diz isso pra ela na tela de exclusão, com essas mesmas palavras. Se tá prometido ali, tem que cumprir."
@@ -166,12 +166,12 @@ label st_17_testes_seguranca:
 
     if not st_d17_exclusao:
         show st_techlead thinking at st_lugar("ponta")
-        st_techlead "Olha onde tá cada coisa. Os gastos da Bia ficam no celular e no servidor. No banco, tem o consentimento que ela deu. E a lei manda guardar os registros de acesso por seis meses, é o Marco Civil, e quase nada além disso."
+        st_techlead "Olha onde tá cada coisa. Os gastos da Bia ficam no celular e no servidor. Se um dia ela importar o extrato, tem também o consentimento no banco. E a lei manda guardar os registros de acesso por seis meses, é o Marco Civil, e quase nada além disso."
 
         menu (tipo="trabalho", questao="st_d17_exclusao"):
             "Como fica a exclusão de conta?"
 
-            "Apago nos dois lugares, revogo o consentimento e confirmo para a Bia." (ajuda=True, orientacao=_("Excluir só na tela deixa cópias e acessos ativos. O procedimento combinado precisa tratar aparelho, servidor e consentimentos, observando o prazo registrado e explicando o que ainda precisa ser mantido.")):
+            "Apago nos dois lugares, revogo o consentimento, se houver, e confirmo para a Bia." (ajuda=True, orientacao=_("Excluir só na tela deixa cópias e acessos ativos. O procedimento combinado precisa tratar aparelho, servidor e consentimentos, observando o prazo registrado e explicando o que ainda precisa ser mantido.")):
                 show st_techlead neutral at st_lugar("ponta")
                 st_techlead "Isso. E vira uma tela de verdade: Configurações, Minha conta, Excluir conta. Com o prazo escrito lá."
 

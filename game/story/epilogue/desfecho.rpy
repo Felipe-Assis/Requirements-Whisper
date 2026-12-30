@@ -143,18 +143,18 @@ label finais_fim_de_tarde(vida):
                 joice "Pode. A gente começa pelo silêncio. O resto do mundo espera cinco minutos."
         joice "Semana que vem eu apresento um desenho. Depois a gente compara os medos? Eu conto o meu e você conta o seu."
     else:
-        "{i}[NOME_JOICE] acena do banco da praça. Trouxe o caderno, dois lápis e um pacote de biscoito já aberto.{/i}"
+        "{i}[NOME_JOICE] acena do banco da praça. Trouxe o caderno, um lápis e um pacote de biscoito já aberto.{/i}"
         if ft_cg:
             $ cg_mostrar(ft_cg)
         else:
             show joice passeio_positive at g1_pe(980, 0.62)
             with dissolve
-        joice "Esse lápis é seu. Hoje quem desenha é você, e eu dou opinião sem ter preparado nada."
+        joice "Hoje o assunto é seu. Escolhe uma coisa, e eu desenho sem ter preparado nada."
         menu (tipo="conversa"):
-            "Desenhar o crachá que você devolveu":
-                joice "Parece um pão de forma com foto! Adorei. Assina embaixo."
-            "Desenhar o banco da praça":
-                joice "Você esqueceu uma perna! Não, deixa. Agora ele tem personalidade."
+            "Pedir o crachá que você devolveu":
+                joice "Ih, saiu um pão de forma com foto! Adorei. Vou assinar embaixo."
+            "Pedir o banco da praça":
+                joice "Esqueci uma perna! Não, deixa. Agora ele tem personalidade."
         joice "É difícil achar companhia de caderno. Não some só porque o estágio acabou, hein?"
     $ cg_retirar()
     hide joice

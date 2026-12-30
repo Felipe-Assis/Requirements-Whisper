@@ -25,7 +25,7 @@ init python:
     }
     SOPA_CONTAS = (_("Mercado"), _("Feira"), _("Pão"), _("Gás"))
     SOPA_REGRAS = {
-        "exemplo": _("Avisou até terça, não paga aquele mês.\n\nExemplo: total de 480 com seis pessoas, 80 cada."),
+        "exemplo": _("Avisou até terça, não paga aquele mês.\n\nExemplo: total de 480. Se duas pessoas avisam, as outras seis pagam 80 cada."),
         "formula_regra": _("=SOMA(B2:B6) dá o total. =CONT.NÚM(B2:B6) diz quantas contas entraram. =B7/B9 divide o total pelo número de pessoas da célula B9…"),
         "perguntar": _("Em caso de dúvida, falar com o Guto."),
     }
@@ -794,7 +794,7 @@ label favor_conta_sopa_regras:
             $ favor_escolher("conta_sopa", "regra", "exemplo")
             $ trio_tela("planilha_sopa", "exemplo")
             $ cam25_foco(0.52, 0.26, z=1.06, t=1.8)
-            favor_guto "Avisou até terça, não paga. Deu 480 com seis pessoas, 80 pra cada. Pronto! Assim até a minha avó entende."
+            favor_guto "Avisou até terça, não paga. Se os dois tivessem avisado, eram 480 pra seis, 80 pra cada. Pronto! Assim até a minha avó entende."
         "A fórmula explicada, célula por célula":
             $ favor_escolher("conta_sopa", "regra", "formula")
             $ trio_tela("planilha_sopa", "formula_regra")
@@ -807,7 +807,7 @@ label favor_conta_sopa_regras:
                 $ cam25_foco(0.74, 0.24, z=1.08, t=1.8)
                 favor_lia "Li tudo. Aprendi o sinal de igual. Agora, quem paga, que é bom, nada."
             $ trio_tela("planilha_sopa", "exemplo")
-            "{i}Vocês trocam a explicação por uma frase com a regra e um exemplo: total de 480 com seis pessoas, 80 cada.{/i}"
+            "{i}Vocês trocam a explicação por uma frase com a regra e um exemplo: 480 no total e, se duas pessoas avisam, 80 para cada uma das outras seis.{/i}"
         "‘Em caso de dúvida, falar com o Guto’":
             $ favor_escolher("conta_sopa", "regra", "perguntar")
             $ trio_tela("planilha_sopa", "perguntar")
@@ -815,7 +815,7 @@ label favor_conta_sopa_regras:
             $ cam25_foco(0.56, 0.26, z=1.08, t=1.8)
             favor_guto "Meu telefone tocou onze vezes no jantar de um prato só! Eu atendi todas. Queimei o alho."
             $ trio_tela("planilha_sopa", "exemplo")
-            "{i}Vocês trocam o recado por uma frase com a regra e um exemplo: total de 480 com seis pessoas, 80 cada.{/i}"
+            "{i}Vocês trocam o recado por uma frase com a regra e um exemplo: 480 no total e, se duas pessoas avisam, 80 para cada uma das outras seis.{/i}"
     show favor_lia alternativo_explicando at g1_pe(1640, 0.58)
     favor_lia "Se tá escrito, ninguém vem me perguntar. Gostei!"
     $ trio_tela()

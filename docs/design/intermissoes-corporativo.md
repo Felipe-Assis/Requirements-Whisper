@@ -996,7 +996,7 @@ depois citam março. Local: Sala do arquivo, exceto na semana 4 (baia); a primei
   conta que já gravou a da Tia Neide na quarta e que "ficou divertido e inútil: ninguém sabe o que fazer com aquilo".
   Sem `co_conq_memoria`, ele diz que pensou desde a festa e quer começar. Os dois escrevem a página num modelo de seis
   campos: o que faz; quando e por que nasceu (greve, março de 2013, fila de três mil); onde está (`TRG_FECHA_SENHA_72H`,
-  job das 2h); o que mudou depois (descrição padrão e autor "sistema", decididos na semana 3); o que quebra se mexer
+  job de hora em hora); o que mudou depois (descrição padrão e autor "sistema", decididos na semana 3); o que quebra se mexer
   (fila de senha, relatório mensal, hora do Norte); quem sabe mais.
 - **O que se aprende:** causo vira documentação quando responde "o que eu faço com isso?". Registrar a decisão junto
   com o contexto (o porquê) é o que protege quem vem depois.

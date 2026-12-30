@@ -32,7 +32,11 @@ label evolucao_vinicius_caderno:
     "{i}Alguém da organização passa com um rádio e mostra três dedos. O evento atrasou: cada equipe vai ter três minutos, e não cinco.{/i}"
     show st_ceo caderno_thinking at st_lugar("perto")
     with dissolve
-    st_ceo "Três?! O meu pitch tem cinco. Eu ensaiei cinco, eu sonhei com cinco!"
+    if im_ja_feita(6, "ajudar", "aceleradora", "st_ceo"):
+        # No ensaio da semana 6 ele já tinha tirado quatro slides para caber em três minutos.
+        st_ceo "Três?! Eu já tinha cortado pra três no ensaio da Maré. Mas de lá pra cá eu fui pondo coisa, e ele voltou pra cinco!"
+    else:
+        st_ceo "Três?! O meu pitch tem cinco. Eu ensaiei cinco, eu sonhei com cinco!"
     $ cam25_foco(0.76, 0.40, 1.14, t=2.4)
     "{i}Ele segura um caderno escolar de capa gasta, que não combina com o resto da roupa.{/i}"
     st_ceo "É da minha mãe, ela tá ali na primeira fila. Quando eu quase larguei a faculdade, foi nesse caderno que ela fez a conta pra eu poder ficar."
@@ -54,7 +58,11 @@ label evolucao_vinicius_caderno:
             "{i}Você faz a pergunta que ele mais ouviu na vida: e quem já usa, volta?{/i}"
             st_ceo "É, aí eu passo três minutos falando do futuro e não falo nada de agora. Já fiz esse pitch, foi aquele do silêncio..."
             "{i}Vocês voltam ao caderno e separam os slides nas três colunas. Na primeira cabem o problema, quem volta e a Bia.{/i}"
-    st_ceo "O slide dos concorrentes pode esperar, e o do tamanho do mercado também. Open Finance vira uma frase só."
+    if im_ja_feita(6, "ajudar", "aceleradora", "st_ceo"):
+        # Mercado e concorrentes já tinham saído naquele ensaio.
+        st_ceo "O slide da equipe pode esperar, e o da festa dos mil também. Open Finance vira uma frase só."
+    else:
+        st_ceo "O slide dos concorrentes pode esperar, e o do tamanho do mercado também. Open Finance vira uma frase só."
     st_ceo "Era isso que ela fazia aqui, ó. Ela não contava só o que a gente tinha, ela escolhia o que vinha primeiro."
     show st_ceo caderno_neutral at st_lugar("perto")
     st_ceo "Tá, e se eu subir lá e esquecer o nome da empresa?"

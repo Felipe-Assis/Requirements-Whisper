@@ -321,6 +321,6 @@ label co_16b_regra:
     $ corp_foco("co_supervisora", 1.14)
     co_supervisora "E esse tempo aparece separado no relatório. Aí a meta não castiga quem confere, e ninguém esconde chamado parado ali."
     $ corp_foco("co_dev", 1.16)
-    co_dev "E descrição com três espaços já não passa mais. Isso a gente resolveu ontem, sem nem saber pra quê."
+    co_dev "E descrição com três espaços já não passa mais. Isso a gente resolveu na segunda, sem nem saber pra quê."
     $ cam25_sai()
     return

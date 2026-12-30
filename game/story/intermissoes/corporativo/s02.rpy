@@ -242,7 +242,7 @@ label im_corporativo_s2_estudar_arquivo:
     "{i}A letra é do [NOME_CO_LEGADO]. Caixas para as tabelas, setas a caneta azul, e no canto uma lista com o título \"gatilhos\", cada um com uma data.{/i}"
     "{i}Gatilho é código que roda sozinho dentro do banco quando um dado muda. Ninguém clica, e mesmo assim alguma coisa acontece.{/i}"
     "{i}Você compara com o que vocês acharam no banco na segunda. Metade da lista bate. A outra metade já não existe, ou mudou de nome.{/i}"
-    "{i}Embaixo da lista, com outra caneta, a mesma letra acrescentou depois: \"TRG_FECHA_SENHA_72H - job das 2h - 2013\". O mapa continuou crescendo depois de pronto.{/i}"
+    "{i}Embaixo da lista, com outra caneta, a mesma letra acrescentou depois: \"TRG_FECHA_SENHA_72H - job de hora em hora - 2013\". O mapa continuou crescendo depois de pronto.{/i}"
     "{i}O nome começa com TRG, de gatilho, mas ela roda por horário, numa rotina agendada. Mais uma coisa que o nome não conta.{/i}"
     if energia_cansaco():
         "{i}As letras pequenas começam a dançar. Você para, respira e termina devagar.{/i}"

@@ -172,7 +172,7 @@ label im_corporativo_mentoria_4:
     "{i}Dois: quando e por que nasceu.{/i}"
     co_legado "Em março de 2013, por causa da greve. A central estava pela metade, e a fila de senha tinha mais de três mil chamados. Escrevi numa quinta e subi na sexta."
     "{i}Três: onde está.{/i}"
-    co_legado "No banco, com o nome TRG_FECHA_SENHA_72H. Roda num job às duas da manhã. Quem procurar na tela não acha."
+    co_legado "No banco, com o nome TRG_FECHA_SENHA_72H. Roda num job de hora em hora e grava a data em que as 72 se completaram. Quem procurar na tela não acha."
     "{i}Quatro: o que mudou depois.{/i}"
     co_legado "Faz poucas semanas, vocês decidiram que a rotina grava uma descrição padrão e que o autor aparece como 'sistema'. Escreve com a data."
     "{i}Cinco: o que quebra se mexer.{/i}"

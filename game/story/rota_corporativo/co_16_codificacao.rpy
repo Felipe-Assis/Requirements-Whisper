@@ -61,7 +61,7 @@ label co_16_codificacao:
         "Copiar a consulta SQL do relatório antigo para ganhar tempo.":
             $ co_erro("co_ok_abordagem")
             show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
-            co_dev "Essa consulta varre a tabela inteira e ainda tem o bug de fuso de 2014. Se você copia, leva os dois problemas junto."
+            co_dev "Essa consulta varre a tabela inteira. E eu desconfio que ela erra a hora do Norte desde 2014. Se você copia, pode levar os dois problemas junto."
             co_dev "No pico das nove, com 140 atendentes lendo o mesmo Oracle, isso trava a tela de todo mundo."
 
     if not co_ok_abordagem:

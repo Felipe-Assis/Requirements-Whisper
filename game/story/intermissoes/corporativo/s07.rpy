@@ -274,7 +274,7 @@ label im_corporativo_s7_ajudar_co_qualidade:
     "{i}Quarenta minutos. O banco volta inteiro, e a consulta de teste responde.{/i}"
     show co_qualidade thinking at corp_pos(700, 0.62)
     co_qualidade "Quarenta minutos. Numa janela de quatro horas, lá se vai um sexto da noite."
-    co_qualidade "A segunda é só a carga do histórico, com o script de reversão do passo quatro, que o [NOME_CO_DEV] escreveu junto com a carga."
+    co_qualidade "A segunda é só a carga do histórico, com o script de reversão do passo quatro, que o [NOME_CO_LEGADO] escreveu para o ensaio."
     co_qualidade "Antes eu ponho de volta na cópia a publicação, a camada e a regra. Aí rodo a carga de novo, para ter o que desfazer."
     "{i}A carga roda. Depois, o script de reversão. Você aperta o cronômetro.{/i}"
     "{i}A tabela de histórico volta ao estado de antes. O resto continua no lugar: a camada, a regra, a tela de consulta.{/i}"
