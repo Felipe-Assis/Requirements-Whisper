@@ -28,7 +28,7 @@ init python:
     def _st_fase(desde, semana, outro_lado):
         excluir = ("abrir", "cancelar", "confirmar", "desfazer")
         versao = st_candidata_efetiva() if desde >= 6 else None
-        if outro_lado and semana == 6:
+        if outro_lado and desde == 6:
             versao = "B" if versao == "A" else "A"
         fase = dict(linhas=st_amostra_granago(), pendente=None, desfazer=None,
                     ordem=tuple(st_interface_ordem) if desde >= 3 else ("total", "lancamentos"),

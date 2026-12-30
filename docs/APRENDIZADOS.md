@@ -255,3 +255,11 @@ Em 29/12/2026, `<|reset|>` estava na página oficial de tags do Higgs, mas só v
 ## Meça como cada frase termina, não só o áudio inteiro
 
 Em 29/12/2026, as falas marcadas como "Entonação ruim" tinham passado por todas as conferências. A nota olhava semelhança, palavras e variação geral, e nenhuma medida dizia se a última frase descia. O corte de silêncio ainda comia até um quarto de segundo da última sílaba. `docs/vozes/mede.py` agora mede cada frase e preserva a cauda.
+
+## Confira pelo som qual voz a pessoa escolheu
+
+Em 29/12/2026, o dono escolheu a "Terceira" voz do Joseph. A gravação guardada como `joseph-3-3` era a segunda opção da página: o número do arquivo é o da descrição, não o da ordem mostrada. A comparação das ondas do MP3 com cada gravação deu 0,997 com `joseph-2-5`. Antes de trocar uma voz, ligue o que a pessoa ouviu ao arquivo de origem, por som ou pelo recibo, nunca pelo número.
+
+## Ao resumir um item aprovado, leve o detalhe que dá sentido a ele
+
+Na auditoria de 29/12/2026, o plano dizia que a ficha da Saúde "retoma o rascunho com os dados digitados". Na cena aprovada, a última resposta volta cortada, e um rascunho perfeito apagaria o motivo dela. O mesmo resumo tirou a voz da versão web. Copie para o plano o que faria a entrega ser recusada e ligue o esboço aprovado.

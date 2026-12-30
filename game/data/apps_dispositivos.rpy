@@ -58,8 +58,9 @@ init python:
             return "empresa"
         return "contatos" if app == "ligacoes" else app
 
-    def _rw_app_vaga(lugares):
-        return next(g for g in RW_APPS_GRADE if g not in lugares.values())
+    def _rw_app_vaga(lugares, reservadas=()):
+        livres = [g for g in RW_APPS_GRADE if g not in lugares.values()]
+        return next((g for g in livres if g not in reservadas), livres[0])
 
     def rw_apps_lugares(rota, semana):
         preferencias = persistent.rw_apps_lugares or {
@@ -70,10 +71,10 @@ init python:
             if lugar != "guardados" and lugar in lugares.values():
                 lugar = None
             lugares[app] = lugar
-        # Um app sem preferência só ocupa as vagas que sobraram depois das escolhas.
+        # Preserve também a vaga de quem ainda vai chegar nesta partida.
         for app, lugar in lugares.items():
             if lugar is None:
-                lugares[app] = _rw_app_vaga(lugares)
+                lugares[app] = _rw_app_vaga(lugares, preferencias.values())
         return lugares
 
     def rw_app_mover(app, destino, rota, semana):

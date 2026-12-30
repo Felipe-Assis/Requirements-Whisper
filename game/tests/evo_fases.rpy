@@ -113,11 +113,13 @@ testsuite evo_fases:
 
     testcase outro_lado_sem_mudar_a_candidata:
         python:
+            store.chosen_job = "startup"
             for original, outra in (("A", "B"), ("B", "A")):
                 store.st_candidata_original = original
-                lado = rw_fase_produto("startup", 6, outro_lado=True)
-                assert lado["versao"] == outra and st_candidata_efetiva() == original
-                assert lado["patch"] != rw_fase_produto("startup", 6)["patch"]
+                for semana in (6, 7):
+                    lado = rw_fase_produto("startup", semana, outro_lado=True)
+                    assert lado["versao"] == outra and st_candidata_efetiva() == original
+                    assert lado["patch"] != rw_fase_produto("startup", semana)["patch"]
             st_enviar_revisao()
             st_liberar_granago()
             lado = rw_fase_produto("startup", 8, outro_lado=True)

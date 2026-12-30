@@ -122,6 +122,24 @@ testsuite evo_apps:
                 assert "portal" not in persistent.rw_apps_lugares
             rw_apps_repor()
 
+    testcase tocador_fica_no_lugar_quando_portal_volta:
+        python:
+            rw_apps_repor()
+            rw_app_apresentar("chegada_startup", "startup", 1)
+            rw_app_apresentar("portal_aluno", "startup", 4)
+            assert rw_app_mover("mapa", "g8", "startup", 4)
+            assert persistent.rw_apps_lugares["portal"] == "g4"
+            store.rw_apps_eventos = {}
+            rw_app_apresentar("chegada_startup", "startup", 1)
+            rw_app_apresentar("primeiro_favor", "startup", 2)
+            antes = rw_apps_lugares("startup", 2)
+            rw_app_apresentar("portal_aluno", "startup", 4)
+            depois = rw_apps_lugares("startup", 4)
+            assert antes["tocador"] == depois["tocador"] == "g5"
+            assert depois["portal"] == "g4" and depois["mapa"] == "g8"
+            assert _rw_app_vaga({"mapa": "g0"}, RW_APPS_GRADE) == "g1"
+            rw_apps_repor()
+
     testcase copia_so_quando_rafa_entrega:
         python:
             rw_app_apresentar("chegada_startup", "startup", 1)

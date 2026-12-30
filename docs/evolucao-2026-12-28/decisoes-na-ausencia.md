@@ -47,3 +47,13 @@ Cada linha diz como desfazer. O que já vira texto ou código sai com `git rever
 - Ouvir as gravações do jogo inteiro quando ficarem prontas. A direção já foi aprovada.
 - Testar em celular de verdade. A emulação só prova o toque.
 - Publicação e qualquer gasto. O envio dos commits foi autorizado ao fechar cada onda.
+
+## Depois de 29/12, ainda não vistas pelo dono
+
+| Questão | Decisão | Por quê e como desfazer |
+|---|---|---|
+| Chuva na terça da semana 6 (C16) | Na Startup, essa terça é seca. Na Saúde e no Corporativo, chove à noite | A cena do terraço e a noite com o Rafa são secas. Para voltar, retirar a exceção em `data/tempo.rpy` |
+| Jardim da Joice na semana 5 (C16) | Conta como intervalo entre as pancadas | O fundo é nublado e a conversa é ao ar livre. A fala não muda |
+| Placas e papéis sobre o cenário | Objeto pintado no estilo do jogo, sem texto, com o texto do jogo por cima. O que só repete a fala sai | Ele disse “Voce decide” em 30/12. As imagens entram na página de revisão |
+| Sobras de recorte e móveis repetidos (D13) | Retocar só a área do defeito no fundo, sem perda no resto | O casarão tinha restos da mesa e a Central tinha duas cadeiras no mesmo lugar. Os originais estão no Git |
+| Nome do prédio nas legendas do final | “Prédio da equipe”, igual ao mapa | Antes havia dois nomes para o mesmo lugar |

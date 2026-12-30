@@ -38,28 +38,33 @@ init python:
         # resolução dos exercícios guardado nos registros do notebook.
         return chat_contexto_publico(store.amigo_selecionado)["fatos"]
 
+    # Semanas das chamadas de registrar(), na ordem de route_records().
+    SEMANAS_REGISTROS = {"saude": (1, 2, 2, 3, 3, 4, 7, 8),
+                         "startup": (1, 2, 2, 3, 3, 4, 5, 7),
+                         "corporativo": (1, 2, 2, 2, 3, 3, 4, 7)}
+
     def chat_semana_contexto():
         if store.im_semana_atual:
             return store.im_semana_atual
         if current_route() in store.im_noites_inicio:
             return store.agenda_semana_atual
         # Saves anteriores à agenda só têm os marcos e as intermissões.
-        semanas = {"saude": (1, 2, 2, 3, 3, 4, 7, 8),
-                   "startup": (1, 2, 2, 3, 3, 4, 5, 7),
-                   "corporativo": (1, 1, 2, 2, 3, 3, 4, 7)}
-        marcos = [semanas[current_route()][i] for i, r in enumerate(route_records())
-                  if i < 8 and r["id"] in store.registros]
+        marcos = [s for s, r in zip(SEMANAS_REGISTROS[current_route()], route_records())
+                  if r["id"] in store.registros]
         feitas = list(store.im_feitas.get(current_route(), {}))
         return max(marcos + feitas + [1])
 
     def chat_contexto_resumo():
-        if store.amigo_selecionado == "joice":
+        cid = store.amigo_selecionado
+        if cid == "joice":
             return joice_chat_resumo()
-        if store.amigo_selecionado in globals().get("CONTATOS_CIDADE", {}):
-            return _("Conversa pessoal · histórico deste contato")
-        fatos = chat_contexto_publico(store.amigo_selecionado)["fatos"]
-        tema = fatos[-1]["titulo"] if fatos else _("sem fatos compartilhados registrados")
-        return __(route_data()["produto"]) + " · " + tema
+        if cid not in route_contacts_order():
+            return ""
+        fatos = chat_contexto_publico(cid)["fatos"]
+        if fatos:
+            return __(route_data()["produto"]) + " · " + fatos[-1]["titulo"]
+        empresa = _("ISR-UG") if current_route() == "saude" else __(route_data()["empresa"])
+        return __("{empresa} · conversa com {nome}").format(empresa=empresa, nome=__(AMIGOS_DATA[cid]["name"]))
 
     def chat_resposta_local(cid, mensagem):
         if cid == "joice":
@@ -100,20 +105,18 @@ init python:
             foco += _(" Podemos continuar pela dúvida que ficou na conversa anterior.")
         return abertura + foco
 
-    def chat_guardar(cid, autor, mensagem):
-        historico = list(store.chat_historicos.get(cid, []))
-        historico.append((autor, mensagem))
-        store.chat_historicos[cid] = historico
-        if store.chat_contato_ativo == cid:
-            store.chat_history = historico
-        # A conversa pode ser salva sem sair do call screen.
-        renpy.retain_after_load()
+    def chat_guardar(cid, autor, mensagem, entrega=None):
+        if entrega is None:
+            entrega = "chat:%d" % len(store.chat_historicos.get(cid, []))
+        return conversa_entregar(cid, entrega, cid if autor == "assistant" else autor, mensagem, lida=True)
 
     def chat_abrir(cid):
         chat_fechar()
+        _conversa_importar_pares(cid)
+        conversa_ler(cid)
         store.chat_contato_ativo = cid
         store.chat_history = store.chat_historicos.setdefault(cid, [])
-        store.chat_mode_status = _("Conversa pelo celular")
+        store.chat_mode_status = ""
 
     def chat_fechar():
         store.chat_despediu = False
@@ -130,4 +133,6 @@ init python:
                 store.chat_historicos[cid] = list(store.chat_history)
             store.chat_contato_ativo = cid
             store.chat_history = store.chat_historicos.setdefault(cid, [])
-            store.chat_mode_status = _("Conversa pelo celular")
+            store.chat_mode_status = ""
+        for contato in store.chat_historicos:
+            _conversa_importar_pares(contato)
