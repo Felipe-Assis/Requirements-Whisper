@@ -187,9 +187,30 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Sinais (1F)** se preparam sobre `1fbb231e`; a parte do chat espera a 2A.
 - [ ] **Sombra dos bancos** com assento na própria arte (Guto e Rafa), da frente Encaixe.
 - [ ] **Movimento (1A), `06858c73`,** em revisão pelo Astra; telas vistas pela coordenação. A própria 1A liga as chegadas, os momentos da história e o letreiro da 1I.
-- [ ] **Câmera (2F), `65123349`,** passou nas suítes; falta não abrir sobre o mapa do tempo livre e dar fundo ao motivo do bloqueio no celular.
+- [x] **Câmera (2F).** Na main em `e7d325a2`. Não abre sobre o mapa do tempo livre, e o motivo do bloqueio tem fundo.
 - [ ] **Navegador: "Warning: write error" ao gravar.** Frente Web investiga se o progresso se perde de verdade. Achado da 1A, também com o movimento desligado.
 - [ ] **Navegador: pacote com 2.639 arquivos e 559 MB,** acima do que o itch.io aceita (1.000 e 500 MB). Frente Web mede e propõe a versão leve (E01), antes das vozes.
+
+## Deixado pelas partidas salvas (1B, `17d61187`), aplicar depois da junção
+
+- [ ] **1A:** somar a `RW_MOVIMENTO_TELAS`: chat_with_backend, escrita_input, escrita_revisao, escrita_exemplo, planejamento_quadro, aprendizagem_oficina_orientacao, glossario_termo.
+- [ ] **Rostos vivos:** `trocas()` em `rostos_vivos.rpy` devolve `[], None` também quando `rw_pausa`.
+- [ ] **História (1C):** `{termo=...}` nas falas, com o ID preservado (`scene_3_reuniao_inicial.rpy:107`, `intermissoes/saude/s01.rpy`), e `rw_pausa_comeca()`/`rw_pausa_termina()` em `co_16b`.
+- [ ] **2B:** `use glossario_palavras(tam)` em `notebook_screen.rpy`.
+- [ ] **Coordenação:** `$ rw_audio_chamada()` em `mensagens_recebidas.rpy:102`; retirar de `autosave_marcos.rpy` o mapeamento sem uso.
+- [ ] **Oficina do farol:** “Limpar motivo” aparece escolhido com o motivo vazio; pedir `selected False`.
+- [ ] **Vozes:** quem tocar voz de cena consulta `persistent.rw_voz_cenas`.
+- [ ] **Textos novos para traduzir:** `provas/1b/relatorio.md`.
+- [ ] **Câmera (2F):** conferir no jogo aberto carregar, voltar e pular com o mapa aberto. O sinal do personagem não sai na foto, provado em `evo_camera_sinal`.
+
+## Navegador e vozes (E01, `a838a278`)
+
+- [ ] **Vozes completas não cabem no itch.io (4B, 4C, 4D).** São 5.572 falas, um arquivo cada, para um teto de 1.000 arquivos e 500 MB; o total passaria de 670 MB. O piloto de 29 minutos cabe. Caminhos a medir: juntar as falas por cena em poucos arquivos, reduzir a taxa, guardar as vozes fora do pacote ou pedir limite maior. Levar ao dono antes da 4C. No PC não há esse limite.
+- [ ] **Espaço recuperável no pacote leve:** efeitos em WAV (46,8 MB), “Stay Focused” repetida (5,6 MB) e `home_dreamy-Ian-Post-Closer.ogg`, sem uso achado (3,1 MB). Confirmar antes de tirar.
+- [ ] **1A com a Web:** na junção, `progressive_download.txt` fica com a versão da `evo/web`. Medir o pacote de novo depois da 1A, da 1E e da 2F.
+- [ ] **Publicar sempre sem `--reuse-media`** até a conferência por hash entrar.
+- [ ] **Celular de verdade:** conferir a versão leve num aparelho real antes de publicar.
+- [ ] **Startup, `st_18_lancamento.rpy:103` (3A):** a fala anuncia metade e depois todos; o aplicativo mantém uma pessoa em dez até o plantão de quarta. Acertar a fala.
 
 ## Abertura, mar e fotos (esperam o voto do dono)
 
