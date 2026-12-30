@@ -71,7 +71,7 @@ Programação da clínica. 50 a 60 anos, proposta para a voz.
 - **Evitar:** Rir da falha de outra pessoa.
 - **Rodada 10:** Pedido do dono na R9: mais séria e autoritária; estava passiva.
 - **Rodada 11:** O dono não gostou da voz da R10, de 40 anos. A nova soa como uns 55, como no desenho: seca, séria e com comando. A idade é só da voz; a história não a diz.
-- **Gravação:** [developer_coding.flac](matrizes/developer_coding.flac), criada por descrição no VoxCPM2. Tom entre 116 e 223 Hz.
+- **Gravação:** [developer_coding.flac](matrizes/developer_coding.flac), criada por descrição no VoxCPM2. Tom entre 108 e 207 Hz.
 
 ### Lucas (`developer_ai`)
 

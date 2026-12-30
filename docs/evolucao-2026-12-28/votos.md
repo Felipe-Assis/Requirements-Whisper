@@ -379,3 +379,22 @@ Conferência do Astra em 29/12/2026, sobre as 37 primeiras mensagens. Todos os v
 | R10 | "Uma pergunta, eu tenho creditos da openAI, a openAI nao permite gerar vozes nao?" | Respondido; ele manteve o plano original |
 | R10 | "Terminou? Abriu o html?" | Respondido na conversa |
 | R11 | "Passe mais uma rodada sobre estes pontos" | É a R11 |
+
+## Página do que faltava aprovar, 29/12/2026
+
+Palavras do dono, coladas da [página](para-aprovar.html):
+
+> - Exclamações e perguntas: Sim, pode gravar o jogo assim
+> - A voz do Joseph: Terceira. A primeira eu acho, é a que você usa como "agora" em "Em cena, com a primeira"
+> - O diálogo da TIA NEIDE: Aprovo
+> - Os itens do pombo: Deu, aprovo
+> - O que decidi por você: Concordo com tudo
+> - Ideias guardadas: Marca de rota concluída no portal, Telefone da recepção na chegada da Saúde, Defender a mudança no comitê com o ensaio
+> - Enviar para o repositório: Sim, enviar ao fechar cada onda
+> - Arquivos .codex/hooks: Deixe fora
+
+As ideias não marcadas ("Da outra vez, você...", "Janelas acesas" e "Carta do estágio anterior") continuam guardadas.
+
+Depois da segunda queda de luz, às 21h56:
+
+> Meu PC reiniciou por uma queda de luz no bairro, pode continuar a orquestracao e dar continuidade a todos os subagentes. nao economize tokens, siga ate o final

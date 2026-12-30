@@ -1,6 +1,6 @@
 # Decisões tomadas na ausência do dono
 
-Em 29/12/2026 o dono autorizou implementar e pediu que a coordenação decidisse no lugar dele, consultando o Claude Fable 5.2 e o GPT-6.3-Astra. **Nada aqui conta como visto ou aprovado por ele.** Os pareceres completos estão em [pareceres](achados/implementacao/pareceres/).
+Em 29/12/2026 o dono autorizou implementar e pediu que a coordenação decidisse no lugar dele, consultando o Claude Fable 5.2 e o GPT-6.3-Astra. **Em 29/12 ele viu a lista e respondeu "Concordo com tudo"**, trocando só a voz do Joseph pela terceira. O que entrar depois disso volta a não contar como visto. Os pareceres completos estão em [pareceres](achados/implementacao/pareceres/).
 
 Cada linha diz como desfazer. O que já vira texto ou código sai com `git revert` do commit da frente.
 
@@ -8,7 +8,7 @@ Cada linha diz como desfazer. O que já vira texto ou código sai com `git rever
 
 | Questão | Decisão | Por quê | Como desfazer |
 |---|---|---|---|
-| Voz do Joseph | A primeira: seca, séria, dá ordens | Os dois pareceres concordam. Ele pediu “mais séria e autoritária”. | Trocar a matriz em `docs/vozes/elenco.json`; as outras duas estão em `vozes/rodada-11/referencias/` |
+| Voz do Joseph (superada: ele escolheu a terceira) | A primeira: seca, séria, dá ordens | Os dois pareceres concordam. Ele pediu “mais séria e autoritária”. | Trocar a matriz em `docs/vozes/elenco.json`; as outras duas estão em `vozes/rodada-11/referencias/` |
 | Exclamação em cena de madrugada, segredo ou cansaço | Sai baixa, com a marca `[baixo]` | O Fable viu que o programa projetava toda exclamação, até a da TIA NEIDE às 4h15 | Tirar a marca do trecho |
 | Fala da Nathalia que ele citou | Volta a divertida do começo ao fim | Foi assim na rodada 9, que ele achou melhor | `roteiro11.py`, fala `s1` |
 | Gravar o jogo inteiro sem a escuta dele | Primeiro três cenas piloto com texto fechado; o volume vem depois, atrás de uma opção desligada por padrão | Medida não substitui ouvido. Desligada, a voz não atrapalha quem joga | Não incluir o pacote de vozes |
@@ -39,11 +39,11 @@ Cada linha diz como desfazer. O que já vira texto ou código sai com `git rever
 | Demonstração de outra rota (C08) | Semana 7, em casa, marcada como demonstração, com recusa sem efeito | Não finge uma escolha que a pessoa não fez |
 | Curtas do final (H05) | Só três dados atravessam partidas: rotas concluídas, coração da foto e ordem dos aplicativos. Rota concluída é guardada pela rota, não pelo nome do final | Duas rotas podem ter o mesmo final |
 | Aplicativos novos (C09) | Cada um aparece quando a história o apresenta. Um ícone só para os jogos | Aplicativos aprovados na R7 e na R8; os três jogos juntos, na R9 |
-| Itens do Xô, Pombo! (C17) | Coisa leve sobe em 1,6 s e pesada em 3 s, com os mesmos pontos. Para voltar, 2,3 s nos quatro itens | Ele perguntou se eram só aparência. Está na página do que falta aprovar |
+| Itens do Xô, Pombo! (C17) | Coisa leve sobe em 1,6 s e pesada em 3 s, com os mesmos pontos. Para voltar, 2,3 s nos quatro itens | Ele perguntou se eram só aparência. Aprovado em 29/12 |
 | Quem revisa | Opus revisa Astra e Astra revisa Opus | Ele liberou os dois sem economia; quem escreve não revisa |
 
 ## O que continua esperando por ele
 
-- Ouvir as vozes e dizer se a emoção ficou certa.
+- Ouvir as gravações do jogo inteiro quando ficarem prontas. A direção já foi aprovada.
 - Testar em celular de verdade. A emulação só prova o toque.
-- Push, publicação e qualquer gasto.
+- Publicação e qualquer gasto. O envio dos commits foi autorizado ao fechar cada onda.

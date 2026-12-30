@@ -926,27 +926,27 @@
     "developer_coding": {
       "nome": "Joseph",
       "matriz": "matrizes/developer_coding.flac",
-      "sha256": "3f403aa7194aeb630c1f3eabdf628c3f9c8a09880b093243d77ae5ea286c0a6f",
+      "sha256": "56716fec93cbfb6e986b2277cd8c5a4f0019a80281b57b0ac7500079a969d6a3",
       "texto_matriz": "Cuidado com o relógio, que o prazo não perdoa! Três da manhã não tem ninguém mexendo em nada. Por que é que cai? Anota o gráfico, a rotina e o horário. Se não dá pra conferir, não tá pronto!",
       "origem": {
-        "descricao": "Brazilian man, 54 years old, low baritone voice, dry and serious, strict veteran, energetic and direct, gives orders, natural conversation at work, Brazilian Portuguese",
+        "descricao": "Brazilian man, 58 years old, deep gravelly voice, low pitch, impatient, authoritative, speaks loud and clear, natural conversation at work, Brazilian Portuguese",
         "modelo": "openbmb/VoxCPM2",
-        "semente": 1,
-        "registro": "achados/rodada-11/ferramentas/desenha11.py, descrição 1, semente 1; CFG 2.0, 10 passos.",
+        "semente": 5,
+        "registro": "achados/rodada-11/ferramentas/desenha11.py, descrição 2, semente 5; CFG 2.0, 10 passos.",
         "matriz": {
           "motor": "Higgs Audio v3",
-          "tomada": "joseph-1-1-5",
+          "tomada": "joseph-2-5-0",
           "semente": 11,
           "marcas": "<|style:shouting|><|emotion:determination|><|prosody:expressive_high|>Cuidado com o relógio, que o prazo não perdoa! <|reset|>Três da manhã não tem ninguém mexendo em nada. <|emotion:determination|><|prosody:expressive_high|>Por que é que cai? <|reset|>Anota o gráfico, a rotina e o horário. <|style:shouting|><|emotion:determination|><|prosody:expressive_high|>Se não dá pra conferir, não tá pronto!",
-          "referencia": "vozes/rodada-11/referencias/joseph-1-1.flac",
+          "referencia": "vozes/rodada-11/referencias/joseph-2-5.flac",
           "texto_da_referencia": "Para tudo! Ninguém mexe nesse código até a gente entender o que aconteceu. Quem rodou isso ontem? Anota a hora, guarda o registro e me mostra. Depois a gente conversa.",
-          "observacao": "O texto enviado levava <|reset|>, que este modelo não conhece. A transcrição e o ritmo mostram que ela não foi falada. O hig.py de hoje recusa essa tag; para refazer, tire-a."
+          "observacao": "O texto enviado levava <|reset|>, que este modelo não conhece. O hig.py de hoje recusa essa tag; para refazer, tire-a."
         }
       },
       "idade_aparente": 55,
       "tom_hz": [
-        116,
-        223
+        108,
+        207
       ],
       "semelhanca_min": 0.87,
       "direcao": "Fala em passos curtos, com autoridade. Admite erro com algum custo. Evite: rir da falha de outra pessoa.",
