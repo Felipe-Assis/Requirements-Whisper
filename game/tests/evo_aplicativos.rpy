@@ -444,7 +444,11 @@ testsuite evo_aplicativos:
         screenshot rw_insp.cap("tocador_antes", maior)
         keysym "K_ESCAPE"
         pause until not screen "app_tocador"
-        $ rw_player_owned = True
+        assert eval "tocador" not in rw_apps("celular", cel_rota(), cel_semana())
+        $ favores_dados = {"prova": {"concluido": True}}
+        $ rw_player_receive()
+        assert eval rw_player_owned and "tocador" in rw_apps("celular", cel_rota(), cel_semana())
+        $ favores_dados = {}
         $ rw_player_found = ["joice_calma", "joice_media", "jogador_calma", "emily_media", "favor_campeonato", "onibus"]
         assert eval [j[2] for j in tocador_jeitos("Linha e agulha")] == [True, True, False]
         assert eval tocador_listas() == (["Linha e agulha", "Tempo de escuta"], ["A janela", "Um campo, quatro times", "Pela janela"])
