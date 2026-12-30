@@ -309,28 +309,28 @@
   },
   {
     "character": "co_mentora",
-    "text": "Exatamente. Agora as exceções do UC01. O que pode dar errado quando alguém consulta?",
+    "text": "Exatamente. Vamos para as exceções do UC01. O que pode dar errado quando alguém consulta?",
     "reaction": "concordancia",
     "reason": "Confirma a observação de que os atores já correspondem aos perfis de acesso e passa às exceções.",
     "source": "game/story/rota_corporativo/co_09_historias.rpy:55"
   },
   {
     "character": "co_mentora",
-    "text": "Boa, [NOME_CO_DEV]. Isso é um caso limite. [player_name], o que você propõe?",
+    "text": "Boa, [NOME_CO_DEV]! Isso é um caso limite. E você, o que propõe?",
     "reaction": "concordancia_aham",
     "reason": "Reconhece como válida a preocupação do colega com resolver chamado sem descrição; devolve a decisão ao jogador.",
     "source": "game/story/rota_corporativo/co_09_historias.rpy:109"
   },
   {
     "character": "co_solicitante",
-    "text": "Fechado. Prefiro três linhas a nenhuma.",
+    "text": "Fechado! Três linhas já tá ótimo, hoje não vem nenhuma.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o compromisso de descrição curta e modelos para casos comuns; três linhas são melhores que campo vazio.",
     "source": "game/story/rota_corporativo/co_05_entrevista.rpy:175"
   },
   {
     "character": "co_dev",
-    "text": "Faz sentido. Até quinta, então, eu só brinco no protótipo.",
+    "text": "Faz sentido. Então até quinta eu só brinco no protótipo.",
     "reaction": "concordancia",
     "reason": "Aceita aguardar a discussão da rotina de 72 horas e restringir o trabalho ao protótipo.",
     "source": "game/story/rota_corporativo/co_09_historias.rpy:190"
@@ -554,28 +554,28 @@
   },
   {
     "character": "co_mentora",
-    "text": "Exato. A central trata uns 1.300 chamados por dia, com 140 atendentes. E boa parte das ligações é gente perguntando \"e o meu chamado?\".",
+    "text": "Exato. São 140 atendentes para uns 1.300 chamados por dia, e boa parte das ligações é gente perguntando \"e o meu chamado?\".",
     "reaction": "concordancia",
     "reason": "Confirma a inferência de que a falta de descrição faz a pessoa ligar novamente.",
     "source": "game/story/rota_corporativo/co_01_chegada.rpy:95"
   },
   {
     "character": "co_qualidade",
-    "text": "Isso. Fala de como o sistema se comporta, e tem número. Dá para medir e dá para reprovar.",
+    "text": "Certo. Fala de como o sistema se comporta, e tem número. Dá para medir e dá para reprovar.",
     "reaction": "concordancia_aham",
     "reason": "Confirma desempenho como não funcional; apenas a resposta selecionada recebe assentimento.",
     "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:80"
   },
   {
     "character": "co_qualidade",
-    "text": "Exato. Ninguém usa isso na tela. É uma cerca em volta de como a gente pode construir.",
+    "text": "Exato. Ninguém vai clicar nisso na tela. É uma cerca em volta de como a gente pode construir.",
     "reaction": "concordancia",
     "reason": "Confirma a restrição de ambiente e CAB, depois de outra pergunta e bloco de trabalho.",
     "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:105"
   },
   {
     "character": "co_legado",
-    "text": "Isso. E com a central atendendo o tempo todo, que ninguém aqui pode parar.",
+    "text": "Isso. E a central atendendo o tempo todo, que essa ninguém aqui pode parar.",
     "reaction": "concordancia",
     "reason": "Concorda com a reformulação do colega: substituir aos poucos, mantendo a central aberta.",
     "source": "game/story/rota_corporativo/co_07_cafe.rpy:84"
@@ -1257,7 +1257,7 @@
   },
   {
     "character": "co_solicitante",
-    "text": "Fala, pessoal! Desculpa o colete. Vim direto de uma subestação em Nova Iguaçu.",
+    "text": "Fala, pessoal! Desculpa o colete, é que eu vim direto de uma subestação em Nova Iguaçu.",
     "reaction": "risadinha",
     "reason": "Pede desculpa pelo colete de campo.",
     "source": "game/story/rota_corporativo/co_05_entrevista.rpy:33",
@@ -1265,7 +1265,7 @@
   },
   {
     "character": "co_solicitante",
-    "text": "O Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido.",
+    "text": "E o Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido!",
     "reaction": "suspiro",
     "reason": "Um dia de campo perdido.",
     "source": "game/story/rota_corporativo/co_05_entrevista.rpy:82",
@@ -1273,7 +1273,7 @@
   },
   {
     "character": "co_qualidade",
-    "text": "Próximo. Este é meu, confesso.",
+    "text": "O próximo é meu, confesso.",
     "reaction": "risada_contida",
     "reason": "Este é meu, confesso.",
     "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:95",
@@ -1281,7 +1281,7 @@
   },
   {
     "character": "co_qualidade",
-    "text": "E olha, ninguém acerta tudo de primeira. Uma vez eu classifiquei \"relatório em PDF\" como restrição. Passei vergonha no CAB.",
+    "text": "E ninguém acerta tudo de primeira. Uma vez eu classifiquei \"relatório em PDF\" como restrição e passei vergonha no CAB.",
     "reaction": "risadinha",
     "reason": "Conta um erro próprio de classificação.",
     "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:144",
@@ -1289,7 +1289,7 @@
   },
   {
     "character": "co_legado",
-    "text": "Culpado. Sexta à noite, 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
+    "text": "Culpado. Foi numa sexta à noite, em 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
     "reaction": "risada_contida",
     "reason": "Culpado. Sexta à noite, 2010.",
     "source": "game/story/rota_corporativo/co_07_cafe.rpy:33",
@@ -1297,7 +1297,7 @@
   },
   {
     "character": "co_legado",
-    "text": "O servidor esquentava e desmaiava. A gente fez um cartaz, ela virou nossa maior aliada, e o servidor ganhou o nome dela.",
+    "text": "Aí o servidor esquentava e desmaiava. A gente fez um cartaz, ela virou a nossa maior aliada, e o servidor ganhou o nome dela.",
     "reaction": "risadinha",
     "reason": "Anedota do servidor que desmaiava.",
     "source": "game/story/rota_corporativo/co_07_cafe.rpy:66",

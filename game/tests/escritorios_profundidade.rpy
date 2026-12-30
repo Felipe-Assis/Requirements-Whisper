@@ -63,11 +63,11 @@ testsuite escritorios_profundidade:
     testcase andar_em_planos:
         $ chosen_job = "corporativo"
         run Jump("co_01_chegada")
-        advance until "Ele está no SGC"
+        advance until "Ele cuida do SGC"
         assert eval ep_plano("compasso_escritorio_aberto", False, 2) and renpy.showing("cena_olhar_adereco")
         advance until "puxa uma cadeira"
         assert eval ep_plano("compasso_escritorio_chegada", True, 0)
-        advance until "Detalhe importante"
+        advance until "Só um detalhe: o SGC"
         assert eval ep_plano("compasso_escritorio_chegada", True, 2)
         advance until screen "cena_olhar"
         assert eval ep_plano("compasso_escritorio_chegada", True, 0) and not renpy.get_showing_tags("frente")

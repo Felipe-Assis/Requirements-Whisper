@@ -112,13 +112,13 @@ testsuite prof_escritorios_capturas:
             advance until eval renpy.showing("co_legado chegada")
             pause 0.9
             $ ev_foto("co-02-aberto-corpo-inteiro")
-            advance until "Ele está no SGC"
+            advance until "Ele cuida do SGC"
             pause 1.2
             $ ev_foto("co-03-aberto-valeria-jorge")
-            advance until "Cuido do módulo novo"
+            advance until "cuido do módulo novo"
             pause 1.2
             $ ev_foto("co-04-aberto-kaua")
-            advance until "Qualidade, testes e gestão"
+            advance until "Cuido de qualidade, testes e gestão"
             pause 1.2
             $ ev_foto("co-05-aberto-ingrid")
             advance until "Sem o registro, como eu vou conferir"
@@ -130,10 +130,10 @@ testsuite prof_escritorios_capturas:
             advance until "Olha o chamado"
             pause 1.2
             $ ev_foto("co-08-cg")
-            advance until "Detalhe importante"
+            advance until "Só um detalhe: o SGC"
             pause 1.2
             $ ev_foto("co-09-proximo-dupla")
-            advance until "Um dia isso vai ter"
+            advance until "É por isso que um dia vai ter"
             pause 1.2
             $ ev_foto("co-10-proximo-trio")
             advance until "Só aponta com a caneta"
@@ -148,7 +148,7 @@ testsuite prof_escritorios_capturas:
             $ ev_foto("co-13-proximo-mesa")
             keysym "K_ESCAPE"
             click id "cena_olhar_seguir"
-            advance until "Plaquinha de pé"
+            advance until "Ah, você arrumou a plaquinha"
             pause 1.2
             $ ev_foto("co-14-proximo-plaquinha")
             advance until "O resto da manhã"
@@ -156,6 +156,6 @@ testsuite prof_escritorios_capturas:
             $ ev_foto("co-15-aberto-manha")
             advance until screen "choice"
             click "\"Ingrid, o que é esse calendário na parede?\""
-            advance until "As janelas de mudança"
+            advance until "São as janelas de mudança"
             pause 1.2
             $ ev_foto("co-16-aberto-ingrid")

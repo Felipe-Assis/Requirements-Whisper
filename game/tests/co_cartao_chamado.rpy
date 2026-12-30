@@ -41,7 +41,7 @@ testsuite co_cartao_chamado:
         assert eval rw_antes == (repr(co_farol_amostra), repr(co_farol_testes))
 
     testcase prototipo_da_co09_mostra_edson_como_exemplo:
-        run Jump(rw_teste_fala_interna("co_09_historias", "Tenho um protótipo da tela"))
+        run Jump(rw_teste_fala_interna("co_09_historias", "Eu tenho um protótipo da"))
         advance until "Na tela, um cartão limpo"
         pause until screen "co_cartao_chamado"
         $ r = rw_co_cartao.registro()
@@ -102,7 +102,7 @@ testsuite co_cartao_chamado_capturas:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ sufixo = "_maior" if maior else ""
-        run Jump(rw_teste_fala_interna("co_09_historias", "Tenho um protótipo da tela"))
+        run Jump(rw_teste_fala_interna("co_09_historias", "Eu tenho um protótipo da"))
         advance until "Na tela, um cartão limpo"
         pause 0.5
         screenshot rw_co_cartao.captura("prototipo" + sufixo)

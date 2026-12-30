@@ -158,7 +158,7 @@
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "frustracao",
-   "text": "O Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido.",
+   "text": "E o Wellington ficou um dia inteiro parado na base, esperando. Um dia de campo perdido!",
    "reason": "Técnico parado um dia inteiro na base."
   },
   {
@@ -166,7 +166,7 @@
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "constrangimento",
-   "text": "Culpado. Sexta à noite, 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
+   "text": "Culpado. Foi numa sexta à noite, em 2010. O cálculo do prazo do SLA pula feriado, e os feriados estão escritos à mão no código.",
    "reason": "'Culpado. Sexta à noite, 2010.'"
   },
   {
@@ -370,7 +370,7 @@
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "preocupacao",
-   "text": "E eu não vou estar aqui para sempre. Se a resposta mora só na minha cabeça, o projeto tem um problema.",
+   "text": "E eu não vou estar aqui para sempre. Se a resposta está só na minha cabeça, o projeto tem um problema.",
    "reason": "Reconhece o risco de conhecimento ficar com uma pessoa."
   },
   {
@@ -378,7 +378,7 @@
    "speaker": "co_qualidade",
    "character": "co_qualidade",
    "emote": "constrangimento",
-   "text": "Próximo. Este é meu, confesso.",
+   "text": "O próximo é meu, confesso.",
    "reason": "Admite ser autora do requisito."
   },
   {
@@ -474,7 +474,7 @@
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "riso",
-   "text": "Por que Tia Neide? Não pergunte. Essa história fica para quando você tiver crachá definitivo.",
+   "text": "Por que Tia Neide? Ah, essa eu só conto quando você tiver crachá definitivo.",
    "reason": "Brinca com a origem do apelido da maquina."
   },
   {
@@ -482,7 +482,7 @@
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "riso",
-   "text": "E tem o quarto jeito: a memória deste senhor aqui. É o menos confiável. Pergunte à minha esposa, [player_name].",
+   "text": "E tem o quarto, que é a memória deste senhor aqui. É o menos confiável. Pode perguntar para a minha esposa.",
    "reason": "Brinca com a propria memoria."
   },
   {
@@ -490,7 +490,7 @@
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "constrangimento",
-   "text": "Tenho um protótipo da tela de consulta desde antes de você chegar. Mexi nele no fim de semana. Não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo.",
+   "text": "Eu tenho um protótipo da tela de consulta desde antes de você chegar, e mexi nele no fim de semana. Só não conta pro [NOME_CO_LEGADO] que eu trabalhei no domingo.",
    "reason": "Confessa ter trabalhado no prototipo no domingo."
   },
   {
@@ -498,7 +498,7 @@
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "reflexao",
-   "text": "Tem lugar que vira casa sem a gente perceber. Pergunta difícil para uma terça. Come, que esfria.",
+   "text": "A gente passa tanto tempo num lugar que ele vira casa, e nem percebe. Que pergunta difícil para uma terça... Come, que esfria.",
    "reason": "Reflete sobre o lugar que virou casa."
   },
   {
@@ -506,7 +506,7 @@
    "speaker": "co_qualidade",
    "character": "co_qualidade",
    "emote": "riso",
-   "text": "Autor: [NOME_CO_DEV]. Comentário dele: \"brincadeira, mas e se?\". Estranho ao contexto, sem necessidade de ninguém. Cortado.",
+   "text": "O autor é o [NOME_CO_DEV], com o comentário \"brincadeira, mas e se?\". É estranho ao contexto, e ninguém precisa disso. Está cortado.",
    "reason": "Le a brincadeira registrada no requisito."
   },
   {

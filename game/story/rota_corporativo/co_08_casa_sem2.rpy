@@ -52,7 +52,7 @@ label co_08_casa_sem2:
     with dissolve
     co_dev "(mensagem) Olha o que eu fiz kkk"
     "{i}É uma foto do comentário \"NAO MEXER - JT 2010\", agora dentro de uma moldura dourada desenhada, com uma plaquinha embaixo: \"Patrimônio tombado\".{/i}"
-    co_dev "(mensagem) Já mandei imprimir. Segunda vai para a parede do lado do calendário da [NOME_CO_QUALIDADE]."
+    co_dev "(mensagem) Já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]."
 
     menu (tipo="conversa"):
         "Como você responde ao [NOME_CO_DEV]?"
