@@ -386,7 +386,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | Encaixe (D13) | revisado pelo Astra, em ajuste | `ef0ca29d` a `e4003554` | lint, 24 suítes e `tools/test_encaixe.py` | copa da Startup, César no café, Kauã na praça, bordas de duas cadeiras; conflito com a 1C em seis arquivos |
 | 1A | em andamento, base corrigida após a revisão | até `d7398adc` | piloto do Mercado aprovado no visual | enquadramento da chegada ao prédio da equipe; pular a partir da segunda vez; demais fachadas (M08) |
 | 1B | estilos, pausa, J10 e Preferências na main; Salvar, Carregar e retomada em andamento | junções `6db0c62b` e `c3b10941` | lint e suítes a cada junção | marca de escolhido; revisão Astra da frente inteira |
-| 1C | falas na main | `ebd054be`, junção `820dd8b6` | lint, percursos e seis suítes na junção | acertar dez módulos de testes Python; tradução por lote |
+| 1C | encerrada na main | `ebd054be`, `44f9b3b6`, junções `820dd8b6` e `f44a8d2a` | lint, percursos, nove suítes nas junções e testes Python | falta a tradução, num lote só |
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | na main | `b277d0ae`, `2175f853`, junção `95f8aa4c` | lint e quatro suítes na junção; oito na branch | encaixes para 2A, 2B e 3A em `provas/1d/relatorio.md` |
 | 1E | luz, sombra e nitidez na main | luz `dd0279c4`, junção `08c9d999`; sombra e nitidez `2b269d3f`, junção `ed7f800f` | lint e quatro suítes na junção; duas revisões Opus | conferir na web e em celular |

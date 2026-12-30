@@ -169,7 +169,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Celular (2A), revisão de `bc44f752`.** Seis correções: conversa que troca de pessoa e dá amizade errada, semana da mensagem de sexta, lugar no mapa, relato do concurso da Joice, prévia e tiques. Só a 1F ainda chama função retirada da conversa antiga; nenhuma outra frente.
 - [x] **Sombra e nitidez (1E) na main,** junção `ed7f800f`. O Encaixe roda `tools/sombra_solas.py` depois de mexer em arte. Sobras antigas: os dois Joões das camisas e Bento passeando ficam fora do teste, por terem imagem de outro tamanho.
 - [x] **Falas (1C) e bancadas (1D) na main,** junções `820dd8b6` e `95f8aa4c`.
-- [ ] **Testes Python na main.** Não vinham sendo rodados por todas as frentes. Sete eram testes atrasados e foram acertados. Restam: horas novas, traduções guardadas e volume da voz (1C); conversa (2A); contraste dos botões (1B); lembrança na dobra da cama (Encaixe). Toda entrega passa a rodar todos.
+- [ ] **Testes Python na main.** Em `f44a8d2a` restam cinco módulos: `chat_contextual`, `chat_roteiro` e `autopiloto_prioridades` (2A), `identidades_ui` (1B) e `tampos` (Encaixe). Toda entrega passa a rodar todos.
 - [ ] **Encaixes da 1D.** 2A: ensinar o autopiloto a responder `teste_animado_tela`. 2B: `coworking_tela_material("demonstracao")` tem dois desenhos, e o da 1D vale com revisão incorporada. 3A: `call teste_animado("st_excluir")` devolve "A" ou "B"; o caso da semana 4 é novo em `TESTES_ANIMADOS`.
 - [ ] **Fotos (2F), `eeaf9c25`: liberadas na releitura.** A frente junta a main e liga as quatro cenas à mão, sem trazer falas antigas do patch; `encaixe-2a.patch` espera o celular novo. 37 casos na branch. Falta traduzir os textos de `provas/2f-c/textos.md` e testar na web e em celular.
 - [x] **Objetos próximos (1H) na main,** junção `db9db138`. O teste das salas aceita a luminária na chegada da Startup.
@@ -179,3 +179,4 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Conversa no Texto maior (2A):** não separar "R$" do valor na quebra de linha.
 - [ ] **Aplicativos pessoais (2E), `7d42c67d`,** em revisão pelo Astra; as onze telas foram vistas e aprovadas pela coordenação. A própria 2E liga as cinco cenas que eram da 2C.
 - [ ] **Aplicativos das empresas (2D), `20d83223`,** seis de sete achados resolvidos. Falta dar nomes diferentes às duas cópias do SGC, "com a regra nova" e "com a regra antiga"; a frente junta a main e liga as quatro cenas de publicação.
+- [ ] **Tradução das falas (1C).** Lista em [1c-textos-para-traducao.tsv](entregas/1c-textos-para-traducao.tsv), mais o quadro e o mural de `provas/1c/testes-python.md`. Fazer num lote só, depois que as frentes da onda 1 entrarem.
