@@ -33,6 +33,19 @@
     });
   });
 
+  /* Clipes: o vídeo só é buscado quando a pessoa pede. Sem JavaScript, o link abre o arquivo. */
+  $$(".clipe").forEach(link => link.addEventListener("click", ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const video = document.createElement("video");
+    Object.assign(video, { src: link.href, poster: $("img", link).src, controls: true, muted: true, playsInline: true });
+    video.setAttribute("aria-label", $("img", link).alt);
+    video.addEventListener("play", () => $$(".clipes video").forEach(v => { if (v !== video) v.pause(); }));
+    link.replaceWith(video);
+    video.focus();
+    video.play().catch(() => { /* fica parado, com os controles à mão */ });
+  }));
+
   /* Imagem ampliada e ficha do personagem */
   const ampliada = $("dialog.ampliada"), ficha = $("dialog.ficha");
   function ampliar(src, alt, legenda) {

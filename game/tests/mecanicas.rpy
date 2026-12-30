@@ -411,7 +411,8 @@ testsuite mecanicas:
         pause until screen "preferences"
         pause until "Português"
         run SetField(persistent, "fala_destaque", True)
-        click id "pref_fala_destaque"
+        click id "pref_pagina_imagem"
+        click id "pref_fala_destaque_nao"
         assert eval persistent.fala_destaque is False
         click id "pref_vida_movimento"
         assert eval persistent.vida_movimento is True

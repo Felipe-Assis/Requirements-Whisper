@@ -1,0 +1,301 @@
+{
+  "lide": "As cenas não ficam paradas enquanto você lê. Toque num clipe para ver: todos são curtos, gravados no próprio jogo e sem som.",
+  "blocos": [
+    {
+      "id": "movimento-camera",
+      "titulo": "A câmera entra na conversa",
+      "texto": [
+        "Ela se aproxima de quem conta algo importante, passa de uma pessoa a outra e recua quando alguém chega. O que está perto anda mais que o fundo, e a sala ganha profundidade."
+      ],
+      "clipes": [
+        {
+          "titulo": "A porta se abre.",
+          "texto": "Atrás do bolo, Mateus entra e estranha o silêncio. A câmera recua para caber a mesa inteira.",
+          "onde": "Saúde, semana 4: Surpresa para Mateus",
+          "cena": "saude-scene_15_aniversario_surpresa",
+          "alt": "Mateus aparece atrás de um bolo de chocolate com velas, numa sala enfeitada",
+          "gravar": {
+            "rota": "saude",
+            "cena": "scene_15_aniversario_surpresa",
+            "quando": {
+              "fundo": "escritorio_festa_bolo"
+            },
+            "segundos": 6.5,
+            "capa": 4,
+            "estado": {
+              "game_hour": 17
+            }
+          }
+        },
+        {
+          "titulo": "Duas médicas, dois problemas.",
+          "texto": "A câmera fica com a Dra. Nathalia e depois vai até a Dra. Michelle, que tem outra queixa.",
+          "onde": "Saúde, semana 2: A entrevista com as doutoras",
+          "cena": "saude-scene_6_entrevista_stakeholders",
+          "alt": "Emily e as duas médicas à mesa do consultório",
+          "gravar": {
+            "rota": "saude",
+            "cena": "scene_6_entrevista_stakeholders",
+            "quando": {
+              "fala": "Perdi tudo"
+            },
+            "tempos": [
+              2.8
+            ],
+            "segundos": 6,
+            "estado": {
+              "game_hour": 10
+            }
+          }
+        },
+        {
+          "titulo": "Lugar na mesinha.",
+          "texto": "Do salão do café para a mesa: Davi e Lorena já se sentaram, e a cesta de pão de queijo fica na frente.",
+          "onde": "Startup, semana 2: Pão de queijo às cinco e meia",
+          "cena": "startup-st_07_social",
+          "alt": "Duas pessoas da equipe à mesa do café, com uma cesta de pão de queijo no centro",
+          "gravar": {
+            "rota": "startup",
+            "cena": "st_07_social",
+            "quando": {
+              "fundo": "cafe_casarao_mesinha"
+            },
+            "segundos": 7
+          }
+        },
+        {
+          "titulo": "Isso aí tem história.",
+          "texto": "Jorge lembra a reescrita que não deu certo, e a sala vai chegando perto dele.",
+          "onde": "Corporativo, semana 1: O sistema que não pode parar",
+          "cena": "corporativo-co_02_ciclo_legado",
+          "alt": "A equipe do Compasso em volta da mesa de reunião, com Jorge sentado à direita",
+          "gravar": {
+            "rota": "corporativo",
+            "cena": "co_02_ciclo_legado",
+            "quando": {
+              "fala": "Em 2016 a diretoria"
+            },
+            "tempos": [
+              1.5
+            ],
+            "segundos": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "movimento-cidade",
+      "titulo": "A cidade passa por você",
+      "texto": [
+        "Os trajetos têm gente, trânsito e tempo ruim. Você espera no ponto, viaja olhando a janela e às vezes divide a calçada com alguém que passa rente."
+      ],
+      "clipes": [
+        {
+          "titulo": "O ônibus demorou.",
+          "texto": "Ele vem do fundo da avenida, cresce e para na sua frente.",
+          "onde": "Saúde, semana 2: O ônibus atrasou",
+          "cena": "saude-scene_5_preparacao_entrevista",
+          "alt": "Um ônibus azul e branco para no ponto, diante de duas pessoas que esperam",
+          "gravar": {
+            "rota": "saude",
+            "cena": "scene_5_preparacao_entrevista",
+            "quando": {
+              "fala": "O trânsito parece mais lento"
+            },
+            "tempos": [
+              5
+            ],
+            "segundos": 7,
+            "capa": 6.5,
+            "estado": {
+              "game_hour": 8
+            }
+          }
+        },
+        {
+          "titulo": "Sexta, no caminho de casa.",
+          "texto": "Do lado de dentro, as casas correm atrás dos vidros enquanto você pensa na revisão.",
+          "onde": "Saúde, semana 3: Sexta à noite",
+          "cena": "saude-scene_13_retorno_casa_sem3",
+          "alt": "Dentro do ônibus à noite, com passageiros de costas e a cidade nas janelas",
+          "gravar": {
+            "rota": "saude",
+            "cena": "scene_13_retorno_casa_sem3",
+            "quando": {
+              "fundo": "onibus_noite"
+            },
+            "segundos": 6
+          }
+        },
+        {
+          "titulo": "Um guarda-chuva para dois.",
+          "texto": "Se você leva trabalho para casa na semana 6, chega à república debaixo de chuva.",
+          "onde": "Saúde, semana 6: Dia de programar",
+          "cena": "saude-scene_18_codificacao_implementacao",
+          "alt": "Chuva à noite na fachada da república; alguém procura a chave debaixo de um guarda-chuva",
+          "gravar": {
+            "rota": "saude",
+            "cena": "scene_18_codificacao_implementacao",
+            "forcar": [
+              "super inovadora",
+              "Continuar em casa"
+            ],
+            "quando": {
+              "fundo": "cidade_republica_chuva"
+            },
+            "segundos": 5
+          }
+        },
+        {
+          "titulo": "Do metrô à torre.",
+          "texto": "Na rua, alguém passa entre você e a escada do metrô. Na porta da torre, outra pessoa.",
+          "onde": "Corporativo, semana 2: Uma pergunta, duas visões e um número",
+          "cena": "corporativo-co_05_entrevista",
+          "alt": "A entrada do metrô de manhã, com um carrinho de café e gente a caminho do trabalho",
+          "gravar": {
+            "rota": "corporativo",
+            "cena": "co_05_entrevista",
+            "quando": {
+              "fala": "{i}"
+            },
+            "tempos": [
+              4
+            ],
+            "segundos": 9,
+            "capa": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "movimento-rostos",
+      "titulo": "Rostos que piscam",
+      "texto": [
+        "Quem está em cena respira, pisca no próprio ritmo e mexe a boca enquanto fala. Quem prefere menos movimento diminui em Preferências."
+      ],
+      "clipes": [
+        {
+          "titulo": "Emily explica.",
+          "texto": "Repare nos olhos e na boca: ela só para de falar quando a frase termina.",
+          "onde": "Saúde, semana 2: O ônibus atrasou",
+          "cena": "saude-scene_5_preparacao_entrevista",
+          "alt": "Emily, de camiseta clara, fala com uma caneta na mão",
+          "gravar": {
+            "rota": "saude",
+            "cena": "scene_5_preparacao_entrevista",
+            "quando": {
+              "fala": "Perguntas abertas ajudam"
+            },
+            "segundos": 8,
+            "corte": [
+              380,
+              60,
+              960,
+              540
+            ],
+            "estado": {
+              "game_hour": 8
+            }
+          }
+        },
+        {
+          "titulo": "A doutora no telão.",
+          "texto": "Até na chamada de vídeo o rosto se mexe. A câmera vai do telão a Joseph, que tem uma objeção.",
+          "onde": "Saúde, semana 4: Monolito ou microsserviços",
+          "cena": "saude-scene_14_discussao_arquitetura",
+          "alt": "Uma médica aparece no telão da sala, com alguém da equipe em pé ao lado",
+          "gravar": {
+            "rota": "saude",
+            "cena": "scene_14_discussao_arquitetura",
+            "quando": {
+              "fala": "Boa tarde, pessoal. Vou ser rápida"
+            },
+            "tempos": [
+              2.2,
+              3.5
+            ],
+            "segundos": 8,
+            "estado": {
+              "game_hour": 15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "movimento-telas",
+      "titulo": "Telas e objetos acesos",
+      "texto": [
+        "O projetor ilumina a plateia, o mapa mostra você a caminho e o que dá para examinar ganha uma moldura que pulsa."
+      ],
+      "clipes": [
+        {
+          "titulo": "Luz de cinema.",
+          "texto": "A Ponte das Nuvens está na tela do cineclube, e cada quadro muda a luz da sala.",
+          "onde": "No favor O filme que termina antes da hora",
+          "cena": "favor-cineclube",
+          "alt": "A sala do cineclube escura, com o filme projetado na tela",
+          "gravar": {
+            "rota": "saude",
+            "cena": "guia_cinema",
+            "quando": {
+              "fundo": "favor_cine_sala_projecao_publico"
+            },
+            "tempos": [
+              2.6,
+              2.6
+            ],
+            "segundos": 8,
+            "estado": {
+              "game_hour": 19
+            }
+          }
+        },
+        {
+          "titulo": "O primeiro olhar.",
+          "texto": "Na chegada, uma moldura discreta marca o quadro, as pastas e um post-it no chão.",
+          "onde": "Saúde, semana 1: Chegada ao Polo de Tecnologia",
+          "cena": "saude-scene_2_escritorio",
+          "alt": "O escritório da equipe com pontos de interesse marcados",
+          "gravar": {
+            "rota": "saude",
+            "cena": "scene_2_escritorio",
+            "quando": {
+              "tela": "cena_olhar"
+            },
+            "segundos": 5,
+            "corte": [
+              60,
+              200,
+              960,
+              540
+            ]
+          }
+        },
+        {
+          "titulo": "Do mapa à porta.",
+          "texto": "Escolheu aonde ir? O jogo mostra o caminho, a hora da chegada e a fachada do lugar.",
+          "onde": "No tempo livre das três histórias",
+          "cena": "cidade",
+          "alt": "O mapa ilustrado da cidade com os lugares e as pessoas",
+          "gravar": {
+            "rota": "saude",
+            "cena": "guia_mapa",
+            "mapa": "ultima",
+            "quando": {
+              "tela": "im_mapa"
+            },
+            "tempos": [
+              2.5
+            ],
+            "segundos": 9,
+            "estado": {
+              "game_hour": 17
+            },
+            "capa": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -445,3 +445,42 @@ Ao ver a janela de teste da chegada ao prédio da equipe: “Estou vendo a entra
 “Ao chegar pela primeira vez em um predio, deveria ter um letreiro que aparece no topo do cenario com o titulo daquele lugar (e.g., "Predio XYZ"), com uma fonte mais bonita e adequada ao jogo, no mesmo padrao q tem em outros jogos, tipo Zelda, etc”.
 
 **Como a coordenação leu.** Na primeira visita de cada partida, o nome surge no alto enquanto a câmera entra, fica uns segundos e some sozinho. Nas outras visitas não aparece. A referência é o costume dos jogos de aventura, sem copiar letra nem desenho de nenhum.
+
+## Página curta de aprovação, 30/12/2026
+
+Respostas à página [para-aprovar-2.html](para-aprovar-2.html):
+
+> - Sombra no chão: Usar a recomendada em cada cena. Eu gostei bastante.
+> - Onde usar?: Startup, Feira, Festa surpresa, Café da Torre. Gostei da direção utilizadas nessas cenas. se encontrar outras em que isso faz sentido, pode implementar também.
+> - Vibração: C
+> - Confirmação da candidatura: A, mensagem enviada
+> - Quais podem entrar?: Reunião, Foto, Cordão de luz
+> - Em qual suspiro dá para ouvir chiado?: sem resposta. Da pra ouvir um chiado bem leve mas nao é problema
+
+**Como a coordenação leu.** Sombra forte onde o sol ou o poste marcam o chão, suave onde a luz se espalha. Vale para todas as cenas em que os pés aparecem. Objetos pequenos nas quatro cenas e em outras parecidas, com a mesma medida: um detalhe por cena, só enquanto a câmera anda. Os cinco suspiros entram como estão.
+
+## Consistência, 30/12/2026
+
+“Sim, muito importante ter validacoes de consistencia, cenarios, personagens, UI, etc”. Virou etapa obrigatória do fim de cada onda: [conferência de consistência](achados/implementacao/consistencia.md).
+
+## Guia visual, 30/12/2026
+
+“O Guia visual ainda vai ser atualizado no final, certo? Vi que faltam as atualziacoes do smartphone, notebook, etc. Coisas q vc ainda esta fazendo. Deixe agendado”. Lista e datas por onda em [guia-visual.md](achados/implementacao/guia-visual.md).
+
+## Fonte do jogo, 30/12/2026
+
+“E acho que mais uma coisa que precisa ser revista é a fonte padrão utilizada ao longo do jogo, voce pode debater com os agentes e personas e sugerir algumas ideias e montar um html para eu aprovar”.
+
+**Como a coordenação leu.** Estudo com telas reais: a fonte atual e quatro conjuntos, avaliados às cegas pelas personas e por outro modelo. Nada muda no jogo antes do voto. A letra do nome dos lugares (M09) continua como está e serve de referência.
+
+## Conversa do celular e carinhas, 30/12/2026
+
+O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Chat nao seria refeita de acordo com os planos (junto com a evolucao do smartphone, etc)? E os Emojis antigos de carinhas nao seriam substituidos? Pode aproveitar e mostrar novamente os novos emojis/icones”.
+
+**Resposta.** Os dois continuam no plano (C02 e P05) e já estão feitos em frentes separadas. [Página com a conversa nova e os nove sinais em cena](conversa-e-sinais.html). A tela antiga e as carinhas saem do jogo quando essas frentes forem juntadas.
+
+## Sinais novos e lugar de cada um, 30/12/2026
+
+“Uma nova ideia de expressao é um coracao partido (💔), um brilho (✨), 💪 (pode deixar, confiança), 🙏 (rezando, alivio, agradecendo), 💤 (cansado ou com preguiça). Pode usar sua criatividade para elaborar outros tambem.” Pediu também um ícone de zangado ou irritado, o sinal pequeno por cima da foto nas conversas do celular, a nuvem com as bolinhas apontando para a cabeça, menos distância e um lugar próprio para cada tipo. Os emojis dentro das mensagens são outra coisa: “é livre de acordo com a personalidade de cada um”.
+
+**Como a coordenação leu.** São doze sinais: os seis pedidos e seis extras (bufando, suspiro, nota musical, nuvenzinha de chuva, foguinho e confete). Entram sem nova votação e aparecem numa página para ele ver. [Pedido completo](achados/implementacao/pedidos/1f-novos-sinais.md).
