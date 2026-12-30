@@ -56,25 +56,63 @@ init python in jogos_prova:
             raise Exception("%s: a partida está em pausa." % nome)
         return store.rw_insp.cap(nome, maior)
 
-    def disse_pontos():
-        """A última fala termina com um total que a partida já teve."""
-        import re
-        r = re.search(r"(\d+) pontos\.$", jogos.mesa.escrito)
-        return bool(r) and int(r.group(1)) <= jogos.mesa.J.pts
+    class Fala(object):
+        """Um processo de voz de mentira, que o motor acompanha como o de verdade."""
+        returncode = None
 
-    def depois_da_dica():
-        """Pede os pontos com uma dica no ar. Devolve o que a voz disse na hora e depois."""
-        m = jogos.mesa
-        m.diz("Dica de teste com umas palavras.")
-        m.fala_tudo()
-        m.pontos()
-        m.anda(1 / 60.0)
-        antes = m.escrito
-        for i in range(60 * 5):
-            if disse_pontos():
-                break
-            m.anda(1 / 60.0)
-        return antes
+        def __init__(self, dura):
+            self.ate = time.time() + dura
+
+        def poll(self):
+            if self.returncode is None and time.time() >= self.ate:
+                self.returncode = 0
+            return self.returncode
+
+        def terminate(self):
+            self.returncode = 1
+
+        def wait(self):
+            return self.returncode
+
+    def ouve(dura=None, real=False):
+        """Anota cada fala que o motor manda: o texto, se cortou a anterior e os pontos da hora. dura=None: o motor não acompanha."""
+        tts = renpy.display.tts
+        renpy._rw_falas = l = []
+        renpy._rw_voz = store.config.tts_function
+        def fala(s):
+            v = tts.process
+            l.append((s, v is not None and v.poll() is None, jogos.mesa.J.pts if jogos.mesa.J else None))
+            if real:
+                tts.default_tts_function(s)
+            else:
+                tts.process = Fala(dura) if dura else None
+        store.config.tts_function = fala
+        # Clicar em outra janela pausa a partida, e a pausa diz o total junto com o resto.
+        renpy._rw_render = jogos.Quadro.render
+        def render(self, *a):
+            renpy.display.interface.keyboard_focused = True
+            return renpy._rw_render(self, *a)
+        jogos.Quadro.render = render
+
+    def cala():
+        if getattr(renpy, "_rw_voz", None):
+            store.config.tts_function, renpy._rw_voz = renpy._rw_voz, None
+            jogos.Quadro.render = renpy._rw_render
+            renpy.display.tts.stop_tts()
+
+    def pede(k=113):
+        """Uma dica no ar e, em cima dela, o pedido dos pontos."""
+        jogos.mesa.diz("Dica de teste.")
+        jogos.mesa.fala_tudo()
+        if k:
+            tecla(k)
+            tecla(k, False)
+            tecla(k)
+            tecla(k, False)
+
+    def totais():
+        """Os totais ditos: um item por fala, True se ela esperou a voz e disse o valor da hora."""
+        return [not cortou and s == "%s pontos." % pts for s, cortou, pts in renpy._rw_falas if s.endswith(" pontos.")]
 
     def fim():
         anda(ate=lambda J: J.fase == "fim")
@@ -275,6 +313,7 @@ testsuite evo_jogos:
 
     after testcase:
         $ renpy.display.interface.keyboard_focused = True
+        $ jogos_prova.cala()
         $ _preferences.self_voicing = False
         $ persistent.texto_maior, persistent.vida_movimento, config.variants = renpy._rw_jogos_prefs
 
@@ -480,28 +519,67 @@ testsuite evo_jogos:
     testcase pontos_de_ouvido:
         parameter jogo = ["louca", "frescobol", "pombo"]
         parameter modo = ["jogos_jogar", "jogos_calma"]
-        $ _preferences.self_voicing = "debug"
+        $ jogos_prova.ouve(1)
+        run Preference("self voicing", "enable")
         run Call("joguinhos_abrir", jogo)
         pause until screen "joguinhos"
         click id modo
         pause until eval jogos_prova.pag() == "jogo"
         run Function(jogos_prova.anda, None, lambda J: J.pts > 30)
-        run Function(jogos_prova.tecla, 113)
-        pause until eval jogos_prova.disse_pontos()
-        # A dica que está sendo lida vai até o fim.
-        $ rw_jogos_r = jogos_prova.depois_da_dica()
-        assert eval "Dica de teste" in rw_jogos_r and jogos_prova.disse_pontos()
-        # O botão e a pausa dizem o mesmo.
-        $ jogos.mesa.escrito = ""
+        # Dois pedidos durante a dica dão um total só, depois dela.
+        run Function(jogos_prova.pede)
+        pause until eval jogos_prova.totais()
+        pause 1.3
+        assert eval jogos_prova.totais() == [True]
+        # O botão também espera, e chegar nele não lê o nome por cima da dica.
+        run Function(jogos_prova.pede, None)
+        pause .1
         click id "jogos_pontos"
-        pause until eval jogos_prova.disse_pontos()
+        pause until eval len(jogos_prova.totais()) == 2
+        assert eval jogos_prova.totais() == [True, True]
+        assert eval not [x for x in renpy._rw_falas if x[0].endswith("Tecla Q")]
+        # Na pausa a dica já foi interrompida, e o total sai na hora.
         run Function(jogos.mesa.pausa, True)
-        pause until eval jogos.mesa.escrito == "Pausa."
+        pause .1
         run Function(jogos_prova.tecla, 113)
-        pause until eval jogos_prova.disse_pontos()
+        pause until eval len(jogos_prova.totais()) == 3
+        assert eval renpy._rw_falas[-1][0] == "%s pontos." % jogos.mesa.J.pts
         run Preference("self voicing", "disable")
         pause .1
         assert not id "jogos_pontos"
+
+    # A voz do Windows, sem volume. Processo encerrado no meio devolve 1.
+    testcase pontos_com_a_voz_do_sistema:
+        if eval renpy.windows:
+            $ renpy._rw_volume = _preferences.get_mixer("voice")
+            $ _preferences.set_mixer("voice", 0.0)
+            $ jogos_prova.ouve(real=True)
+            run Preference("self voicing", "enable")
+            run Call("joguinhos_abrir", "pombo")
+            pause until screen "joguinhos"
+            click id "jogos_calma"
+            pause until eval jogos_prova.pag() == "jogo"
+            pause .3
+            run Function(jogos_prova.pede)
+            pause until eval renpy._rw_falas[-1][0] == "Dica de teste."
+            $ renpy._rw_dica = renpy.display.tts.process
+            pause until eval jogos_prova.totais()
+            assert eval jogos_prova.totais() == [True] and renpy._rw_dica.returncode == 0
+            $ _preferences.set_mixer("voice", renpy._rw_volume)
+
+    # Onde o motor não acompanha a voz, vale o tempo estimado.
+    testcase pontos_sem_saber_da_voz:
+        $ jogos_prova.ouve()
+        run Preference("self voicing", "enable")
+        $ _preferences.self_voicing = "clipboard"
+        run Call("joguinhos_abrir", "pombo")
+        pause until screen "joguinhos"
+        click id "jogos_calma"
+        pause until eval jogos_prova.pag() == "jogo"
+        run Function(jogos_prova.pede)
+        pause 3
+        assert eval not jogos_prova.totais()
+        pause until eval jogos_prova.totais() == [True]
 
     testcase save_no_meio_e_no_fim:
         parameter jogo = ["louca", "frescobol", "pombo"]

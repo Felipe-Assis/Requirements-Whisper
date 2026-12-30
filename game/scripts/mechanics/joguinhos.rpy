@@ -471,6 +471,7 @@ init -1 python in jogos:
     class Mesa(python_object):
         """A partida em curso. É um objeto só, que muda por dentro: nada daqui entra no save."""
         canal = 0
+        lida, livre = "", 0.0
 
         def __init__(self):
             self.ent, self.seg, self.dirs = regras.Entrada(), python_set(), python_dict()
@@ -521,24 +522,36 @@ init -1 python in jogos:
                 self.diz(__(t))
 
         def pontos(self):
-            """Diz o total de agora. Espera a dica que está sendo lida, ou vai junto com a próxima."""
+            """Pede o total. Na partida ele espera a voz terminar o que está lendo. Na pausa sai na hora."""
             if self.J is not None and self.J.fase != "fim":
                 self.quer = True
                 if self.para:
                     self.fala_tudo()
 
+        def lendo(self):
+            """A voz ainda está lendo? No computador o motor acompanha a fala até o fim.
+            Na web, no celular e na área de transferência ele não sabe, e aí vale a estimativa:
+            a Microsoft Maria lê umas 7 letras por segundo."""
+            tts, agora = renpy.display.tts, time.time()
+            if tts.last_spoken is not self.lida:
+                self.lida, self.livre = tts.last_spoken, agora + 3 + len(tts.last_spoken) / 7.0
+            if tts.tts_queue:
+                return True
+            if store._preferences.self_voicing is True and (renpy.windows or renpy.macintosh or renpy.linux):
+                return tts.is_active()
+            return agora < self.livre
+
         def fala_tudo(self):
-            if self.quer and (self.frases or self.para or self.T.t >= self.T.livre):
-                self.quer = False
-                self.diz(__("%s pontos.") % self.J.pts)
             if self.frases:
                 t = " ".join(self.frases).replace("|", " ")
                 del self.frases[:]
                 self.escrito = t
-                if self.T is not None:
-                    # O motor não avisa quando a voz termina. Umas 14 letras por segundo é o ritmo comum.
-                    self.T.livre = self.T.t + min(6, len(t) / 14.0)
                 renpy.display.tts.speak(t, translate=False)
+            lendo = self.lendo()
+            if self.quer and (self.para or not lendo):
+                self.quer = False
+                self.escrito = __("%s pontos.") % self.J.pts
+                renpy.display.tts.speak(self.escrito, translate=False)
 
         def anda(self, dt):
             """dt segundos de tela. As regras andam em passos fixos, sempre do mesmo tamanho."""
@@ -805,6 +818,16 @@ init -1 python in jogos:
 
     mesa = Mesa()
     quadro = Quadro()
+
+    class OuvePontos(store.Action):
+        def __call__(self):
+            mesa.pontos()
+
+        @property
+        def alt(self):
+            # Durante a partida, encostar no botão não lê o nome dele por cima da dica.
+            if mesa.J is not None and not mesa.para:
+                raise renpy.display.tts.TTSRoot()
 
     class Escrito(renpy.Displayable):
         """O que a voz diz no Sem pressa do Xô, Pombo!, escrito ao lado. A voz já falou, então aqui ela cala."""
@@ -1590,7 +1613,7 @@ screen jogos_ao_lado(pag, j, c, parceiro, pausa):
     elif pag == "jogo":
         if _preferences.self_voicing:
             # Durante a partida, Enter e setas são do jogo: ali o botão é do dedo e do mouse, e o teclado usa Q.
-            use jogos_botao(_("Ouvir os pontos (Q)"), Function(jogos.mesa.pontos), c, icone="som", voz=_("Ouvir os pontos. Tecla Q"), nome="jogos_pontos", larg=460, teclado=jogos.mesa.para)
+            use jogos_botao(_("Ouvir os pontos (Q)"), jogos.OuvePontos(), c, icone="som", voz=_("Ouvir os pontos. Tecla Q"), nome="jogos_pontos", larg=460, teclado=jogos.mesa.para)
         $ titulo, l, solto = jogos.COMANDOS[j][jogos.mesa.modo or "tempo"]
         if j == "pombo" and jogos.mesa.modo == "calma":
             use jogos_quadro(_("Agora"), c, dest=True):
