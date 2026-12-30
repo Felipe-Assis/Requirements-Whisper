@@ -343,7 +343,7 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | Frente | Estado | Commit | Provas | Pendências |
 |---|---|---|---|---|
 | 0A, primeiro lote | junto na main | `9c9f418b` a `a6c59b53` | 80/80 casos na branch; revisão do Opus corrigida e relida | cabeçalho sem linha vazia na 2A; ID fixo das entregas na 2C; tradução por lote |
-| 0A, segundo lote | em correção | `6c87a8f9` a `8a1826ec` na branch | 14/14; revisão do Opus: entra com ajustes | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
+| 0A, segundo lote | junto na main | até `0ccbbe4d` | 17/17 nas suítes da frente e lint limpo; revisão do Opus corrigida e relida | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
 | 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
 | 0C | D3 e D9 juntos na main; D4 em andamento | `f2bf37f3`, `16a73e38` | 167/167 casos, lint limpo, capturas conferidas; D4 reproduzido em 10 casos | revisão de D4 |
 | Encaixe (D13) | em andamento | | captura do dono com o Guto na conta da sopa | varrer todas as poses sentadas ou recortadas |
