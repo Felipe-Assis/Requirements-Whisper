@@ -1,11 +1,11 @@
-# Imagens da partida. A câmera não escreve no disco nem usa a galeria do aparelho.
+# A foto vive no save da partida. A câmera não usa a galeria do aparelho.
 default fotos_minhas = AlbumFotos()
 default foto_restricao = None
 default foto_codigo = None
 default foto_detalhe = None
 
 init python:
-    FOTO_LIMITE = 12
+    FOTO_LIMITE = 24
     FOTO_FILTROS = (
         ("normal", _("Sem filtro"), IdentityMatrix()),
         ("pb", _("Preto e branco"), SaturationMatrix(0)),
@@ -15,7 +15,22 @@ init python:
         ("noite", _("Noite fria"), TintMatrix("#95b1ed") * BrightnessMatrix(-0.08)),
     )
     FOTO_PESSOAS = ("joice", "npc_roommate", "st_mobile", "developer_coding", "co_dev")
+    # Centro do rosto medido na imagem inteira, inclusive a margem transparente.
+    FOTO_POSES = {
+        ("st_mobile", "sentado"): (.52, .12),
+        ("developer_coding", "mesa"): (.52, .20),
+        ("co_dev", "mesa"): (.43, .21),
+        ("npc_roommate", "mesa"): (.61, .13),
+        ("npc_roommate", "jantar"): (.45, .12),
+        ("joice", "mesa"): (.51, .15),
+        ("joice", "banco"): (.35, .16),
+        ("joice", "sofa"): (.42, .28),
+        ("joice", "escrivaninha"): (.35, .22),
+        ("joice", "tapete"): (.48, .28),
+        ("joice", "desenha"): (.42, .28),
+    }
     FOTO_MOTIVOS = {
+        "ligacao": _("Agora não. Tem alguém falando com você."),
         "ficha": _("Câmera desligada. Tem ficha de paciente aqui."),
         "restrita": _("Câmera desligada. Área restrita."),
         "pedido": _("Alguém pediu para não aparecer."),
@@ -24,7 +39,7 @@ init python:
     FOTO_CODIGOS = {
         "pingo": ("pingo.example/coleira", _("Página não encontrada.")),
         "fixo": ("pingo.example/placa", _("Pingo · Tenho medo de guarda-chuva. Ligue para o número na frente da placa.")),
-        "rede": ("matricula-urgente.example/aluno", _("O cartaz leva a uma cópia da página de matrícula. Não digite sua senha.")),
+        "rede": ("portal.universiidade", _("O cartaz leva a uma cópia da página de matrícula. Não digite sua senha.")),
     }
 
     class AlbumFotos(NoRollback):
@@ -49,6 +64,7 @@ init python:
                 self.papel = None
                 if store.rw_papel_parede == "foto_camera":
                     rw_app_papel(None, ())
+                    renpy.retain_after_load()
             elif self.papel is not None and self.papel > indice:
                 self.papel -= 1
 
@@ -64,8 +80,11 @@ init python:
         fundo = foto_fundo()
         if store.foto_restricao:
             return store.foto_restricao
-        if (fundo.startswith(("escritorio_medica", "saude_consultorio", "saude_recepcao", "saude_atendimento"))
-                or renpy.get_screen("sa_cadastro_demonstracao")):
+        if (store.rw_audio_story == "encontro_ligacao" or renpy.get_screen("chamada_recebida_aviso")
+                or store.cg_ativa == "c4" or renpy.showing("co_solicitante campo")
+                or renpy.showing("co_solicitante campo_serio")):
+            return "ligacao"
+        if fundo.startswith(("escritorio_medica", "saude_consultorio", "saude_recepcao", "saude_atendimento")):
             return "ficha"
         if (fundo.startswith(("sala_servidores", "central_atendimento", "farol_central"))
                 or store.cg_ativa == "c1" or renpy.showing("tela_sgc")):
@@ -74,20 +93,24 @@ init python:
             return "privada"
 
     def foto_disponivel():
-        return (not main_menu and not renpy.get_ongoing_transition()
+        return (store.item_celular and not main_menu and not renpy.get_ongoing_transition()
                 and not any(renpy.get_screen(t) for t in
                     ("choice", "input", "im_transicao", "im_deslocamento", "rede_tela"))
                 and (renpy.get_screen("say") or renpy.get_screen("app_fotos")) is not None)
 
+    def foto_sem_interface(chamada, *args):
+        # Os contextos da câmera já entram sem telas. Não recriar os overlays
+        # neles nem desligar a barra, relógio ou inventário no save da partida.
+        telas = config.overlay_screens
+        try:
+            config.overlay_screens = []
+            chamada(*args)
+        finally:
+            config.overlay_screens = telas
+
     def foto_abrir():
         if foto_disponivel():
-            # Ler os bloqueios antes de limpar a camada de telas.
-            visiveis = store.quick_menu, store.show_clock, store.inventory_enabled
-            try:
-                store.quick_menu = store.show_clock = store.inventory_enabled = False
-                renpy.invoke_in_new_context(abrir_camera, foto_bloqueio())
-            finally:
-                store.quick_menu, store.show_clock, store.inventory_enabled = visiveis
+            foto_sem_interface(renpy.invoke_in_new_context, abrir_camera, foto_bloqueio())
 
     def foto_lugar():
         fundo = foto_fundo()
@@ -115,9 +138,9 @@ init python:
 
     def foto_quadro(zoom, vertical, x, y):
         # O visor e a cópia guardada usam exatamente o mesmo recorte.
-        w, h = (270, 480) if vertical else (960, 540)
+        w, h = (396, 704) if vertical else (1280, 720)
         w, h = round(w / zoom), round(h / zoom)
-        return (round(x * (960 - w)), round(y * (540 - h)), w, h)
+        return (round(x * (1280 - w)), round(y * (720 - h)), w, h)
 
     def foto_rostos():
         if store.cg_ativa:
@@ -129,55 +152,72 @@ init python:
             if not bounds:
                 continue
             x, y, w, h = bounds
-            x, y = x + w * .5, y + h * .18
+            atributos = renpy.get_attributes(tag) or ("",)
+            pose = atributos[0].split("_")[0]
+            fx, fy = FOTO_POSES.get((tag, pose), (.5, .12))
             if camera and camera.state.perspective:
                 c = camera.state
                 z = config.perspective[1] / (config.perspective[1] + c.zpos)
                 x = 960 + (x - 960 - c.xoffset) * z
                 y = 540 + (y - 540 - c.yoffset) * z
-            if 0 <= x < 1920 and 0 <= y < 1080:
-                rostos[tag] = (x / 2, y / 2)
+                w, h = w * z, h * z
+            if x < 1920 and x+w > 0 and y < 1080 and y+h > 0:
+                rostos[tag] = ((x+w*fx)/1.5, (y+h*fy)/1.5, x/1.5, y/1.5, (x+w)/1.5, (y+h)/1.5)
         return rostos
 
     def foto_capturar():
         # Como a tecla H. Uma interação limpa antes da leitura do último quadro.
         ui.pausebehavior(0.03)
         ui.interact(suppress_overlay=True, suppress_window=True)
-        return renpy.screenshot_to_bytes((960, 540))
+        return renpy.screenshot_to_bytes((1280, 720))
 
     def foto_revelar(imagem, quadro, vertical, filtro, rostos):
         import io
         import renpy.pygame as pg
-        from renpy.display.module import save_png
+        import os, tempfile
         superficie = pg.image.load(io.BytesIO(imagem), "visor.png")
-        tamanho = (270, 480) if vertical else (480, 270)
+        tamanho = (360, 640) if vertical else (640, 360)
         recorte = pg.transform.smoothscale(superficie.subsurface(quadro), tamanho)
-        with io.BytesIO() as fluxo:
-            save_png(recorte, fluxo, 6)
-            dados = fluxo.getvalue()
+        # pygame_sdl2 grava JPEG por caminho, mas não aceita BytesIO.
+        fd, caminho = tempfile.mkstemp(suffix=".jpg", dir=config.savedir)
+        try:
+            os.close(fd)
+            pg.image.save(recorte, caminho)
+            with open(caminho, "rb") as fluxo:
+                dados = fluxo.read()
+        finally:
+            os.remove(caminho)
         x, y, w, h = quadro
-        dentro = tuple(tag for tag, (a, b) in rostos.items() if x <= a < x+w and y <= b < y+h)
+        dentro = tuple(tag for tag, (a, b, *_) in rostos.items() if x <= a < x+w and y <= b < y+h)
+        # A caixa inclui a margem transparente. Na dúvida, evitar dizer que alguém sumiu.
+        corpo = tuple(tag for tag, (_, _, esq, topo, dir, base) in rostos.items()
+                      if esq < x+w and dir > x and topo < y+h and base > y)
+        detalhe = store.foto_detalhe
+        if detalhe == "bolo" and (foto_fundo() != "copa_casarao_mesa" or quadro != (0, 0, 1280, 720)
+                                  or renpy.game.context().scene_lists.camera_transform.get("master")):
+            detalhe = None
         return dict(img=dados, semana=agenda_semana_visivel(), data=cel_dia_texto(),
                     hora="%02d:%02d" % (game_hour, game_minute),
                     lugar=foto_lugar(), tags=tuple(rostos), rosto=dentro, filtro=filtro, vertical=vertical,
-                    legenda="", mostrada_a=(), detalhe=store.foto_detalhe)
+                    legenda="", mostrada_a=(), enviada_a=(), corpo=corpo, detalhe=detalhe)
 
     def foto_matriz(filtro):
         return next(m for chave, nome, m in FOTO_FILTROS if chave == filtro)
 
     def foto_imagem(foto, largura, altura):
-        return Transform(im.Data(foto["img"], "foto.png"), xysize=(largura, altura),
+        return Transform(im.Data(foto["img"], "foto.jpg"), xysize=(largura, altura),
                          fit="contain", matrixcolor=foto_matriz(foto["filtro"]))
 
     def foto_usar_papel(indice):
         fotos_minhas.papel = indice
         rw_app_papel("foto_camera", ("foto_camera",))
+        renpy.retain_after_load()
 
     def foto_papel():
         i = fotos_minhas.papel
         if i is not None and rw_papel_parede == "foto_camera":
             foto = fotos_minhas.fotos[i]
-            return Transform(im.Data(foto["img"], "foto.png"), matrixcolor=foto_matriz(foto["filtro"]))
+            return Transform(im.Data(foto["img"], "foto.jpg"), matrixcolor=foto_matriz(foto["filtro"]))
 
     def foto_descricao(foto):
         pessoas = [__(AMIGOS_DATA[tag]["name"]) for tag in foto["rosto"]]
@@ -191,4 +231,8 @@ init python:
         foto = fotos_minhas.fotos[indice]
         if tag in foto_destinos(foto):
             fotos_minhas.alterar(indice, mostrada_a=foto["mostrada_a"] + (tag,))
-            renpy.call_in_new_context("foto_retorno", foto, tag)
+            foto_sem_interface(renpy.call_in_new_context, "foto_retorno", indice, tag)
+
+    def foto_enviar(indice, pessoa):
+        enviadas = fotos_minhas.fotos[indice].get("enviada_a", ())
+        fotos_minhas.alterar(indice, enviada_a=enviadas + (pessoa,))
