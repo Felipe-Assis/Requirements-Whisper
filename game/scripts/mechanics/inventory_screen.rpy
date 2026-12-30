@@ -163,7 +163,8 @@ screen inventory_button():
             xpos 22
             ypos (HUD_TOPO + 6)
             xysize (128, 128)
-            focus_mask True
+            # Sempre o contorno da fechada: o da aberta é outro e, na borda, o foco entrava e saía sem parar.
+            focus_mask "item mochila_idle"
         # O mesmo resumo escrito aparece no hover e no foco por teclado.
         $ dica_mochila = GetTooltip()
         if dica_mochila:

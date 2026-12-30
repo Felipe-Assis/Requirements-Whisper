@@ -1,7 +1,9 @@
 # Celular: tela inicial, avisos, arrumação e abertura de aplicativos.
 # As telas de outras frentes entram aqui como folhas vazias, só para o ícone existir.
 label rw_celular_cena:
-    scene bg casarao_reuniao_dia
+    scene black
+    # A sala de cada rota: o mapa diz onde a pessoa está pelo fundo.
+    $ renpy.show({"saude": "bg escritorio_interior_tarde_ocupado", "corporativo": "bg torre_reuniao_dia"}.get(chosen_job, "bg casarao_reuniao_dia"))
     "Celular no bolso."
     call celular_abrir from rw_celular_teste
     "Celular guardado."
@@ -19,6 +21,24 @@ label rw_celular_parada(semana):
     $ im_gancho_entregar(semana)
     call screen im_parada(semana, [_("Registro de teste")])
     "Parada encerrada."
+    return
+
+# Como em st_03: a cena oferece os contatos e continua depois da conversa.
+label rw_papo_da_cena:
+    scene bg cozinha_noite
+    show screen inventory_button
+    "Começa a cena."
+    call screen contacts_screen
+    "A cena continua."
+    return
+
+label rw_celular_no_lugar(cenario):
+    scene black
+    if cenario:
+        $ renpy.scene()
+        $ renpy.show("bg " + cenario)
+    show screen inventory_button
+    "Você para um instante."
     return
 
 init python:
@@ -58,6 +78,74 @@ init python:
 
     def rw_cel_lugar(app):
         return rw_apps_lugares(cel_rota(), cel_semana())[app]
+
+    def rw_cel_fins_de_linha(total):
+        """Os dois últimos sinais de cada linha desenhada nos balões."""
+        fins = []
+        for i in range(total):
+            linhas = renpy.get_widget("chat_with_backend", "chat_mensagem_%d" % i).get_layout().lines
+            fins += ["".join(chr(g.character) for g in l.glyphs if g.character).strip()[-2:] for l in linhas]
+        return fins
+
+    def rw_cel_conversas(cids):
+        """O que cada conversa guarda e a amizade de cada pessoa, para comparar."""
+        return dict((c, (len(conversa_mensagens(c)), getattr(store, "amizade_" + c))) for c in cids)
+
+    def rw_cel_salas_fora():
+        """Salas do mapa cujo fundo leva a outro lugar, nas três rotas."""
+        erros, rota_antes = [], store.chosen_job
+        for rota in ("startup", "saude", "corporativo"):
+            store.chosen_job = rota
+            for p in im_mapa_dados(rota)["pois"]:
+                for bg in {p.get("bg"), p.get("bg_noite")} - {None}:
+                    # A frente do prédio da equipe também serve de praça: ali vale o prédio.
+                    if p.get("lugar") and not bg.startswith("empresa_exterior") and mapa_lugar_do_cenario(bg) != p["lugar"]:
+                        erros.append((rota, p["id"], bg, p["lugar"], mapa_lugar_do_cenario(bg)))
+        store.chosen_job = rota_antes
+        renpy.log("SALAS " + repr(erros))
+        return erros
+
+    def rw_cel_favor_furos(favor_id):
+        """Percorre as partidas possíveis do favor, da semana 3 à 8, e compara o cartão com o que o mapa abre."""
+        etapas = [e for e in favor_etapas_ids(favor_id) if not e.startswith("filme_")]
+        final = FAVORES_HISTORIAS[favor_id]["conclusao"]
+        nomes = ("favores_dados", "im_semana_atual", "im_bloco_atual", "joice_encontros", "joice_conhecida")
+        guardado = [getattr(store, n) for n in nomes]
+        store.im_bloco_atual, store.joice_encontros, store.joice_conhecida = "principal", dict.fromkeys(range(1, 9), "campus"), True
+        furos, vistos = set(), set()
+
+        def abre(etapa, semana):
+            return favor_etapa_bloqueio(favor_alvo("%s:%s" % (favor_id, etapa)), semana) is None
+
+        def anda(semana, feitas, acesso):
+            if semana > 8 or (semana, feitas, acesso) in vistos:
+                return
+            vistos.add((semana, feitas, acesso))
+            registro = _favor_registro_novo()
+            registro["etapas"] = dict((e, {"semana": s}) for e, s in feitas)
+            registro["concluido"] = final in registro["etapas"]
+            if registro["concluido"] and acesso:
+                registro["escolhas"]["acesso"], registro["acesso_semana"] = True, registro["etapas"][final]["semana"]
+            store.favores_dados = {favor_id: registro}
+            store.im_semana_atual = semana
+            agora = [e for e in etapas if abre(e, semana)]
+            depois = [e for e in etapas for s in range(semana + 1, 9) if abre(e, s)]
+            passo = favor_proxima(favor_id)
+            if passo is None and (agora or depois):
+                furos.add(("sem destino", semana, (agora or depois)[0]))
+            if passo is not None and passo["etapa"] not in agora + depois:
+                furos.add(("destino que não abre", semana, passo["etapa"]))
+            for e in agora:
+                anda(semana, tuple(sorted(feitas + ((e, semana),))), acesso)
+            anda(semana + 1, feitas, acesso)
+
+        try:
+            for acesso in (False, True):
+                anda(3, (), acesso)
+        finally:
+            for nome, valor in zip(nomes, guardado):
+                setattr(store, nome, valor)
+        return sorted(furos)
 
     # Só durante a suíte: aplicativos de outras frentes que ainda não têm tela ganham uma folha vazia.
     def rw_celular_falsos(ligar):
@@ -327,9 +415,10 @@ testsuite evo_celular:
         screenshot rw_insp.cap("ligacoes_" + rota, maior)
         click id "contatos_aba_pessoas"
         pause 0.2
+        # Pelo teclado: no fim da lista o botão fica meio cortado, e o clique do teste cai num ponto sorteado.
         run Function(renpy.set_focus, "app_contatos", "contato_" + rw_cel_quem)
         pause 0.3
-        click id ("contato_" + rw_cel_quem)
+        keysym "K_RETURN"
         pause until screen "chat_with_backend"
         click id "chat_fechar"
         pause until screen "app_contatos"
@@ -367,6 +456,263 @@ testsuite evo_celular:
         assert eval (renpy.get_widget("chat_with_backend", "chat_respostas").window_size[1] < (270 if maior else 220))
         click id "chat_fechar"
         pause until not screen "chat_with_backend"
+
+    # A conversa que a cena pediu é da mesma pessoa até o fim, faça o que se fizer no celular antes de ela abrir.
+    testcase conversa_da_cena_nao_troca_de_pessoa:
+        parameter cena = ["st_mentora", "st_mobile"]
+        parameter responde = [False, True]
+        parameter caminho = ["seguir", "carregar", "voltar", "rapido"]
+        $ rw_celular_preparar("startup", 2)
+        $ rw_cel_pessoas("startup")
+        $ item_celular = item_mochila = inventory_enabled = True
+        $ rw_cel_outro = {"st_mentora": "st_mobile", "st_mobile": "st_mentora"}[cena]
+        $ rw_cel_par = (cena, rw_cel_outro)
+        run Jump("rw_papo_da_cena")
+        advance until screen "contacts_screen"
+        $ rw_cel_antes = rw_cel_conversas(rw_cel_par)
+        click id ("contato_" + cena)
+        pause until "Você decide conversar"
+        click id "hud_mochila"
+        pause until screen "inventory_screen"
+        run Function(renpy.set_focus, "inventory_screen", "inv_celular")
+        keysym "K_RETURN"
+        pause until screen "celular_inicio"
+        click id "celular_app_papo"
+        pause until screen "app_papo"
+        click id ("papo_" + rw_cel_outro)
+        pause until screen "chat_with_backend"
+        assert eval (renpy.get_screen("chat_with_backend").scope["char_name"] == im_nome(rw_cel_outro))
+        if eval responde:
+            click id "chat_assunto_apresentacao"
+            pause until eval (chat_roteiro_pendente(rw_cel_outro) is None)
+            click id "chat_escolha_continuar"
+            pause until eval (chat_roteiro_pendente(rw_cel_outro) is None)
+        click id "chat_fechar"
+        pause until screen "app_papo"
+        click id "celular_voltar"
+        pause until screen "celular_inicio"
+        click id "celular_guardar"
+        pause until "Você decide conversar"
+        # Fora do save: carregar e voltar a fala também desfazem as variáveis do teste.
+        $ renpy._rw_cel_meio = rw_cel_conversas(rw_cel_par)
+        assert eval (amigo_selecionado == cena)
+        if eval (caminho == "carregar"):
+            run FileSave("rw-cel-cena", slot=True, confirm=False)
+            advance until screen "chat_with_backend"
+            run FileLoad("rw-cel-cena", slot=True, confirm=False)
+            pause until "Você decide conversar"
+        if eval (caminho == "rapido"):
+            $ config.skipping = "fast"
+        advance until screen "chat_with_backend"
+        $ config.skipping = None
+        if eval (caminho == "voltar"):
+            run Rollback()
+            pause until not screen "chat_with_backend"
+            advance until screen "chat_with_backend"
+        $ rw_cel_tela = renpy.get_screen("chat_with_backend").scope
+        assert eval (rw_cel_tela["char_name"] == im_nome(cena) and rw_cel_tela["retrato_atual"] == AMIGOS_DATA[cena]["portrait"])
+        assert eval (chat_contato_ativo == amigo_selecionado == cena)
+        assert eval (len(rw_cel_tela["mensagens"]) == rw_cel_antes[cena][0])
+        click id "chat_assunto_apresentacao"
+        pause until eval (chat_roteiro_pendente(cena) is None)
+        click id "chat_escolha_continuar"
+        pause until eval (chat_roteiro_pendente(cena) is None)
+        $ rw_cel_fim = rw_cel_conversas(rw_cel_par)
+        assert eval (rw_cel_fim[cena] == (rw_cel_antes[cena][0] + 4, rw_cel_antes[cena][1] + 1))
+        # Voltar a fala desfaz inteiro o que aconteceu nela, a conversa com a outra pessoa também: histórico e amizade juntos.
+        assert eval (rw_cel_fim[rw_cel_outro] == (rw_cel_antes if caminho == "voltar" else renpy._rw_cel_meio)[rw_cel_outro])
+        assert eval (renpy._rw_cel_meio[rw_cel_outro] == ((rw_cel_antes[rw_cel_outro][0] + 4, rw_cel_antes[rw_cel_outro][1] + 1) if responde else rw_cel_antes[rw_cel_outro]))
+        click id "chat_fechar"
+        advance until "A cena continua."
+
+    # A mochila aberta tem outro contorno: nestes pontos só a fechada tem desenho, e o foco entrava e saía sem parar.
+    testcase mouse_parado_na_borda_da_mochila:
+        parameter ponto = [(67, 22), (68, 22), (69, 22)]
+        $ rw_celular_preparar("startup", 2)
+        run Call("rw_celular_no_lugar", "cozinha_noite")
+        pause until "Você para um instante."
+        move pos (900, 400)
+        pause 0.2
+        move pos ponto
+        pause 0.5
+        assert id "mochila_dica"
+        move pos (900, 400)
+        pause 0.2
+        assert not id "mochila_dica"
+
+    testcase guia_nao_troca_a_conversa_da_cena:
+        $ rw_celular_preparar("startup", 2)
+        $ rw_cel_pessoas("startup")
+        run Jump("rw_papo_da_cena")
+        advance until screen "contacts_screen"
+        click id "contato_st_mentora"
+        pause until "Você decide conversar"
+        run Function(tutorial_rever_acao)
+        pause until screen "tutorial_passo"
+        click id "tutorial_proximo"
+        pause until screen "inventory_screen"
+        click id "tutorial_proximo"
+        pause until screen "contacts_screen"
+        click id "tutorial_pular"
+        pause until "Você decide conversar"
+        advance until screen "chat_with_backend"
+        assert eval (chat_contato_ativo == amigo_selecionado == "st_mentora")
+        assert eval (renpy.get_screen("chat_with_backend").scope["char_name"] == im_nome("st_mentora"))
+        click id "chat_fechar"
+        advance until "A cena continua."
+
+    testcase previa_e_tiques:
+        parameter maior = [False, True]
+        $ rw_celular_preparar("startup", 4)
+        $ persistent.texto_maior = maior
+        $ rw_cel_pessoas("startup")
+        $ conversa_entregar("grupo_startup", "g1", "st_mobile", "Consegui a entrevista!")
+        $ conversa_entregar("grupo_startup", "g2", "st_techlead", "Que horas?")
+        $ conversa_entregar("grupo_startup", "g3", "user", "Às dez.")
+        $ conversa_entregar("st_mobile", "m1", "st_mobile", "Achei o erro.", lida=True)
+        $ conversa_entregar("st_mobile", "m2", "user", "Boa!")
+        $ conversa_entregar("st_mentora", "t1", "user", "Oi!")
+        $ conversa_entregar("st_mentora", "t2", "st_mentora", "Oi, chega mais.", lida=True)
+        $ rw_cel_linhas = dict((l["cid"], papo_previa(l)) for l in papo_lista())
+        # Com mensagem nova, a última recebida por ler; sem nova, a última de qualquer pessoa.
+        assert eval (rw_cel_linhas["grupo_startup"] == im_nome("st_techlead") + ": Que horas?")
+        assert eval (rw_cel_linhas["st_mobile"] == "Você: Boa!")
+        assert eval (rw_cel_linhas["st_mentora"] == "Oi, chega mais.")
+        run Jump("rw_celular_cena")
+        advance until screen "celular_inicio"
+        click id "celular_app_papo"
+        pause until screen "app_papo"
+        pause 0.3
+        screenshot rw_insp.cap("papo_previas", maior)
+        click id "papo_st_mentora"
+        pause until screen "chat_with_backend"
+        pause 0.3
+        screenshot rw_insp.cap("papo_tiques", maior)
+        # Um tique: enviada. Dois: a outra pessoa já respondeu.
+        assert id "chat_tique_0"
+        assert id "chat_tique_lida_0"
+        assert not id "chat_tique_1"
+        click id "chat_fechar"
+        pause until screen "app_papo"
+        click id "papo_st_mobile"
+        pause until screen "chat_with_backend"
+        assert id "chat_tique_1"
+        assert not id "chat_tique_lida_1"
+        click id "chat_fechar"
+        pause until screen "app_papo"
+
+    # O valor anda pela linha até cair na quebra: nenhuma linha pode terminar em "R$".
+    testcase valor_em_reais_fica_na_mesma_linha:
+        parameter maior = [False, True]
+        $ rw_celular_preparar("startup", 4)
+        $ persistent.texto_maior = maior
+        $ rw_cel_pessoas("startup")
+        python:
+            for n in range(24):
+                conversa_entregar("st_mentora", "v%d" % n, "st_mentora", "a" + " a" * (n + 5) + " custou R$ 42,50 no total.", lida=True)
+        run Jump("rw_celular_cena")
+        advance until screen "celular_inicio"
+        click id "celular_app_papo"
+        pause until screen "app_papo"
+        click id "papo_st_mentora"
+        pause until screen "chat_with_backend"
+        pause 0.3
+        assert eval (len(rw_cel_fins_de_linha(24)) > 24)
+        assert eval (not [f for f in rw_cel_fins_de_linha(24) if f.endswith("R$")])
+        click id "chat_fechar"
+        pause until screen "app_papo"
+
+    # O que evo_emotes confere: três contatos, 56 por 56, depois da resposta à apresentação.
+    testcase sinal_da_apresentacao_tem_56:
+        parameter contato = [("saude", "developer_requirements"), ("startup", "st_mentora"), ("startup", "st_mobile")]
+        $ rw_celular_preparar(contato[0], 2)
+        $ conversa_entregar(contato[1], _chat_roteiro_id({"assunto": "apresentacao", "escolha": None}, "assistant"), contato[1], "Oi!")
+        assert eval (renpy.render(chat_sinal(contato[1]), 100, 100, 0, 0).get_size() == (56, 56))
+
+    testcase mapa_sabe_onde_a_cena_esta:
+        parameter lugar = [("cozinha_noite", "republica"), ("favor_praca_tarde", "praca_campus"), ("favor_orla_noite", "orla"),
+                           ("joice_casa_tarde", "casa_joice"), ("startup_coworking_manha", "casarao"), ("transito_noite", None), (None, None)]
+        $ rw_celular_preparar("startup", 1)
+        $ item_celular = item_mochila = inventory_enabled = True
+        run Call("rw_celular_no_lugar", lugar[0])
+        pause until "Você para um instante."
+        click id "hud_mochila"
+        pause until screen "inventory_screen"
+        run Function(renpy.set_focus, "inventory_screen", "inv_celular")
+        keysym "K_RETURN"
+        pause until screen "celular_inicio"
+        click id "celular_app_mapa"
+        pause until screen "app_mapa"
+        pause 0.3
+        assert eval (mapa_lugar_atual() == lugar[1])
+        assert eval (bool(renpy.get_widget("app_mapa", "mapa_voce")) == (lugar[1] is not None))
+        screenshot rw_insp.cap("mapa_onde_%s" % (lugar[0] or "sem_fundo"), False)
+        click id "mapa_tela_cheia"
+        pause until id "mapa_voltar"
+        run Function(renpy.set_focus, "app_mapa", "im_lugar_bandejao")
+        keysym "K_RETURN"
+        pause 0.3
+        screenshot rw_insp.cap("mapa_onde_%s_cheio" % (lugar[0] or "sem_fundo"), False)
+        # Sem lugar conhecido, nada de trajeto. A leitura em voz não cita quem o desenho não mostra.
+        assert eval (bool(renpy.get_widget("app_mapa", "mapa_cartao_caminho")) == (lugar[1] is not None))
+        $ rw_cel_mapa = mapa_estado_celular()["lugares"].values()
+        assert eval (not any("Aqui:" in l["alt"] or im_nome(c) in l["alt"] for l in rw_cel_mapa for c in route_team()))
+        assert eval (("minutos" in "".join(l["alt"] for l in rw_cel_mapa)) == (lugar[1] is not None))
+        click id "mapa_voltar"
+        pause until id "mapa_tela_cheia"
+
+    testcase mapa_reconhece_os_cenarios:
+        $ rw_celular_preparar("startup", 1)
+        # Cada sala do mapa, em cada rota, leva ao próprio lugar. Rua e ônibus não dizem onde a pessoa está.
+        $ rw_cel_erros = rw_cel_salas_fora()
+        assert eval (rw_cel_erros == [])
+        assert eval (not any(mapa_lugar_do_cenario(c) for c in ("transito_noite", "ponto_noite", "onibus_tarde", "creditos", "")))
+
+    testcase favores_sempre_tem_destino:
+        $ rw_celular_preparar("startup", 3)
+        $ rw_cel_furos = [(f, rw_cel_favor_furos(f)) for f in FAVORES_HISTORIAS]
+        $ rw_cel_furos = [(f, q) for f, q in rw_cel_furos if q]
+        $ renpy.log("FUROS " + repr(rw_cel_furos))
+        assert eval (rw_cel_furos == [])
+
+    testcase relato_da_joice_e_motivo_no_cartao:
+        parameter maior = [False, True]
+        $ rw_celular_preparar("startup", 8)
+        $ persistent.texto_maior = maior
+        $ rw_cel_pessoas("startup")
+        $ item_notebook = item_mochila = inventory_enabled = True
+        $ joice_encontros = {4: "campus", 5: "campus", 6: "campus"}
+        $ favor_aceitar("concurso_joice")
+        $ im_iniciar(8)
+        $ favores_dados["concurso_joice"] = dict(_favor_registro_novo(), etapas={"preparar": {"semana": 5}, "confirmar": {"semana": 6}})
+        assert eval (favor_proxima("concurso_joice")["etapa"] == "relato")
+        assert eval any(l["titulo"] == "Receber o relato de Joice" for l in cel_agenda())
+        $ favor_aceitar("portfolio")
+        $ im_semana_atual = agenda_semana_atual = 7
+        $ energia_semana = 0
+        assert eval ("energia" in favor_aonde("portfolio")["motivo"])
+        $ rw_cel_motivo = favor_aonde("portfolio")["motivo"]
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_aba_favores"
+        pause 0.3
+        screenshot rw_insp.cap("favor_motivo", maior)
+        assert eval (rw_cel_texto("notebook_registros", "favor_motivo_portfolio") == rw_cel_motivo)
+
+    testcase gancho_guarda_a_semana_de_origem:
+        parameter caso = [("startup", 3, "grupo_startup"), ("saude", 5, "doutora_2")]
+        $ rw_celular_preparar(caso[0], caso[1])
+        $ rw_cel_pessoas(caso[0])
+        $ momentos_vistos = ["pudim", "aviso"]
+        # Pela virada de verdade: a agenda da semana seguinte é aberta antes da tela do fim da semana.
+        run Call("im_ponto_parada", caso[1])
+        advance until screen "agenda_virada"
+        click id "agenda_virada_comecar"
+        pause until screen "im_parada"
+        assert eval (cel_semana() == caso[1] + 1)
+        $ rw_cel_msg = conversa_mensagens(caso[2])[-1]
+        assert eval (rw_cel_msg["id"] == "fim_semana_%d" % caso[1] and rw_cel_msg["semana"] == caso[1])
+        assert eval (chat_quando(rw_cel_msg).startswith("semana %d" % caso[1]))
 
     testcase linha_do_nome_em_todas_as_semanas:
         parameter rota = ["startup", "saude", "corporativo"]

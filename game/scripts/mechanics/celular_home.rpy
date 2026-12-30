@@ -873,6 +873,8 @@ label celular_abrir(cel_app=None):
 
 # Do Papo ou dos Contatos: a conversa abre dentro do aparelho, sem narração em volta.
 label chat_no_aparelho(cid):
+    # Quem a cena escolheu volta a valer quando o celular fecha.
+    $ renpy.dynamic("amigo_selecionado")
     $ amigo_selecionado = cid
     $ joice_pontos_acertar()
     $ chat_abrir(cid)

@@ -51,6 +51,10 @@ init python:
             return __("semana {n}, {hora}").format(n=mensagem["semana"], hora=mensagem["hora"])
         return mensagem["hora"]
 
+    def chat_valor_junto(texto):
+        # Espaço que não quebra: "R$" e o número ficam na mesma linha.
+        return texto.replace("R$ ", "R$\u00a0")
+
     def chat_status():
         cid = store.chat_contato_ativo
         if cid in CEL_GRUPOS:
@@ -99,7 +103,7 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                         style "empty"
                         background Fixed(Solid("#0000000f"), Solid(cel_cor(), xsize=4))
                         padding (14, 6, 10, 6)
-                        text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), citada["texto"])) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
+                        text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
                 if mensagem["foto"] and renpy.loadable(mensagem["foto"]):
                     add Transform(mensagem["foto"], xysize=(420, 260), fit="cover") alt mensagem["texto"]
                 if mensagem["audio"] and renpy.loadable(mensagem["audio"]):
@@ -107,9 +111,22 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                         style "cel_folha_botao"
                         id ("chat_audio_" + str(indice))
                         action Play("sound", mensagem["audio"])
-                texto_destaque chat_texto_literal(mensagem["texto"]) fundo fundo style "cel_escuro" size tam substitute False id ("chat_mensagem_" + str(indice))
+                texto_destaque chat_valor_junto(chat_texto_literal(mensagem["texto"])) fundo fundo style "cel_escuro" size tam substitute False id ("chat_mensagem_" + str(indice))
                 if chat_quando(mensagem):
-                    text chat_quando(mensagem) style "cel_escuro" size (22 if texto_maior_ativo() else 18) color "#4b5160" xalign 1.0 substitute False
+                    hbox:
+                        xalign 1.0
+                        spacing 6
+                        # Um tique: enviada. Dois: alguém já respondeu.
+                        $ lida = meu and any(m["autor"] != "user" for m in mensagens[indice + 1:])
+                        text chat_quando(mensagem) style "cel_escuro" size (22 if texto_maior_ativo() else 18) color "#4b5160" yalign 0.5 substitute False:
+                            alt (chat_quando(mensagem) + ((", " + (__("lida") if lida else __("enviada"))) if meu else ""))
+                        if meu:
+                            fixed:
+                                xysize (32, 22)
+                                yalign 0.5
+                                add rw_icone("visto", "#4b5160", 22) id ("chat_tique_" + str(indice))
+                                if lida:
+                                    add rw_icone("visto", "#4b5160", 22) xpos 9 id ("chat_tique_lida_" + str(indice))
 
 screen chat_opcao(rotulo, acao, wid, tam):
     button:
@@ -119,7 +136,7 @@ screen chat_opcao(rotulo, acao, wid, tam):
         xsize 560
         id wid
         action acao
-        text rotulo style "cel_folha_botao_text" size tam xalign 0.0 text_align 0.0 substitute False
+        text chat_valor_junto(rotulo) style "cel_folha_botao_text" size tam xalign 0.0 text_align 0.0 substitute False
 
 # --- TELA DE CHAT ---
 screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="images/characters/developer_requirements/portrait.png"):
@@ -266,11 +283,14 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 
 # --- LABEL GENÉRICO DE CHAT ---
 label chat_amigo:
+    # Durante a fala abaixo dá para abrir a mochila e conversar com outra pessoa no Papo.
+    # Por isso o contato fica guardado aqui, e a conversa só abre depois da fala.
+    $ renpy.dynamic("chat_cid", "char_name", "char_image", "amigo_info")
+    $ chat_cid = amigo_selecionado
     $ joice_pontos_acertar()
-    $ chat_abrir(amigo_selecionado)
     python:
         # Busca os dados do amigo selecionado
-        amigo_info = AMIGOS_DATA.get(amigo_selecionado, None)
+        amigo_info = AMIGOS_DATA.get(chat_cid, None)
         if amigo_info:
             char_name = amigo_info["name"]
             char_image = amigo_info["portrait"]
@@ -278,10 +298,12 @@ label chat_amigo:
         else:
             char_name = _("Contato")
             char_image = "images/characters/doutora_1/portrait.png"
-    if chat_roteiro_acessivel(amigo_selecionado):
+    if chat_roteiro_acessivel(chat_cid):
         "Você decide conversar com [char_name]."
     else:
         "Você abre a conversa com [char_name] para reler. Não dá para mandar mensagem agora."
+    $ amigo_selecionado = chat_cid
+    $ chat_abrir(chat_cid)
     call screen chat_with_backend(char_name=char_name, char_image=char_image)
     $ chat_fechar()
     "Você fecha o app de conversas."
