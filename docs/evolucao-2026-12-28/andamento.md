@@ -56,7 +56,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
 | P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
-| P05 | Emotes sem rosto | Aprovado pelo dono, falta juntar | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
+| P05 | Emotes sem rosto | Na main, em `f68c5800`; falta o celular | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | No jogo | junção `1fbb231e`; falta a sombra dos bancos do Guto e do Rafa |
 | D14 | Fonte padrão do jogo e dos aparelhos | Aprovado pelo dono, falta fazer | opção 1 (Source Sans 3 ajustada) dentro do celular e do notebook, DejaVu no SGC, opção A no resto, inclusive nas bancadas; troca depois de 2A, 2B, 2D e 2E |
 
@@ -129,3 +129,5 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 ## Fora
 
 P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [decisões](decisoes.md#fora).
+
+**30/12, noite.** Pedido novo do dono: cena bonita do mar, pessoas que reagem às fotos e uma abertura com lugar, curso e motivo. Quatro propostas independentes, três personas e a crítica do Astra viraram a página [abertura-e-mar.html](abertura-e-mar.html), com as duas cenas jogáveis. **Espera o voto dele; nada entrou no jogo.** Correção sem voto, já feita: o refeitório da Torre falava em baía na janela, e a imagem mostra árvores e prédios.
