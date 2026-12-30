@@ -15,6 +15,10 @@ async function verificar(browser, url, perfil, rota, pasta) {
   });
   try {
     const pagina = await contexto.newPage();
+    const errosDeGravacao = [];
+    pagina.on('console', mensagem => {
+      if (mensagem.text().startsWith('Warning: write error:')) errosDeGravacao.push(mensagem.text());
+    });
     const moldura = new URL('__verificacao_toque.html', url).href;
     await pagina.route(moldura, route => route.fulfill({
       contentType: 'text/html; charset=utf-8',
@@ -191,6 +195,7 @@ async function verificar(browser, url, perfil, rota, pasta) {
     assert.equal(await ler("result=co_farol_resumo()['reaberto']"), true);
     await ler("renpy.hide_screen('co_oficina_farol'); store.chosen_job='startup'; agenda_preparar_semana(3); renpy.show_screen('agenda_semanal',semana=3); renpy.restart_interaction(); result=True");
     await botao('agenda_semanal', 'agenda_grupo_terca');
+    assert.deepEqual(errosDeGravacao, [], 'Falha ao gravar o marco da agenda no navegador');
     await botao('agenda_semanal', 'agenda_fechar');
     // Entrar pela cena preserva o ponto de retorno ao abrir o menu de salvamento.
     await ler("set_time(18,30); store.persistent.im_pular=False; renpy.invoke_in_main_thread(renpy.call,'agenda_noite',3,'terca',True); result=True");

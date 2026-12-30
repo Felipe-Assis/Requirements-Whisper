@@ -188,8 +188,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Sombra dos bancos** com assento na própria arte (Guto e Rafa), da frente Encaixe.
 - [ ] **Movimento (1A), `06858c73`,** em revisão pelo Astra; telas vistas pela coordenação. A própria 1A liga as chegadas, os momentos da história e o letreiro da 1I.
 - [x] **Câmera (2F).** Na main em `e7d325a2`. Não abre sobre o mapa do tempo livre, e o motivo do bloqueio tem fundo.
-- [ ] **Navegador: "Warning: write error" ao gravar.** Frente Web investiga se o progresso se perde de verdade. Achado da 1A, também com o movimento desligado.
-- [ ] **Navegador: pacote com 2.639 arquivos e 559 MB,** acima do que o itch.io aceita (1.000 e 500 MB). Frente Web mede e propõe a versão leve (E01), antes das vozes.
+- [x] **Navegador: "Warning: write error" ao gravar.** O progresso não se perdia; os avisos cobriam a tela. Corrigido na main em `5c324a1b`.
+- [x] **Navegador: pacote acima do limite do itch.io.** A versão leve ficou em 703 arquivos e 442 MB (`5c324a1b`).
 
 ## Deixado pelas partidas salvas (1B, `17d61187`), aplicar depois da junção
 
@@ -208,7 +208,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Vozes completas não cabem no itch.io (4B, 4C, 4D).** São 5.572 falas, um arquivo cada, para um teto de 1.000 arquivos e 500 MB; o total passaria de 670 MB. O piloto de 29 minutos cabe. Caminhos a medir: juntar as falas por cena em poucos arquivos, reduzir a taxa, guardar as vozes fora do pacote ou pedir limite maior. Levar ao dono antes da 4C. No PC não há esse limite.
 - [ ] **Espaço recuperável no pacote leve:** efeitos em WAV (46,8 MB), “Stay Focused” repetida (5,6 MB) e `home_dreamy-Ian-Post-Closer.ogg`, sem uso achado (3,1 MB). Confirmar antes de tirar.
 - [ ] **1A com a Web:** na junção, `progressive_download.txt` fica com a versão da `evo/web`. Medir o pacote de novo depois da 1A, da 1E e da 2F.
-- [ ] **Publicar sempre sem `--reuse-media`** até a conferência por hash entrar.
+- [x] **`--reuse-media`** confere o original de cada imagem por hash (`170615ca`). Montar sem ele se a qualidade da compressão mudar.
 - [ ] **Celular de verdade:** conferir a versão leve num aparelho real antes de publicar.
 - [ ] **Startup, `st_18_lancamento.rpy:103` (3A):** a fala anuncia metade e depois todos; o aplicativo mantém uma pessoa em dez até o plantão de quarta. Acertar a fala.
 

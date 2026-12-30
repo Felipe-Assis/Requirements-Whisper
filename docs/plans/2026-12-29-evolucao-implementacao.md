@@ -414,4 +414,4 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
 | 4D | a fazer | | | |
-| Web (E01) | em andamento | | | gravação no navegador e tamanho do pacote; Astra |
+| Web (E01) | na main em `5c324a1b` | `b2765ef3` a `f96004f6` | cinco suítes na junção (`provas/web-b/junta`), três percursos com toque | medir o pacote de novo com 1A, 1E e 2F; celular de verdade; frase do aviso em inglês; formato das vozes antes da 4C |

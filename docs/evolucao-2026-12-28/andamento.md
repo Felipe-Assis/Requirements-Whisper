@@ -113,7 +113,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
 | V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |
-| E01 | Versão leve e versão completa | Pendente | 4D |
+| E01 | Versão leve e versão completa | Leve na main, em `5c324a1b` | 703 arquivos e 442 MB na medição, sem as mudanças seguintes; falta medir de novo, conferir em celular real e decidir as vozes |
 | E02 | Créditos de arte e voz | Pendente | 4D |
 | E03 | Guias dos agentes | Feito | |
 | E04 | Voz em inglês | Guardado | |
