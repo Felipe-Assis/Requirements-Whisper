@@ -291,6 +291,7 @@ label favor_plaquinha_conferir:
     "{i}Você se abaixa como quem acabou de encontrar o Pingo. A plaquinha está virada para dentro. Precisa girar.{/i}"
     joice "Você achou o primeiro defeito! O peso ficou do lado errado. Anotei. Continua."
     $ trio_tela("placa_pingo", "minimo", "direita")
+    $ foto_codigo = "pingo"
     "{i}Na frente, dá para ler: Pingo, um telefone, tenho medo de guarda-chuva. No verso, a câmera encontra o código e abre a página. A página diz: não encontrada.{/i}"
     $ trio_tela("placa_pingo", "quebrada", "direita")
     $ g2_corte("pontes_rua")
@@ -302,6 +303,7 @@ label favor_plaquinha_conferir:
     favor_bento "Ué, mas ontem abria!"
     favor_bento "Ontem ela se chamava ‘pingo’. De noite eu achei meio seco e botei ‘pingo, cão simpático’. Mas eu só mudei o nome!"
     show joice campus_thinking at g1_pe(1130, 0.58)
+    $ foto_codigo = None
     joice "Mudou o endereço. E a plaquinha continua procurando o antigo."
     favor_bento "Caraca, então eu gravei o caminho e mudei a casa de lugar. Com o cachorro dentro!"
     menu (tipo="conversa", coluna=(330, 620)):
@@ -378,6 +380,7 @@ label favor_plaquinha_folheto:
     show joice campus_neutral at g1_pe(1060, 0.62)
     with g2_entra
     $ g2_cam25_animal(0.30, 0.44, 1.10, t=3.0)
+    $ foto_codigo = "fixo"
     favor_bento "Tu veio! O combinado era o folheto, eu sei, mas deixa eu te contar uma parada primeiro. Aconteceu! Ontem, nove da noite, me ligaram de um número que eu não conhecia."
     $ g2_cam25_animal(0.24, 0.58, 1.20, t=2.6)
     "{i}Você olha para baixo. Pingo está ali, inteiro, com o queixo no seu tênis. [NOME_JOICE], que veio com você, confere a costura de longe.{/i}"
@@ -386,6 +389,7 @@ label favor_plaquinha_folheto:
     "{i}Você pergunta o que ele respondeu.{/i}"
     favor_bento "Falei que fechado tava liberado. E botei o telefone pertinho dele, por educação. Ele respirou."
     $ g2_cam25_animal(0.22, 0.40, 1.14, t=2.4)
+    $ foto_codigo = None
     favor_bento "Agora, sim, o folheto que você veio ver. Tirei o ‘mantenha a calma’. Quem escreveu isso fui eu, três anos atrás, e eu nunca tinha perdido ninguém na chuva."
     menu (tipo="conversa", coluna=(1590, 620)):
         favor_bento "Tu passou por isso comigo. Botava o que no lugar?"

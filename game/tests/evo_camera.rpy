@@ -237,6 +237,24 @@ testsuite evo_camera:
         pause until "A luz mudou."
         assert eval foto_papel() is not None
 
+    testcase digitar_legenda:
+        parameter mouse = [False, True]
+        keysym "K_c"
+        pause until screen "foto_visor"
+        keysym "K_RETURN"
+        pause until screen "foto_legenda"
+        if eval mouse:
+            click id "foto_sugestao_0"
+            move id "foto_sugestao_1"
+        else:
+            keysym "K_TAB"
+        type " em janeiro"
+        $ escrita = renpy.get_screen_variable("legenda", screen="foto_legenda")
+        assert eval escrita == ("O morro torto em janeiro" if mouse else " em janeiro")
+        keysym "K_RETURN"
+        pause 0.2
+        assert eval fotos_minhas.fotos and fotos_minhas.fotos[0]["legenda"] == escrita
+
     testcase teclado:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior

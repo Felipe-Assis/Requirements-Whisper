@@ -505,6 +505,11 @@ screen quick_menu():
             textbutton _("Salvar rápido") action QuickSave()
             textbutton _("Carregar rápido") action QuickLoad()
             textbutton _("Preferências") action ShowMenu('preferences')
+            if foto_disponivel():
+                key "K_c" action Function(foto_abrir)
+                textbutton (_("Câmera  C") if not foto_bloqueio() else __(FOTO_MOTIVOS[foto_bloqueio()])) action Function(foto_abrir)
+                if foto_bloqueio() and renpy.has_screen("app_notas"):
+                    textbutton _("Escrever em Notas") action Call("celular_abrir", "notas")
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -1688,6 +1693,11 @@ screen quick_menu():
             textbutton _("Pular") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("Auto") action Preference("auto-forward", "toggle")
             textbutton _("Menu") action ShowMenu()
+            if foto_disponivel():
+                key "K_c" action Function(foto_abrir)
+                textbutton (_("Câmera  C") if not foto_bloqueio() else __(FOTO_MOTIVOS[foto_bloqueio()])) action Function(foto_abrir)
+                if foto_bloqueio() and renpy.has_screen("app_notas"):
+                    textbutton _("Escrever em Notas") action Call("celular_abrir", "notas")
 
 
 style window:

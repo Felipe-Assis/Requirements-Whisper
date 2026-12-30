@@ -52,6 +52,13 @@ init python:
     def foto_escolher_legenda(texto):
         return [SetScreenVariable("legenda", texto[:40])] + foto_focar_legenda(-1)
 
+    class FotoLegendaInputValue(ScreenVariableInputValue):
+        def set_text(self, texto):
+            super().set_text(texto)
+            # O campo aceita digitação mesmo com uma sugestão em foco.
+            renpy.set_screen_variable("foco", -1, screen="foto_legenda")
+            renpy.set_focus("foto_legenda", "foto_campo")
+
     def foto_titulo(legenda, tamanho, largura):
         if not legenda:
             return __("Sem legenda")
@@ -249,7 +256,7 @@ screen foto_legenda(foto):
                     frame:
                         id "foto_campo"
                         background Solid("#fffdf8") padding (18,12) xfill True
-                        input value ScreenVariableInputValue("legenda") length 40 exclude "" size tam color "#172129" xmaximum 920
+                        input value FotoLegendaInputValue("legenda") length 40 exclude "" size tam color "#172129" xmaximum 920
                 hbox:
                     spacing 34
                     text (__("%d de 40") % len(legenda)) size (tam-4)
@@ -261,8 +268,6 @@ screen foto_legenda(foto):
                         textbutton sugestao:
                             id ("foto_sugestao_" + str(i))
                             action foto_escolher_legenda(sugestao)
-                            hovered SetScreenVariable("foco", i)
-                            unhovered SetScreenVariable("foco", -1)
                             selected legenda == sugestao[:40]
                             padding (34, 12, 20, 12) selected_padding (46, 12, 16, 12)
                             text_size (tam-3) xmaximum 306 yminimum 76
