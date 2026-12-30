@@ -25,11 +25,25 @@ init python:
 
     RW_RELOGIO = RwRelogio()
 
+    def rw_movimento_ativo():
+        for item in renpy.game.context().scene_lists.layers["master"]:
+            fundo = item.displayable
+            while isinstance(fundo, renpy.display.motion.Transform):
+                fundo = fundo.child
+            if isinstance(fundo, RwAmbiente):
+                return fundo
+        return None
+
     def rw_movimento_parar(motivo):
-        return rw_movimento_pausar(motivo, RW_RELOGIO.agora)
+        # Sem lugar vivo não há o que parar, e a pausa iria à toa para o save.
+        return bool(rw_movimento_ativo()) and rw_movimento_pausar(motivo, RW_RELOGIO.agora)
 
     def rw_movimento_seguir(motivo):
-        return rw_movimento_retomar(motivo, RW_RELOGIO.agora)
+        mudou = rw_movimento_retomar(motivo, RW_RELOGIO.agora)
+        fundo = rw_movimento_ativo()
+        if mudou and fundo:
+            renpy.redraw(fundo, 0)
+        return mudou
 
     def rw_movimento_telas():
         for tela in RW_MOVIMENTO_TELAS:
@@ -114,10 +128,10 @@ init python:
     class RwAmbiente(renpy.Displayable):
         """Um lugar com vento. O tempo vem de rw_movimento_tempo, que para com escolha e bancada."""
 
-        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "primeiro", "vez"]
-        vez = modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
+        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "primeiro", "vez", "lido", "salto"]
+        lido = vez = modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
         falhou = chegando = primeiro = False
-        atraso = proximo_bando = 0.0
+        atraso = proximo_bando = salto = 0.0
 
         def __init__(self, lugar, noite, arquivo, **properties):
             super(RwAmbiente, self).__init__(**properties)
@@ -167,9 +181,13 @@ init python:
                 self.falhou = True
             if self.ligado and not self.falhou:
                 try:
-                    rv = self.anima(tempo)
-                    parou = rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA
-                    renpy.redraw(self, .1 if parou else 0)
+                    # Aba escondida ou travada: tudo segue de onde estava, no mesmo tempo.
+                    if self.lido is not None and tempo - self.lido > .25:
+                        self.salto += tempo - self.lido - .05
+                    self.lido = tempo
+                    rv = self.anima(tempo - self.salto)
+                    if not (rw_movimento_pausas and agora - rw_movimento_marco[0] > RW_MOVIMENTO_RAMPA):
+                        renpy.redraw(self, 0)
                     return rv
                 except Exception as erro:
                     self.falhou = True
@@ -214,7 +232,7 @@ init python:
                 self.soltas = [RwSolta(self.sorteio, regra, i) for regra in dados["solta"] for i in range(regra[3])]
                 self.bando, self.proximo_bando, self.ultimo = None, tempo + .8, tempo
                 self.primeiro = True
-            dt = min(.05, tempo - self.ultimo)
+            dt = tempo - self.ultimo
             self.ultimo = tempo
             if not dt:
                 return
