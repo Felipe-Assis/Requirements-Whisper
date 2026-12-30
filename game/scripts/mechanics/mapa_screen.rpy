@@ -931,18 +931,39 @@ screen im_mapa_lista(est):
 # ---------------- o mapa no celular, em tela cheia e o "aonde ir" ----------------
 
 init python:
-    MAPA_EMPRESA = {"startup": "casarao", "saude": "predio_projeto", "corporativo": "torre_vertice"}
+    # Começo do nome do cenário -> lugar do mapa. "trabalho" é a empresa da rota. O nome do próprio
+    # lugar (casarao_, bandejao_...) já vale sem entrar aqui. Rua, ponto e ônibus ficam sem lugar.
+    MAPA_CENARIOS = (
+        ("quarto_", "republica"), ("cozinha_", "republica"), ("favor_republica_", "republica"),
+        ("joice_", "casa_joice"), ("favor_jardim_joice", "casa_joice"),
+        ("startup_", "casarao"), ("copa_casarao_", "casarao"), ("cafe_casarao_", "casarao"),
+        ("compasso_", "torre_vertice"), ("torre_", "torre_vertice"), ("central_atendimento_", "torre_vertice"),
+        ("sala_arquivo_", "torre_vertice"), ("copa_torre_", "torre_vertice"), ("cafe_torre_", "torre_vertice"),
+        ("refeitorio_torre_", "torre_vertice"), ("sala_servidores", "trabalho"),
+        ("escritorio_medica", "instituto"), ("fachada_instituto_", "instituto"), ("saude_consultorio_", "instituto"),
+        ("escritorio_", "predio_projeto"), ("sala_reunioes_", "predio_projeto"), ("empresa_", "predio_projeto"),
+        ("refeitorio_", "predio_projeto"), ("campus_", "predio_projeto"), ("biblioteca_", "predio_projeto"),
+        ("laboratorio_", "predio_projeto"), ("demo_day_", "aceleradora"), ("mostra_", "aceleradora"),
+        ("favor_praca_", "praca_campus"), ("favor_orla_", "orla"), ("praia_", "orla"),
+        ("favor_aterro_", "aterro"), ("copa_aterro_", "aterro"), ("favor_mercado_", "mercado"), ("atelie_", "mercado"),
+        ("favor_cine_", "cineclube"), ("favor_galeria_", "galeria"), ("favor_academia_", "academia"), ("favor_pontes_", "pontes"))
     MAPA_COMO = {"onibus": _("{n} minutos de ônibus"), "metro": _("{n} minutos de metrô"),
                  "calcada": _("{n} minutos a pé"), "campus": _("{n} minutos a pé"),
                  "elevador": _("{n} minutos de elevador"), "escada": _("{n} minutos pela escada")}
 
+    def mapa_lugar_do_cenario(cenario):
+        """O lugar do mapa que o fundo mostra, ou None quando o fundo não diz."""
+        if cenario.startswith("cidade_"):
+            return CIDADE_PLANOS.get(cenario[7:], {}).get("lugar")
+        lugar = next((l for comeco, l in MAPA_CENARIOS if cenario.startswith(comeco)), None)
+        if lugar == "trabalho":
+            return CIDADE_TRABALHO[current_route()]
+        return lugar or next((l for l in MAPA_LUGARES if cenario.startswith(l + "_")), None)
+
     def mapa_lugar_atual():
-        """Fora do tempo livre só dá para saber casa ou trabalho, pelo cenário."""
-        if store.im_semana_atual:
-            return im_lugar_do_poi(store.im_local) or MAPA_CASA
-        if (renpy.get_attributes("bg") or ("",))[0].startswith("quarto"):
-            return MAPA_CASA
-        return MAPA_EMPRESA[current_route()]
+        """Onde a pessoa está: a sala do tempo livre ou o fundo da cena. None quando não dá para saber."""
+        lugar = im_lugar_do_poi(store.im_local) if store.im_semana_atual else None
+        return lugar or mapa_lugar_do_cenario((renpy.get_attributes("bg") or ("",))[0])
 
     def mapa_nome_curto(lid):
         return __(MAPA_LUGARES[lid].get("rotulo", MAPA_LUGARES[lid]["nome"])).split(" (")[0]
@@ -950,9 +971,14 @@ init python:
     def mapa_situacao():
         if store.im_semana_atual:
             return __("Você está livre até as {hora}.").format(hora=im_hora_texto(store.im_fim))
-        if mapa_lugar_atual() == MAPA_CASA:
+        lugar = mapa_lugar_atual()
+        if lugar is None:
+            return __("O mapa abre só para consulta.")
+        if lugar == MAPA_CASA:
             return __("Você está em casa. O mapa abre só para consulta.")
-        return __("Você está no trabalho. O mapa abre só para consulta.")
+        if lugar == CIDADE_TRABALHO[current_route()]:
+            return __("Você está no trabalho. O mapa abre só para consulta.")
+        return __("Você está em: {lugar}. O mapa abre só para consulta.").format(lugar=mapa_nome_curto(lugar))
 
     def mapa_quando_livre():
         if cel_rota() is None:
@@ -970,11 +996,15 @@ init python:
         for lg in est["lugares"].values():
             lg["quem"] = [p["nome"] for p in lg["pessoas"] if not p["longe"]] if store.im_semana_atual else []
             lg["pessoas"], lg["pista"] = [], None
+            # A leitura em voz diz o mesmo que o cartão do lugar.
+            lg["alt"] = " ".join(t for t in (lg["nome"] + ".", mapa_quem_texto(lg), mapa_caminho(lg["id"])[0]) if t)
         return est
 
     def mapa_caminho(lid):
-        """(texto, minutos) do lugar atual até lid."""
+        """(texto, minutos) do lugar atual até lid. Sem saber de onde se sai, não há trajeto."""
         aqui = mapa_lugar_atual()
+        if aqui is None:
+            return "", 0
         if aqui == lid:
             return __("Você está aqui."), 0
         minutos, meio = im_trajeto_lugares(aqui, lid) or (40, "onibus")
@@ -1021,7 +1051,8 @@ screen app_mapa(aparelho="celular"):
         use mapa_cheio(est, foco, aberto)
     else:
         $ voce = est["voce"]
-        $ px, py = est["lugares"][voce]["cx"]["x"], est["lugares"][voce]["cx"]["y"]
+        # Sem lugar conhecido, o recorte mostra o meio da cidade e não marca ninguém.
+        $ px, py = (est["lugares"][voce]["cx"]["x"], est["lugares"][voce]["cx"]["y"]) if voce else (960, 606)
         $ corte_x, corte_y = max(0, min(1920 - 612, px - 306)), max(0, min(1080 - 628, py - 380))
         use celular_moldura(cel_app_nome("mapa"), cel_cor(), sub=(__("tempo livre") if im_semana_atual else cel_dia_texto()), fundo="#fdfcf7"):
             fixed:
@@ -1030,18 +1061,20 @@ screen app_mapa(aparelho="celular"):
                     xysize (1920, 1080)
                     at Transform(crop=(corte_x, corte_y, 612, 628))
                     use im_mapa_camadas(dict(est, voce=None), None, voce, None, False)
-                frame:
-                    style "empty"
-                    background rw_placa(cel_cor())
-                    padding (18, 8)
-                    pos (max(150, min(462, px - corte_x)), max(8, py - corte_y - est["lugares"][voce]["cx"]["h"] - 60))
-                    xanchor 0.5
-                    text __("Você: {lugar}").format(lugar=mapa_nome_curto(voce)) style "cel_texto" size (27 if maior else 23) bold True id "mapa_voce"
+                if voce:
+                    frame:
+                        style "empty"
+                        background rw_placa(cel_cor())
+                        padding (18, 8)
+                        pos (max(150, min(462, px - corte_x)), max(8, py - corte_y - est["lugares"][voce]["cx"]["h"] - 60))
+                        xanchor 0.5
+                        text __("Você: {lugar}").format(lugar=mapa_nome_curto(voce)) style "cel_texto" size (27 if maior else 23) bold True id "mapa_voce"
             vbox:
                 pos (28, 646)
                 xsize 556
                 spacing 8
-                text mapa_nome_curto(voce) style "cel_escuro" size (32 if maior else 27) bold True
+                if voce:
+                    text mapa_nome_curto(voce) style "cel_escuro" size (32 if maior else 27) bold True
                 text mapa_situacao() style "cel_escuro" size (27 if maior else 23) id "mapa_situacao"
                 textbutton _("Abrir em tela cheia"):
                     style "cel_folha_principal"
@@ -1078,7 +1111,24 @@ screen mapa_cheio(est, foco, aberto):
             yalign 0.5
             text_size (28 if maior else 24)
             action SetScreenVariable("cheio", False)
-    $ lg = est["lugares"][aberto or est["voce"]]
+    $ lg = est["lugares"].get(aberto or est["voce"])
+    if lg:
+        use mapa_cheio_cartao(est, lg)
+    else:
+        frame:
+            style "mapa_cartao"
+            align (0.99, 0.97)
+            xsize 640
+            vbox:
+                spacing 12
+                text _("Escolha um lugar no mapa.") style "cel_escuro" size (34 if maior else 28) bold True
+                if not livre:
+                    text mapa_quando_livre() style "cel_escuro" size (30 if maior else 26)
+
+
+screen mapa_cheio_cartao(est, lg):
+    $ maior = texto_maior_ativo()
+    $ livre = bool(im_semana_atual)
     $ caminho, minutos = mapa_caminho(lg["id"])
     frame:
         style "mapa_cartao"
@@ -1090,7 +1140,8 @@ screen mapa_cheio(est, foco, aberto):
             text mapa_nome_curto(lg["id"]) style "cel_escuro" size (40 if maior else 34) bold True id "mapa_cartao_nome"
             if mapa_quem_texto(lg):
                 text mapa_quem_texto(lg) style "cel_escuro" size (30 if maior else 26)
-            text caminho style "cel_escuro" size (30 if maior else 26) bold livre id "mapa_cartao_caminho"
+            if caminho:
+                text caminho style "cel_escuro" size (30 if maior else 26) bold livre id "mapa_cartao_caminho"
             if not livre:
                 text mapa_quando_livre() style "cel_escuro" size (30 if maior else 26) bold True id "mapa_cartao_quando"
             elif minutos or lg["id"] != est["voce"]:
