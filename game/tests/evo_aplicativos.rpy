@@ -283,6 +283,7 @@ testsuite evo_aplicativos:
         assert "A planilha diz 400 e 50."
         screenshot rw_insp.cap("contas_notebook_erro", maior)
         click id "contas_B10"
+        pause 0.1
         click id "contas_cima"
         pause 0.1
         assert eval contas_cada(contas_folha("copia")) == "60" and contas_total(contas_folha("copia")) == 400
@@ -339,3 +340,53 @@ testsuite evo_aplicativos:
         run FileLoad("evo_contas", confirm=False)
         pause until eval contas_folha("copia")["ate"] == 6
         run FileDelete("evo_contas", confirm=False)
+
+    testcase portal_do_aluno:
+        parameter caso = [("celular", False), ("celular", True), ("notebook", False), ("notebook", True)]
+        $ rw_apl_onde, rw_apl_maior = caso
+        $ persistent.texto_maior = rw_apl_maior
+        $ momentos_vistos = []
+        $ rede_convite = None
+        $ rw_apl_semana(4)
+        $ rw_apl_app = ("portal", rw_apl_onde)
+        run Call("rw_apl_tela")
+        pause until screen "app_portal"
+        assert "Projeto e Sociedade"
+        click id "portal_aula_aberta"
+        pause 0.1
+        screenshot rw_insp.cap("portal_aulas_" + rw_apl_onde, rw_apl_maior)
+        # Antes do cartaz e do roubo, o portal não fala deles.
+        assert eval [a[0] for a in portal_avisos()] == ["prova"]
+        click id "portal_conferir"
+        pause 0.1
+        assert not "O cartaz do mural"
+        keysym "K_ESCAPE"
+        pause until not screen "app_portal"
+        $ momento_marcar("aviso")
+        $ rede_convite = "contado"
+        $ rw_apl_semana(8)
+        $ rw_apl_app = ("portal", rw_apl_onde)
+        run Call("rw_apl_tela")
+        pause until screen "app_portal"
+        assert "Senhas roubadas: troque a sua"
+        screenshot rw_insp.cap("portal_roubo_" + rw_apl_onde, rw_apl_maior)
+        click id "portal_conferir"
+        pause 0.1
+        assert "O cartaz do mural"
+        screenshot rw_insp.cap("portal_endereco_" + rw_apl_onde, rw_apl_maior)
+        click id "portal_pag_cadastro"
+        pause 0.1
+        screenshot rw_insp.cap("portal_cadastro_" + rw_apl_onde, rw_apl_maior)
+        click id "portal_pag_senha"
+        pause 0.1
+        click id "portal_trocar"
+        pause 0.1
+        click id "portal_senha_igual"
+        pause 0.1
+        assert eval portal_senha is None
+        screenshot rw_insp.cap("portal_senha_" + rw_apl_onde, rw_apl_maior)
+        click id "portal_senha_frase"
+        pause 0.1
+        assert eval portal_senha == "frase" and not portal_chave
+        keysym "K_ESCAPE"
+        pause until not screen "app_portal"
