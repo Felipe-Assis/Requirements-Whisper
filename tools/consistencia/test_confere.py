@@ -1,0 +1,88 @@
+"""py -3 -B -m unittest discover -s tools/consistencia"""
+import unittest
+
+import confere
+
+
+class ErrosPlantados(unittest.TestCase):
+    def comparar(self, codigo, certo, errado, arquivo="game/story/cena.rpy"):
+        self.assertEqual(list(confere.conferir(arquivo, certo)), [])
+        achados = list(confere.conferir(arquivo, errado))
+        self.assertEqual([c for i, c, mensagem in achados], [codigo], achados)
+        self.assertTrue(achados[0][0] > 0)
+
+    def test_nome(self):
+        self.comparar("nome", 'define NOME_ST_MOBILE = _("Davi")',
+                       'define NOME_ST_MOBILE = _("David")')
+
+    def test_pessoa_inexistente(self):
+        self.comparar("nome", '"[NOME_ST_MOBILE]"', '"[NOME_ST_MOBIL]"')
+
+    def test_chamado(self):
+        self.comparar("numero", '"48213 e 48303"', '"48216 e 48303"')
+
+    def test_produto_e_fala(self):
+        self.comparar("produto", '"GranaGo"', '"GranaGoo"')
+        self.comparar("nome", 'st_mobile "Oi"', 'st_moblie "Oi"')
+
+    def test_semana(self):
+        linha = '1: {"dia": _("Sexta"), "inicio": (15, 0), "bloco": 120}'
+        self.comparar("agenda", linha, linha.replace("Sexta", "Quinta"),
+                       "game/data/intermissoes_startup.rpy")
+
+    def test_recibo(self):
+        self.comparar("numero", '"AL-17 e AL-18"', '"AL-17 e AL-19"')
+
+    def test_valor(self):
+        linha = '{"id": "AL-18", "valor": 2000}'
+        self.comparar("valor", linha, linha.replace("2000", "4000"))
+
+    def test_prazo(self):
+        self.comparar("prazo", '"RN-07 / 72 h"', '"RN-07 / 73 h"')
+
+    def test_telefones(self):
+        self.comparar("telefones", '"212 inscrições no protótipo"', '"213 inscrições no protótipo"')
+
+    def test_agenda(self):
+        linha = '"agenda": {"mesa": ["st_mobile"],\n "cafe": ["st_mentora"]}'
+        self.comparar("presenca", linha, linha.replace("st_mentora", "st_mobile"))
+
+    def test_mensagem(self):
+        linha = 'show st_mobile neutral\nhide st_mobile\nst_mobile "(mensagem) Peraí."'
+        self.comparar("mensagem", linha, linha.replace("hide st_mobile\n", ""))
+        self.assertFalse(list(confere.conferir("cena.rpy", linha.replace("neutral", "portrait"))))
+
+    def test_hora(self):
+        self.comparar("hora", "$ set_time(19, 5)\nscene bg quarto_noite",
+                       "$ set_time(10, 5)\nscene bg quarto_noite")
+
+    def test_chuva(self):
+        cena = "$ set_time(20, 0)\nscene bg transito_noite"
+        self.comparar("chuva", cena.replace("transito", "quarto"), cena,
+                       "game/story/rota_startup/st_08_casa_sem2.rpy")
+
+    def test_mapa_e_letreiro(self):
+        self.comparar("lugar", '"orla": {"nome": _("Orla de Botafogo")}',
+                       '"orla": {"nome": _("Orla do Flamengo")}')
+        self.comparar("lugar", '"Vou à Praça das Palmeiras."', '"Vou à Praça das Mangueiras."')
+
+    def test_favor(self):
+        self.comparar("lugar", '"lugar": "orla"', '"lugar": "orla_errada"')
+
+    def test_arquivos(self):
+        for tipo, caminho in [("imagem", "images/characters/st_mobile/neutral.png"),
+                              ("som", "audio/effects/bus.ogg")]:
+            self.comparar(tipo, f'"{caminho}"', f'"{caminho}x.ogg"' if tipo == "som"
+                           else '"images/characters/st_mobile/inexistente.png"')
+        self.assertFalse(list(confere.conferir("ui.rpy", 'Frame(["gui/falta.png", "gui/frame.png"])')))
+
+    def test_referencias(self):
+        def erros(s):
+            return [c for i, c, msg in confere.conferir("cena.rpy", s, {"quarto"}, {"tema"})]
+        self.assertEqual(erros("scene bg quarto\nplay music tema"), [])
+        self.assertEqual(erros("scene bg errado\nplay music ausente"), ["imagem", "som"])
+
+    def test_saida(self):
+        tela = 'screen exemplo():\n    modal True\n    text "Detalhes"\n'
+        self.comparar("voltar", tela + '    textbutton "Voltar" action Return()\n', tela)
+        self.assertFalse(list(confere.conferir("ui.rpy", tela + '    use navegacao\n')))

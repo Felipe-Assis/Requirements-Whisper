@@ -74,7 +74,13 @@
     "aterro": {"nome": "Parque do Aterro", "bairro": "aterro", "predio": false, "fonte": "game/data/mapa_cidade.rpy:76"},
     "torre_vertice": {"nome": "Torre do Grupo Vértice", "bairro": "centro", "predio": true, "fonte": "game/data/mapa_cidade.rpy:79"},
     "aceleradora": {"nome": "Aceleradora Maré", "bairro": "cais_mare", "predio": true, "fonte": "game/data/mapa_cidade.rpy:82"},
-    "subestacao": {"nome": "Subestação Caju", "bairro": "caju", "predio": false, "fonte": "game/data/mapa_cidade.rpy:85"}
+    "subestacao": {"nome": "Subestação Caju", "bairro": "caju", "predio": false, "fonte": "game/data/mapa_cidade.rpy:85"},
+    "mercado": {"nome": "Mercado das Oficinas", "bairro": "botafogo", "predio": true, "fonte": "game/data/favores_mundo.rpy:95"},
+    "cineclube": {"nome": "Cineclube do Centro", "bairro": "centro", "predio": true, "fonte": "game/data/favores_mundo.rpy:97"},
+    "galeria": {"nome": "Galeria Estação", "bairro": "centro", "predio": true, "fonte": "game/data/favores_mundo.rpy:99"},
+    "academia": {"nome": "Academia Passo Livre", "bairro": "laranjeiras", "predio": true, "fonte": "game/data/favores_mundo.rpy:101"},
+    "pontes": {"nome": "Centro Comunitário Pontes", "bairro": "laranjeiras", "predio": true, "fonte": "game/data/favores_mundo.rpy:103"},
+    "casa_joice": {"nome": "Casa de Joice", "bairro": "laranjeiras", "predio": true, "fonte": "game/data/joice.rpy:36"}
   },
   "locais": {
     "saude": {
@@ -180,7 +186,12 @@
     "AL-18": {"nome": "Almoço C-071", "centavos": 2000, "fonte": "game/logic/oficina_trocado.rpy:13"},
     "LI-04": {"nome": "Livros", "centavos": 4000, "fonte": "game/logic/oficina_trocado.rpy:14"},
     "TR-09": {"nome": "Transporte", "centavos": 2000, "fonte": "game/logic/oficina_trocado.rpy:15"},
-    "AL-01": {"nome": "Almoço (beta)", "centavos": 2000, "fonte": "game/data/fases_startup.rpy:12"}
+    "AL-01": {"nome": "Almoço (beta)", "centavos": 2000, "fonte": "game/data/fases_startup.rpy:12"},
+    "CA-01": {"nome": "Café", "centavos": 500, "fonte": "game/data/fases_startup.rpy:8"},
+    "LA-01": {"nome": "Biscoito", "centavos": 700, "fonte": "game/data/fases_startup.rpy:9"},
+    "LA-02": {"nome": "Biscoito", "centavos": 700, "fonte": "game/data/fases_startup.rpy:10"},
+    "BA-01": {"nome": "Bandejão", "centavos": 450, "fonte": "game/data/fases_startup.rpy:13"},
+    "ON-01": {"nome": "Ônibus", "centavos": 430, "fonte": "game/data/fases_startup.rpy:14"}
   },
   "numeros": {
     "telefones": {"valor": 212, "fonte": "game/logic/mj_celular.rpy:235"},

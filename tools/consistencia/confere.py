@@ -1,0 +1,181 @@
+"""py -3 tools/consistencia/confere.py — lê só fontes locais, sai com 1 se houver achados."""
+import ast
+import json
+from pathlib import Path
+import re
+import textwrap
+import time
+
+RAIZ = Path(__file__).resolve().parents[2]
+GAME = RAIZ / "game"
+FATOS = json.loads((RAIZ / "docs/evolucao-2026-12-28/achados/implementacao/fatos.json")
+                   .read_text(encoding="utf-8"))
+PESSOAS = FATOS["pessoas"]
+LUGARES = FATOS["lugares"]
+IDS = FATOS["chamados"].keys() | FATOS["gastos"].keys()
+MIDIA = re.compile(r"""["']((?:images|gui|audio)/[\w .()/-]+\.(?:webp|png|jpg|svg|ogg|mp3|wav|opus))["']""")
+NOMES = re.compile(r'\[NOME_(\w+)\b')
+NUMEROS = re.compile(r'\b(?:48\d{3}|(?:AL|LI|TR|CA|LA|BA|ON)-\d+)\b')
+PRODUTOS = {p["nome"] for p in FATOS["produtos"].values()}
+LOCAL = re.compile(r'\b(?:Praça das|República das|Torre do Grupo|Parque do|Orla de|Mercado das|'
+                   r'Cineclube do|Academia Passo|Centro Comunitário) [A-ZÁÉÍÓÚÂÊÔÃÕÇ]\w+')
+SAIDAS = re.compile(r'\b(?:Return|Hide|Jump|ShowMenu|MainMenu|Quit)\(|\b(?:use|timer) '
+                    r'|action (?:[a-z_]\w*|Function\(\w*(?:fechar|voltar|sair))')
+
+
+def previsao():
+    # A mesma função pura usada pelo celular e pela suíte evo_tempo.
+    texto = (GAME / "data/tempo.rpy").read_text(encoding="utf-8")
+    dados, codigo = texto.split("init python:\n", 1)
+    ns = {"_": str}
+    exec(dados.replace("define ", "") + textwrap.dedent(codigo), ns)
+    return ns["rw_tempo"]
+
+
+tempo = previsao()
+
+
+def blocos(texto):
+    for m in re.finditer(r'^screen (\w+)[^\n]*:\n((?:[ \t].*(?:\n|$)|\n)*)', texto, re.M):
+        corpo = re.sub(r'(?m)^\s*#.*$', '', m[2])
+        if 'modal True' in corpo and not SAIDAS.search(corpo):
+            yield texto.count("\n", 0, m.start()) + 1, "voltar", f"{m[1]} sem saída explícita"
+    for m in re.finditer(r'"agenda":\s*(\{[^{}]*\})', texto):
+        try:
+            agenda = ast.literal_eval(m[1])
+        except (SyntaxError, ValueError):
+            continue
+        onde = {}
+        for sala, grupo in agenda.items():
+            for pessoa in grupo:
+                if onde.setdefault(pessoa, sala) != sala:
+                    yield texto.count("\n", 0, m.start()) + 1, "presenca", (
+                        f"{pessoa} em {onde[pessoa]} e {sala}")
+
+
+def conferir(arquivo, texto, fundos=(), sons=()):
+    yield from blocos(texto)
+    hora = None
+    presentes = set()
+    semana = re.search(r'_sem([1-8])\.rpy$', arquivo)
+    rota = next((r for r in FATOS["semanas"] if "rota_" + r in arquivo), "saude")
+    for i, linha in enumerate(texto.splitlines(), 1):
+        t = linha.strip()
+        if not t or t.startswith("#"):
+            continue
+        # Frame aceita uma lista de alternativas e usa a primeira que existe.
+        fallback = re.search(r'Frame\(\s*\[([^\]]+)\]', t)
+        if fallback and any((GAME / a).is_file() for a in MIDIA.findall(fallback[1])):
+            t = t.replace(fallback[0], "")
+        for caminho in MIDIA.findall(t):
+            if not (GAME / caminho).is_file():
+                yield i, "som" if caminho.startswith("audio/") else "imagem", caminho
+        m = re.match(r'play (?:music|sound) (\w+)(?:$| )', t)
+        if m and sons and m[1] not in sons:
+            yield i, "som", m[1]
+        for nome in NOMES.findall(t):
+            if nome.lower() not in PESSOAS and nome != "INSTITUTO_SAUDE":
+                yield i, "nome", nome
+        m = re.match(r'define NOME_(\w+)\s*=\s*_\("([^"]+)"', t)
+        if m and m[1].lower() in PESSOAS:
+            esperado = PESSOAS[m[1].lower()]["nome"]
+            if m[2] != esperado:
+                yield i, "nome", f"{m[2]} em vez de {esperado}"
+        m = re.match(r'((?:st|co|developer|doutora|saude_npc|favor|copa)_\w+) "', t)
+        if m and m[1] not in PESSOAS and m[1] != "favor_colega":
+            yield i, "nome", m[1]
+        for trecho in re.findall(r'"([^"]*)"', t):
+            for produto in re.findall(r'\b(?:Grana[A-Z]\w*|ByeBye\w+|Compas[so]\w*)\b', trecho):
+                if produto not in PRODUTOS:
+                    yield i, "produto", produto
+            for numero in NUMEROS.findall(trecho):
+                if numero not in IDS:
+                    yield i, "numero", numero
+            for lugar in LOCAL.findall(trecho):
+                if not any(lugar == v["nome"] for v in LUGARES.values()):
+                    yield i, "lugar", lugar
+        m = re.search(r'(?:"id": |id=)"([^"]+)".*?(?:"valor": |valor=)(\d+)', t)
+        if m and m[1] in FATOS["gastos"] and int(m[2]) != FATOS["gastos"][m[1]]["centavos"]:
+            yield i, "valor", f"{m[1]} com {m[2]} centavos"
+        m = re.search(r'RN-07.{0,80}?\b(\d+) (?:horas|h)\b', t)
+        if m and int(m[1]) != FATOS["numeros"]["RN-07"]["horas"]:
+            yield i, "prazo", m[0]
+        m = re.search(r'\b(\d+) (?:inscrições no protótipo|pessoas já deixaram o telefone|telefones)', t)
+        if not m and "st_16b_duas_noites" in arquivo:
+            m = re.search(r'\b(\d{3}) pessoas', t)
+        if m and int(m[1]) != FATOS["numeros"]["telefones"]["valor"]:
+            yield i, "telefones", m[0]
+        m = re.match(r'"(\w+)": \{"nome": _\("([^"]+)"', t)
+        if m and '"pos":' not in t and m[1] in LUGARES and m[2] != LUGARES[m[1]]["nome"]:
+            yield i, "lugar", f"{m[1]} aparece como {m[2]}"
+        for lugar in re.findall(r'"lugar": "(\w+)"', t):
+            if lugar not in LUGARES:
+                yield i, "lugar", lugar
+        m = re.match(r'([1-8]): \{"dia": _\("([^"]+)"\), "inicio": \((\d+), (\d+)\), "bloco": (\d+)', t)
+        if m and Path(arquivo).stem.startswith("intermissoes_"):
+            r = Path(arquivo).stem.removeprefix("intermissoes_")
+            if r in FATOS["semanas"]:
+                ref = FATOS["semanas"][r][int(m[1]) - 1]
+                if (m[2], f"{int(m[3]):02}:{int(m[4]):02}", int(m[5])) != (
+                        ref["dia"], ref["inicio"], ref["minutos"]):
+                    yield i, "agenda", f"{r}, semana {m[1]} mudou de dia, hora ou duração"
+
+        # Esquecer ao mudar de ramo ou chamar outra cena. Não combinar caminhos exclusivos.
+        if t.startswith(("label ", "if ", "elif ", "else:", "call ", "jump ", "return",
+                         "menu", "while ", "$ advance_minutes", "$ time_at_least")) or t.endswith(":"):
+            presentes.clear()
+            hora = None
+        m = re.match(r'\$ set_time\((\d+),\s*(\d+)\)', t)
+        if m:
+            hora = int(m[1])
+        if t.startswith("scene "):
+            presentes.clear()
+        m = re.match(r'scene bg (\w+)', t)
+        if m and fundos and m[1] not in fundos:
+            yield i, "imagem", "bg " + m[1]
+        if m and hora is not None:
+            ini, fim = FATOS["horario"]["dia"]
+            noite = hora < ini or hora >= fim
+            periodo = m[1].split("_")[-1]
+            if ((periodo == "noite" and not noite) or (periodo in ("manha", "tarde", "dia") and noite)
+                    or (periodo == "manha" and hora >= 13) or (periodo == "tarde" and hora < 11)):
+                yield i, "hora", f"{hora}h com {m[1]}"
+            if semana and m[1] == "transito_noite" and not tempo(rota, int(semana[1]), "livre", hora)["chove"]:
+                yield i, "chuva", f"semana {semana[1]}, tempo seco com {m[1]} pintado com chuva"
+        m = re.match(r'(show|hide) (\w+)\b', t)
+        if m and m[2] in PESSOAS:
+            if m[1] == "hide" or re.search(r'\b(?:portrait|retrato_remoto)\b', t):
+                presentes.discard(m[2])
+            else:
+                presentes.add(m[2])
+        m = re.match(r'(\w+) "\(mensagem\)', t) or re.search(
+            r'conversa_entregar\("(\w+)",\s*"[^"]+",\s*"\1"', t)
+        if m and m[1] in presentes:
+            yield i, "mensagem", f"{m[1]} também em cena"
+
+
+def main():
+    inicio = time.monotonic()
+    n = erros = 0
+    fontes = {}
+    for p in sorted(GAME.rglob("*.rpy")):
+        if {"tests", "tl", "saves", "cache"} & set(p.relative_to(GAME).parts):
+            continue
+        arq = p.relative_to(RAIZ).as_posix()
+        fontes[arq] = p.read_text(encoding="utf-8-sig")
+    tudo = "\n".join(fontes.values())
+    fundos = set(re.findall(r'^image bg (\w+)', tudo, re.M))
+    if 'renpy.image("bg laboratorio_" + _cn_luz + "_ativo"' in tudo:
+        fundos.update(("laboratorio_dia_ativo", "laboratorio_noite_ativo"))
+    sons = set(re.findall(r'^define (?:audio\.)?(\w+)', tudo, re.M))
+    for arq, texto in fontes.items():
+        n += 1
+        for linha, codigo, msg in conferir(arq, texto, fundos, sons):
+            erros += 1
+            print(f"{arq}:{linha} [{codigo}] {msg}")
+    print(f"{n} fontes, {erros} achados, {time.monotonic() - inicio:.2f} s")
+    return int(bool(erros))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
