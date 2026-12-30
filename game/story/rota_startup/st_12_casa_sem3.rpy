@@ -18,7 +18,7 @@ label st_12_casa_sem3:
         $ set_time(20, 30)
 
         play music music_streets_focused fadein 1.0
-        scene bg transito_noite
+        scene bg ponto_noite_onibus
         with (fade if im_animacoes_ligadas() else None)
 
         "{i}Sexta à noite. O ônibus anda devagar pela praia de Botafogo, e as luzes dos prédios tremem no vidro.{/i}"

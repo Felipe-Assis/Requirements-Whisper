@@ -8,7 +8,7 @@ label scene_9_retorno_casa_sem2:
     else:
         $ time_at_least(21, 0)
         play music music_streets_focused fadein 1.0
-        scene bg transito_noite
+        scene bg ponto_noite_onibus
         with (dissolve if im_animacoes_ligadas() else None)
 
         $ advance_minutes(35)

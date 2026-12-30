@@ -146,6 +146,12 @@ init python:
         if lugar in ("republica", "aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"):
             periodo = "noite" if time_period() == "noite" else ("manha" if lugar == "republica" else "dia")
             return "images/bg/%s_exterior_%s.png" % (lugar, periodo)
+        if lugar == "praca_campus" and "feira" in _favor_sala_bg_dia("favor_praca", store.im_semana_atual):
+            return None
+        if lugar in ("praca_campus", "orla"):
+            return "images/favores/bg/%s_%s.png" % (lugar.split("_")[0], time_period())
+        if lugar == "aterro":
+            return "images/bg/aterro_parque_%s.png" % ("dia" if time_period() == "manha" else time_period())
         base = {"predio_projeto": "empresa_exterior", "instituto": "fachada_instituto",
                 "torre_vertice": "torre_vertice_exterior", "casarao": "casarao_exterior"}.get(lugar)
         return "images/bg/%s_%s.png" % (base, time_period()) if base else None

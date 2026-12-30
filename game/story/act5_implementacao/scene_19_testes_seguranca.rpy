@@ -256,6 +256,7 @@ label scene_19_testes_seguranca:
             $ add_friendship_point("developer_security", 0.5)
             hide developer_security
 
+    $ rw_gesto("sol")
     "{i}No começo da tarde, a correção passa nos testes e segue para revisão.{/i}"
     $ energia_gastar(1, _("dia inteiro caçando bugs"))
 

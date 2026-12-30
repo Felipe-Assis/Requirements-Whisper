@@ -52,6 +52,7 @@ label co_18_implantacao_avaliacao:
     show co_legado thinking at corp_chega(985, 0.62)
     with dissolve
     $ corp_foco("co_legado", 1.10, t=2.4)
+    $ rw_gesto("bateu")
     co_legado "Backup que ninguém testou é só esperança. Ontem à tarde eu restaurei uma cópia, e bateu."
     show co_legado apoiado at corp_pos(985, 0.62)
     $ corp_foco("co_legado", 1.18, desfoque=4.0)
