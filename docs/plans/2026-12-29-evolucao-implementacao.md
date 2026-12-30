@@ -396,7 +396,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
 | Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
 | Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
-| 2A | em andamento, primeiro lote | | | |
+| 2A | peças comuns na main; Papo, Contatos e troca do botão em andamento | `b133a3d4`, junção `6e1659d9` | lint e seis suítes | revisão Astra da frente inteira |
 | 2B | em andamento, primeiro lote | | | |
 | 2C | a fazer | | | |
 | 2D | em andamento | | | |
