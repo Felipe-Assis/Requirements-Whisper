@@ -18,6 +18,7 @@ default co_farol_motivo = ""
 init python:
     import copy
 
+    CO_FAROL_LIMITE = 72 * 60
     CO_FAROL_RN07 = "Encerrado automaticamente após 72 h sem retorno do solicitante."
     CO_FAROL_PATCHES = (("tela", "Bloquear somente na tela"), ("atomico", "Validar e publicar só este chamado"), ("todos", "Aplicar a todos os chamados"))
     CO_FAROL_CASOS = (("normal", "Resolver com descrição"), ("vazio", "Resolver com espaços"), ("outro", "Conferir outro chamado"), ("rotina72", "Executar RN-07 / 72 h"))
@@ -38,11 +39,14 @@ init python:
         store.co_farol_iniciado = True
         return True
 
-    def co_farol_executar(registros, chamado_id, descricao, patch, rotina=False):
+    def co_farol_minutos(registro):
+        return registro.get("minutos_sem_retorno", registro.get("horas_sem_retorno", 0) * 60)
+
+    def co_farol_executar(registros, chamado_id, descricao, patch, rotina=False, limite=CO_FAROL_LIMITE):
         alterados = copy.deepcopy(registros)
         if chamado_id not in registros or patch not in ("tela", "atomico", "todos"):
             return alterados, "recusado"
-        if rotina and patch == "atomico" and (registros[chamado_id].get("tipo") != "reset_senha" or registros[chamado_id].get("horas_sem_retorno", 0) < 72):
+        if rotina and patch == "atomico" and (registros[chamado_id].get("tipo") != "reset_senha" or co_farol_minutos(registros[chamado_id]) < limite):
             return alterados, "recusado"
         texto = CO_FAROL_RN07 if rotina and patch == "atomico" else descricao
         if patch == "atomico" and (not isinstance(texto, str) or not texto.strip()):
@@ -253,4 +257,5 @@ init python:
         linhas.append(resumo["pendencia"])
         for evento in resumo["historico"]:
             linhas.append(evento["autor"] + ": " + evento["evento"] + (" Motivo: " + evento["motivo"] if "motivo" in evento else ""))
+        linhas += co_limite_linhas()
         return "\n".join(linhas)
