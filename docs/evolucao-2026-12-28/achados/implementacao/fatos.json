@@ -172,8 +172,8 @@
     {"semana": 8, "graus": 24, "icone": "lua", "previsao": "Céu limpo", "fonte": "game/data/tempo.rpy:16"}
   ],
   "horario": {
-    "calendario": {"meses": ["janeiro", "fevereiro"], "cidade": "Rio de Janeiro", "fonte": "Orca msg_4a74cf2c1068, coordenação, 2026-12-30", "indicios": ["game/story/intermissoes/corporativo/s05.rpy:181", "game/story/intermissoes/corporativo/s08.rpy:147", "game/story/rota_startup/st_18_lancamento.rpy:117", "game/data/tempo.rpy:9"]},
-    "ceu": {"inicio_tarde_dourada": "17:30", "inicio_anoitecer": "18:45", "inicio_noite": "19:05", "fonte": "Orca msg_4a74cf2c1068, coordenação, 2026-12-30"},
+    "calendario": {"meses": ["janeiro", "fevereiro"], "cidade": "Rio de Janeiro", "fonte": "98888ca3:docs/evolucao-2026-12-28/achados/implementacao/consistencia.md:40", "indicios": ["game/story/intermissoes/corporativo/s05.rpy:181", "game/story/intermissoes/corporativo/s08.rpy:147", "game/story/rota_startup/st_18_lancamento.rpy:117", "game/data/tempo.rpy:9"]},
+    "ceu": {"inicio_tarde_dourada": "17:30", "inicio_anoitecer": "18:45", "fim_anoitecer": "19:05", "fonte": "98888ca3:docs/evolucao-2026-12-28/achados/implementacao/consistencia.md:44-47"},
     "dia": [
       6,
       18
@@ -236,7 +236,7 @@
       "horas": 72, "fonte": "game/logic/oficina_farol.rpy:21",
       "execucao": "A cada hora cheia", "quando": "game/story/rota_corporativo/co_ensaio.rpy:289",
       "registro": "Grava o instante em que as 72 h se completaram, no fuso de Brasília, com autor sistema.",
-      "fontes": ["game/story/rota_corporativo/co_04_preparacao.rpy:130", "game/story/rota_corporativo/co_ensaio.rpy:341", "game/story/rota_corporativo/co_ensaio.rpy:344", "game/story/rota_corporativo/co_16_codificacao.rpy:91", "game/story/rota_corporativo/co_16_codificacao.rpy:118", "Orca msg_56e4de19545d, coordenação, 2026-12-30"]
+      "fontes": ["game/story/rota_corporativo/co_04_preparacao.rpy:130", "game/story/rota_corporativo/co_ensaio.rpy:341", "game/story/rota_corporativo/co_ensaio.rpy:344", "game/story/rota_corporativo/co_16_codificacao.rpy:91", "game/story/rota_corporativo/co_16_codificacao.rpy:118", "1d617f9a:docs/evolucao-2026-12-28/achados/implementacao/encaixes.md:54"]
     },
     "scripts de reversão": {"autor": "Jorge", "quantidade": 2, "fonte": "game/story/rota_corporativo/co_ensaio.rpy:262"},
     "bloqueio de descrição vazia": {"semana": 6, "dia": "Segunda", "fonte": "game/story/rota_corporativo/co_16_codificacao.rpy:16", "regra": "game/story/rota_corporativo/co_16_codificacao.rpy:118"},

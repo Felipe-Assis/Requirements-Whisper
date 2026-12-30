@@ -46,14 +46,14 @@ def minutos(hhmm):
     return int(h) * 60 + int(m)
 
 
-CEU = {k: minutos(v) for k, v in FATOS["horario"]["ceu"].items() if k.startswith("inicio_")}
+CEU = {k: minutos(v) for k, v in FATOS["horario"]["ceu"].items() if k != "fonte"}
 
 
 def ceu_incompativel(fundo, instante):
     if "poente" in fundo.split("_"):
         return not CEU["inicio_tarde_dourada"] <= instante < CEU["inicio_anoitecer"]
     if "noite" in fundo.split("_"):
-        return FATOS["horario"]["dia"][0] * 60 <= instante < CEU["inicio_noite"]
+        return FATOS["horario"]["dia"][0] * 60 <= instante <= CEU["fim_anoitecer"]
     return False
 
 
@@ -177,7 +177,7 @@ def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
             yield i, "imagem", "bg " + m[1]
         if m and instante is not None:
             hora, minuto = divmod(instante, 60)
-            noite = hora < FATOS["horario"]["dia"][0] or instante >= CEU["inicio_noite"]
+            noite = hora < FATOS["horario"]["dia"][0] or instante > CEU["fim_anoitecer"]
             local, _, periodo = m[1].rpartition("_")
             luz = FATOS["horario"]["luz"]
             # O roteiro pode usar tarde desde o meio-dia (time_period).

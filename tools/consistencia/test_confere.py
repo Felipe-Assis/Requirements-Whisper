@@ -61,7 +61,7 @@ class ErrosPlantados(unittest.TestCase):
         self.assertFalse(list(confere.conferir("cena.rpy", linha.replace("neutral", "portrait"))))
 
     def test_hora(self):
-        self.comparar("hora", "$ set_time(19, 5)\nscene bg quarto_noite",
+        self.comparar("hora", "$ set_time(19, 10)\nscene bg quarto_noite",
                        "$ set_time(10, 5)\nscene bg quarto_noite")
 
     def test_luz_coworking(self):
@@ -71,7 +71,7 @@ class ErrosPlantados(unittest.TestCase):
                        "$ set_time(11, 59)\nscene bg startup_coworking_tarde")
 
     def test_ceu_de_verao(self):
-        noite = "$ set_time(18, 25)\n$ advance_minutes(40)\nscene bg startup_terraco_noite"
+        noite = "$ set_time(18, 26)\n$ advance_minutes(40)\nscene bg startup_terraco_noite"
         self.comparar("hora", noite, noite.replace("40", "39"))
         self.assertFalse(list(confere.conferir("cena.rpy", noite.replace("40", "duracao"))))
         poente = "$ set_time(17, 30)\nscene bg compasso_escritorio_janela_poente"
