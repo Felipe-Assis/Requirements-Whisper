@@ -14,7 +14,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Cabeçalho "Consentimento" (depois do Encaixe).** `st_vidro_coluna` em `planos_startup.rpy`: título branco cortado.
 - [ ] **Emotes (1F, depois da 1C e do Encaixe).** Rodar [aplicar.py](entregas/1f/aplicar.py) com o [mapa](entregas/1f/mapa.json), somar as trocas da revisão e aplicar os [ajustes de testes](entregas/1f/encaixe-testes.patch). Em `chat_screen.rpy`, `CHAT_EMOTES_ROTEIRO`: `developer_requirements` reticencias, `st_mentora` gota, `st_mobile` exclamacao.
 - [ ] **Luz (1E, depois do Encaixe).** Conferir âncoras se pose ou escala mudou em `planos_startup`, `cenarios_g1` e `evolucao25d_g3`.
-- [ ] **Sons (1G, depois da escuta do dono).** [Encaixes](entregas/1g/encaixes.patch) e [17 pares](entregas/1g/pares.json). Conciliar com a 1C e com `jogos_ludicos.rpy`. Teclado: escolher a confirmação A ou B. Suspiros: ouvir o chiado; Malu usa a outra gravação.
+- [ ] **Sombra (1E, aprovada em 30/12).** Ligar em todas as cenas com pés à mostra, depois que o Encaixe fechar poses e escalas.
+- [ ] **Sons (1G, aprovados em 30/12).** Arquivos e telas entram pela branch da 1G. A 1C aplica o trecho das cenas do [patch](entregas/1g/encaixes.patch), com a vibração em `1.0` (opção C) no lugar de `.708` e a confirmação A.
 - [ ] **Pausa do incidente (1A, 1B e 1C).** Falta parar respiração e piscada em `co_16b_incidente.rpy`. Os avisos do canto ainda aparecem na pausa.
 - [ ] **Palavra tocável de J10 (1B entrega, 1C usa).**
 - [ ] **Bancadas de `co_16` (1D).** Já estão no fluxo; falta ligar as imagens.
@@ -22,7 +23,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Aplicativos (2A, 2B, 2D, 2E e 2F).** Combinado: cada um é uma screen `app_<id>` com parâmetro opcional `aparelho`. As telas iniciais só mostram o que já existe. Conferir ao juntar.
 - [ ] **Estilos (1B para 1D, 2A, 2B, 2D e 2E).** `ui/styles/produtos.rpy`, `icones.rpy` e `gui/icones/` vêm da 1B. As outras seguem os nomes e só ligam depois da junção.
 - [ ] **Papel do GranaGo (1G e 1D).** O commit `7f14f04d` entra pela branch da 1D; não aplicar duas vezes.
-- [ ] **Objetos pequenos (1H, depois do voto).** PNGs e posições em `provas/1h`; ligar só no trecho escolhido, na camada `frente`. A faixa da feira está sem letras: conferir se a cena deveria pôr o texto.
+- [ ] **Objetos pequenos (1H, aprovados em 30/12).** Quatro cenas e outras parecidas. A 1H entrega arte, peça e patch das cenas; a 1C ou a coordenação aplica depois da junção. A faixa da feira está sem letras: conferir se a cena deveria pôr o texto.
 
 - [ ] **Pausa dramática (1B, para a 1A).** Em `movimento_ambientes.rpy`, somar a `RW_MOVIMENTO_TELAS`: `chat_with_backend`, `escrita_input`, `escrita_revisao`, `escrita_exemplo`, `planejamento_quadro`, `aprendizagem_oficina_orientacao` e `glossario_termo`. Em `rostos_vivos.rpy`, `trocas()` devolve `[], None` com `rw_pausa`. Em `hud_faixa.rpy`, `hud_avisos_esperam()` também segura os avisos com `rw_pausa`.
 - [ ] **Pausa do incidente (1B, para a 1C).** `$ rw_pausa_comeca()` antes da fala e `$ rw_pausa_termina()` depois, em `co_16b_incidente.rpy`, com as pessoas já em cena.
@@ -75,7 +76,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 ## Espera o dono
 
-- [ ] Votos da [página curta](../../para-aprovar-2.html), aberta em 30/12: sombra, objetos pequenos, sons e suspiros.
+- [x] Votos da [página curta](../../para-aprovar-2.html): respondidos em 30/12, ver [votos](../../votos.md).
 - [ ] Estudos de letra do nome dos lugares (1I), só para ele ver.
 - [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
 - [ ] Vozes: gravação parada a pedido dele. Faltam p4 em parte, p5, p6, pj e refazer jo2, jo4 e tn4. Só retomar se ele pedir.

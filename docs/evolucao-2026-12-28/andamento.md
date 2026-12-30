@@ -53,8 +53,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Sendo feito | três estudos no jogo; encaixe com 1A e 1C |
 | P01 | Luz do lugar no personagem | Sendo feito | ajuste da pele nos servidores e da troca de cena, pedido pela revisão |
-| P02 | Sombra projetada | Espera o dono | [página para votar](para-aprovar-2.html); retoque da silhueta em andamento |
-| P03 | Objetos pequenos na aproximação | Espera o dono | [página para votar](para-aprovar-2.html) |
+| P02 | Sombra projetada | Sendo feito | aprovada; retoque da silhueta e ligação nas cenas |
+| P03 | Objetos pequenos na aproximação | Sendo feito | aprovados nas quatro cenas; procurar outras parecidas |
 | P05 | Emotes sem rosto | Em revisão | aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Sendo feito | revisão |
 
@@ -107,7 +107,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| P07, P08 | Sons e suspiros | Espera o dono | [página para votar](para-aprovar-2.html) |
+| P07, P08 | Sons e suspiros | Sendo feito | aprovados; entrando no jogo |
 | V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
 | V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |

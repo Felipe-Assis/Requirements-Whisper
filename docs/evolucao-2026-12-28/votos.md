@@ -445,3 +445,16 @@ Ao ver a janela de teste da chegada ao prédio da equipe: “Estou vendo a entra
 “Ao chegar pela primeira vez em um predio, deveria ter um letreiro que aparece no topo do cenario com o titulo daquele lugar (e.g., "Predio XYZ"), com uma fonte mais bonita e adequada ao jogo, no mesmo padrao q tem em outros jogos, tipo Zelda, etc”.
 
 **Como a coordenação leu.** Na primeira visita de cada partida, o nome surge no alto enquanto a câmera entra, fica uns segundos e some sozinho. Nas outras visitas não aparece. A referência é o costume dos jogos de aventura, sem copiar letra nem desenho de nenhum.
+
+## Página curta de aprovação, 30/12/2026
+
+Respostas à página [para-aprovar-2.html](para-aprovar-2.html):
+
+> - Sombra no chão: Usar a recomendada em cada cena. Eu gostei bastante.
+> - Onde usar?: Startup, Feira, Festa surpresa, Café da Torre. Gostei da direção utilizadas nessas cenas. se encontrar outras em que isso faz sentido, pode implementar também.
+> - Vibração: C
+> - Confirmação da candidatura: A, mensagem enviada
+> - Quais podem entrar?: Reunião, Foto, Cordão de luz
+> - Em qual suspiro dá para ouvir chiado?: sem resposta. Da pra ouvir um chiado bem leve mas nao é problema
+
+**Como a coordenação leu.** Sombra forte onde o sol ou o poste marcam o chão, suave onde a luz se espalha. Vale para todas as cenas em que os pés aparecem. Objetos pequenos nas quatro cenas e em outras parecidas, com a mesma medida: um detalhe por cena, só enquanto a câmera anda. Os cinco suspiros entram como estão.
