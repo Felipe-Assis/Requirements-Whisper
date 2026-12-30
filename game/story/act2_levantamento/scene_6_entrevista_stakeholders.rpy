@@ -25,11 +25,11 @@ label scene_6_entrevista_stakeholders:
     show doutora_2 mesa neutral at cafe_lugar
     with corte_de_plano
 
-    developer_requirements "Doutoras, quero apresentar [player_name], que acabou de entrar na nossa equipe de desenvolvimento. Hoje a ideia é ouvir vocês."
+    developer_requirements "Doutoras, [player_name] acabou de entrar na nossa equipe de desenvolvimento. Hoje a gente veio mais pra ouvir vocês."
     $ advance_minutes(2)
 
-    doutora_1 "Prazer, [player_name]. Espero que estejam prontos para ouvir, porque já passamos por muitos sistemas problemáticos..."
-    doutora_2 "Se servir café eu fico mais calma, viu? (risos) Mas falando sério, a rotina aqui é puxada. Precisamos de algo que ajude de verdade."
+    doutora_1 "Prazer! Olha, se preparem para ouvir, porque a gente já passou por muito sistema problemático aqui..." id scene_6_entrevista_stakeholders_82d7e283
+    doutora_2 "Se tiver café eu fico mais calma, viu? (risos) Mas, falando sério, a rotina aqui é puxada. A gente precisa de alguma coisa que ajude de verdade."
     $ advance_minutes(2)
 
     "{i}Você abre o notebook com o roteiro da entrevista e o formulário de história clínica. É sua chance de ouvir com atenção e entender o que elas precisam.{/i}"
@@ -40,14 +40,14 @@ label scene_6_entrevista_stakeholders:
         "Pergunto quais funções elas gostariam de ter no sistema novo.":
             $ decisao("saude_d6_abertura", False)
             show developer_requirements entrevista thinking
-            developer_requirements "(baixinho) Uma lista de funções ajuda, mas cada pedido chega sem o motivo. Sem saber o problema por trás, a gente pode construir a função errada."
+            developer_requirements "(baixinho) Elas até vão dar a lista, mas a gente fica sem saber que problema tem por trás de cada pedido. Aí corre o risco de construir a função errada."
         "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento." (ajuda=True, orientacao=_("Um episódio recente mostra quem foi afetado, o que aconteceu e o prejuízo no atendimento. Isso revela a necessidade antes de sugerir funções ou telas.")):
             if decisao("saude_d6_abertura", True):
                 $ add_friendship_point("doutora_2", 1)
         "Pergunto se preferem um sistema com uma tela só ou com várias abas.":
             $ decisao("saude_d6_abertura", False)
             show developer_requirements entrevista thinking
-            developer_requirements "(baixinho) Essa pergunta já traz a solução pronta. Elas podem escolher uma das opções sem contar o que realmente atrapalha."
+            developer_requirements "(baixinho) Essa pergunta já leva a solução pronta. Elas escolhem uma das duas, e a gente continua sem saber o que atrapalha de verdade."
 
     if not decisao_adequada("saude_d6_abertura"):
         menu (tipo="trabalho", questao="saude_d6_abertura"):
@@ -97,24 +97,24 @@ label scene_6_entrevista_stakeholders:
     show doutora_1 mesa thinking
     show developer_requirements entrevista enthusiastic
     if decisao_adequada("saude_d6_abertura"):
-        developer_requirements "Viu como um caso real rende? Já sabemos quem sofre, o que acontece e o que se perde."
+        developer_requirements "Viu só como um caso rende? A gente já sabe com quem acontece, o que acontece e o que se perde."
     else:
-        developer_requirements "Agora sim. Com um caso real, sabemos quem sofre, o que acontece e o que se perde."
+        developer_requirements "Agora sim! Com um caso de verdade, a gente já sabe com quem acontece, o que acontece e o que se perde."
     "{i}Você anota: salvar automaticamente durante o preenchimento, mostrar os campos obrigatórios antes de salvar, registrar quem alterou cada dado e quando.{/i}"
 
     "{i}Você aproveita e pede que contem também como é um dia comum.{/i}"
     show doutora_2 mesa neutral
-    doutora_2 "Começo cadastrando quem chega. Às vezes a pessoa já veio e eu digito tudo de novo. Nome, data de nascimento, tudo."
-    doutora_2 "Depois registro evoluções, incluo exames, confiro pendências e acompanho as tentativas de parar de fumar."
+    doutora_2 "Eu começo cadastrando quem chega. Às vezes a pessoa já veio antes e eu tenho que digitar tudo de novo: nome, data de nascimento, tudo."
+    doutora_2 "Aí vou registrando a evolução, coloco os exames, vejo o que ficou pendente... E acompanho as tentativas de parar de fumar."
     show doutora_1 mesa neutral
-    doutora_1 "Eu uso os relatórios clínicos nas reuniões com a diretoria e nas pesquisas. Preciso de filtros por estágio motivacional e por carga tabágica, e de exportar em PDF ou Excel. Hoje, exportar é um sofrimento."
+    doutora_1 "Já eu uso mais os relatórios clínicos, nas reuniões com a diretoria e nas pesquisas. Preciso filtrar por estágio motivacional e por carga tabágica, e exportar em PDF ou Excel. Hoje, para exportar, é um sofrimento."
     $ advance_minutes(5)
 
     "{i}Enquanto vocês conversam, as doutoras trocam opiniões sobre o que é mais urgente no sistema.{/i}"
-    doutora_1 "[NOME_DOUTORA_2], você acha mesmo que notificações são prioridade? Para mim, relatórios e painéis vêm primeiro, por causa dos indicadores e da prestação de contas."
-    doutora_2 "Relatórios são importantes, doutora, mas sem avisos eu deixo passar coisa urgente no plantão! Preciso saber rápido de exames, retornos e situações de risco."
+    doutora_1 "Mas, [NOME_DOUTORA_2], você acha mesmo que notificação é prioridade? Para mim, relatório e painel vêm primeiro. Sem os indicadores, como é que eu presto contas?"
+    doutora_2 "Relatório é importante, doutora, eu sei. Mas sem aviso eu deixo passar coisa urgente no plantão! Exame, retorno, situação de risco, isso eu preciso saber rápido."
     show developer_requirements entrevista thinking
-    developer_requirements "Parece que precisamos atender bem os dois lados. O que você acha, [player_name]?"
+    developer_requirements "Pelo visto a gente vai ter que dar conta dos dois lados. O que você acha?"
 
     menu (tipo="negociacao"):
         "Sua opinião pode influenciar o foco dos requisitos."
@@ -125,29 +125,29 @@ label scene_6_entrevista_stakeholders:
             developer_requirements "Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria."
         "Concordo com a [NOME_DOUTORA_1], relatórios bem feitos são essenciais.":
             $ add_friendship_point("doutora_1", 1)
-            doutora_1 "Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas."
-            doutora_2 "Só não me deixe de fora, hein? Preciso dos avisos de rotina!"
+            doutora_1 "Finalmente alguém me entende! Sem indicador clínico e sem relatório que eu possa personalizar, o sistema perde o sentido para mim. Eu tenho que prestar contas e publicar pesquisa." id scene_6_entrevista_stakeholders_98166f72
+            doutora_2 "Só não me deixa de fora, hein? Eu preciso dos avisos de rotina!" id scene_6_entrevista_stakeholders_e1520e86
         "Concordo com a [NOME_DOUTORA_2], notificações são urgentes para o dia a dia.":
             $ add_friendship_point("doutora_2", 1)
-            doutora_2 "Obrigada! Sem avisos a rotina não funciona — esqueço retornos e exames pendentes."
-            doutora_1 "Mas preciso dos relatórios para validar dados, principalmente nas pesquisas."
+            doutora_2 "Obrigada! Sem aviso a rotina não anda. Eu esqueço retorno, esqueço exame pendente..." id scene_6_entrevista_stakeholders_7868c7d4
+            doutora_1 "Tudo bem, mas eu continuo precisando dos relatórios para validar os dados. Principalmente nas pesquisas." id scene_6_entrevista_stakeholders_397d37e4
 
     $ advance_minutes(4)
 
     # SEGUNDA RODADA: esclarecer uma palavra ambígua.
     "{i}Você retoma o cadastro com a [NOME_DOUTORA_2].{/i}"
-    doutora_2 "No fim das contas, o que eu queria mesmo é um cadastro mais prático."
+    doutora_2 "No fim das contas, o que eu queria mesmo era um cadastro mais prático, sabe?"
 
     menu (tipo="trabalho", questao="saude_d6_ambiguidade"):
         "O que fazer com a palavra \"prático\"?"
         "Anoto \"o cadastro deve ser prático\" e deixo a equipe decidir o que isso quer dizer.":
             $ decisao("saude_d6_ambiguidade", False)
             show developer_requirements entrevista thinking
-            developer_requirements "(baixinho) Cada pessoa da equipe vai entender \"prático\" de um jeito, e a doutora de outro. Melhor descobrir agora o que ela espera."
+            developer_requirements "(baixinho) Se a gente anota só \"prático\", cada um da equipe entende de um jeito, e a doutora, de outro. Melhor descobrir agora o que ela espera."
         "Sugiro um cadastro mais moderno, com menos campos na tela.":
             $ decisao("saude_d6_ambiguidade", False)
             show developer_requirements entrevista thinking
-            developer_requirements "(baixinho) Isso já é uma solução, e pode cortar campos que o atendimento exige. E \"moderno\" é tão vago quanto \"prático\"."
+            developer_requirements "(baixinho) Assim a gente já tá dando a solução, e pode cortar campo que o atendimento exige. E \"moderno\" é tão vago quanto \"prático\"."
         "Pergunto o que ela precisa conseguir fazer no cadastro que hoje não consegue." (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
             $ decisao("saude_d6_ambiguidade", True)
 
@@ -157,10 +157,10 @@ label scene_6_entrevista_stakeholders:
             "Doutora, o que mais toma seu tempo no cadastro hoje? O que precisaria mudar?" (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
                 pass
 
-    doutora_2 "Digitar de novo o que o sistema já tem das visitas anteriores. O endereço podia completar pelo CEP. E quero ver os campos obrigatórios marcados antes de clicar em salvar, não depois."
-    doutora_1 "E o sistema avisar quando o CPF já estiver cadastrado. Hoje temos paciente duplicado, com o histórico dividido em duas fichas."
+    doutora_2 "Eu queria parar de digitar de novo o que o sistema já tem das outras visitas. O endereço podia vir pelo CEP. E os campos obrigatórios eu quero ver marcados antes de clicar em salvar, não depois!"
+    doutora_1 "E o sistema tinha que avisar quando o CPF já está cadastrado. Hoje tem paciente duplicado, com o histórico dividido em duas fichas."
     show developer_requirements entrevista positive
-    developer_requirements "Agora \"prático\" virou coisas que dá para conferir: dados reaproveitados, endereço pelo CEP, obrigatórios visíveis e aviso de CPF duplicado."
+    developer_requirements "Pronto, agora \"prático\" virou coisa que dá pra conferir: aproveitar os dados que já existem, puxar o endereço pelo CEP, mostrar os campos obrigatórios e avisar do CPF duplicado."
     $ advance_minutes(4)
 
     "{i}Você consulta o questionário clínico para aproveitar o tempo que resta.{/i}"
@@ -168,22 +168,22 @@ label scene_6_entrevista_stakeholders:
     menu (tipo="trabalho"):
         "O que mais você quer entender?"
         "Como lidam com histórico de saúde, comorbidades e psiquiatria?":
-            doutora_1 "É difícil manter tudo atualizado. O sistema podia sugerir o preenchimento com base nas consultas passadas e aceitar exames digitalizados. A parte de comorbidades psiquiátricas e das escalas HAD e AUDIT ainda é muito manual."
-            doutora_2 "Muita coisa ainda é anotada no papel e depois preciso digitar. Seria ótimo anexar arquivos e ver a data da última atualização do histórico."
+            doutora_1 "É difícil manter tudo em dia. O sistema podia sugerir o preenchimento com base nas consultas passadas, e aceitar exame digitalizado. E a parte das comorbidades psiquiátricas, das escalas HAD e AUDIT, ainda é quase toda na mão."
+            doutora_2 "É, muita coisa a gente ainda anota no papel, e depois eu tenho que digitar. Ia ser ótimo poder anexar arquivo e ver a data da última atualização do histórico."
         "Sobre uso de outras substâncias, álcool e tabagismo: algum ponto crítico?":
-            doutora_2 "Preciso de alertas para pacientes em risco por uso de álcool ou outras drogas, com campos para frequência, quantidade e tentativas de parar."
-            doutora_1 "Seria útil um gráfico da evolução do consumo, para ver quem está conseguindo reduzir ou parou de fumar."
+            doutora_2 "Tem, sim. Eu preciso de um alerta quando o paciente tá em risco por álcool ou outras drogas. E de campo pra anotar a frequência, a quantidade e as tentativas de parar."
+            doutora_1 "E para mim seria útil um gráfico da evolução do consumo, para ver quem está conseguindo reduzir e quem já parou de fumar."
 
     $ advance_minutes(8)
 
     "{i}Você faz perguntas finais sobre escalas automáticas (HAD, AUDIT, Fagerström), integração com o app, backups e acompanhamento dos pacientes ao longo do tempo.{/i}"
-    doutora_2 "A escala HAD é essencial para o acompanhamento. Se puder ser aplicada e calculada direto no sistema, economiza muito tempo!"
-    doutora_1 "O cálculo automático da carga tabágica também é prioridade. E queria integração com o Adeus Cigarro, um app que muitos pacientes já usam, para puxar os dados de recaídas e consumo."
-    doutora_2 "E backup frequente, porque ninguém merece perder tudo no meio do plantão de novo!"
-    doutora_1 "No acompanhamento, um painel mostrando a evolução dos principais indicadores de cada paciente facilitaria muito."
+    doutora_2 "A escala HAD é essencial no acompanhamento. Se desse pra aplicar e já calcular direto no sistema, ia economizar um tempão!"
+    doutora_1 "O cálculo da carga tabágica também é prioridade, tinha que ser automático. Outra coisa: muito paciente já usa um app, o Adeus Cigarro. Eu queria uma integração, para puxar os dados de recaída e de consumo."
+    doutora_2 "E backup frequente, pelo amor de Deus! Perder tudo no meio do plantão de novo, ninguém merece."
+    doutora_1 "E, no acompanhamento, um painel com a evolução dos principais indicadores de cada paciente. Isso ia facilitar muito."
 
     show developer_requirements entrevista enthusiastic
-    developer_requirements "Muito bom, [player_name]. Saímos daqui com casos reais, não só com uma lista de desejos. Agora é organizar tudo para a próxima etapa."
+    developer_requirements "Muito bom! A gente podia ter saído daqui só com uma lista de pedidos, e saiu com casos de verdade. Agora é organizar isso tudo pra próxima etapa."
     $ advance_minutes(5)
 
     hide doutora_1
@@ -192,9 +192,9 @@ label scene_6_entrevista_stakeholders:
     show doutora_2 neutral at right_zoom
     with corte_com_gente
     "{i}Ao final, as doutoras se levantam e pegam o celular.{/i}"
-    doutora_1 "Se surgir qualquer dúvida, pode me chamar pelo app, viu? Prefiro resolver as coisas direto com quem está na linha de frente do sistema."
+    doutora_1 "Qualquer dúvida, me chama pelo app. Prefiro resolver direto com quem está fazendo o sistema." id scene_6_entrevista_stakeholders_1bc1ceab
     show doutora_2 positive
-    doutora_2 "Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)"
+    doutora_2 "Pode contar comigo também, viu? Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)"
     $ add_contact("doutora_1")
     $ add_contact("doutora_2")
     hide developer_requirements

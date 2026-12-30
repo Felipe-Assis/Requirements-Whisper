@@ -108,14 +108,14 @@ label scene_17_tarde_estudos_tecnicos:
         "Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software.":
             show developer_quality positive at sa_lugar(right_zoom)
             developer_quality "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade."
-            developer_quality "Se quiser, tenho um template de checklist para revisar requisitos e código. Vou te enviar por e-mail!"
+            developer_quality "Ah, eu tenho um modelo de checklist pra revisar requisito e código. Vou te mandar por e-mail!" id scene_17_tarde_estudos_tecnicos_c4cf07e1
             $ add_friendship_point("developer_quality", 1)
             $ inventario.append("checklist_qualidade")
             hide developer_quality
         "Prefiro consultar [NOME_DEVELOPER_AI] para discutir machine learning.":
             show developer_ai positive at sa_lugar(right_zoom)
-            developer_ai "Topa uma call? Posso te mostrar notebooks práticos de classificação, clusterização e até uns exemplos reais de predição de exames médicos."
-            developer_ai "Ah, e tem vários datasets públicos para você experimentar algoritmos sem medo!"
+            developer_ai "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico." id scene_17_tarde_estudos_tecnicos_af359fe0
+            developer_ai "Ah, e tem um monte de dataset público pra você brincar com algoritmo sem medo!" id scene_17_tarde_estudos_tecnicos_0acf9764
             $ add_friendship_point("developer_ai", 1)
             $ inventario.append("notebook_ml_exemplo")
             hide developer_ai
@@ -126,14 +126,14 @@ label scene_17_tarde_estudos_tecnicos:
     show developer_test mesa enthusiastic at sa_lugar(left_zoom)
     with corte_de_plano
     $ cam25_foco(0.33, 0.34, 1.18)
-    developer_test "Se quiser revisar algum teste, me chama! Nada como aprender praticando."
+    developer_test "Quer revisar uns testes? Me chama! Praticando você pega muito mais rápido." id scene_17_tarde_estudos_tecnicos_76d475db
     $ cam25_foco(0.75, 0.42, 1.12, t=4.0)
-    developer_test "Aliás, já que você está aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado ao requisito de onde veio e ao teste que cobre."
+    developer_test "Aliás, já que você tá aqui: monta comigo o quadro de rastreabilidade da primeira entrega? Cada critério ligado no requisito de onde veio e no teste que cobre."
     $ cam25_sai()
     call rast_atividade("saude_rast_acesso") from _rast_s17
     call screen av_documento_tela(notebook_documento("sa_doc_trilha"))
     if rast_lacuna_achada("saude_rast_acesso"):
-        developer_test "C3 sem teste... bem visto. Escrevo hoje: teste_recepcao_nao_abre_historico. Entra na pipeline amanhã."
+        developer_test "C3 sem teste... Bem visto! Hoje mesmo eu escrevo um que tenta abrir o histórico com o perfil da recepção. Amanhã já entra na pipeline."
     else:
         developer_test "Quadro conferido. Semana que vem essa bateria roda inteira na pipeline."
     hide developer_test

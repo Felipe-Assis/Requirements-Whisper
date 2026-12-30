@@ -15,10 +15,10 @@ label scene_18_2_codificacao_final:
     with corte_de_plano
 
     $ cam25_foco(0.33, 0.34, 1.20, t=2.5)
-    developer_coding "Foco total agora, [player_name]. Lembre-se: pequenas revisões fazem grande diferença!"
+    developer_coding "Foco total agora. Vai revisando aos poucos, porque detalhe pequeno também derruba cadastro." id scene_18_2_codificacao_final_282f6f9a
     show developer_test confident at sa_lugar(right_zoom)
     $ cam25_sai(2.0)
-    developer_test "Se quiser revisar juntos, estou por aqui. Vários olhos enxergam mais bugs!"
+    developer_test "Quer revisar junto? Eu tô por aqui. Dois olhando acham mais bug que um!" id scene_18_2_codificacao_final_dca0a7f3
 
     call sa_oficina_cadastro from _s18_2_oficina_cadastro
     call sa_evo_comparar_fichas from _s18_2_evo_comparar
@@ -38,26 +38,26 @@ label scene_18_2_codificacao_final:
                 $ revisoes_realizadas.append("função")
                 $ revisoes_restantes.remove("função")
                 show developer_coding mesa positive at sa_lugar(left_zoom)
-                developer_coding "Excelente! Código limpo facilita a vida de todo mundo, inclusive a sua no futuro."
+                developer_coding "Agora sim. Daqui a um ano você abre esse código e ainda entende." id scene_18_2_codificacao_final_ef7e728c
                 $ add_friendship_point("developer_coding", 1)
             "Adiciona validação ao campo." if "validação" in revisoes_restantes:
                 $ revisoes_realizadas.append("validação")
                 $ revisoes_restantes.remove("validação")
                 show developer_test thinking at sa_lugar(right_zoom)
-                developer_test "Boa! Validação previne bugs e problemas para o usuário final."
+                developer_test "Boa! Sem validação, qualquer coisa que a pessoa digita errado passa. Agora não passa mais." id scene_18_2_codificacao_final_ad1a66d2
                 $ add_friendship_point("developer_test", 1)
             "Chama [NOME_DEVELOPER_QUALITY] para revisar documentação." if "documentação" in revisoes_restantes:
                 $ revisoes_realizadas.append("documentação")
                 $ revisoes_restantes.remove("documentação")
                 show developer_quality positive at sa_lugar(center_zoom)
-                developer_quality "Ótima iniciativa! Documentação clara agiliza suporte e facilita onboarding de novos devs."
+                developer_quality "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar." id scene_18_2_codificacao_final_9c330d32
                 $ add_friendship_point("developer_quality", 1)
                 hide developer_quality
             "Pede dica para [NOME_DEVELOPER_AI] sobre automação de testes." if "automacao" not in revisoes_realizadas:
                 $ revisoes_realizadas.append("automacao")
                 show developer_ai positive at sa_lugar(center_zoom)
-                developer_ai "Se quiser, te passo um script para rodar cenários de teste automaticamente!"
-                developer_ai "Só que o script ajuda a achar bug, não corrige o que já está no diff, viu?"
+                developer_ai "Se quiser, eu te passo um script que roda os cenários de teste sozinho!" id scene_18_2_codificacao_final_0bb5b41d
+                developer_ai "Mas ele só ajuda a achar o bug, tá? Corrigir o que já tá no diff ainda é com você."
                 hide developer_ai
                 $ add_friendship_point("developer_ai", 1)
         $ revisoes += 1
@@ -82,7 +82,7 @@ label scene_18_2_codificacao_final:
     show developer_requirements positive at sa_lugar(right_zoom2)
     with dissolve
     $ cam25_foco(0.88, 0.32, 1.18)
-    developer_requirements "Lembrem sempre de alinhar as implementações aos requisitos! Qualquer dúvida, me chama."
+    developer_requirements "Confere com os requisitos antes de entregar, gente! Qualquer dúvida, me chama." id scene_18_2_codificacao_final_868ff451
     hide developer_requirements with dissolve
     $ cam25_sai()
 
@@ -91,9 +91,9 @@ label scene_18_2_codificacao_final:
         "Como você encaminha o módulo para a equipe?"
         "Faz uma demo para a equipe antes de dar merge.":
             show developer_coding mesa positive at sa_lugar(left_zoom)
-            developer_coding "Ótima prática! Demonstração facilita feedback imediato e fortalece o trabalho em equipe."
+            developer_coding "Boa. Na demo todo mundo vê, e quem tiver reclamação já fala na hora." id scene_18_2_codificacao_final_bd157128
             show developer_test positive at sa_lugar(right_zoom)
-            developer_test "Assim todo mundo aprende com a solução!"
+            developer_test "Assim a gente ainda aprende como você resolveu!" id scene_18_2_codificacao_final_c9f47bee
             $ add_friendship_point("developer_coding", 1)
             $ add_friendship_point("developer_test", 1)
             $ entrega_pr = "demo"
@@ -104,7 +104,7 @@ label scene_18_2_codificacao_final:
             $ entrega_pr = "pr"
         "Entrega direto, mas deixa um recado avisando no grupo.":
             show developer_test thinking at sa_lugar(right_zoom)
-            developer_test "Importante avisar, mas tente sempre garantir uma revisão coletiva antes. Previne sustos!"
+            developer_test "Avisar é bom, mas da próxima chama alguém pra revisar antes. Evita susto!" id scene_18_2_codificacao_final_6b52789d
             $ add_friendship_point("developer_test", 1)
             $ entrega_pr = "direto"
 
@@ -149,11 +149,11 @@ label scene_18_2_codificacao_final:
     # Feedback dos membros
     show developer_quality positive at sa_lugar(right_zoom)
     $ cam25_foco(0.76, 0.34, 1.14)
-    developer_quality "Parabéns, [player_name]! Seu compromisso com qualidade inspira o time."
+    developer_quality "Parabéns! Dá gosto de ver o cuidado que você tem com isso." id scene_18_2_codificacao_final_b2ab69bb
     hide developer_quality
     show developer_ai mesa positive at sa_lugar(left_zoom)
     $ cam25_foco(0.33, 0.34, 1.14)
-    developer_ai "Bora pensar juntos em automatizar ainda mais o fluxo na próxima sprint!"
+    developer_ai "Na próxima sprint, bora automatizar mais um pedaço desse fluxo?" id scene_18_2_codificacao_final_c06b73d7
     $ cam25_sai()
     hide developer_ai
 

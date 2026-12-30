@@ -120,7 +120,7 @@ testsuite revisao_aprendizagem:
         advance until screen "choice"
         assert eval s14_acordo_escopo == "" and decisao_adequada("saude_negociacao_escopo") and aprendizagem["saude_negociacao_escopo"] is False
         click "Confirmar o acordo com os dois."
-        advance until "Com o efeito e a prioridade anotados"
+        advance until "Tá anotado o que muda e o que vem"
         assert eval s14_acordo_escopo == acordo
 
     testcase preferencias_funcionam_com_guia_opcional:

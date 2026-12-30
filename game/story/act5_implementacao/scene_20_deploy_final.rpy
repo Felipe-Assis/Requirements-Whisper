@@ -13,13 +13,13 @@ label scene_20_deploy_final:
 
     show developer_management serious at sa_lugar(left_zoom)
     $ cam25_foco(0.28, 0.3, 1.14)
-    developer_management "Pessoal, antes de colocar o sistema em produção, vamos conferir se está tudo em ordem?"
+    developer_management "Pessoal, antes de colocar o sistema em produção, vamos conferir se tá tudo em ordem?"
     $ cam25_sai()
     if energia_cansaco():
-        developer_management "Quem estiver no limite me avisa antes. Deploy cansado é deploy com erro."
+        developer_management "Quem estiver no limite me avisa antes. Com cansaço, a gente erra no deploy."
 
     show developer_quality positive at sa_lugar(right_zoom)
-    developer_quality "Vamos passar pelo checklist final juntos! Documentar cada etapa é tão importante quanto programar."
+    developer_quality "Vamos passar pelo checklist final, item por item! E anotando tudo, que depois ninguém lembra o que fez." id scene_20_deploy_final_8869f259
     hide developer_quality
 
     window hide
@@ -37,11 +37,11 @@ label scene_20_deploy_final:
         "Documentação está atualizada e fácil de acessar?"
         "Sim, revisamos e está no Wiki da equipe.":
             show developer_quality positive at sa_lugar(right_zoom)
-            developer_quality "Ótimo! Isso ajuda até quem chegar na equipe depois. Pense em versionamento de documentação, se puder."
+            developer_quality "Ótimo! Isso ajuda até quem chegar na equipe depois. Se der, guarda as versões da documentação também." id scene_20_deploy_final_a4a3222b
             hide developer_quality
         "Tem coisa solta no drive ainda...":
             show developer_quality thinking at sa_lugar(right_zoom)
-            developer_quality "Cuidado! Documentação espalhada é receita para confusão no futuro — padronize e use um único repositório sempre."
+            developer_quality "Ih, cuidado! Documento espalhado vira confusão. Escolhe um lugar só e deixa tudo lá." id scene_20_deploy_final_bddc4166
             hide developer_quality
             "{i}Você move os arquivos para o wiki antes de seguir.{/i}"
 
@@ -57,11 +57,11 @@ label scene_20_deploy_final:
         "Todos os testes passaram nos últimos commits?"
         "Sim, cobertura acima de 85\% e sem falhas.":
             show developer_test confident at sa_lugar(right_zoom)
-            developer_test "Maravilha! Deploy seguro começa em teste bem feito. Não esqueça de olhar a pipeline do CI/CD."
+            developer_test "Maravilha! Com teste bem feito, eu fico bem mais tranquilo no deploy. E a pipeline do CI/CD, já olhou?" id scene_20_deploy_final_e42716a6
             hide developer_test
         "Ficaram alguns testes quebrando, mas nada grave.":
             show developer_test thinking at sa_lugar(right_zoom)
-            developer_test "Um teste que falha é um alerta. Anote o que aconteceu, corrija a causa e rode a suíte de novo." id scene_20_deploy_final_fcdbba09
+            developer_test "Se o teste falhou, tem coisa ali. Anota o que aconteceu, corrige a causa e roda a suíte de novo." id scene_20_deploy_final_fcdbba09
             hide developer_test
             "{i}A equipe corrige a causa e roda a suíte outra vez. Agora passa.{/i}"
 
@@ -71,17 +71,17 @@ label scene_20_deploy_final:
         "Backup do banco e dos arquivos realizado?"
         "Sim, já salvei o backup em nuvem e local.":
             show developer_project positive at sa_lugar(right_zoom)
-            developer_project "Ótimo. Agora testa se consegue restaurar os dados. E repete esse teste de tempos em tempos." id scene_20_deploy_final_a9c47287
+            developer_project "Ótimo. Agora testa se dá pra restaurar os dados. E repete esse teste de tempos em tempos." id scene_20_deploy_final_a9c47287
             hide developer_project
         "Ainda não, mas vou fazer agora.":
             show developer_project serious at sa_lugar(right_zoom)
-            developer_project "Nunca deixe para depois! Backup salva projetos e empregos. Documente sempre o hash do backup."
+            developer_project "Isso não pode ficar pra depois. Backup salva projeto e salva emprego. E anota sempre o hash dele." id scene_20_deploy_final_4c7acfa0
             hide developer_project
             "{i}O backup leva quinze minutos. Só depois a checagem continua.{/i}"
         "Contar o que você viu na sala de servidores: ninguém nunca restaurou esse backup. Pedir um teste de restauração antes" (tipo="pista") if pista_tem("saude_p_backup"):
             $ pista_usar("saude_p_backup")
             show developer_security serious at sa_lugar(right_zoom)
-            developer_security "Eu tinha deixado isso para depois do deploy. Depois seria tarde."
+            developer_security "Eu tinha deixado isso pra depois do deploy. Ia ser tarde."
             "{i}Em vinte minutos, [NOME_DEVELOPER_PROJECT] e [NOME_DEVELOPER_SECURITY] restauram a cópia em homologação. O banco volta inteiro, mas a pasta dos exames digitalizados não estava no backup.{/i}"
             show developer_project serious at sa_lugar(center_zoom)
             developer_project "Se o servidor caísse amanhã, os exames anexados sumiam. Incluí a pasta e agendei um teste de restauração por mês."
@@ -98,9 +98,9 @@ label scene_20_deploy_final:
     $ time_at_least(12, 50)
 
     show developer_ai cafe positive at cafe_lugar
-    developer_ai "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!"
+    developer_ai "E aí, quem quer café antes do grande momento? Prometo só falar de IA se for na pausa!" id scene_20_deploy_final_6743a943
     show developer_quality cafe positive at cafe_lugar
-    developer_quality "Café de deploy é tradição! E sempre junto de checklist!"
+    developer_quality "Café de deploy é tradição! E o checklist vem junto!" id scene_20_deploy_final_28a54cd7
     show developer_test cafe enthusiastic at cafe_lugar
     developer_test "Só não derruba no notebook, hein! (risos)"
     hide developer_ai
@@ -121,9 +121,9 @@ label scene_20_deploy_final:
     show developer_project thinking at sa_lugar(right_zoom)
     with corte_de_plano
     $ cam25_foco(0.33, 0.34, 1.16)
-    developer_coding "Podemos ir pelo tradicional: servidor próprio, a gente controla tudo, mas depende da nossa manutenção e configuração de segurança."
+    developer_coding "Dá pra ir pelo tradicional, que é servidor próprio. A gente controla tudo, mas a manutenção e a segurança ficam na nossa mão." id scene_20_deploy_final_dd92849d
     $ cam25_foco(0.76, 0.34, 1.16)
-    developer_project "Ou alugar uma instância em nuvem. É mais flexível, mas exige cuidado com escalabilidade, custos e configurações automáticas."
+    developer_project "Ou alugar uma instância na nuvem. É mais flexível, mas tem que cuidar da escala, do custo e das configurações automáticas." id scene_20_deploy_final_993011f4
     show developer_ai positive at sa_lugar(center_zoom)
     $ cam25_foco(0.5, 0.34, 1.10)
     developer_ai "E se a gente usar Docker? A imagem que a gente testa é a mesma que vai pra produção. Deu ruim, volta a anterior. Eu monto o CI/CD, se quiserem."
@@ -134,15 +134,15 @@ label scene_20_deploy_final:
         "Qual estratégia de deploy você sugere para a equipe?"
         "Servidor próprio, controle total sobre tudo.":
             show developer_coding mesa positive
-            developer_coding "Gosto! Se bem configurado, é seguro. Só lembre de atualizar tudo sempre, manter firewall e logs ativos."
+            developer_coding "Gosto. Bem configurado, é seguro. Só tem que manter tudo atualizado, com firewall e log ligados." id scene_20_deploy_final_4f598485
             hide developer_coding
         "Nuvem, mais flexibilidade para crescer e menos dor de cabeça com hardware.":
             show developer_project positive at sa_lugar(right_zoom)
-            developer_project "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde."
+            developer_project "Boa escolha pra um sistema que vai crescer. Só fica de olho na conta no fim do mês. E escolhe região no Brasil, porque é dado de saúde." id scene_20_deploy_final_c137a167
             hide developer_project
         "Docker, CI/CD e tudo automatizado, mirando o futuro!":
             show developer_ai enthusiastic at sa_lugar(center_zoom)
-            developer_ai "Amo! Menos dependência, mais agilidade — e menos 'funciona só na minha máquina'! Automatize os secrets e tokens, hein."
+            developer_ai "Amo! Acabou o 'funciona só na minha máquina'! E automatiza os secrets e os tokens também, hein." id scene_20_deploy_final_08e9efb6
             hide developer_ai
             if "docker" not in inventario:
                 $ inventario.append("docker")
@@ -157,7 +157,7 @@ label scene_20_deploy_final:
     "{i}Seu celular vibra: é a [NOME_DOUTORA_1], ansiosa, querendo saber do deploy.{/i}"
     show screen chamada_recebida_aviso("doutora_1", atendida=True)
     show developer_requirements positive at sa_lugar(left_zoom, 640, 0.84)
-    developer_requirements "(no viva-voz) Pode ficar tranquila, [NOME_DOUTORA_1]! A equipe está conferindo tudo, logo estará no ar!"
+    developer_requirements "(no viva-voz) Pode ficar tranquila, [NOME_DOUTORA_1]! A gente tá conferindo tudo, daqui a pouco tá no ar!"
     hide developer_requirements
     hide screen chamada_recebida_aviso
 
@@ -177,22 +177,22 @@ label scene_20_deploy_final:
         "Como você resolve o bug crítico?"
         "Identifico vazamento de memória e otimizo a função.":
             show developer_coding positive at sa_lugar(left_zoom)
-            developer_coding "Mandou bem! Resolver esse tipo de problema rápido é sinal de experiência. Já documenta a solução para evitar recorrência."
+            developer_coding "Mandou bem, e foi rápido! Agora documenta como você resolveu, pra gente não cair nessa de novo."
             hide developer_coding
             "{i}Você ganhou o selo 'Bug Crítico Resolvido' no inventário.{/i}"
             $ inventario.append("badge_bug_buster")
         "Divido a tarefa com [NOME_DEVELOPER_AI] e [NOME_DEVELOPER_PROJECT] para achar o gargalo.":
             show developer_ai positive at sa_lugar(center_zoom)
             show developer_project positive at sa_lugar(right_zoom)
-            developer_ai "Em equipe vai mais rápido! Já rodando scripts de profiling e análise de heap."
-            developer_project "Localizei uma query lenta, otimizando agora. Valeu pela parceria!"
+            developer_ai "Em três vai mais rápido! Já botei o profiling pra rodar e tô olhando o heap." id scene_20_deploy_final_c071a2dd
+            developer_project "Achei uma query lenta, tô otimizando agora. Valeu pela ajuda." id scene_20_deploy_final_a13ada31
             hide developer_ai
             hide developer_project
             "{i}Você ganhou o selo 'Trabalho em Equipe' no inventário.{/i}"
             $ inventario.append("badge_team_work")
         "Suspendo a publicação e aviso a equipe e a clínica.":
             show developer_quality positive at sa_lugar(right_zoom)
-            developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão de entrega." id scene_20_deploy_final_a7d41de1
+            developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão, tá?" id scene_20_deploy_final_a7d41de1
             hide developer_quality
             "{i}Em homologação, a equipe identifica a consulta lenta, corrige o problema e repete o teste com mais de mil pacientes. [NOME_DEVELOPER_REQUIREMENTS] avisa a [NOME_DOUTORA_1] que a equipe vai publicar assim que confirmar o resultado.{/i}"
             "{i}Você ganhou o selo 'Resiliência' no inventário.{/i}"
@@ -201,9 +201,9 @@ label scene_20_deploy_final:
         "Contar o que você viu: o servidor de testes reinicia toda madrugada, e nenhum teste rodou mais de um dia" (tipo="pista") if pista_tem("saude_p_memoria"):
             $ pista_usar("saude_p_memoria")
             show developer_coding serious at sa_lugar(left_zoom)
-            developer_coding "Então tem algo crescendo devagar, e o reinício escondia. Vazamento de memória."
+            developer_coding "Então tem alguma coisa crescendo devagar, e o reinício escondia. É vazamento de memória."
             show developer_test enthusiastic at sa_lugar(right_zoom)
-            developer_test "Perfil de memória na listagem de pacientes... achei. Cada busca guarda a lista inteira num cache que nunca é limpo."
+            developer_test "Deixa eu ver a memória na listagem de pacientes... Achei! Cada busca guarda a lista inteira num cache que ninguém limpa."
             "{i}A correção leva vinte minutos. O servidor de testes deixa de reiniciar de madrugada e ganha um alerta de memória.{/i}"
             hide developer_coding
             hide developer_test
@@ -224,15 +224,15 @@ label scene_20_deploy_final:
     $ cam25_foco(0.5, 0.36, 1.18, t=0)
     with corte_com_gente
     $ cam25_sai(4.0)
-    developer_management "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto." id scene_20_deploy_final_ed5d3359
+    developer_management "Parabéns, equipe, tá no ar! Amanhã a gente mostra o resultado pro pessoal do Instituto." id scene_20_deploy_final_ed5d3359
     $ cam25_foco(0.8, 0.36, 1.12)
     developer_quality "Ainda bem que vocês repetiram aquele cadastro antes de subir." id scene_20_deploy_final_47662cc5
     $ cam25_foco(0.45, 0.36, 1.20)
     if sa_cadastro_aberta and not sa_cadastro_pronto():
         developer_test "A entrega saiu, mas a pendência do cadastro foi junto no relatório. Amanhã a gente mostra as duas coisas, tá?"
     else:
-        developer_test "Bugs não tiveram vez! Orgulho do time."
-    developer_ai "Vamos comemorar! Pizza hoje é por minha conta — mas só depois de um último backup!"
+        developer_test "Hoje os bugs perderam! Que orgulho desse time!" id scene_20_deploy_final_4ac0fcac
+    developer_ai "Bora comemorar! A pizza hoje é por minha conta. Mas só depois de um último backup!" id scene_20_deploy_final_0e8bd818
     $ cam25_sai()
     hide developer_management
     hide developer_quality

@@ -1,14 +1,14 @@
 [
   {
     "character": "doutora_2",
-    "text": "Se servir café eu fico mais calma, viu? (risos) Mas falando sério, a rotina aqui é puxada. Precisamos de algo que ajude de verdade.",
+    "text": "Se tiver café eu fico mais calma, viu? (risos) Mas, falando sério, a rotina aqui é puxada. A gente precisa de alguma coisa que ajude de verdade.",
     "reaction": "risadinha",
     "reason": "Rubrica `(risos)` na própria fala.",
     "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:32"
   },
   {
     "character": "doutora_2",
-    "text": "Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
+    "text": "Pode contar comigo também, viu? Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
     "reaction": "risada_curta",
     "reason": "Rubrica `(risos)` após a brincadeira da tela verde.",
     "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:197"
@@ -218,28 +218,28 @@
   },
   {
     "character": "developer_coding",
-    "text": "Concordo. Relação um-para-muitos entre paciente e atendimentos; exames referenciam o atendimento e paciente; tabelas de escala podem ficar normalizadas pra facilitar agregações futuras.",
+    "text": "Concordo. Paciente e atendimento é um-para-muitos, e o exame aponta pros dois. As tabelas de escala a gente normaliza, pra facilitar na hora de juntar os números.",
     "reaction": "concordancia_aham",
     "reason": "Concorda explicitamente com as entidades de banco propostas pelo colega e desenvolve as relações.",
     "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:51"
   },
   {
     "character": "developer_project",
-    "text": "Boa! Gestos simples valem muito. Eu topo ajudar a desenhar algo especial.",
+    "text": "Boa. Cartão a pessoa guarda. Eu ajudo a desenhar.",
     "reaction": "concordancia",
     "reason": "Aprova a contribuição coletiva para a festa e oferece ajuda com o desenho.",
     "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:58"
   },
   {
     "character": "developer_management",
-    "text": "Faz sentido. Entregando o que traz mais valor, já mostramos resultado.",
+    "text": "Faz sentido. A gente entrega o que mais importa e já mostra resultado.",
     "reaction": "concordancia_aham",
     "reason": "Valida a escolha do jogador de priorizar entregas de maior impacto, no ramo correspondente.",
     "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:97"
   },
   {
     "character": "developer_test",
-    "text": "Boa! Validação previne bugs e problemas para o usuário final.",
+    "text": "Boa! Sem validação, qualquer coisa que a pessoa digita errado passa. Agora não passa mais.",
     "reaction": "concordancia",
     "reason": "Aprova a validação que o jogador acaba de adicionar ao campo na revisão.",
     "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:47"
@@ -372,7 +372,7 @@
   },
   {
     "character": "developer_requirements",
-    "text": "Perfeito, [NOME_DEVELOPER_QUALITY]! Tudo no ciclo tem um motivo.",
+    "text": "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo.",
     "reaction": "concordancia_aham",
     "reason": "Acolhe a observação sobre testes e documentação feita pela colega presente.",
     "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:65"
@@ -386,7 +386,7 @@
   },
   {
     "character": "developer_coding",
-    "text": "Se for seguro e bem testado, estou dentro! Mas quero revisar cada linha do pipeline, hein.",
+    "text": "Se for seguro e bem testado, tô dentro. Mas eu vou querer revisar cada linha desse pipeline.",
     "reaction": "concordancia_aham",
     "reason": "Aceita experimentar integração contínua, com a condição explícita de revisão e segurança.",
     "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:108"
@@ -400,7 +400,7 @@
   },
   {
     "character": "doutora_1",
-    "text": "Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas.",
+    "text": "Finalmente alguém me entende! Sem indicador clínico e sem relatório que eu possa personalizar, o sistema perde o sentido para mim. Eu tenho que prestar contas e publicar pesquisa.",
     "reaction": "concordancia_aham",
     "reason": "Concorda expressamente com a prioridade de relatórios defendida pelo jogador neste ramo.",
     "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:128"
@@ -414,56 +414,56 @@
   },
   {
     "character": "developer_requirements",
-    "text": "Seria incrível! Por enquanto, o foco é garantir que o fluxo básico funcione, mas vamos deixar isso anotado como caso de uso desejável, como a integração com o app Adeus Cigarro e a geração automática de indicadores.",
+    "text": "Ia ser incrível! Mas primeiro o básico tem que funcionar. Vou anotar como caso de uso desejável, junto com a integração com o Adeus Cigarro e os indicadores automáticos.",
     "reaction": "concordancia_aham",
     "reason": "Reconhece a ideia de IA, mas mantém o fluxo básico como prioridade; gesto de acolhimento, sem aprovar entrega futura.",
     "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:74"
   },
   {
     "character": "developer_ai",
-    "text": "Gostei. Se precisar automatizar migração, posso ajudar com scripts e pipelines.",
+    "text": "Gostei! Se for pra automatizar a migração, eu ajudo com os scripts e os pipelines.",
     "reaction": "concordancia",
     "reason": "Aceita a proposta híbrida e oferece colaboração com migração.",
     "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:100"
   },
   {
     "character": "developer_project",
-    "text": "Interessante! Podemos começar simples e ir separando módulos críticos aos poucos.",
+    "text": "Interessante. A gente começa simples e vai separando os módulos críticos aos poucos.",
     "reaction": "percepcao",
     "reason": "Percebe como a proposta híbrida pode começar simples e separar módulos gradualmente.",
     "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:96"
   },
   {
     "character": "developer_coding",
-    "text": "Combinado. A gente mantém o autosave, as escalas e os testes. Anotei a integração pra gente estudar. Data eu ainda não tenho, doutora.",
+    "text": "Combinado. O autosave, as escalas e os testes ficam. A integração eu anotei pra gente estudar, mas data eu ainda não tenho, doutora.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o acordo de preservar autosave e escalas e investigar a integração sem data prometida.",
     "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:192"
   },
   {
     "character": "developer_coding",
-    "text": "Excelente! Código limpo facilita a vida de todo mundo, inclusive a sua no futuro.",
+    "text": "Agora sim. Daqui a um ano você abre esse código e ainda entende.",
     "reaction": "concordancia",
     "reason": "Valida a refatoração que acabou de ser selecionada, sem aprovar os outros itens pendentes do PR.",
     "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:41"
   },
   {
     "character": "developer_quality",
-    "text": "Ótima iniciativa! Documentação clara agiliza suporte e facilita onboarding de novos devs.",
+    "text": "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o chamado para revisar documentação, dentro do ramo correspondente.",
     "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:53"
   },
   {
     "character": "developer_security",
-    "text": "Exato. Em dado clínico, rastreabilidade é requisito, não luxo.",
+    "text": "Exato. Em dado clínico, rastreabilidade é requisito.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta específica sobre log de auditoria; não transforma a avaliação inteira em sucesso.",
     "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:162"
   },
   {
     "character": "developer_project",
-    "text": "Ótima escolha para um sistema escalável. Só fique de olho no billing! E prefira regiões brasileiras para dados de saúde.",
+    "text": "Boa escolha pra um sistema que vai crescer. Só fica de olho na conta no fim do mês. E escolhe região no Brasil, porque é dado de saúde.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a opção de infraestrutura em nuvem, mantendo as condições sobre custo e região.",
     "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:141"
@@ -729,7 +729,7 @@
   },
   {
     "character": "developer_requirements",
-    "text": "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?",
+    "text": "Relaxa, eu nem sou sua chefe pra brigar por isso! Só não vai virar rotina, hein?",
     "reaction": "risadinha",
     "reason": "Brinca que não é chefe para brigar pelo atraso.",
     "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:58",
@@ -737,7 +737,7 @@
   },
   {
     "character": "developer_requirements",
-    "text": "Poxa, valeu! Começar o dia com café e boa companhia é ótimo.",
+    "text": "Poxa, valeu! Com café e companhia o dia até começa melhor.",
     "reaction": "surpresa",
     "reason": "Surpresa boa com o café trazido pelo protagonista.",
     "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:67",
@@ -753,7 +753,7 @@
   },
   {
     "character": "doutora_2",
-    "text": "Só não me deixe de fora, hein? Preciso dos avisos de rotina!",
+    "text": "Só não me deixa de fora, hein? Eu preciso dos avisos de rotina!",
     "reaction": "risadinha",
     "reason": "Cobrança em tom de brincadeira (hein?).",
     "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:129",
@@ -769,7 +769,7 @@
   },
   {
     "character": "developer_test",
-    "text": "E quem sabe a gente não aproveita para falar de bugs e de memes também?",
+    "text": "E aproveitar pra falar de bug e de meme, né?",
     "reaction": "risadinha",
     "reason": "Puxa assunto de memes no intervalo.",
     "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:18",
@@ -777,7 +777,7 @@
   },
   {
     "character": "developer_coding",
-    "text": "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!",
+    "text": "Depois a gente ri. Mas deploy na sexta à noite, nunca. Nunca!",
     "reaction": "risadinha",
     "reason": "Fala explicitamente em rir dos perrengues.",
     "source": "game/story/act2_levantamento/scene_8_cafe_informal.rpy:64",
@@ -793,7 +793,7 @@
   },
   {
     "character": "developer_coding",
-    "text": "Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?",
+    "text": "Sabia que você ia sentar aqui! Me diz uma coisa: tem algum padrão de arquitetura que você curte mais?",
     "reaction": "risadinha",
     "reason": "Recebe o protagonista na mesa com bom humor.",
     "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:53",
@@ -801,7 +801,7 @@
   },
   {
     "character": "developer_test",
-    "text": "E aí, [player_name]! Sabia que eu já automatizei o teste de uma cafeteria inteira? Imagina isso aqui no sistema...",
+    "text": "Senta aí! Sabia que eu já automatizei o teste de uma cafeteria inteira? Imagina o que dá pra fazer aqui no sistema...",
     "reaction": "risada_curta",
     "reason": "Conta vantagem divertida (cafeteria automatizada).",
     "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:118",
@@ -809,7 +809,7 @@
   },
   {
     "character": "developer_test",
-    "text": "Sabia que ia perguntar! Já deixei uns exemplos prontos pra te mostrar depois do almoço!",
+    "text": "Ah, eu tava torcendo pra você perguntar! Já deixei uns exemplos prontos, te mostro depois do almoço.",
     "reaction": "risadinha",
     "reason": "Já esperava a pergunta; satisfação brincalhona.",
     "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:127",
@@ -817,7 +817,7 @@
   },
   {
     "character": "developer_test",
-    "text": "Café e risadas também ajudam no rendimento!",
+    "text": "Um almoço inteiro sem falar de bug? Será que eu consigo?",
     "reaction": "risada_curta",
     "reason": "Fala de café e risadas na mesa.",
     "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:151",
@@ -825,7 +825,7 @@
   },
   {
     "character": "developer_quality",
-    "text": "Estávamos falando sobre os maiores bugs que já pegamos em produção... e olha, foram uns casos cabeludos.",
+    "text": "A gente tava falando dos piores bugs que já pegou em produção... e olha, tem cada caso cabeludo!",
     "reaction": "risada_contida",
     "reason": "Anuncia bugs cabeludos em tom de anedota.",
     "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:175",
@@ -833,7 +833,7 @@
   },
   {
     "character": "developer_security",
-    "text": "Te ensino os principais tipos — e posso simular um ataque só para treino se quiser! Mas só depois do almoço, prometo.",
+    "text": "Os principais eu te ensino. Dá até pra simular um ataque, só de treino. Mas depois do almoço.",
     "reaction": "risadinha",
     "reason": "Promessa brincalhona de simular ataque só depois do almoço.",
     "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:196",
@@ -841,7 +841,7 @@
   },
   {
     "character": "developer_ai",
-    "text": "Curto bastante desafios de segurança! Um dia desses tentei hackear meu próprio sistema só para treinar.",
+    "text": "Eu adoro isso! Um dia desses eu tentei hackear meu próprio sistema, só pra treinar.",
     "reaction": "risada_contida",
     "reason": "Confessa ter tentado hackear o próprio sistema.",
     "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:202",
@@ -849,7 +849,7 @@
   },
   {
     "character": "developer_quality",
-    "text": "Pudim só pra quem compartilha bugs engraçados, hein! Quem vai contar o melhor hoje?",
+    "text": "Pudim só pra quem contar bug engraçado, hein! Quem tem o melhor de hoje?",
     "reaction": "risadinha",
     "reason": "Brincadeira do pudim para quem conta bug engraçado.",
     "source": "game/story/act3_especificacao/scene_11_almoco_equipe.rpy:245",
@@ -857,7 +857,7 @@
   },
   {
     "character": "developer_quality",
-    "text": "Revisar é chato, mas um requisito mal especificado causa problemas por meses!",
+    "text": "É chato mesmo, eu sei. Mas um requisito mal escrito dá problema por meses!",
     "reaction": "suspiro",
     "reason": "Admite que revisar é chato antes de defender a revisão.",
     "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:225",
@@ -969,7 +969,7 @@
   },
   {
     "character": "doutora_1",
-    "text": "E eu sei o que ainda vou ter que fazer à mão enquanto isso. Obrigada pela franqueza.",
+    "text": "E eu já sei o que vou continuar fazendo na mão enquanto isso. Obrigada pela franqueza.",
     "reaction": "suspiro",
     "reason": "Aceita a franqueza sabendo do trabalho manual que resta.",
     "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:216",
@@ -977,7 +977,7 @@
   },
   {
     "character": "developer_coding",
-    "text": "Que nostalgia, [player_name]! Boa ideia para dar boas risadas juntos.",
+    "text": "Que nostalgia! Boa ideia pra gente dar umas boas risadas juntos.",
     "reaction": "risada_curta",
     "reason": "Fala em dar boas risadas juntos na festa.",
     "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:79",
@@ -985,7 +985,7 @@
   },
   {
     "character": "developer_ai",
-    "text": "Piada digna de deploy em sexta-feira à noite!",
+    "text": "Nossa, essa é piada de deploy em sexta à noite!",
     "reaction": "risada_curta",
     "reason": "Reage a piada de deploy de sexta.",
     "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:155",
@@ -1041,7 +1041,7 @@
   },
   {
     "character": "developer_ai",
-    "text": "E aí, alguém a fim de café antes do grande momento? Prometo só falar de IA se for na pausa!",
+    "text": "E aí, quem quer café antes do grande momento? Prometo só falar de IA se for na pausa!",
     "reaction": "risadinha",
     "reason": "Promete só falar de IA na pausa.",
     "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:101",

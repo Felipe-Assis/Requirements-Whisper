@@ -64,7 +64,7 @@ label scene_13_retorno_casa_sem3:
     "{i}Antes de dormir, recebe uma mensagem rápida do grupo da equipe:{/i}"
     call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_13_retorno_casa_sem3_52
     show developer_requirements portrait at retrato_remoto
-    developer_requirements "(mensagem no grupo) Pessoal, parabéns pelo empenho nesta semana! Documento ficou ótimo. Semana que vem, seguimos para a próxima etapa juntos!"
+    developer_requirements "(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente fala de arquitetura 🙂"
     hide developer_requirements
 
     "{i}O projeto está chegando na parte crítica. Talvez seja bom falar com mais alguém da equipe antes de dormir.{/i}"

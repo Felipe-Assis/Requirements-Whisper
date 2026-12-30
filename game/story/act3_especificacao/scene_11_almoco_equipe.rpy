@@ -16,7 +16,7 @@ label scene_11_almoco_equipe:
 
     show developer_quality positive at right_zoom
     with dissolve
-    developer_quality "Sem pressa, [player_name]. Ainda dá tempo, se aquele relógio da cozinha estiver certo. E confere se a placa fala de pudim!"
+    developer_quality "Sem pressa! Ainda dá tempo, se aquele relógio da cozinha estiver certo. E vê se a placa fala de pudim!"
     hide developer_quality
     with dissolve
 
@@ -25,7 +25,7 @@ label scene_11_almoco_equipe:
     if cena_olhar_feito("saude_refeitorio", "conferir"):
         show developer_management thinking at left_zoom
         with dissolve
-        developer_management "Atrasado de novo? Esse relógio já me fez perder o começo de uma reunião. Valeu por conferir no celular."
+        developer_management "Tá atrasado de novo, esse relógio? Ele já me fez perder o começo de uma reunião. Valeu por conferir no celular."
         hide developer_management
         with dissolve
 
@@ -50,47 +50,47 @@ label scene_11_almoco_equipe:
 
             # Extra: reação especial para alta amizade com coding
             if get_friendship_point("developer_coding") >= 4:
-                developer_coding "Sabia que você ia sentar aqui! Tem algum padrão de arquitetura que você curte mais?"
+                developer_coding "Sabia que você ia sentar aqui! Me diz uma coisa: tem algum padrão de arquitetura que você curte mais?" id scene_11_almoco_equipe_bbde140d
             else:
-                developer_coding "E aí, [player_name]! Gostando do projeto até agora? Estávamos debatendo padrões de arquitetura. Tem algum que você prefira usar?"
+                developer_coding "E aí, gostando do projeto? A gente tava aqui discutindo padrão de arquitetura. Você tem algum preferido?" id scene_11_almoco_equipe_85a72038
 
             menu (tipo="conversa"):
                 "Como você responde?"
                 "Gosto de padrões clássicos, como MVC.":
                     $ add_friendship_point("developer_coding", 1)
                     show developer_coding thinking at refeitorio_perto
-                    developer_coding "Ótima escolha! Simplicidade e previsibilidade nunca decepcionam."
+                    developer_coding "Boa escolha. É simples, e eu já sei o que esperar dele." id scene_11_almoco_equipe_4ba203d9
                     # Extra: developer_project reage se amizade alta
                     if get_friendship_point("developer_project") >= 4:
                         show developer_project positive at refeitorio_meio
-                        developer_project "MVC resolve muita coisa! Só vale comparar com as outras opções antes de decidir."
+                        developer_project "O MVC resolve muita coisa. Só compara com as outras opções antes de decidir." id scene_11_almoco_equipe_39b2a22b
                     else:
                         show developer_project serious at refeitorio_meio
-                        developer_project "MVC é seguro, mas se precisar escalar, pense em algo mais modular também."
+                        developer_project "MVC é seguro. Mas, se o sistema tiver que crescer, pensa em alguma coisa mais modular também." id scene_11_almoco_equipe_edbf58a1
                     # Interrupção de developer_quality
                     show developer_quality positive at refeitorio_fundo behind developer_coding, developer_project
-                    developer_quality "Desculpa me intrometer, mas se precisarem de checklist de revisão de arquitetura, só avisar!"
+                    developer_quality "Desculpa me meter, gente! Se precisarem de checklist pra revisar arquitetura, eu tenho!" id scene_11_almoco_equipe_e9f46732
                     hide developer_quality
                 "Tenho curiosidade sobre microsserviços e coisas novas.":
                     $ add_friendship_point("developer_project", 1)
                     if get_friendship_point("developer_project") >= 4:
                         show developer_project positive at refeitorio_meio
-                        developer_project "Só de querer inovar já mostra sua evolução no projeto. Posso compartilhar uns artigos depois!"
+                        developer_project "Bom que você quer ir além do que já conhece. Depois eu te passo uns artigos." id scene_11_almoco_equipe_cce7ba35
                     else:
                         show developer_project positive at refeitorio_meio
-                        developer_project "Gosto desse espírito inovador! Podemos estudar juntos como adaptar isso ao nosso contexto."
+                        developer_project "Gosto dessa curiosidade. A gente pode estudar junto o que disso serve pro nosso caso." id scene_11_almoco_equipe_3fa88bd3
                     show developer_ai positive at refeitorio_fundo behind developer_coding, developer_project
-                    developer_ai "Se quiser simular alguns fluxos com IA, topo ajudar. Pode render ideias legais!"
+                    developer_ai "Se quiser simular uns fluxos com IA, eu topo ajudar! Vai que sai uma ideia boa." id scene_11_almoco_equipe_84bfdcde
                     hide developer_ai
                 "Na verdade, ainda estou aprendendo sobre o assunto.":
                     if get_friendship_point("developer_coding") >= 4:
                         show developer_coding neutral at refeitorio_perto
-                        developer_coding "Relaxa, você aprende rápido! Posso te passar uns materiais que usei no início da carreira."
+                        developer_coding "Relaxa, você aprende rápido. Eu te passo uns materiais que usei no começo da carreira." id scene_11_almoco_equipe_91e45d9d
                     else:
                         show developer_coding neutral at refeitorio_perto
-                        developer_coding "Sem pressa, o projeto é ótimo para experimentar e crescer."
+                        developer_coding "Sem pressa. Esse projeto é bom pra ir testando e pegando o jeito." id scene_11_almoco_equipe_ee008f95
                     show developer_requirements positive at refeitorio_fundo behind developer_coding, developer_project
-                    developer_requirements "Se quiser um material básico, posso te passar depois!"
+                    developer_requirements "Se quiser um material bem básico, eu te passo depois!" id scene_11_almoco_equipe_1c6b5d27
                     hide developer_requirements
             hide developer_coding
             hide developer_project
@@ -113,42 +113,42 @@ label scene_11_almoco_equipe:
             $ add_friendship_point("developer_ai", 1)
 
             if get_friendship_point("developer_test") >= 4:
-                developer_test "Ei, [player_name]! Estava te esperando pra animar o papo aqui!"
+                developer_test "Ei! Tava te esperando pra animar isso aqui!" id scene_11_almoco_equipe_5483fbad
             else:
-                developer_test "E aí, [player_name]! Sabia que eu já automatizei o teste de uma cafeteria inteira? Imagina isso aqui no sistema..."
+                developer_test "Senta aí! Sabia que eu já automatizei o teste de uma cafeteria inteira? Imagina o que dá pra fazer aqui no sistema..." id scene_11_almoco_equipe_a8efac71
 
-            developer_ai "Eu estava explicando sobre como IA pode ajudar a prever demandas e otimizar os fluxos do hospital. Já pensou?"
+            developer_ai "Eu tava falando de usar IA pra prever demanda e deixar os fluxos do Instituto mais rápidos. Já pensou?" id scene_11_almoco_equipe_1c84959a
             menu (tipo="conversa"):
                 "Sobre o que quer conversar?"
                 "Quero aprender mais sobre testes automatizados.":
                     $ add_friendship_point("developer_test", 1)
                     if get_friendship_point("developer_test") >= 5:
                         show developer_test confident at refeitorio_perto
-                        developer_test "Sabia que ia perguntar! Já deixei uns exemplos prontos pra te mostrar depois do almoço!"
+                        developer_test "Ah, eu tava torcendo pra você perguntar! Já deixei uns exemplos prontos, te mostro depois do almoço." id scene_11_almoco_equipe_4b6ec2d7
                     else:
                         show developer_test confident at refeitorio_perto
-                        developer_test "Depois do almoço, se quiser, te mostro uns scripts e ferramentas!"
+                        developer_test "Depois do almoço, se quiser, eu abro uns scripts e umas ferramentas pra você ver!" id scene_11_almoco_equipe_66c100f9
                     # Interrupção de developer_coding
                     show developer_coding neutral at refeitorio_fundo behind developer_test, developer_ai
-                    developer_coding "Não esqueçam de manter o padrão no código dos testes, hein! Qualquer dúvida me chama."
+                    developer_coding "Código de teste também segue o padrão, hein. Qualquer dúvida, me chama." id scene_11_almoco_equipe_2c509335
                     hide developer_coding
                 "Tenho curiosidade sobre IA aplicada à saúde.":
                     $ add_friendship_point("developer_ai", 1)
                     if get_friendship_point("developer_ai") >= 4:
                         show developer_ai positive at refeitorio_meio
-                        developer_ai "Legal ver seu interesse nisso! Tenho um artigo salvo só pra você, depois te mando no chat."
+                        developer_ai "Pô, que legal você curtir isso! Tenho um artigo salvo só pra você, depois te mando no chat."
                     else:
                         show developer_ai positive at refeitorio_meio
-                        developer_ai "Tem muita coisa inovadora surgindo! Se quiser, te passo uns artigos legais."
+                        developer_ai "Tá surgindo muita coisa nova! Se quiser ler, eu separo uns artigos legais." id scene_11_almoco_equipe_6acf7ffd
                     # Interrupção de developer_project
                     show developer_project serious at refeitorio_fundo behind developer_test, developer_ai
-                    developer_project "Só lembrem de validar os dados! IA é poderosa, mas depende da qualidade das informações."
+                    developer_project "Mas valida os dados antes. Se entra informação ruim, a IA responde ruim." id scene_11_almoco_equipe_0ec69cc2
                     hide developer_project
                 "Prefiro só ouvir e aproveitar o clima descontraído.":
                     show developer_ai thinking at refeitorio_meio
-                    developer_ai "Justo! Às vezes é bom só relaxar."
+                    developer_ai "Justo! Come em paz, então." id scene_11_almoco_equipe_ffe6f0ac
                     show developer_test positive at refeitorio_perto
-                    developer_test "Café e risadas também ajudam no rendimento!"
+                    developer_test "Um almoço inteiro sem falar de bug? Será que eu consigo?" id scene_11_almoco_equipe_dc26948f
             hide developer_test
             hide developer_ai
 
@@ -170,47 +170,47 @@ label scene_11_almoco_equipe:
             $ add_friendship_point("developer_security", 1)
 
             if get_friendship_point("developer_quality") >= 4:
-                developer_quality "Senta aqui, [player_name]! A gente tá contando os bugs mais estranhos que já pegou."
+                developer_quality "Senta aqui! A gente tá contando os bugs mais estranhos que já pegou." id scene_11_almoco_equipe_4cdf45c9
             else:
-                developer_quality "Estávamos falando sobre os maiores bugs que já pegamos em produção... e olha, foram uns casos cabeludos."
+                developer_quality "A gente tava falando dos piores bugs que já pegou em produção... e olha, tem cada caso cabeludo!" id scene_11_almoco_equipe_7553a6af
             show developer_security thinking at refeitorio_meio
-            developer_security "E a maioria deles era falha boba de permissão ou de senha fraca. Segurança nunca é demais."
+            developer_security "E a maioria era bobagem: permissão errada, senha fraca." id scene_11_almoco_equipe_0e10cce9
             menu (tipo="conversa"):
                 "O que você comenta?"
                 "Pergunto como evitar esses bugs no futuro.":
                     $ add_friendship_point("developer_quality", 1)
                     if get_friendship_point("developer_quality") >= 5:
                         show developer_quality enthusiastic at refeitorio_perto
-                        developer_quality "Você não deixa escapar um detalhe! Vou te passar meu checklist exclusivo depois."
+                        developer_quality "Você não deixa escapar nada, né? Depois eu te passo o meu checklist, e esse eu não mostro pra qualquer um!"
                     else:
                         show developer_quality enthusiastic at refeitorio_perto
-                        developer_quality "Processo de revisão, testes e checklist bem definidos. Depois te mostro nossa rotina."
+                        developer_quality "Revisão, teste e um checklist bem feito. Depois eu te mostro como é a nossa rotina." id scene_11_almoco_equipe_a6a564e3
                     # Interrupção de developer_test
                     show developer_test enthusiastic at refeitorio_fundo behind developer_quality, developer_security
-                    developer_test "É verdade! E sempre documente os casos de erro, fica muito mais fácil de corrigir depois."
+                    developer_test "É verdade! E anota todo caso de erro, que depois fica muito mais fácil de corrigir." id scene_11_almoco_equipe_9b8961bc
                     hide developer_test
                 "Quero saber sobre ataques de segurança mais comuns.":
                     $ add_friendship_point("developer_security", 1)
                     if get_friendship_point("developer_security") >= 4:
                         show developer_security serious at refeitorio_meio
-                        developer_security "Te ensino os principais tipos — e posso simular um ataque só para treino se quiser! Mas só depois do almoço, prometo."
+                        developer_security "Os principais eu te ensino. Dá até pra simular um ataque, só de treino. Mas depois do almoço." id scene_11_almoco_equipe_49a2f695
                     else:
                         show developer_security serious at refeitorio_meio
-                        developer_security "Phishing, senhas fracas, SQL injection... Posso te mostrar exemplos e como se proteger."
+                        developer_security "Phishing, senha fraca, SQL injection... Eu posso te mostrar uns exemplos, e como se proteger de cada um." id scene_11_almoco_equipe_4ac06749
                     # Interrupção de developer_ai
                     show developer_ai positive at refeitorio_fundo behind developer_quality, developer_security
-                    developer_ai "Curto bastante desafios de segurança! Um dia desses tentei hackear meu próprio sistema só para treinar."
+                    developer_ai "Eu adoro isso! Um dia desses eu tentei hackear meu próprio sistema, só pra treinar." id scene_11_almoco_equipe_9d4794ba
                     hide developer_ai
                 "Comento sobre bugs que já presenciei em outros projetos.":
                     if get_friendship_point("developer_quality") >= 4:
                         show developer_quality positive at refeitorio_perto
-                        developer_quality "Esses exemplos de campo são os melhores! Se topar, depois pode mostrar pro time inteiro."
+                        developer_quality "Caso que a pessoa viveu é o melhor de todos! Se topar, depois você conta pro time inteiro?" id scene_11_almoco_equipe_5d1cb5d4
                     else:
                         show developer_quality thinking at refeitorio_perto
-                        developer_quality "Quem aqui nunca passou um perrengue desses? Eu aprendi bastante assim." id scene_11_almoco_equipe_7d198a04
+                        developer_quality "Quem aqui nunca passou um perrengue desses? Eu mesma aprendi muito assim." id scene_11_almoco_equipe_7d198a04
                     # Interrupção de developer_requirements
                     show developer_requirements positive at refeitorio_fundo behind developer_quality, developer_security
-                    developer_requirements "Compartilhe esses exemplos no grupo depois, assim todos aprendem juntos."
+                    developer_requirements "Conta isso no grupo depois! Tem gente ali que vai se reconhecer." id scene_11_almoco_equipe_7836dc50
                     hide developer_requirements
             hide developer_quality
             hide developer_security
@@ -223,10 +223,10 @@ label scene_11_almoco_equipe:
     if get_friendship_point("developer_requirements") >= 4:
         developer_requirements "Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta."
     else:
-        developer_requirements "Não esqueçam: depois do almoço a gente fecha a especificação. Quero ouvir as ideias que surgiram aqui." id scene_11_almoco_equipe_71c0e36c
+        developer_requirements "Gente, depois do almoço a gente fecha a especificação. Se surgiu ideia aqui, eu quero ouvir." id scene_11_almoco_equipe_71c0e36c
     show developer_ai thinking at refeitorio_meio
     with dissolve
-    developer_ai "Almoço é onde surgem as melhores soluções para bugs, pode apostar!"
+    developer_ai "Pode apostar, as melhores ideias pra resolver bug aparecem no almoço!" id scene_11_almoco_equipe_8fe16e5d
     hide developer_requirements
     hide developer_ai
     with dissolve
@@ -234,17 +234,17 @@ label scene_11_almoco_equipe:
     show developer_security serious at refeitorio_perto
     with dissolve
     if get_friendship_point("developer_security") >= 4:
-        developer_security "[player_name], me chama depois. Eu te mostro o que a gente vai conferir antes de publicar."
+        developer_security "Me chama depois. Eu te mostro o que a gente vai conferir antes de publicar."
     else:
-        developer_security "E, [player_name], se quiser conversar sobre proteção de dados, só procurar!"
+        developer_security "E se quiser conversar sobre proteção de dados, é só me procurar." id scene_11_almoco_equipe_23655282
     hide developer_security with dissolve
 
     show developer_quality bandeja positive at refeitorio_bandeja
     with dissolve
     if get_friendship_point("developer_quality") >= 4:
-        developer_quality "Pudim só pra quem compartilha bugs engraçados, hein! Quem vai contar o melhor hoje?"
+        developer_quality "Pudim só pra quem contar bug engraçado, hein! Quem tem o melhor de hoje?" id scene_11_almoco_equipe_8e2d5d65
     else:
-        developer_quality "Estou de olho nas sobremesas também, alguém quer dividir um pudim?"
+        developer_quality "E eu tô de olho na sobremesa. Alguém racha um pudim comigo?" id scene_11_almoco_equipe_a1c8f068
     hide developer_quality with dissolve
 
     $ advance_minutes(6)

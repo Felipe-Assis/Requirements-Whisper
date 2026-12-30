@@ -3,14 +3,14 @@
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:8
 translate english scene_18_2_codificacao_final_282f6f9a:
 
-    # developer_coding "Foco total agora, [player_name]. Lembre-se: pequenas revisões fazem grande diferença!"
-    developer_coding "Foco total agora, [player_name]. Lembre-se: pequenas revisões fazem grande diferença!"
+    # developer_coding "Foco total agora. Vai revisando aos poucos, porque detalhe pequeno também derruba cadastro."
+    developer_coding "Foco total agora. Vai revisando aos poucos, porque detalhe pequeno também derruba cadastro."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:13
 translate english scene_18_2_codificacao_final_dca0a7f3:
 
-    # developer_test confident "Se quiser revisar juntos, estou por aqui. Vários olhos enxergam mais bugs!"
-    developer_test confident "Se quiser revisar juntos, estou por aqui. Vários olhos enxergam mais bugs!"
+    # developer_test confident "Quer revisar junto? Eu tô por aqui. Dois olhando acham mais bug que um!"
+    developer_test confident "Quer revisar junto? Eu tô por aqui. Dois olhando acham mais bug que um!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:16
 translate english scene_18_2_codificacao_final_4bb0d76d:
@@ -21,26 +21,26 @@ translate english scene_18_2_codificacao_final_4bb0d76d:
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:33
 translate english scene_18_2_codificacao_final_ef7e728c:
 
-    # developer_coding positive "Excelente! Código limpo facilita a vida de todo mundo, inclusive a sua no futuro."
-    developer_coding positive "Excelente! Código limpo facilita a vida de todo mundo, inclusive a sua no futuro."
+    # developer_coding positive "Agora sim. Daqui a um ano você abre esse código e ainda entende."
+    developer_coding positive "Agora sim. Daqui a um ano você abre esse código e ainda entende."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:38
 translate english scene_18_2_codificacao_final_ad1a66d2:
 
-    # developer_test thinking "Boa! Validação previne bugs e problemas para o usuário final."
-    developer_test thinking "Boa! Validação previne bugs e problemas para o usuário final."
+    # developer_test thinking "Boa! Sem validação, qualquer coisa que a pessoa digita errado passa. Agora não passa mais."
+    developer_test thinking "Boa! Sem validação, qualquer coisa que a pessoa digita errado passa. Agora não passa mais."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:44
 translate english scene_18_2_codificacao_final_9c330d32:
 
-    # developer_quality "Ótima iniciativa! Documentação clara agiliza suporte e facilita onboarding de novos devs."
-    developer_quality "Ótima iniciativa! Documentação clara agiliza suporte e facilita onboarding de novos devs."
+    # developer_quality "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar."
+    developer_quality "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:48
 translate english scene_18_2_codificacao_final_0bb5b41d:
 
-    # developer_ai positive "Se quiser, te passo um script para rodar cenários de teste automaticamente!"
-    developer_ai positive "Se quiser, te passo um script para rodar cenários de teste automaticamente!"
+    # developer_ai positive "Se quiser, eu te passo um script que roda os cenários de teste sozinho!"
+    developer_ai positive "Se quiser, eu te passo um script que roda os cenários de teste sozinho!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:53
 translate english scene_18_2_codificacao_final_cd1691b8:
@@ -87,20 +87,20 @@ translate english scene_18_2_codificacao_final_bbdadc8a:
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:70
 translate english scene_18_2_codificacao_final_868ff451:
 
-    # developer_requirements "Lembrem sempre de alinhar as implementações aos requisitos! Qualquer dúvida, me chama."
-    developer_requirements "Lembrem sempre de alinhar as implementações aos requisitos! Qualquer dúvida, me chama."
+    # developer_requirements "Confere com os requisitos antes de entregar, gente! Qualquer dúvida, me chama."
+    developer_requirements "Confere com os requisitos antes de entregar, gente! Qualquer dúvida, me chama."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:77
 translate english scene_18_2_codificacao_final_bd157128:
 
-    # developer_coding enthusiastic "Ótima prática! Demonstração facilita feedback imediato e fortalece o trabalho em equipe."
-    developer_coding positive "Ótima prática! Demonstração facilita feedback imediato e fortalece o trabalho em equipe."
+    # developer_coding enthusiastic "Boa. Na demo todo mundo vê, e quem tiver reclamação já fala na hora."
+    developer_coding positive "Boa. Na demo todo mundo vê, e quem tiver reclamação já fala na hora."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:78
 translate english scene_18_2_codificacao_final_c9f47bee:
 
-    # developer_test positive "Assim todo mundo aprende com a solução!"
-    developer_test positive "Assim todo mundo aprende com a solução!"
+    # developer_test positive "Assim a gente ainda aprende como você resolveu!"
+    developer_test positive "Assim a gente ainda aprende como você resolveu!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:83
 translate english scene_18_2_codificacao_final_450b0087:
@@ -111,8 +111,8 @@ translate english scene_18_2_codificacao_final_450b0087:
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:87
 translate english scene_18_2_codificacao_final_6b52789d:
 
-    # developer_test neutral "Importante avisar, mas tente sempre garantir uma revisão coletiva antes. Previne sustos!"
-    developer_test thinking "Importante avisar, mas tente sempre garantir uma revisão coletiva antes. Previne sustos!"
+    # developer_test neutral "Avisar é bom, mas da próxima chama alguém pra revisar antes. Evita susto!"
+    developer_test thinking "Avisar é bom, mas da próxima chama alguém pra revisar antes. Evita susto!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:93
 translate english scene_18_2_codificacao_final_03f37061:
@@ -159,14 +159,14 @@ translate english scene_18_2_codificacao_final_813b1c09:
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:121
 translate english scene_18_2_codificacao_final_b2ab69bb:
 
-    # developer_quality "Parabéns, [player_name]! Seu compromisso com qualidade inspira o time."
-    developer_quality "Parabéns, [player_name]! Seu compromisso com qualidade inspira o time."
+    # developer_quality "Parabéns! Dá gosto de ver o cuidado que você tem com isso."
+    developer_quality "Parabéns! Dá gosto de ver o cuidado que você tem com isso."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:124
 translate english scene_18_2_codificacao_final_c06b73d7:
 
-    # developer_ai "Bora pensar juntos em automatizar ainda mais o fluxo na próxima sprint!"
-    developer_ai "Bora pensar juntos em automatizar ainda mais o fluxo na próxima sprint!"
+    # developer_ai "Na próxima sprint, bora automatizar mais um pedaço desse fluxo?"
+    developer_ai "Na próxima sprint, bora automatizar mais um pedaço desse fluxo?"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:132
 translate english scene_18_2_codificacao_final_1b511769:

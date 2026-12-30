@@ -12,7 +12,7 @@ label scene_18_codificacao_implementacao:
     if s14_acordo_escopo == "investigar_agora":
         show developer_management serious at sa_lugar(left_zoom)
         with dissolve
-        developer_management "Antes de começar: a investigação do Adeus Cigarro terminou. O acesso depende de autorização da empresa do app. A [NOME_DOUTORA_1] já tem a resposta por escrito, com a nova data da entrega."
+        developer_management "Antes de começar: a investigação do Adeus Cigarro terminou. Pra gente ter acesso, a empresa do app precisa autorizar. A [NOME_DOUTORA_1] já tem a resposta por escrito, com a nova data da entrega."
         hide developer_management with dissolve
 
     scene bg escritorio_manha_bancada
@@ -21,11 +21,11 @@ label scene_18_codificacao_implementacao:
     with corte_de_plano
 
     $ cam25_foco(0.32, 0.34, 1.14)
-    developer_coding "Vamos direto ao ponto, [player_name]. Aqui o código precisa ser limpo, eficiente e seguro. Nada de 'gambiarra' ou copia e cola!"
+    developer_coding "Vamos direto ao ponto. Aqui o código tem que ser limpo, eficiente e seguro. Nada de gambiarra, nada de copia e cola!" id scene_18_codificacao_implementacao_12ab9b39
     hide developer_test
     show developer_test confident at sa_lugar(right_zoom)
     $ cam25_foco(0.74, 0.34, 1.18)
-    developer_test "Qualquer coisa, já me chama — quero testar cada pedaço assim que ficar pronto!"
+    developer_test "Terminou um pedaço, me chama! Quero testar cada parte assim que ficar pronta." id scene_18_codificacao_implementacao_66a3bc52
     $ cam25_sai()
 
     # Ficha DEMO e controles de validação, sem a captura antiga.
@@ -50,34 +50,34 @@ label scene_18_codificacao_implementacao:
             $ feedback_coding = "A primeira versão saiu rápido. Os testes pegaram duas falhas."
             hide developer_coding
             show developer_coding mesa serious at sa_lugar(left_zoom)
-            developer_coding "Esse código tá rodando, mas falta clareza. Se eu não entender, ninguém mais vai!"
+            developer_coding "Rodar, roda. Mas não dá pra entender. E se eu não entendo, quem é que vai?" id scene_18_codificacao_implementacao_36562075
             hide developer_test
             show developer_test thinking at sa_lugar(right_zoom)
-            developer_test "Já achei alguns bugs nos testes automatizados. Bora corrigir juntos?"
+            developer_test "Já achei uns bugs nos testes automatizados. Bora corrigir junto?" id scene_18_codificacao_implementacao_39c1b0ea
         "Seguir à risca as boas práticas: testes, documentação, padrão, mas demora mais.":
             $ tempo_gasto += 3
             $ bugs_detectados += 0
             $ feedback_coding = "Trabalho impecável, mas demorou além do previsto. O prazo ficou apertado!"
             hide developer_coding
             show developer_coding mesa positive at sa_lugar(left_zoom)
-            developer_coding "Excelente padrão! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, o prazo não perdoa."
+            developer_coding "Excelente! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, que o prazo não perdoa." id scene_18_codificacao_implementacao_726b4f37
             hide developer_test
             show developer_test enthusiastic at sa_lugar(right_zoom)
-            developer_test "Testar código assim é uma alegria. Os que eu rodei passaram!"
+            developer_test "Testar código assim é uma alegria! Os testes que eu rodei passaram." id scene_18_codificacao_implementacao_f65dfe32
         "Buscar ajuda do time, fazer pair programming por notebook/telefone.":
             $ tempo_gasto += 2
             $ bugs_detectados += 1
             $ feedback_coding = "Colaboração rendeu bons resultados, mas ainda restam detalhes para revisar."
             play sound "audio/effects/cell_vibration.ogg"
             show developer_ai positive at sa_lugar(center_zoom)
-            developer_ai "Se precisar de snippet pra validação de dados ou até automação, te mando agora!"
+            developer_ai "Se precisar de um snippet pra validar dado, ou até de automação, eu te mando agora!" id scene_18_codificacao_implementacao_3bc4bd61
             show developer_quality thinking at sa_lugar(right_zoom2)
-            developer_quality "Aproveita pra usar o checklist de qualidade! Diminui o risco de bug bobo."
+            developer_quality "E aproveita pra usar o checklist de qualidade! Ele segura muito bug bobo." id scene_18_codificacao_implementacao_871df06f
             hide developer_ai
             hide developer_quality
             hide developer_coding
             show developer_coding mesa thinking at sa_lugar(left_zoom)
-            developer_coding "O código ficou bom, mas revise mais uma vez para garantir clareza e padrão."
+            developer_coding "O código ficou bom. Mas revisa mais uma vez, vê se tá claro e se tá no padrão." id scene_18_codificacao_implementacao_528ed94b
             hide developer_test
             show developer_test confident at sa_lugar(right_zoom)
             developer_test "Apareceram uns bugs pequenos. Nada grave, mas dá uma olhada nos testes que falharam." id scene_18_codificacao_implementacao_0aa1fd74
@@ -87,10 +87,10 @@ label scene_18_codificacao_implementacao:
             $ feedback_coding = "Ideia criativa! Mas o código ficou difícil de entender e corrigir."
             hide developer_coding
             show developer_coding mesa serious at sa_lugar(left_zoom)
-            developer_coding "Inovação é legal, mas aqui precisamos de previsibilidade. Vai ter que explicar essa abordagem para o time todo!"
+            developer_coding "Ideia nova é legal, mas aqui eu preciso saber o que vai acontecer. Essa aí você vai ter que explicar pro time todo!" id scene_18_codificacao_implementacao_9fd3dd50
             hide developer_test
             show developer_test thinking at sa_lugar(right_zoom)
-            developer_test "Detectei falhas inesperadas. Melhor simplificar antes de entregar!"
+            developer_test "Achei umas falhas que eu nem esperava. E se a gente simplificar antes de entregar?" id scene_18_codificacao_implementacao_d238f357
 
     call sa_oficina_cadastro from _s18_oficina_cadastro
     call sa_evo_comparar_fichas from _s18_evo_comparar
@@ -120,11 +120,11 @@ label scene_18_codificacao_implementacao:
     if bugs_detectados > 0:
         hide developer_test
         show developer_test thinking at sa_lugar(right_zoom)
-        developer_test "Vamos ajustar esses bugs juntos antes de fechar o dia?"
+        developer_test "E esses bugs, a gente acerta antes de fechar o dia? Eu te ajudo." id scene_18_codificacao_implementacao_8afc532b
     else:
         hide developer_test
         show developer_test enthusiastic at sa_lugar(right_zoom)
-        developer_test "Os testes da abordagem que você escolheu passaram de primeira. O que faltou na bancada eu deixei anotado à parte."
+        developer_test "Os testes do jeito que você escolheu passaram de primeira! O que faltou na bancada eu deixei anotado à parte."
 
     # Listagem lida do ensaio da bancada, sem a captura antiga.
     show screen sa_cadastro_demonstracao("listagem")
@@ -173,7 +173,7 @@ label scene_18_codificacao_implementacao:
     if finalizou_no_escritorio:
         show developer_quality positive at sa_lugar(right_zoom2)
         $ cam25_foco(0.88, 0.34, 1.18)
-        developer_quality "Escrevi mais um teste pro cadastro, [player_name]. Roda comigo? Quero comparar com os primeiros resultados." id scene_18_codificacao_implementacao_64b18b31
+        developer_quality "Escrevi mais um teste pro cadastro. Roda comigo? Quero comparar com os primeiros resultados." id scene_18_codificacao_implementacao_64b18b31
         hide developer_quality
         show developer_ai positive at sa_lugar(center_zoom)
         $ cam25_foco(0.5, 0.34, 1.12)

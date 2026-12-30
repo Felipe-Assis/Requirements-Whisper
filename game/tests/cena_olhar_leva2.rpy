@@ -102,7 +102,7 @@ testsuite cena_olhar_leva2:
         keysym "K_ESCAPE"
         keysym "K_ESCAPE"
         pause until not screen "cena_olhar"
-        advance until "Atrasado de novo"
+        advance until "Tá atrasado de novo"
         advance until screen "choice"
         assert eval rw_co_estado()[1:] == rw_co_antes[1:]
 

@@ -3,8 +3,8 @@
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:8
 translate english scene_6_entrevista_stakeholders_82d7e283:
 
-    # doutora_1 "Prazer, [player_name]. Espero que estejam prontos para ouvir, porque já passamos por muitos sistemas problemáticos..."
-    doutora_1 "Prazer, [player_name]. Espero que estejam prontos para ouvir, porque já passamos por muitos sistemas problemáticos..."
+    # doutora_1 "Prazer! Olha, se preparem para ouvir, porque a gente já passou por muito sistema problemático aqui..."
+    doutora_1 "Prazer! Olha, se preparem para ouvir, porque a gente já passou por muito sistema problemático aqui..."
 
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:23
 translate english scene_6_entrevista_stakeholders_54a8e8ce:
@@ -15,32 +15,32 @@ translate english scene_6_entrevista_stakeholders_54a8e8ce:
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:69
 translate english scene_6_entrevista_stakeholders_98166f72:
 
-    # doutora_1 "Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas."
-    doutora_1 "Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas."
+    # doutora_1 "Finalmente alguém me entende! Sem indicador clínico e sem relatório que eu possa personalizar, o sistema perde o sentido para mim. Eu tenho que prestar contas e publicar pesquisa."
+    doutora_1 "Finalmente alguém me entende! Sem indicador clínico e sem relatório que eu possa personalizar, o sistema perde o sentido para mim. Eu tenho que prestar contas e publicar pesquisa."
 
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:70
 translate english scene_6_entrevista_stakeholders_e1520e86:
 
-    # doutora_2 "Só não me deixe de fora, hein? Preciso dos avisos de rotina!"
-    doutora_2 "Só não me deixe de fora, hein? Preciso dos avisos de rotina!"
+    # doutora_2 "Só não me deixa de fora, hein? Eu preciso dos avisos de rotina!"
+    doutora_2 "Só não me deixa de fora, hein? Eu preciso dos avisos de rotina!"
 
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:73
 translate english scene_6_entrevista_stakeholders_7868c7d4:
 
-    # doutora_2 "Obrigada! Sem avisos a rotina não funciona — esqueço retornos e exames pendentes."
-    doutora_2 "Obrigada! Sem avisos a rotina não funciona — esqueço retornos e exames pendentes."
+    # doutora_2 "Obrigada! Sem aviso a rotina não anda. Eu esqueço retorno, esqueço exame pendente..."
+    doutora_2 "Obrigada! Sem aviso a rotina não anda. Eu esqueço retorno, esqueço exame pendente..."
 
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:74
 translate english scene_6_entrevista_stakeholders_397d37e4:
 
-    # doutora_1 "Mas preciso dos relatórios para validar dados, principalmente nas pesquisas."
-    doutora_1 "Mas preciso dos relatórios para validar dados, principalmente nas pesquisas."
+    # doutora_1 "Tudo bem, mas eu continuo precisando dos relatórios para validar os dados. Principalmente nas pesquisas."
+    doutora_1 "Tudo bem, mas eu continuo precisando dos relatórios para validar os dados. Principalmente nas pesquisas."
 
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:79
 translate english scene_6_entrevista_stakeholders_1bc1ceab:
 
-    # doutora_1 "Se surgir qualquer dúvida, pode me chamar pelo app, viu? Prefiro resolver as coisas direto com quem está na linha de frente do sistema."
-    doutora_1 "Se surgir qualquer dúvida, pode me chamar pelo app, viu? Prefiro resolver as coisas direto com quem está na linha de frente do sistema."
+    # doutora_1 "Qualquer dúvida, me chama pelo app. Prefiro resolver direto com quem está fazendo o sistema."
+    doutora_1 "Qualquer dúvida, me chama pelo app. Prefiro resolver direto com quem está fazendo o sistema."
 
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:117
 translate english strings:

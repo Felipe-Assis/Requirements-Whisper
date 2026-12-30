@@ -9,8 +9,8 @@ translate english scene_21_avaliacao_final_b9902d91:
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:15
 translate english scene_21_avaliacao_final_754c367b:
 
-    # developer_management "Pessoal, caprichem na apresentação. É nossa chance de mostrar o valor do nosso trabalho ao Instituto!"
-    developer_management "Pessoal, caprichem na apresentação. É nossa chance de mostrar o valor do nosso trabalho ao Instituto!"
+    # developer_management "Pessoal, caprichem na apresentação, hein? É a nossa chance de mostrar o trabalho pro Instituto!"
+    developer_management "Pessoal, caprichem na apresentação, hein? É a nossa chance de mostrar o trabalho pro Instituto!"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:17
 translate english scene_21_avaliacao_final_038e0077:
@@ -57,14 +57,14 @@ translate english scene_21_avaliacao_final_ba675c9d:
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:82
 translate english scene_21_avaliacao_final_9de1cc6b:
 
-    # doutora_1 "Quando a equipe conversa de verdade com a gente, todo mundo ganha."
-    doutora_1 "Quando a equipe conversa de verdade com a gente, todo mundo ganha."
+    # doutora_1 "Quando a equipe conversa de verdade com a gente, todo mundo sai ganhando."
+    doutora_1 "Quando a equipe conversa de verdade com a gente, todo mundo sai ganhando."
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:85
 translate english scene_21_avaliacao_final_4094140e:
 
-    # doutora_1 "Organização e escuta são as melhores partes desse projeto."
-    doutora_1 "Organização e escuta são as melhores partes desse projeto."
+    # doutora_1 "Vocês se organizaram e ouviram a gente. Isso é o melhor desse projeto."
+    doutora_1 "Vocês se organizaram e ouviram a gente. Isso é o melhor desse projeto."
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:125
 translate english scene_21_avaliacao_final_4c0b02e0:

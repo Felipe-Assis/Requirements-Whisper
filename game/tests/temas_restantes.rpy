@@ -405,7 +405,7 @@ testsuite temas_restantes:
             click "Ainda não"
         advance until screen "mj_tela"
         click id "mj_pular"
-        advance until "Agora o texto. Conferi"
+        advance until "Agora o texto. Eu conferi"
         assert eval renpy.showing("developer_ai mesa serious")
         advance until screen "ia_antes_de_escolher"
         pause 0.3
@@ -437,7 +437,7 @@ testsuite temas_restantes:
         if eval pedido != "O resumo é rascunho":
             advance until screen "choice"
             click "Cada frase mostra"
-        advance until "Dois testes"
+        advance until "São dois testes"
         assert eval aprendizagem["sa_ia_ok_requisito"] == (pedido == "O resumo é rascunho")
         advance until "Na próxima vez que eu recomendar"
         pause 0.8

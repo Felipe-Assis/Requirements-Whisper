@@ -56,7 +56,7 @@ testsuite profundidade_capturas:
         advance until "Na recepção, uma jovem"
         if eval bool(_ev_os.environ.get("RW_EV_ANIMA")):
             # Três trechos: chegada (aberto), conversa no balcão (próximo) e volta ao aberto.
-            advance until "Olá! Você deve ser"
+            advance until "Oi! É você que tá"
             $ renpy.show_screen("ev_trava")
             $ renpy._cam25_gravador.inicia(_ev_os.environ["RW_EV_DIR"], "escritorio-1")
             $ renpy._cam25_gravador.fala(60)
@@ -70,7 +70,7 @@ testsuite profundidade_capturas:
             pause until eval not renpy._cam25_gravador.restante
             $ renpy._cam25_gravador.termina()
             $ renpy.hide_screen("ev_trava")
-            advance until "Fica à vontade para olhar"
+            advance until "Fica à vontade pra olhar"
             $ renpy.show_screen("ev_trava")
             $ renpy._cam25_gravador.inicia(_ev_os.environ["RW_EV_DIR"], "escritorio-3")
             $ renpy._cam25_gravador.fala(30)
@@ -80,10 +80,10 @@ testsuite profundidade_capturas:
         else:
             pause 1.5
             $ ev_foto("escritorio-01-chegada")
-            advance until "Olá! Você deve ser"
+            advance until "Oi! É você que tá"
             pause 5.0
             $ ev_foto("escritorio-02-emily")
-            advance until "Oi! Que bom ter você aqui!"
+            advance until "Oi, mais gente no time"
             pause 1.2
             $ ev_foto("escritorio-03-cesar")
             advance until "Prazer! Eu sou meio chato"
@@ -92,7 +92,7 @@ testsuite profundidade_capturas:
             advance until "Olá! Dúvida de prazo"
             pause 1.2
             $ ev_foto("escritorio-05-gerente")
-            advance until "Oi! Testes, documentação"
+            advance until "Oi! É verdade, eu adoro"
             pause 1.2
             $ ev_foto("escritorio-06-daiana")
             advance until "E aí! Eu trabalho com IA"
@@ -103,7 +103,7 @@ testsuite profundidade_capturas:
             $ ev_foto("escritorio-08-corte-perto")
             pause 6.0
             $ ev_foto("escritorio-09-perto-fim")
-            advance until "Fica à vontade para olhar"
+            advance until "Fica à vontade pra olhar"
             pause 1.0
             $ ev_foto("escritorio-10-volta-aberto")
             advance until screen "cena_olhar"

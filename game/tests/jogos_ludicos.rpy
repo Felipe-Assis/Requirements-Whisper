@@ -551,7 +551,7 @@ testsuite jogos_ludicos:
         click id "jl_continuar"
         pause until screen "jl_shiu_fim"
         click id "jl_continuar"
-        advance until "olhei para dentro" timeout 30
+        advance until "olhei pra dentro" timeout 30
         if eval rw_jogos.CAPTURA:
             pause 0.5
             screenshot rw_jogos.foto("shiu_9_festa")

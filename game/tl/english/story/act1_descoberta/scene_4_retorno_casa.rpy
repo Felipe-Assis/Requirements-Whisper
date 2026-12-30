@@ -57,8 +57,8 @@ translate english scene_4_retorno_casa_5e3a40e0:
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:57
 translate english scene_4_retorno_casa_d48278f8:
 
-    # npc_roommate "E aí, [player_name]! Sobreviveu ao primeiro dia? Se precisar de dicas sobre transporte ou comida barata perto da empresa, só perguntar!"
-    npc_roommate "E aí, [player_name]! Sobreviveu ao primeiro dia? Se precisar de dicas sobre transporte ou comida barata perto da empresa, só perguntar!"
+    # npc_roommate "E aí, sobreviveu ao primeiro dia? Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!"
+    npc_roommate "E aí, sobreviveu ao primeiro dia? Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!"
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:59
 translate english scene_4_retorno_casa_054ba4dc:

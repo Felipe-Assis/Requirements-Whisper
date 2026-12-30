@@ -185,7 +185,7 @@ testsuite encontros_semana7:
     # Cada desfecho com e sem a decisão anterior: vazio é save feito antes destas cenas.
     testcase desfechos_com_e_sem_memoria:
         parameter caso = [("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {"joseph_relato": "passos"}, {"saude": "observar"}, "Obrigado por explicar", "agora diz"),
-                          ("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {}, {}, "todo mundo respondeu", "Quarenta minutos, uma concha"),
+                          ("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {}, {}, "todo mundo respondeu", "Quarenta minutos mexendo"),
                           ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"st_pitch_corte": "essencial", "amizade_st_ceo": 8}, {}, "voltar para visitar", "Meu caderno"),
                           ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"amizade_st_ceo": 2}, {}, "tinha um lápis no meio", "loja de aplicativos"),
                           ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {"co_kaua_agenda": "apagar"}, {}, "O salão está de pé", "Toca até hoje"),

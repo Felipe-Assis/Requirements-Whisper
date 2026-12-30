@@ -27,20 +27,20 @@ translate english scene_5_preparacao_entrevista_093ee42c:
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:40
 translate english scene_5_preparacao_entrevista_ae4f2d96:
 
-    # developer_requirements "Bom dia, [player_name]! Achei que você não ia chegar... Tudo bem por aí?"
-    developer_requirements "Bom dia, [player_name]! Achei que você não ia chegar... Tudo bem por aí?"
+    # developer_requirements "Bom dia! Achei que você não vinha mais... Tá tudo bem?"
+    developer_requirements "Bom dia! Achei que você não vinha mais... Tá tudo bem?"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:44
 translate english scene_5_preparacao_entrevista_bf9b9fdb:
 
-    # developer_requirements "Sem problemas! Acontece com todo mundo. O importante é estar aqui agora."
-    developer_requirements "Sem problemas! Acontece com todo mundo. O importante é estar aqui agora."
+    # developer_requirements "Imagina, ônibus é assim mesmo. Você chegou, é o que importa."
+    developer_requirements "Imagina, ônibus é assim mesmo. Você chegou, é o que importa."
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:47
 translate english scene_5_preparacao_entrevista_cc7754d1:
 
-    # developer_requirements "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?"
-    developer_requirements "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?"
+    # developer_requirements "Relaxa, eu nem sou sua chefe pra brigar por isso! Só não vai virar rotina, hein?"
+    developer_requirements "Relaxa, eu nem sou sua chefe pra brigar por isso! Só não vai virar rotina, hein?"
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:52
 translate english scene_5_preparacao_entrevista_eef9f5cd:
@@ -57,8 +57,8 @@ translate english scene_5_preparacao_entrevista_94aac7c8:
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:58
 translate english scene_5_preparacao_entrevista_9d3197a6:
 
-    # developer_requirements "Poxa, valeu! Começar o dia com café e boa companhia é ótimo."
-    developer_requirements "Poxa, valeu! Começar o dia com café e boa companhia é ótimo."
+    # developer_requirements "Poxa, valeu! Com café e companhia o dia até começa melhor."
+    developer_requirements "Poxa, valeu! Com café e companhia o dia até começa melhor."
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:60
 translate english scene_5_preparacao_entrevista_cdde4bbd:
@@ -75,8 +75,8 @@ translate english scene_5_preparacao_entrevista_d796b2f2:
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:69
 translate english scene_5_preparacao_entrevista_4bc350f8:
 
-    # developer_requirements "O roteiro e o questionário do Instituto estão no seu notebook. Se alguma resposta te deixar com dúvida, pergunta mais."
-    developer_requirements "O roteiro e o questionário do Instituto estão no seu notebook. Se alguma resposta te deixar com dúvida, pergunta mais."
+    # developer_requirements "O roteiro e o questionário do Instituto você já tem no notebook. E se alguma resposta te deixar com dúvida, pergunta mais."
+    developer_requirements "O roteiro e o questionário do Instituto você já tem no notebook. E se alguma resposta te deixar com dúvida, pergunta mais."
 
 # game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:75
 translate english scene_5_preparacao_entrevista_35608a35:

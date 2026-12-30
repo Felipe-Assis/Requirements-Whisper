@@ -76,7 +76,7 @@ label scene_4_retorno_casa:
     show npc_roommate mesa at cozinha_mesa_rafa
     with corte_de_plano
     $ cam25_foco(0.55, 0.34, 1.16)
-    npc_roommate "E aí, [player_name]! Sobreviveu ao primeiro dia? Se precisar de dicas sobre transporte ou comida barata perto da empresa, só perguntar!"
+    npc_roommate "E aí, sobreviveu ao primeiro dia? Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!" id scene_4_retorno_casa_d48278f8
     call convivencia_trocar_contato("npc_roommate")
     $ cam25_sai()
     hide npc_roommate

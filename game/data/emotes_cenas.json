@@ -14,7 +14,7 @@
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "riso",
-   "text": "Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
+   "text": "Pode contar comigo também, viu? Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
    "reason": "Brincadeira da tela verdinha (risos); combina com a vocalização."
   },
   {
@@ -22,7 +22,7 @@
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "ideia",
-   "text": "E anotou as sugestões de melhoria também, ótimo! Mas posso sugerir uma coisa?",
+   "text": "E ainda anotou as sugestões delas, que ótimo! Mas posso sugerir uma coisa?",
    "reason": "Tem uma sugestão para o protagonista."
   },
   {
@@ -38,7 +38,7 @@
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "constrangimento",
-   "text": "Eu já rodei a limpeza na base errada. Passei o resto da tarde restaurando o backup!",
+   "text": "Eu já rodei a limpeza na base errada! Passei o resto da tarde restaurando o backup.",
    "reason": "Conta que rodou limpeza na base errada."
   },
   {
@@ -46,7 +46,7 @@
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "constrangimento",
-   "text": "Curto bastante desafios de segurança! Um dia desses tentei hackear meu próprio sistema só para treinar.",
+   "text": "Eu adoro isso! Um dia desses eu tentei hackear meu próprio sistema, só pra treinar.",
    "reason": "Confessa ter tentado hackear o próprio sistema."
   },
   {
@@ -54,7 +54,7 @@
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "cansaco",
-   "text": "Revisar é chato, mas um requisito mal especificado causa problemas por meses!",
+   "text": "É chato mesmo, eu sei. Mas um requisito mal escrito dá problema por meses!",
    "reason": "Admite que revisar é chato depois da inspeção."
   },
   {
@@ -94,7 +94,7 @@
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "reflexao",
-   "text": "E eu sei o que ainda vou ter que fazer à mão enquanto isso. Obrigada pela franqueza.",
+   "text": "E eu já sei o que vou continuar fazendo na mão enquanto isso. Obrigada pela franqueza.",
    "reason": "Pondera o trabalho manual que ainda vai fazer."
   },
   {
@@ -394,7 +394,7 @@
    "speaker": "developer_requirements",
    "character": "developer_requirements",
    "emote": "preocupacao",
-   "text": "Bom dia, [player_name]! Achei que você não ia chegar... Tudo bem por aí?",
+   "text": "Bom dia! Achei que você não vinha mais... Tá tudo bem?",
    "reason": "Esperava a chegada do protagonista."
   },
   {
@@ -410,7 +410,7 @@
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "ideia",
-   "text": "Se quiser simular alguns fluxos com IA, topo ajudar. Pode render ideias legais!",
+   "text": "Se quiser simular uns fluxos com IA, eu topo ajudar! Vai que sai uma ideia boa.",
    "reason": "Oferece ajuda para simular fluxos com IA."
   },
   {
@@ -522,7 +522,7 @@
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "alegria",
-   "text": "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes.",
+   "text": "Já quero ver isso rodando com teste automatizado! Só detalha bem os fluxos alternativos e as exceções. Faltou um campo, caiu a conexão, e aí, o que acontece? É disso que eu faço teste.",
    "reason": "Se anima com a perspectiva de testar os casos de uso."
   },
   {
@@ -642,7 +642,7 @@
    "speaker": "developer_ai",
    "character": "developer_ai",
    "emote": "preocupacao",
-   "text": "Que bom! E qual você usou? ... Espera. O que você colou lá, exatamente?",
+   "text": "Que bom! E qual você usou? ... Espera. O que foi que você colou lá, exatamente?",
    "reason": "Pergunta o que foi colado no chat de IA."
   },
   {
@@ -690,7 +690,7 @@
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "alegria",
-   "text": "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!",
+   "text": "Boa! Teste de unidade pega a falha logo de cara. Olha aí, já achei um bug na função de cadastro de paciente!",
    "reason": "Comemora o primeiro bug achado pelo teste."
   },
   {
@@ -706,7 +706,7 @@
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "alegria",
-   "text": "Parabéns, equipe! Deploy concluído. Amanhã a gente mostra o resultado pro pessoal do Instituto.",
+   "text": "Parabéns, equipe, tá no ar! Amanhã a gente mostra o resultado pro pessoal do Instituto.",
    "reason": "Anuncia o deploy concluído."
   }
  ]

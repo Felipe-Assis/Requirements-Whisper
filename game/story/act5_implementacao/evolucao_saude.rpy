@@ -7,8 +7,8 @@ label sa_evo_comparar_fichas:
 
     show developer_test thinking at sa_lugar(right_zoom)
     with dissolve
-    developer_test "Vamos testar duas fichas novas antes de fechar o módulo, cada uma numa cópia do cadastro. Já deixei duas fichas em cada cópia pra gente comparar."
-    developer_test "A ficha A veio completa. A ficha B veio com o nome em branco. Com a sequência que está na bancada agora, o que sobra no cadastro depois da ficha B?"
+    developer_test "Antes de fechar o módulo, bora testar duas fichas novas, cada uma numa cópia do cadastro? Já deixei duas fichas em cada cópia, pra gente comparar."
+    developer_test "A ficha A veio completa, e a B veio com o nome em branco. Com a sequência que tá na bancada agora, o que sobra no cadastro depois da ficha B?"
 
     menu (tipo="trabalho"):
         "Só as duas fichas de antes: a recusa não deixa nada.":
@@ -29,22 +29,22 @@ label sa_evo_comparar_fichas:
     if renpy.is_skipping():
         developer_test "Na cópia da ficha B, o cadastro foi de [_sa_antes] para [_sa_depois] fichas."
     else:
-        developer_test "Olha aqui. Na cópia A, tentei cadastrar a ficha completa. Na B, a ficha sem nome."
+        developer_test "Olha aqui. Na cópia A, eu tentei cadastrar a ficha completa. Na B, a ficha sem nome."
         window hide
         call screen sa_evo_notebook(_sa_cmp, sa_evo_comparacao["previsao"])
         window auto
         show developer_test confident at sa_lugar(right_zoom)
 
     if _sa_previsao == "mensagem":
-        developer_test "O aviso diz que recusou. Não diz o que ficou gravado. Só olhando as fichas de antes e de depois dá pra saber."
+        developer_test "O aviso diz que recusou, mas não diz o que ficou gravado. Pra saber, só olhando as fichas de antes e de depois."
     elif sa_evo_comparacao["acertou"] and _sa_cmp["intacto"]:
-        developer_test "Foi isso mesmo. Conferir antes de gravar deixa quem é recusado fora do cadastro."
+        developer_test "Foi isso mesmo! Se a gente confere antes de gravar, ficha recusada nem entra no cadastro."
     elif sa_evo_comparacao["acertou"]:
-        developer_test "Você leu direito a sequência. O aviso vem, mas a ficha já estava gravada. Quem olha só a mensagem acha que deu certo."
+        developer_test "Você leu direitinho a sequência. O aviso vem, mas a ficha já tava gravada. Quem olha só a mensagem acha que deu certo."
     elif _sa_cmp["intacto"]:
         developer_test "Dessa vez a conferência vem antes da gravação, então a ficha B nem chegou a entrar."
     else:
-        developer_test "Parecia razoável, mas nessa sequência a gravação vem antes da conferência. A ficha em branco ficou no cadastro."
+        developer_test "Fazia sentido, mas nessa sequência a gravação vem antes da conferência. A ficha em branco ficou lá no cadastro."
 
     if not _sa_cmp["intacto"]:
         menu (tipo="trabalho"):
@@ -61,11 +61,11 @@ label sa_evo_comparar_fichas:
                     window auto
                 $ _sa_cmp = sa_evo_reconferir()
                 if _sa_cmp["intacto"]:
-                    developer_test "Agora sim: a ficha B foi recusada e o cadastro ficou como estava."
+                    developer_test "Agora sim! A ficha B foi recusada, e o cadastro ficou como tava."
                 else:
-                    developer_test "Ainda sobra uma ficha em branco. Fica anotado como pendência."
+                    developer_test "Ih, ainda sobra uma ficha em branco. Vou deixar anotado como pendência."
             "Deixar anotado como pendência.":
-                developer_test "Anotado. Na demonstração, isso aparece como o que ainda precisa ser corrigido."
+                developer_test "Anotado. Na demonstração, isso aparece como coisa que ainda falta corrigir."
 
     hide developer_test
     with dissolve
