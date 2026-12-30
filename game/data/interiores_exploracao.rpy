@@ -152,9 +152,8 @@ init 2 python:
                 "pastas": {
                     "nome": _("Pastas do NETT"), "area": (456, 336, 112, 214), "zoom": (412, 328, 200, 230),
                     "desenho": [
-                        {"tipo": "folha", "rect": (458, 362, 132, 150), "giro": -3, "tam": 19,
+                        {"tipo": "folha", "rect": (458, 362, 132, 150), "giro": -3, "tam": 19, "tarja": True,
                          "texto": _("Ficha de entrada · cópia\n\nNome:\n\nCigarros por dia:\n   uns 15\n\nFuma desde:\n   a faculdade")},
-                        {"tipo": "tarja", "rect": (492, 396, 70, 8)},
                     ],
                     "texto": _("Cópias dos formulários em papel, com os nomes tarjados. O campo pede cigarros por dia e a resposta veio escrita à mão: “uns 15”. O sistema vai receber respostas assim, e alguém vai ter que decidir o que fazer com elas."),
                 },
@@ -285,7 +284,7 @@ init 2 python:
                 "oferta": {
                     "nome": _("Placa da oferta"), "area": (574, 240, 126, 58), "zoom": (545, 215, 200, 105),
                     "desenho": [
-                        {"tipo": "folha", "rect": (580, 245, 115, 47), "tam": 24, "texto": _("OFERTA\nArroz · feijão · legumes")},
+                        {"tipo": "lousa", "rect": (580, 245, 115, 47), "texto": _("OFERTA\nArroz · feijão · legumes")},
                         _CENA_PUDIM,
                     ],
                     "texto": _("Arroz, feijão e legumes. Num canto da placa, um post-it com letra caprichada pergunta: pudim? Ninguém respondeu ainda."),
