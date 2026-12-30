@@ -118,7 +118,7 @@
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "riso",
-   "text": "Pelo menos é engraçada. As do banco não eram.",
+   "text": "Pelo menos essa é engraçada. As reclamações do banco não eram.",
    "reason": "Pelo menos é engraçada."
   },
   {
@@ -338,7 +338,7 @@
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "afeto",
-   "text": "Ah, obrigada! Sem açúcar, por favor. Quem trabalhou em atendimento de banco aprende a tomar café de qualquer jeito.",
+   "text": "Ah, obrigada! Sem açúcar, por favor. Eu trabalhei em atendimento de banco, lá a gente aprende a tomar café de qualquer jeito.",
    "reason": "Agradece a bebida oferecida."
   },
   {
@@ -346,7 +346,7 @@
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "afeto",
-   "text": "Até amanhã, [player_name]. Obrigada pela companhia.",
+   "text": "Até amanhã, gente! Obrigada pela companhia.",
    "reason": "Agradece a companhia no encontro."
   },
   {
@@ -450,7 +450,7 @@
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "duvida",
-   "text": "Primeiro eu leio, segundo eu agrupo, terceiro eu trago para a equipe. E já aviso: minha pergunta favorita é “cadê a evidência?”.",
+   "text": "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”.",
    "reason": "Pergunta por evidencias ao conhecer a equipe."
   },
   {
@@ -458,7 +458,7 @@
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "reflexao",
-   "text": "Um MVP que só lança gasto e mostra o total certo já responde a pergunta que importa: o estudante confia e volta a usar? Isso a gente mede.",
+   "text": "Se o MVP só lança gasto e mostra o total certo, já dá pra saber o que interessa: o estudante confia e volta a usar? E isso a gente consegue medir.",
    "reason": "Pondera como medir a confianca no MVP."
   },
   {
@@ -466,7 +466,7 @@
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "surpresa",
-   "text": "Dá para testar e passar com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou.",
+   "text": "Dá pra testar, sim, e passa com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou.",
    "reason": "Percebe que o teste pode passar com o total errado."
   },
   {

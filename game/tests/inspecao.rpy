@@ -226,7 +226,7 @@ testsuite inspecao:
         advance until "Na tela da esquerda"
         pause 0.5
         screenshot rw_insp.cap("st_01_artefato_app", maior)
-        advance until "Agora a parte menos bonita"
+        advance until "Agora vem a parte menos"
         pause 0.5
         screenshot rw_insp.cap("st_01_mobile_qualidade", maior)
         advance until "800 estudantes"

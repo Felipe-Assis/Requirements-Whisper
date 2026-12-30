@@ -13,7 +13,7 @@ label st_05_entrevista:
 
     show st_mentora neutral at st_lugar("perto")
     with dissolve
-    st_mentora "Lembra: a gente pergunta mais e fala menos. Se der silêncio, deixa o silêncio trabalhar."
+    st_mentora "Lembra: a gente pergunta mais e fala menos. Se ela parar pra pensar, segura a ansiedade e espera."
 
     $ advance_minutes(5)
     play sound "audio/effects/abrindo_porta.ogg"
@@ -23,10 +23,10 @@ label st_05_entrevista:
     $ cam25_foco(0.28, 0.38, 1.12, t=2.2)
     st_estudante "Oi, gente. Desculpa a correria, saí agora da aula de Cálculo. Tenho até umas três e meia."
     $ cam25_foco(0.70, 0.36, 1.08, t=2.2)
-    st_mentora "Imagina, [NOME_ST_ESTUDANTE]! Obrigada por vir. [player_name] chegou na equipe semana passada e vai conduzir a conversa comigo."
-    st_estudante "Prazer. Já aviso: eu sou chata com esse app. Uso todo dia."
+    st_mentora "Imagina, [NOME_ST_ESTUDANTE]! Obrigada por vir. [player_name] chegou na equipe semana passada e hoje vai puxar a conversa junto comigo."
+    st_estudante "Prazer! Já vou avisando que eu sou chata com esse app, porque eu uso todo dia."
     $ cam25_sai(1.0)
-    st_mentora "Melhor ainda. É de gente assim que a gente precisa."
+    st_mentora "Melhor ainda! Era você que a gente queria ouvir."
 
     # Todo mundo se senta; Vinícius fica de pé, perto da janela.
     hide st_mentora
@@ -41,7 +41,7 @@ label st_05_entrevista:
     "{i}[NOME_ST_CEO] entra logo atrás, terminando uma ligação no fone sem fio.{/i}"
     st_ceo "Fechado, falamos quinta! ... Pronto, desculpa. Fundo de investimento não dorme."
     $ cam25_foco(0.78, 0.32, 1.10, t=2.0)
-    st_ceo "Olha, vou direto: precisamos de um jeito fácil de controlar os gastos. E que impressione no demo day!"
+    st_ceo "Olha, vou direto: a gente precisa de um jeito fácil de controlar os gastos. E tem que impressionar no demo day!"
 
     $ advance_minutes(5)
     $ cam25_foco(0.26, 0.34, 1.08, t=2.4)
@@ -60,7 +60,7 @@ label st_05_entrevista:
             $ st_decidir("st_d05_episodio", False)
             st_estudante "Hum... modo escuro, acho?"
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "(baixinho) Essa pergunta oferece duas soluções prontas. A [NOME_ST_ESTUDANTE] escolhe uma e a gente não descobre o que dói."
+            st_mentora "(baixinho) Assim você já dá as duas respostas prontas. A [NOME_ST_ESTUDANTE] escolhe uma e a gente não descobre o que tá incomodando de verdade."
             menu (tipo="trabalho", questao="st_d05_episodio"):
                 "Como você reformula?"
                 "[NOME_ST_ESTUDANTE], me conta a última vez em que o app te atrapalhou?" (ajuda=True, orientacao=_("Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.")):
@@ -70,7 +70,7 @@ label st_05_entrevista:
             $ st_decidir("st_d05_episodio", False)
             st_estudante "Acho que sim, né?"
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "(baixinho) Ela pode dizer sim por educação. Menos botões é uma hipótese nossa, não um relato dela."
+            st_mentora "(baixinho) Ela pode ter dito sim só por educação. Menos botão é hipótese nossa, ela não reclamou disso."
             menu (tipo="trabalho", questao="st_d05_episodio"):
                 "Como você reformula?"
                 "[NOME_ST_ESTUDANTE], me conta a última vez em que o app te atrapalhou?" (ajuda=True, orientacao=_("Um episódio concreto mostra a sequência do gasto e o prejuízo para a estudante. Isso permite investigar a necessidade antes de sugerir uma tela ou pedir apenas uma opinião sobre o aplicativo.")):
@@ -79,9 +79,9 @@ label st_05_entrevista:
     $ advance_minutes(10)
     show st_estudante sentada at st_lugar("frente")
     $ cg_mostrar("u2")
-    st_estudante "Tipo assim: eu estava no ônibus, voltando do campus. Lancei o almoço, R$ 20, que foi o prato feito do restaurante perto do bloco."
-    st_estudante "A internet caiu. Ficou aquela rodinha girando. Eu toquei em Salvar de novo."
-    st_estudante "Quando o sinal voltou, o almoço estava lá duas vezes. O total ficou R$ 20 acima."
+    st_estudante "Eu tava no ônibus, voltando do campus, e fui lançar o almoço. R$ 20, do prato feito lá perto do bloco."
+    st_estudante "Aí a internet caiu, ficou aquela rodinha girando, girando, e eu toquei em Salvar de novo."
+    st_estudante "Quando o sinal voltou, o almoço tava lá duas vezes. E o total, com R$ 20 a mais."
     show st_estudante sentada at st_lugar("frente")
     $ cg_retirar()
     $ cam25_foco(0.52, 0.34, 1.16, t=2.6, desfoque=3.0)
@@ -107,13 +107,13 @@ label st_05_entrevista:
 
     $ cam25_sai(1.4)
     show st_mentora sentada at st_lugar("lado")
-    st_mentora "(baixinho) Agora a gente sabe quem, o quê e qual consequência."
+    st_mentora "(baixinho) Viu? Ela almoçou uma vez, o app contou duas, e ela passou três dias sem usar."
     if st_incidente_sabado:
         "{i}O ônibus, o sinal caindo, o toque repetido. Foi assim com o seu lanche de sábado.{/i}"
     else:
         "{i}O ônibus, o sinal caindo, o toque repetido. É a mesma história do seu lanche de sexta.{/i}"
 
-    st_estudante "Se fosse fácil, isso não acontecia."
+    st_estudante "Se fosse fácil, isso não acontecia, né?"
 
     menu (tipo="trabalho", questao="st_d05_ambiguidade"):
         "O que fazer com \"fácil\"?"
@@ -122,35 +122,35 @@ label st_05_entrevista:
             $ st_decidir("st_d05_ambiguidade", True)
             st_estudante "Naquela hora? Apagar o almoço repetido, sem medo de apagar o certo. E ver o total voltar ao normal."
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "Isso já dá para escrever e para testar. \"Fácil\" sozinho, não."
+            st_mentora "Boa, isso já dá pra escrever e pra testar. Só \"fácil\" não dava."
 
         "Anoto \"o app deve ser fácil\" e deixo o time decidir.":
             $ st_decidir("st_d05_ambiguidade", False)
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "(baixinho) [NOME_ST_MOBILE] vai entender uma coisa, [NOME_ST_QUALIDADE] outra e a [NOME_ST_ESTUDANTE] uma terceira. Ninguém consegue testar \"fácil\"."
+            st_mentora "(baixinho) O [NOME_ST_MOBILE] vai entender uma coisa, a [NOME_ST_QUALIDADE], outra, e a [NOME_ST_ESTUDANTE] tá pensando numa terceira. Como é que a gente testa \"fácil\"?"
             menu (tipo="trabalho", questao="st_d05_ambiguidade"):
                 "Como você pergunta de novo?"
                 "O que precisa acontecer para o problema que você contou não se repetir?" (ajuda=True, orientacao=_("Perguntar qual tarefa precisa ser possível transforma a palavra fácil em um resultado observável. A equipe pode então propor e testar uma solução ligada ao problema relatado.")):
-                    st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora."
+                    st_estudante "Eu preciso conseguir apagar o gasto que eu lancei errado. Mas com uma pergunta antes, pra eu não apagar o certo sem querer. E o total tem que mudar na hora."
                     show st_mentora sentada at st_lugar("lado")
-                    st_mentora "Boa. Essa regra resolve uma parte. Se o botão vai ser fácil de achar, a gente só confirma vendo gente de verdade usando."
+                    st_mentora "Boa. Essa regra já resolve uma parte. Agora, se o botão vai ser fácil de achar, só vendo gente de verdade usando."
 
         "Troco por \"moderno e intuitivo\", que soa mais profissional.":
             $ st_decidir("st_d05_ambiguidade", False)
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "(baixinho) Tá, e o que a Bia tem que conseguir fazer no aplicativo pra gente dizer que ficou fácil?"
+            st_mentora "(baixinho) Tá, e o que a [NOME_ST_ESTUDANTE] tem que conseguir fazer no aplicativo pra gente dizer que ficou fácil?"
             menu (tipo="trabalho", questao="st_d05_ambiguidade"):
                 "Como você pergunta de novo?"
                 "O que precisa acontecer para o problema que você contou não se repetir?" (ajuda=True, orientacao=_("Perguntar qual tarefa precisa ser possível transforma a palavra fácil em um resultado observável. A equipe pode então propor e testar uma solução ligada ao problema relatado.")):
-                    st_estudante "Eu preciso conseguir apagar o gasto que lancei errado. Com uma pergunta antes, para não apagar o certo sem querer. E o total tem que mudar na hora."
+                    st_estudante "Eu preciso conseguir apagar o gasto que eu lancei errado. Mas com uma pergunta antes, pra eu não apagar o certo sem querer. E o total tem que mudar na hora."
                     show st_mentora sentada at st_lugar("lado")
-                    st_mentora "Boa. Essa regra resolve uma parte. Se o botão vai ser fácil de achar, a gente só confirma vendo gente de verdade usando."
+                    st_mentora "Boa. Essa regra já resolve uma parte. Agora, se o botão vai ser fácil de achar, só vendo gente de verdade usando."
 
     $ advance_minutes(15)
     "{i}Você escreve a regra no roteiro e lê em voz alta para conferir:{/i}"
     "\"A pessoa pode excluir um gasto lançado por engano, com uma confirmação antes, e vê o total do mês atualizado.\""
     show st_estudante sentada at st_lugar("frente")
-    st_estudante "É isso. Simples assim."
+    st_estudante "É isso! Se tivesse isso aí, eu nem tinha desinstalado."
 
     hide st_ceo
     with dissolve
@@ -158,12 +158,12 @@ label st_05_entrevista:
     with dissolve
     st_ceo "Concordo que tem que funcionar. Mas, pra mim, fácil de verdade é nem precisar lançar nada!"
     $ cam25_foco(0.76, 0.34, 1.10, t=2.0)
-    st_ceo "A gente importa os gastos direto do banco, via Open Finance. E coloca medalhas para engajar. Investidor ama engajamento."
+    st_ceo "A gente puxa os gastos direto do banco, pelo Open Finance, e põe umas medalhas pra engajar. Investidor ama engajamento!"
     show st_estudante sentada at st_lugar("frente")
     $ cam25_foco(0.48, 0.34, 1.14, t=1.2)
-    st_estudante "Com todo respeito, eu não dou acesso ao meu banco para um app que erra o total."
+    st_estudante "Olha, com todo o respeito, eu não vou dar acesso ao meu banco pra um app que erra o total."
     st_estudante "E medalha não paga almoço."
-    st_ceo "Mas pensa na praticidade..."
+    st_ceo "Mas pensa na praticidade, você não ia precisar digitar mais nada..."
 
     $ cam25_sai(1.6)
     "{i}Os dois olham para você. [NOME_ST_MENTORA] não diz nada, mas o caderno dela está aberto numa página com uma palavra circulada: \"objetivo\".{/i}"
@@ -181,7 +181,7 @@ label st_05_entrevista:
             $ add_friendship_point("st_ceo", 1)
             st_estudante "..."
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "Espera. Se a gente não ouvir a [NOME_ST_ESTUDANTE], quem mais vai largar o app pelo mesmo motivo? E a retenção, [NOME_ST_CEO]?"
+            st_mentora "Espera aí. Se a gente não ouvir a [NOME_ST_ESTUDANTE], quantos mais vão largar o app pelo mesmo motivo? E como é que fica a retenção, [NOME_ST_CEO]?"
             menu (tipo="trabalho", questao="st_d05_conflito"):
                 "Como você recomeça?"
                 "Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum." (ajuda=True, orientacao=_("Perguntar pelo resultado desejado revela a necessidade por trás de cada proposta. Confiar no total e voltar a usar dá um objetivo comum para comparar prioridades e explicitar o que ficará de fora.")):
@@ -192,7 +192,7 @@ label st_05_entrevista:
             $ add_friendship_point("st_estudante", 1)
             st_ceo "Descartar? Assim, sem conversar?"
             show st_mentora sentada at st_lugar("lado")
-            st_mentora "A vontade de não lançar tudo à mão é real, e o [NOME_ST_CEO] vai trazer o pedido de volta mais forte. Descartar não resolve."
+            st_mentora "Calma. Digitar gasto por gasto cansa mesmo, nisso o [NOME_ST_CEO] tem razão. Se a gente só descartar, ele vai voltar com esse pedido, e mais forte."
             menu (tipo="trabalho", questao="st_d05_conflito"):
                 "Como você recomeça?"
                 "Peço que cada um diga o que quer ver acontecer e procuro o que os dois têm em comum." (ajuda=True, orientacao=_("Perguntar pelo resultado desejado revela a necessidade por trás de cada proposta. Confiar no total e voltar a usar dá um objetivo comum para comparar prioridades e explicitar o que ficará de fora.")):
@@ -201,29 +201,29 @@ label st_05_entrevista:
     $ advance_minutes(20)
     $ cam25_foco(0.52, 0.34, 1.12, t=2.4)
     st_estudante "Eu quero abrir o app e confiar no número. Saber quanto sobra até a bolsa cair."
-    st_ceo "Eu quero que os estudantes voltem. Que usem no segundo mês, no terceiro..."
+    st_ceo "E eu quero que os estudantes voltem, né? Que usem no segundo mês, no terceiro..."
     show st_mentora sentada at st_lugar("lado")
     $ cam25_sai()
-    st_mentora "Então os dois querem a mesma coisa: estudante que confia no total e volta a usar."
+    st_mentora "Ué, então vocês dois querem a mesma coisa: estudante que confia no total e volta a usar."
     show st_ceo mesa at st_lugar("apoio")
-    st_ceo "Retenção. É exatamente o que o fundo vai perguntar."
+    st_ceo "É, isso é a retenção. É bem o que o fundo vai perguntar."
     show st_ceo mesa at st_lugar("apoio")
     $ cam25_foco(0.78, 0.34, 1.14, t=3.0, desfoque=3.0)
-    st_ceo "Vou abrir o jogo: a retenção de 30 dias está em 22%%. Era 40. É isso que me tira o sono."
-    st_estudante "Égua. Então não sou só eu."
+    st_ceo "Vou abrir o jogo: a retenção de 30 dias tá em 22%%. Era 40! Eu tô assustado, gente."
+    st_estudante "Ah, então não fui só eu que larguei."
 
     $ cam25_sai(1.4)
     "{i}Você registra as duas coisas no roteiro, uma embaixo da outra:{/i}"
     "Prioridade: total confiável, com exclusão segura do gasto lançado por engano.\nHipótese a investigar: importar gastos do banco, que depende do consentimento da pessoa."
-    st_mentora "Ninguém perdeu nada aqui. Um pedido virou prioridade e o outro virou pergunta que a gente vai responder com calma."
+    st_mentora "Pronto, ninguém saiu perdendo. O total a gente resolve primeiro, e o banco a gente investiga com calma."
 
     $ advance_minutes(25)
     show st_estudante sentada at st_lugar("frente")
-    st_estudante "Preciso ir, que a monitoria começa às quatro. Mas olha, foi a primeira vez que alguém do app me perguntou o que aconteceu, e não o que eu queria."
+    st_estudante "Gente, eu preciso ir, que a monitoria começa às quatro. Mas olha, gostei. Nunca ninguém do app tinha me perguntado o que aconteceu, só o que eu queria."
     st_estudante "Anota meu número. Se precisar conferir alguma coisa, me chama."
     $ add_contact("st_estudante")
     show st_ceo mesa at st_lugar("apoio")
-    st_ceo "O meu também, [player_name]! Se eu estiver pedindo coisa demais, me diz o que vai atrasar. Eu escuto."
+    st_ceo "O meu também! E se eu estiver pedindo coisa demais, me diz o que vai atrasar. Eu escuto."
     $ add_contact("st_ceo")
 
     "{i}Bia põe a mochila nas costas e sai. Vinícius vai logo depois, já com o telefone na mão.{/i}"
@@ -233,7 +233,7 @@ label st_05_entrevista:
 
     $ advance_minutes(10)
     $ cam25_foco(0.26, 0.34, 1.10, t=2.6)
-    st_mentora "Viu? Duas vozes, um app. Bora passar isso a limpo enquanto está fresco."
+    st_mentora "Ufa, achei que aqueles dois iam brigar! Bora passar isso a limpo enquanto tá fresco."
     hide st_mentora
     with dissolve
     $ cam25_sai(1.0)

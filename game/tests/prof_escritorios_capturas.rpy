@@ -60,10 +60,10 @@ testsuite prof_escritorios_capturas:
             advance until "Desculpa a cara"
             pause 1.2
             $ ev_foto("st-07-proximo-lorena")
-            advance until "Agora a parte menos bonita"
+            advance until "Agora vem a parte menos"
             pause 1.2
             $ ev_foto("st-08-proximo-trio")
-            advance until "Agora o desafio"
+            advance until "E agora o desafio"
             pause 1.2
             $ ev_foto("st-09-proximo-metricas")
             advance until screen "choice"
@@ -83,7 +83,7 @@ testsuite prof_escritorios_capturas:
             pause 0.5
             keysym "K_ESCAPE"
             click id "cena_olhar_seguir"
-            advance until "Sentiu o atraso"
+            advance until "Sentiu como o"
             pause 1.2
             $ ev_foto("st-13-aberto-davi")
             advance until "Onze e meia"

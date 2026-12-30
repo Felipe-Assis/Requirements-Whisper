@@ -17,10 +17,10 @@ label st_10_almoco:
     show st_mentora neutral at st_lugar("atras")
     with dissolve
     $ cam25_sai(1.4)
-    st_mentora "Chegou na hora, [player_name]! Pega um prato antes que o Davi repita pela terceira vez."
+    st_mentora "Chegou na hora! Pega um prato antes que o Davi repita pela terceira vez."
     show st_mobile neutral at st_lugar("perto")
     with dissolve
-    st_mobile "Segunda vez. É a segunda. Tô em fase de crescimento."
+    st_mobile "Segunda! É a segunda vez. E eu tô em fase de crescimento."
     hide st_mentora
     hide st_mobile
     with dissolve
@@ -40,15 +40,15 @@ label st_10_almoco:
             show st_techlead sentado at st_lugar("esquerda")
             show st_mobile sentado at st_lugar("direita")
             with corte_de_plano
-            st_techlead "Senta aí. O Davi acabou de dizer que SMS é coisa de museu."
-            st_mobile "Eu disse que é coisa de código de verificação. Museu foi você que falou."
+            st_techlead "Senta aí! O Davi acabou de me dizer que SMS é coisa de museu."
+            st_mobile "Eu falei que é coisa de código de verificação! Quem falou em museu foi você."
             $ cam25_foco(0.28, 0.34, 1.10, t=2.4)
-            st_techlead "Veja bem: em 2004 eu ajudei a construir um internet banking por SMS. O cliente mandava \"SALDO\" e recebia o saldo de volta."
-            st_techlead "Funcionava. Quase sempre. Quando a operadora engasgava, a mensagem chegava duas vezes. E o saldo também."
+            st_techlead "Veja bem, em 2004 eu ajudei a fazer um internet banking que funcionava por SMS. O cliente mandava \"SALDO\" e recebia o saldo de volta."
+            st_techlead "Funcionava... quase sempre. Quando a operadora engasgava, a mensagem chegava duas vezes. E o saldo também!"
             $ cam25_foco(0.84, 0.34, 1.10, t=1.6)
-            st_mobile "Pera. O banco mandava o saldo duas vezes ou descontava duas vezes?"
+            st_mobile "Pera, o banco mandava o saldo duas vezes ou descontava duas vezes?"
             show st_techlead sentado at st_lugar("esquerda")
-            st_techlead "Depende do dia. É por isso que eu tenho cabelo branco onde ainda tenho cabelo."
+            st_techlead "Dependia do dia. Por isso que eu tenho cabelo branco onde ainda tenho cabelo."
             $ cam25_sai(1.6)
             "{i}Davi ri alto. Você lembra do almoço da Bia aparecendo duas vezes no app.{/i}"
 
@@ -56,18 +56,18 @@ label st_10_almoco:
                 "O que você pergunta?"
                 "Como vocês resolviam a mensagem duplicada?":
                     $ add_friendship_point("st_techlead", 1)
-                    st_techlead "Mal. A gente comparava o texto e o horário e torcia."
-                    st_techlead "Um dia te conto a versão certa. Ela tem a ver com o que a Bia viu no ônibus."
+                    st_techlead "Mal. A gente comparava o texto e o horário, e torcia."
+                    st_techlead "A versão certa eu te conto um dia desses. Tem a ver com o que a Bia viu no ônibus."
                 "Davi, você usaria SMS banking hoje?":
                     $ add_friendship_point("st_mobile", 1)
-                    st_mobile "Só se o meu celular virasse um tijolo. Mas pensa: rodava em qualquer aparelho, sem internet boa."
-                    st_mobile "É o que eu tento fazer no GranaGo. Quero ver como ele se sai no aparelho mais simples, com a conexão falhando."
+                    st_mobile "Só se o meu celular virasse um tijolo! Mas pensa que rodava em qualquer aparelho, sem precisar de internet boa."
+                    st_mobile "É isso que eu tento fazer no GranaGo. Quero ver como ele se vira no aparelho mais simples, com a conexão falhando."
 
             if get_friendship_point("st_techlead") >= 4:
                 show st_techlead sentado at st_lugar("esquerda")
-                st_techlead "Sabe, [player_name]? É bom ensinar alguém que pergunta o porquê. Pouca gente pergunta."
+                st_techlead "Sabe que eu gosto de ensinar quem pergunta o porquê? Quase ninguém pergunta."
             if get_friendship_point("st_mobile") >= 4:
-                st_mobile "E você já é oficialmente da roda do almoço. Vai ter que trazer um prato semana que vem, viu?"
+                st_mobile "E você já é oficialmente da roda do almoço! Semana que vem vai ter que trazer um prato, hein?"
 
         "Com Tainá e Lorena.":
             $ add_friendship_point("st_mentora", 1)
@@ -80,11 +80,11 @@ label st_10_almoco:
             show st_qualidade sentada at st_lugar("direita")
             with corte_com_gente
             st_qualidade "Senta aqui. A gente tava lendo uma avaliação: \"o app é bom, mas meu total tem personalidade própria\"."
-            st_mentora "Pelo menos é engraçada. As do banco não eram."
+            st_mentora "Pelo menos essa é engraçada. As reclamações do banco não eram."
             $ cam25_foco(0.28, 0.34, 1.12, t=3.2)
-            st_mentora "Passei cinco anos no atendimento. Todo dia alguém ligava achando que tinha perdido dinheiro. Igual a Bia."
+            st_mentora "Eu passei cinco anos no atendimento, e todo dia alguém ligava achando que tinha perdido dinheiro. Igualzinho à Bia."
             show st_mentora sentada at st_lugar("esquerda")
-            st_mentora "Na maioria das vezes o dinheiro estava lá. O que sumia era a confiança. Saí quando percebi que queria consertar a causa, não atender a consequência."
+            st_mentora "Quase sempre o dinheiro tava lá, mas a pessoa já não confiava mais. Eu saí porque queria consertar a causa, e não ficar atendendo quem já tinha levado o susto."
             $ cam25_foco(0.84, 0.34, 1.08, t=2.0)
             st_qualidade "E eu saí da sala de aula pelo mesmo motivo, só que com redação."
 
@@ -93,17 +93,17 @@ label st_10_almoco:
                 "O que você pergunta?"
                 "O que você aprendeu no atendimento do banco?":
                     $ add_friendship_point("st_mentora", 1)
-                    st_mentora "Que ninguém liga para reclamar de botão. A pessoa liga porque ficou com medo."
-                    st_mentora "Então eu sempre pergunto: o que essa pessoa estava tentando fazer quando sentiu medo?"
+                    st_mentora "Que ninguém liga pra reclamar de botão. A pessoa liga porque ficou com medo."
+                    st_mentora "Por isso eu sempre pergunto: o que essa pessoa tava tentando fazer quando ficou com medo?"
                 "Como é um teste de usabilidade na prática?":
                     $ add_friendship_point("st_qualidade", 1)
                     show st_qualidade sentada at st_lugar("direita")
-                    st_qualidade "Primeiro, você dá uma tarefa: \"lance o almoço de hoje e apague o que saiu errado\". Segundo, fica em silêncio e observa. Terceiro, anota onde a pessoa travou."
-                    st_qualidade "O mais difícil é o segundo. Dá vontade de apontar o botão. Oxe, mas aí você estraga o teste."
+                    st_qualidade "Primeiro você dá uma tarefa, tipo \"lança o almoço de hoje e apaga o que saiu errado\". Segundo, fica em silêncio, só olhando. Terceiro, anota onde a pessoa travou."
+                    st_qualidade "O mais difícil é o segundo. Dá uma vontade de apontar o botão! Mas, oxe, aí você estraga o teste."
 
             if get_friendship_point("st_mentora") >= 4:
                 show st_mentora sentada at st_lugar("esquerda")
-                st_mentora "Gosto de almoçar com você, [player_name]. Você pergunta como quem quer mesmo saber a resposta."
+                st_mentora "Eu gosto de almoçar com você, sabia? Você pergunta porque quer saber mesmo."
             if get_friendship_point("st_qualidade") >= 4:
                 show st_qualidade sentada at st_lugar("direita")
                 st_qualidade "No teste com o pessoal do primeiro ano, eu vou guardar uma cadeira pra você na sala de observação."
@@ -130,12 +130,12 @@ label st_10_almoco:
     with corte_com_gente
     "{i}A mesa fica em silêncio por um segundo. As duas rodas se juntam de novo em volta da travessa de farofa, agora vazia.{/i}"
 
-    st_qualidade "Tração, ele disse. Cadê a evidência de que alguém volta a usar o app depois da primeira semana?"
-    st_techlead "Calma. Ele vai perguntar isso para a gente antes de o fundo perguntar para ele. Dá tempo de ter a resposta."
+    st_qualidade "Tração, ele diz! E cadê a evidência de que alguém volta a usar o app depois da primeira semana?"
+    st_techlead "Calma. Ele vai perguntar isso pra gente antes de o fundo perguntar pra ele. Dá tempo de ter a resposta."
     show st_qualidade sentada at st_lugar("esquerda")
-    st_qualidade "Primeiro, o total certo. Segundo, gente voltando. Terceiro, aí sim, o fundo."
+    st_qualidade "Primeiro a gente acerta o total, depois o pessoal volta a usar. Aí sim, o fundo."
     $ cam25_foco(0.80, 0.36, 1.08, t=2.0)
-    st_techlead "Essa ordem eu assino. Só não conta para ele que eu concordei tão rápido."
+    st_techlead "Essa ordem eu assino. Só não conta pra ele que eu concordei tão rápido."
     $ cam25_foco(0.60, 0.40, 1.12, t=2.0)
     "{i}Tainá ri, e Davi aproveita a distração para cortar mais um pedaço do bolo.{/i}"
     st_techlead "Davi, quem trouxe esse bolo?"

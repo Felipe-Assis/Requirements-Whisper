@@ -46,9 +46,9 @@ testsuite escritorios_profundidade:
             renpy.unlink_save("rw_planos_proximo")
         advance until "Na tela da esquerda"
         assert eval not renpy.showing("cenario_meio")
-        advance until "Agora a parte menos bonita"
+        advance until "Agora vem a parte menos"
         assert eval renpy.showing("cenario_meio")
-        advance until "Agora o desafio"
+        advance until "E agora o desafio"
         # As métricas são desenhadas na tela do notebook, por cima da mesa.
         assert eval dict(renpy.get_zorder_list("master"))["coworking_conteudo"] > dict(renpy.get_zorder_list("master"))["cenario_meio"]
         advance until screen "choice"

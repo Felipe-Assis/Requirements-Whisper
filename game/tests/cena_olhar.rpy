@@ -129,7 +129,7 @@ testsuite cena_olhar:
         click id "cena_olhar_lista_caneca"
         click id "cena_olhar_seguir"
         pause until not screen "cena_olhar"
-        advance until "Sentiu o atraso"
+        advance until "Sentiu como o"
         advance until "Viu a parede"
         assert eval rw_co_estado()[1:] == rw_co_antes[1:]
         assert screen "conteudos_localidades"
