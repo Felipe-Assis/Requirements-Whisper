@@ -137,6 +137,8 @@ label im_corporativo_s6_conversar_co_supervisora:
     return
 
 label im_corporativo_s6_observar_central:
+    $ renpy.dynamic("telas_etapa")
+    $ telas_etapa = "vpn"
     "{i}Sexta à tarde. O painel da central está vermelho. Todas as barras com o mesmo assunto: VPN.{/i}"
     "{i}[NOME_CO_SUPERVISORA] passa por você sem parar e aponta uma cadeira atrás do Paulo.{/i}"
     $ corp_plano("central_atendimento_baia")

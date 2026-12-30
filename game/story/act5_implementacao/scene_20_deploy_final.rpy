@@ -110,6 +110,7 @@ label scene_20_deploy_final:
     "{i}Entre goles e risadas, o time revisita aprendizados: boas práticas, comunicação, bugs superados, amizade e memes dos erros.{/i}"
 
     # Decisão de deploy
+    $ telas_etapa = "decisao"
     scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ set_time(13, 30)
@@ -168,6 +169,7 @@ label scene_20_deploy_final:
     with dissolve
     $ advance_minutes(8)
 
+    $ telas_etapa = "falha"
     "{i}Tudo pronto... mas um bug crítico aparece no teste final: o sistema trava quando cadastra mais de 1000 pacientes.{/i}"
     show developer_test thinking at sa_lugar(left_zoom)
     developer_test "Segura o deploy. Bora repetir o cadastro? Quero ver onde trava."
@@ -210,6 +212,7 @@ label scene_20_deploy_final:
             "{i}Você ganhou o selo 'Bug Crítico Resolvido' no inventário.{/i}"
             $ inventario.append("badge_bug_buster")
 
+    $ telas_etapa = "corrigido"
     $ rw_audio_direct("celebracao")
     "{i}A equipe vê a mensagem: 'Deploy realizado com sucesso! Parabéns!' — O sistema está oficialmente no ar, com monitoramento ativo e checklist final arquivado.{/i}"
 

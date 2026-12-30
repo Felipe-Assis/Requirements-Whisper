@@ -167,6 +167,7 @@ label co_13_arquitetura:
     # Tarde: Edson e Kauã com o jogador; o resto da equipe fora.
     $ set_available("co_mentora", "co_legado", "co_qualidade", "co_supervisora")
     $ set_time(14, 30)
+    $ telas_etapa = "arquitetura"
     scene bg compasso_escritorio_tarde_ocupado
     with fade
     scene bg compasso_escritorio_telas_tarde

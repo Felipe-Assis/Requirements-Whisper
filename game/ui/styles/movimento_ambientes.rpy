@@ -12,12 +12,16 @@
 # quadro final. Quem já viu fica em persistent.rw_chegadas, por lugar. A tela que a acompanha
 # pergunta a rw_chegada_andando() e rw_chegada_vista(), e é refeita quando a câmera para.
 #
-# Parar e seguir: rw_movimento_parar("motivo") e rw_movimento_seguir("motivo"). As telas
-# de RW_MOVIMENTO_TELAS já param sozinhas.
-
-# Telas que param o lugar enquanto estão abertas.
-define RW_MOVIMENTO_TELAS = ("choice", "chat_with_backend", "escrita_input", "escrita_revisao", "escrita_exemplo",
-    "planejamento_quadro", "aprendizagem_oficina_orientacao", "glossario_termo", "teste_animado_tela", "co_limite_tela")
+# Parar e seguir: rw_movimento_parar("motivo") e rw_movimento_seguir("motivo"). Qualquer tela
+# aberta já para o fundo, também as novas. RW_MOVIMENTO_SEGUE lista as que não pedem leitura nem resposta.
+define RW_MOVIMENTO_SEGUE = {"say", "nvl", "notify", "skip_indicator",
+    # o próprio lugar
+    "cenario_endereco", "im_interior", "im_mapa", "im_deslocamento", "quarto_objetos", "quarto_ambiente",
+    "epilogo_quarto", "epilogo_titulo", "epilogo_convite", "campus_mesa_quadros", "conteudos_localidades",
+    "informacoes_demoday", "informacoes_mostra", "vn_emotes", "vn_sinal_releitura",
+    # avisos de canto e botões
+    "hud_avisos", "lugar_titulo", "inventory_button", "pausa_conversa", "autosave_feedback", "chamada_recebida_aviso",
+    "mensagem_recebida_aviso", "favor_aceito_aviso", "favor_concluido_aviso"}
 
 default persistent.rw_chegadas = set()
 
@@ -34,19 +38,17 @@ init python:
 
     def rw_movimento_ativo():
         """O lugar vivo da cena, de fora (RwAmbiente) ou de dentro (RwVivo), também sob a câmera 2.5D."""
-        for camada in ("master", "meio"):
-            for item in renpy.game.context().scene_lists.layers[camada]:
-                fundo = item.displayable
-                while isinstance(fundo, (renpy.display.motion.Transform, renpy.display.layout.Container, renpy.display.image.ImageReference)):
-                    if isinstance(fundo, renpy.display.image.ImageReference):
-                        fundo = fundo.target or (fundo.find_target() and fundo.target)
-                    elif isinstance(fundo, renpy.display.motion.Transform):
-                        fundo = fundo.child
-                    else:
-                        fundo = (fundo.children or [None])[0]
-                if isinstance(fundo, (RwAmbiente, RwVivo)):
-                    return fundo
-        return None
+        def procura(d):
+            if isinstance(d, (RwAmbiente, RwVivo)):
+                return d
+            if isinstance(d, renpy.display.image.ImageReference):
+                return procura(d.target or (d.find_target() and d.target))
+            if isinstance(d, renpy.display.layout.Container):
+                return next(filter(None, map(procura, d.children)), None)
+            if isinstance(d, (renpy.display.motion.Transform, renpy.display.layout.DynamicDisplayable)):
+                return procura(d.child)
+        itens = renpy.game.context().scene_lists.layers
+        return next(filter(None, (procura(i.displayable) for c in ("master", "meio") for i in itens[c])), None)
 
     # Todo seno do shader tem frequência em centésimos: a cada 200 pi segundos eles recomeçam juntos.
     RW_MOVIMENTO_CICLO = 200 * math.pi
@@ -63,11 +65,11 @@ init python:
         return mudou
 
     def rw_movimento_telas():
-        for tela in RW_MOVIMENTO_TELAS:
-            if renpy.get_screen(tela):
-                rw_movimento_parar("tela " + tela)
-            else:
-                rw_movimento_seguir("tela " + tela)
+        abertas = {t for t in renpy.get_showing_tags("screens") if not t.startswith("_")}
+        if abertas - RW_MOVIMENTO_SEGUE - set(config.overlay_screens):
+            rw_movimento_parar("tela")
+        else:
+            rw_movimento_seguir("tela")
 
     config.start_interact_callbacks.append(rw_movimento_telas)
 
@@ -175,22 +177,34 @@ init python:
         quem.folga = max(0, folga - 1)
         renpy.redraw(quem, max(cada, 0.04) if folga else cada)
 
+    def rw_chuva(rv, tempo):
+        """As duas cortinas de gotas, no mesmo relógio do vento: param junto com ele."""
+        for nome, dura in (("longe", .95), ("perto", .55)):
+            gotas = renpy.render(Image("images/cidade/chuva_%s.webp" % nome), 1920, 1080, 0, 0)
+            y = tempo / dura % 1 * 1080
+            rv.subpixel_blit(gotas, (0, y - 1080))
+            rv.subpixel_blit(gotas, (0, y))
+
     class RwAmbiente(renpy.Displayable):
         """Um lugar com vento. O tempo vem de rw_movimento_tempo, que para com escolha e bancada."""
 
-        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "vista", "primeiro", "vez", "lido", "salto", "folga"]
+        nosave = ["modelo", "imagens", "atraso", "ligado", "falhou", "ultimo", "soltas", "bando", "proximo_bando", "sorteio", "chegando", "vista", "primeiro", "vez", "lido", "salto", "folga", "pulou"]
         lido = vez = modelo = imagens = ligado = ultimo = soltas = bando = sorteio = None
-        falhou = chegando = vista = primeiro = False
+        falhou = chegando = vista = primeiro = pulou = chuva = False
         atraso = proximo_bando = salto = 0.0
 
-        def __init__(self, lugar, noite, arquivo, **properties):
+        def __init__(self, lugar, noite, arquivo, chuva=False, **properties):
             super(RwAmbiente, self).__init__(**properties)
-            self.lugar, self.noite, self.arquivo = lugar, noite, arquivo
-            self.parado = cenario_cobrir(arquivo)
+            self.lugar, self.noite, self.arquivo, self.chuva = lugar, noite, arquivo, chuva
+            # Sem movimento vale o mesmo corte em que a chegada termina.
+            x, y, largura = rw_dentro(*RW_AMBIENTES[lugar]["fim"])
+            self.parado = Transform(arquivo, crop=tuple(int(round(n)) for n in (x - largura / 2, y - largura * .28125, largura, largura * .5625)),
+                xysize=(1920, 1080))
             # Fora do save: quem carrega ou volta a fala encontra o lugar já no enquadramento final.
             self.chegando = bool(im_animacoes_ligadas()) and not (
                 renpy.in_rollback() or renpy.is_skipping() or _preferences.self_voicing)
             self.vista = lugar in persistent.rw_chegadas
+            self.pulou = renpy.is_skipping()
 
         def para_camera(self, inteira=False):
             if self.chegando:
@@ -209,11 +223,14 @@ init python:
                 horas = ("tras", "ceu") + RW_AMBIENTES[self.lugar].get("por_hora", ())
                 # A tarde tem máscaras próprias; só as luzes do prédio são as mesmas.
                 tarde = self.arquivo.endswith("_tarde.png")
+                def arquivo(nome):
+                    if nome == "nuvens" or nome in RW_AMBIENTES_SEM.get(self.lugar, ()) or (tarde and nome == "longe"):
+                        return "images/movimento/mov_%s.webp" % ("nuvens" if nome == "nuvens" else "sem_" + nome)
+                    if tarde and nome != "luzes":
+                        return pasta + "tarde_" + nome + ".webp"
+                    return pasta + nome + ("_" + hora if nome in horas else "") + ".webp"
                 # Oito, o que todo WebGL garante. A ordem é a do shader.
-                self.imagens = [Image(self.arquivo)] + [
-                    Image("images/movimento/mov_nuvens.webp" if nome == "nuvens" else
-                        pasta + "tarde_" + nome + ".webp" if tarde and nome != "luzes" else
-                        pasta + nome + ("_" + hora if nome in horas else "") + ".webp")
+                self.imagens = [Image(self.arquivo)] + [Image(arquivo(nome))
                     for nome in ("tras", "camadas", "vento", "longe", "ceu", "nuvens", "luzes")]
                 self.imagens.append(Image("images/movimento/mov_soltas.webp"))
             return self.imagens
@@ -228,6 +245,8 @@ init python:
             vez = renpy.game.context().current
             if self.vez not in (None, vez) or renpy.is_skipping():
                 self.chegando = False
+            if self.pulou or renpy.is_skipping():
+                persistent.rw_chegadas = persistent.rw_chegadas | {self.lugar}
             if renpy.get_mode() != "with":
                 self.vez = vez
             # Sem isto, ligar o movimento em Preferências só valeria no lugar seguinte.
@@ -282,7 +301,8 @@ init python:
                 self.modelo = Model(size=(largura, altura)).shader(self.programa())
                 for imagem in self.camadas()[:8]:
                     self.modelo.texture(imagem)
-                for nome, valor in (("sombra", dados["sombra"]), ("noite", 1.0 if self.noite else 0.0)):
+                for nome, valor in (("sombra", dados["sombra"]), ("noite", 1.0 if self.noite else 0.0),
+                        ("nuvem", dados.get("nuvem_tarde", (1.0, 1.0, 1.0)) if self.arquivo.endswith("_tarde.png") else (1.0, 1.0, 1.0))):
                     self.modelo.uniform("u_rw_" + nome, valor)
             self.modelo.uniform("u_rw_junto", junto)
             for nome in ("perto", "alto"):
@@ -297,6 +317,8 @@ init python:
             if self.bando:
                 self.desenha_bando(rv, tempo, zoom, tela)
             self.desenha_soltas(rv, dados, tempo, zoom, tela)
+            if self.chuva:
+                rw_chuva(rv, tempo)
             return rv
 
         def passa_tempo(self, dados, tempo, rajada, borda):
@@ -391,18 +413,15 @@ init python:
 
     config.predict_callbacks.append(rw_movimento_adiantar)
 
-    def rw_ambiente(arquivo):
+    def rw_ambiente(arquivo, dia="livre", lugar=None):
         """O fundo de um lugar: vivo, se ele tiver camadas; senão, a ilustração de sempre."""
         if arquivo not in RW_AMBIENTES_ARTE:
             return cenario_cobrir(arquivo)
         rw_movimento_iniciar()
-        lugar, noite = RW_AMBIENTES_ARTE[arquivo]
-        fundo = RwAmbiente(lugar, noite, arquivo)
-        # Os passeios caem no dia livre da semana; de dia, a tabela não prevê chuva neles.
-        if noite and im_animacoes_ligadas() and 1 <= im_semana_atual <= 8 and rw_tempo(current_route(), im_semana_atual, "livre")["chove"]:
-            return Fixed(fundo, *[At(Fixed(gotas, Transform(gotas, ypos=1080), xysize=(1920, 2160)), cidade_cai(t))
-                for gotas, t in (("images/cidade/chuva_longe.webp", 0.95), ("images/cidade/chuva_perto.webp", 0.55))], xysize=(1920, 1080))
-        return fundo
+        nome, noite = RW_AMBIENTES_ARTE[arquivo]
+        # As artes de dia são de sol: nelas não chove.
+        return RwAmbiente(nome, noite, arquivo, noite and 1 <= im_semana_atual <= 8
+            and rw_tempo(current_route(), im_semana_atual, dia, lugar=lugar)["chove"])
 
     # Uma sala acesa que apaga por um trecho do período. O período é o ciclo inteiro dividido por vezes.
     RW_MOVIMENTO_ACESA = """
@@ -509,8 +528,8 @@ init python:
         vec3 rw_ceu(vec2 p, vec2 q) {
             vec3 s = texture2D(tex5, q).rgb;
             vec2 b = rw_nuvem(p, u_rw_alto), a = rw_nuvem(p, u_rw_perto);
-            vec3 cb = mix(mix(vec3(0.80, 0.875, 0.96), vec3(0.99, 0.995, 1.0), b.y), s + vec3(0.050, 0.070, 0.125), u_rw_noite);
-            vec3 ca = mix(mix(vec3(0.80, 0.87, 0.95), vec3(1.0), a.y), s + vec3(0.075, 0.10, 0.165) * (0.55 + 0.6 * a.y), u_rw_noite);
+            vec3 cb = mix(mix(vec3(0.80, 0.875, 0.96), vec3(0.99, 0.995, 1.0), b.y) * u_rw_nuvem, s + vec3(0.050, 0.070, 0.125), u_rw_noite);
+            vec3 ca = mix(mix(vec3(0.80, 0.87, 0.95), vec3(1.0), a.y) * u_rw_nuvem, s + vec3(0.075, 0.10, 0.165) * (0.55 + 0.6 * a.y), u_rw_noite);
             s = mix(s, cb, b.x * mix(0.80, 0.75, u_rw_noite));
             return mix(s, ca, a.x * mix(1.0, 0.85, u_rw_noite));
         }
@@ -540,6 +559,7 @@ init 1 python:
             uniform float u_rw_rajada;
             uniform float u_rw_noite;
             uniform float u_rw_sombra;
+            uniform vec3 u_rw_nuvem;
             uniform vec3 u_rw_cam;
             uniform vec3 u_rw_junto;
             uniform vec4 u_rw_perto;
@@ -549,7 +569,7 @@ init 1 python:
         """, vertex_200="""
             v_tex_coord = a_tex_coord;
         """, fragment_functions=RW_MOVIMENTO_FORA + RW_MOVIMENTO_LUZ[_rw_luz], fragment_300="""
-            // O motor só declara o que aparece aqui: tex5 tex6 u_rw_tempo u_rw_rajada u_rw_sombra u_rw_perto u_rw_alto
+            // O motor só declara o que aparece aqui: tex5 tex6 u_rw_tempo u_rw_rajada u_rw_sombra u_rw_nuvem u_rw_perto u_rw_alto
             vec2 p = rw_olhar(v_tex_coord, u_rw_cam);
             vec2 z = rw_olhar(v_tex_coord, u_rw_junto);
             vec2 u = rw_uv(p);

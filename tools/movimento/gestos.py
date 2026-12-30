@@ -1,10 +1,12 @@
 """Peças dos momentos de história (M03), tiradas das próprias ilustrações.
 
-Uso: py -3 tools/movimento/gestos.py
+Uso: python tools/movimento/gestos.py
 """
 import os
 import cv2
 import numpy as np
+
+from atras import copia_vizinho
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SAIDA = os.path.join(RAIZ, "game/images/movimento")
@@ -49,16 +51,14 @@ def onibus_tarde():
     ceu /= np.maximum(vale, 1e-3)[..., None]
     k = np.clip(perto * 1.3, 0, 1)[..., None]
     fundo[:alto] = (a * (1 - k) + ceu * k)[:alto]
-    # Atrás do tronco, cada linha liga um lado ao outro; o que a palmeira descobre é o lado direito.
-    baixo = np.zeros(a.shape[:2], np.float32)
-    for y in range(alto, 748):
-        xs = np.flatnonzero(tronco[y])
-        e, d = xs[0] - 2, xs[-1] + 2
-        k = np.clip(np.linspace(-0.6, 1.0, d - e + 1), 0, 1)[:, None]
-        if 645 < y < 690:  # o tênis de quem corre encosta no tronco
-            k = k * 0
-        fundo[y, e:d + 1] = a[y, e - 4:e + 1].mean(0) * (1 - k) + a[y, d:d + 5].mean(0) * k
-        baixo[y, e:d + 1] = 1
+    # Atrás do tronco entra a orla ao lado, copiada na mesma altura. De gente e do outro tronco não se copia.
+    baixo = (cv2.dilate(tronco, np.ones((1, 5), np.uint8)) > 0).astype(np.float32)
+    baixo[:alto] = baixo[748:] = 0
+    fora = [[(88, 500), (156, 500), (156, 632), (88, 632)], [(200, 488), (350, 488), (350, 720), (200, 720)],
+            [(370, 488), (460, 488), (460, 652), (370, 652)], [(596, 380), (640, 380), (640, 760), (596, 760)], [(430, 400), (640, 400), (640, 514), (430, 514)]]
+    fora = np.maximum.reduce([poligono(a.shape, f) for f in fora] + [255 - vidro])
+    faixa = np.s_[alto - 12:760]
+    fundo[faixa] = np.where(baixo[faixa][..., None] > 0, copia_vizinho(a[faixa], baixo[faixa] * 255, fora[faixa], lado=520), fundo[faixa])
     # Parada, a camada refaz a ilustração: onde o céu refeito difere da arte, ela cobre a diferença.
     alfa[:alto] = np.maximum(alfa, np.clip(np.abs(a - fundo).max(2) / 45, 0, 1))[:alto]
     alfa[alto:] = (cv2.GaussianBlur(cv2.erode(baixo, np.ones((1, 7))), (0, 0), 2))[alto:]

@@ -207,6 +207,7 @@ label scene_19_testes_seguranca:
     hide developer_security
 
     # Padding: Revisão coletiva e resolução colaborativa de bugs/vulns
+    $ telas_etapa = "teste" if rast_lacuna_achada("saude_rast_acesso") else "teste_falha"
     scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ time_at_least(14, 0)
@@ -258,6 +259,7 @@ label scene_19_testes_seguranca:
 
     $ rw_gesto("sol")
     "{i}No começo da tarde, a correção passa nos testes e segue para revisão.{/i}"
+    $ telas_etapa = "teste"
     $ energia_gastar(1, _("dia inteiro caçando bugs"))
 
     # Tempo livre da semana 7. A cena seguinte já troca o fundo.

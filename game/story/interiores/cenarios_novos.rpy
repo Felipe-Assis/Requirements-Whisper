@@ -1,4 +1,4 @@
-label cenario_chegada(lugar, forcar=False):
+label cenario_chegada(lugar, forcar=False, dia="livre"):
     $ renpy.dynamic("cn_fachada", "cn_chave", "cn_nome")
     $ cn_fachada = cenario_fachada(lugar)
     $ cn_chave = (lugar, "entrada" if lugar == "pontes" else time_period())
@@ -7,9 +7,9 @@ label cenario_chegada(lugar, forcar=False):
             $ renpy.error("Fachada ainda não entregue: " + cn_fachada)
         $ renpy.scene()
         if lugar == "pontes":
-            $ renpy.show("bg " + favor_sala_bg("favor_pontes_entrada", im_semana_atual), what=rw_ambiente("images/favores/bg/pontes_exterior%s.png" % ("_noite" if time_period() == "noite" else "")))
+            $ renpy.show("bg " + favor_sala_bg("favor_pontes_entrada", im_semana_atual), what=rw_ambiente("images/favores/bg/pontes_exterior%s.png" % ("_noite" if time_period() == "noite" else ""), dia, lugar))
         else:
-            $ renpy.show("bg " + ("favor_" if "/favores/" in cn_fachada else "") + cn_fachada.rsplit("/", 1)[-1][:-4], what=rw_ambiente(cn_fachada))
+            $ renpy.show("bg " + ("favor_" if "/favores/" in cn_fachada else "") + cn_fachada.rsplit("/", 1)[-1][:-4], what=rw_ambiente(cn_fachada, dia, lugar))
         $ cn_nome = __(MAPA_LUGARES[lugar]["nome"])
         window hide
         $ lugar_titulo_chegar(lugar, segura=lambda: rw_chegada_andando() and not rw_chegada_vista())

@@ -59,6 +59,22 @@ init python:
         escala = abs(m[8]) or 1.0
         return [tuple(float(n / escala) for n in m[i:i + 3]) for i in (0, 3, 6)]
 
+    def rw_telas_escrita(chave, n):
+        """As frases da figura n, do tamanho do desenho e na língua do jogo; None se ela não tem o que ler."""
+        q = RW_TELAS["quadros"][chave]
+        frases = q["textos"][q["texto_de"][n]] if "textos" in q else ()
+        if not frases:
+            return None
+        partes = []
+        for texto, x, y, tam, larg, cor, lado in frases:
+            # A frase traduzida pode crescer um pouco para o lado livre; além disso, encolhe.
+            cabe = min(larg * 1.3, q["pagina"][0] - 16)
+            linha = Text(__(texto), font=LETREIRO_FONTE, size=int(tam), color=cor, layout="nobreak")
+            ancora = {"left": 0.0, "center": .5, "right": 1.0}[lado]
+            partes.append(Transform(linha, xysize=(int(cabe), int(tam * 1.4)), fit="scale-down", xpos=int(x + larg * ancora), xanchor=ancora,
+                ypos=int(y - tam * .36), yanchor=.5))
+        return Fixed(*partes, xysize=tuple(q["pagina"]))
+
     class RwTelas(RwVivo):
         nosave = RwVivo.nosave + ["momento", "comeco"]
         momento = None
@@ -76,19 +92,25 @@ init python:
 
         def conteudos(self):
             cena = self.dados["cena"]
-            momento = rw_telas_momento(cena)
-            return momento, [rw_telas_conteudo(cena, momento, tela) for tela, _cantos, _luz in self.dados["telas"]]
+            momento = rw_telas_momento(cena, "_noite" in self.arte)
+            # O aviso da história ocupa a TV da central (cenario_servico_mostrar): as filas esperam ele sair.
+            aviso = renpy.showing("servico_local") and cenario_informacao_servico()
+            return momento, [[] if tela == "tv" and aviso else rw_telas_conteudo(cena, momento, tela) for tela, _cantos, _luz in self.dados["telas"]]
 
         def programas(self):
-            return ["rw.telas_luz", "rw.telas_conteudo"] + (self.sala.programas() if self.sala else [])
+            return ["rw.telas_luz", "rw.telas_conteudo", "rw.telas_escrita"] + (self.sala.programas() if self.sala else [])
+
+        def mapa(self, fim):
+            """Máscara (k) ou luz (l1 a l3). A mesma sala em outra hora usa o mesmo arquivo."""
+            return RW_TELAS_PASTA + "%s_%s.webp" % (self.dados.get("mapas", {}).get(fim, self.arte), fim)
 
         def mapas(self):
             quantos = max(luz for _tela, _cantos, luz in self.dados["telas"]) // 3 + 1
-            return [RW_TELAS_PASTA + "%s_l%d.webp" % (self.arte, min(n, quantos)) for n in (1, 2, 3)]
+            return [self.mapa("l%d" % min(n, quantos)) for n in (1, 2, 3)]
 
         def figuras(self):
             chaves = {chave for conteudo in self.conteudos()[1] for chave, _dura in conteudo}
-            return (self.sala.figuras() if self.sala else []) + [self.dados["arquivo"], RW_TELAS_PASTA + self.arte + "_k.webp"] + sorted(set(self.mapas())) + sorted(
+            return (self.sala.figuras() if self.sala else []) + [self.dados["arquivo"], self.mapa("k")] + sorted(set(self.mapas())) + sorted(
                 RW_TELAS_PASTA + RW_TELAS["quadros"][chave]["folha"] for chave in chaves)
 
         def poe(self, rv, escala, tempo):
@@ -130,7 +152,7 @@ init python:
                 modelo = self.modelos.get((i, chave))
                 if modelo is None:
                     modelo = self.modelos[i, chave] = Model(size=(int(pw * k + .5), int(ph * k + .5))).shader("rw.telas_conteudo")
-                    modelo.texture(Image(RW_TELAS_PASTA + q["folha"])).texture(Image(RW_TELAS_PASTA + self.arte + "_k.webp"))
+                    modelo.texture(Image(RW_TELAS_PASTA + q["folha"])).texture(Image(self.mapa("k")))
                     modelo.uniform("u_rw_onde", (float(px), float(py), float(pw), float(ph))).uniform("u_rw_arte", (float(w), float(h)))
                     modelo.uniform("u_rw_noite", noite).uniform("u_rw_tela", float(i))
                     for nome, linha in zip("xyz", rw_telas_homografia(cantos)):
@@ -138,6 +160,17 @@ init python:
                 (fw, fh), (cw, ch), (dw, dh), m = q["tamanho"], q["celula"], q["dentro"], q["margem"]
                 modelo.uniform("u_rw_celula", ((n % (fw // cw) * cw + m) / float(fw), (n // (fw // cw) * ch + m) / float(fh), dw / float(fw), dh / float(fh)))
                 rv.blit(modelo.render(int(pw * k + .5), int(ph * k + .5), 0, 0), (px * k, py * k))
+                qual = (i, chave, q["texto_de"][n], _preferences.language) if "textos" in q else None
+                if qual and qual not in self.modelos:
+                    escrita = rw_telas_escrita(chave, n)
+                    self.modelos[qual] = escrita and Model(size=(int(pw * k + .5), int(ph * k + .5))).shader("rw.telas_escrita").texture(escrita).texture(
+                        Image(self.mapa("k")))
+                    if escrita:
+                        self.modelos[qual].uniform("u_rw_onde", (float(px), float(py), float(pw), float(ph))).uniform("u_rw_arte", (float(w), float(h))).uniform("u_rw_tela", float(i))
+                        for nome, linha in zip("xyz", rw_telas_homografia(cantos)):
+                            self.modelos[qual].uniform("u_rw_h" + nome, linha)
+                if qual and self.modelos[qual]:
+                    rv.blit(self.modelos[qual].render(int(pw * k + .5), int(ph * k + .5), 0, 0), (px * k, py * k))
             if self.sala:
                 self.sala.nasceu, self.sala.desde = self.nasceu, self.desde
                 self.sala.poe(rv, largura / 1600.0, tempo)
@@ -160,7 +193,7 @@ init python:
         varying vec2 v_tex_coord;
     """, vertex_200="""
         v_tex_coord = a_tex_coord;
-    """, fragment_functions="""
+    """, fragment_functions=RW_VIVO_PRECISAO + """
         vec3 rw_mapa(vec3 a) { return pow(max(a - 0.04, 0.0) / 0.96, vec3(1.6)); }
     """, fragment_300="""
         vec3 a = rw_mapa(texture2D(tex1, v_tex_coord).rgb), b = rw_mapa(texture2D(tex2, v_tex_coord).rgb), d = rw_mapa(texture2D(tex3, v_tex_coord).rgb);
@@ -185,12 +218,33 @@ init python:
         varying vec2 v_tex_coord;
     """, vertex_200="""
         v_tex_coord = a_tex_coord;
-    """, fragment_300="""
+    """, fragment_functions=RW_VIVO_PRECISAO, fragment_300="""
         vec3 p = vec3(u_rw_onde.xy + v_tex_coord * u_rw_onde.zw, 1.0);
         vec3 k = texture2D(tex1, p.xy / u_rw_arte, -12.0).rgb;
         vec2 s = clamp(vec2(dot(u_rw_hx, p), dot(u_rw_hy, p)) / dot(u_rw_hz, p), -0.01, 1.01);
         vec3 t = texture2D(tex0, u_rw_celula.xy + s * u_rw_celula.zw, -0.6).rgb * (1.0 - 0.22 * dot(s - 0.5, s - 0.5));
         gl_FragColor = vec4(mix(t * 0.90 + 0.035, t, u_rw_noite), 1.0) * k.r * step(abs(floor(k.b * 255.0 / 12.0) - u_rw_tela), 0.5);
+    """)
+
+    # As frases por cima do quadro, na mesma perspectiva e atrás das mesmas cabeças. tex0 = o texto; tex1 = máscara.
+    renpy.register_shader("rw.telas_escrita", private_uniforms=True, variables="""
+        uniform sampler2D tex0;
+        uniform sampler2D tex1;
+        uniform vec4 u_rw_onde;
+        uniform vec2 u_rw_arte;
+        uniform vec3 u_rw_hx;
+        uniform vec3 u_rw_hy;
+        uniform vec3 u_rw_hz;
+        uniform float u_rw_tela;
+        attribute vec2 a_tex_coord;
+        varying vec2 v_tex_coord;
+    """, vertex_200="""
+        v_tex_coord = a_tex_coord;
+    """, fragment_functions=RW_VIVO_PRECISAO, fragment_300="""
+        vec3 p = vec3(u_rw_onde.xy + v_tex_coord * u_rw_onde.zw, 1.0);
+        vec3 k = texture2D(tex1, p.xy / u_rw_arte, -12.0).rgb;
+        vec2 s = vec2(dot(u_rw_hx, p), dot(u_rw_hy, p)) / dot(u_rw_hz, p);
+        gl_FragColor = texture2D(tex0, clamp(s, 0.0, 1.0), -0.6) * k.r * step(abs(floor(k.b * 255.0 / 12.0) - u_rw_tela), 0.5);
     """)
 
 # Depois de todas as imagens do jogo: o nome continua o mesmo e nenhuma cena muda.

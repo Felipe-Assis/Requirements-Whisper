@@ -1,14 +1,24 @@
-# Monitores acesos (M05): conteúdo certo para a semana e a hora, só dentro da tela, e o botão que desliga.
+# Monitores acesos (M05): conteúdo certo para a etapa da história, só dentro da tela, e o botão que desliga.
 label rw_telas_cena:
     window hide
     $ renpy.scene()
-    $ agenda_semana_atual = rw_tela_caso[1]
-    $ set_time(rw_tela_caso[2], 0)
+    $ telas_etapa = rw_tela_caso[1]
     $ renpy.show("bg " + rw_tela_caso[0])
     "Um monitor."
     return
 
 init python:
+    def rw_telas_etapas_das_cenas():
+        import re
+        achadas = set()
+        for arquivo in renpy.list_files():
+            if arquivo.startswith("story/") and arquivo.endswith(".rpy"):
+                for linha in renpy.open_file(arquivo, "utf-8"):
+                    if "telas_etapa = " in linha:
+                        # "a" if rast_lacuna_achada("x") else "b": o que está dentro dos parênteses não é etapa.
+                        achadas.update(re.findall(r'"(\w+)"', re.sub(r"\(.*?\)", "", linha.split("telas_etapa = ")[1])))
+        return achadas
+
     def rw_telas_faltas():
         """Todo conteúdo da tabela tem quadros, arquivo e tela que o mostra."""
         faltas = []
@@ -60,33 +70,37 @@ testsuite evo_monitores:
         assert eval not rw_telas_faltas()
 
     testcase nada_adianta_a_historia:
-        # A lista que trava em 1000 pacientes só aparece depois do teste final, às 13h30 da última quarta.
+        # Só a etapa muda as telas. Semana e hora, sozinhas, não mudam nada.
         $ agenda_semana_atual = 8
-        $ set_time(9, 0)
-        assert eval rw_telas_momento("saude7") == "teste" and rw_telas_momento("startup7") == "teste" and rw_telas_momento("compasso7") == "no_ar"
-        $ set_time(13, 38)
-        assert eval rw_telas_momento("saude7") == "trava" and rw_telas_momento("startup7") == "lancamento"
         $ set_time(23, 30)
-        assert eval rw_telas_momento("compasso7") == "janela"
-        $ agenda_semana_atual = 3
-        assert eval rw_telas_momento("saude7") == "noite" and rw_telas_momento("central7") == "comum"
-        $ set_time(10, 0)
-        assert eval all(rw_telas_momento(c) == "papel" for c in ("saude7", "startup7", "compasso7"))
+        assert eval all(rw_telas_momento(c) == "papel" for c in RW_TELAS_MOMENTOS)
+        assert eval rw_telas_momento("saude7", True) == "noite" and rw_telas_momento("central7", True) == "papel"
+        $ telas_etapa = "janela_carga"
+        assert eval rw_telas_momento("compasso7", True) == "janela_carga" and rw_telas_momento("central7") == "papel"
+        # Toda etapa que uma cena usa existe, e toda etapa da tabela é usada por alguma cena.
+        $ rw_tela_etapas = {e for c in RW_TELAS_MOMENTOS.values() for e in c} - {"papel", "noite"}
+        assert eval rw_tela_etapas == rw_telas_etapas_das_cenas()
+
+    testcase texto_traduzivel:
+        # O que se lê no painel e no monitor da frente está na lista que a tradução alcança.
+        assert eval {f[0] for q in RW_TELAS["quadros"].values() for l in q.get("textos", ()) for f in l} == set(RW_TELAS_TEXTOS)
 
     testcase acende_e_para:
-        parameter caso = [("escritorio_interior_manha_ocupado", 3, 9), ("escritorio_interior_tarde_ocupado", 6, 15), ("escritorio_interior_tarde_ocupado", 8, 14),
-            ("escritorio_interior_noite_ocupado", 7, 20), ("startup_coworking_aberto", 2, 10), ("startup_coworking_tarde", 8, 14), ("startup_coworking_noite", 7, 20),
-            ("compasso_escritorio_aberto", 1, 9), ("compasso_escritorio_tarde_ocupado", 6, 15), ("compasso_escritorio_noite_ocupado", 8, 23),
-            ("central_atendimento_tarde", 6, 15), ("central_atendimento_noite", 4, 19)]
+        parameter caso = [("escritorio_interior_manha_ocupado", "papel"), ("escritorio_interior_tarde_ocupado", "codigo"), ("escritorio_interior_tarde_ocupado", "teste_falha"),
+            ("escritorio_interior_tarde_ocupado", "decisao"), ("escritorio_interior_tarde_ocupado", "falha"), ("escritorio_interior_tarde_ocupado", "corrigido"),
+            ("escritorio_interior_noite_ocupado", "teste"), ("startup_coworking_aberto", "papel"), ("startup_coworking_tarde", "codigo"), ("startup_coworking_tarde", "lancamento"),
+            ("startup_coworking_noite", "teste"), ("compasso_escritorio_aberto", "papel"), ("compasso_escritorio_tarde_ocupado", "codigo"),
+            ("compasso_escritorio_noite_ocupado", "janela_carga"), ("compasso_escritorio_noite_ocupado", "janela_ligado"),
+            ("central_atendimento_tarde", "vpn"), ("central_atendimento_tarde", "reaberto"), ("central_atendimento_noite", "almoco")]
         $ rw_tela_caso = caso
         run Jump("rw_telas_cena")
         pause until "Um monitor."
         pause 0.8
         assert eval isinstance(rw_movimento_ativo(), RwTelas) and rw_movimento_ativo().modelos and not rw_movimento_ativo().falhou
-        screenshot rw_insp.cap("%s_%d_1" % caso[:2])
+        screenshot rw_insp.cap("%s_%s_1" % caso[:2])
         $ rw_tela_a = rw_vivo_pontos()
         pause 4.0
-        screenshot rw_insp.cap("%s_%d_2" % caso[:2])
+        screenshot rw_insp.cap("%s_%s_2" % caso[:2])
         $ rw_tela_b = rw_vivo_pontos()
         $ rw_movimento_parar("teste")
         pause 0.8
@@ -97,7 +111,7 @@ testsuite evo_monitores:
         $ persistent.vida_movimento = False
         $ renpy.restart_interaction()
         pause 0.5
-        screenshot rw_insp.cap("%s_%d_parado" % caso[:2])
+        screenshot rw_insp.cap("%s_%s_parado" % caso[:2])
         $ rw_tela_d = rw_vivo_pontos()
         $ rw_tela_mexeu, rw_tela_acendeu = rw_telas_iguais(rw_tela_a, rw_tela_b), rw_telas_iguais(rw_tela_a, rw_tela_d)
         $ print("TELAS", caso, rw_tela_mexeu, rw_tela_acendeu)

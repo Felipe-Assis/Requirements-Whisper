@@ -34,9 +34,3 @@ transform cidade_cruza(x0, x1, t):
             ease 0.28 yoffset -9.0
             ease 0.28 yoffset 0.0
             repeat 6
-
-transform cidade_cai(t):
-    subpixel True
-    xoffset 0 yoffset -1080
-    linear t yoffset 0
-    repeat

@@ -93,6 +93,22 @@ init python:
                 modelo.uniform("u_rw_desde", self.desde)
                 rv.blit(modelo.render(w, h, 0, 0), (x, y))
 
+    class RwChuva(RwVivo):
+        """Só as gotas, por cima de um plano da cidade."""
+        ate = 1e9
+
+        def __init__(self, **properties):
+            super(RwChuva, self).__init__("chuva", parado=Null(1920, 1080), **properties)
+
+        def programas(self):
+            return ()
+
+        def figuras(self):
+            return ["images/cidade/chuva_longe.webp", "images/cidade/chuva_perto.webp"]
+
+        def poe(self, rv, escala, tempo):
+            rw_chuva(rv, tempo)
+
     def rw_vivo(arquivo):
         return RwVivo(arquivo) if arquivo in RW_VIVOS else Image(arquivo)
 
@@ -114,7 +130,13 @@ init python:
         attribute vec4 a_position;
         varying vec2 v_tex_coord;
     """
-    RW_VIVO_FUNCOES = """
+    # Sem alta precisão o ruído do vapor vira quadrado: o programa é recusado e fica a ilustração.
+    RW_VIVO_PRECISAO = """
+#if defined(GL_ES) && !defined(GL_FRAGMENT_PRECISION_HIGH)
+#error Sem precisao para o movimento: fica a ilustracao.
+#endif
+"""
+    RW_VIVO_FUNCOES = RW_VIVO_PRECISAO + """
         float rw_vento1(float x, float t) {
             float a = t * 0.62 - x * 0.0021;
             return clamp(0.46 + 0.36 * sin(a) + 0.24 * sin(a * 2.3 + 1.0), 0.05, 2.0);

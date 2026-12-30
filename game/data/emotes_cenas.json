@@ -138,7 +138,7 @@
    "reason": "Feliz, mas pondera que cadastro não é uso."
   },
   {
-   "source": "game/story/rota_startup/st_16_codificacao.rpy:228",
+   "source": "game/story/rota_startup/st_16_codificacao.rpy:229",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "surpresa",
@@ -194,7 +194,7 @@
    "reason": "Retoma o roteiro com calma antes de alterar o legado."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:131",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:135",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "reflexao",
@@ -202,7 +202,7 @@
    "reason": "Pede para consultar o plano antes de agir."
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:164",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:169",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "preocupacao",
@@ -358,7 +358,7 @@
    "reason": "O registro ajudou a localizar o problema."
   },
   {
-   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:212",
+   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:213",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "surpresa",
@@ -614,7 +614,7 @@
    "reason": "Imagina aposentar a planilha de auditoria."
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:174",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:176",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reflexao",
@@ -702,7 +702,7 @@
    "reason": "Brinca sobre o café no notebook (risos)."
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:227",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:230",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "alegria",

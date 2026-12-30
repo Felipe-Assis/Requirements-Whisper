@@ -72,6 +72,8 @@ define RW_AMBIENTES = {
     "casarao": {
         "cam": (783, 735, 1000), "fim": (768, 438, 1500), "chega": 3.4,
         "perto": (.70, -70, 26, 500), "alto": (.42, 20, 13, 100), "sombra": -250,
+        # À tarde as nuvens pintadas são creme; sem isto, a que anda sai branca de meio-dia.
+        "nuvem_tarde": (0.98, 0.90, 0.845),
         "solta": [("petala", (20, 240, 420, 500), (870, 930), 14, (8, 12)),
                   ("folha", (30, 40, 620, 130), (885, 940), 5, (9, 13))],
         "aves": (20, 90),
@@ -138,6 +140,22 @@ define RW_AMBIENTES = {
     },
 }
 
+# Camadas que o lugar não tem: árvore de longe que balança e luz do prédio. Todos usam o mesmo mov_sem_<nome>.webp.
+# À tarde nenhum lugar tem "longe".
+define RW_AMBIENTES_SEM = {
+    "academia": ("luzes",),
+    "aceleradora": ("longe", "luzes"),
+    "aterro": ("longe",),
+    "bandejao": ("longe", "luzes"),
+    "casarao": ("longe", "luzes"),
+    "galeria": ("longe", "luzes"),
+    "instituto": ("longe", "luzes"),
+    "orla": ("longe",),
+    "pontes": ("luzes",),
+    "praca": ("longe", "luzes"),
+    "republica": ("luzes",),
+}
+
 # A arte que já está no jogo e o lugar a que ela pertence. O segundo campo é True à noite.
 define RW_AMBIENTES_ARTE = {
     "images/bg/mercado_exterior_dia.png": ("mercado", False),
@@ -181,6 +199,17 @@ define RW_AMBIENTES_ARTE = {
     "images/favores/bg/pontes_exterior_noite.png": ("pontes", True),
 }
 
+init -1 python:
+    def rw_vapor_casarao(cor):
+        """As cinco saídas de vapor do balcão; a cor vem da luz da hora."""
+        return [("vapor", onde, (), {"boca": boca, "vapor": vapor, "cor": cor}) for onde, boca, vapor in (
+            ((923, 242, 440, 128), (1143.8, 366.7, 47.9, 99.0), (0.10, 9.1, 0.30)),
+            ((1059, 311, 115, 119), (1116.7, 426.0, 12.5, 91.7), (0.26, 5.3, 0.52)),
+            ((1093, 311, 115, 119), (1151.0, 426.0, 12.5, 91.7), (0.26, 6.7, 0.52)),
+            ((1138, 250, 162, 203), (1219.8, 445.8, 17.7, 156.3), (0.40, 4.0, 0.97)),
+            ((1206, 328, 105, 142), (1259.4, 465.6, 11.5, 109.4), (0.76, 7.9, 0.00)),
+        )]
+
 # INTERIORES. Medidas em pixels de 1600x900, as dos esboços das rodadas 5 e 6.
 # Cada efeito: (nome em RW_VIVO_EFEITOS, quadro x y largura altura, texturas, valores). No vapor, "boca" é o
 # centro, a meia largura e a altura; "vapor" é a força, a semente e quanto ela cresce com o jato da máquina.
@@ -206,27 +235,9 @@ define RW_VIVOS = {
         ("janela", (144, 0, 512, 384), ("images/movimento/mov_mesinha_rua_noite.webp", "images/movimento/mov_mesinha_vidro.webp"), {"noite": 1.0}),
     ],
     # Balcão do casarão: a máquina solta um jato de vapor a cada oito segundos e meio.
-    "images/bg/cafe_casarao_dia.png": [
-        ("vapor", (923, 242, 440, 128), (), {"boca": (1143.8, 366.7, 47.9, 99.0), "vapor": (0.10, 9.1, 0.30), "cor": (1.0, 0.96, 0.88)}),
-        ("vapor", (1059, 311, 115, 119), (), {"boca": (1116.7, 426.0, 12.5, 91.7), "vapor": (0.26, 5.3, 0.52), "cor": (1.0, 0.96, 0.88)}),
-        ("vapor", (1093, 311, 115, 119), (), {"boca": (1151.0, 426.0, 12.5, 91.7), "vapor": (0.26, 6.7, 0.52), "cor": (1.0, 0.96, 0.88)}),
-        ("vapor", (1138, 250, 162, 203), (), {"boca": (1219.8, 445.8, 17.7, 156.3), "vapor": (0.40, 4.0, 0.97), "cor": (1.0, 0.96, 0.88)}),
-        ("vapor", (1206, 328, 105, 142), (), {"boca": (1259.4, 465.6, 11.5, 109.4), "vapor": (0.76, 7.9, 0.00), "cor": (1.0, 0.96, 0.88)}),
-    ],
-    "images/bg/cafe_casarao_tarde.png": [
-        ("vapor", (923, 242, 440, 128), (), {"boca": (1143.8, 366.7, 47.9, 99.0), "vapor": (0.10, 9.1, 0.30), "cor": (1.0, 0.96, 0.88)}),
-        ("vapor", (1059, 311, 115, 119), (), {"boca": (1116.7, 426.0, 12.5, 91.7), "vapor": (0.26, 5.3, 0.52), "cor": (1.0, 0.96, 0.88)}),
-        ("vapor", (1093, 311, 115, 119), (), {"boca": (1151.0, 426.0, 12.5, 91.7), "vapor": (0.26, 6.7, 0.52), "cor": (1.0, 0.96, 0.88)}),
-        ("vapor", (1138, 250, 162, 203), (), {"boca": (1219.8, 445.8, 17.7, 156.3), "vapor": (0.40, 4.0, 0.97), "cor": (1.0, 0.96, 0.88)}),
-        ("vapor", (1206, 328, 105, 142), (), {"boca": (1259.4, 465.6, 11.5, 109.4), "vapor": (0.76, 7.9, 0.00), "cor": (1.0, 0.96, 0.88)}),
-    ],
-    "images/bg/cafe_casarao_noite.png": [
-        ("vapor", (923, 242, 440, 128), (), {"boca": (1143.8, 366.7, 47.9, 99.0), "vapor": (0.10, 9.1, 0.30), "cor": (1.0, 0.90, 0.74)}),
-        ("vapor", (1059, 311, 115, 119), (), {"boca": (1116.7, 426.0, 12.5, 91.7), "vapor": (0.26, 5.3, 0.52), "cor": (1.0, 0.90, 0.74)}),
-        ("vapor", (1093, 311, 115, 119), (), {"boca": (1151.0, 426.0, 12.5, 91.7), "vapor": (0.26, 6.7, 0.52), "cor": (1.0, 0.90, 0.74)}),
-        ("vapor", (1138, 250, 162, 203), (), {"boca": (1219.8, 445.8, 17.7, 156.3), "vapor": (0.40, 4.0, 0.97), "cor": (1.0, 0.90, 0.74)}),
-        ("vapor", (1206, 328, 105, 142), (), {"boca": (1259.4, 465.6, 11.5, 109.4), "vapor": (0.76, 7.9, 0.00), "cor": (1.0, 0.90, 0.74)}),
-    ],
+    "images/bg/cafe_casarao_dia.png": rw_vapor_casarao((1.0, 0.96, 0.88)),
+    "images/bg/cafe_casarao_tarde.png": rw_vapor_casarao((1.0, 0.96, 0.88)),
+    "images/bg/cafe_casarao_noite.png": rw_vapor_casarao((1.0, 0.90, 0.74)),
     # As oito cenas da rodada 4. corte: a faixa da arte 3:2 que o jogo mostra.
     "images/planos/startup_janela_fundo.webp": [
         ("copa", (100, 0, 720, 560), ("images/planos/startup_janela_fundo.webp", "images/movimento/vivo_casarao.webp"), {"corte": (0.0, 1.0), "pano": (0.0023, 0.0)}),

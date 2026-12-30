@@ -1,11 +1,11 @@
 """Máscara e luz das telas acesas (M05), a partir das medidas da rodada 7.
 
-Uso: py -3 tools/movimento/telas.py <pasta temporária> [arte ...]
+Uso: python tools/movimento/telas.py <pasta temporária> [arte ...]
 Grava game/images/movimento/telas/<arte>_{k,l1,l2,l3}.webp e escreve em <pasta>/telas.json os cantos de cada tela.
 A geometria e o cálculo da luz são os do esboço aprovado (docs/.../rodada-7/ferramentas/telas); aqui ficam só
 as artes que o jogo usa e, nas que têm gente sentada, os monitores que mudaram de lugar e quem os cobre.
 """
-import copy, json, os, runpy, sys, types
+import copy, hashlib, json, os, runpy, sys, types
 from concurrent.futures import ProcessPoolExecutor
 import cv2
 import numpy as np
@@ -185,6 +185,20 @@ def faz(arg):
         telas=[(n, [(round(x - cx0, 1), round(y - cy0, 1)) for x, y in t[1]], luzes.index(g)) for n, t, g in zip(nomes, s["telas"], grupo)])
 
 
+def junta_iguais(artes):
+    """A mesma sala em outra hora tem a mesma máscara: fica um arquivo só, e "mapas" diz de que arte ele é."""
+    donos = {}
+    for arte, dados in artes.items():
+        for fim in ("k", "l1", "l2", "l3"):
+            arquivo = f"{SAIDA}/{arte}_{fim}.webp"
+            if os.path.exists(arquivo):
+                dono = donos.setdefault((fim, hashlib.md5(open(arquivo, "rb").read()).hexdigest()), arte)
+                if dono != arte:
+                    dados.setdefault("mapas", {})[fim] = dono
+                    os.remove(arquivo)
+    return artes
+
+
 if __name__ == "__main__":
     tmp = os.path.abspath(sys.argv[1])
     os.makedirs(SAIDA, exist_ok=True)
@@ -192,5 +206,5 @@ if __name__ == "__main__":
         feito = dict(fila.map(faz, [(a, tmp) for a in sys.argv[2:] or ARTES]))
     alvo = os.path.join(tmp, "telas.json")
     antes = json.load(open(alvo, encoding="utf8")) if os.path.exists(alvo) else {}
-    json.dump(dict(antes, **feito), open(alvo, "w", encoding="utf8"))
+    json.dump(junta_iguais(dict(antes, **feito)), open(alvo, "w", encoding="utf8"))
     print(len(feito), "artes")

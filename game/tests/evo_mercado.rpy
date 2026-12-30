@@ -20,7 +20,7 @@ label rw_mercado_trajeto:
 
 label rw_mercado_fundo:
     $ renpy.scene()
-    $ renpy.show("bg mercado_exterior_dia", what=cenario_cobrir(rw_merc_arte))
+    $ renpy.show("bg mercado_exterior_dia", what=rw_ambiente(rw_merc_arte).parado)
     "Ilustração de sempre."
     $ renpy.show("bg mercado_exterior_dia", what=rw_ambiente(rw_merc_arte))
     "Lugar com vento."
@@ -212,7 +212,7 @@ testsuite evo_mercado:
         pause until "Dentro do Mercado."
 
     testcase direto_ao_fim:
-        # Movimento ou transições desligados, avanço rápido e leitura por voz: nada de viagem, e a visita não conta como vista.
+        # Movimento ou transições desligados, avanço rápido e leitura por voz: nada de viagem. Só o avanço rápido conta como visita.
         parameter caso = ["movimento", "transicoes", "avanco", "voz"]
         $ persistent.vida_movimento = caso != "movimento"
         $ _preferences.transitions = 0 if caso == "transicoes" else 2
@@ -224,7 +224,7 @@ testsuite evo_mercado:
         $ renpy.config.skipping = None
         $ rw_merc_voz = rw_chegada_andando()
         $ _preferences.self_voicing = False
-        assert eval not rw_merc_voz and persistent.rw_chegadas == set()
+        assert eval not rw_merc_voz and persistent.rw_chegadas == ({"mercado"} if caso == "avanco" else set())
         assert eval caso in ("movimento", "transicoes") or rw_merc_camera() == RW_AMBIENTES["mercado"]["fim"]
         assert "Continuar · Enter"
 
@@ -299,8 +299,7 @@ testsuite evo_mercado:
         keysym "K_h"
 
     testcase escolha_para:
-        # As duas últimas são da frente 1D e chegam na junção.
-        assert eval all(renpy.has_screen(tela) for tela in RW_MOVIMENTO_TELAS[:-2])
+        assert eval all(renpy.has_screen(tela) for tela in RW_MOVIMENTO_SEGUE)
         run Jump("rw_mercado_fundo")
         pause until "Ilustração de sempre."
         advance until "Lugar com vento."

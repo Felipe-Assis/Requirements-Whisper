@@ -315,6 +315,10 @@ def grava(nome, r, g, b, perda=None):
     alvo = DESTINO / ("mov_%s.webp" % nome)
     alvo.write_bytes(cv2.imencode(".webp", cv2.merge([b, g, r]), opcoes)[1].tobytes())
     print(alvo.name, alvo.stat().st_size)
+    # Lugar sem esta camada usa o arquivo comum (RW_AMBIENTES_SEM, em game/data/movimento_ambientes.rpy).
+    comum = DESTINO / ("mov_sem_%s.webp" % nome.rsplit("_", 1)[-1])
+    if comum.exists() and comum.read_bytes() == alvo.read_bytes():
+        alvo.unlink()
 
 
 def do_cafe():
