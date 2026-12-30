@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-29 22:18 -03 | Claude Code (coordenação) e frente 0A | GPT-6.3-Astra High; revisão Claude Opus 5.6 High e coordenação | — | 9c9f418b, 00f12c0a, 5ac49a0a, df4d10e1, a6c59b53 | Main local, sem push: conversa única por pessoa ou grupo, assunto no cabeçalho e contexto da partida em cada save.
 2026-12-29 22:11 -03 | Claude Code (coordenação) e frente 1C-aplicador | GPT-6.3-Astra High; revisão Claude Opus 5.6 High e coordenação | — | 2381dae6, 4db65834, 18486b24, 76629e78, 17627f4a | Main local, sem push: ferramenta que confere, aplica e desfaz as falas revisadas.
 2026-12-29 22:07 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | este commit | Main local, sem push: respostas do dono à página de aprovação, Joseph com a terceira voz e três ideias novas no plano (J16, T06, H15). Agentes reabertos depois da queda de luz das 21h56.
 2026-12-29 22:07 -03 | Claude Code (coordenação) | Claude Opus 5.6; auditoria GPT-6.3-Astra | — | c2d8f137 | Main local, sem push: detalhes aprovados devolvidos ao plano após a auditoria das 37 mensagens.
