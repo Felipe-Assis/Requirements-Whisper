@@ -1,0 +1,19 @@
+# P05 · Frente 1F
+
+Commit local `1352bf50` em `evo/1f`. GPT-6.3-Astra High pedido e confirmado pelo Orca. Arquivos versionados em `game/` — `scripts/mechanics/reacoes_visuais.rpy`, `tests/evo_emotes.rpy` e nove PNGs em `images/evolucao/jogabilidade/emotes/`. A ativação aguarda a junção com 1C, Encaixe e celular.
+
+- [Comparação com R12](comparacao.html) e [medidas](medidas.json). As nove artes coincidem byte a byte com A-final, 1.118.772 bytes. A família antiga de 640.300 bytes permanece até a troca do índice. Oito cenas seguem a referência. Para o coração, sem cena na prancha, usei o brinde de Jorge. Para conferir contraste, variei o fundo na mesma fala. Atrás de Robert usei o escritório à noite porque a parede da sala noturna continuava clara.
+- [Mapa](mapa.json) com os 28 essenciais, 13 extras e 51 reclassificados. São 89 falas de cena e 3 respostas do celular. Os nove sinais bastaram. O coração de namoro da Joice e o sorriso escrito de Emily ficam intactos.
+- Reproduzi a nuvem de Kauã a 224 px com o novo PNG no motor anterior. Agora mede 130 px com Texto maior, base y=196 para limite 203. Em tamanho normal são 112 px. O relógio reserva só o canto superior direito. Mantive a entrada de 0,18 s, permanência de 1,30 s e saída de 0,25 s. Sem movimento ou transições, sinal estático.
+- A leitura anuncia uma nuance em 34 falas, sem repetir o nome de quem fala. Conferi o texto de acessibilidade no motor, sem sintetizar áudio. Strings para extração em `VN_EMOTE_LEITURA` — Surpresa, Pergunta em aberto, Pausa, Pensando, Ideia, Confusão, Sem graça, Tensão e Carinho. Nenhuma fala alterada.
+
+## Verificação na cópia sem saves do jogador
+
+Ren’Py 8.5.3, lint limpo. Com mapa aplicado, valores de chat simulados apenas na cópia e expectativas migradas, passaram `evo_emotes` (21 casos, 119 asserções), `emotes_personagens` (27, 120), `emotes_curadoria_20261115` (8, 16) e `tools.test_emotes` (5 testes, também aprovados na base antes da mudança). As 36 capturas finais contêm o desenho esperado. Conferi por posição e diferença RGB nos pixels opacos da arte dimensionada, além da inspeção visual. O primeiro ensaio perdia sinais ao gravar o segundo PNG. A suíte reinicia a apresentação ao mudar o fundo. Duas inicializações ficaram paradas no renderizador de software. Na cópia final, ignorei a tecla Shift externa na inicialização do teste. Nenhuma alteração no SDK.
+
+## Encaixes para a coordenação
+
+1. Depois de 1C e Encaixe, na raiz do projeto, executar `py -3 -B X:/dev-tmp/requirements-whisper/evolucao/provas/1f/aplicar.py` para conferir. Resolver no mapa qualquer fala reescrita após revisar o sentido. Repetir com `--aplicar` para gravar `game/data/emotes.json` e `game/data/emotes_cenas.json`. O [aplicador](aplicar.py) preserva metadados, confere texto e personagem e recusa ausências e ambiguidades. Uma segunda aplicação não mudou os dados. Não toca em `emotes_cabecas.json`. Evitar regenerar a lista a partir das curadorias antigas, ainda com os códigos anteriores.
+2. Em `chat_screen.rpy`, trocar os valores de apresentação de `CHAT_EMOTES_ROTEIRO` para `developer_requirements → reticencias`, `st_mentora → gota`, `st_mobile → exclamacao`. Os três ícones medem 56 px. Não é necessário mudar texto de `chat_roteiros.rpy`. Os dois arquivos ficaram com seus responsáveis.
+3. [Ajustes de testes](encaixe-testes.patch) prontos para a junção, conferidos com `git apply --check`. Os testes anteriores ainda exigem dez tipos, arte de 256 e nomes antigos. Revalidar o conjunto com o chat real, o texto definitivo e as novas medidas das cabeças. A coordenação faz a revisão independente e integra. Sem push.
+4. A política do worker bloqueou a exclusão de `X:\dev-tmp\requirements-whisper\evolucao\1f` (2.159.402.900 bytes, sem links nem testes ativos). A coordenação pode remover essa pasta descartável. Preservar a pasta separada `provas\1f` com esta entrega.
