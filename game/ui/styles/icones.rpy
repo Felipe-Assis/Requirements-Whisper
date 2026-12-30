@@ -16,11 +16,12 @@ init -1 python:
         return Fixed(Frame(Transform("gui/icones/placa.svg", matrixcolor=TintMatrix(cor)), 20, 20),
                      dentro(Solid(cor), 0, 18), dentro(Solid(cor), 18, 0))
 
-    def rw_marcas(cor, foco=False, marcado=False):
-        """✓ do que está escolhido e ▶ de quem está com o foco. Empilhadas, cabem numa margem de 22 pixels."""
+    def rw_marcas(cor, foco=False, marcado=False, x=14):
+        """✓ do que está escolhido, na altura da letra e junto dela, e ▶ de quem está com o foco.
+        O ✓ ocupa 28 pixels a partir de x: o botão abre esse espaço com selected_padding."""
         partes = []
         if marcado:
-            partes.append(rw_icone("visto", cor, 16, xpos=6, yalign=(0.22 if foco else 0.5)))
+            partes.append(rw_icone("visto", cor, 28, xpos=x, yalign=0.5))
         if foco:
-            partes.append(rw_icone("foco", cor, 13, xpos=7, yalign=(0.8 if marcado else 0.5)))
+            partes.append(rw_icone("foco", cor, 11, xpos=4, yalign=0.5))
         return Fixed(*partes)
