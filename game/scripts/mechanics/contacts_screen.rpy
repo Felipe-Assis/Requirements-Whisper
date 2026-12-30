@@ -293,26 +293,27 @@ init python:
         pessoas = [cid for cid in chat_contatos_ordem() if getattr(store, "contato_" + cid, False)]
         grupos = [g for g in CEL_GRUPOS if conversa_mensagens(g)]
         linhas = []
-        for i, cid in enumerate(grupos + pessoas):
+        for cid in grupos + pessoas:
             mensagens = conversa_mensagens(cid)
             ultima = mensagens[-1] if mensagens else None
             novas = conversa_nao_lidas(cid)
             quando = ((ultima["semana"] or 0), ultima["hora"] or "") if ultima else (-1, "")
-            linhas.append({"cid": cid, "nome": papo_nome(cid), "novas": novas, "ultima": ultima, "quando": quando, "i": i})
-        linhas.sort(key=lambda l: l["i"])
+            if novas:
+                ultima = [m for m in mensagens if m["autor"] != "user" and (cid, m["id"]) not in store.rw_conversas_lidas][-1]
+            linhas.append({"cid": cid, "nome": papo_nome(cid), "novas": novas, "ultima": ultima, "quando": quando})
         linhas.sort(key=lambda l: (bool(l["novas"]), l["quando"]), reverse=True)
         return linhas
 
     def papo_previa(linha):
-        """Só mensagem nova aparece na lista. O resto da linha é da pessoa, não da conversa."""
+        """A última recebida por ler; sem nova, a última de qualquer pessoa. Sem conversa, a linha é da pessoa."""
         cid, ultima = linha["cid"], linha["ultima"]
-        if linha["novas"]:
+        if ultima:
             texto = ultima["texto"] if ultima["texto"] else (__("Foto") if ultima["foto"] else __("Áudio"))
             limite = 34 if texto_maior_ativo() else 44
             texto = texto if len(texto) <= limite else texto[:limite].rsplit(" ", 1)[0] + "…"
-            return "%s: %s" % (im_nome(ultima["autor"]), texto) if cid in CEL_GRUPOS and ultima["autor"] != "user" else texto
-        if cid in CEL_GRUPOS:
-            return ", ".join(im_nome(p) for p in CEL_GRUPOS[cid][1])
+            if ultima["autor"] == "user":
+                return "%s: %s" % (__("Você"), texto)
+            return "%s: %s" % (im_nome(ultima["autor"]), texto) if cid in CEL_GRUPOS else texto
         if not chat_contato_disponivel(cid):
             return __("Indisponível agora")
         return contato_recado(cid) or __("Disponível")
@@ -349,7 +350,7 @@ screen app_papo(aparelho="celular"):
                     button:
                         style "contato_tile"
                         id ("papo_" + cid)
-                        alt (linha["nome"] + ". " + previa + (". " + __("{n} por ler").format(n=linha["novas"]) if linha["novas"] else ""))
+                        alt (linha["nome"] + ". " + ("" if grupo or not linha["ultima"] or chat_contato_disponivel(cid) else __("Indisponível agora") + ". ") + previa + (". " + __("{n} por ler").format(n=linha["novas"]) if linha["novas"] else ""))
                         sensitive abre
                         action cel_conversar(cid)
                         hbox:
