@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import tempfile
 import urllib.request
+import warnings
 import zipfile
 
 from PIL import Image
@@ -38,18 +39,46 @@ def forbidden(name):
         for part in p.parts)
 
 
+def keep_original(path):
+    # O ateliê lê os valores dos pixels. Um ZIP antigo pode conter máscaras com perdas.
+    return any(folder in path.parts for folder in ('gui', 'atelie', 'movimento'))
+
+
 def compact_image(path):
     # SDL_image detects the image signature, so existing .png paths remain valid.
-    # Keep GUI art exact; stage-only conversion preserves canonical source assets.
-    if 'gui' in path.parts:
+    if keep_original(path):
+        return
+    if path.suffix.lower() == '.webp' and path.stat().st_size < 30_000:
         return
     with Image.open(path) as image:
+        if getattr(image, 'is_animated', False):
+            return
         import io
         stream = io.BytesIO()
-        image.save(stream, format='WEBP', quality=85, method=4)
+        image.save(stream, format='WEBP', quality=64, method=4)
         encoded = stream.getvalue()
     if len(encoded) < path.stat().st_size:
         path.write_bytes(encoded)
+
+
+def progressive_rules(project, images):
+    # Ren'Py uses the first match. Keep explicit exclusions and the audio rules.
+    rules = project / 'progressive_download.txt'
+    original = rules.read_text(encoding='utf-8')
+    candidates = (p for p in images if 'gui' not in p.parts)
+    largest = sorted(candidates, key=lambda p: (-p.stat().st_size, p.as_posix()))[:500]
+    allow = ''.join('+ image ' + p.relative_to(project).as_posix() + '\n' for p in largest)
+    rules.write_text(original.replace('+ image game/**', allow + '- image game/**'), encoding='utf-8')
+
+
+def check_limits(count, total, largest):
+    # https://itch.io/docs/creators/html5#zip-file-requirements
+    for label, value, limit in (('arquivos', count, 1000), ('bytes no total', total, 500_000_000),
+                                ('bytes no maior arquivo', largest, 200_000_000)):
+        if value > limit:
+            raise RuntimeError(f'Limite do itch.io excedido ({label}): {value} de {limit}.')
+        if value * 10 >= limit * 9:
+            warnings.warn(f'Pacote web com {value / limit:.1%} do limite de {label} ({value} de {limit}).')
 
 
 def recode_audio_sample(project, ffmpeg):
@@ -75,7 +104,7 @@ def main():
     parser.add_argument('--sdk', type=Path, default=Path(r'C:\Program Files (x86)\renpy-8.5.3-sdk'))
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--reuse-media', type=Path,
-                        help='Reuse PNGs from a verified prior web ZIP when source media is unchanged.')
+                        help='Reuse PNGs and WebPs from a verified prior web ZIP when source media is unchanged.')
     parser.add_argument('--experimental-audio-sample', metavar='FFMPEG', type=Path,
                         help='Benchmark only: recode staged voice and effect WAVs to IMA ADPCM '
                              '(decoding failed in Chromium 156).')
@@ -120,7 +149,7 @@ def main():
             target = project / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
-        images = list((project / 'game').rglob('*.png'))
+        images = [p for p in (project / 'game').rglob('*') if p.suffix.lower() in ('.png', '.webp')]
         before = sum(p.stat().st_size for p in images)
         if args.reuse_media:
             expected = args.reuse_media.with_name(args.reuse_media.name + '.sha256').read_text().split()[0]
@@ -132,6 +161,8 @@ def main():
                     shutil.copyfileobj(source, target)
                 with zipfile.ZipFile(cached_game) as inner:
                     for image in images:
+                        if keep_original(image):
+                            continue
                         name = image.relative_to(project).as_posix()
                         archive = previous if name in previous.namelist() else inner
                         with archive.open(name) as source, image.open('wb') as target:
@@ -141,21 +172,10 @@ def main():
                 list(workers.map(compact_image, images))
         # Use the game's existing artwork for the HTML loader as well.
         shutil.copy2(project / 'game/gui/main_menu_conceitual_2026.png', project / 'web-presplash.png')
-        print('PNG payload:', before, '->', sum(p.stat().st_size for p in images), flush=True)
+        print('PNG/WebP payload:', before, '->', sum(p.stat().st_size for p in images), flush=True)
         if args.experimental_audio_sample:
             recode_audio_sample(project, args.experimental_audio_sample)
-        # Bound the outer file count. Smaller images stay in the engine's game.zip;
-        # the original music/voice progressive rules remain intact below these.
-        progressive = {p for p in sorted(images, key=lambda p: p.stat().st_size, reverse=True)
-                       if 'gui' not in p.parts}
-        progressive = set(sorted(progressive, key=lambda p: p.stat().st_size, reverse=True)[:500])
-        rules = project / 'progressive_download.txt'
-        original = rules.read_text(encoding='utf-8')
-        prefix = ''.join('- image ' + p.relative_to(project).as_posix() + '\n'
-                         for p in images if p not in progressive)
-        # The project's broad music rule also matches its 978 WAV sound effects.
-        # Bundle short effects instead of spending an outer HTML5 file per cue.
-        rules.write_text('- music **.wav\n- voice **.wav\n' + prefix + original, encoding='utf-8')
+        progressive_rules(project, images)
         env = dict(os.environ, RENPY_PATH_TO_SAVES=str(stage / 'saves'), TEMP=str(stage), TMP=str(stage))
         python = args.sdk / 'lib/py3-windows-x86_64/python.exe'
         renpy = args.sdk / 'renpy.py'
@@ -180,8 +200,7 @@ def main():
             total = sum(p.file_size for p in entries)
             largest = max(p.file_size for p in entries)
             print('HTML5 limits:', len(entries), 'files;', total, 'bytes total;', largest, 'largest file', flush=True)
-            if len(entries) > 1000 or total > 500_000_000 or largest > 200_000_000:
-                raise RuntimeError('Web release exceeds itch.io default HTML5 limits.')
+            check_limits(len(entries), total, largest)
             if any(forbidden(p.filename) or len(p.filename) > 240 for p in entries):
                 raise RuntimeError('Forbidden entry or overlong web path.')
         with zipfile.ZipFile(web / 'game.zip') as inner:

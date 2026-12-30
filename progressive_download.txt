@@ -4,6 +4,9 @@
 #
 # +/- type path
 - image game/gui/**
+- image game/images/movimento/**
+- image game/images/evolucao/portfolio/atelie/**
 + image game/**
+- music **.wav
 + music game/audio/**
 + voice game/voice/**
