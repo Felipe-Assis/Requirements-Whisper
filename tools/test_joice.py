@@ -14,7 +14,7 @@ class JoiceTests(unittest.TestCase):
         self.store = SimpleNamespace(joice_conhecida=False, joice_intro_vista=False,
             joice_entrada_semana=None, joice_convite_casa=False, joice_encontros={},
             joice_fatos={}, joice_previas={}, contato_joice=False, disponivel_joice=True,
-            im_semana_atual=1, im_bloco_atual="principal", im_local="joice_campus",
+            im_semana_atual=1, im_bloco_atual="principal", im_local="joice_campus", game_hour=15, game_minute=0,
             item_caneta=True, caneta_emprestada_para="", caneta_gestos=set(), registros=set())
         self.routes = {r: {"mapa": {"pois": []}, "contacts_order": [],
             "intermissoes": {w: {"agenda": {}, "atividade": {}} for w in range(1, 9)}}
@@ -27,6 +27,7 @@ class JoiceTests(unittest.TestCase):
             "CHAT_FATOS": {"saude": [{"id": "sa_fato", "titulo": "Cadastro", "texto": "Exceções no cadastro"}],
                            "startup": [{"id": "st_fato", "titulo": "Beta", "texto": "Uso do beta"}]},
             "devolver_caneta": self.return_pen}
+        load_init("game/logic/state_time.rpy", self.ns)
         load_init("game/data/joice.rpy", self.ns)
         load_init("game/logic/joice.rpy", self.ns)
 

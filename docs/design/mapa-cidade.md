@@ -306,7 +306,7 @@ Substitui a área do mapa do Sistemas §2.4. O resto (barra superior, ações, m
   "Semana 3 · Sexta · 15:30 · Tempo livre: faltam 150 min · Energia 7/10 (Boa) · Você está em: Casarão amarelo".
 - Camadas, de baixo para cima: base; sprites dos lugares (ordenados por `y` da âncora, para quem está mais embaixo
   ficar na frente); marcador "Você"; balões; painel; barra superior e rodapé.
-- Com o tempo livre começando às 18h ou depois (Startup S6, Corporativo S8), a tela aplica um tom de noite no mapa
+- A partir das 19h (nos blocos da Startup S6 e do Corporativo S8, que começam às 18h), a tela aplica um tom de noite no mapa
   (`matrixcolor` com escurecimento e azulado leve). Sem arte extra.
 
 ### 6.2 Estados do lugar
