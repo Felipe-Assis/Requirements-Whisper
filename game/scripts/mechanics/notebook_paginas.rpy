@@ -349,6 +349,14 @@ screen notebook_registro(rec, cores, estilo, tam):
     $ antes = " ".join(ficha["frases"][:marcada])
     $ depois = " ".join(ficha["frases"][marcada + 1:])
     text __(rec["title"]) style "caderno_texto" size (tam + 8) bold True
+    # Logo abaixo do título: com letra maior, no fim da folha ficaria fora da tela.
+    $ evidencia = notebook_evidencia_doc(rec["id"])
+    if evidencia:
+        textbutton _("Ver evidência no projeto"):
+            style (estilo + "_botao")
+            text_size (tam - 2)
+            id ("notebook_evidencia_" + rec["id"])
+            action Function(notebook_ir, aba="documentos", documento_id=evidencia, mensagem_id=None)
     if antes:
         text antes style "caderno_texto" size tam
     frame:
@@ -376,13 +384,6 @@ screen notebook_registro(rec, cores, estilo, tam):
             text (quem_contou + ((", " + __("semana {n}").format(n=excecao["semana"])) if excecao["semana"] else "")) style "caderno_dica" size (tam - 4) substitute False
         else:
             text _("Ainda não sei.") style "caderno_dica" size tam id "notebook_excecao"
-    $ evidencia = notebook_evidencia_doc(rec["id"])
-    if evidencia:
-        textbutton _("Ver evidência no projeto"):
-            style (estilo + "_botao")
-            text_size (tam - 2)
-            id ("notebook_evidencia_" + rec["id"])
-            action Function(notebook_ir, aba="documentos", documento_id=evidencia, mensagem_id=None)
 
 
 screen notebook_papo(contato_id, papo_rolagem, cores, estilo, tam):

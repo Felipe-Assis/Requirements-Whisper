@@ -40,8 +40,8 @@ init python in rw_nb2:
         return [r for r, (quem, fala, _p) in CADERNO_FONTES.items()
                 if not any(l.split(" ", 1)[0] == quem and fala in l for l in falas)]
 
-# Aplicativo de mentira: a Mesa só mostra o que tem screen app_<id>.
-screen app_portal(aparelho="celular"):
+# Aplicativo de mentira, para provar a moldura sem depender das telas das outras frentes.
+screen rw_nb2_app(aparelho="celular"):
     zorder 115
     modal True
     use notebook_moldura("Portal", "#2f5d8a", sub="matrícula"):
@@ -165,15 +165,20 @@ testsuite evo_notebook:
         $ rw_apps_eventos = {"chegada_startup": 1, "portal_aluno": 1}
         $ renpy.restart_interaction()
         pause 0.2
-        assert eval rw_nb2.tem("notebook_app_portal")
+        assert eval rw_nb2.tem("notebook_app_portal") == renpy.has_screen("app_portal")
         assert eval rw_nb2.tem("notebook_app_granago") == renpy.has_screen("app_empresa")
-        click id "notebook_app_portal"
-        pause until screen "app_portal"
-        assert eval renpy.get_widget("app_portal", "portal_teste").text[0] == "portal no notebook"
+        if eval renpy.has_screen("app_portal"):
+            click id "notebook_app_portal"
+            pause until screen "app_portal"
+            keysym "K_ESCAPE"
+            pause until not screen "app_portal"
+        run Function(notebook_app_abrir, "portal_aluno", "rw_nb2_app")
+        pause until screen "rw_nb2_app"
+        assert eval renpy.get_widget("rw_nb2_app", "portal_teste").text[0] == "portal no notebook"
         $ rw_nb2.cap("moldura")
         pause 0.1
         keysym "K_ESCAPE"
-        pause until not screen "app_portal"
+        pause until not screen "rw_nb2_app"
         assert eval renpy.get_screen("notebook_registros") is not None
 
     # Metade das falas vem do roteiro novo da 1C: antes da junção dela, este caso acusa quais faltam.
@@ -297,12 +302,12 @@ testsuite evo_notebook:
         click id "livro_anotar_0"
         pause until screen "livro_nota"
         # O N entra no texto em vez de fechar o notebook.
-        type "nada [[de] novo"
+        type "nada [de] novo"
         pause 0.2
         assert screen "notebook_registros"
         click id "livro_nota_guardar"
         pause 0.2
-        assert eval "novo" in rw_falas_marcadas[0]["nota"]
+        assert eval rw_falas_marcadas[0]["nota"] == "nada [de] novo"
         $ rw_nb2.cap("frases")
         pause 0.1
         run Hide("notebook_registros")
