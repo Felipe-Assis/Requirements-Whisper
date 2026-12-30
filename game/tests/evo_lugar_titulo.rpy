@@ -51,6 +51,7 @@ label rw_lt_chegada:
     return
 
 label rw_lt_passeio:
+    window show
     "Antes de sair."
     $ rw_lt_janela = _window
     jump rw_lt_chegada
@@ -179,7 +180,8 @@ testsuite evo_lugar_titulo:
         assert eval rw_lt_durou < 1.0
         assert eval lugar_titulos.vistos == ("republica",)
         # O save feito com o letreiro na tela devolve a caixa de fala como ela estava.
-        assert eval rw_lt_janela and rw_lt_janela_depois == rw_lt_janela
+        assert eval rw_lt_janela
+        assert eval rw_lt_janela_depois
         # Salvo antes de chegar: a primeira visita ainda está por vir.
         run FileLoad("rw_lt_antes", confirm=False)
         pause until "Antes de sair."
