@@ -141,6 +141,8 @@ Lista dos textos que não existiam antes da frente. Os que mudaram aparecem aqui
 - semana {n}, {hora}
 - e você
 - Ouvir
+- lida
+- enviada
 - Fechar a conversa
 - Ler sem responder é normal.
 
@@ -293,8 +295,10 @@ Lista dos textos que não existiam antes da frente. Os que mudaram aparecem aqui
 - {n} minutos de elevador
 - {n} minutos pela escada
 - Você está livre até as {hora}.
+- O mapa abre só para consulta.
 - Você está em casa. O mapa abre só para consulta.
 - Você está no trabalho. O mapa abre só para consulta.
+- Você está em: {lugar}. O mapa abre só para consulta.
 - Você ainda não tem tempo livre marcado.
 - O tempo livre desta semana já passou.
 - Seu tempo livre: {dia}, a partir das {hora}.
@@ -307,6 +311,7 @@ Lista dos textos que não existiam antes da frente. Os que mudaram aparecem aqui
 - Você: {lugar}
 - Abrir em tela cheia
 - Voltar ao celular
+- Escolha um lugar no mapa.
 - Ir para casa encerra o tempo livre.
 - Fechado agora.
 - Termine o que está fazendo antes de sair.
@@ -351,4 +356,4 @@ Lista dos textos que não existiam antes da frente. Os que mudaram aparecem aqui
 - Ver o resumo
 - mensagem nova
 
-Total: 331
+Total: 336

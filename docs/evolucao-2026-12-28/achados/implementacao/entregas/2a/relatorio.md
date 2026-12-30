@@ -23,6 +23,44 @@ Modelo: Claude Opus 5.6, esforço high. Branch `evo/2a`.
 - O sinal fica no canto de cima da foto, no cabeçalho e, com mensagem nova marcada, na lista do Papo. Sem marca não há sinal. `CHAT_EMOTES_ROTEIRO` marca respostas do roteiro; `CHAT_SINAIS[(conversa, entrega)] = "nome"` marca mensagens da história. Vale qualquer desenho da pasta `emotes/`.
 - No mapa, "Teto de amizade atingido" e o motivo de uma ação fechada escurecem quando o botão ganha foco.
 
+## Correções da revisão de `bc44f752`
+
+Cada caso novo falhou em `bc44f752` pelo defeito descrito e passa agora. Os registros das falhas estão em `evolucao/provas/2a/correcoes-antes`.
+
+| Ponto | O que mudou |
+|---|---|
+| Conversa que trocava de pessoa | `chat_amigo` guarda o contato da cena e só abre a conversa depois da fala. O celular devolve o contato da cena ao fechar. Testado com Tainá e Davi nos dois sentidos, respondendo ou não no meio, com salvar e carregar, voltar e avanço rápido. O guia de uso não tinha o defeito; ganhou um caso que confere isso |
+| Mensagem do fim de semana | Entra antes de a agenda virar e guarda a semana de origem. O teste passa por `im_ponto_parada` |
+| Mapa | O lugar sai do fundo da cena, em qualquer rota. Na rua, no ônibus ou sem fundo não há "Você", origem nem trajeto. O texto lido em voz é o mesmo do cartão |
+| Favores | A próxima etapa sai da mesma regra que a abre no mapa. O motivo de não poder ir aparece no cartão, inclusive sem energia |
+| Papo | Com mensagem nova, a lista mostra a última recebida por ler. Sem nova, mostra a última de qualquer pessoa, com "Você:" quando for sua. No balão de quem joga, um tique é enviada e dois é lida |
+| Mochila (achado durante os testes, já existia na main) | Na borda do desenho, com o mouse parado, a mochila abria e fechava sem parar: a imagem aberta tem outro contorno. O clique passou a usar sempre o contorno da fechada |
+
+Voltar a fala desfaz tudo o que aconteceu durante ela. Se a pessoa respondeu a Davi no meio da fala e voltou, a resposta e a amizade com ele saem juntas, e o assunto fica disponível de novo.
+
+### Favores sem destino
+
+Percorri por programa todos os favores, em todas as ordens possíveis de etapas, da semana 3 à 8. Quatro tinham defeito, e agora nenhum tem:
+
+- `concurso_joice`: relato da semana 8, para quem confirmou e faltou.
+- `varal_chuva`: conversa sobre a impressão, semanas 6 a 8.
+- `foto_joice`: "Um canto para a lembrança", semanas 5 a 8.
+- `pagina_joice`: o cartão mandava para uma etapa que não abria mais, nas semanas 7 e 8.
+
+### Sinais (1F)
+
+`chat_sinal(cid)` serve ao teste da 1F. Para Emily, Tainá e Davi, com a resposta da apresentação entregue, devolve o desenho com 56 por 56. O teste precisa entregar a mensagem na conversa antes de chamar.
+
+### Testes em Python
+
+- `test_chat_contextual`, `test_chat_roteiro` e `test_autopiloto_prioridades` não carregavam `logic/conversas.rpy`. Era teste velho; agora usam o módulo de verdade.
+- Um caso cobrava a regra antiga, em que a resposta chegava mesmo com a pessoa indisponível. A regra atual, já conferida por `evo_conversas`, guarda a resposta e entrega uma vez quando a pessoa volta. O caso passou a cobrar isso.
+- `test_world_routine`: os dois casos de luz do mapa quebravam por minha causa e foram acertados.
+- O autopiloto decide em `teste_animado_tela`, como pedia o encaixe da 1D. O caso cobre primeira, última e sorteada.
+- Depois de juntar a main de 30/12 à noite, rodei os 76 arquivos. Restam dois com falha, já distribuídos: `test_identidades_ui` (contraste dos botões, 1B) e `test_tampos` (Encaixe; aqui para porque falta o `cv2`).
+- Sete testes leem `docs/arte`, `docs/catalogo` ou `docs/validacao`, que este worktree não traz. Passaram numa cópia completa em X:.
+- De `test_full_catalog` rodei 24 casos, que passaram. Não rodei a classe `CurrentCheckoutTests`, que exige um checkout inteiro; a coordenação já a rodou na main. `test_build_itch_web` se pula sozinho sem o FFMPEG.
+
 ## Ganchos do fim da semana
 
 São nove. A conferência independente de engajamento manda sobre a tabela da ideia 1:
@@ -67,5 +105,16 @@ Semana sem resposta na história mostra só "Fim da semana N" e os botões.
 - `inspecao::chat`: digitava num campo que não existe mais. Agora escolhe um assunto, responde e confere as quatro mensagens.
 - `evo_telas`: contava as três peças internas da placa. Agora mede a placa inteira.
 - `destaque_nomes`: ganhou o caso do fundo claro. O fundo escuro continua com a mesma cor de antes.
+
+## Encaixes cumpridos
+
+- Autopiloto decide no teste animado (1D).
+- `test_chat_contextual`, `test_chat_roteiro` e `test_autopiloto_prioridades` rodam com a conversa nova.
+- "R$" e o valor ficam na mesma linha na conversa, também no Texto maior.
+- A letra dos aparelhos (D14) ainda não foi ligada no celular; está na lista como trabalho à parte.
+
+## Verificação final
+
+SUITES_FINAL
 
 Também mexi, fora da lista reservada, em `agenda_semanal.rpy` (tela), que recebeu o parâmetro opcional `voltar`.
