@@ -45,12 +45,14 @@ label rw_lt_chegada:
     $ rw_lt_inicio = time.time()
     $ lugar_titulo_chegar(rw_lt_lugar)
     $ rw_lt_durou = time.time() - rw_lt_inicio
+    $ rw_lt_janela_depois = _window
     "Já na porta."
     "Um passo adiante."
     return
 
 label rw_lt_passeio:
     "Antes de sair."
+    $ rw_lt_janela = _window
     jump rw_lt_chegada
 
 testsuite evo_lugar_titulo:
@@ -176,6 +178,8 @@ testsuite evo_lugar_titulo:
         pause until "Já na porta."
         assert eval rw_lt_durou < 1.0
         assert eval lugar_titulos.vistos == ("republica",)
+        # O save feito com o letreiro na tela devolve a caixa de fala como ela estava.
+        assert eval rw_lt_janela and rw_lt_janela_depois == rw_lt_janela
         # Salvo antes de chegar: a primeira visita ainda está por vir.
         run FileLoad("rw_lt_antes", confirm=False)
         pause until "Antes de sair."
