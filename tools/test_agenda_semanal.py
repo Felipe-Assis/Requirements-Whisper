@@ -200,11 +200,11 @@ class AgendaOrientacaoTests(unittest.TestCase):
 
     def test_nights_summary_shows_real_windows_and_exceptions(self):
         startup2 = self.abrir(2, 'startup')['noites']
-        self.assertIn('18:30–20:00', startup2)
-        self.assertIn('19:30–21:00', startup2)
-        self.assertIn('Quinta 19:00–20:30', self.abrir(3, 'corporativo')['noites'])
-        self.assertNotIn('19:00', self.abrir(3, 'startup')['noites'])
-        self.assertNotIn('19:00', self.abrir(2, 'corporativo')['noites'])
+        self.assertIn('Terça 19:10–20:40', startup2)
+        self.assertIn('Quinta 19:45–21:15', startup2)
+        self.assertIn('Quinta 19:55–21:25', self.abrir(3, 'corporativo')['noites'])
+        self.assertIn('Quinta 19:40–21:10', self.abrir(2, 'corporativo')['noites'])
+        self.assertIn('Quinta 19:10–20:40', self.abrir(3, 'startup')['noites'])
         self.assertIn('mesmo dia', self.abrir(2, 'saude')['noites'])
         self.assertIn('Sem noite no campus', self.abrir(6, 'startup')['noites'])
 
@@ -457,7 +457,7 @@ class NightBlocksTests(unittest.TestCase):
         self.ns['im_aplicar_recompensa'](op)
         self.assertEqual(30, self.store.im_minutos)
         self.assertEqual(7, self.store.energia_semana)
-        self.assertEqual((19, 30), (self.store.game_hour, self.store.game_minute))
+        self.assertEqual((20, 10), (self.store.game_hour, self.store.game_minute))
         self.assertEqual(1, len(self.ns['im_registro_semana'](3)['acoes']))
 
     def test_leaving_before_class_and_deferring_the_sheet_have_different_costs(self):
