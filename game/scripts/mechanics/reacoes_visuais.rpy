@@ -345,9 +345,6 @@ init 1 python:
         if tipo not in VN_EMOTES:
             VN_EMOTE_LOG.append(("emote_desconhecido", personagem, tipo))
             return False
-        if "visivel" not in VN_EMOTES[tipo]:
-            VN_EMOTE_LOG.append(("emote_sem_medidas", personagem, tipo))
-            return False
         if not persistent.vn_emotes or renpy.in_rollback():
             return False
         alvo = _vn_emote_alvo(personagem)
@@ -421,12 +418,16 @@ screen vn_emotes():
             null alt __(VN_EMOTE_LEITURA[item["tipo"]])
 
 init 1 python:
+    # O celular anterior à 2A ainda pede os dois nomes antigos.
+    VN_EMOTE_RETRATO = {"alegria": "exclamacao", "riso": "gota"}
+
     def vn_emote_icone(tipo, tamanho=48):
         """Emote como ícone estático (ex.: ao lado do retrato ou balão no celular).
 
         Não há cabeça no celular: quem usa decide o contexto. Respeita a
         preferência de emotes; tipo desconhecido ou desligado devolve Null().
         """
+        tipo = VN_EMOTE_RETRATO.get(tipo, tipo)
         if not persistent.vn_emotes or tipo not in VN_EMOTES:
             return Null()
         caminho = VN_EMOTE_ARTE.format(tipo)

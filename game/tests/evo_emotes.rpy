@@ -1,4 +1,4 @@
-# P05. Rodar após aplicar o mapa da 1F e encaixar as três respostas do celular.
+# Sinais de reação nas falas e nos retratos.
 init python:
     RW_P05_CENAS = {
         # Entrada real, ID no mapa, fundo claro, fundo escuro.
@@ -87,8 +87,8 @@ testsuite evo_emotes:
 
     testcase retratos:
         $ rw_p05_chat = {"developer_requirements": "exclamacao", "st_mentora": "gota", "st_mobile": "exclamacao"}
-        assert eval all(CHAT_EMOTES_ROTEIRO[(cid, "apresentacao", None)] == tipo for cid, tipo in rw_p05_chat.items())
-        assert eval set(CHAT_EMOTES_ROTEIRO.values()) <= set(VN_EMOTES)
+        assert eval all(VN_EMOTE_RETRATO[CHAT_EMOTES_ROTEIRO[(cid, "apresentacao", None)]] == tipo for cid, tipo in rw_p05_chat.items())
+        assert eval set(VN_EMOTE_RETRATO.values()) <= set(VN_EMOTES)
         assert eval all(renpy.render(chat_emote_roteiro(cid, [("assistant", __(_chat_resposta_curada(cid, "apresentacao", None)))]), 100, 100, 0, 0).get_size() == (56, 56) for cid in rw_p05_chat)
 
     testcase folhas:
@@ -129,6 +129,9 @@ testsuite evo_emotes:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ rw_p05_label, rw_p05_id, rw_p05_claro, rw_p05_escuro = RW_P05_CENAS[caso]
+        if eval rw_p05_id in (9, 23):
+            $ persistent.vida_movimento = True
+            $ _preferences.transitions = 0
         $ rw_p05_sinal = "interrogacao" if caso == "duvida_davi" else caso
         $ chosen_job = "saude" if "saude" in rw_p05_label else ("startup" if "startup" in rw_p05_label else "corporativo")
         $ renpy.show("bg " + rw_p05_claro)
@@ -141,6 +144,8 @@ testsuite evo_emotes:
         advance until eval rw_p05_na_fala(rw_p05_id) timeout 30
         assert eval [i["tipo"] for i in vn_emote_ativos()] == [rw_p05_sinal]
         $ rw_p05_item = vn_emote_ativos()[0]
+        if eval rw_p05_id in (23, 66):
+            assert eval renpy.get_attributes(rw_p05_item["tag"]) == (("chegada",) if rw_p05_id == 23 else ("serious",))
         assert eval not rw_p05_item["animado"]
         assert eval rw_p05_livre(rw_p05_item["tag"])
         assert eval renpy.get_screen("vn_emotes", layer="master")._tts(False) == (__(VN_EMOTE_LEITURA[rw_p05_sinal]) if rw_p05_item["ler"] else "")
@@ -156,14 +161,23 @@ testsuite evo_emotes:
         screenshot rw_insp.cap(caso + "_escuro", maior)
 
     testcase enquadramento:
-        parameter numero = [37, 38, 39, 40, 20, 32, 34, 35, 36]
+        parameter numero = [19, 20, 32, 34, 35, 36, 37, 38, 39, 40, 88]
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         # A câmera aplica o foco já no primeiro quadro, sem esperar o gesto acabar.
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 0
-        $ chosen_job = "corporativo" if numero == 20 else "startup" if numero == 40 else "saude"
-        if eval numero >= 37:
+        $ chosen_job = "corporativo" if numero == 20 else "startup" if numero in (19, 40) else "saude"
+        if eval numero == 19:
+            $ renpy.show("bg startup_coworking_tarde")
+            run Jump("im_startup_s4_conversar_st_ceo")
+            advance until screen "choice" timeout 30
+            click id "choice_opcao_1"
+        elif eval numero == 88:
+            run Jump("_feedback_scene_20_deploy_final_140")
+            advance until screen "choice" timeout 30
+            click id "choice_opcao_0"
+        elif eval numero >= 37:
             $ rw_p05_visita = {37: "nina_cafe", 38: "guto_cine", 39: "antonio_cafe", 40: "joana_cafe"}[numero]
             $ renpy.show("bg favor_cine_foyer" if numero == 38 else "bg cafe_esquina_tarde")
             $ convivencia_mostrar(CONVIVENCIA_ENCONTROS[rw_p05_visita]["cid"], rw_p05_visita)
@@ -191,6 +205,8 @@ testsuite evo_emotes:
         assert screen "say"
         assert eval len(vn_emote_ativos()) == 1
         $ rw_p05_alvo = vn_emote_ativos()[0]["tag"]
+        if eval numero in (19, 88):
+            assert eval renpy.get_attributes(rw_p05_alvo) == ("positive",)
         if eval numero in (20, 32, 35):
             assert eval cam25_estado() and cam25_estado()[0] and cam25_estado()[3] < 0
         screenshot rw_insp.cap("fala_%02d" % numero, maior)
@@ -205,7 +221,8 @@ testsuite evo_emotes_encaixe:
             por_id = {m["id"]: m["character"] for m in VN_EMOTES_CENAS}
             poses = {
                 "alternativo_neutral": (37, 38),
-                "base_positive": (19, 85, 88),
+                "base_positive": (85,),
+                "chegada": (23,),
                 "cafe enthusiastic": (5, 87),
                 "caixa_neutral": (30,),
                 "campus_laugh": (84,),
@@ -218,16 +235,16 @@ testsuite evo_emotes_encaixe:
                 "mesa_neutral": (53, 61, 69),
                 "mesa_serious": (92,),
                 "mesa_thinking": (20, 54, 62),
-                "neutral": (11, 14, 16, 33, 39, 40, 42, 48, 52, 57, 66, 70, 71, 78),
+                "neutral": (11, 14, 16, 33, 39, 40, 42, 48, 52, 57, 70, 71, 78),
                 "notebook": (81, 82),
-                "positive": (2, 3, 6, 32, 51),
+                "positive": (2, 3, 6, 19, 32, 51, 88),
                 "retorno": (73,),
                 "retorno_neutral": (40,),
                 "retorno_positive": (36, 76),
                 "retorno_thinking": (68,),
                 "sentada": (13, 15, 43, 45, 58),
                 "sentado": (44,),
-                "serious": (22, 23, 26, 55, 72, 75, 83),
+                "serious": (22, 26, 55, 66, 72, 75, 83),
                 "telao neutral": (12,),
                 "telao serious": (12,),
                 "thinking": (4, 7, 8, 9, 17, 21, 24, 25, 31, 35, 46, 47, 49, 56, 59, 63, 67, 74, 77, 79),

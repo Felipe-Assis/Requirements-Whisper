@@ -1,4 +1,10 @@
-# P05 · Frente 1F após a revisão
+# Sinais de personagem após a 1C e o Encaixe
+
+O [mapa](mapa.json) já incorpora as 77 falas alteradas pela 1C. Os sinais e testes de cena estão ativos. Para conferir o índice, execute `py -3 -B docs/evolucao-2026-12-28/achados/implementacao/entregas/1f/aplicar.py` na raiz do projeto. O comando deve terminar sem indicar alterações.
+
+O [patch dos testes](encaixe-testes.patch) agora contém **apenas o que depende da 2A**. Depois de juntar o celular e a 1F, confira com `git apply --check` e aplique o patch. Ele migra o teste de retratos para `chat_sinal`, troca `reflexao` por `pensamento` no teste de dispositivos e retira a conversão temporária de nomes do celular anterior. Rode `evo_emotes` e `dispositivos_emote` na versão conjunta.
+
+## Histórico da revisão anterior à junção
 
 GPT-6.3-Astra High pedido e confirmado pelo Orca. A base da 1F é `1352bf50`. Integrei a `main` local de `c22293fa` na `evo/1f` em `854adf90` antes dos ajustes. A ativação conjunta ainda depende da 1C, do Encaixe e do celular.
 
@@ -11,7 +17,7 @@ GPT-6.3-Astra High pedido e confirmado pelo Orca. A base da 1F é `1352bf50`. In
 
 Os arquivos de entrega estão em `docs/evolucao-2026-12-28/achados/implementacao/entregas/1f/` e em `X:\dev-tmp\requirements-whisper\evolucao\provas\1f\`. A segunda pasta também guarda `revisao\comparacao.html` com as capturas novas, `revisao\evo_emotes\` com os PNGs e a comparação anterior com a R12 em `comparacao.html` e `medidas.json`.
 
-Ren’Py 8.5.3 via `vez.sh`, em cópia exclusiva sem saves do jogador, com perfil separado por execução. A cópia recebeu o mapa, o [patch dos testes existentes](encaixe-testes.patch), os três valores simulados do chat e o ajuste de inicialização para ignorar Shift externo. O primeiro ensaio da Saúde usava a bancada da cena anterior. Corrigi a montagem para o quadro visto na hora da releitura. A montagem central de Ingrid no teste antigo expôs um segundo caso. Se a folha ocupa os dois lados, o sinal agora pode aparecer acima dela.
+Ren’Py 8.5.3 via `vez.sh`, em cópia exclusiva sem saves do jogador, com perfil separado por execução. A cópia recebeu o mapa, a versão anterior do patch dos testes, os três valores simulados do chat e o ajuste de inicialização para ignorar Shift externo. O primeiro ensaio da Saúde usava a bancada da cena anterior. Corrigi a montagem para o quadro visto na hora da releitura. A montagem central de Ingrid no teste antigo expôs um segundo caso. Se a folha ocupa os dois lados, o sinal agora pode aparecer acima dela.
 
 Lint limpo. Passaram `evo_emotes` (28 casos e 139 asserções) e `emotes_personagens` (27 e 120). Só falhou o caso de medidas da suíte separada `evo_emotes_encaixe`, com as poses indicadas abaixo. A pasta `revisao` guarda 42 capturas e os resumos `resultado.txt` em cada subpasta.
 

@@ -47,3 +47,12 @@ class TestAplicador(unittest.TestCase):
             aplicar.preparar(mapa, momentos)
         for trecho in ("ausente.rpy", "falta no índice", "Sobrou no índice", "Texto inesperado"):
             self.assertIn(trecho, str(erro.exception))
+
+    def test_aceita_catalogo_com_sobra_e_identifica_sinal_ausente(self):
+        mapa = aplicar.ler(Path(__file__).with_name("mapa.json"))
+        momentos = aplicar.ler(Path("game/data/emotes_cenas.json"))["momentos"]
+        with patch.dict(aplicar.SINAIS, {"reserva": {}}), contextlib.redirect_stdout(io.StringIO()):
+            aplicar.preparar(mapa, momentos)
+        mapa[0]["novo"] = "ausente"
+        with self.assertRaisesRegex(ValueError, "#1 sinal ausente no catálogo: 'ausente'"):
+            aplicar.preparar(mapa, momentos)
