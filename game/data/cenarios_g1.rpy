@@ -140,8 +140,9 @@ init 7 python:
                "cafe_esquina": (400, 1040), "joice_casa": (400, 1071), "ponto_noite": (390, 1460)}
 
     # Lugar: móvel que passa na frente, fundo, roupa da pose, x, y do pé, zoom e câmera.
+    # No café a cadeira recua com o fundo: a câmera mira perto do centro, senão ela sai do assento.
     JOICE_LUGARES = {
-        "cafe": ("mesa_cafe", "cafe_esquina_", "casual_preto", 1075, 1010, 0.52, (0.57, 0.36, 1.24)),
+        "cafe": ("mesa_cafe", "cafe_esquina_", "casual_preto", 1270, 985, 0.50, (0.52, 0.53, 1.24)),
         # Afastado: o tapete e as pernas cruzadas ficam acima da caixa de fala, também com texto maior.
         "tapete": (None, "joice_chao_", "casa", 850, 658, 0.40, (0.45, 0.56, 1.0)),
         # Quadril e meias em cima da almofada, sem passar da borda da frente; a sombra vai no fundo.
