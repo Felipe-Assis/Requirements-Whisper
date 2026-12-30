@@ -67,7 +67,7 @@ testsuite audio_saidas:
 
     testcase botoes_das_preferencias:
         parameter canal = ["voice", "sound"]
-        run ShowMenu("preferences")
+        run ShowMenu("preferences", pagina="som")
         pause until screen "preferences"
         $ rw_amostra = config.sample_voice if canal == "voice" else config.sample_sound
         assert eval rw_amostra and renpy.loadable(rw_amostra)
