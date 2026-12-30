@@ -76,6 +76,10 @@ foreach ($nome in (@('lint') + $filas[$frente])) {
 - Na junção, registrar por código a prova, revisão e pendência na tabela final. A coordenação mantém os guias comuns, `CHANGELOG.md` e aprendizados. Conferir a integração antes de retirar pastas de trabalho e temporários. Mostrar ao dono um roteiro curto por onda.
 - **Fechamento, depois da onda 4 e antes de dizer que terminou.** Percorrer as três rotas e conferir deslocamentos, fachadas, mapa e onde cada pessoa está. Conferir o equilíbrio de cenas do elenco. Rever cada código de `decisoes.md` contra o jogo, um por um, com prova. Rodar uma leitura com as personas de `docs/PERSONAS.md` sobre capturas reais, rotulada como simulação. O que não bater volta à frente dona.
 
+### Conferência de consistência
+
+Pedido do dono em 30/12. O roteiro está em [consistencia.md](../evolucao-2026-12-28/achados/implementacao/consistencia.md): personagens, encaixe, cenários, telas, fatos, falas, som e movimento. Roda por programa a cada junção e inteira no fim de cada onda, na versão conjunta. **A onda só fecha e só vai ao GitHub sem contradição grave em aberto.** Astra High prepara e confere; Opus High vê as mesmas pranchas em separado.
+
 ## Ondas
 
 | Ordem | Entrega | Depende de |
@@ -386,6 +390,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
 | 1H | aprovada, em implementação | | | quatro cenas e outras parecidas |
 | 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
+| Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
 | 2A | em andamento, primeiro lote | | | |
 | 2B | em andamento, primeiro lote | | | |
 | 2C | a fazer | | | |
