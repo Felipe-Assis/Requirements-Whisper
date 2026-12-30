@@ -76,6 +76,14 @@ foreach ($nome in (@('lint') + $filas[$frente])) {
 - Na junção, registrar por código a prova, revisão e pendência na tabela final. A coordenação mantém os guias comuns, `CHANGELOG.md` e aprendizados. Conferir a integração antes de retirar pastas de trabalho e temporários. Mostrar ao dono um roteiro curto por onda.
 - **Fechamento, depois da onda 4 e antes de dizer que terminou.** Percorrer as três rotas e conferir deslocamentos, fachadas, mapa e onde cada pessoa está. Conferir o equilíbrio de cenas do elenco. Rever cada código de `decisoes.md` contra o jogo, um por um, com prova. Rodar uma leitura com as personas de `docs/PERSONAS.md` sobre capturas reais, rotulada como simulação. O que não bater volta à frente dona.
 
+### Conferência de consistência
+
+Pedido do dono em 30/12. O roteiro está em [consistencia.md](../evolucao-2026-12-28/achados/implementacao/consistencia.md): personagens, encaixe, cenários, telas, fatos, falas, som e movimento. Roda por programa a cada junção e inteira no fim de cada onda, na versão conjunta. **A onda só fecha e só vai ao GitHub sem contradição grave em aberto.** Astra High prepara e confere; Opus High vê as mesmas pranchas em separado.
+
+### Guia visual
+
+Atualizado no fim de cada onda e fechado antes de publicar, pela lista em [guia-visual.md](../evolucao-2026-12-28/achados/implementacao/guia-visual.md). Opus High faz, a coordenação confere no navegador e abre para o dono. A onda não fecha sem a parte dela.
+
 ## Ondas
 
 | Ordem | Entrega | Depende de |
@@ -204,7 +212,7 @@ if ($LASTEXITCODE) { throw 'Conferir Playwright e Chromium' }
 node tools/verificar-toque-web.cjs http://127.0.0.1:8086/index.html (Join-Path $qa 'toque-web')
 ```
 
-O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Além das duas chegadas da R5, conferir o interior do café da R6, com vapor nas xícaras e a árvore do lado de fora. Incluir as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. M04 vem depois, em três lotes, sem parar para voto. Os dois primeiros lotes entram no roteiro que o dono vai rever.
+O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Além das duas chegadas da R5, conferir o interior do café da R6, com vapor nas xícaras e a árvore do lado de fora. Incluir as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. M04 vem depois, em três lotes, sem parar para voto. As demais fachadas ganham chegada própria (M08), com Pular a partir da segunda vez. Os dois primeiros lotes entram no roteiro que o dono vai rever.
 Suítes: `camera25d`, `cenarios_vida`, `cenarios_novos`, `cenarios_transicoes`, `quadros_cena`, `cenario_frente`, `cgs`, `rostos_vivos`.
 
 **1B.** Reservar `screens.rpy`, `logic/audio_local.rpy`, `ui/styles/produtos.rpy`, `chat_screen.rpy` e `learning_activities.rpy`. Entregar os estilos a 1D e a palavra tocável de J10 a 1C.
@@ -254,6 +262,7 @@ Os aceites estão em [decisões, P01 a P16](../evolucao-2026-12-28/decisoes.md).
 | 1F Emotes | P05 | Astra High | Opus Medium | arte e tela já; lista de falas depois da 1C |
 | 1G Sons | P07, P08; vibração e foto de P09 | Astra High | Opus Medium e escuta do dono | amostras já; entram depois da escuta |
 | 1H Detalhes próximos | prova de P03 | Astra High | dono vê | vaga livre na máquina |
+| 1I Letreiro do lugar | M09 | Opus High | Astra Medium | junta com a 1A em `cenario_endereco` |
 
 | Item | Vai para |
 |---|---|
@@ -268,9 +277,11 @@ Os aceites estão em [decisões, P01 a P16](../evolucao-2026-12-28/decisoes.md).
 | P13 (placa do Kauã) | 3C |
 | P15 | 3E guarda a vaga vista; 3D mostra no epílogo |
 
-P02, P03 e P07 passam pelo dono antes de entrar. As outras não esperam.
+P02, P03 e P07 foram aprovados em 30/12 ([votos](../evolucao-2026-12-28/votos.md)).
 
 ### Onda 2. Celular, notebook e cidade
+
+**Começo antecipado, 30/12.** 2A, 2B, 2D, 2E e 2F começam pelos arquivos próprios enquanto 1B e 1C terminam. Os arquivos ainda reservados às duas (`screens.rpy`, `chat_screen.rpy`, `produtos.rpy`, `story/`) ficam para o segundo lote de cada frente. Todos os testes passam pela fila `vez.sh`, com quatro jogos abertos no máximo.
 
 Opus High cuida das telas e falas. Sol High cuida da fila, fotos e persistência. Astra High diagnostica falha de JPEG, retomada web ou duplicação entre Papo e cenas. Outro Sol High revisa C03, C09, C14 e progresso salvo. Sonnet Medium revisa as demais regras e telas.
 
@@ -360,11 +371,11 @@ Suítes: `audio_direction`, `audio_reacoes`, `evolucao_corporativo`, `localizaca
 ## Riscos e registro
 
 Se faltar prova ou uma mudança afetar outra frente, registrar a pendência e chamar a coordenação antes de fechar. Medir tempo de leitura e tamanho dos pacotes contra a base. Movimento e voz podem ser desligados separadamente.
-Cada frente aponta o que ficou desatualizado. A coordenação consolida `CLAUDE.md`, `AGENTS.md`, `docs/jogo-atual.md`, `docs/guia/mecanicas.md`, `docs/rotas/`, `docs/personagens.md`, `docs/PERSONAS.md`, `tools/audio/README.md` e `docs/itch/` conforme o impacto.
+**O guia visual acompanha cada junção.** O que quem joga percebe entra em `docs/catalogo/guia.html` no mesmo lote, pela curadoria de `tools/guia/`, sem retirar o que ainda vale. Só o que já está na `main`. Cada frente aponta o que ficou desatualizado. A coordenação consolida `CLAUDE.md`, `AGENTS.md`, `docs/jogo-atual.md`, `docs/guia/mecanicas.md`, `docs/rotas/`, `docs/personagens.md`, `docs/PERSONAS.md`, `tools/audio/README.md` e `docs/itch/` conforme o impacto.
 
 ## Acompanhamento
 
-A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono. Base das partidas automáticas: 9 de 9 com epílogo e sem erro em `22ca5e7c`.
+O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.md). O que uma frente deixa para outra fica em [encaixes](../evolucao-2026-12-28/achados/implementacao/encaixes.md). Antes de abrir ou juntar uma frente, leia as linhas dela; ao fechar, marque o que foi cumprido e acrescente o que surgiu. A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono. Base das partidas automáticas: 9 de 9 com epílogo e sem erro em `22ca5e7c`.
 
 | Frente | Estado | Commit | Provas | Pendências |
 |---|---|---|---|---|
@@ -372,28 +383,32 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | 0A, segundo lote | junto na main | até `0ccbbe4d` | 17/17 nas suítes da frente e lint limpo; revisão do Opus corrigida e relida | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
 | 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
 | 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
-| Encaixe (D13) | em andamento | | captura do dono com o Guto na conta da sopa | varrer todas as poses sentadas ou recortadas |
-| 1A | em andamento, piloto do Mercado | | | aprovar o piloto antes dos lotes |
-| 1B | em andamento | | | |
-| 1C | em andamento | ferramenta em `2381dae6` a `17627f4a` | 4.595 falas prontas para aplicar | H01, H02, H03 e H13; depois os 11 lotes; 252 traduções a rever |
-| Letreiros | em revisão | `ba09e6a2` a `76ca7d06` | 257 casos em 20 suítes; 103 pares de capturas | revisão do Opus; `coworking_tela.rpy` vai para a 1D depois |
-| 1D | a fazer | | | |
-| 1E | em andamento | | | |
-| 1F | em andamento | | | |
-| 1G | em andamento, amostras | | | escuta do dono |
-| 1H | a fazer | | | |
-| 2A | a fazer | | | |
-| 2B | a fazer | | | |
-| 2C | a fazer | | | |
-| 2D | a fazer | | | |
-| 2E | a fazer | | | |
-| 2F | a fazer | | | |
-| 2G | em revisão | até `959a1890` | 30 casos de `evo_jogos`; 0 diferenças no comparador | segunda leitura do Astra; cenas e convites depois da 2C |
-| 3A | a fazer | | | |
-| 3B | a fazer | | | |
-| 3C | a fazer | | | |
-| 3D | a fazer | | | |
-| 3E | a fazer | | | |
+| Encaixe (D13) | revisado pelo Astra, em ajuste | `ef0ca29d` a `e4003554` | lint, 24 suítes e `tools/test_encaixe.py` | copa da Startup, César no café, Kauã na praça, bordas de duas cadeiras; conflito com a 1C em seis arquivos |
+| 1A | em andamento, base corrigida após a revisão | até `d7398adc` | piloto do Mercado aprovado no visual | enquadramento da chegada ao prédio da equipe; pular a partir da segunda vez; demais fachadas (M08) |
+| 1B | estilos, pausa, J10 e Preferências na main; Salvar, Carregar e retomada em andamento | junções `6db0c62b` e `c3b10941` | lint e suítes a cada junção | marca de escolhido; revisão Astra da frente inteira |
+| 1C | primeiro ponto em revisão | `4ed88ad0` | lint, rotas, testes Python, áudio e 22 percursos | revisão Astra em duas partes; depois finais, imagens de semana, hora do céu e tradução |
+| Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
+| 1D | em andamento | | | |
+| 1E | luz na main; sombra e nitidez em revisão pelo Opus | luz `dd0279c4`, junção `08c9d999`; sombra `c80b1206` e `1137cfa1`; nitidez `2f627447` | lint, `evo_luz`, `evo_sombra`, `evo_sombra_fluxo`, vizinhas | medir os pés de novo e conferir apoios depois do Encaixe |
+| 1F | pronta e revisada pelo Opus | `020daf47` | `evo_emotes` 28, `evo_emotes_encaixe`, `emotes_personagens` 27 | aplicar os textos da 1C por ID; três do celular com a 2A |
+| 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
+| 1H | pronta em onze cenas | `da8d853b` | lint, 90 casos, onze chamadas conferidas sobre a 1C, onze pranchas aceitas pela coordenação | aplicar o patch com a 1C |
+| Fonte (D14) | estudo em andamento | | | página para o dono votar; Opus nas telas, personas às cegas, Astra como segunda opinião |
+| 1I | na main, ainda desligada | b2bcc4a9 | Astra Medium, junto com os dois patches | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
+| Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
+| Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
+| 2A | peças comuns na main; Papo, Contatos e troca do botão em andamento | `b133a3d4`, junção `6e1659d9` | lint e seis suítes | revisão Astra da frente inteira |
+| 2B | em andamento, primeiro lote | | | |
+| 2C | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) | | | espera: 1C junta |
+| 2D | entregue em `0afcb0d7`, em revisão | `f1c4b70a`, `0afcb0d7` | Astra | junta depois da 2A e da 2B |
+| 2E | em andamento, primeiro lote | | | |
+| 2F | revisada, em ajuste | `d0f08c9b` | lint, 13 casos de `evo_camera`, 3 com os patches | oito consertos da revisão, com um grave no save; patches na 2A, 2B e 2C; Linux e toque físico |
+| 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
+| 3A | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | espera: 1C e 2D juntas; Astra revisa J05 e a cadeia J01 e C06 |
+| 3B | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3b.md) | | | espera: 1C junta |
+| 3C | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | espera: 1C junta |
+| 3D | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3d.md) | | | espera: 2F junta; J14 nas três rotas |
+| 3E | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3e.md) | | | espera: 2A e 2C juntas |
 | 4A | em andamento, só amostras | | Na R9, 42 de 48 vozes “Combina”, cinco “Quase” e uma “Não combina” (Rafa); trocas da R10 aceitas; Joseph terceira voz e direção aprovadas em 29/12 | regravar as onze monótonas |
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |

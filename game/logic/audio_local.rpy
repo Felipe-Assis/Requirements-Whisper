@@ -254,10 +254,10 @@ init 20 python:
                 return cue["character"], cue["reaction"]
         return None
 
-    def rw_audio_sfx(name):
+    def rw_audio_sfx(name, volume=.65):
         path = RW_AUDIO_ASSETS["sfx"].get(name)
         if path and rw_audio_allowed():
-            renpy.sound.play(path, relative_volume=.65)
+            renpy.sound.play(path, relative_volume=volume)
             rw_audio_log("sfx", name)
 
     def rw_audio_chamada(teste=False):

@@ -1,0 +1,117 @@
+{
+ "sobre": "Trocas da revisão da 1F. “texto” é o do mapa da 1F; case pelo id.",
+ "trocas": [
+  {
+   "id": 22,
+   "arquivo": "game/scripts/mechanics/reacoes_visuais.rpy",
+   "quem_reage": "co_qualidade",
+   "texto": "[NOME_CO_QUALIDADE] volta à mensagem de [NOME_CO_SUPERVISORA], compara com o documento e relaxa os ombros.",
+   "de": "reticencias",
+   "para": "lampada",
+   "ler": false,
+   "motivo": "Ela entende de quem é a decisão e relaxa. E a plaquinha branca de releitura, ao lado, já mostra três pontos."
+  },
+  {
+   "id": 32,
+   "arquivo": "game/story/favores/02_prova.rpy",
+   "quem_reage": "favor_helena",
+   "texto": "Se houver algo mal explicado, escrevam. Eu não ganho ponto por conseguir confundir vocês.",
+   "de": "gota",
+   "para": "interrogacao",
+   "ler": false,
+   "motivo": "Helena convida a turma a perguntar e brinca à vontade. Não está sem graça."
+  },
+  {
+   "id": 33,
+   "arquivo": "game/story/favores/10_portfolio.rpy",
+   "quem_reage": "favor_nara",
+   "texto": "Agora parece que sou eu falando, sem aquela vergonha toda. E a arara ainda aparece, só que menos.",
+   "de": "reticencias",
+   "para": "lampada",
+   "ler": false,
+   "motivo": "Nara acaba de achar a frase que soa como ela. Pausa apaga o alívio."
+  },
+  {
+   "id": 43,
+   "arquivo": "game/story/rota_startup/st_07_social.rpy",
+   "quem_reage": "st_qualidade",
+   "texto": "Até amanhã, [player_name]. Obrigada pela companhia.",
+   "de": "reticencias",
+   "para": "exclamacao",
+   "ler": false,
+   "motivo": "É uma despedida alegre para o grupo. A pausa faz parecer que ela se despede a contragosto."
+  },
+  {
+   "id": 63,
+   "arquivo": "game/story/rota_corporativo/co_11_inspecao.rpy",
+   "quem_reage": "co_qualidade",
+   "texto": "Autor: [NOME_CO_DEV]. Comentário dele: \"brincadeira, mas e se?\". Estranho ao contexto, sem necessidade de ninguém. Cortado.",
+   "de": "interrogacao",
+   "para": "reticencias",
+   "ler": false,
+   "motivo": "Ingrid corta o item sem discussão. A leitura diz “pergunta em aberto” e a fala diz “cortado”; a pausa combina com o humor seco."
+  },
+  {
+   "id": 65,
+   "arquivo": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy",
+   "quem_reage": "developer_test",
+   "texto": "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes.",
+   "de": "pensamento",
+   "para": "exclamacao",
+   "ler": false,
+   "motivo": "César chega animado, acenando. A nuvem esfria a entrada."
+  },
+  {
+   "id": 80,
+   "arquivo": "game/story/act5_implementacao/scene_17b_resumos_ia.rpy",
+   "quem_reage": "developer_ai",
+   "texto": "Que bom! E qual você usou? ... Espera. O que você colou lá, exatamente?",
+   "de": "tensao",
+   "para": "exclamacao",
+   "ler": false,
+   "motivo": "O sinal nasce em “Que bom!”, com Lucas sorrindo. Tensão contradiz o rosto e entrega a virada antes do “Espera”."
+  },
+  {
+   "id": 86,
+   "arquivo": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy",
+   "quem_reage": "developer_test",
+   "texto": "Excelente! Teste de unidade detecta falhas logo de cara. Já achei um bug na função de cadastro de paciente!",
+   "de": "lampada",
+   "para": "exclamacao",
+   "ler": false,
+   "motivo": "Ele achou um bug, como Lorena no 45, que usa exclamação. A leitura “Ideia” não descreve a cena."
+  },
+  {
+   "id": 87,
+   "arquivo": "game/story/act5_implementacao/scene_20_deploy_final.rpy",
+   "quem_reage": "developer_test",
+   "texto": "Só não derruba no notebook, hein! (risos)",
+   "de": "gota",
+   "para": "exclamacao",
+   "ler": false,
+   "motivo": "É brincadeira com os outros, com risos. “Sem graça” na leitura contradiz a fala."
+  },
+  {
+   "id": 89,
+   "arquivo": "game/data/chat_roteiros.rpy",
+   "quem_reage": "developer_requirements",
+   "texto": "Pode mandar uma pergunta de cada vez 🙂 Já organizo reunião no trabalho. Pra tomar café com vc não preciso de pauta",
+   "de": "reticencias",
+   "para": "exclamacao",
+   "ler": false,
+   "motivo": "No celular, balão com três pontos ao lado do retrato parece “está digitando”."
+  }
+ ],
+ "so_leitura": [
+  {
+   "id": 41,
+   "arquivo": "game/story/joice.rpy",
+   "quem_reage": "joice",
+   "texto": "A costura puxava. No papel eu só via a forma; com movimento, vi o problema.",
+   "de": "lampada",
+   "para": "lampada",
+   "ler": false,
+   "motivo": "O desenho serve. A leitura “Ideia” não: ela descobriu um problema na costura."
+  }
+ ]
+}

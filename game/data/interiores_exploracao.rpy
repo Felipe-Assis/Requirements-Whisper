@@ -117,7 +117,7 @@ init 2 python:
     _CENA_RELOGIO_REFEITORIO = {"tipo": "selo", "rect": (1196, 212, 70, 28), "texto": "12:58", "tam": 40,
                                 "tam_sala": 24, "sala": True, "sala_texto": True}
     _CENA_PUDIM = {"tipo": "nota", "rect": (676, 280, 30, 18), "cor": "#f2d65c", "texto": _("pudim?"), "giro": 8, "tam": 18}
-    _CENA_ADESIVO_FUMO = {"tipo": "selo", "rect": (744, 324, 40, 9), "texto": _("área livre de fumo"), "tam": 14, "sala": True}
+    _CENA_ADESIVO_FUMO = {"tipo": "selo", "rect": (725, 322, 78, 12), "texto": _("área livre de fumo"), "tam": 19, "sala": True}
 
     CENA_OLHAR = {
         "saude_escritorio": {
@@ -152,9 +152,8 @@ init 2 python:
                 "pastas": {
                     "nome": _("Pastas do NETT"), "area": (456, 336, 112, 214), "zoom": (412, 328, 200, 230),
                     "desenho": [
-                        {"tipo": "folha", "rect": (458, 362, 132, 150), "giro": -3, "tam": 19,
+                        {"tipo": "folha", "rect": (458, 362, 132, 150), "giro": -3, "tam": 19, "tarja": True,
                          "texto": _("Ficha de entrada · cópia\n\nNome:\n\nCigarros por dia:\n   uns 15\n\nFuma desde:\n   a faculdade")},
-                        {"tipo": "tarja", "rect": (492, 396, 70, 8)},
                     ],
                     "texto": _("Cópias dos formulários em papel, com os nomes tarjados. O campo pede cigarros por dia e a resposta veio escrita à mão: “uns 15”. O sistema vai receber respostas assim, e alguém vai ter que decidir o que fazer com elas."),
                 },
@@ -285,7 +284,7 @@ init 2 python:
                 "oferta": {
                     "nome": _("Placa da oferta"), "area": (574, 240, 126, 58), "zoom": (545, 215, 200, 105),
                     "desenho": [
-                        {"tipo": "folha", "rect": (580, 245, 115, 47), "tam": 24, "texto": _("OFERTA\nArroz · feijão · legumes")},
+                        {"tipo": "lousa", "rect": (580, 245, 115, 47), "texto": _("OFERTA\nArroz · feijão · legumes")},
                         _CENA_PUDIM,
                     ],
                     "texto": _("Arroz, feijão e legumes. Num canto da placa, um post-it com letra caprichada pergunta: pudim? Ninguém respondeu ainda."),
