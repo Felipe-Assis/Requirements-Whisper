@@ -80,7 +80,7 @@ label im_corporativo_s4_observar_central:
     "{i}A central almoça em turnos, do meio-dia às três. Metade das baias está vazia.{/i}"
     "{i}[NOME_CO_SUPERVISORA] deixa você sentar ao lado da Neusa, com um headset sem microfone, só para ouvir.{/i}"
     $ corp_plano("central_atendimento_baia")
-    show co_neusa baia at corp_tela
+    show co_neusa baia at corp_tela zorder 41
     with corte_de_plano
     show co_supervisora thinking at corp_pos(1070, 0.60) behind co_neusa
     with dissolve

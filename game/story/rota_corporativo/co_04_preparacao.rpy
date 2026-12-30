@@ -91,7 +91,7 @@ label co_04_preparacao:
     "{i}A central ocupa o andar inteiro. Neusa, atendente há doze anos, puxa duas cadeiras para vocês.{/i}"
     "{i}Um técnico de Campos, uma analista de Recife, outro técnico. Todas as ligações começam igual: \"E meu chamado?\"{/i}"
     scene bg central_atendimento_baia
-    show co_neusa baia at corp_tela
+    show co_neusa baia at corp_tela zorder 41
     with corte_de_plano
     $ cam25_foco(0.62, y=0.45, z=1.10, t=6.0)
     "{i}Para cada uma, Neusa troca de aba quatro, cinco vezes: chamado, histórico, fila técnica, e-mail. Em duas, encontra só \"Resolvido\".{/i}"
