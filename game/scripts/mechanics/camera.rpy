@@ -1,0 +1,405 @@
+init python:
+    # Entrar num label dispararia cg_guarda_de_label e apagaria a ilustração.
+    def abrir_camera(bloqueio):
+        if bloqueio:
+            local = (foto_fundo(), bloqueio)
+            if local not in fotos_minhas.avisos:
+                fotos_minhas.avisos |= frozenset([local])
+                if not store.cg_ativa:
+                    renpy.call_in_new_context("foto_aviso", bloqueio)
+            if renpy.call_screen("foto_limite", bloqueio) == "notas":
+                renpy.call_screen("app_notas")
+            return
+        imagem = foto_capturar()
+        rostos = foto_rostos()
+        while True:
+            acao = renpy.call_screen("foto_visor", imagem)
+            if acao is True:
+                return
+            if acao == "album":
+                renpy.call_screen("foto_album")
+            elif acao == "codigo":
+                renpy.call_screen("foto_leitor", foto_codigo)
+            else:
+                foto = foto_revelar(imagem, *acao, rostos=rostos)
+                legenda = renpy.call_screen("foto_legenda", foto)
+                if not isinstance(legenda, str):
+                    continue
+                troca = None
+                if len(fotos_minhas.fotos) == FOTO_LIMITE:
+                    troca = renpy.call_screen("foto_album", trocar=True)
+                    if troca is True:
+                        continue
+                fotos_minhas.guardar(dict(foto, legenda=legenda[:40]), troca)
+                return
+
+    class FotoArrastar(renpy.Displayable):
+        def __init__(self):
+            super().__init__()
+            self.inicio = None
+            self.dedos = {}
+
+        def render(self, width, height, st, at):
+            return renpy.Render(width, height)
+
+        def event(self, ev, x, y, st):
+            import renpy.pygame as pg
+            if ev.type in (pg.FINGERDOWN, pg.FINGERMOTION, pg.FINGERUP):
+                dedo = ev.touchid, ev.fingerid
+                if ev.type == pg.FINGERUP:
+                    self.dedos.pop(dedo, None)
+                elif ev.type == pg.FINGERDOWN and ev.y < .68:
+                    self.dedos[dedo] = (ev.x, ev.y)
+                elif dedo in self.dedos:
+                    if len(self.dedos) == 2:
+                        from math import dist
+                        outro = next(p for k, p in self.dedos.items() if k != dedo)
+                        antes = dist(self.dedos[dedo], outro)
+                        agora = dist((ev.x, ev.y), outro)
+                        z = renpy.get_screen_variable("zoom_f")
+                        renpy.set_screen_variable("zoom_f", min(3., max(1., z + 3*(agora-antes))))
+                        renpy.restart_interaction()
+                    self.dedos[dedo] = (ev.x, ev.y)
+            if ev.type == pg.MOUSEBUTTONDOWN and ev.button == 1 and 0 <= y < 740:
+                self.inicio = (x, y, renpy.get_screen_variable("px"), renpy.get_screen_variable("py"))
+            elif ev.type == pg.MOUSEBUTTONUP:
+                self.inicio = None
+            elif ev.type == pg.MOUSEMOTION and self.inicio and ev.buttons[0] and len(self.dedos) < 2:
+                a, b, px, py = self.inicio
+                renpy.set_screen_variable("px", min(1., max(0., px + (a-x)/480.)))
+                renpy.set_screen_variable("py", min(1., max(0., py + (b-y)/360.)))
+                renpy.restart_interaction()
+
+style foto_button is empty:
+    padding (20, 12)
+    background rw_placa("#213d46", "#719098")
+    hover_background rw_placa("#ffe39a", "#482d12", foco=True)
+    selected_background rw_placa("#ffd478", "#a2631f")
+    selected_hover_background rw_placa("#fff5c7", "#482d12", foco=True)
+    insensitive_background rw_placa("#43535e")
+    selected_foreground rw_marcas("#172129", marcado=True)
+    hover_foreground rw_marcas("#172129", foco=True)
+    selected_hover_foreground rw_marcas("#172129", foco=True, marcado=True)
+
+style foto_button_text is default:
+    color "#ffffff"
+    hover_color "#142630"
+    selected_color "#142630"
+    insensitive_color "#c3cbd0"
+    align (.5, .5)
+    text_align .5
+    size 26
+
+style foto_text is default:
+    color "#ffffff"
+    size 26
+
+screen foto_visor(imagem):
+    modal True
+    zorder 200
+    style_prefix "foto"
+    default zoom_f = 1.0
+    default px = .5
+    default py = .5
+    default alto = False
+    default filtro = 0
+    default gesto = FotoArrastar()
+    $ tam = 30 if texto_maior_ativo() else 25
+    $ w, h = (396, 704) if alto else (1248, 702)
+    $ corte = foto_quadro(zoom_f, alto, px, py)
+    $ tirar = Return((corte, alto, FOTO_FILTROS[filtro][0]))
+    $ mais = SetScreenVariable("zoom_f", min(3., zoom_f + .2))
+    $ menos = SetScreenVariable("zoom_f", max(1., zoom_f - .2))
+    $ virar = ToggleScreenVariable("alto")
+    key "game_menu" action Return()
+    key ["K_RETURN", "K_KP_ENTER"] action tirar
+    key ["K_EQUALS", "K_PLUS", "K_KP_PLUS", "mousedown_4"] action mais
+    key ["K_MINUS", "K_KP_MINUS", "mousedown_5"] action menos
+    key "K_v" action virar
+    key "K_f" action SetScreenVariable("filtro", (filtro+1)%6)
+    key "K_LEFT" action SetScreenVariable("px", max(0., px-.1))
+    key "K_RIGHT" action SetScreenVariable("px", min(1., px+.1))
+    key "K_UP" action SetScreenVariable("py", max(0., py-.1))
+    key "K_DOWN" action SetScreenVariable("py", min(1., py+.1))
+    add im.Data(imagem, "visor.png") xysize (1920,1080)
+    add Solid("#081820c9")
+    fixed:
+        xalign .5 ypos 20 xysize (w,h)
+        add Transform(im.Data(imagem, "visor.png"), crop=corte, xysize=(w,h), matrixcolor=FOTO_FILTROS[filtro][2])
+        for n in (1, 2):
+            add Solid("#ffffff75") xpos (n*w//3) xsize 2
+            add Solid("#ffffff75") ypos (n*h//3) ysize 2
+    add gesto
+    hbox:
+        xalign .5 ypos 744 spacing 10
+        for i, (chave, nome, matriz) in enumerate(FOTO_FILTROS):
+            button:
+                action SetScreenVariable("filtro", i)
+                selected i == filtro
+                alt (__(nome) + (__(", selecionado") if i == filtro else ""))
+                xysize (296, 100) padding (24, 8, 8, 8)
+                hbox:
+                    spacing 8 yalign .5
+                    add Transform(im.Data(imagem, "visor.png"), crop=corte, xysize=(94,74), fit="contain", matrixcolor=matriz) yalign .5
+                    text __(nome) style "foto_button_text" size (tam-2) xmaximum 162 yalign .5
+    hbox:
+        xalign .5 ypos 857 spacing 18
+        textbutton _("Voltar à cena") action Return() yalign .5 text_size tam
+        textbutton "−" action menos alt _("Afastar") text_size 37 yalign .5
+        text ("%.1f×" % zoom_f).replace(".", ",") yalign .5 size tam
+        textbutton "+" action mais alt _("Aproximar") text_size 37 yalign .5
+        button:
+            xysize (116, 116) padding (0, 0)
+            id "foto_disparar"
+            alt _("Tirar foto")
+            action tirar
+            background rw_icone("circulo", "#ffffff", 116)
+            hover_background rw_icone("circulo", "#ffd478", 116)
+            add rw_icone("circulo", "#132a32", 104) align (.5,.5)
+            add rw_icone("circulo", "#ffffff", 92) align (.5,.5)
+        textbutton (_("Virar: deitada") if alto else _("Virar: em pé")) action virar text_size tam yalign .5
+        textbutton (__("Fotos · %d") % len(fotos_minhas.fotos)) action Return("album") id "foto_album" text_size tam yalign .5
+        if foto_codigo in FOTO_CODIGOS:
+            textbutton _("Ler código") action Return("codigo") text_size tam yalign .5
+    text _("Arraste ou use as setas para apontar. Roda ou + e − para aproximar. F troca o filtro. V vira. Enter tira. Esc volta.") size tam xalign .5 ypos 1000
+
+screen foto_legenda(foto):
+    modal True
+    zorder 200
+    style_prefix "foto"
+    default legenda = ""
+    $ tam = 32 if texto_maior_ativo() else 27
+    key "game_menu" action Return()
+    add Solid("#071821c9")
+    hbox:
+        align (.5,.5) spacing 74
+        frame:
+            background Solid("#fffaf1") padding (20,20)
+            yalign .5
+            at Transform(rotate=-2)
+            vbox:
+                spacing 12
+                add foto_imagem(foto, 610, 620 if foto["vertical"] else 344)
+                text foto_descricao(foto) color "#293444" size (tam-4) xmaximum 610 substitute False
+        frame:
+            background rw_placa("#122e37") padding (32,32)
+            xsize 1030 yalign .5
+            vbox:
+                spacing 22
+                text _("Quer escrever uma legenda?") bold True size (tam+12)
+                if teclado_virtual_ativo():
+                    button:
+                        action Show("editor_toque", alvo=ScreenVariableInputValue("legenda", default=False), titulo=_("Legenda"), limite=40, excluir=None)
+                        text (chat_texto_literal(legenda) or _("Escrever")) substitute False size tam
+                else:
+                    frame:
+                        background Solid("#fffdf8") padding (18,12) xfill True
+                        input value ScreenVariableInputValue("legenda") length 40 exclude "" size tam color "#172129" xmaximum 920
+                text (__("%d de 40") % len(legenda)) size (tam-4)
+                hbox:
+                    spacing 12
+                    for sugestao in foto_sugestoes(foto):
+                        textbutton __(sugestao) action SetScreenVariable("legenda", __(sugestao)[:40]) text_size (tam-3) xmaximum 310
+                hbox:
+                    spacing 18
+                    textbutton _("Guardar") action Return(legenda) text_size tam background rw_placa("#ffd478") text_color "#132831"
+                    textbutton _("Tirar outra") action Return() text_size tam
+                text _("Sem legenda também pode. A data e o lugar vão sozinhos.") size (tam-3)
+
+screen foto_na_mao(foto):
+    zorder 5
+    frame:
+        pos (1390,74)
+        at Transform(rotate=3)
+        padding (14,14) background Solid("#fffaf1")
+        add foto_imagem(foto, 416, 530 if foto["vertical"] else 234)
+
+screen foto_limite(motivo):
+    modal True
+    zorder 200
+    style_prefix "foto"
+    key "game_menu" action Return()
+    frame:
+        background rw_placa("#152b34") padding (28,24)
+        xalign .5 ypos 805
+        vbox:
+            spacing 14
+            text __(FOTO_MOTIVOS[motivo]) size (36 if texto_maior_ativo() else 30)
+            hbox:
+                spacing 16
+                if renpy.has_screen("app_notas"):
+                    textbutton _("Escrever em Notas") action Return("notas")
+                textbutton _("Voltar à cena") action Return()
+
+screen foto_leitor(codigo):
+    modal True
+    zorder 200
+    style_prefix "foto"
+    default aberto = False
+    key "game_menu" action Return()
+    add Solid("#071821b7")
+    frame:
+        background rw_placa("#122e37") padding (38,34)
+        align (.5,.5) xsize 900
+        vbox:
+            spacing 24
+            text _("Ler código") size 44 bold True
+            text FOTO_CODIGOS[codigo][0] size 36 color "#ffda8b"
+            if aberto:
+                text __(FOTO_CODIGOS[codigo][1]) size (36 if texto_maior_ativo() else 30)
+            hbox:
+                spacing 18
+                if not aberto:
+                    textbutton _("Abrir") action SetScreenVariable("aberto", True)
+                textbutton _("Voltar") action Return()
+
+screen app_fotos(aparelho="celular"):
+    modal True
+    zorder 115
+    style_prefix "foto"
+    default cenas = False
+    $ tam = 30 if texto_maior_ativo() else 25
+    $ cor = {"startup": "#5b3bc4", "saude": "#2563eb", "corporativo": "#42283f"}.get(cel_rota(), "#3b4a5c")
+    use celular_moldura(_("Fotos"), cor):
+        vbox:
+            pos (14, 14) xsize 584 spacing 12
+            textbutton (_("Abrir a câmera") if not foto_bloqueio() else __(FOTO_MOTIVOS[foto_bloqueio()])):
+                action Function(foto_abrir)
+                text_size tam xfill True
+            hbox:
+                spacing 8
+                textbutton _("Suas fotos") selected not cenas action SetScreenVariable("cenas", False) text_size tam
+                textbutton _("Cenas") selected cenas action SetScreenVariable("cenas", True) text_size tam
+            if cenas:
+                $ vistas = [cid for cid in cg_vistas if cid in CGS and cg_disponivel(cid)]
+                if not vistas:
+                    text _("As ilustrações que você vir vão aparecer aqui.") size tam color "#25303f"
+                else:
+                    vpgrid:
+                        cols 2 spacing 10 mousewheel True draggable True ysize 614
+                        for cid in vistas:
+                            $ dados = finais_foto_dados(cid)
+                            button:
+                                id ("cena_" + cid)
+                                padding (8,8) xysize (284,228)
+                                action Show("foto_cena", cid=cid)
+                                background rw_placa("#ffffff", "#c0c9cf")
+                                vbox:
+                                    add Transform("cg_" + cid, xysize=(268,150), fit="cover")
+                                    text (dados[1] if dados else _("Cena ilustrada")) color "#142630" size (tam-4) xsize 268 layout "subtitle"
+            else:
+                text (__("%d de %d · Só nesta partida") % (len(fotos_minhas.fotos), FOTO_LIMITE)) color "#273443" size (tam-2)
+                if fotos_minhas.fotos:
+                    use foto_grade(2, 284, 570, False)
+                else:
+                    text _("Abra a câmera para tirar a primeira foto.") color "#273443" size tam
+
+screen foto_album(trocar=False):
+    modal True
+    zorder 200
+    style_prefix "foto"
+    key "game_menu" action Return()
+    add Solid("#091924b5")
+    frame:
+        align (.5,.5) xysize (1810,948)
+        background rw_placa("#102931") padding (34,28)
+        vbox:
+            spacing 20
+            hbox:
+                spacing 36
+                text (_("Qual foto sai?") if trocar else _("Suas fotos")) size 43 bold True yalign .5
+                text (__("%d de %d") % (len(fotos_minhas.fotos), FOTO_LIMITE)) size 30 yalign .5
+                textbutton (_("Cancelar") if trocar else _("Voltar à câmera")) action Return()
+            if fotos_minhas.fotos:
+                use foto_grade(4, 420, 732, trocar)
+            else:
+                text _("Ainda não há fotos nesta partida.") size 32
+
+screen foto_grade(colunas, largura, altura, trocar):
+    $ tam = 28 if texto_maior_ativo() else 23
+    $ h = (largura-24)*9//16
+    vpgrid:
+        cols colunas spacing 12 ysize altura mousewheel True draggable True
+        for i, foto in enumerate(fotos_minhas.fotos):
+            button:
+                xysize (largura, h+114) padding (12,12)
+                alt (foto_descricao(foto) + " · " + chat_texto_literal(foto["legenda"]).replace("[", "[["))
+                id (("foto_trocar_" if trocar else "foto_") + str(i))
+                background rw_placa("#fffaf1", "#d3cfc3")
+                hover_background rw_placa("#ffdf96", "#9a5110", foco=True)
+                action (Show("foto_substituir", indice=i) if trocar else Show("foto_detalhes", indice=i))
+                vbox:
+                    spacing 5
+                    add foto_imagem(foto, largura-24, h)
+                    $ corte = 10 if largura < 300 else 15
+                    text (chat_texto_literal(foto["legenda"][:corte]) + ("…" if len(foto["legenda"]) > corte else "") or _("Sem legenda")) substitute False color "#202a37" size tam xmaximum (largura-24)
+                    text (__("Semana %d") % foto["semana"]) color "#49474a" size (tam-3)
+
+screen foto_cena(cid):
+    modal True
+    zorder 215
+    style_prefix "foto"
+    key "game_menu" action Hide("foto_cena")
+    add Solid("#111d28")
+    add Transform("cg_" + cid, xysize=(1664,936), fit="contain") xalign .5 ypos 12
+    hbox:
+        xalign .5 ypos 974 spacing 18
+        textbutton _("Voltar") action Hide("foto_cena")
+        textbutton _("Papel de parede") action [SetVariable("rw_papel_parede", cid), Hide("foto_cena")]
+
+screen foto_detalhes(indice):
+    modal True
+    zorder 215
+    style_prefix "foto"
+    default apagar = False
+    $ foto = fotos_minhas.fotos[indice]
+    $ tam = 32 if texto_maior_ativo() else 27
+    key "game_menu" action (SetScreenVariable("apagar", False) if apagar else Hide("foto_detalhes"))
+    add Solid("#0d242cfb")
+    hbox:
+        align (.5,.5) spacing 54
+        frame:
+            background Solid("#fffaf1") padding (18,18) yalign .5
+            add foto_imagem(foto, 930, 864 if foto["vertical"] else 523)
+        vbox:
+            xsize 792 yalign .5 spacing 20
+            text (chat_texto_literal(foto["legenda"]) or _("Sem legenda")) substitute False size (tam+9) bold True
+            text foto_descricao(foto) substitute False size tam
+            if apagar:
+                text _("Apagar esta foto do álbum?") size tam
+                hbox:
+                    spacing 18
+                    textbutton _("Cancelar") action SetScreenVariable("apagar", False) text_size tam
+                    textbutton _("Apagar foto") action [Hide("foto_detalhes"), Function(fotos_minhas.apagar, indice)] text_size tam
+            else:
+                grid 2 3:
+                    spacing 12
+                    for chave, nome, matriz in FOTO_FILTROS:
+                        textbutton __(nome):
+                            xsize 370 text_size tam
+                            selected foto["filtro"] == chave
+                            action Function(fotos_minhas.alterar, indice, filtro=chave)
+                for tag in foto_destinos(foto):
+                    textbutton (__("Mostrar a %s") % __(AMIGOS_DATA[tag]["name"])) text_size tam action Function(foto_mostrar, indice, tag)
+                textbutton _("Papel de parede") action Function(foto_usar_papel, indice) text_size tam selected (fotos_minhas.papel == indice and rw_papel_parede == "foto_camera")
+                hbox:
+                    spacing 18
+                    textbutton _("Voltar") action Hide("foto_detalhes") text_size tam
+                    textbutton _("Apagar") action SetScreenVariable("apagar", True) text_size tam
+
+screen foto_substituir(indice):
+    modal True
+    zorder 220
+    style_prefix "foto"
+    key "game_menu" action Hide("foto_substituir")
+    add Solid("#071821cc")
+    frame:
+        align (.5,.5) background rw_placa("#142e37") padding (32,32)
+        vbox:
+            spacing 22
+            text _("Substituir esta foto?") size 38
+            add foto_imagem(fotos_minhas.fotos[indice], 640, 480)
+            hbox:
+                spacing 14
+                textbutton _("Cancelar") action Hide("foto_substituir")
+                textbutton _("Substituir") action [Hide("foto_substituir"), Return(indice)]
