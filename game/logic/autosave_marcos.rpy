@@ -12,28 +12,26 @@ define config.autosave_on_quit = False
 init python hide:
     if renpy.emscripten:
         import emscripten
-        import json
-
         # A gravação no IndexedDB termina depois de renpy.save. O SDK relata a falha em Module.print.
-        aviso = _("Não foi possível salvar neste navegador. Confira o espaço livre e tente de novo.")
         emscripten.run_script("""
             (() => {
                 const print = Module.print;
-                Module.print = function (message) {
+                Module.print = async function (message) {
                     if (!String(message).startsWith("Warning: write error:")) return print(message);
                     console.error(message);
+                    const [texto, botao] = await window.renpy_exec("result=autosave_web_falha()");
                     if (document.getElementById("erro-gravacao")) return;
                     const aviso = document.createElement("div");
                     aviso.id = "erro-gravacao";
                     aviso.setAttribute("role", "alert");
                     aviso.style.cssText = "position:fixed;bottom:0;left:0;right:0;padding:6px;background:#661e21;color:white;text-align:center;font:16px sans-serif";
-                    aviso.textContent = %s;
+                    aviso.textContent = texto;
                     const fechar = document.createElement("button");
-                    fechar.textContent = %s;
+                    fechar.textContent = botao;
                     aviso.append(" ", fechar);
                     document.body.append(aviso);
                     const tamanho = new ResizeObserver(() => {
-                        Module.canvas.style.height = "calc(100%% - " + aviso.offsetHeight + "px)";
+                        Module.canvas.style.height = "calc(100% - " + aviso.offsetHeight + "px)";
                     });
                     tamanho.observe(aviso);
                     fechar.onclick = () => {
@@ -44,7 +42,7 @@ init python hide:
                     };
                 };
             })();
-        """ % (json.dumps(aviso), json.dumps(_("Fechar"))))
+        """)
 
 init 11 python:
     from uuid import uuid4
@@ -110,7 +108,36 @@ init 11 python:
             store.autosave_pendente = motivo
 
     def autosave_feedback_limpar():
+        renpy._rw_marco_em_gravacao = None
         renpy.hide_screen("autosave_feedback", immediately=True)
+
+    def autosave_web_falha():
+        autosave_feedback_limpar()
+        return [__("Não foi possível salvar neste navegador. Confira o espaço livre e tente de novo."), __("Fechar")]
+
+    def autosave_web_confirmar(token):
+        # Uma resposta atrasada não pode confirmar outro marco ou uma partida carregada.
+        if token == renpy._rw_marco_em_gravacao and autosave_permitido():
+            renpy._rw_marco_em_gravacao = None
+            renpy.show_screen("autosave_feedback")
+            renpy.restart_interaction()
+
+    def autosave_web_aguardar():
+        import emscripten
+        renpy._rw_marco_em_gravacao = uuid4().hex
+        # Observe só a sincronização iniciada ao sair de SyncfsLock, sem gravar duas vezes.
+        emscripten.run_script("""
+            (() => {
+                const sync = FS.syncfs;
+                FS.syncfs = function (populate, done) {
+                    FS.syncfs = sync;
+                    return sync.call(this, populate, error => {
+                        done(error);
+                        if (!error) window.renpy_exec("autosave_web_confirmar('%s')");
+                    });
+                };
+            })();
+        """ % renpy._rw_marco_em_gravacao)
 
     def autosave_ao_voltar():
         # O rollback restaura o pedido que precedeu a fala já gravada.
@@ -146,7 +173,7 @@ init 11 python:
             posicao = autosave_localizar_marco(prefixo, motivo)
 
             # force_autosave(block=True) gira os dez espaços antes de tentar gravar.
-            # No navegador, o IndexedDB s? deve ler os arquivos depois da rota??o.
+            # No navegador, o IndexedDB só deve ler os arquivos depois da rotação.
             with renpy.savelocation.SyncfsLock():
                 temporario = "_" + prefixo + "marco"
                 if renpy.can_load(temporario):
@@ -160,7 +187,10 @@ init 11 python:
                     renpy.unlink_save(prefixo + str(posicao))
                 renpy.loadsave.cycle_saves(prefixo, posicao or config.autosave_slots)
                 renpy.rename_save(temporario, prefixo + "1")
-            if posicao is None and renpy.slot_json(prefixo + "1") == gravado:
+                confirmar = posicao is None and renpy.slot_json(prefixo + "1") == gravado
+                if confirmar and renpy.emscripten:
+                    autosave_web_aguardar()
+            if confirmar and not renpy.emscripten:
                 renpy.show_screen("autosave_feedback")
         except Exception as erro:
             autosave_falha("marco", erro)

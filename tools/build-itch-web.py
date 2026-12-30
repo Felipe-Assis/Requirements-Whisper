@@ -6,6 +6,7 @@ is installed into the matching SDK after its published SHA256 is verified.
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import json
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -61,6 +62,43 @@ def compact_image(path):
         path.write_bytes(encoded)
 
 
+def reuse_images(archive_path, stage, sources, pending):
+    expected = archive_path.with_name(archive_path.name + '.sha256').read_text().split()[0]
+    if digest(archive_path) != expected:
+        raise RuntimeError('Cached media ZIP checksum mismatch.')
+    manifest = archive_path.with_name(archive_path.name + '.media.json')
+    cache = json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else {}
+    if cache.get('zip') != expected:
+        print('Sem hashes de origem para este ZIP. Refazendo todas as imagens.')
+        return
+
+    with zipfile.ZipFile(archive_path) as previous:
+        cached_game = stage / 'cached-game.zip'
+        with previous.open('game.zip') as source, cached_game.open('wb') as target:
+            shutil.copyfileobj(source, target)
+        with zipfile.ZipFile(cached_game) as inner:
+            outer_names = set(previous.namelist())
+            for name, sha in sources.items():
+                if cache['sources'].get(name) != sha:
+                    print('Imagem nova ou alterada, refazendo:', name)
+                    continue
+                archive = previous if name in outer_names else inner
+                with archive.open(name) as source, pending[name].open('wb') as target:
+                    shutil.copyfileobj(source, target)
+                del pending[name]
+
+
+def prepare_images(project, images, reuse_media):
+    # Hash the staged originals before replacing any of them with WebP bytes.
+    pending = {p.relative_to(project).as_posix(): p for p in images if not keep_original(p)}
+    sources = {name: digest(path) for name, path in pending.items()}
+    if reuse_media:
+        reuse_images(reuse_media, project.parent, sources, pending)
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        list(workers.map(compact_image, pending.values()))
+    return sources
+
+
 def progressive_rules(project, images):
     # Ren'Py uses the first match. Keep explicit exclusions and the audio rules.
     rules = project / 'progressive_download.txt'
@@ -104,7 +142,7 @@ def main():
     parser.add_argument('--sdk', type=Path, default=Path(r'C:\Program Files (x86)\renpy-8.5.3-sdk'))
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--reuse-media', type=Path,
-                        help='Reuse PNGs and WebPs from a verified prior web ZIP when source media is unchanged.')
+                        help='Reuse unchanged images from a prior ZIP with its .sha256 and .media.json files.')
     parser.add_argument('--experimental-audio-sample', metavar='FFMPEG', type=Path,
                         help='Benchmark only: recode staged voice and effect WAVs to IMA ADPCM '
                              '(decoding failed in Chromium 156).')
@@ -151,25 +189,7 @@ def main():
             shutil.copy2(source, target)
         images = [p for p in (project / 'game').rglob('*') if p.suffix.lower() in ('.png', '.webp')]
         before = sum(p.stat().st_size for p in images)
-        if args.reuse_media:
-            expected = args.reuse_media.with_name(args.reuse_media.name + '.sha256').read_text().split()[0]
-            if digest(args.reuse_media) != expected:
-                raise RuntimeError('Cached media ZIP checksum mismatch.')
-            with zipfile.ZipFile(args.reuse_media) as previous:
-                cached_game = stage / 'cached-game.zip'
-                with previous.open('game.zip') as source, cached_game.open('wb') as target:
-                    shutil.copyfileobj(source, target)
-                with zipfile.ZipFile(cached_game) as inner:
-                    for image in images:
-                        if keep_original(image):
-                            continue
-                        name = image.relative_to(project).as_posix()
-                        archive = previous if name in previous.namelist() else inner
-                        with archive.open(name) as source, image.open('wb') as target:
-                            shutil.copyfileobj(source, target)
-        else:
-            with ThreadPoolExecutor(max_workers=4) as workers:
-                list(workers.map(compact_image, images))
+        sources = prepare_images(project, images, args.reuse_media)
         # Use the game's existing artwork for the HTML loader as well.
         shutil.copy2(project / 'game/gui/main_menu_conceitual_2026.png', project / 'web-presplash.png')
         print('PNG/WebP payload:', before, '->', sum(p.stat().st_size for p in images), flush=True)
@@ -216,6 +236,8 @@ def main():
         shutil.copy2(archive_path, destination)
         sha = digest(destination)
         destination.with_name(destination.name + '.sha256').write_text(sha + '  ' + destination.name + '\n')
+        destination.with_name(destination.name + '.media.json').write_text(
+            json.dumps({'zip': sha, 'sources': sources}, sort_keys=True), encoding='utf-8')
         print('VERIFIED', destination, destination.stat().st_size, sha, flush=True)
 
 

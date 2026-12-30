@@ -1,5 +1,7 @@
-"""A amostra de áudio do build web deve manter os caminhos e os arquivos de controle."""
+"""Verifica o cache, os limites e os recursos do pacote web."""
 import importlib.util
+import io
+import json
 import os
 from pathlib import Path
 import shutil
@@ -7,6 +9,8 @@ import tempfile
 import unittest
 import warnings
 import wave
+import zipfile
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -18,6 +22,53 @@ FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg')
 
 
 class WebPackageTest(unittest.TestCase):
+    def test_rebuilds_if_original_hashes_are_missing_or_for_another_zip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            project = Path(directory) / 'project'
+            project.mkdir()
+            image = project / 'new.png'
+            image.write_bytes(b'current')
+            cached = project.parent / 'old.zip'
+            with zipfile.ZipFile(cached, 'w') as archive:
+                archive.writestr('new.png', b'old')
+            cached.with_suffix('.zip.sha256').write_text(build.digest(cached))
+            for manifest in (None, {'zip': 'other', 'sources': {'new.png': build.digest(image)}}):
+                if manifest:
+                    cached.with_suffix('.zip.media.json').write_text(json.dumps(manifest))
+                with self.subTest(manifest=manifest), patch.object(build, 'compact_image') as compact:
+                    build.prepare_images(project, [image], cached)
+                    compact.assert_called_once_with(image)
+
+    def test_reuse_checks_source_even_when_filename_is_unchanged(self):
+        with tempfile.TemporaryDirectory() as directory:
+            project = Path(directory) / 'project'
+            (project / 'game').mkdir(parents=True)
+            changed = project / 'game/rosto.png'
+            same = project / 'game/fundo.webp'
+            changed.write_bytes(b'original 1')
+            same.write_bytes(b'original 2')
+            sources = {'game/rosto.png': build.digest(changed), 'game/fundo.webp': build.digest(same)}
+            cached = project.parent / 'old.zip'
+            inner = io.BytesIO()
+            with zipfile.ZipFile(inner, 'w') as game:
+                game.writestr('game/fundo.webp', b'cached background')
+            with zipfile.ZipFile(cached, 'w') as archive:
+                archive.writestr('game.zip', inner.getvalue())
+                archive.writestr('game/rosto.png', b'old portrait')
+            sha = build.digest(cached)
+            cached.with_suffix('.zip.sha256').write_text(sha)
+            cached.with_suffix('.zip.media.json').write_text(json.dumps({'zip': sha, 'sources': sources}))
+
+            changed.write_bytes(b'original 3')
+            with patch.object(build, 'compact_image') as compact, patch('sys.stdout', new_callable=io.StringIO) as log:
+                hashes = build.prepare_images(project, [changed, same], cached)
+            self.assertEqual(changed.read_bytes(), b'original 3')
+            compact.assert_called_once_with(changed)
+            self.assertIn('game/rosto.png', log.getvalue())
+            self.assertEqual(same.read_bytes(), b'cached background')
+            self.assertEqual(hashes['game/rosto.png'], build.digest(changed))
+            self.assertEqual(hashes['game/fundo.webp'], sources['game/fundo.webp'])
+
     def test_limits_warn_at_ninety_percent_and_block_only_above_limit(self):
         limits = [1000, 500_000_000, 200_000_000]
         with warnings.catch_warnings(record=True) as messages:
