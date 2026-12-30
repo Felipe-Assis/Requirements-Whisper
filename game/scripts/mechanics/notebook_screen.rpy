@@ -467,21 +467,26 @@ screen notebook_pagina(aba, documento_id, mensagem_id, registro_id, pagina, cont
                                 spacing 18
                                 text mensagem["remetente"] style "caderno_dica" size tam_texto
                                 text mensagem["assunto"] style "caderno_texto" size (tam_texto + 4) bold True
+                                if mensagem["anexo_id"] and notebook_documento(mensagem["anexo_id"]):
+                                    # Antes do texto: com letra maior, embaixo dele ficariam fora da tela.
+                                    hbox:
+                                        box_wrap True
+                                        spacing 12
+                                        box_wrap_spacing 10
+                                        textbutton _("Abrir anexo"):
+                                            style (estilo + "_principal")
+                                            id "notebook_anexo"
+                                            action Function(notebook_ir, documento_id=mensagem["anexo_id"])
+                                        for acao in notebook_documento_acoes(mensagem["anexo_id"]):
+                                            textbutton (_("Próxima ação: ") + __(acao["rotulo"])):
+                                                style (estilo + "_botao")
+                                                id ("notebook_msg_" + acao["id"])
+                                                action acao["acao"]
                                 text mensagem["corpo"]:
                                     style "caderno_texto"
                                     id "notebook_mensagem_corpo"
                                     size tam_texto
                                     xmaximum (larg - 64)
-                                if mensagem["anexo_id"] and notebook_documento(mensagem["anexo_id"]):
-                                    textbutton _("Abrir anexo"):
-                                        style (estilo + "_principal")
-                                        id "notebook_anexo"
-                                        action Function(notebook_ir, documento_id=mensagem["anexo_id"])
-                                    for acao in notebook_documento_acoes(mensagem["anexo_id"]):
-                                        textbutton (_("Próxima ação: ") + __(acao["rotulo"])):
-                                            style (estilo + "_botao")
-                                            id ("notebook_msg_" + acao["id"])
-                                            action acao["acao"]
 
                     elif aba == "mensagens":
                         if not mensagens:

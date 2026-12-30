@@ -355,3 +355,30 @@ testsuite evo_notebook:
         pause 0.1
         keysym "K_ESCAPE"
         pause until screen "say"
+
+    testcase revisitar_bancada_ao_alcance_nos_dois_tamanhos:
+        parameter maior = [False, True]
+        parameter entrada = ["mouse", "teclado"]
+        $ persistent.texto_maior = maior
+        $ contato_st_mentora = True
+        $ contato_st_qualidade = True
+        $ st_gastos_iniciar()
+        $ st_gastos_ensaiar()
+        $ rw_notebook_lugar.update(aba="documentos", documento_id="st_doc_oficina_gastos")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        $ rw_nb2.cap("bancada_%s" % maior)
+        pause 0.1
+        if eval entrada == "mouse":
+            click id "notebook_revisitar_bancada"
+        else:
+            run Function(renpy.set_focus, "notebook_registros", "notebook_documento_voltar")
+            pause 0.1
+            if eval maior:
+                keysym "K_DOWN"
+            else:
+                keysym "K_RIGHT"
+            pause 0.1
+            keysym "K_RETURN"
+        pause until screen "st_gastos_tela"
+        run Hide("st_gastos_tela")

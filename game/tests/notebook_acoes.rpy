@@ -20,9 +20,12 @@ testsuite notebook_acoes:
         $ registrar("st_reg_mvp")
 
     after testcase:
+        $ persistent.texto_maior = False
         run Hide("notebook_registros")
 
     testcase registro_liga_a_evidencia_sem_efeitos:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ rw_nb_antes = rw_nb_estado()
         run Show("notebook_registros")
         pause until screen "notebook_registros"
@@ -37,6 +40,8 @@ testsuite notebook_acoes:
         assert eval rw_nb_estado() == rw_nb_antes
 
     testcase mensagem_com_anexo_oferece_a_proxima_acao:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ st_gastos_iniciar()
         $ st_gastos_ensaiar()
         $ rw_nb_antes = rw_nb_estado()
@@ -57,6 +62,8 @@ testsuite notebook_acoes:
         assert eval rw_nb_estado()[:6] == rw_nb_antes[:6]
 
     testcase documento_com_acao_avisa_o_destino:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ st_gastos_iniciar()
         $ rw_nb_antes = rw_nb_estado()
         run Show("notebook_registros")
@@ -71,6 +78,8 @@ testsuite notebook_acoes:
         assert eval rw_nb_estado()[:6] == rw_nb_antes[:6]
 
     testcase ementa_abre_sem_entrar_na_aula:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
         $ rw_nb_antes = (rw_nb_estado(), energia_semana, im_minutos)
         $ rw_nb_curso = (dict(universidade_caderno), dict(universidade_apoios), dict(universidade_atividade))
         run Show("notebook_registros")
