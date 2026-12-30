@@ -390,7 +390,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | em andamento | | | |
 | 1E | luz na main; sombra e nitidez em revisão pelo Opus | luz `dd0279c4`, junção `08c9d999`; sombra `c80b1206` e `1137cfa1`; nitidez `2f627447` | lint, `evo_luz`, `evo_sombra`, `evo_sombra_fluxo`, vizinhas | medir os pés de novo e conferir apoios depois do Encaixe |
-| 1F | em revisão | `1352bf50` | 56 casos e 36 capturas | aplicar o mapa depois da 1C e do Encaixe |
+| 1F | pronta e revisada pelo Opus | `020daf47` | `evo_emotes` 28, `evo_emotes_encaixe`, `emotes_personagens` 27 | aplicar os textos da 1C por ID; três do celular com a 2A |
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
 | 1H | pronta em onze cenas, patch em ajuste | `6b3bfcab` | lint, 90 casos, onze pranchas aceitas pela coordenação | aplicar o patch com a 1C |
 | 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
