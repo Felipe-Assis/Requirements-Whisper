@@ -101,4 +101,5 @@ testsuite evo_monitores:
         $ rw_tela_d = rw_vivo_pontos()
         $ rw_tela_mexeu, rw_tela_acendeu = rw_telas_iguais(rw_tela_a, rw_tela_b), rw_telas_iguais(rw_tela_a, rw_tela_d)
         $ print("TELAS", caso, rw_tela_mexeu, rw_tela_acendeu)
-        assert eval rw_tela_acendeu[0] > 0 and rw_tela_mexeu[1] == 0
+        # Um grão da poeira do sol pode cair num ponto medido; luz vazando mudaria dezenas.
+        assert eval rw_tela_acendeu[0] > 0 and rw_tela_mexeu[1] <= 2
