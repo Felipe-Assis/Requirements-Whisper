@@ -351,23 +351,26 @@ def indices(game, prontas, repetidas, recusadas, mudancas):
 
 
 def esperas(game, prontas):
-    candidatas = defaultdict(list)
+    candidatas = []
     for p, _ in prontas:
         antes, depois = (cue_text('"' + s + '"') for s in (p.antes, p.depois))
-        for palavra in set(re.findall(r"\w+", antes)):
-            candidatas[palavra].append((p, antes, depois))
-    for path in sorted((game / "tests").rglob("*.rpy")):
+        candidatas.append((p, antes, depois))
+    testes = sorted((game / "tests").rglob("*.rpy")) + sorted((game.parent / "tools").glob("test_*.py"))
+    for path in testes:
+        nome = path.relative_to(game if path.is_relative_to(game) else game.parent).as_posix()
         for n, linha in enumerate(path.read_text("utf-8-sig").splitlines(), 1):
             if linha.lstrip().startswith("#"):
                 continue
-            for literal in re.findall(DOUBLE_QUOTED, linha):
-                trecho = literal[1:-1].replace(r'\"', '"')
-                if len(trecho) < 24 and not re.search(r'\b(?:until|click|assert|text)\s+$', linha.split(literal)[0]):
+            for m in re.finditer(DOUBLE_QUOTED + r"|'(?:[^'\\]|\\.)*'", linha):
+                literal = m[0]
+                trecho = literal[1:-1].replace(r'\"', '"').replace(r"\'", "'")
+                direta = re.search(r'\b(?:until|click|assert|text)\s+$', linha[:m.start()])
+                if not direta and len(trecho) < 24 and len(trecho.split()) < 2:
                     continue
-                palavra = max(re.findall(r"\w+", trecho), key=len, default="")
-                chaves = [p.chave for p, a, b in candidatas.get(palavra, ()) if trecho in a and trecho not in b]
+                # Os testes podem esperar só o começo de uma palavra.
+                chaves = [p.chave for p, a, b in candidatas if trecho in a and trecho not in b]
                 if chaves:
-                    yield f"{path.relative_to(game).as_posix()}:{n} {literal} <- {', '.join(chaves)}"
+                    yield f"{nome}:{n} {literal} <- {', '.join(chaves)}"
 
 
 def conferir(game, propostas, fontes):

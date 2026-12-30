@@ -146,6 +146,16 @@ class Aplicacao(unittest.TestCase):
         h.desfazer(self.game, self.recibo)
         self.assertEqual(originais, {p: p.read_bytes() for p in originais})
 
+    def test_esperas_em_casos_e_funcoes_com_palavra_cortada(self):
+        teste = self.game / "tests/casos.rpy"
+        teste.write_text('("evento", "Ainda temos os cart")\n', encoding="utf-8")
+        tools = self.game.parent / "tools"
+        tools.mkdir()
+        (tools / "test_cena.py").write_text("esperar('os cartaze')\n", encoding="utf-8")
+        p = proposta(antigo="Ainda temos os cartazes?", novo="Sobrou algum?")
+        esperas = list(h.esperas(self.game, [(p, None)]))
+        self.assertEqual([e.split()[0] for e in esperas], ["tests/casos.rpy:1", "tools/test_cena.py:1"])
+
     def test_falha_no_segundo_arquivo_reverte_o_primeiro(self):
         self.path.write_bytes(b"A")
         with self.assertRaisesRegex(ValueError, "mudou"):
