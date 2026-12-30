@@ -91,16 +91,27 @@ init python:
                      Transform(Solid(cor), xysize=(esp, h)), Transform(Solid(cor), xysize=(esp, h), xpos=w - esp),
                      xysize=(w, h))
 
+    class _QcPercevejo(renpy.Displayable):
+        def render(self, width, height, st, at):
+            r = renpy.Render(38, 42)
+            tela = r.canvas()
+            tela.circle("#653920", (20, 23), 18)
+            tela.circle("#af3828", (18, 18), 17)
+            tela.circle("#f79c74", (13, 12), 5)
+            return r
+
     def _qc_postit(w, h, cor, novo=False, fixado=False):
-        partes = [Transform(Solid("#00000055"), xysize=(w, h), pos=(10, 10)),
-                  Transform(Solid(cor), xysize=(w, h))]
-        # Rabiscos no lugar do texto: na escala da sala nenhuma letra seria legível.
-        for y, largura in ((0.24, 0.72), (0.46, 0.84), (0.68, 0.56)):
-            partes.append(Transform(Solid("#28241d70"), xysize=(int(w * largura), 10), pos=(int(w * 0.12), int(h * y))))
+        if cor == "#9fd3e6":
+            cor = "#b9f4ff"
+        partes = [letreiro_suporte("nota", w, h, cor)]
+        # Traços de caneta na escala da sala. O painel dá a leitura completa.
+        for y, largura in ((0.25, 0.62), (0.45, 0.71), (0.65, 0.44)):
+            partes.append(Transform(Solid("#45302a90"), xysize=(int(w * largura), max(3, h // 24)),
+                                    pos=(int(w * 0.13), int(h * y))))
         if novo:
-            partes.append(Transform(_qc_contorno(w + 24, h + 24, "#ffffff", 9), pos=(-12, -12)))
+            partes.append(Transform(_qc_contorno(w + 16, h + 16, "#fff1cb", 6), pos=(-8, -8)))
         if fixado:
-            partes.append(Transform(Solid("#c8312f"), xysize=(44, 44), pos=(w // 2 - 22, -16)))
+            partes.append(Transform(_QcPercevejo(), xalign=0.5, ypos=-10))
         return Fixed(*partes, xysize=(w, h))
 
     def _qc_st06_coluna(indice, cartoes, lavagem):
@@ -173,6 +184,8 @@ init python:
                 coluna = _qc_st06_coluna(i, colunas[i], lavagem)
                 if plano in ST_VIDRO_PLANOS:
                     coluna = st_vidro_coluna(i, coluna)
+                if plano.endswith("_tarde"):
+                    coluna = Transform(coluna, matrixcolor=TintMatrix("#fff5ed"))
                 partes += [(0, 0), localidade_material_projetado(coluna, quad, tamanho)]
             return Composite((1920, 1080), *partes), None
         perto = QUADRO_S14_QUADS.get(plano)

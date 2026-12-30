@@ -322,7 +322,7 @@ init python:
                 return None
             x, y = item["pos"]
             return Transform(Text(__(item["texto"]), size=int(item.get("tam", 21) * (1.12 if maior else 1)),
-                                  color=item.get("cor", "#f4eee3"), bold=True),
+                                  color=item.get("cor", "#f4eee3"), font=LETREIRO_FONTE),
                              pos=(int((x - ox) * escala), int((y - oy) * escala)))
         # Na escala da sala só os cartões (e peças marcadas com "sala") aparecem, sem texto.
         if not com_texto and tipo != "nota" and not item.get("sala"):
@@ -338,20 +338,28 @@ init python:
             partes = [Transform(Solid(cor), xysize=(pw, 2)), Transform(Solid(cor), xysize=(pw, 2), ypos=ph - 2),
                       Transform(Solid(cor), xysize=(2, ph)), Transform(Solid(cor), xysize=(2, ph), xpos=pw - 2),
                       Transform(Solid("#d9c79aa0"), xysize=(int(pw * 0.3), max(4, int(ph * 0.16))), xalign=0.5, ypos=-3)]
-        elif tipo == "tarja":
-            partes = [Solid("#1d1d1f")]
+        elif tipo == "lousa":
+            partes = [Transform(letreiro_lousa(item["texto"]), xysize=(pw, ph))]
         else:
-            fundo = {"folha": "#f7f4ec", "fita": "#e6d3a3", "selo": "#151827e8"}.get(tipo, item.get("cor", "#f2d65c"))
-            sombra = max(2, int(escala * 1.6))
-            partes = [Transform(Solid("#00000055"), xysize=(pw, ph), pos=(sombra, sombra)),
-                      Transform(Solid(fundo), xysize=(pw, ph))]
+            fundo = {"fita": "#ebd8af", "selo": "#26353f"}.get(tipo, item.get("cor", "#f2d65c"))
+            folha = tipo == "folha"
+            if tipo == "selo":
+                partes = [Solid(fundo, xysize=(pw, ph))]
+            else:
+                partes = [letreiro_suporte("folha" if folha else "nota", pw, ph, None if folha else fundo)]
             if com_texto and item.get("texto"):
-                folha = tipo == "folha"
-                cor_texto = "#ffffff" if tipo == "selo" else "#5a4a2a" if tipo == "fita" else "#28241d"
-                partes.append(Transform(Text(__(item["texto"]), size=tam, color=cor_texto,
-                                             text_align=(0.0 if folha else 0.5), xmaximum=max(10, pw - 16)),
-                                        xalign=(0.0 if folha else 0.5), yalign=(0.0 if folha else 0.5),
-                                        xoffset=(10 if folha else 0), yoffset=(10 if folha else 0)))
+                tinta = "#f8f5e8" if tipo == "selo" else "#39302b"
+                x0 = int(pw * (0.13 if folha else 0.055))
+                y0 = int(ph * (0.09 if tipo == "selo" else 0.055))
+                direita = x0 if tipo == "selo" else int(pw * 0.10)
+                conteudo = __(item["texto"])
+                if item.get("tarja") and ":" in conteudo:
+                    # A tarja acompanha o primeiro campo mesmo se o título quebrar linha.
+                    inicio, _, fim = conteudo.partition(":")
+                    conteudo = [inicio + ": ", Solid("#1d1d1f", xysize=(4 * tam, tam)), fim]
+                texto = letreiro_texto(conteudo, pw - x0 - direita, int(ph * 0.81),
+                                        tam, tinta, not folha)
+                partes.append(Transform(texto, pos=(x0, y0)))
         peca = Fixed(*partes, xysize=(pw, ph))
         cx, cy = int((x - ox) * escala + pw / 2.0), int((y - oy) * escala + ph / 2.0)
         return Transform(peca, rotate=(item.get("giro") or None), pos=(cx, cy), anchor=(0.5, 0.5))
