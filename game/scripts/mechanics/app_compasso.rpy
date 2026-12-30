@@ -45,17 +45,18 @@ init python:
                        mudanca=_("O SGC continua sendo o registro oficial dos chamados."),
                        pendencia=_("A carga dos chamados antigos foi desfeita e remarcada.") if desde == 8 else
                                  _("O 48213 está resolvido e a solução está em branco."))
-        dicas = {6: [_("Abra o 48213 e procure a solução."), _("Passe para o SGC de teste e tente resolver.")],
+        dicas = {6: [_("Abra o 48213 e procure a solução."), _("Passe para o SGC com a regra antiga e tente resolver.")],
                  8: [_("Abra o 48213 e leia a solução."), _("Reabra pelo Compasso e volte aqui.")]}.get(
                      desde, [_("Abra o 48213 e procure a solução."), _("Compare com o 48215.")])
         # Na semana 8 os dois sistemas mostram o mesmo chamado: o que se faz num aparece no outro.
         lados = [app_lado("compasso" if desde == 8 else "sgc", _("SGC em uso"), _("O registro oficial dos chamados"),
                           "predio", oficial, app_co_inicio(registro["sgc"], registro["senha"]), dicas)]
         if desde == 6:
+            # A outra cópia, com a regra nova, é a que o Compasso abre em "Ver no SGC com a regra nova".
             teste = dict(oficial, selo=_("Cópia de teste"), acoes=("consultar", "resolver"),
-                         mudanca=_("Esta cópia guarda a regra antiga do SGC."),
-                         pendencia=_("Dá para fechar um chamado sem dizer o que foi feito."))
-            lados.append(app_lado("teste", _("SGC de teste"), _("Cópia de teste, com a regra antiga"), "frasco", teste,
+                         mudanca=_("Cópia separada da do Compasso: fecha o chamado mesmo sem a solução."),
+                         pendencia=_("A regra nova ainda não chegou ao SGC em uso."))
+            lados.append(app_lado("teste", _("SGC com a regra antiga"), _("Cópia de teste, separada do Compasso"), "frasco", teste,
                                   app_co_inicio(fase["sgc"], fase["senha"]),
                                   [_("Escreva três espaços e resolva o 48213."),
                                    _("Deixe o prazo de 72 h passar e abra o 48215."),
@@ -286,7 +287,7 @@ screen app_co_chamado(vista, tam, chamado):
                 id "app_reabrir"
                 action app_toque(vista, app_co_operar, "reabrir")
         if fase["desde"] != 1:
-            textbutton (_("Ver no SGC de teste") if fase["desde"] == 6 else _("Ver no SGC")):
+            textbutton (_("Ver no SGC com a regra nova") if fase["desde"] == 6 else _("Ver no SGC")):
                 style "app_co_claro"
                 text_size tam
                 id "app_ver_sgc"
@@ -306,8 +307,8 @@ screen app_co_no_sgc(vista, tam, chamado):
     $ numero = vista["uso"]["onde"][fase["lugar"]]["numero"]
     $ real = fase["sgc"] if fase["desde"] == 3 and numero == "48213" else chamado
     if fase["desde"] == 6:
-        text _("O mesmo chamado, no SGC de teste") style "compasso_titulo" size (tam + 2)
-        text _("Esta cópia é só da equipe. O SGC em uso não muda.") style "compasso_texto" size tam
+        text _("O mesmo chamado, no SGC com a regra nova") style "compasso_titulo" size (tam + 2)
+        text _("Cópia do Compasso: só fecha com a solução escrita. O SGC em uso não muda.") style "compasso_texto" size tam
     else:
         text _("O mesmo chamado, no SGC") style "compasso_titulo" size (tam + 2)
     for rotulo, valor in ((_("Número"), numero), (_("Situação"), real["estado"]),
@@ -329,6 +330,7 @@ screen app_sgc_janela(vista, tam):
     $ onde = uso["onde"][fase["lugar"]]
     $ chamado = uso["chamados"].get(onde["numero"])
     $ aviso = app_co_aviso(onde)
+    $ copia = vista["lado"]["rotulo"] if vista["lado"]["id"] == "teste" else ""
     frame:
         background Solid("#d9d9d9")
         padding (0, 0)
@@ -339,7 +341,7 @@ screen app_sgc_janela(vista, tam):
                 padding (18, 7)
                 xfill True
                 ysize (tam + 22)
-                text _("SGC, Sistema de Gestão de Chamados") style "compasso_marca" size (tam - 1)
+                text (copia or _("SGC, Sistema de Gestão de Chamados")) style "compasso_marca" size (tam - 1)
                 text "_  □  ×" style "compasso_marca" size (tam - 1) xalign 1.0
             hbox:
                 xpos 14
@@ -370,7 +372,7 @@ screen app_sgc_janela(vista, tam):
                                 hover_background (pal_caixa("#24548f", "#ffffff", 4) if on else pal_caixa("#e8eef6", "#24548f", 4))
                                 id "app_chamado_" + numero
                                 xfill True
-                                alt "%s, %s, %s" % (numero, __(c["titulo"]), __(c["estado"]))
+                                alt ", ".join(t for t in (__(copia), numero, __(c["titulo"]), __(c["estado"])) if t)
                                 action app_toque(vista, app_co_operar, "chamado", numero)
                                 hbox:
                                     for valor, largura in ((numero, 130), (c["titulo"], 590), (c["estado"], 300)):

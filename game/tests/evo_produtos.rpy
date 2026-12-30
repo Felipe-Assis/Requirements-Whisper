@@ -330,13 +330,25 @@ testsuite evo_produtos:
             r.usar("corporativo", ("chamado", "48213"), ("texto", "modelo"), "resolver", "sgc")
         run Show("app_empresa", aparelho="notebook")
         pause 0.3
-        assert eval "SGC de teste" in rw_produtos.textos("app_empresa") and "O SGC em uso não muda" in rw_produtos.textos("app_empresa")
+        # A mesma pergunta em dois lugares: cada cópia diz a regra que tem e em que difere da outra.
+        assert eval "SGC com a regra nova" in rw_produtos.textos("app_empresa") and "só fecha com a solução escrita. O SGC em uso não muda" in rw_produtos.textos("app_empresa")
+        click id "app_ver_sgc"
+        pause 0.3
+        assert eval "Ver no SGC com a regra nova" in rw_produtos.textos("app_empresa")
         run Hide("app_empresa")
         run Show("app_sgc")
         click id "app_chamado_48213"
         pause 0.3
         assert eval "O registro oficial dos chamados" in rw_produtos.textos("app_sgc") and "VPN configurada" not in rw_produtos.textos("app_sgc")
         assert eval not renpy.get_widget("app_sgc", "app_resolver")
+        click id "app_lado_teste"
+        pause 0.3
+        click id "app_chamado_48213"
+        pause 0.3
+        assert eval "Em atendimento" in rw_produtos.textos("app_sgc") and "VPN configurada" not in rw_produtos.textos("app_sgc")
+        assert eval rw_produtos.textos("app_sgc").count("SGC com a regra antiga") == 2 and "fecha o chamado mesmo sem a solução" in rw_produtos.textos("app_sgc")
+        assert eval renpy.get_widget("app_sgc", "app_chamado_48213")._tts_all(False).startswith("SGC com a regra antiga, 48213")
+        assert eval "SGC de teste" not in rw_produtos.textos("app_sgc")
         python:
             r = rw_produtos
             oficial = dict(r.vista("sgc")["uso"]["chamados"]["48213"])
@@ -510,6 +522,8 @@ testsuite evo_produtos_capturas:
             ("compasso_lista", "app_empresa", "corporativo", 6, "celular", ()),
             ("sgc_semana2", "app_sgc", "sgc", 2, "notebook", (("chamado", "48213"),)),
             ("sgc_semana6", "app_sgc", "sgc", 6, "notebook", (("chamado", "48213"),)),
+            ("sgc_antiga", "app_sgc", "sgc", 6, "notebook", (("chamado", "48213"), ("texto", "espacos"))),
+            ("compasso_sgc_celular", "app_empresa", "corporativo", 6, "celular", (("chamado", "48213"), "sgc")),
             ("compasso_sgc_teste", "app_empresa", "corporativo", 6, "notebook", (("chamado", "48213"), ("texto", "modelo"), "resolver", "sgc")),
             ("compasso_rascunho", "app_empresa", "corporativo", 6, "celular", (("chamado", "48213"), ("texto", "modelo"))),
             ("sgc_semana8", "app_sgc", "sgc", 8, "notebook", (("chamado", "48213"), "reabrir", "enviar"))]
@@ -518,7 +532,9 @@ testsuite evo_produtos_capturas:
             store.pistas_usadas = {"saude_p_cpf"}
             store.sa_cadastro_ordem = ["validar", "duplicidade", "gravar"]
             rw_produtos.preparar("corporativo" if rota == "sgc" else rota, semana, "B")
-            rw_produtos.usar(rota, *toques, aparelho=aparelho)
+            rw_produtos.usar(rota, *toques, aparelho=aparelho, lado="teste" if nome == "sgc_antiga" else None)
         run If(tela == "app_sgc", Show("app_sgc"), Show("app_empresa", aparelho=aparelho))
+        if eval nome == "sgc_antiga":
+            click id "app_lado_teste"
         pause 0.4
         screenshot rw_insp.cap(nome, maior)

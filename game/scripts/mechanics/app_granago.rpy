@@ -211,6 +211,7 @@ style app_chip is button:
     selected_foreground rw_marcas("#1c1c24", marcado=True)
     selected_hover_foreground rw_marcas("#1c1c24", foco=True, marcado=True)
     padding (28, 11, 18, 11)
+    selected_padding (48, 11, 18, 11)
 
 style app_chip_text is text:
     font gui.interface_text_font
