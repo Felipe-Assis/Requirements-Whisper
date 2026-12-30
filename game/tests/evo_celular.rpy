@@ -83,8 +83,10 @@ init python:
         """Os dois últimos sinais de cada linha desenhada nos balões."""
         fins = []
         for i in range(total):
-            linhas = renpy.get_widget("chat_with_backend", "chat_mensagem_%d" % i).get_layout().lines
-            fins += ["".join(chr(g.character) for g in l.glyphs if g.character).strip()[-2:] for l in linhas]
+            texto = renpy.get_widget("chat_with_backend", "chat_mensagem_%d" % i)
+            # Balão fora da área visível não tem linhas: desenha na largura do balão, 510 menos as margens.
+            renpy.render(texto, 474, 1000, 0, 0)
+            fins += ["".join(chr(g.character) for g in l.glyphs if g.character).strip()[-2:] for l in texto.get_layout().lines]
         return fins
 
     def rw_cel_conversas(cids):
