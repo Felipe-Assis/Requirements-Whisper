@@ -206,7 +206,7 @@ class WorldMapLightTests(unittest.TestCase):
                 return self.value, other.value
 
         self.files = {'images/mapa/cidade_base.png', 'images/mapa/cidade_tarde.png', 'images/mapa/cidade_noite.png'}
-        self.ns = {'store': self.store,
+        self.ns = {'store': self.store, '_': lambda s: s,
                    'config': SimpleNamespace(screen_width=1920, screen_height=1080, overlay_screens=[]),
                    'renpy': SimpleNamespace(loadable=lambda p: p in self.files),
                    'MAPA_CIDADE': {'base': 'images/mapa/cidade_base.png'},
