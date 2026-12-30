@@ -273,8 +273,7 @@ label st_17_testes_seguranca:
             "{i}Às 18h, o bug está corrigido e o relatório de falhas passa a mandar só o tipo do erro e a versão do app.{/i}"
             $ set_time(18, 30)
 
-    if not st_bug_adiado:
-        "{i}Com o total certo, a 1.0 está pronta. Davi envia para as lojas na quinta, com o texto da página aprovado.{/i}"
+    call st_17_envio_atrasa from _st17_envio_atrasa
     call encontro_vinicius from _st17_encontro_vinicius
 
     stop music fadeout 1.0
@@ -295,12 +294,33 @@ label st_17_testes_seguranca:
     scene black
     with fade
 
-    if st_bug_adiado:
-        "{i}Na quinta, às nove, você e Lorena reproduzem o erro e acertam o cálculo do total. Davi envia a 1.0 para as lojas no mesmo dia.{/i}"
+    call st_17_envio_quinta from _st17_envio_quinta
 
     "{i}Fim da Semana 7\n\nO total está certo e a 1.0 foi para as lojas. Agora é esperar a aprovação.{/i}"
 
     window hide
     pause 1.0
 
+    return
+
+
+# O plano era enviar na quarta. O post-it só aparece para quem ajudou o Davi no almoço.
+label st_17_envio_atrasa:
+    if st_bug_adiado:
+        return
+    if im_ja_feita(7, "ajudar", "sala_vidro", "st_mobile"):
+        "{i}O total está certo, mas o dia acabou. Davi risca \"hoje\" do post-it e escreve \"amanhã\".{/i}"
+    else:
+        "{i}O total está certo, mas o dia acabou. O envio da 1.0 fica para amanhã.{/i}"
+    return
+
+label st_17_envio_quinta:
+    if st_bug_adiado:
+        "{i}Na quinta, às nove, você e Lorena reproduzem o erro e acertam o cálculo do total.{/i}"
+        if im_ja_feita(7, "ajudar", "sala_vidro", "st_mobile"):
+            "{i}O post-it \"enviar hoje\" continua no monitor do Davi, um dia atrasado. À tarde, ele envia a 1.0 para as lojas, com o texto da página aprovado.{/i}"
+        else:
+            "{i}À tarde, com um dia de atraso, Davi envia a 1.0 para as lojas, com o texto da página aprovado.{/i}"
+    else:
+        "{i}Na quinta, Davi envia a 1.0 para as lojas, com o texto da página aprovado.{/i}"
     return

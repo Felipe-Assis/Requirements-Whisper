@@ -61,7 +61,7 @@ label im_corporativo_s8_conversar_co_qualidade:
     with dissolve
     $ corp_foco(0.38, 1.12)
     "{i}A impressora do andar trabalha sem parar. [NOME_CO_QUALIDADE] tira as folhas ainda quentes e grampeia cada cópia com um estalo.{/i}"
-    co_qualidade "São seis passos, e uma cópia para cada pessoa. A sua está aqui, com o seu nome em cima."
+    co_qualidade "Separei uma cópia do roteiro para cada pessoa. A sua está aqui, com o seu nome em cima."
     co_qualidade "Lê comigo o critério de parada da carga, em voz alta, do jeito que está na RFC."
     "{i}Você lê em voz alta: \"Critério de parada do passo quatro: zero registro corrompido.\"{/i}"
     co_qualidade "Isso. É essa frase, sem tirar nem pôr."
