@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-30 17:20 -03 | Claude Code (coordenação) e frente 1E | Claude Opus 5.6, GPT-6.3-Astra | — | c80b1206, 1137cfa1, 2f627447, 2b269d3f, junção ed7f800f | Sombra dos personagens no piso, medida em 364 poses e virada para a luz de cada lugar, e traço dos rostos nítido sob a luz, na main local. Lint e quatro suítes na junção
 2026-12-30 15:00 -03 | Claude Code (coordenação) e frente 1I | Claude Opus 5.6 High; leitura e testes da coordenação | — | f7ba71ea a 57a266eb, junção b2bcc4a9 | Main local, sem push: letreiro com o nome do lugar (M09), ainda desligado até entrarem os patches de entregas/1i. Lint limpo; evo_lugar_titulo 17/17, cenarios_novos 15/15 e direcao_cena 14/14.
 2026-12-30 14:50 -03 | Claude Code (coordenação) e frente Consistência | GPT-6.3-Astra High; testes da coordenação | — | bee37d40 a ea42bd07, junção 0b3f0376 | Main local, sem push: fatos do jogo em fatos.json e ferramentas tools/consistencia. 25 testes passaram; o jogo não mudou. Nove achados abertos, com dona em encaixes.md.
 2026-12-30 13:25 -03 | Claude Code (coordenação) e frente 1B | Claude Opus 5.6 High; testes da coordenação | — | fcd91483, junção c3b10941, 6edb5f45 | Main local, sem push: Preferências em quatro páginas com botões de teste; a ligação recebida vibra e só toca se a pessoa escolheu. Lint e catorze suítes passaram. Falta a revisão independente da 1B.
