@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-30 11:39 -03 | Claude Code (coordenação) e frente letreiros | GPT-6.3-Astra High; revisão Claude Opus 5.6 High e coordenação | — | ba09e6a2 a ef39a9d3, junção 024344ec | Main local, sem push: placas, cartazes, fotos do mural e papéis presos ao cenário, com a fonte dentro do jogo. Pacote Windows aberto em duas cenas, lint limpo e 105 casos em sete suítes.
 2026-12-30 11:13 -03 | Claude Code (coordenação) | Claude Opus 5.6 | — | até 834d1438 | Onda 0 fechada (0A, 0B e 0C) e enviada ao GitHub, ramo main, com a autorização dada em 29/12. Nove partidas iguais à base em decisões e amizades, oito suítes e lint limpos; `rotas` estourou o limite de 5 s uma vez com a máquina cheia e passou três vezes seguidas depois.
 2026-12-30 10:48 -03 | Claude Code (coordenação) e estudos da rodada 12 | GPT-6.3-Astra High, Claude Opus 5.6 High e Claude Sonnet 5.6 (personas simuladas) | — | este commit | Main local, sem push: página de planejamento sobre luz, profundidade, ferramentas 3D, emotes, sons e engajamento. Nada aplicado ao jogo.
 2026-12-30 10:48 -03 | Claude Code (coordenação) e frente 0C | GPT-6.3-Astra High; revisão Claude Opus 5.6 High e coordenação | — | 032aba8f, 80633f94, 02d3f6c5 | Main local, sem push: saída pelo X sempre guarda a partida e o trecho refeito vai para o primeiro salvamento automático. 47/47 nas suítes da frente.
