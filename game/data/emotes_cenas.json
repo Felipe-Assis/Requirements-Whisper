@@ -270,7 +270,7 @@
    "speaker": "favor_nara",
    "character": "favor_nara",
    "emote": "reflexao",
-   "text": "Ainda estou pensando na diferença entre a primeira coisa que vi e a primeira que precisava fazer.",
+   "text": "Sabe que eu ainda tô pensando nisso? A primeira coisa que eu vi não era a primeira que eu precisava fazer.",
    "reason": "Pondera a diferença entre o que viu primeiro e o que precisava fazer."
   },
   {
@@ -278,7 +278,7 @@
    "speaker": "favor_sergio",
    "character": "favor_sergio",
    "emote": "frustracao",
-   "text": "Vinte anos numa sala, fio novo, e agora querem irmã gêmea. Também, olha a página. Até parece que tenho duas.",
+   "text": "Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea. Também, olha a página... Até parece que eu tenho duas.",
    "reason": "Página promete peça que já não existe ('irmã gêmea')."
   },
   {
@@ -286,7 +286,7 @@
    "speaker": "favor_sergio",
    "character": "favor_sergio",
    "emote": "alegria",
-   "text": "Foi embora. E olha, [player_name]: troquei sozinho.",
+   "text": "Foi embora! E olha, troquei na página sozinho.",
    "reason": "Trocou a página sozinho pela primeira vez."
   },
   {
@@ -674,7 +674,7 @@
    "speaker": "joice",
    "character": "joice",
    "emote": "riso",
-   "text": "A3, grande, número 17. Serviu! Olha só. Uma pessoa inteira dentro de uma linha.",
+   "text": "A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!",
    "reason": "Reconhece a pessoa pela linha da tabela."
   },
   {
@@ -682,7 +682,7 @@
    "speaker": "npc_roommate",
    "character": "npc_roommate",
    "emote": "alegria",
-   "text": "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas.",
+   "text": "Pô, finalmente! Eu já tava escrevendo o discurso. Tem duas páginas.",
    "reason": "Comemora com o discurso pronto."
   },
   {

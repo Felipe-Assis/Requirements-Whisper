@@ -148,14 +148,14 @@
   },
   {
     "character": "favor_malu",
-    "text": "Está acompanhando a curvatura da Terra. Pode sentar no banco. Foi comprado para isso; até agora recebeu mais mochilas.",
+    "text": "Ela tá acompanhando a curvatura da Terra. Pode sentar no banco. Foi comprado pra isso, só que até agora sentou mais mochila do que gente.",
     "reaction": "risadinha",
     "reason": "Direção: humor com o banco que recebe mais mochilas.",
     "source": "game/story/favores/12_academia.rpy:25"
   },
   {
     "character": "favor_malu",
-    "text": "Consegui sentar antes de guardar mochila aqui. Estou evoluindo.",
+    "text": "Consegui sentar antes que alguém largasse uma mochila aqui! Tô evoluindo.",
     "reaction": "risada_curta",
     "reason": "Direção: brincadeira sobre conseguir sentar no banco.",
     "source": "game/story/favores/12_academia.rpy:80"
@@ -183,14 +183,14 @@
   },
   {
     "character": "favor_bento",
-    "text": "Trabalha meio período. Uma orelha por vez. Não é ele na página: esse já mora comigo e acha que o sofá também.",
+    "text": "Esse aí trabalha meio período, uma orelha de cada vez. O cachorro da página é outro. Esse é cria lá de casa e acha que o sofá é dele.",
     "reaction": "risadinha",
     "reason": "Direção: cão trabalha uma orelha de cada vez.",
     "source": "game/story/favores/14_animais.rpy:38"
   },
   {
     "character": "favor_bento",
-    "text": "Nessa foto dá pra ver o que ela está fazendo. Vamos usar essa primeiro? A do focinho pode vir depois.",
+    "text": "Nessa aqui dá pra ver o que ela tá fazendo. Bora começar por ela? A do focinho vem depois.",
     "reaction": "risada_curta",
     "reason": "Direção: brincadeira de não demitir o focinho.",
     "source": "game/story/favores/14_animais.rpy:64"
@@ -204,7 +204,7 @@
   },
   {
     "character": "favor_nara",
-    "text": "Quem passa aqui sempre para pra ver essa arara. O problema é que agora acham que eu só desenho bicho pra estampa.",
+    "text": "Todo mundo que passa fica olhando essa arara. O problema é que agora acham que eu só desenho bicho pra estampa.",
     "reaction": "risadinha",
     "reason": "Direção: humor sobre a arara sociável que fez amizade com todos os visitantes.",
     "source": "game/story/favores/10_portfolio.rpy:16"
@@ -708,21 +708,21 @@
   },
   {
     "character": "favor_nara",
-    "text": "Essa frase eu quero. Pode usar.",
+    "text": "Essa frase eu quero! Pode usar.",
     "reaction": "concordancia",
     "reason": "Aprova somente a legenda proposta neste ramo, sem autorizar publicação.",
     "source": "game/story/favores/10_portfolio.rpy:60"
   },
   {
     "character": "favor_sergio",
-    "text": "Esse eu consigo manter. Se tiver que te chamar pra trocar uma palavra, a página vai ficar desatualizada.",
+    "text": "Ah, esse eu consigo manter. Se eu tivesse que te chamar pra trocar cada palavra, a página ia viver desatualizada.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a rotina de manutenção escolhida; não implica loja ou compra publicadas.",
     "source": "game/story/favores/11_catalogo.rpy:59"
   },
   {
     "character": "favor_aline",
-    "text": "Conferi a caixa: cabe assim. Vamos manter passagem livre.",
+    "text": "Conferi na caixa, e o material dá. Só não pode fechar a passagem.",
     "reaction": "concordancia",
     "reason": "Confirma a distribuição de mesas escolhida e conserva passagem livre.",
     "source": "game/story/favores/13_voluntariado.rpy:60"
@@ -1457,7 +1457,7 @@
   },
   {
     "character": "favor_malu",
-    "text": "Também prometo demais quando quero receber bem. ‘A gente adapta’ é fácil antes de ouvir o que precisa combinar.",
+    "text": "E eu também prometo demais, quando quero receber bem. ‘A gente adapta’ é fácil de dizer antes de ouvir o que a pessoa precisa.",
     "reaction": "risada_contida",
     "reason": "Admite que também promete demais.",
     "source": "game/story/favores/12_academia.rpy:41",
@@ -1504,7 +1504,7 @@
   },
   {
     "character": "favor_guto",
-    "text": "O gás! Eu criei essa linha depois, quando o botijão acabou no meio da sopa de ervilha. Pus embaixo, para não bagunçar.",
+    "text": "O gás! Eu criei essa linha depois, quando o botijão acabou no meio da sopa de ervilha. Pus embaixo, pra não bagunçar.",
     "reaction": "surpresa",
     "reason": "Descobre a linha esquecida.",
     "source": "game/story/favores/18_conta_sopa.rpy:400"
@@ -1518,35 +1518,35 @@
   },
   {
     "character": "favor_guto",
-    "text": "Ela reclamou! Olha, ficou vermelha! Que orgulho.",
+    "text": "Ela reclamou! Olha, ficou vermelha! Que orgulho!",
     "reaction": "risada_curta",
     "reason": "Festeja o aviso da planilha.",
     "source": "game/story/favores/18_conta_sopa.rpy:733"
   },
   {
     "character": "joice",
-    "text": "E você, [player_name]? Tem alguém para quem você está devendo uma ligação dessas?",
+    "text": "E você? Tem alguém pra quem você tá devendo uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
     "source": "game/story/favores/18_conta_sopa.rpy:845"
   },
   {
     "character": "npc_roommate",
-    "text": "Ué, o que tem de errado? Está em português.",
+    "text": "Ué, o que é que tem de errado? Tá em português!",
     "reaction": "duvida",
     "reason": "Rafa não vê o problema.",
     "source": "game/story/favores/18_conta_sopa.rpy:670"
   },
   {
     "character": "favor_lia",
-    "text": "Três no clube do ‘deixa que eu faço’, então. Eu estou tentando sair.",
+    "text": "Três no clube do ‘deixa que eu faço’, então. Eu tô tentando sair.",
     "reaction": "risadinha",
     "reason": "Ri de si mesma ao se reconhecer no clube.",
     "source": "game/story/favores/18_conta_sopa.rpy:443"
   },
   {
     "character": "favor_lia",
-    "text": "Se está escrito, ninguém vem me perguntar. Gostei, [player_name].",
+    "text": "Se tá escrito, ninguém vem me perguntar. Gostei!",
     "reaction": "concordancia",
     "reason": "Aprova a regra escrita.",
     "source": "game/story/favores/18_conta_sopa.rpy:820"
@@ -1560,98 +1560,98 @@
   },
   {
     "character": "joice",
-    "text": "Quebrar de propósito e ninguém briga? Quero ver. Você testa com jeito ou com raiva?",
+    "text": "Quebrar de propósito e ninguém briga? Quero ver! Você testa com jeito ou com raiva?",
     "reaction": "risadinha",
     "reason": "Topa a brincadeira na hora.",
     "source": "game/story/favores/18_conta_sopa.rpy:706"
   },
   {
     "character": "joice",
-    "text": "Está escrito enorme, Danilo.",
+    "text": "Tá escrito enorme, Danilo!",
     "reaction": "risadinha",
     "reason": "Provoca com carinho.",
     "source": "game/story/favores/19_camisas.rpy:192"
   },
   {
     "character": "joice",
-    "text": "Dois! Na lista eu já sabia. Ao vivo é muito melhor.",
+    "text": "Dois! Na lista eu já sabia, mas ao vivo é muito melhor.",
     "reaction": "risada_curta",
     "reason": "A pose é de riso quando os dois correm.",
     "source": "game/story/favores/19_camisas.rpy:374"
   },
   {
     "character": "joice",
-    "text": "A3, grande, número 17. Serviu! Olha só. Uma pessoa inteira dentro de uma linha.",
+    "text": "A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!",
     "reaction": "risadinha",
     "reason": "A pose é de riso ao ver a camisa servir.",
     "source": "game/story/favores/19_camisas.rpy:328"
   },
   {
     "character": "favor_bento",
-    "text": "Já voltou, já comeu, já esqueceu. Eu é que ainda estou na terça.",
+    "text": "Ele já voltou, já comeu, já esqueceu. Eu é que tô na terça até agora.",
     "reaction": "suspiro",
     "reason": "Ainda preso ao susto da terça.",
     "source": "game/story/favores/20_plaquinha.rpy:114"
   },
   {
     "character": "favor_bento",
-    "text": "Lendo assim, isso não é uma plaquinha. É uma toalha de mesa.",
+    "text": "Ih, falando assim, isso nem é mais plaquinha. É uma toalha de mesa!",
     "reaction": "risadinha",
     "reason": "Ri do tamanho da própria lista.",
     "source": "game/story/favores/20_plaquinha.rpy:134"
   },
   {
     "character": "favor_bento",
-    "text": "Mas ontem abria!",
+    "text": "Ué, mas ontem abria!",
     "reaction": "surpresa",
     "reason": "A página sumiu.",
     "source": "game/story/favores/20_plaquinha.rpy:302"
   },
   {
     "character": "favor_bento",
-    "text": "Ele é meu. Fica com ele, por favor? Eu estou... eu estou chegando.",
+    "text": "Ele é meu! Segura ele aí, por favor? Eu tô... eu tô chegando!",
     "reaction": "suspiro",
     "reason": "Alívio de quem recebe a ligação.",
     "source": "game/story/favores/20_plaquinha.rpy:355"
   },
   {
     "character": "favor_bento",
-    "text": "Olha aí. Fugiu e voltou. Todo dia ele treina também.",
+    "text": "Olha lá o cria! Fugiu e voltou. Esse aí treina todo dia.",
     "reaction": "risadinha",
     "reason": "Fecha a história rindo do Pingo.",
     "source": "game/story/favores/20_plaquinha.rpy:416"
   },
   {
     "character": "joice",
-    "text": "Engraçado. A gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura.",
+    "text": "Engraçado, a gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura.",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
     "source": "game/story/favores/22_um_convite.rpy:287"
   },
   {
     "character": "joice",
-    "text": "Defendi o banco com a minha vida. Um senhor quase ganhou de mim. Café?",
+    "text": "Defendi esse banco com a minha vida! Um senhor quase ganhou de mim. Quer café?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
     "source": "game/story/favores/22_um_convite.rpy:268"
   },
   {
     "character": "joice",
-    "text": "Trouxe mate. O seu é o que eu não provei. Quer dizer, provei só um pouquinho.",
+    "text": "Trouxe mate! O seu é o que eu não provei. Quer dizer, provei só um pouquinho.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
     "source": "game/story/favores/22_um_convite.rpy:271"
   },
   {
     "character": "joice",
-    "text": "Eles estão ali. Eu não olhei. Vim esperar você para ter coragem.",
+    "text": "Eles estão ali. Eu ainda não olhei... Tava te esperando pra ter coragem.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
     "source": "game/story/favores/22_um_convite.rpy:283"
   },
   {
     "character": "joice",
-    "text": "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito.",
+    "text": "Pera. 'Então tá' é uma resposta horrível! Sim. Quero. Muito!",
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
     "source": "game/story/favores/22_um_convite.rpy:190"
@@ -1665,14 +1665,14 @@
   },
   {
     "character": "joice",
-    "text": "Então estamos em dia. Isso não acontece nem com o meu caderno.",
+    "text": "Então a gente tá em dia. Isso não acontece nem com o meu caderno.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
     "source": "game/story/favores/22_um_convite.rpy:152"
   },
   {
     "character": "joice",
-    "text": "Par de amizade. Gostei. Tem carteirinha?",
+    "text": "Par de amizade! Gostei. Tem carteirinha?",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
     "source": "game/story/favores/22_um_convite.rpy:216"
@@ -1686,7 +1686,7 @@
   },
   {
     "character": "joice",
-    "text": "Eu pensei nisso também. E acho que a gente é muito bom nessa amizade. Não quero trocar uma coisa certa por uma que eu ainda não sei.",
+    "text": "Eu pensei nisso também. E acho que a gente é tão bom nessa amizade... Não quero trocar uma coisa certa por uma que eu ainda não sei.",
     "reaction": "suspiro",
     "reason": "Toma coragem para falar.",
     "source": "game/story/favores/22_um_convite.rpy:207"

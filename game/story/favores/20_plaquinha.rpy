@@ -104,21 +104,21 @@ label favor_plaquinha_procurar:
     "{i}O recado no mural do Centro Pontes era de [NOME_FAVOR_BENTO]: ‘Procuro alguém que saiba cortar texto. É para um cachorro.’ Você passa os dias enxugando requisito. Respondeu que vinha.{/i}"
     "{i}Na sala, Pingo dorme de lado. Em volta do pescoço, no lugar da coleira, há um cadarço azul.{/i}"
     $ g2_cam25_animal(0.66, 0.38, 1.08, t=3.0)
-    favor_bento "[player_name], você veio mesmo. Não repara. É provisório. O cadarço é do meu tênis. Estamos os dois andando meio soltos."
+    favor_bento "Tu veio mesmo, que maneiro! Não repara, é provisório. O cadarço é do meu tênis. A gente tá andando meio solto, eu e ele."
     call convivencia_trocar_contato("favor_bento") from _favor_plaquinha_contato
     "{i}Você pergunta o que houve com a coleira.{/i}"
     $ g2_bento("thinking")
-    favor_bento "Arrebentou na terça, na chuva. O Pingo sumiu. Foram vinte minutos."
-    favor_bento "Um senhor lá de baixo achou o Pingo embaixo de um caminhão e saiu perguntando de porta em porta. E no Pingo não tinha telefone nenhum."
+    favor_bento "Arrebentou na terça, naquela chuva, e o Pingo sumiu. Foi vinte minutos, pô. Vinte minutos."
+    favor_bento "Um senhor lá de baixo achou ele embaixo de um caminhão e saiu batendo de porta em porta. E o Pingo sem telefone nenhum no pescoço."
     $ g2_cam25_animal(0.74, 0.34, 1.16, t=2.4)
-    favor_bento "Já voltou, já comeu, já esqueceu. Eu é que ainda estou na terça."
+    favor_bento "Ele já voltou, já comeu, já esqueceu. Eu é que tô na terça até agora."
     $ g2_bento("neutral")
     $ g2_cam25_animal(0.66, 0.36, 1.06, t=2.0)
-    favor_bento "Não contei pra ninguém. Achei que o susto ia passar sozinho."
-    favor_bento "Você me ajuda uns quarenta e cinco minutos? Não consigo decidir sozinho o que escrever na plaquinha."
+    favor_bento "Não contei pra ninguém não. Fiquei na minha, achando que o susto ia passar sozinho."
+    favor_bento "Tu me dá uma moral? É coisa de quarenta e cinco minutos. Sozinho eu não consigo decidir o que botar nessa plaquinha."
     call favor_historia_convite("plaquinha") from _favor_plaquinha_convite
     if not _return:
-        favor_bento "Tudo bem. O cadarço aguenta mais um pouco, e hoje ele não tem planos."
+        favor_bento "De boa! O cadarço aguenta mais um pouco. E hoje ele nem tem plano nenhum."
         return False
 
     # Vocês chegam mais perto da mesa, e a placa entra em primeiro plano.
@@ -129,45 +129,45 @@ label favor_plaquinha_procurar:
     $ trio_tela("placa_pingo", "vazia", "direita")
     $ g2_cam25_animal(0.48, 0.34, 1.05, t=2.4)
     "{i}O espaço é este: três centímetros. Você pede que ele leia o que quer pôr.{/i}"
-    favor_bento "Pingo. [NOME_FAVOR_BENTO]. Rua da Ladeira, número, apartamento. Celular. Trabalho das oito às cinco. Tem medo de guarda-chuva, não gosta que mexam na pata esquerda, toma remédio às sete."
+    favor_bento "Pingo, [NOME_FAVOR_BENTO], Rua da Ladeira, número, apartamento, celular, trabalho das oito às cinco. Tem medo de guarda-chuva, não deixa mexer na pata esquerda e toma remédio às sete."
     $ g2_bento("thinking", 1150, 1202, 0.70)
-    favor_bento "Lendo assim, isso não é uma plaquinha. É uma toalha de mesa."
-    favor_bento "Foi por isso que eu pus o recado, [player_name]. Fico achando que o que eu tirar vai ser justo o que ia fazer falta."
+    favor_bento "Ih, falando assim, isso nem é mais plaquinha. É uma toalha de mesa!"
+    favor_bento "Por isso que eu botei o recado lá. Eu fico achando que vou tirar logo o que ia fazer falta."
     "{i}Você relê a lista pensando em quem acabou de achar o Pingo na rua.{/i}"
     menu (tipo="conversa", coluna=(560, 760)):
-        favor_bento "Se fosse você que achasse o Pingo, o que precisava estar escrito aí?"
+        favor_bento "Se fosse tu que achasse o Pingo, o que é que tinha que tá escrito?"
         "Pingo, um telefone e ‘tenho medo de guarda-chuva’. O resto só para quem ligar":
             $ favor_escolher("plaquinha", "gravar", "minimo")
             $ trio_tela("placa_pingo", "minimo", "direita")
             $ g2_bento("positive", 1150, 1202, 0.70)
-            favor_bento "Dá para ligar, dá para chamar pelo nome e dá para não assustar. O remédio eu conto por telefone, para uma pessoa só."
+            favor_bento "Dá pra ligar, dá pra chamar pelo nome, e ninguém assusta ele. O remédio eu conto no telefone, pra uma pessoa só."
         "Tudo o que está na lista, em letra pequena":
             $ favor_escolher("plaquinha", "gravar", "tudo")
             $ trio_tela("placa_pingo", "tudo", "direita")
             "{i}Coube. Você dá dois passos para trás e pede que ele leia dali, sem encostar no cachorro.{/i}"
-            favor_bento "Não consigo. E consigo pensar noutra coisa. Quem ler isso sabe onde eu moro e que das oito às cinco não tem ninguém."
+            favor_bento "Dá não... E olha o mole que eu ia dar! Quem ler isso fica sabendo onde eu moro e que das oito às cinco não tem ninguém em casa."
             $ trio_tela("placa_pingo", "minimo", "direita")
             "{i}Cada informação ali tinha uma boa intenção. Juntas, elas contam demais a quem só precisava de um telefone. Vocês cortam até sobrar o nome, um número e o aviso do guarda-chuva.{/i}"
         "Só um código QR, que abre uma página com tudo":
             $ favor_escolher("plaquinha", "gravar", "qr")
             $ trio_tela("placa_pingo", "qr", "direita")
-            favor_bento "Moderno. O senhor que achou o Pingo na terça tem um telefone de botão."
+            favor_bento "Caraca, moderno! Só que o senhor que achou ele na terça tem telefone de botão."
             $ trio_tela("placa_pingo", "minimo", "direita")
             "{i}O código ajuda, mas não pode ser o único caminho. Na frente entram o nome, um telefone e o aviso do guarda-chuva. O código vai para o verso.{/i}"
     $ g2_bento("neutral", 1150, 1202, 0.70)
     $ rw_audio_direct("climax")
     $ trio_tela("placa_pingo", "verso", "direita")
-    favor_bento "No verso, um código pra abrir a página. Se o remédio mudar, eu mexo lá. Não preciso mandar gravar outra plaquinha."
+    favor_bento "E atrás vai um código que abre a página. Se o remédio mudar, eu mexo lá e não preciso gravar outra plaquinha."
     "{i}Você resume: a frente é o que não pode falhar, e o verso é o que pode mudar.{/i}"
     $ g2_bento("positive", 1150, 1202, 0.70)
-    favor_bento "Você devia trabalhar com isso."
+    favor_bento "Pô, tu devia trabalhar com isso!"
     call favor_plaquinha_coleira from _favor_plaquinha_coleira
 
     $ rw_audio_direct("calma")
     $ trio_cg("favor_plaquinha")
     "{i}[NOME_JOICE] passa a fita no pescoço do Pingo e dita a medida para você anotar. Ele abre um olho, aprova e volta a dormir.{/i}"
-    favor_bento "Na terça eu gritei o nome dele em quatro ruas. Nunca tinha gritado aqui. As pessoas abriram a janela e eu pedi desculpa."
-    favor_bento "Eu ensino todo mundo a fazer isso, sabia? O folheto é meu. ‘Se o seu animal fugir, avise os vizinhos.’ Eu não avisei ninguém."
+    favor_bento "Na terça eu gritei o nome dele em quatro ruas. Nunca tinha gritado aqui. Geral abriu a janela pra ver, e eu ainda pedi desculpa."
+    favor_bento "E sou eu que ensino isso pros outros, sabia? O folheto é meu: ‘Se o seu animal fugir, avise os vizinhos.’ E eu não avisei ninguém."
     $ cg_retirar(animar=False)
 
     $ g2_animal("pingo_cadarco", 520, 736, 0.22)
@@ -176,34 +176,34 @@ label favor_plaquinha_procurar:
     with corte_g1
     $ g2_cam25_animal(0.52, 0.32, 1.10, t=2.6)
     menu (tipo="conversa", coluna=(560, 760)):
-        favor_bento "Se fosse hoje, e eu ligasse para você no meio da chuva, seria incômodo?"
+        favor_bento "E se fosse hoje? Se eu te ligasse no meio da chuva, ia incomodar?"
         "Não seria. Da próxima vez, me liga.":
             $ favor_escolher("plaquinha", "avisar", "liga")
             $ g2_bento("positive", 1150, 1202, 0.70)
-            favor_bento "Vou ligar. Vou pedir desculpa antes, mas vou ligar."
+            favor_bento "Olha que eu ligo, hein? Vou pedir desculpa antes, mas vou ligar!"
         "Quem mais você quer avisar da próxima vez?":
             $ favor_escolher("plaquinha", "avisar", "quem")
             $ g2_bento("neutral", 1150, 1202, 0.70)
-            favor_bento "A Aline. A Marta, do prédio. E você, se não for incômodo. Três já é um grupo. Um grupo eu sei administrar."
+            favor_bento "A Aline. A Marta, lá do prédio. E tu, se não for incômodo. Três já dá um grupo, e de grupo eu entendo!"
         "Ficar um pouco ali, sem dizer nada":
             $ favor_escolher("plaquinha", "avisar", "ficar")
             $ g2_cam25_animal(0.28, 0.56, 1.16, t=2.8)
             "{i}Pingo suspira no lugar de todo mundo.{/i}"
             $ g2_cam25_animal(0.58, 0.32, 1.08, t=2.4)
-            favor_bento "Obrigado. Isso também não estava no folheto."
+            favor_bento "Valeu, de coração. Isso também não tava no folheto."
     $ g2_cam25_animal(0.66, 0.34, 1.05, t=2.2)
     menu (tipo="conversa"):
         joice "E você, já perdeu alguma coisa que depois voltou sozinha?"
         "Um guarda-chuva. Três anos depois.":
             $ favor_escolher("plaquinha", "voltou", "guarda_chuva")
-            favor_bento "Fala baixo. Ele conhece essa palavra."
+            favor_bento "Fala baixo! Essa palavra ele conhece."
         "Uma meia. Nunca tive explicação.":
             $ favor_escolher("plaquinha", "voltou", "meia")
             joice "Meia não volta. Ela manda outra parecida, e a gente aceita."
         "Nunca. Comigo só vai.":
             $ favor_escolher("plaquinha", "voltou", "nunca")
-            joice "Então eu costuro o seu nome por dentro do casaco. Estou falando sério."
-    joice "Coleira pronta na semana que vem. Com costura dupla. E eu quero ver se ela funciona antes de ele precisar."
+            joice "Então eu costuro o seu nome por dentro do casaco. Tô falando sério."
+    joice "A coleira fica pronta na semana que vem, com costura dupla. E eu quero ver se ela funciona antes de ele precisar."
     favor_bento "Testar uma fuga?"
     joice "Testar a volta."
     $ favor_retornar("plaquinha", "preparar")
@@ -215,18 +215,18 @@ label favor_plaquinha_coleira:
     $ trio_tela()
     $ g2_bento("thinking", 1050, 1202, 0.70)
     $ g2_cam25_animal(0.50, 0.34, 1.06, t=2.0)
-    favor_bento "Agora falta onde pendurar. Na loja só havia coleira com brilho, e o Pingo é discreto."
+    favor_bento "Agora falta onde pendurar. Na loja só tinha coleira cheia de brilho, e o Pingo é na dele."
     menu (tipo="conversa"):
-        favor_bento "Você conhece alguém que costure para um cliente que dorme durante a prova?"
+        favor_bento "Tu conhece alguém que costure pra um cliente que dorme no meio da prova?"
         "Joice. Ela não confia em costura simples.":
             $ favor_escolher("plaquinha", "chamou_joice", "costura")
-            favor_bento "Ótimo. O Pingo não confia em pombo. Vê um e puxa a guia com tudo."
+            favor_bento "Então vão se dar bem. O Pingo não confia em pombo. Viu um, mete o pé e me arrasta junto!"
         "Joice. Ela vai medir tudo duas vezes.":
             $ favor_escolher("plaquinha", "chamou_joice", "medir")
-            favor_bento "Que meça três. Ele finge que não gosta de atenção."
+            favor_bento "Pode medir até três. Ele faz charme, mas se amarra numa atenção."
         "Joice. Vou mandar uma foto do cadarço.":
             $ favor_escolher("plaquinha", "chamou_joice", "foto")
-            favor_bento "Manda. O cadarço se explica sozinho."
+            favor_bento "Manda! O cadarço já conta a história toda."
     call mensagem_recebida_entrada("joice") from _favor_plaquinha_mensagem
     show joice portrait at retrato_remoto
     joice "(mensagem) Um cachorro?? Tô comprando botão aqui perto. Dez minutos"
@@ -236,19 +236,19 @@ label favor_plaquinha_coleira:
     with surge_g1
     $ g2_cam25_animal(0.66, 0.34, 1.06, t=2.0)
     menu (tipo="conversa"):
-        joice "Oi, [player_name]! Cadê o meu cliente?"
+        joice "Oi! Cadê o meu cliente?"
         "Esse aí é o Pingo. E este é o Bento, que cuida dele.":
             $ favor_escolher("plaquinha", "apresentou", "pingo")
-            favor_bento "Prazer. Nessa ordem mesmo."
+            favor_bento "Prazer. É nessa ordem mesmo, o Pingo primeiro."
         "Bento, esta é a Joice. A coleira fica com ela.":
             $ favor_escolher("plaquinha", "apresentou", "joice")
-            favor_bento "Prazer, Joice. Não repara no cadarço. É do meu tênis."
+            favor_bento "Prazer, Joice! Não repara no cadarço, que é do meu tênis."
     # Quem fez o painel da página antes já ouviu falar da encomenda: os dois só se conheciam por mensagem.
     if "painel" in pagina_etapas():
-        favor_bento "Espera. Joice das tulipas? A encomenda lá na página é minha."
-        joice "Então o Bento das tulipas é você! As suas já estão começadas. Hoje eu cuido da coleira."
-    favor_bento "[player_name] cortou a minha lista até caber em três centímetros."
-    joice "Faz isso o dia inteiro no estágio. Hoje está fazendo hora extra para cachorro."
+        favor_bento "Caraca, a Joice das tulipas? A encomenda lá na página é minha!"
+        joice "Então o Bento das tulipas é você! As suas eu já comecei. Hoje eu cuido da coleira."
+    favor_bento "Essa pessoa aqui pegou a minha lista e cortou até caber em três centímetros."
+    joice "Ah, você faz isso o dia inteiro no estágio! Hoje é hora extra pra cachorro."
     return
 
 
@@ -266,14 +266,14 @@ label favor_plaquinha_conferir:
     with g2_entra
     $ g2_cam25_animal(0.52, 0.46, 1.08, t=2.8)
     menu (tipo="conversa", coluna=(330, 620)):
-        favor_bento "[player_name], hoje o papel principal é seu. Você já achou um cachorro na rua?"
+        favor_bento "Hoje a estrela é tu! Já achou um cachorro na rua?"
         "Já. Ele me seguiu até em casa.":
             $ favor_escolher("plaquinha", "achou", "sim")
-            favor_bento "Então quem achou foi ele. O Pingo trabalha do mesmo jeito."
+            favor_bento "Então foi ele que te achou, pô! O Pingo faz igualzinho."
         "Nunca. É a minha estreia.":
             $ favor_escolher("plaquinha", "achou", "nunca")
-            favor_bento "Começa com um fácil. Ele já se acha encontrado."
-    favor_bento "O plano é este. Ele se perde de mentira, a dez metros, com você do lado. Eu fico no portão e não interfiro."
+            favor_bento "Então começa com um fácil. Esse aí já se acha encontrado."
+    favor_bento "É assim: ele se perde de mentira, a dez metros, com você do lado. Eu fico no portão e não me meto."
 
     # Bento sai do primeiro plano e observa do portão.
     $ g2_corte()
@@ -282,14 +282,14 @@ label favor_plaquinha_conferir:
     show joice campus_neutral at g1_pe(1130, 0.58)
     with g2_entra
     $ g2_cam25_animal(0.50, 0.46, 1.06, t=2.4)
-    joice "Ele já está interferindo com os olhos."
-    favor_bento "Estou piscando. É permitido."
+    joice "Ele já tá interferindo com os olhos."
+    favor_bento "Qual foi? Eu só tô piscando! Piscar pode."
     # Na altura de quem se abaixa: Pingo de perto, Bento no portão.
     $ placa_de_perto()
     with g2_entra
     $ g2_cam25_animal(0.50, 0.58, 1.10, t=2.4)
     "{i}Você se abaixa como quem acabou de encontrar o Pingo. A plaquinha está virada para dentro. Precisa girar.{/i}"
-    joice "Você achou o primeiro defeito. O peso ficou do lado errado. Anotado. Continua."
+    joice "Você achou o primeiro defeito! O peso ficou do lado errado. Anotei. Continua."
     $ trio_tela("placa_pingo", "minimo", "direita")
     "{i}Na frente, dá para ler: Pingo, um telefone, tenho medo de guarda-chuva. No verso, a câmera encontra o código e abre a página. A página diz: não encontrada.{/i}"
     $ trio_tela("placa_pingo", "quebrada", "direita")
@@ -299,37 +299,37 @@ label favor_plaquinha_conferir:
     show joice campus_neutral at g1_pe(1130, 0.58)
     with g2_entra
     $ g2_cam25_animal(0.42, 0.44, 1.12, t=2.2)
-    favor_bento "Mas ontem abria!"
-    favor_bento "Ontem ela se chamava ‘pingo’. À noite achei seco e mudei para ‘pingo, cão simpático’. Só mudei o nome."
+    favor_bento "Ué, mas ontem abria!"
+    favor_bento "Ontem ela se chamava ‘pingo’. De noite eu achei meio seco e botei ‘pingo, cão simpático’. Mas eu só mudei o nome!"
     show joice campus_thinking at g1_pe(1130, 0.58)
-    joice "Mudou o endereço. O metal continua procurando o antigo."
-    favor_bento "Então eu gravei um caminho e troquei a casa de lugar. Com o cachorro dentro."
+    joice "Mudou o endereço. E a plaquinha continua procurando o antigo."
+    favor_bento "Caraca, então eu gravei o caminho e mudei a casa de lugar. Com o cachorro dentro!"
     menu (tipo="conversa", coluna=(330, 620)):
-        favor_bento "Como você resolveria isso sem ter que gravar outra plaquinha?"
+        favor_bento "E como é que a gente desenrola isso sem gravar outra plaquinha?"
         "Fixar um endereço que nunca muda, e deixar que ele leve à página da vez":
             $ favor_escolher("plaquinha", "endereco", "fixo")
             $ trio_tela("placa_pingo", "fixo", "direita")
-            favor_bento "O endereço fica quieto e a página pode mudar. Como a caixa de correio e a mobília."
+            favor_bento "Ah, saquei! O endereço fica quieto e a página muda. Que nem a caixa de correio e a mobília."
         "Gravar outra plaquinha com o endereço novo":
             $ favor_escolher("plaquinha", "endereco", "regravar")
-            joice "Gravo. São quinze reais e três dias. E quando ele mudar para ‘pingo, cão simpático e pontual’?"
-            favor_bento "Eu tinha pensado em pontual, sim."
+            joice "Gravo. São quinze reais e três dias. E quando ele mudar pra ‘pingo, cão simpático e pontual’?"
+            favor_bento "Pior que eu tinha pensado em pontual mesmo..."
             $ trio_tela("placa_pingo", "fixo", "direita")
             "{i}Cada mudança pediria outro metal, e o Pingo passaria três dias com o endereço errado. Vocês usam um endereço fixo, que leva à página atual, seja qual for o nome dela.{/i}"
         "Combinar que ninguém mais muda a página":
             $ favor_escolher("plaquinha", "endereco", "congelar")
-            favor_bento "Combinado. Não mudo mais nada."
-            joice "O remédio não ia mudar em maio?"
-            favor_bento "Ia. Quebrei o combinado em oito segundos."
+            favor_bento "Já é! Não encosto em mais nada."
+            joice "Mas o remédio não ia mudar em maio?"
+            favor_bento "Ia... Pô, durei oito segundos!"
             $ trio_tela("placa_pingo", "fixo", "direita")
             "{i}A página existe justamente para poder mudar. O que precisa ficar parado é o endereço. Vocês gravam um endereço fixo, que leva à página atual.{/i}"
     show joice campus_neutral at g1_pe(1130, 0.58)
     $ trio_tela()
     $ g2_cam25_animal(0.62, 0.48, 1.10, t=2.0)
-    joice "Regravo o verso hoje. E passo o furo para o outro lado, que ela para de virar."
+    joice "Eu regravo o verso hoje. E passo o furo pro outro lado, que ela para de virar."
     $ g2_cam25_animal(0.42, 0.44, 1.10, t=2.0)
-    favor_bento "Enquanto isso o telefone da frente funciona. Se fosse só o código, hoje ele estaria perdido de verdade."
-    favor_bento "Falta testar com pouca luz, molhada e com um telefone que não seja o meu. Você tenta com o seu? O meu já conhece o caminho."
+    favor_bento "Ainda bem que o telefone da frente funciona. Se fosse só o código, hoje ele ia tá perdido de verdade."
+    favor_bento "Falta testar com pouca luz, molhada e com outro telefone, que o meu já sabe o caminho. Bora com o seu?"
     $ trio_tela()
     $ placa_de_perto()
     with g2_entra
@@ -341,18 +341,18 @@ label favor_plaquinha_conferir:
     $ g2_bento("telefone", *PLACA_LONGE)
     $ g2_cam25_animal(0.34, 0.40, 1.14, t=2.4)
     menu (tipo="conversa"):
-        favor_bento "Alô? Quem fala?"
+        favor_bento "Alô? Quem é?"
         "Encontrei um cão caramelo, muito tranquilo.":
             $ favor_escolher("plaquinha", "ligacao", "encontrei")
-            favor_bento "Tranquilo. É ele. Ele estava tranquilo..."
+            favor_bento "Tranquilo? É ele! Quer dizer, ele tava tranquilo..."
         "Estou com o Pingo aqui. Ele está bem.":
             $ favor_escolher("plaquinha", "ligacao", "bem")
-            favor_bento "Está bem. Pode repetir essa parte? Só essa."
+            favor_bento "Ele tá bem! Repete essa parte? Só essa."
             "{i}Você repete.{/i}"
         "É da casa do Pingo, cão simpático?":
             $ favor_escolher("plaquinha", "ligacao", "simpatico")
-            favor_bento "É. É da casa dele. Simpático, isso, muito simpático."
-    favor_bento "Ele é meu. Fica com ele, por favor? Eu estou... eu estou chegando."
+            favor_bento "É! É da casa dele, sim! Simpático, isso, simpático pra caramba!"
+    favor_bento "Ele é meu! Segura ele aí, por favor? Eu tô... eu tô chegando!"
     # Ele corre os dez metros. Quem não quer movimento já o vê perto.
     $ g2_corte("pontes_rua")
     $ g2_animal("pingo_sentado", 1010, 1020, 0.20)
@@ -361,8 +361,8 @@ label favor_plaquinha_conferir:
     with g2_entra
     "{i}São dez metros. [NOME_FAVOR_BENTO] vem correndo assim mesmo.{/i}"
     $ g2_cam25_animal(0.56, 0.48, 1.12, t=2.4)
-    joice "Eu sei que era teste. Mas eu quase chorei no meu molde."
-    favor_bento "Era isso que faltava na terça. Alguém para ficar com ele até eu chegar. Obrigado por ter sido você."
+    joice "Eu sei que era teste, mas eu quase chorei em cima do meu molde."
+    favor_bento "Foi isso que faltou na terça. Alguém pra ficar com ele até eu chegar. Valeu por ter sido você."
     $ favor_retornar("plaquinha", "retorno")
     $ favor_concluir("plaquinha", "volta_testada")
     call favor_historia_presente("plaquinha", "bento_plaquinha_teste", _("Bento entrega a primeira plaquinha, a que virava para dentro. Fez dela um chaveiro. No verso, o código continua levando a lugar nenhum. ‘Para lembrar de testar’, ele explica.")) from _favor_plaquinha_presente
@@ -378,41 +378,41 @@ label favor_plaquinha_folheto:
     show joice campus_neutral at g1_pe(1060, 0.62)
     with g2_entra
     $ g2_cam25_animal(0.30, 0.44, 1.10, t=3.0)
-    favor_bento "[player_name]! O folheto era o combinado, eu sei. Mas eu queria que você soubesse disto primeiro. Aconteceu. Ligaram ontem, às nove da noite. Um número que eu não conhecia."
+    favor_bento "Tu veio! O combinado era o folheto, eu sei, mas deixa eu te contar uma parada primeiro. Aconteceu! Ontem, nove da noite, me ligaram de um número que eu não conhecia."
     $ g2_cam25_animal(0.24, 0.58, 1.20, t=2.6)
     "{i}Você olha para baixo. Pingo está ali, inteiro, com o queixo no seu tênis. [NOME_JOICE], que veio com você, confere a costura de longe.{/i}"
-    favor_bento "Ele estava do meu lado. Era uma menina no ponto de ônibus. Leu a plaquinha enquanto fazia carinho e quis saber se o guarda-chuva dela, fechado, podia."
+    favor_bento "Ele tava do meu lado, de boa! Era uma menina lá do ponto de ônibus. Mais cedo ela fez carinho nele e leu a plaquinha. Queria saber se com o guarda-chuva fechado podia."
     $ g2_cam25_animal(0.42, 0.40, 1.08, t=2.4)
     "{i}Você pergunta o que ele respondeu.{/i}"
-    favor_bento "Que fechado podia. Passei o telefone para perto dele, por educação. Ele respirou."
+    favor_bento "Falei que fechado tava liberado. E botei o telefone pertinho dele, por educação. Ele respirou."
     $ g2_cam25_animal(0.22, 0.40, 1.14, t=2.4)
-    favor_bento "Agora sim, o folheto que você veio ver. Tirei ‘mantenha a calma’. Eu escrevi isso há três anos. Quem escreveu nunca tinha perdido ninguém na chuva."
+    favor_bento "Agora, sim, o folheto que você veio ver. Tirei o ‘mantenha a calma’. Quem escreveu isso fui eu, três anos atrás, e eu nunca tinha perdido ninguém na chuva."
     menu (tipo="conversa", coluna=(1590, 620)):
-        favor_bento "Você passou por isso comigo. O que você poria no lugar?"
+        favor_bento "Tu passou por isso comigo. Botava o que no lugar?"
         "‘Escolha hoje três pessoas para avisar’":
             $ favor_escolher("plaquinha", "folheto", "tres")
-            favor_bento "Hoje. Antes da chuva. Três nomes cabem na geladeira."
+            favor_bento "Hoje mesmo, antes de chover! Três nomes cabem na geladeira."
         "‘Peça a alguém para testar a plaquinha com você’":
             $ favor_escolher("plaquinha", "folheto", "testar")
-            favor_bento "A gente finge que o Pingo se perdeu. Quem acha liga. Melhor teste que eu já fiz, e quase não precisei correr."
+            favor_bento "A gente finge que o Pingo se perdeu, e quem acha liga. Melhor teste da vida! E olha que eu quase nem corri."
     show joice campus_positive at g1_pe(1060, 0.62)
     $ g2_cam25_animal(0.52, 0.34, 1.08, t=2.2)
     joice "Eu faço dez coleiras com o furo do lado certo. O Pátio Animal paga o couro, eu pago a paciência."
     $ g2_cam25_animal(0.30, 0.42, 1.08, t=2.2)
-    favor_bento "Isso de pedir ajuda pega, [player_name]. Ontem pedi açúcar à Marta. Eu nem tomo café doce. Só queria treinar."
+    favor_bento "Pedir ajuda vicia, papo reto! Ontem eu pedi açúcar pra Marta, e eu nem tomo café doce. Era só pra treinar."
     menu (tipo="conversa", coluna=(1590, 620)):
-        joice "E você? Já pediu ajuda para alguém esta semana?"
+        joice "E você? Já pediu ajuda pra alguém essa semana?"
         "Pedi. Doeu menos do que eu esperava.":
             $ favor_escolher("plaquinha", "pediu", "sim")
-            favor_bento "Dói na primeira frase. Depois a pessoa já está procurando a chave."
+            favor_bento "Só dói na primeira frase. Quando tu vê, a pessoa já tá procurando a chave."
         "Ainda não. Estou devendo para mim.":
             $ favor_escolher("plaquinha", "pediu", "devendo")
-            favor_bento "Começa pelo açúcar. É um pedido pequeno e ninguém pergunta o motivo."
+            favor_bento "Começa pelo açúcar. É coisa pequena, e ninguém pergunta o motivo."
         "Vou pedir agora: alguém me arruma um café?":
             $ favor_escolher("plaquinha", "pediu", "cafe")
-            joice "Arrumo. Viu? Nem precisou treinar."
+            joice "Arrumo! Viu? Nem precisou treinar."
     $ g2_cam25_animal(0.28, 0.56, 1.18, t=2.6)
     "{i}Pingo se levanta, dá uma volta e deita outra vez no mesmo lugar.{/i}"
-    favor_bento "Olha aí. Fugiu e voltou. Todo dia ele treina também."
+    favor_bento "Olha lá o cria! Fugiu e voltou. Esse aí treina todo dia."
     $ favor_retornar("plaquinha", "continuidade")
     return True

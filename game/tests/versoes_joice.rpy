@@ -122,10 +122,10 @@ testsuite versoes_joice:
     testcase salvar_carregar_e_desfazer:
         parameter caso = [
             ("preparar", 4, "campus_sala", 15, "Não me deixa fechar", "campus_sala_quadro", ("joice",)),
-            ("preparar", 4, "campus_sala", 19, "Olha isso. Mil", "laboratorio_monitor", ("joice", "versoes_tela")),
+            ("preparar", 4, "campus_sala", 19, "Olha isso! Mil", "laboratorio_monitor", ("joice", "versoes_tela")),
             ("retorno", 5, "favor_cafe_esquina", 19, "Só que o programa disse", "cafe_esquina_noite", ("joice", "joice_movel")),
-            ("continuidade", 6, "favor_joice_mesa", 15, "Agora dá para voltar", "joice_escrivaninha_tarde", ("joice", "versoes_tela")),
-            ("continuidade", 6, "favor_joice_mesa", 19, "Agora dá para voltar", "joice_escrivaninha_noite", ("joice", "versoes_tela")),
+            ("continuidade", 6, "favor_joice_mesa", 15, "Agora dá pra voltar", "joice_escrivaninha_tarde", ("joice", "versoes_tela")),
+            ("continuidade", 6, "favor_joice_mesa", 19, "Agora dá pra voltar", "joice_escrivaninha_noite", ("joice", "versoes_tela")),
         ]
         $ rw_vj_etapa, rw_vj_semana, rw_vj_poi, rw_vj_hora, rw_vj_fala, rw_vj_bg, rw_vj_tags = caso
         $ rw_vj = {"rota": "saude", "semana": rw_vj_semana, "poi": rw_vj_poi, "hora": rw_vj_hora, "etapa": rw_vj_etapa}

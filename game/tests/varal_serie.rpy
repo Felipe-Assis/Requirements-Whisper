@@ -155,7 +155,7 @@ testsuite varal_serie:
         $ im_semana_atual = 3
         $ rw_pv_label, rw_pv_poi, rw_pv_etapa = "favor_historia_copa_aterro", "copa_mesa", "combinar"
         run Jump("rw_pv_chamar")
-        advance until "Pronto. Campo reservado"
+        advance until "Aí, ó! Campo reservado"
         assert eval renpy.showing("varal_exposicao") and len(varal_periodos()) == 3
         run Function(hud_avisos_limpar)
         pause .2

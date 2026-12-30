@@ -214,7 +214,7 @@ testsuite preparacao_visual_cgs:
         pause 0.3
         screenshot rw_insp.cap("pingo_antes_do_passeio", maior)
         click "Caminhar junto, deixando Bento segurar a guia"
-        advance until "Toda vez que a gente passa por aqui, ele para pra cheirar esse mesmo canto."
+        advance until "É sempre assim. Passou por aqui, ele para pra cheirar esse mesmo canto."
         pause 0.3
         # Na calçada, Bento, a guia e Pingo são um recorte só; não sobra outro Pingo na porta.
         assert eval renpy.showing("bg pontes_rua") and renpy.showing("favor_pessoa") and not renpy.showing("favor_animal")
@@ -235,7 +235,7 @@ testsuite preparacao_visual_cgs:
         run Jump("rw_pv_chamar")
         advance until screen "choice"
         click "Observar um pequeno trecho e voltar mais cedo"
-        advance until "Toda vez que a gente passa por aqui, ele para pra cheirar esse mesmo canto."
+        advance until "É sempre assim. Passou por aqui, ele para pra cheirar esse mesmo canto."
         assert eval favor_historia_valor("animais", "passeio") == "curto" and renpy.showing("bg pontes_rua") and not renpy.showing("favor_animal")
         advance until "Fim da cena de teste."
         assert eval not renpy.showing("favor_animal")

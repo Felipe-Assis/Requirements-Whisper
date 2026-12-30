@@ -477,12 +477,12 @@ testsuite evolucao_favores_06_10:
         run Jump("rw_ev_chamar")
         pause until eval rw_ev_fim timeout 60
         if eval legenda == "sombra":
-            assert eval rw_ev.disse("parou na frase")
+            assert eval rw_ev.disse("parou ali e quis saber")
         else:
-            assert eval rw_ev.disse("foi procurar o zine")
+            assert eval rw_ev.disse("foi direto procurar o zine")
         if eval sequencia.startswith("Acrescentar"):
             assert eval favor_historia_valor("portfolio", "historia_sequencia") is True
-            assert eval rw_ev.disse("a página diz que tem continuação")
+            assert eval rw_ev.disse("a página avisa que tem continuação")
         else:
             assert eval favor_historia_valor("portfolio", "historia_sequencia") is False
             assert eval rw_ev.disse("do jeito que a gente leu junto")
