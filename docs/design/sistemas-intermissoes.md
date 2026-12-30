@@ -607,7 +607,7 @@ próxima intermissão):
 | Startup | `st_11` | inspeção até 19h30 | −1 |
 | Startup | `st_17` | "Tento resolver por conta própria até tarde." | −2 e hora extra 60 |
 | Startup | `st_18` | pico sem o ajuste de conexões (`not st_d17_carga`) | −1 |
-| Corporativo | `co_11` | inspeção até 18h30 | −1 |
+| Corporativo | `co_11` | inspeção até 19h25 | −1 |
 | Corporativo | `co_15` | ensaio de quarta, 22h30 | −2 e hora extra 30 |
 | Corporativo | `co_18` | janela de madrugada | −3 |
 

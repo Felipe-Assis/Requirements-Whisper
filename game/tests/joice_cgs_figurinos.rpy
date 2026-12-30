@@ -108,7 +108,8 @@ testsuite joice_cgs_figurinos:
         assert eval joice_encontros[momento[0]]["rota"] == rota
         assert eval joice_encontros[momento[0]]["local"] == rw_jc_destino
         assert eval cg_ativa is None and not renpy.get_screen("joice_caderno")
-        assert eval rw_jc_tempo[1] - im_minutos == game_hour * 60 + game_minute - rw_jc_tempo[0]
+        # O relógio pode passar do fim do bloco; o bloco nunca fica devendo.
+        assert eval rw_jc_tempo[1] - im_minutos == min(rw_jc_tempo[1], game_hour * 60 + game_minute - rw_jc_tempo[0])
         # Na semana 5, quem aceita ficar para a noite da lanterna passa mais tempo na visita.
         $ rw_jc_gasto = rw_jc_tempo[1] - im_minutos - 30 - (rw_jc_trajeto["minutos"] if rw_jc_trajeto else 0)
         assert eval rw_jc_gasto == 0 or (momento[0] == 5 and rw_jc_gasto > 0)
@@ -169,8 +170,8 @@ testsuite joice_cgs_figurinos:
         run Jump("rw_joice_cg_horarios")
         pause until eval rw_jc_fim timeout 120
         assert eval {"j6_campus", "j7_casual_preto", "j8_chuva", "j10_praia", "j5_casa"} <= set(cg_vistas)
-        assert eval ("j9_casa" in cg_vistas) == (rota != "startup")
-        assert eval ("j9_casa_noite" in cg_vistas) == (rota == "startup")
+        # Às 18h da semana 6 da Startup ainda há luz.
+        assert eval "j9_casa" in cg_vistas and "j9_casa_noite" not in cg_vistas
         assert eval set(joice_encontros) == {1, 2, 5, 6, 7, 8}
         python:
             import json as rw_jc_json
@@ -180,7 +181,7 @@ testsuite joice_cgs_figurinos:
     testcase retorno_noturno_rollback:
         $ chosen_job = "startup"
         $ im_iniciar(6)
-        $ set_time(18, 0)
+        $ set_time(19, 10)
         $ im_minutos = 240
         run Jump("rw_joice_cg_acao")
         advance until screen "choice"

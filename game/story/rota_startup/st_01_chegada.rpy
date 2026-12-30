@@ -24,16 +24,17 @@ label st_01_chegada:
     $ cam25_foco(0.30, 0.55, 1.12, t=0, desfoque=0.8)
     show st_mentora chegada at planos_posicao(center_zoom)
     with dissolve
-    $ cam25_foco(0.70, 0.55, 1.12, t=7.0, desfoque=0.8)
+    $ objeto_foco("luminaria", 0.70, 0.55, 1.12, t=7.0, desfoque=0.8)
     pause 1.5
     window auto
-    st_mentora "Oi! [player_name], né? Eu sou a Tainá, head de produto. Boas-vindas à GranaGo!"
+    st_mentora "Oi! [player_name], né? Eu sou a Tainá, head de produto aqui da GranaGo. Que bom que você chegou!"
+    $ renpy.hide("objeto_perto", layer="frente")
     $ add_contact("st_mentora")
     $ add_friendship_point("st_mentora", 1)
-    st_mentora "A gente é sete pessoas. Aqui todo mundo faz um pouco de tudo."
-    st_mentora "Eu cuido do produto e dos requisitos, mas já respondi suporte, já escrevi texto de botão e já carreguei caixa na mudança."
+    st_mentora "A gente tá em sete, então todo mundo faz um pouco de tudo."
+    st_mentora "Eu cuido do produto e dos requisitos, mas já atendi suporte, já escrevi texto de botão... Na mudança, carreguei até caixa!"
     $ cam25_sai()
-    st_mentora "Bora conhecer o time? Começando por quem tem menos tempo."
+    st_mentora "Bora conhecer o pessoal? Vamos começar por quem tem menos tempo."
     $ advance_minutes(10)
 
     # Otávio, entre duas reuniões
@@ -43,13 +44,13 @@ label st_01_chegada:
     with dissolve
     "{i}Perto da janela, um homem alto, de cardigã cinza e óculos redondos, segura uma caneca esmaltada.{/i}"
     st_mentora "Esse é o Otávio, nosso CTO e cofundador. Aproveita agora, que daqui a dez minutos ele some em outra reunião."
-    st_techlead "Prazer, [player_name]. Cuido da API, da infraestrutura e de tudo que guarda dado de alguém."
+    st_techlead "Prazer. Eu cuido da API, da infraestrutura e de tudo que guarda dado de alguém."
     $ add_contact("st_techlead")
     $ add_friendship_point("st_techlead", 1)
     $ cam25_foco(0.52)
-    st_techlead "Veja bem: aqui você vai ouvir muita ideia boa. Antes de construir qualquer uma, pergunta que caminho o dado faz. Isso já evita metade dos problemas."
+    st_techlead "Veja bem, aqui você vai ouvir muita ideia boa. Antes de construir qualquer uma, pergunta que caminho o dado faz, que isso já evita metade dos problemas."
     $ cam25_sai()
-    st_techlead "Agora me dão licença. Investidor não espera, e o café esfria."
+    st_techlead "Agora me dão licença, que investidor não espera e o café esfria."
     # Tainá sai junto e já aparece à mesa: no corte ela não fica duplicada.
     hide st_techlead
     hide st_mentora
@@ -65,12 +66,12 @@ label st_01_chegada:
     "{i}Na ponta da mesa, três celulares de teste estão em pé num suporte, cada um de um tamanho. Atrás deles, um rapaz de moletom acena com um quarto celular na mão.{/i}"
     show st_mobile chegada at planos_posicao(right_zoom)
     with dissolve
-    st_mentora "O Davi faz o app. Na prática, é com ele que você vai parear mais."
-    st_mobile "Fala, [player_name]! Chegou na hora certa, o build acabou de passar."
+    st_mentora "E esse é o Davi, que faz o app. É com ele que você mais vai parear."
+    st_mobile "Fala! Chegou na hora certa, o build acabou de passar."
     $ add_contact("st_mobile")
     $ add_friendship_point("st_mobile", 1)
     st_mobile "Esses três são meus celulares de teste: um top de linha, um médio e um que trava se você olhar torto."
-    st_mobile "Se roda no mais barato, roda em qualquer um. É o que a maioria dos estudantes tem no bolso."
+    st_mobile "Se rodar no mais barato, roda em qualquer um. E é esse que a maioria dos estudantes tem no bolso."
     hide st_mobile
     with dissolve
 
@@ -78,11 +79,11 @@ label st_01_chegada:
     "{i}Do outro lado da mesa, uma mulher de óculos verde-água lê alguma coisa no tablet com a testa franzida.{/i}"
     show st_qualidade thinking at planos_posicao(right_zoom)
     with dissolve
-    st_mentora "E a Lorena cuida da qualidade e da pesquisa com usuários. Ela lê todas as avaliações das lojas. Todas mesmo."
-    st_qualidade "Oi, [player_name], prazer. Desculpa a cara, tô no meio de uma avaliação de uma estrela."
+    st_mentora "E a Lorena cuida da qualidade e da pesquisa com usuários. Ela lê todas as avaliações das lojas, todas mesmo!"
+    st_qualidade "Oi, prazer! Desculpa a cara, é que eu tô lendo uma avaliação de uma estrela."
     $ add_contact("st_qualidade")
     $ add_friendship_point("st_qualidade", 1)
-    st_qualidade "Primeiro eu leio, segundo eu agrupo, terceiro eu trago para a equipe. E já aviso: minha pergunta favorita é “cadê a evidência?”."
+    st_qualidade "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”."
     hide st_qualidade
     with dissolve
     $ advance_minutes(15)
@@ -90,15 +91,15 @@ label st_01_chegada:
     # O app no celular
     show st_mobile thinking at planos_posicao(right_zoom)
     with dissolve
-    st_mentora "Davi, mostra o app? Melhor que qualquer apresentação."
-    st_mobile "Bora. O GranaGo é simples: você lança um gasto, ele entra na lista do mês e o total sobe."
+    st_mentora "Davi, mostra o app? Explica melhor que qualquer apresentação."
+    st_mobile "Bora! É bem simples: você lança um gasto, ele entra na lista do mês e o total sobe."
 
-    show expression "images/artifacts/st_app_gastos.png" as st_tela_app at artefato_tela
+    show expression "images/artifacts/st_app_gastos_beta.png" as st_tela_app at artefato_tela
     with dissolve
-    "{i}Na tela da esquerda, a lista de outubro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.{/i}"
-    st_mobile "Toca no mais, digita o valor, escolhe a categoria e salva. Uns cinco segundos."
-    st_mobile "A tela da direita é um rascunho da Tainá. Ainda não existe no app. Hoje, se você lança errado, não tem como apagar."
-    st_mentora "Ainda. Guarda essa palavra."
+    "{i}Na tela da esquerda, a lista de janeiro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.{/i}"
+    st_mobile "Toca no mais, digita o valor, escolhe a categoria e salva. Dá uns cinco segundos."
+    st_mobile "Essa tela da direita é um rascunho da Tainá, ainda não existe no app. Hoje, se você lança errado, não tem como apagar."
+    st_mentora "Ainda, hein? Guarda essa palavra."
     hide st_tela_app
     with dissolve
     $ advance_minutes(20)
@@ -107,10 +108,10 @@ label st_01_chegada:
     with None
     show st_qualidade serious at planos_posicao(center_zoom)
     with dissolve
-    st_qualidade "Agora a parte menos bonita. Separei duas avaliações reais do beta, de ontem."
-    st_qualidade "Primeira, uma estrela: “Meu total está errado. Não sei mais quanto gastei.”"
-    st_qualidade "Segunda, duas estrelas: “Lancei o almoço duas vezes e não consigo apagar.”"
-    st_qualidade "Não são casos isolados. Essas duas queixas voltam toda semana, com outras palavras."
+    st_qualidade "Agora vem a parte menos bonita. Separei duas avaliações do beta, de ontem mesmo."
+    st_qualidade "A primeira, de uma estrela: “Meu total está errado. Não sei mais quanto gastei.”"
+    st_qualidade "E a segunda, de duas estrelas: “Lancei o almoço duas vezes e não consigo apagar.”"
+    st_qualidade "E não foi só ontem. Toda semana essas duas reclamações voltam, com outras palavras."
     "{i}Você imagina a cena: alguém abre o app no fim do mês, vê um número que não bate e já não sabe se o erro é do app ou da própria conta.{/i}"
     hide st_qualidade
     hide st_mobile
@@ -119,14 +120,14 @@ label st_01_chegada:
 
     # O painel de métricas
     show st_mentora thinking at planos_posicao(left_zoom)
-    st_mentora "Me conta: você confiaria num app que erra a sua conta? Pois é. Os números dizem a mesma coisa."
+    st_mentora "Me diz, você confiaria num app que erra a sua conta? Pois é, e isso aparece nos números."
     show expression "images/artifacts/st_painel_metricas.png" as st_painel at artefato_tela
     with dissolve
-    st_mentora "Hoje são 800 estudantes no beta. A nota nas lojas está em 3,4."
-    st_mentora "E esse é o número que me tira o sono: retenção de 30 dias. De cada cem estudantes que começam, quantos ainda lançam gasto um mês depois."
-    st_mentora "Era 40%%. Agora está em 22%%."
+    st_mentora "Hoje são 800 estudantes no beta, e a nota nas lojas tá em 3,4."
+    st_mentora "E esse aqui é o número que me tira o sono: retenção de 30 dias. De cada cem estudantes que começam, quantos ainda lançam gasto um mês depois?"
+    st_mentora "Era 40%%. Agora tá em 22%%."
     "{i}A linha do gráfico desce sem pressa, mês após mês.{/i}"
-    st_mentora "Download a gente consegue com anúncio. Gente voltando a usar, só se o app ajudar de verdade."
+    st_mentora "Download a gente consegue com anúncio. Agora, pra pessoa voltar a usar, o app tem que ajudar de verdade."
     hide st_painel
     $ localidades_conteudo_mostrar("coworking", "metricas")
     with dissolve
@@ -134,8 +135,8 @@ label st_01_chegada:
 
     # O desafio das oito semanas
     show st_mentora serious at planos_posicao(left_zoom)
-    st_mentora "Agora o desafio. Daqui a oito semanas começa o semestre. Os calouros chegam, procuram um jeito de controlar a bolsa, e quem estiver nas lojas ganha essa turma."
-    st_mentora "A gente precisa publicar a versão 1.0 antes disso. E, na mesma semana, o Vinícius, nosso CEO, apresenta a GranaGo no demo day da Aceleradora Maré, para investidores."
+    st_mentora "E agora o desafio. Daqui a oito semanas começa o semestre, os calouros chegam procurando um jeito de controlar a bolsa, e quem estiver nas lojas ganha essa turma."
+    st_mentora "A versão 1.0 tem que sair antes disso. E na mesma semana o Vinícius, que é o nosso CEO, apresenta a GranaGo pros investidores, no demo day da Aceleradora Maré."
     show st_mobile neutral at planos_posicao(right_zoom)
     with dissolve
     st_mobile "Oito semanas, sete pessoas e um celular que trava. Tranquilo."
@@ -145,11 +146,11 @@ label st_01_chegada:
     $ advance_minutes(20)
 
     menu (tipo="conversa"):
-        st_mentora "E você, [player_name]? O que mais chamou sua atenção até agora?"
+        st_mentora "E você? O que mais te chamou a atenção até agora?"
         "As avaliações dos estudantes. Quero entender o que está dando errado.":
             $ add_friendship_point("st_mentora", 1)
-            st_mentora "Começou pelo lugar certo."
-            st_mentora "Cada avaliação daquelas é uma pessoa que tentou fazer alguma coisa e não conseguiu. Nosso trabalho é descobrir o quê."
+            st_mentora "Boa, eu também começaria por aí."
+            st_mentora "Cada avaliação dessas é de uma pessoa que tentou fazer alguma coisa e não conseguiu. A gente precisa descobrir o quê."
         "O app em si. Quero ver como ele é construído.":
             $ add_friendship_point("st_mobile", 1)
             show st_mobile thinking at planos_posicao(right_zoom)
@@ -161,21 +162,21 @@ label st_01_chegada:
             show st_techlead neutral at planos_posicao(center_zoom)
             with dissolve
             "{i}Otávio, que voltava para encher a caneca entre uma reunião e outra, responde antes da Tainá.{/i}"
-            st_techlead "Fazendo menos coisas, mas direito."
-            st_techlead "Em 2009 eu tentei fazer tudo ao mesmo tempo e derrubei um banco de dados numa sexta. Desde então, escolho."
+            st_techlead "Fazendo menos coisa, mas fazendo direito."
+            st_techlead "Em 2009 eu quis fazer tudo ao mesmo tempo e derrubei um banco de dados, numa sexta-feira. De lá pra cá, eu escolho."
             hide st_techlead
             with dissolve
     $ advance_minutes(15)
 
     # Repositório e beta no celular
     show st_mobile neutral at planos_posicao(right_zoom)
-    st_mobile "Já te mandei o convite do repositório. E instala o beta no seu celular. Melhor teste que existe é usar no dia a dia."
+    st_mobile "Já te mandei o convite do repositório. E instala o beta no seu celular, que o melhor teste é usar no dia a dia."
     "{i}Você aceita o convite, baixa o beta e lança seu primeiro gasto no GranaGo: o café da padaria, R$ 5.{/i}"
     "{i}Aparece na lista. O total marca R$ 5,00. Por enquanto, tudo certo.{/i}"
-    st_mentora "Lança tudo que gastar essa semana. E se algo estranho acontecer, anota: hora, lugar e o que você fez. Isso vale ouro."
-    st_mentora "Quarta tem reunião com o time inteiro. Até lá, explora o app e lê as avaliações com a Lorena."
+    st_mentora "Lança tudo que você gastar essa semana. E se acontecer alguma coisa estranha, anota a hora, o lugar e o que você fez. Isso ajuda demais."
+    st_mentora "Na quarta tem reunião com todo mundo. Até lá, mexe no app e lê as avaliações com a Lorena."
     $ advance_minutes(25)
-    st_mentora "E dá uma volta antes de sentar. A parede de vidro é o nosso mural de pedidos, e os celulares do Davi não mordem."
+    st_mentora "E dá uma volta antes de sentar. Aquela parede de vidro é o nosso mural de pedidos, e os celulares do Davi não mordem."
 
     # A volta pela sala é no plano aberto, e a cena termina nele.
     # Olhar é opcional e não muda progresso. O botão "Consultar" do painel volta depois.
@@ -189,7 +190,7 @@ label st_01_chegada:
     if cena_olhar_feito("startup_coworking", "tocar"):
         show st_mobile thinking at planos_posicao(right_zoom)
         with dissolve
-        st_mobile "Sentiu o atraso no mais velho? Se fica bom nele, fica bom em qualquer um."
+        st_mobile "Sentiu como o mais velho demora? É por isso que eu sempre testo nele."
         hide st_mobile
         with dissolve
     if cena_olhar_visto("startup_coworking", "parede"):

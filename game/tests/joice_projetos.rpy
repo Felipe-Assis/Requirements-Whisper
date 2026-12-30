@@ -58,7 +58,7 @@ testsuite joice_projetos:
         assert eval plano_nome() == "startup_coworking_chegada"
         click expression rw_jp_ajuda
         # Os três caminhos chegam ao mesmo achado.
-        advance until eval "quem não acha a categoria" in (_last_say_what or "")
+        advance until eval "Quem não acha a categoria" in (_last_say_what or "")
         advance until "Depois da visita."
         assert eval joice_projetos == {"startup": {"conta": rw_jp_v1, "apoio": rw_jp_v2}}
         assert eval rw_jp_avaliacao() == rw_jp["antes"] and not cam_ativo
@@ -105,7 +105,7 @@ testsuite joice_projetos:
         assert eval not joice_projeto_pode("startup")
 
     testcase salvar_carregar_e_desfazer:
-        parameter caso = [("startup", "Combinar com ela", "Onde mora o zíper", "startup_coworking_chegada", "st_mobile"),
+        parameter caso = [("startup", "Combinar com ela", "Onde é que mora o zíper", "startup_coworking_chegada", "st_mobile"),
                           ("saude", "Juntar os dois", "E o Seu Jó", "cafe_esquina_exterior_dia", "developer_test"),
                           ("corporativo", "Descer para um", "Uma vez foi na escada", "cafe_torre_terreo_noite", "co_solicitante")]
         $ rw_jp = {"rota": caso[0]}

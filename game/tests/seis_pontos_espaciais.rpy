@@ -160,7 +160,7 @@ testsuite seis_pontos_espaciais:
         advance until "agora vazia"
         pause 5
         screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/almoco_farofa_fora_%s.png" % maior
-        advance until "Tração, ele disse"
+        advance until "Tração, ele diz"
         screenshot "X:/dev-tmp/requirements-whisper/espaciais-seis/almoco_conversa_%s.png" % maior
         run Function(renpy.scene)
         run Function(renpy.show, "bg copa_casarao_tarde")

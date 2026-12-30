@@ -88,7 +88,8 @@ testsuite interface:
         click id "pref_texto_instantaneo"
         assert eval _preferences.text_cps == 0
         run SetField(_preferences, "transitions", 2)
-        click id "pref_sem_transicoes"
+        click id "pref_pagina_imagem"
+        click id "pref_transicoes_nao"
         assert eval _preferences.transitions == 0
         keysym "K_ESCAPE"
         pause 0.2

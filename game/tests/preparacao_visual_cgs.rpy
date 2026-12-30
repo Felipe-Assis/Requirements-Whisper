@@ -214,7 +214,7 @@ testsuite preparacao_visual_cgs:
         pause 0.3
         screenshot rw_insp.cap("pingo_antes_do_passeio", maior)
         click "Caminhar junto, deixando Bento segurar a guia"
-        advance until "Toda vez que a gente passa por aqui, ele para pra cheirar esse mesmo canto."
+        advance until "É sempre assim. Passou por aqui, ele para pra cheirar esse mesmo canto."
         pause 0.3
         # Na calçada, Bento, a guia e Pingo são um recorte só; não sobra outro Pingo na porta.
         assert eval renpy.showing("bg pontes_rua") and renpy.showing("favor_pessoa") and not renpy.showing("favor_animal")
@@ -235,7 +235,7 @@ testsuite preparacao_visual_cgs:
         run Jump("rw_pv_chamar")
         advance until screen "choice"
         click "Observar um pequeno trecho e voltar mais cedo"
-        advance until "Toda vez que a gente passa por aqui, ele para pra cheirar esse mesmo canto."
+        advance until "É sempre assim. Passou por aqui, ele para pra cheirar esse mesmo canto."
         assert eval favor_historia_valor("animais", "passeio") == "curto" and renpy.showing("bg pontes_rua") and not renpy.showing("favor_animal")
         advance until "Fim da cena de teste."
         assert eval not renpy.showing("favor_animal")
@@ -312,7 +312,7 @@ testsuite preparacao_visual_cgs:
             run Jump("rw_pv_chamar")
             advance until screen "choice"
             click id "choice_opcao_0"
-            advance until "Passei a semana tirando excesso e vim vestida de sobra."
+            advance until "Passei a semana inteira tirando excesso e olha eu aqui, vestida de sobra!"
             pause 0.3
             assert eval FAVORES_DIAG.joice == "joice passeio_neutral"
             screenshot rw_insp.cap("concurso_evento")
@@ -332,7 +332,7 @@ testsuite preparacao_visual_cgs:
         $ rw_pv_etapa = "evento"
         $ rw_pv_poi = "campus_sala"
         run Jump("rw_pv_chamar")
-        advance until "Ele recebeu decoração."
+        advance until "Olha só, decoraram o banco!"
         pause 0.3
         assert eval FAVORES_DIAG.bg == {9: "favor_praca_manha", 15: "favor_praca_tarde", 19: "favor_praca_noite"}[hora]
         assert eval favor_joice_roupa() == "campus" and campus_joice_pose("celular") == "joice celular_neutral" and renpy.showing("joice")

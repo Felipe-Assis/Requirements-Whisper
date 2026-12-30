@@ -17,7 +17,7 @@ label rw_vida_cinema:
 label rw_vida_festa:
     scene bg escritorio_interior_festa
     show developer_security serious at center_zoom
-    developer_security "Pessoal, por que está tudo tão quieto por aqui...?"
+    developer_security "Pessoal? Por que tá tudo tão quieto aqui...?"
     $ cg_mostrar("s4")
     "Surpresa em enquadramento complementar."
     $ cg_retirar()
@@ -124,7 +124,7 @@ testsuite cenarios_vida:
     testcase festa_antes_cg_e_retorno:
         $ persistent.texto_maior = True
         run Jump("rw_vida_festa")
-        advance until "Pessoal, por que"
+        advance until "Pessoal? Por que"
         screenshot rw_insp.cap("festa_antes_s4")
         advance until "Surpresa em enquadramento"
         assert eval cg_ativa == "s4"

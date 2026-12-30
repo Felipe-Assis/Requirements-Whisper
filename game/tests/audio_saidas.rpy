@@ -67,7 +67,7 @@ testsuite audio_saidas:
 
     testcase botoes_das_preferencias:
         parameter canal = ["voice", "sound"]
-        run ShowMenu("preferences")
+        run ShowMenu("preferences", pagina="som")
         pause until screen "preferences"
         $ rw_amostra = config.sample_voice if canal == "voice" else config.sample_sound
         assert eval rw_amostra and renpy.loadable(rw_amostra)
@@ -91,7 +91,7 @@ testsuite audio_saidas:
             $ interior, exterior = "escritorio_medica", "fachada_instituto_tarde"
             $ antes, depois, trilha, trilha_rua = "ambulatorio", "campus", "emily_calma", "saude_escuta"
         else:
-            $ cena, fala, rw_teste_chegada = "co_18_implantacao_avaliacao", "E a carga do histórico já", "Seis da tarde"
+            $ cena, fala, rw_teste_chegada = "co_18_implantacao_avaliacao", "E a carga do histórico já", "Já passa das sete"
             $ interior, exterior = "central_atendimento_tarde", "torre_vertice_exterior_noite"
             $ antes, depois, trilha, trilha_rua = "corporativo", "cidade_noite", "epilogo_reflexivo", "epilogo_reflexivo"
         run Function(renpy.show, "bg " + interior)

@@ -458,3 +458,55 @@ Respostas à página [para-aprovar-2.html](para-aprovar-2.html):
 > - Em qual suspiro dá para ouvir chiado?: sem resposta. Da pra ouvir um chiado bem leve mas nao é problema
 
 **Como a coordenação leu.** Sombra forte onde o sol ou o poste marcam o chão, suave onde a luz se espalha. Vale para todas as cenas em que os pés aparecem. Objetos pequenos nas quatro cenas e em outras parecidas, com a mesma medida: um detalhe por cena, só enquanto a câmera anda. Os cinco suspiros entram como estão.
+
+## Consistência, 30/12/2026
+
+“Sim, muito importante ter validacoes de consistencia, cenarios, personagens, UI, etc”. Virou etapa obrigatória do fim de cada onda: [conferência de consistência](achados/implementacao/consistencia.md).
+
+## Guia visual, 30/12/2026
+
+“O Guia visual ainda vai ser atualizado no final, certo? Vi que faltam as atualziacoes do smartphone, notebook, etc. Coisas q vc ainda esta fazendo. Deixe agendado”. Lista e datas por onda em [guia-visual.md](achados/implementacao/guia-visual.md).
+
+## Fonte do jogo, 30/12/2026
+
+“E acho que mais uma coisa que precisa ser revista é a fonte padrão utilizada ao longo do jogo, voce pode debater com os agentes e personas e sugerir algumas ideias e montar um html para eu aprovar”.
+
+**Como a coordenação leu.** Estudo com telas reais: a fonte atual e quatro conjuntos, avaliados às cegas pelas personas e por outro modelo. Nada muda no jogo antes do voto. A letra do nome dos lugares (M09) continua como está e serve de referência.
+
+## Conversa do celular e carinhas, 30/12/2026
+
+O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Chat nao seria refeita de acordo com os planos (junto com a evolucao do smartphone, etc)? E os Emojis antigos de carinhas nao seriam substituidos? Pode aproveitar e mostrar novamente os novos emojis/icones”.
+
+**Resposta.** Os dois continuam no plano (C02 e P05) e já estão feitos em frentes separadas. [Página com a conversa nova e os nove sinais em cena](conversa-e-sinais.html). A tela antiga e as carinhas saem do jogo quando essas frentes forem juntadas.
+
+## Sinais novos e lugar de cada um, 30/12/2026
+
+“Uma nova ideia de expressao é um coracao partido (💔), um brilho (✨), 💪 (pode deixar, confiança), 🙏 (rezando, alivio, agradecendo), 💤 (cansado ou com preguiça). Pode usar sua criatividade para elaborar outros tambem.” Pediu também um ícone de zangado ou irritado, o sinal pequeno por cima da foto nas conversas do celular, a nuvem com as bolinhas apontando para a cabeça, menos distância e um lugar próprio para cada tipo. Os emojis dentro das mensagens são outra coisa: “é livre de acordo com a personalidade de cada um”.
+
+**Como a coordenação leu.** São doze sinais: os seis pedidos e seis extras (bufando, suspiro, nota musical, nuvenzinha de chuva, foguinho e confete). Entram sem nova votação e aparecem numa página para ele ver. [Pedido completo](achados/implementacao/pedidos/1f-novos-sinais.md).
+
+**Movimento, no mesmo dia.** “Em particular, nas cenas os emotes podem ate ser animados (por exemplo, girando, pulsando, etc). Veja se faz sentido”. Faz: cada sinal ganha um gesto curto, uma vez só, e fica parado com o movimento desligado e no celular. Detalhes no mesmo pedido.
+
+**Aprovados em 30/12/2026.** Depois de ver [os 21 sinais em movimento](sinais-em-movimento.html): “Eu gostei muito dos sinais, aprovados, pode seguir com a orquestração”. Vale para desenhos, gestos e lugares. A junção não muda isso; qualquer troca de desenho volta a ele.
+
+**Voto, 30/12/2026.** Depois de ver a [página da letra](letra-do-jogo.html): “Eu gostei da fonte (A), mas acredito que dentro da mensagem no smartphone e notebook, poderia ter outra fonte para diferenciar e ser mais imersivo. faz sentido?”.
+
+**Como a coordenação leu.** A opção A (Atkinson Hyperlegible Next) vale para o jogo. Dentro da tela do celular e do notebook entra outra letra, a do aparelho. Fala, narração, escolhas, Preferências, Salvar, HUD e joguinhos ficam na A. Comparação nas telas novas antes de escolher a letra dos aparelhos; ele vê e decide.
+
+## Caixa de fala transparente, 30/12/2026
+
+“Uma outra coisa quie percebi é que muitas vezes a caixa de dialogo pode cobrir muito da tela, poderia ter uma opcao nas configuracoes para poder deixar transparente a caixa e exibir apenas o texto (mas por padrao vai a caixa de dialogo). E talvez tenha q ajustar a borda ou sobmreamento da letra para ela ficar legivel direto no cenario. Ataque isso em paralelo”.
+
+**Como a coordenação leu.** Uma escolha nas Preferências, com a caixa de hoje como padrão. A letra ganha contorno e sombra só no modo sem caixa. Conferir também o que a caixa escondia na parte de baixo das cenas (T07).
+
+## Cuidado com versão antiga, 30/12/2026
+
+“Estou percebendo durante as sessoes que estao jogando, que tem algumas coisas aparecendo e q ja corrigimos teoricamente (exemplo o rosto como emoji no lugar dos sinais […]). Ou telas antigas do chat, etc. Cuidado para nao pegar uma versao antiga como base para montar o worktree e gerar desvios ou regressoes”.
+
+**Resposta.** Conferidas as 14 frentes: nenhuma junção devolveria arquivo do jogo à versão antiga. O antigo aparece nos testes porque os sinais e a conversa nova ainda não estão na main. Papo e sinais passam à frente na fila de junção.
+
+## Letra do celular, do notebook e do SGC, 30/12/2026
+
+“Vou com sua sugestao. Aparelhos: 1. Sigo sua sugestao para o SGC”.
+
+Fica a opção 1 dentro do celular e do notebook, a letra larga de hoje no SGC e a letra A nas bancadas, como a página propunha.

@@ -3,8 +3,8 @@
 # game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:15
 translate english scene_7_avaliacao_requisitos_8238bb80:
 
-    # developer_quality "Trouxe café pra todos? (sorri) Porque vamos precisar de energia para revisar esse material!"
-    developer_quality "Trouxe café pra todos? (sorri) Porque vamos precisar de energia para revisar esse material!"
+    # developer_quality "Trouxe café pra todo mundo? (sorri) Porque revisar isso tudo vai dar trabalho!"
+    developer_quality "Trouxe café pra todo mundo? (sorri) Porque revisar isso tudo vai dar trabalho!"
 
 # game/story/act2_levantamento/scene_7_avaliacao_requisitos.rpy:24
 translate english scene_7_avaliacao_requisitos_7812fad8:

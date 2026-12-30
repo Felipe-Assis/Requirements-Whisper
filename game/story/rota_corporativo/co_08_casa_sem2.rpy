@@ -6,7 +6,7 @@
 label co_08_casa_sem2:
     $ set_available('all')
     if im_retorno_apresentado(2):
-        $ time_at_least(19, 0)
+        $ time_at_least(19, 10)
         play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
         with (fade if im_animacoes_ligadas() else None)
@@ -52,7 +52,7 @@ label co_08_casa_sem2:
     with dissolve
     co_dev "(mensagem) Olha o que eu fiz kkk"
     "{i}É uma foto do comentário \"NAO MEXER - JT 2010\", agora dentro de uma moldura dourada desenhada, com uma plaquinha embaixo: \"Patrimônio tombado\".{/i}"
-    co_dev "(mensagem) Já mandei imprimir. Segunda vai para a parede do lado do calendário da [NOME_CO_QUALIDADE]."
+    co_dev "(mensagem) Já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]."
 
     menu (tipo="conversa"):
         "Como você responde ao [NOME_CO_DEV]?"
@@ -95,12 +95,15 @@ label co_08_casa_sem2:
     $ set_time(22, 0)
 
     scene black
+    show ultima_imagem co_2
     with fade
 
     window hide
     pause 1.0
     window show
 
-    "Fim da Semana 2\n\nAprendizado: antes de perguntar o que querem, pergunte o que aconteceu."
+    "Fim da Semana 2\n\nO [NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como."
+    hide ultima_imagem
+    with dissolve
 
     return

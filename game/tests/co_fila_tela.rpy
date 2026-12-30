@@ -95,7 +95,7 @@ testsuite co_fila_tela:
         click id "co_fila_antes_1"
         pause until eval renpy.get_screen("co_fila_tela").scope["ordem"] == rw_co_fila.ids("prazo")
         click id "co_fila_ficar"
-        advance until "Mudou o desempate."
+        advance until "só mudou o desempate."
         advance until screen "choice"
         click id "choice_opcao_2"
         advance until "Fim do teste da TV."

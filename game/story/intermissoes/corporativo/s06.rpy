@@ -15,13 +15,13 @@ label im_corporativo_abertura_6:
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem."
+        co_mentora "Vamos sentar? Depois da quinta que a gente teve, eu também estou precisando."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
         show co_mentora neutral at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo."
+        co_mentora "Você passou a semana na frente da tela. O tempo hoje é curto, mas dá para esticar as pernas."
         hide co_mentora
         with dissolve
     return
@@ -36,20 +36,20 @@ label im_corporativo_s6_conversar_co_dev:
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
     with dissolve
     $ corp_foco(0.62, 1.14)
-    co_dev "Bora, senta! Estou montando o teste de carga. Mil e quinhentos usuários de mentira acessando a consulta ao mesmo tempo."
+    co_dev "Bora, senta! Tô montando o teste de carga: mil e quinhentos usuários de mentira abrindo a consulta ao mesmo tempo."
     $ cam25_sai(1.6)
-    co_dev "Roda de madrugada, semana que vem. Se rodar no horário do expediente, a [NOME_CO_SUPERVISORA] me demite antes da [NOME_CO_QUALIDADE]."
+    co_dev "Ele roda semana que vem, de madrugada. Se eu rodar no expediente, a [NOME_CO_SUPERVISORA] me demite antes da [NOME_CO_QUALIDADE]."
     show co_dev mesa_thinking at corp_mesa(1215, 225, 0.33)
     if co_ok_review:
-        co_dev "E valeu de novo pela revisão de segunda. Eu tinha trancado a porta da frente e deixado a dos fundos aberta."
-        co_dev "Se você não pega, a integração do SGC ia mandar chamado sem descrição direto para o Compasso. Na frente do CAB."
+        co_dev "E valeu de novo pela revisão de segunda! Eu tinha trancado a porta da frente e deixado a dos fundos aberta."
+        co_dev "Se você não pega, a integração do SGC ia mandar chamado sem descrição direto pro Compasso. Imagina isso na frente do CAB!"
     else:
-        co_dev "Sobre segunda: a gente chegou lá junto, e foi isso que importou. Eu também não vi a API na primeira olhada."
-        co_dev "Revisão é isso. Dois olhando, um pergunta, o outro descobre."
+        co_dev "E segunda, hein? A gente demorou, mas chegou lá junto. Eu também não vi a API na primeira olhada."
+        co_dev "Ainda bem que tinha mais gente olhando. Um pergunta e o outro descobre."
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
-    co_dev "Agora toda regra nova eu escrevo duas vezes: na tela e no servidor. Com teste nas duas."
+    co_dev "Agora toda regra nova eu ponho nos dois lugares, na tela e no servidor, e com teste nos dois."
     $ corp_foco("co_dev", 1.20, t=1.8)
-    co_dev "Botão desabilitado é só a porta da frente. Agora eu tranco as duas."
+    co_dev "Porque botão desabilitado só tranca a porta da frente, e alguém sempre tenta a dos fundos."
     call im_corporativo_s6_explica_a_linha from _im_corporativo_s6_explica_a_linha
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
@@ -63,29 +63,29 @@ label im_corporativo_s6_ajudar_co_dev:
     show co_dev mesa_thinking at corp_mesa(1000, 230, 0.44)
     with dissolve
     $ corp_foco(0.52, 1.16)
-    co_dev "Me ajuda numa coisa chata? A configuração da integração para os testes de segunda. Sozinho eu esqueço metade."
-    co_dev "A credencial nova do Compasso já está no cofre de segredos da homologação. Ninguém vê a senha. Nem eu."
-    co_dev "Falta conferir se o build pega tudo do lugar certo. Você lê, eu explico."
+    co_dev "Me ajuda numa coisa chata? Tenho que conferir a configuração da integração pros testes de segunda, e sozinho eu esqueço metade."
+    co_dev "A credencial nova do Compasso já tá no cofre de segredos da homologação. Ninguém vê a senha, nem eu."
+    co_dev "Falta ver se o build tá pegando tudo do lugar certo. Você lê e eu explico."
     "{i}Vocês abrem o script de build da integração. Você lê em voz alta, linha por linha: compila, roda os testes, copia os arquivos, carrega a configuração do Compasso.{/i}"
     "{i}Mais abaixo, uma linha carrega outro arquivo: config/sgc-integracao.properties. Do lado, um comentário antigo.{/i}"
     "{i}\"senha provisória - 2012\".{/i}"
-    co_dev "Peraí. Lê de novo."
+    co_dev "Peraí, peraí. Lê de novo."
     "{i}Você lê de novo. [NOME_CO_DEV] tira os fones do pescoço e coloca na mesa.{/i}"
     $ corp_foco(0.30, 1.16, t=3.2, desfoque=0)
-    co_dev "Esse arquivo é do usuário de serviço do SGC. Sempre esteve aí. Eu nunca abri. Nunca precisei."
-    co_dev "Provisória de 2012. Provisória há mais tempo do que eu tenho de carteira assinada."
+    co_dev "Esse arquivo é do usuário de serviço do SGC. Sempre ficou aí, eu é que nunca abri. Nunca precisei."
+    co_dev "Provisória de 2012! Ela é provisória há mais tempo do que eu tenho de carteira assinada."
     "{i}A mão dele vai até o arquivo na árvore de pastas e para no meio do caminho.{/i}"
     "{i}Você sugere não abrir agora e registrar já: o que viram, onde está e quem precisa saber.{/i}"
     show co_dev mesa_neutral at corp_mesa(1000, 230, 0.44)
-    co_dev "É. Se eu abro, vira \"o [NOME_CO_DEV] viu a senha\". Se eu registro, vira trabalho da equipe."
+    co_dev "É, tem razão. Se eu abrir, a história vira \"o [NOME_CO_DEV] viu a senha\". Se eu registrar, vira trabalho da equipe."
     "{i}Ele abre um registro novo: \"Verificar segredo em arquivo da integração\". Escreve o caminho do arquivo, a linha do script e o comentário, sem copiar mais nada.{/i}"
     "{i}Marca para segunda de manhã, com a [NOME_CO_QUALIDADE]. Você confere o texto e acrescenta a hora em que viram.{/i}"
     $ corp_foco("co_dev", 1.20, t=2.0)
-    co_dev "Não abre, não copia, não manda print. Segunda, com testemunha e com a [NOME_CO_QUALIDADE]."
+    co_dev "Então ninguém abre, ninguém copia e ninguém manda print. Segunda a gente vê isso com a [NOME_CO_QUALIDADE] de testemunha."
     if energia_cansaco():
-        co_dev "E vai descansar um pouco depois disso. Achado bom com sono vira print no grupo errado. Já vi acontecer."
+        co_dev "E depois disso vai descansar. Com sono, a pessoa acha uma coisa dessas e manda print no grupo errado. Já vi acontecer."
     else:
-        co_dev "Agora volta comigo para o resto do script. Se tinha um, pode ter dois."
+        co_dev "Agora bora ler o resto do script, porque se tinha um, pode ter dois."
     "{i}Vocês leem o resto até o fim. Nenhum outro comentário com senha. O registro fica aberto, com os dois nomes.{/i}"
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
@@ -99,16 +99,16 @@ label im_corporativo_s6_conversar_co_mentora:
     show co_mentora neutral at corp_pos(1010, 0.62)
     with dissolve
     $ corp_foco(0.52, 1.12)
-    co_mentora "O [NOME_CO_LEGADO] me contou da revisão de segunda. Dois comentários, um causo e nenhuma nota. Ele revisa assim desde 2008."
-    co_mentora "E você? Como foi estar do outro lado, recebendo?"
+    co_mentora "O [NOME_CO_LEGADO] me contou da revisão de segunda: dois comentários, um causo e nenhuma nota. Ele revisa assim desde 2008."
+    co_mentora "E para você, como foi receber a revisão?"
     "{i}Você conta que o comentário do nome do teste pareceu pequeno, até ouvir o motivo.{/i}"
     show co_mentora thinking at corp_pos(1010, 0.62)
     $ corp_foco("co_mentora", 1.20, t=2.4, desfoque=4.0)
-    co_mentora "Nome de teste é carta para alguém que você nunca vai conhecer. Ele sabe disso melhor que ninguém."
-    co_mentora "Semana que vem a [NOME_CO_QUALIDADE] traz o plano de testes. Não vou dizer o que tem nele."
-    co_mentora "Leva as perguntas que você já tem. Aí dá pra começar por elas."
+    co_mentora "É que quem for ler esse nome daqui a uns anos não vai ter para quem perguntar. Ele sabe bem como é isso."
+    co_mentora "Semana que vem a [NOME_CO_QUALIDADE] traz o plano de testes. O que tem nele eu não vou contar."
+    co_mentora "Leva as perguntas que você já tem, que a gente começa por elas."
     show co_mentora neutral at corp_pos(1010, 0.62)
-    co_mentora "Revisão boa é a que você agradece e corrige. Vale para quem recebe e para quem faz."
+    co_mentora "E não se chateia com comentário, agradece e corrige. Vale para quem revisa também."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -122,15 +122,15 @@ label im_corporativo_s6_conversar_co_supervisora:
     show co_supervisora neutral at corp_pos(1110, 0.56)
     with dissolve
     $ corp_foco(0.56, 1.14)
-    co_supervisora "Aprovados. Os três modelos. A equipe votou ontem, e a Neusa ganhou: ficou a versão dela."
+    co_supervisora "Aprovados, os três modelos! A equipe votou ontem e a Neusa ganhou, ficou a versão dela."
     show co_supervisora thinking at corp_pos(1110, 0.56)
     $ cam25_sai(1.6)
-    co_supervisora "Agora a minha pergunta. Quanto o Compasso vai somar no meu TMA? E não me responde \"pouco\"."
+    co_supervisora "Agora quem pergunta sou eu: quanto o Compasso vai somar no meu TMA? E não me responde \"pouco\"."
     "{i}Você explica o que sabe: com modelo pronto, a descrição deve levar segundos, não minutos. O número de verdade vem do teste de aceitação.{/i}"
-    co_supervisora "Semana passada a Neusa fez em vinte e poucos segundos. Vinte segundos eu aguento. Mas eu quero ver com a fila cheia, não com o andar vazio."
+    co_supervisora "Semana passada a Neusa chegou a vinte e três segundos, e isso eu aguento. Mas quero ver no pico das nove, com a fila cheia."
     show co_supervisora neutral at corp_pos(1110, 0.56)
     $ corp_foco("co_supervisora", 1.20, t=1.8)
-    co_supervisora "Seis e quarenta hoje. Se virar sete, eu quero saber por quê antes da diretoria."
+    co_supervisora "Hoje eu tô em seis e quarenta. Se virar sete, quero saber por quê antes da diretoria."
     hide co_supervisora
     with dissolve
     $ cam25_sai()
@@ -145,23 +145,23 @@ label im_corporativo_s6_observar_central:
     show co_supervisora serious at corp_pos(1070, 0.60) behind co_paulo
     with dissolve
     $ corp_foco(0.50, 1.12)
-    co_supervisora "Senta aí e escuta. Hoje é dia de VPN caindo."
+    co_supervisora "Senta aí e escuta, que hoje é dia de VPN caindo."
     "{i}O Paulo atende. Técnico de campo, sem VPN. Ele pede para reiniciar o notebook, conferir o cabo, tentar de novo. Conectou. Chamado resolvido.{/i}"
     "{i}Toca de novo. Outro técnico, mesma coisa. Mesmo roteiro. Conectou.{/i}"
     "{i}Na quarta ligação, o Paulo já fala o roteiro antes de a pessoa terminar de explicar.{/i}"
     co_supervisora "Paulo, quantos?"
     "{i}Ele mostra o post-it colado no monitor: onze risquinhos.{/i}"
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
-    co_supervisora "Onze desde o almoço. Todo mundo voltou a funcionar. E ninguém sabe por que caiu."
+    co_supervisora "Onze desde o almoço! Todo mundo voltou a funcionar, e ninguém sabe por que caiu."
     "{i}Você lembra da apostila de ITIL. Cada queda da VPN é um incidente. O trabalho da central é fazer o acesso voltar.{/i}"
     "{i}Você olha os onze riscos no post-it. Será que a VPN caiu pelo mesmo motivo nas onze vezes?{/i}"
     show co_supervisora thinking at corp_pos(1070, 0.60) behind co_paulo
-    co_supervisora "Minha equipe faz voltar. Isso a gente sabe fazer de olho fechado."
-    co_supervisora "Descobrir por que cai não é com a central. Eu abro o problema e mando para a infraestrutura, com os onze números."
+    co_supervisora "Fazer voltar, a minha equipe faz até de olho fechado."
+    co_supervisora "Descobrir por que cai já não é com a central. Eu abro o problema e mando pra infraestrutura, com os onze números."
     "{i}Ela digita rápido. No campo de descrição, cola a lista de chamados e escreve: \"VPN cai às sextas à tarde. Onze casos. Mesmo sintoma.\"{/i}"
     show co_supervisora neutral at corp_pos(1070, 0.60) behind co_paulo
     $ corp_foco("co_supervisora", 1.16, t=2.0)
-    co_supervisora "Hoje a gente resolve o que está dando problema. Segunda a gente vê como começou."
+    co_supervisora "Hoje a gente atende o que aparecer. Segunda, com a infraestrutura, a gente vê de onde isso vem."
     hide co_supervisora
     with dissolve
     $ cam25_sai()
@@ -178,21 +178,21 @@ label im_corporativo_s6_conversar_co_solicitante:
     show co_solicitante neutral at corp_pos(1100, 0.56)
     with dissolve
     $ corp_foco(0.56, 1.12)
-    co_solicitante "Fala! Passei na diretoria e me disseram que o Compasso já roda na homologação. Quero testar."
+    co_solicitante "Fala! Passei na diretoria e me disseram que o Compasso já tá rodando na homologação. Eu quero testar!"
     "{i}Você explica que o teste de aceitação da semana que vem é com a central: são os atendentes que vão escrever as descrições.{/i}"
     show co_solicitante thinking at corp_pos(1100, 0.56)
     if co_negociacao_opcao == "investigar_agora":
         co_solicitante "E o meu pessoal? O piloto entra na janela, né?"
         "{i}Você confirma: a equipe dele entra no piloto na janela da semana 8, junto com a central.{/i}"
-        co_solicitante "Então eu separo o Wellington e mais dois. Gente que reclama com educação. É raro."
+        co_solicitante "Então eu separo o Wellington e mais dois. É gente que reclama com educação, coisa rara."
     else:
         co_solicitante "E o meu pessoal? Também vê a consulta depois da janela, né?"
         "{i}Você confirma: depois da janela, a consulta vale para todo mundo, campo incluído. O aviso por WhatsApp é que fica para a próxima rodada.{/i}"
-        co_solicitante "Tá bom. Já aviso o Wellington. Mas sem ficar dando F5 no sábado de madrugada."
+        co_solicitante "Tá bom, já vou avisar o Wellington. E vou falar pra ele não ficar dando F5 no sábado de madrugada."
     show co_solicitante neutral at corp_pos(1100, 0.56)
     $ corp_foco("co_solicitante", 1.20, t=2.4, desfoque=4.0)
-    co_solicitante "Sabe o que eu falo para eles? Que agora vai ter que ter descrição. E que isso é bom para nós."
-    co_solicitante "Três linhas de solução valem mais que três ligações. Isso eu já ensinei lá no campo."
+    co_solicitante "Sabe o que eu falo pra eles? Que agora o chamado vai ter que ter descrição, e que isso é bom pra gente."
+    co_solicitante "Se tiver três linhas de solução escritas, ninguém precisa ligar três vezes. Isso eu já ensinei lá no campo."
     hide co_solicitante
     with dissolve
     $ cam25_sai()
@@ -208,22 +208,22 @@ label im_corporativo_s6_conversar_co_legado:
     show co_legado neutral at corp_pos(800, 0.62)
     with dissolve
     $ corp_foco(0.44, 1.12)
-    co_legado "Achei. A reclamação da supervisora de Manaus. Ela circulou o número e mandou por malote."
-    co_legado "Esse tempo todo a gente desconfiando. Bastou um teste com nome decente."
+    co_legado "Achei! É a reclamação da supervisora de Manaus. Primeiro ela ligou, depois circulou o número e mandou por malote."
+    co_legado "A gente desconfiando esse tempo todo, e bastou um teste com nome decente."
     show co_legado thinking at corp_pos(800, 0.62)
-    co_legado "E por falar em nome decente. Trocou o nome do teste_fechamento_2?"
+    co_legado "E por falar em nome decente, você trocou o nome do teste_fechamento_2?"
     $ cam25_sai()
     menu (tipo="conversa"):
         "\"Troquei. Agora o nome diz o comportamento: resolver sem descrição mantém Em atendimento.\"":
             show co_legado neutral at corp_pos(800, 0.62)
-            co_legado "Agora sim. Daqui a cinco anos, alguém vê isso falhar e sabe o que quebrou. Sem me ligar."
+            co_legado "Agora sim! Daqui a cinco anos alguém vê isso falhar e já sabe o que quebrou, sem precisar me ligar."
         "\"Segunda eu confiro. Se ainda estiver com aquele número, eu troco.\"":
-            co_legado "Faz. Teste com nome de número é bilhete sem remetente."
-            co_legado "Segunda eu pergunto de novo. Sou velho, mas não esqueço."
+            co_legado "Faz isso. Daqui a um ano ninguém mais vai saber o que era esse dois."
+            co_legado "E segunda eu pergunto de novo. Estou velho, mas não esqueço."
     if "co_p_norte" in pistas_usadas:
-        co_legado "Abri o registro do problema e anexei o teste que mostra o erro e a reclamação de 2015. Agora dá pra ver desde quando o fuso do Norte dá problema e quem cuida disso."
+        co_legado "Abri o registro do problema e anexei o teste que mostra o erro, junto com a reclamação de 2015. Agora dá para ver desde quando o fuso do Norte dá problema e quem cuida disso."
     else:
-        co_legado "Abri o registro do problema com o teste que mostra o erro. Vou anexar esta folha de 2015. Assim dá pra ver o histórico do fuso do Norte e quem cuida disso."
+        co_legado "Abri o registro do problema com o teste que mostra o erro, e vou anexar esta folha de 2015. Assim dá para ver o histórico do fuso do Norte e quem cuida disso."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -247,17 +247,17 @@ label im_corporativo_s6_conversar_co_qualidade:
     show co_qualidade neutral at corp_pos(760, 0.56)
     with dissolve
     $ corp_foco(0.40, 1.14)
-    co_qualidade "Versão final. Seis blocos. Cada um com dono, data e evidência. Segunda eu apresento para a equipe."
+    co_qualidade "Esta é a versão final: seis blocos, cada um com dono, data e evidência. Segunda eu apresento para a equipe."
     "{i}Enquanto fala, ela alinha as canetas pela cor. Depois desalinha e alinha de novo.{/i}"
     $ cam25_sai(1.6)
     "{i}Você pergunta se ela está nervosa com o CAB da semana que vem.{/i}"
     show co_qualidade thinking at corp_pos(760, 0.56)
-    co_qualidade "Nervosa? Eu devolvo RFC dos outros toda quinta. Sou a chata do CAB, lembra?"
+    co_qualidade "Nervosa, eu? Eu devolvo RFC dos outros toda quinta. Sou a chata do CAB, lembra?"
     "{i}Ela alinha as canetas pela terceira vez.{/i}"
-    co_qualidade "É que desta vez eu assino a RFC junto. Se eu devolvo a dos outros, tenho que aguentar a pergunta chata na minha."
+    co_qualidade "É que desta vez eu assino a RFC também. Se eu faço pergunta chata para os outros, vou ter que aguentar na minha."
     show co_qualidade neutral at corp_pos(760, 0.56)
     $ corp_foco("co_qualidade", 1.20, t=1.8)
-    co_qualidade "Não estou nervosa. Estou preparada. É diferente. Registrado como ansiedade, prioridade baixa."
+    co_qualidade "Eu não estou nervosa, estou preparada. Tudo bem, vou registrar como ansiedade, prioridade baixa."
     hide co_qualidade
     with dissolve
     $ cam25_sai()
@@ -268,44 +268,44 @@ label im_corporativo_s6_ajudar_co_qualidade:
     show co_qualidade neutral at corp_pos(640, 0.66)
     with dissolve
     $ corp_foco(0.34, 1.12)
-    co_qualidade "Ensaio. Você é o CAB. Eu apresento a RFC do Compasso, você me faz as perguntas que eu não quero ouvir."
-    co_qualidade "Sem dó. Se o comitê achar um buraco que você não achou, eu volto aqui e te cobro."
+    co_qualidade "Vamos ensaiar. Você é o CAB. Eu apresento a RFC do Compasso e você faz as perguntas que eu não quero ouvir."
+    co_qualidade "E sem dó. Se o comitê achar um buraco que você não achou, eu volto aqui e cobro de você."
     "{i}Ela apresenta: o que muda, o impacto, a janela de sábado, o ensaio da carga, o plano de volta. Leva doze minutos. Você anota três perguntas.{/i}"
     $ cam25_sai()
     menu (tipo="conversa"):
         "Qual pergunta você faz primeiro?"
         "\"Quanto tempo leva para voltar, se der errado às 3h?\"":
-            co_qualidade "Boa. Tem plano de volta, mas sem tempo medido. Vou cronometrar cada volta antes da janela e mostrar o número na tela."
+            co_qualidade "Boa. A volta da carga o ensaio já mediu. A do sistema inteiro, ninguém cronometrou. Vou fazer isso antes da janela e mostrar o número na tela."
         "\"Quem decide parar a carga, e até que horas dá para tentar?\"":
-            co_qualidade "Boa. O critério está escrito, mas o nome de quem decide estava só na minha cabeça. Vou pôr no slide."
+            co_qualidade "Boa. O critério está escrito, mas quem decide estava só na minha cabeça. Vou pôr o nome no slide."
         "\"O que acontece com a central se o Compasso travar no pico das nove?\"":
-            co_qualidade "Boa. Se o Compasso travar, a central ainda atende pelo SGC. Vou abrir a apresentação com isso."
+            co_qualidade "Boa. Se o Compasso travar, a central continua atendendo pelo SGC. Vou abrir a apresentação com isso."
     show co_qualidade thinking at corp_pos(640, 0.66)
-    co_qualidade "Agora a parte de perfis. Pergunta."
+    co_qualidade "Agora a parte de perfis. Pode perguntar."
     "{i}Você pergunta como ela sabe que um atendente não consegue mexer em chamado de outro setor.{/i}"
     if not pista_tem("co_p_botao"):
-        co_qualidade "Pergunta justa. Deixa eu mostrar o risco com o sistema de hoje, que é o exemplo mais honesto que eu tenho."
+        co_qualidade "É uma pergunta justa. Deixa eu te mostrar o risco no sistema de hoje, que é o melhor exemplo que eu tenho."
         "{i}Ela entra na homologação do SGC com um usuário de teste do perfil atendente e abre um chamado da equipe de campo. O botão Reabrir não aparece.{/i}"
         "{i}Depois abre um chamado da central, copia o endereço da ação do botão e troca só o número do chamado. Cola na barra do navegador.{/i}"
         "{i}A tela pisca. O chamado da equipe de campo aparece como Reaberto.{/i}"
         show co_qualidade serious at corp_pos(640, 0.66)
         co_qualidade "Interessante."
         "{i}Ela devolve o chamado ao estado de antes e anota a hora no tablet.{/i}"
-        co_qualidade "Anota o que você viu, não o que você acha. O que achar fica para a semana de testes."
+        co_qualidade "Anota só o que você viu. O que você acha que aconteceu a gente deixa para a semana de testes."
         "{i}Você escreve cinco linhas: perfil, chamado, botão, endereço, resultado. Ela copia para a pasta da RFC.{/i}"
     else:
-        co_qualidade "Lembra do que a gente viu semana passada na homologação? Está anotado aqui, na seção de perfis. Palavra por palavra."
+        co_qualidade "Lembra do que a gente viu na homologação semana passada? Está aqui, na seção de perfis, palavra por palavra."
         "{i}Vocês leem juntos a seção. Ela mudou desde a semana passada: tem um parágrafo novo, com o que foi visto e a data.{/i}"
-        co_qualidade "Por causa daquela tarde, a seção ganhou uma linha: os testes de perfil vão ser planejados com o que vimos no SGC aberto do lado."
-        co_qualidade "Como planejar, a gente decide segunda. Hoje eu só não quero esquecer."
+        co_qualidade "Por causa daquela tarde, eu acrescentei uma linha: os testes de perfil vão ser planejados com o que a gente viu no SGC aberto do lado."
+        co_qualidade "Como planejar a gente decide segunda. Hoje eu só não quero esquecer."
     show co_qualidade neutral at corp_pos(640, 0.66)
-    co_qualidade "Mais uma. Agora faz uma pergunta bem chata. O CAB não vai ser mais gentil que você."
+    co_qualidade "Mais uma, e agora bem chata. O CAB não vai ser mais gentil que você."
     "{i}Você pergunta o que acontece se o CAB disser não. Ela respira fundo.{/i}"
-    co_qualidade "Aí a gente vai para a janela seguinte, com o motivo registrado. Perder a janela é ruim. Subir sem aprovação é pior."
+    co_qualidade "Aí a gente vai para a janela seguinte, com o motivo registrado. Perder a janela é ruim, mas subir sem aprovação é pior."
     if energia_cansaco():
-        co_qualidade "Chega por hoje. Você está fazendo pergunta de olho fechado. Obrigada, de verdade."
+        co_qualidade "Chega por hoje, você já está fazendo pergunta de olho fechado. Obrigada, de verdade."
     else:
-        co_qualidade "Obrigada. Três perguntas que eu não tinha previsto. Na quinta, quem perguntar vai achar resposta."
+        co_qualidade "Obrigada! Foram três perguntas que eu não tinha previsto. Se alguém fizer na quinta, eu já tenho a resposta."
     hide co_qualidade
     with dissolve
     $ cam25_sai()
