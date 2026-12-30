@@ -201,6 +201,8 @@ testsuite inspecao:
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         $ amigo_selecionado = "st_mentora"
+        $ contato_st_mentora = True
+        $ set_available("st_mentora")
         run Jump("chat_amigo")
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
