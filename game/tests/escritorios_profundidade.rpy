@@ -21,7 +21,7 @@ testsuite escritorios_profundidade:
         $ chosen_job = "startup"
         run Jump("st_01_chegada")
         advance until "Eu sou a Tainá"
-        assert eval ep_plano("startup_coworking_aberto", False, 1) and not renpy.get_showing_tags("frente")
+        assert eval ep_plano("startup_coworking_aberto", False, 1) and set(renpy.get_showing_tags("frente")) == {"objeto_perto"}
         advance until "Agora me dão licença"
         assert eval ep_plano("startup_coworking_aberto", False, 2)
         advance until "três celulares de teste"

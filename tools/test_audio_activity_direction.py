@@ -22,7 +22,7 @@ STORIES = (
 
 def label_block(source, name):
     start = re.search(r'^label ' + re.escape(name) + r'(?:\(|:)', source, re.M).start()
-    end = re.search(r'^(?:label [^.]|screen |style )', source[start + 1:], re.M)
+    end = re.search(r'^(?:label (?!\.|' + re.escape(name) + r'_)|screen |style )', source[start + 1:], re.M)
     return source[start:start + 1 + end.start()] if end else source[start:]
 
 

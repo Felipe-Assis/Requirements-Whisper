@@ -19,9 +19,10 @@ label st_14_comemoracao:
         "{i}Você sobe a escada do casarão até o terraço, onde a equipe já se juntou.{/i}"
     "{i}Sexta-feira, começo da noite. A notícia correu pelo grupo da equipe às três da tarde: o beta passou de mil estudantes cadastrados.{/i}"
     "{i}Ninguém comprou anúncio. Foi boca a boca, de república em república. Vinícius encomendou pizza e chamou todo mundo para o terraço do casarão.{/i}"
-    $ cam25_foco(0.70, 0.30, 1.10, t=6.0, desfoque=0.6)
+    $ objeto_foco("lampadas", 0.70, 0.30, 1.10, t=6.0, desfoque=0.6)
     "{i}Lá em cima, um varal de lâmpadas amarelas cruza o deck de madeira. Ao fundo, o Pão de Açúcar aparece escuro contra o céu de Botafogo.{/i}"
 
+    $ renpy.hide("objeto_perto", layer="frente")
     show st_ceo neutral at st_lugar("perto")
     with dissolve
     $ cam25_foco(0.33, 0.36, 1.10, t=1.6)

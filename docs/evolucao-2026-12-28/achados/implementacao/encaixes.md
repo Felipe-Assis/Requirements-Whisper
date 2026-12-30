@@ -14,7 +14,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Emotes (1F, depois da 1C e do Encaixe).** Rodar [aplicar.py](entregas/1f/aplicar.py) com o [mapa](entregas/1f/mapa.json), somar as trocas da revisão e aplicar os [ajustes de testes](entregas/1f/encaixe-testes.patch). Em `chat_screen.rpy`, `CHAT_EMOTES_ROTEIRO`: `developer_requirements` exclamacao, `st_mentora` gota, `st_mobile` exclamacao (vale o `mapa.json`). Na mesma junção, retirar da pasta `emotes/` os desenhos antigos que ficarem sem uso, começando por `riso`, `preocupacao` e `confusao`, e procurar os nomes antigos em todo o `game/`. Frescobol usa `cara="riso"` para desenhar o próprio jogador, não é emote.
 - [ ] **Luz (1E, depois do Encaixe).** Conferir âncoras se pose ou escala mudou em `planos_startup`, `cenarios_g1` e `evolucao25d_g3`.
 - [ ] **Sombra (1E, aprovada em 30/12).** Ligar em todas as cenas com pés à mostra, depois que o Encaixe fechar poses e escalas.
-- [ ] **Sons (1G, aprovados em 30/12).** Arquivos e telas entram pela branch da 1G. A 1C aplica o trecho das cenas do [patch](entregas/1g/encaixes.patch), com a vibração em `1.0` (opção C) no lugar de `.708` e a confirmação A.
+- [x] **Sons (1G, aprovados em 30/12).** Arquivos e telas entram pela branch da 1G. A 1C aplica o trecho das cenas do [patch](entregas/1g/encaixes.patch), com a vibração em `1.0` (opção C) no lugar de `.708` e a confirmação A. Conferido em 30/12, 17h50: as onze linhas do patch estão na main.
 - [ ] **Pausa do incidente (1A, 1B e 1C).** Falta parar respiração e piscada em `co_16b_incidente.rpy`. Os avisos do canto ainda aparecem na pausa.
 - [ ] **Palavra tocável de J10 (1B entrega, 1C usa).**
 - [ ] **Bancadas de `co_16` (1D).** Já estão no fluxo; falta ligar as imagens.
@@ -43,7 +43,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Marca de escolhido (1B).** ✓ da altura da letra, junto do texto, e botão sem marca com texto centrado. Peça comum `painel_botao` e `rw_marcas`: notebook, bancadas, celular, câmera (2F) e menus usam a mesma.
 - [x] **Ligação recebida.** Vibra e só toca se a pessoa ligou o toque. Na main em `6edb5f45`.
 
-- [ ] **Objetos pequenos (1H), prontos em `da8d853b`.** Onze cenas; os lembretes do Compasso saíram porque o vidro não aparece. Ao juntar a 1C, aplicar `objetos-1c.patch`, nas provas da `1h-b`, provado sobre `aeeeb1b0`. Independe da posição da Emily no Encaixe.
+- [x] **Objetos pequenos (1H), prontos em `da8d853b`.** Onze cenas; os lembretes do Compasso saíram porque o vidro não aparece. Ao juntar a 1C, aplicar `objetos-1c.patch`, nas provas da `1h-b`, provado sobre `aeeeb1b0`. Independe da posição da Emily no Encaixe.
 - [x] **Faixa da feira.** O texto vem da camada `servico_local` e já aparece na cena; a prova antiga mostrava só o fundo.
 - [ ] **Hora do céu (1C, segundo lote).** A história se passa em janeiro e fevereiro; no Rio escurece perto das 19h. Regra e faixas em [consistencia.md](consistencia.md). Terraço da Startup às 18:00 com noite fechada é erro certo; a lista completa vem no `consistencia-1.md`.
 
@@ -155,7 +155,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Partidas salvas, revisão de `b1ef24fd`.** Não entra ainda: gravar por cima sem pergunta quando falta a foto, Delete no cartão errado e clique que passa por baixo do resumo. Mais quatro acertos menores. A 2B já trabalha sobre `48823662` e precisa juntar a correção depois.
 - [ ] **Letra dos aparelhos (D14).** Comparar nas telas de 2A, 2B e 2D: Nunito, Source Sans 3 e, no SGC, a DejaVu de hoje, com cara de sistema antigo. O dono escolhe. Na troca, uma ou duas variáveis de fonte lidas pelos estilos dos aparelhos.
 - [ ] **Notebook com Texto maior (2B).** Dois casos de `notebook_acoes` não alcançam "Revisitar bancada" sem rolar; já era assim antes da 1C.
-- [ ] **Falas (1C), ponto `c8951f46`.** Junção provada em `ca781356`: lint e quatro suítes, cinco avisos de consistência (quatro ruas com chuva, da 1A, e a liberação J01, da 3A). Entra na main quando as suítes longas terminarem.
+- [x] **Falas (1C), ponto `c8951f46`.** Junção provada em `ca781356`: lint e quatro suítes, cinco avisos de consistência (quatro ruas com chuva, da 1A, e a liberação J01, da 3A). Entra na main quando as suítes longas terminarem.
 - [ ] **Só o texto (T07).** Sem a caixa, a parte de baixo das cenas fica à mostra. A lista de pés cortados, emendas e objetos que a caixa escondia vai para o Encaixe. A receita de contorno precisa ler também com a letra A.
 
 ## Contra a volta de versão antiga, 30/12
@@ -165,6 +165,15 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] Depois de 2A e 1F na main, todas as frentes abertas trazem a main, para os testes mostrarem a conversa e os sinais novos.
 - [ ] No fim da onda 1, uma busca confirma que não sobrou carinha antiga, tela antiga de conversa nem função retirada em uso.
 - [ ] **Sinais (1F), `c85fcfd5`: liberado na releitura.** Na junção, ligar as medidas à pose da cena e medir de novo as falas 19 e 88.
-- [ ] **Bancadas (1D), `b277d0ae`: liberada na releitura.** Junta a main e a 1C na própria branch e entra logo depois das falas.
+- [x] **Bancadas (1D), `b277d0ae`: liberada na releitura.** Junta a main e a 1C na própria branch e entra logo depois das falas.
 - [ ] **Celular (2A), revisão de `bc44f752`.** Seis correções: conversa que troca de pessoa e dá amizade errada, semana da mensagem de sexta, lugar no mapa, relato do concurso da Joice, prévia e tiques. Só a 1F ainda chama função retirada da conversa antiga; nenhuma outra frente.
 - [x] **Sombra e nitidez (1E) na main,** junção `ed7f800f`. O Encaixe roda `tools/sombra_solas.py` depois de mexer em arte. Sobras antigas: os dois Joões das camisas e Bento passeando ficam fora do teste, por terem imagem de outro tamanho.
+- [x] **Falas (1C) e bancadas (1D) na main,** junções `820dd8b6` e `95f8aa4c`.
+- [ ] **Testes Python na main.** Não vinham sendo rodados por todas as frentes. Sete eram testes atrasados e foram acertados. Restam: horas novas, traduções guardadas e volume da voz (1C); conversa (2A); contraste dos botões (1B); lembrança na dobra da cama (Encaixe). Toda entrega passa a rodar todos.
+- [ ] **Encaixes da 1D.** 2A: ensinar o autopiloto a responder `teste_animado_tela`. 2B: `coworking_tela_material("demonstracao")` tem dois desenhos, e o da 1D vale com revisão incorporada. 3A: `call teste_animado("st_excluir")` devolve "A" ou "B"; o caso da semana 4 é novo em `TESTES_ANIMADOS`.
+- [ ] **Fotos (2F), `eeaf9c25`: liberadas na releitura.** A frente junta a main e liga as quatro cenas à mão, sem trazer falas antigas do patch; `encaixe-2a.patch` espera o celular novo. 37 casos na branch. Falta traduzir os textos de `provas/2f-c/textos.md` e testar na web e em celular.
+- [x] **Objetos próximos (1H) na main,** junção `db9db138`. O teste das salas aceita a luminária na chegada da Startup.
+- [ ] **Patches feitos antes das falas novas.** Todo patch de cena guardado em `provas/` ou `entregas/` antes de `820dd8b6` pode trazer fala velha. Conferir com `git apply --check` e, se falhar, pôr só as linhas novas à mão.
+- [ ] **Letra dos aparelhos,** à espera do voto em [letra-dos-aparelhos.html](../../letra-dos-aparelhos.html). Recomendação: opção 1 (Source Sans 3 ajustada) no celular e no notebook, DejaVu no SGC, letra do jogo nas bancadas. Os estilos `nb_documento_*`, `miudo_*`, `compasso_*` e `byebyefumo_*` precisam de versão própria para o aparelho. Arquivos e ligação em `provas/fonte/aparelhos/`.
+- [ ] **2B com 2D:** o ✓ cobre o começo do texto nos botões de semana dos aplicativos. Pôr `selected_padding (48, 11, 18, 11)` em `app_chip`.
+- [ ] **Conversa no Texto maior (2A):** não separar "R$" do valor na quebra de linha.

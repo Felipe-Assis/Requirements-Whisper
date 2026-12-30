@@ -21,8 +21,9 @@ label cidade_visita_cidade_casarao:
 label cidade_visita_cidade_torre:
     $ cam25_foco(0.60, 0.42, 1.05, t=4.0)
     "{i}No café público do térreo, você acompanha as indicações de entrada e saída. Visitantes se orientam pelo painel; os elevadores de trabalho pedem autorização.{/i}"
-    $ cam25_foco(0.30, 0.38, 1.16, t=3.0)
+    $ objeto_foco("folhagem", 0.30, 0.38, 1.16, t=3.0)
     "{i}Você compara as duas placas do saguão: uma lista os andares, outra explica onde pedir ajuda. Ter a informação não garante que alguém saiba por onde começar.{/i}"
+    $ renpy.hide("objeto_perto", layer="frente")
     $ cam25_sai(2.0)
     "{i}A visita termina no térreo. A central, o arquivo e as reuniões da empresa seguem reservados a quem trabalha ali.{/i}"
     $ cam25_corta()
