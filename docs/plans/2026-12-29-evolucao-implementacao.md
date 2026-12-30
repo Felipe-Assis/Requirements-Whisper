@@ -349,7 +349,7 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | Encaixe (D13) | em andamento | | captura do dono com o Guto na conta da sopa | varrer todas as poses sentadas ou recortadas |
 | 1A | a fazer | | | |
 | 1B | a fazer | | | |
-| 1C | em correção, só o aplicador de H10 | `41dc8d91` na branch | 4.331 falas aplicadas e desfeitas byte a byte pelo revisor | esperas curtas dos testes e as 263 falas sem o nome |
+| 1C | ferramenta de H10 junto na main | `2381dae6` a `17627f4a` | revisão do Opus corrigida; 4.595 de 4.598 falas prontas; 17 testes; 12 lotes desfeitos byte a byte | aplicar os textos depois da 0B; 252 traduções a rever |
 | 1D | a fazer | | | |
 | 2A | a fazer | | | |
 | 2B | a fazer | | | |
