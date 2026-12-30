@@ -148,3 +148,4 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Sinais depois da 1C na main:** gerar de novo `encaixe-testes.patch`, usar `chat_sinal` no caso `retratos`, rever as poses das falas 23 e 66 e apagar as 15 imagens antigas (menos `riso`, do Frescobol, e `reflexao`, enquanto a 2A usar).
 - [ ] **Aplicativos (2D), revisão de `0afcb0d7`.** Sete ajustes, três graves: beta que esconde o gasto repetido, documento repetido aceito e rascunho da central visível no celular do Edson.
 - [ ] **2D para 3A, 3B e 3C:** "Publicado" passa a depender do acontecimento na história. As linhas vêm em `provas/2d/encaixe-historia.patch`.
+- [ ] **Câmera (2F), revisão de `5300c57e`.** Entra depois de três acertos: foto que não grava, falas de Davi, Joseph e Kauã sem a cabeça no quadro e teclado na legenda. Falta conferir na web e em celular.
