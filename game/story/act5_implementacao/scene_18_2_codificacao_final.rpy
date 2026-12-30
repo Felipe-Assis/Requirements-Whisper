@@ -164,7 +164,6 @@ label scene_18_2_codificacao_final:
     with fade
 
     "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer." id scene_18_2_codificacao_final_1b511769
-    "{i}Você percebe como pequenas melhorias cotidianas levam a grandes resultados no longo prazo.{/i}"
 
     # Fechamento da semana
     play music music_home_reflecting fadein 1.2
@@ -173,13 +172,12 @@ label scene_18_2_codificacao_final:
     with fade
 
     $ set_available('all')
-    "{i}Em casa, você reflete sobre como descansar, planejar e revisar cada parte do código mudou a forma de encarar o projeto.{/i}"
-    "{i}A teoria de boas práticas faz ainda mais sentido após superar um ciclo intenso de codificação.{/i}"
+    "{i}Em casa, você fecha o notebook mais cedo do que ontem.{/i}" id scene_18_2_codificacao_final_fa8893ef
 
     window hide
     pause 1.1
     window show
 
-    "{i}Fim da Semana 6\n\nAprendizado: Aplicar o que aprendeu na universidade traz confiança para inovar, resolver problemas e crescer na carreira de verdade.{/i}"
+    "{i}Fim da Semana 6\n\nO cadastro de pacientes foi entregue depois de uma noite bem dormida.{/i}" id scene_18_2_codificacao_final_eb34320e
 
     return

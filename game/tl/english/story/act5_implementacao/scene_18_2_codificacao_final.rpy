@@ -174,29 +174,17 @@ translate english scene_18_2_codificacao_final_1b511769:
     # "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer."
     "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer."
 
-# game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:133
-translate english scene_18_2_codificacao_final_c15d887d:
-
-    # "{i}Você percebe como pequenas melhorias cotidianas levam a grandes resultados no longo prazo.{/i}"
-    "{i}Você percebe como pequenas melhorias cotidianas levam a grandes resultados no longo prazo.{/i}"
-
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:142
 translate english scene_18_2_codificacao_final_fa8893ef:
 
-    # "{i}Em casa, você reflete sobre como descansar, planejar e revisar cada parte do código mudou a forma de encarar o projeto.{/i}"
-    "{i}Em casa, você reflete sobre como descansar, planejar e revisar cada parte do código mudou a forma de encarar o projeto.{/i}"
-
-# game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:143
-translate english scene_18_2_codificacao_final_3c0db312:
-
-    # "{i}A teoria de boas práticas faz ainda mais sentido após superar um ciclo intenso de codificação.{/i}"
-    "{i}A teoria de boas práticas faz ainda mais sentido após superar um ciclo intenso de codificação.{/i}"
+    # "{i}Em casa, você fecha o notebook mais cedo do que ontem.{/i}"
+    "{i}Em casa, você fecha o notebook mais cedo do que ontem.{/i}"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:149
 translate english scene_18_2_codificacao_final_eb34320e:
 
-    # "{i}Fim da Semana 6\n\nAprendizado: Aplicar o que aprendeu na universidade traz confiança para inovar, resolver problemas e crescer na carreira de verdade.{/i}"
-    "{i}Fim da Semana 6\n\nAprendizado: Aplicar o que aprendeu na universidade traz confiança para inovar, resolver problemas e crescer na carreira de verdade.{/i}"
+    # "{i}Fim da Semana 6\n\nO cadastro de pacientes foi entregue depois de uma noite bem dormida.{/i}"
+    "{i}Fim da Semana 6\n\nO cadastro de pacientes foi entregue depois de uma noite bem dormida.{/i}"
 
 translate english strings:
 

@@ -414,7 +414,7 @@
    "reason": "Oferece ajuda para simular fluxos com IA."
   },
   {
-   "source": "game/story/intermissoes/startup/s01.rpy:104",
+   "source": "game/story/intermissoes/startup/s01.rpy:103",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "riso",

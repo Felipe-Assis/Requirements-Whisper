@@ -81,7 +81,7 @@ label co_02_ciclo_legado:
             co_mentora "É por aí mesmo. Primeiro a gente conhece o que existe, depois protege com teste, e só então muda."
             co_mentora "E a regressão avisa se alguma coisa que funcionava parou. Sem ela, quem avisa é a central, às nove da manhã, com a fila cheia."
 
-        "Alterar direto a tela de fechamento; é uma mudança pequena.":
+        "Alterar direto a tela de fechamento. É uma mudança pequena.":
             $ co_erro("co_ok_manutencao")
             co_qualidade "Em 2019 também era uma mudança pequena no fechamento, e ela quebrou o relatório mensal da diretoria."
             co_qualidade "Eram só três linhas. Ser pequena no código não quer dizer que o efeito é pequeno."

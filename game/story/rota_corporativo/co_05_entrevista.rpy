@@ -140,7 +140,7 @@ label co_05_entrevista:
             co_supervisora "Evitar? Eu quero evitar fila. E retrabalho, atendente respondendo a mesma coisa três vezes."
             co_solicitante "Eu quero parar de ter que ligar. E não quero mais técnico meu perdendo o dia."
 
-        "A [NOME_CO_SUPERVISORA] é a gestora do processo; ela decide.":
+        "A [NOME_CO_SUPERVISORA] é a gestora do processo. Ela decide.":
             $ co_erro("co_ok_conflito")
             show co_solicitante mesa_thinking at torre_mesa_direita
             "{i}[NOME_CO_SOLICITANTE] cruza os braços e se cala.{/i}"

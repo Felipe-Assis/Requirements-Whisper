@@ -152,7 +152,7 @@ label scene_19_testes_seguranca:
         "Coloca senha no arquivo exportado.":
             $ s19_pontos_maturidade += 1
             developer_security "Ajuda, mas é meia solução. Se a senha vaza, vai tudo junto, com nome e CPF."
-        "Exporta tudo; quem recebe é médica e sabe o que faz.":
+        "Exporta tudo. Quem recebe é médica e sabe o que faz.":
             developer_security "Eu confio nela, mas isso não protege o arquivo. Planilha se perde, vai pro e-mail errado, fica num pendrive."
 
     menu (tipo="trabalho", questao="scene_19_testes_seguranca_questao_2"):
@@ -283,12 +283,12 @@ label scene_19_testes_seguranca:
 
     scene bg quarto_noite
     with fade
-    "{i}Já em casa, você reflete sobre como aplicar práticas de teste, checklist, e governança é indispensável — e sente orgulho do amadurecimento profissional alcançado ao longo do projeto.{/i}"
+    "{i}Já em casa, você ainda pensa na lista do que falta testar.{/i}" id scene_19_testes_seguranca_24702855
 
     window hide
     pause 1.1
     window show
 
-    "{i}Fim da Semana 7\n\nAprendizado: Testes e segurança são processos contínuos, e a maturidade de um time depende tanto de técnica quanto de cultura de colaboração e transparência.{/i}"
+    "{i}Fim da Semana 7\n\nAgora existe um teste que tenta abrir o histórico com o perfil da recepção. Tem que dar acesso negado.{/i}" id scene_19_testes_seguranca_5b9c180d
 
     return

@@ -32,7 +32,6 @@ label co_12_casa_sem3:
         "{i}Você relê o rascunho de olho em três coisas: quem pode reabrir, o que precisa informar e o que aparece depois. Falta ver se [NOME_CO_SOLICITANTE] lê do mesmo jeito.{/i}"
     else:
         "{i}O exercício de reabrir chamado ficou pendente na quinta. Você ainda pode rascunhar a regra.{/i}"
-        "{i}Sem pressa. Pendência registrada não se perde.{/i}"
 
     if im_retorno_apresentado(3):
         $ advance_minutes(15)

@@ -143,7 +143,7 @@ label st_09_historias:
 
     menu (tipo="trabalho", questao="st_d09_limite"):
         "Bia pergunta: e se eu tocar em Excluir e depois cancelar?"
-        "O gasto permanece e o total continua R$ 100; confirmo isso com a Bia." (ajuda=True, orientacao=_("Cancelar é diferente de confirmar a exclusão: o lançamento e o total devem permanecer iguais. Registrar esse caso e confirmá-lo com a estudante evita apagar dados quando ela desistir.")):
+        "O gasto permanece e o total continua R$ 100. Confirmo isso com a Bia." (ajuda=True, orientacao=_("Cancelar é diferente de confirmar a exclusão: o lançamento e o total devem permanecer iguais. Registrar esse caso e confirmá-lo com a estudante evita apagar dados quando ela desistir.")):
             $ st_decidir("st_d09_limite", True)
             show st_mentora neutral at st_lugar("atras")
             st_mentora "Perfeito! Se ela cancelou, é porque desistiu, então nada muda. Esse vira o segundo critério, junto do primeiro."
@@ -156,7 +156,7 @@ label st_09_historias:
                     pass
             show st_mentora neutral at st_lugar("atras")
             st_mentora "Isso. Se ela cancelar, o gasto continua na lista e o total fica em R$ 100. Esse vira o segundo critério."
-        "A janela fecha; não precisa conferir lista nem total.":
+        "A janela fecha. Não precisa conferir lista nem total.":
             $ st_decidir("st_d09_limite", False)
             show st_mobile sentado at st_lugar("digitando")
             st_mobile "A janela fechar não prova nada. Já vi app que apagava por trás e só mostrava depois. O teste tem que olhar a lista e o total."

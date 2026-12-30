@@ -88,7 +88,7 @@ label scene_15_aniversario_surpresa:
     play sound "audio/effects/ambiente_reuniao.ogg"
     scene bg escritorio_interior_festa
     with fade
-    "{i}A sala é fechada rapidinho para montar a surpresa. Cada um colabora: bolo, balões, música e cartões tomam conta do ambiente. O escritório, agora decorado, ganha vida com as cores e a expectativa do grupo.{/i}"
+    "{i}A sala é fechada rapidinho para montar a surpresa. Cada um cuida de uma coisa: bolo, balões, música, cartões. Em pouco tempo, está tudo pronto.{/i}" id scene_15_aniversario_surpresa_cf020e1e
     call scene_15_shiu from _jl_scene_15_shiu
     # A mesa do bolo em primeiro plano e a porta lá no fundo, por onde ele chega.
     scene bg escritorio_festa_bolo
@@ -163,7 +163,7 @@ label scene_15_aniversario_surpresa:
     $ time_at_least(18, 0)
     scene bg escritorio_noite_bancada
     with fade
-    "{i}No fim do dia, todos se despedem com abraços e sorrisos. Você percebe que celebrar juntos é tão importante quanto entregar bons resultados técnicos.{/i}"
+    "{i}No fim do dia, todos se despedem com abraços.{/i}" id scene_15_aniversario_surpresa_4b7dfeb7
 
     scene expression interior_exploracao_fundo("quarto") as bg
     with fade
@@ -178,7 +178,6 @@ label scene_15_aniversario_surpresa:
     pause 0.8
     window show
 
-    "{i}Lembra-se também das discussões técnicas, dos debates construtivos e das decisões tomadas em equipe para definir a arquitetura do sistema.{/i}"
     "{i}Fecha o notebook ainda lembrando das risadas.{/i}"
 
     scene black
@@ -187,7 +186,7 @@ label scene_15_aniversario_surpresa:
     pause 1.2
     window show
 
-    "{i}Fim da Semana 4\n\nAprendizado: O trabalho em equipe e a diversidade técnica são a base para a inovação e o sucesso. Saber ouvir, colaborar e celebrar juntos faz toda diferença — no software e na vida.{/i}"
+    "{i}Fim da Semana 4\n\nA equipe escolheu a arquitetura e ainda deu conta da festa do [NOME_DEVELOPER_SECURITY].{/i}" id scene_15_aniversario_surpresa_cbb316fc
 
     return
 

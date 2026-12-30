@@ -12,29 +12,29 @@ init 6 python:
         return assunto
 
     _CHAT_APRESENTACOES = {
-        "developer_ai": (_("Você desliga das ideias de IA alguma hora?"), _("Desligo do computador. As ideias insistem em vir junto. Ultimamente estou aprendendo a deixar algumas só no caderno."), _("Tem desenho de coisa impossível ali. Não é proposta para o projeto, é só um jeito de brincar."), _("Vou fechar o caderno por hoje. Até!")),
+        "developer_ai": (_("Você desliga das ideias de IA alguma hora?"), _("Desligo do computador. As ideias insistem em vir junto. Ultimamente estou aprendendo a deixar algumas só no caderno."), _("Tem desenho de coisa impossível ali. Nem é pro projeto, eu desenho pra me divertir."), _("Vou fechar o caderno por hoje. Até!")),
         "developer_requirements": (_("Como você prefere conversar por aqui?"), _("Pode mandar uma pergunta de cada vez 🙂 Já organizo reunião no trabalho. Pra tomar café com vc não preciso de pauta"), _("Às vezes eu também gosto de conversar sem sair com uma lista de tarefas."), _("Vou buscar um café. A gente se fala!")),
-        "developer_coding": (_("Você responde mensagem fora do escritório?"), _("Respondo quando dá. Se eu sumir, provavelmente tô cuidando do jantar. Não é nada com a sua pergunta"), _("Aprendi a não deixar o molho e uma revisão de código esperando atenção ao mesmo tempo."), _("Vou cuidar do jantar. Até depois.")),
-        "developer_management": (_("Aqui também precisa marcar reunião?"), _("Por aqui não precisa marcar, não. Só posso demorar um pouco se estiver no meio de outro compromisso."), _("Eu gosto de deixar uma hora sem nome na agenda. Se eu batizar de produtividade, estrago."), _("Vou aproveitar minha pausa. Até!")),
+        "developer_coding": (_("Você responde mensagem fora do escritório?"), _("Respondo quando dá. Se eu sumir, provavelmente tô cuidando do jantar. Não é nada com a sua pergunta"), _("Molho e revisão de código, só um de cada vez. Aprendi do pior jeito."), _("Vou cuidar do jantar. Até depois.")),
+        "developer_management": (_("Aqui também precisa marcar reunião?"), _("Por aqui não precisa marcar, não. Só posso demorar um pouco se estiver no meio de outro compromisso."), _("Eu gosto de deixar uma hora vazia na agenda. O difícil é ninguém marcar nada em cima."), _("Vou aproveitar minha pausa. Até!")),
         "developer_quality": (_("Você sempre gostou de ensinar?"), _("Gosto. Quando alguém discorda e faz uma pergunta boa, eu sei que a conversa andou."), _("Também erro explicando. Se meu exemplo atrapalhar, pode avisar."), _("Vamos deixar uma dúvida para amanhã. Boa pausa!")),
         "developer_project": (_("Pode conversar de outra coisa além de arquitetura?"), _("Pode. Tenho opiniões sobre bancos de praça também. Alguns parecem desenhados por quem nunca sentou."), _("Gosto dos que têm sombra e encosto. Minha lista de exigências é bem curta."), _("Vou dar uma volta. Até.")),
         "developer_security": (_("Você é tão calmo fora do trabalho?"), _("Nem sempre. No ônibus cheio eu fico quieto de tão cansado. Aí parece que estou calmo."), _("Depois gosto de caminhar um trecho sem fone. É meu intervalo entre o ônibus e casa."), _("Vou guardar o celular um pouco. Até mais.")),
-        "developer_test": (_("Você topa conversa sem cronômetro?"), _("Topo. No escritório às vezes me empolgo em terminar rápido. No celular ninguém precisa disputar tempo."), _("Tem dia em que a melhor resposta demora porque fui fazer outra coisa, não porque encontrei um bug."), _("Vou fazer minha pausa sem medir os minutos. Até!")),
-        "doutora_1": (_("Podemos conversar sem ser sobre o sistema?"), _("Podemos, sim. Fora do ambulatório eu também quero falar de coisas que não precisam de prontuário."), _("Gosto de ouvir histórias de passeios pequenos. Nem todo descanso exige viagem."), _("Vou aproveitar o fim do dia. Até a próxima.")),
+        "developer_test": (_("Você topa conversa sem cronômetro?"), _("Topo. No escritório às vezes me empolgo em terminar rápido. No celular ninguém precisa disputar tempo."), _("Se eu demorar, é porque fui fazer outra coisa. Não precisa abrir chamado."), _("Vou fazer minha pausa sem medir os minutos. Até!")),
+        "doutora_1": (_("Podemos conversar sem ser sobre o sistema?"), _("Podemos, sim. Fora do ambulatório eu também quero falar de coisas que não precisam de prontuário."), _("Gosto de ouvir de passeio, mesmo que seja aqui perto."), _("Vou aproveitar o fim do dia. Até a próxima.")),
         "doutora_2": (_("Como é conversar com você fora do ambulatório?"), _("Com menos interrupções, espero! E sem transformar o celular numa consulta. Há outros assuntos na vida."), _("Às vezes quero só uma boa indicação de lugar para sentar e olhar a rua."), _("Vou sair um pouco da tela. Até!")),
         "st_mentora": (_("Você ainda tem café para mais uma conversa?"), _("Tenho café e tenho água, que eu esqueço de beber. Pode falar sem montar um pitch."), _("Meu trabalho tem reunião demais. Uma conversa que não precisa decidir nada já me ajuda."), _("Vou buscar água dessa vez. Até!")),
-        "st_techlead": (_("Você larga o computador alguma hora?"), _("Largo, sim. Deixo a caneca na mesa e saio pra caminhar um pouco. Tem me feito bem."), _("Se eu levar uma ideia comigo, tento trazê-la menor na volta."), _("Vou caminhar um pouco. Até depois.")),
+        "st_techlead": (_("Você larga o computador alguma hora?"), _("Largo, sim. Deixo a caneca na mesa e saio pra caminhar um pouco. Tem me feito bem."), _("Às vezes volto com a solução de um bug. Juro que não saí para isso."), _("Vou caminhar um pouco. Até depois.")),
         "st_mobile": (_("Peguei você no meio de um build?"), _("Se pegou, ele aguenta esperar. Oi! Aqui também pode falar sem anexar log."), _("De vez em quando mando trocadilho ruim. Isso não vem com garantia de qualidade."), _("Fechou! Vou sair um pouco da cadeira.")),
-        "st_qualidade": (_("Você consegue parar de ler avaliações?"), _("Consigo, oxe. Fecho a loja de apps e abro um livro. Se eu começar a avaliar o livro por estrelas, você me avisa."), _("Gosto de história que deixa uma pergunta depois do ponto final."), _("Vou ler mais umas páginas. Até!")),
+        "st_qualidade": (_("Você consegue parar de ler avaliações?"), _("Consigo, oxe. Fecho a loja de apps e abro um livro. Se eu começar a avaliar o livro por estrelas, você me avisa."), _("Gosto de livro que acaba e me deixa com raiva, querendo saber o resto."), _("Vou ler mais umas páginas. Até!")),
         "st_ceo": (_("Aqui precisa vender uma ideia também?"), _("Não precisa! Já passo o dia tentando resumir tudo numa frase. Podemos deixar esta conversa durar mais."), _("Antes da startup eu já gostava de conversar no corredor. Só não devia chamar isso de networking."), _("Vou guardar o discurso um pouco. Até!")),
         "st_estudante": (_("Pode conversar entre as aulas?"), _("Pode! Se eu sumir é pq entrei na aula, tá? Falo com vc depois"), _("Tem dia que minha mochila está mais organizada que meu horário. E olha que tem papel de pão lá dentro."), _("Minha aula vai começar. A gente se fala!")),
         "co_mentora": (_("Sua caixa de mensagens também tem protocolo?"), _("Esta aqui não. Se você começar com 'venho por meio desta', vou responder pedindo um café."), _("Já atendi telefone o dia inteiro. Aprendi a gostar de uma pausa em que ninguém pede número de chamado."), _("Vou fazer minha pausa. Até depois!")),
         "co_legado": (_("A caneca de 2008 tem descanso?"), _("Tem, quando eu lavo. E ainda fico ali esperando secar pra usar de novo."), _("Não é peça de museu. É só a que encaixa bem na minha mão."), _("Hora de lavar a caneca. Até!")),
-        "co_dev": (_("Você consegue fechar as abas de documentação?"), _("Consigo fechar algumas. As outras eu marco e finjo que vou ler domingo. Não recomendo o método."), _("Estou tentando deixar o domingo com menos PL/SQL e mais rua."), _("Vou testar uma pausa. Até!")),
+        "co_dev": (_("Você consegue fechar as abas de documentação?"), _("Consigo fechar algumas. As outras eu marco e finjo que vou ler domingo. Não recomendo o método."), _("Tô tentando passar o domingo na rua, sem abrir PL/SQL. Tô quase conseguindo."), _("Vou testar uma pausa. Até!")),
         "co_qualidade": (_("Pode mandar mensagem sem abrir um incidente?"), _("Pode. Só peço que não chame tudo de urgente. Às vezes eu estou só escolhendo o café."), _("Gosto quando uma pausa continua sendo pausa, sem reunião disfarçada."), _("Vou conferir meu café. Até.")),
         "co_supervisora": (_("Fora da central você também atende todo mundo?"), _("Estou aprendendo a não atender. Se eu demorar aqui, pode ser porque finalmente sentei para almoçar."), _("Gosto de ouvir uma conversa inteira sem o telefone tocando no meio."), _("Vou terminar meu almoço. Até depois.")),
         "co_solicitante": (_("Peguei você na estrada?"), _("Se eu estiver dirigindo, respondo só quando parar. Já deixo combinado para ninguém achar que foi a pergunta."), _("Nos intervalos eu gosto de procurar uma sombra que não seja a do carro."), _("Vou guardar o telefone. Até a próxima parada.")),
-        "joice": (_("Podemos conversar sem levar trabalho?"), _("Claro! Gosto de falar com vc mesmo quando não tenho desenho novo pra mostrar 💛"), _("E, se a conversa ficar quieta um pouco, também não vou entender como falta de interesse."), _("Vou guardar os lápis. A gente se fala.")),
+        "joice": (_("Podemos conversar sem levar trabalho?"), _("Claro! Gosto de falar com vc mesmo quando não tenho desenho novo pra mostrar 💛"), _("E se vc demorar pra responder, de boa. Eu também sumo quando tô desenhando 😅"), _("Vou guardar os lápis. A gente se fala.")),
         "npc_roommate": (_("Seu telefone serve para falar de algo além da casa?"), _("Serve! Só não manda 'precisamos conversar' e some. Eu já imagino que a geladeira quebrou."), _("Comida barata e ônibus é comigo mesmo! Lavar panela, aí eu tenho q ver a agenda 😅"), _("Vou conferir o que tem na cozinha. Até!")),
         "saude_npc_recepcao": (_("Posso falar com você fora do balcão?"), _("Pode. Aqui eu não estou com uma fila na frente e outra na tela. É outro ritmo."), _("Só não vamos resolver agenda de paciente pelo meu celular pessoal, combinado?"), _("Vou aproveitar meu intervalo. Até.")),
         "saude_npc_ivo": (_("Podemos conversar sem caderno de pesquisa?"), _("Até prefiro. Posso reclamar do meu time sem você ter que anotar nada."), _("E, se meu time ganhar, eu volto aqui para corrigir a reclamação. Não apaga a mensagem antiga."), _("Vou ver se meu time ajuda hoje. Até!")),
@@ -43,7 +43,7 @@ init 6 python:
         "st_npc_rayane": (_("Você responde pedalando?"), _("Nem pensar! Paro a bicicleta primeiro. Se eu demorar, devo estar subindo uma ladeira 😅"), _("A tela já é trincada. Não vou acrescentar o resto do celular à coleção."), _("Vou guardar o telefone e seguir. Até!")),
         "st_npc_italo": (_("Já se acostumou a conversar com tanta gente nova?"), _("Tô me acostumando. Ainda confundo prédio com nome de matéria. Mas no celular eu já salvo os nomes."), _("Vc tb pensa melhor escrevendo? Eu às vezes prefiro. Falando na hora, esqueço o que ia perguntar."), _("Vou procurar minha sala. Até!")),
         "favor_helena": (_("Pode conversar fora da optativa?"), _("Pode. Prometo não dar nota para a sua saudação. Nem para a pontuação, se eu conseguir me controlar."), _("Gosto de ouvir o que as pessoas foram ver sem obrigação de fazer relatório depois."), _("Vou sair da mesa um pouco. Até!")),
-        "favor_nara": (_("Você também desenha enquanto troca mensagem?"), _("Às vezes. Se sair uma ave no canto do papel, não quer dizer que eu deixei de escutar."), _("Tenho uma coleção de desenhos no verso de listas. Não são encomendas, são desvios."), _("Vou voltar ao meu papel. Até!")),
+        "favor_nara": (_("Você também desenha enquanto troca mensagem?"), _("Às vezes. Se sair uma ave no canto do papel, não quer dizer que eu deixei de escutar."), _("Tenho um monte de desenho no verso de lista. Ninguém encomendou nenhum."), _("Vou voltar ao meu papel. Até!")),
         "favor_sergio": (_("Seu celular também é balcão?"), _("É telefone primeiro. Se eu começar a te oferecer um armário sem você pedir, pode me interromper."), _("Gosto das histórias dos objetos. Mas não preciso vender um para ter conversa."), _("Vou fechar uma gaveta aqui. Até depois.")),
         "favor_malu": (_("Pode conversar sem ser sobre treino?"), _("Claro. De vez em quando eu até sento pra conversar, acredita?"), _("Se aparecer mochila ocupando o banco, o problema é comigo, não com o banco."), _("Vou fazer minha pausa sentado. Até!")),
         "favor_aline": (_("Tem espaço para uma conversa sem escala?"), _("Tem, e eu estou precisando. Aqui ninguém ganha uma função só por dizer oi."), _("Se eu começar a contar tesouras, me lembra que já saí do Centro."), _("Vou guardar o barbante por hoje. Até!")),
@@ -51,14 +51,14 @@ init 6 python:
         "favor_nina": (_("Podemos conversar sem experimentar roupa?"), _("Podemos! Hj só quero uma roupa confortável pra sentar e ficar de papo com vc"), _("E pode perguntar o que eu acho. Só não precisa transformar cada careta numa ficha."), _("Vou sair para escolher meu próprio tecido. Até!")),
         "favor_nair": (_("Pode conversar sem levar nada para trocar?"), _("Pode conversar, sim. Nasci em Feira de Santana e minha irmã ainda mora lá. A gente troca foto das coisas que conserta."), _("Mostrei a ela o rádio por chamada de vídeo. Agora quer ver a feira toda 🙂"), _("Vou negociar com o rádio. Até, meu bem.")),
         "favor_lia": (_("Pode conversar sem estar na cozinha?"), _("Por favor. Gosto da cozinha, mas também gosto de sair dela antes de todo mundo terminar de comer."), _("Se eu falar de comida, é por vontade. Hoje ninguém me escalou para o molho."), _("Vou aproveitar minha pausa. Até!")),
-        "favor_guto": (_("Você tem assunto sem convidar mais seis pessoas?"), _("Tenho. Esta conversa é para duas, conferi! Se eu convidar mais alguém, pergunto antes."), _("Nem todo encontro precisa virar jantar. Estou aprendendo a diferença entre companhia e produção."), _("Vou ler um pouco. Até depois!")),
+        "favor_guto": (_("Você tem assunto sem convidar mais seis pessoas?"), _("Tenho. Esta conversa é para duas, conferi! Se eu convidar mais alguém, pergunto antes."), _("Estou aprendendo que dá para chamar alguém só para conversar, sem panela no meio."), _("Vou ler um pouco. Até depois!")),
         "favor_celina": (_("Dá para conversar sem testar o projetor?"), _("Dá, sim. Hoje eu queria só conversar sobre um filme sem ter que preparar a sessão."), _("Gosto de ouvir o que ficou depois da sessão, até quando não foi o que eu esperava."), _("Vou guardar os cabos. Até!")),
         "favor_ademar": (_("Podemos conversar sem ensaiar uma fala?"), _("Ainda bem. Prefiro começar a conversar e ver onde o assunto vai dar."), _("Não precisa começar com 'no seu tempo'. Eu também estive na rua hoje."), _("Vou dar uma volta por aqui. Até.")),
         "favor_dora": (_("Você tira folga da montagem?"), _("Tiro. Nesses dias eu consigo olhar uma parede sem calcular quantas obras cabem."), _("Às vezes só quero ver o que outra pessoa colocou e ficar quieta um pouco."), _("Vou olhar o céu antes de pensar no varal. Até.")),
         "favor_iara": (_("Você olha o mundo sem enquadrar?"), _("Tento. Às vezes eu reparo num risco de luz e já imagino a foto, mas deixo a câmera na bolsa."), _("Tenho um monte de imagens que só ficaram comigo. Não estraga nada não fotografar."), _("Vou abrir a janela de verdade. Até!")),
         "copa_tomas": (_("Dá para falar sem conferir a reserva do campo?"), _("Dá! Se eu começar a organizar o jogo de novo, me avisa. Às vezes só quero assistir tb"), _("Tem partida que eu acompanho sem saber a classificação. Só pela jogada."), _("Vou procurar uma sombra fora da lateral. Até.")),
         "copa_danilo": (_("Aqui também precisa conferir documento?"), _("Não, seu oi já veio completo. Depois de uma rodada eu gosto de conversar sem separar pilha de papel."), _("Às vezes demoro a responder porque ainda estou guardando tudo. É pausa, não pendência sua."), _("Vou guardar os papéis. Até!")),
-        "copa_renato": (_("Mensagem sua sempre vira aviso no grupo?"), _("Esta não. Aprendi a separar uma conversa de um comunicado, pelo menos na minha intenção."), _("Se eu começar a narrar sua resposta como gol, pode pedir silêncio."), _("Vou largar o celular um pouco. Até!")),
+        "copa_renato": (_("Mensagem sua sempre vira aviso no grupo?"), _("Esta não! Esta é só para você. Eu acho."), _("Se eu começar a narrar sua resposta como gol, pode pedir silêncio."), _("Vou largar o celular um pouco. Até!")),
     }
     for _cid, (_pergunta, _resposta, _continuacao, _tchau) in _CHAT_APRESENTACOES.items():
         CHAT_ROTEIROS[_cid] = [_chat_assunto("apresentacao", _pergunta, _resposta, _continuacao, _tchau)]
@@ -71,7 +71,7 @@ init 6 python:
             (_("Qual seu programa de baixo orçamento?"), _("Comida que dá para dividir e caminhada sem ingresso. Só aviso antes quanto posso gastar."), _("Gosto de voltar por outra rua. Parece passeio maior e custa o mesmo par de sapatos.")),
         ],
         "saude_npc_recepcao": [
-            (_("Como você prefere que eu fale com você no ambulatório?"), _("Se tiver gente esperando, pergunta se é uma boa hora. Nem todo silêncio atrás do balcão é intervalo."), _("Por aqui eu respondo depois. Não manda nome de paciente para abreviar a história.")),
+            (_("Como você prefere que eu fale com você no ambulatório?"), _("Se tiver gente esperando, pergunta antes se dá. Às vezes eu fico quieta porque estou procurando uma ficha."), _("Por aqui eu respondo depois. Não manda nome de paciente para abreviar a história.")),
             (_("O que faz depois do expediente?"), _("Gosto de ir à feira antes de voltar. Muda o barulho e ninguém pede que eu encontre uma ficha."), _("Nem sempre. Às vezes é só uma fruta. Tem dia que eu só quero sair de trás do balcão.")),
             (_("Você gosta de dias movimentados?"), _("Gosto de conversar. Gosto menos quando chamam correria de animação."), _("Meu intervalo preferido tem cadeira e uma conversa que pode ficar para amanhã.")),
         ],
@@ -82,13 +82,13 @@ init 6 python:
         ],
         "saude_npc_celia": [
             (_("O que ajuda na hora de conversar com você?"), _("Não precisa falar como se eu fosse criança. Só deixa eu terminar de ler antes de trocar a tela."), _("Perguntar onde eu parei ajuda mais do que segurar meu dedo e escolher por mim.")),
-            (_("Você gosta de ler no celular?"), _("De mensagem eu gosto. Se o texto é comprido, apoio o celular e leio de mais longe."), _("E gosto de reler sem uma tela fugir para o lado. Até receita tem sua hora de esperar.")),
+            (_("Você gosta de ler no celular?"), _("De mensagem eu gosto. Se o texto é comprido, apoio o celular e leio de mais longe."), _("E gosto de reler com calma. Quando a tela pula sozinha, eu me perco e começo tudo de novo.")),
             (_("Qual é uma pausa boa para você?"), _("Cadeira perto da janela e tempo para terminar uma história. Não uma lista de recomendações."), _("Se tiver alguém para contar o final comigo, melhor. Mas sem contar antes que eu chegue lá.")),
         ],
         "st_npc_joana": [
             (_("Que conversa você quer ter fora dos testes?"), _("Uma que não comece com 'já que você usa leitor de tela'. Também sei falar de livro ruim."), _("Se eu achar uma interface ruim, aviso quando estiver a fim. Hoje não abri expediente.")),
             (_("O que você anda lendo?"), _("Contos. Gosto da falta de espaço para enrolação. Um parágrafo pode mudar toda a história."), _("Às vezes volto para ouvir a primeira frase de novo. Boa abertura aguenta saber o final.")),
-            (_("Você toparia um clube de leitura?"), _("Toparia se pudesse discordar sem pedir desculpa. E se o arquivo chegasse antes do encontro."), _("Camisa eu deixo para a outra parte do clube. Livro não precisa virar uniforme.")),
+            (_("Você toparia um clube de leitura?"), _("Toparia se pudesse discordar sem pedir desculpa. E se o arquivo chegasse antes do encontro."), _("Camisa eu deixo para a outra parte do clube. Eu quero é o livro.")),
         ],
         "st_npc_rayane": [
             (_("O que você quer fazer fora do clube?"), _("Pedalar sem mochila de entrega. A mesma rua fica diferente quando não tem prazo na chegada."), _("Só não vou prometer passeio por mensagem. Preciso ver o dia e a energia das pernas.")),
@@ -103,7 +103,7 @@ init 6 python:
         "favor_helena": [
             (_("O que gosta de ver quando visita uma mostra?"), _("Gosto de descobrir uma tentativa. A pessoa não precisa ter vencido alguma coisa para me interessar."), _("Se houver um desenho que ficou pelo caminho, geralmente é ali que eu paro.")),
             (_("Você consegue olhar sem corrigir?"), _("Consigo. Fico desconfiada quando começo uma visita procurando o que falta em vez do que está diante de mim."), _("Na optativa eu preciso avaliar. Numa galeria posso simplesmente gostar e continuar andando.")),
-            (_("O que leva para um café?"), _("Um caderno pequeno. Não para trabalhar escondido; para não escrever na margem do guardanapo de alguém."), _("Às vezes não abro. Também gosto quando a conversa ocupa as mãos e o caderno descansa.")),
+            (_("O que leva para um café?"), _("Um caderno pequeno. Não para trabalhar escondido; para não escrever na margem do guardanapo de alguém."), _("Às vezes nem abro. Se a conversa está boa, o caderno fica na bolsa.")),
         ],
         "favor_nara": [
             (_("Como você quer apresentar seu trabalho agora?"), _("Quero mostrar as histórias pequenas também. Gosto da arara, mas não é o meu único endereço."), _("Quero que a pessoa olhe a placa e saiba que a arara é minha. E que tem mais história ali. Só não sei ainda como escrever isso.")),
@@ -197,7 +197,7 @@ init 6 python:
 
     _CHAT_SEMANAS = {
         "developer_ai": [
-            (_("Qual ideia ficou só no caderno?"), _("Uma lista que recomenda o que eu já gosto. Percebi que ela era ótima em nunca me surpreender."), _("Guardei o desenho. Nem toda ideia precisa virar tarefa para valer a conversa.")),
+            (_("Qual ideia ficou só no caderno?"), _("Uma lista que recomenda o que eu já gosto. Percebi que ela era ótima em nunca me surpreender."), _("Guardei o desenho mesmo assim. Ficou bonito, vai.")),
             (_("Você faz algo sem recomendação automática?"), _("Escolho música pelo nome da faixa às vezes. O resultado é meio loteria, mas a loteria é minha."), _("Gosto de encontrar alguma coisa que eu não teria procurado.")),
             (_("Como é a sua pausa do almoço?"), _("Tento deixar o celular virado para baixo. Às vezes lembro que tenho comida antes de ter uma resposta."), _("O mundo aguenta uns minutos sem a minha próxima hipótese.")),
             (_("O que te anima em aprender uma coisa nova?"), _("O começo, quando ainda faço perguntas muito simples. Depois tento não perder o direito de fazê-las."), _("É bom ter alguém que aguente ouvir 'mas por quê?' sem achar afronta.")),
@@ -340,7 +340,7 @@ init 6 python:
             (_("Vai ter conversa depois destas semanas?"), _("Se depender de mim, sim. Sem exigir que você apareça com bug novo para justificar o oi."), _("Talvez com trocadilho. Não quero fazer promessa que eu sei que não vou cumprir.")),
         ],
         "st_qualidade": [
-            (_("Você lê todas as avaliações mesmo?"), _("No expediente eu tento entender padrões. Fora dele eu não vou carregar a loja inteira na cabeça."), _("Meu descanso não precisa virar uma amostra representativa de nada.")),
+            (_("Você lê todas as avaliações mesmo?"), _("No expediente eu tento entender padrões. Fora dele eu não vou carregar a loja inteira na cabeça."), _("Fim de semana, então, eu nem abro a loja.")),
             (_("Qual livro prende você?"), _("O que me dá vontade de perguntar por que alguém fez uma escolha, sem me entregar a resposta na mesma linha."), _("Também gosto de rir. Nem toda página precisa melhorar minha competência.")),
             (_("Você gosta de café ou só da pausa?"), _("Da pausa com café. Separados os dois ainda funcionam, mas juntos são mais simpáticos."), _("Tem dia que o silêncio da mesa é o melhor ingrediente.")),
             (_("O que você olha numa exposição?"), _("Primeiro o que me fez parar. Depois tento perceber por que eu estava indo embora tão rápido."), _("Não escrevo relatório. Às vezes eu só gostei da cor.")),
@@ -410,7 +410,7 @@ init 6 python:
             (_("O que você gostaria de levar deste período?"), _("A confiança de que dá para apontar uma pendência sem atacar quem trabalhou nela."), _("E algum café bom. Ainda temos esse assunto em aberto.")),
         ],
         "co_supervisora": [
-            (_("Como você faz uma pausa na central?"), _("Aviso e saio do alcance da cadeira. Se continuo sentada ali, a pausa vira atendimento sem nome."), _("Também preciso lembrar o resto da equipe de que isso vale para eles.")),
+            (_("Como você faz uma pausa na central?"), _("Aviso e saio da cadeira. Se eu fico sentada ali, sempre vem alguém me perguntar alguma coisa."), _("Também preciso lembrar o resto da equipe de que isso vale para eles.")),
             (_("Você gosta de conversar com gente fora do trabalho?"), _("Gosto quando não precisam que eu resolva alguma coisa antes do oi."), _("Posso até ouvir um problema. Só quero escolher se tenho tempo para entrar nele.")),
             (_("Qual é um almoço tranquilo?"), _("Um em que ninguém liga dizendo que já tá descendo antes de eu acabar de comer."), _("Se eu consigo ouvir o fim de uma história na mesa, percebo que a pausa aconteceu.")),
             (_("Você prefere feira ou mercado?"), _("Feira quando posso demorar. Mercado quando preciso resolver o básico e voltar."), _("Não são versões melhor e pior do mesmo passeio. Tem dia que eu preciso de cada um.")),
@@ -557,7 +557,7 @@ init 6 python:
     _CHAT_DESPEDIDAS = {
         "developer_ai": _("Pode chamar quando tiver uma pergunta ou só uma ideia impossível para rabiscar. Nem toda conversa precisa sair do papel."),
         "developer_requirements": _("Pode aparecer com uma dúvida ou com vontade de tomar café. Se estas semanas estão acabando, a conversa não precisa ganhar um prazo também."),
-        "developer_coding": _("Quando quiser conversar, pode mandar. Se eu estiver fazendo jantar, respondo depois; o telefone não fecha junto com o expediente."),
+        "developer_coding": _("Quando quiser conversar, pode mandar. Se eu estiver fazendo jantar, respondo depois."),
         "developer_management": _("Não vou agendar o próximo oi. Pode chamar quando tiver vontade, sem preparar um motivo que pareça produtivo."),
         "developer_quality": _("Se aparecer uma dúvida, podemos pensar juntos. E, se não aparecer, também cabe conversar sem transformar o encontro numa aula."),
         "developer_project": _("Se nos encontrarmos pela cidade, pode chamar para uma volta. Com um banco no caminho, melhor."),
@@ -568,10 +568,10 @@ init 6 python:
         "st_mentora": _("O próximo café pode ser sem pauta. E, se eu esquecer a água, pode me lembrar antes de abrir qualquer assunto de produto."),
         "st_techlead": _("Se tiver vontade de continuar uma pergunta, pode mandar. Se for um convite para caminhar, talvez eu responda ainda mais rápido."),
         "st_mobile": _("O convite para conversar continua, mesmo sem build nem bug no assunto. Trocadilho ruim eu posso acabar mandando sem você pedir."),
-        "st_qualidade": _("Pode chamar para pedir uma indicação de livro ou só conversar na pausa. Nem todo assunto precisa terminar numa avaliação."),
+        "st_qualidade": _("Pode chamar para pedir uma indicação de livro ou só conversar na pausa. Eu gosto."),
         "st_ceo": _("Pode mandar um oi sem proposta junto. Quero conseguir conversar sem procurar onde cabe uma apresentação no meio."),
         "st_estudante": _("Se quiser conversar, manda mensagem. Respondo quando sair da aula; o intervalo pode ter assunto que não envolve aplicativo."),
-        "co_mentora": _("Pode chamar sem número de protocolo. Um café não precisa virar reunião só porque a gente sabe organizar uma."),
+        "co_mentora": _("Pode chamar, não precisa de protocolo. Se for para um café, melhor ainda."),
         "co_legado": _("Se quiser ouvir um causo, pode pedir. Se quiser outro assunto, também aceito; minha caneca não tem exclusividade sobre a conversa."),
         "co_dev": _("Pode chamar mesmo quando não tiver uma aba para me indicar. Eu preciso de bons motivos para fechar o navegador e olhar a rua."),
         "co_qualidade": _("Se me chamar para uma pausa, vou tentar deixar a ata de fora. Só não prometo ficar quieta se o café estiver ruim."),
@@ -730,7 +730,7 @@ init 6 python:
         ],
         "co_legado": [
             (_("Você gosta de feira de usados?"), _("Gosto de perguntar para que servia uma coisa e descobrir que minha hipótese estava completamente errada."), _("Só não posso levar todo objeto curioso para disputar lugar com os cabos.")),
-            (_("Você se acostuma com tecnologia fora do trabalho?"), _("Na velocidade em que preciso. Nem tudo novo precisa virar obrigação minha no dia do lançamento."), _("Se algo melhora minha vida, aprendo. Se só mudou o lugar do botão, eu reclamo um pouco antes.")),
+            (_("Você se acostuma com tecnologia fora do trabalho?"), _("Devagar. Quando sai coisa nova, eu espero alguém testar primeiro."), _("Se algo melhora minha vida, aprendo. Se só mudou o lugar do botão, eu reclamo um pouco antes.")),
         ],
         "co_dev": [
             (_("Você desenha bem?"), _("Desenho o suficiente para alguém perguntar que bicho é aquele. Nem sempre era bicho."), _("Estou tentando gostar da tentativa antes de pedir para a ferramenta endireitar tudo.")),

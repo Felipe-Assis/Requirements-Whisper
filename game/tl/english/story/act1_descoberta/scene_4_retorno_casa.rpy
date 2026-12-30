@@ -69,20 +69,14 @@ translate english scene_4_retorno_casa_054ba4dc:
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:65
 translate english scene_4_retorno_casa_a8c8b07c:
 
-    # "Hoje percebi como a teoria sobre metodologias ágeis vista na faculdade realmente faz sentido no mundo real."
-    "Hoje percebi como a teoria sobre metodologias ágeis vista na faculdade realmente faz sentido no mundo real."
-
-# game/story/act1_descoberta/scene_4_retorno_casa.rpy:67
-translate english scene_4_retorno_casa_53ae6554:
-
-    # "A colaboração da equipe e a comunicação constante foram essenciais para entender como o trabalho flui na prática."
-    "A colaboração da equipe e a comunicação constante foram essenciais para entender como o trabalho flui na prática."
+    # "Hoje a equipe me mostrou o caminho inteiro do projeto, da conversa com os usuários até pôr no ar."
+    "Hoje a equipe me mostrou o caminho inteiro do projeto, da conversa com os usuários até pôr no ar."
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:70
 translate english scene_4_retorno_casa_6de06bb4:
 
-    # "Talvez amanhã eu tente interagir mais com a equipe e observar melhor como cada um contribui para o projeto..."
-    "Talvez amanhã eu tente interagir mais com a equipe e observar melhor como cada um contribui para o projeto..."
+    # "Amanhã eu quero conversar com mais gente da equipe."
+    "Amanhã eu quero conversar com mais gente da equipe."
 
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:71
 translate english scene_4_retorno_casa_1bfe9940:
@@ -99,8 +93,8 @@ translate english scene_4_retorno_casa_6320f3ac:
 # game/story/act1_descoberta/scene_4_retorno_casa.rpy:84
 translate english scene_4_retorno_casa_7d6feb35:
 
-    # "Aprendizado da semana: Metodologias ágeis não são só um tema de prova. São parte do dia a dia do desenvolvimento de software e fazem toda diferença para a equipe."
-    "Aprendizado da semana: Metodologias ágeis não são só um tema de prova. São parte do dia a dia do desenvolvimento de software e fazem toda diferença para a equipe."
+    # "Na primeira reunião já se falou de banco de dados e de teste. E o [NOME_DEVELOPER_SECURITY] avisou que segurança não pode ficar para o fim."
+    "Na primeira reunião já se falou de banco de dados e de teste. E o [NOME_DEVELOPER_SECURITY] avisou que segurança não pode ficar para o fim."
 
 
 translate english strings:

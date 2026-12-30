@@ -231,7 +231,7 @@ label im_saude_mentoria_5:
     "{i}Você anota as duas sugestões para o [NOME_DEVELOPER_TEST], com o tempo que ela levou para achar o botão. Tarefa clara, pensar em voz alta, não ajudar, anotar onde trava. Simples de dizer; difícil de não ajudar.{/i}"
     show doutora_2 positive at clinica_enquadramento(right_zoom)
     doutora_2 "Cinco encontros, hein? Teve triagem, retorno, recepção, cronômetro e agora a Dona Célia."
-    doutora_2 "Agora você sabe olhar um ambulatório."
+    doutora_2 "E hoje foi você que me mostrou uma coisa que eu não tinha visto."
     hide doutora_2
     with dissolve
     hide saude_npc_celia

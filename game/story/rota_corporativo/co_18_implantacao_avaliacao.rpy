@@ -48,7 +48,7 @@ label co_18_implantacao_avaliacao:
     with fade
 
     $ corp_foco(0.30, 1.12, t=0, y=0.4, desfoque=0)
-    "{i}Meia-noite e cinco. Na sala de servidores, você confere o backup com [NOME_CO_LEGADO]. No canto, o rack bege da Tia Neide pisca, como quem também está de plantão.{/i}"
+    "{i}Meia-noite e cinco. Na sala de servidores, você confere o backup com [NOME_CO_LEGADO]. No canto, o rack bege da Tia Neide pisca.{/i}"
     show co_legado thinking at corp_chega(985, 0.62)
     with dissolve
     $ corp_foco("co_legado", 1.10, t=2.4)
@@ -119,7 +119,7 @@ label co_18_implantacao_avaliacao:
             $ corp_foco("co_mentora", 1.16)
             co_mentora "É para isso que serve o critério de parada. Ninguém precisa ser herói às 2h da manhã."
 
-        "Seguir assim; quase ninguém consulta chamado antigo.":
+        "Seguir assim. Quase ninguém consulta chamado antigo.":
             $ co_erro("co_ok_janela")
             play sound "audio/effects/phone_rining.ogg"
             "{i}O telefone no viva-voz dá sinal. É a [NOME_CO_SUPERVISORA], que ouviu tudo pela linha aberta.{/i}"
@@ -368,7 +368,7 @@ label co_18_implantacao_avaliacao:
 
     call co_18_foto from _jc_co_18_foto
     "{i}No caminho para o ônibus, você pensa no chamado 48213. Oito semanas atrás, era só uma linha com a solução vazia.{/i}"
-    "{i}Agora ele tem história, trilha e alguém do outro lado que sabe o que foi feito. E o ciclo não termina aqui: ele volta a ouvir quem usa.{/i}"
+    "{i}Agora ele tem história, trilha e alguém do outro lado que sabe o que foi feito.{/i}"
 
     scene black
     with fade
@@ -376,7 +376,7 @@ label co_18_implantacao_avaliacao:
     pause 1.0
     window show
 
-    "Fim da Semana 8\n\nAprendizado: num sistema legado, a implantação não encerra o ciclo. Ela abre a próxima conversa."
+    "Fim da Semana 8\n\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela."
 
     return
 

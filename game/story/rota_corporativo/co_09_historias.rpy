@@ -129,7 +129,7 @@ label co_09_historias:
         co_mentora "Pensa no que o [NOME_CO_SOLICITANTE] ia ver na consulta em cada caso. E em quem é a dona do processo da central."
         menu (tipo="trabalho", questao="co_ok_caso_limite"):
             "Como registrar o caso e confirmar?"
-            "Descrição vazia mantém Em atendimento e mostra uma orientação; confirmar com a dona da regra." (ajuda=True, orientacao=_("Sem descrição, publicar Resolvido esconderia do solicitante o que foi feito. Manter Em atendimento e orientar o preenchimento preserva o chamado; a dona da regra precisa confirmar esse comportamento.")):
+            "Descrição vazia mantém Em atendimento e mostra uma orientação. Confirmar com a dona da regra." (ajuda=True, orientacao=_("Sem descrição, publicar Resolvido esconderia do solicitante o que foi feito. Manter Em atendimento e orientar o preenchimento preserva o chamado; a dona da regra precisa confirmar esse comportamento.")):
                 show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
                 co_mentora "Agora sim. O caso fica escrito, todo mundo sabe o que a tela vai fazer, e a [NOME_CO_SUPERVISORA] confirma, porque é a equipe dela que vai preencher."
 

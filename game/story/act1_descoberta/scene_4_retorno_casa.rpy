@@ -87,11 +87,10 @@ label scene_4_retorno_casa:
     $ advance_minutes(5)
 
     "{i}Já na cama, você pega o celular novamente e faz uma pequena anotação para não esquecer:{/i}"
-    "Hoje percebi como a teoria sobre metodologias ágeis vista na faculdade realmente faz sentido no mundo real."
-    "A colaboração da equipe e a comunicação constante foram essenciais para entender como o trabalho flui na prática."
+    "Hoje a equipe me mostrou o caminho inteiro do projeto, da conversa com os usuários até pôr no ar." id scene_4_retorno_casa_a8c8b07c
 
     # Reflexão do jogador (monólogo)
-    "Talvez amanhã eu tente interagir mais com a equipe e observar melhor como cada um contribui para o projeto..."
+    "Amanhã eu quero conversar com mais gente da equipe." id scene_4_retorno_casa_6de06bb4
     "Por agora, é hora de descansar."
     $ advance_minutes(10)
 
@@ -105,6 +104,6 @@ label scene_4_retorno_casa:
     window show
 
     # Reflexão acadêmica
-    "Aprendizado da semana: Metodologias ágeis não são só um tema de prova. São parte do dia a dia do desenvolvimento de software e fazem toda diferença para a equipe."
+    "Na primeira reunião já se falou de banco de dados e de teste. E o [NOME_DEVELOPER_SECURITY] avisou que segurança não pode ficar para o fim." id scene_4_retorno_casa_7d6feb35
 
     return

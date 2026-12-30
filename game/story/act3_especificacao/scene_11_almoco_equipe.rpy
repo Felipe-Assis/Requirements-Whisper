@@ -251,7 +251,6 @@ label scene_11_almoco_equipe:
     with dissolve
 
     "{i}O almoço termina em clima leve, com risos e provocações saudáveis entre os colegas.{/i}"
-    "{i}Você sente que as conexões vão além do profissional — a amizade e a troca de experiências fazem toda diferença no ambiente.{/i}"
 
     $ cam25_sai(0)
     play music music_office_focused fadein 1.5

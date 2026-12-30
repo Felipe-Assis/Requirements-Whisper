@@ -403,9 +403,9 @@ label .regra:
 
         "Ordem de chegada: quem chegou primeiro é chamado primeiro." if "chegada" not in co_retro_fila_regras:
             $ _co_regra = "chegada"
-        "Prioridade; no empate, quem chegou primeiro." if "prioridade" not in co_retro_fila_regras:
+        "Prioridade, e no empate quem chegou primeiro." if "prioridade" not in co_retro_fila_regras:
             $ _co_regra = "prioridade"
-        "Prioridade; no empate, quem tem o prazo mais curto." if "prazo" not in co_retro_fila_regras:
+        "Prioridade, e no empate quem tem o prazo mais curto." if "prazo" not in co_retro_fila_regras:
             $ _co_regra = "prazo"
         "Ficar com esta regra." if co_retro_fila_regras:
             jump .fim_fila

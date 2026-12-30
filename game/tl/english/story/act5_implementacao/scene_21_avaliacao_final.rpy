@@ -75,18 +75,12 @@ translate english scene_21_avaliacao_final_4c0b02e0:
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:133
 translate english scene_21_avaliacao_final_7f178c2b:
 
-    # "{i}De volta ao quarto, fecha o notebook e sente um misto de alívio, orgulho e vontade de recomeçar — já imaginando o próximo projeto.{/i}"
-    "{i}De volta ao quarto, fecha o notebook e sente um misto de alívio, orgulho e vontade de recomeçar — já imaginando o próximo projeto.{/i}"
+    # "{i}De volta ao quarto, você fecha o notebook. Amanhã não tem daily.{/i}"
+    "{i}De volta ao quarto, você fecha o notebook. Amanhã não tem daily.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:143
 translate english scene_21_avaliacao_final_96a7b387:
 
-    # "{i}Fim da Semana 8 — Projeto entregue, ciclo concluído.{/i}"
-    "{i}Fim da Semana 8 — Projeto entregue, ciclo concluído.{/i}"
-
-# game/story/act5_implementacao/scene_21_avaliacao_final.rpy:144
-translate english scene_21_avaliacao_final_4ddab31f:
-
-    # "{i}Lembre-se: na Engenharia de Software, aprender com o time, ouvir o usuário e revisar cada detalhe são diferenciais para qualquer projeto de sucesso.{/i}"
-    "{i}Lembre-se: na Engenharia de Software, aprender com o time, ouvir o usuário e revisar cada detalhe são diferenciais para qualquer projeto de sucesso.{/i}"
+    # "{i}Fim da Semana 8\n\nO ByeByeFumo está no ar.{/i}"
+    "{i}Fim da Semana 8\n\nO ByeByeFumo está no ar.{/i}"
 

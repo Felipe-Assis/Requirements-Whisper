@@ -47,7 +47,7 @@ label st_16_codificacao:
     menu (tipo="trabalho", questao="st_d16_abordagem"):
         "Como você implementa o cartão?"
 
-        "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80; cancelar mantém R$ 100) e abro um PR pequeno." (ajuda=True, orientacao=_("Testar a confirmação e o cancelamento primeiro registra o resultado esperado antes da implementação. Um PR pequeno permite revisar essa mudança e localizar a causa se algum caso falhar.")):
+        "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80, e cancelar mantém R$ 100) e abro um PR pequeno." (ajuda=True, orientacao=_("Testar a confirmação e o cancelamento primeiro registra o resultado esperado antes da implementação. Um PR pequeno permite revisar essa mudança e localizar a causa se algum caso falhar.")):
             $ st_escolher_abordagem("teste_pr")
             show st_techlead neutral at st_lugar("atras")
             st_techlead "Gosto disso. O teste é a planta da casa, ele diz o que tem que ficar de pé antes de você pôr o primeiro tijolo."

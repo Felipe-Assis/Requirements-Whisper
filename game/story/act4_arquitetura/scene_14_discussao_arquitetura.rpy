@@ -185,7 +185,7 @@ label scene_14_discussao_arquitetura:
                 show developer_coding thinking
                 developer_coding "Ela tem razão. Requisito muda. O que a gente precisa é mostrar o que essa mudança custa e combinar o que vem primeiro."
                 "{i}Recusar sem conversa fecha a porta para uma necessidade real. Vale pensar de novo.{/i}"
-            "Entregar primeiro o autosave e as escalas; investigar a integração na próxima rodada." (ajuda=True, orientacao=_("Entregar autosave e escalas primeiro preserva o trabalho combinado e os testes. A integração continua registrada para investigação; a limitação é adiar esse novo recurso sem prometer uma data.")):
+            "Entregar primeiro o autosave e as escalas. Investigar a integração na próxima rodada." (ajuda=True, orientacao=_("Entregar autosave e escalas primeiro preserva o trabalho combinado e os testes. A integração continua registrada para investigação; a limitação é adiar esse novo recurso sem prometer uma data.")):
                 $ decisao("saude_negociacao_escopo", True)
                 doutora_1 "Tudo bem. Sigo com as planilhas por enquanto, mas quero participar dessa investigação."
                 show developer_coding positive
@@ -226,7 +226,7 @@ label scene_14_discussao_arquitetura:
     with dissolve
 
     $ advance_minutes(40)
-    "{i}A equipe termina a reunião animada, cada um com novas ideias e tarefas. Você percebe como a discussão técnica aberta e colaborativa faz diferença para o sucesso do projeto.{/i}"
+    "{i}A reunião termina, e cada um volta para a mesa com uma tarefa.{/i}" id scene_14_discussao_arquitetura_08fa9309
     call evolucao_joseph_renan from _s14_joseph_renan
 
     play music music_office_relaxed fadein 1.5

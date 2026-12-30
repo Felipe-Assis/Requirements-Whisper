@@ -173,25 +173,23 @@ label scene_21_avaliacao_final:
 
     # Padding: clima de celebração e encerramento da reunião
     play sound "audio/effects/aplausos.ogg"
-    "{i}A reunião termina com os resultados e os próximos passos registrados. As oito semanas foram cheias de encontros, tentativas e revisões.{/i}"
+    "{i}A reunião termina com os resultados e os próximos passos registrados.{/i}"
 
     call scene_21_foto from _jc_scene_21_foto
     # Reflexão e aprendizado final
     scene bg onibus_tarde
     with (dissolve if im_animacoes_ligadas() else None)
-    "{i}No ônibus, a cidade passa pela janela. Você pensa em tudo que viveu: erros, acertos, amizades, superações, aprendizado e, principalmente, a confiança que foi ganhando pelo caminho.{/i}"
+    "{i}No ônibus, a cidade passa pela janela. Você lembra do primeiro dia, quando ainda não sabia o nome de ninguém.{/i}"
 
     scene expression interior_exploracao_fundo("quarto") as bg
     with dissolve
-    "{i}De volta ao quarto, fecha o notebook e sente um misto de alívio, orgulho e vontade de recomeçar — já imaginando o próximo projeto.{/i}"
+    "{i}De volta ao quarto, você fecha o notebook. Amanhã não tem daily.{/i}" id scene_21_avaliacao_final_7f178c2b
 
     window hide
     pause 1.1
     window show
 
-    "{i}Fim da Semana 8 — Projeto entregue, ciclo concluído.{/i}"
-    "{i}Você percebeu que a prática consolidou tudo que aprendeu na universidade, e que agora tem base para encarar os próximos desafios.{/i}"
-    "{i}Lembre-se: na Engenharia de Software, aprender com o time, ouvir o usuário e revisar cada detalhe são diferenciais para qualquer projeto de sucesso.{/i}"
+    "{i}Fim da Semana 8\n\nO ByeByeFumo está no ar.{/i}" id scene_21_avaliacao_final_96a7b387
 
     return
 

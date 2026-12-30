@@ -123,14 +123,14 @@ translate english scene_19_testes_seguranca_ba6bae72:
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:155
 translate english scene_19_testes_seguranca_24702855:
 
-    # "{i}Já em casa, você reflete sobre como aplicar práticas de teste, checklist, e governança é indispensável — e sente orgulho do amadurecimento profissional alcançado ao longo do projeto.{/i}"
-    "{i}Já em casa, você reflete sobre como aplicar práticas de teste, checklist, e governança é indispensável — e sente orgulho do amadurecimento profissional alcançado ao longo do projeto.{/i}"
+    # "{i}Já em casa, você ainda pensa na lista do que falta testar.{/i}"
+    "{i}Já em casa, você ainda pensa na lista do que falta testar.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:171
 translate english scene_19_testes_seguranca_5b9c180d:
 
-    # "{i}Fim da Semana 7\n\nAprendizado: Testes e segurança são processos contínuos, e a maturidade de um time depende tanto de técnica quanto de cultura de colaboração e transparência.{/i}"
-    "{i}Fim da Semana 7\n\nAprendizado: Testes e segurança são processos contínuos, e a maturidade de um time depende tanto de técnica quanto de cultura de colaboração e transparência.{/i}"
+    # "{i}Fim da Semana 7\n\nAgora existe um teste que tenta abrir o histórico com o perfil da recepção. Tem que dar acesso negado.{/i}"
+    "{i}Fim da Semana 7\n\nAgora existe um teste que tenta abrir o histórico com o perfil da recepção. Tem que dar acesso negado.{/i}"
 
 translate english strings:
 

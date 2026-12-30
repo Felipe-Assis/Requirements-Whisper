@@ -232,7 +232,7 @@ testsuite cidade_viva_cenas:
             ("saude", "scene_10_criacao_casos_uso", (21, 0), [("ônibus", 1), ("Na entrada do prédio", 2), ("Quinta-feira da semana 3", 3)]),
             ("saude", "scene_18_2_codificacao_final", (19, 40), [("Na entrada do prédio", 1), ("boa noite de sono", 2)]),
             ("startup", "st_02_reuniao_ciclo", (11, 30), [("{i}", 1), ("portão verde", 2), ("Quarta-feira, dez", 3)]),
-            ("startup", "st_07_social", (17, 0), [("sobe a rua até o ponto", 1), ("se constrói no intervalo", 2)]),
+            ("startup", "st_07_social", (17, 0), [("sobe a rua até o ponto", 1)]),
             ("startup", "st_11_inspecao", (21, 0), [("amarela do casarão", 1), ("Quarta à tarde", 2)]),
             ("startup", "st_14_comemoracao", (18, 0), [("Da calçada", 1), ("Às seis, você sobe", 2)]),
             ("corporativo", "co_05_entrevista", (17, 30), [("{i}", 1), ("Na porta da torre", 2), ("Quarta-feira, 10h", 3)]),

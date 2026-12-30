@@ -110,7 +110,7 @@ label st_11_inspecao:
             $ st_decidir("st_d11_inconsistente", True)
             show st_qualidade sentada at st_lugar("sentada")
             st_qualidade "Oxe, e eu passei batido nesse na primeira leitura! Os dois não podem valer ao mesmo tempo."
-        "O RF08 é só ambíguo; falta dizer onde guarda.":
+        "O RF08 é só ambíguo. Falta dizer onde guarda.":
             $ st_decidir("st_d11_inconsistente", False)
             show st_qualidade sentada at st_lugar("sentada")
             st_qualidade "Mas não adianta dizer o lugar. Num banco ou no outro, um diz \"para sempre\" e o outro diz \"apaga em 15 dias\". Não tem como os dois valerem ao mesmo tempo."

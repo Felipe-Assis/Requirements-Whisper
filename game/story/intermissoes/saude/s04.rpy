@@ -134,7 +134,7 @@ label im_saude_s4_ajudar_developer_test:
     $ cam25_foco(0.5, 0.32, 1.18)
     developer_test "Esse aqui vai pro bolso! Segunda cedo vira teste automatizado."
     $ cam25_sai()
-    "{i}Ele dobra o guardanapo com cuidado, como quem guarda um documento oficial. Para ele, é.{/i}"
+    "{i}Ele dobra o guardanapo com cuidado e guarda no bolso.{/i}"
     hide developer_test
     with dissolve
     return

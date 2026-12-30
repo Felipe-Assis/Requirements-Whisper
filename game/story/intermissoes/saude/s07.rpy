@@ -13,7 +13,7 @@ label im_saude_abertura_7:
     if any(d[0] == "hora extra" for d in im_registro_semana()["descontos"]):
         "{i}A noite em claro da semana passada ainda cobra: hoje o tempo livre é mais curto.{/i}"
     if energia_cansaco():
-        "{i}Seus olhos ardem de tanto ler log. Hoje, uma pausa de verdade pode valer mais do que outra tarefa.{/i}"
+        "{i}Seus olhos ardem de tanto ler log. Talvez seja melhor parar um pouco.{/i}"
     return
 
 

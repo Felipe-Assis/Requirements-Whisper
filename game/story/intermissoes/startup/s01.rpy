@@ -53,7 +53,7 @@ label im_startup_descansar_terraco:
     "{i}A escada estreita termina no deck de madeira do terraço. Entre dois prédios, aparece um pedaço do Pão de Açúcar.{/i}"
     if im_semana_atual == 6:
         if game_hour < 19:
-            "{i}Às sete em ponto, o varal de lâmpadas acende sozinho, uma de cada vez, como se alguém tivesse lembrado de você.{/i}"
+            "{i}Às sete em ponto, o varal de lâmpadas acende sozinho, uma de cada vez.{/i}"
         else:
             "{i}O varal de lâmpadas já está aceso. Lá embaixo, Botafogo troca o barulho de trabalho pelo barulho de bar.{/i}"
     if energia_cansaco():
@@ -81,7 +81,6 @@ label im_startup_descansar_ponto:
     else:
         "{i}Um vendedor de mate passa com os dois galões nas costas: \"Olha o mate, olha o limão!\" Você compra um copo.{/i}"
         "{i}Na mureta da praia, gente de todo tipo olhando o mar. Você fica ali até o copo esvaziar.{/i}"
-        "{i}A volta é mais leve que a ida.{/i}"
     $ cam25_sai(1.0)
     return
 
@@ -207,7 +206,6 @@ label im_startup_s1_estudar_sala_vidro:
     with dissolve
     $ cam25_sai(1.2)
     "{i}Você volta à parede. Dos seis em \"Fazendo\", três esperam uma resposta. Ninguém está trabalhando neles agora.{/i}"
-    "{i}Cartão parado não aparece como problema. Aparece como demora.{/i}"
     return
 
 label im_startup_s1_conversar_st_qualidade:

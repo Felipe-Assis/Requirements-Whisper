@@ -177,14 +177,14 @@ translate english scene_17_tarde_estudos_tecnicos_76d475db:
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:127
 translate english scene_17_tarde_estudos_tecnicos_79c995fa:
 
-    # "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. Agora entende, na prática, como o gerenciamento de riscos e o acompanhamento do cronograma são vitais para o sucesso de um projeto — bem além da teoria.{/i}"
-    "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. Agora entende, na prática, como o gerenciamento de riscos e o acompanhamento do cronograma são vitais para o sucesso de um projeto — bem além da teoria.{/i}"
+    # "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}"
+    "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}"
 
 # game/story/act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy:140
 translate english scene_17_tarde_estudos_tecnicos_3ea72cf3:
 
-    # "Fim da Semana 5\n\nAprendizado: Gestão de riscos e cronogramas não são só burocracia. Quando bem aplicados, garantem organização, transparência e qualidade no desenvolvimento de software."
-    "Fim da Semana 5\n\nAprendizado: Gestão de riscos e cronogramas não são só burocracia. Quando bem aplicados, garantem organização, transparência e qualidade no desenvolvimento de software."
+    # "Fim da Semana 5\n\nA primeira entrega leva o autosave do histórico e o cálculo da HAD. O resto ficou no backlog, com o motivo anotado."
+    "Fim da Semana 5\n\nA primeira entrega leva o autosave do histórico e o cálculo da HAD. O resto ficou no backlog, com o motivo anotado."
 
 translate english strings:
 

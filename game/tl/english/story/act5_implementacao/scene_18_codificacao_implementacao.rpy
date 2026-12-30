@@ -138,12 +138,6 @@ translate english scene_18_codificacao_implementacao_586fc5c5:
     # developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
     developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
 
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:139
-translate english scene_18_codificacao_implementacao_9bbd94e9:
-
-    # "{i}Você percebe como cada escolha de implementação influencia não só o produto final, mas todo o andamento do projeto — inclusive sua rotina, saúde e a relação com os colegas.{/i}"
-    "{i}Você percebe como cada escolha de implementação influencia não só o produto final, mas todo o andamento do projeto — inclusive sua rotina, saúde e a relação com os colegas.{/i}"
-
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:142
 translate english scene_18_codificacao_implementacao_1b28c681:
 
@@ -174,23 +168,11 @@ translate english scene_18_codificacao_implementacao_631f441e:
     # "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
     "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
 
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:162
-translate english scene_18_codificacao_implementacao_e285b47b:
-
-    # "{i}A teoria da faculdade, finalmente, faz sentido na prática.{/i}"
-    "{i}A teoria da faculdade, finalmente, faz sentido na prática.{/i}"
-
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:168
 translate english scene_18_codificacao_implementacao_9efe23bb:
 
-    # "{i}Fim da Semana 6\n\nAprendizado: Conceitos avançados de programação e atenção à qualidade tornam o desenvolvimento mais eficiente e menos estressante.{/i}"
-    "{i}Fim da Semana 6\n\nAprendizado: Conceitos avançados de programação e atenção à qualidade tornam o desenvolvimento mais eficiente e menos estressante.{/i}"
-
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:169
-translate english scene_18_codificacao_implementacao_526a3d6c:
-
-    # "{i}Aplicar teoria na prática transforma desafios em crescimento real.{/i}"
-    "{i}Aplicar teoria na prática transforma desafios em crescimento real.{/i}"
+    # "{i}Fim da Semana 6\n\nO cadastro de pacientes já tem código. Semana que vem é a vez dos testes.{/i}"
+    "{i}Fim da Semana 6\n\nO cadastro de pacientes já tem código. Semana que vem é a vez dos testes.{/i}"
 
 translate english strings:
 

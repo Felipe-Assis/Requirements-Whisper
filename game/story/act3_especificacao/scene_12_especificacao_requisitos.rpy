@@ -132,7 +132,7 @@ label scene_12_especificacao_requisitos:
             $ decisao("saude_d12_fagerstrom", False)
             show developer_requirements mesa thinking
             developer_requirements "O texto até pode ficar melhor, mas o sistema ia continuar fazendo a mesma coisa. O risco tá nos valores que a tabela não cobre."
-        "Tiraria a tabela do requisito; a equipe consulta a escala depois.":
+        "Tiraria a tabela do requisito. A equipe consulta a escala depois.":
             $ decisao("saude_d12_fagerstrom", False)
             show developer_requirements mesa thinking
             developer_requirements "Sem a tabela, cada um pode pegar uma versão da escala. É por ela que a gente confere se o cálculo tá certo."

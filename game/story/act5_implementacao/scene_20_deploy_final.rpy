@@ -161,7 +161,7 @@ label scene_20_deploy_final:
     hide developer_requirements
     hide screen chamada_recebida_aviso
 
-    "{i}O time troca olhares e sorri, sentindo a pressão e a responsabilidade do momento. Hora de unir forças para o grande push final!{/i}"
+    "{i}O time se olha e sorri. Falta pouco.{/i}" id scene_20_deploy_final_dfb059b2
 
     # Mini-game: Resolver último bug crítico antes do deploy (simulado)
     scene bg escritorio_interior_tarde_ocupado
@@ -245,15 +245,14 @@ label scene_20_deploy_final:
     $ advance_minutes(29)
     $ time_at_least(18, 30)
     $ energia_gastar(2, _("dia de deploy"))
-    "{i}Ao cair da noite, a equipe celebra. Você sente orgulho do caminho, das amizades e da carreira que começa a construir.{/i}"
-    "{i}Relembra cada desafio, cada sprint, cada conceito, cada apoio dos colegas e até os bugs superados com bom humor.{/i}"
-    "{i}O projeto está online, mas a avaliação final ainda está por vir...{/i}"
+    "{i}À noite, a equipe comemora com a pizza que o [NOME_DEVELOPER_AI] prometeu.{/i}" id scene_20_deploy_final_bc533e92
+    "{i}Amanhã tem a apresentação para o pessoal do Instituto.{/i}" id scene_20_deploy_final_b4708ea6
     call evolucao_joseph_risoto from _s20_joseph_risoto
 
     window hide
     pause 1.2
     window show
 
-    "{i}O sistema está no ar.\n\nAprendizado: Deploy é muito mais do que apertar um botão — é o resultado de planejamento, testes, comunicação, domínio técnico e espírito de equipe.{/i}"
+    "{i}O sistema está no ar.\n\nO cadastro que travava depois de mil pacientes passou no teste.{/i}"
 
     return

@@ -69,7 +69,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             "Jujuba espera a bola com uma pessoa conhecida":
                 $ favor_escolher("animais", "legenda", "bola")
                 favor_bento "Essa aí já deu o papo sozinha!"
-            "Um momento no acolhimento; conheça também sua rotina":
+            "Um momento no acolhimento. Conheça também sua rotina":
                 $ favor_escolher("animais", "legenda", "rotina")
                 favor_bento "Essa dá vontade de perguntar como é o resto do dia dela."
         call screen favor_folha(_("Revisão com Bento"), [(_("Aproximação"), _("Demora com pessoas novas. Esta informação fica junto da foto, não escondida no fim.")), (_("Ainda precisamos conversar"), _("Convivência com outros animais permanece em aberto.")), (_("Onde Jujuba está"), _("Em lar temporário, com alguém da equipe, até aparecer um lar que combine. Esta apresentação não muda isso.")), (_("Próxima ação"), _("Combinar uma conversa com a equipe. Isso não confirma visita, adoção nem retirada."))], [("aprovado", _("Conferir os cartões com Bento"), _("Bento reconhece a cadela e a conversa que poderá ter. A versão é recebida por ele."))], origem=_("Aprovação da apresentação, não decisão sobre o animal"))

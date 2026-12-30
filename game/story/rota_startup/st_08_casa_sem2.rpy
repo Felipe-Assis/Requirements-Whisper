@@ -93,6 +93,6 @@ label st_08_casa_sem2:
     pause 1.0
     window show
 
-    "{i}Fim da Semana 2\n\nPergunte pela última vez em que aconteceu. Adjetivo vira tarefa; conflito vira objetivo comum.{/i}"
+    "{i}Fim da Semana 2\n\nA [NOME_ST_ESTUDANTE] lança tudo no app e confere no caderno. Toda noite.{/i}"
 
     return

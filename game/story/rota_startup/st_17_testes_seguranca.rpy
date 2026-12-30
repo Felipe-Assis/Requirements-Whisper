@@ -104,7 +104,7 @@ label st_17_testes_seguranca:
     menu (tipo="trabalho", questao="st_d17_token"):
         "Onde guardar o token de acesso da importação bancária?"
 
-        "No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta; o app nunca pede senha do banco." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. Validade curta e consentimento da instituição limitam o acesso; a senha do banco não deve ser pedida pelo app.")):
+        "No armazenamento seguro do sistema do celular (Keychain no iPhone, Keystore no Android), com validade curta. O app nunca pede senha do banco." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. Validade curta e consentimento da instituição limitam o acesso; a senha do banco não deve ser pedida pelo app.")):
             $ st_decidir("st_d17_token", True)
             st_techlead "Isso. O cofre do sistema é feito pra guardar chave. Se a Bia perder o celular, a chave vence logo, e ela ainda revoga no banco."
 
@@ -298,7 +298,7 @@ label st_17_testes_seguranca:
     if st_bug_adiado:
         "{i}Na quinta, às nove, você e Lorena reproduzem o erro e acertam o cálculo do total. Davi envia a 1.0 para as lojas no mesmo dia.{/i}"
 
-    "{i}Fim da Semana 7\n\nTeste o pico antes que ele chegue. Dado financeiro é emprestado: guarde pouco, proteja bem e devolva quando pedirem.{/i}"
+    "{i}Fim da Semana 7\n\nO total está certo e a 1.0 foi para as lojas.{/i}"
 
     window hide
     pause 1.0

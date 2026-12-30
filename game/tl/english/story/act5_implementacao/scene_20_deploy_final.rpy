@@ -159,8 +159,8 @@ translate english scene_20_deploy_final_08e9efb6:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:119
 translate english scene_20_deploy_final_dfb059b2:
 
-    # "{i}O time troca olhares e sorri, sentindo a pressão e a responsabilidade do momento. Hora de unir forças para o grande push final!{/i}"
-    "{i}O time troca olhares e sorri, sentindo a pressão e a responsabilidade do momento. Hora de unir forças para o grande push final!{/i}"
+    # "{i}O time se olha e sorri. Falta pouco.{/i}"
+    "{i}O time se olha e sorri. Falta pouco.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:131
 translate english scene_20_deploy_final_bf019d48:
@@ -213,20 +213,14 @@ translate english scene_20_deploy_final_0e8bd818:
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:176
 translate english scene_20_deploy_final_bc533e92:
 
-    # "{i}Ao cair da noite, a equipe celebra. Você sente orgulho do caminho, das amizades e da carreira que começa a construir.{/i}"
-    "{i}Ao cair da noite, a equipe celebra. Você sente orgulho do caminho, das amizades e da carreira que começa a construir.{/i}"
-
-# game/story/act5_implementacao/scene_20_deploy_final.rpy:177
-translate english scene_20_deploy_final_541e13a8:
-
-    # "{i}Relembra cada desafio, cada sprint, cada conceito, cada apoio dos colegas e até os bugs superados com bom humor.{/i}"
-    "{i}Relembra cada desafio, cada sprint, cada conceito, cada apoio dos colegas e até os bugs superados com bom humor.{/i}"
+    # "{i}À noite, a equipe comemora com a pizza que o [NOME_DEVELOPER_AI] prometeu.{/i}"
+    "{i}À noite, a equipe comemora com a pizza que o [NOME_DEVELOPER_AI] prometeu.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:178
 translate english scene_20_deploy_final_b4708ea6:
 
-    # "{i}O projeto está online, mas a avaliação final ainda está por vir...{/i}"
-    "{i}O projeto está online, mas a avaliação final ainda está por vir...{/i}"
+    # "{i}Amanhã tem a apresentação para o pessoal do Instituto.{/i}"
+    "{i}Amanhã tem a apresentação para o pessoal do Instituto.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:184
 translate english strings:

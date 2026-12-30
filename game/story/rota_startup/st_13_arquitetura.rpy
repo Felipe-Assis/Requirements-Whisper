@@ -100,7 +100,7 @@ label st_13_arquitetura:
                     "Faço cada lançamento ter uma identidade própria desde o celular." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
                         st_techlead "Isso! Agora, quando o pedido chega repetido, o servidor reconhece."
 
-            "O celular gera um identificador único no momento do lançamento; o servidor ignora repetições com o mesmo id." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
+            "O celular gera um identificador único no momento do lançamento. O servidor ignora repetições com o mesmo id." (ajuda=True, orientacao=_("Uma identidade criada no celular permite reconhecer o mesmo lançamento quando o envio se repete. Assim a sincronização pode evitar duplicatas mesmo após perda de sinal ou nova tentativa.")):
                 $ st_decidir("st_d13_idempotencia", True)
                 show st_techlead neutral at st_lugar("vidro")
                 st_techlead "Isso tem nome, é idempotência. Pode repetir à vontade, que o resultado é o mesmo."
@@ -229,7 +229,7 @@ label st_13_negociacao:
             st_mentora "Mas a necessidade continua aí, gente. Tem seis avaliações pedindo pra digitar menos. O que a gente precisa decidir é quando investigar."
             jump st_13_negociacao
 
-        "Propor “base primeiro”: exclusão segura e duplicado na 1.0; a importação vira investigação." (ajuda=True, orientacao=_("Base primeiro preserva a exclusão segura e a correção do duplicado na entrega. A importação fica como investigação e protótipo de consentimento; o custo é adiar o recurso sem prometer integração pronta.")):
+        "Propor “base primeiro”: exclusão segura e duplicado na 1.0. A importação vira investigação." (ajuda=True, orientacao=_("Base primeiro preserva a exclusão segura e a correção do duplicado na entrega. A importação fica como investigação e protótipo de consentimento; o custo é adiar o recurso sem prometer integração pronta.")):
             "{i}Acordo proposto: entregar na 1.0 a exclusão segura e a correção do duplicado. A importação vira investigação: no demo day, mostramos o protótipo do consentimento como próximo passo, sem dados reais e sem data prometida.{/i}"
             show st_ceo thinking at st_lugar("ponta")
             st_ceo "Um protótipo do consentimento... Investidor gosta de ver que a gente sabe qual é o próximo passo. E eu não prometo uma data que depois não dá pra cumprir."

@@ -114,7 +114,7 @@ label co_13_arquitetura:
             $ co_erro("co_ok_auditoria")
             co_qualidade "Assim guarda só a última. Se o chamado mudou cinco vezes, a gente perdeu quatro."
             co_qualidade "E essa tabela é do SGC. Para mexer nela precisa de RFC, que é justamente o que a gente combinou de evitar."
-        "Uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo; ninguém altera nem apaga." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
+        "Uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo. Ninguém altera nem apaga." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
             $ co_acerto("co_ok_auditoria")
             co_qualidade "Isso, cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá."
             co_qualidade "Registro que dá para apagar não serve para auditoria."
@@ -203,7 +203,7 @@ label .negociar:
             "{i}Prometer tudo no mesmo prazo só esconde o corte. Vale tentar outro caminho.{/i}"
             $ cam25_sai()
             jump .negociar
-        "Entregar consulta e bloqueio primeiro; investigar o WhatsApp na próxima rodada, sem data." (ajuda=True, orientacao=_("Entregar consulta e bloqueio primeiro protege a base já combinada. O aviso por WhatsApp fica para investigação posterior; o custo desta opção é adiar essa melhoria sem inventar uma data.")):
+        "Entregar consulta e bloqueio primeiro. Investigar o WhatsApp na próxima rodada, sem data." (ajuda=True, orientacao=_("Entregar consulta e bloqueio primeiro protege a base já combinada. O aviso por WhatsApp fica para investigação posterior; o custo desta opção é adiar essa melhoria sem inventar uma data.")):
             $ co_negociacao_opcao = "base_primeiro"
             $ co_negociacao_acordo = __("Entregar primeiro a consulta e o bloqueio sem descrição para todos. {solicitante} e {dev} investigam o aviso por WhatsApp na próxima rodada, antes de estimar uma data.").format(solicitante=NOME_CO_SOLICITANTE, dev=NOME_CO_DEV)
             co_solicitante "Então primeiro eu consigo ver o que fizeram no chamado, e o aviso vem depois, quando vocês souberem o tamanho."

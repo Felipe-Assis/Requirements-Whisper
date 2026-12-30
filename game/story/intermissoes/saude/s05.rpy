@@ -19,7 +19,7 @@ label im_saude_abertura_5:
 # Sem semana no nome: vale para a S5 e a S6. Na S6, quem já ganhou a pista na
 # S5 vê outra ajuda (.revisao), para não repetir a mesma descoberta.
 label im_saude_ajudar_developer_coding:
-    "{i}Na mesa da equipe, [NOME_DEVELOPER_CODING] encara o terminal com os braços cruzados, como quem espera um pedido de desculpas.{/i}"
+    "{i}Na mesa da equipe, [NOME_DEVELOPER_CODING] encara o terminal com os braços cruzados.{/i}"
     show developer_coding serious at sa_lugar(right_zoom)
     with dissolve
     if im_semana_atual >= 6 and pista_tem("saude_p_memoria"):

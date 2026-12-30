@@ -10,7 +10,7 @@
 label im_saude_abertura_3:
     "{i}Sexta. A especificação foi revisada ontem à noite, e a tarde de hoje está mais leve.{/i}"
     if energia_cansaco():
-        "{i}Ontem você saiu tarde. O corpo lembra.{/i}"
+        "{i}Ontem você saiu tarde e ainda está com sono.{/i}"
     return
 
 
@@ -62,7 +62,7 @@ label im_saude_s3_estudar_sala_reunioes:
     developer_requirements "Você estuda e depois me explica? É uma hora, e eu pago o café!"
     hide developer_requirements
     "{i}Você lê sobre coesão e acoplamento. Um módulo coeso faz uma coisa só. Acoplamento baixo quer dizer que mudar um módulo não obriga a mexer nos outros.{/i}"
-    "{i}A teoria só faz sentido de verdade quando você pensa nas escalas.{/i}"
+    "{i}Você procura um exemplo no projeto e acha: as escalas.{/i}"
     show developer_requirements neutral at sa_lugar(center_zoom)
     "{i}Você explica: o cálculo da HAD soma pontos e devolve dois escores. Ele não precisa saber em que tabela a resposta está guardada.{/i}"
     "{i}Se um dia o banco mudar, o cálculo continua igual. E dá para testar o cálculo sem banco nenhum, só com as respostas.{/i}"

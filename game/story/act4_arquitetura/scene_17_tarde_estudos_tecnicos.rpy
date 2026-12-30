@@ -104,7 +104,7 @@ label scene_17_tarde_estudos_tecnicos:
         "Valeu o esforço! O importante é nunca parar de aprender."
 
     menu (tipo="conversa"):
-        "Gostaria de aprofundar algum tema?"
+        "Quer se aprofundar em alguma coisa?"
         "Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software.":
             show developer_quality positive at sa_lugar(right_zoom)
             developer_quality "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade."
@@ -151,13 +151,13 @@ label scene_17_tarde_estudos_tecnicos:
     scene bg quarto_noite_mesa
     with corte_de_plano
     $ cam25_foco(0.62, 0.45, 1.12, t=8.0, desfoque=0.0)
-    "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. Agora entende, na prática, como o gerenciamento de riscos e o acompanhamento do cronograma são vitais para o sucesso de um projeto — bem além da teoria.{/i}"
+    "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}" id scene_17_tarde_estudos_tecnicos_79c995fa
     $ cam25_sai()
 
     window hide
     pause 1.1
     window show
 
-    "Fim da Semana 5\n\nAprendizado: Gestão de riscos e cronogramas não são só burocracia. Quando bem aplicados, garantem organização, transparência e qualidade no desenvolvimento de software."
+    "Fim da Semana 5\n\nA primeira entrega leva o autosave do histórico e o cálculo da HAD. O resto ficou no backlog, com o motivo anotado." id scene_17_tarde_estudos_tecnicos_3ea72cf3
 
     return

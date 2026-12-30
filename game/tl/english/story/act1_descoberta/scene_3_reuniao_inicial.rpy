@@ -207,8 +207,8 @@ translate english scene_3_reuniao_inicial_59ea5532:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:140
 translate english scene_3_reuniao_inicial_9898ed3b:
 
-    # "{i}Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo.{/i}"
-    "{i}Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo.{/i}"
+    # "{i}A reunião termina. Sobram xícaras na mesa e várias siglas para você procurar depois.{/i}"
+    "{i}A reunião termina. Sobram xícaras na mesa e várias siglas para você procurar depois.{/i}"
 
 translate english strings:
 

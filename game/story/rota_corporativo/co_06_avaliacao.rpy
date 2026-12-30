@@ -118,7 +118,7 @@ label co_06_avaliacao:
         co_qualidade "Pensa em quem mandou e no que isso impede."
         menu (tipo="trabalho", questao="co_ok_class_restricao"):
             "Quem impôs essa regra e o que ela limita?"
-            "O ambiente e o CAB; limita a solução, então é restrição." (ajuda=True, orientacao=_("O ambiente existente e a aprovação de mudanças limitam as soluções possíveis. São restrições externas ao comportamento da tela e precisam ser respeitadas no planejamento.")):
+            "O ambiente e o CAB. Isso limita a solução, então é restrição." (ajuda=True, orientacao=_("O ambiente existente e a aprovação de mudanças limitam as soluções possíveis. São restrições externas ao comportamento da tela e precisam ser respeitadas no planejamento.")):
                 show co_qualidade neutral at corp_pos(1010, 0.62)
                 co_qualidade "É restrição, então. Coluna três."
 

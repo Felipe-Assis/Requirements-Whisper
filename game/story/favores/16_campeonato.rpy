@@ -67,7 +67,7 @@ label copa_encontro_combinar:
             "Ajudo. Futebol eu acompanho melhor pela tabela.":
                 $ favor_iniciar("copa_aterro")
                 copa_renato "Melhor posição que tem! Fica na sombra e ninguém te cobra corrida."
-            "Hoje não cabe; quero guardar o convite.":
+            "Hoje não cabe. Quero guardar o convite.":
                 $ favor_escolher("copa_aterro", "convite", "adiado")
                 copa_danilo "Tranquilo, eu anoto as datas pra tu. Esse começo dá pra fazer até a semana 4. A conferência tem que ser em outra semana, até a 5. Só não dá pra segurar inscrição te esperando, tá?"
                 return False
@@ -91,7 +91,7 @@ label copa_encontro_combinar:
             copa_danilo "Faltou alguma coisa, a gente manda a lista do que falta. Aí vale a hora que completou, pode ser no papel ou na página. Só que isso tem que tá escrito antes de abrir, senão dá ruim."
             "{i}Você lembra que o pedido em papel também precisa de comprovante.{/i}"
             copa_renato "Eu anoto na hora. Se deixar pra quando eu abrir o notebook, já era."
-        "Janela de recebimento; mais de quatro, sorteio registrado.":
+        "Janela de recebimento. Mais de quatro, sorteio registrado.":
             $ copa_alterar("politica", "janela_sorteio")
             copa_danilo "Aí eu gostei! Ninguém ganha vaga porque a internet é mais rápida. Só que o pessoal vai ficar esperando até fechar. Tem que dar uma resposta pra eles."
             copa_tomas "Então nada de ‘relaxa, tu já tá dentro’!"

@@ -258,12 +258,6 @@ translate english scene_11_almoco_equipe_85fdb29d:
     # "{i}O almoço termina em clima leve, com risos e provocações saudáveis entre os colegas.{/i}"
     "{i}O almoço termina em clima leve, com risos e provocações saudáveis entre os colegas.{/i}"
 
-# game/story/act3_especificacao/scene_11_almoco_equipe.rpy:222
-translate english scene_11_almoco_equipe_9bc94cfc:
-
-    # "{i}Você sente que as conexões vão além do profissional — a amizade e a troca de experiências fazem toda diferença no ambiente.{/i}"
-    "{i}Você sente que as conexões vão além do profissional — a amizade e a troca de experiências fazem toda diferença no ambiente.{/i}"
-
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:228
 translate english scene_11_almoco_equipe_cff86b0c:
 

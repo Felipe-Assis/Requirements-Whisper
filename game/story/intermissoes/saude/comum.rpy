@@ -261,7 +261,7 @@ label im_saude_fio_developer_coding_2:
             developer_coding "Deploy agora é de manhã, com todo mundo acordado e um jeito de desfazer que já foi testado. Parece óbvio, né? Eu só achei óbvio depois."
         "Perguntar se ele ficou com medo de deploy":
             show developer_coding retorno_thinking
-            developer_coding "Medo, não. Respeito. Deploy é a hora em que o código encontra gente de verdade."
+            developer_coding "Medo, não. Mas antes de subir qualquer coisa eu pergunto como é que volta."
     show developer_coding retorno_positive
     developer_coding "Desde então, sexta à noite eu só faço risoto."
     hide developer_coding
@@ -563,7 +563,6 @@ label im_saude_fio_developer_security_3:
         "Perguntar o que mudou na empresa depois":
             show developer_security serious
             developer_security "Nunca mais saiu planilha de paciente por e-mail. Devia ter sido sempre assim."
-    developer_security "Do outro lado de cada linha tem alguém que confiou na gente."
     hide developer_security
     return
 
@@ -711,7 +710,6 @@ label im_saude_descansar_cafe:
     "{i}O barulho da cafeteira, o cheiro do pó fresco, a luz entrando de lado. Por alguns minutos, ninguém precisa de nada seu.{/i}"
     if energia_cansaco():
         "{i}Você quase cochila na banqueta. Alguém deixa uma xícara do seu lado e não diz nada.{/i}"
-    "{i}Quando a xícara esvazia, a cabeça parece mais leve.{/i}"
     return
 
 label im_saude_descansar_praca:

@@ -60,14 +60,14 @@
     "text": "Ele ri da própria piada. Você ri também, mais da risada dele do que da piada.",
     "reaction": "risada_curta",
     "reason": "Davi ri da própria piada; não vocalizar o jogador.",
-    "source": "game/story/intermissoes/startup/s01.rpy:109"
+    "source": "game/story/intermissoes/startup/s01.rpy:108"
   },
   {
     "character": "st_qualidade",
     "text": "Você não faz ideia. Ela também não. As duas risadas saem juntas.",
     "reaction": "risadinha",
     "reason": "Uma das duas risadas é da personagem presente.",
-    "source": "game/story/intermissoes/startup/s01.rpy:229"
+    "source": "game/story/intermissoes/startup/s01.rpy:227"
   },
   {
     "character": "st_mentora",
@@ -1012,7 +1012,7 @@
     "text": "Lembra da tela verdinha que eu pedi de brincadeira? Então, tem uma história por trás.",
     "reaction": "risadinha",
     "reason": "Retoma a brincadeira da tela verdinha.",
-    "source": "game/story/intermissoes/saude/comum.rpy:686",
+    "source": "game/story/intermissoes/saude/comum.rpy:685",
     "curation": "e7-20261114"
   },
   {
@@ -1188,7 +1188,7 @@
     "text": "O terceiro eu nem lembro. Tá na minha lista de coisas que dão vergonha.",
     "reaction": "risada_contida",
     "reason": "Lista de coisas que dão vergonha.",
-    "source": "game/story/intermissoes/startup/s01.rpy:129",
+    "source": "game/story/intermissoes/startup/s01.rpy:128",
     "curation": "e7-20261114"
   },
   {
@@ -1196,7 +1196,7 @@
     "text": "Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu aqui na mesa, rindo sozinha.",
     "reaction": "risada_curta",
     "reason": "Conta que deu risada sozinha com a avaliação.",
-    "source": "game/story/intermissoes/startup/s01.rpy:217",
+    "source": "game/story/intermissoes/startup/s01.rpy:215",
     "curation": "e7-20261114"
   },
   {

@@ -82,7 +82,7 @@ label co_15_gestao:
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
             co_qualidade "Mudança emergencial é para restaurar serviço parado. Se a gente usa para furar fila, o CAB passa a desconfiar de todo pedido nosso."
             co_qualidade "Em 2019, uma mudança sem registro zerou o relatório da diretoria. Foram seis meses revisando cada RFC duas vezes, e eu não quero repetir."
-        "Implantar numa terça às 15h e avisar por e-mail; é um módulo novo.":
+        "Implantar numa terça às 15h e avisar por e-mail. É um módulo novo.":
             $ co_erro("co_ok_cab")
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
             co_qualidade "O Compasso lê o mesmo Oracle da central. Você ia mexer nisso no meio do expediente, sem plano de volta combinado."
@@ -118,7 +118,7 @@ label co_15_gestao:
 
     menu (tipo="trabalho", questao="co_ok_risco"):
         "Como tratar o risco da carga do histórico?"
-        "Deixar o [NOME_CO_LEGADO] de sobreaviso; ele resolve se der problema.":
+        "Deixar o [NOME_CO_LEGADO] de sobreaviso. Ele resolve se der problema.":
             $ co_erro("co_ok_risco")
             co_legado "Em março eu não estou mais aqui. Quem ficar de plantão vai saber a hora de parar a carga? Já treinou como desfazer?"
             co_legado "Me deixar de sobreaviso é contar com a sorte, e sorte não entra em RFC."
@@ -127,7 +127,7 @@ label co_15_gestao:
             show co_legado ilha_neutral at corp_tela
             co_legado "Isso. E com dado de verdade, porque aqueles 50 chamados que o [NOME_CO_DEV] escreveu na sexta são muito bonitinhos."
             co_qualidade "E com o critério de parada combinado antes. Às 2h da manhã ninguém decide nada direito."
-        "Rodar a carga direto na janela; o script funcionou com 50 chamados de teste.":
+        "Rodar a carga direto na janela. O script funcionou com 50 chamados de teste.":
             $ co_erro("co_ok_risco")
             co_legado "Os 50 de teste foram escritos na sexta. Os de 2008 têm acento de outro padrão, texto colado do Word e campo com 4 mil caracteres."
             co_legado "Aí o script passa no teste e quebra na janela, com a central esperando."
@@ -162,7 +162,7 @@ label co_15_gestao:
             $ add_friendship_point("co_legado", 1)
             $ energia_gastar(1, _("revisão do rollback depois do expediente"))
             co_legado "Combinado. Te mostro onde o script costuma escorregar. Traz caneta, que eu falo rápido quando o assunto é PL/SQL."
-        "\"Vou descansar; tenho prova na quinta.\"":
+        "\"Vou descansar. Tenho prova na quinta.\"":
             $ co_ensaio_papel = "descanso"
             co_qualidade "Pode ir, descansar também é gestão de risco. Boa prova! Eu te mando o resultado do ensaio."
 

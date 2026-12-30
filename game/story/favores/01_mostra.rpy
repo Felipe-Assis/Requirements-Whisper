@@ -54,7 +54,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
         menu (tipo="conversa"):
             "Usar crédito coletivo e identificar minha montagem":
                 $ favor_escolher("mostra", "credito", "grupo_optativa_montagem")
-            "Pedir confirmação dos nomes; manter coletivo enquanto isso":
+            "Pedir confirmação dos nomes. Manter coletivo enquanto isso":
                 $ favor_escolher("mostra", "credito", "coletivo_nomes_pendentes")
         favor_helena "Enquanto ninguém responder, fica no nome do grupo. E agora dá pra ler o começo de longe!"
         $ favor_retornar("mostra", "preparar")

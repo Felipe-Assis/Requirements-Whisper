@@ -169,7 +169,7 @@ label scene_3_reuniao_inicial:
 
     stop music fadeout 2.0
 
-    "{i}Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo.{/i}" id scene_3_reuniao_inicial_9898ed3b
+    "{i}A reunião termina. Sobram xícaras na mesa e várias siglas para você procurar depois.{/i}" id scene_3_reuniao_inicial_9898ed3b
 
     hide polo_pauta
     return

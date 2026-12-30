@@ -116,7 +116,7 @@ label .feedback_plano:
             $ st_decidir("st_d15_riscos", True)
             st_mentora "Isso. Poucos riscos, e cada um com alguém cuidando."
 
-        "Resolver os riscos quando aparecerem; somos rápidos.":
+        "Resolver os riscos quando aparecerem. Somos rápidos.":
             $ st_decidir("st_d15_riscos", False)
             show st_mobile serious at st_lugar("mesa")
             st_mobile "A revisão da loja pode levar dias. Se rejeitarem na véspera, a gente só lança depois que os calouros já escolheram outro app."
@@ -305,7 +305,7 @@ label .feedback_plano:
     window show
 
     "{i}O resto da semana segue o plano combinado na segunda.{/i}"
-    "{i}Fim da Semana 5\n\nCapacidade é finita: escolher é dizer não com motivo. E métrica boa mostra se a vida de alguém melhorou.{/i}"
+    "{i}Fim da Semana 5\n\nOs downloads foram para o slide pequeno. O grande ficou para a retenção.{/i}"
 
     $ localidades_conteudo_limpar()
     return

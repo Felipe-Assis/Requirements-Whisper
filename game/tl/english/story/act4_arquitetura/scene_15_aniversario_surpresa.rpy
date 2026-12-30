@@ -81,8 +81,8 @@ translate english scene_15_aniversario_surpresa_cfa1e7b2:
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:73
 translate english scene_15_aniversario_surpresa_cf020e1e:
 
-    # "{i}A sala é fechada rapidinho para montar a surpresa. Cada um colabora: bolo, balões, música e cartões tomam conta do ambiente. O escritório, agora decorado, ganha vida com as cores e a expectativa do grupo.{/i}"
-    "{i}A sala é fechada rapidinho para montar a surpresa. Cada um colabora: bolo, balões, música e cartões tomam conta do ambiente. O escritório, agora decorado, ganha vida com as cores e a expectativa do grupo.{/i}"
+    # "{i}A sala é fechada rapidinho para montar a surpresa. Cada um cuida de uma coisa: bolo, balões, música, cartões. Em pouco tempo, está tudo pronto.{/i}"
+    "{i}A sala é fechada rapidinho para montar a surpresa. Cada um cuida de uma coisa: bolo, balões, música, cartões. Em pouco tempo, está tudo pronto.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:78
 translate english scene_15_aniversario_surpresa_750c29c5:
@@ -147,8 +147,8 @@ translate english scene_15_aniversario_surpresa_0db112cd:
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:125
 translate english scene_15_aniversario_surpresa_4b7dfeb7:
 
-    # "{i}No fim do dia, todos se despedem com abraços e sorrisos. Você percebe que celebrar juntos é tão importante quanto entregar bons resultados técnicos.{/i}"
-    "{i}No fim do dia, todos se despedem com abraços e sorrisos. Você percebe que celebrar juntos é tão importante quanto entregar bons resultados técnicos.{/i}"
+    # "{i}No fim do dia, todos se despedem com abraços.{/i}"
+    "{i}No fim do dia, todos se despedem com abraços.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:129
 translate english scene_15_aniversario_surpresa_b64932b0:
@@ -162,17 +162,11 @@ translate english scene_15_aniversario_surpresa_152733b8:
     # "{i}Revê mentalmente os momentos do evento surpresa, as conversas animadas, os olhares de gratidão e o quanto a equipe cresceu junta.{/i}"
     "{i}Revê mentalmente os momentos do evento surpresa, as conversas animadas, os olhares de gratidão e o quanto a equipe cresceu junta.{/i}"
 
-# game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:137
-translate english scene_15_aniversario_surpresa_459426bb:
-
-    # "{i}Lembra-se também das discussões técnicas, dos debates construtivos e das decisões tomadas em equipe para definir a arquitetura do sistema.{/i}"
-    "{i}Lembra-se também das discussões técnicas, dos debates construtivos e das decisões tomadas em equipe para definir a arquitetura do sistema.{/i}"
-
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:146
 translate english scene_15_aniversario_surpresa_cbb316fc:
 
-    # "{i}Fim da Semana 4\n\nAprendizado: O trabalho em equipe e a diversidade técnica são a base para a inovação e o sucesso. Saber ouvir, colaborar e celebrar juntos faz toda diferença — no software e na vida.{/i}"
-    "{i}Fim da Semana 4\n\nAprendizado: O trabalho em equipe e a diversidade técnica são a base para a inovação e o sucesso. Saber ouvir, colaborar e celebrar juntos faz toda diferença — no software e na vida.{/i}"
+    # "{i}Fim da Semana 4\n\nA equipe escolheu a arquitetura e ainda deu conta da festa do [NOME_DEVELOPER_SECURITY].{/i}"
+    "{i}Fim da Semana 4\n\nA equipe escolheu a arquitetura e ainda deu conta da festa do [NOME_DEVELOPER_SECURITY].{/i}"
 
 translate english strings:
 

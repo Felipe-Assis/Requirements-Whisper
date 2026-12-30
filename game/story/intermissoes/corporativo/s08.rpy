@@ -71,7 +71,7 @@ label im_corporativo_s8_conversar_co_qualidade:
     co_qualidade "Guarda essa pergunta para a hora em que a gente precisar dela. Se não precisar, melhor ainda."
     show co_qualidade thinking at corp_pos(700, 0.66)
     co_qualidade "Agora me ajuda a grampear o resto. São cinco cópias. Aliás, seis, com a da [NOME_CO_SUPERVISORA], que vai acompanhar por telefone."
-    "{i}Vocês grampeiam em silêncio. Cada estalo parece um visto.{/i}"
+    "{i}Vocês grampeiam as seis cópias sem conversar.{/i}"
     if energia_cansaco():
         show co_qualidade neutral at corp_pos(700, 0.66)
         co_qualidade "E hoje você só lê o roteiro, não digita. Com esse sono, você confere e deixa outra pessoa executar."

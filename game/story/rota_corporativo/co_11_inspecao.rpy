@@ -44,7 +44,7 @@ label co_11_inspecao:
             $ co_acerto("co_ok_insp_ausente")
             show co_qualidade neutral at corp_pos(1240, 0.62)
             co_qualidade "Exato, isso é informação ausente. A frase é curta, parece completa, e deixa quatro perguntas sem resposta."
-        "Está completo; o desenvolvedor decide os detalhes.":
+        "Está completo. O desenvolvedor decide os detalhes.":
             $ co_erro("co_ok_insp_ausente")
             co_qualidade "O [NOME_CO_DEV] ia escolher 30 dias, e a [NOME_CO_SUPERVISORA] espera 7. Essa diferença só ia aparecer no teste de aceitação, com a tela pronta e a central olhando."
         "O problema é o verbo: troque 'pode' por 'deve'.":
@@ -70,7 +70,7 @@ label co_11_inspecao:
         "Trocar por 'deve ser muito rápida e eficiente'.":
             $ co_erro("co_ok_insp_ambiguo")
             co_qualidade "Continua sem número. Como é que alguém reprova esse teste? Para o [NOME_CO_DEV], dez segundos é rápido. Para o atendente com cliente na linha, é uma eternidade."
-        "Tirar o requisito; desempenho é problema da infraestrutura.":
+        "Tirar o requisito. Desempenho é problema da infraestrutura.":
             $ co_erro("co_ok_insp_ambiguo")
             co_qualidade "O Compasso lê o mesmo Oracle da central. Sem requisito, ninguém testa carga, e no pico das nove a tela do atendente trava junto."
         "Definir tempo, percentual, carga e horário do pico, como fizemos na classificação." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
@@ -100,14 +100,14 @@ label co_11_inspecao:
     $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_insp_inconsistente"):
         "O que fazer com RF-03 e RN-07?"
-        "Apagar a RN-07; é regra velha do legado.":
+        "Apagar a RN-07. É regra velha do legado.":
             $ co_erro("co_ok_insp_inconsistente")
             co_qualidade "Ela fecha uns 300 chamados de senha por semana. Sem ela, a fila da central volta a crescer. É velha, mas tem motivo: nasceu de uma greve."
         "Apontar o conflito e levar a decisão à [NOME_CO_SUPERVISORA], dona da regra, com uma proposta." (ajuda=True, orientacao=_("Duas regras incompatíveis não podem ser satisfeitas ao mesmo tempo. Mostrar o conflito e consultar a dona do processo permite decidir e registrar qual comportamento deve valer.")):
             $ co_acerto("co_ok_insp_inconsistente")
             show co_qualidade neutral at corp_pos(1240, 0.62)
             co_qualidade "Exatamente. Isso é inconsistência, e a equipe não decide sozinha. A gente leva para a dona do processo, já com uma sugestão."
-        "Manter as duas; o código decide qual roda primeiro.":
+        "Manter as duas. O código decide qual roda primeiro.":
             $ co_erro("co_ok_insp_inconsistente")
             co_qualidade "Aí tudo depende da ordem de execução. Um teste aprova, outro reprova, e ninguém sabe qual está certo."
 

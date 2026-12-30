@@ -170,6 +170,6 @@ label co_14_comemoracao:
     pause 1.1
     window show
 
-    "Fim da Semana 4\n\nAprendizado: sistema legado é também memória de gente. Registrar por que uma regra existe protege o sistema e quem vem depois."
+    "Fim da Semana 4\n\nO [NOME_CO_LEGADO] se aposenta em março. Metade das rotinas noturnas do SGC não está em documento nenhum."
 
     return

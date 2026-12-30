@@ -64,7 +64,7 @@ label scene_9_retorno_casa_sem2:
     pause 0.8
     window show
 
-    "Você compara o que viu hoje com o que aprendeu na universidade:\n\n{i}Na teoria, elicitar requisitos parece simples: basta fazer as perguntas certas. Na prática, cada resposta traz novos desafios e pontos de vista. Entender o contexto do usuário faz toda a diferença.{/i}"
+    "Você compara o que viu nesta semana com o que aprendeu na universidade:\n\n{i}Na aula, a entrevista parecia uma lista de perguntas. Aqui, o que mais rendeu foi pedir que elas contassem a última vez em que o sistema atrapalhou.{/i}"
 
     "{i}Contente com o progresso, você fecha o notebook, prepara tudo para o dia seguinte e se permite finalmente descansar.{/i}"
 
@@ -76,6 +76,6 @@ label scene_9_retorno_casa_sem2:
     pause 1.0
     window show
 
-    "Fim da Semana 2\n\nAprendizado: Técnicas de entrevista são essenciais, mas a empatia e a escuta ativa são o que realmente tornam um bom analista de requisitos."
+    "Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou." id scene_9_retorno_casa_sem2_ad4e6b4e
 
     return

@@ -49,7 +49,7 @@ label co_04_preparacao:
     menu (tipo="trabalho", questao="co_ok_fontes"):
         "Onde buscar o comportamento real do SGC antes da entrevista?"
 
-        "No manual de 2011; é a documentação oficial.":
+        "No manual de 2011. É a documentação oficial.":
             $ co_erro("co_ok_fontes")
             show co_legado serious at corp_pos(1290, 0.70)
             co_legado "O manual diz que existe o estado Pendente. Só que ele sumiu em 2015."
@@ -62,7 +62,7 @@ label co_04_preparacao:
             show co_legado neutral at corp_pos(1290, 0.70)
             co_legado "E quando as três concordam, desconfia um pouco. Mas só um pouco."
 
-        "Perguntar só ao [NOME_CO_LEGADO]; ele fez o sistema.":
+        "Perguntar só ao [NOME_CO_LEGADO]. Ele fez o sistema.":
             $ co_erro("co_ok_fontes")
             show co_legado thinking at corp_pos(1290, 0.70)
             co_legado "Agradeço a confiança, mas eu só lembro do que eu fiz. O que os outros mudaram depois, eu já não sei."

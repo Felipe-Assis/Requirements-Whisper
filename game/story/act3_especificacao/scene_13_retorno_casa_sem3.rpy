@@ -58,8 +58,6 @@ label scene_13_retorno_casa_sem3:
     $ cam25_foco(0.35, 0.5, 1.16, t=6.0)
     "{i}Documentação não serve só para auditar ou apresentar: ela é memória coletiva, base para testes e para evoluir o sistema sem medo no futuro.{/i}"
 
-    "{i}Você reflete sobre como a prática do projeto faz tudo aquilo fazer sentido — e que, por mais que documentar pareça trabalhoso, é o que torna o desenvolvimento possível em equipe.{/i}"
-
     $ cam25_sai()
     "{i}Antes de dormir, recebe uma mensagem rápida do grupo da equipe:{/i}"
     call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_13_retorno_casa_sem3_52
@@ -82,6 +80,6 @@ label scene_13_retorno_casa_sem3:
     pause 1.1
     window show
 
-    "Fim da Semana 3\n\nAprendizado: A clareza na documentação é o elo entre a teoria da engenharia de software e a eficiência da equipe. Especificar bem hoje é evitar retrabalho e garantir qualidade amanhã."
+    "Fim da Semana 3\n\nO documento agora diz o que fazer se a pontuação da Fagerström der 11: recusar." id scene_13_retorno_casa_sem3_5c1b70b4
 
     return

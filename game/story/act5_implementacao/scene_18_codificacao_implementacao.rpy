@@ -181,8 +181,6 @@ label scene_18_codificacao_implementacao:
         $ cam25_sai()
         hide developer_ai
 
-    "{i}Você percebe como cada escolha de implementação influencia não só o produto final, mas todo o andamento do projeto — inclusive sua rotina, saúde e a relação com os colegas.{/i}"
-
     # Estatísticas/mini ranking do dia
     "{i}Resumo da codificação:{/i}"
     "{i}• Tempo gasto: [tempo_gasto] unidades{/i}"
@@ -196,7 +194,7 @@ label scene_18_codificacao_implementacao:
         scene bg escritorio_noite_bancada
         with fade
         $ advance_minutes(21)
-        "{i}O expediente termina com aquele misto de alívio e aprendizado. A cada semana, o trabalho fica mais natural e os próximos desafios assustam menos.{/i}"
+        "{i}O expediente termina, e o pessoal vai desligando os monitores.{/i}"
 
         $ set_available('all')
 
@@ -207,7 +205,6 @@ label scene_18_codificacao_implementacao:
         $ cam25_foco(0.35, 0.45, 1.10, t=7.0, desfoque=0.0)
         "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
         $ cam25_sai()
-        "{i}A teoria da faculdade, finalmente, faz sentido na prática.{/i}"
     else:
         $ set_available('all')
         scene bg quarto_manha
@@ -222,7 +219,6 @@ label scene_18_codificacao_implementacao:
     pause 1.1
     window show
 
-    "{i}Fim da Semana 6\n\nAprendizado: Conceitos avançados de programação e atenção à qualidade tornam o desenvolvimento mais eficiente e menos estressante.{/i}"
-    "{i}Aplicar teoria na prática transforma desafios em crescimento real.{/i}"
+    "{i}Fim da Semana 6\n\nO cadastro de pacientes já tem código. Semana que vem é a vez dos testes.{/i}" id scene_18_codificacao_implementacao_9efe23bb
 
     return

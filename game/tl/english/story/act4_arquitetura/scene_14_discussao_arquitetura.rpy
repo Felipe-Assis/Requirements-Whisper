@@ -177,8 +177,8 @@ translate english scene_14_discussao_arquitetura_66507865:
 # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:136
 translate english scene_14_discussao_arquitetura_08fa9309:
 
-    # "{i}A equipe termina a reunião animada, cada um com novas ideias e tarefas. Você percebe como a discussão técnica aberta e colaborativa faz diferença para o sucesso do projeto.{/i}"
-    "{i}A equipe termina a reunião animada, cada um com novas ideias e tarefas. Você percebe como a discussão técnica aberta e colaborativa faz diferença para o sucesso do projeto.{/i}"
+    # "{i}A reunião termina, e cada um volta para a mesa com uma tarefa.{/i}"
+    "{i}A reunião termina, e cada um volta para a mesa com uma tarefa.{/i}"
 
 # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:141
 translate english strings:

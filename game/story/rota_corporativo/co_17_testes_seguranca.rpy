@@ -59,7 +59,7 @@ label co_17_testes_seguranca:
     menu (tipo="trabalho", questao="co_ok_rbac"):
         "Como verificar os perfis?"
 
-        "Testes negativos por perfil: o atendente tenta abrir a trilha, o solicitante tenta ver chamado de outra pessoa; os dois recebem acesso negado e a tentativa fica registrada." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
+        "Testes negativos por perfil: o atendente tenta abrir a trilha, o solicitante tenta ver chamado de outra pessoa. Os dois recebem acesso negado e a tentativa fica registrada." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
             $ co_acerto("co_ok_rbac")
             show co_qualidade neutral at corp_pos(1010, 0.64)
             co_qualidade "Isso. Perfil se testa pelo lado do não."
@@ -115,7 +115,7 @@ label co_17_testes_seguranca:
     menu (tipo="trabalho", questao="co_ok_regressao"):
         "O que entra na suíte de regressão antes do CAB?"
 
-        "Só os testes do Compasso; o SGC não foi alterado.":
+        "Só os testes do Compasso. O SGC não foi alterado.":
             $ co_erro("co_ok_regressao")
             show co_dev serious at corp_pos(1480, 0.50)
             co_dev "Só que o Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."

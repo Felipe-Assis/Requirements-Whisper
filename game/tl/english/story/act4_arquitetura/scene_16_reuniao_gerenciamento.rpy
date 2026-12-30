@@ -210,12 +210,6 @@ translate english scene_16_reuniao_gerenciamento_62af1165:
     # developer_quality "Põe tudo no nosso wiki, gente! Quem entrar depois vai precisar. Documentação de gestão também é qualidade."
     developer_quality "Põe tudo no nosso wiki, gente! Quem entrar depois vai precisar. Documentação de gestão também é qualidade."
 
-# game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:141
-translate english scene_16_reuniao_gerenciamento_905ecd82:
-
-    # "{i}Você percebe como o gerenciamento não é só tarefa do gerente, mas uma responsabilidade compartilhada. Comunicação, registro e colaboração: essas são as ferramentas de times de alta performance.{/i}"
-    "{i}Você percebe como o gerenciamento não é só tarefa do gerente, mas uma responsabilidade compartilhada. Comunicação, registro e colaboração: essas são as ferramentas de times de alta performance.{/i}"
-
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:146
 translate english scene_16_reuniao_gerenciamento_2eb52837:
 

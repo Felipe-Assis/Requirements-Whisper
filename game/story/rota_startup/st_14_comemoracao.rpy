@@ -179,7 +179,7 @@ label st_14_comemoracao:
     pause 1.1
     window show
 
-    "{i}Fim da Semana 4\n\nComemorar é importante. Saber o que o número mede também.{/i}"
+    "{i}Fim da Semana 4\n\nTeve pizza pelos mil cadastros. A retenção continua em 22%%.{/i}"
 
     return
 
