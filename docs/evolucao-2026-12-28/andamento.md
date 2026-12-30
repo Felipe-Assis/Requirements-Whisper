@@ -53,7 +53,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Base pronta | 17 lugares prontos; aparece no jogo depois da 1A, 1C e 2A |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
-| P02 | Sombra projetada | Em revisão | ajuste para a web feito |
+| P02 | Sombra projetada | Sendo feito | nitidez aprovada; sombra volta para medir a Valéria e virar a luz em alguns lugares |
 | P03 | Objetos pequenos na aproximação | Sendo feito | prontos em onze cenas; entram junto com os textos da 1C |
 | P05 | Emotes sem rosto | Aprovado pelo dono, falta juntar | 21 sinais com gesto e lugar próprios (`4f697312`); código em revisão; aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |

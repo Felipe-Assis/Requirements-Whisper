@@ -143,3 +143,4 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **2D para 2C e onda 3:** chamar os eventos `chegada_*` nas cenas em que cada aplicativo aparece; hoje a história ainda não chama.
 - [ ] **2D, tradução:** 252 textos em `relatorios/2d/textos.md` da pasta de trabalho.
 - [ ] **2D na versão conjunta:** repetir `evo_produtos` e `evo_celular` depois da 2A e da 2B.
+- [ ] **Sombra (1E), revisão de `2f627447`.** Nitidez entra. Faltam medidas de Valéria, Edson, Davi, Sérgio e colega da optativa, o lado da luz em alguns lugares e a borda entre as pernas. Não vista em web nem em celular: conferir antes de publicar.
