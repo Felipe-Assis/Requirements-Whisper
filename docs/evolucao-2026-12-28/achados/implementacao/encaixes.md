@@ -171,5 +171,6 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Falas (1C) e bancadas (1D) na main,** junções `820dd8b6` e `95f8aa4c`.
 - [ ] **Testes Python na main.** Não vinham sendo rodados por todas as frentes. Sete eram testes atrasados e foram acertados. Restam: horas novas, traduções guardadas e volume da voz (1C); conversa (2A); contraste dos botões (1B); lembrança na dobra da cama (Encaixe). Toda entrega passa a rodar todos.
 - [ ] **Encaixes da 1D.** 2A: ensinar o autopiloto a responder `teste_animado_tela`. 2B: `coworking_tela_material("demonstracao")` tem dois desenhos, e o da 1D vale com revisão incorporada. 3A: `call teste_animado("st_excluir")` devolve "A" ou "B"; o caso da semana 4 é novo em `TESTES_ANIMADOS`.
-- [ ] **Fotos (2F), corrigidas em `eeaf9c25`,** em releitura. 37 casos na branch. Falta traduzir os textos de `provas/2f-c/textos.md` e testar na web e em celular.
+- [ ] **Fotos (2F), `eeaf9c25`: liberadas na releitura.** A frente junta a main e liga as quatro cenas à mão, sem trazer falas antigas do patch; `encaixe-2a.patch` espera o celular novo. 37 casos na branch. Falta traduzir os textos de `provas/2f-c/textos.md` e testar na web e em celular.
 - [x] **Objetos próximos (1H) na main,** junção `db9db138`. O teste das salas aceita a luminária na chegada da Startup.
+- [ ] **Patches feitos antes das falas novas.** Todo patch de cena guardado em `provas/` ou `entregas/` antes de `820dd8b6` pode trazer fala velha. Conferir com `git apply --check` e, se falhar, pôr só as linhas novas à mão.
