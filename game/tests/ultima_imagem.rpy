@@ -57,7 +57,7 @@ testsuite ultima_imagem:
         # A imagem e a frase são as desta semana, e o leitor de tela lê a pista.
         assert eval caso[4] in rw_ui_leitura()
         assert eval caso[5] in rw_ui_cartao
-        assert eval not caso[3] or ("_tarde" in ultima_lugar(caso[3])) == (caso[3] in ("st_6", "co_5"))
+        assert eval not caso[3] or ("_noite" in ultima_lugar(caso[3])) == (caso[3] not in ("st_6", "co_5"))
         screenshot rw_insp.cap("ultima_imagem_" + caso[1])
         $ rw_ui_cartao = None
 

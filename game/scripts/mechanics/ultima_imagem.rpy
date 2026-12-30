@@ -10,7 +10,7 @@ init python:
         "st_2": "images/bg/profundidade/quarto_noite_mesa.webp",
         "st_3": "images/planos/startup_mesa_noite_fundo.webp",
         "st_4": "images/planos/startup_mesa_noite_fundo.webp",
-        "st_6": "images/planos/startup_mesa_noite_fundo.webp",
+        "st_6": "images/planos/startup_janela_fundo.webp",  # sexta, 15h50
         "st_7": "images/planos/startup_mesa_noite_fundo.webp",
         "co_1": "images/bg/compasso_escritorio_noite.png",
         "co_2": "images/bg/compasso_escritorio_noite.png",
