@@ -2,15 +2,15 @@
  "about": "Momentos editoriais de emote: cena (arquivo:linha de referência), personagem que reage, motivo e emote. Casados no início da fala por arquivo + texto exato, como as deixas de voz; nunca pela pontuação.",
  "momentos": [
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:58",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "frustracao",
-   "text": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+   "text": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.",
    "reason": "Relata a perda da entrevista inteira; frustração com o sistema atual."
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:166",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:197",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "riso",
@@ -102,7 +102,7 @@
    "speaker": "st_estudante",
    "character": "st_estudante",
    "emote": "confusao",
-   "text": "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar.",
+   "text": "Égua, eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar.",
    "reason": "Achou que tinha perdido dinheiro e não achou como apagar."
   },
   {
@@ -178,7 +178,7 @@
    "reason": "Relaxa os ombros ao saber de quem é a decisão."
   },
   {
-   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:121",
+   "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:123",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "afeto",
@@ -398,11 +398,11 @@
    "reason": "Esperava a chegada do protagonista."
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:84",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "cansaco",
-   "text": "Passei dois dias conferindo fichas de papel para corrigir os números.",
+   "text": "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias.",
    "reason": "Conta os dois dias gastos conferindo fichas."
   },
   {

@@ -85,7 +85,25 @@ label st_05_entrevista:
     show st_estudante sentada at st_lugar("frente")
     $ cg_retirar()
     $ cam25_foco(0.52, 0.34, 1.16, t=2.6, desfoque=3.0)
-    st_estudante "Égua, eu achei que tinha perdido dinheiro. Fui procurar como apagar e não achei. Desinstalei e fiquei três dias sem usar."
+    st_estudante "Égua, eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar."
+    menu (tipo="conversa"):
+        "A Bia para por aí."
+        "(Ficar em silêncio.)":
+            $ cam25_foco(0.52, 0.34, 1.26, t=2.0, desfoque=3.0)
+            call pausa_de_conversa from _st_05_pausa
+            "{i}Você espera. A Bia mexe no chaveiro.{/i}"
+            st_estudante "...Eu não desinstalei de raiva. Foi vergonha. Achei que eu é que não sabia usar."
+            menu (tipo="conversa"):
+                "Ela olha para você."
+                "(Continuar em silêncio.)":
+                    call pausa_de_conversa from _st_05_pausa_2
+                    st_mentora "Quer mais água, Bia? A gente tem tempo."
+                "Isso ajuda muito. Posso anotar com as suas palavras?":
+                    st_estudante "Pode. Desse jeito mesmo."
+        "E o que você fez nesses três dias?":
+            st_estudante "Voltei a anotar do meu jeito. Dá mais trabalho, mas o almoço só aparece uma vez."
+        "Um botão de apagar resolveria?":
+            st_estudante "Resolvia o almoço repetido. Mas eu ia continuar sem saber se o total tá certo."
 
     $ cam25_sai(1.4)
     show st_mentora sentada at st_lugar("lado")

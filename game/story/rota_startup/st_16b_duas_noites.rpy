@@ -60,20 +60,26 @@ label st_16b_duas_noites:
     st_mobile "Aqui, ó. O dela e o de todo mundo. É só apertar em \"Quem se inscreveu\"."
     show st_ceo notebook_serio at st_lugar("atras")
     $ cam25_foco(0.62, 0.34, 1.14, t=1.8)
-    st_ceo "Mas eu perguntei para a IA se estava seguro. Ela disse que sim."
+    st_ceo "Eu abri nos dois celulares e vi só o que já conhecia. Pensei que a lista que eu tava vendo era só minha."
     show st_techlead thinking at st_lugar("perto")
     with dissolve
     st_techlead "Me empresta? Eu nem me inscrevi, só abri o link que você mandou. E a lista apareceu inteira."
     $ cam25_sai()
     st_mobile "Eu uso IA todo dia. Ontem ela escreveu uma tela para mim. Eu li, achei um erro na soma, arrumei e aceitei o resto. E na minha lista de teste só tem jogador de futebol."
+    hide st_mobile
+    with corte_de_plano
     "{i}Vinícius olha o número no alto da tela. São duzentos e doze inscritos.{/i}"
-    st_ceo "São pessoas que confiaram em mim. Eu pedi o telefone delas, e elas deram."
+    $ cam25_foco(0.62, 0.34, 1.24, t=2.0)
+    call pausa_de_conversa("sala") from _st_16b_pausa
+    st_ceo "Essas pessoas confiaram em mim. Eu pedi o telefone, e elas me deram."
+    $ cam25_sai()
 
     call st_16b_lista from _st_16b_lista
 
     # Minijogo opcional: a cópia de teste, com nomes inventados.
     $ rw_audio_direct("recuperacao")
     $ set_time(14, 20)
+    show st_mobile sentado at st_lugar("digitando")
     st_mobile "O app de verdade já saiu do ar. Fiz uma cópia só com nome inventado. Quer achar o que deu errado?"
     call minijogo("celular") from _st_16b_celular
     if _return == "equipe":

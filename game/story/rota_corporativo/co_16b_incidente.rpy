@@ -170,7 +170,10 @@ label co_16b_chamado:
     co_legado "Então ninguém sabe como a central conferiu quem era. Nem a gente, nem quem atendeu vai lembrar direito."
     $ cam25_foco(0.54, y=0.36, z=1.18)
     co_dev "O alerta tocou às 4h20. Foi para uma caixa de e-mail que ninguém abre de madrugada. E já procurei: teve outra senha trocada por telefone esta noite. Bloqueei também."
-    co_dev "Quem atendeu a ligação de quem fingiu ser o Edson?"
+    # A pergunta fica no plano com todos: é para Rosângela que ela vai se voltar.
+    $ cam25_sai(1.0)
+    co_dev "E a ligação do Edson falso, quem foi que atendeu?"
+    call pausa_de_conversa("nada") from _co_16b_pausa
     show co_supervisora neutral at corp_ponta(760)
     $ cam25_foco(0.40, y=0.36, z=1.20, t=2.0)
     co_supervisora "Quem atendeu fez o que eu cobro: rápido. Então a pergunta é para mim."

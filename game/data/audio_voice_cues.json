@@ -4,14 +4,14 @@
     "text": "Se servir café eu fico mais calma, viu? (risos) Mas falando sério, a rotina aqui é puxada. Precisamos de algo que ajude de verdade.",
     "reaction": "risadinha",
     "reason": "Rubrica `(risos)` na própria fala.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:29"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:32"
   },
   {
     "character": "doutora_2",
     "text": "Exatamente! Pode contar comigo também, [player_name]. Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
     "reaction": "risada_curta",
     "reason": "Rubrica `(risos)` após a brincadeira da tela verde.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:166"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:197"
   },
   {
     "character": "developer_test",
@@ -123,7 +123,7 @@
     "text": "A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.",
     "reaction": "risada_aberta",
     "reason": "Texto diz que ri mais alto que a sala.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:126"
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:128"
   },
   {
     "character": "joice",
@@ -396,14 +396,14 @@
     "text": "Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria.",
     "reaction": "concordancia",
     "reason": "Aprova o equilíbrio proposto entre notificações e relatórios, sem escolher apenas uma médica.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:94"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:125"
   },
   {
     "character": "doutora_1",
     "text": "Finalmente alguém me entende! Um sistema sem indicadores clínicos e relatórios personalizáveis perde o sentido, inclusive para prestação de contas e publicações científicas.",
     "reaction": "concordancia_aham",
     "reason": "Concorda expressamente com a prioridade de relatórios defendida pelo jogador neste ramo.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:97"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:128"
   },
   {
     "character": "developer_requirements",
@@ -745,10 +745,10 @@
   },
   {
     "character": "doutora_2",
-    "text": "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar.",
+    "text": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.",
     "reaction": "suspiro",
     "reason": "Lembra de ter perdido a entrevista inteira; desabafo cansado.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:58",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62",
     "curation": "e7-20261114"
   },
   {
@@ -756,7 +756,7 @@
     "text": "Só não me deixe de fora, hein? Preciso dos avisos de rotina!",
     "reaction": "risadinha",
     "reason": "Cobrança em tom de brincadeira (hein?).",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:98",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:129",
     "curation": "e7-20261114"
   },
   {
@@ -1308,7 +1308,7 @@
     "text": "Obrigado, pessoal. E até março eu prometo responder qualquer pergunta. Até as bobas.",
     "reaction": "risadinha",
     "reason": "Promete responder até as perguntas bobas.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:121",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:123",
     "curation": "e7-20261114"
   },
   {
@@ -1316,7 +1316,7 @@
     "text": "Ri, mas a pergunta é séria. Precisamos guardar o que vocês dois sabem.",
     "reaction": "risadinha",
     "reason": "Ri, mas a pergunta é séria.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:129",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:131",
     "curation": "e7-20261114"
   },
   {

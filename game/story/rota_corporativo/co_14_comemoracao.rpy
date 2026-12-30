@@ -75,6 +75,8 @@ label co_14_comemoracao:
     co_legado "Já que estão todos aqui, vou aproveitar. Eu me aposento em março."
 
     $ rw_audio_direct("silencio")
+    $ cam25_foco(0.37, y=0.32, z=1.27, t=2.0)
+    call pausa_de_conversa from _co_14_pausa
     "{i}A sala fica em silêncio. Dá para ouvir o ar-condicionado.{/i}"
     show co_qualidade thinking at corp_pos(1010, 0.54)
     with dissolve

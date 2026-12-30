@@ -1,3 +1,6 @@
+# Nathalia contou que completou três respostas de cabeça.
+default saude_pausa_nathalia = False
+
 label scene_6_entrevista_stakeholders:
     # Emily está na sala com as doutoras; o resto da equipe pode receber mensagem.
     # As doutoras só viram contato no fim da cena.
@@ -52,14 +55,42 @@ label scene_6_entrevista_stakeholders:
             "Doutoras, podem me contar a última vez em que o sistema atrapalhou um atendimento?" (ajuda=True, orientacao=_("Um episódio recente mostra quem foi afetado, o que aconteceu e o prejuízo no atendimento. Isso revela a necessidade antes de sugerir funções ou telas.")):
                 pass
 
-    doutora_2 "Tenho uma bem fresca. Semana passada, no meio do plantão, o sistema travou enquanto eu preenchia o histórico de saúde de um paciente."
+    doutora_2 "Ih, semana passada mesmo! Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente, e o sistema travou."
+    show doutora_1 mesa serious
     show doutora_2 mesa serious
     $ cam25_foco(0.76, 0.36, 1.14)
-    doutora_2 "Perdi tudo. Tive que refazer a entrevista com ele, com a sala de espera cheia. E nem dava para saber quais campos eram obrigatórios antes de salvar."
+    doutora_2 "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia."
+    menu (tipo="conversa"):
+        "[NOME_DOUTORA_2] para de falar."
+        "(Esperar.)":
+            $ saude_pausa_nathalia = True
+            $ cam25_foco(0.76, 0.36, 1.18, t=2.0)
+            call pausa_de_conversa from _pausa_nathalia
+            doutora_2 "Tudo, não. Umas três respostas eu pus de cabeça. Ele já tava de pé, eu não ia segurar mais."
+            $ cam25_foco(0.49, 0.38, 1.18)
+            doutora_1 "Isso você não me contou."
+            show doutora_2 mesa neutral
+            doutora_2 "Tô contando agora."
+            show doutora_1 mesa thinking
+            doutora_1 "Me passa o nome dele depois. A gente confere no retorno."
+            show doutora_2 mesa serious
+            $ cam25_foco(0.76, 0.36, 1.14)
+        "E o que mais atrapalhou nesse dia?":
+            pass
+    doutora_2 "E o sistema nem mostra quais campos são obrigatórios, você só descobre na hora de salvar."
     show doutora_1 mesa serious
     $ cam25_foco(0.49, 0.38, 1.20)
-    doutora_1 "O meu caso é outro. Um dado de consumo saiu errado no relatório da diretoria, e ninguém conseguiu descobrir quem tinha mudado o registro, nem quando."
-    doutora_1 "Passei dois dias conferindo fichas de papel para corrigir os números."
+    doutora_1 "Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."
+    doutora_1 "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias."
+    menu (tipo="conversa"):
+        "[NOME_DOUTORA_1] olha para as fichas."
+        "(Esperar.)":
+            $ cam25_foco(0.49, 0.38, 1.24, t=2.0)
+            call pausa_de_conversa from _pausa_michelle
+            show doutora_1 mesa thinking
+            doutora_1 "É isso. Pode perguntar."
+        "(Seguir com a entrevista.)":
+            pass
     $ advance_minutes(4)
 
     $ cam25_sai()
