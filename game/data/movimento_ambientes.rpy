@@ -45,6 +45,14 @@ define RW_AMBIENTES = {
                   ("folha", (40, 40, 320, 150), (892, 935), 5, (9, 13))],
         "luzinhas": [(460, 622, 26), (998, 622, 26), (617, 556, 24), (812, 556, 24)],
     },
+    # Abre no balcão visto pelo vidro e recua até a esquina.
+    "cafe": {
+        "cam": (470, 545, 930), "fim": (768, 446, 1500), "chega": 3.4,
+        "perto": (.45, -50, 20, 200), "alto": (.30, 10, 10, 700), "sombra": -200, "luz": "vitrine",
+        "solta": [("folha", (1240, 40, 1500, 260), (800, 885), 8, (8, 12)),
+                  ("folha", (180, 60, 900, 120), (850, 905), 5, (9, 13))],
+        "aves": (10, 60, 900),
+    },
 }
 
 # A arte que já está no jogo e o lugar a que ela pertence. O segundo campo é True à noite.
@@ -58,4 +66,6 @@ define RW_AMBIENTES_ARTE = {
     "images/bg/empresa_exterior_noite.png": ("saude", True),
     "images/bg/cineclube_exterior_dia.png": ("cineclube", False),
     "images/bg/cineclube_exterior_noite.png": ("cineclube", True),
+    "images/bg/cafe_esquina_exterior_dia.png": ("cafe", False),
+    "images/bg/cafe_esquina_exterior_noite.png": ("cafe", True),
 }

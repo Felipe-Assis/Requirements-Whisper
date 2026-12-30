@@ -409,6 +409,13 @@ init python:
             a *= (0.62 + 0.45 * rw_sorte(i + 11.0)) * (0.9 + 0.1 * sin(u_rw_tempo * 23.0 + i)) * (0.86 + 0.14 * smoothstep(0.0, 0.25, u - i));
             return mix(c, c * 0.62 + a * (0.30 + 0.75 * dot(c, vec3(0.33))), x.b * (0.22 + 0.70 * u_rw_noite));
         }""",
+        # Um reflexo atravessa os vidros da vitrine de tempos em tempos, como quando passa um ônibus.
+        "vitrine": """
+        vec3 rw_luz(vec3 c, vec2 p, vec3 x) {
+            float w = mod(u_rw_tempo, 14.95996502), o = p.x / 1536.0 - ((p.y - 80.0) / 864.0 - 0.5) * 0.42 - mix(0.02, 1.0, w / 7.4);
+            float f = (1.0 - smoothstep(0.0, 0.085, abs(o)) + 0.55 * (1.0 - smoothstep(0.0, 0.022, abs(o - 0.125)))) * x.r * (1.0 - smoothstep(7.0, 7.4, w));
+            return 1.0 - (1.0 - c) * (1.0 - f * mix(vec3(0.20, 0.195, 0.17), vec3(0.15, 0.12, 0.07), u_rw_noite));
+        }""",
         # Salas que apagam e acendem à noite, em três grupos.
         "janelas": RW_MOVIMENTO_ACESA + """
         vec3 rw_luz(vec3 c, vec2 p, vec3 x) {

@@ -56,7 +56,7 @@ testsuite evo_lugares:
 
     testcase anda_e_para:
         # Vivo no relógio certo; desligado, a ilustração de sempre.
-        parameter lugar = ["torre_vertice", "predio_projeto", "cineclube"]
+        parameter lugar = ["torre_vertice", "predio_projeto", "cineclube", "cafe_esquina"]
         parameter hora = [9, 21]
         $ rw_lugar_id, rw_lugar_hora = lugar, hora
         run Jump("rw_lugar_chegada")
@@ -75,7 +75,7 @@ testsuite evo_lugares:
 
     testcase mostra_a_arte_inteira:
         # A tela é a própria ilustração, no recorte do fim: nada fora do lugar, nada vazio.
-        parameter lugar = ["mercado", "torre_vertice", "predio_projeto", "cineclube"]
+        parameter lugar = ["mercado", "torre_vertice", "predio_projeto", "cineclube", "cafe_esquina"]
         parameter hora = [9, 21]
         $ rw_lugar_id, rw_lugar_hora = lugar, hora
         $ renpy.config.skipping = "slow"
@@ -150,7 +150,7 @@ testsuite evo_lugares_sequencia:
         $ persistent.rw_chegadas = set()
 
     testcase sequencia:
-        parameter lugar = ["torre_vertice", "predio_projeto", "cineclube"]
+        parameter lugar = ["torre_vertice", "predio_projeto", "cineclube", "cafe_esquina"]
         parameter hora = [9, 21]
         $ rw_lugar_id, rw_lugar_hora = lugar, hora
         run Jump("rw_lugar_chegada")
