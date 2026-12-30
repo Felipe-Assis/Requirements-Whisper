@@ -184,7 +184,7 @@ init python:
             return rv
 
         def passa_tempo(self, dados, tempo, rajada):
-            if self.ultimo is None or not 0 <= tempo - self.ultimo < 1:
+            if self.ultimo is None or tempo < self.ultimo:
                 self.sorteio = _RwSorteio(int(tempo * 60) + len(self.lugar))
                 self.soltas = [RwSolta(self.sorteio, regra, i) for regra in dados["solta"] for i in range(regra[3])]
                 self.bando, self.proximo_bando, self.ultimo = None, tempo + 1.2, tempo

@@ -169,6 +169,18 @@ testsuite evo_mercado:
         assert eval rw_merc_t < rw_merc_tempo() < rw_merc_t + 5
         run FileDelete("evo_mercado", confirm=False)
 
+    testcase engasgo_nao_recomeca:
+        # Um aparelho que trava por mais de um segundo não pode sumir com o bando nem trocar as pétalas de lugar.
+        run Jump("rw_mercado_fundo")
+        pause until "Ilustração de sempre."
+        advance until "Lugar com vento."
+        pause 1.6
+        assert eval rw_merc_vivo().bando is not None
+        $ rw_merc_a = (id(rw_merc_vivo().bando), id(rw_merc_vivo().soltas))
+        $ __import__("time").sleep(1.3)
+        pause 0.3
+        assert eval rw_merc_a == (id(rw_merc_vivo().bando), id(rw_merc_vivo().soltas))
+
     testcase falha_mostra_ilustracao:
         run Jump("rw_mercado_fundo")
         pause until "Ilustração de sempre."
@@ -217,3 +229,6 @@ testsuite evo_mercado_sequencia:
         screenshot rw_insp.cap("mercado_%d_4" % hora)
         pause 2.0
         screenshot rw_insp.cap("mercado_%d_5" % hora)
+        # O bando sai de trás do painel por volta dos 9 s; à noite não passa nenhum.
+        pause 4.0
+        screenshot rw_insp.cap("mercado_%d_6" % hora)
