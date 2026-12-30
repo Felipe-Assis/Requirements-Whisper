@@ -600,3 +600,47 @@ testsuite evo_camera:
         click "Guardar"
         pause until "A luz mudou."
         assert eval cg_ativa == "s4" and not fotos_minhas.fotos[0]["tags"]
+
+label evo_camera_sinal:
+    $ vn_emote_mostrar("joice", "exclamacao")
+    "Fala com sinal."
+    return
+
+testsuite evo_camera_sinal:
+    enabled False
+
+    testcase sinal_fora_da_foto:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 20
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        $ renpy._foto_sinal_prefs = (_preferences.text_cps, persistent.vida_movimento, persistent.vn_emotes)
+        $ _preferences.text_cps = 0
+        $ persistent.vida_movimento = False
+        $ persistent.vn_emotes = True
+        run Start()
+        pause until screen "say"
+        run Jump("evo_camera_palco")
+        advance until "A luz mudou."
+        run Jump("evo_camera_sinal")
+        pause until "Fala com sinal."
+        pause 0.6
+        assert eval len(vn_emote_ativos()) == 1
+        screenshot rw_insp.cap("sinal_em_cena", False)
+        keysym "K_c"
+        pause until screen "foto_visor"
+        $ renpy._foto_com = renpy.get_screen_variable("imagem", screen="foto_visor")
+        screenshot rw_insp.cap("sinal_visor", False)
+        keysym "K_ESCAPE"
+        pause until not screen "foto_visor"
+        # O sinal volta para a cena, e a foto é a mesma de quem o desligou.
+        assert eval len(vn_emote_ativos()) == 1
+        $ persistent.vn_emotes = False
+        pause 0.3
+        keysym "K_c"
+        pause until screen "foto_visor"
+        assert eval renpy.get_screen_variable("imagem", screen="foto_visor") == renpy._foto_com
+        keysym "K_ESCAPE"
+        $ _preferences.text_cps, persistent.vida_movimento, persistent.vn_emotes = renpy._foto_sinal_prefs
