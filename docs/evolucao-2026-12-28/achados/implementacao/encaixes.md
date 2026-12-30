@@ -66,6 +66,13 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **História (1C), duas revisões completas em 30/12:** falas (62 propostas) e lógica (oito ajustes), as duas "entra com ajustes" e já repassadas. Próximo passo é a junção, no SHA que ela avisar. A lista de tradução deve ser gerada depois da última fala.
 - [ ] **1D, tela do GranaGo da semana 1:** sem lixeira, com sinal de que a lista continua. Conferir na junção.
 - [ ] **Câmera (2F), corrigida em `5300c57e`:** 24 fotos em JPEG, 33 casos passando. Falta a segunda conferência do Opus. Os patches novos estão em `provas/2f-b/`, e valem no lugar dos de `provas/2f/`.
+- [ ] **Hora do céu (1J), logo depois da 1C:** [pedido](pedidos/1j-hora-do-ceu.md).
+- [ ] **3A, público da versão (J01):** `st_18_lancamento.rpy:67,94-102` e `estado_startup.rpy:80-84` liberam a exclusão para metade e depois para todos; a decisão mantém uma pessoa em dez até o plantão de quarta.
+- [ ] **3A, página da loja:** `st_17:276` dá o texto como aprovado antes do encontro de quarta em que Vinícius ainda pede ajuda (`encontros_semana7.rpy:242,287`). A 1C já recebeu a mudança da fala; conferir a ordem.
+- [ ] **3C, 3D e 3E, nome da entrega:** painel, epílogo e prévia da Joice mostram "SGC" onde a entrega é o Compasso. Usar "Compasso no SGC"; "SGC" sozinho só para o legado.
+- [ ] **3D, abertura do epílogo:** os cartões cobrem o título impresso no fundo. Usar fundo sem letras.
+- [ ] **Planos de arte antigos:** marcar `docs/rotas/startup-assets.json` e `corporativo-assets.json` como históricos (cabelo de Lorena e Edson).
+- [ ] **Fim da onda 1:** repetir `tools/consistencia/confere.py` e `pranchas.py` depois das junções, com outras escolhas. As provas da primeira volta ocupam 17,5 GB em X; apagar as imagens soltas quando a segunda estiver conferida e guardar as pranchas.
 - [ ] **2A, conversa nova:** nenhum caminho pode continuar abrindo a tela escura antiga (`chat_with_backend` com a moldura velha), nem nas suítes. O sinal ao lado do retrato precisa caber na moldura nova, no Texto normal e no maior. Corrigir os cantos tortos da borda das respostas e o vazio embaixo delas.
 - [ ] **2A:** ícone dos joguinhos com `call joguinhos_abrir`. Cabeçalho do chat sem a linha vazia. Pausa ao abrir menu continua valendo.
 - [ ] **2A, 2C, 2D, 2E, 2G:** ligar `RW_APPS_EVENTOS` no instante em que o aplicativo é apresentado, também nos favores opcionais.
