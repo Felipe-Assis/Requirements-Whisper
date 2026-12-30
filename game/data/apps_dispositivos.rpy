@@ -1,5 +1,4 @@
-# Só a disposição atravessa partidas. A ordem dos eventos desempata lugares
-# disputados por aplicativos que não estavam juntos na partida anterior.
+# Só a disposição atravessa partidas.
 default persistent.rw_apps_lugares = {}
 default rw_apps_eventos = {}
 default rw_apps_recados = {}
@@ -10,6 +9,7 @@ default rw_papel_parede = None
 # (celular, notebook). Um favor opcional só entra ao chamar rw_app_apresentar.
 define RW_APPS_EVENTOS = {
     "chegada_startup": (1, "startup", {"granago": ("beta", "bancada")}),
+    "copia_rafa": (6, "startup", {"granago": ("teste", "bancada")}),
     "chegada_saude": (1, "saude", {"byebyefumo": ("pagina", "projeto")}),
     "chegada_corporativo": (1, "corporativo", {"compasso": ("consulta", "projeto"), "sgc": (None, "central")}),
     "implantacao_compasso": (8, "corporativo", {"compasso": ("reabrir", "projeto")}),
@@ -49,8 +49,8 @@ init python:
         if aparelho == "celular":
             if "byebyefumo" in apps and semana >= 6:
                 apps["byebyefumo"] = "ler"
-            if "granago" in apps and semana >= 6:
-                apps["granago"] = "publicado" if st_versao_bia() and semana == 8 else "teste"
+            if "granago" in apps and semana == 8 and st_versao_bia():
+                apps["granago"] = "publicado"
         return apps
 
     def _rw_app_id(app):
@@ -67,9 +67,13 @@ init python:
         lugares = {}
         for app in rw_apps("celular", rota, semana):
             lugar = preferencias.get(_rw_app_id(app))
-            if not lugar or (lugar != "guardados" and lugar in lugares.values()):
-                lugar = _rw_app_vaga(lugares)
+            if lugar != "guardados" and lugar in lugares.values():
+                lugar = None
             lugares[app] = lugar
+        # Um app sem preferência só ocupa as vagas que sobraram depois das escolhas.
+        for app, lugar in lugares.items():
+            if lugar is None:
+                lugares[app] = _rw_app_vaga(lugares)
         return lugares
 
     def rw_app_mover(app, destino, rota, semana):
@@ -83,7 +87,8 @@ init python:
         lugares[app] = destino
         if outro and destino != "guardados":
             lugares[outro] = origem if origem != "guardados" else _rw_app_vaga(lugares)
-        ordem = dict(persistent.rw_apps_lugares)
+        ocupados = set(lugares.values()) - {"guardados"}
+        ordem = {a: lugar for a, lugar in persistent.rw_apps_lugares.items() if lugar not in ocupados}
         ordem.update({_rw_app_id(a): lugar for a, lugar in lugares.items()})
         persistent.rw_apps_lugares = ordem
         return True
@@ -103,7 +108,13 @@ init python:
 
     def rw_app_avisar(app, aviso, rota, semana):
         chave = (app, aviso)
-        if chave in rw_apps_recados or app not in rw_apps("celular", rota, semana):
+        if app not in rw_apps("celular", rota, semana):
+            if config.developer and not any(
+                    exclusiva in (None, rota) and app in apps and apps[app][0]
+                    for _, exclusiva, apps in RW_APPS_EVENTOS.values()):
+                raise ValueError("Aplicativo de celular desconhecido na rota %s: %s" % (rota, app))
+            return False
+        if chave in rw_apps_recados:
             return False
         store.rw_apps_recados[chave] = semana
         return True

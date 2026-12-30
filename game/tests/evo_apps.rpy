@@ -104,3 +104,49 @@ testsuite evo_apps:
             rw_apps_repor(antigo)
             assert rw_apps_lugares("saude", 3) == lugares
             rw_apps_repor()
+
+    testcase disputa_por_vaga_de_app_ausente:
+        python:
+            rw_apps_repor()
+            rw_app_apresentar("portal_aluno", "saude", 4)
+            assert rw_app_mover("portal", "g9", "saude", 4)
+            for destino in ("g9", "g3"):
+                store.rw_apps_eventos = {}
+                rw_app_apresentar("combinar_copa", "saude", 3)
+                assert rw_app_mover("copa", destino, "saude", 3)
+                store.rw_apps_eventos = {}
+                rw_app_apresentar("portal_aluno", "saude", 4)
+                rw_app_apresentar("combinar_copa", "saude", 4)
+                lugares = rw_apps_lugares("saude", 4)
+                assert lugares["copa"] == destino and lugares["portal"] != destino
+                assert "portal" not in persistent.rw_apps_lugares
+            rw_apps_repor()
+
+    testcase copia_so_quando_rafa_entrega:
+        python:
+            rw_app_apresentar("chegada_startup", "startup", 1)
+            assert rw_apps("celular", "startup", 6)["granago"] == "beta"
+            assert not rw_app_apresentar("copia_rafa", "startup", 5)
+            assert rw_app_apresentar("copia_rafa", "startup", 6)
+            assert rw_apps("celular", "startup", 5)["granago"] == "beta"
+            assert rw_apps("celular", "startup", 6)["granago"] == "teste"
+            st_enviar_revisao()
+            st_liberar_granago()
+            assert rw_apps("celular", "startup", 8)["granago"] == "publicado"
+
+    testcase aviso_com_id_errado:
+        python:
+            anterior = config.developer
+            try:
+                config.developer = True
+                for app in ("contatos", "inexistente"):
+                    try:
+                        rw_app_avisar(app, "chamada", "corporativo", 1)
+                    except ValueError as erro:
+                        assert app in str(erro) and "corporativo" in str(erro)
+                    else:
+                        assert False, app
+                assert not rw_app_avisar("wiki", "chamada", "corporativo", 1)
+                assert rw_app_avisar("ligacoes", "chamada", "corporativo", 1)
+            finally:
+                config.developer = anterior
