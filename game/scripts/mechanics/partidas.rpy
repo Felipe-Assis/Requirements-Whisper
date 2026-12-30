@@ -1,6 +1,8 @@
 # Salvar e Carregar (T04). Tudo o que aparece sai do próprio espaço salvo (JSON, data e imagem):
 # olhar um espaço nunca lê nem muda a partida aberta. As páginas de 1 a 9 continuam as do Ren'Py.
 define PARTIDAS_POR_PAGINA = 6
+# O motor leria as fotos das nove páginas em segundo plano, com o save aberto e sem a trava de disco.
+define config.predict_file_pages = False
 
 init 12 python:
     import datetime, io, zipfile
@@ -31,9 +33,34 @@ init 12 python:
     config.thumbnail_width, config.thumbnail_height = 640, 360
 
     def partida_hora(onde):
-        if not onde:
+        hora, minuto = onde.get("hora"), onde.get("minuto")
+        if not isinstance(hora, int) or not isinstance(minuto, int):
             return ""
-        return "%dh" % onde["hora"] + ("%02d" % onde["minuto"] if onde["minuto"] else "")
+        return "%dh" % hora + ("%02d" % minuto if minuto else "")
+
+    def partida_contexto(dados):
+        """O resumo gravado no save. Se falta algo, None: a tela mostra a partida como antiga."""
+        c = dados.get("rw_retomada")
+        campos = ("rota", "semana", "semana_concluida", "proxima_semana", "assunto", "feito", "pendencia", "proximo")
+        if (not isinstance(c, python_dict) or any(k not in c for k in campos)
+                or c["rota"] not in ("", "saude", "startup", "corporativo") or not isinstance(c["semana"], int)):
+            return None
+        return c
+
+    def partidas_pagina_atual(salvando):
+        """A página que a tela mostra e que as ações usam: "auto" ou de "1" a "9"."""
+        pagina = str(persistent._file_page)
+        if pagina in ("auto", "quick"):
+            return "1" if salvando else "auto"
+        return str(min(9, max(1, int(pagina)))) if pagina.isdigit() else "1"
+
+    class PartidasNomePagina(FilePageNameInputValue):
+        def __init__(self, salvando):
+            super().__init__(pattern=_("Página {}"))
+            self.salvando = salvando
+
+        def get_page(self):
+            return partidas_pagina_atual(self.salvando)
 
     def partida_automatica(slot):
         return not slot.partition("-")[0].isdigit()
@@ -54,7 +81,7 @@ init 12 python:
         if not renpy.can_load(slot):
             return None
         dados = renpy.slot_json(slot) or {}
-        contexto = dados.get("rw_retomada")
+        contexto = partida_contexto(dados)
         saida = False
         if not partida_automatica(slot):
             origem = __("Salvo por você")
@@ -65,48 +92,108 @@ init 12 python:
             origem = __("Salvo quando você saiu do jogo") if saida else __("Salvo pelo jogo")
         nome = dados.get("_save_name", "")
         rv = {"slot": slot, "contexto": contexto, "origem": origem, "motivo": __(nome) if nome and not saida else "",
-              "data": partida_data(slot), "rota": "", "empresa": "", "lugar": ""}
+              "data": partida_data(slot), "rota": "", "empresa": "", "lugar": "", "proximo": ""}
         if not contexto:
             rv["titulo"] = __("Partida de {data}").format(data=rv["data"])
             return rv
-        onde = dados.get("rw_onde") or {}
+        # Com o estágio concluído, o que vinha a seguir pode já ter acontecido no epílogo.
+        rv["proximo"] = "" if contexto["semana_concluida"] == 8 else contexto["proximo"]
+        onde = dados.get("rw_onde")
+        if not isinstance(onde, python_dict):
+            onde = {}
         hora = partida_hora(onde)
         if contexto["semana_concluida"]:
             rv["titulo"] = __("Fim da semana {n}").format(n=contexto["semana"])
         else:
             rv["titulo"] = __("Semana {n}").format(n=contexto["semana"]) + (", " + hora if hora else "")
-        rv["lugar"] = onde.get("lugar", "")
+        rv["lugar"] = onde.get("lugar") or ""
         rota = contexto["rota"]
         rv["rota"] = {"saude": __("Saúde"), "startup": __("Startup"), "corporativo": __("Corporativo")}.get(rota, __("Antes do estágio"))
         rv["empresa"] = {"saude": "ByeByeFumo", "startup": "GranaGo", "corporativo": "Compasso"}.get(rota, "")
         return rv
 
+    def partida_nome(slot):
+        r = partida_resumo(slot)
+        return ", ".join(x for x in (r["titulo"], r["empresa"], r["data"] if r["contexto"] else "") if x)
+
+    class PartidaSalvar(FileSave):
+        """O motor só pergunta quando o save tem foto. Aqui, todo espaço ocupado pergunta."""
+        def __init__(self, slot):
+            super().__init__(slot, newest=False, page="1", slot=True)
+            self.alt = "[text]"
+
+        def __call__(self):
+            if not self.get_sensitive():
+                return
+            gravar = FileSave(self.name, confirm=False, newest=False, page="1", slot=True)
+            if not renpy.can_load(self.name):
+                return gravar()
+            layout.yesno_screen(__("Gravar por cima de “{partida}”?\nA partida que está neste lugar será perdida.").format(partida=partida_nome(self.name)), gravar)
+
+    class PartidaApagar(FileDelete):
+        alt = "[text]"
+
+        def __init__(self, slot):
+            super().__init__(slot, slot=True)
+
+        def __call__(self):
+            if self.get_sensitive():
+                layout.yesno_screen(__("Apagar “{partida}”?\nNão será possível recuperá-la.").format(partida=partida_nome(self.name)),
+                                    FileDelete(self.name, confirm=False, slot=True))
+
+    def partida_focar(slot):
+        # Pelo teclado, o cartão em foco abre. Com o mouse, só o clique abre: no caminho até os botões
+        # o ponteiro cruza os outros cartões, e abrir cada um trocaria o alvo de Apagar e de Salvar.
+        SetScreenVariable("foco", slot)()
+        if renpy.display.focus.focus_type == "keyboard":
+            SetScreenVariable("escolhida", slot)()
+
+    def partidas_ir(pagina, parte=0):
+        return [SetField(persistent, "_file_page", pagina), SetScreenVariable("pagina_auto", parte), SetScreenVariable("foco", None)]
+
 # As escolhas moram aqui: SetScreenVariable só alcança a tela de fora, nunca a chamada com use.
 screen save():
     tag menu
     default escolhida = None
-    use partidas(_("Salvar"), True, escolhida, 0)
+    default foco = None
+    default pagina_auto = 0
+    use partidas(_("Salvar"), True, escolhida, foco, pagina_auto)
 
 screen load():
     tag menu
     default escolhida = None
+    default foco = None
     default pagina_auto = 0
-    use partidas(_("Carregar"), False, escolhida, pagina_auto)
+    use partidas(_("Carregar"), False, escolhida, foco, pagina_auto)
 
-screen partidas(titulo, salvando, escolhida, pagina_auto):
-    default nome_pagina = FilePageNameInputValue(pattern=_("Página {}"), auto=_("Automáticos"), quick=_("Rápidos"))
+screen partidas(titulo, salvando, escolhida, foco, pagina_auto):
+    default nome_pagina = PartidasNomePagina(salvando)
     $ tam = menu_tam()
-    $ automaticas = not salvando and persistent._file_page in ("auto", "quick")
+    $ pagina = partidas_pagina_atual(salvando)
+    $ automaticas = pagina == "auto"
+    $ todas = partida_listar_automaticas() if automaticas else []
+    $ partes = max(1, (len(todas) + PARTIDAS_POR_PAGINA - 1) // PARTIDAS_POR_PAGINA)
+    $ parte = min(pagina_auto, partes - 1) if automaticas else 0
     if automaticas:
-        $ todas = partida_listar_automaticas()
-        $ pagina_auto_certa = min(pagina_auto, max(0, (len(todas) - 1) // PARTIDAS_POR_PAGINA))
-        $ slots = todas[pagina_auto_certa * PARTIDAS_POR_PAGINA:][:PARTIDAS_POR_PAGINA]
+        $ slots = todas[parte * PARTIDAS_POR_PAGINA:][:PARTIDAS_POR_PAGINA]
     else:
-        $ pagina = persistent._file_page if persistent._file_page not in ("auto", "quick") else "1"
         $ slots = [pagina + "-" + str(n + 1) for n in range(PARTIDAS_POR_PAGINA)]
     # A primeira partida da lista já abre na folha.
-    $ aberta = escolhida if escolhida in slots else next((s for s in slots if renpy.can_load(s)), None)
+    $ aberta = escolhida if escolhida in slots and (salvando or renpy.can_load(escolhida)) else next((s for s in slots if renpy.can_load(s)), None)
     $ resumo = partida_resumo(aberta) if aberta else None
+
+    # Antes do painel, para o campo do nome da página receber Delete primeiro.
+    # Fora dos automáticos, voltar da página 1 leva à última parte deles: o 999 é cortado em partes - 1.
+    $ antes = [("auto", n) for n in range(partes)] if automaticas else [] if salvando else [("auto", 999)]
+    $ ordem = antes + [(str(n), 0) for n in range(1, 10)]
+    $ lugar = ordem.index((pagina, parte))
+    if lugar > 0:
+        key "save_page_prev" action partidas_ir(*ordem[lugar - 1])
+    if lugar < len(ordem) - 1:
+        key "save_page_next" action partidas_ir(*ordem[lugar + 1])
+    $ alvo = foco if foco in slots else aberta
+    if alvo and renpy.can_load(alvo):
+        key "save_delete" action [SetScreenVariable("escolhida", alvo), PartidaApagar(alvo)]
 
     use menu_painel(titulo):
         hbox:
@@ -116,21 +203,21 @@ screen partidas(titulo, salvando, escolhida, pagina_auto):
                 text_size tam
                 id "pagina_minhas"
                 selected not automaticas
-                action FilePage(1)
+                action partidas_ir("1")
             if not salvando:
                 textbutton _("Rápidos e automáticos"):
                     style "painel_botao"
                     text_size tam
                     id "pagina_automaticos"
                     selected automaticas
-                    action FilePage("auto")
+                    action partidas_ir("auto")
             null width 20
             if automaticas:
-                for n in range((len(todas) + PARTIDAS_POR_PAGINA - 1) // PARTIDAS_POR_PAGINA):
-                    use partidas_pagina(str(n + 1), n == pagina_auto_certa, SetScreenVariable("pagina_auto", n))
+                for n in range(partes):
+                    use partidas_pagina(str(n + 1), n == parte, partidas_ir("auto", n))
             else:
                 for n in range(1, 10):
-                    use partidas_pagina(str(n), pagina == str(n), FilePage(n))
+                    use partidas_pagina(str(n), pagina == str(n), partidas_ir(str(n)))
                 fixed:
                     xysize (230, 60)
                     order_reverse True
@@ -144,12 +231,6 @@ screen partidas(titulo, salvando, escolhida, pagina_auto):
                             style "nb_dica"
                             size (tam - 4)
                             value nome_pagina
-        if salvando:
-            key "save_page_prev" action FilePagePrevious(auto=False, quick=False)
-            key "save_page_next" action FilePageNext(auto=False, quick=False)
-        else:
-            key "save_page_prev" action FilePagePrevious()
-            key "save_page_next" action FilePageNext()
 
         hbox:
             spacing 30
@@ -169,7 +250,7 @@ screen partidas(titulo, salvando, escolhida, pagina_auto):
                 if resumo:
                     use partida_folha(resumo)
                 else:
-                    text (_("Escolha um espaço vazio para salvar.") if salvando else _("Nenhuma partida nesta página.")) style "nb_documento_texto" size tam align (0.5, 0.5)
+                    text (_("Espaço vazio") if aberta else _("Escolha um espaço vazio para salvar.") if salvando else _("Nenhuma partida nesta página.")) style "nb_documento_texto" size tam align (0.5, 0.5)
 
         hbox:
             xfill True
@@ -180,7 +261,7 @@ screen partidas(titulo, salvando, escolhida, pagina_auto):
                     text_size tam
                     id "partida_apagar"
                     sensitive resumo is not None
-                    action (FileDelete(aberta, slot=True) if aberta else NullAction())
+                    action (PartidaApagar(aberta) if aberta else NullAction())
                 if config.has_sync:
                     if salvando:
                         textbutton _("Enviar ao Ren'Py Sync") style "painel_botao" text_size tam action UploadSync()
@@ -192,16 +273,15 @@ screen partidas(titulo, salvando, escolhida, pagina_auto):
                     text_size tam
                     xalign 1.0
                     id "partida_continuar"
+                    alt _("Continuar esta partida")
                     action FileLoad(aberta, slot=True, newest=False)
-            elif resumo:
+            elif aberta:
                 textbutton _("Salvar neste lugar"):
                     style "painel_principal"
                     text_size tam
                     xalign 1.0
                     id "partida_salvar"
-                    action FileSave(aberta, slot=True, newest=False)
-        if resumo:
-            key "save_delete" action FileDelete(aberta, slot=True)
+                    action PartidaSalvar(aberta)
 
 style painel_nome_pagina is painel_botao:
     padding (28, 15, 6, 15)
@@ -251,6 +331,8 @@ screen partida_cartao(numero, slot, marcado, salvando):
             style "partida_cartao"
             selected marcado
             action SetScreenVariable("escolhida", slot)
+            hovered Function(partida_focar, slot)
+            unhovered SetScreenVariable("foco", None)
             alt (r["titulo"] + ", " + r["empresa"] + ", " + r["data"] + (__(", escolhida") if marcado else ""))
             hbox:
                 spacing 20
@@ -263,7 +345,12 @@ screen partida_cartao(numero, slot, marcado, salvando):
                     text (" · ".join(x for x in (r["empresa"], r["data"] if r["contexto"] else "") if x) or r["origem"]) style "nb_dica" size (tam - 4) color "#dce5ea"
         else:
             style "partida_cartao_vazio"
-            action (FileSave(slot, slot=True, newest=False) if salvando else None)
+            if salvando:
+                action [SetScreenVariable("escolhida", slot), PartidaSalvar(slot)]
+                hovered Function(partida_focar, slot)
+                unhovered SetScreenVariable("foco", None)
+            else:
+                action None
             text _("Espaço vazio") style "nb_dica" size tam align (0.5, 0.5) color "#c0c8d0"
 
 screen partida_folha(r):
@@ -284,9 +371,9 @@ screen partida_folha(r):
             if c["pendencia"]:
                 text _("Faltava fazer") style "nb_documento_meta" size (tam - 4)
                 text c["pendencia"] style "nb_documento_texto" size tam bold True
-            elif c["proximo"]:
+            elif r["proximo"]:
                 text _("Vem agora") style "nb_documento_meta" size (tam - 4)
-                text c["proximo"] style "nb_documento_texto" size tam bold True
+                text r["proximo"] style "nb_documento_texto" size tam bold True
             text (r["origem"] + (": " + r["motivo"] if r["motivo"] else "") + ". " + r["data"]) style "nb_documento_meta" size (tam - 4)
         else:
             if r["motivo"]:
