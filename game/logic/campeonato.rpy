@@ -283,3 +283,64 @@ init python:
         pedido = site["pedidos"][time]
         site["pedidos_historico"].append({"time": time, "quantidade": len(pedido["elenco"]),
             "canal": pedido["canal"], "estado": pedido["estado"], "autor": autor})
+
+# O aplicativo da Copa: lê o que a história já guardou. Publicar continua sendo dos três, à mesa.
+init python:
+    def copa_app_versao(semana):
+        """A tabela que vale nesta semana. Sem você, a organização publica nas mesmas datas da história."""
+        site = copa_estado()
+        versao = max(site["publica"], (site["externa"] or {}).get("versao", 0))
+        return max(versao, 2 if semana >= 7 else 1 if semana == 6 else 0)
+
+    def copa_app_aberta(semana):
+        """A proposta das 16h está na mesa e ainda não foi publicada."""
+        return semana == 6 and copa_app_versao(semana) == 1 and copa_estado()["revisao"]
+
+    def copa_hora(minutos):
+        h, m = divmod(minutos, 60)
+        return "%dh%s" % (h, "%02d" % m if m else "")
+
+    def copa_nomes(jogo):
+        return [__(COPA_TIMES[t]) for t in jogo["times"]]
+
+    def copa_regua(rodada):
+        """Os dois horários do rascunho, em minutos."""
+        site = copa_estado()
+        if rodada == 1:
+            return [840, site["segundo_horario"]]
+        return list(site.get("regua") or (840, 870))
+
+    def copa_regua_poe(rodada, qual, minutos):
+        if rodada == 1:
+            return copa_horario(minutos)
+        site = copa_estado()
+        regua = copa_regua(2)
+        regua[qual] = minutos
+        site["regua"] = regua
+        return copa_gravar(site)
+
+    def copa_regua_erros(rodada):
+        a, b = copa_regua(rodada)
+        comeco = 960 if rodada == 2 else 840
+        erros = []
+        if abs(a - b) < 30:
+            erros.append("juntos")
+        if any(h < comeco or h + 30 > comeco + 60 for h in (a, b)):
+            erros.append("reserva")
+        return erros
+
+    def copa_regua_fala(rodada):
+        """Quem comenta o rascunho, e o quê."""
+        a, b = copa_regua(rodada)
+        erros = copa_regua_erros(rodada)
+        if "juntos" in erros:
+            return "copa_danilo", _("Os dois jogos estão na mesma hora, e o campo é um só.")
+        if rodada == 2 and a < 960 and b < 960:
+            return "copa_tomas", _("A manutenção pediu a faixa das duas horas. Tenho o campo às quatro e às quatro e meia.")
+        if rodada == 2 and erros:
+            return "copa_tomas", _("Cabe um. Falta mudar o outro jogo também.")
+        if erros:
+            return "copa_tomas", _("Aí já passou da nossa reserva. Ela vai das 14h às 15h.")
+        if rodada == 2 and copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
+            return "copa_renato", _("Os horários cabem. Três times responderam. O Palmeiras continua em silêncio.")
+        return "copa_tomas", _("Cabe. São vinte minutos de jogo e dez de troca.")
