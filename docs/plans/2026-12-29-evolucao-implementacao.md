@@ -400,10 +400,10 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
 | 2A | frente inteira entregue em `bc44f752`, em revisão | `b133a3d4`, junção `6e1659d9`; `c724a24b`, `7cd15573` | lint e 21 suítes; faltam 10 | Astra; passa à frente na junção, depois da 1C |
 | 2B | primeiro lote pronto em `615a25dc`, em revisão | `7af14468` a `615a25dc` | lint e 21 suítes na versão conjunta | Astra; junta depois da 1B; câmera nas duas barras depois da 2F |
-| 2C | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) | | | espera: 1C junta |
-| 2D | sete achados corrigidos em `20d83223`, em releitura | `f1c4b70a`, `0afcb0d7`, `20d83223` | lint, `evo_produtos` 61, `evo_fases` 7 | liga as quatro cenas de publicação sobre a main nova |
+| 2C | começou às 20h35, sobre `3ded2641`; Claude Opus 5.6 high, revisão do Astra | | | uma rota por vez, Startup primeiro; telas esperam a 2A; pedido em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) |
+| 2D | na main em `df8573a6` | `42e4ab73` | oito suítes na junção (`provas/2d/junta`), seis partidas inteiras | repetir `evo_produtos` com a 2A e a 2B; letra dos aparelhos (D14); 252 textos para traduzir |
 | 2E | sete aplicativos prontos em `7d42c67d`, em revisão | `c219b479` a `7d42c67d` | lint, `evo_aplicativos` 30, cinco suítes vizinhas | Astra; liga as cinco cenas que eram da 2C |
-| 2F | revisada, em ajuste | `d0f08c9b` | lint, 13 casos de `evo_camera`, 3 com os patches | oito consertos da revisão, com um grave no save; patches na 2A, 2B e 2C; Linux e toque físico |
+| 2F | na main em `e7d325a2` | `ed1cfd03` | sete suítes na junção (`provas/2f-e/junta`); sinal fora da foto provado | aplicar `provas/2f-b/encaixe-2a.patch` depois da 2A; fotos com mais gente esperam o voto do dono |
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | espera: 1C e 2D juntas; Astra revisa J05 e a cadeia J01 e C06 |
 | 3B | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3b.md) | | | espera: 1C junta |
@@ -414,4 +414,4 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
 | 4D | a fazer | | | |
-| Web (E01) | em andamento | | | gravação no navegador e tamanho do pacote; Astra |
+| Web (E01) | na main em `5c324a1b` | `b2765ef3` a `f96004f6` | cinco suítes na junção (`provas/web-b/junta`), três percursos com toque | medir o pacote de novo com 1A, 1E e 2F; celular de verdade; frase do aviso em inglês; formato das vozes antes da 4C |

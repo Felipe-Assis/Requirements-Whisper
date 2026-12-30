@@ -29,14 +29,14 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C04 | Mensagens que chegam sozinhas | Pendente | 2C |
 | C05 | Mapa em tela cheia no celular | Sendo feito | 2A |
 | C06 | GranaGo no seu celular, com o Rafa | Pendente | 3A |
-| C07 | Aplicativo da empresa que evolui | Em revisão | aplicativos prontos na 2D (`0afcb0d7`), Astra revisa; falta a história chamar cada um |
+| C07 | Aplicativo da empresa que evolui | Na main, em `df8573a6` | a história já publica os três; falta conferir com o celular e o notebook novos |
 | C08 | O aplicativo da outra rota | Pendente | 3E |
 | C09 | Outros aplicativos da história | Sendo feito | tabela de quando aparecem; telas na 2E |
 | C10 | Notebook como mesa | Sendo feito | 2B |
 | C11 | O que vive em cada aparelho | Sendo feito | telas na 2A e 2B |
 | C12 | Linha embaixo do nome, mural e fotos do grupo | Sendo feito | 2A e 2C |
 | C13 | Aonde eu vou agora? | Sendo feito | 2A |
-| C14 | Câmera em Fotos, filtros e álbum | Sendo feito | ajustes da revisão; tentar voltar a 24 fotos |
+| C14 | Câmera em Fotos, filtros e álbum | Na main, em `e7d325a2` | 24 fotos no álbum; mostrar a mais gente espera o voto do dono |
 | C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
 | C16 | Tempo do jogo numa tabela | Sendo feito | celular e mapa na 2A |
 | C17 | Frescobol e Xô, Pombo! | Base pronta | ícone na 2A, convites após a 2C |
@@ -113,7 +113,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
 | V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |
-| E01 | Versão leve e versão completa | Pendente | 4D |
+| E01 | Versão leve e versão completa | Leve na main, em `5c324a1b` | 703 arquivos e 442 MB na medição, sem as mudanças seguintes; falta medir de novo, conferir em celular real e decidir as vozes |
 | E02 | Créditos de arte e voz | Pendente | 4D |
 | E03 | Guias dos agentes | Feito | |
 | E04 | Voz em inglês | Guardado | |

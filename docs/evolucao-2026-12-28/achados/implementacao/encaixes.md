@@ -146,8 +146,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Sombra (1E), revisão de `2f627447`.** Corrigido em `2b269d3f`, em releitura. Nitidez entra. Faltavam medidas de Valéria, Edson, Davi, Sérgio e colega da optativa, o lado da luz em alguns lugares e a borda entre as pernas. Não vista em web nem em celular: conferir antes de publicar.
 - [x] **Sinais (1F), revisão de `4f697312`.** Corrigido em `c85fcfd5`, em releitura. Eram: cinco falas em que o sinal some ou a câmera corta, teste que exige lugar em todas, pose alegre nas falas 19 e 88. Os 21 continuam na história.
 - [ ] **Sinais depois da 1C na main:** gerar de novo `encaixe-testes.patch`, usar `chat_sinal` no caso `retratos`, rever as poses das falas 23 e 66 e apagar as 15 imagens antigas (menos `riso`, do Frescobol, e `reflexao`, enquanto a 2A usar).
-- [ ] **Aplicativos (2D), revisão de `0afcb0d7`.** Sete ajustes, três graves: beta que esconde o gasto repetido, documento repetido aceito e rascunho da central visível no celular do Edson.
-- [ ] **2D para 3A, 3B e 3C:** "Publicado" passa a depender do acontecimento na história. As linhas vêm em `provas/2d/encaixe-historia.patch`.
+- [x] **Aplicativos (2D), revisão de `0afcb0d7`.** Sete ajustes feitos e relidos (`relatorios/rev-2d-c.md`).
+- [x] **2D para 3A, 3B e 3C:** "Publicado" depende do acontecimento na história. As quatro linhas já estão nas cenas (`cf1f4f48`).
 - [ ] **Câmera (2F), revisão de `5300c57e`.** Entra depois de três acertos: foto que não grava, falas de Davi, Joseph e Kauã sem a cabeça no quadro e teclado na legenda. Falta conferir na web e em celular.
 - [ ] **Partidas salvas (1B), `48823662`.** Entregue e em revisão. Falta repetir as suítes das bancadas e do `hud_modal` com a margem nova dos botões (`a2b5cf09`).
 - [ ] **"Onde eu parei", textos da história.** O esboço aprovado (`parei7`) lembrava o acontecimento: "Na sexta, a Bia mandou a foto do caderno". Hoje a frase é geral, como "Você terminou a semana 3." Depois das falas da 1C e das cenas da onda 3, escrever por semana e rota uma frase do que aconteceu, uma do que ficou no meio e uma do que vem, sem contar o que a pessoa ainda não viu.
@@ -175,10 +175,10 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Objetos próximos (1H) na main,** junção `db9db138`. O teste das salas aceita a luminária na chegada da Startup.
 - [ ] **Patches feitos antes das falas novas.** Todo patch de cena guardado em `provas/` ou `entregas/` antes de `820dd8b6` pode trazer fala velha. Conferir com `git apply --check` e, se falhar, pôr só as linhas novas à mão.
 - [ ] **Letra dos aparelhos (D14), votada em 30/12:** opção 1 (Source Sans 3 ajustada) no celular e no notebook, DejaVu no SGC, letra A nas bancadas. Falta ligar. Os estilos `nb_documento_*`, `miudo_*`, `compasso_*` e `byebyefumo_*` precisam de versão própria para o aparelho. Arquivos e ligação em `provas/fonte/aparelhos/`; as letras também estão em `r17/`.
-- [ ] **2B com 2D:** o ✓ cobre o começo do texto nos botões de semana dos aplicativos. Pôr `selected_padding (48, 11, 18, 11)` em `app_chip`.
+- [x] **2B com 2D:** o ✓ não cobre mais o texto nos botões de semana (`cf1f4f48`).
 - [ ] **Conversa no Texto maior (2A):** não separar "R$" do valor na quebra de linha.
 - [ ] **Aplicativos pessoais (2E), `7d42c67d`,** revisados, com dez ajustes. Os dois graves: a wiki ensinava a rotina das 72 h errada, e a Copa publicava horário diferente do confirmado; as onze telas foram vistas e aprovadas pela coordenação. A própria 2E liga as cinco cenas que eram da 2C.
-- [ ] **Aplicativos das empresas (2D), `20d83223`,** seis de sete achados resolvidos. Falta dar nomes diferentes às duas cópias do SGC, "com a regra nova" e "com a regra antiga"; a frente junta a main e liga as quatro cenas de publicação.
+- [x] **Aplicativos das empresas (2D).** Na main em `df8573a6`; as cópias do SGC se chamam "com a regra nova" e "com a regra antiga".
 - [ ] **Tradução das falas (1C).** Lista em [1c-textos-para-traducao.tsv](entregas/1c-textos-para-traducao.tsv), mais o quadro e o mural de `provas/1c/testes-python.md`. Fazer num lote só, depois que as frentes da onda 1 entrarem.
 - [ ] **Notebook (2B), `615a25dc`,** revisado, com nove ajustes. Os graves: citava falas que a pessoa pode não ter ouvido, prazo da exclusão da conta e horário da janela do CAB; telas vistas pela coordenação. Junta depois da 1B, porque contém o `48823662`. Pedidos: "Para continuar" com o que falta de verdade e foto no Papo.
 - [ ] **Palavra "selected" em inglês** na leitura em voz dos botões escolhidos, no jogo inteiro. Da 1B.
@@ -187,9 +187,30 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Sinais (1F)** se preparam sobre `1fbb231e`; a parte do chat espera a 2A.
 - [ ] **Sombra dos bancos** com assento na própria arte (Guto e Rafa), da frente Encaixe.
 - [ ] **Movimento (1A), `06858c73`,** em revisão pelo Astra; telas vistas pela coordenação. A própria 1A liga as chegadas, os momentos da história e o letreiro da 1I.
-- [ ] **Câmera (2F), `65123349`,** passou nas suítes; falta não abrir sobre o mapa do tempo livre e dar fundo ao motivo do bloqueio no celular.
-- [ ] **Navegador: "Warning: write error" ao gravar.** Frente Web investiga se o progresso se perde de verdade. Achado da 1A, também com o movimento desligado.
-- [ ] **Navegador: pacote com 2.639 arquivos e 559 MB,** acima do que o itch.io aceita (1.000 e 500 MB). Frente Web mede e propõe a versão leve (E01), antes das vozes.
+- [x] **Câmera (2F).** Na main em `e7d325a2`. Não abre sobre o mapa do tempo livre, e o motivo do bloqueio tem fundo.
+- [x] **Navegador: "Warning: write error" ao gravar.** O progresso não se perdia; os avisos cobriam a tela. Corrigido na main em `5c324a1b`.
+- [x] **Navegador: pacote acima do limite do itch.io.** A versão leve ficou em 703 arquivos e 442 MB (`5c324a1b`).
+
+## Deixado pelas partidas salvas (1B, `17d61187`), aplicar depois da junção
+
+- [ ] **1A:** somar a `RW_MOVIMENTO_TELAS`: chat_with_backend, escrita_input, escrita_revisao, escrita_exemplo, planejamento_quadro, aprendizagem_oficina_orientacao, glossario_termo.
+- [ ] **Rostos vivos:** `trocas()` em `rostos_vivos.rpy` devolve `[], None` também quando `rw_pausa`.
+- [ ] **História (1C):** `{termo=...}` nas falas, com o ID preservado (`scene_3_reuniao_inicial.rpy:107`, `intermissoes/saude/s01.rpy`), e `rw_pausa_comeca()`/`rw_pausa_termina()` em `co_16b`.
+- [ ] **2B:** `use glossario_palavras(tam)` em `notebook_screen.rpy`.
+- [ ] **Coordenação:** `$ rw_audio_chamada()` em `mensagens_recebidas.rpy:102`; retirar de `autosave_marcos.rpy` o mapeamento sem uso.
+- [ ] **Oficina do farol:** “Limpar motivo” aparece escolhido com o motivo vazio; pedir `selected False`.
+- [ ] **Vozes:** quem tocar voz de cena consulta `persistent.rw_voz_cenas`.
+- [ ] **Textos novos para traduzir:** `provas/1b/relatorio.md`.
+- [ ] **Câmera (2F):** conferir no jogo aberto carregar, voltar e pular com o mapa aberto. O sinal do personagem não sai na foto, provado em `evo_camera_sinal`.
+
+## Navegador e vozes (E01, `a838a278`)
+
+- [ ] **Vozes completas não cabem no itch.io (4B, 4C, 4D).** São 5.572 falas, um arquivo cada, para um teto de 1.000 arquivos e 500 MB; o total passaria de 670 MB. O piloto de 29 minutos cabe. Caminhos a medir: juntar as falas por cena em poucos arquivos, reduzir a taxa, guardar as vozes fora do pacote ou pedir limite maior. Levar ao dono antes da 4C. No PC não há esse limite.
+- [ ] **Espaço recuperável no pacote leve:** efeitos em WAV (46,8 MB), “Stay Focused” repetida (5,6 MB) e `home_dreamy-Ian-Post-Closer.ogg`, sem uso achado (3,1 MB). Confirmar antes de tirar.
+- [ ] **1A com a Web:** na junção, `progressive_download.txt` fica com a versão da `evo/web`. Medir o pacote de novo depois da 1A, da 1E e da 2F.
+- [x] **`--reuse-media`** confere o original de cada imagem por hash (`170615ca`). Montar sem ele se a qualidade da compressão mudar.
+- [ ] **Celular de verdade:** conferir a versão leve num aparelho real antes de publicar.
+- [ ] **Startup, `st_18_lancamento.rpy:103` (3A):** a fala anuncia metade e depois todos; o aplicativo mantém uma pessoa em dez até o plantão de quarta. Acertar a fala.
 
 ## Abertura, mar e fotos (esperam o voto do dono)
 

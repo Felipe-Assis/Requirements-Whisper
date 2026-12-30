@@ -135,7 +135,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_10_almoco.rpy:83",
+   "source": "game/story/rota_startup/st_10_almoco.rpy:85",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "reticencias",
@@ -816,7 +816,7 @@
    "id": 87
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:227",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:228",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "confete",
