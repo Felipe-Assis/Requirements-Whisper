@@ -103,17 +103,15 @@ init python:
             foco += _(" Podemos continuar pela dúvida que ficou na conversa anterior.")
         return abertura + foco
 
-    def chat_guardar(cid, autor, mensagem):
-        historico = list(store.chat_historicos.get(cid, []))
-        historico.append((autor, mensagem))
-        store.chat_historicos[cid] = historico
-        if store.chat_contato_ativo == cid:
-            store.chat_history = historico
-        # A conversa pode ser salva sem sair do call screen.
-        renpy.retain_after_load()
+    def chat_guardar(cid, autor, mensagem, entrega=None):
+        if entrega is None:
+            entrega = "chat:%d" % len(store.chat_historicos.get(cid, []))
+        return conversa_entregar(cid, entrega, cid if autor == "assistant" else autor, mensagem, lida=True)
 
     def chat_abrir(cid):
         chat_fechar()
+        _conversa_importar_pares(cid)
+        conversa_ler(cid)
         store.chat_contato_ativo = cid
         store.chat_history = store.chat_historicos.setdefault(cid, [])
         store.chat_mode_status = ""
@@ -134,3 +132,5 @@ init python:
             store.chat_contato_ativo = cid
             store.chat_history = store.chat_historicos.setdefault(cid, [])
             store.chat_mode_status = ""
+        for contato in store.chat_historicos:
+            _conversa_importar_pares(contato)
