@@ -17,6 +17,8 @@ def idade(ficha):
 def bloco(chave, ficha, voz):
     linhas = [f"### {ficha['nome']} (`{chave}`)", "", f"{ficha['papel']} {idade(ficha)[:1].upper()}{idade(ficha)[1:]}.", "",
               f"- **Como soa:** {ficha['voz']}", f"- **Jeito de falar:** {ficha['jeito_de_falar']}", f"- **Evitar:** {ficha['evitar']}"]
+    if ficha.get("sotaque"):
+        linhas.append(f"- **De onde é:** {ficha['sotaque']['descricao']}")
     for rodada in (10, 11):
         if ficha.get(f"ajuste_r{rodada}"):
             linhas.append(f"- **Rodada {rodada}:** {ficha[f'ajuste_r{rodada}']}")

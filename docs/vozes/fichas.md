@@ -192,6 +192,7 @@ Organiza testes com calouros e o Clube das Testers. 30 anos.
 - **Como soa:** Brazilian Portuguese, female, age 30, mid-low, lightly grainy edge, brisk pointed beats and good-humored skepticism.
 - **Jeito de falar:** Chama para perto, pergunta e espera.
 - **Evitar:** Deboche com quem testa.
+- **De onde é:** De Campina Grande, com o "oxe" do roteiro. Intensidade do sotaque a confirmar de ouvido.
 - **Gravação:** [st_qualidade.flac](matrizes/st_qualidade.flac), escolhida no casting de novembro. Tom entre 222 e 426 Hz.
 
 ### Otávio (`st_techlead`)
@@ -228,6 +229,7 @@ CEO da GranaGo. 36 anos.
 - **Como soa:** Brazilian Portuguese, male, age 36, mid, rounded ringing tone, quick persuasive builds and vulnerable pauses, light Campinas accent.
 - **Jeito de falar:** Fala para a sala, exagera e depois admite o constrangimento.
 - **Evitar:** Sotaque forçado ou mudar o timbre entre falas.
+- **De onde é:** Paulista de Campinas, leve.
 - **Gravação:** [st_ceo.flac](matrizes/st_ceo.flac), escolhida no casting de novembro. Tom entre 104 e 199 Hz.
 
 ### Ítalo (`st_npc_italo`)
@@ -459,6 +461,7 @@ Recebe visitantes entre objetos usados e combina devoluções. 67 a 74 anos, pro
 - **Como soa:** Brazilian Portuguese, female, age 67–74, mid-low pitch, soft grain, unhurried melodic turns and warm, curious directness.
 - **Jeito de falar:** Convite demorado, graça sobre cada objeto.
 - **Evitar:** Falar como se fosse frágil ou exagerar o sotaque.
+- **De onde é:** Nasceu em Feira de Santana. Intensidade do sotaque a confirmar de ouvido.
 - **Gravação:** [favor_nair.flac](matrizes/favor_nair.flac), criada por descrição no VoxCPM2. Tom entre 132 e 253 Hz.
 
 ### Dora (`favor_dora`)
@@ -578,7 +581,7 @@ Confere datas, tabela e desempates do torneio com Tomás. 24 a 36 anos, proposta
 - **Como soa:** Brazilian Portuguese, male, age 24–30, light clear medium-high voice, quick, deadpan and playful commentator lifts.
 - **Jeito de falar:** Seco e rápido, narra tudo e implica com os amigos.
 - **Evitar:** Sotaque estrangeiro ou qualquer marca de origem na voz.
-- **Rodada 10:** Pedido do dono na R9: a voz anterior não combinava com a pessoa. Descendente de japoneses e brasileiro: nenhum sotaque estrangeiro, nenhuma piada sobre isso.
+- **Rodada 10:** Pedido do dono na R9: a voz anterior não combinava com a pessoa. Fala como os amigos: nenhum sotaque estrangeiro, nenhuma piada com o sobrenome.
 - **Gravação:** [copa_renato.flac](matrizes/copa_renato.flac), criada por descrição no VoxCPM2. Tom entre 151 e 290 Hz.
 
 ### Seu Ademar (`favor_ademar`)

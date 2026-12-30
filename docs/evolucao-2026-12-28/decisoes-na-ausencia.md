@@ -34,11 +34,13 @@ Cada linha diz como desfazer. O que já vira texto ou código sai com `git rever
 | J05 nas três rotas sem ele jogar o piloto | Sim, depois de o piloto da Startup passar por revisão. Opções com tamanho e plausibilidade parecidos | Aprovado; só faltava a prova |
 | M04, lista de chegadas extras | Aprovada em três lotes, depois de M01 a M03 | Ele pediu variedade com coerência, sem cota |
 | O que conta como mensagem espontânea (C04) | Cada conversa que alguém começa com quem joga, até três por semana. Grupo, e-mail, ligação, resposta e aviso de sistema não contam. A quarta muda de semana; nunca some | O teto é para não encher o celular |
-| Correio e Papo | Uma conversa só nos dois aparelhos; o correio de trabalho continua separado | Aprovado nas rodadas 2 e 3 |
-| Ligações (H12) e Vó (H04) | Onze no catálogo e até cinco por partida. A Vó manda áudio na sexta da semana 2 e responde na 8. As ligações entram no fim de semana, antes de o jogo salvar e virar a semana | O Astra viu que, no ponto antigo, o jogo já estava na segunda-feira |
+| Correio e Papo | Uma conversa só nos dois aparelhos; o correio de trabalho continua separado | A conversa única foi aprovada na R5. Separar o correio é escolha nossa |
+| Ligações (H12) e Vó (H04) | Onze no catálogo e até cinco por partida. A Vó manda áudio na sexta da semana 2. Na 8, quem joga pode responder ao recado dela. As ligações entram no fim de semana, antes de o jogo salvar e virar a semana | O Astra viu que, no ponto antigo, o jogo já estava na segunda-feira |
 | Demonstração de outra rota (C08) | Semana 7, em casa, marcada como demonstração, com recusa sem efeito | Não finge uma escolha que a pessoa não fez |
 | Curtas do final (H05) | Só três dados atravessam partidas: rotas concluídas, coração da foto e ordem dos aplicativos. Rota concluída é guardada pela rota, não pelo nome do final | Duas rotas podem ter o mesmo final |
-| Aplicativos novos (C09) | Cada um aparece quando a história o apresenta. Um ícone só para os jogos | Aprovado na rodada 7 |
+| Aplicativos novos (C09) | Cada um aparece quando a história o apresenta. Um ícone só para os jogos | Aplicativos aprovados na R7 e na R8; os três jogos juntos, na R9 |
+| Itens do Xô, Pombo! (C17) | Coisa leve sobe em 1,6 s e pesada em 3 s, com os mesmos pontos. Para voltar, 2,3 s nos quatro itens | Ele perguntou se eram só aparência. Está na página do que falta aprovar |
+| Quem revisa | Opus revisa Astra e Astra revisa Opus | Ele liberou os dois sem economia; quem escreve não revisa |
 
 ## O que continua esperando por ele
 

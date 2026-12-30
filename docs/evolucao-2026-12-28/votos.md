@@ -360,3 +360,22 @@ Resposta em [para-aprovar.html](para-aprovar.html).
 Jogando, com uma captura da cozinha da república (`story/favores/18_conta_sopa.rpy`):
 
 > A proposito, algumas telas podem ter alguns personagens nao encaixando corretamente como eh o caso do Guto
+
+## Mensagens curtas que faltavam aqui
+
+Conferência do Astra em 29/12/2026, sobre as 37 primeiras mensagens. Todos os votos já estavam registrados. Faltavam estas, que não mudam nenhum voto:
+
+| Quando | O que ele escreveu | Situação |
+|---|---|---|
+| Início | "Deixando claro que voce nao deve implementar mudanças e sim coletar todos os achados em uma nova pasta em docs, e criar um html me explicando as propostas, a razao de cada proposicao, algum exemplo, etc" | Vale para as páginas. A parte de não implementar foi superada em 29/12 |
+| R2 | "use multiplos agentes, personas, etc" | Continua |
+| R4 | "Entenda que pode usar quantos subworkers precisar, escolha as skills de acordo, sem poupar recursos" | Continua |
+| R4 | "Pode usar quantos agentes for necessario, sem economias, instale o que for necessario de dependencias." | Continua |
+| R4 | "Parece q computador reiniciou, Pode continuar a exploracao que estava fazendo?" | Feito |
+| R6 | "Higgs v3 é gratuito? Se nao fosse a liença, ele poderia ser usado localmente?" | Respondido; roda neste computador |
+| R6 | "PC reiniciou por queda de luz, pode continuar os trabalhos, retomar os subagentes, workers, etc" | Feito |
+| R6 | "Vc tinha mencionado higsgield para uso de pesquisa? chegou a tentar usar?" | Testado: o Higgs Audio v3 |
+| R9 | "quem é danilo moura, me mostre uma foto" | Respondido na conversa |
+| R10 | "Uma pergunta, eu tenho creditos da openAI, a openAI nao permite gerar vozes nao?" | Respondido; ele manteve o plano original |
+| R10 | "Terminou? Abriu o html?" | Respondido na conversa |
+| R11 | "Passe mais uma rodada sobre estes pontos" | É a R11 |
