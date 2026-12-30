@@ -401,7 +401,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 2A | frente inteira entregue em `bc44f752`, em revisão | `b133a3d4`, junção `6e1659d9`; `c724a24b`, `7cd15573` | lint e 21 suítes; faltam 10 | Astra; passa à frente na junção, depois da 1C |
 | 2B | primeiro lote pronto em `615a25dc`, em revisão | `7af14468` a `615a25dc` | lint e 21 suítes na versão conjunta | Astra; junta depois da 1B; câmera nas duas barras depois da 2F |
 | 2C | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) | | | espera: 1C junta |
-| 2D | sete achados corrigidos em `20d83223`, em releitura | `f1c4b70a`, `0afcb0d7`, `20d83223` | lint, `evo_produtos` 61, `evo_fases` 7 | liga as quatro cenas de publicação sobre a main nova |
+| 2D | na main em `df8573a6` | `42e4ab73` | oito suítes na junção (`provas/2d/junta`), seis partidas inteiras | repetir `evo_produtos` com a 2A e a 2B; letra dos aparelhos (D14); 252 textos para traduzir |
 | 2E | sete aplicativos prontos em `7d42c67d`, em revisão | `c219b479` a `7d42c67d` | lint, `evo_aplicativos` 30, cinco suítes vizinhas | Astra; liga as cinco cenas que eram da 2C |
 | 2F | na main em `e7d325a2` | `ed1cfd03` | sete suítes na junção (`provas/2f-e/junta`); sinal fora da foto provado | aplicar `provas/2f-b/encaixe-2a.patch` depois da 2A; fotos com mais gente esperam o voto do dono |
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
