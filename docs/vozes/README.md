@@ -60,7 +60,7 @@ py -3 -B confere.py --consistencia saida
 
 Cada trecho é `[emoção, texto da tela]`. Troque de trecho quando a emoção mudar.
 
-- **Frase comum:** `neutral`. A voz copia o jeito da gravação de referência.
+- **Frase comum:** `neutral` no pedido. O programa a manda ao modelo sem tag nenhuma. A voz copia o jeito da gravação de referência.
 - **Frase com `!` ou `?`:** uma das 21 emoções do catálogo. Com `neutral`, o programa para e diz qual fala corrigir.
 - **Riso, suspiro e pausa:** escreva `[riso]`, `[suspiro]` ou `[pausa]` no texto. Só onde a pessoa faria isso.
 - **Exclamação dita baixo:** comece o trecho com `[baixo]`. Sem ela, toda exclamação sai projetada, mesmo de madrugada ou num segredo.

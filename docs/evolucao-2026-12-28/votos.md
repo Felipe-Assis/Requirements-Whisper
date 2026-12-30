@@ -199,6 +199,10 @@ Sobre os modelos de voz a testar: "Pode usar esse o MOSS"
 > - Extras da ligação: Áudio da vó na semana 2, sobre o mamoeiro, Poder responder ao recado da semana 8
 > - Começar a implementar: Quero mais uma rodada antes
 
+Depois destes votos, sobre as vozes e as falas:
+
+> Sim, pesquise as diretrizes para gerar audio com o higs, pesquise na internet, e escreva um script melhor. E talvez algumas falas do jogo em si precisem ser revistas pois ficam estranhas quando faladas. lembre-se da direção do humanizer, tornar as falas menos artificiais, os personagens devem se parecer com pessoas reais, brasileiras, embora possam ter sotaque de algum estado diferente, mas devem falar naturalmente.
+
 ## Rodada 7, 29/12/2026
 
 > - As vozes: Quase: vale insistir nesse caminho. Falas: Dra. Nathalia s1 H, Dra. Nathalia s2 H, Dra. Michelle s3 H, Dra. Michelle s4 H, Bia t1 H, Bia t2 H, Bia t3 H, Vinícius t4 H, Tainá t5 H, Vinícius t6 H, Vinícius t7 H, Rosângela c1 H, Rosângela c2 H, Edson c3 H, Rosângela c4 H, Edson c5 H, Rosângela c6 H. Eu acho que ficou bem melhor agora. Só falta um foco mais de força nas frases de impacto tipo "Égua", ou nas interrogações e expressões e conectivos tipo (né, hum, etc). E também mais ênfase par as exclamações
@@ -340,3 +344,9 @@ Palavras do dono, durante a rodada 11:
 > Boa parte ja esta aprovado e o q nao fica perfeito eu reviso apos. mas e melhor do q ficar com tempo ocioso
 >
 > E mais uma coisa, esta autorizado a tudo e nao deve economizar nos modelos. Pode implementar com o Astra 6.3 e Claude Opus 5.6
+
+Depois da queda de luz das 20h05:
+
+> Continue a orquestracao e o trabalho dos subagentes que foi interrompido por uma queda de luz. Continue documentando e explorando e implementando. De continuidade aos trabalhos
+
+> Por favor, revise tudo o que foi discutido desde o inicio da sessao e documentado, e atencao para nao esquecer nada que foi decidido e aprovado

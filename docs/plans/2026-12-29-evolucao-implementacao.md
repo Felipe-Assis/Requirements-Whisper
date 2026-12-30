@@ -72,6 +72,7 @@ foreach ($nome in (@('lint') + $filas[$frente])) {
 - Na base e na versão integrada de cada onda, usar uma cópia limpa. Rodar `powershell -File (Join-Path $copia 'game/tests/autopiloto.ps1') -Saida $qa -Rotas saude,startup,corporativo -Modos primeira,ultima,aleatorio:3`. Exigir saída zero e nove JSON com epílogo. Comparar `rota`, `modo`, `final_rota`, `decisoes`, `amizade_equipe`, `interacoes` e `segundos` com os mesmos modos e sementes. Explicar diferenças. Cronometrar também a leitura humana.
 - Depois de cada junção, rodar lint e as suítes da frente na versão junta.
 - Na junção, registrar por código a prova, revisão e pendência na tabela final. A coordenação mantém os guias comuns, `CHANGELOG.md` e aprendizados. Conferir a integração antes de retirar pastas de trabalho e temporários. Mostrar ao dono um roteiro curto por onda.
+- **Fechamento, depois da onda 4 e antes de dizer que terminou.** Percorrer as três rotas e conferir deslocamentos, fachadas, mapa e onde cada pessoa está. Conferir o equilíbrio de cenas do elenco. Rever cada código de `decisoes.md` contra o jogo, um por um, com prova. Rodar uma leitura com as personas de `docs/PERSONAS.md` sobre capturas reais, rotulada como simulação. O que não bater volta à frente dona.
 
 ## Ondas
 
@@ -125,7 +126,7 @@ Só 0A cria estado compartilhado. O que uma função só usa fica com o dono del
 |---|---|
 | `data/fases_produtos.rpy`, `data/fases_startup.rpy`, `data/fases_saude.rpy` e `data/fases_corporativo.rpy` | Quatro momentos por produto e amostras com somas certas. Usar a [linha do tempo](../evolucao-2026-12-28/achados/rodada-6/linha-do-tempo-produtos.md) em J01, J02, J09, C06, C07, C08 e D12. |
 | `story/rota_startup/estado_startup.rpy` | J01 já está alinhado em `decisoes.md`. Guardar candidata original na semana 6, efetiva após Rafa, revisão na 7 e versão liberada a 10% na 8 até o plantão. Testar a matriz da 3A. |
-| `data/apps_dispositivos.rpy` | Abertura por aparelho e semana. Wiki móvel só para ler, SGC só no notebook. Guardar a ordem persistente por ID de aplicativo. |
+| `data/apps_dispositivos.rpy` | Abertura por aparelho e semana. Wiki móvel só para ler, SGC só no notebook. Guardar por ID, entre partidas, o lugar, a barra e os Guardados. O papel de parede e quais aplicativos existem recomeçam em cada partida. |
 | `logic/movimento_ambientes.rpy` | Pausar em escolha, bancada, leitura e pausa dramática. Desligar movimento deixa a ilustração parada. |
 | `data/tempo.rpy` | Rota, semana e dia narrativo explícitos. Celular, mapa e falas concordam. Conferir toda chuva escrita, inclusive `story/joice.rpy` e `scene_18_codificacao_implementacao.rpy`. |
 | `logic/state_progress.rpy` | Declarar `default rw_bastao_avisos` uma vez. Cada rota escreve dois avisos para o epílogo. |
@@ -201,7 +202,7 @@ if ($LASTEXITCODE) { throw 'Conferir Playwright e Chromium' }
 node tools/verificar-toque-web.cjs http://127.0.0.1:8086/index.html (Join-Path $qa 'toque-web')
 ```
 
-O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Incluir o vapor e as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. Mostrar os dois lotes ao dono antes de submeter a lista de M04 a voto.
+O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Incluir o vapor e as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. M04 vem depois, em três lotes, sem parar para voto. Os dois primeiros lotes entram no roteiro que o dono vai rever.
 Suítes: `camera25d`, `cenarios_vida`, `cenarios_novos`, `cenarios_transicoes`, `quadros_cena`, `cenario_frente`, `cgs`, `rostos_vivos`.
 
 **1B.** Reservar `screens.rpy`, `logic/audio_local.rpy`, `ui/styles/produtos.rpy`, `chat_screen.rpy` e `learning_activities.rpy`. Entregar os estilos a 1D e a palavra tocável de J10 a 1C.
@@ -212,7 +213,7 @@ Suítes: `camera25d`, `cenarios_vida`, `cenarios_novos`, `cenarios_transicoes`, 
 
 Suítes: `interface`, `retomada_interface`, `plano_retomada`, `paletas_interface`, `teclado_toque`, `rolagem_toque`, `dispositivos`, `destaque_nomes`, `localizacao`.
 
-**1C.** Reservar `story/` inteiro nesta onda, `data/chat_roteiros.rpy`, os índices de áudio e emotes e testes de texto, exceto os reservados. Encaixar o Mercado já no piloto, os termos de J10 e as bancadas em `co_16_codificacao.rpy`. O dono lê uma amostra.
+**1C.** Reservar `story/` inteiro nesta onda, `data/chat_roteiros.rpy`, os índices de áudio e emotes e testes de texto, exceto os reservados. Encaixar o Mercado já no piloto, os termos de J10 e as bancadas em `co_16_codificacao.rpy`. Separar uma amostra das falas para o dono ler depois.
 
 - H01 traz a foto da blusa. H02 cobre as onze falas. H03 tem cinco momentos. São “Caiu?”, aposentadoria do Jorge, silêncio opcional na entrevista da Bia, incidente e entrevista das doutoras.
 - Tainá rascunha a exclusão na semana 1 e Davi faz a tela clicável na 3. Contar a entrega do conserto do gasto repetido entre as semanas 6 e 7, antes do discurso que a cita. Nenhuma fala contradiz quem desenhou a tela. Em `co_13_arquitetura.rpy`, o Compasso envia o pedido e o chamado fica no SGC. Dizer quem da clínica confirmou a ficha sem CPF na semana 8.
@@ -255,11 +256,11 @@ Opus High cuida das telas e falas. Sol High cuida da fila, fotos e persistência
 
 **2A e 2B** entregam primeiro as telas que abrem os aplicativos. 2D e 2E podem testar cada aplicativo isolado até essa junção. 2C recebe os pedidos de encaixe de 2F e 2G nas cenas.
 
-- 2A aplica a ordem por ID. Novos avisos preservam as posições. O quadro some depois de visto. Incluir Avisos, tempo abaixo da hora, chamadas recentes em Contatos e câmera em Fotos. Suítes: `chat_roteiro`, `celular_feedback`, `contatos_completos`, `mapa_convites`, `mapa_presenca`, `favores`, `dispositivos`.
+- 2A aplica a arrumação inteira da [R7](../evolucao-2026-12-28/achados/rodada-7/celular.md#regras-da-arrumação): mudar de lugar, escolher os quatro da barra, guardar na pasta Guardados, trocar o papel de parede por cenas já vistas e voltar ao original com Desfazer. Tudo por teclado e toque, com a ordem guardada por ID. Novos avisos preservam as posições. O quadro some depois de visto. Incluir Avisos, tempo abaixo da hora, chamadas recentes em Contatos e câmera em Fotos. Suítes: `chat_roteiro`, `celular_feedback`, `contatos_completos`, `mapa_convites`, `mapa_presenca`, `favores`, `dispositivos`.
 - 2B anuncia a aba ativa na leitura em voz. Conferir nota opcional, marca no Histórico, exceção junto do registro e reabertura no mesmo ponto. Manter por padrão o correio de trabalho separado de Papo. Suítes: `notebook`, `notebook_acoes`, `notebook_leitura`, `correspondencia`.
 - 2C liga as cenas à conversa única, uma rota por vez. Até três mensagens pessoais por semana, sem prazo, cobrança ou remetente na sala. Incluir a semana 8 de Startup e Corporativo. Testar cada entrega após carregar e voltar. Suítes: `chat_presenca`, `presenca_elenco`, `cronologia_semanal`, `joice_celular`.
 - 2D confere os quatro momentos e ações pela linha do tempo. SGC permanece. ByeByeFumo começa como página na semana 1.
-- 2E mostra os aplicativos já apresentados. Vagas permanece. Contas lança valor no celular e só edita fórmula no notebook. Suítes: `portal_vagas`, `universidade`, `music_player`, `pagina_joice`, `campeonato`.
+- 2E mostra os aplicativos já apresentados, com o mesmo capricho dos aplicativos das empresas: conteúdo da história, mais de uma tela e algo para fazer. O dono achou os da R5 "muito mais simples". Vagas permanece. Contas lança valor no celular e só edita fórmula no notebook. Suítes: `portal_vagas`, `universidade`, `music_player`, `pagina_joice`, `campeonato`.
 - 2F testa JPEG em memória no Windows, Linux e web antes de montar a tela. Se falhar, usar PNG menor e 12 fotos. Com JPEG, testar 24. Capturar sem interface e com câmera 2.5D parada. Conferir seis filtros, legenda, falas de Joseph e Kauã, tempo de salvar com álbum cheio, carregar e voltar. Fotos só no save da partida. Ver [celular da R8](../evolucao-2026-12-28/achados/rodada-8/celular.md).
 
 **2G.** Seguir [jogos](../evolucao-2026-12-28/achados/rodada-10/jogos.md), [Joice e jogos](../evolucao-2026-12-28/achados/rodada-10/joice-e-jogos.md) e os [protótipos da R11](../evolucao-2026-12-28/prototipos/jogos11.js). No Xô, Pombo!, coisa leve sobe mais rápido: ver [itens do pombo](../evolucao-2026-12-28/achados/rodada-11/itens-do-pombo.md). A cena da TIA NEIDE é a [da R11](../evolucao-2026-12-28/achados/rodada-11/tia-neide.md), para todo mundo do Corporativo. Completar com [história da R9](../evolucao-2026-12-28/achados/rodada-9/jogos-na-historia.md) e resolver os pontos de jogos da [revisão de código](../evolucao-2026-12-28/achados/rodada-9/revisao-codigo.md).
@@ -283,7 +284,7 @@ Opus High escreve as rotas. Sol High cuida da liberação e dos dados persistent
 
 Cada rota encaixa os dois testes de C07 e os avisos de J14. No fim da onda, 1A confere o movimento nas cenas novas.
 
-**3A.** Começar por J09 e J05. Só levar J05 às outras rotas depois que o dono jogar o piloto. Seguir com J06, C06, J01, J12 e J03.
+**3A.** Começar por J09 e J05. J05 vai às outras rotas depois que o piloto da Startup passar pela revisão. Seguir com J06, C06, J01, J12 e J03.
 
 - A integração cria `evo_plantao`. Combinar ausência de bancada (padrão A), A ou B com recusa ou participação com Rafa e com ou sem conserto quando possível. Consertar em casa leva B ao plantão sem apagar a candidata original.
 - A perde o gasto ao abrir ou cancelar. B permite cancelar, mas precisa distinguir dois almoços. Conferir ID e data na correção com Bia. Só ampliar os 10% após a resposta da equipe. Exigir no JSON versão, evidência, resultado e epílogo.
@@ -312,11 +313,11 @@ Suítes: `joice_celular`, `mundo_rotina`, `dispositivos`, `rolagem_toque`.
 
 **4A.** Depois do ok, pode andar em paralelo. A regra única é [docs/vozes/README.md](../vozes/README.md). A R9 aprovou o método de uma matriz por pessoa. O dono ainda confere os timbres. Usar `elenco.json`, `fichas.md` e `fichas.json` em `docs/vozes/`.
 
-- Usar a receita 3 no Higgs Audio v3 e seguir [Como dirigir o Higgs](../vozes/diretrizes-higgs.md). Toda frase com `!` ou `?` leva uma das emoções do catálogo, escolhida pela cena; a frase comum vai `neutral`. `gera.py` recusa a que vier sem e refaz a exclamação ou pergunta fraca até três vezes. Manter o texto da tela intacto. **Não voltar à receita 2, sem emoção:** o dono a achou monótona. Ver [voz da R11](../evolucao-2026-12-28/achados/rodada-11/voz.md). Conferir vírgulas, impacto de “Égua”, HAD e AUDIT ditas como palavras e timbre estável.
+- Usar a receita 3 no Higgs Audio v3 e seguir [Como dirigir o Higgs](../vozes/diretrizes-higgs.md). Toda frase com `!` ou `?` leva uma das emoções do catálogo, escolhida pela cena; a frase comum entra como `neutral` no pedido e chega ao modelo **sem tag nenhuma**. Exclamação dita baixo leva `[baixo]`. `gera.py` recusa a que vier sem e refaz a exclamação ou pergunta fraca até três vezes. Manter o texto da tela intacto. **Não voltar à receita 2, sem emoção:** o dono a achou monótona. Ver [voz da R11](../evolucao-2026-12-28/achados/rodada-11/voz.md). Conferir vírgulas, impacto de “Égua”, HAD e AUDIT ditas como palavras e timbre estável.
 - Aplicar voz ou direção nova às cenas da Copa e a dez pessoas conforme as fichas. Michelle usa a segunda voz, de médica, calma e distinta de Nathalia. A Vó usa a primeira voz idosa, com mais afeto e pergunta viva. A R9 não trouxe comentário sobre as novas amostras de H04 e H12.
-- Conferir em especial o timbre de Bia e Renato, a entonação de Danilo e Tomás e a idade aparente de Bento e Rafa. Rafa fala em tom brincalhão. Joseph usa a voz que o dono escolher na R11.
+- Conferir em especial o timbre de Bia e Renato, a entonação de Danilo e Tomás e a idade aparente de Bento e Rafa. Rafa fala em tom brincalhão. Joseph usa a primeira voz da R11, seca e séria, até o dono ouvir.
 - Antes do volume, regravar com texto vivo as gravações mais monótonas: Sérgio, Neusa, Jorge, Dona Nair, Dona Célia, Ítalo, Daiana, Seu Ivo, Heitor, Joice e Emily. Partir da própria gravação, exigir semelhança de 0,95 ou mais e mostrar ao dono, porque ele já aprovou o timbre delas.
-- Em `docs/vozes/`, rodar `py -3 -B confere.py --consistencia saida`. Exigir recibo por fala, zero `revisar` e escuta pelo dono de todas as marcadas `ouvir`. Sem timbres aprovados, 4B e 4C esperam e a onda entrega versões e créditos. Nesse caso, a 4D recebe `screens.rpy` direto.
+- Em `docs/vozes/`, rodar `py -3 -B confere.py --consistencia saida`. Exigir recibo por fala, zero `revisar` e escuta pelo dono de todas as marcadas `ouvir`. Sem timbres aprovados, a 4B e as três cenas piloto da 4C seguem mesmo assim, com a voz desligada por padrão. Só o volume da 4C espera a escuta do dono.
 
 **4B.** Criar o tocador em `logic/voz_cena.rpy` (não confundir com `data/music_player.rpy`). Reservar também `logic/audio_local.rpy` e `screens.rpy` para Repetir no Histórico. Integrar antes de passar `screens.rpy` à 4D. Voz de cena desligada por padrão. Testar avanço, retomada, repetição, inglês sem fala em português e reação curta sem sobrepor vozes. Astra High diagnostica concorrência, retomada ou peso se necessário.
 
