@@ -12,15 +12,15 @@ label im_startup_abertura_1:
     with dissolve
     show st_mentora neutral at planos_posicao(center_zoom)
     with dissolve
-    st_mentora "Sexta, três da tarde, e a semana já rendeu. Aqui a tarde de sexta é livre: cada um escolhe onde pôr o tempo."
+    st_mentora "Sexta, três da tarde, e a semana já rendeu! Aqui a tarde de sexta é livre, cada um escolhe o que fazer com ela."
     show st_mentora thinking at planos_posicao(center_zoom)
-    st_mentora "Esse é o mapa. Cada lugar mostra quem está lá e o que dá para fazer. Toda ação custa minutos, e o relógio não volta."
+    st_mentora "Esse aqui é o mapa. Cada lugar mostra quem tá lá e o que dá pra fazer. Só que tudo gasta uns minutos, e o relógio não volta."
     st_mentora "Ajudar alguém e observar gente usando o app cansam mais. No mapa, a energia aparece ao lado do relógio. Descansar também é escolha, viu?"
-    st_mentora "Às vezes você vai ver alguma coisa que vira pista. Ela pode ajudar numa conversa mais para frente."
+    st_mentora "Às vezes você vai reparar em alguma coisa que vira pista, e ela pode te ajudar numa conversa lá na frente."
     show st_mentora neutral at planos_posicao(center_zoom)
     $ cam25_foco(0.50, 0.34, 1.14, t=1.8, desfoque=3.0)
-    st_mentora "E o mais importante: nada aqui é obrigatório para aprender. O que precisa, a gente faz junto durante a semana. Isso aqui é o seu tempo."
-    st_mentora "Hoje são duas horas. Não dá para fazer tudo. Escolher já é metade do trabalho."
+    st_mentora "E o mais importante: nada aqui é obrigatório pra aprender. O que precisa, a gente faz junto durante a semana. Esse tempo é seu."
+    st_mentora "Hoje são duas horas, então não vai dar pra fazer tudo. Começa pelo que te der mais vontade."
     hide st_mentora
     with dissolve
     $ cam25_sai(1.2)
@@ -95,17 +95,17 @@ label im_startup_s1_conversar_st_mobile:
     with dissolve
     "{i}[NOME_ST_MOBILE] olha a barra de progresso do build no celular menor do suporte. Ela não anda.{/i}"
     st_mobile "Pô, chegou na hora certa. Deixa eu te apresentar a equipe de verdade."
-    st_mobile "Esse grandão é o Foguete. Abre tudo em meio segundo. O do meio é o Tartaruga. Chega lá, mas sem pressa."
+    st_mobile "Esse grandão é o Foguete, abre tudo em meio segundo. O do meio é o Tartaruga, que chega lá, mas sem pressa nenhuma."
     show st_mobile thinking at planos_posicao(left_zoom)
-    st_mobile "E esse aqui é o Tijolo. Pesado, lento, pouca memória. É o modelo que mais aparece nas avaliações do beta."
-    st_mobile "Quem conferiu foi a [NOME_ST_QUALIDADE]. Ela leu as avaliações uma por uma e anotou o aparelho de cada pessoa."
+    st_mobile "E esse aqui é o Tijolo. É pesado, lento, quase não tem memória... E é o modelo que mais aparece nas avaliações do beta."
+    st_mobile "Quem descobriu isso foi a [NOME_ST_QUALIDADE]. Ela leu as avaliações uma por uma e foi anotando o aparelho de cada pessoa."
     show st_mobile neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.36, 1.07, t=5.0)
-    st_mobile "Então, mano: o Tijolo é meu chefe. Se ele aprova, ninguém reclama."
+    st_mobile "Então, mano, o Tijolo é meu chefe. Se ele aprova, ninguém reclama."
     "{i}O build termina. O app abre no Tijolo depois de uma pausa longa o bastante para você contar até cinco.{/i}"
-    st_mobile "Viu? Cinco segundos. No Foguete, eu nem teria percebido."
+    st_mobile "Viu? Cinco segundos! No Foguete eu nem ia perceber."
     st_mobile "E antes que você pergunte: não, eles não descansam no fim de semana."
-    st_mobile "Celular de teste não tira férias. No máximo, tira print."
+    st_mobile "Celular de teste não tira férias, no máximo tira print."
     "{i}Ele ri da própria piada. Você ri também, mais da risada dele do que da piada.{/i}"
     hide st_mobile
     with dissolve
@@ -115,30 +115,30 @@ label im_startup_s1_conversar_st_mobile:
 label im_startup_s1_ajudar_st_mobile:
     show st_mobile neutral at planos_posicao(left_zoom)
     with dissolve
-    st_mobile "Quer ajudar de verdade? Fechou. Primeiro passo: rodar o projeto no seu notebook. Todo mundo sofre nessa parte."
+    st_mobile "Quer ajudar de verdade? Fechou. Primeiro você tem que rodar o projeto no seu notebook, e nessa parte todo mundo sofre."
     play sound "audio/effects/teclado.ogg"
     "{i}Você baixa o código, instala as dependências e espera. Uma barra, outra barra, um aviso amarelo que [NOME_ST_MOBILE] manda ignorar.{/i}"
     "{i}Depois, o cabo no Tijolo. O build leva seis minutos inteiros. [NOME_ST_MOBILE] aproveita para buscar água.{/i}"
     show st_mobile thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.34, 1.14, t=1.8, desfoque=3.0)
-    st_mobile "Rodou? Agora o passeio. Lança um gasto de teste e toca em Salvar. A gente segue o caminho dele."
-    st_mobile "Você toca em Salvar, o app grava no celular, manda para a nuvem, a lista lê de novo e o total soma tudo."
-    st_mobile "Cinco paradas. Todo gasto passa por todas. Quando o total erra, alguma delas falhou."
+    st_mobile "Rodou? Agora vem o passeio. Lança um gasto de teste e toca em Salvar, que a gente vai atrás dele."
+    st_mobile "Você toca em Salvar, o app grava no celular e manda pra nuvem. Depois a lista lê tudo de novo e o total faz a soma."
+    st_mobile "São cinco paradas, e todo gasto passa por todas. Quando o total sai errado, foi alguma delas que falhou."
     "{i}Você pergunta onde ficam os testes. Ele abre uma pasta. Dentro, três arquivos.{/i}"
-    st_mobile "Pois é. Três. Um testa se o app abre. Outro, se o login aparece."
-    st_mobile "O terceiro eu nem lembro. Tá na lista de coisas que dão vergonha."
+    st_mobile "Pois é, três. Um testa se o app abre, o outro testa se o login aparece..."
+    st_mobile "O terceiro eu nem lembro. Tá na minha lista de coisas que dão vergonha."
     show st_mobile neutral at planos_posicao(left_zoom)
-    st_mobile "Bora para o seu primeiro commit? Achei uma coisa do seu tamanho."
+    st_mobile "Bora pro seu primeiro commit? Separei uma coisa boa pra começar."
     "{i}Na tela de lançamento, o botão diz \"Salva\". [NOME_ST_MOBILE] aponta e espera.{/i}"
     "{i}Você troca para \"Salvar\", escreve a mensagem do commit e envia. Uma letra.{/i}"
-    st_mobile "Pronto, você já está no histórico do GranaGo. Agora roda de novo para conferir."
+    st_mobile "Pronto, você já tá no histórico do GranaGo! Agora roda de novo pra conferir."
     "{i}Mais seis minutos. O botão aparece certo no Tijolo, e vocês comemoram como se fosse gol.{/i}"
     show st_mobile thinking at planos_posicao(left_zoom)
-    st_mobile "Repara no que aconteceu: seis minutos para ver uma letra mudar."
-    st_mobile "Agora imagina isso a cada ajuste. Seis minutos pra ver uma vírgula mudar."
-    st_mobile "Por isso a gente testa antes, e não no olho. Teste roda em segundos. O olho cansa."
+    st_mobile "Olha isso: seis minutos pra ver uma letra mudar."
+    st_mobile "Agora imagina a cada ajuste. Seis minutos pra ver uma vírgula!"
+    st_mobile "Por isso a gente roda os testes antes de sair olhando na tela. Teste leva segundos, e o olho cansa."
     show st_mobile neutral at planos_posicao(left_zoom)
-    st_mobile "Valeu pela tarde. Quando aquela pasta tiver mais de três arquivos, o primeiro brinde é seu."
+    st_mobile "Valeu pela tarde. No dia que aquela pasta passar de três arquivos, o primeiro brinde é seu."
     hide st_mobile
     with dissolve
     $ cam25_sai(1.2)
@@ -151,15 +151,15 @@ label im_startup_s1_conversar_st_techlead:
     "{i}Você pergunta da caneca. Ele olha para ela como quem olha um cachorro velho.{/i}"
     show st_techlead thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.25, 0.36, 1.09, t=3.0)
-    st_techlead "Presente da minha primeira equipe, em 1998. Sistema de folha de pagamento, servidor numa sala sem janela."
+    st_techlead "Presente da minha primeira equipe, em 1998. A gente fazia folha de pagamento, com o servidor numa sala sem janela."
     st_techlead "É a única coisa daquela época que nunca deu bug."
     show st_techlead neutral at planos_posicao(right_zoom)
-    st_techlead "E você? Já entendeu como o GranaGo funciona por dentro? Me explica."
+    st_techlead "E você, já entendeu como o GranaGo funciona por dentro? Me explica."
     "{i}Você tenta. Fala de tela, de banco, de nuvem, de sincronizar. A explicação dá voltas.{/i}"
     "{i}Ele puxa um guardanapo do pote e desenha três caixas: celular, nuvem, banco. Duas setas entre elas.{/i}"
-    st_techlead "O gasto nasce aqui, no celular. Vai para a nuvem quando tem sinal. Mora no banco."
-    st_techlead "Quando alguma coisa dá errado, a pergunta é sempre a mesma: em qual seta ele se perdeu?"
-    st_techlead "Tenta desenhar num guardanapo. Se não couber, vê o que ainda está confuso."
+    st_techlead "O gasto nasce aqui, no celular. Quando tem sinal, ele vai pra nuvem, e de lá pro banco, que é onde ele mora."
+    st_techlead "Quando alguma coisa dá errado, eu pergunto sempre a mesma coisa: em qual seta ele se perdeu?"
+    st_techlead "Depois tenta desenhar você, num guardanapo também. Se não couber, é porque alguma parte ainda tá confusa."
     "{i}Ele empurra o guardanapo para o seu lado. Você guarda no caderno.{/i}"
     hide st_techlead
     with dissolve
@@ -175,20 +175,20 @@ label im_startup_s1_conversar_st_mentora:
     "{i}Ela mostra três blocos de post-it, um de cada cor.{/i}"
     $ cam25_sai(2.6)
     show st_mentora thinking at planos_posicao(left_zoom)
-    st_mentora "Coral é dúvida de usuário. Amarelo é dúvida técnica. Verde é \"já sei\". Quanto mais verde na parede, melhor a semana."
+    st_mentora "Coral é dúvida de usuário, amarelo é dúvida técnica e verde é \"já sei\". Quanto mais verde na parede, melhor foi a semana."
     menu (tipo="conversa"):
-        st_mentora "Me conta: qual foi a sua dúvida da semana? Aquela que ficou martelando."
+        st_mentora "Me conta, qual foi a sua dúvida da semana? Aquela que ficou martelando."
         "Por que tanta gente desinstala o app.":
-            st_mentora "Essa é das boas. Ninguém aqui sabe responder ainda, só tem palpite."
+            st_mentora "Essa é das boas. Aqui ninguém sabe responder ainda, só tem palpite."
         "Se o total errado acontece sempre ou só às vezes.":
-            st_mentora "Ótima. A gente só tem as reclamações. Ninguém viu acontecer ainda."
+            st_mentora "Ótima. Por enquanto a gente só tem as reclamações, ninguém viu acontecer."
         "Como saber o que o estudante precisa, e não o que a gente acha.":
-            st_mentora "Essa é a pergunta do meu trabalho inteiro. Bom começo."
+            st_mentora "Ih, essa é a pergunta do meu trabalho inteiro. Bom começo."
     show st_mentora neutral at planos_posicao(left_zoom)
     call objeto_emprestimo_caneta("st_mentora") from _objeto_caneta_startup
     "{i}Ela anota a dúvida do jeito que você falou e cola o post-it no seu caderno.{/i}"
-    st_mentora "Segunda tem entrevista com uma estudante do beta. Leva esse post-it."
-    st_mentora "Dúvida anotada vira pergunta de entrevista. Dúvida só lembrada some na sexta."
+    st_mentora "Segunda a gente entrevista uma estudante do beta. Leva esse post-it."
+    st_mentora "Se a gente não anota, chega na hora e ninguém lembra mais."
     call objeto_devolver_caneta("st_mentora") from _objeto_caneta_startup_volta
     hide st_mentora
     with dissolve
@@ -200,9 +200,9 @@ label im_startup_s1_estudar_sala_vidro:
     "{i}No notebook, você abre um texto sobre limite de trabalho em andamento. A ideia é simples: um teto de cartões na coluna, e ninguém puxa um novo enquanto ela estiver cheia.{/i}"
     show st_mentora neutral at planos_posicao(left_zoom)
     with dissolve
-    st_mentora "Estudando o quadro? Só uma dica, sem dar a resposta."
+    st_mentora "Estudando o quadro? Vou dar só uma dica, sem entregar a resposta."
     $ cam25_foco(0.25, 0.34, 1.10, t=2.4)
-    st_mentora "Repara quantos cartões estão parados esperando alguém."
+    st_mentora "Repara em quantos cartões tão parados, esperando alguém."
     hide st_mentora
     with dissolve
     $ cam25_sai(1.2)
@@ -214,17 +214,17 @@ label im_startup_s1_conversar_st_qualidade:
     show st_qualidade neutral at planos_posicao(right_zoom)
     with dissolve
     "{i}[NOME_ST_QUALIDADE] lê avaliações no celular, com um café pela metade e um caderninho de capa azul aberto ao lado.{/i}"
-    st_qualidade "Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu dei risada sozinha aqui na mesa."
+    st_qualidade "Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu aqui na mesa, rindo sozinha."
     st_qualidade "Eu guardo as mais estranhas nesse caderninho. Já são vinte e três."
     show st_qualidade thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.36, 1.07, t=5.0)
-    st_qualidade "Mas tem um jogo aí, viu? Em cada queixa, tenta achar o verbo. O que a pessoa queria fazer e não conseguiu?"
-    st_qualidade "Primeiro, ache o verbo. \"Meu total está errado\" esconde \"conferir\". Ela queria conferir o mês e não conseguiu."
-    st_qualidade "Segundo, pergunte quando foi. Queixa sem dia é nuvem. Queixa com dia vira caso."
+    st_qualidade "Mas eu faço uma brincadeira com elas. Em cada queixa eu procuro o verbo: o que a pessoa queria fazer e não conseguiu?"
+    st_qualidade "\"Meu total está errado\", por exemplo, tem um \"conferir\" escondido. Ela queria conferir o mês e não conseguiu."
+    st_qualidade "Depois eu quero saber quando foi. Queixa sem dia eu nem sei por onde começar. Com o dia, já dá pra investigar."
     "{i}Ela passa o celular para você. A próxima avaliação: \"lancei e sumiu, app inútil\".{/i}"
     "{i}Você pensa um pouco e arrisca: o verbo escondido é \"guardar\".{/i}"
     show st_qualidade neutral at planos_posicao(right_zoom)
-    st_qualidade "Oxe, rápido. E o \"quando\"? Não diz. Então essa vai para a pilha das que a gente precisa perguntar."
+    st_qualidade "Oxe, que rápido! E o \"quando\"? Não diz. Então essa vai pra pilha das que a gente precisa perguntar."
     st_qualidade "Agora me diz: qual é o verbo de \"o app me julgou pelo café\"?"
     "{i}Você não faz ideia. Ela também não. As duas risadas saem juntas.{/i}"
     hide st_qualidade
@@ -237,23 +237,23 @@ label im_startup_s1_conversar_st_ceo:
     with dissolve
     "{i}No terraço, [NOME_ST_CEO] ensaia para os vasos de manjericão, com o celular marcando o tempo. Você chega na parte em que ele contava moeda no fim do mês.{/i}"
     st_ceo "...e por isso o GranaGo vai ser o app de dinheiro de um milhão de estudantes! Obrigado!"
-    st_ceo "Ah! [player_name]! Plateia de verdade, finalmente. Os vasos não reagem muito."
+    st_ceo "Ah! Plateia de verdade, finalmente! Os vasos não reagem muito."
     menu (tipo="conversa"):
-        st_ceo "Três minutos de pitch. Diz com sinceridade: o que ficou na cabeça?"
+        st_ceo "São três minutos de pitch. Com sinceridade: o que ficou na cabeça?"
         "\"Um milhão de estudantes.\"":
-            st_ceo "Ótimo! Número redondo gruda. Era essa a ideia!"
+            st_ceo "Ótimo! Número redondo gruda, era essa a ideia!"
             "{i}Ele anota alguma coisa no celular. Depois apaga.{/i}"
         "\"Que é um app de dinheiro. Não sei bem para quê.\"":
             show st_ceo thinking at planos_posicao(center_zoom)
-            st_ceo "Ai. Justo. Muito justo. Eu falo de mercado antes de falar de quem usa."
+            st_ceo "Ai. Justo, muito justo. Eu falo de mercado antes de falar de quem usa."
         "\"A parte em que você contava moeda no fim do mês.\"":
-            st_ceo "Sério? Essa parte dura quinze segundos! Talvez devesse durar mais."
+            st_ceo "Sério? Mas essa parte só dura quinze segundos! Talvez devesse durar mais..."
     show st_ceo thinking at planos_posicao(center_zoom)
     $ cam25_foco(0.50, 0.34, 1.14, t=1.8, desfoque=3.0)
-    st_ceo "Sabe meu primeiro investidor? Disse não em quatro minutos. Cronometrados."
-    st_ceo "Ele fez uma pergunta só: quem voltava a usar o app. Eu fiquei olhando para ele, sorrindo, sem número nenhum."
+    st_ceo "Sabe meu primeiro investidor? Me disse não em quatro minutos. Quatro, cronometrados!"
+    st_ceo "Ele só me fez uma pergunta: quem voltava a usar o app. E eu fiquei ali, sorrindo pra ele, sem número nenhum."
     show st_ceo base_positive at planos_posicao(center_zoom)
-    st_ceo "Ele perguntou quem voltava a usar. Eu não sabia. Nunca mais vou não saber!"
+    st_ceo "Eu não sabia, acredita? Mas nessa ninguém me pega mais!"
     "{i}Ele volta para os vasos e recomeça do início. Desta vez, a parte da moeda dura um pouco mais.{/i}"
     hide st_ceo
     with dissolve

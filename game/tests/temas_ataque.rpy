@@ -246,7 +246,7 @@ testsuite temas_ataque:
         advance until screen "choice"
         if eval aceita:
             click "Perguntar o que é"
-            advance until "a nuvem não dorme"
+            advance until "A nuvem não dorme"
             pause 0.8
             screenshot rw_insp.cap("fatura")
             advance until screen "choice"

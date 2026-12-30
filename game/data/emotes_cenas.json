@@ -150,7 +150,7 @@
    "speaker": "st_ceo",
    "character": "st_ceo",
    "emote": "alegria",
-   "text": "Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!",
+   "text": "Segunda a gente olha esse número com calma, prometo. Mas hoje me deixa sorrir!",
    "reason": "Hoje deixa eu sorrir."
   },
   {
@@ -418,7 +418,7 @@
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "riso",
-   "text": "Então, mano: o Tijolo é meu chefe. Se ele aprova, ninguém reclama.",
+   "text": "Então, mano, o Tijolo é meu chefe. Se ele aprova, ninguém reclama.",
    "reason": "Brinca que o aparelho lento manda no trabalho."
   },
   {
@@ -538,7 +538,7 @@
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "constrangimento",
-   "text": "Você fez umas três perguntas que eu fingi que sabia responder. Fui pesquisar. Agora eu sei de verdade.",
+   "text": "Teve umas três perguntas suas que eu fingi que sabia responder. Aí fui pesquisar, e agora eu sei de verdade.",
    "reason": "Admite ter fingido saber responder."
   },
   {
@@ -546,7 +546,7 @@
    "speaker": "st_estudante",
    "character": "st_estudante",
    "emote": "preocupacao",
-   "text": "Agora eu tô com medo. Tipo assim: se duplicar pra elas, eu mudo de república.",
+   "text": "Agora eu tô com medo. Se duplicar pra elas, eu mudo de república!",
    "reason": "Teme que as despesas das colegas dupliquem."
   },
   {
@@ -626,7 +626,7 @@
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "afeto",
-   "text": "E obrigado pelo horário. Sem ele, eu estaria procurando agulha num palheiro de três semanas.",
+   "text": "E obrigado pelo horário. Sem ele, eu ainda tava procurando agulha num palheiro de três semanas.",
    "reason": "Agradece a anotacao que ajudou a procurar o problema."
   },
   {

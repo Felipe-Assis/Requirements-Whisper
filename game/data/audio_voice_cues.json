@@ -281,21 +281,21 @@
   },
   {
     "character": "st_qualidade",
-    "text": "Perfeito. As mesmas cinco tarefas. Primeiro uso é outro teste.",
+    "text": "Perfeito. São as mesmas cinco tarefas. Com quem nunca usou, já é outro teste.",
     "reaction": "concordancia_aham",
     "reason": "Aceita observar as mesmas cinco tarefas usadas pela pessoa que anota num caderno; primeiro uso é outro teste.",
     "source": "game/story/intermissoes/startup/mentoria.rpy:212"
   },
   {
     "character": "st_ceo",
-    "text": "Talvez eu devesse contar isso pra [NOME_ST_ESTUDANTE]. Dez segundos de mãe valem mais que cem slides!",
+    "text": "Acho que eu devia contar isso pra [NOME_ST_ESTUDANTE]. Dez segundos da minha mãe valem mais que cem slides!",
     "reaction": "percepcao",
     "reason": "Percebe após recordar a mãe que uma história pessoal pode comunicar melhor que cem slides; Ah como descoberta, não aprovação de métrica.",
     "source": "game/story/intermissoes/startup/s02.rpy:116"
   },
   {
     "character": "st_estudante",
-    "text": "Talvez seja por isso que eles vão me entender. Eu sei onde a gente se perde.",
+    "text": "Talvez por isso eles me entendam. Eu sei onde a gente se perde.",
     "reaction": "percepcao",
     "reason": "Liga sua antiga dificuldade de caloura à capacidade de orientar quem chega; descoberta pessoal cautelosa.",
     "source": "game/story/intermissoes/startup/s05.rpy:224"
@@ -638,7 +638,7 @@
   },
   {
     "character": "st_qualidade",
-    "text": "Oxe. Se eu olhasse só a lista, ia achar que os sucos também estavam errados.",
+    "text": "Oxe! Se eu olhasse só a lista, eu ia achar que os sucos também tavam errados.",
     "reaction": "percepcao",
     "reason": "Percebe que a lista não distingue dois sucos legítimos dos bandejões duplicados; não afirma erro nos sucos.",
     "source": "game/story/intermissoes/startup/s03.rpy:158"
@@ -1185,7 +1185,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "O terceiro eu nem lembro. Tá na lista de coisas que dão vergonha.",
+    "text": "O terceiro eu nem lembro. Tá na minha lista de coisas que dão vergonha.",
     "reaction": "risada_contida",
     "reason": "Lista de coisas que dão vergonha.",
     "source": "game/story/intermissoes/startup/s01.rpy:129",
@@ -1193,7 +1193,7 @@
   },
   {
     "character": "st_qualidade",
-    "text": "Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu dei risada sozinha aqui na mesa.",
+    "text": "Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu aqui na mesa, rindo sozinha.",
     "reaction": "risada_curta",
     "reason": "Conta que deu risada sozinha com a avaliação.",
     "source": "game/story/intermissoes/startup/s01.rpy:217",
@@ -1201,7 +1201,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira. Talvez.",
+    "text": "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira... Talvez.",
     "reaction": "risadinha",
     "reason": "Brincadeira. Talvez.",
     "source": "game/story/intermissoes/startup/s04.rpy:31",
@@ -1209,7 +1209,7 @@
   },
   {
     "character": "st_ceo",
-    "text": "Segunda a gente olha esse número com calma, prometo. Hoje deixa eu sorrir!",
+    "text": "Segunda a gente olha esse número com calma, prometo. Mas hoje me deixa sorrir!",
     "reaction": "risada_curta",
     "reason": "Hoje deixa eu sorrir.",
     "source": "game/story/intermissoes/startup/s04.rpy:63",
@@ -1217,7 +1217,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "Mano, chegou na hora. Tem uma falha na fila de sincronização que tá me tirando do sério.",
+    "text": "Mano, chegou na hora! Tem uma falha na fila de sincronização que tá me tirando do sério.",
     "reaction": "suspiro",
     "reason": "Falha na fila de sincronização o tirando do sério.",
     "source": "game/story/intermissoes/startup/s05.rpy:102",
@@ -1225,7 +1225,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "Hoje foi o dia mais calmo de PR desde que eu entrei aqui. Sério. Ninguém gritou, ninguém reverteu nada.",
+    "text": "Hoje foi o dia mais calmo de PR desde que eu entrei aqui. Sério! Ninguém gritou, ninguém reverteu nada.",
     "reaction": "suspiro",
     "reason": "Alívio: o dia mais calmo de PR.",
     "source": "game/story/intermissoes/startup/s06.rpy:52",
@@ -1233,7 +1233,7 @@
   },
   {
     "character": "st_techlead",
-    "text": "Às sete, caiu. A cobrança passou duas vezes para metade dos clientes. E ninguém sabia qual das três mudanças era a culpada.",
+    "text": "Às sete, caiu. A cobrança passou duas vezes pra metade dos clientes, e ninguém sabia qual das três mudanças era a culpada.",
     "reaction": "suspiro",
     "reason": "Relembra a queda das sete com cobrança dupla.",
     "source": "game/story/intermissoes/startup/s07.rpy:28",
@@ -1241,7 +1241,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "Envia hoje e reza. Brincadeira: envia hoje e acompanha.",
+    "text": "Envia hoje e reza. Brincadeira! Envia hoje e acompanha.",
     "reaction": "risadinha",
     "reason": "Envia hoje e reza. Brincadeira.",
     "source": "game/story/intermissoes/startup/s07.rpy:72",
@@ -1249,7 +1249,7 @@
   },
   {
     "character": "st_mentora",
-    "text": "Boa. Pedir cedo custa cinco minutos de vergonha. Pedir tarde custa uma noite.",
+    "text": "Boa. Pedir ajuda cedo dá cinco minutos de vergonha. Deixar pra depois custa uma noite inteira.",
     "reaction": "risadinha",
     "reason": "Cinco minutos de vergonha: conselho leve.",
     "source": "game/story/intermissoes/startup/s08.rpy:78",

@@ -42,7 +42,7 @@ testsuite emotes_curadoria_20261115:
         $ renpy.show("bg startup_coworking_tarde")
         $ set_time(15, 0)
         run Jump("im_startup_s3_conversar_st_mobile")
-        advance until "Fui pesquisar. Agora eu sei de verdade." timeout 30
+        advance until "Aí fui pesquisar, e agora eu sei de verdade." timeout 30
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("st_mobile", "constrangimento")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
         screenshot rw_insp.cap("novo_startup_mobile")
@@ -52,7 +52,7 @@ testsuite emotes_curadoria_20261115:
         $ renpy.show("bg startup_coworking_tarde")
         $ set_time(15, 0)
         run Jump("im_startup_s4_conversar_st_estudante")
-        advance until "se duplicar pra elas, eu mudo de república." timeout 30
+        advance until "Se duplicar pra elas, eu mudo de república!" timeout 30
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("st_estudante", "preocupacao")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
         screenshot rw_insp.cap("novo_startup_estudante")
@@ -82,7 +82,7 @@ testsuite emotes_curadoria_20261115:
         $ renpy.show("bg startup_coworking_tarde")
         $ set_time(15, 0)
         run Jump("im_startup_s3_conversar_st_techlead")
-        advance until "Sem ele, eu estaria procurando agulha" timeout 30
+        advance until "Sem ele, eu ainda tava procurando agulha" timeout 30
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("st_techlead", "afeto")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
         screenshot rw_insp.cap("novo_startup_otavio")
