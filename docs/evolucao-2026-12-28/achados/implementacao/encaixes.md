@@ -51,6 +51,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Avisos sobre artefatos (1B).** Passam a esperar em onze cenas com artefato na tela e na pausa dramática. O rosto da mentora em `co_18:351` ficou como está: o cartão não cabe acima dele.
 - [ ] **Fonte (D14).** Depois do voto, trocar em `gui.rpy`, `screens.rpy`, joguinhos e cartazes, e medir de novo os textos em Texto maior nas telas novas.
 
+- [ ] **Falas da 1C, dez contradições.** Achadas na leitura do Astra e conferidas pela coordenação em 30/12; correções com a 1C. Regra fixada: a rotina das 72 h roda de hora em hora e grava o momento em que as 72 h se completaram.
+
 ## Chuva e horários
 
 - [ ] **1A, arte:** `bg transito_noite` é pintado com chuva e aparece em sextas secas. Fazer a versão seca.
