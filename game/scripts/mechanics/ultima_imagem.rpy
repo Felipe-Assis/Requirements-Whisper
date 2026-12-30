@@ -158,11 +158,14 @@ init python:
             nomes = [__(NOME_CO_MENTORA), __(NOME_CO_LEGADO), __(NOME_CO_QUALIDADE), __(NOME_CO_DEV), player_name]
             return [(_ultima_papel(__("Janela de mudança"), [(__("Sexta, 23h30"), None)] + [(n, None) for n in nomes], w=700, h=610, passo=76), 960, 325)]
 
-    def _ultima_imagem(st, at, nome):
+    def ultima_lugar(nome):
+        """O fundo segue a hora em que a semana acabou."""
         lugar = ULTIMAS[nome]
-        if time_period() != "noite" and renpy.loadable(lugar.replace("_noite", "_tarde")):
-            lugar = lugar.replace("_noite", "_tarde")
-        fundo = Transform(lugar, xysize=(1920, 1080), fit="cover", blur=22, matrixcolor=BrightnessMatrix(-.18))
+        tarde = lugar.replace("_noite", "_tarde")
+        return tarde if time_period() != "noite" and renpy.loadable(tarde) else lugar
+
+    def _ultima_imagem(st, at, nome):
+        fundo = Transform(ultima_lugar(nome), xysize=(1920, 1080), fit="cover", blur=22, matrixcolor=BrightnessMatrix(-.18))
         return Fixed(fundo, *[Transform(d, anchor=(.5, .5), pos=(x, y)) for d, x, y in _ultima_conteudo(nome)], xysize=(1920, 1080)), None
 
     for _nome in ULTIMAS:

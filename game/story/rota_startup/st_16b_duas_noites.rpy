@@ -191,7 +191,7 @@ label st_16b_codigo:
 
 
 label st_16b_fim:
-    $ set_time(16, 10)
+    $ set_time(15, 50)
     $ cam25_corta()
     scene bg startup_coworking_manha
     show st_mentora neutral at st_lugar("meio")
