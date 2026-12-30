@@ -204,7 +204,7 @@ if ($LASTEXITCODE) { throw 'Conferir Playwright e Chromium' }
 node tools/verificar-toque-web.cjs http://127.0.0.1:8086/index.html (Join-Path $qa 'toque-web')
 ```
 
-O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Além das duas chegadas da R5, conferir o interior do café da R6, com vapor nas xícaras e a árvore do lado de fora. Incluir as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. M04 vem depois, em três lotes, sem parar para voto. Os dois primeiros lotes entram no roteiro que o dono vai rever.
+O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Além das duas chegadas da R5, conferir o interior do café da R6, com vapor nas xícaras e a árvore do lado de fora. Incluir as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. M04 vem depois, em três lotes, sem parar para voto. As demais fachadas ganham chegada própria (M08), com Pular a partir da segunda vez. Os dois primeiros lotes entram no roteiro que o dono vai rever.
 Suítes: `camera25d`, `cenarios_vida`, `cenarios_novos`, `cenarios_transicoes`, `quadros_cena`, `cenario_frente`, `cgs`, `rostos_vivos`.
 
 **1B.** Reservar `screens.rpy`, `logic/audio_local.rpy`, `ui/styles/produtos.rpy`, `chat_screen.rpy` e `learning_activities.rpy`. Entregar os estilos a 1D e a palavra tocável de J10 a 1C.
