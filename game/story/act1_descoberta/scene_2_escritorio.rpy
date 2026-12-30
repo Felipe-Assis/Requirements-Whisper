@@ -16,7 +16,7 @@ label scene_2_escritorio:
 
         "{i}Na entrada do escritório, uma jovem de sorriso simpático espera por você, com uma prancheta digital nas mãos.{/i}" id scene_2_escritorio_01233184
 
-        show developer_requirements recepcao at chegada_a(700, 0.66)
+        show developer_requirements recepcao at chegada_a(700, 0.90)
         $ cam25_foco(0.0, 0.5, z=1.16, t=3.5)
         developer_requirements "Olá! Você deve ser [player_name], certo? Que bom ter você no nosso time!"
         $ add_contact("developer_requirements")
