@@ -134,9 +134,10 @@ testsuite evo_d4:
         $ player_name = "Outro caminho"
         advance until "Primeiro marco."
         assert not screen "autosave_feedback"
-        assert eval len(rw_d4_slots()) == 2 and renpy.slot_json("rw-d4-1") == renpy._d4_segundo
+        assert eval len(rw_d4_slots()) == 2 and renpy.slot_json("rw-d4-2") == renpy._d4_segundo
+        assert eval renpy.slot_json("rw-d4-1")["_save_name"] == "Semana 1 concluída"
         $ player_name = "Depois"
-        run FileLoad("rw-d4-2", slot=True, confirm=False)
+        run FileLoad("rw-d4-1", slot=True, confirm=False)
         pause until eval player_name == "Outro caminho"
         assert not screen "autosave_feedback"
         run MainMenu(confirm=False)
@@ -145,7 +146,41 @@ testsuite evo_d4:
         run Start("rw_d4_marcos")
         advance until "Primeiro marco."
         assert screen "autosave_feedback"
-        assert eval len(rw_d4_slots()) == 3 and renpy.slot_json("rw-d4-2") == renpy._d4_segundo
+        assert eval len(rw_d4_slots()) == 3 and renpy.slot_json("rw-d4-3") == renpy._d4_segundo
+
+    testcase refazer_o_decimo_marco:
+        run Start("rw_d4_marcos")
+        pause until "Antes do marco."
+        run FileSave("6", page="9", confirm=False)
+        advance until "Primeiro marco."
+        python hide:
+            for i in range(2, 11):
+                autosave_solicitar("Marco extra %d" % i)
+                autosave_gravar_pendente()
+        $ renpy._d4_antes = rw_d4_slots()
+        assert eval len(renpy._d4_antes) == 10 and renpy._d4_antes["rw-d4-10"]["_save_name"] == "Semana 1 concluída"
+        run FileLoad("6", page="9", confirm=False)
+        pause until "Antes do marco."
+        $ player_name = "Novo caminho"
+        advance until "Primeiro marco."
+        assert not screen "autosave_feedback"
+        $ renpy._d4_refeito = renpy.slot_json("rw-d4-1")
+        assert eval renpy._d4_refeito["_save_name"] == "Semana 1 concluída"
+        assert eval renpy.loadsave.get_save_data("rw-d4-1")["player_name"] == "Novo caminho"
+        assert eval len(rw_d4_slots()) == 10
+        assert eval all(renpy.slot_json("rw-d4-%d" % (i + 1)) == renpy._d4_antes["rw-d4-%d" % i] for i in range(1, 10))
+        advance until "Segundo marco."
+        assert screen "autosave_feedback"
+        assert eval len(rw_d4_slots()) == 10 and renpy.slot_json("rw-d4-2") == renpy._d4_refeito
+
+    testcase refazer_com_lacuna:
+        run Start("rw_d4_marcos")
+        advance until "Segundo marco."
+        $ renpy.unlink_save("rw-d4-1")
+        $ autosave_solicitar("Semana 1 concluída")
+        $ autosave_gravar_pendente()
+        assert eval list(rw_d4_slots()) == ["rw-d4-1"]
+        assert not screen "autosave_feedback"
 
     testcase saida_preserva_marcos:
         run Start("rw_d4_marcos")
@@ -207,7 +242,7 @@ testsuite evo_d4:
             gravar = destino.save
             try:
                 destino.save = rw_d4_falha
-                autosave_solicitar("Teste de falha")
+                autosave_solicitar("Teste de falha" if renpy._d4_disco else "Semana 1 concluída")
                 autosave_gravar_pendente()
                 autosave_saida()
             finally:

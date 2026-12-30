@@ -88,7 +88,7 @@ init 11 python:
             if (dados and dados.get("rw_partida") == autosave_partida
                     and dados.get("_save_name") == motivo
                     and dados.get("rw_retomada", {}).get("rota") == chosen_job):
-                return slot
+                return i
 
     def autosave_gravar_pendente():
         if renpy.game.after_rollback:
@@ -106,24 +106,22 @@ init 11 python:
         autosave_feedback_limpar()
         try:
             prefixo = autosave_prefixo()
-            anterior = autosave_localizar_marco(prefixo, motivo)
-            dados = {"rw_partida": autosave_partida}
-            if anterior:
-                # As escolhas podem ter mudado desde a primeira passagem.
-                renpy.save(anterior, extra_info=motivo, extra_json=dados)
-                return
+            posicao = autosave_localizar_marco(prefixo, motivo)
 
             # force_autosave(block=True) gira os dez espaços antes de tentar gravar.
             temporario = "_" + prefixo + "marco"
             if renpy.can_load(temporario):
                 renpy.unlink_save(temporario)
-            renpy.save(temporario, extra_info=motivo, extra_json=dados)
+            renpy.save(temporario, extra_info=motivo, extra_json={"rw_partida": autosave_partida})
             gravado = renpy.slot_json(temporario)
             if not gravado:
                 return
-            renpy.loadsave.cycle_saves(prefixo, config.autosave_slots)
+            # Com uma lacuna logo antes do marco, cycle_saves deixa a cópia antiga no lugar.
+            if posicao and posicao > 1 and not renpy.can_load(prefixo + str(posicao - 1)):
+                renpy.unlink_save(prefixo + str(posicao))
+            renpy.loadsave.cycle_saves(prefixo, posicao or config.autosave_slots)
             renpy.rename_save(temporario, prefixo + "1")
-            if renpy.slot_json(prefixo + "1") == gravado:
+            if posicao is None and renpy.slot_json(prefixo + "1") == gravado:
                 renpy.show_screen("autosave_feedback")
         except Exception as erro:
             autosave_falha("marco", erro)
