@@ -337,7 +337,7 @@
   },
   {
     "character": "co_legado",
-    "text": "Fechado. Vou ter que dizer menos, senão não tem caderno que chegue.",
+    "text": "Fechado! Mas aí eu vou ter que falar menos essa frase, senão não tem caderno que chegue.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a regra proposta pelo jogador: registrar a data quando disser que uma rotina tem história.",
     "source": "game/story/intermissoes/corporativo/mentoria.rpy:44"
@@ -645,7 +645,7 @@
   },
   {
     "character": "co_solicitante",
-    "text": "Olha só. Então vocês já estavam pensando nisso antes de ele perguntar.",
+    "text": "Olha só! Então vocês já tavam pensando nisso antes de ele perguntar.",
     "reaction": "percepcao",
     "reason": "Descobre que a inspeção fez as mesmas perguntas sobre reabertura que Wellington faria.",
     "source": "game/story/intermissoes/corporativo/s03.rpy:98"
@@ -1353,7 +1353,7 @@
   },
   {
     "character": "co_legado",
-    "text": "A réplica na Tia Neide. Pelo menos três relatórios leem dela, e eu não juro que são só três.",
+    "text": "A réplica na Tia Neide, que alimenta pelo menos três relatórios. E eu não juro que são só três.",
     "reaction": "risadinha",
     "reason": "Não juro que são só três.",
     "source": "game/story/intermissoes/corporativo/mentoria.rpy:214",
@@ -1361,7 +1361,7 @@
   },
   {
     "character": "co_legado",
-    "text": "Em 2016 a gente chamava de reescrita e prometia tudo para um sábado. Deu catorze meses e uma caixa de CDs no arquivo.",
+    "text": "Em 2016 a gente chamava de reescrita e prometia entregar tudo num sábado. No fim foram catorze meses e uma caixa de CDs no arquivo.",
     "reaction": "risada_contida",
     "reason": "Catorze meses e uma caixa de CDs.",
     "source": "game/story/intermissoes/corporativo/s04.rpy:39",
@@ -1369,7 +1369,7 @@
   },
   {
     "character": "co_dev",
-    "text": "Perdi a reescrita, ganhei um tradutor. Camada anticorrupção parece nome de série policial.",
+    "text": "Perdi a reescrita e ganhei um tradutor. E o nome é camada anticorrupção, parece até série policial!",
     "reaction": "risadinha",
     "reason": "Nome de série policial.",
     "source": "game/story/intermissoes/corporativo/s04.rpy:179",
@@ -1377,7 +1377,7 @@
   },
   {
     "character": "co_qualidade",
-    "text": "Boas-vindas ao templo. Brincadeira. É só uma sala com mesa comprida e café ruim.",
+    "text": "Boas-vindas ao templo! Brincadeira, é só uma sala com uma mesa comprida e café ruim.",
     "reaction": "risadinha",
     "reason": "Boas-vindas ao templo. Brincadeira.",
     "source": "game/story/intermissoes/corporativo/s05.rpy:209",
@@ -1385,7 +1385,7 @@
   },
   {
     "character": "co_dev",
-    "text": "E valeu de novo pela revisão de segunda. Eu tinha trancado a porta da frente e deixado a dos fundos aberta.",
+    "text": "E valeu de novo pela revisão de segunda! Eu tinha trancado a porta da frente e deixado a dos fundos aberta.",
     "reaction": "risada_contida",
     "reason": "Porta da frente trancada e a dos fundos aberta.",
     "source": "game/story/intermissoes/corporativo/s06.rpy:44",
@@ -1401,7 +1401,7 @@
   },
   {
     "character": "co_legado",
-    "text": "Integração com o RH, entrega numa sexta, pressa. A desculpa de sempre.",
+    "text": "Era a integração com o RH, entrega numa sexta, todo mundo com pressa. A desculpa de sempre.",
     "reaction": "suspiro",
     "reason": "A desculpa de sempre.",
     "source": "game/story/intermissoes/corporativo/s07.rpy:210",
@@ -1409,7 +1409,7 @@
   },
   {
     "character": "co_qualidade",
-    "text": "Daqui a pouco eu subo. Prometo. Está registrado, e você é testemunha.",
+    "text": "Daqui a pouco eu subo, prometo. Está registrado, e você é testemunha.",
     "reaction": "risadinha",
     "reason": "Prometo; você é testemunha.",
     "source": "game/story/intermissoes/corporativo/s07.rpy:246",

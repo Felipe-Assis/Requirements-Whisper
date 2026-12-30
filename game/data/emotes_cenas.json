@@ -426,7 +426,7 @@
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "riso",
-   "text": "O pato é para explicar o código em voz alta. Às vezes ele acha o bug antes de mim.",
+   "text": "O pato é pra eu explicar o código em voz alta. Às vezes ele acha o bug antes de mim.",
    "reason": "Brinca que o pato encontra bugs antes dele."
   },
   {
@@ -434,7 +434,7 @@
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "constrangimento",
-   "text": "Peraí. Ela vem... de um arquivo que eu criei na minha máquina em março. E nunca anotei no wiki.",
+   "text": "Peraí. Ela vem... Ih, ela vem de um arquivo que eu criei na minha máquina em março e nunca anotei no wiki!",
    "reason": "Percebe que esqueceu de documentar a etapa."
   },
   {
@@ -554,7 +554,7 @@
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "ideia",
-   "text": "Verdade! Plaquinha embaixo: \"Patrimônio tombado\". Vou pedir para a [NOME_CO_QUALIDADE] registrar como ativo.",
+   "text": "É verdade! Vou botar uma plaquinha embaixo, \"Patrimônio tombado\", e pedir pra [NOME_CO_QUALIDADE] registrar como ativo.",
    "reason": "Inventa uma placa para a maquina antiga."
   },
   {
@@ -562,7 +562,7 @@
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "alegria",
-   "text": "Por isso hoje eu fico feliz quando alguém pergunta antes de apagar. Como vocês fizeram com a rotina das 72 h.",
+   "text": "Por isso eu fico feliz quando alguém pergunta antes de apagar, como vocês fizeram com a rotina das 72 h.",
    "reason": "Fica feliz quando a equipe pergunta antes de apagar."
   },
   {
@@ -570,7 +570,7 @@
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "riso",
-   "text": "Lançamento do SGC, 2008. Achei no armário. Repara no cabelo. Eu também tinha.",
+   "text": "É do lançamento do SGC, em 2008. Achei no armário. Repara no cabelo, eu também tinha!",
    "reason": "Brinca sobre o cabelo na foto antiga."
   },
   {
@@ -610,7 +610,7 @@
    "speaker": "co_supervisora",
    "character": "co_supervisora",
    "emote": "alegria",
-   "text": "Catorze abas. Se essa trilha funcionar, eu apago essa planilha com prazer.",
+   "text": "São catorze abas! Se essa trilha funcionar, eu apago essa planilha com o maior prazer.",
    "reason": "Imagina aposentar a planilha de auditoria."
   },
   {
@@ -618,7 +618,7 @@
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reflexao",
-   "text": "Mas pensei nisso a semana toda. Talvez os serviços sejam o destino, e a figueira do [NOME_CO_LEGADO] seja o caminho. Um não precisa matar o outro.",
+   "text": "Mas pensei nisso a semana toda, e talvez dê pra chegar nos serviços pela figueira do [NOME_CO_LEGADO], um pedaço de cada vez. Um não precisa matar o outro.",
    "reason": "Pondera a relacao entre reescrita e sistema legado."
   },
   {
@@ -634,7 +634,7 @@
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "frustracao",
-   "text": "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo. Dessa vez eu não liguei. Vim pessoalmente.",
+   "text": "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo! Dessa vez eu nem liguei, vim pessoalmente.",
    "reason": "Relata que a VPN voltou a parar o trabalho do tecnico."
   },
   {

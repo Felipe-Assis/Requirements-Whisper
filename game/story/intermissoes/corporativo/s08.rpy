@@ -17,13 +17,13 @@ label im_corporativo_abertura_8:
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Vamos por partes, e a primeira parte é sentar. Hoje dá para pouca coisa, e tudo bem."
+        co_mentora "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
         show co_mentora neutral at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Você está com cara de semana longa. Hoje o tempo livre é mais curto. Se eu fosse você, começava pelo café do térreo."
+        co_mentora "Dá para ver na sua cara que a semana foi longa. Hoje o tempo livre é mais curto, e se eu fosse você começava pelo café do térreo."
         hide co_mentora
         with dissolve
     return
@@ -37,20 +37,20 @@ label im_corporativo_s8_conversar_co_dev:
     with dissolve
     $ corp_foco(0.52, 1.14)
     "{i}[NOME_CO_DEV] tem o celular numa mão e o script da carga aberto na outra tela.{/i}"
-    co_dev "Duas grandes. Meia calabresa, meia marguerita. E uma de frango com catupiry para o [NOME_CO_LEGADO], que finge que não gosta."
-    co_dev "Chega às onze. Fria à meia-noite. Tradição de sala de guerra, segundo a [NOME_CO_QUALIDADE]."
+    co_dev "Isso, duas grandes, meia calabresa, meia marguerita. E uma de frango com catupiry pro [NOME_CO_LEGADO], que finge que não gosta."
+    co_dev "Chega às onze, e à meia-noite já tá fria. A [NOME_CO_QUALIDADE] diz que é tradição de sala de guerra."
     $ corp_foco(0.30, 1.14, t=3.2, desfoque=0)
     "{i}Ele desliga e volta ao script da carga. O cursor está parado no meio de uma linha.{/i}"
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
-    co_dev "Quinta vez. Eu sei. Cada vez eu acho uma vírgula que podia estar em outro lugar, e não mudo nada."
-    co_dev "O ensaio passou. A reversão está testada. O roteiro está impresso."
+    co_dev "É a quinta vez, eu sei. Toda vez eu acho uma vírgula que podia ficar em outro lugar, e não mudo nada."
+    co_dev "O ensaio passou, a reversão foi testada, o roteiro tá impresso. Não falta nada, né?"
     $ corp_foco("co_dev", 1.18, t=2.0)
-    co_dev "Bora... Bora. Falei duas vezes para ver se acredito."
+    co_dev "Bora... Bora! Falei duas vezes pra ver se eu acredito."
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     if energia_cansaco():
-        co_dev "Você tá com cara de quem precisa de um cochilo antes. Tem um sofá na sala ao lado. Eu acordo você quando a pizza chegar."
+        co_dev "Você tá com cara de quem precisa de um cochilo antes. Tem um sofá na sala ao lado, e eu te acordo quando a pizza chegar."
     else:
-        co_dev "Fica aí um pouco? Ler o script com alguém do lado é diferente. Parece menos script e mais plano."
+        co_dev "Fica aí um pouco? Com alguém do lado eu paro de procurar defeito onde não tem."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -61,20 +61,20 @@ label im_corporativo_s8_conversar_co_qualidade:
     with dissolve
     $ corp_foco(0.38, 1.12)
     "{i}A impressora do andar trabalha sem parar. [NOME_CO_QUALIDADE] tira as folhas ainda quentes e grampeia cada cópia com um estalo.{/i}"
-    co_qualidade "Seis passos. Uma cópia para cada pessoa. A sua está aqui, com seu nome em cima."
-    co_qualidade "Lê comigo o critério de parada da carga. Em voz alta, do jeito que está na RFC."
+    co_qualidade "São seis passos, e uma cópia para cada pessoa. A sua está aqui, com o seu nome em cima."
+    co_qualidade "Lê comigo o critério de parada da carga, em voz alta, do jeito que está na RFC."
     "{i}Você lê em voz alta: \"Critério de parada do passo quatro: zero registro corrompido.\"{/i}"
-    co_qualidade "Isso. Nem uma palavra a mais, nem uma a menos."
+    co_qualidade "Isso. É essa frase, sem tirar nem pôr."
     "{i}Você começa a perguntar o que acontece se não der zero. Ela levanta a mão, sem pressa.{/i}"
     $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
     co_qualidade "Hoje à noite ninguém inventa nada. A gente lê, executa e registra."
-    co_qualidade "Guarda a pergunta para a hora em que ela for necessária. Se ninguém precisar dela, melhor ainda."
+    co_qualidade "Guarda essa pergunta para a hora em que a gente precisar dela. Se não precisar, melhor ainda."
     show co_qualidade thinking at corp_pos(700, 0.66)
-    co_qualidade "Agora me ajuda a grampear o resto. Cinco cópias. Seis, com a da [NOME_CO_SUPERVISORA], que vai acompanhar por telefone."
+    co_qualidade "Agora me ajuda a grampear o resto. São cinco cópias. Aliás, seis, com a da [NOME_CO_SUPERVISORA], que vai acompanhar por telefone."
     "{i}Vocês grampeiam em silêncio. Cada estalo parece um visto.{/i}"
     if energia_cansaco():
         show co_qualidade neutral at corp_pos(700, 0.66)
-        co_qualidade "E hoje você lê o roteiro, não digita. Quem está com sono confere. Quem dormiu executa."
+        co_qualidade "E hoje você só lê o roteiro, não digita. Com esse sono, você confere e deixa outra pessoa executar."
     hide co_qualidade
     with dissolve
     $ cam25_sai()
@@ -108,21 +108,21 @@ label im_corporativo_s8_conversar_co_mentora:
     with dissolve
     $ corp_foco(0.52, 1.12)
     "{i}O café do térreo está quase fechando. [NOME_CO_MENTORA] pede dois sanduíches e empurra um para você antes de qualquer pergunta.{/i}"
-    co_mentora "Come agora. Às duas da manhã, ninguém pensa direito com fome."
+    co_mentora "Come agora, que às duas da manhã ninguém pensa direito com fome."
     $ cam25_sai(1.6)
-    co_mentora "E se der, cochila. Sofá da sala de reunião, uma hora. Alarme no celular, não na boa vontade."
+    co_mentora "E se der, cochila uma hora no sofá da sala de reunião. Mas põe alarme no celular, não confia na boa vontade."
     co_mentora "Vamos por partes, inclusive o jantar."
     show co_mentora thinking at corp_pos(1010, 0.58)
-    co_mentora "Uma coisa que eu levei anos para entender."
-    co_mentora "Em janela, a pessoa mais útil não é a que digita mais rápido. É a que lê o roteiro com calma."
-    co_mentora "Quem digita olha para o terminal. Quem lê olha para o plano. As duas precisam estar na sala."
+    co_mentora "Tem uma coisa que eu levei anos para entender."
+    co_mentora "Numa janela, quem mais ajuda é quem lê o roteiro com calma, e não quem digita rápido."
+    co_mentora "Quem está digitando só enxerga o terminal. Alguém tem que ficar de olho no plano."
     $ corp_foco("co_mentora", 1.18, t=1.8)
-    co_mentora "Se alguém pular uma linha hoje, quero que você seja quem diz: espera, o passo é este."
+    co_mentora "Então, se alguém pular uma linha hoje, eu quero que você fale: espera, o passo é este."
     show co_mentora neutral at corp_pos(1010, 0.58)
     if energia_cansaco():
-        co_mentora "Principalmente hoje. Com a semana que você teve, ler com calma é o melhor que dá para fazer. E é muito."
+        co_mentora "Ainda mais hoje. Com a semana que você teve, ler com calma já é muita coisa."
     else:
-        co_mentora "Agora termina o sanduíche. O resto, às onze e meia."
+        co_mentora "Agora termina o sanduíche. O resto fica para as onze e meia."
     hide co_mentora
     with dissolve
     $ cam25_sai()
@@ -144,22 +144,22 @@ label im_corporativo_s8_conversar_co_legado:
     with dissolve
     $ corp_foco(0.34, 1.14)
     "{i}[NOME_CO_LEGADO] está no arquivo com um casaco no encosto da cadeira. Trouxe de casa: diz que a sala de servidores à noite é o lugar mais frio do Rio.{/i}"
-    co_legado "A última janela antes de março. Já fiz mais de cem. Essa eu quero lembrar direito."
+    co_legado "É a última janela antes de março. Já fiz mais de cem, e dessa eu quero lembrar direito."
     if mentoria_conq_corporativo:
         "{i}Ele aponta a estante. Preso com fita crepe entre dois fichários de 2009, está o mapa dos causos que vocês imprimiram. Embaixo, a assinatura dele.{/i}"
-        co_legado "Pus aqui, onde o próximo curioso vai procurar primeiro. O wiki é para quem já sabe o que procura. A estante é para quem chega."
+        co_legado "Pus aqui porque é onde o próximo curioso vai procurar primeiro. Quem acabou de chegar ainda não sabe o que procurar no wiki."
         co_legado "Cada causo tem uma segunda pessoa. Se eu sumir amanhã, o SGC ainda tem com quem conversar."
     elif mentoria_feitos() > 0:
-        co_legado "Nossos causos ainda estão pela metade. Não tem problema. Até março dá tempo."
+        co_legado "Os nossos causos ainda estão pela metade, mas até março dá tempo."
         co_legado "Eu trago o café, você traz o caderno."
     else:
         co_legado "Tenho uma pilha de causo que ninguém pediu ainda. Até março dá tempo, se você quiser ouvir."
-        co_legado "Isso aí tem história. Muita. E quase nada está em papel."
+        co_legado "Isso aí tem história, e muita. No papel não tem quase nada."
     show co_legado thinking at corp_pos(560, 0.62)
     $ corp_foco(0.70, 1.14, t=3.2, desfoque=0)
     co_legado "Hoje a Tia Neide fica de plantão comigo. Ela não sabe que é a última vez."
     $ corp_foco("co_legado", 1.18, t=2.0)
-    co_legado "Última janela com crachá. A próxima eu acompanho de casa, de pijama."
+    co_legado "Na próxima eu já não tenho crachá. Vou acompanhar de casa, de pijama."
     hide co_legado
     with dissolve
     $ cam25_sai()
