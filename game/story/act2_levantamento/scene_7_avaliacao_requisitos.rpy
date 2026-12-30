@@ -21,26 +21,26 @@ label scene_7_avaliacao_requisitos:
     show developer_quality positive at sa_lugar(right_zoom)
     with corte_de_plano
 
-    developer_requirements "Pronto, [player_name]. Vamos olhar com calma o que saiu da entrevista?"
-    developer_quality "Trouxe café pra todos? (sorri) Porque vamos precisar de energia para revisar esse material!"
+    developer_requirements "Oi, chegou! Senta aqui, vamos ver com calma o que saiu da entrevista."
+    developer_quality "Trouxe café pra todo mundo? (sorri) Porque revisar isso tudo vai dar trabalho!" id scene_7_avaliacao_requisitos_8238bb80
     $ advance_minutes(2)
 
     "{i}Você abre seu notebook e compartilha o resumo dos requisitos coletados.{/i}" id scene_7_avaliacao_requisitos_7812fad8
     show developer_requirements mesa neutral
     # A avaliação lê as duas decisões da scene_6 (primeira tentativa).
     if decisao_adequada("saude_d6_abertura") and decisao_adequada("saude_d6_ambiguidade"):
-        developer_requirements "Você começou pedindo um caso concreto e não aceitou \"prático\" sem perguntar o que isso queria dizer. Foi daí que vieram os melhores detalhes."
+        developer_requirements "Você começou pedindo um caso concreto, e quando ela falou \"prático\" você quis saber o que era isso. Foi daí que veio o melhor da entrevista."
     elif decisao_adequada("saude_d6_abertura"):
-        developer_requirements "Começar pedindo um caso concreto foi o ponto alto. No \"prático\", você precisou de um empurrão, mas chegou a tarefas que dá para conferir."
+        developer_requirements "Começar pedindo um caso concreto foi o melhor da entrevista. No \"prático\" você precisou de um empurrão, mas chegou em tarefas que dá pra conferir."
     elif decisao_adequada("saude_d6_ambiguidade"):
-        developer_requirements "Você destrinchou o \"prático\" muito bem. Na abertura, precisou de ajuda, mas o caso do plantão acabou aparecendo e rendeu muito."
+        developer_requirements "O \"prático\" você destrinchou muito bem. Pra abrir a conversa, precisou de uma ajuda, mas o caso do plantão acabou aparecendo e rendeu muito."
     elif "saude_d6_abertura" in aprendizagem:
-        developer_requirements "Você precisou de ajuda nas duas perguntas-chave, e tudo bem: as respostas vieram. Na próxima entrevista, tente abrir pedindo um caso real."
+        developer_requirements "Nas duas perguntas principais você precisou de ajuda, e tudo bem, as respostas vieram. Na próxima entrevista, tenta já começar pedindo um caso que aconteceu."
     else:
-        developer_requirements "Olha, gostei da sua abordagem! Você foi a fundo nas dores do usuário e anotou detalhes relevantes."
+        developer_requirements "Olha, gostei do seu jeito de perguntar! Você foi fundo no que atrapalha as duas e anotou muito detalhe importante."
     $ advance_minutes(3)
 
-    developer_quality "E anotou as sugestões de melhoria também, ótimo! Mas posso sugerir uma coisa?"
+    developer_quality "E ainda anotou as sugestões delas, que ótimo! Mas posso sugerir uma coisa?"
 
     menu (tipo="conversa"):
         "Como você reage à sugestão de feedback?"
@@ -59,10 +59,10 @@ label scene_7_avaliacao_requisitos:
     show developer_quality positive at sa_lugar(right_zoom)
     with corte_com_gente
     $ cam25_foco(0.26, 0.34, 1.14)
-    developer_requirements "Antes de documentar, falta separar bem o que é requisito funcional, o que é não funcional, e o que é só opinião ou desejo."
-    developer_requirements "Vamos treinar com três itens que saíram da entrevista. Para cada um, diga o que ele é."
+    developer_requirements "Antes de documentar, a gente tem que separar o que é requisito funcional, o que é não funcional e o que é só opinião ou desejo."
+    developer_requirements "Separei três itens. Dois saíram da entrevista. O do tempo é meta nossa, e eu ainda vou conferir com as doutoras. Você me diz o que é cada um."
     $ cam25_foco(0.78, 0.34, 1.14)
-    developer_quality "Funcional é o que o sistema faz. Não funcional é como ele precisa se comportar: rapidez, segurança, facilidade de uso. Desejo é preferência sem uma necessidade clara por trás."
+    developer_quality "Funcional é o que o sistema faz. Não funcional é como ele se comporta: se é rápido, se é seguro, se é fácil de usar. E desejo é quando a pessoa prefere assim, mas não tem uma necessidade clara por trás."
     $ cam25_sai()
     $ advance_minutes(2)
 
@@ -74,21 +74,21 @@ label scene_7_avaliacao_requisitos:
         "Requisito não funcional.":
             $ decisao("saude_d7_carga_tabagica", False)
             show developer_requirements thinking at sa_lugar(left_zoom)
-            developer_requirements "Não funcional fala de como o sistema se comporta, como rapidez ou segurança. Aqui temos uma função: entra o consumo, sai a carga tabágica."
+            developer_requirements "Não funcional fala de como o sistema se comporta, tipo rapidez ou segurança. Aqui é uma coisa que ele faz: entra o consumo, sai a carga tabágica."
         "Requisito funcional." (ajuda=True, orientacao=_("Calcular a carga tabágica descreve uma ação do sistema: receber os dados de consumo e produzir um resultado. Por isso é funcional e pode ser testado executando o cálculo.")):
             $ decisao("saude_d7_carga_tabagica", True)
             show developer_requirements positive at sa_lugar(left_zoom)
-            developer_requirements "Isso. É algo que o sistema faz: recebe dados e devolve um resultado. Dá até para escrever um teste com números."
+            developer_requirements "Isso! É uma coisa que o sistema faz: recebe os dados e devolve um resultado. Dá até pra escrever um teste com números."
         "Desejo da médica.":
             $ decisao("saude_d7_carga_tabagica", False)
             show developer_requirements thinking at sa_lugar(left_zoom)
-            developer_requirements "A [NOME_DOUTORA_1] pediu isso por um motivo concreto: hoje o cálculo é feito à mão. Quando há uma necessidade clara por trás, não é só desejo."
+            developer_requirements "A [NOME_DOUTORA_1] pediu isso por um motivo bem concreto: hoje essa conta é feita na mão. Se tem uma necessidade clara por trás, já é mais que desejo."
 
     if not decisao_adequada("saude_d7_carga_tabagica"):
         menu (tipo="trabalho", questao="saude_d7_carga_tabagica"):
             "Reveja a classificação:"
             "É funcional: descreve uma ação do sistema, com entrada e resultado." (ajuda=True, orientacao=_("Calcular a carga tabágica descreve uma ação do sistema: receber os dados de consumo e produzir um resultado. Por isso é funcional e pode ser testado executando o cálculo.")):
-                developer_requirements "Exato. Vamos ao próximo."
+                developer_requirements "Isso mesmo. Próximo!"
 
     # O trecho do documento abre no centro: Emily dá um passo para junto do quadro.
     show developer_requirements neutral at sa_lugar(left_zoom, 420)
@@ -102,21 +102,21 @@ label scene_7_avaliacao_requisitos:
         "Desejo da equipe clínica.":
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)
-            developer_quality "Tem número e condição de uso. Dá para medir, então é mais que preferência."
+            developer_quality "Aqui não é questão de gosto. Se a ficha demora a abrir, quem espera é o paciente, e o item diz até quanto dá pra esperar."
         "Requisito funcional.":
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)
-            developer_quality "Abrir o prontuário é a função. O que este item acrescenta é o tempo e a carga, e isso é qualidade de desempenho."
+            developer_quality "Abrir o prontuário é a função. O que esse item põe a mais é o tempo e a carga, e isso é qualidade de desempenho."
         "Requisito não funcional." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
             $ decisao("saude_d7_desempenho", True)
             show developer_quality positive at sa_lugar(right_zoom)
-            developer_quality "Certo! Fala de desempenho e já vem com número e condição de carga. Dá para medir."
+            developer_quality "Certo! Fala de desempenho e já vem com o número e a carga. Dá pra medir."
 
     if not decisao_adequada("saude_d7_desempenho"):
         menu (tipo="trabalho", questao="saude_d7_desempenho"):
             "Reveja a classificação:"
             "É não funcional: diz como o sistema precisa se comportar, com uma medida." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
-                developer_quality "Isso. E repare que ele já nasce testável."
+                developer_quality "Isso. E esse já nasce pronto pra testar."
 
     # ITEM 3: desejo
     "Item 3, o comentário da [NOME_DOUTORA_2] na saída: \"Deixar a tela inicial verdinha, porque combina com saúde.\""
@@ -125,28 +125,28 @@ label scene_7_avaliacao_requisitos:
         "Requisito não funcional de aparência.":
             $ decisao("saude_d7_tela_verde", False)
             show developer_requirements thinking at sa_lugar(left_zoom)
-            developer_requirements "Aparência pode virar requisito quando há uma necessidade, como contraste para quem lê no plantão. Aqui é gosto pessoal."
+            developer_requirements "Aparência até pode virar requisito, se tiver uma necessidade, como contraste pra quem lê no plantão. Aqui é gosto dela mesmo."
         "Requisito funcional.":
             $ decisao("saude_d7_tela_verde", False)
             show developer_requirements thinking at sa_lugar(left_zoom)
-            developer_requirements "A cor não muda o que o sistema faz. É preferência, sem um problema por trás."
+            developer_requirements "A cor não muda o que o sistema faz. Ela prefere assim, mas não tem um problema por trás."
         "Desejo, para confirmar depois." (ajuda=True, orientacao=_("A preferência pela cor ainda não foi confirmada pelas médicas como necessidade do atendimento. Registrá-la como desejo evita transformar uma opinião em obrigação sem validação.")):
             $ decisao("saude_d7_tela_verde", True)
             show developer_requirements positive at sa_lugar(left_zoom)
-            developer_requirements "Isso. Não há necessidade por trás, só preferência. A gente anota e confirma com as duas antes de decidir."
+            developer_requirements "Isso! Ninguém precisa do verde, ela só gosta. A gente anota e confirma com as duas antes de decidir."
 
     if not decisao_adequada("saude_d7_tela_verde"):
         menu (tipo="trabalho", questao="saude_d7_tela_verde"):
             "Reveja a classificação:"
             "É desejo: anoto e confirmo com as médicas antes de virar requisito." (ajuda=True, orientacao=_("A preferência pela cor ainda não foi confirmada pelas médicas como necessidade do atendimento. Registrá-la como desejo evita transformar uma opinião em obrigação sem validação.")):
-                developer_requirements "Combinado. Desejo não se joga fora, só não entra na frente do que é necessário."
+                developer_requirements "Combinado. A gente não joga o desejo fora, só não deixa ele passar na frente do que é necessário."
 
     $ advance_minutes(6)
     show developer_requirements enthusiastic at sa_lugar(left_zoom)
-    developer_requirements "Separar assim ajuda a decidir o que entra primeiro e como cada item vai ser testado."
+    developer_requirements "Separando assim, fica mais fácil decidir o que entra primeiro e como testar cada coisa."
     $ registrar("saude_reg_classificacao")
     $ rw_audio_direct("social")
-    developer_quality "Ficou alguma dúvida? Pergunta de novo aos stakeholders, nem que seja por mensagem. Se alguma coisa mudou no projeto, atualiza o documento de requisitos também."
+    developer_quality "Ficou alguma dúvida? Pergunta de novo pros stakeholders, nem que seja por mensagem. E se mudou alguma coisa no projeto, atualiza o documento de requisitos também."
     $ advance_minutes(2)
 
     "{i}Vocês riem juntos ao perceber que a lista de requisitos só cresce, mas a equipe está animada com o progresso.{/i}"
@@ -164,7 +164,7 @@ label scene_7_avaliacao_requisitos:
 
     hide developer_quality
     show developer_requirements mesa enthusiastic
-    developer_requirements "Bom trabalho, [player_name]. Agora vai tomar um café, que parte do pessoal está lá na copa."
+    developer_requirements "Bom trabalho! Agora vai tomar um café, que parte do pessoal tá lá na copa."
 
     hide developer_requirements
     with dissolve

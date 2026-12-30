@@ -23,7 +23,7 @@ label co_01_chegada:
     with (fade if im_animacoes_ligadas() else None)
     show co_mentora neutral at compasso_posicao(center_zoom)
     with dissolve
-    co_mentora "[player_name]? Eu sou a [NOME_CO_MENTORA] Nogueira, analista de sistemas. Vou acompanhar seu estágio. Boas-vindas!"
+    co_mentora "Oi! É você que começa no estágio hoje, certo? Eu sou a [NOME_CO_MENTORA] Nogueira, analista de sistemas, e vou acompanhar você. Boas-vindas!"
     co_mentora "A gente fica no décimo segundo andar, na Coordenação de Sistemas Corporativos. É a parte da Diretoria de TI que cuida dos sistemas internos da empresa."
     co_mentora "Vamos por partes: primeiro a equipe, depois o sistema."
     $ add_contact("co_mentora")
@@ -50,9 +50,9 @@ label co_01_chegada:
     with dissolve
     pause 1.2
     window auto
-    co_mentora "Este é o [NOME_CO_LEGADO] Takeda. Ele está no SGC, o Sistema de Gestão de Chamados, desde o começo."
+    co_mentora "Este é o [NOME_CO_LEGADO] Takeda. Ele cuida do SGC, o nosso Sistema de Gestão de Chamados, desde o começo."
     $ cam25_foco(0.52)
-    co_legado "Desde 2008, [player_name]. Eu e esta caneca. Ela já sobreviveu a três reestruturações. Eu, a duas e meia."
+    co_legado "Desde 2008, eu e esta caneca. Ela já sobreviveu a três reestruturações. Eu, a duas e meia."
     $ add_contact("co_legado")
     $ add_friendship_point("co_legado", 1)
 
@@ -60,15 +60,15 @@ label co_01_chegada:
     show co_dev neutral at planos_posicao(right_zoom)
     with dissolve
     $ cam25_sai()
-    co_dev "E aí! Eu sou o [NOME_CO_DEV]. Cuido do módulo novo, o Compasso. Bora, que tem muita coisa pra te mostrar."
+    co_dev "E aí! Eu sou o [NOME_CO_DEV] e cuido do módulo novo, o Compasso. Bora, que eu tenho muita coisa pra te mostrar!"
     $ add_contact("co_dev")
     $ add_friendship_point("co_dev", 1)
 
     hide co_dev
     show co_qualidade neutral at planos_posicao(right_zoom)
     with dissolve
-    co_qualidade "[NOME_CO_QUALIDADE]. Qualidade, testes e gestão de mudanças. Por aqui eu sou \"a pessoa do CAB\"."
-    co_mentora "CAB é o comitê que aprova mudanças em produção. Você vai ouvir muito essa sigla."
+    co_qualidade "Eu sou a [NOME_CO_QUALIDADE]. Cuido de qualidade, testes e gestão de mudanças. Por aqui me chamam de \"a pessoa do CAB\"."
+    co_mentora "O CAB é o comitê que aprova as mudanças em produção. Você vai ouvir muito essa sigla."
     co_qualidade "E vai me ouvir muito também. Se não está registrado, não aconteceu."
     $ add_contact("co_qualidade")
     $ add_friendship_point("co_qualidade", 1)
@@ -89,27 +89,27 @@ label co_01_chegada:
     "{i}A tela é cinza, com abas em degradê azul e botões em relevo. A tabela de chamados tem uma letra tão pequena que você chega mais perto.{/i}"
     co_mentora "Olha o chamado 48213. O que você vê aí?"
     "{i}Estado: Resolvido. Campo Solução: vazio. Alguém fechou o chamado e não escreveu o que fez.{/i}"
-    co_mentora "Isso. Agora pensa em quem abriu. A pessoa vê \"Resolvido\" e mais nada. Se o problema continua, o que ela faz?"
+    co_mentora "Isso. Agora pensa em quem abriu o chamado: a pessoa vê \"Resolvido\" e mais nada. Se o problema continua, o que é que ela faz?"
     $ cg_retirar()
     "{i}Liga para a central. Provavelmente mais de uma vez.{/i}"
-    co_mentora "Exato. A central trata uns 1.300 chamados por dia, com 140 atendentes. E boa parte das ligações é gente perguntando \"e o meu chamado?\"."
+    co_mentora "Exato. São 140 atendentes para uns 1.300 chamados por dia, e boa parte das ligações é gente perguntando \"e o meu chamado?\"."
     hide tela_sgc
     with dissolve
 
     $ advance_minutes(15)
     show co_mentora neutral at planos_posicao(left_zoom)
     with dissolve
-    co_mentora "É para isso que existe o Projeto Compasso. Um módulo novo, construído ao lado do SGC."
-    co_mentora "Quem abre chamado vai consultar pelo número e ver o estado, quem está atendendo e o que foi feito. Sem precisar ligar."
-    co_mentora "Temos oito semanas. A implantação vai ser numa janela de sábado, de madrugada, com a central fechada."
+    co_mentora "É para isso que existe o Projeto Compasso, um módulo novo que a gente está construindo ao lado do SGC."
+    co_mentora "Quem abriu o chamado vai consultar pelo número e ver o estado, quem está atendendo e o que já foi feito, sem precisar ligar."
+    co_mentora "A gente tem oito semanas. A implantação vai ser numa janela de sábado, de madrugada, com a central mais vazia."
 
     show co_legado thinking at planos_posicao(center_zoom)
     with dissolve
-    co_legado "Detalhe importante: o SGC tem dezesseis anos e nenhum teste automatizado. Cada mudança é um passeio no escuro. Com lanterna, se der sorte."
+    co_legado "Só um detalhe: o SGC tem dezesseis anos e nenhum teste automatizado. Mexer nele é andar no escuro. Com lanterna, se der sorte."
 
     show co_dev serious at planos_posicao(right_zoom)
     with dissolve
-    co_dev "Um dia isso vai ter que ser reescrito. Não dá pra viver de remendo pra sempre."
+    co_dev "É por isso que um dia vai ter que reescrever tudo. Não dá pra viver de remendo pra sempre!"
     co_legado "Já ouvi essa frase antes, [NOME_CO_DEV]. Outro dia eu conto como terminou."
 
     hide co_dev
@@ -120,7 +120,7 @@ label co_01_chegada:
     hide co_qualidade
     with dissolve
 
-    co_mentora "Enquanto eu peço suas senhas, fica à vontade. A mesa da janela é sua, e o manual do SGC está na bandeja, caso bata a coragem."
+    co_mentora "Enquanto eu peço os seus acessos, fica à vontade. A mesa da janela é sua, e o manual do SGC está na bandeja, se bater a coragem."
     hide co_mentora
     with dissolve
 
@@ -129,13 +129,13 @@ label co_01_chegada:
     if cena_olhar_feito("corporativo_andar", "endireitar"):
         show co_mentora neutral at planos_posicao(left_zoom)
         with dissolve
-        co_mentora "Plaquinha de pé. Agora a mesa é oficialmente sua, pelo menos até o crachá definitivo sair."
+        co_mentora "Ah, você arrumou a plaquinha! Agora a mesa é oficialmente sua, pelo menos até sair o crachá definitivo."
         hide co_mentora
         with dissolve
     if cena_olhar_visto("corporativo_andar", "manual"):
         show co_legado thinking at planos_posicao(right_zoom)
         with dissolve
-        co_legado "Achou o capítulo quatro? “Recomendado.” Eu escrevi essa palavra em 2011. Não me orgulho dela."
+        co_legado "Chegou no capítulo quatro? “Recomendado”... Quem escreveu essa palavra fui eu, em 2011. Não me orgulho dela."
         hide co_legado
         with dissolve
 
@@ -155,9 +155,9 @@ label co_01_chegada:
             $ add_friendship_point("co_legado", 1)
             show co_legado thinking at planos_posicao(center_zoom)
             with dissolve
-            co_legado "Isso aí tem história. Em 2008 o SGC rodava num servidor bege que depois a gente apelidou de Tia Neide. Fazia barulho de liquidificador."
-            co_legado "No dia do lançamento, às dez da manhã, a central já tinha aberto quinhentos chamados. A Tia Neide esquentou tanto que eu levei um ventilador de casa."
-            co_legado "Por que Tia Neide? Não pergunte. Essa história fica para quando você tiver crachá definitivo."
+            co_legado "Isso aí tem história. Em 2008 o SGC rodava num servidor bege, que depois a gente apelidou de Tia Neide. Fazia um barulho de liquidificador."
+            co_legado "No dia do lançamento, eram dez da manhã e a central já tinha aberto quinhentos chamados. A Tia Neide esquentou tanto que eu trouxe um ventilador de casa."
+            co_legado "Por que Tia Neide? Ah, essa eu só conto quando você tiver crachá definitivo."
             hide co_legado
             with dissolve
 
@@ -165,7 +165,7 @@ label co_01_chegada:
             $ add_friendship_point("co_dev", 1)
             show co_dev neutral at planos_posicao(center_zoom)
             with dissolve
-            co_dev "Por enquanto, um protótipo da tela de consulta. Fiz em duas noites, tipo speedrun."
+            co_dev "Por enquanto, só um protótipo da tela de consulta. Fiz em duas noites, tipo speedrun."
             co_dev "E uma vontade enorme de reescrever o resto. O SGC é aquele save de 2008 que ninguém tem coragem de apagar."
             co_dev "Mas aí o [NOME_CO_LEGADO] me olha daquele jeito e eu volto a ler PL/SQL. Bora almoçar?"
             hide co_dev
@@ -175,9 +175,9 @@ label co_01_chegada:
             $ add_friendship_point("co_qualidade", 1)
             show co_qualidade neutral at planos_posicao(center_zoom)
             with dissolve
-            co_qualidade "As janelas de mudança. Cada sábado em vermelho é uma madrugada em que alguma coisa sobe para produção."
-            co_qualidade "Nada sobe sem passar por aqui. Pedido registrado, comitê de acordo, plano de volta e gente de plantão."
-            co_qualidade "O cinza com um X é mudança que precisou voltar. Também está registrada, claro."
+            co_qualidade "São as janelas de mudança. Cada sábado em vermelho é uma madrugada em que alguma coisa sobe para produção."
+            co_qualidade "E nada sobe sem passar por aqui. Precisa ter pedido registrado, comitê de acordo, plano de volta e gente de plantão."
+            co_qualidade "O cinza com um X é mudança que precisou voltar. Essa também está registrada, claro."
             hide co_qualidade
             with dissolve
 

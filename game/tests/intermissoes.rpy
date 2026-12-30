@@ -161,17 +161,17 @@ testsuite intermissoes:
         assert eval rw_desl("praca")[5] is None
         $ chosen_job = "startup"
         $ im_iniciar(6)
-        assert eval rw_desl("cafe") == ("escada", 0, "images/bg/transicao_escada_noite.png", RW_AUDIO_ASSETS["sfx"]["walk_stairs"], 1.0, MAPA_SOM_CAFE)
-        assert eval rw_desl("terraco") == ("escada", 0, "images/bg/transicao_escada_noite.png", RW_AUDIO_ASSETS["sfx"]["walk_stairs"], 1.0, None)
-        assert eval rw_desl("ponto")[:3] == ("calcada", 10, "images/bg/transicao_calcada_noite.png")
+        assert eval rw_desl("cafe") == ("escada", 0, "images/bg/transicao_escada.png", RW_AUDIO_ASSETS["sfx"]["walk_stairs"], 1.0, MAPA_SOM_CAFE)
+        assert eval rw_desl("terraco") == ("escada", 0, "images/bg/transicao_escada.png", RW_AUDIO_ASSETS["sfx"]["walk_stairs"], 1.0, None)
+        assert eval rw_desl("ponto")[:3] == ("calcada", 10, "images/bg/transicao_calcada.png")
         assert eval rw_desl("aceleradora") == ("metro", 25, "images/bg/transicao_metro.png", RW_AUDIO_ASSETS["ambience"]["metro"], 0.6, MAPA_SOM_PORTA)
-        assert eval rw_desl("bandejao")[:4] == ("onibus", 30, "images/bg/transicao_onibus_noite.png", RW_AUDIO_ASSETS["ambience"]["onibus"])
+        assert eval rw_desl("bandejao")[:4] == ("onibus", 30, "images/bg/transicao_onibus.png", RW_AUDIO_ASSETS["ambience"]["onibus"])
         assert eval all(d == 2.5 for lim, d in MAPA_TEMPO_TRANSICAO)
         assert eval im_deslocamento_info({"poi": "bandejao"})["duracao"] == 2.5 and im_deslocamento_info({"poi": "aceleradora"})["duracao"] == 2.5
         assert eval im_deslocamento_info({"poi": "bandejao"})["texto"] == "Ônibus · Casarão amarelo (GranaGo) → Bandejão da universidade · 30 min"
         $ chosen_job = "corporativo"
         $ im_iniciar(2)
-        assert eval rw_desl("cafe") == ("elevador", 0, "images/bg/transicao_elevador_noite.png", RW_AUDIO_ASSETS["sfx"]["elevator_move"], 1.0, MAPA_SOM_CAFE)
+        assert eval rw_desl("cafe") == ("elevador", 0, "images/bg/transicao_elevador.png", RW_AUDIO_ASSETS["sfx"]["elevator_move"], 1.0, MAPA_SOM_CAFE)
         assert eval rw_desl("aterro") == ("calcada", 15, None, RW_AUDIO_ASSETS["sfx"]["walk_sidewalk"], 1.0, None)
 
     # Ir para casa: mesma tela do meio, sem cobrar do tempo livre; porta no fim.
@@ -451,7 +451,7 @@ testsuite intermissoes:
         assert eval im_feitas["corporativo"][1]["acoes"] == [] and energia_mostrar
 
     testcase ponto_de_parada:
-        parameter caso = [("startup", 2, "segunda", (9, 0), "startup_coworking_manha"), ("startup", 5, "terca", (10, 0), "startup_coworking_manha"), ("corporativo", 3, "terca", (9, 0), "torre_reuniao_dia"), ("corporativo", 7, "sexta", (18, 0), "compasso_escritorio_noite_ocupado"), ("saude", 2, "terca", (18, 30), "campus_sala_noite")]
+        parameter caso = [("startup", 2, "segunda", (9, 0), "startup_coworking_manha"), ("startup", 5, "terca", (10, 0), "startup_coworking_manha"), ("corporativo", 3, "terca", (9, 0), "torre_reuniao_dia"), ("corporativo", 7, "sexta", (18, 0), "compasso_escritorio_tarde_ocupado"), ("saude", 2, "terca", (19, 10), "campus_sala_noite")]
         parameter hora_anterior = [(7, 0), (21, 45)]
         $ persistent.im_pular = False
         $ chosen_job = caso[0]

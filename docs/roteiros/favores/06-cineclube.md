@@ -61,9 +61,9 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_historia_cineclube_cena` · `elif etapa == "evento"` · linha 138 | Preferir a lembrança das cadeiras vazias | `favor_escolher("cineclube", "foto", "cadeiras")` |
 | `favor_historia_cineclube_cena` · `elif etapa == "evento"` · linha 144 | Guardar a transcrição autorizada | `favor_escolher("cineclube", "relato_guardado", True)` |
 | `favor_historia_cineclube_cena` · `elif etapa == "evento"` · linha 147 | Só ouvir e guardar a conversa na memória | `favor_escolher("cineclube", "relato_guardado", False)` |
-| `favor_historia_cineclube_cena` · `elif etapa == "retorno"; visível se favor_historia_valor("cineclube", "formato") != "roda"` · linha 192 | O ônibus indo embora | Resposta: favor_celina "O Ademar pergunta desse ônibus até hoje." |
-| `favor_historia_cineclube_cena` · `elif etapa == "retorno"` · linha 194 | A conversa com o Ademar | Resposta: favor_celina "Para mim também. É a parte que não cabe no cartaz." |
-| `favor_historia_cineclube_cena` · `elif etapa == "retorno"` · linha 196 | Quero ver a longa | Resposta: favor_celina "Eu também. Quando houver data, eu escrevo a data." |
+| `favor_historia_cineclube_cena` · `elif etapa == "retorno"; visível se favor_historia_valor("cineclube", "formato") != "roda"` · linha 192 | O ônibus indo embora | Resposta: favor_celina "O Seu Ademar pergunta desse ônibus até hoje." |
+| `favor_historia_cineclube_cena` · `elif etapa == "retorno"` · linha 194 | A conversa com o Ademar | Resposta: favor_celina "Pra mim também. Pena que isso não cabe no cartaz." |
+| `favor_historia_cineclube_cena` · `elif etapa == "retorno"` · linha 196 | Quero ver a longa | Resposta: favor_celina "Eu também! Quando tiver data, eu escrevo no cartaz." |
 | `favor_cineclube_sombras` · linha 237 | Fazer o filme de sombras com os dois. | `call jl_sombra_jogo from _jl_favor_cineclube_sombras_jogo` |
 | `favor_cineclube_sombras` · linha 240 | Encerrar a sessão por aqui. | Resposta: favor_celina "Então eu desligo tudo. A mesa eu arrumo depois." |
 

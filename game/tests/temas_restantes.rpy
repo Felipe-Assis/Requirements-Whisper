@@ -405,7 +405,7 @@ testsuite temas_restantes:
             click "Ainda não"
         advance until screen "mj_tela"
         click id "mj_pular"
-        advance until "Agora o texto. Conferi"
+        advance until "Agora o texto. Eu conferi"
         assert eval renpy.showing("developer_ai mesa serious")
         advance until screen "ia_antes_de_escolher"
         pause 0.3
@@ -437,7 +437,7 @@ testsuite temas_restantes:
         if eval pedido != "O resumo é rascunho":
             advance until screen "choice"
             click "Cada frase mostra"
-        advance until "Dois testes"
+        advance until "São dois testes"
         assert eval aprendizagem["sa_ia_ok_requisito"] == (pedido == "O resumo é rascunho")
         advance until "Na próxima vez que eu recomendar"
         pause 0.8
@@ -461,7 +461,7 @@ testsuite temas_restantes:
             click "Ia, sim"
         else:
             click "Antes eu ia"
-        advance until "Eu gostei. Já me inscrevi"
+        advance until "Eu gostei, já até me inscrevi"
         pause 0.8
         screenshot rw_insp.cap("startup_3_lista")
         advance until "Me empresta"
@@ -526,7 +526,7 @@ testsuite temas_restantes:
             click "Chamar Joice"
             advance until screen "choice"
             click "Joice, esse é o Guto"
-            advance until "Está bonito, Guto"
+            advance until "Tá bonito, Guto"
             pause 0.8
             assert eval guto_joice_apresentados and renpy.get_attributes("joice") == ("casa_neutral",)
             screenshot rw_insp.cap("cartaz_cena_1")
@@ -538,13 +538,13 @@ testsuite temas_restantes:
             if eval ajuda:
                 if eval "rafa" in ajuda:
                     # Quem fez o convite fala do convite; quem viveu a segunda visita da sopa fala da planilha.
-                    advance until eval ("hoje não tem planilha" if conhece else "sabe quando eu falei") in _last_say_what
+                    advance until eval ("Hoje não tem planilha" if conhece else "Sabe quando eu falei") in _last_say_what
                 advance until eval ("Rafa puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
                 pause 0.6
                 assert eval bool(renpy.showing("npc_roommate")) == ("rafa" in ajuda) and bool(renpy.showing("favor_lia")) == ("lia" in ajuda)
                 screenshot rw_insp.cap("cartaz_cena_2_chegam_" + "_".join(ajuda))
             else:
-                advance until "Hoje somos só nós três"
+                advance until "Hoje é só a gente mesmo"
             advance until "Vocês espalham papel"
             pause 0.8
             assert eval cg_ativa == "_".join(["j11"] + ajuda) and lia_joice_apresentadas == ("lia" in ajuda)
@@ -609,16 +609,32 @@ testsuite temas_restantes:
         run Call("rw_tr_sub", "momentos_da_semana", 1)
         advance until screen "momento_foto"
         pause 0.4
+        assert eval renpy.get_widget("momento_foto", "momento_foto_ponto") is None
+        assert eval "com os braços abaixados" in renpy.get_screen("momento_foto")._tts_all(False)
         screenshot rw_insp.cap("momento_1_mangas", maior)
         click id "momento_foto_ver"
         pause 0.3
-        screenshot rw_insp.cap("momento_1_mangas_perto", maior)
+        screenshot rw_insp.cap("momento_1_mangas_braco", maior)
+        click id "momento_foto_ponto"
+        pause 0.3
+        assert eval momento_foto_braco and momento_foto_achou
+        screenshot rw_insp.cap("momento_1_mangas_ponto", maior)
+        # Carregar volta à segunda foto, com o ponto já achado.
+        run FileSave("rw_blusa", confirm=False)
+        click id "momento_foto_voltar"
+        advance until screen "choice"
+        run FileLoad("rw_blusa", confirm=False)
+        pause until screen "momento_foto" timeout 10
+        assert eval momento_foto_braco and momento_foto_achou
+        assert eval renpy.get_widget("momento_foto", "momento_foto_ponto") is not None
+        assert eval momentos_vistos.count("mangas") == 1
+        run FileDelete("rw_blusa", confirm=False)
         click id "momento_foto_voltar"
         advance until screen "choice"
         if eval maior:
-            click "Usaria, com"
+            click "O que mudou de uma"
         else:
-            click "Só se der"
+            click "Solta aí atrás"
         advance until "Fim do trecho."
         run Call("rw_tr_sub", "momento_mudei_de_numero")
         advance until "Meu primo trocou de número"
@@ -634,7 +650,7 @@ testsuite temas_restantes:
         pause 0.3
         screenshot rw_insp.cap("momento_2_contatos", maior)
         click id "momento_ligar_leo"
-        advance until "Você está em casa"
+        advance until "Você tá em casa"
         pause 0.8
         assert eval renpy.showing("npc_roommate celular")
         screenshot rw_insp.cap("momento_2_ligacao", maior)
@@ -649,7 +665,7 @@ testsuite temas_restantes:
         screenshot rw_insp.cap("momento_3_pudim_b", maior)
         click id "pudim_bt_voce"
         pause 0.3
-        assert eval momento_pudim["vez"] == 2 and renpy.get_screen("momento_pudim_mesa") is not None
+        assert eval momento_pudim["vez"] == 2 and momento_pudim["mudou"] and renpy.get_screen("momento_pudim_mesa") is not None
         screenshot rw_insp.cap("momento_3_pudim_c", maior)
         click id "pudim_seguir"
         advance until screen "choice"
@@ -659,7 +675,7 @@ testsuite temas_restantes:
             click "Só depois"
         advance until "Fim do trecho."
         run Call("rw_tr_sub", "momentos_da_semana", 4)
-        advance until "somou a luz"
+        advance until "somou as duas"
         pause 0.4
         screenshot rw_insp.cap("momento_4_formula", maior)
         advance until screen "choice"
@@ -764,7 +780,7 @@ testsuite temas_restantes:
         run Call("rw_tr_sub", "biblioteca_livro_que_nao_existe")
         advance until screen "choice"
         click "Prestar atenção"
-        advance until "mas ele nunca escreveu"
+        advance until "mas esse título, não"
         pause 0.4
         screenshot rw_insp.cap("conversa_livro")
         advance until screen "choice"

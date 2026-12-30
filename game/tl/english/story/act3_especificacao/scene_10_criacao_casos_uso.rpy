@@ -9,8 +9,8 @@ translate english scene_10_criacao_casos_uso_b1a53850:
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:16
 translate english scene_10_criacao_casos_uso_f4251f29:
 
-    # developer_requirements "Bom dia, [player_name]! Que tal começarmos pelos fluxos mais comuns do usuário? Pense em como o profissional de saúde interage com o sistema logo ao chegar para o atendimento."
-    developer_requirements "Bom dia, [player_name]! Que tal começarmos pelos fluxos mais comuns do usuário? Pense em como o profissional de saúde interage com o sistema logo ao chegar para o atendimento."
+    # developer_requirements "Bom dia! Vamos começar pelo que acontece mais? Pensa em quem tá chegando pra atender: o que essa pessoa faz primeiro no sistema?"
+    developer_requirements "Bom dia! Vamos começar pelo que acontece mais? Pensa em quem tá chegando pra atender: o que essa pessoa faz primeiro no sistema?"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:19
 translate english scene_10_criacao_casos_uso_f329e3f2:
@@ -27,8 +27,8 @@ translate english scene_10_criacao_casos_uso_a6e8d40a:
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:23
 translate english scene_10_criacao_casos_uso_423e1e1d:
 
-    # developer_requirements "O sistema precisa garantir que campos obrigatórios estejam destacados e facilitar o preenchimento — puxando informações anteriores, quando houver."
-    developer_requirements "O sistema precisa garantir que campos obrigatórios estejam destacados e facilitar o preenchimento — puxando informações anteriores, quando houver."
+    # developer_requirements "Os campos obrigatórios têm que aparecer destacados. E se a pessoa já tem ficha, o sistema puxa o que já sabe, pra ninguém digitar de novo."
+    developer_requirements "Os campos obrigatórios têm que aparecer destacados. E se a pessoa já tem ficha, o sistema puxa o que já sabe, pra ninguém digitar de novo."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:27
 translate english scene_10_criacao_casos_uso_e1d83fb3:
@@ -39,8 +39,8 @@ translate english scene_10_criacao_casos_uso_e1d83fb3:
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:30
 translate english scene_10_criacao_casos_uso_d67aa784:
 
-    # developer_requirements "Agora vamos para o UC2, registro do histórico de saúde. O profissional entra no prontuário e preenche detalhes como tratamentos em andamento, uso de medicamentos, gravidez, etc. Campos precisam ser atualizáveis a cada consulta."
-    developer_requirements "Agora vamos para o UC2, registro do histórico de saúde. O profissional entra no prontuário e preenche detalhes como tratamentos em andamento, uso de medicamentos, gravidez, etc. Campos precisam ser atualizáveis a cada consulta."
+    # developer_requirements "Agora o UC2, registro do histórico de saúde. O profissional entra no prontuário e preenche tratamento em andamento, medicamento, gravidez, essas coisas. E tem que dar pra atualizar em toda consulta."
+    developer_requirements "Agora o UC2, registro do histórico de saúde. O profissional entra no prontuário e preenche tratamento em andamento, medicamento, gravidez, essas coisas. E tem que dar pra atualizar em toda consulta."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:33
 translate english scene_10_criacao_casos_uso_4a5eaa61:
@@ -51,8 +51,8 @@ translate english scene_10_criacao_casos_uso_4a5eaa61:
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:36
 translate english scene_10_criacao_casos_uso_c098a72a:
 
-    # developer_requirements "Detalhe importante: a aplicação da escala HAD (UC5) deve calcular o resultado automaticamente, tanto para ansiedade quanto depressão. E precisa permitir salvar parcialmente, caso o paciente não conclua de primeira."
-    developer_requirements "Detalhe importante: a aplicação da escala HAD (UC5) deve calcular o resultado automaticamente, tanto para ansiedade quanto depressão. E precisa permitir salvar parcialmente, caso o paciente não conclua de primeira."
+    # developer_requirements "Um detalhe importante: na escala HAD, que é o UC5, o sistema tem que calcular o resultado sozinho, o de ansiedade e o de depressão. E tem que dar pra salvar pela metade, se o paciente não terminar de primeira."
+    developer_requirements "Um detalhe importante: na escala HAD, que é o UC5, o sistema tem que calcular o resultado sozinho, o de ansiedade e o de depressão. E tem que dar pra salvar pela metade, se o paciente não terminar de primeira."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:40
 translate english scene_10_criacao_casos_uso_63ff2e81:
@@ -81,20 +81,20 @@ translate english scene_10_criacao_casos_uso_3e1913df:
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:52
 translate english scene_10_criacao_casos_uso_df600a74:
 
-    # developer_ai "Vocês já pensaram em usar esses dados para automatizar alertas? Se a gente coletar padrões de evolução clínica, podemos sugerir intervenções com IA ou gerar relatórios inteligentes no futuro!"
-    developer_ai "Vocês já pensaram em usar esses dados para automatizar alertas? Se a gente coletar padrões de evolução clínica, podemos sugerir intervenções com IA ou gerar relatórios inteligentes no futuro!"
+    # developer_ai "E se a gente usasse esses dados pra disparar alerta sozinho? Dá pra ir juntando como cada paciente evolui, e lá na frente a IA sugere uma intervenção, monta um relatório..."
+    developer_ai "E se a gente usasse esses dados pra disparar alerta sozinho? Dá pra ir juntando como cada paciente evolui, e lá na frente a IA sugere uma intervenção, monta um relatório..."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:54
 translate english scene_10_criacao_casos_uso_8eecc5a4:
 
-    # developer_test "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes."
-    developer_test "Já quero ver esses casos de uso rodando com testes automatizados! Quando for mapear os fluxos alternativos e exceções, lembra de detalhar o que acontece em cada cenário — isso ajuda muito na hora de escrever os testes."
+    # developer_test "Já quero ver isso rodando com teste automatizado! Só detalha bem os fluxos alternativos e as exceções. Faltou um campo, caiu a conexão, e aí, o que acontece? É disso que eu faço teste."
+    developer_test "Já quero ver isso rodando com teste automatizado! Só detalha bem os fluxos alternativos e as exceções. Faltou um campo, caiu a conexão, e aí, o que acontece? É disso que eu faço teste."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:62
 translate english scene_10_criacao_casos_uso_cbc9d2fc:
 
-    # developer_requirements "Boa, [NOME_DEVELOPER_TEST]! Já vou separar os fluxos alternativos e as exceções pra você revisar."
-    developer_requirements "Boa, [NOME_DEVELOPER_TEST]! Já vou separar os fluxos alternativos e as exceções pra você revisar."
+    # developer_requirements "Deixa comigo, [NOME_DEVELOPER_TEST]! Eu separo os fluxos alternativos e as exceções e te passo pra revisar."
+    developer_requirements "Deixa comigo, [NOME_DEVELOPER_TEST]! Eu separo os fluxos alternativos e as exceções e te passo pra revisar."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:66
 translate english scene_10_criacao_casos_uso_371b87d2:
@@ -105,26 +105,26 @@ translate english scene_10_criacao_casos_uso_371b87d2:
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:72
 translate english scene_10_criacao_casos_uso_25410a8c:
 
-    # developer_requirements "Já vi sistemas em que ignoraram fluxos alternativos — resultado: quando o paciente esquecia o CPF, travava todo cadastro! Aprendi a revisar sempre com usuários reais antes de finalizar os casos de uso."
-    developer_requirements "Já vi sistemas em que ignoraram fluxos alternativos — resultado: quando o paciente esquecia o CPF, travava todo cadastro! Aprendi a revisar sempre com usuários reais antes de finalizar os casos de uso."
+    # developer_requirements "Já vi sistema em que ninguém pensou no fluxo alternativo. O paciente esquecia o CPF e o cadastro travava inteiro! Desde então eu reviso com quem usa antes de fechar caso de uso."
+    developer_requirements "Já vi sistema em que ninguém pensou no fluxo alternativo. O paciente esquecia o CPF e o cadastro travava inteiro! Desde então eu reviso com quem usa antes de fechar caso de uso."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:75
 translate english scene_10_criacao_casos_uso_9827dded:
 
-    # developer_requirements "Transparência e celebrar pequenas entregas ajudam muito. E variar tarefas quando possível, pra ninguém ficar sobrecarregado."
-    developer_requirements "Transparência e celebrar pequenas entregas ajudam muito. E variar tarefas quando possível, pra ninguém ficar sobrecarregado."
+    # developer_requirements "O que ajuda é jogar limpo com o time e comemorar as entregas pequenas também. E ir trocando de tarefa quando dá, pra ninguém ficar com peso demais."
+    developer_requirements "O que ajuda é jogar limpo com o time e comemorar as entregas pequenas também. E ir trocando de tarefa quando dá, pra ninguém ficar com peso demais."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:78
 translate english scene_10_criacao_casos_uso_5ac71608:
 
-    # developer_requirements "Legal ouvir isso! Saber teoria de Engenharia de Software e análise de requisitos faz diferença todo dia, ainda mais quando temos que justificar uma decisão para os stakeholders."
-    developer_requirements "Legal ouvir isso! Saber teoria de Engenharia de Software e análise de requisitos faz diferença todo dia, ainda mais quando temos que justificar uma decisão para os stakeholders."
+    # developer_requirements "Que legal ouvir isso! Eu uso a teoria todo dia, ainda mais quando tenho que explicar pros stakeholders por que a gente decidiu alguma coisa."
+    developer_requirements "Que legal ouvir isso! Eu uso a teoria todo dia, ainda mais quando tenho que explicar pros stakeholders por que a gente decidiu alguma coisa."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:84
 translate english scene_10_criacao_casos_uso_8fde23fd:
 
-    # developer_quality "(mensagem pelo chat) Assim que terminar, me manda esses casos de uso! Vou revisar antes de documentarmos tudo oficialmente. Ah, capriche nos fluxos alternativos e exceções!"
-    developer_quality "(mensagem pelo chat) Assim que terminar, me manda esses casos de uso! Vou revisar antes de documentarmos tudo oficialmente. Ah, capriche nos fluxos alternativos e exceções!"
+    # developer_quality "(mensagem pelo chat) Quando terminar, me manda esses casos de uso? Quero revisar antes de a gente documentar tudo. Ah, e capricha nos fluxos alternativos e nas exceções!"
+    developer_quality "(mensagem pelo chat) Quando terminar, me manda esses casos de uso? Quero revisar antes de a gente documentar tudo. Ah, e capricha nos fluxos alternativos e nas exceções!"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:86
 translate english scene_10_criacao_casos_uso_55b8d95c:

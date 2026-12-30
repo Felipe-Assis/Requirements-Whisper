@@ -332,17 +332,20 @@ init python:
         if noite not in estado["fechadas"]:
             estado["fechadas"].append(noite)
 
-    # Cenas que terminam tão tarde que o trajeto passa das 18h30 (minutos do dia).
-    AGENDA_CHEGADA_TARDE = {("startup", 2, "quinta"): 19 * 60 + 30, ("corporativo", 3, "quinta"): 19 * 60}
+    # A noite no campus começa depois que escurece (minutos do dia).
+    AGENDA_INICIO = 19 * 60 + 10
+
+    # Cenas que terminam tão tarde que o trajeto passa dessa hora.
+    AGENDA_CHEGADA_TARDE = {("startup", 2, "quinta"): 19 * 60 + 45, ("corporativo", 2, "quinta"): 19 * 60 + 40, ("corporativo", 3, "quinta"): 19 * 60 + 55}
 
     def agenda_saida(rota=None):
-        """Trajeto do trabalho até o campus, saindo a tempo das 18h30 quando dá. None no mesmo prédio."""
+        """Trajeto do trabalho até o campus, saindo a tempo do começo quando dá. None no mesmo prédio."""
         de = im_lugar_do_poi(im_mapa_dados(rota).get("inicio"), rota)
         if not de or de == "predio_projeto":
             return None
         minutos = im_deslocamento_livre(de, "predio_projeto")
         minutos = minutos["hora_fim"] - minutos["hora_ini"]
-        time_at_least(*_im_hm(18 * 60 + 30 - minutos))
+        time_at_least(*_im_hm(AGENDA_INICIO - minutos))
         desl = im_deslocamento_livre(de, "predio_projeto")
         desl["marcador"] = False
         return desl
@@ -352,7 +355,7 @@ init python:
         bloco = getattr(store, "im_blocos", {}).get(rota, {}).get(semana, {}).get(noite, {})
         inicio = bloco.get("inicio_hora")
         if inicio is None:
-            inicio = AGENDA_CHEGADA_TARDE.get((rota, semana, noite), 18 * 60 + 30)
+            inicio = AGENDA_CHEGADA_TARDE.get((rota, semana, noite), AGENDA_INICIO)
         return "%02d:%02d–%02d:%02d" % (inicio // 60, inicio % 60, (inicio + 90) // 60, (inicio + 90) % 60)
 
     def agenda_motivo_semana(semana, rota=None):

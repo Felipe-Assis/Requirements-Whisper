@@ -1,5 +1,5 @@
 label campus_aula:
-    if im_semana_atual in (3, 4) and game_hour >= 18:
+    if im_semana_atual in (3, 4) and time_period() == "noite":
         menu:
             "Ficar na mesa da sala de estudo":
                 pass

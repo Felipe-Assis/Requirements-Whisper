@@ -43,8 +43,8 @@ testsuite cena_olhar_leva2:
         assert eval rw_co_estado() == rw_co_antes
         click id "cena_olhar_seguir"
         pause until not screen "cena_olhar"
-        advance until "Plaquinha de pé"
-        advance until "Eu escrevi essa palavra"
+        advance until "Ah, você arrumou a plaquinha"
+        advance until "Quem escreveu essa palavra fui eu"
         assert eval rw_co_estado()[1:] == rw_co_antes[1:]
         advance until screen "choice"
 
@@ -70,7 +70,7 @@ testsuite cena_olhar_leva2:
         $ agenda_semana_atual = 2
         $ im_semana_atual = 0
         $ agenda_preparar_semana(3)
-        $ set_time(18, 30)
+        $ set_time(19, 10)
         run Jump("rw_col2_campus")
         advance until screen "im_noite_escolha"
         $ rw_col2_min = im_minutos
@@ -102,7 +102,7 @@ testsuite cena_olhar_leva2:
         keysym "K_ESCAPE"
         keysym "K_ESCAPE"
         pause until not screen "cena_olhar"
-        advance until "Atrasado de novo"
+        advance until "Tá atrasado de novo"
         advance until screen "choice"
         assert eval rw_co_estado()[1:] == rw_co_antes[1:]
 

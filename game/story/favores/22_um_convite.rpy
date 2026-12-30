@@ -103,7 +103,7 @@ label encontro_joice(ultima=False):
     call encontro_repara(ej_look) from _encontro_repara
 
     if caneta_emprestada_para == "joice":
-        joice "Antes de tudo: sua caneta. Eu ando com ela no bolso desde aquele dia. Virou meio amuleto."
+        joice "Antes de tudo: a sua caneta! Eu ando com ela no bolso desde aquele dia. Virou meio amuleto."
         $ devolver_caneta("joice")
     $ ej_fala = finais_txt(ENCONTRO_OBJETOS[ej["objeto"]][1])
     if ej["objeto"] == "lapis":
@@ -143,13 +143,13 @@ label encontro_joice(ultima=False):
     else:
         $ renpy.show("joice " + ej_roupa + "_neutral")
         menu (tipo="conversa"):
-            joice "Fiquei procurando uma coisa para reclamar de você, por educação. Não achei. Que situação."
+            joice "Fiquei procurando uma coisa pra reclamar de você, por educação. Não achei! Que situação."
             "Posso arrumar uma, se ajudar.":
                 $ encontro_somar(2)
-                joice "Arruma, vai. Uma pequena. De bolso."
+                joice "Arruma, vai! Uma pequena, de bolso."
             "Eu também não tenho nenhuma.":
                 $ encontro_somar(2)
-                joice "Então estamos em dia. Isso não acontece nem com o meu caderno."
+                joice "Então a gente tá em dia. Isso não acontece nem com o meu caderno."
 
     # Terceiro momento: o que vocês fazem ali.
     $ renpy.dynamic("rw_audio_story")
@@ -187,7 +187,7 @@ label encontro_joice(ultima=False):
             $ ej_fim = "par"
     if ej_fim == "namoro":
         joice "Então tá."
-        joice "Pera. 'Então tá' é uma resposta horrível. Sim. Quero. Muito."
+        joice "Pera. 'Então tá' é uma resposta horrível! Sim. Quero. Muito!"
         "{i}Ninguém quer ser a primeira pessoa a ir embora. Já é noite quando vocês vão andando para o ponto de ônibus, sem pressa nenhuma.{/i}"
         # Uma ilustração não atravessa label (cg_guarda_de_label): esta sai para o escuro, e o dia sai junto.
         $ g1_escurece()
@@ -200,20 +200,20 @@ label encontro_joice(ultima=False):
         call encontro_ponto(ej["programa"], ej_roupa, ej_perdeu, ultima) from _encontro_ponto
         call encontro_ligacao(ej["programa"], ej["semana"], _return, ultima) from _encontro_ligacao
     elif ej_fim == "calma":
-        joice "Eu gosto dessa ideia. E quero chegar nela sem pular página."
-        joice "A gente ainda se conhece pouco fora do celular. Me chama para mais um? Eu escolho a comida, você escolhe o resto."
+        joice "Eu gosto dessa ideia. Só não quero chegar nela pulando página."
+        joice "A gente ainda se conhece pouco fora do celular. Me chama pra mais um? Eu escolho a comida, você escolhe o resto."
         "{i}Ela não solta a sua mão na hora de atravessar a rua. Só depois.{/i}"
     elif ej_fim == "amizade":
-        joice "Eu pensei nisso também. E acho que a gente é muito bom nessa amizade. Não quero trocar uma coisa certa por uma que eu ainda não sei."
+        joice "Eu pensei nisso também. E acho que a gente é tão bom nessa amizade... Não quero trocar uma coisa certa por uma que eu ainda não sei."
         joice "Mas não some, tá? Amizade minha tem visita obrigatória."
         "{i}Ela encosta o ombro no seu por um segundo. A volta tem mais risada do que silêncio.{/i}"
     elif ej_fim == "mais_um":
         $ ej_fim = "calma"
         joice "Com calma é a minha velocidade preferida. Depois de 'atrasada'."
-        joice "Então me chama de novo. Eu já vou deixar a roupa separada, só para você saber que eu levo a sério."
+        joice "Então me chama de novo! Eu já vou deixar a roupa separada, só pra você saber que eu levo a sério."
     else:
         $ ej_fim = "amizade"
-        joice "Par de amizade. Gostei. Tem carteirinha?"
+        joice "Par de amizade! Gostei. Tem carteirinha?"
         joice "Eu também gosto da gente assim. E olha: hoje continua valendo como um dia ótimo."
     if ej_fim != "namoro":
         $ encontro_encerrar(ej_fim, ej_lembrancas)
@@ -265,10 +265,10 @@ label encontro_lugar(programa, roupa):
 label encontro_chegada(programa):
     if programa == "praca":
         "{i}[NOME_JOICE] já guardou o banco da sombra com a bolsa, o caderno e um olhar feroz para quem chega perto.{/i}"
-        joice "Defendi o banco com a minha vida. Um senhor quase ganhou de mim. Café?"
+        joice "Defendi esse banco com a minha vida! Um senhor quase ganhou de mim. Quer café?"
     elif programa == "orla":
         "{i}[NOME_JOICE] vem pelo calçadão com o sapato numa mão e dois copos de mate na outra.{/i}"
-        joice "Trouxe mate. O seu é o que eu não provei. Quer dizer, provei só um pouquinho."
+        joice "Trouxe mate! O seu é o que eu não provei. Quer dizer, provei só um pouquinho."
     elif programa == "orla_noite":
         "{i}A orla à noite tem mais barulho de mar e menos gente. [NOME_JOICE] acena debaixo do poste, como se você pudesse não ver.{/i}"
         joice "Você veio! Eu cheguei cedo e fiquei treinando uma cara de quem acabou de chegar."
@@ -277,14 +277,14 @@ label encontro_chegada(programa):
         joice "Hoje eu vim sem caderno. Se eu começar a desenhar no guardanapo, me segura."
     elif programa == "casa":
         "{i}[NOME_JOICE] abre a porta antes de você tocar. A cadeira que vivia cheia de planos está vazia.{/i}"
-        joice "Olha: eu liberei a cadeira. É a maior prova de carinho que esta casa já viu."
+        joice "Olha, eu liberei a cadeira! É a maior prova de carinho que essa casa já viu."
     else:
         "{i}Na Galeria Estação, [NOME_JOICE] espera perto da entrada, olhando para todos os lados menos para a parede com os desenhos.{/i}"
-        joice "Eles estão ali. Eu não olhei. Vim esperar você para ter coragem."
+        joice "Eles estão ali. Eu ainda não olhei... Tava te esperando pra ter coragem."
     if encontros_feitos:
-        joice "Segundo encontro. Eu contei para o espelho que agora eu sei como funciona. Ele não acreditou."
+        joice "Segundo encontro! Eu contei pro espelho que agora eu sei como funciona. Ele não acreditou."
     elif encontro_historico() < 15:
-        joice "Engraçado. A gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura."
+        joice "Engraçado, a gente se fala tanto e se vê tão pouco. Eu precisei lembrar da sua altura."
     return
 
 # O comentário sobre a roupa. No segundo encontro com o mesmo look, ela brinca com a repetição.
@@ -365,7 +365,7 @@ label encontro_ponto(programa, roupa, perdeu_cena=False, ultima=False):
     with dissolve
     "{i}O ponto está vazio. Vocês param debaixo da cobertura, ainda de mãos dadas.{/i}"
     if not ep_casa:
-        joice "A gente mora perto e pega ônibus diferente. Que ódio."
+        joice "A gente mora perto e pega ônibus diferente. Que ódio!"
     $ renpy.show("joice " + roupa + "_positive")
     $ ep_fala = finais_txt(ENCONTRO_PONTO_FALAS[programa])
     joice "[ep_fala]"
@@ -537,7 +537,7 @@ label encontro_ligacao(programa, semana, beijo, ultima=False):
             $ renpy.pause(1.4)
             show joice portrait at retrato_remoto
             show screen chamada_recebida_aviso("joice", atendida=True, particular=True)
-            joice "(no telefone) Chegou? Você não avisou! Eu falei pra avisar."
+            joice "(no telefone) Chegou? Você não avisou! Eu falei pra avisar!"
             hide screen chamada_recebida_aviso
             menu (tipo="conversa"):
                 "Acabei de entrar.":
@@ -601,11 +601,18 @@ label namoro_bom_dia:
     "{i}O celular acende antes do despertador.{/i}"
     call mensagem_recebida_entrada("joice") from _namoro_bom_dia_mensagem
     show joice portrait at retrato_remoto
+    if "mangas" in momentos_vistos:
+        joice "(mensagem) Bom diaaa 💛 Sonhei que vc pegava a fita lá no alto com a minha blusa"
+    else:
+        joice "(mensagem) Bom diaaa 💛 Sonhei com vc"
     menu (tipo="conversa"):
-        joice "(mensagem) Bom diaaa 💛 Sonhei que vc tinha três mangas"
-        "Bom dia. E servia bem?":
+        "O que você responde a Joice?"
+        "Bom dia. E servia bem?" if "mangas" in momentos_vistos:
             $ namoro_mensagem(_("Bom dia. E servia bem?"))
-            joice "(mensagem) Servia sim. Fiquei com inveja 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
+            joice "(mensagem) Servia. No sonho eu acertei de primeira 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
+        "Bom dia. O sonho foi bom?" if "mangas" not in momentos_vistos:
+            $ namoro_mensagem(_("Bom dia. O sonho foi bom?"))
+            joice "(mensagem) Foi, só acabou cedo 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
         "Bom dia. Dormi pensando em você.":
             $ namoro_mensagem(_("Bom dia. Dormi pensando em você."))
             joice "(mensagem) Para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três"
@@ -614,11 +621,11 @@ label namoro_bom_dia:
     show npc_roommate base_positive at center_zoom
     with dissolve
     menu (tipo="conversa"):
-        npc_roommate "Você está sorrindo para o celular às sete da manhã. Ou é meme, ou é a [NOME_JOICE]."
+        npc_roommate "Você tá sorrindo pro celular às sete da manhã. Ou é meme, ou é a [NOME_JOICE]."
         "É a [NOME_JOICE].":
-            npc_roommate "Pô, finalmente! Eu já estava escrevendo o discurso. Tem duas páginas."
+            npc_roommate "Pô, finalmente! Eu já tava escrevendo o discurso. Tem duas páginas."
         "É um meme da [NOME_JOICE].":
-            npc_roommate "Os dois! Que fase boa. Chama ela para o jantar, mas avisa que a panela é uma só."
+            npc_roommate "Os dois! Que fase boa! Chama ela pro jantar, mas avisa que a panela é uma só."
     hide npc_roommate
     scene black
     with dissolve
@@ -690,7 +697,7 @@ label namoro_apoio_entrega(mesma_noite=False):
 # Trechos somados aos encontros das semanas 7 e 8 (story/joice.rpy); a cena de sempre continua igual.
 label namoro_palmeiras:
     menu (tipo="conversa"):
-        joice "Posso te dar a mão? Eu sei que posso. É que eu gosto de perguntar."
+        joice "Posso te dar a mão? Eu sei que posso, é que eu gosto de perguntar."
         "Dar a mão antes de responder":
             joice "Isso foi um sim muito bem desenhado."
         "Pode. Eu gosto que você pergunte.":
@@ -699,7 +706,7 @@ label namoro_palmeiras:
 
 label namoro_brinde:
     menu (tipo="conversa"):
-        joice "Tem mais um brinde. Esse é só nosso: a quem mandou o convite."
+        joice "Tem mais um brinde, e esse é só nosso: a quem mandou o convite!"
         "A quem respondeu 'topo'.":
             joice "Eu digitei 'topo' em meio segundo. Depois fingi que tinha pensado."
         "À linha torta do seu desenho.":

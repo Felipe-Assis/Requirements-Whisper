@@ -84,7 +84,7 @@ image item notebook_fechado_idle = Transform(Image("images/evolucao/objetos/note
 image item notebook_fechado_hover = Transform(Image("images/evolucao/objetos/notebook.png", optimize_bounds=False), xysize=(128, 128), fit="contain")
 
 
-# Notebook aberto sobre a mesa do quarto: luz de manhã ou à noite (18h às 6h,
+# Notebook aberto sobre a mesa do quarto: luz de manhã ou à noite (19h às 6h,
 # a mesma regra de time_period). Usado só pelo transform notebook_na_mesa.
 image item notebook_mesa = ConditionSwitch(
     # Cozinha acesa: a versão de noite é azulada, da penumbra do quarto.

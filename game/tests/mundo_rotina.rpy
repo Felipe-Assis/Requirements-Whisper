@@ -31,10 +31,10 @@ testsuite mundo_rotina:
             del renpy._rw_mundo_prefs
 
     testcase periodo_do_mapa_segue_hora_atual:
-        parameter hora = [5, 6, 11, 12, 17, 18, 23]
+        parameter hora = [5, 6, 11, 12, 17, 18, 19, 23]
         $ set_time(hora, 0)
-        assert eval im_mapa_estado(1)["periodo"] == ("noite" if hora < 6 or hora >= 18 else "manha" if hora < 12 else "tarde")
-        assert eval im_mapa_estado(1)["noite"] == (hora < 6 or hora >= 18)
+        assert eval im_mapa_estado(1)["periodo"] == ("noite" if hora < 6 or hora >= 19 else "manha" if hora < 12 else "tarde")
+        assert eval im_mapa_estado(1)["noite"] == (hora < 6 or hora >= 19)
 
     testcase retorno_noturno_nao_atrasa_relogio:
         $ set_time(15, 52)

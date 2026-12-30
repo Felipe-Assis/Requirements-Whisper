@@ -3,9 +3,10 @@ label st_03_casa_sem1:
     # Fora do coworking: a equipe toda pode receber mensagem.
     $ set_available("all")
     if im_retorno_apresentado(1):
+        $ time_at_least(19, 10)
         scene bg quarto_noite
         with fade
-        "{i}De volta à república, você guarda as coisas e descansa depois da semana.{/i}"
+        "{i}De volta à república, você guarda as coisas. Quando para e descansa da semana, já é noite.{/i}"
         jump .sabado
     # Um save antigo que pulou a intermissão ainda precisa voltar na sexta.
     jump .volta_pulada_legada
@@ -64,7 +65,7 @@ label .chegou:
     with dissolve
     st_mentora "(mensagem) Oi, [player_name]! Primeira semana fechada. Segunda de manhã a gente prepara a entrevista com a Bia, uma estudante que usa o beta desde o começo, e com o Vinícius."
     "{i}Você responde contando o lanche duplicado no túnel, com o horário anotado.{/i}"
-    st_mentora "(mensagem) Sério? Então você já sentiu na pele o que a gente leu nas avaliações. Guarda essa anotação, segunda ela vai ser útil. Bom descanso!"
+    st_mentora "(mensagem) Sério? Então você já sentiu na pele o que a gente leu nas avaliações. Guarda essa anotação, que segunda a gente vai usar. Bom descanso!"
     $ add_friendship_point("st_mentora", 1)
     hide st_mentora
     with dissolve
@@ -83,13 +84,13 @@ label .chegou:
     with corte_de_plano
     "{i}Seu colega está de moletom verde e calça de malha, com a caneca na mão. Os fones descansam no pescoço.{/i}"
     show npc_roommate retorno_positive
-    npc_roommate "E aí, [player_name]! Sobreviveu à primeira semana na startup?"
+    npc_roommate "E aí! Sobreviveu à primeira semana na startup?"
     call convivencia_trocar_contato("npc_roommate")
     show npc_roommate retorno_thinking
     "{i}Você conta do app e do lanche que apareceu duas vezes.{/i}"
     show npc_roommate retorno_positive
     $ cam25_foco(0.55, 0.34, 1.16)
-    npc_roommate "Por isso eu controlo tudo numa planilha. App nenhum acerta. Na planilha, se der errado, pelo menos o erro é meu."
+    npc_roommate "Pô, por isso que eu controlo tudo numa planilha. App nenhum acerta! Na planilha, se der errado, pelo menos o erro é meu."
     $ cam25_sai()
     "{i}Ele mostra a planilha: uma aba por mês, cores para cada categoria e uma fórmula só para dividir o aluguel da república.{/i}"
     "{i}Você pensa nos 800 estudantes do beta. Quantos deles mantêm uma planilha escondida porque não confiam no total?{/i}"
@@ -99,13 +100,17 @@ label .chegou:
 
     $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
+    # A última imagem da semana: a lista do ônibus, com o lanche repetido.
     scene black
+    show ultima_imagem st_1
     with fade
     window hide
     pause 1.0
     window show
 
-    "{i}Fim da Semana 1\n\nUm MVP é pequeno no escopo, não na qualidade. E o problema dos estudantes acabou de acontecer com você.{/i}"
+    "{i}Fim da Semana 1{/i}"
+    scene black
+    with dissolve
 
     return
 

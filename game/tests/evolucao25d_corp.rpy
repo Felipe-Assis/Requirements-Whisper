@@ -31,7 +31,7 @@ testsuite evolucao25d_corp:
         run Rollback()
         pause until screen "say"
         assert eval not renpy.showing("quadro_corp")
-        advance until "Agora você. Este aqui"
+        advance until "Agora é com você. Este aqui"
         assert eval renpy.get_attributes("quadro_corp") == ("colunas_1",)
 
     testcase tempo_livre_volta_ao_plano_aberto:
