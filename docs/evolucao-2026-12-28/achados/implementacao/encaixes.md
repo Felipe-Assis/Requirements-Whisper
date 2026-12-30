@@ -177,3 +177,5 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Letra dos aparelhos (D14), votada em 30/12:** opção 1 (Source Sans 3 ajustada) no celular e no notebook, DejaVu no SGC, letra A nas bancadas. Falta ligar. Os estilos `nb_documento_*`, `miudo_*`, `compasso_*` e `byebyefumo_*` precisam de versão própria para o aparelho. Arquivos e ligação em `provas/fonte/aparelhos/`; as letras também estão em `r17/`.
 - [ ] **2B com 2D:** o ✓ cobre o começo do texto nos botões de semana dos aplicativos. Pôr `selected_padding (48, 11, 18, 11)` em `app_chip`.
 - [ ] **Conversa no Texto maior (2A):** não separar "R$" do valor na quebra de linha.
+- [ ] **Aplicativos pessoais (2E), `7d42c67d`,** em revisão pelo Astra; as onze telas foram vistas e aprovadas pela coordenação. A própria 2E liga as cinco cenas que eram da 2C.
+- [ ] **Aplicativos das empresas (2D), `20d83223`,** em releitura; a frente junta a main e liga as quatro cenas de publicação.
