@@ -1,11 +1,18 @@
 # A bancada usa amostras locais; não altera decisões nem entregas de produção.
 default st_oficina_gastos = {}
 default st_interface_ordem = ["total", "lancamentos", "acoes"]
+# O que a última ação da pessoa fez na lista. Os testes em cópias não mexem aqui.
+default st_gastos_mudanca = {}
 
 init python:
     from copy import deepcopy
 
     ST_INTERFACE_MODULOS = {"total": _("Total do mês"), "lancamentos": _("Lançamentos"), "acoes": _("Ações e recuperação")}
+
+    ST_GASTOS_CASOS = (("cancelar", _("Abrir e cancelar")), ("confirmar", _("Confirmar")), ("desfazer", _("Desfazer")))
+
+    def st_gastos_icone(linha_id):
+        return {"AL": "talher", "LI": "livro", "TR": "onibus"}.get(linha_id[:2], "nota")
 
     def st_gastos_fixture():
         return [
@@ -88,6 +95,15 @@ init python:
         estado = deepcopy(store.st_oficina_gastos)
         if not _st_gastos_operar(estado, acao, linha_id, valor_centavos):
             return False
+        # Cancelar se compara com a lista de antes da pergunta: na versão anterior a perda vem na abertura.
+        antes = store.st_oficina_gastos["linhas"]
+        if acao == "cancelar" and store.st_gastos_mudanca.get("acao") == "abrir":
+            antes = store.st_gastos_mudanca["linhas"]
+        ids = [l["id"] for l in antes]
+        store.st_gastos_mudanca = {"acao": acao, "linhas": deepcopy(antes),
+            "antes": sum(l["valor"] for l in antes), "depois": sum(l["valor"] for l in estado["linhas"]),
+            "voltou": [l["id"] for l in estado["linhas"] if l["id"] not in ids],
+            "igual": antes == estado["linhas"]}
         if estado["linhas"] != store.st_oficina_gastos["linhas"] or acao == "repor":
             _st_gastos_invalidar(estado)
         store.st_oficina_gastos = estado
@@ -100,6 +116,7 @@ init python:
             return True
         estado = deepcopy(store.st_oficina_gastos)
         estado["patch"] = patch
+        store.st_gastos_mudanca = {}
         _st_gastos_invalidar(estado)
         estado["feedback"] = _("Patch alterado. Os testes precisam ser executados nesta revisão.")
         store.st_oficina_gastos = estado
@@ -178,6 +195,29 @@ init python:
             and testes.get("revisao") == estado["revisao"] and testes.get("patch") == estado["patch"]
             and set(testes.get("casos", {})) == {"cancelar", "confirmar", "desfazer"}
             and all(c["ok"] for c in testes["casos"].values()))
+
+    def st_gastos_passo():
+        """Passo de agora na bancada: versão anterior, troca, repetição. 3 quer dizer tudo feito."""
+        estado = store.st_oficina_gastos
+        if st_gastos_pronto():
+            return 3
+        if not st_gastos_antes_valido(estado.get("antes", {})):
+            return 0
+        return 1 if estado["patch"] == "abrir" else 2
+
+    def st_gastos_falta():
+        """Por que o ensaio ainda fica pendente. Texto vazio quando está pronto."""
+        estado = store.st_oficina_gastos
+        if st_gastos_pronto():
+            return ""
+        if estado["linhas"] != st_gastos_fixture():
+            return _("Falta repor a amostra de R$ 100,00.")
+        passo = st_gastos_passo()
+        if passo == 0:
+            return _("Falta executar os três casos na versão anterior.")
+        if passo == 1:
+            return _("Falta trocar a versão e repetir os três casos.")
+        return _("Falta executar os três casos nesta versão.")
 
     def st_gastos_guardar():
         if not store.st_oficina_gastos:

@@ -14,7 +14,7 @@ define GLOSSARIO = {
     "ci": (_("CI/CD"), _("É um robô que junta e testa o código de todo mundo. Dá para ele preparar a versão também.")),
     "sprint": (_("Sprint"), _("Um pedaço curto do projeto, de uma ou duas semanas. No fim dele, alguma coisa tem que estar pronta para mostrar.")),
     "homologacao": (_("Homologação"), _("É o ensaio. O sistema roda numa cópia, alguém confere, e só depois ele vai para todo mundo.")),
-    "carga_tabagica": (_("Carga tabágica"), _("Maços por dia vezes anos fumando. Vinte cigarros por dia, durante dez anos, dão dez maços-ano.")),
+    "carga_tabagica": (_("Carga tabágica"), _("É a conta de quanto a pessoa já fumou na vida. A unidade é maços-ano.")),
 }
 
 python early:
@@ -30,6 +30,19 @@ python early:
         def tokenize(self, text):
             self.termos_ligados = store.glossario_ativo()
             return store.glossario_links(super(TextoFala, self).tokenize(text))
+
+        def event(self, ev, x, y, st):
+            # Da palavra em foco, a seta para o lado vai à outra palavra da fala, mesmo em outra linha.
+            foco = renpy.display.focus
+            if self.focusable and self.is_focused() and foco.argument is not None:
+                passo = int(renpy.map_event(ev, "focus_right")) - int(renpy.map_event(ev, "focus_left"))
+                palavras = sorted((f for f in foco.focus_list if f.widget is self and f.arg is not None), key=lambda f: f.arg)
+                i = [f.arg for f in palavras].index(foco.argument) + passo if passo and palavras else -1
+                if 0 <= i < len(palavras):
+                    foco.pending_focus_type = "keyboard"
+                    foco.change_focus(palavras[i])
+                    raise renpy.IgnoreEvent()
+            return super(TextoFala, self).event(ev, x, y, st)
 
         def render(self, width, height, st, at):
             texto = super(TextoFala, self).render(width, height, st, at)

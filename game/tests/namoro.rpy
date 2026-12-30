@@ -516,13 +516,18 @@ testsuite namoro:
         parameter rota = ["saude", "startup", "corporativo"]
         $ rw_namoro.base(rota)
         $ namoro_estado, namoro_semana = "namoro", 5
+        # Na Startup, a cena da blusa não aconteceu: o bom-dia não pode citá-la.
+        $ momentos_vistos = [] if rota == "startup" else ["mangas"]
         $ renpy.pop_call()
         run Jump("rw_namoro_semanas")
         advance until screen "choice" timeout 30
         if eval rw_namoro.CAPTURA:
             pause 0.8
             screenshot rw_insp.cap("nm_casal_%s_bom_dia" % rota)
-        click "Bom dia. E servia bem?"
+        if eval rota == "startup":
+            click "Bom dia. O sonho foi bom?"
+        else:
+            click "Bom dia. E servia bem?"
         advance until screen "choice" timeout 30
         if eval rw_namoro.CAPTURA:
             pause 0.8
@@ -542,7 +547,7 @@ testsuite namoro:
         assert eval namoro_reacoes_vistas == ["bom_dia", "equipe", "entrega"]
         # O que chegou por mensagem está na conversa do celular, com as respostas.
         assert eval [a for a, _m in rw_namoro.conversa()] == ["assistant", "user", "assistant"] + ["assistant", "user", "assistant", "assistant"]
-        assert eval rw_namoro.conversa()[1][1] == "Bom dia. E servia bem?" and rw_namoro.conversa()[4][1] == "Como você sabe?"
+        assert eval rw_namoro.conversa()[1][1] == ("Bom dia. O sonho foi bom?" if rota == "startup" else "Bom dia. E servia bem?") and rw_namoro.conversa()[4][1] == "Como você sabe?"
         assert eval rw_namoro.conversa()[0][1].startswith("Bom diaaa") and rw_namoro.conversa()[-1][1].startswith("Vc fez um monte")
 
     testcase desenho_na_parede_do_quarto:

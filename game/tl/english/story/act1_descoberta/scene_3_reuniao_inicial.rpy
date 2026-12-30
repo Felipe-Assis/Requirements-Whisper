@@ -27,26 +27,26 @@ translate english scene_3_reuniao_inicial_26212aa3:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:17
 translate english scene_3_reuniao_inicial_b64e8aeb:
 
-    # developer_ai "Eu gosto de saber em que hora dá pra testar uma ideia nova sem atrasar o resto."
-    developer_ai "Eu gosto de saber em que hora dá pra testar uma ideia nova sem atrasar o resto."
+    # developer_ai "Eu já! É por ele que eu sei em que hora dá pra testar uma ideia nova sem atrasar o resto."
+    developer_ai "Eu já! É por ele que eu sei em que hora dá pra testar uma ideia nova sem atrasar o resto."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:22
 translate english scene_3_reuniao_inicial_94edb7e6:
 
-    # developer_requirements "Adoro pessoas organizadas! No início, anotar tudo faz diferença."
-    developer_requirements "Adoro pessoas organizadas! No início, anotar tudo faz diferença."
+    # developer_requirements "Adoro gente organizada! Nesse começo, anotar tudo ajuda muito."
+    developer_requirements "Adoro gente organizada! Nesse começo, anotar tudo ajuda muito."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:23
 translate english scene_3_reuniao_inicial_9e625177:
 
-    # developer_requirements "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders. Do que eles precisam?"
-    developer_requirements "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders. Do que eles precisam?"
+    # developer_requirements "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders, pra descobrir do que eles precisam."
+    developer_requirements "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders, pra descobrir do que eles precisam."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:24
 translate english scene_3_reuniao_inicial_f15a2d92:
 
-    # developer_requirements "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todos entendam."
-    developer_requirements "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todos entendam."
+    # developer_requirements "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todo mundo entenda."
+    developer_requirements "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todo mundo entenda."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:25
 translate english scene_3_reuniao_inicial_ef183a0f:
@@ -81,98 +81,98 @@ translate english scene_3_reuniao_inicial_e70031a8:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:40
 translate english scene_3_reuniao_inicial_3e91d59b:
 
-    # developer_requirements "Ótima pergunta! Cada fase tem seu papel para evitar erros e retrabalhos. Quanto mais clareza no início, menos dor de cabeça depois."
-    developer_requirements "Ótima pergunta! Cada fase tem seu papel para evitar erros e retrabalhos. Quanto mais clareza no início, menos dor de cabeça depois."
+    # developer_requirements "Uma depende da outra. Se a gente entende errado no começo, o erro vai passando de fase em fase, e lá na frente dá muito mais trabalho consertar."
+    developer_requirements "Uma depende da outra. Se a gente entende errado no começo, o erro vai passando de fase em fase, e lá na frente dá muito mais trabalho consertar."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:42
 translate english scene_3_reuniao_inicial_43090c33:
 
-    # developer_quality "Isso. A equipe participa de todas as etapas. Na elicitação, por exemplo, a gente confere o roteiro de entrevistas e o formulário dos stakeholders pra ver se faltou alguma coisa."
-    developer_quality "Isso. A equipe participa de todas as etapas. Na elicitação, por exemplo, a gente confere o roteiro de entrevistas e o formulário dos stakeholders pra ver se faltou alguma coisa."
+    # developer_quality "Isso, e a equipe tá em todas. Na elicitação, por exemplo, a gente confere o roteiro de entrevista e o formulário dos stakeholders, pra ver se faltou alguma coisa."
+    developer_quality "Isso, e a equipe tá em todas. Na elicitação, por exemplo, a gente confere o roteiro de entrevista e o formulário dos stakeholders, pra ver se faltou alguma coisa."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:47
 translate english scene_3_reuniao_inicial_d2fc8840:
 
-    # developer_quality "Já vi projetos em que ignoraram testes ou documentação... Foi só problema! O segredo é não pular etapas, como ficou claro no nosso {i}plano de testes{/i} e nas reuniões de sprint."
-    developer_quality "Já vi projetos em que ignoraram testes ou documentação... Foi só problema! O segredo é não pular etapas, como ficou claro no nosso {i}plano de testes{/i} e nas reuniões de sprint."
+    # developer_quality "Já vi projeto que pulou teste, já vi projeto que pulou documentação, e foi só problema! Por isso a gente vai ter um {i}plano de testes{/i}, e nas reuniões de sprint eu vou ficar cobrando."
+    developer_quality "Já vi projeto que pulou teste, já vi projeto que pulou documentação, e foi só problema! Por isso a gente vai ter um {i}plano de testes{/i}, e nas reuniões de sprint eu vou ficar cobrando."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:48
 translate english scene_3_reuniao_inicial_7d844e92:
 
-    # developer_requirements "Perfeito, [NOME_DEVELOPER_QUALITY]! Tudo no ciclo tem um motivo."
-    developer_requirements "Perfeito, [NOME_DEVELOPER_QUALITY]! Tudo no ciclo tem um motivo."
+    # developer_requirements "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo."
+    developer_requirements "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:52
 translate english scene_3_reuniao_inicial_1e23a1ad:
 
-    # developer_management "Costumamos adaptar. Seguimos princípios ágeis, mas documentamos bem para facilitar revisões e auditorias. Nosso {i}plano de gestão{/i} prevê sprints quinzenais e muita transparência com os stakeholders."
-    developer_management "Costumamos adaptar. Seguimos princípios ágeis, mas documentamos bem para facilitar revisões e auditorias. Nosso {i}plano de gestão{/i} prevê sprints quinzenais e muita transparência com os stakeholders."
+    # developer_management "A gente adapta. O jeito é ágil, com sprint a cada quinze dias, tá lá no {i}plano de gestão{/i}. Mas a gente documenta bem, porque tem revisão e auditoria, e os stakeholders acompanham tudo."
+    developer_management "A gente adapta. O jeito é ágil, com sprint a cada quinze dias, tá lá no {i}plano de gestão{/i}. Mas a gente documenta bem, porque tem revisão e auditoria, e os stakeholders acompanham tudo."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:53
 translate english scene_3_reuniao_inicial_4bca6749:
 
-    # developer_requirements "Exatamente. A ideia é ser flexível, mas organizado."
-    developer_requirements "Exatamente. A ideia é ser flexível, mas organizado."
+    # developer_requirements "É. Mudar no meio do caminho pode, só não pode virar bagunça."
+    developer_requirements "É. Mudar no meio do caminho pode, só não pode virar bagunça."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:59
 translate english scene_3_reuniao_inicial_34dc602d:
 
-    # developer_project "Posso dar um toque? Banco de dados bem planejado faz diferença desde o começo. Design ruim agora gera retrabalho depois. Aliás, a gente vai modelar o banco no {i}DBDiagram{/i} antes de codificar."
-    developer_project "Posso dar um toque? Banco de dados bem planejado faz diferença desde o começo. Design ruim agora gera retrabalho depois. Aliás, a gente vai modelar o banco no {i}DBDiagram{/i} antes de codificar."
+    # developer_project "Posso dar um toque? Banco mal desenhado agora é retrabalho depois. Antes de codificar, a gente vai modelar tudo no {i}DBDiagram{/i}."
+    developer_project "Posso dar um toque? Banco mal desenhado agora é retrabalho depois. Antes de codificar, a gente vai modelar tudo no {i}DBDiagram{/i}."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:60
 translate english scene_3_reuniao_inicial_2626452e:
 
-    # developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]! Todo mundo vai poder contribuir nas decisões técnicas."
-    developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]! Todo mundo vai poder contribuir nas decisões técnicas."
+    # developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]! E nessas decisões técnicas todo mundo vai poder dar palpite."
+    developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]! E nessas decisões técnicas todo mundo vai poder dar palpite."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:67
 translate english scene_3_reuniao_inicial_f6e991d8:
 
-    # developer_test "E não se esqueçam dos testes automatizados! Quanto antes a gente rodar testes, melhor. Vamos usar {i}Cypress{/i} e {i}Jest{/i} como no nosso {i}plano de testes{/i}."
-    developer_test "E não se esqueçam dos testes automatizados! Quanto antes a gente rodar testes, melhor. Vamos usar {i}Cypress{/i} e {i}Jest{/i} como no nosso {i}plano de testes{/i}."
+    # developer_test "Gente, e os testes automatizados? Quanto antes começar a rodar, melhor! Vai ser {i}Cypress{/i} e {i}Jest{/i}, e isso vai entrar no nosso {i}plano de testes{/i}."
+    developer_test "Gente, e os testes automatizados? Quanto antes começar a rodar, melhor! Vai ser {i}Cypress{/i} e {i}Jest{/i}, e isso vai entrar no nosso {i}plano de testes{/i}."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:68
 translate english scene_3_reuniao_inicial_15297f1a:
 
-    # developer_coding "Quero só reforçar: código limpo e padronizado facilita tudo, inclusive para quem for revisar ou manter depois. O repositório do projeto no GitLab já está organizado pra isso."
-    developer_coding "Quero só reforçar: código limpo e padronizado facilita tudo, inclusive para quem for revisar ou manter depois. O repositório do projeto no GitLab já está organizado pra isso."
+    # developer_coding "Só um pedido: código limpo e no padrão. Alguém vai ter que revisar e mexer nele depois. O repositório no GitLab já tá organizado pra isso."
+    developer_coding "Só um pedido: código limpo e no padrão. Alguém vai ter que revisar e mexer nele depois. O repositório no GitLab já tá organizado pra isso."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:76
 translate english scene_3_reuniao_inicial_d6df8bcf:
 
-    # developer_quality "Às vezes, a maior dificuldade nem é técnica... É alinhar o entendimento entre todo mundo! Nossos documentos de requisitos ajudam muito nisso."
-    developer_quality "Às vezes, a maior dificuldade nem é técnica... É alinhar o entendimento entre todo mundo! Nossos documentos de requisitos ajudam muito nisso."
+    # developer_quality "Às vezes a parte técnica nem é a mais difícil. Difícil é todo mundo entender a mesma coisa, né? Nisso os documentos de requisitos ajudam muito."
+    developer_quality "Às vezes a parte técnica nem é a mais difícil. Difícil é todo mundo entender a mesma coisa, né? Nisso os documentos de requisitos ajudam muito."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:77
 translate english scene_3_reuniao_inicial_d9ba0992:
 
-    # developer_ai "Falando nisso, alguém já trabalhou com deploy automatizado? Queria testar umas integrações CI/CD tipo no Jenkins ou GitLab CI, igual vimos no plano do projeto."
-    developer_ai "Falando nisso, alguém já trabalhou com deploy automatizado? Queria testar umas integrações CI/CD tipo no Jenkins ou GitLab CI, igual vimos no plano do projeto."
+    # developer_ai "Falando nisso, alguém aqui já mexeu com {termo=deploy}deploy{/termo} automatizado? Eu queria testar umas integrações de {termo=ci}CI/CD{/termo}, tipo Jenkins ou GitLab CI, igual tá no plano do projeto."
+    developer_ai "Falando nisso, alguém aqui já mexeu com {termo=deploy}deploy{/termo} automatizado? Eu queria testar umas integrações de {termo=ci}CI/CD{/termo}, tipo Jenkins ou GitLab CI, igual tá no plano do projeto."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:87
 translate english scene_3_reuniao_inicial_1385015b:
 
-    # developer_coding "Se for seguro e bem testado, estou dentro! Mas quero revisar cada linha do pipeline, hein."
-    developer_coding "Se for seguro e bem testado, estou dentro! Mas quero revisar cada linha do pipeline, hein."
+    # developer_coding "Se for seguro e bem testado, tô dentro. Mas eu vou querer revisar cada linha desse pipeline."
+    developer_coding "Se for seguro e bem testado, tô dentro. Mas eu vou querer revisar cada linha desse pipeline."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:95
 translate english scene_3_reuniao_inicial_f0167a70:
 
-    # developer_requirements "E você, [player_name], como prefere aprender? Mais mão na massa ou acompanhando os colegas nas reuniões?"
-    developer_requirements "E você, [player_name], como prefere aprender? Mais mão na massa ou acompanhando os colegas nas reuniões?"
+    # developer_requirements "E você, como prefere aprender? Pondo a mão na massa ou acompanhando os colegas nas reuniões?"
+    developer_requirements "E você, como prefere aprender? Pondo a mão na massa ou acompanhando os colegas nas reuniões?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:101
 translate english scene_3_reuniao_inicial_a3b9d649:
 
-    # developer_coding "Ótimo, sempre que quiser, pode me chamar para revisar o código juntos."
-    developer_coding "Ótimo, sempre que quiser, pode me chamar para revisar o código juntos."
+    # developer_coding "Faz bem. Se travar em alguma coisa, me chama e a gente olha o código junto."
+    developer_coding "Faz bem. Se travar em alguma coisa, me chama e a gente olha o código junto."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:109
 translate english scene_3_reuniao_inicial_ea30fffe:
 
-    # developer_test "Gostei da atitude! Aqui a gente aprende junto, errando e acertando."
-    developer_test "Gostei da atitude! Aqui a gente aprende junto, errando e acertando."
+    # developer_test "Opa, vou cobrar, hein? Quando tiver teste pra rodar, eu te chamo."
+    developer_test "Opa, vou cobrar, hein? Quando tiver teste pra rodar, eu te chamo."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:115
 translate english scene_3_reuniao_inicial_afb8f12e:
@@ -183,8 +183,8 @@ translate english scene_3_reuniao_inicial_afb8f12e:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:116
 translate english scene_3_reuniao_inicial_5b5f92eb:
 
-    # developer_security "Alguém lembra o motivo de envolver segurança desde o início do ciclo?"
-    developer_security "Alguém lembra o motivo de envolver segurança desde o início do ciclo?"
+    # developer_security "Deixa eu perguntar uma coisa. Por que a gente traz a segurança já pro começo do ciclo?"
+    developer_security "Deixa eu perguntar uma coisa. Por que a gente traz a segurança já pro começo do ciclo?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:127
 translate english scene_3_reuniao_inicial_bd042caa:
@@ -195,20 +195,20 @@ translate english scene_3_reuniao_inicial_bd042caa:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:130
 translate english scene_3_reuniao_inicial_8d20ff1d:
 
-    # developer_security "Exatamente, [player_name]! Custa tempo, dinheiro e reputação. Por isso no ByeByeFumo já planejamos criptografia e controle de acesso desde a arquitetura."
-    developer_security "Exatamente, [player_name]! Custa tempo, dinheiro e reputação. Por isso no ByeByeFumo já planejamos criptografia e controle de acesso desde a arquitetura."
+    # developer_security "E sai mesmo. Custa tempo, dinheiro e a confiança das pessoas. Por isso, no ByeByeFumo, criptografia e controle de acesso já entram na arquitetura."
+    developer_security "E sai mesmo. Custa tempo, dinheiro e a confiança das pessoas. Por isso, no ByeByeFumo, criptografia e controle de acesso já entram na arquitetura."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:132
 translate english scene_3_reuniao_inicial_59ea5532:
 
-    # developer_security "Ótimo! Já começamos bem, então. Vamos falar bastante sobre segurança durante o projeto, inclusive revisando logs e acessos, como pede a LGPD."
-    developer_security "Ótimo! Já começamos bem, então. Vamos falar bastante sobre segurança durante o projeto, inclusive revisando logs e acessos, como pede a LGPD."
+    # developer_security "Então já começou bem. A gente vai falar bastante disso no projeto, até revisando log e acesso, como pede a LGPD."
+    developer_security "Então já começou bem. A gente vai falar bastante disso no projeto, até revisando log e acesso, como pede a LGPD."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:140
 translate english scene_3_reuniao_inicial_9898ed3b:
 
-    # "{i}Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo.{/i}"
-    "{i}Com isso, a reunião inicial chega ao fim. Você já começa a se sentir parte do time e percebe o quanto pode aprender neste ambiente colaborativo.{/i}"
+    # "{i}A reunião termina. Sobram xícaras na mesa e várias siglas para você procurar depois.{/i}"
+    "{i}A reunião termina. Sobram xícaras na mesa e várias siglas para você procurar depois.{/i}"
 
 translate english strings:
 

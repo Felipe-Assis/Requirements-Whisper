@@ -367,9 +367,9 @@ class ConvivenciaTests(unittest.TestCase):
 
     def test_despedidas_do_piloto_usam_a_lembranca_e_conservam_a_fala_neutra(self):
         texto = (ROOT / "game/story/intermissoes/convivencia.rpy").read_text(encoding="utf-8-sig")
-        for eid, falas in (("sergio_feira", ("Lembra da luminária verde? Já passei pro arquivo.", "A luminária verde já foi.", "Não comprei nada ainda.")),
-                           ("nair_galeria", ("Obrigada por trazer a luminária de volta.", "Da luminária a gente ainda precisa combinar a entrega.", "Hoje ninguém precisa carregar nada para mim.")),
-                           ("danilo_cafe", ("Lembra do time que ficou na fila?", "Mostrei o registro do sorteio pro quinto time.", "Brincadeiras à parte, gostei de sair"))):
+        for eid, falas in (("sergio_feira", ("Lembra da luminária verde? Já passei pro arquivo.", "A luminária verde já foi.", "Ainda não comprei nada")),
+                           ("nair_galeria", ("Obrigada por trazer a luminária de volta", "A gente ainda precisa combinar a entrega da luminária", "Hoje ninguém precisa carregar nada pra mim")),
+                           ("danilo_cafe", ("Lembra do time que ficou na fila?", "Mostrei o registro do sorteio pro quinto time.", "Agora na moral: é bom demais sair"))):
             corpo = texto.split("label convivencia_" + eid + ":")[1].split("\nlabel ")[0]
             if eid == "danilo_cafe":
                 # A despedida de Danilo é compartilhada pela cena completa e pela reabertura curta.
@@ -724,15 +724,15 @@ class ConvivenciaTests(unittest.TestCase):
         texto = (ROOT / "game/story/intermissoes/convivencia.rpy").read_text(encoding="utf-8-sig")
         esperado = {
             "nina_cafe": ("compara dois salgados na vitrine", "E você, conseguiu descansar um pouco essa semana?"),
-            "nina_cine": ("Hoje escolho pelo filme.", "Ter vontade de ir e ter ingresso são duas etapas diferentes."),
-            "guto_praca": ("Eu vinha só ler um capítulo.", "Se conhecer um livro curto, me indica depois."),
-            "guto_cine": ("Hoje eu escolhi a sessão.", "Mandar um áudio para o grupo errado"),
-            "lia_praca": ("Saí da cozinha e consegui passar uma hora", "E você, está passeando ou atravessando a praça"),
-            "celina_praca": ("Se ouvir um estalo, hoje é o banco da praça.", "Vou ficar mais um pouco aqui."),
-            "nara_aterro": ("A sombra muda mais rápido do que eu desenho.", "Gosto de desenhar uma coisa que não precisa virar vitrine."),
+            "nina_cine": ("Hoje eu escolho pelo filme", "Vontade de ir eu já tenho, só falta o ingresso."),
+            "guto_praca": ("Eu vim só ler um capítulo", "Se você souber de um livro curto, me indica"),
+            "guto_cine": ("Hoje quem escolheu a sessão", "Mandar um áudio pro grupo errado"),
+            "lia_praca": ("Saí da cozinha e passei uma hora inteira", "E você, tá passeando ou só cortando caminho"),
+            "celina_praca": ("Se você ouvir um estalo, hoje é o banco da", "Vou ficar mais um pouco aqui."),
+            "nara_aterro": ("A sombra muda mais rápido do que eu desenho.", "Eu gosto de desenhar uma coisa que não vai pra vitrine"),
             "antonio_orla": ("Se você veio pedir uma série de exercícios", "Uma sobra muito bem tratada"),
-            "antonio_cafe": ("Estou montando uma lista de músicas", "Uma música calma para desacelerar"),
-            "bento_aterro": ("Hoje saí sem uma pauta.", "O pedaço em que não preciso atravessar rua."),
+            "antonio_cafe": ("Tô montando uma lista de músicas", "Uma música calma para desacelerar"),
+            "bento_aterro": ("Hoje eu saí de bobeira", "É o pedaço que não tem rua pra atravessar"),
         }
         for eid, fragmentos in esperado.items():
             corpo = texto.split("label convivencia_" + eid + ":")[1].split("\nlabel ")[0]

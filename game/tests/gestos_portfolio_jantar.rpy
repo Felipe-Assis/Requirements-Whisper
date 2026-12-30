@@ -87,7 +87,7 @@ testsuite gestos_portfolio_jantar:
             click id "favor_voltar"
         else:
             keysym "K_ESCAPE"
-        advance until "Guardo como rascunho."
+        advance until "Eu guardo como rascunho"
         advance until eval rw_pv_retorno is False
         assert eval favor_historia_valor("portfolio", "abertura") is None
 

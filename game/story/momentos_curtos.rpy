@@ -1,5 +1,5 @@
 # momentos_curtos.rpy
-# Cinco momentos que toda rota vê: três mangas (semana 1), mudei de número (2), o pudim (3),
+# Cinco momentos que toda rota vê: a blusa (semana 1), mudei de número (2), o pudim (3),
 # a fórmula (passagem para a 5) e o aviso (caminho da 6). Quatro entram em im_ponto_parada, por onde
 # as três rotas passam mesmo com o tempo livre pulado; o de Rafa entra na noite em casa da semana 2.
 # Nenhum tem resposta certa nem recompensa, nenhum mexe no relógio, e nenhuma fala futura depende
@@ -7,6 +7,9 @@
 
 default momentos_vistos = []
 default momento_pudim = {}
+# A foto da blusa que está aberta e se o ponto já foi achado.
+default momento_foto_braco = False
+default momento_foto_achou = False
 
 init python:
     def momento_falta(mid):
@@ -35,8 +38,9 @@ label momentos_da_semana(semana):
     return
 
 
-# ---------------- semana 1: três mangas ----------------
+# ---------------- semana 1: a blusa que só serve parada ----------------
 
+# O nome do label e a marca "mangas" vêm da primeira versão da cena e continuam nos saves.
 label momento_tres_mangas:
     $ momento_marcar("mangas")
     $ cam25_corta()
@@ -46,59 +50,66 @@ label momento_tres_mangas:
     call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem
     show joice portrait at retrato_remoto
     with dissolve
-    joice "(mensagem) Oii, vc entende de IA? Pedi um molde de blusa e segui certinho"
-    joice "(mensagem) Olha como ficou 😅"
+    joice "(mensagem) Oii. Pedi pra IA adaptar o molde de uma blusa minha de malha pra um tecido que não estica. Testei num lençol velho."
+    joice "(mensagem) Parada eu sou uma modelo. Me mexi, acabou 😅"
     window hide
     call screen momento_foto
     window auto
-    joice "(mensagem) O texto era ótimo. Tinha até dica de tecido"
-    joice "(mensagem) Eu tava prendendo a do meio e pensei: ué, falta braço?"
-    joice "(mensagem) Vc usaria?"
     menu (tipo="conversa"):
-        "Joice espera a sua resposta."
-        "Usaria, com orgulho":
-            joice "(mensagem) Kkkk então a próxima é sua. Me manda sua medida. Pera, das três mangas ou das duas?"
-        "Só se der para guardar o celular na do meio":
-            joice "(mensagem) Testei agora, cabe! Cabe o carregador tb 😅"
-    joice "(mensagem) Vou usar em casa msm. Mas da próxima eu leio o molde inteiro antes de cortar o pano"
+        "O que você responde a Joice?"
+        "O que mudou de uma pra outra?":
+            joice "(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto."
+        "Solta aí atrás e experimenta de novo.":
+            joice "(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk"
+    joice "(mensagem) Vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado."
     hide joice
     with dissolve
     scene black
     with dissolve
     return
 
-# A foto de Joice: só olhar, e tocar para ver de perto.
+# As duas fotos de Joice. Dá para responder sem achar o ponto que abriu.
 screen momento_foto():
     modal True
     zorder 125
-    default perto = False
-    $ tam = 32 if texto_maior_ativo() else 26
-    add Solid("#10201eee")
-    button:
-        id "momento_foto_ver"
-        align (0.5, 0.42)
-        padding (12, 12)
-        background Solid("#fff8e6")
-        hover_background Solid("#ffe2a0")
-        alt (__("Foto da blusa de Joice, amarela com flores pequenas. Ela tem três mangas: duas nos lados e uma no meio da frente.") + " " + (__("Toque para ver inteira.") if perto else __("Toque para ver de perto.")))
-        action ToggleScreenVariable("perto")
-        if perto:
-            add Transform("images/momentos/blusa.webp", crop=(300, 260, 300, 380), xysize=(645, 817))
-        else:
-            add Transform("images/momentos/blusa.webp", xysize=(645, 860))
-    hbox:
-        align (0.5, 0.97)
-        spacing 18
-        textbutton (__("Ver inteira") if perto else __("Ver de perto")):
-            id "momento_foto_zoom"
-            style "co_porta_botao"
-            text_size tam
-            action ToggleScreenVariable("perto")
-        textbutton __("Voltar para a conversa"):
-            id "momento_foto_voltar"
+    # Sem isto, carregar no meio voltaria à primeira foto.
+    on "show" action Function(renpy.retain_after_load)
+    $ braco, achou = momento_foto_braco, momento_foto_achou
+    $ tam = 34 if texto_maior_ativo() else 28
+    add Solid("#0a0e12e6")
+    fixed:
+        pos (330, 40)
+        xysize (930, 950)
+        add Transform(("images/momentos/blusa_braco.webp" if braco else "images/momentos/blusa_parada.webp"), xysize=(930, 950), fit="cover", align=(0.5, 0.0)):
+            alt (__("Joice de costas no espelho, com um braço esticado até a fita métrica. A blusa faz rugas nas costas e a costura abriu embaixo do braço.") if braco else __("Joice de costas no espelho, com os braços abaixados. A blusa cai lisa."))
+        if braco:
+            button:
+                id "momento_foto_ponto"
+                pos (488, 470)
+                xysize (130, 130)
+                padding (0, 0)
+                background Transform("images/momentos/blusa_ponto.png", alpha=(1.0 if achou else 0.8))
+                hover_background "images/momentos/blusa_ponto_foco.png"
+                alt __("Onde a blusa puxa")
+                action SetVariable("momento_foto_achou", True)
+    vbox:
+        pos (1320, 150)
+        xsize 520
+        spacing 26
+        textbutton (__("Ver com os braços abaixados") if braco else __("Ver com o braço esticado")):
+            id "momento_foto_ver"
             style "co_porta_botao"
             text_size tam
             default_focus 10
+            action [ToggleVariable("momento_foto_braco"), SetVariable("momento_foto_achou", False)]
+        if achou:
+            text __("O lençol não estica. Quando o braço sobe, ele puxa as costas inteiras, e o ponto solta aqui.") style "co_porta_texto" size (tam + 2)
+        else:
+            text (__("O que mudou nas costas?") if braco else __("Foto 1 de 2")) style "co_porta_texto" size tam
+        textbutton __("Responder à Joice"):
+            id "momento_foto_voltar"
+            style "co_porta_botao"
+            text_size tam
             action Return(True)
 
 
@@ -114,14 +125,14 @@ label momento_mudei_de_numero:
     with corte_de_plano
     $ cam25_foco(0.60, 0.34, 1.10, t=2.4)
     "{i}[NOME_NPC_ROOMMATE] entra no quarto com uma caneca na mão. O café já esfriou.{/i}"
-    npc_roommate "E aí, você ainda está de pé? Meu primo trocou de número e bateu o carro. Ele precisa de quatrocentos reais agora."
-    npc_roommate "É a foto dele, é o jeito dele. Ele até me chamou de Rafinha. Eu mando, né?"
+    npc_roommate "E aí, você ainda tá de pé? Meu primo trocou de número e bateu o carro. Ele precisa de quatrocentos reais agora!"
+    npc_roommate "É a foto dele, é o jeito dele, ele até me chamou de Rafinha. Eu mando, né?"
     menu (tipo="conversa"):
         "[NOME_NPC_ROOMMATE] já está com o aplicativo do banco aberto."
         "Espera. Você ouviu a voz dele?":
-            npc_roommate "Não. Ele disse que está sem áudio. Pô, falando assim fica esquisito."
+            npc_roommate "Não. Ele disse que tá sem áudio. Pô, falando assim fica esquisito."
         "Liga para ele antes, só para ter certeza":
-            npc_roommate "Ele pediu para não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca."
+            npc_roommate "Ele pediu pra não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca."
     $ cam25_sai()
     "{i}Ele te entrega o celular para você escolher o número. O antigo, do primo, ainda está salvo.{/i}"
     window hide
@@ -131,11 +142,11 @@ label momento_mudei_de_numero:
     with None
     $ cam25_foco(0.60, 0.32, 1.14, t=2.0)
     "{i}Chama três vezes. Alguém atende, com uma televisão ligada ao fundo.{/i}"
-    npc_roommate "Alô? Léo? Você está em casa? ... Vendo novela? E o carro? ... Que carro?"
+    npc_roommate "Alô? Léo? Você tá em casa? ... Vendo novela? E o carro? ... Que carro?"
     "{i}[NOME_NPC_ROOMMATE] fica um tempo só ouvindo.{/i}"
     npc_roommate "Tá. Não, nada. Depois eu te explico. Dá um beijo na tia."
     show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)
-    npc_roommate "Ele nem dirige. Eu sabia disso, pô. Li \"agora\" e já fui abrindo o aplicativo do banco."
+    npc_roommate "O Léo tá vendo novela! Eu nem perguntei se era ele antes de abrir o banco."
     $ cam25_sai()
     "{i}Ele bloqueia o número novo e avisa a família no grupo. Depois volta para a cozinha, onde a água do macarrão já estava fervendo.{/i}"
     hide npc_roommate
@@ -200,6 +211,7 @@ init python:
     def pudim_por(quem):
         s = store.momento_pudim
         if s["vez"] < 2:
+            s["mudou"] = quem != s["quem"]
             s["quem"], s["vez"] = quem, s["vez"] + 1
         s["mov"] += 1
 
@@ -218,21 +230,21 @@ label momento_o_pudim:
     scene bg bandejao_universitario_tarde_ocupado
     with dissolve
     "{i}No sábado, você almoça no bandejão com Ana, Beto e um colega de turma. Quando as bandejas já estão vazias, ele apoia o celular no copo, virado para a mesa.{/i}"
-    "Colega" "Esse é o Rachaí. Ele divide a conta. Fiz ontem, entre o almoço e a aula, pedindo para uma IA."
-    "Colega" "Quatro almoços de vinte reais e um pudim de oito. Diz para ele quem comeu o pudim."
+    "Colega" "Esse é o Rachaí, ele divide a conta. Fiz ontem, entre o almoço e a aula, pedindo pra uma IA."
+    "Colega" "São quatro almoços de vinte reais e um pudim de oito. Fala pra ele quem comeu o pudim."
     window hide
     call screen momento_pudim_mesa
     window auto
     $ momento_pudim = {}
-    "Colega" "Tá, o pudim eu não testei. Eu só tinha testado com almoço. Você usaria, mesmo assim?"
+    "Colega" "Eu só tinha testado com quatro almoços iguais. Nem pensei em testar com alguém pedindo uma coisa a mais. Você usaria mesmo assim?"
     menu (tipo="conversa"):
         "Ele parece querer saber de verdade."
         "Para dividir igual, usaria":
-            "Colega" "Então hoje ninguém pede sobremesa."
-        "Só depois que ele aprender o que é um pudim":
-            "Colega" "Eu ia ter que ensinar pudim, suco e metade de coxinha."
+            "Colega" "Então hoje ninguém pede sobremesa!"
+        "Só depois que ele cobrar de quem comeu":
+            "Colega" "É, ele até anota de quem é o pudim. Só não usa isso na conta."
     "{i}Vocês fazem a conta do pudim de cabeça. Leva uns dez segundos.{/i}"
-    "Colega" "Para dividir igual, entre nós quatro, ele serve. Se eu fosse passar para outras pessoas, ia ter que ler o que ele fez. E eu não li nada."
+    "Colega" "Pra dividir igual, entre nós quatro, ele serve. Mas pra passar pra outras pessoas eu ia ter que ler o que ele fez, e eu não li nada."
     scene black
     with dissolve
     return
@@ -244,7 +256,7 @@ screen momento_pudim_mesa():
     $ tam = 32 if texto_maior_ativo() else 26
     $ vez = s["vez"]
     add Solid("#0b2522f0")
-    text (__("Arraste o pudim até quem comeu, ou toque na pessoa.") if vez == 0 else __("Tente de novo: leve o pudim até quem comeu.") if vez == 1 else __("O app errou de dois jeitos diferentes.")) style "co_porta_texto" size (tam + 4) color "#ffe2a0" xalign 0.5 ypos 40
+    text (__("Arraste o pudim até quem comeu, ou toque na pessoa.") if vez == 0 else __("Tente de novo: leve o pudim até quem comeu.") if vez == 1 else __("O pudim já tem dono, e o app continua cobrando dos quatro.")) style "co_porta_texto" size (tam + 4) color "#ffe2a0" xalign 0.5 ypos 40
     draggroup:
         id "pudim_grupo"
         pos (80, 120)
@@ -297,12 +309,11 @@ screen momento_pudim_mesa():
                 text __("Rachaí") style "co_porta_texto" size (tam + 10) bold True color "#14695f"
                 text __("Total da mesa: R$ 88") style "co_porta_texto" size tam color "#2e2412"
                 if vez:
+                    text __("Pudim: {nome}").format(nome=__(dict(PUDIM_GENTE)[s["quem"]])) style "co_porta_texto" size tam bold True color "#14695f"
                     for p, nome in PUDIM_GENTE:
-                        text ("%s: R$ %d" % (__(nome), 22 if vez == 1 else 20)) style "co_porta_texto" size tam color "#2e2412"
-                    if vez == 2:
-                        text __("Mesa: R$ 8") style "co_porta_texto" size tam bold True color "#a5402a"
-                    text (__("Ele dividiu o pudim por quatro.") if vez == 1 else __("Agora ele cobrou o pudim da mesa.")) style "co_porta_texto" size tam italic True color "#6a5730"
-                    text (__("Colega: “Ué. Parece que todo mundo comeu. Tenta de novo.”") if vez == 1 else __("Colega: “E a mesa vai pagar como?”")) style "co_porta_texto" size tam color "#2e2412"
+                        text ("%s: R$ 22" % __(nome)) style "co_porta_texto" size tam color "#2e2412"
+                    text __("Ele dividiu o pudim por quatro.") style "co_porta_texto" size tam italic True color "#6a5730"
+                    text (__("Colega: “Ué. Parece que todo mundo comeu. Tenta de novo.”") if vez == 1 else __("Colega: “Mudou de prato. O valor ficou.”") if s["mudou"] else __("Colega: “Você confirmou, e o valor ficou.”")) style "co_porta_texto" size tam color "#2e2412"
                 else:
                     text __("Quem comeu o quê?") style "co_porta_texto" size tam italic True color "#6a5730"
     if vez == 2:
@@ -326,8 +337,8 @@ label momento_a_formula:
     call mensagem_recebida_entrada("npc_roommate") from _momento_formula_mensagem
     show npc_roommate portrait at retrato_remoto
     with dissolve
-    npc_roommate "(mensagem) a IA me deu uma fórmula pra planilha das contas. Funcionou de primeira 😂"
-    npc_roommate "(mensagem) só agora eu vi q ela somou a luz do mês passado. Te cobrei 30 a mais, já devolvi, blz?"
+    npc_roommate "(mensagem) a IA me deu uma fórmula pra planilha das contas e o total veio certinho"
+    npc_roommate "(mensagem) só q a luz do mês passado ainda tava na planilha, e ela somou as duas. Te cobrei 30 a mais, já devolvi, blz?"
     menu (tipo="conversa"):
         "O que você responde a [NOME_NPC_ROOMMATE]?"
         "Blz! Como vc descobriu?":
@@ -348,20 +359,21 @@ label momento_o_aviso:
     scene bg campus_sala_dia
     with dissolve
     "{i}Sábado de manhã, na sala de estudo da faculdade. Duas pessoas olham um papel novo no mural, e uma delas já está com o celular na mão.{/i}"
-    "Estudante" "Oi, você é daqui também? Isso é verdade? Eu paguei tudo e aqui diz que cancelam hoje."
+    "Estudante" "Oi! Você é daqui também? Isso é verdade? Eu paguei tudo, e aqui diz que vão cancelar hoje!"
     window hide
     call screen momento_aviso_papel
     window auto
     if _return == "tirinha":
         "{i}Você arranca uma tirinha e leva até a secretaria. A atendente compara com um papel dela e balança a cabeça.{/i}"
-        "Atendente" "Esse não é nosso. Que bom que você trouxe, eu já aviso o pessoal."
+        "Atendente" "Esse aqui não é nosso, não. Que bom que você trouxe, eu já aviso o pessoal."
         "{i}Quando você volta, alguém já está tirando o cartaz do mural.{/i}"
-        "Estudante" "Era falso mesmo? Eu ia pôr a senha. Ainda bem que você apareceu."
+        "Estudante" "Era falso mesmo? Eu ia botar a senha! Ainda bem que você apareceu."
     else:
         "{i}Você mostra o endereço, com uma letra sobrando, e diz que não apontaria o celular para aquilo.{/i}"
-        "Estudante" "Nossa, eu nem li o endereço. Vou passar na secretaria antes da aula."
-        "{i}Na volta, uma pessoa da secretaria já está tirando o cartaz do mural.{/i}"
-    "{i}Antes de você ir embora, já há outro papel no lugar: \"A secretaria não cancela matrícula por cartaz. Dúvidas no balcão, das 9h às 18h\".{/i}"
+        "Estudante" "Nossa, eu nem li o endereço! Vou passar na secretaria antes da aula."
+        "{i}Mais tarde, a estudante passa de novo pela sala. O cartaz não está mais no mural.{/i}"
+        "Estudante" "Mostrei o endereço pra atendente, e ela veio aqui na mesma hora e tirou."
+    "{i}Quando você sai, há um aviso escrito à mão no lugar: \"Confirme pedidos de matrícula no balcão\".{/i}"
     scene black
     with dissolve
     return

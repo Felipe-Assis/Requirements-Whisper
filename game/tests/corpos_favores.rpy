@@ -133,12 +133,12 @@ testsuite corpos_favores:
         run Jump("rw_pv_chamar")
         advance until "Veio ver a mostra?"
         run FileSave("corpo", page="corpos", confirm=False)
-        advance until "Quer ajudar por quarenta e cinco minutos?"
+        advance until "Quer ajudar? São quarenta e cinco minutos"
         assert eval renpy.get_attributes("favor_dora") == ("explicando",)
         run FileLoad("corpo", page="corpos", confirm=False)
         pause until screen "say"
         assert eval renpy.get_attributes("favor_dora") == ("agachada",) and retrato_remoto_na_fala() is None
-        advance until "Quer ajudar por quarenta e cinco minutos?"
+        advance until "Quer ajudar? São quarenta e cinco minutos"
         run Rollback()
         pause until screen "say"
         assert eval renpy.get_attributes("favor_dora") == ("agachada",)

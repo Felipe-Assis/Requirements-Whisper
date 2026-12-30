@@ -178,13 +178,13 @@ init python:
         p = joice_poi_estado(p, semana, rota)
         p = favor_poi_estado(p, semana, rota) or p
         if pid == "laboratorio":
-            luz = "noite" if store.game_hour >= 18 or store.game_hour < 6 else "dia"
+            luz = "noite" if time_period() == "noite" else "dia"
             fechado = pid in (im_dados(semana, rota) or {}).get("fechados", {})
             return "laboratorio_" + luz + ("" if fechado else "_ativo")
         if pid in ("refeitorio", "bandejao"):
             familia = {"saude": "refeitorio", "corporativo": "refeitorio_torre",
                        "startup": "bandejao_universitario"}[im_rota(rota)]
-            luz = "noite" if store.game_hour >= 18 or store.game_hour < 6 else "tarde"
+            luz = "noite" if time_period() == "noite" else "tarde"
             fechado = pid in (im_dados(semana, rota) or {}).get("fechados", {})
             return familia + "_" + luz + ("" if fechado else "_ocupado")
         if pid in ("mesa", "baia") and im_rota(rota) in ("saude", "corporativo"):
@@ -195,7 +195,7 @@ init python:
             return cafe
         # Variantes próprias conservam a geometria; o relógio existente é
         # a referência, sem calendário ou custo de tempo paralelo.
-        if p.get("bg_noite") and (store.game_hour >= 18 or store.game_hour < 6):
+        if p.get("bg_noite") and time_period() == "noite":
             return p["bg_noite"]
         bg = p.get("bg_semana", {}).get(semana, p.get("bg"))
         if bg and bg.rsplit("_", 1)[-1] in ("manha", "tarde", "noite"):
@@ -369,8 +369,8 @@ init python:
             return reg
         reg["iniciado"] = True
         if bloco in ("terca", "quinta"):
-            inicio = max(18 * 60 + 30, _im_minutos_do_dia())
-            time_at_least(18, 30)
+            inicio = max(AGENDA_INICIO, _im_minutos_do_dia())
+            time_at_least(*_im_hm(AGENDA_INICIO))
             store.im_minutos = 90
             store.im_fim = _im_hm(inicio + 90)
             store.im_local = "campus_sala"

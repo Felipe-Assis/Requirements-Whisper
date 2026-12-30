@@ -13,8 +13,8 @@ label rw_cafes_antes_cafe:
     scene bg empresa_cafe_tarde
     show developer_coding neutral at left_zoom
     show developer_test enthusiastic at right_zoom
-    developer_coding "Ei, [player_name], vem sentar com a gente! Precisamos de um intervalo para recarregar as ideias."
-    developer_test "E quem sabe a gente não aproveita para falar de bugs e de memes também?"
+    developer_coding "Ei, vem sentar com a gente! A cabeça já não tá rendendo, é hora de parar um pouco."
+    developer_test "E aproveitar pra falar de bug e de meme, né?"
     "{i}Você se senta ao lado deles, pegando uma caneca de café. O papo começa leve e descontraído.{/i}"
     show developer_ai positive at center_zoom
     developer_ai "E aí, alguém topa um hackathon no fim de semana? Só não vale perder pro time de QA de novo, hein!"
@@ -24,14 +24,14 @@ label rw_cafes_antes_refeitorio:
     scene bg refeitorio_tarde_ocupado
     $ cenario_servico_mostrar()
     show developer_quality positive at right_zoom
-    developer_quality "Sem pressa, [player_name]. Ainda dá tempo, se aquele relógio da cozinha estiver certo. E confere se a placa fala de pudim!"
+    developer_quality "Sem pressa! Ainda dá tempo, se aquele relógio da cozinha estiver certo. E vê se a placa fala de pudim!"
     hide developer_quality
     show developer_coding serious at left_zoom
     show developer_project thinking at right_zoom
-    developer_coding "E aí, [player_name]! Gostando do projeto até agora? Estávamos debatendo padrões de arquitetura. Tem algum que você prefira usar?"
+    developer_coding "E aí, gostando do projeto? A gente tava aqui discutindo padrão de arquitetura. Você tem algum preferido?"
     show developer_project serious at right_zoom
     show developer_quality positive at right_zoom2
-    developer_quality "Desculpa me intrometer, mas se precisarem de checklist de revisão de arquitetura, só avisar!"
+    developer_quality "Desculpa me meter, gente! Se precisarem de checklist pra revisar arquitetura, eu tenho!"
     return
 
 testsuite cenas_cafes:
@@ -66,7 +66,7 @@ testsuite cenas_cafes:
         assert eval renpy.showing("bg empresa_cafe_tarde") and not cam_ativo
         assert eval rw_audio_resolve("bg empresa_cafe_tarde_balcao", "saude", "scene_8_cafe_informal")
         $ me_foto("cafe-1")
-        advance until "falar de bugs e de memes"
+        advance until "falar de bug e de meme"
         pause 0.6
         $ me_foto("cafe-2")
         advance until "Você se senta ao lado"
@@ -77,7 +77,7 @@ testsuite cenas_cafes:
         pause 0.6
         $ me_foto("cafe-3b-menu")
         click "dicas de como"
-        advance until "Organização é tudo"
+        advance until "Checklist. Eu tenho"
         pause 0.6
         $ me_foto("cafe-4")
         advance until "prefere revisar"
@@ -117,19 +117,19 @@ testsuite cenas_cafes:
         click id "cena_olhar_seguir"
         advance until screen "choice"
         click "Sentar com Joseph"
-        advance until "padrões de arquitetura"
+        advance until "E aí, gostando do projeto?"
         pause 1.8
         $ me_foto("refeitorio-2")
         advance until screen "choice"
         click "padrões clássicos"
-        advance until "Desculpa me intrometer"
+        advance until "Desculpa me meter, gente"
         pause 0.6
         assert eval renpy.showing("bg refeitorio_tarde_perto") and cenario_informacao_servico() is not None
         $ me_foto("refeitorio-3")
-        advance until "Almoço é onde surgem"
+        advance until "Pode apostar, as melhores"
         pause 0.6
         $ me_foto("refeitorio-4")
-        advance until "Estou de olho nas sobremesas"
+        advance until "E eu tô de olho na sobremesa"
         pause 0.6
         $ me_foto("refeitorio-5")
         advance until "Hora de voltar"
@@ -159,7 +159,7 @@ testsuite cenas_cafes_antes:
         pause until "vem sentar com a gente"
         pause 0.8
         $ me_foto("cafe-1")
-        advance until "falar de bugs"
+        advance until "falar de bug"
         pause 0.4
         $ me_foto("cafe-2")
         advance until "Você se senta"
@@ -172,10 +172,10 @@ testsuite cenas_cafes_antes:
         pause until "Sem pressa"
         pause 0.4
         $ me_foto("refeitorio-1")
-        advance until "padrões de arquitetura"
+        advance until "E aí, gostando do projeto?"
         pause 0.4
         $ me_foto("refeitorio-2")
-        advance until "Desculpa me intrometer"
+        advance until "Desculpa me meter, gente"
         pause 0.4
         $ me_foto("refeitorio-3")
 

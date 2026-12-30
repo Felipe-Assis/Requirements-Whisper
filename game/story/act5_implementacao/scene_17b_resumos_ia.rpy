@@ -24,36 +24,36 @@ label scene_17b_resumos_ia:
     show developer_coding neutral at sa_lugar(right_zoom)
     with corte_de_plano
     $ cam25_foco(0.42, 0.36, 1.10, t=2.6)
-    developer_ai "Senta aqui com a gente, [player_name]. A Dra. Nathalia ligou e disse que tem uma novidade."
+    developer_ai "Senta aqui com a gente! A Dra. Nathalia ligou e disse que tem uma novidade."
     show doutora_2 portrait at retrato_remoto
     with dissolve
     $ cam25_sai()
     $ rw_audio_direct("revelacao")
-    doutora_2 "(chamada) Posso contar uma coisa e vocês não ficam bravos comigo? Fiz os resumos do grupo de quarta num chat de IA, viu? Catorze, em dez minutos. Eu costumo levar a noite inteira."
-    developer_ai "Que bom! E qual você usou? ... Espera. O que você colou lá, exatamente?"
+    doutora_2 "(chamada) Posso contar uma coisa e vocês não ficam bravos comigo? Eu fiz os resumos do grupo de quarta num chat de IA. Catorze, em dez minutos! Eu costumo levar a noite inteira."
+    developer_ai "Que bom! E qual você usou? ... Espera. O que foi que você colou lá, exatamente?"
     doutora_2 "(chamada) A anotação. Ela toda."
     show developer_ai mesa serious at sa_lugar(left_zoom)
     show developer_coding serious at sa_lugar(right_zoom)
     $ cam25_foco(0.66, 0.34, 1.12, t=1.8)
     "{i}Joseph para de digitar.{/i}"
     developer_coding "Com o nome das pessoas?"
-    doutora_2 "(chamada) Com tudo. E ficou bonito. Só que um deles diz que o paciente usa adesivo e goma, e eu suspendi o adesivo faz duas semanas. Deu alergia nele."
-    developer_coding "Chegou nele esse texto?"
-    doutora_2 "(chamada) Não. Eu li antes de salvar. Mas li cansada, tá? Podia ter passado."
+    doutora_2 "(chamada) Com tudo. E ficou bonito! Só que um deles diz que o paciente usa adesivo e goma, e eu suspendi o adesivo faz duas semanas, porque deu alergia nele."
+    developer_coding "E esse texto chegou nele?"
+    doutora_2 "(chamada) Não, eu li antes de salvar. Mas li cansada, tá? Podia ter passado."
     $ cam25_foco(0.38, 0.34, 1.14, t=2.0)
-    developer_ai "Eu falei dessas ferramentas para todo mundo aqui. Contei o que elas fazem. Não contei o que não dá para colar nelas."
-    developer_coding "Então são duas coisas. O texto saiu do Instituto com dado de saúde. E a resposta veio errada sem parecer errada."
-    doutora_2 "(chamada) E enquanto vocês resolvem, eu volto para a noite inteira?"
-    developer_coding "Por enquanto, volta para a anotação, que está certa. E a gente te devolve uma regra que dê para testar."
+    developer_ai "Eu falei dessas ferramentas pra todo mundo aqui. Contei tudo que elas fazem, e não contei o que não dá pra colar nelas."
+    developer_coding "Então são duas coisas. O texto saiu do Instituto com dado de saúde, e a resposta veio errada com cara de certa."
+    doutora_2 "(chamada) E enquanto vocês resolvem, eu volto pra noite inteira?"
+    developer_coding "Por enquanto, volta pra anotação, que tá certa. E a gente te devolve uma regra que dê pra testar."
     $ cam25_sai()
 
-    doutora_2 "(chamada) E você, [player_name]? Já colou num chat desses uma coisa que não devia?"
+    doutora_2 "(chamada) E você? Já colou num chat desses uma coisa que não devia?"
     menu (tipo="conversa"):
         "A Dra. Nathalia espera a sua resposta."
         "Já. Só fui pensar nisso depois":
             doutora_2 "(chamada) Então não fui só eu. Não conserta nada, mas é um alívio, viu?"
         "Ainda não, mas podia ter sido eu":
-            doutora_2 "(chamada) Podia mesmo. Eram onze da noite, eu estava cansada, e a página estava ali, aberta."
+            doutora_2 "(chamada) Podia mesmo. Eram onze da noite, eu tava cansada, e a página tava ali, aberta."
 
     developer_ai "Bora testar com uma ficha inventada? Assim a gente vê onde dá errado sem expor ninguém."
     hide doutora_2
@@ -77,11 +77,11 @@ label scene_17b_resumos_ia:
     show developer_coding neutral at sa_lugar(right_zoom)
     with fade
     $ cam25_foco(0.40, 0.36, 1.10, t=2.4)
-    developer_ai "Entrou na lista de pedidos futuros. Não muda a entrega deste mês, mas agora está escrito."
-    developer_coding "E dá para testar. Foi o que eu pedi."
+    developer_ai "Entrou na lista de pedidos futuros. Não muda a entrega desse mês, mas agora tá escrito."
+    developer_coding "E dá pra testar. Foi o que eu pedi."
     $ im_registrar_extra("saude_extra_fonte")
     show developer_ai thinking at sa_lugar(left_zoom)
-    developer_ai "Na próxima vez que eu recomendar uma ferramenta, vou começar por onde o texto vai parar. Me cobra, tá?"
+    developer_ai "Na próxima vez que eu recomendar uma ferramenta, eu começo contando pra onde o texto vai. Me cobra, tá?"
     $ cam25_sai()
     call mensagem_recebida_entrada("doutora_2") from _sa_17b_mensagem
     show doutora_2 portrait at retrato_remoto
@@ -106,12 +106,12 @@ label scene_17b_teste_contado:
     show developer_coding thinking at sa_lugar(right_zoom)
     with corte_de_plano
     $ cam25_foco(0.62, 0.34, 1.12, t=2.0)
-    developer_coding "Tapei o nome da ficha. Sobraram a idade, o trabalho, o bairro e o dia do grupo. Só um senhor do grupo combina com tudo isso."
+    developer_coding "Eu tapei o nome da ficha. Sobraram a idade, o trabalho, o bairro e o dia do grupo, e só um senhor do grupo combina com tudo isso."
     show developer_ai mesa serious at sa_lugar(left_zoom)
-    developer_ai "E, se eu tapar a alergia também, a IA volta a sugerir o adesivo. Ela não tem como saber."
+    developer_ai "E se eu tapar a alergia também, a IA volta a sugerir o adesivo. Ela não tem como saber."
     "{i}Vocês levam a ficha para um ambiente de teste do Instituto, onde só a equipe do cuidado entra. Lá ela pode ficar inteira.{/i}"
     show developer_coding neutral at sa_lugar(right_zoom)
-    developer_coding "Agora o texto. Conferi frase por frase na anotação: duas batem, uma diz o contrário e uma não está escrita em lugar nenhum."
+    developer_coding "Agora o texto. Eu conferi frase por frase na anotação: duas batem, uma diz o contrário e uma não tá escrita em lugar nenhum."
     $ cam25_sai()
     return
 
@@ -124,7 +124,7 @@ label scene_17b_antes_de_escolher:
     show developer_coding neutral at sa_lugar(right_zoom)
     with corte_de_plano
     $ cam25_foco(0.38, 0.36, 1.10, t=2.2)
-    developer_ai "Eu ia abrir uma discussão sobre qual é a melhor. ChatGPT, Claude, Gemini, um modelo aberto rodando aqui dentro... Só que eu estava começando pela pergunta errada."
+    developer_ai "Eu ia abrir uma discussão sobre qual é a melhor. ChatGPT, Claude, Gemini, um modelo aberto rodando aqui dentro... Só que eu tava começando pela pergunta errada."
     $ cam25_sai()
     window hide
     call screen ia_antes_de_escolher
@@ -140,15 +140,15 @@ label scene_17b_hoje:
     show doutora_2 portrait at retrato_remoto
     with dissolve
     "{i}A Dra. Nathalia continua na chamada.{/i}"
-    doutora_2 "(chamada) Tá, e hoje? Eu tenho grupo às cinco."
+    doutora_2 "(chamada) Tá, e hoje? Eu tenho o grupo de segunda, às cinco."
 
     menu (tipo="trabalho", questao="sa_ia_ok_hoje"):
-        developer_ai "E aí, [player_name]? O que você diz para ela fazer hoje?"
+        developer_ai "E aí, o que você diz pra ela fazer hoje?"
         "Continuar usando, mas tirando o nome dos pacientes antes de colar.":
             $ decisao("sa_ia_ok_hoje", False)
             show developer_coding thinking at sa_lugar(right_zoom)
             $ cam25_foco(0.66, 0.34, 1.14, t=1.8)
-            developer_coding "Idade, bairro, trabalho, grupo de quarta. A gente acabou de fazer isso com a ficha inventada, e sobrou uma pessoa só. Com as de verdade é igual."
+            developer_coding "Idade, bairro, trabalho, grupo de quarta. A gente acabou de fazer isso com a ficha inventada, e sobrou uma pessoa só. Com as de verdade vai ser igual."
             $ cam25_sai()
         "Parar por enquanto, avisar a encarregada de dados e pedir um ambiente aprovado." (ajuda=True, orientacao=_("Dado de saúde já saiu do Instituto. Quem cuida dos dados precisa saber o que foi enviado para decidir o próximo passo. E a médica precisa de um caminho para pedir a ferramenta do jeito certo, não só de um “não pode”.")):
             $ sa_ia_ok_hoje = True
@@ -157,21 +157,21 @@ label scene_17b_hoje:
             $ decisao("sa_ia_ok_hoje", False)
             show developer_ai mesa concentrated at sa_lugar(left_zoom)
             $ cam25_foco(0.38, 0.34, 1.14, t=1.8)
-            developer_ai "Dá vontade, e o texto deixaria de sair. Mas quem cuida dessa máquina na semana que vem? Quem pode entrar nela?"
-            developer_ai "E o adesivo continuaria errado. Rodar aqui dentro não faz a resposta ficar certa."
+            developer_ai "Dá vontade, porque o texto não ia mais sair de lá. Mas quem cuida dessa máquina na semana que vem? E quem pode entrar nela?"
+            developer_ai "E o adesivo ia continuar errado. Rodar aqui dentro não faz a resposta ficar certa."
             $ cam25_sai()
 
     if not sa_ia_ok_hoje:
         show developer_ai mesa serious at sa_lugar(left_zoom)
-        developer_ai "Falta uma coisa que nenhuma ferramenta resolve. Catorze anotações já saíram daqui. Quem precisa saber disso?"
+        developer_ai "Falta uma coisa que nenhuma ferramenta resolve. Catorze anotações já saíram do Instituto. Quem precisa saber disso?"
         menu (tipo="trabalho", questao="sa_ia_ok_hoje"):
             "O que você responde a Lucas?"
             "Parar, contar à encarregada de dados o que já foi enviado e pedir à direção um ambiente aprovado." (ajuda=True, orientacao=_("Dado de saúde já saiu do Instituto. Quem cuida dos dados precisa saber o que foi enviado para decidir o próximo passo. E a médica precisa de um caminho para pedir a ferramenta do jeito certo, não só de um “não pode”.")):
                 $ sa_ia_ok_hoje = True
 
-    doutora_2 "(chamada) Eu tenho a lista do que mandei, com a hora. Passo para ela agora. E peço a ferramenta à direção, por escrito, porque eu quero usar, viu?"
+    doutora_2 "(chamada) Eu tenho a lista do que mandei, com a hora, passo pra ela agora. E vou pedir a ferramenta pra direção, por escrito, porque eu quero usar, viu?"
     show developer_ai mesa positive at sa_lugar(left_zoom)
-    developer_ai "E tem que querer mesmo. Uma noite inteira de resumo é muita coisa. Eu ajudo você a escrever o pedido."
+    developer_ai "E tem que querer mesmo! Uma noite inteira de resumo é muita coisa. Eu te ajudo a escrever o pedido."
     return
 
 
@@ -179,18 +179,18 @@ label scene_17b_hoje:
 label scene_17b_requisito:
     show developer_coding serious at sa_lugar(right_zoom)
     $ cam25_foco(0.66, 0.34, 1.12, t=2.0)
-    developer_coding "Agora a minha parte. \"O sistema sugere um resumo.\" O que eu testo aí?"
+    developer_coding "Agora a minha parte. \"O sistema sugere um resumo.\" O que é que eu testo aí?"
     $ cam25_sai()
 
     menu (tipo="trabalho", questao="sa_ia_ok_requisito"):
-        developer_coding "Escreve comigo, [player_name]. O que precisa estar no pedido?"
+        developer_coding "Escreve comigo. O que precisa ter no pedido?"
         "Mostrar em cima do texto o aviso \"gerado por IA, pode conter erros\".":
             $ decisao("sa_ia_ok_requisito", False)
-            doutora_2 "(chamada) Eu já sei que pode ter erro. O que eu não sei é onde ele está. Com esse aviso eu teria lido do mesmo jeito, cansada."
+            doutora_2 "(chamada) Que pode ter erro eu já sei. O que eu não sei é onde ele tá. Com esse aviso eu ia ler do mesmo jeito, cansada."
         "Exigir que 95%% dos resumos estejam certos.":
             $ decisao("sa_ia_ok_requisito", False)
             show developer_coding thinking at sa_lugar(right_zoom)
-            developer_coding "95%% de quê? Se eu contar por frase, trocar uma vírgula pesa igual a trocar um remédio. E quem confere os outros cinco?"
+            developer_coding "95%% de quê? Se eu conto por frase, trocar uma vírgula pesa igual a trocar um remédio. E os outros cinco, quem confere?"
         "O resumo é rascunho. Ao lado de cada frase, mostrar o trecho de onde ela saiu ou avisar se faltar. Só entra no prontuário com a assinatura da médica." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Frase sem trecho da anotação aparece marcada, e rascunho sem assinatura não entra no prontuário: as duas coisas podem ser testadas, e fica claro quem responde pelo texto.")):
             $ sa_ia_ok_requisito = True
             $ decisao("sa_ia_ok_requisito", True)
@@ -205,8 +205,8 @@ label scene_17b_requisito:
 
     show developer_coding neutral at sa_lugar(right_zoom)
     $ cam25_foco(0.66, 0.34, 1.12, t=2.0)
-    developer_coding "Dois testes. Frase sem origem aparece marcada. Rascunho sem assinatura não entra no prontuário. Esses eu sei escrever."
-    doutora_2 "(chamada) E o paciente precisa saber antes que eu uso isso, tá? Se ele não quiser, eu escrevo à mão."
+    developer_coding "São dois testes. Frase sem origem aparece marcada, e rascunho sem assinatura não entra no prontuário. Esses eu sei escrever."
+    doutora_2 "(chamada) E o paciente precisa saber antes que eu uso isso, tá? Se ele não quiser, eu escrevo na mão."
     show developer_ai mesa concentrated at sa_lugar(left_zoom)
     developer_ai "Anotei junto. No prontuário vai aparecer quando a IA ajudou e quem assinou."
     hide doutora_2

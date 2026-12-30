@@ -24,11 +24,18 @@ init python:
         store.game_hour = (total // 60) % 24
         store.game_minute = total % 60
 
+    # A história se passa em janeiro e fevereiro, no Rio: escurece perto das 19h.
+    # Nas cenas com hora marcada, o fundo de noite entra a partir das 19h05.
     def time_period(hour=None):
         h = store.game_hour if hour is None else hour
-        if h < 6 or h >= 18:
+        if h < 6 or h >= 19:
             return "noite"
         return "manha" if h < 12 else "tarde"
+
+    def sol_baixo(minutos=None):
+        """Fim de tarde com o sol perto do horizonte (minutos do dia; None é agora)."""
+        m = store.game_hour * 60 + store.game_minute if minutos is None else minutos % (24 * 60)
+        return 17 * 60 + 30 <= m < 19 * 60
 
     def time_at_least(hour, minute=0):
         # Uma retomada narrativa pode pular o resto do expediente, sem

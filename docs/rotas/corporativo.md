@@ -16,6 +16,12 @@ A vaga escolhida na abertura liga `chosen_job="corporativo"` e chama a cadeia [r
 
 Os distratores produzem feedback e revisão orientada. A memória da primeira tentativa é preservada, sem transformar revisão assistida em acerto inicial. Almoços, comemorações e conversas têm consequências sociais próprias. Joice e os favores são opcionais e comuns às três campanhas.
 
+## Rotina das 72 h
+
+A `TRG_FECHA_SENHA_72H` roda de hora em hora, na hora cheia, e fecha os chamados de senha sem resposta. A data que ela grava como fechamento é o momento em que as 72 h se completaram, e não a hora em que rodou. Por isso os fechamentos têm 72 horas exatas na semana 2, há linhas dela à 1h e às 2h na janela da semana 8, e uma carga longa encontra linhas novas no meio do caminho. A data sai sempre no fuso de Brasília: nas filiais do Norte, o relatório mostra 73 horas. Até o teste da semana 6, isso é só desconfiança da equipe.
+
+Os dois scripts de reversão da carga foram escritos por Jorge para o ensaio da semana 5.
+
 ## Entrega e desfecho
 
 A oficina demonstra resolução de chamado, RN-07 e três recusas de perfil na amostra do Compasso. Ela verifica os estados e a preservação do histórico, não toda a produção do SGC. Proximidade da equipe exige soma de amizade ≥15; a homenagem a Jorge mantém memória social própria.

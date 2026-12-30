@@ -9,14 +9,14 @@ translate english scene_8_cafe_informal_138751be:
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:15
 translate english scene_8_cafe_informal_229ea684:
 
-    # developer_coding "Ei, [player_name], vem sentar com a gente! Precisamos de um intervalo para recarregar as ideias."
-    developer_coding "Ei, [player_name], vem sentar com a gente! Precisamos de um intervalo para recarregar as ideias."
+    # developer_coding "Ei, vem sentar com a gente! A cabeça já não tá rendendo, é hora de parar um pouco."
+    developer_coding "Ei, vem sentar com a gente! A cabeça já não tá rendendo, é hora de parar um pouco."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:16
 translate english scene_8_cafe_informal_83f759d2:
 
-    # developer_test "E quem sabe a gente não aproveita para falar de bugs e de memes também?"
-    developer_test "E quem sabe a gente não aproveita para falar de bugs e de memes também?"
+    # developer_test "E aproveitar pra falar de bug e de meme, né?"
+    developer_test "E aproveitar pra falar de bug e de meme, né?"
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:18
 translate english scene_8_cafe_informal_ea979bc7:
@@ -27,56 +27,56 @@ translate english scene_8_cafe_informal_ea979bc7:
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:25
 translate english scene_8_cafe_informal_449cebc9:
 
-    # developer_coding "Já trabalhei em projetos grandes, e te digo: cada time é único. O segredo é sempre aprender com os erros dos outros (e com os nossos, claro)."
-    developer_coding "Já trabalhei em projetos grandes, e te digo: cada time é único. O segredo é sempre aprender com os erros dos outros (e com os nossos, claro)."
+    # developer_coding "Já trabalhei em projeto grande, e cada time é de um jeito. O que dá pra fazer é aprender com o erro dos outros. E com os nossos, claro."
+    developer_coding "Já trabalhei em projeto grande, e cada time é de um jeito. O que dá pra fazer é aprender com o erro dos outros. E com os nossos, claro."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:27
 translate english scene_8_cafe_informal_a980f3c7:
 
-    # developer_test "Eu entrei nesse mundo porque adorava resolver problemas desde pequeno. Hoje, cada bug é um desafio divertido pra mim."
-    developer_test "Eu entrei nesse mundo porque adorava resolver problemas desde pequeno. Hoje, cada bug é um desafio divertido pra mim."
+    # developer_test "Eu entrei nessa porque desde pequeno eu adorava resolver problema. Até hoje, bug pra mim é diversão!"
+    developer_test "Eu entrei nessa porque desde pequeno eu adorava resolver problema. Até hoje, bug pra mim é diversão!"
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:31
 translate english scene_8_cafe_informal_f566d03e:
 
-    # developer_test "Já viu aquele novo framework de testes automatizados? Fiquei viciado, deixa o deploy muito mais seguro."
-    developer_test "Já viu aquele novo framework de testes automatizados? Fiquei viciado, deixa o deploy muito mais seguro."
+    # developer_test "Já viu aquele framework novo de teste automatizado? Viciei! O deploy fica muito mais seguro."
+    developer_test "Já viu aquele framework novo de teste automatizado? Viciei! O deploy fica muito mais seguro."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:33
 translate english scene_8_cafe_informal_b07a9850:
 
-    # developer_coding "Sou um pouco cético com novidades... mas admito que tecnologia bem escolhida faz diferença no longo prazo."
-    developer_coding "Sou um pouco cético com novidades... mas admito que tecnologia bem escolhida faz diferença no longo prazo."
+    # developer_coding "Eu desconfio um pouco de novidade... Mas admito: quando a escolha é boa, lá na frente faz diferença."
+    developer_coding "Eu desconfio um pouco de novidade... Mas admito: quando a escolha é boa, lá na frente faz diferença."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:38
 translate english scene_8_cafe_informal_42b8c4eb:
 
-    # developer_coding "Gosto de cozinhar para relaxar, acredita? Nada como um bom risoto depois de um dia de deploy tenso."
-    developer_coding "Gosto de cozinhar para relaxar, acredita? Nada como um bom risoto depois de um dia de deploy tenso."
+    # developer_coding "Eu gosto de cozinhar, acredita? Depois de um dia de deploy tenso, não tem nada melhor que um risoto."
+    developer_coding "Eu gosto de cozinhar, acredita? Depois de um dia de deploy tenso, não tem nada melhor que um risoto."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:40
 translate english scene_8_cafe_informal_e6711942:
 
-    # developer_test "Eu corro todo dia, inclusive para pensar melhor nos problemas. Esporte limpa a mente!"
-    developer_test "Eu corro todo dia, inclusive para pensar melhor nos problemas. Esporte limpa a mente!"
+    # developer_test "Eu corro todo dia. Às vezes eu travo num problema, saio pra correr e volto com a resposta!"
+    developer_test "Eu corro todo dia. Às vezes eu travo num problema, saio pra correr e volto com a resposta!"
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:44
 translate english scene_8_cafe_informal_807143c1:
 
-    # developer_coding "Organização é tudo! Uso checklist até para lembrar de tomar café. E sempre tento fechar o que comecei antes de abrir coisa nova."
-    developer_coding "Organização é tudo! Uso checklist até para lembrar de tomar café. E sempre tento fechar o que comecei antes de abrir coisa nova."
+    # developer_coding "Checklist. Eu tenho checklist até pra lembrar de tomar café. E tento fechar o que comecei antes de abrir coisa nova."
+    developer_coding "Checklist. Eu tenho checklist até pra lembrar de tomar café. E tento fechar o que comecei antes de abrir coisa nova."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:46
 translate english scene_8_cafe_informal_eecaa9f7:
 
-    # developer_test "Eu faço mini-metas diárias, tipo: hoje resolvo pelo menos um bug cabeludo!"
-    developer_test "Eu faço mini-metas diárias, tipo: hoje resolvo pelo menos um bug cabeludo!"
+    # developer_test "Eu ponho umas metas pequenas no dia, tipo: hoje eu resolvo pelo menos um bug cabeludo!"
+    developer_test "Eu ponho umas metas pequenas no dia, tipo: hoje eu resolvo pelo menos um bug cabeludo!"
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:52
 translate english scene_8_cafe_informal_2a78faad:
 
-    # developer_coding "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!"
-    developer_coding "O importante é rir dos perrengues e aprender. E nunca, jamais, deployar na sexta-feira à noite!"
+    # developer_coding "Depois a gente ri. Mas deploy na sexta à noite, nunca. Nunca!"
+    developer_coding "Depois a gente ri. Mas deploy na sexta à noite, nunca. Nunca!"
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:56
 translate english scene_8_cafe_informal_b9f6cd68:
@@ -87,8 +87,8 @@ translate english scene_8_cafe_informal_b9f6cd68:
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:60
 translate english scene_8_cafe_informal_5b3bcb7f:
 
-    # developer_test "Aliás, [player_name], você prefere revisar seu código por conta própria ou já passar pra outra pessoa dar uma olhada?"
-    developer_test "Aliás, [player_name], você prefere revisar seu código por conta própria ou já passar pra outra pessoa dar uma olhada?"
+    # developer_test "Aliás, você prefere revisar seu código por conta própria ou já passa pra outra pessoa dar uma olhada?"
+    developer_test "Aliás, você prefere revisar seu código por conta própria ou já passa pra outra pessoa dar uma olhada?"
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:67
 translate english scene_8_cafe_informal_16055d33:
@@ -105,8 +105,8 @@ translate english scene_8_cafe_informal_7cded985:
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:76
 translate english scene_8_cafe_informal_f73959c0:
 
-    # developer_coding "É. Eu dou uma olhada primeiro. Depois peço pra alguém pegar do zero."
-    developer_coding "É. Eu dou uma olhada primeiro. Depois peço pra alguém pegar do zero."
+    # developer_coding "É. Eu dou uma olhada primeiro, depois peço pra alguém pegar do zero."
+    developer_coding "É. Eu dou uma olhada primeiro, depois peço pra alguém pegar do zero."
 
 # game/story/act2_levantamento/scene_8_cafe_informal.rpy:83
 translate english scene_8_cafe_informal_1556c718:

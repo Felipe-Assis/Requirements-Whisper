@@ -22,7 +22,7 @@ STORIES = (
 
 def label_block(source, name):
     start = re.search(r'^label ' + re.escape(name) + r'(?:\(|:)', source, re.M).start()
-    end = re.search(r'^(?:label [^.]|screen |style )', source[start + 1:], re.M)
+    end = re.search(r'^(?:label (?!\.|' + re.escape(name) + r'_)|screen |style )', source[start + 1:], re.M)
     return source[start:start + 1 + end.start()] if end else source[start:]
 
 
@@ -71,9 +71,9 @@ class ActivityDirectionTests(unittest.TestCase):
             STORIES[0]: 'Vocês riem juntos',
             STORIES[1]: 'Como você reage ao processo de inspeção?',
             STORIES[2]: 'Depois do almoço',
-            STORIES[3]: 'Agora uma coisa diferente.',
-            STORIES[4]: 'E olha, ninguém acerta tudo de primeira.',
-            STORIES[5]: 'Último, e esse é bônus.',
+            STORIES[3]: 'E agora uma coisa diferente',
+            STORIES[4]: 'E ninguém acerta tudo de primeira.',
+            STORIES[5]: 'O último é bônus.',
         }
         for filename, dialogue in boundaries.items():
             source = (ROOT / 'game/story' / (filename + '.rpy')).read_text(encoding='utf-8')
