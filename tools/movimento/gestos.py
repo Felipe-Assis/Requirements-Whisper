@@ -6,7 +6,6 @@ import os
 import cv2
 import numpy as np
 
-from atras import copia_vizinho
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SAIDA = os.path.join(RAIZ, "game/images/movimento")
@@ -24,6 +23,52 @@ def poligono(forma, pontos, borda=0):
 
 def grava(nome, imagem, qualidade=92):
     cv2.imwrite(os.path.join(SAIDA, "gesto_%s.webp" % nome), imagem, [cv2.IMWRITE_WEBP_QUALITY, qualidade])
+
+
+def copia_faixas(fundo, a, falta, fora, faixas):
+    """Cada faixa (de, até, jeito) cobre o buraco de lado a lado. O jeito diz o que há ali:
+    "espelho": as duas bordas espelhadas, com passagem perto da esquerda (a serra);
+    "risco": só linhas deitadas, levadas de uma borda à outra com a inclinação delas (água ao longe, ciclovia);
+    número: cópia do lado que melhor emenda nas duas bordas, com a fonte tantas linhas abaixo.
+    A cor da borda corrige a da cópia, porque o sol clareia a esquerda."""
+    borda = lambda v: cv2.GaussianBlur(v.mean(1, keepdims=True).astype(np.float32).reshape(-1, 1, 3), (1, 0), sigmaX=0.01, sigmaY=5)
+    for de, ate, jeito in faixas:
+        xs = np.nonzero(falta[de:ate].any(0))[0]
+        x0, x1, n = xs[0], xs[-1] + 1, 8
+        largo, t = x1 - x0, np.linspace(0, 1, x1 - x0)[None, :, None]
+        if jeito == "espelho":
+            t = np.clip((t - .15) * 4 + .5, 0, 1)
+            nova = a[de:ate, x0 - largo:x0][:, ::-1] * (1 - t) + a[de:ate, x1:x1 + largo][:, ::-1] * t
+        elif jeito == "risco":
+            esq, dire = (a[de - 8:ate + 8, x:x + 6].mean(1) for x in (x0 - 6, x1))
+            y = np.arange(ate - de) + 8
+            desce = min(range(-6, 7), key=lambda d: np.abs(esq[y + d] - dire[y]).mean())
+            coluna = lambda c, onde: np.stack([np.interp(onde, np.arange(len(c)), c[:, q]) for q in range(3)], 1)
+            nova = np.stack([coluna(esq, y + desce * k) * (1 - k) + coluna(dire, y - desce * (1 - k)) * k for k in t.ravel()], 1)
+        else:
+            melhor = (np.inf,)
+            for dy in range(jeito - 4, jeito + 5):
+                for x in range(n, a.shape[1] - largo - n):
+                    if abs(x - x0) < largo + n or fora[de + dy:ate + dy, x - n:x + largo + n].any():
+                        continue
+                    peca = a[de + dy:ate + dy, x - n:x + largo + n]
+                    esq, dire = a[de:ate, x0 - n:x0] - peca[:, :n], a[de:ate, x1:x1 + n] - peca[:, -n:]
+                    # O que a correção de cor não resolve é o desenho que não emenda.
+                    erro = sum(np.abs(d - d.mean((0, 1))).mean() for d in (esq, dire)) + abs(dy - jeito) * .2
+                    if erro < melhor[0]:
+                        melhor = erro, peca[:, n:-n], esq, dire
+            _erro, peca, esq, dire = melhor
+            nova = peca + borda(esq) * (1 - t) + borda(dire) * t
+        if jeito in ("espelho", "risco"):
+            # Entra aos poucos no que já está pronto em cima.
+            k = np.clip(np.arange(ate - de) / (10 if jeito == "espelho" else 4), 0, 1)[:, None, None]
+            nova = fundo[de - 1:de, x0:x1] * (1 - k) + nova * k
+        fundo[de:ate, x0:x1] = nova
+    # As bordas do buraco e as emendas entre faixas ficam sem corte.
+    # Só dos lados: em cima e embaixo a máscara continua.
+    de, ate = faixas[0][0], faixas[-1][1]
+    k = cv2.GaussianBlur(cv2.dilate(falta[de:ate].astype(np.float32), np.ones((1, 5))), (0, 0), 2, borderType=cv2.BORDER_REPLICATE)[..., None]
+    fundo[de:ate] = a[de:ate] * (1 - k) + fundo[de:ate] * k
 
 
 def onibus_tarde():
@@ -51,14 +96,13 @@ def onibus_tarde():
     ceu /= np.maximum(vale, 1e-3)[..., None]
     k = np.clip(perto * 1.3, 0, 1)[..., None]
     fundo[:alto] = (a * (1 - k) + ceu * k)[:alto]
-    # Atrás do tronco entra a orla ao lado, copiada na mesma altura. De gente e do outro tronco não se copia.
+    # Atrás do tronco entra a orla ao lado, uma faixa por altura. De gente e do outro tronco não se copia.
     baixo = (cv2.dilate(tronco, np.ones((1, 5), np.uint8)) > 0).astype(np.float32)
     baixo[:alto] = baixo[748:] = 0
-    fora = [[(88, 500), (156, 500), (156, 632), (88, 632)], [(200, 488), (350, 488), (350, 720), (200, 720)],
-            [(370, 488), (460, 488), (460, 652), (370, 652)], [(596, 380), (640, 380), (640, 760), (596, 760)], [(430, 400), (640, 400), (640, 514), (430, 514)]]
-    fora = np.maximum.reduce([poligono(a.shape, f) for f in fora] + [255 - vidro])
-    faixa = np.s_[alto - 12:760]
-    fundo[faixa] = np.where(baixo[faixa][..., None] > 0, copia_vizinho(a[faixa], baixo[faixa] * 255, fora[faixa], lado=520), fundo[faixa])
+    gente = [[(88, 500), (146, 500), (146, 632), (88, 632)], [(205, 488), (350, 488), (350, 720), (205, 720)],
+             [(370, 488), (460, 488), (460, 652), (370, 652)], [(590, 380), (640, 380), (640, 760), (590, 760)], [(430, 400), (640, 400), (640, 498), (430, 498)]]
+    copia_faixas(fundo, a, baixo > 0, np.maximum.reduce([poligono(a.shape, f) for f in gente] + [255 - vidro]) > 0,
+        ((alto, 498, "espelho"), (498, 511, "risco"), (511, 541, 32), (541, 584, 0), (584, 609, 0), (609, 688, 0), (688, 748, "risco")))
     # Parada, a camada refaz a ilustração: onde o céu refeito difere da arte, ela cobre a diferença.
     alfa[:alto] = np.maximum(alfa, np.clip(np.abs(a - fundo).max(2) / 45, 0, 1))[:alto]
     alfa[alto:] = (cv2.GaussianBlur(cv2.erode(baixo, np.ones((1, 7))), (0, 0), 2))[alto:]
