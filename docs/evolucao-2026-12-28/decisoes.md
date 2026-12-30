@@ -137,7 +137,7 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 |---|---|---|---|
 | D00 | Doze defeitos, D1 a D12 | aprovado, R2 e R3 | Lista em [propostas.md](propostas.md#defeitos-encontrados-não-são-propostas). D3 precisa ser visto numa partida antes. D7 está resolvido em parte. D4 anda com T04. D12 refaz o desenho com o verde e os ícones do GranaGo. |
 | D13 | Personagens que não encaixam na cena | pedido em 29/12, jogando | Na conta da sopa, o Guto aparece com o braço e a camisa cortados e a cadeira por cima da mesa. Consertar e procurar os outros casos nas três rotas. |
-| D14 | Fonte padrão do jogo | em estudo, espera voto | Rever a DejaVu Sans usada em falas e telas. Página com telas reais, opinião das personas e quatro conjuntos. Só entra depois do voto. |
+| D14 | Fonte padrão do jogo | estudo pronto, espera voto | Rever a DejaVu Sans usada em falas e telas. Página com telas reais, opinião das personas e quatro conjuntos. Só entra depois do voto. |
 | E01 | Versão leve e versão completa | aprovado, R4 ("Depois" na R3) | As duas saem dos mesmos originais. Leve no navegador, completa para baixar. **As duas têm voz:** a leve baixa cada fala quando precisa, a completa traz todas. |
 | E02 | Créditos com a origem de arte e voz | aprovado, R4 | Ver G11. O mesmo texto serve para a loja. |
 | E03 | Guias dos agentes | **feito**, R4 | `e6694f3d`. |

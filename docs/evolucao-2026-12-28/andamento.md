@@ -28,7 +28,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C04 | Mensagens que chegam sozinhas | Pendente | 2C |
 | C05 | Mapa em tela cheia no celular | Sendo feito | 2A |
 | C06 | GranaGo no seu celular, com o Rafa | Pendente | 3A |
-| C07 | Aplicativo da empresa que evolui | Sendo feito | quatro fases definidas; telas na 1D e 2D |
+| C07 | Aplicativo da empresa que evolui | Em revisão | aplicativos prontos na 2D (`0afcb0d7`), Astra revisa; falta a história chamar cada um |
 | C08 | O aplicativo da outra rota | Pendente | 3E |
 | C09 | Outros aplicativos da história | Sendo feito | tabela de quando aparecem; telas na 2E |
 | C10 | Notebook como mesa | Sendo feito | 2B |
@@ -57,7 +57,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P03 | Objetos pequenos na aproximação | Sendo feito | prontos em onze cenas; entram junto com os textos da 1C |
 | P05 | Emotes sem rosto | Aprovado pelo dono, falta juntar | 21 sinais com gesto e lugar próprios (`4f697312`); código em revisão; aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |
-| D14 | Fonte padrão do jogo | Em estudo | página para o dono votar |
+| D14 | Fonte padrão do jogo | Espera voto do dono | página [letra-do-jogo.html](letra-do-jogo.html) pronta; A e B empataram, recomendação A |
 
 ## História e falas
 

@@ -132,3 +132,14 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - **Sinais:** 77 das 92 falas do mapa mudaram. A lista atual está em `provas/1c/emotes-do-mapa.tsv`; usar com `aplicar.py --textos-1c`.
 - **Tradução:** `provas/1c/textos-para-traducao.tsv` e `ids-sem-ingles.tsv` (494 blocos do inglês são cópia do português e já eram assim).
 - **Folhas da prova à noite** ficam mais laranja que o livro ao lado. Ver na conferência final.
+
+## Anotado em 30/12, 16:00
+
+- [ ] **Fonte (D14), resultado às cegas.** Seis personas simuladas: A 12, B 13, C 18, hoje 23, D 24 (soma das posições, menor é melhor). O Astra, também às cegas: B, A, D, C, hoje. Espera o voto do dono.
+- [ ] **2E:** o estilo `app_t` está preso à `DejaVuSans.ttf`; usar `gui.interface_text_font`, para a troca da fonte valer lá também.
+- [ ] **2D para 2B:** o ícone do SGC no notebook abre `app_sgc`. A moldura `7ea0c61b` já está na 2D como `fbde76d8`.
+- [ ] **2D para 3A:** `rw_app_apresentar("copia_rafa", "startup", 6)` quando a cópia do Rafa for instalada.
+- [ ] **2D para 3C:** `rw_app_apresentar("implantacao_compasso", "corporativo", 8)`.
+- [ ] **2D para 2C e onda 3:** chamar os eventos `chegada_*` nas cenas em que cada aplicativo aparece; hoje a história ainda não chama.
+- [ ] **2D, tradução:** 252 textos em `relatorios/2d/textos.md` da pasta de trabalho.
+- [ ] **2D na versão conjunta:** repetir `evo_produtos` e `evo_celular` depois da 2A e da 2B.
