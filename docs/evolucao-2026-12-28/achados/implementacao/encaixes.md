@@ -114,3 +114,13 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
 - [ ] Vozes: gravação parada a pedido dele. Faltam p4 em parte, p5, p6, pj e refazer jo2, jo4 e tn4. Só retomar se ele pedir.
 - [ ] Página da rodada 11, que depende das vozes.
+
+## Anotado em 30/12, 15:00
+
+- **Nome alegre com imagem pensativa.** `developer_management positive` e `enthusiastic` e `developer_security enthusiastic` mostravam `thinking.png`. O Encaixe troca para as imagens `base_positive`, que já existem, usa a pose alegre em `scene_20` ("Parabéns, equipe!") e soma um teste. Conferir também `st_18:475` e `epilogue/desfecho.rpy:96` e `98`.
+- **Sinais (1F).** Os 21 desenhos, os gestos e a direção foram vistos e aprovados pela coordenação. Faltam: tamanho mínimo no plano aberto, `irritado` sempre no mesmo canto e `suspiro` ao lado do rosto. Depois, abrir a página para o dono.
+- **Bancadas (1D), `evo/1d` em `a5a921b8`,** em revisão. Na junção: em `game/data/audio_local.json` vale o lado da main; não aplicar de novo o papel do GranaGo (`e8832861`).
+- **1C depois da 1D:** `st_01_chegada.rpy:96` passa a usar `st_app_gastos_beta.png`; `st_09_historias.rpy:123` fala os gastos que a imagem mostra (dois almoços, livros e transporte); conferir as falas do SGC em `co_01:87`, `co_04:25` e `co_09:26`.
+- **2E:** trocar "Ideias da aula" por "Material de apoio" em `universidade.rpy:691` e `transferencia_reserva.rpy:136`.
+- **3A, 3B e 3C:** chamar `teste_animado` nas cenas e criar o segundo caso de cada rota. Antes disso, ensinar o autopiloto a responder a `teste_animado_tela`.
+- **1A e 1B:** somar `teste_animado_tela` e `co_limite_tela` a `RW_MOVIMENTO_TELAS`; `painel_principal` precisa de cor de texto para botão desligado; a etiqueta verde mostra emendas finas em algumas escalas.
