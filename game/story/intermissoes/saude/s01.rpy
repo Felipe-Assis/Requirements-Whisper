@@ -30,10 +30,10 @@ label im_saude_s1_estudar_sala_reunioes:
     "{i}Na sala de reuniões, [NOME_DEVELOPER_MANAGEMENT] abre o wiki da equipe no projetor.{/i}"
     $ cam25_sai(3.5)
     developer_management "Quer saber por onde começar? Começa por aqui, pela página 'Glossário'."
-    "{i}A página tem três termos: 'sprint', 'deploy' e 'homologação'. A última edição foi há dois anos.{/i}"
+    "{i}A página tem três termos: '{termo=sprint:developer_management}sprint{/termo}', 'deploy' e '{termo=homologacao:developer_management}homologação{/termo}'. A última edição foi há dois anos.{/i}"
     show developer_management serious
     developer_management "Pois é, ninguém mexe nela. E toda semana tem alguém usando a mesma palavra com outro sentido."
-    "{i}Você abre o plano do projeto ao lado e marca as palavras que ainda não sabe explicar: carga tabágica, escala HAD, retorno, histórico de saúde.{/i}"
+    "{i}Você abre o plano do projeto ao lado e marca as palavras que ainda não sabe explicar: {termo=carga_tabagica:developer_management}carga tabágica{/termo}, escala HAD, retorno, histórico de saúde.{/i}"
     developer_management "Carga tabágica é a conta que as médicas fazem: maços por dia vezes anos fumando. Vinte cigarros por dia, durante dez anos, dá dez maços-ano."
     developer_management "E 'retorno', pra elas, é a consulta de acompanhamento. Pro [NOME_DEVELOPER_CODING], já foi o valor que uma função devolve. Imagina a confusão numa reunião!"
     "{i}Você escreve cada termo com uma frase curta e um exemplo. Onde não tem certeza, deixa a pergunta anotada para a entrevista.{/i}"

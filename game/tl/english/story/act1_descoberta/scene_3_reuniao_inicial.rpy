@@ -147,8 +147,8 @@ translate english scene_3_reuniao_inicial_d6df8bcf:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:77
 translate english scene_3_reuniao_inicial_d9ba0992:
 
-    # developer_ai "Falando nisso, alguém aqui já mexeu com deploy automatizado? Eu queria testar umas integrações de CI/CD, tipo Jenkins ou GitLab CI, igual tá no plano do projeto."
-    developer_ai "Falando nisso, alguém aqui já mexeu com deploy automatizado? Eu queria testar umas integrações de CI/CD, tipo Jenkins ou GitLab CI, igual tá no plano do projeto."
+    # developer_ai "Falando nisso, alguém aqui já mexeu com {termo=deploy}deploy{/termo} automatizado? Eu queria testar umas integrações de {termo=ci}CI/CD{/termo}, tipo Jenkins ou GitLab CI, igual tá no plano do projeto."
+    developer_ai "Falando nisso, alguém aqui já mexeu com {termo=deploy}deploy{/termo} automatizado? Eu queria testar umas integrações de {termo=ci}CI/CD{/termo}, tipo Jenkins ou GitLab CI, igual tá no plano do projeto."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:87
 translate english scene_3_reuniao_inicial_1385015b:

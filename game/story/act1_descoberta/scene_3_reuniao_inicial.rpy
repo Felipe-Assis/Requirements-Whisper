@@ -104,7 +104,7 @@ label scene_3_reuniao_inicial:
     show developer_ai mesa concentrated at reuniao_longe
     show developer_coding mesa thinking at reuniao_perto
     with dissolve
-    developer_ai "Falando nisso, alguém aqui já mexeu com deploy automatizado? Eu queria testar umas integrações de CI/CD, tipo Jenkins ou GitLab CI, igual tá no plano do projeto." id scene_3_reuniao_inicial_d9ba0992
+    developer_ai "Falando nisso, alguém aqui já mexeu com {termo=deploy}deploy{/termo} automatizado? Eu queria testar umas integrações de {termo=ci}CI/CD{/termo}, tipo Jenkins ou GitLab CI, igual tá no plano do projeto." id scene_3_reuniao_inicial_d9ba0992
     developer_coding "Se for seguro e bem testado, tô dentro. Mas eu vou querer revisar cada linha desse pipeline." id scene_3_reuniao_inicial_1385015b
     hide developer_ai
     hide developer_coding
