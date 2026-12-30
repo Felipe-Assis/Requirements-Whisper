@@ -409,3 +409,5 @@ Em paralelo à implementação, e **com página HTML antes de aplicar**:
 - “Auditoria nos áudios e sons e VFX”, brainstorming e o que serve do `wyzowl/sfx-kit`, “pensando em como aumentar engajamento do jogador”.
 - Revisar os emotes: “evite emotes que já são uma face (pois a propria face do personagem deveria transmitir isso)”. Ficam exclamação, confusão, interrogação, reticências, nuvem, lâmpada e parecidos. Pode gerar iconografia nova com o Codex e o Astra.
 - “De resto, siga a implementação que já estava fazendo.”
+
+Sobre a placa “OFERTA” do bandejão, com captura: “às vezes fica torto e um retangulo branco destoa das demais coisas. […] Deve evoluir para algo melhor (ou até mesmo gerar uma imagem separada no codex e depois aplicar por cima). Voce decide”. Vale para todos os cartões e papéis postos por cima do cenário.

@@ -350,6 +350,7 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | 1A | a fazer | | | |
 | 1B | a fazer | | | |
 | 1C | ferramenta de H10 junto na main | `2381dae6` a `17627f4a` | revisão do Opus corrigida; 4.595 de 4.598 falas prontas; 17 testes; 12 lotes desfeitos byte a byte | aplicar os textos depois da 0B; 252 traduções a rever |
+| Letreiros | em andamento | | | placas, cartazes e papéis postos sobre o cenário, pedido do dono em 30/12; reserva `coworking_tela.rpy` antes da 1D |
 | 1D | a fazer | | | |
 | 2A | a fazer | | | |
 | 2B | a fazer | | | |
