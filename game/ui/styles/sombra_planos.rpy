@@ -1,7 +1,4 @@
 init python:
-    def sombra_solas(arquivo):
-        return SOMBRA_SOLAS.get(arquivo)
-
     renpy.register_shader("rw.sombra_piso", variables="""
         uniform sampler2D tex0;
         varying vec2 v_tex_coord;
@@ -17,7 +14,8 @@ init python:
         float projeta(vec2 p, vec4 pe, vec4 outro, vec2 raio, sampler2D pose) {
             // As duas solas partem de alturas próprias e se unem no quadril.
             float centro = (pe.x + outro.x) * .5;
-            float quadril = (pe.y + outro.y) * .5;
+            // Mesmo no passo mais largo, reserve espaço para unir as pernas aos poucos.
+            float quadril = max((pe.y + outro.y) * .5, max(pe.y, outro.y) - .14 * raio.y);
             float junta = clamp((p.y - pe.y - .30 * raio.y) / max(1., .22 * raio.y + quadril - pe.y), 0., 1.);
             float base = mix(pe.y, quadril, junta);
             float h = (p.y - base) / raio.y;
@@ -25,10 +23,14 @@ init python:
             if (h < -.04 || h > 1.06) return 0.;
             x += pe.w * clamp(4. * h, 0., 1.20) * (1. - smoothstep(0., 1., junta));
             x = centro + (x - centro) / (1. + .13 * h);
-            // Os dois recortes precisam alcançar a mesma linha no piso, mesmo com solas desniveladas.
-            if ((x - centro) * (pe.x - centro) < 0.) {
+            // Cada recorte cobre a linha comum e se apaga aos poucos do outro lado.
+            float borda = 1.;
+            float lado = sign(pe.x - centro);
+            if ((x - centro) * lado < 0.) {
                 float linha = centro + raio.x * (p.y - quadril) / raio.y;
-                if ((p.x - linha) * (pe.x - centro) < 0.) return 0.;
+                float distancia = min((centro - x) * lado, (linha - p.x) * lado * raio.y / length(raio));
+                borda = 1. - smoothstep(0., 6., distancia);
+                if (borda <= 0.) return 0.;
                 x = centro;
             }
             vec2 uv = vec2(x, base - h * 1500.) / vec2(1024., 1536.);
@@ -41,10 +43,10 @@ init python:
                     a += texture2D(pose, uv + r * d).a * exp(-.45 * dot(d,d));
                 }
             }
-            return a * .147 * (1. - .45 * smoothstep(.0, 1.06, h));
+            return a * borda * .147 * (1. - .45 * smoothstep(.0, 1.06, h));
         }
     """, fragment_300="""
-        vec2 p = v_tex_coord * vec2(2048., 380.) + vec2(-512., 1380.);
+        vec2 p = v_tex_coord * vec2(2048., 420.) + vec2(-512., 1340.);
         float a = max(projeta(p, u_pe_a, u_pe_b, u_raio, tex0),
                       projeta(p, u_pe_b, u_pe_a, u_raio, tex0));
         float contato = max(apoio(p, u_pe_a), apoio(p, u_pe_b));
@@ -68,7 +70,7 @@ init python:
     def sombra_projetar(arquivo, lugar, piso, solas):
         raio, cor, forca = piso
         desenho = Transform(arquivo, shader="rw.sombra_piso", mesh=True,
-            pos=(-512, 1380), xysize=(2048, 380), u_pe_a=solas[0], u_pe_b=solas[1],
+            pos=(-512, 1340), xysize=(2048, 420), u_pe_a=solas[0], u_pe_b=solas[1],
             u_raio=raio, u_piso=tuple(c / 255. for c in cor) + (forca,))
         # A mesma caixa de 1024 × 1536 e o mesmo movimento da pessoa.
         sombra = lugar(child=Fixed(desenho, xysize=(1024, 1536)))
@@ -89,7 +91,7 @@ init python:
                     continue
                 pos = getattr(getattr(lugar, "context", None), "context", {})
                 antigo = mancha and set(pos) == {"x", "y", "z"}
-                solas = sombra_solas(arquivo) if piso and isinstance(arquivo, str) else None
+                solas = SOMBRA_SOLAS.get(arquivo) if piso and isinstance(arquivo, str) else None
                 if solas:
                     z = pos.get("z")
                     if getattr(lugar, "atl", None) is chegada_a.atl:

@@ -9,6 +9,36 @@ from PIL import Image
 
 GAME = Path(__file__).resolve().parents[1] / "game"
 DESTINO = GAME / "data/sombra_solas.rpy"
+PASTAS = ("characters", "planos_g2/pessoas", "evolucao/figurinos", "evolucao/harmonizacao", "favores/personagens")
+
+# Na escala da arte, cada apoio traz x, y, raio horizontal e desvio da canela.
+# As variantes com a mesma base compartilham a medida quando só muda o rosto.
+VALERIA = ((508, 1508, 44, -9), (570, 1377, 32, -10))
+SERGIO = ((320, 1520, 74, 26), (628, 1499, 130, -39))
+SERGIO_RETORNO = ((312, 1521, 84, 25), (621, 1503, 138, -34))
+BENTO = ((337, 1511, 60, 41), (593, 1480, 111, -45))  # A guia chega abaixo dos pés.
+JOICE = ((387, 1520, 46, 0), (584, 1522, 43, 0))  # A barra do vestido cobre os tornozelos.
+MANUAIS = {
+    "characters/co_mentora/neutral.png": VALERIA,
+    "characters/co_mentora/serious.png": ((489, 1508, 44, -7), (556, 1431, 42, -11)),
+    "evolucao/figurinos/co_mentora_retorno.png": VALERIA,
+    "evolucao/figurinos/co_mentora_retorno_positive.png": VALERIA,
+    "evolucao/figurinos/co_mentora_retorno_thinking.png": VALERIA,
+    "evolucao/figurinos/co_solicitante_retorno.png": ((376, 1486, 111, 44), (683, 1509, 74, -59)),
+    "evolucao/figurinos/co_solicitante_retorno_positive.png": ((375, 1490, 112, 45), (683, 1510, 77, -59)),
+    "evolucao/figurinos/co_solicitante_retorno_thinking.png": ((375, 1488, 113, 47), (683, 1510, 76, -59)),
+    "characters/colega_optativa/neutral.png": ((398, 1444, 85, 28), (653, 1378, 49, -24)),
+    "characters/st_mobile/chegada.png": ((306, 1507, 64, 65), (740, 1438, 111, -95)),
+    # Na corrida só há um apoio. Os dois recortes usam o mesmo ponto no chão.
+    "characters/co_dev/corrida.png": ((233, 1463, 49, 0),) * 2,
+    "characters/developer_coding/corrida.png": ((229, 1485, 67, 0),) * 2,
+    "characters/st_ceo/corrida.png": ((151, 1472, 63, 0),) * 2,
+}
+for expressao in ("neutral", "positive", "thinking"):
+    MANUAIS[f"characters/sergio/{expressao}.png"] = SERGIO
+    MANUAIS[f"characters/sergio/retorno_{expressao}.png"] = SERGIO_RETORNO
+    MANUAIS[f"characters/bento/retorno_{expressao}.png"] = BENTO
+    MANUAIS[f"characters/joice/celebracao_{expressao}.png"] = JOICE
 
 
 def medir(pose):
@@ -48,22 +78,22 @@ def medir(pose):
         desvio = 0
         if perna and 32 < perna[2] - perna[0] < 175:
             desvio = esquerda + (perna[0] + perna[2]) / 2 - x
-        pes.append((x, y, (c - a) * .54, desvio))
+        pes.append((x, y, round((c - a) * .54, 1), desvio))
     return tuple(pes)
 
 
 def gerar():
     linhas = []
     resumo = hashlib.sha256()
-    for pasta in ("images/characters", "images/planos_g2/pessoas"):
-        for caminho in sorted((GAME / pasta).rglob("*"), key=lambda p: p.as_posix()):
+    for pasta in PASTAS:
+        for caminho in sorted((GAME / "images" / pasta).rglob("*"), key=lambda p: p.as_posix()):
             if caminho.suffix.lower() not in (".png", ".webp"):
                 continue
             nome = caminho.relative_to(GAME).as_posix()
             dados = caminho.read_bytes()
             resumo.update(nome.encode("utf-8") + b"\0" + hashlib.sha256(dados).digest())
             with Image.open(BytesIO(dados)) as pose:
-                pes = medir(pose)
+                pes = MANUAIS.get(nome.removeprefix("images/")) or medir(pose)
             if pes:
                 linhas.append(f"    {nome!r}: {pes!r},\n")
     return (

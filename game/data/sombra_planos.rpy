@@ -29,19 +29,23 @@ init 10 python hide:
     """)
     pisos((-242, 90), (26, 26, 38), .36, """
         compasso_escritorio_noite compasso_escritorio_noite_ocupado torre_reuniao_dia
-        torre_cab_dia torre_cab_noite sala_arquivo_tarde sala_servidores copa_torre_tarde
+        torre_cab_noite sala_arquivo_tarde sala_servidores copa_torre_tarde
+    """)
+    pisos((242, 90), (26, 26, 38), .36, "torre_cab_dia")
+    pisos((-240, 82), (38, 32, 42), .36, """
+        central_atendimento_manha central_atendimento_tarde refeitorio_torre_tarde refeitorio_torre_tarde_ocupado
     """)
     pisos((240, 82), (38, 32, 42), .36, """
-        central_atendimento_manha central_atendimento_tarde central_atendimento_noite
-        refeitorio_torre_tarde refeitorio_torre_noite refeitorio_torre_tarde_ocupado refeitorio_torre_noite_ocupado
+        central_atendimento_noite refeitorio_torre_noite refeitorio_torre_noite_ocupado
     """)
     pisos((590, 192), (21, 18, 35), .60, "ponto_noite ponto_noite_onibus")
     pisos((-128, 58), (66, 47, 42), .36, "cafe_torre_terreo_dia cafe_torre_terreo_noite")
     pisos((302, 103), (50, 36, 45), .36, """
         campus_sala_quadro campus_sala_quadro_noite campus_sala_dia mostra_palco mostra_auditorio atelie_livre atelie_livre_noite
         atelie_livre_camisas atelie_livre_camisas_noite favor_mercado_salao favor_mercado_salao_noite
-        laboratorio_dia laboratorio_noite laboratorio_visita_dia laboratorio_visita_noite laboratorio_dia_ativo laboratorio_noite_ativo
+        laboratorio_noite laboratorio_visita_noite laboratorio_noite_ativo
     """)
+    pisos((-302, 103), (50, 36, 45), .36, "laboratorio_dia laboratorio_visita_dia laboratorio_dia_ativo")
     pisos((-555, 165), (49, 41, 52), .60, """
         favor_praca_feira_ocupada favor_praca_manha favor_praca_tarde favor_orla_manha favor_orla_tarde
         copa_aterro_dia cafe_esquina_exterior_dia pontes_rua pontes_calcada favor_jardim_joice
@@ -54,18 +58,22 @@ init 10 python hide:
         favor_aterro_abrigo favor_aterro_abrigo_exposicao favor_aterro_abrigo_noite
         varal_corda varal_corda_noite favor_jardim_joice_chuva favor_praca_feira favor_praca_feira_noite favor_pontes_entrada favor_pontes_entrada_noite
     """)
-    pisos((-220, 90), (53, 39, 43), .36, """
+    pisos((220, 90), (53, 39, 43), .36, """
         refeitorio_tarde_ocupado refeitorio_noite_ocupado refeitorio_tarde refeitorio_noite
+        cafe_casarao_dia cafe_casarao_tarde cafe_esquina_chuva_noite
+        favor_mercado_atelie favor_mercado_atelie_noite favor_galeria_oficina_g3
+    """)
+    pisos((-220, 90), (53, 39, 43), .36, """
         saude_recepcao_dia saude_recepcao_noite saude_atendimento_dia saude_atendimento_noite
         empresa_cafe_manha empresa_cafe_tarde empresa_cafe_noite
-        cafe_casarao_dia cafe_casarao_tarde cafe_casarao_noite cafe_esquina_chuva_noite
-        favor_mercado_atelie favor_mercado_atelie_noite favor_pontes_sala_janela favor_pontes_sala_janela_noite
+        cafe_casarao_noite favor_pontes_sala_janela favor_pontes_sala_janela_noite
         favor_pontes_sala_fazer favor_pontes_sala_fazer_noite favor_galeria_artistas_g3 favor_galeria_artistas_g3_noite
-        favor_pontes_fazer_g3 favor_pontes_fazer_g3_noite favor_galeria_oficina_g3 favor_galeria_oficina_g3_noite
+        favor_pontes_fazer_g3 favor_pontes_fazer_g3_noite favor_galeria_oficina_g3_noite
         joice_casa_chuva_noite joice_casa_vela
     """)
+    pisos((-210, 78), (53, 39, 43), .36, "cafe_esquina_manha cafe_esquina_tarde cafe_esquina_chuva")
     pisos((210, 78), (53, 39, 43), .36, """
-        cafe_esquina_manha cafe_esquina_tarde cafe_esquina_noite cafe_esquina_chuva
+        cafe_esquina_noite
         favor_galeria_corredor favor_galeria_corredor_noite favor_cine_foyer favor_cine_foyer_noite
         favor_republica_cozinha favor_republica_cozinha_noite favor_republica_porta favor_republica_porta_noite
         joice_casa_dia joice_casa_tarde joice_casa_noite joice_casa_chuva cozinha_noite cozinha_noite_mesa

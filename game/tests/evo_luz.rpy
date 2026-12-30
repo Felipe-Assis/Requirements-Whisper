@@ -170,7 +170,7 @@ testsuite evo_sombra_fluxo:
         run Jump("evo_sombra_trocas")
         pause until "Chegada."
         assert eval evo_grupo().piso_chave[0][2] == .60
-        assert eval sombra_solas("images/characters/st_mentora/sentada.png") is None
+        assert eval "images/characters/st_mentora/sentada.png" not in SOMBRA_SOLAS
         python hide:
             original = store.luz_com_shader
             try:
