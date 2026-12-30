@@ -1,6 +1,6 @@
 # Registro de decisões da evolução
 
-Atualizado em 29/12/2026, depois dos votos da rodada 10 e da autorização para implementar. Junta todas as rodadas num lugar só. **Leia este arquivo antes das páginas:** cada página mostra só a rodada dela. As palavras originais do dono estão em [votos.md](votos.md).
+Atualizado em 30/12/2026, depois dos votos da rodada 12. Junta todas as rodadas num lugar só. **Leia este arquivo antes das páginas:** cada página mostra só a rodada dela. As palavras originais do dono estão em [votos.md](votos.md).
 
 Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que ainda faltam mostrar), **guardado** (boa ideia, sem aprovação) ou **fora**. Os códigos são estáveis: não renumere. "R3" quer dizer rodada 3. Quando duas rodadas divergem, a regra final está em "Vale hoje", e o que ela substituiu fica anotado.
 
@@ -98,6 +98,8 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | M05 | Sinais que ele quer ver | aprovado, R6 e R7 | Vapor do café, telas cujo conteúdo muda, nuvens, folhas caindo e árvores. Para as telas: **não redesenhar os fundos**, pôr conteúdo sobre os aparelhos que já existem; mais variedade, coerente com o lugar e o momento; luz para a frente da tela, não para todo lado. **R7:** luz para a frente aprovada, com **força de 150%**. Lugares da equipe na sala da Saúde aprovados. Protótipos: `vivo6.js` e `vivo7.js`. |
 | M06 | Quando para | aprovado, R4 | Escolha, mensagem, atividade e número para comparar param o fundo com suavidade. Avançar corta qualquer movimento. A hora muda com a história. |
 | M07 | O que não fazer | aprovado, R4 | Fundo que segue o mouse, vento na pintura inteira, uma pose virando outra com a câmera andando. |
+| M08 | Chegadas em mais lugares | aprovado em 30/12 | Depois das seis de M02, as outras fachadas do jogo, cada uma com um jeito próprio de entrar. Na primeira vez toca inteira; depois, dá para pular desde o começo. Movimento desligado vai direto ao quadro final. Nas chegadas, isto vale no lugar do “avançar corta” de M06. |
+| M09 | Letreiro com o nome do lugar | aprovado em 30/12 | Na primeira visita de cada partida, o nome do lugar surge no alto do cenário, com letra própria do jogo, e some sozinho. Entra com a chegada de M08. A letra vai dentro do jogo e tem licença livre. |
 
 ## Voz
 
@@ -139,6 +141,31 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | E02 | Créditos com a origem de arte e voz | aprovado, R4 | Ver G11. O mesmo texto serve para a loja. |
 | E03 | Guias dos agentes | **feito**, R4 | `e6694f3d`. |
 | E04 | Voz em inglês | guardado, R4 | Pode virar pacote à parte. |
+
+## Acabamento e vontade de continuar
+
+Rodada 12. "Ajustar" quer dizer aprovado, mas a versão nova volta para ele ver ou ouvir antes de entrar no jogo.
+
+| Código | Item | Situação | Vale hoje |
+|---|---|---|---|
+| P01 | Luz do lugar na roupa | aprovado, R12 | A **forte** é a regra. Onde ela escurece a imagem, fica a suave, como no terraço à noite com Vinícius. Começa pelas seis cenas da página. |
+| P02 | Sombra no chão | ajustar, R12 | A do estudo ficou discreta e fora do ângulo da luz. Projetar a silhueta da própria pessoa no chão, na direção oposta à luz, mais fraca e desfocada com a distância, com um contato escuro sob cada sapato. Só onde os pés aparecem. |
+| P03 | Detalhes próximos | ajustar, R12 | **Nada de móvel grande na frente nem personagem empurrado para o fundo.** Objetos pequenos desenhados para dar profundidade quando a câmera se aproxima ou anda. |
+| P04 | Ferramentas 3D e nitidez | fora, R12 | Não instalar nada. |
+| P05 | Emotes sem rosto | aprovado, R12 | Os nove sinais da família A. Todo momento que já existe continua, com o desenho novo, e entram os extras. |
+| P06 | Placas e cartazes | aprovado, R12 | A direção serve para o restante que precisar. |
+| P07 | Sons | ajustar, R12 | Entra o papel do GranaGo. Nos outros, **partir do som de hoje**: acertar o tempo e o volume, sem abafar. Vibração bem mais alta que a da proposta. Teclado de hoje mantido na candidatura, com um som de confirmação depois. |
+| P08 | Suspiros | aprovado, R12 | A gravação de hoje, em volume audível. Malu usa a outra. |
+| P09 | Oito respostas na tela | aprovado, R12 | As oito do [estudo](achados/rodada-12/som-e-visual.md). |
+| P10 | A última imagem da semana | aprovado, R12 | Uma imagem e uma pergunta no lugar da lição. A lição vai para o caderno. |
+| P11 | O combinado na hora do aperto | aprovado, R12 | Na Saúde, a escolha da semana 5 aparece na crise da 8. |
+| P12 | O túnel, de novo na sua mão | aprovado, R12 | Semana 8 da Startup. Ele não comentou as falas da cena. |
+| P13 | A brincadeira que virou objeto | aprovado, R12 | Placa do Kauã e papel da Lorena. |
+| P14 | A sua frase no aviso | aprovado, R12 | Precisa de leitura de quem entende de proteção de dados. |
+| P15 | A vaga que você quase escolheu | aprovado, R12 | No epílogo, a vaga que a pessoa explorou com Rafa. |
+| P16 | Cortes | aprovado, R12 | Lição e placar no fim da semana, e relatórios. Ficam as pistas, os selos, a maturidade do time e as evidências. |
+
+Valem os limites da [conferência](achados/rodada-12/engajamento-conferencia.md) para P10 a P16.
 
 ## Comportamento aprovado, item a item
 
@@ -209,4 +236,5 @@ Não implementar sem perguntar.
 | Visita obrigatória à recepção, baixar a energia para criar drama, usar a letra como nota | Descartadas na R1. |
 | Voz da OpenAI ou do ElevenLabs | Ele perguntou da OpenAI na R9 e seguiu com o plano original: Higgs, neste computador. Não há recursos no ElevenLabs. |
 | Falas sem tag de emoção em `!` e `?` | Ele achou monótonas na R10. |
+| Móvel grande na frente do personagem | "Ficaram horríveis, honestamente." Ver P03. |
 | Aplicativo de IA que responde de verdade | Prometeria mais do que o jogo cumpre. |

@@ -204,7 +204,7 @@ if ($LASTEXITCODE) { throw 'Conferir Playwright e Chromium' }
 node tools/verificar-toque-web.cjs http://127.0.0.1:8086/index.html (Join-Path $qa 'toque-web')
 ```
 
-O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Além das duas chegadas da R5, conferir o interior do café da R6, com vapor nas xícaras e a árvore do lado de fora. Incluir as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. M04 vem depois, em três lotes, sem parar para voto. Os dois primeiros lotes entram no roteiro que o dono vai rever.
+O primeiro lote cobre as oito cenas da R4 e seis chegadas. Torre, Saúde, Mercado e Cineclube seguem a R6. Café da esquina e Copa da Torre seguem a R5. Além das duas chegadas da R5, conferir o interior do café da R6, com vapor nas xícaras e a árvore do lado de fora. Incluir as telas acesas com luz para a frente a 150%. Depois vêm os doze momentos de M03. M04 vem depois, em três lotes, sem parar para voto. As demais fachadas ganham chegada própria (M08), com Pular a partir da segunda vez. Os dois primeiros lotes entram no roteiro que o dono vai rever.
 Suítes: `camera25d`, `cenarios_vida`, `cenarios_novos`, `cenarios_transicoes`, `quadros_cena`, `cenario_frente`, `cgs`, `rostos_vivos`.
 
 **1B.** Reservar `screens.rpy`, `logic/audio_local.rpy`, `ui/styles/produtos.rpy`, `chat_screen.rpy` e `learning_activities.rpy`. Entregar os estilos a 1D e a palavra tocável de J10 a 1C.
@@ -243,6 +243,33 @@ Suítes: `temas_restantes`, `joice_celular`, `revisao_percursos`, `revisao_apren
 - Conferir os três passos da bancada mostrados na [R3](../evolucao-2026-12-28/propostas-rodada-3.md), com as ações de hoje, os ícones e a cara de cada empresa. Registrar qualquer diferença.
 
 Suítes: `oficina_trocado`, `oficina_farol`, `oficina_saude`, `st_fluxo_duplicado`.
+
+### Acabamento e vontade de continuar, rodada 12
+
+Os aceites estão em [decisões, P01 a P16](../evolucao-2026-12-28/decisoes.md). Quem já é dono do arquivo recebe o item. Só quatro frentes são novas.
+
+| Frente | Códigos | Execução | Revisão | Depende de |
+|---|---|---|---|---|
+| 1E Luz e sombra | P01; prova de P02 | Astra High | Opus High | P01 já; dados de plano depois do Encaixe |
+| 1F Emotes | P05 | Astra High | Opus Medium | arte e tela já; lista de falas depois da 1C |
+| 1G Sons | P07, P08; vibração e foto de P09 | Astra High | Opus Medium e escuta do dono | amostras já; entram depois da escuta |
+| 1H Detalhes próximos | prova de P03 | Astra High | dono vê | vaga livre na máquina |
+| 1I Letreiro do lugar | M09 | Opus High | Astra Medium | junta com a 1A em `cenario_endereco` |
+
+| Item | Vai para |
+|---|---|
+| P06, restante das placas | Letreiros; o cabeçalho de `st_vidro_coluna` depois do Encaixe |
+| P09, retorno nas três bancadas | 1D |
+| P09, mochila e favores | 2A |
+| P09, foto do quarto | 3D |
+| P10 e P16, textos dos cartões | 1C |
+| P10 e P16, tela do fim da semana | 2A; lição no caderno pela 2B |
+| P11 e relatórios da Saúde | 3B |
+| P12, P13 (papel da Lorena) e P14 | 3A |
+| P13 (placa do Kauã) | 3C |
+| P15 | 3E guarda a vaga vista; 3D mostra no epílogo |
+
+P02, P03 e P07 passam pelo dono antes de entrar. As outras não esperam.
 
 ### Onda 2. Celular, notebook e cidade
 
@@ -334,31 +361,36 @@ Suítes: `audio_direction`, `audio_reacoes`, `evolucao_corporativo`, `localizaca
 ## Riscos e registro
 
 Se faltar prova ou uma mudança afetar outra frente, registrar a pendência e chamar a coordenação antes de fechar. Medir tempo de leitura e tamanho dos pacotes contra a base. Movimento e voz podem ser desligados separadamente.
-Cada frente aponta o que ficou desatualizado. A coordenação consolida `CLAUDE.md`, `AGENTS.md`, `docs/jogo-atual.md`, `docs/guia/mecanicas.md`, `docs/rotas/`, `docs/personagens.md`, `docs/PERSONAS.md`, `tools/audio/README.md` e `docs/itch/` conforme o impacto.
+**O guia visual acompanha cada junção.** O que quem joga percebe entra em `docs/catalogo/guia.html` no mesmo lote, pela curadoria de `tools/guia/`, sem retirar o que ainda vale. Só o que já está na `main`. Cada frente aponta o que ficou desatualizado. A coordenação consolida `CLAUDE.md`, `AGENTS.md`, `docs/jogo-atual.md`, `docs/guia/mecanicas.md`, `docs/rotas/`, `docs/personagens.md`, `docs/PERSONAS.md`, `tools/audio/README.md` e `docs/itch/` conforme o impacto.
 
 ## Acompanhamento
 
-A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono. Base das partidas automáticas: 9 de 9 com epílogo e sem erro em `22ca5e7c`.
+O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.md). O que uma frente deixa para outra fica em [encaixes](../evolucao-2026-12-28/achados/implementacao/encaixes.md). Antes de abrir ou juntar uma frente, leia as linhas dela; ao fechar, marque o que foi cumprido e acrescente o que surgiu. A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono. Base das partidas automáticas: 9 de 9 com epílogo e sem erro em `22ca5e7c`.
 
 | Frente | Estado | Commit | Provas | Pendências |
 |---|---|---|---|---|
 | 0A, primeiro lote | junto na main | `9c9f418b` a `a6c59b53` | 80/80 casos na branch; revisão do Opus corrigida e relida | cabeçalho sem linha vazia na 2A; ID fixo das entregas na 2C; tradução por lote |
 | 0A, segundo lote | junto na main | até `0ccbbe4d` | 17/17 nas suítes da frente e lint limpo; revisão do Opus corrigida e relida | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
 | 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
-| 0C | D3 e D9 juntos na main; D4 em andamento | `f2bf37f3`, `16a73e38` | 167/167 casos, lint limpo, capturas conferidas; D4 reproduzido em 10 casos | revisão de D4 |
+| 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
 | Encaixe (D13) | em andamento | | captura do dono com o Guto na conta da sopa | varrer todas as poses sentadas ou recortadas |
-| 1A | a fazer | | | |
-| 1B | a fazer | | | |
+| 1A | em andamento, base corrigida após a revisão | até `d7398adc` | piloto do Mercado aprovado no visual | enquadramento da chegada ao prédio da equipe; pular a partir da segunda vez; demais fachadas (M08) |
+| 1B | em andamento | | | |
 | 1C | em andamento | ferramenta em `2381dae6` a `17627f4a` | 4.595 falas prontas para aplicar | H01, H02, H03 e H13; depois os 11 lotes; 252 traduções a rever |
-| Letreiros | em andamento | | | placas, cartazes e papéis postos sobre o cenário, pedido do dono em 30/12; reserva `coworking_tela.rpy` antes da 1D |
+| Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | a fazer | | | |
+| 1E | em revisão | `bdb39a35` | `evo_luz` 2/2, `rostos_vivos` 6/6 e lint limpo | conferir a pele nos servidores; a sombra espera o voto do dono |
+| 1F | em revisão | `1352bf50` | 56 casos e 36 capturas | aplicar o mapa depois da 1C e do Encaixe |
+| 1G | amostras prontas | `7f14f04d` a `46ddbce9` | 17 pares para ouvir | escuta do dono |
+| 1H | em andamento, só prova | | | voto do dono |
+| 1I | em andamento | | | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
 | 2A | a fazer | | | |
 | 2B | a fazer | | | |
 | 2C | a fazer | | | |
 | 2D | a fazer | | | |
 | 2E | a fazer | | | |
 | 2F | a fazer | | | |
-| 2G | em andamento, Frescobol e Xô, Pombo! | | | cenas e convites depois da 2C |
+| 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | a fazer | | | |
 | 3B | a fazer | | | |
 | 3C | a fazer | | | |
