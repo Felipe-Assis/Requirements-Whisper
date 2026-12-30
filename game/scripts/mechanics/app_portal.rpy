@@ -329,24 +329,6 @@ screen portal_conferir(compara):
         action ToggleScreenVariable("compara")
         text (_("Fechar a comparação") if compara else _("Conferir o endereço")) style "app_t" size 22 color "#1c2733" hover_color "#ffffff"
 
-screen portal_cabeca():
-    frame:
-        style "empty"
-        background Solid("#2d5682")
-        padding (20, 10)
-        xfill True
-        ysize 76
-        hbox:
-            spacing 18
-            frame:
-                style "empty"
-                background Solid("#ffffff")
-                xysize (58, 54)
-                yalign .5
-                text "PA" style "app_t" size 27 bold True color "#274b73" align (.5, .5)
-            text _("Portal do Aluno") style "app_t" size 34 bold True color "#ffffff" yalign .5
-        text (__("Você entrou como {nome}").format(nome=player_name)) style "app_t" size 23 color "#ffffff" align (1.0, .5) substitute False
-
 screen app_portal(aparelho="celular"):
     modal True
     zorder 115
@@ -356,23 +338,22 @@ screen app_portal(aparelho="celular"):
     default compara = False
     default tentou = None
     default trocando = False
+    $ entrou = __("Você entrou como {nome}").format(nome=player_name)
     if aparelho == "notebook":
-        use app_notebook(_("Portal do Aluno")):
-            add Solid("#ffffff")
+        use notebook_moldura(_("Portal do Aluno"), "#274b73", entrou, "#ffffff"):
             vbox:
                 use portal_endereco(compara, False)
-                use portal_cabeca()
                 hbox:
                     frame:
                         style "empty"
                         background Solid("#d5dce3")
-                        xysize (324, 760)
+                        xysize (324, 900)
                         vbox:
                             use portal_menu(pag, compara, False)
-                        text _("Balcão da secretaria\ndas 9h às 18h") style "app_t" size 22 color "#1c2733" pos (20, 660) yanchor 1.0
+                        text _("Balcão da secretaria\ndas 9h às 18h") style "app_t" size 22 color "#1c2733" pos (20, 876) yanchor 1.0
                     viewport:
                         id "portal_rolagem"
-                        xysize (1170, 748)
+                        xysize (1296, 900)
                         mousewheel True
                         draggable True
                         pagekeys True
@@ -382,9 +363,9 @@ screen app_portal(aparelho="celular"):
                         frame:
                             style "empty"
                             padding (34, 24, 20, 40)
-                            use portal_corpo(pag, aula, aviso, compara, tentou, trocando, False, 1090)
+                            use portal_corpo(pag, aula, aviso, compara, tentou, trocando, False, 1216)
     else:
-        use celular_moldura(_("Portal do Aluno"), "#274b73", __("Você entrou como {nome}").format(nome=player_name)):
+        use celular_moldura(_("Portal do Aluno"), "#274b73", entrou):
             add Solid("#ffffff")
             viewport:
                 id "portal_rolagem"

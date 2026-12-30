@@ -471,10 +471,10 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
     $ erros = copa_regua_erros(rodada) if mexe else []
     $ par = copa_nomes([j for j in copa_jogos(1) if j["rodada"] == rodada][sel])
     fixed:
-        xysize (980, 798)
-        add app_faixas("#1d5b37", "#22653e", 120, (980, 798), False)
+        xysize (1040, 966)
+        add app_faixas("#1d5b37", "#22653e", 120, (1040, 966), False)
         viewport:
-            xysize (980, 798)
+            xysize (1040, 966)
             mousewheel True
             draggable True
             scrollbars "vertical"
@@ -482,7 +482,7 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
             vscrollbar_keyboard_focus False
             frame:
                 style "empty"
-                padding (28, 0, 20, 20)
+                padding (54, 24, 20, 20)
                 vbox:
                     spacing 18
                     null height 4
@@ -512,8 +512,8 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
     frame:
         style "empty"
         background Solid("#143f27")
-        xpos 980
-        xysize (514, 798)
+        xpos 1040
+        xysize (580, 966)
         viewport:
             mousewheel True
             draggable True
@@ -525,11 +525,11 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
                 style "empty"
                 padding (22, 14, 10, 18)
                 vbox:
-                    xsize 472
+                    xsize 538
                     spacing 10
                     if mexe and rodada == 2:
                         use copa_secao(_("Quem já sabe da hora nova"))
-                        use copa_confirmacoes("#1d5b37", 231)
+                        use copa_confirmacoes("#1d5b37", 264)
                         if site["recebimentos"].get("D", "pendente") == "pendente":
                             use app_botao(_("Pedir ao Renato para ligar"), [Function(ui_manter_tela, copa_confirmar_recebimento, "D", "Renato"), SetScreenVariable("ligou", True)], "copa_app_ligar", letra="#143f27", foco="#f4c83a", t=23)
                         use copa_secao(_("O que essa mudança derruba"))
@@ -540,7 +540,7 @@ screen copa_app_mesa(semana, rodada, mexe, sel, ligou):
                         hbox:
                             spacing 8
                             for fid, nome, _t in COPA_FORMATOS:
-                                use app_botao(nome, Function(ui_manter_tela, copa_alterar, "formato", fid), "copa_app_" + fid, fundo=("#ffffff" if site["formato"] == fid else "#1d5b37"), letra=("#143f27" if site["formato"] == fid else "#ffffff"), foco="#f4c83a", larg=232, sel=(site["formato"] == fid), t=22, h=56)
+                                use app_botao(nome, Function(ui_manter_tela, copa_alterar, "formato", fid), "copa_app_" + fid, fundo=("#ffffff" if site["formato"] == fid else "#1d5b37"), letra=("#143f27" if site["formato"] == fid else "#ffffff"), foco="#f4c83a", larg=265, sel=(site["formato"] == fid), t=22, h=56)
                         if site["formato"]:
                             frame:
                                 style "empty"
@@ -583,10 +583,10 @@ screen copa_app_pedidos(adultos, repetido, quinto):
     $ site = copa_estado()
     $ erros = copa_validar_pedido(range(adultos), True, [0] if repetido else [])
     fixed:
-        xysize (980, 798)
-        add app_faixas("#1d5b37", "#22653e", 120, (980, 798), False)
+        xysize (1040, 966)
+        add app_faixas("#1d5b37", "#22653e", 120, (1040, 966), False)
         viewport:
-            xysize (980, 798)
+            xysize (1040, 966)
             mousewheel True
             draggable True
             scrollbars "vertical"
@@ -594,12 +594,12 @@ screen copa_app_pedidos(adultos, repetido, quinto):
             vscrollbar_keyboard_focus False
             frame:
                 style "empty"
-                padding (28, 0, 20, 20)
+                padding (54, 24, 20, 20)
                 vbox:
                     spacing 18
                     null height 4
                     fixed:
-                        xysize (920, 380)
+                        xysize (920, 320)
                         add app_contorno("#ffffff", 5)
                         vbox:
                             pos (32, 22)
@@ -633,8 +633,8 @@ screen copa_app_pedidos(adultos, repetido, quinto):
     frame:
         style "empty"
         background Solid("#143f27")
-        xpos 980
-        xysize (514, 798)
+        xpos 1040
+        xysize (580, 966)
         viewport:
             mousewheel True
             draggable True
@@ -645,7 +645,7 @@ screen copa_app_pedidos(adultos, repetido, quinto):
                 style "empty"
                 padding (22, 14, 10, 18)
                 vbox:
-                    xsize 472
+                    xsize 538
                     spacing 12
                     use copa_secao(_("O que já ficou combinado"))
                     use copa_item(_("O botão"), _("De “Garantir vaga” para “Enviar pedido”") if site["botao"] == "Enviar pedido" else _("Ainda diz “Garantir vaga”"), site["botao"] == "Enviar pedido")
@@ -664,17 +664,12 @@ screen copa_app_notebook(sel, ligou, adultos, repetido, quinto):
     $ aberta = copa_app_aberta(semana)
     # A tabela só vai para a mesa depois que os três a trazem, na conferência.
     $ rascunho = not versao and bool(site["casos"] or site["tentativas"] or site["pedidos"])
-    use app_notebook(_("Copa do Aterro, organização"), "#143f27"):
-        fixed:
-            ysize 98
-            text _("Copa do Aterro") style "app_t" size 52 bold True color "#ffffff" pos (28, 16) at app_aperta(.8)
-            text (_("Mesa da organização. Os pedidos") if not versao and not rascunho else _("Mesa da organização. Primeira rodada") if rascunho or semana < 6 else _("Mesa da organização. Segunda rodada") if semana == 6 else _("Mesa da organização. Terceira rodada")) style "app_t" size 25 color "#d5e8db" pos (440, 40)
-        fixed:
-            ypos 98
-            if not versao and not rascunho:
-                use copa_app_pedidos(adultos, repetido, quinto)
-            else:
-                use copa_app_mesa(semana, 1 if rascunho or semana < 6 else min(semana - 4, 3), rascunho or aberta, sel, ligou)
+    $ mesa = _("Mesa da organização. Os pedidos") if not versao and not rascunho else _("Mesa da organização. Primeira rodada") if rascunho or semana < 6 else _("Mesa da organização. Segunda rodada") if semana == 6 else _("Mesa da organização. Terceira rodada")
+    use notebook_moldura(_("Copa do Aterro"), "#0f3320", mesa, "#143f27"):
+        if not versao and not rascunho:
+            use copa_app_pedidos(adultos, repetido, quinto)
+        else:
+            use copa_app_mesa(semana, 1 if rascunho or semana < 6 else min(semana - 4, 3), rascunho or aberta, sel, ligou)
 
 screen app_copa(aparelho="celular"):
     modal True

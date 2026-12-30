@@ -406,27 +406,26 @@ screen contas_ferramentas(f, cel, texto):
         hbox:
             spacing 8
             for k in (4, 5, 6):
-                use app_botao(__("Linha {n}").format(n=k), Function(ui_manter_tela, contas_ate, k), "contas_ate_%d" % k, fundo=("#1d6b3a" if f["ate"] == k else "#e1e8e4"), letra=("#ffffff" if f["ate"] == k else "#1d2a30"), larg=158, h=56, t=22, sel=(f["ate"] == k))
+                use app_botao(__("Linha {n}").format(n=k), Function(ui_manter_tela, contas_ate, k), "contas_ate_%d" % k, fundo=("#1d6b3a" if f["ate"] == k else "#e1e8e4"), letra=("#ffffff" if f["ate"] == k else "#1d2a30"), larg=170, h=56, t=22, sel=(f["ate"] == k))
     elif n == 10:
         text _("Jeito rápido") style "app_t" size app_tam(24) bold True color "#1d2a30"
         use app_botao(_("Desfazer o 60 digitado") if f["cima"] else _("Digitar 60 por cima da fórmula"), Function(ui_manter_tela, contas_por_cima), "contas_cima", fundo="#e1e8e4", letra="#1d2a30", h=56, t=22, negrito=False)
     elif n == 9:
         text _("Quem avisa até terça sai da conta do mês.") style "app_t" size app_tam(22) color "#1d2a30"
     else:
-        use contas_teclado(cel, texto, 490)
+        use contas_teclado(cel, texto, 526)
     use app_botao(_("✓ Coluna B só aceita número") if f["trava"] else _("○ Coluna B aceita qualquer coisa"), Function(ui_manter_tela, contas_travar), "contas_trava", fundo=("#1d6b3a" if f["trava"] else "#e1e8e4"), letra=("#ffffff" if f["trava"] else "#1d2a30"), h=56, t=22, negrito=False, alin=0.0, sel=f["trava"])
 
 screen contas_notebook(aba, cel, texto, diz):
     $ f = contas_folha(aba) if aba != "leia" else contas_folha("vale")
-    use app_notebook(_("Sopa de quinta"), "#ffffff"):
-        add Solid("#f5f7f6")
+    use notebook_moldura(_("Contas da República"), "#33413a", fundo="#f5f7f6"):
         vbox:
             use contas_topo(True)
             frame:
                 style "empty"
                 background Solid("#e6ebe8")
                 padding (20, 7)
-                xysize (1494, 58)
+                xysize (1620, 58)
                 hbox:
                     spacing 20
                     text ("" if aba == "leia" else cel) style "app_t" size 24 bold True color "#1d2a30" yalign .5 min_width 60
@@ -435,13 +434,13 @@ screen contas_notebook(aba, cel, texto, diz):
                         style "empty"
                         background pal_caixa("#ffffff", "#8a948f", 2)
                         padding (14, 5)
-                        xsize 1330
+                        xsize 1456
                         text ("" if aba == "leia" else contas_formula(f, cel)) id "contas_formula" style "app_t" size 24 color "#1d2a30" substitute False
             hbox:
                 fixed:
-                    xysize (950, 718)
+                    xysize (1040, 788)
                     viewport:
-                        xysize (950, 658)
+                        xysize (1040, 728)
                         mousewheel True
                         draggable True
                         scrollbars "vertical"
@@ -450,19 +449,19 @@ screen contas_notebook(aba, cel, texto, diz):
                         if aba == "leia":
                             frame:
                                 style "empty"
-                                padding (90, 34)
+                                padding (130, 40)
                                 use contas_leia(740)
                         else:
-                            use contas_grade(f, cel, 940, True)
+                            use contas_grade(f, cel, 1030, True)
                     frame:
                         style "empty"
-                        ypos 658
-                        xysize (950, 60)
+                        ypos 728
+                        xysize (1040, 60)
                         use contas_abas(aba, True)
-                add Solid("#8a948f") xysize (2, 718)
+                add Solid("#8a948f") xysize (2, 788)
                 viewport:
                     id "contas_lado"
-                    xysize (542, 718)
+                    xysize (578, 788)
                     mousewheel True
                     draggable True
                     pagekeys True
@@ -473,7 +472,7 @@ screen contas_notebook(aba, cel, texto, diz):
                         style "empty"
                         padding (24, 16, 10, 16)
                         vbox:
-                            xsize 498
+                            xsize 534
                             spacing 12
                             if aba == "leia":
                                 text _("A regra veio depois de duas faltas no mesmo mês: uma avisada no domingo e outra na quinta, com a sopa já no prato.") style "app_t" size app_tam(23) color "#1d2a30"
@@ -482,7 +481,7 @@ screen contas_notebook(aba, cel, texto, diz):
                                 text contas_explica(f, cel) id "contas_explica" style "app_t" size app_tam(23) color "#1d2a30" substitute False
                                 if aba == "copia":
                                     use contas_ferramentas(f, cel, texto)
-                                    use contas_reacao(diz, 490)
+                                    use contas_reacao(diz, 526)
                                 else:
                                     text _("Esta é a conta que vale. O que você quiser testar, teste na cópia: ela começa com o erro de antes.") style "app_t" size app_tam(22) color "#46524c"
                                     use app_botao(_("Abrir a cópia para mexer"), [SetScreenVariable("aba", "copia"), SetScreenVariable("cel", "B7")], "contas_ir_copia", fundo="#1d6b3a", letra="#ffffff", h=56, t=23)
@@ -490,7 +489,7 @@ screen contas_notebook(aba, cel, texto, diz):
                                 style "empty"
                                 background pal_caixa("#fffbe3", "#d8cfa0", 2)
                                 padding (22, 14)
-                                xsize 490
+                                xsize 526
                                 at Transform(rotate=-1, rotate_pad=False, subpixel=True)
                                 vbox:
                                     spacing 6

@@ -44,7 +44,7 @@ init python:
         return app_redondo(Transform(arquivo, crop=((w - menor) // 2, 0, menor, menor), xysize=(lado, lado)), lado)
 
 style app_t is _text:
-    font "DejaVuSans.ttf"
+    font gui.interface_text_font
     size 25
     color "#1d2a30"
     layout "tex"
@@ -80,36 +80,3 @@ screen app_botao(rot, acao, nome, fundo="#ffffff", letra="#101820", foco="#ffd45
         default_focus (50 if primeiro else 0)
         alt ((voz or __(rot)) + (". " + __("Escolhido") if sel else ""))
         text rot style "app_t" size app_tam(t) color letra hover_color foco_letra bold negrito align (alin, .5) textalign alin substitute False
-
-# O notebook: 1494 por 896 abaixo da barra das abas.
-screen app_notebook(aba, fundo="#ffffff", nome="app_fechar"):
-    key "game_menu" action Return()
-    add Solid("#05080bb8")
-    fixed:
-        pos (195, 26)
-        xysize (1530, 1000)
-        add jogos.Caixa("#14191f", "#3c4650", raio=26, l=2)
-        add Solid("#4b565f") pos (-26, 998) xysize (1582, 20)
-        add Solid("#2c343c") pos (18, 18) xysize (1494, 56)
-        button:
-            style "app_b"
-            id nome
-            pos (36, 24)
-            padding (18, 5)
-            background app_contorno("#7f8b96", 2)
-            hover_background app_fundo("#ffd45e")
-            alt _("Voltar à mesa do notebook")
-            action Return()
-            text _("Mesa") style "app_t" size 22 color "#ffffff" hover_color "#101820"
-        frame:
-            style "empty"
-            background Solid(fundo)
-            pos (150, 30)
-            padding (30, 9, 30, 11)
-            text aba style "app_t" size 22 color ("#1d2a30" if Color(fundo).hsv[2] > .6 else "#ffffff")
-        text (__("semana {n}").format(n=app_semana())) style "app_t" size 22 color "#ffffff" xpos 1490 xanchor 1.0 ypos 33
-        fixed:
-            pos (18, 74)
-            xysize (1494, 896)
-            add Solid(fundo)
-            transclude

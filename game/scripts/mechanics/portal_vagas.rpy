@@ -153,7 +153,7 @@ init 2 python:
         """O feltro do mural, com os furinhos."""
         partes = [(0, 0), Solid("#66776d", xysize=(l, h))]
         for y in range(0, h, 56):
-            partes += [(0, y), Solid("#5c6c63", xysize=(l, 28))]
+            partes += [(0, y), Solid("#5c6c63", xysize=(l, min(28, h - y)))]
         return Fixed(Composite((l, h), *partes), xysize=(l, h))
 
     def portal_convite_confere(rota, arquivo):
@@ -248,7 +248,7 @@ screen vaga_cartaz(rota, larg, alto, rot, acao, wid, lendo=False, primeiro=False
                     add vagas_foto(rota, larg if rota == "startup" else larg - 48, 100 if lendo else 160) xpos (0 if rota == "startup" else 24)
                 viewport:
                     id ("vaga_texto_" + wid)
-                    xysize (larg - 12, alto - (374 if rota == "saude" else 352) - (12 if rota == "corporativo" else 0) + (60 if lendo else 0))
+                    xysize (larg - 12, alto - (374 if rota == "saude" else 352) - (12 if rota == "corporativo" else 0) + (30 if lendo else 0))
                     mousewheel True
                     draggable True
                     scrollbars "vertical"
@@ -675,34 +675,24 @@ label portal_vagas_candidatura:
 screen vagas_notebook(aberta, confirma):
     $ minha = vagas_minha()
     $ fim = vagas_epilogo()
-    add vagas_mural(1494, 896)
-    hbox:
-        pos (34, 18)
-        spacing 26
-        text _("Portal de estágios") style "app_t" size 38 bold True color "#ffffff"
-        frame:
-            style "empty"
-            background Solid("#2c3932")
-            padding (16, 6)
-            yalign .5
-            text (_("O estágio acabou. O mural ficou.") if fim else _("Sua candidatura foi aceita na semana 1.") if minha else _("Três vagas abertas hoje.")) id "vagas_estado" style "app_t" size app_tam(23) color "#ffffff"
+    add vagas_mural(1620, 966)
     for i, v in enumerate(PORTAL_VAGAS):
         $ rota = v["id"]
         fixed:
-            pos (34 + i * 486, (112, 96, 106)[i])
-            xysize (454, 650)
+            pos (34 + i * 528, (62, 44, 54)[i])
+            xysize (496, 770)
             at Transform(rotate=(0, -1, 0)[i], rotate_pad=False, subpixel=True)
-            use vaga_cartaz(rota, 454, 650, _("Fechar") if aberta == rota else _("Ler a vaga"), SetScreenVariable("aberta", None if aberta == rota else rota), "vagas_ler_" + rota, lendo=(aberta == rota))
+            use vaga_cartaz(rota, 496, 770, _("Fechar") if aberta == rota else _("Ler a vaga"), SetScreenVariable("aberta", None if aberta == rota else rota), "vagas_ler_" + rota, lendo=(aberta == rota))
     frame:
         style "empty"
         background Solid("#2c3932")
         padding (22, 12)
-        pos (34, 790)
-        xysize (1426 if not (fim and epi_vaga) else 1010, 84)
+        pos (34, 860)
+        xysize (1552 if not (fim and epi_vaga) else 1130, 84)
         text (_("Uma nova partida começa no quarto, na manhã do primeiro dia. As três vagas aparecem outra vez.") if confirma else _("Você pode reler as outras duas ou viver outra vaga desde o primeiro dia.") if fim else _("Estágio de aprendizagem: nenhuma vaga promete efetivação, e nenhuma é a resposta certa.")) style "app_t" size app_tam(23) color "#ffffff" yalign .5
     if fim and epi_vaga:
         fixed:
-            pos (1062, 790)
+            pos (1188, 860)
             xysize (398, 84)
             use app_botao(_("Começar nova partida") if confirma else _("Começar por outra vaga"), Function(renpy.full_restart) if confirma else SetScreenVariable("confirma", True), "vagas_recomecar", h=84, t=24)
 
@@ -796,7 +786,7 @@ screen app_vagas(aparelho="celular"):
     default aberta = None
     default confirma = False
     if aparelho == "notebook":
-        use app_notebook(_("Portal de estágios")):
+        use notebook_moldura(_("Portal de estágios"), "#2c3932", _("O estágio acabou. O mural ficou.") if vagas_epilogo() else _("Sua candidatura foi aceita na semana 1.") if vagas_minha() else _("Três vagas abertas hoje.")):
             use vagas_notebook(aberta, confirma)
     else:
         use celular_moldura(_("Vagas"), "#5c6e63", _("O estágio acabou. O mural ficou.") if vagas_epilogo() else _("Sua candidatura") if vagas_minha() else _("Três vagas abertas hoje."), "#eef0ec"):

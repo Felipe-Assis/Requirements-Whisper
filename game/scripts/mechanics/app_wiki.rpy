@@ -279,31 +279,21 @@ screen app_wiki(aparelho="notebook"):
     $ faltam = len([p for p in paginas if wiki_falta(p)])
     $ conta = (__("1 página") if len(paginas) == 1 else __("{n} páginas").format(n=len(paginas))) + ", " + (__("nenhuma com pendência") if not faltam else __("{n} com pendência").format(n=faltam))
     if aparelho == "notebook":
-        use app_notebook(_("Wiki da central")):
-            add Solid("#ffffff")
-            frame:
-                style "empty"
-                background Solid("#f3f1ec")
-                padding (28, 12)
-                xysize (1494, 66)
-                text _("Wiki da central") style "app_t" size 30 bold True color "#202122" yalign .5
-                text conta id "wiki_conta" style "app_t" size 23 color "#202122" align (1.0, .5)
-            add Solid("#a2a9b1") pos (0, 66) xysize (1494, 1)
+        use notebook_moldura(_("Wiki da central"), "#42283f", conta, "#ffffff"):
             if atual:
                 hbox:
-                    ypos 67
                     frame:
                         style "empty"
                         background Solid("#f3f1ec")
-                        xysize (344, 829)
+                        xysize (360, 966)
                         vbox:
                             null height 14
                             for p in paginas:
                                 button:
                                     style "app_b"
                                     id ("wiki_pag_" + p)
-                                    xsize 344
-                                    padding (24, 11, 14, 11)
+                                    xsize 360
+                                    padding (14, 11, 6, 11)
                                     background (Solid("#ffffff") if p == atual else Solid("#f3f1ec"))
                                     hover_background app_fundo("#e2ded4", "#0b4a94", "#0b4a94")
                                     action wiki_abre(p)
@@ -314,7 +304,7 @@ screen app_wiki(aparelho="notebook"):
                                             text _("falta completar") style "app_t" size 22 color "#8a3a00"
                     viewport:
                         id "wiki_rolagem"
-                        xysize (794, 829)
+                        xysize (880, 966)
                         mousewheel True
                         draggable True
                         pagekeys True
@@ -325,17 +315,17 @@ screen app_wiki(aparelho="notebook"):
                             style "empty"
                             padding (34, 14, 20, 30)
                             vbox:
-                                xsize 722
+                                xsize 808
                                 spacing 13
-                                use wiki_pagina(atual, aba, chamado, 722, app_tam(23))
-                    add Solid("#a2a9b1") xysize (1, 829)
+                                use wiki_pagina(atual, aba, chamado, 808, app_tam(23))
+                    add Solid("#a2a9b1") xysize (1, 966)
                     frame:
                         style "empty"
                         padding (22, 18)
-                        xysize (355, 829)
+                        xysize (379, 966)
                         vbox:
                             spacing 12
-                            use wiki_lado(atual, paginas, 310, app_tam(22), True)
+                            use wiki_lado(atual, paginas, 334, app_tam(22), True)
             else:
                 text _("Ninguém escreveu nada aqui ainda.") style "app_t" size 26 color "#202122" pos (40, 110)
     else:
