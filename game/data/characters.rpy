@@ -66,8 +66,8 @@ image developer_management portrait = "images/characters/developer_management/po
 image developer_management serious = "images/characters/developer_management/serious.png"
 image developer_management thinking = "images/characters/developer_management/thinking.png"
 # alias (atributo sem arte própria)
-image developer_management positive = "images/characters/developer_management/thinking.png"
-image developer_management enthusiastic = "images/characters/developer_management/thinking.png"
+image developer_management positive = "images/evolucao/figurinos/developer_management_base_positive.png"
+image developer_management enthusiastic = "images/evolucao/figurinos/developer_management_base_positive.png"
 
 # --- developer_project---
 image developer_project portrait = "images/characters/developer_project/portrait.png"
@@ -100,7 +100,7 @@ image developer_security portrait = "images/characters/developer_security/portra
 image developer_security serious = "images/characters/developer_security/serious.png"
 image developer_security thinking = "images/characters/developer_security/thinking.png"
 # alias (atributo sem arte própria)
-image developer_security enthusiastic = "images/characters/developer_security/thinking.png"
+image developer_security enthusiastic = "images/evolucao/figurinos/developer_security_base_positive.png"
 
 # --- developer_test --
 image developer_test portrait = "images/characters/developer_test/portrait.png"
@@ -180,7 +180,7 @@ image st_ceo portrait = "images/characters/st_ceo/portrait.png"
 image st_ceo neutral = "images/characters/st_ceo/neutral.png"
 image st_ceo thinking = "images/characters/st_ceo/thinking.png"
 # aliases (atributos sem arte própria)
-image st_ceo positive = "images/characters/st_ceo/neutral.png"
+image st_ceo positive = "images/evolucao/figurinos/st_ceo_base_positive.png"
 image st_ceo enthusiastic = "images/characters/st_ceo/neutral.png"
 image st_ceo confident = "images/characters/st_ceo/neutral.png"
 image st_ceo concentrated = "images/characters/st_ceo/neutral.png"

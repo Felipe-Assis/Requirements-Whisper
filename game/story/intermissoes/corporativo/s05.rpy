@@ -59,7 +59,7 @@ label im_corporativo_s5_conversar_co_dev:
 label im_corporativo_s5_conversar_co_supervisora:
     "{i}Numa baia vazia da central, [NOME_CO_SUPERVISORA] e a Neusa espalharam folhas impressas. Cada uma tem um título: Senha, VPN, Notebook.{/i}"
     $ corp_plano("central_atendimento_baia")
-    show co_neusa baia at corp_tela
+    show co_neusa baia at corp_tela zorder 41
     with corte_de_plano
     show co_supervisora neutral at corp_pos(1070, 0.60) behind co_neusa
     with dissolve
@@ -108,7 +108,7 @@ label im_corporativo_s5_observar_central:
     "{i}Meio da tarde. A fila está média, nem pico nem calmaria.{/i}"
     "{i}[NOME_CO_SUPERVISORA] coloca uma cadeira atrás da Neusa e outra para você. Na mesa, ao lado do teclado, a folha do modelo de senha.{/i}"
     $ corp_plano("central_atendimento_baia")
-    show co_neusa baia at corp_tela
+    show co_neusa baia at corp_tela zorder 41
     with corte_de_plano
     show co_supervisora thinking at corp_pos(1070, 0.58) behind co_neusa
     with dissolve

@@ -504,3 +504,25 @@ O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Ch
 “Estou percebendo durante as sessoes que estao jogando, que tem algumas coisas aparecendo e q ja corrigimos teoricamente (exemplo o rosto como emoji no lugar dos sinais […]). Ou telas antigas do chat, etc. Cuidado para nao pegar uma versao antiga como base para montar o worktree e gerar desvios ou regressoes”.
 
 **Resposta.** Conferidas as 14 frentes: nenhuma junção devolveria arquivo do jogo à versão antiga. O antigo aparece nos testes porque os sinais e a conversa nova ainda não estão na main. Papo e sinais passam à frente na fila de junção.
+
+## Letra do celular, do notebook e do SGC, 30/12/2026
+
+“Vou com sua sugestao. Aparelhos: 1. Sigo sua sugestao para o SGC”.
+
+Fica a opção 1 dentro do celular e do notebook, a letra larga de hoje no SGC e a letra A nas bancadas, como a página propunha.
+
+## Versão completa e versão leve, 30/12/2026
+
+“Isso, uma versao full para o PC e outra leve para o web”.
+
+Confirma a E01, depois de saber que o pacote do navegador tem 559 MB e 2.639 arquivos.
+
+## Mar, fotos e abertura, 30/12/2026
+
+> 1) alguma cena na praia (pode ser com joice ou cenario), mas um um efeito de animacoes da agua. algo bem bonito. Pois acho q é importante ter uma cena bonita assim do mar de um jogo que se passa no Rio de Janeiro. até entao o mar é bem pouco prevalente
+>
+> 2) Sobre as fotos. os npcs podem reagir diferentemente às fotos? existe alguma sidequest que envolva isso? Faz sentido ter?
+>
+> 3) Acho que na introdução falta alguma motivação maior para o jogador procurar o estágio. Precisa situar melhor a situação dele, curso, fazendo faculdade, talvez precise de dinheiro, etc. algum monólogo ou pensamento sobre o tema. de forma bem natural. talvez ponderar com receio de entrar no mercado de trabalho, ou vontade de aplicar o conhecimento, ou curiosidade, ou apenas para conhecer novas pessoas, ou ter algum impacto positivo na comunidade. Pq atualmente as coisas começam meio do nada. -> Aqui voce deve usa brainstorming, multiplos agentes e o maximo da sua criatividade para ter uma ideia cativante e que ao mesmo tempo explique a situacao. Pq o jogo começa sem nem ao menos explicar onde se passa a historia, a cidade, país, etc.
+
+Pedido novo. A coordenação propõe numa página antes de mudar a história.

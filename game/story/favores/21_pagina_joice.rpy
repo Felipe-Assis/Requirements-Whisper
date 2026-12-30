@@ -117,10 +117,10 @@ label pagina_joice_sombra:
 label pagina_joice_olhos:
     $ joice_plano("cafe")
     $ joice_cafe_mesa()
-    show joice cafe_neutral at planos_pessoa(1075, 1010, 0.52)
+    show joice cafe_neutral at planos_pessoa(*JOICE_LUGARES["cafe"][3:6])
     with corte_g1
     "{i}No café da esquina, [NOME_JOICE] começa a falar antes mesmo do oi. A página está no ar.{/i}"
-    $ cam25_foco(0.57, 0.34, z=1.26, t=2.6)
+    $ cam25_foco(0.52, 0.53, z=1.26, t=2.6)
     joice "Tá no ar! Mandei pra Dona Nair, lá da feira de trocas da praça, toda feliz. Sabe o que ela me respondeu?"
     "{i}O celular de [NOME_JOICE] lê a primeira imagem, com uma voz sem ânimo: “imagem, IMG 2231”.{/i}"
     joice "Ela enxerga pouco, então o celular lê a tela pra ela. E foi isso que ele leu! Você ia saber que desenho é esse?"
@@ -133,7 +133,7 @@ label pagina_joice_olhos:
     show joice cafe_neutral
     joice "Falta o título, aquele que aparece na busca. Se eu escrever direitinho, apareço em primeiro?"
     "{i}Você explica que isso ninguém garante. Um bom título ajuda quem procura a entender o que vai encontrar.{/i}"
-    $ cam25_foco(0.66, 0.34, z=1.20, t=1.6)
+    $ cam25_foco(0.52, 0.52, z=1.20, t=1.6)
     menu (tipo="conversa"):
         "“Joice: desenhos de moda, flores e casas-cogumelo”":
             $ favor_escolher("pagina_joice", "titulo", "claro")
@@ -149,7 +149,7 @@ label pagina_joice_olhos:
             joice "E quem falou em barato? Eu não falei em barato!"
             "{i}Vocês escrevem o nome dela e o que há na página: “Joice: desenhos de moda, flores e casas-cogumelo”.{/i}"
     show joice cafe_positive
-    $ cam25_foco(0.57, 0.34, z=1.18, t=2.2)
+    $ cam25_foco(0.52, 0.52, z=1.18, t=2.2)
     joice "Na próxima, passa lá em casa. Tem uma bruxa que tá só no lápis, e eu queria a sua opinião na cor."
     $ cam25_sai(1.2)
     $ favor_retornar("pagina_joice", "catalogo")
@@ -376,23 +376,23 @@ label pagina_joice_tulipas:
     $ g1_tira_gente()
     $ cam25_sai(0)
     $ renpy.show(("bg", "favor_pontes_entrada" + ("_noite" if time_period() == "noite" else "")))
-    $ g2_animal("pingo_deitado", 722, 718, 0.13)
-    show joice quadro_neutral at planos_pessoa(560, 1143, 0.42)
+    $ g2_animal("pingo_deitado", 800, 718, 0.13)
+    show joice quadro_neutral at planos_pessoa(500, 1143, 0.42) zorder 1
     with corte_g1
     "{i}[NOME_JOICE] espera no portão do Centro Pontes com a pintura nas mãos. Ela confere de novo se a tinta secou.{/i}"
-    $ cam25_foco(0.30, 0.62, z=1.32, t=2.4)
+    $ g2_cam25_animal(0.30, 0.62, z=1.32, t=2.4)
     joice "Secou faz três dias, eu sei. Tô conferindo mesmo assim."
     joice "Vamos combinar uma coisa? Eu digo o preço e paro de falar. Se eu continuar, você me olha feio."
     $ g2_bento("neutral", 1080, 1143, 0.42)
     with g2_entra
-    $ cam25_foco(0.44, 0.62, z=1.28, t=2.0)
+    $ g2_cam25_animal(0.44, 0.62, z=1.28, t=2.0)
     favor_bento "E aí, Joice! São essas? Deixa eu ver de pertinho."
     favor_bento "Lá em casa não pode ter tulipa de verdade. Faz mal pra cachorro, e o Pingo come tudo que cai no chão."
     favor_bento "Essas aqui ele pode olhar o dia inteiro."
     favor_bento "E foi tu que fortaleceu na página, né? Achei o preço das cópias rapidinho."
     "{i}Pingo entreabre os olhos e continua deitado.{/i}"
     favor_bento "E aí, quanto ficou?"
-    $ cam25_foco(0.30, 0.62, z=1.42, t=1.8)
+    $ g2_cam25_animal(0.30, 0.62, z=1.42, t=1.8)
     "{i}[NOME_JOICE] olha para você. O combinado é dizer o valor e parar de falar.{/i}"
     menu (tipo="conversa"):
         "Esperar em silêncio, com calma":
@@ -406,18 +406,18 @@ label pagina_joice_tulipas:
             joice "Deu mesmo. Ficou cento e oitenta."
     "{i}Ela não pede desculpa, não explica e não oferece desconto. Só espera.{/i}"
     $ g2_bento("positive", 1080, 1143, 0.42)
-    $ cam25_foco(0.44, 0.62, z=1.28, t=1.8)
+    $ g2_cam25_animal(0.44, 0.62, z=1.28, t=1.8)
     favor_bento "Fechou! Eu pago pela sua página, que aí já fica anotado. E vou pendurar logo, antes que ele lamba a moldura. Tamo junto, gente!"
     $ renpy.hide("favor_pessoa")
     with dissolve
     show joice quadro_positive
-    $ cam25_foco(0.30, 0.62, z=1.38, t=1.8)
+    $ g2_cam25_animal(0.30, 0.62, z=1.38, t=1.8)
     joice "Você viu? Eu falei o preço e não aconteceu nada de ruim!"
     joice "Já tirei a foto da pintura, com luz boa e sem sombra. Vai pro alto da página."
     $ pagina_joice_conq = True
     $ favor_retornar("pagina_joice", "continuidade")
     call pagina_joice_abrir from _pagina_joice_abrir_fim
-    $ cam25_foco(0.40, 0.60, z=1.16, t=1.8)
+    $ g2_cam25_animal(0.40, 0.60, z=1.16, t=1.8)
     if favor_historia_valor("pagina_joice", "guardado") == "guarda":
         joice "Tá tudo ali, com o meu nome! Agora falta aquilo que você guardou. Quando é que você vai me mostrar?"
         menu (tipo="conversa"):
