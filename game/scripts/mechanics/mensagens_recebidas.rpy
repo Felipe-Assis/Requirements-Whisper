@@ -99,7 +99,7 @@ screen mensagem_recebida_aviso(cid):
 # em mudo, o aviso continua dizendo quem ligou.
 label chamada_recebida_entrada(cid):
     if not (renpy.is_skipping() or renpy.in_rollback()):
-        play sound "audio/effects/cell_vibration.ogg"
+        $ rw_audio_chamada()
     show screen chamada_recebida_aviso(cid)
     return
 
