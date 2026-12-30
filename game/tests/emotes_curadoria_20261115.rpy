@@ -22,7 +22,7 @@ testsuite emotes_curadoria_20261115:
         $ renpy.show("bg escritorio_medica")
         $ set_time(15, 0)
         run Jump("im_saude_s3_observar_ambulatorio")
-        advance until "Vou precisar perguntar tudo de novo." timeout 30
+        advance until "Vou ter que perguntar de novo." timeout 30
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("doutora_2", "frustracao")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())
         screenshot rw_insp.cap("novo_saude_consulta")

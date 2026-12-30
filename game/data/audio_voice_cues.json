@@ -36,7 +36,7 @@
   },
   {
     "character": "saude_npc_ivo",
-    "text": "Da turma do computador? Então senta aí e aprende comigo o que não fazer. (risos)",
+    "text": "É da turma do computador? Então senta aí e aprende comigo o que não fazer! (risos)",
     "reaction": "risadinha",
     "reason": "Rubrica `(risos)` na fala de Ivo.",
     "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:53"
@@ -631,7 +631,7 @@
   },
   {
     "character": "developer_management",
-    "text": "Gostei das perguntas abertas. Glossário bom também mostra o que a gente ainda não sabe.",
+    "text": "Gostei que você deixou as perguntas em aberto. Assim a gente vê também o que ainda não sabe.",
     "reaction": "concordancia_aham",
     "reason": "Aprova as perguntas marcadas como dúvidas no glossário da primeira semana.",
     "source": "game/story/intermissoes/saude/s01.rpy:41"
@@ -873,7 +873,7 @@
   },
   {
     "character": "doutora_1",
-    "text": "Tive que escrever para os organizadores corrigindo o dado. Você imagina a vergonha.",
+    "text": "Tive que escrever para os organizadores, corrigindo o dado. Você imagina a vergonha.",
     "reaction": "suspiro",
     "reason": "Constrangimento de corrigir dado publicado.",
     "source": "game/story/intermissoes/saude/s02.rpy:129",
@@ -881,7 +881,7 @@
   },
   {
     "character": "doutora_2",
-    "text": "O senhor me desculpa. O sistema perdeu o que a gente fez. Vou precisar perguntar tudo de novo.",
+    "text": "O senhor me desculpa, viu? O sistema perdeu tudo que a gente fez. Vou ter que perguntar de novo.",
     "reaction": "suspiro",
     "reason": "Precisa refazer a entrevista do paciente depois da perda.",
     "source": "game/story/intermissoes/saude/s03.rpy:90",
@@ -889,7 +889,7 @@
   },
   {
     "character": "developer_security",
-    "text": "Eu prefiro comer aqui. Refeitório na sexta parece estação de metrô.",
+    "text": "Eu prefiro comer aqui. Sexta-feira o refeitório parece estação de metrô.",
     "reaction": "risadinha",
     "reason": "Compara o refeitório de sexta a estação de metrô.",
     "source": "game/story/intermissoes/saude/s04.rpy:28",
@@ -905,7 +905,7 @@
   },
   {
     "character": "developer_security",
-    "text": "Obrigado pela companhia. O bonsai é ótimo para almoçar junto, mas não discute log.",
+    "text": "Obrigado pela companhia. O bonsai é ótimo pra almoçar junto, mas não discute log.",
     "reaction": "risadinha",
     "reason": "Piada do bonsai que não discute log.",
     "source": "game/story/intermissoes/saude/s04.rpy:44",
@@ -913,7 +913,7 @@
   },
   {
     "character": "doutora_1",
-    "text": "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Não foi o melhor momento.",
+    "text": "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Eu sei, não foi o melhor momento.",
     "reaction": "suspiro",
     "reason": "Reconhece que interrompeu a reunião no pior momento.",
     "source": "game/story/intermissoes/saude/s04.rpy:57",
@@ -921,7 +921,7 @@
   },
   {
     "character": "doutora_1",
-    "text": "Agora vai almoçar. O [NOME_DEVELOPER_MANAGEMENT] deu até as três, e eu não quero ser a culpada pela sua fome.",
+    "text": "Agora vai almoçar. O [NOME_DEVELOPER_MANAGEMENT] deu até as três, e eu não quero levar a culpa pela sua fome.",
     "reaction": "risadinha",
     "reason": "Manda almoçar para não ser culpada da fome.",
     "source": "game/story/intermissoes/saude/s04.rpy:77",
@@ -929,7 +929,7 @@
   },
   {
     "character": "developer_management",
-    "text": "8? É quase o tamanho do cadastro inteiro.",
+    "text": "8? Mas isso é quase o tamanho do cadastro inteiro!",
     "reaction": "surpresa",
     "reason": "Espanto com a estimativa 8 no planning poker.",
     "source": "game/story/intermissoes/saude/s04.rpy:93",
@@ -937,7 +937,7 @@
   },
   {
     "character": "developer_project",
-    "text": "Eu estava estimando a internet do ambulatório.",
+    "text": "E eu, a internet do ambulatório.",
     "reaction": "risadinha",
     "reason": "Resposta irônica sobre a internet do ambulatório.",
     "source": "game/story/intermissoes/saude/s04.rpy:98",
@@ -945,7 +945,7 @@
   },
   {
     "character": "developer_test",
-    "text": "A resposta faltando é a minha favorita. O que o sistema faz? Soma como zero?",
+    "text": "Essa da resposta faltando é a minha favorita. O que o sistema faz? Soma como zero?",
     "reaction": "risadinha",
     "reason": "A resposta faltando é a favorita do testador.",
     "source": "game/story/intermissoes/saude/s04.rpy:126",
@@ -953,7 +953,7 @@
   },
   {
     "character": "doutora_1",
-    "text": "Porque já perdi tanta coisa que agora faço duas vezes.",
+    "text": "Porque eu já perdi tanta coisa que agora faço tudo duas vezes.",
     "reaction": "suspiro",
     "reason": "Explica por que faz tudo duas vezes depois de perder fichas.",
     "source": "game/story/intermissoes/saude/s04.rpy:152",
@@ -961,7 +961,7 @@
   },
   {
     "character": "doutora_1",
-    "text": "Sem nome. Gostei. Nome de paciente não sai desta sala.",
+    "text": "Sem nome, gostei. Nome de paciente não sai desta sala.",
     "reaction": "concordancia",
     "reason": "Aprova a ficha sem nome de paciente.",
     "source": "game/story/intermissoes/saude/s04.rpy:167",
@@ -1001,7 +1001,7 @@
   },
   {
     "character": "developer_coding",
-    "text": "Então você vai sofrer com revisão. Brincadeira. Mais ou menos. Revisão também é de concha em concha.",
+    "text": "Então você vai sofrer com revisão. Brincadeira... Mais ou menos. Revisão também é de concha em concha.",
     "reaction": "risadinha",
     "reason": "Brincadeira. Mais ou menos.",
     "source": "game/story/intermissoes/saude/comum.rpy:236",
@@ -1009,7 +1009,7 @@
   },
   {
     "character": "doutora_2",
-    "text": "Lembra da tela verdinha que eu pedi de brincadeira? Pois tem uma história aí.",
+    "text": "Lembra da tela verdinha que eu pedi de brincadeira? Então, tem uma história por trás.",
     "reaction": "risadinha",
     "reason": "Retoma a brincadeira da tela verdinha.",
     "source": "game/story/intermissoes/saude/comum.rpy:686",
@@ -1017,7 +1017,7 @@
   },
   {
     "character": "doutora_2",
-    "text": "Eu chutaria dois. Juro que chutaria dois.",
+    "text": "Eu ia chutar dois. Juro pra você, dois!",
     "reaction": "risadinha",
     "reason": "Juro que chutaria dois.",
     "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:169",
@@ -1025,7 +1025,7 @@
   },
   {
     "character": "doutora_2",
-    "text": "Cinco encontros, hein? Triagem, retorno, recepção, cronômetro e agora a Dona Célia.",
+    "text": "Cinco encontros, hein? Teve triagem, retorno, recepção, cronômetro e agora a Dona Célia.",
     "reaction": "risadinha",
     "reason": "Conta os cinco encontros em tom divertido.",
     "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:233",
@@ -1033,7 +1033,7 @@
   },
   {
     "character": "saude_npc_celia",
-    "text": "Achei. Mas achei porque já passei vergonha procurando antes.",
+    "text": "Achei! Também, depois da vergonha que eu passei procurando da outra vez...",
     "reaction": "risada_contida",
     "reason": "Ri de já ter passado vergonha procurando.",
     "source": "game/story/intermissoes/saude/retornos_pessoas.rpy:51",
@@ -1057,7 +1057,7 @@
   },
   {
     "character": "developer_coding",
-    "text": "Valeu, [player_name]. Eu ia passar a tarde otimizando consulta que não tinha culpa nenhuma.",
+    "text": "Valeu! Eu ia passar a tarde otimizando consulta que não tinha culpa nenhuma.",
     "reaction": "risadinha",
     "reason": "Consulta que não tinha culpa nenhuma.",
     "source": "game/story/intermissoes/saude/s05.rpy:56",
@@ -1065,7 +1065,7 @@
   },
   {
     "character": "developer_security",
-    "text": "Obrigado. Sozinho, eu ia passar a tarde achando que o relógio do servidor estava errado.",
+    "text": "Obrigado. Eu já tava quase botando a culpa no relógio do servidor.",
     "reaction": "risadinha",
     "reason": "Ia culpar o relógio do servidor.",
     "source": "game/story/intermissoes/saude/s05.rpy:138",
@@ -1073,7 +1073,7 @@
   },
   {
     "character": "developer_security",
-    "text": "Obrigado, [player_name]. Arrumar sala de servidor é a parte do trabalho que ninguém vê.",
+    "text": "Obrigado pela força. Arrumar sala de servidor é a parte do trabalho que ninguém vê.",
     "reaction": "suspiro",
     "reason": "Trabalho de sala de servidor que ninguém vê.",
     "source": "game/story/intermissoes/saude/s06.rpy:108",
@@ -1081,7 +1081,7 @@
   },
   {
     "character": "developer_test",
-    "text": "Valeu, [player_name]. Sozinho eu ia passar a tarde mexendo na configuração do robô, achando que o problema era ele.",
+    "text": "Valeu! Eu já ia desmontar a configuração do robô inteira, achando que o problema era ele.",
     "reaction": "risada_contida",
     "reason": "Ia mexer no robô achando o problema errado.",
     "source": "game/story/intermissoes/saude/s07.rpy:48",
@@ -1089,7 +1089,7 @@
   },
   {
     "character": "doutora_1",
-    "text": "Obrigada, [player_name]. E obrigada por falar com jeito. Detesto quando apontam erro como se fosse crime.",
+    "text": "Obrigada. E obrigada por falar com jeito. Detesto quando me apontam um erro como se fosse crime.",
     "reaction": "suspiro",
     "reason": "Detesta quando apontam erro como crime.",
     "source": "game/story/intermissoes/saude/s07.rpy:139",

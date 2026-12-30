@@ -70,7 +70,7 @@
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "surpresa",
-   "text": "8? É quase o tamanho do cadastro inteiro.",
+   "text": "8? Mas isso é quase o tamanho do cadastro inteiro!",
    "reason": "Estimativa 8 inesperada no planning poker."
   },
   {
@@ -78,7 +78,7 @@
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "duvida",
-   "text": "Você estava na especificação. Me lembra a regra?",
+   "text": "Você tava na especificação. Me lembra como é a regra?",
    "reason": "Pede para lembrar a regra da HAD."
   },
   {
@@ -86,7 +86,7 @@
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "preocupacao",
-   "text": "Porque já perdi tanta coisa que agora faço duas vezes.",
+   "text": "Porque eu já perdi tanta coisa que agora faço tudo duas vezes.",
    "reason": "Faz tudo duas vezes depois de já ter perdido fichas."
   },
   {
@@ -442,7 +442,7 @@
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "confusao",
-   "text": "E 'retorno', para elas, é a consulta de acompanhamento. Para o [NOME_DEVELOPER_CODING], já foi o valor que uma função devolve. Imagina a confusão numa reunião.",
+   "text": "E 'retorno', pra elas, é a consulta de acompanhamento. Pro [NOME_DEVELOPER_CODING], já foi o valor que uma função devolve. Imagina a confusão numa reunião!",
    "reason": "Compara sentidos diferentes da palavra retorno."
   },
   {
@@ -578,7 +578,7 @@
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "frustracao",
-   "text": "O senhor me desculpa. O sistema perdeu o que a gente fez. Vou precisar perguntar tudo de novo.",
+   "text": "O senhor me desculpa, viu? O sistema perdeu tudo que a gente fez. Vou ter que perguntar de novo.",
    "reason": "Pede desculpas ao paciente pelo historico perdido."
   },
   {
@@ -586,7 +586,7 @@
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "afeto",
-   "text": "Obrigada por não prometer o que ninguém sabia se dava. Prefiro esperar uns dias pela investigação a descobrir o problema na véspera.",
+   "text": "Obrigada por não me prometer uma coisa que ninguém sabia se dava. Melhor esperar uns dias pela investigação do que descobrir o problema na véspera.",
    "reason": "Agradece a honestidade sobre a investigacao."
   },
   {
@@ -602,7 +602,7 @@
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "constrangimento",
-   "text": "Tive que escrever para os organizadores corrigindo o dado. Você imagina a vergonha.",
+   "text": "Tive que escrever para os organizadores, corrigindo o dado. Você imagina a vergonha.",
    "reason": "Conta a vergonha de corrigir o dado enviado."
   },
   {
