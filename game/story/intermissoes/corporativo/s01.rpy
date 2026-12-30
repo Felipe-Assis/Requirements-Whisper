@@ -121,7 +121,7 @@ label im_corporativo_s1_observar_central:
     hide co_supervisora
     with dissolve
     $ corp_plano("central_atendimento_baia")
-    show co_paulo baia at corp_tela
+    show co_paulo baia at corp_tela zorder 41
     with corte_de_plano
     $ cam25_foco(0.62, y=0.40, z=1.10, t=6.0)
     "{i}Paulo é jovem, fala rápido e tem um post-it amarelo colado na borda do monitor. Ele aponta uma cadeira com o queixo e já atende.{/i}"

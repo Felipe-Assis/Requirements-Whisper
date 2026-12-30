@@ -87,7 +87,7 @@ label im_corporativo_s3_conversar_co_solicitante:
     "{i}Sob o colete refletivo, [NOME_CO_SOLICITANTE] veste uma camisa de trabalho clara, com as mangas dobradas.{/i}"
     with dissolve
     $ corp_foco(0.58, 1.12)
-    "{i}[NOME_CO_SOLICITANTE] está sentado numa cadeira emprestada perto da mesa da supervisora, com o capacete no colo.{/i}"
+    "{i}[NOME_CO_SOLICITANTE] está em pé perto da mesa da supervisora, com o celular na mão e o capacete debaixo do braço.{/i}"
     co_solicitante "Fala! O [NOME_CO_DEV] me mandou um print da tela nova, e eu mandei na hora pro Wellington."
     show co_solicitante retorno_thinking at corp_pos(1060, 0.58)
     $ cam25_sai(1.6)
