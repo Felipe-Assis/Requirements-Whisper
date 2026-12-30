@@ -184,6 +184,25 @@ init python in jogos_prova:
         store.jogos_som = som
         return f
 
+    def ultima_peca(solta=None):
+        """Solta só o primeiro prato e espera a visita. solta: segundos depois dela para soltar a última.
+        Devolve quando acabou, quantas peças caíram e se a tela avisou."""
+        som, store.jogos_som = store.jogos_som, False
+        m = jogos.Mesa()
+        m.comeca("louca", "tempo", s=71)
+        m.age("t")
+        avisou, i, zero = False, 0, None
+        while m.J.fase != "fim" and i < 60 * 105:
+            if m.J.rel <= 0 and zero is None:
+                zero = i
+            if zero is not None and solta is not None and i == zero + int(60 * solta):
+                m.age("t")
+            m.anda(1 / 60.0)
+            avisou = avisou or bool(m.T.dica and "Última peça" in m.T.dica.t)
+            i += 1
+        store.jogos_som = som
+        return round((i - (zero or 0)) / 60.0, 1), m.J.n, m.J.fase, avisou
+
     def tabela():
         """A lista de cada rota e semana. Devolve o que falhou."""
         f = []
@@ -256,6 +275,12 @@ testsuite evo_jogos:
     testcase regras_e_limites:
         $ rw_jogos_r = jogos_prova.regras()
         assert eval rw_jogos_r == []
+
+    testcase ultima_peca_da_louca:
+        $ rw_jogos_r = jogos_prova.ultima_peca()
+        assert eval 5 <= rw_jogos_r[0] < 6 and rw_jogos_r[1:] == (2, "fim", True)
+        $ rw_jogos_r = jogos_prova.ultima_peca(2)
+        assert eval 2 <= rw_jogos_r[0] < 3 and rw_jogos_r[1:] == (2, "fim", True)
 
     testcase tabela_das_rotas:
         $ rw_jogos_r = jogos_prova.tabela()

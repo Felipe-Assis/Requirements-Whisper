@@ -143,7 +143,7 @@ define jogos.REGRA = dict(
             (_("Soltar"), _("Toque na tela, ou espaço")),
             (_("Trocar"), _("Guarda a peça para depois. Botão Trocar, ou seta para cima")),
             (_("Encaixar"), _("Centro com centro. Em sequência, vale mais")),
-            (_("Acaba"), _("Quando a visita chega, em 75 segundos, ou na terceira quebra"))], None),
+            (_("Acaba"), _("Quando a visita chega, em 75 segundos, ou na terceira quebra. A última peça ainda vale: solte em 5 segundos, ou ela cai sozinha"))], None),
         (_("Sem pressa"), [], _("A peça espera a sua mão. Arraste ou use as setas, e solte quando quiser. São 24 peças, e os níveis são os mesmos."))],
     frescobol=[
         (_("Os dois jogam juntos"), [

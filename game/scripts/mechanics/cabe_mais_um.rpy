@@ -5,9 +5,11 @@
 # As regras não conhecem tela nem relógio. Repetem prototipos/celular8.js conta por conta,
 # inclusive a ordem dos sorteios: mudar a ordem muda a partida e quebra a comparação de
 # tests/evo_jogos.rpy. A dificuldade foi aprovada como está (C15).
+# Uma diferença, pedida na revisão: a última peça cai sozinha 5 s depois de a visita chegar.
+# No protótipo, a partida esperava para sempre.
 
 init -1 python in jogos_regras:
-    L = dict(CX=306, TEMPO=75, PECAS=24, META=720, NIV=(0, 200, 450, 721, 1200))
+    L = dict(CX=306, TEMPO=75, FOLGA=5, PECAS=24, META=720, NIV=(0, 200, 450, 721, 1200))
     # Tudo em pixels do celular. w: largura. h: altura. m: peso. b: para que lado o peso puxa.
     LOUCA = dict(
         raso=dict(w=200, h=24, m=3), fundo=dict(w=170, h=40, m=3), tigela=dict(w=138, h=58, m=2.4),
@@ -41,7 +43,7 @@ init -1 python in jogos_regras:
 
     def louca_nova(modo="tempo", s=1):
         J = Estado(jogo="louca", modo="calma" if modo == "calma" else "tempo", z=semente(s), fase="pronto", t=0.0,
-            rel=L["TEMPO"], falta=L["PECAS"], pilha=[], caidas=[], pts=0, combo=0, maior=0, perf=0, pares=0, quebrou=0,
+            rel=L["TEMPO"], folga=L["FOLGA"], falta=L["PECAS"], pilha=[], caidas=[], pts=0, combo=0, maior=0, perf=0, pares=0, quebrou=0,
             saco=[], guard="copo", mov=None, n=0, ev=[], lado=1, alto=0, c=L["CX"], vel=0.0, esp=0.0, acaba=None,
             motivo=None, de_pe=0, bal=0.0)
         _l_vem(J, "raso")
@@ -138,6 +140,10 @@ init -1 python in jogos_regras:
             J.rel -= dt
             if J.rel <= 0:
                 J.rel, J.acaba = 0, "visita"
+        elif J.modo == "tempo" and J.acaba and J.mov and not J.mov.cai:
+            J.folga -= dt
+            if J.folga <= 0:
+                louca_solta(J)
         m = J.mov
         if not e.dir:
             J.vel = 0
@@ -213,7 +219,7 @@ init python in jogos:
         def inicio(self, m):
             T = m.T
             T.cam = T.cx = T.trem = 0.0
-            T.marco, T.vi, T.arrasta, m.J.hmax = 0, None, 0, 0
+            T.marco, T.vi, T.arrasta, T.ultima, m.J.hmax = 0, None, 0, False, 0
             t = __("Arraste ou use ◄ ►.|Depois, Soltar") if m.modo == "calma" else __("Toque, ou aperte espaço,|para soltar")
             T.dica = Estado(t=t, v=99)
             m.diz(t + ".")
@@ -318,6 +324,11 @@ init python in jogos:
                         T.marco += 1
                         toca("louca-marco")
             v = J.mov
+            if m.modo == "tempo" and J.acaba and v and not v.cai and not T.ultima:
+                T.ultima = True
+                t = __("Última peça!|Ela cai sozinha em %s segundos") % regras.L["FOLGA"]
+                T.dica = Estado(t=t, v=regras.L["FOLGA"])
+                m.diz(t + ".")
             if v is not None and v is not T.vi:
                 T.vi = v
                 if J.n > 1:
@@ -482,6 +493,8 @@ init python in jogos:
             fim = tempo and J.rel <= 10 and J.fase == "jogo" or not tempo and J.falta <= 4
             if J.fase == "fim":
                 t = __("Chegou!") if J.motivo == "visita" else __("Acabou")
+            elif tempo and J.acaba:
+                t = __("Última peça")
             elif tempo:
                 t = (__("Tá chegando! %s") if fim else __("%s s")) % int(math.ceil(J.rel))
             else:
