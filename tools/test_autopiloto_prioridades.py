@@ -2,6 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
+import random
 import textwrap
 import unittest
 
@@ -32,6 +33,18 @@ class AutopilotoCompatibilidadeTests(unittest.TestCase):
                 resultado = funcao_piloto("_escolher_mapa", ns)()
                 self.assertEqual(ops[2]["valor"], resultado)
                 ns["_erro"].assert_not_called()
+
+    def test_teste_animado_decide_e_pula_a_opcao_que_nao_encerra(self):
+        caso = {"decisao": ("Qual versão?", [("A", "", ""), ("B", "", ""), (None, "", "")])}
+        for modo, esperados in (("primeira", {"A"}), ("ultima", {"B"}), ("aleatorio", {"A", "B"})):
+            with self.subTest(modo=modo):
+                decidir = Mock()
+                ns = {"store": SimpleNamespace(ta_caso=lambda: caso, ta_decidir=decidir),
+                      "ap": SimpleNamespace(modo=modo, rng=random.Random(1))}
+                funcao_piloto("_ordenar", ns)
+                codigo = funcao_piloto("_teste_animado", ns)()
+                self.assertIn(codigo, esperados)
+                decidir.assert_called_once_with(codigo)
 
     def test_chat_do_piloto_usa_escolhas_reais_sem_rede(self):
         fixture = chat_fixture.RoteiroTests()
