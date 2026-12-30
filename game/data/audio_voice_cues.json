@@ -501,21 +501,21 @@
     "text": "Essa ordem eu assino. Só não conta pra ele que eu concordei tão rápido.",
     "reaction": "concordancia",
     "reason": "Concorda com total certo, retenção e só depois investimento, na conversa da marmita.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:138"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:140"
   },
   {
     "character": "st_mobile",
     "text": "Davi ri alto. Você lembra do almoço da Bia aparecendo duas vezes no app.",
     "reaction": "risada_aberta",
     "reason": "Davi é explicitamente quem ri da história do SMS; não atribuir riso ao narrador.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:53"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:55"
   },
   {
     "character": "st_mentora",
     "text": "Tainá ri, e Davi aproveita a distração para cortar mais um pedaço do bolo.",
     "reaction": "risadinha",
     "reason": "Tainá é explicitamente quem ri; cortar bolo pertence a Davi e não pede outra voz.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:140"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:142"
   },
   {
     "character": "st_mentora",
@@ -704,7 +704,7 @@
     "text": "Combinado. Eu vou lembrar das nossas voltas mesmo sem as fotos.",
     "reaction": "concordancia_aham",
     "reason": "Aceita descartar as imagens sem apagar o valor do passeio.",
-    "source": "game/story/favores/08_campus_avesso.rpy:150"
+    "source": "game/story/favores/08_campus_avesso.rpy:153"
   },
   {
     "character": "favor_nara",
@@ -1140,7 +1140,7 @@
     "text": "Pelo menos essa é engraçada. As reclamações do banco não eram.",
     "reaction": "risadinha",
     "reason": "Pelo menos é engraçada.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:83",
+    "source": "game/story/rota_startup/st_10_almoco.rpy:85",
     "curation": "e7-20261114"
   },
   {
@@ -1605,21 +1605,21 @@
     "text": "Ué, mas ontem abria!",
     "reaction": "surpresa",
     "reason": "A página sumiu.",
-    "source": "game/story/favores/20_plaquinha.rpy:302"
+    "source": "game/story/favores/20_plaquinha.rpy:303"
   },
   {
     "character": "favor_bento",
     "text": "Ele é meu! Segura ele aí, por favor? Eu tô... eu tô chegando!",
     "reaction": "suspiro",
     "reason": "Alívio de quem recebe a ligação.",
-    "source": "game/story/favores/20_plaquinha.rpy:355"
+    "source": "game/story/favores/20_plaquinha.rpy:357"
   },
   {
     "character": "favor_bento",
     "text": "Olha lá o cria! Fugiu e voltou. Esse aí treina todo dia.",
     "reaction": "risadinha",
     "reason": "Fecha a história rindo do Pingo.",
-    "source": "game/story/favores/20_plaquinha.rpy:416"
+    "source": "game/story/favores/20_plaquinha.rpy:420"
   },
   {
     "character": "joice",

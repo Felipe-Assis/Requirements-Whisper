@@ -3,6 +3,8 @@
 # Cena social: marmita coletiva, pistas para a arquitetura e para usabilidade.
 
 label st_10_almoco:
+    $ renpy.dynamic("foto_detalhe")
+    $ foto_detalhe = "bolo"
     $ set_available("st_estudante")
     $ set_time(12, 30)
 
