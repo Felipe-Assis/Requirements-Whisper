@@ -62,7 +62,7 @@ init python:
         if fatos:
             return __(route_data()["produto"]) + " · " + fatos[-1]["titulo"]
         empresa = _("ISR-UG") if current_route() == "saude" else __(route_data()["empresa"])
-        return _("{empresa} · conversa com {nome}").format(empresa=empresa, nome=__(AMIGOS_DATA[cid]["name"]))
+        return __("{empresa} · conversa com {nome}").format(empresa=empresa, nome=__(AMIGOS_DATA[cid]["name"]))
 
     def chat_resposta_local(cid, mensagem):
         if cid == "joice":

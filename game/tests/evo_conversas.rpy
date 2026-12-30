@@ -10,6 +10,26 @@ testsuite evo_conversas:
         $ contato_st_mentora = True
         $ disponivel_st_mentora = True
 
+    after testcase:
+        if eval hasattr(renpy, "_evo_traducao"):
+            $ renpy.game.script.translator.strings["english"].translations = renpy._evo_traducao
+            $ del renpy._evo_traducao
+            run Language(None)
+
+    testcase cabecalho_ingles:
+        # Tradução temporária, independente da extração por lote.
+        python hide:
+            ingles = renpy.game.script.translator.strings["english"]
+            renpy._evo_traducao = ingles.translations
+            ingles.translations = ingles.translations.copy()
+            ingles.translations["{empresa} · conversa com {nome}"] = "{empresa} · chat with {nome}"
+        run Language("english")
+        run Call("chat_amigo")
+        advance until screen "chat_with_backend"
+        pause 0.4
+        screenshot rw_insp.cap("evo_cabecalho_en")
+        assert eval chat_contexto_resumo() == "GranaGo · chat with " + __(AMIGOS_DATA["st_mentora"]["name"])
+
     testcase cabecalho:
         run Call("chat_amigo")
         advance until screen "chat_with_backend"
