@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from tools import aplica_falas as h
 
@@ -176,6 +177,35 @@ class Aplicacao(unittest.TestCase):
             h.aplicar({self.path: ("A", "B"), self.voz: ("divergente", "C")})
         self.assertEqual(self.path.read_bytes(), b"A")
         self.assertEqual(self.voz.read_bytes(), b"[]\n")
+
+    def test_retorno_continua_apos_bloqueio_e_preserva_edicao_posterior(self):
+        a, b, c, d = [self.path.with_name(nome + ".rpy") for nome in "abcd"]
+        mudancas = {p: ("antes", "depois") for p in (a, b, c, d)}
+        for path in mudancas:
+            path.write_bytes(b"antes")
+        h.registrar(self.game, self.recibo, mudancas, {})
+        substituir = h.os.replace
+
+        def falhar(tmp, path):
+            if path == d:
+                b.write_bytes(b"outra frente")
+                raise PermissionError("falha inicial")
+            if path == c and path.read_bytes() == b"depois":
+                raise PermissionError("em uso")
+            substituir(tmp, path)
+
+        with patch.object(h.os, "replace", falhar), self.assertRaisesRegex(OSError, "falha inicial.*recibo"):
+            h.aplicar(mudancas)
+        self.assertEqual([p.read_bytes() for p in mudancas], [b"antes", b"outra frente", b"depois", b"antes"])
+        b.write_bytes(b"antes")
+        h.desfazer(self.game, self.recibo)
+        self.assertEqual(c.read_bytes(), b"antes")
+
+    def test_recibo_invalido(self):
+        for texto in ("{", "[]", "{}", '{"arquivos":[]}', '{"arquivos":{"story/cena.rpy":{}}}'):
+            with self.subTest(texto=texto), self.assertRaisesRegex(ValueError, "Recibo inválido"):
+                self.recibo.write_text(texto)
+                h.desfazer(self.game, self.recibo)
 
     def test_recibo_nao_pode_sair_das_pastas_reservadas(self):
         self.recibo.write_text(json.dumps({"arquivos": {"story/../tests/outra.rpy": {}}}))

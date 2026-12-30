@@ -9,6 +9,7 @@
 Os dados e a base Git vêm sempre do checkout da ferramenta. Para um ensaio
 parcial, --somente-prontas deixa as recusadas de fora. Revise as esperas e
 traduções listadas no recibo antes de integrar o lote.
+Desfaça os lotes do último para o primeiro, pois os índices são compartilhados.
 """
 
 import argparse
@@ -478,11 +479,13 @@ def conferir(game, propostas, fontes):
     return mudancas, recusadas, {"falas": detalhes, "esperas": lista}
 
 
-def gravar(path, texto):
+def gravar(path, esperado, texto):
     tmp = NamedTemporaryFile(dir=path.parent, delete=False)
     try:
         with tmp:
             tmp.write(texto.encode())
+        if path.read_bytes() != esperado.encode():
+            raise ValueError(f"{path}: mudou após a conferência")
         os.replace(tmp.name, path)
     finally:
         Path(tmp.name).unlink(missing_ok=True)
@@ -492,13 +495,19 @@ def aplicar(mudancas):
     escritos = []
     try:
         for path, (antes, depois) in mudancas.items():
-            if path.read_bytes() != antes.encode():
-                raise ValueError(f"{path}: mudou após a conferência")
-            gravar(path, depois)
+            gravar(path, antes, depois)
             escritos.append(path)
-    except BaseException:
+    except BaseException as erro:
+        falhas = []
         for path in reversed(escritos):
-            gravar(path, mudancas[path][0])
+            antes, depois = mudancas[path]
+            try:
+                gravar(path, depois, antes)
+            except (OSError, ValueError) as falha:
+                falhas.append(f"{path}: {falha}")
+        if falhas:
+            raise OSError(f"{erro}. Retorno incompleto. Confira os arquivos e use desfazer --recibo "
+                          f"com o recibo do lote. Pendências: {', '.join(falhas)}") from erro
         raise
 
 
@@ -513,13 +522,22 @@ def registrar(game, recibo, mudancas, detalhes):
 
 def desfazer(game, recibo):
     mudancas = {}
-    for arq, item in json.loads(recibo.read_text("utf-8"))["arquivos"].items():
+    try:
+        arquivos = json.loads(recibo.read_text("utf-8"))["arquivos"]
+    except (ValueError, KeyError, TypeError) as erro:
+        raise ValueError(f"Recibo inválido: {recibo}") from erro
+    if not isinstance(arquivos, dict) or not arquivos:
+        raise ValueError(f"Recibo inválido: {recibo} sem arquivos")
+    for arq, item in arquivos.items():
         path = (game / arq).resolve()
         if not path.is_relative_to(game) or path.relative_to(game).as_posix() != arq or not (
             arq == CHAT or arq in {"data/" + n for n in INDICES}
             or arq.startswith(("story/", "tl/english/")) and arq.endswith(".rpy")
         ):
             raise ValueError(f"Caminho inválido no recibo: {arq}")
+        if (not isinstance(item, dict) or not isinstance(item.get("antes"), str)
+                or not isinstance(item.get("sha256"), str) or not re.fullmatch("[0-9a-f]{64}", item["sha256"])):
+            raise ValueError(f"Recibo inválido: confira antes e sha256 de {arq}")
         raw = path.read_bytes()
         if raw == item["antes"].encode():
             continue
