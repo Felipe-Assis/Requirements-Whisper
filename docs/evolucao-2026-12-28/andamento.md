@@ -55,7 +55,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M09 | Letreiro com o nome do lugar | Base pronta | 17 lugares prontos; aparece no jogo depois da 1A, 1C e 2A |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
-| P03 | Objetos pequenos na aproximação | Sendo feito | prontos em onze cenas; entram junto com os textos da 1C |
+| P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
 | P05 | Emotes sem rosto | Aprovado pelo dono, falta juntar | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |
 | D14 | Fonte padrão do jogo | Aprovado pelo dono, falta fazer | opção A no jogo; outra letra dentro do celular e do notebook, em comparação nas telas novas; troca depois de 2A, 2B, 2D e 2E |

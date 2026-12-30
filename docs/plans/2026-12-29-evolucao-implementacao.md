@@ -392,7 +392,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 1E | luz, sombra e nitidez na main | luz `dd0279c4`, junção `08c9d999`; sombra e nitidez `2b269d3f`, junção `ed7f800f` | lint e quatro suítes na junção; duas revisões Opus | conferir na web e em celular |
 | 1F | pronta e revisada pelo Opus | `020daf47` | `evo_emotes` 28, `evo_emotes_encaixe`, `emotes_personagens` 27 | aplicar os textos da 1C por ID; três do celular com a 2A |
 | 1G | na main | `cfa8dc11` | 17 pares para ouvir | trecho das cenas com a 1C |
-| 1H | pronta em onze cenas | `da8d853b` | lint, 90 casos, onze chamadas conferidas sobre a 1C, onze pranchas aceitas pela coordenação | aplicar o patch com a 1C |
+| 1H | na main | `da8d853b`, `aa9bf57c`, junção `db9db138` | lint e quatro suítes na junção; onze pranchas aceitas | — |
 | Fonte (D14) | opção A aprovada; letra dos aparelhos em comparação | `d37ea6ac` (página) | página conferida em 1500 e 390 px | troca depois de 2A, 2B, 2D e 2E na main e antes das imagens do guia |
 | 1I | na main, ainda desligada | b2bcc4a9 | Astra Medium, junto com os dois patches | encaixe com a chegada da 1A e com `cenario_endereco` da 1C |
 | Caixa (T07) | em andamento | | | Opus High; Astra revisa; sobre `48823662` da 1B, `screen say` só |

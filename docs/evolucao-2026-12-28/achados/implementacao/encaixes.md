@@ -43,7 +43,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Marca de escolhido (1B).** ✓ da altura da letra, junto do texto, e botão sem marca com texto centrado. Peça comum `painel_botao` e `rw_marcas`: notebook, bancadas, celular, câmera (2F) e menus usam a mesma.
 - [x] **Ligação recebida.** Vibra e só toca se a pessoa ligou o toque. Na main em `6edb5f45`.
 
-- [ ] **Objetos pequenos (1H), prontos em `da8d853b`.** Onze cenas; os lembretes do Compasso saíram porque o vidro não aparece. Ao juntar a 1C, aplicar `objetos-1c.patch`, nas provas da `1h-b`, provado sobre `aeeeb1b0`. Independe da posição da Emily no Encaixe.
+- [x] **Objetos pequenos (1H), prontos em `da8d853b`.** Onze cenas; os lembretes do Compasso saíram porque o vidro não aparece. Ao juntar a 1C, aplicar `objetos-1c.patch`, nas provas da `1h-b`, provado sobre `aeeeb1b0`. Independe da posição da Emily no Encaixe.
 - [x] **Faixa da feira.** O texto vem da camada `servico_local` e já aparece na cena; a prova antiga mostrava só o fundo.
 - [ ] **Hora do céu (1C, segundo lote).** A história se passa em janeiro e fevereiro; no Rio escurece perto das 19h. Regra e faixas em [consistencia.md](consistencia.md). Terraço da Startup às 18:00 com noite fechada é erro certo; a lista completa vem no `consistencia-1.md`.
 
@@ -172,4 +172,4 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Testes Python na main.** Não vinham sendo rodados por todas as frentes. Sete eram testes atrasados e foram acertados. Restam: horas novas, traduções guardadas e volume da voz (1C); conversa (2A); contraste dos botões (1B); lembrança na dobra da cama (Encaixe). Toda entrega passa a rodar todos.
 - [ ] **Encaixes da 1D.** 2A: ensinar o autopiloto a responder `teste_animado_tela`. 2B: `coworking_tela_material("demonstracao")` tem dois desenhos, e o da 1D vale com revisão incorporada. 3A: `call teste_animado("st_excluir")` devolve "A" ou "B"; o caso da semana 4 é novo em `TESTES_ANIMADOS`.
 - [ ] **Fotos (2F), corrigidas em `eeaf9c25`,** em releitura. 37 casos na branch. Falta traduzir os textos de `provas/2f-c/textos.md` e testar na web e em celular.
-- [ ] **Objetos próximos (1H), `aa9bf57c`,** já sobre as falas da 1C, em prova de junção. O teste das salas passou a aceitar a luminária na chegada da Startup.
+- [x] **Objetos próximos (1H) na main,** junção `db9db138`. O teste das salas aceita a luminária na chegada da Startup.
