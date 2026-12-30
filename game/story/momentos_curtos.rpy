@@ -359,8 +359,10 @@ label momento_o_aviso:
     scene bg campus_sala_dia
     with dissolve
     "{i}Sábado de manhã, na sala de estudo da faculdade. Duas pessoas olham um papel novo no mural, e uma delas já está com o celular na mão.{/i}"
+    $ foto_codigo = "rede"
     "Estudante" "Oi! Você é daqui também? Isso é verdade? Eu paguei tudo, e aqui diz que vão cancelar hoje!"
     window hide
+    $ foto_codigo = None
     call screen momento_aviso_papel
     window auto
     if _return == "tirinha":

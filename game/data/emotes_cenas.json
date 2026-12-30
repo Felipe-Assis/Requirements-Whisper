@@ -135,7 +135,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_10_almoco.rpy:83",
+   "source": "game/story/rota_startup/st_10_almoco.rpy:85",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "reticencias",
