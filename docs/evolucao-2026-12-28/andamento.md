@@ -107,7 +107,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| P07, P08 | Sons e suspiros | Sendo feito | aprovados; entrando no jogo |
+| P07, P08 | Sons e suspiros | Sendo feito | papel, foto, cordão e suspiros na main; vibração, candidatura e reunião faltam nas cenas (1C) |
 | V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
 | V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |
