@@ -71,10 +71,10 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 | `favor_historia_foto_joice_cena` · `elif etapa == "continuidade"; if favor_historia_valor("foto_joice", "presente")` · linha 164 | Quero deixar na mesa do quarto | `favor_escolher("foto_joice", "destino_presente", "mochila")` |
 | `favor_historia_foto_joice_cena` · `elif etapa == "continuidade"; if favor_historia_valor("foto_joice", "presente")` · linha 168 | Vou conservar na mochila por enquanto | `favor_escolher("foto_joice", "destino_presente", "mochila")` |
 | `favor_jardim_joice_cena` · `if etapa == "conhecer"` · linha 215 | Observar do banco | Resposta: "{i}Vocês sentam a uma distância confortável. O gato continua com seu próprio horário.{/i}" |
-| `favor_jardim_joice_cena` · `if etapa == "conhecer"` · linha 217 | Perguntar se ele costuma se aproximar | Resposta: joice "Às vezes. Vamos deixar ele decidir." |
+| `favor_jardim_joice_cena` · `if etapa == "conhecer"` · linha 217 | Perguntar se ele costuma se aproximar | Resposta: joice "Às vezes ele vem. Vamos deixar ele decidir." |
 | `favor_jardim_joice_cena` · `if etapa == "conhecer"` · linha 219 | Seguir o caminho sem se aproximar | `favor_escolher("foto_joice", "jardim_encontro", True)`; `return True` |
 | `favor_jardim_joice_cena` · `elif etapa == "tigela"` · linha 234 | Levar a tigela até a pessoa responsável | `fh_tigela = favor_emprestar("foto_joice", "jardim_tigela", _("Responsável pelo jardim"), im_semana_atual)`; `favor_devolver("foto_joice", "jardim_tigela")`; `favor_escolher("foto_joice", "jardim_tigela_entregue", True)` |
-| `favor_jardim_joice_cena` · `elif etapa == "tigela"` · linha 242 | Preferir só acompanhar Joice | Resposta: joice "Pode. A entrega continua comigo." |
+| `favor_jardim_joice_cena` · `elif etapa == "tigela"` · linha 242 | Preferir só acompanhar Joice | Resposta: joice "Pode. A tigela eu entrego." |
 | `favor_jardim_joice_cena` · `else` · linha 254 | Pensar num nome ou rever o apelido | `call favor_jardim_escolher_nome` |
 | `favor_jardim_joice_cena` · `else` · linha 256 | Só ficar um pouco aqui | Resposta: "{i}O banco, a sombra e a companhia bastam por enquanto.{/i}" |
 | `favor_jardim_escolher_nome` · linha 265 | Nori | `fh_nome = "Nori"` |

@@ -183,7 +183,7 @@ testsuite informacoes_cenarios:
             advance until screen "choice" timeout 30
             click "Por enquanto, só nesta"
             pause until not screen "choice" timeout 30
-            advance until "Tenho um guarda-chuva" timeout 30
+            advance until "Eu tenho um guarda-chuva" timeout 30
         click "Ler painel"
         screenshot rw_insp.cap("mostra_leitura_" + str(variante), maior)
         click "Fechar leitura"
@@ -192,8 +192,8 @@ testsuite informacoes_cenarios:
         $ rw_fh_piloto.desligar()
         assert not eval renpy.showing("mostra_cartoes")
         run Jump("rw_mostra_continuidade")
-        # Quem não quis guardar os cartões ouve "Guardei os três cartões".
-        advance until "os três cartões"
+        # Quem não quis guardar os cartões ouve "Os três cartões ficaram comigo".
+        advance until "Os três cartões ficaram"
         assert eval renpy.showing("mostra_cartoes")
         screenshot rw_insp.cap("mostra_continuidade_" + str(variante), maior)
         $ rw_fh_piloto.ligar(variante)

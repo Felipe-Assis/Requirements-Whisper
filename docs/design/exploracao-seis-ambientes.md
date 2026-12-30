@@ -118,12 +118,12 @@ cliques por baixo dela. Esc/Backspace fecham a folha primeiro; depois fecham a
 inspeção e devolvem o jogador à mesma sala. A navegação entre salas permanece na
 tela do interior, com a regra existente de distância e abertura.
 
-O campus tem uma base diurna entre 6h e 17h59 e uma noturna a partir de 18h
+O campus tem uma base diurna entre 6h e 18h59 e uma noturna a partir de 19h
 (também antes de 6h). Os objetos usam as mesmas posições nas duas variantes. A
 inspeção é acessada na visita ao interior; a escolha curta das noites do campus
 continua com sua tela própria de atividades, sem uma segunda navegação livre.
 
-A casa de Joice usa dia entre 6h e 11h59, tarde entre 12h e 17h59 e noite nas
+A casa de Joice usa dia entre 6h e 11h59, tarde entre 12h e 18h59 e noite nas
 demais horas. A ocasião de chuva da semana 5 usa a variante de chuva prevista
 pela rotina de Joice; não existe um novo simulador de clima ou uma combinação
 separada de chuva noturna. Convite e presença continuam obrigatórios em qualquer

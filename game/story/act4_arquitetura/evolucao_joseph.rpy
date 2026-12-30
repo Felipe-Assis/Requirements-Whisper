@@ -13,16 +13,16 @@ label evolucao_joseph_renan:
     show developer_coding thinking at sa_lugar(center_zoom, 900, 0.80)
     with dissolve
     "{i}A sala esvazia. [NOME_DEVELOPER_CODING] continua na frente do quadro, com um e-mail aberto e nenhuma palavra escrita.{/i}"
-    developer_coding "Você tem dez minutos? Preciso escrever uma coisa e estou enrolando. Já organizei os cabos."
+    developer_coding "Você tem dez minutos? Eu preciso escrever uma coisa e tô enrolando. Já organizei até os cabos."
     $ joseph_quadro(1)
-    developer_coding "Testei a biblioteca de datas que a gente quer usar. Marquei um retorno para o dia 10, às 21h30. Ela devolveu dia 11."
+    developer_coding "Eu testei a biblioteca de datas que a gente quer usar. Marquei um retorno pro dia 10, às 21h30, e ela me devolveu dia 11."
     $ joseph_quadro(2)
     "{i}Você testa às 20h. Dia 10. Às 21h, dia 11.{/i}"
-    developer_coding "Ela converte para o horário universal, que está três horas na frente, e depois mostra só a data. Para nós, o paciente da noite chega no dia errado."
+    developer_coding "Ela converte pro horário universal, que tá três horas na frente, e depois mostra só a data. Aí o paciente da noite aparece no dia errado."
     show developer_coding serious at sa_lugar(center_zoom, 900, 0.80)
     $ cam25_foco(0.50, 0.30, 1.16, t=2.4)
-    developer_coding "O defeito é fácil. O difícil é quem mantém a biblioteca. Renan. Foi meu estagiário."
-    developer_coding "Eu revisava o código dele com uma palavra: refazer. Ele durou dois meses. Agora eu preciso avisar que ele errou. De novo."
+    developer_coding "O defeito é fácil. O difícil é quem cuida da biblioteca, o Renan. Ele foi meu estagiário."
+    developer_coding "Eu revisava o código dele com uma palavra só: refazer. Ele durou dois meses. E agora eu tenho que avisar que ele errou. De novo."
     menu (tipo="conversa"):
         "Como o relato começa?"
         "Com os passos, o que você esperava e o que apareceu":
@@ -36,9 +36,9 @@ label evolucao_joseph_renan:
             "{i}Quem recebe não sabe qual data, qual hora nem o que deveria aparecer. Vocês trocam a frase por três partes: passos, esperado e obtido.{/i}"
         "Já com a correção pronta, sem explicar o problema":
             $ joseph_relato = "correcao"
-            developer_coding "Já tenho a correção. São quatro linhas. Mando e pronto."
+            developer_coding "Mas a correção eu já tenho, são quatro linhas. Mando e pronto."
             "{i}Você pergunta se ela funciona em Manaus, uma hora atrás do Rio. Ele abre a boca e fecha.{/i}"
-            developer_coding "Se eu mando só a resposta, ele não consegue ver que eu respondi a pergunta errada."
+            developer_coding "Se eu mando só a resposta, ele nem tem como ver que eu respondi a pergunta errada."
             "{i}A correção pode ir junto, mas depois. Primeiro entram os passos, o esperado e o obtido.{/i}"
     $ joseph_quadro(3)
     # O quadro é o assunto: a câmera desliza até ele.
@@ -50,16 +50,16 @@ label evolucao_joseph_renan:
         "Sugerir que ele diga o que gostou na biblioteca":
             $ joseph_recado = "gostou"
             show developer_coding thinking at sa_lugar(center_zoom, 900, 0.80)
-            developer_coding "Os nomes das funções são ótimos. Dá para ler sem manual. Eu passei dois meses sem dizer isso a ele. Escrevo agora."
+            developer_coding "Os nomes das funções são ótimos, dá pra ler sem manual. Eu passei dois meses sem dizer uma coisa dessas pra ele. Vou escrever agora."
         "Sugerir que ele assine só com o próprio nome":
             $ joseph_recado = "nome"
             show developer_coding thinking at sa_lugar(center_zoom, 900, 0.80)
-            developer_coding "Só Joseph. Sem cargo, sem ‘à disposição’. Se ele quiser responder à pessoa, a pessoa está ali. Se quiser responder ao defeito, também."
+            developer_coding "Só Joseph. Sem cargo, sem ‘à disposição’. Se ele quiser responder pra mim, eu tô ali. Se quiser falar só do defeito, também serve."
     show developer_coding serious at sa_lugar(center_zoom, 900, 0.80)
-    developer_coding "Enviei. Não dá para desfazer. Testei isso uma vez, também."
+    developer_coding "Enviei. Não dá pra desfazer. Isso eu também já testei uma vez."
     show developer_coding neutral at sa_lugar(center_zoom, 900, 0.80)
     $ cam25_sai(1.6)
-    developer_coding "Vai para casa. Eu fico mais um minuto, vendo se chega resposta. Um minuto. Pode cronometrar."
+    developer_coding "Vai pra casa. Eu fico mais um minuto, pra ver se chega resposta. Um minuto, pode cronometrar."
     $ add_friendship_point("developer_coding", 1)
     hide developer_coding
     with dissolve
@@ -71,9 +71,9 @@ label evolucao_joseph_risoto:
     show developer_coding panela at sa_lugar(center_zoom)
     with dissolve
     "{i}[NOME_DEVELOPER_CODING] abre espaço entre as caixas de pizza e põe na bancada uma panela enrolada num pano de prato.{/i}"
-    developer_coding "Risoto. Eu tinha prometido para um dia de deploy. Está escrito em algum lugar que hoje foi um."
+    developer_coding "Risoto. Eu tinha prometido pra um dia de deploy, e tá escrito em algum lugar que hoje foi um."
     show developer_coding retorno_positive at sa_lugar(center_zoom)
-    developer_coding "Quarenta minutos, uma concha de cada vez. Trouxe pratos. Ninguém come isto num guardanapo."
+    developer_coding "Quarenta minutos mexendo, uma concha de cada vez. E eu trouxe prato, que ninguém vai comer isso num guardanapo."
     if encontro_feito("saude"):
         call mensagem_recebida_entrada("joice") from _s20_joice_risoto
         show joice portrait at retrato_remoto
@@ -84,13 +84,13 @@ label evolucao_joseph_risoto:
     show developer_coding retorno_thinking at sa_lugar(center_zoom)
     $ cam25_foco(0.55, 0.36, 1.18, t=2.4)
     if joseph_relato:
-        developer_coding "O Renan respondeu. Corrigiu em dois dias, com um teste para as 21h30. E outro para Manaus, que eu não pedi."
+        developer_coding "O Renan respondeu. Corrigiu em dois dias, com um teste pras 21h30. E outro pra Manaus, que eu nem pedi."
         developer_coding "No fim ele escreveu: ‘Obrigado por explicar.’ Quatro anos depois. Eu li três vezes. Na quarta, fui picar cebola."
     else:
-        developer_coding "Passei anos revisando código sem explicar o motivo. Hoje, no meio do deploy, todo mundo perguntou e todo mundo respondeu. Foi por isso que deu certo."
+        developer_coding "Eu passei anos revisando código sem explicar o motivo. Hoje, no meio do deploy, todo mundo perguntou, todo mundo respondeu, e deu certo."
     show developer_coding retorno_positive at sa_lugar(center_zoom)
     $ cam25_sai(1.6)
-    developer_coding "Agora come. Está no ponto por mais quatro minutos. Isso eu testei."
+    developer_coding "Agora come. Tá no ponto por mais quatro minutos. Isso eu testei."
     hide developer_coding
     with dissolve
     return

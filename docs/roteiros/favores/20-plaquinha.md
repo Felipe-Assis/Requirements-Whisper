@@ -75,7 +75,7 @@ Cada linha corresponde a uma opção declarada na fonte. Efeitos listados dentro
 
 | Contexto | Opção | Efeito / continuação |
 |---|---|---|
-| `favor_plaquinha_procurar` · linha 139 | Pingo, um telefone e ‘tenho medo de guarda-chuva’. O resto só para quem ligar | `favor_escolher("plaquinha", "gravar", "minimo")`; `trio_tela("placa_pingo", "minimo", "direita")`; `g2_bento("positive", 1150, 1202, 0.70)` |
+| `favor_plaquinha_procurar` · linha 139 | Na frente, só Pingo, um telefone e ‘tenho medo de guarda-chuva’ | `favor_escolher("plaquinha", "gravar", "minimo")`; `trio_tela("placa_pingo", "minimo", "direita")`; `g2_bento("positive", 1150, 1202, 0.70)` |
 | `favor_plaquinha_procurar` · linha 144 | Tudo o que está na lista, em letra pequena | `favor_escolher("plaquinha", "gravar", "tudo")`; `trio_tela("placa_pingo", "tudo", "direita")`; `trio_tela("placa_pingo", "minimo", "direita")` |
 | `favor_plaquinha_procurar` · linha 151 | Só um código QR, que abre uma página com tudo | `favor_escolher("plaquinha", "gravar", "qr")`; `trio_tela("placa_pingo", "qr", "direita")`; `trio_tela("placa_pingo", "minimo", "direita")` |
 | `favor_plaquinha_procurar` · linha 180 | Não seria. Da próxima vez, me liga. | `favor_escolher("plaquinha", "avisar", "liga")`; `g2_bento("positive", 1150, 1202, 0.70)` |

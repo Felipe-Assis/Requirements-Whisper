@@ -21,7 +21,7 @@ testsuite escritorios_profundidade:
         $ chosen_job = "startup"
         run Jump("st_01_chegada")
         advance until "Eu sou a Tainá"
-        assert eval ep_plano("startup_coworking_aberto", False, 1) and not renpy.get_showing_tags("frente")
+        assert eval ep_plano("startup_coworking_aberto", False, 1) and set(renpy.get_showing_tags("frente")) == {"objeto_perto"}
         advance until "Agora me dão licença"
         assert eval ep_plano("startup_coworking_aberto", False, 2)
         advance until "três celulares de teste"
@@ -46,9 +46,9 @@ testsuite escritorios_profundidade:
             renpy.unlink_save("rw_planos_proximo")
         advance until "Na tela da esquerda"
         assert eval not renpy.showing("cenario_meio")
-        advance until "Agora a parte menos bonita"
+        advance until "Agora vem a parte menos"
         assert eval renpy.showing("cenario_meio")
-        advance until "Agora o desafio"
+        advance until "E agora o desafio"
         # As métricas são desenhadas na tela do notebook, por cima da mesa.
         assert eval dict(renpy.get_zorder_list("master"))["coworking_conteudo"] > dict(renpy.get_zorder_list("master"))["cenario_meio"]
         advance until screen "choice"
@@ -63,11 +63,11 @@ testsuite escritorios_profundidade:
     testcase andar_em_planos:
         $ chosen_job = "corporativo"
         run Jump("co_01_chegada")
-        advance until "Ele está no SGC"
+        advance until "Ele cuida do SGC"
         assert eval ep_plano("compasso_escritorio_aberto", False, 2) and renpy.showing("cena_olhar_adereco")
         advance until "puxa uma cadeira"
         assert eval ep_plano("compasso_escritorio_chegada", True, 0)
-        advance until "Detalhe importante"
+        advance until "Só um detalhe: o SGC"
         assert eval ep_plano("compasso_escritorio_chegada", True, 2)
         advance until screen "cena_olhar"
         assert eval ep_plano("compasso_escritorio_chegada", True, 0) and not renpy.get_showing_tags("frente")

@@ -39,7 +39,7 @@ testsuite evolucao_saude_capturas:
         run Jump("rw_cap_evo_notebook")
         advance until screen "choice"
         click "Só as duas fichas de antes: a recusa não deixa nada."
-        pause until "Na cópia A, tentei cadastrar"
+        pause until "Na cópia A, eu tentei cadastrar"
         pause 0.5
         screenshot rw_insp.cap("evo_nb_cena_insegura", maior)
         advance until screen "sa_evo_notebook"

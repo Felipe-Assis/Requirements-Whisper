@@ -15,8 +15,8 @@ translate english scene_2_escritorio_01233184:
 # game/story/act1_descoberta/scene_2_escritorio.rpy:21
 translate english scene_2_escritorio_6fc90154:
 
-    # developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software responsável pela parte de requisitos desse projeto."
-    developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software responsável pela parte de requisitos desse projeto."
+    # developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software. Nesse projeto, eu cuido dos requisitos."
+    developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software. Nesse projeto, eu cuido dos requisitos."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:27
 translate english scene_2_escritorio_d94e3c95:
@@ -57,50 +57,50 @@ translate english scene_2_escritorio_e4da3218:
 # game/story/act1_descoberta/scene_2_escritorio.rpy:63
 translate english scene_2_escritorio_cc8efd37:
 
-    # developer_requirements "Aqui, [NOME_DEVELOPER_PROJECT], responsável pela arquitetura do sistema e banco de dados."
-    developer_requirements "Aqui, [NOME_DEVELOPER_PROJECT], responsável pela arquitetura do sistema e banco de dados."
+    # developer_requirements "Esse aqui é o [NOME_DEVELOPER_PROJECT]. A arquitetura do sistema e o banco de dados ficam com ele."
+    developer_requirements "Esse aqui é o [NOME_DEVELOPER_PROJECT]. A arquitetura do sistema e o banco de dados ficam com ele."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:65
 translate english scene_2_escritorio_0062e3f4:
 
-    # developer_project "Se tiver dúvida de modelagem ou banco, me chama. Estou ajudando a desenhar a arquitetura do ByeByeFumo."
-    developer_project "Se tiver dúvida de modelagem ou banco, me chama. Estou ajudando a desenhar a arquitetura do ByeByeFumo."
+    # developer_project "Se tiver dúvida de modelagem ou de banco, me chama. Eu tô ajudando a desenhar a arquitetura do ByeByeFumo."
+    developer_project "Se tiver dúvida de modelagem ou de banco, me chama. Eu tô ajudando a desenhar a arquitetura do ByeByeFumo."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:73
 translate english scene_2_escritorio_07531bbe:
 
-    # developer_requirements "A [NOME_DEVELOPER_QUALITY] cuida da qualidade do software e adora compartilhar conhecimento!"
-    developer_requirements "A [NOME_DEVELOPER_QUALITY] cuida da qualidade do software e adora compartilhar conhecimento!"
+    # developer_requirements "Essa é a [NOME_DEVELOPER_QUALITY], que cuida da qualidade do software. E ela adora ensinar, pode perguntar à vontade!"
+    developer_requirements "Essa é a [NOME_DEVELOPER_QUALITY], que cuida da qualidade do software. E ela adora ensinar, pode perguntar à vontade!"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:75
 translate english scene_2_escritorio_e56d40fe:
 
-    # developer_quality "Oi! Testes, documentação, requisitos... Se quiser conversar sobre qualidade ou aprender algo novo, pode me procurar!"
-    developer_quality "Oi! Testes, documentação, requisitos... Se quiser conversar sobre qualidade ou aprender algo novo, pode me procurar!"
+    # developer_quality "Oi! É verdade, eu adoro mesmo. Teste, documentação, requisito... Ficou na dúvida, me procura!"
+    developer_quality "Oi! É verdade, eu adoro mesmo. Teste, documentação, requisito... Ficou na dúvida, me procura!"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:82
 translate english scene_2_escritorio_b85610d0:
 
-    # developer_requirements "Já [NOME_DEVELOPER_AI] é nosso entusiasta de IA e inovação."
-    developer_requirements "Já [NOME_DEVELOPER_AI] é nosso entusiasta de IA e inovação."
+    # developer_requirements "E esse é o [NOME_DEVELOPER_AI], que quer pôr IA em tudo."
+    developer_requirements "E esse é o [NOME_DEVELOPER_AI], que quer pôr IA em tudo."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:84
 translate english scene_2_escritorio_aa2c011e:
 
-    # developer_ai "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!"
-    developer_ai "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama. Quero ver se dá pra testar aqui!"
+    # developer_ai "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama, que eu quero ver se dá pra testar aqui!"
+    developer_ai "E aí! Eu trabalho com IA e machine learning. Se pintar uma ideia meio maluca, me chama, que eu quero ver se dá pra testar aqui!"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:91
 translate english scene_2_escritorio_c09a81d5:
 
-    # developer_requirements "E fechando o time, [NOME_DEVELOPER_SECURITY], segurança total!"
-    developer_requirements "E fechando o time, [NOME_DEVELOPER_SECURITY], segurança total!"
+    # developer_requirements "E, pra fechar o time, o [NOME_DEVELOPER_SECURITY], da segurança."
+    developer_requirements "E, pra fechar o time, o [NOME_DEVELOPER_SECURITY], da segurança."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:93
 translate english scene_2_escritorio_a933aa93:
 
-    # developer_security "Oi, eu cuido da segurança. A gente usa checklist, logs e criptografia pra proteger os seus dados e os dos pacientes."
-    developer_security "Oi, eu cuido da segurança. A gente usa checklist, logs e criptografia pra proteger os seus dados e os dos pacientes."
+    # developer_security "Oi. Eu cuido da segurança. A gente usa checklist, log e criptografia pra proteger os seus dados e os dos pacientes."
+    developer_security "Oi. Eu cuido da segurança. A gente usa checklist, log e criptografia pra proteger os seus dados e os dos pacientes."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:100
 translate english scene_2_escritorio_11a07df2:
@@ -111,8 +111,8 @@ translate english scene_2_escritorio_11a07df2:
 # game/story/act1_descoberta/scene_2_escritorio.rpy:101
 translate english scene_2_escritorio_ab6cd9bd:
 
-    # developer_requirements "Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?"
-    developer_requirements "Logo você vai participar das reuniões também. Se tiver alguma ideia, pode falar, viu?"
+    # developer_requirements "Daqui a pouco você já entra nas reuniões também. Teve uma ideia, pode falar!"
+    developer_requirements "Daqui a pouco você já entra nas reuniões também. Teve uma ideia, pode falar!"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:105
 translate english scene_2_escritorio_abed9258:

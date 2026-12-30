@@ -270,10 +270,11 @@ class MusicDirectionTests(unittest.TestCase):
         renpy = Mock()
         volumes = {'voice': 1., 'main': 1.}
         muted = {'voice': False, 'main': False}
-        ns.update(store=Mock(rw_audio_music_gain=.55), renpy=renpy,
+        ns.update(store=SimpleNamespace(rw_audio_music_gain=.55, rw_audio_context=None, voice=Mock()), renpy=renpy,
                   _preferences=SimpleNamespace(get_volume=volumes.get, get_mute=muted.get),
                   _rw_audio_mix=None, rw_audio_music_volume=Mock(), rw_audio_allowed=lambda: True,
-                  rw_audio_voice_file=Mock(return_value='voice.wav'), rw_audio_log=Mock())
+                  rw_audio_voice_file=Mock(return_value='voice.wav'), rw_audio_log=Mock(),
+                  persistent=SimpleNamespace(rw_reacoes_curtas=True))
         tick = ns['rw_audio_volumes']
         renpy.music.get_playing.return_value = None
         renpy.music.get_pos.return_value = None
@@ -304,6 +305,17 @@ class MusicDirectionTests(unittest.TestCase):
             self.assertEqual([c for c in renpy.music.set_volume.call_args_list if c.kwargs['channel'] == channel],
                              [call(normal, delay=.6, channel=channel), call(low, delay=.18, channel=channel),
                               call(normal, delay=.6, channel=channel)])
+        # Com a música calada pela pausa de conversa, a voz ainda abaixa o ambiente, e a música só volta depois.
+        muted['voice'] = False
+        for pausa, tocando, musica, ambiente in ((True, True, 0, .30), (True, False, 0, .55),
+                                                 (False, True, .55 * .44, .30), (False, False, .55, .55)):
+            with self.subTest(pausa=pausa, tocando=tocando):
+                ns['store'].rw_pausa_musica = pausa
+                renpy.music.get_pos.return_value = .1 if tocando else None
+                tick()
+                delay = .18 if tocando else .6
+                self.assertEqual(ns['rw_audio_music_volume'].call_args, call(musica, delay=delay))
+                self.assertIn(call(ambiente, delay=delay, channel='rw_ambience'), renpy.music.set_volume.call_args_list[-2:])
 
     def test_late_terrace_conversation_lowers_the_same_celebration(self):
         ns = rules(); f = ns['rw_audio_direction']

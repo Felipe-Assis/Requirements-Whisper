@@ -504,3 +504,9 @@ O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Ch
 “Estou percebendo durante as sessoes que estao jogando, que tem algumas coisas aparecendo e q ja corrigimos teoricamente (exemplo o rosto como emoji no lugar dos sinais […]). Ou telas antigas do chat, etc. Cuidado para nao pegar uma versao antiga como base para montar o worktree e gerar desvios ou regressoes”.
 
 **Resposta.** Conferidas as 14 frentes: nenhuma junção devolveria arquivo do jogo à versão antiga. O antigo aparece nos testes porque os sinais e a conversa nova ainda não estão na main. Papo e sinais passam à frente na fila de junção.
+
+## Letra do celular, do notebook e do SGC, 30/12/2026
+
+“Vou com sua sugestao. Aparelhos: 1. Sigo sua sugestao para o SGC”.
+
+Fica a opção 1 dentro do celular e do notebook, a letra larga de hoje no SGC e a letra A nas bancadas, como a página propunha.

@@ -46,16 +46,16 @@ label scene_5_preparacao_entrevista:
 
     # Chegada ao escritório, developer_requirements já está lá
     show developer_requirements thinking at sa_lugar(left_zoom)
-    developer_requirements "Bom dia, [player_name]! Achei que você não ia chegar... Tudo bem por aí?"
+    developer_requirements "Bom dia! Achei que você não vinha mais... Tá tudo bem?" id scene_5_preparacao_entrevista_ae4f2d96
     menu (tipo="conversa"):
         "Como você responde?"
         "Desculpe o atraso, o ônibus demorou demais.":
-            developer_requirements "Sem problemas! Acontece com todo mundo. O importante é estar aqui agora."
+            developer_requirements "Imagina, ônibus é assim mesmo. Você chegou, é o que importa." id scene_5_preparacao_entrevista_bf9b9fdb
         "Fiquei revisando as perguntas no caminho para não fazer feio na entrevista!":
             $ add_friendship_point("developer_requirements", 1)
             developer_requirements "Ah, então já chegou com as perguntas na ponta da língua!"
         "Me atrasei. Prometo que foi só hoje!":
-            developer_requirements "Relaxa, não sou chefe para brigar por isso! Só não vai virar rotina, hein?"
+            developer_requirements "Relaxa, eu nem sou sua chefe pra brigar por isso! Só não vai virar rotina, hein?" id scene_5_preparacao_entrevista_cc7754d1
     $ advance_minutes(3)
 
     "{i}Você percebe um café recém-passado na copa da empresa.{/i}" id scene_5_preparacao_entrevista_eef9f5cd
@@ -64,7 +64,7 @@ label scene_5_preparacao_entrevista:
         "Sim, pego dois cafés e ofereço um para ela.":
             $ add_friendship_point("developer_requirements", 1)
             "{i}Você pega duas xícaras e entrega uma para [NOME_DEVELOPER_REQUIREMENTS].{/i}" id scene_5_preparacao_entrevista_94aac7c8
-            developer_requirements "Poxa, valeu! Começar o dia com café e boa companhia é ótimo."
+            developer_requirements "Poxa, valeu! Com café e companhia o dia até começa melhor." id scene_5_preparacao_entrevista_9d3197a6
         "Só pego para mim, preciso acordar!":
             "{i}Você pega seu café e sente o calor da xícara ajudar a despertar.{/i}" id scene_5_preparacao_entrevista_cdde4bbd
         "Prefiro não tomar café agora.":
@@ -80,8 +80,8 @@ label scene_5_preparacao_entrevista:
     developer_requirements "Hoje você vem comigo entrevistar a [NOME_DOUTORA_1] e a [NOME_DOUTORA_2]. As duas são médicas do Instituto e usam o sistema todo dia."
     developer_requirements "Pede pra elas contarem como é um dia de atendimento. Onde o sistema ajuda? Em que hora atrapalha?"
     $ cam25_foco(0.40, 0.34, 1.16)
-    developer_requirements "Perguntas abertas ajudam a extrair mais detalhes. Peça exemplos de situações reais, anote pontos-chave e não tenha medo de perguntar sobre o cotidiano — muitas vezes surgem requisitos importantes fora do roteiro!"
-    developer_requirements "O roteiro e o questionário do Instituto estão no seu notebook. Se alguma resposta te deixar com dúvida, pergunta mais."
+    developer_requirements "Faz pergunta aberta, que rende mais. Pede um caso que aconteceu mesmo, anota o principal e pode perguntar do dia a dia delas. Às vezes o requisito mais importante nem tá no roteiro!"
+    developer_requirements "O roteiro e o questionário do Instituto você já tem no notebook. E se alguma resposta te deixar com dúvida, pergunta mais." id scene_5_preparacao_entrevista_4bc350f8
     $ advance_minutes(5)
     $ cam25_sai()
 

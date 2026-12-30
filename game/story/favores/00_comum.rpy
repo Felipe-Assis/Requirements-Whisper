@@ -225,7 +225,7 @@ label favor_historia_presente(favor_id, item_id, descricao):
             $ favor_escolher(favor_id, "presente_" + item_id, True)
         "Agradecer e deixar com quem ofereceu":
             $ favor_escolher(favor_id, "presente_" + item_id, False)
-            "{i}A lembrança fica com quem a ofereceu.{/i}"
+            "{i}Você agradece e deixa a lembrança com quem ofereceu.{/i}"
     return
 
 label favor_historia_acesso(favor_id, descricao):

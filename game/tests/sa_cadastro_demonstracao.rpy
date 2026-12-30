@@ -32,7 +32,7 @@ testsuite sa_cadastro_demonstracao:
         $ chosen_job = "saude"
 
     testcase introducao_mostra_a_ficha_demo_e_os_controles:
-        run Jump(rw_teste_fala_interna("scene_18_codificacao_implementacao", "Qualquer coisa, já me chama"))
+        run Jump(rw_teste_fala_interna("scene_18_codificacao_implementacao", "Terminou um pedaço, me chama"))
         advance until "Você revisa o layout da tela de cadastro"
         pause until screen "sa_cadastro_demonstracao"
         assert eval rw_sa_demo.tela().scope["tipo"] == "ficha"
@@ -83,7 +83,7 @@ testsuite sa_cadastro_demonstracao:
     testcase dia_seguinte_mostra_a_entrega:
         $ entrega_pr = "demo"
         $ rw_antes = rw_sa_demo.estado()
-        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Assim todo mundo aprende"))
+        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Assim a gente ainda aprende como"))
         advance until "Após a entrega para revisão"
         pause until screen "sa_cadastro_demonstracao"
         assert eval rw_sa_demo.tela().scope["tipo"] == "entrega"
@@ -114,7 +114,7 @@ testsuite sa_cadastro_demonstracao_capturas:
             $ config.variants = ["small"] + rw_variantes
             $ renpy.style.rebuild()
         $ sufixo = "_" + variante
-        run Jump(rw_teste_fala_interna("scene_18_codificacao_implementacao", "Qualquer coisa, já me chama"))
+        run Jump(rw_teste_fala_interna("scene_18_codificacao_implementacao", "Terminou um pedaço, me chama"))
         advance until "Você revisa o layout da tela de cadastro"
         pause 0.5
         screenshot rw_sa_demo.captura("ficha" + sufixo)
@@ -127,7 +127,7 @@ testsuite sa_cadastro_demonstracao_capturas:
         screenshot rw_sa_demo.captura("listagem_vazia" + sufixo)
         $ sa_cadastro_ensaiar("duplicata")
         $ entrega_pr = "demo"
-        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Assim todo mundo aprende"))
+        run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Assim a gente ainda aprende como"))
         advance until "Após a entrega para revisão"
         pause 0.5
         screenshot rw_sa_demo.captura("entrega" + sufixo)

@@ -63,7 +63,46 @@ init python:
                     + _("\n\nTotal da amostra: ") + st_gastos_dinheiro(sum(l["valor"] for l in configuracao["linhas"])))
         return None
 
+    def coworking_tela_granago(entrega, largura):
+        """O app da revisão incorporada, com a etiqueta verde e os ícones da bancada."""
+        configuracao = entrega["configuracao"]
+        linhas = configuracao["linhas"]
+        dentro = largura - 80
+        partes = [(0, 0), Solid("#f7f5ff", xysize=(largura, 900)),
+                  (0, 0), Solid("#5b3bc4", xysize=(largura, 138)),
+                  (40, 21), Solid("#ffffff", xysize=(96, 96)),
+                  (46, 27), Transform("images/brands/granago_icon.png", xysize=(84, 84), fit="contain"),
+                  (160, 14), letreiro_texto("GranaGo", dentro - 120, 68, 62, "#ffffff", False, True),
+                  (160, 80), letreiro_texto(_("Prévia · dados de ensaio"), dentro - 120, 46, 38, "#ffffff", False, True)]
+        y = 154
+        for modulo in configuracao["ordem"]:
+            if modulo == "total":
+                total = st_gastos_dinheiro(sum(l["valor"] for l in linhas))
+                partes += [(40, y), Fixed(rw_placa("#c9f27a"), xysize=(dentro, 168)),
+                           (76, y + 10), letreiro_texto(_("Total do mês"), dentro - 72, 48, 40, "#241b3d", False, True),
+                           (76, y + 54), letreiro_texto(total, dentro - 72, 104, 92, "#241b3d", False, True)]
+                y += 180
+            elif modulo == "lancamentos":
+                for linha in linhas:
+                    nome = __(linha["nome"]).partition(" · ")[0]
+                    partes += [(40, y), Fixed(rw_placa("#ffffff", "#c9f27a"), xysize=(dentro, 100)),
+                               (54, y + 12), Fixed(rw_placa("#c9f27a"), xysize=(76, 76)),
+                               (68, y + 26), rw_icone(st_gastos_icone(linha["id"]), "#241b3d", 48),
+                               (150, y + 10), letreiro_texto(nome, dentro - 450, 80, 52, "#241b3d", False, True),
+                               (dentro - 270, y + 10), letreiro_texto(st_gastos_dinheiro(linha["valor"]), 220, 80, 50, "#241b3d", False, True),
+                               (dentro - 30, y + 24), rw_icone("lixo", "#5b3bc4", 52)]
+                    y += 108
+            else:
+                partes += [(40, y), Fixed(rw_placa("#ffffff", "#5b3bc4"), xysize=(dentro, 92)),
+                           (62, y + 20), rw_icone("volta", "#5b3bc4", 52),
+                           (134, y + 8), letreiro_texto(_("Desfazer última alteração"), dentro - 130, 76, 46, "#241b3d", False, True)]
+                y += 104
+        return Composite((largura, 900), *partes)
+
     def coworking_tela_material(etapa, largura=960):
+        entrega = projeto_entrega("startup") if etapa == "demonstracao" else None
+        if entrega:
+            return coworking_tela_granago(entrega, largura)
         resumo = coworking_tela_resumo(etapa)
         if resumo is not None:
             # A faixa do Kanban traz a marca sem os dados de exemplo dos cartões.
