@@ -10,7 +10,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Web (1A e 4C).** Em `progressive_download.txt`, pôr `- image game/images/movimento/**` antes de `+ image game/**`.
 - [ ] **Folhas da prova (1C).** Em `story/favores/02_prova.rpy`, `favor_prova_mostrar_folha`: sombra curta atrás de cada folha e `TintMatrix("#e9bc97")` em `bg campus_sala_noite`. Avisado em 30/12.
 - [ ] **Encaixe e 1C.** Conflito em `favores/18_conta_sopa.rpy` e `rota_corporativo/evolucao_kaua.rpy`: pose e posição do Encaixe, texto da 1C.
-- [ ] **Guia e 1C.** As duas mexem em `tools/guia/curadoria/*.json`: texto da 1C, itens novos do guia.
+- [ ] **Guia e 1C.** O guia já está na main. Ao juntar a 1C, conciliar `tools/guia/curadoria/*.json` e gerar a página de novo.
 - [ ] **Cabeçalho "Consentimento" (depois do Encaixe).** `st_vidro_coluna` em `planos_startup.rpy`: título branco cortado.
 - [ ] **Emotes (1F, depois da 1C e do Encaixe).** Rodar [aplicar.py](entregas/1f/aplicar.py) com o [mapa](entregas/1f/mapa.json), somar as trocas da revisão e aplicar os [ajustes de testes](entregas/1f/encaixe-testes.patch). Em `chat_screen.rpy`, `CHAT_EMOTES_ROTEIRO`: `developer_requirements` reticencias, `st_mentora` gota, `st_mobile` exclamacao.
 - [ ] **Luz (1E, depois do Encaixe).** Conferir âncoras se pose ou escala mudou em `planos_startup`, `cenarios_g1` e `evolucao25d_g3`.
@@ -31,7 +31,11 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Palavras guardadas (1B, para a 2B).** `use glossario_palavras(tam)` na aba Registros.
 - [ ] **"Limpar motivo" (1B, para a 1D).** Em `oficina_farol.rpy`, `selected False` no botão, que hoje parece escolhido com o campo vazio.
 
-- [ ] **Emotes, depois da [revisão](entregas/1f/rev-1f.md).** 1F: dez trocas, folha na frente do sinal, aplicador e leitura em voz. Encaixe: medida da cabeça em 90 poses, a começar pela Dra. Michelle. Ao juntar: atualizar no mapa os textos que a 1C mudou.
+- [ ] **Emotes (1F), prontos em `90ae0e20`.** Faltam a medida da cabeça em nove poses (Encaixe) e aplicar por ID os textos da 1C.
+
+- [ ] **Guia, segundo lote.** Cartões dos três joguinhos do celular e prints com as placas novas; depois, chegadas, luz, sombra, emotes, objetos e celular, conforme entrarem na main.
+- [ ] **Final com Joice (3D).** `finais_fim_de_tarde`, em `epilogue/desfecho.rpy`: a fala diz banco da praça e caderno no colo; a ilustração mostra terraço ao pôr do sol, vestido de festa e copo. Escolher um lugar só.
+- [ ] **Marcos do salvamento automático (1B).** São cinco no computador e três no celular, mais a saída. Conferir os textos que dizem outro número.
 
 ## Chuva e horários
 

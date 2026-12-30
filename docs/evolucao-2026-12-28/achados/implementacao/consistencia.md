@@ -39,3 +39,4 @@ Cada achado tem lugar, imagem ou trecho, gravidade e dono. O conserto volta para
 
 | Data | Versão | Achados | Situação |
 |---|---|---|---|
+| 30/12/2026 | guia, antes da conferência | Final com Joice: fala e ilustração em lugares diferentes | anotado para a 3D |
