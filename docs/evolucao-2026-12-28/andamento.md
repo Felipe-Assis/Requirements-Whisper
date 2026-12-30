@@ -57,7 +57,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P03 | Objetos pequenos na aproximação | Sendo feito | prontos em onze cenas; entram junto com os textos da 1C |
 | P05 | Emotes sem rosto | Aprovado pelo dono, falta juntar | 21 sinais com gesto e lugar próprios (`4f697312`); código em revisão; aplicar depois das falas e do encaixe |
 | D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |
-| D14 | Fonte padrão do jogo | Espera voto do dono | página [letra-do-jogo.html](letra-do-jogo.html) pronta; A e B empataram, recomendação A |
+| D14 | Fonte padrão do jogo | Aprovado pelo dono, falta fazer | opção A no jogo; outra letra dentro do celular e do notebook, em comparação nas telas novas; troca depois de 2A, 2B, 2D e 2E |
 
 ## História e falas
 
