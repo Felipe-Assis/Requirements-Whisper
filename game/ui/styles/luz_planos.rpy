@@ -50,13 +50,12 @@ init -1 python:
 
     def luz_aplicar(trans, tag):
         dados = LUZ_PLANOS.get(plano_nome())
-        if dados and (dados[0] is None or retrato_remoto in (renpy.get_at_list(tag, layer="master") or [])):
+        if dados and retrato_remoto in (renpy.get_at_list(tag, layer="master") or []):
             dados = None
         shader = dados and luz_com_shader(renpy.get_renderer_info())
         if not shader and trans.shader == "rw.luz":
             trans.shader = None
             trans.mesh = False
-            trans.nearest = None
         if not dados:
             return
 
@@ -70,8 +69,6 @@ init -1 python:
         while isinstance(pose, Transform):
             pose = pose.child
         pose = getattr(pose, "target", pose)
-        # A posição já reduziu o desenho. Não interpolar os traços outra vez.
-        trans.nearest = True
         trans.mesh = True
         trans.shader = "rw.luz"
         arquivo = getattr(pose, "filename", None)

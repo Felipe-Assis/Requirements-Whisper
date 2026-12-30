@@ -7,6 +7,19 @@ init python:
             d = d.child
         return None
 
+label evo_luz_saida:
+    scene bg startup_terraco_noite
+    show st_ceo neutral at st_lugar("perto")
+    show st_mobile neutral at st_lugar("caixa")
+    $ renpy.pause(.15, hard=True)
+    $ evo_saindo = evo_foco("st_ceo")
+    $ evo_anterior = evo_foco("st_mobile")
+    scene bg startup_coworking_noite
+    show st_mobile neutral at st_lugar("meio")
+    with Dissolve(.35)
+    "No casarão."
+    return
+
 label evo_luz_trocas:
     scene bg startup_terraco_noite
     show st_ceo neutral at st_lugar("perto")
@@ -54,6 +67,13 @@ testsuite evo_luz:
         advance until "De manhã."
         pause until eval evo_foco("st_ceo") is None
 
+    testcase saida_conserva_luz_do_terraco:
+        $ _preferences.transitions = 2
+        run Jump("evo_luz_saida")
+        pause until "No casarão."
+        assert eval evo_saindo.shader == "rw.luz" and evo_saindo.u_luz_plano[0] == -1
+        assert eval evo_anterior.u_luz_plano[0] == -1 and evo_foco("st_mobile").u_luz_plano[0] == 1
+
     testcase sem_movimento:
         $ persistent.vida_movimento = False
         $ persistent.fala_destaque = False
@@ -82,15 +102,15 @@ init 5 python:
     }
 
     if renpy.game.args.command == "test":
-        # Sem tom na roupa. Lado da fonte, comprimento e queda em pixels da
+        # Lado da fonte, comprimento e queda em pixels da
         # própria pose, cor da sombra na madeira, no carpete ou na pedra.
-        LUZ_PLANOS.update({
-            "escritorio_interior_tarde": (None, 1, (790, 130), (68, 39, 45)),
-            "startup_coworking_aberto": (None, 1, (670, 155), (59, 36, 32)),
-            "compasso_escritorio_aberto": (None, 1, (385, 116), (26, 26, 38)),
-            "ponto_noite": (None, -1, (590, 192), (21, 18, 35)),
-            "cafe_torre_terreo_noite": (None, 1, (205, 75), (66, 47, 42)),
-        })
+        EVO_PISOS = {
+            "escritorio_interior_tarde": (1, (790, 130), (68, 39, 45)),
+            "startup_coworking_aberto": (1, (670, 155), (59, 36, 32)),
+            "compasso_escritorio_aberto": (1, (385, 116), (26, 26, 38)),
+            "ponto_noite": (-1, (590, 192), (21, 18, 35)),
+            "cafe_torre_terreo_noite": (1, (205, 75), (66, 47, 42)),
+        }
 
         renpy.register_shader("rw.prova_sombra", variables="""
             uniform sampler2D tex0;
@@ -135,7 +155,7 @@ init 5 python:
         """)
 
     def evo_projetar(forca):
-        _, lado, (dx, dy), cor = LUZ_PLANOS[plano_nome()]
+        lado, (dx, dy), cor = EVO_PISOS[plano_nome()]
         sombras = []
         for nome, (a, b) in EVO_SOLAS.items():
             tag = nome.split()[0]
