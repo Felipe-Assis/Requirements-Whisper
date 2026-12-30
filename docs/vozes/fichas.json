@@ -1514,8 +1514,14 @@
     "fonte": "docs/rotas/startup-assets.json:50",
     "anos": 30
    },
-   "origem": null,
-   "sotaque": null,
+   "origem": {
+    "local": "Campina Grande",
+    "fonte": "game/story/rota_startup/st_07_social.rpy:56"
+   },
+   "sotaque": {
+    "descricao": "De Campina Grande, com o \"oxe\" do roteiro. Intensidade do sotaque a confirmar de ouvido.",
+    "fonte": "game/story/intermissoes/startup/s03.rpy:175"
+   },
    "genero_da_voz": "feminina",
    "jeito_de_falar": "Chama para perto, pergunta e espera.",
    "exemplos": [
@@ -3374,7 +3380,7 @@
    "referencia": {
     "existe": false
    },
-   "ajuste_r10": "Pedido do dono na R9: a voz anterior não combinava com a pessoa. Descendente de japoneses e brasileiro: nenhum sotaque estrangeiro, nenhuma piada sobre isso."
+   "ajuste_r10": "Pedido do dono na R9: a voz anterior não combinava com a pessoa. Fala como os amigos: nenhum sotaque estrangeiro, nenhuma piada com o sobrenome."
   },
   "neusa": {
    "nome": "Neusa",

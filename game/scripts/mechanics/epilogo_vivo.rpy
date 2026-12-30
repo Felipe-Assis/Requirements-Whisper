@@ -21,7 +21,7 @@ init python:
     EPI_LEGENDAS = {
         "t1": _("A manhã em que tudo começou"),
         "quarto": _("O quarto, na manhã do primeiro dia"),
-        "s1": _("O primeiro dia no prédio do projeto"),
+        "s1": _("O primeiro dia no prédio da equipe"),
         "s4": _("O aniversário surpresa"),
         "s6": _("A avaliação final"),
         "u1": _("A chegada ao casarão"),

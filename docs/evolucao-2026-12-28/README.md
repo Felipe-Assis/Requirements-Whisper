@@ -1,10 +1,11 @@
 # Evolução do jogo: varredura com personas, 28/12/2026
 
-Versão 1.8.2 (`23a2d497`), Windows. **Nada foi implementado no jogo**; a escolha é do dono. Só os guias dos agentes foram trocados, em 29/12, com a aprovação dele.
+Versão 1.8.2 (`23a2d497`), Windows. O dono autorizou implementar em 29/12, e o trabalho está em andamento: ver a [tabela do plano](../plans/2026-12-29-evolucao-implementacao.md#acompanhamento). As páginas de cada rodada mostram propostas, não o jogo.
 
-- **[decisoes.md](decisoes.md): tudo o que foi aprovado, ajustado, guardado e descartado nas rodadas anteriores.** As palavras do dono estão em [votos.md](votos.md).
+- **[decisoes.md](decisoes.md): tudo o que foi aprovado, ajustado, guardado e descartado em todas as rodadas.** As palavras do dono estão em [votos.md](votos.md).
 - [index.html](index.html): décima primeira rodada, com exclamações e perguntas refeitas em todo o elenco, a voz nova do Joseph, as gírias da copa e do Bento, os itens do Xô, Pombo! e o diálogo da TIA NEIDE. Traz também a lista de tudo o que já foi aprovado. Comece por aqui.
-- **[Plano de implementação](../plans/2026-12-29-evolucao-implementacao.md)**: ondas, frentes, modelos, donos de arquivo e testes. Só começa com o ok do dono.
+- **[Plano de implementação](../plans/2026-12-29-evolucao-implementacao.md)**: ondas, frentes, modelos, donos de arquivo, testes e andamento.
+- **[decisoes-na-ausencia.md](decisoes-na-ausencia.md): o que a coordenação decidiu enquanto o dono está fora**, com o motivo e como desfazer. Os [pareceres](achados/implementacao/pareceres/) do Fable e do Astra estão ao lado.
 - [propostas-rodada-11.md](propostas-rodada-11.md): a página em texto. `vozes/rodada-11/` tem as falas novas.
 - [achados/rodada-11/](achados/rodada-11/): [voz](achados/rodada-11/voz.md), [TIA NEIDE](achados/rodada-11/tia-neide.md), [itens do Xô, Pombo!](achados/rodada-11/itens-do-pombo.md), [gírias da copa e do Bento](achados/rodada-11/girias.md) e os scripts em `ferramentas/`.
 - [rodada-10.html](rodada-10.html): décima rodada, com as vozes trocadas, os joguinhos com fases, a Joice nos jogos e o Jorge descobrindo a TIA NEIDE.

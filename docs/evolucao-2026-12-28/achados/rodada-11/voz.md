@@ -29,9 +29,9 @@ Foram 24 vozes por descrição no VoxCPM2 e, das seis melhores, 36 leituras no H
 
 | Opção | Descrição | Idade estimada | Tom | Mais parecido com |
 |---|---|---|---|---|
-| Primeira, no elenco | seca, séria, dá ordens | 57 | 157 Hz | Heitor, 0,72 |
+| Primeira | seca, séria, dá ordens | 57 | 157 Hz | Heitor, 0,72 |
 | Segunda | encorpada, enérgica | 50 | 166 Hz | César, 0,71 |
-| Terceira | rouca, impaciente | 53 | 146 Hz | César, 0,68 |
+| Terceira, escolhida pelo dono, no elenco | rouca, impaciente | 53 | 146 Hz | César, 0,68 |
 
 Acima de 0,85, duas vozes se confundem. Nenhuma chega perto. O script é o `ferramentas/desenha11.py`; as gravações estão em `vozes/rodada-11/referencias/`.
 

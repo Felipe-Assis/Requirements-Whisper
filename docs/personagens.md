@@ -8,6 +8,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 
 ## Decisões aprovadas (23/12/2026)
 
+- **Lorena** é de Campina Grande e diz “oxe”. A força do sotaque fica a confirmar de ouvido.
 - **Vinícius** nasceu em Campinas e fala como paulista, com um ou dois traços por fala no máximo.
 - **Dona Nair** nasceu em Feira de Santana, onde a irmã mora, e também puxa assunto.
 - **Joice** tem 29 anos (24/12/2026). Estuda moda e design no campus já adulta; nenhuma fala ou imagem deve sugerir menos.

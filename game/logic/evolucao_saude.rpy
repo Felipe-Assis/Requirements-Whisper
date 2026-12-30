@@ -117,8 +117,8 @@ init python:
         resultado, caso = sa_evo_caso_pendente(avaliacao) if demonstrada else (None, None)
         fora = sa_evo_plano_fora()
         if not demonstrada:
-            pendencia = _("Os {total} casos de cadastro não entraram na demonstração.").format(total=total)
-            proxima = _("Abrir a bancada, rodar os {total} casos e incorporar a revisão à demonstração.").format(total=total)
+            pendencia = _("O cadastro ficou fora da demonstração.")
+            proxima = _("Abrir a bancada, rodar os casos de cadastro e incorporar a revisão à demonstração.")
         elif resultado == "falhou":
             pendencia = _("{titulo}: a ficha recusada ficou gravada na cópia e isso continua aberto.").format(titulo=caso["titulo"])
             proxima = _("Repetir “{titulo}” depois de corrigir a ordem das etapas.").format(titulo=caso["titulo"])

@@ -100,17 +100,22 @@ init python:
         # carregar ou trocar de contato não transfere a resposta a outra pessoa.
         anterior = _chat_roteiro_estado(cid)
         if (cid != store.chat_contato_ativo or not pendente
-                or anterior.get("pendente") != pendente):
+                or chat_roteiro_pendente(cid) != pendente):
             return False
         estado = dict(anterior)
         estado.pop("pendente")
         store.chat_roteiro_progresso[cid] = estado
-        chat_guardar(cid, "assistant", pendente["resposta"])
+        entrega = _chat_roteiro_id(pendente, "assistant")
+        if not chat_guardar(cid, "assistant", pendente["resposta"], entrega):
+            return False
         if pendente["amizade"] and cid not in store.chat_amizade_dada:
             store.chat_amizade_dada.add(cid)
             add_friendship_point(cid, 1)
         renpy.restart_interaction()
         return True
+
+    def _chat_roteiro_id(pendente, autor):
+        return "roteiro:%s:%s:%s" % (pendente["assunto"], pendente["escolha"] or "", autor)
 
     def _chat_roteiro_gate(cid, assunto):
         if assunto.get("semana", 1) > chat_semana_contexto():
@@ -181,7 +186,6 @@ init python:
         estado["pendente"] = {"assunto": assunto_id, "escolha": escolha_id,
                               "resposta": __(mensagens[1]), "amizade": escolha_id is not None}
         store.chat_roteiro_progresso[cid] = estado
-        chat_guardar(cid, "user", __(mensagens[0]))
-        store.chat_mode_status = _("Conversa pelo celular")
+        chat_guardar(cid, "user", __(mensagens[0]), _chat_roteiro_id(estado["pendente"], "user"))
         renpy.restart_interaction()
         return True
