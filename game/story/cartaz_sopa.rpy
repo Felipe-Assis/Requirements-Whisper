@@ -126,7 +126,7 @@ label .cozinha:
     joice "Só não tem o meu nome. Pera, não é que eu queira meu nome em tudo. Mas dava para perguntar, né? [player_name] sabia onde me achar."
     show favor_guto reacao at planos_pessoa(1310, 1190, 0.76)
     $ cam25_foco(0.64, 0.34, 1.14, t=2.0)
-    favor_guto "Eu quis fazer surpresa. Nem pensei que a IA aprendeu isso com o desenho dos outros. E eu ainda fui lá e dei o seu para ela copiar."
+    favor_guto "Eu dei o seu desenho pra IA copiar. Era pra ser surpresa. Eu podia ter perguntado."
     favor_guto "Então esse eu não penduro. Desculpa, Joice."
     $ cam25_sai()
     favor_guto "E você, [player_name]? Se o desenho fosse seu, o que você ia querer?"

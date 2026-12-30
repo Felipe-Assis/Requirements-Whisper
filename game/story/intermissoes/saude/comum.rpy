@@ -180,17 +180,17 @@ label im_saude_fio_developer_ai_2:
     developer_ai "Fiz um teste ontem à noite. Pedi para um assistente de IA revisar uns requisitos de exemplo."
     developer_ai "Coloquei de propósito: 'O sistema deve ser rápido'. Queria ver se ela reclamava."
     show developer_ai retorno_thinking
-    developer_ai "Ela respondeu: 'Ótimo requisito! Claro e objetivo.'"
+    developer_ai "Ela devolveu assim: 'O sistema deve responder rapidamente às solicitações do usuário.' Trocou rápido por rapidamente! Eu ainda não sei o que medir."
     menu (tipo="conversa"):
-        "Perguntar o que estava errado na frase":
+        "Perguntar o que faltava na frase":
             show developer_ai retorno_thinking
-            developer_ai "Rápido para quem? Fazendo o quê? Em quantos segundos? Ninguém consegue testar 'rápido'."
+            developer_ai "Pô, rápido pra quem? Fazendo o quê, em quantos segundos? Não tem como testar 'rápido'."
         "Perguntar se ele desistiu da IA por isso":
             show developer_ai retorno_positive
             developer_ai "Não! Só mudei a pergunta. Quando eu pedi 'aponte as palavras que não dá para medir', ela achou na hora."
     show developer_ai retorno_positive
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
-    developer_ai "Ela concorda com tudo. Parece eu no primeiro mês."
+    developer_ai "Ela troca a palavra e segue em frente. Parece eu no primeiro mês."
     $ cam25_sai()
     developer_ai "A ferramenta ajuda. Mas quem sabe o que perguntar ainda é a gente."
     hide developer_ai

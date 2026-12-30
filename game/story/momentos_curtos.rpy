@@ -142,7 +142,7 @@ label momento_mudei_de_numero:
     "{i}[NOME_NPC_ROOMMATE] fica um tempo só ouvindo.{/i}"
     npc_roommate "Tá. Não, nada. Depois eu te explico. Dá um beijo na tia."
     show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)
-    npc_roommate "Ele nem dirige. Eu sabia disso, pô. Li \"agora\" e já fui abrindo o aplicativo do banco."
+    npc_roommate "O Léo tá vendo novela! Eu nem perguntei se era ele antes de abrir o banco."
     $ cam25_sai()
     "{i}Ele bloqueia o número novo e avisa a família no grupo. Depois volta para a cozinha, onde a água do macarrão já estava fervendo.{/i}"
     hide npc_roommate
@@ -207,6 +207,7 @@ init python:
     def pudim_por(quem):
         s = store.momento_pudim
         if s["vez"] < 2:
+            s["mudou"] = quem != s["quem"]
             s["quem"], s["vez"] = quem, s["vez"] + 1
         s["mov"] += 1
 
@@ -231,13 +232,13 @@ label momento_o_pudim:
     call screen momento_pudim_mesa
     window auto
     $ momento_pudim = {}
-    "Colega" "Tá, o pudim eu não testei. Eu só tinha testado com almoço. Você usaria, mesmo assim?"
+    "Colega" "Eu só tinha testado com quatro almoços iguais. Faltou uma conta em que nem todo mundo pede a mesma coisa. Você usaria, mesmo assim?"
     menu (tipo="conversa"):
         "Ele parece querer saber de verdade."
         "Para dividir igual, usaria":
             "Colega" "Então hoje ninguém pede sobremesa."
-        "Só depois que ele aprender o que é um pudim":
-            "Colega" "Eu ia ter que ensinar pudim, suco e metade de coxinha."
+        "Só depois que ele cobrar de quem comeu":
+            "Colega" "É, ele até anota de quem é o pudim. Só não usa isso na conta."
     "{i}Vocês fazem a conta do pudim de cabeça. Leva uns dez segundos.{/i}"
     "Colega" "Para dividir igual, entre nós quatro, ele serve. Se eu fosse passar para outras pessoas, ia ter que ler o que ele fez. E eu não li nada."
     scene black
@@ -251,7 +252,7 @@ screen momento_pudim_mesa():
     $ tam = 32 if texto_maior_ativo() else 26
     $ vez = s["vez"]
     add Solid("#0b2522f0")
-    text (__("Arraste o pudim até quem comeu, ou toque na pessoa.") if vez == 0 else __("Tente de novo: leve o pudim até quem comeu.") if vez == 1 else __("O app errou de dois jeitos diferentes.")) style "co_porta_texto" size (tam + 4) color "#ffe2a0" xalign 0.5 ypos 40
+    text (__("Arraste o pudim até quem comeu, ou toque na pessoa.") if vez == 0 else __("Tente de novo: leve o pudim até quem comeu.") if vez == 1 else __("O pudim já tem dono, e o app continua cobrando dos quatro.")) style "co_porta_texto" size (tam + 4) color "#ffe2a0" xalign 0.5 ypos 40
     draggroup:
         id "pudim_grupo"
         pos (80, 120)
@@ -304,12 +305,11 @@ screen momento_pudim_mesa():
                 text __("Rachaí") style "co_porta_texto" size (tam + 10) bold True color "#14695f"
                 text __("Total da mesa: R$ 88") style "co_porta_texto" size tam color "#2e2412"
                 if vez:
+                    text __("Pudim: {nome}").format(nome=__(dict(PUDIM_GENTE)[s["quem"]])) style "co_porta_texto" size tam bold True color "#14695f"
                     for p, nome in PUDIM_GENTE:
-                        text ("%s: R$ %d" % (__(nome), 22 if vez == 1 else 20)) style "co_porta_texto" size tam color "#2e2412"
-                    if vez == 2:
-                        text __("Mesa: R$ 8") style "co_porta_texto" size tam bold True color "#a5402a"
-                    text (__("Ele dividiu o pudim por quatro.") if vez == 1 else __("Agora ele cobrou o pudim da mesa.")) style "co_porta_texto" size tam italic True color "#6a5730"
-                    text (__("Colega: “Ué. Parece que todo mundo comeu. Tenta de novo.”") if vez == 1 else __("Colega: “E a mesa vai pagar como?”")) style "co_porta_texto" size tam color "#2e2412"
+                        text ("%s: R$ 22" % __(nome)) style "co_porta_texto" size tam color "#2e2412"
+                    text __("Ele dividiu o pudim por quatro.") style "co_porta_texto" size tam italic True color "#6a5730"
+                    text (__("Colega: “Ué. Parece que todo mundo comeu. Tenta de novo.”") if vez == 1 else __("Colega: “Mudou de prato. O valor ficou.”") if s["mudou"] else __("Colega: “Você confirmou, e o valor ficou.”")) style "co_porta_texto" size tam color "#2e2412"
                 else:
                     text __("Quem comeu o quê?") style "co_porta_texto" size tam italic True color "#6a5730"
     if vez == 2:
@@ -333,8 +333,8 @@ label momento_a_formula:
     call mensagem_recebida_entrada("npc_roommate") from _momento_formula_mensagem
     show npc_roommate portrait at retrato_remoto
     with dissolve
-    npc_roommate "(mensagem) a IA me deu uma fórmula pra planilha das contas. Funcionou de primeira 😂"
-    npc_roommate "(mensagem) só agora eu vi q ela somou a luz do mês passado. Te cobrei 30 a mais, já devolvi, blz?"
+    npc_roommate "(mensagem) a IA me deu uma fórmula pra planilha das contas e o total veio certinho"
+    npc_roommate "(mensagem) só q a luz do mês passado ainda tava na planilha, e ela somou as duas. Te cobrei 30 a mais, já devolvi, blz?"
     menu (tipo="conversa"):
         "O que você responde a [NOME_NPC_ROOMMATE]?"
         "Blz! Como vc descobriu?":
@@ -367,8 +367,9 @@ label momento_o_aviso:
     else:
         "{i}Você mostra o endereço, com uma letra sobrando, e diz que não apontaria o celular para aquilo.{/i}"
         "Estudante" "Nossa, eu nem li o endereço. Vou passar na secretaria antes da aula."
-        "{i}Na volta, uma pessoa da secretaria já está tirando o cartaz do mural.{/i}"
-    "{i}Antes de você ir embora, já há outro papel no lugar: \"A secretaria não cancela matrícula por cartaz. Dúvidas no balcão, das 9h às 18h\".{/i}"
+        "{i}Mais tarde, a estudante passa de novo pela sala. O cartaz não está mais no mural.{/i}"
+        "Estudante" "Mostrei o endereço pra atendente. Ela veio aqui na mesma hora e tirou."
+    "{i}Quando você sai, há um aviso escrito à mão no lugar: \"Confirme pedidos de matrícula no balcão\".{/i}"
     scene black
     with dissolve
     return

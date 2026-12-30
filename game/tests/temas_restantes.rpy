@@ -654,7 +654,7 @@ testsuite temas_restantes:
         screenshot rw_insp.cap("momento_3_pudim_b", maior)
         click id "pudim_bt_voce"
         pause 0.3
-        assert eval momento_pudim["vez"] == 2 and renpy.get_screen("momento_pudim_mesa") is not None
+        assert eval momento_pudim["vez"] == 2 and momento_pudim["mudou"] and renpy.get_screen("momento_pudim_mesa") is not None
         screenshot rw_insp.cap("momento_3_pudim_c", maior)
         click id "pudim_seguir"
         advance until screen "choice"
@@ -664,7 +664,7 @@ testsuite temas_restantes:
             click "Só depois"
         advance until "Fim do trecho."
         run Call("rw_tr_sub", "momentos_da_semana", 4)
-        advance until "somou a luz"
+        advance until "somou as duas"
         pause 0.4
         screenshot rw_insp.cap("momento_4_formula", maior)
         advance until screen "choice"
@@ -769,7 +769,7 @@ testsuite temas_restantes:
         run Call("rw_tr_sub", "biblioteca_livro_que_nao_existe")
         advance until screen "choice"
         click "Prestar atenção"
-        advance until "mas ele nunca escreveu"
+        advance until "Esse título, não"
         pause 0.4
         screenshot rw_insp.cap("conversa_livro")
         advance until screen "choice"

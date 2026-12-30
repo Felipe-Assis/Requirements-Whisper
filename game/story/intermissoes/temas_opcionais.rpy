@@ -35,7 +35,7 @@ label im_saude_s5_trinta_testes:
     menu (tipo="conversa"):
         "César espera a sua resposta."
         "Jogaria fora e começaria de novo":
-            developer_test "Eu pensei nisso! Mas os nomes estavam bons. Quem nomeia bem já me adiantou metade, não acha?"
+            developer_test "Eu pensei nisso! Mas dava pra salvar quatro começos. Faltava voltar e abrir a ficha de novo."
         "Aproveitaria os que desse para consertar":
             developer_test "Foi o que eu fiz. E sabe quantos deu?"
     show developer_test confident at sa_lugar(center_zoom)
@@ -63,7 +63,7 @@ label im_startup_s7_conselho:
             hide st_mobile
             with dissolve
             return
-    st_mobile "A IA lê os seus gastos do mês e diz onde dá para economizar. Olha o seu."
+    st_mobile "Usei os gastos que você me passou pro teste, lembra? A IA lê e diz onde dá pra economizar. Olha o seu."
     show st_estudante thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.40, 0.34, 1.06, t=2.0)
     st_estudante "Tipo assim, ela mandou eu cortar o ônibus. Égua, e eu vou como?"
@@ -159,10 +159,10 @@ label im_corporativo_s6_explica_a_linha:
     menu (tipo="conversa"):
         "Kauã espera a resposta com a mão no cabelo."
         "Ia. O texto dela é convincente":
-            co_dev "Obrigado! 213 linhas certas e uma inventada. Como é que eu ia desconfiar?"
+            co_dev "Obrigado! As duas primeiras bateram. Na terceira eu já tava lendo no embalo."
         "Eu teria procurado a tabela antes":
             co_dev "É. São dez segundos no banco. Eu nem pensei nisso."
-    co_legado "O resto está certo. O prazo vem de um arquivo que o Osvaldo, que trabalhava comigo e já se aposentou, deixava na rede em 2009. Isso não está escrito em lugar nenhum, então ela não tinha como saber."
+    co_legado "O prazo vem de um arquivo que o Osvaldo deixava na rede em 2009. Ele trabalhou comigo, já se aposentou. Esse arquivo não está documentado em lugar nenhum, então ela não tinha como saber. O resto você ainda precisa conferir."
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
     $ corp_foco("co_dev", 1.14)
     co_dev "Vou continuar usando. Me poupou um dia. Agora eu confiro o que ela diz no código e nos dados. E já vou anotar essa do arquivo."
@@ -183,11 +183,9 @@ label biblioteca_livro_que_nao_existe:
             pass
         "Procurar um livro para ler":
             return
-    "Bibliotecário" "Procurei pelo título e pelo autor. O autor existe, mas ele nunca escreveu esse livro."
-    "Aluna" "Mas a IA me deu até o número da página. Eu já citei no trabalho."
-    "Bibliotecário" "Acontece quase toda semana. Ela junta um nome de verdade com um título que parece de verdade. Do que é o seu trabalho?"
-    "Aluna" "Filas em posto de saúde. É para amanhã."
-    "Bibliotecário" "Sobre isso a gente tem. Estante quatro, e dois artigos que dá para abrir daqui. Vem, eu te mostro como procurar pelo assunto."
+    "Bibliotecário" "Achei o autor no catálogo. Esse título, não. Que assunto você precisa cobrir?"
+    "Aluna" "Mas a IA me deu até o número da página! Eu já citei no trabalho. É sobre fila em posto de saúde, pra amanhã."
+    "Bibliotecário" "Sobre isso a gente tem. Estante quatro, e dois artigos que dá pra abrir daqui. Vem, eu te mostro como procurar pelo assunto."
     "{i}Ela passa pela sua mesa e para.{/i}"
     "Aluna" "Você ouviu, né? Isso já aconteceu com você?"
     menu (tipo="conversa"):
