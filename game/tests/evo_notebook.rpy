@@ -1,0 +1,230 @@
+# Frente 2B: a mesa do notebook, o caderno, o Papo e as frases guardadas.
+init python in rw_nb2:
+    import os
+    from store import renpy, config, persistent
+
+    def fala(wid):
+        """O que a leitura em voz diz do botão."""
+        return renpy.get_widget("notebook_registros", wid, base=True)._tts_all(False)
+
+    def escopo(nome):
+        return renpy.get_screen("notebook_registros").scope[nome]
+
+    def tem(wid):
+        return renpy.get_widget("notebook_registros", wid) is not None
+
+    def barra_cabe():
+        """O texto da esquerda cabe na altura da barra e termina antes do relógio."""
+        def medida(wid, largura=1620):
+            return renpy.render(renpy.get_widget("notebook_registros", wid), largura, 64, 0, 0).get_size()
+        titulo, sub = medida("notebook_barra"), medida("notebook_progresso", 720)
+        direita = medida("notebook_relogio")[0] + 20 + medida("notebook_fechar")[0] + 14
+        esquerda = 18 + 50 + 16 + titulo[0] + 16 + sub[0]
+        return sub[1] <= 64 and esquerda + 20 <= 1620 - direita
+
+    def cap(nome):
+        """Só captura quando a execução indica a pasta."""
+        pasta = os.environ.get("RW_INSPECAO_DIR")
+        if pasta:
+            renpy.screenshot(os.path.join(pasta, nome + ".png"))
+
+    def fontes_fora_do_roteiro():
+        """Citações de quem ensinou que ninguém diz no roteiro."""
+        import re
+        from store import CADERNO_FONTES
+        falas = []
+        for nome in renpy.list_files():
+            if nome.startswith("story/") and nome.endswith(".rpy"):
+                with renpy.open_file(nome, encoding="utf-8") as f:
+                    falas += [l.strip() for l in f]
+        return [r for r, (quem, fala, _p) in CADERNO_FONTES.items()
+                if not any(l.split(" ", 1)[0] == quem and fala in l for l in falas)]
+
+# Aplicativo de mentira: a Mesa só mostra o que tem screen app_<id>.
+screen app_portal(aparelho="celular"):
+    zorder 115
+    modal True
+    use notebook_moldura("Portal", "#2f5d8a", sub="matrícula"):
+        text "portal no [aparelho]" id "portal_teste" color "#202d33"
+
+testsuite evo_notebook:
+    before testcase:
+        python hide:
+            renpy._rw_nb2_antes = (_preferences.transitions, persistent.texto_maior)
+            _preferences.transitions = 0
+            persistent.texto_maior = False
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        $ chosen_job = "startup"
+
+    after testcase:
+        run Hide("notebook_registros")
+        python hide:
+            _preferences.transitions, persistent.texto_maior = renpy._rw_nb2_antes
+            del renpy._rw_nb2_antes
+
+    testcase aba_ativa_e_dita_na_leitura:
+        # D10: antes, a aba aberta só se distinguia pela cor.
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_aba_documentos"
+        pause 0.2
+        $ rw_nb2_vozes = {a: rw_nb2.fala("notebook_aba_" + a) for a in ("registros", "documentos", "mensagens", "conquistas", "favores")}
+        $ print("D10 " + repr(rw_nb2_vozes))
+        assert eval rw_nb2_vozes["documentos"] == "Documentos, aba aberta"
+        assert eval all("aberta" not in v for a, v in rw_nb2_vozes.items() if a != "documentos")
+
+    testcase mesa_abre_primeiro_e_reabre_onde_estava:
+        $ registrar("st_reg_mvp")
+        $ registrar("st_reg_elicitacao")
+        $ cg_vistas = ["u1"]
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval rw_nb2.escopo("aba") == "mesa"
+        $ rw_nb2.cap("mesa")
+        pause 0.1
+        click id "notebook_continuar"
+        pause 0.2
+        assert eval rw_nb2.escopo("aba") == "registros" and rw_nb2.escopo("registro_id") == "st_reg_elicitacao"
+        assert eval "Égua" in renpy.get_widget("notebook_registros", "notebook_quem_ensinou").text[0]
+        $ rw_nb2.cap("registros")
+        pause 0.1
+        click id "notebook_registro_st_reg_mvp"
+        pause 0.2
+        keysym "K_ESCAPE"
+        pause until not screen "notebook_registros"
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval rw_nb2.escopo("aba") == "registros" and rw_nb2.escopo("registro_id") == "st_reg_mvp"
+
+    testcase lugar_vai_no_save_e_jogo_novo_comeca_na_mesa:
+        $ contato_st_mentora = True
+        $ contato_st_qualidade = True
+        $ registrar("st_reg_mvp")
+        $ renpy.retain_after_load()
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_aba_documentos"
+        click id "notebook_documento_st_doc_beta"
+        pause 0.2
+        $ rw_nb2_doc = rw_nb2.escopo("documento_id")
+        click id "notebook_fechar"
+        pause until not screen "notebook_registros"
+        run FileSave("evo-notebook", slot=True, confirm=False)
+        pause 0.3
+        $ rw_notebook_lugar.clear()
+        run FileLoad("evo-notebook", slot=True, confirm=False)
+        pause until screen "say"
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval rw_nb2.escopo("documento_id") == "st_doc_beta"
+        assert eval rw_nb2.tem("notebook_documento_corpo")
+        run Hide("notebook_registros")
+        run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start()
+        pause until screen "say"
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval rw_nb2.escopo("aba") == "mesa"
+
+    testcase papo_e_correio_sao_separados:
+        $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
+        $ conversa_entregar("st_mentora", "oi", "st_mentora", "Consegui a entrevista!")
+        $ conversa_entregar("st_mentora", "hora", "st_mentora", "Ela sai de Cálculo às duas.", citacao="oi")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval renpy.get_widget("notebook_registros", "notebook_papo_nao_lidas").text[0] == "2"
+        assert eval "2" in rw_nb2.fala("notebook_aba_papo")
+        click id "notebook_aba_papo"
+        pause 0.2
+        assert eval conversa_nao_lidas("st_mentora") == 2
+        click id "notebook_papo_st_mentora"
+        pause 0.3
+        assert eval conversa_nao_lidas("st_mentora") == 0
+        $ rw_nb2.cap("papo")
+        pause 0.1
+        $ rw_nb2_assunto = chat_roteiro_assuntos("st_mentora")[0]["id"]
+        click id ("notebook_papo_resposta_" + rw_nb2_assunto)
+        pause 1.6
+        assert eval len(conversa_mensagens("st_mentora")) == 4
+        assert screen "notebook_registros"
+        click id "notebook_aba_mensagens"
+        pause 0.2
+        assert eval not rw_nb2.tem("notebook_papo_st_mentora")
+
+    testcase aplicativo_so_aparece_com_tela:
+        $ rw_apps_eventos = {"chegada_startup": 1}
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval not rw_nb2.tem("notebook_app_portal")
+        $ rw_apps_eventos = {"chegada_startup": 1, "portal_aluno": 1}
+        $ renpy.restart_interaction()
+        pause 0.2
+        assert eval rw_nb2.tem("notebook_app_portal")
+        assert eval rw_nb2.tem("notebook_app_granago") == renpy.has_screen("app_empresa")
+        click id "notebook_app_portal"
+        pause until screen "app_portal"
+        assert eval renpy.get_widget("app_portal", "portal_teste").text[0] == "portal no notebook"
+        $ rw_nb2.cap("moldura")
+        pause 0.1
+        keysym "K_ESCAPE"
+        pause until not screen "app_portal"
+        assert eval renpy.get_screen("notebook_registros") is not None
+
+    # Metade das falas vem do roteiro novo da 1C: antes da junção dela, este caso acusa quais faltam.
+    testcase citacoes_saem_do_roteiro:
+        assert eval set(CADERNO_FONTES) == {r["id"] for rota in ROUTES for r in route_records(rota)}
+        assert eval not rw_nb2.fontes_fora_do_roteiro()
+
+    testcase paginas_nas_tres_rotas_com_texto_maior:
+        parameter rota = ["startup", "saude", "corporativo"]
+        parameter maior = [False, True]
+        python:
+            chosen_job = rota
+            persistent.texto_maior = maior
+            registros = {r["id"] for r in route_records(rota)[:3]}
+            cg_vistas = ["u1", "s1", "c1"]
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_aba_mesa"
+        pause 0.2
+        assert eval rw_nb2.escopo("aba") == "mesa"
+        $ rw_nb2.cap("%s_mesa%s" % (rota, "_maior" if maior else ""))
+        pause 0.1
+        click id "notebook_aba_registros"
+        pause 0.2
+        assert eval rw_nb2.escopo("aba") == "registros"
+        $ rw_nb2.cap("%s_registros%s" % (rota, "_maior" if maior else ""))
+        pause 0.1
+        click id "notebook_aba_documentos"
+        pause 0.2
+        assert eval rw_nb2.escopo("aba") == "documentos"
+        $ rw_nb2.cap("%s_documentos%s" % (rota, "_maior" if maior else ""))
+        pause 0.1
+        click id "notebook_aba_mensagens"
+        pause 0.2
+        assert eval rw_nb2.escopo("aba") == "mensagens"
+        $ rw_nb2.cap("%s_mensagens%s" % (rota, "_maior" if maior else ""))
+        pause 0.1
+        click id "notebook_aba_papo"
+        pause 0.2
+        assert eval rw_nb2.escopo("aba") == "papo"
+        $ rw_nb2.cap("%s_papo%s" % (rota, "_maior" if maior else ""))
+        pause 0.1
+        click id "notebook_aba_favores"
+        pause 0.2
+        assert eval rw_nb2.escopo("aba") == "favores"
+        $ rw_nb2.cap("%s_favores%s" % (rota, "_maior" if maior else ""))
+        pause 0.1
+        click id "notebook_aba_conquistas"
+        pause 0.2
+        assert eval rw_nb2.escopo("aba") == "conquistas"
+        $ rw_nb2.cap("%s_conquistas%s" % (rota, "_maior" if maior else ""))
+        pause 0.1
+        # Nada da barra invade o relógio nem passa da altura dela.
+        assert eval rw_nb2.barra_cabe()

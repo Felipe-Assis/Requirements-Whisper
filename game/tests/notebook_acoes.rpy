@@ -26,6 +26,7 @@ testsuite notebook_acoes:
         $ rw_nb_antes = rw_nb_estado()
         run Show("notebook_registros")
         pause until screen "notebook_registros"
+        click id "notebook_aba_registros"
         assert eval renpy.get_widget("notebook_registros", "notebook_evidencia_st_reg_mvp") is not None
         # Registro ainda pendente não oferece evidência.
         assert eval renpy.get_widget("notebook_registros", "notebook_evidencia_st_reg_criterio") is None
