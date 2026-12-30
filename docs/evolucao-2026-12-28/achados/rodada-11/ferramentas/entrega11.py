@@ -30,7 +30,7 @@ if __name__=="__main__":
             for z in fi: a,b=z.pop("corte"); z["energia"]=en(y[a:b])
             M.setdefault(i,dict(quem=R[i]["quem"] if i in R else "",estado=R[i]["estado"] if i in R else ""))[q]=dict(ent=entonacao(fi),animo=animo(fi),frases=[(z["sinal"],round(nota_da_frase(z),2)) for z in fi])
     def media(q,s,I): v=[n for i in I for t,n in M[i][q]["frases"] if t in s]; return sum(v)/len(v) if v else 0
-    I=[i for i in M if all(q in M[i] for q in("r9","r10","agora"))]; res={n:{q:round(media(q,s,I),2) for q in("r9","r10","agora")} for n,s in(("exclamacao","!"),("pergunta","?q"),("ponto","."))}
-    Z=[i for i in M if "agora" in M[i]]; tot=dict(falas=len(Z),comuns=I,**{n:round(media("agora",s,Z),2) for n,s in(("exclamacao","!"),("pergunta","?q"))})
+    I=[i for i in M if all(q in M[i] for q in("r9","r10","agora"))]; res={n:{q:round(media(q,s,I),2) for q in("r9","r10","agora")} for n,s in(("exclamacao","!i"),("pergunta","?q"),("ponto","."))}
+    Z=[i for i in M if "agora" in M[i]]; tot=dict(falas=len(Z),comuns=I,**{n:round(media("agora",s,Z),2) for n,s in(("exclamacao","!i"),("pergunta","?q"))})
     json.dump(dict(falas=M,resumo=res,total=tot,nota=""),open(F+"medidas11.json","w",encoding="utf8",newline="\n"),ensure_ascii=False,indent=1); print(res,tot)
     print("estados",{e:[i for i,r in R.items() if r["estado"]==e] for e in("ouvir","revisar")}); print("sem recibo",[x["id"] for x in RO if x["id"] not in R]); print(round(sum(os.path.getsize(a) for a in glob.glob(O+"*.mp3"))/1e6,1),"MB")
