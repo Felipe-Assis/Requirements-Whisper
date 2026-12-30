@@ -186,8 +186,8 @@ testsuite encontros_semana7:
     testcase desfechos_com_e_sem_memoria:
         parameter caso = [("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {"joseph_relato": "passos"}, {"saude": "observar"}, "Obrigado por explicar", "agora diz"),
                           ("saude", "evolucao_joseph_risoto", "escritorio_noite_bancada", {}, {}, "todo mundo respondeu", "Quarenta minutos mexendo"),
-                          ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"st_pitch_corte": "essencial", "amizade_st_ceo": 8}, {}, "voltar para visitar", "Meu caderno"),
-                          ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"amizade_st_ceo": 2}, {}, "tinha um lápis no meio", "loja de aplicativos"),
+                          ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"st_pitch_corte": "essencial", "amizade_st_ceo": 8}, {}, "voltar pra visitar", "Meu caderno"),
+                          ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"amizade_st_ceo": 2}, {}, "teve um lápis no meio", "loja de aplicativos"),
                           ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {"co_kaua_agenda": "apagar"}, {}, "O salão tá de pé", "toca até hoje"),
                           ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {}, {}, "o legado de alguém", "seis pessoas")]
         $ rw_jv = {"rota": caso[0], "label": caso[1], "bg": caso[2], "visitas": caso[4], "semana": 8, "valores": caso[3]}

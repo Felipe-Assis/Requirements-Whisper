@@ -32,6 +32,6 @@ testsuite terraco_diurno:
     testcase festa_preserva_fundo_noturno:
         $ set_time(15, 0)
         run Jump("st_14_comemoracao")
-        advance until "Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui."
+        advance until "Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui!"
         assert eval renpy.showing("bg startup_terraco_noite")
         screenshot rw_insp.cap("terraco_festa_original")

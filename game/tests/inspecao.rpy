@@ -252,10 +252,10 @@ testsuite inspecao:
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         run Jump("st_13_arquitetura")
-        advance until "Eu vim de ouvinte"
+        advance until "Eu vim só pra ouvir"
         pause 0.5
         screenshot rw_insp.cap("st_13_tres", maior)
-        advance until "Começa no celular"
+        advance until "começa no celular"
         pause 0.5
         screenshot rw_insp.cap("st_13_diagrama", maior)
 

@@ -106,7 +106,7 @@ testsuite r28_personagens_capturas:
         advance until "Quer achar a queimada com a gente?"
         advance until screen "choice"
         click "Deixar com Otávio."
-        advance until "Concordo. Segunda isso entra na pauta."
+        advance until "Concordo. Segunda a gente põe isso na"
         screenshot rw_insp.cap("r28_cena_st14", maior)
 
     testcase cena_st18:

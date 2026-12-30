@@ -461,7 +461,7 @@ testsuite temas_restantes:
             click "Ia, sim"
         else:
             click "Antes eu ia"
-        advance until "Eu gostei. Já me inscrevi"
+        advance until "Eu gostei, já até me inscrevi"
         pause 0.8
         screenshot rw_insp.cap("startup_3_lista")
         advance until "Me empresta"

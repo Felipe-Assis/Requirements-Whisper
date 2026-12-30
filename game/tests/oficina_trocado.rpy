@@ -151,9 +151,9 @@ testsuite oficina_trocado:
             pause until "Aí sim"
             assert eval st_oficina_gastos["concluido"]
         elif eval percurso == "preparada":
-            pause until "Guardei a bancada como pendente"
+            pause until "Deixei a bancada como pendente"
         else:
-            advance until "Guardei a bancada como pendente"
+            advance until "Deixei a bancada como pendente"
         if eval percurso in ("ausente", "guardada", "preparada"):
             assert eval universidade_estado_tema("criterio") == {"ausente": "nova", "guardada": "guardada", "preparada": "preparada"}[percurso]
         else:

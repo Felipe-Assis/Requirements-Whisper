@@ -274,7 +274,7 @@
   },
   {
     "character": "st_techlead",
-    "text": "Concordo. Segunda isso entra na pauta. Hoje é dia de pizza.",
+    "text": "Concordo. Segunda a gente põe isso na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
     "source": "game/story/rota_startup/st_14_comemoracao.rpy:83"
@@ -519,35 +519,35 @@
   },
   {
     "character": "st_mentora",
-    "text": "Fechado. Vou escrever no documento quem pediu, o que foi combinado e por quê. Daqui a um mês ninguém vai lembrar da conversa, mas vai lembrar do registro.",
+    "text": "Fechado! Vou escrever no documento quem pediu, o que a gente combinou e por quê, que daqui a um mês ninguém mais lembra dessa conversa.",
     "reaction": "concordancia",
     "reason": "Aceita somente o acordo confirmado, registrando autoria e motivo.",
     "source": "game/story/rota_startup/st_13_arquitetura.rpy:263"
   },
   {
     "character": "st_ceo",
-    "text": "Então no demo day eu mostro a Bia confiando no total e o consentimento como próximo passo. Gostei. Dá pra contar essa história.",
+    "text": "Então no demo day eu mostro a Bia confiando no total, e o consentimento como próximo passo. Gostei! Dá pra contar essa história.",
     "reaction": "concordancia_aham",
     "reason": "Aceita base primeiro e consentimento como próximo passo, sem confundir protótipo com integração pronta.",
     "source": "game/story/rota_startup/st_13_arquitetura.rpy:265"
   },
   {
     "character": "st_techlead",
-    "text": "Gosto disso. O teste é a planta da casa: diz o que precisa ficar de pé antes do primeiro tijolo.",
+    "text": "Gosto disso. O teste é a planta da casa, ele diz o que tem que ficar de pé antes de você pôr o primeiro tijolo.",
     "reaction": "concordancia",
     "reason": "Aceita o plano de testes antes do código e PR pequeno, não o resultado de uma bancada ainda não feita.",
     "source": "game/story/rota_startup/st_16_codificacao.rpy:53"
   },
   {
     "character": "st_mobile",
-    "text": "Pô, nem vi. Botei esse log pra depurar e esqueci lá.",
+    "text": "Pô, nem vi! Botei esse log pra depurar e esqueci ele lá.",
     "reaction": "percepcao",
     "reason": "Descobre o log esquecido após o comentário preciso do jogador; percepção do erro, sem riso.",
     "source": "game/story/rota_startup/st_16_codificacao.rpy:166"
   },
   {
     "character": "st_mobile",
-    "text": "Discussão boa. Fica o seu, com um comentário explicando os dois caminhos.",
+    "text": "É, faz sentido. Fica o seu, com um comentário explicando os dois caminhos.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a explicação do nome da função e combina documentar os dois caminhos.",
     "source": "game/story/rota_startup/st_16_codificacao.rpy:218"
@@ -1153,7 +1153,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "Eu cuido do som. Alguém me salva dessa playlist de pitch do Vinícius?",
+    "text": "Eu cuido do som! Alguém me salva dessa playlist de pitch do Vinícius?",
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
     "source": "game/story/rota_startup/st_14_comemoracao.rpy:35",
@@ -1161,7 +1161,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "Pera. Tá com olheira de sprint, hein? Toma, café forte da copa. Hoje é PR pequeno, não maratona.",
+    "text": "Pera. Tá com olheira de sprint, hein? Toma, café forte da copa. E hoje é um PR pequeno, nada de maratona.",
     "reaction": "risadinha",
     "reason": "Brinca com a olheira de sprint.",
     "source": "game/story/rota_startup/st_16_codificacao.rpy:26",
@@ -1169,7 +1169,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso.",
+    "text": "Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso!",
     "reaction": "surpresa",
     "reason": "Leitor de tela só diz botão.",
     "source": "game/story/rota_startup/st_16_codificacao.rpy:228",
@@ -1177,7 +1177,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. Se a rede cair, melhor: é a nossa demo.",
+    "text": "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. E, se a rede cair, melhor ainda, que essa é a nossa demo.",
     "reaction": "risadinha",
     "reason": "Se a rede cair, melhor: é a nossa demo.",
     "source": "game/story/rota_startup/st_18_lancamento.rpy:218",

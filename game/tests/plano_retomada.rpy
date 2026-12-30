@@ -26,12 +26,12 @@ init python:
 
 label rw_plano_saude:
     call atividade_planejamento("saude_plano", RW_SAUDE_PLANO_ITENS, [0, 1], 2) from _rw_plano_saude
-    "Plano fechado."
+    "Plano fechado"
     return
 
 label rw_plano_startup:
     call atividade_planejamento("st_plano", ST_PLANO_ITENS, ST_PLANO_NECESSARIOS, 2) from _rw_plano_startup
-    "Plano fechado."
+    "Plano fechado"
     return
 
 label rw_plano_conversar_de_novo:
@@ -62,7 +62,7 @@ testsuite plano_retomada:
         click id "planejamento_concluir"
         advance until screen "choice"
         click "Combinar com a equipe quando retomar “Cálculo automático da escala HAD, com aviso de resposta incompleta”."
-        advance until "Plano fechado."
+        advance until "Plano fechado"
         assert eval universidade_caderno["saude"]["capacidade"]["aplicacao"]["operacao"] == "renegociar"
         assert eval rw_plano_estado() == rw_antes
         $ rw_plano_alvo("saude")
@@ -84,7 +84,7 @@ testsuite plano_retomada:
         click id "planejamento_concluir"
         advance until screen "choice"
         click "Seguir com o plano atual."
-        advance until "Plano fechado."
+        advance until "Plano fechado"
         assert eval universidade_caderno["saude"]["capacidade"]["aplicacao"] is None
         assert eval planejamentos["saude_plano"]["selecionados"] == [0, 1]
 
@@ -102,7 +102,7 @@ testsuite plano_retomada:
         click id "planejamento_concluir"
         advance until screen "choice"
         click "Combinar com a equipe quando retomar “Medalhas por frequência de uso”."
-        advance until "Plano fechado."
+        advance until "Plano fechado"
         assert eval universidade_caderno["startup"]["capacidade"]["aplicacao"]["operacao"] == "renegociar"
         assert eval rw_plano_estado() == rw_antes
 

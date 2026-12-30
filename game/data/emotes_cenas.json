@@ -134,7 +134,7 @@
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "reflexao",
-   "text": "Tô feliz, juro. Mas mil cadastros não quer dizer mil pessoas usando. Cadê a evidência de que elas voltam?",
+   "text": "Tô feliz, juro. Mas ter mil cadastros não quer dizer que tem mil pessoas usando. Cadê a evidência de que elas voltam?",
    "reason": "Feliz, mas pondera que cadastro não é uso."
   },
   {
@@ -142,7 +142,7 @@
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "surpresa",
-   "text": "Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso.",
+   "text": "Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso!",
    "reason": "O leitor de tela só diz 'botão'."
   },
   {
@@ -354,7 +354,7 @@
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "alivio",
-   "text": "Obrigado você, que anotou o horário. Sem isso eu ainda estaria procurando.",
+   "text": "Eu que agradeço, você anotou o horário! Sem isso eu tava procurando até agora.",
    "reason": "O registro ajudou a localizar o problema."
   },
   {
@@ -362,7 +362,7 @@
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "surpresa",
-   "text": "Achei uma. Lancei o bandejão, R$ 4,50, em modo avião. Liguei a rede. O gasto aparece na lista, mas o total continua o de antes.",
+   "text": "Achei uma! Lancei o bandejão, R$ 4,50, em modo avião, e depois liguei a rede. O gasto aparece na lista, mas o total continua o de antes.",
    "reason": "Encontra o total incorreto depois de religar a rede."
   },
   {

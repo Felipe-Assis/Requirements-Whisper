@@ -25,22 +25,22 @@ label st_14_comemoracao:
     show st_ceo neutral at st_lugar("perto")
     with dissolve
     $ cam25_foco(0.33, 0.36, 1.10, t=1.6)
-    st_ceo "Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui."
+    st_ceo "Mil! Mil estudantes, gente! Três meses atrás eram oitenta, e metade era primo de alguém aqui!"
     $ cam25_sai(2.0)
     st_ceo "A pizza chega em vinte minutos. Até lá, todo mundo ajuda a deixar isso aqui com cara de festa!"
 
     show st_mentora neutral at st_lugar("meio") behind st_ceo
     show st_mobile neutral at st_lugar("caixa")
     with dissolve
-    st_mobile "Eu cuido do som. Alguém me salva dessa playlist de pitch do Vinícius?"
-    st_mentora "E alguém precisa lembrar que copo não nasce sozinho na mesa."
+    st_mobile "Eu cuido do som! Alguém me salva dessa playlist de pitch do Vinícius?"
+    st_mentora "E alguém pega os copos, que copo não nasce sozinho na mesa."
 
     menu (tipo="conversa"):
         "Como você ajuda na festa?"
 
         "Monto a playlist com o Davi.":
             $ add_friendship_point("st_mobile", 1)
-            st_mobile "Bora! Regra única: nada de música de elevador. E uma do jogo de sábado, pra dar sorte."
+            st_mobile "Bora! A regra é uma só: nada de música de elevador. Ah, e tem que ter uma do jogo de sábado, pra dar sorte."
             "{i}Vocês discutem cada faixa como se fosse code review. A playlist final tem forró, rock nacional e uma trilha de videogame que só Davi reconhece.{/i}"
 
         "Escrevo no quadro os nomes dos beta testers que mais mandaram feedback, com a Bia no topo.":
@@ -51,11 +51,11 @@ label st_14_comemoracao:
             "{i}Você pega o quadro branco portátil e escreve, com letra grande: “Valeu, beta testers!”. Embaixo, os nomes de quem mais mandou feedback. A Bia em primeiro.{/i}"
             st_qualidade "Oxe... Você leu as avaliações pra montar isso?"
             "{i}Lorena tira os óculos e passa a mão nos olhos.{/i}"
-            st_qualidade "Desculpa, me pegou. Essas pessoas escrevem pra gente às onze da noite, irritadas, e ainda assim explicam direitinho o que aconteceu. Quase ninguém agradece a elas."
+            st_qualidade "Ai, desculpa, isso me pegou. Esse pessoal escreve pra gente às onze da noite, com raiva, e ainda assim explica direitinho o que aconteceu. E quase ninguém agradece."
 
         "Preparo o guaraná com gelo e os copos para todo mundo.":
             $ add_friendship_point("st_mentora", 1)
-            st_mentora "Salvou a festa. Sabe que no banco a gente comemorava meta com bolo seco na copa? Isso aqui é outro nível."
+            st_mentora "Salvou a festa! Sabe que no banco a gente comemorava meta com bolo seco, lá na copa? Isso aqui é outro nível."
             "{i}Vocês enchem os copos lado a lado. Tainá conta, rindo, que a primeira reunião da GranaGo foi numa mesa de bar, com o app desenhado num guardanapo.{/i}"
 
     hide st_ceo
@@ -77,10 +77,10 @@ label st_14_comemoracao:
     with corte_de_plano
     $ cam25_foco(0.66, 0.36, 1.10, t=3.0)
     "{i}Perto do guarda-corpo, Lorena olha o celular, depois a festa, e fala baixinho para você e Otávio:{/i}"
-    st_qualidade "Tô feliz, juro. Mas mil cadastros não quer dizer mil pessoas usando. Cadê a evidência de que elas voltam?"
-    st_qualidade "A retenção ainda tá em 22%%. Primeiro, a gente comemora. Segundo, a gente não confunde as duas coisas."
+    st_qualidade "Tô feliz, juro. Mas ter mil cadastros não quer dizer que tem mil pessoas usando. Cadê a evidência de que elas voltam?"
+    st_qualidade "A retenção ainda tá em 22%%. Hoje a gente comemora, lógico, só não dá pra confundir uma coisa com a outra."
     $ cam25_foco(0.40, 0.36, 1.10, t=1.8)
-    st_techlead "Concordo. Segunda isso entra na pauta. Hoje é dia de pizza."
+    st_techlead "Concordo. Segunda a gente põe isso na pauta. Hoje é dia de pizza."
 
     hide st_qualidade
     hide st_techlead
@@ -94,7 +94,7 @@ label st_14_comemoracao:
     with corte_de_plano
     show st_ceo neutral at st_lugar("perto")
     with dissolve
-    st_ceo "Atenção, time! Brinde! E quem faz o brinde é a pessoa mais nova da casa. [player_name], a palavra é sua!"
+    st_ceo "Atenção, time! Brinde! E quem faz é a pessoa mais nova da casa. A palavra é sua!"
     $ cam25_foco(0.50, 0.34, 1.08, t=2.6)
     "{i}Seis copos de guaraná se erguem na sua direção. Você respira fundo.{/i}"
 
@@ -113,14 +113,14 @@ label st_14_comemoracao:
             $ add_friendship_point("st_mentora", 1)
             show st_mentora neutral at st_lugar("caixa")
             with dissolve
-            st_mentora "Ah, assim não vale. Agora todo mundo vai ficar com cara de emoção."
+            st_mentora "Ah, assim não vale! Agora vai ficar todo mundo com cara de choro."
             "{i}Tainá bate o copo no seu com força demais. Um pouco de guaraná cai no seu tênis, e ninguém se importa.{/i}"
 
         "“Ao próximo bug que a gente vai achar antes do usuário.”":
             $ add_friendship_point("st_qualidade", 1)
             show st_qualidade neutral at st_lugar("caixa")
             with dissolve
-            st_qualidade "Esse brinde é meu. Vou imprimir e colar no monitor."
+            st_qualidade "Esse brinde é meu! Vou imprimir e colar no monitor."
             "{i}Davi solta um “uhuuul” de quem não tem certeza se o bug é dele.{/i}"
 
     st_ceo "Aos mil! E aos próximos!"
@@ -142,9 +142,9 @@ label st_14_comemoracao:
     show st_techlead mureta at st_lugar("mureta")
     with dissolve
     $ cam25_foco(0.44, 0.34, 1.12, t=2.8)
-    st_techlead "Startup cansa, viu. Dá vontade de provar alguma coisa virando a noite."
-    st_techlead "Veja bem: ninguém aqui precisa disso. Código escrito às quatro da manhã eu revejo às dez, e sempre acho alguma coisa."
-    st_techlead "Vai pra casa cedo hoje. Segunda a gente precisa da sua cabeça descansada, não de heroísmo."
+    st_techlead "Startup cansa, viu. Dá uma vontade de provar alguma coisa virando a noite..."
+    st_techlead "Veja bem, ninguém aqui precisa disso. Código escrito às quatro da manhã eu revejo às dez, e sempre acho alguma coisa."
+    st_techlead "Vai pra casa cedo hoje. Segunda a gente precisa de você com a cabeça descansada."
     if energia_cansaco():
         st_techlead "E pelo seu jeito, você sabe do que eu tô falando. Pega um pedaço de pizza pra viagem e vai."
     $ cam25_sai()
@@ -165,7 +165,7 @@ label st_14_comemoracao:
     "{i}Em casa, você tira o tênis e se joga na cama. O celular vibra.{/i}"
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_14_comemoracao_135
     show st_estudante portrait at retrato_remoto
-    st_estudante "(mensagem) Égua, mil! Metade da minha república tá lá agora. Tipo assim: não me façam passar vergonha, hein?"
+    st_estudante "(mensagem) Égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein?"
     hide st_estudante
 
     "{i}Você ri. Mais de mil cadastros. Quantos vão voltar? A pergunta da Lorena ficou com você.{/i}"
@@ -193,9 +193,9 @@ label st_14_lampada:
     show st_mobile thinking at st_lugar("caixa")
     with dissolve
     $ cam25_foco(0.80, 0.34, 1.10, t=1.6)
-    st_mobile "Não fui eu. Eu só encostei na tomada, com muito carinho."
+    st_mobile "Não fui eu! Eu só encostei na tomada, com muito carinho."
     $ cam25_sai()
-    st_techlead "É cordão em série: queima uma, apagam todas. Tenho uma garra de teste na gaveta. Quer achar a queimada com a gente?"
+    st_techlead "Isso é cordão em série, queima uma e apagam todas. Tenho uma garra de teste na gaveta. Quer achar a queimada com a gente?"
     menu (tipo="conversa"):
         "Achar a lâmpada queimada com o time.":
             hide st_techlead
@@ -208,14 +208,14 @@ label st_14_lampada:
             with dissolve
             $ cam25_foco(0.80, 0.34, 1.08, t=1.6)
             "{i}Davi vai guardar a escada, e Vinícius volta para perto da mesa.{/i}"
-            st_ceo "Voltou! Vou contar essa no próximo pitch. A gente resolveu antes de a pizza chegar!"
+            st_ceo "Voltou! E a gente resolveu antes de a pizza chegar! Vou contar essa no próximo pitch."
             $ cam25_foco(0.50, 0.36, 1.10, t=1.6)
-            st_techlead "Procurar defeito em programa é igual. A versão de segunda funciona, a de sexta não. Testa a de quarta."
+            st_techlead "Procurar defeito em programa é igual. Se a versão de segunda funciona e a de sexta não, você testa a de quarta."
             st_techlead "Leva a queimada, se quiser. Eu guardo a minha primeira até hoje."
             $ cam25_sai()
             hide st_ceo
         "Deixar com [NOME_ST_TECHLEAD].":
-            st_techlead "Deixa comigo. São uns quatro testes."
+            st_techlead "Deixa comigo, são uns quatro testes."
             hide st_mobile
             hide st_techlead
             with dissolve
