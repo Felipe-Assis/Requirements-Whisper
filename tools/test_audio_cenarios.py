@@ -3,8 +3,10 @@ import unittest
 from types import SimpleNamespace
 try:
     from tools.test_audio_music_direction import rules
+    from tools.test_world_routine import load_init
 except ImportError:  # executado de dentro de tools/
     from test_audio_music_direction import rules
+    from test_world_routine import load_init
 
 
 class ContextosTests(unittest.TestCase):
@@ -32,7 +34,10 @@ class ContextosTests(unittest.TestCase):
     def test_identidade_dinamica_nao_vaza_para_bg_nomeado(self):
         ns = rules(); ns['store'] = SimpleNamespace(cenario_local_ativo='biblioteca', game_hour=21)
         ns['renpy'] = SimpleNamespace(get_attributes=lambda *a, **k: (), showing=lambda *a, **k: True)
+        load_init('game/logic/state_time.rpy', ns)
         self.assertEqual(ns['rw_audio_background'](), 'bg biblioteca_noite')
+        ns['store'].game_hour = 18
+        self.assertEqual(ns['rw_audio_background'](), 'bg biblioteca_dia')
         ns['renpy'].get_attributes = lambda *a, **k: ('quarto_manha',)
         self.assertEqual(ns['rw_audio_background'](), 'bg quarto_manha')
 
