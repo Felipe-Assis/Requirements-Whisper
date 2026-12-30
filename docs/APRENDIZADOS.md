@@ -271,3 +271,7 @@ Em 30/12/2026, os letreiros usavam a Quicksand de `_theme_awt`, do SDK. Vinte su
 ## Esconder a interface sem mexer em variável salva
 
 Em 30/12/2026, a câmera punha `quick_menu`, `show_clock` e `inventory_enabled` em `False` enquanto estava aberta. Se outra tela tinha chamado `retain_after_load` na mesma fala, o save feito ali guardava os valores desligados, e a barra, o relógio e a mochila não voltavam. Treze testes passaram sem ver isso. Tela temporária esconde a interface por condição própria, e o teste salva e carrega com ela aberta, depois de `retain_after_load`. Prova em `rev-2f.md`, item 1, nas provas da evolução.
+
+## Espera em Git Bash que ocupa o processador
+
+Em 30/12/2026, a fila de testes da evolução chamava `find` e `cat` para cada senha a cada dois segundos. Com quatorze esperas, foram mais de mil processos novos em doze segundos, e o processador marcava 100% com os testes usando cerca de 20%. No Windows, abrir processo é caro: laço de espera em bash usa comandos internos (`read`, `kill -0`, `[ -d ]`) e deixa a limpeza com programa externo para uma vez por minuto.

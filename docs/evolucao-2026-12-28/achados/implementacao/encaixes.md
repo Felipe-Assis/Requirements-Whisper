@@ -45,7 +45,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Ligação recebida.** Vibra e só toca se a pessoa ligou o toque. Na main em `6edb5f45`.
 - [ ] **Encaixe × 1C.** Conflito previsto em `st_02_reuniao_ciclo.rpy` e `st_15_gestao.rpy`: câmera e posição do Encaixe, falas da 1C. Depois, `python tools/linhas_citadas.py --corrige`. O Edson em pé (`corporativo/s03.rpy:90`) e o `zorder 41` do Paulo (`s01.rpy:124`) foram passados à 1C.
 
-- [ ] **Objetos pequenos (1H), em `6b3bfcab`.** Onze cenas; os lembretes do Compasso saíram porque o vidro não aparece. Entram por `objetos-1c.patch`, nas provas da `1h-b`, junto com a 1C.
+- [ ] **Objetos pequenos (1H), prontos em `da8d853b`.** Onze cenas; os lembretes do Compasso saíram porque o vidro não aparece. Ao juntar a 1C, aplicar `objetos-1c.patch`, nas provas da `1h-b`, provado sobre `aeeeb1b0`. Independe da posição da Emily no Encaixe.
 - [x] **Faixa da feira.** O texto vem da camada `servico_local` e já aparece na cena; a prova antiga mostrava só o fundo.
 - [ ] **Hora do céu (1C, segundo lote).** A história se passa em janeiro e fevereiro; no Rio escurece perto das 19h. Regra e faixas em [consistencia.md](consistencia.md). Terraço da Startup às 18:00 com noite fechada é erro certo; a lista completa vem no `consistencia-1.md`.
 
