@@ -57,7 +57,10 @@ init python:
         posicao = None
         imagem = renpy.game.context().scene_lists.get_displayable_by_tag("master", tag)
         while isinstance(imagem, renpy.display.motion.Transform):
-            posicao = imagem
+            # Ao carregar, o ATL de fala_foco pode ser outra instância.
+            contexto = getattr(getattr(imagem, "context", None), "context", {})
+            if contexto.get("tag") != tag:
+                posicao = imagem
             imagem = imagem.child
         imagem = getattr(imagem, "target", None) or imagem
         return getattr(imagem, "filename", None), posicao

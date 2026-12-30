@@ -50,6 +50,7 @@ testsuite evo_luz:
         pause 0.25
         assert eval evo_foco("st_ceo").matrixcolor is not None and evo_foco("st_mobile").matrixcolor is None
         assert eval evo_foco("st_ceo").u_luz_rosto == luz_rosto("images/characters/st_ceo/neutral.png")
+        assert eval not isinstance(evo_foco("st_ceo").child, renpy.display.motion.Transform)
         run FileSave("evo_luz", confirm=False)
         advance until "Outra pose."
         pause 0.25
