@@ -155,7 +155,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Partidas salvas, revisão de `b1ef24fd`.** Não entra ainda: gravar por cima sem pergunta quando falta a foto, Delete no cartão errado e clique que passa por baixo do resumo. Mais quatro acertos menores. A 2B já trabalha sobre `48823662` e precisa juntar a correção depois.
 - [ ] **Letra dos aparelhos (D14).** Comparar nas telas de 2A, 2B e 2D: Nunito, Source Sans 3 e, no SGC, a DejaVu de hoje, com cara de sistema antigo. O dono escolhe. Na troca, uma ou duas variáveis de fonte lidas pelos estilos dos aparelhos.
 - [ ] **Notebook com Texto maior (2B).** Dois casos de `notebook_acoes` não alcançam "Revisitar bancada" sem rolar; já era assim antes da 1C.
-- [ ] **Falas (1C), ponto `c8951f46`.** Junção provada em `ca781356`: lint e quatro suítes, cinco avisos de consistência (quatro ruas com chuva, da 1A, e a liberação J01, da 3A). Entra na main quando as suítes longas terminarem.
+- [x] **Falas (1C), ponto `c8951f46`.** Junção provada em `ca781356`: lint e quatro suítes, cinco avisos de consistência (quatro ruas com chuva, da 1A, e a liberação J01, da 3A). Entra na main quando as suítes longas terminarem.
 - [ ] **Só o texto (T07).** Sem a caixa, a parte de baixo das cenas fica à mostra. A lista de pés cortados, emendas e objetos que a caixa escondia vai para o Encaixe. A receita de contorno precisa ler também com a letra A.
 
 ## Contra a volta de versão antiga, 30/12
@@ -165,6 +165,9 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] Depois de 2A e 1F na main, todas as frentes abertas trazem a main, para os testes mostrarem a conversa e os sinais novos.
 - [ ] No fim da onda 1, uma busca confirma que não sobrou carinha antiga, tela antiga de conversa nem função retirada em uso.
 - [ ] **Sinais (1F), `c85fcfd5`: liberado na releitura.** Na junção, ligar as medidas à pose da cena e medir de novo as falas 19 e 88.
-- [ ] **Bancadas (1D), `b277d0ae`: liberada na releitura.** Junta a main e a 1C na própria branch e entra logo depois das falas.
+- [x] **Bancadas (1D), `b277d0ae`: liberada na releitura.** Junta a main e a 1C na própria branch e entra logo depois das falas.
 - [ ] **Celular (2A), revisão de `bc44f752`.** Seis correções: conversa que troca de pessoa e dá amizade errada, semana da mensagem de sexta, lugar no mapa, relato do concurso da Joice, prévia e tiques. Só a 1F ainda chama função retirada da conversa antiga; nenhuma outra frente.
 - [x] **Sombra e nitidez (1E) na main,** junção `ed7f800f`. O Encaixe roda `tools/sombra_solas.py` depois de mexer em arte. Sobras antigas: os dois Joões das camisas e Bento passeando ficam fora do teste, por terem imagem de outro tamanho.
+- [x] **Falas (1C) e bancadas (1D) na main,** junções `820dd8b6` e `95f8aa4c`.
+- [ ] **Testes Python na main.** Não vinham sendo rodados por todas as frentes. Sete eram testes atrasados e foram acertados. Restam: horas novas, traduções guardadas e volume da voz (1C); conversa (2A); contraste dos botões (1B); lembrança na dobra da cama (Encaixe). Toda entrega passa a rodar todos.
+- [ ] **Encaixes da 1D.** 2A: ensinar o autopiloto a responder `teste_animado_tela`. 2B: `coworking_tela_material("demonstracao")` tem dois desenhos, e o da 1D vale com revisão incorporada. 3A: `call teste_animado("st_excluir")` devolve "A" ou "B"; o caso da semana 4 é novo em `TESTES_ANIMADOS`.
