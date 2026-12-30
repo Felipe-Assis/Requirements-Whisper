@@ -206,6 +206,8 @@ init 20 python:
         return RW_AUDIO["voices"].get(cid, {}).get(reaction)
 
     def rw_audio_speak(cid, reaction):
+        if not persistent.rw_reacoes_curtas:
+            return False
         if not RW_AUDIO["voices"].get(cid, {}).get(reaction) or not rw_audio_allowed():
             return False
         path = rw_audio_voice_file(cid, reaction)
@@ -257,6 +259,15 @@ init 20 python:
         if path and rw_audio_allowed():
             renpy.sound.play(path, relative_volume=.65)
             rw_audio_log("sfx", name)
+
+    def rw_audio_chamada(teste=False):
+        """Ligação recebida: vibra sempre; toca só se a pessoa ligou o toque em Preferências."""
+        if not (teste or rw_audio_allowed()):
+            return
+        renpy.music.play(RW_AUDIO_ASSETS["sfx"]["cell_vibration"], channel="sound", loop=False)
+        if persistent.rw_toque_celular:
+            renpy.music.queue(RW_AUDIO_ASSETS["sfx"]["phone_ring_soft"], channel="sound", loop=False)
+        rw_audio_log("chamada", bool(persistent.rw_toque_celular))
 
     def rw_audio_use(action, sound):
         result = action()
