@@ -6,7 +6,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 - [ ] **Chegadas (1A e 1C).** Em `story/interiores/cenarios_novos.rpy`, `cenario_chegada`, trocar o final `what=cenario_cobrir(cn_fachada)` por `what=rw_ambiente(cn_fachada)`.
 - [ ] **Pular a chegada (1A e 1C, M08).** Em `cenario_endereco`: na primeira vez, Continuar aparece quando a câmera para; depois, Pular desde o começo. A 1A entrega o patch.
-- [ ] **Letreiro do lugar (1I, 1A e 1C, M09).** Ligar `lugar_titulo` à chegada: surge com a câmera e some antes de o cartão com as orientações do lugar aparecer. Só na primeira visita da partida.
+- [ ] **Letreiro do lugar (1I, M09), na main em `b2bcc4a9`.** Só aparece depois de dois patches em [entregas/1i](entregas/1i/relatorio.md): `encaixe-1c-cartao.patch` (depois da 1A e da 1C, por cima do patch da 1A) e `encaixe-visitas.patch` (depois da 2A). Levar junto `evo_lugar_chegada.rpy`. Na mesma hora: nomes do mapa iguais aos do letreiro, primeiro bando de aves da 1A começando fora da tela, e "Instituto de Saúde Respiratória" no Texto maior sem encostar nos avisos.
 - [ ] **Web (1A e 4C).** Em `progressive_download.txt`, pôr `- image game/images/movimento/**` antes de `+ image game/**`.
 - [ ] **Folhas da prova (1C).** Em `story/favores/02_prova.rpy`, `favor_prova_mostrar_folha`: sombra curta atrás de cada folha e `TintMatrix("#e9bc97")` em `bg campus_sala_noite`. Avisado em 30/12.
 - [ ] **Guia e 1C.** O guia já está na main. Ao juntar a 1C, conciliar `tools/guia/curadoria/*.json` e gerar a página de novo.
@@ -110,7 +110,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 ## Espera o dono
 
 - [x] Votos da [página curta](../../para-aprovar-2.html): respondidos em 30/12, ver [votos](../../votos.md).
-- [ ] Estudos de letra do nome dos lugares (1I), só para ele ver.
+- [ ] Letreiros prontos nos 17 lugares e os três estudos de letra (1I), só para ele ver. Entram na página da fonte.
 - [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
 - [ ] Vozes: gravação parada a pedido dele. Faltam p4 em parte, p5, p6, pj e refazer jo2, jo4 e tn4. Só retomar se ele pedir.
 - [ ] Página da rodada 11, que depende das vozes.
