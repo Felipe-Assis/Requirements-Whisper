@@ -50,7 +50,7 @@ init -1 python:
 
     def luz_aplicar(trans, tag):
         dados = LUZ_PLANOS.get(plano_nome())
-        if dados and retrato_remoto in (renpy.get_at_list(tag, layer="master") or []):
+        if dados and (dados[0] is None or retrato_remoto in (renpy.get_at_list(tag, layer="master") or [])):
             dados = None
         shader = dados and luz_com_shader(renpy.get_renderer_info())
         if not shader and trans.shader == "rw.luz":
