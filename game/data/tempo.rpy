@@ -37,7 +37,12 @@ init python:
         elif semana == 5:
             # A conversa pode ser na casa ou no campus. O Aterro e a praça estão secos.
             chove = lugar in ("joice_casa", "casa_joice", "joice_campus", "predio_projeto")
+            if lugar == "jardim_joice":
+                icone, texto = "nuvem", _("Intervalo entre pancadas")
+        elif semana == 6 and rota == "startup":
+            texto = _("Sol")
         elif semana == 6 and dia == "terca":
             icone, texto = "chuva", _("Chuva à noite")
-            chove = hora >= 18
+            # A virada das 3h10 ainda pertence à terça. Quarta é outro dia narrativo.
+            chove = hora >= 18 or hora < 6
         return dict(dia=dia, graus=graus, icone=icone, texto=texto, chove=chove)

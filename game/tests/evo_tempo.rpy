@@ -49,11 +49,13 @@ testsuite evo_tempo:
                     assert rw_tempo(rota, 5, "livre", 19, local)["chove"]
                 assert not rw_tempo(rota, 5, "livre", 16, "aterro")["chove"]
                 assert not rw_tempo(rota, 5, "livre", 16, "praca_campus")["chove"]
-                assert rw_tempo(rota, 6, "livre", 20)["chove"] == (rota != "corporativo")
+                jardim = rw_tempo(rota, 5, "livre", 16, "jardim_joice")
+                assert not jardim["chove"] and jardim["icone"] == "nuvem"
+                assert rw_tempo(rota, 6, "livre", 20)["chove"] == (rota == "saude")
                 assert rw_tempo(rota, 6, "segunda", 7)["chove"]
-                assert rw_tempo(rota, 6, "terca", 17)["icone"] == "chuva"
+                assert rw_tempo(rota, 6, "terca", 17)["icone"] == ("sol" if rota == "startup" else "chuva")
                 assert not rw_tempo(rota, 6, "terca", 17)["chove"]
-                assert rw_tempo(rota, 6, "terca", 18)["chove"]
+                assert rw_tempo(rota, 6, "terca", 18)["chove"] == (rota != "startup")
                 assert not rw_tempo(rota, 6, "quarta", 3)["chove"]
                 assert not rw_tempo(rota, 8, "sabado", 3)["chove"]
             assert rw_tempo("saude", 1, "livre", 19)["chove"]
@@ -62,3 +64,11 @@ testsuite evo_tempo:
             assert rw_tempo("saude", 7, "livre")["dia"] == "testes"
             assert rw_tempo("saude", 8, "livre")["dia"] == "ultimo_dia"
             assert rw_tempo("corporativo", 7, "livre")["dia"] == "quinta"
+            assert rw_tempo("startup", 6, "sexta")["texto"] == _("Sol")
+
+    testcase madrugada_da_terca:
+        python:
+            for rota in ("saude", "corporativo", "startup"):
+                for hora in (0, 3, 5):
+                    assert rw_tempo(rota, 6, "terca", hora)["chove"] == (rota != "startup")
+                assert not rw_tempo(rota, 6, "terca", 6)["chove"]
