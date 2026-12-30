@@ -64,6 +64,12 @@ class ErrosPlantados(unittest.TestCase):
         self.comparar("hora", "$ set_time(19, 5)\nscene bg quarto_noite",
                        "$ set_time(10, 5)\nscene bg quarto_noite")
 
+    def test_luz_coworking(self):
+        self.comparar("hora", "$ set_time(15, 59)\nscene bg startup_coworking_manha",
+                       "$ set_time(16, 0)\nscene bg startup_coworking_manha")
+        self.comparar("hora", "$ set_time(12, 0)\nscene bg startup_coworking_tarde",
+                       "$ set_time(11, 59)\nscene bg startup_coworking_tarde")
+
     def test_heranca_da_hora_e_mensagem_no_motor(self):
         q = dict(arquivo="st_03_casa_sem1.rpy", hora="17:15", fala="Cheguei.",
                  telas=["top_right_clock"], cena={"bg": "quarto_noite"})

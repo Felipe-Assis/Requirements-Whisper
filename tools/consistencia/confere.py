@@ -147,9 +147,15 @@ def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
         if m and hora is not None:
             ini, fim = FATOS["horario"]["dia"]
             noite = hora < ini or hora >= fim
-            periodo = m[1].split("_")[-1]
+            local, _, periodo = m[1].rpartition("_")
+            luz = FATOS["horario"]["luz"]
+            # O roteiro pode usar tarde desde o meio-dia (time_period).
+            # Até as 16 h o mapa ainda usa a primeira arte diurna.
+            troca = local in luz["locais"] and (
+                (periodo in ("manha", "dia") and hora >= luz["tarde"])
+                or (periodo == "tarde" and hora < 12))
             if ((periodo == "noite" and not noite) or (periodo in ("manha", "tarde", "dia") and noite)
-                    or (periodo == "manha" and hora >= 13) or (periodo == "tarde" and hora < 11)):
+                    or troca):
                 yield i, "hora", f"{hora}h com {m[1]}"
             if semana and m[1] == "transito_noite" and not tempo(rota, int(semana[1]), "livre", hora)["chove"]:
                 yield i, "chuva", f"semana {semana[1]}, tempo seco com {m[1]} pintado com chuva"

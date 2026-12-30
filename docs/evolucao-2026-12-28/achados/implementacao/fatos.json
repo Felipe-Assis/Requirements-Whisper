@@ -62,6 +62,14 @@
     "favor_colega": {"nome": "Colega da optativa", "fonte": "game/data/cenarios_g1.rpy:92", "papel": "Estuda com [player_name] e perdeu a explicação (508)", "voz": "Pergunta curta, graça sobre a própria letra (514)"}
   },
   "ficha": "docs/personagens.md (linhas entre parênteses em papel e voz)",
+  "figurinos": {
+    "retorno": {"uso": "Alternativo por encontro, sem troca no meio da conversa", "fonte": "game/data/figurinos_integracao.rpy:10"},
+    "developer_requirements": {"uso": "campo antes dos requisitos", "fonte": "game/story/intermissoes/saude/comum.rpy:105"},
+    "st_qualidade": {"uso": "pesquisa na semana 7", "fonte": "game/story/intermissoes/startup/s07.rpy:192"},
+    "co_legado": {"uso": "arquivo na semana 5", "fonte": "game/story/intermissoes/corporativo/s05.rpy:168"},
+    "copa_danilo": {"uso": "camisa23 no favor das camisas", "fonte": "game/story/favores/19_camisas.rpy:337"},
+    "Joice": {"uso": "Encontro na cor escolhida, preto sem escolha", "fonte": "game/logic/namoro.rpy:117", "looks": {"preto": "casual_preto", "amarelo": "passeio", "vermelho": "vermelho", "azul": "praia", "rosa": "celebracao", "marrom": "campus_livre"}, "arte": "game/data/namoro.rpy:47"}
+  },
   "lugares": {
     "republica": {"nome": "República das Amendoeiras", "bairro": "laranjeiras", "predio": true, "fonte": "game/data/mapa_cidade.rpy:48"},
     "predio_projeto": {"nome": "Prédio da equipe (Polo de Tecnologia)", "bairro": "cidade_universitaria", "predio": true, "fonte": "game/data/mapa_cidade.rpy:51"},
@@ -159,7 +167,10 @@
       6,
       18
     ],
-    "fonte": "game/logic/intermissao.rpy:181",
+    "fonte": "game/logic/state_time.rpy:27",
+    "luz": {"tarde": 16, "locais": ["aterro_parque", "startup_coworking", "cafe_esquina", "cafe_casarao"], "fonte": "game/logic/cenarios_novos.rpy:11"},
+    "fachadas": {"manha/noite": ["republica"], "dia/noite": ["aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"], "manha/tarde/noite": ["predio_projeto", "instituto", "torre_vertice", "casarao"], "fonte": "game/logic/cenarios_novos.rpy:145"},
+    "acesso": {"praia_areia": [6, 20], "biblioteca": [6, 20], "laboratorio": [6, 18], "laboratorio_com_rede": [6, 22], "fonte": "game/logic/cenarios_novos.rpy:65"},
     "exceções por dia e local": "game/data/tempo.rpy:21"
   },
   "produtos": {
