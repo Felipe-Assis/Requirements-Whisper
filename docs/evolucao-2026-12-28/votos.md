@@ -400,3 +400,12 @@ Depois da segunda queda de luz, às 21h56:
 > Meu PC reiniciou por uma queda de luz no bairro, pode continuar a orquestracao e dar continuidade a todos os subagentes. nao economize tokens, siga ate o final
 
 Em 30/12, depois da terceira queda de luz (o computador voltou às 8h52), ele repetiu o mesmo pedido: continuar com todos os agentes, sem economizar, até o final.
+
+## Pedido novo, 30/12/2026
+
+Em paralelo à implementação, e **com página HTML antes de aplicar**:
+
+- Avaliar com o Astra 6.3 os 16 repositórios 3D de um post, para “deixar a imagem mais polida sem ter que regerar todas as imagens”, e dizer se a instrução de render “AAA” faz sentido numa visual novel.
+- “Auditoria nos áudios e sons e VFX”, brainstorming e o que serve do `wyzowl/sfx-kit`, “pensando em como aumentar engajamento do jogador”.
+- Revisar os emotes: “evite emotes que já são uma face (pois a propria face do personagem deveria transmitir isso)”. Ficam exclamação, confusão, interrogação, reticências, nuvem, lâmpada e parecidos. Pode gerar iconografia nova com o Codex e o Astra.
+- “De resto, siga a implementação que já estava fazendo.”
