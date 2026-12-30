@@ -153,6 +153,7 @@ def validar(antes, depois, so_texto=False):
 FALA = re.compile(rf'(?:(\w+)\s+)?({DOUBLE_QUOTED})(?:\s+id\s+([\w.]+))?(?:\s+with\s+(.+?))?\s*(?:#.*)?$')
 OPCAO = re.compile(rf'({DOUBLE_QUOTED})(?:\s+if\s+.*?)?:\s*(?:#.*)?$')
 MENSAGEM = re.compile(rf'_\(({DOUBLE_QUOTED})\)')
+LITERAL = DOUBLE_QUOTED + r"|'(?:[^'\\]|\\.)*'"
 
 
 def codigo(texto):
@@ -298,6 +299,7 @@ def trocar(linha, trecho, proposta, traduzidos):
 def traducoes(game, strings, mudancas):
     ids = set()
     chaves = set()
+    removidas = set()
     for path in sorted((game / "tl/english").rglob("*.rpy")):
         raw = path.read_bytes().decode()
         ids.update(re.findall(r"(?m)^\s*translate english (\w+):", raw))
@@ -316,6 +318,7 @@ def traducoes(game, strings, mudancas):
             chaves.add(novo)
             if antes not in strings:
                 continue
+            removidas.add(antes)
             if i + 1 == len(linhas) or not re.match(r"\s*new\s+", linhas[i + 1]):
                 raise ValueError(f"{path}:{i+1}: old sem new")
             linhas[i] = linha.replace(m[1], novo)
@@ -323,7 +326,27 @@ def traducoes(game, strings, mudancas):
                 linhas[i + 1] = linhas[i + 1].replace(m[1], novo)
         if linhas != raw.splitlines(True):
             mudancas[path] = raw, "".join(linhas)
-    return ids
+    return ids, removidas
+
+
+def verificar_usos(game, removidas, mudancas):
+    if not removidas:
+        return
+    # Leia a versão que ficará no disco, inclusive quando dois usos mudam juntos.
+    chamadas = re.compile(rf"\b_{{1,2}}\s*\(\s*({LITERAL})\s*\)|{LITERAL}|#.*")
+    for path in sorted(game.rglob("*.rpy")):
+        if path.relative_to(game).parts[0] in ("tl", "tests"):
+            continue
+        raw = mudancas[path][1] if path in mudancas else path.read_text("utf-8-sig")
+        if not any(texto in raw for texto in removidas):
+            continue
+        for t in ler_roteiro(raw):
+            if t.locutor == "menu" and t.texto in removidas:
+                raise ValueError(f'{path}:{t.linha}: tradução de "{t.texto}" ainda usada no menu')
+        for m in chamadas.finditer(raw):
+            if m[1] and m[1][1:-1] in removidas:
+                linha = raw.count("\n", 0, m.start()) + 1
+                raise ValueError(f"{path}:{linha}: tradução de {m[1]} ainda usada em _()")
 
 
 def chave_indice(arq, trecho):
@@ -375,7 +398,7 @@ def esperas(game, prontas):
         for n, linha in enumerate(path.read_text("utf-8-sig").splitlines(), 1):
             if linha.lstrip().startswith("#"):
                 continue
-            for m in re.finditer(DOUBLE_QUOTED + r"|'(?:[^'\\]|\\.)*'", linha):
+            for m in re.finditer(LITERAL, linha):
                 literal = m[0]
                 trecho = literal[1:-1].replace(r'\"', '"').replace(r"\'", "'")
                 direta = re.search(r'\b(?:until|click|assert|text)\s+$', linha[:m.start()])
@@ -414,7 +437,7 @@ def conferir(game, propostas, fontes):
     for p, t in prontas:
         if not t.id and strings.setdefault(p.antes, p.depois) != p.depois:
             raise ValueError(f"{p.chave}: duas revisões para a mesma string global")
-    ids = traducoes(game, strings, mudancas)
+    ids, removidas = traducoes(game, strings, mudancas)
     linhas = {path: raw.splitlines(True) for path, raw in brutos.items()}
     for p, t in prontas:
         alvo = linhas[game / p.arquivo]
@@ -423,6 +446,7 @@ def conferir(game, propostas, fontes):
         novo = "".join(lista)
         if novo != brutos[path]:
             mudancas[path] = brutos[path], novo
+    verificar_usos(game, removidas, mudancas)
     lista = list(esperas(game, prontas))
 
     def fonte(p):

@@ -182,6 +182,23 @@ class Aplicacao(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Caminho inválido"):
             h.desfazer(self.game, self.recibo)
 
+    def test_traducao_compartilhada_exige_trocar_todos_os_usos(self):
+        base = 'label cena:\n    menu:\n        "Sim":\n            pass\n'
+        self.path.write_bytes(base.encode())
+        self.tl.write_bytes(b'translate english strings:\n    old "Sim"\n    new "Yes"\n')
+        outra = self.game / "story/outra.rpy"
+        ps = [proposta(3, "Sim", "Claro", "menu")]
+        for uso in (base, 'define resposta = _("Sim")', "define resposta = _('Sim')"):
+            outra.write_bytes(uso.encode())
+            with self.assertRaisesRegex(ValueError, "outra.rpy.*Sim"):
+                h.conferir(self.game, ps, {"story/cena.rpy": base})
+        outra.write_bytes(base.encode())
+        ps.append(h.Proposta("lote", "story/outra.rpy", 3, "menu", "Sim", "Claro"))
+        with redirect_stdout(StringIO()):
+            mudancas, erros, _ = h.conferir(self.game, ps, {p.arquivo: base for p in ps})
+        self.assertFalse(erros)
+        self.assertIn('old "Claro"', mudancas[self.tl][1])
+
     def test_menu_nao_duplica_traducao_de_outro_arquivo(self):
         self.tl.write_bytes(b'translate english strings:\n    old "Sim"\n    new "Yes"\n')
         self.tl.with_name("outra.rpy").write_bytes(
