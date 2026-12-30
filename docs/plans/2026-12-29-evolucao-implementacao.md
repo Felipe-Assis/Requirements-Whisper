@@ -333,16 +333,16 @@ Cada frente aponta o que ficou desatualizado. A coordenação consolida `CLAUDE.
 
 ## Acompanhamento
 
-A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono.
+A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andamento, em revisão, junto na main, visto pelo dono. Base das partidas automáticas: 9 de 9 com epílogo e sem erro em `22ca5e7c`.
 
 | Frente | Estado | Commit | Provas | Pendências |
 |---|---|---|---|---|
-| 0A | a fazer | | | |
-| 0B | a fazer | | | |
-| 0C | a fazer | | | |
+| 0A | em andamento | `4e76eb79` na branch | 62 casos da fila aprovados antes da queda de luz | validar indicador da semana e perfil da base; revisão do Opus |
+| 0B | em andamento | | | fila, capturas e commit |
+| 0C | junto na main (D3 e D9) | `f2bf37f3`, `16a73e38` | 167/167 casos, lint limpo, capturas conferidas; D4 reproduzido em 10 casos | D4 depois da 0A |
 | 1A | a fazer | | | |
 | 1B | a fazer | | | |
-| 1C | a fazer | | | |
+| 1C | em andamento, só o aplicador de H10 | | 8 testes focais | conferência completa e ensaio |
 | 1D | a fazer | | | |
 | 2A | a fazer | | | |
 | 2B | a fazer | | | |
@@ -350,7 +350,7 @@ A coordenação atualiza esta tabela a cada junção. Estados: a fazer, em andam
 | 2D | a fazer | | | |
 | 2E | a fazer | | | |
 | 2F | a fazer | | | |
-| 2G | a fazer | | | |
+| 2G | em andamento, Frescobol e Xô, Pombo! | | | cenas e convites depois da 2C |
 | 3A | a fazer | | | |
 | 3B | a fazer | | | |
 | 3C | a fazer | | | |

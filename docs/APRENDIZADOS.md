@@ -240,6 +240,14 @@ Em 29/12/2026, tirei todas as marcas de emoção do Higgs porque a melodia médi
 
 **Regra prática:** antes de adotar uma medida nova, confira se ela dá nota maior ao que o dono já preferiu. Se contrariar o ouvido dele, a medida está errada.
 
+## Crie a pasta de trabalho sem a mídia de docs
+
+Em 29/12/2026, três `worker-start` do Orca com pasta nova falharam no limite de 180 segundos, porque o repositório tem 6 GB e 4 GB são imagens em `docs/`. Crie com `git worktree add --no-checkout`, use `git sparse-checkout` para deixar de fora `docs/arte`, `docs/catalogo`, `docs/validacao` e `docs/reviews`, faça o checkout e só então chame o worker com `--worktree path:<pasta>`. Leva segundos.
+
+## Depois de uma queda de luz, prove que o worker morreu antes de recomeçar
+
+Em 29/12/2026, o Orca mostrou os workers como `restart_offered` e não reabriu nenhum por mensagem. `worker-stop` devolveu `stop_unknown`. O caminho que funcionou: comparar a hora do boot com os processos vivos, conferir os arquivos não salvos, usar `worker-abandon` e recomeçar a mesma tarefa com `--retry-of` na mesma pasta, contando ao agente o que já estava feito. Peça commits ao fechar cada parte e grave áudio em lotes pequenos: o `gera.py` só publica no fim do lote.
+
 ## Confira cada tag no vocabulário do modelo que roda aqui
 
 Em 29/12/2026, `<|reset|>` estava na página oficial de tags do Higgs, mas só vale na versão 3.1. O modelo local não a conhece e falou "reset" no meio da fala. A conferência de palavras pegou parte dos casos, não todos. Agora o `docs/vozes/hig.py` compara as tags com o vocabulário e para antes de gerar. Na nossa versão, a tag vale só para a própria frase, então a frase comum vai sem nenhuma.
