@@ -310,7 +310,7 @@ testsuite evo_mercado:
         run Jump("rw_mercado_trajeto")
         pause until "No caminho."
         pause 1.5
-        assert eval rw_merc_guardada("mov_mercado_nuvens") and rw_merc_guardada("mov_soltas")
+        assert eval rw_merc_guardada("mov_mercado_camadas") and rw_merc_guardada("mov_nuvens") and rw_merc_guardada("mov_soltas")
         assert eval rw_merc_guardada("mercado_exterior_noite") == (hora == 18)
         assert eval rw_merc_guardada("mercado_exterior_dia") == (hora == 17)
 

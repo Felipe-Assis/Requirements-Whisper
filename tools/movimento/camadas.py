@@ -1,22 +1,25 @@
 """Tira do esboço aprovado as camadas que o movimento de um lugar usa no jogo.
 
-Uso: python tools/movimento/camadas.py mercado
+Uso: python tools/movimento/camadas.py mercado torre saude cineclube
 A arte do lugar não sai daqui: o jogo continua lendo a original em images/bg.
 As máscaras vêm sem perda do esboço e são copiadas como estão, porque o peso do
 vento precisa ser zero exato fora das plantas.
 """
 import base64
+from io import BytesIO
 from pathlib import Path
 import re
 import sys
 
-from PIL import Image, ImageDraw
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from scipy import ndimage
 
 RAIZ = Path(__file__).resolve().parents[2]
 ESBOCO = RAIZ / "docs/evolucao-2026-12-28/prototipos/vivo6"
 DESTINO = RAIZ / "game/images/movimento"
 NOMES = {"GA": "tras_dia", "GC": "tras_noite", "M": "camadas", "P": "vento", "L": "longe",
-         "SA": "ceu_dia", "SC": "ceu_noite", "N": "nuvens", "X": "luzes"}
+         "SA": "ceu_dia", "SC": "ceu_noite", "X": "luzes"}
 
 
 def camadas(lugar):
@@ -26,6 +29,62 @@ def camadas(lugar):
         alvo = DESTINO / ("mov_%s_%s.webp" % (lugar, nome))
         alvo.write_bytes(base64.b64decode(achadas[chave]))
         print(alvo.name, alvo.stat().st_size)
+    # As nuvens são as mesmas em todos os lugares.
+    (DESTINO / "mov_nuvens.webp").write_bytes(base64.b64decode(achadas["N"]))
+    if lugar == "saude":
+        alisa_vento(lugar)
+    if "J" in achadas:
+        janelas_da_torre(lugar, *(Image.open(BytesIO(base64.b64decode(achadas[c]))).convert("RGB") for c in "XJ"))
+
+
+def alisa_vento(lugar):
+    """No prédio da equipe a máscara do esboço dobrava a palmeira: a fase dava a volta (de 0,9 para 0)
+    no meio da copa, e o peso saltava onde o galho da frente cruza a palma. Deixa os dois sem degrau."""
+    alvo = DESTINO / ("mov_%s_vento.webp" % lugar)
+    vento = np.asarray(Image.open(alvo).convert("RGB")).copy()
+    peso, fase = vento[..., 0].astype(float), vento[..., 1].astype(float)
+    degrau = (np.hypot(ndimage.sobel(fase, 0), ndimage.sobel(fase, 1)) / 8 > 5) | (peso <= 1)
+    y, x = ndimage.distance_transform_edt(degrau, return_distances=False, return_indices=True)
+    volta = np.exp(2j * np.pi * fase[y, x] / 256)
+    volta = np.angle(ndimage.gaussian_filter(volta.real, 4) + 1j * ndimage.gaussian_filter(volta.imag, 4)) / (2 * np.pi)
+    # O giro que menos deixa a volta cair dentro de uma planta. O teto de 235 fica abaixo da fase das peças penduradas.
+    vale = peso > 1
+
+    def saltos(giro):
+        f = (volta + giro) % 1
+        return sum(((abs(np.diff(f, axis=e)) > .5) & (np.diff(vale * 1, axis=e) == 0) & np.delete(vale, 0, e)).sum() for e in (0, 1))
+    vento[..., 1] = np.round((volta + min(np.arange(0, 1, 1 / 64), key=saltos)) % 1 * 235)
+
+    # Dentro da planta o peso sobe no máximo 8 por ponto; o contorno dela fica como estava.
+    planta = np.asarray(Image.open(DESTINO / ("mov_%s_camadas.webp" % lugar)).convert("RGB").resize(vento.shape[1::-1], Image.BOX))
+    suave = np.where(np.maximum(planta[..., 0], planta[..., 2]) > 100, peso, 1000)
+    cone = 8 * np.hypot(*np.mgrid[-1:2, -1:2])
+    for _ in range(40):
+        suave = ndimage.grey_erosion(suave, structure=-cone)
+    vento[..., 0] = np.where(peso > 0, np.minimum(peso, suave), 0).round()
+    Image.fromarray(vento).save(alvo, "WEBP", lossless=True, method=6)
+
+
+def janelas_da_torre(lugar, luzes, janelas):
+    """À noite a Torre pede uma textura a mais que as oito. Cabe nos canais que só servem de dia:
+    em "luzes", r passa a ser a janela que apaga; em "longe", b diz a que grupo ela pertence."""
+    _, brilho, acende = luzes.split()
+    grupos = janelas.split()
+    apaga = ImageChops.lighter(ImageChops.lighter(grupos[0], grupos[1]), grupos[2])
+    # O grupo se espalha em volta da janela, para a borda macia não cair em outro.
+    perto = [g.filter(ImageFilter.MaxFilter(9)) for g in grupos]
+    grupo = Image.new("L", apaga.size)
+    for g, nivel in zip(perto, (51, 128, 204)):
+        grupo.paste(nivel, mask=g.point(lambda v: 255 if v else 0))
+    zero = Image.new("L", apaga.size)
+    for nome, canais in (("luzes", (apaga, brilho, acende)), ("longe", (zero, zero, grupo))):
+        for hora in ("dia", "noite"):
+            alvo = DESTINO / ("mov_%s_%s_%s.webp" % (lugar, nome, hora))
+            if hora == "dia":
+                (DESTINO / ("mov_%s_%s.webp" % (lugar, nome))).replace(alvo)
+            else:
+                Image.merge("RGB", canais).save(alvo, "WEBP", lossless=nome == "longe", quality=90, method=6)
+            print(alvo.name, alvo.stat().st_size)
 
 
 def curva(*pontos, n=24):

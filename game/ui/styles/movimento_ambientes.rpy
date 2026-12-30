@@ -79,6 +79,19 @@ init python:
         a = tempo * .62 - x * .0021
         return max(.05, min(2.0, .46 + .36 * math.sin(a) + .24 * math.sin(tempo * 1.43 - x * .0048 + 1) + rajada))
 
+    def rw_dentro(x, y, largura):
+        """O que a câmera vê nunca passa da borda da arte."""
+        largura = min(largura, 1536.0)
+        meia, alta = largura / 2, largura * .28125
+        return (max(meia, min(1536 - meia, x)), max(alta, min(1024 - alta, y)), largura)
+
+    def rw_chegada(dados, passo):
+        """Câmera do lugar e a do galho junto dela, que está a outra distância e anda mais."""
+        falta = 1 - rw_liso(1 - (1 - passo) ** 1.35)
+        fim = dados["fim"]
+        cam = rw_dentro(*[b + (a - b) * falta for a, b in zip(dados["cam"], fim)])
+        return cam, rw_dentro(fim[0] + (cam[0] - fim[0]) * 1.16, fim[1] + (cam[1] - fim[1]) * 1.16, fim[2] * (cam[2] / fim[2]) ** 1.5)
+
     class RwSolta(python_object):
         """Uma folha ou pétala: cai, pousa, descansa e recomeça."""
         def __init__(self, sorteio, regra, i):
@@ -150,9 +163,12 @@ init python:
             if self.imagens is None:
                 hora = "noite" if self.noite else "dia"
                 pasta = "images/movimento/mov_%s_" % self.lugar
+                horas = ("tras", "ceu") + RW_AMBIENTES[self.lugar].get("por_hora", ())
                 # Oito, o que todo WebGL garante. A ordem é a do shader.
-                self.imagens = [Image(self.arquivo)] + [Image(pasta + nome + ".webp") for nome in
-                    ("tras_" + hora, "camadas", "vento", "longe", "ceu_" + hora, "nuvens", "luzes")]
+                self.imagens = [Image(self.arquivo)] + [
+                    Image(pasta + nome + ("_" + hora if nome in horas else "") + ".webp" if nome != "nuvens" else
+                        "images/movimento/mov_nuvens.webp")
+                    for nome in ("tras", "camadas", "vento", "longe", "ceu", "nuvens", "luzes")]
                 self.imagens.append(Image("images/movimento/mov_soltas.webp"))
             return self.imagens
 
@@ -208,10 +224,7 @@ init python:
         def anima(self, tempo):
             dados = RW_AMBIENTES[self.lugar]
             largura, altura = config.screen_width, config.screen_height
-            # A chegada: sai de perto e para no enquadramento final.
-            passo = min(1.0, tempo / dados["chega"]) if self.chegando else 1.0
-            falta = 1 - rw_liso(1 - (1 - passo) ** 1.35)
-            cam = tuple(b + (a - b) * falta for a, b in zip(dados["cam"], dados["fim"]))
+            cam, junto = rw_chegada(dados, min(1.0, tempo / dados["chega"]) if self.chegando else 1.0)
             rajada = .55 * (1 - rw_liso((tempo - .6) / 2.6))
             self.passa_tempo(dados, tempo, rajada)
 
@@ -219,11 +232,12 @@ init python:
                 self.modelo = Model(size=(largura, altura)).shader(self.programa())
                 for imagem in self.camadas()[:8]:
                     self.modelo.texture(imagem)
-                for nome, valor in (("fim", dados["fim"]), ("sombra", dados["sombra"]), ("noite", 1.0 if self.noite else 0.0)):
+                for nome, valor in (("sombra", dados["sombra"]), ("noite", 1.0 if self.noite else 0.0)):
                     self.modelo.uniform("u_rw_" + nome, valor)
+            self.modelo.uniform("u_rw_junto", junto)
             for nome in ("perto", "alto"):
-                tamanho, altura, vel, inicio = dados[nome]
-                self.modelo.uniform("u_rw_" + nome, (tamanho, altura, vel, (inicio - tempo * vel) % (2048 * tamanho)))
+                tamanho, topo, vel, inicio = dados[nome]
+                self.modelo.uniform("u_rw_" + nome, (tamanho, topo, vel, (inicio - tempo * vel) % (2048 * tamanho)))
             self.modelo.uniform("u_rw_cam", cam).uniform("u_rw_tempo", tempo % RW_MOVIMENTO_CICLO).uniform("u_rw_rajada", rajada)
             rv = renpy.Render(largura, altura)
             rv.blit(self.modelo.render(largura, altura, 0, 0), (0, 0))
@@ -335,6 +349,13 @@ init python:
         lugar, noite = RW_AMBIENTES_ARTE[arquivo]
         return RwAmbiente(lugar, noite, arquivo)
 
+    # Uma sala acesa que apaga por um trecho do período. O período é o ciclo inteiro dividido por vezes.
+    RW_MOVIMENTO_ACESA = """
+        float rw_acesa(float inicio, float vezes, float apaga, float acende) {
+            float periodo = 628.3185307 / vezes, w = mod(u_rw_tempo + inicio, periodo);
+            return 1.0 - smoothstep(0.0, 0.14, w - periodo * apaga) * (1.0 - smoothstep(0.0, 0.14, w - periodo * acende));
+        }"""
+
     # O que muda de claridade, escolhido por "luz" nos dados do lugar: um programa para cada entrada daqui.
     # p em pixels da arte, x = camada "luzes".
     RW_MOVIMENTO_LUZ = {
@@ -345,6 +366,45 @@ init python:
             float s = sin(u_rw_tempo * 1.7);
             return c * (1.0 + u_rw_noite * (x.r * (0.20 * s * (p.x - 640.0) / 220.0 + 0.05 * sin(u_rw_tempo * 3.1))
                 + x.g * 0.10 * sin(u_rw_tempo * 0.8 + p.x * 0.004)));
+        }""",
+        # Os postes respiram e a sessão corre: a cor do filme muda nas janelas de cima, em cortes de montagem.
+        "sessao": """
+        float rw_sorte(float n) { return fract(sin(n * 91.345) * 47453.5453); }
+        vec3 rw_luz(vec3 c, vec2 p, vec3 x) {
+            float o = p.x * 0.0125 - u_rw_tempo * 1.9;
+            c *= 1.0 + (0.35 + 0.65 * u_rw_noite) * (x.r * 0.17 * sin(o) + x.g * 0.20 * sin(o - 0.5)) * vec3(1.0, 0.93, 0.78);
+            float u = u_rw_tempo * 0.72 + 0.18 * sin(u_rw_tempo * 1.51), i = floor(u);
+            vec3 a = vec3(0.35 + 0.5 * rw_sorte(i), 0.42 + 0.38 * rw_sorte(i + 7.0), 0.55 + 0.45 * rw_sorte(i + 3.0));
+            a *= (0.62 + 0.45 * rw_sorte(i + 11.0)) * (0.9 + 0.1 * sin(u_rw_tempo * 23.0 + i)) * (0.86 + 0.14 * smoothstep(0.0, 0.25, u - i));
+            return mix(c, c * 0.62 + a * (0.30 + 0.75 * dot(c, vec3(0.33))), x.b * (0.22 + 0.70 * u_rw_noite));
+        }""",
+        # Salas que apagam e acendem à noite, em três grupos.
+        "janelas": RW_MOVIMENTO_ACESA + """
+        vec3 rw_luz(vec3 c, vec2 p, vec3 x) {
+            float apagada = x.r * (1.0 - rw_acesa(4.6, 33.0, 0.40, 0.84)) + x.g * (1.0 - rw_acesa(0.0, 25.0, 0.40, 0.84))
+                + x.b * (1.0 - rw_acesa(13.0, 20.0, 0.40, 0.84));
+            return mix(c, vec3(0.03, 0.06, 0.10) + c * vec3(0.20, 0.22, 0.27), clamp(apagada, 0.0, 1.0) * u_rw_noite);
+        }""",
+        # De dia as nuvens correm no vidro e o sol abre entre as folhas. À noite as salas apagam e acendem.
+        "torre": RW_MOVIMENTO_ACESA + """
+        vec3 rw_luz(vec3 c, vec2 p, vec3 x) {
+            if (u_rw_noite < 0.5) {
+                float lado = step(774.0, p.x), dx = (p.x - 774.0) * 1.04;
+                vec2 q = vec2(p.x * 1.0417 - lado * dx * 0.7 - 505.0,
+                    (p.y - 30.0) * 1.0417 - lado * dx * mix(0.55, 0.12, clamp((p.y - 145.0) / 550.0, 0.0, 1.0)));
+                float n = texture2D(tex6, vec2(fract((q.x * 1.15 + 330.0) / 1750.0 + u_rw_tempo * 0.0143239449), (q.y - 60.0) / 620.0), -12.0).r;
+                c = mix(c, vec3(0.84, 0.885, 0.94), n * 0.74 * x.r * mix(1.0, 0.6, lado));
+                float r = length(p - vec2(45.0, 28.0));
+                return c + vec3(1.0, 0.86, 0.50) * (0.30 * exp(-r * r / 9000.0) + 0.13 * exp(-r * r / 110000.0))
+                    * (0.5 + 0.5 * sin(u_rw_tempo * 1.1) * sin(u_rw_tempo * 0.47 + 1.0));
+            }
+            float grupo = texture2D(tex4, p / vec2(1536.0, 1024.0)).b;
+            float acesa = grupo < 0.35 ? rw_acesa(0.0, 37.0, 0.42, 0.86) : grupo < 0.65 ? rw_acesa(3.5, 27.0, 0.42, 0.86)
+                : rw_acesa(10.5, 30.0, 0.42, 0.86);
+            c = mix(c, vec3(0.015, 0.05, 0.105) + c * vec3(0.10, 0.11, 0.12), x.r * (1.0 - acesa));
+            float acende = 1.0 - rw_acesa(p.y > 600.0 ? 8.0 : p.y > 420.0 ? 2.0 : 13.0, 33.0, 0.42, 0.86);
+            c += x.b * acende * vec3(0.62, 0.46, 0.23) * (0.75 + 0.25 * sin(p.x * 0.11));
+            return c * (1.0 + x.g * 0.07 * sin(u_rw_tempo * 1.3 + p.x * 0.03));
         }""",
     }
 
@@ -362,7 +422,9 @@ init python:
         vec2 rw_uv(vec2 p) { return 1.0 - abs(1.0 - abs(p / vec2(1536.0, 1024.0))); }
         vec2 rw_vento(vec2 p, vec2 w) {
             if (w.x < 0.004) return vec2(0.0);
-            float g = rw_rajada(p.x), f = w.y * 6.2832, k = w.x * 16.0;
+            // O balanço some na beirada da arte: passar dela dobraria a folha.
+            float g = rw_rajada(p.x), f = w.y * 6.2832, k = w.x * 16.0
+                * smoothstep(0.0, 44.0, min(min(p.x, 1536.0 - p.x), min(p.y, 1024.0 - p.y)));
             // Fase no alto da escala: peça pendurada, que só vai de um lado para o outro.
             if (w.y > 0.94) return vec2(sin(u_rw_tempo * 1.7) * (0.55 + 0.45 * g), 0.0) * k;
             vec2 d = vec2(0.50 * g + (0.32 + 0.62 * g) * sin(u_rw_tempo * 1.35 + f + p.y * 0.004),
@@ -411,7 +473,7 @@ init 1 python:
             uniform float u_rw_noite;
             uniform float u_rw_sombra;
             uniform vec3 u_rw_cam;
-            uniform vec3 u_rw_fim;
+            uniform vec3 u_rw_junto;
             uniform vec4 u_rw_perto;
             uniform vec4 u_rw_alto;
             attribute vec2 a_tex_coord;
@@ -421,8 +483,7 @@ init 1 python:
         """, fragment_functions=RW_MOVIMENTO_FORA + RW_MOVIMENTO_LUZ[_rw_luz], fragment_300="""
             // O motor só declara o que aparece aqui: tex5 tex6 u_rw_tempo u_rw_rajada u_rw_sombra u_rw_perto u_rw_alto
             vec2 p = rw_olhar(v_tex_coord, u_rw_cam);
-            // O galho junto da câmera está a outra distância e anda mais na chegada.
-            vec2 z = rw_olhar(v_tex_coord, vec3(u_rw_fim.xy + (u_rw_cam.xy - u_rw_fim.xy) * 1.16, u_rw_fim.z * pow(u_rw_cam.z / u_rw_fim.z, 1.5)));
+            vec2 z = rw_olhar(v_tex_coord, u_rw_junto);
             vec2 u = rw_uv(p);
             vec3 l = texture2D(tex4, u).rgb, w = texture2D(tex3, u).rgb;
             vec2 q = rw_uv(p - rw_vento(p, l.rg));
