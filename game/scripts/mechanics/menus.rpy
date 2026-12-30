@@ -1,0 +1,267 @@
+# Painel dos menus (T01 e T02) e as quatro páginas de Preferências (T02, T03 e o toque de H12).
+# As páginas cabem na tela nos dois tamanhos de texto. Ao somar uma linha, confira as duas.
+
+# Voz das cenas começa desligada. Quem tocar uma gravação de cena confere antes esta escolha.
+default persistent.rw_voz_cenas = False
+# Riso, "hã?", suspiro: rw_audio_speak confere.
+default persistent.rw_reacoes_curtas = True
+# O celular sempre vibra. O toque é escolha: rw_audio_chamada confere.
+default persistent.rw_toque_celular = False
+
+init python:
+    def menu_tam():
+        return 34 if texto_maior_ativo() else 28
+
+    def pref_frase_exemplo():
+        empresa = {"saude": "ISR-UG", "startup": "GranaGo", "corporativo": "Grupo Vértice"}.get(chosen_job)
+        return __("“Boas-vindas ao {empresa}!”").format(empresa=empresa) if empresa else __("“Boas-vindas ao estágio!”")
+
+    def pref_reacao_exemplo():
+        return rw_audio_voice_file("developer_requirements", "duvida")
+
+style menu_painel is frame:
+    background Solid("#101820")
+    padding (48, 28, 48, 22)
+    xysize (1760, 950)
+    xalign 0.5
+    ypos 20
+
+style menu_navegacao_button is button:
+    padding (30, 8, 14, 8)
+    background Solid("#101820cc")
+    hover_background pal_caixa("#101820", "#99ccff", 4)
+    selected_background Solid("#285a85")
+    selected_hover_background pal_caixa("#285a85", "#ffffff", 4)
+    hover_foreground rw_marcas("#99ccff", foco=True)
+    selected_foreground rw_marcas("#ffffff", marcado=True)
+    selected_hover_foreground rw_marcas("#ffffff", foco=True, marcado=True)
+
+style menu_navegacao_button_text is text:
+    font gui.interface_text_font
+    size 25
+    color "#dce5ea"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
+
+style pref_barra is slider:
+    xsize 620
+    yalign 0.5
+
+# Fundo da tela em que a pessoa estava, escurecido, com o painel por cima e os outros menus embaixo.
+screen menu_painel(titulo):
+    if main_menu:
+        add gui.main_menu_background fit "cover" align (0.5, 0.5)
+    else:
+        # Depois de rever o guia não há foto da tela, e o motor não converte um caminho dado em empty.
+        add Transform(FileCurrentScreenshot(empty=renpy.displayable(gui.game_menu_background)), xysize=(config.screen_width, config.screen_height))
+    add Solid("#05080bb8")
+    frame:
+        style "menu_painel"
+        vbox:
+            spacing 16
+            fixed:
+                ysize 64
+                text titulo style "nb_titulo" yalign 0.5
+                textbutton _("Voltar (Esc)"):
+                    style "painel_botao"
+                    text_size menu_tam()
+                    align (1.0, 0.5)
+                    id "menu_voltar"
+                    action Return()
+            transclude
+    hbox:
+        style_prefix "menu_navegacao"
+        align (0.5, 1.0)
+        yoffset -22
+        spacing 12
+        use navegacao_itens
+    if main_menu:
+        key "game_menu" action ShowMenu("main_menu")
+
+screen pref_linha(rotulo, dica=None):
+    $ tam = menu_tam()
+    hbox:
+        spacing 30
+        vbox:
+            xsize 760
+            yalign 0.5
+            text rotulo style "nb_texto" size tam
+            if dica:
+                text dica style "nb_dica" size (tam - 6)
+        hbox:
+            spacing 14
+            yalign 0.5
+            transclude
+
+# Duas escolhas lado a lado. A da direita leva o id da preferência; a da esquerda, id + "_nao".
+screen pref_par(ident, ligado, ligar, desligar, nao=_("Desligado"), sim=_("Ligado"), rotulo=""):
+    hbox:
+        spacing 2
+        for texto, marcado, acao, final in ((nao, not ligado, desligar, "_nao"), (sim, ligado, ligar, "")):
+            textbutton texto:
+                style "painel_botao"
+                text_size menu_tam()
+                id (ident + final)
+                selected marcado
+                action acao
+                alt (__(rotulo) + ": " + __(texto) + (__(", escolhido") if marcado else ""))
+
+screen preferences(pagina="texto"):
+    tag menu
+    default aberta = pagina
+    $ tam = menu_tam()
+    use menu_painel(_("Preferências")):
+        hbox:
+            spacing 8
+            for chave, nome in (("texto", _("Texto")), ("som", _("Som")), ("imagem", _("Imagem")), ("salvar", _("Salvar"))):
+                textbutton nome:
+                    style "painel_botao"
+                    text_size tam
+                    id ("pref_pagina_" + chave)
+                    selected aberta == chave
+                    action SetScreenVariable("aberta", chave)
+        fixed:
+            yfill False
+            ysize 700
+            vbox:
+                id "pref_conteudo"
+                spacing (10 if texto_maior_ativo() else 14)
+                if aberta == "texto":
+                    use pref_pagina_texto
+                elif aberta == "som":
+                    use pref_pagina_som
+                elif aberta == "imagem":
+                    use pref_pagina_imagem
+                else:
+                    use pref_pagina_salvar
+        text (_("Pular corta a voz. As mudanças valem na hora.") if aberta == "som" else _("As mudanças valem na hora. Setas movem o foco, Enter confirma, Esc volta.")):
+            style "nb_dica"
+            size (tam - 6)
+
+screen pref_pagina_texto():
+    $ tam = menu_tam()
+    use pref_linha(_("Tamanho do texto"), _("Maior aumenta falas, escolhas e telas.")):
+        use pref_par("pref_texto_maior", persistent.texto_maior, SetField(persistent, "texto_maior", True),
+                     SetField(persistent, "texto_maior", False), _("Normal"), _("Maior"), _("Tamanho do texto"))
+        text pref_frase_exemplo():
+            style "nb_texto"
+            size (42 if persistent.texto_maior else gui.text_size)
+            yalign 0.5
+    use pref_linha(_("A fala aparece")):
+        use pref_par("pref_texto_instantaneo", _preferences.text_cps == 0, Preference("text speed", 0),
+                     If(_preferences.text_cps == 0, Preference("text speed", 40)), _("Letra por letra"), _("De uma vez"), _("A fala aparece"))
+    use pref_linha(_("Velocidade das letras")):
+        bar value Preference("text speed") style "pref_barra" alt _("Velocidade das letras")
+    use pref_linha(_("Tempo do avanço automático")):
+        bar value Preference("auto-forward time") style "pref_barra" alt _("Tempo do avanço automático")
+    use pref_linha(_("Pular também")):
+        textbutton _("Texto não lido") style "painel_botao" text_size tam action Preference("skip", "toggle") id "pref_pular_nao_lido"
+        textbutton _("Depois das escolhas") style "painel_botao" text_size tam action Preference("after choices", "toggle") id "pref_pular_escolhas"
+    use pref_linha(_("Destacar nomes e lugares")):
+        use pref_par("pref_destaque_nomes", persistent.destaque_nomes, SetField(persistent, "destaque_nomes", True),
+                     SetField(persistent, "destaque_nomes", False), rotulo=_("Destacar nomes e lugares"))
+    use pref_linha(_("Palavras pontilhadas"), _("Toque na palavra para ler o que ela quer dizer.")):
+        use pref_par("pref_glossario", persistent.rw_glossario_ativo, SetField(persistent, "rw_glossario_ativo", True),
+                     SetField(persistent, "rw_glossario_ativo", False), rotulo=_("Palavras pontilhadas"))
+    use pref_linha(_("Idioma"), _("As três rotas ainda não foram revisadas em inglês.")):
+        textbutton _("Português") style "painel_botao" text_size tam action Language(None) id "pref_idioma_pt"
+        textbutton _("English (parcial)") style "painel_botao" text_size tam action Language("english") id "pref_idioma_en"
+
+screen pref_pagina_som():
+    $ tam = menu_tam()
+    for rotulo, nome, amostra in ((_("Volume da música"), "music volume", None),
+            (_("Volume dos efeitos"), "sound volume", Play("sound", config.sample_sound)),
+            (_("Volume da voz"), "voice volume", Play("voice", config.sample_voice))):
+        use pref_linha(rotulo):
+            bar value Preference(nome) style "pref_barra" alt rotulo
+            if amostra:
+                textbutton _("Testar") style "painel_botao" text_size tam action amostra alt (__("Testar") + ": " + __(rotulo))
+    use pref_linha(_("Voz das cenas"), _("Ainda não há cenas gravadas nesta versão. Quando houver, será voz sintética, e o texto continua na tela.")):
+        use pref_par("pref_voz_cenas", persistent.rw_voz_cenas, SetField(persistent, "rw_voz_cenas", True),
+                     SetField(persistent, "rw_voz_cenas", False), rotulo=_("Voz das cenas"))
+        textbutton _("Testar") style "painel_botao" text_size tam id "pref_voz_cenas_testar" action Play("voice", config.sample_voice) alt _("Testar: voz das cenas")
+    use pref_linha(_("Reações curtas"), _("Um riso, um “hã?”, um suspiro.")):
+        use pref_par("pref_reacoes", persistent.rw_reacoes_curtas, SetField(persistent, "rw_reacoes_curtas", True),
+                     SetField(persistent, "rw_reacoes_curtas", False), rotulo=_("Reações curtas"))
+        textbutton _("Testar") style "painel_botao" text_size tam id "pref_reacoes_testar" action Play("voice", pref_reacao_exemplo()) alt _("Testar: reações curtas")
+    use pref_linha(_("Celular"), _("Vale para as ligações que você recebe.")):
+        use pref_par("pref_toque_celular", persistent.rw_toque_celular, SetField(persistent, "rw_toque_celular", True),
+                     SetField(persistent, "rw_toque_celular", False), _("Só vibra"), _("Vibra e toca"), _("Celular"))
+        textbutton _("Testar") style "painel_botao" text_size tam id "pref_toque_testar" action Function(rw_audio_chamada, teste=True) alt _("Testar: celular")
+    use pref_linha(_("Todo o som do jogo")):
+        use pref_par("pref_mudo", not all(_preferences.get_mute(m) for m in ("music", "sfx", "voice")), Preference("all mute", "disable"),
+                     Preference("all mute", "enable"), _("Sem som"), _("Com som"), _("Todo o som do jogo"))
+
+screen pref_pagina_imagem():
+    $ tam = menu_tam()
+    if renpy.variant("pc") or renpy.variant("web"):
+        use pref_linha(_("Tela")):
+            textbutton _("Janela") style "painel_botao" text_size tam action Preference("display", "window") id "pref_janela"
+            textbutton _("Tela cheia") style "painel_botao" text_size tam action Preference("display", "fullscreen") id "pref_tela_cheia"
+    use pref_linha(_("Movimento na tela"), _("Cenário, chuva, câmera e personagens. Desligado, tudo aparece parado e no mesmo tempo. Nos personagens, vale para quem entrar em cena depois.")):
+        use pref_par("pref_vida_movimento", persistent.vida_movimento, SetField(persistent, "vida_movimento", True),
+                     SetField(persistent, "vida_movimento", False), rotulo=_("Movimento na tela"))
+        textbutton _("Testar") style "painel_botao" text_size tam id "pref_movimento_testar" action Show("pref_exemplo_movimento") alt _("Testar: movimento na tela")
+    use pref_linha(_("Transições"), _("As passagens entre uma imagem e outra.")):
+        use pref_par("pref_transicoes", _preferences.transitions != 0, Preference("transitions", "all"),
+                     Preference("transitions", "none"), rotulo=_("Transições"))
+    use pref_linha(_("Destacar quem fala"), _("Escurece um pouco quem está em silêncio.")):
+        use pref_par("pref_fala_destaque", persistent.fala_destaque, SetField(persistent, "fala_destaque", True),
+                     SetField(persistent, "fala_destaque", False), rotulo=_("Destacar quem fala"))
+    use pref_linha(_("Emotes dos personagens")):
+        use pref_par("pref_vn_emotes", persistent.vn_emotes, SetField(persistent, "vn_emotes", True),
+                     SetField(persistent, "vn_emotes", False), rotulo=_("Emotes dos personagens"))
+
+screen pref_pagina_salvar():
+    $ tam = menu_tam()
+    use pref_linha(_("Salvamento automático"), _("Guarda uma partida ao concluir cada semana e a cada conquista.")):
+        use pref_par("pref_autosave_marcos", persistent.autosave_marcos, SetField(persistent, "autosave_marcos", True),
+                     SetField(persistent, "autosave_marcos", False), rotulo=_("Salvamento automático"))
+    if renpy.has_screen("tutorial_rever_botao"):
+        use pref_linha(_("Guia de uso"), _("Mochila, celular e notebook. Não altera a partida.")):
+            textbutton _("Rever guia de uso"):
+                style "painel_botao"
+                text_size tam
+                id "pref_rever_guia"
+                sensitive not main_menu
+                action Function(tutorial_rever_acao)
+
+# Exemplo na própria tela: mexe ou fica parado conforme a escolha de agora.
+transform pref_exemplo_fundo:
+    subpixel True
+    xoffset 0
+    ease 3.0 xoffset -60
+    ease 3.0 xoffset 0
+    repeat
+
+screen pref_exemplo_movimento():
+    modal True
+    zorder 210
+    $ mexe = im_animacoes_ligadas()
+    key "game_menu" action Hide("pref_exemplo_movimento")
+    add Solid("#05080bb8")
+    frame:
+        style "nb_painel"
+        align (0.5, 0.5)
+        vbox:
+            spacing 20
+            text (_("Com movimento") if mexe else _("Parado")) style "nb_secao" size menu_tam()
+            fixed:
+                xysize (900, 480)
+                add Crop((0, 0, 900, 480), pref_exemplo_cena(mexe))
+            if not mexe and persistent.vida_movimento:
+                text _("As transições estão desligadas, e por isso o cenário fica parado.") style "nb_dica" size (menu_tam() - 6)
+            textbutton _("Fechar (Esc)"):
+                style "painel_botao"
+                text_size menu_tam()
+                id "pref_exemplo_fechar"
+                default_focus True
+                action Hide("pref_exemplo_movimento")
+
+init python:
+    def pref_exemplo_cena(mexe):
+        fundo = Transform("bg escritorio_tarde_bancada", xysize=(980, 653), yoffset=-60)
+        pessoa = Transform("developer_requirements neutral", zoom=0.62, align=(0.5, 0.0), yoffset=20)
+        if mexe:
+            fundo, pessoa = At(fundo, pref_exemplo_fundo), At(pessoa, vida_respira(t1=1.3, t2=1.9, amp=0.012, dx=4))
+        return Fixed(fundo, pessoa, xysize=(980, 480))
