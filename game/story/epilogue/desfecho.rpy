@@ -116,13 +116,13 @@ label finais_fim_de_tarde(vida):
         else:
             show npc_roommate base_positive at center_zoom
             with dissolve
-        npc_roommate "Eu chamei três pessoas. Elas também chamaram três pessoas. É matemática."
+        npc_roommate "Eu chamei três pessoas. Aí elas também chamaram três pessoas. É matemática!"
         "{i}Tem gente dos favores, gente da rua e gente que só passou para devolver um pote. Alguém pergunta como foi o estágio, e a mesa toda espera a sua resposta.{/i}"
         menu (tipo="conversa"):
             "Contar a melhor história das oito semanas":
-                npc_roommate "Essa eu já ouvi pela metade. Conta de novo, que agora tem público."
+                npc_roommate "Essa eu só ouvi pela metade. Conta de novo, que agora tem público."
             "Perguntar da semana de cada um":
-                npc_roommate "Viu? É por isso que todo mundo veio. E é por isso que vai faltar arroz."
+                npc_roommate "Foi por isso que todo mundo veio. E é por isso que vai faltar arroz!"
         $ cg_retirar()
         hide npc_roommate
         return
@@ -138,7 +138,7 @@ label finais_fim_de_tarde(vida):
         joice "Guardei o lado que tem sombra. Senta aqui e me conta tudo, sem resumir."
         menu (tipo="conversa"):
             "Contar tudo, sem resumir":
-                joice "Eu desenhei enquanto você falava. Ficou com cara de quem descansou. Demorou oito semanas."
+                joice "Eu fui desenhando enquanto você falava. Saiu com cara de quem descansou. Demorou oito semanas."
             "Dizer que antes você quer só ficar ali":
                 joice "Pode. A gente começa pelo silêncio. O resto do mundo espera cinco minutos."
         joice "Semana que vem eu apresento um desenho. Depois a gente compara os medos? Eu conto o meu e você conta o seu."
@@ -149,13 +149,13 @@ label finais_fim_de_tarde(vida):
         else:
             show joice passeio_positive at g1_pe(980, 0.62)
             with dissolve
-        joice "Um lápis é seu. Hoje você desenha, e eu dou opinião sem ter preparado nada."
+        joice "Esse lápis é seu. Hoje quem desenha é você, e eu dou opinião sem ter preparado nada."
         menu (tipo="conversa"):
             "Desenhar o crachá que você devolveu":
-                joice "Parece um pão de forma com foto. Adorei. Assina embaixo."
+                joice "Parece um pão de forma com foto! Adorei. Assina embaixo."
             "Desenhar o banco da praça":
-                joice "Você esqueceu uma perna. Deixa. Agora ele tem personalidade."
-        joice "Companhia de caderno é difícil de achar. Não some só porque o estágio acabou, hein?"
+                joice "Você esqueceu uma perna! Não, deixa. Agora ele tem personalidade."
+        joice "É difícil achar companhia de caderno. Não some só porque o estágio acabou, hein?"
     $ cg_retirar()
     hide joice
     return

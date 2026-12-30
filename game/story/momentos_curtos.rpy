@@ -121,14 +121,14 @@ label momento_mudei_de_numero:
     with corte_de_plano
     $ cam25_foco(0.60, 0.34, 1.10, t=2.4)
     "{i}[NOME_NPC_ROOMMATE] entra no quarto com uma caneca na mão. O café já esfriou.{/i}"
-    npc_roommate "E aí, você ainda está de pé? Meu primo trocou de número e bateu o carro. Ele precisa de quatrocentos reais agora."
-    npc_roommate "É a foto dele, é o jeito dele. Ele até me chamou de Rafinha. Eu mando, né?"
+    npc_roommate "E aí, você ainda tá de pé? Meu primo trocou de número e bateu o carro. Ele precisa de quatrocentos reais agora!"
+    npc_roommate "É a foto dele, é o jeito dele, ele até me chamou de Rafinha. Eu mando, né?"
     menu (tipo="conversa"):
         "[NOME_NPC_ROOMMATE] já está com o aplicativo do banco aberto."
         "Espera. Você ouviu a voz dele?":
-            npc_roommate "Não. Ele disse que está sem áudio. Pô, falando assim fica esquisito."
+            npc_roommate "Não. Ele disse que tá sem áudio. Pô, falando assim fica esquisito."
         "Liga para ele antes, só para ter certeza":
-            npc_roommate "Ele pediu para não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca."
+            npc_roommate "Ele pediu pra não ligar. Mas tá, eu ligo. Se for ele mesmo, eu escuto a bronca."
     $ cam25_sai()
     "{i}Ele te entrega o celular para você escolher o número. O antigo, do primo, ainda está salvo.{/i}"
     window hide
@@ -138,7 +138,7 @@ label momento_mudei_de_numero:
     with None
     $ cam25_foco(0.60, 0.32, 1.14, t=2.0)
     "{i}Chama três vezes. Alguém atende, com uma televisão ligada ao fundo.{/i}"
-    npc_roommate "Alô? Léo? Você está em casa? ... Vendo novela? E o carro? ... Que carro?"
+    npc_roommate "Alô? Léo? Você tá em casa? ... Vendo novela? E o carro? ... Que carro?"
     "{i}[NOME_NPC_ROOMMATE] fica um tempo só ouvindo.{/i}"
     npc_roommate "Tá. Não, nada. Depois eu te explico. Dá um beijo na tia."
     show npc_roommate base_thinking at planos_pessoa(1180, 1180, 0.76)

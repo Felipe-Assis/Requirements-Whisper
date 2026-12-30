@@ -526,7 +526,7 @@ testsuite temas_restantes:
             click "Chamar Joice"
             advance until screen "choice"
             click "Joice, esse é o Guto"
-            advance until "Está bonito, Guto"
+            advance until "Tá bonito, Guto"
             pause 0.8
             assert eval guto_joice_apresentados and renpy.get_attributes("joice") == ("casa_neutral",)
             screenshot rw_insp.cap("cartaz_cena_1")
@@ -538,13 +538,13 @@ testsuite temas_restantes:
             if eval ajuda:
                 if eval "rafa" in ajuda:
                     # Quem fez o convite fala do convite; quem viveu a segunda visita da sopa fala da planilha.
-                    advance until eval ("hoje não tem planilha" if conhece else "sabe quando eu falei") in _last_say_what
+                    advance until eval ("Hoje não tem planilha" if conhece else "Sabe quando eu falei") in _last_say_what
                 advance until eval ("Rafa puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
                 pause 0.6
                 assert eval bool(renpy.showing("npc_roommate")) == ("rafa" in ajuda) and bool(renpy.showing("favor_lia")) == ("lia" in ajuda)
                 screenshot rw_insp.cap("cartaz_cena_2_chegam_" + "_".join(ajuda))
             else:
-                advance until "Hoje somos só nós três"
+                advance until "Hoje é só a gente mesmo"
             advance until "Vocês espalham papel"
             pause 0.8
             assert eval cg_ativa == "_".join(["j11"] + ajuda) and lia_joice_apresentadas == ("lia" in ajuda)
@@ -639,7 +639,7 @@ testsuite temas_restantes:
         pause 0.3
         screenshot rw_insp.cap("momento_2_contatos", maior)
         click id "momento_ligar_leo"
-        advance until "Você está em casa"
+        advance until "Você tá em casa"
         pause 0.8
         assert eval renpy.showing("npc_roommate celular")
         screenshot rw_insp.cap("momento_2_ligacao", maior)

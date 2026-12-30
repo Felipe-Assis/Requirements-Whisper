@@ -214,7 +214,7 @@ testsuite versoes_joice:
         if eval resposta[1] == "abraco":
             advance until "abraçam por um instante"
             assert eval plano_nome() == "campus_sala_quadro"
-        advance until "Semana que vem posso"
+        advance until "Semana que vem eu posso"
         # Depois do abraço ela volta à mesa; sem ele, levanta para se despedir.
         assert eval campus_na_mesa() == (resposta[1] == "abraco") and renpy.showing("joice")
         advance until "Depois da cena."

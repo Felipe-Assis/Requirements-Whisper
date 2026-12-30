@@ -36,7 +36,7 @@ testsuite profundidade_capturas:
     testcase campus:
         enabled "campus" in __import__("os").environ.get("RW_PF_CENAS", "")
         run Jump("pf_campus")
-        advance until "Oi. Eu sou a"
+        advance until "Oi! Eu sou a"
         $ renpy.show_screen("ev_trava")
         if eval bool(_ev_os.environ.get("RW_EV_ANIMA")):
             $ renpy._cam25_gravador.inicia(_ev_os.environ["RW_EV_DIR"], "campus")

@@ -134,7 +134,7 @@ testsuite joice_celular:
         assert eval renpy._rw_jc_som == []
 
     testcase salvar_carregar_e_desfazer:
-        parameter caso = [("sa_s5", "Ela está tentando"), ("st_s4", "Esse centímetro"), ("co_s3", "É assim que começa")]
+        parameter caso = [("sa_s5", "Ela tá tentando"), ("st_s4", "Esse centímetro"), ("co_s3", "É assim que começa")]
         $ rw_jc = {"id": caso[0]}
         $ rw_jc_fala, rw_jc_colega = caso[1], RW_JC[caso[0]][5]
         run Jump("rw_joice_celular")

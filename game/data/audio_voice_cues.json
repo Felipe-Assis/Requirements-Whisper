@@ -197,7 +197,7 @@
   },
   {
     "character": "joice",
-    "text": "Estudo as coisas que a gente veste, mas reparo em quase tudo. Inclusive em cadeira bonita que dá dor nas costas.",
+    "text": "Eu estudo roupa, mas acabo reparando em tudo, até em cadeira bonita que dá dor nas costas.",
     "reaction": "risadinha",
     "reason": "Humor sobre cadeira bonita que dá dor nas costas; direção de riso discreto.",
     "source": "game/story/joice.rpy:52"
@@ -659,21 +659,21 @@
   },
   {
     "character": "joice",
-    "text": "Claro. O lápis está aqui justamente para essas horas.",
+    "text": "Claro. O lápis tá aqui pra essas horas.",
     "reaction": "concordancia",
     "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
     "source": "game/story/joice.rpy:175"
   },
   {
     "character": "joice",
-    "text": "Está bem. Eu guardo os desenhos e fico aqui com você.",
+    "text": "Tá bom. Eu guardo os desenhos e fico aqui com você.",
     "reaction": "concordancia_aham",
     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
     "source": "game/story/joice.rpy:316"
   },
   {
     "character": "joice",
-    "text": "Eu também. Até ficar olhando essas folhas fica melhor com você aqui.",
+    "text": "Eu também gosto. Até olhar folha fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
     "source": "game/story/joice.rpy:492"
@@ -1417,7 +1417,7 @@
   },
   {
     "character": "co_dev",
-    "text": "Obrigado. Agora chega de slide por hoje.",
+    "text": "Valeu. Agora chega de slide por hoje.",
     "reaction": "suspiro",
     "reason": "Agora chega de slide por hoje.",
     "source": "game/story/intermissoes/presenca_elenco.rpy:97",
@@ -1425,7 +1425,7 @@
   },
   {
     "character": "joice",
-    "text": "Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada.",
+    "text": "Ah, antes que eu esqueça: sua caneta! Guardei num bolso separado, pra ela não sumir no meio dos meus recortes. Obrigada.",
     "reaction": "percepcao",
     "reason": "Lembra da caneta emprestada (antes que eu esqueça).",
     "source": "game/story/joice.rpy:66",
@@ -1433,7 +1433,7 @@
   },
   {
     "character": "joice",
-    "text": "Aquela parece uma bolsa que eu teria vergonha de vender.",
+    "text": "Aquela ali parece uma bolsa que eu ia ter vergonha de vender.",
     "reaction": "risadinha",
     "reason": "Bolsa que teria vergonha de vender.",
     "source": "game/story/joice.rpy:369",
@@ -1465,7 +1465,7 @@
   },
   {
     "character": "favor_nina",
-    "text": "Hoje não tem peça para experimentar. Trouxe um retalho meu na bolsa e prometi não transformar o intervalo em trabalho.",
+    "text": "Hoje não tem peça pra experimentar. Eu até trouxe um retalho meu na bolsa, mas prometi que no intervalo eu não trabalho.",
     "reaction": "risadinha",
     "reason": "Promete não transformar o intervalo em prova de roupa.",
     "source": "game/story/intermissoes/convivencia.rpy:48",
@@ -1473,7 +1473,7 @@
   },
   {
     "character": "favor_guto",
-    "text": "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar.",
+    "text": "Eu tenho uma teoria: comédia boa começa numa situação que a pessoa ia ter vergonha de contar.",
     "reaction": "risadinha",
     "reason": "Teoria sobre comédia e vergonha.",
     "source": "game/story/intermissoes/convivencia.rpy:151",
@@ -1481,7 +1481,7 @@
   },
   {
     "character": "favor_malu",
-    "text": "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro.",
+    "text": "Tô montando uma lista de músicas pra ouvir no caminho de casa. Juro que não é pra aula.",
     "reaction": "risadinha",
     "reason": "Não é para a aula, juro.",
     "source": "game/story/intermissoes/convivencia.rpy:210",

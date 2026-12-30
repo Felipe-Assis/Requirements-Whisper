@@ -121,7 +121,7 @@ testsuite g1_planos:
             renpy.hide("joice")
 
     testcase joice_sentada:
-        parameter caso = [(2, "joice_cafe", "cafe", "Agora me conta"), (3, "joice_casa", "tapete", "Estou tentando fazer uma pe"),
+        parameter caso = [(2, "joice_cafe", "cafe", "Agora me conta"), (3, "joice_casa", "tapete", "Tô tentando fazer uma peça"),
                           (5, "joice_casa", "sofa", "Não quero passar esse"), (6, "joice_casa", "tapete", "Eu tinha medo de simplificar")]
         $ rw_g1_semana, rw_g1_poi, rw_g1_lugar, rw_g1_fala = caso
         $ rw_g1_label, rw_g1_etapa, rw_g1_hora, rw_g1_favor_id = "joice_encontro", None, 15, None

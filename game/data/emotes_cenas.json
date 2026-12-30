@@ -214,7 +214,7 @@
    "speaker": "joice",
    "character": "joice",
    "emote": "lembranca_caneta",
-   "text": "Antes que eu esqueça: sua caneta. Guardei num bolso só para ela não sumir no meio dos meus recortes. Obrigada.",
+   "text": "Ah, antes que eu esqueça: sua caneta! Guardei num bolso separado, pra ela não sumir no meio dos meus recortes. Obrigada.",
    "reason": "Lembra da caneta que o protagonista emprestou antes de devolvê-la."
   },
   {
@@ -222,7 +222,7 @@
    "speaker": "joice",
    "character": "joice",
    "emote": "afeto",
-   "text": "Obrigada por levar meu trabalho a sério. Às vezes falam de moda como se fosse só escolher uma cor bonita.",
+   "text": "Obrigada por levar meu trabalho a sério. Tem gente que acha que moda é só escolher uma cor bonita.",
    "reason": "Agradece por levarem o trabalho dela a sério."
   },
   {
@@ -230,7 +230,7 @@
    "speaker": "joice",
    "character": "joice",
    "emote": "constrangimento",
-   "text": "Hoje eu queria sair sem trazer os desenhos. Fiquei com medo de não ter assunto. Engraçado como a gente começa a se resumir ao que está fazendo.",
+   "text": "Hoje eu queria sair sem os desenhos, e fiquei com medo de não ter assunto. Engraçado, né? A gente começa a achar que é só aquilo que tá fazendo.",
    "reason": "Teve medo de não ter assunto sem os desenhos."
   },
   {
@@ -294,7 +294,7 @@
    "speaker": "favor_nina",
    "character": "favor_nina",
    "emote": "riso",
-   "text": "Senta um minuto? Vim buscar um lanche antes de sair. Se eu decidir pelo cheiro, compro a vitrine inteira.",
+   "text": "Senta um minuto? Vim buscar um lanche antes de sair. Se eu for decidir pelo cheiro, levo a vitrine inteira.",
    "reason": "Brinca que compraria a vitrine inteira pelo cheiro.",
    "mostrado_por": "convivencia_encontro"
   },
@@ -303,7 +303,7 @@
    "speaker": "favor_guto",
    "character": "favor_guto",
    "emote": "ideia",
-   "text": "Tenho uma teoria: comédia boa começa numa situação que alguém teria vergonha de contar.",
+   "text": "Eu tenho uma teoria: comédia boa começa numa situação que a pessoa ia ter vergonha de contar.",
    "reason": "Apresenta a teoria sobre comédia.",
    "mostrado_por": "convivencia_encontro"
   },
@@ -312,7 +312,7 @@
    "speaker": "favor_malu",
    "character": "favor_malu",
    "emote": "constrangimento",
-   "text": "Estou montando uma lista de músicas para ouvir no caminho de casa. Não é para a aula, juro.",
+   "text": "Tô montando uma lista de músicas pra ouvir no caminho de casa. Juro que não é pra aula.",
    "reason": "Jura que a lista de músicas não é para a aula.",
    "mostrado_por": "convivencia_encontro"
   },
@@ -321,7 +321,7 @@
    "speaker": "st_npc_joana",
    "character": "st_npc_joana",
    "emote": "reflexao",
-   "text": "Parei num trecho do livro que eu quero reler com calma. Não é dificuldade: às vezes uma frase merece duas passagens.",
+   "text": "Parei num trecho que eu quero reler com calma. E nem é difícil, é que a frase é boa mesmo.",
    "reason": "Quer reler um trecho do livro com calma.",
    "mostrado_por": "convivencia_encontro"
   },
@@ -330,7 +330,7 @@
    "speaker": "joice",
    "character": "joice",
    "emote": "ideia",
-   "text": "A costura puxava. No papel eu só via a forma; com movimento, vi o problema.",
+   "text": "A costura puxava. No papel eu via a forma, mas o problema só apareceu com movimento.",
    "reason": "Percebe o problema da costura ao ver a peça em movimento."
   },
   {

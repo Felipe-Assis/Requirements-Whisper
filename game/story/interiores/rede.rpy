@@ -24,12 +24,12 @@ label rede_convite_semana7:
     $ cam25_foco(0.58, 0.32, 1.10, t=2.4)
     if "aviso" in momentos_vistos:
         # Na semana 5, quem joga já viu a secretaria tirar o primeiro cartaz.
-        npc_roommate "Você ainda está de pé? Preciso de ajuda. Lembra do cartaz falso da matrícula? Colaram outro, no bandejão, com um código para ler no celular."
-        npc_roommate "Eu entrei nele e digitei minha senha."
+        npc_roommate "Ainda bem que você tá de pé, eu preciso de ajuda. Lembra do cartaz falso da matrícula? Colaram outro, lá no bandejão, com um código pra ler no celular."
+        npc_roommate "E eu entrei nele e digitei minha senha."
     else:
-        npc_roommate "Você ainda está de pé? Preciso de ajuda. Sabe o cartaz da matrícula, com um código para ler no celular?"
-        npc_roommate "Era falso. Eu entrei nele e digitei minha senha."
-    npc_roommate "A professora [NOME_FAVOR_HELENA] está no laboratório com a equipe da rede no telefone. Ela pediu gente para ajudar."
+        npc_roommate "Ainda bem que você tá de pé, eu preciso de ajuda. Sabe o cartaz da matrícula, com um código pra ler no celular?"
+        npc_roommate "Era falso! E eu entrei nele e digitei minha senha."
+    npc_roommate "A professora [NOME_FAVOR_HELENA] tá no laboratório, com a equipe da rede no telefone. Ela pediu gente pra ajudar."
     menu:
         "Vou agora":
             $ rede_convite = "aceito"
@@ -42,7 +42,7 @@ label rede_convite_semana7:
             call rede_jogar from _rede_jogar_convite
             call rede_despedida from _rede_despedida_convite
         "Mais tarde":
-            npc_roommate "Tranquilo, eu vou lá. A equipe da rede segura hoje. O painel fica no laboratório didático, se você quiser ver depois."
+            npc_roommate "Tranquilo, eu vou lá. Hoje a equipe da rede segura. O painel fica no laboratório didático, se você quiser ver depois."
             $ cam25_sai()
         "Só me conta como foi":
             $ rede_convite = "contado"
@@ -58,11 +58,11 @@ label rede_convite_semana7:
             "{i}[NOME_NPC_ROOMMATE] volta perto da meia-noite, com o celular na mão.{/i}"
             show npc_roommate preocupado at rede_lugar(960, 214, 0.72)
             with dissolve
-            npc_roommate "Conseguiram fechar. Nenhuma proteção deu conta de tudo. A senha barrou um, o código barrou outros. Só a chave de acesso parou a página falsa."
-            npc_roommate "E já tinha alguém lá dentro. Ainda bem que cada conta dava acesso a pouca coisa, o alerta veio e encerraram as sessões."
-            npc_roommate "E o que saiu não volta. Amanhã a universidade avisa todo mundo. Eu já troquei minha senha."
+            npc_roommate "Conseguiram fechar! Mas nada segurou sozinho: a senha barrou um, o código barrou outros, e a página falsa só parou na chave de acesso."
+            npc_roommate "E já tinha gente lá dentro, acredita? Sorte que cada conta só abria um pedacinho. Aí veio o alerta e derrubaram as sessões."
+            npc_roommate "Só que o que saiu, saiu. Amanhã a universidade avisa todo mundo. A minha senha eu já troquei, antes que você pergunte!"
             $ im_registrar_extra(rede_registro_id())
-            npc_roommate "Se quiser ver com os próprios olhos, o painel ficou no laboratório didático."
+            npc_roommate "O painel ficou lá no laboratório didático, se der vontade de bancar o detetive."
     hide npc_roommate
     scene black
     with fade
@@ -79,17 +79,17 @@ label rede_abertura:
     else:
         "{i}Laboratório didático, sexta, dez da noite.{/i}"
     $ cam25_foco(0.62, 0.32, 1.10, t=2.0)
-    npc_roommate "Cheguei com reforço. É aquele cartaz da matrícula, o do código. Digitei minha senha."
+    npc_roommate "Cheguei com reforço! Sabe aquele cartaz da matrícula, o do código? Então... eu digitei a minha senha."
     $ cam25_foco(0.36, 0.32, 1.12, t=2.0)
-    favor_helena "Você e mais 41 pessoas, [NOME_NPC_ROOMMATE]. Agora alguém de fora usa essas senhas no Portal do Aluno. Está levando fichas de matrícula: {b}nome, telefone, CPF e foto{/b}."
+    favor_helena "Você e mais 41 pessoas, [NOME_NPC_ROOMMATE]. Agora tem alguém de fora usando essas senhas no Portal do Aluno e levando fichas de matrícula: {b}nome, telefone, CPF e foto{/b}."
     $ cam25_foco(0.62, 0.32, 1.12, t=1.6)
     npc_roommate "Agora? Tipo, agora agora?"
     $ cam25_sai(0)
     $ favor_historia_pessoa("helena", "neutral", rede_lugar(690, 196, 0.76))
     $ cam25_foco(0.40, 0.32, 1.08, t=2.0)
-    favor_helena "Agora. [player_name], que bom que você veio. Senta aqui."
-    favor_helena "A equipe da rede está no telefone comigo. Este painel desenha o que acontece lá dentro. {b}Você é a seta.{/b} As camadas que ficarem ligadas no fim passam a valer no portal."
-    favor_helena "Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. {b}Feche a saída.{/b}"
+    favor_helena "Agora. E que bom que veio mais gente. Senta aqui."
+    favor_helena "A equipe da rede tá no telefone comigo, e esse painel desenha o que acontece lá dentro. {b}Você é a seta.{/b} As camadas que ficarem ligadas no fim passam a valer no portal."
+    favor_helena "Seu tiro de luz afasta o invasor por um momento, mas quem segura são as camadas. {b}Feche a saída.{/b}"
     $ cam25_sai(0)
     return
 
@@ -99,7 +99,7 @@ label rede_despedida:
         $ favor_historia_pessoa("helena", "positive", rede_lugar(690, 196, 0.76))
         favor_helena "O portal fica com as camadas que vocês ligaram. Agora vão dormir."
     else:
-        favor_helena "Sem problema. A equipe da rede segura o resto por hoje. O painel fica aqui no laboratório, quando você quiser voltar."
+        favor_helena "Sem problema, a equipe da rede segura o resto por hoje. O painel fica aqui no laboratório, pra quando você quiser voltar."
     $ renpy.hide("favor_pessoa")
     hide npc_roommate
     with dissolve
@@ -114,11 +114,11 @@ label cenario_laboratorio_rede:
     if rede_convite is None:
         $ rede_convite = "aceito"
     if rede_concluida:
-        favor_helena "O painel continua ligado com o que aconteceu naquela noite. Pode refazer do seu jeito."
+        favor_helena "O painel continua ligado, com o que aconteceu naquela noite. Pode refazer do seu jeito."
     else:
         $ cam25_foco(0.36, 0.32, 1.08, t=2.0)
-        favor_helena "Tá tudo no painel. [NOME_NPC_ROOMMATE] e mais 41 pessoas digitaram a senha numa página falsa. Alguém usou essas senhas pra levar fichas do Portal do Aluno."
-        favor_helena "{b}Você é a seta.{/b} Seu tiro de luz afasta o invasor por um momento. Quem segura são as camadas. {b}Feche a saída.{/b}"
+        favor_helena "Tá tudo no painel. O [NOME_NPC_ROOMMATE] e mais 41 pessoas digitaram a senha numa página falsa, e alguém usou essas senhas pra levar fichas do Portal do Aluno."
+        favor_helena "{b}Você é a seta.{/b} Seu tiro de luz afasta o invasor por um momento, mas quem segura são as camadas. {b}Feche a saída.{/b}"
         $ cam25_sai(0)
     call rede_jogar from _rede_jogar_laboratorio
     $ renpy.dynamic("rede_saida")
