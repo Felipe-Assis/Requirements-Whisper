@@ -25,7 +25,9 @@ Trecho é o pedaço da fala que leva uma emoção. "Sem emoção" é o que ia co
 | `papo-vo-espera` | 13 | 22 | 14 (64%) | 40 | 0 (0%) |
 | **Total** | 527 | 771 | 492 (64%) | 1062 | 1 (0,1%) |
 
-O único trecho sem emoção é a Dona Célia lendo em voz alta a pergunta do questionário. O motivo está no campo `neutro` do item. Sem esse campo, `tools/voz_cena.py` recusa o lote.
+O único trecho sem emoção é a Dona Célia lendo em voz alta a pergunta do questionário. A fala leva `"leitura": true`. Sem isso, o `gera.py` e o `tools/voz_cena.py` recusam o lote.
+
+Em 105 falas escrevi `!!` ou `??` na frase em que a pessoa carrega mais. O grito fica por conta do `fala.py`, no máximo um por fala.
 
 As doze falas que a coordenação dirigiu para a cena de prova entraram iguais ao modelo. Por isso há um trecho da entrevista da Bia com animação em cinco falas seguidas, que não mudei.
 
@@ -39,7 +41,7 @@ As doze falas que a coordenação dirigiu para a cena de prova entraram iguais a
 **Dra. Nathalia**, `scene_6_entrevista_stakeholders_bc900623`
 
 - Antes: (sem emoção) Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.
-- Agora: (impotência) Perdi tudo! / (vergonha) Aí tive que perguntar tudo de novo pra ele. Coitado! Com a sala de espera cheia.
+- Agora: (impotência) Perdi tudo!! / (vergonha) Aí tive que perguntar tudo de novo pra ele. Coitado! Com a sala de espera cheia.
 
 **Kauã**, `co_16b_contencao_3eddb9dc`
 
@@ -59,7 +61,7 @@ As doze falas que a coordenação dirigiu para a cena de prova entraram iguais a
 **Neusa**, `im_corporativo_s7_observar_central_0f2782fb`
 
 - Antes: (sem emoção) Senha, vê pê ene, notebook... / (surpresa) E a impressora? / (firmeza) É metade da minha fila de sexta!
-- Agora: (pensando) Senha, vê pê ene, notebook... / (raiva) E a impressora? É metade da minha fila de sexta!
+- Agora: (pensando) Senha, vê pê ene, notebook... / (raiva) E a impressora? É metade da minha fila de sexta!!
 
 **Nara**, `favor_historia_portfolio_36186680`
 
@@ -74,12 +76,12 @@ As doze falas que a coordenação dirigiu para a cena de prova entraram iguais a
 **Rosângela**, `convivencia_rosangela_praca_3dfead6c`
 
 - Antes: (sem emoção) Minha irmã gravou uma fita pra mim com esse disco. Bem no meio da minha música preferida, entrou a voz dela pedindo pra virar o lado.
-- Agora: (saudade) Minha irmã gravou uma fita pra mim com esse disco. / (graça) Bem no meio da minha música preferida entrou a voz dela pedindo pra virar o lado!
+- Agora: (saudade) Minha irmã gravou uma fita pra mim com esse disco. / (graça) Bem no meio da minha música preferida entrou a voz dela pedindo pra virar o lado!!
 
 **Rayane**, `ladeira_encontro_st_npc_rayane_49382e26`
 
 - Antes: (sem emoção) Subi sem parar até aqui. Agora eu paro o quanto eu quiser.
-- Agora: (orgulho) Subi sem parar até aqui! / (alívio) Agora eu paro o quanto eu quiser!
+- Agora: (orgulho) Subi sem parar até aqui!! / (alívio) Agora eu paro o quanto eu quiser!
 
 ## Falas em que a tela esconde a intenção
 

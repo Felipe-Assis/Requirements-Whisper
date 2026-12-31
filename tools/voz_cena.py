@@ -4,7 +4,7 @@
 
 O texto vem sempre do roteiro. Lote terminado em -espera fica fora do jogo e da gravação, até o texto
 ou a aprovação dele fechar. Para entrar, as falas passam para um lote sem -espera.
-Antes de escrever, confere os lotes: as palavras são as da tela, e trecho neutro precisa de motivo.
+Antes de escrever, confere os lotes: as palavras são as da tela, e trecho neutro só em fala com "leitura": true.
 """
 
 from collections import Counter
@@ -117,12 +117,12 @@ def palavras(texto):
 
 
 def problemas(pedidos=None):
-    """A pontuação do pedido é livre; as palavras são as da tela. Neutro só com o motivo escrito em "neutro"."""
+    """A pontuação do pedido é livre; as palavras são as da tela. Neutro só em "leitura"."""
     falas, saida = roteiro() | papo(), []
     for lote, itens in (pedidos or lotes()).items():
         for item in itens:
-            if lote != ROBO and not item.get("neutro") and any(e == "neutral" for e, _ in item["trechos"]):
-                saida.append(f"{lote}: {item['id']} tem trecho sem emoção e sem motivo.")
+            if lote != ROBO and item.get("leitura") is not True and any(e == "neutral" for e, _ in item["trechos"]):
+                saida.append(f"{lote}: {item['id']} tem trecho sem emoção, e não é leitura em voz alta.")
             if item["id"] not in falas:
                 continue                        # texto que ainda está em outra branch
             fala = falas[item["id"]][1]

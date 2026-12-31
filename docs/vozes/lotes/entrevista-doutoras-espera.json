@@ -1,11 +1,11 @@
 [
  {"id": "scene_6_entrevista_stakeholders_1ac3980b", "quem": "developer_requirements", "trechos": [["enthusiasm", "[baixo] Três coisas pra descobrir e uma pergunta pra começar!"], ["contemplation", "[baixo] Qual?"]], "telefone": false},
- {"id": "scene_6_entrevista_stakeholders_27f3ed07", "quem": "doutora_2", "trechos": [["helplessness", "Nossa! Por onde eu começo?"], ["anger", "Ele trava, me pede login de novo!"], ["shame", "Tem dia que eu desisto e vou pro papel."]], "telefone": false},
+ {"id": "scene_6_entrevista_stakeholders_27f3ed07", "quem": "doutora_2", "trechos": [["helplessness", "Nossa! Por onde eu começo??"], ["anger", "Ele trava, me pede login de novo!"], ["shame", "Tem dia que eu desisto e vou pro papel."]], "telefone": false},
  {"id": "scene_6_entrevista_stakeholders_0dd8154a", "quem": "doutora_1", "trechos": [["determination", "Exportar o relatório em pê dê éfe!"], ["contentment", "Eu uso nas reuniões com a diretoria."]], "telefone": false},
  {"id": "scene_6_entrevista_stakeholders_ac5afddd", "quem": "doutora_2", "trechos": [["confusion", "Qual você tiraria?"], ["determination", "O telefone eu uso quando alguém falta!"]], "telefone": false},
  {"id": "scene_6_entrevista_stakeholders_d30ca6ae", "quem": "doutora_2", "trechos": [["amusement", "Bonito é sempre bom né?"], ["helplessness", "Mas não é a cor da tela que me atrasa!"]], "telefone": false},
  {"id": "sa_caso_abertura_pergunta_0c74580c", "quem": "developer_requirements", "trechos": [["contemplation", "[baixo] O que dá pra escrever no caderno só com isso?"]], "telefone": false},
- {"id": "sa_caso_abertura_pergunta_474a60de", "quem": "developer_requirements", "trechos": [["confusion", "[baixo] Hora nenhuma apareceu aí!"], ["contentment", "[baixo] A gente só sabe que trava."]], "telefone": false},
+ {"id": "sa_caso_abertura_pergunta_474a60de", "quem": "developer_requirements", "trechos": [["confusion", "[baixo] Hora nenhuma apareceu aí!!"], ["contentment", "[baixo] A gente só sabe que trava."]], "telefone": false},
  {"id": "sa_caso_abertura_pergunta_f963536e", "quem": "developer_requirements", "trechos": [["contemplation", "[baixo] Pode ser que se perca."], ["determination", "[baixo] Só que ninguém contou!"]], "telefone": false},
  {"id": "sa_caso_abertura_pergunta_07ebdad5", "quem": "developer_requirements", "trechos": [["relief", "[baixo] Pois é! Só isso."], ["enthusiasm", "[baixo] Puxa pelo último dia ruim, que aí vêm a hora, a pessoa e o que se perdeu!"]], "telefone": false},
  {"id": "sa_caso_abertura_outra_vez_929585f5", "quem": "developer_requirements", "trechos": [["affection", "[baixo] Procura no papel uma hora, uma pessoa ou um campo da ficha."], ["contemplation", "[baixo] Achou algum?"]], "telefone": false},
