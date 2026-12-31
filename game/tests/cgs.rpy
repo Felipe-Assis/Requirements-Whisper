@@ -421,7 +421,7 @@ testsuite cgs_ganchos:
         $ im_semana_atual = semana
         $ rw_cgs_fim = False
         $ rw_cgs_local = local
-        $ rw_cgs_duracao = 45
+        $ rw_cgs_duracao = 30 if semana == 5 else 45
         $ del cg_guarda_disparos[:]
         $ rw_cgs_trilha.ligar()
         run Jump("rw_cgs_foto")
@@ -431,6 +431,7 @@ testsuite cgs_ganchos:
         assert eval cg_ativa is None
         assert eval ("j2_cafe" if local == "cafe" else "j2_orla") in cg_vistas
         assert eval momento_falta("vestido_areia") == (local == "cafe" or semana < 5)
+        assert eval any("desce para a areia" in h.what for h in _history_list) == (local == "orla" and semana == 5)
         python hide:
             amostras = [g for g, c in rw_cgs_trilha.linhas if g]
             assert amostras and all(g.startswith(("passeio_", "banco_")) for g in amostras), rw_cgs_trilha.linhas
