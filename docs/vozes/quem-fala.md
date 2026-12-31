@@ -9,14 +9,13 @@ As falas do jogo que têm voz. O texto vem do roteiro e a direção de cada uma 
 | `entrevista-bia`, `entrevista-doutoras`, `ligacao-incidente` | As três cenas importantes, inteiras, com todas as escolhas |
 | `apresentacao-*` | A chegada em cada rota e a primeira vez de cada pessoa principal |
 | `retomada` e `papo` | "Onde eu parei" e os áudios do celular, explicados abaixo |
-| `presenca-*` | A fala que abre ou fecha a presença dos outros, na cidade, no trabalho e nos favores. O `presenca-celular` tem os dois áudios da Joice sobre a calça do avô, na semana 4 do Corporativo |
+| `presenca-*` | A fala que abre ou fecha a presença dos outros, na cidade, no trabalho e nos favores. O `presenca-celular` tem os nove áudios da Joice: cinco na semana 3 da Saúde e quatro na semana 4 do Corporativo |
 
 Um lote com `-espera` no nome fica fora do jogo e da gravação, mesmo quando as falas dele já existem no roteiro. Quando o texto ou a aprovação fechar, refaça o lote com a versão final, passe as falas para o lote sem `-espera` e rode o programa. O teste acusa se uma cena importante ficar com fala fora de lote.
 
 | Lote | Espera | Falas |
 |---|---|---|
 | `entrevista-doutoras-espera` | A `evo/3b-j05` entrar. O texto já é o da divisão aprovada em 31/12 (`cb0012f8`) | 15: Emily 11, Nathalia 3 e Michelle 1 |
-| `presenca-celular-espera` | A coordenação decidir. São os outros áudios da Joice nas mesmas conversas; sem eles, a resposta dela fica muda depois de dois áudios falados | 7: 5 na Saúde e 2 no Corporativo |
 | `papo-vo-espera` | A `evo/3e` entrar | 13 áudios da Vó. Em cada partida chegam dois: o do mamoeiro, na semana 2, e o do fim, que muda com a rota e com a ligação. Com a mensagem da abertura, são três falas, fora as ligações |
 | `presenca-robo-espera` | O dono aprovar a proposta da `evo/criancas` | 21, a cena do robô inteira: Yasmin 11, Samuel 3 e Aline 7. As vozes e as falas das crianças foram reprovadas em 31/12 |
 
@@ -88,7 +87,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Iara (`favor_iara`) | 6 |  | Todas | `favores/07_varal.rpy` 4, `intermissoes/convivencia.rpy` 2 |
 | Ingrid (`co_qualidade`) | 6 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 2, `rota_corporativo/co_14_comemoracao.rpy` 1, `rota_corporativo/co_16b_incidente.rpy` 3 |
 | Joana (`st_npc_joana`) | 6 |  | Startup, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/startup/mentoria.rpy` 4 |
-| Joice (`joice`) | 11 | 7 | Todas | `favores/03_concurso_joice.rpy` 6, `joice.rpy` 3, `joice_celular.rpy` 2 |
+| Joice (`joice`) | 18 |  | Todas | `favores/03_concurso_joice.rpy` 6, `joice.rpy` 3, `joice_celular.rpy` 9 |
 | Jorge (`co_legado`) | 19 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 3, `rota_corporativo/co_02_ciclo_legado.rpy` 3, `rota_corporativo/co_14_comemoracao.rpy` 4, `rota_corporativo/co_16b_incidente.rpy` 9 |
 | Joseph (`developer_coding`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act2_levantamento/scene_8_cafe_informal.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
 | Kauã (`co_dev`) | 34 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 2, `rota_corporativo/co_02_ciclo_legado.rpy` 2, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 28 |
