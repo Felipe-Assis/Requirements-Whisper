@@ -20,7 +20,7 @@ Modelo: Claude Opus 5.6, esforço high. Branch `evo/gente-historia`.
 - Joice que só assiste não ocupa vaga. Encontro marcado para sábado à noite ou domingo continua de pé, e ela o cita na despedida.
 - Uma conversa que continua outra vem antes do passeio antigo da mesma pessoa. Por isso, a partir da semana 5, a janela da Nara pode aparecer antes do passeio dela no Aterro.
 - O caminho sai do estado do jogo, sem sorteio: carregar não muda quem aparece. A viagem obrigatória nunca tem encontro.
-- A página falava em no máximo duas pessoas por tarde. O pedido não repetiu isso, e o mapa de hoje já mostra mais. Não pus esse teto.
+- São no máximo duas conversas por tarde, como na página aprovada. Acenar não conta.
 
 ## Encaixes
 
@@ -28,12 +28,39 @@ Cumprido: roupa nova da Nina e uniformes em cena (`encaixes.md`, linha 272).
 
 Para outras frentes:
 
-- **Mapa (arte):** falta `game/images/mapa/lugares/padaria.png`. Até lá, a padaria usa o bloco simples. O pé fica em (340, 860), e o desenho precisa ser baixo, com altura de até 45% da largura. Mais alto, o balão de quem está lá cobre a etiqueta do Centro Comunitário. Com o desenho, o nome no mapa é só "Padaria".
+- **Mapa (arte):** cumprido. O desenho da padaria e os dois retratos da Nina vieram de `evo/mapa-arte` (`f4cc8d46`).
+- **Roupa `passeio` da Nina (arte):** ainda não chegou. As três poses entram em `NINA_DIA_A_DIA`, e o retrato em `NINA_RETRATOS`, os dois em `data/gente_cidade.rpy`. Até lá, ela continua com a roupa de antes.
+- **Agenda da 2E:** ver a seção abaixo.
 - **Catálogo (coordenação):** `category()` em `tools/build_full_catalog.py` não conhece `evolucao/gente/`, e as imagens caem em "other".
 - **Guia visual (coordenação):** incluir a roupa da Nina, os uniformes, a padaria e o campo na lista de figurinos e no guia.
 - **Junção com a ladeira (3H):** ela também mexe em `lugar_titulo.rpy` e `evo_lugar_titulo.rpy`. Ao juntar, o teste passa a esperar `{"ladeira", "campo"}`.
 - **Falas:** revisão por outro modelo antes da junção.
 - **Tradução:** [textos novos](textos-novos.md).
+
+## Depois do parecer do Astra
+
+| Ponto | Como ficou |
+|---|---|
+| Aceno | Uma chave por encontro. Acenar não gasta a conversa nem a vaga da tarde |
+| Primos | Só convidam ou aparecem juntos com os dois apresentados e livres. A dupla ficou no almoço da semana 7, e só ocupa lugar aberto |
+| Hora do sábado | `gente_jogo_inicio()` lê o jogo A×C na tabela publicada. Chegada, relógio, narração e despedida saem dela. Sem remarcação, 16h |
+| Iara | Pancada de chuva numa caminhada de dia, depois do varal, dentro dos limites de viagem e de semana |
+| Catálogo | A folha antiga não muda. A medida nova aparece na consulta da loja, com ou sem a folha. A receita perde "com lacuna anotada" depois do teste do Guto |
+| Lembranças | Encontro já gasto volta como retomada curta, uma vez por pessoa |
+| Falas | Trocas do parecer aplicadas, com réplica de quem joga nas cinco opiniões |
+| Imagem | Nina usa uma `tag` só. A bola fica visível na escolha e anda, e o cartão vira. Tudo parado com o movimento desligado |
+| Sons | Ambiente do campo e da padaria, chute, rede, apito, xícara e saco de pão, de `evo/sons` (`b1e7b702`) |
+
+### O que conferir quando a 2E entrar
+
+- `gente_jogo_inicio()` procura no `historico` a versão 2, a rodada 2 e os times A e C. Se a 2E mudar um desses nomes, a cena volta às 16h sem avisar. O caso `evo_gente::hora_do_jogo` usa uma tabela montada por mim no formato que li em `c588ce6d`; troque pela publicação de verdade.
+- `celular_agenda_notas.rpy:10` e `celular_home.rpy:59` dizem 16h. Com a ordem trocada, o jogo de quem joga começa às 16h30.
+
+### Fica como está
+
+- Os retratos novos da Nina quase não aparecem: nas cenas em que ela usa essas roupas, o corpo já está em cena.
+- `finais.rpy:16` passa a contar cada conversa da cidade como uma saída distinta, por causa da chave por encontro.
+- No ônibus, no metrô e no trio da academia, o grupo não coube fora da coluna de escolhas.
 
 ## Provas
 
