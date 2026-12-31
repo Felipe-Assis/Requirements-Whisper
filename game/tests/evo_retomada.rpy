@@ -54,6 +54,7 @@ testsuite evo_retomada:
         run Start()
         pause until screen "say"
         $ chosen_job = "saude"
+        $ momentos_vistos = ["louca"]
         run Call("im_ponto_parada", 2)
         advance until screen "agenda_virada"
         $ agenda_reservar(3, "quinta", "aula")

@@ -62,6 +62,12 @@ class ObjetosApoio(unittest.TestCase):
         for linha in ler("data/favores_mundo.rpy").splitlines():
             if linha.startswith("image bg favor_") and "_noite = " in linha:
                 self.assertNotIn("TintMatrix", linha)
+                if "ladeira_quadro(" in linha:
+                    # O largo é montado em camadas: cada uma tem a pintura da noite.
+                    for nome in ("ceu", "morro", "casas", "chao", "muro", "birosca", "domino"):
+                        dia, noite = (JOGO / ("images/planos_g2/ladeira/%s%s.webp" % (nome, luz)) for luz in ("", "_noite"))
+                        self.assertNotEqual(dia.read_bytes(), noite.read_bytes(), nome)
+                    continue
                 self.assertTrue((JOGO / re.search(r'"(images/[^"]+)"', linha)[1]).is_file(), linha)
 
 

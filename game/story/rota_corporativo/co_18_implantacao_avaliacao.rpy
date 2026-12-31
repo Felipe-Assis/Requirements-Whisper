@@ -198,9 +198,11 @@ label co_18_implantacao_avaliacao:
         "\"Vou dar uma volta para esfriar a cabeça.\"":
             "{i}Você vai até a copa, toma um copo d'água e volta. [NOME_CO_LEGADO] está do lado de [NOME_CO_DEV], contando a história da Tia Neide pela terceira vez. Parece funcionar.{/i}"
 
+    call co_18_regra_sabado from _co18_regra_sabado
     $ set_time(3, 40)
     hide co_dev
     with dissolve
+    call co_anexo_sabado from _co18_anexo_sabado
 
     "{i}Passo cinco: testes de fumaça. Consulta pelo número, bloqueio sem descrição, acesso negado por perfil, linha \"sistema\" na trilha. Tudo passa.{/i}"
 
@@ -219,6 +221,7 @@ label co_18_implantacao_avaliacao:
         co_legado "Passo sete, feito. Religuei a rotina das 72 h antes das quatro. Agora a gente confere o que ficou na fila durante a pausa."
     $ corp_foco("co_qualidade", 1.10)
     co_qualidade "A mudança coube na janela, e o registro fechou às 4h15. Se não está registrado, não aconteceu. Está registrado."
+    call jogos_fim_tia_neide from _co18_tia_neide
     $ corp_foco("co_legado", 1.12)
     co_legado "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou."
     $ energia_gastar(3, _("janela de madrugada"))
@@ -269,7 +272,10 @@ label co_18_implantacao_avaliacao:
     $ corp_foco("co_solicitante", 1.18, t=2.0, desfoque=4.0)
     co_solicitante "E ninguém precisou ligar pra ninguém! Pela primeira vez."
 
+    $ corp_foco("co_supervisora", 1.12)
+    co_supervisora "E pra quem tá na fila da central, como é que isso chega? Mostra os dois lados."
     $ cam25_sai()
+    call teste_animado("co_reabrir") from _co18_teste_reabrir
     call co_oficina_reabertura from _co18_oficina_reabertura
     call screen artefatos_vivos_tela(rota="corporativo", em_cena=True)
 
@@ -325,23 +331,25 @@ label co_18_implantacao_avaliacao:
     hide co_solicitante
     hide co_dev
     with dissolve
+    call co_18_sua_mesa from _co18_sua_mesa
 
     $ set_time(19, 10)
     scene
-    $ renpy.show("bg torre_vertice_exterior_noite", what=cenario_cobrir(cenario_fachada("torre_vertice")))
+    $ renpy.show("bg torre_vertice_exterior_noite", what=bg_cobrir(cenario_fachada("torre_vertice"), foco_y=1.0))
+    show co_mentora neutral at planos_pessoa(560, 1025, 0.40)
+    show co_dev neutral at planos_pessoa(960, 1025, 0.40)
+    show co_qualidade neutral at planos_pessoa(1330, 1025, 0.40)
     with fade
 
     "{i}Já passa das sete. A equipe sai junta pela porta giratória da torre de vidro. O Rio começa a acender as luzes.{/i}"
 
+    scene
+    $ renpy.show("bg torre_vertice_exterior_noite", what=Transform(cenario_fachada("torre_vertice"), crop=(272, 306, 992, 558), xysize=(1920, 1080), blur=3.0))
     if co_conq_memoria:
-        show co_legado neutral at corp_pos(900, 0.62)
-        with dissolve
-        $ corp_foco("co_legado", 1.10, t=2.0)
+        show co_legado neutral at planos_pessoa(920, 1620, 1.02)
         co_legado "Já gravei três Causos do SGC no wiki. O da Tia Neide tem doze visualizações, e dez são minhas."
-        $ corp_foco("co_legado", 1.20, t=2.4, desfoque=4.0)
         co_legado "Toma, a caneca de 2008. Guarda até março, e depois você decide se fica com ela ou passa para quem chegar."
         "{i}A caneca branca de faixa azul, lascada na borda, pesa mais do que parece.{/i}"
-        $ cam25_sai()
         if mentoria_conq_corporativo:
             co_legado "E o mapa dos causos está na primeira página do wiki, e cada causo tem uma segunda pessoa."
         hide co_legado
@@ -349,8 +357,7 @@ label co_18_implantacao_avaliacao:
 
     # Arco de mentoria concluído sem a homenagem do wiki: fala própria do Jorge.
     if mentoria_conq_corporativo and not co_conq_memoria:
-        show co_legado neutral at corp_pos(900, 0.62)
-        with dissolve
+        show co_legado neutral at planos_pessoa(920, 1620, 1.02)
         co_legado "O mapa dos causos está na primeira página do wiki, e cada causo tem uma segunda pessoa. Março ficou menos assustador."
         hide co_legado
         with dissolve
@@ -358,21 +365,17 @@ label co_18_implantacao_avaliacao:
     call evolucao_kaua_saida from _co18_kaua_saida
 
     if co_amizade_total >= 28:
-        show co_mentora neutral at corp_pos(560, 0.66)
-        show co_dev neutral at corp_pos(960, 0.62)
-        show co_qualidade neutral at corp_pos(1330, 0.62)
+        show co_mentora neutral at planos_pessoa(350, 1620, 1.02)
+        show co_dev neutral at planos_pessoa(960, 1620, 1.02)
+        show co_qualidade neutral at planos_pessoa(1570, 1620, 1.02)
         with dissolve
-        $ corp_foco("co_mentora", 1.08)
         co_mentora "Nós conversamos aqui. Vai ter uma próxima rodada do Compasso, e a gente quer você nela."
-        $ corp_foco("co_dev", 1.14)
         co_dev "Bora!"
-        $ corp_foco("co_qualidade", 1.10)
         co_qualidade "Convite registrado. Agora aconteceu."
         hide co_mentora
         hide co_dev
         hide co_qualidade
         with dissolve
-        $ cam25_sai()
 
     call co_18_foto from _jc_co_18_foto
     "{i}No caminho para o ônibus, você pensa no chamado 48213. Oito semanas atrás, era só uma linha com a solução vazia.{/i}"
@@ -388,26 +391,60 @@ label co_18_implantacao_avaliacao:
 
     return
 
+# Sábado, 4h15: o recorde da TIA NEIDE (23h10) e o registro do backup (23h12) são da mesma noite.
+# Só aqui o Jorge descobre de quem é o apelido. Quem já sabia por conversa ganha uma resposta a mais.
+label jogos_fim_tia_neide:
+    $ cam25_sai()
+    show co_legado thinking at corp_pos(1080, 0.56)
+    "{i}[NOME_CO_LEGADO] relê o registro dos backups e para numa noite de semanas atrás.{/i}"
+    co_legado "Ué. Você estava aqui às onze e doze da noite?"
+    co_qualidade "Estava. Fui conferir a cópia. Por quê?"
+    "{i}Ele não responde. Tira o celular do bolso e vira a tela para você.{/i}"
+    "{i}É um jogo de espantar pombo. Na tabela aparece TIA NEIDE, o apelido do servidor velho.{/i}"
+    "{i}O recorde dela é daquela mesma noite, às 23h10.{/i}"
+    menu (tipo="conversa"):
+        co_legado "Olha a hora aqui!"
+        "São dois minutos de diferença.":
+            co_legado "Pois é. [NOME_CO_QUALIDADE]?"
+        "Pode ser coincidência.":
+            co_qualidade "Pode."
+            co_legado "[NOME_CO_QUALIDADE]..."
+        "Eu não vi nada." if "ingrid" in jogos_conversas:
+            co_legado "Ah, você já sabia!"
+        "Nessa hora você já estava dormindo." if "jorge" in jogos_conversas:
+            co_legado "Estava! E ainda vieram me dar parabéns."
+    show co_legado neutral at corp_pos(1080, 0.56)
+    show co_qualidade thinking at corp_pos(640, 0.68)
+    co_qualidade "Tá. Sou eu. Eu jogo lá embaixo enquanto espero a cópia."
+    co_legado "Você bate o recorde e vai registrar o backup?!"
+    co_qualidade "A cópia tinha terminado. Eu ia deixar sem registro? Mas eu troco esse nome hoje."
+    co_legado "Não troca, não. Deixa a Tia Neide aí."
+    if mentoria_passos.get("corporativo", 0) >= 1:
+        co_legado "A dona Neide ia pedir uma foto disso."
+    co_legado "Depois de março eu quero abrir o jogo e ver esse nome lá em cima. E me ensina, vai! Eu nunca cheguei a seiscentos."
+    show co_qualidade neutral at corp_pos(640, 0.68)
+    co_qualidade "Agora? São quatro da manhã!"
+    $ jogos_segredo = True
+    return
+
 # Convite para a foto da equipe (scripts/mechanics/jogo_foto.rpy).
 label co_18_foto:
-    hide co_mentora
-    hide co_dev
+    show co_mentora neutral at planos_pessoa(590, 1620, 1.02)
+    show co_dev neutral at planos_pessoa(1330, 1620, 1.02)
     with dissolve
-    show co_mentora neutral at corp_pos(620, 0.62)
-    show co_dev neutral at corp_pos(1250, 0.62)
-    with dissolve
-    $ cam25_sai()
-    $ corp_foco("co_dev", 1.10)
     co_dev "Antes de cada um pegar o seu ônibus, foto na calçada! Eu deixo o celular no canteiro, disparando sozinho."
-    $ corp_foco("co_mentora", 1.10)
     co_mentora "A [NOME_CO_SUPERVISORA] e o [NOME_CO_SOLICITANTE] já estão descendo, que o Compasso é deles também."
-    $ cam25_sai()
+
+    scene
+    $ renpy.show("bg torre_vertice_exterior_noite", what=bg_cobrir(cenario_fachada("torre_vertice"), foco_y=1.0))
+    show co_mentora neutral at planos_pessoa(620, 1025, 0.40)
+    show co_dev neutral at planos_pessoa(1250, 1025, 0.40)
     menu (tipo="conversa"):
         "Escolher a foto da equipe":
             hide co_mentora
             hide co_dev
             with dissolve
-            show co_dev corrida at foto_vem(1330, 1115, 0.60)
+            show co_dev corrida at foto_vem(1330, 1025, 0.40)
             "{i}[NOME_CO_DEV] apoia o celular no canteiro, aciona o disparo e corre. O capuz chega um pouco depois dele.{/i}"
             hide co_dev
             with dissolve
@@ -419,3 +456,6 @@ label co_18_foto:
     hide co_dev
     with dissolve
     return
+
+init 11 python:
+    SOMBRA_PLANOS["torre_vertice_exterior_noite"] = SOMBRA_PLANOS["pontes_calcada_noite"]

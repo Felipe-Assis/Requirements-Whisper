@@ -62,13 +62,16 @@ init 998 python in rw_fh_piloto:
             opcoes = folha.scope.get("opcoes", ())
             valor = opcoes[min(estado.variante, len(opcoes) - 1)][0] if opcoes else False
             renpy.end_interaction(valor)
-        elif renpy.get_screen("cinema_quadro") or renpy.get_screen("versoes_comparar"):
+        elif renpy.get_screen("cinema_quadro") or renpy.get_screen("ladeira_camera") or renpy.get_screen("versoes_comparar"):
             renpy.end_interaction(True)
         elif store.rw_jogos.piloto():
             renpy.end_interaction(store.rw_jogos.piloto()[1])
         elif any(renpy.get_screen(t) for t in ("pagina_sombra", "pagina_olhos", "pagina_bilhetes", "pagina_painel", "pagina_robo", "atelie_tela", "pagina_joice")):
             # Os jogos têm suíte própria (tests/pagina_joice.rpy); a última variante sai antes do fim.
             renpy.end_interaction(estado.variante != 2)
+        elif renpy.get_screen("robo_tela") or renpy.get_screen("robo_fim"):
+            # O jogo tem suíte própria (tests/evo_robo.rpy).
+            renpy.end_interaction(store.rw_robo.jogada())
         elif renpy.get_screen("campus_mesa_montagem"):
             renpy.end_interaction(tuple(renpy.get_screen("campus_mesa_montagem").scope["ordem"]))
         elif menu:
@@ -122,7 +125,7 @@ testsuite favores_historias:
             del renpy._rw_fh_prefs
 
     testcase historias_com_etapas_reais:
-        assert eval len(FAVORES_HISTORIAS) == 20 and "copa_aterro" in FAVORES_HISTORIAS
+        assert eval set(FAVORES_HISTORIAS) == set(FAVORES_ORDEM) and "copa_aterro" in FAVORES_HISTORIAS
         assert eval all(renpy.has_label(h["label"]) for h in FAVORES_HISTORIAS.values())
         assert eval all(h["conclusao"] != "convite" for h in FAVORES_HISTORIAS.values())
 
@@ -254,7 +257,7 @@ testsuite favores_historias_fluxo:
 
     testcase cenas_todas_etapas:
         parameter rota = ["saude", "startup", "corporativo"]
-        parameter favor = ["mostra", "prova", "concurso_joice", "feira", "jantar", "cineclube", "varal_chuva", "campus_avesso", "foto_joice", "portfolio", "catalogo", "academia", "voluntariado", "animais", "versoes_joice", "pagina_joice", "conta_sopa", "camisas", "plaquinha"]
+        parameter favor = ["mostra", "prova", "concurso_joice", "feira", "jantar", "cineclube", "varal_chuva", "campus_avesso", "foto_joice", "portfolio", "catalogo", "academia", "voluntariado", "animais", "versoes_joice", "pagina_joice", "conta_sopa", "camisas", "plaquinha", "robo"]
         parameter variante = [0, 1, 2]
         $ chosen_job = rota
         $ rw_fh_id = favor

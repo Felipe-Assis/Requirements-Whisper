@@ -1,0 +1,67 @@
+[
+  {
+    "id": "largo-a",
+    "kind": "bg",
+    "dest": "largo-a.png"
+  },
+  {
+    "id": "largo-b",
+    "kind": "bg",
+    "dest": "largo-b.png"
+  },
+  {
+    "id": "largo-c",
+    "kind": "bg",
+    "dest": "largo-c.png"
+  },
+  {
+    "id": "yasmin-a",
+    "kind": "sprite",
+    "dest": "yasmin-a.png"
+  },
+  {
+    "id": "yasmin-b",
+    "kind": "sprite",
+    "dest": "yasmin-b.png"
+  },
+  {
+    "id": "yasmin-c",
+    "kind": "sprite",
+    "dest": "yasmin-c.png"
+  },
+  {
+    "id": "largo-b2",
+    "kind": "bg",
+    "dest": "largo-b2.png"
+  },
+  {
+    "id": "largo-c2",
+    "kind": "bg",
+    "dest": "largo-c2.png"
+  },
+  {
+    "id": "samuel-a",
+    "kind": "sprite",
+    "dest": "samuel-a.png"
+  },
+  {
+    "id": "samuel-b",
+    "kind": "sprite",
+    "dest": "samuel-b.png"
+  },
+  {
+    "id": "samuel-c",
+    "kind": "sprite",
+    "dest": "samuel-c.png"
+  },
+  {
+    "id": "laje-a",
+    "kind": "bg",
+    "dest": "laje-a.png"
+  },
+  {
+    "id": "laje-b",
+    "kind": "bg",
+    "dest": "laje-b.png"
+  }
+]

@@ -67,10 +67,8 @@ testsuite objetos_sala_portal_real:
         parameter transicoes = [0, 2]
         $ persistent.texto_maior = maior
         $ _preferences.transitions = transicoes
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         assert eval rw_om_botao() is None
         type "Ana"
@@ -112,6 +110,7 @@ testsuite objetos_sala_portal_real:
         # Candidata de verdade: convite e guia também suspendem a sala.
         click id ("portal_detalhes_corporativo")
         click id "portal_candidatar"
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until screen "convite_resposta"
         assert eval rw_om_botao() is None

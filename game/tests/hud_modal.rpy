@@ -74,10 +74,8 @@ testsuite hud_modal_partida_real:
     testcase avisos_esperam_curriculo_portal_convite_e_guia:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         assert eval len(hud_fila.itens) >= 2
         assert eval rw_hm_coluna() is None
@@ -103,6 +101,7 @@ testsuite hud_modal_partida_real:
         click id "portal_candidatar"
         assert eval rw_hm_coluna() is None
         assert eval set(rw_hm_ids_antes) <= set(rw_hm_ids())
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until screen "convite_resposta"
         assert eval rw_hm_coluna() is None

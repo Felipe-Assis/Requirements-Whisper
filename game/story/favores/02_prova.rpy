@@ -115,7 +115,6 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ cg_mostrar("favor_prova")
         $ favor_pose("helena", "folhas_thinking", 1500, 0.5, 765)
         favor_helena "Aqui eu escrevi ‘faltou contexto no enunciado’. Isso é bronca em mim, não em você. O enunciado é meu."
-        call convivencia_trocar_contato("favor_helena")
         if favor_historia_valor("prova", "resposta_1") == "registro_verificacao":
             favor_helena "Essa resposta ficou forte. Eu consigo repetir o que você fez e comparar o resultado."
         else:
@@ -147,6 +146,8 @@ label favor_historia_prova_cena(etapa="preparar"):
                     $ renpy.hide("prova_folha")
                 "Guardar a primeira versão para pensar depois":
                     favor_helena "Pode. Não precisa resolver tudo agora."
+        # Depois da devolutiva: chamar outro label com a ilustração aberta a fecharia no meio da conversa.
+        call convivencia_trocar_contato("favor_helena")
         $ favor_retornar("prova", "retorno")
         $ favor_concluir("prova", "entrega_e_devolutiva")
         call favor_historia_presente("prova", "folha_prova", _("Helena oferece a folha corrigida, com sua primeira resposta e a revisão, quando feita, ao lado."))

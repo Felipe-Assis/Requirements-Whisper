@@ -37,10 +37,8 @@ testsuite traducao_abertura:
         assert eval rw_tl_orfaos() == []
 
     testcase caminho_novo_em_ingles_usa_o_id_da_fala_da_vaga_saude:
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         click id "curriculo_genero_Outro"
         click id "curriculo_continuar"
@@ -49,6 +47,7 @@ testsuite traducao_abertura:
         advance until screen "portal_vagas"
         click id "portal_detalhes_saude"
         click id "portal_candidatar"
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until "Projeto: Desenvolvimento do ByeByeFumo"
         assert eval rw_tl_no_atual() == "scene_1_quarto_391c4e45"

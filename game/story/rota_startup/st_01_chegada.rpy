@@ -101,7 +101,7 @@ label st_01_chegada:
     st_mentora "Davi, mostra o app que já tá nas lojas? Explica melhor que qualquer apresentação."
     st_mobile "Bora! É bem simples: você lança um gasto, ele entra na lista do mês e o total sobe."
 
-    show expression "images/artifacts/st_app_gastos_beta.png" as st_tela_app at artefato_tela
+    show expression "images/artifacts/st_app_gastos_beta.png" as st_tela_app at corp_artefato zorder 45
     with dissolve
     "{i}Na tela da esquerda, a lista de janeiro: almoço, bandejão, ônibus, café. Cada item com um ícone de categoria. No topo, o total do mês em destaque.{/i}"
     if st_rascunho_uso:
@@ -129,7 +129,7 @@ label st_01_chegada:
     # O painel de métricas
     show st_mentora thinking at planos_posicao(left_zoom)
     st_mentora "Me diz, você confiaria num app que erra a sua conta? Pois é, e isso aparece nos números."
-    show expression "images/artifacts/st_painel_metricas.png" as st_painel at artefato_tela
+    show expression "images/artifacts/st_painel_metricas.png" as st_painel at corp_artefato zorder 45
     with dissolve
     st_mentora "Hoje são 800 estudantes no beta, e a nota nas lojas tá em 3,4."
     st_mentora "E esse aqui é o número que me tira o sono: retenção de 30 dias. De cada cem estudantes que começam, quantos ainda lançam gasto um mês depois?"

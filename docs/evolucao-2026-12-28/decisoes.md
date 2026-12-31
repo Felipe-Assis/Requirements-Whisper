@@ -55,6 +55,7 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | J16 | Defender a mudança no comitê | aprovado em 29/12 | Corporativo, antes da reunião do comitê (`co_15_gestao.rpy`). A Ingrid pergunta se o ensaio do Edson consultando o 48214 basta. Quem joga anexa só essa consulta, junta a tentativa de reabertura do Kauã fora do setor ou pede revisão. Ela aponta o que ficou descoberto. No sábado, a equipe retoma o anexo. Mudar a solução depois tira a validade do anexo. Dois testes não aprovam a mudança inteira. | [parecer, item 5](achados/parecer-design-e-aprendizagem.md) |
 | J17 | O robô sou eu, na Rua da Ladeira | pedido em 30/12 ("faltou representatividade de algum local mais humilde"); ideia feita por Fable e Astra, fechada pela coordenação | Missão opcional de duas visitas e um fecho, igual nas três histórias. Yasmin, dez anos, escreve as ordens, e quem joga é o robô. O que você adivinha funciona com você e trava com o Bento. O largo no alto da ladeira abre para todo mundo, com ou sem a missão. Sem ponto, sem pena, sem salvador. Espelho da J12: lá você escreve e a Bia obedece. **Yasmin e o largo passam pelo dono antes de entrar.** | [final.md](achados/implementacao/comunidade/final.md) |
 | J18 | "Feche a saída" com o jogo no centro da tela | pedido do dono em 31/12: a instrução cobre o jogo e ele ocupa pouco da tela | Arena com 80% da tela ou mais, uma instrução por vez, nada por cima dos objetos, registro recolhido. Regras e falas iguais. | [pedido](achados/implementacao/pedidos/j18.md) |
+| J19 | A gente da cidade | aprovada em 31/12; página [gente-da-cidade.html](gente-da-cidade.html), com as mudanças do voto | Pessoas secundárias voltam e se lembram, sem protagonismo. Campeonato: quem joga pode entrar e chamar até três (Nina, Antônio, Rafa, Joice; Ítalo com Rayane; César; Kauã), com uniforme; Joice joga ou assiste; Sérgio conserta o placar antes e não vai ao campo; Joana vai para o cineclube. Padaria e campo com vários planos e movimento. Encontros no caminho, no máximo um por semana. Roupa nova da Nina. Janelas da Nara. Cenas de Heitor e Lucas. Emily passa 11 falas e guarda os desenhos. Apelido do Rafael na primeira noite. Escolhas de resposta no tempo livre da Startup e do Corporativo | [arte](achados/implementacao/pedidos/gente-arte.md), [história](achados/implementacao/pedidos/gente-historia.md), [Saúde e Rafael](achados/implementacao/pedidos/gente-saude.md) |
 
 ## Celular, notebook e aplicativos
 
@@ -149,7 +150,7 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | E01 | Versão leve e versão completa | aprovado, R4 ("Depois" na R3), e confirmado em 30/12 | As duas saem dos mesmos originais. Leve no navegador, completa para baixar. **As duas têm voz:** a leve baixa cada fala quando precisa, a completa traz todas. |
 | E02 | Créditos com a origem de arte e voz | aprovado, R4 | Ver G11. O mesmo texto serve para a loja. |
 | E03 | Guias dos agentes | **feito**, R4 | `e6694f3d`. |
-| E04 | Voz em inglês | guardado, R4 | Pode virar pacote à parte. |
+| E04 | Voz em inglês | fora do plano, 31/12 | O dono dispensou: "Nao precisa ser as vozes em ingles". O texto em inglês continua. |
 
 ## Acabamento e vontade de continuar
 

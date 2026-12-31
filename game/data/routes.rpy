@@ -35,7 +35,7 @@ init 1 python:
         },
         "corporativo": {
             "empresa": _("Grupo Vértice"),
-            "produto": _("SGC"),
+            "produto": _("Compasso no SGC"),
             "team": ["co_mentora", "co_legado", "co_dev", "co_qualidade"],
             "stakeholders": ["co_supervisora", "co_solicitante"],
             "contacts_order": [
