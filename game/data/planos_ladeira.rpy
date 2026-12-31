@@ -1,8 +1,8 @@
-# Rua da Ladeira ? Na porta de casa
+# Rua da Ladeira • Na porta de casa
 # scene bg ladeira_b2
 # $ cam25_foco(0.3, 0.35, 1.12, prof=0.0, desfoque=0.0)
 # $ cam25_sai()
-# Para tirar a pessoa com a pipa, a linha e a sombra numa s? troca:
+# Para tirar a pessoa com a pipa, a linha e a sombra numa só troca:
 # scene expression ladeira_quadro(ocultar=("pipa",)) as bg
 
 init python:
@@ -16,11 +16,11 @@ init python:
         return "_dourada" if sol_baixo() else ""
 
     def ladeira_quadro(noite=False, ocultar=(), topo=0, dourada=False):
-        """Recorte 16:9. topo vai de 0 (pipa ? vista) a 160 (mais ch?o), em px da arte."""
+        """Recorte 16:9. topo vai de 0 (pipa à vista) a 160 (mais chão), em px da arte."""
         luz = "_noite" if noite else ("_dourada" if dourada else "")
         pessoas = ("birosca", "domino") if noite else LADEIRA_PESSOAS
         camadas = []
-        # S? os planos distantes recuam. Os p?s, balc?o, sombra e piso andam juntos.
+        # Só os planos distantes recuam. Os pés, balcão, sombra e piso andam juntos.
         for nome in ("ceu", "morro", "casas", "chao", "muro") + pessoas:
             if nome in pessoas and nome in ocultar:
                 continue
@@ -28,7 +28,7 @@ init python:
             plano = Transform(arquivo, crop=(0, topo, 1536, 864), zoom=1.25)
             recuo = {"ceu": 950, "morro": 420, "casas": 110}.get(nome)
             if recuo:
-                # O zzoom s? ? v?lido com a perspectiva da c?mera ativa.
+                # O zzoom só é válido com a perspectiva da câmera ativa.
                 plano = ConditionSwitch("cam25_camera and cam_ativo",
                     Transform(plano, zpos=-recuo, zzoom=True, xalign=0.5, yalign=0.5),
                     "True", Transform(plano, zpos=0, zzoom=False, xalign=0.5, yalign=0.5))
