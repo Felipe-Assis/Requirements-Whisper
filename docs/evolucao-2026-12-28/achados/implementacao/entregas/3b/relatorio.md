@@ -87,22 +87,39 @@ São 262 textos. O inglês não foi gerado.
 
 ## Provas
 
-As suítes da Saúde, `rotas`, `teste_animado` e o lint rodaram de novo depois das correções da revisão, sobre a main com a ladeira, a abertura e a leitura (`aa1522bd`). Das vizinhas, `evo_corporativo` rodou em `64b15f82`; as outras, com a main até `10a7d191`.
+Na ponta da revisão, com a main que traz a ladeira, a abertura e a leitura (`aa1522bd`):
 
 | Suíte | Resultado |
 |---|---|
+| Lint | limpo |
 | `evo_saude` (nova) | 64 de 64 |
-| `retornos_continuidade` | 61 de 61 |
-| `evolucao_saude` | 26 de 26 |
-| `oficina_saude` | 10 de 10 |
-| `mentoria_saude_sonia` | 5 de 5 |
-| `rotas` | 8 de 8 |
-| `teste_animado` | 16 de 16, antes e depois da mudança em `ta_aparelho`; telas da Startup com diferença máxima de 2 em 255 |
+| `teste_animado` | 16 de 16 |
+| `direcao_cena` | 14 de 14 |
+
+Com as mesmas correções, mas numa cópia de teste sem `leitura.rpy` e com a tela de escolha anterior à da 3A: `rotas` 8, `retornos_continuidade` 61, `evolucao_saude` 26, `oficina_saude` 10 e `mentoria_saude_sonia` 5, todas passam. A diferença era da minha cópia, não da branch. Como essas suítes agora são da coordenação, não repeti.
+
+Antes da revisão:
+
+| Suíte | Resultado |
+|---|---|
 | Vizinhas | todas passam: `evo_corporativo` 46, `evo_bastao` 2, `evo_publicacao` 11, `evo_defeitos` 11, `evo_revisao` 30, `evo_telas` 8, `evo_emotes` 52, `cidade_viva` 33, `gestos_figurinos` 32, `ultima_imagem` 43, `cronologia_semanal` 19, `convivencia` 34, `portal_vagas` 18, `seis_pontos_espaciais` 18, `figurinos` 31, `audio_local` 11, `fachadas_transporte` 144, `inspecao` 27, `narracao_continuidade` 6, `audio_direction` 11, `temas_ataque` 13, `temas_restantes` 44, `paletas_interface` 10 |
 | Autopiloto da Saúde | primeira, última e sorteio com semente 1: chega ao epílogo, 8 de 8 registros, nenhum erro |
-| Lint | limpo |
 
 `evo_saude` cobre H15, J02, H11 e J14 com salvar no meio, carregar, voltar a fala, teclado, Texto maior e "Só o texto". P11 tem salvar, carregar, voltar a fala e "Só o texto"; a crise usa o menu comum. As cenas novas também passam com o movimento desligado. Todas as capturas foram olhadas. Na leitura em voz, o teste confere que nenhum botão das telas novas fica mudo; ninguém escutou o resultado.
+
+### Suítes largas para a coordenação rodar
+
+| Suíte | Por quê |
+|---|---|
+| `rotas` | a semana 6 tem um menu novo depois da ficha recusada |
+| `evolucao_saude` | a bancada depois da comparação virou uma label própria (`sa_bancada_outra_vez`) |
+| `oficina_saude` | mudou o texto que cita o balcão |
+| `sa_cadastro_demonstracao` | passa pela mesma cena da semana 6 |
+| `retornos_continuidade` | falas da Sônia, da Emily e da Daiana mudaram |
+| `mentoria_saude_sonia` | o balcão mudou, e o segundo encontro cita o balcão |
+| `cena_olhar` e `documentos_estudos` | atravessam as cenas mudadas |
+| `temas_restantes`, com `--overwrite-screenshots` | captura as telas da rota |
+| Autopiloto da Saúde, três modos | não rodou depois do menu novo da semana 6 |
 
 ### Testes antigos mudados
 
