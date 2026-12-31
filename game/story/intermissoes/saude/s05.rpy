@@ -144,7 +144,7 @@ label im_saude_s5_ajudar_developer_security:
 
 # Observar no ambulatório: "A fila da tarde" (só cena, sem pista).
 label im_saude_s5_observar_ambulatorio:
-    "{i}Quatro da tarde no ambulatório. A sala de espera está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha.{/i}"
+    "{i}A sala de espera do ambulatório está cheia: cadeiras azuis ocupadas, gente em pé perto do bebedouro, uma criança desenhando no verso de uma senha.{/i}"
     "{i}Você se senta num canto, perto do balcão, de caderno aberto.{/i}"
     "{i}Colado no balcão, virado para dentro, há um cartão plastificado com quatro linhas escritas à mão: gestantes; recaída na última semana; primeira consulta; retorno.{/i}"
     "{i}Um senhor se levanta e vai até o balcão.{/i}"

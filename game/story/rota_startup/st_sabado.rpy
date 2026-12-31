@@ -69,8 +69,8 @@ label st_sabado_semana4:
     $ im_semana_atual = 4
     $ set_available("all")
     $ cam25_corta()
-    call im_indicador_dia("sabado", 4) from _st_sabado_dia
     $ set_time(11, 30)
+    call im_indicador_dia("sabado", 4) from _st_sabado_dia
     scene bg quarto_manha
     show npc_roommate retorno at sa_lugar(right_zoom)
     with fade
