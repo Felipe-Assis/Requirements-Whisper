@@ -67,6 +67,7 @@ testsuite objetos_sala_portal_real:
         parameter transicoes = [0, 2]
         $ persistent.texto_maior = maior
         $ _preferences.transitions = transicoes
+        advance until screen "choice"
         click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         assert eval rw_om_botao() is None

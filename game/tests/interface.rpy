@@ -52,6 +52,7 @@ testsuite interface:
 
     testcase nome_vazio_vira_alex:
         run Start()
+        advance until screen "choice"
         click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         click id "curriculo_genero_Feminino"
@@ -62,6 +63,7 @@ testsuite interface:
 
     testcase nome_sem_tags:
         run Start()
+        advance until screen "choice"
         click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         type "Ana [x]\\"

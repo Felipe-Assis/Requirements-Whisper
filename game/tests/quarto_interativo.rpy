@@ -17,6 +17,7 @@ testsuite quarto_interativo:
         pause until screen "say"
 
     testcase coleta_e_continua_abertura:
+        advance until screen "choice"
         click "Ver a manhã"
         advance until screen "choice"
         click "Desligar o despertador"
@@ -39,6 +40,7 @@ testsuite quarto_interativo:
         assert eval chosen_job is None or chosen_job == ""
 
     testcase alternativa_teclado_e_repeticao:
+        advance until screen "choice"
         click "Ver a manhã"
         advance until screen "choice"
         click "Desligar o despertador"
@@ -61,6 +63,7 @@ testsuite quarto_interativo:
         assert eval item_notebook and (game_hour, game_minute) == quarto_hora_antes
 
     testcase salvar_antes_de_pegar:
+        advance until screen "choice"
         click "Ver a manhã"
         advance until screen "choice"
         click "Desligar o despertador"
@@ -80,6 +83,7 @@ testsuite quarto_interativo:
         assert eval item_celular and not item_notebook
 
     testcase ilustracao_sobrando_sai_antes_de_pegar:
+        advance until screen "choice"
         click "Ver a manhã"
         advance until screen "choice"
         click "Desligar o despertador"

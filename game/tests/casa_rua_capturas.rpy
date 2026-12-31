@@ -33,6 +33,7 @@ testsuite casa_rua_capturas:
             persistent.vida_movimento, _preferences.text_cps, _preferences.transitions = renpy._ev_prefs
 
     testcase quarto:
+        advance until screen "choice"
         click "Ver a manhã"
         advance until screen "choice"
         click "Desligar o despertador"

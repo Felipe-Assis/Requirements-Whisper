@@ -26,6 +26,7 @@ testsuite inspecao_integracao:
             del renpy._rw_integracao_prefs
 
     testcase objetos_do_quarto:
+        advance until screen "choice"
         click "Ver a manhã"
         advance until screen "choice"
         click "Desligar o despertador"

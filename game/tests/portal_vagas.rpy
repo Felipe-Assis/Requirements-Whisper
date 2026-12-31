@@ -148,6 +148,7 @@ testsuite portal_vagas:
         assert eval rw_curriculo_retorno == {"nome": "Alex", "genero": ""}
 
     testcase curriculo_sem_tratamento_segue_para_as_vagas:
+        advance until screen "choice"
         click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         click id "curriculo_continuar"
@@ -169,6 +170,7 @@ testsuite portal_vagas:
 
     testcase fluxo_real_cobra_o_avanco_uma_vez:
         parameter rota = ["saude", "startup", "corporativo"]
+        advance until screen "choice"
         click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         type "Ana"
@@ -220,6 +222,7 @@ testsuite portal_integracao:
     testcase convite_guia_trajeto_e_chegada_na_hora_prometida:
         parameter rota = ["saude", "startup", "corporativo"]
         $ IM_DIAG.telas[:] = []
+        advance until screen "choice"
         click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         click id "curriculo_genero_Outro"

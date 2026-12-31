@@ -103,6 +103,7 @@ testsuite interiores_piloto_capturas:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         run Start()
+        advance until screen "choice"
         click "Ver a manhã"
         advance until screen "choice"
         click "Desligar o despertador"

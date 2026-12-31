@@ -26,6 +26,7 @@ testsuite objetos_sala_modal_capturas:
     testcase partida_real:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
+        advance until screen "choice"
         click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         pause 0.4

@@ -37,6 +37,7 @@ testsuite traducao_abertura:
         assert eval rw_tl_orfaos() == []
 
     testcase caminho_novo_em_ingles_usa_o_id_da_fala_da_vaga_saude:
+        advance until screen "choice"
         click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         click id "curriculo_genero_Outro"

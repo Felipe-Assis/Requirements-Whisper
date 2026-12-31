@@ -29,6 +29,7 @@ testsuite quarto_progresso:
     testcase abertura_coleta_hover_sem_conquista:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
+        advance until screen "choice"
         click "Ver a manhã"
         advance until screen "choice"
         click "Desligar o despertador"

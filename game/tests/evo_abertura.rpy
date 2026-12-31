@@ -1,10 +1,20 @@
 # Abertura, pergunta do portal, papel da louça e as voltas deles (H16 e H17).
 # Capturas em RW_INSPECAO_DIR (rw_insp, inspecao.rpy).
 #
-# As outras suítes partem da segunda manhã, para não percorrer a primeira a cada caso.
+# As outras suítes partem da segunda manhã e de uma fala no quarto. O motor não guarda o ponto de quem
+# salta de dentro de um menu, e carregar depois de um Jump de teste voltaria para antes dele.
 init 900 python:
     if getattr(renpy.game.args, "command", None) == "test":
         persistent.abertura_vista = True
+        config.label_overrides["abertura_mar"] = "rw_ab_partida"
+
+label rw_ab_partida:
+    scene bg quarto_manha
+    show screen quarto_ambiente
+    $ rw_pausa_musica = False
+    $ set_time(7, 0)
+    "Partida de teste."
+    return
 
 label rw_ab_sub(alvo, *args):
     call expression alvo pass (*args)
@@ -45,6 +55,7 @@ testsuite evo_abertura:
             import renpy.test.testsettings as ts
             renpy._rw_ab = (persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps, _preferences.transitions, ts._test.timeout)
             ts._test.timeout = 30
+            config.label_overrides.pop("abertura_mar", None)
             renpy.set_physical_size((1920, 1080))
             rw_ab_prefs()
         if not screen "main_menu":
@@ -56,6 +67,7 @@ testsuite evo_abertura:
             import renpy.test.testsettings as ts
             persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps, _preferences.transitions, ts._test.timeout = renpy._rw_ab
             persistent.abertura_vista = True
+            config.label_overrides["abertura_mar"] = "rw_ab_partida"
 
     testcase primeira_partida:
         parameter (maior, anima) = [(False, True), (True, False)]
@@ -100,7 +112,8 @@ testsuite evo_abertura:
         screenshot rw_insp.cap("ab_07_celular", maior)
         click id "quarto_pegar"
         advance until screen "choice"
-        assert eval item_celular and rw_ab_presa()
+        assert eval item_celular and rw_ab_presa() and not geladeira_na_mao()
+        assert not screen "hud_avisos"
         if eval anima:
             pause 4.2
         pause 0.3
@@ -108,16 +121,19 @@ testsuite evo_abertura:
         click "Levantar a lista"
         pause until eval rw_ab_fala("Embaixo está a escala da louça")
         pause 0.6
+        assert eval geladeira_na_mao()
         screenshot rw_insp.cap("ab_09_escala", maior)
         click "Apontar o celular"
         pause until eval rw_ab_fala("Funciona. Só que")
         pause 0.6
+        assert not screen "hud_avisos"
         screenshot rw_insp.cap("ab_10_aplicativo", maior)
         advance until eval rw_ab_fala("Usei o restinho do pó")
         pause 1.8
         screenshot rw_insp.cap("ab_11_rafa", maior)
         advance until eval rw_ab_fala("Do lado fica a planilha")
         pause 0.6
+        assert eval not geladeira_na_mao()
         screenshot rw_insp.cap("ab_12_planilha", maior)
         advance until eval rw_ab_fala("(mensagem de voz)")
         pause 0.4

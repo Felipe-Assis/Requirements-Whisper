@@ -74,6 +74,7 @@ testsuite hud_modal_partida_real:
     testcase avisos_esperam_curriculo_portal_convite_e_guia:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
+        advance until screen "choice"
         click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         assert eval len(hud_fila.itens) >= 2
