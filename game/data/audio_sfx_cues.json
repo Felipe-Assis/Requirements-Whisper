@@ -195,7 +195,7 @@
     "sfx": "camera_shutter",
     "volume": 0.34,
     "reason": "Fotografias presentes; espera a pessoa passar e não dispara quando ela entra no fundo.",
-    "source": "game/story/favores/09_foto_joice.rpy:102"
+    "source": "game/story/favores/09_foto_joice.rpy:99"
   },
   {
     "character": null,

@@ -5,6 +5,7 @@
 Cada ramo de menu ou de if parte da cena de antes dele. Quem chega por jump ou por rótulo local pode encontrar a
 pessoa já em cena: nesse caso, quem apareceu antes no arquivo conta como presente. Não segue `call`.
 Quem vem correndo para a foto (foto_vem) ou entra no quadro da ligação já tem movimento próprio.
+O retrato_remoto é invisível: a pessoa está do outro lado do telefone, fora da cena.
 """
 
 import re
@@ -55,7 +56,8 @@ def estalos(texto, alvos=()):
                 cena = set(topo[1])
                 break
             pilha.pop()
-            cena = topo[1] | topo[2]
+            # De um menu, ou de um if com else, só se sai por um dos ramos.
+            cena = topo[2] if topo[3] else topo[1] | topo[2]
         if s.startswith(("label ", "init", "screen ", "transform ")):
             nome = s[6:].split("(")[0].rstrip(":")
             cena = set(vistos) if recuo or "." in nome or nome in alvos else set()
@@ -65,7 +67,9 @@ def estalos(texto, alvos=()):
             if s.startswith("menu") and lote:
                 fecha()
             if not (pilha and pilha[-1][0] == recuo):
-                pilha.append([recuo, set(cena), set()])
+                pilha.append([recuo, set(cena), set(), False])
+            if s.startswith(("menu", "else")) or '"' in s.split(" if ")[0] and not re.match(r"(if|elif|while|for)\b", s):
+                pilha[-1][3] = True
         elif s.startswith("scene ") or re.match(r"(jump|return)\b", s):
             cena = set()
             lote.clear()
@@ -76,7 +80,7 @@ def estalos(texto, alvos=()):
                 if (m[1] == "show") != (pessoa in cena):
                     lote.append((n + 1, "entra" if m[1] == "show" else "sai", pessoa))
                 (cena.add if m[1] == "show" else cena.discard)(pessoa)
-            elif PESSOA.match(pessoa):
+            elif PESSOA.match(pessoa) and "retrato_remoto" not in s:
                 cena.add(pessoa)
             if re.search(r" with (?!None)\w", s):
                 lote.clear()

@@ -13,7 +13,7 @@ PROPRIAS = {
     "surge_g1": "a Joice chega; se já estava em cena, troca de pose de uma vez",
 }
 # Cenas que outra frente está mudando agora. A lista some quando elas entrarem na junta.
-ESPERA = {"22_um_convite", "momentos_curtos", "ligacoes", "vo", "joice_tintas", "encontros_semana7", "18_conta_sopa", "rede"}
+ESPERA = {"22_um_convite", "momentos_curtos", "joice_tintas", "rede"}
 WITH = re.compile(r"(?:^\s*|\s)with ([^#:]+?)\s*$")
 FALA = re.compile(r'(\w+ )*"')
 

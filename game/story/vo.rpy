@@ -107,7 +107,7 @@ label ligacao_vo_s3:
     $ contato_vo = True
     $ cam25_corta()
     scene bg quarto_manha
-    with dissolve
+    with fade
     if "vo_s3" in ligacoes_mudaram:
         $ cena_dia("segunda")
         "{i}Segunda de manhã, antes de você sair. O celular vibra em cima da cama.{/i}"
@@ -123,7 +123,7 @@ label ligacao_vo_s3:
         "{i}O celular para. A chamada perdida fica na lista, e dá para ligar de volta.{/i}"
     $ cam25_sai(0)
     scene black
-    with dissolve
+    with fade
     return
 
 # Pelo Papo ou por Recentes, até o fim da semana 4. A cena de trás escurece e volta igual.
