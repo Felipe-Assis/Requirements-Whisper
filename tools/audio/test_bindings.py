@@ -9,6 +9,7 @@ from build_bindings import build_bindings
 from build_jobs import build
 from install_game import install, remap_bindings
 from tools.test_audio_music_direction import rules
+from tools.test_world_routine import load_init
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,6 +58,7 @@ class BindingTests(unittest.TestCase):
 
     def test_dynamic_backgrounds_resolve_audio_without_image_attributes(self):
         runtime = rules()
+        load_init('game/logic/state_time.rpy', runtime)
         runtime['renpy'] = SimpleNamespace(get_attributes=lambda *args, **kwargs: (),
                                           showing=lambda *args, **kwargs: True)
         for place in ('biblioteca', 'laboratorio', 'saude_recepcao', 'saude_atendimento', 'praia_areia'):

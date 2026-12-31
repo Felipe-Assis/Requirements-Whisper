@@ -25,7 +25,7 @@ init python:
         store.game_minute = total % 60
 
     # A história se passa em janeiro e fevereiro, no Rio: escurece perto das 19h.
-    # Nas cenas com hora marcada, o fundo de noite entra a partir das 19h05.
+    # Nas cenas com hora marcada, o fundo de noite entra a partir das 19h.
     def time_period(hour=None):
         h = store.game_hour if hour is None else hour
         if h < 6 or h >= 19:
