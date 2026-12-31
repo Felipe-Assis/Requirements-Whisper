@@ -445,6 +445,7 @@ label st_18_lancamento:
         with dissolve
 
     call st_18_foto from _jc_st_18_foto
+    call st_bastao_papel from _st18_bastao_papel
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
     $ set_time(22, 0)
