@@ -779,3 +779,7 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 
 - **"usar exclamacoes e interrogacoes extras para enfatizar na hora de gerar os audios. alem das tags de expressoes, etc. documente par amanter consistencia ao longo da geracao."** Virou regra em `docs/vozes/diretrizes-higgs.md` (regras 4 e 7 a 13).
 - **Maya1:** quer testar como gerador, "mas provavelmente vai ficar para uma versao 3 do jogo". Esta versão segue no Higgs. Prova curta em andamento, só para estudo.
+
+### Cabelo da Nina na partida (31/12, 12h38)
+
+- "Sobre as roupas da nina, faz sentido prender o cabelo para jogar a partida?" Sim. No campeonato, a Nina joga com o cabelo crespo preso num puff alto, com faixa verde do Trilhos. No vestido, no passeio e no cineclube, continua solto. Pedido em `pedidos/nina-cabelo.md`.
