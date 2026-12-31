@@ -745,3 +745,32 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Ok, monte um documento final com tudo q eu preciso aprovar antes de voce continuar ate o final
 
 **31/12.** Está em [para-aprovar-3.html](para-aprovar-3.html), com nove respostas: falas e vozes da Yasmin e do Samuel, revisitas, vozes dos adultos, vozes no navegador, publicação, aviso dos telefones (P14), decisões tomadas na ausência e duas pastas no C:. Aguardando a resposta. A voz desligada por padrão ficou fora da lista porque já está decidida (R4, G10 e T03).
+
+## Respostas ao para-aprovar-3.html, 31/12/2026
+
+> 1. As falas novas da Yasmin e do Samuel: Quero mudar
+> 2. As vozes das duas crianças: Yasmin B, Samuel sem voto
+> 3. As crianças aprendem quando você volta: Aprovo as voltas
+> 4. As vozes dos adultos em cena: Quero ajustar antes
+> 5. Quanta voz vai para o navegador: As três cenas inteiras
+> 6. Publicação: Pode publicar no itch.io assim que passar
+> 7. O aviso sobre os telefones, na Startup: Compare com a ANPD e siga
+> 8. O que decidi por você: Está tudo bem
+> 9. Duas pastas criadas por engano no disco C: Pode apagar
+>
+> Observações: Eu gostei da voz A e B da Yasmin. Achei a primeira em q vc apresenta as falas um pouco aguda de mais e a B um pouco melhor porem menos expressiva.
+>
+> A voz do samuca ficou meio abafada na demonstração, então eu gostei mais da voz C.
+>
+> Sobre os adultos, os timbres estão bon mas parece que o nível de expressão regrediu? A gente não já tinha feitos ajustes anteriormente? Algumas vozes, como a da Bia parecem robotizadas. Logo ela q tinha uma fala muito boa, algo do tipo "Égua! (...) ". O q aconteceu para dar essa diferença? Entenda q talvez no gerador de voz, o excesso de vírgula acabe prejudicando a fluidez. então o q vai para o gerador de voz talvez tenha q ser diferente da fala original q é exibida. Outra coisa são as tags de expressão, destacar bem as interrogações e exclamações. Em particular, exclamações e interrogações ajudam quem está jogando a entender a intenção. Veja as documentações, tags de expressões, interjeições, entonações, pausas reduzidas (ou ajustadas) para ficar mais fluido e prossiga.
+> De resto está ok.
+
+**Fixado.**
+- **Yasmin:** voz B (`yasmin-1-2`), com mais expressão. **Samuel:** voz C (`samuel-0-4`), sem som abafado.
+- **Falas das crianças:** o conteúdo está ok. Mudam a entonação e a pontuação. As voltas ao largo estão aprovadas.
+- **Vozes dos adultos:** timbres aprovados. A gravação parou até a expressão voltar ao nível das amostras aprovadas.
+- **O texto enviado ao gerador pode ser diferente do texto da tela.** Menos vírgulas, interjeição solta com `!` e pausas curtas.
+- **Na tela, `!` e `?` mostram a intenção de quem fala.** Não tirar para parecer sóbrio.
+- **Navegador:** as três cenas inteiras têm voz. **Aviso P14:** comparar com a ANPD e seguir.
+- **Publicação no itch.io autorizada** assim que a versão passar em todas as conferências.
+- As duas pastas no C: podem ser apagadas.
