@@ -73,5 +73,5 @@ label convivencia_dora_padaria:
             show favor_dora alternativo_reacao
             favor_dora "Já tem um na bolsa. Tá, tem três. É pra dividir! Só não decidi com quem."
     $ g2_passeio_camera("dora_padaria", 2)
-    favor_dora "Tchau! Se perguntarem, eu saí daqui faz tempo."
+    favor_dora "Tchau! Depois a gente conversa direito."
     return

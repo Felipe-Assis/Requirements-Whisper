@@ -20,7 +20,7 @@ label gente_parada(cid):
 
 # Depois da conversa: o recado que a pessoa tem a ver, o convite para o jogo e, nos encontros antigos, a opinião.
 label gente_assuntos(cid, opiniao=True, retomada=False):
-    $ renpy.dynamic("ga_recado", "ga_opiniao", "ga_texto", "ga_nome")
+    $ renpy.dynamic("ga_recado", "ga_opiniao", "ga_texto", "ga_nome", "ga_torcida")
     $ ga_recado = gente_recado(cid)
     if gente_lembra_do_jogo(cid):
         call gente_recado_jogo from _gente_assuntos_jogo
@@ -35,10 +35,15 @@ label gente_assuntos(cid, opiniao=True, retomada=False):
     if ga_recado:
         call expression ga_recado from _gente_assuntos_recado
     if gente_pode_convidar(cid):
+        $ ga_torcida = cid == "joice" and len(gente_em_campo()) >= GENTE_VAGAS
         menu (tipo="conversa"):
-            "Convidar para jogar pelo Trilhos no sábado":
+            "Chamar pra torcer com a gente" if ga_torcida:
+                call gente_convite(cid) from _gente_assuntos_torcida
+            "Chamar pro jogo do sábado da semana que vem" if not ga_torcida and im_semana_atual == 5:
+                call gente_convite(cid) from _gente_assuntos_convite_antes
+            "Chamar pro jogo deste sábado" if not ga_torcida and im_semana_atual != 5:
                 call gente_convite(cid) from _gente_assuntos_convite
-            "Deixar o jogo para outra conversa":
+            "Não vou chamar agora":
                 pass
     $ ga_opiniao = gente_opiniao(cid) if opiniao else None
     if ga_opiniao:
@@ -90,7 +95,7 @@ label convivencia_ivo_amendoeira:
         "Agora dá para procurar depois":
             saude_npc_ivo "Dá. Mas acho que eu vou continuar chamando de sombra boa. Já peguei amizade."
     $ g2_passeio_camera("ivo_amendoeira", 2)
-    saude_npc_ivo "Senta um pouquinho. Hoje o banco tá vazio, e isso não é todo dia."
+    saude_npc_ivo "Senta um pouquinho. Hoje o banco tá vazio."
     return
 
 
@@ -104,7 +109,7 @@ label gente_opiniao_ivo:
             saude_npc_ivo "Pode levar pro seu pessoal. Só não precisa dizer o nome."
         "Sinto muito pelo seu irmão":
             show expression npc_sprite("saude_npc_ivo", "neutral") as saude_npc_ivo
-            saude_npc_ivo "Obrigado. Ele ia gostar desse banco. Ia ocupar o banco inteiro, aliás."
+            saude_npc_ivo "Obrigado. Ele ia gostar desse banco."
     return
 
 
@@ -139,6 +144,11 @@ label gente_opiniao_italo:
     "{i}Você mostra a tela do GranaGo no celular, com gastos inventados. Ele aproxima o rosto.{/i}"
     st_npc_italo "“Total do mês”. Tá, mas é o que eu gastei ou o que sobrou? Porque, dependendo, eu fico feliz ou fico sem almoço."
     st_npc_rayane "E no meu celular a palavra “total” nem cabe. Tá escrito “tota”."
+    menu (tipo="conversa"):
+        "É o que você gastou":
+            st_npc_italo "Então escreve “gastou”. Eu olho isso na fila, com pressa."
+        "Qual dos dois você queria ver?":
+            st_npc_italo "O que sobrou. É o que eu procuro antes de pegar a bandeja."
     return
 
 
@@ -150,7 +160,7 @@ label convivencia_joana_sessao:
     if _return == "passou":
         return "passou"
     show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana
-    st_npc_joana "Hoje uma voz conta no fone o que passa na tela, nos pedaços em que ninguém fala. Cheguei cedo pra testar. Da última vez me deram um fone sem pilha e um sorriso."
+    st_npc_joana "Vim testar o fone. Da última vez me deram um sem pilha e um sorriso."
     $ g2_passeio_camera("joana_sessao", 1)
     menu (tipo="conversa"):
         "Posso assistir com você?":
@@ -169,19 +179,19 @@ label gente_joana_na_sala:
     hide st_npc_joana
     scene bg favor_cine_sala_escura
     with g3_passagem
-    "{i}A luz apaga. Ela põe um lado do fone e oferece o outro para você. No meio de um silêncio, a voz diz: “Uma mulher atravessa a cozinha com uma chave na mão.”{/i}"
+    "{i}A luz apaga para um trechinho de teste. Ela te empresta um lado do fone. No meio de um silêncio, a voz diz: “Uma mulher atravessa a cozinha com uma chave na mão.”{/i}"
     menu (tipo="conversa"):
         "Fechar os olhos e só ouvir":
             "{i}Você monta a cozinha inteira na cabeça e só abre os olhos quando a música sobe.{/i}"
             st_npc_joana "De que cor era a sua cozinha? A minha era azul. Ninguém falou cor nenhuma."
         "Comparar a voz com a imagem":
-            "{i}A voz fala da chave. Na parede da cozinha tem um relógio parado, e dele ninguém fala. Na saída, você conta.{/i}"
+            "{i}A voz fala da chave. Na parede da cozinha tem um relógio parado, e dele ninguém fala. Quando o trecho acaba, você conta.{/i}"
             st_npc_joana "Tinha um relógio parado? E não me falaram? Deixa comigo, tem uma caixinha de sugestões na porta."
     $ im_mostrar_local({"poi": "favor_cine_foyer"})
     show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana at g2_passeio_lugar("joana_sessao")
     with g3_passagem
     $ g2_passeio_camera("joana_sessao", 0)
-    st_npc_joana "Semana que vem tem outra. Eu venho de qualquer jeito, mas com alguém pra discutir na saída é melhor."
+    st_npc_joana "Agora vou pegar meu lugar. Se ficar, me espera na saída?"
     return
 
 
@@ -190,17 +200,17 @@ label convivencia_joana_livro:
     call gente_parada("st_npc_joana") from _gente_joana_livro
     if _return == "passou":
         return "passou"
-    st_npc_joana "Li aquele que você me indicou. Gostei do começo, briguei com o meio e fiquei com saudade no fim."
+    st_npc_joana "Lembra aquele livro que eu tava lendo aqui? O moço ainda não pediu desculpa."
     $ g2_passeio_camera("joana_livro", 1)
     menu (tipo="conversa"):
-        "Brigou por quê?":
+        "Ainda?":
             show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana
-            st_npc_joana "Porque o moço demora oitenta páginas pra pedir desculpa. Eu, no lugar dela, já tinha mudado de cidade."
-        "Quer outro?":
+            st_npc_joana "Já faz oitenta páginas! Eu, no lugar dela, tinha mudado de cidade."
+        "Quer uma indicação pra depois?":
             show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana
-            st_npc_joana "Quero. Mas agora me indica um de que você não gostou. Tô curiosa."
+            st_npc_joana "Quero. Mas me indica um de que você não gostou. Tô curiosa."
     $ g2_passeio_camera("joana_livro", 2)
-    st_npc_joana "Agora me dá licença, que faltam duas páginas pra ele se explicar de novo."
+    st_npc_joana "Agora me dá licença, que faltam duas páginas."
     return
 
 
@@ -208,6 +218,11 @@ label gente_opiniao_joana:
     "{i}Você manda a imagem do aviso do campeonato. Ela põe o celular no ouvido e espera.{/i}"
     show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana
     st_npc_joana "O leitor leu “imagem”. Só isso. O jogo é na imagem? Se tem hora e lugar, escreve a hora e o lugar."
+    menu (tipo="conversa"):
+        "Vou mandar o horário por escrito":
+            st_npc_joana "E o lugar, hein? Ainda não aprendi a adivinhar o bairro."
+        "Posso te ligar pra contar?":
+            st_npc_joana "Pode. E quem mais recebeu só a foto?"
     return
 
 
@@ -223,16 +238,16 @@ label convivencia_sergio_moldura:
     if _return == "passou":
         return "passou"
     $ favor_historia_pessoa("sergio", "retorno_positive", lugar=SERGIO_BALCAO)
-    favor_sergio "Essa aqui o dono queria que eu escondesse o conserto. Falei: moço, vinte anos inteira e um dia quebrada. O dia quebrada é a melhor história dela!"
+    favor_sergio "O moço quer que eu esconda a emenda. Vinte anos sem um arranhão. Justo agora que ela tem história!"
     $ g2_passeio_camera("sergio_moldura", 1)
     menu (tipo="conversa"):
-        "E ele aceitou?":
+        "E você vai esconder?":
             $ favor_historia_pessoa("sergio", "retorno_neutral", lugar=SERGIO_BALCAO)
-            favor_sergio "Aceitou nada, foi pensar. Mas deixou a moldura, e quem deixa já tá quase aceitando."
+            favor_sergio "Pedi pra ele pensar. Ele deixou a moldura aqui, e quem deixa já tá quase aceitando."
         "Eu deixava aparecer":
-            favor_sergio "Tá vendo? Você tem futuro nisso. Dinheiro eu já não garanto."
+            favor_sergio "Tá vendo? Eu também."
     $ g2_passeio_camera("sergio_moldura", 2)
-    favor_sergio "Se ele não vier até sexta, eu penduro aqui mesmo. Emenda pra frente."
+    favor_sergio "Se ele não vier até sexta, eu ligo."
     return
 
 
@@ -261,6 +276,14 @@ label convivencia_nina_titulo:
 label gente_opiniao_nina:
     $ gente_nina("reacao")
     favor_nina "Ah, não! Hoje eu vim de Nina, não vim de manequim. Segunda eu falo até do botão."
+    menu (tipo="conversa"):
+        "Então me indica um filme":
+            if "favor_cine" in plano_nome():
+                favor_nina "Hoje eu tô escolhendo pelo título. Vai por sua conta."
+            else:
+                favor_nina "Hoje eu não escolho nada. Vai por sua conta."
+        "Deixo pra segunda":
+            favor_nina "Depois do café, por favor."
     $ gente_nina("neutral")
     return
 
@@ -268,7 +291,7 @@ label gente_opiniao_nina:
 # ---------------- Seu Ademar e a altura do quadro ----------------
 
 label convivencia_ademar_quadro:
-    "{i}[NOME_FAVOR_ADEMAR] está de frente para a parede da padaria. Mede uma altura com a mão, na altura do olho, e balança a cabeça.{/i}"
+    "{i}Na padaria, [NOME_FAVOR_ADEMAR] encosta a mão na parede, na altura dos olhos. Balança a cabeça.{/i}"
     call gente_parada("favor_ademar") from _gente_ademar_quadro
     if _return == "passou":
         return "passou"
@@ -283,7 +306,7 @@ label convivencia_ademar_quadro:
             show favor_ademar alternativo_reacao
             favor_ademar "Bate, rapidinho. Eu já levanto pra ver."
     $ g2_passeio_camera("ademar_quadro", 2)
-    favor_ademar "Hoje eu só vim buscar pão. Minha filha contou os pregos lá de casa e disse que chega."
+    favor_ademar "Bom, deixa eu pegar meu pão. Minha filha tá esperando."
     return
 
 
@@ -291,6 +314,12 @@ label gente_opiniao_ademar:
     "{i}Você mostra o cartaz do campeonato no celular. Ele estica o braço para enxergar melhor.{/i}"
     show favor_ademar alternativo_explicando
     favor_ademar "Tá bonito. Agora, onde é? ... Ah, aqui embaixo. Se eu tive que procurar, o ônibus já passou."
+    menu (tipo="conversa"):
+        "Vou pedir para subirem o endereço":
+            favor_ademar "Pede. E põe o ponto de ônibus, que é por ele que eu chego."
+        "O senhor gosta de futebol?":
+            show favor_ademar alternativo_reacao
+            favor_ademar "Gosto de ver no cinema. Passava futebol antes do filme, com a bola enorme na tela."
     show favor_ademar alternativo_neutral
     return
 
@@ -305,13 +334,13 @@ label convivencia_nara_janela_1:
     $ g2_passeio_camera("nara_janela_1", 1)
     call gente_nara_pedido from _gente_nara_pedido_galeria
     $ g2_passeio_camera("nara_janela_1", 2)
-    favor_nara "Ó, me dá uma semana. E não fica reparando nela agora, senão você muda alguma coisa de lugar."
+    favor_nara "Agora não fica reparando nela, senão você muda alguma coisa de lugar."
     return
 
 
 label gente_nara_pedido:
     $ renpy.dynamic("gn_janela")
-    favor_nara "Tô fazendo o segundo zine. O primeiro só tinha janela daqui, e agora eu quero de outros lugares. Me dá uma? Uma que você viu essa semana."
+    favor_nara "Posso te pedir uma janela? É pro zine novo. Pode ser qualquer uma que você viu essa semana."
     menu (tipo="conversa"):
         "A do meu quarto, de noite":
             $ gn_janela = "quarto"
@@ -324,6 +353,17 @@ label gente_nara_pedido:
             favor_nara "Acesa e sem ninguém? Adorei. Não me fala o andar, deixa eu errar por minha conta."
     $ gente_nara = dict(gente_nara, janela=gn_janela)
     $ gente_marcar("nara_janela")
+    # Na semana 7 não sobra outro encontro para desempatar o horário.
+    if im_semana_atual == 7:
+        favor_nara "E já me diz a hora, que eu grampeio logo. Que horas são nessa janela?"
+        menu (tipo="conversa"):
+            "Logo que escurece":
+                $ gente_nara = dict(gente_nara, hora="cedo")
+                favor_nara "Então ainda tem um azul lá fora. Dá pra fazer!"
+            "Bem tarde, com o reflexo no vidro":
+                $ gente_nara = dict(gente_nara, hora="tarde")
+                favor_nara "A difícil, né? Tá bom. Eu treino o reflexo."
+        $ gente_marcar("nara_hora")
     return
 
 
@@ -366,7 +406,7 @@ label convivencia_nara_janela_2:
                 favor_nara "A difícil, né? Tá bom. Eu refaço esse reflexo até parar de parecer fantasma."
     $ gente_marcar("nara_hora")
     $ g2_passeio_camera("nara_janela_2", 2)
-    favor_nara "Semana oito eu grampeio. Se eu falar que só falta um desenho, não acredita."
+    favor_nara "Daqui a pouco eu tô grampeando. Se eu disser que só falta um desenho, não acredita."
     hide favor_iara
     return
 
@@ -380,6 +420,8 @@ label convivencia_nara_janela_3:
     if _return == "passou":
         return "passou"
     $ favor_historia_pessoa("nara", "retorno_positive", lugar=g2_passeio_lugar("nara_janela_3"))
+    if not gente_nara.get("hora"):
+        favor_nara "Você não apareceu pra desempatar. Acabei ficando com a do comecinho da noite. Quer ver?"
     favor_nara "Saiu! Grampeei torto, mas saiu. A sua janela tá na página do meio. Olha com calma, porque eu devo ter errado alguma coisa."
     $ g2_passeio_camera("nara_janela_3", 1)
     if gente_nara.get("hora") == "tarde":
@@ -417,13 +459,18 @@ label convivencia_nara_janela_3:
     if gente_viveu("varal_chuva", "preparar"):
         favor_nara "Esse com o clipe é da Iara. Ela já veio buscar um, e agora quer outro pra mãe."
     else:
-        favor_nara "Vou deixar uns aqui na galeria. Se sumir algum, eu vou ficar tão feliz que nem procuro."
+        favor_nara "Vou deixar uns aqui na galeria, pra quem quiser levar."
     return
 
 
 label gente_opiniao_nara:
-    "{i}Você faz num guardanapo uma tela qualquer, com um desenho grande e um botão pequeno.{/i}"
+    "{i}Você abre no celular uma tela com uma ilustração grande e um botão pequeno.{/i}"
     favor_nara "Meu olho foi direto no desenho e demorou pra achar o botão. Eu tirava o desenho. E olha que eu adoro desenho!"
+    menu (tipo="conversa"):
+        "E se o botão crescer?":
+            favor_nara "Aí pode ficar. Não precisa ser do tamanho da página, só não pode sumir."
+        "Você tiraria mesmo o desenho?":
+            favor_nara "Dessa tela, sim. Me dá ele que eu acho outro lugar."
     return
 
 
@@ -459,7 +506,7 @@ label convivencia_academia_turma:
         "Fico olhando daqui da porta":
             favor_malu "Fica à vontade. Tem gente na turma que começou assim mesmo, do lado de fora."
     $ g2_passeio_camera("academia_turma", 2)
-    favor_malu "Vou entrar. Se você ouvir alguém contando alto, sou eu. Se ouvir risada, é porque eu errei a conta."
+    favor_malu "Vou entrar. Se você ouvir alguém contando alto, sou eu."
     hide favor_guto
     hide st_npc_rayane
     return

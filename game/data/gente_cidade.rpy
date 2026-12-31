@@ -38,7 +38,7 @@ init 1 python:
 
     # Janelas que o jogador pode oferecer a Nara: (como ele diz, como ela escreve no zine).
     GENTE_JANELAS = {
-        "quarto": (_("A do meu quarto, de noite"), _("Janela de quem ainda está acordado")),
+        "quarto": (_("A do meu quarto, de noite"), _("Janela de quem perdeu o sono")),
         "onibus": (_("A do ônibus, na chuva"), _("Janela que anda")),
         "trabalho": (_("A do trabalho, quando todo mundo já foi"), _("Janela das oito da noite")),
     }

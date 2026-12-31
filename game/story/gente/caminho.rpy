@@ -143,7 +143,7 @@ label gente_caminho_dora(desl):
             "{i}Você quase corre para acompanhar.{/i}"
             favor_dora "Tudo é: acordei tarde. Contei! Tchau!"
         "Atrasada para quê?":
-            favor_dora "Pra tomar café com calma! Marquei comigo mesma às nove. Vê se pode! Tchau!"
+            favor_dora "Pra minha pausa! Separei dez minutos pra um café e já gastei oito. Tchau!"
     return
 
 

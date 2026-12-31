@@ -24,8 +24,8 @@ label gente_recado_receita_nair:
     show favor_nair alternativo_reacao
     favor_nair "Quarenta! E ele estragou dois só pra me contar? Traz esse menino aqui."
     menu (tipo="conversa"):
-        "Ele comeu até o que queimou":
-            favor_nair "Comeu? Então traz logo, que eu faço um direito pra ele."
+        "Ele disse que um virou tijolo":
+            favor_nair "Então traz logo, que eu faço um direito pra ele."
         "Eu trago na próxima feira":
             favor_nair "Traz com fome. Gente com pressa a feira já tem demais."
     $ gente_marcar("receita_nair")
@@ -84,6 +84,7 @@ label gente_recado_zine_sergio:
             favor_sergio "Torta desse jeito? ... Vou deixar, então. Mas só até alguém reclamar."
         "Quer que eu fale com a Nara?":
             favor_sergio "Fala. Mas diz que não é reclamação, é uma observação."
+            $ gente_marcar("zine_observacao")
     $ gente_marcar("zine_sergio")
     return
 
@@ -94,8 +95,10 @@ label gente_recado_zine_nara:
     menu (tipo="conversa"):
         "Continua torta":
             favor_nara "Ufa! Passei uma tarde inteira naquela cortina."
-        "Ele mandou uma observação":
+        "Ele mandou uma observação" if gente_visto("zine_observacao"):
             favor_nara "Observação? Vou levar um exemplar pra ele, com dedicatória pra cortina."
+        "Ele reconheceu pela cortina" if not gente_visto("zine_observacao"):
+            favor_nara "Então eu acertei! Vou levar um exemplar pra ele."
     $ gente_marcar("zine_nara")
     return
 
@@ -125,8 +128,8 @@ label gente_recado_recebido:
     copa_danilo "Peraí, ele também escreveu “recebi não é confirmado”? Manda um abraço pra esse cara!"
     menu (tipo="conversa"):
         "Eu mando":
-            copa_danilo "E fala que, se ele montar um time, eu confirmo na hora. Quer dizer, recebo na hora."
+            copa_danilo "E pergunta se ele aceita mais um. Pô, agora quem tá esperando vaga sou eu."
         "Ele também aprendeu no susto":
-            copa_danilo "É sempre assim, né? Um dia chega gente demais, e aí todo mundo aprende a escrever."
+            copa_danilo "Quantos apareceram lá? Aqui já tinha gente até com camisa feita."
     $ gente_marcar("recebido_danilo")
     return

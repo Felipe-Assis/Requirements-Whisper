@@ -37,7 +37,7 @@ label gente_convite(cid):
         favor_nina "Goleira? Serve! A semana inteira me olham sentar e levantar o braço. Sábado eu levanto o braço e ninguém anota."
         $ gente_convidar(cid)
     elif cid == "favor_malu":
-        favor_malu "Sábado eu tô livre. Mas eu aqueço antes. E quem rir vai aquecer junto."
+        favor_malu "Sábado eu tô livre! Mas eu aqueço antes, hein?"
         $ gente_convidar(cid)
     elif cid == "npc_roommate":
         npc_roommate "Jogar? Eu? Jogo! Só não me põe pra marcar ninguém rápido. Nem médio."
@@ -60,7 +60,7 @@ label gente_convite(cid):
         $ gente_convidar(cid)
     elif cid == "st_mobile":
         show st_mobile neutral at gente_lugar()
-        st_mobile "Pô, sábado eu já tenho partida. Online. Lá não chove."
+        st_mobile "Pô, sábado eu já tenho partida online. Fica pra próxima."
         hide st_mobile
         $ gente_marcar("convite_st_mobile")
         return
@@ -76,8 +76,8 @@ label gente_convite_joice:
     $ renpy.dynamic("gv_roupa")
     $ gv_roupa = "joice " + favor_joice_roupa() + "_"
     $ renpy.show(gv_roupa + "positive", at_list=[gente_lugar()])
-    joice "Sábado, no Aterro? Eu vou! Agora, jogar eu já não sei. Eu corro bem. Só que, quando a bola vem, eu fecho o olho."
     if len(gente_em_campo()) < GENTE_VAGAS:
+        joice "Sábado, no Aterro? Eu vou! Agora, jogar eu já não sei. Eu corro bem. Só que, quando a bola vem, eu fecho o olho."
         joice "Posso jogar assim mesmo, ou levar o caderno e gritar da beira. Qual você acha mais divertido?"
         menu (tipo="conversa"):
             "Joga! De olho fechado mesmo":
@@ -87,7 +87,7 @@ label gente_convite_joice:
                 $ gente_copa_mudar(joice="torce")
                 joice "Então eu vou desenhar todo mundo correndo. Avisa que perna eu desenho errado."
     else:
-        joice "E o time já tá cheio, né? Melhor ainda. Levo o caderno e grito da beira."
+        joice "Eu vou! Já chamou os três? Então levo o caderno e grito da beira."
         $ gente_copa_mudar(joice="torce")
     $ gente_convidar("joice")
     hide joice
@@ -105,7 +105,7 @@ label convivencia_sergio_placar:
     call gente_parada("favor_sergio") from _gente_sergio_placar
     if _return == "passou":
         return "passou"
-    favor_sergio "É o placar do campeonato. Quem pregou isso aqui tava com raiva. Deixa comigo até quinta. Mas a emenda vai ficar aparecendo, hein?"
+    favor_sergio "É o placar do campeonato. Quem pregou isso aqui tava com raiva. Dá pra aprontar antes do jogo. Mas a emenda vai ficar aparecendo, hein?"
     $ g2_passeio_camera("sergio_placar", 1)
     favor_sergio "Me dá uma mão? Um segura e o outro aparafusa. Eu aparafuso, que eu sou desconfiado."
     menu (tipo="conversa"):
@@ -123,7 +123,7 @@ label convivencia_sergio_placar:
         "E jogar, você joga?":
             favor_sergio "Jogar, não. Sábado é o dia em que mais entra gente aqui. Mas depois me conta se a emenda apareceu."
         "Ficou bonito":
-            favor_sergio "Ficou, né? E olha que é só um placar. Imagina se fosse uma cadeira."
+            favor_sergio "Ficou, né? Madeira boa ajuda."
     return
 
 
@@ -167,7 +167,7 @@ init 1 python:
 label gente_campeonato(semana):
     if not gente_jogo_agora(semana):
         return
-    $ renpy.dynamic("gj_hora", "gj_joga", "gj_n", "gj_i", "gj_quem", "gj_minutos", "gj_meio", "gj_desl", "gj_inicio", "gj_remarcado", "gj_quando")
+    $ renpy.dynamic("gj_hora", "gj_joga", "gj_n", "gj_i", "gj_quem", "gj_minutos", "gj_meio", "gj_desl", "gj_inicio", "gj_remarcado", "gj_quando", "gj_ordem")
     $ gj_hora = (game_hour, game_minute, show_clock)
     $ gj_inicio, gj_remarcado = gente_jogo_inicio()
     $ gj_quando = gente_hora_falada(gj_inicio)
@@ -206,7 +206,7 @@ label gente_campeonato(semana):
         copa_tomas "A manutenção ficou com as duas. A gente joga às quatro."
     if gente_elenco() < 5:
         copa_tomas "Agora são cinco! Meu primo veio. Disse que não podia e chegou antes de mim."
-    copa_danilo "Trilhos, [gj_n] nomes. Todo mundo adulto, ninguém em dois times. Confirmado! Confirmado mesmo, não só recebido."
+    copa_danilo "Trilhos, [gj_n] nomes. Todo mundo maior de idade, ninguém repetido. Aí, ó. Pode entrar!"
     copa_tomas "E a minha camisa verde ficou no varal, então eu vou de amarelo. Já avisei a organização. A organização sou eu."
     $ cam25_foco(0.26, 0.50, 1.22, t=2.4)
     if gente_copa.get("placar"):
@@ -224,9 +224,11 @@ label gente_campeonato(semana):
     $ cam25_sai(0)
 
     # 3. Quem você chamou, uma pessoa por vez.
+    # O aquecimento de Antônio é antes do apito, e o balanço de César só cabe no fim.
+    $ gj_ordem = sorted((c for c in gente_convidados() if c != "developer_test"), key=lambda c: c != "favor_malu")
     $ gj_i = 0
-    while gj_i < len(gente_convidados()):
-        $ gj_quem = gente_convidados()[gj_i]
+    while gj_i < len(gj_ordem):
+        $ gj_quem = gj_ordem[gj_i]
         # Os primos entram na mesma cena.
         if gj_quem != "st_npc_rayane":
             call gente_jogo_momento(gj_quem) from _gente_jogo_momento
@@ -234,6 +236,10 @@ label gente_campeonato(semana):
 
     # 4. O lance.
     call gente_jogo_lance(gj_joga) from _gente_jogo_lance
+    if "developer_test" in gente_convidados():
+        call gente_jogo_momento("developer_test") from _gente_jogo_momento_cesar
+    "{i}Aos vinte minutos, [NOME_COPA_DANILO] assobia com dois dedos.{/i}"
+    copa_renato "Fim de jogo! E agora, pelo amor de Deus, alguém me arruma uma água?"
 
     # 5. A despedida, com o mar.
     # Vinte minutos de jogo e uma hora de conversa na beira.
@@ -299,7 +305,7 @@ label gente_jogo_momento(quem):
             "{i}Antes do apito, [NOME_FAVOR_MALU] aquece o time inteiro. Dois jogadores das Amendoeiras entram na fila.{/i}"
             favor_malu "Joelho, gente! Pode vir, camisa vinho também tem joelho."
         elif quem == "npc_roommate":
-            "{i}[NOME_NPC_ROOMMATE] pede substituição aos seis minutos. O reserva foi comprar água de coco.{/i}"
+            "{i}Aos seis minutos, [NOME_NPC_ROOMMATE] pede para sair. Olha para o banco. Só tem o placar.{/i}"
             npc_roommate "Então eu fico! Mas eu fico parado. Parado também é posição."
         elif quem == "st_npc_italo":
             "{i}[NOME_ST_NPC_RAYANE] toca para o primo sem olhar. A bola passa por ele e sai de campo.{/i}"
@@ -307,7 +313,7 @@ label gente_jogo_momento(quem):
             $ gente_mostrar(quem, gente_uniforme(quem, "parado"))
             st_npc_italo "Eu achei que você tinha um plano!"
         elif quem == "developer_test":
-            "{i}[NOME_DEVELOPER_TEST] corre o jogo todo. Encosta na bola duas vezes e comemora as duas.{/i}"
+            "{i}[NOME_DEVELOPER_TEST] correu o jogo todo. Encostou na bola duas vezes e comemorou as duas.{/i}"
             $ gente_mostrar(quem, gente_uniforme(quem, "comemorando"))
             developer_test "Duas! Anota aí! Duas!"
         elif quem == "co_dev":
@@ -372,8 +378,6 @@ label gente_jogo_lance(joga):
                     "{i}Você devolve a bola e vai virar o cartão. Um aro solta e o outro prende. O cartão fica torto, e ninguém reclama.{/i}"
                     copa_renato "O placar entortou! Vale! Vale, gente!"
     $ cam25_sai(0)
-    "{i}Aos vinte minutos, [NOME_COPA_DANILO] assobia com dois dedos.{/i}"
-    copa_renato "Acabou! O resultado sai na página, que eu não vou discutir com placar!"
     return
 
 
@@ -406,7 +410,7 @@ label gente_recado_jogo:
     if cid == "favor_nina":
         favor_nina "Segunda me pediram pra levantar o braço, e eu levantei que nem goleira. O pior é que anotaram."
     elif cid == "favor_malu":
-        favor_malu "Três pessoas da turma já perguntaram quando tem outro jogo. A mais nova tem sessenta e dois."
+        favor_malu "Três pessoas da turma já perguntaram quando tem outro jogo."
     elif cid == "npc_roommate":
         npc_roommate "Minha perna ainda tá lá no Aterro. Hoje eu desci a ladeira de costas."
     elif cid == "st_npc_italo":
@@ -440,5 +444,5 @@ label gente_recado_jogo:
     elif cid == "copa_danilo":
         copa_danilo "Seu time deu trabalho, hein? Da próxima vez eu confiro o elenco duas vezes."
     elif cid == "copa_renato":
-        copa_renato "Fiquei sem voz até terça. Lá em casa agradeceram."
+        copa_renato "Fiquei sem voz até terça!"
     return

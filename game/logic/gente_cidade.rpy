@@ -26,7 +26,7 @@ init 1 python:
 
     def gente_janela_1():
         # "antes", e não "visto": a própria cena marca o pedido e ainda precisa ser registrada na agenda.
-        return not gente_antes("nara_janela") and gente_viveu("portfolio", "preparar")
+        return store.im_semana_atual in (5, 6, 7) and not gente_antes("nara_janela") and gente_viveu("portfolio", "preparar")
 
     def gente_janela_2():
         return gente_antes("nara_janela") and not gente_antes("nara_hora")
@@ -94,7 +94,7 @@ init 1 python:
             return "gente_recado_catalogo_medidas"
         if cid == "favor_sergio" and gente_zine_a_mostra() and not gente_visto("zine_sergio"):
             return "gente_recado_zine_sergio"
-        if cid == "favor_nara" and store.im_semana_atual >= 5 and gente_janela_1() and not gente_visto("nara_janela"):
+        if cid == "favor_nara" and gente_janela_1() and not gente_visto("nara_janela"):
             return "gente_nara_pedido"
         if cid == "favor_nara" and gente_visto("zine_sergio") and not gente_visto("zine_nara"):
             return "gente_recado_zine_nara"
