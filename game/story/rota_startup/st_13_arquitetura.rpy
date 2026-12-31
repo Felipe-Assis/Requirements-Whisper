@@ -58,12 +58,18 @@ label st_13_arquitetura:
         "{i}Você lembra do túnel, do lanche de R$ 7 e do total que subiu R$ 14 de uma vez.{/i}"
     else:
         "{i}Você lembra das anotações sobre o ônibus e o sinal que some no túnel.{/i}"
+    # O túnel, mostrado: o mesmo café com o sinal firme e com a resposta perdida na volta.
+    if not renpy.is_skipping():
+        st_mobile "Olha. Vou lançar o mesmo café nos dois celulares e cortar a rede só na volta."
+        call teste_animado("st_duplicado") from _st13_teste_animado
+        show st_techlead serious at st_lugar("vidro")
+        show st_mobile thinking at st_lugar("perto")
     # Bancada no notebook (st_fluxo_duplicado.rpy). Skip, autopiloto ou saída
     # sem ver o corte na volta seguem pela narração e pelo menu de sempre.
     $ renpy.dynamic("_st13_bancada")
     $ _st13_bancada = False
     if not renpy.is_skipping():
-        st_mobile "Deixa eu reproduzir aqui. Ou melhor, escolhe você onde o sinal cai."
+        st_mobile "Agora escolhe você onde o sinal cai."
         call st_fluxo_bancada("rastro") from _st13_fluxo_rastro
         $ _st13_bancada = (_return == "visto")
     if not _st13_bancada:
@@ -320,3 +326,23 @@ label st_13_negociacao:
     $ cam25_sai()
 
     return
+
+
+# C07 da semana 4: por que o café vira dois. Só mostra; a resposta é a pergunta que o Otávio faz em seguida.
+init 1 python:
+    _st_cafe = lambda id: {"id": id, "nome": _("Café · da esquina"), "valor": 500, "icone": "cafe"}
+    TESTES_ANIMADOS["st_duplicado"] = {
+        "rota": "startup", "titulo": _("Um café no túnel"), "lugar": _("Sala de reuniões"),
+        "sala": ("st_mobile", "st_techlead"), "app": "gastos",
+        "lados": (("firme", _("Sinal firme")), ("tunel", _("Sinal cai na volta"))),
+        "palpite": ("st_mobile", _("O pedido vai chegar nos dois. A resposta só volta em um. Quanto vai dar o total no túnel?"),
+            [_("R$ 0, o café se perde"), _("R$ 5, um café"), _("R$ 10, dois cafés")]),
+        "quadros": [
+            {"t": _("Antes do café"), "a": {"linhas": []}, "b": {"linhas": []}, "fala": ("st_mobile", _("Lista vazia nos dois. Vou lançar um café de cinco."))},
+            {"t": _("Lançar o café"), "a": {"linhas": [_st_cafe("CF-01")]}, "b": {"linhas": [_st_cafe("CF-01")]},
+                "ea": (True, _("Guardado e confirmado")), "eb": (None, _("Guardado, sem resposta")),
+                "fala": ("st_techlead", _("O servidor guardou os dois. Só que o da direita não ficou sabendo."))},
+            {"t": _("O app tenta de novo"), "b": {"linhas": [_st_cafe("CF-01"), _st_cafe("CF-02")]},
+                "ea": (True, _("Um café, R$ 5")), "eb": (False, _("Dois cafés, R$ 10")),
+                "fala": ("st_mobile", _("Pra ele, não chegou. Aí ele manda outra vez, e o servidor guarda outra vez."))}],
+    }
