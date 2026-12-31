@@ -141,9 +141,8 @@ init python:
         furos, vistos, cartoes = set(), set(), set()
 
         def linha_do_cartao(aberto):
+            store.rw_notebook_lugar["favor"] = favor_id if aberto else None
             renpy.show_screen("notebook_favores", NOTEBOOK_CORES["startup"], 28)
-            if aberto:
-                renpy.get_screen("notebook_favores").scope["aberto"] = favor_id
             linha = renpy.get_widget("notebook_favores", "favor_agora_" + favor_id)
             renpy.hide_screen("notebook_favores")
             return linha.text[0] if linha else ""

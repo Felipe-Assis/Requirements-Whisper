@@ -72,6 +72,15 @@ init python:
                     and (conversa_mensagens(cid) or store.chat_historicos.get(cid) or chat_roteiro_acessivel(cid))]
         return [cid for cid in store.rw_conversas if cid not in AMIGOS_DATA] + contatos
 
+    def notebook_agenda_ver(semana):
+        store.rw_notebook_lugar["agenda"] = (semana, agenda_semana_visivel())
+
+    def notebook_agenda_semana():
+        """A semana consultada, enquanto a história estiver na mesma semana; depois, a de agora."""
+        consultada, quando = store.rw_notebook_lugar.get("agenda", (None, None))
+        agora = agenda_semana_visivel()
+        return consultada if quando == agora else agora
+
     def notebook_papo_abrir(cid):
         # O mesmo caminho do celular: importa o histórico antigo e marca como lida.
         joice_pontos_acertar()
@@ -526,7 +535,7 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
 
 
 screen notebook_favores(cores, tam):
-    default aberto = None
+    $ aberto = rw_notebook_lugar.get("favor")
     $ cartoes = favores_painel_dados()
     $ jardim = favor_jardim_dados()
     use notebook_titulo(_("Favores"), _("Só o que alguém já contou para você."), cores, tam)
@@ -542,7 +551,7 @@ screen notebook_favores(cores, tam):
                 spacing 18
                 xsize 654
                 for favor in cartoes[coluna::2]:
-                    use notebook_favor(favor, favor["id"] == aberto, SetLocalVariable("aberto", None if favor["id"] == aberto else favor["id"]), cores, tam)
+                    use notebook_favor(favor, favor["id"] == aberto, SetDict(rw_notebook_lugar, "favor", None if favor["id"] == aberto else favor["id"]), cores, tam)
                 if jardim and coluna == len(cartoes) % 2:
                     frame:
                         background rw_placa("#ffffff", "#d3dade")
@@ -649,8 +658,8 @@ screen notebook_favor_aonde(favor, onde, devolver, convite, aberto, cores, tam):
 
 # As mesmas noites da tela agenda_semanal, na página do notebook.
 screen notebook_agenda(cores, estilo, tam):
-    default semana = agenda_semana_visivel()
     default historico = False
+    $ semana = notebook_agenda_semana()
     $ estado = agenda_estado_tela(semana)
     $ estilos = {"titulo": "caderno_titulo", "texto": "caderno_texto", "meta": "caderno_dica", "botao": estilo + "_botao"}
     hbox:
@@ -665,14 +674,14 @@ screen notebook_agenda(cores, estilo, tam):
                 id "notebook_agenda_anterior"
                 sensitive semana > 1
                 selected False
-                action [SetLocalVariable("semana", semana - 1), SetLocalVariable("historico", False)]
+                action [Function(notebook_agenda_ver, semana - 1), SetLocalVariable("historico", False)]
             textbutton _("Próxima"):
                 style (estilo + "_botao")
                 text_size (tam - 2)
                 id "notebook_agenda_proxima"
                 sensitive semana < 8
                 selected False
-                action [SetLocalVariable("semana", semana + 1), SetLocalVariable("historico", False)]
+                action [Function(notebook_agenda_ver, semana + 1), SetLocalVariable("historico", False)]
     text agenda_motivo_semana(semana) style "caderno_dica" size (tam - 4)
     viewport:
         style_prefix "caderno"

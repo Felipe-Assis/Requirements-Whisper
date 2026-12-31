@@ -679,6 +679,80 @@ testsuite evo_notebook:
         $ agenda_preparar_semana(2)
         assert eval next(n for n in range(1, 9) if agenda_noite_disponivel(n, "terca")) == rw_nb2_p
 
+    # Salvo e carregado com a página aberta, e reaberto depois.
+    testcase agenda_reabre_na_semana_consultada:
+        $ im_semana_atual = 0
+        $ agenda_preparar_semana(3)
+        $ rw_notebook_lugar.update(aba="agenda")
+        $ renpy.retain_after_load()
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_agenda_proxima"
+        pause 0.3
+        assert eval "Agenda · semana 4" in rw_nb2.textos()
+        run FileSave("evo-agenda", slot=True, confirm=False)
+        pause 0.3
+        $ rw_notebook_lugar.clear()
+        # Carregar volta à fala e fecha o notebook; a página fica guardada.
+        run FileLoad("evo-agenda", slot=True, confirm=False)
+        pause until screen "say"
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.3
+        assert eval "Agenda · semana 4" in rw_nb2.textos()
+        click id "notebook_aba_mesa"
+        click id "notebook_agenda"
+        pause 0.3
+        assert eval "Agenda · semana 4" in rw_nb2.textos()
+        keysym "K_ESCAPE"
+        pause until not screen "notebook_registros"
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.2
+        assert eval "Agenda · semana 4" in rw_nb2.textos()
+        run Hide("notebook_registros")
+        # A história andou: a Agenda volta a abrir na semana de agora.
+        $ agenda_preparar_semana(5)
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.2
+        assert eval "Agenda · semana 5" in rw_nb2.textos()
+
+    testcase favor_reabre_aberto:
+        $ im_semana_atual = 0
+        $ agenda_preparar_semana(3)
+        $ favor_iniciar("mostra")
+        $ favor_iniciar("feira")
+        $ rw_notebook_lugar.update(aba="favores")
+        $ renpy.retain_after_load()
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_favor_feira"
+        pause 0.3
+        run FileSave("evo-favor", slot=True, confirm=False)
+        pause 0.3
+        $ rw_notebook_lugar.clear()
+        run FileLoad("evo-favor", slot=True, confirm=False)
+        pause until screen "say"
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.3
+        assert eval "Fechar as etapas" in rw_nb2.fala("notebook_favor_feira") and "Ver as etapas" in rw_nb2.fala("notebook_favor_mostra")
+        keysym "K_ESCAPE"
+        pause until not screen "notebook_registros"
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.2
+        assert eval "Fechar as etapas" in rw_nb2.fala("notebook_favor_feira")
+        # Fechado também fica fechado.
+        click id "notebook_favor_feira"
+        pause 0.2
+        run Hide("notebook_registros")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.2
+        assert eval "Ver as etapas" in rw_nb2.fala("notebook_favor_feira")
+
     testcase excecao_so_aparece_depois_de_encontrada:
         $ registrar("st_reg_criterio")
         $ registrar("st_reg_mvp")
