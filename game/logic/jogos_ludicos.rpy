@@ -150,10 +150,10 @@ init python:
         return None
 
     SHIU_FALAS = {
-        "cesar": ("cesar", _("Aqui? Meu joelho estala. Vou avisar para ele não estalar.")),
+        "cesar": ("cesar", _("Aqui? E se o meu joelho estalar bem na hora que ele entrar?")),
         "lucas": ("lucas", _("Se o {cesar} me olhar, eu rio. Já estou rindo e ele nem olhou.")),
-        "daiana": ("daiana", _("Esconder a Qualidade é fácil. Difícil é eu não anotar o que está errado.")),
-        "balao": ("daiana_pensa", _("Balão sobe. Atrás de mesa ele não some, ele acena.")),
+        "daiana": ("daiana", _("Eu me escondo aqui, mas se eu vir alguma coisa errada vou ter que me segurar pra não anotar. É o costume da Qualidade.")),
+        "balao": ("daiana_pensa", _("O balão vai subir. Se a gente botar atrás da mesa, vai ficar aparecendo lá em cima.")),
         "bolo": ("daiana_ri", _("Bolo no carrinho, bem baixinho. Ninguém respira perto da vela.")),
         "som": ("lucas", _("A caixa está ligada. Só não pode tocar antes da hora.")),
     }
@@ -184,7 +184,7 @@ init python:
             rw_audio_sfx("walk_wood" if k in SHIU_GENTE else "object_place")
             if shiu_rindo(e) and not ria:
                 rw_audio_sfx("group_laugh_soft")
-                diz("cesar", _("Para de me olhar. {lucas}. Para. Hihi."))
+                diz("cesar", _("Para de me olhar, {lucas}! Para, que eu já tô rindo!"))
             elif conferido:
                 diz("daiana", _("Mudou alguém de lugar? Então o que a gente conferiu já não vale. Olha de novo."))
             elif novo:

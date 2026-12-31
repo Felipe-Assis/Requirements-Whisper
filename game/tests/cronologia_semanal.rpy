@@ -106,18 +106,33 @@ testsuite cronologia_semanal:
         $ st_d17_exclusao = conta
         run Jump("st_18_lancamento")
         advance until screen "choice"
-        click id "choice_opcao_0"
+        click id "choice_opcao_2"
         if eval conta:
             advance until "Às 16h, a loja do Google aprova"
         else:
             advance until "Davi termina o ajuste no fim da tarde"
         assert eval not show_clock
-        advance until "Quarta, às 8h, chega ao resto"
+        advance until "antes do almoço de quarta"
         assert eval not show_clock
         advance until "Quarta-feira, meio-dia"
         assert eval show_clock and (game_hour, game_minute) == (12, 0) and renpy.showing("bg startup_coworking_tarde")
+        # O plantão, a frase de ajuda e o ponto de ônibus ficam antes da quinta.
+        advance until screen "choice"
+        click "Me conta passo a passo. Vou repetir aqui."
+        advance until screen "st_plantao_repetir"
+        click id "app_excluir_AL-18"
+        click id "app_cancelar"
+        click id "st_plantao_decidir"
+        advance until screen "choice"
+        click "Corrigir hoje e repetir os mesmos testes."
+        advance until screen "st_letra_monta"
+        click id "st_letra_mandar"
+        advance until screen "st_plantao_bia"
+        click id "st_plantao_devolver"
+        advance until screen "st_letra_bia"
+        click id "st_letra_ficar"
         advance until "Quinta-feira, 14h20"
-        assert eval (game_hour, game_minute) == (14, 20) and renpy.showing("bg transito_tarde")
+        assert eval (game_hour, game_minute) == (14, 20) and renpy.showing("bg onibus_tarde")
         assert eval im_dados(8)["inicio"] == (13, 30) and im_fim == (17, 0)
 
     testcase revisao_de_sexta:

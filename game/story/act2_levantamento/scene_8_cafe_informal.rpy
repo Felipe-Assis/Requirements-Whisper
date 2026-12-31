@@ -65,7 +65,7 @@ label scene_8_cafe_informal:
 
     $ advance_minutes(10)
     with dissolve
-    "{i}A conversa esquenta, misturando histórias engraçadas, confissões de bugs e dicas profissionais. O grupo se diverte e aprende junto.{/i}"
+    "{i}Um caso puxa outro. Entre uma risada e outra, vocês vão contando como descobriram os bugs e o que fizeram para corrigir cada um.{/i}" id scene_8_cafe_informal_b9f6cd68
 
     # Segunda rodada de diálogo - o grupo propõe perguntas ao jogador
     show developer_test cafe thinking at cafe_lugar
@@ -108,6 +108,6 @@ label scene_8_cafe_informal:
     scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ advance_minutes(7)
-    "{i}Com energia renovada pelo café e pela conversa, você volta ao trabalho com novas ideias e a certeza de que não está enfrentando essa jornada sem apoio.{/i}"
+    "{i}O café ajudou a acordar. Você volta à mesa com algumas ideias para testar e já sabe a quem pedir uma segunda opinião se alguma delas der errado.{/i}"
 
     return

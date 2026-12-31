@@ -231,19 +231,19 @@ init python:
         escolhas = favor_estado(favor_id).get("escolhas", {})
         if favor_id == "mostra":
             formato = {"mesa": _("o semicírculo em volta da mesa"), "seta": _("a seta grande"), "dupla": _("os dois lugares de fala")}.get(escolhas.get("formato"), _("a composição apresentada"))
-            return _("No mural da Maré, a lembrança conserva {formato} e os créditos do grupo. A devolução em outra sala continua sendo uma pergunta.").format(formato=formato)
+            return _("No mural da Maré dá para ver {formato} e os créditos do grupo. Ainda falta decidir se dá para fazer a devolução em outra sala.").format(formato=formato)
         if favor_id == "prova":
             return _("Helena conservou sua primeira resposta ao lado dos comentários. A optativa terminou sem substituir a avaliação do estágio.")
         if favor_id == "concurso_joice":
             if escolhas.get("modalidade") == "aberta":
                 return _("Joice guardou os dois desenhos e a ficha da mostra aberta, sem classificação de júri. A peça continua dela.")
-            return _("Joice guardou os comentários e a peça simplificada. Não houve prêmio; houve uma sequência de estudos que ela quis comemorar.")
+            return _("Joice guardou os comentários e a peça simplificada. Mesmo sem ganhar um prêmio, quis comemorar os estudos que fez até chegar àquela versão.")
         if favor_id == "feira":
             if escolhas.get("escolha") == "luminaria" and not escolhas.get("luminaria_devolvida"):
                 return _("A visita à feira terminou, mas a luminária continua sendo empréstimo de Nair. A entrega ainda está pendente.")
             if escolhas.get("luminaria_devolvida"):
                 return _("A luminária voltou à mesa de Nair. A lembrança do canto iluminado ficou com você.")
-            return _("A feira ficou lembrada pela escolha que você fez: uma troca combinada ou uma ideia que coube no papel. Olhar não trouxe o resto da mesa para casa.")
+            return _("Da feira você trouxe o que combinou na troca ou a ideia que anotou no papel. As outras peças que você parou para olhar ficaram lá na mesa da feira.")
         if favor_id == "jantar":
             if escolhas.get("panela") == "emprestada":
                 return _("A refeição aconteceu e Lia sentou com o grupo. A panela do colega ainda tem devolução pendente.")
@@ -257,7 +257,7 @@ init python:
             return _("O programa do cineclube conserva a duração e os créditos da sessão que vocês realmente fizeram.")
         if favor_id == "varal_chuva":
             if escolhas.get("composicao") == "segunda_etapa":
-                return _("O abrigo conservou a montagem possível daquele dia. A segunda etapa das três janelas não ganhou uma data inventada.")
+                return _("No abrigo, vocês montaram o que dava para mostrar naquele dia. Ainda não ficou marcada a segunda etapa da série das três janelas.")
             return _("O abrigo ficou com passagem livre e a composição combinada com as autoras. Iara continuou decidindo como mostrar suas janelas.")
         if favor_id == "campus_avesso":
             if escolhas.get("destino") == "descartado":
@@ -276,13 +276,13 @@ init python:
         if favor_id == "portfolio":
             return (_("Na galeria, a janela apresenta as histórias de Nara antes da seção de encomendas.") if escolhas.get("abertura") == "tema" else _("Na galeria, as duas impressões abrem a conversa sobre o processo de Nara. A primeira tentativa continua tendo lugar."))
         if favor_id == "catalogo":
-            return _("Sérgio atualizou a saída da luminária sozinho. O espaço vazio no balcão e o estado escrito contam a mesma história.")
+            return _("Sérgio atualizou o catálogo sozinho quando a luminária saiu. Quem consulta a página agora vê que a peça já não está no balcão.")
         if favor_id == "academia":
             if escolhas.get("visita"):
                 return _("Antônio reconhece sua visita ao grupo. O cartão só ganhou marca depois de você comparecer, se aceitou guardá-lo.")
             return _("Quadro e página da academia dizem que a chegada precisa de confirmação. Um pedido recebido continua diferente de uma vaga.")
         if favor_id == "voluntariado":
-            return _("Aline contou o que houve no sábado. O mural preserva a manhã realizada e o que ficou para combinar; ouvir o relato não criou uma presença sua na oficina.")
+            return _("Aline contou como foi o sábado. No mural dá para ver o que a turma fez de manhã e o que ficou para combinar. Você ouviu o relato, mas não participou da oficina.")
         if favor_id == "animais":
             return _("O cartaz de Jujuba conserva a pergunta ainda aberta. Pingo continua vivendo com Bento; a conversa não virou adoção nem prêmio.")
         if favor_id == "pagina_joice":

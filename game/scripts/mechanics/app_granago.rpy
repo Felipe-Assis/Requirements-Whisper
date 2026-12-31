@@ -47,6 +47,9 @@ init python:
         lados = lados_de(aparelho, dict(momentos)[momento])
         atual = next((l for l in lados if l["id"] == lado), lados[0])
         chave = "%s-%s-%s" % (rota, momento, atual["id"])
+        if atual["fase"].get("decidida"):
+            # O aparelho aberto antes do plantão recebe a versão que a decisão deixou no ar.
+            chave += "-" + atual["fase"]["decidida"]
         uso = rw_app_uso.get(chave) or atual["inicio"]
         if atual["id"] == "beta":
             # O gasto repetido pode chegar depois do primeiro toque. O beta não apaga nada.
@@ -55,6 +58,8 @@ init python:
                     lado=atual, fase=atual["fase"], chave=chave, uso=uso)
 
     def app_usar(vista, operar, *args):
+        # Uma cena da história pode trazer o próprio "operar" na vista e guardar o uso por conta dela.
+        operar = vista.get("operar", operar)
         uso = deepcopy(vista["uso"])
         if operar(uso, vista["fase"], *args):
             store.rw_app_uso = dict(rw_app_uso, **{vista["chave"]: uso})
@@ -122,9 +127,14 @@ init python:
         dicas = [_("Toque na lixeira de um almoço e cancele. Confira o total."),
                  _("Agora confirme e use Desfazer."),
                  _("Lance um café no túnel com dois toques em Salvar.")]
+        if fase["desde"] == 8 and "abrir" not in fase["acoes"]:
+            return [app_lado("com", _("1.0"), _("A 1.0, com o botão Excluir desligado"), "mundo", fase, app_st_inicio(fase),
+                             [_("Lance um café no túnel com dois toques em Salvar."),
+                              _("Procure como apagar um dos almoços."),
+                              _("Abra Minha conta, no alto da tela.")], escolha)]
         if fase["desde"] == 8:
             sem = rw_fase_produto("startup", semana, outro_lado=True)
-            return [app_lado("com", _("Com Excluir"),
+            lados = [app_lado("com", _("Com Excluir"),
                              __("{n} em cada 10, com a versão {v}").format(n=fase["percentual"] // 10, v=fase["versao"]),
                              "mundo", fase, app_st_inicio(fase),
                              dicas[:2] + [_("Abra Minha conta, no alto da tela.")], escolha),
@@ -133,6 +143,7 @@ init python:
                              [_("Lance um café no túnel com dois toques em Salvar."),
                               _("Procure como apagar um dos almoços."),
                               _("Abra Minha conta, no alto da tela.")], escolha)]
+            return lados if sem["percentual"] else lados[:1]
         lados = []
         for f in (fase, rw_fase_produto("startup", semana, outro_lado=True)):
             lados.append(app_lado(f["versao"], _("Versão A") if f["versao"] == "A" else _("Versão B"),
@@ -191,6 +202,14 @@ init python:
     def app_st_dinheiro(centavos):
         """O valor não quebra no meio da linha."""
         return st_gastos_dinheiro(centavos).replace(" ", "\u00a0")
+
+    def app_st_posicao(uso, linha):
+        """Para a voz: dois gastos iguais só se separam pela ordem em que aparecem."""
+        igual = lambda l: (app_st_nome(l)[0], l["valor"]) == (app_st_nome(linha)[0], linha["valor"])
+        iguais = [l["id"] for l in uso["linhas"] if igual(l)]
+        if len(iguais) < 2:
+            return ""
+        return __(", {n} de {total} iguais").format(n=iguais.index(linha["id"]) + 1, total=len(iguais))
 
     def app_st_nome(linha):
         """Os nomes da amostra trazem o detalhe depois do ponto. Sem ele, vale o código."""
@@ -540,7 +559,7 @@ screen app_st_gasto(linha, vista, tam, livre):
     # Na cópia de teste o detalhe já vem à vista. Nas outras, só ao tocar.
     $ mostra = aberto or vista["lado"]["icone"] == "frasco"
     frame:
-        style "miudo_linha"
+        style ("miudo_linha_atual" if aberto and apaga else "miudo_linha")
         padding (8, 6)
         vbox:
             hbox:
@@ -550,7 +569,7 @@ screen app_st_gasto(linha, vista, tam, livre):
                     id "app_gasto_" + linha["id"]
                     xsize (498 if apaga else 558)
                     sensitive livre
-                    alt "%s, %s" % (nome, app_st_dinheiro(linha["valor"]))
+                    alt "%s, %s%s" % (nome, app_st_dinheiro(linha["valor"]), app_st_posicao(vista["uso"], linha))
                     action app_toque(vista, app_st_operar, "item", linha["id"])
                     hbox:
                         spacing 12
@@ -572,7 +591,7 @@ screen app_st_gasto(linha, vista, tam, livre):
                         id "app_excluir_" + linha["id"]
                         yalign 0.5
                         sensitive livre
-                        alt __("Excluir {nome}, {valor}").format(nome=nome, valor=app_st_dinheiro(linha["valor"]))
+                        alt __("Excluir {nome}, {valor}").format(nome=nome, valor=app_st_dinheiro(linha["valor"])) + app_st_posicao(vista["uso"], linha)
                         action app_toque(vista, app_st_operar, "abrir", linha["id"])
                         add rw_icone("lixo", "#5b3bc4", 36)
             if aberto and not apaga:

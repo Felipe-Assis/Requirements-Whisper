@@ -16,7 +16,7 @@ label im_corporativo_abertura_1:
     co_mentora "Vamos por partes. No mapa você vê quem está em cada lugar, o que dá para fazer lá e quanto tempo leva."
     show co_mentora thinking at corp_pos(660, 0.68)
     co_mentora "Não vai caber tudo, então você escolhe o que fica de fora."
-    co_mentora "No mapa, a energia aparece ao lado do relógio. Ajudar e estudar cansam. Descansar recupera."
+    co_mentora "No mapa, a energia aparece ao lado do relógio. Quando você ajuda alguém ou estuda, ela diminui. Se descansar um pouco, você recupera."
     show co_mentora neutral at corp_pos(660, 0.68)
     co_mentora "E se você parar para ver alguém usando o sistema no dia a dia, pode sair de lá com uma pista. Ela vai servir numa conversa mais para a frente."
     co_mentora "Nada disso é obrigatório. O que você precisar aprender para o projeto a gente vê trabalhando."
@@ -105,7 +105,7 @@ label im_corporativo_s1_conversar_co_supervisora:
     with dissolve
     $ corp_foco(0.42, 1.12)
     "{i}Ao lado do painel de filas, uma mulher de headset no pescoço confere as barras na TV e anota alguma coisa num relatório impresso.{/i}"
-    co_supervisora "Você é da equipe do Compasso? Sou a [NOME_CO_SUPERVISORA], supervisora da central. Fala rápido, que a fila não espera."
+    co_supervisora "Você é da equipe do Compasso? Sou a [NOME_CO_SUPERVISORA], supervisora da central. Pode falar, mas tem que ser rapidinho que eu preciso voltar pra fila."
     $ cam25_sai(1.6)
     co_supervisora "Me avisaram que vem gente da TI conversar comigo na quarta."
     show co_supervisora thinking at corp_pos(790, 0.62)

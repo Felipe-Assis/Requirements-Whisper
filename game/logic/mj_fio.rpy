@@ -200,7 +200,7 @@ init python:
             return
         s["lugar"], s["tapa"], s["mao"] = "ok", {}, None
         mj_diz(s, _fio_f("doutora_2", "positive", __("Aqui a ficha pode ficar inteira. Eu leio a alergia, e quem é de fora não entra.")),
-               _fio_f("developer_coding", "neutral", __("Passaram os dois ao mesmo tempo. O que faltava era o lugar certo.")))
+               _fio_f("developer_coding", "neutral", __("Agora deu pra atender aos dois critérios de uma vez. Era só mudar pra onde a gente mandava a ficha.")))
         s["ecos"].append(__("Parte 1 pronta. Falta saber se o texto da IA está certo."))
 
     def fio_virar(s):
@@ -253,7 +253,7 @@ init python:
             if s["espera"]:
                 return (__("A doutora quer contar uma coisa. Melhor ouvir."), __("Aperte “Ouvir a doutora”."), fio_ouvir)
             if s["novo"]:
-                return (__("Na internet os dois critérios brigam. E se o problema for o lugar, e não a ficha?"),
+                return (__("Nesse serviço da internet ainda falta atender a um dos dois critérios. E se você tentar mandar a ficha para outro lugar?"),
                         __("Leve a ficha inteira para o ambiente do Instituto."), fio_levar, "ok")
             return (__("O nome é só uma das pistas. O que mais aponta para o seu Valdir?"),
                     __("Esconda o nome, a idade e o trabalho. Veja quantas pessoas continuam de pé."), _fio_esconder_tudo)

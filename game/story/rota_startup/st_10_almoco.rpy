@@ -100,8 +100,8 @@ label st_10_almoco:
                 "Como é um teste de usabilidade na prática?":
                     $ add_friendship_point("st_qualidade", 1)
                     show st_qualidade sentada at st_lugar("direita")
-                    st_qualidade "Primeiro você dá uma tarefa, tipo \"lança o almoço de hoje e apaga o que saiu errado\". Segundo, fica em silêncio, só olhando. Terceiro, anota onde a pessoa travou."
-                    st_qualidade "O mais difícil é o segundo. Dá uma vontade de apontar o botão! Mas, oxe, aí você estraga o teste."
+                    st_qualidade "Eu peço pra pessoa fazer uma coisa, tipo \"lança o almoço de hoje e apaga o que saiu errado\". Aí fico quietinha, só olhando, e vou anotando onde ela trava."
+                    st_qualidade "O difícil é ficar quieta. Dá uma vontade de apontar o botão! Mas, oxe, se eu fizer isso eu estrago o teste."
 
             if get_friendship_point("st_mentora") >= 4:
                 show st_mentora sentada at st_lugar("esquerda")
@@ -135,7 +135,7 @@ label st_10_almoco:
     st_qualidade "Tração, ele diz! E cadê a evidência de que alguém volta a usar o app depois da primeira semana?"
     st_techlead "Calma. Ele vai perguntar isso pra gente antes de o fundo perguntar pra ele. Dá tempo de ter a resposta."
     show st_qualidade sentada at st_lugar("esquerda")
-    st_qualidade "Primeiro a gente acerta o total, depois o pessoal volta a usar. Aí sim, o fundo."
+    st_qualidade "Vamos acertar esse total primeiro e ver se o pessoal volta a usar o app. Aí sim a gente tem o que mostrar pro fundo."
     $ cam25_foco(0.80, 0.36, 1.08, t=2.0)
     st_techlead "Essa ordem eu assino. Só não conta pra ele que eu concordei tão rápido."
     $ cam25_foco(0.60, 0.40, 1.12, t=2.0)

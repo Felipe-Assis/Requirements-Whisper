@@ -65,7 +65,7 @@ testsuite traducao_abertura:
         run Jump("rw_tl_vaga_legada")
         advance until screen "choice"
         click "3. Estágio"
-        advance until "Estabilidade, benefícios"
+        advance until "Você pensa nos benefícios"
         assert eval rw_tl_no_atual() == "scene_1_quarto_824b7f29" and rw_tl_tem_traducao("scene_1_quarto_824b7f29")
 
     testcase fallback_antigo_da_saude_nao_repete_o_id_do_caminho_novo:

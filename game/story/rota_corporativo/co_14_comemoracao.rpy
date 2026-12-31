@@ -37,7 +37,7 @@ label co_14_comemoracao:
         "Ajudar a [NOME_CO_MENTORA] com a vaquinha para uma caneca nova.":
             $ add_friendship_point("co_mentora", 1)
             $ co_contribuicao_festa = "vaquinha"
-            co_mentora "Vamos por partes: você passa nas mesas e eu desço para comprar. A loja do térreo grava nome em caneca."
+            co_mentora "Você consegue passar nas mesas para a vaquinha? Enquanto isso eu desço para comprar a caneca. Na loja do térreo eles gravam o nome."
             "{i}Em 40 minutos o andar inteiro contribui. A caneca nova é branca com uma faixa azul, igual à de 2008, só que sem lascas.{/i}"
         "Ajudar a [NOME_CO_QUALIDADE] a circular um cartão coletivo pela central.":
             $ add_friendship_point("co_qualidade", 1)
@@ -161,11 +161,11 @@ label co_14_comemoracao:
 
     $ corp_foco(0.40, 1.10, t=7.0, y=0.4, desfoque=0)
     "{i}Em casa, você deixa a mochila na cadeira e pensa na sala em silêncio depois do anúncio.{/i}"
-    $ conversa_entregar("grupo_corporativo", "co_s4_foto", "co_dev", __("deixei o celular em cima do armário com timer. olha a cara do Jorge kkk"), foto="images/cgs/c2.png")
-    $ conversa_entregar("grupo_corporativo", "co_s4_foto:2", "co_legado", __("Saí de olho aberto. Já é uma vitória."))
+    $ conversa_entregar("grupo_corporativo", "co_s4_foto", "co_dev", __("Deixei o celular em cima do armário com o timer ligado. Olhem a cara do Jorge!"), foto="images/cgs/c2.png")
+    $ conversa_entregar("grupo_corporativo", "co_s4_foto:2", "co_legado", __("Saí de olho aberto. Já é uma vitória."), audio="audio/voz/co_legado/papo_co_s4_foto_2.ogg")
     $ recados_entregar()
-    "{i}O SGC tem 16 anos de código, mas também tem 16 anos de gente. A greve de 2013, o servidor com nome de tia, o comentário de sexta à noite.{/i}"
-    "{i}Um sistema legado guarda as decisões de quem o manteve. Quando essas pessoas saem sem contar o porquê, a regra fica e o motivo some.{/i}"
+    "{i}Você pensa em quanta gente já passou pelo código do SGC nesses 16 anos. Na greve de 2013, no servidor com nome de tia, no comentário escrito numa sexta à noite.{/i}"
+    "{i}Depois de março, quem vai saber explicar por que fizeram as coisas daquele jeito? Só de ler as regras no código do SGC, nem sempre dá para descobrir.{/i}"
     $ cam25_sai()
     "Talvez valha mandar uma mensagem para alguém antes de dormir."
 

@@ -721,7 +721,7 @@ screen pagina_robo():
         use pagina_lado(_("Robô com limites"), _("Escolha as regras do robô que responde os clientes e teste. Ele precisa atender quem é cliente e não cair nos truques de Caio."),
                         [(bons == 5, __("Clientes atendidos: {n} de 5").format(n=bons)), (maus == 6, __("Truques barrados: {n} de 6").format(n=maus))],
                         e["pose"], e["fala"],
-                        ajuda=(_("Teste primeiro, para ver onde ele falha. Clique numa linha para ler a conversa. Regra solta deixa o truque passar; regra dura demais perde cliente.") if ajuda and not fim else None),
+                        ajuda=(_("Faça um teste primeiro. Clique numa linha para ler a conversa. Se a regra for muito vaga, o truque pode passar. Se for restritiva demais, o robô pode deixar um cliente sem resposta.") if ajuda and not fim else None),
                         fim=(_("O robô está pronto! Ele atende os clientes e não cai em nenhum dos seis truques.") if fim else None), pronto=fim):
             if fim:
                 use pagina_continuar(_("Ligar o robô"), tam)

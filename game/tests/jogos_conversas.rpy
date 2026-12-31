@@ -418,7 +418,7 @@ testsuite jogos_conversas:
 
     # O convite de Joice espera no Papo. Ler na hora: aceitar abre a rodada, e sair no meio não muda a conversa.
     testcase joice_frescobol_e_depois:
-        parameter caso = [("baixar", "Espero. A cola tb", 6), ("bora", "bola errada", 6), ("hoje_nao", "Ela responde menos", 4)]
+        parameter caso = [("baixar", "espero. A cola tb", 6), ("bora", "bola errada", 6), ("hoje_nao", "Já perdi a conta", 4)]
         $ rw_jgc_oid, rw_jgc_fala, rw_jgc_n = caso
         $ rw_jgc_base("saude", 7)
         $ disponivel_joice = False
