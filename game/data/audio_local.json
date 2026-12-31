@@ -2830,6 +2830,66 @@
       "ambience": "audio/local/ambience/republica_noite.ogg",
       "route_music": {},
       "layers": []
+    },
+    "bg gente_onibus": {
+      "music": "audio/local/music/onibus.ogg",
+      "ambience": "audio/local/ambience/onibus.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_metro": {
+      "music": "audio/local/music/metro.ogg",
+      "ambience": "audio/local/ambience/metro.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_padaria_tarde": {
+      "music": "audio/local/music/cafe.ogg",
+      "ambience": "audio/local/ambience/cafe.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_padaria_noite": {
+      "music": "audio/local/music/cafe.ogg",
+      "ambience": "audio/local/ambience/cafe.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_padaria_balcao": {
+      "music": "audio/local/music/cafe.ogg",
+      "ambience": "audio/local/ambience/cafe.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_padaria_mesa": {
+      "music": "audio/local/music/cafe.ogg",
+      "ambience": "audio/local/ambience/cafe.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_campo_chegada": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_campo_beira": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_campo_gol": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_campo_mar": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
     }
   },
   "legacy_sfx": {
