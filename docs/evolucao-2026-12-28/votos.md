@@ -651,3 +651,5 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Pode adicionar alguns encontros esporadicos nas transições do transporte, etc. veja como distribuir e o que faz sentido.
 
 **Situação:** aprovado, vira a missão J19. Os três pontos abertos ficam decididos pela coordenação: uniforme para quem joga, sim; roupas novas da Nina; e a distribuição dos encontros no transporte.
+
+**Roupas, 31/12:** "Pode ser a Nina com a calça azul, acho q ficou legal. Preciso escolher os uniformes? eu gostei do segundo". Fica o estudo 3 da Nina e o uniforme 2 do Trilhos: polo verde-escura com filetes de ouro e short branco.
