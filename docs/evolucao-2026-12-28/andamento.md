@@ -145,6 +145,6 @@ P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [deci
 **30/12, 23h35.** Estado das frentes:
 
 - **Ladeira:** aprovada pelo dono, com o Samuel de tranças e a vista "A curva". Direção plano a plano em [direcao.md](achados/implementacao/comunidade/direcao.md).
-- **Só o texto (T07):** mancha da mesa clara resolvida em `dd6a15c0`. Página `so-o-texto.html` aprovada pelo dono às 23h40. Revisão do Astra em curso.
+- **Só o texto (T07):** mancha da mesa clara resolvida em `dd6a15c0`. Página `so-o-texto.html` aprovada pelo dono às 23h40. Revisada pelo Astra e na main em `66b6fa64`.
 - **Mar (3G):** `6ce07e4f`, com 60 quadros por segundo também na inscrição. Último retoque na espuma. Revisão do Opus em curso sobre `414c5afd`.
 - **Movimento (1A):** `30f23624`, pausa nas leituras e letreiro na primeira visita. Astra relê. O mapa passa a dizer "Casa da Joice".
