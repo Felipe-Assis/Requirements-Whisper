@@ -215,7 +215,7 @@ init 999 python in rw_robo:
         assert corridas[-2][:2] == ("bento", "A5 A4 A3 A2 B2 C2 D2 E2"), corridas
         assert corridas[-1][:2] == ("ficha", "A3 B3 C3 D3 E3") and e["r"]["pingo"] == "de_pe", corridas
         assert [store.robo_casa(c) for c in e["tampas"]] == ["E3", "E3", "E2", "E2", "E3"], e["tampas"]
-        assert store.robo_tira_texto(e).endswith("Tampinhas no chão: 1 na casa E3, 2 na casa E3, 3 na casa E2, 4 na casa E2 e 5 na casa E3."), store.robo_tira_texto(e)
+        assert store.robo_tira_texto(e, e["r"]).endswith("Tampinhas no chão: 1 na casa E3, 2 na casa E3, 3 na casa E2, 4 na casa E2 e 5 na casa E3."), store.robo_tira_texto(e, e["r"])
         assert not ate("sala", {})[0]["tampas"]
         assert e["ok"] == ["birosca", "amarelinha", "outra", "vo"] or sorted(e["ok"]) == sorted(e["lista"])
         return True
@@ -338,6 +338,9 @@ init 999 python in rw_robo:
             for b, x2, y2, w2, h2 in caixas:
                 assert a == b or x + w <= x2 or x2 + w2 <= x or y + h <= y2 or y2 + h2 <= y, (a, b)
         return True
+
+    def tem_botao(wid):
+        return renpy.get_widget("robo_tela", wid) is not None
 
     def ouve(wid, trecho):
         lido = fala_alta(wid)
@@ -528,6 +531,27 @@ testsuite evo_robo:
         assert eval rw_robo.fala_alta("robo_peca").startswith("Casa B5")
         assert eval rw_robo.ouve("robo_ouve_tira", "A tira tem 5 cartões. 1: ANDA. 2: PEGA O POTE DE LÁPIS.")
         assert eval rw_robo.ouve("robo_lista_outra", "outra pessoa consegue. Falta.")
+        $ _preferences.self_voicing = False
+
+    # A leitura segue o quadro da tela: a tampinha só é dita depois que o robô chega, andando ou pulando o caminho.
+    testcase tampinha_na_voz:
+        parameter pula = [True, False]
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ _preferences.self_voicing = "debug"
+        run Call("rw_robo_jogo", "largo")
+        advance until screen "robo_tela" timeout 30
+        click id "robo_continua" until eval len(robo_estado["falas"]) == 1 timeout 10
+        click id "robo_volta"
+        pause until eval rw_robo.tem_botao("robo_faz_quis")
+        assert eval "Tampinhas" not in rw_robo.fala_alta("robo_ouve_tira")
+        click id "robo_faz_quis"
+        pause until eval robo_estado["tampas"] and rw_robo.tem_botao("robo_pula")
+        assert eval robo_estado["r"]["tampas"] == 1 and "Tampinhas" not in rw_robo.fala_alta("robo_ouve_tira")
+        if eval pula:
+            click id "robo_pula"
+        pause until eval rw_robo.tem_botao("robo_continua") timeout 10
+        assert eval rw_robo.ouve("robo_ouve_tira", "Tampinhas no chão: 1 na casa E3.")
         $ _preferences.self_voicing = False
 
     # Tira de nove cartões, só com dados: a coluna rola e o cartão da vez fica à vista.

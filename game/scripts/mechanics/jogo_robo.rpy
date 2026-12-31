@@ -109,9 +109,9 @@ init python:
         elif som:
             rw_audio_sfx(som)
 
-    def robo_tira_texto(e):
-        """A tira inteira por escrito, para a leitura em voz alta."""
-        tampas = e["tampas"][:e["r"]["tampas"]]
+    def robo_tira_texto(e, r):
+        """A tira inteira por escrito, para a leitura em voz alta. `r` é o quadro que está na tela."""
+        tampas = e["tampas"][:r["tampas"]]
         return __("A tira tem {n} cartões.").format(n=len(e["ordem"])) + " " + " ".join(
             "%d: %s." % (i + 1, robo_cartao_texto(e, i)[0]) for i in range(len(e["ordem"]))) + (
             " " + __("Tampinhas no chão: {lista}.").format(lista=jl_lista([__("{n} na casa {casa}").format(n=i + 1, casa=robo_casa(c)) for i, c in enumerate(tampas)])) if tampas else "")
@@ -427,7 +427,7 @@ screen robo_tela():
             background None
             hover_background pal_caixa("#00000000", "#ffe2a0", 5)
             id "robo_ouve_tira"
-            alt robo_tira_texto(e)
+            alt robo_tira_texto(e, r)
             action NullAction()
     if dica and parado and not isinstance(dica, tuple):
         frame:
