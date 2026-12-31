@@ -216,6 +216,30 @@ class MusicDirectionTests(unittest.TestCase):
                                              'scene_6_entrevista_stakeholders')
                 self.assertEqual(mix, (assets['music']['saude_escuta'], assets['ambience'][ambience], None))
 
+    def test_som_da_tela_nao_repete_ao_trocar_de_aba_ou_fase(self):
+        ns = rules()
+        store = SimpleNamespace(rw_audio_screens=None)
+        ns.update(store=store, rw_audio_ui=Mock(), rw_audio_allowed=lambda: True)
+        tela = ns["rw_audio_telas"]
+        tela([])
+        tela(["inventory"])
+        tela(["notebook"])
+        tela(["app_copa"])
+        tela(["notebook", "av_documento_tela"])
+        tela(["notebook"])
+        tela([])
+        store.cel_direto = False
+        tela(["celular_inicio"])
+        tela(["app_papo"])
+        tela(["chat_with_backend"])
+        tela([])
+        tela(["robo_tela"])
+        tela(["robo_fim"])
+        tela([])
+        self.assertEqual(ns["rw_audio_ui"].call_args_list, [
+            call("bag_open"), call("notebook_open"), call("document_open"), call("document_close"),
+            call("notebook_close"), call("ui_tab"), call("ui_back"), call("ui_tab"), call("ui_back")])
+
     def test_context_switches_keep_same_track_and_apply_gain(self):
         ns = rules()
         store = SimpleNamespace(rw_audio_context=None, rw_audio_label='st_16_codificacao',
@@ -225,7 +249,7 @@ class MusicDirectionTests(unittest.TestCase):
         renpy = Mock()
         renpy.get_attributes.return_value = ('startup_coworking_manha',)
         renpy.get_filename_line.return_value = ('game/story/rota_startup/st_16_codificacao.rpy', 30)
-        renpy.get_screen.return_value = None
+        renpy.get_showing_tags.return_value = set()
         renpy.music.get_playing.return_value = None
         ns.update(store=store, renpy=renpy, current_route=lambda: 'startup',
                   favor_historia_valor=lambda *args: None, rw_audio_allowed=lambda: True,
