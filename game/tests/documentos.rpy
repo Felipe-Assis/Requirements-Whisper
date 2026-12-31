@@ -215,6 +215,9 @@ testsuite documentos:
         $ planejamentos["st_plano"] = {"selecionados": [0, 1]}
         $ st_plano_cobertura = len(ST_PLANO_NECESSARIOS)
         run Jump("st_15_gestao.feedback_plano")
+        # Sem o requisito da semana 3, a Bia pergunta antes dos riscos.
+        advance until screen "choice"
+        click "Hoje não. Guarda o caso no notebook."
         advance until screen "choice"
         click "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade."
         advance until screen "av_documento_tela"
