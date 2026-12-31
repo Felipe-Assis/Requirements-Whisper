@@ -232,6 +232,7 @@ init python:
         documentos.extend(jc_documentos(rota))
         documentos.extend(favores_documentos(rota))
         documentos.extend(gente_documentos(rota))
+        documentos.extend(vaga_documentos(rota))
         if _notebook_recebimento(rota):
             documentos.extend(projeto_documentos(rota))
         return documentos

@@ -257,7 +257,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                 null width 10
             vbox:
                 yalign 0.5
-                xmaximum 398
+                xmaximum (516 if grupo else 398)
                 text "[char_name]" style "cel_texto" size (34 if maior else 30) bold True
                 text chat_status() style "cel_texto" size (24 if maior else 20) id "chat_status_contato" substitute False
 
