@@ -114,8 +114,9 @@ screen tutorial_passo(i, rever=False):
 
     frame:
         style "nb_painel"
-        align (0.5, 0.98)
-        xsize 1400
+        # No passo do celular o painel sobe: embaixo ele cobriria Papo, Contatos, Mapa e Agenda.
+        align (0.5, 0.01 if passo["id"] == "celular" else 0.98)
+        xsize (1200 if passo["id"] == "celular" else 1400)
         padding (36, 24)
         vbox:
             spacing 10
