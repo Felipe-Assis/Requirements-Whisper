@@ -471,16 +471,22 @@ label st_18_lancamento:
     $ set_available("all")
 
     "{i}Em casa, você abre o app e olha a lista do mês. Cada gasto aparece uma vez.{/i}"
+    if st_plantao and st_plantao["decisao"] == "desligar":
+        "{i}Você abre um dos gastos. Ainda não dá para apagar. No caderno, ao lado do nome da [NOME_ST_ESTUDANTE], você escreve “avisar quando voltar”.{/i}"
+    elif st_plantao and st_plantao["decisao"] == "esperar":
+        "{i}A exclusão continua com uma pessoa em cada dez. Você deixa uma pergunta no caderno para a equipe de suporte. Mais alguém teve o mesmo problema que a [NOME_ST_ESTUDANTE]?{/i}"
+    elif st_granago_percentual == 100:
+        "{i}A exclusão já chegou a todo mundo. Você se lembra dos dois celulares da [NOME_ST_QUALIDADE] de manhã e das três vezes que ela repetiu o mesmo teste em cada um.{/i}"
     if st_letra and st_letra["lida"] and st_letra_resultado()[2] and st_granago_percentual == 100:
         $ renpy.dynamic("_st_ajuda")
         $ _st_ajuda = st_letra_frase(st_letra["lida"])
         "{i}Você toca em Ajuda. A frase que a Bia leu no ponto de ônibus está lá, igual: “[_st_ajuda]”{/i}"
     $ cam25_foco(0.60, 0.46, 1.10, t=6.0)
     "{i}Sete semanas atrás, um lanche de R$ 7 apareceu duas vezes depois do túnel. Hoje você ouviu a Bia contar no palco que já consegue conferir o total.{/i}"
-    "{i}Você lembra da primeira reclamação que ouviu. Desde então, a equipe escreveu o requisito, montou o teste e publicou a versão nas lojas. Vocês passaram por todas as etapas, um pouco de cada vez.{/i}"
+    "{i}Você abre as notas daquela noite e encontra a hora exata, 19h40, ao lado dos dois toques em Salvar. Foi com essa anotação que o [NOME_ST_TECHLEAD] achou os dois pedidos no servidor.{/i}"
     $ cam25_sai(1.4)
     call vo_recado_s8 from _st18_vo
-    "{i}O celular não para de vibrar no grupo da equipe. Talvez valha responder alguém.{/i}"
+    "{i}O celular vibra de novo. Dessa vez é o grupo da equipe. Você ainda tem tempo de responder antes de dormir.{/i}"
 
     call screen contacts_screen
 

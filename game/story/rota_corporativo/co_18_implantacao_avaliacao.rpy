@@ -8,7 +8,7 @@
 
 label co_18_implantacao_avaliacao:
     $ set_available("all")
-    $ set_time(21, 30)
+    $ time_at_least(21, 30)
     scene bg quarto_noite
     with (fade if im_animacoes_ligadas() else None)
     "{i}Sexta à noite. Antes de sair para a torre, você separa o crachá e um casaco: a sala de servidores é gelada.{/i}"

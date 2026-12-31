@@ -35,7 +35,7 @@ label jogos_papo_ivo:
         "O senhor não gosta de pombo?":
             saude_npc_ivo "Gosto. Com esses daqui eu me dou bem. É só no telefone que a gente briga."
     if jogos_passou_do_ivo():
-        saude_npc_ivo "Ih, você passou de mim. Vi ontem, sentado aqui."
+        saude_npc_ivo "Ih, você passou de mim. E eu aqui no banco achando que ainda tava na frente!"
     else:
         saude_npc_ivo "Pus esse nome por causa da árvore. Achei que ninguém ia juntar uma coisa com a outra."
     $ jogos_segredo = True
