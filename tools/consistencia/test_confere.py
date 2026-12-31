@@ -65,10 +65,10 @@ class ErrosPlantados(unittest.TestCase):
                        "$ set_time(10, 5)\nscene bg quarto_noite")
 
     def test_luz_coworking(self):
-        self.comparar("hora", "$ set_time(15, 59)\nscene bg startup_coworking_manha",
-                       "$ set_time(16, 0)\nscene bg startup_coworking_manha")
-        self.comparar("hora", "$ set_time(12, 0)\nscene bg startup_coworking_tarde",
-                       "$ set_time(11, 59)\nscene bg startup_coworking_tarde")
+        self.comparar("hora", "$ set_time(17, 29)\nscene bg startup_coworking_manha",
+                       "$ set_time(17, 30)\nscene bg startup_coworking_manha")
+        self.comparar("hora", "$ set_time(17, 30)\nscene bg startup_coworking_tarde",
+                       "$ set_time(17, 29)\nscene bg startup_coworking_tarde")
 
     def test_ceu_de_verao(self):
         noite = "$ set_time(18, 20)\n$ advance_minutes(40)\nscene bg startup_terraco_noite"

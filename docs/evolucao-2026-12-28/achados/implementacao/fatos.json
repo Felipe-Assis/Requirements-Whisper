@@ -48,6 +48,9 @@
     "copa_tomas": {"nome": "Tomás Azevedo", "fonte": "game/data/campeonato.rpy:2", "papel": "Organiza reserva e horários do campeonato com Danilo e Renato (718)", "voz": "Faz a conta em voz alta (725)", "visual": "ruivo cacheado,clara,azul/amarelo", "oculos": false, "altura": 96, "arte": ["game/images/characters/copa_tomas/a_aberto.png", "game/images/characters/copa_tomas/b_banco.png"]},
     "copa_danilo": {"nome": "Danilo Moura", "fonte": "game/data/campeonato.rpy:3", "papel": "Lida com inscrições e pagamento das camisas (733)", "voz": "Direto, ironia leve antes da cobrança (740)", "visual": "crespo curto,escura,vinho 23/regata", "oculos": false, "altura": 98, "arte": ["game/data/characters.rpy:302", "game/images/characters/copa_danilo/a_escuta.png"]},
     "copa_renato": {"nome": "Renato Nakamura", "fonte": "game/data/campeonato.rpy:4", "papel": "Confere datas, tabela e desempates do torneio com Tomás (748)", "voz": "Narra o que acontece como se fosse transmissão de jogo (755)", "visual": "preto curto,clara,verde/azul", "oculos": true, "altura": 98, "arte": ["game/images/characters/copa_renato/a_anotando.png", "game/images/characters/copa_renato/b_celular.png"]},
+    "yasmin": {"nome": "Yasmin", "fonte": "game/data/robo_tiras.rpy:13", "papel": "Menina de dez anos que escreve os cartões e decide o que vale (docs/personagens.md:774)", "voz": "Responde rápido e com risada; nunca vira contato"},
+    "samuel": {"nome": "Samuel", "fonte": "game/data/robo_tiras.rpy:15", "papel": "Menino da pipa, dez anos, quase onze (docs/personagens.md:790)", "voz": "Criança; nunca vira contato"},
+    "st_claire": {"nome": "Claire", "fonte": "game/data/characters.rpy:274", "papel": "Moradora do quarto de cima da Bia, estrangeira; só manda mensagem de voz (docs/vozes/quem-fala.md:26)", "voz": "Português com sotaque"},
     "Neusa": {"nome": "Neusa", "fonte": "docs/personagens.md:761", "papel": "Atende chamados e precisa dos modelos de impressora (763)", "voz": "Enumera itens e corta a lista com uma pergunta (770)", "idade": "perto de 60", "ref": "docs/evolucao-2026-12-28/decisoes.md:131"},
     "Supervisor da noite": {"nome": "Supervisor da noite", "fonte": "docs/personagens.md:776", "papel": "Representa o turno que vai usar o Compasso de madrugada (778)", "voz": "Confirma o interlocutor, depois cobra (785)"},
     "Paciente": {"nome": "Paciente", "fonte": "docs/personagens.md:791", "papel": "Rótulo de atendimento (793)", "voz": "Frases curtas, respeitosas (800)"},
@@ -97,6 +100,7 @@
     "galeria": {"nome": "Galeria Estação", "bairro": "centro", "predio": true, "fonte": "game/data/favores_mundo.rpy:99"},
     "academia": {"nome": "Academia Passo Livre", "bairro": "laranjeiras", "predio": true, "fonte": "game/data/favores_mundo.rpy:101"},
     "pontes": {"nome": "Centro Comunitário Pontes", "bairro": "laranjeiras", "predio": true, "fonte": "game/data/favores_mundo.rpy:103"},
+    "padaria": {"nome": "Padaria da esquina", "bairro": "laranjeiras", "predio": true, "fonte": "game/data/gente_cidade.rpy:73"},
     "casa_joice": {"nome": "Casa de Joice", "bairro": "laranjeiras", "predio": true, "fonte": "game/data/joice.rpy:36"}
   },
   "locais": {
@@ -179,7 +183,7 @@
       18
     ],
     "fonte": "game/logic/state_time.rpy:27",
-    "luz": {"tarde": 16, "locais": ["aterro_parque", "startup_coworking", "cafe_esquina", "cafe_casarao"], "fonte": "game/logic/cenarios_novos.rpy:11"},
+    "luz": {"tarde": "17:30", "locais": ["aterro_parque", "startup_coworking", "cafe_esquina", "cafe_casarao"], "fonte": "game/logic/cenarios_novos.rpy:11"},
     "fachadas": {"manha/noite": ["republica"], "dia/noite": ["aceleradora", "bandejao", "cafe_esquina", "mercado", "cineclube", "galeria", "academia"], "manha/tarde/noite": ["predio_projeto", "instituto", "torre_vertice", "casarao"], "fonte": "game/logic/cenarios_novos.rpy:145"},
     "acesso": {"praia_areia": [6, 20], "biblioteca": [6, 20], "laboratorio": [6, 18], "laboratorio_com_rede": [6, 22], "fonte": "game/logic/cenarios_novos.rpy:65"},
     "exceções por dia e local": "game/data/tempo.rpy:21"

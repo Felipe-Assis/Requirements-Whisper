@@ -234,7 +234,7 @@ label empresas_regra_escrever:
     $ emp_fala = finais_txt(EMPRESAS_CUSTO[emp_b][empresas_quem])
     $ renpy.say(getattr(store, emp_b), "[emp_fala]")
 
-    $ set_time(17, 20)
+    $ set_time(17, 40)
     scene bg startup_coworking_tarde
     $ renpy.show(emp_a + " neutral", at_list=[planos_pessoa(420, 1240, 0.66)])
     $ renpy.show(emp_b + " neutral", at_list=[planos_pessoa(1500, 1240, 0.66)])
