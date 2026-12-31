@@ -553,7 +553,15 @@ init 20 python:
         # O plano próximo da festa é a mesma sala.
         bg = {"bg compasso_escritorio_festa_bolo": "bg compasso_escritorio_festa"}.get(bg, bg)
         # As fachadas têm arte própria e compartilham o som do campus ou da rua.
-        alias = {"bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
+        alias = {"bg torre_vertice_exterior_manha": "bg empresa_exterior_manha",
+                 "bg torre_vertice_exterior_tarde": "bg empresa_exterior_manha",
+                 "bg torre_vertice_exterior_noite": "bg empresa_exterior_noite",
+                 "bg empresa_exterior_tarde": "bg empresa_exterior_manha",
+                 "bg republica_exterior_tarde": "bg republica_exterior_manha",
+                 "bg startup_terraco_poente": "bg startup_terraco_dia",
+                 "bg casarao_exterior_manha": "bg republica_exterior_manha",
+                 "bg casarao_exterior_tarde": "bg republica_exterior_manha",
+                 "bg casarao_exterior_noite": "bg republica_exterior_noite",
                  "bg fachada_instituto_manha": "bg fachada_instituto_tarde",
                  "bg fachada_instituto_noite": "bg fachada_instituto_tarde",
                  "bg empresa_cafe_tarde_balcao": "bg empresa_cafe_tarde",
