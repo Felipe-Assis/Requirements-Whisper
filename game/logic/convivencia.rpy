@@ -66,6 +66,11 @@ init python:
         """Visita feita sem fato a lembrar não gasta a lembrança que nasce depois.
         Só volta com fato novo, ainda não contado e em outro momento que a visita anterior."""
         memoria = getattr(store, "convivencia_memoria", {})
+        encontro = CONVIVENCIA_ENCONTROS.get(encontro_id, {})
+        if encontro.get("quando") and not encontro.get("gente"):
+            # Encontro com assunto próprio: volta noutra semana, enquanto houver assunto. Os de
+            # data/gente_cidade.rpy contam uma história e acontecem uma vez.
+            return memoria.get(encontro_id, 9) < getattr(store, "im_semana_atual", 0)
         if (encontro_id not in memoria or encontro_id in getattr(store, "convivencia_assuntos", {})
                 or convivencia_lembranca(encontro_id) is None):
             return False
@@ -101,8 +106,11 @@ init python:
                 if encontro["cid"] not in presentes:
                     agenda[eid] = encontro
                     presentes.update((encontro["cid"],) + encontro.get("junto", ()))
-        for eid, encontro in CONVIVENCIA_ENCONTROS.items():
+        # Quem tem assunto ("quando": nome da função que diz se há) vem antes do passeio da mesma pessoa.
+        for eid, encontro in sorted(CONVIVENCIA_ENCONTROS.items(), key=lambda par: "quando" not in par[1]):
             cid = encontro["cid"]
+            if "quando" in encontro and not globals()[encontro["quando"]]():
+                continue
             if encontro.get("rota") and encontro["rota"] != current_route():
                 continue
             if (eid in memoria and not convivencia_reabre(eid)) or cid in presentes:

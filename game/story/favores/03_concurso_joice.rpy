@@ -112,7 +112,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
                 joice "Nossa, isso eu tinha esquecido."
         $ g1_escurece("j3")
         $ cg_mostrar("j3")
-        joice "Passei a semana inteira tirando excesso e olha eu aqui, vestida de sobra!"
+        joice "Ai, não! Passei a semana inteira tirando o que sobrava e olha eu aqui, com um fio pendurado no vestido!"
         "{i}Ela encontra um fio na lateral do vestido, tira e respira quando chamam seu nome.{/i}"
         $ g1_escurece()
         $ cg_retirar()

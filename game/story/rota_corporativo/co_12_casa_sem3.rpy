@@ -79,7 +79,7 @@ label co_12_casa_sem3:
             call mensagem_recebida_entrada("co_qualidade") from _feedback_co_12_casa_sem3_53
             show co_qualidade portrait at retrato_remoto
             with dissolve
-            co_qualidade "(mensagem no grupo da equipe) Mais um ponto para a documentação. Coloca com data e nomes, [NOME_CO_LEGADO]. Foto sem legenda daqui a dez anos é mistério."
+            co_qualidade "(mensagem no grupo da equipe) Boa ideia para a documentação! Põe a data e os nomes, [NOME_CO_LEGADO]. Daqui a dez anos quem vai lembrar quem era todo mundo nessa foto?"
             $ papo_guardar("grupo_corporativo", "co_s3_foto:3", "co_qualidade")
         "Curtir a foto.":
             $ papo_responder("grupo_corporativo", "co_s3_foto:eu", "❤")

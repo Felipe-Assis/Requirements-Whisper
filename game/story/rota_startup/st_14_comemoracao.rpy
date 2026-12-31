@@ -104,13 +104,15 @@ label st_14_comemoracao:
         "O que você diz no brinde?"
 
         "“Aos mil, e aos que vão continuar usando.”":
+            $ st_brinde = "mil"
             $ add_friendship_point("st_techlead", 1)
             show st_techlead neutral at st_lugar("caixa")
             with dissolve
-            st_techlead "Essa é a métrica certa."
+            st_techlead "É isso aí. Quantos desses mil vão continuar usando? É esse número que eu quero ver."
             "{i}Otávio ergue a caneca esmaltada, cheia de guaraná, e Lorena faz um sinal de positivo do outro lado do terraço.{/i}"
 
         "“Ao time que me recebeu tão bem.”":
+            $ st_brinde = "time"
             $ add_friendship_point("st_mentora", 1)
             show st_mentora neutral at st_lugar("caixa")
             with dissolve
@@ -119,6 +121,7 @@ label st_14_comemoracao:
 
         "“Ao próximo bug que a gente vai achar antes do usuário.”":
             $ add_friendship_point("st_qualidade", 1)
+            $ st_brinde = "bug"
             show st_qualidade neutral at st_lugar("caixa")
             with dissolve
             st_qualidade "Esse brinde é meu! Vou imprimir e colar no monitor."
@@ -169,7 +172,7 @@ label st_14_comemoracao:
     st_estudante "(mensagem) Égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein?"
     $ papo_guardar("st_estudante", "chega:st_s4_mil")
     hide st_estudante
-    $ conversa_entregar("grupo_startup", "st_s4_foto", "st_mobile", __("Tirei quarenta fotos da festa. Só essa prestou, pq ninguém piscou kkk"), foto="images/bg/startup_terraco_noite.png")
+    $ conversa_entregar("grupo_startup", "st_s4_foto", "st_mobile", __("Tirei quarenta fotos da festa. Só essa prestou, porque ninguém piscou."), foto="images/bg/startup_terraco_noite.png", audio="audio/voz/st_mobile/papo_st_s4_foto.ogg")
     $ conversa_entregar("grupo_startup", "st_s4_foto:2", "st_mentora", __("Ninguém piscou porque não tem ninguém da gente nela, Davi 🙂"))
 
     $ recados_entregar()

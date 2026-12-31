@@ -31,7 +31,7 @@ testsuite notebook:
         assert eval chosen_job == "" and joice_conhecida and contato_joice
         assert eval not renpy.get_widget("notebook_registros", "notebook_agenda", base=True).is_sensitive()
         click id "notebook_agenda"
-        assert not screen "agenda_semanal"
+        assert eval renpy.get_screen("notebook_registros").scope["aba"] != "agenda"
         assert eval agenda_semanas == rw_notebook_agenda_antes
         screenshot rw_insp.cap("notebook_antes_da_vaga")
         keysym "K_ESCAPE"

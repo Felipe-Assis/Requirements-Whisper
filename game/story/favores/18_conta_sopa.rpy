@@ -478,6 +478,7 @@ label favor_conta_sopa_procurar:
     favor_guto "Esse papel eu vou guardar. Ninguém nunca tinha sentado pra fazer conta comigo. Obrigado, de verdade."
     call convivencia_trocar_contato("favor_lia") from _favor_conta_sopa_contato_lia
     $ favor_retornar("conta_sopa", "preparar")
+    $ rw_app_apresentar("conta_sopa", cel_rota(), cel_semana())
     return True
 
 
@@ -524,7 +525,7 @@ label favor_conta_sopa_chamar:
                 favor_guto "Ouvir e não me deixar pedir desculpa. Só isso!"
             "Para fazer conta. A faca pode ficar na gaveta.":
                 $ favor_escolher("conta_sopa", "apresentou", "conta")
-                favor_guto "A conta a gente já fez. Falta eu conseguir contar."
+                favor_guto "A conta a gente já fez. Agora falta eu criar coragem de contar."
     if joice_conhece():
         call favor_conta_sopa_chamar_joice from _favor_conta_sopa_chamar_joice
     if sopa_joice_aqui:
@@ -740,7 +741,7 @@ label favor_conta_sopa_conferir:
     $ trio_tela("planilha_sopa", "trava")
     "{i}Antes de fechar, você pede para refazer aquele primeiro mês do papel. Se a mudança estragou alguma coisa que já funcionava, é ali que aparece. Dá 60.{/i}"
     $ sopa_mesa_pose("mesa_thinking", "mesa_conta_neutral", "mesa_conta_neutral")
-    favor_guto "Ah, então o papel não era só pra achar o erro? Mexeu na planilha, tem que fazer a conta dele de novo."
+    favor_guto "Ah, pera, então eu guardo aquele papel? Toda vez que eu mexer na planilha eu faço de novo a conta daquele mês pra comparar?"
     $ rw_audio_direct("calma")
     $ sopa_mesa_pose("mesa_positive")
     $ cam25_foco(0.50, 0.30, z=1.14, t=2.2)

@@ -45,7 +45,7 @@ init 1 python:
             memoria, semana = getattr(store, "convivencia_memoria", {}), store.im_semana_atual
             if not any(memoria.get(eid, 99) < semana for eid in encontro["depois"]):
                 return False
-        return "quando" not in encontro or globals()[encontro["quando"]]()
+        return True
 
     def gente_livre(cid):
         """Pessoa conhecida que não está ocupada nem passeando em outro lugar agora."""

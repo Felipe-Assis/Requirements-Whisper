@@ -166,11 +166,11 @@ screen glossario_termo(termo, quem=""):
 screen glossario_palavras(tam=28):
     vbox:
         spacing 14
-        text _("Palavras que você tocou") style "nb_secao" size (tam + 2)
+        text _("Palavras que você tocou") style "nb_secao" font gui.notebook_font size (tam + 2)
         if not rw_palavras:
             frame:
                 style "nb_cartao"
-                text _("Toque numa palavra pontilhada de uma fala para guardar aqui.") style "nb_texto" size tam
+                text _("Toque numa palavra pontilhada de uma fala para guardar aqui.") style "nb_texto" font gui.notebook_font size tam
         for palavra in rw_palavras:
             $ titulo, explicacao = GLOSSARIO[palavra["termo"]]
             $ onde = __("Semana {n}").format(n=palavra["semana"])
@@ -178,6 +178,6 @@ screen glossario_palavras(tam=28):
                 style "nb_cartao"
                 vbox:
                     spacing 6
-                    text titulo style "nb_texto" size tam bold True
-                    text explicacao style "nb_texto" size tam
-                    text (AMIGOS_DATA[palavra["quem"]]["name"] + " · " + onde if palavra["quem"] else onde) style "nb_dica" size (tam - 4)
+                    text titulo style "nb_texto" font gui.notebook_font size tam bold True
+                    text explicacao style "nb_texto" font gui.notebook_font size tam
+                    text (AMIGOS_DATA[palavra["quem"]]["name"] + " · " + onde if palavra["quem"] else onde) style "nb_dica" font gui.notebook_font size (tam - 4)

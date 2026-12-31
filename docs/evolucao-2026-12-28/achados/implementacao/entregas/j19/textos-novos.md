@@ -76,14 +76,14 @@
 - `E a próxima?`
 - `A próxima eu levo escrita.`
 - `Eu levo o celular e gravo a cara dele.`
-- `Agora anda, primo, que a fila andou e o feijão não espera.`
+- `Anda, primo! A fila já andou e eu aqui empurrando tua bandeja. Quero pegar meu feijão!`
 - `{i}Você mostra a tela do GranaGo no celular, com gastos inventados. Ele aproxima o rosto.{/i}`
 - `“Total do mês”. Tá, mas é o que eu gastei ou o que sobrou? Porque, dependendo, eu fico feliz ou fico sem almoço.`
 - `E no meu celular a palavra “total” nem cabe. Tá escrito “tota”.`
 - `{i}[NOME_ST_NPC_JOANA] está no saguão com um fone pequeno na mão. No aviso da sessão está escrito ‘com audiodescrição’.{/i}`
 - `Hoje uma voz conta no fone o que passa na tela, nos pedaços em que ninguém fala. Cheguei cedo pra testar. Da última vez me deram um fone sem pilha e um sorriso.`
 - `Posso assistir com você?`
-- `Pode. Só não vale cochichar a tela pra mim. Pra isso já tem uma moça, e ela ensaiou.`
+- `Pode. Só não fica cochichando no meu ouvido o que tá passando na tela. Já tem uma moça no fone fazendo isso, e ela ensaiou.`
 - `E quando a descrição é ruim?`
 - `Tiro o fone e brigo com o filme por minha conta. Uma vez disseram “ela sorri de um jeito triste”. Me fala que ela sorriu, que a tristeza eu decido!`
 - `Vou entrar. Eu gosto da terceira fileira. Dali a tela vira uma luz grande, e eu gosto de luz grande.`
@@ -118,7 +118,7 @@
 - `Posso ir junto?`
 - `Pode! Mas ninguém comenta durante. Depois, a gente fala até o ônibus chegar.`
 - `Achei um com onze palavras e uma vírgula. Vai ser esse.`
-- `Ah, não! Hoje eu vim de Nina, não vim de manequim. Segunda eu falo até do botão.`
+- `Ah, não! Hoje eu tô de folga de ser manequim. Segunda eu te conto até o que achei do botão.`
 - `{i}[NOME_FAVOR_ADEMAR] está de frente para a parede da padaria. Mede uma altura com a mão, na altura do olho, e balança a cabeça.{/i}`
 - `Levei a mais clara! Pendurei na altura do olho. Aí minha filha falou que era na altura do meu olho, não do dela.`
 - `E onde ficou, no fim?`
@@ -180,7 +180,7 @@
 - `{i}Você faz num guardanapo uma tela qualquer, com um desenho grande e um botão pequeno.{/i}`
 - `Meu olho foi direto no desenho e demorou pra achar o botão. Eu tirava o desenho. E olha que eu adoro desenho!`
 - `{i}[NOME_FAVOR_MALU] recebe a turma na porta do salão. Uma senhora pendura a bolsa no braço dele, por engano, e ele deixa.{/i}`
-- `Faltam quinze minutos pra aula. Quer esperar com a gente? Aqui o aquecimento começa na conversa.`
+- `Ainda faltam quinze minutos pra aula. Quer esperar aqui com a gente? O pessoal chega cedo assim pra bater papo antes de aquecer.`
 - `Eu só vim trazer minha vizinha. Aí me deram um bastão, e agora parece que eu tô matriculado.`
 - `Eu vim aprender a dar aula. Hoje eu só conto as repetições, e já me perdi duas vezes.`
 - `Outro dia um senhor veio só reclamar da música. Ficou até o fim e pediu pra repetir.`
@@ -205,10 +205,10 @@
 - `Ele comeu até o que queimou`
 - `Comeu? Então traz logo, que eu faço um direito pra ele.`
 - `Eu trago na próxima feira`
-- `Traz com fome. Gente com pressa a feira já tem demais.`
+- `Traz, mas avisa pra ele vir com fome, viu? E sem pressa, que de gente apressada a feira já tá cheia.`
 - `Ouvi a página daquela loja da galeria. “Luminária verde.” Verde eu sei. Mas é de mesa? De teto? É do tamanho de quê?`
 - `Vou perguntar ao Sérgio`
-- `Pergunta. E pede em centímetros, que “pequena” cada pessoa tem a sua.`
+- `Pergunta. E pede a medida em centímetros, porque o que ele acha pequeno pode ser enorme pra mim.`
 - `Eu chutaria de mesa`
 - `Eu também. Só que eu não pego ônibus por causa de um chute.`
 - `Vi a página daquela loja da galeria. “Luminária verde.” Verde eu sei. Mas é de mesa? De teto? É do tamanho de quê?`
@@ -287,7 +287,7 @@
 - `Quatro! Agora só quebra se alguém sentar em cima. E sempre tem alguém que senta.`
 - `Testar se os cartões viram`
 - `{i}Ele aparafusa uma ripa bem mais clara. Você vira o cartão verde, e o vinho vai junto. Na terceira vez, cada um vira na sua hora.{/i}`
-- `Pronto! Esse placar sabe contar. Se a bola entra ou não, já é com vocês.`
+- `Pronto! Agora dá pra virar um cartão sem mexer no outro. Se a bola entra ou não, já é com vocês.`
 - `E jogar, você joga?`
 - `Jogar, não. Sábado é o dia em que mais entra gente aqui. Mas depois me conta se a emenda apareceu.`
 - `Ficou bonito`
@@ -457,7 +457,7 @@
 - `Entra aqui! Eu queria uma foto dessa rua molhada, mas é uma mão no guarda-chuva e outra na bolsa.`
 - `Eu seguro. Vai lá`
 - `{i}Você segura o guarda-chuva. Ela se abaixa perto da poça e volta com a manga pingando.{/i}`
-- `Tremeu tudo, mas o farol do táxi entrou! Valeu a manga.`
+- `Tremeu tudo, mas olha o farol do táxi aqui! Até valeu a pena molhar a manga.`
 - `Como ia ser a foto?`
 - `O táxi amarelo no chão molhado. Até eu achar o celular, ele já virou a esquina. Pelo menos agora você também viu.`
 - `{i}Na esquina seguinte a chuva para, do mesmo jeito que começou.{/i}`
@@ -559,7 +559,7 @@ Saíram:
 - `E o placar, aguentou? A emenda apareceu? ... Ah, bom.`
 - `Fiquei sem voz até terça. Lá em casa agradeceram.`
 
-### game/story/gente/encontros.rpy (65)
+### game/story/gente/encontros.rpy (66)
 
 - `Eu iria de novo`
 - `{i}Vocês refazem o melhor lance com as mãos.{/i}`
@@ -570,6 +570,7 @@ Saíram:
 - `Chamar pro jogo deste sábado`
 - `Não vou chamar agora`
 - `{i}[gr_nome] e [gr_outro] estão no mesmo lugar da outra vez e abrem espaço para você.{/i}`
+- `{i}[gr_nome] está na cozinha outra vez e cumprimenta você.{/i}`
 - `{i}[gr_nome] está no mesmo lugar da outra vez e cumprimenta você.{/i}`
 - `Parar um minuto`
 - `Acenar e seguir`

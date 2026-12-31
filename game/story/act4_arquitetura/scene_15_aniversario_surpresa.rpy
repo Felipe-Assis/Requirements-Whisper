@@ -25,7 +25,7 @@ label scene_15_aniversario_surpresa:
             $ add_friendship_point("developer_requirements", 1)
             play sound "audio/effects/cell_vibration.ogg"
             show developer_quality positive at sa_lugar(center_zoom)
-            developer_quality "Genial! O bolo é o principal, todo mundo vai adorar." id scene_15_aniversario_surpresa_80875d3c
+            developer_quality "Ah, que bom! Eu já tava achando que a gente ia cantar parabéns sem bolo. O pessoal vai adorar!" id scene_15_aniversario_surpresa_80875d3c
             $ inventario.append("bolo")
             hide developer_quality with dissolve
             $ advance_minutes(20)
@@ -40,7 +40,7 @@ label scene_15_aniversario_surpresa:
             $ add_friendship_point("developer_security", 1)
             $ add_friendship_point("developer_ai", 1)
             show developer_ai enthusiastic at sa_lugar(right_zoom)
-            developer_ai "Gostei! Até no Pix a equipe trabalha junto."
+            developer_ai "Gostei! Manda a chave do Pix no grupo que todo mundo já pode ajudar." id scene_15_aniversario_surpresa_168b2fee
             $ inventario.append("docinhos")
             $ inventario.append("salgadinhos")
             hide developer_ai with dissolve
@@ -65,7 +65,7 @@ label scene_15_aniversario_surpresa:
         "Baixar uma playlist divertida para animar a sala.":
             play sound "audio/effects/ambiente_reuniao.ogg"
             show developer_test enthusiastic at sa_lugar(center_zoom)
-            developer_test "Essa seleção tá top! Já quero dançar comendo brigadeiro."
+            developer_test "Essa música é boa! Agora, como é que eu vou dançar e comer brigadeiro ao mesmo tempo?" id scene_15_aniversario_surpresa_0cdc10ce
             $ add_friendship_point("developer_test", 1)
             hide developer_test
         "Providenciar balões e enfeites coloridos.":
@@ -76,12 +76,12 @@ label scene_15_aniversario_surpresa:
         "Preparar uma apresentação de slides com fotos engraçadas da equipe.":
             hide developer_requirements
             show developer_coding positive at sa_lugar(left_zoom)
-            developer_coding "Que nostalgia! Boa ideia pra gente dar umas boas risadas juntos." id scene_15_aniversario_surpresa_3e8d94f5
+            developer_coding "Nossa, faz tempo que eu não vejo essas fotos! Pode pôr, vai dar pra rir bastante." id scene_15_aniversario_surpresa_3e8d94f5
             $ add_friendship_point("developer_coding", 1)
             hide developer_coding
 
     show developer_requirements positive at sa_lugar(left_zoom)
-    developer_requirements "Vai ficar demais! E todo mundo ajudou, do jeitinho que a gente gosta." id scene_15_aniversario_surpresa_cfa1e7b2
+    developer_requirements "Vai ficar demais! Olha só, no fim todo mundo achou um jeito de ajudar." id scene_15_aniversario_surpresa_cfa1e7b2
     hide developer_requirements
 
     # TRANSIÇÃO VISUAL PARA O ESCRITÓRIO DECORADO
@@ -115,8 +115,8 @@ label scene_15_aniversario_surpresa:
     show developer_coding positive at sa_lugar(left_zoom)
     developer_ai "Parabéns, [NOME_DEVELOPER_SECURITY]!"
     developer_test "Tudo de bom, cara! E nenhum sistema invadido esse ano!" id scene_15_aniversario_surpresa_65ddeecd
-    developer_quality "O checklist de hoje é só felicidade!"
-    developer_coding "Hoje ninguém fala de bug, só de brigadeiro!"
+    developer_quality "Feliz aniversário! Vem cá, deixa eu te dar um abraço! Muita felicidade, viu?" id scene_15_aniversario_surpresa_23f06b60
+    developer_coding "Parabéns! Hoje eu não quero ouvir falar de bug. Quem é que me passa um brigadeiro aí?" id scene_15_aniversario_surpresa_5067200d
 
     hide developer_ai
     hide developer_test
@@ -171,7 +171,7 @@ label scene_15_aniversario_surpresa:
     with fade
     "{i}Mais tarde, em casa, você larga a mochila na cadeira e senta.{/i}" id scene_15_aniversario_surpresa_b64932b0
     $ conversa_entregar("grupo_saude", "sa_s4_foto", "developer_requirements", __("Achei a hora do susto! Olha a mão no peito 🙂"), foto="images/cgs/s4.png")
-    $ conversa_entregar("grupo_saude", "sa_s4_foto:2", "developer_security", __("Pode guardar. Só não vale usar no meu crachá"))
+    $ conversa_entregar("grupo_saude", "sa_s4_foto:2", "developer_security", __("Pode guardar. Só não vale usar no meu crachá."), audio="audio/voz/developer_security/papo_sa_s4_foto_2.ogg")
     $ recados_entregar()
     if renpy.showing("bg quarto_noite"):
         scene bg quarto_noite_mesa

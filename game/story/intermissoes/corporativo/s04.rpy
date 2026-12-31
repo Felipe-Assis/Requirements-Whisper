@@ -104,7 +104,7 @@ label im_corporativo_s4_observar_central:
     $ corp_foco("co_supervisora", 1.18, t=2.4, desfoque=4.0)
     co_supervisora "Então segura até o próximo. A Neusa vai primeiro, que ela já tá na terceira de senha seguida."
     "{i}Em cinco minutos, a barra da fila de senha para de crescer. A da fila geral desce um pouco.{/i}"
-    "{i}Você anota no caderno: mudou a escala, mudou a espera.{/i}"
+    "{i}Você anota no caderno como a espera nas duas filas mudou depois do ajuste na escala do almoço.{/i}"
     show co_supervisora neutral at corp_pos(1070, 0.60) behind co_neusa
     $ cam25_sai()
     menu (tipo="conversa"):
@@ -113,7 +113,7 @@ label im_corporativo_s4_observar_central:
         "O Compasso podia avisar isso.":
             co_supervisora "Avisar, podia. Quem almoça primeiro, eu escolho."
     co_supervisora "Quando o Compasso entrar, eu quero ver se ele me ajuda nisso ou se vai ser só mais uma aba pra abrir."
-    co_supervisora "É na hora do almoço que o SLA mostra quem planejou e quem só torceu pra dar certo."
+    co_supervisora "Se eu não planejar direito quem sai pra almoçar e a que horas, é nessa hora que eu estouro o SLA."
     hide co_supervisora
     with dissolve
     $ im_mostrar_local({"poi": im_local})
@@ -158,7 +158,7 @@ label im_corporativo_s4_conversar_co_qualidade:
     with dissolve
     $ corp_foco(0.34, 1.14)
     co_qualidade "Já abri a RFC do Compasso. Por enquanto só preenchi o título, mas é um começo."
-    co_qualidade "Semana que vem é só calendário: janela, CAB, quem fica de plantão. Eu chamo de semana da unha roída."
+    co_qualidade "Semana que vem eu vou passar o dia olhando calendário para encaixar a janela, a reunião do CAB e os plantões. Só de pensar nisso já começo a roer a unha."
     "{i}Você pergunta por onde ela começaria, se a RFC fosse dela sozinha.{/i}"
     show co_qualidade thinking at corp_pos(620, 0.60)
     $ corp_foco(0.70, 1.14, t=3.2, desfoque=0)
@@ -167,7 +167,7 @@ label im_corporativo_s4_conversar_co_qualidade:
     show co_qualidade neutral at corp_pos(620, 0.60)
     $ cam25_sai()
     menu (tipo="conversa"):
-        co_qualidade "RFC é igual a mala de viagem, você só descobre o que esqueceu quando já está longe." id im_corporativo_s4_conversar_co_qualidade_d26d1dea
+        co_qualidade "Sabe quando você faz a mala e só lembra do que esqueceu quando já está longe de casa? Com a RFC eu tenho esse mesmo medo." id im_corporativo_s4_conversar_co_qualidade_d26d1dea
         "Eu faço a mala na véspera.":
             co_qualidade "Na véspera! Vou registrar isso como risco alto."
         "Eu sempre levo coisa demais.":
@@ -199,7 +199,7 @@ label im_corporativo_s4_conversar_co_dev:
     show co_dev neutral at corp_pos(1180, 0.58)
     $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
     co_dev "Primeiro eu vou traduzir estado. O SGC fala código 3 e o Compasso fala Em atendimento. Parece bobo, mas metade dos bugs mora ali."
-    co_dev "Perdi a reescrita e ganhei um tradutor. Esse eu ainda nem batizei!"
+    co_dev "Passei um tempão pensando em nome pros serviços e agora que eu vou fazer o tradutor nem sei como chamar!"
     $ cam25_sai()
     menu (tipo="conversa"):
         "Chama de Intérprete.":

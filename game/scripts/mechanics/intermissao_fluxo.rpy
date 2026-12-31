@@ -34,6 +34,7 @@ label im_intermissao(semana):
     if im_bloco_concluido(semana, "principal"):
         return
     $ im_iniciar(semana)
+    $ jogos_convite_adiado(semana)
     $ npc_encontros_migrar(semana)
     if persistent.im_pular:
         $ im_pular(semana)
@@ -128,6 +129,7 @@ label im_executar(semana, valor):
     $ im_cenario_clinico = cenario_clinico(im_op)
     if im_cenario_clinico:
         $ cenario_exibir(im_cenario_clinico)
+    call jogos_depois(im_op) from _im_jogos_depois
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
     $ renpy.dynamic("im_valeu")
     # Quem só acenou não conversou: o encontro continua disponível e não conta no limite da tarde.
@@ -256,6 +258,7 @@ label im_ponto_parada(semana):
     call gente_campeonato(semana) from _im_parada_campeonato
     call encontro_do_fim_de_semana(semana) from _im_parada_encontro
     call momentos_da_semana(semana) from _im_parada_momento
+    call jogos_fim_de_semana(semana) from _im_parada_jogos
     if semana == 7 and rede_convite is None:
         # Antes do resumo, para o registro novo aparecer nele.
         call rede_convite_semana7 from _rede_convite_semana7

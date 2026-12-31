@@ -12,7 +12,7 @@ label im_corporativo_abertura_2:
     if energia_exaustao():
         show co_mentora serious at corp_pos(660, 0.68)
         with dissolve
-        co_mentora "Vamos por partes, e a primeira é sentar. Hoje não vai dar para fazer muita coisa, e tudo bem."
+        co_mentora "Vamos sentar um pouquinho? Hoje já não vai dar tempo de fazer muita coisa, mas tudo bem, a semana foi longa."
         hide co_mentora
         with dissolve
     elif energia_cansaco():
@@ -69,7 +69,7 @@ label im_corporativo_s2_conversar_co_qualidade:
         "E quem vai ler depois?":
             show co_qualidade mesa_thinking at corp_mesa(1200, 225, 0.33)
             co_qualidade "Quem pedir a mesma coisa de novo. Sempre alguém pede."
-    co_qualidade "O que está registrado volta com nome e motivo. O que não está volta como briga."
+    co_qualidade "Se eu anoto, depois dá para ver quem pediu e por quê. Se não, na próxima reunião a gente vai discutir tudo de novo."
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
     co_qualidade "Desejo eu também registro. Só não ponho data."
     show co_qualidade mesa_neutral at corp_mesa(1200, 225, 0.33)
@@ -114,7 +114,7 @@ label im_corporativo_s2_observar_central:
     show co_supervisora neutral at corp_pos(790, 0.62)
     with dissolve
     $ corp_foco(0.42, 1.10)
-    co_supervisora "Você chegou bem na troca de turno. É a pior hora do dia pra visita e a melhor pra aprender."
+    co_supervisora "Você chegou bem na troca de turno. É uma hora péssima pra receber visita, mas fica de olho que dá pra aprender muita coisa agora."
     co_supervisora "Fica aqui do meu lado."
     "{i}O painel de TV mostra as barras subindo. O turno da tarde se despede, o da noite chega com café na mão, e as ligações não param para ninguém trocar de cadeira.{/i}"
     "{i}Na fileira da frente, uma atendente que está desde as oito atende o último chamado do turno: VPN de um técnico de campo.{/i}"
@@ -206,7 +206,7 @@ label im_corporativo_s2_conversar_co_mentora:
         "O [NOME_CO_SOLICITANTE] contando a história do Wellington.":
             show co_mentora thinking at corp_pos(760, 0.58)
             "{i}Ela mexe o chá, sem pressa.{/i}"
-            co_mentora "Essa ficou comigo também. Número eu esqueço. O Wellington, não."
+            co_mentora "Eu também fiquei pensando nele. Sou capaz de esquecer os números todos e ainda lembrar do Wellington."
     co_mentora "Segunda a gente pega o caso do Wellington e põe numa frase só, que a equipe inteira leia do mesmo jeito."
     show co_mentora neutral at corp_pos(760, 0.58)
     co_mentora "Hoje, come."

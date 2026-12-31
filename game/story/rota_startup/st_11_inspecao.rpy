@@ -66,38 +66,34 @@ label st_11_inspecao:
     "{i}Lorena reescreve: \"RF03: O app deve alertar a pessoa quando os gastos do mês atingirem 80%% do orçamento que ela definiu.\"{/i}"
     $ advance_minutes(25)
 
-    "\"RF05: Ao excluir um gasto, ele é removido da lista.\""
     show st_mentora thinking at st_lugar("atras")
     $ cam25_foco(0.70, 0.34, 1.10, t=2.0)
     st_mentora "Esse aqui é o nosso cartão de segunda. Olha com carinho."
 
-    $ cam25_sai(1.0)
-    menu (tipo="trabalho", questao="st_d11_ausente"):
-        "Qual é o defeito do RF05?"
-        "Ausente: falta a confirmação, o cancelamento e o recálculo do total que combinamos com a Bia." (ajuda=True, orientacao=_("A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.")):
+    $ cam25_corta()
+    hide st_mentora
+    show st_qualidade sentada at st_lugar("ponta_sentada")
+    show screen leitura_papel("RF05", _("Ao excluir um gasto, ele é removido da lista."))
+    with corte_com_gente
+    menu (tipo="trabalho", questao="st_d11_ausente", coluna=LEITURA_OPCOES):
+        st_qualidade "Lê o RF05 aqui em cima. O que falta nele?"
+        "Falta dizer em que tela fica o botão.":
+            $ st_decidir("st_d11_ausente", False)
+            st_qualidade "Onde fica o botão a gente resolve no desenho da tela."
+        "Falta dizer o que acontece ao cancelar." (ajuda=True, orientacao=_("A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.")):
             $ st_decidir("st_d11_ausente", True)
-            show st_mentora neutral at st_lugar("atras")
-            st_mentora "Isso. Do jeito que tava, o principal da conversa com a Bia ficava de fora."
-        "Redundante com o RF04, que fala de editar gasto.":
+        "Falta dizer como editar esse gasto.":
             $ st_decidir("st_d11_ausente", False)
-            show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Mas é diferente: se eu erro editando, o valor muda. Se eu erro excluindo, o gasto some!"
-            menu (tipo="trabalho", questao="st_d11_ausente"):
-                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.")):
-                    pass
-            show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Vai na primeira pergunta: falta alguma coisa? Falta! A confirmação, o cancelamento e o total. Então é ausente."
-        "Está completo e dá para testar.":
-            $ st_decidir("st_d11_ausente", False)
-            show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Dá pra testar, sim, e passa com o total errado. Aí a Bia abre o app e continua sem saber quanto gastou."
-            menu (tipo="trabalho", questao="st_d11_ausente"):
-                "Releio com a pergunta do checklist que encaixa e corrijo a frase." (ajuda=True, orientacao=_("A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.")):
-                    pass
-            show st_qualidade sentada at st_lugar("sentada")
-            st_qualidade "Vai na primeira pergunta: falta alguma coisa? Falta! A confirmação, o cancelamento e o total. Então é ausente."
-
-    "{i}A nova versão ocupa três linhas: pedir confirmação; se a pessoa confirmar, tirar o gasto e recalcular o total; se cancelar, manter tudo como estava.{/i}"
+            st_qualidade "Editar é mudar o valor. Essa regra aqui fala de tirar o gasto da lista."
+    if not st_d11_ausente:
+        call st_caso_rf05 from _st_caso_rf05
+    show screen leitura_papel("RF05", _("Ao excluir um gasto, ele é removido da lista."), _("O aplicativo pede confirmação. Se a pessoa confirmar, o gasto sai e o total é refeito. Se cancelar, nada muda."))
+    st_qualidade "O nome disso é informação ausente. Agora dá pra testar: cancelou, a lista e o total ficam iguais."
+    hide screen leitura_papel
+    show st_qualidade sentada at st_lugar("sentada")
+    show st_mentora neutral at st_lugar("atras")
+    with corte_com_gente
+    st_mentora "Do jeito que tava, o principal da conversa com a Bia ficava de fora."
     call vn_reacao_startup from _vn_startup_cancelamento
     $ advance_minutes(25)
 
@@ -156,7 +152,7 @@ label st_11_inspecao:
     st_mentora "Quero que você escreva o requisito e o critério de aceitação, por conta própria, do seu jeito. Depois a gente lê junto."
     st_mentora "Quando terminar, confere quatro pontos. Tá claro quem faz a ação? A condição que limita essa ação tá escrita?"
     st_mentora "O critério tem os dados do começo e um resultado que dá pra observar? E tem alguma coisa que o app deve recusar, tipo valor zero ou negativo?"
-    st_qualidade "E escreve com número! Com \"corrigir o valor\" eu não testo nada. Com \"de R$ 45 para R$ 4,50\" eu testo."
+    st_qualidade "E põe os números, viu? Se você escrever só \"corrigir o valor\", eu vou testar como? Agora, se me disser que é pra passar de R$ 45 pra R$ 4,50, aí eu consigo conferir."
     $ cam25_sai()
     st_mentora "Sem pressa, tá? Se não fechar hoje, deixa como pendente e retoma depois."
 
@@ -210,3 +206,34 @@ label st_11_inspecao:
     "{i}Sete e meia. Você fecha o notebook com a sensação de que leu o mesmo documento de um jeito diferente.{/i}"
 
     return
+
+
+label st_caso_rf05:
+    $ leitura_enganos = []
+    show screen st_bia_cancelou
+    show screen leitura_papel("RF05", _("Ao excluir um gasto, ele é removido da lista."))
+
+label st_caso_rf05.pergunta:
+    menu (tipo="trabalho", questao="st_d11_ausente", coluna=LEITURA_OPCOES):
+        st_qualidade "Olha só: a Bia tocou sem querer e cancelou. O que tá escrito no RF05 pra essa hora?"
+        "O RF05 manda tirar o gasto.":
+            if leitura_errar("tirar"):
+                jump st_caso_rf05.outra_vez
+            st_qualidade "Ele fala de quem exclui. A Bia cancelou."
+            jump st_caso_rf05.pergunta
+        "O RF05 manda manter o gasto.":
+            if leitura_errar("deixar"):
+                jump st_caso_rf05.outra_vez
+            st_qualidade "É o que a gente quer. Mas procura essa frase no RF05."
+            jump st_caso_rf05.pergunta
+        "O RF05 deixa isso em aberto." (ajuda=True, orientacao=_("O RF05 fala de quem exclui um gasto. O que acontece com quem cancela não está escrito, e cada pessoa da equipe completaria essa parte de um jeito.")):
+            $ leitura_certo()
+    hide screen st_bia_cancelou
+    return
+
+label st_caso_rf05.outra_vez:
+    if leitura_dica():
+        st_qualidade "Lê o papel de novo, palavra por palavra. Depois olha onde tá o dedo da Bia."
+    else:
+        call leitura_lembrar from _st_lembrar_rf05
+    jump st_caso_rf05.pergunta
