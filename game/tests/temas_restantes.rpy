@@ -606,6 +606,7 @@ testsuite temas_restantes:
         $ persistent.texto_maior = maior
         $ rw_tr.rota(rota)
         $ set_time(18, 5)
+        $ im_semana_atual = 1
         run Call("rw_tr_sub", "momentos_da_semana", 1)
         advance until screen "momento_foto"
         pause 0.4
@@ -655,6 +656,7 @@ testsuite temas_restantes:
         assert eval renpy.showing("npc_roommate celular")
         screenshot rw_insp.cap("momento_2_ligacao", maior)
         advance until "Fim do trecho."
+        $ im_semana_atual = 3
         run Call("rw_tr_sub", "momentos_da_semana", 3)
         advance until screen "momento_pudim_mesa"
         pause 0.4
@@ -674,6 +676,7 @@ testsuite temas_restantes:
         else:
             click "Só depois"
         advance until "Fim do trecho."
+        $ im_semana_atual = 4
         run Call("rw_tr_sub", "momentos_da_semana", 4)
         advance until "somou as duas"
         pause 0.4
@@ -684,6 +687,7 @@ testsuite temas_restantes:
         else:
             click "Valeu por"
         advance until "Fim do trecho."
+        $ im_semana_atual = 5
         run Call("rw_tr_sub", "momentos_da_semana", 5)
         advance until screen "momento_aviso_papel"
         click id "aviso_endereco"
@@ -697,6 +701,7 @@ testsuite temas_restantes:
         # Cada um passa uma vez só, sem mexer no relógio, em registros ou em decisões.
         assert eval momentos_vistos == ["mangas", "numero", "pudim", "formula", "aviso"]
         assert eval (game_hour, game_minute) == (18, 5) and not aprendizagem
+        $ im_semana_atual = 3
         run Call("rw_tr_sub", "momentos_da_semana", 3)
         advance until "Fim do trecho."
 

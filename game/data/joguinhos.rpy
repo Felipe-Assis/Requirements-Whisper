@@ -6,6 +6,7 @@
 
 # Quais jogos a pessoa já baixou: "louca", "frescobol" e "pombo".
 default jogos_tem = set()
+default jogos_de = None  # contato que mandou o primeiro jogo baixado
 # "louca" e "pombo" guardam os pontos. "frescobol:<contato>" guarda (pontos, seguidas) da dupla.
 default jogos_recorde = {}
 default jogos_conversas = set()

@@ -20,6 +20,7 @@ define RECADOS_POR_SEMANA = 3
 
 # de: contato. semana: a primeira em que pode chegar. rota None: nas três.
 # jogo: o que "opcoes" baixa quando a resposta é "baixar". Só vai um convite de jogo por semana.
+# depois: a resposta de quem só leu na semana seguinte.
 # marcado: fica fora da fila e só chega quando a cena o chama pelo id. anexo: descrição e imagem.
 init 7 python:
     RECADOS = (
@@ -28,7 +29,8 @@ init 7 python:
                     _("Vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?")),
             anexo=(_("📷 O caderno aberto: dois vestidos amarelos, retalhos colados e bonecas a lápis"), "images/evolucao/joice/caderno_colecao.png"),
             opcoes=(("coracao", _("💛 Valeu pela torcida!"), _("💛💛 Vai lá!")),
-                    ("conto", _("Bora! Depois te conto como foi"), _("Oba! Boa sorte hj 💛")))),
+                    ("conto", _("Bora! Depois te conto como foi"), _("Oba! Boa sorte hj 💛"))),
+            depois=("depois", _("Desculpa, não respondi! Valeu pela torcida 💛"), _("Imagina! E deu certo, né? Eu sabia 💛"))),
         dict(id="louca", rota=None, semana=3, de="npc_roommate", jogo="louca",
             textos=jogos.CONVITE["louca"]["todas"][1] + (
                 _("Cabe Mais Um. É de empilhar louça. Eu moro com a nossa pia e fui baixar isso 😂"),
@@ -57,7 +59,8 @@ init 7 python:
             textos=(_("Sonhei que uma ficha sem nome gravava. Sem nome nenhum!"),
                     _("Acordei e fui testar. Recusou, tá tudo bem 👀")),
             opcoes=(("hora", _("Que horas foi isso?"), _("Cinco e pouco. Mas voltei a dormir, prometo")),
-                    ("ferias", _("Você precisa de férias, César"), _("Tb acho. E se eu sonhar com a praia sem nome?")))),
+                    ("ferias", _("Você precisa de férias, César"), _("Tb acho. E se eu sonhar com a praia sem nome?"))),
+            depois=("depois", _("Só vi agora! Voltou a dormir?"), _("Voltei! Essa noite sonhei com praia. Com nome e tudo 😄"))),
         dict(id="co_frescobol", rota="corporativo", semana=4, de="co_dev", jogo="frescobol",
             textos=jogos.CONVITE["frescobol"]["corporativo"][1] + (_("fizemos 14. perdi pq fiquei ouvindo ele contar"),),
             opcoes=(("baixar", _("Manda"), _("boa. eu bato rápido. se ficar ruim me fala kkk")),
@@ -76,7 +79,8 @@ init 7 python:
             textos=(_("Pô, fui apagar uma foto aqui e o celular perguntou se eu tinha certeza"),
                     _("Travei! Fiquei pensando se alguém lá testou o Cancelar kkk")),
             opcoes=(("cancelou", _("E você cancelou?"), _("Cancelei e fui conferir se a foto ainda tava lá 😅 Tava! Esse app é bom")),
-                    ("encerrar", _("Vai dormir, Davi"), _("Tô indo! Só falta o travesseiro perguntar se eu tenho certeza")))),
+                    ("encerrar", _("Vai dormir, Davi"), _("Tô indo! Só falta o travesseiro perguntar se eu tenho certeza"))),
+            depois=("depois", _("Só vi agora kkk E aí, cancelou?"), _("Cancelei! A foto ainda tá aqui 😅"))),
         dict(id="st_s8_lorena", rota="startup", semana=8, de="st_qualidade", marcado=True,
             textos=(_("Oxe, chegou avaliação nova: “apaguei o suco repetido e o total baixou na hora”. Cinco estrelas 😄"),
                     _("Li três vezes. Queria que vc visse antes de dormir")),
@@ -86,11 +90,14 @@ init 7 python:
 
     RECADO = {_r["id"]: _r for _r in RECADOS}
 
+    def _recado_opcoes(r):
+        return r["opcoes"] + ((r["depois"],) if "depois" in r else ())
+
     # A resposta usa o mesmo caminho das conversas do Papo. Nenhuma semana chega a 9: o recado não
     # aparece na lista de assuntos, só nas respostas de quem o recebeu (recado_respostas).
     for _r in RECADOS:
         CHAT_ROTEIROS[_r["de"]].append({"id": "recado_" + _r["id"], "titulo": "", "pergunta": "", "resposta": "", "semana": 9,
-            "opcoes": [{"id": _oid, "texto": _texto, "resposta": _resposta} for _oid, _texto, _resposta in _r["opcoes"]]})
+            "opcoes": [{"id": _oid, "texto": _texto, "resposta": _resposta} for _oid, _texto, _resposta in _recado_opcoes(_r)]})
 
     # O que escreve quem recebe uma foto da câmera, já com o celular na mão.
     FOTO_CHEGOU = {"joice": _("Chegou 💛"), "st_mobile": _("Chegou! Vou guardar essa kkk")}
@@ -132,6 +139,13 @@ init 7 python:
         return [(cid, m["id"]) for cid, mensagens in store.rw_conversas.items() if cid in AMIGOS_DATA
                 for m in mensagens if m["semana"] == semana and m["autor"] != "user" and m["id"].startswith(("chega:", "fim_semana_"))]
 
+    def _namoro_ainda_cabe():
+        """Se dá para ter um encontro neste fim de semana. Até lá ainda contam duas conversas pelo celular
+        (a desta cena e a de casa) e o que já foi vivido com Joice e não entrou na conta."""
+        situacao = encontro_situacao()
+        vivido = sum(v for c, v in joice_pontos_vividos().items() if c not in store.joice_pontos_dados)
+        return situacao in ("namoro", "marcado", "pode") or situacao == "fechado" and encontro_falta() <= 2 + vivido
+
     def recados_reservas():
         """{conversa: quem manda} do que a história já marcou para esta semana e ainda não chegou."""
         semana, saida = chat_semana_contexto(), {}
@@ -155,7 +169,7 @@ init 7 python:
                 saida["botao"] = "joice"
         elif semana == 7:
             # Quem começa a namorar no encontro deste fim de semana recebe o apoio na mesma noite.
-            if "entrega" not in store.namoro_reacoes_vistas and encontro_situacao() in ("namoro", "marcado", "pode"):
+            if "entrega" not in store.namoro_reacoes_vistas and _namoro_ainda_cabe():
                 saida["apoio"] = "joice"
             if current_route() == "startup" and not papo_entregue("st_ceo", "chega:st_s7_loja"):
                 saida["loja"] = "st_ceo"
@@ -206,27 +220,30 @@ init 7 python:
 
     def recado_respostas(cid):
         """Respostas do último recado que ainda aceita uma. O link de um jogo continua valendo depois do "agora não";
-        os outros recados perdem o assunto na semana seguinte."""
+        os outros recados trocam as respostas pela de quem demorou ("depois"), ou perdem o assunto."""
         chegou = {m["id"]: m["semana"] for m in conversa_mensagens(cid)}
         for r in reversed(RECADOS):
             entrega = "chega:" + r["id"]
             if r["de"] != cid or entrega not in chegou or r["id"] + ":eu" in chegou:
                 continue
             assunto = "recado_" + r["id"]
-            faltam = [o for o in r["opcoes"] if "roteiro:%s:%s:user" % (assunto, o[0]) not in chegou]
+            todas = _recado_opcoes(r)
+            faltam = [o for o in todas if "roteiro:%s:%s:user" % (assunto, o[0]) not in chegou]
             if r.get("jogo"):
                 if r["jogo"] in store.jogos_tem:
                     continue
-            elif len(faltam) < len(r["opcoes"]) or chegou[entrega] != chat_semana_contexto():
+            elif len(faltam) < len(todas):
                 continue
+            else:
+                faltam = r["opcoes"] if chegou[entrega] == chat_semana_contexto() else todas[len(r["opcoes"]):]
+                if not faltam:
+                    continue
             return [{"id": oid, "texto": texto, "resposta": resposta, "assunto_id": assunto} for oid, texto, resposta in faltam]
         return []
 
     def jogo_mandado_por():
         """Nome de quem mandou o primeiro jogo baixado, ou None."""
-        aceitos = [(m["semana"], m["hora"], r["de"]) for r in RECADOS if r.get("jogo")
-                   for m in conversa_mensagens(r["de"]) if m["id"] == "roteiro:recado_%s:baixar:user" % r["id"]]
-        return im_nome(min(aceitos)[2]) if aceitos else None
+        return im_nome(store.jogos_de) if store.jogos_de else None
 
     def recado_primeira(cid):
         """O começo do que ainda não foi lido."""

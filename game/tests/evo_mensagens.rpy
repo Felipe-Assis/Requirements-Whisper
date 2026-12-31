@@ -151,7 +151,9 @@ testsuite evo_mensagens:
             agenda_entrar_semana(7)
             conversa_entregar("st_estudante", "chega:st_s7_conta", "st_estudante", "Oi")
             for store.namoro_estado, store.encontro_marcado, pontos, cabe in (
-                    ("namoro", None, 10, False), (None, {"programa": "praca"}, 10, False), (None, None, 10, False), (None, None, 2, True)):
+                    ("namoro", None, 10, False), (None, {"programa": "praca"}, 10, False), (None, None, 10, False),
+                    # Uma conversa em casa ainda leva de 9 a 10.
+                    (None, None, 9, False), (None, None, 8, False), (None, None, 2, True)):
                 store.amizade_joice = pontos
                 assert recados_cabe() == cabe, (store.namoro_estado, pontos)
                 assert (recado_proximo() is not None) == cabe
@@ -249,6 +251,32 @@ testsuite evo_mensagens:
         assert eval "frescobol" in jogos_tem and "joguinhos" in rw_apps("celular", "startup", 4)
         assert eval cel_aviso_texto("joguinhos", "novo").startswith(im_nome("st_ceo")) and "Rafa" not in cel_aviso_texto("joguinhos", "novo")
         assert eval not chat_roteiro_opcoes("st_ceo")
+
+    # Dois jogos no mesmo minuto: o aviso continua com o nome de quem mandou o primeiro.
+    testcase quem_mandou_o_primeiro_jogo:
+        run Start()
+        pause until screen "say"
+        python hide:
+            rw_msg.preparar("startup", 4)
+            conversa_entregar("st_ceo", "roteiro:recado_st_frescobol:baixar:user", "user", "Eu jogo com você")
+            conversa_entregar("npc_roommate", "roteiro:recado_louca:baixar:user", "user", "Baixei")
+            assert jogos_tem == {"louca", "frescobol"} and jogo_mandado_por() == im_nome("st_ceo")
+
+    # Quem só lê na semana seguinte ainda responde, sem falar do dia que passou.
+    testcase resposta_na_semana_seguinte:
+        run Start()
+        pause until screen "say"
+        python hide:
+            rw_msg.preparar("startup", 1)
+            recados_entregar("joice_candidaturas")
+            assert [o["id"] for o in recado_respostas("joice")] == ["coracao", "conto"]
+            agenda_entrar_semana(2)
+            assert [o["id"] for o in recado_respostas("joice")] == ["depois"]
+        run Call("chat_no_aparelho", "joice")
+        pause until screen "chat_with_backend"
+        click id "chat_escolha_depois"
+        pause until eval len(conversa_mensagens("joice")) == 5
+        assert eval recado_respostas("joice") == []
 
     # O aviso do grupo leva o nome do grupo, não a chave dele.
     testcase aviso_do_grupo:
@@ -490,7 +518,8 @@ testsuite evo_mensagens:
         parameter rota = ["saude", "startup", "corporativo"]
         parameter jeito = ["cheio", "vazio", "namoro"]
         if eval jeito == "namoro":
-            $ autopiloto.ligar(rota, "primeira", forcar=["Quero namorar você."] + RW_COV_FORCAR, mapa="favores", favores=autopiloto.alvos_de(("conta_sopa",) + FAVORES_COM_JOICE), joice=True)
+            $ autopiloto.ligar(rota, "primeira", forcar=["Quero namorar você.", "Tento resolver por conta própria"], mapa="favores", favores=["jardim_joice:" + e for e in FAVORES_JARDIM] + autopiloto.alvos_de(FAVORES_COM_JOICE), joice=True)
+            $ autopiloto.ap.celular_joice = 1
         elif eval jeito == "cheio":
             $ autopiloto.ligar(rota, "primeira", forcar=["Tento resolver por conta própria"], joice=True)
         else:
