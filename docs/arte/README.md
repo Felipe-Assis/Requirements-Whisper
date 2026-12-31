@@ -17,6 +17,7 @@ Feitos no projeto, em 30/12/2026, para a abertura, a cozinha e o epílogo. Não 
 
 - **Letra:** `game/fonts/mao/escrita.ttf` (Escrita da Republica Regular, 114 caracteres). Os traços de caneta estão escritos em `tools/arte/abertura.py`. O que ela não desenha sai na fonte do jogo.
 - **Papéis:** `game/images/abertura/` (`contas`, `escala`, `escala_nova`, `ficha` e `lista`, em WebP), desenhados pelo mesmo script. O texto dos papéis é do jogo e pode ser traduzido.
+- **Licença:** a letra e os papéis são obra original do projeto e entram no jogo como parte dele, nos mesmos termos do resto da arte própria. Não derivam de outra fonte, então não há licença de terceiros a cumprir nem arquivo de licença a distribuir. Nenhuma licença aberta foi dada para uso fora do jogo. Isso cabe ao dono do projeto.
 - **Para refazer:** `py -3 tools/arte/abertura.py`, com Pillow e fontTools. A letra muda só na data e na soma de verificação.
 
 ## Estilo atual: C (mescla aprovada em 2026-11-02)
