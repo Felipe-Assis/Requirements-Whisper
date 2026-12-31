@@ -1,6 +1,6 @@
 # Quem fala
 
-As falas do jogo que têm voz. O texto vem do roteiro e a direção de cada uma está em [`lotes/`](lotes/). Depois de mudar um lote, ou o texto de uma fala escolhida, rode `py -3 -B tools/voz_cena.py`: ele refaz `game/data/voz_cena.json` e a tabela do fim desta página. `tools/test_voz_cena.py` confere tudo.
+As falas do jogo que têm voz. O texto vem do roteiro e a direção de cada uma está em [`lotes/`](lotes/). Depois de mudar um lote, ou o texto de uma fala escolhida, rode `py -3 -B tools/voz_cena.py`: ele refaz `game/data/voz_cena.json` e a tabela do fim desta página. O programa recusa palavra diferente da tela e trecho `neutral` sem o motivo escrito no campo `neutro` do item. `tools/test_voz_cena.py` confere tudo. O que mudou na direção de 31/12 está em [direcao-das-falas.md](direcao-das-falas.md).
 
 ## O que cada lote cobre
 
