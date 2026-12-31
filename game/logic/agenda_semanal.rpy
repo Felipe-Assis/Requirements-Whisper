@@ -27,16 +27,16 @@ init python:
             2: _("Essa semana a gente ouve as médicas. Pensa em perguntas sobre o dia a dia delas, não em telas prontas."),
             3: _("Agora o cadastro de paciente vira caso de uso. As exceções também entram, tá?"),
             4: _("Essa semana a gente senta com a equipe de arquitetura. Traz suas anotações da especificação."),
-            5: _("Semana de plano: o que cabe no prazo, o que é risco e o que fica pra depois. Nada de prometer no escuro."),
-            6: _("Chegou a hora do código. Escolher bem a abordagem agora poupa retrabalho lá na frente."),
+            5: _("Essa semana a gente vai montar o plano. Antes de prometer um prazo, vamos ver o que cabe, o que pode atrasar e o que dá pra deixar pra depois."),
+            6: _("A gente começa a programar essa semana. Vamos pensar um pouco em como fazer, pra não ter que refazer tudo depois?"),
             7: _("Semana de testes e segurança. A gente tenta quebrar o sistema antes que alguém de fora tente."),
-            8: _("Última semana: implantação e apresentação. Respira, que você já sabe mais do que imagina.")},
+            8: _("Já é a última semana! A gente vai implantar o sistema e fazer a apresentação. Respira um pouquinho. Você aprendeu mais do que acha nessas semanas.")},
         "startup": {
             2: _("Essa semana a gente entrevista quem usa o app. Bora chegar com pergunta aberta, nada de vender ideia pronta."),
             3: _("Essa semana, aquele gasto repetido vai parar no quadro. Vamos escrever o que o app tem que fazer."),
-            4: _("Agora a gente abre o capô e descobre por que o gasto duplica quando sincroniza."),
-            5: _("Hora de fazer caber no quadro. Muita ideia, pouca gente. Vamos escolher o que entra."),
-            6: _("Semana de código! PR pequeno, teste junto e revisão sem drama."),
+            4: _("Bora ver o que acontece quando o app sincroniza? Quero descobrir por que aquele gasto aparece duas vezes."),
+            5: _("Vamos olhar o quadro? Do jeito que tá, não tem gente pra fazer tudo isso. O que vocês acham que dá pra pegar primeiro?"),
+            6: _("Essa semana a gente vai programar! Mandem o teste junto com o PR e tentem deixar o PR pequeno, que aí fica bem mais fácil de revisar."),
             7: _("Vamos testar o app como se o semestre já tivesse começado. Carga, token, tudo."),
             8: _("Semana de lançamento, com demo day no fim. Eu tô animada. E você?")},
         "corporativo": {
@@ -45,7 +45,7 @@ init python:
             4: _("Nesta semana vamos abrir o desenho do sistema antigo com a equipe. Tem muita coisa ligada a ele."),
             5: _("Semana de planejamento. Toda mudança passa pelo comitê, então dependência e risco precisam estar no papel."),
             6: _("Vamos mexer no código do legado. Devagar e sem perder histórico."),
-            7: _("Semana de testes: perfis, permissões e regressão. O legado não perdoa pressa."),
+            7: _("Nesta semana vamos testar os perfis e as permissões e fazer os testes de regressão. Vamos com calma, que é fácil deixar passar alguma coisa no sistema antigo."),
             8: _("Chegou a janela de implantação. Plano de volta pronto, e o resto a gente faz com calma.")},
     }
     # (semana de abertura, decisão, fala se acertou sozinha, fala após revisão guiada)
@@ -70,7 +70,7 @@ init python:
             "liberou": _("Tudo bem, vou liberar essa noite na agenda. Aproveita pra descansar."),
             "mantida": _("Combinado. Deixei anotado aqui."),
             "depois": _("Sem pressa. Até a gente conversar, vale o que já estava combinado."),
-            "falta": _("Vi que a noite reservada ficou vazia. Sem problema nenhum. Se quiser, tem janela de novo nesta semana.")},
+            "falta": _("Vi que você não foi naquela noite que a gente tinha reservado. Tudo bem. Se quiser tentar de novo, ainda tem horário nesta semana.")},
         "startup": {
             "pedido": _("Vi que você quer estudar com a turma. Quer deixar o grupo como opção na quinta?"),
             "aceito": _("Pode escolher o grupo na agenda. Se tiver aula marcada, libera a noite primeiro."),

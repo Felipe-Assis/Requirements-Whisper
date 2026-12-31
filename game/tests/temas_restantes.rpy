@@ -575,8 +575,8 @@ testsuite temas_restantes:
         parameter (convite, recado, tarefa, guto, mensagem, lia) = [
             ("vago", "Chamar Joice", "lavar", "Aquela do ‘é urgente’", "dessa vez vc explicou", "No jantar você lavou a louça"),
             ("vago", "Mandar uma foto", "mesa", "Aquela do ‘é urgente’", "hoje nem legenda tem", "No jantar você pôs a mesa"),
-            ("claro", "Mandar uma foto", "mesa", "Eu conheço a Joice", "Ué. Essa folha é minha??", "No jantar você pôs a mesa"),
-            ("nenhum", "Chamar Joice", "lavar", "O desenho tem dona?", "Ué. Essa folha é minha??", "No jantar você lavou a louça")]
+            ("claro", "Mandar uma foto", "mesa", "Eu conheço a Joice", "ué, essa folha é minha??", "No jantar você pôs a mesa"),
+            ("nenhum", "Chamar Joice", "lavar", "O desenho tem dona?", "ué, essa folha é minha??", "No jantar você lavou a louça")]
         $ contato_favor_guto = True
         $ rw_tr.rota("saude")
         $ rw_tr.vinculos(True, True, tarefa)

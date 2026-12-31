@@ -84,13 +84,13 @@ init python:
         _("Saiu café."),
     )
     TAPA_DICAS = (
-        _("Ela acorda de lado. Sempre foi assim."),
+        _("Sempre tive que dar um tapa aqui do lado para ela ligar."),
         _("Chiou? Então tira a mão. Dá um tempo para ela."),
-        _("A tampa está pedindo. Atende."),
+        _("Viu a tampa pulando? Agora é nela que você bate."),
         _("Agora é onde o café sai."),
     )
     TAPA_FALHAS = (
-        _("Segui o papel e ela nem acendeu. Faltou o passo que acorda a máquina."),
+        _("Segui o papel e ela nem acendeu. Faltou anotar o que tem que fazer pra ligar a máquina."),
         _("Ela chiou, e o papel acaba antes de o ponteiro subir. Era para fazer mais alguma coisa?"),
         _("O ponteiro está no verde e a tampa pulando. O papel não diz o que eu faço com ela."),
         _("Está tudo quieto e o bico treme. O papel para aí."),
@@ -230,10 +230,10 @@ init python:
             "achou": _("Em cima da mesa de costura. Uma pessoa organizada teria vergonha."), "ali": _("Ali, na luz. Em cima da mesa de costura.")},
         "caderno": {"x": 47.0, "y": 71.0, "w": 7.6, "imagem": "caderno_chao", "nome": _("caderno"), "criterio": _("O caderno"),
             "pista": _("Falta o caderno, que eu não fico meia hora parada. Estava na mesinha. Se não está em cima, caiu."),
-            "achou": _("No tapete, embaixo da mesa. Ele também se assustou."), "ali": _("Ali, na luz. Embaixo da mesinha.")},
+            "achou": _("Caiu no tapete, embaixo da mesa. Também, com o susto que eu levei!"), "ali": _("Ali, na luz. Embaixo da mesinha.")},
     }
     LANTERNA_OUTRAS = {
-        "arara": {"x": 71.0, "y": 40.0, "nome": _("arara de roupas"), "fala": _("Calma. É a arara. Ela sempre fica assim quando chega visita.")},
+        "arara": {"x": 71.0, "y": 40.0, "nome": _("arara de roupas"), "fala": _("Calma, é a arara de roupas. Toda visita que vem aqui leva um susto com ela.")},
         "sofa": {"x": 18.0, "y": 58.0, "nome": _("manta no sofá"), "fala": _("A manta fica. É a única aqui que não reclama do frio.")},
         "planta": {"x": 36.0, "y": 45.0, "nome": _("planta"), "fala": _("Boa noite, Marlene. Ela não gosta de luz na cara.")},
         "quadro": {"x": 15.5, "y": 25.0, "nome": _("quadro"), "fala": _("No escuro ele parece um rosto. No claro também, mas eu finjo que não.")},
@@ -289,7 +289,7 @@ init python:
         elif tipo == "acende" and not lanterna_falta(e):
             e["aceso"] = True
             rw_audio_sfx("fosforo_risca")
-            e["fala"] = ("joice", __("Ficou melhor do que com a luz. Não conta para a luz."))
+            e["fala"] = ("joice", __("Olha, gostei mais assim, à luz de vela. Não era pra eu estar torcendo pra luz demorar a voltar, né?"))
             return True
         return False
 
@@ -335,20 +335,20 @@ init python:
                     _("{davi}: \"Essa é a melhor. Parece a nossa primeira semana.\"")),
         },
         "corporativo": {
-            0: ("valeria", _("{co_dev} deixou o celular disparando no canteiro e veio correndo. São vinte e quatro fotos. Escolhe a que é nossa, não a mais bonita.")),
+            0: ("valeria", _("{co_dev} deixou o celular disparando no canteiro e veio correndo. São vinte e quatro fotos. Escolha uma que tenha a cara da equipe, mesmo que não seja a mais bonita.")),
             3: ("jorge", _("Eu pisco com muita calma. É por isso que saio assim em tantas.")),
             9: ("ingrid", _("Estou conferindo se todos vieram. Alguém tinha que conferir.")),
             15: ("kaua", _("Corri doze metros em dez segundos. Isso tem que entrar na ata.")),
             "todos": ("ingrid", _("Registrado. Todos de olho aberto, na mesma foto.")),
             "dica": ("kaua", (_("Eu só chego na foto {n}. Procura daqui para a frente."), _("Está perto. Anda mais uma ou duas."), _("Esta aqui. Até o {co_legado} está de olho aberto."))),
             "fim": (_("{jorge}: \"Cada um pisca no seu ritmo. Já tive defeito assim no fechamento: só aparecia quando duas rotinas caíam no mesmo minuto.\""),
-                    _("{valeria}: \"Uma pessoa ficou fora do combinado. Está ótimo. Toda equipe tem uma.\""),
+                    _("{valeria}: \"Uma pessoa saiu diferente do que a gente combinou, mas eu gostei da foto assim mesmo. Sempre tem alguém na equipe que se distrai na hora, não é?\""),
                     _("{kaua}: \"Essa é a melhor. Parece o Compasso na primeira semana.\"")),
         },
         "saude": {
             0: ("emily", _("{developer_coding} deixou o celular disparando no balcão e veio correndo. São vinte e quatro fotos. Pode ser a mais certinha ou a mais torta, você escolhe.")),
             3: ("lucas", _("Eu juro que não estava rindo. Tá, nessa eu estava.")),
-            9: ("cesar", _("Eu avisei quando ia disparar. Ninguém olha para quem avisa.")),
+            9: ("cesar", _("Eu avisei bem na hora do disparo. Alguém olhou pra mim? Ninguém!")),
             15: ("emily", _("Como é que eu pisco justo na hora? Toda vez.")),
             "todos": ("emily", _("Para tudo. Todo mundo de olho aberto!")),
             "dica": ("joseph", (_("Eu só chego na foto {n}. Procura daqui para a frente."), _("Está perto. Anda mais uma ou duas."), _("Esta aqui. Até o {developer_ai} está sério."))),

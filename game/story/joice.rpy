@@ -10,8 +10,8 @@ label joice_apresentacao:
         "Ouvir a mensagem de [NOME_JOICE]":
             show screen joice_mensagem_abertura
             with dissolve
-            joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer."
-            joice "(mensagem) Vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?"
+            joice "(mensagem) é hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer"
+            joice "(mensagem) vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?"
             $ recados_entregar("joice_candidaturas")
             $ conversa_ler("joice")
             menu (tipo="conversa"):

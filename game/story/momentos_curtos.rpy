@@ -93,9 +93,9 @@ label momento_tres_mangas:
     call mensagem_recebida_entrada("joice") from _momento_mangas_mensagem
     show joice portrait at retrato_remoto
     with dissolve
-    joice "(mensagem) Oii. Pedi pra IA adaptar o molde de uma blusa minha de malha pra um tecido que não estica. Testei num lençol velho."
+    joice "(mensagem) oii, pedi pra IA adaptar o molde de uma blusa minha de malha pra um tecido que não estica. Testei num lençol velho"
     $ papo_guardar("joice", "chega:joice_blusa", foto="images/momentos/blusa_parada.webp")
-    joice "(mensagem) Parada eu sou uma modelo. Me mexi, acabou 😅"
+    joice "(mensagem) parada eu sou uma modelo. Aí fui me mexer e pronto 😅"
     $ papo_guardar("joice", "joice_blusa:2", foto="images/momentos/blusa_braco.webp")
     window hide
     call screen momento_foto
@@ -104,13 +104,13 @@ label momento_tres_mangas:
         "O que você responde a Joice?"
         "O que mudou de uma pra outra?":
             $ papo_responder("joice", "joice_blusa:eu", _("O que mudou de uma pra outra?"))
-            joice "(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto."
+            joice "(mensagem) a velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto"
             $ papo_guardar("joice", "joice_blusa:3")
-        "Solta aí atrás e experimenta de novo.":
-            $ papo_responder("joice", "joice_blusa:eu", _("Solta aí atrás e experimenta de novo."))
-            joice "(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk"
+        "Solta aí atrás e experimenta de novo":
+            $ papo_responder("joice", "joice_blusa:eu", _("Solta aí atrás e experimenta de novo"))
+            joice "(mensagem) soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk"
             $ papo_guardar("joice", "joice_blusa:3")
-    joice "(mensagem) Vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado."
+    joice "(mensagem) vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado"
     $ papo_guardar("joice", "joice_blusa:4")
     hide joice
     with dissolve

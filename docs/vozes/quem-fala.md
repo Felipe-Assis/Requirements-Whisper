@@ -1,6 +1,6 @@
 # Quem fala
 
-As falas do jogo que têm voz. O texto vem do roteiro e a direção de cada uma está em [`lotes/`](lotes/). Depois de mudar um lote, ou o texto de uma fala escolhida, rode `py -3 -B tools/voz_cena.py`: ele refaz `game/data/voz_cena.json` e a tabela do fim desta página. `tools/test_voz_cena.py` confere tudo.
+As falas do jogo que têm voz. O texto vem do roteiro e a direção de cada uma está em [`lotes/`](lotes/). Depois de mudar um lote, ou o texto de uma fala escolhida, rode `py -3 -B tools/voz_cena.py`: ele refaz `game/data/voz_cena.json` e a tabela do fim desta página. O programa recusa palavra diferente da tela e trecho `neutral` em fala sem `"leitura": true`. `tools/test_voz_cena.py` confere tudo. O que mudou na direção de 31/12 está em [direcao-das-falas.md](direcao-das-falas.md).
 
 ## O que cada lote cobre
 
@@ -16,7 +16,6 @@ Um lote com `-espera` no nome fica fora do jogo e da gravação, mesmo quando as
 | Lote | Espera | Falas |
 |---|---|---|
 | `entrevista-doutoras-espera` | A `evo/3b-j05` entrar. O texto já é o da divisão aprovada em 31/12 (`cb0012f8`) | 15: Emily 11, Nathalia 3 e Michelle 1 |
-| `ligacao-incidente-espera` | A `evo/3c` entrar. A divisão dos casos (`cdfeb9fa`) não mexeu nestas | 7, da Rosângela e do Kauã |
 | `papo-vo-espera` | A `evo/3e` entrar | 13 áudios da Vó. Em cada partida chegam dois: o do mamoeiro, na semana 2, e o do fim, que muda com a rota e com a ligação. Com a mensagem da abertura, são três falas, fora as ligações |
 | `presenca-robo-espera` | O dono aprovar a proposta da `evo/criancas` | 21, a cena do robô inteira: Yasmin 11, Samuel 3 e Aline 7. As vozes e as falas das crianças foram reprovadas em 31/12 |
 
@@ -77,7 +76,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Joice (`joice`) | 9 |  | Todas | `favores/03_concurso_joice.rpy` 6, `joice.rpy` 3 |
 | Jorge (`co_legado`) | 19 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 3, `rota_corporativo/co_02_ciclo_legado.rpy` 3, `rota_corporativo/co_14_comemoracao.rpy` 4, `rota_corporativo/co_16b_incidente.rpy` 9 |
 | Joseph (`developer_coding`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act2_levantamento/scene_8_cafe_informal.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
-| Kauã (`co_dev`) | 33 | 1 | Corporativo | `rota_corporativo/co_01_chegada.rpy` 2, `rota_corporativo/co_02_ciclo_legado.rpy` 2, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 27 |
+| Kauã (`co_dev`) | 34 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 2, `rota_corporativo/co_02_ciclo_legado.rpy` 2, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 28 |
 | Lia (`favor_lia`) | 7 |  | Todas | `favores/05_jantar.rpy` 5, `intermissoes/convivencia.rpy` 2 |
 | Lorena (`st_qualidade`) | 11 |  | Startup | `intermissoes/startup/mentoria.rpy` 5, `rota_startup/st_01_chegada.rpy` 2, `rota_startup/st_07_social.rpy` 2, `rota_startup/st_14_comemoracao.rpy` 2 |
 | Lucas (`developer_ai`) | 4 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act2_levantamento/scene_8_cafe_informal.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2 |
@@ -90,7 +89,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Rayane (`st_npc_rayane`) | 9 |  | Startup, Todas | `interiores/ladeira.rpy` 1, `intermissoes/convivencia.rpy` 2, `intermissoes/startup/mentoria.rpy` 6 |
 | Renato Nakamura (`copa_renato`) | 7 |  | Todas | `favores/16_campeonato.rpy` 5, `intermissoes/convivencia.rpy` 2 |
 | Robert (`developer_management`) | 4 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 3 |
-| Rosângela (`co_supervisora`) | 11 | 6 | Corporativo, Todas | `intermissoes/convivencia.rpy` 1, `intermissoes/corporativo/s07.rpy` 1, `rota_corporativo/co_05_entrevista.rpy` 3, `rota_corporativo/co_16b_incidente.rpy` 6 |
+| Rosângela (`co_supervisora`) | 17 |  | Corporativo, Todas | `intermissoes/convivencia.rpy` 1, `intermissoes/corporativo/s07.rpy` 1, `rota_corporativo/co_05_entrevista.rpy` 3, `rota_corporativo/co_16b_incidente.rpy` 12 |
 | Samuel (`samuel`) | 0 | 3 |  |  |
 | Seu Ademar (`favor_ademar`) | 9 |  | Todas | `favores/06_cineclube.rpy` 5, `interiores/ladeira.rpy` 2, `intermissoes/convivencia.rpy` 2 |
 | Seu Ivo (`saude_npc_ivo`) | 7 |  | Saúde, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 3, `intermissoes/saude/retornos_pessoas.rpy` 2 |

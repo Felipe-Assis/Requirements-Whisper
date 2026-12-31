@@ -4,6 +4,7 @@
 
 O texto vem sempre do roteiro. Lote terminado em -espera fica fora do jogo e da gravação, até o texto
 ou a aprovação dele fechar. Para entrar, as falas passam para um lote sem -espera.
+Antes de escrever, confere os lotes: as palavras são as da tela, e trecho neutro só em fala com "leitura": true.
 """
 
 from collections import Counter
@@ -19,8 +20,12 @@ else:
     from aplica_falas import Trecho, codigo, ler_roteiro
 
 RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "docs/vozes"))
+from fala import limpa, sem_marcas  # noqa: E402
+
 SAIDA = RAIZ / "game/data/voz_cena.json"
 LOTES = RAIZ / "docs/vozes/lotes"
+ROBO = "presenca-robo-espera"            # Yasmin e Samuel: quem dirige é a coordenação
 AGENDA = "logic/agenda_semanal.rpy"
 QUEM_FALA = RAIZ / "docs/vozes/quem-fala.md"
 MARCO = "<!-- Daqui para baixo quem escreve é tools/voz_cena.py. -->\n"
@@ -95,6 +100,40 @@ def grupo(lote):
     return lote.split("-")[0] if lote.startswith(("apresentacao", "presenca", "retomada")) else "cena"
 
 
+# Como cada número e sigla é dito. Forma nova só entra aqui, junto com o README das vozes.
+POR_EXTENSO = {
+    "R$ 20": "vinte reais", "22%": "vinte e dois por cento", "4h20": "quatro e vinte", "18h30": "dezoito e trinta",
+    "20": "vinte", "25": "vinte e cinco", "30": "trinta", "40": "quarenta", "1999": "mil novecentos e noventa e nove",
+    "2008": "dois mil e oito", "2015": "dois mil e quinze", "2018": "dois mil e dezoito",
+    "AUDIT": "áudit", "NETT": "nét", "ByeByeFumo": "Bye Bye Fumo", "Dra.": "doutora",
+    "API": "á pê í", "CAB": "cê á bê", "CEO": "cê í ó", "CPF": "cê pê éfe", "CTO": "cê tê ó", "IA": "í á",
+    "MVP": "eme vê pê", "PDF": "pê dê éfe", "PR": "pê érre", "QA": "quiú ei", "SGC": "ésse gê cê", "TI": "tê í",
+    "VPN": "vê pê ene",
+}
+
+
+def palavras(texto):
+    return re.findall(r"[\w$%]+", sem_marcas(texto).lower())
+
+
+def problemas(pedidos=None):
+    """A pontuação do pedido é livre; as palavras são as da tela. Neutro só em "leitura"."""
+    falas, saida = roteiro() | papo(), []
+    for lote, itens in (pedidos or lotes()).items():
+        for item in itens:
+            if lote != ROBO and item.get("leitura") is not True and any(e == "neutral" for e, _ in item["trechos"]):
+                saida.append(f"{lote}: {item['id']} tem trecho sem emoção, e não é leitura em voz alta.")
+            if item["id"] not in falas:
+                continue                        # texto que ainda está em outra branch
+            fala = falas[item["id"]][1]
+            texto = limpa(tela(fala.texto))
+            for escrito, dito in POR_EXTENSO.items():
+                texto = re.sub(rf"(?<!\w){re.escape(escrito)}(?!\w)", dito, texto)
+            if pessoa(fala.locutor) != item["quem"] or palavras(texto) != palavras(" ".join(t for _, t in item["trechos"])):
+                saida.append(f"{lote}: {item['id']} não diz as palavras da tela, ou é de outra pessoa.")
+    return saida
+
+
 def monta():
     falas, saida = roteiro(), {}
     for lote, itens in lotes().items():
@@ -139,6 +178,8 @@ def quem_fala():
 
 
 if __name__ == "__main__":
+    if erros := problemas():
+        sys.exit("\n".join(erros))
     try:
         SAIDA.write_text(monta(), encoding="utf-8", newline="\n")
         QUEM_FALA.write_text(quem_fala(), encoding="utf-8", newline="\n")

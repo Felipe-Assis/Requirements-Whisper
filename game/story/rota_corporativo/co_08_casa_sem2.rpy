@@ -50,14 +50,14 @@ label co_08_casa_sem2:
     call mensagem_recebida_entrada("co_dev") from _feedback_co_08_casa_sem2_44
     show co_dev portrait at retrato_remoto
     with dissolve
-    co_dev "(mensagem) Olha o que eu fiz kkk"
+    co_dev "(mensagem) olha o que eu fiz kkk"
     $ papo_guardar("co_dev", "chega:co_s2_moldura")
     "{i}É uma foto do comentário \"NAO MEXER - JT 2010\", agora dentro de uma moldura dourada desenhada. A plaquinha de baixo está em branco.{/i}"
     $ conversa_entregar("co_dev", "co_s2_moldura:foto", "co_dev", __("📷 “NAO MEXER - JT 2010” numa moldura dourada. A plaquinha está em branco"), lida=True)
-    co_dev "(mensagem) Já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]."
+    co_dev "(mensagem) já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]"
     $ papo_guardar("co_dev", "co_s2_moldura:2")
 
-    co_dev "(mensagem) Só a plaquinha ainda dá pra mudar. O que eu escrevo nela?"
+    co_dev "(mensagem) só a plaquinha ainda dá pra mudar. O que vc escreveria nela?"
     $ papo_guardar("co_dev", "co_s2_moldura:3")
 
     # Jorge responde no grupo: em particular, seria mais uma conversa que chega sozinha na semana.
@@ -68,14 +68,14 @@ label co_08_casa_sem2:
             $ co_placa_kaua = "tombado"
             $ papo_responder("co_dev", "co_s2_moldura:eu", _("“Patrimônio tombado”"))
             $ add_friendship_point("co_dev", 1)
-            co_dev "(mensagem) kkkkk exatamente. Só com RFC e escolta armada."
+            co_dev "(mensagem) kkkkk exatamente! Só com RFC e escolta armada"
             $ papo_guardar("co_dev", "co_s2_moldura:4")
 
         "“Era para trocar na semana seguinte”":
             $ co_placa_kaua = "semana"
             $ papo_responder("co_dev", "co_s2_moldura:eu", _("“Era para trocar na semana seguinte”"))
             $ add_friendship_point("co_legado", 1)
-            co_dev "(mensagem) kkkk aposto que era isso mesmo. Vou mandar no grupo pra ver se o [NOME_CO_LEGADO] confirma"
+            co_dev "(mensagem) kkkk aposto que era isso msm. Vou mandar no grupo pra ver se o [NOME_CO_LEGADO] confirma"
             $ papo_guardar("co_dev", "co_s2_moldura:4")
             $ conversa_entregar("grupo_corporativo", "co_s2_placa", "co_dev", __("📷 “NAO MEXER - JT 2010” numa moldura dourada. Na plaquinha: “Era para trocar na semana seguinte”"), lida=True)
             hide co_dev

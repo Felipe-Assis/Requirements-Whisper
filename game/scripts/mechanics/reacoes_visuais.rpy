@@ -53,7 +53,7 @@ label vn_reacao_startup:
     show screen vn_sinal_releitura
     with vn_reacao_suave
     "{i}[NOME_ST_QUALIDADE] acompanha as linhas do documento com o dedo. [NOME_ST_MENTORA] relê a última e confirma com a cabeça.{/i}"
-    "{i}Cancelar também é um resultado. O texto precisa dizer o que fica, não só o que some.{/i}"
+    "{i}E se a pessoa cancelar? Também preciso escrever que, nesse caso, a lista de gastos e o total continuam como estavam.{/i}"
     hide screen vn_folha
     hide screen vn_sinal_releitura
     with vn_reacao_suave

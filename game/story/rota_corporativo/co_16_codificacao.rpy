@@ -165,7 +165,7 @@ label co_16_codificacao:
             call mensagem_recebida_entrada("co_mentora") from _feedback_co_16_codificacao_147
             show co_mentora portrait at retrato_remoto
             with dissolve
-            co_mentora "(mensagem no grupo da equipe) Vi a aprovação aqui no canal. Revisão existe justamente para um segundo olhar. Os testes passaram porque nenhum chama a API."
+            co_mentora "(mensagem no grupo da equipe) Vi a aprovação aqui no canal. É por isso que a gente pede para outra pessoa revisar também. Os testes passaram porque nenhum deles chama a API."
             $ papo_guardar("grupo_corporativo", "co_s6_revisao", "co_mentora")
             hide co_mentora
             with dissolve

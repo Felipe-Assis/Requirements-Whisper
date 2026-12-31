@@ -34,7 +34,7 @@ label jogos_papo_davi:
     with dissolve
     st_mobile "(mensagem) fala! abri o joguinho da louça agora, primeira vez na semana"
     $ papo_guardar("st_mobile", "chega:jogos_davi")
-    st_mobile "(mensagem) sabia q brilha quando a tampa acha o pote? fiquei olhando o brilho e caiu tudo"
+    st_mobile "(mensagem) sabia q brilha quando a tampa acha o pote? fiquei olhando o brilho e caiu tudo kkk"
     $ papo_guardar("st_mobile", "jogos_davi:2")
     menu (tipo="conversa"):
         "Brilho, é?":
@@ -70,8 +70,8 @@ label jogos_recado_ivo:
         "O senhor não gosta de pombo?":
             $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("O senhor não gosta de pombo?"))
             saude_npc_ivo "(mensagem) Gosto. Com os da praça eu me dou bem. É só no telefone que a gente briga."
-        "É um bom nome. A árvore merece":
-            $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("É um bom nome. A árvore merece"))
+        "É um bom nome. A árvore merece.":
+            $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("É um bom nome. A árvore merece."))
             if jogos_passou_do_ivo():
                 saude_npc_ivo "(mensagem) Merece. Ela não joga, mas aparece na lista."
             else:

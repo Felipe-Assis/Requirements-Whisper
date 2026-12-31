@@ -40,9 +40,9 @@ define jogos.CONVITE = dict(
         corporativo=("co_dev", (_("fala. preciso de alguém pra testar uma parada"),
             _("é frescobol. joguei com o Jorge, ele segura o celular com as duas mãos e conta em voz alta")))),
     pombo=dict(
-        saude=("developer_coding", (_("Fiz uma besteira. Baixei um jogo de pombo."),)),
-        startup=("st_estudante", (_("Égua, olha esse jogo. É pombo querendo roubar pão na chapa 😂"),)),
-        corporativo=("co_solicitante", (_("Fala! Achei um jogo que roda sem sinal. Isso é raro"),))))
+        saude=("developer_coding", (_("Fiz uma besteira. Baixei um jogo de pombo"),)),
+        startup=("st_estudante", (_("égua, olha esse jogo! É pombo querendo roubar pão na chapa 😂"),)),
+        corporativo=("co_solicitante", (_("Fala! Achei um jogo que roda sem sinal. Isso é raro."),))))
 
 # Seis posições, das semanas 3 a 8. None é quem ainda não aparece.
 #   quem: contatos que precisam estar no celular, salvo quando "exige" diz outra regra.

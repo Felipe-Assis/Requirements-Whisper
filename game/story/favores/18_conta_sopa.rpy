@@ -546,25 +546,25 @@ label favor_conta_sopa_chamar_joice:
             $ papo_responder("joice", "joice_conta_sopa:eu", _("Corre aqui na cozinha, é urgente"))
             call mensagem_recebida_entrada("joice") from _favor_conta_sopa_mensagem_vago
             show joice portrait at retrato_remoto
-            joice "(mensagem) O que houve?? Alguém se machucou?"
+            joice "(mensagem) o que houve?? Alguém se machucou?"
             $ papo_guardar("joice", "joice_conta_sopa:2")
             "{i}Você responde que não, que é a conta da sopa.{/i}"
-            $ papo_responder("joice", "joice_conta_sopa:eu2", _("Não! É a conta da sopa"))
-            joice "(mensagem) Que susto! Tô entrando na aula agora. Depois vc me conta"
+            $ papo_responder("joice", "joice_conta_sopa:eu2", _("não! É a conta da sopa"))
+            joice "(mensagem) que susto! Tô entrando na aula agora. Depois vc me conta"
             $ papo_guardar("joice", "joice_conta_sopa:3")
             hide joice
             favor_lia "Urgente é incêndio. Vamos nós três mesmo."
             return
         "Escrever para Joice que Guto quer ensaiar uma conversa difícil e precisa de alguém sincero":
             $ favor_escolher("conta_sopa", "convite_joice", "claro")
-            $ papo_responder("joice", "joice_conta_sopa:eu", _("O Guto quer ensaiar uma conversa difícil e precisa de alguém sincero. Vem?"))
+            $ papo_responder("joice", "joice_conta_sopa:eu", _("o Guto quer ensaiar uma conversa difícil e precisa de alguém sincero. Vem ajudar a gente?"))
         "Ficar só vocês três":
             $ favor_escolher("conta_sopa", "convite_joice", "nenhum")
             favor_guto "Nós três, então. Menos gente pra me ver gaguejar."
             return
     call mensagem_recebida_entrada("joice") from _favor_conta_sopa_mensagem
     show joice portrait at retrato_remoto
-    joice "(mensagem) Sinceridade é comigo mesmo kkk Tô na padaria aqui da rua. Levo pão?"
+    joice "(mensagem) sinceridade é cmg mesmo kkk tô na padaria aqui da rua. Levo pão?"
     $ papo_guardar("joice", "joice_conta_sopa:2")
     hide joice
     favor_guto "Diz que sim! Pão é sempre sim."
