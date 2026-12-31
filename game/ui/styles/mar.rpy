@@ -270,7 +270,11 @@ init -1 python:
         vec3 cor=areia;
         if(d>0.){
             float sulco=tinta(vec2(x/175.,y/31.+t*1.4));
-            float espuma=1140.*avanco-192.-y+170.*(mancha(vec2(x/250.,t*.33+1.3))-.5);
+            float pulso=tinta(vec2(x/237.+t*.29,t*1.37+6.));
+            float curva=31.*sin(x*.0103+1.8*t)+17.*sin(x*.0247-2.9*t)+8.*sin(x*.0531+t);
+            float lingua=smoothstep(.39,.83,pulso);
+            float espuma=1140.*avanco-225.-y+160.*(mancha(vec2(x/320.,1.3+t*.44))-.5);
+            espuma+=lingua*(54.+curva)+15.*(recorte-.5);
             vec2 espumaUV=vec2(x+8.*sin(t*2.+y*.02),y-1140.*avanco);
             espumaUV+=vec2(6.*sin(espumaUV.y*.035)+5.*sin(x*.024),9.*sin(x*.033)+4.*sin(x*.051));
             float lobos=bolha(espumaUV/87.,2.);
@@ -280,8 +284,12 @@ init -1 python:
             vec3 ceu=mix(vec3(.10,.43,.53),vec3(.42,.85,.84),sulco);
             vec3 agua=mix(areia,ceu*u_mar_cor,.16+.75*smoothstep(0.,490.,d));
             agua+=vec3(.19,.16,.13)*smoothstep(.56,.73,sulco);
-            float renda=1.-smoothstep(8.,68.,abs(espuma-32.+21.*sin(x*.028)));
-            float faixa=1.-smoothstep(45.,123.,abs(espuma-32.));
+            float volume=smoothstep(.17,.61,tinta(vec2(x/153.-.46*t,4.+t*.84)));
+            float largura=12.+75.*volume;
+            float cauda=smoothstep(0.,135.,espuma);
+            float renda=(1.-smoothstep(.14,1.,abs(espuma)/largura))*(.42+.58*volume);
+            float faixa=(1.-smoothstep(.39,1.,abs(espuma)/(largura+28.+cauda*98.)))*(.42+.58*volume);
+            faixa*=1.-cauda*smoothstep(.23,.67,sulco);
             float branca=renda*smoothstep(-.083,-.025,furos);
             float borda=1.-smoothstep(.006,.061,abs(furos));
             branca=max(branca,.78*borda*faixa*smoothstep(.06,.46,renda));
