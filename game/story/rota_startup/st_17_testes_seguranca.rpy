@@ -174,6 +174,7 @@ label st_17_testes_seguranca:
     show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Égua, que bom. Então apaga de verdade. Posso falar pras meninas sem medo."
+    call st_aviso_bia from _st17_aviso_bia
     hide st_estudante
     with dissolve
 

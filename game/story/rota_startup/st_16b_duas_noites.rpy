@@ -201,6 +201,7 @@ label st_16b_fim:
     st_mentora "Li a sua mensagem no caminho. A gente escreve pras 212 pessoas até as seis. O que elas precisam saber?"
     st_ceo "Que o telefone delas ficou aberto desde quarta à noite e que já fechou. E que, se alguém ligar falando da bolsa, não sou eu."
     st_mentora "Bom. Põe também o que ainda falta descobrir. O Otávio tá olhando os acessos."
+    call st_aviso_escreve from _st_16b_aviso
     show st_ceo neutral at st_lugar("passagem")
     $ cam25_foco(0.52, 0.34, 1.12, t=2.0)
     st_ceo "Eu assino. Fui eu que pedi o telefone delas."
