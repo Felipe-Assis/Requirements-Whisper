@@ -697,3 +697,13 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > E sobre as vozes (precisa aguardar até ter certeza q os textos nao vao mais mudar?) Ou começar pelo o q tem menos probabilidade de mudar para evitar retrabalho
 
 **Como a coordenação leu.** Gravar já, em paralelo com os testes, começando pelas falas que nenhuma frente aberta muda. Medido em 31/12: 5.309 de 5.749 falas estão paradas; a entrevista da Bia inteira, também. As cenas das doutoras e do incidente têm poucas falas em mudança, gravadas por último.
+
+> Pode favorecer utilizacao do Astra 6.3 (quero usar mais o codex pois tem um reset supostamente agendado para ano novo).
+
+> Se o C: ficar cheio, pode mover para outro disco ou deletar o q ja foi integrado (voce decide)
+
+**Como a coordenação leu.** Frente nova vai para o Astra, com o Opus revisando; quem já está no meio de um trabalho termina. Às 10h15 de 31/12 o Codex tinha 69% da semana e o Claude, 60%. No mesmo horário abriram quatro frentes com o Astra: equipe da Saúde e Rafael, segunda leva da tradução, textos que faltavam revisar e pés, emendas e céu. O C: estava com 6,4 GB; saíram seis cópias de trabalho já integradas, e as novas ficam em `X:/dev-tmp/requirements-whisper/trabalho/`.
+
+> Mais 1 único pedido, como ficaram as distribuições de fala dos personagens principais de cada rota? Lembro q emily ficava com 25% da área da saúde, com as mudanças ficou com quanto? E os demais?
+
+**Medido em 31/12, 10h40,** falas da história principal, sem favores e tempo livre. Emily: 25% antes, 25% na `main` e 28% com as perguntas novas ainda por juntar. As trocas do J19 ainda não tinham entrado. **Correção pedida às frentes:** Emily em 24% ou menos, com falas passadas a César, Heitor, Lucas ou Daiana; no Corporativo, Ingrid de 26% para perto de 23%. Startup equilibrada: Tainá em 25%. Conferir de novo em cada junção.

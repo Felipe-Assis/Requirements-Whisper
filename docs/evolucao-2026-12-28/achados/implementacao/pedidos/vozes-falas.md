@@ -25,3 +25,12 @@ Só em português. Quem joga, a narração, as opções e as mensagens escritas 
 - **Yasmin e Samuel:** ficha em `fichas.json` e descrição para o desenho da voz, a partir de `docs/personagens.md`, sem inventar biografia. O áudio e a escuta ficam para depois.
 
 Quem faz: Opus. Quem revisa: Astra.
+
+## Ideias escolhidas, 31/12
+
+Propostas em `docs/vozes/quem-fala.md` (`e0d3bda0`), escolhidas pela coordenação a pedido do dono:
+
+- **Entra: o áudio da Vó fica no celular** (ideia 1). Quem faz é a 3E, junto com H04.
+- **Entra: "Onde eu parei" com a voz de quem orienta a rota** (ideia 2). Depois do tocador, com chave própria.
+- **Entra: um áudio curto por rota no Papo** (ideia 3): Davi, Mateus e Jorge. O botão Ouvir obedece ao volume da voz.
+- **Fica guardada: cumprimento ao voltar a um lugar** (ideia 4). Pede texto novo, e as chegadas já têm nome e movimento.
