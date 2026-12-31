@@ -69,7 +69,10 @@ init python:
         """Marca onde a conversa está. True para quem ligou de volta e retoma neste mesmo menu."""
         volta = store.vo_parou == menu
         store.vo_parou = menu
-        if not volta:
+        if volta:
+            # A despedida de antes e o novo alô saem da transcrição: ela continua do ponto em que estava.
+            store.ligacao_ouvido = (store.ligacao_ouvido or [])[:store.vo_corte]
+        else:
             store.vo_corte = len(store.ligacao_ouvido or ())
         return volta
 
@@ -139,9 +142,6 @@ label vo_conversa:
     # 0: ela ligou. 1: você ligou de volta. 2: a conversa tinha parado no meio.
     $ vo_vez = {"perdida": 1, "meio": 2}.get(vo_ligacao, 0)
     $ vo_ligacao, vo_recado = "meio", min(vo_recado, 2)
-    if vo_vez == 2:
-        # A despedida de antes sai da transcrição: a conversa continua do ponto em que estava.
-        $ ligacao_ouvido = ligacao_ouvido[:vo_corte]
     if vo_vez == 1:
         abertura_vo "(telefone) Alô? Ah, é você! Que bom. Deixa eu te perguntar uma coisa." id lig_vo_02
     if current_route() == "saude":

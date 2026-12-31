@@ -57,6 +57,9 @@ init python:
         renpy.get_screen("rw_lig_quadro").visit_all(lambda d: achados.append("".join(str(t) for t in d.text)) if isinstance(d, Text) else None)
         return " | ".join(achados)
 
+    def rw_lig_beta():
+        return app_vista("startup", "celular", app_st_lados, None, "beta")
+
     def rw_lig_joice_aceita():
         return True
 
@@ -115,7 +118,9 @@ init python:
     def rw_lig_anotar_fala(event, interact=True, **kwargs):
         if event == "end" and renpy._rw_lig_ditas is not None:
             renpy._rw_lig_ditas.append(renpy.substitute(store._last_say_what or "", translate=False))
-        if event == "end" and renpy._rw_lig_passos is not None and store.cel_dia and store.cel_dia[1] in RW_LIG_DIAS:
+        # Só as cenas que acertam também a hora; as outras do fim de semana dizem o dia e deixam o relógio parado.
+        if (event == "end" and renpy._rw_lig_passos is not None and store.cel_dia and store.cel_dia[1] in RW_LIG_DIAS
+                and renpy.get_filename_line()[0].endswith(("story/ligacoes.rpy", "story/vo.rpy", "story/outras_vagas.rpy", "22_um_convite.rpy"))):
             rw_lig_passo(store.cel_dia[0], store.cel_dia[1], store.game_hour, store.game_minute)
 
     config.all_character_callbacks.append(rw_lig_anotar_fala)
@@ -223,7 +228,7 @@ testsuite evo_ligacoes:
         run Call("rw_lig_cena", "ligacao_jorge_s4")
         advance until screen "ligacao_tocando"
         click id "ligacao_atender"
-        pause until "Contei para eles"
+        advance until "Contei para eles"
         # A legenda aparece, e nada é recolhido, nem num jogo salvo no meio.
         assert eval ligacao_ouvido is None and not rw_lig_no_livro("Contei para eles")
         run FileSave("rw_lig_j", confirm=False)
@@ -399,7 +404,7 @@ testsuite evo_ligacoes:
         assert eval ligacao_em_curso == "lorena_s4" and not vo_pode_ligar()
         run Call("ligacao_de_volta", "vo_s3")
         pause until screen "say"
-        assert eval ligacao_aberta == "lorena_s4" and ligacao_em_curso == "lorena_s4" and ligacoes["vo_s3"] == "perdida"
+        assert eval ligacao_aberta == "lorena_s4" and ligacoes["vo_s3"] == "perdida" and vo_ligacao == "perdida"
         advance until "Depois da cena."
         assert eval ligacao_em_curso is None and vo_pode_ligar()
         assert eval len(rw_lig_linha("lorena_s4")["ouvido"]) >= 1 and rw_lig_linha("vo_s3") is None
@@ -440,6 +445,7 @@ testsuite evo_ligacoes:
         $ encontro_joice_aceita = rw_lig_aceita
         assert eval autopiloto.ap.erros == []
         assert eval len(encontros_feitos) == 1 and namoro_estado == "namoro"
+        $ renpy.log("rw_lig_passos %r %r %r" % (dado[:4], list(dict.fromkeys(renpy._rw_lig_passos)), ligacoes_dias))
         assert eval renpy._rw_lig_passos == sorted(renpy._rw_lig_passos)
         if eval dado[4]:
             assert eval dado[4] in ligacoes and ligacao_data(dado[4]) == dado[5]
@@ -715,7 +721,6 @@ testsuite evo_ligacoes:
     testcase print_com_mais_gastos:
         $ rw_lig_preparar("startup", 3)
         $ rw_app_uso, st_viu_duplicado = {}, True
-        $ rw_lig_beta = lambda: app_vista("startup", "celular", app_st_lados, None, "beta")
         $ app_usar(rw_lig_beta(), app_st_operar, "novo")
         $ app_usar(rw_lig_beta(), app_st_operar, "categoria", "cafe")
         $ app_usar(rw_lig_beta(), app_st_operar, "salvar")
@@ -742,7 +747,6 @@ testsuite evo_ligacoes:
         pause 0.2
         screenshot rw_insp.cap("print_muitos_gastos", False)
         run Hide("rw_lig_quadro")
-        $ del rw_lig_beta
 
     # O depois do Compasso é a cópia da semana 6, sem inventar quem atendeu.
     testcase print_compasso_depois:
@@ -769,8 +773,8 @@ testsuite evo_ligacoes:
         pause 0.3
         drag pos (610, 571) to pos (770, 591) steps 12
         pause 0.3
-        $ rw_lig_risco = list(print_rascunho["riscos"])
-        assert eval print_rascunho["area"] == "repetido" and len(rw_lig_risco) == 1
+        $ renpy._rw_lig_risco = [list(r) for r in print_rascunho["riscos"]]
+        assert eval print_rascunho["area"] == "repetido" and len(renpy._rw_lig_risco) == 1
         run FileSave("rw_lig_p", confirm=False)
         pause 0.3
         click id "print_apagar"
@@ -778,7 +782,7 @@ testsuite evo_ligacoes:
         run FileLoad("rw_lig_p", confirm=False)
         pause until screen "print_riscado"
         pause 0.3
-        assert eval print_rascunho["area"] == "repetido" and [list(r) for r in print_rascunho["riscos"]] == [list(r) for r in rw_lig_risco]
+        assert eval print_rascunho["area"] == "repetido" and [list(r) for r in print_rascunho["riscos"]] == renpy._rw_lig_risco
         assert id "print_mandar"
         click id "print_mandar"
         pause 0.3

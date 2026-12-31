@@ -197,9 +197,9 @@ testsuite evo_mensagens:
             rw_msg.preparar("startup", 2)
             assert recados_cabe("horario")
             conversa_entregar("joice", "chega:joice_st_s2", "joice", "Oi")
-            assert not recados_cabe("horario") and recados_cabe("caderno")
+            assert not recados_cabe("horario")
             store.st_horario_ao_vivo = True
-            assert set(recados_reservas()) == {"vo", "caderno"}
+            assert set(recados_reservas()) == {"vo", "caderno"} and recados_cabe("caderno") and recados_cabe("vo")
             # Na 7, com Bia, Davi e o apoio, a loja também vira conversa ao vivo. Sem ter perguntado do total, Davi não guarda lugar.
             rw_msg.preparar("startup", 7)
             store.namoro_estado = "namoro"
