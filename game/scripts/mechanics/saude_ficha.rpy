@@ -70,8 +70,9 @@ screen saude_ficha_acoes(respostas, situacao="salvo", acoes=()):
     hbox:
         xpos 540 ypos (576 if texto_maior_ativo() and situacao != "fora" else 640)
         spacing 16
-        for codigo, texto in acoes:
+        for i, (codigo, texto) in enumerate(acoes):
             textbutton texto:
+                default_focus (i == 0)
                 style ("byebyefumo_principal" if codigo != "esperar" else "byebyefumo_botao")
                 text_size (30 if texto_maior_ativo() else 26)
                 id "sa_ficha_" + codigo
@@ -99,5 +100,6 @@ screen saude_ficha_lista(respostas):
                     style "byebyefumo_principal"
                     text_size tam
                     id "sa_ficha_continuar"
+                    default_focus True
                     action Return("continuar")
                 null height 8

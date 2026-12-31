@@ -161,6 +161,7 @@ screen sa_balcao_mesa(ativa=True, vazia=False):
                         xfill True
                         selected copiado
                         insensitive_background None
+                        default_focus (ativa and campo == list(SA_BALCAO_CARTAO)[0])
                         action (Function(ui_manter_tela, sa_balcao_copiar, campo) if ativa else None)
                         text (sa_balcao_nomes([campo]) + ": " + SA_BALCAO_CARTAO[campo]) style "byebyefumo_texto" size tam
                 text _("CPF: não trouxe") style "byebyefumo_texto" color "#a3172b" size tam xoffset 20

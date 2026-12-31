@@ -17,6 +17,18 @@ init python in rw_evo_sa:
         agora = (tela.scope.get("what") or "") if tela else ""
         return trecho in agora or any(trecho in (h.what or "") for h in store._history_list)
 
+    def foco(tela, ident):
+        """O teclado está neste botão?"""
+        alvo, atual = renpy.get_widget(tela, ident), renpy.display.focus.get_focused()
+        # Num textbutton, o id fica no texto de dentro.
+        return None not in (alvo, atual) and (atual is alvo or getattr(atual, "child", None) is alvo)
+
+    def mudos():
+        """Botões da tela que a leitura em voz passaria em silêncio."""
+        return [f.widget for f in renpy.display.focus.focus_list
+            if f.widget is not None and f.screen is not None and f.screen.screen_name[0].startswith(("sa_", "saude_"))
+            and not (f.widget._tts_all(False) or "").strip()]
+
 testsuite evo_saude:
     before testcase:
         if not screen "main_menu":
@@ -69,6 +81,7 @@ testsuite evo_saude:
         advance until screen "choice"
         click "Já tinha acontecido antes?"
         advance until screen "sa_apontar"
+        assert eval not rw_evo_sa.mudos()
         keysym "K_DOWN"
         keysym "K_DOWN"
         assert eval renpy.display.focus.get_focused() is not None
@@ -147,6 +160,32 @@ testsuite evo_saude:
         assert not screen "sa_folha"
         assert not screen "sa_balcao_parado"
         run FileDelete("evo_sa_balcao", confirm=False)
+
+    testcase balcao_teclado_e_volta:
+        $ im_semana_atual = 2
+        run Jump("rw_teste_balcao")
+        advance until screen "choice"
+        # Só teclas: o motor não dá foco inicial logo depois de um clique.
+        keysym "K_DOWN" until eval rw_evo_sa.foco("choice", "choice_opcao_0")
+        keysym "K_RETURN"
+        advance until screen "sa_balcao_digitar"
+        assert eval not rw_evo_sa.mudos()
+        pause until eval rw_evo_sa.foco("sa_balcao_digitar", "sa_cartao_nome")
+        keysym "K_RETURN"
+        pause until eval sorted(sa_balcao_ficha) == ["nome"]
+        keysym "K_DOWN" until eval rw_evo_sa.foco("sa_balcao_digitar", "sa_cartao_nascimento")
+        keysym "K_RETURN"
+        pause until eval sorted(sa_balcao_ficha) == ["nascimento", "nome"]
+        keysym "K_DOWN" until eval rw_evo_sa.foco("sa_balcao_digitar", "sa_cartao_mae")
+        keysym "K_RETURN"
+        pause until eval sorted(sa_balcao_ficha) == ["mae", "nascimento", "nome"]
+        keysym "K_RIGHT" until eval rw_evo_sa.foco("sa_balcao_digitar", "sa_ponto_salvar")
+        keysym "K_RETURN"
+        pause until screen "say"
+        assert eval sa_balcao_faltam == ["cpf"]
+        run Rollback()
+        pause until screen "sa_balcao_digitar"
+        assert eval sa_balcao_faltam == [] and sa_balcao_saida == ""
 
     testcase balcao_so_observar:
         $ im_semana_atual = 2
@@ -252,6 +291,26 @@ testsuite evo_saude:
         advance until screen "sa_folha"
         advance until eval rw_evo_sa.falou("Vou cobrar")
         run FileDelete("evo_sa_ficha", confirm=False)
+
+    testcase ficha_teclado:
+        run Jump("saude_ficha_volta")
+        advance until screen "saude_ficha_acoes"
+        assert eval not rw_evo_sa.mudos()
+        pause until eval rw_evo_sa.foco("saude_ficha_acoes", "sa_ficha_cabo")
+        keysym "K_RIGHT" until eval rw_evo_sa.foco("saude_ficha_acoes", "sa_ficha_esperar")
+        keysym "K_LEFT" until eval rw_evo_sa.foco("saude_ficha_acoes", "sa_ficha_cabo")
+        keysym "K_RETURN"
+        pause until screen "say"
+        assert eval saude_ficha_corte == 2
+        advance until screen "saude_ficha_acoes"
+        pause until eval rw_evo_sa.foco("saude_ficha_acoes", "sa_ficha_religar")
+        keysym "K_RETURN"
+        advance until screen "saude_ficha_lista"
+        assert eval not rw_evo_sa.mudos()
+        pause until eval rw_evo_sa.foco("saude_ficha_lista", "sa_ficha_continuar")
+        keysym "K_RETURN"
+        pause until screen "say"
+        assert eval renpy.get_screen("saude_ficha_quadro").scope["situacao"] == "volta"
 
     testcase ficha_volta_a_fala:
         run Jump("saude_ficha_volta")
@@ -412,6 +471,21 @@ testsuite evo_saude:
         advance until "Fim do bilhete."
         assert eval rw_bastao_ler() == ("plantao", "rascunho")
         run FileDelete("evo_sa_bilhete", confirm=False)
+
+    testcase bilhete_teclado:
+        run Jump("rw_teste_bilhete")
+        advance until screen "sa_bastao_bilhete"
+        assert eval not rw_evo_sa.mudos()
+        keysym "K_DOWN" until eval rw_evo_sa.foco("sa_bastao_bilhete", "sa_bastao_rascunho")
+        keysym "K_RETURN"
+        pause until eval renpy.get_screen("sa_bastao_bilhete").scope["escolhidos"] == ["rascunho"]
+        keysym "K_UP" until eval rw_evo_sa.foco("sa_bastao_bilhete", "sa_bastao_sem_cpf")
+        keysym "K_RETURN"
+        pause until eval renpy.get_screen("sa_bastao_bilhete").scope["escolhidos"] == ["rascunho", "sem_cpf"]
+        keysym "K_RIGHT" until eval rw_evo_sa.foco("sa_bastao_bilhete", "sa_bastao_colar")
+        keysym "K_RETURN"
+        pause until screen "say"
+        assert eval rw_bastao_ler() == ("rascunho", "sem_cpf")
 
     testcase bilhete_capturas:
         parameter modo = [(False, False), (True, False), (False, True)]
