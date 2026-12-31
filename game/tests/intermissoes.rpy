@@ -361,6 +361,8 @@ testsuite intermissoes:
         pause until screen "cenario_endereco" timeout 5
         pause until eval not rw_chegada_andando() timeout 15
         keysym "K_RETURN"
+        advance until screen "choice"
+        click "Essa você ensaiou."
         advance until screen "im_interior"
         assert eval im_local == "mesa" and im_minutos == 90
         click id "im_interior_mapa"
