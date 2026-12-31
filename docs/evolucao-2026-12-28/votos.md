@@ -604,3 +604,19 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > De qualquer modo, me parece q o jogo em si ocupa um pedaço muito pequeno da tela, nao? Comparado com as instrucoes e log, etc
 
 **Como a coordenação leu.** As duas coisas se confirmam. No passo a passo a arena ocupa 22% da tela; no tempo real, 58%, e 42% com Texto maior. Nove cartões abrem por cima dela numa partida em tempo real. A tela é refeita: a arena vira o centro, a instrução aparece fora dela e o registro fica recolhido. Regras, falas e o que se aprende não mudam. Código J18.
+
+## Pessoas secundárias na cidade, Emily e tamanho das rotas (31/12/2026, 1h50)
+
+> Me mostre as fotos desses que tem poucas falas, incluindo os npcs, e breve descricao deles, pode ser em um html separado, preciso pensar se vale a pena coloca-los para aparecerem em alguns lugares pela cidade após a gente conhecer. Digo, depois de conhecer poderia eventualmente ficar disponíveis no mapa para alguma troca ou conversa fiada ou atualização sobre algo. Ou com algum flavor text em q podemos pedir a opinião deles sobre algo q fizmos (seja algum outro favor ou algo do trabalho). Faz sentido? Apresente algumas ideias e algo q n pareça forçado. A ideia é ajudar a dar mais vida aos npcs secundários, e não um protagonismo em si.
+
+> De fato Emily rouba o protagonismo na parte da Saúde, será q algumas falas dela não poderia ser assumidas por outro personagem? Ou custaria muito mudar agora? Dr.a Michelle ter poucas falas nao eh um problema. Heitor e Lucas realmente tem poucas e isso tende a favorecer a balança de falas femininas. Eles poderia ajudar em mais coisas na área de domínio deles. Rafa esta ok, é um secundário mesmo, nao precisa aprofundar. Talvez trocar para Rafael e ter alguma cena em q vc pode dar o apelido a ele (e mudar como é chamado).
+
+> Robert eu n faço tanta questao.
+
+> Sr. Ademar, Seu Ivo, Italo, Dora podem vir na parte q eu falei sobre os npcs ocuparem a cidade em algum nível às vezes (em horários e locais q façam sentido para cada). E se precisar inventar algum local comum, pode usar a criatividade.
+
+> Nara é uma personagem q traz alguma diversidade por ser oriental e ter um design mais único. então algo adicional dela pode ser interessante.
+
+> E revise o tamanho de falas e cenas de cada rota (elas estao coerentes em tamanho?) (saude, startup e empresa)? Me apresente um html.
+
+**Situação:** proposta em página própria, antes de implementar.
