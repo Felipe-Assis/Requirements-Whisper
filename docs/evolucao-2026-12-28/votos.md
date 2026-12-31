@@ -675,3 +675,7 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Acho que ficou legal o atual, pode seguir. Embora o que esta marcado como (alternativo) poderia usar alguma das ideias q vc tinha levantado antes
 
 **Fixado (substitui o anterior):** vestido estampado no concurso; folhagem com calça azul no cineclube; uniforme no campeonato; e a regata com short dá lugar ao estudo 1, camisa verde de andorinhas com short-saia coral, no ateliê, nas conversas pela cidade e nos convites. A escolha do estudo 1 foi da coordenação.
+
+> Isso, pode colocar a mini saia com a camiseta no lugar do shorts e regata. e pode deixar a calça azul com estampa tambem. Fica bom assim, pode seguir. voce decide quando ela usa cada roupa
+
+**Confirmado:** as quatro roupas acima. Quando cada uma aparece fica com a coordenação.
