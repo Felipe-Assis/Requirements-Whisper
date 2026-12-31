@@ -62,7 +62,7 @@ label finais_desfecho:
         if fd_rota == "startup":
             "{i}Na copa, tem uma pizza para a equipe toda. [NOME_ST_MOBILE] levanta dois dedos antes que alguém pergunte. É a segunda fatia, ele jura.{/i}"
         elif fd_rota == "corporativo":
-            "{i}Na copa, ao lado do bolo, alguém pôs uma plaquinha de papel. “NÃO MEXER.” [NOME_CO_LEGADO] risca o NÃO e corta a primeira fatia.{/i}"
+            "{i}Na copa, tem bolo. [NOME_CO_LEGADO] corta a primeira fatia e quer saber o nome de quem fez, para anotar no caderno dele.{/i}"
         else:
             "{i}A equipe guardou um bolo na copa. [NOME_DEVELOPER_QUALITY] abre a geladeira e pergunta bem baixinho se por acaso também tem pudim.{/i}"
     else:

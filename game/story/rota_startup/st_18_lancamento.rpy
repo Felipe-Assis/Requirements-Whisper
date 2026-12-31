@@ -204,6 +204,7 @@ label st_18_lancamento:
 
     st_ceo "Time! Faltam vinte minutos, e a gente é a quarta startup. Eu tô ótimo. Tô ótimo, né?"
     st_estudante "Ué, eu é que vou subir num palco pela primeira vez, e você que tá nervoso?"
+    st_estudante "A Claire veio! Falei que hoje era o lançamento, e ela perguntou o que vocês iam jogar longe."
 
     hide st_ceo
     hide st_estudante

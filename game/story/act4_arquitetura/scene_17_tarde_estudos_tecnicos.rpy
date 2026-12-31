@@ -33,7 +33,7 @@ label scene_17_tarde_estudos_tecnicos:
     window show
 
     # Minijogo didático: quiz de revisão rápida
-    "{i}Você resolve testar seus conhecimentos com um quiz rápido no notebook:{/i}"
+    "{i}No fim do material há duas perguntas. Você abre o caderno para anotar as respostas.{/i}" id scene_17_tarde_estudos_tecnicos_822dc8d4
     $ acertos_quiz = 0
     $ acertos_extra = None
 
@@ -41,21 +41,21 @@ label scene_17_tarde_estudos_tecnicos:
         "O que é um critério de aceitação eficaz para um requisito?"
         "Deve ser objetivo, mensurável e validável." (ajuda=True, orientacao=_("Um critério de aceitação precisa permitir comparar o resultado observado com o esperado. Ser objetivo e mensurável evita aprovar o requisito apenas por gosto ou impressão.")):
             $ acertos_quiz += 1
-            "Correto! Critérios claros facilitam os testes."
+            "Acertou! Dá para testar. Na Fagerström, 11 tem que ser recusado, e isso não depende de gosto." id scene_17_tarde_estudos_tecnicos_f4496544
         "Deve ser bonito e agradar a equipe.":
-            "Errado! O importante é ser testável e objetivo."
+            "Não foi dessa vez. Bonito para quem? Com esse critério, ninguém sabe se o 11 passa." id scene_17_tarde_estudos_tecnicos_782d58bf
         "Serve só para a documentação ficar mais completa.":
-            "Errado! O objetivo é garantir que o requisito seja atendido."
+            "Essa não. Se a ficha aceitar 11 na Fagerström, o teste precisa acusar o erro. Só preencher mais uma linha do documento não ajuda." id scene_17_tarde_estudos_tecnicos_04e1decf
 
     menu (tipo="trabalho", questao="scene_17_tarde_estudos_tecnicos_questao_2"):
         "O que significa 'code review'?"
         "Revisão do código por um colega para identificar melhorias e evitar bugs." (ajuda=True, orientacao=_("No code review, outra pessoa examina a alteração para encontrar defeitos e melhorar o entendimento. Isso complementa os testes e não se resume a comentários ou medição de desempenho.")):
             $ acertos_quiz += 1
-            "Exato! Quem revisa pode encontrar um erro que passou despercebido por quem escreveu o código." id scene_17_tarde_estudos_tecnicos_ffbce705
+            "Acertou! Quem escreveu a validação pode ter esquecido a ficha sem CPF. Outra pessoa, lendo o código, pode dar pela falta desse caso." id scene_17_tarde_estudos_tecnicos_ffbce705
         "Adicionar comentários bonitos no código.":
-            "No code review, outra pessoa lê o que mudou e aponta o que precisa de ajuste. Comentário pode fazer parte disso."
+            "Essa não. Um comentário pode explicar o que a função faz. Na revisão, outra pessoa lê o que mudou e pode perguntar o que acontece se o CPF ficar em branco." id scene_17_tarde_estudos_tecnicos_dfdcf6a1
         "Testar a performance do sistema.":
-            "Não exatamente! Isso é importante, mas não é code review."
+            "Não foi dessa vez. Cronometrar a busca mede o desempenho. Na revisão, um colega lê o código da busca." id scene_17_tarde_estudos_tecnicos_dbb49ae0
 
     "Você acerta [acertos_quiz] de 2 perguntas no quiz."
 
@@ -67,31 +67,31 @@ label scene_17_tarde_estudos_tecnicos:
                 "O que é TDD (Test Driven Development)?"
                 "Desenvolver testes antes do código de produção." (ajuda=True, orientacao=_("No TDD, um teste explicita primeiro o comportamento esperado. Em seguida se escreve o código que o faz passar; testar apenas no fim não orienta a implementação da mesma forma.")):
                     $ acertos_extra += 1
-                    "Correto! No TDD, você escreve o teste primeiro e depois vai conferindo se o código faz o que o teste pede." id scene_17_tarde_estudos_tecnicos_69c29a96
+                    "Acertou! Primeiro vem o teste. Por exemplo, você tenta cadastrar a mesma ficha duas vezes. Só depois escreve o código que impede a duplicação." id scene_17_tarde_estudos_tecnicos_69c29a96
                 "Testar apenas depois de tudo pronto.":
-                    "Errado! No TDD, primeiro você escreve o teste. Depois, o código pra passar nele."
+                    "Você inverteu a ordem. Primeiro escreve o teste que recusa a ficha duplicada. Aí faz o código passar nele." id scene_17_tarde_estudos_tecnicos_b848c4e5
                 "É um relatório de bugs.":
-                    "Não, TDD é uma prática de programação orientada a testes."
+                    "Essa não. O relatório conta o que deu errado. No TDD, o teste vem antes do código que vai fazê-lo passar." id scene_17_tarde_estudos_tecnicos_4fc6cb75
 
             menu (tipo="trabalho", questao="scene_17_tarde_estudos_tecnicos_questao_4"):
                 "Qual característica de qualidade diz quão fácil é manter o software com o tempo?"
                 "Manutenibilidade." (ajuda=True, orientacao=_("Manutenibilidade trata do esforço para compreender, corrigir e evoluir o software. Eficiência mede uso de recursos; portabilidade trata da mudança de ambiente.")):
                     $ acertos_extra += 1
-                    "Correto! Manutenibilidade está entre os fatores de qualidade ISO."
+                    "Acertou! Se amanhã a regra de cadastro mudar, quanto trabalho vai dar para achar o trecho e corrigir?" id scene_17_tarde_estudos_tecnicos_253e45f6
                 "Eficiência.":
-                    "Eficiência é sobre performance, não manutenção."
+                    "Essa não. A busca pode ser rápida e ainda dar um trabalhão para corrigir. A resposta é manutenibilidade." id scene_17_tarde_estudos_tecnicos_b3b5fdf1
                 "Portabilidade.":
-                    "Portabilidade está relacionada à capacidade de rodar em outros ambientes."
+                    "Essa não. Portabilidade é poder levar o sistema para outro ambiente. A facilidade de fazer uma correção é manutenibilidade." id scene_17_tarde_estudos_tecnicos_28d9c24b
 
             "Você acerta [acertos_extra] de 2 perguntas no quiz extra."
-            "{i}O tempo voa enquanto você revisa conceitos e testa seus conhecimentos.{/i}" id scene_17_tarde_estudos_tecnicos_cb308762
+            "{i}Na margem, quase não sobra espaço para escrever “manutenibilidade” por inteiro.{/i}" id scene_17_tarde_estudos_tecnicos_cb308762
 
             # Meia hora depois: ainda é tarde, e o tempo livre da semana vem em seguida.
             scene bg escritorio_interior_tarde_ocupado
             with fade
             $ advance_minutes(32)
         "Prefiro avançar para as próximas tarefas.":
-            "{i}Você decide que já revisou o suficiente por hoje e fecha o notebook para descansar um pouco.{/i}" id scene_17_tarde_estudos_tecnicos_366dfb95
+            "{i}Você guarda as duas questões extras para outro dia e confere as respostas que marcou até aqui.{/i}" id scene_17_tarde_estudos_tecnicos_366dfb95
             hide notebook with dissolve
 
     # Estatísticas/resumo de desempenho do estudo
@@ -102,17 +102,17 @@ label scene_17_tarde_estudos_tecnicos:
     else:
         $ total_perguntas = 2
 
-    "Resumo dos estudos:"
+    "{i}No fim da página, você soma os acertos a lápis.{/i}" id scene_17_tarde_estudos_tecnicos_64fe4a48
     "Você respondeu corretamente [total_acertos] de [total_perguntas] perguntas."
 
     if total_acertos == total_perguntas:
-        "Excelente desempenho! Você desbloqueia o item especial: 'Medalha de Estudioso'."
+        "{i}Você fecha o notebook com a página de anotações cheia.{/i}" id scene_17_tarde_estudos_tecnicos_fa8cf975
         $ inventario.append("medalha_estudioso")
         play sound "audio/effects/recompensa.ogg"
     elif total_acertos >= (total_perguntas // 2):
-        "Você foi bem! Vale praticar mais um pouco com as questões que deixaram dúvida."
+        "{i}Você circula o que errou e deixa espaço ao lado para escrever um exemplo do projeto.{/i}"
     else:
-        "Valeu o esforço! Agora dá para voltar às anotações e rever o que não ficou claro." id scene_17_tarde_estudos_tecnicos_7f557928
+        "{i}Você volta à primeira questão que errou. Na margem da página, anota o que quer perguntar à equipe.{/i}" id scene_17_tarde_estudos_tecnicos_7f557928
 
     menu (tipo="conversa"):
         "Quer se aprofundar em alguma coisa?"

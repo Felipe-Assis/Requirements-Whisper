@@ -105,7 +105,10 @@ testsuite st_fluxo_duplicado:
         assert eval "st_d13_idempotencia" not in st_decisoes
 
     testcase cena_bancada_ate_o_valor:
+        $ st_escrita_concluida = True
         run Jump("st_13_arquitetura")
+        advance until "Ela quer que mude o total do mês em que gastou"
+        advance until "Fui olhar o registro daquele minuto"
         advance until screen "teste_animado_tela"
         click id "ta_palpite_2"
         click id "ta_movimento"

@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:488",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:489",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -405,7 +405,7 @@
    "id": 43
   },
   {
-   "source": "game/story/rota_startup/st_13_arquitetura.rpy:302",
+   "source": "game/story/rota_startup/st_13_arquitetura.rpy:304",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "suspiro",
