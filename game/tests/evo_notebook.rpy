@@ -13,6 +13,10 @@ init python in rw_nb2:
     def tem(wid):
         return renpy.get_widget("notebook_registros", wid) is not None
 
+    def largura(texto):
+        """A linha mais larga, na medida da tela do jogo e não na da janela."""
+        return texto.get_layout().size[0] / renpy.display.draw.draw_per_virt
+
     def barra_cabe():
         """O texto da esquerda cabe na altura da barra e termina antes do relógio."""
         def medida(wid, largura=1620):
@@ -251,6 +255,41 @@ testsuite evo_notebook:
         assert eval rw_nb2.tem("chat_mensagem_1") and rw_nb2.tem("chat_audio_0")
         $ rw_nb2.cap("papo_foto_" + cid)
         pause 0.1
+
+    # No notebook a fala usa a largura da página, e a conversa ocupa o que as respostas deixam livre.
+    testcase papo_ocupa_a_pagina:
+        parameter maior = [False, True]
+        parameter cid = ["st_mentora", "grupo_startup"]
+        $ persistent.texto_maior = maior
+        $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
+        $ rw_nb2_longa = "Falei com a Bia agora há pouco. Ela topa contar como anota os gastos do dia e traz o caderno dela."
+        python:
+            for n in range(3):
+                conversa_entregar(cid, "longa%d" % n, "st_mentora", rw_nb2_longa)
+        $ rw_notebook_lugar.update(aba="papo")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id ("notebook_papo_" + cid)
+        pause 0.3
+        $ rw_nb2_l = [renpy.get_widget("notebook_registros", w) for w in ("chat_mensagem_0", "notebook_papo_conversa", "notebook_papo_lista")]
+        $ print("PAPO %s %s largura %s altura %s de %s" % (cid, maior, rw_nb2.largura(rw_nb2_l[0]), rw_nb2_l[1].height, rw_nb2_l[2].height))
+        assert eval rw_nb2.largura(rw_nb2_l[0]) > 510
+        # No grupo não há resposta: a conversa vai até o fim da página. Com respostas, ainda fica com a maior parte.
+        assert eval (rw_nb2_l[1].height > rw_nb2_l[2].height * (0.96 if cid in CEL_GRUPOS else 0.6))
+        $ rw_nb2.cap("papo_largo_%s_%s" % (cid, maior))
+        pause 0.1
+        run Hide("notebook_registros")
+        # No celular, o balão continua na medida de sempre.
+        $ chat_abrir(cid)
+        run Show("chat_with_backend", char_name="Tainá")
+        pause until screen "chat_with_backend"
+        pause 0.3
+        assert eval (rw_nb2.largura(renpy.get_widget("chat_with_backend", "chat_mensagem_0")) <= (424 if cid in CEL_GRUPOS else 474))
+        $ rw_nb2.cap("papo_celular_%s_%s" % (cid, maior))
+        pause 0.1
+        run Hide("chat_with_backend")
+        $ chat_fechar()
 
     # Celular e notebook leem o mesmo registro: a novidade vista num aparelho some dos dois.
     testcase novidade_some_dos_dois_aparelhos:

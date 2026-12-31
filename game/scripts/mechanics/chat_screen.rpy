@@ -73,7 +73,8 @@ init python:
         return {"startup": "#e6dcfb", "saude": "#d9e6fd", "corporativo": "#eedfe9"}.get(cel_rota(), "#dfe6ee")
 
 # Foto: caminho da imagem. Áudio: caminho do arquivo; o texto da mensagem é a transcrição.
-screen chat_balao(mensagem, indice, mensagens, tam):
+# largura: o máximo do balão. Sem ela, vale a medida do celular.
+screen chat_balao(mensagem, indice, mensagens, tam, largura=None):
     $ meu = mensagem["autor"] == "user"
     $ grupo = chat_contato_ativo in CEL_GRUPOS
     $ quem = _("Você") if meu else im_nome(mensagem["autor"])
@@ -93,7 +94,7 @@ screen chat_balao(mensagem, indice, mensagens, tam):
             style "empty"
             background rw_placa(fundo)
             padding (18, 10)
-            xmaximum (460 if grupo else 510)
+            xmaximum (largura or (460 if grupo else 510))
             vbox:
                 spacing 4
                 if primeira or not grupo:

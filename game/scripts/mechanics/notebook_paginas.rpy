@@ -449,29 +449,28 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
     $ contato = cid in AMIGOS_DATA
     $ em_dia = contato and chat_contato_ativo == cid
     $ pendente = chat_roteiro_pendente(cid) if em_dia else None
-    # O grupo não tem respostas embaixo, então a conversa ocupa a página.
-    $ altura = 480 if contato else 770
     if pendente:
         timer 1.0 action Function(ui_manter_tela, chat_roteiro_entregar, cid, pendente)
-    vbox:
+    # As respostas têm a altura do que mostram; a conversa fica com o resto da página.
+    side "c b":
         spacing 12
-        viewport:
-            style_prefix "caderno"
-            id "notebook_papo_conversa"
-            yadjustment papo_rolagem
-            ysize altura
-            mousewheel True
-            draggable True
-            pagekeys True
-            scrollbars "vertical"
-            vscrollbar_unscrollable "hide"
-            frame:
-                background Solid("#e8edec")
-                padding (22, 20)
-                xsize 876
-                yminimum altura
+        frame:
+            background Solid("#e8edec")
+            padding (22, 0, 6, 0)
+            yfill True
+            viewport:
+                style_prefix "caderno"
+                id "notebook_papo_conversa"
+                yadjustment papo_rolagem
+                mousewheel True
+                draggable True
+                pagekeys True
+                scrollbars "vertical"
+                vscrollbar_unscrollable "hide"
                 vbox:
                     spacing 10
+                    xsize 836
+                    null height 10
                     if not mensagens:
                         text _("Vocês ainda não trocaram mensagens.") style "caderno_texto" size tam
                     $ semana_anterior = None
@@ -479,43 +478,48 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
                         if m["semana"] and m["semana"] != semana_anterior:
                             text __("Semana {n}").format(n=m["semana"]) style "caderno_dica" size (tam - 8) xalign 0.5
                         $ semana_anterior = m["semana"]
-                        use chat_balao(m, i, mensagens, tam)
-        if contato:
-            $ opcoes = chat_roteiro_opcoes(cid) if em_dia else []
-            $ assuntos = chat_roteiro_assuntos(cid) if em_dia else []
-            if not chat_roteiro_acessivel(cid):
-                text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "caderno_dica" size (tam - 2)
-            elif not em_dia or chat_despediu:
-                if chat_despediu and em_dia:
-                    text _("Vocês já se despediram.") style "caderno_dica" size (tam - 2)
-                textbutton (_("Puxar outro assunto") if chat_despediu and em_dia else _("Responder")):
-                    style (estilo + "_principal")
-                    text_size tam
-                    id "notebook_papo_responder"
-                    action Function(notebook_papo_abrir, cid)
-            elif pendente:
-                text __("{nome} está digitando...").format(nome=papo_nome(cid)) style "caderno_dica" size tam substitute False
-            elif opcoes or assuntos:
-                text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "caderno_dica" size (tam - 2)
-                viewport:
-                    style_prefix "caderno"
-                    mousewheel True
-                    draggable True
-                    scrollbars "vertical"
-                    vscrollbar_unscrollable "hide"
-                    vscrollbar_keyboard_focus True
-                    vbox:
-                        spacing 8
-                        xsize 860
-                        for item in opcoes or assuntos:
-                            textbutton __(item["texto"] if opcoes else item["titulo"]):
-                                style (estilo + "_botao")
-                                xfill True
-                                text_size (tam - 2)
-                                id ("notebook_papo_resposta_" + item["id"])
-                                action Function(ui_manter_tela, chat_roteiro_escolher, cid, item["assunto_id"] if opcoes else item["id"], item["id"] if opcoes else None)
-            else:
-                text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "caderno_dica" size (tam - 2)
+                        use chat_balao(m, i, mensagens, tam, largura=720)
+                    null height 10
+        vbox:
+            spacing 12
+            if contato:
+                $ opcoes = chat_roteiro_opcoes(cid) if em_dia else []
+                $ assuntos = chat_roteiro_assuntos(cid) if em_dia else []
+                if not chat_roteiro_acessivel(cid):
+                    text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "caderno_dica" size (tam - 2)
+                elif not em_dia or chat_despediu:
+                    if chat_despediu and em_dia:
+                        text _("Vocês já se despediram.") style "caderno_dica" size (tam - 2)
+                    textbutton (_("Puxar outro assunto") if chat_despediu and em_dia else _("Responder")):
+                        style (estilo + "_principal")
+                        text_size tam
+                        id "notebook_papo_responder"
+                        action Function(notebook_papo_abrir, cid)
+                elif pendente:
+                    text __("{nome} está digitando...").format(nome=papo_nome(cid)) style "caderno_dica" size tam substitute False
+                elif opcoes or assuntos:
+                    text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "caderno_dica" size (tam - 2)
+                    viewport:
+                        style_prefix "caderno"
+                        ymaximum 330
+                        viewport_yfill False
+                        mousewheel True
+                        draggable True
+                        scrollbars "vertical"
+                        vscrollbar_unscrollable "hide"
+                        vscrollbar_keyboard_focus True
+                        vbox:
+                            spacing 8
+                            xsize 860
+                            for item in opcoes or assuntos:
+                                textbutton __(item["texto"] if opcoes else item["titulo"]):
+                                    style (estilo + "_botao")
+                                    xfill True
+                                    text_size (tam - 2)
+                                    id ("notebook_papo_resposta_" + item["id"])
+                                    action Function(ui_manter_tela, chat_roteiro_escolher, cid, item["assunto_id"] if opcoes else item["id"], item["id"] if opcoes else None)
+                else:
+                    text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "caderno_dica" size (tam - 2)
 
 
 screen notebook_favores(cores, tam):
