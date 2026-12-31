@@ -683,82 +683,82 @@ testsuite evo_saude:
         assert eval rw_bastao_ler() == ("mil", "plantao")
     # J05 (perguntas que pedem leitura) ----------------------------------
     testcase leitura_tela:
-        parameter q = rw_evo_sa.LEITURA
+        parameter n = [0, 1, 2, 3, 4, 5, 6, 7, 8]
         parameter modo = ["", "_maior", "_so_texto"]
         $ rw_evo_sa.modo(maior=modo == "_maior", so_texto=modo == "_so_texto")
-        $ rw_j05 = q
+        $ rw_j05 = rw_evo_sa.LEITURA[n]
         run Jump("rw_teste_j05")
-        if eval q[3]:
+        if eval rw_evo_sa.LEITURA[n][3]:
             advance until screen "choice"
             click id rw_evo_sa.opcao()
-        advance until eval rw_evo_sa.questao() == q[2]
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         pause 0.8
         assert eval rw_leitura.papel_livre() and not rw_leitura.certa_destoa()
-        screenshot rw_insp.cap("j05_%s_1%s" % (q[2], modo), False)
+        screenshot rw_insp.cap("j05_%s_1%s" % (rw_evo_sa.LEITURA[n][2], modo), False)
         click id rw_evo_sa.opcao(False)
         pause until screen "say"
-        assert eval aprendizagem[q[2]] is False
-        advance until eval rw_evo_sa.questao() == q[2]
+        assert eval aprendizagem[rw_evo_sa.LEITURA[n][2]] is False
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         pause 0.8
         assert eval rw_leitura.papel_livre() and not rw_leitura.certa_destoa()
-        screenshot rw_insp.cap("j05_%s_2%s" % (q[2], modo), False)
+        screenshot rw_insp.cap("j05_%s_2%s" % (rw_evo_sa.LEITURA[n][2], modo), False)
         click id "choice_resolver"
         pause 0.4
         assert eval renpy.get_widget("choice", "choice_orientacao_texto") and rw_leitura.papel_livre()
-        screenshot rw_insp.cap("j05_%s_3%s" % (q[2], modo), False)
+        screenshot rw_insp.cap("j05_%s_3%s" % (rw_evo_sa.LEITURA[n][2], modo), False)
         click id rw_evo_sa.opcao()
         pause until screen "say"
         assert eval leitura_enganos == [] and aprendizagem_submissao is None
-        assert eval aprendizagem[q[2]] is False and not decisao_adequada(q[2])
+        assert eval aprendizagem[rw_evo_sa.LEITURA[n][2]] is False and not decisao_adequada(rw_evo_sa.LEITURA[n][2])
         advance until not screen "leitura_papel"
         pause 0.8
-        screenshot rw_insp.cap("j05_%s_4%s" % (q[2], modo), False)
+        screenshot rw_insp.cap("j05_%s_4%s" % (rw_evo_sa.LEITURA[n][2], modo), False)
 
     testcase leitura_acerto_direto:
-        parameter q = rw_evo_sa.LEITURA
-        $ rw_j05 = q
+        parameter n = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        $ rw_j05 = rw_evo_sa.LEITURA[n]
         run Jump("rw_teste_j05")
-        if eval q[3]:
+        if eval rw_evo_sa.LEITURA[n][3]:
             advance until screen "choice"
             click id rw_evo_sa.opcao()
-        advance until eval rw_evo_sa.questao() == q[2]
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         click id rw_evo_sa.opcao()
         pause until screen "say"
         advance until not screen "leitura_papel"
-        assert eval aprendizagem[q[2]] is True and decisao_adequada(q[2])
-        assert eval rw_evo_sa.questao() != q[2]
+        assert eval aprendizagem[rw_evo_sa.LEITURA[n][2]] is True and decisao_adequada(rw_evo_sa.LEITURA[n][2])
+        assert eval rw_evo_sa.questao() != rw_evo_sa.LEITURA[n][2]
 
     # Os dois enganos do caso, a repetição, salvar, carregar, voltar, pular e só o teclado.
     testcase leitura_volta_e_teclado:
-        parameter q = rw_evo_sa.LEITURA
-        $ rw_j05 = q
+        parameter n = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        $ rw_j05 = rw_evo_sa.LEITURA[n]
         run Jump("rw_teste_j05")
-        if eval q[3]:
+        if eval rw_evo_sa.LEITURA[n][3]:
             advance until screen "choice"
             click id rw_evo_sa.opcao()
-        advance until eval rw_evo_sa.questao() == q[2]
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         click id rw_evo_sa.opcao(False, 1)
-        advance until eval rw_evo_sa.questao() == q[2]
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         $ rw_j05_antes = (rw_evo_sa.amizades(), dict(aprendizagem), dict(aprendizagem_adequacao))
         run FileSave("evo_sa_leitura", confirm=False)
         click id rw_evo_sa.opcao(False)
-        advance until eval len(leitura_enganos) == 1 and rw_evo_sa.questao() == q[2]
+        advance until eval len(leitura_enganos) == 1 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         click id rw_evo_sa.opcao(False, 1)
-        advance until eval len(leitura_enganos) == 2 and rw_evo_sa.questao() == q[2]
+        advance until eval len(leitura_enganos) == 2 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         click id rw_evo_sa.opcao(False)
-        advance until eval len(leitura_enganos) == 3 and rw_evo_sa.questao() == q[2]
+        advance until eval len(leitura_enganos) == 3 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         assert screen "leitura_papel"
         click id rw_evo_sa.opcao(False)
         pause until "continua ali do lado"
         run Rollback()
-        pause until eval rw_evo_sa.questao() == q[2]
+        pause until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         assert eval len(leitura_enganos) == 3
         run FileLoad("evo_sa_leitura", confirm=False)
-        pause until eval rw_evo_sa.questao() == q[2]
+        pause until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         assert eval leitura_enganos == [] and renpy.get_screen("leitura_papel")
         run Skip()
         pause 1.0
-        assert eval rw_evo_sa.questao() == q[2]
+        assert eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         $ renpy.config.skipping = None
         keysym "K_DOWN" until eval rw_evo_sa.foco("choice", rw_evo_sa.opcao())
         keysym "K_RETURN"
