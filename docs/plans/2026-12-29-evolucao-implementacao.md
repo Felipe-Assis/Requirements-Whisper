@@ -410,7 +410,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 3C | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | primeira parte em `c19f5674`, revisada pelo Astra em 31/12: corrigir antes; escolhas do tempo livre depois; J05 espera o piloto da 3A |
 | 3D | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3d.md) | | | espera: 2F junta; J14 nas três rotas |
 | 3E | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3e.md) | | | espera: 2A e 2C juntas |
-| 3F | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3f.md) | | | abertura e cozinha (H16, H17); Opus faz, Astra revisa |
+| 3F | pronta em `251d3db3`, em revisão pelo Astra desde 31/12; na junção, rodar `test_catalog_preservation`, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3f.md) | | | abertura e cozinha (H16, H17); Opus faz, Astra revisa |
 | 3G | na main em `94c635af` | `e59e6fe6`, `25de9067`, `a5e9c6d6` | lint e 15 suítes na junção (`provas/3g/junta`), 0 falhas | traduzir; conferir na web |
 | 3H | em andamento, [jogo](../evolucao-2026-12-28/achados/implementacao/pedidos/3h.md) e [arte](../evolucao-2026-12-28/achados/implementacao/pedidos/3h-arte.md) | | | J17; Opus faz o jogo e a história, Astra faz a arte, um revisa o outro; imagens aprovadas; primeira revisão do Astra em 31/12 sobre `6d776812`: corrigir antes (câmera, nota e final, volta na semana 8, tira adiantada, salvar no tabuleiro) |
 | J18 | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/j18.md) | | | jogo da rede no centro da tela; Opus faz, Astra revisa |
