@@ -263,7 +263,7 @@ screen ta_aparelho(app, lado, tam, vivo=False):
             padding (12, 12)
             xysize (580, 826)
             frame:
-                background Solid("#dadad2" if app["lado"] in ("antigo", "sgc") else {"gastos": "#f7f5ff", "ficha": "#f3f6fa", "chamado": "#f4f1f4"}[caso["app"]])
+                background Solid("#dadad2" if app["lado"] in ("antigo", "sgc") else {"gastos": "#f7f5ff", "ficha": "#f3f6fa", "chamado": "#f4f1f4"}.get(caso["app"], "#f3f6fa"))
                 padding (0, 0)
                 xfill True
                 yfill True
@@ -271,6 +271,8 @@ screen ta_aparelho(app, lado, tam, vivo=False):
                     use ta_app_gastos(app, lado, tam, vivo)
                 elif caso["app"] == "ficha":
                     use ta_app_ficha(app, lado, tam, vivo)
+                elif caso["app"] == "cadastro":
+                    use sa_ta_cadastro(app, lado, tam)
                 else:
                     use ta_app_chamado(app, lado, tam, vivo)
 
