@@ -288,6 +288,13 @@ label st_16_codificacao:
     $ advance_minutes(50)
 
     "{i}As luminárias acendem sobre a mesa longa. Lorena testa em silêncio e anota cada passo no tablet.{/i}"
+    if st_brinde_bug:
+        # 41 é NO_MEIO_ZORDER: na frente da mesa, onde o notebook está pintado.
+        show st_papel_brinde at st_papel_lugar zorder 41
+        with dissolve
+        $ cam25_foco(0.60, 0.52, 1.30, t=2.0)
+        "{i}No notebook da mesa tem um papel impresso, preso com fita: “Ao próximo bug que a gente vai achar antes do usuário.”{/i}"
+        st_qualidade "Eu falei que ia imprimir."
 
     show st_techlead neutral at st_lugar("ponta")
     show st_mobile sentado at st_lugar("lado")
@@ -320,6 +327,7 @@ label st_16_codificacao:
     $ cam25_sai()
     st_techlead "E ninguém precisou virar a noite, hein? Foi teste, PR pequeno e revisão."
 
+    hide st_papel_brinde
     # Caso opcional da reserva: mesma ideia do cancelamento, em outro contexto.
     hide st_mobile
     hide st_techlead
@@ -388,3 +396,15 @@ label st_caso_review:
             st_techlead "Aí o almoço some da conta dela até alguém conferir. E são mil estudantes."
             jump st_caso_review
     return
+
+
+# P13: o brinde da semana 4, impresso.
+image st_papel_brinde = Fixed(Solid("#f7f1df"), Transform(Solid("#d8c58acc"), xysize=(44, 14), pos=(53, 0)),
+    Text(_("Ao próximo bug que a gente vai achar antes do usuário."), size=15, color="#2b2438", text_align=0.5, xmaximum=136, align=(0.5, 0.62), outlines=[]), xysize=(150, 96))
+
+transform st_papel_lugar:
+    subpixel True
+    anchor (0.5, 0.5)
+    pos (1172, 596)
+    rotate -3
+    rotate_pad False

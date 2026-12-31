@@ -119,6 +119,7 @@ label st_14_comemoracao:
 
         "“Ao próximo bug que a gente vai achar antes do usuário.”":
             $ add_friendship_point("st_qualidade", 1)
+            $ st_brinde_bug = True
             show st_qualidade neutral at st_lugar("caixa")
             with dissolve
             st_qualidade "Esse brinde é meu! Vou imprimir e colar no monitor."

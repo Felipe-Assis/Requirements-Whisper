@@ -44,6 +44,9 @@ default st_pareou_confirmacao = False
 default st_bug_adiado = False
 default st_incidente_sabado = False
 
+# P13: o brinde da semana 4 que a Lorena prometeu imprimir. O papel aparece no monitor dela na semana 6.
+default st_brinde_bug = False
+
 # None distingue quem não passou pela bancada de quem escolheu A.
 default st_candidata_original = None
 default st_rafa_resultado = None
@@ -96,7 +99,6 @@ default st_d05_conflito = False
 # ("saiu", "igual" ou None para quem não mexeu ou não notou).
 default st_rascunho_uso = None
 default st_rascunho_notou = None
-
 default st_d06_funcional = False
 default st_d06_nao_funcional = False
 default st_d06_ideia = False
