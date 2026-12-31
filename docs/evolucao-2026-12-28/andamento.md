@@ -111,6 +111,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J16 | Defender a mudança no comitê | Pendente | 3C |
 | J17 | O robô sou eu, na Rua da Ladeira | Sendo feito | 3H, jogo e história; 3H-arte, arte final. Aprovada pelo dono em 30/12 |
 | J18 | "Feche a saída" com o jogo no centro da tela | Sendo feito | pedido do dono em 31/12 |
+| J19 | A gente da cidade | Espera voto | segunda versão da página em 31/12; as falas da Emily entram depois da 3B |
 
 ## Som, voz e entrega
 
