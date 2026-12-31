@@ -431,5 +431,5 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 4A | falas em escolha desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/vozes-falas.md) | | Na R9, 42 de 48 vozes “Combina”, cinco “Quase” e uma “Não combina” (Rafa); trocas da R10 aceitas; Joseph terceira voz e direção aprovadas em 29/12 | regravar as onze monótonas |
 | 4B | em andamento desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/vozes-tocador.md) | | | |
 | 4C | autorizada em 31/12; espera as falas e a placa de vídeo livre | | | |
-| 4D | a fazer | | | |
+| 4D | em andamento desde 31/12, 16h20, sobre `6070c197`; Claude Opus 5.6 medium | | | [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/4d.md); quem publica é a coordenação |
 | Web (E01) | na main em `5c324a1b` | `b2765ef3` a `f96004f6` | cinco suítes na junção (`provas/web-b/junta`), três percursos com toque | medir o pacote de novo com 1A, 1E e 2F; celular de verdade; frase do aviso em inglês; formato das vozes antes da 4C |
