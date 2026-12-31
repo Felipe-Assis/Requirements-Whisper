@@ -203,7 +203,7 @@ testsuite evolucao_favores_11_15:
         $ rw_f1115_prefere = ()
         run Jump("rw_f1115_cena")
         pause until eval rw_f1115_fim timeout 60
-        assert eval rw_f1115.falou("a hora que o pedido ficou completo") is (politica == "ordem_completos")
+        assert eval rw_f1115.falou("a hora que cada um completou o pedido") is (politica == "ordem_completos")
         assert eval rw_f1115.falou("Mostrei o sorteio pro quinto time") is (politica == "janela_sorteio")
         assert eval copa_estado()["relato"] is True
         assert eval copa_estado()["politica"] == politica

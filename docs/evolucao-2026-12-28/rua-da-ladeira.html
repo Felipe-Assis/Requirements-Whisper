@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Rua da Ladeira</title><style>
+@font-face{font-family:Ja;src:url(r16/a-Normal.ttf)}@font-face{font-family:Ja;font-weight:700;src:url(r16/a-Negrito.ttf)}@font-face{font-family:Ja;font-style:italic;src:url(r16/a-Italico.ttf)}
+:root{--tinta:#10302f;--suave:#45605f;--mar:#0b5f78;--areia:#f3ead9;--papel:#fffdf8;--linha:#c9bfa9;--caixa:#1c3238;--ouro:#b0943f;--folha:#a3cf3a}
+*{box-sizing:border-box}body{margin:0;background:var(--areia);color:var(--tinta);font:19px/1.55 Ja,system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:44px clamp(14px,4vw,52px) 90px}section{margin-top:72px}p{max-width:68ch;margin:.7em 0}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(2rem,4.4vw,3.4rem);max-width:18ch}h2{font-size:clamp(1.55rem,3vw,2.2rem)}h3{font-size:1.2rem}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #d1602f;outline-offset:3px}
+.linha{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}.linha button{background:var(--papel);border:2px solid var(--linha);border-radius:8px;padding:9px 16px;min-height:46px}.linha button.p{background:var(--mar);border-color:var(--mar);color:#fff}.linha button[aria-pressed=true]{background:var(--mar);border-color:var(--mar);color:#fff}
+.nota{color:var(--suave);font-size:.95em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 36px;margin-top:22px}.cols.d{grid-template-columns:1fr 1fr}.cols p{margin:.4em 0}
+blockquote{margin:10px 0;padding-left:16px;border-left:4px solid var(--mar)}blockquote p{margin:.25em 0}
+.voto{background:var(--papel);padding:28px clamp(18px,3vw,40px);border-radius:10px}.voto ol{padding-left:1.3em;margin-bottom:0}.voto li{margin:14px 0;max-width:72ch}
+.largo{position:relative;margin:22px 0 0;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#1c3238}
+.largo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.largo.alto>img.f{object-position:50% 0}
+.largo .y{inset:auto;width:auto;height:34%;bottom:1.8%;left:55.5%;object-fit:contain}
+.largo .s{position:absolute;left:55%;bottom:.9%;width:10%;height:2.6%;border-radius:50%;background:radial-gradient(#2a1c14aa,#2a1c1400 70%)}
+.grupo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:0;padding:0;margin:14px 0 0}.grupo legend{float:left;margin-right:6px;font-weight:700;min-width:5.2em}
+button[aria-pressed=true]{background:var(--mar)!important;border-color:var(--mar)!important;color:#fff}
+.grupo button{background:var(--papel);border:2px solid var(--linha);border-radius:8px;padding:9px 16px;min-height:46px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;align-items:end;background:var(--papel);border-radius:10px;padding:26px 18px 20px}
+.tres figure{margin:0;text-align:center}.tres img{height:clamp(230px,40vw,520px);max-width:100%;object-fit:contain}.tres figcaption{margin-top:12px;line-height:1.35}
+.par{display:grid;grid-template-columns:1fr 1.7fr;gap:30px;align-items:center;margin-top:22px}.par img{width:100%;border-radius:8px;display:block}
+@media(max-width:760px){.cols,.par{grid-template-columns:1fr}.tres{padding:16px 6px;gap:4px}.tres figcaption{font-size:.82em}.largo{margin-left:-14px;margin-right:-14px;border-radius:0;aspect-ratio:4/3}.grupo legend{float:none;width:100%}}
+</style></head><body><main>
+<h1>A Rua da Ladeira</h1>
+<p style="font-size:1.12em">É o lugar da missão com as crianças. O jogo já tem o começo dessa rua, em Laranjeiras. Agora a gente sobe até o largo, onde mora a Yasmin, de dez anos, com a avó. Escolha o largo e a Yasmin. Nada disso entrou no jogo ainda.</p>
+
+<section style="margin-top:34px"><h2>1. Monte a cena</h2>
+<div class="largo alto" id="cena"><img class="f" src="r19/largo-b2.webp" alt="Largo com escada na fachada rosa, conserto de moto, trança na porta, birosca de azulejo e dominó. Atrás, o morro cheio de casas e uma pipa."><span class="s"></span><img class="y" src="r19/yasmin-a.webp" alt="Yasmin com camiseta de planeta"></div>
+<fieldset class="grupo" data-g="largo"><legend>Largo</legend><button type="button" data-v="b2" aria-pressed="true">Na porta de casa</button><button type="button" data-v="c2" aria-pressed="false">Debaixo da árvore</button></fieldset>
+<fieldset class="grupo" data-g="yasmin"><legend>Yasmin</legend><button type="button" data-v="a" aria-pressed="true">Coques</button><button type="button" data-v="b" aria-pressed="false">Franja</button><button type="button" data-v="c" aria-pressed="false">Tranças</button></fieldset>
+<fieldset class="grupo" data-g="corte"><legend>Mostrar</legend><button type="button" data-v="" aria-pressed="false">Mais chão</button><button type="button" data-v="alto" aria-pressed="true">Mais morro e a pipa</button></fieldset>
+<p class="nota">A Yasmin está no tamanho de uma criança de dez anos ao lado dos adultos. Quando ela fala, a câmera chega mais perto. Falta desenhar a noite do largo.</p></section>
+
+<section><h2>2. As três Yasmins</h2>
+<div class="tres"><figure><img src="r19/yasmin-a.webp" alt="Mãos nos bolsos e sobrancelha levantada"><figcaption><strong>Coques</strong><br>Duvida de você</figcaption></figure><figure><img src="r19/yasmin-b.webp" alt="Rindo, com as mãos atrás das costas"><figcaption><strong>Franja</strong><br>Está aprontando</figcaption></figure><figure><img src="r19/yasmin-c.webp" alt="Séria, de óculos, olhando para o chão"><figcaption><strong>Tranças</strong><br>Está pensando</figcaption></figure></div>
+<p><strong>Eu ficaria com a de coques.</strong> Na história, ela manda e você obedece ao pé da letra. A sobrancelha levantada já conta isso. Quem ficar ganha as outras expressões: rindo, teimando e pensando.</p></section>
+
+<section><h2>3. O que você faz lá</h2>
+<p>A Aline chama você para uma oficina no Centro Pontes. O único computador está ocupado, e a turma resolve fazer o jogo no chão, com fita e giz. <strong>A Yasmin escreve as ordens, e você é o robô.</strong></p>
+<p>Na segunda visita, a brincadeira sobe para o largo. Você precisa sair da janela da avó e chegar à birosca:</p>
+<blockquote><p>“Vira pro lado do varal.”</p><p>Só que dali dá para ver três varais.</p></blockquote>
+<p>Você pode seguir a ordem como está escrita ou fazer o que ela quis dizer. Se você ajudar escondido, dá certo com você e trava com o Bento, que chega do trabalho com o Pingo. É o assunto do jogo inteiro, contado por uma criança: a ordem precisa funcionar para quem não estava na conversa.</p>
+<p>São dez minutos, sem ponto, sem derrota e sem dó de ninguém. Depois, o largo fica no mapa para passear.</p>
+<div class="par"><img src="r19/largo-antes.webp" alt="Primeiro desenho do largo, com poucas casas e quase ninguém"><div><p>O primeiro desenho do largo ficou assim, e eu mandei refazer. Era bonito, mas parecia vila para visitante. Os novos têm o morro inteiro, tijolo ao lado de parede pintada, laje, caixa-d’água e nove pessoas cuidando da própria tarde.</p></div></div></section>
+
+<section class="voto"><h2>Para você votar</h2><ol>
+<li><strong>O largo.</strong> “Na porta de casa” ou “Debaixo da árvore”? <em>Eu ficaria com “Na porta de casa”: o morro aparece mais e os três varais ficam bem claros para o jogo.</em></li>
+<li><strong>A Yasmin.</strong> Coques, franja ou tranças? <em>Eu ficaria com os coques.</em></li>
+<li><strong>Tem algo que não bate com uma comunidade de verdade?</strong> Pode ser um detalhe da rua, da birosca ou das pessoas.</li></ol></section>
+</main><script>
+const c=document.getElementById('cena'),f=c.querySelector('.f'),y=c.querySelector('.y');
+const T={b2:f.alt,c2:'Largo com banco debaixo da árvore, trança no banco, mural de peixes, moto em conserto, dominó e birosca amarela. Atrás, o morro cheio de casas e uma pipa.',a:'Yasmin com camiseta de planeta',b:'Yasmin de jardineira',c:'Yasmin de óculos e tranças'};
+document.querySelectorAll('.grupo').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;
+if(g.dataset.g==='largo'){f.src='r19/largo-'+v+'.webp';f.alt=T[v]}else if(g.dataset.g==='yasmin'){y.src='r19/yasmin-'+v+'.webp';y.alt=T[v]}else c.classList.toggle('alto',v==='alto')}));
+</script></body></html>
