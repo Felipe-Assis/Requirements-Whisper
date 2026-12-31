@@ -737,3 +737,7 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Ok, em qual semana tem essa parte das crianças? Elas evoluem com o tempo? Seria interessante se elas mostrassem q estao aprendendo novos conteudos ao serem revisitadas. E outra coisa, posteriormente elas poderiam falar sobre os joguinhos de celular (e desafiar o jogador), ou perguntar como os jogos sao feitos e demonstrar algum interesse sobre o assunto tambem. Tanto o menino quanto a menina.
 
 **Pedido de 31/12, 11h30 (J17, revisitas).** Hoje a sala abre nas semanas 3 a 8, o largo a partir da semana seguinte e o mural, da outra. Depois disso só existe uma conversa sobre o Pingo no "Xô, Pombo!". Entra: as duas crianças aprendem algo novo a cada volta, desafiam quem joga nos jogos do celular e querem saber como um jogo é feito. A ideia de 30/12 deixa de ser "sem compromisso". O dono lê as falas antes de entrarem no jogo.
+
+> Mas no caso, eles em particular nao precisam ser contatos no telefone (pq criança n deveria ficar falando no app de conversa)
+
+**Regra fixa:** Yasmin e Samuel nunca viram contato, não mandam mensagem, não aparecem no Papo nem na tabela dos jogos. Desafio e conversa só pessoalmente, no largo ou no Pontes, com a Aline por perto.
