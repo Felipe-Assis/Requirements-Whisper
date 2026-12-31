@@ -60,6 +60,12 @@ Na revisão das nove poses de Nina, Joice e Rayane e dos três quadros de corrid
 
 Para Joice na torcida, volte à base de passeio e mantenha a roupa. Para as sombras, use `medir` de [sombra_solas.py](../../tools/sombra_solas.py) na arte final. Nas poses com um pé no ar, repita o ponto da chuteira apoiada para os dois recortes.
 
+### Nina no gol
+
+Em 31/12/2026, o image_gen embutido editou o retrato de goleira da base `d8c0fb5d`, com Emily como referência de traço. Pedido: prenda o crespo preto num puff alto e volumoso, com faixa verde-escura da cor da gola, cachos curtos na testa e na nuca e orelhas sem brincos. Deixe as luvas livres e preserve a linha do cabelo, o rosto e a camisa amarela.
+
+Aproveite só o cabelo e a faixa da edição. Alinhe a mesma camada pela orelha e pela testa em `nina_parado.png`, `nina_jogando.png` e `nina_comemorando.png`, acompanhando a inclinação de cada cabeça. Preserve as feições e o corpo de cada original. Atualize a mesma região de `nina_goleira_portrait.png` pelo recorte da pose parada descrito abaixo. Nos demais figurinos, o cabelo continua solto.
+
 ## Mapa e retratos
 
 (31/12/2026) Para `game/images/mapa/lugares/padaria.png`, desenhe com o image_gen embutido uma loja térrea larga em três quartos, com telha cerâmica, portas azuis, balcão com pães e luz da tarde de `padaria_tarde.webp`, calçada de ondas e um pão sem letras no letreiro. Recorte RGBA de 1840 × 800, com o pé em (340, 860) e largura 190 na base do mapa. Para `nina_cinema_portrait.png` e `nina_goleira_portrait.png`, recorte 544 × 544 a partir de (238, 0) em `nina_cinema_neutral.png` e `nina_parado.png`, respectivamente, arredondando a base sem redesenhar o rosto. Sem material externo.
