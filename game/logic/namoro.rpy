@@ -70,6 +70,16 @@ init 7 python:
     def namorando():
         return getattr(store, "namoro_estado", None) == "namoro"
 
+    def namoro_comecou_no_domingo():
+        """Se foi no encontro de domingo desta semana. Vocês só chegaram em casa às dez."""
+        ultimo = store.encontros_feitos[-1] if store.encontros_feitos else None
+        return bool(ultimo and ultimo["fim"] == "namoro" and ultimo["semana"] == chat_semana_contexto()
+                    and ultimo["hora"].startswith("domingo"))
+
+    def domingo_a_noite(hora, minuto):
+        """(hora, minuto) de uma cena de domingo à noite, que nunca vem antes da volta do encontro."""
+        return divmod(hora * 60 + minuto + (130 if namoro_comecou_no_domingo() else 0), 60)
+
     def encontro_falta():
         return max(0, ENCONTRO_AFINIDADE - get_friendship_point("joice"))
 
@@ -141,6 +151,12 @@ init 7 python:
         semana = semana or chat_semana_contexto()
         if hora == "sabado_tarde" and semana == 6 and favor_aceito("copa_aterro"):
             return __("A copa do Aterro é neste sábado à tarde.")
+        # Na tarde desse domingo o Danilo conta o sábado no abrigo da chuva (st_sabado_domingo).
+        if hora == "domingo_manha" and semana == 4 and current_route() == "startup":
+            return __("O domingo tem previsão de chuva.")
+        # O convite pode abrir só no fim do próprio sábado.
+        if hora == "sabado_tarde" and cel_dia_atual() == "sabado" and (store.game_hour, store.game_minute) > ENCONTRO_HORAS[hora][1:3]:
+            return __("O sábado já começou.")
         # Com a ligação da manhã já atendida, uma segunda à noite cairia no mesmo dia.
         if hora.startswith("sabado") and not ligacao_dia_livre(semana, "sabado"):
             return __("O sábado já começou.")

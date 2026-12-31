@@ -61,13 +61,14 @@ label jogos_joice_frescobol:
     # Ela está em casa com a cola, mesmo que a última cena a tenha deixado ocupada. Volta ao que era no fim do label.
     $ renpy.dynamic("disponivel_joice")
     $ disponivel_joice = True
+    $ cena_dia("domingo")
+    $ cena_hora(21, 0)
     scene bg quarto_noite
     with dissolve
     if papo_entregue("joice", "chega:namoro_apoio"):
-        # Na noite do apoio ela já mandou a pessoa dormir.
+        # Na noite do apoio, no sábado, ela já mandou a pessoa dormir.
         "{i}Na noite seguinte, já em casa.{/i}"
     else:
-        $ cena_dia("domingo")
         "{i}Domingo à noite, já em casa.{/i}"
     call recado_chegando("jogos_joice") from _jogos_joice_chegando
     return

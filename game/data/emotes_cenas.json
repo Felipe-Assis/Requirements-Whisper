@@ -218,7 +218,7 @@
    "id": 23
   },
   {
-   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:299",
+   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:300",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "interrogacao",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:488",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:489",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -789,7 +789,7 @@
    "id": 84
   },
   {
-   "source": "game/story/favores/22_um_convite.rpy:649",
+   "source": "game/story/favores/22_um_convite.rpy:658",
    "speaker": "npc_roommate",
    "character": "npc_roommate",
    "emote": "exclamacao",

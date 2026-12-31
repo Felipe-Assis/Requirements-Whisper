@@ -3,9 +3,9 @@
 # de hoje (2), o pudim (3), a fórmula (passagem para a 5) e o aviso (caminho da 6). Entram em
 # im_ponto_parada, por onde as três rotas passam mesmo com o tempo livre pulado; mudei de número
 # entra na noite em casa da semana 2.
-# Nenhum tem resposta certa nem recompensa, e nenhum mexe no relógio. Só a louça volta depois: o
+# Nenhum tem resposta certa nem recompensa, e o dia e a hora de cada um valem só na cena. Só a louça volta depois: o
 # epílogo mostra o que ficou no papel (papel_louca). momentos_vistos evita repetir. Junto, o cartaz da sopa (semana 6, opcional)
-# as ligações de domingo (story/ligacoes.rpy, story/vo.rpy) e a outra vaga na cozinha (semana 7, story/outras_vagas.rpy).
+# e as ligações de domingo (story/ligacoes.rpy, story/vo.rpy).
 
 default momentos_vistos = []
 default momento_pudim = {}
@@ -32,10 +32,18 @@ init python:
             (525, 320), letreiro_texto(noticia, 410, 230, 50, "#42382d"),
             (525, 580), letreiro_texto(recado, 410, 60, 44, "#77706a", uma_linha=True)))
 
+# Os dois de sábado vêm antes do encontro com Joice, que pode ser no domingo.
+label momentos_do_sabado(semana):
+    $ renpy.dynamic(show_clock=False)
+    if semana == 3 and momento_falta("pudim"):
+        call momento_o_pudim from _momento_o_pudim
+    elif semana == 5 and momento_falta("aviso"):
+        call momento_o_aviso from _momento_o_aviso
+    return
+
 label momentos_da_semana(semana):
     $ renpy.dynamic("momento_relogio")
     $ momento_relogio = show_clock
-    # A hora do jogo ainda é a do fim da cena anterior: o relógio só atrapalharia.
     $ show_clock = False
     if semana == 1 and momento_falta("lista"):
         call momento_a_lista from _momento_a_lista
@@ -43,19 +51,14 @@ label momentos_da_semana(semana):
         call momento_tres_mangas from _momento_tres_mangas
     elif semana == 2 and momento_falta("louca"):
         call momento_louca_de_hoje from _momento_louca_de_hoje
-    elif semana == 3:
-        if momento_falta("pudim"):
-            call momento_o_pudim from _momento_o_pudim
-        if not ligacao_cede("vo_s3"):
-            call ligacao_vo_s3 from _momento_ligacao_vo
+    elif semana == 3 and not ligacao_cede("vo_s3"):
+        call ligacao_vo_s3 from _momento_ligacao_vo
     elif semana == 4 and momento_falta("formula"):
         # O mar vira o mês mesmo quando a conversa de Rafa fica para o domingo seguinte.
         call mar_virada from _momento_mar_virada
         if recados_cabe(de="npc_roommate"):
             call momento_a_formula from _momento_a_formula
     elif semana == 5:
-        if momento_falta("aviso"):
-            call momento_o_aviso from _momento_o_aviso
         if not ligacao_cede("rafa_s5"):
             call ligacao_rafa_s5 from _momento_ligacao_rafa
         # Com a semana 4 cheia de conversa, Rafa escreve no domingo seguinte.
@@ -66,11 +69,8 @@ label momentos_da_semana(semana):
             call ligacao_cesar_s6 from _momento_ligacao_cesar
         if not cartaz_sopa_visto and joice_conhece():
             call cartaz_sopa from _cartaz_sopa
-    elif semana == 7:
-        if momento_falta("outra_vaga"):
-            call cozinha_da_semana from _momento_cozinha
-        if current_route() == "startup" and not ligacao_cede("vinicius_s7"):
-            call ligacao_vinicius_s7 from _momento_ligacao_vinicius
+    elif semana == 7 and current_route() == "startup" and not ligacao_cede("vinicius_s7"):
+        call ligacao_vinicius_s7 from _momento_ligacao_vinicius
     $ show_clock = momento_relogio
     return
 
@@ -80,6 +80,7 @@ label momentos_da_semana(semana):
 # Também é por aqui que quem foi direto ao currículo conhece os dois papéis.
 label momento_a_lista:
     $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 0))
     $ momento_marcar("lista")
     $ cam25_corta()
     scene bg cozinha_noite
@@ -101,6 +102,7 @@ label momento_a_lista:
 # O nome do label e a marca "mangas" vêm da primeira versão da cena e continuam nos saves.
 label momento_tres_mangas:
     $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 40))
     $ momento_marcar("mangas")
     $ cam25_corta()
     scene bg quarto_noite
@@ -272,6 +274,7 @@ screen momento_contatos():
 
 label momento_louca_de_hoje:
     $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 0))
     $ momento_marcar("louca")
     $ renpy.dynamic("rw_audio_moment")
     $ rw_audio_direct("pia_louca")
@@ -351,6 +354,7 @@ init python:
 
 label momento_o_pudim:
     $ cena_dia("sabado")
+    $ cena_hora(12, 30)
     $ momento_marcar("pudim")
     $ momento_pudim = {"vez": 0, "quem": "", "mov": 0}
     $ cam25_corta()
@@ -457,6 +461,7 @@ screen momento_pudim_mesa():
 
 label momento_a_formula:
     $ cena_dia("domingo")
+    $ cena_hora(*domingo_a_noite(20, 30))
     $ momento_marcar("formula")
     $ cam25_corta()
     scene bg quarto_noite
@@ -489,6 +494,7 @@ label momento_a_formula:
 
 label momento_o_aviso:
     $ cena_dia("sabado")
+    $ cena_hora(9, 30)
     $ momento_marcar("aviso")
     $ cam25_corta()
     scene bg campus_sala_dia

@@ -39,6 +39,18 @@ init 1 python:
         return (store.joice_conhecida and not store.tintas_feita and store.tintas_convites < 2 and not store.encontros_feitos
                 and encontro_situacao() in ("fechado", "pode") and get_friendship_point("joice") >= TINTAS_AFINIDADE)
 
+    # Na sexta à noite, em casa, estas conversas chegam sem reservar lugar (recados_reservas).
+    TINTAS_ANTES_DE = {("startup", 4): 1, ("corporativo", 2): 1}
+
+    def tintas_na_sexta(semana):
+        """Se as tintas cabem no tempo livre desta sexta. Quando ele acaba antes das cinco e dez, o dia segue com a
+        equipe, e elas esperam a sexta seguinte."""
+        if RW_TEMPO_DIA_LIVRE[current_route()][semana - 1] != "sexta" or store.im_fim < (17, 10):
+            return False
+        joice_pontos_acertar()
+        depois = TINTAS_ANTES_DE.get((current_route(), semana), 0)
+        return tintas_pode() and recados_cabe() and len(recados_da_semana()) + len(recados_reservas()) + depois < RECADOS_POR_SEMANA
+
     def tintas_nova():
         return {"gotas": [], "feitas": [], "repetiu": False}
 

@@ -21,7 +21,8 @@ init python:
     ST_SABADO_SOM = {"guto": "audio/local/sfx/group_laugh_soft.wav", "danilo": "audio/local/voice/copa_danilo/risada_aberta.wav"}
 
     def st_sabado_pode():
-        if st_sabado or encontro_marcado:
+        # O encontro de sábado cabe depois da visita; o de domingo tomaria a tarde em que o Danilo conta.
+        if st_sabado or (encontro_marcado and encontro_marcado["hora"].startswith("domingo")):
             return False
         return all(_favor_etapa_regra(favor_alvo(d["alvo"]), 4) is None for d in ST_SABADO.values())
 
@@ -68,9 +69,10 @@ label st_sabado_semana4:
     $ renpy.dynamic("rw_audio_activity", "_st_escolha", "im_semana_atual", "_st_visita", "_st_cena")
     $ im_semana_atual = 4
     $ set_available("all")
+    call encontro_da_sexta(tintas=False) from _st_sabado_sexta
     $ cam25_corta()
-    call im_indicador_dia("sabado", 4) from _st_sabado_dia
     $ set_time(11, 30)
+    call im_indicador_dia("sabado", 4) from _st_sabado_dia
     play music music_home_dreamy fadein 1.0
     scene bg quarto_manha
     show npc_roommate retorno at sa_lugar(right_zoom)
@@ -105,9 +107,10 @@ label st_sabado_semana4:
         if "danilo" in st_sabado_faltou():
             call st_sabado_corte_aterro from _st_sabado_corte_aterro
 
-    # Sem lugar na conta de mensagens da semana, quem esperou conta no domingo.
-    if recados_cabe("sabado", de="npc_roommate"):
+    # Sem lugar na conta de mensagens da semana, ou na noite com Joice, quem esperou conta no domingo.
+    if recados_cabe("sabado", de="npc_roommate") and not encontro_marcado:
         call st_sabado_foto from _st_sabado_foto
+    call encontro_do_fim_de_semana(4, sexta=False) from _st_sabado_encontro
     call st_sabado_domingo from _st_sabado_domingo
     scene black
     with dissolve

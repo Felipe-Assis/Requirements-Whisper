@@ -11,14 +11,24 @@ transform tintas_ao_lado:
     campus_sentado
     xpos 1580
 
-label joice_tintas:
+# Sexta de tempo livre: entre um lugar e outro, a partir das cinco e dez, ou na saída de quem encerra antes.
+label tintas_da_sexta(semana, saindo=False):
+    if not tintas_na_sexta(semana):
+        return
+    if saindo:
+        $ time_at_least(17, 10)
+    if (17, 10) <= (game_hour, game_minute) <= (18, 30):
+        call joice_tintas((game_hour, game_minute)) from _joice_tintas_sexta
+    return
+
+label joice_tintas(hora=(17, 10)):
     $ renpy.dynamic("jt_hora", "jt_disponivel", "jt_cor", "jt_mudou", "rw_audio_story")
     $ rw_audio_story = "joice_semana_tintas"
     $ tintas_convites += 1
     # A hora e o dia valem só aqui: o relógio da semana não anda.
     $ cena_dia("sexta")
     $ jt_hora, jt_disponivel = (game_hour, game_minute, show_clock), disponivel_joice
-    $ game_hour, game_minute, show_clock = 17, 10, False
+    $ game_hour, game_minute, show_clock = hora[0], hora[1], False
     $ cam25_corta()
     scene bg favor_praca_tarde
     with dissolve

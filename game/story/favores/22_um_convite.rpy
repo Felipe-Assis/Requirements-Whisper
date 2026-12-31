@@ -11,24 +11,27 @@ default encontro_avisado = False
 
 # Entre o tempo livre e a semana seguinte, em todas as rotas.
 label encontro_do_fim_de_semana(semana, sexta=True):
-    # im_ponto_parada já passou pela sexta; o que veio depois dela ainda pode abrir o convite.
+    # Quem já passou pela sexta chama com sexta=False; o que veio depois dela ainda pode abrir o convite.
     if sexta:
         call encontro_da_sexta from _encontro_da_sexta
+    else:
+        $ cena_dia("sabado")
+        $ cena_hora(18, 40)
     call encontro_convidar_na_semana from _encontro_convidar_semana
     if encontro_marcado:
         call encontro_joice from _encontro_joice_semana
-        # Quem começa a namorar na semana 7 também recebe o apoio de antes da entrega, na mesma noite da ligação.
-        if semana == 7 and namorando():
-            call namoro_fim_de_semana(semana, mesma_noite=True) from _namoro_fim_de_semana_encontro
     elif namorando():
         call namoro_fim_de_semana(semana) from _namoro_fim_de_semana
     return
 
 # Sexta: a tarde das tintas e o convite, antes de qualquer ligação ou programa do fim de semana.
-label encontro_da_sexta:
+# tintas=False quando a sexta já teve tempo livre: a tarde passou, e as tintas cabiam nele (tintas_da_sexta).
+label encontro_da_sexta(tintas=True):
     $ joice_pontos_acertar()
-    if tintas_pode() and recados_cabe():
+    $ cena_dia("sexta")
+    if tintas and tintas_pode() and recados_cabe():
         call joice_tintas from _joice_tintas_semana
+    $ cena_hora(*max((20, 30), (game_hour, game_minute)))
     call encontro_convidar_na_semana from _encontro_convidar_sexta
     return
 
@@ -221,6 +224,10 @@ label encontro_joice(ultima=False):
         if not ultima:
             $ ligacao_dia_marcar(ej["semana"], "domingo" if ej["hora"].startswith("domingo") else "sabado")
         call encontro_ligacao(ej["programa"], ej["semana"], _return, ultima) from _encontro_ligacao
+        # Quem começa a namorar na semana 7 também recebe o apoio de antes da entrega, meia hora depois da ligação.
+        if ej["semana"] == 7 and not ultima:
+            $ advance_minutes(30)
+            call namoro_fim_de_semana(7, mesma_noite=True) from _namoro_fim_de_semana_encontro
     elif ej_fim == "calma":
         joice "Eu gosto dessa ideia. Só que... a gente pode ir um pouquinho mais devagar?"
         joice "A gente ainda se conhece pouco fora do celular. Me chama pra mais um? Eu escolho a comida, você escolhe o resto."
@@ -614,6 +621,8 @@ label namoro_fim_de_semana(semana, mesma_noite=False):
     return
 
 label namoro_bom_dia:
+    $ cena_dia("domingo")
+    $ cena_hora(7)
     $ namoro_reacoes_vistas = namoro_reacoes_vistas + ["bom_dia"]
     $ renpy.dynamic("nb_relogio")
     $ nb_relogio = show_clock
@@ -656,6 +665,9 @@ label namoro_bom_dia:
     return
 
 label namoro_equipe:
+    # "No fim do expediente": a história não diz de que dia.
+    $ cena_dia(None)
+    $ cena_hora(18)
     $ namoro_reacoes_vistas = namoro_reacoes_vistas + ["equipe"]
     $ renpy.dynamic("ne_relogio", "ne_rota", "ne_a", "ne_b")
     $ ne_relogio = show_clock
@@ -686,6 +698,9 @@ label namoro_equipe:
     return
 
 label namoro_apoio_entrega(mesma_noite=False):
+    if not mesma_noite:
+        $ cena_dia("sabado")
+        $ cena_hora(22, 40)
     $ namoro_reacoes_vistas = namoro_reacoes_vistas + ["entrega"]
     $ renpy.dynamic("na_relogio")
     $ na_relogio = show_clock
