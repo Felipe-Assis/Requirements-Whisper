@@ -224,3 +224,15 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Baía no refeitório da Torre.** `intermissoes/corporativo/s01.rpy`, `s04.rpy` e `s07.rpy`: o texto fala das árvores que a imagem mostra.
 
 - [ ] **3G em `09_foto_joice.rpy`:** a areia com a Joice entra no fim do passeio, por duas linhas. A 2F preserva a chamada ao pôr a câmera de verdade.
+
+## O que a caixa de fala escondia (T07), para o Encaixe
+
+Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
+
+- [ ] `st_02_reuniao_ciclo.rpy:33` a `137`: corpo do Otávio sentado termina num corte reto. O mais visível; precisa das pernas.
+- [ ] `st_15_gestao.rpy:46`, `107` a `140`: perna de Lorena e Davi termina em ponta ao lado da mesa.
+- [ ] `st_16b_duas_noites.rpy:66`, `71`, `155`: corpo do Otávio acaba na quina da mesa.
+- [ ] `st_01_chegada.rpy:99`, `126` e `st_16_codificacao.rpy:37`: a mesa some enquanto o aplicativo está na tela.
+- [ ] `st_14_comemoracao.rpy:36`: pés da Tainá encostam na mesinha.
+- [ ] `co_18_implantacao_avaliacao.rpy:332` a `393`: pessoas grandes demais para a entrada da torre.
+- [ ] Texto e cena não combinam: Rayane "sentada na mureta" em pé (`convivencia.rpy:529`); Dra. Michelle "no computador" em pé (`intermissoes/saude/s04.rpy:150`); Rosângela "não levanta da cadeira" em pé (`intermissoes/corporativo/s02.rpy:114`).
