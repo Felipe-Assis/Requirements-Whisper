@@ -1141,7 +1141,7 @@
     "text": "Que bom que ajudou! Eu copiei de uma ficha de correção de redação, sabia? Só troquei \"coesão\" por \"testável\".",
     "reaction": "risadinha",
     "reason": "Confessa que copiou a ficha de correção de redação.",
-    "source": "game/story/rota_startup/st_11_inspecao.rpy:195",
+    "source": "game/story/rota_startup/st_11_inspecao.rpy:196",
     "curation": "e7-20261114"
   },
   {
@@ -1480,7 +1480,7 @@
     "text": "Que bom que você combinou o café quando a chuva apertou. Essa janela já é metade do cenário!",
     "reaction": "risadinha",
     "reason": "A janela fez metade do cenário.",
-    "source": "game/story/favores/09_foto_joice.rpy:49",
+    "source": "game/story/favores/09_foto_joice.rpy:52",
     "curation": "e7-20261114"
   },
   {

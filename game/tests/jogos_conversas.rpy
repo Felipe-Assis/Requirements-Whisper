@@ -550,7 +550,11 @@ testsuite jogos_conversas:
         run Jump("rw_jgc_cena")
         advance until screen "choice"
         click "Descansar"
-        advance until eval rw_jgc_ouve() and renpy.get_screen("choice") and renpy.showing(rw_jgc_cid)
+        advance until eval rw_jgc_ouve() and renpy.get_screen("choice")
+        # A cena de descanso pode ter a escolha dela antes do comentário.
+        if eval not renpy.showing(rw_jgc_cid):
+            click id "choice_opcao_0"
+            advance until eval rw_jgc_ouve() and renpy.get_screen("choice") and renpy.showing(rw_jgc_cid)
         assert eval "Cabe Mais Um" in rw_jgc["lido"][-2] and rw_jgc["lido"][-2].startswith("{i}")
         click id "choice_opcao_0"
         advance until "Fim da conversa."
@@ -560,7 +564,10 @@ testsuite jogos_conversas:
         click "Jogar uma rodada"
         pause until screen "joguinhos"
         click id "jogos_fechar"
-        advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
+        advance until eval rw_jgc_ouve() and (renpy.get_screen("choice") or _last_say_what == "Fim da conversa.")
+        if screen "choice":
+            click id "choice_opcao_0"
+            advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
         assert eval rw_jgc["lido"] and "A rodada acaba" not in " ".join(rw_jgc["lido"])
 
     # O mesmo comentário uma vez por pessoa, só de quem foi sua dupla.

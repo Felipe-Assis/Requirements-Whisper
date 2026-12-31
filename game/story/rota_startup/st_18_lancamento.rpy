@@ -114,7 +114,7 @@ label st_18_lancamento:
     $ localidades_conteudo_limpar()
     $ set_time(12, 0)
     $ show_clock = True
-    scene bg startup_coworking_tarde
+    scene bg startup_coworking_manha
     with fade
 
     "{i}Quarta-feira, meio-dia. Primeiro dia do semestre.{/i}"
@@ -125,7 +125,7 @@ label st_18_lancamento:
     "{i}No painel, a linha de cadastros faz uma curva para cima perto do almoço. Em uma hora, chegam oito vezes mais cadastros do que num dia comum.{/i}"
     hide tela_painel
     with dissolve
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     $ localidades_conteudo_mostrar("coworking", "metricas")
     show st_qualidade sentada at st_lugar("sentada")
     show st_techlead thinking at st_lugar("ponta")

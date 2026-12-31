@@ -205,7 +205,7 @@ label st_17_testes_seguranca:
     call im_intermissao(7) from _im_startup_s7
 
     # O teste exploratório é na bancada da janela.
-    scene bg startup_coworking_janela_tarde
+    scene bg startup_coworking_janela
     show st_qualidade sentada at st_lugar("digitando")
     with dissolve
     $ time_at_least(14, 30)
@@ -286,6 +286,11 @@ label st_17_testes_seguranca:
             "{i}Às 18h, o bug está corrigido e o relatório de falhas passa a mandar só o tipo do erro e a versão do app.{/i}"
             $ set_time(18, 30)
 
+    if sol_baixo():
+        show bg startup_coworking_janela_tarde
+        # A bancada acompanha a luz da janela, sem tirar as pessoas de cena.
+        hide cenario_meio
+        with dissolve
     call st_17_envio_atrasa from _st17_envio_atrasa
     call encontro_vinicius from _st17_encontro_vinicius
 
