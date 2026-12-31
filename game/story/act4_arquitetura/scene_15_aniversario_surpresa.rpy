@@ -165,9 +165,14 @@ label scene_15_aniversario_surpresa:
     with fade
     "{i}No fim do dia, todos se despedem com abraços.{/i}" id scene_15_aniversario_surpresa_4b7dfeb7
 
+    # Em casa, a equipe volta a poder escrever.
+    $ set_available('all')
     scene expression interior_exploracao_fundo("quarto") as bg
     with fade
     "{i}Mais tarde, em casa, você larga a mochila na cadeira e senta.{/i}" id scene_15_aniversario_surpresa_b64932b0
+    $ conversa_entregar("grupo_saude", "sa_s4_foto", "developer_requirements", __("Achei a hora do susto! Olha a mão no peito 🙂"), foto="images/cgs/s4.png")
+    $ conversa_entregar("grupo_saude", "sa_s4_foto:2", "developer_security", __("Pode guardar. Só não vale usar no meu crachá"))
+    $ recados_entregar()
     if renpy.showing("bg quarto_noite"):
         scene bg quarto_noite_mesa
         with corte_de_plano

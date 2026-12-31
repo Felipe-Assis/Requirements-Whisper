@@ -19,6 +19,7 @@ init 999 python in rw_percursos:
         "H": ["versoes_joice"],
         "I": ["conta_sopa", "camisas", "plaquinha"],
         "J": ["pagina_joice"],
+        "K": ["robo"],
     }
     ativo = False
     grupo = None
@@ -161,7 +162,7 @@ init 999 python in rw_percursos:
     def consolidar():
         from pathlib import Path
         arquivos = []
-        for nome in ("saude-visitas", "startup-visitas", "corporativo-visitas", "saude-A", "startup-B", "corporativo-C", "saude-D", "startup-E", "corporativo-F", "startup-G", "saude-H", "corporativo-I", "saude-J"):
+        for nome in ("saude-visitas", "startup-visitas", "corporativo-visitas", "saude-A", "startup-B", "corporativo-C", "saude-D", "startup-E", "corporativo-F", "startup-G", "saude-H", "corporativo-I", "saude-J", "startup-K"):
             caminho = Path(pasta()) / (nome + ".json")
             arquivos.append(json.loads(caminho.read_text(encoding="utf-8")))
         lugares = {v["lugar"] for d in arquivos for v in d["visitas"].values()}
@@ -243,7 +244,7 @@ testsuite revisao_percursos:
         assert eval "favor_cine_cabine" not in rw_percursos.visitas
 
     testcase casos_complementares:
-        parameter caso = [("saude", "A"), ("startup", "G"), ("saude", "H"), ("corporativo", "I"), ("saude", "J")]
+        parameter caso = [("saude", "A"), ("startup", "G"), ("saude", "H"), ("corporativo", "I"), ("saude", "J"), ("startup", "K")]
         $ rw_percursos.iniciar(*caso)
         run Start()
         pause until eval autopiloto.terminou() timeout 900

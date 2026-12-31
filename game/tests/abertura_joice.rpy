@@ -27,6 +27,8 @@ testsuite abertura_joice:
             assert eval joice_conhecida and contato_joice
             pause 0.8
             screenshot rw_insp.cap("joice_mensagem_abertura")
+            advance until screen "choice"
+            click "Mandar um coração"
         else:
             click "Responder depois"
             assert not screen "joice_mensagem_abertura"
