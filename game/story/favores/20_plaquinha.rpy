@@ -227,10 +227,10 @@ label favor_plaquinha_coleira:
         "Joice. Vou mandar uma foto do cadarço.":
             $ favor_escolher("plaquinha", "chamou_joice", "foto")
             favor_bento "Manda! O cadarço já conta a história toda."
-    $ papo_responder("joice", "joice_plaquinha:eu", _("Vem ajudar a fazer uma plaquinha? É pra um cachorro"))
+    $ papo_responder("joice", "joice_plaquinha:eu", _("vem ajudar a fazer uma plaquinha? É pra um cachorro"))
     call mensagem_recebida_entrada("joice") from _favor_plaquinha_mensagem
     show joice portrait at retrato_remoto
-    joice "(mensagem) Um cachorro?? Tô comprando botão aqui perto. Dez minutos"
+    joice "(mensagem) um cachorro?? Tô comprando botão aqui perto. Chego aí em dez minutos"
     $ papo_guardar("joice", "joice_plaquinha:2")
     hide joice
     $ g2_bento("neutral", 1050, 1202, 0.70)
@@ -306,14 +306,14 @@ label favor_plaquinha_conferir:
     favor_bento "Ontem ela se chamava ‘pingo’. De noite eu achei meio seco e botei ‘pingo, cão simpático’. Mas eu só mudei o nome!"
     show joice campus_thinking at g1_pe(1130, 0.58)
     $ foto_codigo = None
-    joice "Mudou o endereço. E a plaquinha continua procurando o antigo."
+    joice "Só que aí mudou o endereço também. O código da plaquinha ainda abre o antigo."
     favor_bento "Caraca, então eu gravei o caminho e mudei a casa de lugar. Com o cachorro dentro!"
     menu (tipo="conversa", coluna=(330, 620)):
         favor_bento "E como é que a gente desenrola isso sem gravar outra plaquinha?"
         "Fixar um endereço que nunca muda, e deixar que ele leve à página da vez":
             $ favor_escolher("plaquinha", "endereco", "fixo")
             $ trio_tela("placa_pingo", "fixo", "direita")
-            favor_bento "Ah, saquei! O endereço fica quieto e a página muda. Que nem a caixa de correio e a mobília."
+            favor_bento "Ah, saquei! Na plaquinha fica sempre o mesmo endereço. Aí, se eu mudar a página de novo, é só fazer ele levar pra nova. Que nem trocar os móveis e deixar a caixa de correio no lugar!"
         "Gravar outra plaquinha com o endereço novo":
             $ favor_escolher("plaquinha", "endereco", "regravar")
             joice "Gravo. São quinze reais e três dias. E quando ele mudar pra ‘pingo, cão simpático e pontual’?"
@@ -403,7 +403,7 @@ label favor_plaquinha_folheto:
             favor_bento "A gente finge que o Pingo se perdeu, e quem acha liga. Melhor teste da vida! E olha que eu quase nem corri."
     show joice campus_positive at g1_pe(1060, 0.62)
     $ g2_cam25_animal(0.52, 0.34, 1.08, t=2.2)
-    joice "Eu faço dez coleiras com o furo do lado certo. O Pátio Animal paga o couro, eu pago a paciência."
+    joice "Eu faço dez coleiras com o furo do lado certo. O couro o Pátio Animal paga, e a paciência fica por minha conta."
     $ g2_cam25_animal(0.30, 0.42, 1.08, t=2.2)
     favor_bento "Pedir ajuda vicia, papo reto! Ontem eu pedi açúcar pra Marta, e eu nem tomo café doce. Era só pra treinar."
     menu (tipo="conversa", coluna=(1590, 620)):

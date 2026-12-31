@@ -44,14 +44,14 @@ label favor_historia_academia(etapa="preparar"):
         with g3_passagem
         call screen favor_folha(_("Como pedir a primeira visita"), [(_("Horários demonstrativos"), _("Terça, 10h; quarta, 16h; sexta, 15h. Informação fictícia para comparar a página; não confirma vaga."))], [("horarios", _("Mostrar horários e contato"), _("Conversar sobre a primeira visita. Antônio responde antes de a pessoa sair de casa; sem contador de vagas.")), ("pedido", _("Permitir pedido com confirmação posterior"), _("Pedir uma vaga → Pedido registrado, aguardando resposta de Antônio. A pessoa pode voltar aos horários."))], origem=_("Simulação local · sem envio ou dados de saúde"))
         if _return is False:
-            favor_malu "Pode deixar. O mural espera, e eu também."
+            favor_malu "Pode deixar, a gente vê isso outro dia. Por enquanto eu deixo o mural como tá."
             $ g3_fecha(fh_cena_antes)
             return False
         $ favor_escolher("academia", "formato", _return)
         if _return == "pedido":
             favor_malu "Ajuda a organizar quem perguntou. Só que eu não posso esquecer de responder porque a tela ficou bonita."
         else:
-            favor_malu "Vou receber mais pergunta, eu sei. Mas prefiro responder pergunta a desfazer promessa."
+            favor_malu "Vão me perguntar mais, eu sei. Mas já pensou ter que dizer aqui na porta que a vaga que eu prometi não tem mais?"
         menu (tipo="conversa"):
             "Destacar o caminho até a recepção":
                 $ favor_escolher("academia", "orientacao", "caminho")
@@ -93,7 +93,7 @@ label favor_historia_academia(etapa="preparar"):
         favor_malu "E você? Teria perguntado o horário antes de vir?"
         menu (tipo="conversa"):
             "Teria":
-                favor_malu "Então a página serviu pra alguém como você."
+                favor_malu "Ah, então você ia procurar isso na página também. Ainda bem que a gente pôs lá."
             "Eu ia aparecer sem avisar":
                 favor_malu "Eu também ia! Por isso, embaixo do horário, eu pus que é pra combinar antes."
         $ favor_historia_pessoa("malu", "retorno_thinking", lugar=MALU_BANCO)

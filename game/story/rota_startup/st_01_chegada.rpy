@@ -54,7 +54,7 @@ label st_01_chegada:
     $ cam25_foco(0.52)
     st_techlead "Veja bem, aqui você vai ouvir muita ideia boa. Antes de construir qualquer uma, pergunta que caminho o dado faz, que isso já evita metade dos problemas."
     $ cam25_sai()
-    st_techlead "Agora me dão licença, que investidor não espera e o café esfria."
+    st_techlead "Agora me dão licença, que eu tenho reunião com o investidor daqui a pouco e queria tomar esse café antes de esfriar."
     # Tainá sai junto e já aparece à mesa: no corte ela não fica duplicada.
     hide st_techlead
     hide st_mentora
@@ -90,7 +90,7 @@ label st_01_chegada:
     st_qualidade "Oi, prazer! Desculpa a cara, é que eu tô lendo uma avaliação de uma estrela."
     $ add_contact("st_qualidade")
     $ add_friendship_point("st_qualidade", 1)
-    st_qualidade "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”."
+    st_qualidade "Eu leio todas, junto as que falam da mesma coisa e levo pra equipe. E já vou avisando que eu vivo perguntando “cadê a evidência?”"
     hide st_qualidade
     with dissolve
     $ advance_minutes(15)
@@ -168,7 +168,7 @@ label st_01_chegada:
             show st_techlead neutral at planos_posicao(center_zoom)
             with dissolve
             "{i}Otávio, que voltava para encher a caneca entre uma reunião e outra, responde antes da Tainá.{/i}"
-            st_techlead "Fazendo menos coisa, mas fazendo direito."
+            st_techlead "A gente faz menos coisa. O que dá pra fazer direito entra, e o resto fica pra depois."
             st_techlead "Em 2009 eu quis fazer tudo ao mesmo tempo e derrubei um banco de dados, numa sexta-feira. De lá pra cá, eu escolho."
             hide st_techlead
             with dissolve

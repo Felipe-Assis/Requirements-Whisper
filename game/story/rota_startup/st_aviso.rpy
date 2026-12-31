@@ -81,11 +81,11 @@ label st_aviso_bia:
     hide st_estudante
     with dissolve
     st_techlead "Terminei de olhar os acessos. Aqueles dois que não eram nossos vieram do mesmo lugar, na quinta de manhã."
-    st_techlead "Não dá pra saber quem foi. Dá pra dizer que aconteceu."
+    st_techlead "Não sei dizer quem abriu a lista. Mas agora eu posso confirmar que alguém de fora abriu."
     call mensagem_recebida_entrada("st_ceo") from _st_aviso_segundo
     show st_ceo portrait at retrato_remoto
     with dissolve
-    st_ceo "(mensagem) Então eu escrevo pra elas de novo. Eu tinha começado com \"nosso sistema\" e apaguei. Ninguém ali tem sistema. Tem telefone."
+    st_ceo "(mensagem) Então vou escrever pra elas de novo. Comecei com \"nosso sistema\", mas apaguei. Se fosse comigo, eu ia querer saber o que aconteceu com o meu telefone."
     menu (tipo="conversa"):
         st_ceo "(mensagem) O que vem primeiro?"
         "“Já ligaram em nosso nome. Desligue.”":

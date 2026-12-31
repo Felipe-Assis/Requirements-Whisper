@@ -350,7 +350,7 @@ label st_18_lancamento:
         if projeto_avaliar("startup")["status"] == "consistente":
             st_estudante "Na amostra, vocês mostraram uma coisa que eu queria ver: se eu cancelo, fica tudo no lugar. Até o transporte de vinte reais continua lá."
         else:
-            st_estudante "A Lorena me disse que a bancada de vocês ainda tem uma conferência pendente. Obrigada por separar isso do que a gente já usa no app."
+            st_estudante "A Lorena me contou que, lá na bancada de vocês, ainda falta conferir uma coisa. Obrigada por deixar claro que isso é separado do app que eu uso todo dia."
     if mentoria_conq_startup:
         st_estudante "E agora eu, a Joana e a Rayane testamos cada versão antes de chegar em vocês. A gente até tem nome: Clube das Testers!"
 
@@ -386,7 +386,7 @@ label st_18_lancamento:
     if _st_status == "consistente":
         st_mentora "A gente testou cancelar, confirmar e desfazer na versão que mostrou hoje. Passaram os três!"
     elif _st_status == "revisao":
-        st_mentora "A demonstração tem uma falha crítica. Primeiro a gente corrige a operação que perde ou altera um lançamento, depois repete os casos."
+        st_mentora "A gente achou uma falha crítica na demo. Tem uma hora em que o app perde um lançamento ou muda o que tava lá. Vamos corrigir isso primeiro e aí a gente testa tudo de novo."
     elif _st_status == "pendente":
         st_mentora "Ainda tem caso que a gente precisa conferir. A próxima rodada começa por aí."
     else:
@@ -401,7 +401,7 @@ label st_18_lancamento:
     elif _st_reserva["estado"] == "pendente":
         st_mentora "A agenda da sala ficou pendente. O ensaio rodou, mas a versão corrigida ainda não passou nas duas situações, então eu não conto como testada."
     if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova":
-        st_mentora "Uma coisa é o que você estudou na aula, outra é o que você provou nos ensaios, e outra é o que foi pro ar. No relatório, só vale o que foi ensaiado."
+        st_mentora "No relatório eu vou pôr só o que a gente conseguiu mostrar nos ensaios, tá? Pode ter coisa que você estudou na aula ou que até já saiu no app e que a gente não chegou a testar aqui."
     $ _st_despedida = projeto_epilogo_texto("startup")
     "[_st_despedida]"
     hide st_mentora
@@ -474,7 +474,7 @@ label st_18_lancamento:
         "{i}Você toca em Ajuda. A frase que a Bia leu no ponto de ônibus está lá, igual: “[_st_ajuda]”{/i}"
     $ cam25_foco(0.60, 0.46, 1.10, t=6.0)
     "{i}Sete semanas atrás, um lanche de R$ 7 apareceu duas vezes depois do túnel. Hoje você ouviu a Bia contar no palco que já consegue conferir o total.{/i}"
-    "{i}Você pensa no caminho: a queixa virou requisito, o requisito virou teste, o teste virou uma versão nas lojas. Ninguém pulou etapa. Só fez cada uma menor.{/i}"
+    "{i}Você lembra da primeira reclamação que ouviu. Desde então, a equipe escreveu o requisito, montou o teste e publicou a versão nas lojas. Vocês passaram por todas as etapas, um pouco de cada vez.{/i}"
     $ cam25_sai(1.4)
     "{i}O celular não para de vibrar no grupo da equipe. Talvez valha responder alguém.{/i}"
 

@@ -20,23 +20,25 @@ label im_startup_s3_conversar_st_mobile:
     with dissolve
     $ cam25_foco(0.25, 0.34, 1.12, t=0)
     "{i}[NOME_ST_MOBILE] liga o protótipo da confirmação no Tijolo. A pergunta \"Excluir este gasto?\" aparece com um atraso que ele mede no relógio.{/i}"
-    st_mobile "Foi bom o pareamento dessa semana, hein?"
+    st_mobile "Foi bom o pareamento dessa semana, hein? Rendeu mais do que eu sozinho numa semana inteira."
     $ cam25_sai(2.6)
     show st_mobile thinking at planos_posicao(left_zoom)
     st_mobile "Quando você navega, eu erro menos. E quando sou eu que navego, você pergunta tudo."
-    st_mobile "Teve umas três que eu fingi que sabia responder."
+    st_mobile "Teve umas três perguntas suas que eu fingi que sabia responder. Aí fui pesquisar, e agora eu sei de verdade."
     show st_mobile neutral at planos_posicao(left_zoom)
     st_mobile "Quer saber um segredo? Meu sonho é fazer um jogo. De ritmo, sobre pegar ônibus."
     st_mobile "Você corre no compasso da música, e o motorista fecha a porta no contratempo. Errou a batida, perdeu o ônibus: vinte minutos de tela preta."
     st_mobile "Realismo, mano! O chefão é a fase \"Botafogo às seis da tarde\"."
     menu (tipo="conversa"):
-        st_mobile "Falta o nome. Já tenho seis."
+        st_mobile "Só falta o nome. Já tenho seis anotados aqui, e nenhum me convenceu. Me dá uma ideia?"
         "Último Ônibus.":
-            st_mobile "Dramático! Esse é o nome do chefão."
+            st_mobile "Caraca, parece filme! Esse eu ia pôr na fase do Botafogo, que é quando todo mundo só quer ir pra casa."
         "Segura a Porta.":
-            st_mobile "Mano! Já ouço o motorista. Entrou na lista."
+            st_mobile "Mano, eu já tô ouvindo alguém gritar isso lá do fundo do ônibus! Gostei, esse vai pra lista."
         "Escreve uma linha de código antes.":
-            st_mobile "Pô, golpe baixo. Prioridades!"
+            st_mobile "Pô, você também? A [NOME_ST_QUALIDADE] me fala isso toda semana! Tá bom, no domingo eu pelo menos abro o projeto."
+    "{i}Ele anota num post-it amarelo e cola no monitor, ao lado de outros seis.{/i}"
+    st_mobile "Código mesmo, por enquanto, zero. Mas olha quanto post-it! Prioridades, né?"
     hide st_mobile
     with dissolve
     return
@@ -50,13 +52,14 @@ label im_startup_s3_conversar_st_mentora:
     st_mentora "Eu até tenho um palpite, mas não vou responder no chute."
     st_mentora "Quem sabe como o gasto anda entre o celular e a nuvem é o [NOME_ST_TECHLEAD], e ele tá olhando os registros. A gente espera."
     menu (tipo="conversa"):
-        st_mentora "O cartão fica parado. Isso te incomoda?"
+        st_mentora "Só que, enquanto isso, o cartão fica parado. Te incomoda?"
         "Um pouco. Parece atraso.":
-            st_mentora "E é, um pouquinho. Prefiro esse ao de refazer tudo."
+            st_mentora "E atrasa mesmo, um pouquinho. Mas não tem nada de errado em deixar uma pergunta aberta uns dias."
         "Não. Pior era chutar.":
-            st_mentora "Pior ainda é esquecer que chutou."
+            st_mentora "Também acho. E olha que dá uma vontade de responder logo, só pra tirar o post-it dali!"
         "Dá pra adiantar outra parte?":
-            st_mentora "Dá, com internet já dá pra testar. Boa."
+            st_mentora "Dá, sim! Com internet a gente já sabe como funciona, essa parte dá pra escrever hoje."
+    st_mentora "O problema é chutar a resposta e esquecer que chutou. Aí a gente constrói em cima do palpite e só descobre no lançamento."
     show st_mentora neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.34, 1.10, t=2.2)
     st_mentora "Por isso que existe essa coluna: a dúvida fica à vista até alguém responder de verdade."
@@ -76,21 +79,22 @@ label im_startup_s3_conversar_st_techlead:
         "{i}Sexta, 19h40, entrando no túnel, lanche de R$ 7. Ele desce a lista até aquele minuto e para.{/i}"
     st_techlead "Achei uma coisa no registro daquele minuto."
     menu (tipo="conversa"):
-        "{i}Ele bebe um gole de café, sem pressa.{/i}"
+        "{i}Você espera o resto. Ele bebe um gole de café, sem pressa.{/i}"
         "Conta!":
-            st_techlead "Se eu contar, você só imagina."
+            st_techlead "Ainda não. E não é pra fazer mistério, não. É que, se eu contar, você só imagina."
         "Não conta. Quero ver acontecer.":
-            st_techlead "Ah, agora a gente se entendeu."
+            st_techlead "Que bom, porque era isso que eu ia te pedir. Se eu conto agora, cada um imagina de um jeito."
         "Foi culpa do meu dedo?":
-            st_techlead "Dedo nenhum tem culpa. Botão é pra ser tocado."
+            st_techlead "Não, de jeito nenhum. Você tocou em Salvar, e o botão tá ali pra isso. O resto eu prefiro te mostrar."
     st_techlead "Segunda eu junto o [NOME_ST_MOBILE] e três celulares, e aí você vê."
     show st_techlead neutral at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.36, 1.07, t=5.0)
     st_techlead "Veja bem: bug a gente tem que reproduzir, fazer acontecer de novo na frente de todo mundo."
     st_techlead "É como provar o molho antes de servir. Você confia em cozinheiro que diz \"tá bom, eu acho\"?"
+    st_techlead "Põe a colher na panela e todo mundo prova junto."
 
     "{i}Ele fecha a lista de registros. Na tela, fica só a sua mensagem, com o horário marcado em amarelo.{/i}"
-    st_techlead "E obrigado pelo horário. Sem ele, eu ainda tava procurando agulha num palheiro de três semanas."
+    st_techlead "E obrigado por anotar a hora, viu? Senão eu ainda tava procurando esse lanche em três semanas de registro."
     hide st_techlead
     with dissolve
     $ cam25_sai(1.2)
@@ -103,12 +107,13 @@ label im_startup_s3_estudar_sala_vidro:
     "{i}A de agrupar os gastos iguais é pequena e dá para testar. Só que os dois almoços continuam na soma.{/i}"
     "{i}A de esconder o repetido é menor ainda. E o que a Bia ganha com ela? Uma lista mais curta e a mesma conta errada.{/i}"
     "{i}\"Como estudante, quero confirmar a exclusão de um gasto errado para voltar a confiar no total.\" Tem valor, é pequena, dá para testar. E ainda sobra o que negociar, como o desenho da confirmação.{/i}"
+    "{i}Você anota ao lado: a primeira não mexe no total, a segunda esconde o erro, a terceira cabe num ciclo e tem critério.{/i}"
     menu (tipo="vida"):
-        "{i}Sobra uma margem ao lado da lista.{/i}"
+        "{i}Ainda sobra uma margem ao lado da lista.{/i}"
         "Anotar o que a lista não faz.":
-            "{i}\"Não escreve história. Só mostra onde ela manca.\"{/i}"
+            "{i}\"Quem escreve a história ainda sou eu. A lista mostra rápido o que faltou nela.\"{/i}"
         "Anotar o que fazer com a primeira.":
-            "{i}\"Guardar para quem toma dois cafés por dia. Só não é desta semana.\"{/i}"
+            "{i}\"Guardar para quem toma dois cafés por dia. Pode ser útil, só não é desta semana.\"{/i}"
     $ cam25_sai(1.0)
     return
 
@@ -123,15 +128,15 @@ label im_startup_s3_conversar_st_ceo:
     st_ceo "Downloads, cadastros, seguidores... Eu tinha os três no meu pitch. Em destaque!"
 
     menu (tipo="conversa"):
-        st_ceo "Sublinhei \"vaidade\" três vezes. Acho que o livro tava falando comigo!"
+        st_ceo "Sublinhei a palavra \"vaidade\" três vezes. Acho que o livro tava falando comigo!"
         "Que número você vai levar, então?":
-            st_ceo "Ainda não sei. Tô no capítulo quatro de doze."
+            st_ceo "Pois é, ainda não sei. Tô no capítulo quatro de doze, tomara que o livro me conte antes da reunião."
         "Leva os três e conta o que eles não dizem.":
-            st_ceo "Falar mal do meu próprio slide? Pior que isso é bom."
+            st_ceo "Falar mal do meu próprio slide, na frente do fundo? Meu... Pior que eu acho que eles iam gostar."
         "O livro tem razão?":
-            st_ceo "Tem, e é isso que irrita!"
+            st_ceo "Tem, e é isso que me irrita! Eu procuro uma página pra discordar e até agora não achei nenhuma."
     show st_ceo neutral at planos_posicao(center_zoom)
-    st_ceo "Número bonito no slide não paga o almoço de ninguém. A Bia ia gostar dessa frase!"
+    st_ceo "Mas uma coisa eu já aprendi: número bonito no slide não paga o almoço de ninguém. A Bia ia gostar dessa frase!"
     st_ceo "O próximo capítulo é \"Como não se apaixonar pelo próprio gráfico\". Esse vai doer!"
     hide st_ceo
     with dissolve
@@ -148,18 +153,20 @@ label im_startup_s3_conversar_st_estudante:
     $ cam25_sai(2.6)
     show st_estudante thinking at planos_posicao(right_zoom)
     menu (tipo="conversa"):
-        st_estudante "E você, se dá bem com derivada?"
+        st_estudante "E você, se dá bem com derivada? Pode falar a verdade."
         "Nunca entrou direito na minha cabeça.":
-            st_estudante "Entra já. Chega mais."
+            st_estudante "Então chega mais! Na minha também não entrava, até eu pensar em dinheiro."
         "Faço a conta. Explicar, não sei.":
-            st_estudante "Então você tá igual a mim no segundo período."
+            st_estudante "Eu era igualzinha no segundo período! Passava na prova e não sabia dizer pra que servia."
         "Me dou bem, mas quero ouvir a sua versão.":
-            st_estudante "Olha que eu cobro a sua depois!"
+            st_estudante "Tá, mas depois eu quero ouvir a sua, viu? A minha é toda com dinheiro."
+    "{i}Ela fecha a apostila e puxa uma folha em branco.{/i}"
     st_estudante "Pensa na minha bolsa. Ela caiu faz vinte dias, eram R$ 600. Hoje eu tenho R$ 120."
     st_estudante "Derivada é só quanto o saldo tá mudando agora, em reais por dia. O meu muda pra baixo, isso eu entendo bem."
     st_estudante "Caiu R$ 480 em vinte dias, então são menos R$ 24 por dia, em média. Se começa a cair mais rápido, a derivada fica mais negativa, e eu, mais preocupada."
     show st_estudante neutral at planos_posicao(right_zoom)
-    st_estudante "Com os calouros funciona na hora."
+    st_estudante "Com os calouros funciona na hora. É falar de dinheiro que todo mundo presta atenção."
+    "{i}Ela copia o exemplo no canto da lista, para usar com eles na semana que vem.{/i}"
 
     hide st_estudante
     with dissolve
@@ -171,7 +178,7 @@ label im_startup_s3_observar_bandejao:
     st_qualidade "A [NOME_ST_ESTUDANTE] chamou a gente pra descer. O combinado é o mesmo: a gente olha, anota e deixa ela mexer sozinha."
     hide st_qualidade
     with dissolve
-    "{i}A escada desce para uma sala de luz fria, com um ar-condicionado barulhento. No meio da escada, o 4G do seu celular some.{/i}"
+    "{i}A escada desce para uma sala de luz fria, com mesas compridas e um ar-condicionado barulhento. No meio da escada, o 4G do seu celular some.{/i}"
     show st_estudante neutral at planos_posicao(right_zoom)
     with dissolve
     "{i}[NOME_ST_ESTUDANTE] divide a mesa com a Rayane, colega de república, e com dois sucos da lanchonete.{/i}"
@@ -184,16 +191,19 @@ label im_startup_s3_observar_bandejao:
     show st_estudante thinking at planos_posicao(right_zoom)
     st_estudante "Égua, de novo!"
     "{i}Ela não reclama mais do que isso. Puxa o caderno de capa de flores e escreve, com letra firme: \"duplicou no subsolo\".{/i}"
+    "{i}A [NOME_ST_QUALIDADE] te cutuca e aponta a tela. Você olha a lista de cima a baixo.{/i}"
+    "{i}Dois sucos de R$ 6. Dois bandejões de R$ 4,50. As duas duplas parecem iguais.{/i}"
     show st_qualidade thinking at planos_posicao(left_zoom)
     with dissolve
     $ cam25_foco(0.25, 0.34, 1.10, t=2.2)
+    st_qualidade "Oxe! Se eu olhasse só a lista, eu ia achar que os sucos também tavam errados."
     menu (tipo="conversa"):
-        st_qualidade "Oxe! Dois sucos e dois bandejões. Só pela lista, o que você diria?"
+        st_qualidade "E você, ia dizer o quê?"
         "Que tem dois pares repetidos.":
-            st_estudante "Um par só! Os sucos são meu e da Rayane. Mas eu só sei porque eu lembro."
+            st_estudante "Não, os sucos tão certos! Um é meu, o outro é da Rayane. Mas eu só sei porque eu lembro."
         "Que eu não sei dizer.":
-            st_estudante "Nem eu, se não lembrasse. Um suco é meu, o outro é da Rayane."
-    st_estudante "Na lista, um suco é igualzinho ao outro. Quem lembra a diferença é o caderno."
+            st_estudante "E não dá pra saber mesmo. Os sucos tão certos, um é meu e o outro é da Rayane, mas eu só sei porque eu lembro."
+    st_estudante "Na lista, um suco é igualzinho ao outro. Se eu esquecer qual foi de quem, só olhando aqui no caderno."
     "{i}Você anota o horário, o lugar, o que ela fez e o que apareceu na tela. Do jeito que o [NOME_ST_TECHLEAD] gosta.{/i}"
     hide st_estudante
     hide st_qualidade
@@ -210,18 +220,18 @@ label im_startup_s3_conversar_st_qualidade:
     $ cam25_foco(0.25, 0.36, 1.07, t=5.0)
     st_qualidade "Em Campina Grande, o São João é o maior do mundo. E a gente fala isso sem modéstia nenhuma!"
     st_qualidade "Com quinze anos eu organizei a quadrilha da escola. Eram trinta pares, um sanfoneiro e uma professora de Geografia gritando \"anarriê\"!"
-    st_qualidade "Lá da frente dá pra ver tudo: quem sabe o passo, quem copia o vizinho, quem finge."
+    st_qualidade "Foi ali que eu aprendi a observar gente. Lá da frente dá pra ver tudo: quem sabe o passo, quem copia o vizinho, quem finge."
     show st_qualidade neutral at planos_posicao(left_zoom)
-    st_qualidade "Oxe, quem organiza quadrilha sabe testar fluxo. Sempre tem um par que entra na hora errada."
+    st_qualidade "Oxe, sabe do que eu lembro quando vou testar um fluxo? Da quadrilha! Sempre tem um par que entra na hora errada."
     st_qualidade "E não adianta brigar com o par. Você muda a marcação, e da próxima vez ele entra certo."
     menu (tipo="conversa"):
-        "{i}O pé dela recomeça.{/i}"
+        "{i}O pé dela volta a bater no chão.{/i}"
         "Você ainda dança?":
-            st_qualidade "Todo ano! Tiro férias em junho, ninguém marca reunião comigo."
+            st_qualidade "Todo ano! Eu tiro férias em junho, ninguém marca reunião comigo, e eu volto com dois quilos de queijo coalho."
         "Eu seria o par que entra errado.":
-            st_qualidade "Então eu mudava a marcação. Já te falei!"
+            st_qualidade "Oxe, e qual é o problema? Todo ano tinha um! Eu botava perto do meu primo, que dança bem, e ia embora."
         "Me ensina o passo.":
-            st_qualidade "Aqui na fila? Dois pra lá, dois pra cá. Pronto, olha o suco."
+            st_qualidade "Aqui na fila? Bora! É dois pra lá, dois pra cá... Isso! Agora cuidado com a bandeja de quem tá vindo."
     hide st_qualidade
     with dissolve
     $ cam25_sai(1.2)

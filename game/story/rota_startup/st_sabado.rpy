@@ -160,7 +160,7 @@ label st_sabado_corte_aterro:
     show screen st_enquanto_isso(_("Enquanto isso, no Aterro"))
     with corte_de_plano
     $ cam25_foco(0.72, 0.36, 1.08, t=3.0)
-    copa_danilo "Ficou ‘Enviar pedido’. Botão que promete vaga sem ter vaga é caô."
+    copa_danilo "Ficou ‘Enviar pedido’. Pô, se o botão disser que tem vaga e aí não tiver, vão achar que é caô!"
     copa_renato "E eu nunca mais copio a mesma resposta dezoito vezes!"
     hide screen st_enquanto_isso
     $ favor_cena_limpar()
@@ -176,11 +176,11 @@ label st_sabado_foto:
     with (fade if im_animacoes_ligadas() else None)
     # Uma conversa só do Rafa, mesmo quando ele manda as duas fotos.
     if "guto" in st_sabado_faltou():
-        $ conversa_entregar("npc_roommate", "chega:st_sabado", "npc_roommate", __("Saiu torta porque eu tava segurando a panela com a outra mão. Sobrou arroz, e tem um prato com o seu nome."), foto="images/startup/sabado_jantar.webp")
-        $ conversa_entregar("npc_roommate", "st_sabado:audio", "npc_roommate", __("(áudio) A cozinha inteira rindo."), audio=ST_SABADO_SOM["guto"])
+        $ conversa_entregar("npc_roommate", "chega:st_sabado", "npc_roommate", __("saiu torta pq eu tava segurando a panela com a outra mão 😂 Sobrou arroz e tem um prato com o seu nome"), foto="images/startup/sabado_jantar.webp")
+        $ conversa_entregar("npc_roommate", "st_sabado:audio", "npc_roommate", __("Áudio: a cozinha inteira rindo."), audio=ST_SABADO_SOM["guto"])
     if "danilo" in st_sabado_faltou():
-        $ conversa_entregar("npc_roommate", "st_sabado:danilo" if "guto" in st_sabado_faltou() else "chega:st_sabado", "npc_roommate", __("O Danilo passou aqui atrás do papel dele e me mandou essa. Cortou o amigo no meio, mas diz que a página ficou pronta."), foto="images/startup/sabado_copa.webp")
-        $ conversa_entregar("npc_roommate", "st_sabado:audio2", "npc_roommate", __("(áudio) O Danilo rindo da própria foto."), audio=ST_SABADO_SOM["danilo"])
+        $ conversa_entregar("npc_roommate", "st_sabado:danilo" if "guto" in st_sabado_faltou() else "chega:st_sabado", "npc_roommate", __("o Danilo passou aqui atrás do papel dele e me mandou essa. Cortou o amigo no meio, mas diz que a página ficou pronta"), foto="images/startup/sabado_copa.webp")
+        $ conversa_entregar("npc_roommate", "st_sabado:audio2", "npc_roommate", __("Áudio: o Danilo rindo da própria foto."), audio=ST_SABADO_SOM["danilo"])
     call mensagem_recebida_entrada("npc_roommate") from _st_sabado_mensagem
     "{i}O celular vibra na cama. É o Rafa, com foto.{/i}"
     menu (tipo="vida"):

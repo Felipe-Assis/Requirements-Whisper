@@ -4,7 +4,7 @@ As citações são do recorte descrito em resumo.md. Cada referência começa pe
 
 **Leitura das fichas** — O primeiro parágrafo situa a pessoa pelo que o roteiro mostra. Ritmo, limites e intensidade carioca são sugestões de direção. As frases a evitar foram inventadas como contraste. Se a pessoa só aparece uma vez, a orientação tem baixa confiança. O local da história permite marcas do Rio, sem atribuir naturalidade a ninguém. “Pra”, “tá” e “a gente” também ocorrem fora do Rio.
 
-No celular, abreviações e emojis são possibilidades editoriais, sem obrigação de uso. Áudio, ligação e conversa ao vivo ficam por extenso. Preservar termos de aula e critérios de aceite, manter o sentido sem o emoji e testar leitura em voz alta antes de integrar. Já aparecem “kkk” em Davi e Kauã (main · game/data/friends_data.rpy:97 e main · game/data/friends_data.rpy:187), “égua” em Bia (main · game/data/friends_data.rpy:144) e “oxe” em Lorena (main · game/data/friends_data.rpy:114).
+No celular, vale o jeito de digitar de cada pessoa ([tabela](#como-cada-pessoa-escreve-no-papo)): um pouco mais informal que a fala, por pedido do dono em 31/12/2026. Áudio, ligação e conversa ao vivo ficam por extenso. Preservar termos de aula e critérios de aceite, manter o sentido sem o emoji e testar leitura em voz alta antes de integrar. Já aparecem “kkk” em Davi e Kauã (main · game/data/friends_data.rpy:97 e main · game/data/friends_data.rpy:187), “égua” em Bia (main · game/data/friends_data.rpy:144) e “oxe” em Lorena (main · game/data/friends_data.rpy:114).
 
 ## Decisões aprovadas (23/12/2026)
 
@@ -35,6 +35,67 @@ O emoji segue a pessoa. A lista vale para mensagem digitada; aviso de trabalho e
 | De vez em quando | Lorena 😄 👀; Tainá 🙂; Emily 🙂; Lucas 😅 💡; Kauã 😅, com “kkk”; Rayane 😄 😅; Ítalo 😅; Nathalia 🙂 |
 | Raro, um só | Daiana 🙂; Jorge 🙂; César 👀; Robert 👍; Rosângela 👍; Lia 👍; Tomás 👍; Danilo 🤝; Iara 📷; Bento 🐾; Joseph, sem preferido; Vinícius 🚀, só no grupo |
 | Nenhum | Otávio, Heitor, Mateus, Michelle, Sônia, Valéria, Ingrid, Edson, Joana, Neusa, Celina, Dora, Ademar |
+
+## Como cada pessoa escreve no Papo
+
+Em conversa particular, leia a linha de quem escreve. Em grupo de trabalho, com as médicas, com cliente ou num aviso de serviço, todo mundo começa com maiúscula, escreve por extenso e pontua. O pedido e o combinado têm de ficar claros sem emoji. Uma reação à foto pode aparecer sozinha quando a cena já diz o que ela significa.
+
+Na coluna **Ritmo**, **solto** começa geralmente com minúscula e deixa o ponto final de lado. **Médio** começa com maiúscula, costuma dispensar o ponto final e abrevia de vez em quando. **Cuidado** usa maiúscula, ponto final e palavras por extenso. Pergunta tem interrogação nos três. Uma ou duas marcas bastam. Nomes, horários, números, termos de aula e combinados ficam inteiros. Ligação, áudio e conversa ao vivo seguem a voz da ficha.
+
+| Pessoa | Ritmo no particular | Como escreve | Emoji e limite |
+|---|---|---|---|
+| Quem joga | Médio, solto com amigos | Responde curto, às vezes usa “vc” ou “tb”. Quando a pessoa se abre, pode escrever a frase toda. | Acompanha a intimidade da conversa. Evita marcar gênero e nunca põe o combinado só num símbolo. |
+| Emily | Médio | Pergunta uma coisa por vez. Usa “vc” entre colegas e “a gente” quando se oferece para ajudar. | 🙂 ao agradecer. Sem carinha em instrução de trabalho. |
+| Joseph | Médio | “Tô”, “blz” com colega. Pode mandar um segundo recado se precisar voltar ao fogão. | Quase nunca usa emoji. Nada de abreviar passo de receita. |
+| Robert | Cuidado | Confirma em uma linha o que ficou combinado e quando. | 👍 raro, depois do texto. Nunca no lugar da confirmação. |
+| Lucas | Solto | “e aí”, “bora”, “vc”, “tb”. Manda a ideia e só depois lembra de contar como deu errado. | 😅 ou 💡 às vezes. Não encurta o nome da tecnologia. |
+| Daiana | Médio | “Vc” no particular. Pede um exemplo e dá tempo para a pessoa responder. | 🙂 raro. Não transforma a pergunta em prova. |
+| Heitor | Cuidado | Escreve a observação inteira. Se precisa, dá o exemplo em outra frase. | Sem emoji ou abreviação, mesmo na pausa. |
+| Mateus | Cuidado | Diz exatamente o que conferiu e o que falta. Pode levar um tempo para responder. | Sem emoji. Não trata risco como piada. |
+| César | Médio | “Vc”, “tb” e um “e se” quando lembra de outra possibilidade. | 👀 raro. Não abrevia o resultado do teste. |
+| Dra. Michelle | Cuidado | Uma pergunta direta por vez. No particular também escreve a frase inteira. | Sem emoji ou abreviação clínica. |
+| Dra. Nathalia | Médio fora do serviço | “Viu?”, “tá”. No pessoal pode soltar o ponto, mas escreve as palavras inteiras. | 🙂 só no pessoal. Sem emoji ao falar de paciente ou do ambulatório. |
+| Sônia | Cuidado | “Faz assim”, “tá?”. Diz o próximo passo como no balcão. | Sem emoji. Nunca pede dados de paciente no particular. |
+| Seu Ivo | Cuidado | Dá bom dia antes da novidade. Guarda para o fim o comentário sobre o time ou o jogo. | Sem emoji. Não encurta nome nem apelido da tabela. |
+| Dona Célia | Cuidado | Uma ideia por vez, fácil de reler. Pergunta se entendeu direito. | 🙂 raro. Evita abreviações e blocos longos. |
+| Rafa | Solto | “e aí”, “pô”, “hj”, “blz”. Manda o caso da casa e depois a parte engraçada. | 😂 ou 😅 entre amigos. Nunca arredonda a conta na mensagem. |
+| Joice | Solto | “pera”, “vc”, “tb”, “hj”, um “vrdd” ao cair a ficha. Pode mandar o susto e a explicação em duas mensagens. | 😅 quando fica sem jeito. 💛 só com intimidade. Não disfarça um pedido sério com risada. |
+| Tainá | Médio | “Bora”, “vc”, “blz” no particular. Pergunta o que a pessoa viu ao usar o app. | 🙂 de vez em quando. Não abrevia o que foi combinado para a sessão. |
+| Otávio | Cuidado | Pergunta pelo horário ou pelo passo que faltou. Pode emendar um “já te contei?”. | Sem emoji e sem reduzir “também” no registro técnico. |
+| Davi | Solto | “pô”, “vc”, “pq”, “tb”. O “kkk” costuma vir depois que percebe o próprio erro. | 😅 quando se entrega. Não reduz nome de botão, versão ou valor. |
+| Lorena | Médio | “Oxe”, “vc”, “tb”. Pode colar a avaliação primeiro e comentar depois. | 😄 ou 👀 no pessoal. Nunca ajusta a escrita de quem está citando. |
+| Vinícius | Médio | “Meu”, “bora”, “vcs” entre amigos. Às vezes volta só para acrescentar um detalhe. | 🚀 raro em comemoração de grupo informal. Sem emoji no aviso da empresa. |
+| Bia | Solto | “égua”, “vc”, “pq”, “tb”. Puxa o exemplo do bandejão ou do ônibus. | 😅 ou 😂 com amigos. Não encurta quantia nem o que fez na tela. |
+| Joana | Médio | Pode começar em minúscula numa conversa sobre jogo. “Vc” ocasional, frases que funcionam bem ouvidas. | Sem emoji. Não depende do desenho de um símbolo para explicar. |
+| Rayane | Solto | “ah, tá”, “vc”, “hj”, “blz”. Conta quando pode parar e responder. | 😄 ou 😅 pontual. Não escreve pedalando. |
+| Ítalo | Solto | “tipo”, “vc”, “pq”. Pode pensar, mandar uma pergunta e completar depois. | 😅 de vez em quando, “kkk” raro. Não atropela a resposta. |
+| Valéria | Cuidado | Diz o que separou e quando vão olhar juntos. Escreve o motivo se pede alguma coisa. | Sem emoji. Não enche a conversa de termos de protocolo. |
+| Jorge | Cuidado | Situa a lembrança com uma data e conta como aconteceu. Às vezes a graça só vem na última frase. | 🙂 muito raro. Não abrevia data nem nome de rotina. |
+| Kauã | Solto | “pô”, “vc”, “tb”. Pode mandar um “kkk” quando se dá conta do tamanho da encrenca. | 😅 ocasional. No grupo escreve o que fez sem risada no fim. |
+| Ingrid | Cuidado | Pergunta o que aconteceu e diz o que esperava ver. | Sem emoji. Não encurta a mensagem exibida pelo sistema. |
+| Rosângela | Cuidado | “Olha”, “a gente”. Explica o que muda para quem atende. | 👍 raro em acerto pessoal. Não confirma regra só com um sinal. |
+| Edson | Cuidado | Começa com “Fala!” e conta numa linha onde parou e o que conseguiu abrir. | Sem emoji. Não encurta o chamado nem escreve dirigindo. |
+| Neusa | Cuidado | Pergunta direto pela impressora. Pode usar “vc” numa conversa pessoal. | Nada de emoji ou abreviação no chamado. |
+| Professora Helena Duarte | Cuidado | Faz o convite com data, lugar e espaço para responder. | Sem emoji. Não transforma convite em cobrança. |
+| Colega da optativa | Médio | “Vc” e “tb” ao combinar o estudo. | 😅 raro. Não encurta o que vai cair na prova. |
+| Nina | Médio | “Vc”, “tb”, “hj”. Pergunta como fica a peça em quem vai usar. | 😅 quando a escolha dá trabalho. Não corta medidas. |
+| Dona Nair | Cuidado | Puxa assunto, conta da irmã e pode fechar com “meu bem”. | 🙂 às vezes. Não troca a história por uma foto sem explicação. |
+| Guto | Solto | “me diz”, “vc”, “vcs”, “blz”. Pergunta quem topa antes de contar com a pessoa. | 😅 com amigos. Não deixa tarefa ou horário implícito. |
+| Lia | Médio | “Topa?”, “como assim?”, “vc”, “hj”. Confere quem vai fazer o quê. | 👍 raro depois de combinar. Não confirma por outra pessoa. |
+| Dona Celina | Cuidado | Dá o título inteiro e comenta a cena de que se lembra. | Sem emoji. Não encurta o programa da sessão. |
+| Seu Ademar | Cuidado | Junta o caso e o comentário numa linha, com um “aí” no meio. | Sem emoji ou sigla de conversa. |
+| Dora | Cuidado | Localiza a peça antes de explicar o que precisa mudar. | Sem emoji. Não abrevia instrução de montagem. |
+| Iara | Médio | “Vc”, “dá pra”. Chama a atenção para um detalhe da luz. | 📷 raro junto da descrição. Não manda a imagem como única pista. |
+| Nara | Médio | “Vc”, “tb”, “só que”. Às vezes explica uma segunda tentativa em outro recado. | 😅 ocasional. Nunca abrevia o texto da placa. |
+| Sérgio | Cuidado | “Olha”, “aí”. Conta de onde veio a peça antes de dizer o que dá para fazer. | Sem emoji. Não encurta os dados do catálogo. |
+| Antônio | Cuidado | Pode oferecer um lugar para sentar antes de entrar no assunto. | 🙂 raro. Não transforma toda conversa em conselho de treino. |
+| Aline | Médio | “Vc”, “vcs”, “hj”. Pede uma coisa de cada vez e confere quem pode ir. | 😅 num imprevisto pessoal. Não abrevia a escala. |
+| Bento | Médio | “Vc”, “né?”. Conta primeiro o que o Pingo fez. | 🐾 raro, junto do nome. Não sugere que uma visita garanta adoção. |
+| Tomás Azevedo | Médio | “Fechou”, “vcs”, “blz” no particular. Confirma o campo e a hora por escrito. | 👍 raro depois do horário. Não abrevia reserva. |
+| Danilo Moura | Solto | “pô”, “vc”, “vcs”, “blz”. Diz se recebeu o pedido e se já conseguiu confirmar. | 🤝 raro. Nunca confunde receber o papel com aprovar a inscrição. |
+| Renato Nakamura | Cuidado | Pergunta “qual dos dois?” antes de passar o aviso adiante. | Sem emoji. Não embaralha nomes de times ou horários. |
+
+A Vó manda áudio. Yasmin e Samuel conversam pessoalmente, com Aline por perto. Nenhum dos três precisa de um jeito de digitar no Papo.
 
 ## Onde as vozes se confundem
 

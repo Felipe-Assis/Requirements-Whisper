@@ -7,7 +7,7 @@ label st_reserva_transferencia:
     $ renpy.dynamic("rw_audio_activity", "_st_res", "_st_resumo")
     show st_qualidade thinking at center_zoom
     with dissolve
-    st_qualidade "Antes de eu ir. Sexta tem o segundo teste com o pessoal do primeiro ano, e a agenda da sala de teste ganhou um botão novo: \"Desistir da troca\"."
+    st_qualidade "Ah, antes que eu vá embora! Sexta tem o segundo teste com o pessoal do primeiro ano. Você viu que na agenda da sala de teste agora tem um botão de \"Desistir da troca\"?"
     st_qualidade "Ninguém testou ainda. São uns vinte minutos, e ninguém é obrigado. Quer olhar comigo?"
 
     menu:
@@ -49,23 +49,23 @@ label st_reserva_transferencia:
         if _st_resumo["previu_certo"]:
             st_qualidade "E você apostou certo de primeira."
         else:
-            st_qualidade "Sua aposta inicial foi outra, e tudo bem. Apostar antes é o que faz o erro aparecer."
+            st_qualidade "Você tinha apostado que ia acontecer outra coisa, né? Por isso eu gosto de perguntar antes. Aí fica mais fácil perceber quando dá errado."
         if st_reserva_acesso() == "aula":
             st_qualidade "Lembra da folha da aula? O que o Cancelar do gasto e o Desistir da troca têm em comum?"
             menu:
                 "Os dois têm que deixar tudo como estava antes do pedido.":
                     $ st_reserva_registrar_relacao(True)
-                    st_qualidade "Isso. Cancelar é voltar ao que havia antes, tenha a reserva ou não."
+                    st_qualidade "Isso! Se a sala já tava reservada, continua reservada. Se não tinha reserva, continua sem nenhuma."
                 "Os dois sempre apagam o item. Só muda o botão.":
                     $ st_reserva_registrar_relacao(False)
                     st_qualidade "Se fosse isso, o almoço e a sala teriam sumido. A gente conferiu o contrário."
-                    st_qualidade "Cancelar é voltar ao que havia antes."
+                    st_qualidade "Se já tinha reserva, ela tem que continuar lá. Se não tinha, continua sem reserva."
                 "Nos dois, o aviso na tela basta. Não preciso olhar a lista.":
                     $ st_reserva_registrar_relacao(False)
                     st_qualidade "O aviso dizia “Cancelado”. E a lista? E a agenda da sala? É lá que dá pra ver se ficou tudo como antes."
-                    st_qualidade "Cancelar é voltar ao que havia antes."
+                    st_qualidade "Se já tinha reserva, ela tem que continuar lá. Se não tinha, continua sem reserva."
         else:
-            st_qualidade "Leva essa para outros lugares: Cancelar não é só fechar a pergunta. É voltar ao que havia antes e conferir a lista, não só o aviso."
+            st_qualidade "Quando você for testar um Cancelar em outro lugar, faz assim também. Depois que a pergunta fechar, olha a lista e confere se ficou tudo como estava antes. Só pelo aviso não dá pra saber."
 
     hide st_qualidade
     with dissolve

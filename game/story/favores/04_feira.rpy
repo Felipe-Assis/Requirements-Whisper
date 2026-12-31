@@ -92,7 +92,7 @@ label favor_historia_feira_cena(etapa="preparar"):
                     $ favor_entregar("feira", "feira_receita")
                     $ fh_feira_feita = True
                     $ cam25_foco(0.62, 0.64, 1.22, t=1.8)
-                    favor_nair "O tempo do forno sumiu debaixo da mancha. Escreve ‘conferir’, não vai inventar um forno obediente."
+                    favor_nair "A mancha tá bem em cima do tempo de forno. Bota aí ‘conferir’, que se eu chutar os minutos você ainda vai queimar o bolo!"
         # Recua até a mesa inteira.
         $ cam25_foco(0.50, 0.46, 1.01, t=3.0)
         "{i}Você termina a visita com a escolha que fez. As outras coisas continuam na mesa.{/i}"

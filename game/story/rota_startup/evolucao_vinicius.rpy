@@ -47,7 +47,7 @@ label evolucao_vinicius_caderno:
         "O que cabe em três minutos?"
         "O problema, quem volta a usar e a Bia com o app na mão":
             $ st_pitch_corte = "essencial"
-            st_ceo "O problema, a prova e a pessoa. O resto é ‘se der’, e não vai dar."
+            st_ceo "Tá, eu conto o problema, mostro quantos voltaram e chamo a Bia. O resto vai pro ‘se der’. E não vai dar."
         "Os oito slides, só que falando mais rápido":
             $ st_pitch_corte = "rapido"
             "{i}Você liga o cronômetro. Aos três minutos, ele está no quinto slide, sem fôlego, e a Bia ainda não entrou.{/i}"

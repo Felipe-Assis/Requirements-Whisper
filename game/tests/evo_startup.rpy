@@ -110,6 +110,15 @@ label rw_startup_bia_sem_texto:
     "fim do caso da Bia"
     return
 
+label rw_startup_claire:
+    $ set_time(12, 0)
+    scene bg casarao_reuniao_mesa
+    show st_qualidade sentada at st_lugar("frente")
+    show st_mentora neutral at st_lugar("janela") behind st_qualidade
+    call st_15_audio_claire
+    "fim do áudio"
+    return
+
 label rw_startup_cozinha:
     $ set_time(21, 30)
     call st_rafa_cozinha
@@ -159,6 +168,24 @@ testsuite evo_startup:
 
     after testcase:
         $ rw_startup.limpar()
+
+    # O áudio da Claire é conversa: três respostas, sem decisão, amizade nem contato.
+    testcase claire_no_viva_voz:
+        parameter (resposta, volta) = [("Estranhei, mas não falei nada.", "me para na hora"), ("Entendi, mas também nunca parei para pensar.", "lá fora todo mundo fala"), ("Eu perguntaria que palavra ela usaria.", "sem dar sugestão")]
+        $ rw_claire = (dict(aprendizagem), dict(rw_conversas), set(contacts), [get_friendship_point(c) for c in ("st_mentora", "st_mobile", "st_qualidade", "st_estudante")])
+        run Jump("rw_startup_claire")
+        advance until "do quarto de cima"
+        advance until "jogar longe!"
+        screenshot rw_insp.cap("claire_audio")
+        advance until screen "choice"
+        pause 0.5
+        screenshot rw_insp.cap("claire_escolha")
+        click expression resposta
+        advance until expression volta
+        advance until "Hoje tem bolo aqui em casa"
+        advance until "fim do áudio"
+        assert eval rw_claire == (dict(aprendizagem), dict(rw_conversas), set(contacts), [get_friendship_point(c) for c in ("st_mentora", "st_mobile", "st_qualidade", "st_estudante")])
+        assert eval (game_hour, game_minute) == (12, 5)
 
     # J09: mexer antes das apresentações.
     testcase j09_o_gasto_sai_antes_da_resposta:
@@ -314,7 +341,7 @@ testsuite evo_startup:
         pause until screen "choice"
         assert eval "st_d17_carga" not in aprendizagem and "st_d17_carga" not in st_decisoes
         click "Trinta mil no almoço"
-        pause until "Volume real, horário real"
+        pause until "A gente simula a quantidade"
         assert eval aprendizagem_adequacao["st_d17_carga"]
         assert eval st_d17_carga
         advance until screen "choice"

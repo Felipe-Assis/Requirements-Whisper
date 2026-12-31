@@ -71,7 +71,7 @@ init python:
             if s["senha"] and s["viu"]:
                 estado += ". " + (__("Almoxarifado: nova") if s["conta2"] else __("Almoxarifado: ainda a do golpe"))
             return (__("Central de senhas"), __("Trocar uma senha roubada"),
-                    __("Senha nova impede de entrar. Não expulsa quem já está dentro. O sistema é antigo, menino."), estado)
+                    __("Mudar a senha impede que ele entre de novo. Mas se já entrou, continua lá até a gente encerrar a sessão. Esse sistema é antigo."), estado)
         if k == "registro":
             return (__("Arquivo"), __("Copiar o registro"),
                     __("O registro conta quem entrou e a que horas. Só cabem seis linhas, e linha nova apaga a mais velha."),
@@ -190,8 +190,8 @@ init python:
             if not s["salvo"]:
                 s["salvo"] = True
                 s["viu"] = any(l[0] == "3h52" for l in s["registro"])
-                diz("registro", "neutral", __("Copiei para fora do servidor. Agora ninguém apaga."),
-                    __("Copiei para fora da casa. Aqui dentro, qualquer um apaga."))
+                diz("registro", "neutral", __("Copiei o registro pra fora do servidor. Agora, se apagarem o que tá lá, eu ainda tenho a cópia."),
+                    __("Guardei uma cópia do registro fora do servidor. Aqui dentro qualquer um pode apagar o original."))
                 falas.append(["co_dev thinking", kaua, __("Olha a linha das 3h52. Trocaram outra senha esta noite: a do almoxarifado.") if s["viu"]
                               else __("As linhas da madrugada já tinham sumido. Ficou só o que veio depois.")])
             else:

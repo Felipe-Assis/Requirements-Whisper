@@ -72,12 +72,12 @@ testsuite mainquest_documentos:
         advance until screen "choice"
         click "Hoje não. Guarda o caso no notebook."
         advance until screen "choice"
-        click "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade."
+        click "Anotar quem cuida de cada risco, qual é o sinal de alerta e o que fazer nessa hora."
         advance until screen "av_documento_tela"
         click id "av_documento_voltar"
         pause until screen "say"
         advance until screen "choice"
-        click "Total de downloads."
+        click "Quantos downloads o app já teve desde que chegou às lojas."
         advance until screen "choice"
         click "Escolho um número que mostre se o estudante voltou e confiou no total."
         advance until screen "av_documento_tela"
@@ -86,6 +86,9 @@ testsuite mainquest_documentos:
         assert eval "57%" not in str(av_documentos_didaticos())
         screenshot rw_insp.cap("consumidor_startup_acordo", False)
         click id "av_documento_voltar"
+        # O áudio da Claire também pede uma resposta.
+        advance until screen "choice"
+        click "Estranhei, mas não falei nada."
         advance until screen "artefatos_vivos_tela"
         assert eval len(artefato_vivo()["no_ciclo"]) == 2 and len(artefato_vivo()["adiados"]) == 2
         assert eval renpy.get_widget("artefatos_vivos_tela", "av_definicao_pronto") is not None
