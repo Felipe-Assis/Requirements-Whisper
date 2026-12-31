@@ -79,7 +79,8 @@ init python:
 
         def add(self, opcao):
             foto = fotos_minhas.fotos[self.indice]
-            fotos_minhas.alterar(self.indice, mostrada_a=foto["mostrada_a"] + (self.pessoa,))
+            if self.pessoa not in foto["mostrada_a"]:
+                fotos_minhas.alterar(self.indice, mostrada_a=foto["mostrada_a"] + (self.pessoa,))
             renpy.show_screen("foto_na_mao", foto, voltar=False)
 
     class AlbumFotos(NoRollback):
@@ -125,8 +126,7 @@ init python:
                           + self.fotos[indice + 1:])
 
     def foto_fundo():
-        atributos = renpy.get_attributes("bg") or ()
-        return atributos[0] if atributos else (store.cenario_local_ativo or "")
+        return nome_fundo_em_cena() or store.cenario_local_ativo or ""
 
     def foto_bloqueio():
         fundo = foto_fundo()
@@ -175,6 +175,7 @@ init python:
             ("praca", _("Praça")), ("sala_aula", _("Sala de aula")), ("escritorio", _("Escritório")),
             ("casarao", _("Casarão")), ("torre", _("Torre")), ("instituto", _("Instituto")),
             ("laboratorio", _("Laboratório")), ("republica", _("República")), ("ladeira", _("Rua da Ladeira")),
+            ("aterro", _("Aterro do Flamengo")),
         ):
             if trecho in fundo:
                 return __(nome)
@@ -349,11 +350,16 @@ init python:
         # O colega de casa já mora com quem joga. Com os outros, só depois de saber o nome.
         return pessoa == "npc_roommate" or chat_pessoa_conhecida(pessoa)
 
+    def foto_ja_mostrada(foto, pessoa):
+        """Voltar a fala desfaz a mensagem no Papo, mas não o álbum. Se a foto enviada saiu de lá, dá para mostrar de novo."""
+        return pessoa in foto["mostrada_a"] and (pessoa not in foto["enviada_a"] or any(
+            m["foto"] and m["autor"] == "user" and m["foto"]["img"] == foto["img"] for m in conversa_mensagens(pessoa)))
+
     def foto_destinos(foto):
         # so_com: a foto que Joice deixou guardar com a condição de não circular.
         if store.cg_ativa or foto_bloqueio():
             return []
-        return [tag for tag in FOTO_PESSOAS if tag not in foto["mostrada_a"]
+        return [tag for tag in FOTO_PESSOAS if not foto_ja_mostrada(foto, tag)
                 and foto.get("so_com", tag) == tag and foto_presente(tag) and foto_apresentada(tag)]
 
     def foto_casa_se_conhece():
@@ -393,6 +399,9 @@ init python:
         """A foto que você tirou de Joice entra no álbum. None: álbum cheio, e você não quis tirar nenhuma."""
         foto = store.foto_joice_tirada
         if foto:
+            # Carregar logo depois de guardar repete esta linha, e o álbum já tem a cópia.
+            if any(f.get("so_com") == "joice" for f in fotos_minhas.fotos):
+                return True
             troca = None
             if len(fotos_minhas.fotos) == FOTO_LIMITE:
                 troca = foto_sem_interface(renpy.invoke_in_new_context, foto_tela, "foto_album", True)
@@ -406,12 +415,17 @@ init python:
         """Voltar a fala não desfaz o álbum. Se a história voltou para antes de você guardar a cópia de Joice,
         ela sai, e a foto que tinha dado lugar a ela volta."""
         album = fotos_minhas
-        indice = next((i for i, f in enumerate(album.fotos) if f.get("so_com") == "joice"), None)
-        if indice is None or favor_historia_valor("foto_joice", "copia"):
+        if favor_historia_valor("foto_joice", "copia"):
             return
-        album.apagar(indice)
+        indice = next((i for i, f in enumerate(album.fotos) if f.get("so_com") == "joice"), None)
+        if indice is not None:
+            album.apagar(indice)
         if album.saiu:
             (i, foto, papel), album.saiu = album.saiu, None
+            # Quem apagou a cópia e pôs outra foto no lugar já escolheu o que fica.
+            if len(album.fotos) >= FOTO_LIMITE:
+                return
+            i = min(i, len(album.fotos))
             album.fotos = album.fotos[:i] + (foto,) + album.fotos[i:]
             if papel:
                 album.papel = i

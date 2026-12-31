@@ -201,7 +201,7 @@ label foto_mostra_developer_ai:
     elif pb:
         developer_ai "Bora ver se o meu modelo acerta as cores? Eu aposto que ele erra e ainda insiste." (interact=False)
     else:
-        developer_ai "Eu queria ver o meu modelo adivinhar onde é isso. Ia errar com uma confiança!" (interact=False)
+        developer_ai "Meu modelo adivinha onde é isso? Deixa eu tapar o lugar aqui embaixo, senão ele cola." (interact=False)
     menu (tipo="conversa", coluna=FOTO_COLUNA):
         set foto_resposta
         "Bora!" if conhecido or pb and not com_rosto:
@@ -306,7 +306,7 @@ label foto_mostra_developer_project:
 label foto_mostra_developer_security:
     "{i}Você mostra a foto para o [NOME_DEVELOPER_SECURITY].{/i}"
     if com_rosto:
-        developer_security "Você me pegou distraído. Acontece pouco." (interact=False)
+        developer_security "Pela minha cara, até parece que eu me distraí." (interact=False)
     elif conhecido:
         developer_security "[conhecido] sabe que está na foto? Se sabe, está ótima." (interact=False)
     elif foto_atual["vertical"]:
@@ -368,7 +368,7 @@ label foto_mostra_st_techlead:
     elif pb:
         st_techlead "Essa em preto e branco foi de primeira?" (interact=False)
     else:
-        st_techlead "Essa é das [foto_hora]. Quantas você tirou até chegar nela?" (interact=False)
+        st_techlead "Você tirou às [foto_hora]? Quantas tentou antes dessa?" (interact=False)
     menu (tipo="conversa", coluna=FOTO_COLUNA):
         set foto_resposta
         "Então vou guardar" if com_rosto or conhecido:
@@ -509,7 +509,7 @@ label foto_responde_co_dev:
 label foto_mostra_co_qualidade:
     "{i}Você mostra a foto para a [NOME_CO_QUALIDADE].{/i}"
     if com_rosto:
-        co_qualidade "Eu estava esperando alguém me explicar uma exceção. Dá para ver." (interact=False)
+        co_qualidade "Dá para ver na minha cara que eu ia pedir tudo por escrito." (interact=False)
     elif conhecido:
         co_qualidade "[conhecido], com lugar e hora. Já dá para conferir." (interact=False)
     else:
