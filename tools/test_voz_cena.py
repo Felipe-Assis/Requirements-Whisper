@@ -1,5 +1,6 @@
 """As falas com voz: identificador, texto da tela, direção e cena inteira."""
 
+from collections import Counter
 from difflib import SequenceMatcher
 import json
 from pathlib import Path
@@ -22,6 +23,9 @@ CENAS = {
 }
 # Ditos por extenso na gravação.
 POR_EXTENSO = re.compile(r".*\d.*|[A-Z]{2,}s?|R\$|Dr[aª]?|ByeByeFumo")
+
+# As ligações da Vó são da evo/3e. Tire daqui quando o lote delas entrar.
+MENOS_DE_TRES = {"vo"}
 
 
 def palavras(texto):
@@ -80,6 +84,14 @@ class VozCenaTests(unittest.TestCase):
                 for tipo, i, j, *_ in SequenceMatcher(None, a, b, False).get_opcodes():
                     self.assertTrue(tipo == "equal" or any(POR_EXTENSO.fullmatch(p) for p in na_tela[i:j]),
                                     (item["id"], na_tela[i:j]))
+
+    def test_cada_pessoa_fala_pelo_menos_tres_vezes(self):
+        vezes = Counter(v["quem"] for v in self.cena.values())
+        poucas = {q for q in {*self.elenco, "yasmin", "samuel"} if vezes[q] < 3}
+        self.assertLessEqual(poucas, MENOS_DE_TRES)
+
+    def test_tabela_de_quem_fala_esta_em_dia(self):
+        self.assertEqual(voz_cena.QUEM_FALA.read_text("utf-8"), voz_cena.quem_fala(), "rode tools/voz_cena.py")
 
     def test_cena_importante_tem_voz_inteira(self):
         for lote, arquivo in CENAS.items():

@@ -1,5 +1,49 @@
 # Quem fala
 
+As falas do jogo que têm voz. O texto vem do roteiro e a direção de cada uma está em [`lotes/`](lotes/). Depois de mudar um lote, ou o texto de uma fala escolhida, rode `py -3 -B tools/voz_cena.py`: ele refaz `game/data/voz_cena.json` e a tabela do fim desta página. `tools/test_voz_cena.py` confere tudo.
+
+## O que cada lote cobre
+
+| Lotes | O que traz |
+|---|---|
+| `entrevista-bia`, `entrevista-doutoras`, `ligacao-incidente` | As três cenas importantes, inteiras, com todas as escolhas |
+| `apresentacao-*` | A chegada em cada rota e a primeira vez de cada pessoa principal |
+| `presenca-*` | A fala que abre ou fecha a presença dos outros, na cidade, no trabalho e nos favores |
+
+Um lote com `-espera` no nome traz falas que ainda estão em outra branch. Cada uma entra sozinha no jogo quando a branch for juntada e o programa rodar de novo. Se o texto mudar antes disso, o teste da cena inteira acusa.
+
+| Espera texto de | Lote | Falas |
+|---|---|---|
+| `evo/3b-j05` | `entrevista-doutoras-espera` | 15, da Emily. Quatro falas dela saem da cena no lugar destas |
+| `evo/3c` | `ligacao-incidente-espera` | 7, da Rosângela e do Kauã. Três falas saem da cena no lugar destas |
+| `evo/3e` | O lote que a própria frente escrever | As ligações da Vó, que hoje tem uma fala só |
+
+## O que fica sem voz
+
+- Quem joga, a narração, as opções e as mensagens escritas.
+- A fala que cita o nome de quem joga. Por isso a Tainá começa quando apresenta o Otávio: a primeira fala dela cita o nome, e as três seguintes mudam na `evo/3a`.
+- No jogo do robô, o que a Yasmin e o Samuel dizem sobre a tira. O programa escolhe esses textos na hora, e eles não têm identificador de fala. O mesmo vale para o Jorge e o Kauã na tela da porta e da luz, dentro do incidente.
+- Na reunião inicial da Saúde, as falas com DBDiagram, Cypress, Jest, Jenkins e GitLab CI. São nomes em inglês no meio da frase, difíceis de acertar. Heitor, César e Lucas falam em outros pontos.
+
+A pergunta que aparece junto das opções de um menu também toca voz. É o caso do Rafa contando os pés na porta.
+
+Na escuta, vale atenção às falas de uma palavra: "Um.", do Rafa, e "Ainda.", da Rayane.
+
+## Quatro ideias para a voz
+
+Nenhuma precisa de personagem ou cena nova. São propostas: a coordenação escolhe.
+
+1. **O áudio da Vó fica no celular.** Na abertura, chega a mensagem de voz dela sobre a gaveta. Depois, dá para ouvir de novo na conversa com ela no Papo, com a transcrição, e o mesmo vale para o áudio do mamoeiro na semana 2 (H04). O balão com "Ouvir" e transcrição já existe em `chat_screen.rpy`. *Custo:* nenhuma gravação além das ligações da 3E, uma chamada de `conversa_entregar(..., audio=...)` por áudio e o contato da Vó no Papo, que a 3E precisa confirmar.
+2. **"Onde eu parei" com a voz de quem orienta a rota.** Quem volta depois de três dias lê uma fala da Emily, da Tainá ou da Valéria, em `retomada_resumo.rpy`. Ela passaria a ser ouvida. *Custo:* até 33 falas curtas, já escritas em `agenda_semanal.rpy`, e uma chave própria no tocador, porque esses textos não têm identificador de fala. A mesma gravação serviria à agenda da semana.
+3. **Um áudio curto por rota no Papo.** Três mensagens que já chegam escritas viram balão de áudio, com o texto como transcrição. Sugestão: Davi com as quarenta fotos da festa, Mateus com a foto do susto e Jorge com o olho aberto. *Custo:* três gravações, o texto sem abreviação de escrita, como "pq" e "kkk", e trocar o canal do botão "Ouvir" de `sound` para `voice`, para obedecer ao volume da voz.
+4. **Alguém cumprimenta quando você volta a um lugar conhecido.** Na segunda chegada, ainda na fachada de `cenario_chegada`, a pessoa que você já conheceu ali diz uma frase curta. *Custo:* cerca de oito frases novas, com legenda e tradução, e um ponto de entrada em `cenarios_novos.rpy`. É a mais cara, porque pede texto novo.
+
+Minha ordem seria 1, 2, 3 e 4. As duas primeiras usam texto que já existe e dão presença a quem o jogador já conhece.
+
+## Por pessoa
+
+"Todas" quer dizer que a fala pode ser ouvida em qualquer rota. A linha exata de cada fala está no roteiro, pelo identificador do lote.
+
 <!-- Daqui para baixo quem escreve é tools/voz_cena.py. -->
 
 | Pessoa | Prontas | Esperam texto | Rotas | Onde, e quantas em cada arquivo |
