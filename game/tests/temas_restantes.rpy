@@ -77,6 +77,8 @@ testsuite temas_restantes:
         pause until screen "say"
         $ rw_tr.rota("saude")
         $ store.player_name = "Ravi"
+        # As ligações têm suíte própria (evo_ligacoes); aqui elas não tocam no meio dos momentos.
+        $ ligacoes = {lid: "atendida" for lid in LIGACOES}
 
     testcase regras_do_fio:
         $ rw_s = rw_tr.nova("fio")
