@@ -739,7 +739,7 @@ testsuite evo_saude:
         advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         click id rw_evo_sa.opcao(False, 1)
         advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
-        $ rw_j05_antes = (rw_evo_sa.amizades(), dict(aprendizagem), dict(aprendizagem_adequacao))
+        $ renpy._rw_j05 = (rw_evo_sa.amizades(), dict(aprendizagem), dict(aprendizagem_adequacao))
         run FileSave("evo_sa_leitura", confirm=False)
         click id rw_evo_sa.opcao(False)
         advance until eval len(leitura_enganos) == 1 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
@@ -763,7 +763,7 @@ testsuite evo_saude:
         keysym "K_DOWN" until eval rw_evo_sa.foco("choice", rw_evo_sa.opcao())
         keysym "K_RETURN"
         pause until screen "say"
-        assert eval rw_j05_antes == (rw_evo_sa.amizades(), dict(aprendizagem), dict(aprendizagem_adequacao))
+        assert eval renpy._rw_j05 == (rw_evo_sa.amizades(), dict(aprendizagem), dict(aprendizagem_adequacao))
         advance until not screen "leitura_papel"
         run FileDelete("evo_sa_leitura", confirm=False)
 
@@ -775,7 +775,6 @@ testsuite evo_saude:
         assert eval rw_apps("celular", "saude", 1)["byebyefumo"] == "pagina" and rw_apps("notebook", "saude", 1)["byebyefumo"] == "projeto"
 
 default rw_j05 = None
-default rw_j05_antes = None
 
 label rw_teste_j05:
     $ rw_evo_sa.encena(rw_j05[0])
