@@ -327,3 +327,7 @@ Em 31/12/2026, o dono ouviu a entrevista da Bia gravada em lote e achou a voz ro
 ## Cena com escolha nova pode ficar mais curta
 
 Em 31/12/2026, as cenas do tempo livre da Startup ganharam escolhas, o arquivo cresceu de 84 para 115 falas numa das semanas e a conta parecia boa. Quem joga, porém, lia de 10% a 37% menos: cada pessoa vê só uma alternativa, e as respostas tinham virado frases de três palavras. Contar falas do arquivo não mostra isso. Antes de juntar, rode `python tools/palavras_por_cena.py main <branch> game/story` e devolva a cena que encolheu.
+
+## Vários lotes de teste ao mesmo tempo travam a fila
+
+Em 31/12/2026, sete lotes de junção passavam à frente da fila comum e cada um repetia suítes do anterior. As outras frentes ficaram mais de uma hora sem rodar nada. Quando uma versão nova contém as anteriores, pare os lotes antigos, guarde o que já passou e rode só o que falta, uma vez, na versão nova. Deixe duas vagas para a fila comum (`VAGAS="6 5 4 3"`).
