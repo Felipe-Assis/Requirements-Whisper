@@ -1,7 +1,7 @@
 """publica.py <pasta das gravações> [--grava]: leva as gravações para game/audio/voz, em OGG.
 
 Confere cada fala do jogo (game/data/voz_cena.json) com o recibo dela. Só entra a que está pronta ou para ouvir,
-foi gravada com a direção que está no lote e com a matriz que está no elenco. Sem --grava, só mostra a conta.
+foi gravada com a direção que está no lote e com a matriz que está no elenco. Sem --grava, só mostra a conta. Um OGG mais novo que a gravação fica como está.
 """
 
 from collections import Counter
@@ -48,8 +48,9 @@ def main():
             continue
         som, taxa = sf.read(origem / f"{ident}.wav")
         segundos += len(som) / taxa
-        if grava:
-            destino = JOGO / voz["arquivo"]
+        destino = JOGO / voz["arquivo"]
+        # Regravar um OGG igual muda os bytes e enche o repositório.
+        if grava and not (destino.is_file() and destino.stat().st_mtime >= (origem / f"{ident}.wav").stat().st_mtime):
             destino.parent.mkdir(parents=True, exist_ok=True)
             # Em blocos: no Windows, o libsndfile estoura a pilha com um OGG longo escrito de uma vez.
             with sf.SoundFile(destino, "w", taxa, 1, format="OGG", subtype="VORBIS", compression_level=QUALIDADE) as saida:

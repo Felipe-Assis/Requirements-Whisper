@@ -98,7 +98,7 @@ A energia vem de um modelo treinado com fala real. Ele foi adotado porque concor
 
 **Como escrever o texto**
 
-- Números e siglas por extenso: "vinte e três chamados", "vê pê ene". HAD e AUDIT são exceção: ditas como palavra. A conferência compara com o que o Whisper ouviu. Se ele devolver algarismo e reprovar uma fala certa, acrescente a troca em `EQUIVALENCIAS`, no `mede.py`.
+- Números e siglas por extenso: "vinte e três chamados", "vê pê ene". HAD e AUDIT são exceção: ditas como palavra. "Daiana" vai como "Daiâna": escrita como na tela, saiu "Diana" nas 18 tentativas. A conferência compara com o que o Whisper ouviu. Se ele devolver algarismo e reprovar uma fala certa, acrescente a troca em `EQUIVALENCIAS`, no `mede.py`.
 - Reticência só onde a pessoa para mesmo. Ela vira pausa longa.
 - O nome de quem joga não é falado.
 

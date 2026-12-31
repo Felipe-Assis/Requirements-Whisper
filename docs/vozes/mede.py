@@ -21,7 +21,7 @@ EQUIVALENCIAS = {
     "grana go": "granago", "11h10": "onze e dez", "11h12": "onze e doze",
     "pra os": "pros", "pra o": "pro", "pra as": "pras",
     # Nomes que o Whisper escreve de outro jeito.
-    "joyce": "joice", "matheus": "mateus", "thainá": "tainá", "cauã": "kauã", "dayana": "daiana",
+    "joyce": "joice", "matheus": "mateus", "thainá": "tainá", "cauã": "kauã", "dayana": "daiana", "daiâna": "daiana", "back-end": "backend",
     "raiane": "rayane", "rayanne": "rayane", "byebyefumo": "bye bye fumo", "baibai fumo": "bye bye fumo",
     # Siglas: o pedido leva as letras por extenso.
     "cpf": "cê pê éfe", "cto": "cê tê ó", "ceo": "cê í ó", "api": "á pê í", "sgc": "ésse gê cê",
