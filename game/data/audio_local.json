@@ -3696,8 +3696,8 @@
     },
     {
       "path": "audio/local/sfx/alarm_clock.ogg",
-      "sha256": "4d57f2c260bb3fed2812b318dbc72abca1aae7b99e3d29508613ea048136447a",
-      "source_id": "curated__alarm_clock_original",
+      "sha256": "aa19afc790cab220437f9fe657b0ec1b0c4534557618e4148def5a27091e4e70",
+      "source_id": "projeto__despertador",
       "reference_sha256": null
     },
     {

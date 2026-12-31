@@ -99,9 +99,9 @@ def install():
     for kind,items in assets.items():
         for name,m in items.items():
             if kind == 'sfx' and name == 'alarm_clock':
-                # A geração ficou concentrada em 8 kHz; preservar o bip original.
-                paths[kind][name]=copy(REPO/'game/audio/effects/alarm_clock.ogg',
-                    'audio/local/sfx/alarm_clock.ogg','curated__alarm_clock_original')
+                # O bip é do próprio projeto (tools/audio/despertador.py); a geração ficou concentrada em 8 kHz.
+                paths[kind][name]=copy(REPO/'game/audio/local/sfx/alarm_clock.ogg',
+                    'audio/local/sfx/alarm_clock.ogg','projeto__despertador')
                 continue
             assert hashlib.sha256(Path(m['file']).read_bytes()).hexdigest()==m['sha256']
             copy(m['file'], paths[kind][name], m['job']['id'])
