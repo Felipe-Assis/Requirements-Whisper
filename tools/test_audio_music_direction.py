@@ -301,7 +301,7 @@ class MusicDirectionTests(unittest.TestCase):
         tick()
         self.assertEqual(ns['rw_audio_music_volume'].call_args_list,
                          [call(.55, delay=.6), call(.55 * .44, delay=.18), call(.55, delay=.6)])
-        for channel, normal, low in [('rw_ambience', .55, .30), ('rw_atmosphere', .30, .15)]:
+        for channel, normal, low in [('rw_ambience', .55, .30), ('rw_atmosphere', .30, .15), ('rw_gesto', 1., .55)]:
             self.assertEqual([c for c in renpy.music.set_volume.call_args_list if c.kwargs['channel'] == channel],
                              [call(normal, delay=.6, channel=channel), call(low, delay=.18, channel=channel),
                               call(normal, delay=.6, channel=channel)])

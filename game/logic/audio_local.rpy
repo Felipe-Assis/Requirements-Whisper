@@ -260,6 +260,12 @@ init 20 python:
             renpy.sound.play(path, relative_volume=volume)
             rw_audio_log("sfx", name)
 
+    def rw_audio_gesto(name, volume=.55, trecho=""):
+        if rw_audio_allowed():
+            store._rw_gesto_fundo = rw_audio_background()
+            renpy.music.play(trecho + RW_AUDIO_ASSETS["sfx"][name], channel="rw_gesto", relative_volume=volume)
+            rw_audio_log("sfx", name)
+
     def rw_audio_chamada(teste=False):
         """Ligação recebida: vibra sempre; toca só se a pessoa ligou o toque em Preferências."""
         if not (teste or rw_audio_allowed()):
@@ -550,6 +556,8 @@ init 20 python:
             return None
         music = binding["route_music"].get(route) or binding["music"]
         ambience = binding["ambience"]
+        if bg == "bg cozinha_noite" and moment == "pia_louca":
+            ambience = RW_AUDIO_ASSETS["ambience"]["pia_louca"]
         if bg == "bg fachada_instituto_noite":
             ambience = RW_AUDIO_ASSETS["ambience"]["campus_noite"]
         detail = None
@@ -605,10 +613,18 @@ init 20 python:
             return "bg " + local + "_" + periodo
         return None
 
+    def rw_audio_ambiente_local(path):
+        return path in (RW_AUDIO_ASSETS["ambience"][k] for k in
+                        ("ladeira", "sala_robo", "padaria", "campo_sabado", "pia_louca"))
+
     def rw_audio_tick():
         if not hasattr(store, "rw_audio_context"):
             return
-        if getattr(store, "main_menu", False):
+        menu = getattr(store, "main_menu", False)
+        if renpy.music.get_playing(channel="rw_gesto") and (menu or store.rw_audio_in_transit
+                or not rw_audio_allowed() or getattr(store, "_rw_gesto_fundo", None) != rw_audio_background()):
+            renpy.music.stop(channel="rw_gesto", fadeout=0)
+        if menu:
             store.rw_audio_music_gain = .55
             for channel in ("rw_ambience", "rw_atmosphere", "rw_travel"):
                 if renpy.music.get_playing(channel=channel):
@@ -638,6 +654,11 @@ init 20 python:
         projection = getattr(store, "rw_audio_projection", False)
         context = (bg, route, label, stage, cinema, moment, activity, projection)
         resolved = rw_audio_resolve(bg, route, label, stage, cinema, moment, activity, projection)
+        # O corte para preto não tem ambiente para substituir o anterior.
+        if not resolved:
+            loop = renpy.music.get_loop(channel="rw_ambience")
+            if loop and rw_audio_ambiente_local(loop[0]):
+                renpy.music.stop(channel="rw_ambience", fadeout=0)
         if resolved:
             music, ambience, detail = resolved
             music = rw_player_context_music(music, bg, label)
@@ -663,8 +684,15 @@ init 20 python:
                     rw_audio_music_stop(fadeout=transition if label == "encontro_ponto" else .6)
                 rw_audio_log("context", context)
                 rw_audio_log("music", (music, gain, transition))
-            if changed:
+            if rw_audio_ambiente_local(ambience):
+                # O mesmo fundo pode voltar sem laço depois de pular ou voltar a fala.
+                if not rw_audio_allowed():
+                    renpy.music.stop(channel="rw_ambience", fadeout=0)
+                elif renpy.music.get_loop(channel="rw_ambience") != [ambience]:
+                    renpy.music.play(ambience, channel="rw_ambience", fadeout=.25, fadein=.35)
+            elif changed:
                 renpy.music.play(ambience, channel="rw_ambience", fadeout=.4, fadein=.7, if_changed=True)
+            if changed:
                 if detail:
                     renpy.music.play(detail, channel="rw_atmosphere", fadeout=.5, fadein=1., if_changed=True)
                 elif renpy.music.get_playing(channel="rw_atmosphere"):
@@ -697,6 +725,7 @@ init 20 python:
             return
         _rw_audio_mix = mix
         _rw_audio_duck = speaking
+        renpy.music.set_volume(.55 if speaking else 1., delay=.18 if speaking else .6, channel="rw_gesto")
         if parado:
             rw_audio_music_volume(0, delay=.15)
             for channel in ("rw_ambience", "rw_atmosphere"):
@@ -709,6 +738,7 @@ init 20 python:
     def rw_audio_after_load():
         global _rw_audio_mix
         _rw_audio_mix = None
+        renpy.music.stop(channel="rw_gesto", fadeout=0)
         _rw_audio_notice_limpar()
         store.rw_audio_screens = None
         store.rw_audio_context = None
@@ -774,6 +804,7 @@ init 20 python:
         renpy.music.register_channel(_rw_ch, mixer="sfx", loop=True)
     renpy.music.register_channel("rw_ui", mixer="sfx", loop=False)
     renpy.music.register_channel("rw_notice", mixer="sfx", loop=False)
+    renpy.music.register_channel("rw_gesto", mixer="sfx", loop=False)
     config.interact_callbacks.append(_rw_audio_notice_ao_interagir)
     config.play_channel = "rw_ui"
     style.button.activate_sound = RW_AUDIO_ASSETS["ui"]["ui_confirm"]
