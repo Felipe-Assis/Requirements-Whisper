@@ -703,3 +703,45 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Se o C: ficar cheio, pode mover para outro disco ou deletar o q ja foi integrado (voce decide)
 
 **Como a coordenação leu.** Frente nova vai para o Astra, com o Opus revisando; quem já está no meio de um trabalho termina. Às 10h15 de 31/12 o Codex tinha 69% da semana e o Claude, 60%. No mesmo horário abriram quatro frentes com o Astra: equipe da Saúde e Rafael, segunda leva da tradução, textos que faltavam revisar e pés, emendas e céu. O C: estava com 6,4 GB; saíram seis cópias de trabalho já integradas, e as novas ficam em `X:/dev-tmp/requirements-whisper/trabalho/`.
+
+> Mais 1 único pedido, como ficaram as distribuições de fala dos personagens principais de cada rota? Lembro q emily ficava com 25% da área da saúde, com as mudanças ficou com quanto? E os demais?
+
+**Medido em 31/12, 10h40,** falas da história principal, sem favores e tempo livre. Emily: 25% antes, 25% na `main` e 28% com as perguntas novas ainda por juntar. As trocas do J19 ainda não tinham entrado. **Correção pedida às frentes:** Emily em 24% ou menos, com falas passadas a César, Heitor, Lucas ou Daiana; no Corporativo, Ingrid de 26% para perto de 23%. Startup equilibrada: Tainá em 25%. Conferir de novo em cada junção.
+
+> Uai, nao pode passar o conteudo novo da saude para outros personagens? A Saude tem mais personagens q as outras Rotas e parece desproporcional ela falar 28% e o segundo 13%. Diferente dos outros casos q tem taina com 25% e logo Lorena com 19%. Ou Corporativo com Ingrid com 26% e Valeria com 21% em seguida. Nao apenas ela teria mais falas do q as outras representantes das demais rotas, como a distancia dela para os segundo colocados seria ainda bem maior.
+
+> Desde que faça sentido com a personalidade, especialidade de cada um e não pareceça forçado
+
+> Use o Astra 6.3 para debater sobre, me apresente a proposta
+
+**Como a coordenação leu.** O conteúdo novo da Saúde vai para outras pessoas, e o que conta é também a distância para o segundo. Sentido e naturalidade vêm antes do número. **Nenhuma troca entra antes de o dono ver a proposta** que sai do debate com o Astra. Vale também para a troca do Corporativo, pronta em `evo/3c-falas`.
+
+**Yasmin e Samuel.** Três vozes de cada em [vozes-criancas.html](vozes-criancas.html), aberta em 31/12 às 10h50. As 14 falas esperam a escolha.
+
+> Eu achei as vozes pessimas para crianças, deveriam soar mais infantil para poder diferenciar melhor dos outros personagens, principalmente do menino Samuel, está muito grave. E a entonação não tá legal assim como a escolha de diálogo, não parece algo q uma criança falaria. Está seguindo as diretrizes do humanizer? Voce criou o arquivo personagens para essas crianças? Elas tem algum background para ajudar na direção das vozes? Eu realment en entendi esse dialogo: "É pra fazer um jogo. Só que sem computador. [...]" Parece lixo gerado por IA, nada humano ou natural. ainda mais uma criança da periferia.
+
+**Como a coordenação leu.** As seis vozes estão reprovadas, e as falas das duas crianças também. Faltavam as fichas delas em `docs/personagens.md`. A voz do Samuel foi pedida grave e rouca, contra o texto aprovado ("locutor implicante, fala alto"). Ordem nova: ficha, direção de voz e falas reescritas, o dono lê e ouve, e só então entram no jogo. Os dois devem soar crianças sem dúvida, com voz aguda, e se diferenciar pelo jeito. As falas da cena do robô saíram da fila de gravação.
+
+> E na analise da saude, considere tambem os favores (em uma nova coluna da analise) para medir o quanto os demais personagens tem presença
+
+**Conta feita em 31/12.** Nenhum colega de trabalho, em nenhuma rota, fala nos favores. A tabela da proposta separa história principal, favores e outras cenas opcionais.
+
+> Acho q uma criança teria mais interjeições, risadas, frases levels, "huuuum", "aahn", "aah", etc, não? / Voce esqueceu de colocar as porcentagens tambem ao lado das falas dos personagens
+
+**Como a coordenação leu.** Vale para as falas e para as vozes da Yasmin e do Samuel: som, risada e bobagem de criança onde algo acontece. Toda tabela de falas leva a porcentagem ao lado do número.
+
+> Sobre /quem-fala-na-saude.html: Me parece que essa distribuição ficou boa. Por mim pode seguir, lembrando das diretrizes, se apoiando nas descricoes dos personagens, no historico, em falas humanas, revisando como se fossem personas, humanizer, non-AI like speech. Lembrando q algumas falas podem ser eventualmente voiced então faz sentido elas já estarem bem naturais por agora. Mas só para deixar claro, você não cortou a qtd de falas totais né? Apenas reorganizou com outros personagens. Não quero tornar o jogo forçadamente mais curto para antingir esse percentual de distribuição
+
+**Aprovada em 31/12.** Vale a versão recomendada de [quem fala na Saúde](quem-fala-na-saude.html), com as mensagens do Heitor no favor da Joice e a troca do Corporativo. **Nenhuma cena encurta para bater porcentagem:** cada frente mostra falas e palavras por cena, antes e depois. Toda fala passa por ficha, histórico, leitura em voz alta por persona e guia de texto humano antes de juntar.
+
+> Ok, em qual semana tem essa parte das crianças? Elas evoluem com o tempo? Seria interessante se elas mostrassem q estao aprendendo novos conteudos ao serem revisitadas. E outra coisa, posteriormente elas poderiam falar sobre os joguinhos de celular (e desafiar o jogador), ou perguntar como os jogos sao feitos e demonstrar algum interesse sobre o assunto tambem. Tanto o menino quanto a menina.
+
+**Pedido de 31/12, 11h30 (J17, revisitas).** Hoje a sala abre nas semanas 3 a 8, o largo a partir da semana seguinte e o mural, da outra. Depois disso só existe uma conversa sobre o Pingo no "Xô, Pombo!". Entra: as duas crianças aprendem algo novo a cada volta, desafiam quem joga nos jogos do celular e querem saber como um jogo é feito. A ideia de 30/12 deixa de ser "sem compromisso". O dono lê as falas antes de entrarem no jogo.
+
+> Mas no caso, eles em particular nao precisam ser contatos no telefone (pq criança n deveria ficar falando no app de conversa)
+
+**Regra fixa:** Yasmin e Samuel nunca viram contato, não mandam mensagem, não aparecem no Papo nem na tabela dos jogos. Desafio e conversa só pessoalmente, no largo ou no Pontes, com a Aline por perto.
+
+> Ok, monte um documento final com tudo q eu preciso aprovar antes de voce continuar ate o final
+
+**31/12.** Está em [para-aprovar-3.html](para-aprovar-3.html), com nove respostas: falas e vozes da Yasmin e do Samuel, revisitas, vozes dos adultos, vozes no navegador, publicação, aviso dos telefones (P14), decisões tomadas na ausência e duas pastas no C:. Aguardando a resposta. A voz desligada por padrão ficou fora da lista porque já está decidida (R4, G10 e T03).

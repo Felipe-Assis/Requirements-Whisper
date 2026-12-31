@@ -22,6 +22,7 @@ label scene_18_2_codificacao_final:
 
     call sa_oficina_cadastro from _s18_2_oficina_cadastro
     call sa_evo_comparar_fichas from _s18_2_evo_comparar
+    call sa_recusa_animada from _s18_2_recusa_animada
 
     # Mini-game visual: revisão/correção final
     "{i}Você abre o PR (Pull Request) no sistema de versionamento para a revisão final.{/i}"
@@ -118,10 +119,7 @@ label scene_18_2_codificacao_final:
     hide screen sa_cadastro_demonstracao
     pause 0.7
 
-    # Estatísticas finais e feedback
-    "Resumo da revisão:"
     if len(revisoes_realizadas) - revisoes_realizadas.count("automacao") == 2:
-        "Você concluiu 2 revisões essenciais!"
         if "função" in revisoes_realizadas and "validação" in revisoes_realizadas:
             "Você refatorou a função e colocou a validação no campo."
             $ inventario.append("badge_codigo_limpo")
@@ -141,8 +139,7 @@ label scene_18_2_codificacao_final:
         "Documentação detalhada do PR facilita a vida da equipe!"
         $ inventario.append("badge_pr_transparente")
 
-    # Reflexão e recompensa extra para quem não se exauriu
-    "Descansar antes de programar fez diferença. Sua mente está mais clara, e os colegas elogiam sua responsabilidade."
+    # Recompensa de quem descansou
     "Você ganha o item 'Mindfulness Dev' no inventário."
     $ inventario.append("mindfulness_dev")
 

@@ -42,6 +42,22 @@ label scene_19_testes_seguranca:
         else:
             developer_test "Rodei de novo um caso na sequência guardada e comparei as fichas de antes e de depois. Tá tudo no notebook. Ajuda, mas hoje ainda tem os testes de acesso e de segurança."
         hide developer_test
+        with None
+
+    # C07: de manhã, na mesa, o rascunho passa. A Dra. Nathalia digita à tarde (saude_ficha_volta).
+    if not renpy.is_skipping():
+        show developer_test enthusiastic at sa_lugar(right_zoom2)
+        with dissolve
+        developer_test "Antes do checklist, olha isso: o sistema antigo e o nosso, com a mesma ficha. Eu derrubo a rede nos dois."
+        call teste_animado("sa_ficha") from _s19_teste_ficha
+        if _return == "perguntar":
+            developer_quality "Os três campos voltaram. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela. A gente confirma com ela como mostrar o que falta."
+        elif _return == "salva":
+            developer_quality "Os campos voltaram, mas ainda falta resposta. Vamos levar como rascunho. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela."
+        else:
+            developer_quality "Na mesa, passou. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela."
+        hide developer_test
+        with dissolve
 
     # Exibe checklist baseado nos artefatos reais
     "{i}No notebook, você abre o checklist de testes:{/i}"
@@ -179,8 +195,6 @@ label scene_19_testes_seguranca:
     hide developer_security
     with dissolve
 
-    "{i}O notebook soma os pontos dos testes de segurança e das respostas e mostra o nível de maturidade do time, de Inexistente a Excelente.{/i}"
-
     $ maturidade_percentual = s19_pontos_maturidade * 100 // 12
     if maturidade_percentual >= 91:
         $ nivel_maturidade = "Excelente"
@@ -195,7 +209,7 @@ label scene_19_testes_seguranca:
 
     show developer_quality mesa positive at sa_lugar(left_zoom)
     $ cam25_foco(0.34, 0.3, 1.22)
-    developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
+    developer_quality "Juntei os testes de hoje com as três respostas. A gente tá no nível [nivel_maturidade]." id scene_19_testes_seguranca_ae69a02b
     if maturidade_percentual < 91:
         show developer_quality mesa thinking at sa_lugar(left_zoom)
         developer_quality "Pra chegar no Excelente, falta testar mais a segurança ou fechar o que ficou pela metade."
@@ -261,6 +275,7 @@ label scene_19_testes_seguranca:
     "{i}No começo da tarde, a correção passa nos testes e segue para revisão.{/i}"
     $ telas_etapa = "teste"
     $ energia_gastar(1, _("dia inteiro caçando bugs"))
+    call saude_ficha_volta from _s19_ficha_volta
 
     # Tempo livre da semana 7. A cena seguinte já troca o fundo.
     call im_intermissao(7) from _im_saude_s7

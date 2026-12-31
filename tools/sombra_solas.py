@@ -29,6 +29,8 @@ MANUAIS = {
     "evolucao/figurinos/co_solicitante_retorno_thinking.png": ((375, 1488, 113, 47), (683, 1510, 76, -59)),
     "characters/colega_optativa/neutral.png": ((398, 1444, 85, 28), (653, 1378, 49, -24)),
     "characters/st_mobile/chegada.png": ((306, 1507, 64, 65), (740, 1438, 111, -95)),
+    # A ponta do mocassim da direita cruza a divisão entre os tornozelos.
+    "planos_g2/pessoas/iara_envelope.webp": ((420, 1493, 80, 32), (562, 1509, 68, -18)),
     # Na corrida só há um apoio. Os dois recortes usam o mesmo ponto no chão.
     "characters/co_dev/corrida.png": ((233, 1463, 49, 0),) * 2,
     "characters/developer_coding/corrida.png": ((229, 1485, 67, 0),) * 2,

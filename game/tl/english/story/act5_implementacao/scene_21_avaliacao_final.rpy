@@ -30,41 +30,11 @@ translate english scene_21_avaliacao_final_797abea0:
     # "{i}A equipe se organiza. Você apresenta o sistema, mostrando as principais funcionalidades, relatórios, telas e os diferenciais do projeto. Os stakeholders acompanham atentos.{/i}"
     "{i}A equipe se organiza. Você apresenta o sistema, mostrando as principais funcionalidades, relatórios, telas e os diferenciais do projeto. Os stakeholders acompanham atentos.{/i}"
 
-# game/story/act5_implementacao/scene_21_avaliacao_final.rpy:55
-translate english scene_21_avaliacao_final_9ba9ca26:
-
-    # "{i}Você conta como a equipe preparou o pacote e automatizou a publicação. Na próxima atualização, dá para repetir os mesmos passos.{/i}"
-    "{i}Você conta como a equipe preparou o pacote e automatizou a publicação. Na próxima atualização, dá para repetir os mesmos passos.{/i}"
-
-# game/story/act5_implementacao/scene_21_avaliacao_final.rpy:58
-translate english scene_21_avaliacao_final_41772c7a:
-
-    # "{i}Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia.{/i}"
-    "{i}Você valoriza o trabalho em equipe, destacando que todos colaboraram para o projeto funcionar para quem realmente usa no dia a dia.{/i}"
-
-# game/story/act5_implementacao/scene_21_avaliacao_final.rpy:61
-translate english scene_21_avaliacao_final_f4669367:
-
-    # "{i}Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.{/i}"
-    "{i}Você enfatiza como ouvir os usuários e testar junto fez toda diferença na construção do sistema.{/i}"
-
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:81
 translate english scene_21_avaliacao_final_ba675c9d:
 
     # doutora_2 "Gostei de ver como vocês dividiram o trabalho. Na próxima revisão, me chamem pra ver o que muda no plantão."
     doutora_2 "Gostei de ver como vocês dividiram o trabalho. Na próxima revisão, me chamem pra ver o que muda no plantão."
-
-# game/story/act5_implementacao/scene_21_avaliacao_final.rpy:82
-translate english scene_21_avaliacao_final_9de1cc6b:
-
-    # doutora_1 "Quando a equipe conversa de verdade com a gente, todo mundo sai ganhando."
-    doutora_1 "Quando a equipe conversa de verdade com a gente, todo mundo sai ganhando."
-
-# game/story/act5_implementacao/scene_21_avaliacao_final.rpy:85
-translate english scene_21_avaliacao_final_4094140e:
-
-    # doutora_1 "Vocês se organizaram e ouviram a gente. Isso é o melhor desse projeto."
-    doutora_1 "Vocês se organizaram e ouviram a gente. Isso é o melhor desse projeto."
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:125
 translate english scene_21_avaliacao_final_4c0b02e0:

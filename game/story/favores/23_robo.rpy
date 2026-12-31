@@ -118,11 +118,11 @@ label favor_robo_largo:
     "{i}Depois da curva, o largo. O quadriculado de giz ainda tá pela metade.{/i}"
     $ ladeira_corte("ladeira_escada", giz="metade")
     call favor_robo_turno from _favor_robo_turno
-    $ rw_audio_sfx("pencil", .4)
     show yasmin apontando at ROBO_YASMIN_LADO
     $ ladeira_foco(0.40, 0.46, 1.10, t=1.6)
     yasmin "Risca aí, Samuca. Eu escrevo."
     show samuel discutindo at ROBO_SAMUEL
+    $ rw_audio_gesto("giz_chao")
     samuel "Tô riscando desde que tu nasceu."
     show yasmin teimando at ROBO_YASMIN_LADO
     yasmin "Mentira. Tu só é mais alto."
@@ -133,7 +133,6 @@ label favor_robo_largo:
     $ vn_emote_mostrar("yasmin", "bufando")
     yasmin "Tá escrito dois. Não tá escrito uns dois."
     $ ladeira_corte("ladeira_janela", aceno=True)
-    $ rw_audio_sfx("key_turn", .3)
     "{i}Na janela azul, uma mão afasta a cortina e bate duas vezes no parapeito.{/i}"
     yasmin "É a minha vó. Ela falou pra começar."
     # Rente ao chão só na largada; daqui o corte é seco para o tabuleiro.

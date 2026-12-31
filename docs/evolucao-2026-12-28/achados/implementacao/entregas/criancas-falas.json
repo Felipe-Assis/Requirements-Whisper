@@ -1,0 +1,947 @@
+[
+  {
+    "id": "C54",
+    "cena": "A sala do Pontes",
+    "quando": "Convite na sala, depois que Aline pede a fita.",
+    "quem": "Yasmin",
+    "antes": "É pra fazer um jogo. Só que sem computador.",
+    "depois": "Quer brincar de robô? Era pra ser no computador, mas tão usando!",
+    "voz": ""
+  },
+  {
+    "id": "C55",
+    "cena": "A sala do Pontes",
+    "quando": "Convite na sala, depois que Aline pede a fita.",
+    "quem": "Aline",
+    "antes": "O computador daqui é um só, e hoje ele é da prestação de contas.",
+    "depois": "Só tem um, e hoje é dia de prestação de contas.",
+    "voz": ""
+  },
+  {
+    "id": "C56",
+    "cena": "A sala do Pontes",
+    "quando": "Convite na sala, depois que Aline pede a fita.",
+    "quem": "Yasmin",
+    "antes": "Aí o robô tem que ser gente. Eu escrevo, a pessoa faz.",
+    "depois": "Aí vai ser no chão mesmo. Eu escrevo no papel, “anda”, “vira”, essas coisas. Tu é o robô, tu faz!",
+    "voz": "Em “anda” e “vira”, imita os passos sem parar de explicar."
+  },
+  {
+    "id": "C58",
+    "cena": "A sala do Pontes",
+    "quando": "Convite na sala, depois que Aline pede a fita.",
+    "quem": "Yasmin",
+    "antes": "Tu sabe ser robô?",
+    "depois": "Tem que pegar os lápis lá na estante e botar na mesa. Tu sabe andar que nem robô?",
+    "voz": "“Tu sabe andar” já sai na expectativa de ver a pessoa tentar."
+  },
+  {
+    "id": "C59",
+    "cena": "A sala do Pontes",
+    "quando": "Convite na sala, depois que Aline pede a fita.",
+    "quem": "Aline",
+    "antes": "É meia hora. Topa?",
+    "depois": "É meia hora. Topa?",
+    "voz": ""
+  },
+  {
+    "id": "C62",
+    "cena": "A sala do Pontes",
+    "quando": "Se recusar o convite.",
+    "quem": "Yasmin",
+    "antes": "Tá. Aline, é tu.",
+    "depois": "Aaah… Então vai tu, Aline. Vai, vai!",
+    "voz": ""
+  },
+  {
+    "id": "C63",
+    "cena": "A sala do Pontes",
+    "quando": "Se recusar o convite.",
+    "quem": "Aline",
+    "antes": "Eu? Com esse joelho?",
+    "depois": "Eu? Com esse joelho?",
+    "voz": ""
+  },
+  {
+    "id": "C66",
+    "cena": "A sala do Pontes",
+    "quando": "Se aceitar, antes de escolher uma resposta.",
+    "quem": "Yasmin",
+    "antes": "Tu já fez jogo?",
+    "depois": "Tu já fez um jogo?",
+    "voz": ""
+  },
+  {
+    "id": "C69",
+    "cena": "A sala do Pontes",
+    "quando": "Se contar “Fiz um aplicativo uma vez. Ninguém usou.”",
+    "quem": "Yasmin",
+    "antes": "Era de quê?",
+    "depois": "Era de quê? De bicho?",
+    "voz": ""
+  },
+  {
+    "id": "C73",
+    "cena": "A sala do Pontes",
+    "quando": "Depois de responder “De lavar louça.”",
+    "quem": "Yasmin",
+    "antes": "Aí também, né.",
+    "depois": "Eca, louça? Eu é que não ia jogar isso!",
+    "voz": ""
+  },
+  {
+    "id": "C76",
+    "cena": "A sala do Pontes",
+    "quando": "Se responder “Nunca. Esse é o primeiro”.",
+    "quem": "Yasmin",
+    "antes": "O meu também.",
+    "depois": "O meu também!",
+    "voz": ""
+  },
+  {
+    "id": "C77",
+    "cena": "A sala do Pontes",
+    "quando": "Depois de qualquer uma das duas respostas sobre jogos.",
+    "quem": "Yasmin",
+    "antes": "Fica no xis. Eu ponho a tira na tua frente.",
+    "depois": "Põe os pés no xis. A tira de papel fica aqui na frente. Eu faço o barulho… bip, bip!",
+    "voz": "[baixo] no “bip, bip!”, só pra quem tá no xis."
+  },
+  {
+    "id": "T88",
+    "cena": "A sala do Pontes",
+    "quando": "Na abertura do tabuleiro da sala.",
+    "quem": "Aline",
+    "antes": "Faz só o que tá escrito, tá?",
+    "depois": "Faz só o que tá escrito, tá?",
+    "voz": ""
+  },
+  {
+    "id": "C84",
+    "cena": "A sala do Pontes",
+    "quando": "Se sair da partida na sala, depois que Aline promete deixar a fita até amanhã.",
+    "quem": "Yasmin",
+    "antes": "E ninguém pisa!",
+    "depois": "Mas avisa que não pode pisar, Aline!",
+    "voz": ""
+  },
+  {
+    "id": "C40",
+    "cena": "A sala do Pontes",
+    "quando": "Ao retomar a partida na sala.",
+    "quem": "Yasmin",
+    "antes": "Voltou! Ninguém mexeu na fita.",
+    "depois": "Tu voltou! Olha a fita, ninguém mexeu.",
+    "voz": ""
+  },
+  {
+    "id": "T45",
+    "cena": "O pote de lápis",
+    "quando": "Primeiro ANDA, se bater na estante e derrubar o pote.",
+    "quem": "Yasmin",
+    "antes": "Ei! Os lápis!",
+    "depois": "Aaai, os lápis! Pega, pega aquele ali!",
+    "voz": ""
+  },
+  {
+    "id": "T46",
+    "cena": "O pote de lápis",
+    "quando": "Primeiro ANDA, se bater na estante e derrubar o pote.",
+    "quem": "Yasmin",
+    "antes": "Tá, tá. São três. Só três. E o outro ANDA é dois, já arrumo logo.",
+    "depois": "Era só três! Peraí… três. E no outro, dois.",
+    "voz": "[suspiro] antes de “Peraí”. Vai contando enquanto escreve."
+  },
+  {
+    "id": "T49",
+    "cena": "O pote de lápis",
+    "quando": "Primeiro ANDA, se perguntar “Andar quanto?”.",
+    "quem": "Yasmin",
+    "antes": "Até a estante, ué! Três. Vou botar o número.",
+    "depois": "Até a estante, ó. Um, dois… três! Faltou o três.",
+    "voz": "[baixo] em “Faltou o três.”"
+  },
+  {
+    "id": "T50",
+    "cena": "O pote de lápis",
+    "quando": "Primeiro ANDA, se perguntar “Andar quanto?”.",
+    "quem": "Yasmin",
+    "antes": "E o outro ANDA é dois. Já arrumo logo.",
+    "depois": "Deixa eu botar o dois no outro ANDA também.",
+    "voz": ""
+  },
+  {
+    "id": "T58",
+    "cena": "O pote de lápis",
+    "quando": "VIRA, se der a volta inteira e acabar de frente pra estante.",
+    "quem": "Yasmin",
+    "antes": "Não é pra rodar! É pro lado do varal, lá fora.",
+    "depois": "Hahaha! Rodou tudo! Não, é pro varal, aquele lá fora.",
+    "voz": "[riso] no lugar de “Hahaha!”. Baixar a voz ao apontar o varal."
+  },
+  {
+    "id": "T61",
+    "cena": "O pote de lápis",
+    "quando": "VIRA, se perguntar “Virar pra onde?”.",
+    "quem": "Yasmin",
+    "antes": "Pro lado do varal, ó. Dá pra ver daqui, na porta.",
+    "depois": "Tá vendo o varal lá fora pela porta? Vira pra lá.",
+    "voz": ""
+  },
+  {
+    "id": "T68",
+    "cena": "O pote de lápis",
+    "quando": "Segundo ANDA, se passar da mesa e bater na parede. Só aparece se o primeiro ANDA ficou sem número.",
+    "quem": "Yasmin",
+    "antes": "A mesa ficou lá atrás!",
+    "depois": "Ei, volta aqui! Já passou da mesa.",
+    "voz": ""
+  },
+  {
+    "id": "T69",
+    "cena": "O pote de lápis",
+    "quando": "Segundo ANDA, se passar da mesa e bater na parede. Só aparece se o primeiro ANDA ficou sem número.",
+    "quem": "Yasmin",
+    "antes": "Dois. É pra andar dois.",
+    "depois": "Era só dois. Um, dois, parou.",
+    "voz": "Contar no ritmo dos dois passos e parar junto."
+  },
+  {
+    "id": "T72",
+    "cena": "O pote de lápis",
+    "quando": "Segundo ANDA, se perguntar “Andar quanto?”. Só aparece se o primeiro ANDA ficou sem número.",
+    "quem": "Yasmin",
+    "antes": "De novo isso? Tá. Dois.",
+    "depois": "Ahn? Dois! Ué, eu não botei o dois aqui?",
+    "voz": ""
+  },
+  {
+    "id": "T79",
+    "cena": "O pote de lápis",
+    "quando": "BOTA, se colocar o pote no chão.",
+    "quem": "Yasmin",
+    "antes": "No chão, não! Na mesa!",
+    "depois": "No chão, não! É na mesa.",
+    "voz": ""
+  },
+  {
+    "id": "T80",
+    "cena": "O pote de lápis",
+    "quando": "BOTA, se colocar o pote no chão.",
+    "quem": "Aline",
+    "antes": "Tá escrito mesa aí?",
+    "depois": "Tá escrito mesa aí?",
+    "voz": ""
+  },
+  {
+    "id": "T81",
+    "cena": "O pote de lápis",
+    "quando": "BOTA, se colocar o pote no chão.",
+    "quem": "Yasmin",
+    "antes": "Agora tá.",
+    "depois": "Eu ia botar! Ó, agora tá.",
+    "voz": "[baixo] em “Ó, agora tá.”"
+  },
+  {
+    "id": "T84",
+    "cena": "O pote de lápis",
+    "quando": "BOTA, se perguntar “Botar onde?”.",
+    "quem": "Yasmin",
+    "antes": "Na mesa, ué. Peraí que eu escrevo.",
+    "depois": "Na mesa! Hummm… cabe aqui no cantinho.",
+    "voz": "Esticar o “Hummm” enquanto procura espaço."
+  },
+  {
+    "id": "T91",
+    "cena": "A vez do Bento na sala",
+    "quando": "Quando o robô põe o pote na mesa pela primeira vez.",
+    "quem": "Yasmin",
+    "antes": "O robô arrumou a mesa!",
+    "depois": "Aline, olha lá! Meu robô arrumou a mesa.",
+    "voz": ""
+  },
+  {
+    "id": "T92",
+    "cena": "A vez do Bento na sala",
+    "quando": "Quando o robô põe o pote na mesa pela primeira vez.",
+    "quem": "Aline",
+    "antes": "Falta uma linha da tua lista. Outra pessoa consegue?",
+    "depois": "Falta uma linha da tua lista. Outra pessoa consegue?",
+    "voz": ""
+  },
+  {
+    "id": "T94",
+    "cena": "A vez do Bento na sala",
+    "quando": "Bento chega e pergunta o que tem no chão.",
+    "quem": "Yasmin",
+    "antes": "Um robô. Agora é você.",
+    "depois": "É o jogo do robô. Vai, Bento, agora é tu!",
+    "voz": ""
+  },
+  {
+    "id": "T97",
+    "cena": "A vez do Bento na sala",
+    "quando": "Se Bento parar no primeiro cartão da sala que ficou sem emenda.",
+    "quem": "Yasmin",
+    "antes": "Com você funcionou!",
+    "depois": "Ué. Mas contigo deu certo…",
+    "voz": "[baixo] ainda olhando pra quem jogou antes."
+  },
+  {
+    "id": "T98",
+    "cena": "A vez do Bento na sala",
+    "quando": "Se Bento parar no primeiro cartão da sala que ficou sem emenda.",
+    "quem": "Bento",
+    "antes": "Eu acabei de chegar. Como é que eu ia saber?",
+    "depois": "Eu acabei de chegar. Como é que eu ia saber?",
+    "voz": ""
+  },
+  {
+    "id": "T99",
+    "cena": "A vez do Bento na sala",
+    "quando": "Se Bento parar no primeiro cartão da sala que ficou sem emenda.",
+    "quem": "Yasmin",
+    "antes": "Tu tava me ajudando escondido.",
+    "depois": "Aaah, tu tava me ajudando escondido!",
+    "voz": "[riso] depois de “Aaah,”. Volta a falar sem esperar a risada passar."
+  },
+  {
+    "id": "T103",
+    "cena": "A vez do Bento na sala",
+    "quando": "Ao ouvir Bento perguntar “Tá na mesa. Era isso?”.",
+    "quem": "Yasmin",
+    "antes": "Era! E ninguém falou nada!",
+    "depois": "Era! Aline, tu viu? Ninguém falou nada pra ele.",
+    "voz": ""
+  },
+  {
+    "id": "C89",
+    "cena": "A vez do Bento na sala",
+    "quando": "Ao terminar o jogo na sala, antes de saber se ainda dá pra subir.",
+    "quem": "Yasmin",
+    "antes": "Agora eu quero um maior.",
+    "depois": "Agora eu quero um grandão, maior que essa sala!",
+    "voz": ""
+  },
+  {
+    "id": "C103",
+    "cena": "A vez do Bento na sala",
+    "quando": "Só se responder “Vou, sim” ao convite da Aline.",
+    "quem": "Yasmin",
+    "antes": "Vem de tênis.",
+    "depois": "Vem de tênis, tá?",
+    "voz": ""
+  },
+  {
+    "id": "C124",
+    "cena": "No pé da escada",
+    "quando": "Primeira chegada pra jogar no largo, com o chão riscado pela metade.",
+    "quem": "Yasmin",
+    "antes": "Risca aí, Samuca. Eu escrevo.",
+    "depois": "Vai riscando, Samuca, que eu tô escrevendo.",
+    "voz": "[baixo] sem levantar os olhos do papel."
+  },
+  {
+    "id": "C126",
+    "cena": "No pé da escada",
+    "quando": "Primeira chegada pra jogar no largo, com o chão riscado pela metade.",
+    "quem": "Samuel",
+    "antes": "Tô riscando desde que tu nasceu.",
+    "depois": "Tô riscando desde que tu nasceu, pô!",
+    "voz": "Esticar “desde” pra ver se ela acredita."
+  },
+  {
+    "id": "C128",
+    "cena": "No pé da escada",
+    "quando": "Primeira chegada pra jogar no largo, com o chão riscado pela metade.",
+    "quem": "Yasmin",
+    "antes": "Mentira. Tu só é mais alto.",
+    "depois": "Hahaha! Mentira. Tu só é mais alto.",
+    "voz": "[riso] no lugar de “Hahaha!”. Responder de perto."
+  },
+  {
+    "id": "C129",
+    "cena": "No pé da escada",
+    "quando": "Primeira chegada pra jogar no largo, com o chão riscado pela metade.",
+    "quem": "Aline",
+    "antes": "O [NOME_SAMUEL] mora aqui em cima. A mãe dele é a dona da birosca.",
+    "depois": "O [NOME_SAMUEL] mora aqui em cima. A mãe dele é a dona da birosca.",
+    "voz": ""
+  },
+  {
+    "id": "C132",
+    "cena": "No pé da escada",
+    "quando": "Samuel pede uma demonstração antes de começar.",
+    "quem": "Samuel",
+    "antes": "Esse que é o robô? Anda uns dois aí, pra eu ver.",
+    "depois": "Tu que é o robô? Anda uns dois aí pra eu ver.",
+    "voz": ""
+  },
+  {
+    "id": "C134",
+    "cena": "No pé da escada",
+    "quando": "Samuel pede uma demonstração antes de começar.",
+    "quem": "Yasmin",
+    "antes": "Tá escrito dois. Não tá escrito uns dois.",
+    "depois": "Uns dois, não. É dois, Samuca. Dois!",
+    "voz": "Marcar só o último “Dois!”."
+  },
+  {
+    "id": "C138",
+    "cena": "No pé da escada",
+    "quando": "A avó bate duas vezes na janela.",
+    "quem": "Yasmin",
+    "antes": "É a minha vó. Ela falou pra começar.",
+    "depois": "Minha vó mandou começar. Já vai, vó!",
+    "voz": "Chamar a avó de longe na segunda frase."
+  },
+  {
+    "id": "C154",
+    "cena": "No pé da escada",
+    "quando": "Se interromper a partida no largo.",
+    "quem": "Aline",
+    "antes": "Pode ir. Giz só sai com chuva.",
+    "depois": "Pode ir. Giz só sai com chuva.",
+    "voz": ""
+  },
+  {
+    "id": "C155",
+    "cena": "No pé da escada",
+    "quando": "Se interromper a partida no largo.",
+    "quem": "Samuel",
+    "antes": "E com bola.",
+    "depois": "Sai com bola também, pô! Quer ver?",
+    "voz": ""
+  },
+  {
+    "id": "C115",
+    "cena": "No pé da escada",
+    "quando": "Ao retomar a partida no largo.",
+    "quem": "Yasmin",
+    "antes": "Voltou! O giz ainda tá aí.",
+    "depois": "Aí, tu voltou! Ainda dá pra ver o xis, ó.",
+    "voz": ""
+  },
+  {
+    "id": "T169",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Primeira saída do xis no largo.",
+    "quem": "Yasmin",
+    "antes": "É só chegar na birosca. Tá tudo escrito.",
+    "depois": "É até a birosca. Dessa vez eu botei tudo.",
+    "voz": ""
+  },
+  {
+    "id": "T170",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Primeira saída do xis no largo.",
+    "quem": "Samuel",
+    "antes": "Atenção, largo! Vai sair o robô!",
+    "depois": "Atençããão! Lá vem o robô!",
+    "voz": "Sustentar o fim de “Atenção” e soltar o resto depressa."
+  },
+  {
+    "id": "T158",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Se apontar todos os varais e acabar no muro.",
+    "quem": "Yasmin",
+    "antes": "Pra onde tu foi?!",
+    "depois": "Ei, tu foi parar lá no muro!",
+    "voz": ""
+  },
+  {
+    "id": "T159",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Se apontar todos os varais e acabar no muro.",
+    "quem": "Yasmin",
+    "antes": "Aqui tem varal pra todo lado. Subida. Subida só tem uma.",
+    "depois": "Quanto varal… Vou botar subida, que só tem uma.",
+    "voz": "[baixo] em “Quanto varal…”."
+  },
+  {
+    "id": "T162",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Se perguntar “Qual varal?”.",
+    "quem": "Yasmin",
+    "antes": "Aquele! Não, pera. Tem três.",
+    "depois": "Aquele ali, ó! Não, pera… caraca, tem três!",
+    "voz": ""
+  },
+  {
+    "id": "T163",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Se perguntar “Qual varal?”.",
+    "quem": "Yasmin",
+    "antes": "Subida só tem uma. Vou botar subida.",
+    "depois": "Ah, vou botar subida. Só tem uma.",
+    "voz": ""
+  },
+  {
+    "id": "T173",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Primeira chegada à birosca, antes de entrar o cartão do tchau.",
+    "quem": "Samuel",
+    "antes": "Chegou! Tampinha número um!",
+    "depois": "Chegou, chegou! Tampinha um!",
+    "voz": ""
+  },
+  {
+    "id": "T174",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Primeira chegada à birosca, antes de entrar o cartão do tchau.",
+    "quem": "Yasmin",
+    "antes": "Pera. E minha vó ficou lá dando tchau pra parede?",
+    "depois": "Gente, a minha vó… Ela lá dando tchau e a gente nem aí!",
+    "voz": "Parar em “minha vó” quando repara na mão na janela."
+  },
+  {
+    "id": "T137",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Segunda saída, se acenar pro muro.",
+    "quem": "Yasmin",
+    "antes": "Pro muro? É pra minha vó!",
+    "depois": "Pro muro? Hahaha! É pra minha vó!",
+    "voz": "[riso] no lugar de “Hahaha!”, entre a pergunta e a resposta."
+  },
+  {
+    "id": "T140",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Segunda saída, se perguntar “Tchau pra quem?”.",
+    "quem": "Yasmin",
+    "antes": "Pra minha vó, ué! Quem mais tá na janela?",
+    "depois": "Pra minha vó! Ó ela lá na janela!",
+    "voz": ""
+  },
+  {
+    "id": "T177",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Segunda chegada à birosca, depois de acenar pra avó.",
+    "quem": "Yasmin",
+    "antes": "Agora sim.",
+    "depois": "Vó, tu viu? Esse foi pra senhora!",
+    "voz": "Virar pra janela e projetar “senhora”."
+  },
+  {
+    "id": "T178",
+    "cena": "Até a birosca, duas vezes",
+    "quando": "Segunda chegada à birosca, depois de acenar pra avó.",
+    "quem": "Samuel",
+    "antes": "Volta, volta! Quero ver de novo!",
+    "depois": "Mais uma, mais uma!",
+    "voz": ""
+  },
+  {
+    "id": "C189",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se já tiver o contato do Bento.",
+    "quem": "Yasmin",
+    "antes": "O Bento já deve tá na curva. Lá de cima dá pra chamar o Pingo.",
+    "depois": "O Bento já deve tá na curva. Vamos chamar o Pingo lá de cima?",
+    "voz": ""
+  },
+  {
+    "id": "C191",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se ainda não tiver o contato do Bento.",
+    "quem": "Yasmin",
+    "antes": "O Bento já deve tá na curva, com o cachorro. Lá de cima dá pra chamar o Pingo.",
+    "depois": "O Bento já deve tá na curva com o cachorro dele, o Pingo. Vamos chamar o Pingo lá de cima?",
+    "voz": ""
+  },
+  {
+    "id": "C192",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Nos dois casos, antes de decidir se sobe.",
+    "quem": "Aline",
+    "antes": "Subo junto. Só não corre na escada.",
+    "depois": "Subo junto. Só não corre na escada.",
+    "voz": ""
+  },
+  {
+    "id": "C194",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Nos dois casos, antes de decidir se sobe.",
+    "quem": "Samuel",
+    "antes": "Bora? É a minha laje.",
+    "depois": "Bora? É na minha laje!",
+    "voz": ""
+  },
+  {
+    "id": "C201",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se esperar embaixo. Os dois gritam dentro da narração.",
+    "quem": "Os dois",
+    "antes": "Pingo!",
+    "depois": "Pingo!",
+    "voz": "Chamado dos dois ao longe, já dentro da narração."
+  },
+  {
+    "id": "C239",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se subir, depois que a vista se abre.",
+    "quem": "Samuel",
+    "antes": "Tá vendo a pipa azul na antena? É minha. Era.",
+    "depois": "Tá vendo a azul, lá na antena? Eu que fiz! Aí agarrou…",
+    "voz": "[baixo] em “Aí agarrou…”, logo depois de se gabar."
+  },
+  {
+    "id": "C242",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se subir, depois que a vista se abre.",
+    "quem": "Yasmin",
+    "antes": "Onde é que tu trabalha?",
+    "depois": "Daqui dá pra ver onde tu trabalha?",
+    "voz": ""
+  },
+  {
+    "id": "C247",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se mostrar onde trabalha na rota Corporativo.",
+    "quem": "Samuel",
+    "antes": "A do helicóptero? Tu já andou?",
+    "depois": "A do helicóptero? Caraca, tu já andou nele?",
+    "voz": ""
+  },
+  {
+    "id": "C250",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Corporativo, depois de “Só de elevador. Para em todo andar.”",
+    "quem": "Yasmin",
+    "antes": "Então é ônibus.",
+    "depois": "Que nem ônibus!",
+    "voz": ""
+  },
+  {
+    "id": "C254",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se mostrar onde trabalha na rota Saúde.",
+    "quem": "Samuel",
+    "antes": "Vai de barco?",
+    "depois": "Tu vai de barco pra ilha todo dia?",
+    "voz": ""
+  },
+  {
+    "id": "C257",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Saúde, depois de “De ônibus, pela ponte.”",
+    "quem": "Samuel",
+    "antes": "Sem graça.",
+    "depois": "Pô… eu ia querer ir de barco.",
+    "voz": "[suspiro] depois de “Pô…”."
+  },
+  {
+    "id": "C259",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se mostrar onde trabalha na rota Startup.",
+    "quem": "Samuel",
+    "antes": "Não dá pra ver nada. Tem um prédio na frente.",
+    "depois": "Pô, sai da frente, prédio! Não dá pra ver nada!",
+    "voz": ""
+  },
+  {
+    "id": "C260",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se mostrar onde trabalha na rota Startup.",
+    "quem": "Yasmin",
+    "antes": "Melhor. De lá também ninguém te vê aqui.",
+    "depois": "Então dá pra tu se esconder aqui que de lá ninguém te vê.",
+    "voz": "[baixo] como quem divide um esconderijo."
+  },
+  {
+    "id": "C264",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Se escolher “Só olhar”, em qualquer rota.",
+    "quem": "Yasmin",
+    "antes": "Sumiu o Pão de Açúcar, recolhe a roupa. É assim que a vizinha faz.",
+    "depois": "Quando o Pão de Açúcar some, chove. Aí a vizinha sai correndo pra pegar a roupa!",
+    "voz": ""
+  },
+  {
+    "id": "C266",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "No fim da vista, quando Bento e Pingo aparecem na curva.",
+    "quem": "Yasmin",
+    "antes": "Olha eles! Pingo!",
+    "depois": "Ali, ó, os dois! Piiingo!",
+    "voz": "Segurar o “i” de Pingo pra alcançar a curva."
+  },
+  {
+    "id": "C280",
+    "cena": "A laje, entre a segunda e a terceira saída",
+    "quando": "Pingo late, mas quem olha pra cima é o Bento.",
+    "quem": "Samuel",
+    "antes": "Tu não, Bento!",
+    "depois": "Hahaha! Tu não, Bento!",
+    "voz": "[riso] no lugar de “Hahaha!”. Chamar o Bento lá embaixo."
+  },
+  {
+    "id": "T181",
+    "cena": "Pingo no caminho",
+    "quando": "Com ou sem a vista, depois que Pingo deita no meio do jogo.",
+    "quem": "Samuel",
+    "antes": "Ih, deitou! Vale!",
+    "depois": "Iiih, deitou bem no meio! Vale, hein, Yasmin!",
+    "voz": "Esticar o “Iiih” ao ver onde o cachorro deitou."
+  },
+  {
+    "id": "T182",
+    "cena": "Pingo no caminho",
+    "quando": "Com ou sem a vista, depois que Pingo deita no meio do jogo.",
+    "quem": "Yasmin",
+    "antes": "Não vale. Ele chegou depois!",
+    "depois": "Aaah, não vale, Samuca! Quando eu escrevi ele nem tava aqui!",
+    "voz": ""
+  },
+  {
+    "id": "T183",
+    "cena": "Pingo no caminho",
+    "quando": "Com ou sem a vista, depois que Pingo deita no meio do jogo.",
+    "quem": "Samuel",
+    "antes": "Ontem tinha uma moto bem aqui. Chão muda, ué.",
+    "depois": "E se fosse uma moto? Ontem tinha uma bem aí!",
+    "voz": ""
+  },
+  {
+    "id": "T184",
+    "cena": "Pingo no caminho",
+    "quando": "Com ou sem a vista, depois que Pingo deita no meio do jogo.",
+    "quem": "Bento",
+    "antes": "E dali ele não sai.",
+    "depois": "E dali ele não sai.",
+    "voz": ""
+  },
+  {
+    "id": "T187",
+    "cena": "Pingo no caminho",
+    "quando": "Terceira saída, quando o robô para antes do Pingo.",
+    "quem": "Yasmin",
+    "antes": "Robô não pisa em bicho.",
+    "depois": "Isso. No Pingo não pode pisar.",
+    "voz": "[baixo] perto do Pingo."
+  },
+  {
+    "id": "T188",
+    "cena": "Pingo no caminho",
+    "quando": "Terceira saída, quando o robô para antes do Pingo.",
+    "quem": "Yasmin",
+    "antes": "Tá. Se ele tá aí, desvia.",
+    "depois": "Vou botar assim. Se o Pingo tá aí, desvia.",
+    "voz": ""
+  },
+  {
+    "id": "T146",
+    "cena": "Pingo no caminho",
+    "quando": "Se der um passo pra trás e acabar pisando na amarelinha.",
+    "quem": "Yasmin",
+    "antes": "Pisou na amarelinha! Os pequenos vão me matar.",
+    "depois": "Ai, pisou na amarelinha! Os pequenos vão me matar.",
+    "voz": ""
+  },
+  {
+    "id": "T147",
+    "cena": "Pingo no caminho",
+    "quando": "Se der um passo pra trás e acabar pisando na amarelinha.",
+    "quem": "Aline",
+    "antes": "Desviou, ué.",
+    "depois": "Desviou, ué.",
+    "voz": ""
+  },
+  {
+    "id": "T148",
+    "cena": "Pingo no caminho",
+    "quando": "Se der um passo pra trás e acabar pisando na amarelinha.",
+    "quem": "Yasmin",
+    "antes": "É pra frente! Um pra frente, e só se ele tá deitado.",
+    "depois": "Pra frente, Aline! Um pra frente. E só se ele tiver deitado.",
+    "voz": ""
+  },
+  {
+    "id": "T151",
+    "cena": "Pingo no caminho",
+    "quando": "Se perguntar “Desviar por onde?”.",
+    "quem": "Yasmin",
+    "antes": "Pela frente. Anda um. Mas só se ele tá deitado.",
+    "depois": "Um pra frente. Mas só se ele tiver deitado.",
+    "voz": ""
+  },
+  {
+    "id": "T190",
+    "cena": "Pingo no caminho",
+    "quando": "Terceira chegada à birosca, depois de contornar o Pingo.",
+    "quem": "Yasmin",
+    "antes": "Deu a volta nele!",
+    "depois": "Viu, Samuca? Deu a volta no Pingo.",
+    "voz": ""
+  },
+  {
+    "id": "T191",
+    "cena": "Pingo no caminho",
+    "quando": "Terceira chegada à birosca, depois de contornar o Pingo.",
+    "quem": "Aline",
+    "antes": "E com outra pessoa?",
+    "depois": "E com outra pessoa?",
+    "voz": ""
+  },
+  {
+    "id": "T192",
+    "cena": "Pingo no caminho",
+    "quando": "Terceira chegada à birosca, depois de contornar o Pingo.",
+    "quem": "Bento",
+    "antes": "Segura a guia pra mim, {aline}. Deixa eu ir.",
+    "depois": "Segura a guia pra mim, {aline}. Deixa eu ir.",
+    "voz": ""
+  },
+  {
+    "id": "T195",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "Quarta saída, se Bento parar no primeiro cartão do largo que ficou sem emenda.",
+    "quem": "Yasmin",
+    "antes": "Com você funcionou!",
+    "depois": "Ah, não… Contigo foi!",
+    "voz": ""
+  },
+  {
+    "id": "T196",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "Quarta saída, se Bento parar no primeiro cartão do largo que ficou sem emenda.",
+    "quem": "Bento",
+    "antes": "Você já tinha visto. Eu tava chegando com o Pingo.",
+    "depois": "Você já tinha visto. Eu tava chegando com o Pingo.",
+    "voz": ""
+  },
+  {
+    "id": "T197",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "Quarta saída, se Bento parar no primeiro cartão do largo que ficou sem emenda.",
+    "quem": "Yasmin",
+    "antes": "Tu ajudou escondido, né?",
+    "depois": "Tu me ajudou escondido, né?",
+    "voz": "[baixo] só pra quem jogou primeiro."
+  },
+  {
+    "id": "T200",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "Quando Bento chega à birosca e chama o Pingo.",
+    "quem": "Bento",
+    "antes": "Birosca. Cheguei.",
+    "depois": "Birosca. Cheguei.",
+    "voz": ""
+  },
+  {
+    "id": "T201",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "Quando Bento chega à birosca e chama o Pingo.",
+    "quem": "Bento",
+    "antes": "Pingo, vem. Vem cá, rapaz.",
+    "depois": "Pingo, vem. Vem cá, rapaz.",
+    "voz": ""
+  },
+  {
+    "id": "T202",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "Quando Bento chega à birosca e chama o Pingo.",
+    "quem": "Yasmin",
+    "antes": "Vai de novo! Sem mexer em nada.",
+    "depois": "Vai de novo. Juro que não vou mexer em nada.",
+    "voz": ""
+  },
+  {
+    "id": "T204",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "Quinta saída, depois de chegar à birosca com o Pingo fora do caminho.",
+    "quem": "Samuel",
+    "antes": "Ih. Foi por outro caminho.",
+    "depois": "Ih, nem deu a volta! Foi reto.",
+    "voz": ""
+  },
+  {
+    "id": "T205",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "Quinta saída, depois de chegar à birosca com o Pingo fora do caminho.",
+    "quem": "Yasmin",
+    "antes": "E se ele deitar depois?",
+    "depois": "Hummm… E se ele deitar no meio do caminho?",
+    "voz": "Pensar no “Hummm” sem tirar os olhos do cachorro."
+  },
+  {
+    "id": "T206",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "Quinta saída, depois de chegar à birosca com o Pingo fora do caminho.",
+    "quem": "Aline",
+    "antes": "Aí é a versão cinco.",
+    "depois": "Aí é a versão cinco.",
+    "voz": ""
+  },
+  {
+    "id": "C157",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "No pé da escada, depois da última partida e antes do aceno da avó.",
+    "quem": "Samuel",
+    "antes": "Amanhã eu ponho uma moto no meio.",
+    "depois": "Amanhã eu boto uma moto no meio, quero ver!",
+    "voz": ""
+  },
+  {
+    "id": "C159",
+    "cena": "Bento com o Pingo deitado e de pé",
+    "quando": "No pé da escada, depois da última partida e antes do aceno da avó.",
+    "quem": "Yasmin",
+    "antes": "Põe. Eu escrevo a moto.",
+    "depois": "Bota! Eu escrevo a moto também.",
+    "voz": ""
+  },
+  {
+    "id": "T17",
+    "cena": "Mural do Pontes",
+    "quando": "Na volta ao Pontes. Bilhete escrito, sem fala.",
+    "quem": "Yasmin",
+    "antes": "O VARAL SUMIU!! A vizinha recolheu a roupa. Agora é pro lado da subida, que ninguém recolhe. Yasmin.",
+    "depois": "O VARAL SUMIU!! A vizinha recolheu a roupa. Agora é pro lado da subida, que ninguém recolhe. Yasmin.",
+    "voz": ""
+  },
+  {
+    "id": "L141",
+    "cena": "Passeio livre · Xô, Pombo!",
+    "quando": "No encontro opcional, antes de escolher se conta o placar.",
+    "quem": "Samuel",
+    "antes": "Ó o robô! Hoje tu tá de folga?",
+    "depois": "Olha quem tá aí! Hoje o robô não trabalha?",
+    "voz": ""
+  },
+  {
+    "id": "L145",
+    "cena": "Passeio livre · Xô, Pombo!",
+    "quando": "Se contar que o Pingo fez dez pontos no jogo do pombo.",
+    "quem": "Samuel",
+    "antes": "De pata? Vale isso?",
+    "depois": "Ahn? De pata? Vale jogar de pata?",
+    "voz": ""
+  },
+  {
+    "id": "L146",
+    "cena": "Passeio livre · Xô, Pombo!",
+    "quando": "Se contar que o Pingo fez dez pontos no jogo do pombo.",
+    "quem": "Yasmin",
+    "antes": "Vale. Ele só tem pata.",
+    "depois": "Vale, ué! Ele só tem pata.",
+    "voz": ""
+  },
+  {
+    "id": "L149",
+    "cena": "Passeio livre · Xô, Pombo!",
+    "quando": "Se o recorde de quem joga for menor que dez.",
+    "quem": "Samuel",
+    "antes": "E tu fez quanto?... Tu perdeu pro Pingo?",
+    "depois": "E tu fez quanto? Peraí… Hahaha! Tu perdeu pro Pingo?",
+    "voz": "[riso] no lugar de “Hahaha!”. A pergunta escapa no meio da risada."
+  },
+  {
+    "id": "L151",
+    "cena": "Passeio livre · Xô, Pombo!",
+    "quando": "Se o recorde de quem joga for dez ou mais.",
+    "quem": "Samuel",
+    "antes": "Vou contar pra ele. Ele quer revanche.",
+    "depois": "Ih, vou contar pra ele! Ele vai querer revanche.",
+    "voz": ""
+  }
+]

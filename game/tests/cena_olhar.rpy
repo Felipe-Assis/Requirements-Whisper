@@ -63,7 +63,7 @@ testsuite cena_olhar:
         keysym "K_ESCAPE"
         pause until not screen "cena_olhar"
         advance until "Ah, alguém colou o lembrete"
-        advance until "Você sente um misto"
+        advance until "É da recepção do Instituto"
         assert eval rw_co_estado()[1:] == rw_co_antes[1:]
 
     testcase saude_seguir_direto_nao_muda_nada:
@@ -76,7 +76,7 @@ testsuite cena_olhar:
         pause until not screen "cena_olhar"
         assert eval not cena_olhar_vistos and not cena_olhar_gestos
         assert eval rw_co_estado() == rw_co_antes
-        advance until "Você sente um misto"
+        advance until "É da recepção do Instituto"
 
     testcase saude_ver_sem_colar_emily_recoloca:
         $ chosen_job = "saude"

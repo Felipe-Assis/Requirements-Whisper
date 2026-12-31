@@ -1,10 +1,12 @@
 # Segunda ocasião presencial; não altera tratamento nem registra teste clínico.
+# A consulta acabou: as duas conversas são na recepção, e o consultório volta no fim.
 label im_saude_retorno_ivo:
     if not npc_retorno_disponivel("saude_npc_ivo"):
         return
-    show saude_npc_ivo retorno_neutral at sa_lugar(left_zoom)
+    $ cenario_exibir("saude_recepcao")
+    show saude_npc_ivo retorno_neutral at sa_balcao_perto(520)
     with dissolve
-    "{i}Você reencontra [NOME_SAUDE_NPC_IVO] no corredor. Ele está com outra camisa, mas o boné de time continua dobrado entre as mãos. A consulta já terminou; ele espera a condução.{/i}"
+    "{i}Você reencontra [NOME_SAUDE_NPC_IVO] na sala de espera. Ele está com outra camisa, mas o boné de time continua dobrado entre as mãos. A consulta já terminou; ele espera a condução.{/i}"
     saude_npc_ivo "Olha o pessoal do computador de volta! Só não me pede entrevista sobre o meu time, que tá difícil defender."
     show saude_npc_ivo retorno_positive
     "{i}Ele ri e aponta o caderno fechado no seu colo.{/i}"
@@ -31,13 +33,15 @@ label im_saude_retorno_ivo:
     hide saude_npc_ivo
     with dissolve
     call convivencia_trocar_contato("saude_npc_ivo")
+    $ im_mostrar_local({"poi": im_local})
     return
 
 
 label im_saude_retorno_celia:
     if not npc_retorno_disponivel("saude_npc_celia"):
         return
-    show saude_npc_celia retorno_neutral at sa_lugar(left_zoom)
+    $ cenario_exibir("saude_recepcao")
+    show saude_npc_celia retorno_neutral at sa_balcao_perto(520)
     with dissolve
     $ cam25_foco(0.3, 0.42, 1.10, t=0)
     $ cam25_foco(0.7, 0.42, 1.10, t=8.0)
@@ -68,4 +72,5 @@ label im_saude_retorno_celia:
     hide saude_npc_celia
     with dissolve
     call convivencia_trocar_contato("saude_npc_celia")
+    $ im_mostrar_local({"poi": im_local})
     return

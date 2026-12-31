@@ -18,7 +18,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
         $ favor_pose("helena", "caixa_neutral", 850, 0.66, 1180)
         with corte_de_plano
         $ cam25_foco(0.42, 0.35, z=1.08, t=2.6)
-        "{i}Na sala de estudo do campus, [NOME_FAVOR_HELENA], professora da sua optativa de Projeto e Sociedade, tenta guardar uma caixa de bases de papelão embaixo da mesa.{/i}"
+        "{i}Na sala de estudo do campus, você encontra [NOME_FAVOR_HELENA], professora de Projeto e Sociedade, sua optativa de verão. Ela tenta guardar uma caixa de bases de papelão embaixo da mesa.{/i}"
         "{i}Não cabe. Ela tenta mais uma vez, depois aceita que vai ter de sentar de lado.{/i}"
         favor_helena "Que bom que você passou! Eu disse que a atividade era pequena, né? Pois olha o tamanho da caixa que eu trouxe."
         call convivencia_trocar_contato("favor_helena")
