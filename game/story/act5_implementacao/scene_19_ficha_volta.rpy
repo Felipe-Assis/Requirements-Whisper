@@ -70,6 +70,7 @@ label saude_ficha_volta:
     else:
         doutora_2 "Depois do ca... do quê?"
         developer_test "Do café da manhã, doutora."
+    $ time_at_least(14, 59)
     show screen saude_ficha_quadro(saude_ficha_corte, "completa")
     show doutora_2 mesa positive
     if saude_pausa_nathalia:
