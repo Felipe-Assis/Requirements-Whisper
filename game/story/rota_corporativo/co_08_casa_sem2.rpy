@@ -51,53 +51,73 @@ label co_08_casa_sem2:
     show co_dev portrait at retrato_remoto
     with dissolve
     co_dev "(mensagem) Olha o que eu fiz kkk"
+    $ papo_guardar("co_dev", "chega:co_s2_moldura")
     "{i}É uma foto do comentário \"NAO MEXER - JT 2010\", agora dentro de uma moldura dourada desenhada. A plaquinha de baixo está em branco.{/i}"
+    $ conversa_entregar("co_dev", "co_s2_moldura:foto", "co_dev", __("📷 “NAO MEXER - JT 2010” numa moldura dourada. A plaquinha está em branco"), lida=True)
     co_dev "(mensagem) Já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]."
+    $ papo_guardar("co_dev", "co_s2_moldura:2")
 
     co_dev "(mensagem) Só a plaquinha ainda dá pra mudar. O que eu escrevo nela?"
+    $ papo_guardar("co_dev", "co_s2_moldura:3")
 
+    # Jorge responde no grupo: em particular, seria mais uma conversa que chega sozinha na semana.
     menu (tipo="conversa"):
         "O que vai na plaquinha do [NOME_CO_DEV]?"
 
         "“Patrimônio tombado”":
             $ co_placa_kaua = "tombado"
+            $ papo_responder("co_dev", "co_s2_moldura:eu", _("“Patrimônio tombado”"))
             $ add_friendship_point("co_dev", 1)
             co_dev "(mensagem) kkkkk exatamente. Só com RFC e escolta armada."
+            $ papo_guardar("co_dev", "co_s2_moldura:4")
 
         "“Era para trocar na semana seguinte”":
             $ co_placa_kaua = "semana"
+            $ papo_responder("co_dev", "co_s2_moldura:eu", _("“Era para trocar na semana seguinte”"))
             $ add_friendship_point("co_legado", 1)
-            co_dev "(mensagem) kkkk aposto que era isso mesmo. Vou mandar pro [NOME_CO_LEGADO] pra ver se eu acertei"
+            co_dev "(mensagem) kkkk aposto que era isso mesmo. Vou mandar no grupo pra ver se o [NOME_CO_LEGADO] confirma"
+            $ papo_guardar("co_dev", "co_s2_moldura:4")
+            $ conversa_entregar("grupo_corporativo", "co_s2_placa", "co_dev", __("📷 “NAO MEXER - JT 2010” numa moldura dourada. Na plaquinha: “Era para trocar na semana seguinte”"), lida=True)
             hide co_dev
+            $ advance_minutes(10)
             call mensagem_recebida_entrada("co_legado") from _feedback_co_08_casa_sem2_60
             show co_legado portrait at retrato_remoto
             with dissolve
-            "{i}Dez minutos depois, chega uma mensagem do [NOME_CO_LEGADO]. É longa.{/i}"
+            "{i}Dez minutos depois, [NOME_CO_LEGADO] responde no grupo da equipe. A mensagem é longa.{/i}"
             co_legado "(mensagem) Era sexta, 2010, onze da noite. O prazo do SLA estava contando o Carnaval como dia útil e a diretoria queria o relatório na segunda."
+            $ papo_guardar("grupo_corporativo", "co_s2_placa:2", "co_legado")
             co_legado "(mensagem) Escrevi os feriados à mão, testei com três chamados e deixei o aviso para ninguém estragar. Era para trocar na semana seguinte."
-            co_legado "(mensagem) A semana seguinte ainda não chegou. Diz para o [NOME_CO_DEV] que a moldura podia ser de madeira. Dourado é exagero."
+            $ papo_guardar("grupo_corporativo", "co_s2_placa:3", "co_legado")
+            co_legado "(mensagem) A semana seguinte ainda não chegou. E a moldura podia ser de madeira, [NOME_CO_DEV]. Dourado é exagero."
+            $ papo_guardar("grupo_corporativo", "co_s2_placa:4", "co_legado")
             hide co_legado
 
         "“Pergunte ao [NOME_CO_LEGADO] antes”":
             $ co_placa_kaua = "jorge"
+            $ papo_responder("co_dev", "co_s2_moldura:eu", _("“Pergunte ao Jorge antes”"))
             $ add_friendship_point("co_legado", 1)
             co_dev "(mensagem) boa, essa aí é até útil"
+            $ papo_guardar("co_dev", "co_s2_moldura:4")
+            $ conversa_entregar("grupo_corporativo", "co_s2_placa", "co_dev", __("📷 “NAO MEXER - JT 2010” numa moldura dourada. Na plaquinha: “Pergunte ao Jorge antes”"), lida=True)
             hide co_dev
             call mensagem_recebida_entrada("co_legado") from _co_08_placa_jorge
             show co_legado portrait at retrato_remoto
             with dissolve
-            co_legado "(mensagem) O [NOME_CO_DEV] me mandou a foto. Quer dizer que agora eu sou uma placa?"
+            co_legado "(mensagem no grupo da equipe) Vi a foto do [NOME_CO_DEV]. Quer dizer que agora eu sou uma placa?"
+            $ papo_guardar("grupo_corporativo", "co_s2_placa:2", "co_legado")
             co_legado "(mensagem) Pode deixar assim. Mas põe o ramal embaixo, que perguntar para a parede não adianta."
+            $ papo_guardar("grupo_corporativo", "co_s2_placa:3", "co_legado")
             hide co_legado
 
         "Não respondo hoje.":
             $ co_placa_kaua = "tombado"
             "{i}A foto arranca uma risada. Você deixa o celular na mesa. Logo depois, chega outra: ele escreveu “Patrimônio tombado” por conta própria.{/i}"
+            $ conversa_entregar("co_dev", "co_s2_moldura:4", "co_dev", __("📷 A mesma moldura. Na plaquinha: “Patrimônio tombado”"), lida=True)
 
     hide co_dev
     with dissolve
 
-    $ advance_minutes(15)
+    $ advance_minutes(5 if co_placa_kaua == "semana" else 15)
     "{i}Antes de dormir, você pega o celular de novo.{/i}"
     call momento_mudei_de_numero from _momento_numero_corporativo
     "Quem será que ainda está online?"

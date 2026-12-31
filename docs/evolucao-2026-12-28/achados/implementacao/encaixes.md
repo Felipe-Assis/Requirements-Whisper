@@ -112,7 +112,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] Votos da [página curta](../../para-aprovar-2.html): respondidos em 30/12, ver [votos](../../votos.md).
 - [ ] Letreiros prontos nos 17 lugares e os três estudos de letra (1I), só para ele ver. Entram na página da fonte.
 - [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
-- [ ] Vozes: gravação parada a pedido dele. Faltam p4 em parte, p5, p6, pj e refazer jo2, jo4 e tn4. Só retomar se ele pedir.
+- [ ] RF08A (3B, J05): são quatro pares de fronteira, 2/3, 4/5, 5/6 e 7/8, mais a recusa do 11. Autorizada a mudar `artefatos_vivos.rpy:20` e as falas da Emily (scene_12) e da Daiana (scene_19). Ao juntar, conferir que os três dizem o mesmo.
+- [ ] Vozes: autorizadas de novo em 31/12. Frentes `vozes-falas` e `vozes-tocador`. O Higgs usa cerca de 10 GB da placa e os testes, de 6 a 7: a gravação segura três das seis vagas enquanto roda (`grava.sh`) e começa pelas falas que nenhuma frente aberta muda (`falas-estaveis.json`). Antes de publicar, `test_voz_cena` compara o texto gravado com o da tela; só a fala que mudou é refeita. Yasmin e Samuel precisam de voz e da escuta do dono.
 - [ ] Página da rodada 11, que depende das vozes.
 
 ## Anotado em 30/12, 15:00
@@ -289,3 +290,12 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **J17, depois da junção:** traduzir 329 textos (`X:/dev-tmp/requirements-whisper/evolucao/3h/textos-novos.md`); README da arte ainda cita `ladeira_luz(passeio=True)`; `esbocos.md` sem entrada para a J17; `robo_pingo_sentado.webp` sem uso; quem entra às 19h em ponto e começa a missão no mesmo minuto passa da rua de noite para a luz dourada.
 - [ ] **Fim da onda 1, limpeza da narração antiga:** conferir com a lista do `brazilian-humanizer` (lida em 31/12, sem instalar). Casos já achados: "refletindo sobre os desafios e aprendizados do dia" (`scene_4_retorno_casa.rpy:69`), "destacando que todos colaboraram" (`scene_21_avaliacao_final.rpy:80`), "explorar não só o que o…" (`scene_9_retorno_casa_sem2.rpy:47`), "rapidamente" sem função (`scene_4:83`, `scene_5:32`), "ambientes dinâmicos" no portal e travessão em 28 textos de tela e narração. Não mexer nos que são de propósito: a etiqueta da mochila, o anúncio exagerado da feira e os requisitos vagos dos exercícios. Mudar o português antes da 2ª leva da tradução.
 - [ ] **Abertura (3F):** `scene_1_quarto_vaga_legado` só servia a partidas antigas; tirar junto com os testes de compatibilidade dispensados.
+- [ ] **"Jogo salvo" por cima do aviso de conquista** no mapa (31/12): com os miúdos.
+- [ ] **Regra das ilustrações:** nenhum `call` de label entre `cg_mostrar` e `cg_retirar`; `tools/test_cgs.py` confere o roteiro inteiro a cada junção.
+- [x] **Lote 2 na main em `74254d6c` (31/12, 9h42):** 2C e tempo livre da 3C.
+- [ ] **Lote 3, conflitos medidos com a main de 9h42:** 2B em `chat_screen.rpy`; 2E em `audio_voice_cues.json`; 3A em `emotes_cenas.json`, `st_16`, `st_17` e `st_18`; jogos-conversas nos três catálogos de som e emotes. Sons, J18, J19, 3B, 3D, fotos, miúdos e tradução entram sem conflito. A 2B repete a leitura cruzada do notebook (`evo_mensagens.rpy:223–263`) e a largura das fotos de grupo.
+- [ ] **Nina (J19):** conferir na junção as quatro roupas: vestido no concurso, folhagem no cineclube, uniforme no campeonato e andorinhas (`passeio_*`) no lugar de `alternativo_*`.
+- [ ] **Sons dos lugares:** `evo/sons` `b1e7b702` aprovada pela coordenação em 31/12, entra no lote 3. O dono ainda não ouviu: pôr as cinco prévias (`X:/dev-tmp/requirements-whisper/evolucao/sons-d99669/entrega/*.ogg`) no guia do fim da onda. O patch da J19 vai com a história.
+- [ ] **Saúde (3B), parecer do Astra em 31/12:** oito achados em correção (`relatorios/rev-3b-a.md`). Encaixe da 3D: Emily no epílogo usa o primeiro bilhete, a omissão e o resumo.
+- [ ] **Nina, roupa de passeio:** arte pronta em `evo/mapa-arte` `87421587`, aprovada pela coordenação em 31/12. A história (J19) liga nas cenas. As poses `alternativo_*` ficam no projeto porque rosto e sombra do passeio leem os registros delas.
+- [ ] **Suíte de percursos:** o favor do robô entrou no grupo K de `revisao_percursos`. Todo favor novo precisa entrar em `GRUPOS`.

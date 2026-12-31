@@ -162,6 +162,7 @@ label co_04_preparacao:
         "Anoto e sigo.":
             "{i}Você anota a rotina, o ano e o motivo no notebook e volta para os chamados.{/i}"
 
+    $ rw_app_apresentar("wiki_central", "corporativo", 2)
     call joice_cel_co_s2 from _jc_gancho_co_s2
 
     $ co_registrar("co_reg_legado")

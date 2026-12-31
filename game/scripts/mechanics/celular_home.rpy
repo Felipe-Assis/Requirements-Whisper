@@ -53,7 +53,7 @@ define CEL_AVISOS = {
     ("compasso", "reaberto"): _("Edson reabriu o 48213"),
     ("wiki", "novo"): _("A página das 72 horas está na wiki"),
     ("agenda", "reuniao"): _("Reunião na terça, às 10h"),
-    ("joguinhos", "novo"): _("Rafa mandou um jogo"),
+    ("joguinhos", "novo"): _("Tem jogo novo no celular"),
     ("copa", "novo"): _("O botão virou “Enviar pedido”"),
     ("copa", "sabado"): _("Sábado, às 14h e às 14h30"),
     ("copa", "horario"): _("Sábado passou para as 16h"),
@@ -146,6 +146,8 @@ init python:
 
     def cel_aviso_texto(app, aviso):
         texto = CEL_AVISOS.get((app, aviso))
+        if (app, aviso) == ("joguinhos", "novo") and jogo_mandado_por():
+            return __("{nome} mandou um jogo").format(nome=jogo_mandado_por())
         return __(texto) if texto else __("Tem novidade")
 
     def _cel_papo_avisos():
@@ -156,7 +158,7 @@ init python:
             if novas:
                 ultima = next(m for m in reversed(conversa_mensagens(cid)) if m["autor"] != "user")
                 saida.append({"app": "papo", "chave": ("papo", cid + ":" + ultima["id"]), "semana": ultima["semana"] or 1,
-                              "texto": "%s: %s" % (im_nome(cid), ultima["texto"]), "novo": False})
+                              "texto": "%s: %s" % (papo_nome(cid), ultima["texto"]), "novo": False})
         return saida
 
     def cel_avisos():

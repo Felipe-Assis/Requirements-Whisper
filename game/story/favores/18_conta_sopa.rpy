@@ -543,16 +543,21 @@ label favor_conta_sopa_chamar_joice:
         favor_guto "Se tiver mais alguém de fora em quem você confia, pode chamar, que cabe."
         "Escrever para Joice: ‘Corre aqui na cozinha, é urgente’":
             $ favor_escolher("conta_sopa", "convite_joice", "vago")
+            $ papo_responder("joice", "joice_conta_sopa:eu", _("Corre aqui na cozinha, é urgente"))
             call mensagem_recebida_entrada("joice") from _favor_conta_sopa_mensagem_vago
             show joice portrait at retrato_remoto
             joice "(mensagem) O que houve?? Alguém se machucou?"
+            $ papo_guardar("joice", "joice_conta_sopa:2")
             "{i}Você responde que não, que é a conta da sopa.{/i}"
+            $ papo_responder("joice", "joice_conta_sopa:eu2", _("Não! É a conta da sopa"))
             joice "(mensagem) Que susto! Tô entrando na aula agora. Depois vc me conta"
+            $ papo_guardar("joice", "joice_conta_sopa:3")
             hide joice
             favor_lia "Urgente é incêndio. Vamos nós três mesmo."
             return
         "Escrever para Joice que Guto quer ensaiar uma conversa difícil e precisa de alguém sincero":
             $ favor_escolher("conta_sopa", "convite_joice", "claro")
+            $ papo_responder("joice", "joice_conta_sopa:eu", _("O Guto quer ensaiar uma conversa difícil e precisa de alguém sincero. Vem?"))
         "Ficar só vocês três":
             $ favor_escolher("conta_sopa", "convite_joice", "nenhum")
             favor_guto "Nós três, então. Menos gente pra me ver gaguejar."
@@ -560,6 +565,7 @@ label favor_conta_sopa_chamar_joice:
     call mensagem_recebida_entrada("joice") from _favor_conta_sopa_mensagem
     show joice portrait at retrato_remoto
     joice "(mensagem) Sinceridade é comigo mesmo kkk Tô na padaria aqui da rua. Levo pão?"
+    $ papo_guardar("joice", "joice_conta_sopa:2")
     hide joice
     favor_guto "Diz que sim! Pão é sempre sim."
     favor_lia "O do armário é de ontem. Deixa ela trazer."

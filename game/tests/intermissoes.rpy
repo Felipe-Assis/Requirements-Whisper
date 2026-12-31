@@ -393,6 +393,8 @@ testsuite intermissoes:
         click id "im_lista"
         assert eval renpy.get_screen("im_mapa").scope["lista"] and persistent.im_mapa_lista
         click "Conversar com Kauã"
+        advance until screen "choice"
+        click "Barulhenta"
         advance until screen "im_interior"
         assert eval im_feitas["corporativo"][1]["acoes"] == [["baia", "conversar", "co_dev"]]
         # A preferência sobrevive à volta do interior.
