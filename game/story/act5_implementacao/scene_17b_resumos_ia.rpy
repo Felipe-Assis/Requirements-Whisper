@@ -193,7 +193,7 @@ label scene_17b_requisito:
     show screen leitura_papel(_("O pedido"), _("O sistema sugere um resumo."))
     with corte_com_gente
     menu (tipo="trabalho", questao="sa_ia_ok_requisito", coluna=LEITURA_OPCOES):
-        developer_coding "Escreve comigo. O que eu ponho aí pra conseguir testar?"
+        developer_coding "Escreve comigo. A doutora precisa conferir o resumo na anotação dela. O que eu ponho aí, que dê pra testar?"
         "Cada resumo avisa que pode ter erros.":
             $ decisao("sa_ia_ok_requisito", False)
             doutora_2 "(chamada) Que pode ter erro eu já sei. O que eu não sei é onde ele tá. Com esse aviso eu ia ler do mesmo jeito, cansada."
@@ -201,7 +201,7 @@ label scene_17b_requisito:
             $ decisao("sa_ia_ok_requisito", False)
             show developer_coding thinking at sa_lugar(right_zoom, 1590)
             developer_coding "95%% de quê? Se eu conto por frase, trocar uma vírgula pesa igual a trocar um remédio. E os outros cinco, quem confere?"
-        "Cada frase mostra de onde ela saiu." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Com o trecho ao lado, uma frase sem origem aparece marcada, e isso pode ser testado.")):
+        "Cada frase mostra de onde ela saiu." (ajuda=True, orientacao=_("A médica precisa conferir o resumo na anotação. Com o trecho ao lado, ela vê de onde veio cada frase. Uma frase sem origem aparece marcada, e isso pode ser testado.")):
             $ sa_ia_ok_requisito = True
             $ decisao("sa_ia_ok_requisito", True)
 
@@ -237,18 +237,18 @@ label sa_caso_catorze:
 
 label sa_caso_catorze.pergunta:
     menu (tipo="trabalho", questao="sa_ia_ok_hoje", coluna=LEITURA_OPCOES):
-        developer_ai "Faz de conta que ela troca de ferramenta agora. O que acontece com essas catorze?"
-        "Somem junto com a conta dela.":
-            if leitura_errar("somem"):
+        developer_ai "Faz de conta que ela trocou de ferramenta e apagou a conversa. Como a gente sabe se as catorze sumiram de lá também?"
+        "Pela ferramenta nova que ela usa.":
+            if leitura_errar("ferramenta"):
                 jump sa_caso_catorze.outra_vez
-            developer_ai "Quem garante? Daqui ninguém consegue ver o que ficou guardado lá."
+            developer_ai "A troca muda pra onde vai o próximo texto. E o que já foi?"
             jump sa_caso_catorze.pergunta
-        "Ficam no chat que ela usou." (ajuda=True, orientacao=_("Trocar de ferramenta vale para as próximas anotações. As catorze já enviadas continuam onde foram guardadas, e por isso a encarregada de dados precisa saber.")):
+        "Pela confirmação de quem guardou." (ajuda=True, orientacao=_("Trocar de ferramenta e limpar a tela não confirmam o que aconteceu com as cópias enviadas. Só quem guardou pode confirmar, e a encarregada de dados precisa saber do envio.")):
             $ leitura_certo()
-        "Voltam para dentro do prontuário.":
-            if leitura_errar("voltam"):
+        "Pela conversa, que sumiu da tela.":
+            if leitura_errar("tela"):
                 jump sa_caso_catorze.outra_vez
-            developer_ai "O prontuário nem mudou. O que saiu foi uma cópia."
+            developer_ai "Ela viu a conversa sumir da tela. E o que ficou guardado do outro lado, ela viu?"
             jump sa_caso_catorze.pergunta
     developer_ai "Por isso a encarregada de dados tem que saber hoje. Quem decide o próximo passo é ela."
     return

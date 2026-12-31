@@ -108,19 +108,19 @@ label scene_12_especificacao_requisitos:
     with dissolve
     menu (tipo="trabalho", questao="saude_d12_substancias", coluna=LEITURA_OPCOES):
         developer_ai "Peraí. E se o paciente usa uma substância que não tá no formulário? O que o texto manda fazer nesse caso?"
-        "Pôr essa numa linha chamada \"outra\".":
+        "Ele pede um campo \"outra\".":
             $ decisao("saude_d12_substancias", False)
             show developer_requirements mesa thinking
-            developer_ai "Gostei, bora usar! Agora me mostra onde tá escrito que vai ter essa linha, porque eu ainda não achei."
-        "Deixar essa substância de fora.":
+            developer_ai "Gostei, bora usar! Agora me mostra onde tá escrito que vai ter esse campo, porque eu ainda não achei."
+        "Ele manda deixar de fora.":
             $ decisao("saude_d12_substancias", False)
             show developer_requirements mesa thinking
             developer_ai "Isso não tá escrito, não. E a história dele ia ficar pela metade."
-        "Ele só manda seguir o formulário." (ajuda=True, orientacao=_("O texto manda seguir o formulário e não diz mais nada. Quando a substância não está nele, quem programa fica sem resposta.")):
+        "Ele manda ver o formulário." (ajuda=True, orientacao=_("O texto manda usar o formulário e não diz mais nada. Quando a substância não está nele, quem programa fica sem resposta.")):
             if decisao("saude_d12_substancias", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements mesa positive
-            developer_ai "Isso! Sem a lista, eu penso num formulário, e quem vai programar pensa em outro." id scene_12_especificacao_requisitos_09a3b7f8
+            developer_ai "Isso! Eu ia pôr um campo \"outra\". E se quem for programar só deixar marcar o que tá na lista?" id scene_12_especificacao_requisitos_09a3b7f8
 
     if not decisao_adequada("saude_d12_substancias"):
         call sa_caso_cerveja from _sa_caso_cerveja
@@ -192,26 +192,26 @@ label scene_12_especificacao_requisitos:
     show developer_requirements at sa_leitura_ouve
     show developer_quality mesa positive at sa_leitura_colega
     with corte_com_gente
-    developer_quality "Vocês já chegaram na parte do tempo de resposta? Posso inspecionar também?"
+    developer_quality "Já chegaram no tempo de resposta? Posso ver com vocês?"
     show developer_requirements mesa enthusiastic
     developer_requirements "Bem na hora! Puxa uma cadeira. Vê se tem alguma coisa aí que passou batido pra gente." id scene_12_especificacao_requisitos_8f0d9c7d
     show developer_quality mesa serious
     developer_quality "Deixa eu dar uma olhada! Se tiver algum requisito estranho ou fora do padrão, ainda dá tempo de tirar antes de dar trabalho pra equipe." id scene_12_especificacao_requisitos_91f141e1
 
-    show screen leitura_papel(_("DR01 · 4 de 4"), _("Cadastro e prontuário em menos de 2 segundos, em 95% dos pedidos, com até 100 pessoas usando."))
+    show screen leitura_papel(_("DR01 · 4 de 4"), _("Cadastro e prontuário devem abrir em menos de 2 segundos em pelo menos 95% dos pedidos, com até 100 pessoas ao mesmo tempo."))
     with dissolve
     menu (tipo="trabalho", questao="saude_d12_desempenho", coluna=LEITURA_OPCOES):
         developer_quality "Faz de conta que pra mim deu 1,4 segundo. Pra [NOME_DEVELOPER_REQUIREMENTS], 2,6. O que esse texto deixou a gente escolher na hora de medir?"
-        "Qual é o limite de tempo das telas.":
+        "Quanto tempo a tela pode levar.":
             $ decisao("saude_d12_desempenho", False)
             show developer_requirements mesa thinking
             developer_quality "O limite tá escrito, né? 2 segundos, nas duas telas."
-        "O que cada pessoa está fazendo nele." (ajuda=True, orientacao=_("O limite, a porcentagem e o número de pessoas estão escritos. Falta o que essas pessoas fazem durante a medição, e isso muda o resultado.")):
+        "O que cada pessoa faz no sistema." (ajuda=True, orientacao=_("O tempo, a porcentagem e o máximo de pessoas estão escritos. Falta o que essas pessoas fazem durante a medição, e isso muda o resultado.")):
             if decisao("saude_d12_desempenho", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements mesa positive
             developer_quality "Isso! Eu meço de um jeito, ela mede de outro, e não dá pra comparar." id scene_12_especificacao_requisitos_5fbfa0ba
-        "Quantas pessoas usam ao mesmo tempo.":
+        "Qual o máximo de pessoas juntas.":
             $ decisao("saude_d12_desempenho", False)
             show developer_requirements mesa thinking
             developer_quality "Esse número também tá no papel: até 100."
@@ -314,18 +314,18 @@ label sa_caso_had:
 
 label sa_caso_had.pergunta:
     menu (tipo="trabalho", questao="saude_d12_had", coluna=LEITURA_OPCOES):
-        developer_test "Uma conta o branco como zero. A outra só soma depois de tudo respondido. O que aparece em cada tela?"
-        "As duas esperam a resposta.":
-            if leitura_errar("esperam"):
+        developer_test "Na tela A, o branco vale zero. Na B, só sai a soma com tudo respondido. O que aparece em cada uma?"
+        "A tela A espera, a B mostra 3.":
+            if leitura_errar("trocadas"):
                 jump sa_caso_had.outra_vez
-            developer_test "Só uma espera. Na outra o branco virou zero, e a soma já saiu."
+            developer_test "Aí você trocou as telas. É a A que põe zero no branco, então a soma dela já saiu."
             jump sa_caso_had.pergunta
-        "As duas mostram 3 pontos.":
+        "A tela A mostra 3, a B também.":
             if leitura_errar("mostram"):
                 jump sa_caso_had.outra_vez
-            developer_test "Uma mostra, porque o branco virou zero. E a que ainda tá esperando?"
+            developer_test "Na A, sim, porque o branco virou zero. E a B, que ainda tá esperando uma resposta?"
             jump sa_caso_had.pergunta
-        "Uma mostra 3, a outra espera." (ajuda=True, orientacao=_("A regra do branco muda o resultado. Quem conta zero soma 2, 0 e 1. Quem espera todas as respostas ainda não mostra nada.")):
+        "A tela A mostra 3, a B espera." (ajuda=True, orientacao=_("A regra do branco muda o resultado. A tela A soma 2, 0 e 1. A tela B espera todas as respostas e ainda não mostra nada.")):
             $ leitura_certo()
     developer_test "Mesma ficha, dois resultados. E qual eu aprovo? Do jeito que tá escrito, as duas passam."
     hide developer_test
@@ -336,7 +336,7 @@ label sa_caso_had.pergunta:
 
 label sa_caso_had.outra_vez:
     if leitura_dica():
-        developer_test "Faz uma tela de cada vez. Na primeira, põe zero no lugar do branco e soma."
+        developer_test "Faz uma tela de cada vez. Na A, põe zero no lugar do branco e soma."
     else:
         call leitura_lembrar from _sa_caso_had_lembrar
     jump sa_caso_had.pergunta
@@ -374,13 +374,13 @@ label sa_caso_cerveja.outra_vez:
 
 label sa_caso_faixas:
     $ leitura_enganos = []
-    show screen leitura_papel(_("RF08A · testado com 2, 3, 7 e 8"), _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"))
+    show screen leitura_papel(_("RF08A · plano para 2, 3, 7 e 8"), _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"))
     with dissolve
 
 label sa_caso_faixas.pergunta:
     menu (tipo="trabalho", questao="saude_d12_fagerstrom", coluna=LEITURA_OPCOES):
-        developer_test "Com esses quatro testes, qual engano passa sem ninguém ver?"
-        "O 5 aparecer como elevada." (ajuda=True, orientacao=_("Um engano só aparece quando o número errado está entre os testes. O 2, o 3, o 7 e o 8 já estão na lista. O 5 ainda não foi conferido.")):
+        developer_test "O plano é testar esses quatro números. Se só um resultado sair errado, qual erro passa batido?"
+        "O 5 aparecer como elevada." (ajuda=True, orientacao=_("Confira quais pontuações estão no plano. Se só o 5 sair errado, nenhum desses quatro testes acusa.")):
             $ leitura_certo()
         "O 3 aparecer como muito baixa.":
             if leitura_errar("tres"):
@@ -390,14 +390,14 @@ label sa_caso_faixas.pergunta:
         "O 8 aparecer como elevada.":
             if leitura_errar("oito"):
                 jump sa_caso_faixas.outra_vez
-            developer_test "O 8 a gente testa. Ia dar vermelho."
+            developer_test "O 8 tá no plano. Ia dar vermelho."
             jump sa_caso_faixas.pergunta
-    developer_test "E o 5? É o único número nessa faixa. Ele marca o começo e o fim dela, e a gente nem testou esse valor."
+    developer_test "E o 5? Ele fica sozinho nessa faixa. É o começo e o fim dela, e ficou de fora do plano. Vou pôr ele também."
     return
 
 label sa_caso_faixas.outra_vez:
     if leitura_dica():
-        developer_test "Risca da tabela os números que a gente testa. Quem sobrou?"
+        developer_test "Risca da tabela os quatro números do plano. Quem sobrou?"
     else:
         call leitura_lembrar from _sa_caso_faixas_lembrar
     jump sa_caso_faixas.pergunta
@@ -409,20 +409,20 @@ label sa_caso_medicao:
 
 label sa_caso_medicao.pergunta:
     menu (tipo="trabalho", questao="saude_d12_desempenho", coluna=LEITURA_OPCOES):
-        developer_quality "O requisito pede 95%% em menos de 2 segundos, com 100 pessoas. Aqui deu 1 segundo em cada tentativa. Dá pra aprovar?"
+        developer_quality "São 95%% em menos de 2 segundos, e eu quero conferir no limite, com cem pessoas juntas. Aqui deu 1 segundo toda vez. Dá pra aprovar?"
         "Aprovado: as 100 ficaram no prazo.":
             if leitura_errar("aprovado"):
                 jump sa_caso_medicao.outra_vez
-            developer_quality "As cem vezes, sim. Só que era uma pessoa, uma vez atrás da outra. O texto fala de cem pessoas juntas."
+            developer_quality "As cem vezes, sim. Só que era uma pessoa, uma vez atrás da outra. No limite são cem pessoas juntas."
             jump sa_caso_medicao.pergunta
         "Reprovado: passou dos 95%% pedidos.":
             if leitura_errar("reprovado"):
                 jump sa_caso_medicao.outra_vez
             developer_quality "Passar de 95%% é bom! Esse é o mínimo."
             jump sa_caso_medicao.pergunta
-        "Em aberto: havia uma pessoa usando." (ajuda=True, orientacao=_("O requisito fala de até 100 pessoas usando ao mesmo tempo. A medição teve uma pessoa só, então ainda não responde se ele foi cumprido.")):
+        "Em aberto: havia uma pessoa usando." (ajuda=True, orientacao=_("O requisito vale até 100 pessoas ao mesmo tempo. A medição teve uma pessoa só, então ainda não mostra o que acontece no limite.")):
             $ leitura_certo()
-    developer_quality "Pois é, mediram o sistema vazio. E se entrarem cem de uma vez? Vamos combinar o que cada uma faz e qual ferramenta a gente usa pra medir."
+    developer_quality "Pois é, uma pessoa só. E se entrarem cem de uma vez? Vamos combinar o que cada uma faz e qual ferramenta a gente usa pra medir."
     return
 
 label sa_caso_medicao.outra_vez:
