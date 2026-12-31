@@ -304,6 +304,7 @@ label .feedback_plano:
     $ cam25_foco(0.35, 0.5, 1.16, t=7.0)
     "{i}Na disciplina, gerência de projeto era um capítulo de cronogramas. Na GranaGo, foi dizer não para medalhas, com motivo, e escolher um número que mostre se a vida da Bia melhorou.{/i}"
     $ cam25_sai()
+    call recado_chegando from _recado_st_s5
     "{i}O celular está ao lado do teclado. Talvez valha conversar com alguém antes de dormir.{/i}"
 
     call screen contacts_screen

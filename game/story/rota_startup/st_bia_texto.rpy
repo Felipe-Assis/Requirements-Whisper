@@ -58,12 +58,12 @@ init python:
 
     def st_bia_entregar(*linhas):
         """Guarda a troca na conversa da Bia, a mesma que o celular e o notebook abrem."""
-        n = sum(m["id"].startswith("st_bia_caso") for m in conversa_mensagens("st_estudante"))
-        for i, (autor, texto) in enumerate(linhas):
-            conversa_entregar("st_estudante", "st_bia_caso_%d" % (n + i), autor, texto, lida=True)
+        n = len(st_bia_mensagens())
+        for i, (autor, texto) in enumerate(linhas, n):
+            conversa_entregar("st_estudante", "st_bia_caso:%d" % i if i else "chega:st_bia_caso", autor, texto, lida=True)
 
     def st_bia_mensagens():
-        return [m for m in conversa_mensagens("st_estudante") if m["id"].startswith("st_bia_caso")]
+        return [m for m in conversa_mensagens("st_estudante") if m["id"].replace("chega:", "").startswith("st_bia_caso")]
 
     def st_bia_documentos():
         r = store.st_bia_revisao

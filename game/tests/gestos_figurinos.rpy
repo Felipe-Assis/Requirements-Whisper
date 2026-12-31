@@ -248,7 +248,8 @@ testsuite gestos_figurinos:
         advance until eval renpy.showing((rw_gf_caso["id"], "retorno_thinking"))
         pause 0.3
         screenshot rw_insp.cap("gestos_" + rw_gf_caso["id"] + "_thinking", maior)
-        if eval indice == 3:
+        # O Edson também: a resposta dele vem depois da escolha.
+        if eval indice in (3, 18):
             advance until screen "choice"
             click expression renpy.get_screen("choice").scope["items"][0].caption
         advance until eval renpy.showing((rw_gf_caso["id"], "retorno_positive"))

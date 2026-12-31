@@ -166,7 +166,7 @@ screen inventory_button():
             # Sempre o contorno da fechada: o da aberta é outro e, na borda, o foco entrava e saía sem parar.
             focus_mask "item mochila_idle"
         # O mesmo resumo escrito aparece no hover e no foco por teclado.
-        $ dica_mochila = GetTooltip()
+        $ dica_mochila = GetTooltip("inventory_button")
         if dica_mochila:
             frame:
                 background Solid("#0f1a22ee")

@@ -351,6 +351,8 @@ testsuite evo_corporativo:
             click id "choice_opcao_0"
             advance until screen "av_documento_tela"
             assert eval co_anexo_situacao(co_anexo) == "falhou"
+            # Daqui em diante, a falha que acabou de aparecer também não pode sumir.
+            $ rw_anexo = copy.deepcopy(co_anexo)
             click id "av_documento_voltar"
         elif eval caso[0] == "seguir":
             advance until screen "choice"
@@ -382,7 +384,7 @@ testsuite evo_corporativo:
         advance until "o registro fechou às 4h15"
         assert eval rw_apps_eventos["implantacao_compasso"] == 8
         assert eval rw_antes == (co_farol_patch, co_farol_revisao, co_farol_testes, co_farol_evidencias, co_farol_registros, projeto_avaliar("corporativo"), co_score)
-        assert eval co_anexo == rw_anexo or caso[0] == "rodar"
+        assert eval co_anexo == rw_anexo
 
     testcase anexo_perde_validade_e_continua_legivel:
         $ co_anexo_pedido = "dois"

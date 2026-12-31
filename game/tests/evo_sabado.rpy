@@ -27,11 +27,11 @@ testsuite evo_sabado:
         click id "st_sabado_casa"
         advance until screen "choice"
         assert eval not favores_aceitos
-        assert eval [m["id"] for m in conversa_mensagens("npc_roommate") if m["foto"]] == ["st_sabado_guto", "st_sabado_danilo"]
+        assert eval [m["id"] for m in conversa_mensagens("npc_roommate") if m["foto"]] == ["chega:st_sabado", "st_sabado:danilo"]
         # A transcrição está à vista, e o som existe de verdade.
         assert eval all(renpy.loadable(m["audio"]) and "(áudio)" in m["texto"] for m in conversa_mensagens("npc_roommate") if m["audio"])
         $ rw_novas = conversa_nao_lidas("npc_roommate")
-        assert eval rw_novas == 4
+        assert eval rw_novas == 4 and recados_da_semana() == [("npc_roommate", "chega:st_sabado")]
         if eval aceita:
             click "Abrir a foto."
             pause until screen "st_sabado_papo"
@@ -65,6 +65,17 @@ testsuite evo_sabado:
         $ renpy.unlink_save("rw_j03_copa")
         assert eval ("copa" in rw_apps("celular", "startup", 5)) == aceita
         assert eval (_favor_etapa_regra(favor_alvo("copa_aterro:conferir"), 5) is None) == aceita
+
+    # A semana comporta três conversas. Sem lugar, a foto não chega e o domingo conta do mesmo jeito.
+    testcase semana_cheia_sem_foto:
+        python hide:
+            for cid in ("joice", "st_estudante", "st_ceo"):
+                conversa_entregar(cid, "chega:rw_cheia", cid, "Oi")
+        run Jump("rw_sabado_entrada")
+        advance until screen "st_sabado_escolher"
+        click id "st_sabado_casa"
+        advance until "Você é do quarto do lado do Rafa"
+        assert eval not conversa_mensagens("npc_roommate")
 
     # Quem vai vive a cena inteira do favor; só o outro lado volta para contar.
     testcase no_aterro_o_guto_conta:

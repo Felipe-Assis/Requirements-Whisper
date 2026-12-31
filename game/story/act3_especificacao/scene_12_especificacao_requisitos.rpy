@@ -235,6 +235,7 @@ label scene_12_especificacao_requisitos:
     call mensagem_recebida_entrada("developer_ai") from _feedback_scene_12_especificacao_requisitos_223
     show developer_ai portrait at retrato_remoto
     developer_ai "(mensagem no grupo) Curti a revisão! Um dia ainda automatizo parte desse checklist com IA, podem esperar 😅" id scene_12_especificacao_requisitos_01edfd10
+    $ papo_guardar("grupo_saude", "sa_s3_checklist", "developer_ai")
     hide developer_ai
     $ advance_minutes(10)
 
@@ -242,6 +243,7 @@ label scene_12_especificacao_requisitos:
     call mensagem_recebida_entrada("doutora_2") from _feedback_scene_12_especificacao_requisitos_230
     show doutora_2 portrait at retrato_remoto
     doutora_2 "(mensagem pelo app) Oi, [player_name]! Lembrei de uma coisa. Quando um paciente falta ao retorno, a gente só percebe semanas depois. Queria ser avisada no mesmo dia, para tentar remarcar antes que ele desista do tratamento."
+    $ papo_guardar("doutora_2", "chega:sa_s3_retorno")
     hide doutora_2
     show developer_requirements mesa thinking at sa_lugar(left_zoom)
     developer_requirements "Pedido novo, e chegou na hora certa! Quer escrever esse? Um requisito e um critério de aceitação, usando o checklist."

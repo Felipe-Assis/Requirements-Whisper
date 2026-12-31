@@ -59,7 +59,7 @@ testsuite evo_apps:
             assert "copa" not in rw_apps_lugares("corporativo", 8)
             assert rw_app_apresentar("primeiro_favor", "corporativo", 2)
             assert rw_app_apresentar("portal_aluno", "corporativo", 7)
-            assert rw_app_apresentar("convite_rafa", "corporativo", 3)
+            assert rw_app_apresentar("primeiro_jogo", "corporativo", 3)
             celular = rw_apps("celular", "corporativo", 8)
             notebook = rw_apps("notebook", "corporativo", 8)
             assert celular["wiki"] == "ler" and celular["contas"] == "lancar"

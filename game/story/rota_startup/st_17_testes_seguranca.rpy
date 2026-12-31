@@ -142,6 +142,7 @@ label st_17_testes_seguranca:
     show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Oi! Uma amiga da república perguntou e eu fiquei sem saber. Se eu apagar minha conta, meus gastos somem mesmo?"
+    $ papo_guardar("st_estudante", "chega:st_s7_conta")
     hide st_estudante
     with dissolve
 
@@ -180,11 +181,13 @@ label st_17_testes_seguranca:
                 st_techlead "Isso. E vira uma tela de verdade: Configurações, Minha conta, Excluir conta. Com o prazo escrito lá."
 
     "{i}Você responde à Bia: a conta e os gastos são apagados em até 15 dias, qualquer autorização de banco é cancelada junto, e o app vai mostrar isso antes de ela confirmar.{/i}"
+    $ papo_responder("st_estudante", "st_s7_conta:eu", _("Somem, sim. A conta e os gastos são apagados em até 15 dias, e qualquer autorização de banco é cancelada junto. O app vai mostrar isso antes de você confirmar"))
 
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_17_testes_seguranca_170
     show st_estudante portrait at retrato_remoto
     with dissolve
     st_estudante "(mensagem) Égua, que bom. Então apaga de verdade. Posso falar pras meninas sem medo."
+    $ papo_guardar("st_estudante", "st_s7_conta:2")
     call st_aviso_bia from _st17_aviso_bia
     hide st_estudante
     with dissolve
@@ -249,13 +252,18 @@ label st_17_testes_seguranca:
             $ set_time(20, 0)
             $ energia_gastar(2, _("ficou até tarde sozinho"))
             $ im_hora_extra_somar(60)
-            "{i}Às 20h, o bug continua lá. O celular vibra.{/i}"
-            call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233
-            show st_qualidade portrait at retrato_remoto
-            with dissolve
-            st_qualidade "(mensagem) Ainda aí? Pode pedir ajuda cedo, tá? Isso também é técnica. Amanhã às 9h a gente reproduz junto."
-            hide st_qualidade
-            with dissolve
+            # Se os lugares da semana já têm dono, Lorena deixa um papel em vez de escrever.
+            if not recados_cabe():
+                "{i}Às 20h, o bug continua lá. Debaixo da sua caneca tem um post-it da Lorena: “Pode pedir ajuda cedo, tá? Isso também é técnica. Amanhã às 9h a gente reproduz junto”.{/i}"
+            else:
+                "{i}Às 20h, o bug continua lá. O celular vibra.{/i}"
+                call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233
+                show st_qualidade portrait at retrato_remoto
+                with dissolve
+                st_qualidade "(mensagem) Ainda aí? Pode pedir ajuda cedo, tá? Isso também é técnica. Amanhã às 9h a gente reproduz junto."
+                $ papo_guardar("st_qualidade", "chega:st_s7_ainda")
+                hide st_qualidade
+                with dissolve
             "{i}Você fecha o notebook e pega a mochila. O bug fica para amanhã, agora com companhia.{/i}"
             $ st_bug_adiado = True
 
@@ -290,6 +298,7 @@ label st_17_testes_seguranca:
 
     "{i}Em casa, você pensa na pergunta da Bia. Uma frase curta, de quem só quer ter certeza.{/i}"
     "{i}Na faculdade, LGPD era um capítulo de prova. Hoje foi uma estudante perguntando se os gastos dela somem de verdade.{/i}"
+    call recado_chegando from _recado_st_s7
     "{i}Ainda tem gente online. Talvez valha conversar com alguém antes de dormir.{/i}"
 
     call screen contacts_screen

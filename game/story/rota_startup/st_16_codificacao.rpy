@@ -363,6 +363,7 @@ label st_16_codificacao:
     call st_rafa_cozinha from _st16_rafa_cozinha
     scene bg quarto_noite
     with dissolve
+    call recado_chegando from _recado_st_s6
     "{i}Ainda tem gente online. Talvez valha mandar uma mensagem para alguém.{/i}"
 
     call screen contacts_screen

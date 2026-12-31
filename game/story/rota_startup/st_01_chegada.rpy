@@ -178,6 +178,7 @@ label st_01_chegada:
     show st_mobile neutral at planos_posicao(right_zoom)
     st_mobile "Já te mandei o convite do repositório. E instala o beta no seu celular, que o melhor teste é usar no dia a dia."
     "{i}Você aceita o convite, baixa o beta e lança seu primeiro gasto no GranaGo: o café da padaria, R$ 5.{/i}"
+    $ rw_app_apresentar("chegada_startup", "startup", 1)
     "{i}Aparece na lista. O total marca R$ 5,00. Por enquanto, tudo certo.{/i}"
     st_mentora "Lança tudo que você gastar essa semana. E se acontecer alguma coisa estranha, anota a hora, o lugar e o que você fez. Isso ajuda demais."
     st_mentora "Na quarta tem reunião com todo mundo. Até lá, mexe no app e lê as avaliações com a Lorena."

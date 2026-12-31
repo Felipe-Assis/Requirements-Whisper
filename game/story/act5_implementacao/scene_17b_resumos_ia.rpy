@@ -87,7 +87,9 @@ label scene_17b_resumos_ia:
     show doutora_2 portrait at retrato_remoto
     with dissolve
     doutora_2 "(mensagem) Falei com a encarregada. O Instituto vai avaliar se precisa avisar também a ANPD, que cuida da proteção de dados. Com os catorze pacientes, ela e eu vamos conversar."
+    $ papo_guardar("doutora_2", "chega:sa_s6_encarregada")
     doutora_2 "(mensagem) Hoje eu escrevo os resumos à mão, e saio mais tarde. Obrigada por não terem brigado comigo 🙂"
+    $ papo_guardar("doutora_2", "sa_s6_encarregada:2")
     hide doutora_2
     hide developer_ai
     hide developer_coding
