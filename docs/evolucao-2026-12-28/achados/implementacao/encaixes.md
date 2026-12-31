@@ -267,3 +267,12 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - **2C, Startup:** faltam a vaga do apoio na semana 7, a resposta adiada, o remetente de Joguinhos e a semana em `temas_restantes`.
 - **3G:** a frase da sandália vale nos dois passeios (`a5e9c6d6`). Falta traduzir.
 - **Ladeira, giz no chão do largo:** a 3H-arte desenha `giz_metade` (chegada) e `giz_inteiro` (fim, com xis e amarelinha), dia e luz dourada. As frases ficam. `evo_lugar_titulo` passa a aceitar só "ladeira" fora do mapa.
+
+- **Escolhas de resposta no tempo livre** (voto de 31/12, item 7): 3A na Startup (9 momentos em 15 mil palavras) e 3C no Corporativo (2 em 16 mil). Toda cena opcional ganha ao menos uma escolha com reação própria, sem aumentar o texto. Depois do J05; em arquivo que esteja com outra frente, espera a junção dela.
+- **Roupa nova da Nina e uniformes:** J19 arte entrega, J19 história usa; o sprite entra na lista de figurinos e no guia visual.
+- **Encaixe 2, duas observações:** `im_saude_retorno_ivo` (`intermissoes/saude/retornos_pessoas.rpy`) fala em corredor com fundo de consultório, para a 3B; `hud_avisos` (`hud_faixa.rpy`) cobre Valéria em `co_05_entrevista.rpy` perto da linha 82 durante o avanço rápido, conferir no ritmo normal no fim da onda. Traduzir a frase nova de `convivencia_rayane_orla`.
+- **2C, recado de Nathalia:** a cena e o Papo dizem "bem mais rápido"; a imagem do ponto de parada (`mapa_screen.rpy`) diz "rapidinho". Igualar ao da cena na passada final de textos.
+- **2C, foto larga no balão do grupo:** pedida à 2B em 31/12.
+- **H14, respostas extras da TIA NEIDE:** `jogos_conversas` não é gravado por ninguém; a 3C liga depois da junção da 2C (conversa com Ingrid ou Jorge sobre o jogo do pombo).
+- **3D, resumo final:** checar `co_bastao_faltou()` antes de ler o primeiro ID (devolve `None` sem bilhete).
+- **J05, receita para 3B e 3C** (parecer do Astra, 31/12): acordo e dados na tela bastam para decidir; três respostas paralelas, e a certa não é a soma das outras nem a única que repete a regra; posição à mão; resposta própria a cada engano, sem ditar a certa; o caso muda a evidência e pode ser errado; no erro repetido, apontar o dado a olhar. O acerto do caso não chama `decisao(..., True)` na Saúde nem `co_acerto` no Corporativo: mudaria elogio, ponto e conquista.
