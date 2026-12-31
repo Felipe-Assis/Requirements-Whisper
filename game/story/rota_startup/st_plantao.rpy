@@ -211,6 +211,7 @@ label st_plantao_noite:
 label st_plantao_quinta:
     if not st_plantao or st_plantao["decisao"] != "corrigir":
         return
+    $ cena_dia("quinta")
     $ set_time(9, 0)
     scene bg startup_coworking_chegada
     show st_qualidade neutral at st_lugar("entre")

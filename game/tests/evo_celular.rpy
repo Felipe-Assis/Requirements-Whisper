@@ -625,7 +625,7 @@ testsuite evo_celular:
         click id "tutorial_proximo"
         pause until screen "inventory_screen"
         click id "tutorial_proximo"
-        pause until screen "contacts_screen"
+        pause until screen "celular_inicio"
         click id "tutorial_pular"
         pause until "Você decide conversar"
         advance until screen "chat_with_backend"
@@ -1020,6 +1020,31 @@ testsuite evo_celular:
         click id ("nota_1" if rota == "saude" else "nota_0")
         pause until id "nota_corpo"
         screenshot rw_insp.cap("nota_aberta_" + rota, maior)
+        click id "celular_voltar"
+        pause until id "nota_0"
+        click id "celular_voltar"
+        pause until screen "celular_inicio"
+        click id "celular_guardar"
+        pause until "Celular guardado."
+
+    testcase lista_de_compras_nas_notas:
+        $ rw_celular_preparar("startup", 2)
+        $ momentos_vistos = []
+        assert eval cel_notas() == []
+        $ momentos_vistos = ["lista"]
+        assert eval [(n["titulo"], n["corpo"].split("\n"), n["semana"]) for n in cel_notas()] == [("Lista de compras", ["detergente", "esponja", "pão", "café"], 1)]
+        # Os mesmos itens do papel preso na geladeira.
+        run Show("papel_lista", cafe=True)
+        pause 0.1
+        assert eval cel_notas()[0]["corpo"].split("\n") == renpy.get_screen("papel_lista").scope["itens"]
+        run Hide("papel_lista")
+        run Jump("rw_celular_cena")
+        advance until screen "celular_inicio"
+        click id "celular_app_notas"
+        pause until screen "app_notas"
+        click id "nota_0"
+        pause until id "nota_corpo"
+        screenshot rw_insp.cap("nota_compras")
         click id "celular_voltar"
         pause until id "nota_0"
         click id "celular_voltar"

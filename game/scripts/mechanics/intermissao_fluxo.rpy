@@ -38,6 +38,8 @@ label im_intermissao(semana):
     if im_bloco_concluido(semana, "principal"):
         return
     $ im_iniciar(semana)
+    # Depois do tempo livre, a cena segue no dia dele.
+    $ rw_tempo_dia(RW_TEMPO_DIA_LIVRE[current_route()][semana - 1])
     $ jogos_convite_adiado(semana)
     $ npc_encontros_migrar(semana)
     if persistent.im_pular:
@@ -257,6 +259,8 @@ label im_ponto_parada(semana):
     # Fim de cada semana (1 a 7): autosave, nome do save e a tela com o
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
     # Antes do autosave, o momento curto da semana (story/momentos_curtos.rpy).
+    # Cada cena do fim de semana diz o seu dia.
+    $ cena_dia(None)
     # O fim de semana com Joice, se houver convite aceito, e a rotina de quem namora.
     if semana == 6 and current_route() == "startup":
         # Sábado de manhã cedo, antes do resto do fim de semana.

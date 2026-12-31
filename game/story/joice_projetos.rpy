@@ -29,6 +29,7 @@ label joice_projeto_startup:
     if not joice_projeto_pode("startup"):
         return
     $ renpy.dynamic("jp_conta", "jp_apoio")
+    $ cena_dia("quinta")
     "{i}Na quinta, chega um recado de [NOME_ST_QUALIDADE]: faltou gente para a sessão de amanhã. Ela pergunta se você conhece alguém que nunca abriu o GranaGo.{/i}"
     $ conversa_entregar("st_qualidade", "chega:st_s6_sessao", "st_qualidade", __("Oi! Faltou gente pra sessão de amanhã. Vc conhece alguém que nunca abriu o GranaGo?"), lida=True)
     "{i}Você repassa o recado a [NOME_JOICE]. A resposta chega logo depois.{/i}"
@@ -46,6 +47,7 @@ label joice_projeto_startup:
             return
 
     $ joice_projeto_ausentes("st_mobile", "st_qualidade")
+    $ cena_dia("sexta")
     $ set_time(10, 0)
     play music music_office_concentrated_2 fadein 1.0
     $ cam25_sai(0)
@@ -153,6 +155,7 @@ label joice_projeto_startup:
 label joice_projeto_saude:
     if not joice_projeto_pode("saude"):
         return
+    $ cena_dia(None)
     "{i}Alguns dias depois, [NOME_JOICE] chama para um café. Quase na mesma hora, [NOME_DEVELOPER_TEST] avisa que está na calçada do mesmo café, brigando com uma lista de nomes.{/i}"
     menu (tipo="conversa"):
         "Juntar os dois cafés num só":

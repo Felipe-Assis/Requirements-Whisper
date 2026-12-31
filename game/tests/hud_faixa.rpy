@@ -14,6 +14,30 @@ label rw_hud_cena:
     return
 
 
+init python:
+    def rw_salvo_e_conquista():
+        """As caixas (x, y, largura, altura) de "Jogo salvo" e da coluna de avisos, como estão na tela."""
+        def caixa(tela, ident):
+            alvo = renpy.get_widget(tela, ident)
+            def procura(r, x, y):
+                if alvo in r.render_of:
+                    return (x, y, r.width, r.height)
+                for filho, dx, dy, _foco, _principal in r.children:
+                    if isinstance(filho, renpy.display.render.Render):
+                        achado = procura(filho, x + dx, y + dy)
+                        if achado:
+                            return achado
+            return procura(renpy.display.render.screen_render, 0, 0)
+        return caixa("autosave_feedback", "autosave_feedback_caixa"), caixa("hud_avisos", "hud_avisos_coluna")
+
+    def rw_caixas_separadas():
+        a, b = rw_salvo_e_conquista()
+        assert a and b, (a, b)
+        assert a[1] >= 0 and a[1] + a[3] <= config.screen_height, a
+        assert a[0] >= b[0] + b[2] or b[0] >= a[0] + a[2] or a[1] >= b[1] + b[3] or b[1] >= a[1] + a[3], (a, b)
+        return True
+
+
 testsuite hud_faixa:
     before testcase:
         python hide:
@@ -311,6 +335,33 @@ testsuite hud_faixa_colisoes:
         assert not screen "notify"
         assert eval len(hud_visiveis()) == 1
         screenshot rw_insp.cap("hud_mapa_avisos", maior)
+
+    # No mapa, a conquista e o "Jogo salvo" que ela provoca caíam no mesmo canto. O mapa só abre sem fala.
+    testcase jogo_salvo_nao_cobre_a_conquista:
+        parameter maior = [False, True]
+        parameter caso = [(True, False), (False, True), (False, False)]
+        $ no_mapa, fala = caso
+        $ persistent.texto_maior = maior
+        $ chosen_job = "startup"
+        if eval no_mapa:
+            run Call("im_intermissao", 2)
+            pause until screen "im_abertura_cartao"
+            click id "im_abrir_mapa"
+            advance until screen "im_mapa"
+        else:
+            run Jump("rw_hud_cena")
+            pause until "Primeira fala"
+        $ hud_avisos_limpar()
+        if eval not fala and not no_mapa:
+            run Hide("say")
+        run Function(hud_avisar, {"tipo": "conquista", "titulo": "Marco", "nome": "Metade do caminho à vista", "cor": "#6b5a86", "icone": None})
+        run Show("autosave_feedback")
+        pause 0.5
+        assert eval bool(renpy.get_screen("say")) == fala
+        screenshot rw_insp.cap("hud_salvo_conquista_%s_%s" % ("mapa" if no_mapa else "cena", "fala" if fala else "livre"), maior)
+        assert eval rw_caixas_separadas()
+        run Hide("say")
+        run Hide("autosave_feedback")
 
     testcase avisos_no_mapa_com_painel:
         $ persistent.texto_maior = False

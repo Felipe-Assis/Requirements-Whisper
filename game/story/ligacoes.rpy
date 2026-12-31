@@ -17,6 +17,7 @@ label ligacao_rafa_s5:
     if not ligacao_falta("rafa_s5"):
         return
     $ renpy.dynamic(**ligacao_quando("rafa_s5"))
+    $ cena_dia("domingo")
     $ cam25_corta()
     scene bg quarto_noite
     with dissolve
@@ -95,6 +96,7 @@ label ligacao_davi_s6:
     if not ligacao_falta("davi_s6"):
         return
     $ renpy.dynamic(**ligacao_quando("davi_s6"))
+    $ cena_dia("sabado")
     $ cam25_corta()
     scene bg quarto_manha
     with fade
@@ -159,6 +161,7 @@ label ligacao_vinicius_s7:
     if not ligacao_falta("vinicius_s7"):
         return
     $ renpy.dynamic(**ligacao_quando("vinicius_s7"))
+    $ cena_dia("domingo")
     $ cam25_corta()
     scene bg quarto_noite
     with dissolve
@@ -239,6 +242,7 @@ label ligacao_cesar_s6:
     if not ligacao_falta("cesar_s6"):
         return
     $ renpy.dynamic(**ligacao_quando("cesar_s6"))
+    $ cena_dia("domingo")
     $ cam25_corta()
     scene bg quarto_noite
     with dissolve
@@ -422,6 +426,7 @@ label ligacao_ingrid_s8:
     if not ligacao_falta("ingrid_s8"):
         return
     $ renpy.dynamic(**ligacao_quando("ingrid_s8"))
+    $ cena_dia("quinta")
     $ cam25_corta()
     scene bg quarto_noite
     with dissolve

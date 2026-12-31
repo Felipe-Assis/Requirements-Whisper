@@ -78,17 +78,28 @@ testsuite dispositivos:
         $ add_to_inventory("mochila")
         assert eval len(rw_hud_avisos()) == 1
 
-    testcase kit_preparado_so_com_os_cinco_e_uma_vez:
+    testcase kit_preparado_no_aviso_e_no_som_do_ultimo_objeto:
+        parameter ultimo = [("garrafinha", "Garrafinha"), ("notebook", "Notebook")]
         $ add_to_inventory("mochila")
-        $ rw_hud_limpar()
         python:
-            for _i in ("notebook", "celular", "bloco_de_notas", "caneta"):
-                add_to_inventory(_i)
-        assert eval not any(a["nome"] == "Kit preparado" for a in rw_hud_avisos())
-        $ add_to_inventory("garrafinha")
-        assert eval [a["nome"] for a in rw_hud_avisos()].count("Kit preparado") == 1
-        $ add_to_inventory("garrafinha")
-        assert eval [a["nome"] for a in rw_hud_avisos()].count("Kit preparado") == 1
+            for _i in KIT_ESSENCIAL:
+                if _i != ultimo[0]:
+                    add_to_inventory(_i)
+        assert eval not any([a.get("detalhe") for a in rw_hud_avisos()])
+        # Sem os sons dos outros quatro na fila.
+        pause 1.5
+        $ rw_hud_limpar()
+        $ rw_kit_sons = len(RW_AUDIO_LOG)
+        run Function(add_to_inventory, ultimo[0])
+        pause 1.0
+        assert eval [(a["titulo"], a["nome"], a.get("detalhe")) for a in rw_hud_avisos()] == [("Na mochila", ultimo[1], "Kit preparado")]
+        assert eval [v for k, v in RW_AUDIO_LOG[rw_kit_sons:] if k in ("ui", "feedback")] == ["kit"]
+        # Pegar de novo não repete nada.
+        $ rw_hud_limpar()
+        $ rw_kit_sons = len(RW_AUDIO_LOG)
+        run Function(add_to_inventory, ultimo[0])
+        pause 0.5
+        assert eval rw_hud_avisos() == [] and [v for k, v in RW_AUDIO_LOG[rw_kit_sons:] if k in ("ui", "feedback", "feedback_queued")] == []
 
     testcase estado_da_mochila_vazia_parcial_e_completa:
         assert eval mochila_estado() == "vazia"

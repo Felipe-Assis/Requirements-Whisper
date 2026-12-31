@@ -218,7 +218,7 @@
    "id": 23
   },
   {
-   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:298",
+   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:299",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "interrogacao",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:485",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:487",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -237,7 +237,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:182",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:183",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
@@ -751,7 +751,7 @@
    "id": 80
   },
   {
-   "source": "game/story/rota_startup/st_16b_duas_noites.rpy:23",
+   "source": "game/story/rota_startup/st_16b_duas_noites.rpy:24",
    "speaker": "st_ceo",
    "character": "st_ceo",
    "emote": "brilho",
@@ -760,7 +760,7 @@
    "id": 81
   },
   {
-   "source": "game/story/rota_startup/st_16b_duas_noites.rpy:59",
+   "source": "game/story/rota_startup/st_16b_duas_noites.rpy:60",
    "speaker": "st_ceo",
    "character": "st_ceo",
    "emote": "interrogacao",
@@ -769,7 +769,7 @@
    "id": 82
   },
   {
-   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:47",
+   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:48",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "tensao",
@@ -825,7 +825,7 @@
    "id": 88
   },
   {
-   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:140",
+   "source": "game/story/rota_corporativo/co_16b_incidente.rpy:141",
    "speaker": "co_dev",
    "character": "co_dev",
    "text": "Agora a porta. Troquei a senha... e a lista continua descendo. Como assim?",

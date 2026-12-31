@@ -29,6 +29,7 @@ init python:
 
 label co_16b_incidente:
     $ set_available("co_mentora", "co_legado", "co_qualidade", "co_supervisora", "co_solicitante")
+    $ cena_dia("quinta")
     $ set_time(6, 30)
     $ cidade_mostrar_plano("metro_entrada_manha")
     with cidade_corte()

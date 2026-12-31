@@ -228,6 +228,7 @@ label co_17_testes_seguranca:
 
     # Quarta à tarde, na central: Rosângela presente; Kauã ficou no andar.
     $ set_available("co_mentora", "co_legado", "co_dev", "co_solicitante")
+    $ cena_dia("quarta")
     $ set_time(14, 30)
     $ cam25_corta()
     scene bg central_atendimento_tarde
@@ -296,6 +297,7 @@ label co_17_testes_seguranca:
     $ cam25_sai()
 
     $ set_available("co_mentora", "co_legado", "co_supervisora", "co_solicitante")
+    $ cena_dia("quinta")
     $ set_time(11, 40)
     $ telas_etapa = "teste"
     scene bg compasso_escritorio_manha_ocupado

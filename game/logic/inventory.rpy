@@ -6,8 +6,9 @@
 # - acesso liberado: a mochila (item_mochila) passa a existir; não é um objeto
 #   que entra nela mesma. Ouvintes: INVENTARIO_ACESSO_EVENTOS("mochila").
 # - adquirido: um objeto entra de fato (INVENTARIO_EVENTOS, fn(item)).
-# - kit preparado: os cinco objetos essenciais, uma única vez
-#   (INVENTARIO_ACESSO_EVENTOS("kit")).
+# - kit preparado: os cinco objetos essenciais, uma única vez. O objeto que
+#   completa o kit entra no mesmo aviso e no mesmo som
+#   (INVENTARIO_ACESSO_EVENTOS("kit", item), sem INVENTARIO_EVENTOS).
 # - emprestado/devolvido: movimentos da caneta, em logic/objetos_uso.rpy
 #   (INVENTARIO_MOVIMENTOS, fn(evento, item, quem)).
 
@@ -35,10 +36,10 @@ init python:
         if "rw_audio_ui" in globals():
             return rw_audio_ui(alternativa, prioridade)
 
-    def _inventario_acesso(nome):
+    def _inventario_acesso(nome, item=None):
         if INVENTARIO_ACESSO_EVENTOS:
             for ouvinte in list(INVENTARIO_ACESSO_EVENTOS):
-                ouvinte(nome)
+                ouvinte(nome, item)
         else:
             renpy.notify(_("Mochila disponível") if nome == "mochila" else _("Kit preparado"))
         inventario_feedback("acesso" if nome == "mochila" else "kit", "reward_access")
@@ -58,12 +59,13 @@ init python:
                 return
             if INVENTARIO_EVENTOS:
                 if novo:
-                    for ouvinte in list(INVENTARIO_EVENTOS):
-                        ouvinte(item_name)
                     if (item_name in KIT_ESSENCIAL and store.item_mochila
                             and not store.kit_preparado_avisado and inventario_kit_completo()):
                         store.kit_preparado_avisado = True
-                        _inventario_acesso("kit")
+                        _inventario_acesso("kit", item_name)
+                        return
+                    for ouvinte in list(INVENTARIO_EVENTOS):
+                        ouvinte(item_name)
                 return
             renpy.notify(_("Item adicionado ao inventário: {item}").format(item=item_name.replace('_',' ').capitalize()))
         else:

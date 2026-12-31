@@ -20,6 +20,7 @@ init python:
                 + (["lia"] if favor_estado("jantar")["concluido"] else []))
 
 label cartaz_sopa:
+    $ cena_dia("domingo")
     $ cartaz_sopa_visto = True
     $ cam25_corta()
     scene bg quarto_noite

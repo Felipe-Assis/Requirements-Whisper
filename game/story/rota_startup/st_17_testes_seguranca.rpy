@@ -345,6 +345,7 @@ label st_17_envio_atrasa:
     return
 
 label st_17_envio_quinta:
+    $ cena_dia("quinta")
     if st_bug_adiado:
         "{i}Na quinta, às nove, você e Lorena reproduzem o erro e acertam o cálculo do total.{/i}"
         if im_ja_feita(7, "ajudar", "sala_vidro", "st_mobile"):

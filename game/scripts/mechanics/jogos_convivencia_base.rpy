@@ -91,7 +91,7 @@ screen jc_voz(fala, largura):
                 text jc_nome(JC["retratos"][quem]["quem"]) style "jc_texto" size (jc_tam() - 2) bold True color "#ffe2a0"
                 text dito style "jc_texto" size (jc_tam() + 1) id "jc_fala" substitute False
 
-screen jc_fim_painel(titulo, linhas, imagem=None, alto=False):
+screen jc_fim_painel(titulo, linhas, imagem=None, alto=False, borda=None):
     # Fim inconfundível: o jogo escurece e só resta um botão.
     $ t = jc_tam() + 3
     # alto: painel no topo e véu leve, quando o que mudou está na parte de baixo da cena.
@@ -106,10 +106,14 @@ screen jc_fim_painel(titulo, linhas, imagem=None, alto=False):
             text titulo style "jc_texto" size 50 bold True color "#ffe2a0" id "jc_fim_titulo"
             if imagem:
                 frame:
-                    background Solid("#fbf7ee")
-                    padding (12, 12)
+                    id "jc_fim_borda"
+                    background borda
+                    padding (10, 10)
                     xalign 0.5
-                    add imagem
+                    frame:
+                        background Solid("#fbf7ee")
+                        padding (12, 12)
+                        add imagem
             for linha in linhas:
                 text linha style "jc_texto" size t substitute False
             textbutton _("Voltar à história"):

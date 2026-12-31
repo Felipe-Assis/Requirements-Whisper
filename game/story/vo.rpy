@@ -84,6 +84,7 @@ label ligacao_vo_s3:
     if not ligacao_falta("vo_s3"):
         return
     $ renpy.dynamic(**ligacao_quando("vo_s3"))
+    $ cena_dia("domingo")
     $ contato_vo = True
     $ cam25_corta()
     scene bg quarto_manha

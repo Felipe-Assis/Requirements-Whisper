@@ -86,6 +86,7 @@ screen co_arquivo_fontes():
 
 label co_17b_arquivo:
     $ disponivel_co_legado = False
+    $ cena_dia("terca")
     $ set_time(17, 0)
     $ cam25_corta()
     scene bg compasso_escritorio_telas_tarde

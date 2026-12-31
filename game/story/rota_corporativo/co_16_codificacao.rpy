@@ -242,6 +242,7 @@ label co_16_codificacao:
     scene bg compasso_escritorio_quadro_tarde
     show quadro_corp equipe_1 at corp_tela
     with fade
+    $ cena_dia("quarta")
     $ set_time(16, 30)
 
     $ corp_foco(0.40, 1.16, t=4.0, y=0.42, desfoque=0)

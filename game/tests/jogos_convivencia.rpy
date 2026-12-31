@@ -23,6 +23,11 @@ init 999 python in rw_convivio:
 
     passou = False
 
+    def tela_branca():
+        """Alguma peça solta da tela do fim é um branco inteiro?"""
+        tela = renpy.get_screen("jc_foto_fim").child
+        return any(isinstance(getattr(d, "child", None), store.Solid) for d in tela.children)
+
     def apertado():
         return True
 
@@ -360,6 +365,7 @@ testsuite jogos_convivencia:
         pause 0.6
         if eval rw_convivio.CAPTURA:
             screenshot rw_convivio.foto("foto-%s-1-comeco" % rota)
+        $ rw_foto_sons = len(RW_AUDIO_LOG)
         keysym "K_RIGHT"
         pause until eval jc_foto["i"] == 1
         click id "jc_proxima"
@@ -367,6 +373,10 @@ testsuite jogos_convivencia:
         click id "jc_quadro_5"
         pause until eval jc_foto["i"] == 5
         pause 0.2
+        # Percorrer as fotos não toca nada: nem pelo jogo, nem pelo botão.
+        assert eval [v for k, v in RW_AUDIO_LOG[rw_foto_sons:] if k == "ui"] == []
+        assert eval all([renpy.get_widget("jc_foto_tela", "jc_quadro_%d" % k).style.hover_sound is None and renpy.get_widget("jc_foto_tela", "jc_quadro_%d" % k).style.activate_sound is None for k in range(FOTO_N)])
+        assert eval renpy.get_widget("jc_foto_tela", "jc_proxima").style.activate_sound is None
         if eval rw_convivio.CAPTURA:
             screenshot rw_convivio.foto("foto-%s-2-correndo" % rota)
         # Arrastar pela tira passa as fotos.
@@ -398,6 +408,9 @@ testsuite jogos_convivencia:
             screenshot rw_convivio.foto("foto-%s-3-boa" % rota)
         click id "jc_fica"
         pause until screen "jc_foto_fim"
+        assert eval renpy.get_widget("jc_foto_fim", "jc_fim_titulo").text == ["Foto %d escolhida" % (foto_boas(rota)[0] + 1)]
+        # O clarão acende só a borda do papel.
+        assert eval not rw_convivio.tela_branca() and (renpy.get_widget("jc_foto_fim", "jc_fim_borda").style.background is not None) == (rota == "startup")
         pause 0.8
         if eval rw_convivio.CAPTURA:
             screenshot rw_convivio.foto("foto-%s-4-fim" % rota)
