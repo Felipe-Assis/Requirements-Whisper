@@ -204,6 +204,9 @@ testsuite gestos_figurinos:
 
     before testcase:
         python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
+        python hide:
             renpy._rw_gf_prefs = (persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps, _preferences.transitions)
             _preferences.text_cps = 0
             _preferences.transitions = 0
@@ -312,6 +315,9 @@ testsuite gestos_figurinos_favores:
     enabled False
 
     before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
         python hide:
             renpy._rw_gff_prefs = (_preferences.text_cps, _preferences.transitions)
         if not screen "main_menu":

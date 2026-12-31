@@ -25,8 +25,8 @@ init python in rw_msg:
             if cid not in store.CEL_GRUPOS:
                 assuntos = set()
                 for m in mensagens:
-                    # Recado de quem ligou e áudio da Vó ficam fora da conta (recados_semanais.rpy).
-                    if m["id"].startswith(("lig_", "vo_")):
+                    # Recado de quem ligou, áudio da Vó e o bilhete do epílogo ficam fora da conta.
+                    if m["id"].startswith(("lig_", "vo_", "bastao:")):
                         continue
                     partes = m["id"].replace("chega:", "").split(":")
                     # "Tem um minuto?" e o que a pessoa conta em seguida são a mesma conversa.
