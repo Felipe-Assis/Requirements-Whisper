@@ -171,7 +171,7 @@ class LeituraSaudeTests(unittest.TestCase):
             "sem o registro dos enganos": texto.replace('            $ decisao("saude_d12_had", False)\n', ""),
             "sem a chamada do caso": re.sub(r"    if not decisao_adequada\(\"saude_d12_had\"\):\n        call .+\n", "", texto),
             "a certa repetida no lugar de uma errada": texto.replace('"%s"' % errada, '"%s"' % certa),
-            "sem o papel": re.sub(r"    show screen leitura_papel\(\"RF05A\".+\n", "", texto),
+            "sem o papel": re.sub(r"    show screen leitura_papel\(_\(\"RF05A.+\n", "", texto),
         }
         antes, no_caso = texto.split("label %s:\n" % caso)
         defeitos["sem o papel só no caso"] = antes + "label %s:\n" % caso + no_caso.replace("show screen leitura_papel", "hide screen leitura_papel", 1)

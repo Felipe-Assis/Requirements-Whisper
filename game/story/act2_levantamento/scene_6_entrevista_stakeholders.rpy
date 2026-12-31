@@ -34,7 +34,8 @@ label scene_6_entrevista_stakeholders:
 
     "{i}Você abre o notebook com o roteiro da entrevista e o formulário de história clínica. É sua chance de ouvir com atenção e entender o que elas precisam.{/i}"
 
-    # PRIMEIRA PERGUNTA: abrir pedindo um episódio concreto. Emily fala perto, só para quem joga.
+    # PRIMEIRA PERGUNTA: abrir pedindo um episódio concreto. Emily fala perto, só para quem joga;
+    # quem responde à pergunta feita é a própria doutora.
     "{i}Enquanto as doutoras separam as fichas da pilha, [NOME_DEVELOPER_REQUIREMENTS] se inclina para perto de você.{/i}"
     hide doutora_1
     hide doutora_2
@@ -45,10 +46,18 @@ label scene_6_entrevista_stakeholders:
         developer_requirements "(baixinho) Três coisas pra descobrir, e uma pergunta pra começar. Qual?"
         "O que mais atrapalha vocês no sistema?":
             $ decisao("saude_d6_abertura", False)
-            developer_requirements "(baixinho) Vem uma lista de reclamações. Ajuda, mas não conta com quem foi nem o que se perdeu."
+            call sa_volta_entrevista from _sa_volta_atrapalha
+            $ cam25_foco(0.76, 0.36, 1.14)
+            doutora_2 "Nossa, por onde eu começo? Tem dia que eu desisto e vou pro papel."
+            "{i}Você anota. Das três coisas que faltava descobrir, nenhuma apareceu ainda.{/i}"
+            $ cam25_sai(0)
         "Que função ajudaria mais no atendimento?":
             $ decisao("saude_d6_abertura", False)
-            developer_requirements "(baixinho) Aí elas já respondem com a solução. E o problema, fica sendo qual?"
+            call sa_volta_entrevista from _sa_volta_funcao
+            $ cam25_foco(0.49, 0.38, 1.18)
+            doutora_1 "Exportar o relatório em PDF. Eu uso nas reuniões com a diretoria."
+            "{i}Você anota o pedido, que já veio com a solução. O problema por trás dele ela não contou.{/i}"
+            $ cam25_sai(0)
         "Como foi o último atendimento que ele atrapalhou?" (ajuda=True, orientacao=_("Um episódio recente mostra quem foi afetado, o que aconteceu e o prejuízo no atendimento. Isso revela a necessidade antes de sugerir funções ou telas.")):
             if decisao("saude_d6_abertura", True):
                 $ add_friendship_point("doutora_2", 1)
@@ -151,10 +160,18 @@ label scene_6_entrevista_stakeholders:
             $ decisao("saude_d6_ambiguidade", True)
         "Com menos campos na tela já resolveria?":
             $ decisao("saude_d6_ambiguidade", False)
-            developer_requirements "(baixinho) Ela ia dizer que sim por educação. E algum campo que o atendimento exige ia embora junto."
+            call sa_volta_entrevista from _sa_volta_campos
+            $ cam25_foco(0.76, 0.36, 1.14)
+            doutora_2 "Qual você tiraria? O telefone eu uso quando alguém falta."
+            "{i}Você ainda não sabe quais campos ela usa em cada atendimento.{/i}"
+            $ cam25_sai(0)
         "Prático como? Mais moderno, mais bonito?":
             $ decisao("saude_d6_ambiguidade", False)
-            developer_requirements "(baixinho) Agora são três palavras, e cada um entende cada uma de um jeito."
+            call sa_volta_entrevista from _sa_volta_bonito
+            $ cam25_foco(0.76, 0.36, 1.14)
+            doutora_2 "Bonito é sempre bom, né? Mas não é a cor da tela que me atrasa."
+            "{i}No caderno agora tem três palavras: prático, moderno, bonito. Cada pessoa da equipe vai entender de um jeito.{/i}"
+            $ cam25_sai(0)
 
     if not decisao_adequada("saude_d6_ambiguidade"):
         call sa_caso_pratico from _sa_caso_pratico
@@ -216,6 +233,15 @@ label scene_6_entrevista_stakeholders:
 
     return
 
+# Emily fala perto, só para quem joga, e as médicas saem do quadro.
+label sa_perto_entrevista:
+    $ cam25_sai(0)
+    hide doutora_1
+    hide doutora_2
+    hide developer_requirements
+    show developer_requirements entrevista thinking at sa_entrevista_perto
+    return
+
 # Emily volta ao lugar dela na mesa, e as médicas voltam ao quadro.
 label sa_volta_entrevista:
     hide screen leitura_papel
@@ -231,8 +257,10 @@ label sa_volta_entrevista:
 # Os casos de quem errou a primeira. Quem erra o caso ouve o porquê e responde de novo.
 label sa_caso_abertura:
     $ leitura_enganos = []
+    "{i}As duas se voltam para a pilha de fichas. [NOME_DEVELOPER_REQUIREMENTS] se inclina de novo e propõe um exemplo.{/i}"
+    call sa_perto_entrevista from _sa_perto_abertura
     show screen leitura_papel(_("Faz de conta que responderam assim"), _("\"Ah, esse sistema vive travando. Um tormento, viu?\""))
-    with dissolve
+    with corte_com_gente
 
 label sa_caso_abertura.pergunta:
     menu (tipo="trabalho", questao="saude_d6_abertura", coluna=LEITURA_OPCOES):
@@ -263,8 +291,9 @@ label sa_caso_abertura.outra_vez:
 label sa_caso_pratico:
     $ leitura_enganos = []
     "{i}A [NOME_DOUTORA_1] mostra uma ficha à colega, e [NOME_DEVELOPER_REQUIREMENTS] aproveita.{/i}"
+    call sa_perto_entrevista from _sa_perto_pratico
     show screen leitura_papel(_("Dois jeitos de ler \"prático\""), _("Quem desenha: tirou o telefone da ficha.\nQuem programa: pôs o endereço pelo CEP."))
-    with dissolve
+    with corte_com_gente
 
 label sa_caso_pratico.pergunta:
     menu (tipo="trabalho", questao="saude_d6_ambiguidade", coluna=LEITURA_OPCOES):

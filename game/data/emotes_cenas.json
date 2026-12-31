@@ -2,7 +2,7 @@
  "about": "Momentos editoriais de emote: cena (arquivo:linha de referência), personagem que reage, motivo e emote. Casados no início da fala por arquivo + texto exato, como as deixas de voz; nunca pela pontuação.",
  "momentos": [
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:64",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:73",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "chuvinha",
@@ -12,7 +12,7 @@
    "ler": true
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:200",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:217",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "pensamento",
@@ -58,7 +58,7 @@
    "id": 6
   },
   {
-   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:235",
+   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:256",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "tensao",
@@ -463,7 +463,7 @@
    "id": 49
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:86",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:95",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "bufando",

@@ -117,9 +117,9 @@
       "escolha": {
         "pergunta": "Como você começa a entrevista?",
         "opcoes": [
-          {"texto": "O que mais atrapalha vocês no sistema?", "efeito": "Vem uma lista de reclamações, sem dizer com quem foi nem o que se perdeu. Emily mostra uma resposta dessas e pergunta o que dá para anotar."},
+          {"texto": "O que mais atrapalha vocês no sistema?", "efeito": "Vem uma lista de reclamações, sem dizer com quem foi nem o que se perdeu. Nathalia nem sabe por onde começar. Emily mostra uma resposta dessas e pergunta o que dá para anotar."},
           {"texto": "Como foi o último atendimento que ele atrapalhou?", "efeito": "Nathalia conta do histórico perdido e Michelle dos dados alterados sem registro; é o melhor caminho."},
-          {"texto": "Que função ajudaria mais no atendimento?", "efeito": "As médicas responderiam já com a solução, e o problema continuaria sem nome."}
+          {"texto": "Que função ajudaria mais no atendimento?", "efeito": "Michelle já responde com a solução, um relatório em PDF, e o problema continua sem nome."}
         ]
       },
       "cobre": []
@@ -255,7 +255,7 @@
       "lugar": "predio_projeto", "sala": "Sala de reuniões",
       "texto": [
         "Com um checklist em mãos, o time inspeciona quatro requisitos procurando o que falta, o que está ambíguo, o que se contradiz, o que se repete e o que não faz sentido. Cada um merece uma pergunta: o que acontece se o paciente deixa respostas em branco, e o que o sistema faz com uma pontuação fora da escala?",
-        "Daiana entra na revisão e Nathalia manda uma mensagem sobre retornos esquecidos. Emily pede que você escreva um requisito e um critério de aceitação, e o jogo não avalia o texto: só ajuda a conferir."
+        "César e Lucas voltam do almoço e testam cada texto com você. Daiana chega na parte do tempo de resposta, e Nathalia manda uma mensagem sobre retornos esquecidos. Emily pede que você escreva um requisito e um critério de aceitação, e o jogo não avalia o texto: só ajuda a conferir."
       ],
       "quadros": [
         {"quadro": "saude/00475", "legenda": "Todo mundo na sala para a inspeção dos requisitos."},
@@ -269,8 +269,8 @@
       "escolha": {
         "pergunta": "1 de 4. Duas pessoas vão programar a escala HAD. Em que ponto a conta delas pode sair diferente?",
         "opcoes": [
-          {"texto": "No nome da escala que aparece na tela.", "efeito": "O nome já está escrito. Emily abre uma ficha de teste com uma resposta em branco."},
-          {"texto": "No dia em que a escala é preenchida.", "efeito": "O dia não entra na soma, só as respostas. Emily abre a mesma ficha de teste."},
+          {"texto": "No nome da escala que aparece na tela.", "efeito": "O nome já está escrito. César desenha duas telas com uma resposta em branco."},
+          {"texto": "No dia em que a escala é preenchida.", "efeito": "O dia não entra na soma, só as respostas. César desenha as mesmas duas telas."},
           {"texto": "No paciente que para no meio da escala.", "efeito": "É o caminho certo: falta dizer o que o sistema faz com perguntas em branco."}
         ]
       },

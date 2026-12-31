@@ -263,6 +263,19 @@ transform sa_leitura_perto:
     yanchor 1.0 ypos 905
     zoom 0.94
 
+# A dois, na bancada: Emily ouve, um pouco atrás, e o colega pergunta.
+transform sa_leitura_ouve:
+    subpixel True
+    xanchor 0.5 xpos 1390
+    yanchor 1.0 ypos 872
+    zoom 0.76
+
+transform sa_leitura_colega:
+    subpixel True
+    xanchor 0.5 xpos 1700
+    yanchor 1.0 ypos 905
+    zoom 0.94
+
 transform sa_entrevista_perto:
     subpixel True
     xanchor 0.0 xpos 0

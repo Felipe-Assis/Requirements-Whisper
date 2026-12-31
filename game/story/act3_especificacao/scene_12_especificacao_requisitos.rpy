@@ -1,6 +1,7 @@
 label scene_12_especificacao_requisitos:
     $ rw_audio_direct("social")
-    $ set_available("developer_ai", "developer_coding", "developer_management", "developer_project", "developer_security", "developer_test")
+    # Emily, César, Lucas e Daiana estão na mesa.
+    $ set_available("developer_coding", "developer_management", "developer_project", "developer_security")
 
     play music music_office_focused_2 fadein 1.0
     scene bg escritorio_interior_tarde_ocupado
@@ -52,7 +53,11 @@ label scene_12_especificacao_requisitos:
     pause 0.4
     window show
 
-    # Nos quatro exemplos Emily fica à direita, ao lado da folha.
+    # César e Lucas foram chamados na scene_10 e no almoço (scene_11).
+    "{i}[NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI] voltam juntos do refeitório e puxam duas cadeiras para a bancada.{/i}"
+
+    # Nos quatro exemplos Emily fica à direita, ao lado da folha. Quando um colega pergunta, ela ouve
+    # um pouco atrás.
     show developer_requirements mesa neutral at sa_leitura_perto
     with corte_com_gente
 
@@ -61,10 +66,10 @@ label scene_12_especificacao_requisitos:
     developer_requirements "Tá claro pra você? O que será que falta aqui?"
     call pista_lembrar("saude_p_had") from _pl_s12_had
 
-    show screen leitura_papel("RF05A", _("O sistema deve permitir o cálculo automático de escore da escala HAD, conforme a pontuação das respostas do paciente."))
+    show screen leitura_papel(_("RF05A · 1 de 4"), _("O sistema deve permitir o cálculo automático de escore da escala HAD, conforme a pontuação das respostas do paciente."))
     with dissolve
     menu (tipo="trabalho", questao="saude_d12_had", coluna=LEITURA_OPCOES):
-        developer_requirements "1 de 4. Duas pessoas vão programar isso, cada uma no seu canto. Em que ponto a conta delas pode sair diferente?"
+        developer_requirements "Duas pessoas vão programar isso, cada uma no seu canto. Em que ponto a conta delas pode sair diferente?"
         "No nome da escala que aparece na tela.":
             $ decisao("saude_d12_had", False)
             show developer_requirements mesa thinking
@@ -84,7 +89,7 @@ label scene_12_especificacao_requisitos:
     hide screen leitura_papel
     with dissolve
 
-    developer_requirements "Lembra do UC5? A gente combinou salvar mesmo com pergunta em branco. Agora falta dizer quando sai o escore e o que aparece se faltar resposta."
+    developer_requirements "Lembra do UC5? A gente combinou que dá pra salvar pela metade. E o escore, sai quando? O que aparece se faltar resposta? É essa a informação que falta." id scene_12_especificacao_requisitos_a0d6e79e
 
     # EXEMPLO 2: informação ausente (lista e casos fora dela)
     window hide
@@ -94,30 +99,37 @@ label scene_12_especificacao_requisitos:
     "\"RF06: O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica.\""
     show developer_requirements mesa neutral
     developer_requirements "Esse parece completo, mas... será que tem alguma coisa estranha, ou faltando?" id scene_12_especificacao_requisitos_2cfdc286
+    "{i}Ela ainda lê o RF06 quando [NOME_DEVELOPER_AI] aponta para o formulário.{/i}"
+    show developer_requirements at sa_leitura_ouve
+    show developer_ai mesa positive at sa_leitura_colega
+    with dissolve
 
-    show screen leitura_papel("RF06", _("O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica."))
+    show screen leitura_papel(_("RF06 · 2 de 4"), _("O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica."))
     with dissolve
     menu (tipo="trabalho", questao="saude_d12_substancias", coluna=LEITURA_OPCOES):
-        developer_requirements "2 de 4. O paciente usa uma substância que não tá no formulário. O que esse texto diz pra essa hora?"
+        developer_ai "Peraí. E se o paciente usa uma substância que não tá no formulário? O que esse texto diz pra essa hora?"
         "Que ele entra numa linha chamada \"outra\".":
             $ decisao("saude_d12_substancias", False)
             show developer_requirements mesa thinking
-            developer_requirements "Boa ideia, e a gente vai usar! Só que por enquanto ela tá na sua cabeça, e não no papel."
+            developer_ai "Gostei, bora usar! Só que por enquanto a ideia tá na sua cabeça, e não no papel."
         "Que ele fica fora, por causa do formulário.":
             $ decisao("saude_d12_substancias", False)
             show developer_requirements mesa thinking
-            developer_requirements "Não tá escrito. E a história dele ia ficar pela metade."
+            developer_ai "Isso não tá escrito, não. E a história dele ia ficar pela metade."
         "Ele para no formulário e deixa em aberto." (ajuda=True, orientacao=_("O texto manda seguir o formulário e não diz mais nada. Quando a substância não está nele, quem programa fica sem resposta.")):
             if decisao("saude_d12_substancias", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements mesa positive
-            developer_requirements "Isso! Sem a lista, eu penso num formulário e quem vai programar pensa em outro."
+            developer_ai "Isso! Sem a lista, eu penso num formulário, e quem vai programar pensa em outro." id scene_12_especificacao_requisitos_09a3b7f8
 
     if not decisao_adequada("saude_d12_substancias"):
         call sa_caso_cerveja from _sa_caso_cerveja
     hide screen leitura_papel
     with dissolve
 
+    hide developer_ai
+    show developer_requirements mesa neutral at sa_leitura_perto
+    with dissolve
     developer_requirements "Agora o requisito lista uns exemplos, como álcool, maconha e cocaína, e tem um campo \"outra\", com descrição."
 
     # EXEMPLO 3: valores de fronteira
@@ -130,25 +142,28 @@ label scene_12_especificacao_requisitos:
     call screen av_documento_tela(sa_revisao_documento("sa_doc_revisao_rf08a"))
     window show
     show developer_requirements mesa neutral
-    developer_requirements "Esse tá mais detalhado, já vem com as faixas. Falta combinar como a gente confere se a conta respeita cada uma." id scene_12_especificacao_requisitos_17bfdf2e
+    developer_requirements "Esse tá mais detalhado, já vem com as faixas. Como é que a gente confere se a conta respeita cada uma?" id scene_12_especificacao_requisitos_17bfdf2e
+    show developer_requirements at sa_leitura_ouve
+    show developer_test mesa confident at sa_leitura_colega
+    with dissolve
 
-    show screen leitura_papel("RF08A", _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"))
+    show screen leitura_papel(_("RF08A · 3 de 4"), _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"))
     with dissolve
     menu (tipo="trabalho", questao="saude_d12_fagerstrom", coluna=LEITURA_OPCOES):
-        developer_requirements "3 de 4. Quem programou trocou \"até 2\" por \"antes de 2\". Qual teste pega esse engano?"
+        developer_test "E se quem programou trocou \"até 2\" por \"antes de 2\"? Qual teste pega isso?"
         "Pontuação 2, esperando muito baixa." (ajuda=True, orientacao=_("Cada faixa começa e termina num número. Um engano na conta aparece primeiro nesses números, e não no meio da faixa.")):
             if decisao("saude_d12_fagerstrom", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements mesa positive
-            developer_requirements "Isso é importantíssimo! É nas bordas que o cálculo costuma errar."
+            developer_test "Esse pega! É nas bordas que o cálculo costuma errar." id scene_12_especificacao_requisitos_be6cec15
         "Pontuação 1, esperando muito baixa.":
             $ decisao("saude_d12_fagerstrom", False)
             show developer_requirements mesa thinking
-            developer_requirements "O 1 vem antes do 2 dos dois jeitos. O teste passa, e o engano continua lá."
+            developer_test "O 1 vem antes do 2 dos dois jeitos. O teste passa, e o engano continua lá."
         "Pontuação 4, esperando baixa.":
             $ decisao("saude_d12_fagerstrom", False)
             show developer_requirements mesa thinking
-            developer_requirements "O 4 continua em baixa. Ninguém mexeu nessa ponta."
+            developer_test "O 4 continua em baixa. Ninguém mexeu nessa ponta."
 
     if not decisao_adequada("saude_d12_fagerstrom"):
         call sa_caso_faixas from _sa_caso_faixas
@@ -157,7 +172,10 @@ label scene_12_especificacao_requisitos:
 
     developer_requirements "No critério de aceitação entram os valores de fronteira: 2 e 3, 4 e 5, 5 e 6, 7 e 8. E um valor inválido, como 11, que o sistema tem que recusar." id scene_12_especificacao_requisitos_ca179d9f
     call screen av_documento_tela(av_ficha_fagerstrom())
-    developer_requirements "A revisão fica na ficha, e na hora de testar a gente confere esses casos. Por enquanto o critério tá só escrito, o teste ainda ninguém rodou."
+    developer_test "A revisão fica na ficha, e na hora de testar a gente confere esses casos. Por enquanto o critério tá só escrito, o teste ainda ninguém rodou." id scene_12_especificacao_requisitos_396b071e
+    hide developer_test
+    show developer_requirements mesa neutral at sa_leitura_perto
+    with dissolve
 
     # EXEMPLO 4: não funcional, como medir
     window hide
@@ -170,32 +188,43 @@ label scene_12_especificacao_requisitos:
     window show
     show developer_requirements mesa neutral
     developer_requirements "Agora um de desempenho. Dá pra ler de dois jeitos? Falta alguma informação?"
+    "{i}[NOME_DEVELOPER_QUALITY] chega com os casos de uso que tinha pedido, já rabiscados.{/i}"
+    show developer_requirements at sa_leitura_ouve
+    show developer_quality mesa positive at sa_leitura_colega
+    with dissolve
+    developer_quality "Vocês já chegaram na parte do tempo de resposta? Posso inspecionar também?"
+    show developer_requirements mesa enthusiastic
+    developer_requirements "Bem na hora! Puxa uma cadeira. Com mais gente olhando, passa menos erro." id scene_12_especificacao_requisitos_8f0d9c7d
+    show developer_quality mesa serious
+    developer_quality "Requisito estranho ou fora do padrão a gente corta agora, antes que complique a vida do time!" id scene_12_especificacao_requisitos_91f141e1
 
-    show screen leitura_papel("DR01", _("Cadastro e prontuário em menos de 2 segundos, em 95% dos pedidos, com até 100 pessoas usando."))
+    show screen leitura_papel(_("DR01 · 4 de 4"), _("Cadastro e prontuário em menos de 2 segundos, em 95% dos pedidos, com até 100 pessoas usando."))
     with dissolve
     menu (tipo="trabalho", questao="saude_d12_desempenho", coluna=LEITURA_OPCOES):
-        developer_requirements "4 de 4. Faz de conta que eu medi e deu 1,4 segundo. A [NOME_DEVELOPER_QUALITY] mediu, e deu 2,6. O que esse texto deixou cada uma decidir?"
+        developer_quality "Faz de conta que pra mim deu 1,4 segundo. Pra [NOME_DEVELOPER_REQUIREMENTS], 2,6. O que esse texto deixou a gente escolher na hora de medir?"
         "Qual é o limite de tempo das telas.":
             $ decisao("saude_d12_desempenho", False)
             show developer_requirements mesa thinking
-            developer_requirements "Esse tá aí: 2 segundos, nas duas telas."
+            developer_quality "O limite tá escrito, né? 2 segundos, nas duas telas."
         "O que cada pessoa está fazendo nele." (ajuda=True, orientacao=_("O limite, a porcentagem e o número de pessoas estão escritos. Falta o que essas pessoas fazem durante a medição, e isso muda o resultado.")):
             if decisao("saude_d12_desempenho", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements mesa positive
-            developer_requirements "Boa! Sem isso, eu meço aqui, você mede aí, e cada número sai diferente."
+            developer_quality "Isso! Eu meço de um jeito, ela mede de outro, e não dá pra comparar." id scene_12_especificacao_requisitos_5fbfa0ba
         "Quantas pessoas usam ao mesmo tempo.":
             $ decisao("saude_d12_desempenho", False)
             show developer_requirements mesa thinking
-            developer_requirements "Esse também tá aí: até 100."
+            developer_quality "Esse número também tá no papel: até 100."
 
     if not decisao_adequada("saude_d12_desempenho"):
         call sa_caso_medicao from _sa_caso_medicao
     hide screen leitura_papel
     with dissolve
 
-    developer_requirements "E o que é \"carga normal\" a gente acerta com o Instituto, pra medir do jeito que elas vão usar."
+    developer_requirements "E o que é \"carga normal\" eu pergunto no Instituto. Quero saber como é lá no horário de pico, pra gente medir do jeito que elas usam." id scene_12_especificacao_requisitos_393edd1e
+    hide developer_quality
     show developer_requirements mesa neutral at sa_lugar(left_zoom)
+    show developer_quality thinking at sa_lugar(right_zoom)
     with corte_com_gente
     $ advance_minutes(20)
 
@@ -203,15 +232,7 @@ label scene_12_especificacao_requisitos:
     $ registrar("saude_reg_inspecao")
     $ rw_audio_direct("social")
 
-    show developer_quality serious at sa_lugar(right_zoom)
     $ cam25_foco(0.76, 0.34, 1.16)
-    developer_quality "Posso inspecionar também? Requisito estranho ou fora do padrão a gente corta agora, antes que complique a vida do time!" id scene_12_especificacao_requisitos_91f141e1
-    show developer_requirements mesa enthusiastic
-    $ cam25_foco(0.32, 0.34, 1.12)
-    developer_requirements "Combinado! Com mais gente olhando, passa menos erro." id scene_12_especificacao_requisitos_8f0d9c7d
-    $ cam25_sai()
-
-    show developer_quality thinking at sa_lugar(right_zoom)
     developer_quality "Aliás, já ouviu falar das categorias clássicas? Informação ausente, ambígua, inconsistente, redundante, estranha... Toda vez que for revisar, tenta achar pelo menos uma!" id scene_12_especificacao_requisitos_6e6784da
     "{i}Vocês debatem exemplos, e [NOME_DEVELOPER_QUALITY] destaca um erro clássico:{/i}"
 
@@ -285,60 +306,68 @@ label scene_12_especificacao_requisitos:
 # Os casos de quem errou a primeira. Quem erra o caso ouve o porquê e responde de novo.
 label sa_caso_had:
     $ leitura_enganos = []
+    "{i}[NOME_DEVELOPER_TEST] vira a folha e desenha duas telas.{/i}"
+    show developer_requirements at sa_leitura_ouve
+    show developer_test mesa confident at sa_leitura_colega
     show screen leitura_papel(_("Escala inventada, só para testar"), _("Pergunta 1: 2 pontos\nPergunta 2: em branco\nPergunta 3: 1 ponto"))
     with dissolve
 
 label sa_caso_had.pergunta:
     menu (tipo="trabalho", questao="saude_d12_had", coluna=LEITURA_OPCOES):
-        developer_requirements "Pra uma pessoa, branco vale zero. Pra outra, o sistema só soma depois de tudo respondido. O que aparece nas telas?"
+        developer_test "Uma conta o branco como zero. A outra só soma depois de tudo respondido. O que aparece em cada tela?"
         "As duas esperam a resposta.":
             if leitura_errar("esperam"):
                 jump sa_caso_had.outra_vez
-            developer_requirements "Uma espera, sim. Na outra o branco já virou zero, e a soma saiu."
+            developer_test "Só uma espera. Na outra o branco virou zero, e a soma já saiu."
             jump sa_caso_had.pergunta
         "As duas mostram 3 pontos.":
             if leitura_errar("mostram"):
                 jump sa_caso_had.outra_vez
-            developer_requirements "Uma mostra, sim, porque branco virou zero. E a que espera tudo?"
+            developer_test "Uma mostra, porque o branco virou zero. E a que ainda tá esperando?"
             jump sa_caso_had.pergunta
         "Uma mostra 3, a outra espera." (ajuda=True, orientacao=_("A regra do branco muda o resultado. Quem conta zero soma 2, 0 e 1. Quem espera todas as respostas ainda não mostra nada.")):
             $ leitura_certo()
-    developer_requirements "Mesma ficha, dois resultados, e ninguém errou. Faltou a regra. É isso que a gente chama de informação ausente."
+    developer_test "Mesma ficha, dois resultados. E qual eu aprovo? Do jeito que tá escrito, as duas passam."
+    hide developer_test
+    show developer_requirements mesa neutral at sa_leitura_perto
+    with dissolve
+    developer_requirements "Ninguém errou a conta. Faltou a regra. É isso que a gente chama de informação ausente."
     return
 
 label sa_caso_had.outra_vez:
     if leitura_dica():
-        developer_requirements "Uma tela de cada vez. Na primeira, põe zero no lugar do branco e soma."
+        developer_test "Faz uma tela de cada vez. Na primeira, põe zero no lugar do branco e soma."
     else:
         call leitura_lembrar from _sa_caso_had_lembrar
     jump sa_caso_had.pergunta
 
 label sa_caso_cerveja:
     $ leitura_enganos = []
+    developer_ai "Bora testar com aquele relatório que eu queria montar?"
     show screen leitura_papel(_("Duas fichas de teste"), _("Ficha 03. Substância: álcool\nFicha 08. Substância: outra, \"cerveja\""))
     with dissolve
 
 label sa_caso_cerveja.pergunta:
     menu (tipo="trabalho", questao="saude_d12_substancias", coluna=LEITURA_OPCOES):
-        developer_requirements "Agora tem a lista e tem o campo \"outra\". No relatório de álcool só saiu a ficha 03. O que a gente muda no requisito?"
+        developer_ai "Faz de conta que a ficha já tem a lista e o campo \"outra\". No relatório de álcool só saiu a 03. Cadê a cerveja? O que a gente muda no requisito?"
         "Tirar o campo \"outra\" da ficha.":
             if leitura_errar("tirar"):
                 jump sa_caso_cerveja.outra_vez
-            developer_requirements "Aí quem usa uma coisa fora da lista some de novo."
+            developer_ai "Aí quem usa uma coisa fora da lista some de novo."
             jump sa_caso_cerveja.pergunta
         "Pôr exemplos ao lado de cada nome." (ajuda=True, orientacao=_("A cerveja é álcool, mas quem preencheu não reconheceu o nome da lista. Exemplos ao lado do nome ajudam a achar o lugar certo, e o campo aberto continua para o resto.")):
             $ leitura_certo()
         "Trocar a lista por um campo aberto.":
             if leitura_errar("aberto"):
                 jump sa_caso_cerveja.outra_vez
-            developer_requirements "Cada um ia escrever de um jeito, e a conta nunca ia fechar."
+            developer_ai "Eu ia escrever de um jeito, você de outro, e a conta nunca ia fechar."
             jump sa_caso_cerveja.pergunta
-    developer_requirements "Álcool, e do lado: cerveja, vinho, cachaça. Quem preenche acha o lugar na hora."
+    developer_ai "Álcool, e do lado: cerveja, vinho, cachaça. Aí quem preenche acha o lugar na hora."
     return
 
 label sa_caso_cerveja.outra_vez:
     if leitura_dica():
-        developer_requirements "A cerveja tinha lugar na lista. Por que quem preencheu não achou?"
+        developer_ai "A cerveja tinha lugar na lista. Então por que quem preencheu não achou?"
     else:
         call leitura_lembrar from _sa_caso_cerveja_lembrar
     jump sa_caso_cerveja.pergunta
@@ -350,25 +379,25 @@ label sa_caso_faixas:
 
 label sa_caso_faixas.pergunta:
     menu (tipo="trabalho", questao="saude_d12_fagerstrom", coluna=LEITURA_OPCOES):
-        developer_requirements "Com esses quatro testes, qual engano passa sem ninguém ver?"
+        developer_test "Com esses quatro testes, qual engano passa sem ninguém ver?"
         "O 5 aparecer como elevada." (ajuda=True, orientacao=_("Um engano só aparece quando o número errado está entre os testes. O 2, o 3, o 7 e o 8 já estão na lista. O 5 ainda não foi conferido.")):
             $ leitura_certo()
         "O 3 aparecer como muito baixa.":
             if leitura_errar("tres"):
                 jump sa_caso_faixas.outra_vez
-            developer_requirements "O 3 tá na lista de testes. Esse ia acusar na hora."
+            developer_test "O 3 tá na lista de testes. Esse ia acusar na hora."
             jump sa_caso_faixas.pergunta
         "O 8 aparecer como elevada.":
             if leitura_errar("oito"):
                 jump sa_caso_faixas.outra_vez
-            developer_requirements "O 8 a gente testa. Ia dar vermelho."
+            developer_test "O 8 a gente testa. Ia dar vermelho."
             jump sa_caso_faixas.pergunta
-    developer_requirements "O 5 mora sozinho numa faixa, com borda dos dois lados. E a gente não testou nenhuma."
+    developer_test "O 5 mora sozinho numa faixa, com borda dos dois lados. E a gente não testou nenhuma."
     return
 
 label sa_caso_faixas.outra_vez:
     if leitura_dica():
-        developer_requirements "Risca da tabela os números que a gente testa. Quem sobrou?"
+        developer_test "Risca da tabela os números que a gente testa. Quem sobrou?"
     else:
         call leitura_lembrar from _sa_caso_faixas_lembrar
     jump sa_caso_faixas.pergunta
@@ -380,25 +409,25 @@ label sa_caso_medicao:
 
 label sa_caso_medicao.pergunta:
     menu (tipo="trabalho", questao="saude_d12_desempenho", coluna=LEITURA_OPCOES):
-        developer_requirements "O requisito pede 95%% em menos de 2 segundos, com 100 pessoas. O que esse resultado diz?"
+        developer_quality "O requisito pede 95%% em menos de 2 segundos, com 100 pessoas. Aqui deu 1 segundo em cada tentativa. Dá pra aprovar?"
         "Aprovado: as 100 ficaram no prazo.":
             if leitura_errar("aprovado"):
                 jump sa_caso_medicao.outra_vez
-            developer_requirements "As cem vezes, sim. Só que foi uma pessoa, uma vez atrás da outra. O texto fala de cem pessoas juntas."
+            developer_quality "As cem vezes, sim. Só que era uma pessoa, uma vez atrás da outra. O texto fala de cem pessoas juntas."
             jump sa_caso_medicao.pergunta
         "Reprovado: passou dos 95%% pedidos.":
             if leitura_errar("reprovado"):
                 jump sa_caso_medicao.outra_vez
-            developer_requirements "Passar é bom! 95%% é o mínimo."
+            developer_quality "Passar de 95%% é bom! Esse é o mínimo."
             jump sa_caso_medicao.pergunta
         "Em aberto: havia uma pessoa usando." (ajuda=True, orientacao=_("O requisito fala de até 100 pessoas usando ao mesmo tempo. A medição teve uma pessoa só, então ainda não responde se ele foi cumprido.")):
             $ leitura_certo()
-    developer_requirements "Mediram o sistema vazio. Falta escrever a carga, a ferramenta e quem faz o quê na hora de medir."
+    developer_quality "Pois é, mediram o sistema vazio. E se entrarem cem de uma vez? Vamos combinar o que cada uma faz e qual ferramenta a gente usa pra medir."
     return
 
 label sa_caso_medicao.outra_vez:
     if leitura_dica():
-        developer_requirements "Olha o 100 do papel e o 100 do requisito. São cem do quê?"
+        developer_quality "Olha o 100 do papel e o 100 do requisito. São cem do quê?"
     else:
         call leitura_lembrar from _sa_caso_medicao_lembrar
     jump sa_caso_medicao.pergunta

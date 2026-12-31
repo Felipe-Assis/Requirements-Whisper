@@ -497,7 +497,7 @@ testsuite evo_saude:
 
     # P11 ----------------------------------------------------------------
     testcase crise_lembra_o_combinado:
-        parameter caso = [("daily", "um número só", "Então é nessa virada"), ("documento", "Abri o documento de riscos", "Então a gente descobre agora"), ("ad_hoc", "um de cada vez", "E o que a gente ainda não sabe"), ("", "Segura o deploy", "Segura o deploy")]
+        parameter caso = [("daily", "um número só", "Então é nessa virada"), ("documento", "Abri o documento de riscos", "Então a gente descobre agora"), ("ad_hoc", "um de cada vez", "E o que ainda falta descobrir"), ("", "Segura o deploy", "Segura o deploy")]
         $ flag_risco = caso[0]
         run Jump(rw_teste_fala_interna("scene_20_deploy_final", "Segura o deploy"))
         advance until screen "choice"

@@ -188,13 +188,13 @@ label scene_20_deploy_final:
         hide developer_quality
         with dissolve
     elif flag_risco == "ad_hoc":
-        show developer_requirements serious at sa_lugar(right_zoom)
+        show developer_management thinking at sa_lugar(right_zoom)
         with dissolve
-        developer_requirements "Gente, um de cada vez. O que a gente sabe?"
+        developer_management "Gente, um de cada vez. O que a gente já viu acontecer?"
         developer_test "Mil passa. Mil e um trava."
-        developer_requirements "E o que a gente ainda não sabe?"
+        developer_management "Certo, isso a gente sabe. E o que ainda falta descobrir?"
         developer_test "Por quê."
-        hide developer_requirements
+        hide developer_management
         with dissolve
     hide developer_test
 
