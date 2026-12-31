@@ -44,7 +44,7 @@ label gente_assuntos(cid, opiniao=True, retomada=False):
             "Chamar pro jogo deste sábado" if not ga_torcida and im_semana_atual != 5:
                 call gente_convite(cid) from _gente_assuntos_convite
             "Não vou chamar agora":
-                pass
+                "{i}Você resolve deixar o convite pra depois. Por enquanto, o jogo fica fora da conversa.{/i}"
     $ ga_opiniao = gente_opiniao(cid) if opiniao else None
     if ga_opiniao:
         $ ga_texto = ga_opiniao[0]
@@ -53,7 +53,7 @@ label gente_assuntos(cid, opiniao=True, retomada=False):
                 call expression ga_opiniao[1] from _gente_assuntos_opiniao
                 $ gente_marcar("opiniao_" + cid)
             "Deixar a pergunta para outro dia":
-                pass
+                "{i}Você guarda a pergunta e deixa a conversa seguir.{/i}"
     return
 
 
@@ -210,7 +210,7 @@ label convivencia_joana_livro:
             st_npc_joana "Já faz oitenta páginas! Eu, no lugar dela, tinha mudado de cidade."
         "Quer uma indicação pra depois?":
             show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana
-            st_npc_joana "Quero. Mas me indica um de que você não gostou. Tô curiosa."
+            st_npc_joana "Quero! Agora eu fiquei curiosa. Qual foi o último livro que você leu e pensou “esse eu não indico pra ninguém”?"
     $ g2_passeio_camera("joana_livro", 2)
     st_npc_joana "Agora me dá licença, que faltam duas páginas."
     return
@@ -318,7 +318,7 @@ label gente_opiniao_ademar:
     favor_ademar "Tá bonito. Agora, onde é? ... Ah, aqui embaixo. Se eu tive que procurar, o ônibus já passou."
     menu (tipo="conversa"):
         "Vou pedir para subirem o endereço":
-            favor_ademar "Pede. E põe o ponto de ônibus, que é por ele que eu chego."
+            favor_ademar "Pede, sim. E olha… põe ali o ponto onde eu desço do ônibus. Aí eu já sei chegar."
         "O senhor gosta de futebol?":
             show favor_ademar alternativo_reacao
             favor_ademar "Gosto de ver no cinema. Passava futebol antes do filme, com a bola enorme na tela."
@@ -357,7 +357,7 @@ label gente_nara_pedido:
     $ gente_marcar("nara_janela")
     # Na semana 7 não sobra outro encontro para desempatar o horário.
     if im_semana_atual == 7:
-        favor_nara "E já me diz a hora, que eu grampeio logo. Que horas são nessa janela?"
+        favor_nara "Peraí, antes de eu grampear… Nessa janela aí, acabou de escurecer ou já tá bem tarde?"
         menu (tipo="conversa"):
             "Logo que escurece":
                 $ gente_nara = dict(gente_nara, hora="cedo")
