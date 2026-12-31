@@ -47,7 +47,8 @@ init 12 python:
             return False
         if _partidas_lidas.get(slot) != mtime:
             try:
-                renpy.loadsave.location.load(slot)
+                if not renpy.loadsave.location.load(slot)[0]:
+                    return False
                 # A carga do motor faz esta mesma busca e para com erro se o JSON for número ou vazio.
                 "_traceback" in renpy.slot_json(slot)
             except Exception:
@@ -186,8 +187,10 @@ init 12 python:
         if renpy.display.focus.focus_type == "keyboard":
             SetScreenVariable("escolhida", slot)()
 
-    def partidas_ir(pagina, parte=0):
-        return [SetField(persistent, "_file_page", pagina), SetScreenVariable("pagina_auto", parte), SetScreenVariable("foco", None)]
+    def partidas_ir(salvando, pagina, parte=0):
+        # Em Carregar, quem volta a uma página cai de novo na partida mais recente dela.
+        esquecer = [] if salvando else [SetScreenVariable("escolhida", None)]
+        return [SetField(persistent, "_file_page", pagina), SetScreenVariable("pagina_auto", parte), SetScreenVariable("foco", None)] + esquecer
 
 # As escolhas moram aqui: SetScreenVariable só alcança a tela de fora, nunca a chamada com use.
 screen save():
@@ -231,9 +234,9 @@ screen partidas(titulo, salvando, escolhida, foco, pagina_auto):
     $ ordem = antes + [(str(n), 0) for n in range(1, ultima + 1)]
     $ lugar = ordem.index((pagina, parte))
     if lugar > 0:
-        key "save_page_prev" action partidas_ir(*ordem[lugar - 1])
+        key "save_page_prev" action partidas_ir(salvando, *ordem[lugar - 1])
     if lugar < len(ordem) - 1:
-        key "save_page_next" action partidas_ir(*ordem[lugar + 1])
+        key "save_page_next" action partidas_ir(salvando, *ordem[lugar + 1])
     $ alvo = foco if foco in slots else aberta
     if alvo and renpy.can_load(alvo):
         key "save_delete" action [SetScreenVariable("escolhida", alvo), PartidaApagar(alvo)]
@@ -246,28 +249,28 @@ screen partidas(titulo, salvando, escolhida, foco, pagina_auto):
                 text_size tam
                 id "pagina_minhas"
                 selected not automaticas
-                action partidas_ir("1")
+                action partidas_ir(salvando, "1")
             if not salvando:
                 textbutton _("Rápidos e automáticos"):
                     style "painel_botao"
                     text_size tam
                     id "pagina_automaticos"
                     selected automaticas
-                    action partidas_ir("auto")
+                    action partidas_ir(salvando, "auto")
             null width 20
             if automaticas:
                 for n in range(partes):
-                    use partidas_pagina(str(n + 1), n == parte, partidas_ir("auto", n))
+                    use partidas_pagina(str(n + 1), n == parte, partidas_ir(salvando, "auto", n))
             else:
                 # Quem tem partida além da página 9 vê sete por vez e as setas, no mesmo espaço dos nove números.
                 $ por_vez = 9 if ultima == 9 else 7
                 $ inicio = (int(pagina) - 1) // por_vez * por_vez
                 if inicio:
-                    textbutton "<" style "partida_pagina" id "paginas_anteriores" selected False action partidas_ir(str(inicio)) alt _("Páginas anteriores")
+                    textbutton "<" style "partida_pagina" id "paginas_anteriores" selected False action partidas_ir(salvando, str(inicio)) alt _("Páginas anteriores")
                 for n in range(inicio + 1, min(inicio + por_vez, ultima) + 1):
-                    use partidas_pagina(str(n), pagina == str(n), partidas_ir(str(n)))
+                    use partidas_pagina(str(n), pagina == str(n), partidas_ir(salvando, str(n)))
                 if inicio + por_vez < ultima:
-                    textbutton ">" style "partida_pagina" id "paginas_seguintes" selected False action partidas_ir(str(inicio + por_vez + 1)) alt _("Páginas seguintes")
+                    textbutton ">" style "partida_pagina" id "paginas_seguintes" selected False action partidas_ir(salvando, str(inicio + por_vez + 1)) alt _("Páginas seguintes")
                 fixed:
                     xysize (230, 60)
                     order_reverse True

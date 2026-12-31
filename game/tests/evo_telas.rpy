@@ -354,10 +354,11 @@ init python:
             return b""
         if caso == "truncado":
             return bons[:len(bons) // 2]
+        trocas = {"miolo": {}, "log_vazio": {"log": b""}}.get(caso, {"json": caso})
         novo = io.BytesIO()
         with zipfile.ZipFile(io.BytesIO(bons)) as antigo, zipfile.ZipFile(novo, "w") as z:
             for nome in antigo.namelist():
-                z.writestr(nome, caso if nome == "json" and caso != "miolo" else antigo.read(nome))
+                z.writestr(nome, trocas[nome] if nome in trocas else antigo.read(nome))
         if caso == "miolo":
             # O arquivo abre e lista o conteúdo; só a partida lá dentro está estragada.
             bons = bytearray(novo.getvalue())
@@ -925,6 +926,40 @@ testsuite evo_partidas:
         keysym "K_ESCAPE"
         pause until not screen "load"
 
+    testcase mudar_de_pagina_esquece_a_escolha:
+        $ rw_partida_escrever("8-3", b"")
+        run ShowMenu("load")
+        pause until screen "load"
+        click id "slot_3"
+        pause 0.2
+        assert eval rw_partida_titulo("load") == "Não pode ser aberta"
+        click id "pagina_9"
+        pause 0.2
+        click id "pagina_8"
+        pause 0.2
+        assert eval rw_partida_titulo("load") == "Semana 4, 14h30"
+        # Pela roda também.
+        click id "slot_3"
+        move pos (100, 1000)
+        scroll amount 1
+        pause 0.2
+        scroll amount -1
+        pause 0.2
+        assert eval persistent._file_page == "8" and rw_partida_titulo("load") == "Semana 4, 14h30"
+        keysym "K_ESCAPE"
+        pause until not screen "load"
+        # Em Salvar, a escolha continua.
+        run ShowMenu("save")
+        pause until screen "save"
+        click id "slot_2"
+        click id "pagina_9"
+        pause 0.2
+        click id "pagina_8"
+        pause 0.2
+        assert eval rw_partida_titulo("save") == "Semana 4, 14h30"
+        keysym "K_ESCAPE"
+        pause until not screen "save"
+
     testcase salvar_abre_na_primeira:
         run ShowMenu("save")
         pause until screen "save"
@@ -933,7 +968,7 @@ testsuite evo_partidas:
         pause until not screen "save"
 
     testcase arquivo_ilegivel:
-        parameter caso = ["zero", "truncado", "miolo"]
+        parameter caso = ["zero", "truncado", "miolo", "log_vazio"]
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ renpy.copy_save("8-2", "8-4")
