@@ -36,7 +36,7 @@ define PLANOS_STARTUP = {
     },
     "startup_terraco_noite": {
         "fundo": "images/bg/startup_terraco_noite.png", "piso": (510, 1080),
-        "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
+        "lugares": {"perto": (640, 0.80), "meio": (945, 0.37), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
         "pos": {"esquerda": (700, 0.55), "centro": (870, 0.50), "direita": (1500, 0.55)},
     },
     # Tempo livre: o terraço de dia, a sala de vidro e o auditório do Demo Day.
@@ -67,7 +67,7 @@ define PLANOS_STARTUP = {
     "casarao_reuniao_quadro": {
         "fundo": "images/planos/casarao_quadro_fundo.webp", "meio": "images/planos/casarao_quadro_meio.webp",
         "piso": (500, 1010),
-        "lugares": {"quadro": (590, 0.56), "porta": (300, 0.62), "meio": (940, 0.64), "mesa": (1270, 0.74), "ponta": (1560, 0.9), "sentado": (1590, 1.0, 90)},
+        "lugares": {"quadro": (590, 0.56), "porta": (300, 0.62), "meio": (940, 0.64), "mesa": (1270, 0.74), "ponta": (1560, 0.9), "sentado": (1590, 0.88)},
         "pos": {"esquerda": (590, 0.56), "centro": (1120, 0.74), "direita": (1560, 0.9)},
     },
     # A mesma sala, sentado à mesa, com a janela ao fundo.
@@ -109,7 +109,7 @@ define PLANOS_STARTUP = {
     "startup_coworking_janela": {
         "fundo": "images/planos/startup_janela_fundo.webp", "meio": "images/planos/startup_janela_meio.webp",
         "piso": (462, 1130),
-        "lugares": {"digitando": (760, 0.86, 70), "atras": (1180, 0.72), "longe": (1440, 0.5), "sentada": (1330, 0.84, 70), "perto": (1560, 0.94)},
+        "lugares": {"digitando": (760, 0.86, 70), "atras": (1180, 0.72), "longe": (1440, 0.5), "sentada": (1330, 0.84, 70), "perto": (1560, 0.94), "bancada": (1400, 0.82)},
         "pos": {"esquerda": (760, 0.84), "centro": (1180, 0.74), "direita": (1440, 0.62)},
     },
     "startup_coworking_janela_tarde": {
@@ -168,6 +168,8 @@ define PLANOS_STARTUP = {
 }
 
 image bg casarao_reuniao_quadro = "images/planos/casarao_quadro_fundo.webp"
+# A borda de trás cobre a base das cadeiras e o fim das poses.
+image cenario_meio st_reuniao = Transform(PLANOS_STARTUP["casarao_reuniao_quadro"]["meio"], crop=(0, 172, 1488, 837), xysize=(1920, 1080))
 image bg casarao_reuniao_mesa = "images/planos/casarao_mesa_fundo.webp"
 image bg startup_coworking_parede = "images/planos/startup_parede_fundo.webp"
 image bg startup_coworking_parede_tarde = "images/planos/startup_parede_tarde_fundo.webp"
@@ -304,11 +306,13 @@ init 2 python:
         partes = [(0, 0), Solid("#0000", xysize=(1000, 1500))]
         for i, texto in enumerate(caixas):
             y = 20 + i * 370
-            partes += [(40, y), _qc_contorno(920, 230, azul, 14), (90, y + 40), _qc_texto(texto, 118, azul)]
+            tamanho = 96 if etapa == 2 and i == 3 else 118
+            partes += [(40, y), _qc_contorno(920, 230, azul, 14), (90, y + 99 - tamanho // 2), _qc_texto(texto, tamanho, azul)]
             if i < 3:
                 partes += [(430, y + 205), _qc_texto("↓", 130, azul)]
         store.quadro_cena_id = ""
-        renpy.show("quadro_cena", what=localidade_material_projetado(Composite((1000, 1500), *partes), st_vidro_quad(0, 0.12, 0.94, -0.21, 0.30), (1920, 1080)),
+        # A última caixa precisa ficar acima da fala mesmo com Texto maior.
+        renpy.show("quadro_cena", what=localidade_material_projetado(Composite((1000, 1500), *partes), st_vidro_quad(0, 0.12, 0.94, -0.34, 0.17), (1920, 1080)),
                    behind=[t for t in renpy.get_showing_tags("master") if t not in ("bg", "quadro_cena")])
 
 transform st_passo(x0, y0, z0, x1, y1, z1, t):
