@@ -343,6 +343,8 @@ testsuite intermissoes:
         pause until screen "say" timeout 5
         assert eval IM_DIAG.telas[rw_telas:] == ["deslocamento", "transicao"]
         assert eval im_local == "bandejao" and (game_hour, game_minute) == (15, 30)
+        advance until screen "choice"
+        click "E funciona?"
         advance until screen "im_interior"
         assert eval (game_hour, game_minute) == (16, 0) and im_minutos == 150
         click id "im_interior_mapa"
