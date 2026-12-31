@@ -417,7 +417,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | J19 arte | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-arte.md) | | | Astra faz, Opus revisa; escolhidos pelo dono em 31/12: Nina 3 (folhagem e pantacourt azul, sem material de costura) e Trilhos 2 (polo verde-escura, filetes de ouro, short branco) |
 | J19 história | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-historia.md) | | | Opus faz, Astra revisa falas e código |
 | J19 Saúde e Rafael | pedido escrito, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-saude.md) | | | espera: 3B e 2C juntas |
-| Encaixe 2 | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/encaixe-2.md) | | | corpos cortados em Só o texto; Astra faz, Opus revisa |
+| Encaixe 2 | na main em `c0f7b70f` | `4769b47d`, `9bf16502` | lint e nove suítes na junção (`provas/enc2/junta`), 0 falhas | traduzir a frase da Rayane na orla |
 | 4A | em andamento, só amostras | | Na R9, 42 de 48 vozes “Combina”, cinco “Quase” e uma “Não combina” (Rafa); trocas da R10 aceitas; Joseph terceira voz e direção aprovadas em 29/12 | regravar as onze monótonas |
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
