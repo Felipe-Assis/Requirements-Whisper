@@ -33,7 +33,7 @@ init python:
     RW_MAPA_LARGURAS = {"republica": 220, "predio_projeto": 300, "praca_campus": 220, "instituto": 270,
                         "bandejao": 230, "casarao": 330, "cafe_esquina": 170, "orla": 280, "aterro": 300,
                         "torre_vertice": 270, "aceleradora": 320, "subestacao": 260, "casa_joice": 190,
-                        "mercado": 200, "cineclube": 230, "galeria": 240, "academia": 230, "pontes": 240}
+                        "mercado": 200, "padaria": 190, "cineclube": 230, "galeria": 240, "academia": 230, "pontes": 240}
 
     def rw_mapa_caminhos():
         """Todos os caminhos de imagem que o motor do mapa usa."""
