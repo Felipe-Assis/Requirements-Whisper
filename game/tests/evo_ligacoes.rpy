@@ -602,6 +602,16 @@ testsuite evo_ligacoes:
         pause 0.5
         assert eval AMIGOS_DATA["npc_roommate"]["portrait"] in rw_lig_imagens("app_contatos")
 
+    # A ficha diz 19h20. Mais tarde do que isso, Recentes mostra a hora em que vocês ligaram.
+    testcase hora_da_sonia:
+        parameter hora = [((19, 10), "19:20"), ((19, 45), "19:45")]
+        $ rw_lig_preparar("saude", 7)
+        $ game_hour, game_minute = hora[0]
+        $ rw_lig_menus("primeira")
+        run Call("rw_lig_cena", "ligacao_sonia_s7")
+        advance until "Depois da cena."
+        assert eval rw_lig_linha("sonia_s7")["hora"] == hora[1] == "%02d:%02d" % (game_hour, game_minute)
+
     # "Você ligou" mostra a hora e a semana em que você ligou, e não as da chamada perdida.
     testcase hora_do_retorno:
         $ rw_lig_preparar("startup", 3)
