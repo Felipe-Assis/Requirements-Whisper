@@ -191,6 +191,9 @@ label abertura_manha:
     "Seu celular vibra com uma notificação sobre oportunidades de estágio." id scene_1_quarto_7ca58c27
     call quarto_pegar("celular") from _quarto_pegar_celular
     $ add_to_inventory("celular")
+    # O aviso da mochila espera os menus da cozinha: sem isto, voltava por cima do Rafa.
+    $ renpy.pause(2.0 if im_animacoes_ligadas() else 1.2)
+    $ hud_avisos_limpar()
     hide screen quarto_ambiente
 
     scene bg favor_republica_cozinha

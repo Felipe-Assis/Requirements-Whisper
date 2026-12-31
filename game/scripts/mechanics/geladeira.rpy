@@ -26,6 +26,15 @@ init python:
     # Onde a escala fica presa em cada cozinha: centro, tamanho e giro do papel, em 1920x1080.
     GELADEIRA_LUGAR = {"manha": (1452, 452, 0.23, -3), "noite": (1712, 500, 0.27, -2)}
 
+    def geladeira_na_mao():
+        """Os papéis da porta estão grandes na tela? Então não ficam também na geladeira."""
+        tela = renpy.get_screen("geladeira_papeis")
+        if tela is None:
+            return False
+        # Antes do primeiro desenho, a tela só guarda os argumentos da chamada.
+        quais = tela.scope["quais"] if "quais" in tela.scope else tela.scope["_args"][0]
+        return not set(quais) <= {"contas", "contas_pagas"}
+
     def geladeira_prende(luz, papel="lista"):
         """Prende os papéis na camada que acompanha o fundo e só sai com geladeira_solta().
         papel: "lista" (por cima da escala), "nome" (escrito na escala) ou "nova" (a do epílogo)."""
@@ -37,7 +46,7 @@ init python:
                             papel_presa(x, y, 1.0, giro - 4)))
         if papel != "nova":
             pecas.append(At("images/abertura/lista.webp", papel_presa(x + (14 if papel == "lista" else -112), y + 10, z, 6)))
-        renpy.show("geladeira_papel", what=Fixed(*pecas), layer="quarto")
+        renpy.show("geladeira_papel", what=ConditionSwitch("geladeira_na_mao()", Null(), "True", Fixed(*pecas)), layer="quarto")
 
     def geladeira_solta():
         renpy.hide("geladeira_papel", layer="quarto")
