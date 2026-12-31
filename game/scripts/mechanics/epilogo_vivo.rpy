@@ -71,6 +71,12 @@ init python:
         return Dissolve(0.8)
 
     # ---------- notebook ----------
+    def epi_entrega():
+        # No Corporativo, a entrega é o Compasso; "SGC" sozinho é o sistema antigo.
+        if current_route() == "corporativo":
+            return __(route_data()["empresa"]) + " · " + __(route_data()["produto"])
+        return __(portal_vaga(current_route())["nome_curto"])
+
     def epi_nota(rota=None):
         rota = rota or current_route()
         av = projeto_avaliar(rota)
@@ -604,7 +610,7 @@ screen epilogo_moldura(cid):
             padding (14, 14)
             add epi_foto(cid, 1440, 810)
         text epi_legenda(cid) size epi_tam(40) color "#f4eee3" xalign 0.5 substitute False
-        text __(portal_vaga(current_route())["nome_curto"]) size epi_tam(24) color "#b9c3c7" xalign 0.5 substitute False
+        text epi_entrega() size epi_tam(24) color "#b9c3c7" xalign 0.5 substitute False
     if dica:
         timer 3.0 action SetScreenVariable("dica", False)
         text _("Toque, Enter ou Esc para voltar."):
@@ -626,6 +632,8 @@ image epi_escuro = Fixed(
 screen epilogo_titulo():
     zorder 20
     $ nota = epi_nota()
+    # A mesma arte, de perto, no trecho sem o título impresso: os cartões cobriam as letras.
+    add Transform("images/bg/tela_conquistas.png", crop=(500, 461, 1000, 563), xysize=(1920, 1080), blur=6.0)
     frame:
         pos (120, 150)
         background Solid("#0f1a22f5")
@@ -634,7 +642,7 @@ screen epilogo_titulo():
         vbox:
             spacing 10
             text _("Oito semanas depois") size epi_tam(84) color "#f4eee3" bold True id "epi_titulo"
-            text __(portal_vaga(current_route())["nome_curto"]) size epi_tam(34) color "#e8b765" substitute False
+            text epi_entrega() size epi_tam(34) color "#e8b765" substitute False
     frame:
         pos (1220, 150)
         xsize 580
