@@ -5,6 +5,32 @@ label rw_lc_chegada:
     "Já na porta."
     return
 
+label rw_lc_visita:
+    if rw_lc_acao:
+        call im_executar(rw_lc_semana, rw_lc_acao) from _rw_lc_executar
+    else:
+        call im_visitar(rw_lc_semana, rw_lc_poi) from _rw_lc_visitar
+    "Já na porta."
+    return
+
+label rw_lc_trajeto:
+    call cidade_trajeto("casarao", "aceleradora") from _rw_lc_trajeto_ida
+    call cidade_trajeto("casarao", "aceleradora") from _rw_lc_trajeto_volta
+    "Já na porta."
+    return
+
+init 1 python:
+    def rw_lc_gente():
+        """Quem já está em cena, além do fundo."""
+        return [t for t in renpy.get_showing_tags("master") if renpy.has_image("side " + t) or t in AMIGOS_DATA or t in ("joice", "favor_nair")]
+
+    def rw_lc_olho():
+        if renpy.get_screen("lugar_titulo"):
+            store.rw_lt_mostrou = True
+
+    if renpy.game.args.command == "test":
+        config.interact_callbacks.append(rw_lc_olho)
+
 testsuite evo_lugar_chegada:
     enabled False
 
@@ -32,6 +58,7 @@ testsuite evo_lugar_chegada:
         $ LUGAR_TITULO_TEMPO = 0
         $ persistent.texto_maior = False
         $ _preferences.transitions = 0
+        $ config.auto_choice_delay = None
         $ rw_lt_calar()
 
     testcase letreiro_e_depois_cartao:
@@ -68,6 +95,67 @@ testsuite evo_lugar_chegada:
         pause until screen "lugar_titulo"
         assert eval lugar_titulos.vistos == ("orla",) and renpy.get_screen("lugar_titulo").scope["lugar"] == "orla"
         assert not screen "cenario_endereco"
+
+    testcase instituto_na_cena_5:
+        # O nome estreia na primeira ida, e não só na avaliação da cena 21, que já mostra o cartão com ele.
+        $ chosen_job = "saude"
+        $ config.auto_choice_delay = 0.3
+        run Jump("scene_5_preparacao_entrevista")
+        advance until "Vocês atravessam juntos" timeout 40
+        assert eval not lugar_titulos.vistos
+        advance until screen "lugar_titulo"
+        assert eval lugar_titulos.vistos == ("instituto",) and rw_lc_gente() == []
+        assert not screen "say"
+        pause 1.6
+        screenshot rw_insp.cap("visita_instituto")
+        pause until "Alguns minutos depois"
+        assert not screen "lugar_titulo"
+        $ rw_lc_lugar = "instituto"
+        run Jump("rw_lc_chegada")
+        pause until screen "cenario_endereco" timeout 2
+        assert not screen "lugar_titulo"
+        pause until "Continuar · Enter"
+        assert eval renpy.get_widget("cenario_endereco", "lugar_cartao_nome") is not None
+
+    testcase visita_sem_chegada:
+        # A casa da Joice e a Praça em dia de feira não têm chegada: o nome vem no lugar, antes das pessoas.
+        parameter caso = [(3, "joice_casa", "casa_joice", ("acao", "joice_casa", "conversar", "joice")), (7, "favor_praca", "praca_campus", None), (7, "favor_praca", "praca_campus", ("acao", "favor_praca", "favor", "feira:preparar"))]
+        $ rw_lc_semana, rw_lc_poi, rw_lc_destino, rw_lc_acao = caso
+        # Na ida pelo favor, com Texto maior: o botão do painel cresce perto do letreiro.
+        $ persistent.texto_maior = caso[1] == "favor_praca" and caso[3] is not None
+        $ chosen_job = "saude"
+        $ rw_contatos_trocados()
+        $ joice_apresentar()
+        $ joice_entrada_semana, joice_convite_casa = 1, True
+        $ im_iniciar(rw_lc_semana)
+        $ set_time(15, 0)
+        $ im_minutos, im_local = 240, "mesa"
+        assert eval cenario_fachada(rw_lc_destino) is None and im_visita_disponivel(rw_lc_poi, rw_lc_semana)
+        run Jump("rw_lc_visita")
+        pause until screen "lugar_titulo"
+        assert eval lugar_titulos.vistos == (rw_lc_destino,) and im_local == rw_lc_poi and rw_lc_gente() == []
+        assert not screen "say"
+        pause 1.6
+        screenshot rw_insp.cap("visita_" + rw_lc_destino + ("_favor" if rw_lc_acao and rw_lc_acao[2] == "favor" else ""))
+        pause until screen "say"
+        assert not screen "lugar_titulo"
+        # Na volta, o nome não aparece de novo.
+        $ im_local, rw_lc_acao = "mesa", None
+        $ im_minutos = 240
+        $ rw_lt_mostrou = False
+        run Jump("rw_lc_visita")
+        pause until "Já na porta."
+        assert eval im_local == rw_lc_poi and not rw_lt_mostrou
+
+    testcase trajeto_da_historia:
+        # Quem chega por um trajeto da história também vê o nome, uma vez.
+        run Jump("rw_lc_trajeto")
+        advance until screen "lugar_titulo"
+        assert eval lugar_titulos.vistos == ("aceleradora",)
+        pause until not screen "lugar_titulo"
+        $ rw_lt_mostrou = False
+        advance until "Já na porta." timeout 40
+        assert eval not rw_lt_mostrou
 
     testcase cartao:
         parameter lugar = ["casarao", "mercado", "predio_projeto", "pontes"]

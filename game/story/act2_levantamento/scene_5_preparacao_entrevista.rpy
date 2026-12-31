@@ -97,6 +97,7 @@ label scene_5_preparacao_entrevista:
     $ advance_minutes(15)
     $ cidade_mostrar("fachada", "instituto")
     with cidade_corte()
+    $ lugar_titulo_chegar("instituto")
     "{i}Alguns minutos depois, tudo pronto para começar a entrevista...{/i}" id scene_5_preparacao_entrevista_35608a35
 
     return

@@ -101,7 +101,6 @@ label rw_rev_meio:
     # O painel ficou aberto e sumiu com a cena: não há mais nada para ler.
     hide screen informacoes_demoday
     hide screen informacoes_mostra
-    hide quadro_cena
     scene bg startup_coworking_manha
     "Outro lugar."
     return
