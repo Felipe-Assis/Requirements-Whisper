@@ -122,6 +122,9 @@ screen jc_foto_tela():
             background Solid("#ffe2a0" if k == i else "#0b2522")
             hover_background Solid("#ffe2a0" if k == i else "#24504a")
             keyboard_focus False
+            # Percorrer a tira é olhar: o som fica para a foto escolhida.
+            hover_sound None
+            activate_sound None
             hovered Function(foto_passa, k)
             action Function(foto_vai, k)
             alt __("Foto {i}").format(i=k + 1)
@@ -155,6 +158,7 @@ screen jc_foto_tela():
                     id "jc_anterior"
                     # No teclado, as setas já passam as fotos.
                     keyboard_focus False
+                    activate_sound None
                     sensitive i > 0
                     action Function(foto_vai, i - 1)
                 textbutton _("Próxima"):
@@ -162,6 +166,7 @@ screen jc_foto_tela():
                     text_size t
                     id "jc_proxima"
                     keyboard_focus False
+                    activate_sound None
                     sensitive i < FOTO_N - 1
                     action Function(foto_vai, i + 1)
                 textbutton _("Ajuda para achar"):
@@ -177,9 +182,7 @@ screen jc_foto_fim():
     zorder 120
     $ rota, i = jc_foto["rota"], jc_foto["i"]
     add foto_montada(rota, i, 1920)
-    use jc_fim_painel(__(foto_titulo(rota, i)), [
-        foto_comentario(rota, i),
+    use jc_fim_painel(__("Foto {n} escolhida").format(n=i + 1), [
+        __(foto_titulo(rota, i)) + ". " + foto_comentario(rota, i),
         __("Conquista: Foto da equipe. No fim da história, a foto pode ir para o mural do seu quarto.")],
-        foto_montada(rota, i, 760))
-    if jc_movimento():
-        add Solid("#ffffff") at foto_clarao
+        foto_montada(rota, i, 760), borda=At(Solid("#ffffff"), foto_clarao) if jc_movimento() else None)

@@ -389,7 +389,6 @@ init python:
         if i == e["i"]:
             return
         e["i"] = i
-        rw_audio_ui("ui_focus")
         if i not in e["viu"]:
             e["viu"].append(i)
             falas = FOTO_FALAS[e["rota"]]
