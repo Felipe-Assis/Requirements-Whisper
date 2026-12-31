@@ -153,7 +153,7 @@ screen say(who, what):
                 ypos (26 - borda)
                 background None
                 padding (0, 0)
-                text fala_nome(who) id "who" size (40 if maior else 34) outlines fala_contorno()
+                text fala_nome(who) id "who" bold True size (40 if maior else 34) outlines fala_contorno()
 
             $ gravacao = rw_voz_arquivo(renpy.get_translation_identifier())
             if gravacao:
@@ -177,6 +177,7 @@ screen say(who, what):
             ypos ((92 if who is not None else 48) - borda)
             xsize ((1320 if retrato else 1480) + 2 * borda)
             size (tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size)
+            line_spacing 6
             color "#f5f0e7"
 
     ## No toque, a barra de botões não tem fundo próprio.
@@ -333,7 +334,7 @@ screen choice_selo(t, maior=False):
         hbox:
             spacing 8
             add Solid(selo["cor"]) xsize 5 ysize (34 if maior else 28) yalign 0.5
-            text selo["icone"] style "choice_selo_text" color selo["cor"] size (30 if maior else 24) yalign 0.5
+            text selo["icone"] style "choice_selo_text" font "DejaVuSans.ttf" prefer_emoji False color selo["cor"] size (30 if maior else 24) yalign 0.5
             text selo["rotulo"] style "choice_selo_text" color selo["cor"] size (24 if maior else 20) yalign 0.5
 
 screen choice_orientacao(items, maior, largura, estreita_maior=False):
