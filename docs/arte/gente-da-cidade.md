@@ -4,6 +4,8 @@ Arte em `game/images/evolucao/gente/`, declarada em [gente_imagens.rpy](../../ga
 
 Use as [referências do estilo C](README.md) e [estilo_padrao.py](../../tools/arte/estilo_padrao.py). Na edição, a primeira imagem determina identidade e composição. Anexe o escritório para o traço dos cenários, Emily e a prancha de rostos para as pessoas. Fundo horizontal 1536×1024, perspectiva precisa e textura leve de papel. Corpo inteiro 1024×1536 RGBA, centralizado com ambas as solas inteiras, sem sombra projetada. Preserve a anatomia, pele, cabelo e expressão da referência salvo a mudança indicada. Sem letras, números ou marcas. Aplique o enquadramento de cobertura em 1920×1080 aos fundos. As posições abaixo são em pixels dessa tela, antes de qualquer movimento de câmera.
 
+Na revisão, mantenha os 34 corpos em PNG. Exporte os fundos e as peças de cena em WebP com as qualidades de [cidade_viva.py](../../tools/cenarios/cidade_viva.py), 90 para fundo e 88 para camada transparente, método 6. Conserve a área original dos planos para o recorte de `bg_cobrir`. Reduza a bola para 272×272 e os dois placares para 843×562 com Lanczos, com folga de duas vezes incluindo a câmera. As declarações repõem a escala original para preservar o recorte do conserto e o zoom em campo.
+
 ## Padaria
 
 No plano geral, mantenha os pés de quem conversa entre x=530 e x=1040 com base em y=1010 e zoom 0,45. Mais à direita, a sola invade o rodapé da vitrine.
@@ -53,5 +55,7 @@ Use o segundo estudo em Antônio como referência do uniforme. Polo verde-escura
 | Rayane · `st_npc_rayane/neutral` | Mão no quadril e punho erguido | Chuta olhando para o outro lado |
 | César · `developer_test/confident` | Dois polegares para cima | Corre para a esquerda com o joelho alto |
 | Kauã · `co_dev/neutral` | Ri com o punho erguido | Vira para correr à direita |
+
+Na revisão das nove poses de Nina, Joice e Rayane e dos três quadros de corrida, edite apenas o calção branco. Use o corte solto de Antônio, com a barra pouco acima do joelho. Na torcida, alongue o jeans azul e o short coral até o meio da coxa. Preserve a arte original fora da área do ajuste e confira o alfa entre as pessoas.
 
 Para Joice na torcida, volte à base de passeio e mantenha a roupa. Para as sombras, use `medir` de [sombra_solas.py](../../tools/sombra_solas.py) na arte final. Nas poses com um pé no ar, repita o ponto da chuteira apoiada para os dois recortes.
