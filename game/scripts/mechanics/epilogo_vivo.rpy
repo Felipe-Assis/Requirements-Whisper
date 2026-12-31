@@ -58,7 +58,7 @@ init python:
     EPI_VISTO_NA_COZINHA = {
         "saude": _("Você e o {nome} viram a ficha de exemplo que parou no meio."),
         "startup": _("Você e o {nome} viram os dois almoços na lista de exemplo."),
-        "corporativo": _("Você e o {nome} leram a manchete de 2008."),
+        "corporativo": _("Você e o {nome} leram sobre a troca do sistema que o Grupo Vértice usa desde 2008."),
     }
 
     def epi_tam(base):
@@ -202,26 +202,43 @@ init python:
         renpy.save_persistent()
         renpy.restart_interaction()
 
+    def _epi_mesma(a, b):
+        return (a["rota"], a["cg"]) == (b["rota"], b["cg"])
+
+    def epi_conferir_cortica():
+        """Separa o que já estava na cortiça antes desta partida e tira da conta o que saiu de lá."""
+        marca, atuais = curta_marca, epi_lembrancas()
+        if marca.antes is None:
+            marca.antes, marca.gravadas = atuais, atuais
+            return
+        for f in marca.gravadas:
+            if f in atuais:
+                continue
+            # Junto com ela sai a antiga igual que ela cobria.
+            marca.antes = [a for a in marca.antes if a != f and not (_epi_mesma(a, f) and a not in marca.gravadas)]
+            if f == marca.enviada:
+                marca.enviada_saiu = True
+        # O que apareceu por fora desta conta: de outra empresa, veio de outra partida e fica. Da mesma,
+        # é a foto de um caminho desfeito ao carregar, e a que vai ser guardada toma o lugar dela.
+        marca.antes = [f for f in atuais if f not in marca.gravadas and f not in marca.antes and f["rota"] != current_route()] + marca.antes
+        marca.gravadas = atuais
+
     def epi_guardar_lembranca():
         cid, rota = store.epi_mural_cg, current_route()
         if cid not in epi_fotos_vistas():
             return
-        if curta_marca.antes is None:
-            curta_marca.antes = epi_lembrancas()
+        epi_conferir_cortica()
         novas = [{"rota": rota, "cg": cid}]
         if store.curta_envio:
             # A imagem mandada também fica na cortiça, e é nela que o coração aparece.
-            if store.curta_envio["cg"] != cid:
-                novas.append({"rota": rota, "cg": store.curta_envio["cg"]})
-            novas[-1]["curtiu"] = store.curta_envio["para"]
-        antigas = []
-        for f in curta_marca.antes:
-            igual = next((n for n in novas if (n["rota"], n["cg"]) == (f["rota"], f["cg"])), None)
-            if igual is None:
-                antigas.append(f)
-            elif "curtiu" in f:
-                igual.setdefault("curtiu", f["curtiu"])
-        _epi_gravar((novas + antigas)[:5])
+            if store.curta_envio["cg"] == cid:
+                novas[0]["curtiu"] = store.curta_envio["para"]
+            elif not curta_marca.enviada_saiu:
+                novas.append({"rota": rota, "cg": store.curta_envio["cg"], "curtiu": store.curta_envio["para"]})
+        # A antiga com coração próprio continua lá, mesmo que a imagem seja a mesma.
+        antigas = [f for f in curta_marca.antes if f not in novas and not ("curtiu" not in f and any(_epi_mesma(f, n) for n in novas))]
+        curta_marca.gravadas = (novas + antigas)[:5]
+        _epi_gravar(curta_marca.gravadas)
         rw_audio_sfx("photo_frame")
 
     def epi_tirar_lembranca(indice=0):
@@ -235,10 +252,18 @@ init python:
         return estados
 
     def epi_curtiu(foto):
-        """Quem curtiu, se o coração já apareceu. No envio desta partida, só quando o quarto volta."""
-        if curta_marca.enviada == (foto["rota"], foto["cg"]) and not (store.curta_envio and store.curta_voltou):
-            return None
+        """Quem curtiu, se o coração já apareceu. Na foto posta nesta partida, só com o envio feito e o quarto de volta."""
+        antes = curta_marca.antes
+        if antes is not None and foto["rota"] == current_route() and foto not in antes:
+            envio = store.curta_envio
+            if not (store.curta_voltou and envio and (envio["cg"], envio["para"]) == (foto["cg"], foto.get("curtiu"))):
+                return None
         return foto.get("curtiu")
+
+    def epi_foto_que_sai():
+        """O índice da foto que o mural tira: a escolhida, se ela já mora no quarto; senão, a principal."""
+        fotos, minha = epi_lembrancas(), {"rota": current_route(), "cg": store.epi_mural_cg}
+        return next((i for i, f in enumerate(fotos) if _epi_mesma(f, minha)), 0)
 
     def epi_cortica():
         """O mural desta noite: (a foto escolhida ou None, as que já moram no quarto)."""
@@ -246,7 +271,8 @@ init python:
         if not store.epi_mural_cg:
             return None, fotos
         minha = {"rota": current_route(), "cg": store.epi_mural_cg}
-        igual = next((f for f in fotos if (f["rota"], f["cg"]) == (minha["rota"], minha["cg"])), None)
+        # A antiga que ganhou coração em outra partida continua sendo outra foto.
+        igual = next((f for f in fotos if _epi_mesma(f, minha) and not ("curtiu" in f and f in (curta_marca.antes or ()))), None)
         return igual or minha, [f for f in fotos if f is not igual]
 
     # ---------- tocador ----------
@@ -316,6 +342,7 @@ style epi_luz_text:
 label epilogo_quarto:
     $ jogos_epilogo = True
     $ set_time(21, 30)
+    $ epi_conferir_cortica()
     scene bg quarto_noite
     with fade
     "Oito semanas. Já é noite, e você ainda não guardou a mochila nem apagou a luz do quarto." id epilogo_quarto_954b343c
@@ -447,12 +474,14 @@ screen epilogo_painel(tipo):
     zorder 80
     $ tam = epi_tam(28)
     $ rota = current_route()
+    # Com cinco ou seis imagens, o painel alarga e elas cabem numa fileira só, sem rolagem.
+    $ muitas = tipo == "mural" and len(epi_fotos_vistas(rota)) > 4
     key "game_menu" action Function(epi_fechar_painel, tipo)
     add Solid("#05080cb8")
     frame:
         style "nb_painel"
         align (0.5, 0.5)
-        xsize 1400
+        xsize (1760 if muitas else 1400)
         ymaximum 980
         vbox:
             spacing 18
@@ -527,10 +556,11 @@ screen epilogo_painel(tipo):
             else:
                 $ fotos = epi_fotos_vistas(rota)
                 $ lembranca = epi_lembranca()
+                $ largura = 245 if muitas else 296
                 text _("Mural") style "nb_titulo"
                 text _("Escolha uma imagem desta partida para prender no mural.") size tam color "#f4eee3"
                 hbox:
-                    spacing 18
+                    spacing (14 if muitas else 18)
                     box_wrap True
                     for cid in fotos:
                         button:
@@ -538,18 +568,19 @@ screen epilogo_painel(tipo):
                             id ("epi_foto_" + cid)
                             padding (10, 10)
                             selected (epi_mural_cg == cid)
-                            action Function(epi_prender, cid)
+                            action Function(ui_manter_tela, epi_prender, cid)
                             alt ". ".join([epi_legenda(cid)] + epi_estados(cid, rota))
                             vbox:
                                 spacing 6
-                                add epi_foto(cid, 296, 167)
-                                text epi_legenda(cid) style "epi_etiqueta_text" size epi_tam(20) xmaximum 296 substitute False
+                                add epi_foto(cid, largura, largura * 9 // 16 + 1)
+                                text epi_legenda(cid) style "epi_etiqueta_text" size epi_tam(20) xmaximum largura substitute False
                                 # Dois estados diferentes: a prévia de hoje e a que se reencontra depois.
                                 for rotulo in epi_estados(cid, rota):
-                                    text ("✓ " + rotulo) style "epi_etiqueta_text" size epi_tam(20) bold True xmaximum 296 substitute False
+                                    text ("✓ " + rotulo) style "epi_etiqueta_text" size epi_tam(20) bold True xmaximum largura substitute False
                 hbox:
                     spacing 20
                     box_wrap True
+                    box_wrap_spacing 14
                     textbutton _("Ver na moldura"):
                         style "nb_botao"
                         id "epi_moldura_abrir"
@@ -561,21 +592,22 @@ screen epilogo_painel(tipo):
                             id "epi_lembranca_guardar"
                             action Function(epi_guardar_lembranca)
                     if lembranca:
-                        textbutton _("Tirar a foto do quarto"):
+                        $ sai = epi_foto_que_sai()
+                        textbutton __("Tirar do quarto: {legenda}").format(legenda=epi_legenda(epi_lembrancas()[sai]["cg"])):
                             style "nb_botao"
                             id "epi_lembranca_tirar"
-                            action Function(epi_tirar_lembranca)
+                            action Function(epi_tirar_lembranca, sai)
                     if curta_vista:
                         textbutton _("Rever o curta"):
                             style "nb_botao"
                             id "epi_curta_rever"
-                            action Show("curta_filme", cenas=curta_cenas(), fim=Hide("curta_filme"))
+                            action Function(curta_abrir, curta_cenas())
                     for r, cenas in curta_rever():
                         if r != rota:
                             textbutton __("Rever o curta: {nome}").format(nome=__(EMPRESAS_ROTAS[r])):
                                 style "nb_botao"
                                 id ("epi_curta_rever_" + r)
-                                action Show("curta_filme", cenas=cenas, fim=Hide("curta_filme"))
+                                action Function(curta_abrir, cenas)
                 use epi_privacidade
             textbutton (_("Fechar o notebook") if tipo == "notebook" else _("Guardar o celular") if tipo == "celular" else _("Voltar ao quarto")):
                 style "nb_botao"
