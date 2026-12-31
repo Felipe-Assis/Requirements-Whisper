@@ -1,0 +1,61 @@
+# Frente 3A · o que se joga na Startup
+
+Modelo: Claude Opus 5.6, esforço high. Branch `evo/3a`, a partir de `24d7ff64`.
+
+## O que mudou
+
+| Código | O que a pessoa vive | Onde |
+|---|---|---|
+| J09 | Recebe o celular com o rascunho e mexe antes de qualquer pergunta. A Tainá comenta o que foi tocado primeiro. Dá para recusar | `st_01_chegada.rpy`, `st_telas.rpy` |
+| J05 (piloto) | Lê o caso num papel, escolhe entre respostas curtas de tamanho parecido e, se errar, recebe um caso concreto. Sete perguntas em cinco cenas | `st_09`, `st_11`, `st_16`, `st_17`, `st_18`. As peças comuns às três rotas estão em `scripts/mechanics/leitura.rpy`; `st_leitura.rpy` guarda só o celular da Bia |
+| J06 | Na semana 5, a Bia volta com um caso para o requisito escrito na semana 3. Aceita "Não sei ainda". O acréscimo fica ao lado do texto antigo | `st_bia_texto.rpy` |
+| C06 | Escolhe a versão candidata na semana 6 e a leva para a cozinha. O Rafa usa, o gasto some na A, e o conserto fica para quarta | `st_rafa_cozinha.rpy` |
+| J01 | Quarta da semana 8, a Bia liga. A pessoa repete os passos dela, vê quem recebeu o botão e decide | `st_plantao.rpy` |
+| J12 | Escreve a frase de ajuda, e a Bia faz ao pé da letra | `st_letra.rpy` |
+| J03 | No sábado da semana 4, com os dois favores abertos, escolhe entre o Danilo e o Guto, ou nenhum | `st_sabado.rpy` |
+| P12 | Volta ao túnel com o aplicativo na mão, a caminho do demo day | `st_tunel.rpy` |
+| P13 | O brinde da pizza aparece impresso no notebook da mesa, só para quem brindou aos bugs | `st_14`, `st_16` |
+| P14 | Escreve o aviso sobre os dados, e a Bia lê antes do envio | `st_aviso.rpy` |
+| Tempo livre | Toda cena opcional tem ao menos uma escolha de resposta, com reação própria. A escolha entrou no lugar de narração | `intermissoes/startup/` |
+| J14 | Dois avisos no fim mostram o que fica para quem chega depois | `st_bastao.rpy` |
+| C07 | Teste animado do café repetido na semana 4 e das duas versões na semana 6, com o componente da 1D | `st_13`, `st_16` |
+
+Correções só da Startup: o botão novo fica com uma pessoa em cada dez até o almoço de quarta, na fala e no estado; a Tainá aprova o texto da página na quinta de manhã e o envio é à tarde; a Lorena não testa mais "excluir" na versão que ainda não tem o botão.
+
+## Diferenças em relação aos esboços
+
+- **J12** vem depois do plantão, para não contar o defeito da versão B antes da hora.
+- **J01** é às 12h50, e não às 14h20: o tempo livre da semana 8 abre às 13h30.
+- Quem pula a bancada ou não escolhe segue com a versão A, que é a do PR da equipe.
+- **J09:** o jogo diz que a Tainá desenhou o rascunho e o Davi o fez funcionar. O esboço dava tudo ao Davi.
+- **J06:** "bandejão" e "você", como a Bia fala. A conta só aparece depois de "Não sei ainda". O caso guardado abre no caderno do notebook.
+- **C06** abre direto no aplicativo, e o conserto de quarta reaproveita o teste animado.
+- **Tempo livre:** com Texto maior e três opções, a lista comum do jogo cobre o rosto de quem está no centro em algumas cenas. É o comportamento atual do menu; não mexi nele.
+- **P12** usa a moldura atual do celular. Lorena e Vinícius ficam no corredor do ônibus, porque sentados apareciam cortados.
+- O celular em tamanho real ao lado da fala deixa a caixa com 1150 pixels em J09, J06, C06, J01, J12 e P12.
+- **J05:** as opções ficaram em uma linha para não cobrir rostos. O papel de cima guarda o texto maior.
+- **J03:** o áudio do sábado tem som e transcrição na tela, sem voz gravada, porque a gravação está parada.
+
+## Encaixes pedidos
+
+- `logic/retomada.rpy` ou `retomada_resumo.rpy`: os textos de "Onde eu parei" estão em `onde-eu-parei.md`.
+- `ST_BASTAO_DEPOIS`, em `st_bastao.rpy`, é a lista que a 3D lê.
+- `app_granago.rpy` (fora da minha reserva): uma linha deixa a cena da história trazer o próprio `operar`.
+- `celular_home.rpy` (fora da minha reserva, aprovado): `veu=True` como padrão.
+
+## Para outras frentes
+
+- `chat_valor_junto`, em `chat_screen.rpy`, ainda deixa o "R" e o "$" em linhas diferentes. Contornei na mensagem da Bia, sem mexer na função.
+- No teste animado da 1D, o ✓ encosta nos rótulos "Normal" e "Movimento na tela: ligado".
+- `tools/guia/mundo.json` e `quadros.json` ainda citam respostas antigas. São gerados.
+- `tools/test_favores_avisos_sala.py` falha na main desde `18c6be5e`.
+- `preservacao_integracao`, caso `save_original_defaults_e_continuidade`: é opcional e exige um save antigo gravado à mão, que não existe na cópia.
+
+- `learning_activities.rpy:387`: Enter no campo de texto também bloqueia os botões, o mesmo defeito que corrigi na tela da Bia. O campo provavelmente prende as setas também; não medi.
+- Sair de um favor no meio ainda custa energia (`favor_op_fechar`).
+
+## Falta
+
+- As perguntas de aprendizagem fora do piloto: `st_02`, `st_04`, `st_05`, `st_06`, `st_09` (limite), `st_11` (RF03 e RF08), `st_13`, `st_15`, `st_16` (abordagem), `st_16b` e `st_17` (exclusão).
+
+- P14: leitura de alguém de proteção de dados. O texto está pronto e não bloqueia a entrega.
