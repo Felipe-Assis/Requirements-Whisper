@@ -44,8 +44,8 @@ default st_pareou_confirmacao = False
 default st_bug_adiado = False
 default st_incidente_sabado = False
 
-# P13: o brinde da semana 4 que a Lorena prometeu imprimir. O papel aparece no monitor dela na semana 6.
-default st_brinde_bug = False
+# P13: o brinde da semana 4 que a Lorena prometeu imprimir. Vale "mil", "time" ou "bug": o papel fica no notebook da mesa da semana 5 à 8.
+default st_brinde = None
 
 # None distingue quem não passou pela bancada de quem escolheu A.
 default st_candidata_original = None

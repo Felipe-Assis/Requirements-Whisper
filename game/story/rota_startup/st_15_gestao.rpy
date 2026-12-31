@@ -250,8 +250,14 @@ label .feedback_plano:
     call screen artefatos_vivos_tela(rota="startup", em_cena=True)
     scene bg startup_coworking_mesa_tarde
     $ localidades_conteudo_mostrar("coworking", "kanban")
+    if st_brinde:
+        show st_papel_brinde at st_papel_lugar zorder 41
     with corte_de_plano
     "{i}Você confere a lista de riscos colada ao lado. Davi já marcou na agenda a data de envio às lojas, com uma semana de folga.{/i}"
+    if st_brinde:
+        $ renpy.dynamic("_st_brinde")
+        $ _st_brinde = __(ST_BRINDES[st_brinde])
+        "{i}No notebook da mesa tem um papel preso com fita. É o seu brinde do terraço: “[_st_brinde]”{/i}"
 
     show st_mentora sentada at st_lugar("lado")
     with dissolve

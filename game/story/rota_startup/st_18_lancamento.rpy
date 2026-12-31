@@ -84,6 +84,8 @@ label st_18_lancamento:
     show st_techlead neutral at st_lugar("ponta")
     show st_qualidade sentada at st_lugar("sentada")
     show st_mobile sentado at st_lugar("lado")
+    if st_brinde:
+        show st_papel_brinde at st_papel_lugar zorder 41
     with corte_de_plano
 
     $ cam25_foco(0.52, 0.36, 1.10, t=2.4)
@@ -127,6 +129,8 @@ label st_18_lancamento:
     $ localidades_conteudo_mostrar("coworking", "metricas")
     show st_qualidade sentada at st_lugar("sentada")
     show st_techlead thinking at st_lugar("ponta")
+    if st_brinde:
+        show st_papel_brinde at st_papel_lugar zorder 41
     with corte_de_plano
 
     $ cam25_foco(0.74, 0.34, 1.10, t=2.2)

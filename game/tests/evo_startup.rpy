@@ -713,7 +713,7 @@ testsuite evo_startup_capturas:
         screenshot rw_startup.cap("j05_review_caso_ajuda_" + modo)
         $ rw_startup.mede("j05_review_caso_ajuda")
         # O papel do brinde (P13), no fim da mesma cena.
-        $ st_brinde_bug = True
+        $ st_brinde = "bug"
         click "Códigos A7 e A7, um gasto"
         advance until screen "choice"
         click "Valeu, ajustei o nome."

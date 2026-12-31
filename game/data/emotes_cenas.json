@@ -415,7 +415,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:214",
+   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:217",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "exclamacao",

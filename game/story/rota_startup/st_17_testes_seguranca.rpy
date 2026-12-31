@@ -16,6 +16,8 @@ label st_17_testes_seguranca:
     scene bg startup_coworking_chegada
     show st_techlead sentado at st_lugar("ponta_sentada")
     show st_qualidade sentada at st_lugar("lado")
+    if st_brinde:
+        show st_papel_brinde at st_papel_lugar zorder 41
     with corte_de_plano
     $ cam25_foco(0.66, 0.35, 1.10, t=0)
     $ cam25_foco(0.34, 0.35, 1.10, t=5.0)
@@ -44,6 +46,7 @@ label st_17_testes_seguranca:
     st_qualidade "O teste de carga é seu. Quarta que vem o semestre começa, e eu fiz a conta com o Otávio: num dia comum são três mil lançamentos. Na quarta, a gente espera trinta mil."
     call pista_lembrar("st_p_conexoes") from _pl_st17_carga
 
+    hide st_papel_brinde
     hide st_techlead
     show st_qualidade sentada at st_lugar("ponta_sentada")
     show screen st_regra(_("Meta da lista"), _("Abrir em até 2 segundos em 95 de cada 100 vezes.\nDia comum: 3 mil lançamentos.\nQuarta: 30 mil, quase tudo no almoço."))

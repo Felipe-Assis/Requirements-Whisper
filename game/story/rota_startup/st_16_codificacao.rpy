@@ -292,13 +292,16 @@ label st_16_codificacao:
     $ advance_minutes(50)
 
     "{i}As luminárias acendem sobre a mesa longa. Lorena testa em silêncio e anota cada passo no tablet.{/i}"
-    if st_brinde_bug:
+    if st_brinde:
         # 41 é NO_MEIO_ZORDER: na frente da mesa, onde o notebook está pintado.
         show st_papel_brinde at st_papel_lugar zorder 41
         with dissolve
         $ cam25_foco(0.60, 0.52, 1.30, t=2.0)
-        "{i}No notebook da mesa tem um papel impresso, preso com fita: “Ao próximo bug que a gente vai achar antes do usuário.”{/i}"
-        st_qualidade "Eu falei que ia imprimir."
+        "{i}O papel do seu brinde continua no notebook, já com uma mancha de café num canto.{/i}"
+        if st_brinde == "bug":
+            st_qualidade "Eu falei que ia imprimir."
+        else:
+            st_qualidade "Esse eu não deixo ninguém tirar daí."
 
     show st_techlead neutral at st_lugar("ponta")
     show st_mobile sentado at st_lugar("lado")
@@ -419,9 +422,20 @@ label st_caso_review.outra_vez:
     jump st_caso_review.pergunta
 
 
-# P13: o brinde da semana 4, impresso.
-image st_papel_brinde = Fixed(Solid("#f7f1df"), Transform(Solid("#d8c58acc"), xysize=(44, 14), pos=(53, 0)),
-    Text(_("Ao próximo bug que a gente vai achar antes do usuário."), size=15, color="#2b2438", text_align=0.5, xmaximum=136, align=(0.5, 0.62), outlines=[]), xysize=(150, 96))
+# P13: o brinde da semana 4, preso no notebook da mesa da semana 5 em diante.
+define ST_BRINDES = {
+    "mil": _("Aos mil, e aos que vão continuar usando."),
+    "time": _("Ao time que me recebeu tão bem."),
+    "bug": _("Ao próximo bug que a gente vai achar antes do usuário."),
+}
+
+init python:
+    def st_papel(frase):
+        return Fixed(Solid("#f7f1df"), Transform(Solid("#d8c58acc"), xysize=(44, 14), pos=(53, 0)),
+            Text(frase, size=15, color="#2b2438", text_align=0.5, xmaximum=136, align=(0.5, 0.62), outlines=[]), xysize=(150, 96))
+
+image st_papel_brinde = ConditionSwitch("st_brinde == 'mil'", st_papel(ST_BRINDES["mil"]),
+    "st_brinde == 'time'", st_papel(ST_BRINDES["time"]), "True", st_papel(ST_BRINDES["bug"]))
 
 transform st_papel_lugar:
     subpixel True
