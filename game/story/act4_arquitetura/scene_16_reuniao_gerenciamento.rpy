@@ -161,9 +161,9 @@ label scene_16_reuniao_gerenciamento:
             $ flag_risco = "documento"
             $ disponivel_developer_project = False
             show developer_management thinking at sa_lugar(left_zoom)
-            show developer_project thinking at sa_lugar(right_zoom)
+            show developer_project serious at sa_lugar(right_zoom)
             developer_management "Boa. Toda semana a gente olha de novo, e ninguém esquece os pontos críticos." id scene_16_reuniao_gerenciamento_aea5f17b
-            developer_project "Cada um anota o risco da sua tarefa. Na minha, por exemplo, o que a gente perde se a cópia falhar?" id scene_16_reuniao_gerenciamento_60b255ed
+            developer_project "Cada um anota o risco da própria tarefa. Na minha, por exemplo, o que a gente perde se a cópia falhar?" id scene_16_reuniao_gerenciamento_60b255ed
             hide developer_project
             $ disponivel_developer_project = True
         "Confiar no time para resolver problemas conforme eles aparecem.":

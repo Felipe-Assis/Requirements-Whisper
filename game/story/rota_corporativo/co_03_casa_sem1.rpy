@@ -35,8 +35,6 @@ label co_03_casa_sem1:
     show npc_roommate mesa at cozinha_mesa_rafa
     with corte_de_plano
     npc_roommate "E aí! Primeira semana em empresa grande, hein? Me conta, é só reunião mesmo?"
-    call escolher_nome_rafael from _co03_nome_rafael
-    call convivencia_trocar_contato("npc_roommate")
     "\"Tem reunião, sim\", você responde. \"E até mudança tem formulário. Para mexer no sistema, tem pedido, comitê e horário marcado de madrugada.\""
     # Rafa se levanta para o café: volta o plano aberto, com ele de pé perto da geladeira.
     scene bg cozinha_noite
@@ -46,6 +44,8 @@ label co_03_casa_sem1:
     "\"Uma mudança pequena no fechamento já zerou um relatório da diretoria. O formulário até parece pouco.\""
     show npc_roommate base_positive
     npc_roommate "Tá, me convenceu. Mas se pedirem formulário pra fazer café, você me avisa."
+    call escolher_nome_rafael from _co03_nome_rafael
+    call convivencia_trocar_contato("npc_roommate")
     hide npc_roommate
     with dissolve
     $ advance_minutes(30)

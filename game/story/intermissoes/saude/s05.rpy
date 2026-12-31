@@ -88,13 +88,13 @@ label im_saude_s5_estudar_sala_reunioes:
     "{i}Você resiste à vontade de comentar a indentação e lê o requisito: avisar o paciente um dia antes, a não ser que a consulta tenha sido cancelada.{/i}"
     "{i}O código manda o lembrete. Mas não confere se a consulta foi cancelada. E, quando o telefone está vazio, tenta enviar mesmo assim e grava no log o nome e o telefone do paciente.{/i}"
     show developer_ai thinking
-    developer_ai "E aí, o que você testaria primeiro?"
+    developer_ai "E aí, o que você achou? Começa pelo pior."
     "{i}Você mostra os três pontos, nessa ordem.{/i}"
     developer_ai "Ih, imagina! Cancelei ontem, chega o SMS hoje. Primeira coisa que eu faço é ligar pra lá e cancelar de novo."
     "{i}Você escreve os comentários: o que acontece, em qual caso e uma sugestão. Nenhum começa com 'você esqueceu'.{/i}"
     show developer_ai positive
     $ cam25_foco(0.5, 0.32, 1.18)
-    developer_ai "Gostei desse comentário. Já dá pra repetir o que aconteceu com o paciente e ninguém levou uma bronca."
+    developer_ai "Gostei. Você começou pelo que acontece com o paciente, dá pra repetir o erro, e ninguém levou bronca."
     $ cam25_sai()
     developer_ai "E eu aqui com o cursor num espaço depois do parêntese... Vou deixar esse pro lint."
     hide developer_ai

@@ -807,7 +807,7 @@
    "id": 86
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:107",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:105",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "exclamacao",

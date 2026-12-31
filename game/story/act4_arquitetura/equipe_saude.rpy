@@ -2,7 +2,7 @@ label sa_equipe_apaga:
     scene bg escritorio_manha_bancada
     show developer_project thinking at sa_lugar(center_zoom, 900, 0.70)
     with corte_de_plano
-    "{i}No intervalo, [NOME_DEVELOPER_PROJECT] abre uma cópia de teste e passa o mouse pra você. Na lista de pacientes, só tem um nome.{/i}"
+    "{i}No intervalo, [NOME_DEVELOPER_PROJECT] abre um protótipo que montou pra testar essa ideia das versões e passa o mouse pra você. Na lista de pacientes, só tem um nome.{/i}"
     developer_project "Paciente Zero. Inventei agora. Olha a ficha dele."
     $ cam25_foco(0.47, 0.34, 1.14)
     "{i}Tem duas consultas. Na primeira, ele fumava dez cigarros por dia. Na segunda, três.{/i}"
@@ -42,7 +42,7 @@ label sa_equipe_avisos:
     developer_ai "Ih, esse eu perdi. O pessoal também. Bora dar um jeito nisso antes de entrar a bateria da semana que vem?"
     $ cam25_foco(0.47, 0.34, 1.14)
     developer_ai "Teste que passou fica no painel. Agora, se o sistema aceitou uma ficha que devia recusar, chama a gente na hora."
-    developer_ai "E se a máquina de testes ficar sem responder? Daqui a cinco minutos ela tenta de novo sozinha."
+    developer_ai "E se a máquina de testes ficar sem responder? Ela tenta de novo sozinha, cinco minutos depois."
     menu (tipo="conversa"):
         "Avisar na primeira queda. Dá tempo de procurar outra máquina.":
             $ sa_aviso_testes = "primeira"
@@ -65,7 +65,7 @@ label sa_equipe_retorno:
         "{i}Quando ele acaba de reservar a outra máquina, a primeira volta sozinha. Os testes passam. O café esfriou.{/i}"
         developer_ai "Deu pra soltar a reserva. Agora me arruma mais um pouquinho desse café aí."
     else:
-        "{i}Vocês terminam o café sem uma vibração. Ao conferir o painel, [NOME_DEVELOPER_AI] aponta duas linhas com cinco minutos de diferença.{/i}"
+        "{i}O café já está pela metade, e nenhum celular vibrou. [NOME_DEVELOPER_AI] abre o painel e aponta duas linhas com cinco minutos de diferença.{/i}"
         developer_ai "Olha aqui. A máquina de testes parou de responder bem na hora que eu servi o café. Na segunda tentativa, passou tudo."
         developer_ai "Eu ia largar a xícara e sair correndo atrás de outra máquina."
     return

@@ -20,10 +20,16 @@ testsuite evo_gente_saude:
         screenshot rw_insp.cap("j19_ciclo")
         advance until eval "Codificação" in (_last_say_what or "")
         assert eval renpy.showing("developer_coding mesa")
+        pause 0.6
+        screenshot rw_insp.cap("j19_codigo")
         advance until eval "Testes e validação" in (_last_say_what or "")
         assert eval renpy.showing("developer_test mesa")
+        pause 0.6
+        screenshot rw_insp.cap("j19_testes")
         advance until eval "Implantação" in (_last_say_what or "")
         assert eval renpy.showing("developer_ai mesa")
+        pause 0.6
+        screenshot rw_insp.cap("j19_implantacao")
         advance until eval "volta a ouvir" in (_last_say_what or "")
         assert eval _last_say_who == "developer_requirements" and renpy.showing("developer_requirements")
 
@@ -50,6 +56,7 @@ testsuite evo_gente_saude:
         run Jump("im_saude_s5_estudar_sala_reunioes")
         advance until eval "lembrete por SMS" in (_last_say_what or "")
         assert eval renpy.showing("developer_ai") and not renpy.showing("developer_requirements")
+        screenshot rw_insp.cap("j19_sms")
         advance until eval "deixar esse pro lint" in (_last_say_what or "")
 
     testcase apaga:
@@ -87,9 +94,46 @@ testsuite evo_gente_saude:
         $ sa_aviso_testes = ""
         run FileLoad("j19_avisos", confirm=False)
         pause until eval bool(sa_aviso_testes)
-        run Jump("sa_equipe_retorno")
+        run Jump("scene_20_deploy_final")
+        advance until screen "choice"
+        click "Sim, revisamos e está no Wiki da equipe."
+        advance until screen "choice"
+        click "Sim, cobertura acima de 85% e sem falhas."
+        advance until screen "choice"
+        click "Sim, já salvei o backup em nuvem e local."
+        advance until eval "quem quer café" in (_last_say_what or "")
+        advance until eval "Eu quero!" in (_last_say_what or "")
+        advance until eval ("O celular vibra" if cedo else "O café já está pela metade") in (_last_say_what or "")
+        screenshot rw_insp.cap("j19_cafe", cedo)
         advance until eval ("O café esfriou" if cedo else "Na segunda tentativa, passou tudo") in (_last_say_what or "")
+        advance until eval "No café, vocês lembram" in (_last_say_what or "")
         run FileDelete("j19_avisos", confirm=False)
+
+    testcase geladeira:
+        $ chosen_job = "startup"
+        $ NOME_NPC_ROOMMATE = "Rafael"
+        $ st_sabado = dict(escolha="guto", ficou=True, contou=())
+        assert eval "Guto, Lia e Rafael" in st_sabado_documentos()[0]["corpo"]
+        assert eval renpy.substitute(ST_CASA_RECIBOS["ME-01"]) == "Rafael pagou"
+        run Call("rw_ab_sub", "momentos_da_semana", 2)
+        advance until screen "choice"
+        click "Quando foi a última vez"
+        advance until screen "choice"
+        click "Cansa"
+        advance until screen "choice"
+        click "Escrever RAFAEL"
+        pause until eval louca_nome() == "RAFAEL" and not renpy.get_screen("choice")
+        pause 0.5
+        screenshot rw_insp.cap("j19_escala")
+        advance until eval rw_ab_fala("A lista de compras vai para o lado")
+        assert eval rw_ab_presa()
+        pause 0.5
+        screenshot rw_insp.cap("j19_porta")
+        run Jump("papel_no_epilogo")
+        advance until eval rw_ab_fala("O papel da geladeira é novo")
+        assert screen "geladeira_papeis"
+        pause 0.5
+        screenshot rw_insp.cap("j19_epilogo")
 
     testcase nome:
         parameter caso = [("saude", "Fael"), ("startup", "Rafael"), ("corporativo", "Rafa")]

@@ -88,8 +88,6 @@ label .chegou:
     "{i}Seu colega está de moletom verde e calça de malha, com a caneca na mão. Os fones descansam no pescoço.{/i}"
     show npc_roommate retorno_positive
     npc_roommate "E aí! Sobreviveu à primeira semana na startup?"
-    call escolher_nome_rafael from _st03_nome_rafael
-    call convivencia_trocar_contato("npc_roommate")
     show npc_roommate retorno_thinking
     "{i}Você conta do app e do lanche que apareceu duas vezes.{/i}"
     show npc_roommate retorno_positive
@@ -98,6 +96,8 @@ label .chegou:
     $ cam25_sai()
     "{i}Ele mostra a planilha: uma aba por mês, cores para cada categoria e uma fórmula só para dividir o aluguel da república.{/i}"
     "{i}Você pensa nos 800 estudantes do beta. Quantos deles mantêm uma planilha escondida porque não confiam no total?{/i}"
+    call escolher_nome_rafael from _st03_nome_rafael
+    call convivencia_trocar_contato("npc_roommate")
     hide npc_roommate
     with dissolve
     $ advance_minutes(45)
