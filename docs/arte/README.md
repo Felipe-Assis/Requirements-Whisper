@@ -11,6 +11,14 @@ A [revisão dos 47 contatos](retratos-contatos-2026-11-14/README.md) garante ret
 
 O [ajuste de 14/11/2026](figurinos-nina-lia-2026-11-14/README.md) dá a Nina um vestido geométrico estampado e uma alternativa cotidiana de regata e short. Lia tem alternativa assimétrica terracota com linho claro; o avental principal permanece. Para novas imagens, usar os PNGs ativos e as bases desse lote como referência de roupa, preservando as identidades já aprovadas. Os manifestos anteriores continuam como histórico.
 
+## Letra à mão e papéis da geladeira
+
+Feitos no projeto, em 30/12/2026, para a abertura, a cozinha e o epílogo. Não vêm de fonte, imagem ou gerador de terceiros.
+
+- **Letra:** `game/fonts/mao/escrita.ttf` (Escrita da Republica Regular, 114 caracteres). Os traços de caneta estão escritos em `tools/arte/abertura.py`. O que ela não desenha sai na fonte do jogo.
+- **Papéis:** `game/images/abertura/` (`contas`, `escala`, `escala_nova`, `ficha` e `lista`, em WebP), desenhados pelo mesmo script. O texto dos papéis é do jogo e pode ser traduzido.
+- **Para refazer:** `py -3 tools/arte/abertura.py`, com Pillow e fontTools. A letra muda só na data e na soma de verificação.
+
 ## Estilo atual: C (mescla aprovada em 2026-11-02)
 
 Escolhido na página de comparação (Emily, Tainá e o escritório em três estilos):
