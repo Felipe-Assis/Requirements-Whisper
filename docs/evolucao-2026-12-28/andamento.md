@@ -155,4 +155,4 @@ P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [deci
 
 **31/12, 11:37.** Lote 4 na main local (`9ee38387`): textos finais e a sombra da Iara. Com o Astra: luz do dia nas três rotas e as revisitas da Yasmin e do Samuel.
 
-**31/12, 11:49.** Aberto para o dono: [o que falta aprovar](para-aprovar-3.html). As falas da Yasmin e do Samuel foram gravadas em duas vozes de prova cada. As revisitas passaram pela [crítica do Opus](achados/implementacao/entregas/criancas-revisitas-critica.md), aceita inteira; o Astra fecha o texto. Nada das crianças entra no jogo antes da resposta. A gravação dos adultos voltou.
+**31/12, 11:49.** Aberto para o dono: [o que falta aprovar](para-aprovar-3.html). As falas da Yasmin e do Samuel foram gravadas em duas vozes de prova cada. As revisitas passaram pela [crítica do Opus](achados/implementacao/entregas/criancas-revisitas-critica.md), aceita inteira, e o Astra fechou o [roteiro completo](achados/implementacao/entregas/criancas-revisitas.md), com 151 linhas. Nada das crianças entra no jogo antes da resposta. A gravação dos adultos voltou.
