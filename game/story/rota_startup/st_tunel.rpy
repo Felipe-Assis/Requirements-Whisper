@@ -20,7 +20,7 @@ label st_tunel_volta:
     # No avanço rápido, a cena é contada em duas linhas.
     if renpy.is_skipping():
         "{i}No túnel, o sinal some. Você lança um café de R$ 5 e toca em Salvar. Quando a luz volta, aparece um café só.{/i}"
-        $ st_tunel_passo("voltou", "esperou")
+        $ st_tunel_passo("voltou")
         return
     st_ceo "\"Boa tarde, eu sou o Vinícius.\" Ou \"Boa tarde, meu nome é Vinícius\"? Gente, qual dos dois?"
     st_mentora "O que sair primeiro."

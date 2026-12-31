@@ -363,7 +363,6 @@ label st_16_codificacao:
     call st_rafa_cozinha from _st16_rafa_cozinha
     scene bg quarto_noite
     with dissolve
-    "{i}O resto da semana segue no mesmo ritmo: um cartão de cada vez, um PR pequeno de cada vez.{/i}"
     "{i}Ainda tem gente online. Talvez valha mandar uma mensagem para alguém.{/i}"
 
     call screen contacts_screen

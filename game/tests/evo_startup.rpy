@@ -404,6 +404,36 @@ testsuite evo_startup:
         click id "st_bia_seguir"
         advance until "fim do caso da Bia"
         assert eval "Você não escreveu nesta semana." in st_bia_documentos()[0]["corpo"]
+        assert eval st_bia_documentos()[0]["estado"] == "Caso guardado"
+
+    # Só com o teclado: Enter no campo não faz nada, e Enter no botão em foco volta ou guarda.
+    testcase j06_teclado_volta_e_guarda:
+        parameter cheio = [False, True]
+        run Jump("rw_startup_bia")
+        advance until screen "st_bia_celular"
+        click id "st_bia_seguir"
+        pause until screen "st_bia_comparar"
+        click id ("st_bia_frase_%s" % ST_BIA_NENHUMA)
+        click id "st_bia_completar"
+        pause until screen "st_bia_completar"
+        if eval cheio:
+            run SetVariable("st_bia_editor", "O total muda junto.")
+            pause 0.2
+        run Function(renpy.set_focus, "st_bia_completar", "input")
+        pause 0.2
+        keysym "K_RETURN"
+        pause 0.2
+        assert screen "st_bia_completar"
+        # Tab e seta para baixo saem do campo.
+        if eval cheio:
+            keysym "K_TAB" until eval rw_startup.em_foco("st_bia_completar", "st_bia_ao_caso")
+        else:
+            keysym "K_DOWN" until eval rw_startup.em_foco("st_bia_completar", "st_bia_ao_caso")
+        if eval cheio:
+            keysym "K_TAB" until eval rw_startup.em_foco("st_bia_completar", "st_bia_guardar")
+        keysym "K_RETURN"
+        pause until screen ("st_bia_celular" if cheio else "st_bia_comparar")
+        assert eval bool(st_bia_revisao["acrescimo"]) == cheio
 
     # C06: a cópia da bancada no celular, com o Rafa.
     testcase c06_versao_a_perde_o_mercado_e_vira_conserto:

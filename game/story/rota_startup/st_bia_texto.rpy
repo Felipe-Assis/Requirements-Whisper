@@ -83,7 +83,7 @@ init python:
         corpo = __("Semana 3\n{antigo}\n\nSemana 5, depois do caso da Bia\n{novo}\n\nO caso\n{caso}").format(
             antigo=antigo, novo=novo, caso=__(ST_BIA_CASO))
         return [{"id": "st_doc_bia_caso", "titulo": _("Meu requisito e o caso da Bia"),
-                 "origem": _("Conversa com a Bia"), "estado": _("Duas versões guardadas") if r["fim"] == "completou" else _("Caso guardado"),
+                 "origem": _("Conversa com a Bia"), "estado": _("Duas versões guardadas") if r["fim"] == "completou" and st_bia_texto() else _("Caso guardado"),
                  "corpo": corpo}]
 
     ST_DOCUMENTOS.append(st_bia_documentos)
@@ -266,6 +266,9 @@ screen st_bia_completar():
     $ toque = teclado_virtual_ativo()
     $ pronto = bool(st_bia_editor.strip())
     $ dica = _("Ao confirmar a correção, ...")
+    # Antes dos botões na ordem de desenho: Enter no campo não faz nada, e num botão em foco funciona.
+    key "K_RETURN" action NullAction()
+    key "K_KP_ENTER" action NullAction()
     add Solid("#101f24d9")
     frame:
         style "doc_painel"
@@ -327,7 +330,7 @@ screen st_bia_completar():
                             color "#24332f"
                             xmaximum 1330
             if not toque:
-                text _("Para guardar, use o botão ou Ctrl + Enter.") style "doc_meta" size (tam - 6) ypos 744
+                text _("Tab sai do campo. Para guardar, use o botão ou Ctrl + Enter.") style "doc_meta" size (tam - 6) ypos 744
             hbox:
                 yalign 1.0
                 spacing 24
@@ -336,7 +339,8 @@ screen st_bia_completar():
                 else:
                     textbutton _("Deixar para depois") style "doc_botao" text_size tam id "st_bia_ao_caso" action Return("depois")
                 textbutton _("Guardar e responder à Bia") style "doc_botao" text_size tam id "st_bia_guardar" sensitive pronto action Return("guardar")
-    key "K_RETURN" action NullAction()
-    key "K_KP_ENTER" action NullAction()
+    # O campo de texto prende as setas para cima e para baixo: sem isto, o teclado não chega aos botões.
+    key ["K_TAB", "K_DOWN"] action Function(renpy.display.focus.focus_ordered, 1)
+    key ["shift_K_TAB", "K_UP"] action Function(renpy.display.focus.focus_ordered, -1)
     if pronto:
         key "ctrl_K_RETURN" action Return("guardar")
