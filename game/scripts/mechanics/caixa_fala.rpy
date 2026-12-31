@@ -2,10 +2,12 @@
 # A tela say usa estas peças; com a caixa, todas valem zero ou None e nada muda.
 default persistent.rw_so_texto = False
 
-# Contorno fino e opaco, mais uma sombra que se desfaz em dois passos. A primeira camada é a mais larga.
-define FALA_CONTORNO = [(6, "#0a121647", 0, 0), (4, "#0a121657", 0, 0), (2, "#0a1216f0", 0, 0)]
+# Contorno fino e opaco, mais uma sombra que se desfaz em três passos. A primeira camada é a mais larga.
+define FALA_CONTORNO = [(8, "#06161c30", 0, 0), (6, "#06161c4a", 0, 0), (4, "#06161c70", 0, 0), (2, "#0a1216f0", 0, 0)]
 # Tom médio atrás do texto nos cenários claros: a cor dos nomes sobe até ler sobre ele.
 define FALA_FUNDO = "#4a5457"
+# Quanto o escurecido passa do lugar da caixa, para cima.
+define FALA_SOMBRA_CIMA = 300
 
 init python:
     def fala_so_texto():
@@ -18,27 +20,12 @@ init python:
         # O motor empurra o texto pela largura do contorno; a tela desconta para a letra não sair do lugar.
         return FALA_CONTORNO[0][0] if fala_so_texto() else 0
 
-    class FalaSombra(renpy.Displayable):
-        """O escurecido atrás do texto. Vai até a esquerda e a base da tela, sobe com a altura da fala
-        e some aos poucos para cima e para a direita: sem borda, não vira mancha em mesa clara."""
-        CIMA, DIREITA, SOBRA = 180, 500, 400
-
-        def __init__(self, **kwargs):
-            super(FalaSombra, self).__init__(**kwargs)
-            self.imagem = Frame("gui/fala_sombra.png", Borders(0, self.CIMA, self.DIREITA, 0))
-
-        def render(self, width, height, st, at):
-            sombra = renpy.render(self.imagem, self.SOBRA + width + self.DIREITA,
-                                  self.CIMA + height + self.SOBRA, st, at)
-            rv = renpy.Render(width, height)
-            rv.blit(sombra, (-self.SOBRA, -self.CIMA))
-            return rv
-
-        def visit(self):
-            return [self.imagem]
-
-    def fala_sombra(what):
-        return FALA_SOMBRA if fala_so_texto() and what else None
+    def fala_sombra(altura):
+        """O escurecido atrás da fala: pega a base da tela de ponta a ponta e some aos poucos para cima.
+        Tem o mesmo tamanho em toda fala, para o cenário não clarear e escurecer a cada linha."""
+        # Só a parte de baixo estica: a subida termina sempre na linha do nome, também no texto maior.
+        return Transform(Frame("gui/fala_sombra.png", Borders(0, 370, 0, 0)),
+                         xysize=(config.screen_width, altura + 42 + FALA_SOMBRA_CIMA), yalign=1.0)
 
     def fala_retrato(imagem):
         """Quem está longe. Sem a caixa, a base do retrato some aos poucos em vez de terminar num corte reto."""
@@ -58,9 +45,7 @@ init python:
         cena = Crop((100, 150, largura, altura), Transform("bg escritorio_tarde_bancada", xysize=(570, 380)))
         fala = Text(_("“Boas-vindas!”"), style="nb_texto", size=(42 if maior else gui.text_size), color="#f5f0e7",
                     outlines=(FALA_CONTORNO if so_texto else []), align=(0.5, 0.5))
-        fundo = (Transform(FalaSombra(), xysize=(largura, 44), yalign=1.0) if so_texto
+        fundo = (Transform("gui/fala_sombra.png", xysize=(largura, altura), yalign=1.0) if so_texto
                  else Transform(moldura_dialogo(310), xysize=(largura - 12, 74), align=(0.5, 0.5)))
         frente = Fixed(fundo, fala, xysize=(largura, 74), yalign=1.0, yoffset=-6)
         return Crop((0, 0, largura, altura), Fixed(cena, frente, xysize=(largura, altura)))
-
-define FALA_SOMBRA = FalaSombra()

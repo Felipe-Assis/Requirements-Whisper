@@ -128,6 +128,9 @@ screen say(who, what):
     $ so_texto = fala_so_texto()
     $ borda = fala_borda()
 
+    if so_texto and what:
+        add fala_sombra(altura_caixa_fala(maior))
+
     window:
         id "window"
         xfill False
@@ -136,42 +139,31 @@ screen say(who, what):
         ysize altura_caixa_fala(maior)
         background (None if so_texto else moldura_dialogo(altura_caixa_fala(maior)))
 
-        ## O quadro abraça nome e fala: no modo "Só o texto", o escurecido segue o tamanho deles.
-        window:
-            style "empty"
-            xpos (inicio_texto - borda)
-            ypos ((26 if who is not None else 48) - borda)
-            background fala_sombra(what)
-
-            fixed:
-                xfit True
-                yfit True
-
-                if who is not None:
-                    window:
-                        id "namebox"
-                        style "namebox"
-                        xpos 0
-                        ypos 0
-                        background None
-                        padding (0, 0)
-                        text fala_nome(who) id "who" size (40 if maior else 34) outlines fala_contorno()
-
-                texto_fala what:
-                    id "what"
-                    fundo (FALA_FUNDO if so_texto else "#22343a")
-                    outlines fala_contorno()
-                    xpos 0
-                    ypos (66 if who is not None else 0)
-                    xsize ((1320 if retrato else 1480) + 2 * borda)
-                    size (tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size)
-                    color "#f5f0e7"
-
         if retrato:
             add fala_retrato(retrato):
                 id "retrato_remoto_fala"
                 xpos 60
                 yalign 0.5
+
+        if who is not None:
+            window:
+                id "namebox"
+                style "namebox"
+                xpos (inicio_texto - borda)
+                ypos (26 - borda)
+                background None
+                padding (0, 0)
+                text fala_nome(who) id "who" size (40 if maior else 34) outlines fala_contorno()
+
+        texto_fala what:
+            id "what"
+            fundo (FALA_FUNDO if so_texto else "#22343a")
+            outlines fala_contorno()
+            xpos (inicio_texto - borda)
+            ypos ((92 if who is not None else 48) - borda)
+            xsize ((1320 if retrato else 1480) + 2 * borda)
+            size (tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size)
+            color "#f5f0e7"
 
     ## No toque, a barra de botões não tem fundo próprio.
     if so_texto and renpy.variant("touch"):

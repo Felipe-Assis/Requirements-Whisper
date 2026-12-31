@@ -133,7 +133,7 @@ testsuite evo_caixa:
         pause until "rascunho"
         pause 0.2
         $ rw_caixa_captura("padrao" + ("_maior" if maior else ""))
-        assert eval rw_caixa_fundo() is not None and fala_contorno() == [] and fala_sombra("x") is None
+        assert eval rw_caixa_fundo() is not None and fala_contorno() == []
         assert eval rw_caixa_lugar("who") == (220, 1080 - 42 - altura_caixa_fala(maior) + 26)
         assert eval rw_caixa_lugar("what") == (220, 1080 - 42 - altura_caixa_fala(maior) + 92)
         assert eval renpy.get_widget("say", "who").text == [NOME_DOUTORA_1]
