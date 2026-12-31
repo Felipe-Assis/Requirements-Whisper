@@ -36,7 +36,7 @@
   },
   {
     "character": null,
-    "text": "Você fecha o notebook e pega o seu caderno de papel. Na última página, anota à mão a pergunta para a próxima entrevista. “Quando foi a última vez que isso aconteceu?”",
+    "text": "Você fecha o notebook e pega o seu caderno de papel. Na última página, anota à mão a pergunta para a próxima entrevista. “Posso ver onde você anota?”",
     "source": "game/story/rota_startup/st_08_casa_sem2.rpy:97",
     "event": "day_end",
     "reason": "Última atividade da noite em casa, depois dos contatos e dos 35 minutos finais; em seguida só há preto e resumo. Marca fechamento narrativo, sem afirmar que já dormiu."

@@ -176,10 +176,10 @@ testsuite evo_startup:
         run Jump("rw_startup_claire")
         advance until "do quarto de cima"
         advance until "jogar longe!"
-        screenshot rw_insp.cap("claire_audio")
+        screenshot rw_insp.cap("claire_audio_" + resposta.split()[0].rstrip(",").lower())
         advance until screen "choice"
         pause 0.5
-        screenshot rw_insp.cap("claire_escolha")
+        screenshot rw_insp.cap("claire_escolha_" + resposta.split()[0].rstrip(",").lower())
         click expression resposta
         advance until expression volta
         advance until "Hoje tem bolo aqui em casa"

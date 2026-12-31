@@ -134,14 +134,14 @@ label scene_18_2_codificacao_final:
         "Você fez uma revisão essencial. Ainda ficaram pontos abertos no diff." id scene_18_2_codificacao_final_08ecdfff
 
     if entrega_pr == "demo":
-        "Sua demonstração foi elogiada por todos!"
+        developer_test "Volta um passo? Quero anotar como você chegou nisso." id scene_18_2_codificacao_final_b1a74adf
         $ inventario.append("badge_demo_colaborativa")
     elif entrega_pr == "pr":
         "Com as decisões anotadas no PR, a equipe entende por que você fez cada alteração!" id scene_18_2_codificacao_final_6a9fa60c
         $ inventario.append("badge_pr_transparente")
 
     # Recompensa de quem descansou
-    "Você ganha o item 'Mindfulness Dev' no inventário."
+    "{i}Você solta os ombros e tira as mãos do teclado por um instante.{/i}" id scene_18_2_codificacao_final_813b1c09
     $ inventario.append("mindfulness_dev")
 
     # Feedback dos membros

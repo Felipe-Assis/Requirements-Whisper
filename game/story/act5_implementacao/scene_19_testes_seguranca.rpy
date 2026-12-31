@@ -20,7 +20,7 @@ label scene_19_testes_seguranca:
     with corte_de_plano
 
     if gente_foi_ao_jogo("developer_test"):
-        developer_quality "O [NOME_DEVELOPER_TEST] tá lá no café contando do jogo no Aterro. Pelo tempo que ele levou pra descrever os dois toques, achei que tinha feito gol!"
+        developer_quality "O [NOME_DEVELOPER_TEST] já chegou hoje de manhã contando do jogo no Aterro. Pelo tempo que ele levou pra descrever os dois toques, achei que tinha feito gol!"
     if _fetapa("robo", "preparar"):
         "{i}Você conta à [NOME_DEVELOPER_QUALITY] que virou robô no Centro e recebeu uma ordem de uma palavra só. ANDA.{/i}"
         developer_quality "Até onde? Olha, se eu der esse teste pra duas pessoas, uma para na porta e a outra vai até a rua!"

@@ -62,7 +62,7 @@ label finais_desfecho:
         if fd_rota == "startup":
             "{i}Na copa, tem uma pizza para a equipe toda. [NOME_ST_MOBILE] levanta dois dedos antes que alguém pergunte. É a segunda fatia, ele jura.{/i}"
         elif fd_rota == "corporativo":
-            "{i}Na copa, ao lado do bolo, alguém pôs uma plaquinha de papel. “NÃO MEXER.” [NOME_CO_LEGADO] risca o NÃO e corta a primeira fatia.{/i}"
+            "{i}Na copa, tem bolo. [NOME_CO_LEGADO] corta a primeira fatia e quer saber o nome de quem fez, para anotar no caderno dele.{/i}"
         else:
             "{i}A equipe guardou um bolo na copa. [NOME_DEVELOPER_QUALITY] abre a geladeira e pergunta bem baixinho se por acaso também tem pudim.{/i}"
     else:
@@ -108,6 +108,12 @@ label finais_fim_de_tarde(vida):
         scene bg onibus_tarde
         with fade
         "{i}Você pega o ônibus de sempre, no horário de sempre. Hoje dá para ir à janela.{/i}"
+        if current_route() == "startup":
+            "{i}Na entrada do túnel, o celular perde o sinal. Você se lembra do biscoito de sete reais e, por um instante, até do gosto que ele tinha.{/i}"
+        elif current_route() == "corporativo":
+            "{i}Por duas esquinas, ainda dá para ver a torre. Você tenta achar a janela do andar do Compasso. A de lá era enorme. Daqui, cabe na ponta do dedo.{/i}"
+        else:
+            "{i}Na ponte, você vira para olhar a ilha. Quanto tempo faz que você passa por aqui olhando a hora em vez de olhar a baía?{/i}"
         "{i}Foram oito semanas de cabeça no projeto. Amanhã não tem reunião, e o dia inteiro é seu.{/i}"
         return
     if vida == "turma":

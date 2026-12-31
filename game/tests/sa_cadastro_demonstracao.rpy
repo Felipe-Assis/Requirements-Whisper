@@ -91,7 +91,22 @@ testsuite sa_cadastro_demonstracao:
         assert eval rw_sa_demo.sem_captura()
         assert eval rw_antes == rw_sa_demo.estado()
         advance until eval not rw_sa_demo.tela()
-        advance until "Sua demonstração foi elogiada"
+        advance until "Volta um passo? Quero anotar como você chegou nisso."
+
+
+    testcase recepcao_so_confirma_a_entrega_consistente:
+        parameter publicou = [False, True]
+        $ sa_cadastro_aberta = True
+        $ sa_cadastro_ordem = ["validar", "duplicidade", "gravar"]
+        $ pistas_usadas.add("saude_p_cpf")
+        python:
+            for caso in SA_CADASTRO_CASOS:
+                sa_cadastro_ensaiar(caso)
+        if eval publicou:
+            $ projeto_publicar("saude")
+        run Jump("scene_21_foto")
+        advance until eval "levantei, voltei" in (_last_say_what or "") or "equipe inteira na recepção" in (_last_say_what or "")
+        assert eval ("levantei, voltei" in _last_say_what) == publicou
 
 
 # Capturas para revisão visual (fora da suíte padrão).

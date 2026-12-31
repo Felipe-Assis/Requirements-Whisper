@@ -158,12 +158,12 @@ testsuite evolucao_favores_11_15:
         parameter plano = ["turnos", "menor"]
         $ rw_f1115_label = "favor_historia_voluntariado"
         $ rw_f1115_etapa = "preparar"
-        $ rw_f1115_prefere = (plano,)
+        $ rw_f1115_prefere = (plano, "Duas mesas" if plano == "menor" else "Uma mesa")
         run Jump("rw_f1115_cena")
         pause until eval rw_f1115_fim timeout 60
         assert eval favor_historia_valor("voluntariado", "calendario_aprovado") is True
         $ rw_f1115_etapa = "retorno"
-        $ rw_f1115_prefere = ()
+        $ rw_f1115_prefere = ("Guardar só uma anotação",)
         run Jump("rw_f1115_cena")
         pause until eval rw_f1115_fim timeout 60
         assert eval rw_f1115.folha("Mural do sábado") is not None
@@ -171,6 +171,7 @@ testsuite evolucao_favores_11_15:
         assert eval ("Tarde · adiada" if plano == "turnos" else "Tarde · sem data") in rw_f1115.folha("Mural do sábado")
         assert eval "Não esteve na oficina" in rw_f1115.folha("Mural do sábado")
         assert eval favor_historia_valor("voluntariado", "tarde") == ("adiada" if plano == "turnos" else "nao_programada")
+        assert eval rw_f1115.falou("Anota a parte da cola" if plano == "menor" else "Anota a parte da tesoura")
         assert eval "continuidade" not in favor_estado("voluntariado")["etapas"]
 
     # Animais · tutela temporária: Jujuba segue em lar temporário; Pingo volta para casa com Bento.

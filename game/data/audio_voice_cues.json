@@ -256,7 +256,7 @@
     "text": "Perfeito! Com um caso de verdade fica bem mais fácil entender esses números.",
     "reaction": "concordancia",
     "reason": "Confirma a reformulação do roteiro pelo jogador para episódios recentes, após corrigir perguntas fechadas.",
-    "source": "game/story/rota_startup/st_04_preparacao.rpy:97"
+    "source": "game/story/rota_startup/st_04_preparacao.rpy:99"
   },
   {
     "character": "st_mentora",
@@ -284,7 +284,7 @@
     "text": "Acho que eu devia contar isso pra [NOME_ST_ESTUDANTE]. Em dez segundos falando da minha mãe eu me explico melhor do que com cem slides!",
     "reaction": "percepcao",
     "reason": "Percebe após recordar a mãe que uma história pessoal pode comunicar melhor que cem slides; Ah como descoberta, não aprovação de métrica.",
-    "source": "game/story/intermissoes/startup/s02.rpy:139"
+    "source": "game/story/intermissoes/startup/s02.rpy:142"
   },
   {
     "character": "st_estudante",
@@ -515,14 +515,14 @@
     "text": "Fechado! Vou escrever no documento quem pediu, o que a gente combinou e por quê, que daqui a um mês ninguém mais lembra dessa conversa.",
     "reaction": "concordancia",
     "reason": "Aceita somente o acordo confirmado, registrando autoria e motivo.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:272"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:274"
   },
   {
     "character": "st_ceo",
     "text": "Então no demo day eu mostro a Bia confiando no total, e o consentimento como próximo passo. Gostei! Dá pra contar essa história.",
     "reaction": "concordancia_aham",
     "reason": "Aceita base primeiro e consentimento como próximo passo, sem confundir protótipo com integração pronta.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:274"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:276"
   },
   {
     "character": "st_techlead",
@@ -634,7 +634,7 @@
     "text": "Oxe! Se eu olhasse só a lista, eu ia achar que os sucos também tavam errados.",
     "reaction": "percepcao",
     "reason": "Percebe que a lista não distingue dois sucos legítimos dos bandejões duplicados; não afirma erro nos sucos.",
-    "source": "game/story/intermissoes/startup/s03.rpy:199"
+    "source": "game/story/intermissoes/startup/s03.rpy:205"
   },
   {
     "character": "co_solicitante",
@@ -1045,7 +1045,7 @@
     "text": "E sobre o Adeus Cigarro: confesso que fiquei chateada na hora. Mas o autosave e as escalas eram mesmo o mais urgente. Agora quero marcar aquela investigação da integração.",
     "reaction": "suspiro",
     "reason": "Confessa que ficou chateada com o adiamento.",
-    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:107",
+    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:109",
     "curation": "e7-20261114"
   },
   {
@@ -1173,7 +1173,7 @@
     "text": "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. E, se a rede cair, melhor ainda, que essa é a nossa demo.",
     "reaction": "risadinha",
     "reason": "Se a rede cair, melhor: é a nossa demo.",
-    "source": "game/story/rota_startup/st_18_lancamento.rpy:239",
+    "source": "game/story/rota_startup/st_18_lancamento.rpy:240",
     "curation": "e7-20261114"
   },
   {
@@ -1472,7 +1472,7 @@
     "text": "O macarrão ficou pra outro dia, mas pelo menos eu não perdi a conversa.",
     "reaction": "risadinha",
     "reason": "Desta vez não perdeu a conversa.",
-    "source": "game/story/favores/05_jantar.rpy:220",
+    "source": "game/story/favores/05_jantar.rpy:223",
     "curation": "e7-20261114"
   },
   {

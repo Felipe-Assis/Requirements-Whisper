@@ -88,7 +88,7 @@ label .cozinha:
         "Chamar Joice para ver o cartaz de perto":
             $ cartaz_foto = False
             "{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}"
-            $ papo_responder("joice", "joice_cartaz:eu", _("o Guto fez um cartaz pra sopa e tem uma coisa que vc precisa ver. Vem aqui na cozinha?"))
+            $ papo_responder("joice", "joice_cartaz:eu", _("o Guto fez um cartaz pra sopa e tem uma folha tortinha igual à do seu desenho. Vem aqui na cozinha ver de perto?"))
         "Mandar uma foto e deixar que ela decida se vem":
             $ cartaz_foto = True
             "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}"
