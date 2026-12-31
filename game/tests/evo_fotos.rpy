@@ -432,6 +432,7 @@ testsuite evo_fotos:
         advance until screen "choice"
         assert eval evo_fotos_fala_na_tela()
         pause 0.2
+        assert eval renpy.get_screen("foto_na_mao").scope["baixo"]
         $ evo_camera_cap("oito-mostrar-" + str(maior))
 
     testcase sem_foto_nenhuma:

@@ -309,6 +309,8 @@ screen foto_na_mao(foto, voltar=True):
     zorder 5
     $ tam = 25 if texto_maior_ativo() else 21
     $ largura = 236 if foto["vertical"] else 416
+    # Com rostos no canto direito, o papel desce até a caixa de fala. As medidas de foto_rostos são de 1280 por 720.
+    default baixo = any(x > 900 and y < 300 for x, y, *_ in foto_rostos().values())
     if voltar:
         textbutton _("Voltar para as fotos"):
             style "foto_button"
@@ -316,7 +318,9 @@ screen foto_na_mao(foto, voltar=True):
             text_size (32 if texto_maior_ativo() else 27)
             pos (74, 74) action Jump("foto_retorno_fim")
     frame:
-        xcenter 1600 ypos 74
+        xcenter 1600
+        ypos (config.screen_height - altura_caixa_fala(texto_maior_ativo()) - 66 if baixo else 74)
+        yanchor (1.0 if baixo else 0.0)
         at Transform(rotate=3, rotate_pad=False)
         padding (14,14) background Solid("#fffaf1")
         vbox:
