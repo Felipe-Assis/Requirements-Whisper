@@ -302,7 +302,7 @@ label chat_amigo:
         "Você decide conversar com [char_name]."
     else:
         "Você abre a conversa com [char_name] para reler. Não dá para mandar mensagem agora."
-    $ amigo_selecionado = chat_cid
+    $ amigo_selecionado = chat_cid = globals().get("chat_cid") or amigo_selecionado
     $ chat_abrir(chat_cid)
     call screen chat_with_backend(char_name=char_name, char_image=char_image)
     $ chat_fechar()
