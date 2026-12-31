@@ -217,10 +217,18 @@ init 1 python:
         tag = GENTE_UNIFORMES[cid]
         return tag + " " + (pose if renpy.has_image(tag + " " + pose, exact=True) else "parado")
 
-    def gente_nina(pose):
-        """Muda a pose de Nina sem trocar a roupa: no cineclube ela usa a de sair."""
+    def gente_mostrar(cid, imagem, *lugar):
+        """Mostra o desenho com o tag de quem fala: a caixa não repete o retrato, e a pessoa não aparece duas vezes."""
+        renpy.show(imagem, tag=getattr(store, cid).image_tag, at_list=list(lugar))
+
+    def gente_nina(pose, *lugar):
+        """Muda a pose de Nina sem trocar a roupa que ela já usa em cena."""
         cinema = any(a.startswith("cinema_") for a in renpy.get_attributes("favor_nina") or ())
-        renpy.show(("gente_nina cinema_" if cinema else "favor_nina alternativo_") + pose, tag="favor_nina")
+        gente_mostrar("favor_nina", "favor_nina " + ("cinema_" if cinema else NINA_DIA_A_DIA) + pose, *lugar)
+
+    def nina_retrato():
+        fundo = " ".join(renpy.get_attributes("bg") or ())
+        return next((arte for inicio, arte in NINA_RETRATOS if fundo.startswith(inicio)), "images/characters/favor_nina/portrait.png")
 
     def gente_lugar():
         """O centro da sala, na perspectiva do plano quando ele tem um."""

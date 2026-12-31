@@ -8426,6 +8426,54 @@
    ]
   }
  },
+ "images/evolucao/gente/nina_cinema_explicando.png": {
+  "olhos": {
+   "arquivo": "images/rostos/gente_nina__cinema_explicando__olhos.webp",
+   "pos": [
+    491,
+    217
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/gente_nina__cinema_explicando__boca.webp",
+   "pos": [
+    530,
+    278
+   ]
+  }
+ },
+ "images/evolucao/gente/nina_cinema_neutral.png": {
+  "olhos": {
+   "arquivo": "images/rostos/gente_nina__cinema_neutral__olhos.webp",
+   "pos": [
+    491,
+    217
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/gente_nina__cinema_neutral__boca.webp",
+   "pos": [
+    531,
+    280
+   ]
+  }
+ },
+ "images/evolucao/gente/nina_cinema_reacao.png": {
+  "olhos": {
+   "arquivo": "images/rostos/gente_nina__cinema_reacao__olhos.webp",
+   "pos": [
+    494,
+    214
+   ]
+  },
+  "boca": {
+   "arquivo": "images/rostos/gente_nina__cinema_reacao__boca.webp",
+   "pos": [
+    530,
+    276
+   ]
+  }
+ },
  "images/evolucao/harmonizacao/bia_base_neutral.png": {
   "olhos": {
    "arquivo": "images/rostos/harmonizacao__bia_base_neutral__olhos.webp",

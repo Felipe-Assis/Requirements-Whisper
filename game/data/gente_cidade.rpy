@@ -64,6 +64,11 @@ init 1 python:
     # No máximo por partida; os outros ficam para uma próxima.
     GENTE_CAMINHO_LIMITE = 5
 
+    # Nina fora do concurso: a roupa de sair no cineclube, esta em todos os outros lugares.
+    NINA_DIA_A_DIA = "alternativo_"
+    # O retrato da caixa acompanha a roupa quando ela fala fora do quadro: (começo do nome do fundo, retrato).
+    NINA_RETRATOS = (("gente_campo", "images/evolucao/gente/nina_goleira_portrait.png"), ("favor_cine", "images/evolucao/gente/nina_cinema_portrait.png"))
+
 init 4 python:
     MAPA_LUGARES["padaria"] = {"nome": _("Padaria da esquina"), "rotulo": _("Padaria"), "bairro": "laranjeiras", "ancora": (340, 860),
         "largura": 190, "balao": "acima", "voce": "esquerda", "interno": None, "predio": True}
@@ -87,6 +92,15 @@ transform gente_vapor_sobe:
     linear 2.6 alpha 0.35 yoffset -20
     linear 0.8 alpha 0.75 yoffset 0
     repeat
+
+# A bola passa por quatro pontos (x, y, zoom); os tempos são de cada trecho.
+transform gente_bola_rola(a, b, c, d, tb, tc, td):
+    subpixel True
+    xanchor 0.5 yanchor 1.0
+    xpos a[0] ypos a[1] zoom a[2]
+    easeout tb xpos b[0] ypos b[1] zoom b[2]
+    linear tc xpos c[0] ypos c[1] zoom c[2]
+    easein td xpos d[0] ypos d[1] zoom d[2]
 
 transform gente_agua_onda:
     subpixel True
@@ -149,16 +163,16 @@ init 3 python:
     G2_PISOS_PASSEIO.update({"bandejao_universitario": (465, 1050), "favor_academia_recepcao": (385, 1400), "gente_padaria": (340, 1340)})
     G2_PASSEIOS.update({
         "ivo_amendoeira": (1500, 0.58, ((0.72, 0.36, 1.06), (0.80, 0.16, 1.10), (0.74, 0.30, 1.12))),
-        "primos_bandejao": (1130, 0.60, ((0.60, 0.38, 1.05), (0.62, 0.32, 1.13), (0.56, 0.40, 1.05))),
+        "primos_bandejao": (1700, 0.60, ((0.74, 0.38, 1.05), (0.80, 0.32, 1.13), (0.72, 0.40, 1.05))),
         "joana_sessao": (1180, 0.58, ((0.60, 0.42, 1.06), (0.62, 0.34, 1.14), (0.84, 0.30, 1.10))),
         "joana_livro": (900, 0.70, ((0.47, 0.32, 1.05), (0.47, 0.26, 1.14), (0.76, 0.36, 1.10))),
         "sergio_placar": (860, 0.72, ((0.45, 0.35, 1.06), (0.62, 0.50, 1.14), (0.45, 0.28, 1.12))),
         "sergio_moldura": (860, 0.72, ((0.45, 0.35, 1.06), (0.45, 0.26, 1.14), (0.55, 0.40, 1.06))),
         "nina_titulo": (1480, 0.62, ((0.74, 0.44, 1.07), (0.80, 0.32, 1.12), (0.72, 0.36, 1.12))),
         "ademar_quadro": (580, 0.50, ((0.32, 0.40, 1.05), (0.28, 0.32, 1.13), (0.32, 0.40, 1.05))),
-        "nara_janela_1": (1080, 0.58, ((0.56, 0.32, 1.06), (0.80, 0.26, 1.12), (0.56, 0.26, 1.14))),
-        "nara_janela_2": (1130, 0.58, ((0.52, 0.32, 1.05), (0.50, 0.30, 1.10), (0.58, 0.26, 1.14))),
-        "nara_janela_3": (1080, 0.62, ((0.56, 0.32, 1.06), (0.56, 0.28, 1.14), (0.56, 0.36, 1.06))),
+        "nara_janela_1": (1660, 0.58, ((0.78, 0.32, 1.06), (0.84, 0.26, 1.12), (0.80, 0.26, 1.14))),
+        "nara_janela_2": (1700, 0.58, ((0.76, 0.32, 1.05), (0.78, 0.30, 1.10), (0.80, 0.26, 1.14))),
+        "nara_janela_3": (1660, 0.62, ((0.78, 0.32, 1.06), (0.80, 0.28, 1.14), (0.78, 0.36, 1.06))),
         "rafa_padaria": (820, 0.50, ((0.44, 0.40, 1.05), (0.42, 0.32, 1.13), (0.44, 0.40, 1.05))),
         "ademar_padaria": (580, 0.50, ((0.32, 0.40, 1.05), (0.28, 0.32, 1.13), (0.32, 0.40, 1.05))),
         "dora_padaria": (820, 0.50, ((0.44, 0.40, 1.05), (0.42, 0.32, 1.13), (0.44, 0.40, 1.05))),

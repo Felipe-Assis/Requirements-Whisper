@@ -59,3 +59,9 @@ Use o segundo estudo em Antônio como referência do uniforme. Polo verde-escura
 Na revisão das nove poses de Nina, Joice e Rayane e dos três quadros de corrida, edite apenas o calção branco. Use o corte solto de Antônio, com a barra pouco acima do joelho. Na torcida, alongue o jeans azul e o short coral até o meio da coxa. Preserve a arte original fora da área do ajuste e confira o alfa entre as pessoas.
 
 Para Joice na torcida, volte à base de passeio e mantenha a roupa. Para as sombras, use `medir` de [sombra_solas.py](../../tools/sombra_solas.py) na arte final. Nas poses com um pé no ar, repita o ponto da chuteira apoiada para os dois recortes.
+
+## Mapa e retratos
+
+(31/12/2026) Para `game/images/mapa/lugares/padaria.png`, desenhe com o image_gen embutido uma loja térrea larga em três quartos, com telha cerâmica, portas azuis, balcão com pães e luz da tarde de `padaria_tarde.webp`, calçada de ondas e um pão sem letras no letreiro. Recorte RGBA de 1840 × 800, com o pé em (340, 860) e largura 190 na base do mapa. Para `nina_cinema_portrait.png` e `nina_goleira_portrait.png`, recorte 544 × 544 a partir de (238, 0) em `nina_cinema_neutral.png` e `nina_parado.png`, respectivamente, arredondando a base sem redesenhar o rosto. Sem material externo.
+
+O cartão virado e o cartão torto do placar (`placar_virado.webp` e `placar_torto.webp`) saem de `placar_consertado.webp`: o cartão verde é redesenhado num tom mais claro, reto ou girado 13° pelo aro esquerdo, e os aros originais voltam por cima. O piscar e a boca de `nina_cinema_*` em `game/images/rostos/` usam os recortes de `favor_nina/alternativo_*`, ajustados à cor do rosto novo.

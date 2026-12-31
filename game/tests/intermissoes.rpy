@@ -20,7 +20,7 @@ init python:
         "images/mapa/lugares/aceleradora.png", "images/mapa/lugares/subestacao.png",
         "images/mapa/lugares/casa_joice.png",
         "images/mapa/lugares/mercado.png", "images/mapa/lugares/cineclube.png", "images/mapa/lugares/galeria.png",
-        "images/mapa/lugares/academia.png", "images/mapa/lugares/pontes.png",
+        "images/mapa/lugares/padaria.png", "images/mapa/lugares/academia.png", "images/mapa/lugares/pontes.png",
         "images/mapa/icones/conversando.png", "images/mapa/icones/estudando.png",
         "images/mapa/icones/reuniao.png", "images/mapa/icones/celular.png",
         "images/mapa/icones/descansando.png", "images/mapa/icones/observando.png",

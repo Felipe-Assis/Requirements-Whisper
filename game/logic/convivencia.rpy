@@ -173,8 +173,10 @@ init python:
             poses = {"copa_tomas": "b_banco", "copa_danilo": "b_escuta", "copa_renato": "b_conversa"}
             renpy.show(cid + " " + poses[cid], at_list=[lugar])
         elif encontro_id in ("nina_cine", "nina_titulo"):
-            renpy.show("gente_nina cinema_neutral", tag="favor_nina", at_list=[lugar])
-        elif cid in ("favor_nina", "favor_nair", "favor_lia", "favor_guto", "favor_ademar", "favor_dora", "favor_iara"):
+            renpy.show("favor_nina cinema_neutral", at_list=[lugar])
+        elif cid == "favor_nina":
+            gente_nina("neutral", lugar)
+        elif cid in ("favor_nair", "favor_lia", "favor_guto", "favor_ademar", "favor_dora", "favor_iara"):
             renpy.show(cid + " alternativo_neutral", at_list=[lugar])
         elif cid == "npc_roommate":
             renpy.show("npc_roommate retorno", at_list=[lugar])

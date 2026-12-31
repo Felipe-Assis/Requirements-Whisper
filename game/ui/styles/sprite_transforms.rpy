@@ -50,7 +50,7 @@ init python:
             if (falante in renpy.get_showing_tags("master") and
                     retrato_remoto not in (renpy.get_at_list(falante, layer="master") or [])):
                 return None
-            return rosto_vivo("images/characters/" + falante + "/portrait.png", falante)
+            return rosto_vivo(nina_retrato() if falante == "favor_nina" else "images/characters/" + falante + "/portrait.png", falante)
         candidatos = []
         for tag in renpy.get_showing_tags("master"):
             if retrato_remoto not in (renpy.get_at_list(tag, layer="master") or []):

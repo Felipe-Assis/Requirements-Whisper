@@ -141,6 +141,20 @@ init 1 python:
         renpy.show("gente_torcida", at_list=[planos_objeto(1680, 770, 0.33)])
         renpy.show("gente_placar_consertado", at_list=[planos_objeto(480, 645, 0.2)])
 
+    # Onde a bola espera a escolha, acima do menu e da caixa de fala.
+    GENTE_BOLA_NO_PE = (980, 750, 0.075)
+
+    def gente_bola_vai(de, *trechos):
+        """Trechos: (x, y, zoom, segundos), até três. Sem movimento, a bola já aparece no fim."""
+        trechos = list(trechos) + [trechos[-1][:3] + (0,)] * (3 - len(trechos))
+        lugar = (gente_bola_rola(de, *([t[:3] for t in trechos] + [t[3] for t in trechos]))
+                 if persistent.vida_movimento else planos_objeto(*trechos[-1][:3]))
+        renpy.show("gente_bola", at_list=[lugar])
+
+    def gente_placar_virar(estado):
+        renpy.show("gente_placar_consertado", what=renpy.displayable("gente_placar_" + estado + ("_vivo" if persistent.vida_movimento else "")),
+                   at_list=[planos_objeto(480, 645, 0.2)])
+
     def gente_agua_mostrar():
         if persistent.vida_movimento:
             renpy.show("gente_agua", at_list=[gente_agua_onda])
@@ -256,15 +270,18 @@ label gente_campeonato(semana):
 label gente_jogo_momento(quem):
     if quem == "favor_nina":
         scene bg gente_campo_gol
-        $ renpy.show(gente_uniforme(quem, "jogando"), at_list=[planos_pessoa(1010, 981, 0.50)])
+        $ gente_mostrar(quem, gente_uniforme(quem, "jogando"), planos_pessoa(1010, 981, 0.50))
+        # Vem de longe, no meio do gol, até as luvas.
+        $ gente_bola_vai((1330, 330, 0.03), (1330, 330, 0.03, 0.9), (1015, 545, 0.075, 0.6))
         with corte_de_plano
         $ cam25_foco(0.52, 0.42, 1.10, t=2.6)
         "{i}[NOME_FAVOR_NINA] está no gol. Quatro bolas passam longe. A quinta vem no meio, e ela segura com as duas mãos e fica olhando para elas.{/i}"
-        $ renpy.show(gente_uniforme(quem, "comemorando"))
+        hide gente_bola
+        $ gente_mostrar(quem, gente_uniforme(quem, "comemorando"))
         favor_nina "Eu peguei? Gente, eu peguei!"
     elif quem == "joice" and gente_copa.get("joice") != "joga":
         $ gente_beira_mostrar()
-        show gente_joice torcendo at planos_pessoa(1080, 1011, 0.62)
+        show gente_joice torcendo as joice at planos_pessoa(1080, 1011, 0.62)
         with corte_de_plano
         $ cam25_foco(0.56, 0.40, 1.10, t=2.6)
         "{i}[NOME_JOICE] já encheu duas páginas de pernas. De vez em quando esquece o lápis na orelha e grita com as duas mãos.{/i}"
@@ -272,10 +289,10 @@ label gente_jogo_momento(quem):
     else:
         $ gente_beira_mostrar()
         if quem == "st_npc_italo":
-            $ renpy.show(gente_uniforme("st_npc_rayane", "jogando"), at_list=[planos_pessoa(930, 1011, 0.60)])
-            $ renpy.show(gente_uniforme(quem, "jogando"), at_list=[planos_pessoa(1460, 1011, 0.60)])
+            $ gente_mostrar("st_npc_rayane", gente_uniforme("st_npc_rayane", "jogando"), planos_pessoa(930, 1011, 0.60))
+            $ gente_mostrar(quem, gente_uniforme(quem, "jogando"), planos_pessoa(1460, 1011, 0.60))
         else:
-            $ renpy.show(gente_uniforme(quem, "jogando"), at_list=[planos_pessoa(1080, 1011, 0.62)])
+            $ gente_mostrar(quem, gente_uniforme(quem, "jogando"), planos_pessoa(1080, 1011, 0.62))
         with corte_de_plano
         $ cam25_foco(0.56, 0.40, 1.08, t=2.6)
         if quem == "favor_malu":
@@ -287,18 +304,18 @@ label gente_jogo_momento(quem):
         elif quem == "st_npc_italo":
             "{i}[NOME_ST_NPC_RAYANE] toca para o primo sem olhar. A bola passa por ele e sai de campo.{/i}"
             st_npc_rayane "Primo! Era pra você!"
-            $ renpy.show(gente_uniforme("st_npc_italo", "parado"))
+            $ gente_mostrar(quem, gente_uniforme(quem, "parado"))
             st_npc_italo "Eu achei que você tinha um plano!"
         elif quem == "developer_test":
             "{i}[NOME_DEVELOPER_TEST] corre o jogo todo. Encosta na bola duas vezes e comemora as duas.{/i}"
-            $ renpy.show(gente_uniforme(quem, "comemorando"))
+            $ gente_mostrar(quem, gente_uniforme(quem, "comemorando"))
             developer_test "Duas! Anota aí! Duas!"
         elif quem == "co_dev":
             "{i}[NOME_CO_DEV] corre para o lado certo até a virada. Aí os times trocam de campo, e ele demora a notar.{/i}"
             co_dev "Ué! Por que tá todo mundo indo pra lá?"
         elif quem == "joice":
             "{i}[NOME_JOICE] fecha os olhos, chuta e acerta. A bola sai pela lateral, bem forte, na direção do carrinho de coco.{/i}"
-            $ renpy.show(gente_uniforme(quem, "comemorando"))
+            $ gente_mostrar(quem, gente_uniforme(quem, "comemorando"))
             joice "Acertei! Foi gol? Não foi, né? Mas acertei!"
     $ cam25_sai(0)
     return
@@ -307,19 +324,20 @@ label gente_jogo_momento(quem):
 label gente_jogo_lance(joga):
     if joga:
         scene bg gente_campo_gol
-        show gente_bola at planos_objeto(980, 1010, 0.10)
-        show copa_tomas b_banco at planos_pessoa(330, 965, 0.46)
-        show copa_danilo camisa23_neutral at planos_pessoa(1520, 1023, 0.52)
+        show copa_tomas a_aberto at planos_pessoa(420, 733, 0.22)
+        show copa_danilo camisa23_neutral at planos_pessoa(1680, 1010, 0.507)
+        show gente_bola at planos_objeto(*GENTE_BOLA_NO_PE)
         with corte_g1
-        $ cam25_foco(0.52, 0.60, 1.08, t=3.0)
+        $ cam25_foco(0.52, 0.50, 1.05, t=3.0)
         "{i}A bola sobra no seu pé, perto da área. [NOME_COPA_DANILO] vem na sua direção. Do outro lado, [NOME_COPA_TOMAS] levanta o braço.{/i}"
         menu (tipo="conversa"):
             "Tocar para o Tomás":
-                show gente_bola at planos_objeto(470, 900, 0.07)
+                # Do passe ao pé de Tomás, dali à trave esquerda, e de volta.
+                $ gente_bola_vai(GENTE_BOLA_NO_PE, (470, 738, 0.045, 0.7), (612, 560, 0.04, 0.4), (800, 752, 0.05, 0.6))
                 "{i}O passe sai torto, mas chega. [NOME_COPA_TOMAS] chuta de primeira. A bola bate na trave e volta.{/i}"
                 copa_renato "Na trave! Na TRAVE! O mar ouviu essa!"
             "Chutar para o gol":
-                show gente_bola at planos_objeto(1130, 300, 0.05)
+                $ gente_bola_vai(GENTE_BOLA_NO_PE, (1130, 470, 0.05, 0.45), (1180, 130, 0.045, 0.9))
                 "{i}O goleiro das Amendoeiras espalma para cima. Por um segundo os dois times param e olham a bola no céu.{/i}"
                 copa_renato "Subiu! Continua subindo! Alguém avisa o aeroporto!"
             "Pisar na bola e esperar":
@@ -328,25 +346,31 @@ label gente_jogo_lance(joga):
                 copa_renato "Passou lotado! Esse ônibus só para em Botafogo!"
     else:
         $ gente_beira_mostrar()
-        show gente_bola at planos_objeto(1010, 1010, 0.10)
-        show copa_danilo camisa23_neutral at planos_pessoa(1500, 963, 0.56)
+        show copa_danilo camisa23_neutral at planos_pessoa(1660, 1000, 0.60)
+        show gente_bola at planos_objeto(*GENTE_BOLA_NO_PE)
         with corte_g1
-        $ cam25_foco(0.52, 0.60, 1.08, t=3.0)
+        $ cam25_foco(0.52, 0.50, 1.05, t=3.0)
         "{i}A bola sai pela lateral e para no seu pé. Os dois times levantam a mão e olham para você.{/i}"
         menu (tipo="conversa"):
             "Devolver para as Amendoeiras, que era delas":
-                hide gente_bola
+                $ gente_bola_vai(GENTE_BOLA_NO_PE, (1390, 715, 0.07, 0.7))
                 copa_danilo "Era nossa mesmo! Valeu!"
                 copa_renato "Lateral das Amendoeiras, marcado pela beira do campo! Tá melhor que juiz!"
             "Avisar o Tomás de quem vem por trás":
-                hide gente_bola
+                $ gente_bola_vai(GENTE_BOLA_NO_PE, (1320, 590, 0.03, 0.8))
                 "{i}Você devolve a bola e aponta. [NOME_COPA_TOMAS] gira na hora e escapa por um palmo.{/i}"
                 copa_renato "Passe da torcida! Isso vale? Tô perguntando sério, isso vale?"
             "Virar o cartão do placar":
-                hide gente_bola
-                $ cam25_foco(0.28, 0.66, 1.20, t=2.2)
-                "{i}Você devolve a bola e vai virar o cartão. Um aro solta e o outro prende. O número fica deitado, e ninguém reclama.{/i}"
-                copa_renato "E o placar marca um número deitado! Vale! Vale, gente!"
+                $ gente_bola_vai(GENTE_BOLA_NO_PE, (1320, 590, 0.03, 0.8))
+                $ cam25_foco(0.28, 0.56, 1.30, t=1.2)
+                if gente_copa.get("placar"):
+                    $ gente_placar_virar("virado")
+                    "{i}Você devolve a bola e vira o cartão verde com um dedo. Dessa vez o outro fica quietinho.{/i}"
+                    copa_renato "Mão firme no placar! Segue o jogo!"
+                else:
+                    $ gente_placar_virar("torto")
+                    "{i}Você devolve a bola e vai virar o cartão. Um aro solta e o outro prende. O cartão fica torto, e ninguém reclama.{/i}"
+                    copa_renato "O placar entortou! Vale! Vale, gente!"
     $ cam25_sai(0)
     "{i}Aos vinte minutos, [NOME_COPA_DANILO] assobia com dois dedos.{/i}"
     copa_renato "Acabou! O resultado sai na página, que eu não vou discutir com placar!"
@@ -355,14 +379,14 @@ label gente_jogo_lance(joga):
 
 label gente_jogo_despedida:
     if "favor_nina" in gente_convidados():
-        $ renpy.show(gente_uniforme("favor_nina", "parado"), at_list=[planos_pessoa(620, 1264, 0.53)])
+        $ gente_mostrar("favor_nina", gente_uniforme("favor_nina", "parado"), planos_pessoa(620, 1264, 0.53))
         favor_nina "Segunda, se alguém me pedir pra levantar o braço, eu vou querer uma bola."
-        $ renpy.hide(GENTE_UNIFORMES["favor_nina"])
+        hide favor_nina
     if "joice" in gente_convidados():
         if gente_copa.get("joice") == "joga":
-            $ renpy.show(gente_uniforme("joice", "parado"), at_list=[planos_pessoa(620, 1264, 0.53)])
+            $ gente_mostrar("joice", gente_uniforme("joice", "parado"), planos_pessoa(620, 1264, 0.53))
         else:
-            show gente_joice torcendo at planos_pessoa(620, 1264, 0.53)
+            show gente_joice torcendo as joice at planos_pessoa(620, 1264, 0.53)
         if encontro_marcado and encontro_marcado["hora"] == "sabado_noite" and gente_copa.get("joice") == "joga":
             joice "E mais tarde ainda tem a gente, hein? Me dá só uma hora, que eu tô com grama até na meia."
         elif encontro_marcado and encontro_marcado["hora"] == "sabado_noite":
@@ -371,7 +395,7 @@ label gente_jogo_despedida:
             joice "Amanhã cedo ainda tem a gente, hein? Dorme bem, que hoje foi comprido."
         else:
             joice "Olha a cor desse mar! Eu ia levar uma semana pra acertar esse laranja."
-        hide gente_joice
+        hide joice
     return
 
 

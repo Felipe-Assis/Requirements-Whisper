@@ -61,7 +61,7 @@ label gente_retomada(encontro):
         $ favor_historia_pessoa("sergio", "retorno_neutral", lugar=SERGIO_BALCAO)
     if encontro.get("junto"):
         $ gr_outro = im_nome(encontro["junto"][0])
-        $ renpy.show(npc_sprite(encontro["junto"][0], "neutral"), at_list=[g2_passeio_lugar_ao_lado(encontro["id"], -330)])
+        $ renpy.show(npc_sprite(encontro["junto"][0], "neutral"), at_list=[g2_passeio_lugar_ao_lado(encontro["id"], -280)])
         "{i}[gr_nome] e [gr_outro] estão no mesmo lugar da outra vez e abrem espaço para você.{/i}"
     else:
         "{i}[gr_nome] está no mesmo lugar da outra vez e cumprimenta você.{/i}"
@@ -111,7 +111,7 @@ label gente_opiniao_ivo:
 # ---------------- Ítalo e Rayane no bandejão ----------------
 
 label convivencia_primos_bandejao:
-    show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at g2_passeio_lugar_ao_lado("primos_bandejao", -330)
+    show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at g2_passeio_lugar_ao_lado("primos_bandejao", -280)
     "{i}[NOME_ST_NPC_ITALO] está na fila com o caderno aberto, lendo em pé. [NOME_ST_NPC_RAYANE] empurra a bandeja dele junto com a dela.{/i}"
     call gente_parada("st_npc_italo") from _gente_primos_bandejao
     if _return == "passou":
@@ -331,7 +331,7 @@ label convivencia_nara_janela_2:
     $ renpy.dynamic("gn_iara")
     $ gn_iara = gente_viveu("varal_chuva", "preparar") and gente_livre("favor_iara")
     if gn_iara:
-        show favor_iara alternativo_neutral at g2_passeio_lugar_ao_lado("nara_janela_2", -420)
+        show favor_iara alternativo_neutral at g2_passeio_lugar_ao_lado("nara_janela_2", -320)
         "{i}[NOME_FAVOR_NARA] e [NOME_FAVOR_IARA] seguram a mesma folha, uma de cada lado. Pararam de puxar quando viram você.{/i}"
     else:
         "{i}[NOME_FAVOR_NARA] segura duas folhas, uma em cada mão, e olha de uma para a outra.{/i}"
