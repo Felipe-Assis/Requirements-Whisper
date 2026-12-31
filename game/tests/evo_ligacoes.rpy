@@ -577,12 +577,13 @@ testsuite evo_ligacoes:
         assert eval vo_espera() and not vo_pode_ligar()
         $ agenda_semana_atual, cel_dia = 5, (5, "quarta")
         assert eval vo_pode_ligar()
-        # No outro sentido: quem liga para a Vó no sábado não marca o encontro para o mesmo sábado.
-        $ encontro_marcado, agenda_semana_atual, cel_dia = None, 4, (4, "sabado")
+        # No outro sentido: quem liga para a Vó no fim de semana não marca o encontro para o mesmo dia.
+        $ rw_lig_dia, rw_lig_outro = ("domingo", "sabado") if dado[0] == "saude" else ("sabado", "domingo")
+        $ encontro_marcado, agenda_semana_atual, cel_dia = None, 4, (4, rw_lig_dia)
         run Call("rw_lig_volta")
         advance until "Voltou."
-        assert eval vo_ligacao == "feita" and (4, "sabado") in ligacoes_dias
-        assert eval all(m for h, m in encontro_horas("praca", 4) if h.startswith("sabado"))
+        assert eval vo_ligacao == "feita" and (4, rw_lig_dia) in ligacoes_dias
+        assert eval all((m is not None) == h.startswith(rw_lig_dia) for h, m in ((h, encontro_hora_motivo(h, 4)) for h in ENCONTRO_HORAS))
         assert eval len({(l["semana"], l["dia"]) for l in rw_ligacoes}) == len(rw_ligacoes) == 2
 
     # Recentes não mostra o rosto de um número desconhecido antes de Rafa contar que era ele.
@@ -599,6 +600,8 @@ testsuite evo_ligacoes:
         assert eval AMIGOS_DATA["npc_roommate"]["portrait"] not in rw_lig_imagens("app_contatos")
         screenshot rw_insp.cap("recentes_desconhecido", False)
         $ ligacao_explicar("rafa_s5")
+        # O estado mudou por fora: a tela só se refaz quando a interação recomeça.
+        run Function(renpy.restart_interaction)
         pause 0.5
         assert eval AMIGOS_DATA["npc_roommate"]["portrait"] in rw_lig_imagens("app_contatos")
 

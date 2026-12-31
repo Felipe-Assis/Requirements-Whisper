@@ -144,6 +144,8 @@ init 7 python:
         # Com a ligação da manhã já atendida, uma segunda à noite cairia no mesmo dia.
         if hora.startswith("sabado") and not ligacao_dia_livre(semana, "sabado"):
             return __("O sábado já começou.")
+        if hora.startswith("domingo") and not ligacao_dia_livre(semana, "domingo"):
+            return __("O domingo já começou.")
         return None
 
     def encontro_horas(programa, semana=None):
