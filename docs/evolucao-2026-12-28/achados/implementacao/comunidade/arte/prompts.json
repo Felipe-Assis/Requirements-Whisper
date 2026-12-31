@@ -419,5 +419,21 @@
       "staging/copas-atlas.png"
     ],
     "espacial": false
+  },
+  {
+    "id": "retoques_dourada",
+    "prompt": "Retoque pontual de uma única folha de cenários em três faixas. Preserve rigorosamente em cada faixa a composição, a escala, as cores e a posição de tudo. Pinte de forma contínua e natural os três fundos nas áreas indicadas, mantendo o estilo da ilustração de animação brasileira. Na faixa superior retire a árvore em primeiro plano à esquerda, continuando as nuvens cor de pêssego, o céu e o pequeno trecho das montanhas da direita atrás da copa, sem emenda curva, recorte ou faixa na cor. Na faixa do meio, retire a antena que está sobre a baía e pinte atrás dela apenas o mar da baía no azul luminoso suave da esquerda, com pequenas pinceladas horizontais, sem remendo escuro. Mantenha o morro e a vegetação. Na faixa de baixo mantenha a pipa vermelha e amarela, a rabiola e a linha branca finíssima, retirando apenas a franja azulada da borda de cada um deles. Não desenhe outra pipa. Preserve o pôr do sol alaranjado e o azul pastel no alto. Mesmo enquadramento geral, 780x1170, sem margens, letras ou molduras.",
+    "refs": [
+      "staging/retoques.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "giz_largo",
+    "prompt": "Extraia só o desenho de giz branco desta imagem de cenário, como uma sobreposição de jogo com fundo totalmente TRANSPARENTE, sem preenchimento dentro dos quadrados. Preserve a geometria plana da grade, vista perpendicular de cima, com exatamente 6 colunas por 5 linhas de quadrados de mesmo tamanho. Sete riscos verticais, seis horizontais. Recupere os traços de giz que estão ocultos pela birosca no lado direito. Mesma linha marfim gasta, fosca, quebrada e granulada de giz sobre cimento. Deixe falhas e poucos grãos de giz nas bordas. Preserve o xis no primeiro quadrado da última fileira e a pequena amarelinha deitada em duas casas da quarta fileira com a ponta redonda para a direita. NÃO acrescente nenhum outro símbolo, não use texto, números ou letras. Nenhum chão, sombra, parede, loja, vegetação ou moldura. Margem transparente pequena. Proporção 6:5.",
+    "refs": [
+      "game/images/evolucao/robo/robo_largo.webp"
+    ],
+    "espacial": false
   }
 ]
