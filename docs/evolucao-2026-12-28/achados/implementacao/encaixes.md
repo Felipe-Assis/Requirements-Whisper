@@ -295,3 +295,5 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **Nina (J19):** conferir na junção as quatro roupas: vestido no concurso, folhagem no cineclube, uniforme no campeonato e andorinhas (`passeio_*`) no lugar de `alternativo_*`.
 - [ ] **Sons dos lugares:** `evo/sons` `b1e7b702` aprovada pela coordenação em 31/12, entra no lote 3. O dono ainda não ouviu: pôr as cinco prévias (`X:/dev-tmp/requirements-whisper/evolucao/sons-d99669/entrega/*.ogg`) no guia do fim da onda. O patch da J19 vai com a história.
 - [ ] **Saúde (3B), parecer do Astra em 31/12:** oito achados em correção (`relatorios/rev-3b-a.md`). Encaixe da 3D: Emily no epílogo usa o primeiro bilhete, a omissão e o resumo.
+- [ ] **Nina, roupa de passeio:** arte pronta em `evo/mapa-arte` `87421587`, aprovada pela coordenação em 31/12. A história (J19) liga nas cenas. As poses `alternativo_*` ficam no projeto porque rosto e sombra do passeio leem os registros delas.
+- [ ] **Suíte de percursos:** o favor do robô entrou no grupo K de `revisao_percursos`. Todo favor novo precisa entrar em `GRUPOS`.
