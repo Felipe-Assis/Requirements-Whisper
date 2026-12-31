@@ -12,14 +12,6 @@
 # "faixas" é o registro das rotas concluídas: vale a rota, porque duas podem ter o mesmo final.
 default persistent.rw_finais = None
 
-init -1 python:
-    class FinaisMarca(NoRollback):
-        """A melhor partida da rota antes desta. Voltar a fala não a troca pela partida de agora."""
-        def __init__(self):
-            self.antes = None
-
-default finais_marca = FinaisMarca()
-
 init python:
     # Saídas a lugares da cidade e encontros; estudo, mentoria e trabalho não entram.
     FINAIS_CONQUISTAS_FORA = ("namoro_joice_conq", "ponto_joice_conq")

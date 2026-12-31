@@ -7,6 +7,14 @@
 # fecha sem encerrar a cena. Só lê o estado (logic/finais.rpy): abrir de novo não muda nada.
 # Com movimento ou transições desligados, tudo aparece pronto e parado.
 
+init -1 python:
+    class FinaisMarca(NoRollback):
+        """A melhor partida da rota antes desta. Voltar a fala não a troca pela partida de agora."""
+        def __init__(self):
+            self.antes = None
+
+default finais_marca = FinaisMarca()
+
 init python:
     RETRO_QUADROS = ("semanas", "conquistas", "numeros", "pessoas", "final", "ranking")
     RETRO_TITULOS = {
