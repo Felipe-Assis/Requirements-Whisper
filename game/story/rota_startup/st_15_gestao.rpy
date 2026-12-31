@@ -97,6 +97,11 @@ label .feedback_plano:
         jump .feedback_plano
 
     hide st_estudante
+    hide st_mentora
+    with dissolve
+    call st_bia_volta from _st_15_bia_volta
+    hide st_mentora
+    with dissolve
     $ advance_minutes(25)
 
     show st_mentora neutral at st_lugar("quadro")

@@ -228,7 +228,7 @@ init 2 python:
 
     # Escrita livre (st_11, retomada na st_12).
     ST_ESCRITA_ID = "st_escrita_valor"
-    ST_ESCRITA_PEDIDO = _("A estudante precisa corrigir o valor de um gasto. O novo valor deve ser maior que zero; ao confirmar, a lista e o total do mês devem refletir a alteração.")
+    ST_ESCRITA_PEDIDO = _("A Bia lançou o bandejão por R$ 45,00 em vez de R$ 4,50. O que o aplicativo precisa permitir? O novo valor deve ser maior que zero.")
 
     # Planejamento da st_15: 2 de 4 itens; ST_PLANO_NECESSARIOS são índices.
     ST_PLANO_ITENS = [

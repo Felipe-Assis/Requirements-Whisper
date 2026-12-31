@@ -215,6 +215,8 @@ label im_startup_s5_conversar_st_estudante:
     show st_estudante thinking at planos_posicao(left_zoom)
     with dissolve
     $ cam25_foco(0.25, 0.34, 1.12, t=0)
+    if st_bia_revisao and st_bia_revisao["fim"] == "completou":
+        st_estudante "Testei o bandejão com a sua frase do lado, viu? Já contei pra Tainá o que deu."
     st_estudante "Égua, saiu a lista da monitoria! Sessenta calouros. Sessenta! Ano passado eram vinte e dois."
     st_estudante "E eu tenho que explicar limite e derivada pra quem acabou de sair do ensino médio."
     "{i}Ela roda o chaveiro de boto no dedo, sem perceber.{/i}"
