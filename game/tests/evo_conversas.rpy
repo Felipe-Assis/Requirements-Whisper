@@ -101,12 +101,12 @@ testsuite evo_conversas:
         assert eval not conversa_nao_lidas("grupo")
         run FileLoad("evo-grupo", slot=True, confirm=False)
         pause until eval conversa_nao_lidas("grupo") == 2
-        $ evo_grupo = conversa_ler("grupo")
-        assert eval len(evo_grupo) == 3 and evo_grupo[0]["foto"] == "mesa"
-        assert eval evo_grupo[1]["citacao"] == "foto" and evo_grupo[1]["autor"] == "st_mobile"
-        assert eval evo_grupo[1]["audio"] == "recado" and evo_grupo[1]["texto"] == "Já vou!"
+        $ evo_conversa_grupo = conversa_ler("grupo")
+        assert eval len(evo_conversa_grupo) == 3 and evo_conversa_grupo[0]["foto"] == "mesa"
+        assert eval evo_conversa_grupo[1]["citacao"] == "foto" and evo_conversa_grupo[1]["autor"] == "st_mobile"
+        assert eval evo_conversa_grupo[1]["audio"] == "recado" and evo_conversa_grupo[1]["texto"] == "Já vou!"
         assert eval not conversa_entregar("grupo", "audio", "st_mobile", "Já vou!")
-        assert eval conversa_ler("grupo") == evo_grupo and not conversa_nao_lidas("grupo")
+        assert eval conversa_ler("grupo") == evo_conversa_grupo and not conversa_nao_lidas("grupo")
         $ conversa_entregar("joice", "foto", "joice", "Outro café")
         run FileSave("evo-lido", slot=True, confirm=False)
         $ conversa_ler("joice")
