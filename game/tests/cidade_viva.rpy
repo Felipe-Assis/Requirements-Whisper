@@ -16,6 +16,15 @@ label rw_cv_fala:
     "Fim do trajeto com fala."
     return
 
+label rw_cv_pausa(plano):
+    $ cidade_mostrar_plano(plano)
+    "Rua andando."
+    $ rw_pausa_comeca()
+    "Rua parada."
+    $ rw_pausa_termina()
+    "Rua seguindo."
+    return
+
 testsuite cidade_viva:
     before testcase:
         $ renpy._rw_cv_prefs = (_preferences.transitions, _preferences.text_cps, persistent.vida_movimento)
@@ -105,6 +114,44 @@ testsuite cidade_viva:
         pause until "Antes do trajeto."
         assert eval cidade_vistos == [] and cidade_viagens == {}
         $ del renpy._rw_cv_vistos
+
+    testcase pausa_segura_a_rua_e_ela_segue_de_onde_estava:
+        parameter plano = ["metro_entrada_manha", "metro_vagao_cheio"]
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ rw_movimento_iniciar()
+        run Call("rw_cv_pausa", plano)
+        pause until "Rua andando."
+        python:
+            rw_cv_rua = rw_movimento_ativo()
+            assert isinstance(rw_cv_rua, RwRua) and rw_cv_rua.pid == plano
+        pause 0.6
+        $ rw_cv_t = rw_cv_rua.lido
+        pause 0.4
+        assert eval rw_cv_rua.lido > rw_cv_t
+        advance until "Rua parada."
+        pause 0.5
+        $ rw_cv_t = rw_cv_rua.lido
+        # Mais do que os nove segundos da câmera: a volta não pode cair no fim do movimento.
+        pause 10.0
+        assert eval rw_cv_rua.lido == rw_cv_t and rw_cv_t < 4
+        advance until "Rua seguindo."
+        pause 0.3
+        assert eval rw_cv_t < rw_cv_rua.lido < rw_cv_t + 1.5
+        pause 0.4
+        assert eval rw_cv_rua.lido > rw_cv_t + 0.3
+
+    testcase rua_comeca_de_novo_e_para_no_fim:
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ rw_movimento_iniciar()
+        run Call("rw_cv_pausa", "metro_entrada_manha")
+        pause until "Rua andando."
+        pause 9.5
+        assert eval rw_movimento_ativo().acabou and rw_movimento_ativo().onde(rw_movimento_ativo().lido)[0] == CIDADE_PLANOS["metro_entrada_manha"]["olhar"][5]
+        run Call("rw_cv_pausa", "metro_entrada_manha")
+        pause 0.5
+        assert eval rw_movimento_ativo().lido < 2
 
     testcase sem_plano_para_a_hora_usa_a_fachada_de_sempre:
         $ set_time(20, 0)
