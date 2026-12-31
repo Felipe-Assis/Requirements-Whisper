@@ -407,7 +407,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | Opus faz; Astra revisa J05 e a cadeia J01 e C06 |
 | 3B | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3b.md) | | | J05 espera o piloto da 3A |
-| 3C | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | J05 espera o piloto da 3A |
+| 3C | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | primeira parte em `c19f5674`, revisada pelo Astra em 31/12: corrigir antes; escolhas do tempo livre depois; J05 espera o piloto da 3A |
 | 3D | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3d.md) | | | espera: 2F junta; J14 nas três rotas |
 | 3E | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3e.md) | | | espera: 2A e 2C juntas |
 | 3F | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3f.md) | | | abertura e cozinha (H16, H17); Opus faz, Astra revisa |
