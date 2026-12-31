@@ -154,10 +154,10 @@ testsuite evo_lugares:
         pause until screen "cenario_endereco"
         pause 0.6
         screenshot rw_insp.cap("mercado_chuva")
-        assert eval rw_movimento_ativo() is not None and isinstance(rw_ambiente("images/bg/mercado_exterior_noite.png"), renpy.display.layout.MultiBox)
-        assert eval isinstance(rw_ambiente("images/bg/mercado_exterior_dia.png"), RwAmbiente)
+        assert eval rw_movimento_ativo() is not None and rw_ambiente("images/bg/mercado_exterior_noite.png").chuva
+        assert eval not rw_ambiente("images/bg/mercado_exterior_dia.png").chuva
         $ im_semana_atual = 2
-        assert eval isinstance(rw_ambiente("images/bg/mercado_exterior_noite.png"), RwAmbiente)
+        assert eval not rw_ambiente("images/bg/mercado_exterior_noite.png").chuva
         $ im_semana_atual = 0
 
     testcase dez_visitas:

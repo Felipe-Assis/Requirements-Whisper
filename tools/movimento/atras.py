@@ -57,6 +57,11 @@ TRONCOS = ([(100, 286), (146, 286), (152, 700), (160, 1024), (96, 1024), (102, 7
            [(1386, 200), (1438, 200), (1440, 700), (1446, 1024), (1384, 1024), (1388, 700)])
 
 
+# O tronco com a borda dele, três pontos além do que a camada pegava.
+CASCA = ([(118, 340), (148, 340), (146, 460), (145, 640), (147, 700), (148, 760), (108, 760), (110, 700), (113, 640), (116, 520), (117, 460)],
+         [(1391, 340), (1427, 340), (1429, 460), (1430, 580), (1435, 700), (1437, 760), (1393, 760), (1393, 700), (1394, 580), (1394, 460)])
+
+
 # Daqui não se copia: a quina do prédio e as palmeiras pequenas apareceriam duas vezes.
 SEM_COPIA = ([(262, 0), (400, 0), (400, 1024), (262, 1024)], [(1462, 270), (1536, 270), (1536, 690), (1462, 690)],
              [(1330, 400), (1384, 400), (1384, 640), (1346, 640)], [(1180, 0), (1326, 0), (1326, 640), (1180, 640)])
@@ -68,6 +73,11 @@ def grava(nome, imagem):
 
 def saude():
     camadas = cv2.imread(os.path.join(SAIDA, "mov_saude_camadas.webp"))
+    # A borda clara do tronco anda com ele. Fora da camada, ficava parada: um risco em pé ao lado da palmeira.
+    casca = np.maximum(*[area(camadas.shape, t) for t in CASCA])
+    camadas[..., 0] = np.maximum(camadas[..., 0], casca)
+    camadas[..., 2][casca > 0] = 0
+    cv2.imwrite(os.path.join(SAIDA, "mov_saude_camadas.webp"), camadas, [cv2.IMWRITE_WEBP_QUALITY, 101])
     junto = cv2.dilate((camadas[..., 0] > 20).astype(np.uint8), np.ones((7, 7), np.uint8))
     proibido = np.maximum.reduce([junto] + [area(junto.shape, t) for t in SEM_COPIA])
     for hora, nome in (("manha", "dia"), ("noite", "noite")):
