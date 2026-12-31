@@ -24,6 +24,10 @@
 #   resultado não usa o nome co_final_grade da bíblia (o nome já é da função).
 
 # Decisões pedagógicas: acertos de primeira (0 a 21) e uma flag por decisão.
+# Papel e opções das perguntas que pedem leitura: até perto do rosto de quem pergunta, para caber no Texto maior.
+define CO_PAPEL = 900
+define CO_OPCOES = (930, 900)
+
 default co_score = 0
 default co_ok_manutencao = False
 default co_ok_fontes = False

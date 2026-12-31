@@ -69,7 +69,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:201"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:196"
   },
   {
     "character": null,

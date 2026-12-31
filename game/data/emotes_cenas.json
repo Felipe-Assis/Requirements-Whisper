@@ -218,7 +218,7 @@
    "id": 23
   },
   {
-   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:69",
+   "source": "game/story/rota_corporativo/co_16_codificacao.rpy:298",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "interrogacao",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:142",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:480",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -237,7 +237,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:176",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:178",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
@@ -566,7 +566,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_09_historias.rpy:160",
+   "source": "game/story/rota_corporativo/co_09_historias.rpy:162",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
@@ -584,7 +584,7 @@
    "id": 62
   },
   {
-   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:155",
+   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:160",
    "speaker": "co_qualidade",
    "character": "co_qualidade",
    "emote": "reticencias",
