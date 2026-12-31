@@ -29,7 +29,7 @@
   {
     "character": null,
     "actor": "st_qualidade",
-    "text": "Depois do almoço, a luz laranja entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.",
+    "text": "Depois do almoço, a luz entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.",
     "sfx": "chair_slide",
     "volume": 0.34,
     "reason": "Lorena puxa a cadeira ao lado do jogador, ação presente antes da revisão.",
@@ -195,7 +195,7 @@
     "sfx": "camera_shutter",
     "volume": 0.34,
     "reason": "Fotografias presentes; espera a pessoa passar e não dispara quando ela entra no fundo.",
-    "source": "game/story/favores/09_foto_joice.rpy:86"
+    "source": "game/story/favores/09_foto_joice.rpy:91"
   },
   {
     "character": null,

@@ -71,7 +71,7 @@ label st_letra_escreve:
     $ st_letra_por("onde", 0)
     $ time_at_least(17, 10)
     $ cam25_sai(0)
-    scene bg startup_coworking_janela_tarde
+    scene bg startup_coworking_janela
     show st_mentora neutral at planos_posicao(left_zoom)
     with (fade if im_animacoes_ligadas() else None)
     st_mentora "Falta a página de ajuda. Uma frase só, dizendo como apaga um gasto."
