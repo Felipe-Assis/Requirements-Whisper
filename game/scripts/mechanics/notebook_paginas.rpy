@@ -398,7 +398,7 @@ screen notebook_registro(rec, cores, estilo, tam):
 screen notebook_papo(contato_id, papo_rolagem, cores, estilo, tam):
     $ conversas = notebook_conversas()
     $ aberta = contato_id if contato_id in conversas else None
-    use notebook_titulo(_("Papo"), _("As mesmas conversas do celular, com o texto mais largo."), cores, tam)
+    use notebook_titulo(_("Papo"), _("As mesmas conversas do celular."), cores, tam)
     if not conversas:
         text _("Nenhuma conversa ainda. Elas aparecem quando você conhecer alguém e trocar contato.") style "caderno_texto" size tam
     hbox:
@@ -449,6 +449,8 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
     $ contato = cid in AMIGOS_DATA
     $ em_dia = contato and chat_contato_ativo == cid
     $ pendente = chat_roteiro_pendente(cid) if em_dia else None
+    # O grupo não tem respostas embaixo, então a conversa ocupa a página.
+    $ altura = 480 if contato else 770
     if pendente:
         timer 1.0 action Function(ui_manter_tela, chat_roteiro_entregar, cid, pendente)
     vbox:
@@ -457,7 +459,7 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
             style_prefix "caderno"
             id "notebook_papo_conversa"
             yadjustment papo_rolagem
-            ysize 480
+            ysize altura
             mousewheel True
             draggable True
             pagekeys True
@@ -467,7 +469,7 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
                 background Solid("#e8edec")
                 padding (22, 20)
                 xsize 876
-                yminimum 480
+                yminimum altura
                 vbox:
                     spacing 10
                     if not mensagens:
@@ -579,18 +581,23 @@ screen notebook_favor_aonde(favor, cores, tam):
                 spacing 6
                 if onde:
                     text ((__("Se der vontade: ") if convite else __("Agora: ")) + onde["etapa"]) style "caderno_texto" size (tam - 2) bold True substitute False id ("favor_agora_" + favor["id"])
-                    if onde["gente"]:
-                        hbox:
-                            spacing 10
-                            for cid in onde["gente"][:3]:
-                                add im_retrato(cid, 64)
-                    text onde["sala"] style "caderno_texto" size (tam - 4) bold True substitute False
-                    text onde["quando"] style "caderno_texto" size (tam - 4) substitute False
-                    text onde["custo"] style "caderno_dica" size (tam - 5) substitute False
-                    if onde["motivo"]:
-                        text onde["motivo"] style "caderno_texto" size (tam - 4) bold True substitute False id ("favor_motivo_" + favor["id"])
+                    hbox:
+                        spacing 14
+                        if onde["gente"]:
+                            vbox:
+                                spacing 6
+                                for cid in onde["gente"][:3]:
+                                    add im_retrato(cid, 64)
+                        vbox:
+                            spacing 6
+                            text onde["sala"] style "caderno_texto" size (tam - 4) bold True substitute False
+                            text onde["quando"] style "caderno_texto" size (tam - 4) substitute False
+                            text onde["custo"] style "caderno_dica" size (tam - 5) substitute False
+                            if onde["motivo"]:
+                                text onde["motivo"] style "caderno_texto" size (tam - 4) bold True substitute False id ("favor_motivo_" + favor["id"])
                 for nome, dono in devolver:
-                    text __("O que ficou comigo: {nome}, de {dono}.").format(nome=nome, dono=dono) style "caderno_texto" size (tam - 4) substitute False
+                    # "Luminária de Nair" já diz de quem é.
+                    text (__("O que ficou comigo: {nome}.") if dono in nome else __("O que ficou comigo: {nome}, de {dono}.")).format(nome=nome, dono=dono) style "caderno_texto" size (tam - 4) substitute False
                 if onde:
                     textbutton _("Ver no mapa"):
                         style "caderno_botao"

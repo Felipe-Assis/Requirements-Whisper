@@ -141,9 +141,9 @@ init python:
         furos, vistos, cartoes = set(), set(), set()
 
         def linha_do_cartao():
-            renpy.show_screen("favores_lista")
-            linha = renpy.get_widget("favores_lista", "favor_agora_" + favor_id)
-            renpy.hide_screen("favores_lista")
+            renpy.show_screen("notebook_favores", NOTEBOOK_CORES["startup"], 28)
+            linha = renpy.get_widget("notebook_favores", "favor_agora_" + favor_id)
+            renpy.hide_screen("notebook_favores")
             return linha.text[0] if linha else ""
 
         def abre(etapa, semana):
