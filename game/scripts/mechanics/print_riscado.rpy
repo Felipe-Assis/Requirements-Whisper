@@ -201,6 +201,17 @@ init python:
         """Congela o que está na tela: o que se lançar depois não muda o print."""
         store.print_rascunho = print_novo(rota, linhas)
 
+    def print_tirar(vista):
+        """True fecha o aplicativo: aberto pela mochila ou pelo notebook, o print continua na história."""
+        rota, celular = vista["rota"], vista["aparelho"] == "celular"
+        linhas = vista["uso"]["linhas"] if rota == "startup" else None
+        # O nome de quem abriu o aplicativo está no parâmetro de celular_abrir ou de notebook_app.
+        if historia_pedir("print_na_historia", vista["aparelho"], store.cel_app if celular else store.app, linhas):
+            return True
+        ui_manter_tela(print_abrir, rota, linhas)
+        renpy.show_screen("print_riscado")
+        renpy.restart_interaction()
+
     def print_mudar(**dados):
         store.print_rascunho = dict(store.print_rascunho, **dados)
 
@@ -229,6 +240,16 @@ init python:
             conversa_entregar("grupo_" + p["rota"], "print:volta", print_resposta(p["rota"], p["area"])[0],
                               __(PRINTS[p["rota"]]["volta"]), foto="print:depois")
 
+# O aplicativo abre de novo, agora na história, com o print por cima (print_botao). Fechado, a fala volta.
+label print_na_historia(aparelho, qual, linhas):
+    $ print_abrir(current_route(), linhas)
+    if aparelho == "celular":
+        call celular_abrir(qual) from _print_no_celular
+    else:
+        call notebook_app(qual, cel_app_screen(qual)) from _print_no_notebook
+    $ print_fechar()
+    return
+
 screen print_botao(vista, tam):
     if print_rascunho and print_rascunho["rota"] == vista["rota"]:
         # Carregou o jogo no meio do risco: o aplicativo volta, e o print volta por cima dele.
@@ -240,7 +261,7 @@ screen print_botao(vista, tam):
             text_size tam
             id "print_tirar"
             pos ((48, 976) if vista["aparelho"] == "celular" else (176, 976))
-            action [Function(ui_manter_tela, print_abrir, vista["rota"], vista["uso"]["linhas"] if vista["rota"] == "startup" else None), Show("print_riscado")]
+            action Function(print_tirar, vista)
 
 screen print_riscado():
     modal True

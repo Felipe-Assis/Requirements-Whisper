@@ -856,6 +856,81 @@ screen celular_arrumar_painel(arr):
                                     text nome style "cel_texto" size (23 if maior else 20) xmaximum 146
                 text _("São cenas que você já viu nesta partida.") style "cel_texto" size (25 if maior else 21) color "#d5d8e0"
 
+# ---------------- do menu para a história ----------------
+
+# A mochila e os aplicativos do notebook abrem num contexto de menu, sem voltar nem salvar no meio. O que é
+# cena (ligar, riscar o print) espera o menu fechar e começa na história, por cima da fala que estava na tela.
+init python:
+    class HistoriaPedido(NoRollback):
+        label, args = None, ()
+
+    historia_pedido = HistoriaPedido()
+
+    def historia_pedir(label, *args):
+        """True: o menu tem de fechar, e o label começa em seguida. False: já é a história, pode chamar daqui."""
+        if renpy.context_nesting_level() == 0:
+            return False
+        historia_pedido.label, historia_pedido.args = label, args
+        return True
+
+    def historia_pergunta(no):
+        """A pergunta que ficou na tela por cima deste menu; sozinho, ele voltaria sem ela."""
+        if not isinstance(no, renpy.ast.Menu) or renpy.game.log.current is None:
+            return None
+        anterior, achou = renpy.game.script.namemap.get(renpy.game.log.current.context.current), None
+        for _passo in range(200):
+            if anterior is None or anterior is no:
+                return achou if anterior is no else None
+            if isinstance(anterior, renpy.ast.Say) and not anterior.interact:
+                achou = anterior
+            elif isinstance(anterior, renpy.ast.Python) and "interact=False" in (anterior.code.source or ""):
+                achou = anterior
+            elif not isinstance(anterior, (renpy.ast.Translate, renpy.ast.EndTranslate, renpy.ast.Pass)):
+                achou = None
+            anterior = anterior.next
+        return None
+
+    def historia_retomar():
+        """Roda a cada interação. De volta à história, faz o que o menu pediu e depois repete a mesma fala."""
+        label, args = historia_pedido.label, historia_pedido.args
+        if label is None or renpy.context_nesting_level() > 0:
+            return
+        no = None if main_menu else renpy.game.script.namemap.get(renpy.game.context().current)
+        fonte = (no.code.source or "").strip() if isinstance(no, renpy.ast.Python) else ""
+        if no is not None and "\n" in fonte:
+            # Um bloco inteiro não se repete pela metade: o pedido começa na linha seguinte.
+            return
+        historia_pedido.label, historia_pedido.args = None, ()
+        if no is None:
+            return
+        pergunta = historia_pergunta(no)
+        # A fala volta à tela e entra de novo no Histórico: a primeira entrada dela sai.
+        falou = (pergunta or isinstance(no, renpy.ast.Say) or "renpy.say" in fonte
+                 or isinstance(no, renpy.ast.Menu) and any(item[2] is None for item in no.items))
+        if falou and store._history_list and store._history_list[-1].rollback_identifier == renpy.game.log.current.identifier:
+            store._history_list.pop()
+        volta = (getattr(pergunta, "statement_start", None) or pergunta).name if pergunta else None
+        renpy.call("historia_continua", label, args, volta, from_current=True)
+
+    def historia_marcar():
+        """O jogo salvo com o aplicativo aberto retoma na linha seguinte a esta. ui_manter_tela guarda o que mudou, e
+        sem a marca o motor voltaria ao começo do label, que já perdeu os parâmetros. Não cria parada para o Voltar."""
+        if renpy.context_nesting_level() == 0:
+            renpy.game.log.did_interaction = True
+
+    def historia_voltar(volta):
+        if renpy.has_label(volta):
+            renpy.pop_call()
+            renpy.jump(volta)
+
+    config.interact_callbacks.append(historia_retomar)
+
+label historia_continua(o_que, args, volta=None):
+    call expression o_que pass (*args) from historia_continua_volta
+    if volta:
+        $ historia_voltar(volta)
+    return
+
 # ---------------- abrir e fechar ----------------
 
 label celular_abrir(cel_app=None):
@@ -870,11 +945,18 @@ label celular_abrir(cel_app=None):
         if cel_app == "joguinhos":
             call joguinhos_abrir from celular_joguinhos
         else:
+            $ historia_marcar()
             $ _return = renpy.call_screen(cel_app_screen(cel_app), aparelho="celular")
+        if historia_pedido.label:
+            return
         if isinstance(_return, tuple) and _return[0] == "conversa":
             # Fechada a conversa, volta para a lista de onde ela saiu.
             call chat_no_aparelho(_return[1]) from celular_conversa
+            if historia_pedido.label:
+                return
         elif isinstance(_return, tuple) and _return[0] == "ligar":
+            if historia_pedir("ligacao_de_volta", _return[1]):
+                return
             call ligacao_de_volta(_return[1]) from celular_ligar
         elif cel_direto:
             return
@@ -892,7 +974,8 @@ label chat_no_aparelho(cid):
     $ chat_audio_parar()
     $ chat_fechar()
     if isinstance(_return, tuple) and _return[0] == "ligar":
-        call ligacao_de_volta(_return[1]) from chat_ligar
+        if not historia_pedir("ligacao_de_volta", _return[1]):
+            call ligacao_de_volta(_return[1]) from chat_ligar
     else:
         call jogos_papo_partida(cid) from _chat_no_aparelho_partida
     return

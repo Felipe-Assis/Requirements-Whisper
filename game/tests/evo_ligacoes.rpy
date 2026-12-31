@@ -21,6 +21,19 @@ label rw_lig_volta:
     "Voltou."
     return
 
+# Uma fala e um menu com pergunta, para abrir a mochila de verdade por cima deles.
+label rw_lig_historia:
+    scene bg cozinha_noite
+    show screen inventory_button
+    "Fala de antes."
+    "Fala do meio."
+    menu:
+        st_ceo "Pergunta em cima do menu."
+        "Seguir":
+            pass
+    "Fala de depois."
+    return
+
 # O fim de uma semana inteiro, com o autopiloto só até o cartão da semana seguinte.
 label rw_lig_parada(semana):
     scene bg quarto_noite
@@ -84,6 +97,13 @@ init python:
     def rw_lig_no_livro(trecho):
         """Se dá para achar a fala no Histórico, de onde ela iria para o livro ou tocaria de novo."""
         return any(trecho in (h.what or "") for h in store._history_list)
+
+    def rw_lig_na_mochila():
+        store.item_celular = store.item_mochila = store.item_notebook = store.inventory_enabled = True
+
+    def rw_lig_quantas(trecho):
+        """Quantas vezes a fala está no Histórico, contando a que está na tela."""
+        return len([h for h in store._history_list if trecho in (h.what or "")])
 
     def rw_lig_amizades():
         return {n: getattr(store, n) for n in dir(store) if n.startswith("amizade_") and isinstance(getattr(store, n), (int, float))}
@@ -408,6 +428,98 @@ testsuite evo_ligacoes:
         advance until "Depois da cena."
         assert eval ligacao_em_curso is None and vo_pode_ligar()
         assert eval len(rw_lig_linha("lorena_s4")["ouvido"]) >= 1 and rw_lig_linha("vo_s3") is None
+
+    # Pelo botão da mochila: a ligação sai do menu e acontece na história, com voltar e salvar; depois, a mesma fala.
+    testcase vo_pela_mochila:
+        parameter por = ["recentes", "papo"]
+        $ rw_lig_preparar("startup", 3)
+        $ rw_lig_na_mochila()
+        $ contato_vo, vo_ligacao, cel_dia = True, "perdida", (3, "domingo")
+        $ ligacao_anotar("vo_s3", "perdida")
+        $ conversa_entregar("vo", "vo_perdida", "vo", "Chamada perdida", lida=True)
+        run Jump("rw_lig_historia")
+        advance until "Fala do meio."
+        click id "hud_mochila"
+        pause until screen "inventory_screen"
+        assert eval renpy.context_nesting_level() == 1
+        run Function(renpy.set_focus, "inventory_screen", "inv_celular")
+        keysym "K_RETURN"
+        pause until screen "celular_inicio"
+        if eval por == "recentes":
+            click id "celular_app_contatos"
+            pause until screen "app_contatos"
+            click id "contatos_aba_recentes"
+            pause 0.2
+            click id "ligacao_vo_s3"
+            pause 0.3
+            click id "ligacao_ligar"
+        else:
+            click id "celular_app_papo"
+            pause until screen "app_papo"
+            click id "papo_vo"
+            pause until screen "chat_with_backend"
+            pause 0.3
+            click id "chat_ligar"
+        pause until "Você procura um canto mais quieto."
+        assert eval renpy.context_nesting_level() == 0 and historia_pedido.label is None
+        advance until screen "choice"
+        click "O meu é de anotar gasto"
+        advance until screen "choice"
+        assert eval vo_parou == "sistema" and renpy.context_nesting_level() == 0
+        run FileSave("rw_lig_m", confirm=False)
+        pause 0.3
+        # Voltar funciona no meio da ligação.
+        run Rollback()
+        pause until screen "say"
+        run Rollback()
+        pause 0.5
+        assert eval vo_parou == "abertura" and ligacao_em_curso == "vo_s3"
+        # Carregar também cai no segundo menu.
+        run FileLoad("rw_lig_m", confirm=False)
+        pause until screen "choice"
+        assert eval vo_parou == "sistema" and ligacao_em_curso == "vo_s3" and renpy.context_nesting_level() == 0
+        assert screen "ligacao_faixa"
+        click "tenho que ir"
+        advance until "Fala do meio."
+        assert not screen "ligacao_faixa"
+        assert eval vo_ligacao == "meio" and ligacao_em_curso is None
+        assert eval rw_lig_quantas("Fala do meio.") == 1 and rw_lig_quantas("Fala de antes.") == 1
+        # Termina pelo outro acesso, agora por cima do menu: a pergunta volta junto.
+        advance until screen "choice"
+        pause 0.3
+        assert eval renpy.get_screen("say") and "Pergunta em cima do menu." in renpy.get_screen("say").scope["what"]
+        click id "hud_mochila"
+        pause until screen "inventory_screen"
+        run Function(renpy.set_focus, "inventory_screen", "inv_celular")
+        keysym "K_RETURN"
+        pause until screen "celular_inicio"
+        if eval por == "papo":
+            click id "celular_app_contatos"
+            pause until screen "app_contatos"
+            click id "contatos_aba_recentes"
+            pause 0.2
+            click id "ligacao_vo_s3"
+            pause 0.3
+            click id "ligacao_ligar"
+        else:
+            click id "celular_app_papo"
+            pause until screen "app_papo"
+            click id "papo_vo"
+            pause until screen "chat_with_backend"
+            pause 0.3
+            click id "chat_ligar"
+        screenshot rw_insp.cap("vo_pela_mochila_" + por, False)
+        pause until "Você procura um canto mais quieto."
+        $ rw_lig_menus("primeira")
+        advance until eval vo_ligacao == "feita"
+        $ rw_lig_menus(None)
+        advance until screen "choice"
+        pause 0.3
+        assert eval renpy.get_screen("say") and "Pergunta em cima do menu." in renpy.get_screen("say").scope["what"]
+        assert eval rw_lig_quantas("Pergunta em cima do menu.") == 1
+        assert eval len(rw_ligacoes) == 1 and ligacao_em_curso is None and renpy.context_nesting_level() == 0
+        click "Seguir"
+        pause until "Fala de depois."
 
     # "Você ligou" mostra a hora e a semana em que você ligou, e não as da chamada perdida.
     testcase hora_do_retorno:
@@ -795,6 +907,83 @@ testsuite evo_ligacoes:
         assert eval print_rascunho is None and len(conversa_mensagens("grupo_startup")) == 2
         # Desistir também limpa.
         $ print_equipe = None
+
+    # Pela mochila e pelo notebook: o print sai do menu, guarda o risco no jogo salvo e volta à mesma fala.
+    testcase print_pela_historia:
+        parameter dado = [("celular", "solto"), ("celular", "teclado"), ("notebook", "teclado"), ("mochila_notebook", "solto")]
+        $ rw_lig_preparar("startup", 3)
+        $ rw_lig_na_mochila()
+        $ rw_app_uso, st_viu_duplicado = {}, True
+        run Jump("rw_lig_historia")
+        advance until "Fala do meio."
+        if eval dado[0] == "notebook":
+            run Show("notebook_registros")
+        else:
+            click id "hud_mochila"
+            pause until screen "inventory_screen"
+            run Function(renpy.set_focus, "inventory_screen", "inv_celular" if dado[0] == "celular" else "inv_notebook")
+            keysym "K_RETURN"
+        if eval dado[0] == "celular":
+            pause until screen "celular_inicio"
+            click id "celular_app_granago"
+        else:
+            pause until screen "notebook_registros"
+            pause 0.3
+            click id "notebook_app_granago"
+        pause until screen "app_empresa"
+        pause 0.3
+        click id "app_momento_1"
+        pause 0.3
+        assert eval renpy.context_nesting_level() > 0
+        click id "print_tirar"
+        pause until screen "print_riscado"
+        pause 0.8
+        assert eval renpy.context_nesting_level() == 0 and historia_pedido.label is None
+        assert not screen "inventory_screen"
+        assert not screen "notebook_registros"
+        if eval dado[1] == "solto":
+            drag pos (610, 571) to pos (770, 591) steps 12
+        else:
+            click id "print_area_repetido"
+        pause 0.3
+        $ renpy._rw_lig_risco = [list(r) for r in print_rascunho["riscos"]]
+        assert eval print_rascunho["area"] == "repetido" and len(renpy._rw_lig_risco) == 1
+        run FileSave("rw_lig_h", confirm=False)
+        pause 0.3
+        click id "print_apagar"
+        pause 0.2
+        run FileLoad("rw_lig_h", confirm=False)
+        pause until screen "print_riscado"
+        pause 0.3
+        assert eval renpy.context_nesting_level() == 0
+        assert eval print_rascunho["area"] == "repetido" and [list(r) for r in print_rascunho["riscos"]] == renpy._rw_lig_risco
+        click id "print_mandar"
+        pause 0.3
+        click id "print_fechar"
+        pause 0.3
+        assert screen "app_empresa"
+        keysym "K_ESCAPE"
+        pause until "Fala do meio."
+        assert not screen "app_empresa"
+        assert eval rw_lig_quantas("Fala do meio.") == 1 and print_rascunho is None
+        # Uma entrega, uma resposta e, na semana 6, uma comparação.
+        assert eval len(conversa_mensagens("grupo_startup")) == 2
+        $ print_voltar()
+        $ print_voltar()
+        assert eval len(conversa_mensagens("grupo_startup")) == 3
+        # Voltar cai no print como o jogo salvo o trouxe, com nada mandado; voltar de novo sai dele.
+        run Rollback()
+        pause until screen "print_riscado"
+        assert eval renpy.context_nesting_level() == 0 and [list(r) for r in print_rascunho["riscos"]] == renpy._rw_lig_risco
+        assert eval not conversa_mensagens("grupo_startup") and print_equipe is None
+        run Rollback()
+        pause until not screen "app_empresa"
+        assert not screen "print_riscado"
+        assert eval print_rascunho is None
+        advance until screen "choice"
+        assert eval rw_lig_quantas("Fala do meio.") == 1
+        click "Seguir"
+        pause until "Fala de depois."
 
     # A lista de quem está no grupo cabe sem o retrato ao lado: Texto maior, Saúde.
     testcase grupo_da_saude:
