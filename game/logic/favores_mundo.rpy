@@ -661,11 +661,13 @@ init 6 python:
         pessoa = FAVORES_PESSOAS[cid]
         return alvo["favor"] in pessoa["favores"] and ("etapas" not in pessoa or alvo["etapa"] in pessoa["etapas"])
 
-    def favor_convivencia_ocupados(semana):
+    def favor_convivencia_ocupados(semana, sem_mural=False):
         ocupados = set()
         for alvo, poi in FAVORES_ALVOS:
             a = favor_alvo(alvo)
             if a["jardim"] or not favor_aceito(a["favor"]) or favor_etapa_bloqueio(a, semana) is not None:
+                continue
+            if sem_mural and alvo == "robo:continuidade":
                 continue
             ocupados.update(cid for cid in FAVORES_PESSOAS if favor_pessoa_participa(cid, a))
         return ocupados
@@ -681,7 +683,7 @@ init 6 python:
 
     FAVORES_ALVOS_PESSOAS = _favor_montar_alvos_pessoas()
 
-    def favor_locais(semana):
+    def favor_locais(semana, sem_mural=False):
         """{pessoa: POI} dos favores aceitos com etapa aberta. Cada pessoa fica num lugar só: durante uma
         etapa, onde ela acontece; fora dela, na primeira etapa aberta (a mostra vem antes da prova). O trio
         da copa fica na mesa quando nada o chama para outro lugar."""
@@ -694,6 +696,8 @@ init 6 python:
                 if ctx["favor"] in pessoa["favores"] and ("etapas" not in pessoa or ctx["etapa"] in pessoa["etapas"]):
                     locais[cid] = store.im_local
         for a, poi, pessoas in FAVORES_ALVOS_PESSOAS:
+            if sem_mural and a["favor"] == "robo" and a["etapa"] == "continuidade":
+                continue
             # O mapa consulta isto por sala: só os favores aceitos chegam à verificação da etapa.
             if favor_aceito(a["favor"]) and favor_etapa_bloqueio(a, semana) is None:
                 for cid in pessoas:

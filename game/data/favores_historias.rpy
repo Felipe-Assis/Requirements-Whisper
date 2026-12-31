@@ -296,6 +296,11 @@ init python:
         if favor_id == "plaquinha":
             return _("Pingo continua com a plaquinha virada para fora. Na geladeira de Bento há três nomes, e um deles é o seu.")
         if favor_id == "robo":
+            troca = ladeira_lembranca(4).get("troca")
+            if troca == "peças":
+                return _("No jogo da Yasmin e do Samuel, é só cair na estrela que as tampinhas trocam de mão.")
+            if troca == "lugares":
+                return _("No jogo da Yasmin e do Samuel, quem cai na estrela muda de lugar e deixa a tampinha onde estava.")
             return _("A tira da Yasmin já roda sem você. Outra pessoa fica no xis, e o cartão que não funciona ela mesma troca.")
         if favor_id == "convite_joice":
             return (_("Você e Joice começaram a namorar. O desenho que ela fez de vocês ainda tem uma linha torta, e ela não deixa consertar.") if namorando()

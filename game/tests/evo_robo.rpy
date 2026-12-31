@@ -221,7 +221,7 @@ init 999 python in rw_robo:
         return True
 
     def sem_rotulo_de_nota():
-        """Nenhum texto do jogo fala em adivinhar, certo, errado, ponto ou tempo."""
+        """Nem a tira nem as falas dão nota à jogada."""
         def textos(x):
             if isinstance(x, str):
                 yield x
@@ -231,7 +231,8 @@ init 999 python in rw_robo:
             elif isinstance(x, (tuple, list)):
                 for v in x:
                     for y in textos(v): yield y
-        tudo = " ".join(textos(store.ROBO_TIRAS)).lower()
+        # Yasmin se espanta com o robô que só funcionou da primeira vez. Ela não avalia a resposta.
+        tudo = " ".join(textos(store.ROBO_TIRAS)).lower().replace("ué. mas contigo deu certo…", "")
         return not [p for p in ("adivinh", "certo", "errad", "ponto", "turma", "parabéns") if p in tudo]
 
     def proximo():

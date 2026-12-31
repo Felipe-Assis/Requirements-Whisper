@@ -64,6 +64,13 @@ init 999 python in rw_ld:
             renpy.end_interaction(("sai",))
         elif renpy.get_screen("robo_tela") or renpy.get_screen("robo_fim"):
             renpy.end_interaction(store.rw_robo.jogada())
+        elif renpy.get_screen("ladeira_chao"):
+            if estado.para == "chao":
+                estado.ativo = False
+                return
+            tela = renpy.get_screen("ladeira_chao")
+            opcoes = store.ladeira_jogada(tela.scope["tipo"], tela.scope["escolha"], tela.scope["passo"])[2]
+            renpy.end_interaction(next((k for k, _ in opcoes if k in estado.prefere), opcoes[0][0]))
         elif renpy.get_screen("cenario_endereco"):
             renpy.end_interaction(True)
         elif renpy.get_screen("choice"):
@@ -284,6 +291,7 @@ testsuite evo_ladeira:
         $ rw_ld.ligar(("Subir com eles", "Só olhar"))
         pause until eval _fetapa("robo", "retorno") and rw_ld_fim timeout 60
         assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
+        assert eval ladeira_primeira_semana() == min(volta_em + 1, 8)
         assert eval rw_ld.ouviu("Aí, tu voltou! Ainda dá pra ver o xis, ó.") and not rw_ld.ouviu("Vai riscando, Samuca")
 
     # Na semana 8 não há outra: só começa quem tem tempo para as duas visitas, e quem para no largo termina depois das 19h.
@@ -554,14 +562,14 @@ testsuite evo_ladeira:
         $ contato_favor_bento = bento
         $ jogos_recorde = {} if recorde is None else {"pombo": recorde}
         $ rw_ld_conta = resposta == "O Pingo fez"
-        $ rw_ld.ligar((resposta,))
+        $ rw_ld.ligar((resposta, "Hoje eu só vim"))
         run Jump("rw_ld_passeio")
         pause until eval rw_ld_fim timeout 60
         assert eval rw_ld.ouviu("Hoje o robô não trabalha") == (recorde is not None and bento) == ladeira_pombo_falado
         assert eval rw_ld.ouviu("Tu perdeu pro Pingo?") == (rw_ld_conta and recorde in (0, 9))
         assert eval rw_ld.ouviu("Ele vai querer revanche") == (bento and recorde == 10)
         assert eval rw_ld.ouviu("O xis tá sempre") == (not rw_ld_conta)
-        assert eval rw_ld.estado.fotos == ({"pedido"} if ladeira_pombo_falado else set()) and foto_restricao is None
+        assert eval rw_ld.estado.fotos == {"pedido"} and foto_restricao is None
         assert eval not ladeira_pombo_pode()
 
     testcase noite_sem_criancas:

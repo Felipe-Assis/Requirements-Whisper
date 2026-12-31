@@ -772,11 +772,14 @@ init python:
         if acao in IM_AMIZADE and acao != "observar" and alvo and _im_amizade_teto(alvo, semana, rota):
             aviso = __("Teto de amizade atingido")
         recomendado = acao == "descansar" and cansaco
+        rotulo = im_rotulo(acao, alvo, poi, rota)
+        if acao == "visita_publica" and poi == "favor_ladeira_largo":
+            rotulo, aviso, motivo = ladeira_cartao(rotulo, motivo, feita, _im_minutos_do_dia() + desl["minutos"])
         return {
             "poi": poi, "acao": acao, "alvo": alvo,
             "min_acao": base["min"], "min_desloc": desl["minutos"], "minutos": minutos,
             "meio": desl["meio"], "energia": e,
-            "rotulo": im_rotulo(acao, alvo, poi, rota) + ((" · " + __("Recomendado")) if recomendado else ""),
+            "rotulo": rotulo + ((" · " + __("Recomendado")) if recomendado else ""),
             "detalhe": " · ".join(partes),
             "ok": motivo is None, "motivo": motivo, "feita": feita,
             "recomendado": recomendado, "aviso": aviso,
