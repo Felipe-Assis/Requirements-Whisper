@@ -110,17 +110,17 @@ label im_corporativo_s2_observar_central:
     "{i}Ela olha o relógio. Digita três espaços. Clica em Salvar.{/i}"
     "{i}O SGC aceita sem reclamar e marca: Resolvido.{/i}"
     "{i}Você olha a tela de novo para ter certeza. O campo parece vazio, mas não está: tem três espaços que nenhum olho vê.{/i}"
-    show co_supervisora thinking at corp_pos(790, 0.62)
+    $ corp_plano("central_atendimento_baia")
+    show co_supervisora mesa_thinking at corp_mesa(1050, 155, 0.78)
     "{i}[NOME_CO_SUPERVISORA] também viu. Ela suspira, mas não levanta da cadeira.{/i}"
     co_supervisora "Fim de turno, era disso que eu falava. Ninguém aqui é preguiçoso, a fila é que não acaba."
     co_supervisora "Ela tá aqui desde as oito. Se eu der bronca agora, amanhã ela digita um ponto em vez de três espaços, e não mudou nada."
     co_supervisora "Tem que ser rápido de escrever. Se levar um minuto no fim do turno, alguém vai pular."
     "{i}Você anota no caderno: campo obrigatório que aceita espaço é campo opcional com disfarce.{/i}"
-    show co_supervisora serious at corp_pos(790, 0.62)
     co_supervisora "Só uma coisa: o nome dela não vai pra lugar nenhum. Nem pro caderno, nem pra documento, nem pra conversa lá na TI."
     co_supervisora "Eu só deixei você ver porque confio que você vai olhar pro problema, e não vai apontar pra ela."
     "{i}Você mostra a página: só o que aconteceu, sem nome, com a hora aproximada.{/i}"
-    show co_supervisora neutral at corp_pos(790, 0.62)
+    show co_supervisora mesa_neutral at corp_mesa(1050, 155, 0.78)
     $ corp_foco("co_supervisora", 1.16, t=1.8)
     co_supervisora "Isso. É assim que a gente trata incidente aqui também."
     if energia_cansaco():
