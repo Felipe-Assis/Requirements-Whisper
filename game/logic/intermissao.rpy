@@ -751,8 +751,8 @@ init python:
             motivo = ladeira_motivo(alvo, _im_minutos_do_dia() + desl["minutos"])
         if feita:
             motivo = __("Já feito hoje")
-        elif acao == "convivencia" and convivencia_conversas_no_bloco(semana, rota) >= CONVIVENCIA_POR_TARDE:
-            motivo = __("Você já parou para conversar com duas pessoas hoje")
+        elif acao == "convivencia" and convivencia_limite(alvo, semana, rota):
+            motivo = convivencia_limite(alvo, semana, rota)
         elif minutos > store.im_minutos:
             if desl["minutos"]:
                 motivo = __("Falta tempo (precisa de {n} min: {a} + {d} de trajeto)").format(

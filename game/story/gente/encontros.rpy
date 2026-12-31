@@ -13,6 +13,7 @@ label gente_parada(cid):
             "Pedir uma opinião: [gp_texto!t]" if gp_opiniao:
                 call expression gp_opiniao[1] from _gente_parada_opiniao
                 $ gente_marcar("opiniao_" + cid)
+                $ convivencia_trocar(cid)
             "Acenar e seguir":
                 "{i}Você acena e segue caminho.{/i}"
                 return "passou"
@@ -371,7 +372,8 @@ label gente_nara_pedido:
 
 label convivencia_nara_janela_2:
     $ renpy.dynamic("gn_iara")
-    $ gn_iara = gente_viveu("varal_chuva", "preparar") and gente_livre("favor_iara")
+    # Quem entra na conversa também ocupa uma das duas vagas da tarde.
+    $ gn_iara = gente_viveu("varal_chuva", "preparar") and gente_livre("favor_iara") and convivencia_cabe(("favor_nara", "favor_iara"))
     if gn_iara:
         show favor_iara alternativo_neutral at g2_passeio_lugar_ao_lado("nara_janela_2", -320)
         "{i}[NOME_FAVOR_NARA] e [NOME_FAVOR_IARA] seguram a mesma folha, uma de cada lado. Pararam de puxar quando viram você.{/i}"
@@ -383,6 +385,7 @@ label convivencia_nara_janela_2:
         return "passou"
     $ g2_passeio_camera("nara_janela_2", 1)
     if gn_iara:
+        $ convivencia_trocar("favor_iara")
         favor_nara "Ainda bem que você chegou! É a sua janela, então você desempata. Eu desenhei logo que escurece. Lá fora ainda tem um azul."
         show favor_iara alternativo_explicando
         favor_iara "E eu acho que é bem mais tarde. De madrugada o vidro vira espelho, aparece quem tá olhando. Eu fotografei a minha assim."
@@ -480,8 +483,9 @@ label gente_opiniao_nara:
 
 label convivencia_academia_turma:
     $ renpy.dynamic("gt_guto", "gt_rayane")
-    $ gt_guto = gente_livre("favor_guto")
-    $ gt_rayane = current_route() == "startup" and gente_livre("st_npc_rayane")
+    # Quem entra na conversa também ocupa uma das duas vagas da tarde, então vem um de cada vez.
+    $ gt_rayane = current_route() == "startup" and gente_livre("st_npc_rayane") and convivencia_cabe(("favor_malu", "st_npc_rayane"))
+    $ gt_guto = not gt_rayane and gente_livre("favor_guto") and convivencia_cabe(("favor_malu", "favor_guto"))
     if gt_guto:
         show favor_guto alternativo_neutral at g2_passeio_lugar_ao_lado("academia_turma", 420)
     if gt_rayane:
@@ -495,9 +499,11 @@ label convivencia_academia_turma:
     favor_malu "Ainda faltam quinze minutos pra aula. Quer esperar aqui com a gente? O pessoal chega cedo assim pra bater papo antes de aquecer."
     $ g2_passeio_camera("academia_turma", 1)
     if gt_guto:
+        $ convivencia_trocar("favor_guto")
         show favor_guto alternativo_explicando
         favor_guto "Eu só vim trazer minha vizinha. Aí me deram um bastão, e agora parece que eu tô matriculado."
     if gt_rayane:
+        $ convivencia_trocar("st_npc_rayane")
         show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane
         st_npc_rayane "Eu vim aprender a dar aula. Hoje eu só conto as repetições, e já me perdi duas vezes."
     if not gt_guto and not gt_rayane:
