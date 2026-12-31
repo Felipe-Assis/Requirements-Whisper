@@ -28,11 +28,11 @@ Fechada pela coordenação em 30/12/2026, depois do voto do dono sobre `rua-da-l
 1. O plano abre e a câmera vai devagar, da Torre até o Pão de Açúcar. Ninguém fala. O próximo toque segue; não há espera obrigatória.
 2. Samuel mostra o que é dele: "Tá vendo aquele rabo azul na antena? É minha. Era."
 3. Yasmin: "Onde é que tu trabalha?" Você mostra ou só olha.
-   - **Corporativo**, a Torre com o heliponto. Samuel: "A do helicóptero? Tu já andou?" / "Nem de elevador direito." / Yasmin: "Então pra que serve?"
+   - **Corporativo**, a Torre com o heliponto. Samuel: "A do helicóptero? Tu já andou?" / "Só de elevador. Para em todo andar." / Yasmin: "Então é ônibus."
    - **Saúde**, a ilha, sumida atrás da Torre e do guindaste. Samuel: "Vai de barco?" / "De ônibus, pela ponte." / Samuel: "Sem graça."
-   - **Startup**, um prédio na frente. Samuel: "Não dá pra ver nada." / Yasmin: "Melhor. Daqui também ninguém te vê."
-   - **Só olhar.** Yasmin: "Sumiu o Pão de Açúcar, tira a roupa. É assim que a vizinha faz." Ela aponta para o morro, que hoje está inteiro.
-4. "Pingo!" Quem olha para cima é o Bento. "O outro, Bento!" Descem.
+   - **Startup**, um prédio na frente. Samuel: "Não dá pra ver nada." / Yasmin: "Melhor. De lá também ninguém te vê aqui."
+   - **Só olhar.** Yasmin: "Sumiu o Pão de Açúcar, recolhe a roupa. É assim que a vizinha faz." Ela aponta para o morro, que hoje está inteiro.
+4. "Pingo!" Quem olha para cima é o Bento. "Tu não, Bento!" Descem.
 
 **Regra de fala:** ninguém elogia a vista e ninguém faz papel de guia. Quem admira é o plano aberto. A narração fica com uma linha, no máximo.
 
@@ -50,11 +50,11 @@ O sol está atrás de quem olha: sem disco no quadro, luz dourada nos prédios e
 
 ## 3. Horário
 
-- A visita 2 cabe em **qualquer tempo livre em que dê para começar até as 19h**, numa semana seguinte à da sala. Quem fez a sala na última semana possível pode fazer as duas no mesmo dia. Ninguém perde a missão por horário.
+- A visita 2 cabe em **qualquer tempo livre, chegando ao largo até as 19h**, numa semana seguinte à da sala. Quem fez a sala na última semana possível pode fazer as duas no mesmo dia. Ninguém perde a missão por horário.
 - O relógio escolhe a luz: dia antes das 17h30, dourada depois. A laje e o largo têm as duas.
-- Bento trabalha das oito às cinco. Antes das 17h ele chega dizendo: "Troquei a hora com um colega. Tenho vinte minutos e um cachorro."
-- O cartão diz: "Largo da Rua da Ladeira. Dá para ir em qualquer tempo livre que comece até as 19h. Depois das 17h30 o sol bate na cidade." Mostra o tempo que gasta.
-- O convite da Aline perde a quinta: "Da próxima vez eu levo o giz lá pra cima. A vó dela quer ver esse robô. Vem?"
+- Bento trabalha das oito às cinco. Antes das 17h ele chega dizendo: "Dei uma fugida. Tenho vinte minutos e um cachorro."
+- O cartão diz: "Largo da Rua da Ladeira. Dá para ir em qualquer tempo livre, chegando até as 19h. Depois das 17h30 o sol bate na cidade." Mostra o tempo que gasta.
+- O convite da Aline perde a quinta: "Da próxima vez eu levo o giz lá pra cima. A vó dela quer ver esse robô. Vem?" Se as duas visitas caem no mesmo dia: "Hoje eu levo o giz lá pra cima. A vó dela quer ver esse robô. Vem?"
 
 ## 4. Quem passa por lá
 
@@ -62,10 +62,10 @@ Um conhecido por semana, uma vez cada, só no passeio livre, até quarenta segun
 
 | Semana | Quem | Por quê | Fala |
 |---|---|---|---|
-| 4 | **Edson**, no almoço | Procura sinal de celular | "Aqui pega? Não pega. Ali pega? Então é ali que eu almoço." |
+| 4 | **Edson**, no almoço, só até 15h30 | Procura sinal de celular | "Aqui pega? Não pega. Ali pega? Então é ali que eu almoço." |
 | 5 | **Seu Ademar** | Espera a vez no dominó, debaixo do toldo | "Ele disse que sai quando perder. Eu devia ter perguntado quando foi a última vez." |
 | 6 | **Rafa** | O salgado é mais barato; a República fica a dez minutos | "Não espalha lá em casa, senão vira fila." |
-| 7 | **Rayane** | Passeio de bicicleta | "Parei pra beber água. Essa parada não conta." |
+| 7 | **Rayane** | Passeio de bicicleta | "Subi sem parar até aqui. Agora eu paro o quanto eu quiser." |
 
 - Saem **Antônio** e **Sérgio**: o motivo de cada um era inventado para caber ali.
 - Não vão: Joice, as doutoras, Helena, as mentoras, Vinícius, Iara.
@@ -81,7 +81,7 @@ Uma troca só, no passeio, com Aline por perto. Vale para quem já jogou "Xô, P
 > **Yasmin:** Vale. Ele só tem pata.
 
 - Recorde abaixo de dez. **Samuel:** "E tu fez quanto?… Tu perdeu pro Pingo?"
-- Dez ou mais. **Samuel:** "Ele quer revanche. Olha a orelha."
+- Dez ou mais. **Samuel:** "Vou contar pra ele. Ele quer revanche."
 
 Quem nunca jogou não ouve nada. Sem placar na parede, prêmio ou partida extra. As crianças não viram contato.
 
