@@ -151,6 +151,7 @@ label co_09_historias:
     with fade
     $ set_time(14, 30)
 
+    call co_placa_parede from _co09_placa_parede
     "{i}Depois do almoço, [NOME_CO_DEV] puxa uma cadeira para perto da sua mesa, com o notebook cheio de adesivos.{/i}"
     # Mais baixo que nos outros planos: o cartão do protótipo desce até perto do cabelo.
     show co_dev mesa_neutral at corp_mesa(1000, 375, 0.44)

@@ -117,7 +117,16 @@ label co_16_codificacao:
 
     "{i}Com os testes escritos, a mudança cabe em poucas linhas. Sem descrição, o chamado continua Em atendimento. Na rotina das 72 h, entram o texto padrão e o autor \"sistema\".{/i}"
 
+    show co_legado neutral at corp_pos(620, 0.58)
+    with dissolve
+    co_legado "Antes de mandar, testa com três espaços. Essa eu quero ver."
+    call teste_animado("co_espacos") from _co16_teste_espacos
+    if _return:
+        $ co_farol_escolher_patch(_return)
+    co_legado "Agora falta provar na bancada, com calma."
     call co_oficina_resolucao from _co16_oficina_resolucao
+    hide co_legado
+    with dissolve
     call screen artefatos_vivos_tela(rota="corporativo", em_cena=True)
     $ co_av_mudanca = __(dict(CO_FAROL_PATCHES)[co_farol_patch])
     co_dev "A mudança “[co_av_mudanca]” ficou na bancada. O histórico mostra o que aconteceu nessa amostra, mas no SGC mesmo ainda não mudou nada."
@@ -205,8 +214,8 @@ label co_16_codificacao:
     co_legado "Põe o comportamento no nome. Alguma coisa como \"resolver sem descrição mantém Em atendimento\"."
     show co_legado thinking at corp_pos(690, 0.72)
     $ corp_foco("co_legado", 1.18, t=2.4, desfoque=4.0)
-    co_legado "O segundo: descrição só com espaços. Esse caso eu conheço bem."
-    co_legado "Em 2011 um atendente descobriu que três espaços passavam na validação do SGC, e virou moda na central."
+    co_legado "O segundo: descrição só com espaços. A gente viu de manhã, e o pull request não tem teste para isso."
+    co_legado "Em 2011 um atendente descobriu que o SGC aceitava, e virou moda na central. Põe um teste, senão a moda volta."
     if "co_p_vazio" in pistas:
         "{i}Você lembra do fim de turno na central, na semana 2. Três espaços, e o SGC aceitou.{/i}"
 
