@@ -76,6 +76,8 @@ init python:
             store.co_farol_revisao += 1
         store.co_farol_patch = patch
         store.co_farol_feedback = "Mudança selecionada. Execute os casos desta versão; testes anteriores não comprovam esta mudança."
+        if getattr(store, "co_anexo", None) and co_anexo_situacao(store.co_anexo) == "antigo":
+            store.co_farol_feedback += " " + __("O anexo de perfis fica como registro da versão anterior.")
         return True
 
     def co_farol_acesso(registros, operacao, chamado_id, perfil, setor, pessoa, patch):

@@ -347,7 +347,7 @@
     "text": "Fechado. Vou registrar essa lista na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
-    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:142"
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:144"
   },
   {
     "character": "co_solicitante",
@@ -1340,7 +1340,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:225",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:226",
     "curation": "e7-20261114"
   },
   {

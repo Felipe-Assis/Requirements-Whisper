@@ -108,6 +108,8 @@ label co_17_testes_seguranca:
         co_qualidade "O critério existia, mas ninguém escreveu o teste que provava o 'não'. Foi por aí que o bug passou."
         co_dev "Vou corrigir no servidor e escrever o teste que faltou. Ainda bem que apareceu aqui, e não depois da janela."
 
+    call co_anexo_montar from _co17_anexo_montar
+
     $ corp_foco("co_qualidade", 1.12)
     co_qualidade "Agora a regressão. A RFC pede a lista do que roda antes da janela. O que entra?"
 

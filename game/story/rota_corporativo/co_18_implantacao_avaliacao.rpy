@@ -202,6 +202,7 @@ label co_18_implantacao_avaliacao:
     $ set_time(3, 40)
     hide co_dev
     with dissolve
+    call co_anexo_sabado from _co18_anexo_sabado
 
     "{i}Passo cinco: testes de fumaça. Consulta pelo número, bloqueio sem descrição, acesso negado por perfil, linha \"sistema\" na trilha. Tudo passa.{/i}"
 
