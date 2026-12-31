@@ -839,7 +839,7 @@ testsuite evo_startup_capturas:
         pause 0.6
         screenshot rw_startup.cap("j01_alcance_" + modo)
         click id "st_alcance_repetir"
-        pause until screen "st_plantao_repetir"
+        advance until screen "st_plantao_repetir"
         pause 0.6
         screenshot rw_startup.cap("j01_repetir_" + modo)
         click id "app_excluir_AL-18"
