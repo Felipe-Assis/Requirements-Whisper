@@ -10,7 +10,7 @@ from tools.test_world_routine import load_init, ROOT
 
 class RoteiroTests(unittest.TestCase):
     def setUp(self):
-        self.store = SimpleNamespace(amigo_selecionado='', chat_history=[], chat_historicos={},
+        self.store = SimpleNamespace(amigo_selecionado='', papo_sem_hora=False, chat_history=[], chat_historicos={},
             chat_contato_ativo='', chat_request_token='', chat_mode_status='', chat_offline_idx={},
             user_input='', is_waiting=False, pending_response=None, server_response='',
             user_id='test', current_assistant_id=None, registros=set(), im_semana_atual=1,

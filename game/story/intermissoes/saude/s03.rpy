@@ -45,10 +45,10 @@ label im_saude_s3_ajudar_developer_management:
     developer_management "O cálculo separado da tela... O [NOME_DEVELOPER_PROJECT] vai gostar disso."
     "{i}Em cada cartão, você cola o critério de aceitação que já está na especificação. [NOME_DEVELOPER_MANAGEMENT] lê um por um, em voz baixa.{/i}"
     show developer_management thinking
-    developer_management "Sabe o que era aquele cartão gigante? Uma preocupação. Com esses aqui dá pra trabalhar."
-    developer_management "Se ninguém consegue terminar o cartão numa semana, eu só anotei uma preocupação e dei um nome bonito pra ela."
+    developer_management "Viu a diferença? Antes eu só sabia que tinha um cadastro enorme pra fazer. Com esses cartões já dá pra trabalhar."
+    developer_management "Se ninguém consegue terminar um cartão numa semana, ele ainda tá grande demais. Aí eu só anotei uma preocupação e dei um nome bonito pra ela."
     $ cam25_sai()
-    developer_management "Semana que vem a gente estima esses cartões com a equipe toda. Você vai ver como os números brigam!"
+    developer_management "Semana que vem a gente estima esses cartões com a equipe toda. Você vai ver, cada um vem com um número diferente!"
     hide developer_management
     return
 

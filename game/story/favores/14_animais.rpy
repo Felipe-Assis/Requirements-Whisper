@@ -42,7 +42,7 @@ label favor_historia_animais_cena(etapa="preparar"):
         favor_bento "Na foto é a Jujuba. Ela tá com uma pessoa da equipe enquanto a gente procura um lar. Tu olha a foto e parece que ela vai lamber a tela. Depois lê o meu texto e acha que levou bronca."
         $ g2_bento("neutral")
         $ g2_cam25_animal(0.72, 0.32, 1.12, t=1.8)
-        favor_bento "Tu tem uns quarenta e cinco minutos pra fortalecer aqui? Eu queria que desse vontade de conhecer a Jujuba. E de perguntar também."
+        favor_bento "Tu tem uns quarenta e cinco minutos pra fortalecer aqui? Eu queria que a pessoa lesse e ficasse com vontade de conhecer a Jujuba. E de perguntar mais sobre ela também."
         call favor_historia_convite("animais")
         if not _return:
             favor_bento "De boa. Quando tu voltar, a gente vê se essas notas ainda valem."
@@ -122,7 +122,7 @@ label favor_historia_animais_cena(etapa="preparar"):
             favor_bento "Essa foto ficou a cara da despedida. Ele dormiu até eu guardar o último folheto."
         else:
             $ g2_cam25_animal(0.28, 0.54, 1.16, t=2.4)
-            favor_bento "Eu guardando tudo na correria e o Pingo apagadão. Quem ganhou foi a soneca!"
+            favor_bento "Eu guardando tudo na correria e o Pingo apagadão ali, ó... Nem pra abrir um olho!"
         # A cadeira vai para perto da almofada, longe dos folhetos.
         $ g2_corte()
         $ g2_animal("pingo_deitado", 520, 736, 0.22)

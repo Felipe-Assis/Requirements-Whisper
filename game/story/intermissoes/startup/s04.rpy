@@ -24,15 +24,23 @@ label im_startup_s4_conversar_st_mobile:
     with dissolve
     st_mobile "Chega aí! Tô montando o id único da fila, olha que lindo."
     "{i}Na tela, cada gasto ganha um código comprido antes de sair do celular.{/i}"
+
     st_mobile "É tipo o número do pedido da pizza. Se a pizzaria recebe o pedido 42 duas vezes, ela não faz duas pizzas. Faz uma só e responde “já tá saindo”."
     st_mobile "O servidor vai fazer igual. Chegou o mesmo id de novo? Ele ignora e responde que já tem."
     show st_mobile thinking at planos_posicao(left_zoom)
-    st_mobile "Agora, assunto sério: a playlist da festa. Me dá uma sugestão, que a do Vinícius é só podcast de pitch."
     st_mobile "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira... Talvez."
-    "{i}Você sugere uma música. Davi anota no celular de teste, entre dois prints do app.{/i}"
+    menu (tipo="conversa"):
+        st_mobile "Agora, assunto sério: a playlist da festa. Me dá uma sugestão, que a do Vinícius é só podcast de pitch."
+        "Um samba, pra começar.":
+            st_mobile "Boa! Com samba a Tainá levanta na hora e puxa todo mundo, porque sozinho ninguém começa."
+        "Funk, sem dó.":
+            st_mobile "Aí sim! O Otávio vai descer pro café em dois minutos, mas ele já ia descer de qualquer jeito."
+        "Uma lenta, pro final.":
+            st_mobile "Lenta, mano? Tá, pro finalzinho vai bem. É quando a galera já sentou no chão com o último pedaço de pizza."
+    "{i}Davi anota no celular de teste, entre dois prints do app.{/i}"
     show st_mobile neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.75, 0.36, 1.09, t=3.0)
-    st_mobile "Fechou. Entra logo depois do brinde. E só toca uma vez, prometo."
+    st_mobile "Fechou, tá na lista. E só toca uma vez, prometo."
     hide st_mobile
     with dissolve
     $ cam25_sai(1.4)
@@ -80,8 +88,15 @@ label im_startup_s4_conversar_st_mentora:
     show st_mentora neutral at planos_posicao(left_zoom)
     with dissolve
     st_mentora "Senta aqui um minuto, antes que o Vinícius me chame de novo por causa do post."
-    st_mentora "Como foi negociar com ele na segunda? O que tá no documento eu já sei, eu quero saber o que você achou."
-    "{i}Você conta. Tainá escuta e abre o registro do acordo no notebook.{/i}"
+    menu (tipo="conversa"):
+        st_mentora "Como foi negociar com ele na segunda? O que tá no documento eu já sei, eu quero saber o que você achou."
+        "Deu frio na barriga.":
+            st_mentora "Em mim ainda dá, sabia? E olha que eu negocio com ele toda semana. Mas você se saiu bem."
+        "Ele ouviu mais do que eu esperava.":
+            st_mentora "Ele ouve, sim. Só que primeiro ele precisa falar tudo que tá na cabeça. Depois disso dá pra conversar."
+        "Saí sem saber se foi bom.":
+            st_mentora "É normal, na hora a gente nunca sabe. Vem cá, vamos olhar o que ficou escrito."
+    "{i}Tainá abre o registro do acordo no notebook.{/i}"
     show st_mentora thinking at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.34, 1.10, t=2.2)
     if st_acordo_opcao == "investigar_agora":
@@ -103,13 +118,19 @@ label im_startup_s4_estudar_sala_vidro:
     $ cam25_foco(0.30, 0.42, 1.08, t=7.0, desfoque=0.8)
     "{i}O diagrama da reunião de segunda ainda está no vidro: o celular, a fila, a nuvem, o banco. Ao lado, alguém desenhou uma pizza com o número 42.{/i}"
     "{i}Você pega uma folha e escreve duas frases, uma embaixo da outra.{/i}"
+
     "{i}“Excluir o gasto X.” Se o pedido chegar duas vezes, o gasto continua excluído. Nada muda.{/i}"
     "{i}“Somar R$ 20 ao total.” Se chegar duas vezes, o total sobe R$ 40. Tudo muda.{/i}"
     if energia_cansaco():
         "{i}Você relê a mesma linha três vezes até ela entrar. A cabeça está lenta hoje, mas a ideia fica.{/i}"
     else:
         "{i}A diferença cabe numa página: uma operação que pode repetir sem estrago, e outra que precisa de uma chave para saber se já aconteceu.{/i}"
-    "{i}No fim da folha, você anota a receita: o app manda o id do gasto, e o servidor guarda os ids que já viu.{/i}"
+    menu (tipo="vida"):
+        "{i}No fim da folha, você anota a receita: o app manda o id do gasto, e o servidor guarda os ids que já viu. Falta só um exemplo fora do app.{/i}"
+        "Apertar o botão do elevador.":
+            "{i}Pode repetir à vontade. Ele só vem uma vez.{/i}"
+        "Pedir uma pizza.":
+            "{i}Repetiu, chegam duas. A não ser que o pedido tenha número.{/i}"
     $ cam25_sai(1.0)
     return
 
@@ -124,12 +145,20 @@ label im_startup_s4_conversar_st_techlead:
     st_techlead "Vim antes do barulho. Lá em cima já tão testando o som."
     st_techlead "Minha filha diz que eu sou o único pai que sai de festa pra descansar. Ela estuda Física em Niterói, e toda sexta me liga pra saber se o manjericão sobreviveu."
     show st_techlead thinking at planos_posicao(right_zoom)
-    st_techlead "Veja bem: manjericão é igual a sistema em produção. Não pode faltar água, nem sobrar. E ninguém lembra dele até morrer."
+    menu (tipo="conversa"):
+        "{i}Ele gira a caneca vazia pela asa.{/i}"
+        "E o manjericão, sobreviveu?":
+            st_techlead "Sobreviveu, sim. Eu rego de manhã, antes de todo mundo chegar. Só deu susto quando eu viajei e deixei com o Davi."
+        "Posso ficar no silêncio com você?":
+            st_techlead "Pode, claro. Essa outra cadeira é boa. Só não prometo silêncio, porque, se o assunto é planta, eu falo muito."
+        "Ela liga pelo manjericão ou por você?":
+            st_techlead "Hum. Sabe que eu nunca tinha pensado nisso? Acho que eu nem vou perguntar. Do jeito que tá, ela liga toda sexta."
+    st_techlead "Veja bem, manjericão é igual a servidor. Não pode faltar água, nem sobrar, e ninguém lembra que ele existe até dar problema."
     if energia_cansaco():
         st_techlead "E, pela sua cara, você também tá precisando ir mais devagar hoje. Ninguém vai te dar medalha por ficar até o fim."
     show st_techlead neutral at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.14, t=1.8, desfoque=3.0)
-    st_techlead "Eu vou na festa, sim. Só que eu vou que nem servidor: ligado, mas em modo econômico."
+    st_techlead "Eu vou na festa, sim. Mas vou ficar quietinho no meu canto, perto da pizza, e às nove eu vou embora."
     hide st_techlead
     with dissolve
     $ cam25_sai(1.2)
@@ -147,10 +176,17 @@ label im_startup_s4_conversar_st_estudante:
     st_estudante "Eu mostrei o caderno, mostrei o total, contei do almoço duplicado e falei que vocês tão consertando."
     show st_estudante retorno_thinking at planos_posicao(left_zoom)
     st_estudante "Agora eu tô com medo. Se duplicar pra elas, eu mudo de república!"
-    "{i}Você conta, sem detalhe técnico, que a equipe está montando uma forma de o servidor reconhecer um gasto repetido.{/i}"
+    menu (tipo="conversa"):
+        "{i}O boto balança no zíper. Ela espera a sua resposta.{/i}"
+        "O servidor vai aprender a reconhecer o repetido.":
+            st_estudante "Ah, então eu posso falar que tá chegando? Só não digo quando, que data eu não prometo. Isso eu aprendi com vocês."
+        "Ainda pode duplicar. Avisa elas.":
+            st_estudante "Pode deixar, eu aviso hoje mesmo. É melhor elas saberem por mim do que levar um susto no fim do mês."
+        "Data, eu não tenho.":
+            st_estudante "Tudo bem, data eu também não prometo. Isso eu aprendi com vocês! Eu falo que tão mexendo nisso, e pronto."
     show st_estudante retorno_positive at planos_posicao(left_zoom)
     $ cam25_foco(0.75, 0.36, 1.09, t=3.0)
-    st_estudante "Então eu posso falar que tá chegando? Data eu não prometo, isso eu aprendi com vocês."
+    st_estudante "E, se duplicar, já sei quem vai carregar as caixas da minha mudança, viu?"
     hide st_estudante
     with dissolve
     $ cam25_sai(1.4)
@@ -182,8 +218,13 @@ label im_startup_s4_observar_bandejao:
     with dissolve
     show st_qualidade thinking at planos_posicao(right_zoom)
     with dissolve
-    st_qualidade "Anota do jeitinho que ela falou: “depois dá medo”. Não traduz."
-    st_qualidade "E repara: uma coisa é quem instala, outra é quem usa. E abrir uma vez por mês também não é usar todo dia."
+    menu (tipo="conversa"):
+        "{i}Lorena chega perto e olha a sua folha.{/i}"
+        "Escrevo “depois dá medo”?":
+            st_qualidade "Escreve, do jeitinho que ela falou. Não troca por outra palavra, não, que a gente perde o principal."
+        "Posso contar quem instalou como quem usa?":
+            st_qualidade "Oxe, não! Tem duas ali que instalaram nesta semana e não lançaram nada. Se você juntar tudo, elas somem."
+    st_qualidade "E repara: abrir uma vez por mês também não é usar todo dia."
     hide st_qualidade
     with dissolve
     "{i}No caderno, a conta da mesa fica assim: das cinco colegas, três só abrem no dia da bolsa e duas nunca lançaram nada. Só a Bia lança todo dia.{/i}"
@@ -200,8 +241,15 @@ label im_startup_s4_conversar_st_qualidade:
     show st_qualidade thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.10, t=2.2)
     st_qualidade "Hoje ainda eu mando uma mensagem pra cada um. É gente que escreve pra gente às onze da noite, irritada, e ainda conta o passo a passo."
-    st_qualidade "Quase ninguém agradece quem reclama direitinho, né? Pois eu vou agradecer."
     show st_qualidade neutral at planos_posicao(right_zoom)
+    menu (tipo="conversa"):
+        st_qualidade "Quase ninguém agradece quem reclama direitinho, né?"
+        "O que você escreve pra Bia?":
+            st_qualidade "Ainda não sei! Já comecei três vezes e apaguei. Só “obrigada” parece pouco pra tanta mensagem."
+        "Conta o que mudou por causa deles.":
+            st_qualidade "Isso! Porque “obrigada” todo mundo manda. Eu quero dizer: você contou isso aqui, e olha no que a gente tá mexendo."
+        "Quer dividir a lista?":
+            st_qualidade "Quero! Mas cada mensagem a gente escreve do zero, tá? Se copiar e colar, a pessoa percebe na hora."
     st_qualidade "A da Bia eu deixo por último, pra escrever com calma. Ela merece."
     hide st_qualidade
     with dissolve

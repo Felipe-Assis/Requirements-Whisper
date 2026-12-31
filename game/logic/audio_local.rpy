@@ -320,13 +320,19 @@ init 20 python:
         cid = rw_audio_character
         text = _rw_audio_re.sub(r"\{[^}]*\}", "", what or "").strip()
         key = (renpy.get_filename_line(), cid, text)
+        # Ao fechar Objetos desta sala, a mesma fala volta por from_current.
         if store.rw_audio_last_voice == key:
+            store._rw_voz_repetida = renpy.get_translation_identifier()
             return
+        store._rw_voz_repetida = None
         store.rw_audio_last_voice = key
         store.rw_audio_line += 1
         # Efeitos narrados têm ação e fonte explícitas; não saem de getters/UI.
         rw_audio_scene_sfx(cid, text, renpy.get_filename_line()[0])
         rw_audio_scene_transition(cid, text, renpy.get_filename_line()[0])
+        # Uma reação explícita no canal de voz teria prioridade sobre auto_voice.
+        if _preferences.language is not None or rw_voz_auto(renpy.get_translation_identifier()):
+            return
         reaction = rw_audio_reaction(text) if cid else None
         if cid == "st_mentora" and text.startswith("Ah, assim não vale"):
             reaction = "risada_contida"
@@ -730,12 +736,12 @@ init 20 python:
             return
         _rw_audio_mix = mix
         _rw_audio_duck = speaking
-        renpy.music.set_volume(.55 if speaking else 1., delay=.18 if speaking else .6, channel="rw_gesto")
         if parado:
             rw_audio_music_volume(0, delay=.15)
-            for channel in ("rw_ambience", "rw_atmosphere"):
+            for channel in ("rw_ambience", "rw_atmosphere", "rw_gesto"):
                 renpy.music.set_volume(0, delay=.15, channel=channel)
             return
+        renpy.music.set_volume(.55 if speaking else 1., delay=.18 if speaking else .6, channel="rw_gesto")
         rw_audio_music_volume(gain * .44 if speaking else gain, delay=.18 if speaking else .6)
         renpy.music.set_volume(.30 if speaking else .55, delay=.18 if speaking else .6, channel="rw_ambience")
         renpy.music.set_volume(.15 if speaking else .3, delay=.18 if speaking else .6, channel="rw_atmosphere")

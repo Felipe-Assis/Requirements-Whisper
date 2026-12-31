@@ -109,7 +109,7 @@ label scene_21_avaliacao_final:
         doutora_1 "E obrigada por terem investigado a integração com o Adeus Cigarro antes de prometer. Valeu esperar alguns dias. Agora eu sei o que dá para fazer e o que depende do outro app."
 
     if resultado_tech == "DevOps":
-        doutora_1 "Na próxima atualização, me avisem com antecedência. Plantão não combina com surpresa."
+        doutora_1 "Na próxima atualização, me avisem com antecedência. Eu preciso me organizar para o plantão."
         if _sa_avaliacao["status"] == "consistente":
             doutora_2 "E repitam aqueles cinco casos quando mexerem no cadastro, viu? Agora eu entendi como acompanhar isso com vocês."
         else:
@@ -120,7 +120,7 @@ label scene_21_avaliacao_final:
         if _sa_avaliacao["status"] == "consistente":
             doutora_2 "Gostei de acompanhar vocês conferindo o cadastro. Deu pra entender o que mudou e o que cada teste mostrou."
         else:
-            doutora_2 "Obrigada por escutarem a nossa rotina. Mesmo quando falta uma resposta, é bom poder conversar sem pressa."
+            doutora_2 "Obrigada por ouvirem a gente contar como é o plantão. Mesmo quando ainda fica alguma dúvida, é bom poder conversar sem pressa."
 
     $ cam25_foco(0.5, 0.4, 1.10, t=6.0)
     if projeto_relacoes("saude")["proxima"]:

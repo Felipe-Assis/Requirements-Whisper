@@ -90,7 +90,7 @@ label co_07_cafe:
         "[NOME_CO_DEV], o que você trocaria primeiro, se pudesse?":
             $ add_friendship_point("co_dev", 1)
             show co_dev neutral at corp_pos(560, 0.76)
-            co_dev "A consulta do chamado, fácil. É onde mais gente sofre e onde o SGC menos ajuda."
+            co_dev "A consulta do chamado, fácil. Olha quanta gente precisa consultar e não consegue descobrir quase nada pelo SGC."
             co_dev "Se ela funcionar fora do SGC, despenca aquele monte de \"e meu chamado?\" que a [NOME_CO_SUPERVISORA] recebe. Bora!"
 
         "[NOME_CO_LEGADO], o que você nunca deixaria mudar sem teste?":

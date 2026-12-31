@@ -20,7 +20,7 @@ label favor_historia_portfolio(etapa="preparar"):
         $ cam25_foco(0.6, 0.3, 1.2, t=2.6, desfoque=3)
         "{i}Ela abre uma página com a sombra de um varal atravessando uma janela.{/i}"
         $ favor_historia_pessoa("nara", "thinking", lugar=NARA_BANCA)
-        favor_nara "Eu também faço essas historinhas aqui. Só que, quando mostro, eu falo baixinho. Até na página. Me ajuda uns quarenta e cinco minutos? Depois eu fecho a banca."
+        favor_nara "Eu também faço essas historinhas aqui. Só que eu falo tão baixinho quando mostro... Olha o cantinho que eu dei pra elas na página! Me ajuda uns quarenta e cinco minutos? Depois eu fecho a banca."
         $ favor_historia_pessoa("nara", "neutral", lugar=NARA_BANCA)
         $ cam25_sai()
         call favor_historia_convite("portfolio")
@@ -121,7 +121,7 @@ label favor_historia_portfolio(etapa="preparar"):
                 $ favor_escolher("portfolio", "historia_sequencia", False)
                 favor_nara "Deixo do jeito que a gente leu junto."
         $ cam25_foco(0.38, 0.35, 1.18, t=2.0, desfoque=4)
-        favor_nara "Esse exemplar é seu, inteiro mesmo. E não esqueci o limite da amostra, não. Tô te dando!"
+        favor_nara "Esse aqui é seu! Pode levar o zine inteiro. Eu sei que a gente combinou de mostrar só um pedaço na página, mas esse eu tô te dando!"
         $ cam25_sai()
         call favor_historia_presente("portfolio", "nara_zine", _("Nara assina um exemplar físico de As casas acordadas. A oferta não muda o limite da amostra pública."))
         call favor_historia_acesso("portfolio", _("Ela oferece uma oficina de dobra na mesa de artistas: trinta minutos, com reserva e presença dela."))
@@ -131,7 +131,7 @@ label favor_historia_portfolio(etapa="preparar"):
         $ favor_historia_pessoa("nara", "mesa", lugar=NARA_MESA)
         with corte_de_plano
         $ cam25_foco(0.62, 0.4, 1.05, t=3.0)
-        favor_nara "Separei uma folha pra você. Encosta as pontas primeiro, sem apertar a dobra, senão ela decide antes da gente."
+        favor_nara "Separei uma folha pra você. Primeiro encosta uma ponta na outra, bem de leve. Se apertar agora, a dobra já fica marcada."
         call convivencia_trocar_contato("favor_nara")
         menu (tipo="conversa"):
             "Experimentar uma dobra e comparar as páginas":

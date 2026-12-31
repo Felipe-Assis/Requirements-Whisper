@@ -12,7 +12,7 @@ label im_saude_abertura_1:
     developer_requirements "Esse é o mapa da cidade. Por enquanto, o que interessa é o nosso canto do campus. Em cada lugar aparece quem tá lá e o que dá pra fazer."
     show developer_requirements thinking
     developer_requirements "Tudo gasta tempo: conversar leva meia hora, estudar leva uma hora, e andar até a praça também conta. Não vai caber tudo, e tudo bem, o resto fica pra outro dia."
-    developer_requirements "No mapa, a energia aparece ao lado do relógio. Ajudar alguém cansa; descansar recupera."
+    developer_requirements "No mapa, a energia aparece ao lado do relógio. Quando você ajuda alguém, gasta um pouco. Pra recuperar, é só descansar."
     show developer_requirements neutral
     $ cam25_foco(0.5, 0.32, 1.18)
     developer_requirements "Às vezes você vai reparar num detalhe que vira pista e ajuda numa decisão lá na frente."

@@ -16,7 +16,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ campus_quadro_prova(inteiro=False)
         $ favor_pose("helena", "quadro_neutral", 1010, 0.62)
         with corte_de_plano
-        "{i}[NOME_FAVOR_HELENA], professora da sua optativa de Projeto e Sociedade, escreve o aviso da prova no quadro. A caneta falha em ‘COM CONSULTA’, e ela termina a palavra com outra cor.{/i}"
+        "{i}Na aula de Projeto e Sociedade, sua optativa de verão, a professora [NOME_FAVOR_HELENA] escreve o aviso da prova no quadro. A caneta falha em ‘COM CONSULTA’, e ela termina a palavra com outra cor.{/i}"
         $ campus_quadro_prova()
         $ cam25_foco(0.5, 0.2, z=1.22, t=2.2)
         favor_helena "Chegou na hora! A prova são dois casos curtos. Eu quero ver o que vocês fariam e o que ainda iam precisar perguntar. E podem trazer o resumo de vocês."
@@ -132,7 +132,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         call screen favor_folha(_("Folha devolvida"), [(_("Nota original da optativa"), str(favor_historia_valor("prova", "nota_original", 0)) + _(" / 10 · fica entre você e Helena; não altera a avaliação do estágio.")), (_("Anotação de Helena"), favor_prova_anotacao(favor_historia_valor("prova", "resposta_1"), favor_historia_valor("prova", "resposta_2")))], origem=_("Original preservado; eventual revisão fica ao lado"), imagem=favor_prova_folha("devolvida"), tema="prova")
         if favor_historia_valor("prova", "nota_original", 0) >= 10:
             # Com a nota cheia não há o que completar: oferecer a revisão seria prometer uma melhora que não existe.
-            favor_helena "Nota cheia! Não sobrou ponto pra completar. Você já disse o que conferir e o que falta confirmar."
+            favor_helena "Nota cheia! Você já explicou como vai conferir se deu certo e até o que ainda precisa perguntar. Não tenho mais ponto pra te dar."
         else:
             menu (tipo="conversa"):
                 "Completar a resposta com verificação e pergunta explícita":

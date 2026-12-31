@@ -69,7 +69,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:201"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:196"
   },
   {
     "character": null,
@@ -92,11 +92,11 @@
   {
     "character": null,
     "actor": "st_estudante",
-    "text": "Você confessa que derivada nunca entrou direito na sua cabeça. Ela fecha a apostila.",
+    "text": "Ela fecha a apostila e puxa uma folha em branco.",
     "sfx": "document_close",
     "volume": 0.28,
-    "reason": "Bia fecha a apostila para explicar a dúvida do jogador.",
-    "source": "game/story/intermissoes/startup/s03.rpy:121"
+    "reason": "Bia fecha a apostila para explicar derivada.",
+    "source": "game/story/intermissoes/startup/s03.rpy:163"
   },
   {
     "character": null,
@@ -114,7 +114,7 @@
     "sfx": "object_place",
     "volume": 0.28,
     "reason": "Joice pousa o celular virado para baixo; o riso descrito é do jogador e não recebe voz.",
-    "source": "game/story/joice.rpy:209"
+    "source": "game/story/joice.rpy:210"
   },
   {
     "character": null,
@@ -123,7 +123,7 @@
     "sfx": "water_drink",
     "volume": 0.3,
     "reason": "Gole de café presente no ramo do campus; não tratar fala anterior sobre abrir três vezes como nova ação.",
-    "source": "game/story/joice.rpy:252"
+    "source": "game/story/joice.rpy:253"
   },
   {
     "character": null,

@@ -67,7 +67,7 @@ init python:
 
     def objeto_estado(item_id):
         if item_id == "garrafinha":
-            return __("Cheia · pronta para beber") if store.garrafinha_cheia else __("Vazia · reabasteça no café ou na copa")
+            return __("Cheia · pronta para beber") if store.garrafinha_cheia else __("Vazia · encha no café ou na copa")
         if item_id == "caneta":
             if store.caneta_emprestada_para:
                 return __("Emprestada para {nome}").format(nome=im_nome(store.caneta_emprestada_para))

@@ -114,7 +114,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         "{i}Você muda a legenda para ‘O campus que eu passei sem ver’. Ela sorri.{/i}"
         joice "Agora sim parece você falando."
         hide screen campus_mesa_quadros
-        joice "Põe as três na mesa. Mudou a ordem, muda a história."
+        joice "Põe as três na mesa. Olha como a história muda se a gente trocar a ordem."
         # A CG fica durante a montagem; só a ordem confirmada é gravada.
         call screen campus_mesa_montagem(fh_quadros)
         if _return is False:
@@ -177,7 +177,7 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
             menu (tipo="conversa"):
                 "Manter a série exposta até o fim da mostra":
                     $ favor_escolher("campus_avesso", "exposta", True)
-                    joice "Fica até o fim! Eu vou passar lá pra ver se a ordem aguenta."
+                    joice "Fica até o fim! Eu vou passar lá pra ver se ninguém mexeu na ordem."
                 "Retirar e conservar só o álbum privado autorizado":
                     $ favor_escolher("campus_avesso", "exposta", False)
                     $ favor_escolher("campus_avesso", "destino", "privado")
@@ -248,14 +248,14 @@ init python:
     # Joice comenta só a primeira e a última imagem da série confirmada. As frases não comparam ordens.
     CAMPUS_REACAO = {
         "banco": (_("Começa com alguém que já cuidou do lugar."), _("E termina sentado. Gostei!")),
-        "corrimao": (_("Começa pela mão de quem passa."), _("E termina num caminho que continua.")),
+        "corrimao": (_("Começa pela mão de quem passa."), _("E com esse corrimão no fim dá vontade de ver aonde esse caminho vai dar.")),
         "sala": (_("Já começa convidando!"), _("Com a porta aberta no fim, parece que ficou uma pergunta.")),
         "silencio": (_("Começar pela placa é quase uma piada!"), _("E termina pedindo silêncio. Quem olhar vai rir baixinho.")),
         "cadeiras": (_("Começa com uma plateia sem palco."), _("E termina olhando pra uma parede vazia. Corajoso!")),
         "cartaz": (_("Começa torto de propósito!"), _("Com o torto no fim, fica parecendo assinatura.")),
         "janelas": (_("Começa pela repetição."), _("Aí a persiana no fim quebra tudo, de um jeito bom.")),
         "sombra": (_("Começa pela hora do dia."), _("E termina quando a luz muda.")),
-        "reflexo": (_("Começa pelo lado de dentro do vidro."), _("E termina com o corredor olhando de volta.")),
+        "reflexo": (_("Começa pelo lado de dentro do vidro."), _("E olha o corredor aqui no fim, refletido no vidro! Parece que a gente tá lá de novo.")),
     }
     _CAMPUS_TINTA = "#293b43"
     _CAMPUS_LAPIS = "#8a9a9e"
