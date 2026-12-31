@@ -386,3 +386,10 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - **Ligações nos testes:** quem entra direto numa cena com ligação precisa marcar `ligacoes[...] = "atendida"`. Corrigidos `cidade_viva`, `temas_restantes`, `cronologia_semanal` e outros quatro.
 - [x] **3E corrigida (`9e85970d`):** na junção desde 31/12, 18h (`05c5b449`), lint 0, 44 testes Python, 121.633 para 122.141 palavras. Otávio (semana 2) e Vinícius (semana 7) falam ao vivo quando o celular já tem três conversas na semana. Releitura do Astra aberta (`rev-3e-2`). As 135 falas (`ligacoes` 119, `papo` 16) só vão para a gravação depois dela.
 - **Lote 17 (31/12, 18h):** roda sobre a junção com fotos e ligações e leva o que faltava do lote 15, encerrado porque a base tinha ficado velha. Recibos dos lotes 15 e 16a em `EVO/provas`.
+- **Três releituras do Astra (31/12, 18h), todas "corrigir antes":** pareceres em `EVO/relatorios/rev-fotos-3.md`, `rev-hoje.md` e `rev-3e-2.md`.
+  - [ ] `evo/fotos`: orla, reentrada ao guardar, álbum cheio, apresentação da Joice, recusa no teste, Papo depois de voltar, falas e lugar da foto.
+  - [ ] `evo/3e`: ligação e print pela mochila (A), duas ligações no mesmo dia (B), foto do Rafa, hora da Sônia, Vinícius ao vivo.
+  - [ ] `evo/relogio` (frente nova): itens 1 a 3 do `rev-hoje` e item C do `rev-3e-2`, com teste de dia e hora nas três rotas.
+  - [x] Coordenação: emoção de dez falas (`3b71cf20`), crédito do Maya1 na loja, "parte das músicas" com IA, áudio da Vó no navegador (`5e686da4`, `evo_sobre` certo).
+  - [ ] Antes de publicar: origem do despertador, dez músicas (resposta do dono), `config.version` 2.0.0.
+- **Vozes na fila (31/12, 18h):** `ligacoes-1..3` com 135 falas, depois de `refaz-3`.
