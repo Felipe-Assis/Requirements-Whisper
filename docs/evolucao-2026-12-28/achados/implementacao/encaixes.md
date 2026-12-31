@@ -267,3 +267,6 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - **2C, Startup:** faltam a vaga do apoio na semana 7, a resposta adiada, o remetente de Joguinhos e a semana em `temas_restantes`.
 - **3G:** a frase da sandália vale nos dois passeios (`a5e9c6d6`). Falta traduzir.
 - **Ladeira, giz no chão do largo:** a 3H-arte desenha `giz_metade` (chegada) e `giz_inteiro` (fim, com xis e amarelinha), dia e luz dourada. As frases ficam. `evo_lugar_titulo` passa a aceitar só "ladeira" fora do mapa.
+
+- **Escolhas de resposta no tempo livre** (voto de 31/12, item 7): 3A na Startup (9 momentos em 15 mil palavras) e 3C no Corporativo (2 em 16 mil). Toda cena opcional ganha ao menos uma escolha com reação própria, sem aumentar o texto. Depois do J05; em arquivo que esteja com outra frente, espera a junção dela.
+- **Roupa nova da Nina e uniformes:** J19 arte entrega, J19 história usa; o sprite entra na lista de figurinos e no guia visual.
