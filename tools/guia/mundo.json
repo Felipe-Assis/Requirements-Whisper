@@ -423,7 +423,7 @@
      },
      {
       "id": "joice_casa",
-      "nome": "Casa de Joice",
+      "nome": "Casa da Joice",
       "lugar": "casa_joice",
       "sub": "sala de estudo e criação · visita com convite",
       "bg": "joice_casa_tarde",
@@ -685,7 +685,7 @@
      },
      {
       "id": "favor_joice_mesa",
-      "nome": "Casa de Joice · escrivaninha",
+      "nome": "Casa da Joice · escrivaninha",
       "lugar": "casa_joice",
       "sub": "só na visita combinada",
       "bg": "joice_escrivaninha",
@@ -1890,7 +1890,7 @@
      },
      {
       "id": "joice_casa",
-      "nome": "Casa de Joice",
+      "nome": "Casa da Joice",
       "lugar": "casa_joice",
       "sub": "sala de estudo e criação · visita com convite",
       "bg": "joice_casa_tarde",
@@ -2152,7 +2152,7 @@
      },
      {
       "id": "favor_joice_mesa",
-      "nome": "Casa de Joice · escrivaninha",
+      "nome": "Casa da Joice · escrivaninha",
       "lugar": "casa_joice",
       "sub": "só na visita combinada",
       "bg": "joice_escrivaninha",
@@ -3476,7 +3476,7 @@
      },
      {
       "id": "joice_casa",
-      "nome": "Casa de Joice",
+      "nome": "Casa da Joice",
       "lugar": "casa_joice",
       "sub": "sala de estudo e criação · visita com convite",
       "bg": "joice_casa_tarde",
@@ -3738,7 +3738,7 @@
      },
      {
       "id": "favor_joice_mesa",
-      "nome": "Casa de Joice · escrivaninha",
+      "nome": "Casa da Joice · escrivaninha",
       "lugar": "casa_joice",
       "sub": "só na visita combinada",
       "bg": "joice_escrivaninha",
@@ -4645,7 +4645,7 @@
    "predio": false
   },
   "casa_joice": {
-   "nome": "Casa de Joice",
+   "nome": "Casa da Joice",
    "bairro": "laranjeiras",
    "ancora": [
     420,

@@ -47,7 +47,7 @@ init 2 python:
             "resposta": _("Boa pergunta para trazer numa pausa. Vamos escolher o que precisa de registro agora e deixar claro o que continua em aberto. Não precisa fingir que resolveu tudo antes de conversar."),
         },
         "joice_casa": {
-            "nome": _("Casa de Joice · mesa de criação"), "rota": None, "fonte": None,
+            "nome": _("Casa da Joice · mesa de criação"), "rota": None, "fonte": None,
             "objetos": ["joice_caderno", "referencias_cores", "garrafa"],
             "acoes": ["examinar", "beber", "pedir_agua", "reabastecer"],
         },

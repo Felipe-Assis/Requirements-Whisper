@@ -149,7 +149,7 @@ init 5 python:
                               "sub": _("mesa grande e mural"), "icone": "reuniao"},
         "favor_pontes_fazer": {"nome": _("Centro Pontes · sala de fazer"), "lugar": "pontes",
                                "sub": _("só na sessão reservada"), "icone": "estudando", "reservada": True},
-        "favor_joice_mesa": {"nome": _("Casa de Joice · escrivaninha"), "lugar": "casa_joice",
+        "favor_joice_mesa": {"nome": _("Casa da Joice · escrivaninha"), "lugar": "casa_joice",
                              "sub": _("só na visita combinada"), "icone": "programando", "reservada": True},
     }
     # Lugar da casa: o quarto só aparece quando há algo seu para deixar ou guardar.
