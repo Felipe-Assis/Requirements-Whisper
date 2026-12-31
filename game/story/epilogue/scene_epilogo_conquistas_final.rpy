@@ -80,7 +80,9 @@ label scene_epilogo_conquistas_final:
 #     developer_security "Você nunca esqueceu da segurança. O mundo precisa de devs assim. Parabéns!"
 #     hide developer_security
 
+    $ epi_relogio = show_clock
     if papel_louca is not None:
+        $ cozinha_no_epilogo_hora()
         scene bg cozinha_noite
         $ geladeira_prende("noite", "nova")
         with fade
@@ -89,6 +91,7 @@ label scene_epilogo_conquistas_final:
     elif "numero" in momentos_vistos:
         "{i}Quando você chega em casa, [NOME_NPC_ROOMMATE] está na cozinha, ao telefone com a avó. Desde o susto com o número novo, ele liga de volta para todo mundo, até para ela.{/i}"
     call papel_no_epilogo from _papel_no_epilogo
+    $ show_clock = epi_relogio
 
     # O quarto à noite: objetos opcionais e "Apagar a luz" (scripts/mechanics/epilogo_vivo.rpy).
     call epilogo_quarto from _epilogo_quarto

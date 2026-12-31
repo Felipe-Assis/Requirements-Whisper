@@ -39,6 +39,15 @@ label folha_da_candidatura(rota):
     with dissolve
     return
 
+init python:
+    def cozinha_no_epilogo_hora():
+        """A cozinha é de noite, antes do quarto das 21h30. Se a rota acabou depois disso,
+        o relógio sai da tela, para a mesma noite não voltar no tempo."""
+        if (store.game_hour, store.game_minute) > (21, 30):
+            store.show_clock = False
+        else:
+            time_at_least(20, 40)
+
 label papel_no_epilogo:
     if papel_louca is None:
         return
