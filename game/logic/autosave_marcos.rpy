@@ -206,7 +206,11 @@ screen autosave_feedback():
             $ tamanho = 32 if maior or renpy.variant("small") else 25
             # Acima da caixa de fala quando há diálogo, ou da barra de atalhos.
             $ margem = altura_caixa_fala(maior) + 56 if renpy.get_screen("say") else 56
+            # No mapa, a conquista e os outros avisos usam este mesmo canto: o salvamento fica por cima deles.
+            if renpy.get_screen("im_mapa") and renpy.get_screen("hud_avisos") and not hud_avisos_esperam():
+                $ margem = max(margem, config.screen_height - HUD_MAPA_SLOT[1] + 12)
             frame:
+                id "autosave_feedback_caixa"
                 align (1.0, 1.0)
                 offset (-40, -margem)
                 background Solid("#101820f2")
