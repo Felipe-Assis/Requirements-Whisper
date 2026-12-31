@@ -1,5 +1,7 @@
 # Operações
 
+2026-12-31 08:01 -03 | Claude Code (coordenação) e frentes 3H, 3A e 3F | Claude Opus 5.6 e GPT-6.3-Astra, revisão cruzada | — | 013289e6, 86cc124d, 23644e1a; d4d177b5, 64779033, c66454c6, a7222625 | Rua da Ladeira, peças comuns das perguntas e abertura nova na main local; ilustração que sumia no pitch e na prova corrigida, mapa reconhece a ladeira; lint e 48 suítes na junção, com as três rotas
+2026-12-31 07:24 -03 | Claude Code (coordenação) e frente Catálogo | GPT-6.3-Astra; revisão Claude Opus 5.6 | — | 49ba9db2, 3ef4b61b, junção 6b8e6365 | Verificador do catálogo corrigido, registros em dia e comando `--changes`, na main local
 2026-12-31 05:54 -03 | Claude Code (coordenação) e frente 3C | Claude Opus 5.6, revisão GPT-6.3-Astra | — | cdb5826d (até 98cb1ba4 e d6516541) | primeira parte do Corporativo na main local: P13, H14, C07, J14, J13, J16 e textos de Onde eu parei; lint e 14 suítes na junção, com a partida inteira
 2026-12-31 03:51 -03 | Claude Code (coordenação) e frente J19 arte | GPT-6.3-Astra fez, Claude Opus 5.6 revisou | — | db85c490 (1f447284, a303afc0) | 54 imagens da gente da cidade: padaria, campo, uniformes do Trilhos, roupa nova da Nina e encontros no caminho; ainda sem uso na história; lint, rotas e evo_sombra na junção
 2026-12-31 03:48 -03 | Claude Code (coordenação) e frente Encaixe 2 | GPT-6.3-Astra fez, Claude Opus 5.6 revisou | — | c0f7b70f (4769b47d, 9bf16502) | dez cenas sem corpo cortado ou flutuando em Só o texto; plano próximo na despedida da torre; lint e nove suítes na junção

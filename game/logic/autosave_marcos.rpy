@@ -208,20 +208,22 @@ transform autosave_feedback_entrada:
 
 screen autosave_feedback():
     zorder 180
-    timer 1.8 action Hide("autosave_feedback")
+    # A partida já foi salva. Só o aviso, com o tempo dele, espera a chegada ao lugar terminar.
+    if not renpy.get_screen("lugar_titulo") and not renpy.get_screen("ladeira_camera"):
+        timer 1.8 action Hide("autosave_feedback")
 
-    if not main_menu and not _menu:
-        $ maior = texto_maior_ativo()
-        $ tamanho = 32 if maior or renpy.variant("small") else 25
-        # Acima da caixa de fala quando há diálogo, ou da barra de atalhos.
-        $ margem = altura_caixa_fala(maior) + 56 if renpy.get_screen("say") else 56
-        frame:
-            align (1.0, 1.0)
-            offset (-40, -margem)
-            background Solid("#101820f2")
-            padding (14, 8)
-            at (autosave_feedback_entrada if hud_movimento() else Transform())
-            hbox:
-                spacing 9
-                text "✓" font gui.interface_text_font size tamanho color "#a4ddc7" alt ""
-                text _("Jogo salvo") font gui.interface_text_font size tamanho color "#f2efe6"
+        if not main_menu and not _menu:
+            $ maior = texto_maior_ativo()
+            $ tamanho = 32 if maior or renpy.variant("small") else 25
+            # Acima da caixa de fala quando há diálogo, ou da barra de atalhos.
+            $ margem = altura_caixa_fala(maior) + 56 if renpy.get_screen("say") else 56
+            frame:
+                align (1.0, 1.0)
+                offset (-40, -margem)
+                background Solid("#101820f2")
+                padding (14, 8)
+                at (autosave_feedback_entrada if hud_movimento() else Transform())
+                hbox:
+                    spacing 9
+                    text "✓" font gui.interface_text_font size tamanho color "#a4ddc7" alt ""
+                    text _("Jogo salvo") id "autosave_feedback_texto" font gui.interface_text_font size tamanho color "#f2efe6"

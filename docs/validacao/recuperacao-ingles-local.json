@@ -293,26 +293,86 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_a0100d9f",
-      "current_id": "scene_1_quarto_a0100d9f",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_a0100d9f"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_a0100d9f",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_7db988bd",
-      "current_id": "scene_1_quarto_7db988bd",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_7db988bd"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_7db988bd",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_a0700ab0",
-      "current_id": "scene_1_quarto_a0700ab0",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_a0700ab0"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_a0700ab0",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_dd73cbeb",
-      "current_id": "scene_1_quarto_dd73cbeb",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_dd73cbeb"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_dd73cbeb",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
@@ -323,44 +383,149 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_b4f7e085",
-      "current_id": "scene_1_quarto_b4f7e085",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_b4f7e085"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_b4f7e085",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_9edbb374",
-      "current_id": "scene_1_quarto_9edbb374",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_9edbb374"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_9edbb374",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_041f24e6",
-      "current_id": "scene_1_quarto_041f24e6",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_041f24e6"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_041f24e6",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_656c2ca8",
-      "current_id": "scene_1_quarto_656c2ca8",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_656c2ca8"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_656c2ca8",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_49951d63",
-      "current_id": "scene_1_quarto_49951d63",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_49951d63"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_49951d63",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_af62ad5c",
-      "current_id": "scene_1_quarto_af62ad5c",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_af62ad5c"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_af62ad5c",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_586be544",
-      "current_id": "scene_1_quarto_586be544",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_586be544"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_586be544",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
@@ -386,14 +551,44 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_1ace9201",
-      "current_id": "scene_1_quarto_1ace9201",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_1ace9201"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_1ace9201",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_7015a17a",
-      "current_id": "scene_1_quarto_7015a17a",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_7015a17a"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_7015a17a",
+      "reason": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
@@ -404,26 +599,86 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_c10a3771",
-      "current_id": "scene_1_quarto_c10a3771",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_c10a3771"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_c10a3771",
+      "reason": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_b45dfae4",
-      "current_id": "scene_1_quarto_b45dfae4",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_b45dfae4"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_b45dfae4",
+      "reason": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_f10f0771",
-      "current_id": "scene_1_quarto_f10f0771",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_f10f0771"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_f10f0771",
+      "reason": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_002299bf",
-      "current_id": "scene_1_quarto_002299bf",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_002299bf"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_002299bf",
+      "reason": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
@@ -434,14 +689,28 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_7d20153b",
-      "current_id": "scene_1_quarto_7d20153b",
-      "status": "mantido"
+      "status": "arquivado_revisao_narrativa",
+      "historico": [
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_7d20153b"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
+        }
+      ],
+      "previous_current_id": "scene_1_quarto_7d20153b",
+      "reason": "A frase só resta no trecho legado da escolha de vaga; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_d4e9639c",
-      "current_id": "scene_1_quarto_cde42a2c",
-      "status": "mantido",
+      "status": "arquivado_revisao_narrativa",
       "historico": [
         {
           "data": "2026-12-24",
@@ -455,8 +724,22 @@
           },
           "motivo": "Terceira revisão dos diálogos aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
           "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy."
+        },
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_cde42a2c"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
         }
-      ]
+      ],
+      "previous_current_id": "scene_1_quarto_cde42a2c",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
@@ -467,8 +750,7 @@
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",
       "legacy_id": "scene_1_quarto_ed422a09",
-      "current_id": "scene_1_quarto_609a9abe",
-      "status": "mantido",
+      "status": "arquivado_revisao_narrativa",
       "historico": [
         {
           "data": "2026-12-24",
@@ -482,8 +764,22 @@
           },
           "motivo": "Terceira revisão dos diálogos aprovada pelo dono; o texto da fala mudou e o identificador do Ren'Py mudou junto.",
           "prova": "Mesmo arquivo, linha e falante; ID novo gerado por `renpy translate` e bloco atualizado em game/tl/english/story/act1_descoberta/scene_1_quarto.rpy."
+        },
+        {
+          "data": "2026-12-31",
+          "de": {
+            "status": "mantido",
+            "current_id": "scene_1_quarto_609a9abe"
+          },
+          "para": {
+            "status": "arquivado_revisao_narrativa"
+          },
+          "motivo": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução.",
+          "prova": "O commit 5ba54139 removeu o bloco da tradução."
         }
-      ]
+      ],
+      "previous_current_id": "scene_1_quarto_609a9abe",
+      "reason": "A abertura nova reescreveu a manhã no quarto e o portal de vagas; o bloco era cópia do português, sem tradução."
     },
     {
       "path": "story/act1_descoberta/scene_1_quarto.rpy",

@@ -11,6 +11,7 @@ import io
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tokenize
 
@@ -149,7 +150,7 @@ def _source_file_references(text):
     )
     references = set()
     for line, _ in lines:
-        for match in re.finditer(r'''["']((?:images|audio)/[^"'\n]+\.(?:png|ogg|mp3))["']''', line):
+        for match in re.finditer(r'''["']((?:images|audio)/[^"'\n]+\.(?:png|webp|ogg|mp3))["']''', line):
             path = match[1]
             suffix = line[match.end():].lstrip()
             if re.search(r"\{[^{}]*\}", path) and re.match(r"\.format\s*\(", suffix):
@@ -174,6 +175,7 @@ def _contact_tile_valid(text):
         "_reler": ast.dump(ast.parse("_reler = not _disponivel and bool(chat_historicos.get(cid))")),
     }
     expected_action = ast.dump(ast.parse(
+        'conversar(cid) if conversar else '
         '[SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")]',
         mode="eval",
     ).body)
@@ -487,6 +489,7 @@ def check_repository(repo):
             valid = valid and _inventory_hover_valid(text, texts.get("game/logic/inventory.rpy", ""))
         elif rule["id"] == "chat.transient_cleanup":
             valid = valid and _code_lines(text)[1:] == [
+                "        store.chat_despediu = False",
                 '        store.user_input = ""',
                 "        store.is_waiting = False",
                 "        store.pending_response = None",
@@ -514,7 +517,9 @@ def check_repository(repo):
 
     image_mappings = {}
     for relative in ["game/data/characters.rpy", "game/data/items.rpy"]:
-        for tag, path in re.findall(r'^image\s+(.+?)\s*=\s*(?:Transform\()?"([^"]+)"', texts.get(relative, ""), re.M):
+        # Só o primeiro "=" separa o nome da expressão. fit= e outros argumentos não são imagens.
+        declaration = r'''^image[ \t]+([^=\n]+?)[ \t]*=[ \t]*(?:Transform\(\s*)?(?:Image\(\s*)?["']([^"'\n]+)["']'''
+        for tag, path in re.findall(declaration, texts.get(relative, ""), re.M):
             resolved = "game/" + path if path.startswith("images/") else "game/images/" + path
             image_mappings[tag] = resolved
             try:
@@ -526,7 +531,7 @@ def check_repository(repo):
     for group in contract["alias_groups"]:
         checked += 1
         if any(image_mappings.get(tag) != group["path"] for tag in group["tags"]):
-            finding("image.alias", "game/data/characters.rpy", "Alias histórico mudou: revise e documente a arte e seus atributos.")
+            finding("image.alias", "game/data/characters.rpy", "Revise os atributos de " + group["path"] + ": " + ", ".join(group["tags"]))
 
     hashes = {}
     for relative, expected in contract["assets"].items():
@@ -592,11 +597,47 @@ def check_repository(repo):
     return {"status": "FAIL" if errors else "REVIEW" if drift else "PASS", "scope": "static_only", "baseline_commit": contract["baseline_commit"], "error_count": errors, "drift_count": drift, "checks": checked, "limitations": ["Confere declarações, referências e hashes; não demonstra execução ou acessibilidade.", "Não testa save/load no motor, a resposta da API nem a experiência de jogo."], "findings": findings}
 
 
+def _git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args], encoding="utf-8")
+
+
+def catalog_changes(repo):
+    """Mostra o saldo desde a revisão, mesmo nas fontes sem hash histórico."""
+    contract = json.loads(_path(repo, CONTRACT).read_text(encoding="utf-8-sig"))
+    base = contract.get("reviewed_commit") or _git(repo, "log", "-1", "--format=%H", "--", CONTRACT).strip()
+    if not re.fullmatch("[0-9a-f]{40}", base):
+        raise ValueError("Commit da revisão ausente ou inválido.")
+    paths = set(contract["source_files"]) | set(contract["assets"]) | set(contract["documents"])
+    paths.update(group["path"] for group in contract["alias_groups"])
+    for source in contract["source_files"]:
+        path = _path(repo, source)
+        if path.is_file():
+            paths.update(_source_file_references(path.read_text(encoding="utf-8-sig")))
+    diff = ("diff", "--name-only", "--no-renames", "-z")
+    changed = paths.intersection(_git(repo, *diff, base, "--").split("\0"))
+    local = set(_git(repo, *diff, "HEAD", "--").split("\0"))
+    rows = []
+    for path in sorted(changed):
+        commit = "sem commit" if path in local else _git(
+            repo, "log", "-1", "--format=%h %s", base + "..HEAD", "--", path).strip()
+        rows.append((path, commit))
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description="Confere o catálogo offline. Verificação estática não é playtest.")
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--report", type=str, help="Grava relatório JSON no caminho indicado; '-' imprime JSON no stdout.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--report", type=str, help="Grava relatório JSON no caminho indicado; '-' imprime JSON no stdout.")
+    mode.add_argument("--changes", action="store_true", help="Lista arquivos do catálogo alterados desde a revisão e o último commit de cada um.")
     args = parser.parse_args()
+    if args.changes:
+        try:
+            for path, commit in catalog_changes(args.repo):
+                print(f"{path}\t{commit}")
+        except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+            parser.error(f"Não foi possível comparar com a revisão: {error}")
+        return 0
     report = check_repository(args.repo)
     serialized = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.report == "-":
