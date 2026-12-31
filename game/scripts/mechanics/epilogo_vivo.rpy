@@ -10,8 +10,11 @@ default epi_mural_cg = None
 default epi_vaga = None
 default epi_relogio = True
 default epi_vaga_fala = ""
-# Lembrança opcional entre partidas: só {"rota": id, "cg": id}. Nada de nome,
-# texto livre ou foto de favor; a validação descarta qualquer outra coisa.
+# A vaga que a pessoa explorou com Rafa na cozinha da semana 7 (id da rota). Vale só nesta partida.
+default epi_vaga_explorada = None
+# Lembrança opcional entre partidas: {"rota": id, "cg": id}, "curtiu" com o contato que recebeu
+# aquela imagem e "outras" com as fotos mais antigas, no mesmo formato. Nada de nome ou texto livre;
+# a validação descarta qualquer outra coisa.
 default persistent.rw_mural_foto = None
 
 init python:
@@ -47,6 +50,12 @@ init python:
         "saude": _("O que uma equipe precisa entender do atendimento antes de programar?"),
         "startup": _("O que faz um estudante confiar no controle dos próprios gastos?"),
         "corporativo": _("Como mudar um sistema de 2008 sem apagar o que quem o usa já sabe?"),
+    }
+    # O que ficou da demonstração vista com Rafa, para reconhecer a vaga.
+    EPI_VISTO_NA_COZINHA = {
+        "saude": _("Você e o Rafa viram a ficha de exemplo que parou no meio."),
+        "startup": _("Você e o Rafa viram os dois almoços na lista de exemplo."),
+        "corporativo": _("Você e o Rafa leram a manchete de 2008."),
     }
 
     def epi_tam(base):
@@ -188,9 +197,13 @@ init python:
 
     # ---------- convite ----------
     def epi_outra_vaga(rota=None):
-        alvo = EPI_OUTRA_VAGA.get(rota or current_route(), "startup")
+        rota = rota or current_route()
+        visto = store.epi_vaga_explorada
+        if visto not in EPI_PERGUNTA_VAGA or visto == rota:
+            visto = None
+        alvo = visto or EPI_OUTRA_VAGA.get(rota, "startup")
         vaga = portal_vaga(alvo)
-        return {"rota": alvo, "nome": __(vaga["nome_curto"]), "titulo": __(vaga["titulo"]),
+        return {"rota": alvo, "visto": __(EPI_VISTO_NA_COZINHA[visto]) if visto else "", "nome": __(vaga["nome_curto"]), "titulo": __(vaga["titulo"]),
                 "pergunta": __(EPI_PERGUNTA_VAGA[alvo])}
 
     def epi_fechar_painel(tipo):
@@ -571,4 +584,6 @@ screen epilogo_convite(vaga):
             text _("Portal de vagas · a vaga continua aberta") size epi_tam(22) color "#b9c3c7"
             text vaga["nome"] size epi_tam(36) color "#e8b765" bold True substitute False id "epi_convite_nome"
             text vaga["titulo"] size epi_tam(26) color "#f4eee3" substitute False
+            if vaga.get("visto"):
+                text vaga["visto"] size epi_tam(24) color "#f4eee3" substitute False id "epi_convite_visto"
             text vaga["pergunta"] size epi_tam(28) color "#f4eee3" italic True substitute False
