@@ -57,24 +57,31 @@
   },
   {
     "character": "st_mobile",
-    "text": "Ele ri da própria piada. Você ri da risada dele.",
+    "text": "Ele ri da própria piada. Você ri também, mais da risada dele do que da piada.",
     "reaction": "risada_curta",
     "reason": "Davi ri da própria piada; não vocalizar o jogador.",
-    "source": "game/story/intermissoes/startup/s01.rpy:141"
+    "source": "game/story/intermissoes/startup/s01.rpy:149"
+  },
+  {
+    "character": "st_qualidade",
+    "text": "Você não faz ideia. Ela também não. As duas risadas saem juntas.",
+    "reaction": "risadinha",
+    "reason": "Uma das duas risadas é da personagem presente.",
+    "source": "game/story/intermissoes/startup/s01.rpy:289"
   },
   {
     "character": "st_mobile",
-    "text": "Ele ri, e os ombros descem um pouco.",
+    "text": "Você ri mesmo assim. Ele também, e os ombros dele descem um pouco.",
     "reaction": "risada_contida",
     "reason": "Riso nervoso seguido de relaxamento dos ombros.",
-    "source": "game/story/intermissoes/startup/s07.rpy:109"
+    "source": "game/story/intermissoes/startup/s07.rpy:113"
   },
   {
     "character": "st_ceo",
     "text": "Você boceja no meio do aplauso de mentira. Vinícius ri.",
     "reaction": "risada_curta",
     "reason": "Vinícius ri explicitamente do bocejo.",
-    "source": "game/story/intermissoes/startup/s08.rpy:252"
+    "source": "game/story/intermissoes/startup/s08.rpy:258"
   },
   {
     "character": "co_supervisora",
@@ -270,21 +277,21 @@
     "text": "Perfeito. São as mesmas cinco tarefas. Com quem nunca usou, já é outro teste.",
     "reaction": "concordancia_aham",
     "reason": "Aceita observar as mesmas cinco tarefas usadas pela pessoa que anota num caderno; primeiro uso é outro teste.",
-    "source": "game/story/intermissoes/startup/mentoria.rpy:226"
+    "source": "game/story/intermissoes/startup/mentoria.rpy:228"
   },
   {
     "character": "st_ceo",
-    "text": "Acho que eu devia contar isso pra [NOME_ST_ESTUDANTE]. Dez segundos da minha mãe valem mais que cem slides!",
+    "text": "Acho que eu devia contar isso pra [NOME_ST_ESTUDANTE]. Em dez segundos falando da minha mãe eu me explico melhor do que com cem slides!",
     "reaction": "percepcao",
     "reason": "Percebe após recordar a mãe que uma história pessoal pode comunicar melhor que cem slides; Ah como descoberta, não aprovação de métrica.",
-    "source": "game/story/intermissoes/startup/s02.rpy:135"
+    "source": "game/story/intermissoes/startup/s02.rpy:139"
   },
   {
     "character": "st_estudante",
     "text": "Talvez por isso eles me entendam. Eu sei onde a gente se perde.",
     "reaction": "percepcao",
     "reason": "Liga sua antiga dificuldade de caloura à capacidade de orientar quem chega; descoberta pessoal cautelosa.",
-    "source": "game/story/intermissoes/startup/s05.rpy:253"
+    "source": "game/story/intermissoes/startup/s05.rpy:266"
   },
   {
     "character": "st_mentora",
@@ -623,6 +630,13 @@
     "source": "game/story/intermissoes/saude/s01.rpy:41"
   },
   {
+    "character": "st_qualidade",
+    "text": "Oxe! Se eu olhasse só a lista, eu ia achar que os sucos também tavam errados.",
+    "reaction": "percepcao",
+    "reason": "Percebe que a lista não distingue dois sucos legítimos dos bandejões duplicados; não afirma erro nos sucos.",
+    "source": "game/story/intermissoes/startup/s03.rpy:199"
+  },
+  {
     "character": "co_solicitante",
     "text": "Olha só! Então vocês já tavam pensando nisso antes de ele perguntar.",
     "reaction": "percepcao",
@@ -724,7 +738,7 @@
   },
   {
     "character": "doutora_2",
-    "text": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.",
+    "text": "Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!",
     "reaction": "suspiro",
     "reason": "Lembra de ter perdido a entrevista inteira; desabafo cansado.",
     "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62",
@@ -1167,7 +1181,7 @@
     "text": "O terceiro eu nem lembro. Tá na minha lista de coisas que dão vergonha.",
     "reaction": "risada_contida",
     "reason": "Lista de coisas que dão vergonha.",
-    "source": "game/story/intermissoes/startup/s01.rpy:163",
+    "source": "game/story/intermissoes/startup/s01.rpy:169",
     "curation": "e7-20261114"
   },
   {
@@ -1175,15 +1189,15 @@
     "text": "Senta, senta. Olha essa: \"o app me julgou pelo café\". Seis palavras, e eu aqui na mesa, rindo sozinha.",
     "reaction": "risada_curta",
     "reason": "Conta que deu risada sozinha com a avaliação.",
-    "source": "game/story/intermissoes/startup/s01.rpy:263",
+    "source": "game/story/intermissoes/startup/s01.rpy:270",
     "curation": "e7-20261114"
   },
   {
     "character": "st_mobile",
-    "text": "Fechou. E só toca uma vez, prometo.",
+    "text": "Eu ia abrir com uma música chamada “Duas vezes”. Brincadeira... Talvez.",
     "reaction": "risadinha",
     "reason": "Brincadeira. Talvez.",
-    "source": "game/story/intermissoes/startup/s04.rpy:40",
+    "source": "game/story/intermissoes/startup/s04.rpy:31",
     "curation": "e7-20261114"
   },
   {
@@ -1191,7 +1205,7 @@
     "text": "Segunda a gente olha esse número com calma, prometo. Mas hoje me deixa sorrir!",
     "reaction": "risada_curta",
     "reason": "Hoje deixa eu sorrir.",
-    "source": "game/story/intermissoes/startup/s04.rpy:69",
+    "source": "game/story/intermissoes/startup/s04.rpy:72",
     "curation": "e7-20261114"
   },
   {
@@ -1199,15 +1213,15 @@
     "text": "Mano, chegou na hora! Tem uma falha na fila de sincronização que tá me tirando do sério.",
     "reaction": "suspiro",
     "reason": "Falha na fila de sincronização o tirando do sério.",
-    "source": "game/story/intermissoes/startup/s05.rpy:107",
+    "source": "game/story/intermissoes/startup/s05.rpy:110",
     "curation": "e7-20261114"
   },
   {
     "character": "st_mobile",
-    "text": "Hoje foi o dia mais calmo de PR desde que eu entrei aqui.",
+    "text": "Hoje foi o dia mais calmo de PR desde que eu entrei aqui. Sério! Ninguém gritou, ninguém reverteu nada.",
     "reaction": "suspiro",
     "reason": "Alívio: o dia mais calmo de PR.",
-    "source": "game/story/intermissoes/startup/s06.rpy:55",
+    "source": "game/story/intermissoes/startup/s06.rpy:59",
     "curation": "e7-20261114"
   },
   {
@@ -1219,11 +1233,19 @@
     "curation": "e7-20261114"
   },
   {
+    "character": "st_mobile",
+    "text": "Envia hoje e reza. Brincadeira! Envia hoje e acompanha.",
+    "reaction": "risadinha",
+    "reason": "Envia hoje e reza. Brincadeira.",
+    "source": "game/story/intermissoes/startup/s07.rpy:79",
+    "curation": "e7-20261114"
+  },
+  {
     "character": "st_mentora",
-    "text": "Boa. Pedir ajuda cedo dá cinco minutos de vergonha. Deixar pra depois custa uma noite inteira.",
+    "text": "Boa! Eu sei que dá vergonha de chamar alguém, mas ela passa em cinco minutos. Quando eu tento resolver tudo sem ajuda, lá se vai uma noite.",
     "reaction": "risadinha",
     "reason": "Cinco minutos de vergonha: conselho leve.",
-    "source": "game/story/intermissoes/startup/s08.rpy:89",
+    "source": "game/story/intermissoes/startup/s08.rpy:91",
     "curation": "e7-20261114"
   },
   {
@@ -1423,7 +1445,7 @@
   },
   {
     "character": "co_dev",
-    "text": "Valeu. Agora chega de slide por hoje.",
+    "text": "valeu! Agora chega de slide por hj",
     "reaction": "suspiro",
     "reason": "Agora chega de slide por hoje.",
     "source": "game/story/intermissoes/presenca_elenco.rpy:156",

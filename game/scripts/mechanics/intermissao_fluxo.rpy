@@ -386,8 +386,8 @@ label pista_lembrar(pid):
 # -------------------------------
 label im_generico_abertura:
     if im_semana_atual == 1:
-        "{i}Tempo livre. No mapa, cada lugar mostra quem está lá e o que dá para fazer. Toda ação custa minutos, e o tempo não cobre tudo: escolher também é deixar algo de fora.{/i}"
-        "{i}Ajudar, observar e estudar cansam; descansar recupera. Nada aqui é obrigatório para aprender: é o seu tempo.{/i}"
+        "{i}Agora você tem um tempo livre. No mapa dá para ver quem está em cada lugar e o que dá para fazer por lá. Confira quantos minutos leva cada atividade, porque não dá tempo de fazer tudo.{/i}"
+        "{i}Você gasta energia quando ajuda alguém, observa ou estuda. Se precisar recuperar energia, pode descansar. Dá para aprender o que o estágio exige mesmo sem fazer nenhuma dessas atividades.{/i}"
     elif energia_cansaco():
         "{i}A semana pesou. Hoje o tempo livre é mais curto.{/i}"
     return

@@ -149,6 +149,10 @@ testsuite interiores_integracao:
         if eval evidencia == "farol_atendimento":
             advance until screen "choice"
             click "Para que servem os risquinhos?"
+        elif eval evidencia == "trocado_roteiro":
+            advance until screen "choice"
+            pause 0.5
+            click id "choice_opcao_0"
         advance until screen "interior_observar"
         assert eval not rw_interior_retornou and not interior_inspecoes
         click id "interior_seguir"

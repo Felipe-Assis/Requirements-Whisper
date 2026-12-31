@@ -52,7 +52,7 @@ label co_16b_incidente:
 
     hide co_dev
     $ cg_mostrar("c4")
-    co_dev "Eu tô com o dedo no botão de desligar o servidor. Fala alguma coisa antes que eu aperte."
+    co_dev "Eu tô com o dedo no botão de desligar o servidor! Fala alguma coisa antes que eu aperte!" id co_16b_incidente_8c249afe
     co_legado "(telefone) Tira o dedo daí, menino. Ninguém copiou o registro de hoje ainda. Se você desligar o servidor de acesso agora, a central para e a gente perde o rastro."
     co_dev "E eu fico aqui olhando ele levar tudo?"
     co_legado "(telefone) Não. Fecha a porta e deixa a luz acesa."
@@ -119,7 +119,7 @@ label co_16b_incidente:
     $ im_registrar_extra("co_extra_incidente")
     $ cam25_sai()
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
-    co_dev "Ó, o Edson mandou uma foto. É o sanduíche, com a legenda: \"esse sou eu mesmo\"."
+    co_dev "Ó! O Edson mandou uma foto! É o sanduíche, com a legenda: \"esse sou eu mesmo\"." id co_16b_incidente_9d4c3317
 
     hide co_dev
     hide co_legado
@@ -140,7 +140,7 @@ label co_16b_contencao:
     co_dev "Agora a porta. Troquei a senha... e a lista continua descendo. Como assim?"
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
     $ corp_foco("co_dev", 1.20, t=2.0, desfoque=4.0)
-    co_dev "Ah. Quem já entrou não precisa da senha de novo. Tem que encerrar a sessão também."
+    co_dev "Ah! Quem já entrou não precisa da senha de novo. Tem que encerrar a sessão também!" id co_16b_contencao_3eddb9dc
     "{i}Vocês encerram as sessões abertas da conta. A lista para no meio de um nome. Na central, os telefones continuam atendendo.{/i}"
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     co_dev "Parou! Porta fechada, luz acesa... Agora eu entendi o que ele quis dizer."

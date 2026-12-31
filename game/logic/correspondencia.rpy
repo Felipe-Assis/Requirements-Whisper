@@ -287,7 +287,7 @@ init python:
         if rota == "startup":
             return [{"id": "st_msg_beta", "remetente": AMIGOS_DATA["st_mentora"]["name"],
                 "assunto": _("O beta também é nosso caderno de campo"),
-                "corpo": _("Separei a orientação do beta em anexo. Usa o app e anota quando alguma coisa não fizer sentido. Depois a gente compara com as avaliações e com o que os estudantes contarem. Primeiro entender, depois construir."),
+                "corpo": _("Mandei a orientação do beta em anexo. Usa o app e anota o que não fizer sentido. Antes de mexer nele, vamos comparar suas notas com as avaliações e com o que os estudantes contarem, pra entender o que aconteceu."),
                 "anexo_id": "st_doc_beta"}] + oficinas
         return [{"id": "co_msg_acesso", "remetente": AMIGOS_DATA["co_mentora"]["name"],
             "assunto": _("Referências para começar no Compasso"),

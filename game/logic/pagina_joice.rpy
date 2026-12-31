@@ -448,7 +448,7 @@ init python:
         elif maus == len(VOLTA_TRUQUES):
             fala = _("“O Caio não passou, mas teve cliente que ficou sem resposta.”")
         elif bons == len(VOLTA_CLIENTES):
-            fala = _("“Os clientes estão bem. Falta segurar o resto dos truques.”")
+            fala = _("“Deu certo com os clientes. Agora falta ver como a gente barra os outros truques.”")
         else:
             fala = _("“Passou truque, e a gente ainda perdeu cliente. Olha o porquê em cada linha.”")
         pagina_fala(e, "joice", fala, "escrivaninha_positive" if e["venceu"] else "escrivaninha_thinking")

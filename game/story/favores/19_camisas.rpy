@@ -242,10 +242,10 @@ label favor_camisas_quem_costura:
         "Joice. Digo que é urgente?":
             $ favor_escolher("camisas", "chamou_joice", "urgente")
             copa_danilo "Não, não! Fala que não é urgente. É um pouco urgente."
-    $ papo_responder("joice", "joice_camisas:eu", _("Quer ajudar a costurar umas camisas de time? É um pouco urgente"))
+    $ papo_responder("joice", "joice_camisas:eu", _("topa ajudar a costurar umas camisas de time? É um pouco urgente 😅"))
     call mensagem_recebida_entrada("joice") from _favor_camisas_mensagem
     show joice portrait at retrato_remoto
-    joice "(mensagem) Camisa de time? Nunca fiz! Tô indo. Guarda um retalho pra mim"
+    joice "(mensagem) camisa de time? Nunca fiz! Tô indo. Guarda um retalho pra mim"
     $ papo_guardar("joice", "joice_camisas:2")
     hide joice
     show copa_danilo a_escuta at g1_pe(1010, 0.76)

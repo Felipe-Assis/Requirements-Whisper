@@ -29,7 +29,7 @@ testsuite evo_sabado:
         assert eval not favores_aceitos
         assert eval [m["id"] for m in conversa_mensagens("npc_roommate") if m["foto"]] == ["chega:st_sabado", "st_sabado:danilo"]
         # A transcrição está à vista, e o som existe de verdade.
-        assert eval all(renpy.loadable(m["audio"]) and "(áudio)" in m["texto"] for m in conversa_mensagens("npc_roommate") if m["audio"])
+        assert eval all(renpy.loadable(m["audio"]) and m["texto"].startswith("Áudio: ") for m in conversa_mensagens("npc_roommate") if m["audio"])
         $ rw_novas = conversa_nao_lidas("npc_roommate")
         assert eval rw_novas == 4 and recados_da_semana() == [("npc_roommate", "chega:st_sabado")]
         if eval aceita:
