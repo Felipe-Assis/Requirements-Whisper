@@ -193,13 +193,17 @@ init 7 python:
         outras = [chave for chave in recados_reservas() if chave != reserva]
         return len(chegaram) + len(outras) < RECADOS_POR_SEMANA and not any(cid == de for cid, _entrega in chegaram)
 
+    def recados_tem_jogo():
+        """Se já chegou nesta semana uma mensagem sobre os joguinhos: convite daqui ou conversa de story/jogos."""
+        convites = ["chega:" + r["id"] for r in RECADOS if r.get("jogo")]
+        return any(e in convites or e.startswith("chega:jogos_") for _c, e in recados_da_semana())
+
     def recado_proximo():
         """O primeiro da fila que pode chegar agora, ou None."""
         semana, chegaram = chat_semana_contexto(), recados_da_semana()
         if not recados_cabe():
             return None
         ocupados = [cid for cid, _entrega in chegaram] + list(recados_reservas().values())
-        jogos_da_semana = ["chega:" + r["id"] for r in RECADOS if r.get("jogo")]
         for r in RECADOS:
             cid, jogo = r["de"], r.get("jogo")
             if r.get("marcado") or r["rota"] not in (None, current_route()) or r["semana"] > semana:
@@ -209,7 +213,7 @@ init 7 python:
             # Uma pessoa não começa duas conversas na mesma semana, e quem está na sala fala pessoalmente.
             if cid in ocupados or not chat_roteiro_acessivel(cid):
                 continue
-            if jogo and (jogo in store.jogos_tem or any(e in jogos_da_semana for _c, e in chegaram)):
+            if jogo and (jogo in store.jogos_tem or recados_tem_jogo()):
                 continue
             return r
         return None

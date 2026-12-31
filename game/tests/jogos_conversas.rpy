@@ -117,6 +117,17 @@ init python:
                 # Só Joice pode ter duas na semana 7.
                 if bool(veio) != (not cheia and de == "joice"):
                     erros.append((rota, cheia, veio))
+        # O convite do pombo e os resumos já vieram na semana 5: o recado do Ivo fica para a 6, sem se perder.
+        rw_jgc_base("saude", 5)
+        store.rw_conversas, store.contato_saude_npc_ivo = {}, True
+        store.convivencia_memoria["ivo_praca"] = 4
+        conversa_entregar("developer_coding", "chega:sa_pombo", "developer_coding", "Oi.")
+        conversa_entregar("doutora_2", "fim_semana_5", "doutora_2", "Oi.")
+        if jogos_recado_da_semana(5) or jogos_segredo:
+            erros.append(("duas de jogo na semana 5", jogos_recado_da_semana(5)))
+        store.im_semana_atual = store.agenda_semana_atual = 6
+        if jogos_recado_da_semana(6) != "jogos_recado_ivo":
+            erros.append(("revelação perdida", jogos_recado_da_semana(6)))
         store.rw_conversas = {}
         return erros
 

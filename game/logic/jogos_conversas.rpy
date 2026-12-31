@@ -49,11 +49,14 @@ init python:
         return jogos_rafa_novidade() is not None
 
     def jogos_recado_da_semana(semana):
-        """O label da mensagem de jogo que chega em casa no fim desta semana, ou None. É no máximo uma."""
+        """O label da mensagem de jogo que chega em casa no fim desta semana, ou None. É no máximo uma,
+        contando o convite que alguém já tenha mandado."""
+        if recados_tem_jogo():
+            return None
         # Joice pode escrever duas vezes na semana 7, e o lugar guardado para o apoio que não veio está livre.
         if semana == 7 and joice_conhece() and not jogos_ja_falou("joice_frescobol") and recados_cabe("apoio"):
             return "jogos_joice_frescobol"
-        if semana == 5 and current_route() == "startup" and not jogos_ja_falou("davi") and recados_cabe(de="st_mobile"):
+        if 5 <= semana <= 7 and current_route() == "startup" and not jogos_ja_falou("davi") and recados_cabe(de="st_mobile"):
             return "jogos_papo_davi"
         # Quem encontrou os dois antes de o jogo do pombo existir recebe o assunto pelo celular.
         for cid, passeio, marca in (("saude_npc_ivo", "ivo_praca", "ivo"), ("st_npc_joana", "joana_cafe", "joana")):
