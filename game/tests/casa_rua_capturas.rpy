@@ -33,19 +33,26 @@ testsuite casa_rua_capturas:
             persistent.vida_movimento, _preferences.text_cps, _preferences.transitions = renpy._ev_prefs
 
     testcase quarto:
-        advance until "Você olha ao redor do quarto"
-        pause 4.0
-        $ ev_foto("quarto-1-abertura")
-        advance until screen "quarto_objetos"
-        pause 0.6
-        $ ev_foto("quarto-2-notebook")
-        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Ver a manhã"
+        advance until screen "choice"
+        click "Desligar o despertador"
+        click "Pôr um pé no chão"
+        click "Levantar"
         advance until "Seu celular vibra"
         pause 0.6
         $ ev_foto("quarto-3-celular-fala")
         advance until screen "quarto_objetos"
         pause 0.6
         $ ev_foto("quarto-4-celular")
+        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Levantar a lista"
+        advance until screen "choice"
+        click "Apontar o celular"
+        advance until screen "quarto_objetos"
+        pause 0.6
+        $ ev_foto("quarto-2-notebook")
         click id "quarto_pegar"
         advance until "Você liga o notebook"
         pause 0.6

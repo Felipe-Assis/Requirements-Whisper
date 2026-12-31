@@ -653,3 +653,29 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 **Situação:** aprovado, vira a missão J19. Os três pontos abertos ficam decididos pela coordenação: uniforme para quem joga, sim; roupas novas da Nina; e a distribuição dos encontros no transporte.
 
 **Roupas, 31/12:** "Pode ser a Nina com a calça azul, acho q ficou legal. Preciso escolher os uniformes? eu gostei do segundo". Fica o estudo 3 da Nina e o uniforme 2 do Trilhos: polo verde-escura com filetes de ouro e short branco.
+
+## 31/12, ~7h: ritmo e vozes
+
+> Pq parece que esta demorando tanto? Esta fazendo pouca coisa em paralelo? Esta rejogando o jogo inteiro a cada pequena alteracao? Nao precisa ser as vozes em ingles
+
+**Situação:** voz em inglês fora do plano (E04 deixa de ser "guardado"). As vozes em português continuam paradas até ele pedir. Quinta vaga de teste aberta e tradução dos textos adiantada.
+
+## 31/12, ~8h: outro humanizer
+
+> Consegue checar se esse humanizer tem algo de util? npx skills add freitasbtw/brazilian-humanizer ?
+
+**Situação:** lido sem instalar. As regras servem como lista de conferência da narração e das telas; não servem para as falas, que ele mesmo põe de fora. O jogo tem poucos casos. A passada fica no fim da onda 1 (`encaixes.md`).
+
+## 31/12, ~8h15: qual roupa da Nina trocar
+
+> Calma, o q vc mudou na roupa da Nina? Quais sao as roupas atuais? Estava me referindo a roupa basica da bermuda e camiseta simples, nao a com estampa
+
+**Fixado:** o vestido estampado fica como está. A blusa de folhagem com a calça azul substitui a regata com short em todas as cenas (volta ao ateliê, conversas pela cidade e convites), não só no cineclube. Uniforme só no campeonato.
+
+> Acho que ficou legal o atual, pode seguir. Embora o que esta marcado como (alternativo) poderia usar alguma das ideias q vc tinha levantado antes
+
+**Fixado (substitui o anterior):** vestido estampado no concurso; folhagem com calça azul no cineclube; uniforme no campeonato; e a regata com short dá lugar ao estudo 1, camisa verde de andorinhas com short-saia coral, no ateliê, nas conversas pela cidade e nos convites. A escolha do estudo 1 foi da coordenação.
+
+> Isso, pode colocar a mini saia com a camiseta no lugar do shorts e regata. e pode deixar a calça azul com estampa tambem. Fica bom assim, pode seguir. voce decide quando ela usa cada roupa
+
+**Confirmado:** as quatro roupas acima. Quando cada uma aparece fica com a coordenação.

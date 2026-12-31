@@ -98,7 +98,8 @@ async function verificar(browser, url, perfil, rota, pasta) {
       if (await visivel('quarto_objetos')) {
         const alvo = await ler("result=renpy.get_screen('quarto_objetos').scope['alvo']");
         await botao('quarto_objetos', 'quarto_obj_' + alvo);
-      } else await toque(1560, 795);
+      } else if (await visivel('choice')) await botao('choice', 'choice_opcao_0');
+      else await toque(1560, 795);
     }, 90);
     const curriculo = () => ler("result=[bool(renpy.get_screen('_touch_keyboard')),renpy.get_screen('curriculo_inicial').scope['nome'],renpy.get_screen('curriculo_inicial').scope['genero']]");
     for (const tratamento of ['Feminino', 'Masculino', 'Outro']) {
@@ -129,6 +130,7 @@ async function verificar(browser, url, perfil, rota, pasta) {
     assert.deepEqual(await ler('result=[player_name,player_gender]'), ['João', 'Outro']);
     await botao('portal_vagas', 'portal_detalhes_' + rota);
     await botao('portal_vagas', 'portal_candidatar');
+    await botao('portal_confirmacao', 'portal_motivo_usar');
     await botao('portal_confirmacao', 'portal_confirmar');
     await esperar(() => visivel('say'), 'A candidatura não retornou à história');
     assert.equal(await ler('result=chosen_job'), rota);

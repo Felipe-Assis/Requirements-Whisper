@@ -928,6 +928,11 @@ init 999 python in autopiloto:
         elif any(renpy.get_screen(t) for t in ("pagina_sombra", "pagina_olhos", "pagina_bilhetes", "pagina_painel", "pagina_robo", "atelie_tela", "joice_tintas_tela")):
             # Os jogos têm suíte própria; aqui conta só a passagem pela tela.
             _tela(next(t for t in ("pagina_sombra", "pagina_olhos", "pagina_bilhetes", "pagina_painel", "pagina_robo", "atelie_tela", "joice_tintas_tela") if renpy.get_screen(t)))
+        elif renpy.get_screen("ladeira_camera"):
+            _tela("ladeira_camera")
+        elif renpy.get_screen("robo_tela") or renpy.get_screen("robo_fim"):
+            _tela("robo_tela")
+            valor = store.rw_robo.jogada()
         elif renpy.get_screen("pagina_joice"):
             _tela("pagina_joice")
         elif renpy.get_screen("joice_previa_projeto"):
@@ -1021,6 +1026,8 @@ init 999 python in autopiloto:
         elif renpy.get_screen("portal_confirmacao"):
             # Só a candidatura confirmada devolve a rota (o botão Confirmar faz o mesmo Return).
             _tela("portal_confirmacao")
+            motivos = [m[0] for m in store.MOTIVOS_ESTAGIO]
+            store.motivo_estagio = {"primeira": motivos[0], "ultima": motivos[-1]}.get(ap.modo) or ap.rng.choice(motivos)
             renpy.hide_screen("portal_confirmacao")
             valor = ap.rota
         elif renpy.get_screen("portal_vagas"):
