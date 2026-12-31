@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-31 01:50 -03 | Claude Code (coordenação) e frente 1A | Claude Opus 5.6, revisão GPT-6.3-Astra | — | e31aa269 a 18c6be5e, junção eee91a8b | Cenas vivas, chegadas animadas, pausa nas leituras e nome do lugar na primeira visita, na main local. Lint e 31 suítes na junção, 0 falhas. Sem push.
 2026-12-31 01:45 -03 | Claude Code (coordenação) e frente 3G | GPT-6.3-Astra, revisão Claude Opus 5.6 | — | e59e6fe6, 25de9067, a5e9c6d6, junção 94c635af | Água viva na praia, onda que vira o mês e nome na areia com a Joice, na main local. Lint e 15 suítes na junção, 0 falhas. Sem push.
 2026-12-31 00:52 -03 | Claude Code (coordenação) e frente Caixa | Claude Opus 5.6, revisão GPT-6.3-Astra | — | dd6a15c0, 41e99cfd, junção 66b6fa64 | Opção Só o texto nas Preferências, aprovada pelo dono, na main local. Lint e catorze suítes na junção; evo_celular falhou uma vez pelo mouse real sobre a janela de teste e passou inteira na repetição. Sem push.
 2026-12-30 22:49 -03 | Claude Code (coordenação) e frente 2A | Claude Opus 5.6, revisão GPT-6.3-Astra | — | 1f8f5c76, 157c2ee3, junção 8bbf15a0 | Celular novo, com aplicativos, conversas e avisos, na main local. Lint e 21 suítes na junção: 20 na primeira vez; evo_celular depois de corrigir um teste, e evo_partidas depois de encerrar uma execução travada na abertura.

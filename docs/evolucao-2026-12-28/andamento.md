@@ -45,14 +45,14 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| M01 | Oito cenas vivas | Pendente | na fila da 1A, depois das chegadas |
-| M02 | Seis chegadas | Sendo feito | Mercado pronto na cópia; Torre, Saúde e Cineclube em andamento; Café e Copa da Torre na fila |
-| M03 | Doze momentos da história | Pendente | 1A |
-| M04 | Próximos lugares | Pendente | 1A |
-| M05 | Vapor, telas, nuvens, folhas e árvores | Sendo feito | junto das cenas |
+| M01 | Oito cenas vivas | No jogo | desde `eee91a8b` |
+| M02 | Seis chegadas | No jogo | desde `eee91a8b` |
+| M03 | Doze momentos da história | No jogo | desde `eee91a8b`; a chegada na Saúde ficou com a versão que já estava na main |
+| M04 | Próximos lugares | No jogo | desde `eee91a8b` |
+| M05 | Vapor, telas, nuvens, folhas e árvores | No jogo | desde `eee91a8b` |
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
-| M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
-| M09 | Letreiro com o nome do lugar | Base pronta | 17 lugares prontos; aparece no jogo depois da 1A, 1C e 2A |
+| M08 | Chegadas em mais lugares, com pular | No jogo | desde `eee91a8b` |
+| M09 | Letreiro com o nome do lugar | No jogo | desde `eee91a8b`, sozinho na tela na primeira visita |
 | M10 | Água viva | No jogo | desde `94c635af` |
 | M11 | A onda vira o mês | No jogo | desde `94c635af` |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
