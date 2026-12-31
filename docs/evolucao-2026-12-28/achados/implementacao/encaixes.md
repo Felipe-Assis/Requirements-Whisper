@@ -49,7 +49,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 - [x] **Junção da 1C, ponto `4ed88ad0`.** Conflito só com o Encaixe, em `17_versoes_joice`, `18_conta_sopa`, `21_pagina_joice`, `evolucao_kaua`, `st_02` e `st_15`: pose e câmera do Encaixe, texto da 1C. Paulo (`s01`) e Edson (`s03`) já vieram na 1C. Depois, `python tools/linhas_citadas.py --corrige`.
 - [x] **Avisos sobre artefatos (1B).** Passam a esperar em onze cenas com artefato na tela e na pausa dramática. O rosto da mentora em `co_18:351` ficou como está: o cartão não cabe acima dele.
-- [ ] **Fonte (D14).** Depois do voto, trocar em `gui.rpy`, `screens.rpy`, joguinhos e cartazes, e medir de novo os textos em Texto maior nas telas novas.
+- [x] **Fonte (D14).** Depois do voto, trocar em `gui.rpy`, `screens.rpy`, joguinhos e cartazes, e medir de novo os textos em Texto maior nas telas novas.
 
 - [ ] **Falas da 1C, dez contradições.** Achadas na leitura do Astra e conferidas pela coordenação em 30/12; correções com a 1C. Regra fixada: a rotina das 72 h roda de hora em hora e grava o momento em que as 72 h se completaram.
 
@@ -180,7 +180,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Fotos (2F), `eeaf9c25`: liberadas na releitura.** A frente junta a main e liga as quatro cenas à mão, sem trazer falas antigas do patch; `encaixe-2a.patch` espera o celular novo. 37 casos na branch. Falta traduzir os textos de `provas/2f-c/textos.md` e testar na web e em celular.
 - [x] **Objetos próximos (1H) na main,** junção `db9db138`. O teste das salas aceita a luminária na chegada da Startup.
 - [ ] **Patches feitos antes das falas novas.** Todo patch de cena guardado em `provas/` ou `entregas/` antes de `820dd8b6` pode trazer fala velha. Conferir com `git apply --check` e, se falhar, pôr só as linhas novas à mão.
-- [ ] **Letra dos aparelhos (D14), votada em 30/12:** opção 1 (Source Sans 3 ajustada) no celular e no notebook, DejaVu no SGC, letra A nas bancadas. Falta ligar. Os estilos `nb_documento_*`, `miudo_*`, `compasso_*` e `byebyefumo_*` precisam de versão própria para o aparelho. Arquivos e ligação em `provas/fonte/aparelhos/`; as letras também estão em `r17/`.
+- [x] **Letra dos aparelhos (D14), votada em 30/12 e ligada em 31/12 (`e6eb1d0d`):** opção 1 (Source Sans 3 ajustada) no celular e no notebook, DejaVu no SGC, letra A nas bancadas. Falta ligar. Os estilos `nb_documento_*`, `miudo_*`, `compasso_*` e `byebyefumo_*` precisam de versão própria para o aparelho. Arquivos e ligação em `provas/fonte/aparelhos/`; as letras também estão em `r17/`.
 - [x] **2B com 2D:** o ✓ não cobre mais o texto nos botões de semana (`cf1f4f48`).
 - [x] **Conversa no Texto maior (2A):** não separar "R$" do valor na quebra de linha.
 - [ ] **Aplicativos pessoais (2E), `7d42c67d`,** revisados, com dez ajustes. Os dois graves: a wiki ensinava a rotina das 72 h errada, e a Copa publicava horário diferente do confirmado; as onze telas foram vistas e aprovadas pela coordenação. A própria 2E liga as cinco cenas que eram da 2C.
@@ -399,4 +399,9 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - **Vozes (31/12, 19h):** 361 arquivos no jogo; dez falas refeitas em `refaz-4`, no fim da fila.
 - [x] **Costura da história (`evo/costura-historia`, 26 pontos):** na junção em `3e34f463`, 122.146 para 122.716 palavras, nenhuma cena menor. Opus relê e procura mais quinze.
 - [x] **Costura das telas (`evo/costura-telas`):** na junção em `6ca2623c`. Regra em `docs/design/regra-de-tela.md` e guarda em `tools/test_regra_de_tela.py`. Opus relê e olha as pranchas. A letra dos aparelhos agora sai de `gui.aparelho_text_font`, à espera da D14.
-- [ ] Ajuda: realinhar a coluna das teclas.
+- [x] Ajuda: coluna das teclas de volta (`e6eb1d0d`).
+- [x] **História, segunda leva:** na junção em `a6b3a893`, 122.716 para 123.148 palavras. A terceira leva, com trechos da Saúde que ainda resumem, está com o Astra.
+- [x] **Ligações relidas:** na junção em `ed34cf35`. Faltam os dois casos de duas ligações no mesmo dia, o print da Ladeira e o avanço automático (`relatorios/rev-3e-3.md`).
+- [x] **"Jogo salvo" na viagem:** cobria a dica de pular; agora espera a chegada (`93847038`).
+- [ ] Repetir o medidor de linhas (`costura-telas/pranchas-2/medir.rpy`) quando as falas da terceira leva entrarem.
+- [ ] Dono ouvir os sons ao abrir e fechar celular, documentos e atividades: ficaram mais frequentes, e na rodada 12 ele os achou abafados.
