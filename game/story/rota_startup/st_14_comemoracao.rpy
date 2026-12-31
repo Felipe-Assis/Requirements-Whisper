@@ -181,6 +181,7 @@ label st_14_comemoracao:
     st_estudante "(mensagem) égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein? 😂"
     $ papo_guardar("st_estudante", "chega:st_s4_mil")
     hide st_estudante
+    with dissolve
     $ conversa_entregar("grupo_startup", "st_s4_foto", "st_mobile", __("Tirei quarenta fotos da festa! Só essa prestou, porque ninguém piscou."), foto="images/bg/startup_terraco_noite.png", audio="audio/voz/st_mobile/papo_st_s4_foto.ogg")
     $ conversa_entregar("grupo_startup", "st_s4_foto:2", "st_mentora", __("Ninguém piscou porque não tem ninguém da gente na foto, Davi!"))
 

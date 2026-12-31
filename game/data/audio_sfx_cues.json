@@ -42,7 +42,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escrita atual do primeiro teste, sem som de aprovação dos testes vermelhos esperados.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:85"
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:86"
   },
   {
     "character": null,
@@ -87,7 +87,7 @@
     "sfx": "laptop_close",
     "volume": 0.35,
     "reason": "Fecha o notebook de fato ao encerrar a reunião; não um fechamento hipotético.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:236"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:244"
   },
   {
     "character": null,
@@ -141,7 +141,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Nair endireita a etiqueta agora, antes da conversa sobre o rádio.",
-    "source": "game/story/favores/04_feira.rpy:17"
+    "source": "game/story/favores/04_feira.rpy:18"
   },
   {
     "character": null,
@@ -150,7 +150,7 @@
     "sfx": "object_place",
     "volume": 0.32,
     "reason": "Luminária é devolvida e posta na mesa somente no ramo de entrega confirmada.",
-    "source": "game/story/favores/04_feira.rpy:121"
+    "source": "game/story/favores/04_feira.rpy:122"
   },
   {
     "character": null,
@@ -177,7 +177,7 @@
     "sfx": "label_handle",
     "volume": 0.28,
     "reason": "Dora retira a etiqueta molhada agora; a chuva forte já passou e não pede temporal novo.",
-    "source": "game/story/favores/07_varal.rpy:18"
+    "source": "game/story/favores/07_varal.rpy:19"
   },
   {
     "character": null,

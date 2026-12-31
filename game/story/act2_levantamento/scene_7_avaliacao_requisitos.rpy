@@ -159,11 +159,13 @@ label scene_7_avaliacao_requisitos:
     developer_requirements "Quer ajuda pra montar o documento? A gente lê junto e vê onde quem vai programar ainda teria pergunta."
 
     show developer_quality thinking at sa_lugar(right_zoom)
+    with dissolve
     $ cam25_sai()
     developer_quality "Mais tarde a gente passa pela lista inteira. Quero ver o que já dá pra testar."
     $ advance_minutes(2)
 
     hide developer_quality
+    with dissolve
     show developer_requirements mesa enthusiastic
     developer_requirements "Bom trabalho! Agora vai tomar um café, que parte do pessoal tá lá na copa."
 

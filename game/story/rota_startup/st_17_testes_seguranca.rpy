@@ -146,6 +146,7 @@ label st_17_testes_seguranca:
     with dissolve
 
     show st_qualidade sentada at st_lugar("lado")
+    with dissolve
     st_qualidade "Ótima pergunta! E não adianta só responder, o app tem que fazer. O que acontece quando ela apaga a conta?"
 
     menu (tipo="trabalho", questao="st_d17_exclusao"):
@@ -393,6 +394,7 @@ label st_caso_carga.outra_vez:
 label st_caso_token:
     $ leitura_enganos = []
     show st_techlead thinking at st_lugar("ponta")
+    with dissolve
     st_techlead "Imagina que a Bia esqueceu o celular no ônibus. De casa, ela entrou no banco e revogou o nosso acesso."
 
 label st_caso_token.pergunta:

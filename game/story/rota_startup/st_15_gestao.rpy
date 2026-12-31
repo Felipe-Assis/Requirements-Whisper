@@ -72,6 +72,7 @@ label .feedback_plano:
         show st_estudante portrait at retrato_remoto
         st_estudante "(mensagem) Isso! Se eu desistir, o gasto fica. Se eu excluir, o total muda na hora. É só isso que eu quero."
         hide st_estudante
+        with dissolve
         st_mentora "Medalha e compartilhar nas redes podem até ter valor um dia. Hoje não resolvem o problema de ninguém."
     else:
         st_mentora "Antes de fechar, deixa eu mostrar pra quem vai usar."
@@ -87,6 +88,7 @@ label .feedback_plano:
         else:
             st_estudante "(mensagem) Consigo apagar, mas o total não muda? Aí não adianta nada."
         hide st_estudante
+        with dissolve
         show st_mentora serious at st_lugar("quadro")
         st_mentora "Viu? Cada extra que entrou tirou o lugar de uma coisa que a Bia confirmou que precisa. Pode até ser bom, só não é pra agora."
         menu (tipo="trabalho", questao="st_d15_plano"):

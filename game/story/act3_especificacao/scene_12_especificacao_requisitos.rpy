@@ -10,6 +10,7 @@ label scene_12_especificacao_requisitos:
     "{i}De volta à sala de trabalho, você e [NOME_DEVELOPER_REQUIREMENTS] se preparam para transformar todos os requisitos levantados em uma especificação formal.{/i}"
 
     show developer_requirements thinking at sa_lugar(left_zoom)
+    with dissolve
     developer_requirements "Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?"
 
     scene bg escritorio_tarde_quadro
@@ -257,16 +258,17 @@ label scene_12_especificacao_requisitos:
     show developer_requirements mesa positive
     $ cam25_foco(0.35, 0.32, 1.16, t=4.0)
     developer_requirements "Ficou ótimo! Ainda bem que a gente parou pra ler tudo de novo." id scene_12_especificacao_requisitos_57d34577
-    $ cam25_sai()
-
     hide developer_requirements
     hide developer_quality
+    with dissolve
+    $ cam25_sai()
 
     call mensagem_recebida_entrada("developer_ai") from _feedback_scene_12_especificacao_requisitos_223
     show developer_ai portrait at retrato_remoto
     developer_ai "(mensagem no grupo) Curti a revisão! Um dia ainda automatizo parte desse checklist com IA, podem esperar para ver!" id scene_12_especificacao_requisitos_01edfd10
     $ papo_guardar("grupo_saude", "sa_s3_checklist", "developer_ai")
     hide developer_ai
+    with dissolve
     $ advance_minutes(10)
 
     # Pedido novo: escrita livre de requisito e critério, com autoavaliação.
@@ -276,6 +278,7 @@ label scene_12_especificacao_requisitos:
     $ papo_guardar("doutora_2", "chega:sa_s3_retorno")
     hide doutora_2
     show developer_requirements mesa thinking at sa_lugar(left_zoom)
+    with dissolve
     developer_requirements "Pedido novo, e chegou na hora certa! Quer escrever esse? Um requisito e um critério de aceitação, usando o checklist."
     if amb_resultados.get("saude_amb_historico", {}).get("concluido"):
         developer_requirements "É aquele alerta que a gente destrinchou na caça à ambiguidade. Agora ela contou o motivo, então escreve inteiro, com critério."

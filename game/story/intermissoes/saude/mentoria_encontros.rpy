@@ -123,6 +123,7 @@ label im_saude_mentoria_3:
     show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao
     saude_npc_recepcao "E sem agenda eu não marco retorno. Aí a doutora me passou a senha dela. Já faz tempo."
     show doutora_2 serious at clinica_enquadramento(right_zoom)
+    with dissolve
     doutora_2 "Eu sei, eu sei."
     hide saude_npc_recepcao
     hide doutora_2

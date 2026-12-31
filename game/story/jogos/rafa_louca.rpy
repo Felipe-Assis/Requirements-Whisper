@@ -8,6 +8,7 @@ label convivencia_rafa_cozinha:
     # A visita conta desde já: ao gastar o assunto, a cozinha sairia da agenda antes do registro do fim.
     $ convivencia_registrar("rafa_cozinha")
     show npc_roommate preocupado at g2_passeio_lugar("rafa_cozinha")
+    with dissolve
     if jogos_comenta_partida("npc_roommate"):
         $ jogos_conversas.add("depois_npc_roommate")
         npc_roommate "Você viu que eu parei no meio pra atender a porta, né? Foi mal, a bola era minha."
@@ -139,6 +140,7 @@ label louca_nivel_5:
 # Semana 8, para todo mundo, com ou sem jogo.
 label louca_escorredor:
     show npc_roommate retorno at g2_passeio_lugar("rafa_cozinha")
+    with dissolve
     "{i}No escorredor, a louça da semana chega até o armário. Tem um papel preso na torneira: ‘Não encosta. Cabe mais um.’{/i}"
     npc_roommate "Quarenta minutos. Era mais rápido secar, eu sei. Mas olha que bonito."
     menu (tipo="conversa"):

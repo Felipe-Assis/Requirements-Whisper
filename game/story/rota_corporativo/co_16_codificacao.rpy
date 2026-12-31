@@ -285,6 +285,7 @@ label co_16_codificacao:
 label co_caso_abordagem:
     $ leitura_enganos = []
     show co_legado thinking at corp_pos(1560, 0.58)
+    with dissolve
     co_legado "Vamos de novo, com calma. O que você precisa ter na mão antes de mexer?"
     show screen leitura_papel(_("A mudança de hoje"), _("Resolver passa a exigir descrição. A rotina das 72 h continua fechando senha sozinha."), _("Você esperava: Em atendimento.\nO SGC fez: Resolvido, sem descrição."), rotulo=_("Teste: senha, 72 h sem retorno"), largura=CO_PAPEL)
     with dissolve

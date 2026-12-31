@@ -52,8 +52,8 @@ label im_saude_s4_conversar_developer_security:
 label im_saude_s4_conversar_doutora_1:
     "{i}Na sala das médicas, a [NOME_DOUTORA_1] separa uma pilha de planilhas impressas, com uma caneta marca-texto sem tampa na mão.{/i}"
     show doutora_1 retorno at clinica_enquadramento(right_zoom)
-    "{i}Fora do atendimento, [NOME_DOUTORA_1] veste um cardigã castanho sobre a camisa clara. A conversa de hoje é sobre a pilha de relatórios.{/i}"
     with dissolve
+    "{i}Fora do atendimento, [NOME_DOUTORA_1] veste um cardigã castanho sobre a camisa clara. A conversa de hoje é sobre a pilha de relatórios.{/i}"
     doutora_1 "Pode sentar. Só não mexe nessa pilha, que ela está em ordem. Na minha ordem."
     doutora_1 "Na segunda eu entrei na reunião de vocês pedindo a integração com o Adeus Cigarro. Eu sei, não foi o melhor momento."
     if s14_acordo_escopo == "base_primeiro":

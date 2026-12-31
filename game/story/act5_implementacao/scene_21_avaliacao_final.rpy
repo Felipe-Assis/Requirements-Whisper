@@ -12,6 +12,7 @@ label scene_21_avaliacao_final:
     "{i}O último dia começa. O escritório está mais silencioso que o normal; todos preparam documentos e apresentações para o grande encontro de entrega.{/i}"
 
     show developer_management serious at sa_lugar(left_zoom)
+    with dissolve
     developer_management "Pessoal, caprichem na apresentação, hein? É a nossa chance de mostrar o trabalho pro Instituto!" id scene_21_avaliacao_final_754c367b
     if energia_cansaco():
         developer_management "Ontem foi puxado, eu sei. Hoje você só precisa contar o que a gente fez, do jeito que viveu."
@@ -20,6 +21,7 @@ label scene_21_avaliacao_final:
 
     if sa_cadastro_aberta:
         show developer_requirements thinking at sa_lugar(right_zoom2)
+        with dissolve
         if sa_cadastro_pronto():
             developer_requirements "Lembra dos cinco casos? Sua sequência tá no caderno. Vou mostrar quais fichas entraram na cópia e por que as recusadas ficaram de fora."
         elif sa_cadastro_provisorio_confirmado():
@@ -59,6 +61,7 @@ label scene_21_avaliacao_final:
 
     show doutora_1 positive at sa_lugar(right_zoom)
     show doutora_2 neutral at sa_lugar(right_zoom2)
+    with dissolve
 
     "{i}A equipe se organiza. Você apresenta o sistema, mostrando as principais funcionalidades, relatórios, telas e os diferenciais do projeto. Os stakeholders acompanham atentos.{/i}"
     $ cg_retirar()
@@ -160,8 +163,10 @@ label scene_21_avaliacao_final:
     if amizade_total >= 50:
         hide developer_test
         show developer_management enthusiastic at consulta_atras(1250) behind doutora_1, doutora_2
+        with dissolve
         developer_management "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!"
         hide developer_management
+        with dissolve
 
     # Padding: clima de celebração e encerramento da reunião
     play sound "audio/effects/aplausos.ogg"

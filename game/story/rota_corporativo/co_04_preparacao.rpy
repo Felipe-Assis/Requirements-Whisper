@@ -21,6 +21,7 @@ label co_04_preparacao:
     "{i}VPN, senha, notebook sem rede, sistema de campo fora do ar. Você marca cada chamado estranho.{/i}"
 
     hide co_mentora
+    with dissolve
     show expression "images/artifacts/co_sgc_legado.png" as tela_sgc at artefato_tela
     with dissolve
     "{i}No monitor, o SGC abre o chamado 48213. Estado: Resolvido. Campo Solução: vazio.{/i}"
@@ -29,6 +30,7 @@ label co_04_preparacao:
     with dissolve
 
     show co_mentora thinking at planos_posicao(left_zoom)
+    with dissolve
     $ corp_foco("co_mentora", 1.12, t=2.0)
     co_mentora "Nove em trinta, quase um terço! Quem abriu esses chamados não sabe o que foi feito, e a central também não."
     co_mentora "Na quarta a gente entrevista a [NOME_CO_SUPERVISORA], supervisora da central, e o [NOME_CO_SOLICITANTE], que abre chamado toda semana."
@@ -127,6 +129,7 @@ label co_04_preparacao:
     "{i}Sete são de \"Reset de senha\". E os sete foram fechados exatamente 72 horas depois de abertos. Nem um minuto a mais.{/i}"
 
     show co_mentora thinking at corp_pos(1190, 0.56)
+    with dissolve
     $ corp_foco("co_mentora", 1.14)
     co_mentora "72 horas cravadas? Isso não é gente fechando chamado. Ninguém é tão pontual!"
 

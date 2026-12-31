@@ -104,6 +104,7 @@ label im_corporativo_s5_robo_da_fila:
             with dissolve
             return
     show co_supervisora neutral at corp_pos(1070, 0.60) behind co_neusa
+    with dissolve
     $ corp_foco("co_supervisora", 1.14)
     co_supervisora "A empresa tá estudando um atendente automático. Quase um terço das ligações é pra trocar senha. Essas ele podia pegar."
     show co_solicitante thinking at corp_pos(1420, 0.58) behind co_neusa
@@ -145,6 +146,7 @@ label im_corporativo_s6_explica_a_linha:
             with dissolve
             return
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
+    with dissolve
     $ corp_foco("co_dev", 1.14)
     co_dev "Pedi pra IA explicar linha por linha. São 214 linhas, e ficou muito claro. Olha isso!"
     show co_legado thinking at corp_pos(690, 0.60)

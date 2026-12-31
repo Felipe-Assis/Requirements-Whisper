@@ -30,6 +30,7 @@ label st_16_codificacao:
 
     hide st_mobile
     hide st_techlead
+    with dissolve
     show expression "images/artifacts/st_app_gastos.png" as tela_app at corp_artefato zorder 45
     with dissolve
 
@@ -117,6 +118,7 @@ label st_16_codificacao:
     call st_oficina_exclusao from _st16_oficina_exclusao
 
     show st_mobile sentado at st_lugar("digitando")
+    with dissolve
     $ renpy.dynamic("_st_comparacao", "_st_alvo", "_st_antes", "_st_depois", "_st_concluido")
     $ _st_concluido = _return == "concluido"
     $ _st_comparacao = st_gastos_primeira_comparacao()

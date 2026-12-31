@@ -138,6 +138,7 @@ label co_14_comemoracao:
     elif co_contribuicao_festa == "cartao":
         "{i}[NOME_CO_QUALIDADE] entrega o cartão da central. [NOME_CO_LEGADO] lê as assinaturas uma por uma.{/i}"
     show co_dev neutral at corp_chega(1560, 0.58) behind co_mentora, co_legado, co_qualidade
+    with dissolve
     $ rw_audio_direct("celebracao")
     $ corp_foco("co_dev", 1.12)
     co_dev "Hora do bolo! E ninguém corta a parte da Solução vazia, que aquilo é patrimônio!"

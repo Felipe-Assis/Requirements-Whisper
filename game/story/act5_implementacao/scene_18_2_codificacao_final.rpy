@@ -51,15 +51,19 @@ label scene_18_2_codificacao_final:
                 $ revisoes_realizadas.append("documentação")
                 $ revisoes_restantes.remove("documentação")
                 show developer_quality positive at sa_lugar(center_zoom)
+                with dissolve
                 developer_quality "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar." id scene_18_2_codificacao_final_9c330d32
                 $ add_friendship_point("developer_quality", 1)
                 hide developer_quality
+                with dissolve
             "Pede dica para [NOME_DEVELOPER_AI] sobre automação de testes." if "automacao" not in revisoes_realizadas:
                 $ revisoes_realizadas.append("automacao")
                 show developer_ai positive at sa_lugar(center_zoom)
+                with dissolve
                 developer_ai "Se quiser, eu te passo um script que roda os cenários de teste sozinho!" id scene_18_2_codificacao_final_0bb5b41d
                 developer_ai "Mas ele só ajuda a achar o bug, tá? Corrigir o que já tá no diff ainda é com você."
                 hide developer_ai
+                with dissolve
                 $ add_friendship_point("developer_ai", 1)
         $ revisoes += 1
 
@@ -145,14 +149,17 @@ label scene_18_2_codificacao_final:
 
     # Feedback dos membros
     show developer_quality positive at sa_lugar(right_zoom)
+    with dissolve
     $ cam25_foco(0.76, 0.34, 1.14)
     developer_quality "Parabéns! Dá gosto de ver o cuidado que você tem com isso." id scene_18_2_codificacao_final_b2ab69bb
     hide developer_quality
     show developer_ai mesa positive at sa_lugar(left_zoom)
+    with dissolve
     $ cam25_foco(0.33, 0.34, 1.14)
     developer_ai "Na próxima sprint, bora automatizar mais um pedaço desse fluxo?" id scene_18_2_codificacao_final_c06b73d7
-    $ cam25_sai()
     hide developer_ai
+    with dissolve
+    $ cam25_sai()
 
     play sound "audio/effects/feedback_positive.ogg"
     $ time_at_least(15, 0)

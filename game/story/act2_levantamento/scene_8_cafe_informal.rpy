@@ -7,11 +7,11 @@ label scene_8_cafe_informal:
     $ advance_minutes(12)
     $ time_at_least(14, 30)
     "{i}No meio da tarde, depois da revisão dos requisitos, você percebe que parte da equipe está reunida na cafeteria do escritório.{/i}"
-    with dissolve
     "{i}O aroma do café recém-passado se espalha pelo ambiente.{/i}"
 
     show developer_coding neutral at left_zoom
     show developer_test enthusiastic at right_zoom
+    with dissolve
 
     developer_coding "Ei, vem sentar com a gente! A cabeça já não tá rendendo, é hora de parar um pouco." id scene_8_cafe_informal_229ea684
     developer_test "E aproveitar pra falar de bug e de meme, né?" id scene_8_cafe_informal_83f759d2
@@ -62,7 +62,6 @@ label scene_8_cafe_informal:
             developer_coding "Depois a gente ri. Mas deploy na sexta à noite, nunca. Nunca!" id scene_8_cafe_informal_2a78faad
 
     $ advance_minutes(10)
-    with dissolve
     "{i}Um caso puxa outro. Entre uma risada e outra, vocês vão contando como descobriram os bugs e o que fizeram para corrigir cada um.{/i}" id scene_8_cafe_informal_b9f6cd68
 
     # Segunda rodada de diálogo - o grupo propõe perguntas ao jogador
@@ -86,7 +85,6 @@ label scene_8_cafe_informal:
             developer_coding "É. Eu dou uma olhada primeiro, depois peço pra alguém pegar do zero." id scene_8_cafe_informal_f73959c0
 
     $ advance_minutes(6)
-    with dissolve
 
     # Intervenção surpresa
     "{i}[NOME_DEVELOPER_AI] entra na copa para encher a garrafa e pega o fim da conversa.{/i}"

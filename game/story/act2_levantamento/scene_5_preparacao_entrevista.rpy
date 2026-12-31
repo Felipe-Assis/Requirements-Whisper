@@ -44,6 +44,7 @@ label scene_5_preparacao_entrevista:
 
     # Chegada ao escritório, developer_requirements já está lá
     show developer_requirements thinking at sa_lugar(left_zoom)
+    with dissolve
     developer_requirements "Bom dia! Achei que você não vinha mais... Tá tudo bem?" id scene_5_preparacao_entrevista_ae4f2d96
     menu (tipo="conversa"):
         "Como você responde?"

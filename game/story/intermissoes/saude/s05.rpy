@@ -173,6 +173,7 @@ label im_saude_s5_observar_ambulatorio:
     doutora_2 "Isso. Se o sistema ignorar o cartão, a Sônia imprime outra lista e ignora o sistema."
     "{i}Você lembra do plano da manhã: duas vagas na primeira entrega, e o critério veio antes da vontade de cada um. Aqui é igual, só que com gente esperando na cadeira.{/i}"
     hide doutora_2
+    with dissolve
     show expression npc_sprite("saude_npc_recepcao", "positive") as saude_npc_recepcao at clinica_recepcionista()
     saude_npc_recepcao "E o cartão tem que continuar valendo quando eu saio, hein? Se forem botar na tela, lembrem disso."
     hide saude_npc_recepcao

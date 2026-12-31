@@ -35,6 +35,7 @@ label copa_encontro_combinar:
     show copa_danilo a_papel at planos_pessoa(1310, 899, 0.44)
     show copa_renato a_notebook at planos_pessoa(400, 974, 0.52)
     show copa_tomas a_prancheta at planos_pessoa(1640, 1162, 0.72)
+    with dissolve
     $ cam25_foco(0.62, 0.36, 1.05, t=3.0)
     "{i}No abrigo do Aterro, Tomás, Danilo e Renato, que organizam uma copa amadora entre amigos, se juntam à mesa lateral.{/i}"
     "{i}Tomás vira a prancheta contra o vento. A outra ponta da folha levanta. Danilo segura o papel com a própria garrafa.{/i}"
@@ -233,6 +234,7 @@ label copa_encontro_remarcar:
     show copa_renato b_celular at planos_pessoa(1090, 1012, 0.56)
     show copa_danilo b_diferencas at planos_pessoa(1530, 1105, 0.66)
     show copa_tomas b_reserva at planos_pessoa(610, 1190, 0.75)
+    with dissolve
     $ cam25_foco(0.36, 0.38, 1.05, t=3.0)
     "{i}A primeira rodada já passou. Os três vestem as camisas que escolheram para os treinos amadores da copa. Nesta semana, antes do sábado da segunda rodada, Tomás traz a reserva revista do campo.{/i}"
     copa_tomas "Gente, a primeira rodada foi show, deu tudo certo! Só que pra segunda rodada a manutenção pediu a faixa das duas horas. Consegui o campo às quatro e às quatro e meia."
@@ -336,6 +338,7 @@ label copa_encontro_retorno:
     show copa_danilo b_copia at planos_pessoa(830, 1068, 0.62)
     show copa_tomas b_sentado at g2_tomas_banco
     show copa_renato b_seta at planos_pessoa(420, 1162, 0.72)
+    with dissolve
     $ cam25_foco(0.34, 0.30, 1.05, t=3.0)
     "{i}O abrigo segue em uso normal. Sem taça ou festa na mesa. Renato desenha uma seta no canto de sua cópia.{/i}"
     copa_renato "Craque da rodada: essa seta aqui!"

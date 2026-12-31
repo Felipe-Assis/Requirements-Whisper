@@ -16,6 +16,7 @@ label scene_2_escritorio:
         "{i}Na entrada do escritório, uma jovem de sorriso simpático espera por você, com uma prancheta digital nas mãos.{/i}" id scene_2_escritorio_01233184
 
         show developer_requirements recepcao at chegada_a(700, 0.90)
+        with dissolve
         $ objeto_foco("jiboia", 0.0, 0.5, z=1.16, t=3.5)
         developer_requirements "Oi! É você que tá começando hoje, né? Que bom que chegou!"
         $ renpy.hide("objeto_perto", layer="frente")
@@ -40,6 +41,7 @@ label scene_2_escritorio:
 
         # developer_test - animado/eficiente
         show developer_test enthusiastic at chegada_a(1120, 0.52)
+        with dissolve
         developer_requirements "Esse é o [NOME_DEVELOPER_TEST], dos testes. Se tiver defeito, ele acha."
         $ add_contact("developer_test")
         developer_test "Oi, mais gente no time, que bom! Eu adoro um teste difícil, então nem estranha se me vir automatizando até o café!"
@@ -49,6 +51,7 @@ label scene_2_escritorio:
 
         # developer_coding - experiente/sério
         show developer_coding serious at chegada_a(1010, 0.40)
+        with dissolve
         developer_requirements "Esse é o [NOME_DEVELOPER_CODING]. Ele cuida do backend."
         $ add_contact("developer_coding")
         developer_coding "Prazer! Eu sou meio chato com código limpo. Quando você pegar uma tarefa do ByeByeFumo, a gente revisa junto."
@@ -58,6 +61,7 @@ label scene_2_escritorio:
 
         # developer_management - gerente, querido/organizado
         show developer_management thinking at chegada_a(1300, 0.70)
+        with dissolve
         developer_requirements "Esse é o [NOME_DEVELOPER_MANAGEMENT], nosso gerente de projeto."
         $ add_contact("developer_management")
         developer_management "Olá! Se tiver dúvida de prazo ou não achar algum documento, pode falar comigo. Ah, e eu passo chamando todo mundo pra daily, viu? Ninguém escapa!" id scene_2_escritorio_e4da3218
@@ -68,6 +72,7 @@ label scene_2_escritorio:
         # developer_project - arquitetura, fala pouco, pontual
         hide developer_requirements
         show developer_project serious at chegada_a(960, 0.46)
+        with dissolve
         developer_requirements "Esse aqui é o [NOME_DEVELOPER_PROJECT]. A arquitetura do sistema e o banco de dados ficam com ele." id scene_2_escritorio_cc8efd37
         $ add_contact("developer_project")
         developer_project "Se tiver dúvida de modelagem ou de banco, me chama. Eu tô ajudando a desenhar a arquitetura do ByeByeFumo." id scene_2_escritorio_0062e3f4
@@ -78,6 +83,7 @@ label scene_2_escritorio:
 
         # developer_quality - comunicativa, ensina, ajuda em requisitos
         show developer_quality positive at chegada_a(1240, 0.62)
+        with dissolve
         developer_requirements "Essa é a [NOME_DEVELOPER_QUALITY], que cuida da qualidade do software. E ela adora ensinar, pode perguntar à vontade!" id scene_2_escritorio_07531bbe
         $ add_contact("developer_quality")
         developer_quality "Oi! É verdade, eu adoro mesmo. Teste, documentação, requisito... Ficou na dúvida, me procura!" id scene_2_escritorio_e56d40fe
@@ -87,6 +93,7 @@ label scene_2_escritorio:
 
         # developer_ai - entusiasmado, rápido, ideias novas
         show developer_ai positive at chegada_a(1340, 0.82)
+        with dissolve
         developer_requirements "E esse é o [NOME_DEVELOPER_AI], que quer pôr IA em tudo." id scene_2_escritorio_b85610d0
         $ add_contact("developer_ai")
         $ cam25_foco(0.65, 0.5)
@@ -98,6 +105,7 @@ label scene_2_escritorio:
 
         # developer_security - sério, fala devagar
         show developer_security serious at chegada_a(1090, 0.44)
+        with dissolve
         developer_requirements "E, pra fechar o time, o [NOME_DEVELOPER_SECURITY], da segurança." id scene_2_escritorio_c09a81d5
         $ add_contact("developer_security")
         developer_security "Oi. Eu cuido da segurança. A gente usa checklist, log e criptografia pra proteger os seus dados e os dos pacientes." id scene_2_escritorio_a933aa93

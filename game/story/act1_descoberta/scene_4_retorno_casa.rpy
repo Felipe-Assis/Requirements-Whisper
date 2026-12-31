@@ -57,6 +57,7 @@ label scene_4_retorno_casa:
     $ papo_guardar("developer_requirements", "chega:sa_s1_emily")
     "{i}Você sorri. É um alívio sentir que a equipe te acolheu bem.{/i}"
     hide developer_requirements
+    with dissolve
     $ add_friendship_point("developer_requirements", 1)
     $ advance_minutes(2)
 
@@ -77,8 +78,9 @@ label scene_4_retorno_casa:
     npc_roommate "E aí, sobreviveu ao primeiro dia? Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!" id scene_4_retorno_casa_d48278f8
     call escolher_nome_rafael from _s4_nome_rafael
     call convivencia_trocar_contato("npc_roommate")
-    $ cam25_sai()
     hide npc_roommate
+    with dissolve
+    $ cam25_sai()
     "{i}Vocês conversam rapidamente e logo você volta para o quarto.{/i}" id scene_4_retorno_casa_054ba4dc
 
     scene bg quarto_noite

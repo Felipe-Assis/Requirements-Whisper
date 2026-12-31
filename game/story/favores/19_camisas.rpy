@@ -229,6 +229,7 @@ label favor_camisas_procurar:
 # Falta quem corte a nona camisa e borde os códigos: Danilo pergunta, e quem joga chama Joice.
 label favor_camisas_quem_costura:
     show copa_danilo a_pendencia at g1_pe(1010, 0.76)
+    with dissolve
     $ cam25_foco(0.52, 0.28, z=1.06, t=2.0)
     copa_danilo "Vai de A1 até A9! Só que o código tem que ir na camisa, e ainda falta uma. E a costureira meteu o pé ontem, foi viajar. Deixou um beijo e a máquina!"
     menu (tipo="conversa"):
@@ -373,6 +374,7 @@ label favor_camisas_chamar:
             show joao_goleiro verde at trio_corre(860, 0.20, 270, 0.50)
             "{i}Você chama. No gramado, duas cabeças se viram ao mesmo tempo.{/i}"
             show joice campus_laugh at g1_pe(1080, 0.60)
+            with dissolve
             joice "Dois! Na lista eu já sabia, mas ao vivo é muito melhor."
             show joice campus_neutral at g1_pe(1080, 0.60)
             menu (tipo="conversa"):

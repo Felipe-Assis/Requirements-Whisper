@@ -63,6 +63,7 @@ label scene_13_retorno_casa_sem3:
     developer_requirements "(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente começa a falar de arquitetura."
     $ papo_guardar("grupo_saude", "sa_s3_documento", "developer_requirements")
     hide developer_requirements
+    with dissolve
 
     "{i}O projeto está chegando na parte crítica. Talvez seja bom falar com mais alguém da equipe antes de dormir.{/i}"
 

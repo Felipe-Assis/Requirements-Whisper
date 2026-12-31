@@ -170,8 +170,8 @@ label im_startup_s4_conversar_st_techlead:
 # -------------------------------
 label im_startup_s4_conversar_st_estudante:
     show st_estudante retorno at planos_posicao(left_zoom)
-    "{i}[NOME_ST_ESTUDANTE] está de moletom lilás e calça de bolsos. O boto-cor-de-rosa continua pendurado na mochila.{/i}"
     with dissolve
+    "{i}[NOME_ST_ESTUDANTE] está de moletom lilás e calça de bolsos. O boto-cor-de-rosa continua pendurado na mochila.{/i}"
     st_estudante "Égua, olha isso! Metade da república baixou o app hoje. Sete pessoas, numa tarde só!"
     st_estudante "Eu mostrei o caderno, mostrei o total, contei do almoço duplicado e falei que vocês tão consertando."
     show st_estudante retorno_thinking at planos_posicao(left_zoom)

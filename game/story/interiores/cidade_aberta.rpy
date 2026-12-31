@@ -35,6 +35,7 @@ label cidade_oficina:
     "{i}A Aceleradora reservou uma mesa do auditório para uma oficina aberta. [NOME_DEVELOPER_QUALITY] participa como facilitadora convidada; hoje o assunto é uma mostra do bairro, sem dados dos estágios.{/i}"
     # No corredor entre as fileiras: o piso à direita é das cadeiras da plateia.
     show developer_quality positive at g2_oficina_corredor
+    with dissolve
     $ cam25_foco(0.56, 0.40, 1.06, t=3.0)
     developer_quality "A gente tem quarenta e cinco minutos. Vamos escolher por onde começar, pra ajudar quem chega na mostra a encontrar uma atividade."
     if cidade_ultima_escolha == "escuta":

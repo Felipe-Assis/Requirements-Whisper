@@ -93,6 +93,7 @@ label st_letra_ponto:
         return
     $ renpy.dynamic("rw_audio_activity", "_st_pronto")
     show st_estudante base_positive at planos_posicao(left_zoom)
+    with dissolve
     st_estudante "Ah, e chegou a cópia com a sua ajuda! Eu vou fazer só o que tá escrito, hein? Nem uma vírgula a mais."
     $ rw_audio_activity = True
     window hide

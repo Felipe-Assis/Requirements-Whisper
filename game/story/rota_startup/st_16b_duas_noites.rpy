@@ -80,6 +80,7 @@ label st_16b_duas_noites:
     $ rw_audio_direct("recuperacao")
     $ set_time(14, 20)
     show st_mobile sentado at st_lugar("digitando")
+    with dissolve
     st_mobile "O app de verdade já saiu do ar, e eu fiz uma cópia só com nome inventado. Quer achar o que deu errado?"
     call minijogo("celular") from _st_16b_celular
     if _return == "equipe":
@@ -98,12 +99,14 @@ label st_16b_lista:
             $ decisao("st_vc_ok_lista", False)
             "{i}A IA põe a senha em um minuto. A página inicial agora pede senha.{/i}"
             show st_mobile digitando at st_lugar("digitando")
+            with dissolve
             $ cam25_foco(0.42, 0.36, 1.14, t=1.8)
             st_mobile "Botei o endereço da lista direto no navegador, e ela abriu. E até segunda são três dias."
             $ cam25_sai()
         "Apagar a lista agora e pedir que as pessoas se inscrevam de novo depois.":
             $ decisao("st_vc_ok_lista", False)
             show st_ceo notebook_serio at st_lugar("atras")
+            with dissolve
             $ cam25_foco(0.62, 0.34, 1.14, t=1.8)
             st_ceo "Mas, se eu apagar, como é que eu aviso essas pessoas? O contato delas só tá ali."
             st_techlead "E, se alguém copiou a lista ontem, apagar a nossa não adianta nada."
@@ -114,6 +117,7 @@ label st_16b_lista:
 
     if not st_vc_ok_lista:
         show st_techlead neutral at st_lugar("bancada")
+        with dissolve
         st_techlead "Já passei por isso com uma planilha. Primeiro eu vi como cortar o acesso. Depois fui ver o que guardar pra entender o que tinha acontecido e quem eu precisava avisar."
         menu (tipo="trabalho", questao="st_vc_ok_lista"):
             "O que você responde a Otávio?"

@@ -183,6 +183,7 @@ label scene_17b_hoje:
 # Decisão 2: o requisito.
 label scene_17b_requisito:
     show developer_coding serious at sa_lugar(right_zoom)
+    with dissolve
     $ cam25_foco(0.66, 0.34, 1.12, t=2.0)
     developer_coding "Agora a minha parte. \"O sistema sugere um resumo.\" O que é que eu testo aí?"
     $ cam25_sai()

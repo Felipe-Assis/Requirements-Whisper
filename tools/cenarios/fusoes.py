@@ -3,8 +3,8 @@
   python tools/cenarios/fusoes.py [arquivo.rpy ...]   # sem arquivo, lê toda a história
 
 O dissolve mistura o quadro de antes com o de depois. A personagem que está nos dois só não dobra se a pose, a
-posição, o plano e a câmera forem os mesmos. Leitura linha a linha: não segue desvios nem `call`,
-e não sabe quem está pintado numa ilustração (`cg_mostrar`): nesse caso a figura precisa sair antes.
+posição, o plano e a câmera forem os mesmos. Cada ramo de menu ou de if parte da cena de antes dele.
+Não segue `call` nem `jump`, e não sabe quem está pintado numa ilustração (`cg_mostrar`): nesse caso a figura precisa sair antes.
 """
 
 import re
@@ -26,6 +26,7 @@ LIMPA = re.compile(r"\$ (corp_plano|im_mostrar_local)\(")  # trocam o fundo e ti
 def fusoes(texto):
     """(linha, motivo, personagem) de cada transição que dobra alguém."""
     antes, agora, motivos, achadas = {}, {}, set(), []
+    ramos = {}  # recuo do ramo: quem estava em cena antes do primeiro irmão
 
     def assenta():
         antes.clear()
@@ -34,6 +35,15 @@ def fusoes(texto):
 
     for n, linha in enumerate(texto.splitlines(), 1):
         s = linha.split(" #")[0].strip()
+        recuo = len(linha) - len(linha.lstrip())
+        if re.match(r"if\b.*:$", s):
+            ramos[recuo] = dict(agora)
+        elif re.match(r"menu\b.*:$", s):
+            ramos[recuo + 4] = dict(agora)
+        elif recuo in ramos and re.match(r'(elif|else)\b.*:$|".*:$', s):
+            agora.clear()
+            agora.update(ramos[recuo])
+            assenta()
         if s.startswith(("label ", "elif etapa ")):
             # Cada etapa de um favor é uma cena à parte.
             agora.clear()

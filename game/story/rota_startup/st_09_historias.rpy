@@ -113,6 +113,7 @@ label st_09_historias:
     $ cam25_corta()
     hide st_mentora
     hide st_mobile
+    with dissolve
     show expression "images/artifacts/st_app_gastos.png" as st_prototipo at corp_artefato zorder 45
     with dissolve
     "{i}Na tela da esquerda, a lista de janeiro: total de R$ 100, dois almoços de R$ 20, livros e transporte. Cada linha tem uma lixeira.{/i}"

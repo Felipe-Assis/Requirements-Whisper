@@ -54,6 +54,7 @@ label st_02_reuniao_ciclo:
     hide st_techlead
     hide st_mobile
     hide st_mentora
+    with dissolve
     show expression "images/artifacts/st_quadro_kanban.png" as st_kanban at corp_artefato zorder 45
     with dissolve
     st_mentora "Esse é o nosso quadro. São cinco colunas: descoberta, pronto para desenvolver, fazendo, revisão e pronto."

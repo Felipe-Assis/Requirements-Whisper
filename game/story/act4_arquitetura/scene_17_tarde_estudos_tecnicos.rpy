@@ -106,6 +106,7 @@ label scene_17_tarde_estudos_tecnicos:
         "Quer se aprofundar em alguma coisa?"
         "Sim, quero falar com [NOME_DEVELOPER_QUALITY] sobre qualidade de software.":
             show developer_quality positive at sa_lugar(right_zoom)
+            with dissolve
             developer_quality "Dá uma olhada na ISO/IEC 25010. Ela divide a qualidade em partes: manutenibilidade, usabilidade, confiabilidade, segurança... Eu começaria por manutenibilidade."
             developer_quality "Ah, eu tenho um modelo de checklist pra revisar requisito e código. Vou te mandar por e-mail!" id scene_17_tarde_estudos_tecnicos_c4cf07e1
             $ add_friendship_point("developer_quality", 1)
@@ -113,6 +114,7 @@ label scene_17_tarde_estudos_tecnicos:
             hide developer_quality
         "Prefiro consultar [NOME_DEVELOPER_AI] para discutir machine learning.":
             show developer_ai positive at sa_lugar(right_zoom)
+            with dissolve
             developer_ai "Topa uma call? Eu abro uns notebooks de classificação, de clusterização, e até uns exemplos reais de predição de exame médico." id scene_17_tarde_estudos_tecnicos_af359fe0
             developer_ai "Ah, e tem um monte de dataset público pra você brincar com algoritmo sem medo!" id scene_17_tarde_estudos_tecnicos_0acf9764
             $ add_friendship_point("developer_ai", 1)
@@ -136,6 +138,7 @@ label scene_17_tarde_estudos_tecnicos:
     else:
         developer_test "Quadro conferido. Semana que vem essa bateria roda inteira na pipeline."
     hide developer_test
+    with dissolve
 
     call sa_equipe_avisos from _s17_avisos
     $ inventario.append("anotacoes_tecnicas")

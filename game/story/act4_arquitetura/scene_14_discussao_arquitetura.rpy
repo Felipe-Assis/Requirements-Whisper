@@ -29,6 +29,7 @@ label scene_14_discussao_arquitetura:
     developer_coding "O que me preocupa é a gente abrir esse código daqui a um ano e não conseguir mexer sem derrubar tudo. Se tá na moda, pra mim tanto faz. Tem que ficar de pé e dar pra entender." id scene_14_discussao_arquitetura_cdbef196
 
     show developer_test enthusiastic at sa_lugar(center_zoom)
+    with dissolve
     developer_test "Pra testar, quanto mais modular e desacoplado, melhor! Eu automatizo cada pedaço e acho o bug mais rápido." id scene_14_discussao_arquitetura_cd9d83ae
     play sound "audio/effects/feedback_positive.ogg"
     if energia_cansaco():
@@ -51,8 +52,10 @@ label scene_14_discussao_arquitetura:
     show developer_test confident at sa_lugar(center_zoom)
     developer_test "Cada registro de evolução pode apontar pra um exame ou pra uma tentativa de parada. Ah, e log de alteração tem que ter tabela própria! Senão, como é que eu rastreio quem mexeu?" id scene_14_discussao_arquitetura_82143ab0
     show developer_ai concentrated at sa_lugar(right_zoom2)
+    with dissolve
     developer_ai "E se depois a gente quiser fazer análise preditiva? Já bota timestamp nas tabelas principais, que ajuda muito na mineração de dados!" id scene_14_discussao_arquitetura_96ada3b7
     hide developer_ai
+    with dissolve
 
     $ advance_minutes(5)
     show developer_project thinking at sa_lugar(left_zoom)
@@ -137,14 +140,19 @@ label scene_14_discussao_arquitetura:
     # Feedback de acordo com flag escolhida
     if flag_arquitetura == "monolito":
         show developer_coding positive at sa_lugar(right_zoom)
+        with dissolve
         developer_coding "É simples, direto, e dá pra evoluir. Só não me esqueçam do versionamento." id scene_14_discussao_arquitetura_adcb16a7
         hide developer_coding
+        with dissolve
     elif flag_arquitetura == "microsservicos":
         show developer_ai enthusiastic at sa_lugar(right_zoom2)
+        with dissolve
         developer_ai "Bora testar as integrações automatizadas desde já! Eu até já tenho um template pronto pra deploy." id scene_14_discussao_arquitetura_c89fcc0f
         hide developer_ai
+        with dissolve
     elif flag_arquitetura == "hibrido":
         show developer_project confident at sa_lugar(left_zoom)
+        with dissolve
         developer_project "É um pouco dos dois, e funciona se a equipe combinar direito. Vamos documentar o plano de migração." id scene_14_discussao_arquitetura_cd6b6e2d
         hide developer_project
 

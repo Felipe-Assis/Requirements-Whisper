@@ -14,6 +14,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         # Plano aberto: Dora agachada, perto, recolhendo o que molhou; Iara mais atrás, com o envelope.
         show favor_iara envelope at planos_pessoa(1330, 1012, 0.56)
         show favor_dora agachada at planos_pessoa(600, 935, 0.37)
+        with dissolve
         $ objeto_foco("pregador", 0.5, 0.42, 1.07, t=3.0)
         "{i}A chuva forte já passou. No abrigo do Aterro, Dora, que organiza a mostra de varal, retira uma etiqueta molhada. Iara, uma das autoras, mantém um envelope seco sob o braço.{/i}"
         $ renpy.hide("objeto_perto", layer="frente")
@@ -154,6 +155,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
     elif etapa == "continuidade":
         # Só Iara, perto, com o abrigo aberto atrás dela.
         show favor_iara alternativo_neutral at planos_pessoa(1540, 1330, 0.84)
+        with dissolve
         $ cam25_foco(0.68, 0.34, 1.05, t=2.6)
         if favor_historia_valor("varal_chuva", "presente_varal_impressao"):
             favor_iara "Achou um canto pra janela da tarde? Na minha parede ela faz companhia pra janela de verdade."

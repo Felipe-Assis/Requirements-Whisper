@@ -116,9 +116,11 @@ label st_01_chegada:
     with None
     show st_qualidade serious at planos_posicao(center_zoom)
     with dissolve
+    $ cam25_foco(0.5, z=1.12, t=2.2)
     st_qualidade "Agora vem a parte menos bonita. Separei duas avaliações do beta, de ontem mesmo."
     st_qualidade "A primeira, de uma estrela: “Meu total está errado. Não sei mais quanto gastei.”"
     st_qualidade "E a segunda, de duas estrelas: “Lancei o almoço duas vezes e não consigo apagar.”"
+    $ cam25_sai()
     st_qualidade "E não foi só ontem. Toda semana essas duas reclamações voltam, com outras palavras."
     hide st_qualidade
     hide st_mobile

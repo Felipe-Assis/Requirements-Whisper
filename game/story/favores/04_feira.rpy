@@ -13,6 +13,7 @@ label favor_historia_feira_cena(etapa="preparar"):
     if etapa == "preparar":
         # Plano aberto: a feira inteira, com Nair ao lado da mesa dela.
         show favor_nair neutral at planos_pessoa(1240, 731, 0.29)
+        with dissolve
         $ objeto_foco("flores", 0.66, 0.44, 1.14, t=3.6)
         "{i}É dia de feira de trocas na Praça das Palmeiras. Numa das mesas, uma etiqueta ficou torta. [NOME_FAVOR_NAIR], a dona das peças, endireita, olha e resolve deixar.{/i}"
         $ renpy.hide("objeto_perto", layer="frente")

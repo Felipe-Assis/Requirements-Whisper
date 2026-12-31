@@ -81,6 +81,7 @@ label im_startup_s5_fatura:
             st_techlead "Vai lá. Se quiser ver depois, é só me chamar, que esse gráfico ainda vai ficar um tempo aqui na tela."
             return
     show st_techlead serious at planos_posicao(right_zoom)
+    with dissolve
     $ cam25_foco(0.25, 0.36, 1.12, t=1.8)
     st_techlead "Isso é a fatura da madrugada. Uma função nossa deu erro e tentou de novo, e de novo, a noite toda."
     "{i}A linha começa quase no chão, à meia-noite, e às seis da manhã está no alto da tela.{/i}"

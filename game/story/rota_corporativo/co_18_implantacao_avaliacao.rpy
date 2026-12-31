@@ -30,6 +30,7 @@ label co_18_implantacao_avaliacao:
 
     show co_mentora neutral at corp_pos(640, 0.70)
     show co_qualidade neutral at corp_pos(1160, 0.56)
+    with dissolve
 
     if co_ensaio_reversao == "pausa":
         co_mentora "Boa noite, gente. Vamos por partes: são sete passos, um de cada vez, e ninguém pula nenhum."
@@ -105,6 +106,7 @@ label co_18_implantacao_avaliacao:
     else:
         co_dev "São 3,1\% dos registros! Tem acento quebrado, aspas coladas do Word, texto cortado no meio..."
         show co_legado serious at corp_pos(500, 0.62)
+        with dissolve
         $ corp_foco("co_legado", 1.14)
         co_legado "O ensaio foi feito tarde e pegou menos casos do que devia. Esses escaparam."
 
@@ -361,6 +363,7 @@ label co_18_implantacao_avaliacao:
     $ renpy.show("bg torre_vertice_exterior_noite", what=Transform(cenario_fachada("torre_vertice"), crop=(272, 306, 992, 558), xysize=(1920, 1080), blur=3.0))
     if co_conq_memoria:
         show co_legado neutral at planos_pessoa(920, 1620, 1.02)
+        with dissolve
         co_legado "Já gravei três Causos do SGC no wiki. O da Tia Neide tem doze visualizações, e dez são minhas."
         co_legado "Toma, a caneca de 2008. Guarda até março, e depois você decide se fica com ela ou passa para quem chegar."
         "{i}A caneca branca de faixa azul, lascada na borda, pesa mais do que parece.{/i}"
@@ -372,6 +375,7 @@ label co_18_implantacao_avaliacao:
     # Arco de mentoria concluído sem a homenagem do wiki: fala própria do Jorge.
     if mentoria_conq_corporativo and not co_conq_memoria:
         show co_legado neutral at planos_pessoa(920, 1620, 1.02)
+        with dissolve
         co_legado "O mapa dos causos está na primeira página do wiki, e cada causo tem uma segunda pessoa. Março ficou menos assustador."
         hide co_legado
         with dissolve
@@ -404,8 +408,9 @@ label co_18_implantacao_avaliacao:
 # Sábado, 4h15: o recorde da TIA NEIDE (23h10) e o registro do backup (23h12) são da mesma noite.
 # Só aqui o Jorge descobre de quem é o apelido. Quem já sabia por conversa ganha uma resposta a mais.
 label jogos_fim_tia_neide:
-    $ cam25_sai()
     show co_legado thinking at corp_pos(1080, 0.56)
+    with dissolve
+    $ cam25_sai()
     "{i}[NOME_CO_LEGADO] relê o registro dos backups e para numa noite de semanas atrás.{/i}"
     co_legado "Ué. Você estava aqui às onze e doze da noite?"
     co_qualidade "Estava. Fui conferir a cópia. Por quê?"
@@ -424,7 +429,9 @@ label jogos_fim_tia_neide:
         "Nessa hora você já estava dormindo." if "jorge" in jogos_conversas:
             co_legado "Estava! E ainda vieram me dar parabéns."
     show co_legado neutral at corp_pos(1080, 0.56)
+    with None
     show co_qualidade thinking at corp_pos(640, 0.68)
+    with dissolve
     co_qualidade "Tá. Sou eu. Eu jogo lá embaixo enquanto espero a cópia."
     co_legado "Você bate o recorde e vai registrar o backup?!"
     co_qualidade "A cópia tinha terminado. Eu ia deixar sem registro? Mas eu troco esse nome hoje."

@@ -258,6 +258,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         $ favor_retornar("jantar", "retorno")
     elif etapa == "continuidade":
         show favor_lia alternativo_neutral at jantar_lia_fogao
+        with dissolve
         $ cam25_foco(0.32, 0.35, 1.16, t=2.4)
         favor_lia "Escrevi ‘uma panela’ na receita e esqueci de dizer o tamanho! Pra sete pessoas, qual você ia usar?"
         menu (tipo="conversa"):

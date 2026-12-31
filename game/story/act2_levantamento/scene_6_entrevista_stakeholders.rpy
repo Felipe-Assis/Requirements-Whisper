@@ -68,6 +68,7 @@ label scene_6_entrevista_stakeholders:
     doutora_2 "Ih, semana passada mesmo! Eu tava no meio do plantão, preenchendo o histórico de saúde de um paciente, e o sistema travou."
     show doutora_1 mesa serious
     show doutora_2 mesa serious
+    with dissolve
     $ cam25_foco(0.76, 0.36, 1.14)
     doutora_2 "Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!" id scene_6_entrevista_stakeholders_bc900623
     menu (tipo="conversa"):

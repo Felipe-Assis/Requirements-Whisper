@@ -51,16 +51,21 @@ label gente_convite(cid):
         $ gente_convidar(*GENTE_PRIMOS)
     elif cid == "developer_test":
         show developer_test enthusiastic at gente_lugar()
+        with dissolve
         developer_test "Correr eu corro todo dia. Com bola é que eu nunca testei. Ih, agora eu quero testar!"
         hide developer_test
+        with dissolve
         $ gente_convidar(cid)
     elif cid == "co_dev":
         show co_dev neutral at gente_lugar()
+        with dissolve
         co_dev "Eu jogo! Quer dizer, eu corro pro lado certo. Já é metade."
         hide co_dev
+        with dissolve
         $ gente_convidar(cid)
     elif cid == "st_mobile":
         show st_mobile neutral at gente_lugar()
+        with dissolve
         st_mobile "Pô, sábado eu já tenho partida online. Fica pra próxima."
         hide st_mobile
         $ gente_marcar("convite_st_mobile")
@@ -356,6 +361,7 @@ label gente_jogo_lance(joga):
                 copa_renato "Subiu! Continua subindo! Alguém avisa o aeroporto!"
             "Pisar na bola e esperar":
                 hide copa_danilo
+                with dissolve
                 "{i}Você pisa na bola. [NOME_COPA_DANILO] passa direto e só consegue parar perto da mureta.{/i}"
                 copa_renato "Passou lotado! Esse ônibus só para em Botafogo!"
     else:
@@ -427,10 +433,12 @@ label gente_recado_jogo:
         st_npc_rayane "Marquei treino com o Ítalo. Ele tá achando que é almoço."
     elif cid == "developer_test":
         show developer_test enthusiastic at gente_lugar()
+        with dissolve
         developer_test "Contei pra todo mundo que eu encostei duas vezes. A [NOME_DEVELOPER_QUALITY] perguntou se foi na bola."
         hide developer_test
     elif cid == "co_dev":
         show co_dev neutral at gente_lugar()
+        with dissolve
         co_dev "Naquele jogo eu corri pro lado errado, né? E ninguém me falou nada! Muito gentis, vocês."
         hide co_dev
     elif cid == "joice":

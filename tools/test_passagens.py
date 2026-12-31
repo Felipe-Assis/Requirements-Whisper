@@ -3,6 +3,8 @@ import re
 import unittest
 from pathlib import Path
 
+from tools.cenarios.estalos import estalos, pulos
+
 JOGO = Path(__file__).resolve().parents[1] / "game"
 COMUNS = {"None", "dissolve", "corte_de_plano", "fade", "passa_o_tempo"}
 # Passagens com medida própria, por gosto ou por ofício. Entrada nova aqui pede motivo.
@@ -68,6 +70,12 @@ def sala_vazia(linhas):
     return achados
 
 
+def passagem_sem_nada(linhas):
+    """dissolve logo depois de uma fala não muda a tela: só para o jogo por meio segundo."""
+    return [(n, linhas[n - 2].strip()[:60]) for n in range(2, len(linhas) + 1)
+            if linhas[n - 1].strip() == "with dissolve" and re.match(r'(?!show|scene)(\w+ )*"', linhas[n - 2].strip())]
+
+
 class Passagens(unittest.TestCase):
     def confere(self, regra):
         achados = [f"{nome}:{n} {texto}" for nome, linhas in cenas() for n, texto in regra(linhas)]
@@ -81,6 +89,23 @@ class Passagens(unittest.TestCase):
 
     def test_ninguem_some_antes_do_corte(self):
         self.confere(sala_vazia)
+
+    def test_ninguem_aparece_de_estalo(self):
+        textos = {nome: "\n".join(linhas) for nome, linhas in cenas()}
+        alvos = pulos(textos.values())
+        achados = [f"{nome}:{n} {quem}" for nome, texto in textos.items() for n, quem in estalos(texto, alvos)]
+        self.assertEqual(achados, [], "\n" + "\n".join(achados))
+
+    def test_fusao_que_nao_muda_nada(self):
+        self.confere(passagem_sem_nada)
+
+    def test_estalo_e_ramo(self):
+        fala = '    "Oi."\n'
+        self.assertTrue(estalos("label a:\n    show joice neutral at x\n" + fala))
+        self.assertFalse(estalos("label a:\n    show joice neutral at x\n    with dissolve\n" + fala))
+        self.assertFalse(estalos("label a:\n    show joice neutral at x\n    with dissolve\n" + fala + "    show joice laugh at x\n" + fala))
+        ramos = "label a:\n    if x:\n        show joice neutral at x\n        with dissolve\n        \"Oi.\"\n    else:\n        show joice laugh at x\n        \"Oi.\"\n"
+        self.assertEqual(estalos(ramos), [(7, [("entra", "joice")])])
 
     def test_as_regras_acusam(self):
         self.assertTrue(passagem_estranha(["    with Dissolve(0.3)"]))
