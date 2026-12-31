@@ -619,4 +619,4 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 
 > E revise o tamanho de falas e cenas de cada rota (elas estao coerentes em tamanho?) (saude, startup e empresa)? Me apresente um html.
 
-**Situação:** proposta em página própria, antes de implementar.
+**Situação:** proposta em [gente-da-cidade.html](gente-da-cidade.html), aberta em 31/12. Seis perguntas esperam voto: encontros, padaria, Nara, falas da Emily, apelido do Rafael e escolhas no tempo livre. Nada foi mudado no jogo.
