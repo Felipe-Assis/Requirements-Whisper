@@ -825,7 +825,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 
 > Ok, o mais importante agora ate o final é integrar o trabalho feito, terminar as pendencias ja planejadas e garantir consistencia (na composicao dos cenarios, efeitos, transicoes, telas, etc). Para o jogo ter um feeling de de fato ser integrado e nao uma amalgação de coisas dispersas
 
-**Fixado.** Nada novo entra até publicar. A ordem é: juntar o que está pronto, fechar o que já estava no plano e passar a costura no jogo inteiro (cenários, efeitos, transições, câmera, telas, som). O jogo tem de parecer uma obra só.
+> Digo, voce pode implementar coisas novas, nao é uma restrição. mas estou dizendo q a ideia é garantir consistencia. se for implementar algo novo para preencher uma lacuna e fazer um link entre 2 coisas, então ótimo. mas estou apenas instruindo a revisar e procurar por erros de inconsistencias tambem (tanto erros quanto inconsistencias de qualidade)
+
+**Fixado.** Coisa nova pode entrar quando preenche uma lacuna ou liga duas partes. A revisão procura erros e também diferença de qualidade: a parte mais fraca sobe ao nível da melhor. A ordem é: juntar o que está pronto, fechar o que já estava no plano e passar a costura no jogo inteiro (cenários, efeitos, transições, câmera, telas, som). O jogo tem de parecer uma obra só.
 
 ### Músicas antigas (31/12, 18h20)
 
