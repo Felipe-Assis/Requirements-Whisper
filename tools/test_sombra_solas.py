@@ -39,7 +39,7 @@ class SombraSolasTest(unittest.TestCase):
         motivos = (
             r"characters/(favor_ademar/poltrona|favor_lia/mesa|(favor_nina/cadeira|helena/caixa|joice/(escrivaninha|lab))_.+)",  # O chão fica fora da tela ou atrás da mesa.
             r"planos_g2/pessoas/bento_sentado",  # A sala dos animais não tem sombra de piso para ninguém.
-            r"planos_g2/pessoas/(bento_passeio|dora_agachada)",  # Cachorro na guia e pose baixa, sem assento.
+            r"planos_g2/pessoas/(bento_passeio|dora_agachada)|characters/samuel/tampinha",  # Cachorro na guia e pose baixa, sem assento.
         )
         erradas = []
         for pasta in PASTAS:

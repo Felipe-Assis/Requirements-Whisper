@@ -181,13 +181,16 @@ label co_17_testes_seguranca:
             co_qualidade "Era o que eu ia pedir. Primeiro o registro, depois a conversa."
 
         "Pergunto ao [NOME_CO_LEGADO] como a senha foi parar ali antes de registrar.":
+            $ papo_responder("co_legado", "co_s7_senha:eu", _("Jorge, como essa senha foi parar no repositório?"))
             $ co_senha_relato = "historia"
             $ add_friendship_point("co_legado", 1)
             call mensagem_recebida_entrada("co_legado") from _feedback_co_17_testes_seguranca_161
             show co_legado portrait at retrato_remoto
             with dissolve
             co_legado "(mensagem) Essa é minha. 2012, integração com o RH para entregar numa sexta. Pus a senha ali \"só até segunda\"."
+            $ papo_guardar("co_legado", "co_s7_senha")
             co_legado "(mensagem) Ninguém voltou para corrigir. Nem eu. Me põe no registro como quem ajuda a resolver."
+            $ papo_guardar("co_legado", "co_s7_senha:2")
             hide co_legado
             with dissolve
 
@@ -330,6 +333,7 @@ label co_17_testes_seguranca:
     $ cam25_sai()
 
     # Tempo livre da semana 7 (gancho B): quinta à tarde, antes do cartão.
+    $ recados_entregar()
     call im_intermissao(7) from _im_corporativo_s7
     call encontro_kaua from _co17_encontro_kaua
 

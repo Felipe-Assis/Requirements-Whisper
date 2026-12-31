@@ -127,6 +127,7 @@ label co_11_inspecao:
     $ corp_foco("co_mentora", 1.14)
     co_mentora "A proposta é a rotina continuar, só que gravando uma descrição padrão e registrando a ação na trilha. Manda para ela."
     "{i}Você escreve para [NOME_CO_SUPERVISORA] com o conflito, a proposta e o motivo. A resposta chega antes do biscoito acabar.{/i}"
+    $ papo_responder("co_supervisora", "co_s3_rotina:eu", _("Duas regras brigam: a rotina das 72 h fecha o chamado sem descrição, e a descrição é obrigatória. A proposta é a rotina continuar, gravando uma descrição padrão e deixando a ação na trilha. Pode ser?"))
     $ cam25_sai()
 
     hide co_mentora
@@ -135,7 +136,9 @@ label co_11_inspecao:
     show co_supervisora portrait at retrato_remoto
     with dissolve
     co_supervisora "(mensagem) A rotina fica. Sem ela minha fila de senha explode. Mas quero a frase \"Encerrado automaticamente após 72 h sem retorno do solicitante\" no campo Solução."
+    $ papo_guardar("co_supervisora", "co_s3_rotina")
     co_supervisora "(mensagem) E na trilha aparece \"sistema\" como autor. Na auditoria, ninguém da minha equipe responde por fechamento que não fez."
+    $ papo_guardar("co_supervisora", "co_s3_rotina:2")
     hide co_supervisora
     with dissolve
 

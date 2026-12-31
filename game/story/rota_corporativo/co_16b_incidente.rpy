@@ -286,11 +286,14 @@ label co_16b_regra:
         "Que regra vale para trocar senha por telefone?"
         "Conferir CPF e nascimento, e trocar.":
             $ decisao("co_inc_ok_regra", False)
+            "{i}Antes de fechar a regra, você manda a ideia para a [NOME_CO_QUALIDADE]: “Dá para pedir CPF e data de nascimento antes de trocar a senha?”{/i}"
+            $ papo_responder("co_qualidade", "co_s6_senha:eu", _("Dá para pedir CPF e data de nascimento antes de trocar a senha?"))
             hide co_supervisora
             call mensagem_recebida_entrada("co_qualidade") from _co_16b_mensagem_ingrid
             show co_qualidade portrait at retrato_remoto
             with dissolve
             co_qualidade "(mensagem) Esses dados estão em muitos cadastros por aí. Saber a resposta não prova que é a pessoa."
+            $ papo_guardar("co_qualidade", "co_s6_senha")
             hide co_qualidade
             show co_supervisora thinking at corp_pos(1560, 0.60)
             with dissolve

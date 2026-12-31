@@ -1,6 +1,6 @@
 # Registro de decisões da evolução
 
-Atualizado em 30/12/2026, depois dos votos da rodada 12. Junta todas as rodadas num lugar só. **Leia este arquivo antes das páginas:** cada página mostra só a rodada dela. As palavras originais do dono estão em [votos.md](votos.md).
+Atualizado em 31/12/2026, 9h40, com os votos até as roupas da Nina. Junta todas as rodadas num lugar só. **Leia este arquivo antes das páginas:** cada página mostra só a rodada dela. As palavras originais do dono estão em [votos.md](votos.md).
 
 Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que ainda faltam mostrar), **guardado** (boa ideia, sem aprovação) ou **fora**. Os códigos são estáveis: não renumere. "R3" quer dizer rodada 3. Quando duas rodadas divergem, a regra final está em "Vale hoje", e o que ela substituiu fica anotado.
 
@@ -55,7 +55,7 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | J16 | Defender a mudança no comitê | aprovado em 29/12 | Corporativo, antes da reunião do comitê (`co_15_gestao.rpy`). A Ingrid pergunta se o ensaio do Edson consultando o 48214 basta. Quem joga anexa só essa consulta, junta a tentativa de reabertura do Kauã fora do setor ou pede revisão. Ela aponta o que ficou descoberto. No sábado, a equipe retoma o anexo. Mudar a solução depois tira a validade do anexo. Dois testes não aprovam a mudança inteira. | [parecer, item 5](achados/parecer-design-e-aprendizagem.md) |
 | J17 | O robô sou eu, na Rua da Ladeira | pedido em 30/12 ("faltou representatividade de algum local mais humilde"); ideia feita por Fable e Astra, fechada pela coordenação | Missão opcional de duas visitas e um fecho, igual nas três histórias. Yasmin, dez anos, escreve as ordens, e quem joga é o robô. O que você adivinha funciona com você e trava com o Bento. O largo no alto da ladeira abre para todo mundo, com ou sem a missão. Sem ponto, sem pena, sem salvador. Espelho da J12: lá você escreve e a Bia obedece. **Yasmin e o largo passam pelo dono antes de entrar.** | [final.md](achados/implementacao/comunidade/final.md) |
 | J18 | "Feche a saída" com o jogo no centro da tela | pedido do dono em 31/12: a instrução cobre o jogo e ele ocupa pouco da tela | Arena com 80% da tela ou mais, uma instrução por vez, nada por cima dos objetos, registro recolhido. Regras e falas iguais. | [pedido](achados/implementacao/pedidos/j18.md) |
-| J19 | A gente da cidade | aprovada em 31/12; página [gente-da-cidade.html](gente-da-cidade.html), com as mudanças do voto | Pessoas secundárias voltam e se lembram, sem protagonismo. Campeonato: quem joga pode entrar e chamar até três (Nina, Antônio, Rafa, Joice; Ítalo com Rayane; César; Kauã), com uniforme; Joice joga ou assiste; Sérgio conserta o placar antes e não vai ao campo; Joana vai para o cineclube. Padaria e campo com vários planos e movimento. Encontros no caminho, no máximo um por semana. Roupa nova da Nina. Janelas da Nara. Cenas de Heitor e Lucas. Emily passa 11 falas e guarda os desenhos. Apelido do Rafael na primeira noite. Escolhas de resposta no tempo livre da Startup e do Corporativo | [arte](achados/implementacao/pedidos/gente-arte.md), [história](achados/implementacao/pedidos/gente-historia.md), [Saúde e Rafael](achados/implementacao/pedidos/gente-saude.md) |
+| J19 | A gente da cidade | aprovada em 31/12; página [gente-da-cidade.html](gente-da-cidade.html), com as mudanças do voto | Pessoas secundárias voltam e se lembram, sem protagonismo. Campeonato: quem joga pode entrar e chamar até três (Nina, Antônio, Rafa, Joice; Ítalo com Rayane; César; Kauã), com uniforme; Joice joga ou assiste; Sérgio conserta o placar antes e não vai ao campo; Joana vai para o cineclube. Padaria e campo com vários planos e movimento. Encontros no caminho, no máximo um por semana. **Roupas da Nina:** vestido estampado no concurso, sem mudança; camisa verde de andorinhas com short-saia coral no dia a dia (ateliê, cidade e convites), no lugar da regata com short; blusa de folhagem com calça azul no cineclube; uniforme no campeonato. **Uniforme do Trilhos:** o segundo, polo verde-escura com filetes de ouro e short branco. Janelas da Nara. Cenas de Heitor e Lucas. Emily passa 11 falas e guarda os desenhos. Apelido do Rafael na primeira noite. Escolhas de resposta no tempo livre da Startup e do Corporativo | [arte](achados/implementacao/pedidos/gente-arte.md), [história](achados/implementacao/pedidos/gente-historia.md), [Saúde e Rafael](achados/implementacao/pedidos/gente-saude.md) |
 
 ## Celular, notebook e aplicativos
 
@@ -89,7 +89,7 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | T04 | Carregar que explica | aprovado, R2 e R3 | Semana, assunto e o que ficou em aberto. Automáticos em aba própria. | `volta.js` |
 | T05 | Onde eu parei | aprovado, R5, R6 e R7 | **Uma tela só, com a fala do colega dentro.** Tela curta ao retomar: o que você acabou de fazer, o que ficou no meio, o que vem agora. A fala aparece para quem volta depois de três dias ou mais. Pode ser desligada. | `volta5`; versão com a fala em `parei7` (R7) |
 | T06 | Marca de rota concluída no portal | aprovado em 29/12 | A vaga que a pessoa já viveu aparece marcada, com nome ou símbolo junto da cor. Usa a rota concluída que já atravessa partidas. Sem contador nem cobrança. | texto da R1 |
-| T07 | Só o texto na tela | pedido em 30/12, em desenvolvimento | Escolha nas Preferências: "Com caixa" (padrão) ou "Só o texto", sem fundo nem moldura, com contorno e sombra que leiam em qualquer cenário. O dono vê as imagens antes de entrar. |
+| T07 | Só o texto na tela | aprovado em 30/12 ("Eu gostei da parte do texto, pode seguir"), na main desde `66b6fa64` | Escolha nas Preferências: "Com caixa" (padrão) ou "Só o texto", sem fundo nem moldura, com contorno e sombra que leiam em qualquer cenário. O dono vê as imagens antes de entrar. |
 
 ## Movimento
 
@@ -111,10 +111,10 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 
 | Código | Item | Situação | Vale hoje |
 |---|---|---|---|
-| V01 | Voz no jogo inteiro, começando pelas cenas importantes | aprovado, R2 a R8 | **Voz em tudo** é a intenção dele desde a R7. Os favores com voz foram aprovados na R9, com a turma da Copa mais solta. A revisão do texto do jogo inteiro é da R8. Primeiro lote de até duas cenas por rota. Cena inteira ou nada. Fala com o nome da pessoa fica só em texto. Botão Repetir fala. |
+| V01 | Voz no jogo inteiro, começando pelas cenas importantes | aprovado, R2 a R8 | **Voz em tudo** é a intenção dele desde a R7. Os favores com voz foram aprovados na R9, com a turma da Copa mais solta. A revisão do texto do jogo inteiro é da R8. **31/12: gravação em português autorizada.** Três cenas inteiras (V04), a primeira fala dos principais e **pelo menos 3 falas com voz para cada personagem**, inclusive os secundários dos favores. "Cena inteira ou nada" vale só para as cenas importantes. Narração sem voz por enquanto. Fala com o nome da pessoa fica só em texto. Botão Repetir fala. |
 | V02 | Programa de voz | **aprovado em 29/12**: "Sim, pode gravar o jogo assim". Na R10 as exclamações e perguntas estavam monótonas; a R11 resolveu | **R10 e R11: o que mudou.** O dono ouviu frases com `!` e `?` "monótonas demais" e pediu as tags do Higgs: "reveja globalmente e use as diretrizes, documente para não esquecer e não regredir". Agora toda frase com `!` ou `?` leva emoção, no começo da frase, e o programa recusa a que vier sem. **A regra "sem marca de emoção", da R10, está recusada.** A regra única: [Como dirigir o Higgs](../vozes/diretrizes-higgs.md). Medidas em [voz.md da R11](achados/rodada-11/voz.md). **R9 e R10: o que mudou.** O dono ouviu frases que acabam no mesmo tom do meio, vírgula demais e finais fracos em pergunta e exclamação. Agora a tela guarda a vírgula e o programa recebe a pontuação de quem fala; a frase comum, com ponto, vai neutra; e a escolha da tomada confere como cada frase termina. Medidas em [voz.md da R10](achados/rodada-10/voz.md). **R8, "Quase", com a K preferida em 16 das 17 falas** (no Edson c5, a J): **Vale a versão K, no Higgs Audio v3.** "Acredito que o K ficou bom." Falta: **timbre igual entre falas da mesma pessoa** (Edson, ligação do Vinícius) e a **Michelle mais calma e profissional**. Recusadas: Rafa r1 e Vinícius v2. Continuam valendo da R7: força nas frases de impacto ("Égua"), nas interrogações, nas exclamações e nos conectivos ("né", "hum"); vozes da Michelle e da Nathalia bem separadas; HAD e AUDIT ditas como palavra. Como chegou aqui: na R6 o Higgs (F) venceu em 9 das 11 falas, com o VoxCPM2 (C) na Michelle 03 e no Edson 10; na R7 venceu a referência viva da própria pessoa (H). Pedidos da R6: **menos pausa e menos lentidão** (Michelle e Nathalia), **frases ligadas**, sem parar a cada ponto final, e **mais entonação, como a da Bia** no "Égua". Metas que continuam: menos robótica, inflexão no diálogo, coerente com as interjeições atuais, aceitar instruções, qualidade perto do ElevenLabs. Fora: Qwen3-TTS, que puxa para Portugal. ElevenLabs é só referência: não há recursos lá. O projeto é pesquisa; o Higgs pede crédito visível e nova conferência da licença antes de qualquer venda. Amostras em `vozes/rodada-6/`, `rodada-7/` e `rodada-8/`; ver [voz.md](achados/rodada-6/voz.md), [a rodada 7](achados/rodada-7/voz.md) e [a rodada 8](achados/rodada-8/voz.md). |
 | V03 | A ligação inteira | aprovado, R4 | Incidente do Corporativo, com Kauã e Jorge. É uma das três primeiras. |
-| V04 | Ordem de gravação | decidido por mim a pedido dele, R4 | Entrevista na Saúde, entrevista da Bia e incidente. **Só depois dos textos fechados.** |
+| V04 | Ordem de gravação | decidido por mim a pedido dele, R4 | Entrevista na Saúde, entrevista da Bia e incidente. **Só depois dos textos fechados.** A gravação em português está aprovada desde 29/12. A tarefa foi interrompida em 30/12, sem pedido escrito dele. Religada em 31/12 pelo dono, com as três cenas, as apresentações e o mínimo de 3 falas por pessoa. |
 | V05 | Uma gravação matriz por pessoa e o jeito de recriar as vozes | aprovado, R9 ("eu gostei da direção, apenas documente para poder reproduzir") | Toda fala parte da matriz da pessoa, nunca de outra fala. O programa recusa a que destoa e guarda um recibo. **Vozes mais velhas para todos os que são mais velhos na história**, aprovado na R8. **Michelle: a segunda voz, de médica**, escolhida na R9. Vozes trocadas depois da R9: Renato, Danilo, Bento, Rafa, Robert e Davi, aprovadas na R10. **Joseph:** "Não gostei da voz do Joseph, o resto está ok". Das três opções da R11, **ele escolheu a terceira, rouca e impaciente** (29/12). **Só os outros têm voz:** a narração não tem. Ver [docs/vozes](../vozes/README.md), com o elenco, as gravações, as [fichas](../vozes/fichas.md) e o programa |
 
 ## História e texto
@@ -231,6 +231,29 @@ Não implementar sem perguntar.
 - Da R1, guardados: custo da semana do Otávio, negociar a exceção da RN-07, grampear falas (virou H06), ler em página única, item extra na mochila, dias até o semestre, "E se...?" vira caso, semana em episódios.
 - Da R4: Janelas acesas, sem marca em 29/12.
 - Da R5: "Da outra vez, você...", não marcada pelo dono na R5 nem em 29/12. J11 já compara com a melhor partida.
+
+## Trocado: não volta atrás
+
+O que já foi substituído. Se aparecer numa tela, numa captura ou numa cópia de teste, é versão antiga: diga onde está, não crie em cima. As páginas antigas continuam mostrando a proposta da época.
+
+| Antes | Vale hoje | Código |
+|---|---|---|
+| Carinhas nos emotes | Os 21 sinais sem rosto | P05 |
+| Conversa antiga do celular | Papo novo, com lista, citação e fotos | C02, C03 |
+| DejaVu no jogo inteiro | A (Atkinson) no jogo, Source Sans 3 nos aparelhos, DejaVu só no SGC | D14 |
+| Sombra oval embaixo do sapato | Silhueta da pessoa projetada pela luz | P02 |
+| Móvel grande na frente do personagem | Objetos pequenos e desfocados, só com a câmera andando | P03 |
+| Sons novos do GranaGo propostos na R12 | O de hoje, com tempo e volume certos; vibração C; confirmação A | P07 |
+| Terceira manga da blusa | A blusa | H01 |
+| Lição e placar no fim da semana | Uma imagem e uma pergunta | P10, P16 |
+| Vozes Qwen3, Chatterbox, VoxCPM2 e MOSS | Higgs Audio v3, direção K, emoção em toda frase com `!` ou `?` | V02 |
+| Primeira e segunda vozes do Joseph | A terceira, rouca e impaciente | V05 |
+| Vozes em inglês | Fora. O texto em inglês continua | E04 |
+| Jogo da rede pequeno, com instrução por cima | Arena com 80% da tela ou mais, uma instrução por vez | J18 |
+| Largo da ladeira visto pela vista A | Vista B, "A curva"; Samuel de tranças | J17 |
+| Nina de regata coral e short jeans | Camisa de andorinhas e short-saia | J19 |
+| Sérgio no time do campeonato | Conserta o placar antes, na Galeria | J19 |
+| Compatibilidade com saves da versão anterior | Dispensada; a versão nova começa do zero | — |
 
 ## Fora
 
