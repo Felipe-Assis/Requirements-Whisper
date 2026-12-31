@@ -17,7 +17,7 @@
  {"id": "ladeira_volta_2_71bec8fc", "quem": "samuel", "trechos": [["surprise", "Pô!"], ["confusion", "Eu te dei o gol e tu tá reclamando?"]], "telefone": false},
  {"id": "ladeira_volta_2_e1f52d72", "quem": "yasmin", "trechos": [["amusement", "É que daqui a pouco é tu que vai chutar, né?"]], "telefone": false},
  {"id": "ladeira_volta_2_c43d6dde", "quem": "samuel", "trechos": [["confusion", "E aí, valeu ou não valeu?"]], "telefone": false},
- {"id": "ladeira_volta_2_9c8cea9b", "quem": "yasmin", "trechos": [["determination", "Tá!"], ["amusement", "Mas tira esse pezão daí que eu vou treinar."], ["amusement", "[riso]"]], "telefone": false},
+ {"id": "ladeira_volta_2_9c8cea9b", "quem": "yasmin", "trechos": [["determination", "Tá!"], ["amusement", "Mas tira esse pezão daí que eu vou treinar! [riso]"]], "telefone": false},
  {"id": "ladeira_volta_2_9ab4a1b1", "quem": "samuel", "trechos": [["surprise", "Ih!"], ["helplessness", "Voltou pra dois!"], ["helplessness", "Pô!"], ["helplessness", "Eu já tinha gritado!"]], "telefone": false},
  {"id": "ladeira_volta_2_29ed0ab9", "quem": "samuel", "trechos": [["confusion", "Se eu fizer um Frescobol, quando a bola cair eu mando apagar tudo?"]], "telefone": false},
  {"id": "ladeira_volta_2_d8922dc6", "quem": "samuel", "trechos": [["relief", "[baixo] Ainda bem."], ["relief", "[baixo] Imagina perder tudo por causa de uma bolinha."]], "telefone": false},
@@ -71,6 +71,5 @@
  {"id": "ladeira_desafio_febfbb42", "quem": "yasmin", "trechos": [["amusement", "[riso] Faz de novo, Samuca!"]], "telefone": false},
  {"id": "ladeira_desafio_faa29c02", "quem": "samuel", "trechos": [["amusement", "[baixo] Então esse pedacinho de pão é meu."], ["amusement", "[baixo] Pru!"]], "telefone": false},
  {"id": "ladeira_desafio_c45f635c", "quem": "yasmin", "trechos": [["confusion", "Quer ser o pombo também?"], ["enthusiasm", "Eu faço o xô!"]], "telefone": false},
- {"id": "ladeira_desafio_a7efcd52", "quem": "samuel", "trechos": [["amusement", "[baixo] Pru."]], "telefone": false},
- {"id": "ladeira_desafio_868a270e", "quem": "samuel", "trechos": [["confusion", "Peraí!"], ["pride", "Da outra vez era [antes]!"], ["amusement", "Tu treinou escondido!"]], "telefone": false}
+ {"id": "ladeira_desafio_a7efcd52", "quem": "samuel", "trechos": [["amusement", "[baixo] Pru."]], "telefone": false}
 ]
