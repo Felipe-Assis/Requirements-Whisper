@@ -403,13 +403,15 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 2C | começou às 20h35, sobre `3ded2641`; Claude Opus 5.6 high, revisão do Astra | | | uma rota por vez, Startup primeiro; telas esperam a 2A; pedido em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) |
 | 2D | na main em `df8573a6` | `42e4ab73` | oito suítes na junção (`provas/2d/junta`), seis partidas inteiras | repetir `evo_produtos` com a 2A e a 2B; letra dos aparelhos (D14); 252 textos para traduzir |
 | 2E | sete aplicativos prontos em `7d42c67d`, em revisão | `c219b479` a `7d42c67d` | lint, `evo_aplicativos` 30, cinco suítes vizinhas | Astra; liga as cinco cenas que eram da 2C |
-| 2F | na main em `e7d325a2` | `ed1cfd03` | sete suítes na junção (`provas/2f-e/junta`); sinal fora da foto provado | aplicar `provas/2f-b/encaixe-2a.patch` depois da 2A; fotos com mais gente esperam o voto do dono |
+| 2F | na main em `e7d325a2` | `ed1cfd03` | sete suítes na junção (`provas/2f-e/junta`); sinal fora da foto provado | aplicar `provas/2f-b/encaixe-2a.patch` depois da 2A; fotos com mais gente e câmera na missão da Joice: votadas em 30/12, a fazer |
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | espera: 1C e 2D juntas; Astra revisa J05 e a cadeia J01 e C06 |
 | 3B | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3b.md) | | | espera: 1C junta |
 | 3C | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | espera: 1C junta |
 | 3D | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3d.md) | | | espera: 2F junta; J14 nas três rotas |
 | 3E | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3e.md) | | | espera: 2A e 2C juntas |
+| 3F | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3f.md) | | | abertura e cozinha (H16, H17); Opus faz, Astra revisa |
+| 3G | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3g.md) | | | mar, virada do mês e areia com a Joice (M10, M11, H18); Astra faz, Opus revisa |
 | 4A | em andamento, só amostras | | Na R9, 42 de 48 vozes “Combina”, cinco “Quase” e uma “Não combina” (Rafa); trocas da R10 aceitas; Joseph terceira voz e direção aprovadas em 29/12 | regravar as onze monótonas |
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
