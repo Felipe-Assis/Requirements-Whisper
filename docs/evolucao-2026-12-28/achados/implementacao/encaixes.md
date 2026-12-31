@@ -387,9 +387,13 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [x] **3E corrigida (`9e85970d`):** na junção desde 31/12, 18h (`05c5b449`), lint 0, 44 testes Python, 121.633 para 122.141 palavras. Otávio (semana 2) e Vinícius (semana 7) falam ao vivo quando o celular já tem três conversas na semana. Releitura do Astra aberta (`rev-3e-2`). As 135 falas (`ligacoes` 119, `papo` 16) só vão para a gravação depois dela.
 - **Lote 17 (31/12, 18h):** roda sobre a junção com fotos e ligações e leva o que faltava do lote 15, encerrado porque a base tinha ficado velha. Recibos dos lotes 15 e 16a em `EVO/provas`.
 - **Três releituras do Astra (31/12, 18h), todas "corrigir antes":** pareceres em `EVO/relatorios/rev-fotos-3.md`, `rev-hoje.md` e `rev-3e-2.md`.
-  - [ ] `evo/fotos`: orla, reentrada ao guardar, álbum cheio, apresentação da Joice, recusa no teste, Papo depois de voltar, falas e lugar da foto.
+  - [x] (na junção em `0d2f92eb`, 31/12, 19h; o lote 18 confere) `evo/fotos`: orla, reentrada ao guardar, álbum cheio, apresentação da Joice, recusa no teste, Papo depois de voltar, falas e lugar da foto.
   - [ ] `evo/3e`: ligação e print pela mochila (A), duas ligações no mesmo dia (B), foto do Rafa, hora da Sônia, Vinícius ao vivo.
   - [ ] `evo/relogio` (frente nova): itens 1 a 3 do `rev-hoje` e item C do `rev-3e-2`, com teste de dia e hora nas três rotas.
   - [x] Coordenação: emoção de dez falas (`3b71cf20`), crédito do Maya1 na loja, "parte das músicas" com IA, áudio da Vó no navegador (`5e686da4`, `evo_sobre` certo).
   - [ ] Antes de publicar: origem do despertador, dez músicas (resposta do dono), `config.version` 2.0.0.
 - **Vozes na fila (31/12, 18h):** `ligacoes-1..3` com 135 falas, depois de `refaz-3`.
+- **Costura (31/12, 18h16):** três frentes abertas, `evo/costura-cena` (Opus), `evo/costura-telas` e `evo/costura-historia` (Astra). Cada uma faz o mapa, aplica o que pode e deixa para depois os arquivos das frentes de correção. A revisão é do outro modelo.
+- **Lote 17 (31/12):** quatro partidas inteiras, percursos das ligações e das mensagens e mais 22 suítes certas. As quatro falhas eram testes que não conheciam a padaria, a frase nova do convite e a ligação da Sônia (`2e398581`).
+- [ ] Olhar de novo se voltar: `favor_com_a_camera` (orla, texto maior) seguiu uma vez pelo caminho sem câmera e não repetiu em 120 tentativas.
+- **Vozes (31/12, 19h):** 361 arquivos no jogo; dez falas refeitas em `refaz-4`, no fim da fila.

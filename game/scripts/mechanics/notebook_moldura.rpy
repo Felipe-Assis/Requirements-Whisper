@@ -12,7 +12,7 @@ screen notebook_moldura(titulo, cor="#1f4a52", sub="", fundo="#fbfaf6", voltar=N
     $ acao_voltar = voltar_acao or Return()
     key "game_menu" action acao_voltar
 
-    add Solid("#080b12b8")
+    add PAINEL_VEU
     add rw_placa("#0b1115") pos (134, 6) xysize (1652, 1062)
     fixed:
         pos (150, 22)
@@ -44,10 +44,11 @@ screen notebook_moldura(titulo, cor="#1f4a52", sub="", fundo="#fbfaf6", voltar=N
                 yalign 0.5
                 substitute False
                 id "notebook_relogio"
-            textbutton (voltar or _("Voltar")):
+            textbutton (voltar or _("Voltar (Esc)")):
                 style "empty"
-                background Solid("#ffffff2e")
-                hover_background Solid("#ffffff")
+                background pal_caixa("#00000045", "#ffffff90", 2)
+                hover_background pal_caixa("#ffffff", "#10181c", 3)
+                hover_foreground rw_marcas("#10181c", foco=True)
                 padding (18, 8)
                 text_font gui.notebook_font
                 text_size tam_barra

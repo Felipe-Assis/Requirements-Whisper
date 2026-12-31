@@ -304,6 +304,18 @@ testsuite evo_camera:
         pause until "A luz mudou."
         assert eval foto_papel() is not None
 
+    testcase escape_na_legenda_volta_ao_visor_sem_guardar:
+        keysym "K_c"
+        pause until screen "foto_visor"
+        keysym "K_RETURN"
+        pause until screen "foto_legenda"
+        type "Orla"
+        keysym "K_ESCAPE"
+        pause until screen "foto_visor"
+        assert eval not fotos_minhas.fotos
+        keysym "K_ESCAPE"
+        pause until "A luz mudou."
+
     testcase digitar_legenda:
         parameter mouse = [False, True]
         keysym "K_c"

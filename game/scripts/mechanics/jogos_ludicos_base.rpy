@@ -33,17 +33,16 @@ style jl_texto is text:
     color "#f4f0e2"
     size 26
 style jl_botao is nb_botao:
-    xpadding 10
     background Solid("#24504a")
-    hover_background Solid("#ffe2a0")
-    selected_background Solid("#1f6b4a")
-    selected_hover_background Solid("#ffe2a0")
+    hover_background pal_caixa("#ffe2a0", "#0b2522", 4)
+    selected_background pal_caixa("#1f6b4a", barra="#ffe2a0")
+    selected_hover_background pal_caixa("#ffe2a0", "#0b2522", 4, barra="#0b2522")
     insensitive_background Solid("#132f2b")
     padding (16, 12)
 style jl_botao_text is nb_botao_text:
     hover_color "#0b2522"
     selected_hover_color "#0b2522"
-    insensitive_color "#7f9a94"
+    insensitive_color "#aac0b9"
     xalign 0.5
     text_align 0.5
 style jl_principal is jl_botao:
@@ -51,7 +50,7 @@ style jl_principal is jl_botao:
     insensitive_background Solid("#132f2b")
 style jl_principal_text is jl_botao_text:
     color "#0b2522"
-    insensitive_color "#7f9a94"
+    insensitive_color "#aac0b9"
     bold True
 style jl_etiqueta is frame:
     background Solid("#0b2522e6")
@@ -132,23 +131,35 @@ screen jl_voz(fala, tam, largura, altura):
                     text jl_nome_de(quem) style "jl_texto" size (tam - 2) bold True color "#ffe2a0"
                 text dito style "jl_texto" size tam id "jl_fala" substitute False
 
-screen jl_fim_painel(titulo, linhas):
+screen jl_fim_painel(titulo, linhas, imagem=None, alto=False, borda=None, prefixo="jl"):
+    key "game_menu" action Return("continuar")
     # Fim inconfundível: o jogo escurece e só resta um botão.
     $ t = 34 if texto_maior_ativo() else 29
-    add Solid("#06100ec8")
+    # alto: painel no topo e véu leve, quando o que mudou está na parte de baixo da cena.
+    add Solid("#06100e40" if alto else "#06100ec8")
     frame:
         style "jl_painel"
-        align (0.5, 0.5)
-        xsize 1180
-        padding (56, 44)
+        align (0.5, 0.07 if alto else 0.5)
+        xsize 1240
+        padding (56, 34)
         vbox:
-            spacing 22
-            text titulo style "jl_texto" size 52 bold True color "#ffe2a0" id "jl_fim_titulo"
+            spacing 16
+            text titulo style "jl_texto" size 50 bold True color "#ffe2a0" id (prefixo + "_fim_titulo")
+            if imagem:
+                frame:
+                    id "jc_fim_borda"
+                    background borda
+                    padding (10, 10)
+                    xalign 0.5
+                    frame:
+                        background Solid("#fbf7ee")
+                        padding (12, 12)
+                        add imagem
             for linha in linhas:
                 text linha style "jl_texto" size t substitute False
             textbutton _("Voltar à história"):
                 style "jl_principal"
                 text_size t
-                id "jl_continuar"
+                id (prefixo + "_continuar")
                 default_focus True
                 action Return("continuar")

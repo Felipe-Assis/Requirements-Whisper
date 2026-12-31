@@ -217,18 +217,19 @@ screen mj_abertura(jogo, tam):
             spacing 18
             textbutton __("Começar"):
                 id "mj_comecar"
-                style "co_porta_botao"
+                style "jl_principal"
                 text_size tam
                 default_focus 10
                 action Function(ui_manter_tela, mj_comecar, jogo)
             textbutton __(MJ[jogo]["sair"]):
                 id "mj_pular"
-                style "co_porta_botao"
+                style "jl_botao"
                 text_size tam
                 action Return("equipe")
         text __("A lista ao lado do jogo mostra o que falta e se marca sozinha. Não tem tempo contando. Se preferir não jogar, a história segue do mesmo jeito.") style "co_porta_texto" size (tam - 4) color "#c3d3cc"
 
 screen mj_final(jogo, tam):
+    key "game_menu" action Return("fim")
     $ r = mj_s(jogo)["resumo"]
     vbox:
         pos (110, 60)
@@ -264,14 +265,14 @@ screen mj_final(jogo, tam):
         null height 10
         hbox:
             spacing 18
-            textbutton __("Seguir a história"):
+            textbutton __("Voltar à história"):
                 id "mj_seguir"
-                style "co_porta_botao"
+                style "jl_principal"
                 text_size tam
                 default_focus 10
                 action Return("fim")
             textbutton (__("Fazer outro cartaz") if jogo == "cartaz" else __("Jogar de novo")):
                 id "mj_denovo"
-                style "co_porta_botao"
+                style "jl_botao"
                 text_size tam
                 action Function(ui_manter_tela, mj_recomecar, jogo)

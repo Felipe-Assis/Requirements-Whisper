@@ -197,8 +197,8 @@ transform autosave_feedback_entrada:
 
 screen autosave_feedback():
     zorder 180
-    # A partida já foi salva. Só o aviso, com o tempo dele, espera a chegada ao lugar terminar.
-    if not renpy.get_screen("lugar_titulo") and not renpy.get_screen("ladeira_camera"):
+    # O jogo já foi salvo. A mensagem espera junto dos outros avisos, sem cobrir a leitura.
+    if not renpy.get_screen("ladeira_camera") and not hud_avisos_esperam():
         timer 1.8 action Hide("autosave_feedback")
 
         if not main_menu and not _menu:
@@ -207,7 +207,7 @@ screen autosave_feedback():
             # Acima da caixa de fala quando há diálogo, ou da barra de atalhos.
             $ margem = altura_caixa_fala(maior) + 56 if renpy.get_screen("say") else 56
             # No mapa, a conquista e os outros avisos usam este mesmo canto: o salvamento fica por cima deles.
-            if renpy.get_screen("im_mapa") and renpy.get_screen("hud_avisos") and not hud_avisos_esperam():
+            if renpy.get_screen("im_mapa") and renpy.get_screen("hud_avisos"):
                 $ margem = max(margem, config.screen_height - HUD_MAPA_SLOT[1] + 12)
             frame:
                 id "autosave_feedback_caixa"

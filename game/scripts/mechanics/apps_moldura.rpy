@@ -43,9 +43,6 @@ init python:
         menor = min(w, h)
         return app_redondo(Transform(arquivo, crop=((w - menor) // 2, 0, menor, menor), xysize=(lado, lado)), lado)
 
-# A letra de dentro do celular e do notebook. Para trocar, basta esta linha.
-define gui.aparelho_text_font = gui.interface_text_font
-
 style app_t is _text:
     font gui.aparelho_text_font
     size 25
@@ -112,6 +109,9 @@ screen app_botao(rot, acao, nome, fundo="#ffffff", letra="#101820", foco="#ffd45
         yminimum h
         background Solid(fundo)
         hover_background app_fundo(foco)
+        if sel:
+            foreground app_barra(letra)
+            hover_foreground app_barra(foco_letra)
         sensitive ativo
         action acao
         default_focus (50 if primeiro else 0)
