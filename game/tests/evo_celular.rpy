@@ -104,7 +104,6 @@ init python:
                     if p.get("lugar") and not bg.startswith("empresa_exterior") and mapa_lugar_do_cenario(bg) != p["lugar"]:
                         erros.append((rota, p["id"], bg, p["lugar"], mapa_lugar_do_cenario(bg)))
         store.chosen_job = rota_antes
-        renpy.log("SALAS " + repr(erros))
         return erros
 
     def rw_cel_anotar_cliques():
@@ -737,8 +736,9 @@ testsuite evo_celular:
     testcase mapa_reconhece_os_cenarios:
         $ rw_celular_preparar("startup", 1)
         # Cada sala do mapa, em cada rota, leva ao próprio lugar. Rua e ônibus não dizem onde a pessoa está.
-        $ rw_cel_erros = rw_cel_salas_fora()
-        assert eval (rw_cel_erros == [])
+        python hide:
+            erros = rw_cel_salas_fora()
+            assert not erros, erros
         assert eval (not any(mapa_lugar_do_cenario(c) for c in ("transito_noite", "ponto_noite", "onibus_tarde", "creditos", "")))
 
     testcase favores_sempre_tem_destino:
