@@ -16,7 +16,7 @@ Fontes, conferidas em 29/12/2026: [PROMPTING.md](https://huggingface.co/bosonai/
 8. **Interjeição fica sozinha, com `!`.** “Égua, eu achei…” vira “Égua! Eu achei que tinha perdido dinheiro!”. Vale para ih, ué, pô, oi, aí e parecidas quando são reação.
 9. **Exclamação e interrogação a mais, para dar ênfase.** Se a pessoa reage, reclama, brinca ou comemora, a frase enviada termina em `!`, mesmo que a tela tenha ponto. Na dúvida que cobra resposta, `?`. Não ponha em toda frase: o ponto final é o que faz a exclamação aparecer.
 10. **Vírgula só onde a pessoa pararia para respirar.** Termo curto entre vírgulas sai sem elas. Pausa de cena é `[pausa]`, não vírgula nem reticências.
-11. **Exclamar não é gritar.** `shouting` só em frase de até três palavras. Vergonha, segredo e cansaço levam `[baixo]`.
+11. **Exclamar não é gritar.** `shouting` só em frase de até três palavras. No máximo uma vez por fala: com dois gritos seguidos, a voz do Vinícius subiu de cerca de 150 Hz para mais de 220 e nenhuma das seis tomadas serviu. Vergonha, segredo e cansaço levam `[baixo]`.
 12. **Voz abafada não passa.** Compare os agudos com os da gravação de referência antes de escolher.
 13. **Ouvir antes do volume.** Cena nova ou regra nova: primeiro uma cena curta para o dono, ao lado da última versão que ele aprovou.
 
@@ -84,3 +84,14 @@ Na tela: “Eu avisei! Mas foi uma queda linda.”
 ```json
 "trechos": [["amusement", "Eu avisei!"], ["amusement", "[riso] Mas foi uma queda linda."]]
 ```
+
+## Outro gerador: Maya1 (teste de 31/12/2026)
+
+O dono perguntou se o Maya1 ajudaria, para uma versão 3 do jogo. Teste local: revisão `b1b9b38ca9decbfcfd6c98ea93dd502bfd0f9572`, licença Apache-2.0, 6,6 GB, voz por descrição escrita em inglês, cinco falas da entrevista da Bia com três tomadas cada.
+
+- Tem emoção e aceita marcas como suspiro e riso no meio da frase.
+- Fala português com sotaque de inglês e troca palavras. Na transcrição automática, nenhuma das 15 tomadas bateu com o texto; a melhor ficou em 90%, e a "Égua!" não passou de 62%.
+- É mais lento e deixa pausas maiores: a mesma fala leva cerca do dobro do tempo.
+- A voz vem da descrição, sem gravação de referência no teste, então não repete as vozes já aprovadas.
+
+**Decisão:** o Higgs fica nesta versão. Vale repetir o teste se sair um modelo treinado em português. Comparação para ouvir: `docs/evolucao-2026-12-28/maya1.html`.

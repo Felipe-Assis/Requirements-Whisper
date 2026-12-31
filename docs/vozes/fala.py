@@ -1,7 +1,7 @@
 """Prepara o texto da tela para o Higgs: pontuação de fala e tags de direção.
 
 As palavras não mudam e o texto da tela fica como está. As regras das tags vêm do guia oficial;
-ver diretrizes-higgs.md antes de mexer aqui.
+ver diretrizes-higgs.md antes de mexer aqui. As exclamações e interrogações a mais ficam no lote.
 """
 
 import re
@@ -15,6 +15,7 @@ FECHA = {"né", "viu", "tá", "hein", "hã", "não", "claro", "ué", "cara", "ge
 LIGA = r"(?:e|mas|só que|porque|aí|então|senão|agora)"
 CURTO = 2
 FOLEGO = 14  # palavras que cabem numa frase dita de uma vez
+GRITO = 3    # exclamação mais comprida que isso não leva "shouting"
 
 # Catálogo oficial de emoções. Qualquer outra palavra piora o áudio ou é lida em voz alta.
 EMOCOES = {"affection", "amusement", "anger", "arousal", "awe", "bitterness", "confusion", "contemplation",
@@ -60,14 +61,16 @@ def sinal(frase):
 
 def dirige(trechos, tags):
     """Uma entrada por frase, com o grupo de tags no começo dela. A tag vale só para a própria frase."""
-    saida = []
+    saida, gritou = [], False
     for emocao, texto in trechos:
         baixo, texto = "[baixo]" in texto, texto.replace("[baixo]", "").strip()
         # Um trecho pode acabar no meio da frase da tela; para a voz, ele fecha a ideia.
         for frase in frases(para_voz(re.sub(r"[,;:]\s*$", ".", texto))):
             tipo = sinal(frase)
-            if baixo and tipo == "!":
-                tipo = "i"                     # exclamação íntima: tem emoção, mas não projeta a voz
+            # Exclamação íntima: tem emoção, mas não projeta a voz. Dois gritos na mesma fala levam a voz ao falsete.
+            if tipo == "!" and (baixo or gritou or len(sem_marcas(frase).split()) > GRITO):
+                tipo = "i"
+            gritou = gritou or tipo == "!"
             grupo = "" if emocao == NEUTRA else tags[tipo].format(emocao=emocao)
             # A pausa vem antes do grupo; o som do riso e do suspiro, depois dele.
             antes = "<|prosody:pause|> " if frase.startswith("[pausa]") else ""
