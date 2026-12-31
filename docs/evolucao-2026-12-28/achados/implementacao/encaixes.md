@@ -338,3 +338,6 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [x] **Luz da Startup e café da Joice:** na junção desde 31/12, 14h33 (`db4e55a1`). Falta a arte de dia da sala de arquivo e da coxia, e as quatro imagens da Joice no café sem gotas no vidro; em produção na mesma frente.
 - [x] **Referências de voz:** as 50 animadas estão no elenco (`aa696dd1`). As crianças ficam com a voz B e a C aprovadas.
 - [ ] **Lote 13:** `evo_notebook_rotas` achou o fim de semana da semana 4 da Startup sem lembrete no caderno, corrigido em `a3924fac`. `jogos_conversas` corrigida em `0b73dca5`. `retornos_continuidade` falhou num caso por limite de 5 s; repetindo sozinha.
+- [ ] **Saúde completa (`1e601d4e`):** na junção desde 31/12, 14h45 (`cbaed6dc`). Emily foi de 200 para 157 falas (28% para 21%) e o total subiu de 724 para 731. Revisão do Astra em andamento sobre as nove perguntas e as falas divididas. Depois dela, gravar `entrevista-doutoras-espera` (15 falas).
+- [ ] **Bilhete da mesa:** há uma tela por rota; juntar numa só depois das três rotas na `main`, se não mudar o que aparece.
+- [ ] **Branch `evo/3b-vozes`** (`0d92ffed`): obsoleta, substituída pela divisão nova; apagar na limpeza final.
