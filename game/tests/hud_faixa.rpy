@@ -336,11 +336,11 @@ testsuite hud_faixa_colisoes:
         assert eval len(hud_visiveis()) == 1
         screenshot rw_insp.cap("hud_mapa_avisos", maior)
 
-    # No mapa, a conquista e o "Jogo salvo" que ela provoca caíam no mesmo canto.
+    # No mapa, a conquista e o "Jogo salvo" que ela provoca caíam no mesmo canto. O mapa só abre sem fala.
     testcase jogo_salvo_nao_cobre_a_conquista:
         parameter maior = [False, True]
-        parameter fala = [False, True]
-        parameter no_mapa = [True, False]
+        parameter caso = [(True, False), (False, True), (False, False)]
+        $ no_mapa, fala = caso
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         if eval no_mapa:
@@ -352,8 +352,6 @@ testsuite hud_faixa_colisoes:
             run Jump("rw_hud_cena")
             pause until "Primeira fala"
         $ hud_avisos_limpar()
-        if eval fala and no_mapa:
-            run Show("say", who=None, what="Uma fala por cima do mapa.")
         if eval not fala and not no_mapa:
             run Hide("say")
         run Function(hud_avisar, {"tipo": "conquista", "titulo": "Marco", "nome": "Metade do caminho à vista", "cor": "#6b5a86", "icone": None})
