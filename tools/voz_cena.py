@@ -21,6 +21,7 @@ else:
 RAIZ = Path(__file__).resolve().parents[1]
 SAIDA = RAIZ / "game/data/voz_cena.json"
 LOTES = RAIZ / "docs/vozes/lotes"
+AGENDA = "logic/agenda_semanal.rpy"
 QUEM_FALA = RAIZ / "docs/vozes/quem-fala.md"
 MARCO = "<!-- Daqui para baixo quem escreve é tools/voz_cena.py. -->\n"
 NOMES = dict(re.findall(r'^define (NOME_\w+) = _\("([^"]+)"\)', "\n".join(
@@ -42,6 +43,27 @@ def neusa(texto):
             yield Trecho(n, (label,), m[1], m[2], linha.index(m[2]), m[3] or f"{label}_{digest}", bool(m[3]))
 
 
+def agenda():
+    """A fala de quem orienta em "Onde eu parei". A chave sai do texto, e o tocador faz a mesma conta."""
+    orienta = {"saude": "developer_requirements", "startup": "st_mentora", "corporativo": "co_mentora"}
+    quem, dentro = "", False
+    for n, linha in enumerate((RAIZ / "game" / AGENDA).read_text("utf-8").splitlines(), 1):
+        if m := re.match(r"    AGENDA_FALAS_(\w+) = \{", linha):
+            dentro = m[1] in ("SEMANA", "FATO")
+        if m := re.match(r'\s+"(\w+)": [{(]', linha):
+            quem = orienta.get(m[1], "")
+        if dentro and (m := re.search(r'_\("([^"]+)"\)', linha)):
+            yield Trecho(n, (), quem, m[1], m.start(1), "semana_" + md5(m[1].encode()).hexdigest()[:8], False)
+
+
+def papo():
+    """As mensagens de áudio do celular: o roteiro já diz o arquivo, então não entram no voz_cena.json."""
+    return {m[4]: (p.relative_to(RAIZ / "game").as_posix(), Trecho(n, (), m[1], m[2], m.start(2), m[4], False))
+            for p in sorted((RAIZ / "game/story").rglob("*.rpy"))
+            for n, linha in enumerate(p.read_text("utf-8").splitlines(), 1)
+            if (m := re.search(r'conversa_entregar\(.*"(\w+)", __\("([^"]+)"\).* audio="audio/voz/(\w+)/(papo_\w+)\.ogg"', linha))}
+
+
 def roteiro():
     """Identificador de tradução -> fala, com o arquivo de onde ela veio."""
     falas = {}
@@ -51,7 +73,7 @@ def roteiro():
             texto = caminho.read_text("utf-8")
             falas |= {t.id: (caminho.relative_to(RAIZ / "game").as_posix(), t)
                       for t in (*ler_roteiro(texto), *neusa(texto)) if t.id}
-    return falas
+    return falas | {t.id: (AGENDA, t) for t in agenda()}
 
 
 def tela(texto):
@@ -70,13 +92,13 @@ def lotes():
 
 
 def grupo(lote):
-    return lote.split("-")[0] if lote.startswith(("apresentacao", "presenca")) else "cena"
+    return lote.split("-")[0] if lote.startswith(("apresentacao", "presenca", "retomada")) else "cena"
 
 
 def monta():
     falas, saida = roteiro(), {}
     for lote, itens in lotes().items():
-        for item in itens:
+        for item in itens if lote != "papo" else ():
             if item["id"] not in falas:
                 if lote.endswith("-espera"):
                     continue
@@ -97,7 +119,7 @@ def rota(arquivo):
 def quem_fala():
     """A tabela por pessoa. O texto de cima, até o marco, é escrito à mão."""
     fichas = json.loads((RAIZ / "docs/vozes/fichas.json").read_text("utf-8"))["fichas"]
-    falas, onde, espera = roteiro(), {}, Counter()
+    falas, onde, espera = roteiro() | papo(), {}, Counter()
     for itens in lotes().values():
         for item in itens:
             onde.setdefault(item["quem"], Counter())

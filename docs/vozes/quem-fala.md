@@ -8,6 +8,7 @@ As falas do jogo que têm voz. O texto vem do roteiro e a direção de cada uma 
 |---|---|
 | `entrevista-bia`, `entrevista-doutoras`, `ligacao-incidente` | As três cenas importantes, inteiras, com todas as escolhas |
 | `apresentacao-*` | A chegada em cada rota e a primeira vez de cada pessoa principal |
+| `retomada` e `papo` | "Onde eu parei" e os áudios do celular, explicados abaixo |
 | `presenca-*` | A fala que abre ou fecha a presença dos outros, na cidade, no trabalho e nos favores |
 
 Um lote com `-espera` no nome traz falas que ainda estão em outra branch. Cada uma entra sozinha no jogo quando a branch for juntada e o programa rodar de novo. Se o texto mudar antes disso, o teste da cena inteira acusa.
@@ -29,16 +30,15 @@ A pergunta que aparece junto das opções de um menu também toca voz. É o caso
 
 Na escuta, vale atenção às falas de uma palavra: "Um.", do Rafa, e "Ainda.", da Rayane.
 
-## Quatro ideias para a voz
+## Voz fora das cenas
 
-Nenhuma precisa de personagem ou cena nova. São propostas: a coordenação escolhe.
+A coordenação escolheu três ideias em 31/12. Nenhuma pede personagem ou cena nova.
 
-1. **O áudio da Vó fica no celular.** Na abertura, chega a mensagem de voz dela sobre a gaveta. Depois, dá para ouvir de novo na conversa com ela no Papo, com a transcrição, e o mesmo vale para o áudio do mamoeiro na semana 2 (H04). O balão com "Ouvir" e transcrição já existe em `chat_screen.rpy`. *Custo:* nenhuma gravação além das ligações da 3E, uma chamada de `conversa_entregar(..., audio=...)` por áudio e o contato da Vó no Papo, que a 3E precisa confirmar.
-2. **"Onde eu parei" com a voz de quem orienta a rota.** Quem volta depois de três dias lê uma fala da Emily, da Tainá ou da Valéria, em `retomada_resumo.rpy`. Ela passaria a ser ouvida. *Custo:* até 33 falas curtas, já escritas em `agenda_semanal.rpy`, e uma chave própria no tocador, porque esses textos não têm identificador de fala. A mesma gravação serviria à agenda da semana.
-3. **Um áudio curto por rota no Papo.** Três mensagens que já chegam escritas viram balão de áudio, com o texto como transcrição. Sugestão: Davi com as quarenta fotos da festa, Mateus com a foto do susto e Jorge com o olho aberto. *Custo:* três gravações, o texto sem abreviação de escrita, como "pq" e "kkk", e trocar o canal do botão "Ouvir" de `sound` para `voice`, para obedecer ao volume da voz.
-4. **Alguém cumprimenta quando você volta a um lugar conhecido.** Na segunda chegada, ainda na fachada de `cenario_chegada`, a pessoa que você já conheceu ali diz uma frase curta. *Custo:* cerca de oito frases novas, com legenda e tradução, e um ponto de entrada em `cenarios_novos.rpy`. É a mais cara, porque pede texto novo.
+1. **O áudio da Vó fica no celular.** Quem faz é a `evo/3e`, junto da ligação para casa (H04).
+2. **"Onde eu parei" com a voz de quem orienta a rota.** Lote `retomada`, com as 25 falas da Emily, da Tainá e da Valéria que estão em `agenda_semanal.rpy`. Esses textos não têm identificador de fala. A chave é `semana_` mais os oito primeiros caracteres do md5 do texto em português. Se o texto mudar, a chave some e a fala volta a ser só escrita. Quem liga na tela é a `evo/vozes-tocador`.
+3. **Um áudio por rota no Papo.** Lote `papo`: Mateus na Saúde, Davi na Startup e Jorge no Corporativo, todos no grupo, depois da festa da semana 4. O caminho do arquivo está no `audio=` de `conversa_entregar`, por isso eles não entram no `voz_cena.json`. O botão "Ouvir" toca mesmo com "Voz das cenas" desligada, no volume da voz. Sem o arquivo, ou com o jogo em inglês, o balão mostra só o texto.
 
-Minha ordem seria 1, 2, 3 e 4. As duas primeiras usam texto que já existe e dão presença a quem o jogador já conhece.
+Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada de `cenario_chegada`, quem você já conheceu ali diz uma frase curta. Ela pede cerca de oito frases novas, com legenda e tradução.
 
 ## Por pessoa
 
@@ -57,14 +57,14 @@ Minha ordem seria 1, 2, 3 e 4. As duas primeiras usam texto que já existe e dã
 | César (`developer_test`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act2_levantamento/scene_8_cafe_informal.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
 | Daiana (`developer_quality`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act1_descoberta/scene_3_reuniao_inicial.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
 | Danilo Moura (`copa_danilo`) | 7 |  | Todas | `favores/16_campeonato.rpy` 6, `intermissoes/convivencia.rpy` 1 |
-| Davi (`st_mobile`) | 7 |  | Startup | `rota_startup/st_01_chegada.rpy` 3, `rota_startup/st_02_reuniao_ciclo.rpy` 1, `rota_startup/st_07_social.rpy` 2, `rota_startup/st_14_comemoracao.rpy` 1 |
+| Davi (`st_mobile`) | 8 |  | Startup | `rota_startup/st_01_chegada.rpy` 3, `rota_startup/st_02_reuniao_ciclo.rpy` 1, `rota_startup/st_07_social.rpy` 2, `rota_startup/st_14_comemoracao.rpy` 2 |
 | Dona Célia (`saude_npc_celia`) | 10 |  | Saúde, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 6, `intermissoes/saude/retornos_pessoas.rpy` 2 |
 | Dona Nair (`favor_nair`) | 7 |  | Todas | `favores/04_feira.rpy` 6, `intermissoes/convivencia.rpy` 1 |
 | Dora (`favor_dora`) | 6 |  | Todas | `favores/07_varal.rpy` 4, `intermissoes/convivencia.rpy` 2 |
 | Dra. Michelle (`doutora_1`) | 16 |  | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 16 |
 | Dra. Nathalia (`doutora_2`) | 22 |  | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 18, `intermissoes/saude/mentoria_encontros.rpy` 4 |
 | Edson (`co_solicitante`) | 7 |  | Corporativo, Todas | `interiores/ladeira.rpy` 1, `rota_corporativo/co_05_entrevista.rpy` 3, `rota_corporativo/co_16b_incidente.rpy` 3 |
-| Emily (`developer_requirements`) | 22 | 15 | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 13, `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 6, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 1 |
+| Emily (`developer_requirements`) | 30 | 15 | Saúde, Todas | `logic/agenda_semanal.rpy` 8, `act1_descoberta/scene_2_escritorio.rpy` 13, `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 6, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 1 |
 | Guto (`favor_guto`) | 6 |  | Todas | `favores/05_jantar.rpy` 3, `intermissoes/convivencia.rpy` 3 |
 | Heitor (`developer_project`) | 4 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act4_arquitetura/scene_14_discussao_arquitetura.rpy` 1, `intermissoes/saude/s02.rpy` 2 |
 | Helena Duarte (`favor_helena`) | 11 |  | Todas | `favores/01_mostra.rpy` 6, `favores/02_prova.rpy` 3, `intermissoes/convivencia.rpy` 2 |
@@ -72,13 +72,13 @@ Minha ordem seria 1, 2, 3 e 4. As duas primeiras usam texto que já existe e dã
 | Ingrid (`co_qualidade`) | 6 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 2, `rota_corporativo/co_14_comemoracao.rpy` 1, `rota_corporativo/co_16b_incidente.rpy` 3 |
 | Joana (`st_npc_joana`) | 6 |  | Startup, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/startup/mentoria.rpy` 4 |
 | Joice (`joice`) | 9 |  | Todas | `favores/03_concurso_joice.rpy` 6, `joice.rpy` 3 |
-| Jorge (`co_legado`) | 18 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 3, `rota_corporativo/co_02_ciclo_legado.rpy` 3, `rota_corporativo/co_14_comemoracao.rpy` 3, `rota_corporativo/co_16b_incidente.rpy` 9 |
+| Jorge (`co_legado`) | 19 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 3, `rota_corporativo/co_02_ciclo_legado.rpy` 3, `rota_corporativo/co_14_comemoracao.rpy` 4, `rota_corporativo/co_16b_incidente.rpy` 9 |
 | Joseph (`developer_coding`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act2_levantamento/scene_8_cafe_informal.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
 | Kauã (`co_dev`) | 33 | 1 | Corporativo | `rota_corporativo/co_01_chegada.rpy` 2, `rota_corporativo/co_02_ciclo_legado.rpy` 2, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 27 |
 | Lia (`favor_lia`) | 7 |  | Todas | `favores/05_jantar.rpy` 5, `intermissoes/convivencia.rpy` 2 |
 | Lorena (`st_qualidade`) | 11 |  | Startup | `intermissoes/startup/mentoria.rpy` 5, `rota_startup/st_01_chegada.rpy` 2, `rota_startup/st_07_social.rpy` 2, `rota_startup/st_14_comemoracao.rpy` 2 |
 | Lucas (`developer_ai`) | 4 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act2_levantamento/scene_8_cafe_informal.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2 |
-| Mateus (`developer_security`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2 |
+| Mateus (`developer_security`) | 4 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 3 |
 | Nara (`favor_nara`) | 6 |  | Todas | `favores/10_portfolio.rpy` 4, `intermissoes/convivencia.rpy` 2 |
 | Neusa (`neusa`) | 5 |  | Corporativo | `intermissoes/corporativo/s07.rpy` 5 |
 | Nina (`favor_nina`) | 7 |  | Todas | `favores/03_concurso_joice.rpy` 4, `intermissoes/convivencia.rpy` 3 |
@@ -93,9 +93,9 @@ Minha ordem seria 1, 2, 3 e 4. As duas primeiras usam texto que já existe e dã
 | Seu Ivo (`saude_npc_ivo`) | 7 |  | Saúde, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 3, `intermissoes/saude/retornos_pessoas.rpy` 2 |
 | Sérgio (`favor_sergio`) | 7 |  | Todas | `favores/11_catalogo.rpy` 6, `intermissoes/convivencia.rpy` 1 |
 | Sônia (`saude_npc_recepcao`) | 10 |  | Saúde, Todas | `encontros_semana7.rpy` 2, `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 2, `intermissoes/saude/s02.rpy` 4 |
-| Tainá (`st_mentora`) | 24 |  | Startup | `rota_startup/st_01_chegada.rpy` 6, `rota_startup/st_02_reuniao_ciclo.rpy` 1, `rota_startup/st_05_entrevista.rpy` 16, `rota_startup/st_14_comemoracao.rpy` 1 |
+| Tainá (`st_mentora`) | 33 |  | Startup, Todas | `logic/agenda_semanal.rpy` 9, `rota_startup/st_01_chegada.rpy` 6, `rota_startup/st_02_reuniao_ciclo.rpy` 1, `rota_startup/st_05_entrevista.rpy` 16, `rota_startup/st_14_comemoracao.rpy` 1 |
 | Tomás Azevedo (`copa_tomas`) | 7 |  | Todas | `favores/16_campeonato.rpy` 5, `intermissoes/convivencia.rpy` 2 |
-| Valéria (`co_mentora`) | 9 |  | Corporativo | `rota_corporativo/co_01_chegada.rpy` 5, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 2 |
+| Valéria (`co_mentora`) | 17 |  | Corporativo, Todas | `logic/agenda_semanal.rpy` 8, `rota_corporativo/co_01_chegada.rpy` 5, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 2 |
 | Vinícius (`st_ceo`) | 18 |  | Startup | `rota_startup/st_02_reuniao_ciclo.rpy` 4, `rota_startup/st_05_entrevista.rpy` 10, `rota_startup/st_14_comemoracao.rpy` 4 |
 | Vó (`vo`) | 1 |  | Todas | `act1_descoberta/scene_1_quarto.rpy` 1 |
 | Yasmin (`yasmin`) | 11 |  | Todas | `favores/23_robo.rpy` 11 |

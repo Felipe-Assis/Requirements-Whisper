@@ -38,6 +38,7 @@ class VozCenaTests(unittest.TestCase):
         cls.falas = voz_cena.roteiro()
         cls.cena = json.loads(voz_cena.SAIDA.read_text("utf-8"))
         cls.lotes = voz_cena.lotes()
+        cls.papo = voz_cena.papo()
         cls.elenco = json.loads((VOZES / "elenco.json").read_text("utf-8"))["vozes"]
 
     def test_identificador_existe_e_o_texto_e_o_da_tela(self):
@@ -48,7 +49,7 @@ class VozCenaTests(unittest.TestCase):
                 quem = voz_cena.pessoa(fala.locutor)
                 self.assertEqual(voz, {"quem": quem, "texto": voz_cena.tela(fala.texto),
                                        "arquivo": f"audio/voz/{quem}/{ident}.ogg", "grupo": voz["grupo"]})
-                self.assertIn(voz["grupo"], ("cena", "apresentacao", "presenca"))
+                self.assertIn(voz["grupo"], ("cena", "apresentacao", "presenca", "retomada"))
 
     def test_arquivo_do_jogo_vem_dos_lotes(self):
         self.assertEqual(voz_cena.SAIDA.read_text("utf-8"), voz_cena.monta(), "rode tools/voz_cena.py")
@@ -76,14 +77,24 @@ class VozCenaTests(unittest.TestCase):
     def test_a_voz_diz_as_palavras_da_tela(self):
         for itens in self.lotes.values():
             for item in itens:
-                if item["id"] not in self.cena:
+                if item["id"] not in self.cena and item["id"] not in self.papo:
                     continue
-                na_tela = palavras(limpa(self.cena[item["id"]]["texto"]))
+                na_tela = palavras(limpa(self.cena[item["id"]]["texto"] if item["id"] in self.cena
+                                         else self.papo[item["id"]][1].texto))
                 na_voz = palavras(" ".join(t for _, t in item["trechos"]))
                 a, b = ([p.lower() for p in x] for x in (na_tela, na_voz))
                 for tipo, i, j, *_ in SequenceMatcher(None, a, b, False).get_opcodes():
                     self.assertTrue(tipo == "equal" or any(POR_EXTENSO.fullmatch(p) for p in na_tela[i:j]),
                                     (item["id"], na_tela[i:j]))
+
+    def test_audio_do_papo_tem_pedido_e_caminho_da_pessoa(self):
+        self.assertEqual({i["id"]: i["quem"] for i in self.lotes["papo"]}, {k: t.locutor for k, (_, t) in self.papo.items()})
+        for ident, (arquivo, fala) in self.papo.items():
+            linha = (voz_cena.RAIZ / "game" / arquivo).read_text("utf-8").splitlines()[fala.linha - 1]
+            self.assertIn(f'audio="audio/voz/{fala.locutor}/{ident}.ogg"', linha)
+
+    def test_onde_eu_parei_tem_voz_em_toda_semana(self):
+        self.assertEqual({i["id"] for i in self.lotes["retomada"]}, {t.id for t in voz_cena.agenda()})
 
     def test_cada_pessoa_fala_pelo_menos_tres_vezes(self):
         vezes = Counter(v["quem"] for v in self.cena.values())

@@ -72,7 +72,7 @@ init python:
     def chat_balao_meu():
         return {"startup": "#e6dcfb", "saude": "#d9e6fd", "corporativo": "#eedfe9"}.get(cel_rota(), "#dfe6ee")
 
-# Foto: caminho da imagem, ou a foto da câmera do jogo (logic/fotos.rpy). Áudio: caminho do arquivo; o texto da mensagem é a transcrição.
+# Foto: caminho da imagem, ou a foto da câmera do jogo (logic/fotos.rpy). Áudio: caminho do arquivo; o texto da mensagem é a transcrição. Voz só há em português.
 screen chat_balao(mensagem, indice, mensagens, tam):
     $ meu = mensagem["autor"] == "user"
     $ grupo = chat_contato_ativo in CEL_GRUPOS
@@ -108,11 +108,11 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                     add foto_imagem(mensagem["foto"], 420, 260) alt mensagem["texto"]
                 elif mensagem["foto"] and renpy.loadable(mensagem["foto"]):
                     add Transform(mensagem["foto"], xysize=(420, 260), fit="cover") alt mensagem["texto"]
-                if mensagem["audio"] and renpy.loadable(mensagem["audio"]):
+                if mensagem["audio"] and _preferences.language is None and renpy.loadable(mensagem["audio"]):
                     textbutton _("Ouvir"):
                         style "cel_folha_botao"
                         id ("chat_audio_" + str(indice))
-                        action Play("sound", mensagem["audio"])
+                        action Play("voice", mensagem["audio"])
                 texto_destaque chat_valor_junto(chat_texto_literal(mensagem["texto"])) fundo fundo style "cel_escuro" size tam substitute False id ("chat_mensagem_" + str(indice))
                 if chat_quando(mensagem):
                     hbox:
