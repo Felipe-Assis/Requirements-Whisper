@@ -63,3 +63,5 @@ Rode [prova_ladeira](../../../../../../game/tests/ladeira_planos.rpy) com `test 
 ## Retoques de 31/12/2026
 
 A variante `orelha_dourada` de Pingo usa o mesmo recorte de 750 × 500 da tarde, com contraluz no alto da orelha e sombra no corpo. As duas recebem o mesmo desfoque no jogo. A referência é a peça da tarde em PNG.
+
+Para os rostos de Yasmin e Samuel, use [folha.py](../../../../../../tools/rostos/folha.py) e [recortar.py](../../../../../../tools/rostos/recortar.py) com uma folha por personagem, poses em ordem alfabética sem as costas, e os dois retratos na terceira folha. Os olhos fechados e as bocas vieram da edição das folhas com `image_gen`. Em `yasmin/positive` e `samuel/rindo`, os olhos já estão fechados. Só a boca troca. Na conferência, veja as sobrancelhas, os dedos e o queixo. Em `locutor`, alinhe a boca separadamente para que o queixo da folha não entre no recorte.
