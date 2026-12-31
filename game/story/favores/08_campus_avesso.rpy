@@ -51,18 +51,21 @@ label favor_historia_campus_avesso_cena(etapa="preparar"):
         show colega_optativa neutral at g1_pe(470, 0.62)
         with dissolve
         $ cam25_foco(0.24, 0.28, z=1.2, t=1.0)
+        $ foto_restricao = "pedido"
         "Pessoa no corredor" "Oi! Eu não quero aparecer na foto, tá?"
         "{i}Você baixa o celular: ainda não tinha fotografado.{/i}"
         menu (tipo="conversa"):
             "Esperar a pessoa passar":
                 $ favor_escolher("campus_avesso", "terceiro", "esperar")
                 hide colega_optativa
+                $ foto_restricao = None
                 with dissolve
                 $ cam25_foco(0.6, 0.25, z=1.14, t=1.2)
                 joice "A sombra mudou enquanto a gente esperava! Vamos ficar com ela assim?"
             "Mudar o ângulo antes de fotografar":
                 $ favor_escolher("campus_avesso", "terceiro", "angulo")
                 hide colega_optativa
+                $ foto_restricao = None
                 with dissolve
                 $ cam25_foco(0.72, 0.2, z=1.24, t=1.4)
                 joice "Vem ver esse pedaço da parede! Antes nem aparecia."

@@ -8,11 +8,11 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| T01 | Uma cara por empresa | Sendo feito | 1B, no começo |
-| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | Sendo feito | Preferências no jogo; Salvar e Carregar na 1B, bancadas na 1D |
+| T01 | Uma cara por empresa | No jogo, em parte | Salvar, Carregar e Preferências; aparelhos na 2A e 2B |
+| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | No jogo | desde `e7e9045f` |
 | T03 | Desligar voz e movimento, com botão de teste | No jogo | a voz das cenas ainda não tem gravação |
-| T04 | Carregar que explica | Base pronta | tela na 1B |
-| T05 | Onde eu parei | Base pronta | tela na 1B |
+| T04 | Carregar que explica | No jogo | desde `e7e9045f` |
+| T05 | Onde eu parei | No jogo | desde `e7e9045f` |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
 | T07 | Só o texto na tela, opção nas Preferências | Sendo feito | frente `evo/caixa`; imagens para o dono ver antes de entrar |
 | J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |
@@ -29,14 +29,14 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C04 | Mensagens que chegam sozinhas | Pendente | 2C |
 | C05 | Mapa em tela cheia no celular | Sendo feito | 2A |
 | C06 | GranaGo no seu celular, com o Rafa | Pendente | 3A |
-| C07 | Aplicativo da empresa que evolui | Em revisão | aplicativos prontos na 2D (`0afcb0d7`), Astra revisa; falta a história chamar cada um |
+| C07 | Aplicativo da empresa que evolui | Na main, em `df8573a6` | a história já publica os três; falta conferir com o celular e o notebook novos |
 | C08 | O aplicativo da outra rota | Pendente | 3E |
 | C09 | Outros aplicativos da história | Sendo feito | tabela de quando aparecem; telas na 2E |
 | C10 | Notebook como mesa | Sendo feito | 2B |
 | C11 | O que vive em cada aparelho | Sendo feito | telas na 2A e 2B |
 | C12 | Linha embaixo do nome, mural e fotos do grupo | Sendo feito | 2A e 2C |
 | C13 | Aonde eu vou agora? | Sendo feito | 2A |
-| C14 | Câmera em Fotos, filtros e álbum | Sendo feito | ajustes da revisão; tentar voltar a 24 fotos |
+| C14 | Câmera em Fotos, filtros e álbum | Na main, em `e7d325a2` | 24 fotos no álbum; mostrar a mais gente e câmera na foto da Joice, votadas em 30/12, a fazer na 2F |
 | C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
 | C16 | Tempo do jogo numa tabela | Sendo feito | celular e mapa na 2A |
 | C17 | Frescobol e Xô, Pombo! | Base pronta | ícone na 2A, convites após a 2C |
@@ -53,12 +53,14 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Base pronta | 17 lugares prontos; aparece no jogo depois da 1A, 1C e 2A |
+| M10 | Água viva | Sendo feito | 3G |
+| M11 | A onda vira o mês | Sendo feito | 3G |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
-| P03 | Objetos pequenos na aproximação | Sendo feito | prontos em onze cenas; entram junto com os textos da 1C |
-| P05 | Emotes sem rosto | Aprovado pelo dono, falta juntar | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
-| D13 | Personagens que não encaixam | Sendo feito | Guto resolvido; quatro ajustes da revisão |
-| D14 | Fonte padrão do jogo | Aprovado pelo dono, falta fazer | opção A no jogo; outra letra dentro do celular e do notebook, em comparação nas telas novas; troca depois de 2A, 2B, 2D e 2E |
+| P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
+| P05 | Emotes sem rosto | Na main, em `f68c5800`; falta o celular | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
+| D13 | Personagens que não encaixam | No jogo | junção `1fbb231e`; falta a sombra dos bancos do Guto e do Rafa |
+| D14 | Fonte padrão do jogo e dos aparelhos | Aprovado pelo dono, falta fazer | opção 1 (Source Sans 3 ajustada) dentro do celular e do notebook, DejaVu no SGC, opção A no resto, inclusive nas bancadas; troca depois de 2A, 2B, 2D e 2E |
 
 ## História e falas
 
@@ -79,6 +81,9 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | H13 | 31 contradições | Sendo feito | pronta na cópia; revisão |
 | H14 | Fatos pequenos | Base pronta, em parte | Joice, Bento e TIA NEIDE estão nos joguinhos; idades e visto da Ingrid não tinham frente e passam à 2C e à 3C |
 | H15 | Telefone da recepção na Saúde | Pendente | 3B |
+| H16 | Abertura com o papel na geladeira | Sendo feito | 3F |
+| H17 | Rafa na cozinha, semana 2 | Sendo feito | 3F |
+| H18 | Nome na areia com a Joice, opcional | Sendo feito | 3G; texto antes de ligar |
 | P10, P16 | Última imagem da semana e cortes | Sendo feito | textos na 1C; tela na 2A; lição no caderno na 2B |
 | P11 | O combinado na hora do aperto | Pendente | 3B |
 | P12 | O túnel, de novo na sua mão | Pendente | 3A |
@@ -109,11 +114,11 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| P07, P08 | Sons e suspiros | Sendo feito | papel, foto, cordão e suspiros na main; vibração, candidatura e reunião faltam nas cenas (1C) |
+| P07, P08 | Sons e suspiros | No jogo | papel, foto, cordão, suspiros, vibração, candidatura e reunião; junções `cfa8dc11` e `820dd8b6` |
 | V01 | Voz no jogo inteiro | Pendente | textos fechados primeiro |
 | V02, V05 | Programa e voz de cada pessoa | Base pronta | direção aprovada; regravar as monótonas; gravação parada a pedido do dono |
 | V03, V04 | Ligação do incidente e ordem | Pendente | 4C |
-| E01 | Versão leve e versão completa | Pendente | 4D |
+| E01 | Versão leve e versão completa | Leve na main, em `5c324a1b` | 703 arquivos e 442 MB na medição, sem as mudanças seguintes; falta medir de novo, conferir em celular real e decidir as vozes |
 | E02 | Créditos de arte e voz | Pendente | 4D |
 | E03 | Guias dos agentes | Feito | |
 | E04 | Voz em inglês | Guardado | |
@@ -129,3 +134,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 ## Fora
 
 P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [decisões](decisoes.md#fora).
+
+**30/12, noite.** Pedido novo do dono: cena bonita do mar, pessoas que reagem às fotos e uma abertura com lugar, curso e motivo. Quatro propostas independentes, três personas e a crítica do Astra viraram a página [abertura-e-mar.html](abertura-e-mar.html), com as duas cenas jogáveis. **Espera o voto dele; nada entrou no jogo.** Correção sem voto, já feita: o refeitório da Torre falava em baía na janela, e a imagem mostra árvores e prédios.
+
+**30/12, 21h45.** O dono votou na página da abertura e do mar: gostou de tudo, com três trocas de lugar. A conversa do Rafa vai para a cozinha, o nome na areia fica com a Joice, mais tarde e opcional, e a onda que apaga o escrito vira a passagem de janeiro para fevereiro. Itens H16, H17, H18, M10 e M11, e C14 ampliada, nas [decisões](decisoes.md). Frentes 3F e 3G.

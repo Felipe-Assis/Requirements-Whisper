@@ -242,14 +242,14 @@ label co_17_testes_seguranca:
     scene bg central_atendimento_baia
     show co_supervisora neutral at corp_pos(960, 0.60)
     show co_qualidade neutral at corp_pos(1190, 0.52)
-    show co_paulo baia at corp_tela
+    show co_paulo baia at corp_tela zorder 41
     $ corp_foco(0.62, 1.12, t=0)
     with corp_corte
     $ corp_foco("co_paulo", 1.12, t=3.0, y=0.4)
     "{i}Paulo tenta resolver um chamado de VPN sem escrever nada. O Compasso mantém Em atendimento e mostra: \"Descreva o que foi feito. Se quiser, use um modelo.\"{/i}"
     hide co_paulo
     with dissolve
-    show co_neusa baia at corp_tela
+    show co_neusa baia at corp_tela zorder 41
     with dissolve
     $ corp_foco("co_neusa", 1.12, t=2.4, y=0.4)
     "{i}Neusa escolhe o modelo de Reset de senha, ajusta duas palavras e resolve em menos de vinte segundos.{/i}"
@@ -269,7 +269,7 @@ label co_17_testes_seguranca:
     $ renpy.hide("tela_auditoria")  # A imagem ainda pode estar visível em saves anteriores ao cartão.
     show co_qualidade neutral at corp_pos(1190, 0.52)
     show co_supervisora thinking at corp_pos(960, 0.60)
-    show co_neusa baia at corp_tela
+    show co_neusa baia at corp_tela zorder 41
     with dissolve
 
     $ corp_foco("co_supervisora", 1.18, t=2.6, desfoque=4.0)

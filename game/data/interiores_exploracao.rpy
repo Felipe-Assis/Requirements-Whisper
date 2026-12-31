@@ -241,13 +241,13 @@ init 2 python:
                 "quadro_branco": {
                     "nome": _("Quadro branco"), "area": (1330, 236, 280, 170), "zoom": (1312, 205, 390, 240),
                     "desenho": [{"tipo": "rotulo", "pos": (1332, 372), "cor": "#867b78", "tam": 21,
-                                 "texto": _("grupo · 19h · traga um caso real (sem nomes)")}],
-                    "texto": _("Alguém apagou o quadro com pressa. No canto de baixo sobrou, bem fraco: grupo às 19h, traga um caso real, sem nomes."),
+                                 "texto": _("grupo · 19h10 · traga um caso real (sem nomes)")}],
+                    "texto": _("Alguém apagou o quadro com pressa. No canto de baixo sobrou, bem fraco: grupo às 19h10, traga um caso real, sem nomes."),
                 },
                 "mural": {
                     "nome": _("Mural de cortiça"), "area": (1808, 168, 96, 196), "zoom": (1762, 150, 158, 220),
                     "desenho": [
-                        {"tipo": "nota", "rect": (1810, 172, 46, 66), "cor": "#9fd3e6", "texto": _("Monitoria\nter · qui 19h"), "giro": -2, "tam": 16},
+                        {"tipo": "nota", "rect": (1810, 172, 46, 66), "cor": "#9fd3e6", "texto": _("Monitoria\nter · qui 19h10"), "giro": -2, "tam": 16},
                         {"tipo": "nota", "rect": (1851, 194, 50, 76), "cor": "#f6a6c1", "texto": _("Vende-se\ncalculadora"), "giro": 2, "tam": 16},
                         {"tipo": "nota", "rect": (1810, 268, 46, 70), "cor": "#f2d65c", "texto": _("Biblioteca\naté 22h"), "giro": 1, "tam": 16},
                     ],

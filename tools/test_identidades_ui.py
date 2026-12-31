@@ -20,7 +20,7 @@ class IdentidadesUITests(unittest.TestCase):
         self.styles = {}
         for block in re.finditer(r"^style (\w+)(?: is (\w+))?:\n((?:[ \t].*\n|\n)*)", STYLES.read_text(encoding="utf-8"), re.M):
             name, parent, body = block.groups()
-            props = dict(re.findall(r'^\s+(\w+) (?:Solid\()?"(#[0-9a-fA-F]{6})"', body, re.M))
+            props = dict(re.findall(r'^\s+(\w+) (?:(?:Solid|pal_caixa)\()?"(#[0-9a-fA-F]{6})"', body, re.M))
             self.styles[name] = (parent, props)
 
     def color(self, name, prop):

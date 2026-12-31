@@ -504,3 +504,47 @@ O dono viu a conversa antiga numa janela de teste e perguntou: “Mas a UI do Ch
 “Estou percebendo durante as sessoes que estao jogando, que tem algumas coisas aparecendo e q ja corrigimos teoricamente (exemplo o rosto como emoji no lugar dos sinais […]). Ou telas antigas do chat, etc. Cuidado para nao pegar uma versao antiga como base para montar o worktree e gerar desvios ou regressoes”.
 
 **Resposta.** Conferidas as 14 frentes: nenhuma junção devolveria arquivo do jogo à versão antiga. O antigo aparece nos testes porque os sinais e a conversa nova ainda não estão na main. Papo e sinais passam à frente na fila de junção.
+
+## Letra do celular, do notebook e do SGC, 30/12/2026
+
+“Vou com sua sugestao. Aparelhos: 1. Sigo sua sugestao para o SGC”.
+
+Fica a opção 1 dentro do celular e do notebook, a letra larga de hoje no SGC e a letra A nas bancadas, como a página propunha.
+
+## Versão completa e versão leve, 30/12/2026
+
+“Isso, uma versao full para o PC e outra leve para o web”.
+
+Confirma a E01, depois de saber que o pacote do navegador tem 559 MB e 2.639 arquivos.
+
+## Mar, fotos e abertura, 30/12/2026
+
+> 1) alguma cena na praia (pode ser com joice ou cenario), mas um um efeito de animacoes da agua. algo bem bonito. Pois acho q é importante ter uma cena bonita assim do mar de um jogo que se passa no Rio de Janeiro. até entao o mar é bem pouco prevalente
+>
+> 2) Sobre as fotos. os npcs podem reagir diferentemente às fotos? existe alguma sidequest que envolva isso? Faz sentido ter?
+>
+> 3) Acho que na introdução falta alguma motivação maior para o jogador procurar o estágio. Precisa situar melhor a situação dele, curso, fazendo faculdade, talvez precise de dinheiro, etc. algum monólogo ou pensamento sobre o tema. de forma bem natural. talvez ponderar com receio de entrar no mercado de trabalho, ou vontade de aplicar o conhecimento, ou curiosidade, ou apenas para conhecer novas pessoas, ou ter algum impacto positivo na comunidade. Pq atualmente as coisas começam meio do nada. -> Aqui voce deve usa brainstorming, multiplos agentes e o maximo da sua criatividade para ter uma ideia cativante e que ao mesmo tempo explique a situacao. Pq o jogo começa sem nem ao menos explicar onde se passa a historia, a cidade, país, etc.
+
+Pedido novo. A coordenação propõe numa página antes de mudar a história.
+
+## Voto sobre a abertura, o mar e as fotos, 30/12/2026
+
+> Eu vi as sugestoes em abertura-e-mar.html, eu gostei de tudo mas nao sei se escrever o nome na areia do colega de republica (rafa) uma boa ideia. talvez reservasse essa interacao com a Joice em um momento posterior (opcional).
+>
+> Embora voce possa mostrar o efeito da praia apagando o q esta escrito na areaia em alguma transicao mas com outro contexto.
+>
+> O Rafa ainda pode perguntar sobre o estagio, mas a cena com o Rafa nao precisa ser na praia e escrevendo na areia.
+>
+> É apenas uma reorganizacao das ideias
+
+**Como a coordenação leu.** "Gostei de tudo" vale para o que a página recomendava: o papel na geladeira, os fatos novos da pessoa, os seis motivos, a água como está e as duas mudanças nas fotos. Muda o lugar de três coisas:
+
+- **Rafa:** a conversa vai para a cozinha, sem praia e sem areia. Não precisa mais de pose nova.
+- **Areia com nome:** fica com a Joice, mais tarde, opcional.
+- **Onda que apaga o escrito:** vira a passagem de janeiro para fevereiro, nas três rotas. Este contexto foi escolha da coordenação.
+
+## Um lugar mais humilde e trabalho comunitário, 30/12/2026
+
+> Uma outra coisa que eu senti falta do jogo, faltou representatidade de algum local mais humilde no jogo. Alguma comunidade ou coisa do tipo. Poderia existir uma sidequest em um trabalho comunitário onde você dá aula de computação ou programação para crianças? Ou desenvolve algum app para ajudar alguém da comunidade. Não precisa ser uma parte grande. Vou deixar voce fazer brainstorming em paralelo com o AStra 6.3 e Fable 5.2 antes de implementar com o Opus 5.6 e Astra 6.3 /product-management:brainstorm em paralelo. use as demais skills q julgar necessárias
+
+**Como a coordenação leu.** Missão opcional e pequena. Fable e Astra pensam separados, a coordenação junta, e só depois Opus e Astra implementam.

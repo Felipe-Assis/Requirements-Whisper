@@ -1,6 +1,6 @@
 """Âncoras de cabeça dos sprites para os emotes (offline, CPU).
 
-Lê as declarações `image <tag> <atributos> = "images/characters/..."` e mede no
+Lê as declarações `image <tag> <atributos> = "images/..."` das pastas de pose e mede no
 canal alpha de cada PNG o topo real da cabeça (incluindo cabelo/penteado) e o
 centro horizontal da cabeça. Grava proporções do canvas em
 game/data/emotes_cabecas.json; o runtime multiplica pelos limites atuais do
@@ -19,7 +19,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "game/data/emotes_cabecas.json"
 FAVOR_PESSOAS = ("aline", "bento", "helena", "malu", "nara", "sergio")
-DECL = re.compile(r'^\s*image\s+(\w+)\s+([\w ]+?)\s*=\s*"(images/(?:characters/|evolucao/figurinos/npc_roommate_)[^"]+\.png)"', re.M)
+DECL = re.compile(r'^\s*image\s+(\w+)\s+([\w ]+?)\s*=\s*"(images/(?:characters/|evolucao/(?:figurinos|harmonizacao)/)[^"]+\.png)"', re.M)
+TELAO = re.compile(r'^\s*image\s+(\w+)\s+(telao [\w ]+?)\s*=\s*telao_chamada\("\w+ (\w+)"\)', re.M)
 
 
 def measure(path):
@@ -44,12 +45,27 @@ def measure(path):
     return [round(center / width, 4), round(top / height, 4), round(head / width, 4)]
 
 
+def no_telao(path):
+    """Medida da pessoa dentro da moldura de telao_chamada (cenas_saude.rpy)."""
+    centro, topo, cabeca = measure(path)
+    largura, altura = (.92 * lado for lado in Image.open(path).size)
+    return [round((30 + 400 + (centro - .5) * largura) / 860, 4), round((34 + 24 + topo * altura) / 510, 4),
+            round(cabeca * largura / 860, 4)]
+
+
 def build():
     data = {}
+    # Looks que joice.rpy declara em laço.
+    for look in ("casual_preto", "praia"):
+        for png in sorted((ROOT / "game/images/evolucao/figurinos").glob(f"joice_{look}_*.png")):
+            data.setdefault("joice", {})[png.stem[len("joice_"):]] = measure(png)
     for rpy in sorted((ROOT / "game").rglob("*.rpy")):
         if "/tests/" in rpy.as_posix():
             continue
-        for tag, attrs, image in DECL.findall(rpy.read_text(encoding="utf-8")):
+        texto = rpy.read_text(encoding="utf-8")
+        for tag, attrs, pose in TELAO.findall(texto):
+            data.setdefault(tag, {})[attrs] = no_telao(ROOT / f"game/images/characters/{tag}/{pose}.png")
+        for tag, attrs, image in DECL.findall(texto):
             if "portrait" in attrs.split():
                 continue
             path = ROOT / "game" / image

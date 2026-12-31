@@ -279,3 +279,11 @@ Em 30/12/2026, a fila de testes da evolução chamava `find` e `cat` para cada s
 ## Suíte parada sem a placa de vídeo
 
 Em 30/12/2026, `planos_startup` ficou 84 minutos no primeiro teste e segurou uma das quatro vagas da fila. O `log.txt` da cópia terminava em `Initializing sw renderer`: o jogo tinha aberto sem a placa de vídeo. Quando uma suíte não avança, leia esse arquivo antes de esperar mais. Encerre só o processo conferido pelo número e pela linha de comando, e repita com limite de tempo. O estouro é falha a investigar, não aprovação.
+
+## Teste de git com GIT_DIR gravou no repositório de verdade
+
+Em 30/12/2026, um teste que cria repositórios temporários (`test_full_catalog`) rodou numa cópia com `GIT_DIR` apontando para o repositório compartilhado. Por 40 segundos, `core.worktree` apontou para a cópia, e uma branch recebeu o commit "Fixture". Nada se perdeu; a conferência usou reflogs, configuração e `git fsck`. Não defina `GIT_DIR` nem `GIT_WORK_TREE` em testes. Rode esse teste em um clone ou na pasta principal.
+
+## Suíte que compara capturas com as de outra rodada
+
+Em 30/12/2026, `seis_pontos_espaciais` acusou 18 falhas depois de os cenários melhorarem. As fotos iam para uma pasta fixa, e o Ren'Py compara cada captura com o arquivo que já existe lá. Use `rw_insp.cap(nome, maior)` e defina `RW_INSPECAO_DIR` numa pasta nova por rodada. Corrigido em `b6c733f5`, também em `audio_cenarios` e `cgs`.

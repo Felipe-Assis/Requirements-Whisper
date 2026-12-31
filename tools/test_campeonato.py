@@ -247,7 +247,7 @@ class CopaMundoTests(unittest.TestCase):
                     self.assertEqual(depois, (self.store.im_minutos, self.store.energia_semana, self.store.game_hour, self.store.game_minute))
                     self.assertEqual(f["im_trajeto"]("copa_mesa", "favor_aterro", rota)["minutos"], 0)
                     if rota == "startup" and semana == 6:
-                        self.assertEqual(f["time_period"](), "noite")
+                        self.assertEqual(f["time_period"](), "tarde")  # escurece às 19h
                         self.assertEqual((self.store.game_hour, self.store.game_minute), (18, 45))
 
     def test_saldo_insuficiente_e_energia_zero_bloqueiam_acao_real(self):

@@ -36,13 +36,13 @@ define PLANOS_STARTUP = {
     },
     "startup_terraco_noite": {
         "fundo": "images/bg/startup_terraco_noite.png", "piso": (510, 1080),
-        "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (900, 0.44), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
-        "pos": {"esquerda": (700, 0.55), "centro": (1000, 0.44), "direita": (1500, 0.55)},
+        "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
+        "pos": {"esquerda": (700, 0.55), "centro": (870, 0.50), "direita": (1500, 0.55)},
     },
     # Tempo livre: o terraço de dia, a sala de vidro e o auditório do Demo Day.
     "startup_terraco_dia": {
         "fundo": "images/evolucao/interiores/startup_terraco_dia.png", "piso": (510, 1080),
-        "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (900, 0.44), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
+        "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
         "pos": {"esquerda": (650, 0.62), "centro": (870, 0.50), "direita": (1500, 0.58)},
     },
     "startup_sala_vidro_dia": {
@@ -141,7 +141,7 @@ define PLANOS_STARTUP = {
     "copa_casarao_almoco": {
         "fundo": "images/bg/copa_casarao_almoco.png", "meio": "images/planos/copa_almoco_meio.webp",
         "piso": (500, 1120),
-        "lugares": {"atras": (800, 0.50), "perto": (1640, 0.72)},
+        "lugares": {"atras": (800, 0.345), "perto": (1640, 0.72)},
         "pos": {"esquerda": (800, 0.50), "centro": (1080, 0.50), "direita": (1640, 0.72)},
     },
     # Mesa comprida da copa, vista da ponta.

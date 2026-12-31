@@ -123,7 +123,7 @@
     "text": "A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.",
     "reaction": "risada_aberta",
     "reason": "Texto diz que ri mais alto que a sala.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:129"
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:132"
   },
   {
     "character": "joice",
@@ -270,14 +270,14 @@
     "text": "Perfeito! Se ela cancelou, é porque desistiu, então nada muda. Esse vira o segundo critério, junto do primeiro.",
     "reaction": "concordancia_aham",
     "reason": "Confirma que cancelar a exclusão mantém o gasto e transforma a proposta num critério.",
-    "source": "game/story/rota_startup/st_09_historias.rpy:149"
+    "source": "game/story/rota_startup/st_09_historias.rpy:153"
   },
   {
     "character": "st_techlead",
     "text": "Concordo. Segunda a gente põe isso na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:83"
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:84"
   },
   {
     "character": "st_qualidade",
@@ -305,7 +305,7 @@
     "text": "Boa. Agora eu não sei responder, e não quero chutar.",
     "reaction": "duvida",
     "reason": "Diante da pergunta sobre exclusão sem internet, admite não saber e evita chutar; Hum é ponderação dessa lacuna.",
-    "source": "game/story/rota_startup/st_09_historias.rpy:184"
+    "source": "game/story/rota_startup/st_09_historias.rpy:188"
   },
   {
     "character": "co_mentora",
@@ -473,7 +473,7 @@
     "text": "Boa, eu também começaria por aí.",
     "reaction": "concordancia",
     "reason": "Aprova o interesse inicial do jogador pelas avaliações dos estudantes.",
-    "source": "game/story/rota_startup/st_01_chegada.rpy:151"
+    "source": "game/story/rota_startup/st_01_chegada.rpy:152"
   },
   {
     "character": "st_qualidade",
@@ -501,21 +501,21 @@
     "text": "Essa ordem eu assino. Só não conta pra ele que eu concordei tão rápido.",
     "reaction": "concordancia",
     "reason": "Concorda com total certo, retenção e só depois investimento, na conversa da marmita.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:138"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:140"
   },
   {
     "character": "st_mobile",
     "text": "Davi ri alto. Você lembra do almoço da Bia aparecendo duas vezes no app.",
     "reaction": "risada_aberta",
     "reason": "Davi é explicitamente quem ri da história do SMS; não atribuir riso ao narrador.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:53"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:55"
   },
   {
     "character": "st_mentora",
     "text": "Tainá ri, e Davi aproveita a distração para cortar mais um pedaço do bolo.",
     "reaction": "risadinha",
     "reason": "Tainá é explicitamente quem ri; cortar bolo pertence a Davi e não pede outra voz.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:140"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:142"
   },
   {
     "character": "st_mentora",
@@ -697,14 +697,14 @@
     "text": "Ela ri primeiro e alisa o envelope.",
     "reaction": "risadinha",
     "reason": "Iara é a interlocutora anterior e dona explícita deste riso presente; não é riso do jogador.",
-    "source": "game/story/favores/07_varal.rpy:37"
+    "source": "game/story/favores/07_varal.rpy:38"
   },
   {
     "character": "joice",
     "text": "Combinado. Eu vou lembrar das nossas voltas mesmo sem as fotos.",
     "reaction": "concordancia_aham",
     "reason": "Aceita descartar as imagens sem apagar o valor do passeio.",
-    "source": "game/story/favores/08_campus_avesso.rpy:150"
+    "source": "game/story/favores/08_campus_avesso.rpy:153"
   },
   {
     "character": "favor_nara",
@@ -1100,7 +1100,7 @@
     "text": "Oi, prazer! Desculpa a cara, é que eu tô lendo uma avaliação de uma estrela.",
     "reaction": "risada_contida",
     "reason": "Pede desculpa pela cara de quem lê avaliação ruim.",
-    "source": "game/story/rota_startup/st_01_chegada.rpy:82",
+    "source": "game/story/rota_startup/st_01_chegada.rpy:83",
     "curation": "e7-20261114"
   },
   {
@@ -1140,7 +1140,7 @@
     "text": "Pelo menos essa é engraçada. As reclamações do banco não eram.",
     "reaction": "risadinha",
     "reason": "Pelo menos é engraçada.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:83",
+    "source": "game/story/rota_startup/st_10_almoco.rpy:85",
     "curation": "e7-20261114"
   },
   {
@@ -1156,7 +1156,7 @@
     "text": "Eu cuido do som! Alguém me salva dessa playlist de pitch do Vinícius?",
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:35",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:36",
     "curation": "e7-20261114"
   },
   {
@@ -1180,7 +1180,7 @@
     "text": "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. E, se a rede cair, melhor ainda, que essa é a nossa demo.",
     "reaction": "risadinha",
     "reason": "Se a rede cair, melhor: é a nossa demo.",
-    "source": "game/story/rota_startup/st_18_lancamento.rpy:218",
+    "source": "game/story/rota_startup/st_18_lancamento.rpy:219",
     "curation": "e7-20261114"
   },
   {
@@ -1212,7 +1212,7 @@
     "text": "Segunda a gente olha esse número com calma, prometo. Mas hoje me deixa sorrir!",
     "reaction": "risada_curta",
     "reason": "Hoje deixa eu sorrir.",
-    "source": "game/story/intermissoes/startup/s04.rpy:63",
+    "source": "game/story/intermissoes/startup/s04.rpy:64",
     "curation": "e7-20261114"
   },
   {
@@ -1308,7 +1308,7 @@
     "text": "Obrigado, gente. E até março eu prometo responder qualquer pergunta, até as bobas.",
     "reaction": "risadinha",
     "reason": "Promete responder até as perguntas bobas.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:124",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:126",
     "curation": "e7-20261114"
   },
   {
@@ -1316,7 +1316,7 @@
     "text": "Você ri, mas a pergunta é séria. A gente precisa guardar o que vocês dois sabem.",
     "reaction": "risadinha",
     "reason": "Ri, mas a pergunta é séria.",
-    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:132",
+    "source": "game/story/rota_corporativo/co_14_comemoracao.rpy:135",
     "curation": "e7-20261114"
   },
   {
@@ -1340,7 +1340,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:216",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:217",
     "curation": "e7-20261114"
   },
   {
@@ -1605,21 +1605,21 @@
     "text": "Ué, mas ontem abria!",
     "reaction": "surpresa",
     "reason": "A página sumiu.",
-    "source": "game/story/favores/20_plaquinha.rpy:302"
+    "source": "game/story/favores/20_plaquinha.rpy:303"
   },
   {
     "character": "favor_bento",
     "text": "Ele é meu! Segura ele aí, por favor? Eu tô... eu tô chegando!",
     "reaction": "suspiro",
     "reason": "Alívio de quem recebe a ligação.",
-    "source": "game/story/favores/20_plaquinha.rpy:355"
+    "source": "game/story/favores/20_plaquinha.rpy:357"
   },
   {
     "character": "favor_bento",
     "text": "Olha lá o cria! Fugiu e voltou. Esse aí treina todo dia.",
     "reaction": "risadinha",
     "reason": "Fecha a história rindo do Pingo.",
-    "source": "game/story/favores/20_plaquinha.rpy:416"
+    "source": "game/story/favores/20_plaquinha.rpy:420"
   },
   {
     "character": "joice",

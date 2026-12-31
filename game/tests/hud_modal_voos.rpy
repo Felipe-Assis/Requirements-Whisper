@@ -50,6 +50,7 @@ testsuite hud_modal_voos_medicao:
         run Start()
         pause until screen "say"
         run Hide("quarto_ambiente")
+        run Function(cg_retirar, False)
         run Function(hud_avisos_limpar)
 
     after testcase:

@@ -17,9 +17,15 @@ init 13 python:
     # O motor não diz às callbacks de carga qual espaço foi aberto.
     class FileLoad(FileLoad):
         def __call__(self):
+            slot = _retomada_slot(self.name, self.page, self.slot)
+            # O arquivo pode ter se estragado depois de a lista abrir: aqui a leitura é nova.
+            _partidas_lidas.pop(slot, None)
+            if renpy.can_load(slot) and not partida_abre(slot):
+                renpy.notify(__("Esta partida não pode ser aberta."))
+                return
             # Com pergunta antes, quem carrega é outra ação igual a esta, já sem confirm.
             if main_menu or not self.confirm:
-                retomada_volta.slot = _retomada_slot(self.name, self.page, self.slot)
+                retomada_volta.slot = slot
             return super().__call__()
 
     def _retomada_slot(nome, pagina, slot):
@@ -29,7 +35,7 @@ init 13 python:
         return autosave_slot(pagina, str(nome))
 
     def retomada_ausente(salvo_em, agora):
-        return salvo_em is not None and agora - salvo_em >= RETOMADA_AUSENCIA
+        return isinstance(salvo_em, (int, float)) and agora - salvo_em >= RETOMADA_AUSENCIA
 
     def retomada_feito(c):
         """Frase inteira: o save guarda só um título, da semana ou do registro."""
@@ -49,8 +55,10 @@ init 13 python:
         r["quem"] = r["fala"] = ""
         # Só a partida antiga mostra a foto. Montada na tela, o motor a leria sempre, por previsão.
         r["foto"] = Null() if c else Crop((0, 60, 1080, 440), Transform(partida_foto(slot), xysize=(1080, 608)))
-        salvo_em = (renpy.slot_json(slot) or {}).get("_ctime")
-        if c and c["rota"] and retomada_ausente(salvo_em, _retomada_time.time() if agora is None else agora):
+        salvo_em = partida_dados(slot).get("_ctime")
+        # Na primeira semana não há fala: a pessoa pode ainda não conhecer quem orienta. No epílogo, a da oitava
+        # semana anunciaria a implantação que já passou.
+        if c and c["rota"] and c["semana_concluida"] != 8 and retomada_ausente(salvo_em, _retomada_time.time() if agora is None else agora):
             semana = c["proxima_semana"] or c["semana"]
             if semana in AGENDA_FALAS_SEMANA[c["rota"]]:
                 r["quem"] = AGENDA_MENTORES[c["rota"]]
@@ -71,15 +79,26 @@ init 13 python:
 
     config.start_callbacks.append(retomada_esquecer)
     config.after_load_callbacks.append(retomada_depois_de_carregar)
-    config.overlay_screens.append("retomada_resumo")
 
+    def retomada_acompanhar():
+        # A tela só existe enquanto há o que mostrar, porque o motor só respeita o modal da tela de fora.
+        # Ela dá lugar à pergunta de sair do jogo, que fica numa camada mais baixa.
+        mostrar = retomada_volta.dados is not None and not main_menu and not _menu and not renpy.get_screen("confirm")
+        if mostrar and not renpy.get_screen("retomada_resumo"):
+            renpy.show_screen("retomada_resumo")
+        elif not mostrar and renpy.get_screen("retomada_resumo"):
+            renpy.hide_screen("retomada_resumo")
+
+    config.interact_callbacks.append(retomada_acompanhar)
+
+# Acima de qualquer tela que estivesse aberta ao salvar: celular, bancada, jogo ou guia.
 screen retomada_resumo():
-    zorder 220
-    if retomada_volta.dados and not main_menu and not _menu:
+    modal True
+    zorder 500
+    if retomada_volta.dados:
         use retomada_painel(retomada_volta.dados)
 
 screen retomada_painel(r):
-    modal True
     $ tam = 36 if texto_maior_ativo() else 30
     $ c = r["contexto"]
     add Solid("#05080bb8")
@@ -105,7 +124,7 @@ screen retomada_painel(r):
                 elif c:
                     text r["rota"] style "nb_dica" size (tam - 4)
             if c:
-                for rotulo, texto in ((_("Por último"), retomada_feito(c)), (_("Ficou no meio"), c["pendencia"]), (_("Vem agora"), c["proximo"])):
+                for rotulo, texto in ((_("Por último"), retomada_feito(c)), (_("Ficou no meio"), c["pendencia"]), (_("Vem agora"), r["proximo"])):
                     if texto:
                         vbox:
                             spacing 2

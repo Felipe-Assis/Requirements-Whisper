@@ -90,11 +90,16 @@ testsuite retomada_interface:
         pause 0.2
         assert not screen "confirm"
         assert eval rw_h_marca == "depois do save"
+        # "Onde eu parei" ligado, como vem no jogo.
+        $ persistent.rw_retomada_ativa = True
         click id "slot_6"
         click id "partida_continuar"
         pause until screen "confirm"
         click "Sim"
         pause until eval rw_h_marca == "no slot"
+        pause until eval renpy.get_widget("retomada_resumo", "retomada_continuar") is not None
+        click id "retomada_continuar"
+        pause until eval retomada_volta.dados is None
         pause until screen "say"
         assert eval not renpy.get_screen("load")
         $ persistent._file_page = "1"

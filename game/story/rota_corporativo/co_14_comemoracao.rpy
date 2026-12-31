@@ -72,8 +72,9 @@ label co_14_comemoracao:
 
     show co_legado serious at corp_pos(700, 0.66)
     co_legado "Eu entrei aqui em 1999, consertando planilha de folha de pagamento. Em 2008 me deram um sistema novo para cuidar, e eu achei que ia ficar dois anos."
-    $ cam25_foco(0.37, y=0.32, z=1.20, t=2.5)
+    $ objeto_foco("compasso", 0.37, y=0.32, z=1.20, t=2.5)
     co_legado "Já que estão todos aqui, vou aproveitar. Eu me aposento em março."
+    $ renpy.hide("objeto_perto", layer="frente")
 
     $ rw_audio_direct("silencio")
     $ cam25_foco(0.37, y=0.32, z=1.27, t=2.0)
@@ -104,8 +105,8 @@ label co_14_comemoracao:
         "\"Um wiki 'Causos do SGC': o [NOME_CO_LEGADO] conta, a gente grava e registra.\"":
             $ add_friendship_point("co_legado", 1)
             $ co_homenagem_jorge = "wiki"
+            show co_legado neutral at corp_pos(700, 0.66)
             if get_friendship_point("co_legado") >= 5:
-                show co_legado neutral at corp_pos(700, 0.66)
                 $ corp_foco("co_legado", 1.18, t=2.4, desfoque=4.0)
                 co_legado "Causos do SGC, gostei do nome. Tem a greve de 2013, tem a Tia Neide, tem o comentário de 2010..."
                 co_legado "Fechado. A primeira sessão é na quarta, depois do almoço, e quem quiser ouvir leva café."
@@ -119,6 +120,7 @@ label co_14_comemoracao:
         "\"Um brinde ao [NOME_CO_LEGADO] e um agradecimento de toda a equipe.\"":
             $ add_friendship_point("co_legado", 1)
             $ co_homenagem_jorge = "brinde"
+            show co_legado chegada at corp_pos(700, 0.66)
             "{i}Copos de refrigerante sobem. [NOME_CO_LEGADO] agradece com a voz um pouco embargada.{/i}"
             $ corp_foco("co_legado", 1.16, t=2.4)
             co_legado "Obrigado, gente. E até março eu prometo responder qualquer pergunta, até as bobas."
@@ -126,6 +128,7 @@ label co_14_comemoracao:
             $ cam25_sai()
         "\"E agora a Tia Neide se aposenta junto?\"":
             $ co_homenagem_jorge = "piada"
+            show co_legado neutral at corp_pos(700, 0.66)
             "{i}A sala cai na risada. [NOME_CO_LEGADO] ri mais alto que todo mundo.{/i}"
             $ corp_foco("co_legado", 1.14)
             co_legado "A Tia Neide vai durar mais do que eu. Ela nem toma café."

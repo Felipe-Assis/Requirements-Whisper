@@ -150,7 +150,7 @@
     "sfx": "object_place",
     "volume": 0.32,
     "reason": "Luminária é devolvida e posta na mesa somente no ramo de entrega confirmada.",
-    "source": "game/story/favores/04_feira.rpy:120"
+    "source": "game/story/favores/04_feira.rpy:121"
   },
   {
     "character": null,
@@ -186,7 +186,7 @@
     "sfx": "camera_shutter",
     "volume": 0.34,
     "reason": "Primeira fotografia realmente tirada depois de terceiros saírem do quadro.",
-    "source": "game/story/favores/08_campus_avesso.rpy:69"
+    "source": "game/story/favores/08_campus_avesso.rpy:72"
   },
   {
     "character": null,
