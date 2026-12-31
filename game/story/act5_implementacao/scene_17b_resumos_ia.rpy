@@ -43,8 +43,8 @@ label scene_17b_resumos_ia:
     $ cam25_foco(0.38, 0.34, 1.14, t=2.0)
     developer_ai "Eu falei dessas ferramentas pra todo mundo aqui. Contei tudo que elas fazem, e não contei o que não dá pra colar nelas."
     developer_coding "Então são duas coisas. O texto saiu do Instituto com dado de saúde, e a resposta veio errada com cara de certa."
-    doutora_2 "(chamada) E enquanto vocês resolvem, eu volto pra noite inteira?"
-    developer_coding "Por enquanto, volta pra anotação, que tá certa. E a gente te devolve uma regra que dê pra testar."
+    doutora_2 "(chamada) E hoje eu faço como? Vou passar a noite inteira escrevendo os resumos de novo?"
+    developer_coding "Por enquanto, usa a sua anotação, que tá certa. A gente vai escrever uma regra pra isso e ver como testar."
     $ cam25_sai()
 
     doutora_2 "(chamada) E você? Já colou num chat desses uma coisa que não devia?"

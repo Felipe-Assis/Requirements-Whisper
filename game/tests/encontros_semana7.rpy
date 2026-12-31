@@ -189,7 +189,7 @@ testsuite encontros_semana7:
                           ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"st_pitch_corte": "essencial", "amizade_st_ceo": 8}, {}, "voltar pra visitar", "Meu caderno"),
                           ("startup", "evolucao_vinicius_despedida", "demo_day_coxia", {"amizade_st_ceo": 2}, {}, "teve um lápis no meio", "loja de aplicativos"),
                           ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {"co_kaua_agenda": "apagar"}, {}, "O salão tá de pé", "toca até hoje"),
-                          ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {}, {}, "o legado de alguém", "seis pessoas")]
+                          ("corporativo", "evolucao_kaua_saida", "compasso_escritorio_noite", {}, {}, "vai virar legado um dia", "seis pessoas")]
         $ rw_jv = {"rota": caso[0], "label": caso[1], "bg": caso[2], "visitas": caso[4], "semana": 8, "valores": caso[3]}
         $ rw_jv_frases, rw_jv_lido = [caso[5], caso[6]], []
         run Jump("rw_jv_cena")

@@ -53,7 +53,7 @@ LUGARES = {
     "co_solicitante campo_serio": ("rota_corporativo/co_16b_incidente.rpy",),
     "co_solicitante mesa_*": ("rota_corporativo/co_05_entrevista.rpy",),
     "co_supervisora mesa_*": ("intermissoes/corporativo/s02.rpy", "rota_corporativo/co_05_entrevista.rpy"),
-    "copa_renato a_sentado": ("favores/16_campeonato.rpy",),
+    "copa_renato a_sentado": ("favores/16_campeonato.rpy", "rota_startup/st_sabado.rpy"),
     "copa_tomas b_sentado": ("favores/16_campeonato.rpy",),
     "developer_ai cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
     "developer_ai mesa": (
@@ -117,7 +117,7 @@ LUGARES = {
     "st_mobile sentado": (
         "rota_startup/st_07_social.rpy", "rota_startup/st_09_historias.rpy", "rota_startup/st_10_almoco.rpy",
         "rota_startup/st_13_arquitetura.rpy", "rota_startup/st_16_codificacao.rpy", "rota_startup/st_16b_duas_noites.rpy",
-        "rota_startup/st_18_lancamento.rpy"),
+        "rota_startup/st_18_lancamento.rpy", "rota_startup/st_plantao.rpy"),
     "st_qualidade sentada": (
         "rota_startup/st_06_classificacao.rpy", "rota_startup/st_07_social.rpy", "rota_startup/st_10_almoco.rpy",
         "rota_startup/st_11_inspecao.rpy", "rota_startup/st_15_gestao.rpy", "rota_startup/st_16_codificacao.rpy",

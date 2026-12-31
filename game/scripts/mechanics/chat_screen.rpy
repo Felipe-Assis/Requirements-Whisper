@@ -79,9 +79,11 @@ init python:
         return {"startup": "#e6dcfb", "saude": "#d9e6fd", "corporativo": "#eedfe9"}.get(cel_rota(), "#dfe6ee")
 
 # Foto: caminho da imagem, ou a foto da câmera do jogo (logic/fotos.rpy). Áudio: caminho do arquivo; o texto da mensagem é a transcrição. Voz só há em português.
-screen chat_balao(mensagem, indice, mensagens, tam):
+# largura: o máximo do balão. Sem ela, vale a medida do celular.
+# cid: a conversa mostrada. Sem ele, é a que está aberta no celular.
+screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
     $ meu = mensagem["autor"] == "user"
-    $ grupo = chat_contato_ativo in CEL_GRUPOS
+    $ grupo = (cid or chat_contato_ativo) in CEL_GRUPOS
     $ quem = _("Você") if meu else im_nome(mensagem["autor"])
     $ fundo = chat_balao_meu() if meu else "#ffffff"
     $ citada = next((m for m in mensagens if m["id"] == mensagem["citacao"]), None) if mensagem["citacao"] else None
@@ -99,7 +101,7 @@ screen chat_balao(mensagem, indice, mensagens, tam):
             style "empty"
             background rw_placa(fundo)
             padding (18, 10)
-            xmaximum (460 if grupo else 510)
+            xmaximum (largura or (460 if grupo else 510))
             vbox:
                 spacing 4
                 if primeira or not grupo:
@@ -111,9 +113,9 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                         padding (14, 6, 10, 6)
                         text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
                 if isinstance(mensagem["foto"], dict):
-                    add foto_imagem(mensagem["foto"], 420, 260) alt mensagem["texto"]
+                    add foto_imagem(mensagem["foto"], 420, 420) alt mensagem["texto"] id ("chat_foto_" + str(indice))
                 elif mensagem["foto"] and renpy.loadable(mensagem["foto"]):
-                    add Transform(mensagem["foto"], xysize=(420, 260), fit="cover") alt mensagem["texto"]
+                    add Transform(mensagem["foto"], xysize=(420, 420), fit="contain") alt mensagem["texto"] id ("chat_foto_" + str(indice))
                 if mensagem["audio"] and _preferences.language is None and renpy.loadable(mensagem["audio"]):
                     textbutton _("Ouvir"):
                         style "cel_folha_botao"
@@ -170,7 +172,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 
     key "game_menu" action Return()
     use celular_corpo(papel=AlphaMask(Fixed(Solid("#e8ecef"), Solid(cel_cor(), ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png")):
-        text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
+        if not papo_sem_hora:
+            text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
         hbox:
             pos (12, 42)
             spacing 12

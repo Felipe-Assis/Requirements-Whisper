@@ -114,6 +114,8 @@ testsuite cena_olhar:
         $ rw_co_limpar()
         run Jump("st_01_chegada")
         advance until screen "choice"
+        click "Prefiro conhecer as pessoas primeiro."
+        advance until screen "choice"
         click "As avaliações dos estudantes. Quero entender o que está dando errado."
         advance until screen "cena_olhar"
         $ rw_co_antes = rw_co_estado()
@@ -140,6 +142,8 @@ testsuite cena_olhar:
         $ persistent.texto_maior = True
         $ persistent.vida_movimento = False
         run Jump("st_01_chegada")
+        advance until screen "choice"
+        click "Prefiro conhecer as pessoas primeiro."
         advance until screen "choice"
         click "O app em si. Quero ver como ele é construído."
         advance until screen "cena_olhar"
@@ -210,6 +214,8 @@ testsuite cena_olhar_capturas:
         $ chosen_job = "startup"
         $ rw_co_limpar()
         run Jump("st_01_chegada")
+        advance until screen "choice"
+        click "Prefiro conhecer as pessoas primeiro."
         advance until screen "choice"
         click "As avaliações dos estudantes. Quero entender o que está dando errado."
         advance until screen "cena_olhar"

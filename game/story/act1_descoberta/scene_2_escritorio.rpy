@@ -61,7 +61,7 @@ label scene_2_escritorio:
         show developer_management thinking at chegada_a(1300, 0.70)
         developer_requirements "Esse é o [NOME_DEVELOPER_MANAGEMENT], nosso gerente de projeto."
         $ add_contact("developer_management")
-        developer_management "Olá! Dúvida de prazo, documento sumido, fala comigo. E comigo por perto ninguém perde a daily!"
+        developer_management "Olá! Se tiver dúvida de prazo ou não achar algum documento, pode falar comigo. Ah, e eu passo chamando todo mundo pra daily, viu? Ninguém escapa!" id scene_2_escritorio_e4da3218
         $ add_friendship_point("developer_management")
         pause 0.4
         hide developer_management with dissolve

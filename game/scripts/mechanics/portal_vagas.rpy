@@ -115,6 +115,47 @@ init 2 python:
     def portal_empresa(rota):
         return __(ROUTES[rota]["empresa"])
 
+    # O cartaz de cada vaga no mural: foto, quem assina e a frase curta.
+    VAGAS_CARTAZ = {
+        "saude": {"foto": "bg saude_recepcao_dia", "nome": _("ByeByeFumo"), "quem": _("Instituto de Saúde Respiratória"),
+                  "titulo": _("Desenvolver um sistema web para a saúde"),
+                  "pergunta": _("O que uma equipe precisa entender do atendimento antes de programar?")},
+        "startup": {"foto": "images/bg/casarao_exterior_manha.png", "nome": _("GranaGo"), "quem": _("Startup, quatro pessoas no time"),
+                    "titulo": _("Desenvolver um aplicativo de gastos"),
+                    "pergunta": _("O que faz um estudante confiar no controle dos próprios gastos?")},
+        "corporativo": {"foto": "bg torre_reuniao_dia", "nome": _("Grupo Vértice"), "quem": _("SGC e Compasso"),
+                        "titulo": _("Manter sistemas legados em uma grande empresa"),
+                        "pergunta": _("Como mudar um sistema de 2008 sem apagar o que quem o usa já sabe?")},
+    }
+
+    def vagas_minha():
+        """A vaga desta partida, ou None antes da candidatura."""
+        return store.chosen_job if store.chosen_job in ROUTES else None
+
+    def vagas_vivida(rota):
+        """Rota que já chegou ao fim em alguma partida deste aparelho."""
+        return rota in finais_album()["faixas"]
+
+    def vagas_marca(rota):
+        if rota == vagas_minha():
+            return __("✓ Você está aqui")
+        return __("✓ Você já viveu esta") if vagas_vivida(rota) else ""
+
+    def vagas_epilogo():
+        return bool(store.epi_vaga) or renpy.get_screen("epilogo_quarto") is not None
+
+    def vagas_foto(rota, larg, alt):
+        foto = Transform(VAGAS_CARTAZ[rota]["foto"], xysize=(1920, 1080))
+        meia = min(1080, 1920 * alt // larg)
+        return Transform(foto, crop=((1920 - meia * larg // alt) // 2, (1080 - meia) // 2, meia * larg // alt, meia), xysize=(larg, alt))
+
+    def vagas_mural(l, h):
+        """O feltro do mural, com os furinhos."""
+        partes = [(0, 0), Solid("#66776d", xysize=(l, h))]
+        for y in range(0, h, 56):
+            partes += [(0, y), Solid("#5c6c63", xysize=(l, min(28, h - y)))]
+        return Fixed(Composite((l, h), *partes), xysize=(l, h))
+
     def portal_convite_confere(rota, arquivo):
         # Confere o convite contra a cena de chegada, sem executá-la.
         fonte = renpy.file(arquivo).read().decode("utf-8")
@@ -130,10 +171,10 @@ init 2 python:
         return portal_vaga(rota)["convite_hora"] in horarios
 
 
-style pv_texto is nb_texto:
+style pv_texto is app_nb_texto:
     size 26
 
-style pv_rotulo is nb_secao:
+style pv_rotulo is app_nb_secao:
     size 22
 
 style pv_card is button:
@@ -143,7 +184,7 @@ style pv_card is button:
     padding (26, 24)
     xsize 470
 
-style pv_card_text is nb_texto:
+style pv_card_text is app_nb_texto:
     hover_color "#ffffff"
 
 
@@ -159,7 +200,7 @@ screen janela_notebook(titulo, cor="#99ccff", largura=1500, altura=900):
                 background Solid("#1c2833")
                 xsize largura
                 padding (22, 10)
-                text titulo size 24 color "#d9e3ea" yalign 0.5 id "janela_titulo"
+                text titulo font gui.aparelho_text_font size 24 color "#d9e3ea" yalign 0.5 id "janela_titulo"
             add Solid(cor) ysize 4 xsize largura
             frame:
                 style "nb_painel"
@@ -169,6 +210,97 @@ screen janela_notebook(titulo, cor="#99ccff", largura=1500, altura=900):
                 transclude
 
 
+# Um cartaz do mural, no papel de quem escreveu. `lendo` troca a chamada pela lista do que se faz.
+screen vaga_cartaz(rota, larg, alto, rot, acao, wid, lendo=False, primeiro=False):
+    $ v = VAGAS_CARTAZ[rota]
+    $ dados = portal_vaga(rota)
+    $ papel, letra, forte, barra = {"saude": ("#ffffff", "#1d2a30", "#173b74", "#2563eb"), "startup": ("#5b3bc4", "#ffffff", "#ffffff", "#c9f27a"),
+                                    "corporativo": ("#ffffff", "#2b2230", "#42283f", "#42283f")}[rota]
+    $ marca = vagas_marca(rota)
+    $ mini = Transform(Image(dados["marca"], optimize_bounds=False), xysize=(62, 62), fit="contain")
+    fixed:
+        xysize (larg, alto)
+        frame:
+            style "empty"
+            background Solid(papel)
+            xysize (larg, alto)
+            vbox:
+                if rota == "saude":
+                    add vagas_foto(rota, larg, 118 if lendo else 180)
+                frame:
+                    style "empty"
+                    background Solid("#c9f27a" if rota == "startup" else papel)
+                    padding (24, 24 if rota != "saude" else 12, 20, 10)
+                    xfill True
+                    hbox:
+                        spacing 14
+                        add mini yalign .5
+                        vbox:
+                            yalign .5
+                            text v["nome"] style "app_t" size 28 bold True color ("#241b3d" if rota == "startup" else letra)
+                            text v["quem"] style "app_t" size 22 color ("#241b3d" if rota == "startup" else letra) layout "nobreak" at app_aperta(.8)
+                if rota == "corporativo":
+                    add Solid("#42283f") xysize (larg - 48, 2) xpos 24
+                    null height 3
+                    add Solid("#42283f") xysize (larg - 48, 2) xpos 24
+                    null height 8
+                if rota != "saude":
+                    add vagas_foto(rota, larg if rota == "startup" else larg - 48, 100 if lendo else 160) xpos (0 if rota == "startup" else 24)
+                viewport:
+                    id ("vaga_texto_" + wid)
+                    xysize (larg - 12, alto - (374 if rota == "saude" else 352) - (12 if rota == "corporativo" else 0) + (30 if lendo else 0))
+                    mousewheel True
+                    draggable True
+                    # Só o cartaz aberto ouve o teclado. No fim do texto, as setas voltam a mudar o foco.
+                    pagekeys lendo
+                    arrowkeys lendo
+                    scrollbars "vertical"
+                    style_prefix "app"
+                    vscrollbar_keyboard_focus False
+                    frame:
+                        style "empty"
+                        padding (28, 12, 8, 8)
+                        vbox:
+                            xsize (larg - 60)
+                            spacing 9
+                            if lendo:
+                                text _("O que você vai fazer") style "app_t" size app_tam(25) bold True color forte
+                                for linha in dados["atividades"]:
+                                    text ("• " + __(linha)) style "app_t" size app_tam(22) color letra
+                                text _("O que você vai aprender") style "app_t" size app_tam(25) bold True color forte
+                                for linha in dados["aprendizagem"]:
+                                    text ("• " + __(linha)) style "app_t" size app_tam(22) color letra
+                            else:
+                                text v["titulo"] style "app_t" size app_tam(26) bold True color forte
+                                text v["pergunta"] style "app_t" size app_tam(23) color letra
+        frame:
+            style "empty"
+            background Solid("#ffd45e" if rota == "startup" else "#eef0e2")
+            padding (12, 4)
+            pos (24, alto - 122)
+            text _("Estágio com bolsa") style "app_t" size 22 bold True color "#1d2a30"
+        button:
+            style "app_b"
+            id wid
+            pos (24, alto - 78)
+            xysize (larg - 48, 58)
+            background app_contorno(letra, 3)
+            hover_background app_fundo("#ffd45e")
+            default_focus (60 if primeiro else 0)
+            action acao
+            alt (__(rot) + ": " + __(v["nome"]) + ". " + __(v["titulo"]) + ". " + __("Estágio com bolsa") + (". " + marca if marca else ""))
+            text rot style "app_t" size app_tam(23) color letra hover_color "#1d2a30" align (.5, .5)
+        add AtelieDisco(26, "#dfe4e6") pos (larg // 2 - 13, -13)
+        add AtelieDisco(12, "#ffffff") pos (larg // 2 - 9, -10)
+        if marca:
+            frame:
+                style "empty"
+                background Solid("#ffd45e" if rota == vagas_minha() else "#ffffff")
+                padding (16, 8)
+                align (1.0, 0.0)
+                offset (12, -22)
+                text marca id ("vaga_marca_" + rota) style "app_t" size 23 bold True color "#241b05"
+
 screen portal_equipe(vaga, tam):
     hbox:
         spacing 22
@@ -177,7 +309,7 @@ screen portal_equipe(vaga, tam):
                 spacing 4
                 xsize 150
                 add Transform(AMIGOS_DATA[cid]["portrait"], xysize=(84, 84), fit="contain") xalign 0.5
-                text __(AMIGOS_DATA[cid]["name"]) size (tam - 4) xalign 0.5 text_align 0.5 style "nb_texto"
+                text __(AMIGOS_DATA[cid]["name"]) size (tam - 4) xalign 0.5 text_align 0.5 style "app_nb_texto"
 
 
 screen portal_vagas():
@@ -199,34 +331,27 @@ screen portal_vagas():
         vbox:
             spacing 18
             if vista == "lista":
-                text _("Três vagas de estágio estão abertas hoje. Abra os detalhes e compare antes de se candidatar.") style "nb_texto" size tam
-                hbox:
-                    spacing 28
-                    for v in PORTAL_VAGAS:
-                        button:
-                            style "pv_card"
-                            ysize (480 if tam > 26 else 410)
-                            id ("portal_detalhes_" + v["id"])
-                            default_focus (v["id"] == "saude")
-                            alt (__(v["titulo"]) + ". " + portal_empresa(v["id"]))
-                            action [SetScreenVariable("escolhida", v["id"]), SetScreenVariable("vista", "detalhe")]
-                            vbox:
-                                spacing 12
-                                add Transform(Image(v["marca"], optimize_bounds=False), xysize=(120, 120), fit="contain")
-                                text __(v["nome_curto"]) style "nb_secao" size (tam - 2)
-                                text __(v["titulo"]) style "pv_card_text" size tam
-                                text _("Ver detalhes") style "nb_dica" size (tam - 4) underline True
+                text _("Três vagas de estágio estão abertas hoje. Abra os detalhes e compare antes de se candidatar.") style "app_nb_texto" size tam
+                frame:
+                    style "empty"
+                    background vagas_mural(1412, 668)
+                    xysize (1412, 668)
+                    hbox:
+                        pos (24, 32)
+                        spacing 28
+                        for v in PORTAL_VAGAS:
+                            use vaga_cartaz(v["id"], 436, 612, _("Ver detalhes"), [SetScreenVariable("escolhida", v["id"]), SetScreenVariable("vista", "detalhe")], "portal_detalhes_" + v["id"], primeiro=(v["id"] == "saude"))
                 hbox:
                     spacing 24
                     textbutton _("Comparar as três vagas"):
-                        style "nb_botao"
+                        style "app_nb_botao"
                         text_size tam
                         id "portal_comparar"
                         action SetScreenVariable("vista", "comparar")
-                    text _("Estágio de aprendizagem: nenhuma vaga promete efetivação, e nenhuma é a resposta certa.") style "nb_dica" size (tam - 6) yalign 0.5 xmaximum 900
+                    text _("Estágio de aprendizagem: nenhuma vaga promete efetivação, e nenhuma é a resposta certa.") style "app_nb_dica" size (tam - 6) yalign 0.5 xmaximum 900
 
             elif vista == "comparar":
-                text _("Comparação das três vagas") style "nb_titulo" size (tam + 8)
+                text _("Comparação das três vagas") style "app_nb_titulo" size (tam + 8)
                 viewport:
                     id "portal_comparar_rolagem"
                     style_prefix "nb"
@@ -247,25 +372,25 @@ screen portal_vagas():
                                     xsize 440
                                     spacing 8
                                     add Transform(Image(v["marca"], optimize_bounds=False), xysize=(72, 72), fit="contain")
-                                    text __(v["nome_curto"]) style "nb_secao" size tam xmaximum 440
+                                    text __(v["nome_curto"]) style "app_nb_secao" size tam xmaximum 440
                                     textbutton _("Ver detalhes"):
-                                        style "nb_botao"
+                                        style "app_nb_botao"
                                         text_size (tam - 2)
                                         id ("portal_comparar_detalhes_" + v["id"])
                                         action [SetScreenVariable("escolhida", v["id"]), SetScreenVariable("vista", "detalhe")]
                         for chave, rotulo in (("produto", _("O produto")), ("proposito", _("Propósito")), ("ambiente", _("Equipe e ambiente"))):
                             vbox:
                                 spacing 6
-                                text rotulo style "nb_secao" size (tam - 2)
+                                text rotulo style "app_nb_secao" size (tam - 2)
                                 hbox:
                                     spacing 24
                                     for v in PORTAL_VAGAS:
                                         vbox:
                                             xsize 440
-                                            text __(v[chave]) style "nb_texto" size (tam - 2) xmaximum 430
+                                            text __(v[chave]) style "app_nb_texto" size (tam - 2) xmaximum 430
                         vbox:
                             spacing 6
-                            text _("Atividades") style "nb_secao" size (tam - 2)
+                            text _("Atividades") style "app_nb_secao" size (tam - 2)
                             hbox:
                                 spacing 24
                                 for v in PORTAL_VAGAS:
@@ -273,10 +398,10 @@ screen portal_vagas():
                                         xsize 440
                                         spacing 6
                                         for a in v["atividades"]:
-                                            text ("• " + __(a)) style "nb_texto" size (tam - 2) xmaximum 430
+                                            text ("• " + __(a)) style "app_nb_texto" size (tam - 2) xmaximum 430
                         vbox:
                             spacing 6
-                            text _("Temas de aprendizagem") style "nb_secao" size (tam - 2)
+                            text _("Temas de aprendizagem") style "app_nb_secao" size (tam - 2)
                             hbox:
                                 spacing 24
                                 for v in PORTAL_VAGAS:
@@ -284,9 +409,9 @@ screen portal_vagas():
                                         xsize 440
                                         spacing 6
                                         for a in v["aprendizagem"]:
-                                            text ("• " + __(a)) style "nb_texto" size (tam - 2) xmaximum 430
+                                            text ("• " + __(a)) style "app_nb_texto" size (tam - 2) xmaximum 430
                 textbutton _("Voltar às vagas"):
-                    style "nb_botao"
+                    style "app_nb_botao"
                     text_size tam
                     id "portal_comparar_voltar"
                     action SetScreenVariable("vista", "lista")
@@ -298,12 +423,13 @@ screen portal_vagas():
                     vbox:
                         yalign 0.5
                         spacing 4
-                        text portal_empresa(vaga["id"]) style "nb_secao" size tam
-                        text __(vaga["titulo"]) style "nb_texto" size (tam + 2) bold True xmaximum 1200
+                        text portal_empresa(vaga["id"]) style "app_nb_secao" size tam
+                        text __(vaga["titulo"]) style "app_nb_texto" size (tam + 2) bold True xmaximum 1200
+                        text (__("Estágio com bolsa") + (" · " + vagas_marca(vaga["id"]) if vagas_marca(vaga["id"]) else "")) style "app_nb_texto" size tam
                 viewport:
                     id "portal_detalhe_rolagem"
                     style_prefix "nb"
-                    ysize 540
+                    ysize 510
                     mousewheel True
                     draggable True
                     pagekeys True
@@ -316,37 +442,37 @@ screen portal_vagas():
                         for chave, rotulo in (("produto", _("O produto")), ("proposito", _("Propósito")), ("ambiente", _("Equipe e ambiente"))):
                             vbox:
                                 spacing 4
-                                text rotulo style "nb_secao" size (tam - 2)
-                                text __(vaga[chave]) style "nb_texto" size tam xmaximum 1300
+                                text rotulo style "app_nb_secao" size (tam - 2)
+                                text __(vaga[chave]) style "app_nb_texto" size tam xmaximum 1300
                         vbox:
                             spacing 4
-                            text _("Quem você pode conhecer") style "nb_secao" size (tam - 2)
+                            text _("Quem você pode conhecer") style "app_nb_secao" size (tam - 2)
                             use portal_equipe(vaga, tam)
                         vbox:
                             spacing 4
-                            text _("O que você vai fazer") style "nb_secao" size (tam - 2)
+                            text _("O que você vai fazer") style "app_nb_secao" size (tam - 2)
                             for a in vaga["atividades"]:
-                                text ("• " + __(a)) style "nb_texto" size tam xmaximum 1300
+                                text ("• " + __(a)) style "app_nb_texto" size tam xmaximum 1300
                         vbox:
                             spacing 4
-                            text _("O que você vai aprender") style "nb_secao" size (tam - 2)
+                            text _("O que você vai aprender") style "app_nb_secao" size (tam - 2)
                             for a in vaga["aprendizagem"]:
-                                text ("• " + __(a)) style "nb_texto" size tam xmaximum 1300
-                        text portal_convite_texto(vaga["id"]) style "nb_dica" size (tam - 2)
+                                text ("• " + __(a)) style "app_nb_texto" size tam xmaximum 1300
+                        text portal_convite_texto(vaga["id"]) style "app_nb_dica" size (tam - 2)
                 hbox:
                     spacing 22
                     textbutton _("Voltar às vagas"):
-                        style "nb_botao"
+                        style "app_nb_botao"
                         text_size tam
                         id "portal_detalhe_voltar"
                         action SetScreenVariable("vista", "lista")
                     textbutton _("Comparar as três"):
-                        style "nb_botao"
+                        style "app_nb_botao"
                         text_size tam
                         id "portal_comparar"
                         action SetScreenVariable("vista", "comparar")
                     textbutton _("Candidatar-me"):
-                        style "nb_botao"
+                        style "app_nb_botao"
                         text_size tam
                         id "portal_candidatar"
                         action Show("portal_confirmacao", rota=vaga["id"])
@@ -369,36 +495,36 @@ screen portal_confirmacao(rota):
         xsize 1760
         vbox:
             spacing 22
-            text _("Confirmar candidatura") style "nb_titulo"
+            text _("Confirmar candidatura") style "app_nb_titulo"
             hbox:
                 spacing 48
                 vbox:
                     xsize 520
                     spacing 16
-                    text __(vaga["titulo"]) style "nb_texto" size (tam + 2) bold True
-                    text portal_empresa(rota) style "nb_secao" size tam
-                    text __(vaga["produto"]) style "nb_texto" size tam id "portal_confirm_produto"
-                    text _("Não existe vaga certa, e você não volta a escolher depois de enviar.") style "nb_texto" size tam
-                    text portal_convite_texto(rota) style "nb_dica" size tam
+                    text __(vaga["titulo"]) style "app_nb_texto" size (tam + 2) bold True
+                    text portal_empresa(rota) style "app_nb_secao" size tam
+                    text __(vaga["produto"]) style "app_nb_texto" size tam id "portal_confirm_produto"
+                    text _("Não existe vaga certa, e você não volta a escolher depois de enviar.") style "app_nb_texto" size tam
+                    text portal_convite_texto(rota) style "app_nb_dica" size tam
                 vbox:
                     xsize 1096
                     spacing 14
-                    text _("Por que você quer este estágio?") style "nb_secao" size (tam + 4)
+                    text _("Por que você quer este estágio?") style "app_nb_secao" size (tam + 4)
                     frame:
                         style "nb_documento"
                         padding (24, 18)
                         ysize (112 if texto_maior_ativo() else 92)
                         if motivo:
-                            text __(motivo[2]) style "nb_documento_texto" size tam yalign 0.5 id "portal_motivo_frase"
+                            text __(motivo[2]) style "app_nb_documento_texto" size tam yalign 0.5 id "portal_motivo_frase"
                         else:
-                            text _("{s}Busco crescimento em uma empresa inovadora{/s}") style "nb_documento_meta" size tam yalign 0.5 id "portal_motivo_frase" alt _("Busco crescimento em uma empresa inovadora. Riscado.")
-                    text (__(motivo[3]) if motivo else _("Você começa a escrever. Serve para qualquer vaga do Brasil, e você apaga.")) style "nb_dica" size tam id "portal_motivo_nota" min_width 1096
+                            text _("{s}Busco crescimento em uma empresa inovadora{/s}") style "app_nb_documento_meta" size tam yalign 0.5 id "portal_motivo_frase" alt _("Busco crescimento em uma empresa inovadora. Riscado.")
+                    text (__(motivo[3]) if motivo else _("Você começa a escrever. Serve para qualquer vaga do Brasil, e você apaga.")) style "app_nb_dica" size tam id "portal_motivo_nota" min_width 1096
                     vpgrid:
                         cols 2
                         spacing 12
                         for m in MOTIVOS_ESTAGIO:
                             textbutton __(m[1]):
-                                style "painel_botao"
+                                style "app_nb_painel_botao"
                                 xsize 542
                                 ysize (100 if texto_maior_ativo() else 66)
                                 text_size tam
@@ -411,14 +537,14 @@ screen portal_confirmacao(rota):
                 spacing 24
                 xalign 1.0
                 textbutton _("Voltar aos detalhes"):
-                    style "painel_botao"
+                    style "app_nb_painel_botao"
                     text_size tam
                     id "portal_confirm_voltar"
                     # Alcança a coluna da esquerda: sem isto, a seta para baixo pulava para o menu rápido.
                     keyboard_focus_insets (-630, 0, 0, 0)
                     action [Function(portal_rascunho_guarda, ""), Hide("portal_confirmacao")]
                 textbutton _("Enviar"):
-                    style "painel_principal"
+                    style "app_nb_painel_principal"
                     text_size tam
                     text_insensitive_color "#a4adb7"
                     id "portal_confirmar"
@@ -445,18 +571,18 @@ screen convite_resposta(rota):
                 add Transform(Image(vaga["marca"], optimize_bounds=False), xysize=(84, 84), fit="contain") yalign 0.5
                 vbox:
                     yalign 0.5
-                    text portal_empresa(rota) style "nb_secao" size tam
-                    text _("Resposta à sua candidatura") style "nb_texto" size (tam + 2) bold True
-            text _("Recebemos a sua candidatura e queremos começar o estágio com você. Venha ainda hoje conhecer a equipe e o projeto.") style "nb_texto" size tam xmaximum 1180
+                    text portal_empresa(rota) style "app_nb_secao" size tam
+                    text _("Resposta à sua candidatura") style "app_nb_texto" size (tam + 2) bold True
+            text _("Recebemos a sua candidatura e queremos começar o estágio com você. Venha ainda hoje conhecer a equipe e o projeto.") style "app_nb_texto" size tam xmaximum 1180
             frame:
                 style "nb_cartao"
                 vbox:
                     spacing 6
-                    text (_("Dia: ") + __(PORTAL_CONVITE_DIA)) style "nb_texto" size tam id "convite_dia"
-                    text (_("Horário: ") + portal_hora_texto(vaga["convite_hora"])) style "nb_texto" size tam id "convite_hora"
-                    text (_("Local: ") + __(vaga["convite_local"])) style "nb_texto" size tam id "convite_local"
+                    text (_("Dia: ") + __(PORTAL_CONVITE_DIA)) style "app_nb_texto" size tam id "convite_dia"
+                    text (_("Horário: ") + portal_hora_texto(vaga["convite_hora"])) style "app_nb_texto" size tam id "convite_hora"
+                    text (_("Local: ") + __(vaga["convite_local"])) style "app_nb_texto" size tam id "convite_local"
             textbutton _("Preparar a saída"):
-                style "nb_botao"
+                style "app_nb_botao"
                 text_size tam
                 id "convite_continuar"
                 default_focus True
@@ -487,10 +613,10 @@ screen curriculo_inicial():
     use janela_notebook(_("Currículo"), largura=largura, altura=altura):
         vbox:
             spacing 22
-            text _("Atualize o currículo antes de procurar vagas.") style "nb_texto" size tam
+            text _("Atualize o currículo antes de procurar vagas.") style "app_nb_texto" size tam
             vbox:
                 spacing 8
-                text _("Nome (opcional; sem nome, usamos Alex)") style "nb_secao" size (tam - 2)
+                text _("Nome (opcional; sem nome, usamos Alex)") style "app_nb_secao" size (tam - 2)
                 frame:
                     background Solid("#99ccff")
                     padding (3, 3)
@@ -506,8 +632,8 @@ screen curriculo_inicial():
                             action Show("editor_toque", alvo=ScreenVariableInputValue("nome", default=False), titulo=_("Nome no currículo"), limite=CURRICULO_NOME_MAX, excluir=CURRICULO_NOME_PROIBIDOS)
                             hbox:
                                 spacing 16
-                                text (nome or _("Toque para escrever")) size tam color ("#ffffff" if nome else "#9fb3c4") xsize (campo - 320)
-                                text _("Editar nome") size (tam - 4) color "#99ccff" yalign 0.5
+                                text (nome or _("Toque para escrever")) font gui.aparelho_text_font size tam color ("#ffffff" if nome else "#9fb3c4") xsize (campo - 320)
+                                text _("Editar nome") font gui.aparelho_text_font size (tam - 4) color "#99ccff" yalign 0.5
                     else:
                         frame:
                             background Solid("#1f2730")
@@ -520,15 +646,15 @@ screen curriculo_inicial():
                                 exclude CURRICULO_NOME_PROIBIDOS
                                 size tam
                                 color "#ffffff"
-                text _("Até [CURRICULO_NOME_MAX] caracteres. Na história você será [previa!q].") style "nb_dica" size (tam - 4)
+                text _("Até [CURRICULO_NOME_MAX] caracteres. Na história você será [previa!q].") style "app_nb_dica" size (tam - 4)
             vbox:
                 spacing 8
-                text _("Tratamento (opcional)") style "nb_secao" size (tam - 2)
+                text _("Tratamento (opcional)") style "app_nb_secao" size (tam - 2)
                 hbox:
                     spacing 18
                     for g, rotulo in (("Feminino", _("Feminino")), ("Masculino", _("Masculino")), ("Outro", _("Outro"))):
                         textbutton rotulo:
-                            style "nb_botao"
+                            style "app_nb_botao"
                             text_size tam
                             if celular:
                                 xsize 520
@@ -540,7 +666,7 @@ screen curriculo_inicial():
                             # Tocar de novo desmarca: a escolha continua opcional.
                             action SetScreenVariable("genero", "" if genero == g else g)
             textbutton _("Salvar currículo e procurar vagas"):
-                style "nb_botao"
+                style "app_nb_botao"
                 text_size tam
                 if celular:
                     xsize campo
@@ -582,3 +708,138 @@ label portal_vagas_candidatura:
         $ inventario_feedback("confirmacao", "ui_confirm", 1)
         return portal_vaga_escolhida
     return None
+
+
+# -------------------------------
+# O APLICATIVO VAGAS: o mural depois da escolha
+# -------------------------------
+# Só leitura. Depois da candidatura não há botão de se candidatar nem aviso novo; as outras duas
+# continuam abertas para ler. A marca "Você já viveu esta" vem do álbum de finais, entre partidas.
+
+screen vagas_notebook(aberta, confirma):
+    $ minha = vagas_minha()
+    $ fim = vagas_epilogo()
+    add vagas_mural(1620, 966)
+    for i, v in enumerate(PORTAL_VAGAS):
+        $ rota = v["id"]
+        fixed:
+            pos (34 + i * 528, (62, 44, 54)[i])
+            xysize (496, 770)
+            at Transform(rotate=(0, -1, 0)[i], rotate_pad=False, subpixel=True)
+            use vaga_cartaz(rota, 496, 770, _("Fechar") if aberta == rota else _("Ler a vaga"), SetScreenVariable("aberta", None if aberta == rota else rota), "vagas_ler_" + rota, lendo=(aberta == rota))
+    frame:
+        style "empty"
+        background Solid("#2c3932")
+        padding (22, 12)
+        pos (34, 860)
+        xysize (1552 if not (fim and epi_vaga) else 780 if confirma else 1130, 84)
+        text (_("O que você não salvou se perde. O jogo volta ao menu, e a nova partida começa na primeira manhã.") if confirma else _("Você pode reler as outras duas ou viver outra vaga desde o primeiro dia.") if fim else _("Estágio de aprendizagem: nenhuma vaga promete efetivação, e nenhuma é a resposta certa.")) id "vagas_rodape" style "app_t" size (app_tam(23) if not confirma else 23) color "#ffffff" yalign .5
+    if fim and epi_vaga and confirma:
+        hbox:
+            pos (830, 860)
+            spacing 10
+            use app_botao(_("Salvar antes"), ShowMenu("save"), "vagas_salvar", larg=230, h=84, t=23, primeiro=True)
+            use app_botao(_("Sair sem salvar"), Function(renpy.full_restart), "vagas_recomecar", larg=270, h=84, t=23)
+            use app_botao(_("Ficar aqui"), SetScreenVariable("confirma", False), "vagas_ficar", larg=236, h=84, t=23)
+    elif fim and epi_vaga:
+        fixed:
+            pos (1188, 860)
+            xysize (398, 84)
+            use app_botao(_("Começar por outra vaga"), SetScreenVariable("confirma", True), "vagas_perguntar", h=84, t=24)
+
+screen vagas_celular(aberta):
+    $ minha = vagas_minha()
+    add Solid("#eef0ec")
+    vbox:
+        viewport:
+            id "vagas_rolagem"
+            xysize (612, 858)
+            mousewheel True
+            draggable True
+            pagekeys True
+            arrowkeys (aberta is not None)
+            scrollbars "vertical"
+            style_prefix "app"
+            vscrollbar_keyboard_focus False
+            vbox:
+                xsize 600
+                spacing 14
+                null height 4
+                if minha:
+                    $ v = VAGAS_CARTAZ[minha]
+                    frame:
+                        style "empty"
+                        background pal_caixa("#ffffff", "#5c6e63", 3)
+                        padding (3, 3, 3, 16)
+                        xpos 20
+                        xsize 562
+                        vbox:
+                            spacing 8
+                            add vagas_foto(minha, 556, 170)
+                            frame:
+                                style "empty"
+                                padding (20, 2)
+                                vbox:
+                                    spacing 7
+                                    text _("✓ Você está nesta") id "vagas_minha" style "app_t" size app_tam(23) bold True color "#1d5b2f"
+                                    text v["nome"] style "app_t" size app_tam(32) bold True color "#1d2a30"
+                                    text v["titulo"] style "app_t" size app_tam(24) color "#1d2a30"
+                                    text _("Estágio com bolsa") style "app_t" size app_tam(22) bold True color "#1d2a30"
+                                    add Solid("#c4ccc7") ysize 2
+                                    text _("Você: candidatura enviada na primeira manhã.") style "app_t" size app_tam(22) color "#1d2a30"
+                                    text (__("Resposta no mesmo dia: convite para as {hora}, {lugar}.").format(hora=portal_hora_texto(portal_vaga(minha)["convite_hora"]), lugar=__(portal_vaga(minha)["convite"]))) style "app_t" size app_tam(22) color "#1d2a30"
+                    text _("As outras duas daquela manhã") style "app_t" size app_tam(25) bold True color "#1d2a30" xpos 20
+                for dados in PORTAL_VAGAS:
+                    $ rota = dados["id"]
+                    if rota != minha:
+                        $ v = VAGAS_CARTAZ[rota]
+                        $ on = aberta == rota
+                        frame:
+                            style "empty"
+                            background pal_caixa("#ffffff", "#a9b4ae", 2)
+                            padding (2, 2)
+                            xpos 20
+                            xsize 562
+                            vbox:
+                                button:
+                                    style "app_b"
+                                    id ("vagas_ler_" + rota)
+                                    xsize 558
+                                    padding (6, 6)
+                                    background Solid("#ffffff")
+                                    hover_background app_fundo("#ffe9a3")
+                                    action [SetScreenVariable("aberta", None if on else rota), If(on, None, Scroll("vagas_rolagem", "vertical increase", amount=320))]
+                                    alt (__(v["nome"]) + ". " + __(v["titulo"]) + ". " + __("Estágio com bolsa") + (". " + vagas_marca(rota) if vagas_marca(rota) else "") + ". " + (__("Aberto") if on else __("Abrir")))
+                                    hbox:
+                                        spacing 14
+                                        add vagas_foto(rota, 116, 116)
+                                        vbox:
+                                            xsize 410
+                                            yalign .5
+                                            text v["nome"] style "app_t" size app_tam(24) bold True color "#1d2a30"
+                                            text v["titulo"] style "app_t" size app_tam(22) color "#1d2a30"
+                                            text _("Estágio com bolsa") style "app_t" size app_tam(22) bold True color "#1d2a30"
+                                            if vagas_marca(rota):
+                                                text vagas_marca(rota) id ("vaga_marca_" + rota) style "app_t" size app_tam(22) bold True color "#1d5b2f"
+                                if on:
+                                    frame:
+                                        style "empty"
+                                        padding (18, 8, 14, 16)
+                                        vbox:
+                                            spacing 8
+                                            text v["pergunta"] style "app_t" size app_tam(23) italic True color "#1d2a30"
+                                            for linha in dados["atividades"]:
+                                                text ("• " + __(linha)) style "app_t" size app_tam(22) color "#1d2a30"
+                null height 20
+
+screen app_vagas(aparelho="celular"):
+    modal True
+    zorder 115
+    default aberta = None
+    default confirma = False
+    if aparelho == "notebook":
+        use notebook_moldura(_("Portal de estágios"), "#2c3932", _("O estágio acabou. O mural ficou.") if vagas_epilogo() else _("Sua candidatura foi aceita na semana 1.") if vagas_minha() else _("Três vagas abertas hoje.")):
+            use vagas_notebook(aberta, confirma)
+    else:
+        use celular_moldura(_("Vagas"), "#5c6e63", _("O estágio acabou. O mural ficou.") if vagas_epilogo() else _("Sua candidatura") if vagas_minha() else _("Três vagas abertas hoje."), "#eef0ec"):
+            use vagas_celular(aberta)

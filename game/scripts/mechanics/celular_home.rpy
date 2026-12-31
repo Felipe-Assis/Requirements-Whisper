@@ -51,7 +51,7 @@ define CEL_AVISOS = {
     ("granago", "copia"): _("Cópia de teste instalada"),
     ("byebyefumo", "copia"): _("Cópia com ficha fictícia"),
     ("compasso", "reaberto"): _("Edson reabriu o 48213"),
-    ("wiki", "novo"): _("Valéria criou a página das 72 horas"),
+    ("wiki", "novo"): _("A página das 72 horas está na wiki"),
     ("agenda", "reuniao"): _("Reunião na terça, às 10h"),
     ("joguinhos", "novo"): _("Tem jogo novo no celular"),
     ("copa", "novo"): _("O botão virou “Enviar pedido”"),
@@ -370,8 +370,10 @@ style cel_app is button:
     padding (0, 6)
 
 # O aparelho: corpo, tela e nada mais. O conteúdo tem 612 por 1008.
-screen celular_corpo(centro=0.5, papel=None):
-    add Solid("#080b12b8")
+# veu=False deixa a cena clara em volta, quando alguém fala ao lado do aparelho.
+screen celular_corpo(centro=0.5, papel=None, veu=True):
+    if veu:
+        add Solid("#080b12b8")
     fixed:
         xysize (646, 1042)
         xpos centro
@@ -385,11 +387,11 @@ screen celular_corpo(centro=0.5, papel=None):
             transclude
 
 # Aplicativo aberto dentro do aparelho. Volta com Return(), pelo botão ou por Esc.
-screen celular_moldura(titulo, cor="#2f6f8f", sub="", fundo="#fbfaf6", voltar=None, voltar_acao=None, voltar_id="celular_voltar"):
+screen celular_moldura(titulo, cor="#2f6f8f", sub="", fundo="#fbfaf6", voltar=None, voltar_acao=None, voltar_id="celular_voltar", veu=True):
     $ maior = texto_maior_ativo()
     $ acao_voltar = voltar_acao or Return()
     key "game_menu" action acao_voltar
-    use celular_corpo(papel=AlphaMask(Fixed(Solid(fundo), Solid(cor, ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png")):
+    use celular_corpo(papel=AlphaMask(Fixed(Solid(fundo), Solid(cor, ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png"), veu=veu):
         text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
         hbox:
             pos (16, 48)
@@ -887,4 +889,5 @@ label chat_no_aparelho(cid):
     call screen chat_with_backend(char_name=papo_nome(cid), char_image=AMIGOS_DATA.get(cid, {}).get("portrait"))
     $ chat_audio_parar()
     $ chat_fechar()
+    call jogos_papo_partida(cid) from _chat_no_aparelho_partida
     return

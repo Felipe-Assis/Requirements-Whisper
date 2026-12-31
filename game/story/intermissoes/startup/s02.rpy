@@ -29,11 +29,16 @@ label im_startup_s2_ajudar_st_techlead:
     "{i}Primeira: funções na nuvem em vez de um servidor ligado o tempo todo.{/i}"
     st_techlead "O contexto é equipe pequena, dinheiro curto e o uso todo concentrado no almoço. Servidor ligado de madrugada é luz acesa em casa vazia."
     st_techlead "E o que a gente perde: quando a função fica um tempo parada, ela precisa acordar. Aí a primeira chamada demora mais."
-    "{i}Você escreve. Ele lê por cima do seu ombro e troca uma palavra só.{/i}"
+
     "{i}Segunda: o app funciona sem internet e sincroniza depois.{/i}"
     st_techlead "Essa é porque estudante anda de ônibus, entra em túnel, almoça em subsolo. Sem isso, metade dos gastos nem ia ser lançada."
-    st_techlead "Em troca, ficam dois lugares guardando o mesmo dado. Toda vez que eles discordam, alguém tem que decidir quem tem razão."
-    "{i}Você lembra do lanche duplicado no túnel. Não diz nada, mas anota ao lado, a lápis.{/i}"
+    st_techlead "Em troca, ficam dois lugares guardando o mesmo dado. Se eles discordam, alguém tem que decidir."
+    menu (tipo="conversa"):
+        "{i}Você para a caneta em \"dois lugares\".{/i}"
+        "E quem decide hoje?":
+            st_techlead "Hoje? Quem chegar por último. Escreve isso também, sem enfeitar."
+        "E se os dois tiverem razão?":
+            st_techlead "Aí o total soma os dois. Boa, põe essa no papel."
     "{i}Terceira: React Native, um código só para Android e iPhone.{/i}"
     show st_techlead serious at planos_posicao(right_zoom)
     st_techlead "Contexto... hum."
@@ -46,10 +51,10 @@ label im_startup_s2_ajudar_st_techlead:
     with dissolve
     show st_techlead neutral at planos_posicao(right_zoom)
     st_techlead "Viu só? Ninguém anotou, virou lenda."
-    st_techlead "Deve ter sido uma boa escolha. Mas se hoje ninguém sabe dizer por quê, também não vai perceber quando ela deixar de ser boa."
-    "{i}Vocês escrevem a terceira página assim mesmo, com o contexto marcado: \"a reconstruir\".{/i}"
+    st_techlead "Se ninguém sabe por quê, também não vai perceber quando ela deixar de ser boa."
+    "{i}A terceira página fica com o contexto marcado: \"a reconstruir\".{/i}"
     st_techlead "Obrigado. Isso aqui é a planta da obra: quem vier reformar vai saber onde passa o cano."
-    st_techlead "E guarda uma cópia, que daqui a seis meses pode ser você procurando o cano."
+
     hide st_techlead
     with dissolve
     return
@@ -63,12 +68,16 @@ label im_startup_s2_conversar_st_techlead:
     show st_techlead thinking at planos_posicao(right_zoom)
     $ cam25_foco(0.75, 0.34, 1.10, t=2.2)
     st_techlead "Só uma pergunta: ela disse a hora?"
-    "{i}Você procura nas anotações. Semana passada, voltando do campus. Hora, nenhuma.{/i}"
-    st_techlead "Hum. Não tem problema, ela contou o que importava pra ela."
-    st_techlead "Mas repara: toda história boa tem hora e lugar. Bug também."
+    menu (tipo="conversa"):
+        "{i}Nas suas anotações: semana passada, voltando do campus. Hora, nenhuma.{/i}"
+        "Não disse, e eu não perguntei.":
+            st_techlead "Não tem problema, ela contou o que importava pra ela."
+        "Posso escrever e perguntar.":
+            st_techlead "Pode. Sem pressa, senão ela inventa uma."
+    st_techlead "Toda história boa tem hora e lugar. Bug também."
     show st_techlead neutral at planos_posicao(right_zoom)
-    st_techlead "Na cozinha é igual. \"O molho azedou\" não ajuda ninguém. Se me dizem \"azedou na quarta, depois que trocaram o fornecedor\", já é meio caminho."
-    "{i}Ele volta para a tela, mas deixa uma última frase no ar.{/i}"
+    st_techlead "\"O molho azedou\" não ajuda ninguém. \"Azedou na quarta\" já é meio caminho."
+
     st_techlead "Se já aconteceu um bug desses com você, guarda a hora, que eu vou querer saber."
     hide st_techlead
     with dissolve
@@ -84,9 +93,13 @@ label im_startup_s2_conversar_st_mobile:
     $ cam25_foco(0.25, 0.36, 1.07, t=5.0)
     st_mobile "Foi no primeiro app que eu publiquei, um controle de mesada. O gasto que a pessoa lançava às 23h50 aparecia no dia seguinte."
     st_mobile "Passei dois dias procurando, e era o fuso! O servidor tava em outro horário, aí dez minutos viravam um dia inteiro."
-    st_mobile "Até hoje eu confiro horário três vezes. Fuso horário? Pra mim é confuso horário."
     show st_mobile neutral at planos_posicao(left_zoom)
-    st_mobile "Mano, programador sofre com tempo de tudo que é jeito: é fuso, é relógio, é prazo..."
+    menu (tipo="conversa"):
+        st_mobile "Fuso horário? Pra mim é confuso horário."
+        "Essa você ensaiou.":
+            st_mobile "Várias vezes, mano. Nunca falha."
+        "Dois dias por dez minutos?":
+            st_mobile "Dois dias! Até hoje eu confiro horário três vezes."
     if st_partida_combinada:
         st_mobile "Amanhã tem a partida online. O link já tá no seu celular."
         "{i}Você confirma. Ele promete falar menos durante o jogo.{/i}"
@@ -107,8 +120,14 @@ label im_startup_s2_conversar_st_ceo:
     show st_ceo thinking at planos_posicao(center_zoom)
     st_ceo "Posso te perguntar uma coisa? Sem filtro."
     st_ceo "O que a [NOME_ST_ESTUDANTE] achou de mim na entrevista? Eu falei de Open Finance e ela fez uma cara..."
-    "{i}Você lembra da frase dela: medalha não paga almoço. E escolhe um jeito gentil de contar.{/i}"
-    st_ceo "É, eu imaginei."
+    menu (tipo="conversa"):
+        "{i}Você lembra da frase dela: medalha não paga almoço.{/i}"
+        "Ela falou de almoço, e você, de banco.":
+            st_ceo "Ai. Duas conversas na mesma mesa."
+        "Ela prestou atenção em você.":
+            st_ceo "Prestar atenção não é gostar, né? Pode falar."
+        "Por que você não pergunta pra ela?":
+            st_ceo "Porque ela responde! Mas você tem razão."
     st_ceo "Sabe por que eu falo desse jeito, \"tração\", \"engajamento\", \"escala\"? É a língua do fundo. Se eu não falo assim, eles nem me escutam."
     show st_ceo neutral at planos_posicao(center_zoom)
     $ cam25_foco(0.50, 0.34, 1.14, t=1.8, desfoque=3.0)
@@ -123,12 +142,16 @@ label im_startup_s2_conversar_st_ceo:
 label im_startup_s2_estudar_sala_vidro:
     $ cam25_foco(0.30, 0.42, 1.08, t=7.0, desfoque=0.8)
     "{i}No canto da sala de vidro, longe da call do [NOME_ST_CEO], você abre o roteiro de segunda e as anotações da entrevista.{/i}"
-    "{i}Você pega duas canetas e passa por todas as perguntas que estavam na mesa, as que você fez e as que poderia ter feito: verde para as que abrem a conversa, vermelha para as que fecham.{/i}"
-    "{i}\"Qual funcionalidade você mais quer: modo escuro ou medalhas?\" Vermelho. A resposta seria um palpite entre duas soluções prontas, e ninguém descobriria o que dói.{/i}"
+    "{i}Você passa por todas as perguntas com duas canetas: verde para as que abrem a conversa, vermelha para as que fecham.{/i}"
+    "{i}\"Qual funcionalidade você mais quer: modo escuro ou medalhas?\" Vermelho. A resposta seria um palpite entre duas soluções prontas.{/i}"
     "{i}\"Me conta a última vez em que isso aconteceu?\" Verde. Daí saíram o ônibus, o almoço de R$ 20 e os três dias sem usar.{/i}"
-    "{i}\"Você usaria mais se a tela tivesse menos botões?\" Vermelho. Sim ou não confirma uma ideia nossa. Não descobre nada dela.{/i}"
     "{i}No fim, o padrão aparece sozinho: quem pergunta \"como\" e \"me conta\" ouve um episódio. Quem pergunta \"você gostaria\" ouve uma opinião.{/i}"
-    "{i}Você copia o padrão para o caderno, com um exemplo de cada lado.{/i}"
+    menu (tipo="vida"):
+        "{i}Sobra um canto da folha para a sua próxima pergunta.{/i}"
+        "\"Como você confere o total?\"":
+            "{i}Verde. O caderno dela deve aparecer nessa resposta.{/i}"
+        "\"O que você faz quando trava?\"":
+            "{i}Verde. Ninguém responde isso com sim ou não.{/i}"
     $ cam25_sai(1.0)
     call interior_examinar("trocado_roteiro") from _interior_trocado_roteiro
     return
@@ -146,9 +169,14 @@ label im_startup_s2_conversar_st_mentora:
     st_mentora "Quando a briga é por solução, eu volto pro problema, porque pelo problema ninguém briga."
     st_mentora "E repito com as palavras da pessoa, nunca com as minhas. \"Você quer abrir o app e confiar no número.\" Pronto, nisso os dois concordam."
     show st_mentora neutral at planos_posicao(left_zoom)
-    st_mentora "Aprendi isso no banco, atendendo cliente bravo. Me conta, o que você teria feito?"
-    "{i}Você confessa que teria tentado convencer um dos dois. Ela ri.{/i}"
-    st_mentora "Todo mundo tenta, na primeira vez. A gente não convence ninguém, o que dá certo é achar o que os dois já querem."
+    menu (tipo="conversa"):
+        st_mentora "Aprendi isso no banco, atendendo cliente bravo. Me conta, o que você teria feito?"
+        "Tentado convencer um dos dois.":
+            st_mentora "Todo mundo tenta, na primeira vez. E aí são três brigando."
+        "Ficado em silêncio até passar.":
+            st_mentora "Às vezes funciona! Só que o assunto volta, na pior hora."
+        "Perguntado o que os dois queriam.":
+            st_mentora "Olha só. Eu demorei um ano de balcão pra chegar nisso."
     hide st_mentora
     with dissolve
     return
@@ -156,7 +184,7 @@ label im_startup_s2_conversar_st_mentora:
 label im_startup_s2_conversar_st_estudante:
     show st_estudante neutral at planos_posicao(right_zoom)
     with dissolve
-    "{i}No bandejão, [NOME_ST_ESTUDANTE] estuda Cálculo com um copo de suco já vazio do lado e o caderno de capa de flores embaixo da apostila.{/i}"
+    "{i}No bandejão, [NOME_ST_ESTUDANTE] estuda Cálculo com o caderno de capa de flores embaixo da apostila.{/i}"
     st_estudante "Oi! Senta. Já almocei, ó: bandejão, R$ 4,50, lançado e conferido."
     "{i}Você pergunta do caderno. Ela passa a mão na capa.{/i}"
     show st_estudante thinking at planos_posicao(right_zoom)
@@ -166,8 +194,14 @@ label im_startup_s2_conversar_st_estudante:
     st_estudante "Quando eu vim estudar no Rio, trouxe o costume. O caderno nunca ficou sem sinal, né?"
     show st_estudante base_positive at planos_posicao(right_zoom)
     "{i}Ela balança o chaveiro de boto-cor-de-rosa preso no zíper da mochila.{/i}"
-    st_estudante "Foi ela que me deu. Disse que boto encanta gente, e eu disse que ia encantar o professor de Cálculo."
-    st_estudante "Ainda não funcionou. Mas faltam duas provas!"
+    menu (tipo="conversa"):
+        st_estudante "Foi ela que me deu. Disse que boto encanta gente."
+        "E funciona?":
+            st_estudante "Com o professor de Cálculo, ainda não. Mas faltam duas provas!"
+        "Você sente falta de lá?":
+            st_estudante "Do barulho do rio. Aqui o que não para é o ônibus."
+        "O que ela acha do app?":
+            st_estudante "Ela pergunta onde fica a última página."
     hide st_estudante
     with dissolve
     $ cam25_sai(1.0)
@@ -182,11 +216,11 @@ label im_startup_s2_observar_bandejao:
     st_qualidade "Agora vem o mais difícil: a gente não ajuda. Nem com um dedinho apontando."
     hide st_qualidade
     with dissolve
-    "{i}Vocês sentam duas mesas atrás. O almoço já passou. A [NOME_ST_ESTUDANTE] está numa mesa com duas amigas da república, entre apostilas e celulares.{/i}"
+    "{i}Vocês sentam duas mesas atrás. A [NOME_ST_ESTUDANTE] está com duas amigas da república, entre apostilas e celulares.{/i}"
     show st_estudante neutral at planos_posicao(right_zoom)
     with dissolve
     "{i}Ela vai até o balcão da lanchonete e volta com um suco. Na mesa, começa a lançar: R$ 6. Antes de salvar, a amiga empurra uma nota para ela: \"Esse é por minha conta.\"{/i}"
-    "{i}Ela toca em Cancelar. E, logo em seguida, abre a lista. Desce, sobe, confere. Depois tira o caderno da mochila e confere de novo.{/i}"
+    "{i}Ela toca em Cancelar e abre a lista. Desce, sobe, confere. Depois tira o caderno da mochila e confere de novo.{/i}"
     "{i}Você anota: cancelou, conferiu a lista, conferiu o caderno. Doze segundos.{/i}"
     "{i}Nos vinte minutos seguintes, ela abre o total três vezes. Não lança nada novo. Só olha o número e fecha.{/i}"
     "{i}Sua mão quer levantar para perguntar por quê. A [NOME_ST_QUALIDADE] percebe e balança a cabeça, devagar.{/i}"
@@ -196,9 +230,13 @@ label im_startup_s2_observar_bandejao:
     $ cam25_foco(0.25, 0.36, 1.07, t=5.0)
     st_estudante "E aí? Fui uma boa cobaia?"
     st_qualidade "Cobaia nada! Você é especialista no próprio uso."
-    "{i}Você pergunta, com cuidado, por que ela conferiu tudo depois de cancelar o suco.{/i}"
     show st_estudante thinking at planos_posicao(right_zoom)
-    st_estudante "Ah... Nem percebi que eu fiz isso."
+    menu (tipo="conversa"):
+        "{i}Na sua folha, uma linha sublinhada: doze segundos.{/i}"
+        "O que você foi ver depois de cancelar o suco?":
+            st_estudante "Ah... Nem percebi que eu fiz isso."
+        "O que o caderno te diz que o app não diz?":
+            st_estudante "Que ficou do jeito que eu deixei."
     st_estudante "Depois daquele almoço duplicado, toda vez que eu desisto de um gasto, eu vou lá conferir se nada mudou."
     st_estudante "Tipo assim, eu cancelei, mas será que o app fez o que eu mandei? Prefiro olhar."
     show st_qualidade thinking at planos_posicao(left_zoom)
@@ -215,16 +253,19 @@ label im_startup_s2_conversar_st_qualidade:
     show st_qualidade neutral at planos_posicao(left_zoom)
     with dissolve
     st_qualidade "Já provou o bandejão? R$ 4,50, com suco! Oxe, é o melhor negócio do Rio."
-    st_qualidade "Arroz, feijão, farofa e uma carne que muda de nome todo dia. Eu venho até sem motivo."
-    "{i}Você pergunta como é observar alguém usando o app. Ela pensa antes de responder.{/i}"
+    st_qualidade "Arroz, feijão, farofa e uma carne que muda de nome todo dia."
     show st_qualidade thinking at planos_posicao(left_zoom)
-    st_qualidade "Ver é a parte fácil. Difícil é ficar quieta quando a pessoa erra."
-    st_qualidade "Ela toca no botão errado, você sabe onde tá o certo, e a mão chega a coçar."
+    menu (tipo="conversa"):
+        "{i}Ela olha uma mesa em que alguém mexe no celular.{/i}"
+        "É difícil só olhar?":
+            st_qualidade "Difícil é ficar quieta quando a pessoa erra. A mão chega a coçar."
+        "Você nunca ajuda? Nem um pouquinho?":
+            st_qualidade "Ajudei uma vez. Perdi o teste e ganhei um obrigada."
     st_qualidade "Só que, se eu ajudo, eu descubro como eu uso o app, e eu queria saber como ela usa."
     show st_qualidade neutral at planos_posicao(left_zoom)
     $ cam25_foco(0.25, 0.34, 1.14, t=1.8, desfoque=3.0)
     st_qualidade "Eu faço assim: sento bem longe, levo um caderno pra ocupar a mão e como devagar, que aí a boca também fica ocupada."
-    "{i}Ela aponta para o prato pela metade, com a seriedade de quem ensina um método.{/i}"
+
     hide st_qualidade
     with dissolve
     $ cam25_sai(1.2)

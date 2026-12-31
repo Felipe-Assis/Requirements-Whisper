@@ -66,7 +66,7 @@ label st_08_casa_sem2:
     with dissolve
     st_techlead "(mensagem) Boa noite, [player_name]. A [NOME_ST_QUALIDADE] me contou do gasto duplicado no túnel."
     $ papo_guardar("st_techlead", "chega:st_s2_horario")
-    st_techlead "(mensagem) Veja bem: fiquei curioso. Você lembra o horário exato? Se tiver, quero cruzar com os registros do servidor."
+    st_techlead "(mensagem) Fiquei curioso com uma coisa. Você lembra a hora exata em que isso aconteceu? Queria cruzar o horário com os registros do servidor."
     $ papo_guardar("st_techlead", "st_s2_horario:2")
     if st_incidente_sabado:
         "{i}Você confere a anotação da semana passada e responde: sábado, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"

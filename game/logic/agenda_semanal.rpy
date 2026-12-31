@@ -113,9 +113,10 @@ init python:
     def agenda_semana_visivel():
         conhecidas = list(store.im_feitas.get(current_route(), {}))
         semana = max([store.agenda_semana_atual, store.im_semana_atual] + conhecidas)
-        if current_route() not in store.im_noites_inicio and conhecidas and not store.im_semana_atual:
+        if current_route() not in store.im_noites_inicio and max(conhecidas, default=0) > 1 and not store.im_semana_atual:
             # Entre cenas de um save antigo, a última intermissão concluída
             # não prova em que dia da semana seguinte a partida parou.
+            # Na semana 1 o registro das noites ainda não existe em nenhuma partida.
             semana = max(semana, max(conhecidas) + 1)
         return max(1, min(8, semana))
 
@@ -358,12 +359,19 @@ init python:
             inicio = AGENDA_CHEGADA_TARDE.get((rota, semana, noite), AGENDA_INICIO)
         return "%02d:%02d–%02d:%02d" % (inicio // 60, inicio % 60, (inicio + 90) // 60, (inicio + 90) % 60)
 
+    def agenda_primeiras_noites(rota=None):
+        """Semana em que as noites começam, enquanto a primeira virada de semana não chega. Depois, None."""
+        rota = rota or current_route()
+        if rota in store.im_noites_inicio:
+            return None
+        return next((n for n in AGENDA_SEMANAS_NOITES if n > agenda_semana_visivel() and not (rota == "saude" and n == 2)), None)
+
     def agenda_motivo_semana(semana, rota=None):
         rota = rota or current_route()
         if rota == "saude" and semana == 2:
             return __("A entrevista e o café são no mesmo dia. Nesta semana, não há noite no campus.")
         if semana in AGENDA_SEMANAS_NOITES:
-            if agenda_noite_disponivel(semana, "terca", rota):
+            if agenda_noite_disponivel(semana, "terca", rota) or semana >= (agenda_primeiras_noites(rota) or 9):
                 return __("Duas noites no campus · 90 min por noite · chegada depois do expediente")
             return __("A semana já começou nesta partida. Se houver outra noite, ela aparece na próxima virada.")
         return __("Sem noite no campus nesta semana.")
@@ -372,6 +380,9 @@ init python:
         for proxima in range(max(semana + 1, agenda_semana_visivel()), 9):
             if any(agenda_editavel(proxima, noite, rota) for noite in AGENDA_NOITES):
                 return __("Próxima oportunidade: semana {n}, terça e quinta no campus.").format(n=proxima)
+        primeira = agenda_primeiras_noites(rota)
+        if primeira:
+            return __("As noites de estudo no campus começam na semana {n}, na terça e na quinta.").format(n=primeira)
         return __("As noites de estudo desta partida já ficaram para trás.")
 
     def agenda_efeito(atividade):

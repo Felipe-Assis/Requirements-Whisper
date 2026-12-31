@@ -103,7 +103,7 @@ label co_10_almoco:
                 co_dev "É por isso que eu já tô montando a planilha! Aprendi com ela que número sem fonte nem entra na reunião."
                 $ cam25_sai()
             "Como vocês decidem o que entra numa versão?":
-                co_mentora "Primeiro a gente olha o que resolve o problema de quem sofre com ele. Depois, o que cabe no tempo que a equipe tem de verdade."
+                co_mentora "A gente começa vendo quais pedidos vão ajudar mesmo quem está tendo o problema. Aí a equipe olha quanto tempo tem e o que consegue entregar."
                 co_mentora "Daqui a duas semanas a gente senta para decidir isso junto. Você vai ver que sempre sobra pedido e falta gente."
 
     $ advance_minutes(50)
@@ -132,7 +132,7 @@ label co_10_almoco:
     if get_friendship_point("co_qualidade") >= 4:
         co_qualidade "Quinta de manhã tem CAB. Se você quiser assistir, eu ponho o seu nome na lista de ouvintes. Leva caneta, porque sempre aparece pergunta difícil."
     else:
-        co_qualidade "De volta ao plano de testes. Ele não se revisa sozinho."
+        co_qualidade "Vou voltar para o plano de testes, que ele não vai se revisar sozinho."
 
     $ set_time(13, 30)
     hide co_legado

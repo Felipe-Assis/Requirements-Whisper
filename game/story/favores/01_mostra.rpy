@@ -36,7 +36,7 @@ label favor_historia_mostra_cena(etapa="preparar"):
                 favor_helena "Ótimo, tem gente que entende tudo só pela mesa. O crédito do exemplo vai pra quem fez, e o da montagem é seu."
         call screen mostra_mesa_cartoes(_("Os três cartões"), [(_("Problema"), _("As pessoas não sabem quais guarda-chuvas estão livres na sala de estudo.")), (_("Tentativa"), _("Etiquetas no suporte indicam o que pode ser retirado.")), (_("Resultado observado"), _("Duas pessoas encontraram um guarda-chuva. A devolução ainda não foi observada."))], [("problema", _("Começar pelo problema"), _("Problema → etiquetas → duas retiradas; devolução em aberto.")), ("tentativa", _("Começar pelas etiquetas"), _("Etiquetas → explicar o empréstimo → duas retiradas; devolução em aberto.")), ("resultado", _("Começar pelo resultado"), _("Duas retiradas → explicar o problema → mostrar a tentativa. Duas de quantas? Pergunta ainda aberta."))], origem=_("Exemplo ficcional da optativa · montagem local"), imagem=favor_historia_asset("cartoes_mostra"))
         if _return is False:
-            favor_helena "Vou deixar os cartões separados. Só não dá pra chamar isso de ensaio pronto ainda."
+            favor_helena "Vou deixar os cartões separados pra você. Quando der, a gente ensaia, que essa parte ainda falta."
             return False
         $ favor_escolher("mostra", "ordem", _return)
         if _return == "problema":
@@ -199,6 +199,6 @@ label favor_historia_mostra_cena(etapa="preparar"):
         elif favor_historia_valor("mostra", "ordem") == "resultado":
             favor_helena "Com o resultado na frente, a pessoa pergunta ‘duas de quantas?’ antes de saber qual é o problema. Hoje a gente puxa o problema mais pra perto. Obrigada!"
         else:
-            favor_helena "Hoje o primeiro cartão nem precisa gritar. Obrigada!"
+            favor_helena "Olha, daqui da porta já dá pra ler o primeiro cartão direitinho. Obrigada!"
         $ favor_retornar("mostra", "continuidade")
     return True
