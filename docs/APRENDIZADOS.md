@@ -295,3 +295,11 @@ Em 30/12/2026, `foto_titulo` da câmera apagou a função da foto da equipe, e o
 ## Suítes em paralelo na mesma cópia dividem `game/saves`
 
 Em 30/12/2026, `campeonato` e `favores_portas` caíram com erro de arquivo, e `g1_planos` leu a preferência que `evo_luz` deixou. As três passaram depois. Antes de rodar em paralelo, ponha um arquivo vazio chamado `saves` dentro de `game/` da cópia: o motor desiste dessa pasta e cada suíte fica só com o próprio `--savedir`.
+
+## Teste só de teclado que perde o foco
+
+Um caso de `evo_celular` falhou depois da junção da opção Só o texto, e a primeira suspeita foi a mudança. O mesmo caso falhava na versão sem ela. O registro do foco mostrou duas causas, as duas do ambiente de teste: o mouse de quem usa o PC, ao passar sobre a janela, tirava o foco posto por `renpy.set_focus`; e, sem um clique antes, a primeira tecla do teste sorteia uma posição e move o mouse. `rw_teste_sem_foco`, em `game/tests/global.rpy`, dá uma posição inicial ao mouse e ignora movimento que não veio do teste. Antes de culpar a mudança, rode o caso na versão sem ela. Use `suite::caso` para rodar um caso só.
+
+## Imagem que guarda números, no pacote web
+
+O pacote web regrava as imagens em WebP com perdas. Os mapas `beira_*.png` da água guardam medidas nos pixels, e a praia ganharia riscos verticais só no navegador. Toda imagem lida como dado entra em `keep_original`, em `tools/build-itch-web.py`, com um caso em `tools/test_build_itch_web.py`.

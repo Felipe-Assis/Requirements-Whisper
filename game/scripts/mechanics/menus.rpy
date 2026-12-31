@@ -9,7 +9,7 @@ default persistent.rw_reacoes_curtas = True
 default persistent.rw_toque_celular = False
 
 # Espaço entre as linhas de cada página: o maior que cabe sem rolagem, no texto normal e no maior.
-define PREF_RESPIRO = {"texto": (15, 11), "som": (18, 11), "imagem": (28, 24), "salvar": (36, 34)}
+define PREF_RESPIRO = {"texto": (12, 6), "som": (18, 11), "imagem": (28, 24), "salvar": (36, 34)}
 
 init python:
     def menu_tam():
@@ -78,8 +78,9 @@ screen menu_painel(titulo):
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
 
-# Linha e fio são dois itens da lista: quem dá o respiro é o vbox da página.
-screen pref_linha(rotulo, dica=None):
+# Linha e fio são dois itens da lista: quem dá o respiro é o vbox da página. Sem o fio, a linha
+# forma grupo com a de baixo.
+screen pref_linha(rotulo, dica=None, fio=True):
     $ tam = menu_tam()
     hbox:
         spacing 30
@@ -93,7 +94,8 @@ screen pref_linha(rotulo, dica=None):
             spacing 14
             yalign 0.5
             transclude
-    add Solid("#3a4652") ysize 2
+    if fio:
+        add Solid("#3a4652") ysize 2
 
 # Duas escolhas lado a lado. A da direita leva o id da preferência; a da esquerda, id + "_nao".
 screen pref_par(ident, ligado, ligar, desligar, nao=_("Desligado"), sim=_("Ligado"), rotulo=""):
@@ -142,14 +144,19 @@ screen preferences(pagina="texto"):
 
 screen pref_pagina_texto():
     $ tam = menu_tam()
-    use pref_linha(_("Tamanho do texto"), _("Maior aumenta falas, escolhas e telas.")):
-        use pref_par("pref_texto_maior", persistent.texto_maior, SetField(persistent, "texto_maior", True),
-                     SetField(persistent, "texto_maior", False), _("Normal"), _("Maior"), _("Tamanho do texto"))
-        text _("“Boas-vindas!”"):
-            style "nb_texto"
-            size (42 if persistent.texto_maior else gui.text_size)
-            yalign 0.5
-    use pref_linha(_("A fala aparece")):
+    fixed:
+        fit_first True
+        vbox:
+            spacing PREF_RESPIRO["texto"][texto_maior_ativo()]
+            use pref_linha(_("Tamanho do texto"), _("Maior aumenta falas, escolhas e telas."), fio=False):
+                use pref_par("pref_texto_maior", persistent.texto_maior, SetField(persistent, "texto_maior", True),
+                             SetField(persistent, "texto_maior", False), _("Normal"), _("Maior"), _("Tamanho do texto"))
+            use pref_linha(_("Caixa de fala"), _("Sem ela, a fala fica direto sobre o cenário.")):
+                use pref_par("pref_so_texto", persistent.rw_so_texto, SetField(persistent, "rw_so_texto", True),
+                             SetField(persistent, "rw_so_texto", False), _("Com caixa"), _("Só o texto"), _("Caixa de fala"))
+        # Um exemplo só para as duas escolhas.
+        add fala_exemplo(persistent.texto_maior, persistent.rw_so_texto) xalign 1.0
+    use pref_linha(_("A fala aparece"), fio=False):
         use pref_par("pref_texto_instantaneo", _preferences.text_cps == 0, Preference("text speed", 0),
                      If(_preferences.text_cps == 0, Preference("text speed", 40)), _("Letra por letra"), _("De uma vez"), _("A fala aparece"))
     use pref_linha(_("Velocidade das letras")):
@@ -159,7 +166,7 @@ screen pref_pagina_texto():
     use pref_linha(_("Pular também")):
         textbutton _("Texto não lido") style "painel_botao" text_size tam action Preference("skip", "toggle") id "pref_pular_nao_lido"
         textbutton _("Depois das escolhas") style "painel_botao" text_size tam action Preference("after choices", "toggle") id "pref_pular_escolhas"
-    use pref_linha(_("Destacar nomes e lugares")):
+    use pref_linha(_("Destacar nomes e lugares"), fio=False):
         use pref_par("pref_destaque_nomes", persistent.destaque_nomes, SetField(persistent, "destaque_nomes", True),
                      SetField(persistent, "destaque_nomes", False), rotulo=_("Destacar nomes e lugares"))
     use pref_linha(_("Palavras pontilhadas"), _("Toque na palavra para ler o que ela quer dizer.")):
