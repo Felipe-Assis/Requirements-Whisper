@@ -1018,6 +1018,26 @@ testsuite evo_celular:
         click id "celular_guardar"
         pause until "Celular guardado."
 
+    testcase lista_de_compras_nas_notas:
+        $ rw_celular_preparar("startup", 2)
+        $ momentos_vistos = []
+        assert eval cel_notas() == []
+        $ momentos_vistos = ["lista"]
+        assert eval [(n["titulo"], n["corpo"].split("\n"), n["semana"]) for n in cel_notas()] == [("Lista de compras", ["detergente", "esponja", "pão", "café"], 1)]
+        run Jump("rw_celular_cena")
+        advance until screen "celular_inicio"
+        click id "celular_app_notas"
+        pause until screen "app_notas"
+        click id "nota_0"
+        pause until id "nota_corpo"
+        screenshot rw_insp.cap("nota_compras")
+        click id "celular_voltar"
+        pause until id "nota_0"
+        click id "celular_voltar"
+        pause until screen "celular_inicio"
+        click id "celular_guardar"
+        pause until "Celular guardado."
+
     testcase fim_da_semana:
         parameter rota = ["startup", "saude", "corporativo"]
         parameter semana = [1, 2, 3, 4, 5, 6, 7]

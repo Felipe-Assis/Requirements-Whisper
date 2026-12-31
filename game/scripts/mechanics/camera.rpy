@@ -316,7 +316,7 @@ screen foto_limite(motivo):
             hbox:
                 spacing 16
                 if renpy.has_screen("app_notas"):
-                    textbutton _("Escrever em Notas") action Return("notas")
+                    textbutton _("Abrir Notas") action Return("notas")
                 textbutton _("Voltar à cena") action Return()
 
 screen foto_leitor(codigo):
