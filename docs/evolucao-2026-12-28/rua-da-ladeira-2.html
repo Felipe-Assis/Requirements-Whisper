@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Rua da Ladeira, segunda parte</title><style>
+@font-face{font-family:Ja;src:url(r16/a-Normal.ttf)}@font-face{font-family:Ja;font-weight:700;src:url(r16/a-Negrito.ttf)}@font-face{font-family:Ja;font-style:italic;src:url(r16/a-Italico.ttf)}
+:root{--tinta:#10302f;--suave:#45605f;--mar:#0b5f78;--areia:#f3ead9;--papel:#fffdf8;--linha:#c9bfa9;--caixa:#1c3238;--ouro:#b0943f;--folha:#a3cf3a}
+*{box-sizing:border-box}body{margin:0;background:var(--areia);color:var(--tinta);font:19px/1.55 Ja,system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:44px clamp(14px,4vw,52px) 90px}section{margin-top:72px}p{max-width:68ch;margin:.7em 0}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(2rem,4.4vw,3.4rem);max-width:18ch}h2{font-size:clamp(1.55rem,3vw,2.2rem)}h3{font-size:1.2rem}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #d1602f;outline-offset:3px}
+.linha{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}.linha button{background:var(--papel);border:2px solid var(--linha);border-radius:8px;padding:9px 16px;min-height:46px}.linha button.p{background:var(--mar);border-color:var(--mar);color:#fff}.linha button[aria-pressed=true]{background:var(--mar);border-color:var(--mar);color:#fff}
+.nota{color:var(--suave);font-size:.95em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 36px;margin-top:22px}.cols.d{grid-template-columns:1fr 1fr}.cols p{margin:.4em 0}
+blockquote{margin:10px 0;padding-left:16px;border-left:4px solid var(--mar)}blockquote p{margin:.25em 0}
+.voto{background:var(--papel);padding:28px clamp(18px,3vw,40px);border-radius:10px}.voto ol{padding-left:1.3em;margin-bottom:0}.voto li{margin:14px 0;max-width:72ch}
+.largo{position:relative;margin:22px 0 0;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#1c3238}
+.largo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.largo.alto>img.f{object-position:50% 0}
+.largo .y{inset:auto;width:auto;height:34%;bottom:1.8%;left:55.5%;object-fit:contain}
+.largo .s{position:absolute;left:55%;bottom:.9%;width:10%;height:2.6%;border-radius:50%;background:radial-gradient(#2a1c14aa,#2a1c1400 70%)}
+.grupo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:0;padding:0;margin:14px 0 0}.grupo legend{float:left;margin-right:6px;font-weight:700;min-width:5.2em}
+button[aria-pressed=true]{background:var(--mar)!important;border-color:var(--mar)!important;color:#fff}
+.grupo button{background:var(--papel);border:2px solid var(--linha);border-radius:8px;padding:9px 16px;min-height:46px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;align-items:end;background:var(--papel);border-radius:10px;padding:26px 18px 20px}
+.tres figure{margin:0;text-align:center}.tres img{height:clamp(230px,40vw,520px);max-width:100%;object-fit:contain}.tres figcaption{margin-top:12px;line-height:1.35}
+.par{display:grid;grid-template-columns:1fr 1.7fr;gap:30px;align-items:center;margin-top:22px}.par img{width:100%;border-radius:8px;display:block}
+@media(max-width:760px){.cols,.par{grid-template-columns:1fr}.tres{padding:16px 6px;gap:4px}.tres figcaption{font-size:.82em}.largo{margin-left:-14px;margin-right:-14px;border-radius:0;aspect-ratio:4/3}.grupo legend{float:none;width:100%}}
+
+.palco{position:relative;margin-top:20px;border-radius:10px 10px 0 0;overflow:hidden;aspect-ratio:16/9;background:#1c3238}
+.palco .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.palco .p{position:absolute;width:auto;object-fit:contain}
+.palco .so{position:absolute;height:2.4%;border-radius:50%;background:radial-gradient(#2a1c14aa,#2a1c1400 70%)}.palco.vista .fundo{transform:scale(1.3);object-position:50% 12%;transform-origin:var(--x,30%) 8%}
+.palco.vista.anda .fundo{animation:olhar 9s cubic-bezier(.45,0,.4,1) both}
+@keyframes olhar{from{transform-origin:22% 8%}to{transform-origin:88% 8%}}
+@media(prefers-reduced-motion:reduce){.palco.vista.anda .fundo{animation:none;transform:none}}
+.fala{background:var(--caixa);color:#fff;border-radius:0 0 10px 10px;padding:18px clamp(16px,3vw,32px);min-height:9.4em}.fala p{margin:.25em 0;max-width:74ch}.fala b{color:#f2cf6b}.fala .d{color:#c8d8d6;font-style:italic}
+.passos{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.passos button{background:var(--papel);border:2px solid var(--linha);border-radius:8px;padding:9px 18px;min-height:46px}.passos button.p{background:var(--mar);border-color:var(--mar);color:#fff}.passos button:disabled{opacity:.45;cursor:default}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.duas figure,.seis figure{margin:0}.duas img{width:100%;display:block;border-radius:8px}figcaption{margin-top:8px}
+.dupla{display:flex;justify-content:center;align-items:flex-end;gap:4%}.dupla img{height:clamp(180px,32vw,420px)!important;max-width:46%!important}
+.seis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;background:var(--papel);border-radius:10px;padding:22px 14px;margin-top:22px;text-align:center}.seis img{height:clamp(120px,21vw,290px);max-width:100%;object-fit:contain}.seis .b img{height:clamp(68px,12vw,165px)}
+table{border-collapse:collapse;margin-top:18px;width:100%}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--linha)}
+@media(max-width:760px){.palco{margin-left:-14px;margin-right:-14px;border-radius:0;aspect-ratio:4/3}.fala{margin:0 -14px;border-radius:0;min-height:12em}.duas{grid-template-columns:1fr}.seis{grid-template-columns:repeat(3,1fr)}.tres{grid-template-columns:1fr}.dupla img{height:230px!important}td:nth-child(3),th:nth-child(3){display:none}}
+</style></head><body><main>
+<h1>A Rua da Ladeira: a dupla e a vista</h1>
+<p style="font-size:1.12em">A Yasmin de coques está fechada, e o largo é o “Na porta de casa”. Aqui estão o menino, a vista lá do alto e os planos da cena. Nada disso entrou no jogo ainda.</p>
+
+<section style="margin-top:34px"><h2>1. Passe a cena</h2>
+<div class="palco" id="palco"></div><div class="fala" id="fala" aria-live="polite"></div>
+<div class="passos"><button type="button" id="volta">Voltar</button><button type="button" class="p" id="segue">Continuar</button><span class="nota" id="conta"></span></div>
+<fieldset class="grupo" data-g="sam"><legend>Samuel</legend><button type="button" data-v="a" aria-pressed="true">Camisa de time</button><button type="button" data-v="b" aria-pressed="false">Sardas</button><button type="button" data-v="c" aria-pressed="false">Tranças</button></fieldset>
+<fieldset class="grupo" data-g="laje"><legend>Vista</legend><button type="button" data-v="b" aria-pressed="true">A curva</button><button type="button" data-v="a" aria-pressed="false">A escada</button></fieldset>
+<p class="nota">É uma montagem para sentir o ritmo. No jogo, o fundo tem camadas que se mexem com profundidade, e na laje a dupla aparece de costas, junto à mureta. Esse desenho ainda falta.</p></section>
+
+<section><h2>2. Quem é o Samuel</h2>
+<p>É o garoto da pipa, que já aparecia no largo. Tem quase onze anos e mora no andar de cima da casa rosa. Risca o chão, narra tudo aos gritos, pede replay e marca com uma tampinha onde cada robô parou. <strong>A Yasmin escreve as ordens, decide se vale e tem a última palavra.</strong></p>
+<div class="tres"><figure><div class="dupla"><img src="r20/yasmin-neutral.webp" alt="Yasmin"><img src="r20/samuel-a.webp" alt="Samuel de camisa azul de time e cabelo curto com risco"></div><figcaption><strong>Camisa de time</strong><br>Narra como se fosse final</figcaption></figure><figure><div class="dupla"><img src="r20/yasmin-teimando.webp" alt="Yasmin de braços cruzados"><img src="r20/samuel-b.webp" alt="Samuel de cachos, sardas e curativo no joelho"></div><figcaption><strong>Sardas</strong><br>Curativo no joelho, cara de quem caiu ontem</figcaption></figure><figure><div class="dupla"><img src="r20/yasmin-positive.webp" alt="Yasmin rindo"><img src="r20/samuel-c.webp" alt="Samuel de tranças rente à cabeça e camiseta verde com faixa"></div><figcaption><strong>Tranças</strong><br>O mais barulhento dos três</figcaption></figure></div>
+<p><strong>Eu ficaria com o de camisa de time.</strong> Ele narra o robô como replay de gol, e a camisa já conta isso. O azul também separa bem os dois quando estão juntos.</p></section>
+
+<section><h2>3. A vista</h2>
+<p>É da laje do Samuel. Vocês sobem para chamar o Pingo quando o Bento dobrar a esquina, e você pode preferir ficar embaixo. O plano abre e vai da Torre até o Pão de Açúcar, sem ninguém falar.</p>
+<div class="duas"><figure><img src="r20/laje-b.webp" alt="Vista com a rua em curva à esquerda, o largo riscado de giz, o telhado do Centro Pontes, a Torre, a baía e o Pão de Açúcar"><figcaption><strong>A curva.</strong> A pipa fica perto do Pão de Açúcar, no fim do movimento da câmera.</figcaption></figure><figure><img src="r20/laje-a.webp" alt="Vista com a escada à esquerda, a pipa na antena, a Torre, a baía e o Pão de Açúcar com o bondinho"><figcaption><strong>A escada.</strong> O céu é mais rosado, e a pipa vem primeiro.</figcaption></figure></div>
+<p><strong>Eu ficaria com “A curva”.</strong> A câmera termina na pipa, e é dela que o Samuel fala em seguida.</p>
+<p>Tudo o que aparece já existe no jogo: o telhado do Centro Pontes e a casa amarela com o varal, a Torre com o heliponto, o guindaste do Cais, a baía e o Pão de Açúcar com o pico alto do mesmo lado que na janela do ônibus. O Casarão fica escondido, e o Cristo, fora do quadro.</p></section>
+
+<section><h2>4. Quem mais passa por lá</h2>
+<p>Uma pessoa por semana, uma vez cada, só quando você passeia pelo largo. Se ela já estiver em outro lugar da cidade, não aparece.</p>
+<table><tr><th>Semana</th><th>Quem</th><th>Por quê</th><th>O que diz</th></tr>
+<tr><td>4</td><td>Edson</td><td>Procura sinal de celular no almoço</td><td>“Aqui pega? Não pega. Ali pega? Então é ali que eu almoço.”</td></tr>
+<tr><td>5</td><td>Seu Ademar</td><td>Espera a vez no dominó</td><td>“Ele disse que sai quando perder. Eu devia ter perguntado quando foi a última vez.”</td></tr>
+<tr><td>6</td><td>Rafa</td><td>O salgado é mais barato</td><td>“Não espalha lá em casa, senão vira fila.” Na semana seguinte, foi ele que espalhou.</td></tr>
+<tr><td>7</td><td>Rayane</td><td>Passeio de bicicleta</td><td>“Subi sem parar até aqui. Agora eu paro o quanto eu quiser.”</td></tr></table>
+<h3 style="margin-top:34px">A sua ideia dos jogos do celular</h3>
+<p>Entra como uma piada, para quem já jogou “Xô, Pombo!”. Na tabela do jogo, o Pingo tem dez pontos, de uma rodada que abriu com a pata.</p>
+<blockquote><p><b>Samuel:</b> De pata? Vale isso?</p><p><b>Yasmin:</b> Vale. Ele só tem pata.</p><p><b>Samuel,</b> se você fez menos de dez: E tu fez quanto?… Tu perdeu pro Pingo?</p><p><b>Samuel,</b> se você fez dez ou mais: Vou contar pra ele. Ele quer revanche.</p></blockquote></section>
+
+<section><h2>5. A Yasmin em cena</h2>
+<div class="seis"><figure><img src="r20/yasmin-neutral.webp" alt=""><figcaption>Desconfiada</figcaption></figure><figure><img src="r20/yasmin-positive.webp" alt=""><figcaption>Rindo</figcaption></figure><figure><img src="r20/yasmin-teimando.webp" alt=""><figcaption>Teimando</figcaption></figure><figure><img src="r20/yasmin-thinking.webp" alt=""><figcaption>Pensando</figcaption></figure><figure><img src="r20/yasmin-apontando.webp" alt=""><figcaption>Apontando</figcaption></figure><figure class="b"><img src="r20/yasmin-giz.webp" alt=""><figcaption>Escrevendo no chão</figcaption></figure></div></section>
+
+<section class="voto"><h2>Para você votar</h2><ol>
+<li><strong>O Samuel.</strong> Camisa de time, sardas ou tranças? <em>Eu ficaria com a camisa de time.</em></li>
+<li><strong>A vista.</strong> “A curva” ou “A escada”? <em>Eu ficaria com “A curva”.</em></li>
+<li><strong>As visitas e a piada do Pingo.</strong> Alguma parece forçada?</li></ol></section>
+</main><script>
+const Y='r20/yasmin-',S={sam:'a',laje:'b'};let k=0;
+const im=(s,h,l,b,a)=>`<img class="p" src="${s}" alt="${a}" style="height:${h}%;left:${l}%;bottom:${b}%">`;
+const so=(l,w,b)=>`<span class="so" style="left:${l}%;width:${w}%;bottom:${b}%"></span>`;
+const C=[
+()=>({f:'largo',a:'O largo à tarde',p:so(29,14,1.2)+so(47,12.5,.9)+im(Y+'giz.webp',19,30,2,'Yasmin escreve no chão')+im('r20/samuel-'+S.sam+'.webp',33,47,1.5,'Samuel mostra a tampinha'),t:'<p><b>Yasmin:</b> Risca aí, Samuca. Eu escrevo.</p><p><b>Samuel:</b> Ontem tinha uma moto bem aqui. Chão muda, ué.</p><p><b>Yasmin:</b> Tá escrito três. Não tá escrito uns três.</p>'}),
+()=>({f:'janela',a:'A janela da avó de perto',p:'',t:'<p class="d">Você passa direto pela janela. A cortina mexe.</p><p><b>Yasmin:</b> Ih. Tinha que dar tchau pra vó.</p><p><b>Samuel:</b> Volta, volta! Quero ver de novo!</p>'}),
+()=>({f:'laje-'+S.laje,a:'A cidade vista da laje',v:1,p:'',t:'<p class="d">Ninguém fala. A câmera vai da Torre até o Pão de Açúcar.</p>'}),
+()=>({f:'laje-'+S.laje,a:'A pipa azul presa na antena',v:2,p:'',t:'<p><b>Samuel:</b> Tá vendo aquele rabo azul na antena? É minha. Era.</p>'}),
+()=>({f:'laje-'+S.laje,a:'A cidade vista da laje',p:'',t:'<p><b>Yasmin:</b> Onde é que tu trabalha?</p><p class="d">Na história Corporativa, você mostra a Torre.</p><p><b>Samuel:</b> A do helicóptero? Tu já andou?</p><p><b>Você:</b> Só de elevador. Para em todo andar.</p><p><b>Yasmin:</b> Então é ônibus.</p>'}),
+()=>({f:'balcao',a:'O balcão da birosca de perto',p:so(44,21,-.6)+im('r20/edson.webp',72,43,.4,'Edson'),t:'<p class="d">Em outro dia, passeando pelo largo na semana 4.</p><p><b>Edson:</b> Aqui pega? Não pega. Ali pega? Então é ali que eu almoço.</p>'}),
+()=>({f:'largo-noite',a:'O largo à noite, com as janelas acesas',p:'',t:'<p class="d">À noite, o largo é só passeio. As crianças já entraram, e o dominó continua.</p>'})];
+const P=document.getElementById('palco'),F=document.getElementById('fala'),V=document.getElementById('volta'),G=document.getElementById('segue');
+function mostra(){const c=C[k]();P.className='palco'+(c.v?' vista':'')+(c.v===1?' anda':'');P.style.setProperty('--x',S.laje==='b'?'88%':'4%');P.innerHTML=`<img class="fundo" src="r20/${c.f}.webp" alt="${c.a}">`+c.p;F.innerHTML=c.t;V.disabled=k===0;G.textContent=k===C.length-1?'Ver de novo':'Continuar';document.getElementById('conta').textContent=(k+1)+' de '+C.length}
+V.onclick=()=>{k=Math.max(0,k-1);mostra()};G.onclick=()=>{k=(k+1)%C.length;mostra()};
+document.querySelectorAll('.grupo').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));S[g.dataset.g]=b.dataset.v;if(g.dataset.g==='sam')k=0;else if(k<2||k>4)k=2;mostra()}));mostra();
+</script></body></html>
