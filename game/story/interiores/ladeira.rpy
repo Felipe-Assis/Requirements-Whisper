@@ -46,6 +46,10 @@ label cidade_visita_favor_ladeira_largo:
     call ladeira_chegada from _ladeira_chegada_passeio
     python:
         for ld_coisa in ladeira_observacoes():
+            if ld_coisa == LADEIRA_COISAS["manha"][0]:
+                rw_audio_gesto("trinco")
+            elif ld_coisa == LADEIRA_COISAS["tarde"][2]:
+                rw_audio_gesto("domino_mesa")
             renpy.say(None, "{i}" + __(ld_coisa) + "{/i}")
     $ ld_quem = ladeira_visitante()
     if ld_quem:

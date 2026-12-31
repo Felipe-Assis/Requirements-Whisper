@@ -114,18 +114,6 @@ translate english scene_18_2_codificacao_final_6b52789d:
     # developer_test neutral "Avisar é bom, mas da próxima chama alguém pra revisar antes. Evita susto!"
     developer_test thinking "Letting us know is good, but next time get someone to review it first. It saves everyone a scare!"
 
-# game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:93
-translate english scene_18_2_codificacao_final_03f37061:
-
-    # "Resumo da revisão:"
-    "Resumo da revisão:"
-
-# game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:100
-translate english scene_18_2_codificacao_final_0a0f3538:
-
-    # "Você concluiu 2 revisões essenciais!"
-    "Você concluiu 2 revisões essenciais!"
-
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:102
 translate english scene_18_2_codificacao_final_c68f74f6:
 
@@ -143,12 +131,6 @@ translate english scene_18_2_codificacao_final_6a9fa60c:
 
     # "Documentação detalhada do PR facilita a vida da equipe!"
     "Detailed PR documentation makes the team's life easier!"
-
-# game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:115
-translate english scene_18_2_codificacao_final_34895818:
-
-    # "Descansar antes de programar fez diferença. Sua mente está mais clara, e os colegas elogiam sua responsabilidade."
-    "Descansar antes de programar fez diferença. Sua mente está mais clara, e os colegas elogiam sua responsabilidade."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:116
 translate english scene_18_2_codificacao_final_813b1c09:

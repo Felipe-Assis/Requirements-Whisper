@@ -47,10 +47,16 @@ label im_saude_mentoria_2:
     show doutora_2 neutral at clinica_enquadramento(right_zoom)
     with dissolve
     doutora_2 "Hoje é dia de retorno! Vou te apresentar o paciente mais teimoso e mais querido do programa."
-    "{i}Seu Ivo tem setenta e poucos anos, um boné de time na mão e o jeito de quem conhece todo mundo no corredor. Ele aperta sua mão antes que você se apresente.{/i}"
+    if sa_balcao_saida:
+        "{i}É o Seu Ivo do balcão, com o boné de time na mão. Ele reconhece você da porta e já vem apertando sua mão.{/i}"
+    else:
+        "{i}Seu Ivo tem setenta e poucos anos, um boné de time na mão e o jeito de quem conhece todo mundo no corredor. Ele aperta sua mão antes que você se apresente.{/i}"
     $ npc_encontro_registrar("saude_npc_ivo")
     show expression npc_sprite("saude_npc_ivo", "positive") as saude_npc_ivo at sa_lugar(left_zoom)
-    saude_npc_ivo "É do pessoal do computador? Então puxa uma cadeira, que hoje a conversa é comprida! (risos)"
+    if sa_balcao_saida:
+        saude_npc_ivo "Ih, eu já conheço, doutora! Hoje eu trouxe o CPF, viu? Puxa uma cadeira, que a conversa é comprida! (risos)"
+    else:
+        saude_npc_ivo "É do pessoal do computador? Então puxa uma cadeira, que hoje a conversa é comprida! (risos)"
     "{i}É o terceiro retorno dele. A [NOME_DOUTORA_2] abre a pasta e espalha três fichas na mesa: a do primeiro atendimento, a do primeiro retorno e a do segundo.{/i}"
     "{i}Ela passa o dedo pela linha de cigarros por dia em cada uma. Vinte. Oito. Três. Depois, levanta os olhos.{/i}"
     doutora_2 "E agora, Seu Ivo?"

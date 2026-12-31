@@ -173,6 +173,29 @@ label scene_20_deploy_final:
     "{i}Tudo pronto... mas um bug crítico aparece no teste final: o sistema trava quando cadastra mais de 1000 pacientes.{/i}"
     show developer_test thinking at sa_lugar(left_zoom)
     developer_test "Segura o deploy. Bora repetir o cadastro? Quero ver onde trava."
+    # O que se combinou na semana 5 (scene_16) decide quem puxa a conversa.
+    if flag_risco == "daily":
+        developer_test "Igual à reunião rápida: um número só. Qual foi a última contagem que passou?"
+        "{i}Mil pacientes passam. Com mil e um, trava.{/i}"
+        developer_test "Então é nessa virada. Ninguém mexe em outra coisa."
+    elif flag_risco == "documento":
+        show developer_quality thinking at sa_lugar(right_zoom)
+        with dissolve
+        developer_quality "Abri o documento de riscos. Deixa eu procurar o limite de pacientes..."
+        "{i}Ela desce a lista até o fim. O número não está lá.{/i}"
+        developer_quality "Não tem. Então a gente descobre agora e escreve. Quanto passa?"
+        developer_test "Mil passa. Mil e um trava."
+        hide developer_quality
+        with dissolve
+    elif flag_risco == "ad_hoc":
+        show developer_requirements serious at sa_lugar(right_zoom)
+        with dissolve
+        developer_requirements "Gente, um de cada vez. O que a gente sabe?"
+        developer_test "Mil passa. Mil e um trava."
+        developer_requirements "E o que a gente ainda não sabe?"
+        developer_test "Por quê."
+        hide developer_requirements
+        with dissolve
     hide developer_test
 
     menu (tipo="trabalho"):
@@ -181,7 +204,6 @@ label scene_20_deploy_final:
             show developer_coding positive at sa_lugar(left_zoom)
             developer_coding "Mandou bem, e foi rápido! Agora documenta como você resolveu, pra gente não cair nessa de novo."
             hide developer_coding
-            "{i}Você ganhou o selo 'Bug Crítico Resolvido' no inventário.{/i}"
             $ inventario.append("badge_bug_buster")
         "Divido a tarefa com [NOME_DEVELOPER_AI] e [NOME_DEVELOPER_PROJECT] para achar o gargalo.":
             show developer_ai positive at sa_lugar(center_zoom)
@@ -190,14 +212,12 @@ label scene_20_deploy_final:
             developer_project "Achei uma query lenta, tô otimizando agora. Valeu pela ajuda." id scene_20_deploy_final_a13ada31
             hide developer_ai
             hide developer_project
-            "{i}Você ganhou o selo 'Trabalho em Equipe' no inventário.{/i}"
             $ inventario.append("badge_team_work")
         "Suspendo a publicação e aviso a equipe e a clínica.":
             show developer_quality positive at sa_lugar(right_zoom)
             developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão, tá?" id scene_20_deploy_final_a7d41de1
             hide developer_quality
             "{i}Em homologação, a equipe identifica a consulta lenta, corrige o problema e repete o teste com mais de mil pacientes. [NOME_DEVELOPER_REQUIREMENTS] avisa a [NOME_DOUTORA_1] que a equipe vai publicar assim que confirmar o resultado.{/i}"
-            "{i}Você ganhou o selo 'Resiliência' no inventário.{/i}"
             $ inventario.append("badge_resiliencia")
             $ advance_minutes(90)
         "Contar o que você viu: o servidor de testes reinicia toda madrugada, e nenhum teste rodou mais de um dia" (tipo="pista") if pista_tem("saude_p_memoria"):
@@ -209,7 +229,6 @@ label scene_20_deploy_final:
             "{i}A correção leva vinte minutos. O servidor de testes deixa de reiniciar de madrugada e ganha um alerta de memória.{/i}"
             hide developer_coding
             hide developer_test
-            "{i}Você ganhou o selo 'Bug Crítico Resolvido' no inventário.{/i}"
             $ inventario.append("badge_bug_buster")
 
     $ telas_etapa = "corrigido"
@@ -243,7 +262,14 @@ label scene_20_deploy_final:
     hide developer_test
     hide developer_ai
 
-    # Clima de celebração, padding, reflexões finais (mas sem conquistas)
+    # O selo espera o sistema estar no ar, para não cortar a crise.
+    if inventario[-1] == "badge_bug_buster":
+        "{i}Você ganhou o selo 'Bug Crítico Resolvido' no inventário.{/i}"
+    elif inventario[-1] == "badge_team_work":
+        "{i}Você ganhou o selo 'Trabalho em Equipe' no inventário.{/i}"
+    elif inventario[-1] == "badge_resiliencia":
+        "{i}Você ganhou o selo 'Resiliência' no inventário.{/i}"
+
     scene bg escritorio_noite_bancada
     with fade
     $ advance_minutes(29)
