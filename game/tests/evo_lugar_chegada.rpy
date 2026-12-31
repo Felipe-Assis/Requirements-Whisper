@@ -212,8 +212,10 @@ testsuite evo_lugar_chegada:
         run Jump("rw_lc_porta")
         pause until "Já na porta."
         $ hud_avisos_limpar()
-        # O nome do botão ainda não tem tradução.
-        click "Salvar rápido"
+        if eval ingles:
+            click "Quick save"
+        else:
+            click "Salvar rápido"
         pause until screen "hud_avisos"
         pause 0.4
         assert eval ("Game saved." if ingles else "Jogo salvo.") in rw_ft_textos_tela("hud_avisos")

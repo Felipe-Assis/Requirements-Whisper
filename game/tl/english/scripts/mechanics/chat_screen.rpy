@@ -19,17 +19,9 @@ translate english chat_amigo_f1b1d236:
 
 translate english strings:
 
-    # game/scripts/mechanics/chat_screen.rpy:20
-    old "Bate-papo"
-    new "Bate-papo"
-
     # game/scripts/mechanics/chat_screen.rpy:46
     old "[char_name] está digitando..."
-    new "[char_name] está digitando..."
-
-    # game/scripts/mechanics/chat_screen.rpy:52
-    old "Enviar"
-    new "Enviar"
+    new "[char_name] is typing..."
 
     # game/scripts/mechanics/chat_screen.rpy:56
     old "Fechar"
@@ -37,5 +29,32 @@ translate english strings:
 
     # game/scripts/mechanics/chat_screen.rpy:76
     old "Contato"
-    new "Contato"
+    new "Contact"
 
+    # game/scripts/mechanics/chat_screen.rpy:51
+    old "semana {n}, {hora}"
+    new "week {n}, {hora}"
+
+    # game/scripts/mechanics/chat_screen.rpy:61
+    old "e você"
+    new "and you"
+
+    # game/scripts/mechanics/chat_screen.rpy:110
+    old "Ouvir"
+    new "Listen"
+
+    # game/scripts/mechanics/chat_screen.rpy:122
+    old "lida"
+    new "read"
+
+    # game/scripts/mechanics/chat_screen.rpy:122
+    old "enviada"
+    new "sent"
+
+    # game/scripts/mechanics/chat_screen.rpy:175
+    old "Fechar a conversa"
+    new "Close the conversation"
+
+    # game/scripts/mechanics/chat_screen.rpy:251
+    old "Ler sem responder é normal."
+    new "Reading without answering is normal."
