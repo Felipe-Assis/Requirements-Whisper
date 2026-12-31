@@ -38,7 +38,7 @@ init python:
 
     def cenario_informacao_visivel():
         return not (store.main_menu or store._menu or store.cg_ativa or any(renpy.get_screen(s)
-            for s in ("choice", "input", "favor_folha", "favor_explorar", "inventory_screen", "notebook_registros")))
+            for s in ("choice", "input", "favor_folha", "favor_explorar", "inventory_screen", "notebook_registros", "lugar_titulo")))
 
     config.overlay_screens.append("informacoes_cenarios")
 
@@ -200,14 +200,17 @@ init python:
         atores = [t for t in renpy.get_showing_tags("master") if t not in ("bg", "mostra_cartoes")]
         renpy.show("mostra_cartoes", what=Composite((1920, 1080), *partes), behind=atores)
 
+# "aberto" fica na tela de fora, onde o fundo que se mexe o encontra (rw_movimento_lendo).
 screen informacoes_cenarios():
     zorder 3
+    default aberto = False
     $ informacao = cenario_informacao_servico()
     if informacao and cenario_informacao_visivel():
-        use cenario_aviso(informacao[0], informacao[1])
+        use cenario_aviso(informacao[0], informacao[1], aberto)
+    else:
+        $ aberto = False
 
-screen cenario_aviso(titulo, texto):
-    default aberto = False
+screen cenario_aviso(titulo, texto, aberto):
     # No centro da faixa superior: a coluna de avisos ocupa o alto à esquerda.
     textbutton (_("Fechar leitura") if aberto else _("Ler painel")):
         id "cenario_ler_painel"
@@ -218,7 +221,7 @@ screen cenario_aviso(titulo, texto):
         hover_background Solid("#31596bee")
         text_color "#ffffff"
         text_hover_color "#ffe3a1"
-        action ToggleLocalVariable("aberto")
+        action ToggleScreenVariable("aberto")
     if aberto:
         frame:
             xalign 0.5
@@ -233,8 +236,11 @@ screen cenario_aviso(titulo, texto):
 
 screen informacoes_mostra(etapa):
     zorder 3
+    default aberto = False
     if cenario_informacao_visivel():
-        use cenario_aviso(_("Mostra · três cartões"), _("Problema: guarda-chuvas livres. Tentativa: etiquetas no suporte. Observado: duas retiradas; devolução ainda não observada. Crédito: grupo da optativa."))
+        use cenario_aviso(_("Mostra · três cartões"), _("Problema: guarda-chuvas livres. Tentativa: etiquetas no suporte. Observado: duas retiradas; devolução ainda não observada. Crédito: grupo da optativa."), aberto)
+    else:
+        $ aberto = False
 
 # Quem apresenta no Demo Day: rosto entre a coluna de avisos e o texto do telão.
 transform demoday_palco:
@@ -247,7 +253,14 @@ transform demoday_palco:
 transform demoday_luz(luz=1.0):
     matrixcolor TintMatrix(Color(rgb=(luz, luz, luz)))
 
+init python:
+    def demoday_informacao_visivel():
+        return cenario_informacao_visivel() and renpy.showing("bg demo_day_auditorio")
+
 screen informacoes_demoday():
     zorder 3
-    if cenario_informacao_visivel() and renpy.showing("bg demo_day_auditorio"):
-        use cenario_aviso(_("GranaGo · dados apresentados pela equipe"), _("Beta: retenção semanal de 41% para 57% · 312 estudantes conferiram o total do mês. Coorte dos novos calouros: ainda sem resultado."))
+    default aberto = False
+    if demoday_informacao_visivel():
+        use cenario_aviso(_("GranaGo · dados apresentados pela equipe"), _("Beta: retenção semanal de 41% para 57% · 312 estudantes conferiram o total do mês. Coorte dos novos calouros: ainda sem resultado."), aberto)
+    else:
+        $ aberto = False

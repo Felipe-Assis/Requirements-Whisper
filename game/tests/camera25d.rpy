@@ -275,7 +275,9 @@ testsuite camera25d:
         $ cam25_modo = modo
         run Jump("cam25_fundos")
         pause until eval cam25_passo == "antes"
-        pause 0.3
+        # O quarto se mexe por dentro: parado, a foto compara só o enquadramento.
+        $ rw_movimento_parar("teste")
+        pause 0.8
         $ renpy._cam25_base = cam25_fundo_base()
         $ cam25_foto("ref", "fundo")
         advance until eval cam25_passo == "foco"
@@ -286,6 +288,7 @@ testsuite camera25d:
         assert eval cam25_fundo_base() == renpy._cam25_base
         $ cam25_foto("fundos", "fundo")
         assert eval cam25_igual("fundos", "fundo")
+        $ rw_movimento_seguir("teste")
 
     # Qualquer ordem entre as duas câmeras termina no quadro neutro, tanto com
     # o jogador esperando o movimento quanto clicando no meio dele.

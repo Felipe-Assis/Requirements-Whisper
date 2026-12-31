@@ -15,7 +15,7 @@ label co_08_casa_sem2:
         $ set_time(20, 0)
 
         play music music_streets_focused fadein 1.0
-        scene bg transito_noite
+        scene bg ponto_noite_onibus
         with (fade if im_animacoes_ligadas() else None)
 
         play sound "audio/effects/bus.ogg"

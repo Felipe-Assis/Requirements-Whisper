@@ -34,6 +34,7 @@ label momentos_da_semana(semana):
     elif semana == 3 and momento_falta("pudim"):
         call momento_o_pudim from _momento_o_pudim
     elif semana == 4 and momento_falta("formula"):
+        call mar_virada from _momento_mar_virada
         call momento_a_formula from _momento_a_formula
     elif semana == 5 and momento_falta("aviso"):
         call momento_o_aviso from _momento_o_aviso
@@ -465,6 +466,7 @@ screen momento_aviso_papel():
     modal True
     zorder 125
     default foco = None
+    default saiu = False
     $ tam = 32 if texto_maior_ativo() else 26
     $ pontos = (
         ("pressa", (60, 60, 690, 160), __("O título"), __("Cancelada hoje, sem dizer por quê nem dar prazo. Quem lê com medo aponta o celular antes de pensar.")),
@@ -477,6 +479,10 @@ screen momento_aviso_papel():
         pos (110, 0)
         xysize (810, 1080)
         add Transform("images/momentos/aviso.webp", xysize=(810, 1080))
+        if saiu:
+            add Transform("images/movimento/gesto_vao.webp", zoom=0.9) pos (438, 859)
+            add At(Transform("images/movimento/gesto_tirinha.webp", zoom=0.9), rw_tirinha_sai) pos (437, 866)
+            timer 0.85 action Return("tirinha")
         text __("SUA MATRÍCULA SERÁ CANCELADA HOJE") size 44 bold True color "#ffffff" text_align 0.5 xanchor 0.5 pos (405, 82) xmaximum 560
         text __("Para continuar estudando, entre agora pelo código abaixo e confirme seu CPF e sua senha.") size 34 color "#2e2412" text_align 0.5 xanchor 0.5 pos (405, 270) xmaximum 600
         text "portal.universiidade" size 38 bold True color "#1b3f8a" xanchor 0.5 pos (405, 490)
@@ -516,9 +522,11 @@ screen momento_aviso_papel():
             style "co_porta_botao"
             text_size (tam + 2)
             default_focus 10
-            action Return("tirinha")
+            sensitive not saiu
+            action If(im_animacoes_ligadas(), SetScreenVariable("saiu", True), Return("tirinha"))
         textbutton __("Responder que parece falso"):
             id "aviso_passar"
             style "co_porta_botao"
             text_size (tam + 2)
+            sensitive not saiu
             action Return("passar")

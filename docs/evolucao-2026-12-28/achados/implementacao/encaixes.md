@@ -266,3 +266,4 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - **2B, terceiro lote (`6a8685d4` em diante):** conversa na largura do notebook, Agenda dentro da moldura, cartões de Favores fechados como no esboço, `agenda_semana_visivel()` e `favor_etapa_situacao()` corrigidas. A 2B recebeu `chat_screen.rpy`, `favores_mundo.rpy` e `agenda_semanal.rpy`. Depois, o Astra relê tudo desde `615a25dc`.
 - **2C, Startup:** faltam a vaga do apoio na semana 7, a resposta adiada, o remetente de Joguinhos e a semana em `temas_restantes`.
 - **3G:** a frase da sandália vale nos dois passeios (`a5e9c6d6`). Falta traduzir.
+- **Ladeira, giz no chão do largo:** a 3H-arte desenha `giz_metade` (chegada) e `giz_inteiro` (fim, com xis e amarelinha), dia e luz dourada. As frases ficam. `evo_lugar_titulo` passa a aceitar só "ladeira" fora do mapa.

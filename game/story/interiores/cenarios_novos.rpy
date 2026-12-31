@@ -1,4 +1,4 @@
-label cenario_chegada(lugar, forcar=False):
+label cenario_chegada(lugar, forcar=False, dia="livre"):
     $ renpy.dynamic("cn_fachada", "cn_chave", "cn_nome")
     $ cn_fachada = cenario_fachada(lugar)
     $ cn_chave = (lugar, "entrada" if lugar == "pontes" else time_period())
@@ -7,54 +7,51 @@ label cenario_chegada(lugar, forcar=False):
             $ renpy.error("Fachada ainda não entregue: " + cn_fachada)
         $ renpy.scene()
         if lugar == "pontes":
-            $ renpy.show("bg " + favor_sala_bg("favor_pontes_entrada", im_semana_atual))
+            $ renpy.show("bg " + favor_sala_bg("favor_pontes_entrada", im_semana_atual), what=rw_ambiente("images/favores/bg/pontes_exterior%s.png" % ("_noite" if time_period() == "noite" else ""), dia, lugar))
         else:
-            $ renpy.show("bg " + cn_fachada.rsplit("/", 1)[-1][:-4], what=cenario_cobrir(cn_fachada))
+            $ renpy.show("bg " + ("favor_" if "/favores/" in cn_fachada else "") + cn_fachada.rsplit("/", 1)[-1][:-4], what=rw_ambiente(cn_fachada, dia, lugar))
         $ cn_nome = __(MAPA_LUGARES[lugar]["nome"])
         window hide
+        $ lugar_titulo_chegar(lugar, segura=lambda: rw_chegada_andando() and not rw_chegada_vista())
         call screen cenario_endereco(lugar, cn_nome)
         window auto
         if cn_chave not in cenarios_fachadas_vistas:
             $ cenarios_fachadas_vistas.append(cn_chave)
     return
 
+define CENARIO_ORIENTACOES = {
+    "predio_projeto": _("Térreo: estudo e biblioteca. Equipe Saúde: 3º piso; o térreo conta como piso 1."),
+    "instituto": _("Entrada pública pela marquise à direita. Consultórios somente com encontro autorizado."),
+    "torre_vertice": _("Café público no térreo. Elevadores e áreas de trabalho exigem autorização."),
+    "casarao": _("Café público no térreo. GranaGo no segundo andar, pela escada."),
+    "republica": _("Sua casa em Laranjeiras. A cozinha é compartilhada; o quarto guarda suas coisas."),
+    "aceleradora": _("Oficina e auditório recebem as atividades combinadas na agenda."),
+    "bandejao": _("A entrada dá acesso ao refeitório."),
+    "cafe_esquina": _("O balcão e as mesas ficam no térreo."),
+    "mercado": _("Ateliê e salão compartilham esta entrada."),
+    "cineclube": _("O foyer recebe quem chega; a sessão depende da programação."),
+    "galeria": _("O corredor reúne a vitrine e o balcão de consulta."),
+    "academia": _("A recepção orienta o acesso ao estúdio."),
+    "pontes": _("A rampa ao lado da escada leva à sala comunitária."),
+}
+
 screen cenario_endereco(lugar, nome):
     modal True
     zorder 80
-    frame:
-        style "nb_painel"
-        xpos 40 ypos 40 xsize 790
-        padding (28, 22)
-        vbox:
-            spacing 12
-            text nome style "nb_secao" size 32
-            if lugar == "predio_projeto":
-                text _("Térreo: estudo e biblioteca. Equipe Saúde: 3º piso; o térreo conta como piso 1.") style "nb_texto" size 26
-            elif lugar == "instituto":
-                text _("Entrada pública pela marquise à direita. Consultórios somente com encontro autorizado.") style "nb_texto" size 26
-            elif lugar == "torre_vertice":
-                text _("Café público no térreo. Elevadores e áreas de trabalho exigem autorização.") style "nb_texto" size 26
-            elif lugar == "casarao":
-                text _("Café público no térreo. GranaGo no segundo andar, pela escada.") style "nb_texto" size 26
-            elif lugar == "republica":
-                text _("Sua casa em Laranjeiras. A cozinha é compartilhada; o quarto guarda suas coisas.") style "nb_texto" size 26
-            elif lugar == "aceleradora":
-                text _("Aceleradora Maré. Oficina e auditório recebem as atividades combinadas na agenda.") style "nb_texto" size 26
-            elif lugar == "bandejao":
-                text _("Bandejão da universidade. A entrada dá acesso ao refeitório.") style "nb_texto" size 26
-            elif lugar == "cafe_esquina":
-                text _("Café da esquina. O balcão e as mesas ficam no térreo.") style "nb_texto" size 26
-            elif lugar == "mercado":
-                text _("Mercado das Oficinas. Ateliê e salão compartilham esta entrada.") style "nb_texto" size 26
-            elif lugar == "cineclube":
-                text _("Cineclube do Centro. O foyer recebe quem chega; a sessão depende da programação.") style "nb_texto" size 26
-            elif lugar == "galeria":
-                text _("Galeria Estação. O corredor reúne a vitrine e o balcão de consulta.") style "nb_texto" size 26
-            elif lugar == "academia":
-                text _("Academia Passo Livre. A recepção orienta o acesso ao estúdio.") style "nb_texto" size 26
-            elif lugar == "pontes":
-                text _("A rampa ao lado da escada leva à sala comunitária.") style "nb_texto" size tamanho_texto_maior(26, 32)
-            textbutton _("Continuar · Enter") style "nb_botao" action Return()
+    if not rw_chegada_andando():
+        use cenario_cartao(lugar, nome)
+    elif rw_chegada_vista():
+        textbutton _("Pular"):
+            id "chegada_pular"
+            style "nb_botao"
+            xalign .98 yalign .92
+            default_focus True
+            action Function(rw_chegada_pular)
+        key "dismiss" action Function(rw_chegada_pular)
+        key "K_ESCAPE" action Function(rw_chegada_pular)
+
+screen cenario_cartao(lugar, nome):
+    use lugar_cartao(lugar, __(CENARIO_ORIENTACOES.get(lugar, "")), _("Continuar · Enter"))
     key "dismiss" action Return()
     key "K_ESCAPE" action Return()
 
