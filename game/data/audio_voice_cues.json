@@ -214,7 +214,7 @@
     "text": "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?",
     "reaction": "concordancia",
     "reason": "Confirma a explicação da colega sobre as fases e a relação com a qualidade.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:60"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:59"
   },
   {
     "character": "developer_coding",
@@ -375,21 +375,21 @@
     "text": "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo.",
     "reaction": "concordancia_aham",
     "reason": "Acolhe a observação sobre testes e documentação feita pela colega presente.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:94"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:93"
   },
   {
     "character": "developer_security",
     "text": "Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta do jogador sobre prevenir vulnerabilidades desde o começo.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:185"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:184"
   },
   {
     "character": "developer_coding",
     "text": "Se for seguro e bem testado, tô dentro. Mas eu vou querer revisar cada linha desse pipeline.",
     "reaction": "concordancia_aham",
     "reason": "Aceita experimentar integração contínua, com a condição explícita de revisão e segurança.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:137"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:136"
   },
   {
     "character": "developer_requirements",

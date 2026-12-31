@@ -24,7 +24,7 @@ testsuite evo_gente_saude:
         advance until eval "Implantação" in (_last_say_what or "")
         assert eval renpy.showing("developer_ai mesa")
         advance until eval "volta a ouvir" in (_last_say_what or "")
-        assert eval renpy.showing("developer_requirements")
+        assert eval _last_say_who == "developer_requirements" and renpy.showing("developer_requirements")
 
     testcase riscos:
         run Jump("_pl_s16_plano")

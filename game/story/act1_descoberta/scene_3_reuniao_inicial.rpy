@@ -30,7 +30,6 @@ label scene_3_reuniao_inicial:
     show developer_quality mesa positive at reuniao_perto
     with dissolve
     $ cam25_foco(0.33, 0.32, 1.16)
-    developer_requirements "Quer ver como a gente organiza o trabalho aqui?"
     developer_requirements "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders, pra descobrir do que eles precisam." id scene_3_reuniao_inicial_9e625177
     developer_requirements "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todo mundo entenda." id scene_3_reuniao_inicial_f15a2d92
     hide developer_quality
@@ -55,7 +54,7 @@ label scene_3_reuniao_inicial:
     with dissolve
     $ registrar("saude_reg_ciclo")
     $ cam25_sai()
-    developer_requirements "E aí a gente volta a ouvir quem usa. [NOME_DEVELOPER_QUALITY], você queria falar dos testes, né?"
+    developer_requirements "É assim que a gente organiza o trabalho aqui. Daí a gente volta a ouvir quem usa."
     $ advance_minutes(6)
     developer_quality "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?" id scene_3_reuniao_inicial_e70031a8
     $ advance_minutes(2)
