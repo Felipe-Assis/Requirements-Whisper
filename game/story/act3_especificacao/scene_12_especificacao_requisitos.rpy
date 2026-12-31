@@ -8,7 +8,7 @@ label scene_12_especificacao_requisitos:
     with dissolve
 
     $ advance_minutes(8)
-    "{i}De volta à sala de trabalho, você e [NOME_DEVELOPER_REQUIREMENTS] se preparam para transformar todos os requisitos levantados em uma especificação formal.{/i}"
+    "{i}Enquanto a [NOME_DEVELOPER_QUALITY] lê os casos de uso, você e [NOME_DEVELOPER_REQUIREMENTS] abrem a especificação. A primeira coisa que ela faz é puxar uma cadeira para perto da sua.{/i}" id scene_12_especificacao_requisitos_10c63f56
 
     show developer_requirements thinking at sa_lugar(left_zoom)
     developer_requirements "Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?"

@@ -32,10 +32,10 @@ init -1 python:
     FINAIS_CARREIRA = {
         "convite": {"titulo": _("Convite para ficar"), "cg": "equipe",
             "resumo": _("A equipe pediu a sua contratação."), "pista": _("Depende da entrega e do conjunto das oito semanas.")},
-        "renovado": {"titulo": _("Estágio renovado"), "cg": "equipe",
-            "resumo": _("O estágio continua por mais um período."), "pista": _("Aparece quando a entrega fica de pé, mesmo com pontos em aberto.")},
+        "renovado": {"titulo": _("Proposta de renovação"), "cg": "equipe",
+            "resumo": _("A equipe ofereceu mais um período de estágio."), "pista": _("Aparece quando a entrega fica de pé, mesmo com pontos em aberto.")},
         "mentoria": {"titulo": _("Mais um ciclo, com mentoria"), "cg": "despedida",
-            "resumo": _("Você segue na equipe, com acompanhamento toda semana."), "pista": _("A equipe oferece quando ainda há o que conferir em dupla.")},
+            "resumo": _("A equipe propôs mais um ciclo com acompanhamento toda semana."), "pista": _("A equipe oferece quando ainda há o que conferir em dupla.")},
         "correcao": {"titulo": _("Despedida com plano de correção"), "cg": "despedida",
             "resumo": _("O estágio termina, e você leva um plano do que corrigir primeiro."), "pista": _("Nem toda despedida vem de mãos vazias.")},
     }
@@ -64,9 +64,9 @@ init -1 python:
         "renovado": {
             "saude": (_("O estágio pode continuar por mais um período, se você quiser."),
                       _("A gente já se acertou trabalhando junto, e ainda tem coisa boa pra conferir.")),
-            "startup": (_("Seu estágio tá renovado! A próxima versão sai em dois meses."),
+            "startup": (_("A gente quer renovar seu estágio! A próxima versão sai em dois meses."),
                         _("E eu quero você na conversa com a [NOME_ST_ESTUDANTE] desde o primeiro dia.")),
-            "corporativo": (_("Renovei o seu estágio. O [NOME_CO_LEGADO] pediu para eu avisar que ainda faltam causos."),
+            "corporativo": (_("A renovação está aprovada, se você quiser ficar. O [NOME_CO_LEGADO] pediu para avisar que ainda faltam causos."),
                             _("E eu aviso que trabalho ainda tem bastante.")),
         },
         "mentoria": {

@@ -8,7 +8,7 @@
 
 label co_18_implantacao_avaliacao:
     $ set_available("all")
-    $ set_time(21, 30)
+    $ time_at_least(21, 30)
     scene bg quarto_noite
     with (fade if im_animacoes_ligadas() else None)
     "{i}Sexta à noite. Antes de sair para a torre, você separa o crachá e um casaco: a sala de servidores é gelada.{/i}"
@@ -385,9 +385,9 @@ label co_18_implantacao_avaliacao:
         show co_dev neutral at planos_pessoa(960, 1620, 1.02)
         show co_qualidade neutral at planos_pessoa(1570, 1620, 1.02)
         with dissolve
-        co_mentora "Nós conversamos aqui. Vai ter uma próxima rodada do Compasso, e a gente quer você nela."
+        co_mentora "A gente combinou uma coisa. No próximo café da equipe, você vem também. O [NOME_CO_DEV] vai avisar o dia."
         co_dev "Bora!"
-        co_qualidade "Convite registrado. Agora aconteceu."
+        co_qualidade "Vou registrar o convite. Senão ele toma o café e esquece de avisar."
         hide co_mentora
         hide co_dev
         hide co_qualidade
