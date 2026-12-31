@@ -76,7 +76,7 @@ init 11 python:
             return
         try:
             slot = autosave_prefixo() + "saida"
-            anterior = renpy.slot_json(slot)
+            anterior = partida_dados(slot)
             if not chosen_job and anterior and anterior.get("rw_partida") != autosave_partida:
                 return
             # No menu, o SDK já capturou a cena. Na janela, pode ter guardado
@@ -148,10 +148,11 @@ init 11 python:
         # Cada semana, favor ou conquista tem um nome próprio dentro da rota.
         for i in range(1, config.autosave_slots + 1):
             slot = prefixo + str(i)
-            dados = renpy.slot_json(slot)
-            if (dados and dados.get("rw_partida") == autosave_partida
+            dados = partida_dados(slot)
+            retomada = dados.get("rw_retomada")
+            if (dados.get("rw_partida") == autosave_partida
                     and dados.get("_save_name") == motivo
-                    and dados.get("rw_retomada", {}).get("rota") == chosen_job):
+                    and isinstance(retomada, python_dict) and retomada.get("rota") == chosen_job):
                 return i
 
     def autosave_gravar_pendente():

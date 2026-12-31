@@ -15,6 +15,7 @@ testsuite autosave_marcos:
         $ config.autosave_prefix_callback, config.has_autosave, persistent.autosave_marcos = renpy._rw_autosave_test_prefs
         $ renpy.unlink_save("rw-autosave-marcos-1")
         $ renpy.unlink_save("rw-autosave-marcos-2")
+        $ renpy.unlink_save("rw-autosave-marcos-saida")
 
     testcase preferencia_e_retomada:
         parameter ligado = [True, False]
@@ -82,6 +83,34 @@ testsuite autosave_marcos:
             assert eval renpy.slot_json("rw-autosave-marcos-1") == renpy._rw_semana
             assert eval autosave_pendente is None
             assert not screen "autosave_feedback"
+
+    testcase automatico_estragado_nao_impede_o_marco:
+        parameter defeito = ["raiz", "retomada"]
+        if not screen "main_menu":
+            run MainMenu(confirm=False, save=False)
+        pause until screen "main_menu"
+        $ persistent.autosave_marcos = True
+        run Start("rw_d4_marcos")
+        pause until "Antes do marco."
+        python:
+            # No segundo caso, só o resumo está errado: partida e nome são os do marco que vem.
+            rw_json = "[1]" if defeito == "raiz" else __import__("json").dumps(
+                {"rw_partida": autosave_partida, "_save_name": "Semana 1 concluída", "rw_retomada": [1]})
+            renpy.save("rw-autosave-marcos-1")
+            renpy._rw_estragado = rw_partida_defeito(rw_json, "rw-autosave-marcos-1")
+            rw_partida_escrever("rw-autosave-marcos-1", renpy._rw_estragado)
+        advance until "Primeiro marco."
+        assert screen "autosave_feedback"
+        assert eval partida_resumo("rw-autosave-marcos-1")["motivo"] == "Semana 1 concluída" and partida_resumo("rw-autosave-marcos-1")["contexto"]
+        assert eval rw_partida_bytes("rw-autosave-marcos-2") == renpy._rw_estragado
+        # A gravação de quem sai antes de escolher a vaga lê o que está no espaço da saída.
+        python:
+            rw_partida_escrever("rw-autosave-marcos-saida", renpy._rw_estragado)
+            chosen_job = ""
+            if defeito == "raiz":
+                autosave_saida()
+        if eval defeito == "raiz":
+            assert eval partida_dados("rw-autosave-marcos-saida").get("rw_partida") == autosave_partida
 
     testcase conclusao_da_ultima_semana:
         if not screen "main_menu":
