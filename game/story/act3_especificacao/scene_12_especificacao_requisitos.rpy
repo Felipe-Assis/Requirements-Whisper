@@ -102,7 +102,7 @@ label scene_12_especificacao_requisitos:
     "{i}Ela ainda lê o RF06 quando [NOME_DEVELOPER_AI] aponta para o formulário.{/i}"
     show developer_requirements at sa_leitura_ouve
     show developer_ai mesa positive at sa_leitura_colega
-    with dissolve
+    with corte_com_gente
 
     show screen leitura_papel(_("RF06 · 2 de 4"), _("O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica."))
     with dissolve
@@ -129,7 +129,7 @@ label scene_12_especificacao_requisitos:
 
     hide developer_ai
     show developer_requirements mesa neutral at sa_leitura_perto
-    with dissolve
+    with corte_com_gente
     developer_requirements "Agora o requisito lista uns exemplos, como álcool, maconha e cocaína, e tem um campo \"outra\", com descrição."
 
     # EXEMPLO 3: valores de fronteira
@@ -145,7 +145,7 @@ label scene_12_especificacao_requisitos:
     developer_requirements "Esse tá mais detalhado, já vem com as faixas. Como é que a gente confere se a conta respeita cada uma?" id scene_12_especificacao_requisitos_17bfdf2e
     show developer_requirements at sa_leitura_ouve
     show developer_test mesa confident at sa_leitura_colega
-    with dissolve
+    with corte_com_gente
 
     show screen leitura_papel(_("RF08A · 3 de 4"), _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"))
     with dissolve
@@ -175,7 +175,7 @@ label scene_12_especificacao_requisitos:
     developer_test "A revisão fica na ficha, e na hora de testar a gente confere esses casos. Por enquanto o critério tá só escrito, o teste ainda ninguém rodou." id scene_12_especificacao_requisitos_396b071e
     hide developer_test
     show developer_requirements mesa neutral at sa_leitura_perto
-    with dissolve
+    with corte_com_gente
 
     # EXEMPLO 4: não funcional, como medir
     window hide
@@ -191,7 +191,7 @@ label scene_12_especificacao_requisitos:
     "{i}[NOME_DEVELOPER_QUALITY] chega com os casos de uso que tinha pedido, já rabiscados.{/i}"
     show developer_requirements at sa_leitura_ouve
     show developer_quality mesa positive at sa_leitura_colega
-    with dissolve
+    with corte_com_gente
     developer_quality "Vocês já chegaram na parte do tempo de resposta? Posso inspecionar também?"
     show developer_requirements mesa enthusiastic
     developer_requirements "Bem na hora! Puxa uma cadeira. Com mais gente olhando, passa menos erro." id scene_12_especificacao_requisitos_8f0d9c7d
@@ -310,7 +310,7 @@ label sa_caso_had:
     show developer_requirements at sa_leitura_ouve
     show developer_test mesa confident at sa_leitura_colega
     show screen leitura_papel(_("Escala inventada, só para testar"), _("Pergunta 1: 2 pontos\nPergunta 2: em branco\nPergunta 3: 1 ponto"))
-    with dissolve
+    with corte_com_gente
 
 label sa_caso_had.pergunta:
     menu (tipo="trabalho", questao="saude_d12_had", coluna=LEITURA_OPCOES):
@@ -330,7 +330,7 @@ label sa_caso_had.pergunta:
     developer_test "Mesma ficha, dois resultados. E qual eu aprovo? Do jeito que tá escrito, as duas passam."
     hide developer_test
     show developer_requirements mesa neutral at sa_leitura_perto
-    with dissolve
+    with corte_com_gente
     developer_requirements "Ninguém errou a conta. Faltou a regra. É isso que a gente chama de informação ausente."
     return
 
