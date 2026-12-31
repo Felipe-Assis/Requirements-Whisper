@@ -245,3 +245,9 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **2C:** o aplicativo tocador recebe `primeiro_favor` quando tiver tela (2E).
 - [ ] **Guia visual:** mensagens que chegam sozinhas (aviso no quarto, Papo aberto pelo aviso, foto do grupo) e o papel do mural do campus.
 - [ ] **Celular:** no favor concluído, a visita extra não deve aparecer como "pendente" no pé do cartão; esperando a opinião do Astra.
+
+## Esperando o voto do dono (30/12, noite)
+
+- [ ] **J17, página `rua-da-ladeira.html`:** largo B2 ("Na porta de casa", minha preferência) ou C2 ("Debaixo da árvore"); Yasmin A (coques, minha preferência), B ou C. Depois do voto: noite do largo, expressões da Yasmin e ligação pela 3H.
+- [ ] **T07, só o texto:** mostrar as fotos quando a mancha do fundo claro sair.
+- [ ] **Página da Joice, encontro da cor à noite na Saúde:** `pagina_joice` falhou uma vez na linha 163 e passou nas duas repetições. Se voltar, anotar o fundo e `cam_ativo` na falha.
