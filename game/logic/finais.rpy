@@ -7,8 +7,18 @@
 # Tabelas e textos: data/finais.rpy. Limiares e simulação: docs/guia/ranking-e-finais.md.
 
 # Finais e faixas já vistos neste aparelho: {"carreira": [ids], "vida": [ids],
-# "rotas": {id: rota em que o final apareceu}, "faixas": {rota: letra}}.
+# "rotas": {id: rota em que o final apareceu}, "faixas": {rota: letra},
+# "melhores": {rota: {"letra", "total", "pontos": {parte: inteiro}}}}.
+# "faixas" é o registro das rotas concluídas: vale a rota, porque duas podem ter o mesmo final.
 default persistent.rw_finais = None
+
+init -1 python:
+    class FinaisMarca(NoRollback):
+        """A melhor partida da rota antes desta. Voltar a fala não a troca pela partida de agora."""
+        def __init__(self):
+            self.antes = None
+
+default finais_marca = FinaisMarca()
 
 init python:
     # Saídas a lugares da cidade e encontros; estudo, mentoria e trabalho não entram.
@@ -186,12 +196,9 @@ init python:
             frases.append(falha)
         return frases
 
-    def finais_sugestoes(rota=None):
-        """Três passos concretos, do que mais pesa para o que menos pesa."""
+    def finais_passos(rota=None):
+        """{parte: um passo concreto}, só do que ainda dá para somar."""
         rota = rota or current_route()
-        r = finais_ranking(rota)
-        maximos = {p: m for p, m, _n in FINAIS_PARTES}
-        falta = {p: maximos[p] - v for p, v in r["pontos"].items()}
         _sem, com = finais_decisoes(rota)
         av = projeto_avaliar(rota)
         textos = {}
@@ -213,7 +220,18 @@ init python:
         textos["amizades"] = finais_txt(_("Passe mais tempo com {nome}: uma conversa no intervalo ou uma resposta no celular já aproxima."), nome=finais_txt(AMIGOS_DATA[distante]["name"]))
         textos["vida"] = finais_txt(_("Aceite um favor e vá até o fim, ou passeie por um lugar novo no tempo livre. Favor concluído vale 2 pontos; passeio, 1."))
         textos["extras"] = finais_txt(_("Diga sim aos convites que aparecem no meio das cenas. Alguns escondem um jogo curto."))
-        ordem = sorted((p for p in textos if falta[p] >= 0.5), key=lambda p: -falta[p])
+        falta = finais_falta(rota)
+        return {p: t for p, t in textos.items() if falta[p] >= 0.5}
+
+    def finais_falta(rota):
+        pontos = finais_pontos(rota)
+        return {p: maximo - pontos[p] for p, maximo, _n in FINAIS_PARTES}
+
+    def finais_sugestoes(rota=None):
+        """Três passos concretos, do que mais pesa para o que menos pesa."""
+        rota = rota or current_route()
+        textos, falta = finais_passos(rota), finais_falta(rota)
+        ordem = sorted(textos, key=lambda p: -falta[p])
         saida = [textos[p] for p in ordem[:3]]
         reserva = [
             finais_txt(_("Responda a outra vaga do portal: a equipe, o projeto e os problemas mudam.")),
@@ -221,6 +239,102 @@ init python:
             finais_txt(_("Aceite um favor diferente dos que você já fez.")),
         ]
         return (saida + reserva)[:3]
+
+    # ---------------- os momentos de cada área ----------------
+
+    def finais_momentos(parte, rota=None):
+        """O que esta partida guardou sobre uma área da nota. Lista vazia quando não guardou nada."""
+        return globals()["_finais_momentos_" + parte](rota or current_route())
+
+    def _finais_momentos_entrega(rota):
+        av = projeto_avaliar(rota)
+        if av["status"] == "nao_avaliado":
+            return []
+        frases = []
+        primeiro = projeto_aprendizagem(rota)["primeiro_status"]
+        if av["status"] == "consistente" and primeiro in ("pendente", "revisao"):
+            frases.append(finais_falha(rota))
+        certos = [__(c["titulo"]) for c in av["casos"].values() if c["resultado"] == "aprovado"]
+        if certos:
+            frases.append(finais_txt(_("Passou no último ensaio: {casos}."), casos=finais_lista("“%s”" % c for c in certos)))
+        for c in av["casos"].values():
+            if c["resultado"] != "aprovado":
+                texto = _("“{caso}” falhou, e a falha é crítica.") if c["critica"] else {
+                    "falhou": _("“{caso}” falhou no último ensaio."),
+                    "pendente": _("“{caso}” ficou à espera de um acordo com a equipe."),
+                    "desatualizado": _("“{caso}” foi testado antes da última mudança, e não depois dela."),
+                    "nao_observado": _("“{caso}” chegou à entrega sem teste."),
+                }[c["resultado"]]
+                frases.append(finais_txt(texto, caso=__(c["titulo"])))
+        return frases
+
+    def _finais_momentos_decisoes(rota):
+        frases = []
+        # O jogo guarda se foi de primeira ou com ajuda, não qual resposta.
+        for did, sozinho in store.aprendizagem.items():
+            if did.startswith(FINAIS_PREFIXOS[rota]):
+                nome = finais_decisao_nome(did)
+                texto = _("{decisao}: de primeira.") if sozinho else _("{decisao}: com ajuda.")
+                frases.append(finais_txt(texto, decisao=nome[:1].upper() + nome[1:]))
+        return frases
+
+    def _finais_momentos_notebook(rota):
+        feitos = [__(rec["title"]) for rec, ok in registros_rota(rota) if ok]
+        if not feitos:
+            return []
+        return [finais_txt(_("Você guardou {n} de {t} registros."), n=len(feitos), t=len(route_records(rota)))] + ["“%s”" % t for t in feitos]
+
+    def _finais_momentos_escrita(rota):
+        confirmadas, pendentes = resumo_escritas()
+        frases = []
+        if confirmadas:
+            frases.append(finais_txt(_("Você escreveu e conferiu o texto com os quatro pontos da revisão.")))
+        elif pendentes:
+            frases.append(finais_txt(_("Você escreveu o texto, e a conferência ficou em aberto.")))
+        for plano in store.planejamentos.values():
+            if plano.get("total"):
+                frases.append(finais_txt(_("No planejamento, entraram {n} dos {t} itens de que a entrega dependia."),
+                    n=plano["cobertura"], t=plano["total"]))
+        return frases
+
+    def _finais_momentos_amizades(rota):
+        equipe = sorted(route_team(rota), key=lambda c: -get_friendship_point(c))
+        pontos = [get_friendship_point(c) for c in equipe]
+        if not pontos[0]:
+            return []
+        nomes = lambda valor: [finais_txt(AMIGOS_DATA[c]["name"]) for c, p in zip(equipe, pontos) if p == valor]
+        perto, longe = nomes(pontos[0]), nomes(pontos[-1])
+        if pontos[0] == pontos[-1]:
+            return [finais_txt(_("A equipe inteira ficou à mesma distância: {nomes}."), nomes=finais_lista(perto))]
+        frases = [finais_txt(_("Quem ficou mais perto: {nomes}."), nomes=finais_lista(perto))]
+        if len(longe) <= 3:
+            frases.append(finais_txt(_("Quem ficou mais distante: {nomes}."), nomes=finais_lista(longe)))
+        return frases
+
+    def _finais_momentos_vida(rota):
+        frases = []
+        for f in finais_favores():
+            semanas = [s for s in favor_estado(f)["semanas"].values() if s]
+            texto = _("Semana {s}: você foi até o fim em “{nome}”.") if semanas else _("Você foi até o fim em “{nome}”.")
+            frases.append(finais_txt(texto, s=max(semanas or [0]), nome=__(FAVORES[f]["titulo"])))
+        vistos = set()
+        for semana, reg in sorted(store.im_feitas.get(rota, {}).items()):
+            for poi, acao, alvo in reg.get("acoes", []):
+                lugar = ("praia", poi) if acao.startswith("praia_") else (acao, alvo)
+                if acao in FINAIS_ACOES_PASSEIO and lugar not in vistos and im_poi(poi, rota):
+                    vistos.add(lugar)
+                    frases.append(finais_txt(_("Semana {s}: {passeio} ({lugar})."), s=semana,
+                        passeio=im_rotulo(acao, alvo, poi, rota), lugar=__(im_poi(poi, rota)["nome"])))
+        semanas = sorted(store.joice_encontros)
+        if semanas:
+            frases.append(finais_txt(_("Encontro com [NOME_JOICE] na semana {semanas}.") if len(semanas) == 1
+                else _("Encontros com [NOME_JOICE] nas semanas {semanas}."), semanas=finais_lista(str(s) for s in semanas)))
+        return frases
+
+    def _finais_momentos_extras(rota):
+        nomes = [__(a["title"]) for a in conquistas_extra_obtidas(rota) if a["id"] not in FINAIS_CONQUISTAS_FORA]
+        nomes += [__(e["title"]) for e, ok in extras_rota(rota) if ok]
+        return ["“%s”" % finais_txt(n) for n in nomes]
 
     # ---------------- retrospectiva ----------------
 
@@ -295,12 +409,35 @@ init python:
                 "rotas": {i: r for i, r in (dado.get("rotas") or {}).items() if r in ROUTES},
                 "faixas": {r: l for r, l in (dado.get("faixas") or {}).items() if r in ROUTES and l in FINAIS_LETRAS}}
 
+    def finais_pontos_inteiros(r):
+        return {p: int(round(v)) for p, v in r["pontos"].items()}
+
+    def finais_melhores():
+        """{rota: a melhor partida guardada}. Uma entrada incompleta conta como ausente."""
+        dado = persistent.rw_finais
+        dado = dado.get("melhores") if hasattr(dado, "get") else None
+        partes = {p for p, _m, _n in FINAIS_PARTES}
+        return {r: m for r, m in (dado.items() if hasattr(dado, "items") else ())
+                if r in ROUTES and hasattr(m, "get") and m.get("letra") in FINAIS_LETRAS
+                and isinstance(m.get("total"), int) and set(m.get("pontos") or ()) == partes}
+
+    def finais_antes():
+        """A melhor partida desta rota antes desta, ou None."""
+        return getattr(store, "finais_marca", None) and store.finais_marca.antes or None
+
     def finais_registrar(chave, fid=None):
         """Guarda no álbum o que acabou de aparecer: um final ("carreira" ou "vida") ou a melhor letra da rota ("faixas")."""
         rota = current_route()
         album = finais_album()
+        melhores = finais_melhores()
         if chave == "faixas":
-            fid = finais_ranking(rota)["letra"]
+            r = finais_ranking(rota)
+            fid = r["letra"]
+            anterior = melhores.get(rota)
+            if store.finais_marca.antes is None:
+                store.finais_marca.antes = dict(anterior or {})
+            if anterior is None or (-FINAIS_LETRAS.index(fid), r["total"]) > (-FINAIS_LETRAS.index(anterior["letra"]), anterior["total"]):
+                melhores[rota] = {"letra": fid, "total": r["total"], "pontos": finais_pontos_inteiros(r)}
             antiga = album["faixas"].get(rota)
             if antiga is None or FINAIS_LETRAS.index(fid) < FINAIS_LETRAS.index(antiga):
                 album["faixas"][rota] = fid
@@ -308,7 +445,7 @@ init python:
             if fid not in album[chave]:
                 album[chave].append(fid)
             album["rotas"].setdefault(fid, rota)
-        persistent.rw_finais = album
+        persistent.rw_finais = dict(album, melhores=melhores)
         renpy.save_persistent()
 
     def finais_album_total():
