@@ -39,21 +39,21 @@
     "text": "É do pessoal do computador? Então puxa uma cadeira, que hoje a conversa é comprida! (risos)",
     "reaction": "risadinha",
     "reason": "Rubrica `(risos)` na fala de Ivo.",
-    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:53"
+    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:59"
   },
   {
     "character": "saude_npc_recepcao",
     "text": "Você anota sem interromper. Sônia tira o papel mais antigo, olha, suspira e prende de novo no mesmo lugar.",
     "reaction": "suspiro",
     "reason": "Sônia suspira explicitamente ao recolocar o papel.",
-    "source": "game/story/intermissoes/saude/s02.rpy:100"
+    "source": "game/story/intermissoes/saude/s02.rpy:104"
   },
   {
     "character": "saude_npc_ivo",
     "text": "Ele ri e aponta o caderno fechado no seu colo.",
     "reaction": "risada_curta",
     "reason": "Ivo ri da brincadeira com o próprio time.",
-    "source": "game/story/intermissoes/saude/retornos_pessoas.rpy:10"
+    "source": "game/story/intermissoes/saude/retornos_pessoas.rpy:12"
   },
   {
     "character": "st_mobile",
@@ -235,21 +235,21 @@
     "text": "Faz sentido. A gente entrega o que mais importa e já mostra resultado.",
     "reaction": "concordancia_aham",
     "reason": "Valida a escolha do jogador de priorizar entregas de maior impacto, no ramo correspondente.",
-    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:97"
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:100"
   },
   {
     "character": "developer_test",
     "text": "Boa! Sem validação, qualquer coisa que a pessoa digita errado passa. Agora não passa mais.",
     "reaction": "concordancia",
     "reason": "Aprova a validação que o jogador acaba de adicionar ao campo na revisão.",
-    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:47"
+    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:48"
   },
   {
     "character": "developer_requirements",
     "text": "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto.",
     "reaction": "duvida",
     "reason": "Levanta hipótese concreta sobre critérios de pronto que podem não estar claros; tom de reflexão, não confirmação.",
-    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:50"
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:53"
   },
   {
     "character": "developer_security",
@@ -375,21 +375,21 @@
     "text": "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo.",
     "reaction": "concordancia_aham",
     "reason": "Acolhe a observação sobre testes e documentação feita pela colega presente.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:65"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:78"
   },
   {
     "character": "developer_security",
     "text": "Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta do jogador sobre prevenir vulnerabilidades desde o começo.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:156"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:169"
   },
   {
     "character": "developer_coding",
     "text": "Se for seguro e bem testado, tô dentro. Mas eu vou querer revisar cada linha desse pipeline.",
     "reaction": "concordancia_aham",
     "reason": "Aceita experimentar integração contínua, com a condição explícita de revisão e segurança.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:108"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:121"
   },
   {
     "character": "developer_requirements",
@@ -445,21 +445,21 @@
     "text": "Agora sim. Daqui a um ano você abre esse código e ainda entende.",
     "reaction": "concordancia",
     "reason": "Valida a refatoração que acabou de ser selecionada, sem aprovar os outros itens pendentes do PR.",
-    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:41"
+    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:42"
   },
   {
     "character": "developer_quality",
     "text": "Que bom que me chamou! Com a documentação clara, o suporte anda mais rápido, e quem chegar na equipe não fica sem saber por onde começar.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o chamado para revisar documentação, dentro do ramo correspondente.",
-    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:53"
+    "source": "game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:54"
   },
   {
     "character": "developer_security",
     "text": "Exato. Em dado clínico, rastreabilidade é requisito.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta específica sobre log de auditoria; não transforma a avaliação inteira em sucesso.",
-    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:162"
+    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:178"
   },
   {
     "character": "developer_project",
@@ -876,7 +876,7 @@
     "text": "Tive que escrever para os organizadores, corrigindo o dado. Você imagina a vergonha.",
     "reaction": "suspiro",
     "reason": "Constrangimento de corrigir dado publicado.",
-    "source": "game/story/intermissoes/saude/s02.rpy:129",
+    "source": "game/story/intermissoes/saude/s02.rpy:136",
     "curation": "e7-20261114"
   },
   {
@@ -884,7 +884,7 @@
     "text": "O senhor me desculpa, viu? O sistema perdeu tudo que a gente fez. Vou ter que perguntar de novo.",
     "reaction": "suspiro",
     "reason": "Precisa refazer a entrevista do paciente depois da perda.",
-    "source": "game/story/intermissoes/saude/s03.rpy:90",
+    "source": "game/story/intermissoes/saude/s03.rpy:92",
     "curation": "e7-20261114"
   },
   {
@@ -1020,7 +1020,7 @@
     "text": "Eu ia chutar dois. Juro pra você, dois!",
     "reaction": "risadinha",
     "reason": "Juro que chutaria dois.",
-    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:169",
+    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:175",
     "curation": "e7-20261114"
   },
   {
@@ -1028,7 +1028,7 @@
     "text": "Cinco encontros, hein? Teve triagem, retorno, recepção, cronômetro e agora a Dona Célia.",
     "reaction": "risadinha",
     "reason": "Conta os cinco encontros em tom divertido.",
-    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:233",
+    "source": "game/story/intermissoes/saude/mentoria_encontros.rpy:239",
     "curation": "e7-20261114"
   },
   {
@@ -1036,7 +1036,7 @@
     "text": "Achei! Também, depois da vergonha que eu passei procurando da outra vez...",
     "reaction": "risada_contida",
     "reason": "Ri de já ter passado vergonha procurando.",
-    "source": "game/story/intermissoes/saude/retornos_pessoas.rpy:51",
+    "source": "game/story/intermissoes/saude/retornos_pessoas.rpy:55",
     "curation": "e7-20261114"
   },
   {
@@ -1052,7 +1052,7 @@
     "text": "E sobre o Adeus Cigarro: confesso que fiquei chateada na hora. Mas o autosave e as escalas eram mesmo o mais urgente. Agora quero marcar aquela investigação da integração.",
     "reaction": "suspiro",
     "reason": "Confessa que ficou chateada com o adiamento.",
-    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:110",
+    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:107",
     "curation": "e7-20261114"
   },
   {

@@ -159,13 +159,16 @@ testsuite direcao_cena:
         run Jump("scene_21_avaliacao_final")
         advance until screen "projeto_painel"
         keysym "K_ESCAPE"
-        advance until "A reunião termina"
+        # A foto da equipe, sem abrir o jogo.
+        advance until screen "choice"
         assert eval not renpy.showing("bg transito_tarde")
         if eval rw_dc_capturar:
             screenshot rw_insp.cap("e_saude_1_aplausos")
-        # A foto da equipe, sem abrir o jogo.
-        advance until screen "choice"
         click id "choice_opcao_1"
+        advance until screen "sa_bastao_bilhete"
+        click id "sa_bastao_rascunho"
+        click id "sa_bastao_mil"
+        click id "sa_bastao_colar"
         advance until "No ônibus, a cidade passa"
         assert eval renpy.showing("bg onibus_tarde")
         assert eval not any(renpy.showing(t) for t in ("doutora_1", "developer_requirements", "developer_coding", "developer_test", "developer_management"))

@@ -44,6 +44,19 @@ label scene_3_reuniao_inicial:
     developer_quality "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?" id scene_3_reuniao_inicial_e70031a8
     $ advance_minutes(2)
 
+    # A ligação da primeira tarde volta como exemplo. As três fases ajudam; nenhuma é a única certa.
+    if saude_telefone_ponto:
+        developer_requirements "Pega a ligação de hoje. A recepcionista perdeu o cadastro inteiro. Em que hora alguém podia ter evitado isso?"
+        menu (tipo="conversa"):
+            "Na conversa com quem usa, antes de fazer":
+                developer_requirements "Também acho. Quem passa uma tarde do lado dela vê que ela levanta o tempo todo pra atender."
+            "Na especificação, escrevendo o que acontece se a pessoa parar no meio":
+                developer_quality "Se isso tá escrito, eu tenho o que conferir. Se não tá, eu testo o quê?"
+            "Nos testes, largando uma ficha pela metade":
+                developer_quality "Eu ia pegar, sim. Só que aí o sistema já tava pronto, e alguém ia ter que refazer."
+        developer_requirements "Dava pra pegar em mais de um momento. Quanto mais cedo, menos coisa pra refazer."
+        $ advance_minutes(2)
+
     # --- Pergunta interativa do jogador ---
     hide developer_quality
     show developer_management mesa thinking at reuniao_perto
