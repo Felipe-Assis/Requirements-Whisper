@@ -166,13 +166,15 @@ init python:
 
     def contas_igual(f):
         """A planilha está igual ao papel, conta por conta e no resultado?"""
-        return [contas_num(v) for v in f["v"][:4]] == CONTAS_PAPEL and contas_total(f) == 48000 and not f["cima"]
+        return [contas_num(v) for v in f["v"][:4]] == CONTAS_PAPEL and contas_total(f) == 48000 and not f["cima"] and not f["v"][4]
 
     def contas_bate(f):
         """A comparação com a conta feita à mão."""
         t = contas_total(f)
         if contas_igual(f):
             return __("✓ A planilha bate com o papel.")
+        if t == 48000 and not f["cima"] and [contas_num(v) for v in f["v"][:4]] == CONTAS_PAPEL:
+            return __("O total é o mesmo, mas tem uma conta a mais na folha.")
         if t == 48000 and not f["cima"]:
             return __("O total é o mesmo, mas as contas são outras.")
         if t == 48000:
@@ -198,7 +200,7 @@ init python:
         elif n == 5 and gas:
             fala = _("O gás! Eu pus essa linha embaixo para não bagunçar.")
         elif n == 6 and contas_igual(f):
-            fala = _("Igual ao papel. E cabe mais uma conta sem mexer em nada.") if not f["v"][4] else _("Igual ao papel.")
+            fala = _("Igual ao papel. E cabe mais uma conta sem mexer em nada.")
         else:
             fala = __("Agora a soma vai até a linha {n}. O total é {total}.").format(n=n, total=contas_brl(contas_total(f)))
         contas_muda(("favor_guto", fala), ate=n)
@@ -283,12 +285,12 @@ screen contas_abas(aba, grande):
                     hover_background app_fundo("#ffd45e")
                     alt (__(nome) + (". " + __("Escolhido") if aba == k else ""))
                     action [SetScreenVariable("aba", k), SetScreenVariable("cel", "B7"), SetScreenVariable("diz", None), SetScreenVariable("escreve", False)]
-                    text nome style "app_t" size (app_tam(22) if grande else 22) bold (aba == k) color "#1d2a30" at app_aperta(1 if grande else .84)
+                    text nome style "app_t" size app_tam(22) bold (aba == k) color "#1d2a30" at app_aperta(1 if grande else .84)
 
 # A folha. Só a coluna B responde ao toque, como na planilha de verdade.
 screen contas_grade(f, cel, larg, grande):
     $ alt_l = 52 if jogos.grande() else 46 if grande else 41
-    $ t = app_tam(23) if grande else 23
+    $ t = app_tam(23)
     $ mini = 22
     $ nr, a, b = (50, 250, 200) if grande else (40, 196, 164)
     $ faixa = [i for i in range(5) if contas_dentro(f, i)]
@@ -351,7 +353,7 @@ screen contas_grade(f, cel, larg, grande):
                         background Solid(fundo)
                         xysize (larg - nr - a - b - 3, alt_l)
                         padding (8, 0)
-                        text (_("Observação") if n == 1 else contas_nota(f, c)) style "app_t" size (app_tam(22) if grande else 22) bold (n == 1) color ("#8c1d17" if n > 1 and contas_erro(f, c) else "#46524c") yalign .5 layout "nobreak" substitute False at app_aperta(1 if grande else .86)
+                        text (_("Observação") if n == 1 else contas_nota(f, c)) style "app_t" size app_tam(22) bold (n == 1) color ("#8c1d17" if n > 1 and contas_erro(f, c) else "#46524c") yalign .5 layout "nobreak" substitute False at app_aperta(1 if grande else .86)
 
 screen contas_leia(larg):
     frame:
