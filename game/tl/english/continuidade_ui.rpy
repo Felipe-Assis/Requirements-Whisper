@@ -25,6 +25,9 @@ translate english strings:
     old "Jogo salvo"
     new "Game saved"
 
+    old "Jogo salvo."
+    new "Game saved."
+
     old "Voltar"
     new "Back"
     old "Histórico"

@@ -103,7 +103,8 @@ init -1 python:
 
         def trocas(self, agora):
             """(peças à mostra, segundos até mudar ou None se nada vai mudar)."""
-            if not persistent.vida_movimento:
+            # Na pausa dramática só quem fala mexe o rosto.
+            if not persistent.vida_movimento or (store.rw_pausa and not self.fala_dela()):
                 return [], None
             mostra, espera = [], None
             if "olhos" in self.pecas:

@@ -77,6 +77,8 @@ label im_corporativo_s4_conversar_co_supervisora:
     return
 
 label im_corporativo_s4_observar_central:
+    $ renpy.dynamic("telas_etapa")
+    $ telas_etapa = "almoco"
     "{i}A central almoça em turnos, do meio-dia às três. Metade das baias está vazia.{/i}"
     "{i}[NOME_CO_SUPERVISORA] deixa você sentar ao lado da Neusa, com um headset sem microfone, só para ouvir.{/i}"
     $ corp_plano("central_atendimento_baia")

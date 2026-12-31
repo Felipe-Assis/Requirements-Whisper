@@ -131,6 +131,7 @@ label st_16_codificacao:
     "{i}O valor segue em centavos, como Otávio pediu na semana da arquitetura: 10000 menos 2000 dá 8000. Nenhum centavo some no caminho.{/i}"
     "{i}O PR fecha com quatro arquivos e menos de cem linhas: a função, a caixa de confirmação, os testes e o texto do botão.{/i}"
 
+    $ telas_etapa = "codigo"
     scene bg startup_coworking_janela_tarde
     show st_mobile digitando at st_lugar("digitando")
     with dissolve
