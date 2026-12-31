@@ -198,9 +198,11 @@ label co_18_implantacao_avaliacao:
         "\"Vou dar uma volta para esfriar a cabeça.\"":
             "{i}Você vai até a copa, toma um copo d'água e volta. [NOME_CO_LEGADO] está do lado de [NOME_CO_DEV], contando a história da Tia Neide pela terceira vez. Parece funcionar.{/i}"
 
+    call co_18_regra_sabado from _co18_regra_sabado
     $ set_time(3, 40)
     hide co_dev
     with dissolve
+    call co_anexo_sabado from _co18_anexo_sabado
 
     "{i}Passo cinco: testes de fumaça. Consulta pelo número, bloqueio sem descrição, acesso negado por perfil, linha \"sistema\" na trilha. Tudo passa.{/i}"
 
@@ -219,6 +221,7 @@ label co_18_implantacao_avaliacao:
         co_legado "Passo sete, feito. Religuei a rotina das 72 h antes das quatro. Agora a gente confere o que ficou na fila durante a pausa."
     $ corp_foco("co_qualidade", 1.10)
     co_qualidade "A mudança coube na janela, e o registro fechou às 4h15. Se não está registrado, não aconteceu. Está registrado."
+    call jogos_fim_tia_neide from _co18_tia_neide
     $ corp_foco("co_legado", 1.12)
     co_legado "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou."
     $ energia_gastar(3, _("janela de madrugada"))
@@ -269,7 +272,10 @@ label co_18_implantacao_avaliacao:
     $ corp_foco("co_solicitante", 1.18, t=2.0, desfoque=4.0)
     co_solicitante "E ninguém precisou ligar pra ninguém! Pela primeira vez."
 
+    $ corp_foco("co_supervisora", 1.12)
+    co_supervisora "E pra quem tá na fila da central, como é que isso chega? Mostra os dois lados."
     $ cam25_sai()
+    call teste_animado("co_reabrir") from _co18_teste_reabrir
     call co_oficina_reabertura from _co18_oficina_reabertura
     call screen artefatos_vivos_tela(rota="corporativo", em_cena=True)
 
@@ -325,6 +331,7 @@ label co_18_implantacao_avaliacao:
     hide co_solicitante
     hide co_dev
     with dissolve
+    call co_18_sua_mesa from _co18_sua_mesa
 
     $ set_time(19, 10)
     scene
@@ -382,6 +389,42 @@ label co_18_implantacao_avaliacao:
 
     "Fim da Semana 8\n\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela."
 
+    return
+
+# Sábado, 4h15: o recorde da TIA NEIDE (23h10) e o registro do backup (23h12) são da mesma noite.
+# Só aqui o Jorge descobre de quem é o apelido. Quem já sabia por conversa ganha uma resposta a mais.
+label jogos_fim_tia_neide:
+    $ cam25_sai()
+    show co_legado thinking at corp_pos(1080, 0.56)
+    "{i}[NOME_CO_LEGADO] relê o registro dos backups e para numa noite de semanas atrás.{/i}"
+    co_legado "Ué. Você estava aqui às onze e doze da noite?"
+    co_qualidade "Estava. Fui conferir a cópia. Por quê?"
+    "{i}Ele não responde. Tira o celular do bolso e vira a tela para você.{/i}"
+    "{i}É um jogo de espantar pombo. Na tabela aparece TIA NEIDE, o apelido do servidor velho.{/i}"
+    "{i}O recorde dela é daquela mesma noite, às 23h10.{/i}"
+    menu (tipo="conversa"):
+        co_legado "Olha a hora aqui!"
+        "São dois minutos de diferença.":
+            co_legado "Pois é. [NOME_CO_QUALIDADE]?"
+        "Pode ser coincidência.":
+            co_qualidade "Pode."
+            co_legado "[NOME_CO_QUALIDADE]..."
+        "Eu não vi nada." if "ingrid" in jogos_conversas:
+            co_legado "Ah, você já sabia!"
+        "Nessa hora você já estava dormindo." if "jorge" in jogos_conversas:
+            co_legado "Estava! E ainda vieram me dar parabéns."
+    show co_legado neutral at corp_pos(1080, 0.56)
+    show co_qualidade thinking at corp_pos(640, 0.68)
+    co_qualidade "Tá. Sou eu. Eu jogo lá embaixo enquanto espero a cópia."
+    co_legado "Você bate o recorde e vai registrar o backup?!"
+    co_qualidade "A cópia tinha terminado. Eu ia deixar sem registro? Mas eu troco esse nome hoje."
+    co_legado "Não troca, não. Deixa a Tia Neide aí."
+    if mentoria_passos.get("corporativo", 0) >= 1:
+        co_legado "A dona Neide ia pedir uma foto disso."
+    co_legado "Depois de março eu quero abrir o jogo e ver esse nome lá em cima. E me ensina, vai! Eu nunca cheguei a seiscentos."
+    show co_qualidade neutral at corp_pos(640, 0.68)
+    co_qualidade "Agora? São quatro da manhã!"
+    $ jogos_segredo = True
     return
 
 # Convite para a foto da equipe (scripts/mechanics/jogo_foto.rpy).

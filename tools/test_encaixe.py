@@ -24,6 +24,7 @@ LUGARES = {
         "encontros_semana7.rpy", "intermissoes/corporativo/s01.rpy", "intermissoes/corporativo/s02.rpy",
         "intermissoes/corporativo/s05.rpy", "intermissoes/corporativo/s06.rpy", "intermissoes/corporativo/s07.rpy",
         "intermissoes/corporativo/s08.rpy", "intermissoes/temas_opcionais.rpy", "joice_celular.rpy",
+        "rota_corporativo/arquivo_sabado.rpy", "rota_corporativo/bastao_corporativo.rpy",
         "rota_corporativo/co_09_historias.rpy", "rota_corporativo/co_10_almoco.rpy", "rota_corporativo/co_13_arquitetura.rpy",
         "rota_corporativo/co_15_gestao.rpy", "rota_corporativo/co_16_codificacao.rpy",
         "rota_corporativo/co_16b_incidente.rpy", "rota_corporativo/co_17_testes_seguranca.rpy",
@@ -47,7 +48,7 @@ LUGARES = {
     "co_qualidade mesa_*": (
         "intermissoes/corporativo/s02.rpy", "intermissoes/corporativo/s03.rpy", "rota_corporativo/co_06_avaliacao.rpy",
         "rota_corporativo/co_10_almoco.rpy", "rota_corporativo/co_11_inspecao.rpy", "rota_corporativo/co_15_gestao.rpy",
-        "rota_corporativo/co_16b_incidente.rpy"),
+        "rota_corporativo/anexo_perfis.rpy", "rota_corporativo/co_16b_incidente.rpy"),
     "co_solicitante campo": ("rota_corporativo/co_16b_incidente.rpy",),
     "co_solicitante campo_serio": ("rota_corporativo/co_16b_incidente.rpy",),
     "co_solicitante mesa_*": ("rota_corporativo/co_05_entrevista.rpy",),
