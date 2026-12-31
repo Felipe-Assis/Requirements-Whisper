@@ -8,7 +8,7 @@ init python:
 
     def st_casa_iniciar():
         store.st_ensaio_casa = dict(uso=None, passos=[("abriu",)], conta=None, centavos=0, erro=None,
-                                    sumiu=None, cancelou=False, esperava=None)
+                                    sumiu=None, relato=None, cancelou=False, esperava=None)
 
     def st_casa_fase():
         versao = st_candidata_efetiva()
@@ -64,6 +64,8 @@ init python:
                 if total() != e["antes"]:
                     e["passos"].append(("total", e["antes"], total()))
                     e["sumiu"] = alvo
+                    # O relato é o da primeira perda, com o que é preciso fazer para ela acontecer de novo.
+                    e["relato"] = e["relato"] or st_casa_relatar(uso, alvo, e["antes"], total())
             elif acao == "confirmar":
                 e["passos"].append(("confirmar", alvo))
             elif acao == "desfazer":
@@ -93,14 +95,23 @@ init python:
             return __("Tocou em Desfazer")
         return __("O total foi de {antes} para {depois}").format(antes=app_st_dinheiro(p[1]), depois=app_st_dinheiro(p[2]))
 
+    def st_casa_relatar(uso, alvo, antes, depois):
+        """Da cópia recém-aberta até o gasto sumir: o que estava na lista, a exclusão e o cancelamento."""
+        tinha = [l["id"] for l in uso["linhas"]] + [alvo]
+        passos = [("abriu",)]
+        if "CA-01" not in tinha:
+            passos += [("abrir", "CA-01"), ("confirmar", "CA-01")]
+        ordem = [p[1] for p in reversed(store.st_ensaio_casa["passos"]) if p[0] == "lancou"]
+        passos += [("lancou", c) for c in sorted(set(ordem) & set(tinha), key=ordem.index, reverse=True)]
+        return passos + [("abrir", alvo), ("cancelar",), ("total", antes, depois)]
+
     def st_casa_passos():
-        """Do último lançamento em diante: é o trecho que alguém consegue repetir."""
-        passos = st_ensaio_casa["passos"]
-        corte = max([i for i, p in enumerate(passos) if p[0] == "lancou"] or [0])
-        return [st_casa_passo(p) for p in [passos[0]] + passos[max(1, corte):]][-9:]
+        return [st_casa_passo(p) for p in st_ensaio_casa["relato"] or []]
 
     def st_casa_fala(uso):
         e = st_ensaio_casa
+        if e["sumiu"] and e["sumiu"] in [l["id"] for l in uso["linhas"]]:
+            return _("Agora voltou, porque você lançou de novo. Mas ele sumiu sem ninguém mandar. Não quer contar isso pra alguém do trabalho?")
         if e["sumiu"]:
             return __("Ué, cadê o {nome}? Eu vi você cancelar!").format(nome=st_casa_nome(e["sumiu"]).lower())
         if uso["pendente"] == "ME-01":

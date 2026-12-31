@@ -467,6 +467,42 @@ testsuite evo_startup:
         advance until "aposente a planilha"
         advance until "fim da quarta"
 
+    # O café some antes de qualquer lançamento, e o mercado entra depois: o relato tem de levar a perda, não o último toque.
+    testcase c06_relato_leva_a_perda_e_da_para_repetir:
+        parameter alvo = ["CA-01", "ME-01"]
+        $ st_candidata_original = "A"
+        python:
+            st_casa_iniciar()
+            if alvo == "ME-01":
+                rw_startup.lanca("GA-01", 3800)
+                rw_startup.lanca("ME-01", 6200)
+            rw_startup.toca("abrir", alvo)
+            rw_startup.toca("cancelar")
+            relato = list(st_ensaio_casa["relato"])
+            if alvo == "CA-01":
+                rw_startup.lanca("ME-01", 6200)
+            rw_startup.toca("abrir", "ME-01" if alvo == "CA-01" else "GA-01")
+            rw_startup.toca("cancelar")
+            assert st_ensaio_casa["relato"] == relato
+            # Davi repete os passos do papel numa cópia nova e chega ao mesmo total.
+            guardado = st_ensaio_casa
+            st_casa_iniciar()
+            valores = {"ME-01": 6200, "GA-01": 3800}
+            for p in relato:
+                if p[0] == "lancou":
+                    rw_startup.lanca(p[1], valores[p[1]])
+                elif p[0] in ("abrir", "confirmar"):
+                    rw_startup.toca(p[0], p[1] if p[0] == "abrir" else None)
+                elif p[0] == "cancelar":
+                    rw_startup.toca("cancelar")
+            assert st_ensaio_casa["sumiu"] == alvo and st_ensaio_casa["passos"][-1] == relato[-1], (relato, st_ensaio_casa["passos"])
+            store.st_ensaio_casa = dict(guardado, esperava="ficar")
+            texto = st_casa_passos()
+            assert len(texto) <= 9 and any("Tocou em Cancelar" in t for t in texto) and "O total foi" in texto[-1]
+            # A conferência de quarta não apaga o que o Davi recebeu.
+            st_casa_conferir()
+            assert st_casa_passos() == texto and st_ensaio_casa["sumiu"] is None
+
     testcase c06_versao_b_vira_pedido_e_nao_abre_a_quarta:
         $ st_candidata_original = "B"
         run Jump("rw_startup_cozinha")
