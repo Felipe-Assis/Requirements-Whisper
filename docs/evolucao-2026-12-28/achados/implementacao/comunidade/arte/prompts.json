@@ -79,5 +79,36 @@
       "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
     ],
     "espacial": false
+  },
+  {
+    "id": "noite",
+    "prompt": "Use case: lighting-weather. Edite o desenho original ? noite para a mesma visual novel. Tela horizontal 1536?1024. Correspond?ncia PIXEL A PIXEL de toda a arquitetura e perspectiva, posi??o de portas, janelas, bicicleta, pintura do p?ssaro, freezer, toldo, tr?s varais, poste e fia??o, escada, pavimento e janela azul aberta ? esquerda, copas das ?rvores e casas do morro. Preserve o tra?o, a textura de ilustra??o e cores vivas do jogo. Troque somente a ilumina??o e a presen?a de pessoas. Noite bonita de ver?o, luminosidade suficiente para ler as cores. C?u azul ?ndigo profundo, v?rias janelas de casas acesas ao longe em tons quentes, luz suave pela cortina da casa da esquerda. Lumin?ria p?blica no poste direito ilumina a rua de subida, nova arandela quente sobre a porta sob a escada. A birosca ABERTA emite uma luz dourada acolhedora das lumin?rias sob o toldo, reflexo no piso de cimento fosco e nas pessoas, contraluz azul nas sombras violetas, sem sombra de sol. Somente TR?S adultos na imagem. Preserve a atendente no balc?o e os dois senhores jogando domin? exatamente nas suas posi??es perto da birosca, como na refer?ncia. Apague o cliente de mochila. Remova por completo todas as demais pessoas inclusive as da porta sob a escada e a da subida, remova a moto, cadeira da porta, crian?a, pipa e seu fio branco. Nenhum menor, sem sombra de ausentes. Mantenha a bicicleta e o largo livre. Sem letras, sem postes extras, sem lua gigante, sem neon ou chuva.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "vazio_noite",
+    "prompt": "Use case: precise-object-edit. Fa?a a chapa limpa desta arte horizontal de visual novel ? noite, id?ntica pixel por pixel, exceto: remova as tr?s pessoas (a atendente de vermelho no balc?o e os dois senhores do lado direito), a mesa com domin?, as duas cadeiras brancas e quaisquer sombras deles. Pinte o que ficou atr?s, preservando a lumin?ria acesa, salgados, balc?o, engradados, poste, freezer, azulejos e a rua livre iluminada. N?o acrescente nada. Manter cores e enquadramento 1536?1024 sem altera??o. Sem texto.",
+    "refs": [],
+    "espacial": false,
+    "depends": "noite"
+  },
+  {
+    "id": "encosta_noite",
+    "prompt": "Use case: lighting-weather. Copie a primeira pintura pixel por pixel, enquadramento, janelas, casas e perspectiva de cada edif?cio id?nticos, nenhum elemento a mais ou a menos. Troque apenas a hora para NOITE de ver?o em estilo C desenhado ? m?o. Use c?u ?ndigo profundo com algumas estrelas e muitas das pequenas janelas acesas em tons dourados, sombras violetas, mesma ilumina??o da segunda refer?ncia. Sem criar componentes da segunda refer?ncia, apenas a luz. Sem pessoas, postes, textos ou moldura. Imagem horizontal 1536?1024.",
+    "refs": [
+      "staging/noite/out.png"
+    ],
+    "espacial": false,
+    "depends": "encosta"
+  },
+  {
+    "id": "ajuste_noite",
+    "prompt": "Edite pontualmente este cen?rio de visual novel. Mesma imagem original 1536?1024, mesma escala e posi??o de tudo, sem mudar a luz nem a arte. Apenas duas corre??es: (1) No topo esquerdo da escada de alvenaria da casa ROSA ao centro, bem perto do telhado amarelo, torne evidente a CHEGADA DA ESCADA ? LAJE: fa?a uma abertura estreita vis?vel no parapeito da laje sobre a casa rosa com um ?ltimo lance de tr?s degraus claros subindo ? vista, em dire??o ao fundo, e um pequeno corrim?o de ferro ? esquerda dos degraus. Os degraus finais da chegada ficam na regi?o x=350 a 450, y=270 a 375. N?o tocar no telhado da casa amarela, n?o criar outro caminho, n?o mover a escada diagonal existente. (2) Acrescente ao POSTE de energia ? extrema direita, na parte superior junto aos isoladores, s? alguns cabos finos escuros mais emaranhados e uma volta de sobra de cabo enrolado, normal da rua brasileira. Mantenha-os perto do poste, longe do c?u e da pipa. Preserve todo o resto pixel a pixel. N?o alterar pessoas, janelas, roupas, varais, objetos, fios existentes. Sem letras.",
+    "refs": [],
+    "espacial": false,
+    "depends": "noite"
   }
 ]

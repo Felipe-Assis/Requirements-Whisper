@@ -13,3 +13,12 @@ O [B2 escolhido](../estudos/largo-b2.png) ganhou a chegada da escada ? laje e ma
 Os [planos](../../../../../../game/images/planos_g2/ladeira/) t?m 1536 ? 1024 e usam WebP sem perda. A encosta preenche o que fica atr?s das fachadas. A pintura sem moradores cobre a ?rea ocupada por cada grupo e sua sombra. As pe?as foram recortadas sobre essa base, preservando os pixels da pintura na composi??o alfa. S?o pe?as para aparecer ou sair no lugar de origem. Mover o recorte sozinho pode levar detalhes da parede ou do ch?o.
 
 A [montagem](../../../../../../game/data/planos_ladeira.rpy) recorta a arte em 16?9. Use `topo=0` para ver a pipa ou `topo=160` para ver o ch?o junto aos p?s. Para a c?mera em profundidade, use `cam25_foco` com `prof=0.0` e `desfoque=0.0`. C?u, morro e casas j? t?m recuos pr?prios. A janela, o muro, a escada, o ch?o e os grupos andam juntos. `ocultar=("pipa",)` retira a pessoa, a linha e a pipa. `ocultar=LADEIRA_PESSOAS` deixa o largo vazio.
+
+? noite, ficam a atendente e a dupla do domin?. Para conferir a composi??o fora do jogo, sobreponha os WebPs em RGBA na ordem abaixo. O sufixo `_noite` entra antes de `.webp`. Os hashes s?o dos bytes RGB resultantes, da esquerda para a direita e de cima para baixo.
+
+| Luz | Planos, do fundo para a frente | SHA-256 dos pixels |
+| --- | --- | --- |
+| Tarde | ceu, morro, casas, chao, muro, moto, tranca, birosca, domino, subida, pipa | `6485262f5f396a6152cdb3dedafb5a0729e9cae3f481f0b336c4a50a8d99999c` |
+| Noite | ceu, morro, casas, chao, muro, birosca, domino | `41c624b5ebf5f90b68f7c1448647deb20ee61b29e1575b724d018dcbd8d89a14` |
+
+Para repetir as gera??es, use uma pasta de revis?o `staging` na raiz de uma c?pia completa. Gere primeiro `noite`. A encosta noturna e os planos pr?ximos noturnos usam `staging/noite/out.png` como segunda refer?ncia de ilumina??o.

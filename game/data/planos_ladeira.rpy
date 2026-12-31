@@ -9,15 +9,16 @@ init python:
     LADEIRA_PESSOAS = ("moto", "tranca", "birosca", "domino", "subida", "pipa")
     LADEIRA_PLANOS = ("ladeira_b2",)
 
-    def ladeira_quadro(ocultar=(), topo=0):
+    def ladeira_quadro(noite=False, ocultar=(), topo=0):
         """Recorte 16:9. topo vai de 0 (pipa ? vista) a 160 (mais ch?o), em px da arte."""
-        pessoas = LADEIRA_PESSOAS
+        luz = "_noite" if noite else ""
+        pessoas = ("birosca", "domino") if noite else LADEIRA_PESSOAS
         camadas = []
         # S? os planos distantes recuam. Os p?s, balc?o, sombra e piso andam juntos.
         for nome in ("ceu", "morro", "casas", "chao", "muro") + pessoas:
             if nome in pessoas and nome in ocultar:
                 continue
-            arquivo = "images/planos_g2/ladeira/" + nome + ".webp"
+            arquivo = "images/planos_g2/ladeira/" + nome + luz + ".webp"
             plano = Transform(arquivo, crop=(0, topo, 1536, 864), zoom=1.25)
             recuo = {"ceu": 950, "morro": 420, "casas": 110}.get(nome)
             if recuo:
@@ -29,14 +30,15 @@ init python:
         return Fixed(*camadas)
 
     renpy.image("bg ladeira_b2", ladeira_quadro())
+    renpy.image("bg ladeira_b2_noite", ladeira_quadro(noite=True))
 
 init 2 python:
-    for _ladeira_luz in ("",):
+    for _ladeira_luz in ("", "_noite"):
         CENARIO_PLANOS["ladeira_b2" + _ladeira_luz] = {"piso": (415, 1460), "pos": {}}
 
 init 21 python:
     for _ladeira_nome in LADEIRA_PLANOS:
-        for _ladeira_luz in ("",):
+        for _ladeira_luz in ("", "_noite"):
             RW_AUDIO["bindings"].setdefault("bg " + _ladeira_nome + _ladeira_luz,
                 RW_AUDIO["bindings"].get("bg favor_pontes_entrada" + _ladeira_luz)
                 or RW_AUDIO["bindings"]["bg favor_pontes_entrada"])
