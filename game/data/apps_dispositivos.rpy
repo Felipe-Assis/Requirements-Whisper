@@ -11,6 +11,7 @@ define RW_APPS_EVENTOS = {
     "chegada_startup": (1, "startup", {"granago": ("beta", "bancada")}),
     "copia_rafa": (6, "startup", {"granago": ("teste", "bancada")}),
     "chegada_saude": (1, "saude", {"byebyefumo": ("pagina", "projeto")}),
+    "publicacao_byebyefumo": (8, "saude", {"byebyefumo": ("ler", "projeto")}),
     "chegada_corporativo": (1, "corporativo", {"compasso": ("consulta", "projeto"), "sgc": (None, "central")}),
     "implantacao_compasso": (8, "corporativo", {"compasso": ("reabrir", "projeto")}),
     "wiki_central": (2, "corporativo", {"wiki": ("ler", "editar")}),

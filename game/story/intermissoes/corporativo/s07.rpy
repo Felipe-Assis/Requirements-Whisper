@@ -182,7 +182,7 @@ label im_corporativo_s7_conversar_co_solicitante:
     return
 
 label im_corporativo_s7_descansar_refeitorio:
-    "{i}Depois das duas, o refeitório esvazia. Sobram as bandejas empilhadas e a baía inteira na janela.{/i}"
+    "{i}Depois das duas, o refeitório esvazia. Sobram as bandejas empilhadas e a copa das árvores na janela.{/i}"
     "{i}Você pega um chá de máquina e escolhe a mesa mais longe do balcão.{/i}"
     if energia_cansaco():
         "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara, e o chá esfria sem pressa.{/i}"

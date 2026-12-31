@@ -180,7 +180,7 @@ image st_ceo portrait = "images/characters/st_ceo/portrait.png"
 image st_ceo neutral = "images/characters/st_ceo/neutral.png"
 image st_ceo thinking = "images/characters/st_ceo/thinking.png"
 # aliases (atributos sem arte própria)
-image st_ceo positive = "images/characters/st_ceo/neutral.png"
+image st_ceo positive = "images/evolucao/figurinos/st_ceo_base_positive.png"
 image st_ceo enthusiastic = "images/characters/st_ceo/neutral.png"
 image st_ceo confident = "images/characters/st_ceo/neutral.png"
 image st_ceo concentrated = "images/characters/st_ceo/neutral.png"

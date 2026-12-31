@@ -212,6 +212,7 @@ label scene_20_deploy_final:
 
     $ rw_audio_direct("celebracao")
     "{i}A equipe vê a mensagem: 'Deploy realizado com sucesso! Parabéns!' — O sistema está oficialmente no ar, com monitoramento ativo e checklist final arquivado.{/i}"
+    $ rw_app_apresentar("publicacao_byebyefumo", "saude", 8)
 
     # Feedback coletivo — clima de vitória
     play sound "audio/effects/aplausos.ogg"

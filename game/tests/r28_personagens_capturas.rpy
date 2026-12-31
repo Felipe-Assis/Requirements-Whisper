@@ -10,7 +10,7 @@ init python:
         return tag
 
 label rw_r28_fala:
-    $ vn_emote_mostrar(rw_r28_tag, "ideia")
+    $ vn_emote_mostrar(rw_r28_tag, "lampada")
     "Uma reação durante a conversa."
     return
 

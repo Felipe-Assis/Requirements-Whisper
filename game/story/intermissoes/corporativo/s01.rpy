@@ -199,7 +199,7 @@ label im_corporativo_s1_descansar_cafe:
 # Refeitório
 # -------------------------------
 label im_corporativo_s1_descansar_refeitorio:
-    "{i}O refeitório está quase vazio a esta hora. Bandejas empilhadas, o barulho baixo da máquina de lavar e a baía inteira na janela.{/i}"
+    "{i}O refeitório está quase vazio a esta hora. Bandejas empilhadas, o barulho baixo da máquina de lavar e a copa das árvores na janela.{/i}"
     "{i}Você pega um chá de máquina e não abre o notebook.{/i}"
     if energia_cansaco():
         "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara.{/i}"

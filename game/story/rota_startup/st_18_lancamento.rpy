@@ -97,6 +97,7 @@ label st_18_lancamento:
         st_mobile "É meio dia de ajuste. Dá tempo."
         $ show_clock = False
         "{i}Davi termina o ajuste no fim da tarde. A loja do Google aprova na terça cedo. A 1.0 começa a sair logo depois, com a exclusão nova ligada para 10%% de quem atualiza.{/i}"
+    $ st_liberar_granago()
 
     $ cam25_sai(1.4)
     "{i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. À tarde, a exclusão nova chega à metade de quem usa a 1.0. Quarta, às 8h, chega ao resto.{/i}"
