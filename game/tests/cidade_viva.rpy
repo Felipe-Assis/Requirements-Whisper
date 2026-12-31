@@ -209,6 +209,8 @@ testsuite cidade_viva:
         $ _preferences.transitions = 2 if movimento else 0
         $ chosen_job = caso[0]
         $ set_time(*caso[2])
+        # Sem a ligação de Lorena, que toca na chegada à festa.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump(caso[1])
         advance until expression caso[4]
         assert eval cidade_vistos and cidade_vistos[-1] in caso[3] and len(cidade_vistos) <= 2
@@ -314,6 +316,8 @@ testsuite cidade_viva_cenas:
         # Os menus antes do ponto escolhem sozinhos.
         $ config.auto_choice_delay = 0.3
         $ set_time(*caso[2])
+        # Sem a ligação de Lorena, que toca na chegada à festa.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump(caso[1])
         if eval len(caso[3]) > 0:
             advance until eval renpy.get_screen("say") and caso[3][0][0] in renpy.get_screen("say").scope["what"]

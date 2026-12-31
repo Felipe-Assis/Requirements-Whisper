@@ -248,6 +248,8 @@ testsuite evo_lancamento:
     # O brinde escolhido é o que fica no papel do notebook, da semana 5 à 8.
     testcase p13_o_papel_tem_a_frase_do_brinde:
         parameter (fala, brinde) = [("“Aos mil, e aos que vão continuar usando.”", "mil"), ("“Ao time que me recebeu tão bem.”", "time"), ("“Ao próximo bug que a gente vai achar antes do usuário.”", "bug")]
+        # Sem a ligação de Lorena, que toca na chegada.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump("st_14_comemoracao")
         if eval not st_brinde:
             advance until screen "choice"
