@@ -249,7 +249,7 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 ## Esperando o voto do dono (30/12, noite)
 
 - [ ] **J17, página `rua-da-ladeira.html`:** largo B2 ("Na porta de casa", minha preferência) ou C2 ("Debaixo da árvore"); Yasmin A (coques, minha preferência), B ou C. Depois do voto: noite do largo, expressões da Yasmin e ligação pela 3H.
-- [ ] **T07, só o texto:** mostrar as fotos quando a mancha do fundo claro sair.
+- [x] **T07, só o texto:** fotos mostradas e opção aprovada pelo dono em 30/12, 23h40.
 - [ ] **Página da Joice, encontro da cor à noite na Saúde:** `pagina_joice` falhou uma vez na linha 163 e passou nas duas repetições. Se voltar, anotar o fundo e `cam_ativo` na falha.
 
 ## Depois do celular na main (30/12, 22h49)
