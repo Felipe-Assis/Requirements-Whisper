@@ -433,3 +433,15 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 4C | autorizada em 31/12; espera as falas e a placa de vídeo livre | | | |
 | 4D | em andamento desde 31/12, 16h13, sobre `6070c197`; Claude Opus 5.6 medium | | | [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/4d.md); quem publica é a coordenação |
 | Web (E01) | na main em `5c324a1b` | `b2765ef3` a `f96004f6` | cinco suítes na junção (`provas/web-b/junta`), três percursos com toque | medir o pacote de novo com 1A, 1E e 2F; celular de verdade; frase do aviso em inglês; formato das vozes antes da 4C |
+
+## Costura final (31/12, 18h20)
+
+Pedido do dono: o jogo precisa parecer uma obra só. Nada novo entra até publicar.
+
+- [ ] Juntar `evo/fotos`, `evo/3e` e `evo/relogio` depois da prova.
+- [ ] Regra única de cena: cortes, passagem de tempo, entrada de pessoa, câmera, luz e som, com a lista do que foge dela.
+- [ ] Regra única de tela: título, Voltar, abas, avisos, cartões, espaçamento e cor por empresa, com a lista do que foge dela.
+- [ ] Aplicar as duas listas em `evo/junta`, cada uma conferida pelo outro modelo.
+- [ ] Um percurso por rota, do começo ao fim, com imagem de cada passo, visto em sequência.
+- [ ] Pendências já planejadas: letra A, inglês, vozes, guia, itens da conferência de 31/12.
+- [ ] Junção na main, push, pacotes e publicação.
