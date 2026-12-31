@@ -82,9 +82,12 @@ init python:
             evo_gente_foto(nome)
         renpy.queue_event("dismiss")
 
+    def evo_gente_fala():
+        tela = renpy.get_screen("say")
+        return (tela and tela.scope.get("what")) or ""
+
     def evo_gente_hora_passo():
-        fala = renpy.get_screen("say")
-        if fala and "A gente joga às quatro" in (fala.scope.get("what") or ""):
+        if "A gente joga às quatro" in evo_gente_fala():
             renpy._evo_avisou = True
         evo_gente_responder()
 
@@ -487,7 +490,7 @@ testsuite evo_gente:
         # Os avisos do favor preparado aqui em cima cobririam o rosto na foto.
         run Hide("favor_aceito_aviso")
         run Hide("favor_concluido_aviso")
-        pause until not renpy.get_screen("notify")
+        pause until eval (not renpy.get_screen("notify"))
         run Call("evo_gente_conversa", caso[0], caso[1])
         advance until screen "choice"
         click id "choice_opcao_0"
@@ -571,7 +574,7 @@ testsuite evo_gente:
         run Call("evo_gente_chamar", "gente_campeonato", 6)
         pause until "Sábado, quatro"
         assert eval (game_hour, game_minute) == divmod(caso[1], 60)
-        assert eval ("quatro e meia" in _last_say_what) == (caso[1] == 990)
+        assert eval ("quatro e meia" in evo_gente_fala()) == (caso[1] == 990)
         $ renpy._evo_avisou = False
         run Function(evo_gente_hora_passo, _update_screens=False) until "No fim da tarde"
         assert eval renpy._evo_avisou == (caso[0] is None)
@@ -590,7 +593,7 @@ testsuite evo_gente:
         run Call("evo_gente_chamar", "im_ponto_parada", 6)
         run Function(evo_gente_responder, (), _update_screens=False) until "ainda tem a gente, hein?"
         assert eval not gente_copa.get("feito") and plano_nome() == "gente_campo_mar"
-        run Function(evo_gente_responder, (), _update_screens=False) until (caso[3])
+        run Function(evo_gente_responder, (), _update_screens=False) until eval (caso[3] in evo_gente_fala())
         assert eval gente_copa["feito"] and (game_hour, game_minute) == caso[2]
         screenshot rw_insp.cap("evo_gente_encontro_%s" % caso[1])
 
