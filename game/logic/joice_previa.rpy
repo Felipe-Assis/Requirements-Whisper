@@ -104,7 +104,7 @@ init python:
             return _("Aqui diz “Resolvido”. Cadê a explicação? Como a pessoa vai saber o que fizeram? Eu só olhei a tela, não testei o chamado.")
         if any(c["tem_solucao"] for c in dados["chamados"]):
             return _("Vi o estado e vi que tem uma descrição. Será que quem pediu ajuda entende o texto? Aqui ele não aparece, então não sei dizer.")
-        return _("Dá pra ver o estado, mas a solução ainda não apareceu. Eu perguntaria pra quem acompanha o chamado onde vai procurar o próximo passo.")
+        return _("Dá pra ver o estado, mas a solução ainda não apareceu. E agora, a pessoa olha onde? Eu perguntaria pra quem acompanha o chamado.")
 
     def _joice_previa_pode_mostrar(previa, semana=None):
         semana = getattr(store, "im_semana_atual", 0) if semana is None else semana

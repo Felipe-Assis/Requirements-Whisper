@@ -139,7 +139,7 @@ init python:
             pendencia = _("A integração com o Adeus Cigarro ficou pra depois. Ainda falta ver o que dá pra fazer.")
             proxima = _("Combinar com a equipe clínica quando estudar a integração com o Adeus Cigarro.")
         else:
-            pendencia = _("Aqui na bancada a gente só testou o cadastro, com cinco casos fictícios. O resto do sistema ficou de fora.")
+            pendencia = _("Na bancada a gente só testou o cadastro, com cinco casos fictícios. O resto do sistema ficou de fora.")
             proxima = _("Repetir os cinco casos sempre que o cadastro mudar.")
         return {"nivel": sa_evo_nivel(), "aprovados": aprovados, "total": total,
                 "evidencia": evidencia, "pendencia": pendencia, "proxima": proxima}

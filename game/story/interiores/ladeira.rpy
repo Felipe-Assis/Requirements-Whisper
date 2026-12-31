@@ -97,7 +97,7 @@ label ladeira_encontro_favor_ademar:
     ladeira_ademar "Eu tô esperando a vez. Ele disse que sai quando perder."
     ladeira_ademar "Eu devia ter perguntado quando foi a última vez."
     menu (tipo="conversa"):
-        "Faz tempo que você espera?":
+        "Faz tempo que o senhor tá esperando?":
             ladeira_ademar "Cheguei com sol na mesa. Agora o sol tá no poste."
         "Quer jogar uma comigo?":
             ladeira_ademar "Eu quero. Mas as pedras tão todas com ele."
