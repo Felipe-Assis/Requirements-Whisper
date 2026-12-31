@@ -270,3 +270,4 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 
 - **Escolhas de resposta no tempo livre** (voto de 31/12, item 7): 3A na Startup (9 momentos em 15 mil palavras) e 3C no Corporativo (2 em 16 mil). Toda cena opcional ganha ao menos uma escolha com reação própria, sem aumentar o texto. Depois do J05; em arquivo que esteja com outra frente, espera a junção dela.
 - **Roupa nova da Nina e uniformes:** J19 arte entrega, J19 história usa; o sprite entra na lista de figurinos e no guia visual.
+- **Encaixe 2, duas observações:** `im_saude_retorno_ivo` (`intermissoes/saude/retornos_pessoas.rpy`) fala em corredor com fundo de consultório, para a 3B; `hud_avisos` (`hud_faixa.rpy`) cobre Valéria em `co_05_entrevista.rpy` perto da linha 82 durante o avanço rápido, conferir no ritmo normal no fim da onda. Traduzir a frase nova de `convivencia_rayane_orla`.
