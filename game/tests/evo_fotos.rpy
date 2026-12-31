@@ -693,8 +693,9 @@ testsuite evo_fotos:
         assert eval len(fotos_minhas.fotos) == FOTO_LIMITE and fotos_minhas.fotos[-1]["so_com"] == "joice"
         # Voltar para antes da escolha devolve a foto que tinha saído. Só some o que quem joga escolheu tirar.
         $ renpy._fotos2_saiu = fotos_minhas.saiu[1]["img"]
-        run Rollback()
-        pause until eval not any(f.get("so_com") for f in fotos_minhas.fotos)
+        $ renpy._fotos3_volta = 0
+        pause until eval evo_fotos_voltar_ate("Vou guardar uma só pra mim")
+        assert eval not any(f.get("so_com") for f in fotos_minhas.fotos)
         assert eval len(fotos_minhas.fotos) == FOTO_LIMITE and fotos_minhas.fotos[0]["img"] == renpy._fotos2_saiu
 
     testcase favor_guardar_voltar_e_recusar:
