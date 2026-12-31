@@ -15,7 +15,7 @@ init python:
 
     def rw_tutorial_sem_telas_reais():
         return not any(renpy.get_screen(n) for n in
-                       ("tutorial_passo", "inventory_screen", "contacts_screen", "notebook_registros"))
+                       ("tutorial_passo", "inventory_screen", "celular_inicio", "notebook_registros"))
 
 testsuite tutorial_guiado:
     before testcase:
@@ -31,6 +31,8 @@ testsuite tutorial_guiado:
         assert eval all(p["titulo"] and p["texto"] for p in TUTORIAL_PASSOS)
         assert eval all(p["texto"].count(". ") == 0 and p["texto"].count(".") <= 1 for p in TUTORIAL_PASSOS)
         assert eval all(p["alvo"] is None or len(p["alvo"]) == 4 for p in TUTORIAL_PASSOS)
+        # O celular abre na tela de início; Contatos é um dos aplicativos.
+        assert eval "abre os contatos" not in TUTORIAL_PASSOS[2]["texto"] and "nos Contatos" not in TUTORIAL_PASSOS[5]["texto"]
 
     testcase percorrer_os_seis_passos_nas_telas_reais_sem_efeitos:
         $ rw_tut_antes = rw_tutorial_estado()
@@ -41,7 +43,7 @@ testsuite tutorial_guiado:
         assert screen "inventory_screen"
         assert eval renpy.get_screen("tutorial_passo").scope["i"] == 1
         click id "tutorial_proximo"
-        assert screen "contacts_screen"
+        assert screen "celular_inicio"
         assert not screen "inventory_screen"
         click id "tutorial_proximo"
         assert eval renpy.get_widget("tutorial_passo", "tutorial_previa_aviso") is not None
@@ -62,7 +64,7 @@ testsuite tutorial_guiado:
         click id "tutorial_voltar"
         assert eval renpy.get_screen("tutorial_passo").scope["i"] == 1
         assert screen "inventory_screen"
-        assert not screen "contacts_screen"
+        assert not screen "celular_inicio"
 
     testcase pular_no_comeco_no_meio_e_no_fim:
         parameter ate = [0, 2, 5]
@@ -122,7 +124,7 @@ testsuite tutorial_guiado:
         run FileLoad("tutorial-teste", confirm=False)
         pause until screen "tutorial_passo"
         assert eval renpy.get_screen("tutorial_passo").scope["i"] == 2
-        assert screen "contacts_screen"
+        assert screen "celular_inicio"
         click id "tutorial_pular"
         advance until "Teste concluído."
         assert eval rw_tutorial_sem_telas_reais()

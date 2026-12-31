@@ -621,7 +621,7 @@ testsuite evo_celular:
         click id "tutorial_proximo"
         pause until screen "inventory_screen"
         click id "tutorial_proximo"
-        pause until screen "contacts_screen"
+        pause until screen "celular_inicio"
         click id "tutorial_pular"
         pause until "Você decide conversar"
         advance until screen "chat_with_backend"
