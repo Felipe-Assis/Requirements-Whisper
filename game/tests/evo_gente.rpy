@@ -36,7 +36,9 @@ init python:
         n = evo_gente_fotos[nome] = evo_gente_fotos.get(nome, 0) + 1
         destino = rw_insp.cap("evo_gente_%s_%02d" % (nome, n))
         os.makedirs(os.path.dirname(destino), exist_ok=True)
-        renpy.pygame.image.save(renpy.display.draw.screenshot(renpy.game.interface.surftree), destino)
+        # Em tamanho cheio cada foto leva quase 2 s, e a cena inteira estoura o tempo do teste.
+        tela = renpy.display.draw.screenshot(renpy.game.interface.surftree)
+        renpy.pygame.image.save(renpy.pygame.transform.smoothscale(tela, (1280, 720)), destino)
 
     def evo_gente_passo(nome):
         """Fotografa cada fala nova e avança."""
