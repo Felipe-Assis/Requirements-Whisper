@@ -410,6 +410,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 3C | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | primeira parte na main em `cdb5826d` (Astra aprovou `98cb1ba4`; provas em `provas/3c/junta`); escolhas do tempo livre depois; J05 liberado: textos já, código depois da 3A na main |
 | 3D | em andamento desde 31/12, adiantada sobre `evo/3f`, [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3d.md) | | | J14 por último, quando estiver nas três rotas |
 | Fotos, segunda parte | em andamento desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/fotos.md) | | | C14 ampliada; Opus faz, Astra revisa |
+| Sons dos lugares novos | em andamento desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/sons-lugares.md) | | | ladeira, padaria, campo e abertura; Astra |
 | Tradução, primeira leva | em andamento desde 31/12 | | | textos que já estão na main; Opus |
 | Conferência dos combinados | em andamento desde 31/12, só leitura | | | votos e encaixes contra o código; Astra |
 | Catálogo e contrato | em andamento desde 31/12 | | | 20 falhas do verificador e `test_full_catalog`; Astra |
