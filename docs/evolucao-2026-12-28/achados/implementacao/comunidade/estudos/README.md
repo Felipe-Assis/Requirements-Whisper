@@ -24,6 +24,10 @@ Compare com a [entrada do Pontes](../../../../../../game/images/favores/bg/ponte
 | --- | --- | --- |
 | [![De mãos nos bolsos e uma sobrancelha levantada](yasmin-a.png)](yasmin-a.png) | [![Rindo, com as mãos atrás das costas](yasmin-b.png)](yasmin-b.png) | [![Concentrada, olhando para o chão](yasmin-c.png)](yasmin-c.png) |
 
+## Samuel, dez anos, quase onze
+
+Ao lado de Yasmin, Samuel mostra a tampinha com que marca o lugar do robô. Compare [A, camisa de time](samuel-a.png), [B, sardas e mangas de cor](samuel-b.png) e [C, tranças e faixa verde](samuel-c.png). As três figuras têm a mesma escala de Yasmin. A folha de comparação espelha Samuel para ele olhar para ela. Os sprites preservam a orientação original.
+
 ## Origem e receita
 
 Estudos originais gerados em 30/12/2026 com a ferramenta integrada `image_gen` do Codex, usando apenas as referências do projeto. O [estilo C](../../../../../arte/README.md) segue Emily. A proporção de Yasmin foi adaptada à idade. Os estudos aguardam escolha antes de entrar no jogo.
