@@ -272,6 +272,7 @@ testsuite evo_gente:
     # Pelo mapa: acenar não fecha nada, e a tarde comporta duas conversas de verdade.
     testcase aceno_de_graca:
         python:
+            evo_gente_favor("concurso_joice", 4, ("preparar",))
             evo_gente_base(5, ["st_npc_joana", "st_npc_rayane", "favor_nina", "favor_malu", "favor_sergio"], {"joana_cafe": 4}, "startup")
             evo_gente_livres(())
             store.energia_semana, renpy._evo_antes = 8, evo_gente_habilitadas()
@@ -285,7 +286,7 @@ testsuite evo_gente:
         run Function(evo_gente_devolver, evo_gente_ir("st_npc_joana"), _update_screens=False)
         pause until not screen "im_mapa"
         run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
-        assert eval evo_gente_no_mapa("st_npc_joana")["feita"] and evo_gente_no_mapa("favor_nina")["ok"]
+        assert eval "joana_livro" not in evo_gente_habilitadas() and evo_gente_no_mapa("favor_nina")["ok"]
         run Function(evo_gente_devolver, evo_gente_ir("favor_nina"), _update_screens=False)
         pause until not screen "im_mapa"
         run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
@@ -295,6 +296,7 @@ testsuite evo_gente:
     # Três convites pelo mapa, em duas tardes: Nina fica para depois e recebe o convite na retomada.
     testcase convites_pelo_mapa:
         python:
+            evo_gente_favor("concurso_joice", 4, ("preparar",))
             evo_gente_base(5, ["favor_nina", "favor_malu", "npc_roommate"])
             evo_gente_favor("copa_aterro", 5, ("combinar", "conferir"))
             gente_copa_mudar(pedido="joga")
@@ -475,19 +477,16 @@ testsuite evo_gente:
         click id "choice_opcao_1"
         pause until "Janela que anda!"
         assert eval gente_nara == {}
-        advance until "Fim do encontro."
+        run Function(evo_gente_responder, (), _update_screens=False) until "Fim do encontro."
         assert eval gente_nara["janela"] == "onibus" and gente_visto("nara_janela")
         run FileLoad("evo_gente_meio", confirm=False)
         pause until screen "choice"
         assert eval gente_nara == {} and not gente_visto("nara_janela") and "nara_janela_1" not in convivencia_memoria
         click id "choice_opcao_0"
-        pause until eval (gente_nara != {})
+        pause until "A sua? Nossa, que honra!"
         advance until screen "choice"
         assert eval gente_nara["janela"] == "quarto"
-        run Rollback()
-        run Rollback()
-        pause until eval (gente_nara == {})
-        pause until screen "choice"
+        run Rollback() until "A do meu quarto, de noite"
         assert eval gente_nara == {} and not gente_visto("nara_janela")
 
     # ---------------- campeonato ----------------
