@@ -91,6 +91,9 @@ testsuite hud_faixa:
         # Conversa no tempo livre: o chip mostra onde a cena acontece.
         assert eval hud_local_dados() is not None
         screenshot rw_insp.cap("hud_local_em_conversa")
+        advance until screen "choice" timeout 30
+        pause 0.5
+        click "E funciona?"
         advance until screen "im_interior" timeout 30
         pause 0.5
         # O interior já mostra o nome da sala no próprio cabeçalho.

@@ -91,6 +91,15 @@
   },
   {
     "character": null,
+    "actor": "st_estudante",
+    "text": "Ela fecha a apostila e puxa uma folha em branco.",
+    "sfx": "document_close",
+    "volume": 0.28,
+    "reason": "Bia fecha a apostila para explicar derivada.",
+    "source": "game/story/intermissoes/startup/s03.rpy:163"
+  },
+  {
+    "character": null,
     "actor": "atendente_cafe",
     "text": "Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.",
     "sfx": "cup_place",
