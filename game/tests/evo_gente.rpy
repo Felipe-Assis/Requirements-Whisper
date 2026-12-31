@@ -754,8 +754,9 @@ testsuite evo_gente:
             store.jogos_conversas = {"louca_nunca", "rafa"}
             assert convivencia_reabre("rafa_cozinha") and not convivencia_agenda()["rafa_cozinha"].get("retomada")
             jogos_conversas.add("louca_escorredor")
+            gente_copa_mudar(feito=True)
             assert "rafa_cozinha" not in convivencia_agenda()
-            gente_copa_mudar(convidados=("npc_roommate",), feito=True)
+            gente_copa_mudar(convidados=("npc_roommate",))
             assert convivencia_agenda()["rafa_cozinha"]["retomada"]
         run Call("evo_gente_encontro", "rafa_cozinha")
         pause until "está na cozinha outra vez"
