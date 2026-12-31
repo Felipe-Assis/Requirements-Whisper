@@ -340,7 +340,7 @@ init 5 python:
     # Quem aparece nos balões do mapa enquanto uma etapa do favor está aberta no local.
     # Somente pessoas com retrato produzido; as demais falam sem aparecer.
     FAVORES_PESSOAS = {
-        "npc_roommate": {"nome": NOME_NPC_ROOMMATE, "arquivo": "images/characters/amigo/neutral.png", "favores": ("jantar",)},
+        "npc_roommate": {"nome": _("Rafa"), "arquivo": "images/characters/amigo/neutral.png", "favores": ("jantar",)},
         "copa_tomas": {"nome": NOME_COPA_TOMAS, "arquivo": "images/characters/copa_tomas/a_prancheta.png", "favores": ("copa_aterro",)},
         "copa_danilo": {"nome": NOME_COPA_DANILO, "arquivo": "images/characters/copa_danilo/a_papel.png", "favores": ("copa_aterro", "camisas")},
         "copa_renato": {"nome": NOME_COPA_RENATO, "arquivo": "images/characters/copa_renato/a_notebook.png", "favores": ("copa_aterro",)},

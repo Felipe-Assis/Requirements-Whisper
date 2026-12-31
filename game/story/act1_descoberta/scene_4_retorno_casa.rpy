@@ -78,6 +78,7 @@ label scene_4_retorno_casa:
     with corte_de_plano
     $ cam25_foco(0.55, 0.34, 1.16)
     npc_roommate "E aí, sobreviveu ao primeiro dia? Se quiser dica de ônibus ou de comida barata perto da empresa, me pergunta, que disso eu entendo!" id scene_4_retorno_casa_d48278f8
+    call escolher_nome_rafael from _s4_nome_rafael
     call convivencia_trocar_contato("npc_roommate")
     $ cam25_sai()
     hide npc_roommate

@@ -35,7 +35,7 @@ init python:
     SOPA_PECAS = (
         ("sessenta", _("sessenta"), _("Recusado: aqui só entra número."), "ajuda",
          (_("Por extenso ela não quer nem saber."), _("Nem por extenso? Que exigente.")), "palavra"),
-        ("reais", _("60 reais"), _("Recusado: só o número, sem a palavra."), "guto", _("Essa é a do Rafa. Agora ela não engole."), "misturado"),
+        ("reais", _("60 reais"), _("Recusado: só o número, sem a palavra."), "guto", _("Essa é a do [NOME_NPC_ROOMMATE]. Agora ela não engole."), "misturado"),
         ("caro", _("caro"), _("Recusado: aqui só entra número."), "guto", _("Caro está mesmo. Mas ela quer saber quanto."), "palavra"),
         ("gas", _("nota do gás: 80"), _("Aceito: 80 é número. Mas a contagem avisou: 4 contas esperadas, 3 somadas. Falta: gás."), "ajuda",
          (_("A célula caiu nessa. Aí a contagem deu falta do gás."), _("A célula caiu direitinho! Quem te pegou foi a contagem.")), "contagem"),
@@ -639,7 +639,7 @@ label favor_conta_sopa_conferir:
     with corte_de_plano
     $ cam25_foco(0.38, 0.28, z=1.08, t=2.6)
     favor_guto "Entra, entra! A planilha aprontou de novo. Te chamei porque você já conhece a peça."
-    favor_guto "A parte boa é que todo mundo pagou os trinta! O Rafa pagou com uma figurinha chorando, mas pagou."
+    favor_guto "A parte boa é que todo mundo pagou os trinta! O [NOME_NPC_ROOMMATE] pagou com uma figurinha chorando, mas pagou."
     # A resposta de quem joga sobre já ter pagado por todo mundo.
     if favor_historia_valor("conta_sopa", "pagou") == "cobro":
         favor_guto "E eu cobrei com a sua figurinha! Funcionou melhor que o meu texto."
@@ -688,7 +688,7 @@ label favor_conta_sopa_conferir:
         "Pedir no grupo que todo mundo digite com cuidado":
             $ favor_escolher("conta_sopa", "trava", "aviso")
             $ trio_tela("planilha_sopa", "celular")
-            "{i}O aviso vai para o grupo. Rafa responde com um polegar e, para testar, lança o pão pelo celular: 60,00 (já paguei).{/i}"
+            "{i}O aviso vai para o grupo. [NOME_NPC_ROOMMATE] responde com um polegar e, para testar, lança o pão pelo celular: 60,00 (já paguei).{/i}"
             npc_roommate "Eu digitei com muito cuidado."
             favor_guto "O pior é que digitou mesmo."
             $ trio_tela("planilha_sopa", "trava")
@@ -754,7 +754,7 @@ label favor_conta_sopa_conferir:
         "Abóbora com gengibre.":
             $ favor_escolher("conta_sopa", "sopa", "abobora")
             npc_roommate "Gengibre na sopa? Eu voto contra!"
-            favor_guto "Você paga com figurinha, Rafa, você não vota. Vai ser abóbora com gengibre!"
+            favor_guto "Você paga com figurinha, [NOME_NPC_ROOMMATE], você não vota. Vai ser abóbora com gengibre!"
         "A do queijo que você cortou.":
             $ favor_escolher("conta_sopa", "sopa", "queijo")
             favor_guto "O queijo! Coitado, era inocente esse tempo todo. Quinta ele volta, e eu ainda peço desculpa."
@@ -786,7 +786,7 @@ label favor_conta_sopa_regras:
     if favor_historia_valor("conta_sopa", "sopa") == "ervilha":
         favor_guto "Chegou na hora! Me ajuda com aquela regra de quem falta? A sua ervilha acabou antes do gás, e o povo ficou discutindo quem paga."
     elif favor_historia_valor("conta_sopa", "sopa") == "abobora":
-        favor_guto "Chegou na hora! Me ajuda com aquela regra de quem falta? A sua abóbora acabou, o Rafa até repetiu, e o povo ficou discutindo quem paga."
+        favor_guto "Chegou na hora! Me ajuda com aquela regra de quem falta? A sua abóbora acabou, o [NOME_NPC_ROOMMATE] até repetiu, e o povo ficou discutindo quem paga."
     elif favor_historia_valor("conta_sopa", "sopa") == "queijo":
         favor_guto "Chegou na hora! Me ajuda com aquela regra de quem falta? A sua sopa acabou, o queijo foi primeiro, e o povo ficou discutindo quem paga."
     else:
@@ -837,7 +837,7 @@ label favor_conta_sopa_regras:
             favor_guto "Falou de uma vez, sem gaguejar! Você fala isso todo dia, né?"
         "Tem, um nome comprido. Mas é isso aí: combinar antes como a gente vai saber se deu certo.":
             $ favor_escolher("conta_sopa", "nome", "explicado")
-            favor_guto "Fala o nome comprido! Eu gosto de impressionar o Rafa."
+            favor_guto "Fala o nome comprido! Eu gosto de impressionar o [NOME_NPC_ROOMMATE]."
             "{i}Você diz: critério de aceitação.{/i}"
     show favor_guto alternativo_explicando at g1_pe(1270, 0.62)
     favor_guto "Critério de aceitação... Vou usar quando alguém disser que lavou a panela."

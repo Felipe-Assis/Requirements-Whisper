@@ -116,7 +116,7 @@ init python:
         if fase["original"]:
             escolha = __("Na bancada, você escolheu a versão {v}.").format(v=fase["original"])
             if fase["versao"] and fase["versao"] != fase["original"]:
-                escolha += " " + __("Depois do conserto com o Rafa, vale a {v}.").format(v=fase["versao"])
+                escolha += " " + __("Depois do conserto com o {nome}, vale a {v}.").format(nome=NOME_NPC_ROOMMATE, v=fase["versao"])
         else:
             escolha = None
         dicas = [_("Toque na lixeira de um almoço e cancele. Confira o total."),

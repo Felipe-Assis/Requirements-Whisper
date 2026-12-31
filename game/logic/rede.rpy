@@ -128,7 +128,7 @@ init python:
         "isca2": ("h", _("A página falsa pediu esse código também, e usou na hora."))}
     REDE_FALA_SALA = {
         1: ("h", _("Os vermelhos são de fora: cubo, chip em dobro, crachá rachado, envelope aberto e janela com anzol. Copiam fichas e fogem pela saída, à direita. Crachá inteiro, com visto, é da casa: deixe passar.")),
-        2: ("h", _("Essas quatro entraram antes. Elas usam a conta de Rafa e de mais três alunos.")),
+        2: ("h", _("Essas quatro entraram antes. Elas usam a conta de [NOME_NPC_ROOMMATE] e de mais três alunos.")),
         3: ("r", _("Todo mundo igual. E o número subindo."))}
     # Volume de cada som, medido no protótipo. "luz" tem canal próprio: repete sem cortar os outros.
     REDE_SONS = {"luz": .23, "traca": .5, "lampiao": 1.0, "varre": .85, "fecha": 1.0}
@@ -499,7 +499,8 @@ init python:
             if c["e"] == "copiada":
                 c["e"] = "base"
         rede.update(trans=False, cartao=None, res=None, foto=[], hist=[])
-        rede_diz(*REDE_FALA_SALA[rede["sala"]])
+        quem, fala = REDE_FALA_SALA[rede["sala"]]
+        rede_diz(quem, renpy.substitute(__(fala), translate=False))
         RedeMundo.atual = None
         RedeMundo.pausa = False
         rede_marco()
@@ -742,4 +743,4 @@ init 6 python:
             "text": _("Cada proteção segura uma coisa e deixa passar outra. Senha, segundo passo e chave cuidam da porta. Papéis, sessões, registro e alerta diminuem o estrago de quem entrou. O backup traz de volta o que foi apagado, mas não o que vazou.")})
         ROUTES[_rede_rota]["conquistas_extra"].append({"id": "rede_concluida", "var": "rede_concluida",
             "icone": "images/evolucao/rede/conquista.png", "title": _("Saída fechada"),
-            "desc": _("Ajudou Helena e Rafa a parar a saída de fichas do Portal do Aluno.")})
+            "desc": _("Ajudou Helena e [NOME_NPC_ROOMMATE] a parar a saída de fichas do Portal do Aluno.")})

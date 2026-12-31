@@ -88,6 +88,7 @@ label .chegou:
     "{i}Seu colega está de moletom verde e calça de malha, com a caneca na mão. Os fones descansam no pescoço.{/i}"
     show npc_roommate retorno_positive
     npc_roommate "E aí! Sobreviveu à primeira semana na startup?"
+    call escolher_nome_rafael from _st03_nome_rafael
     call convivencia_trocar_contato("npc_roommate")
     show npc_roommate retorno_thinking
     "{i}Você conta do app e do lanche que apareceu duas vezes.{/i}"

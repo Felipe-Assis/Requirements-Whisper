@@ -39,7 +39,7 @@ testsuite evo_gente_saude:
         advance until screen "choice"
         pause 0.5
         screenshot rw_insp.cap("j19_apaga", novo)
-        if novo:
+        if eval novo:
             click "Cadastrar de novo"
             advance until eval "Esse é outro Zero" in (_last_say_what or "")
         else:
@@ -55,7 +55,7 @@ testsuite evo_gente_saude:
         advance until screen "choice"
         pause 0.5
         screenshot rw_insp.cap("j19_avisos", cedo)
-        if cedo:
+        if eval cedo:
             click "Avisar na primeira queda"
         else:
             click "Só avisar se a segunda tentativa"
@@ -68,3 +68,53 @@ testsuite evo_gente_saude:
         run Jump("sa_equipe_retorno")
         advance until eval ("O café esfriou" if cedo else "Na segunda tentativa, passou tudo") in (_last_say_what or "")
         run FileDelete("j19_avisos", confirm=False)
+
+    testcase nome:
+        parameter caso = [("saude", "Fael"), ("startup", "Rafael"), ("corporativo", "Rafa")]
+        $ chosen_job, apelido = caso
+        $ rw_evo_sa.modo(maior=chosen_job == "startup", parado=chosen_job == "startup")
+        assert eval NOME_NPC_ROOMMATE == im_nome("npc_roommate") == "Rafa"
+        run Jump("j19_cozinha")
+        advance until screen "choice"
+        pause 0.4
+        screenshot rw_insp.cap("j19_nome_" + chosen_job)
+        click expression apelido
+        pause until screen "say"
+        assert eval renpy.get_screen("say").scope["who"] == apelido
+        assert eval renpy.substitute(_last_say_what).startswith(apelido)
+        if eval chosen_job == "saude":
+            run Rollback()
+            pause until screen "choice"
+            assert eval im_nome("npc_roommate") == "Rafa"
+            click "Fael"
+            pause until screen "say"
+        pause 0.4
+        screenshot rw_insp.cap("j19_fala_" + chosen_job)
+        advance until screen "choice"
+        click expression ("Trocar contato com " + apelido)
+        pause until screen "say"
+        assert eval contato_npc_roommate and "npc_roommate" in chat_contatos_ordem()
+        run FileSave("j19_nome", confirm=False)
+        $ NOME_NPC_ROOMMATE = "Outro"
+        run FileLoad("j19_nome", confirm=False)
+        pause until eval NOME_NPC_ROOMMATE == apelido
+        assert eval im_nome("npc_roommate") == papo_nome("npc_roommate") == AMIGOS_DATA["npc_roommate"]["name"] == apelido
+        run FileDelete("j19_nome", confirm=False)
+        run Jump("rw_contatos_completos_fluxo")
+        advance until screen "contacts_screen"
+        pause 0.6
+        assert eval apelido in renpy.get_widget("contacts_screen", "contato_npc_roommate")._tts_all(False)
+        screenshot rw_insp.cap("j19_contato_" + chosen_job)
+
+label j19_cozinha:
+    scene bg cozinha_noite_mesa
+    if chosen_job == "startup":
+        show npc_roommate retorno_positive at sa_lugar(right_zoom)
+    else:
+        show npc_roommate mesa at cozinha_mesa_rafa
+    call escolher_nome_rafael from _j19_nome
+    if chosen_job == "saude":
+        jump _s4_nome_rafael
+    if chosen_job == "startup":
+        jump _st03_nome_rafael
+    jump _co03_nome_rafael

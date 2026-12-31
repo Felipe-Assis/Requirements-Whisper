@@ -539,7 +539,7 @@ testsuite temas_restantes:
                 if eval "rafa" in ajuda:
                     # Quem fez o convite fala do convite; quem viveu a segunda visita da sopa fala da planilha.
                     advance until eval ("Hoje não tem planilha" if conhece else "Sabe quando eu falei") in _last_say_what
-                advance until eval ("Rafa puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
+                advance until eval ("[NOME_NPC_ROOMMATE] puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
                 pause 0.6
                 assert eval bool(renpy.showing("npc_roommate")) == ("rafa" in ajuda) and bool(renpy.showing("favor_lia")) == ("lia" in ajuda)
                 screenshot rw_insp.cap("cartaz_cena_2_chegam_" + "_".join(ajuda))
