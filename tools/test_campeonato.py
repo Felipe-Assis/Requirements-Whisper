@@ -160,7 +160,7 @@ class CopaMundoTests(unittest.TestCase):
         self.rota = "saude"
         self.reg = {"acoes": [], "pagas": [], "minutos_usados": 0}
         noop = lambda *a, **k: None
-        self.ns = {"store": self.store, "_": lambda s: s, "__": lambda s: s,
+        self.ns = {"store": self.store, "_": lambda s: s, "__": lambda s: s, "gente_item_nome": lambda i: self.ns["FAVORES_HISTORIAS_ITENS"][i]["nome"],
             "current_route": lambda: self.rota,
             "route_contact_ids": lambda: [], "Transform": noop, "renpy": SimpleNamespace(image=noop, hide=noop,
             show_screen=noop, notify=noop, sound=SimpleNamespace(play=noop),

@@ -19,7 +19,7 @@ class NovidadesDoTempoLivreTests(unittest.TestCase):
                                        2: {"inicio": (16, 0), "bloco": 120, "estudar": None, "agenda": {}}}}
         self.novas = ["fila", "ia"]
         self.convivencia = {}
-        self.ns = {"store": self.store, "_": lambda s: s, "__": lambda s: s,
+        self.ns = {"store": self.store, "_": lambda s: s, "__": lambda s: s, "convivencia_conversas_no_bloco": lambda *a: 0, "CONVIVENCIA_POR_TARDE": 2,
                    "current_route": lambda: "saude", "route_data": lambda rota=None: self.route,
                    "renpy": SimpleNamespace(log=lambda *a: None, notify=lambda *a: None, has_image=lambda *a: False),
                    "energia_cansaco": lambda: False, "energia_gastar": self.gastar,
