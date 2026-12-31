@@ -228,6 +228,7 @@ class MusicDirectionTests(unittest.TestCase):
         tela(["notebook", "av_documento_tela"])
         tela(["notebook"])
         tela([])
+        tela(["app_notas"])
         store.cel_direto = False
         tela(["celular_inicio"])
         tela(["app_papo"])

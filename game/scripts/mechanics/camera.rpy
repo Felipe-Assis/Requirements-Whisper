@@ -241,7 +241,6 @@ screen foto_legenda(foto):
     default foco = -1
     $ sugestoes = [__(s) for s in foto_sugestoes(foto)]
     $ tam = 32 if texto_maior_ativo() else 27
-    key "game_menu" action Return()
     add Solid("#071821c9")
     $ largura = 387 if foto["vertical"] else 610
     frame:
@@ -292,7 +291,8 @@ screen foto_legenda(foto):
                     textbutton _("Guardar") action Return(legenda) text_size tam background rw_placa("#ffd478") text_color "#132831"
                     textbutton _("Tirar outra") action Return() text_size tam
                 text _("Sem legenda também pode. A data e o lugar vão sozinhos.") size (tam-3)
-    # As teclas vêm depois do campo para que ele não consuma as setas primeiro.
+    # O campo de texto também pode consumir Esc quando a legenda está em edição.
+    key "game_menu" action Return()
     key ["K_TAB", "K_DOWN"] action foto_focar_legenda(foco+1 if foco+1 < len(sugestoes) else -1)
     if foco >= 0:
         key "K_UP" action foto_focar_legenda(-1)
@@ -347,30 +347,26 @@ screen foto_limite(motivo):
             hbox:
                 spacing 16
                 if renpy.has_screen("app_notas"):
-                    textbutton _("Abrir Notas") action Return("notas")
-                textbutton _("Voltar à cena") action Return()
+                    textbutton _("Abrir Notas") action Return("notas") text_size menu_tam()
+                textbutton _("Voltar à cena") action Return() text_size menu_tam()
 
 screen foto_leitor(codigo):
     modal True
     zorder 200
     style_prefix "foto"
     default aberto = False
-    key "game_menu" action Return()
-    add Solid("#071821b7")
+    add PAINEL_VEU
     frame:
         background rw_placa("#122e37") padding (38,34)
         align (.5,.5) xsize 900
         vbox:
             spacing 24
-            text _("Ler código") size 44 bold True
+            use painel_cabecalho(_("Ler código"), Return(), "foto_leitor_voltar")
             text FOTO_CODIGOS[codigo][0] size 36 color "#ffda8b"
             if aberto:
                 text __(FOTO_CODIGOS[codigo][1]) size (36 if texto_maior_ativo() else 30)
-            hbox:
-                spacing 18
-                if not aberto:
-                    textbutton _("Abrir") action SetScreenVariable("aberto", True)
-                textbutton _("Voltar") action Return()
+            else:
+                textbutton _("Abrir") action SetScreenVariable("aberto", True) text_size menu_tam()
 
 screen app_fotos(aparelho="celular"):
     modal True
@@ -477,8 +473,8 @@ screen foto_cena(cid):
     add Transform("cg_" + cid, xysize=(1664,936), fit="contain") xalign .5 ypos 12
     hbox:
         xalign .5 ypos 974 spacing 18
-        textbutton _("Voltar") action Hide("foto_cena")
-        textbutton _("Papel de parede") action [SetVariable("rw_papel_parede", cid), Hide("foto_cena")]
+        textbutton _("Voltar") action Hide("foto_cena") text_size menu_tam()
+        textbutton _("Papel de parede") action [SetVariable("rw_papel_parede", cid), Hide("foto_cena")] text_size menu_tam()
 
 screen foto_detalhes(indice):
     modal True
@@ -539,5 +535,5 @@ screen foto_substituir(indice):
             add foto_imagem(fotos_minhas.fotos[indice], 640, 480) xalign .5
             hbox:
                 spacing 14
-                textbutton _("Cancelar") action Hide("foto_substituir")
-                textbutton _("Substituir") action [Hide("foto_substituir"), Return(indice)]
+                textbutton _("Cancelar") action Hide("foto_substituir") text_size menu_tam()
+                textbutton _("Substituir") action [Hide("foto_substituir"), Return(indice)] text_size menu_tam()

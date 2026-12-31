@@ -634,10 +634,11 @@ init 20 python:
         for tag in tags:
             if tag == "joguinhos":
                 grupos.add("celular" if hasattr(store, "cel_direto") else "atividade")
+            elif tag in ("celular_inicio", "contacts", "chat_with_backend", "app_notas"):
+                # A câmera também abre Notas diretamente, fora de celular_abrir.
+                grupos.add("celular")
             elif tag.startswith("app_"):
                 grupos.add("celular" if hasattr(store, "cel_direto") else "notebook")
-            elif tag in ("celular_inicio", "contacts", "chat_with_backend"):
-                grupos.add("celular")
             elif tag in ("agenda_semanal", "joice_caderno", "av_documento_tela", "artefatos_vivos_tela",
                          "aprendizagem_oficina_orientacao", "escrita_evidencias_tela", "joice_previa_projeto"):
                 grupos.add("papel")
