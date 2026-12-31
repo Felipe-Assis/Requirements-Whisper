@@ -233,6 +233,44 @@ testsuite evo_aplicativos:
         assert eval rw_apps_eventos["wiki_central"] == (2 if rw_apl_pediu else 3)
         assert eval any("Valéria" in h[1] for h in wiki_historico("trg")) is rw_apl_pediu
 
+    # O caminho de quem joga: antes da semana o ícone não existe; depois ele chega com aviso, abre e volta para o início.
+    testcase abre_pelo_icone_do_celular:
+        parameter caso = [("vagas", None, 1, "startup"), ("tocador", "primeiro_favor", 1, "startup"), ("wiki", "wiki_central", 2, "corporativo"), ("copa", "combinar_copa", 3, "saude"), ("joice", "pagina_joice", 3, "saude"), ("contas", "conta_sopa", 4, "startup"), ("portal", "portal_aluno", 4, "corporativo")]
+        parameter maior = [False, True]
+        $ rw_apl_id, rw_apl_evento, rw_apl_n, rw_apl_rota = caso
+        python:
+            rw_apps_repor()
+            persistent.texto_maior = maior
+            joice_conhecida = True
+            cel_avisos_vistos = set()
+            rw_apl_semana(max(1, rw_apl_n - 1), rw_apl_rota)
+        if eval rw_apl_evento:
+            run Call("celular_abrir")
+            pause until screen "celular_inicio"
+            assert eval rw_apl_id not in cel_apps()
+            click id "celular_guardar"
+            pause until not screen "celular_inicio"
+            $ rw_apl_semana(rw_apl_n, rw_apl_rota)
+            $ rw_app_apresentar(rw_apl_evento, rw_apl_rota, rw_apl_n)
+        run Call("celular_abrir")
+        pause until screen "celular_inicio"
+        if eval rw_apl_evento:
+            assert eval any(a["app"] == rw_apl_id and a["novo"] for a in cel_novidades())
+            screenshot rw_insp.cap("inicio_" + rw_apl_id, maior)
+        if eval maior and cel_apps()[rw_apl_id] in cel_vagas_da_pagina(1):
+            click id "celular_pagina_2"
+            pause 0.2
+        click id ("celular_app_" + rw_apl_id)
+        pause until eval renpy.get_screen("app_" + rw_apl_id)
+        pause 0.2
+        screenshot rw_insp.cap("moldura_" + rw_apl_id, maior)
+        assert eval not any(a["app"] == rw_apl_id for a in cel_avisos())
+        click id "celular_voltar"
+        pause until screen "celular_inicio"
+        assert eval not renpy.get_screen("app_" + rw_apl_id)
+        click id "celular_guardar"
+        pause until not screen "celular_inicio"
+
     testcase copa_no_celular:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior

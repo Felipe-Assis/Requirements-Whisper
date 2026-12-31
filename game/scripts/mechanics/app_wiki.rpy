@@ -291,7 +291,7 @@ screen app_wiki(aparelho="celular"):
     default chamado = False
     $ atual = pag if pag in paginas else paginas[0] if paginas else None
     $ faltam = len([p for p in paginas if wiki_falta(p)])
-    $ conta = (__("1 página") if len(paginas) == 1 else __("{n} páginas").format(n=len(paginas))) + ", " + (__("nenhuma com pendência") if not faltam else __("{n} com pendência").format(n=faltam))
+    $ conta = (__("1 página") if len(paginas) == 1 else __("{n} páginas").format(n=len(paginas))) + ", " + (__("sem pendência") if not faltam else __("{n} com pendência").format(n=faltam))
     if aparelho == "notebook":
         use notebook_moldura(_("Wiki da central"), "#42283f", conta, "#ffffff"):
             if atual:

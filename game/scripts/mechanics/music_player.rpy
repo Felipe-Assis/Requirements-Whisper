@@ -1,13 +1,15 @@
 # Presente do primeiro favor: não entra nas trocas nem pode ser enviada ao quarto.
 label rw_player_reward_offer:
     $ rw_player_reward_offered = True
+    # O ícone chega com a oferta: quem deixa para depois pega o tocador no celular.
+    $ rw_app_apresentar("primeiro_favor", cel_rota(), cel_semana())
     "{i}Depois do favor, oferecem um pequeno tocador que estava guardado. Você pode ficar com ele para escolher as músicas encontradas pelo caminho.{/i}"
     menu:
         "Receber o tocador":
             $ rw_player_receive()
             "{i}O tocador ficou na mochila. Abra o aparelho e escolha uma música do caminho. Ele não muda o volume das preferências.{/i}"
         "Deixar para pegar depois":
-            "{i}O tocador fica guardado na mochila até você querer pegar.{/i}"
+            "{i}O tocador fica guardado até você querer. É só abrir Tocador no celular.{/i}"
     return
 
 # Aparelho: visor com a arte da família de lugar e legenda à esquerda; lista
