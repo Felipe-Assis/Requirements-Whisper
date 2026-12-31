@@ -54,6 +54,9 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 ## game/story/intermissoes/startup/s01.rpy
 
 - Hoje são duas horas. Começa pelo que der vontade.
+- {i}A cabeça desacelera aos poucos, um gole de cada vez.{/i}
+- Dá pra ver tanto assim?
+- Valeu. Hoje foi puxado.
 - {i}Você pega uma mesinha na calçada e olha a rua: bicicleta de entrega, gente voltando da praia, um cachorro na sombra.{/i}
 - {i}No caderno, uma linha só: uma coisa boa da semana.{/i}
 - Uma conversa.
@@ -62,14 +65,28 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 - {i}Você sublinha duas vezes. Merece.{/i}
 - Este café.
 - {i}Você escreve "pão de queijo" ao lado, para ser justo.{/i}
+- {i}Dez minutos depois, um bem-te-vi grita na grade e acorda você.{/i}
+- Levantar devagar.
+- {i}Ninguém viu. O corpo agradece.{/i}
+- Mais cinco minutos.
+- {i}O bem-te-vi vai gritar em outro prédio.{/i}
 - {i}O cheiro sobe com o vento da baía.{/i}
 - Regar um por um.
 - {i}Você rega sem arrancar nada. A terra escurece devagar.{/i}
 - Só olhar a baía.
+- Esperar o quarto.
+- {i}Ele passa vazio. O motorista acena, e você acena de volta.{/i}
+- Voltar andando.
+- {i}As pernas estão pesadas, mas a cabeça parou de girar.{/i}
 - Caminhar até a entrada.
 - {i}O sinal do celular cai de quatro barrinhas para uma.{/i}
 - Voltar pela orla.
 - {i}Você guarda o celular no bolso e vai sem pressa.{/i}
+- {i}Um vendedor de mate passa com os dois galões nas costas: "Olha o mate, olha o limão!"{/i}
+- Metade mate, metade limão.
+- {i}Ele enche o copo sem derramar uma gota. Você bebe na mureta, olhando o mar.{/i}
+- Só mate.
+- {i}Vem gelado até a borda. Você fica na mureta até o copo esvaziar.{/i}
 - {i}O build termina. O app abre no Tijolo depois de uma pausa longa.{/i}
 - Contei até cinco.
 - Ele descansa no fim de semana?
@@ -614,7 +631,7 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 - Agrupar os gastos iguais numa linha só.
 - A lista fica mais arrumada, né? Só que são dois almoços na mesma linha, e o total continua somando os dois.
 - Esconder da lista o gasto repetido.
-- Aí ele some da lista e continua na soma. A Bia paga por um almoço que ela nem consegue mais achar.
+- Aí ele some da lista, mas o total ainda inclui os dois. E a Bia nem consegue mais achar o repetido.
 - Confirmar qual gasto sai da conta.
 - O cartão
 - Como estudante, quero confirmar a exclusão de um gasto errado para voltar a confiar no total.
@@ -661,11 +678,11 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 - O nome disso é informação ausente. Agora dá pra testar: cancelou, a lista e o total ficam iguais.
 - Do jeito que tava, o principal da conversa com a Bia ficava de fora.
 - Olha só: a Bia tocou sem querer e cancelou. O que tá escrito no RF05 pra essa hora?
-- O RF05 manda tirar o almoço da lista.
+- O RF05 manda tirar o gasto.
 - Ele fala de quem exclui. A Bia cancelou.
-- O RF05 manda deixar o almoço na lista.
+- O RF05 manda manter o gasto.
 - É o que a gente quer. Mas procura essa frase no RF05.
-- O RF05 deixa essa situação em aberto.
+- O RF05 deixa isso em aberto.
 - O RF05 fala de quem exclui um gasto. O que acontece com quem cancela não está escrito, e cada pessoa da equipe completaria essa parte de um jeito.
 - Lê o papel de novo, palavra por palavra. Depois olha onde tá o dedo da Bia.
 
@@ -710,9 +727,9 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 - No log, descrição e valor. No teste, dois gastos.
 - Sem o e-mail, o log ainda conta onde a Bia almoça e quanto ela gasta.
 - E dois gastos são dois almoços de verdade. Isso o servidor já sabe guardar.
-- No log, e-mail e estado. No teste, um envio que falha.
+- No log, e-mail e estado. No teste, um envio que não chega.
 - Com o e-mail ali, qualquer um da equipe sabe de quem é cada linha.
-- E envio que falha nem chega no servidor. No túnel da Bia, chegaram os dois.
+- Um envio só não testa o reenvio. No túnel da Bia, chegaram os dois.
 - No log, id e estado. No teste, um envio repetido.
 - O Davi lê isso e já sabe o que tirar do log e o que testar. Dá vontade de mandar emoldurar esse comentário.
 - E o teste vermelho tá explicado na descrição. Eu aprovo, mas ele fica me olhando.
@@ -726,12 +743,12 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 - No túnel
 - A Bia lançou um almoço.\nO celular enviou duas vezes.
 - Cada envio chega no servidor com um código. Depois do túnel, o que você quer encontrar lá?
-- Códigos A7 e A7, um gasto guardado.
+- Códigos A7 e A7, um gasto.
 - Os dois envios são do mesmo almoço, então levam o mesmo código. O servidor reconhece a repetição e guarda um gasto só.
 - Então é esse o teste que falta. E no log, id e estado do envio já bastam pra gente achar o erro.
-- Códigos A7 e A7, dois gastos guardados.
+- Códigos A7 e A7, dois gastos.
 - O código é o mesmo, e o servidor guardou duas vezes. É o almoço dobrado de novo.
-- Códigos A7 e B2, dois gastos guardados.
+- Códigos A7 e B2, dois gastos.
 - Com dois códigos diferentes, o servidor entende que são dois almoços. Ela almoçou uma vez.
 - Vai por partes. Quantas vezes ela almoçou? Depois compara os códigos.
 - Aos mil, e aos que vão continuar usando.
@@ -752,10 +769,10 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 - Abrir em até 2 segundos em 95 de cada 100 vezes.\nDia comum: 3 mil lançamentos.\nQuarta: 30 mil, quase tudo no almoço.
 - A meta quer dizer o seguinte: de cada cem vezes que alguém abre a lista, só cinco podem passar de dois segundos. E isso num celular baratinho, no 4G.
 - Como montar o teste de carga?
-- Trinta mil no dia todo, medindo o tempo.
+- Trinta mil no dia, medindo o tempo.
 - Espalhado, o banco nem sente. O problema é todo mundo chegar na mesma hora.
 - Trinta mil no almoço, medindo o tempo.
-- Três mil em uma hora, contando os erros.
+- Três mil por hora, contando os erros.
 - Três mil a gente já recebe num dia comum. E se a lista ficar lenta sem dar erro, esse teste nem percebe.
 - O acordo com a Bia
 - A senha do banco fica com ela. O token do aplicativo só abre o extrato, e só pelo tempo combinado.
@@ -783,11 +800,11 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 - Põe os dois números lado a lado: o que a meta pede e o que o ensaio deu.
 - Imagina que a Bia esqueceu o celular no ônibus. De casa, ela entrou no banco e revogou o nosso acesso.
 - O celular tá com outra pessoa, e o token ainda tá guardado nele. O que acontece quando o app pedir o extrato?
-- O banco entrega, até o prazo do token vencer.
+- O banco entrega até o prazo vencer.
 - O prazo é o máximo que ela deixou. Ela pode encerrar antes.
-- O banco pede a senha, e o app envia de novo.
+- O banco pede a senha, e o app envia.
 - Que senha? O app nunca teve a senha dela. Essa ficou com a Bia.
-- O banco recusa, e o app volta de mãos vazias.
+- O banco recusa a consulta ao extrato.
 - Revogar encerra a autorização no banco. O token pode continuar guardado no celular, mas deixa de abrir o extrato.
 - Olha a última coisa que ela fez, lá no banco. O extrato mora lá, não no celular.
 
@@ -962,15 +979,13 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 - O caso da Bia
 - O que falta dizer sobre o total?
 - Editar: 
-- Para guardar, use o botão ou Ctrl + Enter.
+- Tab sai do campo. Para guardar, use o botão ou Ctrl + Enter.
 - Voltar ao caso
 - Deixar para depois
 - Guardar e responder à Bia
 
 ## game/story/rota_startup/st_leitura.rpy
 
-- {i}O botão "Ver uma orientação" continua ali do lado. Ele mostra um caminho e o motivo, e quem escolhe é você.{/i}
-- Entrou agora
 - Celular da Bia. Ela tocou em Cancelar ao excluir Almoço, R$ 20.
 - Celular da Bia
 - Excluir {nome}, {valor}?

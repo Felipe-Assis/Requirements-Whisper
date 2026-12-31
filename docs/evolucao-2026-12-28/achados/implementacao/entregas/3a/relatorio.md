@@ -22,6 +22,26 @@ Modelo: Claude Opus 5.6, esforço high. Branch `evo/3a`, a partir de `24d7ff64`.
 
 Correções só da Startup: o botão novo fica com uma pessoa em cada dez até o almoço de quarta, na fala e no estado; a Tainá aprova o texto da página na quinta de manhã e o envio é à tarde; a Lorena não testa mais "excluir" na versão que ainda não tem o botão.
 
+## Provas
+
+Em cópias exatas da junção com a main (`2861be3d`), cada suíte num processo próprio.
+
+| O que | Resultado |
+|---|---|
+| Lint | saída 0 |
+| Plantão, lançamento, sábado, tempo livre, avisos do fim | 47, 17, 7, 1 e 2 passaram |
+| Peças de leitura, revisão da aprendizagem, teste animado | 3, 45 e 16 passaram |
+| Quadro do GranaGo, café repetido, reserva, fluxo duplicado, planos da Startup | 21, 24, 23, 9 e 7 passaram |
+| Rotas, calendário, agenda, favores e histórias | 8, 19, 61, 7 e 13 passaram |
+| Conversas, publicação, passos, revisão, fases, retomada | 7, 11, 8, 30, 7 e 13 passaram |
+| Documentos, jogos, cidade, narração, áudio, última imagem, documentos principais | 61, 22, 33, 6, 11, 43 e 14 passaram |
+| Produtos, celular, aplicativos, quadro, conquistas, retomada na tela, inspeção, direção de cena, olhar | 61, 113, 7, 4, 4, 4, 27, 14 e 6 passaram |
+| Piloto automático na Startup, modos primeira, última e sorteado | epílogo nos três, 8 de 8 registros, sem erro, imagem ou áudio faltando |
+
+Tempo livre: o teste repete cada uma das 80 cenas até tocar toda opção, e inclui o descanso com cansaço e em outras semanas.
+
+Defeitos plantados numa cópia, para provar que os testes do J05 pegam: registrar o caso como nova tentativa, repetir só o aviso "Adequado" e esconder o papel só no caso. Os três reprovam.
+
 ## Diferenças em relação aos esboços
 
 - **J12** vem depois do plantão, para não contar o defeito da versão B antes da hora.
@@ -42,6 +62,12 @@ Correções só da Startup: o botão novo fica com uma pessoa em cada dez até o
 - `ST_BASTAO_DEPOIS`, em `st_bastao.rpy`, é a lista que a 3D lê.
 - `app_granago.rpy` (fora da minha reserva): uma linha deixa a cena da história trazer o próprio `operar`.
 - `celular_home.rpy` (fora da minha reserva, aprovado): `veu=True` como padrão.
+
+## `encaixes.md`
+
+- Fechados: 70 e 214 (o botão novo fica com uma pessoa em cada dez até o almoço de quarta), 71 (a Tainá aprova o texto antes do envio), 81 e 141 (`rw_app_apresentar("copia_rafa", "startup", 6)` na entrega em casa, em `st_rafa_cozinha.rpy`), 84 (avisos com ID em `ST_BASTAO_DEPOIS`), a parte da Startup no 125 e a escolha de resposta no tempo livre (271).
+- Aberto: 82, a leitura de proteção de dados.
+- Fica para a junção da 2E: 281, abrir o GranaGo pelo ícone depois do plantão.
 
 ## Para outras frentes
 
