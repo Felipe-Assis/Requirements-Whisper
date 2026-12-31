@@ -55,6 +55,12 @@ init python:
         # Espaço que não quebra: "R$" e o número ficam na mesma linha.
         return texto.replace("R$ ", "R$\u00a0")
 
+    def chat_audio_parar():
+        # Ao sair, o áudio do balão para mesmo com a sustentação da voz ligada. Outra voz continua.
+        tocando = renpy.music.get_playing("voice")
+        if tocando and any(tocando == m["audio"] for m in conversa_mensagens(chat_contato_ativo)):
+            renpy.music.stop(channel="voice", fadeout=0)
+
     def chat_status():
         cid = store.chat_contato_ativo
         if cid in CEL_GRUPOS:
@@ -307,6 +313,7 @@ label chat_amigo:
     $ amigo_selecionado = chat_cid = globals().get("chat_cid") or amigo_selecionado
     $ chat_abrir(chat_cid)
     call screen chat_with_backend(char_name=char_name, char_image=char_image)
+    $ chat_audio_parar()
     $ chat_fechar()
     "Você fecha o app de conversas."
     return
