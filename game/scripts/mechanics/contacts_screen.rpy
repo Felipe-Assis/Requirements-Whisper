@@ -316,6 +316,11 @@ screen ligacao_linha(ligacao, aberta=None):
                 text ligacao_resumo(lid) style "cel_escuro" size (28 if maior else 23) id "ligacao_resumo" substitute False
                 for fala in ligacao.get("ouvido", ()):
                     text "“%s”" % fala style "cel_escuro" size (27 if maior else 22) color "#3c4452" substitute False
+                if lid == "vo_s3" and vo_pode_ligar():
+                    textbutton _("Ligar de volta"):
+                        style "cel_folha_principal"
+                        id "ligacao_ligar"
+                        action Return(("ligar", lid))
 
 # ---------------- aplicativo Papo ----------------
 
@@ -325,7 +330,8 @@ init python:
         pessoas = [cid for cid in chat_contatos_ordem() if getattr(store, "contato_" + cid, False)]
         grupos = [g for g in CEL_GRUPOS if conversa_mensagens(g)]
         linhas = []
-        for cid in grupos + pessoas:
+        # A Vó não está na grade de contatos, mas a conversa com ela aparece aqui.
+        for cid in grupos + (["vo"] if conversa_mensagens("vo") else []) + pessoas:
             mensagens = conversa_mensagens(cid)
             ultima = mensagens[-1] if mensagens else None
             novas = conversa_nao_lidas(cid)

@@ -24,7 +24,7 @@ testsuite chat_roteiro:
         $ chat_fechar()
 
     testcase cadastro_47_e_comuns_fora_da_equipe:
-        assert eval len(AMIGOS_DATA) == 47
+        assert eval len(AMIGOS_DATA) == 48
         assert eval set(CHAT_ROTEIROS) == set(AMIGOS_DATA)
         assert eval all(renpy.loadable(d["portrait"]) for d in AMIGOS_DATA.values())
         assert eval all(cid not in route_team() for cid in CONTATOS_CIDADE)

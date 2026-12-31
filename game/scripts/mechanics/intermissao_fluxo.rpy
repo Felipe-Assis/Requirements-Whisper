@@ -29,6 +29,8 @@ label im_intermissao(semana):
     if not im_dados(semana):
         $ renpy.log("im_intermissao: rota %s sem dados da semana %s" % (current_route(), semana))
         return
+    if semana == 2:
+        call vo_audio_s2 from _im_vo_audio
     $ renpy.dynamic("im_musica_antes")
     $ im_musica_antes = renpy.music.get_playing()
     if im_bloco_concluido(semana, "principal"):

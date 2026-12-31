@@ -119,7 +119,8 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                         xalign 1.0
                         spacing 6
                         # Um tique: enviada. Dois: alguém já respondeu.
-                        $ lida = meu and any(m["autor"] != "user" for m in mensagens[indice + 1:])
+                        # A Vó vê na hora, mesmo quando não escreve de volta.
+                        $ lida = meu and (chat_contato_ativo == "vo" or any(m["autor"] != "user" for m in mensagens[indice + 1:]))
                         text chat_quando(mensagem) style "cel_escuro" size (22 if texto_maior_ativo() else 18) color "#4b5160" yalign 0.5 substitute False:
                             alt (chat_quando(mensagem) + ((", " + (__("lida") if lida else __("enviada"))) if meu else ""))
                         if meu:
@@ -254,6 +255,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     elif not contato_disponivel:
                         text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "cel_escuro" size tam
                     elif not pendente_local:
+                        if chat_contato_ativo == "vo" and vo_pode_ligar():
+                            use chat_opcao(__("Ligar de volta"), Return(("ligar", "vo_s3")), "chat_ligar", tam)
                         if opcoes or assuntos:
                             text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "cel_escuro" size tam - 2 color "#3c4452"
                             viewport:

@@ -230,6 +230,8 @@ init 7 python:
     def recado_respostas(cid):
         """Respostas do último recado que ainda aceita uma. O link de um jogo continua valendo depois do "agora não";
         os outros recados trocam as respostas pela de quem demorou ("depois"), ou perdem o assunto."""
+        if cid == "vo":
+            return vo_respostas()
         chegou = {m["id"]: m["semana"] for m in conversa_mensagens(cid)}
         for r in reversed(RECADOS):
             entrega = "chega:" + r["id"]

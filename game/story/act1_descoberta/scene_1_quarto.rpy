@@ -228,6 +228,9 @@ label abertura_manha:
     with dissolve
     $ rw_audio_sfx("cell_vibration_message")
     abertura_vo "(mensagem de voz) E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta."
+    # O áudio fica na conversa com ela, para ouvir de novo.
+    $ contato_vo = True
+    $ conversa_entregar("vo", "vo_gaveta", "vo", __("E não vai pegar qualquer serviço por causa de dinheiro, hein? Tem mais na gaveta."), audio="audio/voz/vo/abertura_manha_ba2ccc03.ogg", lida=True)
     "{i}Não tem. Eu vi a gaveta no Natal.{/i}"
     $ advance_minutes(12)
 

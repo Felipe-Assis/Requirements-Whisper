@@ -872,6 +872,8 @@ label celular_abrir(cel_app=None):
         if isinstance(_return, tuple) and _return[0] == "conversa":
             # Fechada a conversa, volta para a lista de onde ela saiu.
             call chat_no_aparelho(_return[1]) from celular_conversa
+        elif isinstance(_return, tuple) and _return[0] == "ligar":
+            call ligacao_de_volta(_return[1]) from celular_ligar
         elif cel_direto:
             return
         else:
@@ -886,4 +888,6 @@ label chat_no_aparelho(cid):
     $ chat_abrir(cid)
     call screen chat_with_backend(char_name=papo_nome(cid), char_image=AMIGOS_DATA.get(cid, {}).get("portrait"))
     $ chat_fechar()
+    if isinstance(_return, tuple) and _return[0] == "ligar":
+        call ligacao_de_volta(_return[1]) from chat_ligar
     return
