@@ -229,6 +229,7 @@ style compasso_linha is frame:
     xfill True
 
 style painel_botao is nb_botao:
+    selected_background Solid("#285a85")
     hover_background pal_caixa("#101820", "#99ccff", 5)
     selected_hover_background pal_caixa("#285a85", "#ffffff", 5)
     hover_foreground rw_marcas("#99ccff", foco=True)

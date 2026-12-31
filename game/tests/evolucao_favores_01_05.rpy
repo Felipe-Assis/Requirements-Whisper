@@ -248,6 +248,16 @@ testsuite evolucao_favores_01_05:
         click "Fizeram, cada um no seu canto"
         advance until "continua aqui na mesa: Passe da edição da mostra"
 
+    testcase feira_receita_so_muda_quando_o_recado_chega_a_nair:
+        parameter contou = [False, True]
+        $ rw_ef_preparar("feira", "retorno", 8, {"escolha": "receita"})
+        $ gente_marcar("receita_guto")
+        if eval contou:
+            $ gente_marcar("receita_nair")
+        run Jump("rw_ef_chamar")
+        advance until "mancha"
+        assert eval ("Escrevi os quarenta minutos" if contou else "ainda tô procurando") in rw_ef_fala()
+
     testcase feira_retorno_luminária_devolvida_risca_a_linha:
         $ rw_ef_preparar("feira", "retorno", 8, {"escolha": "luminaria"})
         python:

@@ -57,6 +57,12 @@ init python:
     def notebook_app_abrir(app, tela):
         # O aplicativo termina com Return(). Em contexto próprio, ele fecha e o notebook continua aberto.
         volta = renpy.call_in_new_context("notebook_app", app, tela)
+        if historia_pedido.label:
+            # O print começa na história: o notebook fecha, e o menu em volta dele também.
+            if renpy.context_nesting_level() > 0:
+                return True
+            renpy.hide_screen("notebook_registros")
+            return
         if isinstance(volta, tuple) and volta[0] == "conversa":
             notebook_ir(aba="papo", documento_id=None, mensagem_id=None)
             notebook_papo_abrir(volta[1])
@@ -91,6 +97,7 @@ init python:
 
 label notebook_app(app, tela):
     $ rw_app_abrir(app, "notebook", current_route() if notebook_projeto_escolhido() else None, agenda_semana_visivel())
+    $ historia_marcar()
     $ renpy.dynamic(volta=renpy.call_screen(tela, aparelho="notebook"))
     return volta
 

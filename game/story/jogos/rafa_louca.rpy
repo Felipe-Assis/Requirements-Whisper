@@ -71,9 +71,9 @@ label louca_nivel_2:
     if jogos_recorde.get("louca", 0) < 200:
         npc_roommate "Três rodadas já? Dá pra servir o café da manhã."
     elif jogos.nivel("louca") > 2:
-        npc_roommate "Lembra de quando você fez duzentos pontos? Já dava pra servir o café da manhã."
+        npc_roommate "Lembra quando a pilha chegou na marca dos duzentos? Já dava pra servir o café da manhã."
     else:
-        npc_roommate "Duzentos pontos. Já dá pra servir o café da manhã."
+        npc_roommate "Já chegou na marca dos duzentos, hein? Com essa pilha aí dá pra servir o café da manhã."
     menu (tipo="conversa"):
         "Como você faz sequência?":
             npc_roommate "Eu miro no prato de baixo. Se eu olho pro que tá caindo, erro."
@@ -178,7 +178,7 @@ label jogos_papo_rafa:
             "Deixa ele ganhar essa" if jogos_diante_do_leo() < 0:
                 npc_roommate "Posso contar que você deixou? Não, né? Aí ele não dorme."
             "Deixa empatado" if jogos_diante_do_leo() == 0:
-                npc_roommate "Posso contar que você deixou? Não, né? Aí ele não dorme."
+                npc_roommate "Vou tirar uma foto desse empate. Se eu conheço meu primo, daqui a cinco minutos ele já tá jogando de novo."
             "E você, quanto fez?":
                 npc_roommate "Hoje, quatrocentos e trinta. Caiu um copo de verdade no meio. Não valeu."
     else:

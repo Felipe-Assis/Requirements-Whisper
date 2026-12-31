@@ -87,7 +87,7 @@ label co_12_casa_sem3:
     hide co_qualidade
     with dissolve
 
-    "{i}A semana pesou, mas foi boa. Talvez valha mandar mensagem para mais alguém antes de dormir.{/i}"
+    "{i}Você amplia a foto de 2008. O monitor de tubo ocupa metade da mesa, e todo mundo se aperta em volta para aparecer.{/i}"
 
     call presenca_elenco_conversa(3) from _presenca_corporativo_s3
     call recado_chegando from _recado_co_s3

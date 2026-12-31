@@ -148,7 +148,10 @@ label favor_historia_jantar_cena(etapa="preparar"):
         with corte_de_plano
         "{i}[NOME_FAVOR_LIA] se senta. Por alguns segundos, só se ouvem os talheres.{/i}"
         $ cam25_foco(0.3, 0.3, 1.07, t=2.2)
-        favor_lia "Eu tava quase com raiva de gente que nem sabia que era pra trazer pão."
+        if favor_historia_valor("jantar", "cardapio") == "partes":
+            favor_lia "Eu tava quase com raiva de gente que nem sabia que era pra trazer pão."
+        else:
+            favor_lia "Eu tava quase com raiva de gente que só fez uma coisa. Aceitou um convite pra jantar."
         $ cam25_foco(0.72, 0.3, 1.07, t=1.8)
         favor_guto "Pode ficar com um pouco de raiva de mim, fui eu que convidei."
         favor_lia "E se eu só te cobrar a tábua lavada?"
@@ -260,7 +263,7 @@ label favor_historia_jantar_cena(etapa="preparar"):
         show favor_lia alternativo_neutral at jantar_lia_fogao
         with dissolve
         $ cam25_foco(0.32, 0.35, 1.16, t=2.4)
-        favor_lia "Escrevi ‘uma panela’ na receita e esqueci de dizer o tamanho! Pra sete pessoas, qual você ia usar?"
+        favor_lia "Tô pensando na receita pro próximo jantar. Aqui diz ‘uma panela’. Custava dizer o tamanho? Pra sete pessoas, qual você ia usar?"
         menu (tipo="conversa"):
             "A funda":
                 favor_lia "A funda, é. E ainda vai respingar no fogão todo."

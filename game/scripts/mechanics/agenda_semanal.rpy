@@ -6,19 +6,20 @@ screen agenda_semanal(semana=None, fechar_com_return=False, voltar=None):
     default historico = False
     $ estado = agenda_estado_tela(pagina)
     $ tamanho = 32 if texto_maior_ativo() else 27
-    add Solid("#070d13ed")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
         xsize 1740
         ysize 1000
-        padding (36, 28)
+        padding (40, 28)
         fixed:
-            hbox:
-                spacing 24
-                text (_("Agenda · semana {n}").format(n=pagina)) style "nb_titulo" xsize 900
-                textbutton _("Anterior") style "nb_botao" sensitive pagina > 1 action [SetScreenVariable("pagina", pagina - 1), SetScreenVariable("historico", False)]
-                textbutton _("Próxima") style "nb_botao" sensitive pagina < 8 action [SetScreenVariable("pagina", pagina + 1), SetScreenVariable("historico", False)]
+            $ fechar = Return() if fechar_com_return else Hide("agenda_semanal")
+            $ destino = voltar or (_("Voltar à conversa") if fechar_com_return else _("Voltar ao notebook"))
+            use painel_cabecalho(_("Agenda · semana {n}").format(n=pagina), fechar, "agenda_fechar", destino):
+                # Limpar o histórico na troca não significa que a semana já esteja selecionada.
+                textbutton _("Anterior") style "painel_botao" text_size menu_tam() selected False sensitive pagina > 1 action [SetScreenVariable("pagina", pagina - 1), SetScreenVariable("historico", False)]
+                textbutton _("Próxima") style "painel_botao" text_size menu_tam() selected False sensitive pagina < 8 action [SetScreenVariable("pagina", pagina + 1), SetScreenVariable("historico", False)]
             text agenda_motivo_semana(pagina) style "nb_dica" size tamanho ypos 85 xmaximum 1600
             if not any(agenda_noite_disponivel(pagina, noite) for noite in AGENDA_NOITES):
                 text agenda_proxima_oportunidade(pagina) style "nb_dica" size (tamanho - 2) ypos 130 xmaximum 1600
@@ -32,7 +33,7 @@ screen agenda_semanal(semana=None, fechar_com_return=False, voltar=None):
                         text agenda_cabecalho_noite(pagina, noite, estado) style "nb_dica" size 25
             viewport:
                 ypos 270
-                ysize 550
+                ysize 580
                 mousewheel True
                 draggable True
                 arrowkeys True
@@ -53,15 +54,10 @@ screen agenda_semanal(semana=None, fechar_com_return=False, voltar=None):
                                     use agenda_noite_conteudo(pagina, noite, estado, AGENDA_PAPEL, tamanho, 28, 680)
                     if agenda_pendente(pagina):
                         text (__("Mudança a combinar. O acordo anterior continua valendo até você falar com {nome}.").format(nome=agenda_mentora_nome())) style "nb_texto" size tamanho xmaximum 1540
-                    textbutton (_("Ocultar notas históricas") if historico else _("Ver notas históricas")) style "nb_botao" action ToggleScreenVariable("historico")
+                    textbutton (_("Ocultar notas históricas") if historico else _("Ver notas históricas")) style "painel_botao" action ToggleScreenVariable("historico")
                     if historico:
                         text _("Reservar não custa minutos nem energia e não marca presença. Mudar uma combinação exige nova conversa. Participar usa o custo da atividade; acordos antigos sem noite jogável são apenas consulta.") style "nb_texto" size tamanho xmaximum 1540
-            vbox:
-                ypos 850
-                spacing 8
-                text _("Reservar organiza a noite. Comparecer registra a atividade e cobra seu custo.") style "nb_dica" size 25
-                textbutton (voltar or (_("Voltar à conversa") if fechar_com_return else _("Voltar ao notebook"))) style "nb_botao" id "agenda_fechar" action (Return() if fechar_com_return else Hide("agenda_semanal"))
-    key "game_menu" action (Return() if fechar_com_return else Hide("agenda_semanal"))
+            text _("Reservar organiza a noite. Comparecer registra a atividade e cobra seu custo.") style "nb_dica" size tamanho ypos 876
 
 # O que vale para uma noite, dentro da folha. "e" diz os estilos: papel, na tela cheia, ou caderno, no notebook.
 screen agenda_noite_conteudo(pagina, noite, estado, e, tam, tam_botao, largura, tam_faixa=24):
@@ -168,7 +164,7 @@ screen agenda_virada(semana):
     zorder 180
     $ abertura = agenda_abertura(semana)
     $ tam = 32 if texto_maior_ativo() else 27
-    add Solid("#070d13ed")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)

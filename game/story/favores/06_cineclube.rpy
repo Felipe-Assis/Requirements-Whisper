@@ -143,7 +143,10 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         menu (tipo="conversa"):
             "Guardar a transcrição autorizada":
                 $ favor_escolher("cineclube", "relato_guardado", True)
-                favor_ademar "Você escreveu ‘ponto’ onde eu disse ‘parada’? Deixa, o ônibus era o mesmo."
+                if favor_historia_valor("cineclube", "formato") == "roda":
+                    favor_ademar "Anotou que eu tava segurando a placa? Se esquecer essa parte, como é que eu viro endereço?"
+                else:
+                    favor_ademar "Você escreveu ‘ponto’ onde eu disse ‘parada’? Deixa, o ônibus era o mesmo."
             "Só ouvir e guardar a conversa na memória":
                 $ favor_escolher("cineclube", "relato_guardado", False)
                 favor_ademar "Melhor ainda! Se esquecer um pedaço, me pergunta."
@@ -156,7 +159,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         }.get(favor_historia_valor("cineclube", "formato"), _("Celina oferece o cartão de participante e o programa da sessão curta, com os doze minutos e o aviso. Não são vaga garantida nem acesso livre à cabine."))
         call favor_historia_presente("cineclube", "cine_cartao_programa", fh_cartao)
         if jl_feitos.get("sombra") and favor_historia_valor("cineclube", "presente_cine_cartao_programa"):
-            call screen favor_folha(_("Verso do programa"), [(_("Depois dos créditos"), _("Sombras de quem ficou: um ônibus, uma banca e Ademar na parada."))], origem=_("Recorte de Celina, feito das sombras de hoje"), imagem=JL_PASTA + "objetos/cine_programa_verso.webp")
+            call screen favor_folha(_("Verso do programa"), [(_("No fim do encontro"), _("Sombras de quem ficou: um ônibus, uma banca e Ademar na parada."))], origem=_("Recorte de Celina, feito das sombras de hoje"), imagem=JL_PASTA + "objetos/cine_programa_verso.webp")
     elif etapa == "retorno":
         $ celina_mostrar("sessao", "explicar", lugar=CINE_CELINA_CARTAZ)
         # Devagar até o programa preso na parede, que é o assunto.

@@ -135,7 +135,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_10_almoco.rpy:84",
+   "source": "game/story/rota_startup/st_10_almoco.rpy:86",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "reticencias",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:488",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:489",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -387,7 +387,7 @@
    "id": 41
   },
   {
-   "source": "game/story/rota_startup/st_04_preparacao.rpy:115",
+   "source": "game/story/rota_startup/st_04_preparacao.rpy:117",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "pensamento",
@@ -405,7 +405,7 @@
    "id": 43
   },
   {
-   "source": "game/story/rota_startup/st_13_arquitetura.rpy:300",
+   "source": "game/story/rota_startup/st_13_arquitetura.rpy:302",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "suspiro",
@@ -415,7 +415,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:220",
+   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:223",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "exclamacao",
@@ -723,7 +723,7 @@
    "id": 77
   },
   {
-   "source": "game/story/intermissoes/startup/s03.rpy:97",
+   "source": "game/story/intermissoes/startup/s03.rpy:103",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "maos_juntas",
@@ -798,7 +798,7 @@
    "id": 85
   },
   {
-   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:83",
+   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:88",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "exclamacao",

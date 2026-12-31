@@ -12,19 +12,19 @@ screen projeto_painel(rota=None, em_cena=False, publicar=False):
     $ fechar = Return() if em_cena else Hide("projeto_painel")
     key "game_menu" action fechar
     key "K_s" action ShowMenu("save")
-    add Solid("#000000c0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
         xsize 1800
         ysize 1000
-        padding (34, 26)
+        padding (40, 28)
         vbox:
             spacing 16
             text _("Demonstração da entrega") style "nb_titulo"
             text route_data(rota)["produto"] style "nb_texto" size tam
             hbox:
-                spacing 22
+                spacing 16
                 for coluna in ("projeto", "aprendizagem", "relacoes"):
                     frame:
                         style "nb_documento"
@@ -102,17 +102,17 @@ screen projeto_painel(rota=None, em_cena=False, publicar=False):
                 spacing 22
                 if publicar:
                     textbutton _("Incorporar revisão atual"):
-                        style "nb_botao"
+                        style "painel_principal"
                         text_size tam
                         sensitive candidato is not None and projeto_entrega_diferente(rota)
                         action Function(ui_manter_tela, projeto_publicar, rota)
                         id "projeto_incorporar"
                 textbutton (_("Manter entrega e voltar") if publicar else _("Continuar")):
-                    style "nb_botao"
+                    style ("painel_botao" if publicar else "painel_principal")
                     text_size tam
                     action fechar
                     id "projeto_fechar"
                 textbutton _("Salvar jogo"):
-                    style "nb_botao"
+                    style "painel_botao"
                     text_size tam
                     action ShowMenu("save")

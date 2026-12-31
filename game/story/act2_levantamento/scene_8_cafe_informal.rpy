@@ -53,9 +53,9 @@ label scene_8_cafe_informal:
             developer_coding "Checklist. Eu tenho checklist até pra lembrar de tomar café. E tento fechar o que comecei antes de abrir coisa nova." id scene_8_cafe_informal_807143c1
             show developer_test cafe enthusiastic at cafe_lugar
             developer_test "Eu ponho umas metas pequenas no dia, tipo: hoje eu resolvo pelo menos um bug cabeludo!" id scene_8_cafe_informal_eecaa9f7
-        "Conto um perrengue engraçado que vivi em outro estágio.":
+        "Conto da escala de louça que virou suporte de lista de compras.":
             $ add_friendship_point("developer_test", 1)
-            "{i}Você conta do dia em que mandou um relatório de teste para a lista de e-mails inteira do antigo estágio. Os dois riem.{/i}"
+            "{i}Você conta da escala que fez para a república. Em casa, ninguém usa. A lista de compras está por cima dela na geladeira. Os dois riem.{/i}"
             show developer_test cafe enthusiastic at cafe_lugar
             developer_test "Eu já rodei a limpeza na base errada! Passei o resto da tarde restaurando o backup."
             show developer_coding cafe neutral at cafe_lugar
@@ -94,7 +94,7 @@ label scene_8_cafe_informal:
     "{i}[NOME_DEVELOPER_CODING] promete pensar. [NOME_DEVELOPER_AI] ri e volta para a sala.{/i}"
     hide developer_ai with dissolve
 
-    "{i}Entre goles de café, você percebe que está se integrando mais à equipe. O ambiente é leve, e o clima de camaradagem motiva todo mundo.{/i}"
+    "{i}Na hora de voltar para a sala, [NOME_DEVELOPER_CODING] já está na porta. [NOME_DEVELOPER_TEST] ainda tenta tirar da garrafa café suficiente para encher o fundo da xícara.{/i}" id scene_8_cafe_informal_eccab58c
 
     hide developer_test
     hide developer_coding

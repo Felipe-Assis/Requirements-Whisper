@@ -220,10 +220,10 @@ label im_corporativo_s3_conversar_co_qualidade:
         co_qualidade "Sabe que eu gosto dele? Ele vive testando os limites do documento, e alguém tem que testar." id im_corporativo_s3_conversar_co_qualidade_23e94cf9
         "De onde veio a fama de \"chata do CAB\"?":
             $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
-            co_qualidade "É de 2019. Uma mudança pequena, numa sexta, zerou o relatório da diretoria. Desde então eu prefiro incomodar na quinta a ver alguém trabalhando no sábado."
+            co_qualidade "De uma sexta de 2019. Uma mudança pequena zerou o relatório da diretoria. Agora eu pergunto na quinta quem vai conferir os números antes de ir pra casa."
         "E com você, alguém teima?":
             $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
-            co_qualidade "Toda quinta, no CAB. Sou a chata de lá desde 2019, quando uma mudança de sexta zerou o relatório da diretoria."
+            co_qualidade "Toda quinta, no CAB. Basta alguém dizer que a mudança é pequena e eu perguntar se testaram com o relatório da diretoria. Já tem gente que traz o relatório aberto."
     show co_qualidade mesa_neutral at corp_mesa(700, 215, 0.36)
     co_qualidade "Quando a mudança é mal planejada, quem perde a madrugada é outra pessoa. Geralmente alguém que nem opinou."
     $ cam25_corta()
@@ -235,7 +235,7 @@ label im_corporativo_s3_descansar_refeitorio:
     "{i}O refeitório da tarde de sexta tem três pessoas e um rádio baixo tocando samba antigo.{/i}"
     "{i}Você pega um chá de máquina e senta de frente para a janela. A baía está cheia de veleiros.{/i}"
     if energia_cansaco():
-        "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara.{/i}"
+        "{i}Você encosta a cabeça nos braços. Quando acorda, dez minutos depois, ainda sabe cantar o fim do refrão.{/i}"
     else:
         "{i}Você não abre o notebook. O documento da inspeção pode esperar até segunda.{/i}"
     return

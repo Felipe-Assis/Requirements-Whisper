@@ -12,6 +12,7 @@ label saude_ficha_volta:
     with corte_de_plano
 
     "{i}No consultório da ala antiga, o [NOME_DEVELOPER_TEST] abre a versão de teste no notebook e puxa o cabo de rede até a parede.{/i}"
+    doutora_2 "A encarregada e eu já falamos com os catorze. Teve um que só queria saber se o computador achou que ele ia conseguir parar."
     developer_test "Doutora, hoje eu tenho sessenta anos e fumo desde os quinze."
     show doutora_2 mesa positive
     doutora_2 "Sessenta, com essa barba? Tá. Senta aí."

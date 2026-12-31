@@ -94,11 +94,13 @@ testsuite cronologia_semanal:
 
     testcase registros_do_tunel_repetem_o_dia_da_mensagem:
         parameter sabado = [True, False]
+        parameter ao_vivo = [True, False]
         $ chosen_job = "startup"
-        if eval sabado:
-            $ st_incidente_sabado = True
+        $ st_incidente_sabado = sabado
+        $ st_horario_ao_vivo = ao_vivo
         run Jump("im_startup_s3_conversar_st_techlead")
         advance until "lanche de R$ 7"
+        assert eval any(("bloquinho da conversa na escada" if ao_vivo else "sua mensagem da semana passada") in h.what for h in _history_list)
         assert eval ("Sábado, 19h40" if sabado else "Sexta, 19h40") in renpy.get_screen("say").scope["what"]
 
     testcase montagem_da_loja_e_onibus:

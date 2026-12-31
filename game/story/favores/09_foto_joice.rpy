@@ -57,13 +57,11 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             else:
                 $ favor_escolher("foto_joice", "cg_cafe", "j2_cafe_seco_noite" if time_period() == "noite" else "j2_cafe_seco")
                 joice "Olha essa janela! A gente veio pra cá com medo da chuva, nem choveu, e eu já quero a foto aqui!"
-            $ g1_escurece(favor_historia_valor("foto_joice", "cg_cafe"))
             $ cg_mostrar(favor_historia_valor("foto_joice", "cg_cafe", "j2_cafe_noite" if time_period() == "noite" else "j2_cafe"))
             "{i}Vocês escolhem cadeira e reflexo no vidro, sem clientes identificáveis ao fundo.{/i}"
         else:
             show expression "joice passeio_thinking" as joice
             joice "Achei que ia ser fácil sem o desenho, e agora eu não sei o que fazer com as mãos!"
-            $ g1_escurece("j2_orla")
             $ cg_mostrar("j2_orla")
             "{i}Vocês escolhem um banco. Ela apoia o cotovelo no encosto e então recolhe o braço.{/i}"
             joice "Credo, esse braço parecia emprestado. Prefiro assim."
@@ -72,7 +70,6 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
         joice "Pode começar. Depois a gente olha junto."
         # A troca vem antes da saída da CG: o dissolve já termina no gesto que o jogador vê.
         $ foto_joice_lugar("positive")
-        $ g1_escurece()
         $ cg_retirar()
         $ cam25_foco(0.56, 0.3, z=1.16, t=2.2)
         menu (tipo="conversa"):
@@ -141,7 +138,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 joice "Tá. Só entre a gente, hein?"
             else:
                 joice "Combinado, fica comigo. O passeio é nosso do mesmo jeito."
-        $ foto_restricao = None
+        # A câmera comum só volta quando o favor termina: na areia Joice ainda está com a mesma pose do retrato.
         if favor_historia_valor("foto_joice", "local") != "cafe" and mar_passeio("orla", im_semana_atual, "livre"):
             "{i}[NOME_JOICE] tira as sandálias e desce para a areia. Você vai atrás.{/i}"
             call mar_joice from _foto_mar_joice
@@ -165,7 +162,6 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             hide screen foto_na_mao
             # Último uso: daqui em diante só a cópia do álbum, se houver, continua no save.
             $ foto_joice_tirada = None
-            $ fotos_minhas.saiu = None
         if favor_historia_valor("foto_joice", "copia"):
             joice "Quer uma moldurinha com essa foto? Mas é pra ficar só com você. Se preferir, eu te dou um bilhete."
             menu (tipo="conversa"):
@@ -186,6 +182,8 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             $ favor_escolher("foto_joice", "presente", "bilhete" if favor_historia_valor("foto_joice", "presente_foto_joice_bilhete") else None)
         $ favor_retornar("foto_joice", "retorno")
     elif etapa == "continuidade":
+        # Semanas depois da escolha, já não dá para voltar até ela.
+        $ fotos_minhas.saiu = None
         # Sem retrato guardado, o convite seguinte é para sair sem câmera.
         if favor_historia_valor("foto_joice", "versao") == "descartada":
             joice "Eu fazia aquele passeio de novo. Só que da próxima vez a câmera pode ficar em casa."
@@ -306,10 +304,8 @@ label favor_jardim_joice_cena(etapa="conhecer"):
     if etapa == "conhecer":
         joice "Vem comigo aqui na área comum. Olha quem tá na sombra do vaso! O pessoal do prédio cuida dele."
         # A CG só tem o jardim e o gato: entra depois da fala, para não esconder quem fala.
-        $ g1_escurece("j1_chuva" if favor_bg_jardim() == "favor_jardim_joice_chuva" else "j1_seco")
         $ cg_mostrar("j1_chuva" if favor_bg_jardim() == "favor_jardim_joice_chuva" else "j1_seco")
         "{i}Um gato preto gira uma orelha, ainda deitado. Vocês reduzem o passo.{/i}"
-        $ g1_escurece()
         $ cg_retirar()
         $ cam25_foco(0.55, 0.42, z=1.12, t=2.4)
         if favor_historia_valor("foto_joice", "versao") == "descartada":

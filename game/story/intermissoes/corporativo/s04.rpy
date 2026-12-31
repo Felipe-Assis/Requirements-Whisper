@@ -240,7 +240,7 @@ label im_corporativo_s4_descansar_refeitorio:
     "{i}O refeitório esvazia depois das duas. Sobram as bandejas empilhadas e a copa das árvores na janela.{/i}"
     "{i}Você pega um chá de máquina e escolhe a mesa mais longe do balcão.{/i}"
     if energia_cansaco():
-        "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara.{/i}"
+        "{i}Um barulho de bandeja acorda você. Já se passaram dez minutos e o chá ainda está morno.{/i}"
     else:
         "{i}Você não abre o notebook. Conta os barcos atravessando a baía e perde a conta no sétimo.{/i}"
     return

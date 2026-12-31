@@ -169,7 +169,7 @@ label scene_3_reuniao_inicial:
     show developer_quality mesa positive at reuniao_perto
     with dissolve
     developer_quality "Antes de continuar, alguém quer café?"
-    "{i}O grupo ri e concorda, criando clima acolhedor. Você se sente cada vez mais parte da equipe.{/i}"
+    "{i}Todo mundo levanta a mão antes de ela terminar a pergunta. Você levanta a sua também, por reflexo.{/i}"
     "{i}Alguém traz a garrafa térmica, e as xícaras circulam pela mesa. A reunião continua com o café servido.{/i}"
     hide developer_quality
     $ advance_minutes(4)

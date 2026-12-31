@@ -24,7 +24,7 @@ screen av_documento_tela(documento):
     default rolagem = ui.adjustment()
     $ tam = 34 if texto_maior_ativo() else 28
     key "game_menu" action Return()
-    add Solid("#000000d0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         xsize 1800
@@ -49,7 +49,7 @@ screen av_documento_tela(documento):
                     spacing 18
                     use av_documento_conteudo(documento, tam)
             textbutton _("Continuar"):
-                style "nb_botao"
+                style "painel_principal"
                 text_size tam
                 id "av_documento_voltar"
                 default_focus True
@@ -199,9 +199,8 @@ screen artefatos_vivos_tela(rota=None, em_cena=False):
     $ dados = artefato_vivo(rota)
     $ tam = 34 if texto_maior_ativo() else 28
     $ fechar = Return() if em_cena else Hide("artefatos_vivos_tela")
-    key "game_menu" action fechar
     key "K_n" action fechar
-    add Solid("#000000d0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         xsize 1800
@@ -209,15 +208,19 @@ screen artefatos_vivos_tela(rota=None, em_cena=False):
         align (0.5, 0.5)
         padding (40, 28)
         vbox:
-            spacing 18
-            text _("Artefato do projeto") style "nb_titulo"
+            spacing 16
+            if em_cena:
+                key "game_menu" action fechar
+                text _("Artefato do projeto") style "nb_titulo"
+            else:
+                use painel_cabecalho(_("Artefato do projeto"), fechar, "av_voltar", _("Voltar ao notebook"), foco=True)
             text _("Estado atual da partida · consulta sem alterar o trabalho") style "nb_dica" size tam
             if dados and dados["rota"] == "corporativo":
                 hbox:
                     spacing 16
                     for cid in sorted(set(dados["atual"]) | set(dados["retorno"])):
                         textbutton (_("Chamado #") + cid):
-                            style "nb_botao"
+                            style "painel_botao"
                             text_size tam
                             id ("av_chamado_" + cid)
                             selected chamado_id == cid
@@ -245,9 +248,10 @@ screen artefatos_vivos_tela(rota=None, em_cena=False):
                         use av_cadastro(dados, tam)
                     else:
                         use av_farol(dados, tam, chamado_id)
-            textbutton (_("Continuar") if em_cena else _("Voltar ao notebook")):
-                style "nb_botao"
-                text_size tam
-                id "av_voltar"
-                default_focus True
-                action fechar
+            if em_cena:
+                textbutton _("Continuar"):
+                    style "painel_principal"
+                    text_size tam
+                    id "av_voltar"
+                    default_focus True
+                    action fechar

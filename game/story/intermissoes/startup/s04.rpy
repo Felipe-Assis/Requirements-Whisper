@@ -107,7 +107,7 @@ label im_startup_s4_conversar_st_mentora:
         st_mentora "O Vinícius já contou o acordo pro fundo do mesmo jeito que tá aqui. Eu conferi."
     show st_mentora neutral at planos_posicao(left_zoom)
     st_mentora "Eu sempre pergunto do acordo uns dias depois. Se os dois ainda contam do mesmo jeito, é porque foi bom."
-    st_mentora "Agora bora, que eu preciso tirar três exclamações daquele post."
+    st_mentora "Agora bora, que eu vou contar quantas exclamações o [NOME_ST_CEO] conseguiu enfiar naquele post."
     hide st_mentora
     with dissolve
     $ cam25_sai(1.0)
@@ -194,7 +194,7 @@ label im_startup_s4_conversar_st_estudante:
 
 
 label im_startup_s4_observar_bandejao:
-    "{i}Na mesa comprida, a Bia e mais cinco estudantes da república, no lanche da tarde: seis copos de suco e seis celulares. Lorena senta duas mesas para trás, sem chamar atenção.{/i}"
+    "{i}Na mesa comprida, [NOME_ST_ESTUDANTE] e mais cinco estudantes da república, seis copos de suco e seis celulares. [NOME_ST_QUALIDADE] explica o que vocês querem observar. Todo mundo topa. Vocês se sentam duas mesas atrás.{/i}"
     "{i}Você abre o caderno e faz uma coluna para cada pessoa: quando abre o app e o que faz lá dentro. Sem nomes, só letras.{/i}"
     show st_estudante neutral at planos_posicao(left_zoom)
     with dissolve

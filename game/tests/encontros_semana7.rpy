@@ -69,6 +69,10 @@ testsuite encontros_semana7:
         run Jump("rw_jv_cena")
         advance until screen "choice"
         click expression rw_jv_a
+        if eval rw_jv_rota == "saude":
+            # A ligação para a Sônia tem suíte própria (evo_ligacoes).
+            advance until screen "choice"
+            click "Mandar uma foto da panela"
         advance until eval renpy.showing(rw_jv_quem) and not getattr(store, "disponivel_" + rw_jv_quem)
         # Joice só está na cozinha; na startup e no corporativo quem conversa é o jogador.
         assert eval bool(renpy.showing("joice")) == (rw_jv_rota == "saude") and disponivel_joice == (rw_jv_rota != "saude")
@@ -217,6 +221,9 @@ testsuite encontros_semana7:
         run Jump("rw_jv_cena")
         advance until screen "choice"
         click expression rw_jv_a
+        if eval rw_jv["rota"] == "saude":
+            advance until screen "choice"
+            click "Mandar uma foto da panela"
         advance until screen "choice"
         click expression rw_jv_b
         advance until eval rw_jv_fala in (_last_say_what or "")
@@ -239,6 +246,9 @@ testsuite encontros_semana7:
         run Jump("rw_jv_cena")
         advance until screen "choice"
         click expression rw_jv_a
+        if eval rw_jv["rota"] == "saude":
+            advance until screen "choice"
+            click "Mandar uma foto da panela"
         advance until screen "choice"
         click expression rw_jv_b
         advance until screen "choice"

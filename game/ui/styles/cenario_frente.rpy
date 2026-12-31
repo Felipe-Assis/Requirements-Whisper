@@ -63,8 +63,8 @@ transform frente_chega(x, y, z, t=3.2):
 
 init python:
 
-    def frente_cenario():
-        """Nome do cenário cuja camada deve estar à mostra, ou None."""
+    def nome_fundo_em_cena():
+        """Nome do fundo à mostra, ou vazio."""
         nome = " ".join(renpy.get_attributes("bg", layer="master") or ())
         if not nome:
             # scene expression "bg x" as bg: o nome só existe na referência à
@@ -75,6 +75,11 @@ init python:
             referencia = getattr(fundo, "name", None)
             if isinstance(referencia, tuple) and referencia[:1] == ("bg",):
                 nome = " ".join(referencia[1:])
+        return nome
+
+    def frente_cenario():
+        """Nome do cenário cuja camada deve estar à mostra, ou None."""
+        nome = nome_fundo_em_cena()
         if nome not in CENARIO_FRENTE or getattr(store, "cg_ativa", None):
             return None
         if CENARIO_FRENTE[nome].get("some_ao_olhar") and renpy.get_screen("cena_olhar"):

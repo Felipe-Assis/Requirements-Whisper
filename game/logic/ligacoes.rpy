@@ -51,6 +51,24 @@ init python:
         return bool(store.ligacao_em_curso or renpy.get_screen("chamada_recebida_aviso")
                     or getattr(store, "rw_audio_story", None) == "encontro_ligacao")
 
+    def ligacao_hoje():
+        """(semana, dia) de agora. O dia do tempo livre muda com a rota."""
+        semana, dia = cel_semana(), cel_dia_atual()
+        return semana, RW_TEMPO_DIA_LIVRE[current_route()][semana - 1] if dia == "livre" else dia
+
+    def ligacao_dia_ocupado(lid):
+        """Se hoje é de outra pessoa: já ligou, ainda vai ligar ou tem encontro marcado. Continuar a própria ligação pode."""
+        hoje = ligacao_hoje()
+        encontro = store.encontro_marcado
+        if encontro and (encontro["semana"], encontro["hora"].split("_")[0]) == hoje:
+            return True
+        rota = route_contact_ids()
+        if any(l != lid and ligacao_falta(l) and (LIGACOES[l]["cid"] in rota or LIGACOES[l]["cid"] == "npc_roommate")
+               and ligacao_data(l)[:2] == hoje for l in LIGACOES):
+            return True
+        propria = any(l.get("lid") == lid and (l["semana"], l["dia"]) == hoje for l in store.rw_ligacoes)
+        return not propria and not ligacao_dia_livre(*hoje)
+
     def ligacao_quando(lid):
         """Para renpy.dynamic: o celular mostra o dia e a hora da ligação, e o relógio da história não anda."""
         semana, dia, hora = ligacao_data(lid)
@@ -94,9 +112,7 @@ init python:
         semana, dia, hora = ligacao_data(lid)
         if como == "devolvida" and lid in store.ligacoes:
             # Vale o momento em que você ligou, e não o da chamada que ficou para trás.
-            hora, agora, hoje = (game_hour, game_minute), cel_semana(), cel_dia_atual()
-            if hoje == "livre":
-                hoje = RW_TEMPO_DIA_LIVRE[current_route()][agora - 1]
+            hora, (agora, hoje) = (game_hour, game_minute), ligacao_hoje()
             semana, dia = agora, hoje if hoje in CEL_DIAS else dia if agora == semana else None
         ligacao_dia_marcar(semana, dia)
         store.ligacoes[lid] = como

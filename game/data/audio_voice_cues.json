@@ -81,7 +81,7 @@
     "text": "Você boceja no meio do aplauso de mentira. Vinícius ri.",
     "reaction": "risada_curta",
     "reason": "Vinícius ri explicitamente do bocejo.",
-    "source": "game/story/intermissoes/startup/s08.rpy:258"
+    "source": "game/story/intermissoes/startup/s08.rpy:267"
   },
   {
     "character": "co_supervisora",
@@ -256,7 +256,7 @@
     "text": "Perfeito! Com um caso de verdade fica bem mais fácil entender esses números.",
     "reaction": "concordancia",
     "reason": "Confirma a reformulação do roteiro pelo jogador para episódios recentes, após corrigir perguntas fechadas.",
-    "source": "game/story/rota_startup/st_04_preparacao.rpy:94"
+    "source": "game/story/rota_startup/st_04_preparacao.rpy:96"
   },
   {
     "character": "st_mentora",
@@ -284,7 +284,7 @@
     "text": "Acho que eu devia contar isso pra [NOME_ST_ESTUDANTE]. Em dez segundos falando da minha mãe eu me explico melhor do que com cem slides!",
     "reaction": "percepcao",
     "reason": "Percebe após recordar a mãe que uma história pessoal pode comunicar melhor que cem slides; Ah como descoberta, não aprovação de métrica.",
-    "source": "game/story/intermissoes/startup/s02.rpy:139"
+    "source": "game/story/intermissoes/startup/s02.rpy:142"
   },
   {
     "character": "st_estudante",
@@ -340,7 +340,7 @@
     "text": "Fechado. Vou registrar essa lista na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
-    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:408"
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:413"
   },
   {
     "character": "co_solicitante",
@@ -452,7 +452,7 @@
     "text": "Exato. Em prontuário, rastreabilidade tem que ser requisito. A gente precisa saber quem mudou o dado e quando.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta específica sobre log de auditoria; não transforma a avaliação inteira em sucesso.",
-    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:177"
+    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:182"
   },
   {
     "character": "developer_project",
@@ -494,35 +494,35 @@
     "text": "Essa ordem eu assino. Só não conta pra ele que eu concordei tão rápido.",
     "reaction": "concordancia",
     "reason": "Concorda com total certo, retenção e só depois investimento, na conversa da marmita.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:138"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:140"
   },
   {
     "character": "st_mobile",
     "text": "Davi ri alto. Você lembra do almoço da Bia aparecendo duas vezes no app.",
     "reaction": "risada_aberta",
     "reason": "Davi é explicitamente quem ri da história do SMS; não atribuir riso ao narrador.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:54"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:56"
   },
   {
     "character": "st_mentora",
     "text": "Tainá ri, e Davi aproveita a distração para cortar mais um pedaço do bolo.",
     "reaction": "risadinha",
     "reason": "Tainá é explicitamente quem ri; cortar bolo pertence a Davi e não pede outra voz.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:140"
+    "source": "game/story/rota_startup/st_10_almoco.rpy:142"
   },
   {
     "character": "st_mentora",
     "text": "Fechado! Vou escrever no documento quem pediu, o que a gente combinou e por quê, que daqui a um mês ninguém mais lembra dessa conversa.",
     "reaction": "concordancia",
     "reason": "Aceita somente o acordo confirmado, registrando autoria e motivo.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:270"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:272"
   },
   {
     "character": "st_ceo",
     "text": "Então no demo day eu mostro a Bia confiando no total, e o consentimento como próximo passo. Gostei! Dá pra contar essa história.",
     "reaction": "concordancia_aham",
     "reason": "Aceita base primeiro e consentimento como próximo passo, sem confundir protótipo com integração pronta.",
-    "source": "game/story/rota_startup/st_13_arquitetura.rpy:272"
+    "source": "game/story/rota_startup/st_13_arquitetura.rpy:274"
   },
   {
     "character": "st_techlead",
@@ -571,7 +571,7 @@
     "text": "Isso. E a central atendendo o tempo todo, que essa ninguém aqui pode parar.",
     "reaction": "concordancia",
     "reason": "Concorda com a reformulação do colega: substituir aos poucos, mantendo a central aberta.",
-    "source": "game/story/rota_corporativo/co_07_cafe.rpy:83"
+    "source": "game/story/rota_corporativo/co_07_cafe.rpy:84"
   },
   {
     "character": "co_dev",
@@ -634,7 +634,7 @@
     "text": "Oxe! Se eu olhasse só a lista, eu ia achar que os sucos também tavam errados.",
     "reaction": "percepcao",
     "reason": "Percebe que a lista não distingue dois sucos legítimos dos bandejões duplicados; não afirma erro nos sucos.",
-    "source": "game/story/intermissoes/startup/s03.rpy:199"
+    "source": "game/story/intermissoes/startup/s03.rpy:205"
   },
   {
     "character": "co_solicitante",
@@ -1045,7 +1045,7 @@
     "text": "E sobre o Adeus Cigarro: confesso que fiquei chateada na hora. Mas o autosave e as escalas eram mesmo o mais urgente. Agora quero marcar aquela investigação da integração.",
     "reaction": "suspiro",
     "reason": "Confessa que ficou chateada com o adiamento.",
-    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:109",
+    "source": "game/story/act5_implementacao/scene_21_avaliacao_final.rpy:111",
     "curation": "e7-20261114"
   },
   {
@@ -1133,7 +1133,7 @@
     "text": "Pelo menos essa é engraçada. As reclamações do banco não eram.",
     "reaction": "risadinha",
     "reason": "Pelo menos é engraçada.",
-    "source": "game/story/rota_startup/st_10_almoco.rpy:84",
+    "source": "game/story/rota_startup/st_10_almoco.rpy:86",
     "curation": "e7-20261114"
   },
   {
@@ -1173,7 +1173,7 @@
     "text": "Bateria cheia, modo não perturbe, Wi-Fi do auditório desligado. E, se a rede cair, melhor ainda, que essa é a nossa demo.",
     "reaction": "risadinha",
     "reason": "Se a rede cair, melhor: é a nossa demo.",
-    "source": "game/story/rota_startup/st_18_lancamento.rpy:228",
+    "source": "game/story/rota_startup/st_18_lancamento.rpy:229",
     "curation": "e7-20261114"
   },
   {
@@ -1293,7 +1293,7 @@
     "text": "Aí o servidor esquentava e desmaiava. A gente fez um cartaz, ela virou a nossa maior aliada, e o servidor ganhou o nome dela.",
     "reaction": "risadinha",
     "reason": "Anedota do servidor que desmaiava.",
-    "source": "game/story/rota_corporativo/co_07_cafe.rpy:65",
+    "source": "game/story/rota_corporativo/co_07_cafe.rpy:66",
     "curation": "e7-20261114"
   },
   {
@@ -1472,7 +1472,7 @@
     "text": "O macarrão ficou pra outro dia, mas pelo menos eu não perdi a conversa.",
     "reaction": "risadinha",
     "reason": "Desta vez não perdeu a conversa.",
-    "source": "game/story/favores/05_jantar.rpy:220",
+    "source": "game/story/favores/05_jantar.rpy:223",
     "curation": "e7-20261114"
   },
   {
@@ -1542,28 +1542,28 @@
     "text": "O queijo! Coitado, era inocente esse tempo todo. Quinta ele volta, e eu ainda peço desculpa.",
     "reaction": "risada_contida",
     "reason": "Festeja a volta do queijo.",
-    "source": "game/story/favores/18_conta_sopa.rpy:761"
+    "source": "game/story/favores/18_conta_sopa.rpy:763"
   },
   {
     "character": "favor_guto",
     "text": "Ela reclamou! Olha, ficou vermelha! Que orgulho!",
     "reaction": "risada_curta",
     "reason": "Festeja o aviso da planilha.",
-    "source": "game/story/favores/18_conta_sopa.rpy:740"
+    "source": "game/story/favores/18_conta_sopa.rpy:742"
   },
   {
     "character": "joice",
     "text": "E você? Tem alguém pra quem você tá devendo uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:852"
+    "source": "game/story/favores/18_conta_sopa.rpy:854"
   },
   {
     "character": "npc_roommate",
     "text": "Ué, o que é que tem de errado? Tá em português!",
     "reaction": "duvida",
     "reason": "Rafa não vê o problema.",
-    "source": "game/story/favores/18_conta_sopa.rpy:677"
+    "source": "game/story/favores/18_conta_sopa.rpy:679"
   },
   {
     "character": "favor_lia",
@@ -1577,21 +1577,21 @@
     "text": "Se tá escrito, ninguém vem me perguntar. Gostei!",
     "reaction": "concordancia",
     "reason": "Aprova a regra escrita.",
-    "source": "game/story/favores/18_conta_sopa.rpy:827"
+    "source": "game/story/favores/18_conta_sopa.rpy:829"
   },
   {
     "character": "favor_lia",
     "text": "E você? Tem alguém esperando uma ligação dessas?",
     "reaction": "duvida",
     "reason": "Pergunta com cuidado, depois da história da avó.",
-    "source": "game/story/favores/18_conta_sopa.rpy:864"
+    "source": "game/story/favores/18_conta_sopa.rpy:866"
   },
   {
     "character": "joice",
     "text": "Quebrar de propósito e ninguém briga? Quero ver! Você testa com jeito ou com raiva?",
     "reaction": "risadinha",
     "reason": "Topa a brincadeira na hora.",
-    "source": "game/story/favores/18_conta_sopa.rpy:713"
+    "source": "game/story/favores/18_conta_sopa.rpy:715"
   },
   {
     "character": "joice",

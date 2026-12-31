@@ -55,7 +55,7 @@ label cidade_oficina:
         "Experimentar duas versões do cartaz":
             $ cidade_oficina_escolher("prototipo")
             show developer_quality thinking
-            "{i}Vocês recortam dois cartazes de papel: um começa pela programação, outro pelo que a pessoa quer fazer. Ao trocar os papéis de visitante e organizador, fica claro qual orientação faltou.{/i}"
+            "{i}Vocês recortam dois cartazes de papel. Um começa pela programação, o outro pelo que a pessoa quer fazer. Quem faz o papel de visitante escolhe uma oficina nos dois e para com o dedo no ar. “Tá, mas eu me inscrevo onde?”{/i}"
             developer_quality "Com o rascunho a dúvida aparece, né? Agora falta ver se ela aparece também com quem vai usar o cartaz."
     show developer_quality positive
     $ cam25_foco(0.46, 0.44, 1.01, t=2.6)

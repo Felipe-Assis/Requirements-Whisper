@@ -168,6 +168,13 @@ testsuite mapa_presenca:
         pause until eval (game_hour, game_minute) == caso[2] timeout 10
         assert eval im_minutos == rw_mp_minutos
 
+    testcase destino_da_ultima_tarde:
+        parameter rota = ["startup", "corporativo"]
+        $ chosen_job = rota
+        $ im_iniciar(8)
+        # Tainá ainda espera no casarão. Na Vértice, o casaco ficou em casa.
+        assert eval bool(im_volta_ao_trabalho(8)) == (rota == "startup")
+
     testcase volta_atrasada_nao_recua_a_hora:
         $ chosen_job = "corporativo"
         $ im_iniciar(4)

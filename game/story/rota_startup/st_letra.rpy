@@ -74,7 +74,10 @@ label st_letra_escreve:
     scene bg startup_coworking_janela
     show st_mentora neutral at planos_posicao(left_zoom)
     with fade
-    st_mentora "Falta a página de ajuda. Uma frase só, dizendo como apaga um gasto."
+    if st_plantao and st_plantao["decisao"] == "desligar":
+        st_mentora "O botão continua desligado. Vamos aproveitar a cópia de teste pra ver se a ajuda explica como apagar um gasto?"
+    else:
+        st_mentora "Falta a página de ajuda. Uma frase só, dizendo como apaga um gasto."
     st_mentora "A Bia vai ler no ponto de ônibus, com uma mão. Ela me prometeu fazer só o que estiver escrito."
     $ rw_audio_activity = True
     window hide

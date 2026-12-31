@@ -45,7 +45,7 @@ label im_corporativo_mentoria_1:
             co_legado "De capa dura, então. Metade eu conto em pé, no corredor."
         "Pode falar igual. Eu escrevo rápido.":
             co_legado "Vamos ver. Tem nome, tem data e tem sobrenome de DBA."
-    "{i}No alto de uma página em branco, você escreve: Causos do SGC. Na primeira linha: 2008, Tia Neide, quem batizou e por quê.{/i}"
+    "{i}No alto de uma página em branco, você escreve “Causos do SGC”. Primeiro a caneca de 2008. Depois, as quedas das três da tarde em 2009 e o DBA que batizou a Tia Neide.{/i}"
     if co_homenagem_jorge == "":
         co_legado "Da próxima vez tem mais. Traz o caderno e uma pergunta boa."
     else:

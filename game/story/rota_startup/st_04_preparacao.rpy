@@ -32,6 +32,8 @@ label st_04_preparacao:
     $ cam25_foco(0.80, 0.40, 1.08, t=2.0)
     st_mentora "Bom dia, gente! Nossa, olha essa parede. Só de bater o olho já dá pra ver onde dói."
     st_mentora "Hoje à tarde tem a entrevista, e vai ser com os dois juntos: a [NOME_ST_ESTUDANTE], que usa o app todo dia, e o [NOME_ST_CEO], que decide o que vai pro demo day."
+    if im_ja_feita(1, "conversar", None, "st_mentora", "startup"):
+        "{i}Você abre o caderno no post-it de sexta. Ao lado da sua pergunta, agora cabem duas respostas.{/i}"
     show st_mentora serious at st_lugar("perto")
     st_mentora "E já te aviso que os dois vão discordar, faz parte. A gente não vai lá escolher um lado, vai entender do que cada um precisa."
 

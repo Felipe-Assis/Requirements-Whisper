@@ -22,6 +22,8 @@ label st_10_almoco:
     show st_mobile neutral at st_lugar("perto")
     with dissolve
     st_mobile "Segunda! É a segunda vez. E eu tô em fase de crescimento."
+    if not st_pareou_confirmacao:
+        st_mobile "E aí, revisou os critérios? Depois do almoço a gente liga a confirmação na lista. Falei que eu ia cobrar!"
     hide st_mentora
     hide st_mobile
     with dissolve
@@ -149,5 +151,7 @@ label st_10_almoco:
     $ advance_minutes(20)
     $ set_time(13, 30)
     "{i}Uma e meia. Os pratos voltam para as mochilas, e a equipe volta para a mesa longa do andar de cima.{/i}"
+    if not st_pareou_confirmacao:
+        "{i}[NOME_ST_MOBILE] leva o café para a mesa. Você lê os critérios no cartão e ele mexe no protótipo até a confirmação aparecer na lista.{/i}"
 
     return

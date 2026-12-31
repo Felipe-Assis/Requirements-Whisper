@@ -123,7 +123,14 @@ label im_startup_s8_conversar_st_estudante:
     show st_estudante neutral
     st_estudante "Mas agora há pouco uma caloura me perguntou: \"Esse app aí, o total dele mente?\""
     st_estudante "Dois meses atrás eu ia dizer que sim, por causa daquele almoço de R$ 20 que duplicou no ônibus."
-    st_estudante "Aí eu falei: agora não. E é verdade!"
+    if st_plantao and st_plantao["decisao"] == "desligar":
+        st_estudante "Falei que agora o almoço do ônibus entra uma vez só. E avisei que por enquanto não dá pra apagar."
+    elif st_plantao and st_plantao["decisao"] == "esperar":
+        st_estudante "Mostrei como eu confiro no caderno. Depois do susto de hoje, eu é que não vou mandar ninguém confiar de olho fechado!"
+    elif st_plantao:
+        st_estudante "Contei da ligação que eu fiz pra vocês. Falei que hoje à noite vou conferir se dá pra apagar o almoço certo."
+    else:
+        st_estudante "Aí eu falei: agora não. E é verdade!"
 
     menu (tipo="conversa"):
         "{i}Ela olha para a folha da fala, toda riscada.{/i}"
@@ -155,7 +162,7 @@ label im_startup_s8_observar_bandejao:
     with dissolve
     $ cam25_foco(0.75, 0.34, 1.10, t=2.2)
     st_estudante "Ele vai perguntar pra mim, eu sei que vai."
-    "{i}E pergunta. Bia só responde: \"Usa o que você quiser. Eu uso o GranaGo porque o total não mente.\"{/i}"
+    "{i}E pergunta. [NOME_ST_ESTUDANTE] aponta para o próprio celular. “Eu uso o GranaGo. Tenta lançar o almoço aí e vê se você acha o total.”{/i}"
     hide st_estudante
     with dissolve
     $ cam25_sai(1.0)
@@ -188,6 +195,8 @@ label im_startup_s8_conversar_st_qualidade:
     st_qualidade "Nota 4,6 nas últimas cinquenta. Cinquenta! Semana passada eu comemorava quando chegavam três."
     show st_qualidade thinking
     st_qualidade "E cadê a evidência? Tá aqui: das cinquenta, nenhuma falou de total errado."
+    if st_plantao:
+        st_qualidade "Mas a ligação da [NOME_ST_ESTUDANTE] não aparece aqui, viu? Se eu lesse só a loja, nem ia saber do problema na hora de apagar."
     if not st_d17_carga:
         st_qualidade "Três falam de lista lenta na hora do almoço. É justo. Foram vinte minutos, eu também ia ficar brava."
     else:

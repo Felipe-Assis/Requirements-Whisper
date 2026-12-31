@@ -871,169 +871,82 @@ screen history():
                 action [Function(livro_abrir_no_notebook), ShowMenu("notebook_registros")]
 
 
-## Help screen #################################################################
-##
-## A screen that gives information about key and mouse bindings. It uses other
-## screens (keyboard_help, mouse_help, and gamepad_help) to display the actual
-## help.
+## Ajuda
 
 screen help():
-
     tag menu
-
     default device = "keyboard"
+    $ tam = menu_tam()
+    use menu_painel(_("Ajuda")):
+        hbox:
+            spacing 8
+            for chave, nome in (("keyboard", _("Teclado")), ("mouse", _("Mouse")), ("gamepad", _("Controle"))):
+                if chave != "gamepad" or GamepadExists():
+                    textbutton nome:
+                        style "painel_botao"
+                        text_size tam
+                        id ("ajuda_" + chave)
+                        selected device == chave
+                        action SetScreenVariable("device", chave)
+        viewport:
+            style_prefix "nb"
+            ysize 720
+            mousewheel True
+            draggable True
+            pagekeys True
+            scrollbars "vertical"
+            vscrollbar_keyboard_focus True
+            vbox:
+                spacing 16
+                if device == "keyboard":
+                    use keyboard_help
+                elif device == "mouse":
+                    use mouse_help
+                elif device == "gamepad":
+                    use gamepad_help
 
-    use game_menu(_("Help")):
 
-        style_prefix "help"
-
-        vbox:
-            spacing 23
-
-            hbox:
-
-                textbutton _("Keyboard") action SetScreenVariable("device", "keyboard")
-                textbutton _("Mouse") action SetScreenVariable("device", "mouse")
-
-                if GamepadExists():
-                    textbutton _("Gamepad") action SetScreenVariable("device", "gamepad")
-
-            if device == "keyboard":
-                use keyboard_help
-            elif device == "mouse":
-                use mouse_help
-            elif device == "gamepad":
-                use gamepad_help
+screen ajuda_linha(tecla, descricao):
+    hbox:
+        spacing 28
+        text tecla style "nb_secao" size menu_tam() xsize 480 textalign 1.0
+        text descricao style "nb_texto" size menu_tam() xmaximum 1100
 
 
 screen keyboard_help():
-
-    hbox:
-        label _("Enter")
-        text _("Advances dialogue and activates the interface.")
-
-    hbox:
-        label _("Space")
-        text _("Advances dialogue without selecting choices.")
-
-    hbox:
-        label _("Arrow Keys")
-        text _("Navigate the interface.")
-
-    hbox:
-        label _("Escape")
-        text _("Accesses the game menu.")
-
-    hbox:
-        label _("Ctrl")
-        text _("Skips dialogue while held down.")
-
-    hbox:
-        label _("Tab")
-        text _("Toggles dialogue skipping.")
-
-    hbox:
-        label _("Page Up")
-        text _("Rolls back to earlier dialogue.")
-
-    hbox:
-        label _("Page Down")
-        text _("Rolls forward to later dialogue.")
-
-    hbox:
-        label "H"
-        text _("Hides the user interface.")
-
-    hbox:
-        label "S"
-        text _("Takes a screenshot.")
-
-    hbox:
-        label "V"
-        text _("Toggles assistive {a=https://www.renpy.org/l/voicing}self-voicing{/a}.")
-
-    hbox:
-        label "Shift+A"
-        text _("Opens the accessibility menu.")
+    use ajuda_linha(_("Enter"), _("Avança a fala ou confirma a escolha."))
+    use ajuda_linha(_("Espaço"), _("Avança a fala sem escolher uma opção."))
+    use ajuda_linha(_("Setas"), _("Movem o foco entre os controles."))
+    use ajuda_linha(_("Esc"), _("Volta ou abre o menu do jogo."))
+    use ajuda_linha(_("Ctrl"), _("Pula as falas enquanto você segura a tecla."))
+    use ajuda_linha(_("Tab"), _("Liga ou desliga o avanço rápido das falas."))
+    use ajuda_linha(_("Page Up"), _("Volta às falas anteriores."))
+    use ajuda_linha(_("Page Down"), _("Avança pelas falas já vistas."))
+    use ajuda_linha("H", _("Oculta ou mostra a interface."))
+    use ajuda_linha("S", _("Faz uma captura de tela."))
+    use ajuda_linha("V", _("Liga ou desliga a {a=https://www.renpy.org/l/voicing}leitura em voz alta{/a}."))
+    use ajuda_linha("Shift+A", _("Abre o menu de acessibilidade."))
 
 
 screen mouse_help():
-
-    hbox:
-        label _("Left Click")
-        text _("Advances dialogue and activates the interface.")
-
-    hbox:
-        label _("Middle Click")
-        text _("Hides the user interface.")
-
-    hbox:
-        label _("Right Click")
-        text _("Accesses the game menu.")
-
-    hbox:
-        label _("Mouse Wheel Up")
-        text _("Rolls back to earlier dialogue.")
-
-    hbox:
-        label _("Mouse Wheel Down")
-        text _("Rolls forward to later dialogue.")
+    use ajuda_linha(_("Botão esquerdo"), _("Avança a fala ou confirma a escolha."))
+    use ajuda_linha(_("Botão do meio"), _("Oculta ou mostra a interface."))
+    use ajuda_linha(_("Botão direito"), _("Volta ou abre o menu do jogo."))
+    use ajuda_linha(_("Roda para cima"), _("Volta às falas anteriores."))
+    use ajuda_linha(_("Roda para baixo"), _("Avança pelas falas já vistas."))
 
 
 screen gamepad_help():
+    use ajuda_linha(_("Gatilho direito\nA ou botão inferior"), _("Avança a fala ou confirma a escolha."))
+    use ajuda_linha(_("Gatilho ou botão\nsuperior esquerdo"), _("Volta às falas anteriores."))
+    use ajuda_linha(_("Botão superior direito"), _("Avança pelas falas já vistas."))
+    use ajuda_linha(_("Direcional e analógicos"), _("Movem o foco entre os controles."))
+    use ajuda_linha(_("Start, Guia, B ou botão direito"), _("Volta ou abre o menu do jogo."))
+    use ajuda_linha(_("Y ou botão superior"), _("Oculta ou mostra a interface."))
 
-    hbox:
-        label _("Right Trigger\nA/Bottom Button")
-        text _("Advances dialogue and activates the interface.")
-
-    hbox:
-        label _("Left Trigger\nLeft Shoulder")
-        text _("Rolls back to earlier dialogue.")
-
-    hbox:
-        label _("Right Shoulder")
-        text _("Rolls forward to later dialogue.")
-
-    hbox:
-        label _("D-Pad, Sticks")
-        text _("Navigate the interface.")
-
-    hbox:
-        label _("Start, Guide, B/Right Button")
-        text _("Accesses the game menu.")
-
-    hbox:
-        label _("Y/Top Button")
-        text _("Hides the user interface.")
-
-    textbutton _("Calibrate") action GamepadCalibrate()
+    textbutton _("Calibrar") style "painel_botao" text_size menu_tam() action GamepadCalibrate()
 
 
-style help_button is gui_button
-style help_button_text is gui_button_text
-style help_label is gui_label
-style help_label_text is gui_label_text
-style help_text is gui_text
-
-style help_button:
-    properties gui.button_properties("help_button")
-    xmargin 12
-
-style help_button_text:
-    properties gui.text_properties("help_button")
-
-style help_label:
-    xsize 375
-    right_padding 30
-
-style help_label_text:
-    size gui.text_size
-    xalign 1.0
-    textalign 1.0
-
-
-
-################################################################################
 ## Additional screens
 ################################################################################
 
@@ -1063,53 +976,27 @@ screen confirm(message, yes_action, no_action):
 
     zorder 200
 
-    style_prefix "confirm"
-
-    add "gui/overlay/confirm.png"
-
+    add Solid("#070d13b8")
     frame:
-
+        style "nb_painel"
+        align (0.5, 0.5)
+        xsize 1100
         vbox:
-            xalign .5
-            yalign .5
-            spacing 45
-
-            label _(CONFIRMACOES_PT.get(message, message)):
-                style "confirm_prompt"
+            xfill True
+            spacing 32
+            text _(CONFIRMACOES_PT.get(message, message)):
+                style "nb_texto"
+                size menu_tam()
+                textalign 0.5
                 xalign 0.5
-
+                layout "subtitle"
             hbox:
                 xalign 0.5
-                spacing 150
+                spacing 24
+                textbutton _("Sim") style "painel_botao" text_size menu_tam() xminimum 220 text_xalign 0.5 action yes_action
+                textbutton _("Não") style "painel_botao" text_size menu_tam() xminimum 220 text_xalign 0.5 default_focus True action no_action
 
-                textbutton _("Sim") action yes_action
-                textbutton _("Não") action no_action
-
-    ## Right-click and escape answer "no".
     key "game_menu" action no_action
-
-
-style confirm_frame is gui_frame
-style confirm_prompt is gui_prompt
-style confirm_prompt_text is gui_prompt_text
-style confirm_button is gui_medium_button
-style confirm_button_text is gui_medium_button_text
-
-style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
-    padding gui.confirm_frame_borders.padding
-    xalign .5
-    yalign .5
-
-style confirm_prompt_text:
-    textalign 0.5
-    layout "subtitle"
-
-style confirm_button:
-    properties gui.button_properties("confirm_button")
-
-style confirm_button_text:
-    properties gui.text_properties("confirm_button")
 
 
 ## Skip indicator screen #######################################################

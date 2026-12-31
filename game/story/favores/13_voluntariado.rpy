@@ -77,7 +77,7 @@ label favor_historia_voluntariado(etapa="preparar"):
             call convivencia_trocar_contato("favor_aline")
             $ favor_escolher("voluntariado", "tarde", "adiada")
         else:
-            favor_aline "A gente terminou os cadernos e guardou a mesa com a Rosa. Os carimbos nem saíram da caixa. Falta combinar a próxima data."
+            favor_aline "A gente terminou os cadernos e guardou o material com a Rosa. Os carimbos nem saíram da caixa. Falta combinar a próxima data."
             $ favor_escolher("voluntariado", "tarde", "nao_programada")
         $ localidades_conteudo_mostrar("pontes", "retorno")
         # Evolução H3, linha do voluntariado no plano 2026-11-20: o aviso do mural diz o que coube, o que ficou
@@ -86,9 +86,9 @@ label favor_historia_voluntariado(etapa="preparar"):
         "{i}Aline cola o aviso novo no mural, por cima do antigo.{/i}"
         $ cam25_sai()
         if favor_historia_valor("voluntariado", "tarde") == "adiada":
-            call screen favor_folha(_("Mural do sábado"), [(_("Manhã · realizada"), _("Cadernos, 10h–12h, com Aline e Rosa. A mesa foi guardada às 12h.")), (_("Tarde · adiada"), _("Carimbos, 14h–16h, não aconteceram: Davi avisou antes que não ficaria. Sem data nova, e ninguém cobriu o turno.")), (_("Você"), _("Ouviu o relato de Aline. Não esteve na oficina, e o mural não diz que esteve."))], origem=_("Aviso afixado depois do sábado"))
+            call screen favor_folha(_("Mural do sábado"), [(_("Manhã · realizada"), _("Cadernos, das 10h às 12h, com Aline e Rosa. Às 12h a sala já estava arrumada.")), (_("Tarde · adiada"), _("Carimbos, 14h–16h, não aconteceram: Davi avisou antes que não ficaria. Sem data nova, e ninguém cobriu o turno.")), (_("Você"), _("Ouviu o relato de Aline. Não esteve na oficina, e o mural não diz que esteve."))], origem=_("Aviso afixado depois do sábado"))
         else:
-            call screen favor_folha(_("Mural do sábado"), [(_("Manhã · realizada"), _("Cadernos, 10h–12h, com Aline e Rosa. A mesa foi guardada às 12h.")), (_("Tarde · sem data"), _("Os carimbos ficaram na caixa. A próxima data ainda está por combinar.")), (_("Você"), _("Ouviu o relato de Aline. Não esteve na oficina, e o mural não diz que esteve."))], origem=_("Aviso afixado depois do sábado"))
+            call screen favor_folha(_("Mural do sábado"), [(_("Manhã · realizada"), _("Cadernos, das 10h às 12h, com Aline e Rosa. Às 12h a sala já estava arrumada.")), (_("Tarde · sem data"), _("Os carimbos ficaram na caixa. A próxima data ainda está por combinar.")), (_("Você"), _("Ouviu o relato de Aline. Não esteve na oficina, e o mural não diz que esteve."))], origem=_("Aviso afixado depois do sábado"))
         $ favor_historia_pessoa("aline", "retorno_thinking", lugar=ALINE_MURAL)
         if favor_historia_valor("voluntariado", "mesa") == "comprida":
             favor_aline "Ficamos nós duas atrás da mesma tesoura. Era só uma ter pedido pra outra, né?"
@@ -105,7 +105,10 @@ label favor_historia_voluntariado(etapa="preparar"):
                 $ favor_escolher("voluntariado", "lembranca", "foto_mesa")
             "Guardar só uma anotação do relato":
                 $ favor_escolher("voluntariado", "lembranca", "relato")
-                favor_aline "Anota a parte da tesoura! É a única que eu contaria de novo."
+                if favor_historia_valor("voluntariado", "mesa") == "comprida":
+                    favor_aline "Anota a parte da tesoura! É a única que eu contaria de novo."
+                else:
+                    favor_aline "Anota a parte da cola! Tinha duas mesas e eu fiz mais viagem que os potes."
         $ favor_retornar("voluntariado", "retorno")
         $ favor_concluir("voluntariado", "calendario_e_devolutiva")
         call favor_historia_acesso("voluntariado", _("Aline oferece consultar uma reserva de quarenta e cinco minutos na sala de fazer, para montar seu próprio caderno. A chave só é retirada presencialmente na sessão e devolvida antes de sair."))

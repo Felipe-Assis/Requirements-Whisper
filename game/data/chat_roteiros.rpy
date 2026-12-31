@@ -195,6 +195,20 @@ init 6 python:
             CHAT_ROTEIROS[_cid].append(_chat_assunto(("retomada" if _i == 0 else "pessoal_" + str(_i)),
                 _pergunta, _resposta, _continuacao, _CHAT_APRESENTACOES[_cid][3], **_gates))
 
+    _assunto = _chat_assunto("robo_sala", _("Como é que vcs montam o jogo do robô de novo?"),
+        _("A Yasmin me fez contar quantos pisos tem entre a mesa e a estante"),
+        _("No rolo da fita! Se eu perder a conta é só olhar por dentro"),
+        _("Vou guardar a fita antes que ela resolva medir o Centro todo. Até!"), favor="robo", etapa="preparar")
+    _assunto["opcoes"][0]["texto"] = _("E ela guardou a medida onde?")
+    CHAT_ROTEIROS["favor_aline"].append(_assunto)
+
+    _assunto = _chat_assunto("robo_largo", _("o Pingo gostou de brincar de robô?"),
+        _("Pô, adorou! O pessoal risca o chão inteiro e ele escolhe justo o meio pra deitar"),
+        _("Eu chamo, ele levanta. Aí eu saio do lugar e adivinha onde o Pingo deita de novo 🐾"),
+        _("Vou levar ele pra dar uma volta. Falou!"), favor="robo", etapa="retorno")
+    _assunto["opcoes"][0]["texto"] = _("e como vcs tiram ele do caminho?")
+    CHAT_ROTEIROS["favor_bento"].append(_assunto)
+
     _CHAT_SEMANAS = {
         "developer_ai": [
             (_("qual ideia ficou só no caderno?"), _("um app que indica música que eu já gosto de ouvir. Funcionou até demais! Em uma semana parei de ouvir coisa nova"), _("mas o desenho ficou bonito, vai. Guardei")),

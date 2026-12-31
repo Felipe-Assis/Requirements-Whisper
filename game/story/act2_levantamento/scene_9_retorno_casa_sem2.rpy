@@ -4,22 +4,22 @@ label scene_9_retorno_casa_sem2:
     $ time_at_least(19, 10)
     $ set_available('all')
     if im_retorno_apresentado(2):
-        "{i}Na volta, você relembrou as conversas com as profissionais e os pontos levantados na entrevista.{/i}"
+        "{i}Na volta, você relembrou o plantão da [NOME_DOUTORA_2] e anotou no celular uma pergunta que ficou faltando na entrevista.{/i}"
     else:
         $ time_at_least(21, 0)
         scene bg ponto_noite_onibus
         with fade
 
         $ advance_minutes(35)
-        "{i}O dia da entrevista chega ao fim. Você embarca em um ônibus lotado, o cansaço pesando nas costas, mas a mente cheia de ideias.{/i}"
+        "{i}O dia da entrevista chega ao fim. O ônibus vem tão cheio que você precisa tirar a mochila das costas para passar pela roleta.{/i}"
         play sound "audio/effects/bus.ogg"
         pause 1.0
 
         # Do lado de dentro: a cidade corre nas janelas.
         scene bg onibus_noite
         with fade
-        "{i}Enquanto olha pela janela e observa as luzes da cidade, você relembra os principais pontos levantados nas conversas com os stakeholders.{/i}"
-        "{i}Aos poucos, o trajeto para casa se torna um momento de reflexão silenciosa.{/i}"
+        "{i}Pela janela passam as luzes da avenida. Você tenta lembrar as palavras da [NOME_DOUTORA_2] quando contou que perdeu o histórico no plantão.{/i}" id scene_9_retorno_casa_sem2_a08b19ca
+        "{i}Quando finalmente sobra um lugar, você se senta e anota no celular uma pergunta que só agora veio à cabeça.{/i}" id scene_9_retorno_casa_sem2_458c45b5
         $ advance_minutes(25)
         call cenario_chegada("republica", forcar=True) from _sa_s2_casa_legada
 
@@ -40,9 +40,9 @@ label scene_9_retorno_casa_sem2:
     call screen av_documento_tela(anotacoes_documento("sa_doc_anotacoes_sem2"))
     window show
 
-    "{i}Faz pequenas correções nos requisitos, anotando os exemplos reais que ouviu — como o histórico perdido quando o sistema travou no plantão e o dado alterado sem registro de quem mudou.{/i}"
+    "{i}Você separa os dois relatos que tinha anotado na mesma linha. Num deles, o histórico sumiu quando o sistema travou. No outro, o dado mudou e ninguém sabia quem tinha feito a alteração.{/i}"
 
-    "{i}Para não esquecer, decide criar um checklist rápido para as próximas entrevistas: sempre perguntar por situações concretas, explorar não só o que o usuário deseja, mas também o que realmente precisa no dia a dia.{/i}" id scene_9_retorno_casa_sem2_29b26bc1
+    "{i}No alto da página seguinte, você copia a pergunta que anotou na volta. “O que estava na tela quando travou?” E, logo embaixo, acrescenta outra. “Quando abriu de novo, o que ainda estava lá?”{/i}" id scene_9_retorno_casa_sem2_29b26bc1
     $ advance_minutes(10)
 
     call momento_mudei_de_numero from _momento_numero_saude
@@ -64,7 +64,7 @@ label scene_9_retorno_casa_sem2:
 
     "Você compara o que viu nesta semana com o que aprendeu na universidade:\n\n{i}Na aula, a entrevista parecia uma lista de perguntas. Aqui, o que mais rendeu foi pedir que elas contassem a última vez em que o sistema atrapalhou.{/i}"
 
-    "{i}Contente com o progresso, você fecha o notebook, prepara tudo para o dia seguinte e se permite finalmente descansar.{/i}"
+    "{i}Você marca a página do plantão para achar fácil na segunda. Fecha o notebook e só então percebe que ainda está com a mochila em cima da cama.{/i}"
 
     call fecha_semana() from _fecha_scene_9_retorno_casa_sem2
     "Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou." id scene_9_retorno_casa_sem2_ad4e6b4e

@@ -65,7 +65,7 @@ label scene_13_retorno_casa_sem3:
     hide developer_requirements
     with dissolve
 
-    "{i}O projeto está chegando na parte crítica. Talvez seja bom falar com mais alguém da equipe antes de dormir.{/i}"
+    "{i}Antes de guardar o celular, você relê a linha dos dois segundos que vocês discutiram na inspeção. Falta perguntar a quem vai programar o que entendeu dela.{/i}"
 
     scene bg quarto_noite
     with corte_de_plano

@@ -25,6 +25,9 @@ label st_17_testes_seguranca:
     $ cam25_sai()
     st_qualidade "Bom dia! Senta aqui, que hoje é dia de plano de testes, e eu trouxe desenho."
     st_qualidade "E uma notícia boa: o conserto do almoço repetido entrou no beta na quinta passada. Agora dá pra medir se o pessoal volta mais."
+    if _fetapa("robo", "preparar"):
+        "{i}Você conta à [NOME_ST_QUALIDADE] como era ser o robô da [NOME_YASMIN]. Ela escrevia BOTA e você tinha que descobrir onde deixar o pote de lápis.{/i}"
+        st_qualidade "Oxe, eu tenho um desses aqui! Tá escrito ‘confere o total’. Se eu não botar o valor que eu espero, qualquer número serve."
     if st_oficina_gastos:
         if st_oficina_gastos.get("concluido") and st_gastos_pronto():
             st_qualidade "O rastro da sua bancada continua valendo: cancelar, confirmar pelo ID e desfazer. Só que ele cobre a amostra. Hoje a gente testa também rede, carga e segurança."
@@ -314,7 +317,7 @@ label st_17_testes_seguranca:
     "{i}Em casa, você pensa na pergunta da Bia. Uma frase curta, de quem só quer ter certeza.{/i}"
     "{i}Na faculdade, você estudou a LGPD para uma prova. Hoje precisou dela para responder a uma estudante que queria saber se os gastos somem mesmo.{/i}"
     call recado_chegando from _recado_st_s7
-    "{i}Ainda tem gente online. Talvez valha conversar com alguém antes de dormir.{/i}"
+    "{i}Você abre o Papo para reler a resposta que mandou à [NOME_ST_ESTUDANTE]. Lá estão os quinze dias que ela vai contar para as amigas.{/i}"
 
     call screen contacts_screen
 

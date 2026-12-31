@@ -107,7 +107,7 @@ label favor_camisas_procurar:
         "Oito e um cabide vazio.":
             $ favor_escolher("camisas", "contagem", "cabide")
             copa_danilo "Tu viu também? Tadinho do cabide, olha a cara de decepção dele!"
-    copa_danilo "O time é de nove. Do jeito que tá, alguém vai jogar de casaco."
+    copa_danilo "O time é de nove, pô. Pra Copa só dá pra inscrever oito, mas no treino vai todo mundo. Do jeito que tá, alguém vai treinar de casaco."
     call convivencia_trocar_contato("copa_danilo") from _favor_camisas_contato
     show copa_danilo a_papel at g1_pe(760, 0.70)
     if favor_aceito("copa_aterro"):

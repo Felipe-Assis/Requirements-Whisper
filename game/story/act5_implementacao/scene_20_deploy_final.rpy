@@ -273,7 +273,7 @@ label scene_20_deploy_final:
 
     $ telas_etapa = "corrigido"
     $ rw_audio_direct("celebracao")
-    "{i}A equipe vê a mensagem: 'Deploy realizado com sucesso! Parabéns!' — O sistema está oficialmente no ar, com monitoramento ativo e checklist final arquivado.{/i}"
+    "{i}O painel fica verde. Por uns dois segundos ninguém fala nada, todo mundo esperando ele mudar de ideia. O ByeByeFumo está no ar. O painel continua verde.{/i}" id scene_20_deploy_final_9fcc3b35
     $ rw_app_apresentar("publicacao_byebyefumo", "saude", 8)
 
     # Feedback coletivo — clima de vitória

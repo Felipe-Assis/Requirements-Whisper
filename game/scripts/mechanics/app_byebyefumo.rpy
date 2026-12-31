@@ -202,13 +202,25 @@ init python:
                 (_("Pronto para usar"), _("Sim, no Instituto"), _("O próximo passo é ouvir quem usa."))]
 
 
+style app_byebyefumo_marca is byebyefumo_marca:
+    font gui.aparelho_text_font
+
+style app_byebyefumo_meta is byebyefumo_meta:
+    font gui.aparelho_text_font
+
+style app_byebyefumo_texto is byebyefumo_texto:
+    font gui.aparelho_text_font
+
+style app_byebyefumo_titulo is byebyefumo_titulo:
+    font gui.aparelho_text_font
+
 style app_sa_velho is button:
     background Solid("#5b6c7e")
     hover_background pal_caixa("#33475c", "#fff3cd", 4)
     padding (26, 11)
 
 style app_sa_velho_text is text:
-    font gui.interface_text_font
+    font gui.aparelho_text_font
     color "#ffffff"
     bold True
 
@@ -274,10 +286,10 @@ screen app_sa_pagina(vista, tam):
                     xfill True
                     text {1: _("Agora: conversar antes de programar"), 3: _("Agora: desenhar como vai funcionar"),
                           6: _("Agora: programar e testar"), 8: _("Agora: em uso no Instituto")}[fase["desde"]]:
-                        style "byebyefumo_marca"
+                        style "app_byebyefumo_marca"
                         size tam
                 text _("Sistema web para acompanhar quem quer parar de fumar, do Instituto de Saúde Respiratória."):
-                    style "byebyefumo_texto"
+                    style "app_byebyefumo_texto"
                     size tam
                 for i, (rotulo, valor, mais) in enumerate(app_sa_pagina_linhas(fase)):
                     $ aberta = vista["uso"]["aberta"] == i
@@ -289,10 +301,10 @@ screen app_sa_pagina(vista, tam):
                             vbox:
                                 xsize (largura - 116)
                                 spacing 3
-                                text rotulo style "byebyefumo_meta" size (tam - 3)
-                                text valor style "byebyefumo_texto" size tam bold True
+                                text rotulo style "app_byebyefumo_meta" size (tam - 3)
+                                text valor style "app_byebyefumo_texto" size tam bold True
                                 if aberta:
-                                    text mais style "byebyefumo_texto" size tam
+                                    text mais style "app_byebyefumo_texto" size tam
                             if not aberta:
                                 add rw_icone("mais", "#1b3f86", 30, yalign=0.5)
 
@@ -320,20 +332,20 @@ screen app_sa_ficha(vista, tam, largura):
                             spacing 2
                             hbox:
                                 spacing 8
-                                text nome style "byebyefumo_texto" size (tam - 2)
+                                text nome style "app_byebyefumo_texto" size (tam - 2)
                                 if marca:
-                                    text "*" style "byebyefumo_texto" color "#a3172b" bold True size (tam - 2)
+                                    text "*" style "app_byebyefumo_texto" color "#a3172b" bold True size (tam - 2)
                                 if erro and not cortada:
-                                    text (_("repetido") if uso["aviso"] == "repetido" else _("falta")) style "byebyefumo_texto" color "#a3172b" bold True size (tam - 2)
+                                    text (_("repetido") if uso["aviso"] == "repetido" else _("falta")) style "app_byebyefumo_texto" color "#a3172b" bold True size (tam - 2)
                             frame:
                                 background (pal_caixa("#ffffff", "#a3172b", 4) if erro else pal_caixa("#ffffff", "#6c7c8d", 2))
                                 padding (12, 7)
                                 xfill True
                                 hbox:
                                     spacing 12
-                                    text (valor or "—") style "byebyefumo_texto" size tam
+                                    text (valor or "—") style "app_byebyefumo_texto" size tam
                                     if cortada:
-                                        text _("cortada") style "byebyefumo_texto" color "#a3172b" bold True size (tam - 2) yalign 0.5
+                                        text _("cortada") style "app_byebyefumo_texto" color "#a3172b" bold True size (tam - 2) yalign 0.5
 
 screen app_sa_velho(vista, tam):
     $ uso = vista["uso"]
@@ -348,8 +360,8 @@ screen app_sa_velho(vista, tam):
                 padding (18, 8)
                 xfill True
                 ysize (tam + 24)
-                text _("Cadastro de pacientes") style "byebyefumo_marca" size tam
-                text "_  □  ×" style "byebyefumo_marca" size tam xalign 1.0
+                text _("Cadastro de pacientes") style "app_byebyefumo_marca" size tam
+                text "_  □  ×" style "app_byebyefumo_marca" size tam xalign 1.0
             hbox:
                 xpos 14
                 spacing 4
@@ -357,7 +369,7 @@ screen app_sa_velho(vista, tam):
                     frame:
                         background (Solid("#eef1f4") if not i else Solid("#bcc5cf"))
                         padding (22, 8)
-                        text aba style "byebyefumo_texto" size (tam - 2) bold (not i)
+                        text aba style "app_byebyefumo_texto" size (tam - 2) bold (not i)
             frame:
                 background Solid("#eef1f4")
                 padding (24, 16)
@@ -382,7 +394,7 @@ screen app_sa_velho(vista, tam):
                 else:
                     vbox:
                         spacing 24
-                        text _("Nenhuma ficha aberta.") style "byebyefumo_texto" size tam
+                        text _("Nenhuma ficha aberta.") style "app_byebyefumo_texto" size tam
                         textbutton _("Nova ficha"):
                             style "app_sa_velho"
                             text_size tam
@@ -393,7 +405,7 @@ screen app_sa_velho(vista, tam):
                 padding (24, 0)
                 xfill True
                 yfill True
-                text (aviso or _("Pronto")) style "byebyefumo_texto" size tam yalign 0.5 bold bool(aviso)
+                text (aviso or _("Pronto")) style "app_byebyefumo_texto" size tam yalign 0.5 bold bool(aviso)
 
 screen app_sa_novo(vista, tam):
     $ uso, fase = vista["uso"], vista["fase"]
@@ -420,7 +432,7 @@ screen app_sa_novo(vista, tam):
                         background (rw_placa("#ffffff") if not i else None)
                         padding (14, 9)
                         xfill True
-                        text item style "byebyefumo_texto" size (tam - 5) bold (not i) color ("#173b74" if desenho or not i else "#ffffff")
+                        text item style "app_byebyefumo_texto" size (tam - 5) bold (not i) color ("#173b74" if desenho or not i else "#ffffff")
         frame:
             background None
             padding (26, 16)
@@ -428,27 +440,27 @@ screen app_sa_novo(vista, tam):
             if uso["tela"] == "ficha":
                 vbox:
                     spacing 8
-                    text (_("Ficha do paciente") if guardada else _("Novo paciente")) style "byebyefumo_titulo" size (tam + 4)
+                    text (_("Ficha do paciente") if guardada else _("Novo paciente")) style "app_byebyefumo_titulo" size (tam + 4)
                     use app_sa_ficha(vista, tam, 878)
                     hbox:
                         spacing 14
                         textbutton _("Salvar"):
-                            style "byebyefumo_principal"
+                            style "notebook_byebyefumo_principal"
                             text_size tam
                             id "app_salvar"
                             action app_toque(vista, app_sa_operar, "salvar")
                         textbutton _("Voltar"):
-                            style "byebyefumo_botao"
+                            style "notebook_byebyefumo_botao"
                             background pal_caixa("#ffffff", "#6c7c8d", 2)
                             padding (28, 14, 22, 14)
                             text_size tam
                             id "app_lista"
                             action app_toque(vista, app_sa_operar, "lista")
-                        text _("* obrigatório") style "byebyefumo_meta" size (tam - 3) yalign 0.5
+                        text _("* obrigatório") style "app_byebyefumo_meta" size (tam - 3) yalign 0.5
             else:
                 vbox:
                     spacing 16
-                    text _("Pacientes") style "byebyefumo_titulo" size (tam + 4)
+                    text _("Pacientes") style "app_byebyefumo_titulo" size (tam + 4)
                     hbox:
                         spacing 14
                         button:
@@ -463,9 +475,9 @@ screen app_sa_novo(vista, tam):
                             hbox:
                                 spacing 12
                                 add rw_icone("busca", "#203044", 32, yalign=0.5)
-                                text fase["ficha"]["nome"] style "byebyefumo_texto" size tam yalign 0.5
+                                text fase["ficha"]["nome"] style "app_byebyefumo_texto" size tam yalign 0.5
                         textbutton (_("Abrir a ficha") if guardada else _("Novo paciente")):
-                            style "byebyefumo_principal"
+                            style "notebook_byebyefumo_principal"
                             text_size tam
                             id "app_abrir"
                             sensitive (not uso["travou"])
@@ -479,20 +491,20 @@ screen app_sa_novo(vista, tam):
                                 spacing 20
                                 add rw_icone("relogio", "#a3172b", 52, yalign=0.5)
                                 vbox:
-                                    text _("Procurando em mais de 1.000 fichas") style "byebyefumo_texto" size tam bold True
-                                    text _("A tela parou de responder. O jeito é começar de novo.") style "byebyefumo_texto" size tam
+                                    text _("Procurando em mais de 1.000 fichas") style "app_byebyefumo_texto" size tam bold True
+                                    text _("A tela parou de responder. O jeito é começar de novo.") style "app_byebyefumo_texto" size tam
                     elif guardada:
                         use produto_destaque("saude", {"completa": _("Completo"), "provisoria": _("Provisório, falta o CPF"),
                                                        "rascunho": _("Rascunho")}[uso["situacao"]],
                                              app_sa_valor(guardada, "nome", uso["cortadas"]) or _("Sem nome"), tam)
                     else:
-                        text _("Nenhuma ficha aberta.") style "byebyefumo_texto" size tam
+                        text _("Nenhuma ficha aberta.") style "app_byebyefumo_texto" size tam
                     if uso["indevida"]:
-                        text _("! Uma ficha recusada ficou na lista.") style "byebyefumo_texto" color "#a3172b" bold True size tam
+                        text _("! Uma ficha recusada ficou na lista.") style "app_byebyefumo_texto" color "#a3172b" bold True size tam
             if aviso:
                 frame:
                     background rw_placa("#fff3cd" if uso["erros"] else "#dbe7fb")
                     padding (20, 12)
                     xfill True
                     yalign 1.0
-                    text aviso style "byebyefumo_texto" size tam bold bool(uso["erros"])
+                    text aviso style "app_byebyefumo_texto" size tam bold bool(uso["erros"])

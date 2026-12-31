@@ -8,7 +8,7 @@
 
 label co_18_implantacao_avaliacao:
     $ set_available("all")
-    $ set_time(21, 30)
+    $ time_at_least(21, 30)
     scene bg quarto_noite
     with fade
     "{i}Sexta à noite. Antes de sair para a torre, você separa o crachá e um casaco: a sala de servidores é gelada.{/i}"
@@ -267,9 +267,10 @@ label co_18_implantacao_avaliacao:
     else:
         co_supervisora "Número é comigo. Antes, 18\% das ligações pra central eram de gente querendo saber como andava o chamado. Em dois dias de Compasso, caiu pra 11\%."
     co_supervisora "Em dois dias! Minha equipe percebeu antes do relatório."
+    co_supervisora "Já a noite ficou sem treino. São doze pessoas, e a VPN caiu bem na hora. Quero quinze minutos com eles, no horário deles."
     $ corp_foco("co_solicitante", 1.14)
-    co_solicitante "Agora é a minha vez. Sábado à tarde o notebook do Wellington perdeu a VPN de novo."
-    co_solicitante "O chamado dizia Resolvido, com a solução escrita e tudo, só que não resolveu. Aí eu reabri pelo celular, na porta da subestação, e escrevi o motivo."
+    co_solicitante "Agora é a minha vez. É o 48213 de novo! No sábado à tarde o notebook do Wellington perdeu a VPN."
+    co_solicitante "Dessa vez a solução tava escrita, só que não resolveu. Aí eu reabri pelo celular, na porta da subestação, e escrevi o motivo."
 
     # Cartão nativo: o PNG antigo mostrava o 48213 Resolvido e com outra solicitante.
     $ cam25_corta()
@@ -387,9 +388,9 @@ label co_18_implantacao_avaliacao:
         show co_dev neutral at planos_pessoa(960, 1620, 1.02)
         show co_qualidade neutral at planos_pessoa(1570, 1620, 1.02)
         with dissolve
-        co_mentora "Nós conversamos aqui. Vai ter uma próxima rodada do Compasso, e a gente quer você nela."
+        co_mentora "A gente combinou uma coisa. No próximo café da equipe, você vem também. O [NOME_CO_DEV] vai avisar o dia."
         co_dev "Bora!"
-        co_qualidade "Convite registrado. Agora aconteceu."
+        co_qualidade "Vou registrar o convite. Senão ele toma o café e esquece de avisar."
         hide co_mentora
         hide co_dev
         hide co_qualidade

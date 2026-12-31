@@ -72,7 +72,10 @@ label im_startup_s3_conversar_st_mentora:
 label im_startup_s3_conversar_st_techlead:
     show st_techlead thinking at planos_posicao(right_zoom)
     with dissolve
-    "{i}Na sala de vidro, [NOME_ST_TECHLEAD] tem duas janelas lado a lado: a sua mensagem da semana passada e uma lista longa de registros do servidor.{/i}"
+    if st_horario_ao_vivo:
+        "{i}Na sala de vidro, [NOME_ST_TECHLEAD] segura o bloquinho da conversa na escada bem junto da tela. Com a outra mão, percorre os registros do servidor.{/i}"
+    else:
+        "{i}Na sala de vidro, [NOME_ST_TECHLEAD] tem duas janelas lado a lado: a sua mensagem da semana passada e uma lista longa de registros do servidor.{/i}"
     if st_incidente_sabado:
         "{i}Sábado, 19h40, entrando no túnel, lanche de R$ 7. Ele desce a lista até aquele minuto e para.{/i}"
     else:
@@ -93,7 +96,10 @@ label im_startup_s3_conversar_st_techlead:
     st_techlead "É como provar o molho antes de servir. Você confia em cozinheiro que diz \"tá bom, eu acho\"?"
     st_techlead "Põe a colher na panela e todo mundo prova junto."
 
-    "{i}Ele fecha a lista de registros. Na tela, fica só a sua mensagem, com o horário marcado em amarelo.{/i}"
+    if st_horario_ao_vivo:
+        "{i}Ele fecha a lista de registros. No bloquinho, passa o marca-texto amarelo por cima da hora que você deu na escada.{/i}"
+    else:
+        "{i}Ele fecha a lista de registros. Na tela, fica só a sua mensagem, com o horário marcado em amarelo.{/i}"
     st_techlead "E obrigado por anotar a hora, viu? Senão eu ainda tava procurando esse lanche em três semanas de registro."
     hide st_techlead
     with dissolve
@@ -175,7 +181,7 @@ label im_startup_s3_conversar_st_estudante:
 label im_startup_s3_observar_bandejao:
     show st_qualidade neutral at planos_posicao(left_zoom)
     with dissolve
-    st_qualidade "A [NOME_ST_ESTUDANTE] chamou a gente pra descer. O combinado é o mesmo: a gente olha, anota e deixa ela mexer sozinha."
+    st_qualidade "A [NOME_ST_ESTUDANTE] chamou a gente pra descer. Combinei com ela que a gente senta por perto, olha, anota e deixa ela mexer sozinha."
     hide st_qualidade
     with dissolve
     "{i}A escada desce para uma sala de luz fria, com mesas compridas e um ar-condicionado barulhento. No meio da escada, o 4G do seu celular some.{/i}"

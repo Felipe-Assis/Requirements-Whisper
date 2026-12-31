@@ -122,7 +122,7 @@ label im_startup_s6_conversar_st_techlead:
     st_techlead "Aquela sexta de 2009. Publiquei às seis da tarde, caiu às sete, e eu fiquei até de madrugada consertando sozinho. E quanto mais eu mexia, mais eu estragava."
     show st_techlead neutral at planos_posicao(right_zoom)
     menu (tipo="conversa"):
-        "{i}Ele olha a hora. Faltam alguns minutos para as nove.{/i}"
+        "{i}Ele confere a hora e alisa a ponta do post-it que começou a soltar.{/i}"
         "E se cair às nove e cinco?":
             st_techlead "Aí eu desligo o que é novo, aviso vocês e vou dormir. O conserto mesmo eu faço de manhã, depois do café."
         "Por que ninguém te ajudou naquela noite?":
@@ -167,7 +167,7 @@ label im_startup_s6_conversar_st_estudante:
     if mentoria_feitos() >= 1:
         st_estudante "Olha quem chegou! Você já conhece a Joana e a Rayane, né? Hoje a gente veio testar a versão nova antes de todo mundo."
     else:
-        st_estudante "Deixa eu te apresentar. Essa é a Joana, da Letras, e essa é a Rayane, da Educação Física. Elas moram comigo na república."
+        st_estudante "Olha a turma da minha república aqui! A [NOME_ST_NPC_JOANA] saiu da Letras, a [NOME_ST_NPC_RAYANE] veio da Educação Física e a gente se juntou pra testar a versão nova."
         $ npc_encontro_registrar("st_npc_joana")
         show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana at planos_posicao(center_zoom)
         st_npc_joana "E a gente já é tester oficial da GranaGo, viu? Só falta o crachá."
@@ -204,7 +204,7 @@ label im_startup_s6_observar_cafe:
     with dissolve
     $ cam25_foco(0.50, 0.34, 1.12, t=0)
     if mentoria_feitos() < 1:
-        st_estudante "Ah, oi! Essas são a Joana e a Rayane, lá da minha república. Elas testam tudo comigo."
+        st_estudante "Ah, oi! Hoje eu trouxe reforço lá da república. A [NOME_ST_NPC_JOANA] e a [NOME_ST_NPC_RAYANE] testam tudo comigo, viu?"
         st_estudante "Pode olhar à vontade, a gente finge que você é a parede."
     "{i}A Joana usa o celular com a fonte enorme e o leitor de tela ligado. Ela passa o dedo pela lista, e uma voz rápida lê cada linha.{/i}"
     "{i}Ela para na lixeira ao lado de um gasto. A voz diz: “Excluir Xerox, R$ 2,40”.{/i}"
@@ -333,7 +333,7 @@ label im_startup_s6_ajudar_st_ceo:
         "Ficou melhor.":
             st_ceo "Ficou, né? Que raiva! Eu passei um fim de semana inteiro naquele slide dos concorrentes, e ele não faz falta nenhuma."
         "Dói mais que aquele silêncio?":
-            st_ceo "Não, o silêncio foi pior! Eu fiquei olhando pra ela, com a boca aberta, procurando um número que eu não tinha."
+            st_ceo "Não, o silêncio foi pior! Uma coisa é saber quantos voltam na semana seguinte. Ela perguntou de um mês. E eu lá, de boca aberta."
     st_ceo "Se a pergunta é essa, a resposta tem que estar no centro do pitch. No apêndice ninguém vê!"
     "{i}No caderno, você anota a pergunta da mentora, palavra por palavra.{/i}"
 
