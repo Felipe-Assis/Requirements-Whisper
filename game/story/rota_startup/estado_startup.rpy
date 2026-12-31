@@ -92,6 +92,11 @@ default st_d04_roteiro = False
 default st_d05_episodio = False
 default st_d05_ambiguidade = False
 default st_d05_conflito = False
+# st_01: o rascunho que a Tainá entrega na chegada e o que a pessoa notou nele
+# ("saiu", "igual" ou None para quem não mexeu ou não notou).
+default st_rascunho_uso = None
+default st_rascunho_notou = None
+
 default st_d06_funcional = False
 default st_d06_nao_funcional = False
 default st_d06_ideia = False

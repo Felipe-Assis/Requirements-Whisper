@@ -55,6 +55,8 @@ init python:
                     lado=atual, fase=atual["fase"], chave=chave, uso=uso)
 
     def app_usar(vista, operar, *args):
+        # Uma cena da história pode trazer o próprio "operar" na vista e guardar o uso por conta dela.
+        operar = vista.get("operar", operar)
         uso = deepcopy(vista["uso"])
         if operar(uso, vista["fase"], *args):
             store.rw_app_uso = dict(rw_app_uso, **{vista["chave"]: uso})
