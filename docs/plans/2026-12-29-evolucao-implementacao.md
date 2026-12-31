@@ -414,7 +414,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 3G | na main em `94c635af` | `e59e6fe6`, `25de9067`, `a5e9c6d6` | lint e 15 suítes na junção (`provas/3g/junta`), 0 falhas | traduzir; conferir na web |
 | 3H | em andamento, [jogo](../evolucao-2026-12-28/achados/implementacao/pedidos/3h.md) e [arte](../evolucao-2026-12-28/achados/implementacao/pedidos/3h-arte.md) | | | J17; Opus faz o jogo e a história, Astra faz a arte, um revisa o outro; imagens ao dono antes de entrar |
 | J18 | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/j18.md) | | | jogo da rede no centro da tela; Opus faz, Astra revisa |
-| J19 arte | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-arte.md) | | | Astra faz, Opus revisa; escolhidos em 31/12: Nina 3 (folhagem e pantacourt, sem material de costura) e Trilhos 1 (trilho na diagonal) |
+| J19 arte | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-arte.md) | | | Astra faz, Opus revisa; escolhidos pelo dono em 31/12: Nina 3 (folhagem e pantacourt azul, sem material de costura) e Trilhos 2 (polo verde-escura, filetes de ouro, short branco) |
 | J19 história | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-historia.md) | | | Opus faz, Astra revisa falas e código |
 | J19 Saúde e Rafael | pedido escrito, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-saude.md) | | | espera: 3B e 2C juntas |
 | Encaixe 2 | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/encaixe-2.md) | | | corpos cortados em Só o texto; Astra faz, Opus revisa |
