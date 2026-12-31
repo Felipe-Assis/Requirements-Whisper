@@ -9,9 +9,15 @@ init python:
     LADEIRA_PESSOAS = ("moto", "tranca", "birosca", "domino", "subida", "pipa")
     LADEIRA_PLANOS = ("ladeira_b2", "ladeira_janela", "ladeira_balcao")
 
-    def ladeira_quadro(noite=False, ocultar=(), topo=0):
+    def ladeira_luz(passeio=False):
+        """Guarde o sufixo uma vez ao entrar, para os cortes da visita terem a mesma luz."""
+        if passeio and time_period() == "noite":
+            return "_noite"
+        return "_dourada" if sol_baixo() else ""
+
+    def ladeira_quadro(noite=False, ocultar=(), topo=0, dourada=False):
         """Recorte 16:9. topo vai de 0 (pipa ? vista) a 160 (mais ch?o), em px da arte."""
-        luz = "_noite" if noite else ""
+        luz = "_noite" if noite else ("_dourada" if dourada else "")
         pessoas = ("birosca", "domino") if noite else LADEIRA_PESSOAS
         camadas = []
         # S? os planos distantes recuam. Os p?s, balc?o, sombra e piso andam juntos.
@@ -30,20 +36,21 @@ init python:
         return Fixed(*camadas)
 
     renpy.image("bg ladeira_b2", ladeira_quadro())
+    renpy.image("bg ladeira_b2_dourada", ladeira_quadro(dourada=True))
     renpy.image("bg ladeira_b2_noite", ladeira_quadro(noite=True))
 
     for _ladeira_nome in ("ladeira_janela", "ladeira_balcao"):
-        for _ladeira_luz in ("", "_noite"):
+        for _ladeira_luz in ("", "_dourada", "_noite"):
             renpy.image("bg " + _ladeira_nome + _ladeira_luz,
                 "images/planos_g2/%s_fundo%s.webp" % (_ladeira_nome, _ladeira_luz))
 
 init 2 python:
-    for _ladeira_luz in ("", "_noite"):
+    for _ladeira_luz in ("", "_dourada", "_noite"):
         CENARIO_PLANOS["ladeira_b2" + _ladeira_luz] = {"piso": (415, 1460), "pos": {}}
 
 init 21 python:
     for _ladeira_nome in LADEIRA_PLANOS:
-        for _ladeira_luz in ("", "_noite"):
+        for _ladeira_luz in ("", "_dourada", "_noite"):
             RW_AUDIO["bindings"].setdefault("bg " + _ladeira_nome + _ladeira_luz,
                 RW_AUDIO["bindings"].get("bg favor_pontes_entrada" + _ladeira_luz)
                 or RW_AUDIO["bindings"]["bg favor_pontes_entrada"])

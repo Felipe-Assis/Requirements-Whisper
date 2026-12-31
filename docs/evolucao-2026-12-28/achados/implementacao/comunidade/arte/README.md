@@ -30,3 +30,7 @@ Os quatro planos pr?ximos foram recortados para 1920 ? 1080, com a janela centra
 ## Samuel
 
 O [estudo C](../estudos/samuel-c.png) fornece a pose com a tampinha. Os p?s das [poses](../../../../../../game/images/characters/samuel/) terminam na mesma linha de Yasmin. O desenho agachado tem 873 px de altura. O retrato usa o recorte (222, 0, 833, 505) da pose com a tampinha.
+
+## Sol baixo
+
+O sufixo de `ladeira_luz()` vale para todos os cortes da mesma visita. Use `ladeira_luz(passeio=True)` nos passeios. A ilumina??o dourada acompanha `sol_baixo()`, das 17h30 at? antes das 19h. Para obter `staging/vazio.png` na gera??o, monte os cinco planos fixos da tarde sem moradores. A luz no largo passa por cima das casas e as sombras se alongam em dire??o ? c?mera.

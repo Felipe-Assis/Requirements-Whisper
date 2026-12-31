@@ -184,5 +184,29 @@
       "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
     ],
     "espacial": false
+  },
+  {
+    "id": "poente",
+    "prompt": "Use case: lighting-weather. Edite somente a hora e o efeito de luz nesta pintura da Rua da Ladeira, sem deslocar A MENOR COISA na imagem. Contraluz dourado de ver?o ?s 18h15. A luz rasante vem do FUNDO por cima dos telhados e do morro, de frente para a c?mera. Arestas e beiradas de cima cor de mel, sombra fria violeta azulada cobrindo as fachadas, sombras compridas projetadas em dire??o ? c?mera PARA BAIXO at? a borda inferior da imagem. Ligeiro reflexo ?mbar nas superf?cies lisas. Intensidade e cor de fim de tarde, bem diferentes da tarde clara. Sem disco do sol, sem brilho de lente, sem filtro laranja por cima. Cor local preservada. Tra?o fino e limpo do original de visual novel. N?o altere nem invente objetos ou pessoas, respeite rigorosamente TODOS os pixels da geometria da refer?ncia. C?u em degrad? azul suave para p?ssego com uma borda luminosa dourada no topo dos morros. Mesmo largo vazio e formato original 1536?1024.",
+    "refs": [
+      "staging/vazio.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "janela_poente",
+    "prompt": "Use case: lighting-weather. Edite somente a hora e o efeito de luz nesta pintura da Rua da Ladeira, sem deslocar A MENOR COISA na imagem. Contraluz dourado de ver?o ?s 18h15. A luz rasante vem do FUNDO por cima dos telhados e do morro, de frente para a c?mera. Arestas e beiradas de cima cor de mel, sombra fria violeta azulada cobrindo as fachadas, sombras compridas projetadas em dire??o ? c?mera PARA BAIXO at? a borda inferior da imagem. Ligeiro reflexo ?mbar nas superf?cies lisas. Intensidade e cor de fim de tarde, bem diferentes da tarde clara. Sem disco do sol, sem brilho de lente, sem filtro laranja por cima. Cor local preservada. Tra?o fino e limpo do original de visual novel. N?o altere nem invente objetos ou pessoas, respeite rigorosamente TODOS os pixels da geometria da refer?ncia. Mesma composi??o e propor??o 16:9 da refer?ncia, detalhe por detalhe, sem ningu?m. Sombras de folhas ao longo da parede.",
+    "refs": [
+      "game/images/planos_g2/ladeira_janela_fundo.webp"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "balcao_poente",
+    "prompt": "Use case: lighting-weather. Edite somente a hora e o efeito de luz nesta pintura da Rua da Ladeira, sem deslocar A MENOR COISA na imagem. Contraluz dourado de ver?o ?s 18h15. A luz rasante vem do FUNDO por cima dos telhados e do morro, de frente para a c?mera. Arestas e beiradas de cima cor de mel, sombra fria violeta azulada cobrindo as fachadas, sombras compridas projetadas em dire??o ? c?mera PARA BAIXO at? a borda inferior da imagem. Ligeiro reflexo ?mbar nas superf?cies lisas. Intensidade e cor de fim de tarde, bem diferentes da tarde clara. Sem disco do sol, sem brilho de lente, sem filtro laranja por cima. Cor local preservada. Tra?o fino e limpo do original de visual novel. N?o altere nem invente objetos ou pessoas, respeite rigorosamente TODOS os pixels da geometria da refer?ncia. Mesma composi??o e propor??o 16:9 da refer?ncia, detalhe por detalhe, sem ningu?m. Sombras de folhas ao longo da parede.",
+    "refs": [
+      "game/images/planos_g2/ladeira_balcao_fundo.webp"
+    ],
+    "espacial": false
   }
 ]
