@@ -110,6 +110,7 @@ testsuite evo_camera:
         $ _preferences.text_cps = 0
         run Start()
         pause until screen "say"
+        $ evo_fotos_conhecer()
         run Jump("evo_camera_palco")
         advance until "A luz mudou."
 
@@ -381,7 +382,8 @@ testsuite evo_camera:
         assert eval "joice" in f["corpo"] and not f["rosto"]
         $ fotos_minhas.guardar(f)
         run Function(foto_mostrar, 0, "joice")
-        advance until "Cadê minha cabeça?"
+        advance until screen "choice"
+        assert eval "Cadê a minha cara?" in _history_list[-1].what
         click "Voltar para as fotos"
         pause until "A luz mudou."
 
@@ -400,11 +402,14 @@ testsuite evo_camera:
         $ fotos_minhas.guardar(f)
         run Function(foto_mostrar, 0, ator)
         if eval ator == "st_mobile":
-            advance until "Só veio metade de mim."
+            advance until screen "choice"
+            assert eval "Pô, cadê a minha cara?" in _history_list[-1].what
         elif eval ator == "developer_coding":
-            advance until "Sem a cabeça."
+            advance until screen "choice"
+            assert eval "E a minha cara?" in _history_list[-1].what
         else:
-            advance until "Pra crachá essa não serve"
+            advance until screen "choice"
+            assert eval "Pra crachá essa não serve" in _history_list[-1].what
         pause 0.2
         $ evo_camera_cap(ator + "-" + filtro)
         if eval ator == "st_mobile":
@@ -562,7 +567,8 @@ testsuite evo_camera:
         $ evo_camera_cap("7-fotos")
         click id "foto_0"
         click "Mostrar a Joice"
-        advance until "Eu tava rindo"
+        advance until screen "choice"
+        assert eval "Gostei dessa" in _history_list[-1].what
         pause 0.2
         $ evo_camera_cap("5-mostrar")
         advance until screen "choice"

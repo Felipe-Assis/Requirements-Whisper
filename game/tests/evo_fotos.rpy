@@ -33,6 +33,27 @@ init python:
         visor["zoom_f"], visor["px"], visor["py"] = zoom, x, y
         renpy.restart_interaction()
 
+    def evo_fotos_conhecer(casa=True):
+        """Todo mundo já se apresentou. Com casa, Joice e o colega também já se viram na cozinha."""
+        store.joice_conhecida = True
+        for cid in AMIGOS_DATA:
+            setattr(store, "contato_" + cid, True)
+        if casa:
+            favor_escolher("conta_sopa", "joice_retorno", True)
+
+    def evo_fotos_foto(quadro=(0, 0, 1280, 720), filtro="normal", **dados):
+        """Uma foto de verdade da cena, com o que a câmera reconhece nela."""
+        foto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), quadro, False, filtro, foto_rostos())
+        assert fotos_minhas.guardar(dict(foto, **dados))
+        return fotos_minhas.fotos[-1]
+
+    def evo_fotos_enviadas(pessoa):
+        return [m["texto"] for m in conversa_mensagens(pessoa) if m["foto"] and m["autor"] == "user"]
+
+    def evo_fotos_fala_na_tela():
+        tela = renpy.get_screen("say")
+        return bool(tela) and renpy.filter_text_tags(evo_fotos_falou(), allow=()) in tela._tts_all(False)
+
     evo_fotos_ditas = {}
 
 label evo_fotos_palco:
@@ -51,7 +72,8 @@ label evo_fotos_favor:
     $ favor_iniciar("foto_joice")
     $ favor_escolher("foto_joice", "local", evo_fotos_local)
     $ favor_escolher("foto_joice", "duracao", 45)
-    scene expression ("bg favor_orla_tarde" if evo_fotos_local == "orla" else "bg cafe_esquina_chuva")
+    scene
+    $ renpy.show("bg favor_orla_tarde" if evo_fotos_local == "orla" else "bg cafe_esquina_chuva")
     call favor_historia_foto_joice(evo_fotos_etapa) from _evo_fotos_favor
     $ evo_fotos_retorno = _return
     "Fim do favor."
@@ -78,6 +100,7 @@ testsuite evo_fotos:
         run Start()
         pause until screen "say"
         run Hide("quarto_ambiente")
+        $ evo_fotos_conhecer()
         run Jump("evo_fotos_palco")
         advance until "Aqui se tira foto."
 
@@ -116,17 +139,24 @@ testsuite evo_fotos:
         $ fala = evo_fotos_falou()
         assert eval len(renpy.get_screen("choice").scope["items"]) == 2
         assert eval pessoa not in fotos_minhas.fotos[0]["mostrada_a"]
+        # A fala a que as respostas respondem continua na tela.
+        assert eval evo_fotos_fala_na_tela()
         if eval caso == "conhecido" and amigo and pessoa != "joice":
             assert eval AMIGOS_DATA[amigo]["name"] in fala
         # Ninguém repete a frase de outra pessoa.
         assert eval evo_fotos_ditas.setdefault(fala, pessoa) == pessoa
+        # Cada opção recebe a sua resposta.
+        $ evo_fotos_opcao = renpy.get_screen("choice").scope["items"][0].caption
         # A primeira seta entra por "Voltar para as fotos", no alto; a segunda chega às respostas.
         keysym "K_DOWN"
         keysym "K_DOWN"
         assert eval evo_fotos_foco() and "Voltar" not in evo_fotos_foco()
         keysym "K_RETURN"
         pause until eval _last_say_what != fala and not renpy.get_screen("choice")
+        assert not "Voltar para as fotos"
+        $ evo_fotos_resposta = _last_say_what
         advance until screen "foto_detalhes"
+        assert eval evo_fotos_ditas.setdefault((pessoa, evo_fotos_resposta), evo_fotos_opcao) == evo_fotos_opcao
         assert eval fotos_minhas.fotos[0]["mostrada_a"] == (pessoa,)
         assert eval not foto_destinos(fotos_minhas.fotos[0])
         assert eval antes == evo_fotos_amizade()
@@ -146,23 +176,123 @@ testsuite evo_fotos:
         advance until "Aqui se tira foto."
         assert eval not foto_destinos(fotos_minhas.fotos[0])
 
-    testcase voltar_depois_de_mandar:
+    testcase responder_encerra_a_conversa:
         $ evo_fotos_por("joice passeio_neutral", center_zoom)
+        pause 0.1
         $ evo_fotos_guardar(("joice",))
         run Function(foto_mostrar, 0, "joice")
         advance until screen "choice"
         click "Quer que eu te mande?"
         pause until "Quero. E não apaga a sua."
-        click "Voltar para as fotos"
-        pause until "Aqui se tira foto."
-        assert eval not fotos_minhas.fotos[0]["mostrada_a"]
+        assert not "Voltar para as fotos"
+        assert eval fotos_minhas.fotos[0]["mostrada_a"] == fotos_minhas.fotos[0]["enviada_a"] == ("joice",)
+        advance until "Aqui se tira foto."
+        assert eval not foto_destinos(fotos_minhas.fotos[0])
+        assert eval len(evo_fotos_enviadas("joice")) == 1
+
+    testcase mandar_de_novo_ou_outra:
+        parameter pessoa = ["joice", "st_mobile"]
+        $ evo_fotos_guardar((pessoa,))
+        run Function(foto_enviar, 0, pessoa)
+        run Function(foto_enviar, 0, pessoa)
+        assert eval len(evo_fotos_enviadas(pessoa)) == 1
+        # A mesma imagem com outra legenda ou outro filtro é outra foto.
+        $ fotos_minhas.alterar(0, legenda="O morro torto")
+        run Function(foto_enviar, 0, pessoa)
+        $ fotos_minhas.alterar(0, filtro="pb")
+        run Function(foto_enviar, 0, pessoa)
+        run Function(foto_enviar, 0, pessoa)
+        assert eval len(evo_fotos_enviadas(pessoa)) == 3
+        # Quem recebe a repetida percebe.
+        $ evo_fotos_por(pessoa + (" passeio_neutral" if pessoa == "joice" else " neutral"), center_zoom)
+        pause 0.1
+        run Function(foto_mostrar, 0, pessoa)
+        advance until screen "choice"
+        if eval pessoa == "joice":
+            click "Quer que eu te mande?"
+            pause until "Essa você já me mandou"
+        else:
+            click "Mandar para ele"
+            pause until "Essa já tá aqui!"
+        assert eval len(evo_fotos_enviadas(pessoa)) == 3
+
+    testcase privada_so_vai_para_ela:
+        $ evo_fotos_guardar(("joice",), so_com="joice")
+        run Function(foto_enviar, 0, "st_mobile")
+        assert eval not evo_fotos_enviadas("st_mobile") and not fotos_minhas.fotos[0]["enviada_a"]
+        run Function(foto_enviar, 0, "joice")
+        assert eval len(evo_fotos_enviadas("joice")) == 1
+
+    testcase gesto_de_verdade:
+        parameter (imagem, gesto) = [("st_mobile serious", None), ("st_mobile neutral", "acenando"),
+            ("joice passeio_thinking", None), ("joice passeio_neutral", None), ("joice passeio_positive", "rindo"),
+            ("joice campus_laugh", "rindo")]
+        # Davi de mãos no bolso é o de st_13_arquitetura; Joice pensativa é a do retrato em silêncio.
+        $ evo_fotos_por(imagem, center_zoom)
+        pause 0.2
+        $ evo_fotos_foto()
+        $ pessoa = imagem.split()[0]
+        assert eval pessoa in fotos_minhas.fotos[0]["rosto"]
+        run Function(foto_mostrar, 0, pessoa)
+        advance until screen "choice"
+        $ evo_camera_cap("gesto-" + imagem.replace(" ", "-"))
+        $ fala = evo_fotos_falou()
+        assert eval ((gesto in fala) if gesto else ("acenando" not in fala and "rindo" not in fala))
+        if eval imagem == "st_mobile serious":
+            assert not "Quer uma sem acenar?"
+
+    testcase primeira_apresentacao:
+        parameter (pessoa, amigo, responde) = [("joice", "npc_roommate", "É o"), ("joice", "npc_roommate", "Ele ri"),
+            ("npc_roommate", "joice", "É a"), ("npc_roommate", "joice", "Uma amiga")]
+        # Joice e o colega de casa ainda não se viram.
+        $ favor_escolher("conta_sopa", "joice_retorno", False)
+        $ evo_fotos_por(evo_fotos_pose(amigo), center_zoom)
+        pause 0.2
+        $ evo_fotos_foto()
+        $ renpy.hide(amigo)
+        $ evo_fotos_por(evo_fotos_pose(pessoa), center_zoom)
+        pause 0.2
+        run Function(foto_mostrar, 0, pessoa)
+        advance until screen "choice"
+        $ evo_camera_cap("apresentacao-" + pessoa + "-" + responde.replace(" ", "-"))
+        assert eval AMIGOS_DATA[amigo]["name"] not in evo_fotos_falou() and "quem é" in evo_fotos_falou().lower()
+        click expression responde
+        advance until "Aqui se tira foto."
+        assert eval fotos_minhas.fotos[0]["mostrada_a"] == (pessoa,)
+
+    testcase desconhecida_nao_recebe_foto:
+        $ joice_conhecida = False
+        $ contato_joice = False
+        $ evo_fotos_por("joice passeio_neutral", center_zoom)
+        pause 0.1
+        $ evo_fotos_guardar()
+        assert eval not foto_destinos(fotos_minhas.fotos[0])
+
+    testcase nome_escolhido_por_quem_joga:
+        # O nome do colega vira escolha: a fala lê a variável na hora.
+        $ NOME_NPC_ROOMMATE = "Fael"
+        $ favor_escolher("conta_sopa", "joice_retorno", False)
+        $ evo_fotos_por("joice passeio_neutral", center_zoom)
+        pause 0.1
+        $ evo_fotos_guardar(("npc_roommate",))
         run Function(foto_mostrar, 0, "joice")
         advance until screen "choice"
-        click "Quer que eu te mande?"
-        advance until "Aqui se tira foto."
-        # A mesma foto não chega duas vezes ao Papo.
-        assert eval [m["autor"] for m in conversa_mensagens("joice") if m["foto"]] == ["user"]
-        assert eval fotos_minhas.fotos[0]["mostrada_a"] == fotos_minhas.fotos[0]["enviada_a"] == ("joice",)
+        assert "É o Fael, mora comigo"
+        click "Voltar para as fotos"
+        pause until "Aqui se tira foto."
+        # Quem já conhece fala o nome escolhido, que também está no botão e na descrição.
+        $ favor_escolher("conta_sopa", "joice_retorno", True)
+        run Function(foto_mostrar, 0, "joice")
+        advance until screen "choice"
+        assert eval "Olha o Fael!" in evo_fotos_falou()
+        click "Voltar para as fotos"
+        pause until "Aqui se tira foto."
+        assert eval foto_descricao(fotos_minhas.fotos[0]).endswith("Fael")
+        $ renpy.hide("joice")
+        $ evo_fotos_por("npc_roommate neutral", center_zoom)
+        pause 0.1
+        run Show("foto_detalhes", indice=0)
+        pause until "Mostrar a Fael"
 
     testcase so_o_texto_e_teclado:
         parameter maior = [False, True]
@@ -190,7 +320,8 @@ testsuite evo_fotos:
         keysym "K_RETURN"
         pause until "Você mostra a foto"
         keysym "K_RETURN"
-        pause until "Me conta em uma frase"
+        advance until screen "choice"
+        assert eval "Ficou sem legenda" in evo_fotos_falou() and evo_fotos_fala_na_tela()
         pause 0.2
         $ evo_camera_cap("so-o-texto-" + str(maior))
         advance until screen "choice"
@@ -218,7 +349,7 @@ testsuite evo_fotos:
         $ chosen_job = "corporativo"
         run Function(foto_mostrar, 0, "co_legado")
         advance until screen "choice"
-        click "A data vai junto"
+        click "O celular anota sozinho"
         advance until "Aqui se tira foto."
         assert eval fotos_minhas.fotos[0]["mostrada_a"] == ("co_legado",)
         run Rollback()
@@ -241,7 +372,7 @@ testsuite evo_fotos:
             for i, pessoa in enumerate(DEVELOPERS):
                 evo_fotos_por(evo_fotos_pose(pessoa), g1_pe(180 + i*220, .5))
         pause 0.2
-        $ evo_fotos_guardar(legenda="Pra lembrar de hoje")
+        $ evo_fotos_guardar(legenda="Almoço da equipe na copa, antes da chuva")
         pause 0.2
         assert eval len(foto_rostos()) == 8
         run Show("foto_detalhes", indice=0)
@@ -254,6 +385,11 @@ testsuite evo_fotos:
             for p in DEVELOPERS:
                 f = find_focus("Mostrar a " + AMIGOS_DATA[p]["name"], False)
                 assert f and f.x >= 0 and f.y >= 0 and f.x + f.w <= 1920 and f.y + f.h <= 1080, (p, f and (f.x, f.y, f.w, f.h))
+        run Function(foto_mostrar, 0, "developer_quality")
+        advance until screen "choice"
+        assert eval evo_fotos_fala_na_tela()
+        pause 0.2
+        $ evo_camera_cap("oito-mostrar-" + str(maior))
 
     testcase sem_foto_nenhuma:
         $ renpy.show("developer_requirements neutral", at_list=[center_zoom])
@@ -275,14 +411,15 @@ testsuite evo_fotos:
         $ evo_fotos_por("npc_roommate " + pose, g1_pe(960, .62))
         pause 0.2
         $ foto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), (0, 0, 1280, 720), False, "normal", foto_rostos())
-        assert eval foto["detalhe"] == ("pijama" if pose not in ("retorno", "jantar") else None)
+        assert eval foto["detalhe"] == (("pijama",) if pose not in ("retorno", "jantar") else ())
         # Só o rosto no quadro: ninguém fala de uma calça que a foto não mostra.
         $ perto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), foto_quadro(3., False, .5, 0), False, "normal", foto_rostos())
-        assert eval perto["detalhe"] is None
+        assert eval not perto["detalhe"]
         if eval pose in ("neutral", "mesa"):
             $ fotos_minhas.guardar(foto)
             run Function(foto_mostrar, 0, "npc_roommate")
-            advance until "De pijama?"
+            advance until screen "choice"
+            assert eval "De pijama?" in evo_fotos_falou()
             $ evo_camera_cap("pijama-" + pose)
 
     testcase muro_da_orla:
@@ -292,16 +429,18 @@ testsuite evo_fotos:
         pause 0.2
         $ foto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), (0, 0, 1280, 720), False, "pb", foto_rostos())
         assert eval "joice" in foto["rosto"]
-        assert eval foto["detalhe"] == ("muro" if roupa == "passeio_positive" else None)
+        assert eval ("muro" in foto["detalhe"]) == (roupa == "passeio_positive")
         $ perto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), foto_quadro(3., False, .6, .2), False, "pb", foto_rostos())
-        assert eval perto["detalhe"] is None
+        assert eval "muro" not in perto["detalhe"]
         $ fotos_minhas.guardar(foto)
         run Function(foto_mostrar, 0, "joice")
         if eval roupa == "passeio_positive":
-            advance until "olha a sombra no muro"
+            advance until screen "choice"
+            assert eval "Olha a mureta ali atrás" in evo_fotos_falou()
             $ evo_camera_cap("muro")
         else:
-            advance until "Olha como a luz bate no cabelo."
+            advance until screen "choice"
+            assert eval "Aí eu paro de brigar com a cor" in evo_fotos_falou()
 
     # ---------------- Uma foto só minha ----------------
 
@@ -314,9 +453,12 @@ testsuite evo_fotos:
         $ evo_fotos_local = local
         run Jump("evo_fotos_favor")
         advance until screen "choice"
+        # Aceito o convite, só vale a câmera que a história abre.
+        assert eval foto_bloqueio() == "retrato"
         click expression momento
         advance until screen "choice"
         assert "Com calma. Deixa eu enquadrar"
+        assert eval foto_bloqueio() == "retrato"
         $ evo_camera_cap("favor-%s-%s-%s-1-convite" % (local, momento[:5], modo))
         click "Com calma. Deixa eu enquadrar"
         advance until screen "foto_visor"
@@ -329,7 +471,9 @@ testsuite evo_fotos:
         keysym "K_RETURN"
         pause until screen "foto_na_mao"
         assert eval foto_joice_tirada and not fotos_minhas.fotos
+        assert eval foto_joice_tirada["lugar"] == {"orla": "Orla", "cafe": "Café"}[local]
         advance until screen "choice"
+        assert eval evo_fotos_fala_na_tela()
         pause 0.3
         $ evo_camera_cap("favor-%s-%s-%s-3-juntos" % (local, momento[:5], modo))
         $ primeira = foto_joice_tirada["img"]
@@ -349,8 +493,10 @@ testsuite evo_fotos:
         click "Essa fica?"
         advance until screen "choice"
         assert eval favor_historia_valor("foto_joice", "versao") == ("riso" if momento.startswith("Pedir") else "tranquila")
-        click "Entregar e guardar a cópia"
+        click "Vou guardar uma só pra mim"
+        pause until "Só entre a gente, hein?"
         advance until "Fim do favor."
+        assert eval foto_restricao is None and not foto_bloqueio()
         assert eval evo_fotos_retorno is True and not renpy.get_screen("foto_na_mao")
         assert eval favor_historia_valor("foto_joice", "copia") is True
         assert eval len(fotos_minhas.fotos) == 1 and fotos_minhas.fotos[0]["img"] == foto_joice_tirada["img"]
@@ -367,6 +513,8 @@ testsuite evo_fotos:
         click "Aceitar a moldura"
         advance until "Fim do favor."
         assert eval renpy.get_screen("foto_na_mao") is None
+        # Depois do último uso, só a cópia do álbum continua no save.
+        assert eval foto_joice_tirada is None and len(fotos_minhas.fotos) == 1
 
     testcase favor_sem_a_camera:
         parameter caminho = ["susto", "desistir", "sem_celular"]
@@ -388,7 +536,7 @@ testsuite evo_fotos:
         click id "favor_opcao_0"
         click "Confirmar escolha"
         advance until screen "choice"
-        click "Entregar e guardar a cópia"
+        click "Vou guardar uma só pra mim"
         advance until "Fim do favor."
         assert eval evo_fotos_retorno is True and not fotos_minhas.fotos
         assert eval favor_historia_valor("foto_joice", "copia") is True
@@ -410,14 +558,16 @@ testsuite evo_fotos:
         $ evo_fotos_mirar(3., 0., 0.)
         pause 0.2
         keysym "K_RETURN"
-        pause until "cadê a minha cara?"
+        pause until screen "choice"
+        assert eval "cadê a minha cara?" in evo_fotos_falou() and evo_fotos_fala_na_tela()
         advance until screen "choice"
         click "Vou tirar outra"
         advance until screen "foto_visor"
         $ evo_fotos_mirar(3., .5, 1.)
         pause 0.2
         keysym "K_RETURN"
-        pause until "cadê a minha cara?"
+        pause until screen "choice"
+        assert eval "cadê a minha cara?" in evo_fotos_falou() and evo_fotos_fala_na_tela()
         $ evo_camera_cap("favor-sem-o-rosto")
         advance until screen "choice"
         click "Melhor ir no susto"
@@ -442,10 +592,10 @@ testsuite evo_fotos:
         run FileLoad("evo_fotos_favor", confirm=False, slot=True)
         pause until screen "choice"
         assert screen "foto_na_mao"
-        assert eval foto_joice_tirada["img"] == renpy._fotos2_img
+        assert eval foto_joice_tirada["img"] == renpy._fotos2_img and evo_fotos_fala_na_tela()
         click "Essa fica?"
         advance until screen "choice"
-        click "Entregar e guardar a cópia"
+        click "Vou guardar uma só pra mim"
         pause until not screen "choice"
         assert eval len(fotos_minhas.fotos) == 1
         # Voltar e responder outra coisa: a cópia que ela não deixou sai do álbum.
@@ -456,7 +606,7 @@ testsuite evo_fotos:
         assert eval not fotos_minhas.fotos and foto_joice_tirada
         run Rollback()
         pause until screen "choice"
-        click "Entregar e guardar a cópia"
+        click "Vou guardar uma só pra mim"
         pause until not screen "choice"
         assert eval len(fotos_minhas.fotos) == 1
 
@@ -472,17 +622,52 @@ testsuite evo_fotos:
         advance until screen "choice"
         click "Essa fica?"
         advance until screen "choice"
-        click "Entregar e guardar a cópia"
+        click "Vou guardar uma só pra mim"
         pause until screen "foto_album"
         $ evo_camera_cap("favor-album-cheio")
         keysym "K_ESCAPE"
         # Quem não quer tirar nenhuma volta para a mesma pergunta.
-        pause until screen "choice"
+        advance until screen "choice"
         assert eval len(fotos_minhas.fotos) == FOTO_LIMITE and not any(f.get("so_com") for f in fotos_minhas.fotos)
-        click "Entregar e guardar a cópia"
+        click "Vou guardar uma só pra mim"
         pause until screen "foto_album"
         click id "foto_trocar_0"
         click "Substituir"
         pause until not screen "foto_album"
         advance until "Fim do favor."
         assert eval len(fotos_minhas.fotos) == FOTO_LIMITE and fotos_minhas.fotos[-1]["so_com"] == "joice"
+        # Voltar para antes da escolha devolve a foto que tinha saído. Só some o que quem joga escolheu tirar.
+        $ renpy._fotos2_saiu = fotos_minhas.saiu[1]["img"]
+        run Rollback()
+        pause until eval not any(f.get("so_com") for f in fotos_minhas.fotos)
+        assert eval len(fotos_minhas.fotos) == FOTO_LIMITE and fotos_minhas.fotos[0]["img"] == renpy._fotos2_saiu
+
+    testcase favor_guardar_voltar_e_recusar:
+        # Guardou, voltou até o convite e recusou: a cópia não pode ficar.
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Pedir que conte"
+        advance until screen "choice"
+        click "Com calma."
+        advance until screen "foto_visor"
+        keysym "K_RETURN"
+        advance until screen "choice"
+        click "Essa fica?"
+        advance until screen "choice"
+        click "Vou guardar uma só pra mim"
+        pause until "Só entre a gente, hein?"
+        assert eval len(fotos_minhas.fotos) == 1
+        run Function(renpy.rollback, checkpoints=8)
+        pause until eval not fotos_minhas.fotos
+        assert eval not favor_historia_valor("foto_joice", "copia")
+
+    testcase favor_foto_comum_continua_no_album:
+        # Uma foto comum da Joice não é a cópia privada e não sai.
+        $ evo_fotos_guardar(("joice",))
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Pedir que conte"
+        advance until screen "choice"
+        click "No susto."
+        advance until screen "favor_folha"
+        assert eval len(fotos_minhas.fotos) == 1

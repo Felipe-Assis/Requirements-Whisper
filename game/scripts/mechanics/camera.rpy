@@ -302,8 +302,13 @@ screen foto_legenda(foto):
     else:
         key ["K_RETURN", "K_KP_ENTER"] action Return(legenda)
 
+# No alto à esquerda, longe da foto e de quem fala.
+define FOTO_COLUNA = (420, 680)
+
 screen foto_na_mao(foto, voltar=True):
     zorder 5
+    $ tam = 25 if texto_maior_ativo() else 21
+    $ largura = 236 if foto["vertical"] else 416
     if voltar:
         textbutton _("Voltar para as fotos"):
             style "foto_button"
@@ -314,7 +319,13 @@ screen foto_na_mao(foto, voltar=True):
         xcenter 1600 ypos 74
         at Transform(rotate=3, rotate_pad=False)
         padding (14,14) background Solid("#fffaf1")
-        add foto_imagem(foto, 297 if foto["vertical"] else 416, 528 if foto["vertical"] else 234)
+        vbox:
+            spacing 6
+            add foto_imagem(foto, largura, 420 if foto["vertical"] else 234)
+            # A pessoa lê aqui a legenda, o lugar e a hora que comenta.
+            if foto["legenda"]:
+                text chat_texto_literal(foto["legenda"]) substitute False color "#202a37" size tam bold True xmaximum largura
+            text (foto["lugar"] + " · " + foto["data"] + " · " + foto["hora"]) substitute False color "#49474a" size (tam-2) xmaximum largura
 
 screen foto_limite(motivo):
     modal True
@@ -501,7 +512,7 @@ screen foto_detalhes(indice):
                     vpgrid:
                         cols 2 spacing 12 allow_underfull True
                         for tag in destinos:
-                            textbutton (__("Mostrar a %s") % __(AMIGOS_DATA[tag]["name"])) xsize 370 text_size tam action Function(foto_mostrar, indice, tag)
+                            textbutton (__("Mostrar a %s") % foto_nome(tag)) xsize 370 text_size tam action Function(foto_mostrar, indice, tag)
                 textbutton _("Papel de parede") action Function(foto_usar_papel, indice) text_size tam selected (fotos_minhas.papel == indice and rw_papel_parede == "foto_camera")
                 hbox:
                     spacing 18
