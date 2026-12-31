@@ -154,11 +154,28 @@ testsuite evo_voltas:
             $ rw_ld.estado.para = "chao"
             $ rw_ld.estado.ativo = True
             pause until eval not rw_ld.estado.ativo and renpy.get_screen("ladeira_chao") and renpy.get_screen("ladeira_chao").scope["tipo"] == "conta"
+            if eval rw_robo.PASTA:
+                screenshot rw_robo.foto("conta_maior" if a else "conta")
             if eval a:
                 click id "ld_bolas"
             else:
                 click id "ld_tampas"
             pause until eval renpy.get_screen("ladeira_chao") and renpy.get_screen("ladeira_chao").scope["tipo"] == "pulo"
+        if eval volta in (2, 3) and a == b:
+            if eval volta == 2:
+                if eval a:
+                    click id "ld_inteira"
+                else:
+                    click id "ld_toca"
+            else:
+                if eval a:
+                    click id "ld_dupla"
+                else:
+                    click id "ld_recuo"
+            $ rw_ld.estado.ativo = True
+            pause until eval not rw_ld.estado.ativo and renpy.get_screen("ladeira_chao") and renpy.get_screen("ladeira_chao").scope["tipo"] in ("placar", "pombo") timeout 30
+            if eval rw_robo.PASTA:
+                screenshot rw_robo.foto(("placar" if volta == 2 else "pombo") + ("_maior" if a else ""))
         $ rw_ld.estado.para = None
         $ rw_ld.estado.ativo = True
         pause until eval rw_ld_fim timeout 60

@@ -92,7 +92,7 @@ screen ladeira_chao(tipo, escolha=None, passo=0):
         padding (40, 34)
         vbox:
             xsize 630
-            spacing 24
+            spacing (18 if texto_maior_ativo() else 24)
             hbox:
                 spacing 10
                 for pessoa in ("yasmin", "samuel", "aline"):
