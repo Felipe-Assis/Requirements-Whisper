@@ -11,7 +11,7 @@ init python:
     # Registro: contato que ensinou, a fala e a frase do registro em destaque (posição, desde 0).
     # Toda fala é ouvida antes do registro, qualquer que seja a escolha (suíte evo_notebook_rotas).
     CADERNO_FONTES = {
-        "saude_reg_ciclo": ("developer_ai", _("É por ele que eu sei em que hora dá pra testar uma ideia nova sem atrasar o resto."), 0),
+        "saude_reg_ciclo": ("developer_quality", _("E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?"), 0),
         "saude_reg_entrevista": ("doutora_2", _("Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!"), 1),
         "saude_reg_classificacao": ("developer_quality", _("Não funcional é como ele se comporta: se é rápido, se é seguro, se é fácil de usar."), 1),
         "saude_reg_casos_uso": ("developer_requirements", _("Às vezes a gente escreve pensando num caminho só e nem percebe."), 1),

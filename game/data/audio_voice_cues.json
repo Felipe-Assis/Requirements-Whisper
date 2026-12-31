@@ -207,7 +207,7 @@
     "text": "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?",
     "reaction": "concordancia",
     "reason": "Confirma a explicação da colega sobre as fases e a relação com a qualidade.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:59"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:58"
   },
   {
     "character": "developer_coding",
