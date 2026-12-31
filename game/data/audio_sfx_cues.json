@@ -91,15 +91,6 @@
   },
   {
     "character": null,
-    "actor": "st_estudante",
-    "text": "Você confessa que derivada nunca entrou direito na sua cabeça. Ela fecha a apostila.",
-    "sfx": "document_close",
-    "volume": 0.28,
-    "reason": "Bia fecha a apostila para explicar a dúvida do jogador.",
-    "source": "game/story/intermissoes/startup/s03.rpy:121"
-  },
-  {
-    "character": null,
     "actor": "atendente_cafe",
     "text": "Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.",
     "sfx": "cup_place",

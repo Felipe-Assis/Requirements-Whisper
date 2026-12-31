@@ -22,16 +22,22 @@ label im_startup_s7_conversar_st_techlead:
     show st_techlead neutral at planos_posicao(center_zoom)
     with dissolve
     st_techlead "Senta. Arroz, feijão e um gráfico, o almoço dos campeões."
-    st_techlead "Esse gráfico me lembra uma sexta de 2009. Hoje eu te conto a história inteira."
+    st_techlead "Esse gráfico me lembra uma sexta de 2009."
     show st_techlead thinking
-    st_techlead "Sexta-feira, seis da tarde. A gente publicou tudo junto: banco de dados novo, tela nova e cobrança nova. Era pra comemorar."
+    st_techlead "Sexta-feira, seis da tarde. A gente publicou tudo junto: banco de dados novo, tela nova e cobrança nova. "
     st_techlead "Às sete, caiu. A cobrança passou duas vezes pra metade dos clientes, e ninguém sabia qual das três mudanças era a culpada."
     st_techlead "Onze da noite e eu ainda tava lá, sozinho, desfazendo uma coisa de cada vez. O resto da equipe tava num aniversário."
-    "{i}Você pergunta o que ficou daquela noite.{/i}"
     show st_techlead neutral
     $ cam25_foco(0.50, 0.34, 1.10, t=2.2)
-    st_techlead "Saí de lá com três regras. As duas primeiras: não publicar na sexta e não publicar tudo junto."
-    st_techlead "Veja bem: é como estrear três pratos no dia da festa. Se alguém passa mal, você não sabe qual foi."
+    menu (tipo="conversa"):
+        "{i}O garfo dele para no meio do caminho.{/i}"
+        "O que ficou daquela noite?":
+            st_techlead "O gosto da coxinha das três da manhã. E três regras."
+        "Você achou a culpada?":
+            st_techlead "A tela nova. A última em que eu fui mexer."
+        "Alguém voltou do aniversário?":
+            st_techlead "No sábado, com um pedaço de bolo. Aceitei."
+    st_techlead "Não publicar na sexta e não publicar tudo junto. Se alguém passa mal, você não sabe qual prato foi."
     st_techlead "E a terceira: depois das nove, ninguém conserta nada. Gente cansada não enxerga erro."
     if energia_cansaco():
         st_techlead "Por isso, come direito hoje e vai cedo pra casa."
@@ -48,7 +54,7 @@ label im_startup_s7_ajudar_st_mobile:
     "{i}Na sala de vidro, Davi tem duas abas abertas: o formulário de segurança de dados do Google e o da Apple. Ao lado, um pacote de biscoito pela metade.{/i}"
     show st_mobile neutral at planos_posicao(center_zoom)
     with dissolve
-    st_mobile "Que bom que você chegou! A loja quer saber tudo que o app coleta. Tudo! E pra quê, e como é que apaga."
+    st_mobile "Que bom que você chegou! A loja quer saber tudo que o app coleta, pra quê e como é que apaga."
     st_mobile "Se a gente responder errado, volta rejeitado. E se responder certo e o app fizer diferente, é pior ainda."
     "{i}Vocês vão campo por campo. E-mail: para entrar na conta. Gastos e categorias: para mostrar o total. Localização e contatos: nada.{/i}"
     show st_mobile thinking
@@ -68,9 +74,15 @@ label im_startup_s7_ajudar_st_mobile:
     "{i}Você abre o link no celular de teste. Carrega. O texto fala dos mesmos 15 dias do formulário.{/i}"
     st_mobile "Então é isso: o link funciona, o formulário bate com o app, e a gente envia hoje. Amanhã, não. Hoje!"
     st_mobile "Só falta o exploratório da Lorena, agora à tarde. Se ela achar alguma coisa, a correção entra antes do envio."
-    "{i}Ele salva o formulário pronto e cola um post-it no monitor: \"enviar hoje\".{/i}"
-    st_mobile "Envia hoje e reza. Brincadeira! Envia hoje e acompanha."
-    st_mobile "Valeu. Se fosse só eu aqui, eu ia marcar \"não coleta nada\" só pra acabar logo. E ia estar mentindo pra loja."
+
+    menu (tipo="conversa"):
+        st_mobile "Se fosse só eu aqui, eu ia marcar \"não coleta nada\" só pra acabar logo."
+        "Não ia, não.":
+            st_mobile "Não ia. Mas eu ia olhar pro botão um tempão."
+        "E a loja ia descobrir?":
+            st_mobile "A Bia ia. É pior."
+        "Todo formulário pede isso da gente.":
+            st_mobile "Né? Por isso que é bom fazer em dupla."
     if energia_cansaco():
         "{i}Você esfrega os olhos. Formulário cansa mais do que parece.{/i}"
         st_mobile "Toma, o último biscoito. Hoje você precisa mais do que eu."
@@ -85,23 +97,27 @@ label im_startup_s7_conversar_st_mobile:
     st_mobile "Fala! Vou ser sincero, eu tô nervoso. É a primeira versão grande que eu mando pra loja aqui na GranaGo."
     st_mobile "Site você conserta, a pessoa dá F5 e pronto. No app, quem instalou fica com o que a gente mandou até a próxima versão passar na revisão."
     "{i}Ele gira o Tijolo na mão, o celular de teste mais antigo da mesa.{/i}"
-    st_mobile "E se a loja rejeitar?"
     show st_mobile neutral
     $ cam25_foco(0.50, 0.34, 1.14, t=1.8, desfoque=3.0)
-    st_mobile "Se a loja rejeitar, quem vai precisar de aprovação sou eu."
-    st_mobile "...Desculpa. Saiu."
-    "{i}Você ri mesmo assim. Ele também, e os ombros dele descem um pouco.{/i}"
-    st_mobile "Fechou. Se rejeitar, a gente lê o motivo, corrige e manda de novo. Eu tô nervoso, mas tem plano."
-    st_mobile "E sábado tem partida online. Se a loja aprovar, eu jogo pra comemorar. Se rejeitar, jogo pra esquecer."
+    menu (tipo="conversa"):
+        st_mobile "E se a loja rejeitar?"
+        "A gente lê o motivo e manda de novo.":
+            st_mobile "É. Eu tô nervoso, mas tem plano."
+        "Aí você vai precisar de aprovação.":
+            st_mobile "Mano... Essa era minha! Eu tava guardando."
+            "{i}Ele ri, e os ombros descem um pouco.{/i}"
+        "Que parte te preocupa?":
+            st_mobile "O link. Eu sonhei com o link."
+    st_mobile "E sábado tem partida online. Pra comemorar ou pra esquecer."
     hide st_mobile
     with dissolve
     $ cam25_sai(1.2)
     return
 
 label im_startup_s7_estudar_sala_vidro:
-    "{i}Na outra ponta da mesa da sala, Davi preenche formulários. Você abre a documentação das duas lojas, lado a lado.{/i}"
+    "{i}Davi preenche formulários na outra ponta. Você abre a documentação das duas lojas.{/i}"
     "{i}No Google, quem envia escolhe a porcentagem: dez, cinquenta, cem. Na Apple, a liberação em fases segue um calendário de sete dias.{/i}"
-    "{i}Nas duas, cada versão passa por revisão antes de chegar a alguém. E uma versão instalada não volta atrás.{/i}"
+    "{i}Nas duas, uma versão instalada não volta atrás.{/i}"
     show st_mobile neutral at planos_posicao(right_zoom)
     with dissolve
     st_mobile "Tá lendo sobre liberação em etapas? Pô, melhor coisa já inventada! Deu problema com dez por cento, você para e respira."
@@ -110,14 +126,19 @@ label im_startup_s7_estudar_sala_vidro:
     hide st_mobile
     with dissolve
     $ cam25_sai(1.2)
-    "{i}Você desenha no caderno três degraus e um interruptor ao lado. Embaixo, escreve: \"enviar com folga\".{/i}"
+    menu (tipo="vida"):
+        "{i}Você desenha no caderno três degraus.{/i}"
+        "Pôr um interruptor ao lado.":
+            "{i}É a flag. Ele fica maior que a escada, e está certo assim.{/i}"
+        "Pôr uma pessoa em cada degrau.":
+            "{i}No primeiro, você escreve \"Bia\". Dá vontade de conferir tudo de novo.{/i}"
     return
 
 
 # ---------------- café ----------------
 
 label im_startup_s7_conversar_st_mentora:
-    "{i}No café da esquina, Tainá tem um pão de queijo esquecido no prato e o notebook aberto no texto da tela de exclusão de conta.{/i}"
+    "{i}No café da esquina, Tainá tem o notebook aberto no texto da tela de exclusão de conta.{/i}"
     show st_mentora thinking at planos_posicao(center_zoom)
     with dissolve
     $ cam25_foco(0.50, 0.34, 1.12, t=0)
@@ -126,11 +147,18 @@ label im_startup_s7_conversar_st_mentora:
     "{i}Você lê: \"A exclusão da conta implica a eliminação irreversível dos dados vinculados, ressalvadas as hipóteses legais de retenção.\" Na palavra \"ressalvadas\", a língua tropeça.{/i}"
     $ cam25_sai(2.6)
     show st_mentora neutral
-    st_mentora "Viu? Você tropeçou. Se tropeça quem tá lendo em voz alta, a Bia também vai tropeçar."
+    st_mentora "Viu? Você tropeçou. A Bia também vai tropeçar."
     st_mentora "Agora lê a minha versão."
     "{i}\"Quando você apaga a conta, a gente apaga seus gastos em até 15 dias. Se você ligou um banco, essa autorização é cancelada junto. Só fica o que a lei manda guardar.\"{/i}"
-    st_mentora "Melhor, né? Frase curta, palavra de todo dia e o prazo com número."
-    st_mentora "Eu passei cinco anos no atendimento do banco. Metade das ligações era gente com medo de um texto que ninguém entendia."
+    menu (tipo="conversa"):
+        st_mentora "Melhor, né?"
+        "Dá pra ler sem respirar fundo.":
+            st_mentora "Frase curta, palavra de todo dia. É só isso."
+        "\"O que a lei manda guardar\" é o quê?":
+            st_mentora "Ó, você achou a que falta. Vou dar um exemplo ali."
+        "A primeira parecia mais séria.":
+            st_mentora "Parecia. Séria é a que a pessoa entende."
+    st_mentora "No banco, metade das ligações era gente com medo de um texto que ninguém entendia."
     if energia_cansaco():
         st_mentora "E me promete uma coisa: hoje você não fica até tarde. Ainda tem a semana que vem inteira."
     hide st_mentora
@@ -166,8 +194,8 @@ label im_startup_s7_observar_bandejao:
     show st_estudante neutral at planos_posicao(right_zoom)
     with dissolve
     st_estudante "Senta aqui, que dá pra ver a fila inteira. É o melhor camarote do campus."
-    "{i}Você observa sem atrapalhar. Quase todo mundo segura o celular enquanto anda com a bandeja.{/i}"
-    "{i}Na saída do caixa, um grupo de cinco paga e, um atrás do outro, lança o almoço no GranaGo. Quarenta pessoas fazem o mesmo nos dez minutos seguintes.{/i}"
+
+    "{i}Na saída do caixa, um grupo de cinco paga e lança o almoço no GranaGo. Quarenta pessoas fazem o mesmo nos dez minutos seguintes.{/i}"
     if st_d17_carga:
         "{i}É o horário que você simulou de manhã. Agora ele tem rosto, bandeja e pressa.{/i}"
     else:
@@ -177,11 +205,16 @@ label im_startup_s7_observar_bandejao:
     st_estudante "E isso é uma quarta qualquer, sem aula. Semana que vem já é o primeiro dia do semestre."
     st_estudante "No primeiro dia a fila dobra, vai até lá fora, no ipê. E todo calouro baixa um app de finanças ali mesmo, porque o veterano mandou."
     "{i}Na mesa ao lado, um rapaz lança o almoço, espera, olha a tela e lança de novo.{/i}"
-    st_estudante "Viu? Ele nem esperou o app responder. Na hora do almoço, ninguém espera dois segundos."
-    "{i}Você anota: o horário, quantas pessoas por minuto e o gesto de tocar de novo quando a tela demora. Sem nomes.{/i}"
+    st_estudante "Viu? Na hora do almoço, ninguém espera dois segundos."
     show st_estudante neutral
-    st_estudante "Se o app aguentar essa fila em dobro, ele aguenta qualquer coisa."
-    "{i}Ela volta para o próprio prato. O feijão já esfriou, e ela nem reclama.{/i}"
+    menu (tipo="conversa"):
+        "{i}Você anota o horário e o gesto de tocar de novo. Sem nomes.{/i}"
+        "Você também não esperava?":
+            st_estudante "Eu? Foi assim que eu ganhei dois almoços!"
+        "E se a fila dobrar?":
+            st_estudante "Se o app aguentar, ele aguenta qualquer coisa."
+        "Seu feijão esfriou.":
+            st_estudante "Esfriou. Pela ciência."
     hide st_estudante
     with dissolve
     $ cam25_sai(1.2)
@@ -197,11 +230,17 @@ label im_startup_s7_conversar_st_qualidade:
     $ cam25_foco(0.50, 0.34, 1.14, t=1.8, desfoque=3.0)
     st_qualidade "Hoje entrou a primeira avaliação de cinco estrelas de uma tester do beta. Escuta: \"Agora eu confio no total.\""
     st_qualidade "Cinco palavras! Ela podia falar do botão, da cor, e foi falar de confiança."
-    "{i}Ela copia a frase no caderno com a letra mais caprichada da página. Na folha anterior, ainda da primeira semana: \"o app me julgou pelo café\".{/i}"
-    st_qualidade "Dá pra contar a história do app só pelas frases. Vai de \"meu total tem personalidade própria\" até \"agora eu confio no total\"."
+    "{i}Ela copia a frase com a letra mais caprichada da página. Na folha anterior, da primeira semana: \"o app me julgou pelo café\".{/i}"
+
     show st_qualidade pesquisa_positive
-    st_qualidade "Essa eu guardei pra reler no dia ruim."
-    st_qualidade "Porque ele vem, viu? Toda versão tem um dia ruim. Oxe, pessimismo nada, é plano de testes!"
+    menu (tipo="conversa"):
+        st_qualidade "Essa eu guardei pra reler no dia ruim."
+        "Que dia ruim?":
+            st_qualidade "O que vem! Toda versão tem um. Oxe, pessimismo nada, é plano de testes!"
+        "Lê de novo.":
+            st_qualidade "\"Agora eu confio no total.\" ...Pronto, borrei a página."
+        "Qual é a sua preferida?":
+            st_qualidade "A do café. Ninguém nunca me fez rir tanto reclamando."
     hide st_qualidade
     with dissolve
     $ cam25_sai(1.2)
@@ -211,7 +250,7 @@ label im_startup_s7_conversar_st_qualidade:
 # ---------------- aceleradora ----------------
 
 label im_startup_s7_ajudar_st_ceo:
-    "{i}No auditório da Aceleradora Maré, o palco está aceso e a plateia, vazia. Na primeira fila, a mentora da aceleradora espera com as pernas cruzadas.{/i}"
+    "{i}No auditório da Aceleradora Maré, o palco está aceso e a plateia, vazia. Na primeira fila, a mentora da aceleradora espera.{/i}"
     show st_ceo neutral at planos_posicao(center_zoom)
     with dissolve
     st_ceo "Chegou! Hoje é o segundo ensaio, só de perguntas e respostas. Nada de slide."
@@ -230,14 +269,20 @@ label im_startup_s7_ajudar_st_ceo:
     st_ceo "Então! Olha, a gente cresceu muito, a festa dos mil foi um marco, o boca a boca nas repúblicas é incrível, e..."
     "{i}Você marca um minuto e vinte. Só no fim vem o número: no beta, 57 por cento voltam a lançar gastos toda semana. Eram 41 antes da correção do lançamento duplicado. Dos que entraram há um mês, nada.{/i}"
     "{i}A mentora agradece e sai para atender o telefone.{/i}"
-    st_ceo "E aí? Fui bem?"
-    "{i}Você aponta a pergunta no caderno. Quantos dos que entraram há um mês ainda usam o app?{/i}"
+
     show st_ceo serious
     $ cam25_foco(0.28, 0.36, 1.09, t=3.0)
-    st_ceo "Putz. Eu comecei pelos cadastros de novo. Ela perguntou de quem fica, e eu respondi de quem chega."
+    menu (tipo="conversa"):
+        "{i}No caderno, a pergunta dela está sublinhada.{/i}"
+        "O número só veio no fim.":
+            st_ceo "Um minuto e vinte? Putz."
+        "Ela perguntou outra coisa.":
+            st_ceo "De quem fica. E eu respondi de quem chega!"
+        "Lê você. Eu anotei tudo.":
+            st_ceo "...Eu falei \"incrível\" quatro vezes?"
     show st_ceo neutral
-    st_ceo "Tá, número primeiro. Da festa eu nem falo. Amanhã eu treino com o cronômetro."
-    st_ceo "Valeu mesmo! Nenhum investidor me diz onde eu enrolo. Você me disse em um minuto!"
+    st_ceo "Tá, número primeiro. Amanhã eu treino com o cronômetro."
+
     if energia_cansaco():
         "{i}Você sente o peso da manhã nos ombros. Vinícius repara.{/i}"
         st_ceo "Vai comer alguma coisa, que o pitch eu ensaio no espelho."
@@ -250,16 +295,23 @@ label im_startup_s7_conversar_st_ceo:
     show st_ceo neutral at planos_posicao(center_zoom)
     with dissolve
     $ cam25_foco(0.50, 0.34, 1.12, t=0)
-    st_ceo "Ei! Pausa no ensaio. Me diz uma coisa: você fica pro demo day, né?"
+    menu (tipo="conversa"):
+        st_ceo "Ei! Pausa no ensaio. Me diz uma coisa: você fica pro demo day, né?"
+        "Claro. Onde eu sento?":
+            st_ceo "Atrás da minha mãe. Ela filma com o braço aberto."
+        "Fico, se você falar o número primeiro.":
+            st_ceo "Golpe baixo! Combinado."
+        "Você quer que eu fique?":
+            st_ceo "Quero. Preciso de um rosto que já me viu errar."
     st_ceo "É quinta que vem, e a gente é o quarto da fila. Já decorei a ordem de todas as startups."
     $ cam25_sai(2.6)
     show st_ceo thinking
     st_ceo "Eu vou levar a minha mãe. Ela pegou dois ônibus pra me ver formar, então essa ela também não perde."
     st_ceo "Ela vai sentar na primeira fila e filmar na vertical. Já aceitei."
-    st_ceo "E ela já avisou o grupo da família inteira. Tem tia que vai assistir pela transmissão e comentar em tempo real!"
+
     show st_ceo neutral
     st_ceo "Quando eu quase larguei a faculdade, foi ela que fez a conta do que faltava no mês. À mão, num caderno."
-    st_ceo "Eu nasci em Campinas. Quando eu volto lá, ela ainda me mostra o caderno onde fazia as contas da minha bolsa."
+    st_ceo "Quando eu volto a Campinas, ela ainda me mostra o caderno."
     st_ceo "No fundo, o GranaGo é aquele caderno. Só que não perde a página!"
     hide st_ceo
     with dissolve

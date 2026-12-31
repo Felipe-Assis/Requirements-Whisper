@@ -172,7 +172,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:64",
+   "source": "game/story/intermissoes/startup/s04.rpy:69",
    "speaker": "st_ceo",
    "character": "st_ceo",
    "emote": "confete",
@@ -482,7 +482,7 @@
    "id": 51
   },
   {
-   "source": "game/story/intermissoes/startup/s01.rpy:103",
+   "source": "game/story/intermissoes/startup/s01.rpy:134",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "nota",
@@ -612,7 +612,7 @@
    "id": 65
   },
   {
-   "source": "game/story/intermissoes/startup/s02.rpy:44",
+   "source": "game/story/intermissoes/startup/s02.rpy:49",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "interrogacao",
@@ -625,12 +625,12 @@
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "gota",
-   "text": "Teve umas três perguntas suas que eu fingi que sabia responder. Aí fui pesquisar, e agora eu sei de verdade.",
+   "text": "Teve umas três que eu fingi que sabia responder.",
    "reason": "Davi admite que fingiu saber as respostas.",
    "id": 67
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:149",
+   "source": "game/story/intermissoes/startup/s04.rpy:171",
    "speaker": "st_estudante",
    "character": "st_estudante",
    "emote": "tensao",
@@ -723,7 +723,7 @@
    "id": 77
   },
   {
-   "source": "game/story/intermissoes/startup/s03.rpy:76",
+   "source": "game/story/intermissoes/startup/s03.rpy:93",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "maos_juntas",
