@@ -36,7 +36,7 @@
  {"id": "im_startup_mentoria_1_37c45692", "quem": "st_qualidade", "trechos": [["shame", "Não tem camisa."]], "telefone": false},
  {"id": "im_startup_mentoria_1_69a225f5", "quem": "st_npc_rayane", "trechos": [["amusement", "Ainda!!"]], "telefone": false},
  {"id": "im_startup_mentoria_3_10040592", "quem": "st_npc_joana", "trechos": [["determination", "Hoje eu mostro como eu uso e vocês só escutam!"], ["amusement", "Aviso logo: eu ouço no dobro da velocidade!"]], "telefone": false},
- {"id": "im_startup_mentoria_3_2ba39f27", "quem": "st_npc_joana", "trechos": [["determination", "E quinto: testa com quem usa!"], ["amusement", "Simulador não pega ônibus lotado!"]], "telefone": false},
+ {"id": "im_startup_mentoria_3_2ba39f27", "quem": "st_npc_joana", "trechos": [["determination", "E quinto: testa com quem usa, no lugar onde a pessoa usa!"], ["amusement", "No simulador ninguém tá em pé num ônibus lotado né?"]], "telefone": false},
  {"id": "im_startup_mentoria_4_0d8f632b", "quem": "st_npc_rayane", "trechos": [["enthusiasm", "Gente! Esse é o Ítalo, meu primo!"], ["affection", "Ele veio do interior pra matrícula de Engenharia e nunca usou app de finanças."]], "telefone": false},
  {"id": "im_startup_mentoria_4_ce21f8c2", "quem": "st_npc_italo", "trechos": [["contentment", "Eu anoto num caderno..."], ["shame", "Quando eu lembro."]], "telefone": false},
  {"id": "im_startup_mentoria_4_10197552", "quem": "st_npc_rayane", "trechos": [["amusement", "Ele quer a camisa!"]], "telefone": false},

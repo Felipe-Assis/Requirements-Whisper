@@ -82,45 +82,6 @@ As falas que a coordenação dirigiu para a cena de prova entraram iguais ao mod
 - Antes: (sem emoção) Subi sem parar até aqui. Agora eu paro o quanto eu quiser.
 - Agora: (orgulho) Subi sem parar até aqui!! / (alívio) Agora eu paro o quanto eu quiser!
 
-## Falas em que a tela esconde a intenção
+## Falas da tela
 
-A do "Égua!", já aprovada, entrou no roteiro. As outras ficaram como estão. A gravação já usa a pontuação da voz, então a troca só muda o que se lê. Quem aceitar deve manter o identificador da fala com `id`.
-
-| Onde, dentro de `game/` | Hoje | Sugestão |
-|---|---|---|
-| `story/rota_startup/st_05_entrevista.rpy:84` | Quando o sinal voltou, o almoço tava lá duas vezes. E o total, com R$ 20 a mais. | Quando o sinal voltou, o almoço tava lá duas vezes! E o total, com R$ 20 a mais! |
-| `story/rota_startup/st_05_entrevista.rpy:165` | E medalha não paga almoço. | E medalha não paga almoço! |
-| `story/rota_startup/st_05_entrevista.rpy:207` | Ué, então vocês dois querem a mesma coisa: estudante que confia no total e volta a usar. | Ué! Então vocês dois querem a mesma coisa: estudante que confia no total e volta a usar! |
-| `story/rota_startup/st_05_entrevista.rpy:213` | Ah, então não fui só eu que larguei. | Ah! Então não fui só eu que larguei! |
-| `story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62` | Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia. | Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia! |
-| `story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:84` | Passei dois dias conferindo ficha de papel para acertar os números. Dois dias. | Passei dois dias conferindo ficha de papel para acertar os números. Dois dias! |
-| `story/rota_corporativo/co_16b_incidente.rpy:55` | Eu tô com o dedo no botão de desligar o servidor. Fala alguma coisa antes que eu aperte. | Eu tô com o dedo no botão de desligar o servidor! Fala alguma coisa antes que eu aperte! |
-| `story/rota_corporativo/co_16b_incidente.rpy:122` | Ó, o Edson mandou uma foto. É o sanduíche, com a legenda: "esse sou eu mesmo". | Ó! O Edson mandou uma foto! É o sanduíche, com a legenda: "esse sou eu mesmo". |
-| `story/rota_corporativo/co_16b_incidente.rpy:143` | Ah. Quem já entrou não precisa da senha de novo. Tem que encerrar a sessão também. | Ah! Quem já entrou não precisa da senha de novo. Tem que encerrar a sessão também! |
-| `story/rota_startup/st_14_comemoracao.rpy:175` | Tirei quarenta fotos da festa. Só essa prestou, porque ninguém piscou. | Tirei quarenta fotos da festa! Só essa prestou, porque ninguém piscou. |
-| `story/interiores/ladeira.rpy:115` | Ih. Me pegaram. | Ih! Me pegaram! |
-| `story/favores/11_catalogo.rpy:27` | Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea. Também, olha a página... Até parece que eu tenho duas. | Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea! Também, olha a página... Até parece que eu tenho duas! |
-| `story/intermissoes/convivencia.rpy:447` | Hoje não tem relato nem foto pra grupo nenhum. Tô tentando olhar uma imagem sem pensar na legenda. Tá osso. | Hoje não tem relato nem foto pra grupo nenhum. Tô tentando olhar uma imagem sem pensar na legenda. Tá osso! |
-| `story/intermissoes/startup/mentoria.rpy:28` | Já aviso: o leitor de tela não tem paciência. Nem eu. | Já aviso: o leitor de tela não tem paciência. Nem eu! |
-
-## Falas que soam escritas
-
-Listei 19 ao dirigir, com a régua de `pedidos/fala-natural.md`. A leitura do roteiro já trocou 4. Estas 15 continuam no jogo como estavam, e quem lê o roteiro decide.
-
-| Onde, dentro de `game/` | Fala | Por que soa falsa |
-|---|---|---|
-| `story/rota_startup/st_01_chegada.rpy:149` | O app é Go. O celular é que ainda tá no loading. | piada em par; o celular carregando é frase de efeito |
-| `story/rota_startup/st_02_reuniao_ciclo.rpy:18` | Notícia quente: o fundo da Maré quer ver tração no demo day. Tração! Gente usando, gente voltando, gráfico subindo. | três itens em ritmo de anúncio, mas pode ser o jeito do Vinícius |
-| `story/rota_startup/st_02_reuniao_ciclo.rpy:76` | MVP não é desculpa pra pular etapa. A gente faz todas, só que menores. | slogan, logo depois da comparação da panela |
-| `story/rota_startup/st_14_comemoracao.rpy:37` | E alguém pega os copos, que copo não nasce sozinho na mesa. | provérbio inventado |
-| `story/rota_startup/st_05_entrevista.rpy:161` | A gente puxa os gastos direto do banco, pelo Open Finance, e põe umas medalhas pra engajar. Investidor ama engajamento! | "Investidor ama engajamento" é slogan |
-| `story/rota_startup/st_05_entrevista.rpy:165` | E medalha não paga almoço. | frase de efeito que responde com graça perfeita |
-| `story/rota_startup/st_05_entrevista.rpy:207` | Ué, então vocês dois querem a mesma coisa: estudante que confia no total e volta a usar. | resume a lição com "estudante que confia no total" |
-| `story/intermissoes/convivencia.rpy:72` | Hoje eu escolho pelo filme. Se alguém perguntar da roupa, vou dizer que o figurino da plateia já tá resolvido. | graça escrita: "o figurino da plateia já tá resolvido" |
-| `story/favores/05_jantar.rpy:92` | Eu combinei macarrão pra três. Pra sete, vai ser macarrão com uma lembrança de molho! | "uma lembrança de molho" é graça de texto |
-| `story/favores/16_campeonato.rpy:409` | Então pega a visão: antes de prometer, vê quem vai contar com isso. | moral no fim |
-| `story/intermissoes/startup/mentoria.rpy:195` | E quinto: testa com quem usa. Simulador não pega ônibus lotado. | "Simulador não pega ônibus lotado" é slogan |
-| `logic/agenda_semanal.rpy:30` | Semana de plano: o que cabe no prazo, o que é risco e o que fica pra depois. Nada de prometer no escuro. | telegrama de três itens |
-| `logic/agenda_semanal.rpy:39` | Semana de código! PR pequeno, teste junto e revisão sem drama. | telegrama de três itens |
-| `logic/agenda_semanal.rpy:48` | Semana de testes: perfis, permissões e regressão. O legado não perdoa pressa. | "O legado não perdoa pressa" é provérbio |
-| `logic/agenda_semanal.rpy:49` | Chegou a janela de implantação. Plano de volta pronto, e o resto a gente faz com calma. | telegrama; ninguém diz "Plano de volta pronto" solto |
+Ao dirigir, listei 14 falas em que faltava `!` ou `?` e 15 que soavam escritas. A coordenação decidiu as duas listas em 31/12. As 14 ganharam a pontuação e oito mudaram de texto, todas com o mesmo identificador. Três ficaram como estavam, porque são o jeito da pessoa: a "tração" do Vinícius, a "lembrança de molho" da Lia e "medalha não paga almoço", da Bia. As quatro da agenda semanal estão na revisão do Papo.

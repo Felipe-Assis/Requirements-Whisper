@@ -738,7 +738,7 @@
   },
   {
     "character": "doutora_2",
-    "text": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.",
+    "text": "Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!",
     "reaction": "suspiro",
     "reason": "Lembra de ter perdido a entrevista inteira; desabafo cansado.",
     "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62",

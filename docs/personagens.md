@@ -596,7 +596,7 @@ A Vó manda áudio. Yasmin e Samuel conversam pessoalmente, com Aline por perto.
 
 - “Posso sentar antes de vocês me olharem com cara de pesquisa?” (main · game/story/favores/03_concurso_joice.rpy:31)
 - “Da outra vez eu só contei onde puxava. Hoje dá para ver sem eu precisar contar.” (main · game/story/favores/03_concurso_joice.rpy:150)
-- “Hoje escolho pelo filme. Se alguém perguntar da roupa, vou responder que o figurino da plateia já está resolvido.” (main · game/story/intermissoes/convivencia.rpy:67)
+- “Hoje eu escolho pelo filme mesmo. Se alguém reparar na minha roupa, eu finjo que nem ouvi!” (main · game/story/intermissoes/convivencia.rpy:67)
 - “Ainda vou conferir o horário antes de comprar. Ter vontade de ir e ter ingresso são duas etapas diferentes.” (main · game/story/intermissoes/convivencia.rpy:82)
 
 **Direção inferida** — Ritmo de conversa entre amigas. Ironiza o excesso de observação. Pede uma pausa e mostra o incômodo com o corpo.

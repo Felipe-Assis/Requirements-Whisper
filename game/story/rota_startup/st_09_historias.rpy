@@ -49,7 +49,7 @@ label st_09_historias:
     st_mentora "Eu rabisquei três versões do cartão no fim de semana. Me diz qual delas vai pro quadro."
 
     hide st_mobile
-    show screen leitura_papel(_("O que a Bia contou"), _("\"O almoço tava lá duas vezes. E o total, com R$ 20 a mais. Fui procurar onde apagava e não achei.\""))
+    show screen leitura_papel(_("O que a Bia contou"), _("\"O almoço tava lá duas vezes! E o total, com R$ 20 a mais! Fui procurar onde apagava e não achei.\""))
     with dissolve
     menu (tipo="trabalho", questao="st_d09_historia", coluna=LEITURA_OPCOES):
         st_mentora "O começo e o fim são iguais nas três: \"Como estudante, quero... para voltar a confiar no total.\" O que vai no meio?"

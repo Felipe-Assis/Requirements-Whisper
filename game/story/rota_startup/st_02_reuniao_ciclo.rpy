@@ -73,7 +73,7 @@ label st_02_reuniao_ciclo:
     $ cam25_foco(0.50, 0.53, 1.05, t=2.0)
     st_techlead "Deixa eu pôr o pé no freio um instante. Startup tem fama de pular etapa: especificação ninguém faz, e o teste fica pra depois."
     st_techlead "Veja bem, restaurante pequeno também lava panela. Tem menos panela, mas lava."
-    st_techlead "MVP não é desculpa pra pular etapa. A gente faz todas, só que menores."
+    st_techlead "Então não é porque a gente chama de MVP que vai pular etapa. Vai ter todas, cada uma num tamanho que a gente dá conta." id st_02_reuniao_ciclo_9c9eda9b
 
     show st_mobile thinking at st_lugar("mesa") behind st_techlead
     with dissolve

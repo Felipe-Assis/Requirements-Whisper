@@ -81,7 +81,7 @@ label st_05_entrevista:
     $ cg_mostrar("u2")
     st_estudante "Eu tava no ônibus, voltando do campus, e fui lançar o almoço. R$ 20, do prato feito lá perto do bloco."
     st_estudante "Aí a internet caiu, ficou aquela rodinha girando, girando, e eu toquei em Salvar de novo."
-    st_estudante "Quando o sinal voltou, o almoço tava lá duas vezes. E o total, com R$ 20 a mais."
+    st_estudante "Quando o sinal voltou, o almoço tava lá duas vezes! E o total, com R$ 20 a mais!" id st_05_entrevista_e066e282
     show st_estudante sentada at st_lugar("frente")
     $ cg_retirar()
     $ cam25_foco(0.52, 0.34, 1.16, t=2.6, desfoque=3.0)
@@ -158,11 +158,11 @@ label st_05_entrevista:
     with dissolve
     st_ceo "Concordo que tem que funcionar. Mas, pra mim, fácil de verdade é nem precisar lançar nada!"
     $ cam25_foco(0.76, 0.34, 1.10, t=2.0)
-    st_ceo "A gente puxa os gastos direto do banco, pelo Open Finance, e põe umas medalhas pra engajar. Investidor ama engajamento!"
+    st_ceo "A gente puxa os gastos direto do banco, pelo Open Finance, e põe umas medalhas pra engajar. O pessoal do fundo adora esse tipo de coisa!" id st_05_entrevista_86070e4c
     show st_estudante sentada at st_lugar("frente")
     $ cam25_foco(0.48, 0.34, 1.14, t=1.2)
     st_estudante "Olha, com todo o respeito, eu não vou dar acesso ao meu banco pra um app que erra o total."
-    st_estudante "E medalha não paga almoço."
+    st_estudante "E medalha não paga almoço!" id st_05_entrevista_f2b3f433
     st_ceo "Mas pensa na praticidade, você não ia precisar digitar mais nada..."
 
     $ cam25_sai(1.6)
@@ -204,13 +204,13 @@ label st_05_entrevista:
     st_ceo "E eu quero que os estudantes voltem, né? Que usem no segundo mês, no terceiro..."
     show st_mentora sentada at st_lugar("lado")
     $ cam25_sai()
-    st_mentora "Ué, então vocês dois querem a mesma coisa: estudante que confia no total e volta a usar."
+    st_mentora "Ué! Então vocês dois querem a mesma coisa! Ela quer poder confiar no total, e você quer que ela volte a usar." id st_05_entrevista_ab5d51be
     show st_ceo mesa at st_lugar("apoio")
     st_ceo "É, isso é a retenção. É bem o que o fundo vai perguntar."
     show st_ceo mesa at st_lugar("apoio")
     $ cam25_foco(0.78, 0.34, 1.14, t=3.0, desfoque=3.0)
     st_ceo "Vou abrir o jogo: a retenção de 30 dias tá em 22%%. Era 40! Eu tô assustado, gente."
-    st_estudante "Ah, então não fui só eu que larguei."
+    st_estudante "Ah! Então não fui só eu que larguei!" id st_05_entrevista_9176aac5
 
     $ cam25_sai(1.4)
     "{i}Você registra as duas coisas no roteiro, uma embaixo da outra:{/i}"

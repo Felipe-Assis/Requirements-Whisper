@@ -26,6 +26,8 @@ from fala import limpa, sem_marcas  # noqa: E402
 SAIDA = RAIZ / "game/data/voz_cena.json"
 LOTES = RAIZ / "docs/vozes/lotes"
 ROBO = "presenca-robo-espera"            # Yasmin e Samuel: quem dirige é a coordenação
+# Voz feita fora do Higgs: toda fala dela no roteiro entra no jogo, sem lote nem gravação de referência no elenco.
+FORA_DO_HIGGS = {"st_claire": "Claire"}
 AGENDA = "logic/agenda_semanal.rpy"
 QUEM_FALA = RAIZ / "docs/vozes/quem-fala.md"
 MARCO = "<!-- Daqui para baixo quem escreve é tools/voz_cena.py. -->\n"
@@ -134,6 +136,10 @@ def problemas(pedidos=None):
     return saida
 
 
+def de_fora(falas):
+    return {ident: (arquivo, t) for ident, (arquivo, t) in falas.items() if t.locutor in FORA_DO_HIGGS}
+
+
 def monta():
     falas, saida = roteiro(), {}
     for lote, itens in lotes().items():
@@ -145,6 +151,9 @@ def monta():
             quem = item["quem"]
             saida[item["id"]] = {"quem": quem, "texto": tela(falas[item["id"]][1].texto),
                                  "arquivo": f"audio/voz/{quem}/{item['id']}.ogg", "grupo": grupo(lote)}
+    for ident, (_, t) in de_fora(falas).items():
+        saida[ident] = {"quem": t.locutor, "texto": tela(t.texto),
+                        "arquivo": f"audio/voz/{t.locutor}/{ident}.ogg", "grupo": "fora-do-higgs"}
     return "{\n" + ",\n".join(f" {json.dumps(i)}: {json.dumps(v, ensure_ascii=False)}" for i, v in saida.items()) + "\n}\n"
 
 
@@ -168,12 +177,15 @@ def quem_fala():
                 onde[item["quem"]][falas[item["id"]][0]] += 1
             else:
                 espera[item["quem"]] += 1
+    for arquivo, t in de_fora(falas).values():
+        onde.setdefault(t.locutor, Counter())[arquivo] += 1
+    nomes = {q: f["nome"] for q, f in fichas.items()} | FORA_DO_HIGGS
     linhas = ["| Pessoa | Prontas | Em espera | Rotas | Onde, e quantas em cada arquivo |", "|---|---|---|---|---|"]
-    for quem in sorted(onde, key=lambda q: fichas[q]["nome"]):
+    for quem in sorted(onde, key=nomes.get):
         arquivos = onde[quem]
         rotas = ", ".join(sorted({rota(a, quem) for a in arquivos}))
         lugares = ", ".join(f"`{a.removeprefix('story/')}` {n}" for a, n in sorted(arquivos.items()))
-        linhas.append(f"| {fichas[quem]['nome']} (`{quem}`) | {arquivos.total()} | {espera[quem] or ''} | {rotas} | {lugares} |")
+        linhas.append(f"| {nomes[quem]} (`{quem}`) | {arquivos.total()} | {espera[quem] or ''} | {rotas} | {lugares} |")
     return QUEM_FALA.read_text("utf-8").split(MARCO)[0] + MARCO + "\n" + "\n".join(linhas) + "\n"
 
 

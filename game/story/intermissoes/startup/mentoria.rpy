@@ -25,7 +25,7 @@ label im_startup_mentoria_1:
     st_npc_joana "Oi, eu sou a Joana, da Letras. Tenho baixa visão, então eu uso leitor de tela e fonte gigante."
     show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana
     $ cam25_foco(0.50, 0.36, 1.07, t=5.0)
-    st_npc_joana "Já aviso: o leitor de tela não tem paciência. Nem eu."
+    st_npc_joana "Já aviso: o leitor de tela não tem paciência. Nem eu!" id im_startup_mentoria_1_d7255b05
     $ npc_encontro_registrar("st_npc_rayane")
     $ cam25_sai(1.2)
     hide st_npc_joana
@@ -194,7 +194,7 @@ label im_startup_mentoria_3:
     st_qualidade "Segundo: nada só por ícone, nada só por cor. Terceiro: botão grande, que dê pra acertar com o polegar no ônibus."
     st_qualidade "Quarto: a ordem de leitura segue a ordem da tela. Se o leitor pula do topo pro rodapé, a pessoa se perde."
     show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana
-    st_npc_joana "E quinto: testa com quem usa. Simulador não pega ônibus lotado."
+    st_npc_joana "E quinto: testa com quem usa, no lugar onde a pessoa usa. No simulador ninguém tá em pé num ônibus lotado, né?" id im_startup_mentoria_3_2ba39f27
     show st_qualidade neutral
     st_qualidade "Oxe, o quinto é o melhor! Vou roubar."
     if energia_cansaco():
