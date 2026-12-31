@@ -53,8 +53,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Base pronta | 17 lugares prontos; aparece no jogo depois da 1A, 1C e 2A |
-| M10 | Água viva | Em revisão | 3G, com um retoque na espuma |
-| M11 | A onda vira o mês | Em revisão | 3G |
+| M10 | Água viva | No jogo | desde `94c635af` |
+| M11 | A onda vira o mês | No jogo | desde `94c635af` |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
 | P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
@@ -83,7 +83,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | H15 | Telefone da recepção na Saúde | Pendente | 3B |
 | H16 | Abertura com o papel na geladeira | Sendo feito | 3F |
 | H17 | Rafa na cozinha, semana 2 | Sendo feito | 3F |
-| H18 | Nome na areia com a Joice, opcional | Em revisão | 3G |
+| H18 | Nome na areia com a Joice, opcional | No jogo | desde `94c635af`; falta traduzir |
 | P10, P16 | Última imagem da semana e cortes | Sendo feito | textos na 1C; tela na 2A; lição no caderno na 2B |
 | P11 | O combinado na hora do aperto | Pendente | 3B |
 | P12 | O túnel, de novo na sua mão | Pendente | 3A |
@@ -110,6 +110,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J15 | Bancada sem "Ideias da aula" | No jogo | junção `95f8aa4c` |
 | J16 | Defender a mudança no comitê | Pendente | 3C |
 | J17 | O robô sou eu, na Rua da Ladeira | Sendo feito | 3H, jogo e história; 3H-arte, arte final. Aprovada pelo dono em 30/12 |
+| J18 | "Feche a saída" com o jogo no centro da tela | Sendo feito | pedido do dono em 31/12 |
 
 ## Som, voz e entrega
 
