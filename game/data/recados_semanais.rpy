@@ -40,6 +40,10 @@ init 7 python:
         dict(id="sa_s8_risoto", rota="saude", semana=8, de="joice", marcado=True, textos=(),
             opcoes=(("pote", _("Vou guardar. O pote é seu"), _("Oba! Devolvo lavado, prometo 😅")),
                     ("familia", _("Falei tanto assim deles?"), _("Falou! E eu gostei de ouvir")))),
+        dict(id="rafa_almoco", rota=None, semana=7, de="npc_roommate", marcado=True,
+            textos=(_("apaguei um almoço e o outro ficou. O total bateu com a planilha 😂"),),
+            opcoes=(("planilha", _("então a planilha perdeu o emprego?"), _("calma! Ela só ganhou um estagiário kkk")),
+                    ("almoca", _("que bom. Agora almoça uma vez só"), _("aí já é pedir demais 😂")))),
         dict(id="louca", rota=None, semana=3, de="npc_roommate", jogo="louca",
             textos=jogos.CONVITE["louca"]["todas"][1] + (
                 _("Cabe Mais Um. É de empilhar louça. Eu moro com a nossa pia e fui baixar isso 😂"),

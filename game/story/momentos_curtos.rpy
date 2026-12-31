@@ -5,7 +5,7 @@
 # entra na noite em casa da semana 2.
 # Nenhum tem resposta certa nem recompensa, e nenhum mexe no relógio. Só a louça volta depois: o
 # epílogo mostra o que ficou no papel (papel_louca). momentos_vistos evita repetir. Junto, o cartaz da sopa (semana 6, opcional)
-# as ligações de domingo (story/ligacoes.rpy, story/vo.rpy).
+# as ligações de domingo (story/ligacoes.rpy, story/vo.rpy) e a outra vaga na cozinha (semana 7, story/outras_vagas.rpy).
 
 default momentos_vistos = []
 default momento_pudim = {}
@@ -65,6 +65,8 @@ label momentos_da_semana(semana):
         if not cartaz_sopa_visto and joice_conhece():
             call cartaz_sopa from _cartaz_sopa
     elif semana == 7:
+        call cozinha_outra_vaga from _momento_outra_vaga
+        call recado_rafa_almoco from _momento_recado_rafa
         if current_route() == "startup":
             call ligacao_vinicius_s7 from _momento_ligacao_vinicius
     $ show_clock = momento_relogio
