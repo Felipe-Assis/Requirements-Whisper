@@ -500,7 +500,7 @@
    "id": 53
   },
   {
-   "source": "game/story/intermissoes/corporativo/s01.rpy:76",
+   "source": "game/story/intermissoes/corporativo/s01.rpy:79",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "gota",
@@ -658,7 +658,7 @@
    "id": 70
   },
   {
-   "source": "game/story/intermissoes/corporativo/s03.rpy:256",
+   "source": "game/story/intermissoes/corporativo/s03.rpy:280",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "gota",
@@ -705,7 +705,7 @@
    "id": 75
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:73",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:76",
    "speaker": "co_supervisora",
    "character": "co_supervisora",
    "emote": "brilho",
@@ -714,7 +714,7 @@
    "id": 76
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:176",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:199",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "pensamento",

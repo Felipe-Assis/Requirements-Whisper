@@ -36,18 +36,23 @@ label im_corporativo_s3_conversar_co_mentora:
     $ corp_foco(0.40, 1.12)
     "{i}[NOME_CO_MENTORA] está relendo o documento da inspeção, com o caderno vinho aberto ao lado.{/i}"
     co_mentora "Senta aqui. Ontem foram quatro horas de inspeção! Como você saiu de lá?"
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Com vontade de reescrever tudo.":
+            co_mentora "Tudo, não. Só o que marcaram, que já dá trabalho."
+        "Achei que iam marcar mais.":
+            co_mentora "Você não viu a minha cópia. Acabou a tinta da caneta."
     if co_escrita_status == "rascunho":
         co_mentora "Li o seu texto sobre reabrir chamado, e tem coisa boa ali."
         show co_mentora mesa_thinking at corp_mesa(740, 235, 0.34)
         co_mentora "Mas quem vai dizer se está claro é o [NOME_CO_SOLICITANTE]. Semana que vem ele lê e conta para a gente o que entendeu."
-        co_mentora "Se ele entender o mesmo que você, ótimo. E se entender outra coisa, melhor ainda, porque a gente descobre antes de a tela ficar pronta."
+        co_mentora "Se entender outra coisa, a gente descobre antes de a tela ficar pronta."
     else:
         show co_mentora mesa_thinking at corp_mesa(740, 235, 0.34)
         co_mentora "O seu texto sobre reabrir chamado ficou pendente, e tudo bem."
-        co_mentora "A pendência está anotada no seu nome, com o assunto. Assim ninguém esquece."
+        co_mentora "A pendência está anotada no seu nome, com o assunto."
     show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
     $ corp_foco(0.70, 1.12, t=3.2, desfoque=0)
-    co_mentora "Ninguém acerta requisito de primeira. A gente escreve, alguém lê, a gente escreve de novo."
     co_mentora "Terça tem reunião de arquitetura, para decidir como o Compasso vai conversar com o SGC."
     $ corp_foco("co_mentora", 1.16, t=2.0)
     co_mentora "E já vou avisando que o [NOME_CO_DEV] vem com slide."
@@ -66,14 +71,19 @@ label im_corporativo_s3_conversar_co_supervisora:
     $ corp_foco(0.44, 1.14)
     "{i}[NOME_CO_SUPERVISORA] está de pé ao lado do painel de filas, com o celular na mão e a conversa de ontem aberta.{/i}"
     co_supervisora "Que bom que você apareceu. É sobre a rotina das 72 h."
-    co_supervisora "Eu respondi correndo, pelo chat, no meio da tarde. Depois passei a noite inteira pensando se tinha decidido certo."
+    co_supervisora "Eu respondi correndo, pelo chat, e passei a noite pensando se tinha decidido certo."
     show co_supervisora thinking at corp_pos(840, 0.60)
     co_supervisora "E decidi que sim. Sem a rotina, a minha fila de senha explode. E com a frase padrão e o \"sistema\" na trilha, a auditoria entende."
     $ corp_foco("co_supervisora", 1.22, t=2.4, desfoque=4.0)
     co_supervisora "Só que a minha equipe vai precisar de um treinamento curto, de quinze minutos, na troca de turno, com exemplo na tela."
     co_supervisora "Senão vão achar que foi um colega que fechou, e vêm me perguntar quem foi."
     show co_supervisora neutral at corp_pos(840, 0.60)
-    co_supervisora "E olha, gostei que me perguntaram antes de decidir. Isso é raro."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Quem vai estranhar primeiro?":
+            co_supervisora "A Neusa. Se um chamado some da fila dela, ela vai atrás."
+        "E se acharem a frase padrão ruim?":
+            co_supervisora "Vão me falar na hora, pode ter certeza. E eu levo pra vocês."
     "{i}O painel apita. Ela guarda o celular no bolso e volta para a fila.{/i}"
     hide co_supervisora
     with dissolve
@@ -84,7 +94,7 @@ label im_corporativo_s3_conversar_co_solicitante:
     $ corp_plano("central_atendimento_baia")
     with corte_de_plano
     show co_solicitante retorno at corp_pos(1060, 0.58)
-    "{i}Sob o colete refletivo, [NOME_CO_SOLICITANTE] veste uma camisa de trabalho clara, com as mangas dobradas.{/i}"
+    "{i}Hoje [NOME_CO_SOLICITANTE] veio de camisa clara sob o colete refletivo.{/i}"
     with dissolve
     $ corp_foco(0.58, 1.12)
     "{i}[NOME_CO_SOLICITANTE] está em pé perto da mesa da supervisora, com o celular na mão e o capacete debaixo do braço.{/i}"
@@ -92,11 +102,15 @@ label im_corporativo_s3_conversar_co_solicitante:
     show co_solicitante retorno_thinking at corp_pos(1060, 0.58)
     $ cam25_sai(1.6)
     co_solicitante "Ele olhou dois segundos e já perguntou: e se não resolver de novo?"
-    co_solicitante "Nem falou da cor, do tamanho da letra, foi direto no botão de reabrir. Ele quer saber o que acontece depois que aperta. A solução velha some? Tem que explicar por quê?"
-    "{i}Você conta que a inspeção de ontem fez essas mesmas perguntas sobre a reabertura.{/i}"
-    show co_solicitante retorno_positive at corp_pos(1060, 0.58)
-    co_solicitante "Olha só! Então vocês já tavam pensando nisso antes de ele perguntar."
-    co_solicitante "É por isso que eu gosto de ver a tela. No quadro eu concordo com tudo, e só na tela eu vejo o que falta."
+    co_solicitante "Foi direto no botão de reabrir. A solução velha some? Tem que explicar por quê?"
+    menu (tipo="conversa"):
+        "A inspeção de ontem fez essas mesmas perguntas.":
+            show co_solicitante retorno_positive at corp_pos(1060, 0.58)
+            co_solicitante "Olha só! Então vocês já tavam pensando nisso antes de ele perguntar."
+        "E o que ele acha que devia acontecer?":
+            show co_solicitante retorno_positive at corp_pos(1060, 0.58)
+            co_solicitante "Que a solução velha fica guardada. E que ninguém pede redação pra ele."
+    co_solicitante "No quadro eu concordo com tudo, e só na tela eu vejo o que falta."
     $ corp_foco("co_solicitante", 1.18, t=1.8)
     co_solicitante "Quando der pra testar a reabertura, me avisa, que o Wellington vira testador oficial!"
     $ cam25_corta()
@@ -117,19 +131,22 @@ label im_corporativo_s3_observar_central:
     co_solicitante "Fechada. Prometo."
     "{i}Vocês três ouvem um atendente na fileira da frente. Um técnico do interior está sem VPN.{/i}"
     "{i}O atendente explica a correção passo a passo: desconectar, apagar o perfil, reconectar, testar. Com paciência.{/i}"
-    "{i}Desliga. Faz uma anotação. Atende a próxima.{/i}"
     "{i}Outro técnico. Outra VPN. A mesma explicação, palavra por palavra.{/i}"
     show co_supervisora thinking at corp_pos(900, 0.58)
     $ corp_foco("co_supervisora", 1.10)
     co_supervisora "É a terceira vez hoje, e a tarde nem acabou."
     show co_solicitante thinking at corp_pos(1180, 0.54)
     "{i}[NOME_CO_SOLICITANTE] não diz nada. Fica olhando o atendente, depois o painel, depois o próprio celular.{/i}"
-    "{i}Um bom tempo passa assim. Na tela do painel, a fila da tarde sobe e desce.{/i}"
     $ corp_foco("co_solicitante", 1.10)
     co_solicitante "Então é isso que acontece quando eu ligo."
     co_solicitante "Eu só via o meu lado, né? Eu ligo, alguém atende, demora... Nunca pensei que tinha essa fila toda do outro lado."
     co_supervisora "E eu nunca pensei que do seu lado tinha um técnico parado na base o dia inteiro."
-    "{i}Os dois ficam em silêncio por um instante. Parece a primeira vez que concordam sem precisar de mediação.{/i}"
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "O que o técnico já tenta antes de ligar?":
+            co_solicitante "Desconecta, reconecta, reinicia. Tudo o que o rapaz acabou de mandar fazer."
+        "Quanto tempo a central gasta repetindo isso?":
+            co_supervisora "Uns sete minutos por ligação. Hoje já foram três."
     show co_solicitante neutral at corp_pos(1180, 0.54)
     co_solicitante "Vamos fazer o seguinte: quando a VPN cair, meu técnico escreve no chamado o que já tentou, antes de ligar."
     show co_supervisora neutral at corp_pos(900, 0.58)
@@ -137,9 +154,9 @@ label im_corporativo_s3_observar_central:
     co_solicitante "Ligar menos, escrever mais."
     co_supervisora "Gostei. Vou colar isso no painel!"
     if energia_cansaco():
-        "{i}Você sai da central com a cabeça pesada, mas com uma frase anotada que vale a semana.{/i}"
+        "{i}Você anota a frase e sai da central com a cabeça pesada.{/i}"
     else:
-        "{i}Você anota a frase no caderno. Parece pouco. É exatamente o que o Compasso tenta fazer.{/i}"
+        "{i}Você anota a frase no caderno.{/i}"
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -161,7 +178,12 @@ label im_corporativo_s3_conversar_co_dev:
     $ corp_foco(0.70, 1.14, t=3.2, desfoque=0)
     co_dev "Porque eu já sei a primeira pergunta dele: \"e a rotina das 72 h, vai pra qual caixinha?\""
     co_dev "Slide bonito eu tenho, só não tenho resposta pro [NOME_CO_LEGADO]."
-    "{i}Você não opina sobre a arquitetura. Isso é para terça, com todo mundo na sala.{/i}"
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Mostra para ele antes de terça.":
+            co_dev "Antes? Aí ele chega com a resposta pronta, e eu sem o susto."
+        "Prefiro ouvir os dois na terça.":
+            co_dev "Muito diplomático! Você anda tempo demais com a [NOME_CO_MENTORA]."
     show co_dev neutral at corp_pos(690, 0.60)
     $ corp_foco("co_dev", 1.18, t=2.0)
     co_dev "Tudo bem, tudo bem. Mas o foguete fica! O foguete é inegociável."
@@ -172,7 +194,7 @@ label im_corporativo_s3_conversar_co_dev:
 
 label im_corporativo_s3_descansar_cafe:
     "{i}Você pega um café coado no balcão e senta perto da porta giratória. Na vitrine da lojinha ao lado, uma fileira de canecas brancas espera alguém com motivo para comprar.{/i}"
-    "{i}Depois da inspeção de ontem, o barulho da rua parece música. Ninguém pergunta se o requisito dá para testar.{/i}"
+    "{i}Ninguém pergunta se o requisito dá para testar.{/i}"
     if energia_cansaco():
         "{i}Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.{/i}"
     else:
@@ -194,12 +216,16 @@ label im_corporativo_s3_conversar_co_qualidade:
     "{i}Ela ri sozinha.{/i}"
     co_qualidade "Sabe que eu gosto dele? Ele vive testando os limites do documento, e alguém tem que testar."
     show co_qualidade mesa_thinking at corp_mesa(700, 215, 0.36)
-    "{i}Você pergunta da fama de \"chata do CAB\".{/i}"
-    $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
-    co_qualidade "É de 2019. Uma mudança pequena, numa sexta, zerou o relatório da diretoria. Desde então eu prefiro incomodar na quinta a ver alguém trabalhando no sábado."
-    co_qualidade "Quando a mudança é mal planejada, quem perde a madrugada é outra pessoa. Geralmente alguém que nem opinou."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "De onde veio a fama de \"chata do CAB\"?":
+            $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
+            co_qualidade "É de 2019. Uma mudança pequena, numa sexta, zerou o relatório da diretoria. Desde então eu prefiro incomodar na quinta a ver alguém trabalhando no sábado."
+        "E com você, alguém teima?":
+            $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
+            co_qualidade "Toda quinta, no CAB. Sou a chata de lá desde 2019, quando uma mudança de sexta zerou o relatório da diretoria."
     show co_qualidade mesa_neutral at corp_mesa(700, 215, 0.36)
-    co_qualidade "Eu sou chata na quinta para ninguém chorar no sábado. É o meu acordo comigo mesma."
+    co_qualidade "Quando a mudança é mal planejada, quem perde a madrugada é outra pessoa. Geralmente alguém que nem opinou."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -220,10 +246,10 @@ label im_corporativo_s3_descansar_refeitorio:
 # -------------------------------
 label im_corporativo_s3_descansar_aterro:
     $ mar_aterro()
-    "{i}Você atravessa a avenida e caminha quinze minutos até o Aterro. A torre do Grupo Vértice vai diminuindo atrás de você.{/i}"
-    "{i}No gramado, um grupo joga futevôlei. Mais perto da água, alguém lê deitado na sombra de uma árvore enorme.{/i}"
+    "{i}Você atravessa a avenida e caminha quinze minutos até o Aterro.{/i}"
+    "{i}No gramado, um grupo joga futevôlei.{/i}"
     if energia_cansaco():
-        "{i}Você deita na grama e fica olhando a copa da árvore. Quando percebe, passou meia hora.{/i}"
+        "{i}Você deita na grama e fica olhando a copa de uma árvore. Quando percebe, passou meia hora.{/i}"
     else:
         "{i}Você senta no muro do calçadão. O vento da baía leva embora o resto da semana.{/i}"
     return
@@ -245,8 +271,6 @@ label im_corporativo_s3_conversar_co_legado:
         show co_legado thinking at corp_pos(800, 0.62)
         co_legado "Isso é de março de 2013. A central em greve, a fila de senha passando de três mil, e eu escrevendo isso numa quinta à noite."
         co_legado "Olha a linha doze: setenta e duas horas. O que ela faz está aí. Quem pediu, o que a gente discutiu, o que ficou de fora, disso o código não fala."
-        co_legado "Isso não está em tabela nenhuma. Está aqui."
-        "{i}Ele bate de leve com o dedo na própria têmpora.{/i}"
         show co_legado neutral at corp_pos(800, 0.62)
         co_legado "Então aproveita e pergunta, enquanto eu ainda lembro."
     else:
@@ -259,13 +283,19 @@ label im_corporativo_s3_conversar_co_legado:
         show co_legado thinking at corp_pos(800, 0.62)
         co_legado "Cada um nessa foto sabia um pedaço do sistema. Hoje tem pedaço que só existe na minha cabeça."
         co_legado "Então vai perguntando, enquanto eu ainda lembro."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Por que 72 horas na rotina, e não 48?":
+            co_legado "A central pediu 48. Eu segurei em 72, por causa de quem abre chamado na sexta."
+        "O que mais só existe na sua cabeça?":
+            co_legado "Os feriados do SLA. Escrevi à mão, no meio do código, em 2010."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
     return
 
 label im_corporativo_s3_estudar_arquivo:
-    "{i}Numa caixa-arquivo com a etiqueta \"SGC - casos de uso - 2008\", você acha uma pasta grossa, cheia de diagramas e passos numerados.{/i}"
+    "{i}Numa caixa-arquivo com a etiqueta \"SGC - casos de uso - 2008\", você acha uma pasta grossa.{/i}"
     "{i}Você coloca do lado o UC01 que a equipe escreveu na segunda: consultar chamado pelo número.{/i}"
     "{i}Os casos de 2008 têm fluxo principal, fluxos alternativos, exceções. Alguns têm vinte e cinco passos.{/i}"
     "{i}Metade descreve telas que nunca foram feitas. Um deles termina com \"o sistema envia um fax ao solicitante\".{/i}"
@@ -273,5 +303,5 @@ label im_corporativo_s3_estudar_arquivo:
         "{i}Você para no décimo passo de um caso de uso e esfrega os olhos. Pula para o fim e volta depois.{/i}"
     "{i}O UC01 de segunda é curto e tem as exceções que importam: SGC fora do ar, chamado de outra pessoa.{/i}"
     "{i}A história do [NOME_CO_SOLICITANTE] cabe num cartão. O caso de uso mostra o caminho passo a passo, com os desvios.{/i}"
-    "{i}Você anota no notebook quando usar cada um, e que os dois podem conviver.{/i}"
+    "{i}Você anota no notebook quando usar cada um.{/i}"
     return

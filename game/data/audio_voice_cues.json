@@ -109,7 +109,7 @@
     "text": "Ela ri sozinha.",
     "reaction": "risadinha",
     "reason": "Ela ri sozinha da brincadeira anterior.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:194"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:216"
   },
   {
     "character": "co_legado",
@@ -340,7 +340,7 @@
     "text": "Fechado! Mas aí eu vou ter que falar menos essa frase, senão não tem caderno que chegue.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a regra proposta pelo jogador: registrar a data quando disser que uma rotina tem história.",
-    "source": "game/story/intermissoes/corporativo/mentoria.rpy:44"
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:41"
   },
   {
     "character": "co_qualidade",
@@ -648,14 +648,14 @@
     "text": "Olha só! Então vocês já tavam pensando nisso antes de ele perguntar.",
     "reaction": "percepcao",
     "reason": "Descobre que a inspeção fez as mesmas perguntas sobre reabertura que Wellington faria.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:98"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:109"
   },
   {
     "character": "co_solicitante",
     "text": "Fechada. Prometo.",
     "reaction": "concordancia",
     "reason": "Aceita observar a central em silêncio, sem encobrir a conversa do atendimento com mais vozes.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:117"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:131"
   },
   {
     "character": "joice",
@@ -1348,7 +1348,7 @@
     "text": "A gente desconfiou do fuso, riu e não foi atrás. Pôs o apelido de 'hora do Norte', e virou piada de corredor.",
     "reaction": "risadinha",
     "reason": "Lembra que todos riram da hora do Norte.",
-    "source": "game/story/intermissoes/corporativo/mentoria.rpy:118",
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:126",
     "curation": "e7-20261114"
   },
   {
@@ -1356,7 +1356,7 @@
     "text": "A réplica na Tia Neide, que alimenta pelo menos três relatórios. E eu não juro que são só três.",
     "reaction": "risadinha",
     "reason": "Não juro que são só três.",
-    "source": "game/story/intermissoes/corporativo/mentoria.rpy:214",
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:230",
     "curation": "e7-20261114"
   },
   {
@@ -1372,7 +1372,7 @@
     "text": "Perdi a reescrita e ganhei um tradutor. Esse eu ainda nem batizei!",
     "reaction": "risadinha",
     "reason": "Brinca com o tradutor que ainda não tem nome.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:181",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:203",
     "curation": "e7-20261114"
   },
   {
@@ -1380,7 +1380,7 @@
     "text": "Boas-vindas ao templo! Brincadeira, é só uma sala com uma mesa comprida e café ruim.",
     "reaction": "risadinha",
     "reason": "Boas-vindas ao templo. Brincadeira.",
-    "source": "game/story/intermissoes/corporativo/s05.rpy:209",
+    "source": "game/story/intermissoes/corporativo/s05.rpy:231",
     "curation": "e7-20261114"
   },
   {
@@ -1396,7 +1396,7 @@
     "text": "Não é pro treinamento de amanhã, não. É pra eu não passar vergonha na frente do Paulo!",
     "reaction": "suspiro",
     "reason": "Neusa teme passar vergonha diante de Paulo.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:94",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:105",
     "curation": "e7-20261114"
   },
   {
@@ -1404,7 +1404,7 @@
     "text": "Era a integração com o RH, entrega numa sexta, todo mundo com pressa. A desculpa de sempre.",
     "reaction": "suspiro",
     "reason": "A desculpa de sempre.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:210",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:231",
     "curation": "e7-20261114"
   },
   {
@@ -1412,7 +1412,7 @@
     "text": "Daqui a pouco eu subo, prometo. Está registrado, e você é testemunha.",
     "reaction": "risadinha",
     "reason": "Prometo; você é testemunha.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:246",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:278",
     "curation": "e7-20261114"
   },
   {

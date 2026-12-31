@@ -15,7 +15,7 @@ label im_corporativo_abertura_1:
     co_mentora "Sexta à tarde a torre fica mais calma. Até as cinco, o tempo é seu."
     co_mentora "Vamos por partes. No mapa você vê quem está em cada lugar, o que dá para fazer lá e quanto tempo leva."
     show co_mentora thinking at corp_pos(660, 0.68)
-    co_mentora "Não vai caber tudo, então você escolhe o que fica de fora. No projeto vai ser igualzinho."
+    co_mentora "Não vai caber tudo, então você escolhe o que fica de fora."
     co_mentora "No mapa, a energia aparece ao lado do relógio. Ajudar e estudar cansam. Descansar recupera."
     show co_mentora neutral at corp_pos(660, 0.68)
     co_mentora "E se você parar para ver alguém usando o sistema no dia a dia, pode sair de lá com uma pista. Ela vai servir numa conversa mais para a frente."
@@ -45,10 +45,14 @@ label im_corporativo_s1_conversar_co_dev:
     co_dev "Sinceridade? Num fim de semana bem dormido, eu reescrevia o SGC inteiro."
     co_dev "Tá, talvez dois. E o [NOME_CO_LEGADO] ia me olhar daquele jeito."
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
-    co_dev "E aí, o que você achou da Tia Neide? Pode falar a verdade."
-    "\"Barulhenta\", você responde. \"E gelada.\""
     $ corp_foco("co_dev", 1.18, t=2.0)
-    co_dev "Barulhenta, gelada e segurando dezesseis anos de chamado! Eu tenho respeito. Um pouco de medo também, mas respeito."
+    co_dev "E aí, o que você achou da Tia Neide? Pode falar a verdade."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Barulhenta. E gelada.":
+            co_dev "Barulhenta, gelada e segurando dezesseis anos de chamado! Eu tenho respeito. Um pouco de medo também, mas respeito."
+        "Simpática. Dá vontade de dar bom-dia.":
+            co_dev "Eu dou! Todo dia. Vai que ela cai justo no dia em que eu esqueço."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
@@ -61,13 +65,12 @@ label im_corporativo_s1_ajudar_co_dev:
     with dissolve
     $ corp_foco(0.52, 1.14)
     co_dev "Sua máquina nova chegou, né? Então bora montar o ambiente. A gente faz em pair: eu digito e você pergunta."
-    "{i}Vocês puxam duas cadeiras para a mesa dele. A caixa do notebook ainda tem cheiro de plástico.{/i}"
-    co_dev "Primeiro o acesso ao repositório, depois o banco de teste, e aí vem a parte divertida."
+    "{i}Vocês puxam duas cadeiras para a mesa dele.{/i}"
     "{i}Ele abre duas pastas lado a lado. Uma se chama farol: arquivos novos, nomes claros e uma pasta de testes cheia.{/i}"
     co_dev "Esse é o Compasso, tudo com teste. Se alguém quebra alguma coisa, a tela fica vermelha antes do café esfriar."
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
     "{i}A outra pasta se chama sgc-ponte. Tem arquivos com nomes como ajuste_final_2.sql e ajuste_final_2_agora_vai.sql.{/i}"
-    co_dev "Já aqui é que mora o mistério. É o código que conversa com o SGC, e quem escreveu metade disso já saiu da empresa."
+    co_dev "Já esse conversa com o SGC, e quem escreveu metade já saiu da empresa."
     "{i}Você lê os passos da instalação em voz alta, um por um, e pergunta o que cada um faz.{/i}"
     co_dev "Esse configura o acesso ao banco de teste, esse outro baixa as dependências, e esse..."
     "{i}No quinto passo, a instalação para com um erro vermelho. Falta uma variável de ambiente que não aparece em lugar nenhum da lista.{/i}"
@@ -76,12 +79,17 @@ label im_corporativo_s1_ajudar_co_dev:
     co_dev "Peraí. Ela vem... Ih, ela vem de um arquivo que eu criei na minha máquina em março e nunca anotei no wiki!"
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
     co_dev "Então todo mundo que chegou depois de mim passou uma tarde travado aqui, e ninguém reclamou."
-    co_dev "Ou reclamaram baixinho, que é pior ainda."
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
-    "{i}Ele abre o wiki da equipe e acrescenta o passo que faltava, com um exemplo e o nome do arquivo.{/i}"
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Deixa que eu escrevo esse passo no wiki.":
+            "{i}Você escreve, com um exemplo e o nome do arquivo.{/i}"
+            co_dev "Ficou melhor que o meu! Eu ia pôr só \"cria o arquivo\"."
+        "Escreve você. Eu testo seguindo só o texto.":
+            "{i}Ele escreve. Você segue o texto sem perguntar nada, e a instalação passa.{/i}"
+            co_dev "Passou! E eu fiquei quieto. Quase morri, mas fiquei."
     co_dev "Pronto, tá no wiki. Se não está registrado, não aconteceu, como diz a [NOME_CO_QUALIDADE]."
     "{i}No fim da tarde, o Compasso roda na sua máquina pela primeira vez. Na tela de consulta, só tem um chamado de exemplo.{/i}"
-    co_dev "Viu por que eu prefiro pair? Eu digitando não ia reparar nisso nunca, e você achou só de perguntar."
     co_dev "Valeu, sério! Agora eu não preciso explicar esse erro pra próxima pessoa que chegar."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
@@ -102,7 +110,12 @@ label im_corporativo_s1_conversar_co_supervisora:
     co_supervisora "Me avisaram que vem gente da TI conversar comigo na quarta."
     show co_supervisora thinking at corp_pos(790, 0.62)
     co_supervisora "Meu tempo médio de atendimento tá em seis minutos e quarenta. Cada minuto a mais vira fila às nove da manhã."
-    co_supervisora "Então eu só te peço uma coisa: traz pergunta boa. Já veio muita gente aqui com a tela pronta, perguntando se a gente gostou."
+    co_supervisora "Já veio muita gente aqui com a tela pronta, perguntando se a gente gostou."
+    menu (tipo="conversa"):
+        "Tela eu nem tenho. Só caderno.":
+            co_supervisora "Caderno eu aceito. Traz caneta reserva, que eu falo rápido."
+        "É melhor eu vir depois do pico?":
+            co_supervisora "Depois das dez. Antes disso eu nem te enxergo."
     show co_supervisora neutral at corp_pos(790, 0.62)
     $ corp_foco("co_supervisora", 1.18, t=1.8)
     co_supervisora "Quarta a gente conversa direito. Traz pergunta, e a solução pronta você deixa em casa, hein?"
@@ -135,10 +148,12 @@ label im_corporativo_s1_observar_central:
     "{i}Ele abre outro chamado para descobrir o que aconteceu com o primeiro. Outro risquinho.{/i}"
     "{i}Terceira ligação: \"E o meu chamado?\". Desta vez Paulo não acha resposta em aba nenhuma.{/i}"
     "{i}\"Vou verificar com a equipe e retorno para a senhora ainda hoje.\" Ele anota o número num papel separado. Terceiro risquinho.{/i}"
-    "{i}Você pergunta, baixinho, para que servem os risquinhos.{/i}"
-    "{i}\"Só para eu saber quantas são\", ele responde, sem tirar os olhos da tela. \"Ninguém conta isso. Eu conto.\"{/i}"
-    "{i}Vinte minutos. Três ligações. Nenhuma delas era um problema novo: as três só queriam saber o que já tinha acontecido.{/i}"
-    "{i}Paulo olha o post-it e solta o ar.{/i}"
+    menu (tipo="conversa"):
+        "Para que servem os risquinhos?":
+            "{i}\"Só para eu saber quantas são\", ele responde, sem tirar os olhos da tela. \"Ninguém conta isso. Eu conto.\"{/i}"
+        "Foram três iguais, né?":
+            "{i}\"Iguaizinhas\", ele responde, e mostra os riscos com a caneta. \"Ninguém conta isso. Eu conto.\"{/i}"
+    "{i}Vinte minutos. Três ligações. As três só queriam saber o que já tinha acontecido.{/i}"
     "{i}\"Três. E ainda nem deu quatro horas.\"{/i}"
     show co_supervisora thinking at corp_chega(1070, 0.60) behind co_paulo
     with dissolve
@@ -146,9 +161,9 @@ label im_corporativo_s1_observar_central:
     "{i}Na saída, a supervisora passa por você com uma prancheta.{/i}"
     co_supervisora "Viu o post-it? Faz meses que ele marca isso, e eu nunca perguntei quanto dava."
     if energia_cansaco():
-        "{i}Você sai com o caderno cheio e os ouvidos zumbindo de tanto telefone. Observar também cansa.{/i}"
+        "{i}Você sai com o caderno cheio e os ouvidos zumbindo de tanto telefone.{/i}"
     else:
-        "{i}Você sai com o caderno cheio, sem nenhum nome escrito, e com a cabeça nos três risquinhos.{/i}"
+        "{i}Você sai com o caderno cheio, sem nenhum nome escrito.{/i}"
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
     call interior_examinar("farol_atendimento") from _interior_farol_atendimento
@@ -168,8 +183,13 @@ label im_corporativo_s1_conversar_co_mentora:
     show co_mentora thinking at corp_pos(1010, 0.58)
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
     co_mentora "E por que você acha que ninguém escreveu?"
-    "{i}Você arrisca: preguiça? Pressa?{/i}"
-    co_mentora "Pode ser, e pode ser outra coisa. Vamos por partes: primeiro você me diz o que viu, depois o que acha."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Pressa. Já tinha outro chamado na fila.":
+            co_mentora "Pode ser. Você viu a fila naquele dia, ou está imaginando?"
+        "Acho que o sistema nem pediu.":
+            co_mentora "Pode ser também. Essa a gente consegue conferir."
+    co_mentora "Primeiro você me diz o que viu, depois o que acha."
     show co_mentora neutral at corp_pos(1010, 0.58)
     $ corp_foco("co_mentora", 1.16, t=2.0)
     co_mentora "Estou separando uns chamados de verdade para a gente ler na segunda. Sem dado pessoal, claro."
@@ -187,7 +207,7 @@ label im_corporativo_s1_conversar_co_mentora:
 
 label im_corporativo_s1_descansar_cafe:
     "{i}Você pega um café coado no balcão e senta perto da porta giratória.{/i}"
-    "{i}Por quinze minutos ninguém fala de SLA. Lá fora, o Centro passa apressado: pastas, crachás, um ambulante vendendo guarda-chuva antes da chuva.{/i}"
+    "{i}Lá fora, o Centro passa apressado: pastas, crachás, um ambulante vendendo guarda-chuva antes da chuva.{/i}"
     if energia_cansaco():
         "{i}Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.{/i}"
     else:
@@ -199,7 +219,7 @@ label im_corporativo_s1_descansar_cafe:
 # Refeitório
 # -------------------------------
 label im_corporativo_s1_descansar_refeitorio:
-    "{i}O refeitório está quase vazio a esta hora. Bandejas empilhadas, o barulho baixo da máquina de lavar e a copa das árvores na janela.{/i}"
+    "{i}O refeitório está quase vazio a esta hora. Bandejas empilhadas e a copa das árvores na janela.{/i}"
     "{i}Você pega um chá de máquina e não abre o notebook.{/i}"
     if energia_cansaco():
         "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara.{/i}"
@@ -222,8 +242,12 @@ label im_corporativo_s1_conversar_co_legado:
     show co_legado neutral at corp_pos(560, 0.62)
     $ corp_foco("co_legado", 1.22, t=2.4, desfoque=4.0)
     co_legado "Deixa para lá. Nem sei o que eu ia fazer com ela. Acho que era saudade."
-    "{i}Você aproveita e pergunta por que o servidor se chama Tia Neide.{/i}"
-    co_legado "Ah, essa história é só com crachá definitivo. Regra é regra."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Saudade da reescrita?":
+            co_legado "Da equipe. A reescrita eu não desejo a ninguém."
+        "Por que o servidor se chama Tia Neide?":
+            co_legado "Ah, essa história é só com crachá definitivo. Regra é regra."
     co_legado "Isso aí tem história. A caixa sumida também, pelo jeito."
     hide co_legado
     with dissolve
@@ -233,11 +257,11 @@ label im_corporativo_s1_conversar_co_legado:
 label im_corporativo_s1_estudar_arquivo:
     "{i}Numa estante do arquivo, entre fichários de lombada colorida, uma apostila encadernada em espiral: \"Treinamento interno ITIL, 2012\".{/i}"
     "{i}Alguém leu com lápis na mão. Na margem, ao lado de um parágrafo: \"isso aqui vale\". Ao lado de outro: \"isso aqui ninguém faz\".{/i}"
-    "{i}Você vai direto ao capítulo de incidente, problema e mudança e senta na mesa dos documentos, sob a luz da janela basculante.{/i}"
+    "{i}Você vai direto ao capítulo de incidente, problema e mudança e senta na mesa dos documentos.{/i}"
     "{i}Incidente é o que parou agora. Problema é a causa por trás. Mudança é o que se altera em produção, com pedido, janela e plano de volta.{/i}"
     "{i}Na margem do capítulo de problema, a mesma letra a lápis: \"todo mundo apaga o fogo, ninguém procura o fósforo\".{/i}"
     if energia_cansaco():
         "{i}Você relê o mesmo parágrafo três vezes antes de ele entrar. Mas entra.{/i}"
-    "{i}Você pensa no chamado 48213. Resolver sem escrever o que foi feito apaga o fogo e esconde o fósforo.{/i}"
+    "{i}Você pensa no chamado 48213.{/i}"
     "{i}Você copia no notebook as três definições com um exemplo de cada, nas suas palavras.{/i}"
     return
