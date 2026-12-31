@@ -112,7 +112,7 @@ init python:
         renpy.restart_interaction()
 
     def epi_abrir_celular():
-        if epi_mensagens():
+        if epi_mensagens() or empresas_pode():
             rw_audio_sfx("cell_vibration")
         renpy.show_screen("epilogo_painel", tipo="celular")
         renpy.restart_interaction()
@@ -242,13 +242,19 @@ style epi_luz_text:
 
 # ---------------- o quarto ----------------
 label epilogo_quarto:
+    $ jogos_epilogo = True
     $ set_time(21, 30)
     scene bg quarto_noite
     with fade
     "Oito semanas. Já é noite, e você ainda não guardou a mochila nem apagou a luz do quarto." id epilogo_quarto_954b343c
     window hide
+label epilogo_quarto_ficar:
     call screen epilogo_quarto
-    # Qualquer retorno apaga a luz, inclusive um valor padrão de ferramenta.
+    if _return == "empresas":
+        call empresas_caso from _epilogo_empresas_caso
+        window hide
+        jump epilogo_quarto_ficar
+    # Qualquer outro retorno apaga a luz, inclusive um valor padrão de ferramenta.
     $ rw_audio_ui("epilogo_interruptor")
     # A escolha do tocador volta para a trilha do roteiro, sem esperar nada.
     if rw_player_owned:
@@ -302,6 +308,22 @@ screen epilogo_quarto():
         pos (262, 588)
         action Function(epi_abrir_celular)
         alt _("Celular: mensagens")
+    # A mensagem da Bia já aparece na tela do aparelho; abrir é escolha de quem joga.
+    if empresas_pode() and not empresas_feitos:
+        button:
+            style "epi_etiqueta"
+            id "epi_bia"
+            pos (330, 596)
+            xsize 560
+            padding (14, 12)
+            action Function(epi_abrir_celular)
+            alt (__("Celular: mensagem da Bia.") + " " + empresas_mensagens()[0])
+            hbox:
+                spacing 14
+                add Transform(AMIGOS_DATA["st_estudante"]["portrait"], xysize=(78, 66), fit="cover") yalign 0.5
+                vbox:
+                    text empresas_nome("st_estudante") style "epi_etiqueta_text" size epi_tam(22) bold True substitute False
+                    text __("O GranaGo me mostrou um lembrete de consulta médica.") style "epi_etiqueta_text" size epi_tam(20) xmaximum 430 substitute False
     textbutton _("Mural"):
         style "epi_etiqueta"
         id "epi_mural"
@@ -377,8 +399,10 @@ screen epilogo_painel(tipo):
                         action Show("finais_album")
             elif tipo == "celular":
                 $ mensagens = epi_mensagens()
+                $ da_bia = empresas_pode()
+                $ recado = empresas_recado()
                 text _("Celular") style "nb_titulo"
-                if mensagens:
+                if mensagens or da_bia:
                     viewport:
                         id "epi_mensagens"
                         ymaximum 600
@@ -388,7 +412,21 @@ screen epilogo_painel(tipo):
                         vscrollbar_unscrollable "hide"
                         vbox:
                             spacing 14
-                            for nome, msg in mensagens:
+                            if da_bia:
+                                frame:
+                                    background Solid("#1f2730")
+                                    padding (26, 18)
+                                    xsize 1260
+                                    vbox:
+                                        spacing 8
+                                        text empresas_nome("st_estudante") size (tam - 2) color "#e8b765" bold True substitute False
+                                        for msg in empresas_mensagens():
+                                            text msg size tam color "#f4eee3" substitute False
+                                        textbutton (_("Chamar outra dupla") if empresas_feitos else _("Ajudar a Bia")):
+                                            style "painel_principal"
+                                            id "epi_ajudar_bia"
+                                            action [Hide("epilogo_painel"), Return("empresas")]
+                            for nome, msg in ([recado] if recado else []) + mensagens:
                                 frame:
                                     background Solid("#1f2730")
                                     padding (26, 18)
