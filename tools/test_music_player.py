@@ -26,7 +26,7 @@ def player():
     ns.update(store=store, renpy=renpy, RW_AUDIO_ASSETS={'music': {'a': 'a.ogg', 'b': 'b.ogg', 'menu': 'menu.ogg'}},
               rw_audio_allowed=lambda: True, rw_audio_background=lambda: 'bg campus_sala_dia',
               rw_audio_music_stop=Mock(), rw_audio_tick=Mock(), rw_audio_ui=Mock(), __=lambda s: s,
-              persistent=SimpleNamespace(rw_player_dica_vista=False), **data())
+              persistent=SimpleNamespace(rw_player_dica_vista=False), FAVORES_SO_LEMBRANCA=('robo',), **data())
     return ns, store, renpy
 
 
@@ -42,7 +42,9 @@ class MusicPlayerTests(unittest.TestCase):
     def test_reward_requires_completion_and_claim_is_idempotent(self):
         ns, s, r = player()
         self.assertFalse(ns['rw_player_receive']())
-        s.favores_dados = {'mostra': {'concluido': True}}
+        s.favores_dados = {'robo': {'concluido': True}}
+        self.assertFalse(ns['rw_player_receive']())
+        s.favores_dados['mostra'] = {'concluido': True}
         self.assertTrue(ns['rw_player_receive']())
         self.assertTrue(s.rw_player_owned)
         self.assertFalse(ns['rw_player_receive']())

@@ -1,5 +1,5 @@
 # Gerado por python tools/sombra_solas.py
-# Imagens de origem: 841b4b0e35ffb840
+# Imagens de origem: 3a9c5a3c5dfb6d05
 define SOMBRA_SOLAS = {
     'images/characters/aline/faixa.png': ((366.0, 1515, 63.7, 0), (577.0, 1517, 79.9, 0)),
     'images/characters/aline/neutral.png': ((383.0, 1522, 63.7, 0), (619.0, 1516, 99.4, 0)),
@@ -191,6 +191,14 @@ define SOMBRA_SOLAS = {
     'images/characters/nara/retorno_thinking.png': ((437.0, 1517, 48.6, 0), (547.5, 1510, 70.7, 0)),
     'images/characters/nara/thinking.png': ((438.5, 1514, 47.0, 0), (546.5, 1507, 69.7, 0)),
     'images/characters/npc_roommate/preocupado.png': ((404.5, 1487, 90.2, 18.5), (602.0, 1507, 52.9, -24.5)),
+    'images/characters/samuel/costas.png': ((381.5, 1508, 68.6, 28.0), (641.0, 1506, 70.2, -33.0)),
+    'images/characters/samuel/costas_apontando.png': ((382.0, 1507, 68.0, 28.0), (640.5, 1506, 70.7, -33.0)),
+    'images/characters/samuel/discutindo.png': ((329.0, 1508, 71.3, 47.5), (648.0, 1483, 122.0, -74.5)),
+    'images/characters/samuel/locutor.png': ((258.0, 1508, 82.1, 66.0), (735.5, 1495, 116.1, -108.0)),
+    'images/characters/samuel/neutral.png': ((259.5, 1507, 68.6, 105.0), (624.5, 1495, 118.3, 0)),
+    'images/characters/samuel/rindo.png': ((273.5, 1508, 84.8, 65.0), (726.0, 1503, 111.2, -88.5)),
+    'images/characters/samuel/tampinha.png': ((322, 1485, 62, 25), (660, 1460, 108, -50)),
+    'images/characters/samuel/thinking.png': ((338.5, 1508, 71.8, 46.5), (639.5, 1498, 121.5, -65.0)),
     'images/characters/saude_npc_celia/neutral.png': ((352.0, 1522, 60.5, 42.0), (584.5, 1512, 84.8, 0)),
     'images/characters/saude_npc_celia/positive.png': ((351.0, 1523, 61.6, 40.0), (584.5, 1513, 85.9, 0)),
     'images/characters/saude_npc_celia/retorno_neutral.png': ((351.0, 1521, 62.6, 40.5), (584.5, 1512, 85.9, 0)),
@@ -260,6 +268,14 @@ define SOMBRA_SOLAS = {
     'images/characters/st_techlead/neutral.png': ((398.0, 1489, 90.7, 27.5), (660.0, 1508, 64.8, -43.5)),
     'images/characters/st_techlead/serious.png': ((388.5, 1509, 76.1, 26.0), (631.5, 1509, 72.9, -30.0)),
     'images/characters/st_techlead/thinking.png': ((369.0, 1509, 68.0, 20.5), (619.5, 1505, 89.1, -48.0)),
+    'images/characters/yasmin/apontando.png': ((308.0, 1508, 85.3, 69.0), (671.0, 1497, 112.3, -85.0)),
+    'images/characters/yasmin/costas.png': ((337.0, 1505, 68.0, 80.5), (685.0, 1507, 71.3, -82.5)),
+    'images/characters/yasmin/costas_apontando.png': ((337.0, 1505, 67.0, 80.5), (683.5, 1507, 70.7, -82.0)),
+    'images/characters/yasmin/giz.png': ((365, 1500, 91, -20), (490, 1481, 75, -35)),
+    'images/characters/yasmin/neutral.png': ((348.0, 1507, 87.5, 63.0), (691.0, 1507, 94.0, -70.5)),
+    'images/characters/yasmin/positive.png': ((338.5, 1508, 83.7, 59.5), (682.0, 1505, 97.2, -67.5)),
+    'images/characters/yasmin/teimando.png': ((303.0, 1507, 88.6, 94.5), (712.5, 1505, 95.6, -95.5)),
+    'images/characters/yasmin/thinking.png': ((355.5, 1507, 89.1, 61.5), (693.5, 1507, 95.6, -71.0)),
     'images/planos_g2/pessoas/iara_envelope.webp': ((431.0, 1505, 83.2, 21.0), (566.5, 1509, 63.2, -23.0)),
     'images/evolucao/figurinos/co_dev_retorno.png': ((390.5, 1494, 89.1, 34.5), (681.0, 1508, 68.0, -63.0)),
     'images/evolucao/figurinos/co_dev_retorno_positive.png': ((389.5, 1497, 90.2, 35.5), (681.5, 1511, 70.7, -61.5)),

@@ -29,6 +29,7 @@ define LUGAR_TITULOS = {
     "academia": (_("Academia Passo Livre"), _("Laranjeiras")),
     "pontes": (_("Centro Pontes"), _("Centro comunitário, em Laranjeiras")),
     "casa_joice": (_("Casa da Joice"), _("Laranjeiras")),
+    "ladeira": (_("Rua da Ladeira"), _("Laranjeiras")),
 }
 
 init python:
