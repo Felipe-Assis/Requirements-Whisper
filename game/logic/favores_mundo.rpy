@@ -728,16 +728,16 @@ init 6 python:
         if store.im_semana_atual != semana or "convivencia_agenda" not in globals():
             return presentes
         agenda = list((convivencia_agenda() if agenda is None else agenda).values())
-        passeando = {e["cid"] for e in agenda}
+        passeando = {cid: e["poi"] for e in agenda for cid in (e["cid"],) + e.get("junto", ())}
         presentes = [cid for cid in presentes if cid not in passeando]
-        presentes.extend(e["cid"] for e in agenda if e["poi"] == poi_id and e["cid"] not in presentes)
+        presentes.extend(cid for cid, poi in passeando.items() if poi == poi_id)
         return presentes
 
     def favor_atividade(cid, poi_id, semana):
         """(ícone, frase) do balão: o título da primeira etapa aberta dessa pessoa no local."""
         if "convivencia_elegiveis" in globals():
             for encontro in convivencia_elegiveis(poi_id):
-                if encontro["cid"] == cid:
+                if cid in (encontro["cid"],) + encontro.get("junto", ()):
                     return ("conversando", __(encontro["atividade"]))
         for alvo, poi in FAVORES_ALVOS:
             a = favor_alvo(alvo)

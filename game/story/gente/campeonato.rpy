@@ -43,10 +43,7 @@ label gente_convite(cid):
         npc_roommate "Jogar? Eu? Jogo! Só não me põe pra marcar ninguém rápido. Nem médio."
         $ gente_convidar(cid)
     elif cid in GENTE_PRIMOS:
-        if renpy.showing("st_npc_rayane") and renpy.showing("st_npc_italo"):
-            st_npc_rayane "A gente vai!"
-            st_npc_italo "Eu ia dizer que ia pensar."
-        elif cid == "st_npc_rayane":
+        if cid == "st_npc_rayane":
             st_npc_rayane "A gente vai! Eu e o Ítalo. Ele só não sabe ainda."
         else:
             st_npc_italo "Posso pensar? Vou perguntar pra Rayane. ... Ih, ela já respondeu que a gente vai."

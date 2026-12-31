@@ -79,6 +79,10 @@ init python:
     def convivencia_encerrado(encontro_id):
         return encontro_id in getattr(store, "convivencia_memoria", {}) and not convivencia_reabre(encontro_id)
 
+    def convivencia_local_aberto(poi, semana):
+        dados = im_poi(poi)
+        return bool(dados) and dados.get("abre", 1) <= semana and poi not in (im_dados(semana) or {}).get("fechados", {})
+
     def convivencia_agenda():
         semana = getattr(store, "im_semana_atual", 0)
         if not 1 <= semana <= 8 or getattr(store, "im_bloco_atual", "principal") not in FAVORES_BLOCOS:
@@ -106,7 +110,7 @@ init python:
                 continue
             inicio = max(encontro["semana_min"], primeira + 1)
             fim = min(8, max(encontro["semana_max"], inicio))
-            if not inicio <= semana <= fim:
+            if not inicio <= semana <= fim or not convivencia_local_aberto(encontro["poi"], semana):
                 continue
             etapa = encontro["etapa"]
             if etapa and etapa not in favor_estado(encontro["favor"])["etapas"]:

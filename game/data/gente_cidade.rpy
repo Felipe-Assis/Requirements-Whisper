@@ -6,8 +6,8 @@ init 1 python:
     GENTE_ENCONTROS = {}
     for _gc_id, _gc_cid, _gc_poi, _gc_rota, _gc_ini, _gc_fim, _gc_favor, _gc_extra, _gc_atividade in (
         ("ivo_amendoeira", "saude_npc_ivo", "favor_praca", "saude", 5, 8, "", {"depois": ("ivo_praca",)}, _("De pé perto do banco de sempre")),
-        ("primos_bandejao", "st_npc_italo", "bandejao", "startup", 5, 8, "",
-            {"depois": ("italo_cafe", "rayane_orla"), "junto": ("st_npc_rayane",)}, _("Na fila do almoço, com Rayane")),
+        ("primos_bandejao", "st_npc_italo", "bandejao", "startup", 7, 7, "",
+            {"depois": ("italo_cafe", "rayane_orla"), "junto": ("st_npc_rayane",)}, _("Na fila do almoço")),
         ("joana_sessao", "st_npc_joana", "favor_cine_foyer", "startup", 6, 8, "", {}, _("Esperando a sessão com audiodescrição")),
         ("joana_livro", "st_npc_joana", "favor_cafe_esquina", "startup", 5, 8, "", {"depois": ("joana_cafe",)}, _("Terminando um livro perto da janela")),
         ("sergio_placar", "favor_sergio", "favor_galeria_balcao", "", 5, 6, "catalogo", {"quando": "gente_placar"}, _("Consertando o placar do campeonato")),

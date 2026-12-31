@@ -169,6 +169,10 @@ init 1 python:
         if (rota is None or rota not in ("", current_route()) or not gente_no_jogo() or gente_copa.get("feito")
                 or cid in gente_convidados() or gente_visto("convite_" + cid)):
             return False
+        # Um primo responde pelo outro: os dois já foram apresentados, e nenhum tem compromisso pendente.
+        if cid in GENTE_PRIMOS and (any(convivencia_primeira_semana(c, "") is None for c in GENTE_PRIMOS)
+                                    or convivencia_ocupados(store.im_semana_atual).intersection(GENTE_PRIMOS)):
+            return False
         # Quem só assiste não ocupa vaga, então Joice sempre pode ir.
         vagas = GENTE_VAGAS - len(gente_em_campo())
         return cid in ("joice", "st_mobile") or vagas >= (2 if cid in GENTE_PRIMOS else 1)
