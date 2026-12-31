@@ -287,3 +287,11 @@ Em 30/12/2026, um teste que cria repositórios temporários (`test_full_catalog`
 ## Suíte que compara capturas com as de outra rodada
 
 Em 30/12/2026, `seis_pontos_espaciais` acusou 18 falhas depois de os cenários melhorarem. As fotos iam para uma pasta fixa, e o Ren'Py compara cada captura com o arquivo que já existe lá. Use `rw_insp.cap(nome, maior)` e defina `RW_INSPECAO_DIR` numa pasta nova por rodada. Corrigido em `b6c733f5`, também em `audio_cenarios` e `cgs`.
+
+## Duas funções com o mesmo nome em arquivos diferentes
+
+Em 30/12/2026, `foto_titulo` da câmera apagou a função da foto da equipe, e o jogo caía no fim da cena da semana 8. O recorte do Ateliê tinha o mesmo defeito, com `atelie_corte`. O motor fica com a última definição e não avisa; o lint passa. As suítes da junção não cobriam a cena atingida. `tools/test_nomes_unicos.py` agora acusa o caso. Rode-o antes de cada junção.
+
+## Suítes em paralelo na mesma cópia dividem `game/saves`
+
+Em 30/12/2026, `campeonato` e `favores_portas` caíram com erro de arquivo, e `g1_planos` leu a preferência que `evo_luz` deixou. As três passaram depois. Antes de rodar em paralelo, ponha um arquivo vazio chamado `saves` dentro de `game/` da cópia: o motor desiste dessa pasta e cada suíte fica só com o próprio `--savedir`.

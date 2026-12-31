@@ -240,7 +240,7 @@ screen atelie_tela():
                     for chave, rotulo in (("brilho", _("Brilho")), ("contraste", _("Contraste")), ("saturacao", _("Saturação"))):
                         text __(rotulo) style "nb_secao" size (tam - 1)
                         bar value DictValue(e, chave, range=100, offset=-50, step=5) xsize 560 ysize 32 alt __(rotulo)
-                    use atelie_grupo(_("Recorte"), (("inteiro", _("Inteiro")), ("quadrado", _("Quadrado")), ("busto", _("Só em cima")), ("detalhe", _("Detalhe"))), e["corte"], (atelie_corte, v), "atelie_corte_", tam)
+                    use atelie_grupo(_("Recorte"), (("inteiro", _("Inteiro")), ("quadrado", _("Quadrado")), ("busto", _("Só em cima")), ("detalhe", _("Detalhe"))), e["corte"], (atelie_recorta, v), "atelie_corte_", tam)
                     use atelie_grupo(_("Moldura"), (("nada", _("Sem moldura")), ("fina", _("Fina")), ("foto", _("Foto antiga")), ("colorida", _("Na cor atual"))), e["moldura"], (atelie_moldura, v, m), "atelie_moldura_", tam)
                     hbox:
                         spacing 8

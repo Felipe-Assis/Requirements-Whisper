@@ -201,18 +201,20 @@ testsuite inspecao:
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         $ amigo_selecionado = "st_mentora"
+        $ contato_st_mentora = True
+        $ set_available("st_mentora")
         run Jump("chat_amigo")
         advance until screen "chat_with_backend"
-        type "Oi, tudo bem? Como foi seu dia hoje no escritorio?"
-        keysym "K_RETURN"
+        click id "chat_assunto_apresentacao"
+        pause until eval (chat_roteiro_pendente("st_mentora") is None)
         pause 0.3
-        type "Queria entender melhor o que a Bia quis dizer com facil no app."
-        keysym "K_RETURN"
-        pause 0.3
-        type "Valeu!"
-        keysym "K_RETURN"
+        click id "chat_escolha_continuar"
+        pause until eval (chat_roteiro_pendente("st_mentora") is None)
         pause 0.5
-        screenshot rw_insp.cap("chat_offline", maior)
+        assert eval (len(conversa_mensagens("st_mentora")) == 4)
+        screenshot rw_insp.cap("chat_conversa", maior)
+        click id "chat_fechar"
+        pause until not screen "chat_with_backend"
 
     # Composição das cenas: quadros antes do primeiro menu de cada cena.
     testcase cena_st_01:

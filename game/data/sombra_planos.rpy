@@ -80,3 +80,27 @@ init 10 python hide:
         favor_academia_estudio favor_academia_estudio_noite favor_academia_recepcao_manha
         favor_academia_recepcao_tarde favor_academia_recepcao_noite
     """)
+
+# Bancos, com ou sem gente, na escala de cada arte: os quatro pés do banco (frente esquerda, frente
+# direita, fundo direito, fundo esquerdo; o pé escondido é deduzido), a altura do assento, o corpo
+# no chão (x, y, raio, altura) e os dois calçados (x, y, raio); None nos dois se o banco está vazio.
+# Pose nova com assento entra aqui: tools/test_sombra_solas.py cobra.
+define SOMBRA_ASSENTOS = {
+    "images/planos_g2/pessoas/guto_banco.webp": (
+        ((55, 1265), (828, 1362), (970, 1225), (260, 1135)), 290, (500, 1240, 150, 1250), ((235, 1445, 82), (235, 1445, 82))),
+    "images/planos_g2/pessoas/rafa_banco.webp": (
+        ((270, 1225), (968, 1045), (755, 960), (57, 1140)), 270, (500, 1095, 150, 1050), ((800, 1500, 100), (910, 1300, 100))),
+    "images/planos_g2/pessoas/aline_banco.webp": (
+        ((245, 1435), (957, 1240), (764, 1135), (52, 1330)), 290, (530, 1290, 160, 1220), ((670, 1505, 100), (785, 1480, 90))),
+    "images/planos_g2/pessoas/tomas_banco.webp": (
+        ((110, 1205), (950, 1152), (882, 1113), (37, 1165)), 235, (440, 1160, 130, 1080), ((735, 1475, 95), (865, 1455, 90))),
+    "images/planos_g2/pessoas/banco_vazio.webp": (
+        ((110, 1205), (950, 1152), (882, 1113), (37, 1165)), 235, None, None),
+    "images/characters/joice/banco_neutral.png": (
+        ((432, 980), (1337, 868), (1133, 810), (247, 897)), 290, (650, 893, 150, 1050), ((780, 996, 85), (780, 996, 85))),
+    "images/characters/joice/banco_thinking.png": (
+        ((432, 980), (1337, 868), (1133, 810), (247, 897)), 290, (650, 893, 150, 1050), ((780, 996, 85), (780, 996, 85))),
+    # O banco é solto; o corpo e os tênis são do Antônio, que almoça nele na orla (favor_malu_sentado).
+    "images/favores/objetos/academia_banco.png": (
+        ((365, 893), (1350, 765), (1092, 680), (170, 795)), 330, (795, 800, 150, 1050), ((641, 927, 80), (948, 919, 80))),
+}

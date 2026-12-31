@@ -59,7 +59,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
 | P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
 | P05 | Emotes sem rosto | Na main, em `f68c5800`; falta o celular | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
-| D13 | Personagens que não encaixam | No jogo | junção `1fbb231e`; falta a sombra dos bancos do Guto e do Rafa |
+| D13 | Personagens que não encaixam | No jogo | junções `1fbb231e` e `4c5d7f8c`, com a sombra dos bancos; faltam os corpos cortados que a caixa de fala escondia |
 | D14 | Fonte padrão do jogo e dos aparelhos | Aprovado pelo dono, falta fazer | opção 1 (Source Sans 3 ajustada) dentro do celular e do notebook, DejaVu no SGC, opção A no resto, inclusive nas bancadas; troca depois de 2A, 2B, 2D e 2E |
 
 ## História e falas
