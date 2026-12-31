@@ -161,11 +161,13 @@ label co_05_entrevista:
                 co_solicitante "Pra mim, é ter que ficar ligando. E técnico meu perdendo o dia."
 
     show co_supervisora mesa_thinking at torre_mesa_centro
+    $ cam25_foco(0.5, y=0.6, z=1.12, t=3.0)
     "{i}Você pergunta quantas ligações da central são de gente cobrando andamento. [NOME_CO_SUPERVISORA] folheia o relatório e corre o dedo por uma coluna.{/i}"
     co_supervisora "Cobrança de andamento... 18\%. É quase uma em cada cinco ligações."
     if "co_p_ligacoes" in pistas_usadas:
         "{i}Você lembra dos risquinhos no post-it do Paulo. Alguém já estava contando.{/i}"
     co_supervisora "Isso é fila, é retrabalho... Olha, eu nunca tinha visto por esse lado."
+    $ cam25_sai(2.0)
     show co_solicitante mesa_neutral at torre_mesa_direita
     co_solicitante "Então, se a pessoa vê o que foi feito, ela não liga. E a sua fila diminui!"
     show co_supervisora mesa_neutral at torre_mesa_centro
