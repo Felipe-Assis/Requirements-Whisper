@@ -3,6 +3,7 @@
 # Em qualquer botão: ✓ é o que está escolhido; contorno grosso e ▶ é onde está o foco. O texto fica
 # centrado e o botão cresce para receber o ✓. Um padding novo apaga o do estado escolhido: quem
 # troca o de um *_botao declara os dois, como em padding (18, 10) e selected_padding (46, 10, 16, 10).
+# O mesmo vale para background e color: quem troca um deles declara também o insensitive_.
 #
 # Peças de cada produto (T01 e G09), com rota em "startup", "saude" ou "corporativo":
 #   use produto_assinatura(rota, subtitulo)            faixa do alto na cor da empresa
@@ -179,20 +180,26 @@ style produto_principal_text is text:
 style miudo_principal is produto_principal:
     background rw_placa("#5b3bc4")
     hover_background rw_placa("#36217f", "#c9f27a", foco=True)
+    insensitive_background rw_placa("#e6e1ef")
 
-style miudo_principal_text is produto_principal_text
+style miudo_principal_text is produto_principal_text:
+    insensitive_color "#66577d"
 
 style byebyefumo_principal is produto_principal:
     background rw_placa("#2563eb")
     hover_background rw_placa("#173b74", "#d6e4fb", foco=True)
+    insensitive_background rw_placa("#dbe0e7")
 
-style byebyefumo_principal_text is produto_principal_text
+style byebyefumo_principal_text is produto_principal_text:
+    insensitive_color "#52647a"
 
 style compasso_principal is produto_principal:
     background Solid("#42283f")
     hover_background pal_caixa("#29232c", "#e7c5b4", 5)
+    insensitive_background Solid("#ded7dd")
 
-style compasso_principal_text is produto_principal_text
+style compasso_principal_text is produto_principal_text:
+    insensitive_color "#655164"
 
 # Botão só de ícone, no fim da linha (a lixeira do GranaGo). Precisa de alt.
 style miudo_icone_botao is button:
@@ -245,6 +252,7 @@ style painel_principal is painel_botao:
 style painel_principal_text is painel_botao_text:
     color "#101820"
     hover_color "#101820"
+    insensitive_color "#a4adb7"
     bold True
 
 style painel_passo is frame:

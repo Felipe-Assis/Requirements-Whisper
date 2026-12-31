@@ -185,9 +185,11 @@ style caderno_botao_text is nb_botao_text:
 style caderno_principal is produto_principal:
     background rw_placa("#1f4a52")
     hover_background rw_placa("#163a41", "#ecd08a", foco=True)
+    insensitive_background rw_placa("#dfe4e6")
 
 style caderno_principal_text is produto_principal_text:
     font gui.notebook_font
+    insensitive_color "#4f5d65"
 
 # Os botões das empresas também aparecem nas bancadas: aqui só muda a letra.
 style notebook_miudo_botao is miudo_botao

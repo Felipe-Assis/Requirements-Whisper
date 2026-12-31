@@ -26,6 +26,28 @@ init python in rw_nb2:
         esquerda = 18 + 50 + 16 + titulo[0] + 16 + sub[0]
         return sub[1] <= 64 and esquerda + 20 <= 1620 - direita
 
+    BOTOES = [m + "_" + t for m in ("painel", "miudo", "byebyefumo", "compasso") for t in ("botao", "principal")] + ["caderno_principal"]
+
+    def contraste_dos_botoes():
+        """{estilo: (contraste desligado, contraste ligado, se o fundo é o mesmo)}."""
+        def luz(cor):
+            v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in renpy.color.Color(cor).rgb]
+            return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] + .05
+        def cores(nome, estado):
+            fundo, letra = renpy.style.Style(nome), renpy.style.Style(nome + "_text")
+            fundo.set_prefix(estado)
+            letra.set_prefix(estado)
+            fundo = fundo.background
+            return renpy.color.Color(getattr(fundo, "color", None) or fundo.child.color).hexcode, renpy.color.Color(letra.color).hexcode
+        def contraste(par):
+            claro, escuro = sorted(map(luz, par), reverse=True)
+            return round(claro / escuro, 2)
+        achado = {}
+        for nome in BOTOES:
+            desligado, ligado = cores(nome, "insensitive_"), cores(nome, "idle_")
+            achado[nome] = (contraste(desligado), contraste(ligado), desligado[0] == ligado[0])
+        return achado
+
     def cap(nome):
         """Só captura quando a execução indica a pasta."""
         pasta = os.environ.get("RW_INSPECAO_DIR")
@@ -105,6 +127,21 @@ label rw_nb2_nomes:
     doutora_2 "Obrigada por vir, gente, e esta segunda fala é comprida o bastante para passar para a outra linha do Histórico sem esbarrar em nada."
     co_supervisora "Esta é a terceira fala."
     return
+
+# Cada botão ligado e desligado, lado a lado.
+screen rw_nb2_desligados():
+    zorder 130
+    modal True
+    add "#101820"
+    vbox:
+        spacing 14
+        align (0.5, 0.5)
+        for nome in rw_nb2.BOTOES:
+            hbox:
+                spacing 30
+                text nome.replace("_", " ") xsize 460 color "#ffffff" size 26
+                textbutton "Enviar" style nome action NullAction()
+                textbutton "Enviar" style nome action None
 
 # Aplicativo de mentira, para provar a moldura sem depender das telas das outras frentes.
 screen rw_nb2_app(aparelho="celular"):
@@ -311,6 +348,17 @@ testsuite evo_notebook:
         $ chat_fechar()
 
     # Celular e notebook leem o mesmo registro: a novidade vista num aparelho some dos dois.
+    testcase botao_desligado_da_para_ler:
+        $ rw_nb2_b = rw_nb2.contraste_dos_botoes()
+        $ print("DESLIGADO " + repr(rw_nb2_b))
+        assert eval all(desligado >= 4.5 and ligado >= 4.5 for desligado, ligado, _igual in rw_nb2_b.values())
+        assert eval not any(igual for _desligado, _ligado, igual in rw_nb2_b.values())
+        run Show("rw_nb2_desligados")
+        pause until screen "rw_nb2_desligados"
+        pause 0.3
+        screenshot rw_insp.cap("botoes_desligados", False)
+        run Hide("rw_nb2_desligados")
+
     testcase novidade_some_dos_dois_aparelhos:
         $ rw_app_apresentar("chegada_startup", "startup", 1)
         $ conversa_entregar("st_mentora", "oi", "st_mentora", "Consegui a entrevista!")
