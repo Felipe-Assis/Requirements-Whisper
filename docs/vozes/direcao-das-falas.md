@@ -13,20 +13,22 @@ Trecho é o pedaço da fala que leva uma emoção. "Sem emoção" é o que ia co
 | `entrevista-doutoras-espera` | 15 | 23 | 14 (61%) | 28 | 0 (0%) |
 | `ligacao-incidente` | 57 | 71 | 54 (76%) | 117 | 0 (0%) |
 | `apresentacao-saude` | 40 | 61 | 29 (48%) | 74 | 0 (0%) |
-| `apresentacao-startup` | 39 | 64 | 36 (56%) | 82 | 0 (0%) |
+| `apresentacao-startup` | 39 | 64 | 36 (56%) | 83 | 0 (0%) |
 | `apresentacao-corporativo` | 31 | 43 | 26 (60%) | 58 | 0 (0%) |
 | `apresentacao-todas` | 9 | 14 | 8 (57%) | 14 | 0 (0%) |
-| `presenca-favores` | 98 | 163 | 92 (56%) | 200 | 0 (0%) |
-| `presenca-cidade` | 54 | 71 | 55 (77%) | 107 | 0 (0%) |
+| `presenca-favores` | 98 | 163 | 92 (56%) | 202 | 0 (0%) |
+| `presenca-cidade` | 54 | 71 | 55 (77%) | 108 | 0 (0%) |
 | `presenca-trabalho` | 51 | 74 | 48 (65%) | 94 | 1 (1,1%) |
-| `retomada` | 25 | 31 | 25 (81%) | 51 | 0 (0%) |
+| `retomada` | 25 | 31 | 25 (81%) | 52 | 0 (0%) |
 | `papo` | 3 | 3 | 3 (100%) | 6 | 0 (0%) |
 | `papo-vo-espera` | 13 | 22 | 14 (64%) | 40 | 0 (0%) |
-| **Total** | 527 | 771 | 492 (64%) | 1071 | 1 (0,1%) |
+| **Total** | 527 | 771 | 492 (64%) | 1076 | 1 (0,1%) |
+
+A tabela não conta os áudios da Joice, que entraram depois em `presenca-celular` e já nasceram com emoção em tudo.
 
 O único trecho sem emoção é a Dona Célia lendo em voz alta a pergunta do questionário. A fala leva `"leitura": true`. Sem isso, o `gera.py` e o `tools/voz_cena.py` recusam o lote.
 
-Em 108 falas escrevi `!!` ou `??` na frase em que a pessoa carrega mais. O grito fica por conta do `fala.py`, no máximo um por fala.
+Em 109 falas escrevi `!!` ou `??` na frase em que a pessoa carrega mais. O grito fica por conta do `fala.py`, no máximo um por fala.
 
 As falas que a coordenação dirigiu para a cena de prova entraram iguais ao modelo, menos as que a leitura do roteiro trocou depois. Por isso há um trecho da entrevista da Bia com animação em cinco falas seguidas, que não mudei.
 
@@ -84,4 +86,4 @@ As falas que a coordenação dirigiu para a cena de prova entraram iguais ao mod
 
 ## Falas da tela
 
-Ao dirigir, listei 14 falas em que faltava `!` ou `?` e 15 que soavam escritas. A coordenação decidiu as duas listas em 31/12. As 14 ganharam a pontuação e oito mudaram de texto, todas com o mesmo identificador. Três ficaram como estavam, porque são o jeito da pessoa: a "tração" do Vinícius, a "lembrança de molho" da Lia e "medalha não paga almoço", da Bia. As quatro da agenda semanal estão na revisão do Papo.
+Ao dirigir, listei 14 falas em que faltava `!` ou `?` e 15 que soavam escritas. A coordenação decidiu as duas listas em 31/12. As 14 ganharam a pontuação e oito mudaram de texto, todas com o mesmo identificador. Três ficaram como estavam, porque são o jeito da pessoa: a "tração" do Vinícius, a "lembrança de molho" da Lia e "medalha não paga almoço", da Bia. Três das quatro da agenda semanal mudaram depois, na revisão do Papo.
