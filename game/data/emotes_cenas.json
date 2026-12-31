@@ -649,7 +649,7 @@
    "id": 69
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:232",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:233",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "coracao",
@@ -658,7 +658,7 @@
    "id": 70
   },
   {
-   "source": "game/story/intermissoes/corporativo/s03.rpy:255",
+   "source": "game/story/intermissoes/corporativo/s03.rpy:256",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "gota",
@@ -789,7 +789,7 @@
    "id": 84
   },
   {
-   "source": "game/story/favores/22_um_convite.rpy:626",
+   "source": "game/story/favores/22_um_convite.rpy:629",
    "speaker": "npc_roommate",
    "character": "npc_roommate",
    "emote": "exclamacao",

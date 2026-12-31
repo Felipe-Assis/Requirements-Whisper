@@ -219,6 +219,7 @@ label im_corporativo_s3_descansar_refeitorio:
 # Parque do Aterro (descansar, S2+)
 # -------------------------------
 label im_corporativo_s3_descansar_aterro:
+    $ mar_aterro()
     "{i}Você atravessa a avenida e caminha quinze minutos até o Aterro. A torre do Grupo Vértice vai diminuindo atrás de você.{/i}"
     "{i}No gramado, um grupo joga futevôlei. Mais perto da água, alguém lê deitado na sombra de uma árvore enorme.{/i}"
     if energia_cansaco():

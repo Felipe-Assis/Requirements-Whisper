@@ -299,6 +299,7 @@ label im_corporativo_s7_ajudar_co_qualidade:
 # ---------------- Parque do Aterro ----------------
 
 label im_corporativo_s7_descansar_aterro:
+    $ mar_aterro()
     "{i}Quinze minutos a pé e a torre fica para trás. Quinta à tarde, o Aterro tem pouca gente: um grupo de idosos na ginástica, um cachorro correndo atrás de pombo.{/i}"
     if energia_cansaco():
         "{i}Você senta na grama, na sombra de uma árvore de copa larga, e fecha os olhos. O vento da baía faz o que o café não conseguiu.{/i}"
