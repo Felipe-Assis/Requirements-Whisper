@@ -320,11 +320,11 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por cima de `c7547600`:
 
 - [ ] Lote 5: conversas dos joguinhos (`5c7f26bc`). Lote 6: mais aplicativos (`586beec7`). Lote 7: mais notebook (`6d8fcf2a`), Histórico e tocador (`091ce25a`) e falas (`89650915`). Lote 8: mais Startup com P14 (`376a0380`). Lote 9: mais Corporativo com a divisão das falas (`1213e114`).
-- [ ] `evo/gente-historia` traz `evo/junta` antes de entrar; é a única com conflito.
+- [x] `evo/gente-historia` traz `evo/junta` antes de entrar; é a única com conflito.
 - [ ] **Guia:** `tools/guia/quadros.json:2050` cita a pergunta antiga da senha; agora é "A senha só muda depois de confirmar a identidade. Que caminho a central usa?"
 - [ ] **2B:** clique perdido em `fim_da_semana`, uma vez, sem repetir; pista no relatório da 2B. Lista repetida de aplicativos com a 2E (`NOTEBOOK_APPS` e `CEL_APPS`).
 - [ ] **2E:** no quarto do epílogo, o Notebook abre a nota da entrega, não a Mesa. Conferir se é o que queremos.
-- [ ] **Cabelo da Nina** (`evo/nina-cabelo`): entra depois de `evo/gente-historia`.
+- [x] **Cabelo da Nina** (`evo/nina-cabelo`): entra depois de `evo/gente-historia`.
 - [ ] **Provas (13h):** no lote 5, a `rede` falhou em três casos da Startup, porque a mensagem de Davi sobre o joguinho agora chega antes do convite de Rafa. O jogo está certo; o teste foi corrigido em `ff8a771f`, no `evo/junta`. Os pilotos dos lotes 5, 8 e 9 não rodaram (o `junta.sh` não conhece esse formato) e vão no lote 10 com `junta2.sh`: três jeitos na Startup e três no Corporativo. A junção na main é o conjunto inteiro do lote 10, quando os lotes 5 a 10 passarem.
 - [ ] **Startup, tempo livre:** as escolhas novas da 3A encurtaram o que se lê em cerca de 60 cenas (10% a 37%). Voltou para a 3A repor com fala natural; o conjunto só entra na main depois disso. Medida: `python tools/palavras_por_cena.py main <branch> game/story`. As outras frentes não encurtaram nada, salvo três blocos da 3B (`scene_17b_hoje` −18%, `scene_17b_requisito` −13%, `scene_19` −1%).
 
@@ -349,3 +349,5 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [x] **Yasmin e Samuel (`c6d807f8`):** na junção desde 31/12, 15h08 (`cf199873`), com as 36 trocas e nenhuma fala gritada (eram 84). O tom da mão da avó foi acertado em `76dc052e`. Rodar na junção: `evo_voltas evo_robo evo_ladeira`. Gravar os três lotes `-espera`.
 - [ ] **Fim da história e quarto, 3D (`7e01694a`):** na junção desde 31/12, 15h15; revisão do Astra aberta. Rodar na junção: `epilogo_vivo evo_final finais finais_telas quarto_interativo quarto_progresso` e o piloto da Saúde. A 3E liga `epi_vaga_explorada` ao mostrar a vaga. `final_joice.png` ficou sem uso: decidir na limpeza e acertar o guia (`tools/guia/curadoria/joice.json`, `mundo.json`). 296 textos para o inglês.
 - [ ] **`test_fusoes`:** Lorena se funde consigo mesma em `st_16_codificacao.rpy:295`; com a frente da luz.
+- [ ] **Saúde e Rafael (`fb79f212`), gente da cidade (`ea74da6b`) e cabelo da Nina (`f1a3b657`):** na junção desde 31/12, 15h25 (`f36dafea`, `fff7ef7a`, `a85931e1`), lint limpo e 119.363 palavras (eram 115.926 antes das três). Releituras abertas: Opus na Saúde, Astra na gente da cidade. Rodar na junção: `evo_gente evo_gente_saude convivencia jogos_conversas mapa_convites mapa_presenca evo_lugar_titulo evo_lugar_chegada intermissoes agenda_semanal cidade_aberta cidade_viva planos_g2 favores campeonato audio_local fachadas_transporte encontros_semana7 joice` e o piloto das três rotas.
+- [x] **Conferência do sol:** a regra das 16h no coworking, no café e no Aterro virou 17h30, igual a `sol_baixo()`. Ela achou a cena da Bia no fim da história com pôr do sol às 17h20; agora são 17h40. Restam quatro avisos conhecidos: a areia, que é montada por código, e três recados de voz que ainda serão gravados (`resto-3`).
