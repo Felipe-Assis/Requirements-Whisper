@@ -28,5 +28,15 @@
     "id": "yasmin-c",
     "kind": "sprite",
     "dest": "yasmin-c.png"
+  },
+  {
+    "id": "largo-b2",
+    "kind": "bg",
+    "dest": "largo-b2.png"
+  },
+  {
+    "id": "largo-c2",
+    "kind": "bg",
+    "dest": "largo-c2.png"
   }
 ]

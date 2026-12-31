@@ -4,6 +4,14 @@ Na [segunda visita de O robô sou eu](../final.md), Yasmin dá as ordens e quem 
 
 ## O largo no fim da tarde
 
+| B2 · Na porta de casa | C2 · Debaixo da árvore |
+| --- | --- |
+| [![Escada diagonal, conserto de moto junto ao mural do passarinho e dominó ao lado da birosca](largo-b2.png)](largo-b2.png) | [![Trança no banco, bicicleta junto à subida e mural de peixes atrás da moto](largo-c2.png)](largo-c2.png) |
+
+Em B2 e C2, nove moradores dividem o largo e as lajes. A janela da avó fica à esquerda e a birosca à direita. Os três varais continuam visíveis em 16∶9. Para mostrar também a pipa e o alto do morro, alinhe o recorte ao topo. O recorte central dá mais espaço ao chão.
+
+### Primeira rodada
+
 | A · Escadaria central | B · Escada na fachada | C · Banco à sombra |
 | --- | --- | --- |
 | [![Janela verde, escadaria e banca de frutas](largo-a.png)](largo-a.png) | [![Janela azul, moradora regando as plantas e birosca de azulejo](largo-b.png)](largo-b.png) | [![Janela com vaso suspenso, vizinhos conversando e balcão amarelo](largo-c.png)](largo-c.png) |
@@ -18,8 +26,10 @@ Compare com a [entrada do Pontes](../../../../../../game/images/favores/bg/ponte
 
 ## Origem e receita
 
-Estudos originais gerados em 30/12/2026 com a ferramenta integrada `image_gen` do Codex, usando apenas as referências do projeto. O [estilo C](../../../../../arte/README.md) segue Emily. A proporção de Yasmin foi adaptada à idade. Os seis estudos aguardam escolha antes de entrar no jogo.
+Estudos originais gerados em 30/12/2026 com a ferramenta integrada `image_gen` do Codex, usando apenas as referências do projeto. O [estilo C](../../../../../arte/README.md) segue Emily. A proporção de Yasmin foi adaptada à idade. Os estudos aguardam escolha antes de entrar no jogo.
 
 Na raiz de uma cópia completa, use [prompts.json](prompts.json) com `tools/arte/gerar_codex.py`. As referências estão em ordem, com caminhos relativos à raiz. O passo `largo-b` usa a saída intermediária `largo-b-base` para retirar o quarto varal. Para os três estudos de Yasmin, use fundo transparente.
+
+B2 e C2 partem dos PNGs B e C desta pasta. Em C2, o terceiro varal passou para a varanda e a posição das duas pessoas junto ao banco foi ajustada. O último passo de ambos pinta os geladinhos na frente do freezer.
 
 Passe [saidas.json](saidas.json) e a pasta da geração a `tools/arte/posproc.py`, com destino em pasta de revisão vazia. Os largos são PNG RGB de 1536 × 1024. Os sprites são PNG RGBA de 1024 × 1536, com a figura de 1490 px e os pés a 22 px da base.
