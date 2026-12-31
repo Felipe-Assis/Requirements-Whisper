@@ -699,7 +699,7 @@ testsuite temas_restantes:
             click id "aviso_passar"
         advance until "Fim do trecho."
         # Cada um passa uma vez só, sem mexer no relógio, em registros ou em decisões.
-        assert eval momentos_vistos == ["mangas", "numero", "pudim", "formula", "aviso"]
+        assert eval momentos_vistos == ["lista", "mangas", "numero", "pudim", "formula", "aviso"]
         assert eval (game_hour, game_minute) == (18, 5) and not aprendizagem
         $ im_semana_atual = 3
         run Call("rw_tr_sub", "momentos_da_semana", 3)

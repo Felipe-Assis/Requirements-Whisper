@@ -1,9 +1,10 @@
 # momentos_curtos.rpy
-# Cinco momentos que toda rota vê: a blusa (semana 1), mudei de número (2), o pudim (3),
-# a fórmula (passagem para a 5) e o aviso (caminho da 6). Quatro entram em im_ponto_parada, por onde
-# as três rotas passam mesmo com o tempo livre pulado; o de Rafa entra na noite em casa da semana 2.
-# Nenhum tem resposta certa nem recompensa, nenhum mexe no relógio, e nenhuma fala futura depende
-# deles. momentos_vistos evita repetir. Junto, o cartaz da sopa (semana 6, opcional).
+# Momentos que toda rota vê: a lista na geladeira e a blusa (semana 1), mudei de número e a louça
+# de hoje (2), o pudim (3), a fórmula (passagem para a 5) e o aviso (caminho da 6). Entram em
+# im_ponto_parada, por onde as três rotas passam mesmo com o tempo livre pulado; mudei de número
+# entra na noite em casa da semana 2.
+# Nenhum tem resposta certa nem recompensa, e nenhum mexe no relógio. Só a louça volta depois: o
+# epílogo mostra o que ficou no papel (papel_louca). momentos_vistos evita repetir. Junto, o cartaz da sopa (semana 6, opcional).
 
 default momentos_vistos = []
 default momento_pudim = {}
@@ -35,8 +36,12 @@ label momentos_da_semana(semana):
     $ momento_relogio = show_clock
     # A hora do jogo ainda é a do fim da cena anterior: o relógio só atrapalharia.
     $ show_clock = False
+    if semana == 1 and momento_falta("lista"):
+        call momento_a_lista from _momento_a_lista
     if semana == 1 and momento_falta("mangas") and joice_conhece():
         call momento_tres_mangas from _momento_tres_mangas
+    elif semana == 2 and momento_falta("louca"):
+        call momento_louca_de_hoje from _momento_louca_de_hoje
     elif semana == 3 and momento_falta("pudim"):
         call momento_o_pudim from _momento_o_pudim
     elif semana == 4 and momento_falta("formula"):
@@ -53,6 +58,26 @@ label momentos_da_semana(semana):
     elif semana == 6 and not cartaz_sopa_visto and joice_conhece():
         call cartaz_sopa from _cartaz_sopa
     $ show_clock = momento_relogio
+    return
+
+
+# ---------------- semana 1: a lista por cima da escala ----------------
+
+# Também é por aqui que quem foi direto ao currículo conhece os dois papéis.
+label momento_a_lista:
+    $ momento_marcar("lista")
+    $ cam25_corta()
+    scene bg cozinha_noite
+    $ geladeira_prende("noite")
+    with dissolve
+    show screen geladeira_papeis(("lista", "escala"), cafe=True)
+    with dissolve
+    "{i}Domingo à noite, na cozinha. A lista de compras ganhou café e continua presa por cima da escala da louça.{/i}"
+    "{i}Você fez a escala em novembro, com QR code e tudo. Pessoas cadastradas: por enquanto, você.{/i}"
+    hide screen geladeira_papeis
+    $ geladeira_solta()
+    scene black
+    with dissolve
     return
 
 
@@ -225,6 +250,62 @@ screen momento_contatos():
             text __("Chama e cai. Logo depois chega outra mensagem: “falei q to sem áudio, faz logo”. Por este número, quem responde é sempre quem está pedindo.") style "co_porta_texto" size tam color "#ffe2a0"
         elif dito == "vo":
             text __("A avó atende feliz e pergunta se ele jantou. Do Léo ela só sabe que ele foi ao mercado a pé.") style "co_porta_texto" size tam color "#ffe2a0"
+
+
+# ---------------- semana 2: a louça de hoje ----------------
+
+label momento_louca_de_hoje:
+    $ momento_marcar("louca")
+    $ cam25_corta()
+    scene bg cozinha_noite
+    $ geladeira_prende("noite")
+    show npc_roommate base_positive at planos_pessoa(1010, 1230, 0.74)
+    with dissolve
+    "{i}Domingo à noite. [NOME_NPC_ROOMMATE] está na pia, lavando a própria caneca, com espuma até o pulso. O resto da louça ainda não tem dono.{/i}"
+    menu:
+        "{i}Você olha a escala, embaixo da lista de compras. Desta vez, pergunta.{/i}"
+        "Quando foi a última vez que você abriu a escala que eu fiz?":
+            pass
+    show npc_roommate base_thinking
+    npc_roommate "Em novembro! Pediu senha, e eu assim, com a mão cheia de espuma. Só queria saber se era a minha vez."
+    show npc_roommate base_positive
+    menu (tipo="conversa"):
+        npc_roommate "Mas e o estágio, tá como?"
+        "Cansa, mas estou gostando":
+            npc_roommate "Dá pra ver. Você chega em casa falando dele antes de tirar o tênis."
+        "Ainda não sei se levo jeito":
+            npc_roommate "Duas semanas, pô! Eu levei mais que isso pra acertar o arroz, e você come até hoje."
+        "Hoje eu não quero pensar nisso":
+            npc_roommate "Fechou. Pega o pano, então. Secar não exige pensamento nenhum."
+    "{i}Com a mão pingando, ele aponta a geladeira com o cotovelo.{/i}"
+    npc_roommate "Escreve aí quem lava hoje. À caneta, bem grande, que é pra eu ler daqui."
+    $ papel_louca = "branco"
+    show screen geladeira_papeis(("escala_nome",), 1400)
+    with dissolve
+    menu (coluna=(500, 700)):
+        "{i}Tem uma caneta em cima da geladeira. O lugar que sobrou no papel é por cima do QR code.{/i}"
+        "Escrever [NOME_NPC_ROOMMATE!tu]":
+            $ papel_louca = "rafa"
+            $ rw_audio_sfx("pen_mark")
+            npc_roommate "Pô, o meu nome, e à caneta! Nem dá pra recorrer."
+        "[louca_opcao_inicial()]":
+            $ papel_louca = "inicial"
+            $ rw_audio_sfx("pen_mark")
+            npc_roommate "Assumiu por escrito! Agora não tem senha que te salve."
+        "Deixar em branco":
+            npc_roommate "Em branco? Então quem escolhe é a louça."
+    hide screen geladeira_papeis
+    $ geladeira_prende("noite", "nome")
+    with dissolve
+    if papel_louca == "branco":
+        "{i}O papel continua na geladeira, com o QR code inteiro e nenhum nome.{/i}"
+    else:
+        "{i}A lista de compras vai para o lado. Da pia, dá para ler quem lava, sem encostar em nada.{/i}"
+    $ geladeira_solta()
+    hide npc_roommate
+    scene black
+    with dissolve
+    return
 
 
 # ---------------- semana 3: o pudim ----------------

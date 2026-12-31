@@ -8,6 +8,7 @@
 default epi_mural_cg = None
 # A vaga do convite final, guardada para voltar dos créditos ao mesmo convite.
 default epi_vaga = None
+default epi_relogio = True
 default epi_vaga_fala = ""
 # Lembrança opcional entre partidas: só {"rota": id, "cg": id}. Nada de nome,
 # texto livre ou foto de favor; a validação descarta qualquer outra coisa.

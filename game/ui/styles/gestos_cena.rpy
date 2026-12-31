@@ -32,17 +32,6 @@ init python:
             antes = (quando, alvo)
         return altura, t < 2.6 + 0.12 * quantas
 
-# M03.5: o celular da mãe de Vinícius, visto de perto por cima da ilustração do palco.
-label rw_detalhe_celular:
-    window hide
-    $ renpy.show("cg_detalhe_celular", layer="cg")
-    with corte_de_plano
-    pause 2.6
-    $ renpy.hide("cg_detalhe_celular", layer="cg")
-    with corte_de_plano
-    window auto
-    return
-
 # M03.8: a tirinha desce e sai; fica a cortiça.
 transform rw_tirinha_sai:
     yoffset 0

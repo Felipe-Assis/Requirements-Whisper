@@ -79,6 +79,7 @@ label co_08_casa_sem2:
             $ papo_guardar("co_dev", "co_s2_moldura:4")
             $ conversa_entregar("grupo_corporativo", "co_s2_placa", "co_dev", __("📷 “NAO MEXER - JT 2010” numa moldura dourada. Na plaquinha: “Era para trocar na semana seguinte”"), lida=True)
             hide co_dev
+            $ advance_minutes(10)
             call mensagem_recebida_entrada("co_legado") from _feedback_co_08_casa_sem2_60
             show co_legado portrait at retrato_remoto
             with dissolve
@@ -116,7 +117,7 @@ label co_08_casa_sem2:
     hide co_dev
     with dissolve
 
-    $ advance_minutes(15)
+    $ advance_minutes(5 if co_placa_kaua == "semana" else 15)
     "{i}Antes de dormir, você pega o celular de novo.{/i}"
     call momento_mudei_de_numero from _momento_numero_corporativo
     "Quem será que ainda está online?"

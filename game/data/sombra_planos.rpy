@@ -49,10 +49,15 @@ init 10 python hide:
     pisos((-555, 165), (49, 41, 52), .60, """
         favor_praca_feira_ocupada favor_praca_manha favor_praca_tarde favor_orla_manha favor_orla_tarde
         copa_aterro_dia cafe_esquina_exterior_dia pontes_rua pontes_calcada favor_jardim_joice
+        favor_ladeira_largo ladeira_escada ladeira_balcao ladeira_laje
     """)
+    # O sol baixo vem de trás do morro: no largo a sombra cai para quem olha; na laje, para a cidade.
+    pisos((-110, 330), (49, 35, 60), .60, "favor_ladeira_largo_dourada ladeira_escada_dourada ladeira_balcao_dourada")
+    pisos((110, -120), (49, 35, 60), .60, "ladeira_laje_dourada")
     pisos((480, 156), (23, 21, 36), .60, """
         favor_praca_feira_ocupada_noite favor_praca_noite favor_orla_noite copa_aterro_noite
         pontes_rua_noite pontes_calcada_noite favor_jardim_joice_noite
+        favor_ladeira_largo_noite ladeira_balcao_noite
     """)
     pisos((-320, 110), (37, 33, 47), .36, """
         favor_aterro_abrigo favor_aterro_abrigo_exposicao favor_aterro_abrigo_noite
