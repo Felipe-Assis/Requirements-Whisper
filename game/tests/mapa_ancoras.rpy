@@ -87,6 +87,8 @@ testsuite mapa_ancoras_inspecao:
         $ rw_ft_info["duracao"] = 30.0
         $ rw_ft_info["relogio"] = False
         $ rw_ft_cartao = False
+        # O aviso "Jogo salvo" some no meio das duas capturas.
+        $ _autosave = False
         run Jump("rw_fachadas_transicao_direta")
         pause until screen "im_transicao"
         pause 0.5
