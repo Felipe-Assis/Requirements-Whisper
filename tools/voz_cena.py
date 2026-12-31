@@ -2,8 +2,8 @@
 
     py -3 -B tools/voz_cena.py
 
-O texto vem sempre do roteiro. Os lotes terminados em -espera trazem falas que ainda estão
-em outra branch: cada uma entra sozinha quando o identificador dela aparecer no roteiro.
+O texto vem sempre do roteiro. Lote terminado em -espera fica fora do jogo e da gravação, até o texto
+ou a aprovação dele fechar. Para entrar, as falas passam para um lote sem -espera.
 """
 
 from collections import Counter
@@ -98,10 +98,10 @@ def grupo(lote):
 def monta():
     falas, saida = roteiro(), {}
     for lote, itens in lotes().items():
-        for item in itens if lote != "papo" else ():
+        if lote.endswith("-espera") or lote.startswith("papo"):
+            continue
+        for item in itens:
             if item["id"] not in falas:
-                if lote.endswith("-espera"):
-                    continue
                 raise ValueError(f"{lote}: {item['id']} não está no roteiro. A fala mudou depois do lote.")
             quem = item["quem"]
             saida[item["id"]] = {"quem": quem, "texto": tela(falas[item["id"]][1].texto),
@@ -109,7 +109,9 @@ def monta():
     return "{\n" + ",\n".join(f" {json.dumps(i)}: {json.dumps(v, ensure_ascii=False)}" for i, v in saida.items()) + "\n}\n"
 
 
-def rota(arquivo):
+def rota(arquivo, quem):
+    if arquivo == AGENDA:
+        return {"developer_requirements": "Saúde", "st_mentora": "Startup", "co_mentora": "Corporativo"}[quem]
     for pedaco, nome in (("startup", "Startup"), ("corporativo", "Corporativo"), ("saude", "Saúde"), ("story/act", "Saúde")):
         if pedaco in arquivo and "scene_1_quarto" not in arquivo:
             return nome
@@ -120,17 +122,17 @@ def quem_fala():
     """A tabela por pessoa. O texto de cima, até o marco, é escrito à mão."""
     fichas = json.loads((RAIZ / "docs/vozes/fichas.json").read_text("utf-8"))["fichas"]
     falas, onde, espera = roteiro() | papo(), {}, Counter()
-    for itens in lotes().values():
+    for lote, itens in lotes().items():
         for item in itens:
             onde.setdefault(item["quem"], Counter())
-            if item["id"] in falas:
+            if not lote.endswith("-espera"):
                 onde[item["quem"]][falas[item["id"]][0]] += 1
             else:
                 espera[item["quem"]] += 1
-    linhas = ["| Pessoa | No roteiro de hoje | Esperam texto | Rotas | Onde, e quantas em cada arquivo |", "|---|---|---|---|---|"]
+    linhas = ["| Pessoa | Prontas | Em espera | Rotas | Onde, e quantas em cada arquivo |", "|---|---|---|---|---|"]
     for quem in sorted(onde, key=lambda q: fichas[q]["nome"]):
         arquivos = onde[quem]
-        rotas = ", ".join(sorted({rota(a) for a in arquivos}))
+        rotas = ", ".join(sorted({rota(a, quem) for a in arquivos}))
         lugares = ", ".join(f"`{a.removeprefix('story/')}` {n}" for a, n in sorted(arquivos.items()))
         linhas.append(f"| {fichas[quem]['nome']} (`{quem}`) | {arquivos.total()} | {espera[quem] or ''} | {rotas} | {lugares} |")
     return QUEM_FALA.read_text("utf-8").split(MARCO)[0] + MARCO + "\n" + "\n".join(linhas) + "\n"

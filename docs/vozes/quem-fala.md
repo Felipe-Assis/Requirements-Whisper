@@ -11,14 +11,16 @@ As falas do jogo que têm voz. O texto vem do roteiro e a direção de cada uma 
 | `retomada` e `papo` | "Onde eu parei" e os áudios do celular, explicados abaixo |
 | `presenca-*` | A fala que abre ou fecha a presença dos outros, na cidade, no trabalho e nos favores |
 
-Um lote com `-espera` no nome traz falas que ainda estão em outra branch. Cada uma entra sozinha no jogo quando a branch for juntada e o programa rodar de novo. Se o texto mudar antes disso, o teste da cena inteira acusa.
+Um lote com `-espera` no nome fica fora do jogo e da gravação, mesmo quando as falas dele já existem no roteiro. Quando o texto ou a aprovação fechar, refaça o lote com a versão final, passe as falas para o lote sem `-espera` e rode o programa. O teste acusa se uma cena importante ficar com fala fora de lote.
 
-| Espera texto de | Lote | Falas |
+| Lote | Espera | Falas |
 |---|---|---|
-| `evo/3b-j05` | `entrevista-doutoras-espera` | 15, da Emily. Quatro falas dela saem da cena no lugar destas |
-| `evo/3c` | `ligacao-incidente-espera` | 7, da Rosângela e do Kauã. Três falas saem da cena no lugar destas |
-| `evo/criancas` | `presenca-robo-espera` | A cena do robô inteira: Yasmin, Samuel e Aline. O dono reprovou as vozes e as falas das crianças em 31/12. Não gravar antes de ele aprovar as novas |
-| `evo/3e` | O lote que a própria frente escrever | As ligações da Vó, que hoje tem uma fala só |
+| `entrevista-doutoras-espera` | A `evo/3b-j05` entrar e a divisão das falas da Saúde, aprovada em 31/12, fechar | 15, hoje todas da Emily. Quatro passam para as médicas: três para a Nathalia e uma para a Michelle, com texto novo |
+| `ligacao-incidente-espera` | A `evo/3c` entrar | 7, da Rosângela e do Kauã |
+| `papo-vo-espera` | A `evo/3e` entrar | 13 áudios da Vó. Em cada partida chegam dois: o do mamoeiro, na semana 2, e o do fim, que muda com a rota e com a ligação. Com a mensagem da abertura, são três falas, fora as ligações |
+| `presenca-robo-espera` | O dono aprovar a proposta da `evo/criancas` | 21, a cena do robô inteira: Yasmin 11, Samuel 3 e Aline 7. As vozes e as falas das crianças foram reprovadas em 31/12 |
+
+Nenhum lote tem fala do telefone da `scene_2`, nem das cenas 12 e 20. Da cena 3 há só a Daiana oferecendo café, que a divisão não muda. Dos casos do Corporativo que mudam de pessoa, nenhum está em lote.
 
 ## O que fica sem voz
 
@@ -47,9 +49,9 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 
 <!-- Daqui para baixo quem escreve é tools/voz_cena.py. -->
 
-| Pessoa | No roteiro de hoje | Esperam texto | Rotas | Onde, e quantas em cada arquivo |
+| Pessoa | Prontas | Em espera | Rotas | Onde, e quantas em cada arquivo |
 |---|---|---|---|---|
-| Aline (`favor_aline`) | 15 |  | Todas | `favores/13_voluntariado.rpy` 5, `favores/23_robo.rpy` 7, `intermissoes/convivencia.rpy` 3 |
+| Aline (`favor_aline`) | 8 | 7 | Todas | `favores/13_voluntariado.rpy` 5, `intermissoes/convivencia.rpy` 3 |
 | Antônio (`favor_malu`) | 6 |  | Todas | `favores/12_academia.rpy` 4, `intermissoes/convivencia.rpy` 2 |
 | Bento (`favor_bento`) | 6 |  | Todas | `favores/14_animais.rpy` 5, `intermissoes/convivencia.rpy` 1 |
 | Bia (`st_estudante`) | 27 |  | Startup | `intermissoes/startup/mentoria.rpy` 1, `rota_startup/st_05_entrevista.rpy` 26 |
@@ -65,7 +67,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Dra. Michelle (`doutora_1`) | 16 |  | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 16 |
 | Dra. Nathalia (`doutora_2`) | 22 |  | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 18, `intermissoes/saude/mentoria_encontros.rpy` 4 |
 | Edson (`co_solicitante`) | 7 |  | Corporativo, Todas | `interiores/ladeira.rpy` 1, `rota_corporativo/co_05_entrevista.rpy` 3, `rota_corporativo/co_16b_incidente.rpy` 3 |
-| Emily (`developer_requirements`) | 30 | 15 | Saúde, Todas | `logic/agenda_semanal.rpy` 8, `act1_descoberta/scene_2_escritorio.rpy` 13, `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 6, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 1 |
+| Emily (`developer_requirements`) | 30 | 15 | Saúde | `logic/agenda_semanal.rpy` 8, `act1_descoberta/scene_2_escritorio.rpy` 13, `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 6, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 1 |
 | Guto (`favor_guto`) | 6 |  | Todas | `favores/05_jantar.rpy` 3, `intermissoes/convivencia.rpy` 3 |
 | Heitor (`developer_project`) | 4 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act4_arquitetura/scene_14_discussao_arquitetura.rpy` 1, `intermissoes/saude/s02.rpy` 2 |
 | Helena Duarte (`favor_helena`) | 11 |  | Todas | `favores/01_mostra.rpy` 6, `favores/02_prova.rpy` 3, `intermissoes/convivencia.rpy` 2 |
@@ -89,15 +91,15 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Renato Nakamura (`copa_renato`) | 7 |  | Todas | `favores/16_campeonato.rpy` 5, `intermissoes/convivencia.rpy` 2 |
 | Robert (`developer_management`) | 4 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 3 |
 | Rosângela (`co_supervisora`) | 11 | 6 | Corporativo, Todas | `intermissoes/convivencia.rpy` 1, `intermissoes/corporativo/s07.rpy` 1, `rota_corporativo/co_05_entrevista.rpy` 3, `rota_corporativo/co_16b_incidente.rpy` 6 |
-| Samuel (`samuel`) | 3 |  | Todas | `favores/23_robo.rpy` 3 |
+| Samuel (`samuel`) | 0 | 3 |  |  |
 | Seu Ademar (`favor_ademar`) | 9 |  | Todas | `favores/06_cineclube.rpy` 5, `interiores/ladeira.rpy` 2, `intermissoes/convivencia.rpy` 2 |
 | Seu Ivo (`saude_npc_ivo`) | 7 |  | Saúde, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 3, `intermissoes/saude/retornos_pessoas.rpy` 2 |
 | Sérgio (`favor_sergio`) | 7 |  | Todas | `favores/11_catalogo.rpy` 6, `intermissoes/convivencia.rpy` 1 |
 | Sônia (`saude_npc_recepcao`) | 10 |  | Saúde, Todas | `encontros_semana7.rpy` 2, `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 2, `intermissoes/saude/s02.rpy` 4 |
-| Tainá (`st_mentora`) | 33 |  | Startup, Todas | `logic/agenda_semanal.rpy` 9, `rota_startup/st_01_chegada.rpy` 6, `rota_startup/st_02_reuniao_ciclo.rpy` 1, `rota_startup/st_05_entrevista.rpy` 16, `rota_startup/st_14_comemoracao.rpy` 1 |
+| Tainá (`st_mentora`) | 33 |  | Startup | `logic/agenda_semanal.rpy` 9, `rota_startup/st_01_chegada.rpy` 6, `rota_startup/st_02_reuniao_ciclo.rpy` 1, `rota_startup/st_05_entrevista.rpy` 16, `rota_startup/st_14_comemoracao.rpy` 1 |
 | Tomás Azevedo (`copa_tomas`) | 7 |  | Todas | `favores/16_campeonato.rpy` 5, `intermissoes/convivencia.rpy` 2 |
-| Valéria (`co_mentora`) | 17 |  | Corporativo, Todas | `logic/agenda_semanal.rpy` 8, `rota_corporativo/co_01_chegada.rpy` 5, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 2 |
+| Valéria (`co_mentora`) | 17 |  | Corporativo | `logic/agenda_semanal.rpy` 8, `rota_corporativo/co_01_chegada.rpy` 5, `rota_corporativo/co_14_comemoracao.rpy` 2, `rota_corporativo/co_16b_incidente.rpy` 2 |
 | Vinícius (`st_ceo`) | 18 |  | Startup | `rota_startup/st_02_reuniao_ciclo.rpy` 4, `rota_startup/st_05_entrevista.rpy` 10, `rota_startup/st_14_comemoracao.rpy` 4 |
-| Vó (`vo`) | 1 |  | Todas | `act1_descoberta/scene_1_quarto.rpy` 1 |
-| Yasmin (`yasmin`) | 11 |  | Todas | `favores/23_robo.rpy` 11 |
+| Vó (`vo`) | 1 | 13 | Todas | `act1_descoberta/scene_1_quarto.rpy` 1 |
+| Yasmin (`yasmin`) | 0 | 11 |  |  |
 | Ítalo (`st_npc_italo`) | 5 |  | Startup, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/startup/mentoria.rpy` 1, `intermissoes/startup/retornos_pessoas.rpy` 2 |

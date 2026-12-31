@@ -7,7 +7,7 @@
  {"id": "st_01_chegada_86eada67", "quem": "st_mobile", "trechos": [["enthusiasm", "Fala!"], ["neutral", "Chegou na hora certa, o build acabou de passar."]], "telefone": false},
  {"id": "st_01_chegada_fa6fd3ba", "quem": "st_mentora", "trechos": [["neutral", "E a Lorena cuida da qualidade e da pesquisa com usuários."], ["awe", "Ela lê todas as avaliações das lojas, todas mesmo!"]], "telefone": false},
  {"id": "st_01_chegada_f6d09be9", "quem": "st_qualidade", "trechos": [["affection", "Oi, prazer!"], ["neutral", "Desculpa a cara, é que eu tô lendo uma avaliação de uma estrela."]], "telefone": false},
- {"id": "st_01_chegada_36328e2d", "quem": "st_qualidade", "trechos": [["neutral", "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando “cadê a evidência?”."]], "telefone": false},
+ {"id": "st_01_chegada_36328e2d", "quem": "st_qualidade", "trechos": [["neutral", "Primeiro eu leio, segundo eu junto as parecidas, terceiro eu trago pra equipe. E se prepara, que eu vivo perguntando:"], ["determination", "Cadê a evidência?"]], "telefone": false},
  {"id": "st_01_chegada_298ec347", "quem": "st_mobile", "trechos": [["neutral", "Oito semanas, sete pessoas e um celular que trava. Tranquilo."]], "telefone": false},
  {"id": "st_01_chegada_d3305e62", "quem": "st_mobile", "trechos": [["neutral", "O app é Go. O celular é que ainda tá no loading."]], "telefone": false},
  {"id": "st_01_chegada_79818fc9", "quem": "st_mentora", "trechos": [["neutral", "Ignora o Davi. Ou não, às vezes ele acerta."]], "telefone": false},
