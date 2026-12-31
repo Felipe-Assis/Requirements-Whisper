@@ -621,7 +621,7 @@ label favor_conta_sopa_caminho:
             $ favor_escolher("conta_sopa", "encontro_joice", "claro")
             show joice campus_laugh at planos_pessoa(1130, 1240, 0.78)
             joice "Olhar de fora e dar palpite? Vamos! O pão eu já tenho."
-            $ sopa_chega_joice("retorno")
+            $ sopa_joice_aqui = True
         "Vou ali na cozinha e já volto. Boa aula!":
             $ favor_escolher("conta_sopa", "encontro_joice", "nenhum")
             joice "Boa cozinha! Se sobrar sopa, eu passo na volta."
@@ -662,6 +662,8 @@ label favor_conta_sopa_conferir:
             favor_guto "Prazer, Joice! Tem, e olha que a sopa dá menos trabalho."
             $ guto_joice_apresentados = True
         call sopa_apresenta_lia from _favor_conta_sopa_apresenta_lia_retorno
+        # Só agora ela e o colega de casa se conhecem.
+        $ sopa_chega_joice("retorno")
         if sopa_com_joice("preparar"):
             favor_lia "Igual da outra vez, então. Quem entende de planilha senta aqui na frente."
     else:
