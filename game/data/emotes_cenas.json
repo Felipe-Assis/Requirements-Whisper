@@ -593,7 +593,7 @@
    "id": 63
   },
   {
-   "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:64",
+   "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:77",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "tensao",
@@ -668,7 +668,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/saude/s03.rpy:90",
+   "source": "game/story/intermissoes/saude/s03.rpy:92",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "reticencias",
@@ -696,7 +696,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/saude/s02.rpy:129",
+   "source": "game/story/intermissoes/saude/s02.rpy:136",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "reticencias",
@@ -798,7 +798,7 @@
    "id": 85
   },
   {
-   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:68",
+   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:84",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "exclamacao",
@@ -816,7 +816,7 @@
    "id": 87
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:231",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:250",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "confete",
