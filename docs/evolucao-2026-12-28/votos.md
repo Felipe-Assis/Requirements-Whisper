@@ -562,3 +562,17 @@ Pedido novo. A coordenação propõe numa página antes de mudar a história.
 - **Vista do alto:** uma cena num ponto alto da ladeira, coerente com a cidade que o jogo já mostra. Isto troca a regra "ninguém comenta a vista" de `final.md`: pode comentar, como quem mora ali.
 - **Visitas:** outras pessoas do elenco passam pelo lugar com motivo próprio.
 - Fable 5.2 e Astra 6.3 criam separados, criticam um ao outro, e a coordenação fecha antes de implementar.
+
+## Crianças da ladeira e os jogos do celular (30/12/2026)
+
+> Para estender, alguma das crianças pode fazer comentários ou desafios sobre os jogos de celular também (ou ambas, você decide). fica como ideia
+
+**Situação:** ideia, sem compromisso de entrar. A coordenação decide se cabe.
+
+**Primeira leitura da coordenação.**
+
+- As duas crianças, cada uma do seu jeito: Samuel desafia, Yasmin discute a regra.
+- Partir dos três jogos que existem ("Cabe Mais Um", "Frescobol" e "Xô, Pombo!") e do que a pessoa jogou de verdade. Quem nunca abriu um jogo ouve outra fala, sem cobrança.
+- O Pingo já tem 10 pontos no "Xô, Pombo!", de uma rodada aberta com a pata. É o gancho mais natural.
+- O placar das crianças pode ficar a giz na parede da birosca. Elas não viram contato do celular nem entram na tabela do aplicativo.
+- Opcional, curto, sem prêmio e sem travar a missão.
