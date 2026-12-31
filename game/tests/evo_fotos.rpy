@@ -76,6 +76,11 @@ label evo_fotos_palco:
     "Depois."
     return
 
+label evo_fotos_expressao:
+    scene expression "bg " + evo_fotos_fundo as bg
+    "Fundo por expressão."
+    return
+
 label evo_fotos_favor:
     $ item_celular = evo_fotos_celular
     if evo_fotos_aceito:
@@ -90,6 +95,7 @@ label evo_fotos_favor:
     return
 
 default evo_fotos_local = "orla"
+default evo_fotos_fundo = ""
 default evo_fotos_etapa = "preparar"
 default evo_fotos_celular = True
 default evo_fotos_aceito = True
@@ -442,6 +448,17 @@ testsuite evo_fotos:
         $ evo_fotos_guardar()
         assert eval fotos_minhas.fotos[0]["lugar"] == "Rua da Ladeira"
         $ evo_camera_cap("ladeira-" + fundo)
+
+    testcase lugar_do_fundo_por_expressao:
+        # Como em st_sabado: scene expression "bg x" as bg.
+        parameter (fundo, lugar) = [("favor_republica_cozinha", "Cozinha"), ("copa_aterro_dia", "Aterro do Flamengo"),
+            ("favor_aterro_abrigo_exposicao", "Aterro do Flamengo")]
+        $ evo_fotos_fundo = fundo
+        run Jump("evo_fotos_expressao")
+        advance until "Fundo por expressão."
+        assert eval not renpy.get_attributes("bg")
+        $ evo_fotos_guardar()
+        assert eval fotos_minhas.fotos[0]["lugar"] == lugar
 
     testcase pijama_de_rafa:
         parameter pose = ["neutral", "base_positive", "celular", "mesa", "retorno", "jantar"]

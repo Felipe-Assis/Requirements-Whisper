@@ -126,8 +126,7 @@ init python:
                           + self.fotos[indice + 1:])
 
     def foto_fundo():
-        atributos = renpy.get_attributes("bg") or ()
-        return atributos[0] if atributos else (store.cenario_local_ativo or "")
+        return nome_fundo_em_cena() or store.cenario_local_ativo or ""
 
     def foto_bloqueio():
         fundo = foto_fundo()
@@ -176,6 +175,7 @@ init python:
             ("praca", _("Praça")), ("sala_aula", _("Sala de aula")), ("escritorio", _("Escritório")),
             ("casarao", _("Casarão")), ("torre", _("Torre")), ("instituto", _("Instituto")),
             ("laboratorio", _("Laboratório")), ("republica", _("República")), ("ladeira", _("Rua da Ladeira")),
+            ("aterro", _("Aterro do Flamengo")),
         ):
             if trecho in fundo:
                 return __(nome)
