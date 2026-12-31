@@ -19,6 +19,17 @@ init python:
         if mid not in store.momentos_vistos:
             store.momentos_vistos.append(mid)
 
+    def momento_mural_novo(copa):
+        """O mural do quadro depois que o cartaz falso saiu: o aviso do balcão e uma notícia que todo mundo pode ler."""
+        noticia = _("COPA DO ATERRO\nA segunda rodada mudou:\ndas 14h para as 16h") if copa else _("ACHADOS E PERDIDOS\n14 guarda-chuvas\nna secretaria")
+        recado = _("leva água!") if copa else _("o meu é o preto")
+        campus_mural(Composite((1000, 740),
+            (70, 40), letreiro_suporte("nota", 400, 340, "#fff8eb"),
+            (100, 85), letreiro_texto(_("Confirme pedidos de matrícula no balcão"), 340, 250, 54, "#1b3f8a"),
+            (490, 270), letreiro_suporte("nota", 480, 420, "#ffe9ab"),
+            (525, 320), letreiro_texto(noticia, 410, 230, 50, "#42382d"),
+            (525, 580), letreiro_texto(recado, 410, 60, 44, "#77706a", uma_linha=True)))
+
 label momentos_da_semana(semana):
     $ renpy.dynamic("momento_relogio")
     $ momento_relogio = show_clock
@@ -392,7 +403,14 @@ label momento_o_aviso:
         "Estudante" "Nossa, eu nem li o endereço! Vou passar na secretaria antes da aula."
         "{i}Mais tarde, a estudante passa de novo pela sala. O cartaz não está mais no mural.{/i}"
         "Estudante" "Mostrei o endereço pra atendente, e ela veio aqui na mesma hora e tirou."
+    scene bg campus_sala_quadro
+    $ momento_mural_novo(copa_estado()["publica"] >= 2)
+    with dissolve
     "{i}Quando você sai, há um aviso escrito à mão no lugar: \"Confirme pedidos de matrícula no balcão\".{/i}"
+    if copa_estado()["publica"] >= 2:
+        "{i}Ao lado prenderam outro papel: a segunda rodada da Copa do Aterro mudou das duas para as quatro. Alguém escreveu embaixo: \"leva água!\".{/i}"
+    else:
+        "{i}Ao lado prenderam outro papel: catorze guarda-chuvas esperam os donos na secretaria. Alguém escreveu embaixo: \"o meu é o preto\".{/i}"
     scene black
     with dissolve
     return

@@ -238,6 +238,26 @@ testsuite evo_mensagens:
         advance until screen "choice"
         assert eval not momento_falta("formula") and conversa_mensagens("npc_roommate")[0]["semana"] == 5
 
+    # O papel novo do mural: a notícia da copa só aparece para quem já viu a troca de horário publicada.
+    testcase papel_no_mural:
+        parameter copa = [False, True]
+        run Start()
+        pause until screen "say"
+        $ rw_msg.preparar("startup", 5)
+        $ momentos_vistos = ["formula"]
+        if eval copa:
+            $ copa_gravar(dict(copa_estado(), publica=2))
+        run Call("rw_msg_cena", "momento_o_aviso")
+        advance until screen "momento_aviso_papel"
+        click id "aviso_tirinha"
+        advance until eval renpy.showing("campus_mural")
+        pause 1.0
+        screenshot rw_insp.cap("mural_copa" if copa else "mural_guarda_chuva")
+        advance until eval "prenderam outro papel" in _last_say_what
+        assert eval ("Copa do Aterro" in _last_say_what) == copa
+        advance until "Fim da cena."
+        assert eval not renpy.showing("campus_mural")
+
     # Uma partida inteira: até três por semana, a semana 8 com a sua, nada repetido nem com marca de cena.
     testcase percurso:
         parameter rota = ["startup"]
