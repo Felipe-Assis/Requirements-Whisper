@@ -3,6 +3,9 @@
 # Ninguém confirmou cópia da lista: o texto não afirma isso.
 # Pendente: leitura de alguém de proteção de dados (decisoes.md, P14).
 default st_aviso_frase = None
+# Os dois avisos só entram no notebook depois de enviados.
+default st_aviso_enviado = False
+default st_aviso_segundo = None
 
 init python:
     ST_AVISO_FRASES = {
@@ -18,10 +21,19 @@ init python:
             __("Ainda não sabemos se alguém copiou a lista. O Otávio está conferindo os acessos, e a gente escreve de novo quando terminar."),
             __("Dúvidas: responda a esta mensagem.\nVinícius, GranaGo")))
         return {"id": "st_doc_aviso", "rota": "startup", "titulo": _("Aviso para as 212 pessoas"), "origem": _("Sexta, semana 6"),
-                "estado": _("Enviado antes das 18h"), "corpo": corpo, "linhas": [], "limite": ""}
+                "estado": _("Enviado antes das 18h") if st_aviso_enviado else _("Rascunho para assinar"), "corpo": corpo, "linhas": [], "limite": ""}
+
+    def st_aviso_segundo_documento():
+        partes = [__("Já ligaram para uma pessoa em nosso nome, falando da bolsa. Se ligarem para você, desligue. Nós não ligamos."),
+                  __("Na quinta de manhã, a lista de telefones foi aberta duas vezes por alguém de fora. Não sabemos quem foi, nem se a lista foi copiada.")]
+        if st_aviso_segundo == "acesso":
+            partes.reverse()
+        partes.append(__("O acesso está fechado desde a tarde de sexta.\n\nDúvidas: responda a esta mensagem.\nVinícius, GranaGo"))
+        return {"id": "st_doc_aviso_2", "rota": "startup", "titulo": _("Segundo aviso para as 212 pessoas"), "origem": _("Quarta, semana 7"),
+                "estado": _("Enviado"), "corpo": "\n\n".join(partes), "linhas": [], "limite": ""}
 
     def st_aviso_documentos():
-        return [st_aviso_documento()] if st_aviso_frase else []
+        return ([st_aviso_documento()] if st_aviso_enviado else []) + ([st_aviso_segundo_documento()] if st_aviso_segundo else [])
 
     ST_DOCUMENTOS.append(st_aviso_documentos)
 
@@ -53,17 +65,37 @@ label st_aviso_escreve.pergunta:
     return
 
 
-# Quarta da semana 7: a Bia era uma das 212.
+# Quarta da semana 7: ligaram para uma das 212 pessoas. A primeira frase muda o que ela fez; ninguém perde nada.
 label st_aviso_bia:
-    if not st_aviso_frase:
+    if not st_aviso_enviado:
         return
-    $ renpy.dynamic("_st_frase")
-    $ _st_frase = __(ST_AVISO_FRASES[st_aviso_frase])
-    st_estudante "(mensagem) Ah, e o aviso do telefone chegou aqui! “[_st_frase]”"
-    if st_aviso_frase == "instavel":
-        st_estudante "(mensagem) Essa primeira frase eu não entendi. Aí eu li o resto e entendi até demais."
+    $ renpy.dynamic("_st_ordem")
+    st_estudante "(mensagem) Ah, e ligaram hoje cedo pra Rayane, que mora comigo e também tava na lista. \"Aqui é da GranaGo, é sobre a bolsa.\""
+    if st_aviso_frase == "ligacao":
+        st_estudante "(mensagem) Ela falou \"vocês avisaram que não ligam\" e desligou na cara. Tô orgulhosa."
+    elif st_aviso_frase == "exposto":
+        st_estudante "(mensagem) Ela desconfiou, mas ficou na dúvida. Me ligou antes de responder."
     else:
-        st_estudante "(mensagem) Li uma vez e entendi. Já avisei em casa pra ninguém passar nada por telefone."
-    st_estudante "(mensagem) Descobriram se alguém copiou a lista?"
-    "{i}Você responde o que sabe: ainda não. Otávio continua conferindo, e ela vai saber por vocês.{/i}"
+        st_estudante "(mensagem) Ela já tinha falado o nome do banco quando estranhou. Desligou a tempo."
+    st_estudante "(mensagem) Pode contar pros outros, ela deixou. Só não põe o nome dela."
+    hide st_estudante
+    with dissolve
+    st_techlead "Terminei de olhar os acessos. Aqueles dois que não eram nossos vieram do mesmo lugar, na quinta de manhã."
+    st_techlead "Não dá pra saber quem foi. Dá pra dizer que aconteceu."
+    call mensagem_recebida_entrada("st_ceo") from _st_aviso_segundo
+    show st_ceo portrait at retrato_remoto
+    with dissolve
+    st_ceo "(mensagem) Então eu escrevo pra elas de novo. Eu tinha começado com \"nosso sistema\" e apaguei. Ninguém ali tem sistema. Tem telefone."
+    menu (tipo="conversa"):
+        st_ceo "(mensagem) O que vem primeiro?"
+        "“Já ligaram em nosso nome. Desligue.”":
+            $ _st_ordem = "ligacao"
+            st_ceo "(mensagem) Isso. Quem ler uma linha só já sabe o que fazer."
+        "“Alguém de fora abriu a lista.”":
+            $ _st_ordem = "acesso"
+            st_ceo "(mensagem) Justo. Foi o que mais me perguntaram, e eu não vou esconder no meio."
+    $ st_aviso_segundo = _st_ordem
+    "{i}Minutos depois, o segundo aviso sai para as 212 pessoas. Vinícius passa o almoço respondendo uma por uma.{/i}"
+    hide st_ceo
+    with dissolve
     return

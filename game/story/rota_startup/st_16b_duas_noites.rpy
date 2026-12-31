@@ -198,9 +198,8 @@ label st_16b_fim:
     show st_ceo thinking at st_lugar("passagem")
     with corte_de_plano
     $ cam25_foco(0.40, 0.34, 1.10, t=2.2)
-    st_mentora "Li a sua mensagem no caminho. A gente escreve pras 212 pessoas até as seis. O que elas precisam saber?"
-    st_ceo "Que o telefone delas ficou aberto desde quarta à noite e que já fechou. E que, se alguém ligar falando da bolsa, não sou eu."
-    st_mentora "Bom. Põe também o que ainda falta descobrir. O Otávio tá olhando os acessos."
+    st_mentora "Li a sua mensagem no caminho. A gente escreve pras 212 pessoas até as seis."
+    st_mentora "E conta também o que ainda falta descobrir. O Otávio tá olhando os acessos."
     call st_aviso_escreve from _st_16b_aviso
     show st_ceo neutral at st_lugar("passagem")
     $ cam25_foco(0.52, 0.34, 1.12, t=2.0)
@@ -209,8 +208,15 @@ label st_16b_fim:
     st_mentora "E o aviso da bolsa eu ponho na lista de pedidos. Na 1.0 não entra, mas uma hora alguém ia pedir isso."
     $ cam25_sai()
     "{i}Na lista de pedidos, você lê: \"Aviso da bolsa. 212 inscrições no protótipo\".{/i}"
+    $ st_aviso_enviado = True
     "{i}Antes das seis, a mensagem sai para as 212 pessoas. O resto da sexta é só responder.{/i}"
     hide st_mentora
     hide st_ceo
+    with dissolve
+    call mensagem_recebida_entrada("st_techlead") from _st_16b_acessos
+    show st_techlead portrait at retrato_remoto
+    with dissolve
+    st_techlead "(mensagem) Onze acessos. Nove são nossos."
+    hide st_techlead
     with dissolve
     return
