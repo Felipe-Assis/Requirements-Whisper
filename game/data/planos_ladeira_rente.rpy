@@ -35,7 +35,7 @@ init python:
                     p = ladeira_contato(p)
             itens.append(p)
         if pingo:
-            orelha = ladeira_orelha(pasta + "orelha.webp")
+            orelha = ladeira_orelha(pasta + "orelha" + luz + ".webp")
             if persistent.vida_movimento and _preferences.transitions:
                 orelha = ladeira_orelha_mexe(orelha)
             itens.append(orelha)
