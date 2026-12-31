@@ -34,7 +34,7 @@ label st_14_comemoracao:
     show st_mobile neutral at st_lugar("caixa")
     with dissolve
     st_mobile "Eu cuido do som! Alguém me salva dessa playlist de pitch do Vinícius?"
-    st_mentora "E alguém pega os copos, que copo não nasce sozinho na mesa."
+    st_mentora "E alguém pode pegar os copos pra mim? Tem gente chegando e nenhum copo na mesa!" id st_14_comemoracao_f35d6a3b
 
     menu (tipo="conversa"):
         "Como você ajuda na festa?"
@@ -172,7 +172,7 @@ label st_14_comemoracao:
     st_estudante "(mensagem) Égua, mil! Metade da minha república tá lá agora. Não me façam passar vergonha, hein?"
     $ papo_guardar("st_estudante", "chega:st_s4_mil")
     hide st_estudante
-    $ conversa_entregar("grupo_startup", "st_s4_foto", "st_mobile", __("Tirei quarenta fotos da festa. Só essa prestou, porque ninguém piscou."), foto="images/bg/startup_terraco_noite.png", audio="audio/voz/st_mobile/papo_st_s4_foto.ogg")
+    $ conversa_entregar("grupo_startup", "st_s4_foto", "st_mobile", __("Tirei quarenta fotos da festa! Só essa prestou, porque ninguém piscou."), foto="images/bg/startup_terraco_noite.png", audio="audio/voz/st_mobile/papo_st_s4_foto.ogg")
     $ conversa_entregar("grupo_startup", "st_s4_foto:2", "st_mentora", __("Ninguém piscou porque não tem ninguém da gente nela, Davi 🙂"))
 
     $ recados_entregar()

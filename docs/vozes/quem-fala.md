@@ -21,6 +21,19 @@ Um lote com `-espera` no nome fica fora do jogo e da gravação, mesmo quando as
 
 Nenhum lote tem fala do telefone da `scene_2`, nem das cenas 12 e 20. Da cena 3 há só a Daiana oferecendo café, que a divisão não muda. Dos casos do Corporativo que mudam de pessoa, nenhum está em lote.
 
+## A voz que não vem do Higgs
+
+A Claire (`st_claire`) é estrangeira, e as quatro mensagens de voz dela, em `st_15_gestao.rpy`, são feitas fora do Higgs. Por isso ela não tem lote, nem direção de emoção, nem gravação de referência em `elenco.json`, e o `gera.py` nunca a vê.
+
+O jogo a trata como as outras. O `tools/voz_cena.py` pega do roteiro toda fala de quem está em `FORA_DO_HIGGS` e a põe no grupo `fora-do-higgs` do `voz_cena.json`. Falta só o áudio, em `game/audio/voz/st_claire/<identificador>.ogg`. O "(mensagem de voz)" do começo aparece na tela e não se fala.
+
+| Identificador | Como começa |
+|---|---|
+| `st_15_audio_claire_72158326` | Oi, Bia! Aqui é a Claire, do quarto de cima. |
+| `st_15_audio_claire_b46b1992` | Mas tem um botão que eu não entendi. |
+| `st_15_audio_claire_aa50d6cc` | Eu não quero jogar o meu dinheiro longe, Bia. |
+| `st_15_audio_claire_dd0e3d41` | Ah! Hoje tem bolo aqui em casa. Traz café? |
+
 ## O que fica sem voz
 
 - Quem joga, a narração, as opções e as mensagens escritas.
@@ -55,6 +68,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Bento (`favor_bento`) | 6 |  | Todas | `favores/14_animais.rpy` 5, `intermissoes/convivencia.rpy` 1 |
 | Bia (`st_estudante`) | 27 |  | Startup | `intermissoes/startup/mentoria.rpy` 1, `rota_startup/st_05_entrevista.rpy` 26 |
 | Celina (`favor_celina`) | 6 |  | Todas | `favores/06_cineclube.rpy` 4, `intermissoes/convivencia.rpy` 2 |
+| Claire (`st_claire`) | 4 |  | Startup | `rota_startup/st_15_gestao.rpy` 4 |
 | Colega da optativa (`favor_colega`) | 4 |  | Todas | `favores/02_prova.rpy` 4 |
 | César (`developer_test`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act2_levantamento/scene_8_cafe_informal.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
 | Daiana (`developer_quality`) | 3 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act1_descoberta/scene_3_reuniao_inicial.rpy` 1, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 1 |
