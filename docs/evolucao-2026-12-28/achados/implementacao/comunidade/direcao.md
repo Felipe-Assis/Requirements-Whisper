@@ -21,7 +21,7 @@ Pedido do dono em 30/12/2026: "E lembre-se da composição, dos planos, animaç�
 
 **Contato com o chão.** Todo mundo com sombra no piso, seguindo a mesma luz do fundo. Pé e sombra não escorregam quando a câmera anda.
 
-**Luz.** Dia, dourada a partir das 17h30 e noite. A luz dourada entra pela esquerda, com sombra comprida. Entre os planos de uma mesma visita, a luz não muda.
+**Luz.** Dia, dourada a partir das 17h30 e noite. No fim da tarde o sol está do lado do morro. Na laje ele fica atrás de quem olha, e a cidade recebe a luz de frente. No largo, visto do lado oposto, a luz vem por cima das casas e as sombras compridas caem na direção da câmera, com contorno claro em cabelos e ombros. Janela e balcão seguem o largo. Entre os planos de uma mesma visita, a hora não muda.
 
 **Sinais na cabeça.** Yasmin: dúvida, teimosia, brilho. Samuel: exclamação, riso. No máximo um por fala importante.
 
