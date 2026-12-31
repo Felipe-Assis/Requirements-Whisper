@@ -51,12 +51,14 @@ init python:
         d, passada = robo_dados(e), robo_passada(e)
         e["r"] = {"pos": d["inicio"], "dir": d["frente"], "quem": passada.get("quem", "ficha"),
                   "coisa": d["coisa"]["onde"] if d["coisa"] else None, "caiu": False,
-                  "pingo": passada.get("pingo"), "orelha": False, "avo": False, "aviso": "", "som": None, "dt": 0.3}
+                  "pingo": passada.get("pingo"), "orelha": False, "avo": False, "aviso": "", "som": None, "dt": 0.3,
+                  "ok": [aid for aid in e["ok"] if aid == "outra"]}
         e["rastro"] = [e["r"]]
         e["marcas"] = []
 
     def _robo_quadro(e, dt=0.32, som=None, aviso="", **muda):
         e["r"] = dict(e["r"], **dict({"dt": dt, "som": som, "aviso": aviso, "orelha": False}, **muda))
+        e["r"]["ok"] = _robo_feitos(e, False)
         e["rastro"].append(e["r"])
 
     def _robo_marca(e, marca):
@@ -137,9 +139,9 @@ init python:
                         if valor is None:
                             break
                         return False
-                    _robo_quadro(e, dt, pos=casa)
                     if casa in robo_dados(e)["pisar"]:
                         _robo_marca(e, "pisou")
+                    _robo_quadro(e, dt, pos=casa)
                     dados += 1
             elif verbo == "vira":
                 _robo_quadro(e, dt, dir=valor)
@@ -176,16 +178,17 @@ init python:
 
     # ---------------- a passada ----------------
 
-    def _robo_confere_lista(e):
-        r, ok = e["r"], []
-        for aid in e["lista"]:
-            tipo, valor = robo_dados(e)["aceite"][aid][1]
-            if {"coisa": lambda: r["coisa"] == valor, "nunca": lambda: valor not in e["marcas"],
-                    "teve": lambda: valor in e["marcas"], "junto": lambda: robo_encosta(e, valor)}[tipo]():
-                ok.append(aid)
-        if "outra" in e["ok"] and "outra" not in ok:
-            ok.append("outra")  # Quem já conseguiu continua tendo conseguido.
-        e["ok"] = ok
+    def _robo_feitos(e, acabou):
+        """O que da lista já vale agora. "Sem fazer tal coisa" só se sabe no fim da tira."""
+        r = e["r"]
+        vale = {"coisa": lambda v: r["coisa"] == v, "nunca": lambda v: acabou and v not in e["marcas"],
+                "teve": lambda v: v in e["marcas"], "junto": lambda v: robo_encosta(e, v)}
+        # Quem já conseguiu continua tendo conseguido.
+        return [aid for aid in e["lista"] if aid == "outra" and aid in e["ok"]
+                or vale[robo_dados(e)["aceite"][aid][1][0]](robo_dados(e)["aceite"][aid][1][1])]
+
+    def _robo_confere_lista(e, acabou=True):
+        e["ok"] = e["r"]["ok"] = _robo_feitos(e, acabou)
 
     def _robo_entra(e, cid, depois_de):
         e["ordem"].insert(e["ordem"].index(depois_de) + 1, cid)
@@ -213,7 +216,7 @@ init python:
                 e["falas"], e["espera"] = [("", _("O cartão só diz isso. O que o robô faz?"))], "escolhe"
                 return
             if not _robo_executa(e, _robo_ordens(e, cid), i < ate) and "bate" in passada:
-                _robo_confere_lista(e)
+                _robo_confere_lista(e, False)
                 e["falas"], e["espera"] = list(passada["bate"]["falas"]), "volta"
                 if passada["bate"]["entra"][0] not in e["ordem"]:
                     _robo_entra(e, *passada["bate"]["entra"])
@@ -239,6 +242,15 @@ init python:
         """[(leitura, nome)] do cartão vago, na ordem da tela."""
         c = robo_cartao(e)
         return [(b, __(c[b]["nome"])) for b in c.get("botoes", ROBO_BOTOES)]
+
+    def robo_previa(e, leitura):
+        """Os quadros do que o robô faria com esta leitura do cartão, sem mexer na partida. Só mostra a ordem do cartão."""
+        ordens = robo_cartao(e)[leitura].get("ordens")
+        if not ordens:
+            return []
+        copia = dict(e, rastro=[e["r"]], marcas=list(e["marcas"]))
+        _robo_executa(copia, ordens)
+        return copia["rastro"]
 
     def robo_jogada(e, jogada):
         """Aplica a jogada. Devolve "sai", "pausa", "fim" ou None para continuar na tela."""

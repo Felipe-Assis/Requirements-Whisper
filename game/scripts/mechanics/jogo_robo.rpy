@@ -14,6 +14,71 @@ init python:
         lado = lado or ROBO_CASA
         return Transform(robo_img(nome), xysize=(lado, lado), rotate=giro or None, rotate_pad=False, transform_anchor=True, anchor=(0.5, 0.5), pos=(0.5, 0.5))
 
+    def robo_medidas():
+        """(ampliação do tabuleiro, letra, largura da tira, largura da lista). A soma fecha os 1920 da tela."""
+        if renpy.variant("small"):
+            escala, t = (0.96, 40) if texto_maior_ativo() else (1.0, 36)
+        else:
+            escala, t = (1.1, 33) if texto_maior_ativo() else (1.2, 27)
+        livre = 1920 - int(940 * escala) - 64
+        return escala, t, int(livre * 0.44), livre - int(livre * 0.44)
+
+    def robo_folha(borda=ROBO_TINTA):
+        """Papel quadriculado, que se repete em qualquer tamanho."""
+        lado = Composite((28, 28), (0, 0), Solid("#fbf7ea"), (0, 0), Solid("#cfdbe4", xysize=(28, 1)), (0, 0), Solid("#cfdbe4", xysize=(1, 28)))
+        return Fixed(Solid(borda), Frame(lado, 0, 0, tile=True, xysize=(1.0, 1.0)))
+
+    def robo_fita(giro=-4):
+        return Transform(Solid("#ead9a0d9"), xysize=(120, 32), rotate=giro)
+
+    def robo_cartolina(i, vez):
+        """Tira recortada à tesoura, cada uma um pouco torta. Só o papel inclina; a letra fica reta."""
+        papel = Frame(robo_img("robo_cartolina" + ("_vez" if vez else "")), 24, 24, 24, 24)
+        return Transform(papel, rotate=(-0.8, 0.6, -0.4, 0.9)[i % 4], rotate_pad=False, align=(0.5, 0.5))
+
+    def robo_fundo(tira):
+        """O chão do lugar, fora de foco e escurecido, em volta do material de escola."""
+        chao = "bg favor_pontes_sala_plantao" if tira == "sala" else Transform(
+            "images/planos_g2/ladeira/rente/cimento%s.webp" % ladeira_luz().replace("_noite", "_dourada"), crop=(0, 110, 1536, 864), xysize=(1920, 1080))
+        # O desfoque deixa a borda da tela transparente; o fundo liso fecha.
+        return Fixed(Solid("#39423d"), Transform(chao, blur=22), Solid("#14201dA8"))
+
+    def robo_giz(e, leitura):
+        """[(imagem, centro x, centro y, giro)] do pontilhado: para onde o robô iria com esta leitura."""
+        quadros, marcas = robo_previa(e, leitura), []
+        centro = lambda pos: (robo_px(pos)[0] + 65, robo_px(pos)[1] + 65)
+        def linha(de, ate, n):
+            for k in range(1, n + 1):
+                marcas.append(("robo_giz_ponto", de[0] + (ate[0] - de[0]) * k // n, de[1] + (ate[1] - de[1]) * k // n, 0))
+        viradas = 0
+        for antes, r in zip(quadros, quadros[1:]):
+            if r["pos"] != antes["pos"]:
+                linha(centro(antes["pos"]), centro(r["pos"]), 3)
+            viradas += r["dir"] != antes["dir"]
+            if r["aviso"] and r["avo"]:
+                linha(centro(r["pos"]), (40, centro(r["pos"])[1]), 3)
+            elif r["aviso"] and r["pos"] == antes["pos"] and not r["som"]:
+                linha(centro(r["pos"]), centro(robo_vizinha(r["pos"], r["dir"])), 2)
+            if r["coisa"] != antes["coisa"]:
+                alvo = r["pos"] if r["coisa"] == "chao" else next(robo_vizinha(r["pos"], v) for v in ROBO_VOLTA if robo_obstaculo(e, robo_vizinha(r["pos"], v), r) == r["coisa"])
+                marcas.append(("robo_giz_alvo",) + centro(alvo) + (0,))
+        if viradas > 1:
+            marcas.append(("robo_giz_volta",) + centro(e["r"]["pos"]) + (0,))
+        elif viradas or len(marcas) > 2 and quadros[-1]["pos"] != e["r"]["pos"]:
+            r = quadros[-1]
+            x, y = centro(r["pos"])
+            passo = 65 if viradas else 0
+            frente = r["dir"] if viradas or quadros[1]["pos"] == robo_vizinha(e["r"]["pos"], r["dir"]) else ROBO_VOLTA[(ROBO_VOLTA.index(r["dir"]) + 2) % 4]
+            marcas.append(("robo_giz_seta", x + ROBO_ANDA[frente][0] * passo, y + ROBO_ANDA[frente][1] * passo, ROBO_GIRO[frente]))
+        return marcas
+
+    def robo_previa_texto(e, leitura):
+        """O mesmo pontilhado, para a leitura em voz."""
+        quadros = robo_previa(e, leitura)
+        if quadros and quadros[-1]["pos"] != e["r"]["pos"]:
+            return " " + __("Iria até a casa {casa}.").format(casa=robo_casa(quadros[-1]["pos"]))
+        return ""
+
     def robo_som(quadro):
         if quadro["som"]:
             rw_audio_sfx(quadro["som"])
@@ -23,6 +88,18 @@ init python:
         return __("A tira tem {n} cartões.").format(n=len(e["ordem"])) + " " + " ".join(
             "%d: %s." % (i + 1, robo_cartao_texto(e, i)[0]) for i in range(len(e["ordem"]))) + (
             " " + __("Tampinhas no chão: {lista}.").format(lista=jl_lista([__("{n} na casa {casa}").format(n=i + 1, casa=robo_casa(c)) for i, c in enumerate(e["tampas"])])) if e["tampas"] else "")
+
+style robo_botao is jl_botao:
+    background pal_caixa("#fbf7ea", ROBO_TINTA, 3)
+    hover_background pal_caixa("#ffe2a0", ROBO_TINTA, 5)
+    padding (16, 14)
+style robo_botao_text is jl_botao_text:
+    color ROBO_TINTA
+    hover_color ROBO_TINTA
+    bold True
+style robo_principal is robo_botao:
+    background pal_caixa("#f3c14b", ROBO_TINTA, 3)
+style robo_principal_text is robo_botao_text
 
 # A peça chega vinda da casa anterior. `n` faz cada quadro recomeçar, mesmo quando o passo é igual ao de antes.
 transform robo_passo(dx, dy, t, n):
@@ -48,7 +125,7 @@ label robo_jogo(tira):
     window auto
     return _robo_fim
 
-screen robo_tabuleiro(e, r, antes, q, movimento):
+screen robo_tabuleiro(e, r, antes, q, movimento, olha=None):
     $ d = robo_dados(e)
     $ px = robo_px(r["pos"])
     $ ax = robo_px(antes["pos"])
@@ -90,6 +167,11 @@ screen robo_tabuleiro(e, r, antes, q, movimento):
                     id "robo_toca_pingo"
                     alt _("Tocar no Pingo para conferir")
                     action Return(("confere",))
+        if olha:
+            for nome, x, y, giro in robo_giz(e, olha):
+                add Transform(robo_img(nome), rotate=giro or None, rotate_pad=False, transform_anchor=True, anchor=(0.5, 0.5)) pos (x, y)
+            if not robo_previa(e, olha):
+                text "?" style "jl_texto" size 64 bold True color "#fffdf4" outlines [(4, ROBO_TINTA, 0, 0)] pos (px[0] + 65, px[1] - 6) anchor (0.5, 0.5)
         fixed:
             pos px
             xysize (130, 130)
@@ -113,92 +195,157 @@ screen robo_tabuleiro(e, r, antes, q, movimento):
                 anchor (0.5, 0.0 if px[1] < 100 else 1.0)
                 text r["aviso"] style "jl_texto" size 28 bold True color "#ffe2a0"
 
-screen robo_tira(e, atual, t):
+screen robo_tira(e, atual, t, largura):
+    # Cartolina escrita à mão; o cartão da vez tem a borda grossa e a seta.
     $ n = len(e["ordem"])
-    $ altura = max(100, min(132, (690 - 8 * (n - 1)) // n))
-    frame:
-        style "jl_painel"
-        pos (24, 104)
-        xysize (410, 770)
-        padding (14, 12)
-        vbox:
-            spacing 10
-            text robo_txt(_("A tira da {yasmin}")) style "jl_texto" size 26 bold True color "#ffe2a0"
-            viewport:
-                id "robo_tira_vista"
-                xysize (382, 696)
-                mousewheel True
-                draggable True
-                # Tira mais comprida que o painel acompanha o cartão da vez.
-                yinitial (0.0 if atual is None or n < 2 else atual / float(n - 1))
-                vbox:
-                    spacing 8
-                    for i in range(n):
-                        $ texto, riscado = robo_cartao_texto(e, i)
-                        frame:
-                            xysize (382, altura)
-                            padding (34, 4, 10, 4)
-                            background pal_caixa("#fff6d8" if i == atual else "#eee6d0", "#f3c14b" if i == atual else "#b9ac8b", 6 if i == atual else 2)
-                            id "robo_cartao_%d" % i
+    $ pe = 96 if renpy.variant("small") else 68
+    fixed:
+        pos (16, 16)
+        xysize (largura, 1048)
+        text robo_txt(_("A tira da {yasmin}")) style "jl_texto" size (t + 1) bold True color "#fffdf4"
+        viewport:
+            id "robo_tira_vista"
+            pos (0, t + 18)
+            xysize (largura, 1048 - t - 18 - pe - 16)
+            mousewheel True
+            draggable True
+            scrollbars "vertical"
+            vscrollbar_unscrollable "hide"
+            vscrollbar_xsize 10
+            vscrollbar_base_bar "#fffdf440"
+            vscrollbar_thumb "#fffdf4"
+            # Tira mais comprida que a tela acompanha o cartão da vez.
+            yinitial (0.0 if atual is None or n < 2 else atual / float(n - 1))
+            vbox:
+                spacing 8
+                for i in range(n):
+                    $ texto, riscado = robo_cartao_texto(e, i)
+                    frame:
+                        xsize largura - 14
+                        yminimum (112 if n > 5 else 146)
+                        padding (14, 16, 14, 16)
+                        background robo_cartolina(i, i == atual)
+                        id "robo_cartao_%d" % i
+                        hbox:
+                            yalign 0.5
+                            spacing 10
                             if i == atual:
-                                add rw_icone("foco", "#23356b", 14, xpos=-22, yalign=0.5)
+                                add rw_icone("foco", ROBO_TINTA, 18) yalign 0.5
+                            else:
+                                null width 18
                             vbox:
                                 yalign 0.5
+                                xsize largura - 72
+                                spacing 4
                                 if riscado:
-                                    text "{s}" + riscado + "{/s}" size 19 color "#7a6f5a" layout "nobreak"
-                                text texto size (min(t, 28)) bold True color ROBO_TINTA line_spacing -2
+                                    text "{s}" + riscado + "{/s}" size (t - 3) color "#6a5f4a" line_spacing -2
+                                text texto size (t + 2) bold True color ROBO_TINTA line_spacing -2
+        textbutton _("Parar por agora"):
+            style "robo_botao"
+            text_size (t - 2)
+            xsize largura
+            yminimum pe
+            yalign 1.0
+            id "robo_sai"
+            action Return(("sai",))
 
-screen robo_lista(e, t):
-    # A folha da Yasmin: papel, e não painel do jogo.
+screen robo_lista(e, r, t, largura):
+    # A folha da Yasmin, com a missão em cima. Os quadradinhos seguem o quadro que está na tela.
     $ d = robo_dados(e)
+    fixed:
+        fit_first True
+        frame:
+            xsize largura
+            padding (26, 30, 20, 20)
+            background robo_folha()
+            vbox:
+                spacing 10
+                text __(d["missao"]) size t color ROBO_TINTA id "jl_missao"
+                text _("PRA FUNCIONAR TEM QUE:") size (t - 2) bold True color ROBO_TINTA
+                for aid in e["lista"]:
+                    $ ok = aid in r["ok"]
+                    hbox:
+                        spacing 12
+                        frame:
+                            background pal_caixa("#ffffff", ROBO_TINTA, 3)
+                            padding (0, 0)
+                            xysize (t + 8, t + 8)
+                            if ok:
+                                text "✓" size (t + 2) color "#1c6b3f" bold True align (0.5, 0.5)
+                        text __(d["aceite"][aid][0]):
+                            size t
+                            color ROBO_TINTA
+                            xmaximum largura - 66 - t
+                            id "robo_lista_" + aid
+                            alt __(d["aceite"][aid][0]) + ". " + (_("Feito.") if ok else _("Falta."))
+        add robo_fita() pos (largura // 2, 4) anchor (0.5, 0.5)
+
+# A fala fica colada no tabuleiro.
+screen robo_fala(fala, t, x, y, largura, altura):
+    $ quem, dito = fala
+    $ rosto = min(150, altura - 16)
     frame:
-        pos (1406, 104)
-        xysize (490, 318)
-        padding (24, 18)
-        background pal_caixa("#fbf7ea", "#b9ac8b", 2)
-        vbox:
-            spacing 10
-            text _("PRA FUNCIONAR TEM QUE:") size (t - 1) bold True color ROBO_TINTA
-            for aid in e["lista"]:
-                $ ok = aid in e["ok"]
-                hbox:
-                    spacing 12
-                    frame:
-                        background pal_caixa("#ffffff", ROBO_TINTA, 3)
-                        padding (0, 0)
-                        xysize (34, 34)
-                        if ok:
-                            text "✓" size 28 color "#1c6b3f" bold True align (0.5, 0.5)
-                    text __(d["aceite"][aid][0]):
-                        size t
-                        color ROBO_TINTA
-                        xmaximum 390
-                        id "robo_lista_" + aid
-                        alt __(d["aceite"][aid][0]) + ". " + (_("Feito.") if ok else _("Falta."))
+        pos (x, y)
+        xysize (largura, altura)
+        padding ((10 if quem else 26), 8)
+        background pal_caixa("#fbf7ea", ROBO_TINTA, 3)
+        hbox:
+            spacing 18
+            yalign 0.5
+            if quem:
+                fixed:
+                    xysize (rosto, rosto)
+                    add Solid("#5a7876")
+                    add Transform(JL_RETRATOS[quem], zoom=rosto / 150.0)
+            vbox:
+                yalign 0.5
+                xsize largura - (30 if quem else 52) - (rosto + 18 if quem else 0)
+                if quem:
+                    text jl_nome_de(quem) size (t - 3) bold True color "#7a3b12"
+                text dito size t color ROBO_TINTA line_spacing -2 id "jl_fala" substitute False
+
+screen robo_botao_acao(nome, acao, i, t, largura, principal=True, foco=True, voz=None, olha=None):
+    textbutton nome:
+        style ("robo_principal" if principal else "robo_botao")
+        text_style ("robo_principal_text" if principal else "robo_botao_text")
+        text_size t
+        xsize largura
+        yminimum (96 if renpy.variant("small") else 68)
+        id i
+        default_focus foco
+        alt (voz or nome)
+        tooltip olha
+        action acao
 
 screen robo_tela():
     modal True
     zorder 120
     $ e = robo_estado
     $ d = robo_dados(e)
-    $ t = 30 if texto_maior_ativo() else 25
+    $ escala, t, esq, dire = robo_medidas()
     $ movimento = jl_movimento()
     $ ultimo = len(e["rastro"]) - 1
     default q = 0
+    # No toque não existe "passar por cima": o primeiro toque mostra o caminho e o segundo faz.
+    default tocada = None
     $ passo = q if movimento else ultimo
     $ r = e["rastro"][passo]
     $ parado = passo == ultimo
     $ varias = len(e["falas"]) > 1
     $ onde = robo_onde(e, r)
+    $ escolhendo = parado and not varias and e["espera"] == "escolhe"
+    $ dica = GetTooltip()
+    $ olha = (tocada or (dica[1] if isinstance(dica, tuple) else None)) if escolhendo else None
+    $ larg, alt_t = int(940 * escala), int(770 * escala)
+    $ meio = esq + 32
 
-    add Solid("#2a3f3b")
-    use jl_missao(__(d["titulo"]), __(d["missao"]))
+    add robo_fundo(e["tira"])
     fixed:
-        pos (450, 104)
+        pos (meio, 16)
         xysize (940, 770)
-        use robo_tabuleiro(e, r, e["rastro"][max(0, passo - 1)], passo, movimento)
-    use robo_tira(e, e["i"], t)
-    use robo_lista(e, t)
+        at Transform(zoom=escala)
+        use robo_tabuleiro(e, r, e["rastro"][max(0, passo - 1)], passo, movimento, olha)
+    use robo_tira(e, e["i"], t, esq)
 
     if not parado:
         # Um só relógio, que se repete: o Ren'Py não rearma o que já disparou. A espera é a do próximo quadro.
@@ -206,101 +353,49 @@ screen robo_tela():
     elif not movimento and ultimo:
         timer 0.01 action [Function(robo_som, r)]
 
-    frame:
-        style "jl_painel"
-        pos (1406, 438)
-        xysize (490, 436)
-        padding (18, 16)
+    vbox:
+        pos (meio + larg + 16, 28)
+        xsize dire
+        spacing 18
+        use robo_lista(e, r, t, dire)
         vbox:
             spacing 12
             if not parado:
-                textbutton _("Pular o caminho"):
-                    style "jl_botao"
-                    text_size t
-                    xsize 454
-                    id "robo_pula"
-                    default_focus True
-                    action SetScreenVariable("q", ultimo)
+                use robo_botao_acao(_("Pular o caminho"), SetScreenVariable("q", ultimo), "robo_pula", t, dire, principal=False)
             elif varias:
-                textbutton _("Continuar"):
-                    style "jl_principal"
-                    text_size t
-                    xsize 454
-                    id "robo_continua"
-                    default_focus True
-                    action Return(("fala",))
+                use robo_botao_acao(_("Continuar"), Return(("fala",)), "robo_continua", t, dire)
             elif e["espera"] == "pausa":
-                textbutton _("Continuar"):
-                    style "jl_principal"
-                    text_size t
-                    xsize 454
-                    id "robo_pausa"
-                    default_focus True
-                    action Return(("pausa",))
+                use robo_botao_acao(_("Continuar"), Return(("pausa",)), "robo_pausa", t, dire)
             elif e["espera"] == "volta":
-                textbutton (robo_txt(robo_passada(e)["botao"]) if e["i"] is None else _("Voltar pro xis")):
-                    style "jl_principal"
-                    text_size t
-                    xsize 454
-                    id "robo_volta"
-                    default_focus True
-                    action Return(("volta",))
+                use robo_botao_acao((robo_txt(robo_passada(e)["botao"]) if e["i"] is None else _("Voltar pro xis")), Return(("volta",)), "robo_volta", t, dire)
             elif e["espera"] == "confere":
-                textbutton _("Conferir o Pingo"):
-                    style "jl_principal"
-                    text_size t
-                    xsize 454
-                    id "robo_confere"
-                    default_focus True
-                    alt _("Conferir o Pingo") + ". " + onde
-                    action Return(("confere",))
+                use robo_botao_acao(_("Conferir o Pingo"), Return(("confere",)), "robo_confere", t, dire, voz=__("Conferir o Pingo") + ". " + onde)
             elif e["espera"] == "escolhe":
                 for k, (leitura, nome) in enumerate(robo_botoes(e)):
-                    textbutton nome:
-                        style "jl_botao"
-                        text_size t
-                        xsize 454
-                        id "robo_faz_" + leitura
-                        default_focus (k == 0)
-                        alt nome + (". " + __("Cartão: {texto}.").format(texto=robo_cartao_texto(e, e["i"])[0]) + " " + onde if k == 0 else "")
-                        action Return(("faz", leitura))
+                    $ voz = nome + "." + robo_previa_texto(e, leitura) + (" " + __("Cartão: {texto}.").format(texto=robo_cartao_texto(e, e["i"])[0]) + " " + onde if k == 0 else "")
+                    use robo_botao_acao(nome, (SetScreenVariable("tocada", leitura) if renpy.variant("touch") and tocada != leitura else Return(("faz", leitura))), "robo_faz_" + leitura, t, dire, principal=(tocada == leitura), foco=(k == 0), voz=voz, olha=("previa", leitura))
             elif e["espera"] == "fim":
-                textbutton _("Guardar a tira"):
-                    style "jl_principal"
-                    text_size t
-                    xsize 454
-                    id "robo_guarda"
-                    default_focus True
-                    action Return(("fim",))
-        textbutton _("Parar por agora"):
-            style "jl_botao"
-            text_size t
-            xsize 454
-            yalign 1.0
-            id "robo_sai"
-            action Return(("sai",))
-
-    fixed:
-        pos (24, 886)
-        if parado:
-            $ quem, dito = e["falas"][0]
-            use jl_voz((quem, robo_txt(dito)), t, 1872, 180)
-        else:
-            use jl_voz(("", __("O robô faz o que está escrito.")), t, 1872, 180)
+                use robo_botao_acao(_("Guardar a tira"), Return(("fim",)), "robo_guarda", t, dire)
+    if not parado:
+        $ fala = ("", __("O robô faz o que está escrito."))
+    elif tocada:
+        $ fala = ("", __("Toque de novo para o robô fazer."))
+    else:
+        $ fala = (e["falas"][0][0], robo_txt(e["falas"][0][1]))
+    use robo_fala(fala, t, meio, alt_t + 28, larg, 1064 - alt_t - 28)
     if _preferences.self_voicing:
         button:
-            pos (24, 104)
-            xysize (410, 46)
+            pos (16, 12)
+            xysize (esq, 46)
             background None
             hover_background pal_caixa("#00000000", "#ffe2a0", 5)
             id "robo_ouve_tira"
             alt robo_tira_texto(e)
             action NullAction()
-    $ dica = GetTooltip()
-    if dica and parado:
+    if dica and parado and not isinstance(dica, tuple):
         frame:
             style "jl_etiqueta"
-            pos (920, 862)
+            pos (meio + larg // 2, alt_t + 10)
             anchor (0.5, 1.0)
             padding (14, 6)
             text dica style "jl_texto" size (t - 2) xmaximum 860 text_align 0.5 id "robo_dica" alt ""
@@ -310,5 +405,20 @@ screen robo_fim(tira):
     modal True
     zorder 120
     $ titulo, linhas = ROBO_TIRAS[tira]["fim"]
-    add Transform(robo_img(ROBO_TIRAS[tira]["quadro"]), xysize=(1920, 1572), yalign=0.5)
-    use jl_fim_painel(__(titulo), [robo_txt(x) for x in linhas])
+    $ t = robo_medidas()[1]
+    add robo_fundo(tira)
+    fixed:
+        align (0.5, 0.45)
+        fit_first True
+        frame:
+            xsize 1100
+            padding (60, 60, 60, 44)
+            background robo_folha()
+            vbox:
+                spacing 24
+                text __(titulo) size (t + 18) bold True color "#7a3b12" id "jl_fim_titulo"
+                for linha in linhas:
+                    text robo_txt(linha) size (t + 4) color ROBO_TINTA line_spacing 4
+                null height 6
+                use robo_botao_acao(_("Voltar à história"), Return("continuar"), "jl_continuar", t, 460)
+        add robo_fita() pos (550, 2) anchor (0.5, 0.5)

@@ -223,10 +223,58 @@ init 999 python in rw_robo:
 
     def jogada():
         """A mesma jogada, como o botão a devolve: para o piloto das cenas."""
+        if renpy.get_screen("robo_fim"):
+            return True
         wid = proximo()
         if wid.startswith("robo_faz_"):
             return ("faz", wid[len("robo_faz_"):])
         return ({"robo_continua": "fala", "robo_volta": "volta", "robo_pausa": "pausa", "robo_toca_pingo": "confere", "robo_guarda": "fim"}[wid],)
+
+    def lista_acompanha():
+        """O quadradinho segue o quadro da tela: pisar tira o visto que veio da corrida anterior, e o xis recomeça."""
+        e = para_em("largo", "se")
+        assert "amarelinha" not in e["r"]["ok"], "visto antes de acabar a tira"
+        e = acao("largo", "se", "literal")[3]
+        assert (e["r"]["pos"] in ((3, 3), (4, 3)) or "pisou" in e["marcas"]) and "amarelinha" not in e["r"]["ok"]
+        while len(e["falas"]) > 1:
+            store.robo_jogada(e, ("fala",))
+        store.robo_jogada(e, ("volta",))
+        assert not set(e["rastro"][0]["ok"]) - {"outra"}, e["rastro"][0]["ok"]
+        for tira in ("sala", "largo"):
+            e = ate(tira, {})[0]
+            assert sorted(e["r"]["ok"]) == sorted(e["lista"])
+            for q in e["rastro"][:-1]:
+                nunca = [a for a in q["ok"] if store.robo_dados(e)["aceite"][a][1][0] == "nunca"]
+                assert not nunca, (tira, nunca)
+        return True
+
+    def previas():
+        """A prévia mostra o caminho da ordem escolhida e não mexe na partida."""
+        vistas = 0
+        for tira in ("sala", "largo"):
+            for cid in store.ROBO_TIRAS[tira]["cartoes"]:
+                if "ordens" in store.ROBO_TIRAS[tira]["cartoes"][cid]:
+                    continue
+                # O segundo ANDA só fica vago para quem completou o primeiro.
+                e = para_em(tira, cid, {"anda1": "quis"} if cid == "anda2" else None)
+                antes = copy.deepcopy(e)
+                for leitura, _nome in store.robo_botoes(e):
+                    quadros, giz = store.robo_previa(e, leitura), store.robo_giz(e, leitura)
+                    assert bool(giz) == bool(quadros) == (leitura != "travar"), (tira, cid, leitura)
+                    vistas += 1
+                assert e == antes, (tira, cid)
+        e = para_em("sala", "anda1")
+        assert [store.robo_casa(store.robo_previa(e, x)[-1]["pos"]) for x in ("literal", "quis")] == ["B2", "B2"]
+        e = para_em("largo", "se")
+        assert store.robo_previa(e, "literal")[-1]["pos"] != store.robo_previa(e, "quis")[-1]["pos"]
+        return vistas
+
+    def variante_small(ligar):
+        v = [x for x in store.config.variants if x not in ("touch", "small")]
+        v = (["touch", "small"] + v) if ligar else v
+        if v != store.config.variants:
+            store.config.variants = v
+            renpy.restart_interaction()
 
     def cena(nome):
         """Estados que valem uma captura."""
@@ -256,6 +304,18 @@ init 999 python in rw_robo:
     def fala_alta(wid):
         """O que a leitura em voz alta diz do botão em foco, se for o esperado."""
         return botao(wid)._tts_all(False)
+
+    def cabem():
+        """Nenhum botão sai da tela nem fica por cima de outro."""
+        ids = ["robo_" + n for n in ("pula", "continua", "pausa", "volta", "confere", "faz_literal", "faz_quis", "faz_travar", "guarda", "sai")]
+        botoes = [(i, botao(i)) for i in ids if renpy.get_widget("robo_tela", i)]
+        caixas = [(i, f.x, f.y, f.w, f.h) for i, w in botoes for f in renpy.display.focus.focus_list if f.widget is w and f.x is not None]
+        assert len(caixas) == len(botoes) > 1, (botoes, caixas)
+        for a, x, y, w, h in caixas:
+            assert x >= 0 and y >= 0 and x + w <= 1920 and y + h <= 1080, (a, x, y, w, h)
+            for b, x2, y2, w2, h2 in caixas:
+                assert a == b or x + w <= x2 or x2 + w2 <= x or y + h <= y2 or y2 + h2 <= y, (a, b)
+        return True
 
     def ouve(wid, trecho):
         lido = fala_alta(wid)
@@ -301,6 +361,7 @@ testsuite evo_robo:
         $ rw_robo_volta = None
 
     after testcase:
+        $ rw_robo.variante_small(False)
         python hide:
             persistent.texto_maior, _preferences.text_cps, _preferences.transitions, persistent.vida_movimento = renpy._rw_robo_prefs
             _preferences.self_voicing = False
@@ -310,7 +371,11 @@ testsuite evo_robo:
         assert eval rw_robo.prova_do_bento()
         assert eval rw_robo.regras_largo()
         assert eval rw_robo.todas() == 108
+        assert eval rw_robo.lista_acompanha()
+        assert eval rw_robo.previas() == 21
         assert eval rw_robo.sem_rotulo_de_nota()
+        # O nome errado de uma imagem dentro de um Transform não aparece no lint: só some da tela.
+        assert eval renpy.has_image("bg favor_pontes_sala_plantao", exact=True)
         assert eval all(renpy.loadable(robo_img(n)) for n in ("robo_sala", "robo_largo", "robo_ficha", "robo_bento", "robo_pote", "robo_lapis", "robo_pingo_deitado", "robo_pingo_orelha", "robo_pingo_sentado", "robo_avo", "robo_avo_tchau"))
 
     # Tudo pelo teclado: Enter segue, setas escolhem, Esc sai e a partida continua de onde parou. A tecla simulada
@@ -436,14 +501,33 @@ testsuite evo_robo:
         pause until screen "say"
         assert eval rw_robo_volta == "fim" and robo_estado is None
 
+    # No toque, a primeira batida mostra o caminho e a segunda faz.
+    testcase toque_mostra_antes:
+        $ robo_estado = rw_robo.cena("largo_se")
+        run Function(rw_robo.variante_small, True)
+        run Call("rw_robo_jogo", "largo")
+        advance until screen "robo_tela" timeout 30
+        click id "robo_faz_quis"
+        pause until eval renpy.get_screen("robo_tela").scope["tocada"] == "quis"
+        assert eval robo_estado["espera"] == "escolhe" and robo_estado["modo"]["se"] == "vago"
+        click id "robo_faz_literal"
+        pause until eval renpy.get_screen("robo_tela").scope["tocada"] == "literal"
+        click id "robo_faz_literal"
+        pause until eval robo_estado["modo"]["se"] == "consertado"
+
     testcase capturas:
+        parameter celular = [False, True]
         parameter maior = [False, True]
         parameter nome = ["sala_abre", "sala_escolhe", "sala_lapis", "sala_bento", "largo_tchau", "largo_se", "largo_amarelinha", "largo_fim"]
         $ persistent.texto_maior = maior
         $ robo_estado = rw_robo.cena(nome)
+        run Function(rw_robo.variante_small, celular)
         run Call("rw_robo_jogo", robo_estado["tira"])
         advance until screen "robo_tela" timeout 30
         assert eval renpy.get_widget("robo_tela", rw_robo.proximo()) is not None
+        assert eval rw_robo.cabem()
+        if eval robo_estado["espera"] == "escolhe" and len(robo_estado["falas"]) == 1:
+            run Function(renpy.set_focus, "robo_tela", "robo_faz_literal")
         if eval rw_robo.PASTA:
             pause 0.2
-            screenshot rw_robo.foto(nome + ("_maior" if maior else ""))
+            screenshot rw_robo.foto(nome + ("_celular" if celular else "") + ("_maior" if maior else ""))
