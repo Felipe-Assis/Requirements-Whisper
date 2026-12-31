@@ -644,6 +644,70 @@ screen notebook_favor_aonde(favor, onde, devolver, convite, aberto, cores, tam):
                     action Show("mapa_aonde", favor_id=favor["id"])
 
 
+# As mesmas noites da tela agenda_semanal, na página do notebook.
+screen notebook_agenda(cores, estilo, tam):
+    default semana = agenda_semana_visivel()
+    default historico = False
+    $ estado = agenda_estado_tela(semana)
+    $ estilos = {"titulo": "caderno_titulo", "texto": "caderno_texto", "meta": "caderno_dica", "botao": estilo + "_botao"}
+    hbox:
+        xfill True
+        use notebook_titulo(__("Agenda · semana {n}").format(n=semana), None, cores, tam)
+        hbox:
+            xalign 1.0
+            spacing 12
+            textbutton _("Anterior"):
+                style (estilo + "_botao")
+                text_size (tam - 2)
+                id "notebook_agenda_anterior"
+                sensitive semana > 1
+                selected False
+                action [SetLocalVariable("semana", semana - 1), SetLocalVariable("historico", False)]
+            textbutton _("Próxima"):
+                style (estilo + "_botao")
+                text_size (tam - 2)
+                id "notebook_agenda_proxima"
+                sensitive semana < 8
+                selected False
+                action [SetLocalVariable("semana", semana + 1), SetLocalVariable("historico", False)]
+    text agenda_motivo_semana(semana) style "caderno_dica" size (tam - 4)
+    viewport:
+        style_prefix "caderno"
+        id "notebook_agenda_noites"
+        mousewheel True
+        draggable True
+        pagekeys True
+        scrollbars "vertical"
+        vscrollbar_unscrollable "hide"
+        vbox:
+            spacing 16
+            xsize 1326
+            if not any(agenda_noite_disponivel(semana, noite) for noite in AGENDA_NOITES):
+                text agenda_proxima_oportunidade(semana) style "caderno_texto" size (tam - 2)
+            hbox:
+                spacing 18
+                for noite in AGENDA_NOITES:
+                    frame:
+                        background rw_placa("#ffffff", "#d3dade")
+                        padding (24, 20)
+                        xsize 654
+                        vbox:
+                            spacing 12
+                            text agenda_noite_nome(noite) style "caderno_titulo" size (tam + 4) color cores["cor"]
+                            text agenda_cabecalho_noite(semana, noite, estado) style "caderno_dica" size (tam - 4)
+                            use agenda_noite_conteudo(semana, noite, estado, estilos, tam - 2, tam - 2, 606, min(tam - 4, 28))
+            if agenda_pendente(semana):
+                text (__("Mudança a combinar. O acordo anterior continua valendo até você falar com {nome}.").format(nome=agenda_mentora_nome())) style "caderno_texto" size (tam - 2)
+            text _("Reservar organiza a noite. Comparecer registra a atividade e cobra seu custo.") style "caderno_dica" size (tam - 4)
+            textbutton (_("Ocultar notas históricas") if historico else _("Ver notas históricas")):
+                style (estilo + "_botao")
+                text_size (tam - 2)
+                id "notebook_agenda_notas"
+                action ToggleLocalVariable("historico")
+            if historico:
+                text _("Reservar não custa minutos nem energia e não marca presença. Mudar uma combinação exige nova conversa. Participar usa o custo da atividade; acordos antigos sem noite jogável são apenas consulta.") style "caderno_texto" size (tam - 2)
+
+
 screen notebook_conquistas_pagina(cores, tam):
     $ secoes = conquistas_biblioteca()
     use notebook_titulo(_("Conquistas desta partida"), _("Contam o que você fez, com a cena de onde veio."), cores, tam)

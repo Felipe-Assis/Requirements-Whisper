@@ -114,6 +114,9 @@ init 999 python in rw_nb3:
         bilhete = store.NOTEBOOK_BILHETES[rota]
         if (not isinstance(bilhete, tuple) or bilhete[0]()) and not ouviu(BILHETES[rota]):
             faltas.append(("bilhete", BILHETES[rota]))
+        # O relógio do notebook não passa para a semana seguinte antes do fim desta.
+        if not store.im_semana_atual and store.agenda_semana_visivel() > store.agenda_semana_atual:
+            faltas.append(("semana adiantada", store.agenda_semana_visivel()))
         onde = autopiloto._label_atual()
         for falta in faltas:
             if falta not in [f[:2] for f in estado["faltas"]]:
@@ -225,7 +228,6 @@ testsuite evo_notebook_rotas:
         $ rw_nb2.cap(rw_nb2_n + "conquistas")
         pause 0.1
         click id "notebook_agenda"
-        pause until screen "agenda_semanal"
+        pause 0.2
         $ rw_nb2.cap(rw_nb2_n + "agenda")
         pause 0.1
-        run Hide("agenda_semanal")

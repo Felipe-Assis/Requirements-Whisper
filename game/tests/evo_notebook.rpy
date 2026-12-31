@@ -471,6 +471,48 @@ testsuite evo_notebook:
         $ agenda_preparar_semana(2)
         assert eval agenda_semana_visivel() == 2
 
+    testcase agenda_abre_dentro_do_notebook:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ im_semana_atual = 0
+        $ agenda_preparar_semana(3)
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_agenda"
+        pause 0.3
+        assert not screen "agenda_semanal"
+        assert eval rw_nb2.escopo("aba") == "agenda" and rw_nb2.tem("notebook_aba_mesa")
+        assert eval "aba aberta" in rw_nb2.fala("notebook_agenda")
+        assert eval rw_nb2.letras_fora() == []
+        $ rw_nb2.cap("agenda_livre_%s" % maior)
+        pause 0.1
+        run Function(renpy.set_focus, "notebook_registros", "agenda_grupo_terca")
+        keysym "K_RETURN"
+        pause 0.3
+        click id "agenda_aula_quinta"
+        pause 0.3
+        assert eval agenda_estado(3)["reservas"] == {"terca": "grupo", "quinta": "aula"}
+        assert eval rw_nb2.letras_fora() == []
+        $ rw_nb2.cap("agenda_reservada_%s" % maior)
+        pause 0.1
+        click id "agenda_liberar_terca"
+        click id "notebook_agenda_proxima"
+        pause 0.3
+        assert eval agenda_estado(3)["reservas"] == {"quinta": "aula"} and "Agenda · semana 4" in rw_nb2.textos()
+        click id "notebook_aba_mesa"
+        pause 0.3
+        assert eval rw_nb2.escopo("aba") == "mesa"
+        keysym "K_ESCAPE"
+        pause until not screen "notebook_registros"
+        # Por outro caminho, a tela é a de sempre.
+        run Show("agenda_semanal", semana=3, voltar="Voltar ao celular")
+        pause until screen "agenda_semanal"
+        pause 0.3
+        $ rw_nb2.cap("agenda_celular_%s" % maior)
+        pause 0.1
+        click id "agenda_fechar"
+        pause until not screen "agenda_semanal"
+
     testcase excecao_so_aparece_depois_de_encontrada:
         $ registrar("st_reg_criterio")
         $ registrar("st_reg_mvp")

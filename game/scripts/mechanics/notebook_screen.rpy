@@ -217,6 +217,9 @@ style caderno_texto is text:
 style caderno_dica is caderno_texto:
     color "#4c5d63"
 
+style caderno_titulo is caderno_texto:
+    bold True
+
 style caderno_vscrollbar is nb_vscrollbar:
     base_bar Solid("#00000018")
     thumb Solid("#5c6b70")
@@ -293,11 +296,8 @@ screen notebook_registros():
                     # Com selected_alt, a leitura em voz diz "aba aberta" em vez do "selected" do motor.
                     alt rotulo_aba
                     selected_alt (rotulo_aba + ", " + __("aba aberta"))
-                    if aba_id == "agenda":
-                        sensitive projeto_escolhido
-                        action Show("agenda_semanal")
-                    else:
-                        action Function(notebook_ir, aba=aba_id, documento_id=None, mensagem_id=None)
+                    sensitive (projeto_escolhido or aba_id != "agenda")
+                    action Function(notebook_ir, aba=aba_id, documento_id=None, mensagem_id=None)
                     vbox:
                         align (0.5, 0.5)
                         spacing 2
@@ -353,7 +353,9 @@ screen notebook_pagina(aba, documento_id, mensagem_id, registro_id, pagina, cont
     elif aba == "mensagens":
         use notebook_titulo(_("Correio"), _("Mensagens de trabalho, com os anexos. As conversas ficam no Papo."), cores, tam_texto)
 
-    if aba == "papo":
+    if aba == "agenda":
+        use notebook_agenda(cores, estilo, tam_texto)
+    elif aba == "papo":
         use notebook_papo(contato_id, papo_rolagem, cores, estilo, tam_texto)
     elif aba == "registros":
         use notebook_caderno(pagina, registro_id, rolagem, cores, estilo, tam_texto)
