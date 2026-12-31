@@ -3,6 +3,8 @@ default fotos_minhas = AlbumFotos()
 default foto_restricao = None
 default foto_codigo = None
 default foto_detalhe = None
+# A foto do favor "Uma foto só minha", quando foi você quem enquadrou.
+default foto_joice_tirada = None
 
 init python:
     FOTO_LIMITE = 24
@@ -340,3 +342,20 @@ init python:
         conversa_entregar(pessoa, entrega, "user", foto["legenda"] or foto_descricao(foto), foto=foto)
         if pessoa in FOTO_CHEGOU:
             conversa_entregar(pessoa, entrega + ":chegou", pessoa, __(FOTO_CHEGOU[pessoa]), lida=True)
+
+    def foto_joice_copia(guardar):
+        """A foto que você tirou de Joice entra no álbum ou sai dele. None: álbum cheio e nenhuma saiu."""
+        foto = store.foto_joice_tirada
+        indice = next((i for i, f in enumerate(fotos_minhas.fotos) if f.get("so_com")), None)
+        if indice is not None and not (guardar and foto and fotos_minhas.fotos[indice]["img"] == foto["img"]):
+            fotos_minhas.apagar(indice)
+            indice = None
+        if guardar and foto and indice is None:
+            troca = None
+            if len(fotos_minhas.fotos) == FOTO_LIMITE:
+                troca = foto_sem_interface(renpy.invoke_in_new_context, foto_tela, "foto_album", True)
+                if troca is True:
+                    return None
+            if not fotos_minhas.guardar(dict(foto, so_com="joice"), troca):
+                return None
+        return guardar

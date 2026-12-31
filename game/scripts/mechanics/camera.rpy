@@ -15,31 +15,44 @@ init python:
             return
         imagem = foto_capturar()
         rostos = foto_rostos()
+        while True:
+            foto = foto_enquadrar(imagem, rostos)
+            if foto is None:
+                return
+            legenda = foto_tela("foto_legenda", foto)
+            if not isinstance(legenda, str):
+                continue
+            troca = None
+            if len(fotos_minhas.fotos) == FOTO_LIMITE:
+                troca = foto_tela("foto_album", trocar=True)
+                if troca is True:
+                    continue
+            fotos_minhas.guardar(dict(foto, legenda=legenda[:40]), troca)
+            return
+
+    def foto_enquadrar(imagem, rostos):
         aviso = False
         while True:
             acao = foto_tela("foto_visor", imagem, aviso)
             aviso = False
             if acao is True:
-                return
+                return None
             if acao == "album":
                 foto_tela("foto_album")
             elif acao == "codigo":
                 foto_tela("foto_leitor", foto_codigo)
             else:
                 foto = foto_revelar(imagem, *acao, rostos=rostos)
-                if not fotos_minhas.aceita_formato(foto):
-                    aviso = True
-                    continue
-                legenda = foto_tela("foto_legenda", foto)
-                if not isinstance(legenda, str):
-                    continue
-                troca = None
-                if len(fotos_minhas.fotos) == FOTO_LIMITE:
-                    troca = foto_tela("foto_album", trocar=True)
-                    if troca is True:
-                        continue
-                fotos_minhas.guardar(dict(foto, legenda=legenda[:40]), troca)
-                return
+                if fotos_minhas.aceita_formato(foto):
+                    return foto
+                aviso = True
+
+    def foto_da_cena():
+        """A câmera aberta pela própria história: devolve a foto sem guardar, ou None se a pessoa voltou."""
+        def tirar():
+            foto_limpar_temporarios()
+            return foto_enquadrar(foto_capturar(), foto_rostos())
+        return foto_sem_interface(renpy.invoke_in_new_context, tirar)
 
     def foto_tela(tela, *args, **kwargs):
         renpy.shown_window()
@@ -289,13 +302,14 @@ screen foto_legenda(foto):
     else:
         key ["K_RETURN", "K_KP_ENTER"] action Return(legenda)
 
-screen foto_na_mao(foto):
+screen foto_na_mao(foto, voltar=True):
     zorder 5
-    textbutton _("Voltar para as fotos"):
-        style "foto_button"
-        text_style "foto_button_text"
-        text_size (32 if texto_maior_ativo() else 27)
-        pos (74, 74) action Jump("foto_retorno_fim")
+    if voltar:
+        textbutton _("Voltar para as fotos"):
+            style "foto_button"
+            text_style "foto_button_text"
+            text_size (32 if texto_maior_ativo() else 27)
+            pos (74, 74) action Jump("foto_retorno_fim")
     frame:
         xcenter 1600 ypos 74
         at Transform(rotate=3, rotate_pad=False)

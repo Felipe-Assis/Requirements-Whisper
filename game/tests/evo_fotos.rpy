@@ -304,3 +304,185 @@ testsuite evo_fotos:
             advance until "Olha como a luz bate no cabelo."
 
     # ---------------- Uma foto só minha ----------------
+
+    testcase favor_com_a_camera:
+        parameter local = ["orla", "cafe"]
+        parameter momento = ["Pedir que conte", "Oferecer um instante"]
+        parameter modo = ["normal", "maior"]
+        $ persistent.texto_maior = modo == "maior"
+        $ persistent.vida_movimento = modo == "normal"
+        $ evo_fotos_local = local
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click expression momento
+        advance until screen "choice"
+        assert "Com calma. Deixa eu enquadrar"
+        $ evo_camera_cap("favor-%s-%s-%s-1-convite" % (local, momento[:5], modo))
+        click "Com calma. Deixa eu enquadrar"
+        advance until screen "foto_visor"
+        pause 0.3
+        $ evo_camera_cap("favor-%s-%s-%s-2-visor" % (local, momento[:5], modo))
+        # Mesmo tamanho com e sem movimento: a pose de pé não herda o zoom do banco.
+        if eval local == "orla" and momento.startswith("Pedir"):
+            assert eval abs(renpy.get_image_bounds("joice")[3] - 1536*.74) < 25
+        keysym "K_EQUALS"
+        keysym "K_RETURN"
+        pause until screen "foto_na_mao"
+        assert eval foto_joice_tirada and not fotos_minhas.fotos
+        advance until screen "choice"
+        pause 0.3
+        $ evo_camera_cap("favor-%s-%s-%s-3-juntos" % (local, momento[:5], modo))
+        $ primeira = foto_joice_tirada["img"]
+        click "Quero tentar mais uma"
+        advance until screen "foto_visor"
+        keysym "K_EQUALS"
+        keysym "K_EQUALS"
+        keysym "K_v"
+        keysym "K_UP"
+        keysym "K_UP"
+        keysym "K_UP"
+        keysym "K_UP"
+        keysym "K_UP"
+        keysym "K_RETURN"
+        advance until screen "choice"
+        assert eval foto_joice_tirada["img"] != primeira and foto_joice_tirada["vertical"]
+        click "Essa fica?"
+        advance until screen "choice"
+        assert eval favor_historia_valor("foto_joice", "versao") == ("riso" if momento.startswith("Pedir") else "tranquila")
+        click "Entregar e guardar a cópia"
+        advance until "Fim do favor."
+        assert eval evo_fotos_retorno is True and not renpy.get_screen("foto_na_mao")
+        assert eval favor_historia_valor("foto_joice", "copia") is True
+        assert eval len(fotos_minhas.fotos) == 1 and fotos_minhas.fotos[0]["img"] == foto_joice_tirada["img"]
+        # Ela pediu para não circular: só a própria Joice pode rever.
+        $ renpy.show("npc_roommate neutral", at_list=[g1_pe(500, .6)])
+        $ renpy.show("joice passeio_neutral", at_list=[g1_pe(1300, .6)])
+        assert eval foto_destinos(fotos_minhas.fotos[0]) == ["joice"]
+        $ evo_fotos_etapa = "retorno"
+        run Jump("evo_fotos_favor")
+        advance until "Botei perto do copo de lápis."
+        assert eval renpy.get_screen("foto_na_mao").scope["foto"]["img"] == foto_joice_tirada["img"]
+        $ evo_camera_cap("favor-%s-%s-%s-4-retorno" % (local, momento[:5], modo))
+        advance until screen "choice"
+        click "Aceitar a moldura"
+        advance until "Fim do favor."
+        assert eval renpy.get_screen("foto_na_mao") is None
+
+    testcase favor_sem_a_camera:
+        parameter caminho = ["susto", "desistir", "sem_celular"]
+        $ evo_fotos_celular = caminho != "sem_celular"
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Oferecer um instante"
+        if eval caminho != "sem_celular":
+            advance until screen "choice"
+        if eval caminho == "susto":
+            click "No susto."
+        elif eval caminho == "desistir":
+            click "Com calma."
+            advance until screen "foto_visor"
+            keysym "K_ESCAPE"
+            pause until "Desistiu?"
+        advance until screen "favor_folha"
+        assert eval foto_joice_tirada is None
+        click id "favor_opcao_0"
+        click "Confirmar escolha"
+        advance until screen "choice"
+        click "Entregar e guardar a cópia"
+        advance until "Fim do favor."
+        assert eval evo_fotos_retorno is True and not fotos_minhas.fotos
+        assert eval favor_historia_valor("foto_joice", "copia") is True
+        $ evo_fotos_etapa = "retorno"
+        run Jump("evo_fotos_favor")
+        advance until "Botei perto do copo de lápis."
+        assert eval renpy.get_screen("foto_na_mao") is None
+        advance until screen "choice"
+        click "Preferir o bilhete"
+        advance until "Fim do favor."
+
+    testcase favor_sem_o_rosto:
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Pedir que conte"
+        advance until screen "choice"
+        click "Com calma."
+        advance until screen "foto_visor"
+        $ evo_fotos_mirar(3., 0., 0.)
+        pause 0.2
+        keysym "K_RETURN"
+        pause until "cadê a minha cara?"
+        advance until screen "choice"
+        click "Vou tirar outra"
+        advance until screen "foto_visor"
+        $ evo_fotos_mirar(3., .5, 1.)
+        pause 0.2
+        keysym "K_RETURN"
+        pause until "cadê a minha cara?"
+        $ evo_camera_cap("favor-sem-o-rosto")
+        advance until screen "choice"
+        click "Melhor ir no susto"
+        advance until screen "favor_folha"
+        assert eval foto_joice_tirada is None and renpy.get_screen("foto_na_mao") is None
+
+    testcase favor_salvar_carregar_e_voltar:
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Pedir que conte"
+        advance until screen "choice"
+        click "Com calma."
+        advance until screen "foto_visor"
+        # Salvar com a câmera aberta volta para ela.
+        $ renpy.save("evo_fotos_visor")
+        run FileLoad("evo_fotos_visor", confirm=False, slot=True)
+        pause until screen "foto_visor"
+        keysym "K_RETURN"
+        advance until screen "choice"
+        $ renpy.save("evo_fotos_favor")
+        $ renpy._fotos2_img = foto_joice_tirada["img"]
+        run FileLoad("evo_fotos_favor", confirm=False, slot=True)
+        pause until screen "choice"
+        assert screen "foto_na_mao"
+        assert eval foto_joice_tirada["img"] == renpy._fotos2_img
+        click "Essa fica?"
+        advance until screen "choice"
+        click "Entregar e guardar a cópia"
+        pause until not screen "choice"
+        assert eval len(fotos_minhas.fotos) == 1
+        # Voltar e responder outra coisa: a cópia que ela não deixou sai do álbum.
+        run Rollback()
+        pause until screen "choice"
+        click "Entregar sem guardar cópia"
+        pause until "Combinado, fica comigo."
+        assert eval not fotos_minhas.fotos and foto_joice_tirada
+        run Rollback()
+        pause until screen "choice"
+        click "Entregar e guardar a cópia"
+        pause until not screen "choice"
+        assert eval len(fotos_minhas.fotos) == 1
+
+    testcase favor_com_album_cheio:
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Pedir que conte"
+        advance until screen "choice"
+        click "Com calma."
+        advance until screen "foto_visor"
+        $ evo_camera_encher()
+        keysym "K_RETURN"
+        advance until screen "choice"
+        click "Essa fica?"
+        advance until screen "choice"
+        click "Entregar e guardar a cópia"
+        pause until screen "foto_album"
+        $ evo_camera_cap("favor-album-cheio")
+        keysym "K_ESCAPE"
+        # Quem não quer tirar nenhuma volta para a mesma pergunta.
+        pause until screen "choice"
+        assert eval len(fotos_minhas.fotos) == FOTO_LIMITE and not any(f.get("so_com") for f in fotos_minhas.fotos)
+        click "Entregar e guardar a cópia"
+        pause until screen "foto_album"
+        click id "foto_trocar_0"
+        click "Substituir"
+        pause until not screen "foto_album"
+        advance until "Fim do favor."
+        assert eval len(fotos_minhas.fotos) == FOTO_LIMITE and fotos_minhas.fotos[-1]["so_com"] == "joice"
