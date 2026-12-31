@@ -151,7 +151,12 @@
       "startup_noite": "audio/local/ambience/startup_noite.ogg",
       "startup_vidro": "audio/local/ambience/startup_vidro.ogg",
       "terraco": "audio/local/ambience/terraco.ogg",
-      "varal": "audio/local/ambience/varal.ogg"
+      "varal": "audio/local/ambience/varal.ogg",
+      "ladeira": "audio/local/ambience/ladeira.ogg",
+      "sala_robo": "audio/local/ambience/sala_robo.ogg",
+      "padaria": "audio/local/ambience/padaria.ogg",
+      "campo_sabado": "audio/local/ambience/campo_sabado.ogg",
+      "pia_louca": "audio/local/ambience/pia_louca.ogg"
     },
     "sfx": {
       "bus_brake": "audio/local/sfx/bus_brake.wav",
@@ -240,7 +245,15 @@
       "typing_application": "audio/local/sfx/typing_application.wav",
       "camera_unica": "audio/local/sfx/camera_unica.wav",
       "cabo_garra": "audio/local/sfx/cabo_garra.wav",
-      "candidatura_enviada": "audio/local/ui/message_send.wav"
+      "candidatura_enviada": "audio/local/ui/message_send.wav",
+      "giz_chao": "audio/local/sfx/giz_chao.wav",
+      "domino_mesa": "audio/local/sfx/domino_mesa.wav",
+      "trinco": "audio/local/sfx/trinco.wav",
+      "parapeito": "audio/local/sfx/parapeito.wav",
+      "chute": "audio/local/sfx/chute.wav",
+      "rede_campo": "audio/local/sfx/rede_campo.wav",
+      "apito_campo": "audio/local/sfx/apito_campo.wav",
+      "saco_pao": "audio/local/sfx/saco_pao.wav"
     },
     "ui": {
       "achievement_unlocked": "audio/local/ui/achievement_unlocked.wav",
@@ -2845,6 +2858,66 @@
     "bg cozinha_risoto_noite": {
       "music": "audio/local/music/republica.ogg",
       "ambience": "audio/local/ambience/republica_noite.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_onibus": {
+      "music": "audio/local/music/onibus.ogg",
+      "ambience": "audio/local/ambience/onibus.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_metro": {
+      "music": "audio/local/music/metro.ogg",
+      "ambience": "audio/local/ambience/metro.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_padaria_tarde": {
+      "music": "audio/local/music/cafe.ogg",
+      "ambience": "audio/local/ambience/cafe.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_padaria_noite": {
+      "music": "audio/local/music/cafe.ogg",
+      "ambience": "audio/local/ambience/cafe.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_padaria_balcao": {
+      "music": "audio/local/music/cafe.ogg",
+      "ambience": "audio/local/ambience/cafe.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_padaria_mesa": {
+      "music": "audio/local/music/cafe.ogg",
+      "ambience": "audio/local/ambience/cafe.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_campo_chegada": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_campo_beira": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_campo_gol": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
+      "route_music": {},
+      "layers": []
+    },
+    "bg gente_campo_mar": {
+      "music": "audio/local/music/orla_parque.ogg",
+      "ambience": "audio/local/ambience/orla_parque.ogg",
       "route_music": {},
       "layers": []
     }
@@ -10108,6 +10181,123 @@
       "model": "stabilityai/stable-audio-3-small-sfx",
       "model_license": "Stability AI Community License",
       "editing": "105-273 ms, fade, +0.0 dB"
+    },
+    {
+      "path": "audio/local/ambience/ladeira.ogg",
+      "sha256": "4d7f369c794ab5767fb2ea84fa10514573c66c11d4c984bb6224a6db7750b1ce",
+      "source_id": "sintese_local_ladeira",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Vento, trânsito distante, rádio de banda estreita sem música e pássaros.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/ambience/sala_robo.ogg",
+      "sha256": "d76884c72a9f17f850c1e360b3c9dd33d259062d8c8312f3be93315acd8e6ba7",
+      "source_id": "sintese_local_sala_robo",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Murmúrio infantil difuso por formantes com reflexões de sala, sem palavras.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/ambience/padaria.ogg",
+      "sha256": "5aef1de08d0894abf162c9bc922adb14384e9fa0d5a842698be27549b8aa501b",
+      "source_id": "sintese_local_padaria",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Conversas indistintas, bomba de café, válvula de vapor e porcelana.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/ambience/campo_sabado.ogg",
+      "sha256": "f917e6990803d21cda56602db7244c59c6c4807171002a421bb9c92f7855726f",
+      "source_id": "sintese_local_campo_sabado",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Rajadas de vento, pequenos grupos de torcida e palmas esparsas.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/ambience/pia_louca.ogg",
+      "sha256": "5d9a7b0187cb7c08eeb78c3509fdaebd5067b0c62b645b14a8ff97260132d832",
+      "source_id": "sintese_local_pia_louca",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Jato variável na cuba, gotas ressonantes e caneca contra louça.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/sfx/giz_chao.wav",
+      "sha256": "b242841b06a4d008a96e88c287aaa197b9aa5ba29806db1e5a13f1575ce613a6",
+      "source_id": "sintese_local_giz_chao",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Dois traços abrasivos com ressonância de giz.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/sfx/domino_mesa.wav",
+      "sha256": "15134472b4e824a10fd24c1edfda8cd7c9657f9a9577087a18c14874a3e70568",
+      "source_id": "sintese_local_domino_mesa",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Impacto seco da pedra e rebote na madeira.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/sfx/trinco.wav",
+      "sha256": "f053749c943ce44aec1c21dea31faa4714dd8ff70c4de8e1f12b71a95482f4e6",
+      "source_id": "sintese_local_trinco",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Lingueta metálica, arrasto e batente.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/sfx/parapeito.wav",
+      "sha256": "79ec0713c6817521238542cef7ff3f7236336511f87f0211752bcfb3105eda76",
+      "source_id": "sintese_local_parapeito",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Batidas na madeira aos 375 e 595 ms do aceno.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/sfx/chute.wav",
+      "sha256": "17ed820130ec446a4c967b1ee43da65c61929c1c22517ace5c7952f913773d20",
+      "source_id": "sintese_local_chute",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Impacto do pé e ressonância da bola.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/sfx/rede_campo.wav",
+      "sha256": "82678191eec25b0d2057aed3fd3994b565f17adb8465f11f40a00b15418c48f8",
+      "source_id": "sintese_local_rede_campo",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Malha roçando ao vento e cordas tensionadas.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/sfx/apito_campo.wav",
+      "sha256": "ff2b6006262cd4f11ed0f5c2c0d71417f81dc73a27aafc4e7b936a71215fcab8",
+      "source_id": "sintese_local_apito_campo",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Assobio duplo de fim de jogo.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "audio/local/sfx/saco_pao.wav",
+      "sha256": "8d284a08d2ba55cbfe3773d014c640f5745e717010bd88afba45b3ef598860f2",
+      "source_id": "sintese_local_saco_pao",
+      "reference_sha256": null,
+      "source": "Síntese digital original, 32000 Hz, semente 121731. Papel pardo flexionado com estalos curtos.",
+      "author": "Equipe The Requirements Whisperer",
+      "license": "CC0-1.0"
     }
   ],
   "voice_variants": {
