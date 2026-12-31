@@ -138,29 +138,11 @@ translate english scene_18_codificacao_implementacao_586fc5c5:
     # developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
     developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
 
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:142
-translate english scene_18_codificacao_implementacao_1b28c681:
-
-    # "{i}Resumo da codificação:{/i}"
-    "{i}Resumo da codificação:{/i}"
-
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:143
-translate english scene_18_codificacao_implementacao_8df5702b:
-
-    # "{i}• Tempo gasto: [tempo_gasto] unidades{/i}"
-    "{i}• Tempo gasto: [tempo_gasto] unidades{/i}"
-
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:144
-translate english scene_18_codificacao_implementacao_9de8afad:
-
-    # "{i}• Bugs detectados: [bugs_detectados]{/i}"
-    "{i}• Bugs detectados: [bugs_detectados]{/i}"
-
-# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:146
+# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:187
 translate english scene_18_codificacao_implementacao_78ea3e49:
 
-    # "{i}• Parabéns! Ganhou o selo 'Código sem Bugs' no inventário.{/i}"
-    "{i}• Parabéns! Ganhou o selo 'Código sem Bugs' no inventário.{/i}"
+    # "{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}"
+    "{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:153
 translate english scene_18_codificacao_implementacao_631f441e:

@@ -113,6 +113,11 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] Letreiros prontos nos 17 lugares e os três estudos de letra (1I), só para ele ver. Entram na página da fonte.
 - [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
 - [ ] RF08A (3B, J05): são quatro pares de fronteira, 2/3, 4/5, 5/6 e 7/8, mais a recusa do 11. Autorizada a mudar `artefatos_vivos.rpy:20` e as falas da Emily (scene_12) e da Daiana (scene_19). Ao juntar, conferir que os três dizem o mesmo.
+- [ ] **Vozes, contagem de 31/12, 10h:** cenas principais 142, mais 22 em espera de texto; apresentações 119; secundários 210; Yasmin e Samuel 14, depois da escuta do dono. A tabela por pessoa está em `docs/vozes/quem-fala.md` (`evo/vozes-falas`). Ao juntar 3B (J05) e 3C (J05), rodar `tools/voz_cena.py` e gravar os dois lotes `-espera`.
+- [ ] **Divisão das falas:** ao juntar 3B (J05), 3A, 3C e J19 Saúde, contar de novo as falas da história principal. Meta: ninguém acima de 25%, Emily em 24% ou menos.
+- [ ] **3C J05 para o guia:** depois da junção de `89967da6`, corrigir `tools/guia/curadoria/corporativo.json` (686 e 690) e `tools/guia/quadros.json` (1359), que citam texto antigo. Na junção com a J19 e a 3B, repetir `leitura_pecas evo_leitura_corporativo temas_ataque evo_corporativo evo_mensagens` e o autopiloto do Corporativo.
+- [ ] **4B para 4C, web:** o tocador (`b63f0449`) passou em 15 casos no computador. Falta provar no navegador, com cache vazio e rede lenta, que a fala não atrasa o texto; e escolher a regra de baixar cada fala só quando toca. O programa de prova da frente falhou ao gravar o diagnóstico, não no jogo.
+- [ ] **3E:** áudio da Vó no Papo, para ouvir de novo, e pelo menos três falas dela com voz.
 - [ ] Vozes: autorizadas de novo em 31/12. Frentes `vozes-falas` e `vozes-tocador`. O Higgs usa cerca de 10 GB da placa e os testes, de 6 a 7: a gravação segura três das seis vagas enquanto roda (`grava.sh`) e começa pelas falas que nenhuma frente aberta muda (`falas-estaveis.json`). Antes de publicar, `test_voz_cena` compara o texto gravado com o da tela; só a fala que mudou é refeita. Yasmin e Samuel precisam de voz e da escuta do dono.
 - [ ] Página da rodada 11, que depende das vozes.
 
@@ -293,9 +298,17 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **"Jogo salvo" por cima do aviso de conquista** no mapa (31/12): com os miúdos.
 - [ ] **Regra das ilustrações:** nenhum `call` de label entre `cg_mostrar` e `cg_retirar`; `tools/test_cgs.py` confere o roteiro inteiro a cada junção.
 - [x] **Lote 2 na main em `74254d6c` (31/12, 9h42):** 2C e tempo livre da 3C.
+- [ ] **Suítes largas que passaram das frentes para a junção (31/12, 9h48).** 3B: `cena_olhar documentos_estudos evolucao_saude mentoria_saude_sonia oficina_saude retornos_continuidade rotas sa_cadastro_demonstracao temas_restantes`. 3A: `ponta_a_ponta intermissoes retornos_continuidade`. Tradução: `evo_celular evo_conversas evo_letreiros evo_lugar_chegada evo_lugar_titulo evo_preferencias evo_produtos`. Jogos (`cda2fdba`, em revisão pelo Astra): `intermissoes convivencia planos_g2 jogos_convivencia evo_mensagens evo_conversas joice_celular joice namoro encontros_semana7 evo_jogos evo_retomada autosave_marcos evo_tempo_livre_corporativo evo_emotes evo_celular rede` e autopiloto `startup:primeira startup:aleatorio:1 corporativo:ultima`; com a J19, manter `if cv_id != "rafa_cozinha"` na despedida de `convivencia_encontro`; para a 3D, `jogos_epilogo` e `jogos_fim_rafa` em `epilogo_vivo.rpy`. Miúdos: `audio_local retomada_interface`. 2E: as nove do parecer.
 - [ ] **Lote 3, conflitos medidos com a main de 9h42:** 2B em `chat_screen.rpy`; 2E em `audio_voice_cues.json`; 3A em `emotes_cenas.json`, `st_16`, `st_17` e `st_18`; jogos-conversas nos três catálogos de som e emotes. Sons, J18, J19, 3B, 3D, fotos, miúdos e tradução entram sem conflito. A 2B repete a leitura cruzada do notebook (`evo_mensagens.rpy:223–263`) e a largura das fotos de grupo.
 - [ ] **Nina (J19):** conferir na junção as quatro roupas: vestido no concurso, folhagem no cineclube, uniforme no campeonato e andorinhas (`passeio_*`) no lugar de `alternativo_*`.
 - [ ] **Sons dos lugares:** `evo/sons` `b1e7b702` aprovada pela coordenação em 31/12, entra no lote 3. O dono ainda não ouviu: pôr as cinco prévias (`X:/dev-tmp/requirements-whisper/evolucao/sons-d99669/entrega/*.ogg`) no guia do fim da onda. O patch da J19 vai com a história.
 - [ ] **Saúde (3B), parecer do Astra em 31/12:** oito achados em correção (`relatorios/rev-3b-a.md`). Encaixe da 3D: Emily no epílogo usa o primeiro bilhete, a omissão e o resumo.
 - [ ] **Nina, roupa de passeio:** arte pronta em `evo/mapa-arte` `87421587`, aprovada pela coordenação em 31/12. A história (J19) liga nas cenas. As poses `alternativo_*` ficam no projeto porque rosto e sombra do passeio leem os registros delas.
 - [ ] **Suíte de percursos:** o favor do robô entrou no grupo K de `revisao_percursos`. Todo favor novo precisa entrar em `GRUPOS`.
+
+## Yasmin, Samuel e falas da Saúde (31/12)
+
+- Yasmin e Samuel: vozes e falas reprovadas pelo dono. Nada deles é gravado nem traduzido de novo até a proposta de `evo/criancas` ser aprovada. Depois, atualizar `docs/personagens.md`, `23_robo.rpy`, `robo_tiras.rpy`, `ladeira.rpy`, a tradução e o lote `presenca-robo-espera`.
+- Divisão das falas: aprovada em 31/12 (`debate-falas-saude.md`). 3B aplica na Saúde, 3C traz `evo/3c-falas`. Ao juntar, conferir por `presenca.py` e que nenhuma cena perdeu fala nem informação.
+
+- [ ] **J17, revisitas das crianças** (pedido de 31/12, 11h30): progressão de aprendizado, desafio nos jogos do celular e "como se faz um jogo", com os dois. Astra escreve em `comunidade/criancas-revisitas.md`, Opus critica, o dono lê. Substitui `ladeira_pingo_no_pombo` como única conversa.

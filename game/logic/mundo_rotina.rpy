@@ -71,22 +71,22 @@ init python:
         vistos = store.campus_assuntos_conversados.get(rota, set())
         leitura = campus_ultima_visita("biblioteca_companhia", rota)
         if leitura and ("leitura", leitura) not in vistos:
-            return ("leitura", leitura), _("Gostei de dividir a mesa de leitura com você. Quer sentar aqui comigo de novo?")
+            return ("leitura", leitura), _("Gostei de ler com você na biblioteca. Quer sentar aqui comigo de novo?")
         for tema, nota in store.universidade_caderno.get(rota, {}).items():
             chave = ("folha", tema)
             if nota.get("aplicacao") and chave not in vistos:
                 ideia = dict(UNIVERSIDADE_TEMAS[tema]["ideias"])[nota["ideia"]]
-                return chave, __("Você trouxe “{ideia}” para o estágio. Me mostra no caderno o que aconteceu quando tentou?").format(ideia=__(ideia))
+                return chave, __("Você usou “{ideia}” no estágio? Me mostra aqui no caderno como foi.").format(ideia=__(ideia))
         if getattr(store, "laboratorio_observado", False) and ("bancada",) not in vistos:
-            return ("bancada",), _("Você anotou que um lembrete sumiu quando cancelou na bancada. Me mostra onde dá para ver a diferença?")
+            return ("bancada",), _("Você anotou que um lembrete sumiu quando cancelou na bancada. Onde é que dá pra ver a diferença?")
         convite = store.biblioteca_convite
         if convite and convite[0] == rota:
             semana = convite[1]
             vigente = campus_convite_pendente()
             chave = ("convite" if vigente else "convite_passado", semana)
             if chave not in vistos:
-                fala = (__("Nossa leitura na biblioteca continua combinada para o tempo livre da semana {n}.").format(n=semana)
-                        if vigente else _("Aquela leitura ficou para outra ocasião. Podemos marcar de novo quando for bom para você."))
+                fala = (__("A leitura na biblioteca continua de pé, viu? No tempo livre da semana {n}.").format(n=semana)
+                        if vigente else _("Não deu pra ler daquela vez. Quando você puder, a gente marca de novo."))
                 return chave, fala
         return None
 

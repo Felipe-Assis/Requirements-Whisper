@@ -16,7 +16,7 @@ label favor_historia_prova_cena(etapa="preparar"):
         $ campus_quadro_prova(inteiro=False)
         $ favor_pose("helena", "quadro_neutral", 1010, 0.62)
         with corte_de_plano
-        "{i}[NOME_FAVOR_HELENA], professora da sua optativa de Projeto e Sociedade, escreve o aviso da prova no quadro. A caneta falha em ‘COM CONSULTA’, e ela termina a palavra com outra cor.{/i}"
+        "{i}Na aula de Projeto e Sociedade, sua optativa de verão, a professora [NOME_FAVOR_HELENA] escreve o aviso da prova no quadro. A caneta falha em ‘COM CONSULTA’, e ela termina a palavra com outra cor.{/i}"
         $ campus_quadro_prova()
         $ cam25_foco(0.5, 0.2, z=1.22, t=2.2)
         favor_helena "Chegou na hora! A prova são dois casos curtos. Eu quero ver o que vocês fariam e o que ainda iam precisar perguntar. E podem trazer o resumo de vocês."

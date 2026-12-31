@@ -43,8 +43,8 @@ Decisão da coordenação em 30/12/2026, porque o roteiro não fixa o mês. **As
 |---|---|
 | até 17:30 | dia |
 | 17:30 a 18:45 | tarde dourada e pôr do sol |
-| 18:45 a 19:05 | anoitecendo |
-| depois de 19:05 | noite |
+| 18:45 a 19:00 | anoitecendo |
+| a partir de 19:00 | noite, como o relógio do jogo já faz |
 
 Quando não combinar, **muda a hora do relógio**, não a arte, desde que as falas e a agenda da cena permitam. A frente da história aplica, com a lista da conferência em mãos.
 
