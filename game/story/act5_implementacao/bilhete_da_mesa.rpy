@@ -1,6 +1,9 @@
 # J14: na última tarde, dois avisos para quem ficar com a sua mesa.
 # A rota só guarda os dois IDs, na ordem (rw_bastao_guardar). Dias depois, no epílogo, a Emily conta o
 # efeito do primeiro e o que fez falta. Os textos ficam aqui, para quem monta aquela conversa.
+# O que está marcado antes de colar. Fica no store para sobreviver a um save no meio.
+default sa_bastao_escolhidos = []
+
 init python:
     SA_BASTAO = {
         "sem_cpf": {
@@ -22,6 +25,11 @@ init python:
     }
     SA_BASTAO_ORDEM = ("sem_cpf", "rascunho", "mil", "plantao")
 
+    def sa_bastao_marcar(aviso):
+        """Marca ou desmarca. Quem foi marcado primeiro fica em cima."""
+        marcados = store.sa_bastao_escolhidos
+        store.sa_bastao_escolhidos = [a for a in marcados if a != aviso] if aviso in marcados else marcados + [aviso]
+
     def sa_bastao_faltou():
         """O aviso que fez falta: o primeiro da lista que ficou fora do bilhete. None sem bilhete."""
         dados = rw_bastao_avisos.get("saude", ())
@@ -37,7 +45,7 @@ init python:
 screen sa_bastao_bilhete():
     modal True
     zorder 60
-    default escolhidos = []
+    $ escolhidos = sa_bastao_escolhidos
     $ tam = 32 if texto_maior_ativo() else 27
     add Solid("#05080bb8")
     frame:
@@ -59,7 +67,7 @@ screen sa_bastao_bilhete():
                     selected (aviso in escolhidos)
                     sensitive (aviso in escolhidos or len(escolhidos) < 2)
                     default_focus (i == 0)
-                    action SetScreenVariable("escolhidos", [a for a in escolhidos if a != aviso] if aviso in escolhidos else escolhidos + [aviso])
+                    action Function(ui_manter_tela, sa_bastao_marcar, aviso)
     fixed:
         pos (1250, 110)
         xysize (580, 660)
