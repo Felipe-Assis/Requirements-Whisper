@@ -447,6 +447,9 @@ testsuite evo_ligacoes:
         assert eval len(encontros_feitos) == 1 and namoro_estado == "namoro"
         $ renpy.log("rw_lig_passos %r %r %r" % (dado[:4], list(dict.fromkeys(renpy._rw_lig_passos)), ligacoes_dias))
         assert eval renpy._rw_lig_passos == sorted(renpy._rw_lig_passos)
+        # O encontro e a ligação estão entre os passos: a ordem acima não passa por falta do que olhar.
+        assert eval (dado[1], RW_LIG_DIAS.index(dado[3].split("_")[0])) in [p[:2] for p in renpy._rw_lig_passos]
+        assert eval not dado[4] or (dado[5][0], RW_LIG_DIAS.index(dado[5][1])) in [p[:2] for p in renpy._rw_lig_passos]
         if eval dado[4]:
             assert eval dado[4] in ligacoes and ligacao_data(dado[4]) == dado[5]
             assert eval dado[5][:2] in ligacoes_dias and (dado[1], dado[3].split("_")[0]) in ligacoes_dias
