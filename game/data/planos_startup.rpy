@@ -109,7 +109,7 @@ define PLANOS_STARTUP = {
     "startup_coworking_janela": {
         "fundo": "images/planos/startup_janela_fundo.webp", "meio": "images/planos/startup_janela_meio.webp",
         "piso": (462, 1130),
-        "lugares": {"digitando": (760, 0.86, 70), "atras": (1180, 0.72), "longe": (1440, 0.5), "sentada": (1330, 0.84, 70), "perto": (1560, 0.94)},
+        "lugares": {"digitando": (760, 0.86, 70), "atras": (1180, 0.72), "longe": (1440, 0.5), "sentada": (1330, 0.84, 70), "perto": (1560, 0.94), "bancada": (1400, 0.82)},
         "pos": {"esquerda": (760, 0.84), "centro": (1180, 0.74), "direita": (1440, 0.62)},
     },
     "startup_coworking_janela_tarde": {

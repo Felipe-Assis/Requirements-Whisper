@@ -61,7 +61,7 @@ label st_16b_duas_noites:
     show st_ceo notebook_serio at st_lugar("atras")
     $ cam25_foco(0.62, 0.34, 1.14, t=1.8)
     st_ceo "Eu abri nos dois celulares e vi só o que já conhecia. Pensei que a lista que eu tava vendo era só minha."
-    show st_techlead thinking at st_lugar("perto")
+    show st_techlead thinking at st_lugar("bancada")
     with dissolve
     st_techlead "Me empresta? Eu nem me inscrevi, só abri o link que você mandou, e a lista apareceu inteira."
     $ cam25_sai()
@@ -113,7 +113,7 @@ label st_16b_lista:
             $ decisao("st_vc_ok_lista", True)
 
     if not st_vc_ok_lista:
-        show st_techlead neutral at st_lugar("perto")
+        show st_techlead neutral at st_lugar("bancada")
         st_techlead "Já me aconteceu parecido, com uma planilha. O que ajudou foi separar o que a gente fecha agora, o que a gente guarda pra entender e quem precisa saber."
         menu (tipo="trabalho", questao="st_vc_ok_lista"):
             "O que você responde a Otávio?"
@@ -121,7 +121,7 @@ label st_16b_lista:
                 $ st_vc_ok_lista = True
 
     show st_mobile digitando at st_lugar("digitando")
-    show st_techlead neutral at st_lugar("perto")
+    show st_techlead neutral at st_lugar("bancada")
     "{i}Davi tira o app do ar. No lugar fica um recado curto: \"Voltamos quando estiver pronto. Dúvidas, fale com o Vinícius\", com o telefone dele.{/i}"
     st_techlead "O app não guardou quem abriu a lista, mas a hospedagem guarda. Traz a cadeira, Vinícius, que eu olho com você."
     st_ceo "Eu já escrevi pra Tainá. Contei tudo, até a parte ruim."
@@ -149,7 +149,7 @@ label st_16b_codigo:
     scene bg startup_coworking_janela
     show st_mobile sentado at st_lugar("digitando")
     show st_ceo notebook_serio at st_lugar("atras")
-    show st_techlead neutral at st_lugar("perto")
+    show st_techlead neutral at st_lugar("bancada")
     with corte_de_plano
     $ cam25_foco(0.60, 0.34, 1.10, t=2.4)
     st_ceo "Tá, a lista já fechou. E o resto? Foram duas noites... Dá pra aproveitar alguma coisa?"
