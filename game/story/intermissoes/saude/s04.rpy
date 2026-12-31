@@ -145,7 +145,7 @@ label im_saude_s4_ajudar_developer_test:
 # ainda não tem; quem é observada é a Dra. Michelle).
 label im_saude_s4_observar_ambulatorio:
     "{i}Você atravessa a praça até o Instituto. A [NOME_DOUTORA_1] tem um último paciente antes do almoço e, com a permissão dele, você fica num canto da sala.{/i}"
-    show doutora_1 neutral at clinica_enquadramento(right_zoom)
+    show doutora_1 mesa neutral at michelle_ambulatorio
     with dissolve
     "{i}Ela aplica a escala HAD no sistema antigo. Ao mesmo tempo, marca as mesmas respostas num formulário de papel, ao lado do teclado.{/i}"
     "{i}Pergunta, resposta, clique, risco de caneta. Pergunta, resposta, clique, risco de caneta.{/i}"
@@ -159,10 +159,10 @@ label im_saude_s4_observar_ambulatorio:
     "{i}Ela não se altera. Puxa o papel, confere que está tudo ali e termina as últimas perguntas na caneta.{/i}"
     doutora_1 "Pelo menos não precisei perguntar tudo de novo para ele."
     "{i}Depois da consulta, ela guarda o formulário numa pasta já gorda.{/i}"
-    show doutora_1 serious at clinica_enquadramento(right_zoom)
+    show doutora_1 mesa serious at michelle_ambulatorio
     doutora_1 "À noite eu digito isso em casa, cansada, e erro número. Aí o relatório da pesquisa sai torto, e lá vou eu de volta para as fichas."
     doutora_1 "Perder já é ruim. O pior é o trabalho que vem depois."
-    $ cam25_foco(0.5, 0.32, 1.18)
+    $ cam25_foco(0.59, 0.36, 1.18, prof=0, desfoque=0)
     "{i}Você anota no caderno, sem nome: paciente C, escala HAD, a rede caiu na pergunta 10, o sistema perdeu, o papel salvou. Custo: digitar tudo de novo à noite.{/i}"
     $ cam25_sai()
     doutora_1 "Sem nome, gostei. Nome de paciente não sai desta sala."
@@ -174,3 +174,9 @@ label im_saude_s4_observar_ambulatorio:
     with dissolve
     call interior_examinar("saude_ficha") from _interior_saude_ficha
     return
+
+# O tampo e o monitor fazem parte do fundo. A pose termina na borda do tampo.
+transform michelle_ambulatorio:
+    crop (0, 0, 1920, 870)
+    zoom 0.54
+    anchor (0.0, 0.0) pos (592, 110)

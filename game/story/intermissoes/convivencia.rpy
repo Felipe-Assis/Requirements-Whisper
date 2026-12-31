@@ -533,7 +533,7 @@ label convivencia_joana_cafe:
 
 
 label convivencia_rayane_orla:
-    "{i}[NOME_ST_NPC_RAYANE] está sentada na mureta da orla, com a bicicleta encostada ao lado.{/i}"
+    "{i}[NOME_ST_NPC_RAYANE] espera você na orla, de celular na mão.{/i}" id convivencia_rayane_orla_890aac83
     st_npc_rayane "Hoje não tem entrega! Nenhuma! Encostei a bicicleta e vim descansar um pouco."
     $ g2_passeio_camera("rayane_orla", 1)
     menu (tipo="conversa"):
