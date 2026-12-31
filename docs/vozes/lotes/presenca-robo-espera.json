@@ -1,0 +1,23 @@
+[
+ {"id": "favor_robo_sala_d542c6ee", "quem": "yasmin", "trechos": [["surprise", "Voltou!"], ["neutral", "Ninguém mexeu na fita."]], "telefone": false},
+ {"id": "favor_robo_sala_761353a0", "quem": "yasmin", "trechos": [["neutral", "É pra fazer um jogo. Só que sem computador."]], "telefone": false},
+ {"id": "favor_robo_sala_4905584b", "quem": "yasmin", "trechos": [["neutral", "Aí o robô tem que ser gente. Eu escrevo, a pessoa faz."]], "telefone": false},
+ {"id": "favor_robo_sala_8c238aa7", "quem": "yasmin", "trechos": [["confusion", "Tu sabe ser robô?"]], "telefone": false},
+ {"id": "favor_robo_sala_jogo_19656191", "quem": "yasmin", "trechos": [["neutral", "Agora eu quero um maior."]], "telefone": false},
+ {"id": "favor_robo_sala_jogo_e12ee4f3", "quem": "yasmin", "trechos": [["neutral", "Vem de tênis."]], "telefone": false},
+ {"id": "favor_robo_largo_aa31f7c8", "quem": "yasmin", "trechos": [["neutral", "Risca aí, Samuca. Eu escrevo."]], "telefone": false},
+ {"id": "favor_robo_largo_b004205c", "quem": "samuel", "trechos": [["neutral", "Tô riscando desde que tu nasceu."]], "telefone": false},
+ {"id": "favor_robo_largo_6feded5e", "quem": "yasmin", "trechos": [["neutral", "Mentira. Tu só é mais alto."]], "telefone": false},
+ {"id": "favor_robo_largo_773669ff", "quem": "samuel", "trechos": [["awe", "Esse que é o robô?"], ["neutral", "Anda uns dois aí, pra eu ver."]], "telefone": false},
+ {"id": "favor_robo_largo_96df64d5", "quem": "yasmin", "trechos": [["neutral", "Tá escrito dois. Não tá escrito uns dois."]], "telefone": false},
+ {"id": "favor_robo_largo_dd86c49f", "quem": "yasmin", "trechos": [["neutral", "É a minha vó. Ela falou pra começar."]], "telefone": false},
+ {"id": "favor_robo_largo_jogo_a24ec450", "quem": "samuel", "trechos": [["neutral", "Amanhã eu ponho uma moto no meio."]], "telefone": false},
+ {"id": "favor_robo_largo_jogo_90fc62c2", "quem": "yasmin", "trechos": [["neutral", "Põe. Eu escrevo a moto."]], "telefone": false},
+ {"id": "favor_robo_sala_e0a4b17f", "quem": "favor_aline", "trechos": [["affection", "Me alcança a fita?"], ["neutral", "Dessa vez é pro chão."]], "telefone": false},
+ {"id": "favor_robo_sala_0c9cf1b3", "quem": "favor_aline", "trechos": [["enthusiasm", "Oi!"], ["affection", "Me alcança a fita?"], ["neutral", "É pro chão, tá acabando."]], "telefone": false},
+ {"id": "favor_robo_sala_5a6bdbf5", "quem": "favor_aline", "trechos": [["neutral", "É meia hora."], ["affection", "Topa?"]], "telefone": false},
+ {"id": "favor_robo_sala_jogo_c840fa6e", "quem": "favor_aline", "trechos": [["neutral", "Hoje eu levo o giz lá pra cima. A vó dela quer ver esse robô."], ["affection", "Vem?"]], "telefone": false},
+ {"id": "favor_robo_sala_jogo_df11c3f0", "quem": "favor_aline", "trechos": [["neutral", "Da próxima vez eu levo o giz lá pra cima. A vó dela quer ver esse robô."], ["affection", "Vem?"]], "telefone": false},
+ {"id": "favor_robo_largo_bee182b7", "quem": "favor_aline", "trechos": [["neutral", "O Samuel mora aqui em cima. A mãe dele é a dona da birosca."]], "telefone": false},
+ {"id": "favor_robo_sala_e43562ec", "quem": "favor_aline", "trechos": [["neutral", "O computador daqui é um só, e hoje ele é da prestação de contas."]], "telefone": false}
+]

@@ -1,0 +1,11 @@
+[
+ {"id": "joice_cel_sa_s3_1d2523ae", "quem": "joice", "trechos": [["enthusiasm", "Oi!"], ["contentment", "Tô escrevendo como é que se usa a máquina de costura do ateliê."], ["pride", "Passo um, passo dois, passo três, uma beleza!"]], "telefone": false},
+ {"id": "joice_cel_sa_s3_e634e002", "quem": "joice", "trechos": [["confusion", "Aí a caloura perguntou: e se a linha arrebentar no dois?"], ["shame", "Eu já ia dizer que não arrebenta, e arrebentou enquanto eu falava!"]], "telefone": false},
+ {"id": "joice_cel_sa_s3_035e3e11", "quem": "joice", "trechos": [["helplessness", "Então me diz que isso tem fim!!"], ["amusement", "Eu já tô no \"e se faltar luz\"!"]], "telefone": false},
+ {"id": "joice_cel_sa_s3_c53f50df", "quem": "joice", "trechos": [["relief", "Ah! Então a falta de luz sai."], ["amusement", "Sem luz ninguém costura mesmo!"]], "telefone": false},
+ {"id": "joice_cel_sa_s3_e93fab0e", "quem": "joice", "trechos": [["pride", "Escolhi! Linha, agulha e dedo."], ["relief", "O resto a caloura me pergunta na hora."]], "telefone": false},
+ {"id": "joice_cel_co_s4_ae574721", "quem": "joice", "trechos": [["enthusiasm", "Consegui!!"], ["contentment", "Sabe a calça do meu avô? Eu tinha um cós novo pra pôr nela, só que a medida não batia e o tecido também era outro."], ["helplessness", "Não encaixava de jeito nenhum!"]], "telefone": false},
+ {"id": "joice_cel_co_s4_bca9736d", "quem": "joice", "trechos": [["contentment", "Aí eu costurei uma faixa no meio. Prendi um lado na calça e o outro no cós."], ["pride", "Deu certinho! Sem ter que alterar nem a calça nem o cós novo!"]], "telefone": false},
+ {"id": "joice_cel_co_s4_1349d8ba", "quem": "joice", "trechos": [["pride", "Olha aí a minha faixa!"], ["amusement", "Ficou meio quadrada no seu desenho, mas é ela!"]], "telefone": false},
+ {"id": "joice_cel_co_s4_ec907ee1", "quem": "joice", "trechos": [["determination", "Aguenta, se eu cuidar das duas costuras, que é nelas que arrebenta!"], ["contentment", "No meio ninguém puxa."]], "telefone": false}
+]

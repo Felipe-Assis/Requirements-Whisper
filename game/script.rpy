@@ -30,6 +30,7 @@ label start:
         call scene_13_retorno_casa_sem3 from _scene_13_retorno_casa_sem3
         call im_ponto_parada(3) from _pp_saude_s3
         $ agenda_entrar_semana(4)
+        $ rw_app_apresentar("portal_aluno", cel_rota(), cel_semana())
         call scene_14_discussao_arquitetura from _scene_14_discussao_arquitetura
         call agenda_noite(4, "terca", mesmo_dia=False) from _agenda_saude_s4_terca
         call agenda_noite(4, "quinta", mesmo_dia=False) from _agenda_saude_s4_quinta

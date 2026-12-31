@@ -32,6 +32,7 @@ label rota_corporativo:
     call co_12_casa_sem3 from _co_12_casa_sem3
     call im_ponto_parada(3) from _pp_corporativo_s3
     $ agenda_entrar_semana(4)
+    $ rw_app_apresentar("portal_aluno", cel_rota(), cel_semana())
     call co_13_arquitetura from _co_13_arquitetura
     call agenda_noite(4, "terca", mesmo_dia=True) from _agenda_corporativo_s4_terca
     call agenda_noite(4, "quinta", mesmo_dia=False) from _agenda_corporativo_s4_quinta

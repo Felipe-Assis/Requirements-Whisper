@@ -238,7 +238,7 @@ testsuite evo_corporativo:
             ("manter", "marca", ["caderno", "chamado"], "nenhuma a menos", "Podia ter um bilhete"),
             ("tirar", "marca", ["caderno", "chamado"], "nenhuma a menos", "Tá inteiro."),
             ("tirar", "restauracao", ["codigo", "caderno"], "saem junto", "Agora eu entendi."),
-            ("tirar", "pausa", ["caderno", "chamado"], "nenhum fechamento automático sumiu", "ninguém pausou quem abre chamado")]
+            ("tirar", "pausa", ["caderno", "chamado"], "nenhum fechamento automático sumiu", "o pessoal do plantão continuou abrindo chamado")]
         $ co_regra_sabado, co_ensaio_reversao, co_arquivo_lidas = caso[:3]
         run Call("rw_evo_co", "volta")
         advance until eval caso[3] in (_last_say_what or "")
@@ -319,7 +319,7 @@ testsuite evo_corporativo:
         advance until screen "choice"
         assert eval [i.caption for i in renpy.get_screen("choice").scope["items"]] == ["Levar a regra para o servidor e rodar de novo.", "Rodar os ensaios que faltam.", "Fechar o anexo assim."]
         click id "choice_opcao_2"
-        advance until "essa porta ainda abre"
+        advance until "Vou incluir a falha no anexo"
         advance until "O outro ensaio não rodou"
         advance until "Depois da cena."
         assert eval co_anexo["casos"]["solicitante_alheio"]["resultado"] == "falhou"

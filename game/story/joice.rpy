@@ -10,8 +10,8 @@ label joice_apresentacao:
         "Ouvir a mensagem de [NOME_JOICE]":
             show screen joice_mensagem_abertura
             with dissolve
-            joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer."
-            joice "(mensagem) Vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?"
+            joice "(mensagem) é hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer"
+            joice "(mensagem) vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?"
             $ recados_entregar("joice_candidaturas")
             $ conversa_ler("joice")
             menu (tipo="conversa"):
@@ -78,6 +78,7 @@ label joice_encontro:
         $ joice_devolver_caneta()
         "{i}A caneta volta para sua mochila. Ela abre o próprio estojo e mostra que agora trouxe uma reserva.{/i}"
     $ joice_camera()
+    call jogos_joice_depois from _jogos_joice_depois
     if im_semana_atual == 1:
         call joice_semana_1 from _joice_semana_1
     elif im_semana_atual == 2:
@@ -143,7 +144,7 @@ label joice_semana_1:
         window hide
         pause 1.0
         window auto
-    joice "Não adianta. Eu viro a folha e o ombro continua mandando na conversa."
+    joice "Não adianta. Eu já virei essa folha de tudo quanto é jeito e só consigo olhar pro ombro."
     $ cam25_foco(0.48, 0.5, z=1.18, t=1.8)
     "{i}Ela encosta o lápis na cintura do desenho, mas olha para você antes de marcar.{/i}"
     joice "Era aqui que eu queria que a pessoa olhasse primeiro. E o seu olho, parou onde?"
@@ -193,7 +194,7 @@ label joice_semana_1:
 label joice_semana_2:
     if im_local == "joice_cafe":
         "{i}[NOME_JOICE] acena de perto da mesa e espera você chegar para se sentar.{/i}"
-        joice "Eu pedi um café e já olhei três vezes pra ver se era o meu. A moça tá atendendo cinco mesas, coitada. Minha ansiedade não vai fazer o café correr."
+        joice "Eu pedi um café e já olhei três vezes pra ver se era o meu. A moça tá atendendo cinco mesas, coitada. E eu aqui olhando feito boba, como se fosse chegar mais depressa!"
     else:
         joice "Trouxe café na garrafa e já abri três vezes pra ver se ainda tá quente. Não sei se eu quero beber ou só ter o que fazer com as mãos."
     if im_local == "joice_cafe" and not joice_lugar:
@@ -332,6 +333,7 @@ label joice_semana_4:
     show expression joice_sprite("neutral") as joice at joice_enquadramento()
     if 2 in joice_encontros and joice_encontros[2]["escolha"] == "ouvir":
         joice "Ah, e eu mandei aquela mensagem que te mostrei! A pessoa respondeu 'tudo bem'. Passei dois dias com medo de duas palavras."
+    call jogos_joice_pilha from _jogos_joice_pilha
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     $ cam25_sai(1.6)
     if joice_escolha != "abraco":  # no abraço ela já se levantou
@@ -346,7 +348,7 @@ label joice_semana_5:
         joice "A gente escapou da pior parte da chuva. Pode sentar, que hoje o canto de criação vai ficar fechado por meia hora."
     else:
         "{i}Uma chuva forte prende vocês no campus. Vocês puxam as cadeiras para longe da janela aberta e esperam o barulho diminuir.{/i}"
-        joice "Bom, a previsão do tempo decidiu que hoje tem pausa."
+        joice "Bom, pelo jeito a gente vai ter que parar um pouquinho até essa chuva passar."
     if im_local == "joice_casa" and not joice_lugar:
         $ g1_tira_gente()
         $ cam25_sai(0)
@@ -393,6 +395,7 @@ label joice_semana_5:
         "{i}Entre uma fala e outra, vocês acompanham a chuva. Ela se ajeita no sofá, um pouco mais perto, e continua a conversa.{/i}"
     else:
         "{i}Entre uma fala e outra, vocês acompanham a chuva. Ela puxa a cadeira um pouco mais para perto e continua a conversa.{/i}"
+    call jogos_joice_pombo from _jogos_joice_pombo
     call joice_semana_5_noite from _jc_joice_semana_5_noite
     return
 
@@ -441,7 +444,7 @@ label joice_semana_6:
                 "Guardar as duas lado a lado.":
                     joice "Isso. Não quero que pareça que eu já comecei sabendo."
                 "Pedir que conte o que mudou no teste.":
-                    joice "A costura puxava. No papel eu via a forma, mas o problema só apareceu com movimento."
+                    joice "A costura puxava aqui, ó. No papel eu só via o formato da peça. Foi só quando a pessoa se mexeu que eu reparei."
             "{i}Você acompanha a explicação. Ela guarda os dois desenhos, sem esconder o primeiro.{/i}"
         "Contar o que você precisou rever no estágio":
             $ joice_escolha = "compartilhar"

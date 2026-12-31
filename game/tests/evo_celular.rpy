@@ -140,10 +140,11 @@ init python:
         store.favores_aceitos = {favor_id: {"semana": 3, "rota": "startup", "hora": 17, "minuto": 40}}
         furos, vistos, cartoes = set(), set(), set()
 
-        def linha_do_cartao():
-            renpy.show_screen("favores_lista")
-            linha = renpy.get_widget("favores_lista", "favor_agora_" + favor_id)
-            renpy.hide_screen("favores_lista")
+        def linha_do_cartao(aberto):
+            store.rw_notebook_lugar["favor"] = favor_id if aberto else None
+            renpy.show_screen("notebook_favores", NOTEBOOK_CORES["startup"], 28)
+            linha = renpy.get_widget("notebook_favores", "favor_agora_" + favor_id)
+            renpy.hide_screen("notebook_favores")
             return linha.text[0] if linha else ""
 
         def abre(etapa, semana):
@@ -180,7 +181,10 @@ init python:
             if passo is not None and (passo["etapa"], registro["concluido"]) not in cartoes:
                 cartoes.add((passo["etapa"], registro["concluido"]))
                 convite = registro["concluido"] and passo["etapa"] == "continuidade"
-                linha = linha_do_cartao()
+                # O próximo passo está no cartão fechado; a visita extra, só no aberto.
+                if convite and linha_do_cartao(False):
+                    furos.add(("convite no cartão fechado", semana, passo["etapa"]))
+                linha = linha_do_cartao(convite)
                 if __(favor_etapa_info(passo)["titulo"]) not in linha:
                     furos.add(("cartão sem o passo", semana, passo["etapa"]))
                 elif linha.startswith("Agora: ") == convite:
@@ -757,6 +761,10 @@ testsuite evo_celular:
         run Show("notebook_registros")
         pause until screen "notebook_registros"
         click id "notebook_aba_favores"
+        pause 0.3
+        # O convite não é pendência: só aparece com o cartão aberto.
+        assert eval (renpy.get_widget("notebook_registros", "favor_agora_varal_chuva") is not None) == (len(etapas) == 1)
+        click id "notebook_favor_varal_chuva"
         pause 0.3
         screenshot rw_insp.cap("favor_concluido_" + etapas[-1], maior)
         # Falta o retorno: é a próxima coisa a fazer. Só sobrou a visita extra: é um convite.
