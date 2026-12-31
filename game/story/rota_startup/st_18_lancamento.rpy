@@ -171,11 +171,7 @@ label st_18_lancamento:
     $ set_available()
     $ localidades_conteudo_limpar()
     $ set_time(14, 20)
-    scene bg transito_tarde
-    with (fade if im_animacoes_ligadas() else None)
-
-    "{i}Quinta-feira, 14h20. A equipe vai de ônibus até a Aceleradora Maré. Davi segura o celular da demo com as duas mãos, como quem carrega um bolo.{/i}"
-    "{i}Na altura do túnel, todo mundo fica quieto. O sinal some e volta. Lorena lança um café de R$ 5 de propósito. Aparece uma vez só.{/i}"
+    call st_tunel_volta from _st18_tunel_volta
 
     $ localidades_conteudo_limpar()
     $ set_time(15, 0)
