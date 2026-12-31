@@ -51,3 +51,25 @@ init 11 python hide:
     for plano in ("gente_campo_chegada", "gente_campo_beira", "gente_campo_gol"):
         SOMBRA_PLANOS[plano] = SOMBRA_PLANOS["copa_aterro_dia"]
     SOMBRA_PLANOS["gente_campo_mar"] = ((650, 115), (53, 36, 53), .52)
+
+image bg gente_onibus = bg_cobrir("images/evolucao/gente/onibus.png")
+image bg gente_metro = bg_cobrir("images/evolucao/gente/metro.png")
+
+# Apoios manuais nas poses sentadas e quando a barra ou as rodas chegam ao chão.
+
+image gente_sergio caminho = "images/evolucao/gente/sergio_caminho.png"
+image gente_nara caminho = "images/evolucao/gente/nara_caminho.png"
+image gente_italo caminho = "images/evolucao/gente/italo_caminho.png"
+image gente_ademar caminho = "images/evolucao/gente/ademar_caminho.png"
+image gente_nair caminho = "images/evolucao/gente/nair_caminho.png"
+image gente_iara caminho = "images/evolucao/gente/iara_caminho.png"
+
+init 11 python hide:
+    SOMBRA_SOLAS.update({
+        "images/evolucao/gente/sergio_caminho.png": ((205, 1483, 109, 60), (408, 1509, 105, 54)),
+        "images/evolucao/gente/nara_caminho.png": ((211, 1495, 68, 70), (316, 1513, 88, 46)),
+        "images/evolucao/gente/italo_caminho.png": ((394, 1509, 58, 11), (624, 1503, 101, -42)),
+        "images/evolucao/gente/ademar_caminho.png": ((225, 1493, 110, 48), (449, 1517, 99, 49)),
+        "images/evolucao/gente/nair_caminho.png": ((426, 1509, 70, -20), (627, 1491, 98, -40)),
+        "images/evolucao/gente/iara_caminho.png": ((376.5, 1515, 55.6, 51.5), (599.5, 1509, 77.2, -38.5)),
+    })

@@ -21,3 +21,16 @@ As medidas das solas em `gente_imagens.rpy` usam [medir](../../tools/sombra_sola
 - Edite o estudo `gente-lugares/campo.png` com `bg/aterro_parque_dia.png`. Às 16h o céu ainda é azul. Preserve baía e Pão de Açúcar à direita. Deixe só pedestres distantes na chegada. Mude a câmera para o banco com área plana na frente e depois para dentro do campo com as duas traves e a rede inteiras. Na despedida use `aterro_parque_tarde.png` para a luz dourada à esquerda, água entre barcos e mureta, sem sol em quadro. A faixa de água é recortada da própria baía para a animação.
 - Isole o cavalete do estudo com o cartão vinho à esquerda e verde à direita. Quebre a travessa e solte o último aro. Depois, recoloque o aro, alinhe os cartões e mostre a emenda clara parafusada. No consertado os centros úteis dos cartões são (605, 460) e (1040, 460) na arte de 1536×1024. O resultado entra pelo roteiro.
 - Três momentos de corrida de costas. Duas camisas vinho com calção creme de `copa_danilo/camisa23_neutral.png`, sem o número, cercam uma jogadora de polo verde com calção branco. Alterne arrancada, marcação e toque. Na chegada, use zoom de 0,18 e base em y=610. Bola preta e branca gasta em camada independente. Seis torcedores em três quartos de costas, uns atentos, outros vibrando. Na beira, posicione o placar perto de (490, 935) pelo centro da base com zoom de 0,22.
+
+## No caminho
+
+Use `cidade/onibus_em_pe_manha.webp` e `cidade/metro_vagao_cheio.webp` como bases para abrir o corredor e reservar os assentos da direita. Mantenha gente distante à esquerda, inclusive um passageiro cochilando no metrô. Para cada pessoa, edite a pose neutra em `characters/` preservando o figurino. Desenhe sem assento em três quartos para a esquerda e com ambos os pés no chão. Use os pontos de assento abaixo para alinhar a camada ao banco do fundo.
+
+| Base | Gesto | Apoio no PNG | Destino na tela e zoom sugerido |
+| --- | --- | --- | --- |
+| sergio | Abajur verde de madeira no colo | 685, 1050 | Ônibus 1140, 708 a 0,55 |
+| favor_ademar | Aponta pela janela | 685, 1050 | Ônibus 1140, 708 a 0,55 |
+| nara | Desenha a lápis no caderno lilás | 645, 1060 | Metrô 1410, 705 a 0,56 |
+| st_npc_italo | Em pé, mochila e barra amarela | Barra em x=775 | Ônibus, topo em y=0 e zoom 0,65 |
+| favor_nair | Puxa carrinho xadrez com verduras | Solas, sem contar as rodas | Calçada |
+| favor_iara | Segura guarda-chuva amarelo | Solas | Calçada, zoom 1,09 vezes o usual para compensar a altura da sombrinha |
