@@ -771,7 +771,7 @@ testsuite evo_celular:
         $ rw_cel_linhas = {}
         python:
             for rw_cel_caso, rw_cel_muda in (("andamento", {}), ("concluido", {"concluido": True}), ("feita", {"concluido": True, "etapas": dict(rw_cel_reg["etapas"], continuidade={"semana": 6})})):
-                favores_dados = {"portfolio": dict(rw_cel_reg, **rw_cel_muda)}
+                store.favores_dados = {"portfolio": dict(rw_cel_reg, **rw_cel_muda)}
                 rw_cel_linhas[rw_cel_caso] = [s for t, s in favores_painel_dados()[0]["etapas"] if t == __(favor_etapa_info(favor_alvo("portfolio:continuidade"))["titulo"])]
         $ print("RODAPE " + repr(rw_cel_linhas))
         assert eval (rw_cel_linhas["andamento"][0].startswith("pendente") and rw_cel_linhas["concluido"] == [] and rw_cel_linhas["feita"] == ["feita na semana 6"])
