@@ -367,6 +367,9 @@ testsuite revisao_aprendizagem:
         pause until eval renpy.get_screen("escrita_evidencias_tela").scope["retorno"]
         screenshot rw_insp.cap("review_evidencia_resultado", maior)
         assert eval escrita_marcas == [False, False, False, False]
+        keysym "K_ESCAPE"
+        pause until not screen "escrita_evidencias_tela"
+        assert not screen "save"
 
 # Duas execuções distintas do SDK, com o mesmo savedir sintético, exercitam
 # restauração de slots anteriores e posteriores à orientação sem persistent.
