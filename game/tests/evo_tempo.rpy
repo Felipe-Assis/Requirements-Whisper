@@ -25,6 +25,9 @@ init python:
         renpy.game.script.lookup(label).get_children(visita)
         return saida
 
+    # A conta de semanas do celular para na 8: a segunda-feira seguinte fica sem dia, para não voltar do sábado.
+    RW_T_DEPOIS_DA_8 = ("co_18_implantacao_avaliacao",)
+
     def rw_t_anda(label, dia, rota, vistos):
         """Segue a cena e o que ela chama. Devolve o dia em que ela termina e [(dia em vigor, dia narrado, texto, é abertura)]."""
         agora, achados, abertura = [dia], [], [True]
@@ -34,7 +37,7 @@ init python:
             agora[0] = novo
         def narra(texto):
             diz = RW_T_NARRA.match(texto)
-            if diz and label not in RW_T_LEITURAS:
+            if diz and label not in RW_T_LEITURAS and not (agora[0] is None and label in RW_T_DEPOIS_DA_8):
                 achados.append((agora[0], RW_T_DIA.get(diz[1].lower(), diz[1].lower()), label + ": " + texto[:60], abertura[0]))
         def visita(no):
             if isinstance(no, renpy.ast.Python):
@@ -99,12 +102,74 @@ init python:
                 erros.extend(["%s em vigor, %s na história: %s" % a[:3] for a in rw_t_anda(label, tabela.get(label.split(".")[0]), "saude", vistos)[1] if a[0] != a[1]])
         return erros
 
+# O relógio e o dia do celular a cada fala, tela de espera e mensagem do Papo, na ordem em que aparecem.
+init 900 python:
+    renpy._rw_t_linha = None
+    # As fases sem dia civil da Saúde ficam no lugar da semana em que a história as põe.
+    RW_T_ORDEM = {d: n for n, d in enumerate(("segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"))}
+    RW_T_ORDEM.update(primeiro_dia=0, testes=2, ultimo_dia=4)
+
+    def rw_t_registra(texto):
+        if renpy._rw_t_linha is None or renpy.context()._menu:
+            return
+        semana, dia = cel_semana(), cel_dia_atual()
+        if dia == "livre":
+            dia = RW_TEMPO_DIA_LIVRE[current_route()][semana - 1]
+        # A madrugada ainda é da noite que a história conta.
+        minutos = store.game_hour * 60 + store.game_minute + (1440 if store.game_hour < 5 else 0)
+        arquivo, linha = renpy.get_filename_line()
+        renpy._rw_t_linha.append((semana, dia, minutos, "%s:%s" % (arquivo.split("/")[-1], linha), texto[:60]))
+
+    def rw_t_fala(event, interact=True, **kwargs):
+        if event == "begin" and interact:
+            rw_t_registra(store._last_say_what or "")
+
+    config.all_character_callbacks.append(rw_t_fala)
+    rw_t_entregar = conversa_entregar
+
+    def rw_t_entregou(cid, entrega, *args, **kwargs):
+        chegou = rw_t_entregar(cid, entrega, *args, **kwargs)
+        if chegou and not store.papo_sem_hora:
+            rw_t_registra("Papo " + entrega)
+        return chegou
+
+    conversa_entregar = rw_t_entregou
+
+    def rw_t_recuos(linha):
+        """[(antes, depois)] de cada vez que o dia ou a hora voltou. Onde a história não diz o dia, nada a comparar."""
+        erros, ultimo = [], None
+        for agora in linha:
+            if agora[1] not in RW_T_ORDEM:
+                continue
+            if ultimo and (agora[0], RW_T_ORDEM[agora[1]], agora[2]) < (ultimo[0], RW_T_ORDEM[ultimo[1]], ultimo[2]):
+                erros.append("%s > %s" % (ultimo, agora))
+            ultimo = agora
+        if erros:
+            print("O relógio voltou:", *erros, sep="\n  ")
+        return erros
+
 # Um trecho com o seu próprio dia, no meio de uma cena de segunda.
 label rw_teste_dia_do_trecho(trecho, args=()):
     $ cena_dia("segunda")
     "Antes do trecho."
     call expression trecho pass (*args)
     "Depois do trecho."
+    return
+
+# Da última noite da semana ao cartão da semana seguinte, com o autopiloto.
+label rw_teste_fim_de_semana(semana):
+    "Antes do fim de semana."
+    if semana == 4 and current_route() == "startup":
+        call st_sabado_semana4 from _rw_t_sabado
+    call im_ponto_parada(semana) from _rw_t_parada
+    $ autopiloto.desligar()
+    "Depois do fim de semana."
+    return
+
+label rw_teste_tintas_da_sexta(saindo):
+    "Antes das tintas."
+    call tintas_da_sexta(3, saindo=saindo) from _rw_t_tintas
+    "Depois das tintas."
     return
 
 label rw_teste_sai_do_trecho:
@@ -203,6 +268,78 @@ testsuite evo_tempo:
         run Call("st_sabado_semana4")
         pause until "Sábado, onze e meia."
         assert eval im_semana_atual == 4 and cel_dia_texto() == "sábado, semana 4" and cel_dia_atual() == "sabado"
+
+    # A rota inteira, só com o que ninguém deixa de ver: o dia e a hora do celular nunca voltam.
+    testcase o_relogio_nao_volta:
+        parameter rota = ["saude", "startup", "corporativo"]
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        $ renpy._rw_t_linha = []
+        $ autopiloto.ligar(rota, "primeira", mapa="pular")
+        run Start()
+        pause until eval autopiloto.terminou() timeout 600
+        $ autopiloto.desligar()
+        $ rw_t_erros, renpy._rw_t_linha = (rw_t_recuos(renpy._rw_t_linha), len(renpy._rw_t_linha)), None
+        assert eval autopiloto.relatorio()["motivo"] == "ok" and rw_t_erros[1] > 500
+        assert eval not rw_t_erros[0]
+
+    # Sexta, sábado e domingo, com e sem Joice. "convite" é o que chega na sexta, com as tintas antes quando a tarde está livre.
+    testcase o_fim_de_semana_em_ordem:
+        parameter caso = [
+            ("startup", 1, None, ()), ("corporativo", 2, "namoro", (("chega:namoro_bom_dia", "domingo", 420),)),
+            ("startup", 3, "domingo_manha", ()), ("startup", 4, "convite", ()), ("startup", 4, "namoro", ()),
+            ("corporativo", 5, "domingo_manha", (("chega:rafa_formula", "domingo", 1360),)), ("startup", 5, "convite", (("chega:joice_tintas1", "sexta", 1030),)),
+            ("startup", 6, "sabado_noite", ()), ("saude", 6, "domingo_manha", ()),
+            ("startup", 7, "sabado_noite", (("chega:namoro_apoio", "sabado", 1410),)),
+            ("saude", 7, "domingo_manha", (("chega:namoro_apoio", "domingo", 1340),)),
+            ("corporativo", 7, "namoro", (("chega:namoro_apoio", "sabado", 1360),)), ("saude", 5, None, (("Baixei um jogo de pombo", "sabado", 510),))]
+        $ rw_lig_preparar(caso[0], caso[1])
+        $ joice_projetos, amizade_joice, tintas_feita, tintas_convites, tintas_cor = {}, 10 if caso[2] else 0, False, 0, None
+        $ namoro_estado, namoro_reacoes_vistas, encontro_avisado, st_sabado = "namoro" if caso[2] == "namoro" else None, [], False, None
+        $ joice_conhecida = bool(caso[2])
+        $ contato_saude_npc_ivo = caso[0] == "saude"
+        $ convivencia_memoria["ivo_praca"] = 4
+        if eval caso[2] in ENCONTRO_HORAS:
+            $ encontro_marcado = {"programa": "cinema" if caso[2] == "sabado_noite" else "praca", "hora": caso[2], "objeto": "nada", "semana": caso[1]}
+        $ rw_tempo_dia(RW_TEMPO_DIA_LIVRE[caso[0]][caso[1] - 1])
+        $ set_time(22, 0)
+        $ rw_lig_aceita, encontro_joice_aceita = encontro_joice_aceita, rw_lig_joice_aceita
+        $ renpy._rw_t_linha = []
+        $ autopiloto.ligar(caso[0], "primeira", forcar=["Quero namorar você."], mapa="pular")
+        run Call("rw_teste_fim_de_semana", caso[1])
+        pause until "Depois do fim de semana." timeout 240
+        $ encontro_joice_aceita = rw_lig_aceita
+        $ rw_t_vistos, renpy._rw_t_linha = renpy._rw_t_linha, None
+        assert eval autopiloto.ap.erros == []
+        assert eval not rw_t_recuos(rw_t_vistos)
+        # Só o expediente em que a equipe repara no namoro fica sem dia.
+        assert eval not [l for l in rw_t_vistos if l[0] == caso[1] and l[1] is None and not l[3].startswith("22_um_convite")]
+        assert eval not [m for m in caso[3] if not any(m[0] in l[4] and l[1:3] == m[1:] for l in rw_t_vistos)]
+        if eval caso[2] in ("convite", "sabado_noite", "domingo_manha"):
+            assert eval len(encontros_feitos) == 1 and namoro_estado == "namoro"
+        # O convite da sexta não cancela o sábado de Guto e Danilo.
+        if eval caso[:2] == ("startup", 4):
+            assert eval st_sabado and len(st_sabado["contou"]) >= 1
+
+    # No tempo livre de sexta, as tintas entram no caminho ou na saída, sem voltar a hora. Depois das seis e meia, esperam.
+    testcase tintas_no_tempo_livre:
+        parameter caso = [((16, 50), False, None), ((17, 40), False, (17, 40)), ((15, 20), True, (17, 10)), ((19, 0), True, None)]
+        $ rw_tintas.base()
+        $ chosen_job, im_fim, rw_conversas = "startup", (18, 30), {}
+        $ agenda_semana_atual, im_semana_atual, im_feitas = 3, 3, {}
+        $ rw_tempo_dia("sexta")
+        $ game_hour, game_minute = caso[0]
+        $ renpy._rw_t_linha = []
+        run Call("rw_teste_tintas_da_sexta", caso[1])
+        if eval caso[2]:
+            advance until screen "choice" timeout 30
+            assert eval (game_hour, game_minute) == caso[2] and cel_dia_texto() == "sexta, semana 3"
+            click "Dizer que hoje não dá"
+        advance until "Depois das tintas."
+        $ rw_t_vistos, renpy._rw_t_linha = renpy._rw_t_linha, None
+        assert eval tintas_convites == bool(caso[2]) and not rw_t_recuos(rw_t_vistos)
+        assert eval (game_hour, game_minute) == (caso[2] or caso[0])
 
     testcase dias_e_pancadas:
         python:
