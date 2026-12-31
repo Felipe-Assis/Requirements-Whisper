@@ -826,7 +826,7 @@ testsuite evo_final:
                 run FileLoad("rw_final_rafa", confirm=False)
                 pause until screen "choice"
                 click "Faz de novo, que eu quero ver"
-                advance until "A foto eu já tirei." timeout 30
+                advance until "a foto eu já tirei." timeout 30
                 $ renpy.unlink_save("rw_final_rafa")
             advance until "Fim da louça." timeout 30
             assert eval not renpy.showing("npc_roommate")

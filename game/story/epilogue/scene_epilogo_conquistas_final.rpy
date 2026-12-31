@@ -164,7 +164,7 @@ label jogos_fim_rafa:
             npc_roommate "Foi. E daí?"
         "Faz de novo, que eu quero ver":
             "{i}Ele faz. Cai tudo na sexta peça, por causa de um copo.{/i}"
-            npc_roommate "Tudo bem. A foto eu já tirei."
+            npc_roommate "Puts! Tudo bem, a foto eu já tirei."
     scene black
     with dissolve
     return
