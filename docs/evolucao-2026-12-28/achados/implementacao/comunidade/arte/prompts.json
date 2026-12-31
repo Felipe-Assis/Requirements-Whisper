@@ -110,5 +110,39 @@
     "refs": [],
     "espacial": false,
     "depends": "noite"
+  },
+  {
+    "id": "janela",
+    "prompt": "Use case: illustration-story. Um novo plano pr?ximo de conversa, ?nico quadro horizontal 3:2 1536?1024 em estilo C para a mesma visual novel. Refer?ncia ? o plano aberto aprovado. Mova a c?mera fisicamente at? o seguinte ponto e redesenhe com a qualidade de perto. Mesma perspectiva ? altura dos olhos, grade de verticais retas, contornos finos desenhados, cores vivas e suaves, sombras quentes de folhas, acabamento de papel sutil na mesma luz dourada do fim de tarde das 17h30. Todos os detalhes fixos nos mesmos lugares da refer?ncia, sem inventar adere?os. Sem pessoas ou partes de pessoa, rostos, textos, n?meros, marcas nem letreiros. Enquadramento com todos os elementos importantes no recorte central 16:9. S? a casa amarela que est? na extrema ESQUERDA. Plano pr?ximo levemente de lado em dire??o ? janela da av?, que ocupa os dois ter?os esquerdos da imagem junto do muro amarelo ouro de reboco com manchas de luz e sombra de folhas. ? a MESMA janela retangular totalmente aberta, com as duas folhas de caixilhos AZUIS de madeira de quadrinhos envidra?ados, abertas para FORA uma de cada lado, duas cortinas de renda clara presas por tiras, interior ?mbar sombreado vazio sem nenhuma pessoa e peitoril baixo de pedra bege vis?vel inteiro a 65% da altura. Quero ver o peitoril livre para a av? poder apoiar a m?o depois. No ter?o direito, do outro lado da quina da parede, s? um trecho mais distante da parede goiaba com seu mural pintado de passarinho azul de peito amarelo no galho e flor vermelha, abaixo da escada diagonal de parapeito creme, e varal de duas toalhas branca e azul. Nenhuma grade, vaso, balc?o ou moto. Nada na frente da janela.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "balcao",
+    "prompt": "Use case: illustration-story. Um novo plano pr?ximo de conversa, ?nico quadro horizontal 3:2 1536?1024 em estilo C para a mesma visual novel. Refer?ncia ? o plano aberto aprovado. Mova a c?mera fisicamente at? o seguinte ponto e redesenhe com a qualidade de perto. Mesma perspectiva ? altura dos olhos, grade de verticais retas, contornos finos desenhados, cores vivas e suaves, sombras quentes de folhas, acabamento de papel sutil na mesma luz dourada do fim de tarde das 17h30. Todos os detalhes fixos nos mesmos lugares da refer?ncia, sem inventar adere?os. Sem pessoas ou partes de pessoa, rostos, textos, n?meros, marcas nem letreiros. Enquadramento com todos os elementos importantes no recorte central 16:9. Foco na pequena birosca ? DIREITA da refer?ncia. Quase de frente, pr?ximo do BALC?O aberto, ocupando os dois ter?os direitos e deixando o lado esquerdo para a ponta da escadaria de alvenaria da casa goiaba atr?s. Mesma fachada de azulejos quadrados pequenos azul-petr?leo com rejunte claro, faixa de toldo laranja de lona de borda ondulada em cima, parede lateral clara com ramos de primavera rosa acima. Abaixo do toldo se veem l?mpadas compridas, prateleiras escuras de garrafas sem r?tulos nas duas laterais do interior, um v?o central livre de pessoa para atendimento e uma vitrine de salgados de vidro do lado direito do balc?o com coxinhas douradas. Tampo retangular de pedra bege a 62% da altura do quadro. Na parte inferior, engradados de garrafas vermelho e amarelo ? esquerda, freezer branco DE TAMPA HORIZONTAL encostado por fora ? direita com o MESMO desenho de 3 geladinhos em saquinhos (rosa, laranja, verde) com n? em cima e onda azul, sem palavras. N?o ? picol? de palito. Deixe o centro do balc?o livre e bem vis?vel. Sem mesas ou cadeiras tapando o quadro.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "janela_noite",
+    "prompt": "Use case: lighting-weather. Mude SOMENTE a hora na primeira imagem. Mesma arte de visual novel, plano pr?ximo exatamente igual, sem mover a c?mera, respeite rigorosamente cada tra?o do primeiro desenho e suas coordenadas. Agora NOITE de ver?o como no plano aberto da segunda refer?ncia, do qual use APENAS a cor da luz noturna. Luz ambiente ?ndigo azul profundo, sombras de violeta e luz artificial ?mbar em ?reas acesas. Apague toda sombra de luz do sol e das folhas. Atrav?s do v?o da janela azul ? esquerda brilha a luz dourada suave e acolhedora da casa por tr?s das cortinas, peitoril levemente iluminado. A parede do mural fica ? sombra com luz ambiente azulada e a luz da rua ? direita. Sem qualquer pessoa ou sombra humana. N?o adicionar elementos nem texto. Mesmo acabamento desenhado, 1536?1024 horizontal.",
+    "refs": [
+      "staging/noite/out.png"
+    ],
+    "espacial": false,
+    "depends": "janela"
+  },
+  {
+    "id": "balcao_noite",
+    "prompt": "Use case: lighting-weather. Mude SOMENTE a hora na primeira imagem. Mesma arte de visual novel, plano pr?ximo exatamente igual, sem mover a c?mera, respeite rigorosamente cada tra?o do primeiro desenho e suas coordenadas. Agora NOITE de ver?o como no plano aberto da segunda refer?ncia, do qual use APENAS a cor da luz noturna. Luz ambiente ?ndigo azul profundo, sombras de violeta e luz artificial ?mbar em ?reas acesas. Apague toda sombra de luz do sol e das folhas. O balc?o da birosca est? aceso e aberto. Tr?s focos de luz dourada forte por baixo do toldo, com reflexos no balc?o, nas vitrines, nos azulejos e no piso, luz dourada do poste vindo da direita na rua lateral, sombra violeta sob a escada. Sem qualquer pessoa ou sombra humana. N?o adicionar elementos nem texto. Mesmo acabamento desenhado, 1536?1024 horizontal.",
+    "refs": [
+      "staging/noite/out.png"
+    ],
+    "espacial": false,
+    "depends": "balcao"
   }
 ]

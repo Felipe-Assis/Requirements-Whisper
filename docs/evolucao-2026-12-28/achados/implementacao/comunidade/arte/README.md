@@ -22,3 +22,7 @@ A [montagem](../../../../../../game/data/planos_ladeira.rpy) recorta a arte em 1
 | Noite | ceu, morro, casas, chao, muro, birosca, domino | `41c624b5ebf5f90b68f7c1448647deb20ee61b29e1575b724d018dcbd8d89a14` |
 
 Para repetir as gera??es, use uma pasta de revis?o `staging` na raiz de uma c?pia completa. Gere primeiro `noite`. A encosta noturna e os planos pr?ximos noturnos usam `staging/noite/out.png` como segunda refer?ncia de ilumina??o.
+
+## Janela e balc?o
+
+Os quatro planos pr?ximos foram recortados para 1920 ? 1080, com a janela centralizada e o corte do balc?o a 65% da folga vertical para incluir o freezer. Os nomes s?o `bg ladeira_janela` e `bg ladeira_balcao`, com o mesmo sufixo noturno do largo.

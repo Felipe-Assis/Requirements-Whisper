@@ -7,7 +7,7 @@
 
 init python:
     LADEIRA_PESSOAS = ("moto", "tranca", "birosca", "domino", "subida", "pipa")
-    LADEIRA_PLANOS = ("ladeira_b2",)
+    LADEIRA_PLANOS = ("ladeira_b2", "ladeira_janela", "ladeira_balcao")
 
     def ladeira_quadro(noite=False, ocultar=(), topo=0):
         """Recorte 16:9. topo vai de 0 (pipa ? vista) a 160 (mais ch?o), em px da arte."""
@@ -31,6 +31,11 @@ init python:
 
     renpy.image("bg ladeira_b2", ladeira_quadro())
     renpy.image("bg ladeira_b2_noite", ladeira_quadro(noite=True))
+
+    for _ladeira_nome in ("ladeira_janela", "ladeira_balcao"):
+        for _ladeira_luz in ("", "_noite"):
+            renpy.image("bg " + _ladeira_nome + _ladeira_luz,
+                "images/planos_g2/%s_fundo%s.webp" % (_ladeira_nome, _ladeira_luz))
 
 init 2 python:
     for _ladeira_luz in ("", "_noite"):
