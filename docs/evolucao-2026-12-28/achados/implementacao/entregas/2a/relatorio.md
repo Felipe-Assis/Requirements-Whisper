@@ -59,7 +59,7 @@ Percorri por programa todos os favores, em todas as ordens possíveis de etapas,
 - Um caso cobrava a regra antiga, em que a resposta chegava mesmo com a pessoa indisponível. A regra atual, já conferida por `evo_conversas`, guarda a resposta e entrega uma vez quando a pessoa volta. O caso passou a cobrar isso.
 - `test_world_routine`: os dois casos de luz do mapa quebravam por minha causa e foram acertados.
 - O autopiloto decide em `teste_animado_tela`, como pedia o encaixe da 1D. O caso cobre primeira, última e sorteada.
-- Depois de juntar a main de 30/12 à noite, rodei os 76 arquivos. Só `test_identidades_ui` falha (contraste dos botões, 1B). `test_tampos` não roda no Python que usei, que não tem `cv2`.
+- Depois de juntar a main de 30/12 à noite, rodei todos os arquivos. Só `test_identidades_ui` falha (contraste dos botões, 1B). `test_tampos` não roda no Python que usei, que não tem `cv2`.
 - Sete testes leem `docs/arte`, `docs/catalogo` ou `docs/validacao`, que este worktree não traz. Passaram numa cópia completa em X:.
 - De `test_full_catalog` rodei 24 casos, que passaram. Não rodei a classe `CurrentCheckoutTests`, que exige um checkout inteiro; a coordenação já a rodou na main. `test_build_itch_web` se pula sozinho sem o FFMPEG.
 
@@ -112,6 +112,7 @@ Semana sem resposta na história mostra só "Fim da semana N" e os botões.
 
 - Autopiloto decide no teste animado (1D).
 - `test_chat_contextual`, `test_chat_roteiro` e `test_autopiloto_prioridades` rodam com a conversa nova.
+- A foto tirada no jogo aparece como papel de parede (patch da 2F para `celular_home.rpy`). O álbum já oferecia o botão, e a tela não mudava.
 - "R$" e o valor ficam na mesma linha na conversa, também no Texto maior.
 - A letra dos aparelhos (D14) ainda não foi ligada no celular; está na lista como trabalho à parte.
 
@@ -119,8 +120,11 @@ Semana sem resposta na história mostra só "Fim da semana N" e os botões.
 
 Numa cópia limpa, pela fila, com até 20 minutos por suíte.
 
-SUITES2
-- Antes das três últimas junções, também `autosave_marcos` 4, `namoro` 33, `evo_apps` 7 e `evo_lugar_titulo` 17.
+- Com a câmera (2F) e os aplicativos das empresas (2D) já juntos: lint limpo, `evo_celular` 108, `evo_apps` 7, `evo_produtos` 61, `evo_publicacao` 11, `evo_camera` 77, `dispositivos` 10, `chat_contextual` 9, `evo_conversas` 7, `favores` 7 e `evo_emotes` 50, este com o patch da 1F.
+- Com os sinais (1F) juntos, antes da câmera: `contatos_completos` 45, `chat_roteiro` 13, `chat_presenca` 4, `mapa_convites` 13, `agenda_semanal` 61, `intermissoes` 47, `tutorial_guiado` 9, `inspecao` 27, `emotes_personagens` 27 e `reacoes_visuais` 6.
+- Com a main até `efafcc08`: `celular_feedback` 9, `mapa_presenca` 19, `dispositivos_capturas` 27, `mundo_rotina` 26 e `teste_animado` 16.
+- No código final, com a versão para navegador junta: lint limpo, `autosave_marcos` 4, `evo_retomada` 13 e `evo_telas` 8, duas vezes. Numa rodada anterior, `evo_telas::segunda_palavra_pelo_teclado` estourou os 5 segundos de espera uma vez; nas três seguintes passou.
+- Em rodada anterior a essas junções, também `namoro` 33 e `evo_lugar_titulo` 17.
 - Não roda: `temas_restantes_save` pede um save da versão `80b1ce68`, que não existe aqui.
 - Não rodei o autopiloto pelas rotas inteiras; o encaixe dele foi conferido pelo teste em Python.
 
