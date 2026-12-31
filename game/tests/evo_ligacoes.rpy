@@ -105,6 +105,12 @@ init python:
         """Quantas vezes a fala está no Histórico, contando a que está na tela."""
         return len([h for h in store._history_list if trecho in (h.what or "")])
 
+    def rw_lig_imagens(tela):
+        """Os arquivos de imagem desenhados na tela."""
+        achados = set()
+        renpy.get_screen(tela).visit_all(lambda d: achados.add(getattr(d, "filename", None)))
+        return achados
+
     def rw_lig_amizades():
         return {n: getattr(store, n) for n in dir(store) if n.startswith("amizade_") and isinstance(getattr(store, n), (int, float))}
 
@@ -578,6 +584,23 @@ testsuite evo_ligacoes:
         assert eval vo_ligacao == "feita" and (4, "sabado") in ligacoes_dias
         assert eval all(m for h, m in encontro_horas("praca", 4) if h.startswith("sabado"))
         assert eval len({(l["semana"], l["dia"]) for l in rw_ligacoes}) == len(rw_ligacoes) == 2
+
+    # Recentes não mostra o rosto de um número desconhecido antes de Rafa contar que era ele.
+    testcase rosto_do_numero_desconhecido:
+        $ rw_lig_preparar("startup", 5)
+        $ ligacao_anotar("rafa_s5", "perdida")
+        run Jump("rw_lig_celular")
+        advance until screen "celular_inicio"
+        click id "celular_app_contatos"
+        pause until screen "app_contatos"
+        click id "contatos_aba_recentes"
+        pause 0.3
+        assert "Número desconhecido"
+        assert eval AMIGOS_DATA["npc_roommate"]["portrait"] not in rw_lig_imagens("app_contatos")
+        screenshot rw_insp.cap("recentes_desconhecido", False)
+        $ ligacao_explicar("rafa_s5")
+        pause 0.5
+        assert eval AMIGOS_DATA["npc_roommate"]["portrait"] in rw_lig_imagens("app_contatos")
 
     # "Você ligou" mostra a hora e a semana em que você ligou, e não as da chamada perdida.
     testcase hora_do_retorno:
