@@ -283,3 +283,4 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - **Catálogo, fim da onda 1:** `check_catalog_preservation` tem 20 erros e 16 avisos já na main (medido em 31/12 no `03e94a1c`). Separar o que é contrato atrasado do que é perda de verdade antes de regerar o catálogo.
 - **`game/tests/autopiloto.ps1`:** nas duas execuções da J18, a limpeza entre rotas parou (causa ainda não investigada; suspeita: `game/saves` vazio como arquivo na cópia) em "Confira a pasta antes de remover" e a segunda rota não roda. Rodar uma rota por chamada ou ensinar o script a pular quando `saves` é arquivo.
 - **J18, tradução:** 33 textos novos e 10 que saíram, em `X:/dev-tmp/requirements-whisper/evolucao/j18/comparacao/provas/textos-novos-e-removidos.txt`.
+- **J05, peças comuns:** papel com a regra, contagem de enganos do caso e coluna das respostas vão para `game/scripts/mechanics/leitura.rpy` (3A faz). 3B e 3C usam depois que a 3A entrar na main.
