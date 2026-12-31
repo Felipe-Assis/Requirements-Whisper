@@ -99,14 +99,18 @@ label encontro_sonia:
     call mensagem_recebida_entrada("joice") from _encontro_sonia_msg
     show joice portrait at retrato_remoto
     joice "(mensagem) Meu fogão quebrou. Posso cozinhar hoje aí na sua república? Levo os ingredientes e deixo um prato pra vc"
+    $ papo_guardar("joice", "chega:joice_risoto")
     joice "(mensagem) Quero fazer o risoto da receita que tá na sua geladeira. Aquela que a Sônia, da recepção, escreveu pra você."
+    $ papo_guardar("joice", "joice_risoto:2")
     hide joice
     menu (tipo="conversa"):
         "Dizer que pode e ir para lá":
-            pass
+            $ papo_responder("joice", "joice_risoto:eu", _("Pode! Tô indo pra lá"))
         "Dizer que hoje não dá":
+            $ papo_responder("joice", "joice_risoto:eu", _("Hoje não dá"))
             show joice portrait at retrato_remoto
             joice "(mensagem) Tranquilo, vou de pão hoje. Amanhã eu resolvo o fogão"
+            $ papo_guardar("joice", "joice_risoto:3")
             hide joice
             return
 
@@ -303,13 +307,16 @@ label encontro_kaua:
     call mensagem_recebida_entrada("co_dev") from _encontro_kaua_msg
     show co_dev portrait at retrato_remoto
     co_dev "(mensagem) Já foi embora? Tô no café do térreo com o pato. Ele concorda com tudo que eu digo, preciso de outra opinião"
+    $ papo_guardar("co_dev", "chega:co_s7_pato")
     hide co_dev
     menu (tipo="conversa"):
         "Descer para o café":
-            pass
+            $ papo_responder("co_dev", "co_s7_pato:eu", _("Tô descendo"))
         "Mandar um abraço para o pato e ir para casa":
             show co_dev portrait at retrato_remoto
+            $ papo_responder("co_dev", "co_s7_pato:eu", _("Já tô indo pra casa. Abraço pro pato"))
             co_dev "(mensagem) O pato agradece. Descansa."
+            $ papo_guardar("co_dev", "co_s7_pato:2")
             hide co_dev
             return
 

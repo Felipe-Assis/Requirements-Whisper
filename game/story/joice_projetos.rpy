@@ -240,11 +240,15 @@ label joice_projeto_corporativo:
     if not joice_projeto_pode("corporativo"):
         return
     joice "(mensagem) Vim comprar botão no Centro e tô no café do térreo da torre onde vc trabalha. Ainda dá tempo de um café?"
+    $ papo_guardar("joice", "chega:joice_botao")
     menu (tipo="conversa"):
         "Descer para um café":
+            $ papo_responder("joice", "joice_botao:eu", _("Dá sim! Tô descendo"))
             "{i}Você arruma a mochila e desce até o térreo.{/i}"
         "Deixar para outro dia":
+            $ papo_responder("joice", "joice_botao:eu", _("Hoje não dá. Outro dia?"))
             joice "(mensagem) Tranquilo, vou esperar o ônibus por aqui mesmo"
+            $ papo_guardar("joice", "joice_botao:2")
             return
 
     $ joice_projeto_ausentes("co_solicitante")

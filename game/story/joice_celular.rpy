@@ -23,12 +23,18 @@ label joice_cel_sa_s2:
     call mensagem_recebida_entrada("joice") from _jc_sa_s2
     show joice portrait at retrato_remoto
     "{i}[NOME_JOICE] manda a foto de um bilhete de cliente. Está escrito: quero uma saia prática.{/i}"
+    $ conversa_entregar("joice", "joice_sa_s2:foto", "joice", __("📷 O bilhete da cliente: “quero uma saia prática”"), lida=True)
     joice "(mensagem) Vc que passa o dia nisso, me ajuda. Saia prática é o quê? Ter bolso? Não amassar? Dar pra vestir com uma mão só?"
+    $ papo_guardar("joice", "chega:joice_sa_s2")
     menu (tipo="conversa"):
         "Sugerir que ela pergunte quando a última saia atrapalhou":
+            $ papo_responder("joice", "joice_sa_s2:eu", _("Pergunta pra ela quando a última saia atrapalhou"))
             joice "(mensagem) Perguntei. Ela pedala e a outra saia prendeu na corrente. E eu aqui pensando em botar quatro bolsos 😅"
+            $ papo_guardar("joice", "joice_sa_s2:2")
         "Responder que é o tipo de palavra que vocês circulam em vermelho":
+            $ papo_responder("joice", "joice_sa_s2:eu", _("Prático? A gente circula essa palavra em vermelho aqui"))
             joice "(mensagem) Circulei. Ela viu e contou que pedala e que a outra saia prendeu na corrente. Viva a caneta vermelha."
+            $ papo_guardar("joice", "joice_sa_s2:2")
     hide joice
     return
 
@@ -39,14 +45,22 @@ label joice_cel_sa_s3:
     call mensagem_recebida_entrada("joice") from _jc_sa_s3
     show joice portrait at retrato_remoto
     joice "(áudio) Oi. Tô escrevendo como é que se usa a máquina de costura do ateliê. Passo um, passo dois, passo três, uma beleza."
+    $ papo_guardar("joice", "chega:joice_sa_s3", rotulo=_("Áudio"))
     joice "(áudio) Aí a caloura perguntou: e se a linha arrebentar no dois? Eu já ia dizer que não arrebenta, e arrebentou enquanto eu falava!"
+    $ papo_guardar("joice", "joice_sa_s3:2", rotulo=_("Áudio"))
     "{i}Você responde que passou o dia escrevendo exatamente os ‘e se’.{/i}"
+    $ papo_responder("joice", "joice_sa_s3:eu", _("Passei o dia escrevendo exatamente os “e se”"))
     joice "(áudio) Então me diz que isso tem fim! Eu já tô no ‘e se faltar luz’."
+    $ papo_guardar("joice", "joice_sa_s3:3", rotulo=_("Áudio"))
     menu (tipo="conversa"):
         "Tem. Para quando o próximo ‘e se’ não muda nada":
+            $ papo_responder("joice", "joice_sa_s3:eu2", _("Tem. Para quando o próximo ‘e se’ não muda nada"))
             joice "(áudio) Ah, então a falta de luz sai. Sem luz ninguém costura mesmo."
+            $ papo_guardar("joice", "joice_sa_s3:4", rotulo=_("Áudio"))
         "Não tem. Você só escolhe onde parar":
+            $ papo_responder("joice", "joice_sa_s3:eu2", _("Não tem. Você só escolhe onde parar"))
             joice "(áudio) Escolhi: linha, agulha e dedo. O resto a caloura me pergunta na hora."
+            $ papo_guardar("joice", "joice_sa_s3:4", rotulo=_("Áudio"))
     hide joice
     return
 
@@ -87,17 +101,23 @@ label joice_cel_sa_s5:
     return
 
 label joice_cel_sa_s6:
-    if not joice_celular_pode("sa_s6"):
+    # Para quem está com ela, a mensagem desta semana é o bom-dia.
+    if not joice_celular_pode("sa_s6") or not recados_cabe():
         return
     $ joice_celular["sa_s6"] = True
     call mensagem_recebida_entrada("joice") from _jc_sa_s6
     show joice portrait at retrato_remoto
     joice "(enquete) Tecido caro, molde novo. Opção um: cortar logo. Opção dois: testar primeiro no lençol velho."
+    $ papo_guardar("joice", "chega:joice_sa_s6", rotulo=_("Enquete"))
     menu (tipo="conversa"):
         "Votar no lençol velho":
+            $ papo_responder("joice", "joice_sa_s6:eu", _("Voto no lençol velho"))
             joice "(mensagem) Ganhou o lençol. Ainda bem, pq a manga ficou curta 😅"
+            $ papo_guardar("joice", "joice_sa_s6:2")
         "Votar em cortar logo":
+            $ papo_responder("joice", "joice_sa_s6:eu", _("Voto em cortar logo"))
             joice "(mensagem) Desculpa, ignorei seu voto 😅 Testei no lençol e a manga ficou curta. A amizade continua, né?"
+            $ papo_guardar("joice", "joice_sa_s6:2")
     hide joice
     return
 
@@ -223,18 +243,25 @@ label joice_cel_co_s2:
     show joice portrait at retrato_remoto
     "{i}A foto mostra um molde amarelado. Na manga, a lápis: tirar 2 cm sempre.{/i}"
     joice "(mensagem) Molde antigo do ateliê. Todo mundo tira dois centímetros da manga e ninguém sabe por quê. Posso parar?"
+    $ papo_guardar("joice", "chega:joice_co_s2")
     menu (tipo="conversa"):
         "Descobrir antes por que começou":
+            $ papo_responder("joice", "joice_co_s2:eu", _("Descobre antes por que começou"))
             joice "(mensagem) Tá, vc venceu. Vou perguntar pras mais antigas daqui"
+            $ papo_guardar("joice", "joice_co_s2:2")
         "Testar numa manga só":
+            $ papo_responder("joice", "joice_co_s2:eu", _("Testa numa manga só"))
             joice "(mensagem) Testei sem tirar nada. Ficou certinha! Agora quero saber por que mandaram tirar 😅"
+            $ papo_guardar("joice", "joice_co_s2:2")
     show co_legado thinking
     $ corp_foco("co_legado", 1.12, t=2.4)
     co_legado "É amiga sua? Diz para ela não parar antes de achar quem escreveu. Todo ‘sempre’ desses nasceu num dia ruim."
     joice "(mensagem) Achei! Foi uma senhora que ainda mora aqui perto. O tecido daquela época esticava. O de hoje não estica. Posso parar."
+    $ papo_guardar("joice", "joice_co_s2:3")
     show co_legado neutral
     co_legado "Agora sim. E ela apaga o recado ou escreve embaixo?"
     joice "(mensagem) Anotei embaixo, com data. Quem é esse senhor? Parece que conhece o molde melhor que eu 😅"
+    $ papo_guardar("joice", "joice_co_s2:4")
     $ cam25_sai()
     co_legado "Vou aceitar como elogio."
     hide joice
@@ -249,20 +276,27 @@ label joice_cel_co_s3:
     show joice portrait at retrato_remoto
     "{i}No vídeo, [NOME_JOICE] gira com um vestido de pano cru, cheio de alfinetes.{/i}"
     joice "(mensagem) Vestido de mentira! Pano barato, só pra ver onde puxa. Minha colega achou tão bonito que quer usar na festa de sábado"
+    $ papo_guardar("joice", "chega:joice_co_s3")
     show co_dev mesa_serious
     $ corp_foco("co_dev", 1.12, t=2.0)
     co_dev "Não deixa! Eu conheço essa história. O protótipo sai uma vez e nunca mais volta pra casa."
     joice "(mensagem) Avisei que tem alfinete. Ela disse que toma cuidado na hora de sentar"
+    $ papo_guardar("joice", "joice_co_s3:2")
     menu (tipo="conversa"):
         "Fala para ela não usar":
+            $ papo_responder("joice", "joice_co_s3:eu", _("Fala para ela não usar"))
             co_dev "Obrigado! Alguém aqui tem juízo."
             joice "(mensagem) Vou tentar. Ela já escolheu o sapato 😅"
+            $ papo_guardar("joice", "joice_co_s3:3")
         "É só uma festa":
+            $ papo_responder("joice", "joice_co_s3:eu", _("É só uma festa"))
             joice "(mensagem) Foi o que ela disse! Com essas palavras."
+            $ papo_guardar("joice", "joice_co_s3:3")
             co_dev "Pô, até você?"
     co_dev "É assim que começa, com ‘só esse fim de semana’. Quando você vê, já tão usando o protótipo há oito anos."
     $ cam25_sai()
     joice "(mensagem) Vou esconder o vestido. E dizer que um menino do seu trabalho ficou muito nervoso."
+    $ papo_guardar("joice", "joice_co_s3:4")
     hide joice
     return
 
@@ -273,13 +307,19 @@ label joice_cel_co_s4:
     call mensagem_recebida_entrada("joice") from _jc_co_s4
     show joice portrait at retrato_remoto
     joice "(áudio) Vitória do dia! Eu tinha a calça do meu avô e um cós novo, e um não conversa com o outro. Medida diferente, tecido diferente, temperamento diferente."
+    $ papo_guardar("joice", "chega:joice_co_s4", rotulo=_("Áudio"))
     joice "(áudio) Aí eu costurei uma faixa no meio. De um lado ela fala com a calça, do outro fala com o cós, e ninguém precisou mudar de personalidade."
+    $ papo_guardar("joice", "joice_co_s4:2", rotulo=_("Áudio"))
     "{i}Você olha para o diagrama do dia, com uma caixa estreita entre o SGC e o Compasso.{/i}"
     menu (tipo="conversa"):
         "Mandar uma foto só da caixa":
+            $ papo_responder("joice", "joice_co_s4:eu", _("📷 Só a caixa do meio do meu diagrama"))
             joice "(áudio) Olha aí a minha faixa! Ficou meio quadrada no seu desenho, mas é ela."
+            $ papo_guardar("joice", "joice_co_s4:3", rotulo=_("Áudio"))
         "Perguntar se a faixa aguenta":
+            $ papo_responder("joice", "joice_co_s4:eu", _("E a faixa aguenta?"))
             joice "(áudio) Aguenta, se eu cuidar das duas costuras, que é nelas que arrebenta. No meio ninguém puxa."
+            $ papo_guardar("joice", "joice_co_s4:3", rotulo=_("Áudio"))
     hide joice
     return
 
@@ -290,8 +330,11 @@ label joice_cel_co_s5:
     call mensagem_recebida_entrada("joice") from _jc_co_s5
     show joice portrait at retrato_remoto
     joice "(mensagem) Alinhavei a bainha em vez de costurar."
+    $ papo_guardar("joice", "chega:joice_co_s5")
     joice "(mensagem) A cliente experimentou e mudou de ideia."
+    $ papo_guardar("joice", "joice_co_s5:2")
     joice "(mensagem) Puxei a linha. Trinta segundos. Se eu tivesse costurado, estaria descosturando até domingo."
+    $ papo_guardar("joice", "joice_co_s5:3")
     show co_legado neutral at corp_pos(900, 0.62)
     with dissolve
     $ corp_foco("co_legado", 1.10, t=2.0)

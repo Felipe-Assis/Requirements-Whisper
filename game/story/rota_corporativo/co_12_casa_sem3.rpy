@@ -57,23 +57,32 @@ label co_12_casa_sem3:
     call mensagem_recebida_entrada("co_legado") from _feedback_co_12_casa_sem3_39
     show co_legado portrait at retrato_remoto
     with dissolve
+    $ conversa_entregar("grupo_corporativo", "co_s3_foto:foto", "co_legado", __("📷 A equipe do lançamento do SGC em volta de um monitor de tubo, em 2008"), lida=True)
     co_legado "(mensagem no grupo da equipe) Achei no armário uma foto do lançamento do SGC, 2008. Repararam no cabelo? Eu também tinha."
+    $ papo_guardar("grupo_corporativo", "co_s3_foto", "co_legado")
     co_legado "(mensagem no grupo da equipe) A gente comemorou com pão de queijo e uma queda do servidor às onze da noite."
+    $ papo_guardar("grupo_corporativo", "co_s3_foto:2", "co_legado")
 
     menu (tipo="conversa"):
         "Como você responde ao [NOME_CO_LEGADO]?"
         "Quem são os outros da foto?":
+            $ papo_responder("co_legado", "co_s3_foto_quem:eu", _("Quem são os outros da foto do lançamento?"))
             $ add_friendship_point("co_legado", 1)
             co_legado "(mensagem) O de gravata era o gerente do projeto. Hoje dá aula de violão. Os dois de camiseta preta eram os DBAs. Um deles batizou a Tia Neide."
+            $ papo_guardar("co_legado", "co_s3_foto_quem")
             co_legado "(mensagem) E a moça de crachá da central, no canto, testando a primeira tela? É a [NOME_CO_MENTORA]. Não conta que eu contei."
+            $ papo_guardar("co_legado", "co_s3_foto_quem:2")
         "Dá para colocar essa foto no wiki do SGC?":
+            $ papo_responder("grupo_corporativo", "co_s3_foto:eu", _("Dá para colocar essa foto no wiki do SGC?"))
             $ add_friendship_point("co_qualidade", 1)
             hide co_legado
             call mensagem_recebida_entrada("co_qualidade") from _feedback_co_12_casa_sem3_53
             show co_qualidade portrait at retrato_remoto
             with dissolve
             co_qualidade "(mensagem no grupo da equipe) Mais um ponto para a documentação. Coloca com data e nomes, [NOME_CO_LEGADO]. Foto sem legenda daqui a dez anos é mistério."
+            $ papo_guardar("grupo_corporativo", "co_s3_foto:3", "co_qualidade")
         "Curtir a foto.":
+            $ papo_responder("grupo_corporativo", "co_s3_foto:eu", "❤")
             "{i}Você deixa um coração na foto. [NOME_CO_LEGADO] responde com um polegar e mais nada, como bom veterano.{/i}"
 
     hide co_legado
@@ -83,6 +92,7 @@ label co_12_casa_sem3:
     "{i}A semana pesou, mas foi boa. Talvez valha mandar mensagem para mais alguém antes de dormir.{/i}"
 
     call presenca_elenco_conversa(3) from _presenca_corporativo_s3
+    call recado_chegando from _recado_co_s3
     call screen contacts_screen
 
     $ set_time(22, 0)

@@ -7,6 +7,13 @@
 # a equipe fecha o registro da mudança.
 
 label co_18_implantacao_avaliacao:
+    $ set_available("all")
+    $ set_time(21, 30)
+    scene bg quarto_noite
+    with (fade if im_animacoes_ligadas() else None)
+    "{i}Sexta à noite. Antes de sair para a torre, você separa o crachá e um casaco: a sala de servidores é gelada.{/i}"
+    call recado_chegando("co_s8_edson") from _recado_co_s8
+
     $ set_available()
     $ set_time(23, 30)
 

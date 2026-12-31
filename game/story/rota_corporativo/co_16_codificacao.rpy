@@ -162,6 +162,7 @@ label co_16_codificacao:
             show co_mentora portrait at retrato_remoto
             with dissolve
             co_mentora "(mensagem) Vi a aprovação no canal da equipe. Revisão existe justamente para um segundo olhar. Os testes passaram porque nenhum chama a API."
+            $ papo_guardar("co_mentora", "chega:co_s6_revisao")
             hide co_mentora
             with dissolve
 
@@ -268,6 +269,7 @@ label co_16_codificacao:
     call co_16b_incidente from _co_16b_incidente
 
     # Tempo livre da semana 6 (gancho B): sexta à tarde, antes do cartão.
+    $ recados_entregar()
     call im_intermissao(6) from _im_corporativo_s6
     call joice_projeto_corporativo from _joice_projeto_corporativo
     # Quem ficou para o café com Joice já foi com ela até o metrô.

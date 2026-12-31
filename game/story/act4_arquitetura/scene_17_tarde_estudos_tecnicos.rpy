@@ -165,11 +165,13 @@ label scene_17_tarde_estudos_tecnicos:
     "{i}Mais tarde, em casa, você compara suas anotações com o material das aulas. A parte de riscos ficou mais fácil de entender depois da reunião.{/i}" id scene_17_tarde_estudos_tecnicos_79c995fa
     $ cam25_sai()
 
+    call recado_chegando from _recado_sa_s5
     # A última imagem da semana é a mensagem dela. A resposta vem na segunda, em scene_17b.
     call mensagem_recebida_entrada("doutora_2") from _sa_s5_mensagem_nathalia
     show doutora_2 portrait at retrato_remoto
     with dissolve
     doutora_2 "(mensagem) Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂"
+    $ papo_guardar("doutora_2", "chega:sa_s5_resumos")
     hide doutora_2
     show sa_mensagem_resumos as ultima_imagem at Position(xalign=0.5, yanchor=0.5, ypos=330)
     with dissolve

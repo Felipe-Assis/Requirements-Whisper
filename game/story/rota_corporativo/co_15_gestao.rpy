@@ -217,6 +217,7 @@ label co_15_gestao:
     call joice_cel_co_s5 from _jc_gancho_co_s5
     # Tempo livre da semana 5 (gancho B): sexta à tarde, antes do cartão.
     $ cam25_sai()
+    $ recados_entregar()
     call im_intermissao(5) from _im_corporativo_s5
 
     scene black

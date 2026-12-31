@@ -63,6 +63,7 @@ label scene_13_retorno_casa_sem3:
     call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_13_retorno_casa_sem3_52
     show developer_requirements portrait at retrato_remoto
     developer_requirements "(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente fala de arquitetura 🙂"
+    $ papo_guardar("grupo_saude", "sa_s3_documento", "developer_requirements")
     hide developer_requirements
 
     "{i}O projeto está chegando na parte crítica. Talvez seja bom falar com mais alguém da equipe antes de dormir.{/i}"
@@ -70,6 +71,7 @@ label scene_13_retorno_casa_sem3:
     scene bg quarto_noite
     with corte_de_plano
     call presenca_elenco_conversa(3) from _presenca_saude_s3
+    call recado_chegando from _recado_sa_s3
     call screen contacts_screen
 
 

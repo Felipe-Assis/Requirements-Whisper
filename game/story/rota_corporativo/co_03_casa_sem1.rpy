@@ -73,6 +73,7 @@ label co_03_casa_sem1:
     show co_mentora portrait at retrato_remoto
     with dissolve
     co_mentora "(mensagem) Oi, [player_name]! Separei 30 chamados reais do mês passado, já sem dados pessoais. Segunda a gente lê junto e procura o que se repete."
+    $ papo_guardar("co_mentora", "chega:co_s1_chamados")
     hide co_mentora
     with dissolve
 
@@ -80,11 +81,15 @@ label co_03_casa_sem1:
         "O que você responde para a [NOME_CO_MENTORA]?"
 
         "\"Valeu! Vou dar uma olhada e anotar as dúvidas.\"":
+            $ papo_responder("co_mentora", "co_s1_chamados:eu", _("Valeu! Vou dar uma olhada e anotar as dúvidas."))
             $ add_friendship_point("co_mentora", 1)
             co_mentora "(mensagem) Ótimo. Traz as dúvidas na segunda, que a gente começa por elas. Bom descanso!"
+            $ papo_guardar("co_mentora", "co_s1_chamados:2")
 
         "\"Preciso ler tudo no fim de semana?\"":
+            $ papo_responder("co_mentora", "co_s1_chamados:eu", _("Preciso ler tudo no fim de semana?"))
             co_mentora "(mensagem) Não, segunda a gente lê junto. Aproveita o fim de semana para descansar."
+            $ papo_guardar("co_mentora", "co_s1_chamados:2")
 
         "Só curtir a mensagem.":
             "{i}Você curte a mensagem e deixa o celular de lado por um instante.{/i}"

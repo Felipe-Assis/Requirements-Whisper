@@ -51,17 +51,23 @@ label co_08_casa_sem2:
     show co_dev portrait at retrato_remoto
     with dissolve
     co_dev "(mensagem) Olha o que eu fiz kkk"
+    $ papo_guardar("co_dev", "chega:co_s2_moldura")
     "{i}É uma foto do comentário \"NAO MEXER - JT 2010\", agora dentro de uma moldura dourada desenhada, com uma plaquinha embaixo: \"Patrimônio tombado\".{/i}"
+    $ conversa_entregar("co_dev", "co_s2_moldura:foto", "co_dev", __("📷 “NAO MEXER - JT 2010” numa moldura dourada. Na plaquinha: “Patrimônio tombado”"), lida=True)
     co_dev "(mensagem) Já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]."
+    $ papo_guardar("co_dev", "co_s2_moldura:2")
 
     menu (tipo="conversa"):
         "Como você responde ao [NOME_CO_DEV]?"
 
         "Tombado pelo patrimônio. Ninguém mexe.":
+            $ papo_responder("co_dev", "co_s2_moldura:eu", _("Tombado pelo patrimônio. Ninguém mexe."))
             $ add_friendship_point("co_dev", 1)
             co_dev "(mensagem) kkkkk exatamente. Só com RFC e escolta armada."
+            $ papo_guardar("co_dev", "co_s2_moldura:3")
 
         "Encaminho ao [NOME_CO_LEGADO] pedindo a história completa.":
+            $ papo_responder("co_legado", "co_s2_historia:eu", _("Olha o que o Kauã fez com o seu aviso. Conta a história completa?"))
             $ add_friendship_point("co_legado", 1)
             hide co_dev
             call mensagem_recebida_entrada("co_legado") from _feedback_co_08_casa_sem2_60
@@ -69,8 +75,11 @@ label co_08_casa_sem2:
             with dissolve
             "{i}Dez minutos depois, chega uma mensagem do [NOME_CO_LEGADO]. É longa.{/i}"
             co_legado "(mensagem) Era sexta, 2010, onze da noite. O prazo do SLA estava contando o Carnaval como dia útil e a diretoria queria o relatório na segunda."
+            $ papo_guardar("co_legado", "co_s2_historia")
             co_legado "(mensagem) Escrevi os feriados à mão, testei com três chamados e deixei o aviso para ninguém estragar. Era para trocar na semana seguinte."
+            $ papo_guardar("co_legado", "co_s2_historia:2")
             co_legado "(mensagem) A semana seguinte ainda não chegou. Diz para o [NOME_CO_DEV] que a moldura podia ser de madeira. Dourado é exagero."
+            $ papo_guardar("co_legado", "co_s2_historia:3")
             hide co_legado
 
         "Não respondo hoje.":

@@ -4,7 +4,9 @@ init python in rw_msg:
     import json
     import store
 
-    EQUIPE = dict(startup=("st_mentora", "st_techlead", "st_mobile", "st_qualidade", "st_ceo", "st_estudante"))
+    EQUIPE = dict(saude=("developer_requirements", "developer_ai", "developer_coding", "developer_test", "developer_quality", "doutora_2"),
+                  corporativo=("co_mentora", "co_legado", "co_dev", "co_qualidade", "co_supervisora", "co_solicitante"),
+                  startup=("st_mentora", "st_techlead", "st_mobile", "st_qualidade", "st_ceo", "st_estudante"))
 
     def preparar(rota, semana):
         """Todo mundo com contato e livre, na semana pedida."""
@@ -37,6 +39,16 @@ init python in rw_msg:
 
     def repetidas():
         return [c for c, ms in store.rw_conversas.items() if len({m["id"] for m in ms}) != len(ms)]
+
+    def conferir_reservas(rota, semana, sozinho, namorando):
+        store.joice_conhecida, store.joice_projetos, store.amizade_joice = True, {}, 0.0
+        preparar(rota, semana)
+        assert set(store.recados_reservas()) == sozinho, store.recados_reservas()
+        store.namoro_estado = "namoro"
+        assert set(store.recados_reservas()) == namorando, store.recados_reservas()
+        while store.recados_entregar():
+            pass
+        assert len(store.recados_da_semana()) + len(store.recados_reservas()) <= 3
 
     def ditas_na_cena(cid):
         """Para cada mensagem guardada da pessoa, se a cena mostrou o mesmo texto."""
@@ -143,6 +155,30 @@ testsuite evo_mensagens:
                 store.amizade_joice = pontos
                 assert recados_cabe() == cabe, (store.namoro_estado, pontos)
                 assert (recado_proximo() is not None) == cabe
+
+    # As mesmas reservas nas outras duas rotas, com quem tem a mensagem marcada.
+    testcase lugares_das_outras_rotas:
+        parameter caso = [("saude", 5, {"formula", "resumos"}, {"formula", "resumos"}), ("saude", 6, {"cartaz"}, {"cartaz", "bom_dia"}),
+                          ("saude", 7, {"risoto"}, {"risoto", "apoio"}), ("corporativo", 6, {"cartaz", "botao"}, {"cartaz", "botao", "bom_dia"}),
+                          ("corporativo", 7, {"pato"}, {"pato", "apoio"})]
+        run Start()
+        pause until screen "say"
+        $ rw_msg.conferir_reservas(*caso)
+
+    # O recado de Edson na véspera da virada só vem quando a cena de sexta o chama.
+    testcase vespera_da_virada:
+        run Start()
+        pause until screen "say"
+        python hide:
+            rw_msg.preparar("corporativo", 8)
+            while recados_entregar():
+                pass
+            assert not papo_entregue("co_solicitante", "chega:co_s8_edson")
+        run Call("rw_msg_cena", "recado_chegando", "co_s8_edson")
+        advance until screen "recado_aviso"
+        keysym "K_RETURN"
+        advance until "Fim da cena."
+        assert eval papo_entregue("co_solicitante", "chega:co_s8_edson") and len(chat_roteiro_opcoes("co_solicitante")) == 2
 
     # O apoio e o bom-dia ocupam um lugar cada um; a resposta de quem joga, nenhum.
     testcase resposta_nao_conta:
@@ -451,19 +487,26 @@ testsuite evo_mensagens:
 
     # Uma partida inteira: até três por semana, a semana 8 com a sua, nada repetido nem com marca de cena.
     testcase percurso:
-        parameter rota = ["startup"]
-        parameter jeito = ["cheio", "vazio"]
-        if eval jeito == "cheio":
+        parameter rota = ["saude", "startup", "corporativo"]
+        parameter jeito = ["cheio", "vazio", "namoro"]
+        if eval jeito == "namoro":
+            $ autopiloto.ligar(rota, "primeira", forcar=["Quero namorar você."] + RW_COV_FORCAR, mapa="favores", favores=autopiloto.alvos_de(("conta_sopa",) + FAVORES_COM_JOICE), joice=True)
+        elif eval jeito == "cheio":
             $ autopiloto.ligar(rota, "primeira", forcar=["Tento resolver por conta própria"], joice=True)
         else:
             $ autopiloto.ligar(rota, "ultima", forcar=["Responder depois", "Deixar"], mapa="pular")
         run Start()
-        pause until eval autopiloto.terminou() timeout 600
+        pause until eval autopiloto.terminou() timeout 1800
         $ rw_msg.anotar(rota + "_" + jeito)
         assert eval autopiloto.relatorio()["motivo"] == "ok" and autopiloto.relatorio()["erros"] == []
         assert eval all(len(v) <= 3 for v in rw_msg.por_semana().values())
-        assert eval all(len({c for c, _i in v}) == len(v) for s, v in rw_msg.por_semana().items() if s != 1)
-        assert eval ("st_qualidade", "chega:st_s8_lorena") in rw_msg.por_semana()[8]
-        assert eval conversa_mensagens("st_estudante") and papo_entregue("st_estudante", "st_s7_conta:2") and papo_entregue("grupo_startup", "st_s3_checklist:foto")
-        assert eval conversa_ler("grupo_startup") and any(m["foto"] and renpy.loadable(m["foto"]) for m in rw_conversas["grupo_startup"])
+        # Só Joice começa duas na mesma semana: na abertura e, para quem está com ela, na 7.
+        assert eval all(len({c for c, _i in v}) == len(v) for s, v in rw_msg.por_semana().items() if s != 1 and jeito != "namoro")
+        assert eval jeito != "namoro" or namorando()
+        if eval rota == "corporativo":
+            assert eval ("co_solicitante", "chega:co_s8_edson") in rw_msg.por_semana()[8] and "wiki" in rw_apps("celular", rota, 8)
+        if eval rota == "startup":
+            assert eval ("st_qualidade", "chega:st_s8_lorena") in rw_msg.por_semana()[8]
+            assert eval conversa_mensagens("st_estudante") and papo_entregue("st_estudante", "st_s7_conta:2") and papo_entregue("grupo_startup", "st_s3_checklist:foto")
+        assert eval any(m["foto"] and renpy.loadable(m["foto"]) for m in rw_conversas["grupo_" + rota])
         assert eval not rw_msg.repetidas() and not rw_msg.sem_prefixo()

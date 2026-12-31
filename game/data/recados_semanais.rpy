@@ -44,6 +44,34 @@ init 7 python:
                 _("Lá em casa virou guerra. E tem um apelido no topo que ninguém assume"),),
             opcoes=(("baixar", _("Quero ver isso"), _("Vai! E se descobrir quem é, me conta")),
                     ("depois", _("Estou sem tempo"), _("Eu também! Era pra eu estar preparando a monitoria e tô aqui molhando pombo 😂")))),
+        dict(id="sa_frescobol", rota="saude", semana=4, de="developer_ai", jogo="frescobol",
+            textos=jogos.CONVITE["frescobol"]["saude"][1],
+            opcoes=(("baixar", _("Bora"), _("aí sim! se eu mandar longe, foi sem querer")),
+                    ("depois", _("Hoje não"), _("blz! o link fica aí. vou insistir com ele")))),
+        dict(id="sa_pombo", rota="saude", semana=5, de="developer_coding", jogo="pombo",
+            textos=jogos.CONVITE["pombo"]["saude"][1] + (
+                _("Tem um pão na chapa, eles descem para pegar e você espanta com água. Eu não consigo largar pão no fogo. Nem de mentira."),),
+            opcoes=(("baixar", _("Manda o link"), _("Tá aí. Molha primeiro o que abrir a asa.")),
+                    ("depois", _("Eu ia torcer para o pombo"), _("Blz, vou fingir que não li. O link tá aí mesmo assim.")))),
+        dict(id="sa_s7_cesar", rota="saude", semana=7, de="developer_test",
+            textos=(_("Sonhei que uma ficha sem nome gravava. Sem nome nenhum!"),
+                    _("Acordei e fui testar. Recusou, tá tudo bem 👀")),
+            opcoes=(("hora", _("Que horas foi isso?"), _("Cinco e pouco. Mas voltei a dormir, prometo")),
+                    ("ferias", _("Você precisa de férias, César"), _("Tb acho. E se eu sonhar com a praia sem nome?")))),
+        dict(id="co_frescobol", rota="corporativo", semana=4, de="co_dev", jogo="frescobol",
+            textos=jogos.CONVITE["frescobol"]["corporativo"][1] + (_("fizemos 14. perdi pq fiquei ouvindo ele contar"),),
+            opcoes=(("baixar", _("Manda"), _("boa. eu bato rápido. se ficar ruim me fala kkk")),
+                    ("depois", _("Depois eu vejo"), _("de boa, o link tá aí")))),
+        dict(id="co_pombo", rota="corporativo", semana=5, de="co_solicitante", jogo="pombo",
+            textos=jogos.CONVITE["pombo"]["corporativo"][1] + (
+                _("É pombo atrás de pão na chapa. Meu número só sobe quando eu chego na cidade. Se aparecer do nada, fui eu"),),
+            opcoes=(("baixar", _("Baixar"), _("Boa. Só não molha o pão")),
+                    ("depois", _("E você joga dirigindo?"), _("Eu paro, né? Sombra, café e pombo. O link tá aí")))),
+        dict(id="co_s8_edson", rota="corporativo", semana=8, de="co_solicitante", marcado=True,
+            textos=(_("Fala! Me disseram que amanhã já dá pra ver o chamado pelo número. Vou tentar da estrada"),
+                    _("Se abrir, eu não ligo. Se não abrir, eu ligo. Já tava com saudade da musiquinha de espera")),
+            opcoes=(("noite", _("Hoje eu viro a noite nisso"), _("Então toma um café por mim. Eu já tô de pijama")),
+                    ("estrada", _("Boa estrada, Edson"), _("Valeu! E boa noite aí pra vocês. Se é que dá")))),
         dict(id="st_s6_davi", rota="startup", semana=6, de="st_mobile",
             textos=(_("Pô, fui apagar uma foto aqui e o celular perguntou se eu tinha certeza"),
                     _("Travei! Fiquei pensando se alguém lá testou o Cancelar kkk")),
@@ -70,6 +98,8 @@ init 7 python:
     # Sinal no canto da foto, enquanto a mensagem for a última da conversa (chat_sinal).
     CHAT_SINAIS.update({
         ("joice", "joice_blusa:4"): "suspiro", ("joice", "namoro_bom_dia:2"): "coracao", ("joice", "namoro_apoio:3"): "coracao",
+        ("developer_ai", "sa_frescobol:2"): "nota", ("developer_test", "sa_s7_cesar:2"): "gota", ("doutora_2", "chega:sa_s5_resumos"): "brilho",
+        ("co_dev", "co_s2_moldura:3"): "confete", ("co_solicitante", "co_s8_edson:2"): "nota",
         ("npc_roommate", "louca:3"): "brilho", ("npc_roommate", "rafa_formula:3"): "suspiro",
         ("st_ceo", "st_frescobol:2"): "gota", ("st_estudante", "chega:st_s4_mil"): "exclamacao",
         ("st_estudante", "st_pombo:2"): "foguinho", ("st_estudante", "st_s7_conta:2"): "suspiro",
@@ -80,11 +110,14 @@ init 7 python:
     RECADOS_JOGOS = {"roteiro:recado_%s:baixar:user" % _r["id"]: _r["jogo"] for _r in RECADOS if _r.get("jogo")}
 
 init 7 python:
-    def papo_guardar(cid, entrega, autor=None, foto=None):
-        """Leva ao Papo a mensagem que a cena acabou de mostrar, já lida. O texto é o que a pessoa viu."""
+    def papo_guardar(cid, entrega, autor=None, foto=None, rotulo=None):
+        """Leva ao Papo a mensagem que a cena acabou de mostrar, já lida. O texto é o que a pessoa viu;
+        rotulo ("Áudio", "Enquete") diz o que não chegou digitado."""
         texto = renpy.substitute(store._last_say_what, translate=False)
         if texto.startswith("("):
             texto = texto.split(") ", 1)[-1]
+        if rotulo:
+            texto = "%s: %s" % (__(rotulo), texto)
         return conversa_entregar(cid, entrega, autor or cid, texto, foto=foto, lida=True)
 
     def papo_responder(cid, entrega, texto):
@@ -105,8 +138,11 @@ init 7 python:
         if semana == 1 and momento_falta("mangas") and joice_conhece():
             saida["blusa"] = "joice"
         # A semana 5 é a última em que a fórmula de Rafa pode chegar.
-        elif semana == 5 and momento_falta("formula"):
-            saida["formula"] = "npc_roommate"
+        elif semana == 5:
+            if momento_falta("formula"):
+                saida["formula"] = "npc_roommate"
+            if current_route() == "saude" and not papo_entregue("doutora_2", "chega:sa_s5_resumos"):
+                saida["resumos"] = "doutora_2"
         elif semana == 6:
             if not store.cartaz_sopa_visto and joice_conhece():
                 saida["cartaz"] = "favor_guto" if chat_pessoa_conhecida("favor_guto") else "npc_roommate"
@@ -115,12 +151,18 @@ init 7 python:
                 saida["bom_dia"] = "joice"
             if current_route() == "startup" and joice_projeto_pode("startup") and not papo_entregue("st_qualidade", "chega:st_s6_sessao"):
                 saida["sessao"] = "st_qualidade"
+            elif current_route() == "corporativo" and joice_projeto_pode("corporativo") and not papo_entregue("joice", "chega:joice_botao"):
+                saida["botao"] = "joice"
         elif semana == 7:
             # Quem começa a namorar no encontro deste fim de semana recebe o apoio na mesma noite.
             if "entrega" not in store.namoro_reacoes_vistas and encontro_situacao() in ("namoro", "marcado", "pode"):
                 saida["apoio"] = "joice"
             if current_route() == "startup" and not papo_entregue("st_ceo", "chega:st_s7_loja"):
                 saida["loja"] = "st_ceo"
+            elif current_route() == "saude" and joice_conhece() and not papo_entregue("joice", "chega:joice_risoto"):
+                saida["risoto"] = "joice"
+            elif current_route() == "corporativo" and not papo_entregue("co_dev", "chega:co_s7_pato"):
+                saida["pato"] = "co_dev"
         return saida
 
     def recados_cabe(reserva=None, de=None):

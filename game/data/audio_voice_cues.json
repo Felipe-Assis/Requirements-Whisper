@@ -410,14 +410,14 @@
     "text": "Boa, [NOME_DEVELOPER_PROJECT]. Assim dá pra mexer na regra sem ter que mexer em como os dados são guardados.",
     "reaction": "concordancia",
     "reason": "Concorda presencialmente com a revisão do fluxograma; a fala anterior do colega é escrita no chat.",
-    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:64"
+    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:66"
   },
   {
     "character": "developer_requirements",
     "text": "Ia ser incrível! Mas primeiro o básico tem que funcionar. Vou anotar como caso de uso desejável, junto com a integração com o Adeus Cigarro e os indicadores automáticos.",
     "reaction": "concordancia_aham",
     "reason": "Reconhece a ideia de IA, mas mantém o fluxo básico como prioridade; gesto de acolhimento, sem aprovar entrega futura.",
-    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:74"
+    "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:76"
   },
   {
     "character": "developer_ai",
@@ -438,7 +438,7 @@
     "text": "Combinado. O autosave, as escalas e os testes ficam. A integração eu anotei pra gente estudar, mas data eu ainda não tenho, doutora.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o acordo de preservar autosave e escalas e investigar a integração sem data prometida.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:192"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:193"
   },
   {
     "character": "developer_coding",
@@ -620,14 +620,14 @@
     "text": "Boa, pegou! Os testes passavam porque nenhum chamava a API direto.",
     "reaction": "percepcao",
     "reason": "Reconhece a falha descoberta no review: nenhum teste chamava a API diretamente.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:177"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:178"
   },
   {
     "character": "co_dev",
     "text": "Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:188"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:189"
   },
   {
     "character": "developer_management",
@@ -972,7 +972,7 @@
     "text": "E eu já sei o que vou continuar fazendo na mão enquanto isso. Obrigada pela franqueza.",
     "reaction": "suspiro",
     "reason": "Aceita a franqueza sabendo do trabalho manual que resta.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:216",
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:217",
     "curation": "e7-20261114"
   },
   {
@@ -1332,7 +1332,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:164",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:171",
     "curation": "e7-20261114"
   },
   {
@@ -1340,7 +1340,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:217",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:224",
     "curation": "e7-20261114"
   },
   {

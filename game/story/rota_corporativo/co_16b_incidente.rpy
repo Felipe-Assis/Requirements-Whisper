@@ -286,6 +286,7 @@ label co_16b_regra:
             show co_qualidade portrait at retrato_remoto
             with dissolve
             co_qualidade "(mensagem) Esses dados estão em muitos cadastros por aí. Saber a resposta não prova que é a pessoa."
+            $ papo_guardar("co_qualidade", "co_s6_senha")
             hide co_qualidade
             with dissolve
         "Fazer um treinamento e pedir mais atenção à equipe.":

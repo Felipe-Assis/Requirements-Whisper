@@ -105,7 +105,7 @@
    "id": 11
   },
   {
-   "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:216",
+   "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:217",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "pensamento",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:131",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:138",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -237,7 +237,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:164",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:171",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
@@ -584,7 +584,7 @@
    "id": 62
   },
   {
-   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:152",
+   "source": "game/story/rota_corporativo/co_11_inspecao.rpy:155",
    "speaker": "co_qualidade",
    "character": "co_qualidade",
    "emote": "reticencias",
@@ -603,7 +603,7 @@
    "olhar": "esquerda"
   },
   {
-   "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:82",
+   "source": "game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:84",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "exclamacao",
