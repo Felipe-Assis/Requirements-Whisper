@@ -1,0 +1,1303 @@
+# Textos novos para tradução (frente 3A)
+
+Textos que não existiam antes da frente. Os que mudaram aparecem já na forma nova.
+
+## game/scripts/mechanics/app_granago.rpy
+
+- A 1.0, com o botão Excluir desligado
+- , {n} de {total} iguais
+
+## game/story/intermissoes/startup/retornos_pessoas.rpy
+
+- Deixa o resto pra outro dia. Com esse sono, eu nem ia saber se errei por causa do app ou por causa de mim.
+
+## game/story/intermissoes/startup/mentoria.rpy
+
+- {i}As três olham para você.{/i}
+- Vou ficar com a mão no bolso.
+- Eu fico segurando o copo de suco! Já teve teste em que eu tomei três, só pra não apontar.
+- E se a pessoa pedir ajuda?
+- Aí você pergunta o que ela acha que tem que fazer. Na primeira vez dá uma agonia, viu? Depois acostuma.
+- E se eu travar também?
+- Aí quem anota sou eu! Empresta esse caderno, que eu tô doida pra ver alguém da GranaGo errar.
+- E se eu xingar o app?
+- Pode xingar! Eu anoto até isso, que eu quero ver em que hora deu vontade.
+- E repara que nenhuma delas disse que o app é ruim. Só de ver o que elas tentaram fazer, já dá pra saber onde esperavam outra coisa.
+- Conta como relatório, com o seu nome embaixo. Camisa eu vou ver, tá? Não prometo.
+- {i}Ela inclina o celular na sua direção.{/i}
+- Eu entendi "GranaGo" e mais nada.
+- Já é um começo! Todo mundo se assusta na primeira vez. Na velocidade normal eu durmo.
+- Pode repetir mais devagar?
+- Posso, vou pôr na velocidade normal. Só não demora, que assim eu durmo antes de chegar no total.
+- O que eu escuto primeiro?
+- O nome de cada coisa. Eu passo o dedo, ele fala o nome, e eu decido se toco. O problema é quando não tem nome.
+- Posso voltar no próximo?
+- Pode. Você achou três problemas.
+- Achei? Eu tava aqui pensando que tinha errado três vezes, e com vergonha da Rayane.
+- Traz o caderno também.
+- Trago, se eu lembrar onde ele tá. Tem conta ali de março que eu nem sei mais o que é.
+- Do que você mais gostou?
+- De poder errar e ninguém achar ruim. Na matrícula eu errei uma folha e voltei pro fim da fila.
+- E escreveu melhor do que eu.
+- Sério? Escreve isso no guardanapo, com data, que eu vou mandar no grupo da república agora!
+- "Bugou bugado" também tinha seu charme.
+- Tinha, né? Agora imagina o Davi lendo só aquilo e tentando adivinhar o que eu fiz. Ia me ligar umas dez vezes!
+- O que você quer achar agora?
+- Agora eu quero achar um no celular da Joana, que ela vive dizendo que o problema é o meu!
+
+## game/story/intermissoes/startup/s01.rpy
+
+- Dá pra ver tanto assim?
+- Dá, mas não liga, não. Nesse horário, metade de quem entra aqui tá com essa cara.
+- Valeu. Hoje foi puxado.
+- Imagina! Toma com calma, que ninguém vai te pedir a mesa. E, se quiser, o pão de queijo saiu agora.
+- {i}No caderno, uma linha só: uma coisa boa da semana. Você pensa um pouco antes de escrever.{/i}
+- Uma conversa.
+- {i}Você anota o nome de quem estava nela e, embaixo, a frase que ficou.{/i}
+- Uma coisa que deu certo.
+- {i}Você escreve e sublinha duas vezes. No papel, parece maior do que parecia na hora.{/i}
+- Este café.
+- {i}Você escreve "café" e, para ser justo, põe "pão de queijo" ao lado.{/i}
+- {i}Dez minutos depois, você acorda com um bem-te-vi gritando na grade. Ninguém viu.{/i}
+- Levantar devagar.
+- {i}Você estica os braços e espera a tontura passar. O corpo agradece.{/i}
+- Mais cinco minutos.
+- {i}O bem-te-vi vai gritar em outro prédio. O corpo agradece.{/i}
+- {i}Tem um regador cheio atrás do vaso maior.{/i}
+- Regar um por um.
+- {i}Você rega todos, sem arrancar nada. A terra escurece devagar, e o cheiro sobe com o vento da baía.{/i}
+- Só olhar a baía.
+- {i}Você encosta na grade. O vento traz o cheiro do manjericão mesmo com a terra seca.{/i}
+- Esperar o quarto.
+- {i}Ele passa vazio, com as luzes acesas. O motorista acena, e você acena de volta.{/i}
+- Voltar andando.
+- {i}Você vai pela orla, parando onde dá vontade, sem olhar a hora.{/i}
+- {i}Na chegada, as pernas estão pesadas, mas a cabeça parou de girar.{/i}
+- Caminhar até a entrada.
+- {i}Por curiosidade, você chega perto. O sinal do celular cai de quatro barrinhas para uma.{/i}
+- Ficar no banco mais um pouco.
+- {i}Outro ônibus entra no túnel e some do mesmo jeito. No celular, o sinal oscila entre três barrinhas e quatro.{/i}
+- {i}Você guarda o celular no bolso e volta pela orla, sem pressa, vendo o mar.{/i}
+- {i}Um vendedor de mate passa com os dois galões nas costas: "Olha o mate, olha o limão!"{/i}
+- Metade mate, metade limão.
+- {i}Ele enche o copo dos dois galões ao mesmo tempo, sem derramar uma gota.{/i}
+- Só mate.
+- {i}Vem gelado, até a borda, e ainda ganha um chorinho no fim.{/i}
+- Cinco segundos. Eu contei.
+- Viu? No Foguete eu nem ia perceber. Eu ia achar que tava tudo rápido, e a galera reclamando lá na loja.
+- E se você comprasse um melhor?
+- Aí eu ia achar que tá tudo rápido, entendeu? Esses cinco segundos somem no Foguete. Deixa ele aí!
+- O Tijolo é seu ou da empresa?
+- Era meu, acredita? Usei uns três anos. Eu ia passar pra frente, aí a [NOME_ST_QUALIDADE] veio com a lista, e ele acabou ficando.
+- E fim de semana eles vão comigo no ônibus, viu? Celular de teste não tira férias, no máximo tira print.
+- Foi só uma letra, mas eu gostei.
+- E tem que gostar mesmo! No meu primeiro commit aqui eu fui trocar uma cor e errei a cor.
+- Tudo isso por uma letra?
+- Pois é! E hoje até que foi rápido. Tem dia que dá erro no finzinho e eu começo tudo de novo.
+- Seis minutos pra ver uma letra mudar. Agora imagina fazer isso a cada ajuste!
+- Por isso a gente roda os testes antes de sair olhando na tela. Em segundos eu já sei se alguma coisa quebrou, e nem preciso do cabo.
+- A pessoa salva, e o gasto vai pra nuvem.
+- É isso mesmo. Só faltou o meio do caminho, que é onde costuma dar problema. Olha aqui.
+- Sei a tela. Depois dela, me perco.
+- É normal, a tela é a parte que a gente vê. O resto eu também só entendi quando desenhei. Olha aqui.
+- Quando a pessoa lança um gasto, o app guarda primeiro aqui, no celular. Assim que tem sinal, ele manda pra nuvem, e de lá vai pro banco, onde fica guardado.
+- Anotar de quem é cada resposta.
+- {i}Dois são do [NOME_ST_TECHLEAD]. Ele nem deve saber.{/i}
+- Anotar há quantos dias esperam.
+- {i}O mais velho espera há nove.{/i}
+- E aí, qual é o verbo escondido nessa?
+- Guardar.
+- Oxe, que rápido! Isso mesmo, ela queria guardar o gasto e achou que tinha guardado.
+- Achar de novo.
+- Olha, nesse eu não tinha pensado! Então pode ser que o gasto nem tenha sumido, e ela só não achou.
+- Desistir.
+- Ai! Esse aí veio logo depois, né? Mas antes de desistir ela queria guardar o gasto, tadinha.
+- E o "quando"? Não diz. Então essa vai pra pilha das que a gente precisa perguntar.
+
+## game/story/intermissoes/startup/s02.rpy
+
+- O contexto: a equipe era pequena, o dinheiro também, e quase todo mundo usava o app no almoço. Pra que pagar um servidor ligado de madrugada, sem ninguém usando?
+- Agora, o que a gente perde: quando a função passa um tempo sem rodar, ela demora um pouco mais pra atender a primeira chamada.
+- {i}Você lembra do lanche duplicado no túnel. A caneta para em "dois lugares".{/i}
+- E quem decide hoje?
+- Hoje é quem chegar por último. Ninguém escolheu isso, foi ficando assim. Pode escrever desse jeito mesmo.
+- E se os dois tiverem razão?
+- Aí o total soma os dois, e a pessoa fica olhando pra tela sem entender. Boa, põe essa no papel também.
+- Obrigado pela ajuda. Quando alguém precisar mexer nisso aqui, vai ler o que a gente escreveu e entender por que a gente fez assim.
+- E guarda uma cópia, que daqui a seis meses pode ser você procurando essa resposta.
+- Não disse, e eu não perguntei.
+- Hum. Não tem problema, ela contou o que importava pra ela. É que, com a hora, eu consigo procurar do meu lado.
+- Posso escrever e perguntar.
+- Pode, mas sem pressa. Se a gente aperta, a pessoa chuta uma hora qualquer, e eu vou procurar no lugar errado.
+- Mas repara: quando a pessoa conta uma história direito, tem hora e tem lugar. Com bug é a mesma coisa.
+- Na cozinha é igual. "O molho azedou" não ajuda ninguém. Agora, se me dizem que azedou na quarta, depois que trocaram o fornecedor, eu já sei por onde começar.
+- {i}Ele volta para a tela. Depois de um tempo, fala sem se virar.{/i}
+- Essa você ensaiou.
+- Tá, eu já contei essa umas cinco vezes. Ninguém nunca riu, mas eu continuo tentando.
+- Dois dias por dez minutos?
+- Dois dias, mano! E no fim era uma linha só. Fiquei com vergonha de contar pra alguém.
+- Programador sofre com tempo de tudo que é jeito: é fuso, é relógio, é prazo...
+- Ela falou de almoço, e você, de banco.
+- Ai. É, eu imaginei. Ela contando do almoço que saiu duas vezes, e eu ali, vendendo integração com banco.
+- Ela prestou atenção em você.
+- Tá, mas prestar atenção não é gostar, né? Pode falar. Eu vi a cara dela quando eu falei das medalhas.
+- Por que você não pergunta pra ela?
+- Porque ela responde, meu! Ela não alivia nada. Mas você tem razão, eu devia perguntar.
+- Acho que eu devia contar isso pra [NOME_ST_ESTUDANTE]. Em dez segundos falando da minha mãe eu me explico melhor do que com cem slides!
+- {i}Você copia o padrão para o caderno, com um exemplo de cada lado. Sobra um canto para a sua próxima pergunta.{/i}
+- "Como você confere o total?"
+- {i}Verde. O caderno dela deve aparecer nessa resposta.{/i}
+- "O que você faz quando trava?"
+- {i}Verde. Ninguém responde isso com sim ou não.{/i}
+- Nessa hora eu peço pros dois voltarem um pouquinho. Qual era o problema mesmo? Nisso eles costumam concordar.
+- Tentado convencer um dos dois.
+- {i}Ela ri.{/i}
+- Todo mundo tenta, na primeira vez. Eu tentei com um cliente, e ele saiu mais bravo do que entrou.
+- Ficado em silêncio até passar.
+- Às vezes até funciona. Só que depois o assunto volta, e volta com mais gente na sala.
+- Perguntado o que os dois queriam.
+- Olha só! Eu demorei um ano de balcão pra chegar nisso, com gente gritando do outro lado do vidro.
+- É muito difícil convencer alguém no meio de uma briga. O que costuma dar certo é achar o que os dois já querem.
+- E funciona?
+- Ainda não funcionou, mas faltam duas provas! Se eu passar, ligo pra ela e digo que foi o boto.
+- Você sente falta de lá?
+- Sinto. Do barulho do rio de noite, principalmente. Na república, o que passa na porta a noite toda é ônibus.
+- O que ela acha do app?
+- Ela me perguntou onde ficava a última página! Eu disse que não tinha, e ela ficou me olhando, com pena de mim.
+- Cobaia nada! Quem entende de como você usa é você. A gente só ficou olhando.
+- {i}Na sua folha, uma linha sublinhada: doze segundos. Você pergunta com cuidado.{/i}
+- O que você foi ver depois de cancelar o suco?
+- Ah... Nem percebi que eu fiz isso. Eu abri a lista e ainda peguei o caderno, foi?
+- O que o caderno te diz que o app não diz?
+- Que tá do jeito que eu deixei, eu acho. No caderno ninguém mexe. Nem percebi que eu peguei ele.
+- {i}Você pergunta como é observar alguém usando o app. Ela pensa antes de responder, de olho numa mesa em que alguém briga com o celular.{/i}
+- É difícil só olhar?
+- Olhar é fácil, difícil é ficar quieta! A pessoa toca no botão errado, eu sei onde tá o certo, e a mão chega a coçar.
+- Você nunca ajuda? Nem um pouquinho?
+- Ajudei uma vez, no começo. A moça me agradeceu tanto! Mas dali em diante ela só fez o que eu tinha mostrado.
+
+## game/story/intermissoes/startup/s03.rpy
+
+- Só falta o nome. Já tenho seis anotados aqui, e nenhum me convenceu. Me dá uma ideia?
+- Último Ônibus.
+- Caraca, parece filme! Esse eu ia pôr na fase do Botafogo, que é quando todo mundo só quer ir pra casa.
+- Segura a Porta.
+- Mano, eu já tô ouvindo alguém gritar isso lá do fundo do ônibus! Gostei, esse vai pra lista.
+- Escreve uma linha de código antes.
+- Pô, você também? A [NOME_ST_QUALIDADE] me fala isso toda semana! Tá bom, no domingo eu pelo menos abro o projeto.
+- {i}Ele anota num post-it amarelo e cola no monitor, ao lado de outros seis.{/i}
+- Código mesmo, por enquanto, zero. Mas olha quanto post-it! Prioridades, né?
+- Só que, enquanto isso, o cartão fica parado. Te incomoda?
+- Um pouco. Parece atraso.
+- E atrasa mesmo, um pouquinho. Mas não tem nada de errado em deixar uma pergunta aberta uns dias.
+- Não. Pior era chutar.
+- Também acho. E olha que dá uma vontade de responder logo, só pra tirar o post-it dali!
+- Dá pra adiantar outra parte?
+- Dá, sim! Com internet a gente já sabe como funciona, essa parte dá pra escrever hoje.
+- O problema é chutar a resposta e esquecer que chutou. Aí a gente constrói em cima do palpite e só descobre no lançamento.
+- Conta!
+- Ainda não. E não é pra fazer mistério, não. É que, se eu contar, você só imagina.
+- Não conta. Quero ver acontecer.
+- Que bom, porque era isso que eu ia te pedir. Se eu conto agora, cada um imagina de um jeito.
+- Foi culpa do meu dedo?
+- Não, de jeito nenhum. Você tocou em Salvar, e o botão tá ali pra isso. O resto eu prefiro te mostrar.
+- Segunda eu junto o [NOME_ST_MOBILE] e três celulares, e aí você vê.
+- E obrigado por anotar a hora, viu? Senão eu ainda tava procurando esse lanche em três semanas de registro.
+- {i}A de agrupar os gastos iguais é pequena e dá para testar. Só que os dois almoços continuam na soma.{/i}
+- {i}A de esconder o repetido é menor ainda. E o que a Bia ganha com ela? Uma lista mais curta e a mesma conta errada.{/i}
+- {i}"Como estudante, quero confirmar a exclusão de um gasto errado para voltar a confiar no total." Tem valor, é pequena, dá para testar. E ainda sobra o que negociar, como o desenho da confirmação.{/i}
+- {i}Você anota ao lado: a primeira não mexe no total, a segunda esconde o erro, a terceira cabe num ciclo e tem critério.{/i}
+- {i}Ainda sobra uma margem ao lado da lista.{/i}
+- Anotar o que a lista não faz.
+- {i}"Quem escreve a história ainda sou eu. A lista mostra rápido o que faltou nela."{/i}
+- Anotar o que fazer com a primeira.
+- {i}"Guardar para quem toma dois cafés por dia. Pode ser útil, só não é desta semana."{/i}
+- Que número você vai levar, então?
+- Pois é, ainda não sei. Tô no capítulo quatro de doze, tomara que o livro me conte antes da reunião.
+- Leva os três e conta o que eles não dizem.
+- Falar mal do meu próprio slide, na frente do fundo? Meu... Pior que eu acho que eles iam gostar.
+- O livro tem razão?
+- Tem, e é isso que me irrita! Eu procuro uma página pra discordar e até agora não achei nenhuma.
+- E você, se dá bem com derivada? Pode falar a verdade.
+- Nunca entrou direito na minha cabeça.
+- Então chega mais! Na minha também não entrava, até eu pensar em dinheiro.
+- Faço a conta. Explicar, não sei.
+- Eu era igualzinha no segundo período! Passava na prova e não sabia dizer pra que servia.
+- Me dou bem, mas quero ouvir a sua versão.
+- Tá, mas depois eu quero ouvir a sua, viu? A minha é toda com dinheiro.
+- {i}Ela fecha a apostila e puxa uma folha em branco.{/i}
+- {i}Ela copia o exemplo no canto da lista, para usar com eles na semana que vem.{/i}
+- E você, ia dizer o quê?
+- Que tem dois pares repetidos.
+- Não, os sucos tão certos! Um é meu, o outro é da Rayane. Mas eu só sei porque eu lembro.
+- Que eu não sei dizer.
+- E não dá pra saber mesmo. Os sucos tão certos, um é meu e o outro é da Rayane, mas eu só sei porque eu lembro.
+- Na lista, um suco é igualzinho ao outro. Se eu esquecer qual foi de quem, só olhando aqui no caderno.
+- Oxe, sabe do que eu lembro quando vou testar um fluxo? Da quadrilha! Sempre tem um par que entra na hora errada.
+- {i}O pé dela volta a bater no chão.{/i}
+- Você ainda dança?
+- Eu seria o par que entra errado.
+- Oxe, e qual é o problema? Todo ano tinha um! Eu botava perto do meu primo, que dança bem, e ia embora.
+- Me ensina o passo.
+- Aqui na fila? Bora! É dois pra lá, dois pra cá... Isso! Agora cuidado com a bandeja de quem tá vindo.
+
+## game/story/intermissoes/startup/s04.rpy
+
+- Um samba, pra começar.
+- Boa! Com samba a Tainá levanta na hora e puxa todo mundo, porque sozinho ninguém começa.
+- Funk, sem dó.
+- Aí sim! O Otávio vai descer pro café em dois minutos, mas ele já ia descer de qualquer jeito.
+- Uma lenta, pro final.
+- Lenta, mano? Tá, pro finalzinho vai bem. É quando a galera já sentou no chão com o último pedaço de pizza.
+- {i}Davi anota no celular de teste, entre dois prints do app.{/i}
+- Fechou, tá na lista. E só toca uma vez, prometo.
+- Deu frio na barriga.
+- Em mim ainda dá, sabia? E olha que eu negocio com ele toda semana. Mas você se saiu bem.
+- Ele ouviu mais do que eu esperava.
+- Ele ouve, sim. Só que primeiro ele precisa falar tudo que tá na cabeça. Depois disso dá pra conversar.
+- Saí sem saber se foi bom.
+- É normal, na hora a gente nunca sabe. Vem cá, vamos olhar o que ficou escrito.
+- {i}Tainá abre o registro do acordo no notebook.{/i}
+- {i}No fim da folha, você anota a receita: o app manda o id do gasto, e o servidor guarda os ids que já viu. Falta só um exemplo fora do app.{/i}
+- Apertar o botão do elevador.
+- {i}Pode repetir à vontade. Ele só vem uma vez.{/i}
+- Pedir uma pizza.
+- {i}Repetiu, chegam duas. A não ser que o pedido tenha número.{/i}
+- {i}Ele gira a caneca vazia pela asa.{/i}
+- E o manjericão, sobreviveu?
+- Sobreviveu, sim. Eu rego de manhã, antes de todo mundo chegar. Só deu susto quando eu viajei e deixei com o Davi.
+- Posso ficar no silêncio com você?
+- Pode, claro. Essa outra cadeira é boa. Só não prometo silêncio, porque, se o assunto é planta, eu falo muito.
+- Ela liga pelo manjericão ou por você?
+- Hum. Sabe que eu nunca tinha pensado nisso? Acho que eu nem vou perguntar. Do jeito que tá, ela liga toda sexta.
+- Veja bem, manjericão é igual a servidor. Não pode faltar água, nem sobrar, e ninguém lembra que ele existe até dar problema.
+- Eu vou na festa, sim. Mas vou ficar quietinho no meu canto, perto da pizza, e às nove eu vou embora.
+- {i}O boto balança no zíper. Ela espera a sua resposta.{/i}
+- O servidor vai aprender a reconhecer o repetido.
+- Ah, então eu posso falar que tá chegando? Só não digo quando, que data eu não prometo. Isso eu aprendi com vocês.
+- Ainda pode duplicar. Avisa elas.
+- Pode deixar, eu aviso hoje mesmo. É melhor elas saberem por mim do que levar um susto no fim do mês.
+- Data, eu não tenho.
+- Tudo bem, data eu também não prometo. Isso eu aprendi com vocês! Eu falo que tão mexendo nisso, e pronto.
+- E, se duplicar, já sei quem vai carregar as caixas da minha mudança, viu?
+- {i}Lorena chega perto e olha a sua folha.{/i}
+- Escrevo “depois dá medo”?
+- Escreve, do jeitinho que ela falou. Não troca por outra palavra, não, que a gente perde o principal.
+- Posso contar quem instalou como quem usa?
+- Oxe, não! Tem duas ali que instalaram nesta semana e não lançaram nada. Se você juntar tudo, elas somem.
+- E repara: abrir uma vez por mês também não é usar todo dia.
+- Quase ninguém agradece quem reclama direitinho, né?
+- O que você escreve pra Bia?
+- Ainda não sei! Já comecei três vezes e apaguei. Só “obrigada” parece pouco pra tanta mensagem.
+- Conta o que mudou por causa deles.
+- Isso! Porque “obrigada” todo mundo manda. Eu quero dizer: você contou isso aqui, e olha no que a gente tá mexendo.
+- Quer dividir a lista?
+- Quero! Mas cada mensagem a gente escreve do zero, tá? Se copiar e colar, a pessoa percebe na hora.
+
+## game/story/intermissoes/startup/s05.rpy
+
+- Veja bem: cada vez que uma função roda na nuvem, ela abre uma conexão só dela com o banco. Naquela hora rodaram duzentas de uma vez, e foram duzentas conexões abertas ao mesmo tempo.
+- Não vai caber.
+- Pois é, não vai. E nem precisa vir todo mundo. Se metade lançar o almoço junto, já passa.
+- Você já sabe a solução?
+- Ainda não. Tenho um palpite, mas quero testar antes de falar. Agora pelo menos eu sei o que perguntar.
+- Isso te tira o sono?
+- Tirava mais antes, quando eu não tinha o gráfico. Eu ficava na cama imaginando. Agora eu sei o tamanho do problema.
+- Com duzentas pessoas a gente quase bateu no limite. Anota aí, que esse risco é meu.
+- O Davi saiu da sala com cara de quem perdeu um cachorro. Ele tava muito apegado àquelas medalhas.
+- Veja bem: na hora dá uma vontade de dizer que sim, só pra ver todo mundo sair feliz da reunião. Mas aí eu penso na cara do pessoal daqui a três semanas, sem ter dado tempo.
+- Eu sei que é difícil dizer pro Davi que as medalhas vão ter que esperar. Mas adiar agora é o que sai mais barato.
+- Vai lá. Se quiser ver depois, é só me chamar, que esse gráfico ainda vai ficar um tempo aqui na tela.
+- A gente em casa, dormindo, e a conta subindo.
+- Olha, é o mesmo número que eu pus na função! Eu também acho que três tá bom.
+- Eu também. Pra função eu já pus um limite. Pra mim eu vivo prometendo e não ponho.
+- {i}A caneta já está na sua mão.{/i}
+- Anoto com a data de hoje.
+- Com data e tudo? Tá, agora eu não tenho como escapar. Põe meu nome também, que fui eu que botei isso lá.
+- Por que não agora?
+- Porque é a fila que tá prendendo o gasto da galera, mano. Mas é justo, esse é o próximo da minha lista.
+- E, olha, você tá com uma cara de cansaço... Quando sair daqui, vai direto pra casa, tá? Tô falando sério.
+- Combinado.
+- Olha que eu vou cobrar, hein? Se chegar mensagem sua de madrugada, eu ligo na mesma hora.
+- E você, fala com quem?
+- Com o Otávio. Ele percebe antes de mim! Para do lado da minha mesa, de mochila nas costas, e não vai embora enquanto eu não for.
+- Às vezes eu só percebo depois.
+- Eu também era assim, só notava quando já tava de cama. Por isso eu vou te perguntando no caminho, tudo bem?
+- {i}No canto da folha, você escreve a regra antes de esquecer. O que vem primeiro?{/i}
+- “Separar por quando a pessoa chegou.”
+- {i}Você desenha as duas linhas ao lado, uma que cai e outra que se firma. Embaixo, completa: “voltar” é lançar um gasto.{/i}
+- “Qual ação conta como voltar?”
+- {i}Lançar um gasto conta. Só abrir o app, não. Embaixo, você completa: separar por quando a pessoa chegou.{/i}
+- {i}Ele tapa o microfone com a mão. Você sussurra uma frase curta, e ele repete no telefone.{/i}
+- É quantos voltam a usar.
+- É freguês que volta na semana seguinte.
+- Mãe, é que nem freguês que volta na semana seguinte. É! Não, mãe, eu não tô vendendo nada na feira!
+- Testei o bandejão com a sua frase do lado, viu? Já contei pra Tainá o que deu.
+- Eles vão gostar de você.
+- Será? Ano passado gostaram. Teve um que me trouxe bombom no fim do período, e ele nem tinha passado!
+- Deu medo?
+- Deu um pouquinho, viu? Com vinte e dois eu sabia o nome de todo mundo. Com sessenta eu vou me enrolar toda.
+- Sessenta numa sala só?
+- Pois é! Já pedi outra sala. Enquanto não vem, quem chegar atrasado vai assistir em pé.
+- Mas eu ainda lembro de quando a perdida era eu. Na primeira semana, eu não achava nem a sala.
+- {i}O app guardou o café direitinho. Só faltou mostrar isso para a Rayane.{/i}
+- O que você queria ler ali?
+- Ah, sei lá. Que tá salvo aqui no celular e que depois sobe sozinho. Aí eu nem pegava a caneta.
+- Posso anotar o que você disse?
+- Pode, pode! O “salvou ou não salvou”, né? Só não põe que eu tava brava, que eu não tava. Eu só não entendi.
+- Eu ia achar que era detalhe.
+- Todo mundo acha, eu também achava! Aí a gente liga o leitor, ouve “botão, botão, botão” e não sabe mais onde tá.
+- Como eu testo isso?
+- É fácil: liga o leitor de tela, fecha os olhos e tenta apagar um gasto. Se você se perder, já achou o que consertar.
+
+## game/story/intermissoes/startup/s06.rpy
+
+- Então a gente envia com folga.
+- Com muita folga! Eu já deixei uma semana na agenda, e ainda tô achando pouco. Eu nunca vi loja rápida, mano.
+- Eu confiro o link, você confere os prints?
+- Fechou! Abre o link no celular também, que da outra vez no meu computador abria. Foi assim que eu perdi três dias.
+- Então tá: política de privacidade com link, confere. Prints sem dado real, confere. Pô, a gente tá ficando profissional!
+- O seu PR eu li em dez minutos. O meu, a Lorena testou em meia hora. Mandar coisa pequena é outra vida.
+- {i}Ele vira a caixa para o seu lado. Sobrou uma fatia.{/i}
+- Aceito a pizza honesta.
+- Sabia que você ia querer! Pega guardanapo, que essa aí escorre. E nem precisa esquentar, fria é até melhor.
+- Calmo demais. Desconfio.
+- Não fala isso perto do servidor! Eu também tô desconfiado, mano. Já olhei o painel umas três vezes hoje.
+- Come você, foi seu PR que deu trabalho.
+- Pô, não precisava lembrar! Meia hora a Lorena ficou em cima dele. Mas eu como, que hoje eu nem jantei.
+- Na noite da festa dos mil, eu vi uma coisa no painel do banco que me preocupou. Quero ver se acontece de novo com menos gente.
+- {i}A linha encosta no sessenta, e ele está olhando para o outro gráfico.{/i}
+- Sessenta!
+- Sessenta? Parei. E isso com cinquenta pessoas de mentira, lançando um gasto cada uma.
+- Para, para!
+- Parei, parei. Deixa eu ver... Sessenta. E olha que são cinquenta pessoas de mentira, com um gasto cada uma.
+- Veja bem: o banco ainda tá aguentando. Mas olha como as conexões já subiram com tão pouca gente.
+- Se com cinquenta já foi assim, imagina o bandejão no primeiro dia de aula.
+- {i}Ele olha a hora. Faltam alguns minutos para as nove.{/i}
+- E se cair às nove e cinco?
+- Aí eu desligo o que é novo, aviso vocês e vou dormir. O conserto mesmo eu faço de manhã, depois do café.
+- Por que ninguém te ajudou naquela noite?
+- Porque eu não chamei ninguém. Fiquei com vergonha de ligar no meio do aniversário. Hoje eu ligava.
+- Você cumpre mesmo?
+- Quase sempre. Semana passada eu fiquei até as nove e meia, e o Davi veio me mostrar o post-it, sem falar nada.
+- {i}Você lê sobre teste de carga devagar. Sem uma meta marcada antes, como saber se o resultado foi bom?{/i}
+- {i}O painel do desenho tem espaço para mais uma linha.{/i}
+- Usar só pessoas de mentira.
+- {i}Nunca dados reais de pessoas. Você inventa um nome para a primeira, e ela já ganha um bandejão lançado.{/i}
+- Marcar o horário do almoço.
+- {i}Você sombreia as onze e meia. E sublinha, embaixo: usuários de mentira, dados de mentira.{/i}
+- E a gente já é tester oficial da GranaGo, viu? Só falta o crachá.
+- Guarda uma pra mim.
+- Guardo, guardo! Mas chega cedo, que tem uma que balança, e da última vez fui eu que fiquei com ela.
+- Se eu for, eu fico só olhando?
+- Só olhando! Eu achei que ia ser moleza. Aí a menina travou no botão, e eu tive que sentar em cima da mão.
+- Quem paga o pão de queijo?
+- Então, é isso que eu quero saber! Semana passada foi a Joana, e ela já avisou que não vai ser ela de novo.
+- {i}Você senta na mesa ao lado e abre o caderno, em silêncio. Hoje é só olhar, sem ajudar.{/i}
+- Eu já tava sem paciência com esse botão, viu? Agora eu aprovo.
+- Ué. Eu cancelei, e o café foi embora assim mesmo.
+- Vou anotar pra Lorena. Com hora e tudo, que ela gosta.
+- O que mudou para você?
+- Ontem eu fui dormir e só hoje lembrei que não tinha conferido no caderno. Eu esqueci! Eu nunca esqueço.
+- Não digo nada.
+- {i}Ela passa o dedo no canto do caderno de capa de flores e deixa ele fechado. Depois repara em você, e ri.{/i}
+- {i}No seu caderno, três linhas: o rótulo da lixeira funcionou com o leitor de tela; cancelar tirou o café da lista; a Bia ainda confia no total.{/i}
+- {i}Lá embaixo, um ônibus fecha a porta e sai.{/i}
+- Eu também tô com medo.
+- Ai, que bom ouvir isso! Eu passei o dia todo achando que era só eu, e fazendo cara de tranquila.
+- O que você faria se desse errado?
+- Eu desligava o que a gente acabou de lançar, avisava todo mundo e só depois ia tentar entender o que foi.
+- Você parece calma.
+- É costume do banco! Lá eu aprendi a fazer cara de calma com a fila na porta. Mas eu dormi mal, viu?
+- Sexta tem revisão da semana com bolo. Cada um conta uma coisa que deu certo e uma que deu errado.
+- E virar a noite ninguém precisa, tá? Agora, faltar no bolo não pode!
+- A gente que fez o app lê “+” como “novo gasto” há meses, nem enxerga mais.
+- Eu também leria “dinheiro entrando”.
+- Tá vendo? E você trabalha aqui! Na conta você não entra, que não vale, mas me ajuda. Eu achava que o problema era a letra pequena.
+- E o quinto, como acertou?
+- Esse já usava outro app parecido, nem leu nada. Foi direto no “+”, de memória. Por isso eu não conto ele como prova.
+- Escreve “Novo gasto” no botão.
+- Pode ser, e pode ser que eles entendam outra coisa! Vou levar a ideia, e a gente testa de novo com outros cinco.
+- A mentora da aceleradora vai assistir. Ela foi investidora por dez anos. Meu, todo mundo que ensaia com ela sai mudando um monte de coisa!
+- Quatro slides a menos. Dói...
+- E a história da sua mãe?
+- Essa fica! Meu, se eu tirar a minha mãe do pitch, ela descobre. E aí eu tenho que me explicar no domingo.
+- Ficou melhor.
+- Ficou, né? Que raiva! Eu passei um fim de semana inteiro naquele slide dos concorrentes, e ele não faz falta nenhuma.
+- Dói mais que aquele silêncio?
+- Não, o silêncio foi pior! Eu fiquei olhando pra ela, com a boca aberta, procurando um número que eu não tinha.
+- {i}Ele olha para as cadeiras vazias.{/i}
+- Escolhe um rosto e fala pra ele.
+- Um rosto só? Então é a minha mãe, que vai tá na primeira fila. Tomara que ela não chore, senão eu choro junto!
+- Ninguém ia adivinhar.
+- É que eu disfarço falando! Reparou que eu não paro de andar no palco? É pra ninguém ver a perna tremendo.
+- Se esquecer o nome, lê na camiseta.
+- Meu, é isso! Vou de camiseta da empresa. Só que o nome fica no meu peito, eu vou ter que ler de cabeça pra baixo...
+
+## game/story/intermissoes/startup/s07.rpy
+
+- Senta aí. Eu tô tentando comer meu arroz com feijão sem tirar o olho desse gráfico.
+- Ele me lembra uma sexta de 2009. Hoje eu te conto a história inteira.
+- {i}O garfo dele para no meio do caminho.{/i}
+- O que ficou daquela noite?
+- Do gosto da coxinha que eu comi às três da manhã eu lembro até hoje. E saí de lá com três regras.
+- Você achou a culpada?
+- Achei, era a tela nova. Foi a última em que eu fui mexer, claro, porque eu tinha certeza de que não era ela.
+- Alguém voltou do aniversário?
+- Só no sábado, com um pedaço de bolo pra mim, embrulhado no guardanapo. Eu tava com raiva, mas comi.
+- Depois dessa eu parei de publicar na sexta e de soltar tudo junto. Se der problema, como é que eu vou saber qual das mudanças foi?
+- E a terceira: depois das nove eu não conserto mais nada, porque cansado eu não enxergo erro nenhum.
+- Se fosse só eu aqui, eu ia marcar "não coleta nada" só pra acabar logo.
+- Não ia, não.
+- É, não ia. Mas eu ia ficar um tempão olhando pra essa opção! Valeu por fazer isso comigo.
+- E a loja ia descobrir?
+- Acho que uma hora ia, né? E a Bia ia ler que o app não guarda nada, e o e-mail dela lá, guardado. Não dá.
+- Todo formulário pede isso da gente.
+- Né? Chega uma hora que você marca qualquer coisa pra ver a tela seguinte. Por isso que eu quis fazer em dupla.
+- A gente lê o motivo e manda de novo.
+- É, da outra vez foi isso, e deu certo. Se a loja rejeitar, quem vai precisar de aprovação sou eu. ...Desculpa, saiu.
+- Aí você vai precisar de aprovação.
+- Mano... Essa piada era minha! Eu tava guardando desde ontem pra falar na hora do envio, e você gastou.
+- Que parte te preocupa?
+- O link. Eu sonhei que clicava nele e abria o cardápio do bandejão, acredita? Acordei e fui conferir. Tava certo.
+- Fechou. Se rejeitar, a gente corrige e manda de novo. Eu tô nervoso, mas pelo menos tem plano.
+- {i}Você desenha no caderno três degraus. Embaixo, escreve: "enviar com folga".{/i}
+- Pôr um interruptor ao lado.
+- {i}É a flag. Sem querer, ele sai maior que a escada. Você deixa assim, para não esquecer.{/i}
+- Pôr uma pessoa em cada degrau.
+- {i}No primeiro, você escreve "Bia". Dá vontade de abrir o app e conferir tudo de novo.{/i}
+- Melhor, né?
+- Dá pra ler sem respirar fundo.
+- Então tá bom! Eu só cortei as frases compridas, troquei umas palavras pelas que a gente usa e pus o prazo com número.
+- "O que a lei manda guardar" é o quê?
+- Olha, ficou faltando isso mesmo! Se você perguntou, a Bia também vai perguntar. Vou pôr um exemplo ali do lado.
+- A primeira parecia mais séria.
+- Parecia mesmo, né? Mas a Bia precisa saber o que vai acontecer com os gastos dela, e na primeira ela não ia achar.
+- {i}É o horário que você simulou de manhã. Agora dá para ver a pressa de quem sai do caixa com a bandeja na mão.{/i}
+- {i}É o horário que a Lorena te ajudou a escolher de manhã. Agora dá para ver a pressa de quem sai do caixa com a bandeja na mão.{/i}
+- Você também não esperava?
+- Eu? Eu era a pior! Foi assim que eu fiquei com dois almoços na lista, tocando de novo no ônibus.
+- E se a fila dobrar?
+- Vai dobrar mesmo, todo começo de semestre é assim. Se o app aguentar essa fila em dobro, ele aguenta qualquer coisa.
+- Seu feijão esfriou.
+- Égua, é mesmo! Nem reparei. Também, eu fiquei contando gente junto com você, e nem me pediram.
+- {i}Ela volta para o próprio prato, sem tirar o olho da fila.{/i}
+- Dá pra contar a história do app só pelas frases. Vai de "meu total tem personalidade própria" até essa daqui.
+- Que dia ruim?
+- Ah, ainda vai ter um, viu? Eu nunca vi versão em que deu tudo certo. Oxe, por que você acha que eu testo tanto?
+- Lê de novo.
+- "Agora eu confio no total." Ai, não! Olha aí, pingou no caderno. Me dá um guardanapo, que vai borrar tudo.
+- Qual é a sua preferida?
+- Até hoje era a do café. A pessoa tava brava de verdade, e eu rindo sozinha na mesa! Agora eu já não sei.
+- O número só veio no fim.
+- Um minuto e vinte? Putz. Na minha cabeça eu tinha falado logo de cara! E eu comecei pelos cadastros de novo.
+- Ela perguntou outra coisa.
+- Putz, é verdade. Ela queria saber quem continua usando depois de um mês, e eu fui falar da festa!
+- Lê você. Eu anotei tudo.
+- Deixa eu ver... Eu falei "incrível" quatro vezes? Quatro! E o número tá lá embaixo, quase caindo da folha.
+- Claro. Onde eu sento?
+- Senta atrás da minha mãe. Do lado não, que ela filma com o braço aberto e vai te pegar no meio do vídeo.
+- Fico, se você falar o número primeiro.
+- Tá, combinado! Se eu começar pela festa dos mil, você tem licença pra tossir bem alto.
+- Você quer que eu fique?
+- Quero, sim. Se eu me enrolar lá em cima, eu olho pra você e lembro que você já me viu errar antes.
+- Quando eu volto pra Campinas, ela ainda me mostra o caderno onde fazia as contas da minha bolsa.
+
+## game/story/intermissoes/startup/s08.rpy
+
+- Conta a verdade pra ela.
+- Que não é o do jornal, é o do grupo da república da Bia? Aí ela vai me ligar perguntando o que é, mano. Tá, eu explico no domingo.
+- Deixa ela achar que é.
+- Vou deixar, sim. A essa hora ela já deve ter contado pra rua toda, e eu não vou estragar.
+- Qual botão é o seu?
+- O de salvar! Eu refiz esse botão umas seis vezes. Hoje eu fiquei vendo o número subir, cada um tocando nele, e quase chorei.
+- Sabe o que eu mais gostei? Quase ninguém percebeu que teve um pico hoje.
+- Fiquei de olho no grupo da república, e ninguém escreveu nada. Nem o telefone tocou! Quando ninguém lembra que o banco existe, eu fico feliz.
+- Veja bem: se alguém tem que parar de almoçar pra reclamar do app, é porque alguma coisa já deu errado do nosso lado.
+- {i}Ele bebe um gole e olha o horário no canto do painel.{/i}
+- Amanhã você sobe no palco?
+- Eu? De jeito nenhum! Eu vou ficar lá no fundo, com o painel aberto no colo, caso a demonstração resolva travar.
+- Tá com orgulho?
+- Tô, sim. Do Davi, então, nem se fala! Só não conta pra ele, que ele vai passar a semana inteira me lembrando disso.
+- E a caneca?
+- Essa aqui é de 1998 e nunca me deu problema nenhum. Já mudei de emprego, de casa e de computador, e ela veio junto.
+- Boa! Eu sei que dá vergonha de chamar alguém, mas ela passa em cinco minutos. Quando eu tento resolver tudo sem ajuda, lá se vai uma noite.
+- E eu não tô juntando esses papéis pra ver de quem foi a culpa, viu? Eu só quero que a próxima vez seja mais leve.
+- {i}Ela olha para a folha da fala, toda riscada.{/i}
+- Conta isso amanhã.
+- Só isso? Ué, isso eu sei contar! Eu tava aqui tentando escrever bonito, e ficou parecendo discurso de formatura.
+- E se você esquecer?
+- Aí eu abro o caderno, que tá tudo escrito lá. Tomara que ninguém ache estranho eu falar de app com um caderno na mão.
+- Quer ensaiar comigo?
+- Quero! Mas faz cara de investidor, tá? O Vinícius ensaiou comigo rindo o tempo todo, e aí não adianta.
+- Acho que amanhã eu conto só o que aconteceu, com o valor e tudo.
+- {i}O segundo fica aberto mais tempo. Tem gráfico colorido, mas o calouro não acha onde lançar o almoço.{/i}
+- Anota aí: ele usou o app pela primeira vez e conseguiu sozinho, em um minuto e meio! Você viu que ele parou bem onde o Ítalo travou?
+- Anota aí: ele usou o app pela primeira vez e conseguiu sozinho, em um minuto e meio! Você viu que ele parou pra procurar um saldo?
+- Ele queria saber quanto ainda tem.
+- Oxe, isso! E a gente mostra quanto já foi. Quem chega não fala "total do mês" mesmo. Isso vai pra retrospectiva.
+- Ele leu a frase da Tainá até o fim.
+- Eu vi! Conta isso pra ela, que ela refez essa frase umas dez vezes. E o saldo eu levo pra retrospectiva.
+- {i}Ela relê a frase em silêncio.{/i}
+- Ela fala de vergonha, não do app.
+- É, ela nem conta o que o app faz. E sabe que eu já me senti assim? Na fila do banco, com o papel na mão.
+- Você vai responder?
+- Vou, mas ainda não sei o quê. Comecei três vezes, e tudo que eu escrevo parece propaganda. Acho que vou só agradecer.
+- Quantas cabem nesse caderninho?
+- Faltam três folhas! Já tô escrevendo na capa. O próximo quem vai comprar é a empresa, que eu vou pedir nota.
+- Pra mim é a frase do ano, viu? É por isso que eu gosto de testar com gente.
+- {i}Você põe o celular ao lado do slide.{/i}
+- Cinquenta e sete. Confere comigo.
+- Cinquenta e sete. É, tá certo aí. Eu digitei isso à uma da manhã, só pode ter sido.
+- 57 também é bom.
+- É bom, né? E eu nem ia saber responder se me perguntassem de onde saiu o 75.
+- Quem mais viu esse slide?
+- Só a minha mãe. Ela achou lindo, mas ela acha tudo lindo! Ainda bem que ela não mandou no grupo da família.
+- Não. Fica.
+- Então fica! Pronto, parei de mudar. Se eu vier com outra daqui a dez minutos, você não deixa.
+- Um pouco. Fala mais rápido.
+- Sem a pausa? Poxa, eu ensaiei essa pausa a manhã toda! Tá, eu diminuo. Mas eu vou olhar pra plateia.
+- É verdade?
+- É, sim. Eu tava devendo dois meses de aluguel, e já tinha até olhado o preço da passagem pra Campinas.
+- E essa história nem precisa enfeitar. A Tainá vive dizendo isso da Bia, acho que vale pra mim também.
+
+## game/story/rota_startup/estado_startup.rpy
+
+- A Bia lançou o bandejão por R$ 45,00 em vez de R$ 4,50. O que o aplicativo precisa permitir? O novo valor deve ser maior que zero.
+
+## game/story/rota_startup/st_01_chegada.rpy
+
+- Antes das apresentações, mexe nisto aqui. É um rascunho nosso, ninguém usa ainda.
+- Deixa eu ver. O que eu faço?
+- Prefiro conhecer as pessoas primeiro.
+- Justo! O rascunho não foge.
+- A gente tá em sete, então todo mundo faz um pouco de tudo. Bora conhecer o pessoal? Vamos começar por quem tem menos tempo.
+- Eu ouvi daqui: some antes de você responder, né? A Tainá desenhou, mas quem fez mexer fui eu.
+- Eu ouvi daqui: dois almoços iguaizinhos, né? A Tainá desenhou, mas quem fez mexer fui eu.
+- Esses três são de teste: um top de linha, um médio e um que trava se você olhar torto. Esse último é o que a maioria dos estudantes tem no bolso.
+- Davi, mostra o app que já tá nas lojas? Explica melhor que qualquer apresentação.
+- Essa da direita é o rascunho da Tainá, o que você mexeu. No app ele ainda não existe: hoje, se você lança errado, não tem como apagar.
+- Era 40%%. Agora tá em 22%%. Download a gente consegue com anúncio. Pra pessoa voltar a usar, o app tem que ajudar de verdade.
+- Tudo bem, depois você mexe com calma.
+- Você tocou no gasto antes da lixeira. Eu também sempre tento ali primeiro.
+- Foi direto na lixeira! Pelo menos o desenho dela a gente acertou.
+- O almoço repetido ali, e você foi logo em outro gasto. Gostei, é assim que aparece coisa que a gente não previu.
+- A lixeira fica pra outra hora, então.
+- Então, o que te incomodou?
+- O gasto saiu antes de eu responder.
+- Isso! Ele nem esperou a sua resposta. Vou anotar com o seu nome do lado.
+- São dois almoços iguais. Qual eu apaguei?
+- Pois é, nem eu sei! Vou anotar com o seu nome do lado.
+- Não notei nada. Posso tentar de novo?
+
+## game/story/rota_startup/st_09_historias.rpy
+
+- O que a Bia contou
+- "O almoço tava lá duas vezes. E o total, com R$ 20 a mais. Fui procurar onde apagava e não achei."
+- O começo e o fim são iguais nas três: "Como estudante, quero... para voltar a confiar no total." O que vai no meio?
+- Agrupar os gastos iguais numa linha só.
+- A lista fica mais arrumada, né? Só que são dois almoços na mesma linha, e o total continua somando os dois.
+- Esconder da lista o gasto repetido.
+- Aí ele some da lista, mas o total ainda inclui os dois. E a Bia nem consegue mais achar o repetido.
+- Confirmar qual gasto sai da conta.
+- O cartão
+- Como estudante, quero confirmar a exclusão de um gasto errado para voltar a confiar no total.
+- O mês tem R$ 100, e o almoço custou R$ 20. A Bia vai excluir o almoço. Em que hora o meu teste espera ver R$ 80?
+- Assim que ela responde que sim.
+- Antes da resposta, nada foi excluído, e o total continua em R$ 100. Depois do sim, a pessoa espera ver R$ 80 na hora, sem abrir o aplicativo de novo.
+- Assim que ela toca na lixeira.
+- Mano, se tocar na lixeira já desconta, pra que é que eu pergunto?
+- Assim que ela abre o app de novo.
+- Aí a linha some e o total continua cobrando o almoço. É a reclamação da loja, só que agora com teste passando!
+- Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.
+- Se a gente só esconder
+- Almoço, hoje: R$ 20\nÔnibus, ontem: R$ 5\nTotal do mês: R$ 45
+- Faz de conta que a gente só escondeu o almoço repetido. Olhando essa tela, o que a Bia não consegue saber?
+- Quanto ela gastou no almoço de hoje.
+- Esse ela sabe. Tá na primeira linha, vinte reais.
+- Quanto ela gastou no mês inteiro.
+- As linhas somam R$ 25, e o total diz R$ 45. Enquanto os dois números não combinam, a Bia não sabe quanto gastou no mês.
+- Quanto ela gastou no ônibus de ontem.
+- O ônibus tá ali, na segunda linha. Esse valor ela consegue conferir.
+- Vinte e cinco nas linhas, quarenta e cinco no total. É essa conta que o cartão tem que consertar.
+- Pega o papel e soma as linhas. Depois olha o total embaixo.
+- Antes de excluir
+- Almoço: R$ 20\nÔnibus: R$ 20\nMercado: R$ 60\nTotal do mês: R$ 100
+- Olha esse mês: almoço e ônibus custaram vinte cada. A Bia pede pra excluir o almoço e responde que sim. Qual resultado prova que deu certo?
+- Ficaram almoço e mercado, total de R$ 80.
+- O total bate certinho. Só que quem sumiu foi o ônibus, e o almoço continua lá.
+- Ficou só o mercado, total de R$ 60.
+- Esse levou os dois gastos de vinte embora. Ela só pediu um.
+- Ficaram ônibus e mercado, total de R$ 80.
+- Dois gastos podem ter o mesmo valor. Conferir quem ficou na lista, além do total, mostra se saiu o gasto que a pessoa pediu.
+- Volta no papel e tira só o que ela pediu. Vê quem sobra, depois faz a conta.
+
+## game/story/rota_startup/st_11_inspecao.rpy
+
+- Ao excluir um gasto, ele é removido da lista.
+- Lê o RF05 aqui em cima. O que falta nele?
+- Falta dizer em que tela fica o botão.
+- Onde fica o botão a gente resolve no desenho da tela.
+- Falta dizer o que acontece ao cancelar.
+- Falta dizer como editar esse gasto.
+- Editar é mudar o valor. Essa regra aqui fala de tirar o gasto da lista.
+- O aplicativo pede confirmação. Se a pessoa confirmar, o gasto sai e o total é refeito. Se cancelar, nada muda.
+- O nome disso é informação ausente. Agora dá pra testar: cancelou, a lista e o total ficam iguais.
+- Do jeito que tava, o principal da conversa com a Bia ficava de fora.
+- Olha só: a Bia tocou sem querer e cancelou. O que tá escrito no RF05 pra essa hora?
+- O RF05 manda tirar o gasto.
+- Ele fala de quem exclui. A Bia cancelou.
+- O RF05 manda manter o gasto.
+- É o que a gente quer. Mas procura essa frase no RF05.
+- O RF05 deixa isso em aberto.
+- O RF05 fala de quem exclui um gasto. O que acontece com quem cancela não está escrito, e cada pessoa da equipe completaria essa parte de um jeito.
+- Lê o papel de novo, palavra por palavra. Depois olha onde tá o dedo da Bia.
+
+## game/story/rota_startup/st_13_arquitetura.rpy
+
+- Olha. Vou lançar o mesmo café nos dois celulares e cortar a rede só na volta.
+- Agora escolhe você onde o sinal cai.
+- Café · da esquina
+- Um café no túnel
+- Sala de reuniões
+- Sinal firme
+- Sinal cai na volta
+- O pedido vai chegar nos dois. A resposta só volta em um. Quanto vai dar o total no túnel?
+- R$ 0, o café se perde
+- R$ 5, um café
+- R$ 10, dois cafés
+- Antes do café
+- Lista vazia nos dois. Vou lançar um café de cinco.
+- Lançar o café
+- Guardado e confirmado
+- Guardado, sem resposta
+- O servidor guardou os dois. Só que o da direita não ficou sabendo.
+- O app tenta de novo
+- Um café, R$ 5
+- Dois cafés, R$ 10
+- Pra ele, não chegou. Aí ele manda outra vez, e o servidor guarda outra vez.
+
+## game/story/rota_startup/st_15_gestao.rpy
+
+- {i}No notebook da mesa tem um papel preso com fita. É o seu brinde do terraço: “[_st_brinde]”{/i}
+- (mensagem) Gente, escutem isso! É a Claire, de Toronto. Ela faz intercâmbio aqui na UG e mora com a gente na república.
+- {i}Tainá põe no viva-voz e deixa o celular no meio da mesa. Davi, que já estava na porta, volta para ouvir.{/i}
+- (mensagem de voz) Oi, Bia! Aqui é a Claire, do quarto de cima. Eu baixei o aplicativo dos gastos, aquele que você me mostrou.
+- (mensagem de voz) Mas tem um botão que eu não entendi. Ele fala: lançar gasto. Eu procurei no dicionário. Lançar é jogar longe!
+- (mensagem de voz) Eu não quero jogar o meu dinheiro longe, Bia. Eu quero guardar!
+- Mano... Esse botão fui eu que escrevi. E ela tá certa, né? Eu nunca tinha parado pra pensar nisso.
+- Oxe, nem eu! E você, quando chegou aqui, entendeu esse “lançar” de primeira?
+- Estranhei, mas não falei nada.
+- Ai, e eu te pedindo pra lançar tudo o que você gastasse, logo na primeira semana! Da próxima vez me para na hora, tá?
+- Entendi, mas também nunca parei para pensar.
+- É que aqui todo mundo fala assim o dia inteiro. Aí parece que lá fora todo mundo fala também.
+- Eu perguntaria que palavra ela usaria.
+- Isso! E sem dar sugestão, viu? Se eu chego com três nomes prontos, ela escolhe um só pra me agradar.
+- Só que por enquanto foi uma pessoa. Vou anotar e levar essa dúvida pro clube, pra ver se mais alguém estranhou, antes de a gente sair mexendo em botão.
+- Só que por enquanto foi uma pessoa. Vou anotar e perguntar pra mais gente, pra ver se mais alguém estranhou, antes de a gente sair mexendo em botão.
+- {i}Tainá vai guardar o celular, e chega mais um áudio.{/i}
+- (mensagem de voz) Ah! Hoje tem bolo aqui em casa. Traz café?
+- Esse eu acho que não era pra gente. Alguém avisa a Bia, senão ela esquece o café!
+
+## game/story/rota_startup/st_16_codificacao.rpy
+
+- Tenho duas versões aqui. Antes de eu rodar, me dá um palpite.
+- Sem escolher, fica a antiga, que é a que tá no meu PR. Dá pra trocar depois.
+- Na versão antiga, o erro tá na hora de remover: ela tira da lista e só depois pergunta.
+- Agora confere você. Abre, cancela, confirma e desfaz, e compara os casos no candidato.
+- {i}Aos poucos, a exclusão toma forma. Pouco depois do meio-dia, o teste de confirmar fica verde. O de cancelar continua vermelho, e você escreve isso no PR: esperar a resposta fica para depois.{/i}
+- {i}Você procura nos testes. Só tem um: o celular envia o lançamento uma vez, e o servidor guarda um gasto.{/i}
+- No PR do Davi
+- log.info("sync", estudante.email, gasto.descricao, gasto.valor)\nTeste: um envio, um gasto guardado.
+- No log, descrição e valor. No teste, dois gastos.
+- Sem o e-mail, o log ainda conta onde a Bia almoça e quanto ela gasta.
+- E dois gastos são dois almoços de verdade. Isso o servidor já sabe guardar.
+- No log, e-mail e estado. No teste, um envio que não chega.
+- Com o e-mail ali, qualquer um da equipe sabe de quem é cada linha.
+- Um envio só não testa o reenvio. No túnel da Bia, chegaram os dois.
+- No log, id e estado. No teste, um envio repetido.
+- O Davi lê isso e já sabe o que tirar do log e o que testar. Dá vontade de mandar emoldurar esse comentário.
+- E o teste vermelho tá explicado na descrição. Eu aprovo, mas ele fica me olhando.
+- {i}O papel do seu brinde continua no notebook, já com uma mancha de café num canto.{/i}
+- Eu falei que ia imprimir.
+- Esse eu não deixo ninguém tirar daí.
+- Com a rede lenta, eu excluí o almoço de R$ 20 e o total foi pra R$ 80. Aí voltei a lista pro começo, toquei em Excluir e cancelei. O almoço sumiu do mesmo jeito.
+- O resto passou. Pus no relatório que quem cancela perde o gasto, com o passo a passo.
+- E o leitor de tela fala "Excluir Almoço, R$ 20". O Davi disse que a ideia veio do clube. A Joana vai gostar de saber.
+- Isso o teste de vocês já tinha avisado de manhã. Tá escrito, então não é surpresa. Mas continua sendo defeito.
+- No túnel
+- A Bia lançou um almoço.\nO celular enviou duas vezes.
+- Cada envio chega no servidor com um código. Depois do túnel, o que você quer encontrar lá?
+- Códigos A7 e A7, um gasto.
+- Os dois envios são do mesmo almoço, então levam o mesmo código. O servidor reconhece a repetição e guarda um gasto só.
+- Então é esse o teste que falta. E no log, id e estado do envio já bastam pra gente achar o erro.
+- Códigos A7 e A7, dois gastos.
+- O código é o mesmo, e o servidor guardou duas vezes. É o almoço dobrado de novo.
+- Códigos A7 e B2, dois gastos.
+- Com dois códigos diferentes, o servidor entende que são dois almoços. Ela almoçou uma vez.
+- Vai por partes. Quantas vezes ela almoçou? Depois compara os códigos.
+- Aos mil, e aos que vão continuar usando.
+- Ao time que me recebeu tão bem.
+- Ao próximo bug que a gente vai achar antes do usuário.
+
+## game/story/rota_startup/st_16b_duas_noites.rpy
+
+- Li a sua mensagem no caminho. A gente escreve pras 212 pessoas até as seis.
+- E conta também o que ainda falta descobrir. O Otávio tá olhando os acessos.
+- (mensagem) Onze acessos. Nove são nossos.
+
+## game/story/rota_startup/st_17_testes_seguranca.rpy
+
+- E tá escrito no plano: na versão que vai pra loja, quem cancela ainda perde o gasto. Consertar isso ficou pra depois.
+- O teste de carga é seu. Quarta que vem o semestre começa, e eu fiz a conta com o Otávio: num dia comum são três mil lançamentos. Na quarta, a gente espera trinta mil.
+- Meta da lista
+- Abrir em até 2 segundos em 95 de cada 100 vezes.\nDia comum: 3 mil lançamentos.\nQuarta: 30 mil, quase tudo no almoço.
+- A meta quer dizer o seguinte: de cada cem vezes que alguém abre a lista, só cinco podem passar de dois segundos. E isso num celular baratinho, no 4G.
+- Como montar o teste de carga?
+- Trinta mil no dia, medindo o tempo.
+- Espalhado, o banco nem sente. O problema é todo mundo chegar na mesma hora.
+- Trinta mil no almoço, medindo o tempo.
+- Três mil por hora, contando os erros.
+- Três mil a gente já recebe num dia comum. E se a lista ficar lenta sem dar erro, esse teste nem percebe.
+- O acordo com a Bia
+- A senha do banco fica com ela. O token do aplicativo só abre o extrato, e só pelo tempo combinado.
+- Na área de chaves do sistema.
+- Num arquivo de texto do aplicativo.
+- Esse arquivo é texto comum, sem proteção nenhuma. Se alguém ler uma cópia dele, pode ver o extrato da Bia.
+- No nosso servidor, com a senha dela.
+- Aí a gente teria que pedir a senha. O Open Finance existe justamente pra ninguém precisar dela.
+- Isso. Essa área é o cofre do celular, feito pra guardar chave. E, se a Bia perder o aparelho, ela revoga no banco, e a chave não abre mais nada.
+- {i}À tarde, Lorena passa para o teste exploratório. Liga e desliga o modo avião, lança, exclui, confere o total.{/i}
+- {i}Tainá lê o texto da página e aprova. À tarde, com o post-it "enviar hoje" um dia atrasado no monitor, Davi envia a 1.0 para as lojas.{/i}
+- {i}Tainá lê o texto da página e aprova. À tarde, com um dia de atraso, Davi envia a 1.0 para as lojas.{/i}
+- {i}Na quinta de manhã, Tainá lê o texto da página e aprova. À tarde, Davi envia a 1.0 para as lojas.{/i}
+- Ensaio do teste
+- Meta: 95 em cada 100 aberturas em até 2 segundos.\nNo almoço, com trinta mil: 92 em cada 100.\nNenhum erro.
+- Bora montar do jeito da quarta: trinta mil, quase tudo no almoço, olhando o tempo da lista.
+- Faz de conta que o resultado foi esse aqui. Quantas aberturas faltaram pra bater a meta?
+- Cinco em cada cem.
+- Cinco é a folga que a meta já dá. A pergunta é quanto faltou pra chegar nela.
+- Três em cada cem.
+- A meta pede 95 aberturas no prazo em cada 100, e o ensaio teve 92. Faltaram 3. A lista não cumpriu a meta, mesmo sem nenhum erro.
+- Oito em cada cem.
+- Oito passaram dos dois segundos, é verdade. Mas a meta não pede cem em cem.
+- Três. Então não passou, mesmo sem dar erro nenhum. O teste de verdade roda à tarde, depois dos outros.
+- Põe os dois números lado a lado: o que a meta pede e o que o ensaio deu.
+- Imagina que a Bia esqueceu o celular no ônibus. De casa, ela entrou no banco e revogou o nosso acesso.
+- O celular tá com outra pessoa, e o token ainda tá guardado nele. O que acontece quando o app pedir o extrato?
+- O banco entrega até o prazo vencer.
+- O prazo é o máximo que ela deixou. Ela pode encerrar antes.
+- O banco pede a senha, e o app envia.
+- Que senha? O app nunca teve a senha dela. Essa ficou com a Bia.
+- O banco recusa a consulta ao extrato.
+- Revogar encerra a autorização no banco. O token pode continuar guardado no celular, mas deixa de abrir o extrato.
+- Olha a última coisa que ela fez, lá no banco. O extrato mora lá, não no celular.
+
+## game/story/rota_startup/st_18_lancamento.rpy
+
+- GranaGo 1.0
+- Enviada às lojas. Falta a resposta.\nA exclusão nova tem liga e desliga.\nQuarta: começa o semestre.
+- Quando a loja aprovar, a exclusão nova liga pra 10%% das pessoas. Que sinal você espera pra aumentar?
+- Os cadastros do dia começarem a subir.
+- Com calouro chegando, cadastro sobe de qualquer jeito. E ele não mostra se a lista ficou lenta no almoço.
+- A terça inteira passar sem falhas.
+- Terça ainda não tem calouro. Em 2009 também tava tudo calmo quando eu publiquei, numa sexta, às seis da tarde. Às sete, o sistema caiu.
+- O almoço de quarta passar sem lentidão.
+- O almoço de quarta é o primeiro pico com os calouros. Aumentar só depois dele, olhando falhas e tempo da lista, deixa a equipe parar antes que mais gente receba o problema.
+- Então quem manda no ritmo é a flag. A exclusão nova liga pra 10%% e fica assim até passar o almoço de quarta. Se tiver tudo certo, a gente aumenta, sem mandar versão nova.
+- {i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. A exclusão nova continua com uma pessoa em cada dez, e ninguém mexe nisso antes do almoço de quarta.{/i}
+- Semana passada eu lancei o bandejão, R$ 4,50, dentro do túnel, e apareceu uma vez só.
+- Ontem eu fui apagar um gasto e levei um susto. Liguei pra eles, e tiraram o botão do ar no mesmo dia. Eu prefiro assim!
+- O botão de apagar ainda não tá bom. Eu liguei ontem, e eles sabem. Por enquanto, eu anoto no papel.
+- Ontem eu fui apagar um gasto e levei um susto. Liguei pra eles, e à noite já tava arrumado!
+- {i}Você toca em Ajuda. A frase que a Bia leu no ponto de ônibus está lá, igual: “[_st_ajuda]”{/i}
+- Faz de conta que já é quarta, meio-dia. Tá ligada pra 10%%, e a lista dessa gente ficou lenta. O que você faz primeiro?
+- Desligo a exclusão nova até achar a causa.
+- Desligar a novidade é o que dá para fazer na hora, sem esperar a loja. Com a lista de volta, a equipe procura a causa.
+- Mantenho os 10%% até a próxima medição.
+- Até lá é gente parada na fila, com a bandeja na mão, esperando a lista abrir.
+- Mando uma correção e espero a loja aprovar.
+- A loja pode levar dias, mano. E não dá pra dar F5 no celular de ninguém.
+- Olha o papel. Tem uma coisa que a gente consegue fazer sem depender da loja.
+
+## game/story/rota_startup/st_aviso.rpy
+
+- Se alguém ligar falando da bolsa, não é a gente.
+- Seu telefone ficou visível de quarta à noite até hoje à tarde.
+- Encontramos uma instabilidade e já resolvemos.
+- Você deixou seu nome e seu telefone no “Caiu?”, o aplicativo de aviso da bolsa. Hoje nós descobrimos que qualquer pessoa com o link conseguia ver essa lista desde quarta à noite. À tarde fechamos o acesso e tiramos o aplicativo do ar.
+- Quem viu a lista pode ligar fingindo que é da GranaGo. O Vinícius não vai ligar para falar da bolsa. Se alguém ligar, desligue. Não passe senha, código nem documento.
+- Ainda não sabemos se alguém copiou a lista. O Otávio está conferindo os acessos, e a gente escreve de novo quando terminar.
+- Dúvidas: responda a esta mensagem.\nVinícius, GranaGo
+- Aviso para as 212 pessoas
+- Sexta, semana 6
+- Enviado antes das 18h
+- Rascunho para assinar
+- Já ligaram para uma pessoa em nosso nome, falando da bolsa. Se ligarem para você, desligue. Nós não ligamos.
+- Na quinta de manhã, a lista de telefones foi aberta duas vezes por alguém de fora. Não sabemos quem foi, nem se a lista foi copiada.
+- O acesso está fechado desde a tarde de sexta.\n\nDúvidas: responda a esta mensagem.\nVinícius, GranaGo
+- Segundo aviso para as 212 pessoas
+- Quarta, semana 7
+- Enviado
+- O resto eu já escrevi. Só não consigo começar. Como é que se começa um negócio desses?
+- Qual é a primeira frase?
+- “Se alguém ligar falando da bolsa, não é a gente.”
+- Começa pelo que a pessoa pode fazer agora. Gostei.
+- “Seu telefone ficou visível de quarta à noite até hoje à tarde.”
+- Dói de ler. Então deve ser essa mesmo.
+- “Encontramos uma instabilidade e já resolvemos.”
+- Se fosse o seu telefone, você entendia?
+- Trocar a primeira frase.
+- Deixar essa e contar tudo logo embaixo.
+- Então o segundo parágrafo tem que explicar sem enrolar.
+- (mensagem) Ah, e ligaram hoje cedo pra Rayane, que mora comigo e também tava na lista. "Aqui é da GranaGo, é sobre a bolsa."
+- (mensagem) Ela falou "vocês avisaram que não ligam" e desligou na cara. Tô orgulhosa.
+- (mensagem) Ela desconfiou, mas ficou na dúvida. Me ligou antes de responder.
+- (mensagem) Ela já tinha falado o nome do banco quando estranhou. Desligou a tempo.
+- (mensagem) Pode contar pros outros, ela deixou. Só não põe o nome dela.
+- Terminei de olhar os acessos. Aqueles dois que não eram nossos vieram do mesmo lugar, na quinta de manhã.
+- Não dá pra saber quem foi. Dá pra dizer que aconteceu.
+- (mensagem) Então eu escrevo pra elas de novo. Eu tinha começado com "nosso sistema" e apaguei. Ninguém ali tem sistema. Tem telefone.
+- (mensagem) O que vem primeiro?
+- “Já ligaram em nosso nome. Desligue.”
+- (mensagem) Isso. Quem ler uma linha só já sabe o que fazer.
+- “Alguém de fora abriu a lista.”
+- (mensagem) Justo. Foi o que mais me perguntaram, e eu não vou esconder no meio.
+- {i}Minutos depois, o segundo aviso sai para as 212 pessoas. Vinícius passa o almoço respondendo uma por uma.{/i}
+
+## game/story/rota_startup/st_bastao.rpy
+
+- Teste sem internet. O almoço duplicava quando o sinal caía.
+- Aplique a correção antes do pico do meio-dia.
+- Espere trinta dias para dizer se os calouros voltaram.
+- Peça para a Bia contar um dia. Opinião ela dá por educação.
+- Passou pelo túnel com o teste aberto. Deu um lançamento só.
+- Ficou a tarde toda atrás de um gasto repetido. Só repetia sem internet.
+- Aplicou o ajuste às dez. Meio-dia passou e ninguém reparou.
+- Deixou o ajuste para depois do almoço. A lista ficou lenta uns vinte minutos.
+- Perguntaram se os calouros voltaram. Respondeu “em trinta dias”, sem tremer.
+- Comemorou os calouros na primeira semana. O Otávio pediu para esperar trinta dias.
+- Pediu para a Bia contar o último dia ruim. Saiu com duas folhas anotadas.
+- Perguntou à Bia se ela gostava da tela. Ela disse que sim, né. Vão conversar de novo.
+- {i}Vocês passam no casarão para guardar o celular da demo. A sua mesa já está quase vazia.{/i}
+- Segunda tem gente nova nessa cadeira. Quer deixar um papel no monitor? Cabem dois avisos.
+- Deixar dois avisos.
+- {i}Você cola o papel no canto do monitor. A fita segura de primeira.{/i}
+- Ficou bom. Quem chega lê o de cima antes.
+- Então fica sem papel. Eu conto de boca o que eu lembrar.
+- Prefiro que a pessoa descubra do jeito dela.
+- Também funciona. Foi assim que você aprendeu metade.
+- Para quem chegar na segunda
+- Escolha dois. O primeiro que você marcar fica em cima.
+- Oi! Esta mesa era minha.
+- Sem papel
+- Colar no monitor
+
+## game/story/rota_startup/st_bia_texto.rpy
+
+- Bia corrigiu o bandejão de R$ 45,00 para R$ 4,50. O valor mudou na lista, e o total continuou em R$ 105,00.
+- Vi que você completou! Vou testar com o bandejão e te conto.
+- Recebi! Vou testar com o bandejão e te conto.
+- Viu? Isso só apareceu quando ela usou. Comigo também é assim.
+- Li de novo e ainda não sei se o meu texto responde isso.
+- Tranquilo! Eu também fiquei um tempão olhando. Se acontecer de novo, eu te mando.
+- Dizer que não sabe também ajuda. O caso fica guardado no notebook.
+- O meu texto ainda não fala do total.
+- Tá certo! Quando você escrever, me manda que eu testo com o bandejão.
+- Bom você ter visto. O caso fica guardado no notebook.
+- Entendi. Vou fazer a conta com essa frase do lado e te digo se deu pra usar.
+- Boa. Deixa ela testar. Se não servir, ela conta.
+- Você não escreveu nesta semana.
+- Você deixou o caso guardado.
+- Você ainda não sabe se o texto responde ao caso.
+- Você viu que nenhuma frase fala do total.
+- Você manteve o texto. A frase que responde à Bia:
+- Semana 3\n{antigo}\n\nSemana 5, depois do caso da Bia\n{novo}\n\nO caso\n{caso}
+- Meu requisito e o caso da Bia
+- Conversa com a Bia
+- Duas versões guardadas
+- Caso guardado
+- A Bia mandou um caso sobre corrigir gasto, e a nossa regra ainda tá no rascunho.
+- A Bia mandou um caso sobre corrigir gasto. A gente ainda não tem essa regra escrita.
+- Quer escrever agora?
+- Escrevo agora, com o caso dela do lado.
+- Hoje não. Guarda o caso no notebook.
+- Guardado. Ele não foge.
+- Égua, a Tainá me mostrou a regra que você escreveu!
+- Hoje corrigi o bandejão no rascunho do Davi, de 45 pra 4,50. O valor mudou, mas o total continuou em 105.
+- A sua regra fala disso?
+- Eu disse que levava o seu texto. Ela leu e voltou com um caso.
+- Ver o caso ao lado do meu texto
+- Deixar guardado
+- Tá bom. O caso fica no notebook, junto com o seu texto.
+- Sem problema. O caso fica guardado no notebook.
+- Continuar
+- Guardar
+- Nenhuma frase fala do total.
+- Não sei ainda.
+- A sua regra fala do total?
+- Marque a frase que responde à Bia.
+- vertical
+- hide
+- Marcada: 
+- Completar o texto
+- Responder à Bia assim
+- O jogo não corrige o seu texto. Ele guarda o que você concluir.
+- Então falta uma parte. Você pode completar agora.
+- A Bia mandou mais uma coisa: a conta que ela fez, no pé da tela. Olha de novo o seu texto com essa conta do lado.
+- Leia de novo com o caso ao lado: por essa frase, a Bia saberia o que esperar do total?
+- GranaGo
+- Celular da Bia
+- Celular
+- Total do mês
+- Bandejão
+- corrigido, era R$ 45,00
+- Livros
+- sebo do campus
+- Transporte
+- ônibus
+- Conta da Bia
+- Ao confirmar a correção, ...
+- Completar o requisito
+- Escrever o requisito
+- Escrito na semana 3
+- O caso da Bia
+- O que falta dizer sobre o total?
+- Editar: 
+- Tab sai do campo. Para guardar, use o botão ou Ctrl + Enter.
+- Voltar ao caso
+- Deixar para depois
+- Guardar e responder à Bia
+
+## game/story/rota_startup/st_leitura.rpy
+
+- Celular da Bia. Ela tocou em Cancelar ao excluir Almoço, R$ 20.
+- Celular da Bia
+- Excluir {nome}, {valor}?
+- Almoço
+- Cancelar
+- Excluir
+
+## game/story/rota_startup/st_letra.rpy
+
+- toque no gasto.
+- toque na lixeira ao lado do gasto.
+- (não falar do recibo repetido)
+- Se o mesmo recibo aparecer duas vezes, escolha o de baixo.
+- (parar por aqui)
+- Depois, confirme em Excluir.
+- Para apagar um gasto,
+- Toquei no almoço de baixo. Ficou marcado, bonito. E agora? Não diz.
+- Toquei no gasto. Ficou marcado, bonito. E agora? Não diz.
+- Achei a lixeira! Só que o almoço repetido tem duas, e a frase não diz qual. Tô com o dedo parado aqui.
+- Toquei na de baixo, e ele perguntou se eu quero mesmo. A frase acabou antes. Eu espero.
+- Apagou o de baixo. Oitenta reais, certinho! E olha que eu li com uma mão só, segurando a barra.
+- Cópia com a ajuda
+- Como apagar um gasto
+- Ajuda do GranaGo, semana 8
+- Lida pela Bia no ponto de ônibus
+- Falta a página de ajuda. Uma frase só, dizendo como apaga um gasto.
+- A Bia vai ler no ponto de ônibus, com uma mão. Ela me prometeu fazer só o que estiver escrito.
+- Mandei na cópia de teste. À noite ela te mostra.
+- Ah, e chegou a cópia com a sua ajuda! Eu vou fazer só o que tá escrito, hein? Nem uma vírgula a mais.
+- Essa eu consigo explicar pra minha mãe. Pode publicar!
+- Deixa assim que eu completo pra Tainá: escrevo embaixo onde eu parei. Amanhã ela arruma.
+- E o recibo repetido?
+- E quando o app perguntar?
+- Mandar para a Bia
+- Sua frase
+- GranaGo
+- Celular da Bia
+- Ei, quem toca sou eu! Você escreve, eu obedeço.
+- Deixar assim
+- Trocar um pedaço
+
+## game/story/rota_startup/st_plantao.rpy
+
+- Desligar o botão Excluir e avisar a Bia.
+- Corrigir no mesmo dia e repetir os testes.
+- Esperar mais relatos, com o botão ligado para 1 em cada 10 pessoas.
+- O botão Excluir foi desligado depois da ligação da Bia. O resto da 1.0 continua no ar.
+- Ainda não dá para apagar um gasto.
+- Almoço das 12h40
+- Almoço das 12h41
+- Cancelar mantém o gasto, e a pergunta diz a hora de cada almoço.
+- Dois gastos iguais no mesmo minuto ainda ficam com o mesmo nome.
+- A Lorena ainda repete os passos da Bia nesta versão.
+- Celular da Bia
+- Gastos da Bia · cópia
+- Você viu o problema acontecer.
+- O gasto saiu da lista assim que a pergunta abriu, e cancelar não trouxe de volta. O total foi de R$ 100 para R$ 80.
+- Cancelar funciona: o almoço ficou. O que falta é dizer qual almoço, porque os dois aparecem iguais na pergunta.
+- Não foi isso que a Bia fez.
+- Reponha os gastos, toque na lixeira do segundo almoço e cancele.
+- A pergunta abriu.
+- Olhe a lista e o total atrás dela. Depois faça o que a Bia fez: cancele.
+- Ainda não aconteceu nada.
+- Use o celular ao lado como a Bia usou. É uma cópia: os gastos dela não mudam.
+- O que foi publicado\nVersão {v}, para 1 em cada 10 pessoas.\n\nO que a Bia encontrou\n{achou}\n\nO que você decidiu\n{decidiu}
+- Cancelou a exclusão, e o gasto sumiu. O total foi de R$ 100,00 para R$ 80,00.
+- Dois almoços iguais, e a pergunta não dizia qual seria apagado.
+- Plantão da semana 8
+- Quarta, depois do pico
+- Escrito a partir do que você fez
+- (chamada) Oi! O botão de excluir chegou pra mim! Só que eu toquei, desisti, cancelei... e o almoço sumiu mesmo assim! O total caiu pra R$ 80.
+- (chamada) Oi! O botão de excluir chegou pra mim! Ele me perguntou se eu quero apagar o almoço. Mas eu tenho dois almoços de R$ 20. Qual dos dois é?
+- O que você diz à Bia?
+- Me conta passo a passo. Vou repetir aqui.
+- Você fez certo em ligar. Quantas pessoas já têm isso, Davi?
+- (chamada) Fico aqui na linha, tá? Tô na fila do bandejão mesmo.
+- (chamada) Toquei na lixeira do segundo almoço. Aí eu desisti e cancelei. Depois olhei a lista e o total.
+- Pô, é a versão antiga. Ela tira da lista e só depois pergunta.
+- Mano, o cancelar tá certinho. É a pergunta que não diz qual almoço.
+- Nove em cada dez pessoas ainda não receberam o botão. Dá pra desligar, e dá pra trocar sem passar pela loja: as duas versões e o texto da pergunta já tão no servidor.
+- E agora?
+- Desligar o botão Excluir hoje e avisar a Bia.
+- Desliguei. Ninguém mais perde nada, e ninguém mais apaga nada também. Uma coisa paga a outra.
+- Eu escrevo pra Bia. Sem "instabilidade", pode deixar.
+- Corrigir hoje e repetir os mesmos testes.
+- Bora! Eu troco e a Lorena repete os passos da Bia. Os mesmos, na mesma ordem.
+- E segue em um pra dez até passar. Se passar tudo, amanhã cedo vai pra todo mundo.
+- Esperar mais relatos antes de mexer.
+- É uma escolha. Com uma ligação só, a gente não sabe se é ela ou se é todo mundo.
+- Eu fico de olho no suporte. Mas alguém avisa a Bia, né? Ela tá esperando na fila.
+- {i}Sete e quarenta, no ponto de ônibus. A Bia chega com a mochila na frente e o celular já desbloqueado.{/i}
+- Amanhã eu subo naquele palco. Agora eu posso falar do botão de excluir também!
+- Prefiro sem botão do que com botão que me assusta. Amanhã eu conto isso no palco, posso?
+- Amanhã eu subo naquele palco. Se me perguntarem do botão, eu vou falar a verdade, tá?
+- {i}Quinta-feira, nove da manhã. Lorena chega com um celular em cada mão.{/i}
+- Repeti os passos da Bia três vezes, nos dois. Cancelei, e ficou tudo no lugar. Confirmei, e saiu só o que eu pedi.
+- Então agora vai pra todo mundo. Às nove da manhã, com a equipe inteira acordada. Aprendi.
+- O botão de excluir sumiu daqui. O almoço que foi embora era o repetido, por sorte. Vocês me avisam quando o botão voltar?
+- O botão de excluir sumiu, mas os meus gastos estão certos. Vocês me avisam quando ele voltar?
+- Olha a lista atrás da pergunta. Eu nem respondi, e ele já saiu.
+- Foi bem assim que eu perdi o outro. Esse eu lanço de novo, pode deixar.
+- Continua igual por aqui, com um almoço a menos. Eu tô anotando no papel enquanto isso.
+- Viu? São dois almoços, e ele não diz qual é.
+- E agora, foi o certo? Não dá pra saber! Toca em Desfazer.
+- Continua igual por aqui. Pode testar. Eu tô anotando no papel enquanto isso.
+- Abriu a pergunta, e o gasto continua na lista, tá vendo? Agora cancela.
+- Olha aí, agora ele diz qual almoço é! Cancela, pra você ver.
+- Esse não é almoço, mas ele também diz direitinho qual é. Cancela.
+- Cancelou, e o gasto ficou. Brigada por terem mexido nisso hoje!
+- Esse eu queria mesmo apagar, era o repetido. E o total bateu!
+- Esse era o das 12h40, o primeiro. O repetido é o outro! Toca em Desfazer.
+- Opa, esse não era pra sair! Toca em Desfazer.
+- Voltou. Ufa!
+- Dessa vez eu cancelo, e o gasto fica. Testa aí: toca na lixeira e cancela.
+- Agora ele diz qual almoço é, com a hora. Testa aí: toca na lixeira e cancela.
+- GranaGo
+- Lançamento da 1.0
+- A versão {v} chegou a 1 em cada 10 pessoas
+- Quem ainda não recebeu continua como estava, sem o botão Excluir.
+- Bia · agora há pouco
+- “Cancelei, e o almoço sumiu mesmo assim.”
+- “Tenho dois almoços iguais. Qual ele vai apagar?”
+- Nenhum outro relato até agora.
+- Repetir o que a Bia fez
+- O que a Bia contou
+- Tocou na lixeira do segundo almoço
+- Desistiu e cancelou
+- Olhou a lista e o total
+- O botão Decidir abre depois que você repetir os passos.
+- Repor os gastos
+- Decidir o que fazer
+- Cancelar
+- Repor
+- Devolver
+- Devolver o celular
+
+## game/story/rota_startup/st_rafa_cozinha.rpy
+
+- Rafa pagou
+- Você pagou
+- Cópia de teste
+- Escolha o que foi.
+- O valor precisa ser maior que zero.
+- Esse gasto já está na lista.
+- Confira: no recibo está {valor}.
+- Abriu o GranaGo
+- Lançou {nome}, {valor}
+- Tocou em Excluir em {nome}, {valor}
+- Tocou em Cancelar
+- Confirmou a exclusão de {nome}
+- Tocou em Desfazer
+- O total foi de {antes} para {depois}
+- Agora voltou, porque você lançou de novo. Mas ele sumiu sem ninguém mandar. Não quer contar isso pra alguém do trabalho?
+- Ué, cadê o {nome}? Eu vi você cancelar!
+- Não, pera. Foi 62 mesmo, tá aqui no recibo. Cancela!
+- Esse não, o mercado! Cancela aí.
+- Mercado, 62. Gás, 38. Os recibos tão aí na mesa.
+- Cancelou e ficou tudo aí. Boa! Só que ele não diz que o mercado fui eu que paguei. Dá pra pôr isso?
+- Era pra cancelar! Toca em Desfazer, ou lança de novo.
+- Lançou os dois? Ih, acho que o mercado foi 60. Apaga ele, que a gente põe de novo.
+- Falta um. Um fui eu que paguei, o outro foi você.
+- São dois: o mercado, que fui eu, e o gás, que foi você.
+- {i}Na cozinha, Rafa separa dois recibos amassados do lado do fogão.{/i}
+- Fiz o mercado e você pagou o gás. Lança aí no seu aplicativo, pra gente dividir?
+- Boa. Vou abrir a cópia de teste.
+- Hoje não. Divide na sua planilha?
+- Beleza. A planilha nunca me deixou na mão. Só me deixou acordado.
+- Você anotou tudo isso enquanto mexia?
+- {i}O aplicativo anotou. Você só disse o que esperava. Amanhã, o Davi vê.{/i}
+- Então por hoje vai na planilha mesmo. Você me deve doze reais.
+- Tá vendo? Na planilha, se sumir, fui eu que apaguei.
+- {i}Ele divide na planilha: cinquenta para cada um. Você deve doze reais.{/i}
+- Paguei 62, você pagou 38. Dá cinquenta pra cada, então você me deve doze. Bateu com a planilha!
+- {i}No caderno, você escreve o pedido dele: “mostrar quem pagou”. Não é defeito. É uma coisa que ninguém tinha perguntado.{/i}
+- Deixa, eu fecho na planilha. Deu doze pra você me pagar.
+- {i}Quarta-feira, nove e meia. Davi lê o seu relato de pé, com a mochila ainda nas costas.{/i}
+- Problema marcado na República
+- Esperava: 
+- Sua resposta
+- Mano, com os passos eu consigo repetir. Bora consertar?
+- Bora. Primeiro repete igual, depois a gente mexe.
+- Fechou. Eu toco, você olha o total.
+- Mostra onde ele apaga antes da resposta.
+- {i}Davi aponta uma linha: a função tira o gasto da lista na hora de abrir a pergunta. A resposta só chega depois.{/i}
+- Tá aqui, ó. Agora roda, que eu quero ver isso acontecendo.
+- Trocado! Agora ele só tira da lista depois que a pessoa confirma. Pus o seu relato no PR, com os passos e tudo.
+- Então fica como tá. Deixo o seu relato preso no cartão, pra ninguém dizer que não sabia.
+- Tá bom, vai. Talvez eu aposente a planilha. Talvez!
+- Bateu com a planilha. Mas eu vou manter as duas até o fim do mês, tá?
+- O gasto continuar na lista.
+- O aplicativo avisar antes de apagar.
+- Não sei dizer. Só achei estranho.
+- Agora cancela. Vai, coragem.
+- Cancelou e ficou!
+- Paguei 62, você pagou 38. Dá cinquenta pra cada, então você me deve doze. Tenta apagar o mercado e desistir, igual ontem.
+- GranaGo
+- Cópia de teste corrigida
+- Cancelar
+- Voltar
+- Guardar
+- Guardar o celular
+- Marcar problema
+- O que foi?
+- miudo_texto
+- Valor
+- Os dois últimos números são os centavos.
+- Apagar
+- Lançar
+- Os passos foram guardados enquanto você usava o aplicativo.
+- O que você esperava que acontecesse?
+- Sair sem registrar
+- Guardar para mostrar ao Davi
+
+## game/story/rota_startup/st_sabado.rpy
+
+- Danilo · Copa do Aterro
+- Aterro do Flamengo
+- Acertar a página de inscrição com o Tomás e o Renato.
+- Se você não for: os três acertam sem você, e o Danilo conta depois.
+- Acertou a página da copa com Danilo, Tomás e Renato.
+- Passou no Aterro e saiu antes de a página ficar pronta.
+- A página ficou pronta com o botão “Enviar pedido”.
+- Guto · Cozinha da República
+- República, térreo
+- Cozinhar com a Lia. O Guto jura que é coisa pequena.
+- Se você não for: a Lia ajuda, e o Guto conta depois.
+- Cozinhou com Guto, Lia e Rafa.
+- Passou na cozinha e saiu antes de o jantar ficar pronto.
+- O jantar saiu para sete. A Lia salvou o arroz.
+- Você foi
+- Você ficou em casa
+- E descansou.
+- {nome} contou
+- Sábado da semana 4
+- Aterro e República, 15h
+- O que você viveu e o que te contaram
+- {i}Sábado, onze e meia. Rafa bate na porta aberta, de café na mão, com dois recados.{/i}
+- O Guto e a Lia, que usam a nossa cozinha, vão fazer uma comida às três. Ele perguntou se você ajuda.
+- E deixaram um papel na portaria. É de um tal de Danilo, da copa do Aterro. Tão procurando quem ajude com uma página. Às três também.
+- Vai lá. Eu fico de olho nas panelas. De longe.
+- Boa. Eu ponho o papel do Danilo de volta no mural, alguém pega.
+- Tá certo. Sábado também serve pra isso.
+- descansou no sábado
+- Enquanto isso, na República
+- Guto, isso aí não é arroz. É cimento.
+- É arroz de personalidade! Passa a água.
+- Enquanto isso, no Aterro
+- Ficou ‘Enviar pedido’. Botão que promete vaga sem ter vaga é caô.
+- E eu nunca mais copio a mesma resposta dezoito vezes!
+- Saiu torta porque eu tava segurando a panela com a outra mão. Sobrou arroz, e tem um prato com o seu nome.
+- (áudio) A cozinha inteira rindo.
+- O Danilo passou aqui atrás do papel dele e me mandou essa. Cortou o amigo no meio, mas diz que a página ficou pronta.
+- (áudio) O Danilo rindo da própria foto.
+- {i}O celular vibra na cama. É o Rafa, com foto.{/i}
+- Abrir a foto.
+- Ver depois.
+- {i}A mensagem fica no Papo, com a foto do lado de fora.{/i}
+- {i}Domingo de manhã. Guto está na cozinha, com uma panela de molho desde ontem.{/i}
+- Você é do quarto do lado do Rafa, né? A Lia salvou o arroz ontem. Eu guardei um prato pra você, com o seu nome e tudo.
+- Que bom! Me conta como foi.
+- Eram pra ser três pessoas. Foram sete. Eu só convidei quatro, não sei explicar a conta.
+- Na próxima eu fico com as panelas.
+- Fechado! Na próxima eu fico só com o convite. Que é onde mora o perigo.
+- {i}À tarde, a chuva empurra você para o abrigo do Aterro. Um rapaz de prancheta acena. É o Danilo, o do papel.{/i}
+- Tu mora com o Rafa, né? Ele falou de tu. Ontem a página ficou pronta! Falta conferir com calma, e isso eu guardei pra semana que vem.
+- Quero. Me mostra como ficou.
+- Aí, ó: ‘Enviar pedido’. Do lado, ‘recebido ainda não é confirmado’. Semana que vem a gente tenta quebrar ela juntos.
+- Conta comigo na semana que vem.
+- Fechou! Leva água, que o Tomás esquece.
+- Não sei se vou conseguir.
+- Tranquilo. A gente confere do mesmo jeito, e a mesa continua ali.
+- Guardar
+- Guardar o celular
+- Agenda · sábado da semana 4
+- Os dois começam às 15h. Só dá para ir a um. O outro acontece sem você.
+- Ficar em casa e descansar
+- Marque um dos dois
+- Ir ao Aterro com o Danilo
+- Cozinhar com o Guto
+
+## game/story/rota_startup/st_telas.rpy
+
+- Rascunho interno
+- Pode responder o que quiser. Mas espia o total ali em cima.
+- E aí? Olha a lista e o total antes de me responder.
+- Abriu, mas ainda não apagou. Procura mais um pouco.
+- Vai lá. Dessa vez, guarda o total na cabeça antes de tocar em qualquer coisa.
+- O almoço entrou duas vezes. Tenta apagar um deles e me diz o que achou estranho.
+- GranaGo
+- Cancelar
+- Devolver
+- Devolver o celular
+- Papo
+
+## game/story/rota_startup/st_tunel.rpy
+
+- {i}Quinta-feira, 14h20. A equipe vai de ônibus até a Aceleradora Maré. Davi leva o celular da demo com as duas mãos, como quem carrega um bolo.{/i}
+- {i}No túnel, o sinal some. Você lança um café de R$ 5 e toca em Salvar. Quando a luz volta, aparece um café só.{/i}
+- "Boa tarde, eu sou o Vinícius." Ou "Boa tarde, meu nome é Vinícius"? Gente, qual dos dois?
+- O que sair primeiro.
+- Pô. O túnel.
+- Oxe. Ninguém vai lançar nada?
+- Eu tô com as mãos ocupadas.
+- {i}Lorena olha para você.{/i}
+- E aí, vai arriscar um café?
+- Eu também ia.
+- {i}Você vira o celular para baixo. Dá para ouvir o ônibus inteiro rangendo.{/i}
+- {i}A tarde volta de uma vez pelas janelas. O celular vibra na sua mão.{/i}
+- Um.
+- Veja bem...
+- Não estraga.
+- Posso voltar a ficar nervoso?
+- Agora pode.
+- GranaGo
+- Sem sinal
+- Salvar
+- Guardar
+- Café, cinco reais. É só tocar em Salvar.
+- Parou no meio. Foi assim que começou, né?
+- Parou no meio. É bem aqui que a Bia tocava de novo.
+- Esperar
+- E aí?
+- Mostrar para a Lorena
+- Lançamentos de hoje
+- Café
+- Confirmado agora.
+- Novo gasto
+- Quinta
+- Enviando… sem confirmação ainda.
+- Tentar de novo

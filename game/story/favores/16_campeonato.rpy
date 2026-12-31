@@ -98,7 +98,7 @@ label copa_encontro_combinar:
             copa_renato "Eu ponho o prazo e explico como o sorteio vai ficar registrado. Resultado, só depois que sortear. Spoiler eu não dou."
     menu (tipo="conversa"):
         "Trocar ‘Garantir vaga’ por ‘Enviar pedido’ e explicar a confirmação.":
-            copa_danilo "Ficou brabo! A gente vê o elenco, vê se o time tá disponível e só depois confirma. Agora o botão só promete o que a gente dá conta de fazer."
+            copa_danilo "Ficou brabo! A gente recebe o pedido, vê o elenco, confere se o time pode jogar naquele dia e aí confirma. Quem apertar ali não vai achar que já tá dentro."
         "Manter o botão e explicar só no rodapé.":
             $ favor_escolher("copa_aterro", "primeira_redacao", "promessa_no_botao")
             copa_danilo "Pô, eu li o botão primeiro. Prometer nele e desfazer lá embaixo no rodapé é caô! Quem prometeu fui eu do mesmo jeito."
@@ -113,6 +113,7 @@ label copa_encontro_combinar:
     copa_renato "Na próxima a gente tenta quebrar a tabela! Com dado inventado, claro. Os times agradecem."
     $ favor_entregar("copa_aterro", "copa_casos")
     $ favor_retornar("copa_aterro", "combinar")
+    $ rw_app_apresentar("combinar_copa", cel_rota(), cel_semana())
     "{i}O notebook guarda ‘Acordos da copa — rascunho’. O público ainda vê inscrições em preparação. A conferência fica para outro dia.{/i}"
     return True
 
@@ -187,7 +188,7 @@ label copa_encontro_conferir:
         elif _copa_acao == "sorteio":
             $ _copa_sorteou = copa_sorteio_teste()
             if not _copa_sorteou:
-                copa_danilo "Pra rodar esse exemplo tem que ter os cinco pedidos validados. Faltou um, a seleção fica pendente."
+                copa_danilo "Pra testar isso aqui a gente precisa validar os cinco pedidos. Se faltar um, ainda não dá pra escolher os times."
             $ _copa_aba = "Inscrições"
         elif _copa_acao == "ajuda":
             copa_danilo "Os que faltavam a gente já conferiu junto. Elenco incompleto não pega vaga, repetido tem que corrigir e o quinto espera. E apertar confirmar de novo não cria outra vaga, não."
@@ -220,7 +221,7 @@ label copa_encontro_conferir:
                 copa_danilo "Ainda tem pendência na prévia. Bora resolver junto? Se não der, a revisão final fica com a organização."
             else:
                 copa_tomas "Reserva conferida!"
-                copa_danilo "Regra conferida, caso conferido. Inscrição de verdade só depois dessa conversa aqui."
+                copa_danilo "Regra conferida e caso de teste conferido. Inscrição de verdade a gente só abre depois dessa conversa aqui."
                 copa_renato "E aviso conferido. Vou soltar a primeira tabela em nome da organização."
                 $ copa_publicar(1, "revisão conjunta")
     copa_renato "Abriu, eu mando o mesmo endereço em todo aviso! Foto cortada de tabela eu não quero ver nem pintada de ouro."
@@ -241,7 +242,13 @@ label copa_encontro_remarcar:
     $ cam25_foco(0.68, 0.38, 1.06, t=2.0)
     copa_danilo "Os quatro times toparam trocar de horário. Só falta saber se todo mundo viu esses dois."
     call convivencia_trocar_contato("copa_danilo")
-    if copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
+    if copa_estado()["revisao"] and len(copa_faltam()) == 4:
+        if copa_regua_erros(2):
+            copa_renato "Esses dois horários não cabem na reserva do Tomás. Primeiro a gente acerta a folha, depois eu ligo pros quatro."
+        else:
+            copa_renato "Mudou a ordem. Vou confirmar de novo com os quatro."
+        call convivencia_trocar_contato("copa_renato")
+    elif copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
         copa_renato "Três responderam. O Palmeiras nem tchum! Se eu publicar agora, a página fica sabendo antes deles."
         call convivencia_trocar_contato("copa_renato")
     else:
@@ -253,7 +260,7 @@ label copa_encontro_remarcar:
     $ copa_preparar_revisao()
     show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
     $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
-    if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]:
+    if copa_faltam() == ["D"] and not copa_estado()["esperando"]:
         copa_tomas "Tá, e o time que deixou a gente no vácuo? Quem é que fala com eles?"
         menu (tipo="conversa"):
             "O Renato, que cuida dos avisos":
@@ -267,8 +274,11 @@ label copa_encontro_remarcar:
     show copa_danilo b_escuta at planos_pessoa(1530, 1105, 0.66)
     $ cam25_foco(0.52, 0.40, 1.03, t=2.0)
     copa_danilo "E eu não chego nos cara do meu time falando que já tá decidido. Nem se for o horário que eu quero."
-    if copa_estado()["esperando"]:
-        copa_renato "Depois que você foi embora eu falei com o Palmeiras. A responsável leu os dois horários de volta pra mim. Agora dá pra registrar que recebeu."
+    if copa_estado()["esperando"] and not copa_regua_erros(2):
+        if len(copa_faltam()) == 4:
+            copa_renato "Pronto, falei com os quatro. Cada um leu os dois horários de volta pra mim. Agora dá pra registrar que receberam."
+        else:
+            copa_renato "Depois que você foi embora eu falei com o Palmeiras. A responsável leu os dois horários de volta pra mim. Agora dá pra registrar que recebeu."
         $ copa_confirmar_recebimento("D", "Renato")
     $ _copa_aba = "Avisos"
     while copa_estado()["publica"] < 2:
@@ -285,7 +295,9 @@ label copa_encontro_remarcar:
             call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])
         elif _copa_acao == "formato":
             $ copa_alterar("formato", _copa_valor)
-            if _copa_valor == "comparacao_curta":
+            if _copa_valor == "comparacao_curta" and copa_segunda_rodada()[0] == 990:
+                copa_renato "‘Mudou de duas para quatro e meia’ na primeira linha, e o motivo embaixo. Assim eu leio pelo telefone sem procurar legenda."
+            elif _copa_valor == "comparacao_curta":
                 copa_renato "‘Mudou de duas para quatro’ na primeira linha, e o motivo embaixo. Assim eu leio pelo telefone sem procurar legenda."
             else:
                 copa_danilo "Contar o motivo ajuda, sim. Só deixa o resumo dos horários aparecendo, pra ninguém ter que abrir outra tela."
@@ -304,7 +316,10 @@ label copa_encontro_remarcar:
                 show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
                 with g2_entra
                 $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
-                copa_renato "Falei com a responsável! Ela leu os dois horários de volta pra mim. Agora, sim, dá pra marcar que recebeu."
+                if len(copa_faltam()) == 4:
+                    copa_renato "Falei com os quatro! Cada um leu os dois horários de volta pra mim. Agora, sim, dá pra marcar que receberam."
+                else:
+                    copa_renato "Falei com a responsável! Ela leu os dois horários de volta pra mim. Agora, sim, dá pra marcar que recebeu."
                 $ copa_confirmar_recebimento("D", "Renato")
             else:
                 copa_renato "Esse aí já tá registrado. Não vou contar a mesma conversa duas vezes, senão vira lenda."
@@ -391,7 +406,7 @@ label copa_encontro_retorno:
             copa_tomas "Boa! Minha impressora já tava pedindo arrego."
     copa_danilo "A consulta fica aberta. Perguntaram por que o horário mudou, a resposta tá lá. E fica na paz, que ninguém vai te arrumar outro serviço."
     "{i}Você diz que quer levar essa ideia de conferir antes de prometer.{/i}"
-    copa_danilo "Então pega a visão: antes de prometer, vê quem vai contar com isso."
+    copa_danilo "Pô, eu penso logo no cara que sai de casa pra jogar porque eu falei que tinha vaga. Aí ele chega aqui e não tem? Tá maluco!" id copa_encontro_retorno_569ea772
     $ favor_retornar("copa_aterro", "retorno")
     $ favor_concluir("copa_aterro", "revisao_com_apoio" if copa_estado()["ajudas"] else "revisao_conjunta")
     return True
@@ -428,10 +443,10 @@ label copa_visita_publica(resultado_anterior=None):
         call convivencia_trocar_contato("copa_tomas")
     elif "conferir" not in _copa_registro["etapas"] and im_semana_atual > 5:
         if "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual):
-            copa_danilo "O combinado que tu ajudou a escrever tá valendo, hein? Só que, pra abrir, quem conferiu foi a gente, nós três. O seu rascunho não entrou como teste seu."
+            copa_danilo "O combinado que tu ajudou a escrever tá valendo, hein? Só que, antes de abrir as inscrições, quem testou foi a gente, nós três. No teu nome ficou o rascunho, e o teste ficou no nosso."
             call convivencia_trocar_contato("copa_danilo")
         else:
-            call copa_outra_voz(_("O combinado que você ajudou a escrever tá valendo. Só que, pra abrir, quem conferiu foi a gente, nós três. O seu rascunho não entrou como teste seu.")) from _copa_voz_combinado
+            call copa_outra_voz(_("O combinado que você ajudou a escrever tá valendo. Só que, antes de abrir as inscrições, quem testou foi a gente, nós três. O rascunho ficou no seu nome, e o teste, no nosso.")) from _copa_voz_combinado
     elif "remarcar" not in _copa_registro["etapas"] and im_semana_atual > 6:
         if "copa_renato" in favor_presentes("copa_mesa", im_semana_atual):
             copa_renato "A remarcação já saiu. A gente falou com cada time e soltou um aviso novo, com o histórico junto. Depois da sua revisão, essa atualização ficou com a gente."
@@ -441,9 +456,9 @@ label copa_visita_publica(resultado_anterior=None):
         $ copa_relato_publico()
     elif "retorno" not in _copa_registro["etapas"]:
         if "copa_danilo" in favor_presentes("copa_mesa", im_semana_atual):
-            copa_danilo "O que tu já revisou tá guardado. O próximo encontro tem o prazo dele e gasta o tempo dele. Só passar aqui pra dar uma olhada não conta."
+            copa_danilo "O que tu já revisou tá guardado. Pra continuar, a gente tem que separar um tempo e marcar dentro do prazo, lembra? Só passar aqui pra dar uma olhada não conta."
         else:
-            call copa_outra_voz(_("O que você já revisou tá guardado. O próximo encontro tem o prazo dele e gasta o tempo dele. Só passar aqui pra dar uma olhada não conta.")) from _copa_voz_revisado
+            call copa_outra_voz(_("O que você já revisou tá guardado. Pra continuar, a gente tem que separar um tempo e marcar dentro do prazo. Só passar aqui pra dar uma olhada não conta.")) from _copa_voz_revisado
     elif im_semana_atual >= 8:
         if "copa_renato" in favor_presentes("copa_mesa", im_semana_atual):
             copa_renato "As três rodadas já foram. Agora é só guardar os avisos. O histórico fica aberto pra quem quiser matar a saudade."

@@ -132,7 +132,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
         $ favor_concluir("foto_joice", "passeio_e_destino_confirmado")
     elif etapa == "retorno":
         if favor_historia_valor("foto_joice", "versao") == "descartada":
-            joice "Deixei a moldura vazia por enquanto. Gostei mais do passeio que das fotos, e o passeio a gente fez."
+            joice "Por enquanto eu deixei a moldura vazia. Das fotos eu não gostei muito, não. Mas do passeio eu gostei, viu? Esse valeu!"
         else:
             $ cam25_foco(0.62, 0.36, z=1.12, t=2.2)
             if foto_joice_tirada:

@@ -106,6 +106,11 @@ testsuite st_fluxo_duplicado:
 
     testcase cena_bancada_ate_o_valor:
         run Jump("st_13_arquitetura")
+        advance until screen "teste_animado_tela"
+        click id "ta_palpite_2"
+        click id "ta_movimento"
+        click id "ta_pular"
+        click id "ta_seguir"
         advance until screen "st_fluxo_notebook"
         click id "st_fluxo_corte_volta"
         click id "st_fluxo_seguir"
@@ -123,6 +128,11 @@ testsuite st_fluxo_duplicado:
 
     testcase cena_sair_cai_no_menu:
         run Jump("st_13_arquitetura")
+        advance until screen "teste_animado_tela"
+        click id "ta_palpite_2"
+        click id "ta_movimento"
+        click id "ta_pular"
+        click id "ta_seguir"
         advance until screen "st_fluxo_notebook"
         click id "st_fluxo_sair"
         advance until screen "choice"

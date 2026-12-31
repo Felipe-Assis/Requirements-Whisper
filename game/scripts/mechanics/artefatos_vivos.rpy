@@ -1,10 +1,12 @@
 # O notebook continua dono dos estilos, foco e retorno das consultas.
 screen av_documento_conteudo(documento, tam, papel=False):
+    # papel=True é a folha aberta dentro do notebook, que tem letra própria.
+    $ fonte = gui.notebook_font if papel else gui.interface_text_font
     $ titulo = __(documento["titulo"])
     $ titulo_curto = titulo.partition(" · ")[2] or titulo
-    use produto_assinatura(documento["rota"], titulo_curto, tam)
-    text (__(documento["origem"]) + " · " + __(documento["estado"])) style ("nb_documento_meta" if papel else "nb_dica") size tam
-    text documento["corpo"] style ("nb_documento_texto" if papel else "nb_texto") size tam id "av_documento_corpo"
+    use produto_assinatura(documento["rota"], titulo_curto, tam, fonte)
+    text (__(documento["origem"]) + " · " + __(documento["estado"])) style ("nb_documento_meta" if papel else "nb_dica") font fonte size tam
+    text documento["corpo"] style ("nb_documento_texto" if papel else "nb_texto") font fonte size tam id "av_documento_corpo"
     for titulo, conteudo in documento["linhas"]:
         frame:
             style "nb_documento"
@@ -12,9 +14,9 @@ screen av_documento_conteudo(documento, tam, papel=False):
             padding (22, 16)
             vbox:
                 spacing 8
-                text titulo style "nb_documento_titulo" size (tam + 2)
-                text conteudo style "nb_documento_texto" size tam
-    text documento["limite"] style ("nb_documento_meta" if papel else "nb_dica") size tam
+                text titulo style "nb_documento_titulo" font fonte size (tam + 2)
+                text conteudo style "nb_documento_texto" font fonte size tam
+    text documento["limite"] style ("nb_documento_meta" if papel else "nb_dica") font fonte size tam
 
 screen av_documento_tela(documento):
     modal True

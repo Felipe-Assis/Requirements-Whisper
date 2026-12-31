@@ -28,17 +28,17 @@ screen notebook_moldura(titulo, cor="#1f4a52", sub="", fundo="#fbfaf6", voltar=N
                     padding (4, 4)
                     yalign 0.5
                     add Transform(icone, xysize=(42, 42), fit="contain")
-            text titulo font gui.interface_text_font size (tam_barra + 6) bold True color "#ffffff" yalign 0.5 id "notebook_barra" substitute False
+            text titulo font gui.notebook_font size (tam_barra + 6) bold True color "#ffffff" yalign 0.5 id "notebook_barra" substitute False
             if sub:
                 # Duas linhas no máximo: o nome de uma empresa pode não caber em uma.
-                text sub font gui.interface_text_font size min(tam_barra, 24) line_leading 0 line_spacing 0 xmaximum 720 color "#ffffff" yalign 0.5 id "notebook_progresso" substitute False
+                text sub font gui.notebook_font size min(tam_barra, 24) line_leading 0 line_spacing 0 xmaximum 720 color "#ffffff" yalign 0.5 id "notebook_progresso" substitute False
         hbox:
             xalign 1.0
             xoffset -14
             ysize 64
             spacing 20
             text __("semana {n}, {hora}").format(n=agenda_semana_visivel(), hora="%02d:%02d" % (game_hour, game_minute)):
-                font gui.interface_text_font
+                font gui.notebook_font
                 size tam_barra
                 color "#ffffff"
                 yalign 0.5
@@ -49,7 +49,7 @@ screen notebook_moldura(titulo, cor="#1f4a52", sub="", fundo="#fbfaf6", voltar=N
                 background Solid("#ffffff2e")
                 hover_background Solid("#ffffff")
                 padding (18, 8)
-                text_font gui.interface_text_font
+                text_font gui.notebook_font
                 text_size tam_barra
                 text_color "#ffffff"
                 text_hover_color "#10181c"

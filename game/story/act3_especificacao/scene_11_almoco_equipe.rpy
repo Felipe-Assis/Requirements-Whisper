@@ -142,7 +142,7 @@ label scene_11_almoco_equipe:
                         developer_ai "Tá surgindo muita coisa nova! Se quiser ler, eu separo uns artigos legais." id scene_11_almoco_equipe_6acf7ffd
                     # Interrupção de developer_project
                     show developer_project serious at refeitorio_fundo behind developer_test, developer_ai
-                    developer_project "Mas valida os dados antes. Se entra informação ruim, a IA responde ruim." id scene_11_almoco_equipe_0ec69cc2
+                    developer_project "Só valida os dados antes. Se entrar coisa errada, como é que você vai confiar na previsão da IA?" id scene_11_almoco_equipe_0ec69cc2
                     hide developer_project
                 "Prefiro só ouvir e aproveitar o clima descontraído.":
                     show developer_ai thinking at refeitorio_meio
@@ -204,7 +204,7 @@ label scene_11_almoco_equipe:
                 "Comento sobre bugs que já presenciei em outros projetos.":
                     if get_friendship_point("developer_quality") >= 4:
                         show developer_quality positive at refeitorio_perto
-                        developer_quality "Caso que a pessoa viveu é o melhor de todos! Se topar, depois você conta pro time inteiro?" id scene_11_almoco_equipe_5d1cb5d4
+                        developer_quality "Ah, mas esse você tem que contar! É bem diferente ouvir de quem tava lá. Você topa contar pro resto do time depois?" id scene_11_almoco_equipe_5d1cb5d4
                     else:
                         show developer_quality thinking at refeitorio_perto
                         developer_quality "Quem aqui nunca passou um perrengue desses? Eu mesma aprendi muito assim." id scene_11_almoco_equipe_7d198a04

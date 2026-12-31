@@ -32,16 +32,16 @@ label joice_projeto_startup:
     "{i}Na quinta, chega um recado de [NOME_ST_QUALIDADE]: faltou gente para a sessão de amanhã. Ela pergunta se você conhece alguém que nunca abriu o GranaGo.{/i}"
     $ conversa_entregar("st_qualidade", "chega:st_s6_sessao", "st_qualidade", __("Oi! Faltou gente pra sessão de amanhã. Vc conhece alguém que nunca abriu o GranaGo?"), lida=True)
     "{i}Você repassa o recado a [NOME_JOICE]. A resposta chega logo depois.{/i}"
-    $ papo_responder("joice", "joice_st_s6:eu", _("Você já abriu o GranaGo? Faltou gente pra um teste amanhã de manhã, com o app"))
-    joice "(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?"
+    $ papo_responder("joice", "joice_st_s6:eu", _("vc já abriu o GranaGo? Faltou gente pra um teste com o app amanhã de manhã"))
+    joice "(mensagem) eu nunca abri! E só anoto gasto quando já me arrependi dele kkk sirvo?"
     $ papo_guardar("joice", "joice_st_s6")
     menu (tipo="conversa"):
         "Combinar com ela na sexta de manhã":
-            $ papo_responder("joice", "joice_st_s6:eu2", _("Serve muito! Sexta, dez da manhã, no coworking"))
+            $ papo_responder("joice", "joice_st_s6:eu2", _("serve muito! Sexta, dez da manhã, no coworking"))
             $ papo_responder("st_qualidade", "st_s6_sessao:eu", _("Achei! A Joice vai, sexta às dez"))
         "Agradecer e deixar para outra vez":
-            $ papo_responder("joice", "joice_st_s6:eu2", _("Valeu! Fica pra outra vez"))
-            joice "(mensagem) Tranquilo. Continuo anotando no canto do caderno, onde ninguém soma."
+            $ papo_responder("joice", "joice_st_s6:eu2", _("valeu! Fica pra outra vez"))
+            joice "(mensagem) tranquilo, vou continuar anotando no cantinho do caderno, que lá ninguém soma"
             $ papo_guardar("joice", "joice_st_s6:2")
             return
 
@@ -239,15 +239,15 @@ label joice_projeto_saude:
 label joice_projeto_corporativo:
     if not joice_projeto_pode("corporativo"):
         return
-    joice "(mensagem) Vim comprar botão no Centro e tô no café do térreo da torre onde vc trabalha. Ainda dá tempo de um café?"
+    joice "(mensagem) vim comprar botão no Centro e tô no café do térreo da torre onde vc trabalha. Ainda dá tempo de um café?"
     $ papo_guardar("joice", "chega:joice_botao")
     menu (tipo="conversa"):
         "Descer para um café":
-            $ papo_responder("joice", "joice_botao:eu", _("Dá sim! Tô descendo"))
+            $ papo_responder("joice", "joice_botao:eu", _("dá sim! Tô descendo"))
             "{i}Você arruma a mochila e desce até o térreo.{/i}"
         "Deixar para outro dia":
-            $ papo_responder("joice", "joice_botao:eu", _("Hoje não dá. Outro dia?"))
-            joice "(mensagem) Tranquilo, vou esperar o ônibus por aqui mesmo"
+            $ papo_responder("joice", "joice_botao:eu", _("hj não dá. Outro dia?"))
+            joice "(mensagem) tranquilo, vou esperar o ônibus por aqui msm"
             $ papo_guardar("joice", "joice_botao:2")
             return
 

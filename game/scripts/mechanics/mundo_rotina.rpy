@@ -52,7 +52,7 @@ label campus_grupo:
             else:
                 "{i}Vocês conferem na folha a primeira aplicação registrada.{/i}"
     elif not campus_retorno:
-        $ renpy.say(campus_quem, _("O estágio traz exemplos bons, mas também precisamos dar espaço às aulas e ao descanso. O que você conseguiu aprender esta semana?"))
+        $ renpy.say(campus_quem, _("No estágio aparece cada exemplo bom, né? E tá dando tempo de ir à aula e descansar também? Me conta uma coisa que você aprendeu essa semana."))
         "{i}Você conta um problema sem expor ninguém. Quer entender como a teoria ajuda a explicar o que viu.{/i}"
     elif not interior_retornos_disponiveis(campus_cid, campus=True):
         # Só companhia: o mapa já avisou. As duas opções cabem nos 45 min pagos
@@ -64,7 +64,7 @@ label campus_grupo:
                 $ renpy.say(campus_quem, _("Essa frase aqui eu vou roubar para a minha apresentação. Com crédito, prometo."))
             "Pôr a conversa em dia · nos mesmos 45 min":
                 "{i}Os cadernos ficam de lado. Vocês comparam a semana de cada um e descobrem que os dois almoçaram em pé pelo menos uma vez.{/i}"
-                $ renpy.say(campus_quem, _("Ninguém avisa que estudar e trabalhar ao mesmo tempo é basicamente um esporte."))
+                $ renpy.say(campus_quem, _("Eu não sabia que ia ter que correr tanto pra dar conta das aulas e do trabalho. Até pra almoçar a gente fica de pé."))
     call interior_retomo_campus from _campus_retomo_anotacao
     $ campus_final = "retorno_positive" if im_semana_atual >= 3 else "positive"
     if renpy.has_image(campus_cid + " " + campus_final, exact=True):
