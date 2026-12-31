@@ -358,8 +358,9 @@ testsuite hud_faixa_colisoes:
         run Show("autosave_feedback")
         pause 0.5
         assert eval bool(renpy.get_screen("say")) == fala
-        screenshot rw_insp.cap("hud_salvo_conquista_%s_%s" % ("mapa" if no_mapa else "cena", "fala" if fala else "livre"), maior)
+        # Antes da captura: gravar a imagem pode passar dos 1,8 s do aviso.
         assert eval rw_caixas_separadas()
+        screenshot rw_insp.cap("hud_salvo_conquista_%s_%s" % ("mapa" if no_mapa else "cena", "fala" if fala else "livre"), maior)
         run Hide("say")
         run Hide("autosave_feedback")
 
