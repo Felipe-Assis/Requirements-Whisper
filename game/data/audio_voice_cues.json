@@ -438,7 +438,7 @@
     "text": "Combinado. O autosave, as escalas e os testes ficam. A integração eu anotei pra gente estudar, mas data eu ainda não tenho, doutora.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o acordo de preservar autosave e escalas e investigar a integração sem data prometida.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:193"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:194"
   },
   {
     "character": "developer_coding",
@@ -972,7 +972,7 @@
     "text": "E eu já sei o que vou continuar fazendo na mão enquanto isso. Obrigada pela franqueza.",
     "reaction": "suspiro",
     "reason": "Aceita a franqueza sabendo do trabalho manual que resta.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:217",
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:218",
     "curation": "e7-20261114"
   },
   {

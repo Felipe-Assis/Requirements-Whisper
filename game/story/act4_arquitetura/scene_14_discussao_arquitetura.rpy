@@ -119,6 +119,7 @@ label scene_14_discussao_arquitetura:
     hide developer_coding
     hide developer_test
     hide developer_ai
+    call sa_equipe_apaga from _s14_apaga
 
     scene bg escritorio_interior_tarde_ocupado
     $ quadro_cena_mostrar("s14", "escolha")
