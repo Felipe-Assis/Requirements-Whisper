@@ -159,6 +159,14 @@ init 1 python:
                 # Com o movimento desligado, a luz não atravessa a sala: todos saem no mesmo instante.
                 self.varre = 1701.0 if rede_parado() else -60.0
 
+        def para(self):
+            """Sala cumprida: nada mais sai nem muda de lugar no cadastro. Só a luz que já varria a sala termina."""
+            self.tiros = []
+            for t in self.invasores if self.varre is not None else []:
+                if t.q:
+                    rede_muda_ficha(t.ficha, "voltou", t.q)
+                    t.q = 0
+
         # ---------------- um instante ----------------
 
         def passo(self, dt, dx=0, dy=0, luz=False, alvo=None):
@@ -185,7 +193,9 @@ init 1 python:
             for b in self.batidas:
                 b[2] -= dt
             self.batidas = [b for b in self.batidas if b[2] > 0]
-            self._luz(dt, luz, alvo)
+            if not s["trans"]:
+                self._luz(dt, luz, alvo)
+            self.fichas = [f for f in self.fichas if not _rede_anda(f, f.d, 420, dt)]
             for p in self.faiscas:
                 p.x += p.vx * dt
                 p.y += p.vy * dt
@@ -202,23 +212,28 @@ init 1 python:
                     rede_marco()
                 return
             if s["trans"]:
+                # A última fala fica pelo tempo de leitura, com o jogo parado por baixo.
                 self.fecha_em = (rede_tempo_de_ler() if self.fecha_em is None else self.fecha_em) - dt
+                if s["sala"] == 2:
+                    self._varre(dt)
+                    self._passeia(dt)
                 if self.fecha_em <= 0:
                     self.fecha_em = None
                     rede_fecha_sala()
-                    return
-            else:
-                for k, x, y in rede_camadas_da_sala():
-                    if not rede_ligada(k) and self._perto(k, x, y, 78, .45, dt):
-                        if rede_falta(k):
-                            rw_audio_ui("ui_tab")
-                            self.etiqueta_em(x, y, REDE_FALTA[rede_falta(k)][1], "texto", 2.6)
-                        else:
-                            rede_acende(k)
-                        break
-            if s["cartao"]:
+                return
+            for k, x, y in rede_camadas_da_sala():
+                if not rede_ligada(k) and self._perto(k, x, y, 78, .45, dt):
+                    if rede_falta(k):
+                        rw_audio_ui("ui_tab")
+                        self.etiqueta_em(x, y, REDE_FALTA[rede_falta(k)][1], "texto", 2.6)
+                    else:
+                        rede_acende(k)
+                    break
+            if s["cartao"] or s["trans"]:
                 return
             (self._sala1, self._sala2, self._sala3)[s["sala"] - 1](dt)
+            if s["trans"]:
+                return
             for t in self.invasores:
                 if not v.tonto and not t.fora and t.s != "foge" and _rede_dist(v, t) < 40:
                     v.tonto = .9
@@ -276,7 +291,6 @@ init 1 python:
                     t.q, t.s, t.f = 0, "foge", 1.8
                     rede_toca("traca")
             self.tiros = [b for b in self.tiros if b.d > 0]
-            self.fichas = [f for f in self.fichas if not _rede_anda(f, f.d, 420, dt)]
 
         def _sai(self, t, dt):
             if not _rede_anda(t, REDE_FORA, 230, dt):
@@ -313,7 +327,7 @@ init 1 python:
         def _sala1(self, dt):
             s, v = rede, self.v
             self.prox -= dt
-            if not self.fila and self.prox <= 0 and self.res is None and not s["trans"]:
+            if not self.fila and self.prox <= 0 and self.res is None:
                 self.res = []
                 self.fila = [[i * .95, t] for i, t in enumerate(REDE_ONDA + ("gente",))]
             for f in self.fila:
@@ -407,8 +421,8 @@ init 1 python:
 
         # ---------------- sala 2: por dentro ----------------
 
-        def _sala2(self, dt):
-            s = rede
+        def _varre(self, dt):
+            """A luz de Encerrar sessões atravessa a sala, e quem ela alcança sai."""
             if self.varre is not None:
                 self.varre += 1500 * dt
                 for o in self.invasores + self.gente:
@@ -426,6 +440,15 @@ init 1 python:
             for t in self.invasores:
                 if t.fora:
                     t.x += 700 * dt
+
+        def _passeia(self, dt):
+            for p in self.gente:
+                if not p.fora and _rede_anda(p, p.d, 110, dt):
+                    p.d = (160 + _rede_random.random() * 700, 90 + _rede_random.random() * 380)
+
+        def _sala2(self, dt):
+            s = rede
+            self._varre(dt)
             if s["sessao"] and self.varre is None and not s["viu"].get("papeisF") and not self.invasores:
                 self.volta -= dt
                 if self.volta <= 0:
@@ -468,9 +491,7 @@ init 1 python:
                         t.s = "vai"
                         self.etiqueta(t, _("voltou: sessão aberta"), "traca")
             self.invasores = [t for t in self.invasores if not t.fim]
-            for p in self.gente:
-                if not p.fora and _rede_anda(p, p.d, 110, dt):
-                    p.d = (160 + _rede_random.random() * 700, 90 + _rede_random.random() * 380)
+            self._passeia(dt)
 
         # ---------------- sala 3: o rastro ----------------
 

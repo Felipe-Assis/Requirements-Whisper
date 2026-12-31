@@ -477,9 +477,13 @@ init python:
                 rw_audio_ui("fb_confirmacao")
                 rede_marco()
         if todos and not s["trans"]:
-            # A sala fecha depois da última fala: em tempo real, passado o tempo de ler (RedeMundo.passo);
+            # A sala fecha depois da última fala: em tempo real, passado o tempo de ler, com a arena parada
+            # (RedeMundo.passo);
             # no passo a passo, em Continuar.
             s["trans"] = True
+            w = _rede_mundo_vivo()
+            if w:
+                w.para()
             rede_marco()
 
     def rede_tempo_de_ler():

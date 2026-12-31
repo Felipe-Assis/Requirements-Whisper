@@ -364,9 +364,54 @@ init 902 python:
         rede_responde(("ligar", "email"))
         confere("com App de código", "Grupo 4: 1 levou 20 fichas")
 
+    def rw_rede_placar():
+        """Total, cadastro, última linha dele e fala: o que não pode mudar com a sala cumprida."""
+        return (rede["saiu"], rede["luz"], [dict(c) for c in rede["cad"]], rede["log"], list(rede["dito"]))
+
+    def rw_rede_prova_fecha(ordem, seta):
+        """A sala 2 em tempo real, do último critério até a faixa."""
+        rede_comeca("tempo")
+        rede["sala"] = 2
+        rede_entra_sala()
+        dt, w = 1 / 30.0, RedeMundo.pega()
+        w.v.x, w.v.y = 1500, 60
+        if ordem == "papeis":
+            rw_rede_liga("troca")
+            rw_rede_liga("sessao")
+            espera = lambda: rede["viu"].get("pc")
+        else:
+            rw_rede_liga("troca")
+            rw_rede_liga("papeis")
+            # Alguém com a própria ficha na mão quando a última camada liga.
+            espera = lambda: rede["viu"].get("papeisF") and any(t.q for t in w.invasores)
+        for _i in range(1200):
+            if espera():
+                break
+            w.passo(dt)
+        assert espera() and not rede["trans"], rede_agora()
+        rw_rede_liga(ordem)
+        for _i in range(1200):
+            if rede["trans"]:
+                break
+            w.passo(dt)
+        antes, tempo, quadros = rw_rede_placar(), rede_tempo_de_ler(), 0
+        assert rede["trans"]
+        while rede["trans"] and not rede["cartao"] and quadros < 300:
+            if seta == "atirando" and w.invasores:
+                # Em cima de quem ficou na sala: nem a luz nem o esbarrão contam mais.
+                w.v.x, w.v.y = w.invasores[0].x - 30, w.invasores[0].y
+            w.passo(dt, luz=seta == "atirando")
+            quadros += 1
+            agora = rw_rede_placar()
+            assert agora == antes, ("%s, %.2f s depois" % (ordem, quadros * dt), [(a, b) for a, b in zip(antes, agora) if a != b])
+        assert rede["cartao"] == ["sala", 2], rede["cartao"]
+        assert abs(quadros * dt - tempo) < .1, (quadros * dt, tempo)
+        # A luz que já varria a sala termina: ninguém de fora fica à vista.
+        assert ordem == "papeis" or not w.invasores, len(w.invasores)
+
     def rw_rede_prova_leitura(modo):
         rede_comeca(modo)
-        lidas, falas, saiu = [], {}, None
+        lidas, falas, placar = [], {}, {}
         for _i in range(40000):
             if rede["fase"] == "fim":
                 break
@@ -376,8 +421,10 @@ init 902 python:
                 continue
             if rede["trans"] and rede["sala"] not in falas:
                 falas[rede["sala"]] = [rede["dito"][1], 0]
+                placar[rede["sala"]] = rw_rede_placar()
             if rede["trans"] and not rede["fim"]:
                 falas[rede["sala"]][1] += 1
+                assert rw_rede_placar() == placar[rede["sala"]], (rede["sala"], falas, rw_rede_placar())
             if modo == "passo":
                 rede_responde(rw_rede_passo())
             else:
@@ -1365,6 +1412,13 @@ testsuite rede:
                 c = REDE_CAMADAS[k]
                 assert pedaco in c["lc"] and pedaco in c["l"], k
             assert "desbloqueia a chave" in REDE_CAMADAS["rosto"]["fc"]
+
+    testcase sala_cumprida_para_o_jogo_ate_a_faixa:
+        parameter ordem = ["papeis", "sessao"]
+        parameter movimento = [True, False]
+        parameter seta = ["parada", "atirando"]
+        $ persistent.vida_movimento = movimento
+        $ rw_rede_prova_fecha(ordem, seta)
 
     testcase parado_tambem_no_tempo_real:
         $ persistent.vida_movimento = False
