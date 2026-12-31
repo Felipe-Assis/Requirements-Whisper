@@ -47,11 +47,18 @@ Percorri por programa todos os favores, em todas as ordens possíveis de etapas,
 - `foto_joice`: "Um canto para a lembrança", semanas 5 a 8.
 - `pagina_joice`: o cartão mandava para uma etapa que não abria mais, nas semanas 7 e 8.
 
+A segunda revisão achou dois casos que essa busca não via. Ela agora confere também o cartão desenhado e repete tudo numa noite de quinta. Antes do conserto falhava nos 20 favores.
+
+- **Cartão de favor concluído:** a próxima etapa aparece mesmo depois da conclusão. Se falta o retorno ou há algo a devolver, a linha diz "Agora:". Se só sobrou a visita extra, diz "Se der vontade:".
+- **Noite:** a etapa sai das regras do tempo livre principal, e a noite só explica por que não dá para ir. Etapa feita não volta.
+
+`chat_amigo` usa o ID de `amigo_selecionado` se `chat_cid` faltar na retomada. Não testei com save antigo, como combinado.
+
 ### Sinais (1F)
 
 `chat_sinal(cid)` serve ao teste da 1F. Para Emily, Tainá e Davi, com a resposta da apresentação entregue, devolve o desenho com 56 por 56. O teste precisa entregar a mensagem na conversa antes de chamar.
 
-**A 1F precisa aplicar um patch junto com esta entrega.** Na main de hoje, `evo_emotes::retratos` ainda usa as funções da conversa antiga e falha com a nova. O patch está em `evolucao/provas/2a/evo_emotes-1f.patch`, tem três pontos e só muda o teste. Não editei o arquivo, que é da 1F.
+**Já aplicado em `2be0ae3b`.** Antes disso, `evo_emotes::retratos` ainda usava as funções da conversa antiga e falhava com a nova. O patch tinha três pontos e só mudava o teste.
 
 ### Testes em Python
 
@@ -94,7 +101,6 @@ Semana sem resposta na história mostra só "Fim da semana N" e os botões.
 | `logic/inventory.rpy:59-66` e `hud_faixa.rpy:258-263` | Último objeto e "Kit preparado" num só aviso e som | 1D ou 2B |
 | `logic/audio_local.rpy:662-666` | Som de abrir e guardar o celular | 1E |
 | `scripts/mechanics/tutorial_guiado.rpy` | O tutorial ainda fala da lista de contatos | 1C |
-| `tests/evo_emotes.rpy`, caso `retratos` | Aplicar `evolucao/provas/2a/evo_emotes-1f.patch` | 1F |
 | `conversa_entregar` | Usar as chaves de `CEL_GRUPOS` nos grupos | 2C |
 | Ligações na história | `rw_ligacao_registrar(...)` alimenta Recentes | 3E |
 | Lugares onde não se fotografa | `rw_nota_guardar(titulo, corpo)` no botão "Escrever em Notas" | 2B, 2D |
@@ -125,10 +131,11 @@ Numa cópia limpa, pela fila, com até 20 minutos por suíte.
 - Com a main até `efafcc08`: `celular_feedback` 9, `mapa_presenca` 19, `dispositivos_capturas` 27, `mundo_rotina` 26 e `teste_animado` 16.
 - No código final, com a versão para navegador junta: lint limpo, `autosave_marcos` 4, `evo_retomada` 13 e `evo_telas` 8, duas vezes. Numa rodada anterior, `evo_telas::segunda_palavra_pelo_teclado` estourou os 5 segundos de espera uma vez; nas três seguintes passou.
 - Em rodada anterior a essas junções, também `namoro` 33 e `evo_lugar_titulo` 17.
+- Depois dos consertos nos favores, a partir de `2be0ae3b`: lint limpo, `evo_celular` 112, `favores` 7, `mapa_convites` 13, `agenda_semanal` 61, `intermissoes` 47 e `chat_contextual` 9.
 - Não roda: `temas_restantes_save` pede um save da versão `80b1ce68`, que não existe aqui.
 - Não rodei o autopiloto pelas rotas inteiras; o encaixe dele foi conferido pelo teste em Python.
 
-**Em aberto:** em duas rodadas de `evo_celular`, alguns casos seguidos pararam porque o clique do teste não fez efeito: quatro de `fim_da_semana` numa, e `arrumar_com_mouse` e `papel_de_parede_e_save` na outra. Os mesmos casos passaram nas outras rodadas, e o caso só de teclado entre os dois últimos passou. Não achei a causa. Suspeito da janela do teste perder o mouse com a máquina em uso, mas não confirmei.
+**Em aberto:** em duas rodadas de `evo_celular`, alguns casos seguidos pararam porque o clique do teste não fez efeito: quatro de `fim_da_semana` numa, e `arrumar_com_mouse` e `papel_de_parede_e_save` na outra. Os mesmos casos passaram nas outras rodadas, e o caso só de teclado entre os dois últimos passou. Não achei a causa. Suspeito da janela do teste perder o mouse com a máquina em uso, mas não confirmei. Quando um caso falha, o log agora mostra os últimos seis cliques, com alvo, posição e foco. Na rodada completa dos consertos nenhum clique falhou.
 
 `evo_conversas` e o teste da luz usavam o mesmo nome, `evo_grupo`, e o primeiro falhava ao salvar. Dei outro nome no teste da conversa.
 

@@ -125,7 +125,7 @@ init 7 python:
         motivo = _favor_nao_da(a, info, semana)
         return {
             "aberta": info["semana_min"] <= semana, "ate": info["semana_max"],
-            "etapa": __(info["titulo"]), "poi": info["poi"], "lugar": im_lugar_do_poi(info["poi"]) or FAVORES_SALAS[info["poi"]]["lugar"],
+            "id": a["etapa"], "etapa": __(info["titulo"]), "poi": info["poi"], "lugar": im_lugar_do_poi(info["poi"]) or FAVORES_SALAS[info["poi"]]["lugar"],
             "sala": sala[:1].upper() + sala[1:], "gente": gente,
             "quando": __("Com {nomes}, {prazo}").format(nomes=nomes, prazo=prazo) if nomes else prazo[:1].upper() + prazo[1:],
             "custo": custo, "motivo": motivo,
@@ -140,10 +140,12 @@ init 7 python:
                 if r.get("favor") == favor_id and r["estado"] == "emprestado" and i in FAVORES_HISTORIAS_ITENS]
 
 
-screen favor_proximo_passo(favor_id, tamanho, pequeno):
+screen favor_proximo_passo(favor_id, concluido, tamanho, pequeno):
     # No alto do cartão: o que falta, onde, com quem e até quando.
     $ onde = favor_aonde(favor_id)
     $ devolver = favor_a_devolver(favor_id)
+    # Depois de concluído e sem nada a devolver, a continuação é só um convite.
+    $ convite = concluido and not devolver and onde and onde["id"] == "continuidade"
     if onde or devolver:
         frame:
             style "empty"
@@ -153,7 +155,7 @@ screen favor_proximo_passo(favor_id, tamanho, pequeno):
             vbox:
                 spacing 10
                 if onde:
-                    text (_("Agora: ") + onde["etapa"]) style "nb_documento_texto" size tamanho bold True id ("favor_agora_" + favor_id) substitute False
+                    text ((__("Se der vontade: ") if convite else __("Agora: ")) + onde["etapa"]) style "nb_documento_texto" size tamanho bold True id ("favor_agora_" + favor_id) substitute False
                     hbox:
                         spacing 18
                         for cid in onde["gente"][:3]:
@@ -197,8 +199,7 @@ screen favores_lista():
                     xsize 1140
                     text _(favor["titulo"]) style "nb_documento_titulo"
                     text (_("Aceito · semana {semana}").format(semana=favor["semana"]) + (_(" · concluído") if favor["concluido"] else _(" · em andamento"))) style "nb_documento_meta"
-                    if not favor["concluido"] or favor_a_devolver(favor["id"]):
-                        use favor_proximo_passo(favor["id"], tamanho, pequeno)
+                    use favor_proximo_passo(favor["id"], favor["concluido"], tamanho, pequeno)
                     text _(favor["resumo"]) style "nb_documento_texto" size tamanho
                     for titulo, situacao in favor["etapas"]:
                         text (titulo + " · " + situacao) style "nb_documento_meta" size pequeno substitute False

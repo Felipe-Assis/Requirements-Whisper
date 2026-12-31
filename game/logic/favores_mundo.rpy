@@ -76,12 +76,17 @@ init 6 python:
         return None
 
     def favor_etapa_bloqueio(a, semana=None):
-        """None se a etapa pode ser oferecida agora; senão o motivo. Não olha minutos nem energia disponíveis."""
+        """None se a etapa pode ser oferecida agora; senão o motivo. "bloco": só falta não ser noite."""
+        motivo = _favor_etapa_regra(a, semana)
+        if motivo is None and getattr(store, "im_bloco_atual", "principal") not in FAVORES_BLOCOS:
+            return "bloco"
+        return motivo
+
+    def _favor_etapa_regra(a, semana):
+        """As regras do tempo livre principal. Não olha minutos nem energia disponíveis."""
         semana = store.im_semana_atual if semana is None else semana
         favor_id, etapa = a["favor"], a["etapa"]
         info = favor_etapa_info(a)
-        if getattr(store, "im_bloco_atual", "principal") not in FAVORES_BLOCOS:
-            return "bloco"
         if not info["semana_min"] <= semana <= info["semana_max"]:
             return "janela"
         registro = _favor_ref(favor_id)

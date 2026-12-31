@@ -107,14 +107,44 @@ init python:
         renpy.log("SALAS " + repr(erros))
         return erros
 
+    def rw_cel_anotar_cliques():
+        """Quando um caso falha, escreve no log os últimos cliques: alvo, posição e foco."""
+        import renpy.test.testast as ast, renpy.test.testreporter as rep
+        if getattr(renpy, "_rw_cliques", None) is not None:
+            return
+        renpy._rw_cliques = cliques = []
+        foco, clicar, falhar = renpy.display.focus, ast.Click.perform, rep.reporter.log_exception
+
+        def perform(self, x, y, state, t):
+            ali = renpy.display.render.focus_at_point(x, y)
+            cliques.append("alvo %s em (%s, %s); ali: %r; foco antes: %r" % (
+                self.selector, x, y, ali and ali.widget, foco.get_focused()))
+            del cliques[:-6]
+            return clicar(self, x, y, state, t)
+
+        def log_exception(*args, **kwargs):
+            tela = renpy.display.interface
+            print("CLIQUES " + "\n  ".join(cliques + ["foco na falha: %r; janela com mouse: %s; ignora toque: %s" % (
+                foco.get_focused(), tela.mouse_focused, tela.ignore_touch)]))
+            return falhar(*args, **kwargs)
+
+        ast.Click.perform, rep.reporter.log_exception = perform, log_exception
+
     def rw_cel_favor_furos(favor_id):
-        """Percorre as partidas possíveis do favor, da semana 3 à 8, e compara o cartão com o que o mapa abre."""
+        """Percorre as partidas possíveis do favor, da semana 3 à 8, e compara o cartão com o que o mapa abre, de dia e à noite."""
         etapas = [e for e in favor_etapas_ids(favor_id) if not e.startswith("filme_")]
         final = FAVORES_HISTORIAS[favor_id]["conclusao"]
-        nomes = ("favores_dados", "im_semana_atual", "im_bloco_atual", "joice_encontros", "joice_conhecida")
+        nomes = ("favores_dados", "favores_aceitos", "im_semana_atual", "im_bloco_atual", "joice_encontros", "joice_conhecida")
         guardado = [getattr(store, n) for n in nomes]
         store.im_bloco_atual, store.joice_encontros, store.joice_conhecida = "principal", dict.fromkeys(range(1, 9), "campus"), True
-        furos, vistos = set(), set()
+        store.favores_aceitos = {favor_id: {"semana": 3, "rota": "startup", "hora": 17, "minuto": 40}}
+        furos, vistos, cartoes = set(), set(), set()
+
+        def linha_do_cartao():
+            renpy.show_screen("favores_lista")
+            linha = renpy.get_widget("favores_lista", "favor_agora_" + favor_id)
+            renpy.hide_screen("favores_lista")
+            return linha.text[0] if linha else ""
 
         def abre(etapa, semana):
             return favor_etapa_bloqueio(favor_alvo("%s:%s" % (favor_id, etapa)), semana) is None
@@ -130,13 +160,31 @@ init python:
                 registro["escolhas"]["acesso"], registro["acesso_semana"] = True, registro["etapas"][final]["semana"]
             store.favores_dados = {favor_id: registro}
             store.im_semana_atual = semana
-            agora = [e for e in etapas if abre(e, semana)]
+            # O que o mapa oferece hoje, e o que ainda vai abrir.
+            agora = [e for e in etapas if ("favor", "%s:%s" % (favor_id, e)) in favor_pares(FAVORES_ETAPA_POI[favor_id][e], semana)]
             depois = [e for e in etapas for s in range(semana + 1, 9) if abre(e, s)]
             passo = favor_proxima(favor_id)
             if passo is None and (agora or depois):
                 furos.add(("sem destino", semana, (agora or depois)[0]))
             if passo is not None and passo["etapa"] not in agora + depois:
                 furos.add(("destino que não abre", semana, passo["etapa"]))
+            elif passo is not None and agora and passo["etapa"] not in agora:
+                furos.add(("o mapa abre outra", semana, passo["etapa"]))
+            store.im_bloco_atual = "quinta"
+            noite = favor_aonde(favor_id)
+            if favor_proxima(favor_id) != passo:
+                furos.add(("à noite muda", semana, favor_proxima(favor_id)["etapa"]))
+            elif noite and (noite["ir"] or not noite["motivo"]):
+                furos.add(("à noite sem motivo", semana, passo["etapa"]))
+            store.im_bloco_atual = "principal"
+            if passo is not None and (passo["etapa"], registro["concluido"]) not in cartoes:
+                cartoes.add((passo["etapa"], registro["concluido"]))
+                convite = registro["concluido"] and passo["etapa"] == "continuidade"
+                linha = linha_do_cartao()
+                if __(favor_etapa_info(passo)["titulo"]) not in linha:
+                    furos.add(("cartão sem o passo", semana, passo["etapa"]))
+                elif linha.startswith("Agora: ") == convite:
+                    furos.add(("tom trocado", semana, passo["etapa"]))
             for e in agora:
                 anda(semana, tuple(sorted(feitas + ((e, semana),))), acesso)
             anda(semana + 1, feitas, acesso)
@@ -168,6 +216,7 @@ screen rw_app_falso(aparelho="celular"):
 testsuite evo_celular:
     before testcase:
         $ rw_celular_falsos(True)
+        $ rw_cel_anotar_cliques()
         python hide:
             import renpy.test.testsettings as ts
             ts._test.timeout = 30
@@ -692,8 +741,26 @@ testsuite evo_celular:
         $ rw_celular_preparar("startup", 3)
         $ rw_cel_furos = [(f, rw_cel_favor_furos(f)) for f in FAVORES_HISTORIAS]
         $ rw_cel_furos = [(f, q) for f, q in rw_cel_furos if q]
-        $ renpy.log("FUROS " + repr(rw_cel_furos))
+        $ print("FUROS " + repr(rw_cel_furos))
         assert eval (rw_cel_furos == [])
+
+    testcase favor_concluido_ainda_mostra_o_passo:
+        parameter maior = [False, True]
+        parameter etapas = [("preparar",), ("preparar", "retorno")]
+        $ rw_celular_preparar("startup", 7)
+        $ persistent.texto_maior = maior
+        $ rw_cel_pessoas("startup")
+        $ item_notebook = item_mochila = inventory_enabled = True
+        $ im_iniciar(7)
+        $ favor_aceitar("varal_chuva")
+        $ favores_dados = {"varal_chuva": dict(_favor_registro_novo(), concluido=True, acesso_semana=5, escolhas={"convite": "aceito", "acesso": True}, etapas=dict((e, {"semana": 5 + n}) for n, e in enumerate(etapas)))}
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_aba_favores"
+        pause 0.3
+        screenshot rw_insp.cap("favor_concluido_" + etapas[-1], maior)
+        # Falta o retorno: é a próxima coisa a fazer. Só sobrou a visita extra: é um convite.
+        assert eval rw_cel_texto("notebook_registros", "favor_agora_varal_chuva").startswith("Agora: " if len(etapas) == 1 else "Se der vontade: ")
 
     testcase relato_da_joice_e_motivo_no_cartao:
         parameter maior = [False, True]

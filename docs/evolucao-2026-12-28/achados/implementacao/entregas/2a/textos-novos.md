@@ -284,6 +284,7 @@ Lista dos textos que não existiam antes da frente. Os que mudaram aparecem aqui
 - Local: {sala}.
 - Favor: {etapa}
 - Agora: 
+- Se der vontade: 
 - O que ficou comigo: {nome}, de {dono}.
 - Ver no mapa
 
