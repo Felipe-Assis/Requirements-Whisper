@@ -127,7 +127,6 @@ screen say(who, what):
     $ inicio_texto = 340 if retrato else 180
     $ so_texto = fala_so_texto()
     $ borda = fala_borda()
-    $ folga = FALA_SOMBRA_FOLGA if so_texto else 0
 
     window:
         id "window"
@@ -137,18 +136,11 @@ screen say(who, what):
         ysize altura_caixa_fala(maior)
         background (None if so_texto else moldura_dialogo(altura_caixa_fala(maior)))
 
-        if retrato:
-            add fala_retrato(retrato):
-                id "retrato_remoto_fala"
-                xpos 60
-                yalign 0.5
-
         ## O quadro abraça nome e fala: no modo "Só o texto", o escurecido segue o tamanho deles.
         window:
             style "empty"
-            xpos (inicio_texto - borda - folga)
-            ypos ((26 if who is not None else 48) - borda - folga)
-            padding (folga, folga)
+            xpos (inicio_texto - borda)
+            ypos ((26 if who is not None else 48) - borda)
             background fala_sombra(what)
 
             fixed:
@@ -174,6 +166,12 @@ screen say(who, what):
                     xsize ((1320 if retrato else 1480) + 2 * borda)
                     size (tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size)
                     color "#f5f0e7"
+
+        if retrato:
+            add fala_retrato(retrato):
+                id "retrato_remoto_fala"
+                xpos 60
+                yalign 0.5
 
     ## No toque, a barra de botões não tem fundo próprio.
     if so_texto and renpy.variant("touch"):
