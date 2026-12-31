@@ -182,6 +182,7 @@ label co_01_chegada:
             with dissolve
 
     $ set_time(11, 30)
+    $ rw_app_apresentar("chegada_corporativo", "corporativo", 1)
     "{i}Você sai para o almoço com o crachá provisório no pescoço e o número 48213 na cabeça.{/i}"
 
     return
