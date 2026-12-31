@@ -371,7 +371,7 @@ screen robo_tela():
     $ varias = len(e["falas"]) > 1
     $ onde = robo_onde(e, r)
     $ escolhendo = parado and not varias and e["espera"] == "escolhe"
-    $ dica = GetTooltip()
+    $ dica = GetTooltip("robo_tela")
     $ olha = (tocada or (dica[1] if isinstance(dica, tuple) else None)) if escolhendo else None
     $ larg, alt_t = int(940 * escala), int(770 * escala)
     $ meio = esq + 32

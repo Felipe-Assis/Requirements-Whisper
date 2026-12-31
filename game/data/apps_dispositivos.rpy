@@ -17,7 +17,7 @@ define RW_APPS_EVENTOS = {
     "wiki_central": (2, "corporativo", {"wiki": ("ler", "editar")}),
     "combinar_copa": (3, None, {"copa": ("ler", "organizar")}),
     "pagina_joice": (3, None, {"joice": ("ler", "pagina")}),
-    "convite_rafa": (3, None, {"joguinhos": ("jogar", None)}),
+    "primeiro_jogo": (3, None, {"joguinhos": ("jogar", None)}),
     "conta_sopa": (4, None, {"contas": ("lancar", "formula")}),
     "portal_aluno": (4, None, {"portal": ("pagina", "pagina")}),
     "primeiro_favor": (1, None, {"tocador": ("tocar", None)}),
