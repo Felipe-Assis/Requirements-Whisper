@@ -92,6 +92,7 @@ init python:
             store.contato_saude_npc_ivo, store.contato_st_npc_joana = rota == "saude", rota == "startup"
             vistos[rota] = []
             for semana in range(1, 9):
+                store.im_semana_atual = semana
                 l = jogos_recado_da_semana(semana)
                 if l:
                     vistos[rota].append((semana, l))
@@ -105,6 +106,18 @@ init python:
         store.joice_conhecida = False
         if any(jogos_recado_da_semana(s) for s in range(1, 9)):
             erros.append("mensagem de quem a pessoa não conhece")
+        # Semana cheia: três conversas já começaram, e a do jogo não acontece. Quem já escreveu não começa outra.
+        for rota, semana, de in (("startup", 5, "st_mobile"), ("corporativo", 7, "joice")):
+            for cheia in (True, False):
+                rw_jgc_base(rota, semana)
+                store.rw_conversas = {}
+                for i, cid in enumerate(route_team()[:3] if cheia else [de]):
+                    conversa_entregar(cid, "chega:teste%d" % i, cid, "Oi.")
+                veio = jogos_recado_da_semana(semana)
+                # Só Joice pode ter duas na semana 7.
+                if bool(veio) != (not cheia and de == "joice"):
+                    erros.append((rota, cheia, veio))
+        store.rw_conversas = {}
         return erros
 
     def rw_jgc_descanso(rota):
@@ -320,7 +333,7 @@ testsuite jogos_conversas:
         assert eval len(rw_jgc_m) == rw_jgc_n and rw_jgc_m[0]["id"] == "chega:jogos_" + rw_jgc_id
         assert eval [m["autor"] for m in rw_jgc_m].count("user") == 1 and not any("(mensagem)" in m["texto"] for m in rw_jgc_m)
         assert eval len(set(m["texto"] for m in rw_jgc_m)) == rw_jgc_n and rw_jgc_intocado() == rw_jgc["antes"]
-        assert eval all((rw_jgc_cid, m["id"]) in rw_conversas_lidas for m in rw_jgc_m)
+        assert eval all((rw_jgc_cid, m["id"]) in rw_conversas_lidas for m in rw_jgc_m if m["autor"] != "user")
 
     # Joice joga com quem quiser; sair no meio não muda a conversa.
     testcase joice_frescobol_e_depois:

@@ -69,7 +69,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:200"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:201"
   },
   {
     "character": null,
@@ -87,7 +87,7 @@
     "sfx": "laptop_close",
     "volume": 0.35,
     "reason": "Fecha o notebook de fato ao encerrar a reunião; não um fechamento hipotético.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:236"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:237"
   },
   {
     "character": null,
@@ -105,7 +105,7 @@
     "sfx": "cup_place",
     "volume": 0.3,
     "reason": "O atendente deixa agora um copo de água ao lado, apenas no ramo de cansaço.",
-    "source": "game/story/intermissoes/corporativo/s03.rpy:177"
+    "source": "game/story/intermissoes/corporativo/s03.rpy:199"
   },
   {
     "character": null,
@@ -114,7 +114,7 @@
     "sfx": "object_place",
     "volume": 0.28,
     "reason": "Joice pousa o celular virado para baixo; o riso descrito é do jogador e não recebe voz.",
-    "source": "game/story/joice.rpy:200"
+    "source": "game/story/joice.rpy:210"
   },
   {
     "character": null,
@@ -123,7 +123,7 @@
     "sfx": "water_drink",
     "volume": 0.3,
     "reason": "Gole de café presente no ramo do campus; não tratar fala anterior sobre abrir três vezes como nova ação.",
-    "source": "game/story/joice.rpy:243"
+    "source": "game/story/joice.rpy:253"
   },
   {
     "character": null,
@@ -258,6 +258,6 @@
     "sfx": "door_enter",
     "volume": 0.38,
     "reason": "Joice abre a porta de casa antes da campainha.",
-    "source": "game/story/favores/22_um_convite.rpy:282"
+    "source": "game/story/favores/22_um_convite.rpy:284"
   }
 ]

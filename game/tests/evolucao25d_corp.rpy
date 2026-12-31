@@ -41,7 +41,9 @@ testsuite evolucao25d_corp:
             set_time(15, 0)
             im_mostrar_local({"poi": "baia"})
         run Call("im_corporativo_s6_conversar_co_mentora")
-        advance until "pareceu pequeno"
+        advance until screen "choice"
+        click "Achei bobeira trocar o nome do teste"
+        pause until screen "say" and not screen "choice"
         assert eval renpy.showing("bg compasso_escritorio_quadro_tarde") and cam_ativo
         advance until eval not renpy.showing("bg compasso_escritorio_quadro_tarde")
         pause until screen "say" or eval renpy.showing("bg compasso_escritorio_tarde_ocupado")

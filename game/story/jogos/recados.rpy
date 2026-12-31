@@ -1,6 +1,6 @@
 # recados.rpy
 # As mensagens sobre os joguinhos que chegam em casa, no fim da semana, no máximo uma por semana.
-# O ID que começa com "chega:" marca quem começou a conversa. O que a cena mostra fica guardado no Papo.
+# Contam no limite de recados da semana (data/recados_semanais.rpy); sem lugar, a conversa não acontece.
 
 image saude_npc_ivo portrait = "images/characters/saude_npc_ivo/portrait.png"
 image st_npc_joana portrait = "images/characters/st_npc_joana/portrait.png"
@@ -32,22 +32,22 @@ label jogos_papo_davi:
     show st_mobile portrait at retrato_remoto
     with dissolve
     st_mobile "(mensagem) fala! abri o joguinho da louça agora, primeira vez na semana"
-    $ jogos_guardar("st_mobile", "chega:jogos_davi")
+    $ papo_guardar("st_mobile", "chega:jogos_davi")
     st_mobile "(mensagem) sabia q brilha quando a tampa acha o pote? fiquei olhando o brilho e caiu tudo"
-    $ jogos_guardar("st_mobile", "jogos_davi:2")
+    $ papo_guardar("st_mobile", "jogos_davi:2")
     menu (tipo="conversa"):
         "Brilho, é?":
-            $ jogos_guardar("st_mobile", "jogos_davi:eu", _("Brilho, é?"))
+            $ papo_responder("st_mobile", "jogos_davi:eu", _("Brilho, é?"))
             st_mobile "(mensagem) é q eu desenhei um pão de queijo dourado pra gente. com brilho. ficou pra depois da 1.0"
-            $ jogos_guardar("st_mobile", "jogos_davi:3")
+            $ papo_guardar("st_mobile", "jogos_davi:3")
             st_mobile "(mensagem) tá guardado. ninguém mexe naquela pasta"
-            $ jogos_guardar("st_mobile", "jogos_davi:4")
+            $ papo_guardar("st_mobile", "jogos_davi:4")
         "Quanto você fez?":
-            $ jogos_guardar("st_mobile", "jogos_davi:eu", _("Quanto você fez?"))
+            $ papo_responder("st_mobile", "jogos_davi:eu", _("Quanto você fez?"))
             st_mobile "(mensagem) nessa? 140. até o Tijolo joga melhor, e ele é o celular mais velho da mesa"
-            $ jogos_guardar("st_mobile", "jogos_davi:3")
+            $ papo_guardar("st_mobile", "jogos_davi:3")
     st_mobile "(mensagem) vou jogar mais uma, só pra não dormir com 140"
-    $ jogos_guardar("st_mobile", "jogos_davi:5")
+    $ papo_guardar("st_mobile", "jogos_davi:5")
     hide st_mobile
     return
 
@@ -61,18 +61,18 @@ label jogos_recado_ivo:
     show saude_npc_ivo portrait at retrato_remoto
     with dissolve
     saude_npc_ivo "(mensagem) Bom dia. Baixei um jogo de pombo. Pus o nome da árvore, SOMBRA BOA."
-    $ jogos_guardar("saude_npc_ivo", "chega:jogos_ivo")
+    $ papo_guardar("saude_npc_ivo", "chega:jogos_ivo")
     menu (tipo="conversa"):
         "Então era o senhor no primeiro lugar!" if "pombo" in jogos_tem:
-            $ jogos_guardar("saude_npc_ivo", "jogos_ivo:eu", _("Então era o senhor no primeiro lugar!"))
+            $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("Então era o senhor no primeiro lugar!"))
             saude_npc_ivo "(mensagem) Era. Ninguém perguntou, eu também não falei."
         "O senhor não gosta de pombo?":
-            $ jogos_guardar("saude_npc_ivo", "jogos_ivo:eu", _("O senhor não gosta de pombo?"))
+            $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("O senhor não gosta de pombo?"))
             saude_npc_ivo "(mensagem) Gosto. Com os da praça eu me dou bem. É só no telefone que a gente briga."
         "É um bom nome. A árvore merece":
-            $ jogos_guardar("saude_npc_ivo", "jogos_ivo:eu", _("É um bom nome. A árvore merece"))
+            $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("É um bom nome. A árvore merece"))
             saude_npc_ivo "(mensagem) Merece. Ela não joga, mas aparece em primeiro."
-    $ jogos_guardar("saude_npc_ivo", "jogos_ivo:2")
+    $ papo_guardar("saude_npc_ivo", "jogos_ivo:2")
     $ jogos_segredo = True
     hide saude_npc_ivo
     return
@@ -86,18 +86,18 @@ label jogos_recado_joana:
     show st_npc_joana portrait at retrato_remoto
     with dissolve
     st_npc_joana "(mensagem) me contaram que tem gente procurando truque no jogo do pombo"
-    $ jogos_guardar("st_npc_joana", "chega:jogos_joana")
+    $ papo_guardar("st_npc_joana", "chega:jogos_joana")
     menu (tipo="conversa"):
         "NO DOBRO é você?" if "pombo" in jogos_tem:
-            $ jogos_guardar("st_npc_joana", "jogos_joana:eu", _("NO DOBRO é você?"))
+            $ papo_responder("st_npc_joana", "jogos_joana:eu", _("NO DOBRO é você?"))
             st_npc_joana "(mensagem) quem mais ia ouvir pombo no dobro da velocidade?"
         "Que jogo é esse?" if "pombo" not in jogos_tem:
-            $ jogos_guardar("st_npc_joana", "jogos_joana:eu", _("Que jogo é esse?"))
+            $ papo_responder("st_npc_joana", "jogos_joana:eu", _("Que jogo é esse?"))
             st_npc_joana "(mensagem) um de espantar pombo do pão. eu jogo de ouvido, com a voz acelerada. meu nome lá é NO DOBRO"
         "E tem truque?":
-            $ jogos_guardar("st_npc_joana", "jogos_joana:eu", _("E tem truque?"))
+            $ papo_responder("st_npc_joana", "jogos_joana:eu", _("E tem truque?"))
             st_npc_joana "(mensagem) nenhum. eu jogo de ouvido, com a voz no dobro. está até no meu apelido, NO DOBRO"
-    $ jogos_guardar("st_npc_joana", "jogos_joana:2")
+    $ papo_guardar("st_npc_joana", "jogos_joana:2")
     $ jogos_segredo = True
     hide st_npc_joana
     return

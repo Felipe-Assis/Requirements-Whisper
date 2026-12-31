@@ -60,37 +60,41 @@ label jogos_joice_frescobol:
     $ jogos_conversas.add("joice_frescobol")
     scene bg quarto_noite
     with dissolve
-    "{i}Domingo à noite. O celular acende em cima da cama.{/i}"
+    if papo_entregue("joice", "chega:namoro_apoio"):
+        # Na noite do apoio ela já mandou a pessoa dormir.
+        "{i}Na noite seguinte, o celular acende em cima da cama.{/i}"
+    else:
+        "{i}Domingo à noite. O celular acende em cima da cama.{/i}"
     call mensagem_recebida_entrada("joice") from _jogos_joice_mensagem
     show joice portrait at retrato_remoto
     with dissolve
     joice "(mensagem) Colei o forro da peça e tenho que ficar 10 min sem encostar. Eu vou encostar"
-    $ jogos_guardar("joice", "chega:jogos_joice")
+    $ papo_guardar("joice", "chega:jogos_joice")
     joice "(mensagem) Baixei um de frescobol pra me segurar. Joga uma comigo?"
-    $ jogos_guardar("joice", "jogos_joice:2")
+    $ papo_guardar("joice", "jogos_joice:2")
     menu (tipo="conversa"):
         "Bora" if "frescobol" in jogos_tem:
-            $ jogos_guardar("joice", "jogos_joice:eu", _("Bora"))
+            $ papo_responder("joice", "jogos_joice:eu", _("Bora"))
             joice "(mensagem) Só aviso q eu corro pra bola errada"
         "Peraí que eu baixo" if "frescobol" not in jogos_tem:
-            $ jogos_guardar("joice", "jogos_joice:eu", _("Peraí que eu baixo"))
+            $ papo_responder("joice", "jogos_joice:eu", _("Peraí que eu baixo"))
             joice "(mensagem) Espero. A cola tb"
         "Hoje não consigo":
-            $ jogos_guardar("joice", "jogos_joice:eu", _("Hoje não consigo"))
+            $ papo_responder("joice", "jogos_joice:eu", _("Hoje não consigo"))
             joice "(mensagem) Tranquilo! Vou ficar olhando pra cola então. Ela responde menos q vc 😅"
-            $ jogos_guardar("joice", "jogos_joice:3")
+            $ papo_guardar("joice", "jogos_joice:3")
             hide joice
             return
-    $ jogos_guardar("joice", "jogos_joice:3")
+    $ papo_guardar("joice", "jogos_joice:3")
     # Dá para sair no meio; a conversa segue igual.
     call jogos_partida("frescobol", "joice") from _jogos_joice_partida
     joice "(mensagem) A cola secou e eu nem vi. Funcionou!"
-    $ jogos_guardar("joice", "jogos_joice:4")
+    $ papo_guardar("joice", "jogos_joice:4")
     if namorando():
         joice "(mensagem) A próxima é na areia. Eu levo a canga e vc me ensina a acertar a bola 💛"
     else:
         joice "(mensagem) Um dia a gente joga um de verdade, na areia. Eu levo a canga"
-    $ jogos_guardar("joice", "jogos_joice:5")
+    $ papo_guardar("joice", "jogos_joice:5")
     hide joice
     return
 

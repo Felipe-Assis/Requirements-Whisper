@@ -149,6 +149,8 @@ label im_visitar(semana, pid):
     call im_deslocar({"poi": pid}) from _im_deslocar_visita
     $ im_mostrar_local({"poi": pid})
     $ lugar_titulo_chegar(ladeira_titulo(pid))
+    if pid == "campus_sala":
+        call momento_mural_copa from _im_visitar_mural_copa
     if pid == "favor_ladeira_largo" and not ladeira_chegou:
         call ladeira_chegada from _ladeira_chegada_porta
         $ cam25_corta()

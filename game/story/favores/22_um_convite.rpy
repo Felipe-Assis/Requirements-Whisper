@@ -12,7 +12,7 @@ default encontro_avisado = False
 # Entre o tempo livre e a semana seguinte, em todas as rotas.
 label encontro_do_fim_de_semana(semana):
     $ joice_pontos_acertar()
-    if tintas_pode():
+    if tintas_pode() and recados_cabe():
         call joice_tintas from _joice_tintas_semana
     if encontro_situacao() == "pode" and not encontro_avisado:
         $ encontro_avisado = True
@@ -65,8 +65,10 @@ label encontro_oferecer(ultima=False):
                 show joice portrait at retrato_remoto
                 if encontros_feitos:
                     joice "(mensagem) Topo! Tava torcendo pra vc chamar de novo 💛"
+                    joice "(mensagem) Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"
                 else:
                     joice "(mensagem) Pera. Um encontro ENCONTRO? 😅 Topo!"
+                    joice "(mensagem) Já tô escolhendo a roupa, me ignora. Até lá 💛"
                 hide joice
             else:
                 call encontro_adiar(ultima) from _encontro_adiar_tela
@@ -587,7 +589,8 @@ label encontro_ligacao(programa, semana, beijo, ultima=False):
 label namoro_fim_de_semana(semana, mesma_noite=False):
     if semana == 7 and "entrega" not in namoro_reacoes_vistas:
         call namoro_apoio_entrega(mesma_noite) from _namoro_apoio_entrega
-    elif "bom_dia" not in namoro_reacoes_vistas:
+    # O bom-dia espera um fim de semana em que ainda caiba conversa.
+    elif "bom_dia" not in namoro_reacoes_vistas and recados_cabe("bom_dia"):
         call namoro_bom_dia from _namoro_bom_dia
     elif "equipe" not in namoro_reacoes_vistas:
         call namoro_equipe from _namoro_equipe
@@ -611,15 +614,15 @@ label namoro_bom_dia:
     menu (tipo="conversa"):
         "O que você responde a Joice?"
         "Bom dia. E servia bem?" if "mangas" in momentos_vistos:
-            $ namoro_mensagem(_("Bom dia. E servia bem?"))
+            $ namoro_mensagem("chega:namoro_bom_dia", _("Bom dia. E servia bem?"))
             joice "(mensagem) Servia. No sonho eu acertei de primeira 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
         "Bom dia. O sonho foi bom?" if "mangas" not in momentos_vistos:
-            $ namoro_mensagem(_("Bom dia. O sonho foi bom?"))
+            $ namoro_mensagem("chega:namoro_bom_dia", _("Bom dia. O sonho foi bom?"))
             joice "(mensagem) Foi, só acabou cedo 😂 Vai, toma café. Café de verdade, não vale só o cheiro"
         "Bom dia. Dormi pensando em você.":
-            $ namoro_mensagem(_("Bom dia. Dormi pensando em você."))
+            $ namoro_mensagem("chega:namoro_bom_dia", _("Bom dia. Dormi pensando em você."))
             joice "(mensagem) Para, que eu tô no ônibus e fiquei rindo sozinha 😅 A moça do lado sorriu tb. Agora é de nós três"
-    $ namoro_mensagem()
+    $ namoro_mensagem("namoro_bom_dia:2")
     hide joice
     show npc_roommate base_positive at right_zoom
     with dissolve
@@ -681,14 +684,14 @@ label namoro_apoio_entrega(mesma_noite=False):
     menu (tipo="conversa"):
         joice "(mensagem) Oi, meu bem. Aposto que vc tá encarando o notebook fechado"
         "Como você sabe?":
-            $ namoro_mensagem(_("Como você sabe?"))
+            $ namoro_mensagem("chega:namoro_apoio", _("Como você sabe?"))
             joice "(mensagem) Pq eu tô encarando o tecido dobrado 😅 Fecha o olho 1 min. Eu fecho daqui tb"
         "Estou com medo de dar errado.":
-            $ namoro_mensagem(_("Estou com medo de dar errado."))
+            $ namoro_mensagem("chega:namoro_apoio", _("Estou com medo de dar errado."))
             joice "(mensagem) Se der errado, vc conserta e me conta. Se der certo, me conta tb. Eu fico nas duas 💛"
-    $ namoro_mensagem()
+    $ namoro_mensagem("namoro_apoio:2")
     joice "(mensagem) Vc fez um monte de coisa nessas semanas. Dorme. Amanhã a tela ainda vai estar lá, msm sem vc vigiando"
-    $ namoro_mensagem()
+    $ namoro_mensagem("namoro_apoio:3")
     hide joice
     with dissolve
     scene black
