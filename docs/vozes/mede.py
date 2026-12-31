@@ -23,6 +23,9 @@ EQUIVALENCIAS = {
     # Nomes que o Whisper escreve de outro jeito.
     "joyce": "joice", "matheus": "mateus", "thainá": "tainá", "cauã": "kauã", "dayana": "daiana", "daiâna": "daiana", "back-end": "backend",
     "raiane": "rayane", "rayanne": "rayane", "byebyefumo": "bye bye fumo", "baibai fumo": "bye bye fumo",
+    "edison": "edson",
+    # Sons iguais que ele grafa de outro jeito. O r final não se ouve na fala do Rio.
+    "sair": "saí", "conseguir": "consegui", "porquê": "por quê", "cesta": "sexta",
     # Siglas: o pedido leva as letras por extenso.
     "cpf": "cê pê éfe", "cto": "cê tê ó", "ceo": "ci í ôu", "cab": "cê á bê", "api": "á pê í", "sgc": "ésse gê cê",
     "mvp": "eme vê pê", "ti": "tê í", "ia": "í á", "qa": "quiú ei", "pr": "pê érre", "pdf": "pê dê éfe", "12º": "décimo segundo",
