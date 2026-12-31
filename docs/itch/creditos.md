@@ -4,7 +4,7 @@ Conferido em 31/12/2026. O texto que o jogador lê está em [creditos.rpy](../..
 
 ## Resolver antes de publicar
 
-1. **Onze MP3 antigos, dez músicas.** Relidas as etiquetas em 31/12/2026: as onze citam a Artlist, com artista, álbum e ano (2017 a 2025). Cinco dizem *Licensed for video by Artlist.io* e seis *All Rights Reserved to www.Art-list.io*. O dono respondeu em 31/12, 18h20, que são geradas por IA e que não é para trocar. As faixas ficam. Como a etiqueta diz o contrário, os créditos continuam com o nome dos artistas, e a coordenação pediu que ele confirme antes de publicar.
+1. **Onze MP3 antigos, dez músicas.** Relidas as etiquetas em 31/12/2026: as onze citam a Artlist, com artista, álbum e ano (2017 a 2025). Quatro dizem *Licensed for video by Artlist.io* e sete *All Rights Reserved to www.Art-list.io*. O dono respondeu em 31/12, 18h20, que são geradas por IA e que não é para trocar. As faixas ficam. Como a etiqueta diz o contrário, os créditos continuam com o nome dos artistas, e a coordenação pediu que ele confirme antes de publicar.
 2. **"Opening". Resolvido em 31/12/2026.** A etiqueta do arquivo traz Magiksolo, álbum Kamugi, 2021.
 3. **"Elastic Vibe"**: o nome do arquivo diz Ziv Moran; a etiqueta diz "Elastic Vibe by Possible Light". Os créditos usam o nome do arquivo.
 4. **Despertador. Resolvido em 31/12/2026.** O som antigo, sem origem registrada, deu lugar a um bip feito por `tools/audio/despertador.py`. O antigo continua em `game/audio/effects`, fora dos pacotes.
