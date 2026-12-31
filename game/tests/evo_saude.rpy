@@ -369,6 +369,8 @@ testsuite evo_saude:
         parameter caso = [("daily", "um número só"), ("documento", "Abri o documento de riscos"), ("ad_hoc", "um de cada vez")]
         $ rw_evo_sa.modo(so_texto=True)
         $ flag_risco = caso[0]
+        # O salto sai da abertura, que deixa a ilustração na frente do cenário.
+        $ renpy.scene("cg")
         run Jump(rw_teste_fala_interna("scene_20_deploy_final", "O time se olha e sorri"))
         advance until eval rw_evo_sa.falou(caso[1])
         pause 1.0
@@ -427,6 +429,32 @@ testsuite evo_saude:
         pause 0.4
         screenshot rw_insp.cap("j14_3_bilhete" + sufixo, modo[0])
 
+    # RET (retornos na recepção) -----------------------------------------
+    testcase retorno_na_recepcao:
+        parameter quem = ["ivo", "celia"]
+        $ im_iniciar(4)
+        $ im_local = "ambulatorio"
+        $ npc_encontros = {}
+        $ npc_encontro_registrar("saude_npc_" + quem, 2)
+        run Jump("rw_teste_retorno_" + quem)
+        advance until eval rw_evo_sa.falou("sala de espera")
+        assert eval cenario_local_ativo == "saude_recepcao" and renpy.showing("saude_npc_" + quem)
+        pause 1.0
+        screenshot rw_insp.cap("retorno_" + quem, False)
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until eval rw_evo_sa.falou("Fim do retorno.")
+        assert eval plano_nome() == "escritorio_medica_mesa" and cenario_local_ativo != "saude_recepcao"
+
+    # O ByeByeFumo entra nos aparelhos na primeira tarde, e só a página de apresentação.
+    testcase aplicativo_na_chegada:
+        assert eval "byebyefumo" not in rw_apps("celular", "saude", 1)
+        run Jump(rw_teste_fala_interna("scene_2_escritorio", "A tarde começa rápido"))
+        advance until eval "chegada_saude" in rw_apps_eventos
+        assert eval rw_apps("celular", "saude", 1)["byebyefumo"] == "pagina" and rw_apps("notebook", "saude", 1)["byebyefumo"] == "projeto"
+
 # A mesma montagem do motor do tempo livre: o fundo da recepção e o conteúdo.
 label rw_teste_balcao:
     $ set_time(16, 0)
@@ -445,4 +473,14 @@ label rw_teste_bilhete:
     scene bg escritorio_medica
     call sa_bilhete_da_mesa
     "Fim do bilhete."
+    return
+
+label rw_teste_retorno_ivo:
+    call im_saude_retorno_ivo
+    "Fim do retorno."
+    return
+
+label rw_teste_retorno_celia:
+    call im_saude_retorno_celia
+    "Fim do retorno."
     return
