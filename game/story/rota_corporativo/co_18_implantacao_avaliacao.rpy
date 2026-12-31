@@ -243,7 +243,8 @@ label co_18_implantacao_avaliacao:
 
     play music music_office_motivated fadein 1.5
     $ cam25_sai()
-    $ cena_dia("segunda")
+    # Já é a semana seguinte, e a conta do celular para na 8: "segunda, semana 8" voltaria do sábado.
+    $ cena_dia(None)
     $ set_time(15, 0)
     $ telas_etapa = "reaberto"
     scene bg central_atendimento_tarde

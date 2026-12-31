@@ -325,6 +325,8 @@ label st_17_testes_seguranca:
     with fade
 
     $ telas_etapa = "teste"
+    # A semana termina aqui: o dia fica depois da chamada.
+    $ cena_dia("quinta")
     call st_17_envio_quinta from _st17_envio_quinta
     $ st_enviar_revisao()
 
@@ -351,15 +353,17 @@ label st_17_envio_atrasa:
     return
 
 label st_17_envio_quinta:
-    $ cena_dia("quinta")
+    $ set_time(9, 0)
     if st_bug_adiado:
         "{i}Na quinta, às nove, você e Lorena reproduzem o erro e acertam o cálculo do total.{/i}"
+        $ set_time(15, 0)
         if im_ja_feita(7, "ajudar", "sala_vidro", "st_mobile"):
             "{i}Tainá lê o texto da página e aprova. À tarde, com o post-it \"enviar hoje\" um dia atrasado no monitor, Davi envia a 1.0 para as lojas.{/i}"
         else:
             "{i}Tainá lê o texto da página e aprova. À tarde, com um dia de atraso, Davi envia a 1.0 para as lojas.{/i}"
     else:
         "{i}Na quinta de manhã, Tainá lê o texto da página e aprova. À tarde, Davi envia a 1.0 para as lojas.{/i}"
+        $ set_time(15, 0)
     return
 
 

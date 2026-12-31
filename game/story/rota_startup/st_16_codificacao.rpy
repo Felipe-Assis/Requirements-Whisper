@@ -373,7 +373,8 @@ label st_16_codificacao:
 
     call st_rafa_quarta from _st16_rafa_quarta
     call joice_projeto_startup from _joice_projeto_startup
-    # A sexta da mesma semana: Vinícius e o app feito em duas noites.
+    # A sexta da mesma semana: Vinícius e o app feito em duas noites. O dia fica até o fim da cena.
+    $ cena_dia("sexta")
     call st_16b_duas_noites from _st_16b_duas_noites
     $ rw_player_pause(end_day=True)
     stop music fadeout 1.5
