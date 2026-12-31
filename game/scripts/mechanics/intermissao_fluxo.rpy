@@ -34,6 +34,7 @@ label im_intermissao(semana):
     if im_bloco_concluido(semana, "principal"):
         return
     $ im_iniciar(semana)
+    $ jogos_convite_adiado(semana)
     $ npc_encontros_migrar(semana)
     if persistent.im_pular:
         $ im_pular(semana)

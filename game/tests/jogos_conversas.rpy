@@ -99,7 +99,7 @@ init python:
                     store.jogos_conversas.add({"jogos_papo_davi": "davi", "jogos_recado_ivo": "ivo",
                                               "jogos_recado_joana": "joana", "jogos_joice_frescobol": "joice_frescobol"}[l])
         joice = (7, "jogos_joice_frescobol")
-        if vistos != {"saude": [(5, "jogos_recado_ivo"), joice], "startup": [(5, "jogos_papo_davi"), (6, "jogos_recado_joana"), joice],
+        if vistos != {"saude": [(5, "jogos_recado_ivo"), joice], "startup": [(5, "jogos_recado_joana"), (6, "jogos_papo_davi"), joice],
                       "corporativo": [joice]}:
             erros.append(vistos)
         rw_jgc_base("saude", 5)
@@ -128,6 +128,18 @@ init python:
         store.im_semana_atual = store.agenda_semana_atual = 6
         if jogos_recado_da_semana(6) != "jogos_recado_ivo":
             erros.append(("revelação perdida", jogos_recado_da_semana(6)))
+        # Uma vaga só na semana 7: Joana passa na frente, e o convite de Joice espera a 8.
+        rw_jgc_base("startup", 7)
+        store.rw_conversas, store.contato_st_npc_joana = {}, True
+        store.convivencia_memoria["joana_cafe"] = 4
+        for cid in ("st_ceo", "st_mobile"):
+            conversa_entregar(cid, "chega:teste", cid, "Oi.")
+        if jogos_recado_da_semana(7) != "jogos_recado_joana":
+            erros.append(("vaga única na 7", jogos_recado_da_semana(7)))
+        conversa_entregar("st_npc_joana", "chega:jogos_joana", "st_npc_joana", "Oi.")
+        store.jogos_conversas.add("joana")
+        if jogos_recado_da_semana(7):
+            erros.append(("segunda na 7", jogos_recado_da_semana(7)))
         store.rw_conversas = {}
         return erros
 
@@ -198,6 +210,12 @@ label rw_jgc_passeio:
     $ rw_jgc["antes"], rw_jgc["lido"] = rw_jgc_intocado(), []
     call convivencia_encontro(rw_jgc["label"]) from _rw_jgc_passeio
     "Fim da conversa."
+    return
+
+label rw_jgc_oito:
+    scene bg quarto_noite
+    "Antes do tempo livre."
+    call im_intermissao(8) from _rw_jgc_oito
     return
 
 testsuite jogos_conversas:
@@ -327,8 +345,7 @@ testsuite jogos_conversas:
     testcase recados_guardados:
         parameter caso = [("startup", 5, "st_mobile", "Quanto você fez", "davi", 5, {}),
                           ("saude", 5, "saude_npc_ivo", "não gosta de pombo", "ivo", 3, {"ivo_praca": 4}),
-                          ("startup", 6, "st_npc_joana", "Que jogo", "joana", 3, {"joana_cafe": 4}),
-                          ("corporativo", 7, "joice", "Hoje não consigo", "joice", 4, {})]
+                          ("startup", 6, "st_npc_joana", "Que jogo", "joana", 3, {"joana_cafe": 4})]
         $ rw_jgc_rota, rw_jgc_semana, rw_jgc_cid, rw_jgc_opcao, rw_jgc_id, rw_jgc_n, rw_jgc_mem = caso
         $ rw_jgc_base(rw_jgc_rota, rw_jgc_semana)
         $ convivencia_memoria.update(rw_jgc_mem)
@@ -346,24 +363,79 @@ testsuite jogos_conversas:
         assert eval len(set(m["texto"] for m in rw_jgc_m)) == rw_jgc_n and rw_jgc_intocado() == rw_jgc["antes"]
         assert eval all((rw_jgc_cid, m["id"]) in rw_conversas_lidas for m in rw_jgc_m if m["autor"] != "user")
 
-    # Joice joga com quem quiser; sair no meio não muda a conversa.
+    # O convite de Joice espera no Papo. Ler na hora: aceitar abre a rodada, e sair no meio não muda a conversa.
     testcase joice_frescobol_e_depois:
+        parameter caso = [("baixar", "Espero. A cola tb", 6), ("bora", "bola errada", 6), ("hoje_nao", "Ela responde menos", 4)]
+        $ rw_jgc_oid, rw_jgc_fala, rw_jgc_n = caso
         $ rw_jgc_base("saude", 7)
+        $ disponivel_joice = False
+        if eval rw_jgc_oid == "bora":
+            $ jogos_tem.add("frescobol")
         $ rw_jgc = {"label": "jogos_fim_de_semana", "arg": 7}
         run Jump("rw_jgc_cena")
-        advance until screen "choice"
-        click "Peraí que eu baixo"
-        advance until screen "joguinhos"
-        assert eval "frescobol" in jogos_tem
-        click id "jogos_voltar"
-        advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
-        assert eval any("nem vi. Funcionou" in l for l in rw_jgc["lido"]) and "frescobol:joice" not in jogos_recorde
-        assert eval not jogos_comenta_partida("joice")
+        advance until screen "recado_aviso"
+        if eval rw_jgc_oid == "baixar":
+            screenshot rw_insp.cap("joice_aviso")
+        click id "recado_ler_agora"
+        pause until screen "chat_with_backend"
+        if eval rw_jgc_oid == "baixar":
+            pause .5
+            screenshot rw_insp.cap("joice_papo")
+        assert eval {o["id"] for o in chat_roteiro_opcoes("joice")} == {"hoje_nao", "bora" if rw_jgc_oid == "bora" else "baixar"}
+        click id ("chat_escolha_" + rw_jgc_oid)
+        pause until eval not chat_roteiro_pendente("joice")
+        assert eval rw_jgc_fala in conversa_mensagens("joice")[-1]["texto"]
+        click id "chat_fechar"
+        if eval rw_jgc_oid != "hoje_nao":
+            pause until screen "joguinhos"
+            assert eval "frescobol" in jogos_tem and renpy.get_screen("joguinhos").scope["parceiro"] == "joice"
+            click id "jogos_voltar"
+            pause until screen "chat_with_backend"
+            assert eval any("nem vi. Funcionou" in m["texto"] for m in conversa_mensagens("joice")) and "frescobol:joice" not in jogos_recorde
+            click id "chat_fechar"
+        advance until "Fim da conversa."
+        assert eval len(conversa_mensagens("joice")) == rw_jgc_n and not disponivel_joice and rw_jgc_intocado() == rw_jgc["antes"]
+        assert eval not jogos_comenta_partida("joice") and jogos_joice_resposta() is None
         $ jogos_recorde["frescobol:joice"] = (40, 6)
         $ rw_jgc = {"label": "jogos_joice_depois"}
         run Jump("rw_jgc_cena")
         advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
         assert eval any("bola errada" in l for l in rw_jgc["lido"]) and not jogos_comenta_partida("joice")
+
+    # Deixar para depois não prende a virada. Na semana 8 ainda dá para responder e jogar.
+    testcase joice_ler_depois:
+        $ rw_jgc_base("corporativo", 7)
+        $ rw_jgc = {"label": "jogos_fim_de_semana", "arg": 7}
+        run Jump("rw_jgc_cena")
+        advance until screen "recado_aviso"
+        click id "recado_depois"
+        advance until "Fim da conversa."
+        assert eval conversa_nao_lidas("joice") == 2 and "frescobol" not in jogos_tem
+        $ im_semana_atual = agenda_semana_atual = 8
+        $ disponivel_joice = True
+        $ jogos_convite_adiado(8)
+        assert eval len(conversa_mensagens("joice")) == 2
+        run Call("chat_no_aparelho", "joice")
+        pause until screen "chat_with_backend"
+        click id "chat_escolha_depois"
+        pause until eval not chat_roteiro_pendente("joice")
+        click id "chat_fechar"
+        pause until screen "joguinhos"
+        click id "jogos_voltar"
+        pause until screen "chat_with_backend"
+        assert eval len(conversa_mensagens("joice")) == 5 and not any("nem vi" in m["texto"] for m in conversa_mensagens("joice"))
+
+    # O convite que não coube na 7 já está no Papo quando o tempo livre da 8 abre, sem tirar o lugar do recado marcado.
+    testcase joice_adiada_para_a_oito:
+        parameter outras = [1, 2]
+        $ rw_jgc_base("startup", 8)
+        $ conversa_entregar("st_ceo", "chega:teste", "st_ceo", "Oi.")
+        if eval outras == 2:
+            $ conversa_entregar("st_mentora", "chega:teste", "st_mentora", "Oi.")
+        run Jump("rw_jgc_oito")
+        advance until screen "im_abertura_cartao"
+        assert eval papo_entregue("joice", "chega:jogos_joice") == (outras == 1)
+        assert eval ("joice_frescobol" in jogos_conversas) == (outras == 1) and len(recados_da_semana()) == 2
 
     testcase joice_pilha_e_pombo:
         $ rw_jgc_base("saude", 4, "um")
@@ -507,7 +579,6 @@ testsuite jogos_conversas_capturas:
                           ("davi", "startup", 5, "rw_jgc_cena", "jogos_papo_davi", "quarto_noite", "st_mobile", "a tampa acha"),
                           ("ivo", "saude", 5, "rw_jgc_cena", "jogos_recado_ivo", "quarto_manha", "saude_npc_ivo", "SOMBRA BOA"),
                           ("joana", "startup", 6, "rw_jgc_cena", "jogos_recado_joana", "quarto_manha", "st_npc_joana", "procurando truque"),
-                          ("joice", "saude", 7, "rw_jgc_cena", "jogos_joice_frescobol", "quarto_noite", "joice", "pra me segurar"),
                           ("pausa_cesar", "saude", 5, "rw_jgc_cena", "louca_segunda_saude", "empresa_cafe_tarde", "developer_test", "Cabe Mais Um"),
                           ("pausa_davi", "startup", 6, "rw_jgc_cena", "louca_segunda_startup", "startup_coworking_manha", "st_mobile", "a peça amassa"),
                           ("pausa_kaua", "corporativo", 5, "rw_jgc_cena", "louca_segunda_corporativo", "cafe_torre_terreo_dia", "co_dev", "uma da manhã"),

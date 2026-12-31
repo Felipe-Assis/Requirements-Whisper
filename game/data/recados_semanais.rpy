@@ -21,6 +21,7 @@ define RECADOS_POR_SEMANA = 3
 # de: contato. semana: a primeira em que pode chegar. rota None: nas três.
 # jogo: o que "opcoes" baixa quando a resposta é "baixar". Só vai um convite de jogo por semana.
 # depois: a resposta de quem só leu na semana seguinte.
+# partida: o jogo de uma rodada marcada com quem escreveu. "bora" é de quem já tem o jogo; "baixar", de quem não tem.
 # marcado: fica fora da fila e só chega quando a cena o chama pelo id. anexo: descrição e imagem.
 init 7 python:
     RECADOS = (
@@ -36,6 +37,14 @@ init 7 python:
             opcoes=(("trinta", _("Trinta segundos! Quero essa bainha no trabalho"), _("Te ensino! Só não vale deixar alinhavado pra sempre 😅")),
                     ("domingo", _("Ufa, salvou seu domingo"), _("Salvou! Já marquei de não fazer nada 😅"))),
             depois=("depois", _("Só vi agora! E a cliente, decidiu?"), _("Decidiu! Voltou pra primeira ideia. Eu ri e costurei 😅"))),
+        # Chega na virada da semana 7, ou já no tempo livre da 8 (logic/jogos_conversas.rpy). Depois de aceitar no Papo, a rodada abre.
+        dict(id="jogos_joice", rota=None, semana=7, de="joice", marcado=True, partida="frescobol",
+            textos=(_("Colei o forro da peça e tenho que ficar 10 min sem encostar. Eu vou encostar"),
+                    _("Baixei um de frescobol pra me segurar. Joga uma comigo?")),
+            opcoes=(("bora", _("Bora"), _("Só aviso q eu corro pra bola errada")),
+                    ("baixar", _("Peraí que eu baixo"), _("Espero. A cola tb")),
+                    ("hoje_nao", _("Hoje não consigo"), _("Tranquilo! Vou ficar olhando pra cola então. Ela responde menos q vc 😅"))),
+            depois=("depois", _("Só vi agora! Ainda dá pra jogar uma?"), _("Dá! A cola já secou faz tempo. Agora é só pq eu gostei 😅"))),
         dict(id="sa_s8_risoto", rota="saude", semana=8, de="joice", marcado=True, textos=(),
             opcoes=(("pote", _("Vou guardar. O pote é seu"), _("Oba! Devolvo lavado, prometo 😅")),
                     ("familia", _("Falei tanto assim deles?"), _("Falou! E eu gostei de ouvir")))),
@@ -105,6 +114,8 @@ init 7 python:
     # aparece na lista de assuntos, só nas respostas de quem o recebeu (recado_respostas).
     for _r in RECADOS:
         CHAT_ROTEIROS[_r["de"]].append({"id": "recado_" + _r["id"], "titulo": "", "pergunta": "", "resposta": "", "semana": 9,
+            # Jogar uma rodada, ou não jogar, não muda a amizade.
+            "amizade": "partida" not in _r,
             "opcoes": [{"id": _oid, "texto": _texto, "resposta": _resposta} for _oid, _texto, _resposta in _recado_opcoes(_r)]})
 
     # O que escreve quem recebe uma foto da câmera, já com o celular na mão.
@@ -123,6 +134,8 @@ init 7 python:
 
     # Consultado por conversa_entregar: dizer que baixou põe o jogo no aparelho.
     RECADOS_JOGOS = {"roteiro:recado_%s:baixar:user" % _r["id"]: _r["jogo"] for _r in RECADOS if _r.get("jogo")}
+    RECADOS_JOGOS.update({"roteiro:recado_%s:%s:user" % (_r["id"], _oid): _r["partida"]
+                          for _r in RECADOS if _r.get("partida") for _oid in ("baixar", "depois")})
 
 init 7 python:
     def papo_guardar(cid, entrega, autor=None, foto=None, rotulo=None):
@@ -248,6 +261,9 @@ init 7 python:
                 continue
             else:
                 faltam = r["opcoes"] if chegou[entrega] == chat_semana_contexto() else todas[len(r["opcoes"]):]
+                if r.get("partida"):
+                    fora = "baixar" if r["partida"] in store.jogos_tem else "bora"
+                    faltam = [o for o in faltam if o[0] != fora]
                 if not faltam:
                     continue
             return [{"id": oid, "texto": texto, "resposta": resposta, "assunto_id": assunto} for oid, texto, resposta in faltam]

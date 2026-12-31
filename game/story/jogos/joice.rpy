@@ -55,47 +55,35 @@ label jogos_joice_pombo:
             "{i}O pombo vira de costas para os dois.{/i}"
     return
 
-# Fim da semana 7, por mensagem.
+# Fim da semana 7. O convite fica no Papo: dá para ler na hora ou depois.
 label jogos_joice_frescobol:
     $ jogos_conversas.add("joice_frescobol")
+    # Ela está em casa com a cola, mesmo que a última cena a tenha deixado ocupada. Volta ao que era no fim do label.
+    $ renpy.dynamic("disponivel_joice")
+    $ disponivel_joice = True
     scene bg quarto_noite
     with dissolve
     if papo_entregue("joice", "chega:namoro_apoio"):
         # Na noite do apoio ela já mandou a pessoa dormir.
-        "{i}Na noite seguinte, o celular acende em cima da cama.{/i}"
+        "{i}Na noite seguinte, já em casa.{/i}"
     else:
-        "{i}Domingo à noite. O celular acende em cima da cama.{/i}"
-    call mensagem_recebida_entrada("joice") from _jogos_joice_mensagem
-    show joice portrait at retrato_remoto
-    with dissolve
-    joice "(mensagem) Colei o forro da peça e tenho que ficar 10 min sem encostar. Eu vou encostar"
-    $ papo_guardar("joice", "chega:jogos_joice")
-    joice "(mensagem) Baixei um de frescobol pra me segurar. Joga uma comigo?"
-    $ papo_guardar("joice", "jogos_joice:2")
-    menu (tipo="conversa"):
-        "Bora" if "frescobol" in jogos_tem:
-            $ papo_responder("joice", "jogos_joice:eu", _("Bora"))
-            joice "(mensagem) Só aviso q eu corro pra bola errada"
-        "Peraí que eu baixo" if "frescobol" not in jogos_tem:
-            $ papo_responder("joice", "jogos_joice:eu", _("Peraí que eu baixo"))
-            joice "(mensagem) Espero. A cola tb"
-        "Hoje não consigo":
-            $ papo_responder("joice", "jogos_joice:eu", _("Hoje não consigo"))
-            joice "(mensagem) Tranquilo! Vou ficar olhando pra cola então. Ela responde menos q vc 😅"
-            $ papo_guardar("joice", "jogos_joice:3")
-            hide joice
-            return
-    $ papo_guardar("joice", "jogos_joice:3")
-    # Dá para sair no meio; a conversa segue igual.
+        "{i}Domingo à noite, já em casa.{/i}"
+    call recado_chegando("jogos_joice") from _jogos_joice_chegando
+    return
+
+# Ao fechar a conversa em que a pessoa aceitou. Dá para sair no meio da rodada; a conversa segue igual.
+label jogos_papo_partida(cid):
+    $ renpy.dynamic("jogos_aceite")
+    $ jogos_aceite = jogos_joice_resposta() if cid == "joice" else None
+    if not jogos_aceite:
+        return
     call jogos_partida("frescobol", "joice") from _jogos_joice_partida
-    joice "(mensagem) A cola secou e eu nem vi. Funcionou!"
-    $ papo_guardar("joice", "jogos_joice:4")
-    if namorando():
-        joice "(mensagem) A próxima é na areia. Eu levo a canga e vc me ensina a acertar a bola 💛"
-    else:
-        joice "(mensagem) Um dia a gente joga um de verdade, na areia. Eu levo a canga"
-    $ papo_guardar("joice", "jogos_joice:5")
-    hide joice
+    python:
+        if jogos_aceite != "depois":
+            conversa_entregar("joice", "jogos_joice:3", "joice", __("A cola secou e eu nem vi. Funcionou!"))
+        conversa_entregar("joice", "jogos_joice:4", "joice", __("A próxima é na areia. Eu levo a canga e vc me ensina a acertar a bola 💛") if namorando()
+            else __("Um dia a gente joga um de verdade, na areia. Eu levo a canga"))
+    call chat_no_aparelho("joice") from _jogos_joice_volta
     return
 
 # No próximo encontro com quem jogou com ela.
