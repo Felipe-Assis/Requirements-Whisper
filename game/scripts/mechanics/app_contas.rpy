@@ -81,6 +81,10 @@ init python:
             return "60" if f["cima"] else "=B7/B9"
         return f["v"][int(cel[1:]) - 2]
 
+    def contas_cabe(texto, tam, larg, forte=False, maximo=1):
+        """Quanto estreitar a letra para o texto caber na coluna."""
+        return min(maximo, larg / max(1.0, Text(__(texto), style="app_t", size=tam, bold=forte, substitute=False).size()[0]))
+
     def contas_valor(f, cel):
         if cel == "B7":
             return contas_brl(contas_total(f))
@@ -326,7 +330,7 @@ screen contas_grade(f, cel, larg, grande):
                         background Solid(fundo)
                         xysize (a, alt_l)
                         padding (10, 0)
-                        text nome style "app_t" size t bold forte color "#1d2a30" yalign .5 layout "nobreak" at app_aperta(.86 if n == 8 or (n == 10 and not grande) else 1)
+                        text nome style "app_t" size t bold forte color "#1d2a30" yalign .5 layout "nobreak" at app_aperta(contas_cabe(nome, t, a - 20, forte, .86 if n == 8 or (n == 10 and not grande) else 1))
                     if n == 1:
                         frame:
                             style "empty"
@@ -347,13 +351,14 @@ screen contas_grade(f, cel, larg, grande):
                             hover_background app_fundo("#ffd45e")
                             action [SetScreenVariable("cel", c), SetScreenVariable("escreve", False), SetScreenVariable("texto", "")]
                             alt (__("Célula {cel}: {valor}").format(cel=c, valor=valor or __("vazia")) + (". " + nota if nota else "") + (". " + __("Escolhido") if cel == c else ""))
-                            text valor style "app_t" size t bold forte color ("#8c1d17" if erro else "#1d2a30") hover_color "#1d2a30" align (1.0, .5) layout "nobreak" substitute False at app_aperta(min(1, (b - 20) / max(1.0, Text(valor, style="app_t", size=t, bold=forte, substitute=False).size()[0])))
+                            text valor style "app_t" size t bold forte color ("#8c1d17" if erro else "#1d2a30") hover_color "#1d2a30" align (1.0, .5) layout "nobreak" substitute False at app_aperta(contas_cabe(valor, t, b - 20, forte))
                     frame:
                         style "empty"
                         background Solid(fundo)
                         xysize (larg - nr - a - b - 3, alt_l)
                         padding (8, 0)
-                        text (_("Observação") if n == 1 else contas_nota(f, c)) style "app_t" size app_tam(22) bold (n == 1) color ("#8c1d17" if n > 1 and contas_erro(f, c) else "#46524c") yalign .5 layout "nobreak" substitute False at app_aperta(1 if grande else .86)
+                        $ obs = _("Observação") if n == 1 else contas_nota(f, c)
+                        text obs style "app_t" size app_tam(22) bold (n == 1) color ("#8c1d17" if n > 1 and contas_erro(f, c) else "#46524c") yalign .5 layout "nobreak" substitute False at app_aperta(contas_cabe(obs, app_tam(22), larg - nr - a - b - (19 if grande else 31), n == 1, 1 if grande else .86))
 
 screen contas_leia(larg):
     frame:
