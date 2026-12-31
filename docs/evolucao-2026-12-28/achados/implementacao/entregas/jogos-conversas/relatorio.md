@@ -8,7 +8,8 @@ Modelo Claude Opus 5.6, esforço high, configurados pelo Orca (`ctx_2c8f63127b25
 | Rafa e a louça, uma fala por nível e uma para quem nunca jogou | `game/story/jogos/rafa_louca.rpy`, na cozinha da república | Semanas 4 a 8. A conversa pendente leva o Rafa para a cozinha; na semana 5 o banco da praça vem primeiro |
 | O 720 é do primo, e a volta dele | mesmo arquivo | `louca_sabe_leo` no nível 4, no copo da primeira conversa ou na semana 7. `leo_revanche` é fixado na virada da semana 6 |
 | Mateus, Michelle, Seu Ivo, Joana, Otávio, Jorge, Ingrid e Edson | `game/story/jogos/papos.rpy` | Uma linha de `call` no fim da conversa que já existia |
-| Davi, Seu Ivo e Joana por mensagem, Joice e a cola | `game/story/jogos/recados.rpy` e `joice.rpy` | No fim da semana, no máximo uma mensagem de jogo por semana |
+| Davi, Seu Ivo e Joana por mensagem | `game/story/jogos/recados.rpy` | No fim da semana, no máximo uma mensagem de jogo por semana, contando os convites |
+| Joice e a cola | `joice.rpy` e a entrada `jogos_joice` em `game/data/recados_semanais.rpy` | No Papo, na virada da semana 7 ou no começo do tempo livre da 8, com "Ler agora" e "Depois" |
 | Pilha bonita, pombo na janela, comentário da partida e a confissão no encontro | `joice.rpy` e `game/data/namoro.rpy` | Semanas 4 e 5, encontro seguinte à partida e encontro do namoro |
 | Uma rodada gasta a pausa | `game/story/jogos/pausa.rpy` | Em "Descansar", para quem já tem algum jogo. Mesmo tempo e mesma energia do descanso |
 | César, Davi e Kauã | `pausa.rpy` | Na pausa das semanas 5, 6 e 5, só para quem já jogou a louça |
@@ -21,8 +22,10 @@ As condições ficam em `game/logic/jogos_conversas.rpy`. `jogos_conversas` guar
 - **Rafa na semana 7:** depois da volta do primo, as conversas dos níveis 4 e 5 não aparecem, porque nelas o Rafa ainda estaria surpreso com o 720.
 - **Primo Léo:** a primeira menção diz "Léo, meu primo". O camisa 8 da copa é outra pessoa.
 - **"Ontem" saiu dos comentários de partida:** a conversa pode acontecer dias depois.
-- **Limite de três conversas por semana (2C):** `jogos_recado_da_semana` consulta `recados_cabe`. Sem lugar, a mensagem de jogo não vem. Davi, Seu Ivo e Joana não começam duas conversas na mesma semana. Joice pode começar duas na semana 7, como diz o texto aprovado, desde que caibam nas três. Para quem namora, o convite vem na noite seguinte à do apoio.
-- **Horários:** as mensagens são domingo à noite ou de manhã, sem hora, porque o relógio do jogo ainda marca o fim da cena anterior.
+- **Limite de três conversas por semana (2C):** sem lugar, a mensagem de jogo não vem naquela virada e tenta de novo na seguinte. Seu Ivo e Joana passam na frente, porque a revelação só cabe até a semana 7. Depois vem Davi, que pode chegar da virada da 5 à da 7. Joice fica por último e pode esperar a 8.
+- **Joice duas vezes na mesma semana:** a rodada 10 permite, dentro das três. A conferência de `evo_mensagens.rpy` ganhou essa exceção.
+- **Joice lida só na semana 8:** a resposta passa a ser "Só vi agora! Ainda dá pra jogar uma?", e ela ainda joga.
+- **Horários:** as mensagens da virada ficam sem hora no Papo, porque o relógio do jogo ainda marca o fim da cena anterior. O relógio não muda, e o celular aberto na virada também não mostra a hora no topo.
 - **Textos que escrevi:** as respostas de César, Davi e Kauã, uma segunda ou terceira resposta para Seu Ivo e Joana, e as variações de Rafa quando a conversa chega atrasada. Vale a leitura do dono em voz alta.
 
 ## Encaixes
@@ -35,7 +38,7 @@ Fica para outras frentes:
 - **Coordenação:** extração dos textos em `textos-para-traducao.tsv`.
 
 ## Prova
-Rodada final em 31/12 sobre `2e2afaa2`, já com a main de `74254d6c`. A main avançou depois só em documentos.
+Rodada da primeira entrega, em 31/12, sobre `2e2afaa2`, já com a main de `74254d6c`. A main avançou depois só em documentos.
 
 | Verificação | Resultado |
 |---|---|
@@ -69,7 +72,26 @@ Rodada final em 31/12 sobre `2e2afaa2`, já com a main de `74254d6c`. A main ava
 ## Pendências
 - Não há arte da pia cheia na semana 8: o fundo mostra a cozinha comum.
 - Os textos que escrevi esperam a leitura do dono.
-- Revisão independente do código.
+- Conferência das correções pela revisão independente.
+
+## Revisão do Astra (`rev-jogos-conversas.md`)
+| Achado | Commit | Teste |
+|---|---|---|
+| Duas mensagens de jogo na mesma semana | `b047793d` | `quem_ouve_o_que` |
+| Revelação perdida para o convite de Joice, sem ler depois | `1e44e8c1` | `quem_ouve_o_que`, `joice_frescobol_e_depois`, `joice_ler_depois`, `joice_adiada_para_a_oito` |
+| Rafa e o placar 900 contra 910, com empate | `ab48504a` | `placar_na_semana_oito`, `empate_na_semana_sete` |
+| Joana sem dizer NO DOBRO | `46e69468` | `papos_uma_vez` |
+| Hora errada nas mensagens da virada | `04439c0e` | `recados_guardados`, `joice_ler_depois` |
+| Colega fala da peça sem jogo à vista | `a2cfde71` | `pausa_do_trabalho` |
+| Seu Ivo "em primeiro" para quem já passou dele | `cbdc9354` | `ivo_na_lista` |
+
+**Prova em 31/12 sobre `cbdc9354`:** lint limpo e `jogos_conversas` com 65 de 65. Com os mesmos testes sobre o código revisado (`cda2fdba`), 20 dos 65 falham, com pelo menos uma falha em cada achado.
+
+**Achado durante a correção:** responder pelo Papo dá um ponto de amizade, e conversa de jogo não pode dar. O convite de Joice ficou de fora. Os convites de jogo da 2C continuam dando o ponto, como qualquer mensagem do Papo; não mexi neles.
+
+A suíte `jogos_conversas_capturas` não foi repetida depois da revisão, nem as largas.
+
+Arquivos de outras frentes tocados: `recados_semanais.rpy` (a entrada `jogos_joice`, `recados_tem_jogo` e a escolha entre "Bora" e "Peraí que eu baixo"), `conversas.rpy` (`papo_sem_hora`), `chat_roteiro.rpy` (responder ao convite de Joice não dá amizade), `chat_screen.rpy` (a hora no topo), uma linha em `celular_home.rpy` e uma em `intermissao_fluxo.rpy`, e a conferência de `evo_mensagens.rpy`. A suíte de capturas perdeu o caso da Joice, porque a cena agora é o Papo; as duas imagens dela saem de `jogos_conversas`.
 
 ## Commits
-`77eaaeb4`, `05a61e89`, `92cdc406`, `d8fd7520`, `dc0dcb40` (junção com a main de `74254d6c`), `2e2afaa2` e o deste relatório.
+`77eaaeb4`, `05a61e89`, `92cdc406`, `d8fd7520`, `dc0dcb40` (junção com a main de `74254d6c`), `2e2afaa2` e `cda2fdba`. Depois da revisão, `032397b3` (junção com a main), os sete da tabela acima e o deste relatório.
