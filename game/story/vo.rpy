@@ -61,9 +61,15 @@ init python:
         opcoes = next(a["opcoes"] for a in CHAT_ROTEIROS["vo"] if a["id"] == assunto)
         return [dict(o, assunto_id=assunto) for o in opcoes]
 
+    def vo_espera():
+        """Ligar de volta vale até o fim da semana 4: depois ela já resolveu. Com alguém na linha, não dá.
+        Se o domingo da 4 foi de Joice, o prazo vai até o fim da 5."""
+        encontro = store.encontro_marcado or (store.encontros_feitos[-1] if store.encontros_feitos else None)
+        prazo = 5 if encontro and encontro["semana"] == 4 and encontro["hora"].startswith("domingo") else 4
+        return store.vo_ligacao in ("perdida", "meio") and chat_semana_contexto() <= prazo and not ligacao_ocupado()
+
     def vo_pode_ligar():
-        """Ligar de volta vale até o fim da semana 4: depois ela já resolveu. Com alguém na linha, não dá."""
-        return store.vo_ligacao in ("perdida", "meio") and chat_semana_contexto() <= 4 and not ligacao_ocupado()
+        return vo_espera() and not ligacao_dia_ocupado("vo_s3")
 
     def vo_ponto(menu):
         """Marca onde a conversa está. True para quem ligou de volta e retoma neste mesmo menu."""

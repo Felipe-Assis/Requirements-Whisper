@@ -321,6 +321,8 @@ screen ligacao_linha(ligacao, aberta=None):
                         style "cel_folha_principal"
                         id "ligacao_ligar"
                         action Return(("ligar", lid))
+                elif lid == "vo_s3" and vo_espera():
+                    text _("Hoje não é um bom dia para ligar. Dá para falar com ela depois.") style "cel_escuro" size (27 if maior else 22) id "ligacao_outro_dia"
 
 # ---------------- aplicativo Papo ----------------
 

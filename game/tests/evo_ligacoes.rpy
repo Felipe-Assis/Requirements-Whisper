@@ -138,6 +138,8 @@ init python:
     def rw_lig_anotar_fala(event, interact=True, **kwargs):
         if event == "end" and renpy._rw_lig_ditas is not None:
             renpy._rw_lig_ditas.append(renpy.substitute(store._last_say_what or "", translate=False))
+            if store.inventory_enabled and vo_espera():
+                renpy._rw_lig_livres.append(ligacao_hoje() + (vo_pode_ligar(),))
         # Só as cenas que acertam também a hora; as outras do fim de semana dizem o dia e deixam o relógio parado.
         if (event == "end" and renpy._rw_lig_passos is not None and store.cel_dia and store.cel_dia[1] in RW_LIG_DIAS
                 and renpy.get_filename_line()[0].endswith(("story/ligacoes.rpy", "story/vo.rpy", "story/outras_vagas.rpy", "22_um_convite.rpy"))):
@@ -162,6 +164,7 @@ init python:
 init 999 python:
     renpy._rw_lig_menu = store.menu
     renpy._rw_lig_ditas = None
+    renpy._rw_lig_livres = []
     renpy._rw_lig_passos = None
 
 testsuite evo_ligacoes:
@@ -520,6 +523,61 @@ testsuite evo_ligacoes:
         assert eval len(rw_ligacoes) == 1 and ligacao_em_curso is None and renpy.context_nesting_level() == 0
         click "Seguir"
         pause until "Fala de depois."
+
+    # Um dia, uma ligação, nos dois sentidos: quem liga na sexta e o encontro marcado reservam o dia antes de tocar.
+    testcase dia_de_cada_um:
+        parameter dado = [("startup", "lorena_s4"), ("saude", "heitor_s4"), ("corporativo", "jorge_s4")]
+        $ rw_lig_preparar(dado[0], 4)
+        $ contato_vo, vo_ligacao, vo_parou, cel_dia = True, "meio", "abertura", (3, "domingo")
+        $ agenda_semana_atual = 3
+        $ ligacao_anotar("vo_s3", "perdida")
+        # No mesmo dia em que ela ligou, continuar pode.
+        assert eval vo_pode_ligar()
+        $ agenda_semana_atual, cel_dia = 4, (4, "sexta")
+        assert eval vo_espera() and not vo_pode_ligar()
+        $ rw_lig_menus("primeira")
+        run Call("rw_lig_volta")
+        pause until "No meio de outra cena."
+        advance
+        pause until "Voltou."
+        assert eval vo_ligacao == "meio" and (4, "sexta") not in ligacoes_dias
+        # O botão dá lugar ao aviso, sem perder a conversa.
+        run Jump("rw_lig_celular")
+        advance until screen "celular_inicio"
+        pause 0.3
+        # No Corporativo, o aplicativo dos Contatos se chama Ligações.
+        run Function(renpy.set_focus, "celular_inicio", "celular_app_" + ("ligacoes" if dado[0] == "corporativo" else "contatos"))
+        keysym "K_RETURN"
+        pause until screen "app_contatos"
+        click id "contatos_aba_recentes"
+        pause 0.2
+        click id "ligacao_vo_s3"
+        pause 0.3
+        assert id "ligacao_outro_dia"
+        assert not id "ligacao_ligar"
+        screenshot rw_insp.cap("recentes_outro_dia_" + dado[0], False)
+        # Depois que a ligação fixa tocou, a sexta continua dela.
+        $ ligacao_anotar(dado[1], "atendida")
+        assert eval not vo_pode_ligar()
+        $ cel_dia = (4, "sabado")
+        assert eval vo_pode_ligar()
+        # Encontro marcado no sábado: o dia é de Joice. No domingo dá.
+        $ encontro_marcado = {"programa": "praca", "hora": "sabado_tarde", "objeto": "nada", "semana": 4}
+        assert eval vo_espera() and not vo_pode_ligar()
+        $ cel_dia = (4, "domingo")
+        assert eval vo_pode_ligar()
+        # Encontro no domingo da 4: a conversa espera até a 5.
+        $ encontro_marcado = {"programa": "praca", "hora": "domingo_manha", "objeto": "nada", "semana": 4}
+        assert eval vo_espera() and not vo_pode_ligar()
+        $ agenda_semana_atual, cel_dia = 5, (5, "quarta")
+        assert eval vo_pode_ligar()
+        # No outro sentido: quem liga para a Vó no sábado não marca o encontro para o mesmo sábado.
+        $ encontro_marcado, agenda_semana_atual, cel_dia = None, 4, (4, "sabado")
+        run Call("rw_lig_volta")
+        advance until "Voltou."
+        assert eval vo_ligacao == "feita" and (4, "sabado") in ligacoes_dias
+        assert eval all(m for h, m in encontro_horas("praca", 4) if h.startswith("sabado"))
+        assert eval len({(l["semana"], l["dia"]) for l in rw_ligacoes}) == len(rw_ligacoes) == 2
 
     # "Você ligou" mostra a hora e a semana em que você ligou, e não as da chamada perdida.
     testcase hora_do_retorno:
@@ -1029,8 +1087,12 @@ testsuite evo_ligacoes_percurso:
         parameter rota = ["startup", "saude", "corporativo"]
         parameter atende = [True, False]
         $ autopiloto.ligar(rota, "primeira" if atende else "ultima", forcar=["E o total, mudou?"] if atende else [], mapa="pular", joice=atende)
-        $ renpy._rw_lig_ditas = []
+        $ renpy._rw_lig_ditas, renpy._rw_lig_livres = [], []
         run Start()
         pause until eval autopiloto.terminou() timeout 900
         assert eval autopiloto.relatorio()["motivo"] == "ok" and autopiloto.relatorio()["erros"] == []
         assert eval rw_lig_conferir(rota, atende) == []
+        # Quem recusou a Vó acha dia livre na semana 4, e a sexta fica para quem liga nela.
+        $ renpy.log("rw_lig_livres %s %r" % (rota, list(dict.fromkeys(renpy._rw_lig_livres))))
+        assert eval atende or any(s == 4 and livre for s, _d, livre in renpy._rw_lig_livres)
+        assert eval not any(livre for s, d, livre in renpy._rw_lig_livres if (s, d) == (4, "sexta"))
