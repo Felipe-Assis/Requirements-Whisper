@@ -15,7 +15,7 @@ Modelo: Claude Opus 5.6, esforço high. Branch `evo/3a`, a partir de `24d7ff64`.
 | J03 | No sábado da semana 4, com os dois favores abertos, escolhe entre o Danilo e o Guto, ou nenhum | `st_sabado.rpy` |
 | P12 | Volta ao túnel com o aplicativo na mão, a caminho do demo day | `st_tunel.rpy` |
 | P13 | O brinde da pizza aparece impresso no notebook da mesa, só para quem brindou aos bugs | `st_14`, `st_16` |
-| P14 | Escreve o aviso sobre os dados, e a Bia lê antes do envio | `st_aviso.rpy` |
+| P14 | Escolhe a primeira frase do aviso sobre os dados. Na semana 7, ela muda o que a Rayane faz quando ligam. Texto conferido em 31/12/2026 com o art. 9º da Resolução CD/ANPD nº 15/2024; não é parecer jurídico | `st_aviso.rpy` |
 | Tempo livre | Toda cena opcional tem ao menos uma escolha de resposta, com reação própria. A escolha entrou no lugar de narração | `intermissoes/startup/` |
 | J14 | Dois avisos no fim mostram o que fica para quem chega depois | `st_bastao.rpy` |
 | C07 | Teste animado do café repetido na semana 4 e das duas versões na semana 6, com o componente da 1D | `st_13`, `st_16` |
@@ -24,7 +24,7 @@ Correções só da Startup: o botão novo fica com uma pessoa em cada dez até o
 
 ## Provas
 
-Em cópias exatas da junção com a main (`2861be3d`), cada suíte num processo próprio.
+Na primeira junção com a main (`2861be3d`), em cópias exatas, cada suíte num processo próprio. A segunda junção (`e3aff26d`, com o lote 2) está logo abaixo.
 
 | O que | Resultado |
 |---|---|
@@ -32,7 +32,9 @@ Em cópias exatas da junção com a main (`2861be3d`), cada suíte num processo 
 | Plantão, lançamento, sábado, tempo livre, avisos do fim | 47, 17, 7, 1 e 2 passaram |
 | Peças de leitura, revisão da aprendizagem, teste animado | 3, 45 e 16 passaram |
 | Quadro do GranaGo, café repetido, reserva, fluxo duplicado, planos da Startup | 21, 24, 23, 9 e 7 passaram |
-| Rotas, calendário, agenda, favores e histórias | 8, 19, 61, 7 e 13 passaram |
+| Rotas, ponta a ponta, calendário, agenda, favores e histórias | 8, 8, 19, 61, 7 e 13 passaram |
+| Figurinos, rotina, retornos (continuidade e pessoas), mentoria | 31, 26, 61, 5 e 5 passaram |
+| Startup, com as 18 capturas; 3 capturas do lançamento; 80 do tempo livre | 22, 18, 3 e 80 passaram |
 | Conversas, publicação, passos, revisão, fases, retomada | 7, 11, 8, 30, 7 e 13 passaram |
 | Documentos, jogos, cidade, narração, áudio, última imagem, documentos principais | 61, 22, 33, 6, 11, 43 e 14 passaram |
 | Produtos, celular, aplicativos, quadro, conquistas, retomada na tela, inspeção, direção de cena, olhar | 61, 113, 7, 4, 4, 4, 27, 14 e 6 passaram |
@@ -40,7 +42,42 @@ Em cópias exatas da junção com a main (`2861be3d`), cada suíte num processo 
 
 Tempo livre: o teste repete cada uma das 80 cenas até tocar toda opção, e inclui o descanso com cansaço e em outras semanas.
 
+Falham na main pura também, sem a 3A: `escritorios_profundidade` (`coworking_em_planos`; a mesa passou a ficar na tela em `d4cb168d`) e `favores_integracao` (`mapa_so_oferece_etapas_abertas_na_semana`).
+
+### Segunda junção
+
+Só as suítes próprias, como a coordenação pediu. As largas estão na lista seguinte.
+
+| Suíte | Resultado |
+|---|---|
+| Lint | limpo |
+| `evo_startup`, `evo_plantao`, `evo_lancamento`, `evo_tempo_livre` | 22, 47, 17 e 1 passaram |
+| `evo_startup_capturas`, `evo_sabado_capturas` | 18 e 3 passaram, telas vistas |
+| `evo_sabado`, com os três casos da conta de mensagens | 10 passaram |
+| Aviso do P14: `evo_lancamento` e `evo_lancamento_capturas` de novo | 17 e 3 passaram; o texto cabe inteiro, também com Texto maior |
+
+Commits depois da junção: `fdc85955` (P14), `5e9e5d57` (lugar da foto) e `b95c517a` (teste do mapa). Capturas da última rodada em `X:/dev-tmp/requirements-whisper/evolucao/3a/capturas-f1/`, guardadas até a revisão.
+
+### Suítes largas para a coordenação
+
+| Suíte | Por quê |
+|---|---|
+| `evo_mensagens` | as mensagens da Bia (semana 5) e do Rafa (sábado) entraram na conta da semana, e a semana 4 ganhou uma reserva. O que mais interessa é `percurso` na Startup |
+| `intermissoes` | duas conversas do teste do mapa agora pedem resposta (Bia e Davi, semana 2). Corrigi o teste; a do Davi ainda não rodou. Na última rodada foram 46 certas e esta falha |
+| `favores_campanha` | não terminou em 600 s; os casos passavam até o corte |
+| `evo_emotes`, `emotes_curadoria_20261115`, `interiores_integracao`, `temas_ataque`, `temas_restantes`, `hud_faixa`, `gestos_figurinos` | passam por cenas do tempo livre que ganharam escolha. Se alguma parar, a causa provável é um `advance until` diante do menu novo |
+| `rotas`, `ponta_a_ponta`, `cronologia_semanal`, `agenda_semanal` | passaram na primeira junção; a segunda mexeu na ordem das noites das semanas 6 e 8 |
+| `kanban_granago`, `oficina_trocado`, `favores`, `revisao_aprendizagem` | do pedido original; passaram na primeira junção |
+| Piloto automático na Startup, três modos | passou na primeira junção; faz a rota inteira |
+
 Defeitos plantados numa cópia, para provar que os testes do J05 pegam: registrar o caso como nova tentativa, repetir só o aviso "Adequado" e esconder o papel só no caso. Os três reprovam.
+
+## Junção com o lote 2
+
+- **Semana 6:** a mensagem do Davi chega em casa, depois da cozinha do Rafa.
+- **Semana 7:** a conversa da Bia sobre apagar a conta é guardada e, em seguida, ela lê o aviso.
+- **Semana 8:** ponto de ônibus às 19h40, casa e mensagem da Lorena às 21h, e só depois a quinta cedo.
+- **Conta de mensagens:** `recados_reservas()`, em `recados_semanais.rpy`, guarda na semana 4 o lugar da foto do sábado (autorizado pela coordenação). Se mesmo assim não houver lugar, a foto não chega e quem esperou conta no domingo.
 
 ## Diferenças em relação aos esboços
 
@@ -66,7 +103,7 @@ Defeitos plantados numa cópia, para provar que os testes do J05 pegam: registra
 ## `encaixes.md`
 
 - Fechados: 70 e 214 (o botão novo fica com uma pessoa em cada dez até o almoço de quarta), 71 (a Tainá aprova o texto antes do envio), 81 e 141 (`rw_app_apresentar("copia_rafa", "startup", 6)` na entrega em casa, em `st_rafa_cozinha.rpy`), 84 (avisos com ID em `ST_BASTAO_DEPOIS`), a parte da Startup no 125 e a escolha de resposta no tempo livre (271).
-- Aberto: 82, a leitura de proteção de dados.
+- 82, proteção de dados: a coordenação comparou o aviso com a orientação da ANPD, e os dois parágrafos foram trocados.
 - Fica para a junção da 2E: 281, abrir o GranaGo pelo ícone depois do plantão.
 
 ## Para outras frentes
@@ -83,5 +120,3 @@ Defeitos plantados numa cópia, para provar que os testes do J05 pegam: registra
 ## Falta
 
 - As perguntas de aprendizagem fora do piloto: `st_02`, `st_04`, `st_05`, `st_06`, `st_09` (limite), `st_11` (RF03 e RF08), `st_13`, `st_15`, `st_16` (abordagem), `st_16b` e `st_17` (exclusão).
-
-- P14: leitura de alguém de proteção de dados. O texto está pronto e não bloqueia a entrega.
