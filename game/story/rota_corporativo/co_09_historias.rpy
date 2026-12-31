@@ -117,7 +117,7 @@ label co_09_historias:
         "Preencho automaticamente com 'Resolvido', para não atrasar o atendimento.":
             $ co_erro("co_ok_caso_limite")
             co_mentora "Repetir o estado não explica nada. O [NOME_CO_SOLICITANTE] ia abrir a consulta e ler \"Resolvido: Resolvido\". É o chamado 48213 de novo, com outra roupa."
-        "Proponho manter Em atendimento e orientar o preenchimento, e confirmo com a [NOME_CO_SUPERVISORA]." (ajuda=True, orientacao=_("Sem descrição, publicar Resolvido esconderia do solicitante o que foi feito. Manter Em atendimento e orientar o preenchimento preserva o chamado; a dona da regra precisa confirmar esse comportamento.")):
+        "Mantenho Em atendimento, peço a descrição e confirmo com a [NOME_CO_SUPERVISORA]." (ajuda=True, orientacao=_("Sem descrição, publicar Resolvido esconderia do solicitante o que foi feito. Manter Em atendimento e orientar o preenchimento preserva o chamado; a dona da regra precisa confirmar esse comportamento.")):
             $ co_acerto("co_ok_caso_limite")
             show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
             co_mentora "Perfeito. Com a solução vazia, o chamado não muda de estado e a tela diz o que falta. E quem decide a regra da central é a [NOME_CO_SUPERVISORA]."

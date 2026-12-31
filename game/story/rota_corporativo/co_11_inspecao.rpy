@@ -73,7 +73,7 @@ label co_11_inspecao:
         "Tirar o requisito. Desempenho é problema da infraestrutura.":
             $ co_erro("co_ok_insp_ambiguo")
             co_qualidade "O Compasso lê o mesmo Oracle da central. Sem requisito, ninguém testa carga, e no pico das nove a tela do atendente trava junto."
-        "Definir tempo, percentual, carga e horário do pico, como fizemos na classificação." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
+        "Definir tempo, percentual, carga e horário do pico." (ajuda=True, orientacao=_("Rápida e pico admitem interpretações diferentes. Tempo, percentual de consultas, carga e horário estabelecem uma meta de desempenho que pode ser reproduzida e medida.")):
             $ co_acerto("co_ok_insp_ambiguo")
             show co_qualidade neutral at corp_pos(1240, 0.62)
             co_qualidade "Anotado: até 3 s em 95\% das consultas, com 1.500 usuários simultâneos no pico das 9h. Agora dá para testar."
@@ -103,7 +103,7 @@ label co_11_inspecao:
         "Suspender a RN-07 até que todo chamado tenha uma descrição escrita por uma pessoa.":
             $ co_erro("co_ok_insp_inconsistente")
             co_qualidade "Ela fecha uns 300 chamados de senha por semana. Se ela parar, a fila da central volta a crescer. A regra tem motivo: nasceu de uma greve."
-        "Apontar o conflito e levar a decisão à [NOME_CO_SUPERVISORA], dona da regra, com uma proposta." (ajuda=True, orientacao=_("Duas regras incompatíveis não podem ser satisfeitas ao mesmo tempo. Mostrar o conflito e consultar a dona do processo permite decidir e registrar qual comportamento deve valer.")):
+        "Apontar o conflito e levar a decisão, com uma proposta, à [NOME_CO_SUPERVISORA]." (ajuda=True, orientacao=_("Duas regras incompatíveis não podem ser satisfeitas ao mesmo tempo. Mostrar o conflito e consultar a dona do processo permite decidir e registrar qual comportamento deve valer.")):
             $ co_acerto("co_ok_insp_inconsistente")
             show co_qualidade neutral at corp_pos(1240, 0.62)
             co_qualidade "Exatamente. Isso é inconsistência, e a equipe não decide sozinha. A gente leva para a dona do processo, já com uma sugestão."
