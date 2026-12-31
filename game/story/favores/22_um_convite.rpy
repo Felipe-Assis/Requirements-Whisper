@@ -156,6 +156,8 @@ label encontro_joice(ultima=False):
     $ rw_audio_story = "encontro_atividade"
     call encontro_atividade(ej["programa"], ej_roupa) from _encontro_atividade
     $ ej_perdeu = _return
+    if mar_passeio(ej["programa"], ej["semana"], "sabado"):
+        call mar_joice from _encontro_mar_joice
 
     $ rw_audio_story = "encontro_sim"
     # Conversa final.
@@ -168,6 +170,7 @@ label encontro_joice(ultima=False):
         with dissolve
         $ cam25_sai(0)
         $ cg_mostrar(ej_cg)
+        $ mar_encontro(ej_cg)
         window hide
         pause 1.0
         window auto
