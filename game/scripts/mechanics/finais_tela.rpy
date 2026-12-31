@@ -7,6 +7,14 @@
 # fecha sem encerrar a cena. Só lê o estado (logic/finais.rpy): abrir de novo não muda nada.
 # Com movimento ou transições desligados, tudo aparece pronto e parado.
 
+init -1 python:
+    class FinaisMarca(NoRollback):
+        """A melhor partida da rota antes desta. Voltar a fala não a troca pela partida de agora."""
+        def __init__(self):
+            self.antes = None
+
+default finais_marca = FinaisMarca()
+
 init python:
     RETRO_QUADROS = ("semanas", "conquistas", "numeros", "pessoas", "final", "ranking")
     RETRO_TITULOS = {
@@ -113,8 +121,13 @@ init python:
     def finais_cg_de(cg, rota):
         if cg is None:
             return None
-        cid = "final_equipe_" + rota if cg == "equipe" else "final_" + cg
+        cid = "final_equipe_" + rota if cg == "equipe" else finais_cg_joice() if cg == "joice" else "final_" + cg
         return cid if cid in CGS and cg_disponivel(cid) else None
+
+    def finais_cg_joice():
+        """O banco da praça, com o caderno. A roupa é uma que ela não usou nos encontros desta partida."""
+        usadas = [e.get("look") for e in getattr(store, "encontros_feitos", [])]
+        return encontro_cg("encontro_praca", next((l for l in ("marrom", "azul", "amarelo") if l not in usadas), "marrom"))
 
     def finais_album_cg(fid):
         """Arte do cartão, na rota em que o final apareceu."""
@@ -151,6 +164,17 @@ style retro_papel is frame:
 style retro_tinta is text:
     color "#1d2a30"
     size 26
+
+style retro_area is button:
+    xysize (648, 66)
+    padding (38, 8, 34, 8)
+    background Solid("#fffdf6")
+    hover_background pal_caixa("#fff5c7", "#482d12", 5)
+    selected_background Solid("#ffd98a")
+    selected_hover_background pal_caixa("#fff5c7", "#482d12", 5)
+    hover_foreground rw_marcas("#1d2a30", foco=True)
+    selected_foreground rw_marcas("#1d2a30", marcado=True, x=6)
+    selected_hover_foreground rw_marcas("#1d2a30", marcado=True, x=8)
 
 
 # ---------------- quadros ----------------
@@ -343,10 +367,11 @@ screen retro_quadro_final():
                 vbox:
                     spacing 22
                     text _("O que esta partida guardou") size epi_tam(30) color RETRO_LUZ bold True
-                    for frase in finais_citacoes(rota):
+                    for frase in finais_citacoes(rota) + bastao_resumo():
                         text frase size epi_tam(26) color "#f4eee3" xmaximum 800 substitute False
 
-screen retro_quadro_ranking():
+screen retro_quadro_ranking(area):
+    $ antes = finais_antes()
     $ r = finais_ranking()
     $ maior = texto_maior_ativo()
     $ cid = finais_cg("carreira")
@@ -376,69 +401,122 @@ screen retro_quadro_ranking():
                 yalign 0.5
                 text __("{n} de 100 pontos").format(n=r["total"]) size 40 bold True color "#ffffff" outlines [(2, "#12191d", 0, 0)] id "retro_total" substitute False
                 text finais_txt(r["frase"]) size epi_tam(24) color "#ffffff" outlines [(2, "#12191d", 0, 0)] xmaximum 620 substitute False
+                if antes:
+                    text __("A sua melhor antes desta: {letra}, {n} pontos.").format(letra=antes["letra"], n=antes["total"]) size epi_tam(22) color "#ffffff" outlines [(2, "#12191d", 0, 0)] id "retro_antes" substitute False
 
-    hbox:
-        xalign 0.5
-        ypos 366
-        spacing 28
-        # A ilustração e a faixa aparecem sozinhas antes dos quadros.
-        frame at retro_entra(1, 2.0):
-            style "retro_papel"
-            background Solid("#efe6d2f5")
-            padding (28, 22)
-            xysize (760, 500)
+    # Entre um botão e outro, o clique não fecha a retrospectiva.
+    button:
+        style "empty"
+        pos (116, 352)
+        xysize (1688, 612)
+        keyboard_focus False
+        alt ""
+        action NullAction()
+    # A ilustração e a faixa aparecem sozinhas antes dos quadros.
+    frame at retro_entra(1, 2.0):
+        style "retro_papel"
+        background Solid("#efe6d2f5")
+        padding (16, 14)
+        pos (116, 352)
+        xysize (680, 612)
+        vbox:
+            spacing 6
+            for pid, maximo, nome in FINAIS_PARTES:
+                $ v = r["pontos"][pid]
+                button:
+                    style "retro_area"
+                    id ("retro_area_" + pid)
+                    selected area == pid
+                    alt (__(nome) + ", " + __("{n} de {t} pontos").format(n=round(v), t=maximo) + (", " + __("aberta") if area == pid else ""))
+                    action SetScreenVariable("area", pid)
+                    text __(nome) style "retro_tinta" size epi_tam(22) yalign 0.35 substitute False
+                    text __("{n} de {t}").format(n=round(v), t=maximo) style "retro_tinta" size epi_tam(22) bold True align (1.0, 0.35) substitute False
+                    fixed:
+                        xysize (572, 8)
+                        yalign 1.0
+                        add Solid("#1d2a3033")
+                        if v:
+                            add Solid("#293b43", xysize=(572, 8)) at (retro_barra(v / maximo) if retro_movimento() else Transform(crop=(0.0, 0.0, v / maximo, 1.0)))
+            button:
+                style "retro_area"
+                id "retro_area_passos"
+                selected area == "passos"
+                alt (_("Três passos") if area != "passos" else __("Três passos") + ", " + __("aberta"))
+                action SetScreenVariable("area", "passos")
+                text _("Três passos") style "retro_tinta" size epi_tam(22) yalign 0.5
+    frame at retro_entra(1, 2.2):
+        style "retro_papel"
+        background Solid("#efe6d2f5")
+        padding (30, 22, 16, 18)
+        pos (824, 352)
+        xysize (980, 612)
+        viewport:
+            id "resumo_lista"
+            mousewheel True
+            draggable True
+            pagekeys True
+            scrollbars "vertical"
+            vscrollbar_unscrollable "hide"
+            style_prefix "nb"
             vbox:
-                spacing (8 if maior else 12)
-                for pid, maximo, nome in FINAIS_PARTES:
-                    $ v = r["pontos"][pid]
-                    vbox:
-                        spacing 2
-                        hbox:
-                            xsize 700
-                            text __(nome) style "retro_tinta" size epi_tam(22) substitute False
-                            text "%d / %d" % (round(v), maximo) style "retro_tinta" size epi_tam(22) bold True xalign 1.0 substitute False
-                        fixed:
-                            xysize (700, 12)
-                            add Solid("#1d2a3026")
-                            if v:
-                                add Solid(r["cor"], xysize=(700, 12)) at (retro_barra(v / maximo) if retro_movimento() else Transform(crop=(0.0, 0.0, v / maximo, 1.0)))
-        frame at retro_entra(1, 2.2):
-            style "retro_papel"
-            background Solid("#efe6d2f5")
-            padding (30, 22)
-            xysize (900, 500)
-            viewport:
-                id "resumo_lista"
-                mousewheel True
-                draggable True
-                pagekeys True
-                scrollbars "vertical"
-                vscrollbar_unscrollable "hide"
-                style_prefix "nb"
-                vbox:
-                    spacing 14
-                    if r["proxima"]:
-                        text (__("Três passos para chegar a {letra}, que começa em {n} pontos").format(letra=r["proxima"][0], n=r["proxima"][1]) if r["total"] < r["proxima"][1] else _("Três passos para subir de faixa")):
-                            style "retro_tinta"
-                            size epi_tam(26)
-                            bold True
-                            xmaximum 810
-                            substitute False
-                    else:
-                        text _("Três ideias para outra partida") style "retro_tinta" size epi_tam(26) bold True
-                    if r["limitada"]:
-                        text _("A falha crítica do último ensaio segura o resultado em B, mesmo com pontos de sobra.") style "retro_tinta" size epi_tam(23) color "#8a2f2a" xmaximum 810 id "retro_limitada"
-                    for n, s in enumerate(finais_sugestoes(), 1):
-                        hbox:
-                            spacing 14
-                            text str(n) style "retro_tinta" size epi_tam(26) bold True color "#8a4b2a"
-                            text s style "retro_tinta" size epi_tam(23) xmaximum 760 id ("retro_sugestao_%d" % n) substitute False
-                    text _("O jogo descreve o que aconteceu aqui. Ele não certifica domínio de engenharia de software: isso pede prática com pessoas reais, revisão e retorno de quem usa."):
-                        style "retro_tinta"
-                        size epi_tam(18)
-                        color "#4a5a60"
-                        xmaximum 810
-                        id "retro_aviso"
+                spacing 14
+                if area == "passos":
+                    use retro_passos(r)
+                else:
+                    use retro_area_momentos(area, r, antes)
+                text _("O jogo descreve o que aconteceu aqui. Ele não certifica domínio de engenharia de software: isso pede prática com pessoas reais, revisão e retorno de quem usa."):
+                    style "retro_tinta"
+                    size epi_tam(18)
+                    color "#4a5a60"
+                    xmaximum 890
+                    id "retro_aviso"
+
+screen retro_area_momentos(area, r, antes):
+    $ maximo, nome = next((m, n) for p, m, n in FINAIS_PARTES if p == area)
+    $ momentos = finais_momentos(area)
+    $ passo = finais_passos().get(area)
+    text __(nome) style "retro_tinta" size epi_tam(30) bold True substitute False id "retro_area_nome"
+    if antes:
+        text __("Nesta partida: {n} de {t}. Na sua melhor antes desta: {m} de {t}.").format(n=round(r["pontos"][area]), m=antes["pontos"][area], t=maximo):
+            style "retro_tinta"
+            size epi_tam(22)
+            xmaximum 890
+            id "retro_area_antes"
+            substitute False
+    for m in momentos or [__("O jogo não guardou nenhum momento desta área.")]:
+        frame:
+            style "empty"
+            background Solid("#8a6d1f", xsize=6)
+            padding (22, 2, 0, 2)
+            text m style "retro_tinta" size epi_tam(23) xmaximum 860 substitute False
+    if passo:
+        frame:
+            style "empty"
+            background Solid("#dfd3b4")
+            padding (24, 16)
+            xsize 890
+            vbox:
+                spacing 6
+                text _("Para a próxima partida") style "retro_tinta" size epi_tam(23) bold True
+                text passo style "retro_tinta" size epi_tam(23) xmaximum 842 substitute False id "retro_passo"
+
+screen retro_passos(r):
+    if r["proxima"]:
+        text (__("Três passos para chegar a {letra}, que começa em {n} pontos").format(letra=r["proxima"][0], n=r["proxima"][1]) if r["total"] < r["proxima"][1] else _("Três passos para subir de faixa")):
+            style "retro_tinta"
+            size epi_tam(26)
+            bold True
+            xmaximum 890
+            substitute False
+    else:
+        text _("Três ideias para outra partida") style "retro_tinta" size epi_tam(26) bold True
+    if r["limitada"]:
+        text _("A falha crítica do último ensaio segura o resultado em B, mesmo com pontos de sobra.") style "retro_tinta" size epi_tam(23) color "#8a2f2a" xmaximum 890 id "retro_limitada"
+    for n, s in enumerate(finais_sugestoes(), 1):
+        hbox:
+            spacing 14
+            text str(n) style "retro_tinta" size epi_tam(26) bold True color "#8a4b2a"
+            text s style "retro_tinta" size epi_tam(23) xmaximum 840 id ("retro_sugestao_%d" % n) substitute False
 
 
 # ---------------- a retrospectiva ----------------
@@ -447,6 +525,7 @@ screen resumo_rota(consulta=False, inicio="semanas"):
     modal True
     zorder 110
     default quadro = RETRO_QUADROS.index(inicio)
+    default area = "entrega"
     $ ultimo = len(RETRO_QUADROS) - 1
     $ nome = RETRO_QUADROS[quadro]
     $ fechar = Hide("resumo_rota") if consulta else Return()
@@ -476,7 +555,7 @@ screen resumo_rota(consulta=False, inicio="semanas"):
         elif nome == "final":
             use retro_quadro_final
         else:
-            use retro_quadro_ranking
+            use retro_quadro_ranking(area)
 
     frame:
         background Solid("#12191dcc")
