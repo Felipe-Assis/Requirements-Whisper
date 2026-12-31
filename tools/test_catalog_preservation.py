@@ -64,10 +64,10 @@ class CatalogPreservationTests(unittest.TestCase):
             "game/data/items.rpy": b"",
             "game/script.rpy": b"label start:\n    call scene_1_quarto from _scene_1_quarto\n    return\n",
             "game/story/act1_descoberta/scene_1_quarto.rpy": '''label scene_1_quarto:
-    $ add_to_inventory("notebook")
-    $ add_to_inventory("celular")
-    $ add_to_inventory("bloco_de_notas")
-    $ add_to_inventory("caneta")
+    if abertura_direto:
+        call abertura_atalho from _abertura_atalho
+    else:
+        call abertura_manha from _abertura_manha
     show screen inventory_button
     call curriculo_preencher from _scene_1_curriculo
     call portal_vagas_candidatura from _scene_1_portal_vagas
@@ -75,6 +75,20 @@ class CatalogPreservationTests(unittest.TestCase):
     $ add_to_inventory("mochila")
     $ add_to_inventory("garrafinha")
     jump scene_2_escritorio
+
+label abertura_atalho:
+    $ add_to_inventory("notebook")
+    $ add_to_inventory("celular")
+    $ add_to_inventory("bloco_de_notas")
+    $ add_to_inventory("caneta")
+    return
+
+label abertura_manha:
+    $ add_to_inventory("celular")
+    $ add_to_inventory("notebook")
+    $ add_to_inventory("bloco_de_notas")
+    $ add_to_inventory("caneta")
+    return
 ''',
             "game/scripts/mechanics/portal_vagas.rpy": '''label curriculo_preencher:
     call screen curriculo_inicial
@@ -91,6 +105,7 @@ label portal_vagas_candidatura:
     call screen portal_vagas
     $ renpy.dynamic("portal_vaga_escolhida")
     $ portal_vaga_escolhida = _return
+    $ portal_rascunho = ""
     if portal_vaga_escolhida in ("saude", "startup", "corporativo"):
         $ chosen_job = portal_vaga_escolhida
         $ inventario_feedback("confirmacao", "ui_confirm", 1)
@@ -104,8 +119,15 @@ screen portal_vagas():
             action Show("portal_confirmacao", rota=vaga["id"])
 
 screen portal_confirmacao(rota):
-    textbutton _("Confirmar candidatura"):
+    vpgrid:
+        for m in MOTIVOS_ESTAGIO:
+            textbutton __(m[1]):
+                id ("portal_motivo_" + m[0])
+                selected (motivo_estagio == m[0])
+                action SetVariable("motivo_estagio", m[0])
+    textbutton _("Enviar"):
         id "portal_confirmar"
+        sensitive bool(motivo_estagio)
         action [Hide("portal_confirmacao"), Return(rota)]
 ''',
             "game/logic/inventory.rpy": '''init python:
@@ -521,6 +543,64 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
                 self.write_fixture(relative, original.replace(old, new))
                 self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
 
+    def test_intro_checks_each_path_and_common_order(self):
+        self.assertEqual([], self.findings())
+        relative = "game/story/act1_descoberta/scene_1_quarto.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        common, shortcut, morning = original.split("\nlabel ")
+        for path in (shortcut, morning):
+            others = [part for part in (common, shortcut, morning) if part is not path]
+            for item in ("notebook", "celular", "bloco_de_notas", "caneta"):
+                line = f'    $ add_to_inventory("{item}")\n'
+                for new in ("", "    if False:\n    " + line, "    return\n" + line):
+                    with self.subTest(path=path.split(":")[0], item=item, mutation=new):
+                        self.write_fixture(relative, "\nlabel ".join(others + [path.replace(line, new)]))
+                        self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+            with self.subTest(path=path.split(":")[0], mutation="sem o caminho"):
+                self.write_fixture(relative, "\nlabel ".join(others))
+                self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+        backpack, bottle = ('    $ add_to_inventory("%s")\n' % item for item in ("mochila", "garrafinha"))
+        invite = "    call convite_candidatura from _scene_1_convite\n"
+        button = "    show screen inventory_button\n"
+        for old, new in (
+            ("        call abertura_atalho from _abertura_atalho", "        call abertura_manha from _abertura_atalho"),
+            ("        call abertura_manha from _abertura_manha", "        pass"),
+            (backpack + bottle, bottle + backpack),
+            (invite + backpack, backpack + invite),
+            ("    if abertura_direto:", button + "    if abertura_direto:"),
+            (button, "    jump scene_2_escritorio\n" + button),
+        ):
+            with self.subTest(mutation=new):
+                self.assertIn(old, original)
+                self.write_fixture(relative, original.replace(old, new))
+                self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+
+    def test_send_requires_the_reason_answered(self):
+        self.assertEqual([], self.findings())
+        relative = "game/scripts/mechanics/portal_vagas.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        sensitive = "        sensitive bool(motivo_estagio)\n"
+        choice = 'action SetVariable("motivo_estagio", m[0])'
+        for old, new in (
+            (sensitive, ""),
+            (sensitive, "        sensitive True\n"),
+            (sensitive, "        sensitive False\n"),
+            (sensitive, "        sensitive not motivo_estagio\n"),
+            (sensitive, "        sensitive bool(motivo_estagio) or True\n"),
+            (sensitive, sensitive + "        sensitive True\n"),
+            (choice, "action NullAction()"),
+            (choice, 'action SetVariable("motivo_estagio", "")'),
+            (choice, choice + "\n                sensitive False"),
+            ("for m in MOTIVOS_ESTAGIO:", "for m in []:"),
+            ("    vpgrid:", "    if False:"),
+            ("    vpgrid:", '    on "show" action SetVariable("motivo_estagio", "casa")\n    vpgrid:'),
+            ("    vpgrid:", '    $ motivo_estagio = "casa"\n    vpgrid:'),
+        ):
+            with self.subTest(mutation=new):
+                self.assertIn(old, original)
+                self.write_fixture(relative, original.replace(old, new))
+                self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+
     def test_intro_requires_backpack_activation_at_supported_level(self):
         self.assertEqual([], self.findings())
         relative = "game/story/act1_descoberta/scene_1_quarto.rpy"
@@ -529,7 +609,7 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             "    show screen inventory_button",
             "    if False:\n        show screen inventory_button"))
         self.assertFalse(CHECKER._intro_portal_valid(
-            CHECKER._scope((self.repo / relative).read_text(encoding="utf-8"), "label scene_1_quarto:"),
+            (self.repo / relative).read_text(encoding="utf-8"),
             (self.repo / "game/scripts/mechanics/portal_vagas.rpy").read_text(encoding="utf-8")))
         self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
 
@@ -554,7 +634,6 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         for relative, widget_id in (
             ("game/scripts/mechanics/inventory_screen.rpy", "hud_mochila"),
             ("game/scripts/mechanics/portal_vagas.rpy", "portal_candidatar"),
-            ("game/scripts/mechanics/portal_vagas.rpy", "portal_confirmar"),
         ):
             original = (self.repo / relative).read_text(encoding="utf-8")
             line = next(line for line in original.splitlines() if line.strip() == f'id "{widget_id}"')
