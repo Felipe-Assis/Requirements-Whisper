@@ -113,7 +113,7 @@ LUGARES = {
     "st_mobile sentado": (
         "rota_startup/st_07_social.rpy", "rota_startup/st_09_historias.rpy", "rota_startup/st_10_almoco.rpy",
         "rota_startup/st_13_arquitetura.rpy", "rota_startup/st_16_codificacao.rpy", "rota_startup/st_16b_duas_noites.rpy",
-        "rota_startup/st_18_lancamento.rpy"),
+        "rota_startup/st_18_lancamento.rpy", "rota_startup/st_plantao.rpy"),
     "st_qualidade sentada": (
         "rota_startup/st_06_classificacao.rpy", "rota_startup/st_07_social.rpy", "rota_startup/st_10_almoco.rpy",
         "rota_startup/st_11_inspecao.rpy", "rota_startup/st_15_gestao.rpy", "rota_startup/st_16_codificacao.rpy",

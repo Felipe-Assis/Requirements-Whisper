@@ -156,8 +156,16 @@ label st_18_lancamento:
     with dissolve
     $ cam25_sai(1.0)
 
+    # O botão novo está com uma pessoa em cada dez, e uma delas é a Bia.
+    call st_plantao_quarta from _st18_plantao_quarta
+
     # Tempo livre da semana 8, depois do pico (quarta, 13h30-17h).
     call im_intermissao(8) from _im_startup_s8
+
+    $ localidades_conteudo_limpar()
+    call st_letra_escreve from _st18_letra_escreve
+    call st_plantao_noite from _st18_plantao_noite
+    $ st_plantao_ampliar()
 
     # Quinta: todos estão juntos no demo day.
     $ set_available()
@@ -310,7 +318,13 @@ label st_18_lancamento:
 
     $ cg_mostrar("u5")
     st_estudante "Uns dois meses atrás, eu tava no ônibus e fui lançar o almoço, R$ 20. A internet caiu, eu toquei de novo, e o almoço apareceu duas vezes. Achei que tinha perdido dinheiro! Desinstalei e fiquei três dias sem usar."
-    st_estudante "Semana passada eu lancei o bandejão, R$ 4,50, dentro do túnel, e apareceu uma vez só. E, quando eu lancei errado, consegui apagar!"
+    st_estudante "Semana passada eu lancei o bandejão, R$ 4,50, dentro do túnel, e apareceu uma vez só."
+    if st_plantao and st_plantao["decisao"] == "desligar":
+        st_estudante "Ontem eu fui apagar um gasto e levei um susto. Liguei pra eles, e tiraram o botão do ar no mesmo dia. Eu prefiro assim!"
+    elif st_plantao and st_plantao["decisao"] == "esperar":
+        st_estudante "O botão de apagar ainda não tá bom. Eu liguei ontem, e eles sabem. Por enquanto, eu anoto no papel."
+    else:
+        st_estudante "Ontem eu fui apagar um gasto e levei um susto. Liguei pra eles, e à noite já tava arrumado!"
     st_estudante "Eu só quero saber, tipo assim, quanto sobra até a bolsa cair. E agora eu sei."
     show st_ceo neutral at st_lugar("longe")
     show st_estudante neutral at st_lugar("lado")
@@ -445,6 +459,8 @@ label st_18_lancamento:
     $ set_available("all")
 
     "{i}Em casa, você abre o app e olha a lista do mês. Cada gasto aparece uma vez.{/i}"
+    if st_letra and st_letra["lida"] and st_letra_resultado()[2] and st_granago_percentual == 100:
+        "{i}Você toca em Ajuda. A frase que a Bia leu no ponto de ônibus está lá, igual: “Como apagar um gasto”.{/i}"
     $ cam25_foco(0.60, 0.46, 1.10, t=6.0)
     "{i}Sete semanas atrás, um lanche de R$ 7 apareceu duas vezes depois do túnel. Hoje você ouviu a Bia contar no palco que já consegue conferir o total.{/i}"
     "{i}Você pensa no caminho: a queixa virou requisito, o requisito virou teste, o teste virou uma versão nas lojas. Ninguém pulou etapa. Só fez cada uma menor.{/i}"
