@@ -4421,7 +4421,7 @@
    "numero_de_falas": 64,
    "numero_de_falas_tsv": 0,
    "idade": {
-    "status": "confirmada",
+    "status": "dita",
     "anos": 10,
     "fonte": "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/README.md:21"
    },
@@ -4483,7 +4483,7 @@
    "numero_de_falas": 21,
    "numero_de_falas_tsv": 0,
    "idade": {
-    "status": "confirmada",
+    "status": "dita",
     "anos": 10,
     "motivo": "Dez anos, quase onze.",
     "fonte": "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/README.md:27"
