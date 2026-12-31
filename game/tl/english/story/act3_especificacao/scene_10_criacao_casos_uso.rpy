@@ -4,7 +4,7 @@
 translate english scene_10_criacao_casos_uso_b1a53850:
 
     # "{i}Você ouve as teclas e sente o cheiro de café passado na hora.{/i}"
-    "{i}Você ouve as teclas e sente o cheiro de café passado na hora.{/i}"
+    "{i}You hear the keys and smell freshly brewed coffee.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:16
 translate english scene_10_criacao_casos_uso_f4251f29:
@@ -16,13 +16,13 @@ translate english scene_10_criacao_casos_uso_f4251f29:
 translate english scene_10_criacao_casos_uso_f329e3f2:
 
     # "{i}Você senta ao lado de [NOME_DEVELOPER_REQUIREMENTS] e abre o notebook. Juntos, começam a mapear os passos do cadastro de pacientes, histórico de saúde e registro de atendimentos.{/i}"
-    "{i}Você senta ao lado de [NOME_DEVELOPER_REQUIREMENTS] e abre o notebook. Juntos, começam a mapear os passos do cadastro de pacientes, histórico de saúde e registro de atendimentos.{/i}"
+    "{i}You sit down next to [NOME_DEVELOPER_REQUIREMENTS] and open your laptop. Together, you start mapping the steps for patient registration, health history and appointment records.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:22
 translate english scene_10_criacao_casos_uso_a6e8d40a:
 
     # developer_requirements "Vamos pelo UC1, Cadastro de Paciente. Que dados entram? Nome, idade, endereço, profissão, escolaridade, telefone, por aí vai."
-    developer_requirements "Vamos pelo UC1, Cadastro de Paciente. Que dados entram? Nome, idade, endereço, profissão, escolaridade, telefone, por aí vai."
+    developer_requirements "Let's go with UC1, Patient Registration. What data goes in? Name, age, address, occupation, education, phone, and so on."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:23
 translate english scene_10_criacao_casos_uso_423e1e1d:
@@ -34,7 +34,7 @@ translate english scene_10_criacao_casos_uso_423e1e1d:
 translate english scene_10_criacao_casos_uso_e1d83fb3:
 
     # "{i}Vocês discutem o fluxo principal: profissional logado, acessa 'Novo Paciente', preenche formulário, salva, sistema armazena e confirma. Também anotam exceções: e se faltar conexão? E se faltar campo obrigatório?{/i}"
-    "{i}Vocês discutem o fluxo principal: profissional logado, acessa 'Novo Paciente', preenche formulário, salva, sistema armazena e confirma. Também anotam exceções: e se faltar conexão? E se faltar campo obrigatório?{/i}"
+    "{i}You discuss the main flow: a logged-in professional opens ‘New Patient’, fills in the form, saves, and the system stores it and confirms. You also write down exceptions: what if the connection drops? What if a required field is missing?{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:30
 translate english scene_10_criacao_casos_uso_d67aa784:
@@ -46,7 +46,7 @@ translate english scene_10_criacao_casos_uso_d67aa784:
 translate english scene_10_criacao_casos_uso_4a5eaa61:
 
     # "{i}Vocês já visualizam os próximos casos de uso essenciais: registro de comorbidades clínicas (UC3), psiquiátricas (UC4), uso de substâncias (UC6, UC7), escalas HAD, AUDIT e Fagerström.{/i}"
-    "{i}Vocês já visualizam os próximos casos de uso essenciais: registro de comorbidades clínicas (UC3), psiquiátricas (UC4), uso de substâncias (UC6, UC7), escalas HAD, AUDIT e Fagerström.{/i}"
+    "{i}You can already picture the next essential use cases: recording clinical comorbidities (UC3), psychiatric ones (UC4), substance use (UC6, UC7), and the HAD, AUDIT and Fagerström scales.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:36
 translate english scene_10_criacao_casos_uso_c098a72a:
@@ -58,25 +58,25 @@ translate english scene_10_criacao_casos_uso_c098a72a:
 translate english scene_10_criacao_casos_uso_63ff2e81:
 
     # "{i}Durante o mapeamento do fluxo de registro de exames, surge uma dúvida técnica sobre dependências entre módulos.{/i}"
-    "{i}Durante o mapeamento do fluxo de registro de exames, surge uma dúvida técnica sobre dependências entre módulos.{/i}"
+    "{i}While mapping the flow for recording exams, a technical question comes up about dependencies between modules.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:41
 translate english scene_10_criacao_casos_uso_f8a1a4f0:
 
     # "{i}Você decide enviar uma mensagem rápida para [NOME_DEVELOPER_PROJECT], conhecido por ser direto e eficiente, pedindo uma revisão do diagrama de entidades.{/i}"
-    "{i}Você decide enviar uma mensagem rápida para [NOME_DEVELOPER_PROJECT], conhecido por ser direto e eficiente, pedindo uma revisão do diagrama de entidades.{/i}"
+    "{i}You decide to send a quick message to [NOME_DEVELOPER_PROJECT], known for being direct and efficient, asking for a review of the entity diagram.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:44
 translate english scene_10_criacao_casos_uso_9e6fbfed:
 
     # developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
-    developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios."
+    developer_project "(message in the chat) I saw your diagram. Just be careful not to create a circular dependency between the patient, exam and follow-up modules. Better to separate data persistence from business logic."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:46
 translate english scene_10_criacao_casos_uso_3e1913df:
 
     # developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]. Assim dá pra mexer na regra sem ter que mexer em como os dados são guardados."
-    developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]. Assim dá pra mexer na regra sem ter que mexer em como os dados são guardados."
+    developer_requirements "Good one, [NOME_DEVELOPER_PROJECT]. That way we can change the rule without having to change how the data is stored."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:52
 translate english scene_10_criacao_casos_uso_df600a74:
@@ -100,7 +100,7 @@ translate english scene_10_criacao_casos_uso_cbc9d2fc:
 translate english scene_10_criacao_casos_uso_371b87d2:
 
     # "{i}Após algumas horas intensas, vocês decidem fazer uma pausa para alongar e conversar.{/i}"
-    "{i}Após algumas horas intensas, vocês decidem fazer uma pausa para alongar e conversar.{/i}"
+    "{i}After a few intense hours, you decide to take a break to stretch and talk.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:72
 translate english scene_10_criacao_casos_uso_25410a8c:
@@ -130,19 +130,19 @@ translate english scene_10_criacao_casos_uso_8fde23fd:
 translate english scene_10_criacao_casos_uso_55b8d95c:
 
     # developer_requirements "Que bom que ela vai ler também. Às vezes a gente escreve pensando num caminho só e nem percebe."
-    developer_requirements "Que bom que ela vai ler também. Às vezes a gente escreve pensando num caminho só e nem percebe."
+    developer_requirements "I'm glad she's going to read it too. Sometimes we write thinking of just one path and don't even notice."
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:95
 translate english scene_10_criacao_casos_uso_46186512:
 
     # "{i}Você salva o rascunho com cadastro, histórico, comorbidades, escalas e acompanhamento. A integração fica para discutir.{/i}"
-    "{i}Você salva o rascunho com cadastro, histórico, comorbidades, escalas e acompanhamento. A integração fica para discutir.{/i}"
+    "{i}You save the draft with registration, history, comorbidities, scales and follow-up. Integration is left for discussion.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:96
 translate english scene_10_criacao_casos_uso_d955d62a:
 
     # "{i}As colaborações estão fluindo cada vez melhor e, a cada etapa, o sistema vai ganhando forma nos detalhes.{/i}"
-    "{i}As colaborações estão fluindo cada vez melhor e, a cada etapa, o sistema vai ganhando forma nos detalhes.{/i}"
+    "{i}You're all working together better and better and, step by step, the system takes shape in the details.{/i}"
 
 # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:25
 translate english scene_10_criacao_casos_uso_d677127b:
@@ -178,16 +178,16 @@ translate english strings:
 
     # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:68
     old "Durante a pausa, sobre o que você quer conversar com [NOME_DEVELOPER_REQUIREMENTS]?"
-    new "Durante a pausa, sobre o que você quer conversar com [NOME_DEVELOPER_REQUIREMENTS]?"
+    new "During the break, what do you want to talk about with [NOME_DEVELOPER_REQUIREMENTS]?"
 
     # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:68
     old "Pergunto sobre desafios enfrentados em projetos antigos."
-    new "Pergunto sobre desafios enfrentados em projetos antigos."
+    new "I ask about challenges faced in old projects."
 
     # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:68
     old "Pergunto como manter o time motivado em tarefas repetitivas."
-    new "Pergunto como manter o time motivado em tarefas repetitivas."
+    new "I ask how to keep the team motivated in repetitive tasks."
 
     # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:68
     old "Falo sobre como a universidade está ajudando no trabalho."
-    new "Falo sobre como a universidade está ajudando no trabalho."
+    new "I talk about how university is helping me at work."

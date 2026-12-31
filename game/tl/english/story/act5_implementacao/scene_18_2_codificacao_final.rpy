@@ -16,7 +16,7 @@ translate english scene_18_2_codificacao_final_dca0a7f3:
 translate english scene_18_2_codificacao_final_4bb0d76d:
 
     # "{i}No diff, identifica:\n1. Função pouco legível\n2. Campo sem validação\n3. Documentação técnica desatualizada{/i}"
-    "{i}No diff, identifica:\n1. Função pouco legível\n2. Campo sem validação\n3. Documentação técnica desatualizada{/i}"
+    "{i}In the diff, you spot:\n1. A function that's hard to read\n2. A field with no validation\n3. Outdated technical documentation{/i}"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:33
 translate english scene_18_2_codificacao_final_ef7e728c:
@@ -46,43 +46,43 @@ translate english scene_18_2_codificacao_final_0bb5b41d:
 translate english scene_18_2_codificacao_final_cd1691b8:
 
     # "{i}Checklist de revisão preenchido:{/i}"
-    "{i}Checklist de revisão preenchido:{/i}"
+    "{i}Review checklist filled in:{/i}"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:55
 translate english scene_18_2_codificacao_final_84108b3b:
 
     # "✔ Função refatorada"
-    "✔ Função refatorada"
+    "✔ Function refactored"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:57
 translate english scene_18_2_codificacao_final_3135b056:
 
     # "✖ Falta refatorar a função"
-    "✖ Falta refatorar a função"
+    "✖ Function still needs refactoring"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:59
 translate english scene_18_2_codificacao_final_be5149d4:
 
     # "✔ Validação implementada"
-    "✔ Validação implementada"
+    "✔ Validation implemented"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:61
 translate english scene_18_2_codificacao_final_9b188b93:
 
     # "✖ Falta implementar a validação"
-    "✖ Falta implementar a validação"
+    "✖ Validation still missing"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:63
 translate english scene_18_2_codificacao_final_fa65ab9e:
 
     # "✔ Documentação revisada"
-    "✔ Documentação revisada"
+    "✔ Documentation reviewed"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:65
 translate english scene_18_2_codificacao_final_bbdadc8a:
 
     # "✖ Falta revisar a documentação"
-    "✖ Falta revisar a documentação"
+    "✖ Documentation still needs review"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:70
 translate english scene_18_2_codificacao_final_868ff451:
@@ -106,7 +106,7 @@ translate english scene_18_2_codificacao_final_c9f47bee:
 translate english scene_18_2_codificacao_final_450b0087:
 
     # developer_coding positive "Boa. Quando eu for revisar o código, já vou saber por que você fez assim."
-    developer_coding positive "Boa. Quando eu for revisar o código, já vou saber por que você fez assim."
+    developer_coding positive "Good. When I review the code, I'll already know why you did it this way."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:87
 translate english scene_18_2_codificacao_final_6b52789d:
@@ -130,19 +130,19 @@ translate english scene_18_2_codificacao_final_0a0f3538:
 translate english scene_18_2_codificacao_final_c68f74f6:
 
     # "Você refatorou a função e colocou a validação no campo."
-    "Você refatorou a função e colocou a validação no campo."
+    "You refactored the function and added the validation to the field."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:105
 translate english scene_18_2_codificacao_final_b1a74adf:
 
     # "Sua demonstração foi elogiada por todos!"
-    "Sua demonstração foi elogiada por todos!"
+    "Everyone praised your demo!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:111
 translate english scene_18_2_codificacao_final_6a9fa60c:
 
     # "Documentação detalhada do PR facilita a vida da equipe!"
-    "Documentação detalhada do PR facilita a vida da equipe!"
+    "Detailed PR documentation makes the team's life easier!"
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:115
 translate english scene_18_2_codificacao_final_34895818:
@@ -154,7 +154,7 @@ translate english scene_18_2_codificacao_final_34895818:
 translate english scene_18_2_codificacao_final_813b1c09:
 
     # "Você ganha o item 'Mindfulness Dev' no inventário."
-    "Você ganha o item 'Mindfulness Dev' no inventário."
+    "You get the ‘Mindfulness Dev’ item in your inventory."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:121
 translate english scene_18_2_codificacao_final_b2ab69bb:
@@ -172,7 +172,7 @@ translate english scene_18_2_codificacao_final_c06b73d7:
 translate english scene_18_2_codificacao_final_1b511769:
 
     # "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer."
-    "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer."
+    "Module delivered and feedback received. The checklist shows what you reviewed and what's left to do."
 
 # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:142
 translate english scene_18_2_codificacao_final_fa8893ef:
@@ -196,36 +196,36 @@ translate english strings:
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:28
     old "Qual revisão deseja fazer agora?"
-    new "Qual revisão deseja fazer agora?"
+    new "Which review do you want to do now?"
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:28
     old "Refatora a função para código limpo."
-    new "Refatora a função para código limpo."
+    new "Refactor the function into clean code."
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:28
     old "Adiciona validação ao campo."
-    new "Adiciona validação ao campo."
+    new "Add validation to the field."
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:28
     old "Chama [NOME_DEVELOPER_QUALITY] para revisar documentação."
-    new "Chama [NOME_DEVELOPER_QUALITY] para revisar documentação."
+    new "Call [NOME_DEVELOPER_QUALITY] to review the documentation."
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:28
     old "Pede dica para [NOME_DEVELOPER_AI] sobre automação de testes."
-    new "Pede dica para [NOME_DEVELOPER_AI] sobre automação de testes."
+    new "Ask [NOME_DEVELOPER_AI] for a tip on test automation."
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:74
     old "Como você encaminha o módulo para a equipe?"
-    new "Como você encaminha o módulo para a equipe?"
+    new "How do you hand the module over to the team?"
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:74
     old "Faz uma demo para a equipe antes de dar merge."
-    new "Faz uma demo para a equipe antes de dar merge."
+    new "Give the team a demo before merging."
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:74
     old "Comenta no pull request e detalha as decisões tomadas."
-    new "Comenta no pull request e detalha as decisões tomadas."
+    new "Comment on the pull request and explain the decisions made."
 
     # game/story/act5_implementacao/scene_18_2_codificacao_final.rpy:74
     old "Entrega direto, mas deixa um recado avisando no grupo."
-    new "Entrega direto, mas deixa um recado avisando no grupo."
+    new "Deliver it straight away, but leave a message in the group chat."

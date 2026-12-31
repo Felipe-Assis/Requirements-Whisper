@@ -4,19 +4,19 @@
 translate english scene_11_almoco_equipe_89960f50:
 
     # "{i}O relógio marca o início da tarde. A equipe se reúne no refeitório para o almoço. As mesas estão cheias de bandejas, risadas e conversas paralelas.{/i}"
-    "{i}O relógio marca o início da tarde. A equipe se reúne no refeitório para o almoço. As mesas estão cheias de bandejas, risadas e conversas paralelas.{/i}"
+    "{i}The clock marks the start of the afternoon. The team gathers in the cafeteria for lunch. The tables are full of trays, laughter and side conversations.{/i}"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:13
 translate english scene_11_almoco_equipe_1f5d6139:
 
     # "{i}Você percebe [NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI] discutindo animados sobre scripts; [NOME_DEVELOPER_CODING] trocando ideias com [NOME_DEVELOPER_PROJECT]; [NOME_DEVELOPER_QUALITY] ouvindo uma história engraçada de [NOME_DEVELOPER_SECURITY]; enquanto [NOME_DEVELOPER_REQUIREMENTS] revisa algo no notebook, de olho nas conversas.{/i}"
-    "{i}Você percebe [NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI] discutindo animados sobre scripts; [NOME_DEVELOPER_CODING] trocando ideias com [NOME_DEVELOPER_PROJECT]; [NOME_DEVELOPER_QUALITY] ouvindo uma história engraçada de [NOME_DEVELOPER_SECURITY]; enquanto [NOME_DEVELOPER_REQUIREMENTS] revisa algo no notebook, de olho nas conversas.{/i}"
+    "{i}You notice [NOME_DEVELOPER_TEST] and [NOME_DEVELOPER_AI] talking excitedly about scripts; [NOME_DEVELOPER_CODING] trading ideas with [NOME_DEVELOPER_PROJECT]; [NOME_DEVELOPER_QUALITY] listening to a funny story from [NOME_DEVELOPER_SECURITY]; while [NOME_DEVELOPER_REQUIREMENTS] reviews something on her laptop, keeping an eye on the conversations.{/i}"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:14
 translate english scene_11_almoco_equipe_628add2e:
 
     # "{i}Você pega sua comida e pode escolher onde sentar.{/i}"
-    "{i}Você pega sua comida e pode escolher onde sentar.{/i}"
+    "{i}You get your food and can choose where to sit.{/i}"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:33
 translate english scene_11_almoco_equipe_bbde140d:
@@ -220,7 +220,7 @@ translate english scene_11_almoco_equipe_7836dc50:
 translate english scene_11_almoco_equipe_9e2eb012:
 
     # developer_requirements "Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta."
-    developer_requirements "Passem lá na sala depois! Se alguém quiser testar uma ideia, a porta tá aberta."
+    developer_requirements "Stop by the room later! If anyone wants to test an idea, the door's open."
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:198
 translate english scene_11_almoco_equipe_71c0e36c:
@@ -256,13 +256,13 @@ translate english scene_11_almoco_equipe_a1c8f068:
 translate english scene_11_almoco_equipe_85fdb29d:
 
     # "{i}O almoço termina em clima leve, com risos e provocações saudáveis entre os colegas.{/i}"
-    "{i}O almoço termina em clima leve, com risos e provocações saudáveis entre os colegas.{/i}"
+    "{i}Lunch ends in a light mood, with laughter and friendly teasing among colleagues.{/i}"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:228
 translate english scene_11_almoco_equipe_cff86b0c:
 
     # "{i}Hora de voltar ao trabalho, agora com mais confiança para encarar as próximas etapas do projeto.{/i}"
-    "{i}Hora de voltar ao trabalho, agora com mais confiança para encarar as próximas etapas do projeto.{/i}"
+    "{i}Time to go back to work, now with more confidence to face the project's next steps.{/i}"
 
 # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:19
 translate english scene_11_almoco_equipe_276d511c:
@@ -298,60 +298,56 @@ translate english strings:
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:16
     old "Você pode escolher com quem iniciar a conversa:"
-    new "Você pode escolher com quem iniciar a conversa:"
+    new "You can choose who to start talking to:"
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:16
     old "Sentar com [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT]."
-    new "Sentar com [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT]."
+    new "Sit with [NOME_DEVELOPER_CODING] and [NOME_DEVELOPER_PROJECT]."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:16
     old "Sentar com [NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI]."
-    new "Sentar com [NOME_DEVELOPER_TEST] e [NOME_DEVELOPER_AI]."
+    new "Sit with [NOME_DEVELOPER_TEST] and [NOME_DEVELOPER_AI]."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:16
     old "Sentar com [NOME_DEVELOPER_QUALITY] e [NOME_DEVELOPER_SECURITY]."
-    new "Sentar com [NOME_DEVELOPER_QUALITY] e [NOME_DEVELOPER_SECURITY]."
+    new "Sit with [NOME_DEVELOPER_QUALITY] and [NOME_DEVELOPER_SECURITY]."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:37
     old "Gosto de padrões clássicos, como MVC."
-    new "Gosto de padrões clássicos, como MVC."
+    new "I like classic patterns, like MVC."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:37
     old "Tenho curiosidade sobre microsserviços e coisas novas."
-    new "Tenho curiosidade sobre microsserviços e coisas novas."
+    new "I'm curious about microservices and new things."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:37
     old "Na verdade, ainda estou aprendendo sobre o assunto."
-    new "Na verdade, ainda estou aprendendo sobre o assunto."
+    new "Actually, I'm still learning about it."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:97
     old "Sobre o que quer conversar?"
-    new "Sobre o que quer conversar?"
+    new "What do you want to talk about?"
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:97
     old "Quero aprender mais sobre testes automatizados."
-    new "Quero aprender mais sobre testes automatizados."
-
-    # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:97
-    old "Fico curioso(a) sobre IA aplicada à saúde."
-    new "Fico curioso(a) sobre IA aplicada à saúde."
+    new "I want to learn more about automated tests."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:97
     old "Prefiro só ouvir e aproveitar o clima descontraído."
-    new "Prefiro só ouvir e aproveitar o clima descontraído."
+    new "I'd rather just listen and enjoy the relaxed mood."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:150
     old "O que você comenta?"
-    new "O que você comenta?"
+    new "What do you comment on?"
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:150
     old "Pergunto como evitar esses bugs no futuro."
-    new "Pergunto como evitar esses bugs no futuro."
+    new "I ask how to avoid these bugs in the future."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:150
     old "Quero saber sobre ataques de segurança mais comuns."
-    new "Quero saber sobre ataques de segurança mais comuns."
+    new "I want to know about the most common security attacks."
 
     # game/story/act3_especificacao/scene_11_almoco_equipe.rpy:150
     old "Comento sobre bugs que já presenciei em outros projetos."
-    new "Comento sobre bugs que já presenciei em outros projetos."
+    new "I talk about bugs I've seen in other projects."

@@ -4,7 +4,7 @@
 translate english scene_16_reuniao_gerenciamento_45a5bd90:
 
     # "{i}O novo dia começa com o time reunido em torno do quadro branco. A luz da manhã invade a sala enquanto todos ajeitam seus blocos de anotações e cafés.{/i}"
-    "{i}O novo dia começa com o time reunido em torno do quadro branco. A luz da manhã invade a sala enquanto todos ajeitam seus blocos de anotações e cafés.{/i}"
+    "{i}The new day starts with the team gathered around the whiteboard. Morning light fills the room while everyone sorts out their notepads and coffees.{/i}"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:15
 translate english scene_16_reuniao_gerenciamento_a233d7a8:
@@ -52,7 +52,7 @@ translate english scene_16_reuniao_gerenciamento_a7d97863:
 translate english scene_16_reuniao_gerenciamento_96becb61:
 
     # developer_requirements "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto."
-    developer_requirements "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto."
+    developer_requirements "When you say a task is done, what's already been checked? Let's see if everyone uses the same definition of done."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:39
 translate english scene_16_reuniao_gerenciamento_7bb82150:
@@ -76,7 +76,7 @@ translate english scene_16_reuniao_gerenciamento_e03ba09c:
 translate english scene_16_reuniao_gerenciamento_94348449:
 
     # developer_management "Me diz quais estão passando do prazo. A gente vê o que dá pra dividir e qual data precisa mudar."
-    developer_management "Me diz quais estão passando do prazo. A gente vê o que dá pra dividir e qual data precisa mudar."
+    developer_management "Tell me which ones are running late. We'll see what can be split and which date needs to change."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:53
 translate english scene_16_reuniao_gerenciamento_db5de1d2:
@@ -106,7 +106,7 @@ translate english scene_16_reuniao_gerenciamento_cb567fab:
 translate english scene_16_reuniao_gerenciamento_dfb9f2e5:
 
     # developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora."
-    developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora."
+    developer_coding "Just leave some time for the code review. If something has to change, I'd rather know now."
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:70
 translate english scene_16_reuniao_gerenciamento_9c2929bb:
@@ -190,7 +190,7 @@ translate english scene_16_reuniao_gerenciamento_b285190f:
 translate english scene_16_reuniao_gerenciamento_a08dfaf3:
 
     # "{i}Horas depois, já à tarde, o time faz uma pausa para um café rápido e revisão das decisões.{/i}"
-    "{i}Horas depois, já à tarde, o time faz uma pausa para um café rápido e revisão das decisões.{/i}"
+    "{i}Hours later, already in the afternoon, the team takes a break for a quick coffee and a review of the decisions.{/i}"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:131
 translate english scene_16_reuniao_gerenciamento_85a7ae80:
@@ -214,7 +214,7 @@ translate english scene_16_reuniao_gerenciamento_62af1165:
 translate english scene_16_reuniao_gerenciamento_2eb52837:
 
     # "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}"
-    "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}"
+    "{i}The meeting ends with the project on track. There's still a good part of the afternoon left.{/i}"
 
 # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:21
 translate english scene_16_reuniao_gerenciamento_37a58a0b:
@@ -274,64 +274,64 @@ translate english strings:
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:23
     old "Como você avalia o progresso do time?"
-    new "Como você avalia o progresso do time?"
+    new "How do you rate the team's progress?"
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:23
     old "Acho que estamos no ritmo certo, entregando com qualidade."
-    new "Acho que estamos no ritmo certo, entregando com qualidade."
+    new "I think we're at the right pace, delivering with quality."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:23
     old "Acredito que estamos ficando um pouco para trás no cronograma."
-    new "Acredito que estamos ficando um pouco para trás no cronograma."
+    new "I believe we're falling a bit behind schedule."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:23
     old "Sinto que tem muito retrabalho ou dúvida sobre o que priorizar."
-    new "Sinto que tem muito retrabalho ou dúvida sobre o que priorizar."
+    new "I feel there's a lot of rework or doubt about what to prioritize."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:44
     old "Como você responde sobre o prazo?"
-    new "Como você responde sobre o prazo?"
+    new "What do you say about the deadline?"
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:44
     old "Sim, algumas tarefas estão demorando mais do que o previsto."
-    new "Sim, algumas tarefas estão demorando mais do que o previsto."
+    new "Yes, some tasks are taking longer than planned."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:44
     old "Ainda está sob controle, mas precisamos de atenção redobrada."
-    new "Ainda está sob controle, mas precisamos de atenção redobrada."
+    new "It's still under control, but we need to pay extra attention."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:44
     old "Acho que alguns prazos estão folgados demais, dá para desafiar mais o time."
-    new "Acho que alguns prazos estão folgados demais, dá para desafiar mais o time."
+    new "I think some deadlines are too loose, we can challenge the team more."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:74
     old "Como você sugere organizar o trabalho da equipe?"
-    new "Como você sugere organizar o trabalho da equipe?"
+    new "How do you suggest organizing the team's work?"
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:74
     old "Priorizar tarefas de maior impacto, mesmo que sejam mais complexas."
-    new "Priorizar tarefas de maior impacto, mesmo que sejam mais complexas."
+    new "Prioritize higher-impact tasks, even if they're more complex."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:74
     old "Atacar primeiro as tarefas mais rápidas para mostrar progresso."
-    new "Atacar primeiro as tarefas mais rápidas para mostrar progresso."
+    new "Tackle the quickest tasks first to show progress."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:74
     old "Dividir o time em duplas para que todos avancem juntos, equilibrando desafios."
-    new "Dividir o time em duplas para que todos avancem juntos, equilibrando desafios."
+    new "Split the team into pairs so everyone moves forward together, balancing the challenges."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:99
     old "Como lidar com riscos e imprevistos?"
-    new "Como lidar com riscos e imprevistos?"
+    new "How do we deal with risks and surprises?"
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:99
     old "Planejar reuniões rápidas diárias para monitorar e ajustar o plano."
-    new "Planejar reuniões rápidas diárias para monitorar e ajustar o plano."
+    new "Plan quick daily meetings to monitor and adjust the plan."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:99
     old "Criar um documento de riscos e revisá-lo semanalmente."
-    new "Criar um documento de riscos e revisá-lo semanalmente."
+    new "Create a risk document and review it every week."
 
     # game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:99
     old "Confiar no time para resolver problemas conforme eles aparecem."
-    new "Confiar no time para resolver problemas conforme eles aparecem."
+    new "Trust the team to solve problems as they come up."

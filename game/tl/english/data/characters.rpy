@@ -2,7 +2,3 @@
 
 translate english strings:
 
-    # game/data/characters.rpy:19
-    old "Colega de República"
-    new "Colega de República"
-

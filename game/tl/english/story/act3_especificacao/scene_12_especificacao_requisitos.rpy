@@ -4,19 +4,19 @@
 translate english scene_12_especificacao_requisitos_10c63f56:
 
     # "{i}De volta à sala de trabalho, você e [NOME_DEVELOPER_REQUIREMENTS] se preparam para transformar todos os requisitos levantados em uma especificação formal.{/i}"
-    "{i}De volta à sala de trabalho, você e [NOME_DEVELOPER_REQUIREMENTS] se preparam para transformar todos os requisitos levantados em uma especificação formal.{/i}"
+    "{i}Back in the workroom, you and [NOME_DEVELOPER_REQUIREMENTS] get ready to turn all the requirements you gathered into a formal specification.{/i}"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:12
 translate english scene_12_especificacao_requisitos_077e8629:
 
     # developer_requirements "Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?"
-    developer_requirements "Antes de fechar o documento, vamos inspecionar os requisitos. O que ficou sem resposta? O que dá pra ler de dois jeitos? Tem coisa que parece fora do lugar?"
+    developer_requirements "Before we close the document, let's inspect the requirements. What's still unanswered? What can be read two ways? Does anything seem out of place?"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:14
 translate english scene_12_especificacao_requisitos_086d8691:
 
     # "{i}No quadro branco, [NOME_DEVELOPER_REQUIREMENTS] escreve os principais pontos do checklist de inspeção:{/i}"
-    "{i}No quadro branco, [NOME_DEVELOPER_REQUIREMENTS] escreve os principais pontos do checklist de inspeção:{/i}"
+    "{i}On the whiteboard, [NOME_DEVELOPER_REQUIREMENTS] writes the main points of the inspection checklist:{/i}"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:19
 translate english scene_12_especificacao_requisitos_c09739a1:
@@ -28,13 +28,13 @@ translate english scene_12_especificacao_requisitos_c09739a1:
 translate english scene_12_especificacao_requisitos_03f90d87:
 
     # "\"RF05A: O sistema deve permitir o cálculo automático de escore da escala HAD, conforme a pontuação das respostas do paciente.\""
-    "\"RF05A: O sistema deve permitir o cálculo automático de escore da escala HAD, conforme a pontuação das respostas do paciente.\""
+    "\"RF05A: The system must automatically calculate the HAD scale score, based on the points for the patient's answers.\""
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:44
 translate english scene_12_especificacao_requisitos_11943f63:
 
     # "\"RF06: O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica.\""
-    "\"RF06: O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica.\""
+    "\"RF06: The system must allow the patient's History of Use of Other Psychoactive Substances to be registered, following the clinical history form.\""
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:67
 translate english scene_12_especificacao_requisitos_2cfdc286:
@@ -70,13 +70,13 @@ translate english scene_12_especificacao_requisitos_6e6784da:
 translate english scene_12_especificacao_requisitos_b83f4a1f:
 
     # "{i}Vocês debatem exemplos, e [NOME_DEVELOPER_QUALITY] destaca um erro clássico:{/i}"
-    "{i}Vocês debatem exemplos, e [NOME_DEVELOPER_QUALITY] destaca um erro clássico:{/i}"
+    "{i}You go over examples, and [NOME_DEVELOPER_QUALITY] points out a classic mistake:{/i}"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:149
 translate english scene_12_especificacao_requisitos_a67f9cf9:
 
     # "\"Requisito estranho: 'O sistema deve exibir gráficos 3D animados.' — Será mesmo necessário? Está alinhado ao contexto da clínica?\""
-    "\"Requisito estranho: 'O sistema deve exibir gráficos 3D animados.' — Será mesmo necessário? Está alinhado ao contexto da clínica?\""
+    "\"Extraneous requirement: ‘The system must display animated 3D charts.’ — Is it really necessary? Does it fit the clinic's context?\""
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:156
 translate english scene_12_especificacao_requisitos_43cfb098:
@@ -112,13 +112,13 @@ translate english scene_12_especificacao_requisitos_01edfd10:
 translate english scene_12_especificacao_requisitos_6e357087:
 
     # "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}"
-    "{i}Já escureceu quando vocês terminam. O checklist está completo, e o documento, revisado.{/i}"
+    "{i}It's already dark when you finish. The checklist is complete, and the document, reviewed.{/i}"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:180
 translate english scene_12_especificacao_requisitos_4d0f0578:
 
     # "{i}Você salva o checklist junto com o documento revisado para a equipe usar nos testes.{/i}"
-    "{i}Você salva o checklist junto com o documento revisado para a equipe usar nos testes.{/i}"
+    "{i}You save the checklist with the reviewed document so the team can use it in the tests.{/i}"
 
 # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:35
 translate english scene_12_especificacao_requisitos_1d9f06bf:
@@ -262,79 +262,19 @@ translate english strings:
 
     # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:46
     old "Faltou dizer o que fazer se o paciente não responder todas as perguntas."
-    new "Faltou dizer o que fazer se o paciente não responder todas as perguntas."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:46
-    old "A fórmula do cálculo não está descrita no requisito."
-    new "A fórmula do cálculo não está descrita no requisito."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:46
-    old "Está um pouco ambíguo: 'pontuação das respostas' pode gerar interpretações diferentes."
-    new "Está um pouco ambíguo: 'pontuação das respostas' pode gerar interpretações diferentes."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:69
-    old "Qual problema você identifica?"
-    new "Qual problema você identifica?"
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:69
-    old "Faltam exemplos de substâncias para não deixar dúvidas."
-    new "Faltam exemplos de substâncias para não deixar dúvidas."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:69
-    old "Como o sistema deve lidar com substâncias não listadas?"
-    new "Como o sistema deve lidar com substâncias não listadas?"
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:69
-    old "Não há indicação se é campo obrigatório ou opcional."
-    new "Não há indicação se é campo obrigatório ou opcional."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:94
-    old "Qual ponto você sugere?"
-    new "Qual ponto você sugere?"
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:94
-    old "Faltou explicar como o sistema informa o resultado ao usuário."
-    new "Faltou explicar como o sistema informa o resultado ao usuário."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:94
-    old "A tabela de classificação devia estar como anexo para fácil consulta."
-    new "A tabela de classificação devia estar como anexo para fácil consulta."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:94
-    old "É preciso garantir que o cálculo não aceita valores fora do esperado."
-    new "É preciso garantir que o cálculo não aceita valores fora do esperado."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:119
-    old "Qual análise você faz?"
-    new "Qual análise você faz?"
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:119
-    old "É preciso definir como será feita a medição (ferramenta, cenário de teste)."
-    new "É preciso definir como será feita a medição (ferramenta, cenário de teste)."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:119
-    old "Faltou detalhar quais interfaces exatamente entram na regra."
-    new "Faltou detalhar quais interfaces exatamente entram na regra."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:119
-    old "A definição de 'carga normal' pode ser diferente para cada clínica."
-    new "A definição de 'carga normal' pode ser diferente para cada clínica."
+    new "It doesn't say what to do if the patient doesn't answer all the questions."
 
     # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:151
     old "Como você reage ao processo de inspeção?"
-    new "Como você reage ao processo de inspeção?"
+    new "How do you react to the inspection process?"
 
     # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:151
     old "Agradece e valoriza o olhar crítico do time."
-    new "Agradece e valoriza o olhar crítico do time."
-
-    # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:151
-    old "Fica inseguro(a), acha que nunca vai acertar tudo."
-    new "Fica inseguro(a), acha que nunca vai acertar tudo."
+    new "You say thanks and value the team's critical eye."
 
     # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:151
     old "Acha cansativo, mas entende o valor."
-    new "Acha cansativo, mas entende o valor."
+    new "You find it tiring, but understand its value."
 
     # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:135
     old "Tiraria a tabela do requisito. A equipe consulta a escala depois."

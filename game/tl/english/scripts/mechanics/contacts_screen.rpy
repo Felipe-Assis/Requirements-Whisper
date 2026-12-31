@@ -4,5 +4,4 @@ translate english strings:
 
     # game/scripts/mechanics/contacts_screen.rpy:71
     old "Contatos"
-    new "Contatos"
-
+    new "Contacts"

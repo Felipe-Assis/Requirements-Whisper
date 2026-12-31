@@ -4,13 +4,13 @@
 translate english scene_2_escritorio_ff590d6f:
 
     # "{i}Após um trajeto de ônibus e muita expectativa, você chega ao prédio onde será desenvolvido o novo sistema web para a área da saúde.{/i}"
-    "{i}Após um trajeto de ônibus e muita expectativa, você chega ao prédio onde será desenvolvido o novo sistema web para a área da saúde.{/i}"
+    "{i}After a bus ride and a lot of anticipation, you arrive at the building where the new web system for healthcare will be developed.{/i}"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:18
 translate english scene_2_escritorio_01233184:
 
     # "{i}Na entrada do escritório, uma jovem de sorriso simpático espera por você, com uma prancheta digital nas mãos.{/i}"
-    "{i}Na entrada do escritório, uma jovem de sorriso simpático espera por você, com uma prancheta digital nas mãos.{/i}"
+    "{i}At the office entrance, a young woman with a friendly smile is waiting for you, with a digital clipboard in her hands.{/i}"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:21
 translate english scene_2_escritorio_6fc90154:
@@ -22,37 +22,37 @@ translate english scene_2_escritorio_6fc90154:
 translate english scene_2_escritorio_d94e3c95:
 
     # "{i}Ela leva você até o meio da sala, entre computadores, quadros brancos e post-its.{/i}"
-    "{i}Ela leva você até o meio da sala, entre computadores, quadros brancos e post-its.{/i}"
+    "{i}She takes you to the middle of the room, among computers, whiteboards and sticky notes.{/i}"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:35
 translate english scene_2_escritorio_d2cdf8d6:
 
     # developer_requirements "Esse é o [NOME_DEVELOPER_TEST], dos testes. Se tiver defeito, ele acha."
-    developer_requirements "Esse é o [NOME_DEVELOPER_TEST], dos testes. Se tiver defeito, ele acha."
+    developer_requirements "This is [NOME_DEVELOPER_TEST], from testing. If there's a defect, he'll find it."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:37
 translate english scene_2_escritorio_44d329aa:
 
     # developer_requirements "Esse é o [NOME_DEVELOPER_CODING]. Ele cuida do backend."
-    developer_requirements "Esse é o [NOME_DEVELOPER_CODING]. Ele cuida do backend."
+    developer_requirements "This is [NOME_DEVELOPER_CODING]. He takes care of the backend."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:46
 translate english scene_2_escritorio_0b1ddfd9:
 
     # developer_coding "Prazer! Eu sou meio chato com código limpo. Quando você pegar uma tarefa do ByeByeFumo, a gente revisa junto."
-    developer_coding "Prazer! Eu sou meio chato com código limpo. Quando você pegar uma tarefa do ByeByeFumo, a gente revisa junto."
+    developer_coding "Nice to meet you! I'm a bit picky about clean code. When you pick up a ByeByeFumo task, we'll review it together."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:53
 translate english scene_2_escritorio_f9aefd61:
 
     # developer_requirements "Esse é o [NOME_DEVELOPER_MANAGEMENT], nosso gerente de projeto."
-    developer_requirements "Esse é o [NOME_DEVELOPER_MANAGEMENT], nosso gerente de projeto."
+    developer_requirements "This is [NOME_DEVELOPER_MANAGEMENT], our project manager."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:55
 translate english scene_2_escritorio_e4da3218:
 
     # developer_management "Olá! Dúvida de prazo, documento sumido, fala comigo. E comigo por perto ninguém perde a daily!"
-    developer_management "Olá! Dúvida de prazo, documento sumido, fala comigo. E comigo por perto ninguém perde a daily!"
+    developer_management "Hello! Questions about deadlines, missing documents, talk to me. And with me around, nobody misses the daily!"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:63
 translate english scene_2_escritorio_cc8efd37:
@@ -106,7 +106,7 @@ translate english scene_2_escritorio_a933aa93:
 translate english scene_2_escritorio_11a07df2:
 
     # developer_requirements "O pessoal tá animado com esse projeto! É um sistema pra acompanhar pacientes de saúde pulmonar, e a gente vai partir dos formulários do NETT."
-    developer_requirements "O pessoal tá animado com esse projeto! É um sistema pra acompanhar pacientes de saúde pulmonar, e a gente vai partir dos formulários do NETT."
+    developer_requirements "Everyone's excited about this project! It's a system for following lung health patients, and we're going to start from the NETT forms."
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:101
 translate english scene_2_escritorio_ab6cd9bd:
@@ -118,13 +118,13 @@ translate english scene_2_escritorio_ab6cd9bd:
 translate english scene_2_escritorio_abed9258:
 
     # "{i}Você sente um misto de ansiedade e empolgação ao olhar para aquela equipe diversa e acolhedora.{/i}"
-    "{i}Você sente um misto de ansiedade e empolgação ao olhar para aquela equipe diversa e acolhedora.{/i}"
+    "{i}You feel a mix of nerves and excitement as you look at that diverse, welcoming team.{/i}"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:106
 translate english scene_2_escritorio_44f0cf31:
 
     # "{i}A tarde começa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}"
-    "{i}A tarde começa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}"
+    "{i}The afternoon gets going fast while you learn the processes, explore the office and hear about the first tasks of the ByeByeFumo project, from requirements elicitation to sprint planning on Trello.{/i}"
 
 # game/story/act1_descoberta/scene_2_escritorio.rpy:112
 

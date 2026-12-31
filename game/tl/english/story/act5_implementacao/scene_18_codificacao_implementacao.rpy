@@ -4,13 +4,13 @@
 translate english scene_18_codificacao_implementacao_d93e15c4:
 
     # "{i}Terça-feira de manhã. A equipe já está focada: hoje é o grande dia da codificação.{/i}"
-    "{i}Terça-feira de manhã. A equipe já está focada: hoje é o grande dia da codificação.{/i}"
+    "{i}Tuesday morning. The team is already focused: today is the big coding day.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:10
 translate english scene_18_codificacao_implementacao_7d286999:
 
     # "{i}Você se senta ao lado de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_TEST]. Ambos já estão imersos no projeto.{/i}"
-    "{i}Você se senta ao lado de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_TEST]. Ambos já estão imersos no projeto.{/i}"
+    "{i}You sit down next to [NOME_DEVELOPER_CODING] and [NOME_DEVELOPER_TEST]. They're both already deep in the project.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:15
 translate english scene_18_codificacao_implementacao_12ab9b39:
@@ -28,13 +28,13 @@ translate english scene_18_codificacao_implementacao_66a3bc52:
 translate english scene_18_codificacao_implementacao_727b10ec:
 
     # "{i}Você revisa o layout da tela de cadastro de paciente, planejando cada campo e interação conforme os requisitos levantados. Essa interface será seu desafio do dia!{/i}"
-    "{i}Você revisa o layout da tela de cadastro de paciente, planejando cada campo e interação conforme os requisitos levantados. Essa interface será seu desafio do dia!{/i}"
+    "{i}You go over the layout of the patient registration screen, planning each field and interaction according to the requirements you gathered. This interface is your challenge for the day!{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:27
 translate english scene_18_codificacao_implementacao_b58f3676:
 
     # "{i}Você recebe a tarefa de implementar o cadastro de pacientes. Há algumas formas diferentes de resolver o problema. Como você prefere abordar?{/i}"
-    "{i}Você recebe a tarefa de implementar o cadastro de pacientes. Há algumas formas diferentes de resolver o problema. Como você prefere abordar?{/i}"
+    "{i}You get the task of implementing patient registration. There are a few different ways to solve the problem. How would you like to approach it?{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:42
 translate english scene_18_codificacao_implementacao_36562075:
@@ -82,7 +82,7 @@ translate english scene_18_codificacao_implementacao_528ed94b:
 translate english scene_18_codificacao_implementacao_0aa1fd74:
 
     # developer_test "Apareceram uns bugs pequenos. Nada grave, mas dá uma olhada nos testes que falharam."
-    developer_test "Apareceram uns bugs pequenos. Nada grave, mas dá uma olhada nos testes que falharam."
+    developer_test "A few small bugs showed up. Nothing serious, but take a look at the tests that failed."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:79
 translate english scene_18_codificacao_implementacao_9fd3dd50:
@@ -100,25 +100,25 @@ translate english scene_18_codificacao_implementacao_d238f357:
 translate english scene_18_codificacao_implementacao_4eaa8d33:
 
     # "{i}Você termina sua implementação ainda durante a tarde, com tempo para revisar e discutir com a equipe.{/i}"
-    "{i}Você termina sua implementação ainda durante a tarde, com tempo para revisar e discutir com a equipe.{/i}"
+    "{i}You finish your implementation while it's still afternoon, with time to review it and discuss it with the team.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:89
 translate english scene_18_codificacao_implementacao_18bcfa05:
 
     # "{i}O tempo voa! Quando percebe, já é fim de tarde, mas ainda dá para fazer uma revisão rápida antes do expediente acabar.{/i}"
-    "{i}O tempo voa! Quando percebe, já é fim de tarde, mas ainda dá para fazer uma revisão rápida antes do expediente acabar.{/i}"
+    "{i}Time flies! Before you know it, it's late afternoon, but there's still time for a quick review before the workday ends.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:92
 translate english scene_18_codificacao_implementacao_b5a75190:
 
     # "{i}A tarde passa, e o módulo ainda não fechou. Falta uma parte, e o expediente está perto do fim.{/i}"
-    "{i}A tarde passa, e o módulo ainda não fechou. Falta uma parte, e o expediente está perto do fim.{/i}"
+    "{i}The afternoon goes by, and the module still isn't finished. A part is missing, and the workday is almost over.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:98
 translate english scene_18_codificacao_implementacao_fb53800f:
 
     # developer_coding "[feedback_coding]"
-    developer_coding "[feedback_coding]"
+    developer_coding "[feedback_coding!t]"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:102
 translate english scene_18_codificacao_implementacao_8afc532b:
@@ -136,7 +136,7 @@ translate english scene_18_codificacao_implementacao_64b18b31:
 translate english scene_18_codificacao_implementacao_586fc5c5:
 
     # developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
-    developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
+    developer_ai "I want to see it too! How did you put together the test data, [NOME_DEVELOPER_QUALITY]? And if you want to automate the build and the deploy, call me."
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:142
 translate english scene_18_codificacao_implementacao_1b28c681:
@@ -166,7 +166,7 @@ translate english scene_18_codificacao_implementacao_78ea3e49:
 translate english scene_18_codificacao_implementacao_631f441e:
 
     # "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
-    "{i}Em casa, você abre o notebook e bate os resultados dos testes com as anotações da bancada.{/i}"
+    "{i}At home, you open your laptop and check the test results against your workbench notes.{/i}"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:168
 translate english scene_18_codificacao_implementacao_9efe23bb:
@@ -196,35 +196,35 @@ translate english strings:
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:34
     old "Escolha sua abordagem:"
-    new "Escolha sua abordagem:"
+    new "Choose your approach:"
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:34
     old "Implementar rápido, mas sem muitos comentários e testes."
-    new "Implementar rápido, mas sem muitos comentários e testes."
+    new "Implement it fast, but without many comments and tests."
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:34
     old "Seguir à risca as boas práticas: testes, documentação, padrão, mas demora mais."
-    new "Seguir à risca as boas práticas: testes, documentação, padrão, mas demora mais."
+    new "Follow good practices to the letter: tests, documentation, standards, but it takes longer."
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:34
     old "Buscar ajuda do time, fazer pair programming por notebook/telefone."
-    new "Buscar ajuda do time, fazer pair programming por notebook/telefone."
+    new "Get help from the team, pair programming by laptop/phone."
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:34
     old "Tentar uma solução super inovadora, mas mais arriscada e difícil de manter."
-    new "Tentar uma solução super inovadora, mas mais arriscada e difícil de manter."
+    new "Try a super innovative solution, but riskier and hard to maintain."
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:120
     old "Como prefere lidar com o trabalho restante?"
-    new "Como prefere lidar com o trabalho restante?"
+    new "How would you rather deal with the remaining work?"
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:120
     old "Continuar em casa e terminar de madrugada."
-    new "Continuar em casa e terminar de madrugada."
+    new "Keep going at home and finish in the middle of the night."
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:120
     old "Deixar para finalizar pela manhã, descansando e evitando erros por cansaço."
-    new "Deixar para finalizar pela manhã, descansando e evitando erros por cansaço."
+    new "Leave it to finish in the morning, resting and avoiding mistakes from tiredness."
 
     # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:50
     old "A primeira versão saiu rápido, mas os testes pegaram duas falhas."

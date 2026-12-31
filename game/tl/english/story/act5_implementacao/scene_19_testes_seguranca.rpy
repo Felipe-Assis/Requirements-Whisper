@@ -4,13 +4,13 @@
 translate english scene_19_testes_seguranca_b9444834:
 
     # "{i}Novo dia. O clima no escritório é diferente: hoje o foco é testar o sistema, validar requisitos e reforçar a segurança da informação.{/i}"
-    "{i}Novo dia. O clima no escritório é diferente: hoje o foco é testar o sistema, validar requisitos e reforçar a segurança da informação.{/i}"
+    "{i}A new day. The mood at the office is different: today's focus is testing the system, validating requirements and strengthening information security.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:14
 translate english scene_19_testes_seguranca_bc7ac67a:
 
     # developer_quality "Abre o checklist comigo. Antes de dar o ok, vamos ver o que aconteceu em cada teste."
-    developer_quality "Abre o checklist comigo. Antes de dar o ok, vamos ver o que aconteceu em cada teste."
+    developer_quality "Open the checklist with me. Before we give the okay, let's see what happened in each test."
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:15
 translate english scene_19_testes_seguranca_da51d96a:
@@ -22,7 +22,7 @@ translate english scene_19_testes_seguranca_da51d96a:
 translate english scene_19_testes_seguranca_9d3b689f:
 
     # "{i}No notebook, você abre o checklist de testes:{/i}"
-    "{i}No notebook, você abre o checklist de testes:{/i}"
+    "{i}On your laptop, you open the testing checklist:{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:46
 translate english scene_19_testes_seguranca_c43d49ff:
@@ -76,7 +76,7 @@ translate english scene_19_testes_seguranca_ea57c31b:
 translate english scene_19_testes_seguranca_d606a842:
 
     # "{i}Antes da reunião de fechamento, [NOME_DEVELOPER_SECURITY] sugere uma autoavaliação rápida usando o modelo de maturidade de privacidade e segurança.{/i}"
-    "{i}Antes da reunião de fechamento, [NOME_DEVELOPER_SECURITY] sugere uma autoavaliação rápida usando o modelo de maturidade de privacidade e segurança.{/i}"
+    "{i}Before the closing meeting, [NOME_DEVELOPER_SECURITY] suggests a quick self-assessment using the privacy and security maturity model.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:100
 translate english scene_19_testes_seguranca_ae69a02b:
@@ -94,7 +94,7 @@ translate english scene_19_testes_seguranca_26108af3:
 translate english scene_19_testes_seguranca_eed9409d:
 
     # "{i}À tarde, o time se reúne para debater as vulnerabilidades e bugs encontrados, documentando as correções e discutindo oportunidades de melhoria contínua.{/i}"
-    "{i}À tarde, o time se reúne para debater as vulnerabilidades e bugs encontrados, documentando as correções e discutindo oportunidades de melhoria contínua.{/i}"
+    "{i}In the afternoon, the team gathers to discuss the vulnerabilities and bugs found, documenting the fixes and talking about how to keep improving.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:139
 translate english scene_19_testes_seguranca_80efaa9a:
@@ -112,13 +112,13 @@ translate english scene_19_testes_seguranca_c246f349:
 translate english scene_19_testes_seguranca_5c92d38c:
 
     # "{i}Você encontra boas práticas, mas percebe que colaboração interna acelera ainda mais a solução.{/i}"
-    "{i}Você encontra boas práticas, mas percebe que colaboração interna acelera ainda mais a solução.{/i}"
+    "{i}You find good practices, but realize that working together as a team gets you to the solution even faster.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:151
 translate english scene_19_testes_seguranca_ba6bae72:
 
     # "{i}No fim do expediente, você guarda no checklist os resultados e o que falta testar.{/i}"
-    "{i}No fim do expediente, você guarda no checklist os resultados e o que falta testar.{/i}"
+    "{i}At the end of the workday, you save the results and what's left to test in the checklist.{/i}"
 
 # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:155
 translate english scene_19_testes_seguranca_24702855:
@@ -286,51 +286,51 @@ translate english strings:
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:40
     old "Por onde começar os testes?"
-    new "Por onde começar os testes?"
+    new "Where do we start testing?"
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:40
     old "Testes de unidade"
-    new "Testes de unidade"
+    new "Unit tests"
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:40
     old "Testes de integração"
-    new "Testes de integração"
+    new "Integration tests"
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:40
     old "Validação de permissões"
-    new "Validação de permissões"
+    new "Permission validation"
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:40
     old "Testes de injeção"
-    new "Testes de injeção"
+    new "Injection tests"
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:40
     old "Cobertura de código"
-    new "Cobertura de código"
+    new "Code coverage"
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:40
     old "Testes de autenticação"
-    new "Testes de autenticação"
+    new "Authentication tests"
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:40
     old "Verificação de logs e backups"
-    new "Verificação de logs e backups"
+    new "Checking logs and backups"
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:135
     old "Enfrenta dificuldade para corrigir uma falha crítica. O que faz?"
-    new "Enfrenta dificuldade para corrigir uma falha crítica. O que faz?"
+    new "You're having trouble fixing a critical flaw. What do you do?"
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:135
     old "Chama [NOME_DEVELOPER_CODING] para revisar código seguro."
-    new "Chama [NOME_DEVELOPER_CODING] para revisar código seguro."
+    new "Call [NOME_DEVELOPER_CODING] to review secure code."
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:135
     old "Solicita apoio de [NOME_DEVELOPER_AI] para automatizar testes de segurança."
-    new "Solicita apoio de [NOME_DEVELOPER_AI] para automatizar testes de segurança."
+    new "Ask [NOME_DEVELOPER_AI] for help automating security tests."
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:135
     old "Procura documentação e fóruns especializados."
-    new "Procura documentação e fóruns especializados."
+    new "Look for documentation and specialized forums."
 
     # game/story/act5_implementacao/scene_19_testes_seguranca.rpy:155
     old "Envia a planilha completa só para a [NOME_DOUTORA_1], que é a responsável pela pesquisa."

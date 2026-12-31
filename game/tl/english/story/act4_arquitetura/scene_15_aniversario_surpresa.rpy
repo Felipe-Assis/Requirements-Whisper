@@ -4,13 +4,13 @@
 translate english scene_15_aniversario_surpresa_6270d873:
 
     # "{i}O expediente da tarde segue animado, mas um grupo cochicha ao lado da impressora: hoje é aniversário de [NOME_DEVELOPER_SECURITY].{/i}"
-    "{i}O expediente da tarde segue animado, mas um grupo cochicha ao lado da impressora: hoje é aniversário de [NOME_DEVELOPER_SECURITY].{/i}"
+    "{i}The afternoon's work goes on in good spirits, but a group is whispering next to the printer: today is [NOME_DEVELOPER_SECURITY]'s birthday.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:10
 translate english scene_15_aniversario_surpresa_c6dcc206:
 
     # "{i}Você percebe que a equipe está querendo organizar algo especial, mas ninguém se prontificou ainda.{/i}"
-    "{i}Você percebe que a equipe está querendo organizar algo especial, mas ninguém se prontificou ainda.{/i}"
+    "{i}You notice the team wants to organize something special, but nobody has volunteered yet.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:13
 translate english scene_15_aniversario_surpresa_fc3d49d3:
@@ -28,7 +28,7 @@ translate english scene_15_aniversario_surpresa_f41995c2:
 translate english scene_15_aniversario_surpresa_9e25f8ae:
 
     # "{i}Você decide ajudar com a surpresa.{/i}"
-    "{i}Você decide ajudar com a surpresa.{/i}"
+    "{i}You decide to help with the surprise.{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:25
 translate english scene_15_aniversario_surpresa_80875d3c:
@@ -40,7 +40,7 @@ translate english scene_15_aniversario_surpresa_80875d3c:
 translate english scene_15_aniversario_surpresa_168b2fee:
 
     # developer_ai "Gostei! Até no Pix a equipe trabalha junto."
-    developer_ai "Gostei! Até no Pix a equipe trabalha junto."
+    developer_ai "I love it! This team works together even on Pix transfers."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:40
 translate english scene_15_aniversario_surpresa_63a0e290:
@@ -52,13 +52,13 @@ translate english scene_15_aniversario_surpresa_63a0e290:
 translate english scene_15_aniversario_surpresa_2553081b:
 
     # "{i}Com a comemoração se aproximando, você pode escolher mais uma ação para incrementar a surpresa:{/i}"
-    "{i}Com a comemoração se aproximando, você pode escolher mais uma ação para incrementar a surpresa:{/i}"
+    "{i}With the party coming up, you can choose one more thing to make the surprise better:{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:50
 translate english scene_15_aniversario_surpresa_0cdc10ce:
 
     # developer_test "Essa seleção tá top! Já quero dançar comendo brigadeiro."
-    developer_test "Essa seleção tá top! Já quero dançar comendo brigadeiro."
+    developer_test "This playlist is great! I already want to dance while eating brigadeiros."
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:55
 translate english scene_15_aniversario_surpresa_1d070892:
@@ -94,13 +94,13 @@ translate english scene_15_aniversario_surpresa_750c29c5:
 translate english scene_15_aniversario_surpresa_66a50a58:
 
     # "{i}De repente, todos surgem juntos:{/i}"
-    "{i}De repente, todos surgem juntos:{/i}"
+    "{i}Suddenly, everyone appears together:{/i}"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:86
 translate english scene_15_aniversario_surpresa_0f17000d:
 
     # developer_ai "Parabéns, [NOME_DEVELOPER_SECURITY]!"
-    developer_ai "Parabéns, [NOME_DEVELOPER_SECURITY]!"
+    developer_ai "Happy birthday, [NOME_DEVELOPER_SECURITY]!"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:87
 translate english scene_15_aniversario_surpresa_65ddeecd:
@@ -112,13 +112,13 @@ translate english scene_15_aniversario_surpresa_65ddeecd:
 translate english scene_15_aniversario_surpresa_23f06b60:
 
     # developer_quality "O checklist de hoje é só felicidade!"
-    developer_quality "O checklist de hoje é só felicidade!"
+    developer_quality "Today's checklist is pure happiness!"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:89
 translate english scene_15_aniversario_surpresa_5067200d:
 
     # developer_coding "Hoje ninguém fala de bug, só de brigadeiro!"
-    developer_coding "Hoje ninguém fala de bug, só de brigadeiro!"
+    developer_coding "Today nobody talks about bugs, only brigadeiros!"
 
 # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:97
 translate english scene_15_aniversario_surpresa_8258b5e3:
@@ -190,48 +190,48 @@ translate english strings:
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:18
     old "Como você contribui para o aniversário surpresa?"
-    new "Como você contribui para o aniversário surpresa?"
+    new "How do you contribute to the surprise birthday party?"
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:18
     old "Fico responsável por comprar o bolo na padaria."
-    new "Fico responsável por comprar o bolo na padaria."
+    new "I'll take care of buying the cake at the bakery."
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:18
     old "Faço uma vaquinha rápida pelo chat e compro docinhos e salgadinhos."
-    new "Faço uma vaquinha rápida pelo chat e compro docinhos e salgadinhos."
+    new "I pass the hat in the group chat and buy sweets and snacks."
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:18
     old "Sugiro fazer cartões de parabéns assinados por toda a equipe."
-    new "Sugiro fazer cartões de parabéns assinados por toda a equipe."
+    new "I suggest making birthday cards signed by the whole team."
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:45
     old "Deseja cuidar de algum detalhe extra?"
-    new "Deseja cuidar de algum detalhe extra?"
+    new "Would you like to take care of any extra details?"
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:45
     old "Baixar uma playlist divertida para animar a sala."
-    new "Baixar uma playlist divertida para animar a sala."
+    new "Download a fun playlist to liven up the room."
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:45
     old "Providenciar balões e enfeites coloridos."
-    new "Providenciar balões e enfeites coloridos."
+    new "Get balloons and colorful decorations."
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:45
     old "Preparar uma apresentação de slides com fotos engraçadas da equipe."
-    new "Preparar uma apresentação de slides com fotos engraçadas da equipe."
+    new "Prepare a slideshow with funny photos of the team."
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:100
     old "Como você deseja parabenizar [NOME_DEVELOPER_SECURITY]?"
-    new "Como você deseja parabenizar [NOME_DEVELOPER_SECURITY]?"
+    new "How would you like to congratulate [NOME_DEVELOPER_SECURITY]?"
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:100
     old "Desejo sucesso e agradeço pela parceria no projeto."
-    new "Desejo sucesso e agradeço pela parceria no projeto."
+    new "I wish him success and thank him for his partnership on the project."
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:100
     old "Brinco sobre 'testar o bolo' para garantir qualidade."
-    new "Brinco sobre 'testar o bolo' para garantir qualidade."
+    new "I joke about ‘testing the cake’ to guarantee quality."
 
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:100
     old "Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe."
-    new "Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe."
+    new "I make a pun about bugs and attacks, and the team laughs."

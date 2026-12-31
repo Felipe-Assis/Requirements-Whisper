@@ -110,7 +110,7 @@
 
     # game/scripts/mechanics/ultima_imagem.rpy:127
     old "Xerox"
-    new "Photocopies"
+    new "Copies"
 
     # game/scripts/mechanics/ultima_imagem.rpy:127
     old "R$ 3,00"

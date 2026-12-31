@@ -4,7 +4,7 @@
 translate english scene_14_discussao_arquitetura_8670431f:
 
     # "{i}Na segunda-feira que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.{/i}"
-    "{i}Na segunda-feira que abre a semana 4, a equipe se reúne no escritório para desenhar a arquitetura do sistema. No quadro branco já aparecem as primeiras caixas.{/i}"
+    "{i}On the Monday that opens week 4, the team gathers at the office to design the system's architecture. The first boxes are already up on the whiteboard.{/i}"
 
 # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:15
 translate english scene_14_discussao_arquitetura_62f4b182:
@@ -142,13 +142,13 @@ translate english scene_14_discussao_arquitetura_90132057:
 translate english scene_14_discussao_arquitetura_08a9054f:
 
     # "{i}Horas se passam, a luz do escritório muda. O grupo faz pausas para café e logo todos voltam animados para finalizar os detalhes.{/i}"
-    "{i}Horas se passam, a luz do escritório muda. O grupo faz pausas para café e logo todos voltam animados para finalizar os detalhes.{/i}"
+    "{i}Hours go by, and the light in the office changes. The group takes coffee breaks, and soon everyone's back, excited to finish the details.{/i}"
 
 # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:114
 translate english scene_14_discussao_arquitetura_f7cc3e3c:
 
     # developer_quality "(mensagem no chat) Se precisarem de revisão de documentação técnica, me avisem! Quero ver esses diagramas bem feitos!"
-    developer_quality "(mensagem no chat) Se precisarem de revisão de documentação técnica, me avisem! Quero ver esses diagramas bem feitos!"
+    developer_quality "(message in the chat) If you need a review of the technical documentation, let me know! I want to see those diagrams done right!"
 
 # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:120
 translate english scene_14_discussao_arquitetura_adcb16a7:
@@ -269,16 +269,16 @@ translate english strings:
 
     # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:62
     old "Qual abordagem você sugere?"
-    new "Qual abordagem você sugere?"
+    new "Which approach do you suggest?"
 
     # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:62
     old "Defendo o monolito, priorizando simplicidade e entrega rápida."
-    new "Defendo o monolito, priorizando simplicidade e entrega rápida."
+    new "I defend the monolith, prioritizing simplicity and quick delivery."
 
     # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:62
     old "Sugiro microsserviços, pensando na escalabilidade futura."
-    new "Sugiro microsserviços, pensando na escalabilidade futura."
+    new "I suggest microservices, thinking of future scalability."
 
     # game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:62
     old "Proponho uma abordagem híbrida, com base em modularização progressiva."
-    new "Proponho uma abordagem híbrida, com base em modularização progressiva."
+    new "I propose a hybrid approach, based on gradual modularization."

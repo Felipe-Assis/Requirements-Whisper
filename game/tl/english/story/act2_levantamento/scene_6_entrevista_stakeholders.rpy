@@ -10,7 +10,7 @@ translate english scene_6_entrevista_stakeholders_82d7e283:
 translate english scene_6_entrevista_stakeholders_54a8e8ce:
 
     # developer_requirements "Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria."
-    developer_requirements "Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria."
+    developer_requirements "Good. I'll write down the alerts they're missing during a shift and the reports the doctor takes to the board."
 
 # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:69
 translate english scene_6_entrevista_stakeholders_98166f72:
@@ -275,55 +275,31 @@ translate english strings:
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:32
     old "Como você começa a entrevista?"
-    new "Como você começa a entrevista?"
-
-    # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:32
-    old "Peço para descreverem um dia típico de trabalho usando o sistema atual."
-    new "Peço para descreverem um dia típico de trabalho usando o sistema atual."
-
-    # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:32
-    old "Pergunto quais funções sentem mais falta no sistema."
-    new "Pergunto quais funções sentem mais falta no sistema."
-
-    # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:32
-    old "Quero saber qual foi o maior problema enfrentado nos últimos meses."
-    new "Quero saber qual foi o maior problema enfrentado nos últimos meses."
+    new "How do you start the interview?"
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:59
     old "Sua opinião pode influenciar o foco dos requisitos."
-    new "Sua opinião pode influenciar o foco dos requisitos."
+    new "Your opinion can influence the focus of the requirements."
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:59
     old "Priorizar notificações, mas sem esquecer relatórios."
-    new "Priorizar notificações, mas sem esquecer relatórios."
+    new "Prioritize notifications, but don't forget the reports."
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:59
     old "Concordo com a [NOME_DOUTORA_1], relatórios bem feitos são essenciais."
-    new "Concordo com a [NOME_DOUTORA_1], relatórios bem feitos são essenciais."
+    new "I agree with [NOME_DOUTORA_1], well-made reports are essential."
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:59
     old "Concordo com a [NOME_DOUTORA_2], notificações são urgentes para o dia a dia."
-    new "Concordo com a [NOME_DOUTORA_2], notificações são urgentes para o dia a dia."
-
-    # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:82
-    old "Pergunta adicional:"
-    new "Pergunta adicional:"
-
-    # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:82
-    old "Sobre o cadastro do paciente: há campos que julgam desnecessários, difíceis ou que faltam?"
-    new "Sobre o cadastro do paciente: há campos que julgam desnecessários, difíceis ou que faltam?"
+    new "I agree with [NOME_DOUTORA_2], notifications are urgent day to day."
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:82
     old "Como lidam com histórico de saúde, comorbidades e psiquiatria?"
-    new "Como lidam com histórico de saúde, comorbidades e psiquiatria?"
+    new "How do you handle health history, comorbidities and psychiatry?"
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:82
     old "Sobre uso de outras substâncias, álcool e tabagismo: algum ponto crítico?"
-    new "Sobre uso de outras substâncias, álcool e tabagismo: algum ponto crítico?"
-
-    # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:82
-    old "Querem logs e auditoria detalhada?"
-    new "Querem logs e auditoria detalhada?"
+    new "About the use of other substances, alcohol and smoking: any critical points?"
 
     # game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:64
     old "[NOME_DOUTORA_2] para de falar."

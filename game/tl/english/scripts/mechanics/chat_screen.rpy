@@ -19,17 +19,9 @@ translate english chat_amigo_f1b1d236:
 
 translate english strings:
 
-    # game/scripts/mechanics/chat_screen.rpy:20
-    old "Bate-papo"
-    new "Bate-papo"
-
     # game/scripts/mechanics/chat_screen.rpy:46
     old "[char_name] está digitando..."
-    new "[char_name] está digitando..."
-
-    # game/scripts/mechanics/chat_screen.rpy:52
-    old "Enviar"
-    new "Enviar"
+    new "[char_name] is typing..."
 
     # game/scripts/mechanics/chat_screen.rpy:56
     old "Fechar"
@@ -37,5 +29,4 @@ translate english strings:
 
     # game/scripts/mechanics/chat_screen.rpy:76
     old "Contato"
-    new "Contato"
-
+    new "Contact"

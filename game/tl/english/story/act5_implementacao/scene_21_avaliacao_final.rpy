@@ -4,7 +4,7 @@
 translate english scene_21_avaliacao_final_b9902d91:
 
     # "{i}O último dia começa. O escritório está mais silencioso que o normal; todos preparam documentos e apresentações para o grande encontro de entrega.{/i}"
-    "{i}O último dia começa. O escritório está mais silencioso que o normal; todos preparam documentos e apresentações para o grande encontro de entrega.{/i}"
+    "{i}The last day begins. The office is quieter than usual; everyone is preparing documents and presentations for the big delivery meeting.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:15
 translate english scene_21_avaliacao_final_754c367b:
@@ -16,19 +16,19 @@ translate english scene_21_avaliacao_final_754c367b:
 translate english scene_21_avaliacao_final_038e0077:
 
     # "{i}Você confere os slides, o protótipo rodando e revisa as anotações no notebook.{/i}"
-    "{i}Você confere os slides, o protótipo rodando e revisa as anotações no notebook.{/i}"
+    "{i}You check the slides and the running prototype, and go over the notes on your laptop.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:23
 translate english scene_21_avaliacao_final_ba0da2bb:
 
     # "{i}Você desce do ônibus e segue com o grupo até a sala de reuniões do Instituto, sentindo a responsabilidade pesar — e o orgulho também.{/i}"
-    "{i}Você desce do ônibus e segue com o grupo até a sala de reuniões do Instituto, sentindo a responsabilidade pesar — e o orgulho também.{/i}"
+    "{i}You get off the bus and walk with the group to the Institute's meeting room, feeling the weight of the responsibility — and the pride too.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:36
 translate english scene_21_avaliacao_final_797abea0:
 
     # "{i}A equipe se organiza. Você apresenta o sistema, mostrando as principais funcionalidades, relatórios, telas e os diferenciais do projeto. Os stakeholders acompanham atentos.{/i}"
-    "{i}A equipe se organiza. Você apresenta o sistema, mostrando as principais funcionalidades, relatórios, telas e os diferenciais do projeto. Os stakeholders acompanham atentos.{/i}"
+    "{i}The team gets organized. You present the system, showing its main features, reports, screens and what makes the project special. The stakeholders follow closely.{/i}"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:55
 translate english scene_21_avaliacao_final_9ba9ca26:
@@ -52,7 +52,7 @@ translate english scene_21_avaliacao_final_f4669367:
 translate english scene_21_avaliacao_final_ba675c9d:
 
     # doutora_2 "Gostei de ver como vocês dividiram o trabalho. Na próxima revisão, me chamem pra ver o que muda no plantão."
-    doutora_2 "Gostei de ver como vocês dividiram o trabalho. Na próxima revisão, me chamem pra ver o que muda no plantão."
+    doutora_2 "I liked seeing how you divided up the work. For the next review, call me in so I can see what changes on a shift."
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:82
 translate english scene_21_avaliacao_final_9de1cc6b:
@@ -70,7 +70,7 @@ translate english scene_21_avaliacao_final_4094140e:
 translate english scene_21_avaliacao_final_4c0b02e0:
 
     # developer_management "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!"
-    developer_management "Dá orgulho ver o quanto você cresceu nessas oito semanas. Foi muito bom ter você na equipe!"
+    developer_management "I'm proud to see how much you've grown in these eight weeks. It was great having you on the team!"
 
 # game/story/act5_implementacao/scene_21_avaliacao_final.rpy:133
 translate english scene_21_avaliacao_final_7f178c2b:

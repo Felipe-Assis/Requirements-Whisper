@@ -4,25 +4,25 @@
 translate english scene_3_reuniao_inicial_32918e0b:
 
     # "{i}Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto.{/i}"
-    "{i}Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto.{/i}"
+    "{i}Later, the team gathers around a table for the project's kickoff meeting.{/i}"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:9
 translate english scene_3_reuniao_inicial_66d4badd:
 
     # "{i}O clima é leve, todos estão curiosos sobre como será trabalhar juntos.{/i}"
-    "{i}O clima é leve, todos estão curiosos sobre como será trabalhar juntos.{/i}"
+    "{i}The mood is light, and everyone is curious about what working together will be like.{/i}"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:15
 translate english scene_3_reuniao_inicial_be882a99:
 
     # developer_requirements "Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto."
-    developer_requirements "Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto."
+    developer_requirements "There, everybody's here. Let's see how we're going to run the project."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:16
 translate english scene_3_reuniao_inicial_26212aa3:
 
     # developer_requirements "Você já ouviu falar do ciclo de vida do desenvolvimento de software?"
-    developer_requirements "Você já ouviu falar do ciclo de vida do desenvolvimento de software?"
+    developer_requirements "Have you ever heard of the software development life cycle?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:17
 translate english scene_3_reuniao_inicial_b64e8aeb:
@@ -52,31 +52,31 @@ translate english scene_3_reuniao_inicial_f15a2d92:
 translate english scene_3_reuniao_inicial_ef183a0f:
 
     # developer_requirements "{b}3. Design e arquitetura{/b}: aqui a gente decide como vai construir o sistema."
-    developer_requirements "{b}3. Design e arquitetura{/b}: aqui a gente decide como vai construir o sistema."
+    developer_requirements "{b}3. Design and architecture{/b}: here we decide how we're going to build the system."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:26
 translate english scene_3_reuniao_inicial_272648d5:
 
     # developer_requirements "{b}4. Codificação{/b}: aí a equipe escreve o código que faz isso funcionar."
-    developer_requirements "{b}4. Codificação{/b}: aí a equipe escreve o código que faz isso funcionar."
+    developer_requirements "{b}4. Coding{/b}: then the team writes the code that makes it work."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:27
 translate english scene_3_reuniao_inicial_4282e55c:
 
     # developer_requirements "{b}5. Testes e validação{/b}: a gente confere se tudo funciona e se é seguro."
-    developer_requirements "{b}5. Testes e validação{/b}: a gente confere se tudo funciona e se é seguro."
+    developer_requirements "{b}5. Testing and validation{/b}: we check if everything works and if it's secure."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:28
 translate english scene_3_reuniao_inicial_cba6863a:
 
     # developer_requirements "{b}6. Implantação{/b}: a gente põe o sistema no ar e acompanha o uso."
-    developer_requirements "{b}6. Implantação{/b}: a gente põe o sistema no ar e acompanha o uso."
+    developer_requirements "{b}6. Deployment{/b}: we put the system live and follow how it's used."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:30
 translate english scene_3_reuniao_inicial_e70031a8:
 
     # developer_quality "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?"
-    developer_quality "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?"
+    developer_quality "And to test, I need to know what to expect. If the requirement or the specification is vague, how do I check it?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:40
 translate english scene_3_reuniao_inicial_3e91d59b:
@@ -178,7 +178,7 @@ translate english scene_3_reuniao_inicial_ea30fffe:
 translate english scene_3_reuniao_inicial_afb8f12e:
 
     # developer_quality "Antes de continuar, alguém quer café?"
-    developer_quality "Antes de continuar, alguém quer café?"
+    developer_quality "Before we go on, does anyone want coffee?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:116
 translate english scene_3_reuniao_inicial_5b5f92eb:
@@ -190,7 +190,7 @@ translate english scene_3_reuniao_inicial_5b5f92eb:
 translate english scene_3_reuniao_inicial_bd042caa:
 
     # developer_security "Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia."
-    developer_security "Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia."
+    developer_security "That's right. Better to settle the access rule now than to get to testing and see a profile opening something it shouldn't."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:130
 translate english scene_3_reuniao_inicial_8d20ff1d:
@@ -220,44 +220,40 @@ translate english strings:
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:36
     old "Você deseja perguntar algo?"
-    new "Você deseja perguntar algo?"
+    new "Would you like to ask something?"
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:36
     old "Qual a importância de cada fase para o sucesso do projeto?"
-    new "Qual a importância de cada fase para o sucesso do projeto?"
+    new "How important is each phase to the project's success?"
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:36
     old "E se uma etapa não for bem feita, o que pode acontecer?"
-    new "E se uma etapa não for bem feita, o que pode acontecer?"
+    new "What can happen if a stage isn't done well?"
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:36
     old "Vocês usam métodos ágeis ou tradicionais?"
-    new "Vocês usam métodos ágeis ou tradicionais?"
+    new "Do you use agile or traditional methods?"
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:96
     old "Como você responde?"
-    new "Como você responde?"
+    new "How do you answer?"
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:96
     old "Prefiro aprender fazendo, mas gosto de pedir dicas."
-    new "Prefiro aprender fazendo, mas gosto de pedir dicas."
-
-    # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:96
-    old "Gosto de observar e anotar tudo antes de tentar sozinho(a)."
-    new "Gosto de observar e anotar tudo antes de tentar sozinho(a)."
+    new "I'd rather learn by doing, but I like asking for tips."
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:96
     old "Posso ajudar no que for preciso!"
-    new "Posso ajudar no que for preciso!"
+    new "I can help with whatever you need!"
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:123
     old "Para evitar vulnerabilidades desde o começo."
-    new "Para evitar vulnerabilidades desde o começo."
+    new "To avoid vulnerabilities from the start."
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:123
     old "Porque consertar bug de segurança no fim sai caro."
-    new "Porque consertar bug de segurança no fim sai caro."
+    new "Because fixing a security bug at the end is expensive."
 
     # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:123
     old "Nunca pensei nisso, mas quero aprender."
-    new "Nunca pensei nisso, mas quero aprender."
+    new "I've never thought about it, but I want to learn."

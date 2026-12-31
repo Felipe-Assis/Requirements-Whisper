@@ -4,7 +4,7 @@
 translate english scene_20_deploy_final_4cc5659b:
 
     # "{i}Na manhã que abre a semana 8, toda a equipe está no escritório. Chegou o dia de implantar o sistema do Instituto.{/i}"
-    "{i}Na manhã que abre a semana 8, toda a equipe está no escritório. Chegou o dia de implantar o sistema do Instituto.{/i}"
+    "{i}On the morning that opens week 8, the whole team is at the office. The day to deploy the Institute's system has come.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:14
 translate english scene_20_deploy_final_ed5d3359:
@@ -22,19 +22,19 @@ translate english scene_20_deploy_final_8869f259:
 translate english scene_20_deploy_final_e1d5b953:
 
     # "{i}Checklist final:\n• Revisão de código\n• Testes automatizados\n{/i}"
-    "{i}Checklist final:\n• Revisão de código\n• Testes automatizados\n{/i}"
+    "{i}Final checklist:\n• Code review\n• Automated tests\n{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:25
 translate english scene_20_deploy_final_e239246c:
 
     # "{i}• Documentação\n• Backup\n{/i}"
-    "{i}• Documentação\n• Backup\n{/i}"
+    "{i}• Documentation\n• Backup\n{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:26
 translate english scene_20_deploy_final_d1dc6727:
 
     # "{i}• Ambiente de produção\n• Script de rollback{/i}"
-    "{i}• Ambiente de produção\n• Script de rollback{/i}"
+    "{i}• Production environment\n• Rollback script{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:35
 translate english scene_20_deploy_final_a4a3222b:
@@ -52,7 +52,7 @@ translate english scene_20_deploy_final_bddc4166:
 translate english scene_20_deploy_final_73cae3d2:
 
     # "{i}A equipe passa agora à checagem dos testes.{/i}"
-    "{i}A equipe passa agora à checagem dos testes.{/i}"
+    "{i}The team now moves on to checking the tests.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:48
 translate english scene_20_deploy_final_e42716a6:
@@ -70,7 +70,7 @@ translate english scene_20_deploy_final_fcdbba09:
 translate english scene_20_deploy_final_1365706c:
 
     # "{i}Por fim, segurança dos dados:{/i}"
-    "{i}Por fim, segurança dos dados:{/i}"
+    "{i}Finally, data security:{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:61
 translate english scene_20_deploy_final_a9c47287:
@@ -88,7 +88,7 @@ translate english scene_20_deploy_final_4c7acfa0:
 translate english scene_20_deploy_final_b144b1db:
 
     # "{i}Checagem registrada. A equipe faz uma pausa para o café.{/i}"
-    "{i}Checagem registrada. A equipe faz uma pausa para o café.{/i}"
+    "{i}Check recorded. The team takes a coffee break.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:75
 translate english scene_20_deploy_final_6743a943:
@@ -106,19 +106,19 @@ translate english scene_20_deploy_final_28a54cd7:
 translate english scene_20_deploy_final_0f569de8:
 
     # developer_test "Só não derruba no notebook, hein! (risos)"
-    developer_test "Só não derruba no notebook, hein! (risos)"
+    developer_test "Just don't spill it on the laptop, okay? (laughs)"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:84
 translate english scene_20_deploy_final_efa32944:
 
     # "{i}Entre goles e risadas, o time revisita aprendizados: boas práticas, comunicação, bugs superados, amizade e memes dos erros.{/i}"
-    "{i}Entre goles e risadas, o time revisita aprendizados: boas práticas, comunicação, bugs superados, amizade e memes dos erros.{/i}"
+    "{i}Between sips and laughs, the team looks back on what they learned: good practices, communication, bugs they beat, friendship and memes about their mistakes.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:91
 translate english scene_20_deploy_final_c3cc995a:
 
     # "{i}De volta à sala, você ouve as opções de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT] para hospedar e publicar o sistema.{/i}"
-    "{i}De volta à sala, você ouve as opções de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT] para hospedar e publicar o sistema.{/i}"
+    "{i}Back in the room, you listen to [NOME_DEVELOPER_CODING]'s and [NOME_DEVELOPER_PROJECT]'s options for hosting and publishing the system.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:95
 translate english scene_20_deploy_final_dd92849d:
@@ -136,7 +136,7 @@ translate english scene_20_deploy_final_993011f4:
 translate english scene_20_deploy_final_b2fefcae:
 
     # developer_ai "E se a gente usar Docker? A imagem que a gente testa é a mesma que vai pra produção. Deu ruim, volta a anterior. Eu monto o CI/CD, se quiserem."
-    developer_ai "E se a gente usar Docker? A imagem que a gente testa é a mesma que vai pra produção. Deu ruim, volta a anterior. Eu monto o CI/CD, se quiserem."
+    developer_ai "What if we use Docker? The image we test is the same one that goes to production. If it goes wrong, we go back to the last one. I'll set up the CI/CD, if you want."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:105
 translate english scene_20_deploy_final_4f598485:
@@ -166,7 +166,7 @@ translate english scene_20_deploy_final_dfb059b2:
 translate english scene_20_deploy_final_bf019d48:
 
     # developer_test "Segura o deploy. Bora repetir o cadastro? Quero ver onde trava."
-    developer_test "Segura o deploy. Bora repetir o cadastro? Quero ver onde trava."
+    developer_test "Hold the deploy. Shall we repeat the registration? I want to see where it freezes."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:140
 translate english scene_20_deploy_final_c071a2dd:
@@ -190,13 +190,13 @@ translate english scene_20_deploy_final_a7d41de1:
 translate english scene_20_deploy_final_9fcc3b35:
 
     # "{i}A equipe vê a mensagem: 'Deploy realizado com sucesso! Parabéns!' — O sistema está oficialmente no ar, com monitoramento ativo e checklist final arquivado.{/i}"
-    "{i}A equipe vê a mensagem: 'Deploy realizado com sucesso! Parabéns!' — O sistema está oficialmente no ar, com monitoramento ativo e checklist final arquivado.{/i}"
+    "{i}The team sees the message: ‘Deploy completed successfully! Congratulations!’ — The system is officially live, with monitoring on and the final checklist filed.{/i}"
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:164
 translate english scene_20_deploy_final_47662cc5:
 
     # developer_quality "Ainda bem que vocês repetiram aquele cadastro antes de subir."
-    developer_quality "Ainda bem que vocês repetiram aquele cadastro antes de subir."
+    developer_quality "Good thing you repeated that registration before going live."
 
 # game/story/act5_implementacao/scene_20_deploy_final.rpy:165
 translate english scene_20_deploy_final_4ac0fcac:
@@ -281,68 +281,68 @@ translate english strings:
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:31
     old "Documentação está atualizada e fácil de acessar?"
-    new "Documentação está atualizada e fácil de acessar?"
+    new "Is the documentation up to date and easy to access?"
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:31
     old "Sim, revisamos e está no Wiki da equipe."
-    new "Sim, revisamos e está no Wiki da equipe."
+    new "Yes, we reviewed it and it's on the team's Wiki."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:31
     old "Tem coisa solta no drive ainda..."
-    new "Tem coisa solta no drive ainda..."
+    new "There's still loose stuff in the drive..."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:44
     old "Todos os testes passaram nos últimos commits?"
-    new "Todos os testes passaram nos últimos commits?"
+    new "Did all the tests pass in the latest commits?"
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:44
     old "Sim, cobertura acima de 85% e sem falhas."
-    new "Sim, cobertura acima de 85% e sem falhas."
+    new "Yes, coverage above 85% and no failures."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:44
     old "Ficaram alguns testes quebrando, mas nada grave."
-    new "Ficaram alguns testes quebrando, mas nada grave."
+    new "Some tests are still breaking, but nothing serious."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:57
     old "Backup do banco e dos arquivos realizado?"
-    new "Backup do banco e dos arquivos realizado?"
+    new "Are the database and file backups done?"
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:57
     old "Sim, já salvei o backup em nuvem e local."
-    new "Sim, já salvei o backup em nuvem e local."
+    new "Yes, I already saved the backup in the cloud and locally."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:57
     old "Ainda não, mas vou fazer agora."
-    new "Ainda não, mas vou fazer agora."
+    new "Not yet, but I'll do it now."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:101
     old "Qual estratégia de deploy você sugere para a equipe?"
-    new "Qual estratégia de deploy você sugere para a equipe?"
+    new "Which deploy strategy do you suggest to the team?"
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:101
     old "Servidor próprio, controle total sobre tudo."
-    new "Servidor próprio, controle total sobre tudo."
+    new "Our own server, full control over everything."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:101
     old "Nuvem, mais flexibilidade para crescer e menos dor de cabeça com hardware."
-    new "Nuvem, mais flexibilidade para crescer e menos dor de cabeça com hardware."
+    new "Cloud, more flexibility to grow and fewer hardware headaches."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:101
     old "Docker, CI/CD e tudo automatizado, mirando o futuro!"
-    new "Docker, CI/CD e tudo automatizado, mirando o futuro!"
+    new "Docker, CI/CD and everything automated, aiming for the future!"
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:136
     old "Como você resolve o bug crítico?"
-    new "Como você resolve o bug crítico?"
+    new "How do you solve the critical bug?"
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:136
     old "Identifico vazamento de memória e otimizo a função."
-    new "Identifico vazamento de memória e otimizo a função."
+    new "I find the memory leak and optimize the function."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:136
     old "Divido a tarefa com [NOME_DEVELOPER_AI] e [NOME_DEVELOPER_PROJECT] para achar o gargalo."
-    new "Divido a tarefa com [NOME_DEVELOPER_AI] e [NOME_DEVELOPER_PROJECT] para achar o gargalo."
+    new "I split the task with [NOME_DEVELOPER_AI] and [NOME_DEVELOPER_PROJECT] to find the bottleneck."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:136
     old "Suspendo a publicação e aviso a equipe e a clínica."
-    new "Suspendo a publicação e aviso a equipe e a clínica."
+    new "I suspend the release and let the team and the clinic know."
