@@ -73,7 +73,7 @@ label co_15_gestao:
     $ cam25_sai()
     menu (tipo="trabalho", questao="co_ok_cab"):
         "Como levar a implantação ao CAB?"
-        "Registrar uma RFC normal: o que muda, impacto, janela de sábado, testes de regressão, plano de rollback e responsáveis." (ajuda=True, orientacao=_("A RFC reúne mudança, impacto, janela, responsáveis, testes e reversão. Esses elementos permitem aprovar uma alteração sabendo como executá-la e como recuperar o serviço se houver falha.")):
+        "Registrar uma RFC normal, com impacto, janela, testes, plano de rollback e responsáveis." (ajuda=True, orientacao=_("A RFC reúne mudança, impacto, janela, responsáveis, testes e reversão. Esses elementos permitem aprovar uma alteração sabendo como executá-la e como recuperar o serviço se houver falha.")):
             $ co_acerto("co_ok_cab")
             co_qualidade "Isso, uma RFC normal, com tudo o que o comitê precisa para decidir sem adivinhar."
             co_qualidade "O plano de rollback é a primeira coisa que eu leio. Se não tem, eu devolvo antes do CAB. Nada pessoal."
@@ -124,7 +124,7 @@ label co_15_gestao:
             $ co_erro("co_ok_risco")
             co_legado "Em março eu não estou mais aqui. Quem ficar de plantão vai saber a hora de parar a carga? Já treinou como desfazer?"
             co_legado "Me deixar de sobreaviso é contar com a sorte, e sorte não entra em RFC."
-        "Ensaiar a carga numa cópia de produção, definir um critério de parada e testar o script de reversão." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
+        "Ensaiar numa cópia, com parada e volta testadas." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
             $ co_acerto("co_ok_risco")
             show co_legado ilha_neutral at corp_tela
             co_legado "Isso. E com dado de verdade, porque aqueles 50 chamados que o [NOME_CO_DEV] escreveu na sexta são muito bonitinhos."
@@ -219,6 +219,7 @@ label co_15_gestao:
     call joice_cel_co_s5 from _jc_gancho_co_s5
     # Tempo livre da semana 5 (gancho B): sexta à tarde, antes do cartão.
     $ cam25_sai()
+    $ recados_entregar()
     call im_intermissao(5) from _im_corporativo_s5
 
     scene black

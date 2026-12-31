@@ -112,7 +112,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] Votos da [página curta](../../para-aprovar-2.html): respondidos em 30/12, ver [votos](../../votos.md).
 - [ ] Letreiros prontos nos 17 lugares e os três estudos de letra (1I), só para ele ver. Entram na página da fonte.
 - [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
-- [ ] Vozes: aprovadas em 29/12; a tarefa de gravação foi interrompida em 30/12, sem pedido escrito dele. Perguntado em 31/12 se pode religar. Faltam p4 em parte, p5, p6, pj e refazer jo2, jo4 e tn4. Só retomar se ele pedir.
+- [ ] RF08A (3B, J05): são quatro pares de fronteira, 2/3, 4/5, 5/6 e 7/8, mais a recusa do 11. Autorizada a mudar `artefatos_vivos.rpy:20` e as falas da Emily (scene_12) e da Daiana (scene_19). Ao juntar, conferir que os três dizem o mesmo.
+- [ ] Vozes: autorizadas de novo em 31/12. Frentes `vozes-falas` e `vozes-tocador`. O Higgs usa cerca de 10 GB da placa e os testes, de 6 a 7: a gravação segura três das seis vagas enquanto roda (`grava.sh`) e começa pelas falas que nenhuma frente aberta muda (`falas-estaveis.json`). Antes de publicar, `test_voz_cena` compara o texto gravado com o da tela; só a fala que mudou é refeita. Yasmin e Samuel precisam de voz e da escuta do dono.
 - [ ] Página da rodada 11, que depende das vozes.
 
 ## Anotado em 30/12, 15:00
@@ -291,7 +292,9 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **Abertura (3F):** `scene_1_quarto_vaga_legado` só servia a partidas antigas; tirar junto com os testes de compatibilidade dispensados.
 - [ ] **"Jogo salvo" por cima do aviso de conquista** no mapa (31/12): com os miúdos.
 - [ ] **Regra das ilustrações:** nenhum `call` de label entre `cg_mostrar` e `cg_retirar`; `tools/test_cgs.py` confere o roteiro inteiro a cada junção.
-- [ ] **Lote 2 (31/12, 8h10):** 2C (`42f69b6b`) e tempo livre da 3C (`bbc06011`) em prova. Depois: 2B (leitura cruzada no notebook, largura das fotos de grupo), J18, 3B primeira parte (`33c76e49`, em revisão), J19 (correções, com `evo/mapa-arte` `f4cc8d46`).
+- [x] **Lote 2 na main em `74254d6c` (31/12, 9h42):** 2C e tempo livre da 3C.
+- [ ] **Suítes largas que passaram das frentes para a junção (31/12, 9h48).** 3B: `cena_olhar documentos_estudos evolucao_saude mentoria_saude_sonia oficina_saude retornos_continuidade rotas sa_cadastro_demonstracao temas_restantes`. 3A: `ponta_a_ponta intermissoes retornos_continuidade`. Tradução: `evo_celular evo_conversas evo_letreiros evo_lugar_chegada evo_lugar_titulo evo_preferencias evo_produtos`. Jogos: `evo_emotes evo_mensagens evo_retomada planos_g2`. Miúdos: `audio_local retomada_interface`. 2E: as nove do parecer.
+- [ ] **Lote 3, conflitos medidos com a main de 9h42:** 2B em `chat_screen.rpy`; 2E em `audio_voice_cues.json`; 3A em `emotes_cenas.json`, `st_16`, `st_17` e `st_18`; jogos-conversas nos três catálogos de som e emotes. Sons, J18, J19, 3B, 3D, fotos, miúdos e tradução entram sem conflito. A 2B repete a leitura cruzada do notebook (`evo_mensagens.rpy:223–263`) e a largura das fotos de grupo.
 - [ ] **Nina (J19):** conferir na junção as quatro roupas: vestido no concurso, folhagem no cineclube, uniforme no campeonato e andorinhas (`passeio_*`) no lugar de `alternativo_*`.
 - [ ] **Sons dos lugares:** `evo/sons` `b1e7b702` aprovada pela coordenação em 31/12, entra no lote 3. O dono ainda não ouviu: pôr as cinco prévias (`X:/dev-tmp/requirements-whisper/evolucao/sons-d99669/entrega/*.ogg`) no guia do fim da onda. O patch da J19 vai com a história.
 - [ ] **Saúde (3B), parecer do Astra em 31/12:** oito achados em correção (`relatorios/rev-3b-a.md`). Encaixe da 3D: Emily no epílogo usa o primeiro bilhete, a omissão e o resumo.

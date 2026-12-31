@@ -432,6 +432,21 @@ testsuite evo_robo:
         keysym "K_RETURN"
         pause until eval robo_estado["modo"]["vira"] == "quis"
 
+    # Na campanha a mochila já está na tela. A dica do botão do robô é um par de valores, não um texto.
+    testcase com_a_mochila:
+        $ inventory_enabled = True
+        $ renpy.show_screen("inventory_button")
+        run Call("rw_robo_jogo", "sala")
+        advance until screen "robo_tela" timeout 30
+        assert screen "inventory_button"
+        click id "robo_volta"
+        pause until eval robo_estado["espera"] == "escolhe"
+        run Function(renpy.set_focus, "robo_tela", "robo_faz_literal")
+        pause 0.3
+        assert eval GetTooltip("robo_tela") == ("previa", "literal")
+        assert not id "mochila_dica"
+        assert screen "robo_tela"
+
     testcase salvar_no_meio_e_rollback:
         run Call("rw_robo_jogo", "largo")
         advance until screen "robo_tela" timeout 30

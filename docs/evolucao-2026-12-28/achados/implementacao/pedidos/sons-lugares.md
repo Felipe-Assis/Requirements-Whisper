@@ -9,7 +9,7 @@ A ladeira, a padaria, o campo e a abertura entraram com arte e movimento, mas se
 
 **Como:** veja primeiro o que `game/audio` já tem e se serve. O que faltar vem de fonte com licença CC0 ou de síntese local; nada pago, nada de ElevenLabs. Registre origem, autor, licença e hash em `game/data/audio_local.json`, como na 1G. Ambiente em laço sem emenda audível; som curto começa no quadro do gesto e termina com ele. Volume abaixo da fala, com a redução habitual durante a voz. Respeite os volumes das Preferências e o som desligado. Tamanho total até 3 MB, por causa da versão web.
 
-**Fora:** voz e reação de personagem, inclusive da Yasmin e do Samuel. A gravação de vozes está parada por ordem do dono.
+**Fora:** voz e reação de personagem, inclusive da Yasmin e do Samuel. A voz tem frente própria.
 
 **Ligar no jogo:** a ladeira está em `evo/3h` e a abertura em `evo/3f`, que entram na `main` hoje; padaria e campo estão em `evo/gente-historia`, ainda em escrita. Prepare os arquivos agora. Ligue ladeira e abertura quando a coordenação avisar que entraram; para a padaria e o campo, entregue o patch.
 
