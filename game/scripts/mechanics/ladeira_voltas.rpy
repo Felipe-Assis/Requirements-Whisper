@@ -2,17 +2,17 @@
 init python:
     LADEIRA_JOGADAS = {
         "conta": (1, _("Como você vai contar os três pares de pulo e palma?"),
-                  (("tampas", _("A cada palma eu viro uma tampinha.")), ("bolas", _("Faz três bolinhas. Eu risco uma por vez.")))),
+                  (("tampas", _("A cada palma eu viro uma tampinha. Pode ser?")), ("bolas", _("E se a gente fizer três bolinhas? Eu risco uma por vez.")))),
         "gol": (2, _("Metade da tampa ficou de fora. Vale o terceiro ponto?"),
-                (("toca", _("Encostou, é gol. Deixa o risco.")), ("inteira", _("Só se entrar inteira. Me dá o giz.")))),
+                (("toca", _("Pra mim, se encostou já é gol. Pode deixar esse risco aí.")), ("inteira", _("Pra mim só vale se a tampa entrar inteira. Me empresta o giz?")))),
         "placar": (2, _("Quando a bola cair, o que fica no placar?"),
-                   (("pontos", _("Os pontos ficam. Guarda esse total.")), ("seguidas", _("Zera só as seguidas. Faz outra conta.")))),
+                   (("pontos", _("Eu deixaria os pontos ali. A bola caiu, mas vocês já fizeram esses pontos.")), ("seguidas", _("E se contar as seguidas à parte? Aí só elas voltam a zero.")))),
         "pista": (3, _("As duas tampas querem passar pela mesma casa. Como evitar a batida?"),
-                  (("recuo", _("Eu encosto aqui. Pode passar.")), ("dupla", _("Me dá o giz. Vou abrir outra pista.")))),
+                  (("recuo", _("Eu encosto a minha aqui do lado. Dá pra tu passar agora?")), ("dupla", _("Me empresta o giz? Vou fazer outra pista pra gente passar junto.")))),
         "pombo": (3, _("A gota caiu dentro da linha de giz, perto do bico. Como o jogo sabe que acertou?"),
-                  (("tirar", _("Ninguém. Quem fez o jogo escreveu: molhou, some.")), ("perto", _("Tem uma caixa em volta dele. A gota entrou, valeu.")))),
+                  (("tirar", _("Quem fez o jogo já escreveu que, se o pombo se molhar, ele some.")), ("perto", _("Viu a caixa em volta dele? Se a gota cai ali dentro, já vale!")))),
         "troca": (4, _("A menina leu TROCA e pegou a sua tampa. O que vai ficar escrito na estrela?"),
-                  (("peças", _("Gostei. Vamos trocar as tampinhas.")), ("lugares", _("A gente troca de lugar. Eu levanto primeiro.")))),
+                  (("peças", _("Eu gostei do jeito que ela fez! Vamos trocar as tampinhas mesmo?")), ("lugares", _("Vamos trocar de lugar? Eu levanto primeiro pra ela sentar aqui.")))),
     }
 
     def ladeira_jogada(tipo, escolha, passo):

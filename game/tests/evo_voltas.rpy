@@ -100,12 +100,12 @@ testsuite evo_voltas:
         assert eval rw_ld.igual("Brincar no largo · Três de quê?", rw_voltas.opcao()["rotulo"])
         assert eval ladeira_pombo_pode() and "favor_aline" in favor_locais(5)
         assert eval rw_voltas.compromisso()
-        $ rw_ld.ligar(("O Pingo fez", "Vou brincar."))
+        $ rw_ld.ligar(("O Pingo fez", "Vou brincar!"))
         run Jump("rw_ld_passeio")
         pause until eval rw_ld_fim timeout 60
         assert eval ladeira_pombo_falado and rw_ld.ouviu("Ele vai querer revanche")
         assert eval ladeira_encontros.get("favor_ademar") == 5 and rw_ld.ouviu("última vez")
-        assert eval not rw_ld.ouviu("te desafio") and "jogo" not in rw_voltas.historico()[0]
+        assert eval not rw_ld.ouviu("vou te desafiar") and "jogo" not in rw_voltas.historico()[0]
         assert eval not _fetapa("robo", "continuidade") and rw_voltas.opcao()["feita"]
         assert eval foto_restricao is None and rw_ld.estado.fotos == {"pedido"}
 
@@ -163,8 +163,8 @@ testsuite evo_voltas:
         $ rw_ld.estado.ativo = True
         pause until eval rw_ld_fim timeout 60
         assert eval rw_voltas.historico()[-1]["volta"] == volta and not robo_estado
-        assert eval "jogo" not in rw_voltas.historico()[-1] and rw_ld.ouviu("Deixa o giz aqui")
-        assert eval rw_ld.ouviu("te desafio") == (volta in (1,3)) and rw_ld.ouviu("Agora quem desafia") == (volta in (2,4))
+        assert eval "jogo" not in rw_voltas.historico()[-1] and rw_ld.ouviu("pedacinho de giz aqui")
+        assert eval rw_ld.ouviu("vou te desafiar") == (volta in (1,3)) and rw_ld.ouviu("Agora quem desafia") == (volta in (2,4))
         assert eval foto_restricao is None and rw_ld.estado.fotos == {"pedido"}
         if eval volta == 1:
             assert eval rw_ld.ouviu("risca uma bolinha") == bool(a) and rw_ld.ouviu("uma das três tampinhas") != bool(a)
@@ -186,8 +186,8 @@ testsuite evo_voltas:
         run Jump("rw_ld_passeio")
         pause until eval rw_ld_fim timeout 60
         assert eval [v["volta"] for v in rw_voltas.historico()] == ([1,4] if anterior else [1])
-        assert eval rw_ld.ouviu("O nome ocupa") == anterior and not rw_ld.ouviu("Ninguém bate mais")
-        assert eval ladeira_pombo_falado and not rw_ld.ouviu("Quer brincar?") and rw_ld.ouviu("Deixa o giz aqui")
+        assert eval rw_ld.ouviu("O nome ocupa") == anterior and not rw_ld.ouviu("ninguém bate mais")
+        assert eval ladeira_pombo_falado and not rw_ld.ouviu("Quer brincar?") and rw_ld.ouviu("pedacinho de giz aqui")
 
     testcase desafios:
         parameter (jogo, nome, meta, ganhou) = [("louca","Cabe Mais Um",450,"Empilha uma"), ("frescobol","Frescobol",600,"torcida vai"), ("pombo","Xô, Pombo!",900,"Faz de novo, Samuca")]
@@ -228,7 +228,7 @@ testsuite evo_voltas:
         run FileLoad("voltas", confirm=False)
         pause until screen "say"
         assert eval foto_bloqueio() == "pedido"
-        $ rw_ld.ligar(("Hoje eu guardo segredo",))
+        $ rw_ld.ligar(("hoje eu vou guardar segredo",))
         pause until eval rw_ld_fim timeout 60
         assert eval len(rw_voltas.historico()) == 2 and rw_voltas.historico()[-1]["troca"] == "peças" and "jogo" not in rw_voltas.historico()[-1]
         assert eval foto_restricao is None

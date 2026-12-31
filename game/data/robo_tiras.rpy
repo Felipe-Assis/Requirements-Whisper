@@ -42,8 +42,8 @@ init python:
                     "texto": _("ANDA"),
                     "literal": {"nome": _("Andar até bater"), "ordens": (("anda", None), ("derruba",)), "falas": (
                         ("", _("Você anda até bater na estante. O pote vira e os lápis rolam pelo chão.")),
-                        ("yasmin", _("Aaai, os lápis! Pega, pega aquele ali!")),
-                        ("yasmin", _("Era só três! Peraí… três. E no outro, dois.")))},
+                        ("yasmin", _("Aaai, os lápis! Tu consegue pegar aquele ali? Tá rolando!")),
+                        ("yasmin", _("Era só três! Peraí… aqui eu boto o três, né? E no outro eu tenho que botar o dois.")))},
                     "quis": {"nome": _("Andar três pisos e parar"), "ordens": (("anda", 3),)},
                     "travar": {"nome": _("Parar e perguntar quanto andar"), "pergunta": _("Andar quanto?"), "falas": (
                         ("yasmin", _("Até a estante, ó. Um, dois… três! Faltou o três.")),
@@ -58,15 +58,15 @@ init python:
                         ("yasmin", _("Hahaha! Rodou tudo! Não, é pro varal, aquele lá fora.")))},
                     "quis": {"nome": _("Virar para a porta"), "ordens": (("vira", "L"),)},
                     "travar": {"nome": _("Parar e perguntar para onde virar"), "pergunta": _("Virar pra onde?"), "falas": (
-                        ("yasmin", _("Tá vendo o varal lá fora pela porta? Vira pra lá.")),)},
+                        ("yasmin", _("Tá vendo o varal lá fora pela porta? É pra virar pra lá, ó!")),)},
                     "conserto": {"texto": _("VIRA PRO LADO DO VARAL"), "ordens": (("vira", "L"),)},
                 },
                 "anda2": {
                     "texto": _("ANDA"),
                     "literal": {"nome": _("Andar até bater"), "ordens": (("anda", None),), "falas": (
                         ("", _("Você passa pela mesa e só para na parede.")),
-                        ("yasmin", _("Ei, volta aqui! Já passou da mesa.")),
-                        ("yasmin", _("Era só dois. Um, dois, parou.")))},
+                        ("yasmin", _("Ei, tu já passou da mesa! Volta aqui um pouquinho!")),
+                        ("yasmin", _("Era pra andar só dois, ó. Um, dois… aí tu para bem aqui!")))},
                     "quis": {"nome": _("Andar dois pisos e parar"), "ordens": (("anda", 2),)},
                     "travar": {"nome": _("Parar e perguntar quanto andar"), "pergunta": _("Andar quanto?"), "falas": (
                         ("yasmin", _("Ahn? Dois! Ué, eu não botei o dois aqui?")),)},
@@ -89,9 +89,9 @@ init python:
             "passadas": (
                 {"botao": _("Começar no xis"), "fecha": (
                     ("yasmin", _("Aline, olha lá! Meu robô arrumou a mesa.")),
-                    ("aline", _("Falta uma linha da tua lista. Outra pessoa consegue?")),
+                    ("aline", _("Ainda falta essa linha aqui da tua lista, ó. Será que outra pessoa consegue também?")),
                     ("bento", (_("Tô no intervalo. Que que é isso no chão?"), _("Cheguei. Que que é isso no chão?"))),
-                    ("yasmin", _("É o jogo do robô. Vai, Bento, agora é tu!")))},
+                    ("yasmin", _("É o jogo do robô! Tu quer tentar também, Bento? Agora é tu!")))},
                 {"botao": _("Dar a tira para {bento}"), "quem": "bento",
                  "trava": (
                     ("yasmin", _("Ué. Mas contigo deu certo…")),
@@ -145,10 +145,10 @@ init python:
                     "literal": {"nome": _("Dar um passo para trás"), "ordens": (("passo", "tras"),), "segue": 2, "falas": (
                         ("yasmin", _("Ai, pisou na amarelinha! Os pequenos vão me matar.")),
                         ("aline", _("Desviou, ué.")),
-                        ("yasmin", _("Pra frente, Aline! Um pra frente. E só se ele tiver deitado.")))},
+                        ("yasmin", _("Pra frente, Aline! É só um pra frente, mas só se o Pingo tiver deitado!")))},
                     "quis": {"nome": _("Dar um passo para a frente"), "ordens": (("se", (("anda", 1),)),)},
                     "travar": {"nome": _("Parar e perguntar por onde desviar"), "pergunta": _("Desviar por onde?"), "falas": (
-                        ("yasmin", _("Um pra frente. Mas só se ele tiver deitado.")),)},
+                        ("yasmin", _("É só um pra frente, mas espera… só se ele tiver deitado, tá?")),)},
                     "conserto": {"texto": _("SE O PINGO TÁ DEITADO: ANDA x1"), "ordens": (("se", (("anda", 1),)),)},
                 },
                 "vira": {
@@ -160,7 +160,7 @@ init python:
                     "quis": {"nome": _("Virar para a subida"), "ordens": (("vira", "L"),)},
                     "travar": {"nome": _("Parar e perguntar qual varal"), "pergunta": _("Qual varal?"), "falas": (
                         ("yasmin", _("Aquele ali, ó! Não, pera… caraca, tem três!")),
-                        ("yasmin", _("Ah, vou botar subida. Só tem uma.")))},
+                        ("yasmin", _("Ah, já sei! Vou botar que é pro lado da subida, porque subida só tem uma!")))},
                     "conserto": {"texto": _("VIRA PRO LADO DA SUBIDA"), "ordens": (("vira", "L"),)},
                 },
                 "anda2": {"texto": _("ANDA x4"), "ordens": (("anda", 4),)},
@@ -170,7 +170,7 @@ init python:
                 ("samuel", _("Atençããão! Lá vem o robô!"))),
             "passadas": (
                 {"botao": _("Começar no xis"), "fecha": (
-                    ("samuel", _("Chegou, chegou! Tampinha um!")),
+                    ("samuel", _("Chegou, chegou! Cadê a tampinha um? Ah, tá aqui!")),
                     ("yasmin", _("Gente, a minha vó… Ela lá dando tchau e a gente nem aí!")),
                     ("", _("{yasmin} encaixa um cartão novo depois do primeiro e põe mais uma linha na lista.")))},
                 {"botao": _("Voltar pro xis"), "entra": ("tchau", "anda1"), "aceite": "vo", "pausa": True, "fecha": (
@@ -184,11 +184,11 @@ init python:
                     ("bento", _("E dali ele não sai."))),
                  "bate": {"entra": ("se", "tchau"), "falas": (
                     ("", _("Você para antes do Pingo. Ele nem abre o olho.")),
-                    ("yasmin", _("Isso. No Pingo não pode pisar.")),
-                    ("yasmin", _("Vou botar assim. Se o Pingo tá aí, desvia.")))},
+                    ("yasmin", _("Isso, aí tu para mesmo! Não pode pisar no Pingo, coitado.")),
+                    ("yasmin", _("E se eu botar assim, ó? Se o Pingo tá aí, tu desvia dele!")))},
                  "fecha": (
                     ("yasmin", _("Viu, Samuca? Deu a volta no Pingo.")),
-                    ("aline", _("E com outra pessoa?")),
+                    ("aline", _("E se outra pessoa tentar, será que consegue também?")),
                     ("bento", _("Segura a guia pra mim, {aline}. Deixa eu ir.")))},
                 {"botao": _("Dar a tira para {bento}"), "quem": "bento", "pingo": "deitado",
                  "trava": (
@@ -199,11 +199,11 @@ init python:
                  "fecha": (
                     ("bento", _("Birosca. Cheguei.")),
                     ("bento", _("Pingo, vem. Vem cá, rapaz.")),
-                    ("yasmin", _("Vai de novo. Juro que não vou mexer em nada.")))},
+                    ("yasmin", _("Bento, tu vai mais uma vez? Eu juro que dessa vez eu não vou mexer em nada!")))},
                 {"botao": _("Fazer a mesma tira"), "pingo": "de_pe", "fecha": (
                     ("samuel", _("Ih, nem deu a volta! Foi reto.")),
                     ("yasmin", _("Hummm… E se ele deitar no meio do caminho?")),
-                    ("aline", _("Aí é a versão cinco.")))},
+                    ("aline", _("Ih, Yasmin! Aí já vai ter que fazer a versão cinco!")))},
             ),
             "fim": (_("A mesma tira, dois caminhos"), (_("Com o Pingo deitado, o robô dá a volta. Sem ele no caminho, vai direto."), _("Nos dois, chega na birosca."))),
         },

@@ -159,22 +159,22 @@ label ladeira_pingo_no_pombo:
             show samuel thinking at ROBO_SAMUEL
             samuel "Ahn? De pata? Vale jogar de pata?"
             show yasmin teimando at ROBO_YASMIN_LADO
-            yasmin "Vale, ué! Ele só tem pata."
+            yasmin "Vale, ué! Ele ia jogar com o quê se ele só tem pata?" id ladeira_pingo_no_pombo_e7423ee2
             if jogos.recorde("pombo") < 10:
                 show samuel rindo at ROBO_SAMUEL
                 samuel "E tu fez quanto? Peraí… Hahaha! Tu perdeu pro Pingo?"
             else:
                 samuel "Ih, vou contar pra ele! Ele vai querer revanche."
         elif not ld_aceitou:
-            favor_aline "Passa aí. O xis tá sempre no mesmo lugar."
+            favor_aline "Pode passar por aqui, ó. O xis tá sempre no mesmo lugar." id ladeira_pingo_no_pombo_4bebfd08
             return
     if not ld_volta:
         return
     if not ld_aceitou:
         "{i}Aline prende a folha com o pé.{/i}"
         menu (tipo="conversa"):
-            favor_aline "Quer brincar? Eu seguro aqui."
-            "Vou brincar.":
+            favor_aline "Quer brincar? Pode ir que eu seguro a folha aqui com o pé." id ladeira_pingo_no_pombo_0254e268
+            "Vou brincar! Como é que faz?":
                 pass
             "Hoje eu só vim dar uma volta.":
                 favor_aline "Tá bom. Dá licença só um pouquinho que eu vou trocar de pé."
@@ -193,7 +193,7 @@ label ladeira_volta_1:
     yasmin "Acabou o papel. Aline, eu posso escrever atrás da tua lista?"
     favor_aline "Na lista de presença? Nem pensar."
     show samuel tampinha at ROBO_SAMUEL
-    samuel "Faz igual no robô, põe um três aí."
+    samuel "E se tu fizer que nem no robô? Bota um três aí, ó, do lado da palma!" id ladeira_volta_1_db35c976
     call ladeira_pular() from _ladeira_primeiro_pulo
     "{i}PULA • BATE PALMA ×3. Você pula uma vez e bate três palmas.{/i}"
     show yasmin positive at ROBO_YASMIN_LADO
@@ -204,7 +204,7 @@ label ladeira_volta_1:
     $ rw_audio_gesto("giz_chao")
     "{i}Yasmin cerca PULA e BATE PALMA juntos. Escreve 3 VEZES.{/i}"
     show samuel discutindo at ROBO_SAMUEL
-    samuel "De novo! Mas conta direito, que eu me perco."
+    samuel "Vamos de novo? Mas conta pra mim, que na segunda palma eu já me perco!" id ladeira_volta_1_7fdf810d
     call screen ladeira_chao("conta")
     $ ld_vez["conta"] = _return
     call ladeira_pular(ld_vez["conta"]) from _ladeira_tres_pulos
@@ -259,15 +259,15 @@ label ladeira_volta_2:
     $ ladeira_corte("ladeira_escada", giz="inteiro")
     call favor_robo_turno from _ladeira_placar
     show samuel thinking at ROBO_SAMUEL
-    samuel "Se eu fizer um Frescobol, quando a bola cair eu mando apagar tudo?"
+    samuel "E se eu quiser fazer um jogo de Frescobol? Quando a bola cair eu mando apagar os pontos todos?" id ladeira_volta_2_29ed0ab9
     call screen ladeira_chao("placar", ld_vez["gol"])
     $ ld_vez["placar"] = _return
     if ld_vez["placar"] == "pontos":
-        samuel "Ainda bem. Imagina perder tudo por causa de uma bolinha."
+        samuel "Ainda bem! Já pensou a gente perder os pontos todos só porque a bolinha caiu?" id ladeira_volta_2_d8922dc6
         "{i}Você solta a bola de papel. Samuel cobre os pontos com as mãos.{/i}"
     else:
         show yasmin giz at ROBO_YASMIN_LADO
-        yasmin "Eu escrevo “seguidas”. Sai daí com esse cotovelo, Samuca."
+        yasmin "Vou escrever “seguidas” bem aqui… Samuca, levanta o cotovelo um pouquinho? É aí que eu vou escrever!" id ladeira_volta_2_b56b5dd0
         "{i}SEGUIDAS mal cabe. Você solta a bola. Só essa linha volta a zero.{/i}"
     return
 
@@ -275,10 +275,10 @@ label ladeira_volta_3:
     show samuel tampinha at ROBO_SAMUEL
     if ladeira_lembranca(2)["gol"] == "toca":
         "{i}Raspou na linha grossa. Samuel comemora.{/i}"
-        samuel "Encostou, vale! Tá escrito!"
+        samuel "Encostou, vale! Ó, foi tu que escreveu, Yasmin!" id ladeira_volta_3_06650734
     else:
         "{i}Na risca. Samuel apaga o ponto.{/i}"
-        samuel "Pô… tem que entrar toda. Tá escrito, né."
+        samuel "Pô… tem que entrar toda, né? Eu sei, eu sei, tá escrito aí." id ladeira_volta_3_6279cbda
     if ladeira_lembranca(2)["placar"] == "pontos":
         "{i}Duas mãos marcadas em volta do placar.{/i}"
         samuel "Ninguém encosta nos meus pontos!"
@@ -286,7 +286,7 @@ label ladeira_volta_3:
         "{i}A bola cai. SEGUIDAS zera.{/i}"
         samuel "Zerou de novo? Eu tava com sete!"
     show yasmin apontando at ROBO_YASMIN_LADO
-    yasmin "Tu vai com o um? Ele só quer o dois."
+    yasmin "Quer ir com o um? É que o Samuca só quer jogar com o dois." id ladeira_volta_3_57652398
     samuel "O dois é mais rápido."
     yasmin "Ué, era o um até tu trocar os números."
     $ rw_audio_sfx("tapa_lata")
@@ -301,11 +301,11 @@ label ladeira_volta_3:
         "{i}O um encosta. O dois passa.{/i}"
         show samuel locutor at ROBO_SAMUEL
         samuel "Licença, licença, tá passando o expresso número dois!"
-        yasmin "Vou marcar a vaga com uma seta."
+        yasmin "E se eu fizer uma setinha aqui pra marcar a vaga? Senão eu vou esquecer onde é!" id ladeira_volta_3_adb36c23
     else:
         "{i}Em duas faixas, passam raspando.{/i}"
-        yasmin "Hummm… cabe meu dedo aí? Faz mais larguinha."
-        samuel "Pronto. Agora passa até a mão da Aline."
+        yasmin "Hummm… será que cabe meu dedo aí? Dá pra deixar ela só um pouquinho mais larga?" id ladeira_volta_3_02461b68
+        samuel "Aí, ó! Agora passa até a mão da Aline! Aline, põe a mão aqui pra ela ver?" id ladeira_volta_3_20ad8862
     show yasmin giz at ROBO_YASMIN_LADO
     yasmin "No jogo do pão, quem ensina o pombo a fugir da água?"
     call screen ladeira_chao("pombo")
@@ -327,14 +327,14 @@ label ladeira_volta_4:
             "{i}Na pista, a vaga com a seta da Yasmin.{/i}"
         else:
             "{i}Agora cabe uma mão inteira em cada faixa.{/i}"
-        yasmin "Ninguém bate mais. Pode vir os dois!"
+        yasmin "Ó, pode vir os dois agora! A gente já tentou um monte de vezes e ninguém bate mais!" id ladeira_volta_4_e59c31d7
         if ladeira_lembranca(3)["pombo"] == "tirar":
             "{i}Num canto, um pombo voando e a marca da tampa.{/i}"
         else:
             "{i}O pombo no canto da folha ainda tem a caixinha de giz.{/i}"
-    favor_aline "Tem mais uma pessoa aqui. Posso dar a folha?"
+    favor_aline "Tem mais uma menina aqui querendo jogar. Posso dar a folha pra ela?" id ladeira_volta_4_2cf69d8f
     show yasmin teimando at ROBO_YASMIN_LADO
-    yasmin "Pode, mas não fala como é. Samuca, tu também não."
+    yasmin "Pode, mas deixa ela ler sozinha, tá? Samuca… nem vai falando como é, hein!" id ladeira_volta_4_364f7e44
     show samuel discutindo at ROBO_SAMUEL
     samuel "Eu nem abri a boca."
     "{i}Na estrela, uma menina lê TROCA. Te dá a tampinha dela e pega a sua.{/i}"
@@ -349,7 +349,7 @@ label ladeira_volta_4:
     if ld_vez["troca"] == "peças":
         "{i}TROQUEM AS TAMPINHAS. Ela lê e vocês destrocam.{/i}"
         samuel "E lá vai a minha favorita… Pô, me empresta essa depois?"
-        yasmin "Tu falou que tanto fazia."
+        yasmin "Ué, mas tu não falou que pra ti tanto fazia qual era?" id ladeira_volta_4_8dfdff42
     else:
         "{i}TROQUEM DE LUGAR. Vocês levantam. As tampas ficam.{/i}"
         yasmin "Senta aqui, ó. Ainda tá quentinho."
@@ -364,54 +364,54 @@ label ladeira_desafio:
     $ renpy.dynamic("ld_jogo", "pontos", "antes")
     if ld_volta in (1, 3):
         show samuel locutor at ROBO_SAMUEL
-        samuel "Ei, tu joga no celular? Fala um aí que eu te desafio!"
+        samuel "Ei, qual é o jogo que tu mais joga no celular? É nesse que eu vou te desafiar!" id ladeira_desafio_57768137
     else:
         show yasmin apontando at ROBO_YASMIN_LADO
-        yasmin "Agora quem desafia sou eu! Qual vai ser?"
+        yasmin "Agora quem desafia sou eu! Deixa eu pensar… qual desses tu quer jogar?" id ladeira_desafio_976afa2b
     menu (tipo="conversa"):
         "Vale alcançar ou passar da meta com o seu recorde."
         "Cabe Mais Um" if "louca" in jogos.lista():
             $ ld_jogo = "louca"
-            yasmin "Aquele da louça? Hummm… quatrocentos e cinquenta. Duvido!"
+            yasmin "Aquele de empilhar a louça? Hummm… duvido que tu consiga fazer quatrocentos e cinquenta!" id ladeira_desafio_c010b895
             menu (tipo="conversa"):
                 "Vou contar meu recorde.":
                     pass
-                "Hoje eu guardo segredo.":
+                "Ah, hoje eu vou guardar segredo!":
                     yasmin "Tá bom. Samuca, me dá a outra tampa?"
                     return
         "Frescobol" if "frescobol" in jogos.lista():
             $ ld_jogo = "frescobol"
-            samuel "Seiscentos, tu e tua dupla. Valendo!"
+            samuel "Quero ver se tu e a tua dupla conseguem fazer seiscentos! Tá valendo, hein!" id ladeira_desafio_7415b6a6
             menu (tipo="conversa"):
                 "Vou contar meu recorde de dupla.":
                     pass
                 "Dessa vez eu passo.":
-                    samuel "Beleza. Acabou a transmissão."
+                    samuel "Tá bom, então vou desligar o microfone aqui… acabou a transmissão!" id ladeira_desafio_5620d005
                     return
         "Xô, Pombo!" if "pombo" in jogos.lista():
             $ ld_jogo = "pombo"
-            yasmin "Novecentos! Mas fala a verdade, hein!"
+            yasmin "Duvido que tu faça novecentos no do pombo! Mas fala a verdade, hein!" id ladeira_desafio_45fa0ddd
             samuel "Eu faço o pombo. Pru, pru!"
             menu (tipo="conversa"):
                 "Vou contar meu recorde.":
                     pass
-                "Vou ficar só com a imitação.":
+                "Hoje eu vou ficar só com a imitação do pombo!":
                     samuel "Pru."
                     return
         "Vou parar por aqui.":
-            favor_aline "Até mais. Deixa o giz aqui?"
+            favor_aline "Até mais! Ah, deixa esse pedacinho de giz aqui comigo, por favor?" id ladeira_desafio_7858f020
             return
     $ pontos = jogos.recorde(ld_jogo)
     if pontos is None:
         if ld_jogo == "louca":
             "[player_name]" "Ainda não tenho recorde."
-            yasmin "Então segura aqui a de baixo que eu vou tentar botar mais uma."
+            yasmin "Tu segura essa de baixo pra mim? Deixa eu ver se eu consigo botar mais uma aqui em cima!" id ladeira_desafio_061123dd
         elif ld_jogo == "frescobol":
             "[player_name]" "Ainda não tenho recorde de dupla."
             samuel "Quer ver como eu faço o barulho da raquete? Poc, poc!"
         else:
             "[player_name]" "Ainda não tenho recorde nesse."
-            yasmin "Quer ser o pombo também? Eu faço o xô."
+            yasmin "Tu quer ser o pombo também? Aí eu fico aqui do outro lado e faço o xô!" id ladeira_desafio_c45f635c
         return
     $ ld_vez.update(jogo=ld_jogo, pontos=pontos)
     $ antes = ladeira_melhora(ld_jogo, pontos)
@@ -419,9 +419,9 @@ label ladeira_desafio:
         if ld_jogo == "louca":
             "[player_name]" "Fiz [pontos] no Cabe Mais Um."
         elif ld_jogo == "frescobol":
-            "[player_name]" "Nossa melhor pontuação foi [pontos]."
+            "[player_name]" "O melhor que a gente conseguiu foi [pontos] pontos."
         else:
-            "[player_name]" "Fiz [pontos]."
+            "[player_name]" "No do pombo eu já fiz [pontos] pontos!"
     else:
         if ld_jogo == "louca":
             "[player_name]" "Meu melhor foi [pontos]."

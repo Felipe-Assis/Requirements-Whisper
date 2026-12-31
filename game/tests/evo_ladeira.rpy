@@ -292,7 +292,7 @@ testsuite evo_ladeira:
         pause until eval _fetapa("robo", "retorno") and rw_ld_fim timeout 60
         assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
         assert eval ladeira_primeira_semana() == min(volta_em + 1, 8)
-        assert eval rw_ld.ouviu("Aí, tu voltou! Ainda dá pra ver o xis, ó.") and not rw_ld.ouviu("Vai riscando, Samuca")
+        assert eval rw_ld.ouviu("Aí, tu voltou! Ainda dá pra ver o xis, ó.") and not rw_ld.ouviu("Samuca, tu vai riscando")
 
     # Na semana 8 não há outra: só começa quem tem tempo para as duas visitas, e quem para no largo termina depois das 19h.
     testcase ultima_semana_no_limite:
