@@ -947,7 +947,7 @@ init python:
         ("favor_praca_", "praca_campus"), ("favor_orla_", "orla"), ("praia_", "orla"),
         ("favor_aterro_", "aterro"), ("copa_aterro_", "aterro"), ("favor_mercado_", "mercado"), ("atelie_", "mercado"),
         ("favor_cine_", "cineclube"), ("favor_galeria_", "galeria"), ("favor_academia_", "academia"), ("favor_pontes_", "pontes"),
-        ("favor_ladeira_", "pontes"), ("ladeira_", "pontes"))
+        ("favor_ladeira_", "pontes"), ("ladeira_", "pontes"), ("gente_padaria_", "padaria"), ("gente_campo_", "aterro"))
     MAPA_COMO = {"onibus": _("{n} minutos de ônibus"), "metro": _("{n} minutos de metrô"),
                  "calcada": _("{n} minutos a pé"), "campus": _("{n} minutos a pé"),
                  "elevador": _("{n} minutos de elevador"), "escada": _("{n} minutos pela escada")}

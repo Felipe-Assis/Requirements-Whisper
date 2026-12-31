@@ -17,8 +17,9 @@ testsuite cronologia_semanal:
     testcase fase_saude_no_historico_apos_carregar:
         parameter caso = [(4, "_scene_13_retorno_casa_sem3", "Arquitetura", "desenhar a arquitetura"), (8, "_scene_19_testes_seguranca", "Implantação", "implantar o sistema")]
         $ chosen_job = "saude"
-        # O momento curto da semana tem suíte própria (temas_restantes).
-        $ momentos_vistos = ["pudim"]
+        # Os momentos curtos e as ligações têm suíte própria (temas_restantes, evo_ligacoes).
+        $ momentos_vistos = ["pudim", "outra_vaga"]
+        $ ligacoes = {lid: "atendida" for lid in LIGACOES}
         # O convite da semana 7 também (rede).
         $ rede_convite = "depois"
         run Jump(caso[1])
@@ -115,7 +116,7 @@ testsuite cronologia_semanal:
         advance until "antes do almoço de quarta"
         assert eval not show_clock
         advance until "Quarta-feira, meio-dia"
-        assert eval show_clock and (game_hour, game_minute) == (12, 0) and renpy.showing("bg startup_coworking_tarde")
+        assert eval show_clock and (game_hour, game_minute) == (12, 0) and renpy.showing("bg startup_coworking_manha")
         # O plantão, a frase de ajuda e o ponto de ônibus ficam antes da quinta.
         advance until screen "choice"
         click "Me conta passo a passo. Vou repetir aqui."
