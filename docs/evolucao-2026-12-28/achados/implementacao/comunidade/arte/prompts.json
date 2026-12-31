@@ -395,5 +395,29 @@
       "game/images/planos_g2/ladeira/rente/orelha.webp"
     ],
     "espacial": false
+  },
+  {
+    "id": "fundo_morro",
+    "prompt": "Use case: precise-object-edit. Conserte esta folha de céu pintado à mão para jogo em anime, três faixas horizontais iguais, cada uma ocupando exatamente um terço da altura. Preencha TODO o azul chapado de cada faixa com continuação natural do céu logo acima na mesma faixa. APENAS céu nas três faixas. Remova todos os objetos, silhuetas de morros, construções, linha de pipa, recortes de árvores, telhados e ramos, até cada céu ser totalmente contínuo incluindo embaixo e nas pontas. Primeira faixa de tarde clara azul celeste com uma única nuvem branca fina à extrema direita em cima. Segunda faixa ao pôr do sol, gradiente suave de azul acinzentado em cima até pêssego e creme luminoso na base, brilho do fim da tarde mais à direita do centro, SEM disco solar nem nuvens. Terceira faixa de noite azul bem escura com poucas estrelas e uma única nuvem fina azul de lua no alto à direita. Preserve a luz e as cores originais e o grão sutil da pintura. Sem margens ou espaço entre as faixas, sem texto. 1536×768.",
+    "refs": [
+      "staging/largo.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "fundo_laje",
+    "prompt": "Use case: precise-object-edit. Repare esta folha de texturas de pintura digital para um jogo 2D, 1536×1024. MESMO ENQUADRAMENTO E MESMAS ALTURAS DAS QUATRO FAIXAS, sem espaços nem divisórias. Conserte as silhuetas recortadas azuis e as costuras: são defeitos que precisam desaparecer. As duas primeiras faixas, cada uma de 320 px de altura (31,25% da tela), são EXCLUSIVAMENTE CÉUS, SEM SILHUETAS. Na primeira, complete o céu azul claro de dia em toda a largura, continuando as nuvens brancas finas, com o gradiente azul para mais claro até embaixo. Na segunda, complete o céu azul com nuvens douradas do entardecer e luz quente creme rosada na base. Preencha todas as falhas, sem árvore, torre, prédios ou morros nessas duas faixas. Nas duas faixas estreitas do rodapé de 192px cada (18,75% cada), repare os retângulos azul escuros de água e as sobras de antena preenchendo com a mesma água ondulada e brilhante da vizinhança, a primeira turquesa da tarde e a segunda azul com reflexos pêssego. Repare o magenta acima dos morrinhos distantes à esquerda com céu claro no horizonte. Preserve todo o resto da pintura e suas cores, sem sol nem texto. SEM MOLDURAS.",
+    "refs": [
+      "staging/laje.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "fundo_copas",
+    "prompt": "Faça uma correção de fundo para animação 2D. Preserve EXATAMENTE as três faixas horizontais de igual altura desta folha de cenários e o alinhamento original de TUDO. Em cada faixa retire INTEGRALMENTE a árvore do PRIMEIRO PLANO, ou seja todos os galhos e todas as FOLHAS GRANDES recortadas contra o céu no canto superior esquerdo e no alto no centro. Complete essa área escondida com o céu e o resto das copas pequenas e distantes que continuam atrás das casas. Deixe os telhados, caixas d'água, cidade, escadas, luz, cores, estilo desenhado e enquadramento idênticos aos originais. Continue a luz das folhagens à direita também atrás das casas da esquerda. Na primeira faixa é tarde com céu claro azul celeste; na segunda faixa é fim de tarde com luz laranja por trás das árvores distantes e céu de azul para pêssego; na terceira é noite com céu azul escuro. Sem novas casas ou montanhas, sem sol, sem árvores em primeiro plano, sem texto nem borda. Cada imagem da folha deve estar desobstruída. 1536x1024, três faixas horizontais iguais.",
+    "refs": [
+      "staging/copas-atlas.png"
+    ],
+    "espacial": false
   }
 ]
