@@ -237,11 +237,11 @@ init -1 python:
             return mix(mix(grao(i),grao(i+vec2(1,0)),f.x),
                        mix(grao(i+vec2(0,1)),grao(i+1.),f.x),f.y);
         }
-        float bolha(vec2 p){
+        float bolha(vec2 p, float escala){
             vec2 id=floor(p);
             float r=grao(id);
             vec2 centro=.5+.46*(vec2(r,grao(id+13.))-.5);
-            return length((fract(p)-centro)*vec2(.92,1.08))-.28*r*r-.071;
+            return length((fract(p)-centro)*vec2(.92,1.08))*escala-.28*r*r-.071;
         }
         float tinta(vec2 p){
             return .56*mancha(p)+.29*mancha(p*2.21+5.)+.15*mancha(p*5.3-7.);
@@ -273,18 +273,19 @@ init -1 python:
             float espuma=1140.*avanco-192.-y+170.*(mancha(vec2(x/250.,t*.33+1.3))-.5);
             vec2 espumaUV=vec2(x+8.*sin(t*2.+y*.02),y-1140.*avanco);
             espumaUV+=vec2(6.*sin(espumaUV.y*.035)+5.*sin(x*.024),9.*sin(x*.033)+4.*sin(x*.051));
-            float lobos=bolha(espumaUV/87.);
-            float furos=bolha(mat2(.72,.69,-.69,.72)*espumaUV/36.+t*.07);
-            float finas=bolha(mat2(.92,-.39,.39,.92)*espumaUV/13.-t*.08);
+            float lobos=bolha(espumaUV/87.,2.);
+            float grandes=step(.7,grao(floor(espumaUV/87.)+91.));
+            float furos=bolha(mat2(.72,.69,-.69,.72)*espumaUV/36.+t*.07,1.);
+            float finas=bolha(mat2(.92,-.39,.39,.92)*espumaUV/13.-t*.08,1.);
             vec3 ceu=mix(vec3(.10,.43,.53),vec3(.42,.85,.84),sulco);
             vec3 agua=mix(areia,ceu*u_mar_cor,.16+.75*smoothstep(0.,490.,d));
             agua+=vec3(.19,.16,.13)*smoothstep(.56,.73,sulco);
             float renda=1.-smoothstep(8.,68.,abs(espuma-32.+21.*sin(x*.028)));
             float faixa=1.-smoothstep(45.,123.,abs(espuma-32.));
-            float branca=max(renda,faixa*(1.-smoothstep(.09,.14,lobos)));
+            float branca=renda*smoothstep(-.083,-.025,furos);
             float borda=1.-smoothstep(.006,.061,abs(furos));
-            branca*=smoothstep(-.083,-.025,furos)*smoothstep(-.065,.015,lobos);
-            branca=max(branca,.78*borda*faixa);
+            branca=max(branca,.78*borda*faixa*smoothstep(.06,.46,renda));
+            branca*=1.-grandes*smoothstep(.45,.8,renda)*(1.-smoothstep(-.065,.015,lobos));
             branca+=.87*(1.-smoothstep(-.09,.025,finas))*faixa;
             branca*=smoothstep(12.,52.,d);
             vec3 espumaCor=mix(vec3(.73,.85,.93),vec3(1.,.99,.94),smoothstep(-.015,.085,finas));
