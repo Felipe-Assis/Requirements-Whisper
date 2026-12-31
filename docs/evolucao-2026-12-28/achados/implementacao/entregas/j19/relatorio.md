@@ -29,7 +29,7 @@ Cumprido: roupa nova da Nina e uniformes em cena (`encaixes.md`, linha 272).
 Para outras frentes:
 
 - **Mapa (arte):** cumprido. O desenho da padaria e os dois retratos da Nina vieram de `evo/mapa-arte` (`f4cc8d46`).
-- **Roupa `passeio` da Nina (arte):** ainda não chegou. As três poses entram em `NINA_DIA_A_DIA`, e o retrato em `NINA_RETRATOS`, os dois em `data/gente_cidade.rpy`. Até lá, ela continua com a roupa de antes.
+- **Roupa `passeio` da Nina (arte):** cumprida (`87421587`). Vale na volta ao ateliê e em toda conversa na cidade fora do cineclube. As imagens `alternativo_*` ficam no repositório, porque o rosto e as solas da roupa nova vêm delas.
 - **Agenda da 2E:** ver a seção abaixo.
 - **Catálogo (coordenação):** `category()` em `tools/build_full_catalog.py` não conhece `evolucao/gente/`, e as imagens caem em "other".
 - **Guia visual (coordenação):** incluir a roupa da Nina, os uniformes, a padaria e o campo na lista de figurinos e no guia.

@@ -484,12 +484,13 @@ Saíram:
 
 - `De volta ao mesmo lugar`
 
-### game/logic/gente_cidade.rpy (4)
+### game/logic/gente_cidade.rpy (5)
 
 - `Receita de Nair, com o tempo do forno`
 - `Luminária verde: de mesa, 42 cm de altura.`
 - `quatro da tarde`
 - `quatro e meia da tarde`
+- `images/evolucao/gente/nina_passeio_portrait.png`
 
 Saíram:
 
@@ -507,7 +508,7 @@ Saíram:
 
 - `Pra tomar café com calma! Marquei comigo mesma às nove. Vê se pode! Tchau!`
 
-### game/story/gente/campeonato.rpy (24)
+### game/story/gente/campeonato.rpy (25)
 
 - `Sábado eu tô livre! Mas eu aqueço antes, hein?`
 - `Pô, sábado eu já tenho partida online. Fica pra próxima.`
@@ -522,6 +523,7 @@ Saíram:
 - `Fim de jogo! E agora, pelo amor de Deus, alguém me arruma uma água?`
 - `{i}Aos seis minutos, [NOME_NPC_ROOMMATE] pede para sair. Olha para o banco. Só tem o placar.{/i}`
 - `{i}[NOME_DEVELOPER_TEST] correu o jogo todo. Encostou na bola duas vezes e comemorou as duas.{/i}`
+- `{i}A bola sobra no seu pé, perto da área. [NOME_COPA_DANILO] vem na sua direção. Do outro lado, [NOME_COPA_TOMAS] está livre.{/i}`
 - `{i}Você devolve a bola e vira o cartão verde com um dedo. Dessa vez o outro fica quietinho.{/i}`
 - `Mão firme no placar! Segue o jogo!`
 - `{i}Você devolve a bola e vai virar o cartão. Um aro solta e o outro prende. O cartão fica torto, e ninguém reclama.{/i}`
@@ -549,6 +551,7 @@ Saíram:
 - `Fica com ela? Até as quatro e vinte ninguém me pergunta horário. Se ventar, segura a folha de baixo.`
 - `{i}[NOME_NPC_ROOMMATE] pede substituição aos seis minutos. O reserva foi comprar água de coco.{/i}`
 - `{i}[NOME_DEVELOPER_TEST] corre o jogo todo. Encosta na bola duas vezes e comemora as duas.{/i}`
+- `{i}A bola sobra no seu pé, perto da área. [NOME_COPA_DANILO] vem na sua direção. Do outro lado, [NOME_COPA_TOMAS] levanta o braço.{/i}`
 - `{i}Você devolve a bola e vai virar o cartão. Um aro solta e o outro prende. O número fica deitado, e ninguém reclama.{/i}`
 - `E o placar marca um número deitado! Vale! Vale, gente!`
 - `Acabou! O resultado sai na página, que eu não vou discutir com placar!`
