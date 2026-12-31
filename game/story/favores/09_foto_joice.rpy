@@ -50,7 +50,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             if plano_nome() in ("cafe_esquina_chuva", "cafe_esquina_chuva_noite"):
                 joice "Que bom que você combinou o café quando a chuva apertou. Essa janela já é metade do cenário!"
             else:
-                joice "Olha essa janela! Você combinou o café pra gente ter onde ir se chovesse e eu já quero tirar a foto aqui."
+                joice "Olha essa janela! A gente veio pra cá com medo da chuva, nem choveu, e eu já quero a foto aqui!"
             $ g1_escurece("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
             $ cg_mostrar("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
             "{i}Vocês escolhem cadeira e reflexo no vidro, sem clientes identificáveis ao fundo.{/i}"
