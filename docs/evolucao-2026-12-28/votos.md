@@ -665,3 +665,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Consegue checar se esse humanizer tem algo de util? npx skills add freitasbtw/brazilian-humanizer ?
 
 **Situação:** lido sem instalar. As regras servem como lista de conferência da narração e das telas; não servem para as falas, que ele mesmo põe de fora. O jogo tem poucos casos. A passada fica no fim da onda 1 (`encaixes.md`).
+
+## 31/12, ~8h15: qual roupa da Nina trocar
+
+> Calma, o q vc mudou na roupa da Nina? Quais sao as roupas atuais? Estava me referindo a roupa basica da bermuda e camiseta simples, nao a com estampa
+
+**Fixado:** o vestido estampado fica como está. A blusa de folhagem com a calça azul substitui a regata com short em todas as cenas (volta ao ateliê, conversas pela cidade e convites), não só no cineclube. Uniforme só no campeonato.
