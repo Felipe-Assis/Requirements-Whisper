@@ -31,7 +31,7 @@ init python:
         paginas = []
         if wiki_encontro(5):
             paginas.append("mapa")
-        if store.co_homenagem_jorge == "wiki" and store.co_conq_memoria and semana >= 5:
+        if store.co_homenagem_jorge == "wiki" and store.co_conq_memoria and (semana > 5 or semana == 5 and store.co_ensaio_decidido_por):
             paginas.append("neide")
         if wiki_encontro(4):
             paginas.append("norte")
@@ -101,8 +101,6 @@ init python:
                     ("falta", __("{b}Quem decide:{/b}") + " " + (__("pergunta aberta para a {rosangela}, que cuida da central.").format(**nomes) if "dono" in store.wiki_feito else __("a definir")))]
         if pag == "neide":
             blocos = [("p", __("O servidor mais antigo do andar tem nome de gente. O {jorge} conta por quê.").format(**nomes))]
-            if app_semana() == 8:
-                blocos.append(("nova", __("12 visualizações. Dez são do {jorge}.").format(**nomes)))
             return blocos + [("falta", _("{b}Falta escrever:{/b} onde fica o rack, o que roda nele e para quem ligar se ele parar."))]
         return [("tabela", (("{b}" + __("Assunto") + "{/b}", "{b}" + __("O que quebra") + "{/b}", "{b}" + __("Segunda pessoa") + "{/b}"),
                             (_("Integração com o RH"), _("O bloqueio de quem sai da empresa"), nomes["kaua"]),

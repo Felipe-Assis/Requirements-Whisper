@@ -51,7 +51,7 @@ define CEL_AVISOS = {
     ("granago", "copia"): _("Cópia de teste instalada"),
     ("byebyefumo", "copia"): _("Cópia com ficha fictícia"),
     ("compasso", "reaberto"): _("Edson reabriu o 48213"),
-    ("wiki", "novo"): _("Valéria criou a página das 72 horas"),
+    ("wiki", "novo"): _("A página das 72 horas está na wiki"),
     ("agenda", "reuniao"): _("Reunião na terça, às 10h"),
     ("joguinhos", "novo"): _("Rafa mandou um jogo"),
     ("copa", "novo"): _("O botão virou “Enviar pedido”"),
