@@ -10,7 +10,7 @@ label scene_13_retorno_casa_sem3:
         "{i}É sexta à noite. Já em casa, você tira o notebook da mochila.{/i}"
     else:
         play music music_streets_focused fadein 1.0
-        scene bg transito_noite
+        scene bg ponto_noite_onibus
         with (dissolve if im_animacoes_ligadas() else None)
 
         $ advance_minutes(32)

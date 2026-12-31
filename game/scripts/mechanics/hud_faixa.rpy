@@ -170,7 +170,7 @@ init 10 python:
     # nem consumir tempo) e voltam ao sair.
     HUD_TELAS_QUE_PAUSAM = ("notebook_registros", "inventory_screen", "contacts_screen", "choice",
                             "favor_explorar", "interior_explorar", "interior_observar", "quarto_objetos", "im_resumo",
-                            "co_cartao_confirmacao")
+                            "co_cartao_confirmacao", "lugar_titulo")
 
     # Modais que abrigam os avisos por projeto (posição própria no mapa e no interior): não os fazem esperar.
     HUD_TELAS_COM_AVISOS = ("im_interior", "im_mapa", "im_deslocamento", "im_transicao",
@@ -237,6 +237,9 @@ init 10 python:
             renpy.display_notify(mensagem)
             return
         hud_avisar({"tipo": "texto", "nome": mensagem})
+        if renpy.get_screen("lugar_titulo"):
+            # Quem salvou durante o letreiro vê a confirmação primeiro, assim que ele sai.
+            hud_fila.itens.insert(0, hud_fila.itens.pop())
 
     def hud_avisos_limpar(*_args):
         hud_fila.dica_mochila = False
@@ -480,7 +483,8 @@ transform hud_mochila_escala:
 
 screen hud_local():
     $ local = hud_local_dados()
-    if local:
+    # O letreiro já diz o lugar; a etiqueta volta quando ele sai.
+    if local and not renpy.get_screen("lugar_titulo"):
         frame:
             style "hud_chip"
             xpos 106 ypos HUD_TOPO

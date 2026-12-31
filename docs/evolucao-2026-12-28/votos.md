@@ -596,3 +596,11 @@ Virou direção plano a plano em [direcao.md](achados/implementacao/comunidade/d
 > Eu gostei da parte do texto, pode seguir
 
 Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fundo mais claro nem mais escuro. A caixa continua sendo o padrão. Entra no jogo depois da revisão e dos testes.
+
+## Jogo da rede, "Feche a saída" (31/12/2026, 1h30)
+
+> Como está o mini jogo na parte de hack na escola? Quando assisti rapidamente a testagen pelo agente, me parecia q o jogo ficava parcialmente obstruido pelas instrucoes?
+
+> De qualquer modo, me parece q o jogo em si ocupa um pedaço muito pequeno da tela, nao? Comparado com as instrucoes e log, etc
+
+**Como a coordenação leu.** As duas coisas se confirmam. No passo a passo a arena ocupa 22% da tela; no tempo real, 58%, e 42% com Texto maior. Nove cartões abrem por cima dela numa partida em tempo real. A tela é refeita: a arena vira o centro, a instrução aparece fora dela e o registro fica recolhido. Regras, falas e o que se aprende não mudam. Código J18.

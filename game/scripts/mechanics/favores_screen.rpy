@@ -210,7 +210,7 @@ screen favores_lista():
             style "nb_documento"
             vbox:
                 spacing 10
-                text _("Jardim do prédio de Joice") style "nb_documento_titulo"
+                text _("Jardim do prédio da Joice") style "nb_documento_titulo"
                 text _("Uma visita ao gato do jardim, independente de qualquer favor aceito.") style "nb_documento_texto" size tamanho
                 if jardim["nome"]:
                     text _("Apelido combinado entre vocês: {nome}").format(nome=jardim["nome"]) style "nb_documento_meta" size pequeno substitute False

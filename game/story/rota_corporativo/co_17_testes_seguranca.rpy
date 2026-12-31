@@ -291,6 +291,7 @@ label co_17_testes_seguranca:
 
     $ set_available("co_mentora", "co_legado", "co_supervisora", "co_solicitante")
     $ set_time(11, 40)
+    $ telas_etapa = "teste"
     scene bg compasso_escritorio_manha_ocupado
     with fade
 

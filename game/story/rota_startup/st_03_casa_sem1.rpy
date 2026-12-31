@@ -151,7 +151,7 @@ label st_03_casa_sem1.sabado:
         $ advance_minutes(st_sabado_minutos)
         scene expression im_transicao_fundo(st_sabado_desl) as bg
         call st_incidente_onibus from _st_sabado_incidente
-        call cenario_chegada("republica", forcar=True) from _st_sabado_chegada
+        call cenario_chegada("republica", forcar=True, dia="sabado") from _st_sabado_chegada
     jump st_03_casa_sem1.chegou
 
 label st_incidente_onibus:

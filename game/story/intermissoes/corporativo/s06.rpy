@@ -137,6 +137,8 @@ label im_corporativo_s6_conversar_co_supervisora:
     return
 
 label im_corporativo_s6_observar_central:
+    $ renpy.dynamic("telas_etapa")
+    $ telas_etapa = "vpn"
     "{i}Sexta à tarde. O painel da central está vermelho. Todas as barras com o mesmo assunto: VPN.{/i}"
     "{i}[NOME_CO_SUPERVISORA] passa por você sem parar e aponta uma cadeira atrás do Paulo.{/i}"
     $ corp_plano("central_atendimento_baia")
@@ -332,6 +334,7 @@ label im_corporativo_s6_descansar_refeitorio:
     return
 
 label im_corporativo_s6_descansar_aterro:
+    $ mar_aterro()
     "{i}Quinze minutos a pé e você chega ao Aterro. Na sexta à tarde, tem gente saindo do trabalho direto para correr.{/i}"
     if energia_cansaco():
         "{i}Você senta na grama, encosta numa árvore e deixa o vento da baía fazer o trabalho. O celular fica no bolso.{/i}"

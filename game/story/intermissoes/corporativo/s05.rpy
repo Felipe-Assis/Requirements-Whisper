@@ -279,6 +279,7 @@ label im_corporativo_s5_descansar_refeitorio:
     return
 
 label im_corporativo_s5_descansar_aterro:
+    $ mar_aterro()
     "{i}Quinze minutos a pé até o Aterro. O fim da tarde de sexta tem cheiro de grama cortada e de mar.{/i}"
     if energia_cansaco():
         "{i}Você deita num banco à sombra e olha as folhas mexendo. Quando percebe, passou meia hora.{/i}"

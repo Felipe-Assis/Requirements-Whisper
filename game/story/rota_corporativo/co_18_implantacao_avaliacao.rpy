@@ -21,6 +21,7 @@ label co_18_implantacao_avaliacao:
     $ cidade_mostrar("fachada", "torre_vertice")
     with cidade_corte()
     "{i}Por fora, a torre parece dormir. O vigia acha seu nome na lista da janela de mudança e libera a entrada.{/i}"
+    $ telas_etapa = "janela_inicio"
     scene bg compasso_escritorio_noite_ocupado
     with fade
     $ cg_mostrar("c3")
@@ -59,6 +60,7 @@ label co_18_implantacao_avaliacao:
     show co_legado thinking at corp_chega(985, 0.62)
     with dissolve
     $ corp_foco("co_legado", 1.10, t=2.4)
+    $ rw_gesto("bateu")
     co_legado "Backup que ninguém testou é só esperança. Ontem à tarde eu restaurei uma cópia, e bateu."
     show co_legado apoiado at corp_pos(985, 0.62)
     $ corp_foco("co_legado", 1.18, desfoque=4.0)
@@ -66,6 +68,7 @@ label co_18_implantacao_avaliacao:
 
     $ cam25_sai()
     $ set_time(0, 50)
+    $ telas_etapa = "janela_copia"
     scene bg compasso_escritorio_noite_ocupado
     with fade
 
@@ -73,6 +76,7 @@ label co_18_implantacao_avaliacao:
     "{i}Passo dois: o Compasso sobe desligado. Passo três: a camada e a regra entram. [NOME_CO_DEV] roda as verificações de leitura em produção: consulta pelo número e conexão com o SGC. Tudo verde.{/i}"
 
     $ set_time(1, 20)
+    $ telas_etapa = "janela_carga"
     "{i}Passo quatro: começa a carga das 200 mil descrições históricas. A barra de progresso anda devagar.{/i}"
 
     $ cam25_sai(0)
@@ -163,6 +167,7 @@ label co_18_implantacao_avaliacao:
     hide co_qualidade
     hide co_mentora
     $ cam25_corta()
+    $ telas_etapa = "janela_volta"
     scene bg compasso_escritorio_noite_ocupado
     show co_dev serious at corp_pos(1130, 0.56)
     $ corp_foco("co_dev", 1.12, t=0)
@@ -212,6 +217,7 @@ label co_18_implantacao_avaliacao:
         "{i}Passo seis: às 3h52, o Compasso é ligado para todos os funcionários do Grupo Vértice.{/i}"
     $ rw_app_apresentar("implantacao_compasso", "corporativo", 8)
 
+    $ telas_etapa = "janela_ligado"
     $ set_time(4, 15)
     show co_qualidade neutral at corp_pos(640, 0.68)
     show co_legado neutral at corp_pos(1080, 0.56)
@@ -227,6 +233,7 @@ label co_18_implantacao_avaliacao:
     play music music_office_motivated fadein 1.5
     $ cam25_sai()
     $ set_time(15, 0)
+    $ telas_etapa = "reaberto"
     scene bg central_atendimento_tarde
     $ cenario_servico_mostrar()
     "{i}Segunda-feira, três da tarde.{fast} Na central, o painel de filas parece mais calmo do que na semana passada.{/i}" id co_18_implantacao_avaliacao_52255fb9 with (fade if im_animacoes_ligadas() else None)

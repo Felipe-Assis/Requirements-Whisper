@@ -223,7 +223,7 @@ label agenda_noite(semana, noite, mesmo_dia=False):
             call im_trajeto_telas(agenda_desl) from _agenda_trajeto_campus
             $ advance_minutes(agenda_desl["hora_fim"] - agenda_desl["hora_ini"])
     $ im_iniciar(semana, bloco=noite)
-    call cenario_chegada("predio_projeto") from _cenario_chegada_noite
+    call cenario_chegada("predio_projeto", dia=noite) from _cenario_chegada_noite
     scene bg campus_sala_noite
     $ cena_olhar_adereco_mostrar("campus_noite")
     with fade

@@ -513,8 +513,8 @@ screen quick_menu():
             textbutton _("Pular") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("Auto") action Preference("auto-forward", "toggle")
             textbutton _("Salvar") action ShowMenu('save')
-            textbutton _("Salvar rápido") action QuickSave()
-            textbutton _("Carregar rápido") action QuickLoad()
+            textbutton _("Salvar rápido") action QuickSave(message=_("Jogo salvo.")) alt _("Salvar rápido")
+            textbutton _("Carregar rápido") action QuickLoad() alt _("Carregar rápido")
             textbutton _("Preferências") action ShowMenu('preferences')
             if foto_disponivel():
                 key "K_c" action Function(foto_abrir)

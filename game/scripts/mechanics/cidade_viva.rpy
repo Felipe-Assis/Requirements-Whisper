@@ -118,6 +118,8 @@ label cidade_passagem(tipo, lugar, fala=None, chuva=False):
     $ cd_plano = cidade_mostrar(tipo, lugar, chuva=chuva)
     if cd_plano or fala:
         with cidade_corte()
+        if tipo == "fachada":
+            $ lugar_titulo_chegar(lugar)
         $ cd_texto = fala or cidade_fala(cd_plano)
         if cd_plano:
             $ cidade_contar(cd_plano)
@@ -149,6 +151,7 @@ label cidade_trajeto(de, para, fala=None, chegada=None, chuva=False, hora=None):
     if fala or chegada or cd_vezes < 2 or cd_vezes % 2 == 1:
         $ cd_plano = cidade_mostrar("fachada", para, chuva=chuva)
         with cidade_corte()
+        $ lugar_titulo_chegar(para)
         if chegada:
             "{i}[chegada!ti]{/i}"
         elif cd_plano and not fala:

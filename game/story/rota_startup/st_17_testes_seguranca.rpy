@@ -8,6 +8,7 @@ label st_17_testes_seguranca:
     $ set_time(9, 0)
 
     play music music_office_concentrated_2 fadein 1.0
+    $ telas_etapa = "plano"
     scene bg startup_coworking_manha
     with fade
 
@@ -303,6 +304,7 @@ label st_17_testes_seguranca:
     scene black
     with fade
 
+    $ telas_etapa = "teste"
     call st_17_envio_quinta from _st17_envio_quinta
     $ st_enviar_revisao()
 

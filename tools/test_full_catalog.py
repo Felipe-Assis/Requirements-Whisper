@@ -503,7 +503,7 @@ image st_npc_joana retorno_positive = "images/characters/st_npc_joana/retorno_po
 define joice = Character(NOME_JOICE, image="joice")
 init 4 python:
     MAPA_LUGARES = {}
-    MAPA_LUGARES["casa_joice"] = {"nome": "Casa de Joice", "bairro": "laranjeiras", "ancora": (420, 1030), "largura": 190}
+    MAPA_LUGARES["casa_joice"] = {"nome": "Casa da Joice", "bairro": "laranjeiras", "ancora": (420, 1030), "largura": 190}
     ROUTES = {"saude": {"contacts_order": [], "intermissoes": {1: {"agenda": {}, "atividade": {}}}}, "startup": {"contacts_order": [], "intermissoes": {1: {"agenda": {}, "atividade": {}}}}, "corporativo": {"contacts_order": [], "intermissoes": {1: {"agenda": {}, "atividade": {}}}}}
     JOICE_ROTINA = {1: {"poi": "joice_campus", "roupa": "campus", "tema": "rascunhos"}}
     JOICE_POIS = [{"id": "joice_campus", "nome": "Mesa", "lugar": "predio_projeto"}, {"id": "joice_casa", "nome": "Casa", "lugar": "casa_joice"}]

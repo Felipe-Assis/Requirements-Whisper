@@ -76,11 +76,11 @@ label st_14_comemoracao:
     show st_techlead mureta at st_lugar("mureta")
     show st_qualidade thinking at st_lugar("lado")
     with corte_de_plano
-    $ cam25_foco(0.66, 0.36, 1.10, t=3.0)
     "{i}Perto do guarda-corpo, Lorena olha o celular, depois a festa, e fala baixinho para você e Otávio:{/i}"
+    $ rw_gesto("festa_baixa")
     st_qualidade "Tô feliz, juro. Mas ter mil cadastros não quer dizer que tem mil pessoas usando. Cadê a evidência de que elas voltam?"
     st_qualidade "A retenção ainda tá em 22%%. Hoje a gente comemora, lógico, só não dá pra confundir uma coisa com a outra."
-    $ cam25_foco(0.40, 0.36, 1.10, t=1.8)
+    $ rw_gesto("festa_volta")
     st_techlead "Concordo. Segunda a gente põe isso na pauta. Hoje é dia de pizza."
 
     hide st_qualidade

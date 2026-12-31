@@ -41,8 +41,8 @@ def forbidden(name):
 
 
 def keep_original(path):
-    # O ateliê lê os valores dos pixels. Um ZIP antigo pode conter máscaras com perdas.
-    return any(folder in path.parts for folder in ('gui', 'atelie', 'movimento'))
+    # O ateliê e o mar leem valores dos pixels. Um ZIP antigo pode conter mapas com perdas.
+    return any(folder in path.parts for folder in ('gui', 'atelie', 'movimento', 'mar'))
 
 
 def compact_image(path):
