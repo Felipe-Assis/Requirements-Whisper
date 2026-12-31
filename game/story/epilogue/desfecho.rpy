@@ -45,6 +45,7 @@ label finais_desfecho:
             "Pedir uns dias para pensar":
                 $ fd_a = finais_txt(FINAIS_RESPOSTAS["pensar"][fd_rota])
     call finais_fala(fd_rota, fd_a) from _finais_fala_c
+    call folha_da_candidatura(fd_rota) from _folha_da_candidatura
 
     # A pessoa sai antes da ilustração: a CG já traz o retrato dela.
     $ fd_cg = finais_cg("carreira")

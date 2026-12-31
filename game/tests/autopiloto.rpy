@@ -1026,6 +1026,8 @@ init 999 python in autopiloto:
         elif renpy.get_screen("portal_confirmacao"):
             # Só a candidatura confirmada devolve a rota (o botão Confirmar faz o mesmo Return).
             _tela("portal_confirmacao")
+            motivos = [m[0] for m in store.MOTIVOS_ESTAGIO]
+            store.motivo_estagio = {"primeira": motivos[0], "ultima": motivos[-1]}.get(ap.modo) or ap.rng.choice(motivos)
             renpy.hide_screen("portal_confirmacao")
             valor = ap.rota
         elif renpy.get_screen("portal_vagas"):
