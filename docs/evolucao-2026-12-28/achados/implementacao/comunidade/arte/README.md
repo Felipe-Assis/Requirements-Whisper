@@ -10,11 +10,12 @@ Os [planos](../../../../../../game/images/planos_g2/ladeira/) têm 1536 × 1024 
 
 A [montagem](../../../../../../game/data/planos_ladeira.rpy) recorta a arte em 16∶9. Use `topo=0` para ver a pipa ou `topo=160` para ver o chão junto aos pés. Para a câmera em profundidade, use `cam25_foco` com `prof=0.0` e `desfoque=0.0`. Céu, morro e casas já têm recuos próprios. A janela, o muro, a escada, o chão e os grupos andam juntos. `ocultar=("pipa",)` retira a pessoa, a linha e a pipa. `ocultar=LADEIRA_PESSOAS` deixa o largo vazio.
 
-À noite, ficam a atendente e a dupla do dominó. Para conferir a composição fora do jogo, sobreponha os WebPs em RGBA na ordem abaixo. O sufixo `_noite` entra antes de `.webp`. Os hashes são dos bytes RGB resultantes, da esquerda para a direita e de cima para baixo.
+À noite, ficam a atendente e a dupla do dominó. Para conferir a composição fora do jogo, sobreponha os WebPs em RGBA na ordem abaixo. O sufixo `_dourada` ou `_noite` entra antes de `.webp`. Os hashes são dos bytes RGB resultantes, da esquerda para a direita e de cima para baixo.
 
 | Luz | Planos, do fundo para a frente | SHA-256 dos pixels |
 | --- | --- | --- |
-| Tarde | ceu, morro, casas, chao, muro, moto, tranca, birosca, domino, subida, pipa | `6485262f5f396a6152cdb3dedafb5a0729e9cae3f481f0b336c4a50a8d99999c` |
+| Tarde | ceu, morro, casas, chao, sombra, muro, varal, linha, moto, tranca, birosca, domino, subida, pipa | `6485262f5f396a6152cdb3dedafb5a0729e9cae3f481f0b336c4a50a8d99999c` |
+| Dourada | Mesma ordem da tarde | `5d795b5190dadd453f8649750aa2c86d0e7a84fadd689c780f3bee1a4acf9ae4` |
 | Noite | ceu, morro, casas, chao, muro, birosca, domino | `41c624b5ebf5f90b68f7c1448647deb20ee61b29e1575b724d018dcbd8d89a14` |
 
 Para repetir as gerações, use uma pasta de revisão `staging` na raiz de uma cópia completa. Gere primeiro `noite`. A encosta noturna e os planos próximos noturnos usam `staging/noite/out.png` como segunda referência de iluminação.
@@ -29,7 +30,7 @@ Os quatro planos próximos foram recortados para 1920 × 1080, com a janela cent
 
 ## Sol baixo
 
-O sufixo de `ladeira_luz()` vale para todos os cortes da mesma visita. Use `ladeira_luz(passeio=True)` nos passeios. A iluminação dourada acompanha `sol_baixo()`, das 17h30 até antes das 19h. Para obter `staging/vazio.png` na geração, monte os cinco planos fixos da tarde sem moradores. A luz no largo passa por cima das casas e as sombras se alongam em direção à câmera.
+O sufixo de `ladeira_luz()` vale para todos os cortes da mesma visita. Use `ladeira_luz(passeio=True)` nos passeios. A iluminação dourada acompanha `sol_baixo()`, das 17h30 até antes das 19h. Para obter `staging/vazio.png` na geração, monte os sete planos da tarde até o varal sem moradores. A luz no largo passa por cima das casas e as sombras se alongam em direção à câmera.
 
 ## Samuel
 
@@ -42,3 +43,9 @@ Os dois usam `costas.png` ou `costas_apontando.png`. Aline fica fora do quadro p
 ## E · Rente ao chão
 
 Use `ladeira_rente(luz, cair=True)` na largada e `ladeira_rente(luz, pingo=True)` quando o cachorro deita. A orelha fica fora de foco. As sombras da tampinha entram no contato com o piso. Há espaço para o tênis à esquerda. A luz da missão é `""` ou `"_dourada"`.
+
+## Brisa e despedida
+
+Use `ladeira_quadro(animar=True)` para a pipa com a linha, o varal e a sombra das folhas. Em `ladeira_janela(luz, aceno=True)`, a mão aparece atrás da cortina. A janela noturna fica parada. A referência da janela nos pedidos `janela_limpa` e `mao` é o arquivo de antes do recorte da cortina, no commit `1c9758f5`.
+
+Use `ladeira_quadro(dourada=True, topo=160, fim=True, animar=True, ocultar=("pipa",))` na despedida. O recorte abre espaço para as duas tampinhas. A janela do morro acende e os demais planos ficam parados. Com o movimento desligado, a janela já entra acesa.

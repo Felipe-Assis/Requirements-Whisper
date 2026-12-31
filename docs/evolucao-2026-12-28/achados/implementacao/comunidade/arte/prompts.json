@@ -276,5 +276,36 @@
       "game/images/favores/animais/pingo_deitado.png"
     ],
     "espacial": false
+  },
+  {
+    "id": "limpo",
+    "prompt": "Use case: precise-object-edit. Placa limpa para paralaxe, pintura idêntica à referência, pixel a pixel. Retire APENAS as roupas dos três varais e respectivas sombras, inclusive o par de roupas penduradas à esquerda do postigo de baixo, e retire as sombras das folhas somente na parte inferior do chão de cimento do largo, preenchendo no lugar com a mesma parede ou cimento. Preserve cordas, postes, ganchos e tudo o mais. Não mude a cor e não acrescente nada. 1536×1024.",
+    "refs": [
+      "staging/vazio.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "sombra_limpa",
+    "prompt": "Faça uma placa limpa para paralaxe, mantenha todos os detalhes, enquadramento e iluminação dessa ilustração em 1536×1024. Remova apenas as três roupas penduradas com as suas sombras na parede da casa rosa e a sombra das FOLHAS sobre o chão de cimento rosa no canto inferior esquerdo. NÃO remover as sombras longas das casas nem da bicicleta, nem alterar a cor do chão, nem adicionar objetos ou pessoas.",
+    "refs": [],
+    "espacial": false,
+    "depends": "poente"
+  },
+  {
+    "id": "janela_limpa",
+    "prompt": "Use case: precise-object-edit. Retire SOMENTE as duas cortinas de renda desta janela, preenchendo com o mesmo fundo em sombra do cômodo escuro que fica atrás delas. Preserve todo o resto, 16:9.",
+    "refs": [
+      "game/images/planos_g2/ladeira_janela_fundo.webp"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "mao",
+    "prompt": "Use case: illustration-story. Edite esta imagem mantendo a composição exata da janela. Adicione APENAS a mão direita vista de frente e um pedaço de antebraço de uma avó brasileira de pele marrom média, acenando de dentro do escuro da casa por entre as cortinas. A palma aberta está de frente para quem vê, mão delicada de mulher de 65 anos, cinco dedos naturais, traços leves, só uma pulseira dourada fininha. O antebraço sai detrás do peitoril, ligeiramente inclinado. A mão e o antebraço ficam totalmente dentro do vão escuro entre cortinas sem sobrepor a cortina. Tamanho realista de acordo com a janela, a mão aberta ocupa um quinto da largura total do vão entre as janelas azuis. Não mostrar a avó, nem cabeça, nem olhos, nem corpo. Estilo C de visual novel, traço simples, mão desenhada à mão com linha escura suave e só um tom de sombra, sem realismo fotográfico. Mesma imagem, mesma câmera e luz de tarde, 16:9.",
+    "refs": [
+      "game/images/planos_g2/ladeira_janela_fundo.webp"
+    ],
+    "espacial": false
   }
 ]
