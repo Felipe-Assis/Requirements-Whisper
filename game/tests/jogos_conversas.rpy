@@ -365,12 +365,14 @@ testsuite jogos_conversas:
         $ rw_jgc_base(rw_jgc_rota, rw_jgc_semana)
         $ rw_jgc = {"label": rw_jgc_label}
         run Jump("rw_jgc_cena")
-        advance until screen "choice"
+        advance until eval rw_jgc_ouve() and renpy.get_screen("choice")
         $ rw_jgc_opcao = "choice_opcao_%d" % rw_jgc_n
         click id rw_jgc_opcao
         advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
         assert eval any(rw_jgc_fala in l for l in rw_jgc["lido"]) and jogos_conversas == {rw_jgc_label.split("_")[-1]}
         assert eval rw_jgc_intocado() == rw_jgc["antes"] and jogos_segredo == (rw_jgc_label.split("_")[-1] in ("ivo", "joana", "ingrid"))
+        # Quem libera o nome na tabela disse o apelido na conversa, em qualquer resposta.
+        assert eval not jogos_segredo or any(a in " ".join(rw_jgc["lido"]) for a in ("SOMBRA BOA", "NO DOBRO", "TIA NEIDE"))
         run Jump("rw_jgc_cena")
         advance until "Fim da conversa."
         assert eval rw_jgc["lido"] == []

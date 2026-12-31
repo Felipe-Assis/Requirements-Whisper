@@ -69,8 +69,10 @@ label jogos_papo_joana:
             st_npc_joana "Ué. Quem mais ia ouvir pombo no dobro da velocidade?"
         "Você entende o que ele fala?":
             st_npc_joana "Entendo. No começo eu ouvia devagar, igual vocês."
+            st_npc_joana "Meu nome no jogo é NO DOBRO por causa disso. É a velocidade da voz."
         "Dá para jogar só de ouvido?":
             st_npc_joana "No modo sem pressa dá. Ele fala a coluna, eu molho. Nem tiro o celular da bolsa."
+            st_npc_joana "Pode me procurar lá: NO DOBRO. É a velocidade da voz."
     $ jogos_segredo = True
     st_npc_joana "A [NOME_ST_NPC_RAYANE] jura que tem truque. Deixa ela procurar."
     return
