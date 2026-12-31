@@ -576,6 +576,8 @@ testsuite jogos_ludicos:
         $ _preferences.transitions = 2
         $ _test.timeout = 20
         $ chosen_job = "startup"
+        # Sem a ligação de Lorena, que toca na chegada.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump("st_14_comemoracao")
         advance until screen "choice" timeout 30
         click "Monto a playlist com o"

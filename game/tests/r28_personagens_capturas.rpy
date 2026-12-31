@@ -100,6 +100,8 @@ testsuite r28_personagens_capturas:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
+        # Sem a ligação de Lorena, que toca na chegada.
+        $ ligacoes["lorena_s4"] = "atendida"
         run Jump("st_14_comemoracao")
         advance until screen "choice"
         click "Monto a playlist com o Davi."
