@@ -52,11 +52,7 @@ testsuite interface:
 
     testcase nome_vazio_vira_alex:
         run Start()
-        # A coleta modal exige clique antes de continuar até o nome.
-        advance until screen "quarto_objetos"
-        click id "quarto_obj_notebook"
-        advance until eval item_notebook and renpy.get_screen("quarto_objetos") is not None and renpy.get_screen("quarto_objetos").scope["alvo"] == "celular"
-        click id "quarto_obj_celular"
+        click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         click id "curriculo_genero_Feminino"
         click id "curriculo_continuar"
@@ -66,10 +62,7 @@ testsuite interface:
 
     testcase nome_sem_tags:
         run Start()
-        advance until screen "quarto_objetos"
-        click id "quarto_obj_notebook"
-        advance until eval item_notebook and renpy.get_screen("quarto_objetos") is not None and renpy.get_screen("quarto_objetos").scope["alvo"] == "celular"
-        click id "quarto_obj_celular"
+        click "Ir direto ao currículo"
         advance until screen "curriculo_inicial"
         type "Ana [x]\\"
         click id "curriculo_genero_Outro"

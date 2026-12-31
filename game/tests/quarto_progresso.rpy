@@ -29,14 +29,13 @@ testsuite quarto_progresso:
     testcase abertura_coleta_hover_sem_conquista:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
+        click "Ver a manhã"
+        advance until screen "choice"
+        click "Desligar o despertador"
+        click "Pôr um pé no chão"
+        click "Levantar"
         advance until screen "quarto_objetos"
         assert eval quarto_mural_progresso() == []
-        move pos (1700, 580)
-        pause 0.3
-        assert eval renpy.get_screen("quarto_objetos").scope["foco"] == "notebook"
-        screenshot rw_insp.cap("quarto_notebook_hover", maior)
-        click id "quarto_obj_notebook"
-        advance until screen "quarto_objetos"
         move pos (258, 640)
         pause 0.3
         assert eval renpy.get_screen("quarto_objetos").scope["foco"] == "celular"
@@ -45,6 +44,16 @@ testsuite quarto_progresso:
         pause 0.2
         assert eval renpy.get_screen("quarto_objetos").scope["foco"] == ""
         click id "quarto_obj_celular"
+        advance until screen "choice"
+        click "Levantar a lista"
+        advance until screen "choice"
+        click "Apontar o celular"
+        advance until screen "quarto_objetos"
+        move pos (1700, 580)
+        pause 0.3
+        assert eval renpy.get_screen("quarto_objetos").scope["foco"] == "notebook"
+        screenshot rw_insp.cap("quarto_notebook_hover", maior)
+        click id "quarto_obj_notebook"
         advance until screen "curriculo_inicial"
         assert eval item_notebook and item_celular and item_caneta and item_bloco_de_notas
         assert eval quarto_mural_progresso() == []

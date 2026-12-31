@@ -26,11 +26,20 @@ testsuite inspecao_integracao:
             del renpy._rw_integracao_prefs
 
     testcase objetos_do_quarto:
-        advance until screen "quarto_objetos"
-        screenshot rw_insp.cap("quarto_notebook")
-        click id "quarto_pegar"
+        click "Ver a manhã"
+        advance until screen "choice"
+        click "Desligar o despertador"
+        click "Pôr um pé no chão"
+        click "Levantar"
         advance until screen "quarto_objetos"
         screenshot rw_insp.cap("quarto_celular")
+        click id "quarto_pegar"
+        advance until screen "choice"
+        click "Levantar a lista"
+        advance until screen "choice"
+        click "Apontar o celular"
+        advance until screen "quarto_objetos"
+        screenshot rw_insp.cap("quarto_notebook")
 
     testcase documentos_das_rotas:
         parameter rota = ["saude", "startup", "corporativo"]

@@ -237,7 +237,7 @@ def _known_label(text, label, body):
     return _code_lines(_scope(text, "label " + label + ":"))[1:] == body.splitlines()
 
 
-def _ui_action(text, widget_id, expected, guards):
+def _ui_action(text, widget_id, expected, guards, sensivel="True"):
     """Associa ID e action ao mesmo botão, sob as guardas conhecidas."""
     parents, matches = [], []
     expected = ast.dump(ast.parse(expected, mode="eval").body)
@@ -253,8 +253,8 @@ def _ui_action(text, widget_id, expected, guards):
             actions = [s for s in _code_lines(block) if s.strip().startswith("action ")]
             ids = [s for s in _code_lines(block) if s.strip().startswith("id ")]
             sensitive = [s.strip() for s in _code_lines(block) if re.match(r"\s*sensitive\b", s)]
-            # Nestes botões, só ausência ou um literal True é reconhecido.
-            if sensitive and (len(sensitive) != 1 or not re.fullmatch(r"sensitive\s+True", sensitive[0])):
+            # Nestes botões, só ausência ou a expressão conhecida do próprio botão é reconhecida.
+            if sensitive and (len(sensitive) != 1 or not re.fullmatch(r"sensitive\s+" + re.escape(sensivel), sensitive[0])):
                 return False
             conditions = [s for _, s in parents if re.match(r"(?:if|elif|else)\b", s)]
             if len(actions) != 1 or len(ids) != 1 or conditions not in guards:
@@ -309,7 +309,9 @@ def _intro_portal_valid(intro, portal):
     masked = "\n".join(_line_code(line)[1] for line in _code_lines(confirm))
     return (len(re.findall(r"\bReturn\s*\(", masked)) == 1
             and _ui_action(screen, "portal_candidatar", 'Show("portal_confirmacao", rota=vaga["id"])', [["else:"], ['if vista == "detalhe":']])
-            and _ui_action(confirm, "portal_confirmar", '[Hide("portal_confirmacao"), Return(rota)]', [[]]))
+            and _ui_action(confirm, "portal_confirmar", '[Hide("portal_confirmacao"), Return(rota)]', [[]],
+                           # O formulário só vai depois da pergunta do motivo respondida.
+                           "bool(motivo_estagio)"))
 
 
 def _inventory_hover_valid(screen, provider):

@@ -287,9 +287,8 @@ testsuite epilogo_vivo:
     testcase lembranca_na_abertura_e_remocao:
         $ persistent.rw_mural_foto = {"rota": "saude", "cg": "s4"}
         run Start()
-        advance until screen "quarto_objetos"
-        click id "quarto_pegar"
-        advance until "Você pega o notebook"
+        click "Ir direto ao currículo"
+        advance until "Você liga o notebook"
         pause 0.2
         assert screen "quarto_ambiente"
         assert eval epi_lembranca() == {"rota": "saude", "cg": "s4"}
