@@ -43,9 +43,9 @@ label im_corporativo_s7_conversar_co_dev:
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
     co_dev "Já esse aqui é meu. São duzentas mil descrições, e se der ruim no sábado, é o meu nome que tá no histórico do arquivo."
     $ corp_foco("co_dev", 1.20, t=2.0)
-    co_dev "Passou no teste, e mesmo assim eu sonhei com acento quebrado!"
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_dev "Passou no teste, e mesmo assim eu sonhei com acento quebrado!" id im_corporativo_s7_conversar_co_dev_ceed6f62
         "Que acento?":
             co_dev "Um til. Enorme. Correndo atrás de mim."
         "E no sonho dava para voltar?":
@@ -81,9 +81,9 @@ label im_corporativo_s7_conversar_co_supervisora:
     $ corp_foco("co_supervisora", 1.20, t=2.4, desfoque=4.0)
     co_supervisora "São doze atendentes que entram às seis, e às seis eu tô presa no trânsito da Presidente Vargas."
     co_supervisora "Se eles pegarem o Compasso sem nunca ter visto, vai ser uma confusão."
-    co_supervisora "Amanhã eu vou tentar uma sessão por vídeo, às seis e meia. Isso se a VPN deixar."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_supervisora "Amanhã eu vou tentar uma sessão por vídeo, às seis e meia. Isso se a VPN deixar." id im_corporativo_s7_conversar_co_supervisora_8bf7c264
         "E se a VPN cair?":
             co_supervisora "Aí a noite fica sem treino, e eu falo disso na reunião de segunda. Pode anotar."
         "Quer ajuda para montar a sessão?":
@@ -106,8 +106,8 @@ label im_corporativo_s7_observar_central:
     "{i}Ela escolhe o modelo de Reset de senha, troca duas palavras e resolve. Depois o de VPN. Depois o de notebook.{/i}"
     "Neusa" "Esses três tão lindos! Dá vinte segundos cada, no máximo."
     "{i}Ela abre a fila real em outra aba e conta os chamados de hoje com a ponta da caneta.{/i}"
-    "Neusa" "Senha, VPN, notebook... E a impressora? É metade da minha fila de sexta!"
     menu (tipo="conversa"):
+        "Neusa" "Senha, VPN, notebook... E a impressora? É metade da minha fila de sexta!" id im_corporativo_s7_observar_central_0f2782fb
         "Não tem mesmo. O que você escreve hoje?":
             "Neusa" "Eu escrevo 'impressora reiniciada' umas vinte vezes. Com o modelo, era um clique e duas palavras."
         "Não tem mesmo. Por que tanta na sexta?":
@@ -140,9 +140,9 @@ label im_corporativo_s7_conversar_co_mentora:
     $ cam25_sai(1.6)
     co_mentora "Já te contei da minha primeira janela? Foi em 2011, para trocar a versão do banco do SGC."
     co_mentora "A gente começou à meia-noite, e às três deu erro. Só que ninguém tinha combinado a hora de parar."
-    co_mentora "Então ninguém parou, todo mundo foi tentando. Às sete da manhã a central chegou, e a gente ainda estava lá!"
     show co_mentora thinking at corp_pos(1120, 0.55)
     menu (tipo="conversa"):
+        co_mentora "Então ninguém parou, todo mundo foi tentando. Às sete da manhã a central chegou, e a gente ainda estava lá!" id im_corporativo_s7_conversar_co_mentora_0719f4f6
         "E o plano de volta?":
             co_mentora "Plano de volta não tinha. Tinha café e fé. Não recomendo."
         "Quem mandou continuar?":
@@ -188,10 +188,10 @@ label im_corporativo_s7_conversar_co_solicitante:
     show co_solicitante thinking at corp_pos(760, 0.58)
     co_solicitante "Aquele notebook tem personalidade. Se der problema de novo, eu vou querer reabrir."
     $ corp_foco(0.70, 1.12, t=3.2, desfoque=0)
-    co_solicitante "Com o Compasso dá, né? Eu escrevo o motivo e reabro, sem ligar pra ninguém."
     show co_solicitante neutral at corp_pos(760, 0.58)
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_solicitante "Com o Compasso dá, né? Eu escrevo o motivo e reabro, sem ligar pra ninguém." id im_corporativo_s7_conversar_co_solicitante_43f64be2
         "Dá. E a solução anterior fica no histórico.":
             co_solicitante "Fica? Vou caprichar no motivo, então."
         "Dá. Mas pode ligar, se quiser conversar.":
@@ -232,9 +232,9 @@ label im_corporativo_s7_conversar_co_legado:
         co_legado "Li o registro da [NOME_CO_QUALIDADE]. Está lá o que aconteceu, desde quando e o que foi feito. Nome, nenhum."
         co_legado "Gostei. Se tivesse o meu nome, eu ia querer me defender. Como não tinha, eu fui ajudar."
     show co_legado thinking at corp_pos(800, 0.62)
-    co_legado "Aqui no Grupo Vértice, provisório é unidade de tempo. Vai de três dias a dezesseis anos."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_legado "Aqui no Grupo Vértice, provisório é unidade de tempo. Vai de três dias a dezesseis anos." id im_corporativo_s7_conversar_co_legado_be6b8135
         "Em doze anos, ninguém percebeu?":
             co_legado "Eu percebi, umas três vezes. Sempre numa sexta."
         "O que mais aqui é provisório?":
@@ -267,10 +267,10 @@ label im_corporativo_s7_conversar_co_qualidade:
     "{i}Na tela, o agendamento tem três marcas de visto. As três de hoje.{/i}"
     co_qualidade "Está bem, é a terceira vez. Mas a terceira é a que conta."
     $ corp_foco("co_qualidade", 1.22, t=2.4, desfoque=4.0)
-    co_qualidade "O backup roda às dez da noite de sexta. À meia-noite a gente confere a cópia, antes de qualquer outra coisa."
     show co_qualidade thinking at corp_pos(700, 0.50)
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_qualidade "O backup roda às dez da noite de sexta. À meia-noite a gente confere a cópia, antes de qualquer outra coisa." id im_corporativo_s7_conversar_co_qualidade_da22f970
         "Você mandou todo mundo descansar.":
             co_qualidade "Mandei vocês. Eu não estava na lista."
         "Vamos conferir a quarta?":

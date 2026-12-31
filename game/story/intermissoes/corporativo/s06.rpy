@@ -103,9 +103,9 @@ label im_corporativo_s6_conversar_co_mentora:
     with dissolve
     $ corp_foco(0.52, 1.12)
     co_mentora "O [NOME_CO_LEGADO] me contou da revisão de segunda: dois comentários, um causo e nenhuma nota. Ele revisa assim desde 2008."
-    co_mentora "E para você, como foi receber a revisão?"
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_mentora "E para você, como foi receber a revisão?" id im_corporativo_s6_conversar_co_mentora_8aa79b03
         "O nome do teste pareceu pequeno, até ele explicar.":
             show co_mentora thinking at corp_pos(1010, 0.62)
             $ corp_foco("co_mentora", 1.20, t=2.4, desfoque=4.0)
@@ -134,8 +134,8 @@ label im_corporativo_s6_conversar_co_supervisora:
     co_supervisora "Aprovados, os três modelos! A equipe votou ontem e a Neusa ganhou, ficou a versão dela."
     show co_supervisora thinking at corp_pos(1110, 0.56)
     $ cam25_sai(1.6)
-    co_supervisora "Agora quem pergunta sou eu: quanto o Compasso vai somar no meu TMA? E não me responde \"pouco\"."
     menu (tipo="conversa"):
+        co_supervisora "Agora quem pergunta sou eu: quanto o Compasso vai somar no meu TMA? E não me responde \"pouco\"." id im_corporativo_s6_conversar_co_supervisora_9b4f7975
         "Segundos, com o modelo pronto. O teste de aceitação diz quantos.":
             co_supervisora "Semana passada a Neusa chegou a vinte e três segundos, e isso eu aguento. Mas quero ver no pico das nove, com a fila cheia."
         "Ainda não sei. O teste de aceitação vai medir.":
@@ -197,9 +197,9 @@ label im_corporativo_s6_conversar_co_solicitante:
     show co_solicitante neutral at corp_pos(1100, 0.56)
     with dissolve
     $ corp_foco(0.56, 1.12)
-    co_solicitante "Fala! Passei na diretoria e me disseram que o Compasso já tá rodando na homologação. Eu quero testar!"
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_solicitante "Fala! Passei na diretoria e me disseram que o Compasso já tá rodando na homologação. Eu quero testar!" id im_corporativo_s6_conversar_co_solicitante_fb9764dd
         "Semana que vem quem testa é a central.":
             co_solicitante "A central na frente, de novo! Tá certo, quem vai escrever são eles."
         "Depois da central. Já separa um chamado difícil.":
@@ -234,9 +234,9 @@ label im_corporativo_s6_conversar_co_legado:
     co_legado "Achei! É a reclamação da supervisora de Manaus. Primeiro ela ligou, depois circulou o número e mandou por malote."
     co_legado "A gente desconfiando esse tempo todo, e bastou um teste com nome decente."
     show co_legado thinking at corp_pos(800, 0.62)
-    co_legado "E por falar em nome decente, você trocou o nome do teste_fechamento_2?"
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_legado "E por falar em nome decente, você trocou o nome do teste_fechamento_2?" id im_corporativo_s6_conversar_co_legado_008e5720
         "\"Troquei. Agora o nome diz o comportamento: resolver sem descrição mantém Em atendimento.\"":
             show co_legado neutral at corp_pos(800, 0.62)
             co_legado "Agora sim! Daqui a cinco anos alguém vê isso falhar e já sabe o que quebrou, sem precisar me ligar."

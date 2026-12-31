@@ -46,9 +46,9 @@ label im_corporativo_s5_conversar_co_dev:
     co_dev "Agora ele confere cada descrição antes de gravar. Se achar caractere estranho, separa e avisa."
     co_dev "A minha primeira RFC voltou três vezes, sabia? Primeiro faltava o impacto, depois o responsável, depois o plano de volta."
     $ corp_foco("co_dev", 1.18, t=1.8)
-    co_dev "Dessa vez a [NOME_CO_QUALIDADE] devolveu só com dois comentários pequenos. Pra mim isso é medalha!"
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_dev "Dessa vez a [NOME_CO_QUALIDADE] devolveu só com dois comentários pequenos. Pra mim isso é medalha!" id im_corporativo_s5_conversar_co_dev_b472ec48
         "Pendura na parede, então.":
             co_dev "Vou imprimir os dois e colar do lado do pato."
         "Ela elogiou alguma coisa?":
@@ -92,9 +92,9 @@ label im_corporativo_s5_conversar_co_solicitante:
     with dissolve
     $ corp_foco(0.56, 1.14)
     co_solicitante "Fala! Olha isso aqui. O Wellington pegou aquele print do Compasso e mostrou pra dois colegas lá na base."
-    co_solicitante "Um perguntou se dava pra ver quem atendeu, e dava. O outro quis saber o que fazer se o problema voltasse, aí eu mostrei o Reabrir."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_solicitante "Um perguntou se dava pra ver quem atendeu, e dava. O outro quis saber o que fazer se o problema voltasse, aí eu mostrei o Reabrir." id im_corporativo_s5_conversar_co_solicitante_58791dd1
         "Ninguém reclamou de nada?":
             co_solicitante "Um achou que reabrir ia dar bronca. Falei que é pra usar mesmo."
         "Um print só rendeu tudo isso?":
@@ -155,9 +155,9 @@ label im_corporativo_s5_conversar_co_mentora:
     show co_mentora neutral at corp_pos(700, 0.60)
     with dissolve
     $ corp_foco(0.38, 1.14)
-    co_mentora "Que semana cheia! Foi calendário, capacidade, RFC, ensaio... Como é que você está?"
     $ cam25_sai(1.6)
     menu (tipo="conversa"):
+        co_mentora "Que semana cheia! Foi calendário, capacidade, RFC, ensaio... Como é que você está?" id im_corporativo_s5_conversar_co_mentora_cf62d0cf
         "Ainda pensando na lista de quatro que virou dois.":
             co_mentora "Eu também saio de reunião de corte assim. Na segunda passa."
         "Com vontade de dormir até domingo.":
@@ -199,15 +199,15 @@ label im_corporativo_s5_conversar_co_legado:
         co_legado "O jeito certo eu ainda não sei."
     "{i}Ele levanta uma caixa com a etiqueta \"SGC 2010\" e sopra a poeira da tampa.{/i}"
     show co_legado arquivo_positive at corp_pos(560, 0.62)
-    co_legado "Isso aí tem história. Aliás, tudo aqui tem. O difícil é saber qual eu conto primeiro."
+    $ cam25_sai()
     menu (tipo="conversa"):
+        co_legado "Isso aí tem história. Aliás, tudo aqui tem. O difícil é saber qual eu conto primeiro." id im_corporativo_s5_conversar_co_legado_40ac9c0e
         "Conta a mais perigosa.":
             co_legado "Os feriados do SLA, então. Todo ano eu lembro deles em cima da hora."
         "Conta a que fizer rir.":
             co_legado "Aí é a da Tia Neide. Quem ri pelo menos lembra."
     hide co_legado
     with dissolve
-    $ cam25_sai()
     return
 
 label im_corporativo_s5_estudar_arquivo:
@@ -239,9 +239,9 @@ label im_corporativo_s5_conversar_co_qualidade:
     show co_qualidade serious at corp_pos(700, 0.60)
     co_qualidade "Mas é só para restaurar serviço. Estar com pressa não conta."
     $ corp_foco("co_qualidade", 1.16, t=2.0)
-    co_qualidade "Toda semana alguém tenta, e toda semana eu devolvo. Registro como tentativa, prioridade baixa."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_qualidade "Toda semana alguém tenta, e toda semana eu devolvo. Registro como tentativa, prioridade baixa." id im_corporativo_s5_conversar_co_qualidade_1ca11241
         "E se for o [NOME_CO_DEV] pedindo?":
             co_qualidade "Devolvo mais rápido. As desculpas dele eu já conheço."
         "E se for a diretoria?":

@@ -640,7 +640,7 @@
    "olhar": "direita"
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:40",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:44",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "lampada",
@@ -649,7 +649,7 @@
    "id": 69
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:233",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:261",
    "speaker": "co_legado",
    "character": "co_legado",
    "emote": "coracao",
@@ -714,7 +714,7 @@
    "id": 76
   },
   {
-   "source": "game/story/intermissoes/corporativo/s04.rpy:199",
+   "source": "game/story/intermissoes/corporativo/s04.rpy:198",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "pensamento",
@@ -732,7 +732,7 @@
    "id": 78
   },
   {
-   "source": "game/story/intermissoes/corporativo/s02.rpy:147",
+   "source": "game/story/intermissoes/corporativo/s02.rpy:163",
    "speaker": "co_solicitante",
    "character": "co_solicitante",
    "emote": "irritado",

@@ -46,9 +46,9 @@ label im_corporativo_s1_conversar_co_dev:
     co_dev "Tá, talvez dois. E o [NOME_CO_LEGADO] ia me olhar daquele jeito."
     show co_dev mesa_neutral at corp_mesa(1215, 225, 0.33)
     $ corp_foco("co_dev", 1.18, t=2.0)
-    co_dev "E aí, o que você achou da Tia Neide? Pode falar a verdade."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_dev "E aí, o que você achou da Tia Neide? Pode falar a verdade." id im_corporativo_s1_conversar_co_dev_ec5c9151
         "Barulhenta. E gelada.":
             co_dev "Barulhenta, gelada e segurando dezesseis anos de chamado! Eu tenho respeito. Um pouco de medo também, mas respeito."
         "Simpática. Dá vontade de dar bom-dia.":
@@ -78,10 +78,10 @@ label im_corporativo_s1_ajudar_co_dev:
     $ corp_foco("co_dev", 1.22, t=2.4, desfoque=4.0)
     co_dev "Peraí. Ela vem... Ih, ela vem de um arquivo que eu criei na minha máquina em março e nunca anotei no wiki!"
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
-    co_dev "Então todo mundo que chegou depois de mim passou uma tarde travado aqui, e ninguém reclamou."
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_dev "Então todo mundo que chegou depois de mim passou uma tarde travado aqui, e ninguém reclamou." id im_corporativo_s1_ajudar_co_dev_b5718758
         "Deixa que eu escrevo esse passo no wiki.":
             "{i}Você escreve, com um exemplo e o nome do arquivo.{/i}"
             co_dev "Ficou melhor que o meu! Eu ia pôr só \"cria o arquivo\"."
@@ -110,8 +110,8 @@ label im_corporativo_s1_conversar_co_supervisora:
     co_supervisora "Me avisaram que vem gente da TI conversar comigo na quarta."
     show co_supervisora thinking at corp_pos(790, 0.62)
     co_supervisora "Meu tempo médio de atendimento tá em seis minutos e quarenta. Cada minuto a mais vira fila às nove da manhã."
-    co_supervisora "Já veio muita gente aqui com a tela pronta, perguntando se a gente gostou."
     menu (tipo="conversa"):
+        co_supervisora "Já veio muita gente aqui com a tela pronta, perguntando se a gente gostou." id im_corporativo_s1_conversar_co_supervisora_5234be75
         "Tela eu nem tenho. Só caderno.":
             co_supervisora "Caderno eu aceito. Traz caneta reserva, que eu falo rápido."
         "É melhor eu vir depois do pico?":
@@ -148,6 +148,7 @@ label im_corporativo_s1_observar_central:
     "{i}Ele abre outro chamado para descobrir o que aconteceu com o primeiro. Outro risquinho.{/i}"
     "{i}Terceira ligação: \"E o meu chamado?\". Desta vez Paulo não acha resposta em aba nenhuma.{/i}"
     "{i}\"Vou verificar com a equipe e retorno para a senhora ainda hoje.\" Ele anota o número num papel separado. Terceiro risquinho.{/i}"
+    $ cam25_sai()
     menu (tipo="conversa"):
         "Para que servem os risquinhos?":
             "{i}\"Só para eu saber quantas são\", ele responde, sem tirar os olhos da tela. \"Ninguém conta isso. Eu conto.\"{/i}"
@@ -157,7 +158,6 @@ label im_corporativo_s1_observar_central:
     "{i}\"Três. E ainda nem deu quatro horas.\"{/i}"
     show co_supervisora thinking at corp_chega(1070, 0.60) behind co_paulo
     with dissolve
-    $ cam25_sai()
     "{i}Na saída, a supervisora passa por você com uma prancheta.{/i}"
     co_supervisora "Viu o post-it? Faz meses que ele marca isso, e eu nunca perguntei quanto dava."
     if energia_cansaco():
@@ -182,9 +182,9 @@ label im_corporativo_s1_conversar_co_mentora:
     "{i}Você fala do chamado 48213, resolvido sem uma linha escrita.{/i}"
     show co_mentora thinking at corp_pos(1010, 0.58)
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
-    co_mentora "E por que você acha que ninguém escreveu?"
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_mentora "E por que você acha que ninguém escreveu?" id im_corporativo_s1_conversar_co_mentora_0ba20c06
         "Pressa. Já tinha outro chamado na fila.":
             co_mentora "Pode ser. Você viu a fila naquele dia, ou está imaginando?"
         "Acho que o sistema nem pediu.":
@@ -241,9 +241,9 @@ label im_corporativo_s1_conversar_co_legado:
     "{i}Vocês procuram por uns dez minutos. Nada.{/i}"
     show co_legado neutral at corp_pos(560, 0.62)
     $ corp_foco("co_legado", 1.22, t=2.4, desfoque=4.0)
-    co_legado "Deixa para lá. Nem sei o que eu ia fazer com ela. Acho que era saudade."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_legado "Deixa para lá. Nem sei o que eu ia fazer com ela. Acho que era saudade." id im_corporativo_s1_conversar_co_legado_2731e0fc
         "Saudade da reescrita?":
             co_legado "Da equipe. A reescrita eu não desejo a ninguém."
         "Por que o servidor se chama Tia Neide?":

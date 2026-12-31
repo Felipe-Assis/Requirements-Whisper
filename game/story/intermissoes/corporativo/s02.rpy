@@ -34,9 +34,13 @@ label im_corporativo_s2_conversar_co_dev:
     with dissolve
     $ corp_foco(0.52, 1.16)
     "{i}Na tela de [NOME_CO_DEV], o print do comentário \"NAO MEXER - JT 2010\" ganhou uma moldura dourada desenhada à mão no editor de imagem.{/i}"
-    co_dev "Opinião sincera: a moldura tá exagerada ou tá no ponto?"
     $ cam25_sai(1.6)
-    "{i}Você lembra que o [NOME_CO_LEGADO] exigiu placa.{/i}"
+    menu (tipo="conversa"):
+        co_dev "Opinião sincera: a moldura tá exagerada ou tá no ponto?" id im_corporativo_s2_conversar_co_dev_1ac15d00
+        "No ponto. Só falta a placa que o [NOME_CO_LEGADO] pediu.":
+            co_dev "Viu? Eu sabia!"
+        "Exagerada. E o [NOME_CO_LEGADO] ainda pediu placa.":
+            co_dev "Exagerada é elogio."
     co_dev "É verdade! Vou botar uma plaquinha embaixo, \"Patrimônio tombado\", e pedir pra [NOME_CO_QUALIDADE] registrar como ativo."
     show co_dev mesa_thinking at corp_mesa(1000, 230, 0.44)
     co_dev "Sabe por que eu gosto daqui? Todo arquivo do SGC tem um mistério. Você abre achando que é só uma consulta e dá de cara com uma greve de 2013."
@@ -56,10 +60,16 @@ label im_corporativo_s2_conversar_co_qualidade:
     with dissolve
     $ corp_foco(0.60, 1.12)
     "{i}[NOME_CO_QUALIDADE] passa a limpo, no tablet, o quadro de quatro colunas de ontem: funcional, não funcional, restrição, desejo.{/i}"
-    co_qualidade "Foto de quadro branco some em duas semanas, e depois ninguém acha mais. Por isso eu passo a limpo."
-    "{i}Você repara que até o \"tema escuro com mascote\" está lá, na quarta coluna.{/i}"
-    show co_qualidade mesa_thinking at corp_mesa(1200, 225, 0.33)
-    co_qualidade "Está aí, sim. O que fica fora hoje volta na próxima rodada. Se estiver registrado, volta com nome e motivo. Se não estiver, volta como briga."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_qualidade "Foto de quadro branco some em duas semanas, e depois ninguém acha mais. Por isso eu passo a limpo." id im_corporativo_s2_conversar_co_qualidade_850f07ee
+        "Até o tema escuro com mascote?":
+            show co_qualidade mesa_thinking at corp_mesa(1200, 225, 0.33)
+            co_qualidade "Até ele. O que fica fora hoje volta na próxima rodada."
+        "E quem vai ler depois?":
+            show co_qualidade mesa_thinking at corp_mesa(1200, 225, 0.33)
+            co_qualidade "Quem pedir a mesma coisa de novo. Sempre alguém pede."
+    co_qualidade "O que está registrado volta com nome e motivo. O que não está volta como briga."
     $ corp_foco(0.30, 1.12, t=3.2, desfoque=0)
     co_qualidade "Desejo eu também registro. Só não ponho data."
     show co_qualidade mesa_neutral at corp_mesa(1200, 225, 0.33)
@@ -83,13 +93,17 @@ label im_corporativo_s2_conversar_co_supervisora:
     "{i}[NOME_CO_SUPERVISORA] está com o relatório de SLA do ano passado aberto em cima da mesa, cheio de marcas de caneta.{/i}"
     co_supervisora "Aquele número de quarta não saiu da minha cabeça, então fui puxar o do ano passado."
     co_supervisora "Dezessete! De cada cem ligações, dezessete eram cobrança de andamento."
-    co_supervisora "Dezoito esse ano, dezessete no ano passado. Coincidência é que não é."
+    co_supervisora "Esse ano, dezoito. Coincidência é que não é."
     show co_supervisora serious at corp_pos(1110, 0.56)
-    $ corp_foco("co_supervisora", 1.22, t=2.4, desfoque=4.0)
-    co_supervisora "Agora me diz uma coisa, com sinceridade: quanto tempo essa descrição vai custar a mais em cada chamado?"
-    "{i}Você responde que ainda não sabe, e que vai depender dos modelos prontos que ela pediu.{/i}"
-    show co_supervisora neutral at corp_pos(1110, 0.56)
-    co_supervisora "Gostei. Prefiro ouvir isso do que um número inventado."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_supervisora "Agora me diz uma coisa, com sinceridade: quanto tempo essa descrição vai custar a mais em cada chamado?" id im_corporativo_s2_conversar_co_supervisora_b952e146
+        "Ainda não sei. Depende dos modelos prontos que você pediu.":
+            show co_supervisora neutral at corp_pos(1110, 0.56)
+            co_supervisora "Gostei. Prefiro ouvir isso do que um número inventado."
+        "Quanto tempo a sua equipe aguenta?":
+            show co_supervisora neutral at corp_pos(1110, 0.56)
+            co_supervisora "No fim do turno, quase nenhum. Por isso eu pedi modelo pronto."
     co_supervisora "Quando tiver o modelo, eu cronometro com a minha equipe. Aí a gente conversa com número de verdade."
     hide co_supervisora
     with dissolve
@@ -101,30 +115,32 @@ label im_corporativo_s2_observar_central:
     with dissolve
     $ corp_foco(0.42, 1.10)
     co_supervisora "Você chegou bem na troca de turno. É a pior hora do dia pra visita e a melhor pra aprender."
-    co_supervisora "Fica aqui do meu lado. Hoje você vai ver a fila inteira, e não um atendente só."
+    co_supervisora "Fica aqui do meu lado."
     "{i}O painel de TV mostra as barras subindo. O turno da tarde se despede, o da noite chega com café na mão, e as ligações não param para ninguém trocar de cadeira.{/i}"
-    "{i}Na fileira da frente, uma atendente que está desde as oito atende o último chamado do turno: VPN de um técnico de campo, de novo.{/i}"
-    "{i}Ela passa o procedimento de cor. Reinicia, reconecta, testa. O técnico agradece. Funcionou.{/i}"
+    "{i}Na fileira da frente, uma atendente que está desde as oito atende o último chamado do turno: VPN de um técnico de campo.{/i}"
+    "{i}Ela passa o procedimento de cor. Reinicia, reconecta, testa. Funcionou.{/i}"
     "{i}Agora é só fechar. Ela clica em Resolver. O SGC abre o campo Solução.{/i}"
     $ cam25_sai(1.6)
     "{i}Ela olha o relógio. Digita três espaços. Clica em Salvar.{/i}"
-    "{i}O SGC aceita sem reclamar e marca: Resolvido.{/i}"
-    "{i}Você olha a tela de novo para ter certeza. O campo parece vazio, mas não está: tem três espaços que nenhum olho vê.{/i}"
+    "{i}O SGC aceita e marca: Resolvido.{/i}"
+    "{i}Você olha a tela de novo. O campo parece vazio.{/i}"
     $ corp_plano("central_atendimento_baia")
     show co_supervisora mesa_thinking at corp_mesa(1050, 155, 0.78)
     "{i}[NOME_CO_SUPERVISORA] também viu. Ela suspira, mas não levanta da cadeira.{/i}"
     co_supervisora "Fim de turno, era disso que eu falava. Ninguém aqui é preguiçoso, a fila é que não acaba."
     co_supervisora "Ela tá aqui desde as oito. Se eu der bronca agora, amanhã ela digita um ponto em vez de três espaços, e não mudou nada."
     co_supervisora "Tem que ser rápido de escrever. Se levar um minuto no fim do turno, alguém vai pular."
-    "{i}Você anota no caderno: campo obrigatório que aceita espaço é campo opcional com disfarce.{/i}"
     co_supervisora "Só uma coisa: o nome dela não vai pra lugar nenhum. Nem pro caderno, nem pra documento, nem pra conversa lá na TI."
-    co_supervisora "Eu só deixei você ver porque confio que você vai olhar pro problema, e não vai apontar pra ela."
-    "{i}Você mostra a página: só o que aconteceu, sem nome, com a hora aproximada.{/i}"
-    show co_supervisora mesa_neutral at corp_mesa(1050, 155, 0.78)
-    $ corp_foco("co_supervisora", 1.16, t=1.8)
-    co_supervisora "Isso. É assim que a gente trata incidente aqui também."
+    menu (tipo="conversa"):
+        co_supervisora "Eu só deixei você ver porque confio que você vai olhar pro problema, e não vai apontar pra ela." id im_corporativo_s2_observar_central_1822e978
+        "(Mostrar o que você anotou, sem nome nenhum.)":
+            show co_supervisora mesa_neutral at corp_mesa(1050, 155, 0.78)
+            co_supervisora "Isso. É assim que a gente trata incidente aqui também."
+        "Eu anotei a hora. Tiro também?":
+            show co_supervisora mesa_neutral at corp_mesa(1050, 155, 0.78)
+            co_supervisora "Põe \"fim de turno\". Já explica tudo, e podia ser qualquer um."
     if energia_cansaco():
-        "{i}O barulho da troca de turno ainda ecoa quando você chega ao elevador. Hoje a central cansou você também.{/i}"
+        "{i}O barulho da troca de turno ainda ecoa no elevador.{/i}"
     else:
         "{i}No elevador, você pensa na descrição obrigatória que a [NOME_CO_SUPERVISORA] aceitou na quarta. Obrigatória, sim. Mas e se a descrição for só espaço?{/i}"
     hide co_supervisora
@@ -146,9 +162,13 @@ label im_corporativo_s2_conversar_co_solicitante:
     co_solicitante "A semana foi dura. Choveu na Baixada, alagou uma subestação, e eu passei a terça inteira com água na canela."
     co_solicitante "E o técnico lá, sem conseguir abrir ordem de serviço, porque a VPN caiu de novo! Dessa vez eu nem liguei, vim pessoalmente."
     show co_solicitante neutral at corp_pos(1120, 0.54)
-    $ corp_foco(0.30, 1.14, t=3.2, desfoque=0)
-    co_solicitante "E aí, quando é que eu vejo uma tela de verdade? De desenho no quadro eu não entendo quase nada."
-    "{i}Você conta que o [NOME_CO_DEV] tem um protótipo e que ainda estão escrevendo o que ele precisa fazer.{/i}"
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_solicitante "E aí, quando é que eu vejo uma tela de verdade? De desenho no quadro eu não entendo quase nada." id im_corporativo_s2_conversar_co_solicitante_05d76f1d
+        "O [NOME_CO_DEV] tem um protótipo. Falta escrever o que ele precisa fazer.":
+            co_solicitante "Escreve que tem que abrir na chuva!"
+        "O que você queria ver nela primeiro?":
+            co_solicitante "Se o chamado andou. Só isso já me poupava a viagem."
     show co_solicitante base_positive at corp_pos(1120, 0.54)
     $ corp_foco("co_solicitante", 1.18, t=2.0)
     co_solicitante "Se for pra testar, me chama! Se for pra imaginar, chama a diretoria."
@@ -175,17 +195,21 @@ label im_corporativo_s2_conversar_co_mentora:
     show co_mentora neutral at corp_pos(760, 0.58)
     with dissolve
     $ corp_foco(0.42, 1.12)
-    "{i}[NOME_CO_MENTORA] está no refeitório quase vazio, com um pão de queijo e um chá. Ela empurra o prato para o meio da mesa.{/i}"
+    "{i}[NOME_CO_MENTORA] está no refeitório quase vazio, com um pão de queijo e um chá. Ela empurra o prato para o meio.{/i}"
     co_mentora "Pega um, que lanche de sexta é sagrado."
-    co_mentora "Me conta, o que mais te surpreendeu essa semana?"
-    "{i}Você fala da entrevista: o [NOME_CO_SOLICITANTE] contando a história do Wellington e a [NOME_CO_SUPERVISORA] descobrindo os dezoito por cento no próprio relatório.{/i}"
-    show co_mentora thinking at corp_pos(760, 0.58)
-    "{i}Ela escuta até o fim, sem corrigir nada, mexendo o chá.{/i}"
-    $ corp_foco("co_mentora", 1.20, t=2.4, desfoque=4.0)
-    co_mentora "Eu também me surpreendi! Fazia anos que ela não olhava o relatório por esse lado."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_mentora "Me conta, o que mais te surpreendeu essa semana?" id im_corporativo_s2_conversar_co_mentora_bd0d871b
+        "A [NOME_CO_SUPERVISORA] achar os dezoito por cento no próprio relatório.":
+            show co_mentora thinking at corp_pos(760, 0.58)
+            co_mentora "Eu também me surpreendi! Fazia anos que ela não olhava o relatório por esse lado."
+        "O [NOME_CO_SOLICITANTE] contando a história do Wellington.":
+            show co_mentora thinking at corp_pos(760, 0.58)
+            "{i}Ela mexe o chá, sem pressa.{/i}"
+            co_mentora "Essa ficou comigo também. Número eu esqueço. O Wellington, não."
     co_mentora "Segunda a gente pega o caso do Wellington e põe numa frase só, que a equipe inteira leia do mesmo jeito."
     show co_mentora neutral at corp_pos(760, 0.58)
-    co_mentora "Segunda a conversa vira especificação. Hoje, come."
+    co_mentora "Hoje, come."
     hide co_mentora
     with dissolve
     $ cam25_sai()
@@ -227,8 +251,12 @@ label im_corporativo_s2_conversar_co_legado:
     show co_legado thinking at corp_pos(900, 0.50)
     $ cam25_sai(1.6)
     co_legado "Eu vi a reescrita de 2016 morrer. A tecnologia nem era o problema. O que matou foi regra que ninguém tinha escrito."
-    co_legado "Toda semana alguém achava mais uma: feriado no código, rotina de madrugada, campo que guardava duas coisas. E cada uma custava um mês."
-    co_legado "No fim, a equipe nova tinha medo de apagar qualquer linha. E com razão."
+    menu (tipo="conversa"):
+        co_legado "Toda semana alguém achava mais uma: feriado no código, rotina de madrugada, campo que guardava duas coisas. E cada uma custava um mês." id im_corporativo_s2_conversar_co_legado_4115e0ae
+        "E a equipe nova?":
+            co_legado "No fim, tinha medo de apagar qualquer linha. E com razão."
+        "Por que ninguém tinha escrito?":
+            co_legado "Quem sabia achava que todo mundo sabia. Eu também achava."
     show co_legado neutral at corp_pos(900, 0.50)
     co_legado "Por isso eu fico feliz quando alguém pergunta antes de apagar, como vocês fizeram com a rotina das 72 h."
     $ corp_foco("co_legado", 1.24, t=1.8)
@@ -244,7 +272,7 @@ label im_corporativo_s2_estudar_arquivo:
     "{i}Gatilho é código que roda sozinho dentro do banco quando um dado muda. Ninguém clica, e mesmo assim alguma coisa acontece.{/i}"
     "{i}Você compara com o que vocês acharam no banco na segunda. Metade da lista bate. A outra metade já não existe, ou mudou de nome.{/i}"
     "{i}Embaixo da lista, com outra caneta, a mesma letra acrescentou depois: \"TRG_FECHA_SENHA_72H - job de hora em hora - 2013\". O mapa continuou crescendo depois de pronto.{/i}"
-    "{i}O nome começa com TRG, de gatilho, mas ela roda por horário, numa rotina agendada. Mais uma coisa que o nome não conta.{/i}"
+    "{i}O nome começa com TRG, de gatilho, mas ela roda por horário, numa rotina agendada.{/i}"
     if energia_cansaco():
         "{i}As letras pequenas começam a dançar. Você para, respira e termina devagar.{/i}"
     "{i}O mapa é de 2010 e já está velho. Mesmo assim, ele diz onde procurar. Você anota no notebook um jeito de ler um banco sem documentação.{/i}"

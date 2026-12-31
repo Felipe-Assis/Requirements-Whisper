@@ -68,9 +68,9 @@ label im_corporativo_mentoria_2:
     "{i}Você anota a data no caderno antes que ele continue. Ele percebe e sorri.{/i}"
     co_legado "Boa. A regra está valendo."
     "{i}Ele mostra um relatório impresso de 2014: chamados de manutenção de rede por filial. Na primeira linha, em vez de \"manutenção\", está escrito \"manutenÃ§Ã£o\".{/i}"
-    co_legado "Lê a primeira linha. Parece palavrão em outra língua, né?"
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_legado "Lê a primeira linha. Parece palavrão em outra língua, né?" id im_corporativo_mentoria_2_40abce71
         "Manuten... o quê?":
             co_legado "Manutenção! Levei uma tarde para acertar a pronúncia."
         "Parece nome de remédio.":
@@ -126,10 +126,10 @@ label im_corporativo_mentoria_3:
     co_legado "A gente desconfiou do fuso, riu e não foi atrás. Pôs o apelido de 'hora do Norte', e virou piada de corredor."
     $ corp_foco(0.70, 1.12, t=3.2, desfoque=0)
     co_legado "E ninguém registrou, nem por e-mail. Nem eu."
-    co_legado "Depois que o bug ganha apelido, ninguém conserta mais."
     show co_legado neutral at corp_pos(800, 0.62)
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_legado "Depois que o bug ganha apelido, ninguém conserta mais." id im_corporativo_mentoria_3_6fcde471
         "Dava para consertar naquele dia?":
             co_legado "Nem precisava consertar naquele dia. Ninguém morre por causa de uma hora a mais num relatório."
         "E a supervisora de Manaus, ficou sem resposta?":
@@ -194,9 +194,9 @@ label im_corporativo_mentoria_4:
     show co_legado neutral at corp_pos(800, 0.62)
     co_legado "Aqui eu pus o meu nome. Põe o seu logo embaixo, com a data."
     "{i}Você escreve o seu nome embaixo do dele, com a data de hoje.{/i}"
-    co_legado "Olha aí. Não tem graça nenhuma, mas agora ajuda."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_legado "Olha aí. Não tem graça nenhuma, mas agora ajuda." id im_corporativo_mentoria_4_488a4fbe
         "Dava para pôr um pouco de graça.":
             co_legado "No rodapé, então. Lá quem manda sou eu."
         "Sem graça, mas eu entendi tudo.":
@@ -248,9 +248,9 @@ label im_corporativo_mentoria_5:
     "{i}Ele imprime o mapa na impressora do subsolo, que range mas funciona. Pega a caneta e assina embaixo, com a data.{/i}"
     co_legado "Em 2008 o SGC era eu. Agora eu sou só um dos autores."
     $ corp_foco("co_legado", 1.16, t=1.8)
-    co_legado "Março já não me assusta tanto."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_legado "Março já não me assusta tanto." id im_corporativo_mentoria_5_6cd7c058
         "A mim, ainda assusta um pouco.":
             co_legado "Então a gente divide. Uma semana você, uma semana eu."
         "Agora quem tem história sou eu.":

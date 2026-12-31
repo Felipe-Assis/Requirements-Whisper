@@ -35,8 +35,8 @@ label im_corporativo_s4_conversar_co_legado:
     $ corp_foco(0.38, 1.12)
     co_legado "Não repara, é papelada do RH. Coisa chata."
     co_legado "Senta aí. A reunião de terça foi boa, hein? Até a figueira mata-pau ganhou nome técnico."
-    $ cam25_sai(1.6)
     co_legado "Em 2016 a gente chamava de reescrita e prometia entregar tudo num sábado. No fim foram catorze meses e uma caixa de CDs no arquivo."
+    $ cam25_sai(1.6)
     menu (tipo="conversa"):
         "O que você achou do desenho do [NOME_CO_DEV]?":
             show co_legado thinking at corp_pos(690, 0.72)
@@ -116,7 +116,6 @@ label im_corporativo_s4_observar_central:
     co_supervisora "É na hora do almoço que o SLA mostra quem planejou e quem só torceu pra dar certo."
     hide co_supervisora
     with dissolve
-    $ cam25_sai()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
     return
@@ -135,9 +134,9 @@ label im_corporativo_s4_conversar_co_mentora:
     else:
         co_mentora "O [NOME_CO_SOLICITANTE] respondeu o acordo de terça com um joinha, e hoje cedo já perguntou quando começa a próxima rodada."
         co_mentora "É um bom sinal."
-    co_mentora "E você, o que achou de conduzir aquela conversa?"
     $ cam25_sai(1.6)
     menu (tipo="conversa"):
+        co_mentora "E você, o que achou de conduzir aquela conversa?" id im_corporativo_s4_conversar_co_mentora_b394bfb4
         "O difícil foi não prometer antes de saber o tamanho.":
             co_mentora "Eu vi você segurando. Já prometi muita coisa só para a reunião acabar."
         "Tive medo de parecer má vontade.":
@@ -166,9 +165,9 @@ label im_corporativo_s4_conversar_co_qualidade:
     co_qualidade "Pelo fim. A primeira coisa que o CAB lê é o plano de volta, e se não tiver, ninguém lê o resto."
     co_qualidade "Depois vem o impacto: quem usa, em que tabela mexe, o que para se der errado."
     show co_qualidade neutral at corp_pos(620, 0.60)
-    co_qualidade "RFC é igual a mala de viagem, você só descobre o que esqueceu quando já está longe."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_qualidade "RFC é igual a mala de viagem, você só descobre o que esqueceu quando já está longe." id im_corporativo_s4_conversar_co_qualidade_d26d1dea
         "Eu faço a mala na véspera.":
             co_qualidade "Na véspera! Vou registrar isso como risco alto."
         "Eu sempre levo coisa demais.":

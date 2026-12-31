@@ -95,14 +95,14 @@
     "text": "[NOME_CO_SUPERVISORA] também viu. Ela suspira, mas não levanta da cadeira.",
     "reaction": "suspiro",
     "reason": "Suspiro escrito, dono explícito.",
-    "source": "game/story/intermissoes/corporativo/s02.rpy:115"
+    "source": "game/story/intermissoes/corporativo/s02.rpy:129"
   },
   {
     "character": "co_solicitante",
     "text": "Ele ri, termina o pão de queijo em duas mordidas e vai para o elevador com o notebook do Wellington.",
     "reaction": "risada_curta",
     "reason": "Ele ri da própria provocação à diretoria.",
-    "source": "game/story/intermissoes/corporativo/s02.rpy:155"
+    "source": "game/story/intermissoes/corporativo/s02.rpy:175"
   },
   {
     "character": "co_qualidade",
@@ -1364,7 +1364,7 @@
     "text": "Em 2016 a gente chamava de reescrita e prometia entregar tudo num sábado. No fim foram catorze meses e uma caixa de CDs no arquivo.",
     "reaction": "risada_contida",
     "reason": "Catorze meses e uma caixa de CDs.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:39",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:38",
     "curation": "e7-20261114"
   },
   {
@@ -1372,7 +1372,7 @@
     "text": "Perdi a reescrita e ganhei um tradutor. Esse eu ainda nem batizei!",
     "reaction": "risadinha",
     "reason": "Brinca com o tradutor que ainda não tem nome.",
-    "source": "game/story/intermissoes/corporativo/s04.rpy:203",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:202",
     "curation": "e7-20261114"
   },
   {
@@ -1414,6 +1414,41 @@
     "reason": "Prometo; você é testemunha.",
     "source": "game/story/intermissoes/corporativo/s07.rpy:278",
     "curation": "e7-20261114"
+  },
+  {
+    "character": "co_legado",
+    "text": "Remédio pelo menos tem bula.",
+    "reaction": "risada_contida",
+    "reason": "Acha graça da comparação de quem joga.",
+    "source": "game/story/intermissoes/corporativo/mentoria.rpy:77"
+  },
+  {
+    "character": "co_dev",
+    "text": "Chique! Dá até vontade de pôr gravata no commit.",
+    "reaction": "risadinha",
+    "reason": "Gosta do nome sugerido.",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:206"
+  },
+  {
+    "character": "co_qualidade",
+    "text": "Na véspera! Vou registrar isso como risco alto.",
+    "reaction": "risada_contida",
+    "reason": "Brinca com a mala feita na véspera.",
+    "source": "game/story/intermissoes/corporativo/s04.rpy:172"
+  },
+  {
+    "character": "co_solicitante",
+    "text": "Ih, não fala isso que eu ligo!",
+    "reaction": "risadinha",
+    "reason": "Ri do convite para ligar.",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:198"
+  },
+  {
+    "character": "co_mentora",
+    "text": "Não precisa gritar. Levanta a folha, que todo mundo para.",
+    "reaction": "risadinha",
+    "reason": "Ri da promessa de gritar.",
+    "source": "game/story/intermissoes/corporativo/s08.rpy:134"
   },
   {
     "character": "co_dev",

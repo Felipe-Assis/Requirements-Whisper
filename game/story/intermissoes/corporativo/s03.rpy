@@ -35,9 +35,9 @@ label im_corporativo_s3_conversar_co_mentora:
     with dissolve
     $ corp_foco(0.40, 1.12)
     "{i}[NOME_CO_MENTORA] está relendo o documento da inspeção, com o caderno vinho aberto ao lado.{/i}"
-    co_mentora "Senta aqui. Ontem foram quatro horas de inspeção! Como você saiu de lá?"
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_mentora "Senta aqui. Ontem foram quatro horas de inspeção! Como você saiu de lá?" id im_corporativo_s3_conversar_co_mentora_44ab6d00
         "Com vontade de reescrever tudo.":
             co_mentora "Tudo, não. Só o que marcaram, que já dá trabalho."
         "Achei que iam marcar mais.":
@@ -76,10 +76,10 @@ label im_corporativo_s3_conversar_co_supervisora:
     co_supervisora "E decidi que sim. Sem a rotina, a minha fila de senha explode. E com a frase padrão e o \"sistema\" na trilha, a auditoria entende."
     $ corp_foco("co_supervisora", 1.22, t=2.4, desfoque=4.0)
     co_supervisora "Só que a minha equipe vai precisar de um treinamento curto, de quinze minutos, na troca de turno, com exemplo na tela."
-    co_supervisora "Senão vão achar que foi um colega que fechou, e vêm me perguntar quem foi."
     show co_supervisora neutral at corp_pos(840, 0.60)
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_supervisora "Senão vão achar que foi um colega que fechou, e vêm me perguntar quem foi." id im_corporativo_s3_conversar_co_supervisora_b1f3294a
         "Quem vai estranhar primeiro?":
             co_supervisora "A Neusa. Se um chamado some da fila dela, ela vai atrás."
         "E se acharem a frase padrão ruim?":
@@ -102,8 +102,8 @@ label im_corporativo_s3_conversar_co_solicitante:
     show co_solicitante retorno_thinking at corp_pos(1060, 0.58)
     $ cam25_sai(1.6)
     co_solicitante "Ele olhou dois segundos e já perguntou: e se não resolver de novo?"
-    co_solicitante "Foi direto no botão de reabrir. A solução velha some? Tem que explicar por quê?"
     menu (tipo="conversa"):
+        co_solicitante "Foi direto no botão de reabrir. A solução velha some? Tem que explicar por quê?" id im_corporativo_s3_conversar_co_solicitante_92232f8e
         "A inspeção de ontem fez essas mesmas perguntas.":
             show co_solicitante retorno_positive at corp_pos(1060, 0.58)
             co_solicitante "Olha só! Então vocês já tavam pensando nisso antes de ele perguntar."
@@ -140,9 +140,9 @@ label im_corporativo_s3_observar_central:
     $ corp_foco("co_solicitante", 1.10)
     co_solicitante "Então é isso que acontece quando eu ligo."
     co_solicitante "Eu só via o meu lado, né? Eu ligo, alguém atende, demora... Nunca pensei que tinha essa fila toda do outro lado."
-    co_supervisora "E eu nunca pensei que do seu lado tinha um técnico parado na base o dia inteiro."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_supervisora "E eu nunca pensei que do seu lado tinha um técnico parado na base o dia inteiro." id im_corporativo_s3_observar_central_6c1cfa3f
         "O que o técnico já tenta antes de ligar?":
             co_solicitante "Desconecta, reconecta, reinicia. Tudo o que o rapaz acabou de mandar fazer."
         "Quanto tempo a central gasta repetindo isso?":
@@ -177,9 +177,9 @@ label im_corporativo_s3_conversar_co_dev:
     co_dev "Agora fala sério: o [NOME_CO_LEGADO] vai acabar comigo, não vai?"
     $ corp_foco(0.70, 1.14, t=3.2, desfoque=0)
     co_dev "Porque eu já sei a primeira pergunta dele: \"e a rotina das 72 h, vai pra qual caixinha?\""
-    co_dev "Slide bonito eu tenho, só não tenho resposta pro [NOME_CO_LEGADO]."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_dev "Slide bonito eu tenho, só não tenho resposta pro [NOME_CO_LEGADO]." id im_corporativo_s3_conversar_co_dev_ed769007
         "Mostra para ele antes de terça.":
             co_dev "Antes? Aí ele chega com a resposta pronta, e eu sem o susto."
         "Prefiro ouvir os dois na terça.":
@@ -214,10 +214,10 @@ label im_corporativo_s3_conversar_co_qualidade:
     "{i}[NOME_CO_QUALIDADE] está numa mesa comprida do refeitório, tablet de lado, comendo uma salada com uma mão.{/i}"
     co_qualidade "O [NOME_CO_DEV] passou aqui faz dez minutos e reclamou do avatar 3D. Registrei a reclamação com prioridade baixa, como prometido."
     "{i}Ela ri sozinha.{/i}"
-    co_qualidade "Sabe que eu gosto dele? Ele vive testando os limites do documento, e alguém tem que testar."
     show co_qualidade mesa_thinking at corp_mesa(700, 215, 0.36)
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_qualidade "Sabe que eu gosto dele? Ele vive testando os limites do documento, e alguém tem que testar." id im_corporativo_s3_conversar_co_qualidade_23e94cf9
         "De onde veio a fama de \"chata do CAB\"?":
             $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
             co_qualidade "É de 2019. Uma mudança pequena, numa sexta, zerou o relatório da diretoria. Desde então eu prefiro incomodar na quinta a ver alguém trabalhando no sábado."

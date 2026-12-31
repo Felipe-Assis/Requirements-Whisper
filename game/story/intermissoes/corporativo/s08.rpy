@@ -44,9 +44,9 @@ label im_corporativo_s8_conversar_co_dev:
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
     co_dev "É a quinta vez, eu sei. Toda vez eu acho uma vírgula que podia ficar em outro lugar, e não mudo nada."
     $ corp_foco("co_dev", 1.18, t=2.0)
-    co_dev "O ensaio passou, a reversão foi testada, o roteiro tá impresso. Não falta nada, né?"
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_dev "O ensaio passou, a reversão foi testada, o roteiro tá impresso. Não falta nada, né?" id im_corporativo_s8_conversar_co_dev_16a67a13
         "Não falta nada.":
             co_dev "Fala de novo? Não, tá bom. Uma vez serve."
         "Falta a pizza.":
@@ -98,8 +98,8 @@ label im_corporativo_s8_observar_central:
     "{i}Ninguém aqui viu os modelos de descrição. O treinamento da noite ia ser por vídeo, na sexta passada, mas a VPN caiu duas vezes e não deu para remarcar.{/i}"
     "{i}Um supervisor da noite, de colete e caneca térmica, para do seu lado.{/i}"
     "Supervisor da noite" "Você é da equipe do Compasso, né?"
-    "Supervisor da noite" "E esse Compasso muda o quê pra gente?"
     menu (tipo="conversa"):
+        "Supervisor da noite" "E esse Compasso muda o quê pra gente?" id im_corporativo_s8_observar_central_f53c0f30
         "Para resolver, ele pede uma descrição. Tem modelo pronto.":
             "Supervisor da noite" "Então eu gasto uns segundos a mais pra fechar. Se o modelo prestar, justo."
         "Quem abriu o chamado acompanha tudo sem ligar para cá.":
@@ -125,9 +125,9 @@ label im_corporativo_s8_conversar_co_mentora:
     co_mentora "Tem uma coisa que eu levei anos para entender."
     co_mentora "Numa janela, quem mais ajuda é quem lê o roteiro com calma, e não quem digita rápido."
     $ corp_foco("co_mentora", 1.18, t=1.8)
-    co_mentora "Então, se alguém pular uma linha hoje, eu quero que você fale: espera, o passo é este."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_mentora "Então, se alguém pular uma linha hoje, eu quero que você fale: espera, o passo é este." id im_corporativo_s8_conversar_co_mentora_a6223a4d
         "Mesmo se for o [NOME_CO_LEGADO]?":
             co_mentora "Principalmente. Ele sabe tudo de cor, e é aí que se pula linha."
         "Falo. Nem que eu precise gritar.":
@@ -172,9 +172,9 @@ label im_corporativo_s8_conversar_co_legado:
     $ corp_foco(0.70, 1.14, t=3.2, desfoque=0)
     co_legado "Hoje a Tia Neide fica de plantão comigo. Ela não sabe que é a última vez."
     $ corp_foco("co_legado", 1.18, t=2.0)
-    co_legado "Na próxima eu já não tenho crachá. Vou acompanhar de casa, de pijama."
     $ cam25_sai()
     menu (tipo="conversa"):
+        co_legado "Na próxima eu já não tenho crachá. Vou acompanhar de casa, de pijama." id im_corporativo_s8_conversar_co_legado_929ed2a5
         "Alguém te conta como foi.":
             co_legado "Com hora e com nome, por favor. Resumo eu não aceito."
         "Com o telefone do lado, aposto.":
