@@ -417,22 +417,6 @@ screen vn_emotes():
         if item.get("ler"):
             null alt __(VN_EMOTE_LEITURA[item["tipo"]])
 
-init 1 python:
-    # O celular anterior à 2A ainda pede os dois nomes antigos.
-    VN_EMOTE_RETRATO = {"alegria": "exclamacao", "riso": "gota"}
-
-    def vn_emote_icone(tipo, tamanho=48):
-        """Emote como ícone estático (ex.: ao lado do retrato ou balão no celular).
-
-        Não há cabeça no celular: quem usa decide o contexto. Respeita a
-        preferência de emotes; tipo desconhecido ou desligado devolve Null().
-        """
-        tipo = VN_EMOTE_RETRATO.get(tipo, tipo)
-        if not persistent.vn_emotes or tipo not in VN_EMOTES:
-            return Null()
-        caminho = VN_EMOTE_ARTE.format(tipo)
-        return Transform(caminho, xysize=(tamanho, tamanho))
-
 # Fragmento para a tela de Preferências (o dono de screens.rpy decide onde usar).
 screen vn_emote_preferencia():
     textbutton (_("Emotes dos personagens: sim") if persistent.vn_emotes else _("Emotes dos personagens: não")):

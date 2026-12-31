@@ -16,7 +16,8 @@ class RoteiroTests(unittest.TestCase):
             user_id='test', current_assistant_id=None, registros=set(), im_semana_atual=1,
             im_feitas={}, agenda_semanas={}, chat_roteiro_progresso={}, chat_conhecidos=set(),
             chat_conhecidos_semana={}, chat_remoto_ativado=False, contacts=set(), chat_amizade_dada=set(), chat_despediu=False,
-            favores_estado={}, joice_fatos=set(), joice_encontros={})
+            favores_estado={}, joice_fatos=set(), joice_encontros={},
+            rw_conversas={}, rw_conversas_lidas=set(), game_hour=9, game_minute=0, im_noites_inicio={})
         self.route = 'startup'
         self.ns = {'store': self.store, '_': lambda s: s, '__': lambda s: s,
             'renpy': SimpleNamespace(store=self.store, variant=lambda k: False,
@@ -32,7 +33,7 @@ class RoteiroTests(unittest.TestCase):
                 self.ns[name] = value
         for file in ('game/data/friends_data.rpy', 'game/data/contatos_cidade.rpy',
                      'game/data/chat_fatos.rpy', 'game/data/chat_roteiros.rpy',
-                     'game/logic/chat_contexto.rpy', 'game/logic/chat_roteiro.rpy',
+                     'game/logic/conversas.rpy', 'game/logic/chat_contexto.rpy', 'game/logic/chat_roteiro.rpy',
                      'game/python/chat_backend.rpy'):
             load_init(file, self.ns)
         # Joice é registrada pelo módulo próprio, com dependências de mapa.
@@ -82,11 +83,14 @@ class RoteiroTests(unittest.TestCase):
         self.assertFalse(self.ns['chat_roteiro_entregar']('st_mobile', pending))
         self.ns['add_friendship_point'].assert_called_once_with('st_mobile', 1)
 
-    def test_reply_already_sent_arrives_even_when_presence_changes(self):
+    def test_reply_waits_while_contact_is_away_and_arrives_once_after(self):
         self.open('st_mobile')
         self.ns['chat_roteiro_escolher']('st_mobile', 'apresentacao')
         pending = self.ns['chat_roteiro_pendente']('st_mobile')
         self.store.disponivel_st_mobile = False
+        self.assertFalse(self.ns['chat_roteiro_entregar']('st_mobile', pending))
+        self.assertEqual(1, len(self.store.chat_history))
+        self.store.disponivel_st_mobile = True
         self.assertTrue(self.ns['chat_roteiro_entregar']('st_mobile', pending))
         self.assertFalse(self.ns['chat_roteiro_pendente']('st_mobile'))
         self.assertEqual(2, len(self.store.chat_history))

@@ -22,6 +22,8 @@ testsuite global:
         # fala da abertura valer: o Jump das suítes saía sem ponto de retorno, e carregar ou voltar caía
         # no começo da história. Quem testa transição liga a sua.
         $ _preferences.transitions = 0
+        # "Onde eu parei" abre ao carregar e taparia a cena das suítes que carregam. Quem testa a tela liga a sua.
+        $ persistent.rw_retomada_ativa = False
     teardown:
         exit
 

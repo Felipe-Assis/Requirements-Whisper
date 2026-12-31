@@ -1,7 +1,8 @@
 # O notebook mantém navegação e foco; cada produto tem sua própria superfície.
 #
-# Em qualquer botão: ✓ é o que está escolhido; contorno grosso e ▶ é onde está o foco. As duas
-# marcas ocupam a margem esquerda, então quem troca o padding de um *_botao guarda uns 24 pixels ali.
+# Em qualquer botão: ✓ é o que está escolhido; contorno grosso e ▶ é onde está o foco. O texto fica
+# centrado e o botão cresce para receber o ✓. Um padding novo apaga o do estado escolhido: quem
+# troca o de um *_botao declara os dois, como em padding (18, 10) e selected_padding (46, 10, 16, 10).
 #
 # Peças de cada produto (T01 e G09), com rota em "startup", "saude" ou "corporativo":
 #   use produto_assinatura(rota, subtitulo)            faixa do alto na cor da empresa
@@ -45,7 +46,8 @@ style miudo_botao is nb_botao:
     hover_foreground rw_marcas("#5b3bc4", foco=True)
     selected_foreground rw_marcas("#241b3d", marcado=True)
     selected_hover_foreground rw_marcas("#5b3bc4", foco=True, marcado=True)
-    padding (28, 14, 8, 14)
+    padding (18, 14)
+    selected_padding (46, 14, 16, 14)
 
 style miudo_botao_text is nb_botao_text:
     color "#241b3d"
@@ -82,9 +84,10 @@ style compasso_botao is nb_botao:
     selected_hover_background pal_caixa("#e7c5b4", "#42283f", 5)
     insensitive_background Solid("#ded7dd")
     hover_foreground rw_marcas("#42283f", foco=True)
-    selected_foreground rw_marcas("#29232c", marcado=True)
-    selected_hover_foreground rw_marcas("#42283f", foco=True, marcado=True)
-    padding (26, 12, 6, 12)
+    selected_foreground rw_marcas("#29232c", marcado=True, x=12)
+    selected_hover_foreground rw_marcas("#42283f", foco=True, marcado=True, x=12)
+    padding (16, 12)
+    selected_padding (44, 12, 14, 12)
 
 style compasso_botao_text is nb_botao_text:
     color "#29232c"
@@ -123,7 +126,8 @@ style byebyefumo_botao is nb_botao:
     hover_foreground rw_marcas("#2563eb", foco=True)
     selected_foreground rw_marcas("#203044", marcado=True)
     selected_hover_foreground rw_marcas("#2563eb", foco=True, marcado=True)
-    padding (28, 14, 8, 14)
+    padding (18, 14)
+    selected_padding (46, 14, 16, 14)
 
 style byebyefumo_botao_text is nb_botao_text:
     color "#203044"
@@ -136,16 +140,17 @@ style produto_subtitulo is text:
     font gui.interface_text_font
     color "#ffffff"
 
-# Três linhas de outras telas com padding próprio, menor que a margem das marcas. A largura do
-# texto fica igual. Quem for mexer nessas telas pode levar estes ajustes para lá.
+# Três botões de outras telas que trocam o padding: aqui só o espaço do ✓. Quem for mexer nessas
+# telas pode levar estes ajustes para lá.
 style co_farol_linha:
-    padding (24, 10, 6, 10)
+    selected_padding (44, 10, 14, 10)
 
 style st_fluxo_botao:
-    padding (26, 10, 10, 10)
+    selected_padding (46, 10, 16, 10)
 
 style sa_evo_nb_linha:
-    padding (26, 6, 4, 6)
+    padding (16, 6, 8, 6)
+    selected_padding (44, 6, 4, 6)
     selected_hover_background pal_caixa("#d6e4fb", "#2563eb", 5)
 
 init -1 python:
@@ -220,9 +225,10 @@ style painel_botao is nb_botao:
     hover_background pal_caixa("#101820", "#99ccff", 5)
     selected_hover_background pal_caixa("#285a85", "#ffffff", 5)
     hover_foreground rw_marcas("#99ccff", foco=True)
-    selected_foreground rw_marcas("#ffffff", marcado=True)
-    selected_hover_foreground rw_marcas("#ffffff", foco=True, marcado=True)
-    padding (32, 15, 20, 15)
+    selected_foreground rw_marcas("#ffffff", marcado=True, x=22)
+    selected_hover_foreground rw_marcas("#ffffff", foco=True, marcado=True, x=22)
+    padding (26, 15)
+    selected_padding (56, 15, 24, 15)
 
 style painel_botao_text is nb_botao_text:
     hover_color "#ffffff"

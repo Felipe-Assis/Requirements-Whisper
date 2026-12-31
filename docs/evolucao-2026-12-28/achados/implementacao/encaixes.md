@@ -185,11 +185,11 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Pastas criadas por engano:** `C:\x` e `C:\Users\Felipe\dev-null`, de um comando da 2B. Só apagar com a palavra do dono.
 - [ ] **Catálogo desatualizado:** `docs/catalogo/data.js` e `map-manifest.json` ainda trazem o aviso antigo da sala de servidores. Gerar de novo no fim da onda 1.
 - [ ] **Sinais (1F)** se preparam sobre `1fbb231e`; a parte do chat espera a 2A.
-- [ ] **Sombra dos bancos** com assento na própria arte (Guto e Rafa), da frente Encaixe.
+- [x] **Sombra dos bancos** (junção `4c5d7f8c`) com assento na própria arte (Guto e Rafa), da frente Encaixe.
 - [ ] **Movimento (1A), `06858c73`,** em revisão pelo Astra; telas vistas pela coordenação. A própria 1A liga as chegadas, os momentos da história e o letreiro da 1I.
 - [x] **Câmera (2F).** Na main em `e7d325a2`. Não abre sobre o mapa do tempo livre, e o motivo do bloqueio tem fundo.
-- [ ] **Navegador: "Warning: write error" ao gravar.** Frente Web investiga se o progresso se perde de verdade. Achado da 1A, também com o movimento desligado.
-- [ ] **Navegador: pacote com 2.639 arquivos e 559 MB,** acima do que o itch.io aceita (1.000 e 500 MB). Frente Web mede e propõe a versão leve (E01), antes das vozes.
+- [x] **Navegador: "Warning: write error" ao gravar.** O progresso não se perdia; os avisos cobriam a tela. Corrigido na main em `5c324a1b`.
+- [x] **Navegador: pacote acima do limite do itch.io.** A versão leve ficou em 703 arquivos e 442 MB (`5c324a1b`).
 
 ## Deixado pelas partidas salvas (1B, `17d61187`), aplicar depois da junção
 
@@ -198,6 +198,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **História (1C):** `{termo=...}` nas falas, com o ID preservado (`scene_3_reuniao_inicial.rpy:107`, `intermissoes/saude/s01.rpy`), e `rw_pausa_comeca()`/`rw_pausa_termina()` em `co_16b`.
 - [ ] **2B:** `use glossario_palavras(tam)` em `notebook_screen.rpy`.
 - [ ] **Coordenação:** `$ rw_audio_chamada()` em `mensagens_recebidas.rpy:102`; retirar de `autosave_marcos.rpy` o mapeamento sem uso.
+- [x] **Coordenação, salvamento automático:** `autosave_saida` e `autosave_localizar_marco` leem com `partida_dados`, para um automático estragado não impedir o próximo marco. Com teste. Os automáticos continuam girando sem perguntar, como hoje.
 - [ ] **Oficina do farol:** “Limpar motivo” aparece escolhido com o motivo vazio; pedir `selected False`.
 - [ ] **Vozes:** quem tocar voz de cena consulta `persistent.rw_voz_cenas`.
 - [ ] **Textos novos para traduzir:** `provas/1b/relatorio.md`.
@@ -208,15 +209,45 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Vozes completas não cabem no itch.io (4B, 4C, 4D).** São 5.572 falas, um arquivo cada, para um teto de 1.000 arquivos e 500 MB; o total passaria de 670 MB. O piloto de 29 minutos cabe. Caminhos a medir: juntar as falas por cena em poucos arquivos, reduzir a taxa, guardar as vozes fora do pacote ou pedir limite maior. Levar ao dono antes da 4C. No PC não há esse limite.
 - [ ] **Espaço recuperável no pacote leve:** efeitos em WAV (46,8 MB), “Stay Focused” repetida (5,6 MB) e `home_dreamy-Ian-Post-Closer.ogg`, sem uso achado (3,1 MB). Confirmar antes de tirar.
 - [ ] **1A com a Web:** na junção, `progressive_download.txt` fica com a versão da `evo/web`. Medir o pacote de novo depois da 1A, da 1E e da 2F.
-- [ ] **Publicar sempre sem `--reuse-media`** até a conferência por hash entrar.
+- [x] **`--reuse-media`** confere o original de cada imagem por hash (`170615ca`). Montar sem ele se a qualidade da compressão mudar.
 - [ ] **Celular de verdade:** conferir a versão leve num aparelho real antes de publicar.
 - [ ] **Startup, `st_18_lancamento.rpy:103` (3A):** a fala anuncia metade e depois todos; o aplicativo mantém uma pessoa em dez até o plantão de quarta. Acertar a fala.
 
-## Abertura, mar e fotos (esperam o voto do dono)
+## Abertura, mar e fotos (votados em 30/12)
 
-- [ ] **Abertura (3B ou frente própria).** Textos e lugares em `achados/implementacao/abertura/`. A pergunta do motivo entra dentro da confirmação do portal, antes de a rota ser gravada (`portal_vagas.rpy:372–388`). Um só Enviar.
-- [ ] **Praia, domingo da semana 2 (3B e 1A).** `momentos_da_semana`, com a água de `r18/mar.js`. Passar a hora da cena para a câmera. Pose nova do Rafa.
-- [ ] **Água viva (1A).** Areia livre, passeio com a Joice, Aterro com a barca. Movimento desligado mostra a ilustração.
-- [ ] **Fotos (2F).** Mostrar a quem não estava na cena amplia a C14. Câmera de verdade em `09_foto_joice.rpy`. As falas do muro e do pijama nunca aparecem hoje.
+- [ ] **Abertura (H16, frente 3F).** Textos e lugares em `achados/implementacao/abertura/`. A pergunta do motivo entra dentro da confirmação do portal, antes de a rota ser gravada (`portal_vagas.rpy:372–388`). Um só Enviar.
+- [ ] **Rafa na cozinha, semana 2 (H17, frente 3F).** Troca a praia, por voto do dono. `momentos_da_semana`; o nome vai à caneta no papel da geladeira e volta no epílogo. Sem pose nova.
+- [ ] **Água viva (M10, frente 3G).** Areia livre, passeio com a Joice, Aterro com a barca. Movimento desligado mostra a ilustração. A 1A já põe brilho na orla e no Aterro: não somar dois efeitos.
+- [ ] **A onda vira o mês (M11, frente 3G)** e **nome na areia com a Joice (H18, frente 3G).**
+- [ ] **Fotos (2F).** Mostrar a quem não estava na cena amplia a C14 (aprovado em 30/12). Câmera de verdade em `09_foto_joice.rpy`. As falas do muro e do pijama nunca aparecem hoje.
 - [ ] **Optativa de verão.** `01_mostra.rpy:21` e `02_prova.rpy:19`: chamar assim, porque o semestre só começa na semana 8.
 - [x] **Baía no refeitório da Torre.** `intermissoes/corporativo/s01.rpy`, `s04.rpy` e `s07.rpy`: o texto fala das árvores que a imagem mostra.
+
+- [ ] **3G em `09_foto_joice.rpy`:** a areia com a Joice entra no fim do passeio, por duas linhas. A 2F preserva a chamada ao pôr a câmera de verdade.
+
+## O que a caixa de fala escondia (T07), para o Encaixe
+
+Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
+
+- [ ] `st_02_reuniao_ciclo.rpy:33` a `137`: corpo do Otávio sentado termina num corte reto. O mais visível; precisa das pernas.
+- [ ] `st_15_gestao.rpy:46`, `107` a `140`: perna de Lorena e Davi termina em ponta ao lado da mesa.
+- [ ] `st_16b_duas_noites.rpy:66`, `71`, `155`: corpo do Otávio acaba na quina da mesa.
+- [ ] `st_01_chegada.rpy:99`, `126` e `st_16_codificacao.rpy:37`: a mesa some enquanto o aplicativo está na tela.
+- [ ] `st_14_comemoracao.rpy:36`: pés da Tainá encostam na mesinha.
+- [ ] `co_18_implantacao_avaliacao.rpy:332` a `393`: pessoas grandes demais para a entrada da torre.
+- [ ] Texto e cena não combinam: Rayane "sentada na mureta" em pé (`convivencia.rpy:529`); Dra. Michelle "no computador" em pé (`intermissoes/saude/s04.rpy:150`); Rosângela "não levanta da cadeira" em pé (`intermissoes/corporativo/s02.rpy:114`).
+
+## Vindo da 1A e da 2C (30/12, noite)
+
+- [ ] **`RW_MOVIMENTO_TELAS` deixa de existir** quando a 1A entrar: tela nova já para o fundo. Só entra em `RW_MOVIMENTO_SEGUE` a tela que não se lê. Os pedidos antigos de somar telas à lista perdem o sentido.
+- [ ] **Planos de rua `cidade_*`:** a câmera antiga anda por 9 s e não para na pausa.
+- [ ] **2C, depois da 2A:** sinal no canto da foto nas mensagens com sentimento; `enviada_a` com a resposta de quem recebeu a foto (junto com C14, na 2F).
+- [ ] **2C:** o aplicativo tocador recebe `primeiro_favor` quando tiver tela (2E).
+- [ ] **Guia visual:** mensagens que chegam sozinhas (aviso no quarto, Papo aberto pelo aviso, foto do grupo) e o papel do mural do campus.
+- [ ] **Celular:** no favor concluído, a visita extra não deve aparecer como "pendente" no pé do cartão; esperando a opinião do Astra.
+
+## Esperando o voto do dono (30/12, noite)
+
+- [ ] **J17, página `rua-da-ladeira.html`:** largo B2 ("Na porta de casa", minha preferência) ou C2 ("Debaixo da árvore"); Yasmin A (coques, minha preferência), B ou C. Depois do voto: noite do largo, expressões da Yasmin e ligação pela 3H.
+- [ ] **T07, só o texto:** mostrar as fotos quando a mancha do fundo claro sair.
+- [ ] **Página da Joice, encontro da cor à noite na Saúde:** `pagina_joice` falhou uma vez na linha 163 e passou nas duas repetições. Se voltar, anotar o fundo e `cam_ativo` na falha.
