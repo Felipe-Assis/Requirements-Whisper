@@ -562,6 +562,10 @@ init 20 python:
         if bg == "bg fachada_instituto_noite":
             ambience = RW_AUDIO_ASSETS["ambience"]["campus_noite"]
         detail = None
+        if bg.startswith(("bg favor_ladeira_largo", "bg ladeira_")):
+            ambience = RW_AUDIO_ASSETS["ambience"]["ladeira"]
+        elif label == "favor_historia_robo" and bg.startswith("bg favor_pontes_sala_"):
+            ambience = RW_AUDIO_ASSETS["ambience"]["sala_robo"]
         if bg == "bg escritorio_medica" and route == "saude":
             music = RW_AUDIO_ASSETS["music"]["saude_escuta"]
         if bg.startswith("bg escritorio_interior"):

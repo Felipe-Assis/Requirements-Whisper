@@ -157,6 +157,26 @@ testsuite audio_local:
         advance until "Depois da pia."
         assert eval not renpy.music.get_loop(channel="rw_ambience")
 
+    testcase ladeira_sala_e_louca:
+        python hide:
+            for plano in ("favor_ladeira_largo", "favor_ladeira_largo_noite", "ladeira_escada",
+                          "ladeira_laje_dourada", "ladeira_rente", "ladeira_janela", "ladeira_balcao"):
+                mix = rw_audio_resolve("bg " + plano, "saude", "im_intermissao")
+                assert mix and mix[1] == RW_AUDIO_ASSETS["ambience"]["ladeira"], (plano, mix)
+            sala = "bg favor_pontes_sala_plantao"
+            criancas = RW_AUDIO_ASSETS["ambience"]["sala_robo"]
+            assert rw_audio_resolve(sala, "saude", "favor_historia_robo")[1] == criancas
+            assert rw_audio_resolve(sala, "saude", "im_intermissao")[1] != criancas
+        run Jump("momento_louca_de_hoje")
+        pause until "lavando a própria caneca" timeout 8
+        assert eval renpy.music.get_loop(channel="rw_ambience") == [RW_AUDIO_ASSETS["ambience"]["pia_louca"]]
+        advance until screen "choice"
+        click "Quando foi a última vez"
+        advance until screen "choice"
+        click "Ainda não sei"
+        advance until "Com a mão pingando"
+        assert eval renpy.music.get_loop(channel="rw_ambience") != [RW_AUDIO_ASSETS["ambience"]["pia_louca"]]
+
 label rw_audio_teste_pia:
     scene bg cozinha_noite
     "Antes da pia."
