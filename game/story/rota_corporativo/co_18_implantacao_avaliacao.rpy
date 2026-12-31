@@ -198,6 +198,7 @@ label co_18_implantacao_avaliacao:
         "\"Vou dar uma volta para esfriar a cabeça.\"":
             "{i}Você vai até a copa, toma um copo d'água e volta. [NOME_CO_LEGADO] está do lado de [NOME_CO_DEV], contando a história da Tia Neide pela terceira vez. Parece funcionar.{/i}"
 
+    call co_18_regra_sabado from _co18_regra_sabado
     $ set_time(3, 40)
     hide co_dev
     with dissolve

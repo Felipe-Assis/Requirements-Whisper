@@ -217,6 +217,8 @@ label co_17_testes_seguranca:
     with dissolve
     $ cam25_sai()
 
+    call co_17b_arquivo from _co17b_arquivo
+
     # Quarta à tarde, na central: Rosângela presente; Kauã ficou no andar.
     $ set_available("co_mentora", "co_legado", "co_dev", "co_solicitante")
     $ set_time(14, 30)
