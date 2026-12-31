@@ -311,7 +311,7 @@ init python:
         return (22 + (i % colunas) * passo + (passo - 140) // 2, 336 + (i // colunas) * (120 if colunas == 3 else 110))
 
 style cel_texto is text:
-    font gui.interface_text_font
+    font gui.aparelho_text_font
     size 23
     color "#ffffff"
 
@@ -373,7 +373,7 @@ style cel_app is button:
 # veu=False deixa a cena clara em volta, quando alguém fala ao lado do aparelho.
 screen celular_corpo(centro=0.5, papel=None, veu=True):
     if veu:
-        add Solid("#080b12b8")
+        add PAINEL_VEU
     fixed:
         xysize (646, 1042)
         xpos centro
@@ -387,18 +387,25 @@ screen celular_corpo(centro=0.5, papel=None, veu=True):
             transclude
 
 # Aplicativo aberto dentro do aparelho. Volta com Return(), pelo botão ou por Esc.
+screen celular_hora():
+    text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
+
+# A seta é uma imagem branca. O fundo de foco comum dos demais botões a esconderia.
+style cel_voltar is cel_botao:
+    background None
+    hover_background rw_placa("#101820", "#ffffff", foco=True)
+
 screen celular_moldura(titulo, cor="#2f6f8f", sub="", fundo="#fbfaf6", voltar=None, voltar_acao=None, voltar_id="celular_voltar", veu=True):
     $ maior = texto_maior_ativo()
     $ acao_voltar = voltar_acao or Return()
     key "game_menu" action acao_voltar
     use celular_corpo(papel=AlphaMask(Fixed(Solid(fundo), Solid(cor, ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png"), veu=veu):
-        text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
+        use celular_hora()
         hbox:
             pos (16, 48)
             spacing 10
             button:
-                style "cel_botao"
-                background None
+                style "cel_voltar"
                 padding (10, 8)
                 yalign 0.5
                 id voltar_id
@@ -407,7 +414,7 @@ screen celular_moldura(titulo, cor="#2f6f8f", sub="", fundo="#fbfaf6", voltar=No
                 hbox:
                     spacing 4
                     add rw_icone("volta", "#ffffff", 34) yalign 0.5
-                    text (voltar or _("Início")) style "cel_botao_text" size (26 if maior else 22)
+                    text (voltar or _("Início")) style "cel_botao_text" hover_color "#ffffff" size (26 if maior else 22)
             vbox:
                 yalign 0.5
                 xmaximum 430
