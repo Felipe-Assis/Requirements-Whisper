@@ -367,7 +367,7 @@ screen retro_quadro_final():
                 vbox:
                     spacing 22
                     text _("O que esta partida guardou") size epi_tam(30) color RETRO_LUZ bold True
-                    for frase in finais_citacoes(rota):
+                    for frase in finais_citacoes(rota) + bastao_resumo():
                         text frase size epi_tam(26) color "#f4eee3" xmaximum 800 substitute False
 
 screen retro_quadro_ranking(area):

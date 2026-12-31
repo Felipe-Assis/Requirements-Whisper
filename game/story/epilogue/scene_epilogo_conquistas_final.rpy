@@ -95,6 +95,7 @@ label scene_epilogo_conquistas_final:
 
     # O quarto à noite: objetos opcionais e "Apagar a luz" (scripts/mechanics/epilogo_vivo.rpy).
     call epilogo_quarto from _epilogo_quarto
+    call bastao_dias_depois from _epilogo_bastao_dias_depois
 
     # No escuro, a vaga que ficou para trás. Recomeçar é uma candidatura nova.
     $ epi_vaga = epi_outra_vaga()
