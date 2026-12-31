@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -125,19 +126,20 @@ screen portal_confirmacao(rota):
             xpos 22
             ypos (HUD_TOPO + 6)
 ''',
-            "game/scripts/mechanics/contacts_screen.rpy": '''screen contact_tile(cid):
+            "game/scripts/mechanics/contacts_screen.rpy": '''screen contact_tile(cid, conversar=None):
     $ _contato = getattr(store, "contato_" + cid)
     if _contato:
         $ _disponivel = chat_contato_disponivel(cid)
         $ _reler = not _disponivel and bool(chat_historicos.get(cid))
         button:
             if _disponivel or _reler:
-                action [SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")]
+                action (conversar(cid) if conversar else [SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")])
             else:
                 action None
 ''',
             "game/logic/chat_contexto.rpy": '''init python:
     def chat_fechar():
+        store.chat_despediu = False
         store.user_input = ""
         store.is_waiting = False
         store.pending_response = None
@@ -285,6 +287,26 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         path.write_bytes(original + template + b'caminho = VN_EMOTE_ARTE.format(tipo)\nbruto = VN_EMOTE_ARTE\n')
         self.assertIn("source.reference_missing", {row["code"] for row in self.findings()})
 
+    def test_image_uses_first_argument_even_with_nested_transform(self):
+        path = "game/data/items.rpy"
+        self.write_fixture(path, 'image item novo = Transform(Image("items/novo.png", optimize_bounds=False), fit="contain")\n')
+        self.assertEqual(["game/images/items/novo.png"], [f["path"] for f in self.findings()])
+        self.write_fixture("game/images/items/novo.png", b"png")
+        self.assertEqual([], self.findings())
+
+    def test_changes_include_only_contract_paths_with_last_commit_or_local_edit(self):
+        source = "game/data/items.rpy"
+        asset = "game/images/bg/transicao_metro.png"
+        self.contract["reviewed_commit"] = "a" * 40
+        self.write_fixture(CHECKER.CONTRACT, json.dumps(self.contract))
+        with patch.object(CHECKER, "_git", side_effect=[
+            f"{asset}\0{source}\0outra.txt\0", f"{asset}\0", "bbbbbbbb Ajuste os itens\n",
+        ]) as git:
+            self.assertEqual([(source, "bbbbbbbb Ajuste os itens"), (asset, "sem commit")],
+                             CHECKER.catalog_changes(self.repo))
+            self.assertIn("a" * 40, git.call_args_list[0].args)
+            self.assertEqual(source, git.call_args.args[-1])
+
     def test_contacts_reject_bypass_of_helper_or_known_contact(self):
         relative = "game/scripts/mechanics/contacts_screen.rpy"
         original = (self.repo / relative).read_text(encoding="utf-8")
@@ -312,7 +334,9 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             ('if _disponivel or _reler:', 'if True:  # if _disponivel or _reler:'),
             ('if _disponivel or _reler:', 'if _disponivel or _reler:\n                pass\n            if True:'),
             ('if _disponivel or _reler:', 'if _disponivel:'),
-            ('action [SetVariable', 'sensitive _disponivel\n                action [SetVariable'),
+            ('action (conversar', 'sensitive _disponivel\n                action (conversar'),
+            ('conversar(cid)', 'conversar("outro")'),
+            ('if conversar else', 'if True else'),
             ('not _disponivel and bool(chat_historicos.get(cid))', 'not _disponivel'),
             ('not _disponivel and bool(chat_historicos.get(cid))',
              'not _disponivel and bool(chat_historicos.get(cid))\n        $ _reler = True'),
@@ -320,8 +344,8 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             ('Call("chat_amigo")', 'Jump("chat_amigo")  # Call("chat_amigo")'),
             ('Call("chat_amigo")', """Text('Call("chat_amigo")')"""),
             ('Call("chat_amigo")', 'If(False, Call("chat_amigo"), None)'),
-            ('Call("chat_amigo")]', 'Call("chat_amigo")]\n                action\tJump("chat_amigo")'),
-            ('action [SetVariable', 'if\tFalse:\n                    action [SetVariable'),
+            ('Call("chat_amigo")])', 'Call("chat_amigo")])\n                action\tJump("chat_amigo")'),
+            ('action (conversar', 'if\tFalse:\n                    action (conversar'),
             ('SetVariable("amigo_selecionado", cid), ', ''),
         ):
             with self.subTest(bypass=new):
@@ -332,7 +356,7 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         relative = "game/scripts/mechanics/contacts_screen.rpy"
         original = (self.repo / relative).read_text(encoding="utf-8")
         self.write_fixture(relative, original.replace(
-            'Call("chat_amigo")]', 'Call("chat_amigo")]  # retorno real'
+            'Call("chat_amigo")])', 'Call("chat_amigo")])  # retorno real'
         ).replace('        button:', '        $ _legenda = "# exemplo"\n        button:'))
         self.assertEqual([], self.findings())
 
@@ -409,6 +433,7 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         relative = "game/logic/chat_contexto.rpy"
         original = (self.repo / relative).read_text(encoding="utf-8")
         for old, new in (
+            ("store.chat_despediu = False", "pass"),
             ("store.is_waiting = False", "store.is_waiting = True # store.is_waiting = False"),
             ("store.pending_response = None", "# store.pending_response = None"),
             ('store.chat_request_token = ""', 'store.chat_request_token = ""\n        store.chat_historicos.clear()'),
