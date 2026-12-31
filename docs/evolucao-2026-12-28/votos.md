@@ -804,3 +804,19 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
   - Vinícius: "Fechado! Quinta a gente se fala. Valeu, tchau, tchau! ... Gente, desculpa, era o pessoal do fundo. Eles não param de ligar!"
   - Tainá: "Lembra que hoje a gente mais pergunta do que fala, tá? E, se ela ficar quieta pensando, espera. Dá uma vontade de completar a frase, eu sei!"
   - Yasmin: "Aí vai ser no chão mesmo! Eu escrevo no papel: anda, vira, essas coisas. E tu vai ser o robô, tá?"
+
+### Resposta ao teste do Maya1 e a ideia do sotaque (31/12, 13h10)
+
+> Higgs ficou melhor. Mas eu tive uma ideia. a voz do Maya fica com uma cara de gringo falando portugues. Poderia inserir alguma coisa do tipo na empresa ou startup (de algum investidor ou profissional do exterior). Ou algum aluno de intercambio na parte da saude em algum momento (ou atendendo alguem estrangeiro). Nao sei, para nao ter q criar um personagem novo do zero, pode ser alguma cena curta e apenas por ligacao ou mensagem de voz. Ou pode ser outra coisa totalmente idferente, só para ter uma menção de sotaque de estrangeiro na história (até pq é comum estrangeiro no rio de janeiro).
+
+**Fixado.** O Higgs fica para o elenco. Entra uma cena curta com alguém de fora falando português, só por ligação ou mensagem de voz, sem retrato nem contato novo, com a voz do Maya1. O lugar e o assunto ficam por conta da coordenação.
+
+### Mensagens do celular mais informais e curtir mensagem (31/12, 13h20)
+
+> Sim, e é interessante revisar as falas do celular e embora a direção seja manter a personalidade de cada NPC, é interessante também as mensagens de celular serem 1 pouco mais informais (com abreviações tipo vc, vrdd, falta de pontuação, gírias, emojis, etc. tudo alinhado a personalidade do NPC em questão. E claro, nos grupos mais formais, a comunicação volta a ser menos informal (como grupo de trabalho, com as medicas, etc).
+> Na conversa tem a opcao de curtir um comentario? Ou o NPC curtir a sua resposta? parece interessante tambem e uma mudança pequena. Pode seguir
+
+**Fixado.**
+- Mensagem privada: um pouco mais informal, do jeito de cada pessoa (abreviação, pouca pontuação, gíria, emoji). Quem escreve certinho continua escrevendo certinho.
+- Grupo de trabalho, médicas e contato formal: texto mais cuidado.
+- Curtir: quem joga pode curtir mensagem, e a pessoa pode curtir a resposta de quem joga. Mudança pequena.
