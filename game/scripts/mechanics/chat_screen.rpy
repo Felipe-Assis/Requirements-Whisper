@@ -106,7 +106,7 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None):
                         padding (14, 6, 10, 6)
                         text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
                 if mensagem["foto"] and renpy.loadable(mensagem["foto"]):
-                    add Transform(mensagem["foto"], xysize=(420, 260), fit="cover") alt mensagem["texto"]
+                    add Transform(mensagem["foto"], xysize=(420, 420), fit="contain") alt mensagem["texto"] id ("chat_foto_" + str(indice))
                 if mensagem["audio"] and renpy.loadable(mensagem["audio"]):
                     textbutton _("Ouvir"):
                         style "cel_folha_botao"

@@ -291,6 +291,25 @@ testsuite evo_notebook:
         run Hide("chat_with_backend")
         $ chat_fechar()
 
+    # A foto inteira cabe no balão, deitada ou em pé.
+    testcase foto_nao_passa_do_balao:
+        parameter foto = ["bg/bandejao_universitario_noite.png", "favores/artefatos/aviso_prova.png"]
+        parameter cid = ["st_mentora", "grupo_startup"]
+        $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
+        $ conversa_entregar(cid, "foto", "st_mentora", "Olha isto", foto="images/" + foto)
+        $ chat_abrir(cid)
+        run Show("chat_with_backend", char_name="Tainá")
+        pause until screen "chat_with_backend"
+        pause 0.3
+        $ rw_nb2_f = renpy.render(renpy.get_widget("chat_with_backend", "chat_foto_0"), 1920, 1080, 0, 0).get_size()
+        $ print("FOTO %s %s %r" % (cid, foto, rw_nb2_f))
+        $ rw_nb2.cap("foto_%s_%s" % (foto.split("/")[-1][:-4], cid))
+        pause 0.1
+        assert eval 200 <= rw_nb2_f[0] <= 421 and 200 <= rw_nb2_f[1] <= 421
+        run Hide("chat_with_backend")
+        $ chat_fechar()
+
     # Celular e notebook leem o mesmo registro: a novidade vista num aparelho some dos dois.
     testcase novidade_some_dos_dois_aparelhos:
         $ rw_app_apresentar("chegada_startup", "startup", 1)
