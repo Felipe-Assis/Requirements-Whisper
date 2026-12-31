@@ -576,3 +576,9 @@ Pedido novo. A coordenação propõe numa página antes de mudar a história.
 - O Pingo já tem 10 pontos no "Xô, Pombo!", de uma rodada aberta com a pata. É o gancho mais natural.
 - O placar das crianças pode ficar a giz na parede da birosca. Elas não viram contato do celular nem entram na tabela do aplicativo.
 - Opcional, curto, sem prêmio e sem travar a missão.
+
+## Ladeira, segunda página (30/12/2026, 23h17)
+
+> Eu gostei, pode seguir
+
+**Como a coordenação leu.** Aprovou a página `rua-da-ladeira-2.html` sem pedir troca. Seguem as preferências que ela declarava: **Samuel de camisa de time (A)**, **vista "A curva" (B)**, as quatro visitas (Edson, Seu Ademar, Rafa, Rayane) e a piada do Pingo. Liberado para entrar no jogo depois da revisão e dos testes.
