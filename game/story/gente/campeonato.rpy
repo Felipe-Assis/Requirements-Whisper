@@ -180,6 +180,8 @@ label gente_campeonato(semana):
     copa_renato "Boa tarde, Aterro! De verde e ouro, os Trilhos! De vinho, as Amendoeiras! E, sem uma gota de água, este que vos fala!"
 
     # 2. A beira, com a lista, o placar e a prancheta.
+    hide copa_renato
+    with dissolve
     $ cam25_sai(0)
     $ gente_beira_mostrar()
     show copa_danilo camisa23_neutral at planos_pessoa(1420, 1035, 0.65)
@@ -223,7 +225,7 @@ label gente_campeonato(semana):
     $ gente_agua_mostrar()
     show copa_tomas b_banco at planos_pessoa(1180, 1292, 0.55)
     show copa_danilo camisa23_neutral at planos_pessoa(1590, 1300, 0.56)
-    with g3_passagem
+    with corte_g1
     $ cam25_foco(0.60, 0.42, 1.05, t=4.0)
     "{i}No fim da tarde, os dois times dividem a mesma mureta e a mesma garrafa de água, que já foi gelada.{/i}"
     copa_tomas "Passei vinte minutos sem olhar uma tabela! Vinte! Eu contei."
@@ -305,7 +307,7 @@ label gente_jogo_lance(joga):
         show gente_bola at planos_objeto(980, 1010, 0.10)
         show copa_tomas b_banco at planos_pessoa(330, 965, 0.46)
         show copa_danilo camisa23_neutral at planos_pessoa(1520, 1023, 0.52)
-        with corte_de_plano
+        with corte_g1
         $ cam25_foco(0.52, 0.60, 1.08, t=3.0)
         "{i}A bola sobra no seu pé, perto da área. [NOME_COPA_DANILO] vem na sua direção. Do outro lado, [NOME_COPA_TOMAS] levanta o braço.{/i}"
         menu (tipo="conversa"):
@@ -325,7 +327,7 @@ label gente_jogo_lance(joga):
         $ gente_beira_mostrar()
         show gente_bola at planos_objeto(1010, 1010, 0.10)
         show copa_danilo camisa23_neutral at planos_pessoa(1500, 963, 0.56)
-        with corte_de_plano
+        with corte_g1
         $ cam25_foco(0.52, 0.60, 1.08, t=3.0)
         "{i}A bola sai pela lateral e para no seu pé. Os dois times levantam a mão e olham para você.{/i}"
         menu (tipo="conversa"):
