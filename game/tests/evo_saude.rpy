@@ -741,9 +741,10 @@ testsuite evo_saude:
         click id rw_evo_sa.opcao(False, 1)
         advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         $ renpy._rw_j05 = (rw_evo_sa.amizades(), dict(aprendizagem), dict(aprendizagem_adequacao))
-        run FileSave("evo_sa_leitura", confirm=False)
         click id rw_evo_sa.opcao(False)
         advance until eval len(leitura_enganos) == 1 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        $ renpy._rw_j05_enganos = list(leitura_enganos)
+        run FileSave("evo_sa_leitura", confirm=False)
         click id rw_evo_sa.opcao(False, 1)
         advance until eval len(leitura_enganos) == 2 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         click id rw_evo_sa.opcao(False)
@@ -755,8 +756,8 @@ testsuite evo_saude:
         pause until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
         assert eval len(leitura_enganos) == 3
         run FileLoad("evo_sa_leitura", confirm=False)
-        pause until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
-        assert eval leitura_enganos == [] and renpy.get_screen("leitura_papel")
+        pause until eval len(leitura_enganos) < 3 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        assert eval len(leitura_enganos) == 1 and leitura_enganos == renpy._rw_j05_enganos and renpy.get_screen("leitura_papel")
         run Skip()
         pause 1.0
         assert eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]

@@ -42,7 +42,7 @@ Nada foi cortado. Falas e palavras por cena, antes e depois:
 | Crise da semana 8 | 43 → 43 | 643 → 666 | 33 → 33 | 397 → 399 | 1040 → 1065 |
 | "Final, agora vai" | 39 → 41 | 596 → 641 | 32 → 32 | 682 → 683 | 1278 → 1324 |
 
-A conta "depois" já inclui as falas mais naturais que vieram da `evo/junta` e as 15 trocas de `saude-final.json`.
+A conta "depois" vai até `1e601d4e` e já inclui as falas mais naturais que vieram da `evo/junta` e as 15 trocas de `saude-final.json`.
 
 Três cenas tinham ficado mais curtas para quem joga. Pela conta de `palavras_por_cena.py`, contra a `main`:
 
@@ -78,8 +78,36 @@ Emily fica com 157, e não com as 151 do debate: cinco falas do J19 vêm de outr
 ### Opções que entregavam a resposta
 
 - Em três perguntas, só a certa quebrava em duas linhas: `ambiguidade`, `desempenho` da cena 7 (no caso) e `requisito` (no Texto maior).
-- "Ele só manda seguir o formulário." ficava sozinha em uma linha no Texto maior. As vizinhas passaram a "Pôr essa numa linha chamada "outra"." e "Deixar essa substância de fora."
+- No RF06, a certa ficava sozinha em uma linha no Texto maior. As três opções foram reescritas depois da revisão.
 - No Texto maior, a folha das faixas encostava nas opções. Os números testados foram para o título.
+
+### Revisão de 31/12 à tarde
+
+Parecer em `X:/dev-tmp/requirements-whisper/evolucao/relatorios/rev-3b-c.md`, sobre `1e601d4e`. Os cinco achados e as quatro linhas de gosto foram aceitos.
+
+| Achado | O que mudou |
+|---|---|
+| DR01 aceitava duas respostas | A folha voltou a dizer "pelo menos 95%" e "ao mesmo tempo". A opção errada passou a ser o máximo de pessoas, que está escrito. No caso, Daiana quer conferir no limite, com cem pessoas juntas |
+| Joseph recusava um pedido testável | Ele diz primeiro para que serve: a doutora precisa conferir o resumo na anotação |
+| Lucas afirmava o que não dava para saber | Agora ele pergunta como saber se as catorze cópias sumiram. Só a confirmação de quem guardou responde; a ferramenta nova e a tela vazia não provam nada |
+| RF06 e HAD entregavam a resposta pelo jeito de escrever | As três opções têm a mesma forma nos dois menus. As telas da HAD se chamam A e B |
+| Fagerström dizia que os testes já tinham rodado | A folha fala em plano, e César percebe que o 5 ficou de fora |
+
+Mudei a redação sugerida em cinco pontos, porque soava escrita em voz alta. O que se aprende é o mesmo:
+
+- **Lucas:** "A troca confirma a exclusão" e as outras duas viraram "Pela ferramenta nova que ela usa.", "Pela confirmação de quem guardou." e "Pela conversa, que sumiu da tela."
+- **Joseph:** a pergunta sugerida dizia "cada frase", que é como começa a opção certa.
+- **RF06:** "remete ao formulário" virou "Ele manda ver o formulário."
+- **DR01:** ficou "Dá pra aprovar?", porque as respostas são "aprovado", "reprovado" e "em aberto".
+- **Daiana, na chegada:** "Posso ver com vocês?", porque logo depois ela já diz "Deixa eu dar uma olhada!".
+
+Também mudou:
+
+- **Emily na entrevista:** ela saía pela direita nas duas perguntas, não só no caso da abertura. Agora aparece inteira.
+- **Teste de salvar:** salva depois do primeiro engano do caso, e a lista volta igual ao carregar.
+- **Voz:** na linha 13 do lote de espera, `contemplation` no lugar de `fear`.
+
+Nenhuma cena encolheu. Palavras no arquivo, contra `cbaed6dc`: cena 6, 1757 → 1763; cena 12, 1880 → 1901; cena 17b, 1252 → 1291.
 
 ## Diferenças para os esboços
 
@@ -145,11 +173,26 @@ Nada novo. As respostas do paciente de teste (cigarros por dia, tentativas, moti
 
 [Textos novos e mudados](textos-para-traducao.tsv). Saíram do inglês 13 blocos de falas cortadas; todos eram cópia do português.
 
-São 262 textos da primeira parte e mais 189 do [J05 e da divisão das falas](textos-para-traducao-j05.tsv). O inglês não foi gerado.
+São 262 textos da primeira parte e mais 207 do [J05 e da divisão das falas](textos-para-traducao-j05.tsv). O inglês não foi gerado. A segunda lista saía sem as opções certas, porque o extrator pulava opções com orientação; agora elas estão lá.
 
 ## Provas
 
-Na ponta desta entrega (`bdb9d52f`, com a `evo/junta` em `85079db1`):
+Depois da revisão, com a `evo/junta` em `15773d4d`:
+
+| Verificação | Resultado |
+|---|---|
+| Lint | limpo |
+| `evo_saude` | 109 de 109 |
+| `mainquest_documentos` | 14 de 14 |
+| `temas_restantes` | 44 de 44 |
+| `documentos` | 61 de 61. A primeira rodada teve duas falhas pelo limite de 5 s, em telas que não mudei, com a máquina cheia; a segunda passou inteira, sem mexer no teste |
+| Testes Python | 75 módulos passam; 7 falham por `FileNotFoundError`, listados abaixo; `test_fusoes` falha por uma cena da Startup |
+
+`test_fusoes` acusa Lorena dobrada em `st_16_codificacao.rpy:295`. A pasta da Startup está igual à da `evo/junta`, então o acerto é da outra frente.
+
+Rodei o `test_full_catalog` por engano, num lote com todos os testes. Conferi depois: a configuração, os branches e o histórico do repositório não mudaram.
+
+Na entrega anterior (`bdb9d52f`, com a `evo/junta` em `85079db1`):
 
 | Verificação | Resultado |
 |---|---|
@@ -192,8 +235,7 @@ Antes da revisão:
 | `retornos_continuidade` | falas da Sônia, da Emily e da Daiana mudaram |
 | `mentoria_saude_sonia` | o balcão mudou, e o segundo encontro cita o balcão |
 | `cena_olhar` e `documentos_estudos` | atravessam as cenas mudadas |
-| `temas_restantes`, com `--overwrite-screenshots` | captura as telas da rota |
-| `mainquest_documentos`, `documentos` e `pausas_conversa` | procuram opções e falas que mudaram; ajustei os textos, mas não rodei |
+| `pausas_conversa` e `revisao_aprendizagem` | procuram opções e falas que mudaram; ajustei os textos, mas não rodei |
 | `direcao_cena`, `teste_animado` e `versoes_joice` | passaram antes das últimas trocas e da junção |
 | Autopiloto da Saúde, três modos | não rodou depois do menu novo da semana 6 nem das perguntas do J05 |
 

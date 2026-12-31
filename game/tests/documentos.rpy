@@ -287,7 +287,7 @@ testsuite documentos:
         advance until screen "choice"
         click "No paciente que para no meio da escala."
         advance until screen "choice"
-        click "Ele só manda seguir o formulário."
+        click "Ele manda ver o formulário."
         advance until screen "av_documento_tela"
         assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "sa_doc_revisao_rf08a"
         keysym "K_ESCAPE"
