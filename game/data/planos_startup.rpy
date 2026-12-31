@@ -67,7 +67,7 @@ define PLANOS_STARTUP = {
     "casarao_reuniao_quadro": {
         "fundo": "images/planos/casarao_quadro_fundo.webp", "meio": "images/planos/casarao_quadro_meio.webp",
         "piso": (500, 1010),
-        "lugares": {"quadro": (590, 0.56), "porta": (300, 0.62), "meio": (940, 0.64), "mesa": (1270, 0.74), "ponta": (1560, 0.9), "sentado": (1590, 1.0, 90)},
+        "lugares": {"quadro": (590, 0.56), "porta": (300, 0.62), "meio": (940, 0.64), "mesa": (1270, 0.74), "ponta": (1560, 0.9), "sentado": (1590, 0.88)},
         "pos": {"esquerda": (590, 0.56), "centro": (1120, 0.74), "direita": (1560, 0.9)},
     },
     # A mesma sala, sentado à mesa, com a janela ao fundo.
@@ -168,6 +168,8 @@ define PLANOS_STARTUP = {
 }
 
 image bg casarao_reuniao_quadro = "images/planos/casarao_quadro_fundo.webp"
+# A borda de trás cobre a base das cadeiras e o fim das poses.
+image cenario_meio st_reuniao = Transform(PLANOS_STARTUP["casarao_reuniao_quadro"]["meio"], crop=(0, 172, 1488, 837), xysize=(1920, 1080))
 image bg casarao_reuniao_mesa = "images/planos/casarao_mesa_fundo.webp"
 image bg startup_coworking_parede = "images/planos/startup_parede_fundo.webp"
 image bg startup_coworking_parede_tarde = "images/planos/startup_parede_tarde_fundo.webp"

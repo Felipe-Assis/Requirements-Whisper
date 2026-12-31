@@ -25,9 +25,9 @@ label st_02_reuniao_ciclo:
     with dissolve
     stop sound
     $ advance_minutes(5)
-
     # Do lado de dentro da mesa: Otávio já sentado com a caneca, o quadro no fundo.
     scene bg casarao_reuniao_quadro
+    show cenario_meio st_reuniao zorder 40
     show st_techlead sentado at st_lugar("sentado")
     with corte_de_plano
     "{i}A porta de vidro fecha. Por alguns segundos, ninguém fala.{/i}"
