@@ -620,3 +620,16 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > E revise o tamanho de falas e cenas de cada rota (elas estao coerentes em tamanho?) (saude, startup e empresa)? Me apresente um html.
 
 **Situação:** proposta em [gente-da-cidade.html](gente-da-cidade.html), aberta em 31/12. Seis perguntas esperam voto: encontros, padaria, Nara, falas da Emily, apelido do Rafael e escolhas no tempo livre. Nada foi mudado no jogo.
+
+## Resposta à página "A gente da cidade" (31/12/2026, cerca de 2h10)
+
+> Sergio tambem me parece um personagem unico para o pouco de exposicao que tem. Para promover mais participação de alguns outros npcs, poderia escolher alguns outros q poderiam ser "convidados" para participar do campeonato (se eles ja nao estiverem ocupados com outras atividades ou favores) e fizer sentido. e nao contradizer outras coisas q ja existem. poderia ser um dialogo adicional com outras pessoas q estao de bobeira pelo mapa e convida-las? Considere isso no html q esta elaborando. Nina eh um personagem diverso q ppoderia aparecer em outras horas tambem. Se Italo eh irmao de Ryane, deveriam aparecer juntos. Antonio fica numa academia? Existe uma academia? Algum outro menino e/ou Rayane poderiam aparecer eventualmente.
+
+> Sobre o html q gerou, vou dizer os q eu acho q n precisam de cenas novas: Sonia, Dona Celia. Eu trocaria Dora por Joana na ordem de prioridade. A reditribuição na área da saúde faz sentido (mas nao precisa mudar/remover as cenas em que existem mais detalhes da emily como ela sentada, ela chegando no escritorio, etc) ~ pois estão legais visualmente, apenas as q tiverem um custo menor.
+
+> Lembrando que a ideia é tentar fazer a história parecer viva e o mundo conectado de certa forma. Então uma coisa q vc fala com alguém pode ser usada para falar com outra pessoa, mostrar um item de alguém para outra pessoa comentar, pedir um conselho ou opinião sobre um sistema ou favor. As vezes pode ser apenas flavour text e ambientação mas às vezes é interessante as conversas importarem de fato na historia e os npcs lembrarem.
+
+> Voce nao propos nenhum novo lugar na cidade? Ja esta bom? Atualize esse html
+
+**Fixado:** Sônia e Dona Célia sem cena nova; Joana entra no primeiro grupo no lugar de Dora; Sérgio e Nina sobem; Ítalo e Rayane aparecem juntos; redistribuição da Emily aprovada só onde custa pouco, mantendo as cenas desenhadas com ela (sentada à mesa, chegada ao escritório).
+**Aberto:** página atualizada com o resto.
