@@ -12,6 +12,7 @@ testsuite evo_gente_saude:
         $ rw_evo_sa.modo()
 
     testcase ciclo:
+        $ set_time(14, 0)
         run Jump("scene_3_reuniao_inicial")
         advance until eval "Design e arquitetura" in (_last_say_what or "")
         assert eval renpy.showing("developer_project mesa") and renpy.showing("developer_requirements")
@@ -27,6 +28,7 @@ testsuite evo_gente_saude:
         assert eval _last_say_who == "developer_requirements" and renpy.showing("developer_requirements")
 
     testcase riscos:
+        $ set_time(10, 0)
         run Jump("_pl_s16_plano")
         advance until screen "planejamento_quadro"
         click id "planejamento_item_0"
@@ -44,6 +46,7 @@ testsuite evo_gente_saude:
         screenshot rw_insp.cap("j19_riscos")
 
     testcase sms:
+        $ set_time(16, 0)
         run Jump("im_saude_s5_estudar_sala_reunioes")
         advance until eval "lembrete por SMS" in (_last_say_what or "")
         assert eval renpy.showing("developer_ai") and not renpy.showing("developer_requirements")
@@ -51,6 +54,7 @@ testsuite evo_gente_saude:
 
     testcase apaga:
         parameter novo = [True, False]
+        $ set_time(11, 0)
         $ rw_evo_sa.modo(maior=novo, parado=novo)
         run Jump("sa_equipe_apaga")
         advance until screen "choice"
@@ -67,6 +71,7 @@ testsuite evo_gente_saude:
 
     testcase avisos:
         parameter cedo = [True, False]
+        $ set_time(15, 40)
         $ rw_evo_sa.modo(maior=cedo, parado=cedo)
         run Jump("sa_equipe_avisos")
         advance until screen "choice"
@@ -89,6 +94,7 @@ testsuite evo_gente_saude:
     testcase nome:
         parameter caso = [("saude", "Fael"), ("startup", "Rafael"), ("corporativo", "Rafa")]
         $ chosen_job, apelido = caso
+        $ set_time(20, 30)
         $ rw_evo_sa.modo(maior=chosen_job == "startup", parado=chosen_job == "startup")
         assert eval NOME_NPC_ROOMMATE == im_nome("npc_roommate") == "Rafa"
         run Jump("j19_cozinha")
@@ -96,7 +102,9 @@ testsuite evo_gente_saude:
         pause 0.4
         screenshot rw_insp.cap("j19_nome_" + chosen_job)
         click expression apelido
-        pause until screen "say"
+        pause until eval renpy.get_widget("say", "who") is not None
+        pause 0.5
+        screenshot rw_insp.cap("j19_fala_" + chosen_job)
         assert eval renpy.get_screen("say").scope["who"] == apelido
         assert eval renpy.substitute(_last_say_what).startswith(apelido)
         if eval chosen_job == "saude":
@@ -105,8 +113,6 @@ testsuite evo_gente_saude:
             assert eval im_nome("npc_roommate") == "Rafa"
             click "Fael"
             pause until screen "say"
-        pause 0.4
-        screenshot rw_insp.cap("j19_fala_" + chosen_job)
         advance until screen "choice"
         click expression ("Trocar contato com " + apelido)
         pause until screen "say"

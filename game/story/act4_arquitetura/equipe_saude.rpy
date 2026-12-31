@@ -1,10 +1,10 @@
 label sa_equipe_apaga:
     scene bg escritorio_manha_bancada
-    show developer_project thinking at sa_lugar(left_zoom)
+    show developer_project thinking at sa_lugar(center_zoom, 900, 0.70)
     with corte_de_plano
     "{i}No intervalo, [NOME_DEVELOPER_PROJECT] abre uma cópia de teste e passa o mouse pra você. Na lista de pacientes, só tem um nome.{/i}"
     developer_project "Paciente Zero. Inventei agora. Olha a ficha dele."
-    $ cam25_foco(0.36, 0.34, 1.14)
+    $ cam25_foco(0.47, 0.34, 1.14)
     "{i}Tem duas consultas. Na primeira, ele fumava dez cigarros por dia. Na segunda, três.{/i}"
     show developer_project serious
     developer_project "Apaga."
@@ -32,7 +32,7 @@ default sa_aviso_testes = ""
 
 label sa_equipe_avisos:
     scene bg escritorio_tarde_bancada
-    show developer_ai positive at sa_lugar(left_zoom)
+    show developer_ai positive at sa_lugar(center_zoom, 900, 0.70)
     with dissolve
     $ rw_audio_sfx("cell_vibration_message", 1.0)
     "{i}O celular de [NOME_DEVELOPER_AI] vibra na mesa. Ele vira a tela pra baixo, sem olhar.{/i}"
@@ -40,7 +40,7 @@ label sa_equipe_avisos:
     "{i}Você vira a tela de volta. Entre dois “Tudo certo” de manhã, tem um “Testes interrompidos”. Ninguém abriu.{/i}"
     show developer_ai concentrated
     developer_ai "Ih, esse eu perdi. O pessoal também. Bora dar um jeito nisso antes de entrar a bateria da semana que vem?"
-    $ cam25_foco(0.36, 0.34, 1.14)
+    $ cam25_foco(0.47, 0.34, 1.14)
     developer_ai "Teste que passou fica no painel. Agora, se o sistema aceitou uma ficha que devia recusar, chama a gente na hora."
     developer_ai "E se a máquina de testes ficar sem responder? Daqui a cinco minutos ela tenta de novo sozinha."
     menu (tipo="conversa"):
