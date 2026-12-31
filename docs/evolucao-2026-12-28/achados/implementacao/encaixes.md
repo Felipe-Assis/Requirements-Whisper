@@ -258,4 +258,4 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **2C:** "Rafa mandou um jogo" (`celular_home.rpy:56`) vira o nome de quem mandou.
 - [ ] **Todas as frentes abertas** juntam a main em `8bbf15a0` antes da próxima entrega.
 - [x] **Ladeira, jogos do celular:** cabe como uma troca só, no passeio (`comunidade/final-2.md`, seção 5).
-- [x] **Ladeira:** voto dado em 30/12, 23h17: Samuel A, vista B, visitas e piada do Pingo. Falta desenhar a dupla de costas, as expressões do Samuel e a versão de dia da laje.
+- [x] **Ladeira:** voto dado em 30/12, 23h17: Samuel de tranças (C), vista B, visitas e piada do Pingo. Falta desenhar a dupla de costas, as expressões do Samuel e a versão de dia da laje.

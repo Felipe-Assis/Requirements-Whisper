@@ -581,4 +581,8 @@ Pedido novo. A coordenação propõe numa página antes de mudar a história.
 
 > Eu gostei, pode seguir
 
-**Como a coordenação leu.** Aprovou a página `rua-da-ladeira-2.html` sem pedir troca. Seguem as preferências que ela declarava: **Samuel de camisa de time (A)**, **vista "A curva" (B)**, as quatro visitas (Edson, Seu Ademar, Rafa, Rayane) e a piada do Pingo. Liberado para entrar no jogo depois da revisão e dos testes.
+**Como a coordenação leu.** Aprovou a página `rua-da-ladeira-2.html` sem pedir troca. Seguem as preferências que ela declarava: **vista "A curva" (B)**, as quatro visitas (Edson, Seu Ademar, Rafa, Rayane) e a piada do Pingo. Liberado para entrar no jogo depois da revisão e dos testes.
+
+> Na verdade, Samuel com tranças
+
+**Samuel:** de tranças (C), voto direto dele, que substitui a preferência da página.

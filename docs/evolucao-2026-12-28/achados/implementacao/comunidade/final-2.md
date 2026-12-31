@@ -2,7 +2,7 @@
 
 Fechada pela coordenação em 30/12/2026, depois do voto do dono sobre `rua-da-ladeira.html`, de duas propostas separadas (Fable 5.2 e Astra 6.3), da crítica de cada uma sobre a outra e de duas leituras de personas simuladas. Completa [final.md](final.md). Onde os dois discordarem, vale este.
 
-**Aprovada pelo dono em 30/12/2026:** Samuel de camisa de time (estudo A) e vista "A curva" (estudo B). Entra no jogo depois da revisão e dos testes.
+**Aprovada pelo dono em 30/12/2026:** Samuel de tranças (estudo C) e vista "A curva" (estudo B). Entra no jogo depois da revisão e dos testes.
 
 ## 1. A dupla
 
