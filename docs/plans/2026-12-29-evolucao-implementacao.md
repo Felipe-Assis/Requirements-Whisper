@@ -412,7 +412,9 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | Fotos, segunda parte | em andamento desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/fotos.md) | | | C14 ampliada; Opus faz, Astra revisa |
 | Sons dos lugares novos | em andamento desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/sons-lugares.md) | | | ladeira, padaria, campo e abertura; Astra |
 | Tradução, primeira leva | em andamento desde 31/12 | | | textos que já estão na main; Opus |
-| Conferência dos combinados | em andamento desde 31/12, só leitura | | | votos e encaixes contra o código; Astra |
+| Conferência dos combinados | feita em 31/12, [relatório](../evolucao-2026-12-28/achados/implementacao/entregas/conferencia-31-12.md) | | | 51 itens baixados, 96 com dono e tempo; repetir no fim da onda |
+| Conversas dos joguinhos | em andamento desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/jogos-conversas.md) | | | C15 e C17 estavam sem dono; Opus faz, Astra revisa |
+| Miúdos aprovados | em andamento desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/miudos.md) | | | nove itens que ficaram entre frentes; Opus faz, Astra revisa |
 | Catálogo e contrato | na main em `6b8e6365` | `49ba9db2`, `3ef4b61b` | 606 verificações sem falha; `test_catalog_preservation` 34 | registrar de novo no fim da onda, lendo `--changes` |
 | 3E | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3e.md) | | | espera: 2A e 2C juntas |
 | 3F | aprovada pelo Astra em `ce816eb7`, 31/12; no lote 1 de junção com a ladeira e `leitura.rpy`; rodar `test_catalog_preservation`, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3f.md) | | | abertura e cozinha (H16, H17); Opus faz, Astra revisa |
