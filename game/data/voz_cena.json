@@ -125,7 +125,7 @@
  "st_05_entrevista_3cb4812c": {"quem": "st_ceo", "texto": "Fechado! Quinta a gente se fala. Valeu, tchau, tchau! ... Gente, desculpa, era o pessoal do fundo. Eles não param de ligar!", "arquivo": "audio/voz/st_ceo/st_05_entrevista_3cb4812c.ogg", "grupo": "cena"},
  "st_05_entrevista_6f021ec0": {"quem": "st_ceo", "texto": "Olha, vou direto: a gente precisa de um jeito fácil de controlar os gastos. E tem que impressionar no demo day!", "arquivo": "audio/voz/st_ceo/st_05_entrevista_6f021ec0.ogg", "grupo": "cena"},
  "st_05_entrevista_435fb3a5": {"quem": "st_estudante", "texto": "Posso. Foi semana passada, inclusive.", "arquivo": "audio/voz/st_estudante/st_05_entrevista_435fb3a5.ogg", "grupo": "cena"},
- "st_05_entrevista_8e1425b0": {"quem": "st_estudante", "texto": "Hum... modo escuro, acho?", "arquivo": "audio/voz/st_estudante/st_05_entrevista_8e1425b0.ogg", "grupo": "cena"},
+ "st_05_entrevista_247e6a9c": {"quem": "st_estudante", "texto": "Sei lá... modo escuro, acho?", "arquivo": "audio/voz/st_estudante/st_05_entrevista_247e6a9c.ogg", "grupo": "cena"},
  "st_05_entrevista_99f88aee": {"quem": "st_mentora", "texto": "(baixinho) Assim você já dá as duas respostas prontas. A Bia escolhe uma e a gente não descobre o que tá incomodando de verdade.", "arquivo": "audio/voz/st_mentora/st_05_entrevista_99f88aee.ogg", "grupo": "cena"},
  "st_05_entrevista_14727490": {"quem": "st_estudante", "texto": "Ah, isso eu conto. Foi semana passada.", "arquivo": "audio/voz/st_estudante/st_05_entrevista_14727490.ogg", "grupo": "cena"},
  "st_05_entrevista_22db3de6": {"quem": "st_estudante", "texto": "Acho que sim, né?", "arquivo": "audio/voz/st_estudante/st_05_entrevista_22db3de6.ogg", "grupo": "cena"},
