@@ -53,6 +53,7 @@ label im_intermissao(semana):
     call joice_convite_legado(semana) from _joice_convite_legado
     call expression im_label_abertura(semana) from _im_abertura_conteudo
     $ im_avisar_novos(semana)
+    call gente_copa_pedido(semana) from _im_gente_copa_pedido
 
 label .mapa:
     $ im_escolhendo = renpy.call_stack_depth()
@@ -132,6 +133,8 @@ label im_executar(semana, valor):
     $ im_valeu = im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return)
     if im_cenario_clinico:
         $ im_mostrar_local(im_op)
+    if im_op["acao"] == "conversar":
+        call gente_assuntos(im_op["alvo"], opiniao=False) from _im_gente_assuntos
     call npc_retornos_oferecer(im_op) from _im_retornos_pessoas
     call interior_retornos_oferecer(im_op) from _im_retornos_exploracao
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, semana))
@@ -242,6 +245,8 @@ label im_ponto_parada(semana):
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
     # Antes do autosave, o momento curto da semana (story/momentos_curtos.rpy).
     # O fim de semana com Joice, se houver convite aceito, e a rotina de quem namora.
+    # O jogo do Aterro é sábado à tarde, antes de qualquer encontro da mesma noite.
+    call gente_campeonato(semana) from _im_parada_campeonato
     call encontro_do_fim_de_semana(semana) from _im_parada_encontro
     call momentos_da_semana(semana) from _im_parada_momento
     if semana == 7 and rede_convite is None:

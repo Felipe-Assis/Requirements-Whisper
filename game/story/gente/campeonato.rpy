@@ -1,0 +1,410 @@
+# Falta gente no time: o pedido de Tomás, os convites, o placar e o jogo do sábado da semana 6.
+# Nenhum texto diz quem ganhou: o resultado oficial é assunto da página da copa.
+
+label gente_copa_pedido(semana):
+    if not gente_copa_pode_pedir(semana):
+        return
+    $ renpy.dynamic("gp_quando")
+    $ gp_quando = __("no sábado da semana que vem") if semana == 5 else __("neste sábado")
+    call chamada_recebida_entrada("copa_tomas") from _gente_copa_chamada
+    "{i}O celular toca. É [NOME_COPA_TOMAS], da copa do Aterro.{/i}"
+    show screen chamada_recebida_aviso("copa_tomas", atendida=True, particular=True)
+    if not contato_copa_tomas:
+        copa_tomas "(no telefone) Oi! Peguei seu número na folha da organização. Eu guardo o papel, lembra?"
+    copa_tomas "(no telefone) Tô com um problema. Falta gente no time! [gp_quando!c] os Trilhos jogam contra as Amendoeiras do Danilo, e só tem quatro pessoas confirmadas."
+    copa_tomas "(no telefone) O elenco vai de cinco a oito. Você joga com a gente? E pode chamar até três pessoas."
+    menu (tipo="conversa"):
+        "Eu jogo!":
+            $ gente_copa_mudar(pedido="joga")
+            copa_tomas "(no telefone) Fechou! Com você são cinco, já dá pra entrar em campo. Se souber de mais gente à toa por aí, chama."
+        "Eu fico na beira do campo, com a torcida":
+            $ gente_copa_mudar(pedido="beira")
+            copa_tomas "(no telefone) Já é! A beira do campo também tá precisando de gente. E, se souber de alguém que jogue, chama."
+        "Nesse sábado eu não posso":
+            $ gente_copa_mudar(pedido="nao")
+            copa_tomas "(no telefone) Tranquilo! Eu ligo pro meu primo. Ele nunca pode, mas sempre vai."
+    if gente_no_jogo():
+        copa_tomas "(no telefone) O Danilo confere os nomes no sábado, na hora. Até lá dá tempo."
+    hide screen chamada_recebida_aviso
+    return
+
+
+# ---------------- convites ----------------
+
+label gente_convite(cid):
+    if cid == "favor_nina":
+        $ gente_nina("reacao")
+        favor_nina "Goleira? Serve! A semana inteira me olham sentar e levantar o braço. Sábado eu levanto o braço e ninguém anota."
+        $ gente_convidar(cid)
+    elif cid == "favor_malu":
+        favor_malu "Sábado eu tô livre. Mas eu aqueço antes. E quem rir vai aquecer junto."
+        $ gente_convidar(cid)
+    elif cid == "npc_roommate":
+        npc_roommate "Jogar? Eu? Jogo! Só não me põe pra marcar ninguém rápido. Nem médio."
+        $ gente_convidar(cid)
+    elif cid in GENTE_PRIMOS:
+        if renpy.showing("st_npc_rayane") and renpy.showing("st_npc_italo"):
+            st_npc_rayane "A gente vai!"
+            st_npc_italo "Eu ia dizer que ia pensar."
+        elif cid == "st_npc_rayane":
+            st_npc_rayane "A gente vai! Eu e o Ítalo. Ele só não sabe ainda."
+        else:
+            st_npc_italo "Posso pensar? Vou perguntar pra Rayane. ... Ih, ela já respondeu que a gente vai."
+        $ gente_convidar(*GENTE_PRIMOS)
+    elif cid == "developer_test":
+        show developer_test enthusiastic at gente_lugar()
+        developer_test "Correr eu corro todo dia. Com bola é que eu nunca testei. Ih, agora eu quero testar!"
+        hide developer_test
+        $ gente_convidar(cid)
+    elif cid == "co_dev":
+        show co_dev neutral at gente_lugar()
+        co_dev "Eu jogo! Quer dizer, eu corro pro lado certo. Já é metade."
+        hide co_dev
+        $ gente_convidar(cid)
+    elif cid == "st_mobile":
+        show st_mobile neutral at gente_lugar()
+        st_mobile "Pô, sábado eu já tenho partida. Online. Lá não chove."
+        hide st_mobile
+        $ gente_marcar("convite_st_mobile")
+        return
+    elif cid == "joice":
+        call gente_convite_joice from _gente_convite_joice
+    $ renpy.dynamic("gv_n")
+    $ gv_n = gente_elenco()
+    "{i}Você avisa [NOME_COPA_TOMAS]. O elenco do Trilhos está com [gv_n] de oito.{/i}"
+    return
+
+
+label gente_convite_joice:
+    $ renpy.dynamic("gv_roupa")
+    $ gv_roupa = "joice " + favor_joice_roupa() + "_"
+    $ renpy.show(gv_roupa + "positive", at_list=[gente_lugar()])
+    joice "Sábado, no Aterro? Eu vou! Agora, jogar eu já não sei. Eu corro bem. Só que, quando a bola vem, eu fecho o olho."
+    if len(gente_em_campo()) < GENTE_VAGAS:
+        joice "Posso jogar assim mesmo, ou levar o caderno e gritar da beira. Qual você acha mais divertido?"
+        menu (tipo="conversa"):
+            "Joga! De olho fechado mesmo":
+                $ gente_copa_mudar(joice="joga")
+                joice "Tá bom! Mas, se eu fizer um gol, você me conta como foi."
+            "Leva o caderno e grita da beira":
+                $ gente_copa_mudar(joice="torce")
+                joice "Então eu vou desenhar todo mundo correndo. Avisa que perna eu desenho errado."
+    else:
+        joice "E o time já tá cheio, né? Melhor ainda. Levo o caderno e grito da beira."
+        $ gente_copa_mudar(joice="torce")
+    $ gente_convidar("joice")
+    hide joice
+    return
+
+
+# ---------------- o placar, com Sérgio ----------------
+
+label convivencia_sergio_placar:
+    $ g3_plano("favor_galeria_balcao_g3")
+    $ favor_historia_pessoa("sergio", "retorno_thinking", lugar=SERGIO_BALCAO)
+    $ g3_mostrar_placar("gente_placar_quebrado")
+    $ g2_passeio_camera("sergio_placar", 0)
+    "{i}No balcão tem um cavalete de madeira com dois cartões, um vinho e um verde. O verde está pendurado por um aro só. [NOME_FAVOR_SERGIO] chama você com o martelo.{/i}"
+    call gente_parada("favor_sergio") from _gente_sergio_placar
+    if _return == "passou":
+        return "passou"
+    favor_sergio "É o placar do campeonato. Quem pregou isso aqui tava com raiva. Deixa comigo até quinta. Mas a emenda vai ficar aparecendo, hein?"
+    $ g2_passeio_camera("sergio_placar", 1)
+    favor_sergio "Me dá uma mão? Um segura e o outro aparafusa. Eu aparafuso, que eu sou desconfiado."
+    menu (tipo="conversa"):
+        "Segurar a madeira":
+            "{i}Você segura as duas pontas. Ele põe por cima uma ripa bem mais clara e aperta quatro parafusos, contando em voz alta.{/i}"
+            favor_sergio "Quatro! Agora só quebra se alguém sentar em cima. E sempre tem alguém que senta."
+        "Testar se os cartões viram":
+            "{i}Ele aparafusa uma ripa bem mais clara. Você vira o cartão verde, e o vinho vai junto. Na terceira vez, cada um vira na sua hora.{/i}"
+            favor_sergio "Pronto! Esse placar sabe contar. Se a bola entra ou não, já é com vocês."
+    $ g3_mostrar_placar("gente_placar_consertado")
+    $ favor_historia_pessoa("sergio", "retorno_positive", lugar=SERGIO_BALCAO)
+    $ gente_copa_mudar(placar=True)
+    $ g2_passeio_camera("sergio_placar", 2)
+    menu (tipo="conversa"):
+        "E jogar, você joga?":
+            favor_sergio "Jogar, não. Sábado é o dia em que mais entra gente aqui. Mas depois me conta se a emenda apareceu."
+        "Ficou bonito":
+            favor_sergio "Ficou, né? E olha que é só um placar. Imagina se fosse uma cadeira."
+    return
+
+
+# ---------------- sábado, quatro da tarde ----------------
+
+init 1 python:
+    def g3_mostrar_placar(nome):
+        """O cavalete em cima do balcão de Sérgio, no meio, na frente dele."""
+        renpy.show("g3_objeto", what=Transform(renpy.displayable(nome), crop=(60, 40, 1416, 944)), at_list=[planos_objeto(1340, 712, 0.21)], zorder=45)
+
+    def gente_beira_mostrar():
+        """A beira do campo. O placar fica em cima do banco: no chão, a caixa de fala o esconderia."""
+        renpy.scene()
+        renpy.show("bg gente_campo_beira")
+        renpy.show("gente_torcida", at_list=[planos_objeto(1680, 770, 0.33)])
+        renpy.show("gente_placar_consertado", at_list=[planos_objeto(480, 645, 0.2)])
+
+    def gente_agua_mostrar():
+        if persistent.vida_movimento:
+            renpy.show("gente_agua", at_list=[gente_agua_onda])
+
+    def gente_corrida(x, y, z):
+        """Jogadores ao fundo; com movimento, alternam os três momentos da corrida."""
+        renpy.show("gente_corrida", what=renpy.displayable("gente_corrida_viva" if persistent.vida_movimento else "gente_corrida_1"),
+                   at_list=[planos_objeto(x, y, z)])
+
+label gente_campeonato(semana):
+    if not gente_jogo_agora(semana):
+        return
+    $ renpy.dynamic("gj_hora", "gj_joga", "gj_n", "gj_i", "gj_quem", "gj_minutos", "gj_meio", "gj_desl")
+    $ gj_hora = (game_hour, game_minute, show_clock)
+    # A hora do jogo vale só aqui: o relógio da semana não anda.
+    $ gj_minutos, gj_meio = im_trajeto_lugares("republica", "aterro")
+    $ game_hour, game_minute, show_clock = 15, 60 - gj_minutos, False
+    $ gj_desl = _im_desl_info({"minutos": gj_minutos, "meio": gj_meio, "de": "republica", "para": "aterro"}, __(MAPA_LUGARES["republica"]["nome"]), __(LUGAR_TITULOS["campo"][0]), None, cobra=True)
+    call im_trajeto_telas(gj_desl) from _gente_campeonato_trajeto
+    $ game_hour, game_minute = 16, 0
+    $ gj_joga = gente_copa["pedido"] == "joga"
+    $ gj_n = max(5, gente_elenco())
+    $ cam25_corta()
+
+    # 1. A chegada, com o campo inteiro.
+    scene bg gente_campo_chegada
+    $ gente_corrida(1050, 610, 0.18)
+    with fade
+    $ lugar_titulo_chegar("campo")
+    $ cam25_foco(0.60, 0.42, 1.04, t=4.0)
+    "{i}Sábado, quatro da tarde. No Aterro, os dois times disputam a única sombra antes de disputar a bola.{/i}"
+    show copa_renato a_narrando at planos_pessoa(1480, 1010, 0.56)
+    with dissolve
+    copa_renato "Boa tarde, Aterro! De verde e ouro, os Trilhos! De vinho, as Amendoeiras! E, sem uma gota de água, este que vos fala!"
+
+    # 2. A beira, com a lista, o placar e a prancheta.
+    $ cam25_sai(0)
+    $ gente_beira_mostrar()
+    show copa_danilo camisa23_neutral at planos_pessoa(1420, 1035, 0.65)
+    show copa_tomas b_reserva at planos_pessoa(960, 1019, 0.63)
+    with corte_de_plano
+    $ cam25_foco(0.68, 0.40, 1.08, t=2.4)
+    if gente_elenco() < 5:
+        copa_tomas "Agora são cinco! Meu primo veio. Disse que não podia e chegou antes de mim."
+    copa_danilo "Trilhos, [gj_n] nomes. Todo mundo adulto, ninguém em dois times. Confirmado! Confirmado mesmo, não só recebido."
+    copa_tomas "E a minha camisa verde ficou no varal, então eu vou de amarelo. Já avisei a organização. A organização sou eu."
+    $ cam25_foco(0.26, 0.50, 1.22, t=2.4)
+    if gente_copa.get("placar"):
+        "{i}O placar está em cima do banco, com a ripa clara atravessada na madeira escura. Você reconhece os quatro parafusos.{/i}"
+    else:
+        "{i}O placar está em cima do banco, com uma ripa bem clara atravessada na madeira escura. Alguém da Galeria Estação consertou e não quis esconder a emenda.{/i}"
+    $ cam25_foco(0.50, 0.36, 1.12, t=2.2)
+    show copa_tomas b_banco
+    if gj_joga:
+        "{i}[NOME_COPA_TOMAS] olha para a prancheta, olha para o campo e deixa a prancheta no banco. Dá três passos e volta para conferir. Depois vai.{/i}"
+        copa_tomas "Larguei! Até as quatro e vinte ninguém me pergunta horário. Vem!"
+    else:
+        "{i}[NOME_COPA_TOMAS] estende a prancheta para você. Demora um pouco para soltar.{/i}"
+        copa_tomas "Fica com ela? Até as quatro e vinte ninguém me pergunta horário. Se ventar, segura a folha de baixo."
+    $ cam25_sai(0)
+
+    # 3. Quem você chamou, uma pessoa por vez.
+    $ gj_i = 0
+    while gj_i < len(gente_convidados()):
+        $ gj_quem = gente_convidados()[gj_i]
+        # Os primos entram na mesma cena.
+        if gj_quem != "st_npc_rayane":
+            call gente_jogo_momento(gj_quem) from _gente_jogo_momento
+        $ gj_i += 1
+
+    # 4. O lance.
+    call gente_jogo_lance(gj_joga) from _gente_jogo_lance
+
+    # 5. A despedida, com o mar.
+    $ game_hour, game_minute = 17, 50
+    scene bg gente_campo_mar
+    $ gente_agua_mostrar()
+    show copa_tomas b_banco at planos_pessoa(1180, 1292, 0.55)
+    show copa_danilo camisa23_neutral at planos_pessoa(1590, 1300, 0.56)
+    with g3_passagem
+    $ cam25_foco(0.60, 0.42, 1.05, t=4.0)
+    "{i}No fim da tarde, os dois times dividem a mesma mureta e a mesma garrafa de água, que já foi gelada.{/i}"
+    copa_tomas "Passei vinte minutos sem olhar uma tabela! Vinte! Eu contei."
+    menu (tipo="conversa"):
+        "E como foi?":
+            copa_tomas "Cansa mais do que organizar, viu? Mas ninguém reclamou do horário comigo. Só reclamaram do meu passe."
+        "Sua prancheta está inteira" if not gj_joga:
+            copa_tomas "Guarda mais um pouquinho. Só até eu acabar essa água."
+        "Sua prancheta ficou lá no banco" if gj_joga:
+            copa_tomas "Eu sei. Fiquei olhando pra ela o jogo inteiro. Mas de longe!"
+    call gente_jogo_despedida from _gente_jogo_despedida
+    if gj_joga:
+        "{i}As Amendoeiras carregam as bolas, e o Trilhos carrega o placar. [NOME_COPA_TOMAS] volta correndo: a prancheta ia ficando no banco.{/i}"
+    else:
+        "{i}As Amendoeiras carregam as bolas, e o Trilhos carrega o placar. [NOME_COPA_TOMAS] volta correndo: a prancheta ainda está com você.{/i}"
+
+    $ cam25_corta()
+    scene black
+    with fade
+    $ gente_copa_mudar(feito=True)
+    $ game_hour, game_minute, show_clock = gj_hora
+    return
+
+
+label gente_jogo_momento(quem):
+    if quem == "favor_nina":
+        scene bg gente_campo_gol
+        $ renpy.show(gente_uniforme(quem, "jogando"), at_list=[planos_pessoa(1010, 981, 0.50)])
+        with corte_de_plano
+        $ cam25_foco(0.52, 0.42, 1.10, t=2.6)
+        "{i}[NOME_FAVOR_NINA] está no gol. Quatro bolas passam longe. A quinta vem no meio, e ela segura com as duas mãos e fica olhando para elas.{/i}"
+        $ renpy.show(gente_uniforme(quem, "comemorando"))
+        favor_nina "Eu peguei? Gente, eu peguei!"
+    elif quem == "joice" and gente_copa.get("joice") != "joga":
+        $ gente_beira_mostrar()
+        show gente_joice torcendo at planos_pessoa(1080, 1011, 0.62)
+        with corte_de_plano
+        $ cam25_foco(0.56, 0.40, 1.10, t=2.6)
+        "{i}[NOME_JOICE] já encheu duas páginas de pernas. De vez em quando esquece o lápis na orelha e grita com as duas mãos.{/i}"
+        joice "Corre! Não, corre mais bonito, que eu tô desenhando!"
+    else:
+        $ gente_beira_mostrar()
+        if quem == "st_npc_italo":
+            $ renpy.show(gente_uniforme("st_npc_rayane", "jogando"), at_list=[planos_pessoa(930, 1011, 0.60)])
+            $ renpy.show(gente_uniforme(quem, "jogando"), at_list=[planos_pessoa(1460, 1011, 0.60)])
+        else:
+            $ renpy.show(gente_uniforme(quem, "jogando"), at_list=[planos_pessoa(1080, 1011, 0.62)])
+        with corte_de_plano
+        $ cam25_foco(0.56, 0.40, 1.08, t=2.6)
+        if quem == "favor_malu":
+            "{i}Antes do apito, [NOME_FAVOR_MALU] aquece o time inteiro. Dois jogadores das Amendoeiras entram na fila.{/i}"
+            favor_malu "Joelho, gente! Pode vir, camisa vinho também tem joelho."
+        elif quem == "npc_roommate":
+            "{i}[NOME_NPC_ROOMMATE] pede substituição aos seis minutos. O reserva foi comprar água de coco.{/i}"
+            npc_roommate "Então eu fico! Mas eu fico parado. Parado também é posição."
+        elif quem == "st_npc_italo":
+            "{i}[NOME_ST_NPC_RAYANE] toca para o primo sem olhar. A bola passa por ele e sai de campo.{/i}"
+            st_npc_rayane "Primo! Era pra você!"
+            $ renpy.show(gente_uniforme("st_npc_italo", "parado"))
+            st_npc_italo "Eu achei que você tinha um plano!"
+        elif quem == "developer_test":
+            "{i}[NOME_DEVELOPER_TEST] corre o jogo todo. Encosta na bola duas vezes e comemora as duas.{/i}"
+            $ renpy.show(gente_uniforme(quem, "comemorando"))
+            developer_test "Duas! Anota aí! Duas!"
+        elif quem == "co_dev":
+            "{i}[NOME_CO_DEV] corre para o lado certo até a virada. Aí os times trocam de campo, e ele demora a notar.{/i}"
+            co_dev "Ué! Por que tá todo mundo indo pra lá?"
+        elif quem == "joice":
+            "{i}[NOME_JOICE] fecha os olhos, chuta e acerta. A bola sai pela lateral, bem forte, na direção do carrinho de coco.{/i}"
+            $ renpy.show(gente_uniforme(quem, "comemorando"))
+            joice "Acertei! Foi gol? Não foi, né? Mas acertei!"
+    $ cam25_sai(0)
+    return
+
+
+label gente_jogo_lance(joga):
+    if joga:
+        scene bg gente_campo_gol
+        show gente_bola at planos_objeto(980, 1010, 0.10)
+        show copa_tomas b_banco at planos_pessoa(330, 965, 0.46)
+        show copa_danilo camisa23_neutral at planos_pessoa(1520, 1023, 0.52)
+        with corte_de_plano
+        $ cam25_foco(0.52, 0.60, 1.08, t=3.0)
+        "{i}A bola sobra no seu pé, perto da área. [NOME_COPA_DANILO] vem na sua direção. Do outro lado, [NOME_COPA_TOMAS] levanta o braço.{/i}"
+        menu (tipo="conversa"):
+            "Tocar para o Tomás":
+                show gente_bola at planos_objeto(470, 900, 0.07)
+                "{i}O passe sai torto, mas chega. [NOME_COPA_TOMAS] chuta de primeira. A bola bate na trave e volta.{/i}"
+                copa_renato "Na trave! Na TRAVE! O mar ouviu essa!"
+            "Chutar para o gol":
+                show gente_bola at planos_objeto(1130, 300, 0.05)
+                "{i}O goleiro das Amendoeiras espalma para cima. Por um segundo os dois times param e olham a bola no céu.{/i}"
+                copa_renato "Subiu! Continua subindo! Alguém avisa o aeroporto!"
+            "Pisar na bola e esperar":
+                hide copa_danilo
+                "{i}Você pisa na bola. [NOME_COPA_DANILO] passa direto e só consegue parar perto da mureta.{/i}"
+                copa_renato "Passou lotado! Esse ônibus só para em Botafogo!"
+    else:
+        $ gente_beira_mostrar()
+        show gente_bola at planos_objeto(1010, 1010, 0.10)
+        show copa_danilo camisa23_neutral at planos_pessoa(1500, 963, 0.56)
+        with corte_de_plano
+        $ cam25_foco(0.52, 0.60, 1.08, t=3.0)
+        "{i}A bola sai pela lateral e para no seu pé. Os dois times levantam a mão e olham para você.{/i}"
+        menu (tipo="conversa"):
+            "Devolver para as Amendoeiras, que era delas":
+                hide gente_bola
+                copa_danilo "Era nossa mesmo! Valeu!"
+                copa_renato "Lateral das Amendoeiras, marcado pela beira do campo! Tá melhor que juiz!"
+            "Avisar o Tomás de quem vem por trás":
+                hide gente_bola
+                "{i}Você devolve a bola e aponta. [NOME_COPA_TOMAS] gira na hora e escapa por um palmo.{/i}"
+                copa_renato "Passe da torcida! Isso vale? Tô perguntando sério, isso vale?"
+            "Virar o cartão do placar":
+                hide gente_bola
+                $ cam25_foco(0.28, 0.66, 1.20, t=2.2)
+                "{i}Você devolve a bola e vai virar o cartão. Um aro solta e o outro prende. O número fica deitado, e ninguém reclama.{/i}"
+                copa_renato "E o placar marca um número deitado! Vale! Vale, gente!"
+    $ cam25_sai(0)
+    "{i}Aos vinte minutos, [NOME_COPA_DANILO] assobia com dois dedos.{/i}"
+    copa_renato "Acabou! O resultado sai na página, que eu não vou discutir com placar!"
+    return
+
+
+label gente_jogo_despedida:
+    if "favor_nina" in gente_convidados():
+        $ renpy.show(gente_uniforme("favor_nina", "parado"), at_list=[planos_pessoa(620, 1264, 0.53)])
+        favor_nina "Segunda, se alguém me pedir pra levantar o braço, eu vou querer uma bola."
+        $ renpy.hide(GENTE_UNIFORMES["favor_nina"])
+    if "joice" in gente_convidados():
+        if gente_copa.get("joice") == "joga":
+            $ renpy.show(gente_uniforme("joice", "parado"), at_list=[planos_pessoa(620, 1264, 0.53)])
+        else:
+            show gente_joice torcendo at planos_pessoa(620, 1264, 0.53)
+        if encontro_marcado and encontro_marcado["hora"] == "sabado_noite" and gente_copa.get("joice") == "joga":
+            joice "E mais tarde ainda tem a gente, hein? Me dá só uma hora, que eu tô com grama até na meia."
+        elif encontro_marcado and encontro_marcado["hora"] == "sabado_noite":
+            joice "E mais tarde ainda tem a gente, hein? Me dá só uma hora, que eu preciso largar esse caderno."
+        elif encontro_marcado and encontro_marcado["hora"] == "domingo_manha":
+            joice "Amanhã cedo ainda tem a gente, hein? Dorme bem, que hoje foi comprido."
+        else:
+            joice "Olha a cor desse mar! Eu ia levar uma semana pra acertar esse laranja."
+        hide gente_joice
+    return
+
+
+# ---------------- depois, cada um lembra do jogo uma vez ----------------
+
+label gente_recado_jogo:
+    $ gente_marcar("jogo_" + cid)
+    if cid == "favor_nina":
+        favor_nina "Segunda me pediram pra levantar o braço, e eu levantei que nem goleira. O pior é que anotaram."
+    elif cid == "favor_malu":
+        favor_malu "Três pessoas da turma já perguntaram quando tem outro jogo. A mais nova tem sessenta e dois."
+    elif cid == "npc_roommate":
+        npc_roommate "Minha perna ainda tá lá no Aterro. Hoje eu desci a ladeira de costas."
+    elif cid == "st_npc_italo":
+        st_npc_italo "Ainda tô pensando naquele passe. A Rayane falou que era pra eu ter sentido a bola chegando."
+    elif cid == "st_npc_rayane":
+        st_npc_rayane "Marquei treino com o Ítalo. Ele tá achando que é almoço."
+    elif cid == "developer_test":
+        show developer_test enthusiastic at gente_lugar()
+        developer_test "Contei pra todo mundo que eu encostei duas vezes. A [NOME_DEVELOPER_QUALITY] perguntou se foi na bola."
+        hide developer_test
+    elif cid == "co_dev":
+        show co_dev neutral at gente_lugar()
+        co_dev "Naquele jogo eu corri pro lado errado, né? E ninguém me falou nada! Muito gentis, vocês."
+        hide co_dev
+    elif cid == "joice":
+        $ renpy.show("joice " + favor_joice_roupa() + "_positive", at_list=[gente_lugar()])
+        if gente_copa.get("joice") == "joga":
+            joice "Olha o roxo no meu joelho! Já desenhei ele em três cores."
+        else:
+            joice "Terminei o desenho do jogo. Tem um moço com três pernas no meio, e eu gostei dele assim."
+        hide joice
+    elif cid == "favor_sergio":
+        favor_sergio "E o placar, aguentou? A emenda apareceu? ... Ah, bom."
+    elif cid == "copa_tomas":
+        copa_tomas "Eu nem sei quantos minutos eu joguei. Mentira. Foram dezoito."
+    elif cid == "copa_danilo":
+        copa_danilo "Seu time deu trabalho, hein? Da próxima vez eu confiro o elenco duas vezes."
+    elif cid == "copa_renato":
+        copa_renato "Fiquei sem voz até terça. Lá em casa agradeceram."
+    return
