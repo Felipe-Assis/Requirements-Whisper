@@ -59,7 +59,7 @@ init python:
                 ("st_d13_valor", _("O app envia de novo quando a resposta se perde. Falta acertar como os dados são guardados."), inspecao),
                 (mudanca, _("A causa do gasto repetido está no quadro. Falta o [NOME_ST_MOBILE] montar a fila."), inspecao),
                 (None, fila, mudanca))),
-            (("_pp_startup_s4",), (
+            (("_st_sabado_semana4", "_pp_startup_s4"), (
                 (None, _("O app passou de mil cadastros. Falta saber quantas pessoas vão voltar."), mudanca),)),
             (("_st_15_gestao", "_pp_startup_s5"), (
                 ("st_plano", _("Falta escolher o que cabe no último ciclo."), mudanca),
