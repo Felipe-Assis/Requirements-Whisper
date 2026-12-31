@@ -15,10 +15,10 @@ label scene_18_2_codificacao_final:
     with corte_de_plano
 
     $ cam25_foco(0.33, 0.34, 1.20, t=2.5)
-    developer_coding "Foco total agora. Vai revisando aos poucos, porque detalhe pequeno também derruba cadastro." id scene_18_2_codificacao_final_282f6f9a
+    developer_coding "Vai com calma agora. Revisa um pedaço de cada vez. Às vezes é um detalhe que faz o cadastro parar de funcionar." id scene_18_2_codificacao_final_282f6f9a
     show developer_test confident at sa_lugar(right_zoom)
     $ cam25_sai(2.0)
-    developer_test "Quer revisar junto? Eu tô por aqui. Dois olhando acham mais bug que um!" id scene_18_2_codificacao_final_dca0a7f3
+    developer_test "Quer revisar junto? Eu tô por aqui. Vai que eu acho um bug que você não viu!" id scene_18_2_codificacao_final_dca0a7f3
 
     call sa_oficina_cadastro from _s18_2_oficina_cadastro
     call sa_evo_comparar_fichas from _s18_2_evo_comparar
@@ -136,7 +136,7 @@ label scene_18_2_codificacao_final:
         "Sua demonstração foi elogiada por todos!"
         $ inventario.append("badge_demo_colaborativa")
     elif entrega_pr == "pr":
-        "Documentação detalhada do PR facilita a vida da equipe!"
+        "Com as decisões anotadas no PR, a equipe entende por que você fez cada alteração!" id scene_18_2_codificacao_final_6a9fa60c
         $ inventario.append("badge_pr_transparente")
 
     # Recompensa de quem descansou

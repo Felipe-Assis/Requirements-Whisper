@@ -67,7 +67,7 @@ label favor_versoes_joice_recuperar:
             joice "O programa inventou o que faltava. E inventou com preguiça."
             "{i}Ampliar só mistura os pontos que sobraram. O detalhe que a redução jogou fora não está mais neles.{/i}"
             $ cam25_foco(0.40, 0.28, z=1.12, t=1.8)
-            joice "Então não adianta pedir pra esse arquivo lembrar. Eu tenho que achar um que ainda saiba."
+            joice "Ah, então eu posso aumentar isso aqui o quanto eu quiser que o detalhe não volta. Tenho que achar uma versão que ainda tenha o laço direito!"
             "{i}Vocês descartam o teste e voltam ao histórico da pasta.{/i}"
         "Copiar a pasta do pen drive por cima e trocar tudo de uma vez":
             $ favor_escolher("versoes_joice", "recuperar", "pendrive")
@@ -146,7 +146,7 @@ label favor_versoes_joice_conferir:
     "{i}Ela inclui a pasta dos moldes, refaz a cópia e repete o teste. Desta vez, o molde abre.{/i}"
     show joice hd_positive
     $ cam25_foco(0.52, 0.52, z=1.18, t=2.4)
-    joice "Então cópia só conta depois que volta. Vou anotar isso num lugar onde eu não consiga salvar por cima."
+    joice "Então não adianta só copiar, eu tenho que trazer de volta e abrir pra ter certeza. Vou anotar isso num lugar onde eu não consiga salvar por cima."
     $ favor_retornar("versoes_joice", "retorno")
     $ favor_concluir("versoes_joice", "copia_testada")
     call favor_historia_presente("versoes_joice", "versoes_etiqueta", _("Joice tira da bolsa uma etiqueta de algodão que bordou enquanto a cópia andava: ‘agora vai’. A linha solta no fim ficou de propósito.")) from _favor_versoes_joice_presente
@@ -192,7 +192,9 @@ label favor_versoes_joice_recados:
     $ cam25_foco(0.60, 0.32, z=1.10, t=2.2)
     joice "E lá no seu estágio, vocês fazem isso também?"
     if current_route() == "saude":
-        "{i}Você conta que cada mudança no sistema da clínica leva um recado desses, a mensagem de commit. Quando uma pergunta do cadastro muda, quem chega depois lê o motivo antes de mexer.{/i}"
+        "{i}Você conta que cada mudança no sistema da clínica leva um recado desses, a mensagem de commit. Quem chega depois lê o motivo antes de mexer. E lembra de duas mensagens do [NOME_DEVELOPER_PROJECT].{/i}"
+        developer_project "Se eu escrever ‘corrigi a busca’, amanhã nem eu lembro o que fiz."
+        developer_project "Vou escrever ‘Mostrar fichas inativas na busca pra poder restaurar um cadastro’."
     elif current_route() == "startup":
         "{i}Você conta que cada mudança no aplicativo leva um recado desses, a mensagem de commit. Se um total passa a aparecer de outro jeito, dá para achar quando mudou e qual era a intenção.{/i}"
     else:

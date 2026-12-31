@@ -76,7 +76,16 @@ testsuite music_player:
         assert eval rw_player_reward_available()
         run ShowMenu("inventory_screen")
         pause until screen "inventory_screen"
-        click id "inventory_receber_tocador"
+        assert not id "inventory_receber_tocador"
+        keysym "K_ESCAPE"
+        pause until not screen "inventory_screen"
+        # A Mochila não entrega mais: o ícone chegou com a oferta e o aplicativo entrega.
+        run Call("celular_abrir")
+        pause until screen "celular_inicio"
+        click id "celular_app_tocador"
+        pause until screen "app_tocador"
+        click id "tocador_pegar"
+        pause 0.2
         assert eval rw_player_owned
         assert not eval rw_player_reward_available()
 

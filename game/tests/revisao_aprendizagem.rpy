@@ -236,9 +236,9 @@ testsuite revisao_aprendizagem:
         if eval caso[0]:
             click id "choice_resolver"
         if eval caso[1]:
-            click "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento."
+            click "Como foi o último atendimento que ele atrapalhou?"
         else:
-            click "Pergunto quais funções elas gostariam de ter no sistema novo."
+            click "Que função ajudaria mais no atendimento?"
         if eval caso[1]:
             advance until "Ih, semana passada mesmo!"
             assert not screen "choice"

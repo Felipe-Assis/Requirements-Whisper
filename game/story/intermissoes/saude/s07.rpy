@@ -46,7 +46,7 @@ label im_saude_s7_ajudar_developer_test:
     else:
         show developer_test confident
         developer_test "Valeu! Eu já ia desmontar a configuração do robô inteira, achando que o problema era ele."
-    developer_test "Usuário não lê manual. Pelo visto, servidor também não."
+    developer_test "Eu vivo dizendo que o usuário não lê manual. E eu aqui, sem saber que o servidor reiniciava toda noite!"
     hide developer_test
     with dissolve
     return
@@ -105,7 +105,7 @@ label im_saude_s7_estudar_sala_reunioes:
     $ cam25_foco(0.5, 0.32, 1.18)
     "{i}No fim da hora, o rascunho cabe numa página. [NOME_DEVELOPER_MANAGEMENT] tira uma foto do quadro.{/i}"
     $ cam25_sai()
-    developer_management "E antes do deploy a gente ensaia a volta em homologação. Rollback que nunca foi testado é só esperança."
+    developer_management "Antes do deploy a gente ensaia o rollback em homologação. Eu quero ter certeza de que dá pra voltar pra versão anterior."
     hide developer_management
     hide developer_project
     with dissolve
@@ -138,7 +138,7 @@ label im_saude_s7_observar_ambulatorio:
     $ cam25_foco(0.5, 0.32, 1.18)
     doutora_1 "Obrigada. E obrigada por falar com jeito. Detesto quando me apontam um erro como se fosse crime."
     $ cam25_sai()
-    "{i}Você anota no notebook, sem nomes. A pergunta da manhã, exportar com ou sem identificação, agora tem rosto: uma médica cansada, no fim da tarde, apagando nomes à mão.{/i}"
+    "{i}Você anota no notebook, sem nomes. De manhã a pergunta era se dava para exportar com ou sem identificação. Agora você viu para quem isso faz falta: uma médica cansada, no fim da tarde, apagando nomes à mão.{/i}"
     hide doutora_1
     with dissolve
     return
@@ -160,11 +160,12 @@ label im_saude_s7_conversar_doutora_1:
             doutora_1 "Essa é a minha! Foram dois dias conferindo ficha de papel por causa de um número. Nunca mais."
         "O sistema foi feito ouvindo vocês, então ele segue a rotina do ambulatório.":
             doutora_1 "Bonito. Mas 'ouvimos vocês' não convence médica nenhuma. O que convence é economizar tempo."
-            doutora_1 "Me dá um exemplo, que a frase vem junto."
+            doutora_1 "Me dá um exemplo? Aí fica mais fácil explicar em uma frase."
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
     doutora_1 "Vou começar contando um caso, antes de abrir a tela. Aprendi com vocês na entrevista como isso rende."
     $ cam25_sai()
     doutora_1 "Depois eu mostro um botão. Um só."
+    call jogos_papo_michelle from _jogos_papo_michelle
     hide doutora_1
     with dissolve
     return

@@ -111,6 +111,7 @@ label pagina_joice_sombra:
     $ cam25_sai(1.6)
     joice "Pronto. Semana que vem tem mais desenho. Obrigada, viu?"
     $ favor_retornar("pagina_joice", "preparar")
+    $ rw_app_apresentar("pagina_joice", cel_rota(), cel_semana())
     return True
 
 

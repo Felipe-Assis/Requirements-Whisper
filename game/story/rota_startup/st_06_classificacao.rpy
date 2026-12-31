@@ -77,7 +77,7 @@ label st_06_classificacao:
             show st_qualidade neutral at st_lugar("perto")
             st_qualidade "Oxe, já veio com a medida! Com isso eu monto o teste amanhã mesmo."
 
-        "Funcional, porque fala da lista.":
+        "Funcional. O pedido é que o app abra a lista de gastos quando a pessoa quiser consultar.":
             $ st_decidir("st_d06_nao_funcional", False)
             show st_qualidade serious at st_lugar("perto")
             st_qualidade "Ter a lista é funcional. Agora, ela abrir rápido é uma qualidade, e qualidade a gente mede."
@@ -86,7 +86,7 @@ label st_06_classificacao:
                 "Coloco o post-it na coluna que permite testar do jeito certo." (ajuda=True, orientacao=_("A rapidez descreve uma qualidade da lista, não uma ação nova. O tempo, a frequência de atendimento e o aparelho/rede definidos tornam essa qualidade mensurável em condições reproduzíveis.")):
                     st_qualidade "Então é não funcional. E escreve o número junto: até 2 segundos em 95%% das vezes, num celular de entrada com 4G. Sem o número, como é que eu meço?"
 
-        "Não funcional, e \"rápido\" já é suficiente.":
+        "Não funcional. Se a lista abrir \"rápido\", já dá para saber se o app atendeu ao pedido.":
             $ st_decidir("st_d06_nao_funcional", False)
             show st_qualidade serious at st_lugar("perto")
             st_qualidade "Pro [NOME_ST_MOBILE] vai ser rápido, que o celular dele é top de linha. Pra [NOME_ST_ESTUDANTE], com aquele celular de 2019, não vai ser, não."
@@ -143,10 +143,10 @@ label st_06_classificacao:
     $ advance_minutes(150)
     play music music_office_focused fadein 1.0
     # Lorena puxa a cadeira: o mesmo dia, agora à mesa e de tarde.
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     with fade
 
-    "{i}Depois do almoço, a luz laranja entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.{/i}"
+    "{i}Depois do almoço, a luz entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.{/i}"
 
     show st_qualidade sentada at st_lugar("sentada")
     with dissolve
@@ -172,7 +172,7 @@ label st_06_classificacao:
             $ add_friendship_point("st_mentora", 1)
             show st_mentora neutral at st_lugar("longe")
             with dissolve
-            st_mentora "(da mesa ao lado) Pode e deve! Voltar no stakeholder pra confirmar faz parte do trabalho."
+            st_mentora "(da mesa ao lado) Pode e deve! Quando fica uma dúvida dessas, a gente volta a falar com o stakeholder. Manda pra ela!"
             "{i}A resposta chega em poucos minutos.{/i}"
             $ papo_responder("st_estudante", "st_s2_lista:eu", _("Oi, Bia! Ficou uma dúvida da entrevista: onde você procurou o botão de apagar?"))
             call mensagem_recebida_entrada("st_estudante") from _feedback_st_06_classificacao_162
@@ -197,7 +197,7 @@ label st_06_classificacao:
     hide st_qualidade
     with dissolve
     $ advance_minutes(115)
-    scene bg startup_coworking_parede_tarde
+    scene bg startup_coworking_parede
     $ quadro_cena_mostrar("st06", 4)
     show st_mentora neutral at st_lugar("meio")
     show st_qualidade positive at st_lugar("perto")

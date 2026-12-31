@@ -41,7 +41,7 @@ init python:
     # Mensagens fixas e offline de quem chegou a 10. Não citam fato nem foto:
     # o jogo não guarda o que cada pessoa viveu com você para ser citado.
     EPI_MENSAGENS_10 = (
-        _("Foi bom dividir estas oito semanas com você. Quando quiser conversar, este número continua aqui."),
+        _("Gostei muito de passar essas oito semanas com você. Pode continuar me chamando por aqui quando quiser conversar."),
         _("Me conta depois o que você resolveu fazer. Quero saber."),
         _("Sem pressa para responder. Só queria dizer que fez diferença ter você por perto."),
     )

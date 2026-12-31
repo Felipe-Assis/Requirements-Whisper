@@ -45,7 +45,7 @@ label im_saude_s2_ajudar_developer_coding:
     show developer_coding neutral
     developer_coding "Agora sim, dá pra conferir. Quem ler vai saber se chegou lá ou em que passo se perdeu."
     "{i}Você olha a seção pronta e lembra da entrevista de hoje. 'Um cadastro mais prático' também não dizia o que conferir.{/i}"
-    developer_coding "Requisito, README, mensagem de commit, é tudo a mesma coisa, né? Se não dá pra conferir, não tá pronto."
+    developer_coding "Sabe onde mais eu cobro isso? Em requisito e até em mensagem de commit. Se quem lê não consegue conferir, pra mim ainda não tá pronto."
     developer_coding "Valeu pela ajuda! Vou pedir pra próxima pessoa que chegar testar o seu README. Se ela travar, a culpa é sua."
     show developer_coding thinking
     $ cam25_sai()

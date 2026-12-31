@@ -25,7 +25,7 @@ label co_01_chegada:
     with dissolve
     co_mentora "Oi! É você que começa no estágio hoje, certo? Eu sou a [NOME_CO_MENTORA] Nogueira, analista de sistemas, e vou acompanhar você. Boas-vindas!"
     co_mentora "A gente fica no décimo segundo andar, na Coordenação de Sistemas Corporativos. É a parte da Diretoria de TI que cuida dos sistemas internos da empresa."
-    co_mentora "Vamos por partes: primeiro a equipe, depois o sistema."
+    co_mentora "Vamos por partes: eu apresento você ao pessoal e depois a gente abre o sistema para você conhecer."
     $ add_contact("co_mentora")
     $ add_friendship_point("co_mentora", 1)
     hide co_mentora

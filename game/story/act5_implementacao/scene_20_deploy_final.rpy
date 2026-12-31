@@ -75,7 +75,7 @@ label scene_20_deploy_final:
             hide developer_project
         "Ainda não, mas vou fazer agora.":
             show developer_project serious at sa_lugar(right_zoom)
-            developer_project "Isso não pode ficar pra depois. Backup salva projeto e salva emprego. E anota sempre o hash dele." id scene_20_deploy_final_4c7acfa0
+            developer_project "Faz agora. Se a atualização der errado, essa cópia pode salvar o projeto e até o nosso emprego. Anota sempre o hash do backup." id scene_20_deploy_final_4c7acfa0
             hide developer_project
             "{i}O backup leva quinze minutos. Só depois a checagem continua.{/i}"
         "Contar o que você viu na sala de servidores: ninguém nunca restaurou esse backup. Pedir um teste de restauração antes" (tipo="pista") if pista_tem("saude_p_backup"):
@@ -100,14 +100,14 @@ label scene_20_deploy_final:
     show developer_ai cafe positive at cafe_lugar
     developer_ai "E aí, quem quer café antes do grande momento? Prometo só falar de IA se for na pausa!" id scene_20_deploy_final_6743a943
     show developer_quality cafe positive at cafe_lugar
-    developer_quality "Café de deploy é tradição! E o checklist vem junto!" id scene_20_deploy_final_28a54cd7
+    developer_quality "Eu quero! A gente sempre toma um café antes do deploy. Só deixa eu pegar o checklist aqui!" id scene_20_deploy_final_28a54cd7
     show developer_test cafe enthusiastic at cafe_lugar
     developer_test "Só não derruba no notebook, hein! (risos)"
     hide developer_ai
     hide developer_quality
     hide developer_test
 
-    "{i}Entre goles e risadas, o time revisita aprendizados: boas práticas, comunicação, bugs superados, amizade e memes dos erros.{/i}"
+    "{i}No café, vocês lembram como resolveram alguns bugs, como aprenderam a se falar melhor e quais erros acabaram virando meme.{/i}" id scene_20_deploy_final_efa32944
 
     # Decisão de deploy
     $ telas_etapa = "decisao"
@@ -133,15 +133,15 @@ label scene_20_deploy_final:
 
     menu (tipo="trabalho"):
         "Qual estratégia de deploy você sugere para a equipe?"
-        "Servidor próprio, controle total sobre tudo.":
+        "Eu ficaria com o servidor próprio pra ter controle de tudo.":
             show developer_coding mesa positive
             developer_coding "Gosto. Bem configurado, é seguro. Só tem que manter tudo atualizado, com firewall e log ligados." id scene_20_deploy_final_4f598485
             hide developer_coding
-        "Nuvem, mais flexibilidade para crescer e menos dor de cabeça com hardware.":
+        "Eu iria pra nuvem. Dá pra crescer sem cuidar de tanto equipamento.":
             show developer_project positive at sa_lugar(right_zoom)
             developer_project "Boa escolha pra um sistema que vai crescer. Só fica de olho na conta no fim do mês. E escolhe região no Brasil, porque é dado de saúde." id scene_20_deploy_final_c137a167
             hide developer_project
-        "Docker, CI/CD e tudo automatizado, mirando o futuro!":
+        "Vamos automatizar os próximos deploys com Docker e CI/CD!":
             show developer_ai enthusiastic at sa_lugar(center_zoom)
             developer_ai "Amo! Acabou o 'funciona só na minha máquina'! E automatiza os secrets e os tokens também, hein." id scene_20_deploy_final_08e9efb6
             hide developer_ai
@@ -188,13 +188,13 @@ label scene_20_deploy_final:
         hide developer_quality
         with dissolve
     elif flag_risco == "ad_hoc":
-        show developer_requirements serious at sa_lugar(right_zoom)
+        show developer_management thinking at sa_lugar(right_zoom)
         with dissolve
-        developer_requirements "Gente, um de cada vez. O que a gente sabe?"
+        developer_management "Gente, um de cada vez. O que a gente já viu acontecer?"
         developer_test "Mil passa. Mil e um trava."
-        developer_requirements "E o que a gente ainda não sabe?"
+        developer_management "Certo, isso a gente sabe. E o que ainda falta descobrir?"
         developer_test "Por quê."
-        hide developer_requirements
+        hide developer_management
         with dissolve
     hide developer_test
 
@@ -254,7 +254,7 @@ label scene_20_deploy_final:
     if sa_cadastro_aberta and not sa_cadastro_pronto():
         developer_test "A entrega saiu, mas a pendência do cadastro foi junto no relatório. Amanhã a gente mostra as duas coisas, tá?"
     else:
-        developer_test "Hoje os bugs perderam! Que orgulho desse time!" id scene_20_deploy_final_4ac0fcac
+        developer_test "Passou até com mil e um! Que orgulho de trabalhar com vocês!" id scene_20_deploy_final_4ac0fcac
     developer_ai "Bora comemorar! A pizza hoje é por minha conta. Mas só depois de um último backup!" id scene_20_deploy_final_0e8bd818
     $ cam25_sai()
     hide developer_management

@@ -312,7 +312,7 @@ testsuite preparacao_visual_cgs:
             run Jump("rw_pv_chamar")
             advance until screen "choice"
             click id "choice_opcao_0"
-            advance until "Passei a semana inteira tirando excesso e olha eu aqui, vestida de sobra!"
+            advance until "Passei a semana inteira tirando o que sobrava"
             pause 0.3
             assert eval FAVORES_DIAG.joice == "joice passeio_neutral"
             screenshot rw_insp.cap("concurso_evento")

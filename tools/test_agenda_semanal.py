@@ -104,6 +104,15 @@ class AgendaTests(unittest.TestCase):
         self.ns['agenda_preparar_semana'](4)
         self.assertTrue(self.ns['agenda_reservar'](4, 'terca', 'grupo'))
 
+    def test_first_week_lasts_until_its_last_scene(self):
+        self.store.im_noites_inicio = {}
+        self.store.agenda_semana_atual = 1
+        self.store.im_semana_atual = 0
+        self.store.im_feitas = {self.ns["current_route"](): {1: {'concluida': True}}}
+        self.assertEqual(1, self.ns['agenda_semana_visivel']())
+        self.ns['agenda_preparar_semana'](2)
+        self.assertEqual(2, self.ns['agenda_semana_visivel']())
+
     def test_refusing_thursday_request_preserves_progress(self):
         self.ns['agenda_reservar'](2, 'quinta', 'aula')
         self.ns['agenda_confirmar'](2)

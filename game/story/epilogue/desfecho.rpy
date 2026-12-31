@@ -139,9 +139,9 @@ label finais_fim_de_tarde(vida):
         joice "Guardei o lado que tem sombra. Senta aqui e me conta tudo, sem resumir."
         menu (tipo="conversa"):
             "Contar tudo, sem resumir":
-                joice "Eu fui desenhando enquanto você falava. Saiu com cara de quem descansou. Demorou oito semanas."
+                joice "Eu fui desenhando enquanto você falava. Olha só a sua cara aqui... Parece até que você descansou! Fazia oito semanas que eu não te via assim."
             "Dizer que antes você quer só ficar ali":
-                joice "Pode. A gente começa pelo silêncio. O resto do mundo espera cinco minutos."
+                joice "Pode, claro. A gente fica uns cinco minutos sem falar nada, eu aguento! Depois você me conta, se quiser."
         joice "A folha do lado tá vazia. Escolhe o que vai nela, que eu desenho."
     else:
         "{i}[NOME_JOICE] já está no banco da praça. Trouxe o caderno, um lápis e dois cafés.{/i}"
@@ -160,9 +160,9 @@ label finais_fim_de_tarde(vida):
         "Pedir companhia para o rosto de três olhos" if ft_cg:
             joice "Já era hora, esse rosto vivia sozinho. O novo vai ter um olho só, aí a média fica certa."
     if vida == "joice_namoro":
-        joice "Semana que vem eu apresento um desenho. Depois a gente compara os medos? Eu conto o meu e você conta o seu."
+        joice "Semana que vem eu apresento um desenho, e já tô com medo. Depois a gente troca? Eu te conto o que me deu mais medo, e você me conta o seu."
     else:
-        joice "É difícil achar companhia de caderno. Não some só porque o estágio acabou, hein?"
+        joice "Não é fácil achar alguém que fique aqui comigo enquanto eu desenho. Não some só porque o estágio acabou, hein?"
     $ cg_retirar()
     hide joice
     return

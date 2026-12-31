@@ -33,42 +33,42 @@ label st_18_lancamento:
     $ cam25_sai(1.0)
     call pista_lembrar("st_p_loja") from _pl_st18_rollout
 
-    menu (tipo="trabalho", questao="st_d18_rollout"):
-        "Como liberar a 1.0?"
+    # De perto: quem pergunta é o Otávio, e ninguém fica atrás das opções.
+    $ cam25_corta()
+    hide st_mentora
+    hide st_mobile
+    show st_techlead neutral at st_de_perto
+    show screen leitura_papel(_("GranaGo 1.0"), _("Enviada às lojas. Falta a resposta.\nA exclusão nova tem liga e desliga.\nQuarta: começa o semestre."))
+    with corte_com_gente
+    menu (tipo="trabalho", questao="st_d18_rollout", coluna=LEITURA_OPCOES):
+        st_techlead "Quando a loja aprovar, a exclusão nova liga pra 10%% das pessoas. Que sinal você espera pra aumentar?"
 
-        "Com a 1.0 já enviada, esperar a aprovação das lojas. Ligar a exclusão nova por feature flag, aos poucos (10%%, 50%%, 100%%), e acompanhar falhas e tempo de abertura da lista." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
+        "Os cadastros do dia começarem a subir.":
+            $ st_decidir("st_d18_rollout", False)
+            show st_techlead serious at st_de_perto
+            st_techlead "Com calouro chegando, cadastro sobe de qualquer jeito. E ele não mostra se a lista ficou lenta no almoço."
+
+        "A terça inteira passar sem falhas.":
+            $ st_decidir("st_d18_rollout", False)
+            show st_techlead serious at st_de_perto
+            st_techlead "Terça ainda não tem calouro. Em 2009 também tava tudo calmo quando eu publiquei, numa sexta, às seis da tarde. Às sete, o sistema caiu."
+
+        "O almoço de quarta passar sem lentidão." (ajuda=True, orientacao=_("O almoço de quarta é o primeiro pico com os calouros. Aumentar só depois dele, olhando falhas e tempo da lista, deixa a equipe parar antes que mais gente receba o problema.")):
             $ st_decidir("st_d18_rollout", True)
-            show st_techlead neutral at st_lugar("canto")
-            st_techlead "Isso. Se der problema com 10%%, pega pouca gente. A gente desliga a novidade e respira."
-            st_mobile "E com a flag eu desligo a exclusão nova sem mandar outra versão pra loja. Fechou."
-
-        "Liberar para 100%% hoje à noite, de uma vez, para os números subirem antes do demo day.":
-            $ st_decidir("st_d18_rollout", False)
-            show st_techlead serious at st_lugar("canto")
-            st_techlead "Em 2009, eu publiquei tudo de uma vez numa sexta, às seis da tarde. Às sete, o sistema caiu."
-            st_techlead "Se der problema de madrugada, quem atende? Hoje não tem plantão. Quem atualizar fica com o bug até a loja aprovar a correção, e as aulas começam na quarta."
-
-        "Esperar o demo day passar para lançar com calma.":
-            $ st_decidir("st_d18_rollout", False)
-            show st_mentora serious at st_lugar("frente")
-            st_mentora "Mas o semestre começa na quarta! É quando o estudante decide como vai controlar o dinheiro."
-            st_mentora "Se a gente deixa pra depois, perde a janela. E o Vinícius sobe no palco sem nada novo na mão."
 
     if not st_d18_rollout:
-        show st_mobile thinking at st_lugar("passagem")
-        st_mobile "Pensa no celular de mil pessoas, não dá pra dar F5. O que você quer é ver o problema cedo e conseguir desligar rápido."
-        st_mentora "E sem perder a quarta-feira."
-
-        menu (tipo="trabalho", questao="st_d18_rollout"):
-            "O que você ajusta no lançamento?"
-
-            "Libero em etapas, com a novidade desligável e o painel aberto." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
-                show st_mentora neutral at st_lugar("frente")
-                st_mentora "Isso. Dez por cento hoje, metade amanhã, e todo mundo na quarta cedo, se o painel deixar."
-
+        call st_caso_rollout from _st_caso_rollout
+        hide st_mobile
+    show st_techlead neutral at st_de_perto
+    st_techlead "Isso. Se der problema com 10%%, pega pouca gente. A gente desliga a novidade e respira."
+    hide screen leitura_papel
+    show st_techlead neutral at st_lugar("canto")
     show st_mobile neutral at st_lugar("passagem")
+    show st_mentora neutral at st_lugar("frente")
+    with corte_com_gente
+    st_mobile "E com a flag eu desligo a exclusão nova sem mandar outra versão pra loja. Fechou."
     st_mobile "Só um detalhe de loja: no Google eu escolho a porcentagem, mas na Apple a liberação em fases segue um calendário de sete dias."
-    st_mobile "Então quem manda no ritmo é a flag. A exclusão nova liga pra 10%%, depois 50%%, depois todo mundo, sem mandar versão nova."
+    st_mobile "Então quem manda no ritmo é a flag. A exclusão nova liga pra 10%% e fica assim até passar o almoço de quarta. Se tiver tudo certo, a gente aumenta, sem mandar versão nova."
 
     $ advance_minutes(120)
     "{i}Às 11h, chega o primeiro e-mail: a loja da Apple aprovou a 1.0.{/i}"
@@ -84,6 +84,8 @@ label st_18_lancamento:
     show st_techlead neutral at st_lugar("ponta")
     show st_qualidade sentada at st_lugar("sentada")
     show st_mobile sentado at st_lugar("lado")
+    if st_brinde:
+        show st_papel_brinde at st_papel_lugar zorder 41
     with corte_de_plano
 
     $ cam25_foco(0.52, 0.36, 1.10, t=2.4)
@@ -100,7 +102,7 @@ label st_18_lancamento:
     $ st_liberar_granago()
 
     $ cam25_sai(1.4)
-    "{i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. À tarde, a exclusão nova chega à metade de quem usa a 1.0. Quarta, às 8h, chega ao resto.{/i}"
+    "{i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. A exclusão nova continua com uma pessoa em cada dez, e ninguém mexe nisso antes do almoço de quarta.{/i}"
 
     hide st_mentora
     hide st_mobile
@@ -112,7 +114,7 @@ label st_18_lancamento:
     $ localidades_conteudo_limpar()
     $ set_time(12, 0)
     $ show_clock = True
-    scene bg startup_coworking_tarde
+    scene bg startup_coworking_manha
     with fade
 
     "{i}Quarta-feira, meio-dia. Primeiro dia do semestre.{/i}"
@@ -123,10 +125,12 @@ label st_18_lancamento:
     "{i}No painel, a linha de cadastros faz uma curva para cima perto do almoço. Em uma hora, chegam oito vezes mais cadastros do que num dia comum.{/i}"
     hide tela_painel
     with dissolve
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     $ localidades_conteudo_mostrar("coworking", "metricas")
     show st_qualidade sentada at st_lugar("sentada")
     show st_techlead thinking at st_lugar("ponta")
+    if st_brinde:
+        show st_papel_brinde at st_papel_lugar zorder 41
     with corte_de_plano
 
     $ cam25_foco(0.74, 0.34, 1.10, t=2.2)
@@ -156,8 +160,15 @@ label st_18_lancamento:
     with dissolve
     $ cam25_sai(1.0)
 
+    # O botão novo está com uma pessoa em cada dez, e uma delas é a Bia.
+    call st_plantao_quarta from _st18_plantao_quarta
+
     # Tempo livre da semana 8, depois do pico (quarta, 13h30-17h).
     call im_intermissao(8) from _im_startup_s8
+
+    $ localidades_conteudo_limpar()
+    call st_letra_escreve from _st18_letra_escreve
+    call st_plantao_noite from _st18_plantao_noite
 
     $ set_available("all")
     $ localidades_conteudo_limpar()
@@ -166,16 +177,13 @@ label st_18_lancamento:
     with (fade if im_animacoes_ligadas() else None)
     "{i}Quarta à noite. Em casa, você deixa a roupa de amanhã em cima da cadeira.{/i}"
     call recado_chegando("st_s8_lorena") from _recado_st_s8
+    call st_plantao_quinta from _st18_plantao_quinta
 
     # Quinta: todos estão juntos no demo day.
     $ set_available()
     $ localidades_conteudo_limpar()
     $ set_time(14, 20)
-    scene bg transito_tarde
-    with (fade if im_animacoes_ligadas() else None)
-
-    "{i}Quinta-feira, 14h20. A equipe vai de ônibus até a Aceleradora Maré. Davi segura o celular da demo com as duas mãos, como quem carrega um bolo.{/i}"
-    "{i}Na altura do túnel, todo mundo fica quieto. O sinal some e volta. Lorena lança um café de R$ 5 de propósito. Aparece uma vez só.{/i}"
+    call st_tunel_volta from _st18_tunel_volta
 
     $ localidades_conteudo_limpar()
     $ set_time(15, 0)
@@ -318,7 +326,13 @@ label st_18_lancamento:
 
     $ cg_mostrar("u5")
     st_estudante "Uns dois meses atrás, eu tava no ônibus e fui lançar o almoço, R$ 20. A internet caiu, eu toquei de novo, e o almoço apareceu duas vezes. Achei que tinha perdido dinheiro! Desinstalei e fiquei três dias sem usar."
-    st_estudante "Semana passada eu lancei o bandejão, R$ 4,50, dentro do túnel, e apareceu uma vez só. E, quando eu lancei errado, consegui apagar!"
+    st_estudante "Semana passada eu lancei o bandejão, R$ 4,50, dentro do túnel, e apareceu uma vez só."
+    if st_plantao and st_plantao["decisao"] == "desligar":
+        st_estudante "Ontem eu fui apagar um gasto e levei um susto. Liguei pra eles, e tiraram o botão do ar no mesmo dia. Eu prefiro assim!"
+    elif st_plantao and st_plantao["decisao"] == "esperar":
+        st_estudante "O botão de apagar ainda não tá bom. Eu liguei ontem, e eles sabem. Por enquanto, eu anoto no papel."
+    else:
+        st_estudante "Ontem eu fui apagar um gasto e levei um susto. Liguei pra eles, e à noite já tava arrumado!"
     st_estudante "Eu só quero saber, tipo assim, quanto sobra até a bolsa cair. E agora eu sei."
     show st_ceo neutral at st_lugar("longe")
     show st_estudante neutral at st_lugar("lado")
@@ -336,7 +350,7 @@ label st_18_lancamento:
         if projeto_avaliar("startup")["status"] == "consistente":
             st_estudante "Na amostra, vocês mostraram uma coisa que eu queria ver: se eu cancelo, fica tudo no lugar. Até o transporte de vinte reais continua lá."
         else:
-            st_estudante "A Lorena me disse que a bancada de vocês ainda tem uma conferência pendente. Obrigada por separar isso do que a gente já usa no app."
+            st_estudante "A Lorena me contou que, lá na bancada de vocês, ainda falta conferir uma coisa. Obrigada por deixar claro que isso é separado do app que eu uso todo dia."
     if mentoria_conq_startup:
         st_estudante "E agora eu, a Joana e a Rayane testamos cada versão antes de chegar em vocês. A gente até tem nome: Clube das Testers!"
 
@@ -372,7 +386,7 @@ label st_18_lancamento:
     if _st_status == "consistente":
         st_mentora "A gente testou cancelar, confirmar e desfazer na versão que mostrou hoje. Passaram os três!"
     elif _st_status == "revisao":
-        st_mentora "A demonstração tem uma falha crítica. Primeiro a gente corrige a operação que perde ou altera um lançamento, depois repete os casos."
+        st_mentora "A gente achou uma falha crítica na demo. Tem uma hora em que o app perde um lançamento ou muda o que tava lá. Vamos corrigir isso primeiro e aí a gente testa tudo de novo."
     elif _st_status == "pendente":
         st_mentora "Ainda tem caso que a gente precisa conferir. A próxima rodada começa por aí."
     else:
@@ -387,7 +401,7 @@ label st_18_lancamento:
     elif _st_reserva["estado"] == "pendente":
         st_mentora "A agenda da sala ficou pendente. O ensaio rodou, mas a versão corrigida ainda não passou nas duas situações, então eu não conto como testada."
     if _st_reserva["estado"] != "nao_feito" or universidade_estado_tema("criterio", "startup") != "nova":
-        st_mentora "Uma coisa é o que você estudou na aula, outra é o que você provou nos ensaios, e outra é o que foi pro ar. No relatório, só vale o que foi ensaiado."
+        st_mentora "No relatório eu vou pôr só o que a gente conseguiu mostrar nos ensaios, tá? Pode ter coisa que você estudou na aula ou que até já saiu no app e que a gente não chegou a testar aqui."
     $ _st_despedida = projeto_epilogo_texto("startup")
     "[_st_despedida]"
     hide st_mentora
@@ -443,6 +457,7 @@ label st_18_lancamento:
         with dissolve
 
     call st_18_foto from _jc_st_18_foto
+    call st_bastao_papel from _st18_bastao_papel
     stop music fadeout 1.0
     play music music_home_reflecting fadein 1.5
     $ set_time(22, 0)
@@ -453,9 +468,13 @@ label st_18_lancamento:
     $ set_available("all")
 
     "{i}Em casa, você abre o app e olha a lista do mês. Cada gasto aparece uma vez.{/i}"
+    if st_letra and st_letra["lida"] and st_letra_resultado()[2] and st_granago_percentual == 100:
+        $ renpy.dynamic("_st_ajuda")
+        $ _st_ajuda = st_letra_frase(st_letra["lida"])
+        "{i}Você toca em Ajuda. A frase que a Bia leu no ponto de ônibus está lá, igual: “[_st_ajuda]”{/i}"
     $ cam25_foco(0.60, 0.46, 1.10, t=6.0)
     "{i}Sete semanas atrás, um lanche de R$ 7 apareceu duas vezes depois do túnel. Hoje você ouviu a Bia contar no palco que já consegue conferir o total.{/i}"
-    "{i}Você pensa no caminho: a queixa virou requisito, o requisito virou teste, o teste virou uma versão nas lojas. Ninguém pulou etapa. Só fez cada uma menor.{/i}"
+    "{i}Você lembra da primeira reclamação que ouviu. Desde então, a equipe escreveu o requisito, montou o teste e publicou a versão nas lojas. Vocês passaram por todas as etapas, um pouco de cada vez.{/i}"
     $ cam25_sai(1.4)
     "{i}O celular não para de vibrar no grupo da equipe. Talvez valha responder alguém.{/i}"
 
@@ -506,3 +525,37 @@ label st_18_foto:
     hide st_ceo
     with dissolve
     return
+
+
+# Quem pergunta, em primeiro plano, à direita do papel e das opções.
+define st_de_perto = planos_pessoa(1440, 1501, 0.90)
+
+label st_caso_rollout:
+    $ leitura_enganos = []
+    hide st_techlead
+    show st_mobile thinking at st_de_perto
+    with dissolve
+
+label st_caso_rollout.pergunta:
+    menu (tipo="trabalho", questao="st_d18_rollout", coluna=LEITURA_OPCOES):
+        st_mobile "Faz de conta que já é quarta, meio-dia. Tá ligada pra 10%%, e a lista dessa gente ficou lenta. O que você faz primeiro?"
+        "Desligo a exclusão nova até achar a causa." (ajuda=True, orientacao=_("Desligar a novidade é o que dá para fazer na hora, sem esperar a loja. Com a lista de volta, a equipe procura a causa.")):
+            $ leitura_certo()
+        "Mantenho os 10%% até a próxima medição.":
+            if leitura_errar("esperar"):
+                jump st_caso_rollout.outra_vez
+            st_mobile "Até lá é gente parada na fila, com a bandeja na mão, esperando a lista abrir."
+            jump st_caso_rollout.pergunta
+        "Mando uma correção e espero a loja aprovar.":
+            if leitura_errar("loja"):
+                jump st_caso_rollout.outra_vez
+            st_mobile "A loja pode levar dias, mano. E não dá pra dar F5 no celular de ninguém."
+            jump st_caso_rollout.pergunta
+    return
+
+label st_caso_rollout.outra_vez:
+    if leitura_dica():
+        st_mobile "Olha o papel. Tem uma coisa que a gente consegue fazer sem depender da loja."
+    else:
+        call leitura_lembrar from _st_lembrar_rollout
+    jump st_caso_rollout.pergunta

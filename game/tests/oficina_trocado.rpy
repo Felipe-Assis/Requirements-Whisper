@@ -115,6 +115,14 @@ testsuite oficina_trocado:
         run Jump("st_16_codificacao")
         advance until screen "choice"
         click "Escrevo primeiro os testes"
+        advance until screen "teste_animado_tela"
+        click id "ta_palpite_2"
+        click id "ta_movimento"
+        click id "ta_pular"
+        click id "ta_fazer"
+        click id "ta_decisao_0"
+        click id "ta_seguir"
+        assert eval st_candidata_original == "B"
         if eval percurso in ("preparada", "falha", "sucesso"):
             advance until "Reler a pergunta da aula"
             click "Reler a pergunta da aula"

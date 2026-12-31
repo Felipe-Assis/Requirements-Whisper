@@ -16,7 +16,7 @@ label im_saude_mentoria_1:
     with dissolve
     doutora_2 "Veio mesmo! Achei que o pessoal da computação tinha alergia a ambulatório. (risos)"
     doutora_2 "O combinado é esse: você fica no canto, não anota o nome de ninguém e, se o paciente não quiser você na sala, sai sem drama, tá?"
-    doutora_2 "Na entrevista eu te contei como devia ser. Aqui você vai ver como é."
+    doutora_2 "Lembra do que eu te contei na entrevista? Vem ver se na hora de atender dá pra fazer tudo daquele jeito."
     "{i}O paciente é novo no programa: um homem de uns quarenta anos, com um maço amassado no bolso da camisa. Ele olha para você, dá de ombros e diz que pode ficar.{/i}"
     "{i}A triagem é no papel. Primeiro, o teste de Fagerström: quanto tempo depois de acordar vem o primeiro cigarro, se ele fuma mesmo doente, quantos por dia.{/i}"
     doutora_2 "Cinco minutos depois de acordar? Então é antes até do café."
@@ -34,7 +34,7 @@ label im_saude_mentoria_1:
     "{i}Você anota no notebook, sem nome: '2 perguntas da HAD em branco. Marcar como incompleta. Escore baixo é outra coisa'.{/i}"
     doutora_2 "Isso. Anota o que aconteceu e deixa o nome de fora. Ele confiou em deixar você na sala."
     $ cam25_foco(0.5, 0.32, 1.18)
-    "{i}E percebe uma coisa que a entrevista não contou: o usuário pula, hesita, contorna. Ninguém descreve isso quando fala do próprio trabalho, porque nem nota que faz.{/i}"
+    "{i}Na entrevista, a médica não falou dessas pequenas pausas, nem de como segue a consulta quando alguém pula uma pergunta. Talvez já faça isso tantas vezes que nem se dê conta.{/i}"
     $ cam25_sai()
     doutora_2 "Você volta outro dia? Tem muita coisa que eu nunca ia lembrar de te contar numa sala de reunião."
     hide doutora_2
@@ -68,7 +68,7 @@ label im_saude_mentoria_2:
     "{i}Ela pergunta sobre a vontade de parar hoje, não sobre a culpa. Anota o estágio de motivação numa ficha nova e compara com as outras três, folheando para frente e para trás.{/i}"
     show expression npc_sprite("saude_npc_ivo", "neutral") as saude_npc_ivo
     saude_npc_ivo "Da outra vez a senhora disse que eu tava quase lá."
-    doutora_2 "E o senhor tava mesmo. Quem já chegou a três por dia conhece o caminho."
+    doutora_2 "E o senhor tava, Seu Ivo. Chegou a fumar só três por dia, lembra? O senhor já conseguiu fazer isso uma vez."
     call convivencia_trocar_contato("saude_npc_ivo")
     hide saude_npc_ivo
     "{i}Seu Ivo sai com o retorno marcado para dali a duas semanas e uma piada sobre o time dele.{/i}"
@@ -133,7 +133,7 @@ label im_saude_mentoria_3:
     doutora_2 "Ninguém aqui tá querendo burlar nada, viu? Emprestar a senha foi o jeito que a gente achou de conseguir trabalhar."
     doutora_2 "Eu pedi três vezes pra abrirem a agenda no perfil da recepção. Três! Nunca veio."
     "{i}Você pensa no que isso quer dizer. Tudo o que a recepção faz fica registrado como se fosse a médica. E, com a senha da médica, o balcão abre o histórico inteiro.{/i}"
-    "{i}Você anota, sem culpa e sem nome: um contorno é sinal de requisito mal atendido. A recepção precisava da agenda; como não tinha, ganhou acesso a tudo.{/i}"
+    "{i}Você anota o que levou ao empréstimo da senha, sem citar nomes nem culpar ninguém. O perfil da recepção não abria a agenda, e por isso passaram a usar o da médica, que abre o histórico inteiro. Falta um requisito aí.{/i}"
     doutora_2 "Você vai contar pro pessoal de segurança, né?"
     "{i}Você diz que sim, e que a ideia é dar à recepção o que ela precisa, para ninguém mais depender de senha emprestada.{/i}"
     $ cam25_sai()
@@ -175,9 +175,9 @@ label im_saude_mentoria_4:
     doutora_2 "Eu ia chutar dois. Juro pra você, dois!"
     "{i}Você mostra também o minuto nove: o campo obrigatório que não tinha nada a ver com a conversa. Ela ri, sem humor.{/i}"
     doutora_2 "Esse campo é da época de outro programa, ninguém usa mais. Só que, se ficar em branco, o sistema não deixa salvar."
-    doutora_2 "Digitando, eu paro de perguntar. E se eu paro de perguntar, ele para de contar."
-    doutora_2 "Enquanto eu olho pra tela, eu não tô olhando pra ele. E é olhando que eu percebo quando alguém tá pra desistir."
-    "{i}Você percebe o que tem nas mãos: não uma opinião sobre o sistema, mas um número. 'O cadastro é lento' qualquer um diz. 'Seis de quinze minutos na tela' dá para medir de novo depois.{/i}"
+    doutora_2 "Reparou que eu quase não pergunto nada quando tô digitando? Aí ele vai ficando quieto também."
+    doutora_2 "Se eu fico de costas pra ele olhando a tela, posso nem perceber que ele tá pensando em desistir. Às vezes eu vejo isso na cara da pessoa."
+    "{i}Você anota quanto tempo a médica passou na tela. Até aqui, só dava para dizer que o cadastro parecia lento. Agora dá para medir de novo depois e comparar com os seis minutos de uma consulta de quinze.{/i}"
     "{i}Você lembra dos três minutos para registrar um retorno sem mudanças. Falta cronometrar só essa parte.{/i}"
     doutora_2 "Faz isso de novo quando o sistema novo estiver no ar? Eu quero ver esse seis virar três!"
     $ cam25_foco(0.5, 0.32, 1.18)
@@ -234,7 +234,7 @@ label im_saude_mentoria_5:
     with dissolve
     doutora_2 "São duas coisas, então: a letra maior e o botão Próximo sempre ali embaixo, parado, sem precisar rolar."
     doutora_2 "Eu nunca ia descobrir isso, porque eu já sei usar o tablet. Ela não sabe, e é pra ela que a gente fez!"
-    "{i}Você anota as duas sugestões para o [NOME_DEVELOPER_TEST], com o tempo que ela levou para achar o botão. Tarefa clara, pensar em voz alta, não ajudar, anotar onde trava. Simples de dizer; difícil de não ajudar.{/i}"
+    "{i}Você anota as duas sugestões para o [NOME_DEVELOPER_TEST] e quanto tempo ela levou para achar o botão. Ela entendeu a tarefa e pensou em voz alta. Você anotou onde ela travou e por pouco não apontou o Próximo.{/i}"
     show doutora_2 positive at clinica_enquadramento(right_zoom)
     doutora_2 "Cinco encontros, hein? Teve triagem, retorno, recepção, cronômetro e agora a Dona Célia."
     doutora_2 "E hoje foi você que me mostrou uma coisa que eu não tinha visto."
