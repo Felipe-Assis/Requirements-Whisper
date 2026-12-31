@@ -1,6 +1,9 @@
 label evo_parada_sete:
     $ chosen_job = "corporativo"
     $ rede_convite = False
+    # A cozinha do sábado e as ligações têm suíte própria (evo_ligacoes).
+    $ momentos_vistos = ["outra_vaga"]
+    $ ligacoes = {lid: "atendida" for lid in LIGACOES}
     $ escritas["co_reabrir"] = {"status": "pendente", "req": "Reabrir o chamado"}
     call im_ponto_parada(7) from _evo_parada_sete
     return
