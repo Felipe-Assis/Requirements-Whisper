@@ -68,14 +68,37 @@ testsuite evo_sabado:
 
     # A semana comporta três conversas. Sem lugar, a foto não chega e o domingo conta do mesmo jeito.
     testcase semana_cheia_sem_foto:
+        $ im_semana_atual = 4
         python hide:
             for cid in ("joice", "st_estudante", "st_ceo"):
                 conversa_entregar(cid, "chega:rw_cheia", cid, "Oi")
         run Jump("rw_sabado_entrada")
         advance until screen "st_sabado_escolher"
         click id "st_sabado_casa"
-        advance until "Você é do quarto do lado do Rafa"
+        advance until screen "choice"
         assert eval not conversa_mensagens("npc_roommate")
+        click "Deixar a troca de contato para outra ocasião"
+        advance until screen "choice"
+        click "Que bom! Me conta como foi."
+
+    # Joice e Bia já escreveram: o recado comum espera, a foto chega. Só com Bia, ela chega e sobra um lugar.
+    testcase lugar_guardado_para_a_foto:
+        parameter joice_escreveu = [True, False]
+        $ rw_msg.preparar("startup", 4)
+        $ im_semana_atual = 4
+        $ conversa_entregar("st_estudante", "chega:rw_quarta", "st_estudante", "Oi")
+        if eval joice_escreveu:
+            $ conversa_entregar("joice", "chega:rw_quarta", "joice", "Oi")
+        assert eval recados_reservas() == {"sabado": "npc_roommate"}
+        if eval joice_escreveu:
+            assert eval recado_proximo() is None and not recados_cabe() and recados_cabe("sabado", de="npc_roommate")
+        run Jump("rw_sabado_entrada")
+        advance until screen "st_sabado_escolher"
+        click id "st_sabado_casa"
+        advance until screen "choice"
+        assert eval ("npc_roommate", "chega:st_sabado") in recados_da_semana() and recados_reservas() == {}
+        assert eval len(recados_da_semana()) == (3 if joice_escreveu else 2) and recados_cabe() != joice_escreveu
+        assert eval (recado_proximo() is None) == joice_escreveu
 
     # Quem vai vive a cena inteira do favor; só o outro lado volta para contar.
     testcase no_aterro_o_guto_conta:

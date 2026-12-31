@@ -1,5 +1,5 @@
 # As cenas opcionais da Startup: toda uma tem ao menos uma escolha, e cada opção leva a uma reação e volta.
-init 1000 python:
+init 999 python:
     def rw_livre_labels():
         nomes = [n for n in renpy.get_all_labels() if n.startswith("im_startup_") and "." not in n]
         fora = ("im_startup_abertura", "im_startup_s5_fatura", "im_startup_s7_conselho")

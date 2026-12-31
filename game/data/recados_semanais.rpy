@@ -159,6 +159,10 @@ init 7 python:
         semana, saida = chat_semana_contexto(), {}
         if semana == 1 and momento_falta("mangas") and joice_conhece():
             saida["blusa"] = "joice"
+        # A foto do sábado. Quem já escolheu não guarda mais o lugar: ela chega na mesma noite.
+        elif semana == 4:
+            if current_route() == "startup" and st_sabado_pode():
+                saida["sabado"] = "npc_roommate"
         # A semana 5 é a última em que a fórmula de Rafa pode chegar.
         elif semana == 5:
             if momento_falta("formula"):
