@@ -243,3 +243,27 @@ translate english co_16_codificacao_d1a7bae5:
 
     # "Fim da Semana 6\n\nUm chamado com três espaços na descrição já é recusado. Falta ver o que acontece quando alguém entra com o perfil errado."
     "End of Week 6\n\nA ticket with three spaces in the description already gets refused. We still have to see what happens when someone comes in with the wrong profile."
+
+# game/story/rota_corporativo/co_16_codificacao.rpy:122
+translate english co_16_codificacao_482b5ec3:
+
+    # co_legado "Antes de mandar, testa com três espaços. Essa eu quero ver."
+    co_legado "Before you send it, test it with three spaces. That one I want to see."
+
+# game/story/rota_corporativo/co_16_codificacao.rpy:126
+translate english co_16_codificacao_e294d62b:
+
+    # co_legado "Agora falta provar na bancada, com calma."
+    co_legado "Now it still has to be proved on the workbench, calmly."
+
+# game/story/rota_corporativo/co_16_codificacao.rpy:217
+translate english co_16_codificacao_a52a2a61:
+
+    # co_legado "O segundo: descrição só com espaços. A gente viu de manhã, e o pull request não tem teste para isso."
+    co_legado "The second: a description with only spaces. We saw it this morning, and the pull request doesn't have a test for it."
+
+# game/story/rota_corporativo/co_16_codificacao.rpy:218
+translate english co_16_codificacao_a46d87f3:
+
+    # co_legado "Em 2011 um atendente descobriu que o SGC aceitava, e virou moda na central. Põe um teste, senão a moda volta."
+    co_legado "In 2011 an agent found out SGC accepted it, and it became a trend at the service desk. Add a test, or the trend comes back."

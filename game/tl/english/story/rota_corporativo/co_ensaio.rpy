@@ -166,6 +166,12 @@ translate english co_retrospectiva_fila_fim_fila_4918404f:
     # co_supervisora "Você já tinha comparado os erros na aula. Nessa amostra dá pra ver quem ia ficar esperando."
     co_supervisora "You'd already compared the errors in class. In this sample you can see who'd be left waiting."
 
+# game/story/rota_corporativo/co_ensaio.rpy:348
+translate english co_janela_reversao_7ccab383:
+
+    # "{i}A restauração levou seis minutos. Como a rotina estava parada, nenhum fechamento automático sumiu.{/i}"
+    "{i}The restore took six minutes. Since the routine was stopped, no automatic closing was lost.{/i}"
+
 translate english strings:
 
     # game/story/rota_corporativo/co_ensaio.rpy:406

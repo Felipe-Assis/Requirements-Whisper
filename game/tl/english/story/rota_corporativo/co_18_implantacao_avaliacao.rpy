@@ -346,8 +346,138 @@ translate english co_18_foto_3423ec39:
     # co_mentora "Deixa que eu escolho uma e mando no grupo. Sem ata."
     co_mentora "Let me choose one and I'll send it to the group. No minutes."
 
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:276
+translate english co_18_implantacao_avaliacao_d5a4a43a:
+
+    # co_supervisora "E pra quem tá na fila da central, como é que isso chega? Mostra os dois lados."
+    co_supervisora "And for the people in the service desk's queue, how does this get to them? Show both sides."
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:399
+translate english jogos_fim_tia_neide_afe6bfe0:
+
+    # "{i}[NOME_CO_LEGADO] relê o registro dos backups e para numa noite de semanas atrás.{/i}"
+    "{i}[NOME_CO_LEGADO] rereads the backup log and stops at a night from weeks ago.{/i}"
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:400
+translate english jogos_fim_tia_neide_99188e6a:
+
+    # co_legado "Ué. Você estava aqui às onze e doze da noite?"
+    co_legado "Huh. You were here at eleven twelve at night?"
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:401
+translate english jogos_fim_tia_neide_5f52b0dd:
+
+    # co_qualidade "Estava. Fui conferir a cópia. Por quê?"
+    co_qualidade "I was. I went to check the copy. Why?"
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:402
+translate english jogos_fim_tia_neide_06bcca2f:
+
+    # "{i}Ele não responde. Tira o celular do bolso e vira a tela para você.{/i}"
+    "{i}He doesn't answer. He takes his phone out of his pocket and turns the screen toward you.{/i}"
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:403
+translate english jogos_fim_tia_neide_9d7aea7f:
+
+    # "{i}É um jogo de espantar pombo. Na tabela aparece TIA NEIDE, o apelido do servidor velho.{/i}"
+    "{i}It's a game about shooing pigeons. On the leaderboard there's TIA NEIDE, the old server's nickname.{/i}"
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:404
+translate english jogos_fim_tia_neide_af7aef2f:
+
+    # "{i}O recorde dela é daquela mesma noite, às 23h10.{/i}"
+    "{i}Her record is from that very night, at 11:10 pm.{/i}"
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:406
+translate english jogos_fim_tia_neide_8d77e83c:
+
+    # co_legado "Olha a hora aqui!" nointeract
+    co_legado "Look at the time here!" nointeract
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:408
+translate english jogos_fim_tia_neide_e8f68e4e:
+
+    # co_legado "Pois é. [NOME_CO_QUALIDADE]?"
+    co_legado "Exactly. [NOME_CO_QUALIDADE]?"
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:410
+translate english jogos_fim_tia_neide_f50867d7:
+
+    # co_qualidade "Pode."
+    co_qualidade "It could."
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:413
+translate english jogos_fim_tia_neide_d34e42cb:
+
+    # co_legado "Ah, você já sabia!"
+    co_legado "Ah, you already knew!"
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:415
+translate english jogos_fim_tia_neide_c7979d67:
+
+    # co_legado "Estava! E ainda vieram me dar parabéns."
+    co_legado "I was! And people still came to congratulate me."
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:418
+translate english jogos_fim_tia_neide_d3bac109:
+
+    # co_qualidade "Tá. Sou eu. Eu jogo lá embaixo enquanto espero a cópia."
+    co_qualidade "Okay. It's me. I play down there while I wait for the copy."
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:419
+translate english jogos_fim_tia_neide_30a4f299:
+
+    # co_legado "Você bate o recorde e vai registrar o backup?!"
+    co_legado "You break the record and go log the backup?!"
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:420
+translate english jogos_fim_tia_neide_c397f189:
+
+    # co_qualidade "A cópia tinha terminado. Eu ia deixar sem registro? Mas eu troco esse nome hoje."
+    co_qualidade "The copy had finished. Was I going to leave it unlogged? But I'm changing that name today."
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:421
+translate english jogos_fim_tia_neide_12262ebc:
+
+    # co_legado "Não troca, não. Deixa a Tia Neide aí."
+    co_legado "No, you're not. Leave Tia Neide there."
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:423
+translate english jogos_fim_tia_neide_b8962cdb:
+
+    # co_legado "A dona Neide ia pedir uma foto disso."
+    co_legado "Dona Neide would ask for a photo of this."
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:424
+translate english jogos_fim_tia_neide_a02d61f7:
+
+    # co_legado "Depois de março eu quero abrir o jogo e ver esse nome lá em cima. E me ensina, vai! Eu nunca cheguei a seiscentos."
+    co_legado "After March I want to open the game and see that name up there. And teach me, come on! I've never made it to six hundred."
+
+# game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:426
+translate english jogos_fim_tia_neide_2363ff06:
+
+    # co_qualidade "Agora? São quatro da manhã!"
+    co_qualidade "Now? It's four in the morning!"
+
 translate english strings:
 
     # game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:122
     old "Seguir assim. Quase ninguém consulta chamado antigo."
     new "Keep going like this. Hardly anyone looks up old tickets."
+
+    # game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:407
+    old "São dois minutos de diferença."
+    new "That's two minutes apart."
+
+    # game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:409
+    old "Pode ser coincidência."
+    new "It could be a coincidence."
+
+    # game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:412
+    old "Eu não vi nada."
+    new "I didn't see anything."
+
+    # game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:414
+    old "Nessa hora você já estava dormindo."
+    new "You were already asleep by then."

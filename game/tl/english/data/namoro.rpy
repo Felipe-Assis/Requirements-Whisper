@@ -347,3 +347,7 @@
     # game/data/namoro.rpy:64
     old "marrom"
     new "brown"
+
+    # game/data/namoro.rpy:12
+    old "Sábado à tarde"
+    new "Saturday afternoon"

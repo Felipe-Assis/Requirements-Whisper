@@ -19,3 +19,11 @@
     # game/logic/oficina_teste_animado.rpy:293
     old "Resolver"
     new "Resolve"
+
+    # game/logic/oficina_teste_animado.rpy:293
+    old "Só na tela"
+    new "Screen only"
+
+    # game/logic/oficina_teste_animado.rpy:293
+    old "O botão travou. Agora olha o que chegou pela integração."
+    new "The button locked. Now look at what came in through the integration."

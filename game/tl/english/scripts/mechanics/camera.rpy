@@ -27,3 +27,7 @@
     # game/scripts/mechanics/camera.rpy:407
     old "O álbum nunca apaga sozinho. Você escolhe qual foto sai. As cenas ilustradas ficam na outra aba."
     new "The album never deletes on its own. You choose which photo goes. The illustrated scenes are in the other tab."
+
+    # game/scripts/mechanics/camera.rpy:341
+    old "Abrir"
+    new "Open"
