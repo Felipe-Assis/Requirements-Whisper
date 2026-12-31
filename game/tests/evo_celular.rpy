@@ -1024,6 +1024,11 @@ testsuite evo_celular:
         assert eval cel_notas() == []
         $ momentos_vistos = ["lista"]
         assert eval [(n["titulo"], n["corpo"].split("\n"), n["semana"]) for n in cel_notas()] == [("Lista de compras", ["detergente", "esponja", "pão", "café"], 1)]
+        # Os mesmos itens do papel preso na geladeira.
+        run Show("papel_lista", cafe=True)
+        pause 0.1
+        assert eval cel_notas()[0]["corpo"].split("\n") == renpy.get_screen("papel_lista").scope["itens"]
+        run Hide("papel_lista")
         run Jump("rw_celular_cena")
         advance until screen "celular_inicio"
         click id "celular_app_notas"

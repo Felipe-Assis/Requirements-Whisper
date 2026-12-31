@@ -89,8 +89,10 @@ define RW_TEMPO_CENAS = {
     "co_18_implantacao_avaliacao": ("sexta", ((0, 5), "sabado"), ((15, 0), "segunda")),
 
     "im_ponto_parada": (None,),
+    "momento_a_lista": ("domingo",),
     "momento_tres_mangas": ("domingo",),
     "momento_mudei_de_numero": (None,),
+    "momento_louca_de_hoje": ("domingo",),
     "momento_o_pudim": ("sabado",),
     "momento_a_formula": ("domingo",),
     "momento_o_aviso": ("sabado",),
