@@ -22,7 +22,7 @@ define CREDITOS = (
     )),
     ("sons", _("Música e sons"), (
         (_("Trilhas do jogo"), _("Geradas com ACE-Step 1.5 (MIT).")),
-        (_("Outras músicas"), _("“A Poem for You”, Ziggy · “This Will Work Out”, Shinto · “Closer”, Ian Post · “Crossing”, Kyle Preston · “Elastic Vibe”, Ziv Moran · “Stay Focused”, Evgeny Bardyuzha · “Polaroid Pictures”, Evert Z · “Tech No Ledge”, Peter Spacey · “Moving On (As Long as in the Heart Remix)”, Loya · “Opening”")),
+        (_("Outras músicas"), _("“A Poem for You”, Ziggy · “This Will Work Out”, Shinto · “Closer”, Ian Post · “Crossing”, Kyle Preston · “Elastic Vibe”, Ziv Moran · “Stay Focused”, Evgeny Bardyuzha · “Polaroid Pictures”, Evert Z · “Tech No Ledge”, Peter Spacey · “Moving On (As Long as in the Heart Remix)”, Loya · “Opening”, Magiksolo")),
         (_("Ambientes e efeitos"), _("Gerados com Stable Audio 3 Small-SFX, da Stability AI, ou criados por programas do próprio projeto.")),
     )),
     ("programas", _("Letras e programas"), (
