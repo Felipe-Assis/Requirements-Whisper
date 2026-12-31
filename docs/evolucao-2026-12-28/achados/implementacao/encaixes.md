@@ -275,3 +275,4 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - **2C, foto larga no balão do grupo:** pedida à 2B em 31/12.
 - **H14, respostas extras da TIA NEIDE:** `jogos_conversas` não é gravado por ninguém; a 3C liga depois da junção da 2C (conversa com Ingrid ou Jorge sobre o jogo do pombo).
 - **3D, resumo final:** checar `co_bastao_faltou()` antes de ler o primeiro ID (devolve `None` sem bilhete).
+- **J05, receita para 3B e 3C** (parecer do Astra, 31/12): acordo e dados na tela bastam para decidir; três respostas paralelas, e a certa não é a soma das outras nem a única que repete a regra; posição à mão; resposta própria a cada engano, sem ditar a certa; o caso muda a evidência e pode ser errado; no erro repetido, apontar o dado a olhar. O acerto do caso não chama `decisao(..., True)` na Saúde nem `co_acerto` no Corporativo: mudaria elogio, ponto e conquista.
