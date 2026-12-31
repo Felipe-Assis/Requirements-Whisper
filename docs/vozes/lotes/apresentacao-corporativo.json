@@ -1,7 +1,7 @@
 [
  {"id": "co_01_chegada_54fd35cf", "quem": "co_mentora", "trechos": [["enthusiasm", "Oi! É você que começa no estágio hoje, certo?"], ["contentment", "Eu sou a Valéria Nogueira, analista de sistemas, e vou acompanhar você."], ["affection", "Boas-vindas!"]], "telefone": false},
  {"id": "co_01_chegada_03a67093", "quem": "co_mentora", "trechos": [["contentment", "A gente fica no décimo segundo andar, na Coordenação de Sistemas Corporativos."], ["pride", "É a parte da Diretoria de tê í que cuida dos sistemas internos da empresa."]], "telefone": false},
- {"id": "co_01_chegada_1478c670", "quem": "co_mentora", "trechos": [["affection", "Vamos por partes: primeiro a equipe, depois o sistema!"]], "telefone": false},
+ {"id": "co_01_chegada_771d9ae2", "quem": "co_mentora", "trechos": [["determination", "Vamos por partes!"], ["affection", "Eu apresento você ao pessoal e depois a gente abre o sistema para você conhecer."]], "telefone": false},
  {"id": "co_01_chegada_ec6a9593", "quem": "co_mentora", "trechos": [["awe", "Este é o Jorge Takeda. Ele cuida do ésse gê cê, o nosso Sistema de Gestão de Chamados, desde o começo!"]], "telefone": false},
  {"id": "co_01_chegada_62e1beae", "quem": "co_legado", "trechos": [["pride", "Desde dois mil e oito, eu e esta caneca."], ["amusement", "Ela já sobreviveu a três reestruturações. Eu, a duas e meia!"]], "telefone": false},
  {"id": "co_01_chegada_bb0622be", "quem": "co_dev", "trechos": [["enthusiasm", "E aí! Eu sou o Kauã e cuido do módulo novo, o Compasso."], ["enthusiasm", "Bora que eu tenho muita coisa pra te mostrar!"]], "telefone": false},

@@ -12,7 +12,7 @@
  {"id": "im_saude_mentoria_2_da25484f", "quem": "doutora_2", "trechos": [["sadness", "[baixo] Sinto muito pelo seu irmão."], ["affection", "[baixo] E obrigada por me contar viu? Muita gente some quando recai."]], "telefone": false},
  {"id": "im_saude_mentoria_2_bf6110e7", "quem": "doutora_2", "trechos": [["affection", "Vamos partir de como o senhor tá agora então. E não de como tava antes."]], "telefone": false},
  {"id": "im_saude_mentoria_2_7bf710e3", "quem": "saude_npc_ivo", "trechos": [["longing", "Da outra vez a senhora disse que eu tava quase lá."]], "telefone": false},
- {"id": "im_saude_mentoria_2_c5bc8b61", "quem": "doutora_2", "trechos": [["affection", "E o senhor tava mesmo!"], ["determination", "Quem já chegou a três por dia conhece o caminho."]], "telefone": false},
+ {"id": "im_saude_mentoria_2_82b1ea81", "quem": "doutora_2", "trechos": [["affection", "E o senhor tava, Seu Ivo!"], ["pride", "Chegou a fumar só três por dia, lembra?"], ["determination", "O senhor já conseguiu fazer isso uma vez!"]], "telefone": false},
  {"id": "im_saude_mentoria_3_51379540", "quem": "saude_npc_recepcao", "trechos": [["shame", "Ah! É que o meu perfil não abre a agenda."]], "telefone": false},
  {"id": "im_saude_mentoria_3_1a4f816f", "quem": "saude_npc_recepcao", "trechos": [["helplessness", "E sem agenda eu não marco retorno!"], ["shame", "Aí a doutora me passou a senha dela. Já faz tempo."]], "telefone": false},
  {"id": "im_saude_mentoria_5_a16fcc23", "quem": "saude_npc_celia", "trechos": [["contentment", "Bom, vamos ver. Pergunta um..."], ["neutral", "\"Eu me sinto tensa ou contraída.\""], ["confusion", "Ah! Às vezes né?"], ["contentment", "É esse aqui."]], "telefone": false, "leitura": true},
