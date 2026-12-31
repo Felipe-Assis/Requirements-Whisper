@@ -140,6 +140,186 @@ init 31 python in rw_final:
         store.persistent.rw_mural_foto = {"rota": "saude", "cg": "s4", "curtiu": "co_dev"}
         assert epi_lembranca() == {"rota": "saude", "cg": "s4"}
 
+    def concluiu(*rotas):
+        """Rotas que chegaram ao fim em outras partidas, com letra no álbum e o filme de cada uma."""
+        return {"faixas": dict((r, "B") for r in rotas), "concluidas": dict((r, list(FILMES.get(r, ()))) for r in rotas)}
+
+    # ---------- os casos do parecer ----------
+    def mural(antes=None):
+        """A cortiça como outra partida a deixou, e esta partida ainda sem envio."""
+        store.persistent.rw_mural_foto = antes
+        store.curta_marca, store.curta_envio, store.curta_voltou, store.epi_mural_cg = CurtaMarca(), None, False, None
+
+    def guarda(cg):
+        store.epi_mural_cg = cg
+        epi_guardar_lembranca()
+
+    def parede():
+        return [(f["cg"], f.get("curtiu")) for f in epi_lembrancas()]
+
+    def teste_retiradas():
+        """O que sai da cortiça não volta quando outra foto é guardada."""
+        com_filme("startup")
+        mural({"rota": "saude", "cg": "s4", "curtiu": "joice"})
+        guarda("u1")
+        epi_tirar_lembranca()
+        epi_tirar_lembranca()
+        assert parede() == []
+        guarda("u5")
+        assert parede() == [("u5", None)], parede()
+        # A que foi mandada também sai de vez.
+        mural()
+        curta_mandar("st_mentora", "u5", "")
+        guarda("u1")
+        assert parede() == [("u1", None), ("u5", "st_mentora")], parede()
+        epi_tirar_lembranca(1)
+        guarda("j8_chuva")
+        assert parede() == [("j8_chuva", None)], parede()
+
+    def teste_troca_conserva():
+        """Trocar a escolha devolve a antiga que ela cobria, e a mais velha volta quando há lugar."""
+        com_filme("startup")
+        mural({"rota": "startup", "cg": "u1"})
+        guarda("u1")
+        assert parede() == [("u1", None)], parede()
+        guarda("u5")
+        assert parede() == [("u5", None), ("u1", None)], parede()
+        velhas = [{"rota": "saude", "cg": c} for c in ("s1", "s4", "s6", "favor_jantar")] + [{"rota": "corporativo", "cg": "c1"}]
+        mural(dict(velhas[0], outras=velhas[1:]))
+        guarda("u5")
+        assert [c for c, _q in parede()] == ["u5", "s1", "s4", "s6", "favor_jantar"], parede()
+
+    def teste_mesma_foto_curtida():
+        """A mesma imagem, de novo e sem mandar, é uma foto nova: a antiga fica com o coração dela."""
+        com_filme("startup")
+        mural({"rota": "startup", "cg": "u1", "curtiu": "joice"})
+        guarda("u1")
+        assert parede() == [("u1", None), ("u1", "joice")], parede()
+        assert [epi_curtiu(f) for f in epi_lembrancas()] == [None, "joice"]
+        store.curta_voltou = True
+        assert [epi_curtiu(f) for f in epi_lembrancas()] == [None, "joice"]
+        # Mandada a outra pessoa: um coração por foto, e o novo só quando o quarto volta.
+        mural({"rota": "startup", "cg": "u1", "curtiu": "joice"})
+        curta_mandar("st_mentora", "u1", "")
+        guarda("u1")
+        assert parede() == [("u1", "st_mentora"), ("u1", "joice")], parede()
+        assert [epi_curtiu(f) for f in epi_lembrancas()] == [None, "joice"]
+        store.curta_voltou = True
+        assert [epi_curtiu(f) for f in epi_lembrancas()] == ["st_mentora", "joice"]
+
+    def fatos(rota, pausa=False, feito=True):
+        """A semana 8 com o túnel, o palco e a virada já vividos, ou ainda não."""
+        store.chosen_job, store.agenda_semana_atual = rota, 8
+        store.co_ensaio_reversao = "pausa" if pausa else ""
+        store.st_tunel = {"etapa": "voltou", "gesto": None} if feito else None
+        store.telas_etapa = "reaberto" if feito else "janela_inicio"
+        # A ilustração da chegada à torre não prova que a virada terminou.
+        store.cg_vistas = ["u5"] if feito and rota == "startup" else ["c3"]
+
+    def teste_quarto_antes_do_fato():
+        for rota in ("startup", "corporativo"):
+            fatos(rota)
+            depois = [quarto_frase(o) for o in QUARTO_FIM_DO_DIA]
+            fatos(rota, feito=False)
+            agora = [quarto_frase(o) for o in QUARTO_FIM_DO_DIA]
+            store.agenda_semana_atual = 7
+            assert agora == [quarto_frase(o) for o in QUARTO_FIM_DO_DIA], agora
+            assert not set(agora) & set(depois), agora
+        # Entre o túnel e o palco, só a caneca muda.
+        fatos("startup", feito=False)
+        store.st_tunel = {"etapa": "voltou", "gesto": None}
+        assert "túnel" in quarto_frase("caneca") and "palco" not in quarto_frase("bilhete")
+
+    def teste_sete_passos():
+        com_filme("corporativo")
+        for pausa in (False, True):
+            fatos("corporativo", pausa)
+            curta_mandar("co_qualidade", "c3", "")
+            resposta = conversa_mensagens("co_qualidade")[-1]["texto"]
+            bilhete = quarto_frase("bilhete")
+            limpo([resposta, bilhete])
+            assert ("Sete passos" in resposta) == pausa and ("seis passos" in resposta) != pausa, resposta
+            assert ("sétimo" in bilhete) == pausa, bilhete
+            store.rw_conversas = {}
+
+    def teste_reunidas():
+        """Quem já foi à reunião nesta partida não se apresenta de novo nem volta a ser desconhecido."""
+        com_filme("startup")
+        store.persistent.rw_finais = concluiu("startup", "saude")
+        store.empresas_feitos = []
+        assert "ainda não se conhecem" in empresas_situacao("developer_requirements")
+        store.empresas_feitos = [{"dupla": ["developer_requirements", "co_mentora"], "quem": "aviso", "ja": "contar"}]
+        for c in ("developer_requirements", "co_mentora"):
+            assert "ainda não se conhecem" not in empresas_situacao(c), empresas_situacao(c)
+        store.empresas_feitos = store.empresas_feitos + [{"dupla": ["developer_requirements", "st_techlead"], "quem": "aviso", "ja": "contar"}]
+        nome, texto = empresas_recado()
+        assert nome == empresas_nome("co_mentora") and "Aqui é" not in texto, texto
+        limpo([texto] + [empresas_situacao(c) for c in EMPRESAS_GENTE])
+
+    def teste_semana7(rota, valor):
+        """O encontro da semana 7, sozinho, vale um ponto e aparece nos momentos."""
+        store.persistent.rw_finais = None
+        store.chosen_job, store.cg_vistas = rota, []
+        store.im_feitas, store.joice_encontros, store.encontros_semana7 = {}, {}, {}
+        antes = finais_pontos(rota)["vida"]
+        assert finais_momentos("vida") == []
+        store.encontros_semana7 = {rota: valor}
+        assert finais_pontos(rota)["vida"] == antes + 1
+        frases = finais_momentos("vida")
+        assert len(frases) == 1 and frases[0].startswith("Semana 7: "), frases
+        limpo(frases)
+
+    def teste_filme_da_conclusao():
+        """Rever mostra o que a partida concluída mostrou, não o que o aparelho já viu."""
+        rw, vista = store.rw_finais, renpy.seen_image
+        store.persistent.rw_finais = None
+        try:
+            # O aparelho inteiro já viu tudo, inclusive numa partida abandonada.
+            store.renpy.seen_image = lambda *a, **k: True
+            for rota in ("saude", "startup"):
+                rw.partida(rota, "consistente", 9, 3, 8, True, 1, 2, 2, 1, 1)
+                com_filme(rota, 2)
+                store.finais_marca = FinaisMarca()
+                finais_registrar("faixas")
+            com_filme("corporativo")
+            assert dict(curta_rever()) == {"saude": ["s1", "s4"], "startup": ["u1", "j8_chuva"]}, curta_rever()
+        finally:
+            store.renpy.seen_image = vista
+
+    def foco_de(tela, wid):
+        """O foco de um botão. Num textbutton, o id pode cair no texto de dentro."""
+        w = renpy.get_widget(tela, wid)
+        return next((f for f in renpy.display.focus.focus_list if w is not None and (f.widget is w or getattr(f.widget, "child", None) is w)), None)
+
+    def caixa(tela, wid):
+        """(x, y, largura, altura) de um botão inteiro à vista. Fora da tela, falha com o nome dele."""
+        f = foco_de(tela, wid)
+        assert f and f.x is not None, "%s não está à vista" % wid
+        return (f.x, f.y, f.w, f.h)
+
+    def leitura(tela, wid):
+        """O que a leitura em voz diz do botão."""
+        return foco_de(tela, wid).widget._tts_all(False)
+
+    def ligado(tela, wid):
+        return renpy.get_widget(tela, wid).is_selected()
+
+    def cores(tela):
+        """As cores lisas desenhadas numa tela."""
+        achadas = []
+        renpy.get_screen(tela).visit_all(lambda d: achadas.append(tuple(d.color)) if isinstance(d, renpy.display.imagelike.Solid) else None)
+        return achadas
+
+    def mural_cheio(rota):
+        """Seis imagens possíveis na mão e cinco fotos na cortiça, com os curtas das outras rotas para rever."""
+        com_filme(rota)
+        store.cg_vistas = list(EPI_CGS_ROTA[rota]) + ["t1"]
+        store.jc_foto, store.jc_feitos = {"rota": rota, "i": 0}, {"foto": 0}
+        outras = [{"rota": r, "cg": FILMES[r][i], "curtiu": "joice"} for r in FILMES if r != rota for i in (0, 1)]
+        mural(dict(outras[0], outras=outras[1:]))
+        store.persistent.rw_finais = concluiu(*FILMES)
+        store.curta_vista = True
+
     def teste_salvar():
         import os, tempfile
         com_filme("corporativo")
@@ -162,28 +342,49 @@ init 31 python in rw_final:
             os.rmdir(pasta)
 
     def teste_zerar(qual):
-        """Três dados atravessam partidas. Zerar um não mexe nos outros dois."""
+        """Três dados atravessam partidas. Zerar um não mexe nos outros dois, nem no álbum."""
         p = store.persistent
-        p.rw_finais = {"faixas": {"startup": "B", "saude": "A"}, "melhores": {}, "carreira": {}, "vida": {}}
-        p.rw_mural_foto = {"rota": "startup", "cg": "u1", "curtiu": "joice"}
-        p.rw_apps_lugares = {"celular": ["fotos", "papo"]}
+        partes = {parte: 3 for parte, _m, _n in FINAIS_PARTES}
+        p.rw_finais = {"carreira": list(FINAIS_CARREIRA), "vida": list(FINAIS_VIDA),
+            "rotas": dict((f, "saude") for f in list(FINAIS_CARREIRA) + list(FINAIS_VIDA)), "faixas": {"startup": "B", "saude": "A"},
+            "melhores": {"saude": {"letra": "A", "total": sum(partes.values()), "pontos": partes}},
+            "concluidas": {"startup": ["u1", "u5"], "saude": ["s4"]}}
+        mural({"rota": "startup", "cg": "u1", "curtiu": "joice", "outras": [{"rota": "saude", "cg": "s4", "curtiu": "developer_security"},
+            {"rota": "corporativo", "cg": "c1"}]})
+        # Posições de verdade, como quem arrumou o celular.
+        store.chosen_job, p.rw_apps_lugares = "startup", {}
+        padrao = dict(rw_apps_lugares("startup", 5))
+        app = next(a for a in padrao if padrao[a] != "guardados")
+        assert rw_app_mover(app, "guardados", "startup", 5) and p.rw_apps_lugares
         maior = p.texto_maior
-        antes = {n: getattr(p, n) for n in ("rw_finais", "rw_mural_foto", "rw_apps_lugares")}
+        antes = {n: __import__("copy").deepcopy(getattr(p, n)) for n in ("rw_finais", "rw_mural_foto", "rw_apps_lugares")}
+        album, melhores, total = finais_album(), finais_melhores(), finais_album_total()
+        assert empresas_pode() and [r for r, _c in curta_rever()] == ["saude", "startup"]
         if qual == "rw_apps_lugares":
+            previa = rw_apps_repor()
+            assert not p.rw_apps_lugares and dict(rw_apps_lugares("startup", 5)) == padrao
+            # Dá para desfazer, e desfazer também não mexe no resto.
+            rw_apps_repor(previa)
+            assert rw_apps_lugares("startup", 5)[app] == "guardados"
             rw_apps_repor()
         elif qual == "rw_mural_foto":
+            # Tirar uma conserva as outras, cada uma com o próprio coração.
+            epi_tirar_lembranca(1)
+            assert parede() == [("u1", "joice"), ("c1", None)], parede()
             epi_tirar_lembranca()
+            epi_tirar_lembranca()
+            assert p.rw_mural_foto is None
         else:
-            p.rw_finais = None
-        assert not getattr(p, qual), getattr(p, qual)
+            p.rw_finais = dict(p.rw_finais, concluidas={})
         assert all(getattr(p, n) == v for n, v in antes.items() if n != qual)
         assert p.texto_maior == maior
-        # Cada leitura aceita o dado zerado.
-        assert empresas_pode() == (qual != "rw_finais") and bool(epi_lembranca()) == (qual != "rw_mural_foto")
-        assert finais_album()["faixas"] == ({} if qual == "rw_finais" else {"startup": "B", "saude": "A"})
+        # O álbum, a melhor partida e as letras ficam, mesmo com as conclusões zeradas.
+        assert (finais_album(), finais_melhores(), finais_album_total()) == (album, melhores, total)
+        assert empresas_pode() == (qual != "rw_finais") and bool(curta_rever()) == (qual != "rw_finais")
+        assert bool(epi_lembranca()) == (qual != "rw_mural_foto")
 
     def teste_quarto_frases(rota):
-        store.chosen_job = rota
+        fatos(rota)
         vistas = set()
         for semana in range(1, 9):
             store.agenda_semana_atual = semana
@@ -194,7 +395,8 @@ init 31 python in rw_final:
 
     def teste_vaga(rota):
         store.chosen_job = rota
-        for visto in (None, "outra", rota):
+        # Quem disse "Agora não" ao Rafa não tem vaga explorada: vale a ordem de sempre, sem frase.
+        for visto in (None, "", "outra", rota):
             store.epi_vaga_explorada = visto
             v = epi_outra_vaga()
             assert v["rota"] == EPI_OUTRA_VAGA[rota] and not v["visto"], (visto, v)
@@ -268,6 +470,7 @@ init 31 python in rw_final:
 default rw_final_nota = None
 default rw_final_cg = ()
 default rw_final_vida = "joice_amizade"
+default rw_final_esperada = None
 
 label rw_teste_final_joice:
     call finais_fim_de_tarde(rw_final_vida) from _rw_teste_final_joice
@@ -303,6 +506,21 @@ label rw_teste_final_rafa:
     scene black
     call jogos_fim_rafa from _rw_teste_final_rafa
     "Fim da louça."
+    return
+
+# A regra do J04 direto, sem o resto do caso.
+label rw_teste_final_regra:
+    $ renpy.dynamic("emp_a", "emp_b", "emp_c", "emp_fala", "emp_relogio", "emp_voltar")
+    $ emp_relogio, emp_voltar = (game_hour, game_minute, show_clock), False
+    scene bg torre_cab_dia
+    "Antes da regra."
+    jump empresas_regra_escrever
+
+label rw_teste_final_reencontro:
+    $ empresas_feitos = [{"dupla": ["developer_requirements", "co_mentora"], "quem": "aviso", "ja": "contar"}]
+    scene bg quarto_noite
+    call empresas_caso from _rw_teste_final_reencontro
+    "Fim do reencontro."
     return
 
 label rw_teste_final_nota:
@@ -418,8 +636,8 @@ testsuite evo_final:
         $ rw_final.teste_empresas_textos(rota)
 
     testcase j04_so_com_duas_rotas:
-        parameter faixas = [{}, {"startup": "B"}, {"startup": "B", "nada": "A"}]
-        $ persistent.rw_finais = {"faixas": faixas}
+        parameter rotas = [(), ("startup",), ("startup", "nada")]
+        $ persistent.rw_finais = rw_final.concluiu(*rotas)
         $ chosen_job = "startup"
         $ renpy.pop_call()
         run Jump("rw_teste_final_quarto")
@@ -440,7 +658,7 @@ testsuite evo_final:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         $ persistent.vida_movimento = not maior
-        $ persistent.rw_finais = {"faixas": {"saude": "A", "startup": "B"} if rota != "corporativo" else {"startup": "B", "corporativo": "C"}}
+        $ persistent.rw_finais = rw_final.concluiu(*(("startup", "corporativo") if rota == "corporativo" else ("saude", "startup")))
         $ rw_finais.partida(rota, "consistente", 9, 3, 8, True, 2, 6, 3, 4, 4)
         $ rw_final_nota = (finais_ranking(rota), [get_friendship_point(c) for c in EMPRESAS_GENTE])
         $ renpy.pop_call()
@@ -542,6 +760,304 @@ testsuite evo_final:
         testcase h05_cortica:
             $ rw_final.teste_cortica()
 
+        testcase h05_retirada_nao_volta:
+            $ rw_final.teste_retiradas()
+
+        testcase h05_troca_conserva_as_antigas:
+            $ rw_final.teste_troca_conserva()
+
+        testcase h05_mesma_foto_curtida_antes:
+            $ rw_final.teste_mesma_foto_curtida()
+
+        testcase h05_filme_da_partida_concluida:
+            $ rw_final.teste_filme_da_conclusao()
+
+        testcase h08_antes_do_fato:
+            $ rw_final.teste_quarto_antes_do_fato()
+
+        testcase h08_sete_passos:
+            $ rw_final.teste_sete_passos()
+
+        testcase j04_quem_ja_se_reuniu:
+            $ rw_final.teste_reunidas()
+
+        testcase j11_encontro_da_semana7:
+            parameter caso = [("saude", "observar"), ("saude", "ela_faz"), ("saude", "remendo"), ("startup", "acao"), ("startup", "promessa"), ("startup", "lista"), ("corporativo", "perguntar"), ("corporativo", "limpar"), ("corporativo", "deixar")]
+            $ rw_final.teste_semana7(*caso)
+
+        # Na cena de verdade: sexta à noite, antes da torre, o quarto não conta a madrugada que ainda vem.
+        testcase h08_sexta_antes_da_virada:
+            $ rw_final.fatos("corporativo", feito=False)
+            $ rw_final_esperada = [f for f in QUARTO_FRASES["corporativo"] if f[0] == 4][0]
+            $ telas_etapa = "teste"
+            $ renpy.pop_call()
+            run Jump("co_18_implantacao_avaliacao")
+            advance until "Sexta à noite" timeout 30
+            pause 0.3
+            click id "quarto_noite_caneca"
+            pause until screen "quarto_lembra"
+            assert eval renpy.get_widget("quarto_lembra", "quarto_lembra_frase").text[0] == rw_final_esperada[1]
+            keysym "K_RETURN"
+            pause until not screen "quarto_lembra"
+            click id "quarto_noite_bilhete"
+            pause until screen "quarto_lembra"
+            assert eval renpy.get_widget("quarto_lembra", "quarto_lembra_frase").text[0] == rw_final_esperada[2]
+            keysym "K_RETURN"
+            pause until not screen "quarto_lembra"
+
+        # Salvar na segunda imagem, com outra escolhida e com a mensagem pela metade: carregar volta ali.
+        testcase h05_carregar_no_meio:
+            $ rw_final.com_filme("startup")
+            $ rw_final.mural({"rota": "saude", "cg": "s4", "curtiu": "joice"})
+            $ persistent.vida_movimento = False
+            $ renpy.pop_call()
+            run Jump("rw_teste_final_noite")
+            advance until screen "epilogo_quarto" timeout 30
+            click id "epi_curta"
+            pause until screen "curta_filme"
+            click id "curta_proxima"
+            pause 0.3
+            assert eval epi_legenda("j8_chuva") in rw_final.leitura("curta_filme", "curta_proxima")
+            run FileSave("rw_final_meio", confirm=False)
+            pause 0.3
+            click id "curta_proxima"
+            pause 0.3
+            assert eval epi_legenda("u5") in rw_final.leitura("curta_filme", "curta_proxima")
+            run FileLoad("rw_final_meio", confirm=False)
+            pause until screen "curta_filme"
+            pause 0.3
+            assert eval epi_legenda("j8_chuva") in rw_final.leitura("curta_filme", "curta_proxima")
+            click id "curta_pular"
+            pause until screen "curta_escolher"
+            click id "curta_cg_j8_chuva"
+            pause until eval rw_final.ligado("curta_escolher", "curta_cg_j8_chuva")
+            run FileSave("rw_final_meio", confirm=False)
+            pause 0.3
+            click id "curta_cg_u5"
+            pause until eval rw_final.ligado("curta_escolher", "curta_cg_u5")
+            run FileLoad("rw_final_meio", confirm=False)
+            pause until screen "curta_escolher"
+            pause 0.3
+            assert eval rw_final.ligado("curta_escolher", "curta_cg_j8_chuva")
+            click id "curta_mandar"
+            pause until screen "curta_mandar"
+            click id "curta_manda_u5"
+            click id "curta_frase"
+            type "ate mais"
+            click id "curta_para_joice"
+            pause until eval rw_final.ligado("curta_mandar", "curta_para_joice")
+            run FileSave("rw_final_meio", confirm=False)
+            pause 0.3
+            click id "curta_para_npc_roommate"
+            pause until eval rw_final.ligado("curta_mandar", "curta_para_npc_roommate")
+            click id "curta_enviar"
+            pause until screen "curta_conversa"
+            click id "curta_conversa_voltar"
+            pause until screen "epilogo_quarto"
+            assert eval rw_final.parede() == [("j8_chuva", None), ("u5", "npc_roommate"), ("s4", "joice")]
+            run FileLoad("rw_final_meio", confirm=False)
+            pause until screen "curta_mandar"
+            pause 0.3
+            assert eval rw_final.ligado("curta_mandar", "curta_para_joice") and rw_final.ligado("curta_mandar", "curta_manda_u5")
+            assert eval not conversa_mensagens("npc_roommate")
+            click id "curta_enviar"
+            pause until screen "curta_conversa"
+            assert eval [m["autor"] for m in conversa_mensagens("joice")] == ["user", "joice"] and conversa_mensagens("joice")[0]["texto"].endswith("ate mais")
+            # Voltar a fala desfaz o envio; mandar de novo não repete a mensagem nem a foto.
+            run Rollback()
+            pause until screen "curta_mandar"
+            assert eval not conversa_mensagens("joice") and curta_envio is None
+            if eval not rw_final.ligado("curta_mandar", "curta_para_joice"):
+                click id "curta_para_joice"
+                pause until eval rw_final.ligado("curta_mandar", "curta_para_joice")
+            if eval not rw_final.ligado("curta_mandar", "curta_manda_u5"):
+                click id "curta_manda_u5"
+                pause until eval rw_final.ligado("curta_mandar", "curta_manda_u5")
+            click id "curta_enviar"
+            pause until screen "curta_conversa"
+            assert eval len(conversa_mensagens("joice")) == 2
+            click id "curta_conversa_voltar"
+            pause until screen "epilogo_quarto"
+            # A foto do caminho desfeito não fica na cortiça, e o coração espera o quarto voltar.
+            assert eval rw_final.parede() == [("j8_chuva", None), ("u5", "joice"), ("s4", "joice")]
+            assert eval [epi_curtiu(f) for f in epi_lembrancas()] == [None, None, "joice"]
+            click id "epi_luz"
+            advance until screen "choice" timeout 30
+            click "Ver os créditos"
+            advance until screen "epilogo_quarto" timeout 40
+            assert eval [epi_curtiu(f) for f in epi_lembrancas()] == [None, "joice", "joice"]
+            $ renpy.unlink_save("rw_final_meio")
+
+        # Metade da regra escolhida.
+        testcase j04_carregar_a_regra:
+            $ rw_final.com_filme("startup")
+            $ empresas_dupla = ["developer_requirements", "st_techlead"]
+            $ renpy.pop_call()
+            run Jump("rw_teste_final_regra")
+            advance until screen "empresas_regra" timeout 30
+            click id "empresas_quem_aviso"
+            pause until eval empresas_quem == "aviso"
+            run FileSave("rw_final_regra", confirm=False)
+            pause 0.3
+            click id "empresas_quem_nunca"
+            click id "empresas_ja_contar"
+            pause until eval empresas_ja == "contar"
+            run FileLoad("rw_final_regra", confirm=False)
+            pause until screen "empresas_regra"
+            pause 0.3
+            assert eval (empresas_quem, empresas_ja) == ("aviso", None)
+            run Rollback()
+            pause until "Antes da regra."
+            advance until screen "empresas_regra" timeout 30
+            assert eval empresas_quem is None
+            $ renpy.unlink_save("rw_final_regra")
+
+        # O véu do celular não cobre a coluna de escolhas.
+        testcase j04_regra_sem_veu:
+            parameter maior = [False, True]
+            $ persistent.texto_maior = maior
+            $ rw_final.com_filme("startup")
+            $ empresas_dupla = ["developer_requirements", "st_techlead"]
+            $ renpy.pop_call()
+            run Jump("rw_teste_final_regra")
+            advance until screen "empresas_regra" timeout 30
+            click id "empresas_quem_autorizacao"
+            click id "empresas_ja_contar"
+            pause until eval empresas_ja == "contar"
+            assert eval (8, 11, 18, 184) not in rw_final.cores("empresas_regra")
+            # O foco passa pelas seis opções e pela confirmação, todas à vista.
+            python hide:
+                for wid in ["empresas_quem_" + c for c, _t in EMPRESAS_QUEM] + ["empresas_ja_" + c for c, _t in EMPRESAS_JA] + ["empresas_fechar"]:
+                    x, y, w, h = rw_final.caixa("empresas_regra", wid)
+                    assert x >= 60 and x + w <= 1140 and y >= 40 and y + h <= 1040, (wid, x, y, w, h)
+            if eval rw_final.CAPTURA:
+                python hide:
+                    renpy.set_focus("empresas_regra", "empresas_ja_apagar")
+                pause 0.4
+                screenshot rw_insp.cap("j04_regra_foco", maior)
+
+        # Emily volta com outra dupla: fala de reencontro, sem se apresentar.
+        testcase j04_reencontro:
+            $ rw_final.com_filme("startup")
+            $ persistent.rw_finais = rw_final.concluiu("startup", "saude")
+            $ renpy.pop_call()
+            run Jump("rw_teste_final_reencontro")
+            advance until screen "empresas_chamar" timeout 30
+            click id "empresas_developer_requirements"
+            click id "empresas_st_techlead"
+            pause until eval len(empresas_dupla) == 2
+            click id "empresas_reunir"
+            pause until eval not renpy.get_screen("empresas_chamar")
+            advance until screen "say" timeout 30
+            advance until eval renpy.get_screen("say") and renpy.get_screen("say").scope.get("who") == NOME_DEVELOPER_REQUIREMENTS timeout 30
+            assert eval "Prazer" not in renpy.get_screen("say").scope["what"] and "Alex" in renpy.get_screen("say").scope["what"]
+            advance until screen "empresas_registro" timeout 30
+
+        # A prévia do mural: B sobre A gravada, salvar, mudar, carregar.
+        testcase p09_previa_ao_carregar:
+            $ rw_final.com_filme("startup")
+            $ rw_final.mural({"rota": "startup", "cg": "u1"})
+            $ renpy.pop_call()
+            run Jump("rw_teste_final_quarto")
+            advance until screen "epilogo_quarto" timeout 30
+            click id "epi_mural"
+            pause until screen "epilogo_painel"
+            click id "epi_foto_u5"
+            pause until eval epi_mural_cg == "u5"
+            run FileSave("rw_final_previa", confirm=False)
+            pause 0.3
+            click id "epi_foto_j8_chuva"
+            pause until eval epi_mural_cg == "j8_chuva"
+            click id "epi_lembranca_guardar"
+            pause 0.2
+            assert eval rw_final.parede() == [("j8_chuva", None), ("u1", None)]
+            run FileLoad("rw_final_previa", confirm=False)
+            pause until screen "epilogo_quarto"
+            pause 0.3
+            assert eval epi_mural_cg == "u5"
+            if not screen "epilogo_painel":
+                click id "epi_mural"
+            pause until screen "epilogo_painel"
+            assert eval rw_final.ligado("epilogo_painel", "epi_foto_u5")
+            click id "epi_lembranca_guardar"
+            pause 0.2
+            assert eval rw_final.parede() == [("u5", None), ("u1", None)]
+            $ renpy.unlink_save("rw_final_previa")
+
+        # O botão tira a foto escolhida no mural, e diz qual é.
+        testcase p09_tirar_a_escolhida:
+            $ rw_final.com_filme("startup")
+            $ rw_final.mural({"rota": "startup", "cg": "u1", "outras": [{"rota": "startup", "cg": "u5"}, {"rota": "saude", "cg": "s4", "curtiu": "joice"}]})
+            $ renpy.pop_call()
+            run Jump("rw_teste_final_quarto")
+            advance until screen "epilogo_quarto" timeout 30
+            click id "epi_mural"
+            pause until screen "epilogo_painel"
+            click id "epi_foto_u5"
+            pause until eval epi_mural_cg == "u5"
+            assert eval epi_legenda("u5") in rw_final.leitura("epilogo_painel", "epi_lembranca_tirar")
+            click id "epi_lembranca_tirar"
+            pause 0.2
+            assert eval rw_final.parede() == [("u1", None), ("s4", "joice")]
+            assert eval epi_legenda("u1") in rw_final.leitura("epilogo_painel", "epi_lembranca_tirar")
+            click id "epi_lembranca_tirar"
+            pause 0.2
+            assert eval rw_final.parede() == [("s4", "joice")]
+
+        # Seis imagens, cinco fotos na cortiça e todos os botões: nada sai do painel.
+        testcase p09_mural_cheio:
+            parameter rota = ["saude", "startup", "corporativo"]
+            parameter maior = [False, True]
+            $ persistent.texto_maior = maior
+            $ rw_final.mural_cheio(rota)
+            $ renpy.pop_call()
+            run Jump("rw_teste_final_quarto")
+            advance until screen "epilogo_quarto" timeout 30
+            click id "epi_mural"
+            pause until screen "epilogo_painel"
+            assert eval len(epi_fotos_vistas()) == 6 and len(epi_lembrancas()) == 4
+            click id ("epi_foto_" + epi_fotos_vistas()[1])
+            pause 0.4
+            if eval rw_final.CAPTURA:
+                screenshot rw_insp.cap("p09_mural_cheio_%s" % rota, maior)
+            click id "epi_lembranca_guardar"
+            pause 0.3
+            assert eval len(epi_lembrancas()) == 5
+            python hide:
+                for wid in ("epi_moldura_abrir", "epi_lembranca_tirar", "epi_curta_rever", "epi_painel_fechar"):
+                    x, y, w, h = rw_final.caixa("epilogo_painel", wid)
+                    assert x >= 80 and x + w <= 1840 and y >= 50 and y + h <= 1030, (wid, x, y, w, h)
+            if eval rw_final.CAPTURA:
+                screenshot rw_insp.cap("p09_mural_cheio_guardada_%s" % rota, maior)
+            click id "epi_painel_fechar"
+            pause until not screen "epilogo_painel"
+
+        # Duas conclusões, sem foto na parede: os dois filmes ainda podem ser vistos no mural.
+        testcase h05_dois_filmes_sem_foto:
+            $ rw_final.com_filme("startup", 2)
+            $ rw_final.mural()
+            $ persistent.rw_finais = {"faixas": {"startup": "B", "saude": "A"}, "concluidas": {"startup": ["u1", "j8_chuva"], "saude": ["s1", "s4"]}}
+            $ curta_vista = True
+            $ _preferences.transitions = 0
+            $ renpy.pop_call()
+            run Jump("rw_teste_final_quarto")
+            advance until screen "epilogo_quarto" timeout 30
+            click id "epi_mural"
+            pause until screen "epilogo_painel"
+            click id "epi_curta_rever_saude"
+            pause until screen "curta_filme"
+            keysym "K_RETURN"
+            pause 0.2
+            assert eval epi_legenda("s4") in rw_final.leitura("curta_filme", "curta_proxima")
+            keysym "K_RETURN"
+            pause until not screen "curta_filme"
+            click id "epi_curta_rever"
+            pause until screen "curta_filme"
+            assert eval epi_legenda("u1") in rw_final.leitura("curta_filme", "curta_proxima")
+            keysym "K_ESCAPE"
+            pause until not screen "curta_filme"
+            assert eval epi_lembrancas() == []
+
         testcase c09_zerar_um_de_cada_vez:
             parameter qual = ["rw_finais", "rw_mural_foto", "rw_apps_lugares"]
             $ rw_final.teste_zerar(qual)
@@ -586,15 +1102,15 @@ testsuite evo_final:
                 # Movimento desligado: a pessoa passa uma a uma, pelo teclado.
                 assert eval renpy.get_widget("curta_filme", "curta_proxima") is not None
                 keysym "K_RETURN"
-                pause until eval renpy.get_screen("curta_filme").scope["n"] == 1
+                pause until eval curta_n == 1
                 keysym "K_RETURN"
-                pause until eval renpy.get_screen("curta_filme").scope["n"] == 2
+                pause until eval curta_n == 2
                 keysym "K_RETURN"
             pause until screen "curta_escolher"
             $ _preferences.transitions = 0
             $ rw_final_cg = rw_final.FILMES[rota]
             click id ("curta_cg_" + rw_final_cg[1])
-            pause until eval renpy.get_screen("curta_escolher").scope["sel"] == rw_final_cg[1]
+            pause until eval curta_cg == rw_final_cg[1]
             pause 0.3
             if eval rw_final.CAPTURA:
                 screenshot rw_insp.cap("h05_%s_3escolhe" % rota, maior)
@@ -603,15 +1119,15 @@ testsuite evo_final:
             # Voltar guarda a escolha.
             click id "curta_mandar_voltar"
             pause until screen "curta_escolher"
-            assert eval renpy.get_screen("curta_escolher").scope["sel"] == rw_final_cg[1]
+            assert eval curta_cg == rw_final_cg[1] and rw_final.ligado("curta_escolher", "curta_cg_" + rw_final_cg[1])
             click id "curta_mandar"
             pause until screen "curta_mandar"
             click id ("curta_manda_" + rw_final_cg[0])
             click id "curta_frase"
             type "ate mais"
             click id "curta_para_joice"
-            pause until eval renpy.get_screen("curta_mandar").scope["para"] == "joice"
-            assert eval renpy.get_screen("curta_mandar").scope["frase"] == "ate mais"
+            pause until eval curta_para == "joice"
+            assert eval curta_frase == "ate mais"
             pause 0.3
             if eval rw_final.CAPTURA:
                 screenshot rw_insp.cap("h05_%s_4manda" % rota, maior)

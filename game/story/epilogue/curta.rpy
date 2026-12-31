@@ -11,13 +11,27 @@ default curta_envio = None
 # O quarto já voltou a aparecer depois do envio? Só então o coração está no papel.
 default curta_voltou = False
 default curta_vista = False
+# O que está escolhido nas telas do curta. Mora aqui, e não na tela, para carregar de onde parou:
+# a imagem do filme, a da parede, a que vai para alguém, quem recebe e a frase.
+default curta_n = 0
+default curta_cg = None
+default curta_cg_mandar = None
+default curta_para = None
+default curta_frase = ""
 
 init -1 python:
     class CurtaMarca(NoRollback):
-        """O que voltar a fala não desfaz: as fotos que já estavam na cortiça e a imagem mandada (rota, cg)."""
+        """O que voltar a fala não desfaz: as fotos de antes desta partida, as da última gravação e a imagem mandada."""
         def __init__(self):
             self.antes = None
+            self.gravadas = []
             self.enviada = None
+            self.enviada_saiu = False
+
+    class CurtaFrase(VariableInputValue):
+        def set_text(self, texto):
+            super().set_text(texto)
+            renpy.retain_after_load()
 
 default curta_marca = CurtaMarca()
 
@@ -69,7 +83,7 @@ init python:
             "joice": _("O da camisa florida tem bom gosto. Quem é?"),
             "npc_roommate": _("Tinha bolo de chocolate e vc não trouxe um pedaço?"),
             "developer_requirements": _("A cara do Mateus na porta... Ele não desconfiou de nada"),
-            "developer_coding": _("Eu disse que ninguém ia falar de bug, e ninguém falou. Durou uma hora."),
+            "developer_coding": _("Olha essa festa. Eu só pedi duas coisas naquele dia, um brigadeiro e um descanso dos bugs."),
             "developer_ai": _("minha camisa saiu bem demais nessa"),
             "developer_security": _("Eu só perguntei por que tava tão quieto. Vocês me pegaram"),
             "developer_management": _("Cadê eu? Devo ter ido buscar copo."),
@@ -114,6 +128,8 @@ init python:
             "co_qualidade": _("Os seis passos. Eu ainda sei de cor."),
         },
     }
+    # Com a pausa da rotina no roteiro (co_ensaio), a virada teve sete passos.
+    CURTA_SETE_PASSOS = _("Sete passos. O último era religar a rotina das 72 h. Ainda sei de cor.")
     # O que se mexe em cada imagem: um brilho (centro, tamanho e cor), a chuva no vidro, o confete ou o cursor.
     CURTA_BRILHO = {
         "u1": (1640, 300, 900, 900, "#ffdf9c"), "u5": (975, 520, 760, 980, "#fff3d0"),
@@ -127,11 +143,30 @@ init python:
         return [c for c in CURTA_FILME[current_route()] if c in vistas and cg_disponivel(c)]
 
     def curta_rever():
-        """[(rota, cenas)] das rotas concluídas, quando já são duas. O motor lembra as imagens vistas."""
+        """[(rota, cenas)] das rotas concluídas, quando já são duas: o filme que cada conclusão mostrou."""
         if not empresas_pode():
             return []
-        filmes = [(r, [c for c in CURTA_FILME[r] if renpy.seen_image("cg_" + c) and cg_disponivel(c)]) for r in empresas_rotas()]
+        filmes = [(r, [c for c in finais_concluidas()[r] if cg_disponivel(c)]) for r in empresas_rotas()]
         return [(r, cenas) for r, cenas in filmes if cenas]
+
+    def curta_passar(n):
+        store.curta_n = n
+
+    def curta_abrir(cenas):
+        """Rever, por cima do quarto. Sem valor de retorno: ele encerraria a tela do quarto."""
+        curta_passar(0)
+        renpy.show_screen("curta_filme", cenas=cenas, fim=Hide("curta_filme"))
+        renpy.restart_interaction()
+
+    def curta_marcar(nome, valor):
+        """Uma escolha das telas do curta, guardada também para quem salva no meio."""
+        setattr(store, nome, valor)
+        renpy.restart_interaction()
+
+    def curta_resposta(cid, cg):
+        if (cid, cg) == ("co_qualidade", "c3") and store.co_ensaio_reversao == "pausa":
+            return __(CURTA_SETE_PASSOS)
+        return __(CURTA_RESPOSTAS[cg][cid])
 
     def curta_parado():
         # Quem lê com a voz também passa as imagens no próprio ritmo.
@@ -176,9 +211,10 @@ init python:
         frase = " ".join((frase or "").split())[:80]
         conversa_entregar(cid, "curta:" + cg, "user", texto + ("\n" + frase if frase else ""), foto=curta_arquivo(cg), lida=True)
         advance_minutes(3)
-        conversa_entregar(cid, "curta:" + cg + ":resposta", cid, __(CURTA_RESPOSTAS[cg][cid]), lida=True)
+        conversa_entregar(cid, "curta:" + cg + ":resposta", cid, curta_resposta(cid, cg), lida=True)
         store.curta_envio = {"cg": cg, "para": cid}
-        curta_marca.enviada = (current_route(), cg)
+        curta_marca.enviada = {"rota": current_route(), "cg": cg, "curtiu": cid}
+        curta_marca.enviada_saiu = False
         store.curta_voltou = False
 
     # ---------- salvar no computador ----------
@@ -235,22 +271,24 @@ transform curta_passa:
 # ---------------- a sequência ----------------
 
 label curta_estagio:
-    $ renpy.dynamic("curta_lista", "curta_cg")
+    $ renpy.dynamic("curta_lista")
     $ curta_lista = curta_cenas()
     if not curta_lista:
         return
     $ curta_cg = curta_lista[0]
+    $ curta_n = 0
     window hide
     call screen curta_filme(curta_lista)
 
 label curta_estagio_escolha:
     window hide
-    call screen curta_escolher(curta_lista, curta_cg)
+    call screen curta_escolher(curta_lista)
     if not isinstance(_return, tuple):
         return
     $ curta_cg = _return[1]
     if _return[0] == "mandar":
-        call screen curta_mandar(curta_lista, curta_cg)
+        $ curta_cg_mandar, curta_para, curta_frase = curta_cg, None, ""
+        call screen curta_mandar(curta_lista)
         if not isinstance(_return, tuple):
             jump curta_estagio_escolha
         $ rw_audio_ui("message_send")
@@ -268,9 +306,9 @@ label curta_estagio_escolha:
 screen curta_filme(cenas, fim=Return(True)):
     modal True
     zorder 130
-    default n = 0
+    $ n = min(curta_n, len(cenas) - 1)
     $ parado = curta_parado()
-    $ seguir = SetScreenVariable("n", n + 1) if n < len(cenas) - 1 else fim
+    $ seguir = Function(ui_manter_tela, curta_passar, n + 1) if n < len(cenas) - 1 else fim
     key "game_menu" action fim
     # Quem abriu com o mouse ainda não tem foco: Enter passa a imagem assim mesmo.
     key "K_RETURN" action seguir
@@ -316,7 +354,7 @@ screen curta_cartoes(cenas, marcada, largura, prefixo):
                 selected marcada == cid
                 selected_background Solid("#ffe08a")
                 hover_background pal_caixa("#fff5c7", "#99ccff", 5)
-                action SetScreenVariable("sel", cid)
+                action Function(ui_manter_tela, curta_marcar, "curta_cg", cid)
                 alt (epi_legenda(cid) + (", " + __("escolhida") if marcada == cid else ""))
                 fixed:
                     fit_first True
@@ -329,10 +367,9 @@ screen curta_cartoes(cenas, marcada, largura, prefixo):
                         add rw_placa_redonda("#fffdf6", 48) align (1.0, 0.0)
                         add rw_icone("visto", "#1d2a30", 32) align (1.0, 0.0) offset (-8, 8)
 
-screen curta_escolher(cenas, marcada):
+screen curta_escolher(cenas):
     modal True
     zorder 90
-    default sel = marcada
     default aviso = ""
     key "game_menu" action Return("fechar")
     add Solid("#05080cb8")
@@ -343,7 +380,7 @@ screen curta_escolher(cenas, marcada):
         vbox:
             spacing 20
             text _("Qual você quer pôr na parede?") style "nb_titulo"
-            use curta_cartoes(cenas, sel, 448, "curta_cg_")
+            use curta_cartoes(cenas, curta_cg, 448, "curta_cg_")
             hbox:
                 spacing 18
                 box_wrap True
@@ -351,12 +388,12 @@ screen curta_escolher(cenas, marcada):
                 textbutton _("Só pôr na parede"):
                     style "painel_botao"
                     id "curta_so_parede"
-                    action Return(("parede", sel))
+                    action Return(("parede", curta_cg))
                 if curta_pessoas():
                     textbutton _("Mandar para alguém"):
                         style "painel_principal"
                         id "curta_mandar"
-                        action Return(("mandar", sel))
+                        action Return(("mandar", curta_cg))
                 if curta_pode_salvar():
                     textbutton _("Salvar no computador"):
                         style "painel_botao"
@@ -372,18 +409,16 @@ screen curta_escolher(cenas, marcada):
 
 init python:
     def curta_salvar_na_tela():
-        renpy.set_screen_variable("aviso", curta_salvar(renpy.get_screen_variable("sel", screen="curta_escolher")), screen="curta_escolher")
+        renpy.set_screen_variable("aviso", curta_salvar(store.curta_cg), screen="curta_escolher")
         renpy.restart_interaction()
 
 # ---------------- mandar para uma pessoa ----------------
 
-screen curta_mandar(cenas, marcada):
+screen curta_mandar(cenas):
     modal True
     zorder 110
-    default sel = marcada
-    default para = None
-    default frase = ""
-    default campo = ScreenVariableInputValue("frase", default=False)
+    default campo = CurtaFrase("curta_frase", default=False)
+    $ sel, para, frase = curta_cg_mandar, curta_para, curta_frase
     $ tam = 28 if texto_maior_ativo() else 24
     use celular_moldura(_("Mandar para"), cor=cel_cor(), fundo="#e8ecec", voltar=_("Voltar"), voltar_acao=Return("voltar"), voltar_id="curta_mandar_voltar"):
         vbox:
@@ -403,7 +438,7 @@ screen curta_mandar(cenas, marcada):
                             selected_hover_background rw_placa("#ffe39a", "#17141f", foco=True)
                             padding (9, 9)
                             selected sel == cid
-                            action SetScreenVariable("sel", cid)
+                            action Function(ui_manter_tela, curta_marcar, "curta_cg_mandar", cid)
                             alt (epi_legenda(cid) + (", " + __("escolhida") if sel == cid else ""))
                             fixed:
                                 fit_first True
@@ -449,7 +484,7 @@ screen curta_mandar(cenas, marcada):
                             selected para == cid
                             selected_background rw_placa("#ffd478", "#17141f")
                             selected_hover_background rw_placa("#ffe39a", "#17141f", foco=True)
-                            action SetScreenVariable("para", cid)
+                            action Function(ui_manter_tela, curta_marcar, "curta_para", cid)
                             alt (im_nome(cid) + (", " + __("vai receber") if para == cid else ""))
                             hbox:
                                 spacing 10
@@ -547,7 +582,7 @@ screen curta_foto_grande(foto, indice):
                 textbutton __("Rever o curta: {nome}").format(nome=__(EMPRESAS_ROTAS[rota])):
                     style "painel_botao"
                     id ("curta_rever_" + rota)
-                    action Show("curta_filme", cenas=cenas, fim=Hide("curta_filme"))
+                    action Function(curta_abrir, cenas)
             textbutton _("Voltar ao quarto"):
                 style "painel_principal"
                 id "curta_grande_voltar"
