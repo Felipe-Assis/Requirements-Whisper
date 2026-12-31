@@ -107,13 +107,16 @@ screen quarto_ambiente(oculto=None):
             add quarto_objeto_imagem(oid) pos dados["pos"]
     # Foto que o jogador deixou no mural numa partida anterior (epilogo_vivo.rpy).
     # Não dá item, ponto nem registro; sai com um toque.
-    $ lembranca = epi_lembranca()
+    # As mais antigas ficam menores, cada uma com o próprio coração.
+    $ fotos = epi_lembrancas()
+    $ lembranca = fotos[0] if fotos else None
     if lembranca:
-        frame:
-            pos QUARTO_MURAL_FOTO
-            background Solid("#efe6d2")
-            padding (8, 8)
-            add epi_foto(lembranca["cg"], 300, 169)
+        if len(fotos) == 1:
+            use curta_foto_parede(lembranca, 0, QUARTO_MURAL_FOTO, 304, 171)
+        else:
+            use curta_foto_parede(lembranca, 0, (134, 120), 226, 127)
+            for i, foto in enumerate(fotos[1:5]):
+                use curta_foto_parede(foto, i + 1, ((384, 120), (384, 190), (134, 282), (250, 282))[i], 84, 47)
         textbutton _("Tirar a foto do mural"):
             style "epi_etiqueta"
             id "quarto_foto_tirar"

@@ -113,6 +113,14 @@ label epilogo_menu_final:
             $ renpy.full_restart()
         "Ver os créditos":
             call creditos_finais from _epilogo_creditos
+            if epi_mural_cg:
+                # Com foto na parede, o quarto volta aceso. Se ela foi mandada, o coração já está lá.
+                $ curta_voltou = True
+                scene bg quarto_noite
+                with fade
+                window hide
+                call epilogo_quarto_ficar from _epilogo_quarto_volta
+                jump epilogo_menu_final
             scene bg quarto_noite
             show epi_escuro
             with fade
