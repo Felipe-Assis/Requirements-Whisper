@@ -323,3 +323,17 @@ Em 30/12/2026 a gravação das vozes apareceu como interrompida pelo usuário. E
 ## Voz que passa na medida pode soar robotizada
 
 Em 31/12/2026, o dono ouviu a entrevista da Bia gravada em lote e achou a voz robotizada, pior que as amostras que ele já tinha aprovado. Dos 72 trechos, 49 foram ao gerador sem emoção, e “Égua! Eu achei…” virou “Égua, eu achei…”. O programa aceitava isso e dava nota máxima às frases neutras. Tom e energia medidos eram quase iguais aos das versões aprovadas. Escreva a fala enviada para o ouvido, com direção em toda frase, interjeição solta e exclamação onde há reação. Antes de gravar em volume, ponha uma cena curta para o dono ouvir ao lado da última versão aprovada. A voz do Samuel que ele achou abafada tinha 10 dB a menos de agudos que a escolhida: isso dá para medir. Regras em [diretrizes-higgs.md](vozes/diretrizes-higgs.md).
+
+## Cena com escolha nova pode ficar mais curta
+
+Em 31/12/2026, as cenas do tempo livre da Startup ganharam escolhas, o arquivo cresceu de 84 para 115 falas numa das semanas e a conta parecia boa. Quem joga, porém, lia de 10% a 37% menos: cada pessoa vê só uma alternativa, e as respostas tinham virado frases de três palavras. Contar falas do arquivo não mostra isso. Antes de juntar, rode `python tools/palavras_por_cena.py main <branch> game/story` e devolva a cena que encolheu.
+
+## Vários lotes de teste ao mesmo tempo travam a fila
+
+Em 31/12/2026, sete lotes de junção passavam à frente da fila comum e cada um repetia suítes do anterior. As outras frentes ficaram mais de uma hora sem rodar nada. Quando uma versão nova contém as anteriores, pare os lotes antigos, guarde o que já passou e rode só o que falta, uma vez, na versão nova. Deixe duas vagas para a fila comum (`VAGAS="6 5 4 3"`).
+
+## Referência de voz animada demais muda a pessoa
+
+Em 31/12/2026, 49 pessoas ganharam uma gravação de referência com emoção. Seis não passaram e sete passaram com o tom muito acima da voz aprovada: o Heitor, que é calmo, foi de 146 para 201 Hz. As emoções `surprise` e `elation`, com `!!`, empurram a voz para o agudo, e a faixa de tom do elenco é larga porque vale para as falas da cena.
+
+**Regra prática:** na gravação de referência, use a emoção do temperamento da pessoa e aceite só até 3,5 semitons de distância do centro da faixa dela. Confira o tom de cada uma antes de trocar a matriz. Está em [vozes](vozes/README.md).
