@@ -8,7 +8,7 @@ init python:
     ST_PLANTAO_DECISOES = {
         "desligar": _("Desligar o botão Excluir e avisar a Bia."),
         "corrigir": _("Corrigir no mesmo dia e repetir os testes."),
-        "esperar": _("Esperar mais relatos. O problema continuou até o dia seguinte."),
+        "esperar": _("Esperar mais relatos, com o botão ligado para 1 em cada 10 pessoas."),
     }
 
     def st_plantao_iniciar():
@@ -21,36 +21,55 @@ init python:
         if decisao == "desligar":
             store.st_granago_percentual = 0
 
-    def st_plantao_ampliar():
-        """Quinta cedo. Só cresce o que foi corrigido e testado de novo."""
-        if st_plantao and st_plantao["decisao"] == "corrigir":
-            store.st_granago_percentual = 100
+    def st_plantao_aplicar(fase):
+        """O que a decisão de quarta deixou na 1.0. Vale para o celular da Bia, o ícone e "O que mudou"."""
+        decisao = (st_plantao or {}).get("decisao")
+        if decisao == "desligar":
+            fase.update(decidida=decisao, patch=None,
+                        acoes=tuple(a for a in fase["acoes"] if a not in ("abrir", "cancelar", "confirmar", "desfazer")),
+                        mudanca=_("O botão Excluir foi desligado depois da ligação da Bia. O resto da 1.0 continua no ar."),
+                        pendencia=_("Ainda não dá para apagar um gasto."))
+        elif decisao == "corrigir":
+            # A pergunta usa o nome da linha: agora a hora separa um almoço do outro.
+            nomes = {"AL-17": _("Almoço das 12h40"), "AL-18": _("Almoço das 12h41")}
+            fase.update(decidida=decisao, patch="confirmar",
+                        linhas=[dict(l, nome=nomes.get(l["id"], l["nome"])) for l in fase["linhas"]],
+                        mudanca=_("Cancelar mantém o gasto, e a pergunta diz a hora de cada almoço."),
+                        pendencia=_("Dois gastos iguais no mesmo minuto ainda ficam com o mesmo nome.") if st_granago_percentual == 100 else
+                                  _("A Lorena ainda repete os passos da Bia nesta versão."))
 
     def st_plantao_fase(noite=False):
         versao = st_plantao["versao"]
-        decisao = st_plantao["decisao"] if noite else None
         linhas = st_amostra_granago("bia")
-        if decisao == "corrigir":
-            # A pergunta usa o nome da linha: agora a hora separa um almoço do outro.
-            nomes = {"AL-17": _("Almoço das 12h40"), "AL-18": _("Almoço das 12h41")}
-            linhas = [dict(l, nome=nomes.get(l["id"], l["nome"])) for l in linhas]
-        excluir = () if decisao == "desligar" else ("abrir", "cancelar", "confirmar", "desfazer")
-        return dict(linhas=linhas, versao=versao, ordem=("total", "lancamentos"), acoes=excluir, reenvio_unico=True,
-                    patch="abrir" if versao == "A" and decisao != "corrigir" else "confirmar")
+        if noite and versao == "A":
+            # O almoço que ela perdeu na fila não volta porque a equipe decidiu alguma coisa.
+            linhas = [l for l in linhas if l["id"] != "AL-18"]
+        fase = dict(linhas=linhas, versao=versao, ordem=("total", "lancamentos"), reenvio_unico=True,
+                    acoes=("abrir", "cancelar", "confirmar", "desfazer"), patch="abrir" if versao == "A" else "confirmar")
+        if noite:
+            st_plantao_aplicar(fase)
+        return fase
 
     def st_plantao_vista(noite=False):
         rotulo = _("Celular da Bia") if noite else _("Gastos da Bia · cópia")
         return st_vista_granago("st_plantao", st_plantao_fase(noite), rotulo, "frasco", st_plantao_operar, st_plantao_uso)
 
     def st_plantao_operar(uso, fase, acao, valor=None):
+        repetindo = not st_plantao["decisao"]
+        if repetindo and uso.get("viu"):
+            # A prova fica parada na tela. Para tentar de novo, é preciso repor.
+            return False
         alvo = uso["pendente"]
+        inteira = [l["id"] for l in uso["linhas"]] == [l["id"] for l in fase["linhas"]]
         if app_st_operar(uso, fase, acao, valor):
-            if acao == "cancelar":
-                # O caminho dela: abrir o segundo almoço e desistir.
-                uso["viu"] = uso.get("viu") or (alvo == "AL-18" and not uso.get("mexeu"))
+            if acao == "abrir":
+                uso["inteira"] = inteira
+            elif acao == "cancelar" and repetindo:
+                # O caminho dela, numa lista em que nada mais mudou: abrir o segundo almoço e desistir.
+                uso["viu"] = alvo == "AL-18" and uso["inteira"]
                 uso["outro"] = not uso["viu"]
             elif acao == "confirmar":
-                uso["mexeu"] = uso["outro"] = True
+                uso["outro"] = True
             store.st_plantao_uso = uso
         return False
 
@@ -64,7 +83,7 @@ init python:
                 return __("Você viu o problema acontecer."), __("O gasto saiu da lista assim que a pergunta abriu, e cancelar não trouxe de volta. O total foi de R$ 100 para R$ 80.")
             return __("Você viu o problema acontecer."), __("Cancelar funciona: o almoço ficou. O que falta é dizer qual almoço, porque os dois aparecem iguais na pergunta.")
         if uso.get("outro"):
-            return __("Não foi isso que a Bia fez."), __("Reponha os gastos, toque na lixeira do segundo almoço, o AL-18, e cancele.")
+            return __("Não foi isso que a Bia fez."), __("Reponha os gastos, toque na lixeira do segundo almoço e cancele.")
         if uso.get("pendente"):
             return __("A pergunta abriu."), __("Olhe a lista e o total atrás dela. Depois faça o que a Bia fez: cancele.")
         return __("Ainda não aconteceu nada."), __("Use o celular ao lado como a Bia usou. É uma cópia: os gastos dela não mudam.")
@@ -73,11 +92,10 @@ init python:
         if not st_plantao or not st_plantao["decisao"]:
             return []
         a = st_plantao["versao"] == "A"
-        corpo = __("O que foi publicado\nVersão {v}, para 1 em cada 10 pessoas.\n\nO que a Bia encontrou\n{achou}\n\nO que você decidiu\n{decidiu}\n\nDavi\n“{davi}”").format(
+        corpo = __("O que foi publicado\nVersão {v}, para 1 em cada 10 pessoas.\n\nO que a Bia encontrou\n{achou}\n\nO que você decidiu\n{decidiu}").format(
             v=st_plantao["versao"],
             achou=__("Cancelou a exclusão, e o gasto sumiu. O total foi de R$ 100,00 para R$ 80,00.") if a else __("Dois almoços iguais, e a pergunta não dizia qual seria apagado."),
-            decidiu=__(ST_PLANTAO_DECISOES[st_plantao["decisao"]]),
-            davi=__("Agora eu testo o cancelar antes do confirmar.") if a else __("Agora eu testo com dois gastos iguais."))
+            decidiu=__(ST_PLANTAO_DECISOES[st_plantao["decisao"]]))
         return [{"id": "st_doc_plantao", "titulo": _("Plantão da semana 8"), "origem": _("Quarta, depois do pico"),
                  "estado": _("Escrito a partir do que você fez"), "corpo": corpo}]
 
@@ -105,7 +123,7 @@ label st_plantao_quarta:
     menu (tipo="conversa"):
         "O que você diz à Bia?"
         "Me conta passo a passo. Vou repetir aqui.":
-            st_estudante "(chamada) Toquei na lixeira do segundo almoço. Aí eu desisti e cancelei. Depois olhei a lista e o total."
+            pass
         "Você fez certo em ligar. Quantas pessoas já têm isso, Davi?":
             st_estudante "(chamada) Fico aqui na linha, tá? Tô na fila do bandejão mesmo."
             hide st_estudante
@@ -115,6 +133,9 @@ label st_plantao_quarta:
             call screen st_plantao_alcance
             window auto
             $ rw_audio_activity = False
+            show st_estudante portrait at retrato_remoto
+            with dissolve
+    st_estudante "(chamada) Toquei na lixeira do segundo almoço. Aí eu desisti e cancelei. Depois olhei a lista e o total."
     hide st_estudante
     with dissolve
 
@@ -134,7 +155,7 @@ label st_plantao_quarta.repetir:
         st_mobile "Pô, é a versão antiga. Ela tira da lista e só depois pergunta."
     else:
         st_mobile "Mano, o cancelar tá certinho. É a pergunta que não diz qual almoço."
-    st_techlead "Nove em cada dez pessoas ainda não receberam o botão. Dá pra desligar pela flag, e dá pra trocar sem passar pela loja: as duas versões e o texto da pergunta já tão no servidor."
+    st_techlead "Nove em cada dez pessoas ainda não receberam o botão. Dá pra desligar, e dá pra trocar sem passar pela loja: as duas versões e o texto da pergunta já tão no servidor."
     menu (tipo="trabalho"):
         st_techlead "E agora?"
         "Desligar o botão Excluir hoje e avisar a Bia.":
@@ -144,7 +165,7 @@ label st_plantao_quarta.repetir:
         "Corrigir hoje e repetir os mesmos testes.":
             $ st_plantao_decidir("corrigir")
             st_mobile "Bora! Eu troco e a Lorena repete os passos da Bia. Os mesmos, na mesma ordem."
-            st_techlead "E segue em um pra dez até passar. Se passar, à noite vai pra metade, e amanhã cedo pra todo mundo."
+            st_techlead "E segue em um pra dez até passar. Se passar tudo, amanhã cedo vai pra todo mundo."
         "Esperar mais relatos antes de mexer.":
             $ st_plantao_decidir("esperar")
             st_techlead "É uma escolha. Com uma ligação só, a gente não sabe se é ela ou se é todo mundo."
@@ -186,23 +207,66 @@ label st_plantao_noite:
     return
 
 
+# Quinta cedo: só cresce o que foi corrigido e testado de novo.
+label st_plantao_quinta:
+    if not st_plantao or st_plantao["decisao"] != "corrigir":
+        return
+    $ set_time(9, 0)
+    scene bg startup_coworking_chegada
+    show st_qualidade neutral at st_lugar("entre")
+    show st_techlead neutral at st_lugar("ponta")
+    with (fade if im_animacoes_ligadas() else None)
+    "{i}Quinta-feira, nove da manhã. Lorena chega com um celular em cada mão.{/i}"
+    st_qualidade "Repeti os passos da Bia três vezes, nos dois. Cancelei, e ficou tudo no lugar. Confirmei, e saiu só o que eu pedi."
+    $ st_granago_percentual = 100
+    st_techlead "Então agora vai pra todo mundo. Às nove da manhã, com a equipe inteira acordada. Aprendi."
+    hide st_qualidade
+    hide st_techlead
+    with dissolve
+    return
+
+
 init python:
     def st_plantao_fala_noite():
         uso = st_plantao_uso or {}
-        decisao, versao = st_plantao["decisao"], st_plantao["versao"]
+        decisao, a = st_plantao["decisao"], st_plantao["versao"] == "A"
+        pendente, aviso = uso.get("pendente"), uso.get("aviso")
+        alvo = (uso.get("alvo") or {}).get("id")
         if decisao == "desligar":
+            if a:
+                return _("O botão de excluir sumiu daqui. O almoço que foi embora era o repetido, por sorte. Vocês me avisam quando o botão voltar?")
             return _("O botão de excluir sumiu, mas os meus gastos estão certos. Vocês me avisam quando ele voltar?")
         if decisao == "esperar":
+            if a:
+                if pendente:
+                    return _("Olha a lista atrás da pergunta. Eu nem respondi, e ele já saiu.")
+                if aviso == "cancelar":
+                    return _("Foi bem assim que eu perdi o outro. Esse eu lanço de novo, pode deixar.")
+                return _("Continua igual por aqui, com um almoço a menos. Eu tô anotando no papel enquanto isso.")
+            if pendente in ("AL-17", "AL-18"):
+                return _("Viu? São dois almoços, e ele não diz qual é.")
+            if aviso == "confirmar" and alvo in ("AL-17", "AL-18"):
+                return _("E agora, foi o certo? Não dá pra saber! Toca em Desfazer.")
             return _("Continua igual por aqui. Pode testar. Eu tô anotando no papel enquanto isso.")
-        if uso.get("pendente"):
-            return _("Olha aí, agora ele diz qual almoço é! Cancela, pra você ver.")
-        if uso.get("aviso") == "cancelar":
-            return _("Cancelou e o almoço ficou. Brigada por terem mexido nisso hoje!")
-        if uso.get("aviso") == "confirmar":
-            return _("Esse eu queria mesmo apagar, era o repetido. E o total bateu!")
-        if versao == "B":
-            return _("Agora ele diz qual almoço é, com a hora e o número. Testa aí: toca na lixeira e cancela.")
-        return _("Agora eu cancelo e o almoço fica. Testa aí: toca na lixeira e cancela.")
+        if pendente:
+            if a:
+                return _("Abriu a pergunta, e o gasto continua na lista, tá vendo? Agora cancela.")
+            if pendente in ("AL-17", "AL-18"):
+                return _("Olha aí, agora ele diz qual almoço é! Cancela, pra você ver.")
+            return _("Esse não é almoço, mas ele também diz direitinho qual é. Cancela.")
+        if aviso == "cancelar":
+            return _("Cancelou, e o gasto ficou. Brigada por terem mexido nisso hoje!")
+        if aviso == "confirmar":
+            if alvo == "AL-18":
+                return _("Esse eu queria mesmo apagar, era o repetido. E o total bateu!")
+            if alvo == "AL-17" and not a:
+                return _("Esse era o das 12h40, o primeiro. O repetido é o outro! Toca em Desfazer.")
+            return _("Opa, esse não era pra sair! Toca em Desfazer.")
+        if aviso == "desfazer":
+            return _("Voltou. Ufa!")
+        if a:
+            return _("Dessa vez eu cancelo, e o gasto fica. Testa aí: toca na lixeira e cancela.")
+        return _("Agora ele diz qual almoço é, com a hora. Testa aí: toca na lixeira e cancela.")
 
 
 # Opcional. Os números são os do lançamento: uma pessoa em cada dez, um relato.
@@ -248,7 +312,7 @@ screen st_plantao_repetir():
         vbox:
             spacing 22
             text _("O que a Bia contou") style "nb_titulo"
-            for n, (passo, feito) in enumerate(((_("Tocou na lixeira do segundo almoço, o AL-18"), viu or uso["pendente"] == "AL-18"), (_("Desistiu e cancelou"), viu), (_("Olhou a lista e o total"), viu))):
+            for n, (passo, feito) in enumerate(((_("Tocou na lixeira do segundo almoço"), viu or uso["pendente"] == "AL-18"), (_("Desistiu e cancelou"), viu), (_("Olhou a lista e o total"), viu))):
                 text (("✓ " if feito else "%d. " % (n + 1)) + __(passo)) style "nb_texto" size tam
             frame:
                 style "nb_cartao"

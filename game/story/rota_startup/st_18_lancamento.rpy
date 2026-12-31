@@ -165,7 +165,7 @@ label st_18_lancamento:
     $ localidades_conteudo_limpar()
     call st_letra_escreve from _st18_letra_escreve
     call st_plantao_noite from _st18_plantao_noite
-    $ st_plantao_ampliar()
+    call st_plantao_quinta from _st18_plantao_quinta
 
     # Quinta: todos estão juntos no demo day.
     $ set_available()

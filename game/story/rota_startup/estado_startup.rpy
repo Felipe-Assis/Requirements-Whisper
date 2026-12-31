@@ -82,13 +82,15 @@ init python:
 
     def st_liberar_granago():
         """Na aprovação da loja, na semana 8. O plantão decide se amplia."""
-        if not st_granago_revisao or st_granago_percentual:
+        if not st_granago_revisao or st_granago_percentual or st_plantao:
             return False
         store.st_granago_percentual = 10
         return True
 
     def st_versao_bia():
-        return st_granago_revisao if st_granago_percentual else None
+        """A 1.0 que a Bia recebeu. Desligar o botão na quarta não tira o aplicativo do ar."""
+        no_ar = st_granago_percentual or (st_plantao or {}).get("decisao")
+        return st_granago_revisao if no_ar else None
 
 default st_d02_mvp = False
 default st_d04_roteiro = False

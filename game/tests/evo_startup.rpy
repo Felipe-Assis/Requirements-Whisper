@@ -13,6 +13,39 @@ init python in rw_startup:
         w = store.renpy.get_widget(tela, wid)
         return "".join(str(t) for t in w.text) if w else None
 
+    def do_botao(foco, w):
+        """Num textbutton, o id é do texto, e o foco é do botão em volta."""
+        return w is not None and (foco is w or getattr(foco, "child", None) is w)
+
+    def em_foco(tela, wid):
+        return do_botao(store.renpy.display.focus.get_focused(), store.renpy.get_widget(tela, wid))
+
+    def da_para_tocar(tela, wid):
+        w = store.renpy.get_widget(tela, wid)
+        return any(do_botao(f.widget, w) for f in store.renpy.display.focus.focus_list)
+
+    def toca(acao, valor=None):
+        """Um gesto na cópia da cozinha, como os botões fazem."""
+        uso = store.deepcopy(store.st_ensaio_casa["uso"] or store.st_casa_vista()["uso"])
+        store.st_casa_operar(uso, store.st_casa_fase(), acao, valor)
+
+    def lanca(conta, centavos):
+        toca("conta", conta)
+        store.st_ensaio_casa = dict(store.st_ensaio_casa, centavos=centavos)
+        toca("lancar")
+
+    def indice(texto):
+        """Posição da opção no menu aberto; a última quando ela não está ali."""
+        opcoes = [i.caption for i in store.renpy.get_screen("choice").scope["items"]]
+        return opcoes.index(texto) if texto in opcoes else len(opcoes) - 1
+
+    def dedo_em(wid, folga=0):
+        """O dedo desenhado da Bia cai no botão (ou a menos de folga dele)."""
+        x, y = store.ST_LETRA_DEDO[store.st_letra_resultado()[0]][bool(store.persistent.texto_maior)]
+        alvo = store.renpy.get_widget("st_letra_bia", wid)
+        f = next(f for f in store.renpy.display.focus.focus_list if do_botao(f.widget, alvo))
+        return f.x - folga <= x <= f.x + f.w + folga and f.y - folga <= y <= f.y + f.h + folga
+
     # O papel em discussão, e o celular quando ele aparece, inteiros acima do selo e da primeira opção.
     def papel_livre():
         papel = store.renpy.get_widget("st_regra", "st_regra_papel")
@@ -68,6 +101,24 @@ label rw_startup_plantao:
     call st_plantao_quarta
     call st_plantao_noite
     "fim do plantão"
+    return
+
+default rw_startup_decisao = None
+
+label rw_startup_decidido:
+    $ st_plantao_iniciar()
+    $ st_plantao_decidir(rw_startup_decisao)
+    "Decisão tomada."
+    return
+
+label rw_startup_noite:
+    call st_plantao_noite
+    "fim da noite"
+    return
+
+label rw_startup_quinta:
+    call st_plantao_quinta
+    "fim da quinta"
     return
 
 testsuite evo_startup:
@@ -765,6 +816,11 @@ testsuite evo_startup_capturas:
         screenshot rw_startup.cap("j01_decidir_" + modo)
         click "Corrigir hoje e repetir os mesmos testes."
         advance until screen "st_plantao_bia"
-        click id "app_excluir_AL-18"
+        # Na A, o segundo almoço já foi embora.
+        click id ("app_excluir_AL-17" if versao == "A" else "app_excluir_AL-18")
         pause 0.6
         screenshot rw_startup.cap("j01_noite_" + modo)
+        run Jump("rw_startup_quinta")
+        advance until "Repeti os passos da Bia"
+        pause 0.6
+        screenshot rw_startup.cap("j01_quinta_" + modo)

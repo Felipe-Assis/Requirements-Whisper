@@ -66,4 +66,6 @@ init python:
                                 acoes=("lancar", "excluir_conta"),
                                 mudanca=_("Reenviar o mesmo gasto não duplica o lançamento."),
                                 pendencia=_("A exclusão de gastos ainda não chegou para este grupo."))
+                else:
+                    st_plantao_aplicar(fase)
         return fase
