@@ -270,6 +270,7 @@ label scene_19_testes_seguranca:
     # Fechamento: Reflexão e estatísticas
     scene bg escritorio_interior_noite_ocupado
     with fade
+    call saude_ficha_volta from _s19_ficha_volta
     "{i}No fim do expediente, você guarda no checklist os resultados e o que falta testar.{/i}"
 
     # Feedback final e conquistas

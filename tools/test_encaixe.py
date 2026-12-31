@@ -78,11 +78,13 @@ LUGARES = {
     "developer_security mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy",),
     "developer_test cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
     "developer_test mesa": (
-        "act1_descoberta/scene_3_reuniao_inicial.rpy", "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy"),
+        "act1_descoberta/scene_3_reuniao_inicial.rpy", "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+        "act5_implementacao/scene_19_ficha_volta.rpy"),
     "doutora_1 mesa": (
         "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy"),
     "doutora_2 mesa": (
-        "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy"),
+        "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_19_ficha_volta.rpy",
+        "act5_implementacao/scene_21_avaliacao_final.rpy"),
     "favor_guto banco": ("passeio guto_praca",),
     "favor_guto mesa": ("favores/05_jantar.rpy",),
     "favor_guto mesa_*": ("favores/18_conta_sopa.rpy",),

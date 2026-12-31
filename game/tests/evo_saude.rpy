@@ -219,6 +219,86 @@ testsuite evo_saude:
         pause 0.4
         screenshot rw_insp.cap("j02_7_folha" + sufixo, modo[0])
 
+    # H11 ----------------------------------------------------------------
+    testcase ficha_cada_corte:
+        parameter caso = [(2, "A maior durou quanto?", "Quase. O fim da última frase não voltou."), (3, "um am... um amigo?", "Voltou tudo."), (4, "Depois do ca... do quê?", "E se a rede ficar fora a tarde toda?")]
+        run Jump("saude_ficha_volta")
+        advance until screen "saude_ficha_acoes"
+        if eval caso[0] > 2:
+            click id "sa_ficha_esperar"
+            pause until eval renpy.get_screen("saude_ficha_acoes") and renpy.get_screen("saude_ficha_acoes").scope["respostas"] == 3
+        if eval caso[0] > 3:
+            click id "sa_ficha_esperar"
+            pause until eval renpy.get_screen("saude_ficha_acoes") and renpy.get_screen("saude_ficha_acoes").scope["respostas"] == 4
+            assert eval renpy.get_widget("saude_ficha_acoes", "sa_ficha_esperar") is None
+        run FileSave("evo_sa_ficha", confirm=False)
+        click id "sa_ficha_cabo"
+        pause until not screen "saude_ficha_acoes"
+        assert eval saude_ficha_corte == caso[0]
+        run FileLoad("evo_sa_ficha", confirm=False)
+        pause until screen "saude_ficha_acoes"
+        assert eval saude_ficha_corte < caso[0]
+        click id "sa_ficha_cabo"
+        advance until screen "saude_ficha_acoes"
+        click id "sa_ficha_religar"
+        advance until screen "saude_ficha_lista"
+        click id "sa_ficha_continuar"
+        pause until screen "say"
+        assert eval renpy.get_screen("saude_ficha_quadro").scope["situacao"] == "volta"
+        advance until screen "choice"
+        assert eval rw_evo_sa.falou(caso[1])
+        assert not screen "saude_ficha_quadro"
+        click expression caso[2]
+        advance until screen "sa_folha"
+        advance until eval rw_evo_sa.falou("Vou cobrar")
+        run FileDelete("evo_sa_ficha", confirm=False)
+
+    testcase ficha_volta_a_fala:
+        run Jump("saude_ficha_volta")
+        advance until screen "saude_ficha_acoes"
+        click id "sa_ficha_cabo"
+        pause until screen "say"
+        assert eval saude_ficha_corte == 2
+        run Rollback()
+        pause until screen "saude_ficha_acoes"
+        assert eval saude_ficha_corte == 0
+        click id "sa_ficha_esperar"
+        pause until eval renpy.get_screen("saude_ficha_acoes") and renpy.get_screen("saude_ficha_acoes").scope["respostas"] == 3
+
+    testcase ficha_capturas:
+        parameter modo = [(False, False), (True, False), (False, True)]
+        $ rw_evo_sa.modo(maior=modo[0], so_texto=modo[1])
+        $ sufixo = "_so_texto" if modo[1] else ""
+        run Jump("saude_ficha_volta")
+        advance until eval rw_evo_sa.falou("fumo desde os quinze")
+        pause 0.6
+        screenshot rw_insp.cap("h11_1_consulta" + sufixo, modo[0])
+        advance until screen "saude_ficha_acoes"
+        click id "sa_ficha_esperar"
+        pause until eval renpy.get_screen("saude_ficha_acoes") and renpy.get_screen("saude_ficha_acoes").scope["respostas"] == 3
+        pause 0.5
+        screenshot rw_insp.cap("h11_2_cabo" + sufixo, modo[0])
+        click id "sa_ficha_cabo"
+        pause until not screen "saude_ficha_acoes"
+        advance until screen "saude_ficha_acoes"
+        pause 0.5
+        screenshot rw_insp.cap("h11_3_fora" + sufixo, modo[0])
+        click id "sa_ficha_religar"
+        advance until screen "saude_ficha_lista"
+        pause 0.3
+        screenshot rw_insp.cap("h11_4_lista" + sufixo, modo[0])
+        click id "sa_ficha_continuar"
+        advance until eval rw_evo_sa.falou("Só faltou o fim dessa última")
+        pause 0.5
+        screenshot rw_insp.cap("h11_5_volta" + sufixo, modo[0])
+        advance until screen "choice"
+        pause 0.4
+        screenshot rw_insp.cap("h11_6_pergunta" + sufixo, modo[0])
+        click "Quase. O fim da última frase não voltou."
+        advance until screen "sa_folha"
+        pause 0.5
+        screenshot rw_insp.cap("h11_7_folha" + sufixo, modo[0])
+
 # A mesma montagem do motor do tempo livre: o fundo da recepção e o conteúdo.
 label rw_teste_balcao:
     $ set_time(16, 0)
