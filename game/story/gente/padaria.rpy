@@ -1,6 +1,7 @@
 # Padaria da esquina, em Laranjeiras: quem mora ou passa por perto da república.
 
 label convivencia_rafa_padaria:
+    $ rw_audio_gesto("cup_place", .36, "<to 0.15>")
     "{i}[NOME_NPC_ROOMMATE] está no balcão com um café pela metade. Do lado, um saco com dois pães e a carteira aberta, sem nada dentro.{/i}"
     call gente_parada("npc_roommate") from _gente_rafa_padaria
     if _return == "passou":
@@ -36,6 +37,7 @@ label convivencia_ademar_padaria:
     if time_period() != "noite":
         $ cam25_corta()
         $ gente_detalhe("mesa", "gente_vapor_cafe", 1195, 540)
+        $ rw_audio_gesto("cup_place", .32, "<to 0.15>")
         with corte_de_plano
         "{i}Na mesa dele, um café e um pão na chapa, cortado em dois.{/i}"
         hide gente_detalhe
@@ -57,6 +59,7 @@ label convivencia_ademar_padaria:
 
 
 label convivencia_dora_padaria:
+    $ rw_audio_gesto("saco_pao")
     "{i}[NOME_FAVOR_DORA] pega um pão de queijo, deixa o dinheiro no balcão e já está virada para a porta.{/i}"
     call gente_parada("favor_dora") from _gente_dora_padaria
     if _return == "passou":

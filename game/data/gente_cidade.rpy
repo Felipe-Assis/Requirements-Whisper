@@ -150,10 +150,14 @@ init 12 python hide:
 
 # Depois de audio_local.rpy (init 20), que lê o manifesto.
 init 26 python hide:
+    for plano in ("tarde", "noite", "mesa", "balcao"):
+        RW_AUDIO["bindings"]["bg gente_padaria_" + plano]["ambience"] = RW_AUDIO_ASSETS["ambience"]["padaria"]
     for luz in ("dia", "noite"):
-        RW_AUDIO["bindings"]["bg gente_padaria_salao_" + luz] = RW_AUDIO["bindings"]["bg cafe_esquina_tarde"]
+        RW_AUDIO["bindings"]["bg gente_padaria_salao_" + luz] = dict(
+            RW_AUDIO["bindings"]["bg cafe_esquina_tarde"], ambience=RW_AUDIO_ASSETS["ambience"]["padaria"])
     for plano in ("chegada", "beira", "gol", "mar"):
-        RW_AUDIO["bindings"]["bg gente_campo_" + plano] = RW_AUDIO["bindings"]["bg aterro_parque_tarde"]
+        RW_AUDIO["bindings"]["bg gente_campo_" + plano] = dict(
+            RW_AUDIO["bindings"]["bg aterro_parque_tarde"], ambience=RW_AUDIO_ASSETS["ambience"]["campo_sabado"])
     for meio in ("onibus", "metro"):
         musica, ambiente = CIDADE_SONS[meio]
         RW_AUDIO["bindings"]["bg gente_" + meio] = {"music": RW_AUDIO_ASSETS["music"][musica],

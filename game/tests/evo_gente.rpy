@@ -595,22 +595,27 @@ testsuite evo_gente:
         screenshot rw_insp.cap("evo_gente_encontro_%s" % caso[1])
 
     # Com movimento, a bola anda e o cartão vira; o quadro final é o mesmo de quem desligou.
+    # O chute soa quando a bola sai do pé, e o apito só no fim, nos dois modos.
     testcase jogo_com_movimento:
-        parameter caso = [("joga", 0, "passe"), ("joga", 1, "chute"), ("beira", 2, "cartao")]
+        parameter caso = [("joga", 0, "passe", True), ("joga", 1, "chute", True), ("beira", 2, "cartao", True), ("joga", 0, "passe_parado", False), ("beira", 2, "cartao_parado", False)]
         python:
-            persistent.vida_movimento = True
+            persistent.vida_movimento = caso[3]
             evo_gente_base(6)
             evo_gente_favor("copa_aterro", 6, ("combinar", "conferir"))
             gente_copa_mudar(pedido=caso[0], placar=True)
         run Call("evo_gente_chamar", "gente_campeonato", 6)
         advance until screen "choice"
+        $ RW_AUDIO_LOG[:] = []
         click id ("choice_opcao_%d" % caso[1])
-        pause 0.45
+        pause 0.3
+        assert eval (("sfx", "chute") in RW_AUDIO_LOG) == (caso[0] == "joga") and ("sfx", "apito_campo") not in RW_AUDIO_LOG
         screenshot rw_insp.cap("evo_gente_mov_%s_1" % caso[2])
         pause 0.5
         screenshot rw_insp.cap("evo_gente_mov_%s_2" % caso[2])
         pause 1.5
         screenshot rw_insp.cap("evo_gente_mov_%s_3" % caso[2])
+        run Function(evo_gente_responder, (), _update_screens=False) until "assobia com dois dedos"
+        assert eval [v for k, v in RW_AUDIO_LOG if k == "sfx"][-1] == "apito_campo"
         run Function(evo_gente_responder, (), _update_screens=False) until "Fim da cena."
         $ persistent.vida_movimento = False
 

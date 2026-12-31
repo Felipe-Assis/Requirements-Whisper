@@ -238,6 +238,7 @@ label gente_campeonato(semana):
     call gente_jogo_lance(gj_joga) from _gente_jogo_lance
     if "developer_test" in gente_convidados():
         call gente_jogo_momento("developer_test") from _gente_jogo_momento_cesar
+    $ rw_audio_gesto("apito_campo")
     "{i}Aos vinte minutos, [NOME_COPA_DANILO] assobia com dois dedos.{/i}"
     copa_renato "Fim de jogo! E agora, pelo amor de Deus, alguém me arruma uma água?"
 
@@ -276,6 +277,7 @@ label gente_campeonato(semana):
 label gente_jogo_momento(quem):
     if quem == "favor_nina":
         scene bg gente_campo_gol
+        $ rw_audio_gesto("rede_campo", .32)
         $ gente_mostrar(quem, gente_uniforme(quem, "jogando"), planos_pessoa(1010, 981, 0.50))
         # Vem de longe, no meio do gol, até as luvas.
         $ gente_bola_vai((1330, 330, 0.03), (1330, 330, 0.03, 0.9), (1015, 545, 0.075, 0.6))
@@ -320,6 +322,7 @@ label gente_jogo_momento(quem):
             "{i}[NOME_CO_DEV] corre para o lado certo até a virada. Aí os times trocam de campo, e ele demora a notar.{/i}"
             co_dev "Ué! Por que tá todo mundo indo pra lá?"
         elif quem == "joice":
+            $ rw_audio_gesto("chute")
             "{i}[NOME_JOICE] fecha os olhos, chuta e acerta. A bola sai pela lateral, bem forte, na direção do carrinho de coco.{/i}"
             $ gente_mostrar(quem, gente_uniforme(quem, "comemorando"))
             joice "Acertei! Foi gol? Não foi, né? Mas acertei!"
@@ -330,6 +333,7 @@ label gente_jogo_momento(quem):
 label gente_jogo_lance(joga):
     if joga:
         scene bg gente_campo_gol
+        $ rw_audio_gesto("rede_campo", .32)
         show copa_tomas a_aberto at planos_pessoa(420, 733, 0.22)
         show copa_danilo camisa23_neutral at planos_pessoa(1680, 1010, 0.507)
         show gente_bola at planos_objeto(*GENTE_BOLA_NO_PE)
@@ -340,10 +344,12 @@ label gente_jogo_lance(joga):
             "Tocar para o Tomás":
                 # Do passe ao pé de Tomás, dali à trave esquerda, e de volta.
                 $ gente_bola_vai(GENTE_BOLA_NO_PE, (470, 738, 0.045, 0.7), (612, 560, 0.04, 0.4), (800, 752, 0.05, 0.6))
+                $ rw_audio_gesto("chute")
                 "{i}O passe sai torto, mas chega. [NOME_COPA_TOMAS] chuta de primeira. A bola bate na trave e volta.{/i}"
                 copa_renato "Na trave! Na TRAVE! O mar ouviu essa!"
             "Chutar para o gol":
                 $ gente_bola_vai(GENTE_BOLA_NO_PE, (1130, 470, 0.05, 0.45), (1180, 130, 0.045, 0.9))
+                $ rw_audio_gesto("chute")
                 "{i}O goleiro das Amendoeiras espalma para cima. Por um segundo os dois times param e olham a bola no céu.{/i}"
                 copa_renato "Subiu! Continua subindo! Alguém avisa o aeroporto!"
             "Pisar na bola e esperar":
