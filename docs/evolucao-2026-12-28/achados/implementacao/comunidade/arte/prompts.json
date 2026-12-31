@@ -387,5 +387,13 @@
       "game/images/favores/animais/pingo_guia.png"
     ],
     "espacial": false
+  },
+  {
+    "id": "orelha_dourada",
+    "prompt": "Edite este sprite PNG do jogo. Faça a variante da hora dourada, mudando SOMENTE a iluminação. Mantenha rigorosamente a imagem, proporção 3:2, área transparente, linhas, composição e posição de cada detalhe. Na mesma posição no canto inferior direito, desenho anime de trás da cabeça de um cão caramelo de orelha caída com coleira verde petróleo e fivela. Está em primeiro plano de costas para a câmera contra o sol poente. O lombo e o centro da orelha estão na sombra muito mais escuros, marrom acobreado com sombras levemente ameixa, a coleira escura. O topo da cabeça e o contorno externo superior da orelha recebem uma linha de luz quente desenhada, bem visível e fina, dourada, clara cor de mel, luz baixa vindo de cima à esquerda. Não acrescentar nada, sem glow fora da silhueta, sem chão nem cenário, sem desfoque, sem olhos, sem completar as partes fora do quadro. Mantenha o fundo transparente alfa verdadeiro. É essencial não alterar o formato da cabeça e preservar o corte nas bordas direita e inferior.",
+    "refs": [
+      "game/images/planos_g2/ladeira/rente/orelha.webp"
+    ],
+    "espacial": false
   }
 ]

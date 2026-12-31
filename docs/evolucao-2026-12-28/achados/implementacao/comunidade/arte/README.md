@@ -59,3 +59,7 @@ Use `ladeira_laje(luz, aponta="samuel")` ou `aponta="yasmin"` para erguer um bra
 ## Prova de câmera
 
 Rode [prova_ladeira](../../../../../../game/tests/ladeira_planos.rpy) com `test prova_ladeira` numa cópia sem saves, conforme o guia do projeto. Aponte `RW_INSPECAO_DIR` para uma pasta existente para receber 19 capturas. O teste compara o quadro inicial com a volta e com o corte imediato durante o movimento. Também mostra a vista e o fim com movimento desligado e uma fala em Texto maior. A taxa no console mede desenhos internos do SDK durante a vista e pode exceder a frequência do monitor.
+
+## Retoques de 31/12/2026
+
+A variante `orelha_dourada` de Pingo usa o mesmo recorte de 750 × 500 da tarde, com contraluz no alto da orelha e sombra no corpo. As duas recebem o mesmo desfoque no jogo. A referência é a peça da tarde em PNG.
