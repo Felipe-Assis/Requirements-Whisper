@@ -86,10 +86,13 @@ testsuite evo_emotes:
         assert eval not {"riso", "preocupacao", "confusao"}.intersection(VN_EMOTES)
 
     testcase retratos:
+        parameter cid = ["developer_requirements", "st_mentora", "st_mobile"]
         $ rw_p05_chat = {"developer_requirements": "exclamacao", "st_mentora": "gota", "st_mobile": "exclamacao"}
-        assert eval all(VN_EMOTE_RETRATO[CHAT_EMOTES_ROTEIRO[(cid, "apresentacao", None)]] == tipo for cid, tipo in rw_p05_chat.items())
-        assert eval set(VN_EMOTE_RETRATO.values()) <= set(VN_EMOTES)
-        assert eval all(renpy.render(chat_emote_roteiro(cid, [("assistant", __(_chat_resposta_curada(cid, "apresentacao", None)))]), 100, 100, 0, 0).get_size() == (56, 56) for cid in rw_p05_chat)
+        assert eval CHAT_EMOTES_ROTEIRO[(cid, "apresentacao", None)] == rw_p05_chat[cid]
+        assert eval set(CHAT_EMOTES_ROTEIRO.values()) <= set(VN_EMOTES)
+        $ conversa_entregar(cid, "roteiro:apresentacao::assistant", cid, "Oi!")
+        assert eval chat_sinal(cid) is not None
+        assert eval renpy.render(chat_sinal(cid), 100, 100, 0, 0).get_size() == (56, 56)
 
     testcase folhas:
         parameter rota = ["saude", "startup", "corporativo"]

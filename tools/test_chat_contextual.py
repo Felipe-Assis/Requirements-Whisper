@@ -17,6 +17,8 @@ class ChatTests(unittest.TestCase):
         self.store.contato_co_mentora = True
         self.store.contato_developer_requirements = True
         self.store.agenda_semanas = {}
+        self.store.rw_conversas, self.store.rw_conversas_lidas = {}, set()
+        self.store.game_hour, self.store.game_minute, self.store.im_noites_inicio = 9, 0, {}
         self.rota = 'startup'
         self.route = {'produto': 'app GranaGo', 'contacts_order': ['st_mentora', 'st_mobile', 'st_estudante'], 'records': [{'id': 'st_reg_mvp', 'title': 'MVP', 'text': 'SOLUCAO PRIVADA DO NOTEBOOK'}, {'id': 'st_reg_elicitacao', 'title': 'Entrevista', 'text': 'OUTRA SOLUCAO PRIVADA'}]}
         self.ns = {'store': self.store, '_': lambda s: s, '__': lambda s: s,
@@ -26,6 +28,7 @@ class ChatTests(unittest.TestCase):
                    'route_records': lambda route=None: self.route['records'],
                    'AMIGOS_DATA': {cid: {} for cid in ('st_mentora', 'st_mobile', 'developer_test', 'developer_coding')}}
         load_init('game/data/chat_fatos.rpy', self.ns)
+        load_init('game/logic/conversas.rpy', self.ns)
         load_init('game/logic/chat_contexto.rpy', self.ns)
         load_init('game/python/chat_backend.rpy', self.ns)
 

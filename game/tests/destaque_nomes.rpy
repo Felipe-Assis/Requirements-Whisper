@@ -70,8 +70,21 @@ init 21 python in rw_destaque:
         renpy.get_screen(tela).visit_all(lambda d: achados.append(d) if isinstance(d, renpy.store.TextoDestaque) else None)
         return sum(cores(d) for d in achados)
 
+    def escuro_mudou():
+        # A regra de antes do balão claro, para provar que o fundo escuro continua igual.
+        import colorsys
+        def antiga(cor, fundo):
+            h, l, s = colorsys.rgb_to_hls(*renpy.store.Color(cor).rgb)
+            nova = cor
+            while destaque_contraste(nova, fundo) < DESTAQUE_CONTRASTE and l < 1.0:
+                l = min(1.0, l + 0.01)
+                nova = renpy.store.Color(rgb=colorsys.hls_to_rgb(h, l, s)).hexcode
+            return nova
+        return [(n, f) for f in ("#22343a", "#2a333d", "#24425e", "#000000")
+                for n, c in list(DESTAQUE_PESSOAS.items()) + [("lugar", COR_LUGAR)] if destaque_cor(c, f) != antiga(c, f)]
+
     def sem_contraste():
-        return [(n, f) for f in ("#22343a", "#2a333d", "#24425e")
+        return [(n, f) for f in ("#22343a", "#2a333d", "#24425e", "#ffffff", "#e6dcfb", "#d9e6fd", "#eedfe9", "#dfe6ee")
                 for n, c in list(DESTAQUE_PESSOAS.items()) + [("lugar", COR_LUGAR)]
                 if destaque_contraste(destaque_cor(c, f), f) < DESTAQUE_CONTRASTE]
 
@@ -104,6 +117,7 @@ testsuite destaque_nomes:
 
     testcase cores_e_contraste:
         assert eval rw_destaque.sem_contraste() == []
+        assert eval rw_destaque.escuro_mudou() == []
         assert eval DESTAQUE_PESSOAS["Lorena"] == COR_ST_QUALIDADE and DESTAQUE_PESSOAS["Helena"] == favor_helena.who_args["color"]
         # Cor que já se lê sobre a caixa não muda.
         assert eval destaque_cor(COR_ST_ESTUDANTE, "#22343a") == COR_ST_ESTUDANTE

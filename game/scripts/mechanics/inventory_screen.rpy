@@ -48,7 +48,7 @@ screen inventory_tile(item_id):
             hovered SetVariable("selected_item_description", ITENS_DESC[item_id])
             unhovered SetVariable("selected_item_description", "")
             if item_id == "celular":
-                action [Hide("inventory_screen"), Show("contacts_screen")]
+                action [Hide("inventory_screen"), Call("celular_abrir")]
             elif item_id == "notebook":
                 action [Hide("inventory_screen"), Show("notebook_registros")]
             elif item_id in ("garrafinha", "caneta"):
@@ -118,7 +118,8 @@ screen inventory_screen():
                             style "nb_botao"
                             id "inventory_tocador"
                             action Show("music_player")
-                    elif rw_player_reward_available():
+                    elif rw_player_reward_available() and not renpy.has_screen("app_tocador"):
+                        # Com o aplicativo Tocador, a novidade chega pelo celular.
                         textbutton _("Recompensa disponível · receber o tocador"):
                             style "nb_botao"
                             id "inventory_receber_tocador"
@@ -162,7 +163,8 @@ screen inventory_button():
             xpos 22
             ypos (HUD_TOPO + 6)
             xysize (128, 128)
-            focus_mask True
+            # Sempre o contorno da fechada: o da aberta é outro e, na borda, o foco entrava e saía sem parar.
+            focus_mask "item mochila_idle"
         # O mesmo resumo escrito aparece no hover e no foco por teclado.
         $ dica_mochila = GetTooltip()
         if dica_mochila:

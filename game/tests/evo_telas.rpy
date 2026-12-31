@@ -244,7 +244,7 @@ testsuite evo_telas:
 
     testcase produtos_e_bancada:
         # Com o estilo errado, o miolo da placa saía do botão e cobria a tela.
-        assert eval [tuple(renpy.render(p, 300, 100, 0, 0).get_size()) for p in rw_placa("#ffffff").children] == [(300, 100)] * 3
+        assert eval tuple(renpy.render(rw_placa("#ffffff", "#000000"), 300, 100, 0, 0).get_size()) == (300, 100)
         run Show("rw_teste_produtos")
         pause 0.4
         $ rw_telas_captura("produtos")
