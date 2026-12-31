@@ -459,7 +459,7 @@
     "text": "Exato. Em dado clínico, rastreabilidade é requisito.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta específica sobre log de auditoria; não transforma a avaliação inteira em sucesso.",
-    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:173"
+    "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:178"
   },
   {
     "character": "developer_project",

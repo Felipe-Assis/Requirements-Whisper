@@ -184,7 +184,7 @@ label scene_18_codificacao_implementacao:
         hide developer_ai
 
     if bugs_detectados == 0:
-        "{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}"
+        "{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}" id scene_18_codificacao_implementacao_78ea3e49
         $ inventario.append("selo_codigo_sem_bugs")
 
     play sound "audio/effects/feedback_positive.ogg"

@@ -138,6 +138,12 @@ translate english scene_18_codificacao_implementacao_586fc5c5:
     # developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
     developer_ai "Também quero ver! Como você montou os dados do teste, [NOME_DEVELOPER_QUALITY]? E, se quiserem automatizar o build e o deploy, me chamem."
 
+# game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:187
+translate english scene_18_codificacao_implementacao_78ea3e49:
+
+    # "{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}"
+    "{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}"
+
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:153
 translate english scene_18_codificacao_implementacao_631f441e:
 

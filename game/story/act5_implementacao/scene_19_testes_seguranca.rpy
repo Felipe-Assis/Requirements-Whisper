@@ -50,7 +50,12 @@ label scene_19_testes_seguranca:
         with dissolve
         developer_test "Antes do checklist, olha isso: o sistema antigo e o nosso, com a mesma ficha. Eu derrubo a rede nos dois."
         call teste_animado("sa_ficha") from _s19_teste_ficha
-        developer_quality "Na mesa, passou. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela."
+        if _return == "perguntar":
+            developer_quality "Os três campos voltaram. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela. A gente confirma com ela como mostrar o que falta."
+        elif _return == "salva":
+            developer_quality "Os campos voltaram, mas ainda falta resposta. Vamos levar como rascunho. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela."
+        else:
+            developer_quality "Na mesa, passou. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela."
         hide developer_test
         with dissolve
 
@@ -204,7 +209,7 @@ label scene_19_testes_seguranca:
 
     show developer_quality mesa positive at sa_lugar(left_zoom)
     $ cam25_foco(0.34, 0.3, 1.22)
-    developer_quality "Juntei os testes de hoje com as três respostas. A gente tá no nível [nivel_maturidade]."
+    developer_quality "Juntei os testes de hoje com as três respostas. A gente tá no nível [nivel_maturidade]." id scene_19_testes_seguranca_ae69a02b
     if maturidade_percentual < 91:
         show developer_quality mesa thinking at sa_lugar(left_zoom)
         developer_quality "Pra chegar no Excelente, falta testar mais a segurança ou fechar o que ficou pela metade."
