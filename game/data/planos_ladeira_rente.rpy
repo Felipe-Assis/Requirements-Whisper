@@ -16,10 +16,11 @@ transform ladeira_orelha:
     subpixel True
     xalign 1.0 yalign 1.0
     blur 5.0
-    if persistent.vida_movimento and _preferences.transitions:
-        pause 0.25
-        easeout 0.16 yoffset -14
-        easein 0.25 yoffset 0
+
+transform ladeira_orelha_mexe:
+    pause 0.25
+    easeout 0.16 yoffset -14
+    easein 0.25 yoffset 0
 
 init python:
     def ladeira_rente(luz="", pingo=False, cair=False):
@@ -34,7 +35,10 @@ init python:
                     p = ladeira_contato(p)
             itens.append(p)
         if pingo:
-            itens.append(ladeira_orelha(pasta + "orelha.webp"))
+            orelha = ladeira_orelha(pasta + "orelha.webp")
+            if persistent.vida_movimento and _preferences.transitions:
+                orelha = ladeira_orelha_mexe(orelha)
+            itens.append(orelha)
         return Fixed(*itens)
 
     for _luz_rente in ("", "_dourada"):
