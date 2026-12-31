@@ -327,7 +327,7 @@ init 6 python:
             (_("Você aceita mudar um hábito antigo?"), _("Aceito, mas demoro. Passei anos pagando conta no caixa, com fila e tudo"), _("Um dia a moça do caixa me ensinou a usar o aplicativo. Fiquei com vergonha, mas ganhei a tarde")),
             (_("Como você guarda uma ideia fora de hora?"), _("Uma linha no papel da geladeira"), _("De manhã, metade não faz sentido. Semana passada estava escrito só \"o outro lado\". Continuo sem saber")),
             (_("Qual passeio você faria sem mapa?"), _("O caminho da feira, virando uma rua antes"), _("Da última vez achei um sapateiro. Voltei com o sapato consertado e sem a fruta")),
-            (_("Como pretende fechar este período?"), _("Devagar. Quero uma semana sem ninguém me chamar de urgente"), _("Depois eu volto. Gosto desse pessoal, só não conta pra eles")),
+            (_("Vai sumir uns dias depois da entrega?"), _("Vou. Quero uma semana sem ninguém me chamar de urgente"), _("Depois eu volto. Gosto desse pessoal, só não conta pra eles")),
         ],
         "st_mobile": [
             (_("Você tem mesmo trocadilho para todo dia?"), _("Tem dia que não presta. Aí é que eu conto mesmo kkk"), _("Quer um? O que o app falou pro usuário? Não me toca assim que eu travo")),
@@ -347,7 +347,7 @@ init 6 python:
             (_("Como você diz que mudou de ideia?"), _("Falo logo: oxe, eu tava errada"), _("Quando eu dava aula, os alunos adoravam. Teve um que anotou a data")),
             (_("Você aceita indicação de livro ruim?"), _("Aceito, se vc me contar o final antes. Ruim e com suspense já é demais 😄"), _("Tenho um aqui que detestei e não dei pra ninguém. Fico com pena de passar adiante")),
             (_("O que você prefere fazer sem tela?"), _("Banca de livro usado. Entro pra olhar e saio de sacola"), _("O bom é achar dedicatória. Tem uma de 1987 que eu queria muito saber se deu certo")),
-            (_("O que você quer levar para depois?"), _("As mensagens do pessoal dos testes. Tem áudio ali que vale ouro"), _("E a pilha de livro, que só cresceu nessas semanas. Agora eu leio, vc vai ver")),
+            (_("E a pilha de livros, diminuiu?"), _("Cresceu! Comprei três nessas semanas e não abri nenhum"), _("Agora eu leio, vc vai ver. Já separei até o marcador")),
         ],
         "st_ceo": [
             (_("Você consegue contar uma história sem pitch?"), _("Consigo! Quer ver? Hoje eu perdi o ônibus. Fim"), _("Não falei o tamanho do mercado de ônibus nem nada. Tô evoluindo, meu")),
@@ -357,7 +357,7 @@ init 6 python:
             (_("Você tem medo de ficar para trás?"), _("Tenho, meu. Tem noite que eu fico olhando o app dos outros"), _("Aí eu fecho e vou dormir. Senão no dia seguinte eu chego pedindo dez coisas pro pessoal")),
             (_("Você gosta de contar como começou?"), _("Gosto, mas cada vez sai mais bonito. Já tem até pôr do sol"), _("Na verdade foi num dia comum e ninguém sabia se ia dar certo. Eu principalmente")),
             (_("O que faria sem precisar impressionar ninguém?"), _("Churrasco em Campinas, de chinelo, sem falar da empresa"), _("Quer dizer, vão perguntar. Mas aí eu respondo com a boca cheia")),
-            (_("Como quer terminar essas semanas?"), _("Dormindo! Faz uma semana que eu apresento pro travesseiro"), _("Ele não faz pergunta difícil. Vou sentir falta")),
+            (_("Já ensaiou o pitch até dormindo?"), _("Já! Faz uma semana que eu apresento pro travesseiro"), _("Ele não faz pergunta difícil. Vou sentir falta")),
         ],
         "st_estudante": [
             (_("Sua mochila está muito cheia?"), _("Cheia de coisa que eu não uso. Tem um caderno do semestre passado passeando comigo"), _("Se eu tirar, é no dia seguinte que vou precisar. Já sei como funciona 😅")),
@@ -477,7 +477,7 @@ init 6 python:
         "st_reg_mvp": {
             "st_mentora": (_("A gente cortou coisa pra dar tempo de ouvir quem usa. Doeu, mas cortou"), _("Prefiro pouca coisa funcionando na mão da Bia. Promessa a gente já tem bastante 🙂")),
             "st_techlead": (_("No começo eu só queria um caminho de dados que o time inteiro entendesse"), _("E que cada parte tivesse dono. Já te contei do sistema sem dono? Caiu numa sexta, às seis. Ninguém atendeu")),
-            "st_mobile": (_("Eu gostei da parte de voltar logo pra ver se a pessoa conseguiu usar"), _("Só não dá pra pular o teste do cancelar, né. Rápido e errado eu já fiz muito 😅")),
+            "st_mobile": (_("Eu gostei da parte de voltar logo pra ver se a pessoa conseguiu usar"), _("Só não pode ser na pressa. Já fui correndo corrigir uma tela e quebrei a do lado 😅")),
             "st_qualidade": (_("Eu fiquei com uma pergunta só: como a gente vai saber que melhorou?"), _("Mudança pequena tb engana. Passo um tempão olhando onde o pessoal trava")),
         },
         "st_reg_elicitacao": {
@@ -503,7 +503,7 @@ init 6 python:
         },
         "st_reg_metricas": {
             "st_mentora": (_("Número eu só quero se ele me ajuda a escolher o que fazer amanhã"), _("Senão vira todo mundo trabalhando pro gráfico ficar bonito")),
-            "st_qualidade": (_("Eu queria saber o que quer dizer \"pronto\". Cada um tinha o seu"), _("Gráfico bonito não me conta se a pessoa conseguiu usar. Eu vou lá e olho 👀")),
+            "st_qualidade": (_("Eu queria saber o que quer dizer \"pronto\". Cada um tinha o seu"), _("Número eu até olho. Mas se a pessoa tocou em Salvar três vezes, eu quero ver onde travou 👀")),
         },
         "st_reg_lgpd": {
             "st_techlead": (_("Eu fiquei pensando no que a gente nem precisava guardar"), _("Dado que você não guarda não vaza. Levei uns anos e um susto pra aprender")),
