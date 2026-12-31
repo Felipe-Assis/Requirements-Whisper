@@ -95,7 +95,7 @@
     "text": "[NOME_CO_SUPERVISORA] também viu. Ela suspira, mas não levanta da cadeira.",
     "reaction": "suspiro",
     "reason": "Suspiro escrito, dono explícito.",
-    "source": "game/story/intermissoes/corporativo/s02.rpy:114"
+    "source": "game/story/intermissoes/corporativo/s02.rpy:115"
   },
   {
     "character": "co_solicitante",

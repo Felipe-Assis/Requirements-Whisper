@@ -10,6 +10,7 @@ label st_15_gestao:
     play music music_office_focused fadein 1.0
     $ localidades_conteudo_limpar()
     scene bg casarao_reuniao_quadro
+    show cenario_meio st_reuniao zorder 40
     with fade
 
     "{i}Segunda-feira, semana 5. O aquário do coworking cheira a café recém-passado. É o planejamento do último ciclo antes do lançamento: faltam três semanas.{/i}"
