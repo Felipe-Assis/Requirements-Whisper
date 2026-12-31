@@ -140,8 +140,10 @@ init python:
         store.favores_aceitos = {favor_id: {"semana": 3, "rota": "startup", "hora": 17, "minuto": 40}}
         furos, vistos, cartoes = set(), set(), set()
 
-        def linha_do_cartao():
+        def linha_do_cartao(aberto):
             renpy.show_screen("notebook_favores", NOTEBOOK_CORES["startup"], 28)
+            if aberto:
+                renpy.get_screen("notebook_favores").scope["aberto"] = favor_id
             linha = renpy.get_widget("notebook_favores", "favor_agora_" + favor_id)
             renpy.hide_screen("notebook_favores")
             return linha.text[0] if linha else ""
@@ -180,7 +182,10 @@ init python:
             if passo is not None and (passo["etapa"], registro["concluido"]) not in cartoes:
                 cartoes.add((passo["etapa"], registro["concluido"]))
                 convite = registro["concluido"] and passo["etapa"] == "continuidade"
-                linha = linha_do_cartao()
+                # O próximo passo está no cartão fechado; a visita extra, só no aberto.
+                if convite and linha_do_cartao(False):
+                    furos.add(("convite no cartão fechado", semana, passo["etapa"]))
+                linha = linha_do_cartao(convite)
                 if __(favor_etapa_info(passo)["titulo"]) not in linha:
                     furos.add(("cartão sem o passo", semana, passo["etapa"]))
                 elif linha.startswith("Agora: ") == convite:
