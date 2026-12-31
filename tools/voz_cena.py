@@ -1,4 +1,4 @@
-"""Escreve game/data/voz_cena.json a partir dos lotes de docs/vozes/lotes e do roteiro.
+"""Escreve game/data/voz_cena.json e a tabela de docs/vozes/quem-fala.md a partir dos lotes e do roteiro.
 
     py -3 -B tools/voz_cena.py
 
@@ -6,6 +6,7 @@ O texto vem sempre do roteiro. Os lotes terminados em -espera trazem falas que a
 em outra branch: cada uma entra sozinha quando o identificador dela aparecer no roteiro.
 """
 
+from collections import Counter
 from hashlib import md5
 import json
 from pathlib import Path
@@ -20,6 +21,8 @@ else:
 RAIZ = Path(__file__).resolve().parents[1]
 SAIDA = RAIZ / "game/data/voz_cena.json"
 LOTES = RAIZ / "docs/vozes/lotes"
+QUEM_FALA = RAIZ / "docs/vozes/quem-fala.md"
+MARCO = "<!-- Daqui para baixo quem escreve é tools/voz_cena.py. -->\n"
 NOMES = dict(re.findall(r'^define (NOME_\w+) = _\("([^"]+)"\)', "\n".join(
     p.read_text("utf-8") for p in sorted((RAIZ / "game/data").glob("*.rpy"))), re.M))
 # Quem aparece no roteiro com outro Character e fala com a voz da pessoa do elenco.
@@ -84,8 +87,36 @@ def monta():
     return "{\n" + ",\n".join(f" {json.dumps(i)}: {json.dumps(v, ensure_ascii=False)}" for i, v in saida.items()) + "\n}\n"
 
 
+def rota(arquivo):
+    for pedaco, nome in (("startup", "Startup"), ("corporativo", "Corporativo"), ("saude", "Saúde"), ("story/act", "Saúde")):
+        if pedaco in arquivo and "scene_1_quarto" not in arquivo:
+            return nome
+    return "Todas"
+
+
+def quem_fala():
+    """A tabela por pessoa. O texto de cima, até o marco, é escrito à mão."""
+    fichas = json.loads((RAIZ / "docs/vozes/fichas.json").read_text("utf-8"))["fichas"]
+    falas, onde, espera = roteiro(), {}, Counter()
+    for itens in lotes().values():
+        for item in itens:
+            onde.setdefault(item["quem"], Counter())
+            if item["id"] in falas:
+                onde[item["quem"]][falas[item["id"]][0]] += 1
+            else:
+                espera[item["quem"]] += 1
+    linhas = ["| Pessoa | Prontas | Esperam texto | Rotas | Onde, e quantas em cada arquivo |", "|---|---|---|---|---|"]
+    for quem in sorted(onde, key=lambda q: fichas[q]["nome"]):
+        arquivos = onde[quem]
+        rotas = ", ".join(sorted({rota(a) for a in arquivos}))
+        lugares = ", ".join(f"`{a.removeprefix('story/')}` {n}" for a, n in sorted(arquivos.items()))
+        linhas.append(f"| {fichas[quem]['nome']} (`{quem}`) | {arquivos.total()} | {espera[quem] or ''} | {rotas} | {lugares} |")
+    return QUEM_FALA.read_text("utf-8").split(MARCO)[0] + MARCO + "\n" + "\n".join(linhas) + "\n"
+
+
 if __name__ == "__main__":
     try:
         SAIDA.write_text(monta(), encoding="utf-8", newline="\n")
+        QUEM_FALA.write_text(quem_fala(), encoding="utf-8", newline="\n")
     except ValueError as erro:
         sys.exit(str(erro))
