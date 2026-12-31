@@ -774,3 +774,8 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 - **Navegador:** as três cenas inteiras têm voz. **Aviso P14:** comparar com a ANPD e seguir.
 - **Publicação no itch.io autorizada** assim que a versão passar em todas as conferências.
 - As duas pastas no C: podem ser apagadas.
+
+### Gerador de voz e regra de ênfase (31/12, depois das respostas)
+
+- **"usar exclamacoes e interrogacoes extras para enfatizar na hora de gerar os audios. alem das tags de expressoes, etc. documente par amanter consistencia ao longo da geracao."** Virou regra em `docs/vozes/diretrizes-higgs.md` (regras 4 e 7 a 13).
+- **Maya1:** quer testar como gerador, "mas provavelmente vai ficar para uma versao 3 do jogo". Esta versão segue no Higgs. Prova curta em andamento, só para estudo.
