@@ -109,6 +109,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
 | J15 | Bancada sem "Ideias da aula" | No jogo | junção `95f8aa4c` |
 | J16 | Defender a mudança no comitê | Pendente | 3C |
+| J17 | O robô sou eu, na Rua da Ladeira | Sendo feito | 3H, jogo e história; 3H-arte, estudos para o dono ver |
 
 ## Som, voz e entrega
 

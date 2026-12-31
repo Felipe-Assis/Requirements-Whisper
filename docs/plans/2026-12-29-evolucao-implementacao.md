@@ -412,6 +412,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 3E | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3e.md) | | | espera: 2A e 2C juntas |
 | 3F | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3f.md) | | | abertura e cozinha (H16, H17); Opus faz, Astra revisa |
 | 3G | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3g.md) | | | mar, virada do mês e areia com a Joice (M10, M11, H18); Astra faz, Opus revisa |
+| 3H | em andamento, [jogo](../evolucao-2026-12-28/achados/implementacao/pedidos/3h.md) e [arte](../evolucao-2026-12-28/achados/implementacao/pedidos/3h-arte.md) | | | J17; Opus faz o jogo e a história, Astra faz a arte, um revisa o outro; imagens ao dono antes de entrar |
 | 4A | em andamento, só amostras | | Na R9, 42 de 48 vozes “Combina”, cinco “Quase” e uma “Não combina” (Rafa); trocas da R10 aceitas; Joseph terceira voz e direção aprovadas em 29/12 | regravar as onze monótonas |
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
