@@ -653,3 +653,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 **Situação:** aprovado, vira a missão J19. Os três pontos abertos ficam decididos pela coordenação: uniforme para quem joga, sim; roupas novas da Nina; e a distribuição dos encontros no transporte.
 
 **Roupas, 31/12:** "Pode ser a Nina com a calça azul, acho q ficou legal. Preciso escolher os uniformes? eu gostei do segundo". Fica o estudo 3 da Nina e o uniforme 2 do Trilhos: polo verde-escura com filetes de ouro e short branco.
+
+## 31/12, ~7h: ritmo e vozes
+
+> Pq parece que esta demorando tanto? Esta fazendo pouca coisa em paralelo? Esta rejogando o jogo inteiro a cada pequena alteracao? Nao precisa ser as vozes em ingles
+
+**Situação:** voz em inglês fora do plano (E04 deixa de ser "guardado"). As vozes em português continuam paradas até ele pedir. Quinta vaga de teste aberta e tradução dos textos adiantada.

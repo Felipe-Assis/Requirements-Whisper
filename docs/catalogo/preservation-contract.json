@@ -1,4 +1,5 @@
 {
+  "reviewed_commit": "f4266bb4bc0477dff3843adb0d334a1ddccde097",
   "schema_version": 1,
   "baseline_commit": "d6b9403b341b700b5cc899c1b53a4928ea640cfa",
   "description": "Sentinelas do catálogo original e da arte integrada aprovada. Os manifestos históricos permanecem imutáveis; mudanças intencionais pedem revisão explícita dos documentos e deste contrato. O verificador não atualiza referências.",
@@ -48,7 +49,8 @@
     "game/data/campus_rotina.rpy",
     "game/scripts/mechanics/mundo_rotina.rpy",
     "game/scripts/mechanics/arte_objetos.rpy",
-    "game/scripts/mechanics/reacoes_visuais.rpy"
+    "game/scripts/mechanics/reacoes_visuais.rpy",
+    "game/scripts/mechanics/celular_home.rpy"
   ],
   "documents": {
     "docs/catalogo/visual-manifest.json": "69bc24beb9c25f37ca445675d86440534a2938abc1e7fb92eb3115f5104881f3",
@@ -283,7 +285,10 @@
     "game/images/evolucao/harmonizacao/lorena_pesquisa_neutral.png": "3d6dc45e36a757cd6b5ce422a2a12a8e98548ab518675523ec17736ef6788f3a",
     "game/images/evolucao/harmonizacao/lorena_pesquisa_positive.png": "dd0f4152199ab69b3c60af8a2c04928b8df9cdab9d849bb4abf889f22e199456",
     "game/images/evolucao/harmonizacao/lorena_pesquisa_thinking.png": "42ae8b7acde9f68c40073aefe57d730085ce3fd3e325a27c24bc738e5154e884",
-    "game/images/evolucao/harmonizacao/lorena_portrait.png": "47330013418278eef05f8a4310ee3f7ebc606f2b7064980a955851dbade5da3c"
+    "game/images/evolucao/harmonizacao/lorena_portrait.png": "47330013418278eef05f8a4310ee3f7ebc606f2b7064980a955851dbade5da3c",
+    "game/images/evolucao/figurinos/developer_management_base_positive.png": "5cf84d875cddfe66e17883f56de9866450cef6d55138bf66ba39fa6fe6966c3e",
+    "game/images/evolucao/figurinos/developer_security_base_positive.png": "b75092dee7c7edd5f1f122c95f518d9441861a51cb247539f3c9d3a8aa5e9c53",
+    "game/images/evolucao/figurinos/st_ceo_base_positive.png": "5d6e6001099eeead1c0a7ae302a850c37e7b8bda8f8201424a102e1edba6fa81"
   },
   "alias_groups": [
     {
@@ -303,10 +308,17 @@
     {
       "path": "game/images/characters/developer_management/thinking.png",
       "tags": [
-        "developer_management thinking",
+        "developer_management thinking"
+      ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_management_base_positive.png",
+      "tags": [
         "developer_management positive",
         "developer_management enthusiastic"
-      ]
+      ],
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "previous_path": "game/images/characters/developer_management/thinking.png"
     },
     {
       "path": "game/images/characters/developer_requirements/enthusiastic.png",
@@ -340,9 +352,16 @@
     {
       "path": "game/images/characters/developer_security/thinking.png",
       "tags": [
-        "developer_security thinking",
-        "developer_security enthusiastic"
+        "developer_security thinking"
       ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/developer_security_base_positive.png",
+      "tags": [
+        "developer_security enthusiastic"
+      ],
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "previous_path": "game/images/characters/developer_security/thinking.png"
     },
     {
       "path": "game/images/characters/st_mentora/neutral.png",
@@ -397,11 +416,18 @@
       "path": "game/images/characters/st_ceo/neutral.png",
       "tags": [
         "st_ceo neutral",
-        "st_ceo positive",
         "st_ceo enthusiastic",
         "st_ceo confident",
         "st_ceo concentrated"
       ]
+    },
+    {
+      "path": "game/images/evolucao/figurinos/st_ceo_base_positive.png",
+      "tags": [
+        "st_ceo positive"
+      ],
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "previous_path": "game/images/characters/st_ceo/neutral.png"
     },
     {
       "path": "game/images/characters/st_ceo/thinking.png",
@@ -564,11 +590,11 @@
     {
       "id": "inventory.hover",
       "path": "game/scripts/mechanics/inventory_screen.rpy",
-      "description": "Mochila preserva PNG normal e aberto ao foco, ação e máscara, ancorada na HUD aprovada; revisão em docs/validacao/preservacao-favores-hud.md.",
+      "description": "A mochila abre ao foco e mantém a máscara da mochila fechada para evitar oscilações na borda.",
       "patterns": [
         "idle \"item mochila_idle\"",
         "^            hover mochila_hover_imagem\\(\\)\\s*$",
-        "focus_mask True",
+        "^            focus_mask \"item mochila_idle\"\\s*$",
         "id \"hud_mochila\"",
         "at hud_mochila_escala",
         "xpos 22\\b",
@@ -579,18 +605,19 @@
     {
       "id": "inventory.phone",
       "path": "game/scripts/mechanics/inventory_screen.rpy",
-      "description": "Celular precisa abrir contatos e notebook precisa abrir os registros.",
+      "description": "O celular abre a tela inicial do aparelho e o notebook abre os registros.",
       "patterns": [
-        "if item_id == \"celular\":\\s*action .*Show\\(\"contacts_screen\"\\)",
-        "elif item_id == \"notebook\":\\s*action .*Show\\(\"notebook_registros\"\\)"
+        "^            if item_id == \"celular\":\\s*\\n                action \\[Hide\\(\"inventory_screen\"\\), Call\\(\"celular_abrir\"\\)\\]\\s*$",
+        "^            elif item_id == \"notebook\":\\s*\\n                action \\[Hide\\(\"inventory_screen\"\\), Show\\(\"notebook_registros\"\\)\\]\\s*$"
       ],
       "scope": "screen inventory_tile("
     },
     {
       "id": "contacts.flags",
       "path": "game/scripts/mechanics/contacts_screen.rpy",
-      "description": "Contatos desbloqueados podem abrir a conversa se estiverem disponíveis ou se tiverem histórico. O chat deve voltar à cena com Call.",
+      "description": "Quem já foi apresentado pode conversar quando disponível ou reler o histórico. A cena usa Call e o aplicativo devolve o contato escolhido.",
       "patterns": [
+        "^screen contact_tile\\(cid, conversar=None\\):$",
         "^\\s*\\$ _contato = getattr\\(store, \"contato_\" \\+ cid\\)\\s*$",
         "^\\s*if _contato:\\s*$",
         "^\\s*\\$ _disponivel = chat_contato_disponivel\\(cid\\)\\s*$",
@@ -692,9 +719,42 @@
     {
       "id": "chat.transient_cleanup",
       "path": "game/logic/chat_contexto.rpy",
-      "description": "O chat roteirizado limpa a entrada e os campos transitórios dos saves antigos, preservando históricos e respostas roteirizadas pendentes.",
+      "description": "Ao fechar, o chat limpa a despedida, a entrada e os campos transitórios sem apagar históricos ou respostas pendentes.",
       "scope": "    def chat_fechar():",
-      "patterns": ["^    def chat_fechar\\(\\):$"]
+      "patterns": [
+        "^    def chat_fechar\\(\\):$"
+      ]
+    },
+    {
+      "id": "contacts.paths",
+      "path": "game/scripts/mechanics/contacts_screen.rpy",
+      "description": "Cenas e aparelho usam a lista de contatos. No aparelho a escolha devolve o ID da conversa.",
+      "patterns": [
+        "^screen contatos_lista\\(altura, conversar=None\\):\\n(?:[ \\t].*\\n|\\n)*?[ \\t]+use contact_tile\\(cid, conversar\\)\\s*$",
+        "^screen contacts_screen\\(\\):\\n(?:[ \\t].*\\n|\\n)*?[ \\t]+use contatos_lista\\(\\d+\\)\\s*$",
+        "^    def cel_conversar\\(cid\\):\\n        return Return\\(\\(\"conversa\", cid\\)\\)\\s*$",
+        "^screen app_contatos\\(aparelho=\"celular\"\\):\\n(?:[ \\t].*\\n|\\n)*?[ \\t]+use contatos_lista\\(\\d+, cel_conversar\\)\\s*$"
+      ]
+    },
+    {
+      "id": "phone.home",
+      "path": "game/scripts/mechanics/celular_home.rpy",
+      "scope": "label celular_abrir(",
+      "description": "O aparelho abre a tela inicial e chama a conversa escolhida sem abandonar a lista.",
+      "patterns": [
+        "^        if cel_app is None:\\n            call screen celular_inicio\\s*$",
+        "^            \\$ _return = renpy\\.call_screen\\(cel_app_screen\\(cel_app\\), aparelho=\"celular\"\\)\\s*$",
+        "^        if isinstance\\(_return, tuple\\) and _return\\[0\\] == \"conversa\":\\n            call chat_no_aparelho\\(_return\\[1\\]\\) from celular_conversa\\s*$"
+      ]
+    },
+    {
+      "id": "phone.chat",
+      "path": "game/scripts/mechanics/celular_home.rpy",
+      "scope": "label chat_no_aparelho(cid):",
+      "description": "A conversa do aparelho abre o contato, mostra o chat, fecha e retorna.",
+      "patterns": [
+        "^    \\$ chat_abrir\\(cid\\)\\n    call screen chat_with_backend\\(.+\\)\\n    \\$ chat_fechar\\(\\)\\n    return\\s*$"
+      ]
     }
   ],
   "literal_rules": [
@@ -877,15 +937,9 @@
   "reviewed_source_changes": {
     "game/data/backgrounds.rpy": {
       "original_sha256": "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
-      "reviewed_sha256": "ab9250cd9280662e840ba47934c83c0ed150178594c69dda8ddaea9b48e8d46b",
-      "justification": "Terraço diurno: d08fe29; aliases e horário, preservando festa noturna.",
-      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
-      "evidence": [
-        {
-          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
-          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
-        }
-      ],
+      "reviewed_sha256": "a1cae1fc8662911f49743b135571063851db27281e5e61834a467b5f8f4e3501",
+      "justification": "Fachadas por horário, ponto de ônibus e planos do trânsito, quarto e escritório da Saúde. Os nomes anteriores continuam disponíveis.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "5689a114e85478a2583cfc1fcad1bb5f58a4003543921a151bdb25b792384b09",
@@ -903,20 +957,26 @@
               "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
             }
           ]
+        },
+        {
+          "original_sha256": "5425d8e92f16abf28206dfe4a5e54e3a9829e38ec558decc9204f3f1b0d7039c",
+          "reviewed_sha256": "ab9250cd9280662e840ba47934c83c0ed150178594c69dda8ddaea9b48e8d46b",
+          "justification": "Terraço diurno: d08fe29; aliases e horário, preservando festa noturna.",
+          "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+              "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+            }
+          ]
         }
       ]
     },
     "game/data/intermissoes_saude.rpy": {
       "original_sha256": "0d585f00c957bde5ca730b76a26146326bed9b66a5191f8d75fa037047b55780",
-      "reviewed_sha256": "6fc36be13c21a69525e243b43f59c834df378e6f5f177e63f2dfca82b130c9d2",
-      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
-      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
-      "evidence": [
-        {
-          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
-          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
-        }
-      ],
+      "reviewed_sha256": "c5e5637c7d9155e5522a31e0da40780b7b20e3662dd585b8c216463253a3d995",
+      "justification": "Planos de mesa na reunião e consulta. A cena 17b acrescenta Rascunho com fonte.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "e42096487a1a2dd085efc39743d39141107fa2589ad8452007647e4c90152b42",
@@ -927,20 +987,26 @@
           "reviewed_sha256": "93f995ad0a58340787c5b62a14494d7da8ece1389bb93c856f4b9539262eff19",
           "justification": "Retornos opcionais de Ivo e Célia; conteúdo anterior preservado integralmente.",
           "review_document": "docs/validacao/revisao-continuidade-joice.md"
+        },
+        {
+          "original_sha256": "0d585f00c957bde5ca730b76a26146326bed9b66a5191f8d75fa037047b55780",
+          "reviewed_sha256": "6fc36be13c21a69525e243b43f59c834df378e6f5f177e63f2dfca82b130c9d2",
+          "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+          "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+          "evidence": [
+            {
+              "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+              "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+            }
+          ]
         }
       ]
     },
     "game/data/intermissoes_startup.rpy": {
       "original_sha256": "7655116c8c9c59d7c1be44dca29d23f008cf129152923cbf22ba7baa4b3eb5d5",
-      "reviewed_sha256": "5b1018d83727601f29ae334f50d5b4cae82c5ccee04b7656a9f61f4029c75db6",
-      "justification": "Terraço diurno: d08fe29; aliases e horário, preservando festa noturna.",
-      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
-      "evidence": [
-        {
-          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
-          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
-        }
-      ],
+      "reviewed_sha256": "5e71bf0de92c62605a2379e7b9631e31e32ca8b5bd6f0def321264517252d42c",
+      "justification": "Texto de Lorena sobre o primeiro ano e registro Protótipo aposentado da cena 16b.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "6ffa0c23a4ee236eb2c890403b31ec9e94d78d0302fd88f35ce2ae1b2ee0ae85",
@@ -963,20 +1029,26 @@
               "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
             }
           ]
+        },
+        {
+          "original_sha256": "7655116c8c9c59d7c1be44dca29d23f008cf129152923cbf22ba7baa4b3eb5d5",
+          "reviewed_sha256": "5b1018d83727601f29ae334f50d5b4cae82c5ccee04b7656a9f61f4029c75db6",
+          "justification": "Terraço diurno: d08fe29; aliases e horário, preservando festa noturna.",
+          "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+              "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+            }
+          ]
         }
       ]
     },
     "game/data/intermissoes_corporativo.rpy": {
       "original_sha256": "276e172862ebcd932478cfba08e8f10b3b5a49d6331e5e64b3981ce813bc26e4",
-      "reviewed_sha256": "f03486752ee8cf350f31be17cf634562a19729561a6980957ab281ef823e274d",
-      "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
-      "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
-      "evidence": [
-        {
-          "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
-          "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
-        }
-      ],
+      "reviewed_sha256": "f717dc0336cf7d04b4bc593cb654d537e7ec3f085dcaf84dfa7afc01caa1cfac",
+      "justification": "Presença em campo, janela de 0h às 4h e registro Porta fechada, luz acesa da cena 16b.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "b648123154840a280a5dec526cc466ec8843e9d003d109f62ef5567268b051ed",
@@ -987,14 +1059,26 @@
           "reviewed_sha256": "36d05c1cbfb24335cb00ec17473520f4b3b23ddb92240e888c3f5b2b26ba2e74",
           "justification": "Renomes por palavra inteira Trocado → Miúdo e Farol → Compasso, conforme o diff contra HEAD; identificadores, caminhos, estado, regras e valores preservados.",
           "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "original_sha256": "276e172862ebcd932478cfba08e8f10b3b5a49d6331e5e64b3981ce813bc26e4",
+          "reviewed_sha256": "f03486752ee8cf350f31be17cf634562a19729561a6980957ab281ef823e274d",
+          "justification": "Localidades e ambientes diferenciados, variantes e consumidores integrados na rodada de cenarios; snapshot de QA vida4 conserva este hash.",
+          "review_document": "docs/arte/catalogo-final-elenco-copa-2026-11-13/preservacao-reconciliada.md",
+          "evidence": [
+            {
+              "path": "docs/arte/producao-cenarios-2026-11-12/snapshot-qa-vida4.json",
+              "sha256": "63e2f51b54ad92f332698aa384489050270be115dace873d22cc422aec48358d"
+            }
+          ]
         }
       ]
     },
     "game/logic/intermissao.rpy": {
       "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
-      "reviewed_sha256": "90df4296d7186b8a865ae22af3ee8f6841e96782ed6b161d625057b5682541ab",
-      "justification": "Leitura do mapa sem gravar no save. A migração de registros antigos ocorre no carregamento ou na escrita. O bloco noturno usa o compromisso vigente quando a conversa é adiada. Custos, recompensas e identificadores permanecem iguais.",
-      "review_document": "docs/validacao/revisao-2026-12-12.md",
+      "reviewed_sha256": "f76281930f5a9c4ec49e44684c2006ebc2dca1b9df2cfcd10092c286e8c8676c",
+      "justification": "Luz e trajetos seguem o relógio. A equipe volta após o bloco, e o laboratório já pago pode ser retomado sem nova cobrança.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "ec2a59300bd753f6fc9ed160c9a534bf956b146d4902db2c2fbc7a27773ec49b",
@@ -1036,20 +1120,20 @@
           "reviewed_sha256": "597d572a39194c13c67935f42b21caa5ba87bd0b1b1a7cf792b6a6fd366c3937",
           "justification": "A revisão anterior confere no checkout CRLF de 4c875327. O diff de 4c875327 a 3108f112 só muda os rótulos das ações de grupo e de revisão das folhas do curso. Agendas, custos e ações são preservados.",
           "review_document": "docs/guia/mecanicas.md"
+        },
+        {
+          "original_sha256": "a4fdddee212a88bcf70c3319de882061c71f3ae0fa7e7104e4b002724acccfb8",
+          "reviewed_sha256": "90df4296d7186b8a865ae22af3ee8f6841e96782ed6b161d625057b5682541ab",
+          "justification": "Leitura do mapa sem gravar no save. A migração de registros antigos ocorre no carregamento ou na escrita. O bloco noturno usa o compromisso vigente quando a conversa é adiada. Custos, recompensas e identificadores permanecem iguais.",
+          "review_document": "docs/validacao/revisao-2026-12-12.md"
         }
       ]
     },
     "game/data/items.rpy": {
       "original_sha256": "6abd8be4f19f08318d8f80da3a5d3cc274d43c569781eda3396c64cf42a156b5",
-      "reviewed_sha256": "72f7adbbb7779d8fce1682789a983ccfa09dd62dd92cc2a499164b3e5e7e89aa",
-      "justification": "Garrafa: a2d8c80; imagens cheia/vazia consultam o estado binário existente.",
-      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
-      "evidence": [
-        {
-          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
-          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
-        }
-      ],
+      "reviewed_sha256": "1182d720f8053ba1bf0ecaae1d83f3625b1cfc711472772df00d2d78af91dcf5",
+      "justification": "Imagens inteiras sem recorte automático, luz do notebook conforme o período e a cozinha. Os estados da garrafinha continuam separados.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "7e43939dd88e20dc2fc549a5c04a84128598c1c3df167edebea4d372b7968dd1",
@@ -1061,6 +1145,18 @@
           "reviewed_sha256": "8f3984d86bbca44bd0f6023101ad88cc5d5d95909a1369874a037384734ef499",
           "justification": "Correção de dispositivos examinada no checkpoint a244687.",
           "review_document": "docs/validacao/evolucao-jogabilidade/dispositivos-fix1-review.md"
+        },
+        {
+          "original_sha256": "6abd8be4f19f08318d8f80da3a5d3cc274d43c569781eda3396c64cf42a156b5",
+          "reviewed_sha256": "72f7adbbb7779d8fce1682789a983ccfa09dd62dd92cc2a499164b3e5e7e89aa",
+          "justification": "Garrafa: a2d8c80; imagens cheia/vazia consultam o estado binário existente.",
+          "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+              "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+            }
+          ]
         }
       ]
     },
@@ -1089,9 +1185,9 @@
     },
     "game/data/characters.rpy": {
       "original_sha256": "7ea311ff6f3489acd87d4f84505981420096c297c61766ff1cea18aa91644372",
-      "reviewed_sha256": "c70b0acf8880f9fd9ee395b2d03edaedc06447c8bc72b9017724edb166752880",
-      "justification": "O nome visível de npc_roommate passa de Colega de República para NOME_NPC_ROOMMATE (Rafa). ID, cor, imagem e atributos permanecem iguais. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
-      "review_document": "docs/validacao/nomes-ficcionais.md",
+      "reviewed_sha256": "0511d037137b7394990f32940ec53b5a970468e6a63cdc53a26cd4a2deb96f5d",
+      "justification": "Rafa acordado, recepção da Emily, poses de favores e novas expressões de alegria. Os três grupos anteriores estão em previous_alias_reviews.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "8a8f272963a47c2a41643ef690fef572dee183ad9259922820d4a858c92da957",
@@ -1102,14 +1198,20 @@
           "reviewed_sha256": "97b59fb9765c141f8672d1b9f8ae5338fe35aabc2e271f204967eddb5412c8fd",
           "justification": "Acabamento de Bia e Lorena e expressões positivas próprias, com identidades, atributos e PNGs anteriores preservados.",
           "review_document": "docs/validacao/revisao-harmonizacao-mapa.md"
+        },
+        {
+          "original_sha256": "7ea311ff6f3489acd87d4f84505981420096c297c61766ff1cea18aa91644372",
+          "reviewed_sha256": "c70b0acf8880f9fd9ee395b2d03edaedc06447c8bc72b9017724edb166752880",
+          "justification": "O nome visível de npc_roommate passa de Colega de República para NOME_NPC_ROOMMATE (Rafa). ID, cor, imagem e atributos permanecem iguais. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
+          "review_document": "docs/validacao/nomes-ficcionais.md"
         }
       ]
     },
     "game/data/routes.rpy": {
       "original_sha256": "3f78a015987420a668c96c8fe53e8384db85bdea0b0d938495bf838eefcd00b9",
-      "reviewed_sha256": "dddd944a5b55e71d7a9e86d5a4be090abaf03d856cf14db38c4ba22af0eca6fe",
-      "justification": "Instituto ficcional ISR-UG centralizado em NOME_INSTITUTO_SAUDE, usado na empresa Saúde. IDs, estados, equipe e regras da rota permanecem iguais. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
-      "review_document": "docs/validacao/nomes-ficcionais.md",
+      "reviewed_sha256": "d66f3313452331fb1ce2eaf44cf5160656af276359d73eff8f53f3677ad3f801",
+      "justification": "O produto do Corporativo aparece como Compasso no SGC. A chave e a equipe permanecem iguais.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "510690ea238368a1dc45e0fae15d447c9de3a0eb80d948fba44fbe5ce8d7f5ee",
@@ -1125,20 +1227,20 @@
           "reviewed_sha256": "c6737eafea727a4cf20529bc2b7351492ecb260b05aadb6c55d9169c38389e6b",
           "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
           "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "original_sha256": "3f78a015987420a668c96c8fe53e8384db85bdea0b0d938495bf838eefcd00b9",
+          "reviewed_sha256": "dddd944a5b55e71d7a9e86d5a4be090abaf03d856cf14db38c4ba22af0eca6fe",
+          "justification": "Instituto ficcional ISR-UG centralizado em NOME_INSTITUTO_SAUDE, usado na empresa Saúde. IDs, estados, equipe e regras da rota permanecem iguais. Alteração de apresentação solicitada pelo usuário; diff conferido e evidências no documento de nomes.",
+          "review_document": "docs/validacao/nomes-ficcionais.md"
         }
       ]
     },
     "game/story/intermissoes/startup/mentoria.rpy": {
       "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
-      "reviewed_sha256": "92ddd15f91b31cfd058c3053c7fac096c9c15664f912d089cd3c1ad56f57fe52",
-      "justification": "Celular: 6a408f7; entrada da mensagem com identificador string, sem mudar a fala.",
-      "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
-      "evidence": [
-        {
-          "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
-          "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
-        }
-      ],
+      "reviewed_sha256": "5afed50551cad097b387279b0dd946476de4268e77a5b4d64dd4e631b2b92aef",
+      "justification": "Posições nos planos da Startup, foco da câmera e falas revisadas. Os pontos de entrada e retornos continuam iguais.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "9ff9f5806ba76f1c44da3476a403d249a9528d15aa733278b1d6f0f8da2c8f49",
@@ -1171,14 +1273,26 @@
           "reviewed_sha256": "dff48b47552bd985f26a1242bad334aac927f7d111161054dcec6a493358e144",
           "justification": "Ofertas opcionais após interação; ressalva de cobertura individual.",
           "review_document": "docs/validacao/evolucao-jogabilidade/fontes-protegidas-review.md"
+        },
+        {
+          "original_sha256": "f200dc6000f4c516e6d431f10706ccdbcebc6c1b50c0ad3e973b45de17d84c4e",
+          "reviewed_sha256": "92ddd15f91b31cfd058c3053c7fac096c9c15664f912d089cd3c1ad56f57fe52",
+          "justification": "Celular: 6a408f7; entrada da mensagem com identificador string, sem mudar a fala.",
+          "review_document": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+          "evidence": [
+            {
+              "path": "docs/validacao/revisao-catalogo-feedback-20261115.md",
+              "sha256": "d9e4ef8b38a0630b349015cd81556c388fcd8ccb58679c1e88d0cd014c18dde3"
+            }
+          ]
         }
       ]
     },
     "game/story/intermissoes/saude/mentoria_encontros.rpy": {
       "original_sha256": "94a549bb587e33184a4a7ca8625080e4349d3f511a4050228755cdb06d55487f",
-      "reviewed_sha256": "914e7965e6fd087948f61ada80695b323dc4808482e3f47c833795deff4f007e",
-      "justification": "Oferta presencial revisada; Sônia sai pela lateral e permanece visível ao lado das opções.",
-      "review_document": "docs/validacao/evolucao-jogabilidade/sonia-enquadramento-review.md",
+      "reviewed_sha256": "fcb819142792724da001a6d5babac0002bbb2a0fe26f24ffcf44d9c373d6d4f3",
+      "justification": "Posições nos planos da Saúde, foco da câmera e falas revisadas. Os pontos de entrada e retornos continuam iguais.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "c83886c9f02e975b58948d681fa71ee60b82380f8bb9cfc4c9a8d8c2e8c33d17",
@@ -1200,14 +1314,20 @@
           "reviewed_sha256": "b10c7858a2837edcd2d73382b2101697a4f9ea5cd8c45f4ec9a4d77b97634644",
           "justification": "Sônia presente no balcão antes da oferta opcional; limites no parecer.",
           "review_document": "docs/validacao/evolucao-jogabilidade/sonia-review.md"
+        },
+        {
+          "original_sha256": "94a549bb587e33184a4a7ca8625080e4349d3f511a4050228755cdb06d55487f",
+          "reviewed_sha256": "914e7965e6fd087948f61ada80695b323dc4808482e3f47c833795deff4f007e",
+          "justification": "Oferta presencial revisada; Sônia sai pela lateral e permanece visível ao lado das opções.",
+          "review_document": "docs/validacao/evolucao-jogabilidade/sonia-enquadramento-review.md"
         }
       ]
     },
     "game/data/friends_data.rpy": {
       "original_sha256": "4d68643bc4fc029c277bdbb8d1df279dbb2fa89b94cab898affddd35cc46804a",
-      "reviewed_sha256": "06ae2644c6a77159e68e4ef98e1c8afcbc0da3992c637657972a0a66b2ed9c04",
-      "justification": "A revisão anterior confere no checkout CRLF de 32933daa. O diff até 0cae6d9e atualiza comentários e retira assistant_id e a inicialização correspondente após a remoção do chat remoto. IDs de contato, ordem, nomes, retratos e textos foram preservados.",
-      "review_document": "docs/itch-release.md",
+      "reviewed_sha256": "2f00c5b70accc46232a574a3cf3aeb06a35b9c93259a9faef9389bbb4ebb3f46",
+      "justification": "Revisão de 13 respostas offline sem trocar IDs, nomes, retratos ou ordem dos contatos.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
       "previous_reviews": [
         {
           "reviewed_sha256": "1c36924634f2f6a7bf021bae82d2d837a47251132758c3f867a662eea891c17c",
@@ -1228,6 +1348,12 @@
           "reviewed_sha256": "8eba19bc00b5fde866d94dd89b3df40c24e876928cdb81a8d38be8554660b783",
           "justification": "Renome final Miúdo → GranaGo; o diff contra HEAD equivale a Trocado → GranaGo e Farol → Compasso por palavra inteira. Identificadores, caminhos, estado, regras e valores preservados.",
           "review_document": "docs/validacao/revisao-renomes-produtos.md"
+        },
+        {
+          "original_sha256": "4d68643bc4fc029c277bdbb8d1df279dbb2fa89b94cab898affddd35cc46804a",
+          "reviewed_sha256": "06ae2644c6a77159e68e4ef98e1c8afcbc0da3992c637657972a0a66b2ed9c04",
+          "justification": "A revisão anterior confere no checkout CRLF de 32933daa. O diff até 0cae6d9e atualiza comentários e retira assistant_id e a inicialização correspondente após a remoção do chat remoto. IDs de contato, ordem, nomes, retratos e textos foram preservados.",
+          "review_document": "docs/itch-release.md"
         }
       ]
     },
@@ -1284,6 +1410,36 @@
           "tags": [
             "st_estudante thinking",
             "st_estudante serious"
+          ]
+        }
+      ]
+    },
+    {
+      "review_document": "docs/catalogo/revisao-2026-12-31.md",
+      "groups": [
+        {
+          "path": "game/images/characters/developer_management/thinking.png",
+          "tags": [
+            "developer_management thinking",
+            "developer_management positive",
+            "developer_management enthusiastic"
+          ]
+        },
+        {
+          "path": "game/images/characters/developer_security/thinking.png",
+          "tags": [
+            "developer_security thinking",
+            "developer_security enthusiastic"
+          ]
+        },
+        {
+          "path": "game/images/characters/st_ceo/neutral.png",
+          "tags": [
+            "st_ceo neutral",
+            "st_ceo positive",
+            "st_ceo enthusiastic",
+            "st_ceo confident",
+            "st_ceo concentrated"
           ]
         }
       ]
@@ -2040,6 +2196,24 @@
           ]
         }
       ]
+    },
+    "game/images/characters/co_mentora/portrait.png": {
+      "original_sha256": "bf9668e0cff0711add1cef574b06651b9e93231ae2062d469f84a36282d51814",
+      "reviewed_sha256": "847b80ef9b6a9a770e169ef700b0bac9ce1c6895528cc064d7a1604202661b63",
+      "justification": "Limpeza de resíduos do recorte em 4d2cdb57. Somente pixels apagados, mantendo RGBA e 520 × 430.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md"
+    },
+    "game/images/characters/developer_project/portrait.png": {
+      "original_sha256": "be2993088cd7f8d5d60e81a0c17ea0e6e969eca27f92754e93d022459981c91a",
+      "reviewed_sha256": "cbf16425a6aa6ae30fae7cadbe029ae819d2334b48f95311fe978751c2edcaa3",
+      "justification": "Limpeza de resíduos do recorte em 4d2cdb57. Somente pixels apagados, mantendo RGBA e 520 × 430.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md"
+    },
+    "game/images/characters/developer_quality/portrait.png": {
+      "original_sha256": "74d5415ef8c3f82c9aeecb0aa7fd747bac33f836e2e719b862143d41dba0a2c5",
+      "reviewed_sha256": "f92089b970c33bf1287f81828c0ad3a6b1b12885878de7aba5a56deedb2aed58",
+      "justification": "Limpeza de resíduos do recorte em 4d2cdb57. Somente pixels apagados, mantendo RGBA e 520 × 430.",
+      "review_document": "docs/catalogo/revisao-2026-12-31.md"
     }
   },
   "archived_references": {
