@@ -885,6 +885,7 @@ label chat_no_aparelho(cid):
     $ joice_pontos_acertar()
     $ chat_abrir(cid)
     call screen chat_with_backend(char_name=papo_nome(cid), char_image=AMIGOS_DATA.get(cid, {}).get("portrait"))
+    $ chat_audio_parar()
     $ chat_fechar()
     call jogos_papo_partida(cid) from _chat_no_aparelho_partida
     return
