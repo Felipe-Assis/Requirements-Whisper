@@ -63,7 +63,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 
 | Pessoa | Prontas | Em espera | Rotas | Onde, e quantas em cada arquivo |
 |---|---|---|---|---|
-| Aline (`favor_aline`) | 8 | 13 | Todas | `favores/13_voluntariado.rpy` 5, `intermissoes/convivencia.rpy` 3 |
+| Aline (`favor_aline`) | 8 | 16 | Todas | `favores/13_voluntariado.rpy` 5, `intermissoes/convivencia.rpy` 3 |
 | Antônio (`favor_malu`) | 6 |  | Todas | `favores/12_academia.rpy` 4, `intermissoes/convivencia.rpy` 2 |
 | Bento (`favor_bento`) | 6 |  | Todas | `favores/14_animais.rpy` 5, `intermissoes/convivencia.rpy` 1 |
 | Bia (`st_estudante`) | 27 |  | Startup | `intermissoes/startup/mentoria.rpy` 1, `rota_startup/st_05_entrevista.rpy` 26 |

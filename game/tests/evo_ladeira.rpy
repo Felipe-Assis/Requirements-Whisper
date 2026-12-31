@@ -241,7 +241,7 @@ testsuite evo_ladeira:
         assert eval favor_historia_valor("robo", "laje") == ("subiu" if sobe else "ficou")
         assert eval rw_ld.ouviu("Hoje eu levo o giz lá pra cima") and rw_ld.ouviu("O VARAL SUMIU!!") and rw_ld.ouviu("Desta vez é para você")
         assert eval rw_ld.ouviu("Tu não, Bento!") == sobe and rw_ld.ouviu("dois gritos juntos") != sobe
-        assert eval rw_ld.ouviu({"saude": "pela ponte", "startup": "de lá ninguém te vê", "corporativo": "Que nem ônibus!"}[rota]) == sobe
+        assert eval rw_ld.ouviu({"saude": "pela ponte", "startup": "De lá ninguém te vê, ó!", "corporativo": "Que nem ônibus!"}[rota]) == sobe
         assert eval robo_estado is None and favores_ctx is None
         # Com criança em cena, o celular não fotografa; no fim, volta ao que era.
         assert eval rw_ld.estado.fotos == {"pedido"} and foto_restricao is None
@@ -612,7 +612,7 @@ testsuite evo_ladeira:
 
     testcase capturas:
         parameter maior = [False, True]
-        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe andar que nem robô"), ("escada", "favor_robo_largo", "uns dois aí"), ("janela", "favor_robo_largo", "Minha vó mandou começar"), ("laje", "rw_ld_laje", "a azul, lá na antena"), ("bento", "rw_ld_laje", "Dei uma fugida"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
+        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe andar que nem robô"), ("escada", "favor_robo_largo", "uns dois passos"), ("janela", "favor_robo_largo", "Minha vó mandou começar"), ("laje", "rw_ld_laje", "azul, lá na antena"), ("bento", "rw_ld_laje", "Dei uma fugida"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
         $ chosen_job = "startup"
         $ persistent.texto_maior = maior
         $ im_iniciar(5)

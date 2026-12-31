@@ -139,7 +139,7 @@ init python:
             if im_ja_feita(store.im_semana_atual, "visita_publica", "favor_ladeira_largo", "favor_ladeira_largo"):
                 return _("O passeio desta semana já foi usado.")
             if store.im_semana_atual == 8:
-                return _("Hoje ainda cabe uma brincadeira se sobrar o passeio do largo antes das 19h.")
+                return _("Hoje ainda dá pra brincar no largo. É só chegar antes das 19h.")
             return __("Brincadeira no passeio livre a partir da semana {semana}. Uma por semana, até a 8ª, de dia e com Aline.").format(semana=abre)
         return _("tem gente na birosca") if ladeira_visitante() else sala["sub"]
 

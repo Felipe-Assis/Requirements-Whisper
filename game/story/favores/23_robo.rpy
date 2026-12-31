@@ -74,14 +74,14 @@ label favor_robo_sala:
         "Nunca. Esse é o primeiro":
             show yasmin positive at ROBO_YASMIN
             yasmin "O meu também!"
-    yasmin "Tu fica com os dois pés aqui no xis, ó. Aí eu ponho a tira de papel na tua frente. Quer ver o barulho que eu sei fazer? Bip, bip!" id favor_robo_sala_f2210105
+    yasmin "Fica aqui no xis, ó, com os dois pés! A tira eu boto bem aqui na tua frente. E eu sei fazer o barulho, quer ver? Bip, bip!" id favor_robo_sala_f2210105
 
 label favor_robo_sala_jogo:
     call robo_jogo("sala") from _favor_robo_sala_jogo
     if _return != "fim":
         $ favor_escolher("robo", "parou", im_semana_atual)
         favor_aline "Pode ir. A fita fica aí até amanhã."
-        yasmin "Aline, tu avisa o pessoal que não pode pisar na fita? Eu quero brincar de novo!" id favor_robo_sala_jogo_779a7b1e
+        yasmin "Aline, fala pra ninguém pisar na fita, tá? É que eu quero brincar de novo!" id favor_robo_sala_jogo_779a7b1e
         return False
     $ favor_historia_pessoa("aline", "positive", lugar=ROBO_ALINE_LADO)
     show yasmin positive at ROBO_YASMIN
@@ -102,7 +102,7 @@ label favor_robo_sala_jogo:
         "Vou, sim":
             yasmin "Vem de tênis, tá?" id favor_robo_sala_jogo_e12ee4f3
         "Se eu conseguir, eu apareço":
-            favor_aline "Combinado! Se não der pra ir, não precisa se preocupar." id favor_robo_sala_jogo_001beaaa
+            favor_aline "Combinado! E se não der, tranquilo, a gente se vê depois." id favor_robo_sala_jogo_001beaaa
     return True
 
 
@@ -125,11 +125,11 @@ label favor_robo_largo:
     $ rw_audio_gesto("giz_chao")
     samuel "Tô riscando desde que tu nasceu, pô!" id favor_robo_largo_b004205c
     show yasmin teimando at ROBO_YASMIN_LADO
-    yasmin "Hahaha! Mentira, Samuca! Só porque tu é mais alto tu acha que nasceu primeiro?" id favor_robo_largo_6feded5e
+    yasmin "Hahaha! Mentira! Tu só é mais alto, Samuca! Só isso!" id favor_robo_largo_6feded5e
     favor_aline "O [NOME_SAMUEL] mora aqui em cima. A mãe dele é a dona da birosca."
     show samuel thinking at ROBO_SAMUEL
     $ ladeira_foco(0.54, 0.46, 1.10, t=1.6)
-    samuel "Tu que é o robô? Deixa eu ver como é que tu anda! Dá uns dois aí pra eu ver?" id favor_robo_largo_773669ff
+    samuel "Tu que é o robô? Então anda aí! Dá uns dois passos aí pra eu ver!" id favor_robo_largo_773669ff
     $ vn_emote_mostrar("yasmin", "bufando")
     yasmin "Uns dois, não, Samuca! Olha aqui o que eu escrevi. É dois!" id favor_robo_largo_96df64d5
     $ ladeira_corte("ladeira_janela", aceno=True)
@@ -235,7 +235,7 @@ label favor_robo_laje_vista:
     hide screen ladeira_camera
     window auto
     show samuel costas_apontando at ROBO_SAMUEL_LAJE
-    samuel "Tá vendo a azul, lá na antena? Eu que fiz! Aí agarrou…"
+    samuel "Tá vendo a pipa azul, lá na antena? Eu que fiz! Aí agarrou…" id favor_robo_laje_vista_5ab658c3
     show samuel costas at ROBO_SAMUEL_LAJE
     menu (tipo="conversa"):
         yasmin "Daqui dá pra ver onde tu trabalha?"
@@ -256,7 +256,7 @@ label favor_robo_laje_vista:
                         samuel "Pô… eu ia querer ir de barco."
             else:
                 samuel "Pô, sai da frente, prédio! Não dá pra ver nada!"
-                yasmin "Então dá pra tu se esconder aqui que de lá ninguém te vê."
+                yasmin "Então dá pra tu se esconder aqui! De lá ninguém te vê, ó!" id favor_robo_laje_vista_ed91006a
         "Só olhar":
             $ favor_escolher("robo", "vista", "olhar")
             $ ladeira_foco(0.70, 0.34, 1.20, t=2.0)

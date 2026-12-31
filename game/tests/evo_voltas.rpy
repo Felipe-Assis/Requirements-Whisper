@@ -90,8 +90,23 @@ testsuite evo_voltas:
     after testcase:
         $ rw_ld.desligar()
         $ hud_avisos_limpar()
+        if eval hasattr(renpy, "_rw_voltas_ingles"):
+            $ renpy.game.script.translator.strings["english"].translations = renpy._rw_voltas_ingles
+            $ del renpy._rw_voltas_ingles
+            run Language(None)
         python hide:
             persistent.texto_maior, persistent.vida_movimento, _preferences.text_cps, _preferences.transitions = renpy._rw_voltas_prefs
+
+    testcase quadro_em_ingles:
+        python hide:
+            ingles = renpy.game.script.translator.strings["english"]
+            renpy._rw_voltas_ingles = ingles.translations
+            ingles.translations = ingles.translations.copy()
+            ingles.translations["Pula uma vez e bate três palmas. Palmas dadas: {n}."] = "Jump once and clap three times. Claps: {n}."
+            ingles.translations["Repete três vezes: pula, bate uma palma e marca. Pares feitos: {n}."] = "Repeat three times. Pairs: {n}."
+        run Language("english")
+        assert eval ladeira_jogada("pulo", None, 3)[1] == "Jump once and clap three times. Claps: 2."
+        assert eval ladeira_jogada("pulo", "bolas", 6)[1] == "Repeat three times. Pairs: 2."
 
     testcase semanas:
         parameter (sala, retorno, tabela) = [(3,4,(1,2,3,4)), (4,5,(None,1,2,4)), (5,6,(None,None,1,4)), (6,7,(None,None,None,1)), (7,8,(None,None,None,1)), (8,8,(None,None,None,1)), (3,6,(None,None,1,4))]
@@ -110,7 +125,7 @@ testsuite evo_voltas:
         pause until eval rw_ld_fim timeout 60
         assert eval ladeira_pombo_falado and rw_ld.ouviu("Ele vai querer revanche")
         assert eval ladeira_encontros.get("favor_ademar") == 5 and rw_ld.ouviu("última vez")
-        assert eval not rw_ld.ouviu("vou te desafiar") and "jogo" not in rw_voltas.historico()[0]
+        assert eval not rw_ld.ouviu("que eu te desafio") and "jogo" not in rw_voltas.historico()[0]
         assert eval not _fetapa("robo", "continuidade") and rw_voltas.opcao()["feita"]
         assert eval foto_restricao is None and rw_ld.estado.fotos == {"pedido"}
 
@@ -132,6 +147,23 @@ testsuite evo_voltas:
         assert eval rw_ld.ouviu("trocar de pé") and not rw_voltas.historico()
         assert eval not im_minutos and rw_voltas.opcao()["feita"] and "usado" in rw_voltas.opcao()["motivo"]
 
+    testcase parar:
+        parameter volta = [1, 4]
+        $ rw_voltas.preparar(volta + 4, rw_voltas.anteriores(volta, 0, 0))
+        $ rw_ld.ligar(para="chao")
+        run Jump("rw_ld_passeio")
+        pause until eval not rw_ld.estado.ativo and renpy.get_screen("ladeira_chao") timeout 60
+        if eval volta == 1:
+            click id "ld_seguir"
+            pause until eval ld_passo == 1
+        click id "ld_parar"
+        pause until screen "say"
+        $ rw_ld.estado.ativo = True
+        pause until eval rw_ld_fim timeout 30
+        assert eval rw_ld.ouviu("pedacinho de giz aqui") and foto_restricao is None
+        assert eval rw_voltas.historico() == rw_voltas.anteriores(volta, 0, 0)
+        assert eval rw_voltas.opcao()["feita"] and "usado" in rw_voltas.opcao()["motivo"]
+
     testcase brincadeiras:
         parameter (volta, a, b) = [(1,0,0),(1,1,0),(2,0,0),(2,1,1),(3,0,0),(3,0,1),(3,1,0),(3,1,1),(4,0,0),(4,0,1),(4,1,0),(4,1,1)]
         $ rw_voltas.preparar(volta+4, rw_voltas.anteriores(volta, a, b))
@@ -148,6 +180,7 @@ testsuite evo_voltas:
             pause 0.3
             $ rw_voltas.foto("volta_%s" % volta, a)
         if eval volta == 1:
+            assert eval renpy.get_widget("ladeira_chao", "ld_gesto_1").get_all_text() == "BATE PALMA ×3"
             click pos (5, 5)
             run Function(renpy.set_focus, "ladeira_chao", "ld_seguir")
             keysym "K_RETURN"
@@ -167,6 +200,10 @@ testsuite evo_voltas:
             else:
                 click id "ld_tampas"
             pause until eval renpy.get_screen("ladeira_chao") and renpy.get_screen("ladeira_chao").scope["tipo"] == "pulo"
+            assert eval renpy.get_widget("ladeira_chao", "ld_gesto_1").get_all_text() == "BATE PALMA"
+            assert eval renpy.get_widget("ladeira_chao", "ld_vezes").get_all_text() == "3 VEZES"
+            if eval rw_robo.PASTA:
+                $ rw_voltas.foto("pares", a)
         if eval volta in (2, 3) and a == b:
             if eval volta == 2:
                 if eval a:
@@ -187,7 +224,7 @@ testsuite evo_voltas:
         pause until eval rw_ld_fim timeout 60
         assert eval rw_voltas.historico()[-1]["volta"] == volta and not robo_estado
         assert eval "jogo" not in rw_voltas.historico()[-1] and rw_ld.ouviu("pedacinho de giz aqui")
-        assert eval rw_ld.ouviu("vou te desafiar") == (volta in (1,3)) and rw_ld.ouviu("Agora quem desafia") == (volta in (2,4))
+        assert eval rw_ld.ouviu("que eu te desafio") == (volta in (1,3)) and rw_ld.ouviu("Agora quem desafia") == (volta in (2,4))
         assert eval foto_restricao is None and rw_ld.estado.fotos == {"pedido"}
         if eval volta == 1:
             assert eval rw_ld.ouviu("risca uma bolinha") == bool(a) and rw_ld.ouviu("uma das três tampinhas") != bool(a)
@@ -209,7 +246,7 @@ testsuite evo_voltas:
         run Jump("rw_ld_passeio")
         pause until eval rw_ld_fim timeout 60
         assert eval [v["volta"] for v in rw_voltas.historico()] == ([1,4] if anterior else [1])
-        assert eval rw_ld.ouviu("O nome ocupa") == anterior and not rw_ld.ouviu("ninguém bate mais")
+        assert eval rw_ld.ouviu("O nome ocupa") == anterior and not rw_ld.ouviu("Ninguém bate mais")
         assert eval ladeira_pombo_falado and not rw_ld.ouviu("Quer brincar?") and rw_ld.ouviu("pedacinho de giz aqui")
 
     testcase desafios:
