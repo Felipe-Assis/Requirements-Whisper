@@ -707,3 +707,21 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Mais 1 único pedido, como ficaram as distribuições de fala dos personagens principais de cada rota? Lembro q emily ficava com 25% da área da saúde, com as mudanças ficou com quanto? E os demais?
 
 **Medido em 31/12, 10h40,** falas da história principal, sem favores e tempo livre. Emily: 25% antes, 25% na `main` e 28% com as perguntas novas ainda por juntar. As trocas do J19 ainda não tinham entrado. **Correção pedida às frentes:** Emily em 24% ou menos, com falas passadas a César, Heitor, Lucas ou Daiana; no Corporativo, Ingrid de 26% para perto de 23%. Startup equilibrada: Tainá em 25%. Conferir de novo em cada junção.
+
+> Uai, nao pode passar o conteudo novo da saude para outros personagens? A Saude tem mais personagens q as outras Rotas e parece desproporcional ela falar 28% e o segundo 13%. Diferente dos outros casos q tem taina com 25% e logo Lorena com 19%. Ou Corporativo com Ingrid com 26% e Valeria com 21% em seguida. Nao apenas ela teria mais falas do q as outras representantes das demais rotas, como a distancia dela para os segundo colocados seria ainda bem maior.
+
+> Desde que faça sentido com a personalidade, especialidade de cada um e não pareceça forçado
+
+> Use o Astra 6.3 para debater sobre, me apresente a proposta
+
+**Como a coordenação leu.** O conteúdo novo da Saúde vai para outras pessoas, e o que conta é também a distância para o segundo. Sentido e naturalidade vêm antes do número. **Nenhuma troca entra antes de o dono ver a proposta** que sai do debate com o Astra. Vale também para a troca do Corporativo, pronta em `evo/3c-falas`.
+
+**Yasmin e Samuel.** Três vozes de cada em [vozes-criancas.html](vozes-criancas.html), aberta em 31/12 às 10h50. As 14 falas esperam a escolha.
+
+> Eu achei as vozes pessimas para crianças, deveriam soar mais infantil para poder diferenciar melhor dos outros personagens, principalmente do menino Samuel, está muito grave. E a entonação não tá legal assim como a escolha de diálogo, não parece algo q uma criança falaria. Está seguindo as diretrizes do humanizer? Voce criou o arquivo personagens para essas crianças? Elas tem algum background para ajudar na direção das vozes? Eu realment en entendi esse dialogo: "É pra fazer um jogo. Só que sem computador. [...]" Parece lixo gerado por IA, nada humano ou natural. ainda mais uma criança da periferia.
+
+**Como a coordenação leu.** As seis vozes estão reprovadas, e as falas das duas crianças também. Faltavam as fichas delas em `docs/personagens.md`. A voz do Samuel foi pedida grave e rouca, contra o texto aprovado ("locutor implicante, fala alto"). Ordem nova: ficha, direção de voz e falas reescritas, o dono lê e ouve, e só então entram no jogo. Os dois devem soar crianças sem dúvida, com voz aguda, e se diferenciar pelo jeito. As falas da cena do robô saíram da fila de gravação.
+
+> E na analise da saude, considere tambem os favores (em uma nova coluna da analise) para medir o quanto os demais personagens tem presença
+
+**Conta feita em 31/12.** Nenhum colega de trabalho, em nenhuma rota, fala nos favores. A tabela da proposta separa história principal, favores e outras cenas opcionais.
