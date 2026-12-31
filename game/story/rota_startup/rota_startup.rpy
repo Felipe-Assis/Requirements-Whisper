@@ -36,6 +36,7 @@ label rota_startup:
     call agenda_noite(4, "quinta", mesmo_dia=False) from _agenda_startup_s4_quinta
     call im_intermissao(4) from _im_startup_s4
     call st_14_comemoracao from _st_14_comemoracao
+    call st_sabado_semana4 from _st_sabado_semana4
     call im_ponto_parada(4) from _pp_startup_s4
     $ agenda_entrar_semana(5)
     call st_15_gestao from _st_15_gestao

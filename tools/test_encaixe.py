@@ -52,7 +52,7 @@ LUGARES = {
     "co_solicitante campo_serio": ("rota_corporativo/co_16b_incidente.rpy",),
     "co_solicitante mesa_*": ("rota_corporativo/co_05_entrevista.rpy",),
     "co_supervisora mesa_*": ("rota_corporativo/co_05_entrevista.rpy",),
-    "copa_renato a_sentado": ("favores/16_campeonato.rpy",),
+    "copa_renato a_sentado": ("favores/16_campeonato.rpy", "rota_startup/st_sabado.rpy"),
     "copa_tomas b_sentado": ("favores/16_campeonato.rpy",),
     "developer_ai cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
     "developer_ai mesa": (
