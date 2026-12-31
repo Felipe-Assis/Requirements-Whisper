@@ -241,7 +241,9 @@ testsuite evo_abertura:
         assert eval (game_hour, game_minute) == (7, 23) and item_notebook and item_celular and item_bloco_de_notas and item_caneta
         # O estado comparado tem de incluir o que importa, e não pode sobrar diferença.
         assert eval {"game_hour", "game_minute", "item_celular"} <= set(renpy._rw_ab_atalho)
-        assert eval not rw_ab_diferencas(renpy._rw_ab_atalho, rw_ab_estado())
+        python hide:
+            sobra = rw_ab_diferencas(renpy._rw_ab_atalho, rw_ab_estado())
+            assert not sobra, sobra
 
     testcase cada_motivo:
         parameter mid = ["casa", "medo", "usar", "curiosidade", "gente", "ajudar"]
