@@ -123,6 +123,10 @@ init -1 python:
             ("preparar", _("O que cabe na coleira"), 4, 7, "pontes", 45, -1),
             ("retorno", _("Perdido de mentira"), 5, 8, "pontes", 30, 0),
             ("continuidade", _("Uma ligação de verdade"), 6, 8, "pontes", 15, 0)]),
+        "robo": ("retorno", [
+            ("preparar", _("Um jogo no chão da sala"), 3, 8, "pontes", 30, 0),
+            ("retorno", _("O robô sobe a ladeira"), 4, 8, "pontes", 30, 0),
+            ("continuidade", _("Um bilhete no mural"), 5, 8, "pontes", 0, 0)]),
     }
     FAVORES_HISTORIAS = {}
     for _fh_id, (_fh_conclusao, _fh_etapas) in _FAVOR_ETAPAS_HISTORIAS.items():
@@ -291,6 +295,8 @@ init python:
             return _("As camisas das Amendoeiras têm códigos que ninguém vê. Danilo joga com a 23 e diz a quem pergunta que é metade de dez, arredondada com boa vontade.")
         if favor_id == "plaquinha":
             return _("Pingo continua com a plaquinha virada para fora. Na geladeira de Bento há três nomes, e um deles é o seu.")
+        if favor_id == "robo":
+            return _("A tira da Yasmin já roda sem você. Outra pessoa fica no xis, e o cartão que não funciona ela mesma troca.")
         if favor_id == "convite_joice":
             return (_("Você e Joice começaram a namorar. O desenho que ela fez de vocês ainda tem uma linha torta, e ela não deixa consertar.") if namorando()
                     else _("Você e Joice saíram juntos e escolheram continuar amigos, sem sumir."))

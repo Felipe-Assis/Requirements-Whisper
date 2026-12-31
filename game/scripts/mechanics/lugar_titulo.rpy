@@ -29,6 +29,7 @@ define LUGAR_TITULOS = {
     "academia": (_("Academia Passo Livre"), _("Laranjeiras")),
     "pontes": (_("Centro Pontes"), _("Centro comunitário, em Laranjeiras")),
     "casa_joice": (_("Casa da Joice"), _("Laranjeiras")),
+    "ladeira": (_("Rua da Ladeira"), _("Laranjeiras")),
 }
 
 init python:
@@ -52,7 +53,7 @@ init python:
     def lugar_titulo_chegar(lugar, segura=None):
         # segura(): a câmera da chegada ainda não pode ser cortada. Avançar tira o letreiro e ela termina.
         lugar_titulos.agora = None
-        if lugar not in MAPA_LUGARES or lugar in lugar_titulos.vistos:
+        if lugar not in MAPA_LUGARES and lugar not in LUGAR_TITULOS or lugar in lugar_titulos.vistos:
             return
         lugar_titulos.vistos += (lugar,)
         if LUGAR_TITULO_TEMPO <= 0 or renpy.is_skipping():

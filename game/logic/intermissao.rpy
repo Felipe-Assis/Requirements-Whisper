@@ -746,6 +746,8 @@ init python:
         e = base["energia"]
         feita = im_ja_feita(semana, acao, poi, alvo, rota)
         motivo = cenarios_motivo(acao, _im_minutos_do_dia() + desl["minutos"], _im_minutos_do_dia() + minutos)
+        if acao == "favor" and motivo is None and alvo.startswith("robo:"):
+            motivo = ladeira_motivo(alvo, _im_minutos_do_dia() + desl["minutos"])
         if feita:
             motivo = __("Já feito hoje")
         elif minutos > store.im_minutos:

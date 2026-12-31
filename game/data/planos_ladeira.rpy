@@ -36,11 +36,10 @@ init python:
             Transform(plano, zpos=-recuo, zzoom=True, xalign=0.5, yalign=0.5),
             "True", Transform(plano, zpos=0, zzoom=False, xalign=0.5, yalign=0.5))
 
-    def ladeira_luz(passeio=False):
-        """Guarde o sufixo uma vez ao entrar, para os cortes da visita terem a mesma luz."""
-        if passeio and time_period() == "noite":
-            return "_noite"
-        return "_dourada" if sol_baixo() else ""
+    def ladeira_escada(luz, giz=None):
+        """Plano médio: a escada, a birosca e o chão onde a dupla para."""
+        quadro = ladeira_quadro(dourada=luz == "_dourada", topo=160, animar=True, giz=giz)
+        return Fixed(Transform(quadro, crop=(537, 445, 1130, 635), xysize=(1920, 1080)))
 
     def ladeira_janela(luz="", aceno=False):
         fundo = "images/planos_g2/ladeira_janela_fundo" + luz + ".webp"
@@ -56,8 +55,8 @@ init python:
             pano = ladeira_brisa(3, 0, 2.2)(pano)
         return Fixed(fundo, mao, pano)
 
-    def ladeira_quadro(noite=False, ocultar=(), topo=0, dourada=False, animar=False, fim=False):
-        """Recorte 16:9. topo vai de 0 (pipa à vista) a 160 (mais chão), em px da arte."""
+    def ladeira_quadro(noite=False, ocultar=(), topo=0, dourada=False, animar=False, fim=False, giz=None):
+        """Recorte 16:9. topo vai de 0 (pipa à vista) a 160 (mais chão), em px da arte. giz: "metade" ou "inteiro"."""
         luz = "_noite" if noite else ("_dourada" if dourada else "")
         pessoas = ("birosca", "domino") if noite else LADEIRA_PESSOAS
         camadas = []
@@ -65,6 +64,9 @@ init python:
         planos = ("ceu", "morro", "casas", "chao", "muro")
         if not noite:
             planos = ("ceu", "morro", "casas", "chao", "sombra", "muro", "varal")
+            # O riscado das crianças, debaixo da sombra da árvore.
+            if giz and renpy.loadable("images/planos_g2/ladeira/giz_" + giz + luz + ".webp"):
+                planos = planos[:4] + ("giz_" + giz,) + planos[4:]
             if "pipa" not in ocultar:
                 planos += ("linha",)
         # Só os planos distantes recuam. Os pés, balcão, sombra e piso andam juntos.

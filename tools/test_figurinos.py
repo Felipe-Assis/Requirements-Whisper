@@ -42,6 +42,11 @@ def scene(case):
     return scene_block(content, case["label"])
 
 
+LADEIRA_CENAS = [(ROOT / "game/story" / p).read_text(encoding="utf-8-sig") for p in ("favores/23_robo.rpy", "interiores/ladeira.rpy")]
+LADEIRA_POSES = {tag: re.findall(r"(?m)^image " + tag + r" (\w+) =", (ROOT / "game/data/ladeira.rpy").read_text(encoding="utf-8-sig"))
+                 for tag in ("yasmin", "samuel")}
+
+
 class FigurinosTests(unittest.TestCase):
     def test_scene_scope_includes_its_sublabels_but_not_other_labels(self):
         source = ("label encontro:\n    jump .chegou\n"
@@ -69,16 +74,22 @@ class FigurinosTests(unittest.TestCase):
 
     def test_all_visual_identities_have_a_real_playable_outfit(self):
         identities = set(re.findall(r'^define (\w+) = Character\(.*image=', DECLARATIONS, re.M))
-        # favor_colega é figurante de uma pose só (cenarios_g1.rpy). Yasmin só aparece em "O robô sou eu", com uma
-        # roupa; as poses dela são conferidas em game/tests/evo_robo.rpy.
+        # favor_colega é figurante de uma pose só (cenarios_g1.rpy).
         # Joice tem rotina e cinco figurinos conferidos em test_joice_arte. Os seis
         # colegas dos favores falam pelo tag favor_pessoa e têm sprites próprios, conferidos abaixo.
-        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice", "favor_colega", "yasmin", "samuel"} | set(FAVOR_NPCS)
-                         | {"favor_" + pasta for pasta in CORPOS_PASTAS} | set(COPA_POSES))
+        self.assertEqual(identities, {c["id"] for c in CASES} | {"joice", "favor_colega"} | set(FAVOR_NPCS)
+                         | {"favor_" + pasta for pasta in CORPOS_PASTAS} | set(COPA_POSES) | set(LADEIRA_POSES))
         for pasta in CORPOS_PASTAS:
             for atributo in CORPOS_ATRIBUTOS:
                 self.assertIn(("favor_" + pasta, atributo), REGISTERED)
                 self.assertTrue((ROOT / "game/images/characters" / ("favor_" + pasta) / (atributo + ".png")).is_file(), (pasta, atributo))
+        # Yasmin e Samuel têm uma roupa só: toda pose usada em cena existe, no mesmo quadro das outras pessoas.
+        for tag, poses in LADEIRA_POSES.items():
+            usadas = {p for arquivo in LADEIRA_CENAS for p in re.findall(r"(?m)^\s*show " + tag + r" (\w+)", arquivo)}
+            self.assertTrue(usadas and usadas <= set(poses), (tag, usadas - set(poses)))
+            for pose in poses:
+                with Image.open(ROOT / "game/images/characters" / tag / (pose + ".png")) as im:
+                    self.assertEqual(("RGBA", (1024, 1536)), (im.mode, im.size), (tag, pose))
         for tag, poses in COPA_POSES.items():
             self.assertEqual(6, len(poses), tag)
             for pose in poses:
