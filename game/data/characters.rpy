@@ -270,6 +270,8 @@ define saude_npc_celia = Character(NOME_SAUDE_NPC_CELIA, color="#C58DBF", image=
 define st_npc_joana = Character(NOME_ST_NPC_JOANA, color="#C9A0FF", image="st_npc_joana")
 define st_npc_rayane = Character(NOME_ST_NPC_RAYANE, color="#FFB870", image="st_npc_rayane")
 define st_npc_italo = Character(NOME_ST_NPC_ITALO, color="#9FD3C7", image="st_npc_italo")
+# Só voz, num áudio encaminhado pela Bia (st_15): sem retrato nem contato.
+define st_claire = Character(_("Claire"), color="#F2B8A0")
 
 init 5 python:
     NPC_SPRITES_NOVOS = ('saude_npc_recepcao', 'saude_npc_ivo', 'saude_npc_celia', 'st_npc_joana', 'st_npc_rayane', 'st_npc_italo')
