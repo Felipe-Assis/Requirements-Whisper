@@ -73,16 +73,22 @@ label st_12_casa_sem3:
     show st_qualidade portrait at retrato_remoto
     with dissolve
     "{i}Junto vem uma foto do monitor dela, com a lista colada na borda.{/i}"
+    $ conversa_entregar("grupo_startup", "st_s3_checklist:foto", "st_qualidade", __("📷 A lista de perguntas colada na borda do monitor"), lida=True)
     st_qualidade "(mensagem no grupo) Colei o checklist no monitor. Primeiro: falta algo? Segundo: dá para entender de dois jeitos? Terceiro: contradiz outra regra? Quarto: dá para testar?"
+    $ papo_guardar("grupo_startup", "st_s3_checklist", "st_qualidade")
     st_qualidade "(mensagem no grupo) Segunda ninguém escapa. Bom fim de semana, gente!"
+    $ papo_guardar("grupo_startup", "st_s3_checklist:2", "st_qualidade")
     hide st_qualidade
     with dissolve
     $ add_friendship_point("st_qualidade", 1)
 
     "{i}Embaixo da foto, Davi responde com um emoji de lupa, e Tainá com um coração coral.{/i}"
+    $ conversa_entregar("grupo_startup", "st_s3_checklist:davi", "st_mobile", "🔍", lida=True)
+    $ conversa_entregar("grupo_startup", "st_s3_checklist:taina", "st_mentora", "🧡", lida=True)
     "Semana que vem começa a arquitetura. Talvez valha falar com alguém antes."
 
     call presenca_elenco_conversa(3) from _presenca_startup_s3
+    call recado_chegando from _recado_st_s3
     call screen contacts_screen
 
     play music music_home_dreamy fadein 1.0

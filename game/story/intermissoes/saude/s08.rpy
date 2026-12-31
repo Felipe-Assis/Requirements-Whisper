@@ -61,7 +61,7 @@ label im_saude_s8_observar_ambulatorio:
     "{i}A [NOME_DOUTORA_2] abre o ByeByeFumo. A ficha aparece com o último retorno no topo: cigarros por dia, estágio de motivação, a data da consulta anterior.{/i}"
     doutora_2 "Olha só! Antes eu folheava três fichas pra saber isso."
     "{i}Ela conversa olhando para o paciente e digita em rajadas curtas, entre uma resposta e outra. No canto da tela, uma frase pequena muda sozinha: 'Salvo às 10:42'.{/i}"
-    "{i}Você percebe que ela olha para aquele canto duas vezes. Na segunda, os ombros descem um pouco.{/i}"
+    "{i}Ela olha para aquele canto duas vezes. Na segunda, os ombros descem um pouco.{/i}"
     "{i}Chega a escala HAD. O paciente responde rápido, hesita numa pergunta e diz que prefere pular.{/i}"
     doutora_2 "Tudo bem, a gente volta nela outro dia."
     "{i}Ela tenta concluir. As respostas continuam na tela, com o aviso ‘Falta 1 resposta’ e a opção de salvar como parcial.{/i}"

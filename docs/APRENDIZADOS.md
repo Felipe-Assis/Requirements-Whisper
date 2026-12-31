@@ -303,3 +303,23 @@ Um caso de `evo_celular` falhou depois da junção da opção Só o texto, e a p
 ## Imagem que guarda números, no pacote web
 
 O pacote web regrava as imagens em WebP com perdas. Os mapas `beira_*.png` da água guardam medidas nos pixels, e a praia ganharia riscos verticais só no navegador. Toda imagem lida como dado entra em `keep_original`, em `tools/build-itch-web.py`, com um caso em `tools/test_build_itch_web.py`.
+
+## Dica de um botão lida por outra tela
+
+Em 31/12/2026, no jogo do robô, passar o mouse num botão derrubava o jogo. O botão usa `tooltip` com um par de valores, e a mochila lia `GetTooltip()` sem dizer de qual tela, tentando escrever o par como texto. Use sempre `GetTooltip("nome_da_tela")`. O teste próprio do robô não pegava porque começava sem a mochila; `evo_robo::com_a_mochila` cobre o caso.
+
+## Favor novo fica fora da suíte de percursos
+
+`revisao_percursos` joga os favores pela campanha, mas só os que estão em `GRUPOS`. O favor do robô entrou sem isso e foi a lista de faltantes, no fim da suíte, que acusou. Todo favor novo entra em `GRUPOS` e num caso de `casos_complementares`. A suíte precisa de `RW_COBERTURA_DIR`; `joice_celular_fotos` precisa de `RW_JC_FOTOS`; `cgs_final` só roda com `RW_CGS_FINAL=1`.
+
+## Ilustração some quando a cena entra em outro label
+
+Em 31/12/2026, a ilustração do pitch e a da prova da Helena sumiam no meio. Entrar num label fecha a ilustração aberta. Entre `cg_mostrar` e `cg_retirar` não pode haver `call` nem `jump`; `tools/test_cgs.py` confere todo o `game/story`.
+
+## Tarefa interrompida não é pedido para parar
+
+Em 30/12/2026 a gravação das vozes apareceu como interrompida pelo usuário. Ela não foi religada, e os registros passaram a dizer "parada a pedido dele", o que ele nunca escreveu. Ele descobriu no dia seguinte. Anote o que aconteceu com as palavras certas, pergunte de forma direta se pode religar e não transforme um aviso do sistema em decisão do dono.
+
+## Voz que passa na medida pode soar robotizada
+
+Em 31/12/2026, o dono ouviu a entrevista da Bia gravada em lote e achou a voz robotizada, pior que as amostras que ele já tinha aprovado. Dos 72 trechos, 49 foram ao gerador sem emoção, e “Égua! Eu achei…” virou “Égua, eu achei…”. O programa aceitava isso e dava nota máxima às frases neutras. Tom e energia medidos eram quase iguais aos das versões aprovadas. Escreva a fala enviada para o ouvido, com direção em toda frase, interjeição solta e exclamação onde há reação. Antes de gravar em volume, ponha uma cena curta para o dono ouvir ao lado da última versão aprovada. A voz do Samuel que ele achou abafada tinha 10 dB a menos de agudos que a escolhida: isso dá para medir. Regras em [diretrizes-higgs.md](vozes/diretrizes-higgs.md).

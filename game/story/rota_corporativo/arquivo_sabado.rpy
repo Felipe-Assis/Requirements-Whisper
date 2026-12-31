@@ -196,7 +196,7 @@ label co_18_regra_sabado:
     else:
         "{i}Às 2h15, durante a janela, alguém do plantão abriu um chamado. A regra de sábado guardou o pedido fora da fila. Às oito ele entra, inteiro.{/i}"
         if co_regra_sabado == "rever" and "chamado" not in co_arquivo_lidas:
-            co_dev "Tá aqui, ó. A gente deixou pra conferir em março. Até lá, fica preso."
+            co_dev "Tá aqui, ó. O pedido entra às oito. A regra a gente deixou pra conferir em março."
         elif co_regra_sabado == "rever":
             co_dev "Tá escrito aqui do lado por que ele fica preso. Nem precisei acordar ninguém."
         else:

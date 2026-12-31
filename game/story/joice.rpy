@@ -12,10 +12,20 @@ label joice_apresentacao:
             with dissolve
             joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer."
             joice "(mensagem) Vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?"
-            "{i}Você responde com um coração e um 'depois te conto'.{/i}"
+            $ recados_entregar("joice_candidaturas")
+            $ conversa_ler("joice")
+            menu (tipo="conversa"):
+                "O que você responde a Joice?"
+                "Mandar um coração":
+                    $ papo_responder("joice", "joice_candidaturas:eu", _("💛"))
+                "Dizer que depois conta como foi":
+                    $ papo_responder("joice", "joice_candidaturas:eu", _("Bora! Depois te conto como foi"))
+                "Guardar e responder mais tarde":
+                    pass
             hide screen joice_mensagem_abertura
             with dissolve
         "Responder depois e continuar procurando as vagas":
+            $ recados_entregar("joice_candidaturas")
             "{i}Você deixa o áudio separado para ouvir com calma. O campus continua sendo um lugar para conversar quando houver tempo.{/i}"
     return
 

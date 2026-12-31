@@ -22,6 +22,14 @@ testsuite documentos_estudos:
         $ persistent.texto_maior = maior
         $ renpy._rw_estudos_antes = (dict(aprendizagem), set(registros), list(inventario))
         run Jump(caso[0])
+        # Antes do checklist, a manhã mostra o teste animado.
+        if eval caso[0] == "scene_19_testes_seguranca":
+            advance until screen "teste_animado_tela"
+            click id "ta_sem_palpite"
+            $ ta_pular()
+            click id "ta_fazer"
+            click id "ta_decisao_0"
+            click id "ta_seguir"
         advance until screen "av_documento_tela" timeout 10
         assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == caso[1]
         assert eval len(renpy.get_screen("av_documento_tela").scope["documento"]["linhas"]) == caso[2]
@@ -55,6 +63,14 @@ testsuite documentos_estudos:
         parameter cena = ["scene_17_tarde_estudos_tecnicos", "scene_19_testes_seguranca"]
         $ renpy._rw_estudos_antes = (dict(aprendizagem), set(registros), list(inventario))
         run Jump(cena)
+        # Antes do checklist, a manhã mostra o teste animado.
+        if eval cena == "scene_19_testes_seguranca":
+            advance until screen "teste_animado_tela"
+            click id "ta_sem_palpite"
+            $ ta_pular()
+            click id "ta_fazer"
+            click id "ta_decisao_0"
+            click id "ta_seguir"
         advance until screen "av_documento_tela" timeout 10
         keysym "K_ESCAPE"
         advance until screen "choice"
@@ -95,6 +111,14 @@ testsuite documentos_estudos:
         $ persistent.texto_maior = maior
         $ renpy.change_language(idioma)
         run Jump(caso[0])
+        # Antes do checklist, a manhã mostra o teste animado.
+        if eval caso[0] == "scene_19_testes_seguranca":
+            advance until screen "teste_animado_tela"
+            click id "ta_sem_palpite"
+            $ ta_pular()
+            click id "ta_fazer"
+            click id "ta_decisao_0"
+            click id "ta_seguir"
         advance until screen "av_documento_tela" timeout 10
         $ renpy._rw_estudos_antes = (dict(aprendizagem), set(registros), list(inventario), game_hour, game_minute, energia_diaria)
         screenshot rw_insp.cap("idioma_" + (idioma or "pt") + "_" + caso[1], maior)

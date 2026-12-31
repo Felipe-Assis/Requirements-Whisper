@@ -55,10 +55,12 @@ label scene_10_criacao_casos_uso:
     $ advance_minutes(3)
     "{i}Durante o mapeamento do fluxo de registro de exames, surge uma dúvida técnica sobre dependências entre módulos.{/i}"
     "{i}Você decide enviar uma mensagem rápida para [NOME_DEVELOPER_PROJECT], conhecido por ser direto e eficiente, pedindo uma revisão do diagrama de entidades.{/i}"
+    $ papo_responder("developer_project", "sa_s3_diagrama:eu", _("Heitor, você pode olhar meu diagrama de entidades? Fiquei na dúvida nas dependências entre os módulos"))
 
     call mensagem_recebida_entrada("developer_project") from _feedback_scene_10_criacao_casos_uso_51
     show developer_project portrait at retrato_remoto
     developer_project "(mensagem pelo chat) Vi seu diagrama. Só cuidado para não criar dependência circular entre módulos de pacientes, exames e acompanhamento. Melhor separar a persistência de dados da lógica de negócios." id scene_10_criacao_casos_uso_9e6fbfed
+    $ papo_guardar("developer_project", "sa_s3_diagrama")
     hide developer_project
     show developer_requirements mesa neutral
     developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]. Assim dá pra mexer na regra sem ter que mexer em como os dados são guardados."
@@ -101,7 +103,10 @@ label scene_10_criacao_casos_uso:
         "Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel" (tipo="pista") if pista_tem("saude_p_cpf"):
             $ pista_usar("saude_p_cpf")
             show developer_requirements mesa serious
-            developer_requirements "Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
+            if sa_balcao_ponto:
+                developer_requirements "Pra recepção, o paciente tá no papel. Pro sistema, ele nem existe. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
+            else:
+                developer_requirements "Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
             developer_requirements "Vamos escrever agora: fluxo alternativo do UC1, paciente sem documento. Faz um cadastro provisório com nome, data de nascimento e nome da mãe. O CPF fica pendente, e o sistema lembra na próxima visita."
             "{i}O UC1 ganha o fluxo alternativo FA1, com o passo onde começa e como termina. Ao lado, você anota a origem: observação na recepção.{/i}"
             $ add_friendship_point("developer_requirements", 0.5)
@@ -111,6 +116,7 @@ label scene_10_criacao_casos_uso:
     $ rw_audio_sfx("cell_vibration_message", 1.0)
     show developer_quality portrait at retrato_remoto
     developer_quality "(mensagem pelo chat) Quando terminar, me manda esses casos de uso? Quero revisar antes de a gente documentar tudo. Ah, e capricha nos fluxos alternativos e nas exceções!" id scene_10_criacao_casos_uso_8fde23fd
+    $ papo_guardar("grupo_saude", "sa_s3_revisao", "developer_quality")
     stop sound fadeout .015
     hide developer_quality
     show developer_requirements mesa enthusiastic

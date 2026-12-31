@@ -31,6 +31,15 @@ def tem_assento(imagem):
 
 
 class SombraSolasTest(unittest.TestCase):
+    def test_iara_com_envelope_apoia_os_dois_sapatos(self):
+        tabela = sombra_solas.DESTINO.read_text(encoding="utf-8")
+        solas = ast.literal_eval(tabela.split("define SOMBRA_SOLAS = ")[1])
+        nome = "images/planos_g2/pessoas/iara_envelope.webp"
+        with Image.open(sombra_solas.GAME / nome) as imagem:
+            alfa = imagem.getchannel("A")
+            for x, y, *_ in solas[nome]:
+                self.assertGreaterEqual(alfa.getpixel((int(x), y)), 128, (x, y))
+
     def test_quem_traz_o_assento_tem_a_sombra_do_conjunto(self):
         """Com a sombra de quem está de pé, a mancha fica solta no vão do banco."""
         solas = ast.literal_eval(sombra_solas.DESTINO.read_text(encoding="utf-8").split("define SOMBRA_SOLAS = ")[1])
