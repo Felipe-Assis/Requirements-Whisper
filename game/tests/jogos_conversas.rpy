@@ -317,6 +317,40 @@ testsuite jogos_conversas:
         $ im_semana_atual = 8
         assert eval leo_revanche == 910 and jogos_rafa_novidade() == "louca_escorredor"
 
+    # Quem pulou a cozinha na 7 e continua a conversa na 8: Rafa conta o segredo e o placar de hoje.
+    testcase placar_na_semana_oito:
+        parameter caso = [(900, "Agora ele tá com 910"), (910, "Empate"), (920, "Agora você passou o Léo")]
+        parameter sabe = [False, True]
+        $ rw_jgc_base("saude", 6, "um")
+        $ jogos_recorde = {"louca": 900}
+        $ jogos_fixar_revanche()
+        $ im_semana_atual = agenda_semana_atual = 8
+        $ jogos_recorde, louca_sabe_leo = {"louca": caso[0]}, sabe
+        $ rw_jgc = {}
+        run Jump("rw_jgc_cozinha")
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until screen "choice"
+        click "Continuar falando"
+        advance until eval rw_jgc_ouve() and renpy.get_screen("choice")
+        assert eval any("passar mal" in l for l in rw_jgc["lido"]) == (sabe and caso[0] > 910)
+        click "E o seu, de verdade?"
+        advance until eval rw_jgc_ouve() and (renpy.get_screen("choice") or _last_say_what == "Fim da conversa.")
+        $ rw_jgc_fala = renpy.substitute(" ".join(rw_jgc["lido"]))
+        assert eval caso[1] in rw_jgc_fala and ("passou o Léo" in rw_jgc_fala) == (caso[0] > 910) and louca_sabe_leo
+
+    # Quem alcança os mesmos 910 antes de visitar ouve que empatou.
+    testcase empate_na_semana_sete:
+        $ rw_jgc_base("startup", 7, "um")
+        $ jogos_recorde, leo_revanche = {"louca": 910}, 910
+        $ rw_jgc = {}
+        run Jump("rw_jgc_cozinha")
+        advance until eval rw_jgc_ouve() and renpy.get_screen("choice")
+        assert eval any("Igualzinho a você" in l for l in rw_jgc["lido"]) and not any("Passou você" in l for l in rw_jgc["lido"])
+        click "Deixa empatado"
+        advance until eval renpy.get_screen("choice") or _last_say_what == "Fim da conversa."
+        assert eval "rafa_leo" in jogos_conversas and jogos_recorde == {"louca": 910}
+
     # Cada papo, cada resposta: a conversa acontece uma vez e não mexe em nada mais.
     testcase papos_uma_vez:
         parameter caso = [("saude", 5, "jogos_papo_mateus", 0, "810"), ("saude", 5, "jogos_papo_mateus", 1, "810"),

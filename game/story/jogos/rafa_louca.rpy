@@ -92,16 +92,21 @@ label louca_nivel_3:
 label louca_nivel_4:
     npc_roommate "Pera. Você passou de 720? Deixa eu ver isso."
     "{i}Ele olha a tela, olha para você e puxa uma cadeira.{/i}"
-    if louca_sabe_leo:
+    if louca_sabe_leo and jogos_diante_do_leo() > 0:
         npc_roommate "O Léo vai passar mal. Ele fez 720 de primeira, no meu celular, no meio de um almoço."
-    else:
+    elif not louca_sabe_leo:
         npc_roommate "Preciso contar uma coisa. O 720 não é meu."
         npc_roommate "É do Léo, meu primo. Ele pegou meu celular num almoço e fez de primeira."
         $ louca_sabe_leo = True
     menu (tipo="conversa"):
         "E o seu, de verdade?":
             npc_roommate "Quinhentos e dez. Num dia muito bom."
-            npc_roommate "Agora você passou o Léo. Eu vou ligar pra ele só pra ouvir o silêncio."
+            if jogos_diante_do_leo() > 0:
+                npc_roommate "Agora você passou o Léo. Eu vou ligar pra ele só pra ouvir o silêncio."
+            elif jogos_diante_do_leo() == 0:
+                npc_roommate "Só que o Léo jogou de novo. Vocês dois estão com [leo_revanche]. Empate!"
+            else:
+                npc_roommate "Só que o Léo jogou de novo. Agora ele tá com [leo_revanche]. Ele não aguentou."
         "Eu não conto para ninguém":
             npc_roommate "Valeu. Eu já falei 720 pra metade do prédio."
             npc_roommate "Me ensina a não derrubar o copo? Mas de porta fechada."
@@ -140,7 +145,7 @@ label jogos_papo_rafa:
     if not louca_sabe_leo:
         npc_roommate "Vou te contar, mas não espalha. O 720 é do Léo, meu primo. O meu é 510."
         $ louca_sabe_leo = True
-    if jogos_recorde.get("louca", 0) >= 1500 or (leo_revanche and jogos_recorde["louca"] > leo_revanche):
+    if jogos_diante_do_leo() > 0:
         $ jogos_conversas.add("rafa_leo")
         npc_roommate "O Léo viu seu número e foi lavar louça de verdade. Minha tia mandou foto."
         menu (tipo="conversa"):
@@ -150,12 +155,17 @@ label jogos_papo_rafa:
                 npc_roommate "Mando. Vai doer mais."
     elif leo_revanche:
         $ jogos_conversas.add("rafa_leo")
-        npc_roommate "O Léo voltou. Fez [leo_revanche]. Passou você por pouquinho."
+        if jogos_diante_do_leo() == 0:
+            npc_roommate "O Léo voltou. Fez [leo_revanche]. Igualzinho a você."
+        else:
+            npc_roommate "O Léo voltou. Fez [leo_revanche]. Passou você por pouquinho."
         npc_roommate "Ele não escreveu nada. Só mandou a foto, com o dedão em cima do seu nome."
         menu (tipo="conversa"):
             "Eu passo ele hoje":
                 npc_roommate "Ele tá esperando isso. Tá com o celular na tomada desde o almoço."
-            "Deixa ele ganhar essa":
+            "Deixa ele ganhar essa" if jogos_diante_do_leo() < 0:
+                npc_roommate "Posso contar que você deixou? Não, né? Aí ele não dorme."
+            "Deixa empatado" if jogos_diante_do_leo() == 0:
                 npc_roommate "Posso contar que você deixou? Não, né? Aí ele não dorme."
             "E você, quanto fez?":
                 npc_roommate "Hoje, quatrocentos e trinta. Caiu um copo de verdade no meio. Não valeu."

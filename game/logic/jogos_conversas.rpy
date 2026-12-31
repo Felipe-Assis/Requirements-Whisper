@@ -12,6 +12,10 @@ init python:
     def jogos_louca_jogou():
         return store.louca_rodadas > 0 or "louca" in store.jogos_recorde
 
+    def jogos_diante_do_leo():
+        """Pontos de quem joga menos os do Léo de hoje: 720, ou o que ele fez na volta. Zero é empate."""
+        return store.jogos_recorde.get("louca", 0) - (store.leo_revanche or 720)
+
     def jogos_rafa_niveis():
         """(o que é novidade, o que ficou para trás): níveis ainda não conversados que já cabem na semana."""
         if not jogos_louca_jogou():
