@@ -87,10 +87,12 @@ testsuite voz_cena:
         pause until eval not _rw_audio_duck and not renpy.music.is_playing("voice") timeout 1
 
     testcase repetir_e_historico:
-        $ persistent.texto_maior = persistent.rw_so_texto = True
+        parameter maior = [False, True]
+        $ persistent.texto_maior = persistent.rw_so_texto = maior
         $ persistent.vida_movimento = False
         advance until "Uhum. Vou conferir com você."
-        screenshot rw_insp.cap("voz_so_texto", True)
+        if eval maior:
+            screenshot rw_insp.cap("voz_so_texto", True)
         run Stop("voice", fadeout=0)
         keysym "K_r"
         assert eval renpy.music.get_playing("voice") == rw_tom
@@ -101,12 +103,40 @@ testsuite voz_cena:
         pause until screen "history"
         pause .3
         assert eval not renpy.music.is_playing("voice")
-        screenshot rw_insp.cap("voz_historico", True)
-        click "Repetir"
+        $ rw_repetir = "historico_repetir_%d" % (len(_history_list) - 1)
+        run Function(renpy.set_focus, "history", rw_repetir)
+        pause .1
+        keysym "K_LEFT"
+        pause .1
+        keysym "K_RETURN"
+        pause .2
+        assert eval rw_falas_marcadas[0]["texto"] == "Uhum. Vou conferir com você."
+        assert id "historico_frases"
+        assert eval all(fim <= inicio for fim, inicio in rw_nb2.marcas_e_nomes())
+        screenshot rw_insp.cap("voz_historico", maior)
+        if eval maior:
+            keysym "K_RIGHT"
+            pause .1
+            keysym "K_RETURN"
+        else:
+            click "Repetir"
         assert eval renpy.music.get_playing("voice") == rw_tom
         keysym "game_menu"
         pause until screen "say"
         assert "Uhum. Vou conferir com você."
+
+    testcase historico_so_repete_as_gravadas:
+        advance until "Depois da voz."
+        # A lista tem narração, duas falas da mesma pessoa e um arquivo ausente.
+        run ShowMenu("history")
+        pause until screen "history"
+        $ rw_botoes = rw_nb2.botoes("history")
+        $ rw_repeticoes = [t for t in rw_botoes if t.startswith("Repetir fala")]
+        assert eval len(rw_repeticoes) == 2
+        assert eval any("Vou conferir" in t for t in rw_repeticoes)
+        assert eval any("Mais uma vez" in t for t in rw_repeticoes)
+        assert eval sum(t.startswith("Guardar") for t in rw_botoes) == 3
+        assert not id "historico_frases"
 
     testcase voltar_e_carregar:
         advance until "Uhum. Vou conferir com você."

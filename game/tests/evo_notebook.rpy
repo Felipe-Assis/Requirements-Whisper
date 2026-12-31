@@ -72,16 +72,14 @@ init python in rw_nb2:
         return achados
 
     def marcas_e_nomes():
-        """(fim do nome, começo do botão) de cada fala do Histórico, na altura da linha."""
+        """Fim e início de colunas vizinhas de cada fala, inclusive Guardar e Repetir."""
         pares = []
-        def olhar(d):
-            if isinstance(d, renpy.display.layout.MultiBox) and len(d.children) == 2 and isinstance(d.children[0], renpy.display.behavior.Button) or (
-                    isinstance(d, renpy.display.layout.MultiBox) and len(d.children) == 2 and isinstance(d.children[0], renpy.display.layout.Window)
-                    and "Guarda" in d.children[1]._tts_all(False)):
-                nome = d.children[0]
-                altura = renpy.render(nome, 233, 1000, 0, 0).get_size()[1]
-                pares.append((d.offsets[0][1] + altura, d.offsets[1][1]))
-        renpy.get_screen("history").visit_all(olhar)
+        for i, h in enumerate(renpy.store._history_list):
+            if h.who:
+                linha = renpy.get_widget("history", "historico_linha_%d" % i)
+                for j, coluna in enumerate(linha.children[:-1]):
+                    largura = renpy.render(coluna, 1588, 1000, 0, 0).get_size()[0]
+                    pares.append((linha.offsets[j][0] + largura, linha.offsets[j+1][0]))
         return pares
 
     def lugar_da_conversa():
@@ -428,7 +426,7 @@ testsuite evo_notebook:
     testcase foto_da_camera_cabe_no_balao:
         parameter cid = ["st_mentora", "grupo_startup"]
         $ contato_st_mentora = True
-        python hide:
+        python:
             foto = dict(img=foto_jpeg(renpy.load_surface("images/favores/artefatos/aviso_prova.png")), semana=1, data="semana 1", hora="10:00", lugar="Casa", tags=(), rosto=(),
                         corpo=(), filtro=FOTO_FILTROS[0][0], vertical=True, legenda="Teste", mostrada_a=(), enviada_a=(), detalhe=None)
             conversa_entregar(cid, "foto", "user", "Teste", foto=foto)
@@ -445,8 +443,6 @@ testsuite evo_notebook:
 
     # No celular, o recado sem resposta divide o lugar com os assuntos; aqui também.
     testcase recado_nao_esconde_os_assuntos:
-        run Start()
-        pause until screen "say"
         $ rw_msg.preparar("startup", 6)
         $ recados_entregar("st_s6_davi")
         $ rw_notebook_lugar.update(aba="papo")
@@ -975,7 +971,10 @@ testsuite evo_notebook:
         $ print("HIST " + repr(rw_nb2_vozes) + repr(rw_nb2.marcas_e_nomes()))
         assert eval len(set(rw_nb2_vozes)) == len(rw_nb2_vozes) >= 3
         assert eval any("Dra. Nathalia" in v and "Obrigada por vir, Duda" in v for v in rw_nb2_vozes)
-        assert eval len(rw_nb2.marcas_e_nomes()) >= 3 and all(fim <= botao for fim, botao in rw_nb2.marcas_e_nomes())
+        assert eval len(rw_nb2.marcas_e_nomes()) >= 6 and all(fim <= inicio for fim, inicio in rw_nb2.marcas_e_nomes())
+        # A fala curta e a comprida deixam os botões na mesma coluna à direita.
+        $ rw_nb2_marcas = [renpy.get_widget("history", "historico_linha_%d" % i).offsets[2][0] for i, h in enumerate(_history_list) if h.who]
+        assert eval min(rw_nb2_marcas) >= 1100 and max(rw_nb2_marcas) - min(rw_nb2_marcas) <= 1
         $ livro_guardar(next(h for h in _history_list if h.what.startswith("Obrigada por vir")))
         pause 0.2
         assert eval rw_falas_marcadas[0]["texto"] == "Obrigada por vir, Duda."
@@ -1024,6 +1023,8 @@ testsuite evo_notebook:
         pause 0.2
         run ShowMenu("history")
         pause until screen "history"
+        $ rw_nb2_lista = renpy.get_widget("history", "historico_lista").yadjustment
+        assert eval rw_nb2_lista.value == rw_nb2_lista.range
         click "Guardar"
         pause 0.3
         assert eval len(rw_falas_marcadas) == 1

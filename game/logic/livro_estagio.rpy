@@ -79,11 +79,12 @@ screen livro_marca(entrada, tam=26):
         textbutton (_("Guardada") if guardada else _("Guardar")):
             style "painel_botao"
             text_size tam
-            # Embaixo do nome: ao lado, o texto teria de estreitar e as falas longas sairiam da linha.
-            xalign 1.0
-            bottom_margin 14
+            # A marca não desloca o botão Repetir quando muda para Guardada.
+            xsize 248
+            yalign 0.5
+            text_xalign 0.5
             padding (20, 8)
-            selected_padding (48, 8, 14, 8)
+            selected_padding (58, 8, 14, 8)
             selected guardada
             alt (__("Guardar nas minhas frases") + ". " + de_quem)
             selected_alt (__("Guardada. Retirar das minhas frases") + ". " + de_quem)

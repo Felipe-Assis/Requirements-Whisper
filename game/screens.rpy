@@ -735,145 +735,18 @@ style main_menu_version:
     properties gui.text_properties("version")
 
 
-## Game Menu screen ############################################################
-##
-## This lays out the basic common structure of a game menu screen. It's called
-## with the screen title, and displays the background, title, and navigation.
-##
-## The scroll parameter can be None, or one of "viewport" or "vpgrid".
-## This screen is intended to be used with one or more children, which are
-## transcluded (placed) inside it.
-
-screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
-
-    style_prefix "game_menu"
-
-    if main_menu:
-        add gui.main_menu_background
-    else:
-        add gui.game_menu_background
-
-    frame:
-        style "game_menu_outer_frame"
-
-        hbox:
-
-            ## Reserve space for the navigation section.
-            frame:
-                style "game_menu_navigation_frame"
-
-            frame:
-                style "game_menu_content_frame"
-
-                if scroll == "viewport":
-
-                    viewport:
-                        yinitial yinitial
-                        scrollbars "vertical"
-                        mousewheel True
-                        draggable True
-                        pagekeys True
-
-                        side_yfill True
-
-                        vbox:
-                            spacing spacing
-
-                            transclude
-
-                elif scroll == "vpgrid":
-
-                    vpgrid:
-                        cols 1
-                        yinitial yinitial
-
-                        scrollbars "vertical"
-                        mousewheel True
-                        draggable True
-                        pagekeys True
-
-                        side_yfill True
-
-                        spacing spacing
-
-                        transclude
-
-                else:
-
-                    transclude
-
-    use navigation
-
-    textbutton _("Voltar"):
-        style "return_button"
-        id "menu_voltar"
-
-        action Return()
-
-    label title
-
-    if main_menu:
-        key "game_menu" action ShowMenu("main_menu")
-
-
-style game_menu_outer_frame is empty
-style game_menu_navigation_frame is empty
-style game_menu_content_frame is empty
-style game_menu_viewport is gui_viewport
-style game_menu_side is gui_side
-style game_menu_scrollbar is gui_vscrollbar
-
-style game_menu_label is gui_label
-style game_menu_label_text is gui_label_text
-
-style return_button is navigation_button
-style return_button_text is navigation_button_text
-
-style game_menu_outer_frame:
-    bottom_padding 45
-    top_padding 180
-
-    background "gui/overlay/game_menu.png"
-
-style game_menu_navigation_frame:
-    xsize 420
-    yfill True
-
-style game_menu_content_frame:
-    left_margin 60
-    right_margin 30
-    top_margin 15
-
-style game_menu_viewport:
-    xsize 1380
-
-style game_menu_vscrollbar:
-    unscrollable gui.unscrollable
-
-style game_menu_side:
-    spacing 15
-
-style game_menu_label:
-    xpos 75
-    ysize 180
-
-style game_menu_label_text:
-    size gui.title_text_size
-    color gui.accent_color
-    yalign 0.5
-
-# Voltar com contorno: a saída dos menus se reconhece sem ler a lista inteira.
-style return_button:
-    xpos gui.navigation_xpos
-    yalign 1.0
-    yoffset -45
-    background pal_caixa("#0f1a1e", PAL["contorno_voltar"], 2)
-    hover_background pal_caixa("#0f1a1e", PAL["latao"], 4)
-    padding (24, 8, 24, 8)
-
-style return_button_text:
-    color PAL["papel_texto"]
-    hover_color PAL["latao_claro"]
+# Sobre e Ajuda dividem a moldura e a rolagem. O Histórico reserva espaço
+# no mesmo painel para abrir as frases guardadas fora da lista.
+screen game_menu(title):
+    use menu_painel(title):
+        viewport:
+            style_prefix "nb"
+            ysize 820
+            mousewheel True
+            draggable True
+            pagekeys True
+            scrollbars "vertical"
+            transclude
 
 
 ## About screen ################################################################
@@ -890,7 +763,7 @@ screen about():
     ## This use statement includes the game_menu screen inside this one. The
     ## vbox child is then included inside the viewport inside the game_menu
     ## screen.
-    use game_menu(_("About"), scroll="viewport"):
+    use game_menu(_("About")):
 
         style_prefix "about"
 
@@ -920,130 +793,77 @@ style about_label_text:
 ## A tela de Preferências fica em scripts/mechanics/menus.rpy.
 
 
-## History screen ##############################################################
-##
-## This is a screen that displays the dialogue history to the player. While
-## there isn't anything special about this screen, it does have to access the
-## dialogue history stored in _history_list.
-##
-## https://www.renpy.org/doc/html/history.html
-
-screen history():
-
-    tag menu
-
-    ## Avoid predicting this screen, as it can be very large.
-    predict False
-
-    ## Texto maior: cada fala ocupa a altura que precisar (viewport em vez de
-    ## vpgrid com altura fixa).
-    $ maior = texto_maior_ativo()
-
-    use game_menu(_("Histórico"), scroll=("vpgrid" if gui.history_height and not maior else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
-
-        style_prefix "history"
-
-        for h in _history_list:
-
-            window:
-                ysize (None if maior else gui.history_height)
-
-                ## This lays things out properly if history_height is None.
-                has fixed:
-                    yfit True
-
-                if h.who:
-
-                    ## O botão vem depois do nome, que pode ocupar duas linhas.
-                    vbox:
-                        xsize gui.history_name_width
-                        spacing 6
-
-                        label h.who:
-                            style "history_name"
-                            xpos 1.0
-                            substitute False
-                            text_size (tamanho_texto_maior(gui.label_text_size, 44) if maior else gui.label_text_size)
-
-                            ## Take the color of the who text from the Character, if
-                            ## set.
-                            if "color" in h.who_args:
-                                text_color h.who_args["color"]
-
-                        use livro_marca(h)
-
-                $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
-                texto_destaque what:
-                    substitute False
-                    size (tamanho_texto_maior(gui.interface_text_size, 40) if maior else gui.interface_text_size)
-
-                $ gravacao = rw_voz_arquivo(h.voice.tlid) if h.who and h.voice else None
-                if gravacao:
-                    textbutton _("Repetir"):
-                        style "painel_botao"
-                        text_size (32 if maior else 26)
-                        padding (20, 8)
-                        xpos gui.history_name_xpos
-                        xanchor 1.0
-                        ypos (180 if maior else 150)
-                        alt (__("Repetir fala") + ". " + renpy.filter_text_tags(h.who, allow=[]))
-                        action Play("voice", gravacao)
-
-        if not _history_list:
-            label _("Nenhuma fala ainda.")
-
-    ## Fora da lista, para ficar à vista em qualquer ponto da rolagem.
-    if rw_falas_marcadas:
-        textbutton _("Ver minhas frases"):
-            style "painel_botao"
-            align (1.0, 0.0)
-            offset (-60, 60)
-            id "historico_frases"
-            action [Function(livro_abrir_no_notebook), ShowMenu("notebook_registros")]
-
-
-## This determines what tags are allowed to be displayed on the history screen.
-
 define gui.history_allow_tags = { "alt", "noalt", "rt", "rb", "art" }
 
+screen history():
+    tag menu
+    predict False
 
-style history_window is empty
+    $ tam = menu_tam()
+    use menu_painel(_("Histórico")):
+        viewport:
+            id "historico_lista"
+            style_prefix "nb"
+            ysize 730
+            yinitial 1.0
+            mousewheel True
+            draggable True
+            pagekeys True
+            scrollbars "vertical"
+            vbox:
+                spacing 12
+                if not _history_list:
+                    text _("Nenhuma fala ainda.") style "nb_texto" size tam
+                for i, h in enumerate(_history_list):
+                    frame:
+                        style "nb_cartao"
+                        xsize 1632
+                        padding (22, 18)
+                        hbox:
+                            id ("historico_linha_%d" % i)
+                            spacing 22
+                            if h.who:
+                                text h.who:
+                                    style "nb_texto"
+                                    size tam
+                                    bold True
+                                    substitute False
+                                    color destaque_cor(h.who_args.get("color") or gui.accent_color, "#1f2730")
+                                    xsize 244
+                                    min_width 244
+                                    yalign 0.5
+                            else:
+                                null width 244
 
-style history_name is gui_label
-style history_name_text is gui_label_text
-style history_text is gui_text
+                            $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
+                            texto_destaque what:
+                                style "nb_texto"
+                                fundo "#1f2730"
+                                substitute False
+                                size tam
+                                xsize (842 if h.who else 1322)
+                                min_width 842
+                                yalign 0.5
 
-style history_label is gui_label
-style history_label_text is gui_label_text
+                            if h.who:
+                                use livro_marca(h, tam)
+                                $ gravacao = rw_voz_arquivo(h.voice.tlid) if h.voice else None
+                                if gravacao:
+                                    textbutton _("Repetir"):
+                                        id ("historico_repetir_%d" % i)
+                                        style "painel_botao"
+                                        text_size tam
+                                        padding (20, 8)
+                                        yalign 0.5
+                                        alt (__("Repetir fala") + ". " + renpy.filter_text_tags(h.who, allow=[]) + ": " + livro_trecho(_livro_texto(h)))
+                                        action Play("voice", gravacao)
 
-style history_window:
-    xfill True
-    ysize gui.history_height
-
-style history_name:
-    xpos gui.history_name_xpos
-    xanchor gui.history_name_xalign
-    ypos gui.history_name_ypos
-    xsize gui.history_name_width
-
-style history_name_text:
-    min_width gui.history_name_width
-    textalign gui.history_name_xalign
-
-style history_text:
-    xpos gui.history_text_xpos
-    ypos gui.history_text_ypos
-    xanchor gui.history_text_xalign
-    xsize gui.history_text_width
-    min_width gui.history_text_width
-    textalign gui.history_text_xalign
-    layout ("subtitle" if gui.history_text_xalign else "tex")
-
-style history_label:
-    xfill True
-
-style history_label_text:
-    xalign 0.5
+        if rw_falas_marcadas:
+            textbutton _("Ver minhas frases"):
+                style "painel_principal"
+                text_size tam
+                id "historico_frases"
+                action [Function(livro_abrir_no_notebook), ShowMenu("notebook_registros")]
 
 
 ## Help screen #################################################################
@@ -1058,7 +878,7 @@ screen help():
 
     default device = "keyboard"
 
-    use game_menu(_("Help"), scroll="viewport"):
+    use game_menu(_("Help")):
 
         style_prefix "help"
 
@@ -1642,18 +1462,6 @@ style nvl_window:
 style main_menu_frame:
     variant "small"
     background "gui/phone/overlay/main_menu.png"
-
-style game_menu_outer_frame:
-    variant "small"
-    background "gui/phone/overlay/game_menu.png"
-
-style game_menu_navigation_frame:
-    variant "small"
-    xsize 510
-
-style game_menu_content_frame:
-    variant "small"
-    top_margin 0
 
 style bar:
     variant "small"
