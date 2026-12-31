@@ -249,7 +249,8 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 ## Esperando o voto do dono (30/12, noite)
 
 - [ ] **J17, página `rua-da-ladeira.html`:** largo B2 ("Na porta de casa", minha preferência) ou C2 ("Debaixo da árvore"); Yasmin A (coques, minha preferência), B ou C. Depois do voto: noite do largo, expressões da Yasmin e ligação pela 3H.
-- [ ] **T07, só o texto:** mostrar as fotos quando a mancha do fundo claro sair.
+- [ ] **"Da Joice" no jogo todo.** A 1A troca os lugares (casa, mesa, jardim). Restam cerca de 45 textos visíveis com "de Joice", como "Caderno de Joice" e "Lojinha de Joice", contra 36 com "da Joice". Passada única depois das junções da onda 1, junto com as chaves em inglês. Fica "desenho de Joice" só onde é assinatura da obra. Vale também para "o nome de Guto".
+- [x] **T07, só o texto:** fotos mostradas e opção aprovada pelo dono em 30/12, 23h40.
 - [ ] **Página da Joice, encontro da cor à noite na Saúde:** `pagina_joice` falhou uma vez na linha 163 e passou nas duas repetições. Se voltar, anotar o fundo e `cam_ativo` na falha.
 
 ## Depois do celular na main (30/12, 22h49)
@@ -258,4 +259,4 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **2C:** "Rafa mandou um jogo" (`celular_home.rpy:56`) vira o nome de quem mandou.
 - [ ] **Todas as frentes abertas** juntam a main em `8bbf15a0` antes da próxima entrega.
 - [x] **Ladeira, jogos do celular:** cabe como uma troca só, no passeio (`comunidade/final-2.md`, seção 5).
-- [ ] **Ladeira:** mostrar ao dono Samuel, a vista e os planos antes de juntar.
+- [x] **Ladeira:** voto dado em 30/12, 23h17: Samuel de tranças (C), vista B, visitas e piada do Pingo. Falta desenhar a dupla de costas, as expressões do Samuel e a versão de dia da laje.
