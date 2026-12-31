@@ -29,6 +29,8 @@ label st_17_testes_seguranca:
             st_qualidade "O rastro da sua bancada continua valendo: cancelar, confirmar pelo ID e desfazer. Só que ele cobre a amostra. Hoje a gente testa também rede, carga e segurança."
         else:
             st_qualidade "Anotei o que falta na sua bancada de exclusão. Tem que rodar os três casos nessa versão antes de dizer que passou. Os testes do PR ficam à parte."
+    if st_candidata_efetiva() == "A":
+        st_qualidade "E tá escrito no plano: na versão que vai pra loja, quem cancela ainda perde o gasto. Consertar isso ficou pra depois."
     if energia_cansaco():
         st_qualidade "Tô vendo esse cansaço daqui! Bebe uma água, a gente começa pelo que é rápido, e hoje ninguém fica depois das seis."
     show st_qualidade sentada at st_lugar("lado")
@@ -195,7 +197,7 @@ label st_17_testes_seguranca:
 
     if not st_d17_carga:
         "{i}O teste de carga, agora no volume do almoço, acaba de terminar: o banco chega ao limite de conexões. Otávio anota o ajuste na fila da semana que vem.{/i}"
-    "{i}À tarde, Lorena passa para o teste exploratório. Liga e desliga o modo avião, lança, exclui, cancela.{/i}"
+    "{i}À tarde, Lorena passa para o teste exploratório. Liga e desliga o modo avião, lança, exclui, confere o total.{/i}"
     $ time_at_least(15, 20)
     "{i}Às 15h20, ela para.{/i}"
 

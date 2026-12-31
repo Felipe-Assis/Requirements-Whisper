@@ -88,11 +88,20 @@ label st_16_codificacao:
     "\"Dado o mesmo total, quando a estudante toca em Excluir e depois em Cancelar, o almoço continua na lista e o total continua em R$ 100.\""
     "{i}Você roda os dois. Vermelho e vermelho. Justo: a função ainda nem existe.{/i}"
 
+    show st_techlead neutral at st_lugar("atras")
     show st_mobile sentado at st_lugar("digitando")
     with dissolve
     st_mobile "Nessa hora, vermelho é bom! Prova que o teste testa alguma coisa."
     st_mobile "Separei uma bancada com dados fictícios. O recibo é um só, mas AL-17 e AL-18 repetem o almoço. Já o transporte tem o mesmo preço e tá certo."
-    st_mobile "Na versão antiga, o erro tá na hora de remover. Você pode abrir, cancelar, confirmar e desfazer, e depois comparar os casos no candidato."
+    st_mobile "Tenho duas versões aqui. Antes de eu rodar, me dá um palpite."
+    call teste_animado("st_excluir") from _st16_teste_animado
+    $ st_escolher_candidata(_return)
+    show st_techlead neutral at st_lugar("atras")
+    show st_mobile sentado at st_lugar("digitando")
+    if st_candidata_original is None:
+        st_mobile "Sem escolher, fica a antiga, que é a que tá no meu PR. Dá pra trocar depois."
+    st_mobile "Na versão antiga, o erro tá na hora de remover: ela tira da lista e só depois pergunta."
+    st_techlead "Agora confere você. Abre, cancela, confirma e desfaz, e compara os casos no candidato."
     if universidade_estado_tema("criterio", "startup") == "preparada":
         menu:
             "Reler a pergunta da aula antes de abrir a bancada.":
@@ -102,6 +111,7 @@ label st_16_codificacao:
                     "Na margem da folha você lê: “O que acontece com o almoço e com o total quando eu comparo a lista antes e depois de cancelar?”"
             "Abrir a bancada.":
                 pass
+    hide st_techlead
     hide st_mobile
     with dissolve
 
@@ -127,7 +137,10 @@ label st_16_codificacao:
     with dissolve
 
     $ advance_minutes(90)
-    "{i}Aos poucos, a exclusão toma forma. Primeiro o caminho de confirmar, depois o de cancelar. Pouco depois do meio-dia, os dois testes ficam verdes.{/i}"
+    if st_candidata_efetiva() == "A":
+        "{i}Aos poucos, a exclusão toma forma. Pouco depois do meio-dia, o teste de confirmar fica verde. O de cancelar continua vermelho, e você escreve isso no PR: esperar a resposta fica para depois.{/i}"
+    else:
+        "{i}Aos poucos, a exclusão toma forma. Primeiro o caminho de confirmar, depois o de cancelar. Pouco depois do meio-dia, os dois testes ficam verdes.{/i}"
     "{i}O valor segue em centavos, como Otávio pediu na semana da arquitetura: 10000 menos 2000 dá 8000. Nenhum centavo some no caminho.{/i}"
     "{i}O PR fecha com quatro arquivos e menos de cem linhas: a função, a caixa de confirmação, os testes e o texto do botão.{/i}"
 
@@ -196,6 +209,8 @@ label st_16_codificacao:
     show st_mobile digitando at st_lugar("digitando")
     st_mobile "Teu PR tá ótimo, li em dez minutos. Só um comentário: a função se chama tratarExclusao(). Tratar como? Eu chamaria de excluirGasto()."
     st_mobile "Com nome ruim, alguém sempre acaba marcando reunião pra entender."
+    if st_candidata_efetiva() == "A":
+        st_mobile "E o teste vermelho tá explicado na descrição. Eu aprovo, mas ele fica me olhando."
 
     menu (tipo="conversa"):
         "Como você responde ao review do Davi?"
@@ -279,15 +294,25 @@ label st_16_codificacao:
     with dissolve
     $ cam25_foco(0.46, 0.35, 1.08, t=2.6)
 
-    st_qualidade "Com a rede lenta, eu excluí o almoço de R$ 20 e o total foi pra R$ 80. Aí voltei a lista pro começo, toquei em Excluir e cancelei. O almoço ficou lá, e o total continuou em R$ 100."
+    if st_candidata_efetiva() == "A":
+        st_qualidade "Com a rede lenta, eu excluí o almoço de R$ 20 e o total foi pra R$ 80. Aí voltei a lista pro começo, toquei em Excluir e cancelei. O almoço sumiu do mesmo jeito."
+    else:
+        st_qualidade "Com a rede lenta, eu excluí o almoço de R$ 20 e o total foi pra R$ 80. Aí voltei a lista pro começo, toquei em Excluir e cancelei. O almoço ficou lá, e o total continuou em R$ 100."
     st_qualidade "Também lancei um café de R$ 5 e cortei a rede no meio do envio, igual no túnel. Quando a rede voltou, o app reenviou sozinho, e apareceu um café só!"
-    if "st_p_leitor" in pistas_usadas:
+    if st_candidata_efetiva() == "A":
+        st_qualidade "O resto passou. Pus no relatório que quem cancela perde o gasto, com o passo a passo."
+        if "st_p_leitor" in pistas_usadas:
+            st_qualidade "E o leitor de tela fala \"Excluir Almoço, R$ 20\". O Davi disse que a ideia veio do clube. A Joana vai gostar de saber."
+            $ add_friendship_point("st_qualidade", 0.5)
+    elif "st_p_leitor" in pistas_usadas:
         st_qualidade "Oxe, passou tudo! E o leitor de tela fala \"Excluir Almoço, R$ 20\". O Davi disse que a ideia veio do clube. A Joana vai gostar de saber."
         $ add_friendship_point("st_qualidade", 0.5)
     else:
         st_qualidade "Oxe, passou tudo! E o leitor de tela já fala \"Excluir Almoço, R$ 20\", em vez de só \"botão\"."
 
-    if st_abordagem_primeira == "teste_pr":
+    if st_candidata_efetiva() == "A":
+        st_techlead "Isso o teste de vocês já tinha avisado de manhã. Tá escrito, então não é surpresa. Mas continua sendo defeito."
+    elif st_abordagem_primeira == "teste_pr":
         st_mobile "Os testes da manhã já tinham pegado o cancelamento antes de chegar na Lorena. Sobrou tempo até pra eu errar o meu log."
     else:
         st_techlead "A gente perdeu meio dia de manhã, mas ganhou de volta com os testes. A Lorena não achou nada pra devolver."
@@ -320,11 +345,15 @@ label st_16_codificacao:
 
     "{i}Em casa, você deixa a mochila na cadeira e abre o beta no celular.{/i}"
     "{i}Você lembra do lanche de R$ 7 que apareceu duas vezes quando o sinal voltou. Agora tem um teste no PR para conferir isso.{/i}"
+    call st_rafa_cozinha from _st16_rafa_cozinha
+    scene bg quarto_noite
+    with dissolve
     "{i}O resto da semana segue no mesmo ritmo: um cartão de cada vez, um PR pequeno de cada vez.{/i}"
     "{i}Ainda tem gente online. Talvez valha mandar uma mensagem para alguém.{/i}"
 
     call screen contacts_screen
 
+    call st_rafa_quarta from _st16_rafa_quarta
     call joice_projeto_startup from _joice_projeto_startup
     # A sexta da mesma semana: Vinícius e o app feito em duas noites.
     call st_16b_duas_noites from _st_16b_duas_noites

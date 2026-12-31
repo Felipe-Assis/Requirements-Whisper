@@ -10,13 +10,13 @@ init python:
         tunel = [lanche, dict(lanche, id="LA-02")]
         return {
             "beta": [dict(id="AL-01", nome=_("Almoço"), valor=2000, icone="talher"),
-                     dict(id="BA-01", nome=_("Bandejão"), valor=450, icone="bandeja"),
+                     dict(id="BA-01", nome=_("Bandejão"), valor=450, icone="talher"),
                      dict(id="ON-01", nome=_("Ônibus"), valor=430, icone="onibus"), cafe],
             "tunel": tunel,
             "cafe": [cafe, lanche],
             "duplicado": [cafe] + tunel,
-            "rafa": [cafe, dict(id="ME-01", nome=_("Mercado"), valor=6200, icone="mercado"),
-                     dict(id="GA-01", nome=_("Gás"), valor=3800, icone="gas")],
+            "rafa": [cafe, dict(id="ME-01", nome=_("Mercado"), valor=6200, icone="cesta"),
+                     dict(id="GA-01", nome=_("Gás"), valor=3800, icone="nota")],
             "reenvio": st_amostra_granago() + [cafe],
         }[caso]
 

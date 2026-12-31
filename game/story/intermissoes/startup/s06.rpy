@@ -177,9 +177,14 @@ label im_startup_s6_observar_cafe:
     $ npc_encontro_registrar("st_npc_rayane")
     hide st_npc_joana
     show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at planos_posicao(center_zoom)
-    st_npc_rayane "Ficou! O café ficou, o total ficou... Não mudou nada!"
-    show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane
-    st_npc_rayane "E com internet ruim e tudo. Antes eu não confiava nem com internet boa."
+    if st_candidata_efetiva() == "A":
+        show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane
+        st_npc_rayane "Ué. Eu cancelei, e o café foi embora assim mesmo."
+        st_npc_rayane "Vou anotar pra Lorena. Com hora e tudo, que ela gosta."
+    else:
+        st_npc_rayane "Ficou! O café ficou, o total ficou... Não mudou nada!"
+        show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane
+        st_npc_rayane "E com internet ruim e tudo. Antes eu não confiava nem com internet boa."
     show st_estudante thinking at planos_posicao(left_zoom)
     "{i}A Bia lança o bandejão do dia, R$ 4,50, e fica olhando o total por um tempo, sem dizer nada.{/i}"
     st_estudante "R$ 312,40 até a bolsa cair. E eu acredito nesse número."
@@ -187,7 +192,10 @@ label im_startup_s6_observar_cafe:
     "{i}Ela sorri para a tela. Não para vocês: para o total.{/i}"
     hide st_estudante
     with dissolve
-    "{i}No seu caderno, três linhas: o rótulo da lixeira funcionou com o leitor de tela; cancelar no 4G fraco não mudou nada; a Bia confia no total.{/i}"
+    if st_candidata_efetiva() == "A":
+        "{i}No seu caderno, três linhas: o rótulo da lixeira funcionou com o leitor de tela; cancelar tirou o café da lista; a Bia ainda confia no total.{/i}"
+    else:
+        "{i}No seu caderno, três linhas: o rótulo da lixeira funcionou com o leitor de tela; cancelar no 4G fraco não mudou nada; a Bia confia no total.{/i}"
     hide st_npc_joana
     hide st_npc_rayane
     return
