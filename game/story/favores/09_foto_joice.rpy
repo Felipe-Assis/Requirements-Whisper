@@ -141,7 +141,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 joice "Tá. Só entre a gente, hein?"
             else:
                 joice "Combinado, fica comigo. O passeio é nosso do mesmo jeito."
-        $ foto_restricao = None
+        # A câmera comum só volta quando o favor termina: na areia Joice ainda está com a mesma pose do retrato.
         if favor_historia_valor("foto_joice", "local") != "cafe" and mar_passeio("orla", im_semana_atual, "livre"):
             "{i}[NOME_JOICE] tira as sandálias e desce para a areia. Você vai atrás.{/i}"
             call mar_joice from _foto_mar_joice

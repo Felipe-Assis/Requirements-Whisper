@@ -661,6 +661,32 @@ testsuite evo_fotos:
         pause until eval not fotos_minhas.fotos
         assert eval not favor_historia_valor("foto_joice", "copia")
 
+    testcase favor_na_areia_sem_camera:
+        # Semana de areia sem chuva: do pedido ao fim do desenho, a câmera comum continua fechada.
+        $ im_semana_atual = next(s for s in (5, 6, 7) if mar_passeio("orla", s, "livre"))
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Pedir que conte"
+        advance until screen "choice"
+        click "Com calma."
+        advance until screen "foto_visor"
+        keysym "K_RETURN"
+        advance until screen "choice"
+        click "Essa fica?"
+        advance until screen "choice"
+        click "Entregar sem guardar cópia"
+        advance until "tira as sandálias"
+        assert eval renpy.showing("joice") and foto_bloqueio() == "retrato"
+        keysym "K_c"
+        pause until screen "foto_limite"
+        keysym "K_ESCAPE"
+        advance until "falta um bolso"
+        assert eval foto_bloqueio() == "retrato"
+        advance until screen "choice"
+        click "Só olhar o desenho"
+        advance until "Fim do favor."
+        assert eval evo_fotos_retorno is True and not foto_bloqueio() and not fotos_minhas.fotos
+
     testcase favor_foto_comum_continua_no_album:
         # Uma foto comum da Joice não é a cópia privada e não sai.
         $ evo_fotos_guardar(("joice",))
