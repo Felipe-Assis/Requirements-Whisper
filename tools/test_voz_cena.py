@@ -11,7 +11,7 @@ from tools import voz_cena
 
 VOZES = Path(__file__).resolve().parents[1] / "docs/vozes"
 sys.path.insert(0, str(VOZES))
-from gera import valida_falas  # noqa: E402
+from gera import dirige_fala, valida_falas  # noqa: E402
 
 # Toda fala destes arquivos tem voz, menos a que cita quem joga, a que é só silêncio e a escrita no celular.
 CENAS = {
@@ -24,8 +24,6 @@ VAO_SAIR = {
     "scene_6_entrevista_stakeholders_c643c2d0", "scene_6_entrevista_stakeholders_a9e94445",
     "scene_6_entrevista_stakeholders_8b6fb163", "scene_6_entrevista_stakeholders_38e9baa5",
 }
-# Esperam a aprovação do dono: vozes e falas novas da evo/criancas.
-SEM_VOZ_APROVADA = {"yasmin", "samuel"}
 
 
 class VozCenaTests(unittest.TestCase):
@@ -35,7 +33,8 @@ class VozCenaTests(unittest.TestCase):
         cls.cena = json.loads(voz_cena.SAIDA.read_text("utf-8"))
         cls.lotes = voz_cena.lotes()
         cls.papo = voz_cena.papo()
-        cls.elenco = json.loads((VOZES / "elenco.json").read_text("utf-8"))["vozes"]
+        cls.dados = json.loads((VOZES / "elenco.json").read_text("utf-8"))
+        cls.elenco = cls.dados["vozes"]
 
     def test_identificador_existe_e_o_texto_e_o_da_tela(self):
         for ident, voz in self.cena.items():
@@ -58,12 +57,20 @@ class VozCenaTests(unittest.TestCase):
         ids = [i["id"] for v in self.lotes.values() for i in v]
         self.assertEqual(len(ids), len(set(ids)))
         for lote, itens in self.lotes.items():
-            if lote == voz_cena.ROBO:
-                continue            # a direção nova dele é da coordenação; tire daqui quando ela entrar
             with self.subTest(lote):
-                # Só quem espera aprovação pode não ter voz no elenco, e só num lote de espera.
-                provisorias = {q: {"emocoes_evitar": []} for q in SEM_VOZ_APROVADA} if lote.endswith("-espera") else {}
-                valida_falas(itens, {"vozes": provisorias | self.elenco})
+                valida_falas(itens, self.dados)
+
+    def test_criancas_mantem_emocao_sem_gritar(self):
+        ouvidas = set()
+        for itens in self.lotes.values():
+            for fala in itens:
+                if fala["quem"] not in ("yasmin", "samuel"):
+                    continue
+                for frase in dirige_fala(fala, self.dados):
+                    ouvidas.add(fala["quem"])
+                    self.assertNotIn("shouting", frase["enviado"], fala["id"])
+                    self.assertIn("<|emotion:", frase["enviado"], fala["id"])
+        self.assertEqual(ouvidas, {"yasmin", "samuel"})
 
     def test_voz_de_fora_do_higgs_nao_passa_pelo_gerador(self):
         claire = {i: v for i, v in self.cena.items() if v["grupo"] == "fora-do-higgs"}
@@ -79,6 +86,12 @@ class VozCenaTests(unittest.TestCase):
 
     def test_a_voz_diz_as_palavras_da_tela_com_emocao(self):
         self.assertEqual(voz_cena.problemas(), [])
+
+    def test_risada_escrita_vira_efeito_no_mesmo_lugar(self):
+        for riso in ("Haha", "Hahaha", "Hihi"):
+            self.assertTrue(voz_cena.mesmas_palavras(f"Foi! {riso} Valeu?", "Foi! [riso] Valeu?"))
+        self.assertFalse(voz_cena.mesmas_palavras("Foi! Haha! Valeu?", "Foi! Valeu? [riso]"))
+        self.assertFalse(voz_cena.mesmas_palavras("Foi! Haha! Valeu?", "Foi! Valeu?"))
 
     def test_a_trava_pega_palavra_trocada_e_neutro_fora_de_leitura(self):
         ident, (_, fala) = next((i, v) for i, v in self.falas.items() if i.endswith("bff7b323"))
@@ -105,8 +118,9 @@ class VozCenaTests(unittest.TestCase):
         self.assertEqual({i["id"] for i in self.lotes["retomada"]}, {t.id for t in voz_cena.agenda()})
 
     def test_cada_pessoa_fala_pelo_menos_tres_vezes(self):
-        vezes = Counter(i["quem"] for lote, v in self.lotes.items() if lote != "presenca-robo-espera" for i in v)
-        self.assertEqual({q for q in {*self.elenco, *SEM_VOZ_APROVADA} if vezes[q] < 3}, SEM_VOZ_APROVADA)
+        vezes = Counter(i["quem"] for itens in self.lotes.values() for i in itens)
+        for quem in self.elenco:
+            self.assertGreaterEqual(vezes[quem], 3, quem)
 
     def test_tabela_de_quem_fala_esta_em_dia(self):
         self.assertEqual(voz_cena.QUEM_FALA.read_text("utf-8"), voz_cena.quem_fala(), "rode tools/voz_cena.py")

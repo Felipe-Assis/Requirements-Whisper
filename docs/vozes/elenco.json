@@ -1745,6 +1745,7 @@
     },
     "yasmin": {
       "nome": "Yasmin",
+      "sem_grito": true,
       "matriz": "matrizes/yasmin.flac",
       "sha256": "5265e330ba1a62ecbc4901cf1525c1dc4989edbfbf15d9bada5fcf833c96e930",
       "texto_matriz": "Ah, não vale, Samuca! Eu nem pisei na risca! Abaixa aqui pra tu ver, ó, tem um espacinho. Peraí, não encosta no meu pé que eu vou cair!",
@@ -1765,6 +1766,7 @@
     },
     "samuel": {
       "nome": "Samuel",
+      "sem_grito": true,
       "matriz": "matrizes/samuel.flac",
       "sha256": "2f25d9cf6a1150162cc5b2bc74c079cfcda44ee7974a6dc02761ac29e476dc92",
       "texto_matriz": "Lá vai o Samuel, passou por um, passou por dois, bateu e... Ih, foi pra fora! Pô, tu mexeu no estojo! Teu gol tava maior que isso!",

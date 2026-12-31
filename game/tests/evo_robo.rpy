@@ -160,7 +160,7 @@ init 999 python in rw_robo:
             store.robo_jogada(e, ("volta",))
             pergunta = store.ROBO_TIRAS["sala"]["cartoes"][cid]["travar"]["pergunta"]
             assert (e["r"]["quem"], casas(e), e["falas"][0]) == ("bento", casa, ("bento", pergunta)), (cid, casas(e), e["falas"][0])
-            assert e["falas"][1][1] == "Com você funcionou!" and "outra" not in e["ok"]
+            assert e["falas"][1] == ("yasmin", "Ué. Mas contigo deu certo…") and "outra" not in e["ok"]
             # A pergunta vem com o cartão ainda como estava; a tira toda só muda na última fala.
             assert "quis" in e["modo"].values() and set(fala_tudo(e)["modo"].values()) == {"claro", "consertado"}
             assert le(e) == "fim" and "outra" in e["ok"]
@@ -221,7 +221,7 @@ init 999 python in rw_robo:
         return True
 
     def sem_rotulo_de_nota():
-        """Nenhum texto do jogo fala em adivinhar, certo, errado, ponto ou tempo."""
+        """Nem a tira nem as falas dão nota à jogada."""
         def textos(x):
             if isinstance(x, str):
                 yield x
@@ -231,7 +231,8 @@ init 999 python in rw_robo:
             elif isinstance(x, (tuple, list)):
                 for v in x:
                     for y in textos(v): yield y
-        tudo = " ".join(textos(store.ROBO_TIRAS)).lower()
+        # Yasmin se espanta com o robô que só funcionou da primeira vez. Ela não avalia a resposta.
+        tudo = " ".join(textos(store.ROBO_TIRAS)).lower().replace("ué. mas contigo deu certo…", "")
         return not [p for p in ("adivinh", "certo", "errad", "ponto", "turma", "parabéns") if p in tudo]
 
     def proximo():

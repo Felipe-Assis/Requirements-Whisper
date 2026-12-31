@@ -146,6 +146,11 @@ def termina_bem(escolha, padrao):
             and escolha["animo"] >= padrao["animo_min"])
 
 
+def dirige_fala(fala, dados):
+    voz = dados["vozes"][fala["quem"]]
+    return dirige(fala["trechos"], dados["tags"], sem_grito=voz.get("sem_grito", False))
+
+
 def gerar(arquivo, destino, elenco=ELENCO, motor_script=PASTA / "hig.py", medidor_script=PASTA / "mede.py"):
     dados = le_json(elenco)
     erros = valida_elenco(dados, elenco.parent)
@@ -156,13 +161,13 @@ def gerar(arquivo, destino, elenco=ELENCO, motor_script=PASTA / "hig.py", medido
     if any((destino / f"{fala['id']}.json").resolve() == arquivo.resolve() for fala in falas):
         raise ValueError("A pasta de saída faria um recibo sobrescrever o arquivo de falas.")
     destino.mkdir(parents=True, exist_ok=True)
-    caminhos, motor, tags, padrao = (dados[chave] for chave in ("caminhos", "motor", "tags", "padrao"))
+    caminhos, motor, padrao = (dados[chave] for chave in ("caminhos", "motor", "padrao"))
     pendentes = {}
     falhou = False
     for fala in falas:
         nome, quem = fala["id"], fala["quem"]
         voz = dados["vozes"][quem]
-        dirigidas = dirige(fala["trechos"], tags)
+        dirigidas = dirige_fala(fala, dados)
         partes = [{"texto": f["texto"], "sinal": f["sinal"],
                    "forte": f["sinal"] == "!" and len(f["texto"].split()) <= padrao["grito_palavras"]} for f in dirigidas]
         ficha = {"entrada": fala, "enviado": " ".join(f["enviado"] for f in dirigidas), "partes": partes, "ritmo": voz.get("ritmo"),

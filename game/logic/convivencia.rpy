@@ -42,8 +42,8 @@ init python:
                 presentes.update(CONVIVENCIA_MENTORIAS.get(current_route(), {}).get(mentoria[0], ()))
         return presentes
 
-    def convivencia_ocupados(semana):
-        ocupados = set(favor_convivencia_ocupados(semana))
+    def convivencia_ocupados(semana, reservas_favores=None):
+        ocupados = set(favor_convivencia_ocupados(semana) if reservas_favores is None else reservas_favores)
         if current_route() == "corporativo":
             for pessoas in (im_dados(semana) or {}).get("agenda", {}).values():
                 ocupados.update(pessoas)
