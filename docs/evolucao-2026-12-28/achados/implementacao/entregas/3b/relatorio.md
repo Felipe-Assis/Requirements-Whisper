@@ -11,13 +11,59 @@ Modelo: Claude Opus 5.6, esforço high (configurados; sem troca de modelo). Bran
 | J02, voltas | Semana 3 (Nathalia e Robert), segundo encontro da mentoria (Seu Ivo reconhece a pessoa), casos de uso e bancada da semana 6 citam o que aconteceu. Quem não sentou lê o texto de antes | `s03.rpy`, `mentoria_encontros.rpy`, `scene_10_criacao_casos_uso.rpy`, `oficina_saude.rpy` |
 | H11 | Semana 7, de tarde: César faz o paciente, Nathalia digita e a pessoa escolhe quando tirar o cabo. Volta tudo, menos o fim da última resposta. Uma folha diz o que o rascunho guarda e o que não guarda | `saude_ficha.rpy`, `scene_19_ficha_volta.rpy` |
 | C07 | O teste animado aparece duas vezes: a ficha recusada nas duas ordens (semana 6, caso novo `sa_recusa`) e o rascunho com a rede caindo, de manhã (semana 7, caso `sa_ficha`) | `saude_recusa.rpy`, `evolucao_saude.rpy`, `scene_18*`, `scene_19` |
-| P11 | O combinado da semana 5 decide quem puxa a conversa na crise da 8: César, Daiana ou Emily. Sem escolha gravada, fica a cena de antes | `scene_20_deploy_final.rpy` |
+| P11 | O combinado da semana 5 decide quem puxa a conversa na crise da 8: César, Daiana ou Robert. Sem escolha gravada, fica a cena de antes | `scene_20_deploy_final.rpy` |
 | P11, relatórios | Saíram os resumos com contagem, os elogios repetidos e a moral no fim. O selo da crise aparece depois da publicação, sem cortar a cena | `scene_18*`, `scene_19`, `scene_20`, `scene_21` |
+| J05 | Nove perguntas da rota deixaram de entregar a resposta certa. Quem erra recebe um caso curto para ler, com resposta própria para cada engano, e tenta de novo. O acerto do caso não registra nada | `scene_6`, `scene_7`, `scene_12`, `scene_17b` |
+| Quem fala | Cada assunto ficou com quem entende dele, como na divisão aprovada. Detalhes em "Quem fala na Saúde" | cenas 2, 3, 6, 12 e 20, `17_versoes_joice.rpy` |
 | J14 | Às 17h20 do último dia, quatro avisos possíveis e dois lugares no papel. A ordem conta | `bilhete_da_mesa.rpy` |
 | Pedido de 31/12 | O reencontro com o Seu Ivo e o da Dona Célia acontecem na recepção. A fala dizia corredor, ou sala de espera, com o consultório no fundo | `retornos_pessoas.rpy` |
 | Encaixe da 2D | O ByeByeFumo entra no celular e no notebook na primeira tarde. O evento `chegada_saude` não era chamado por nenhuma cena | `scene_2_escritorio.rpy` |
 
 `ta_aparelho` recebeu só as duas linhas autorizadas, em commit separado (`bd8c7715`).
+
+## Quem fala na Saúde
+
+Segue a versão recomendada em `relatorios/debate-falas-saude.md`. Da primeira troca (`0d92ffed`) ficaram a pergunta sobre o Salvar, o fecho de Daiana, os testes de César e o enquadramento com duas pessoas.
+
+- **Telefonema:** Emily passa a ligação e pede a foto. Heitor abre, pede para apontar e investiga.
+- **Entrevista:** à pergunta que rende pouco, quem responde é a médica. Emily cochicha o exemplo enquanto elas voltam às fichas.
+- **Especificação:** César e Lucas voltam do almoço e sentam. César desenha as duas telas da HAD e testa as faixas; Lucas acha a substância fora do formulário; Daiana chega na medição. Emily abre cada requisito e escreve o que ficou decidido.
+- **Crise da semana 8:** sem reunião nem documento combinados, Robert separa o que já se viu do que falta descobrir.
+- **"Final, agora vai":** quem joga lembra de duas mensagens do Heitor.
+
+Nada foi cortado. Falas e palavras por cena, antes e depois:
+
+| Cena | Falas | Palavras faladas | Narrações | Palavras narradas | Palavras, no total |
+|---|---|---|---|---|---|
+| Telefonema, semana 1 | 16 → 17 | 181 → 184 | 1 → 2 | 4 → 15 | 185 → 199 |
+| Primeira reunião | 39 → 39 | 721 → 721 | 8 → 8 | 88 → 88 | 809 → 809 |
+| Entrevista | 56 → 56 | 1065 → 1059 | 22 → 27 | 309 → 385 | 1374 → 1444 |
+| Especificação | 62 → 65 | 1000 → 1069 | 12 → 16 | 206 → 251 | 1206 → 1320 |
+| Crise da semana 8 | 43 → 43 | 643 → 648 | 33 → 33 | 397 → 397 | 1040 → 1045 |
+| "Final, agora vai" | 39 → 41 | 596 → 621 | 32 → 32 | 682 → 683 | 1278 → 1304 |
+
+Na entrevista, seis palavras saíram das falas e 76 entraram na narração, porque o que Emily explicava em voz baixa agora aparece na resposta da médica e na anotação de quem joga.
+
+Conta por `presenca.py`, história principal:
+
+| Pessoa | Antes (`de1ee5d0`) | Depois |
+|---|---|---|
+| Emily | 200 (28%) | 157 (22%) |
+| César | 92 (13%) | 107 (15%) |
+| Joseph | 94 (13%) | 94 (13%) |
+| Daiana | 73 (10%) | 84 (12%) |
+| Lucas | 57 (8%) | 67 (9%) |
+| Dra. Nathalia | 60 (8%) | 63 (9%) |
+| Mateus | 38 (5%) | 38 (5%) |
+| Robert | 35 (5%) | 37 (5%) |
+| Dra. Michelle | 33 (5%) | 34 (5%) |
+| Heitor | 22 (3%) | 26 (4%), mais 2 em favores |
+| Recepção e Sônia | 10 (1%) | 11 (2%) |
+| Total | 724 | 728 |
+
+Emily fica com 157, e não com as 151 do debate: cinco falas do J19 vêm de outra frente. A outra é o fecho do caso da HAD, que manteve com ela o nome "informação ausente".
+
+**Lote de voz:** `entrevista-doutoras-espera.json` é da branch `evo/vozes-falas`. A versão nova está em [entrevista-doutoras-espera.json](entrevista-doutoras-espera.json), com os 15 IDs conferidos contra o roteiro. Mudaram os quatro que passaram às médicas: `27f3ed07`, `0dd8154a`, `ac5afddd` e `d30ca6ae`. É só trocar o arquivo lá.
 
 ## Diferenças para os esboços
 
@@ -62,8 +108,7 @@ Entraram também as duas provas que faltavam: voltar uma fala na crise da semana
 - **"Onde eu parei":** as frases das oito semanas estão em [onde-eu-parei.md](onde-eu-parei.md), com os cuidados para ligar em `game/logic/retomada.rpy`.
 - **2D:** o comentário de `app_byebyefumo.rpy` que diz que a equipe só descobre a falha na semana 2 ficou velho com o H15.
 - **Arte:** César sentado na cadeira de madeira do consultório.
-- **3B, depois:** o J05 (nove perguntas com caso) está pronto na branch `evo/3b-j05` e chega em commit separado, quando passar na prova.
-- **Dona de `artefatos_vivos.rpy`:** a tabela do RF08A separa 5 (média) de 6 e 7 (elevada), mas a ficha da linha 20 e a fala da `scene_12` só citam as fronteiras 2/3, 4/5 e 7/8. Falta 5/6. A fala vem com o J05.
+- **Vozes:** trocar o lote da entrevista, como explicado em "Quem fala na Saúde".
 
 ## Encaixes que fecham
 
@@ -83,7 +128,7 @@ Nada novo. As respostas do paciente de teste (cigarros por dia, tentativas, moti
 
 [Textos novos e mudados](textos-para-traducao.tsv). Saíram do inglês 13 blocos de falas cortadas; todos eram cópia do português.
 
-São 262 textos. O inglês não foi gerado.
+São 262 textos da primeira parte e mais 186 do [J05 e da divisão das falas](textos-para-traducao-j05.tsv). O inglês não foi gerado.
 
 ## Provas
 
