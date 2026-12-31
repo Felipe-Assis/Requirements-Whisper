@@ -239,5 +239,42 @@
     "refs": [],
     "espacial": false,
     "depends": "samuel_costas"
+  },
+  {
+    "id": "rente",
+    "prompt": "Use case: illustration-story. Um NOVO enquadramento do MESMO local da pintura de referência. Plano cinematográfico rente ao chão, câmera apenas 8 cm acima do piso do largo, olhando obliquamente para BAIXO em perspectiva para o jogo desenhado com giz. Ponto de vista de uma tampinha. Foco num primeiro plano tátil de piso de cimento CLARO bege rosado liso e gasto, pontinhos de agregado fino aqui e ali, terra de tarde de verão. Não é areia nem pedra. Apenas os 12% superiores da imagem deixam ver, fora de foco mas reconhecíveis, a BASE da parede cor de rosa na esquerda, a BASE da escada de cimento à direita e um pedacinho da BASE de azulejos verde-petróleo da birosca na extrema direita. Sem céu, sem ver casas inteiras nem janelas ou morro. Os outros 88% são PISO. No centro do quadro, uma pequena tampinha de refrigerante de plástico azul com ranhuras laterais, circular em perspectiva, com a superfície lisa para cima, tamanho aparente de 7% da largura da imagem. A tampinha está parada dentro de um quadrado da grade de jogo riscada à mão com giz branco quebradiço no chão, perspectiva baixa convincente, linhas gastas e irregulares de giz com partículas visíveis. Um toquinho de giz branco usado deitado no piso com resíduos em pó à esquerda da tampinha, um pouco mais próximo da câmera. Lateral ESQUERDA e canto DIREITO da imagem LIMPOS para adicionar um tênis e uma orelha de cachorro em camadas separadas mais tarde. Não desenhar tênis, pés, cão, guia, mãos, crianças, brinquedos, personagens ou qualquer outra figura. Luz de tarde clara, uma sombra suave de folhas num canto. Arte desenhada à mão de visual novel em estilo C exatamente como a referência, com contornos limpos, sombras discretas, cor luminosa, leve textura de papel. Nada fotorrealista. Sem escrita ou números. Uma imagem horizontal 1536×1024 com os objetos principais dentro da faixa 16:9 central.",
+    "refs": [
+      "staging/vazio.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "rente_limpo",
+    "prompt": "Use case: precise-object-edit. Remova APENAS a tampinha azul com sua sombra e o pedaço de giz branco com sua sombra da pintura. Resta o chão com o desenho de giz branco idêntico, todo o resto idêntico, formato e enquadramento 1536×1024.",
+    "refs": [],
+    "espacial": false,
+    "depends": "rente"
+  },
+  {
+    "id": "rente_poente",
+    "prompt": "Use case: lighting-weather. Edite somente a hora e o efeito de luz nesta pintura da Rua da Ladeira, sem deslocar A MENOR COISA na imagem. Contraluz dourado de verão às 18h15. A luz rasante vem do FUNDO por cima dos telhados e do morro, de frente para a câmera. Arestas e beiradas de cima cor de mel, sombra fria violeta azulada cobrindo as fachadas, sombras compridas projetadas em direção à câmera PARA BAIXO até a borda inferior da imagem. Ligeiro reflexo âmbar nas superfícies lisas. Intensidade e cor de fim de tarde, bem diferentes da tarde clara. Sem disco do sol, sem brilho de lente, sem filtro laranja por cima. Cor local preservada. Traço fino e limpo do original de visual novel. Não altere nem invente objetos ou pessoas, respeite rigorosamente TODOS os pixels da geometria da referência. No chão as sombras do giz e da tampinha devem vir nitidamente para o observador, PARA BAIXO no quadro. Mesmo ângulo e enquadramento, 1536×1024.",
+    "refs": [],
+    "espacial": false,
+    "depends": "rente"
+  },
+  {
+    "id": "rente_limpo_poente",
+    "prompt": "Preserve a imagem toda pixel por pixel exceto retirar o giz branco e a tampinha azul e APAGAR as sombras longas de ambos que vão até a borda de baixo. Preencher com o mesmo cimento banhado por luz dourada de trás, grade de giz no chão permanece igual. 1536×1024.",
+    "refs": [],
+    "espacial": false,
+    "depends": "rente_poente"
+  },
+  {
+    "id": "pingo_orelha",
+    "prompt": "Crie um recorte para o PRIMEIRÍSSIMO PLANO de uma câmera na altura do chão de um jogo. Pegue a referência só para a identidade e traço do cachorro Pingo caramelo. Vemos de muito perto, da parte de trás da cabeça, só um pedacinho da nuca e uma grande ORELHA FLEXÍVEL triangular peluda de ponta arredondada caída, na cor caramelo um pouco mais escura com dobras, poucos pelinhos detalhados, contorno fino, cor chapada, desenho à mão de visual novel igual ao da referência. O cachorro está deitado de costas à câmera olhando para o fundo, não vemos o focinho nem os olhos. A nuca termina cortada pela borda inferior direita da imagem, orelha pendurada para a esquerda. Sem cenário nem chão nem sombra nem texto. PNG transparente.",
+    "refs": [
+      "game/images/favores/animais/pingo_deitado.png"
+    ],
+    "espacial": false
   }
 ]

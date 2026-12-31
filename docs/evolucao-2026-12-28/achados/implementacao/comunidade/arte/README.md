@@ -38,3 +38,7 @@ O [estudo C](../estudos/samuel-c.png) fornece a pose com a tampinha. Os pés das
 ## A dupla na mureta
 
 Os dois usam `costas.png` ou `costas_apontando.png`. Aline fica fora do quadro para não encobrir a Torre ou a curva. Os pés mantêm a mesma base das poses de frente. A camiseta de Samuel é verde sálvia e a bermuda de Yasmin é verde petróleo.
+
+## E · Rente ao chão
+
+Use `ladeira_rente(luz, cair=True)` na largada e `ladeira_rente(luz, pingo=True)` quando o cachorro deita. A orelha fica fora de foco. As sombras da tampinha entram no contato com o piso. Há espaço para o tênis à esquerda. A luz da missão é `""` ou `"_dourada"`.
