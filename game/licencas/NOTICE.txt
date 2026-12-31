@@ -1,0 +1,3 @@
+Boson Higgs Audio v3 is licensed under the Boson Higgs Audio v3 Research and Non-Commercial License, Copyright (c) Boson AI USA, Inc. All Rights Reserved.
+
+As falas das cenas deste jogo foram geradas com o Higgs Audio v3. O modelo não acompanha o jogo. A licença dele está em higgs-audio-v3.txt, nesta pasta.

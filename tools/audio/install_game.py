@@ -120,7 +120,10 @@ def install():
     legacy={f'audio/effects/{old}.ogg':paths['sfx'][new] for old,new in old_map.items()}
     legacy.update({'audio/effects/feedback_positive.ogg':paths['ui']['minigame_check'],
                    'audio/effects/recompensa.ogg':paths['ui']['reward_object'],
-                   'audio/effects/ambiente_reuniao.ogg':paths['ambience']['cab']})
+                   'audio/effects/ambiente_reuniao.ogg':paths['ambience']['cab'],
+                   # Dois nomes para a mesma gravação. O pacote leva só a primeira (options.rpy).
+                   'audio/music/office_focused_2 - Evgeny Bardyuzha - Stay Focused.mp3':
+                       'audio/music/office_focused - Evgeny Bardyuzha - Stay Focused.mp3'})
     legacy_music=re.findall(r'=\s*"([^"]+)"',(REPO/'game/data/audio_library.rpy').read_text(encoding='utf-8'))
     plan=json.loads((REPO/'docs/design/audio-producao-jobs.json').read_text(encoding='utf-8'))
     literal_speakers={v['name']:v['id'] for v in plan['voices']}

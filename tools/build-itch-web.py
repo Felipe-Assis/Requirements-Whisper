@@ -1,11 +1,13 @@
 """Build a compact itch.io HTML5 release without touching the author's saves.
 
-Requires Pillow for staging-only WebP encoding. The official 8.5.3 web runtime
+Requires Pillow and soundfile (0.13 or later) for staging-only WebP and Vorbis encoding. The official 8.5.3 web runtime
 is installed into the matching SDK after its published SHA256 is verified.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import importlib.util
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -54,7 +56,6 @@ def compact_image(path):
     with Image.open(path) as image:
         if getattr(image, 'is_animated', False):
             return
-        import io
         stream = io.BytesIO()
         image.save(stream, format='WEBP', quality=64, method=4)
         encoded = stream.getvalue()
@@ -128,22 +129,22 @@ def check_limits(count, total, largest):
             warnings.warn(f'Pacote web com {value / limit:.1%} do limite de {label} ({value} de {limit}).')
 
 
-def recode_audio_sample(project, ffmpeg):
-    # Stable sample across runs. UI sounds and music stay in the control group.
-    local = project / 'game/audio/local'
-    sample = [path for group in ('voice', 'sfx')
-              for path in sorted((local / group).rglob('*.wav'))[::3]]
-    if not sample:
-        raise RuntimeError('No voice or effect WAVs in the staging directory.')
-    before = sum(path.stat().st_size for path in sample)
-    for path in sample:
-        encoded = path.with_suffix('.adpcm.wav')
-        subprocess.run([str(ffmpeg), '-nostdin', '-v', 'error', '-i', str(path),
-                        '-map_metadata', '-1', '-c:a', 'adpcm_ima_wav', '-block_size', '128',
-                        str(encoded)], check=True)
-        encoded.replace(path)
-    print('Experimental IMA ADPCM:', len(sample), 'WAVs,', before, '->',
-          sum(path.stat().st_size for path in sample), flush=True)
+def compact_sounds(project):
+    # O navegador e o motor reconhecem o som pelo conteúdo. O nome .wav fica, porque o jogo inteiro o cita.
+    # Vorbis é o mesmo formato das trilhas e das falas. IMA ADPCM não abriu no Chromium.
+    import soundfile
+    wavs = sorted((project / 'game/audio').rglob('*.wav'))
+    before = sum(path.stat().st_size for path in wavs)
+    for path in wavs:
+        data, rate = soundfile.read(path, always_2d=True)
+        stream = io.BytesIO()
+        with soundfile.SoundFile(stream, 'w', rate, data.shape[1], format='OGG', subtype='VORBIS',
+                                 compression_level=0.4) as ogg:
+            for start in range(0, len(data), 4096):  # a libsndfile do Windows cai com blocos grandes
+                ogg.write(data[start:start + 4096])
+        if stream.tell() and len(stream.getvalue()) < path.stat().st_size:
+            path.write_bytes(stream.getvalue())
+    print('WAV payload:', len(wavs), 'files;', before, '->', sum(path.stat().st_size for path in wavs), flush=True)
 
 
 def main():
@@ -152,10 +153,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--reuse-media', type=Path,
                         help='Reuse unchanged images from a prior ZIP with its .sha256 and .media.json files.')
-    parser.add_argument('--experimental-audio-sample', metavar='FFMPEG', type=Path,
-                        help='Benchmark only: recode staged voice and effect WAVs to IMA ADPCM '
-                             '(decoding failed in Chromium 156).')
     args = parser.parse_args()
+    if not importlib.util.find_spec('soundfile'):
+        raise SystemExit('Falta o soundfile neste Python. Veja docs/itch-release.md, "Repetir a publicação".')
     repo = Path(__file__).resolve().parents[1]
     if not Path('X:/').is_dir():
         raise SystemExit('X: unavailable; refusing to create intermediates on C:.')
@@ -203,8 +203,7 @@ def main():
         # Use the game's existing artwork for the HTML loader as well.
         shutil.copy2(project / 'game/gui/main_menu_conceitual_2026.png', project / 'web-presplash.png')
         print('PNG/WebP payload:', before, '->', sum(p.stat().st_size for p in images), flush=True)
-        if args.experimental_audio_sample:
-            recode_audio_sample(project, args.experimental_audio_sample)
+        compact_sounds(project)
         progressive_rules(project, images)
         env = dict(os.environ, RENPY_PATH_TO_SAVES=str(stage / 'saves'), TEMP=str(stage), TMP=str(stage))
         python = args.sdk / 'lib/py3-windows-x86_64/python.exe'

@@ -2,23 +2,21 @@
 import importlib.util
 import io
 import json
-import os
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
 import warnings
-import wave
 import zipfile
 from unittest.mock import patch
 
+import numpy as np
 from PIL import Image
 
 
 spec = importlib.util.spec_from_file_location('build_itch_web', Path(__file__).with_name('build-itch-web.py'))
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
-FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg')
 
 
 class WebPackageTest(unittest.TestCase):
@@ -146,32 +144,36 @@ class WebPackageTest(unittest.TestCase):
             self.assertEqual(path.read_bytes(), before)
 
 
-class AudioSampleTest(unittest.TestCase):
-    @unittest.skipUnless(FFMPEG, 'Set FFMPEG to run the web audio encoder test.')
-    def test_recode_only_every_third_voice_and_effect(self):
+class SoundTest(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('soundfile'), 'Precisa do soundfile; veja docs/itch-release.md.')
+    def test_sounds_keep_name_rate_channels_and_length(self):
+        import soundfile
         with tempfile.TemporaryDirectory() as directory:
             project = Path(directory)
-            local = project / 'game/audio/local'
             original = {}
-            for group in ('sfx', 'voice/ana', 'ui', 'music'):
-                (local / group).mkdir(parents=True)
-                for name in ('b.wav', 'a.wav', 'd.wav', 'c.wav'):
-                    path = local / group / name
-                    with wave.open(str(path), 'wb') as wav:
-                        wav.setparams((1, 2, 24000, 0, 'NONE', ''))
-                        wav.writeframes(b'\x00\x01' * 2400)
-                    original[path] = path.read_bytes()
+            for name, rate, channels, frames in (('local/sfx/porta', 44100, 2, 88200), ('local/voice/ana/riso', 24000, 1, 24000),
+                                                 ('joguinhos/toc', 22050, 1, 3000)):
+                path = project / 'game/audio' / (name + '.wav')
+                path.parent.mkdir(parents=True, exist_ok=True)
+                tone = (np.sin(np.arange(frames) * 0.06) * 0.4)[:, None].repeat(channels, 1)
+                soundfile.write(path, tone, rate, subtype='PCM_16')
+                original[path] = (rate, channels, frames, path.stat().st_size, tone)
+            music = project / 'game/audio/local/music/tema.ogg'
+            music.parent.mkdir(parents=True)
+            music.write_bytes(b'intacta')
 
-            build.recode_audio_sample(project, FFMPEG)
+            with patch('sys.stdout', new_callable=io.StringIO):
+                build.compact_sounds(project)
 
-            self.assertEqual(set(local.rglob('*.wav')), set(original))
-            for path, before in original.items():
-                with self.subTest(path=path.relative_to(local)):
-                    if path.parent.name in ('ana', 'sfx') and path.name in ('a.wav', 'd.wav'):
-                        after = path.read_bytes()
-                        self.assertEqual(after[:4], b'RIFF')
-                        self.assertEqual(after[8:12], b'WAVE')
-                        self.assertEqual(after[20:22], b'\x11\x00')  # WAVE_FORMAT_DVI_ADPCM
-                        self.assertEqual(after[22:28], before[22:28])  # canais e taxa
-                    else:
-                        self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(music.read_bytes(), b'intacta')
+            for path, (rate, channels, frames, size, tone) in original.items():
+                with self.subTest(path=path.name):
+                    self.assertEqual(path.read_bytes()[:4], b'OggS')
+                    self.assertLess(path.stat().st_size, size)
+                    data, got = soundfile.read(path, always_2d=True)
+                    self.assertEqual((got, data.shape), (rate, (frames, channels)))
+                    self.assertLess(np.abs(data - tone).max(), 0.1)
+
+
+if __name__ == '__main__':
+    unittest.main()

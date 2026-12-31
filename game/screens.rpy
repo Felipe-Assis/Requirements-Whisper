@@ -749,42 +749,47 @@ screen game_menu(title):
             transclude
 
 
-## About screen ################################################################
-##
-## This screen gives credit and copyright information about the game and Ren'Py.
-##
-## There's nothing special about this screen, and hence it also serves as an
-## example of how to make a custom screen.
+## Sobre. O conteúdo está em data/creditos.rpy.
 
 screen about():
-
     tag menu
-
-    ## This use statement includes the game_menu screen inside this one. The
-    ## vbox child is then included inside the viewport inside the game_menu
-    ## screen.
-    use game_menu(_("About")):
-
-        style_prefix "about"
-
-        vbox:
-
-            label "[config.name!t]"
-            text _("Version [config.version!t]\n")
-
-            ## gui.about is usually set in options.rpy.
-            if gui.about:
-                text "[gui.about!t]\n"
-
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
-
-
-style about_label is gui_label
-style about_label_text is gui_label_text
-style about_text is gui_text
-
-style about_label_text:
-    size gui.label_text_size
+    default pagina = "jogo"
+    $ tam = menu_tam()
+    use menu_painel(_("Sobre")):
+        hbox:
+            spacing 8
+            for chave, nome, _linhas in CREDITOS:
+                textbutton nome:
+                    style "painel_botao"
+                    text_size tam
+                    id ("sobre_" + chave)
+                    selected pagina == chave
+                    action SetScreenVariable("pagina", chave)
+                    alt (__(nome) + ((__(", escolhido") + ". " + creditos_alt(chave)) if pagina == chave else ""))
+        fixed:
+            yfill False
+            ysize 752
+            vbox:
+                id "sobre_conteudo"
+                ypos 12
+                spacing (18 if texto_maior_ativo() else 26)
+                if pagina == "jogo":
+                    text ("[config.name!t] [config.version] · " + (__("versão leve, no navegador") if renpy.variant("web") else __("versão completa"))) style "nb_secao" size (tam + 4)
+                if pagina in ("jogo", "vozes"):
+                    frame:
+                        style "nb_cartao"
+                        foreground Solid(gui.accent_color, xsize=8)
+                        vbox:
+                            spacing 6
+                            text CREDITOS_BOSON[0] style "nb_texto" size (tam + 2) bold True
+                            text CREDITOS_BOSON[1] style "nb_texto" size tam
+                            if pagina == "vozes":
+                                text CREDITOS_BOSON[2] style "nb_dica" size tam
+                for rotulo, texto in creditos_linhas(pagina):
+                    hbox:
+                        spacing 30
+                        text rotulo style "nb_texto" size tam bold True xsize 380 min_width 380
+                        text texto style "nb_texto" size tam xsize 1250
 
 
 ## Salvar e Carregar ficam em scripts/mechanics/partidas.rpy.
