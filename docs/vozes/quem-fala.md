@@ -26,7 +26,7 @@ A Claire (`st_claire`) é estrangeira, e as quatro mensagens de voz dela, em `st
 
 O jogo a trata como as outras. O `tools/voz_cena.py` pega do roteiro toda fala de quem está em `FORA_DO_HIGGS` e a põe no grupo `fora-do-higgs` do `voz_cena.json`. O áudio fica em `game/audio/voz/st_claire/<identificador>.ogg`. O "(mensagem de voz)" do começo aparece na tela e não se fala.
 
-A voz é do Maya1, que fala português com sotaque de quem aprendeu depois. Foram 12 tomadas de cada uma das três primeiras e 6 da última. A escolha olhou o que o reconhecedor entendeu, as pausas e a curva da voz. A receita está em [claire.py](claire.py). Volume igual ao das outras vozes, com pausa longa encurtada para meio segundo. Falta a escuta do dono.
+A voz é do Maya1, que fala português com sotaque de quem aprendeu depois. Foram 12 tomadas das duas primeiras, 18 da terceira e 6 da última. A escolha olhou o que o reconhecedor entendeu, as pausas e a curva da voz. A receita está em [claire.py](claire.py). Volume igual ao das outras vozes, com pausa longa encurtada para meio segundo. Falta a escuta do dono.
 
 | Identificador | Como começa | Tomada |
 |---|---|---|
