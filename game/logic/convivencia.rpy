@@ -91,10 +91,12 @@ init python:
         ocupados = convivencia_ocupados(semana)
         agenda = {}
         presentes = set(ocupados)
+        agora = {"semana": semana, "bloco": store.im_bloco_atual}
+        visitas = getattr(store, "convivencia_visitas", {})
         # A conversa termina; o passeio não desaparece. A pessoa permanece
         # no mesmo endereço neste bloco e não se teletransporta para outro.
         for eid, feita_na_semana in memoria.items():
-            if feita_na_semana == semana and eid in CONVIVENCIA_ENCONTROS:
+            if (feita_na_semana == semana or visitas.get(eid) == agora) and eid in CONVIVENCIA_ENCONTROS:
                 encontro = CONVIVENCIA_ENCONTROS[eid]
                 if encontro["cid"] not in presentes:
                     agenda[eid] = encontro
@@ -119,6 +121,14 @@ init python:
                 continue
             agenda[eid] = encontro
             presentes.update((cid,) + encontro.get("junto", ()))
+        # Assunto que nasceu depois do último encontro: a pessoa volta ao lugar dele para uma conversa curta.
+        for eid in sorted((e for e in memoria if e in CONVIVENCIA_ENCONTROS), key=memoria.get, reverse=True):
+            encontro = CONVIVENCIA_ENCONTROS[eid]
+            pessoas = (encontro["cid"],) + encontro.get("junto", ())
+            if (encontro.get("rota") in ("", None, current_route()) and not presentes.intersection(pessoas)
+                    and convivencia_local_aberto(encontro["poi"], semana) and any(gente_assunto_pendente(c) for c in pessoas)):
+                agenda[eid] = dict(encontro, retomada=True, atividade=_("De volta ao mesmo lugar"))
+                presentes.update(pessoas)
         return agenda
 
     def celina_no_foyer():
@@ -130,7 +140,7 @@ init python:
 
     def convivencia_elegiveis(lugar_id):
         return [dict(e) for eid, e in convivencia_agenda().items()
-                if e["poi"] == lugar_id and not convivencia_encerrado(eid)]
+                if e["poi"] == lugar_id and (e.get("retomada") or not convivencia_encerrado(eid))]
 
     def convivencia_registrar(encontro_id):
         if convivencia_encerrado(encontro_id) or encontro_id not in convivencia_agenda():
@@ -138,10 +148,12 @@ init python:
         memoria = dict(getattr(store, "convivencia_memoria", {}))
         memoria[encontro_id] = store.im_semana_atual
         store.convivencia_memoria = memoria
-        visitas = dict(getattr(store, "convivencia_visitas", {}))
-        visitas[encontro_id] = {"semana": store.im_semana_atual, "bloco": store.im_bloco_atual}
-        store.convivencia_visitas = visitas
+        convivencia_anotar_visita(encontro_id)
         return True
+
+    def convivencia_anotar_visita(encontro_id):
+        store.convivencia_visitas = dict(getattr(store, "convivencia_visitas", {}),
+            **{encontro_id: {"semana": store.im_semana_atual, "bloco": store.im_bloco_atual}})
 
     def convivencia_nome(encontro_id):
         return im_nome(CONVIVENCIA_ENCONTROS[encontro_id]["cid"])

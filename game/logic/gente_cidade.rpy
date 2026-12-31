@@ -83,8 +83,6 @@ init 1 python:
 
     def gente_recado(cid):
         """Label do recado que esta pessoa tem a ver agora, ou None. Quem não viveu o favor não ouve falar dele."""
-        if gente_foi_ao_jogo(cid) and not gente_visto("jogo_" + cid):
-            return "gente_recado_jogo"
         if cid == "favor_guto" and favor_historia_valor("feira", "escolha") == "receita" and not gente_visto("receita_guto"):
             return "gente_recado_receita_guto"
         if cid == "favor_nair" and gente_visto("receita_guto") and not gente_visto("receita_nair"):
@@ -106,6 +104,13 @@ init 1 python:
                 and favor_historia_valor("academia", "formato") == "pedido" and not gente_visto("recebido_danilo")):
             return "gente_recado_recebido"
         return None
+
+    def gente_lembra_do_jogo(cid):
+        return gente_foi_ao_jogo(cid) and not gente_visto("jogo_" + cid)
+
+    def gente_assunto_pendente(cid):
+        """Vale uma conversa curta mesmo com os encontros desta pessoa já gastos."""
+        return bool(gente_lembra_do_jogo(cid) or gente_recado(cid) or gente_pode_convidar(cid))
 
     def gente_zine_a_mostra():
         return getattr(store, "favores_itens", {}).get("nara_zine", {}).get("estado") == "posse"

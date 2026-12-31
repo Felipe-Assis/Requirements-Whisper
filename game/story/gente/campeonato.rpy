@@ -405,7 +405,12 @@ label gente_recado_jogo:
             joice "Terminei o desenho do jogo. Tem um moço com três pernas no meio, e eu gostei dele assim."
         hide joice
     elif cid == "favor_sergio":
-        favor_sergio "E o placar, aguentou? A emenda apareceu? ... Ah, bom."
+        favor_sergio "E o placar, aguentou? A emenda apareceu?"
+        menu (tipo="conversa"):
+            "Aguentou o jogo inteiro":
+                favor_sergio "Ah, bom! Eu fiquei pensando nele a tarde toda."
+            "Apareceu, sim. Dava para ver de longe":
+                favor_sergio "Que bom! Era pra aparecer."
     elif cid == "copa_tomas":
         copa_tomas "Eu nem sei quantos minutos eu joguei. Mentira. Foram dezoito."
     elif cid == "copa_danilo":

@@ -19,9 +19,19 @@ label gente_parada(cid):
 
 
 # Depois da conversa: o recado que a pessoa tem a ver, o convite para o jogo e, nos encontros antigos, a opinião.
-label gente_assuntos(cid, opiniao=True):
-    $ renpy.dynamic("ga_recado", "ga_opiniao", "ga_texto")
+label gente_assuntos(cid, opiniao=True, retomada=False):
+    $ renpy.dynamic("ga_recado", "ga_opiniao", "ga_texto", "ga_nome")
     $ ga_recado = gente_recado(cid)
+    if gente_lembra_do_jogo(cid):
+        call gente_recado_jogo from _gente_assuntos_jogo
+        # Nos outros encontros a conversa já teve a vez de quem joga.
+        if retomada and cid != "favor_sergio" and not ga_recado:
+            $ ga_nome = im_nome(cid)
+            menu (tipo="conversa"):
+                "Eu iria de novo":
+                    "{i}Vocês refazem o melhor lance com as mãos.{/i}"
+                "Ainda bem que foi um jogo só":
+                    "{i}[ga_nome] ri e concorda.{/i}"
     if ga_recado:
         call expression ga_recado from _gente_assuntos_recado
     if gente_pode_convidar(cid):
@@ -40,6 +50,27 @@ label gente_assuntos(cid, opiniao=True):
             "Deixar a pergunta para outro dia":
                 pass
     return
+
+
+# Quem já conversou com você volta ao mesmo lugar só para o assunto que ficou pendente.
+label gente_retomada(encontro):
+    $ renpy.dynamic("gr_nome", "gr_outro")
+    $ gr_nome = im_nome(encontro["cid"])
+    if encontro["poi"] == "favor_galeria_balcao":
+        $ g3_plano("favor_galeria_balcao_g3")
+        $ favor_historia_pessoa("sergio", "retorno_neutral", lugar=SERGIO_BALCAO)
+    if encontro.get("junto"):
+        $ gr_outro = im_nome(encontro["junto"][0])
+        $ renpy.show(npc_sprite(encontro["junto"][0], "neutral"), at_list=[g2_passeio_lugar_ao_lado(encontro["id"], -330)])
+        "{i}[gr_nome] e [gr_outro] estão no mesmo lugar da outra vez e abrem espaço para você.{/i}"
+    else:
+        "{i}[gr_nome] está no mesmo lugar da outra vez e cumprimenta você.{/i}"
+    menu (tipo="conversa"):
+        "Parar um minuto":
+            return
+        "Acenar e seguir":
+            "{i}Você acena e segue caminho.{/i}"
+            return "passou"
 
 
 # ---------------- Seu Ivo: a árvore tem nome ----------------
@@ -100,7 +131,6 @@ label convivencia_primos_bandejao:
             st_npc_rayane "Eu levo o celular e gravo a cara dele."
     $ g2_passeio_camera("primos_bandejao", 2)
     st_npc_rayane "Agora anda, primo, que a fila andou e o feijão não espera."
-    hide st_npc_rayane
     return
 
 
