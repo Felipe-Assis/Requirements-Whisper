@@ -116,7 +116,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Vozes, contagem de 31/12, 10h:** cenas principais 142, mais 22 em espera de texto; apresentações 119; secundários 210; Yasmin e Samuel 14, depois da escuta do dono. A tabela por pessoa está em `docs/vozes/quem-fala.md` (`evo/vozes-falas`). Ao juntar 3B (J05) e 3C (J05), rodar `tools/voz_cena.py` e gravar os dois lotes `-espera`.
 - [ ] **Divisão das falas:** ao juntar 3B (J05), 3A, 3C e J19 Saúde, contar de novo as falas da história principal. Meta: ninguém acima de 25%, Emily em 24% ou menos.
 - [ ] **3C J05 para o guia:** depois da junção de `89967da6`, corrigir `tools/guia/curadoria/corporativo.json` (686 e 690) e `tools/guia/quadros.json` (1359), que citam texto antigo. Na junção com a J19 e a 3B, repetir `leitura_pecas evo_leitura_corporativo temas_ataque evo_corporativo evo_mensagens` e o autopiloto do Corporativo.
-- [ ] **4B para 4C, web:** o tocador (`b63f0449`) passou em 15 casos no computador. Falta provar no navegador, com cache vazio e rede lenta, que a fala não atrasa o texto; e escolher a regra de baixar cada fala só quando toca. O programa de prova da frente falhou ao gravar o diagnóstico, não no jogo.
+- [x] **4B para 4C, web:** o tocador (`b63f0449`) passou em 15 casos no computador. Falta provar no navegador, com cache vazio e rede lenta, que a fala não atrasa o texto; e escolher a regra de baixar cada fala só quando toca. O programa de prova da frente falhou ao gravar o diagnóstico, não no jogo.
 - [ ] **3E:** áudio da Vó no Papo, para ouvir de novo, e pelo menos três falas dela com voz.
 - [ ] Vozes: autorizadas de novo em 31/12. Frentes `vozes-falas` e `vozes-tocador`. O Higgs usa cerca de 10 GB da placa e os testes, de 6 a 7: a gravação segura três das seis vagas enquanto roda (`grava.sh`) e começa pelas falas que nenhuma frente aberta muda (`falas-estaveis.json`). Antes de publicar, `test_voz_cena` compara o texto gravado com o da tela; só a fala que mudou é refeita. Yasmin e Samuel precisam de voz e da escuta do dono.
 - [ ] Página da rodada 11, que depende das vozes.
@@ -313,7 +313,7 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 
 - [ ] **J17, revisitas das crianças** (pedido de 31/12, 11h30): progressão de aprendizado, desafio nos jogos do celular e "como se faz um jogo", com os dois. Astra escreve em `comunidade/criancas-revisitas.md`, Opus critica, o dono lê. Substitui `ladeira_pingo_no_pombo` como única conversa.
 - [ ] **4B, revisão do Opus (31/12):** dois consertos só do navegador antes de juntar: voz que não baixa derrubava o jogo uns 3 minutos depois, e "Onde eu parei" não tocava sozinha. Juntar no mesmo lote de `evo/vozes-falas`, porque o texto de Preferências já promete as falas. Depois, traduzir "Repetir fala", "Repetir" e a frase de Voz das cenas.
-- [ ] **4D, web:** `+ voice game/audio/voz/**` antes de `+ music game/audio/**` em `progressive_download.txt`. A regra atual aponta para `game/voice/`, que o jogo não usa.
+- [x] **4D, web:** `+ voice game/audio/voz/**` antes de `+ music game/audio/**` em `progressive_download.txt`. A regra atual aponta para `game/voice/`, que o jogo não usa.
 
 ## Junção em andamento (31/12, 12h45)
 
@@ -341,3 +341,5 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [ ] **Saúde completa (`1e601d4e`):** na junção desde 31/12, 14h45 (`cbaed6dc`). Emily foi de 200 para 157 falas (28% para 21%) e o total subiu de 724 para 731. Revisão do Astra em andamento sobre as nove perguntas e as falas divididas. Depois dela, gravar `entrevista-doutoras-espera` (15 falas).
 - [ ] **Bilhete da mesa:** há uma tela por rota; juntar numa só depois das três rotas na `main`, se não mudar o que aparece.
 - [ ] **Branch `evo/3b-vozes`** (`0d92ffed`): obsoleta, substituída pela divisão nova; apagar na limpeza final.
+- [x] **Voz no navegador (31/12, 14h50):** resolvido em `evo/junta`. Baixar cada fala na hora deixaria a primeira vez muda, então as três cenas e a mensagem da Claire vão dentro do pacote (cerca de 8 MB) e as outras falas ficam só na versão de computador. `build-itch-web.py` separa pelo `grupo` de `voz_cena.json`.
+- [ ] **Saúde, revisão final do Astra (14h47):** cinco perguntas ainda aceitavam duas respostas ou davam pista (tempo de resposta, resumo, cópias no chat, campo "outra" e caso da HAD) e o exemplo do Fagerström falava em teste já feito. Em correção na 3B.
