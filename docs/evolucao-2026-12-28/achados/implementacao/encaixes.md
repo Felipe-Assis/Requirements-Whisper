@@ -113,6 +113,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] Letreiros prontos nos 17 lugares e os três estudos de letra (1I), só para ele ver. Entram na página da fonte.
 - [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
 - [ ] RF08A (3B, J05): são quatro pares de fronteira, 2/3, 4/5, 5/6 e 7/8, mais a recusa do 11. Autorizada a mudar `artefatos_vivos.rpy:20` e as falas da Emily (scene_12) e da Daiana (scene_19). Ao juntar, conferir que os três dizem o mesmo.
+- [ ] **Vozes, contagem de 31/12, 10h:** cenas principais 142, mais 22 em espera de texto; apresentações 119; secundários 210; Yasmin e Samuel 14, depois da escuta do dono. A tabela por pessoa está em `docs/vozes/quem-fala.md` (`evo/vozes-falas`). Ao juntar 3B (J05) e 3C (J05), rodar `tools/voz_cena.py` e gravar os dois lotes `-espera`.
+- [ ] **3E:** áudio da Vó no Papo, para ouvir de novo, e pelo menos três falas dela com voz.
 - [ ] Vozes: autorizadas de novo em 31/12. Frentes `vozes-falas` e `vozes-tocador`. O Higgs usa cerca de 10 GB da placa e os testes, de 6 a 7: a gravação segura três das seis vagas enquanto roda (`grava.sh`) e começa pelas falas que nenhuma frente aberta muda (`falas-estaveis.json`). Antes de publicar, `test_voz_cena` compara o texto gravado com o da tela; só a fala que mudou é refeita. Yasmin e Samuel precisam de voz e da escuta do dono.
 - [ ] Página da rodada 11, que depende das vozes.
 
