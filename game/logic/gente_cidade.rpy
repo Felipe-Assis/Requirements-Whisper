@@ -247,10 +247,10 @@ init 1 python:
             primeira = convivencia_primeira_semana(cid, "")
             if primeira is None or primeira >= semana:
                 continue
-            # O ônibus foi desenhado de dia. Iara só aparece na semana de chuva.
+            # O ônibus foi desenhado de dia. A pancada de chuva da Iara também, e só depois do varal.
             if meio == "onibus" and time_period() == "noite":
                 continue
-            if eid == "iara" and (JOICE_ROTINA.get(semana, {}).get("roupa") != "chuva" or time_period() == "noite"):
+            if eid == "iara" and (not gente_viveu("varal_chuva", "preparar") or time_period() == "noite"):
                 continue
             if eid == "italo" and _cidade_bairro(desl["para"]) != "cidade_universitaria":
                 continue
