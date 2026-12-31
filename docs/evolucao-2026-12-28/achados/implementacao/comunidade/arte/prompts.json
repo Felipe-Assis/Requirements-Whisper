@@ -1,0 +1,439 @@
+[
+  {
+    "id": "vazio",
+    "prompt": "Use case: precise-object-edit. Prepare uma chapa limpa para animação da ilustração em anexo. Mesma imagem 1536×1024 EXATAMENTE, preservar as coordenadas de todos os objetos fixos, perspectiva, cor e luz, pincelada e riqueza de detalhes. Apague TODAS as pessoas, também a balconista, sem exceção. Apague também a moto vermelha toda, a pipa e o seu fio diagonal branco, as cadeiras brancas de plástico TODAS e a mesa de dominó, e todas as sombras de contato e projetadas por esses objetos e pessoas. Reconstrua os espaços atrás, com o piso contínuo bem limpo, a rua ascendente vazia, fundo de loja sem gente, a porta embaixo da escada vazia e o mural do pássaro inteiro. Deixe a bicicleta, bola, toldo, freezer pintado, balcão, salgados e engradados fixos exatamente no lugar. Mantenha todas as sombras naturais de folhagem e das casas, janelas, fiação da rua, varais e a janela da esquerda. Não acrescente texto ou nada novo, sem moldura.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "encosta",
+    "prompt": "Use case: precise-object-edit. Pinte uma camada de fundo de uma ilustração 1536×1024 para animação. Apenas céu e MORRO, dezenas de casas coloridas de alvenaria subindo a encosta até a linha do céu azul, como no terço superior da referência, empilhadas em escala crescente até cobrir TODO O QUADRO. Remova completamente todos os elementos de primeiro plano (o largo inteiro, chão, árvores próximas, janelas próximas, telhados próximos, muro cor de rosa, postes e a fiação transversal, loja, pipa e pessoas). Preencha o lugar deles continuando a desenhar as casas do morro e escadinhas entre elas até embaixo e dos dois lados, inclusive esquerda onde estava o galho. Não mude a posição da linha do horizonte e das casas distantes já visíveis nos primeiros 200 px do topo. Mesmo morro, luz de fim de tarde, azul do céu, tratamento cuidadoso das janelas e lajes de concreto, tijolo aparente entre reboco colorido, caixas d'água azuis, varandas e árvores. Sem texto, sem personagens, sem pipa, sem fios em primeiro plano.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "ajuste",
+    "prompt": "Edite pontualmente este cenário de visual novel. Mesma imagem original 1536×1024, mesma escala e posição de tudo, sem mudar a luz nem a arte. Apenas duas correções: (1) No topo esquerdo da escada de alvenaria da casa ROSA ao centro, bem perto do telhado amarelo, torne evidente a CHEGADA DA ESCADA À LAJE: faça uma abertura estreita visível no parapeito da laje sobre a casa rosa com um último lance de três degraus claros subindo à vista, em direção ao fundo, e um pequeno corrimão de ferro à esquerda dos degraus. Os degraus finais da chegada ficam na região x=350 a 450, y=270 a 375. Não tocar no telhado da casa amarela, não criar outro caminho, não mover a escada diagonal existente. (2) Acrescente ao POSTE de energia à extrema direita, na parte superior junto aos isoladores, só alguns cabos finos escuros mais emaranhados e uma volta de sobra de cabo enrolado, normal da rua brasileira. Mantenha-os perto do poste, longe do céu e da pipa. Preserve todo o resto pixel a pixel. Não alterar pessoas, janelas, roupas, varais, objetos, fios existentes. Sem letras.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "noite",
+    "prompt": "Use case: lighting-weather. Edite o desenho original à noite para a mesma visual novel. Tela horizontal 1536×1024. Correspondência PIXEL A PIXEL de toda a arquitetura e perspectiva, posição de portas, janelas, bicicleta, pintura do pássaro, freezer, toldo, três varais, poste e fiação, escada, pavimento e janela azul aberta à esquerda, copas das árvores e casas do morro. Preserve o traço, a textura de ilustração e cores vivas do jogo. Troque somente a iluminação e a presença de pessoas. Noite bonita de verão, luminosidade suficiente para ler as cores. Céu azul índigo profundo, várias janelas de casas acesas ao longe em tons quentes, luz suave pela cortina da casa da esquerda. Luminária pública no poste direito ilumina a rua de subida, nova arandela quente sobre a porta sob a escada. A birosca ABERTA emite uma luz dourada acolhedora das luminárias sob o toldo, reflexo no piso de cimento fosco e nas pessoas, contraluz azul nas sombras violetas, sem sombra de sol. Somente TRÊS adultos na imagem. Preserve a atendente no balcão e os dois senhores jogando dominó exatamente nas suas posições perto da birosca, como na referência. Apague o cliente de mochila. Remova por completo todas as demais pessoas inclusive as da porta sob a escada e a da subida, remova a moto, cadeira da porta, criança, pipa e seu fio branco. Nenhum menor, sem sombra de ausentes. Mantenha a bicicleta e o largo livre. Sem letras, sem postes extras, sem lua gigante, sem neon ou chuva.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "vazio_noite",
+    "prompt": "Use case: precise-object-edit. Faça a chapa limpa desta arte horizontal de visual novel à noite, idêntica pixel por pixel, exceto: remova as três pessoas (a atendente de vermelho no balcão e os dois senhores do lado direito), a mesa com dominó, as duas cadeiras brancas e quaisquer sombras deles. Pinte o que ficou atrás, preservando a luminária acesa, salgados, balcão, engradados, poste, freezer, azulejos e a rua livre iluminada. Não acrescente nada. Manter cores e enquadramento 1536×1024 sem alteração. Sem texto.",
+    "refs": [],
+    "espacial": false,
+    "depends": "noite"
+  },
+  {
+    "id": "encosta_noite",
+    "prompt": "Use case: lighting-weather. Copie a primeira pintura pixel por pixel, enquadramento, janelas, casas e perspectiva de cada edifício idênticos, nenhum elemento a mais ou a menos. Troque apenas a hora para NOITE de verão em estilo C desenhado à mão. Use céu índigo profundo com algumas estrelas e muitas das pequenas janelas acesas em tons dourados, sombras violetas, mesma iluminação da segunda referência. Sem criar componentes da segunda referência, apenas a luz. Sem pessoas, postes, textos ou moldura. Imagem horizontal 1536×1024.",
+    "refs": [
+      "staging/noite/out.png"
+    ],
+    "espacial": false,
+    "depends": "encosta"
+  },
+  {
+    "id": "ajuste_noite",
+    "prompt": "Edite pontualmente este cenário de visual novel. Mesma imagem original 1536×1024, mesma escala e posição de tudo, sem mudar a luz nem a arte. Apenas duas correções: (1) No topo esquerdo da escada de alvenaria da casa ROSA ao centro, bem perto do telhado amarelo, torne evidente a CHEGADA DA ESCADA À LAJE: faça uma abertura estreita visível no parapeito da laje sobre a casa rosa com um último lance de três degraus claros subindo à vista, em direção ao fundo, e um pequeno corrimão de ferro à esquerda dos degraus. Os degraus finais da chegada ficam na região x=350 a 450, y=270 a 375. Não tocar no telhado da casa amarela, não criar outro caminho, não mover a escada diagonal existente. (2) Acrescente ao POSTE de energia à extrema direita, na parte superior junto aos isoladores, só alguns cabos finos escuros mais emaranhados e uma volta de sobra de cabo enrolado, normal da rua brasileira. Mantenha-os perto do poste, longe do céu e da pipa. Preserve todo o resto pixel a pixel. Não alterar pessoas, janelas, roupas, varais, objetos, fios existentes. Sem letras.",
+    "refs": [],
+    "espacial": false,
+    "depends": "noite"
+  },
+  {
+    "id": "positive",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem é a âncora definitiva: preserve perfeitamente a identidade infantil, proporção do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com elásticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petróleo, pequeno planeta bordado do lado esquerdo DELA, bermudão cargo verde-petróleo até os joelhos com dois bolsos com aba, meias curtas creme e os mesmos tênis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, não copie os adultos. Mesmíssimo traço escuro com leve textura de lápis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acessórios a mais, sem pose adulta. Mãos naturais, cinco dedos por mão, exatamente dois braços e duas pernas. Personagem única inteira, dos coques aos calçados, centralizada com pequena margem, 1024×1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem chão nem sombra projetada, nenhuma letra, nenhuma moldura. Rindo de uma brincadeira: sobrancelhas erguidas, olhos fechados em arcos alegres, boca aberta de risada com fileira branca simples e língua, bochechas erguidas, rosto levemente virado para a direita de quem vê. Ombros um pouco erguidos, tronco ligeiramente inclinado para a frente, as duas mãos continuam enfiadas nos bolsos como na referência, pés no chão.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "teimando",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem é a âncora definitiva: preserve perfeitamente a identidade infantil, proporção do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com elásticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petróleo, pequeno planeta bordado do lado esquerdo DELA, bermudão cargo verde-petróleo até os joelhos com dois bolsos com aba, meias curtas creme e os mesmos tênis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, não copie os adultos. Mesmíssimo traço escuro com leve textura de lápis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acessórios a mais, sem pose adulta. Mãos naturais, cinco dedos por mão, exatamente dois braços e duas pernas. Personagem única inteira, dos coques aos calçados, centralizada com pequena margem, 1024×1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem chão nem sombra projetada, nenhuma letra, nenhuma moldura. TEIMANDO. Os dois braços cruzados em frente ao peito com uma mão apoiada sobre o braço oposto e a outra escondida, anatomia clara e natural. Pés firmes afastados, queixo um pouco alto e rosto voltado para a direita de quem vê. Sobrancelhas se aproximam e descem sobre os olhos, olhar lateral desconfiado para a direita, boca pequena fechada num biquinho infantil de teimosia.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "thinking",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem é a âncora definitiva: preserve perfeitamente a identidade infantil, proporção do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com elásticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petróleo, pequeno planeta bordado do lado esquerdo DELA, bermudão cargo verde-petróleo até os joelhos com dois bolsos com aba, meias curtas creme e os mesmos tênis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, não copie os adultos. Mesmíssimo traço escuro com leve textura de lápis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acessórios a mais, sem pose adulta. Mãos naturais, cinco dedos por mão, exatamente dois braços e duas pernas. Personagem única inteira, dos coques aos calçados, centralizada com pequena margem, 1024×1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem chão nem sombra projetada, nenhuma letra, nenhuma moldura. PENSANDO. De pé, mesmo corpo e mesma posição dos pés. Uma mão continua no bolso, a outra segura um pequeno bastão de giz escolar branco opaco e grosso de 6 cm com ponta chata entre o polegar e o indicador na altura do ombro, longe da boca. Cabeça levemente inclinada, olhos desviados para cima à direita de quem vê, sobrancelhas desiguais franzidas de concentração, boca fechada de canto quase fazendo bico.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "apontando",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem é a âncora definitiva: preserve perfeitamente a identidade infantil, proporção do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com elásticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petróleo, pequeno planeta bordado do lado esquerdo DELA, bermudão cargo verde-petróleo até os joelhos com dois bolsos com aba, meias curtas creme e os mesmos tênis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, não copie os adultos. Mesmíssimo traço escuro com leve textura de lápis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acessórios a mais, sem pose adulta. Mãos naturais, cinco dedos por mão, exatamente dois braços e duas pernas. Personagem única inteira, dos coques aos calçados, centralizada com pequena margem, 1024×1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem chão nem sombra projetada, nenhuma letra, nenhuma moldura. Apontando para a DIREITA da imagem, explicando uma jogada. Olhar e corpo virados em três quartos para a direita de quem vê. O braço à direita da imagem está estendido na diagonal para baixo e o dedo indicador, totalmente visível, aponta uma casa imaginária no chão, outros dedos recolhidos com naturalidade. A outra mão no bolso. Sobrancelhas arqueadas, olhos abertos atentos, boca ligeiramente aberta de quem fala animada. Pernas firmes e pés apoiados. Nenhum objeto.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "apontando_giz",
+    "prompt": "Edite somente pequenos detalhes desta mesma pose da criança Yasmin em PNG RGBA 1024×1536 transparente, preserve toda a identidade exatamente, mesmo cabelo, corpo, proporção infantil e rosto, roupa, pose e enquadramento. A mão com que aponta para baixo agora segura um pedacinho de giz escolar branco bem visível entre os dedos, apontando com a ponta do giz para o chão, dedos infantis bem desenhados. Duas marquinhas esbranquiçadas finas de pó de giz escolar no bolso cargo externo do lado esquerdo de quem vê. Nos bicos creme dos dois tênis laranja dois ou três riscos pequenos discretos de quem brinca no chão, leve desgaste, sem sujeira. Sem outros objetos. Não mude nenhum outro pixel. Sem fundo, sombra no chão ou halo.",
+    "refs": [],
+    "espacial": false,
+    "depends": "apontando"
+  },
+  {
+    "id": "giz",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem é a âncora definitiva: preserve perfeitamente a identidade infantil, proporção do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com elásticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petróleo, pequeno planeta bordado do lado esquerdo DELA, bermudão cargo verde-petróleo até os joelhos com dois bolsos com aba, meias curtas creme e os mesmos tênis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, não copie os adultos. Mesmíssimo traço escuro com leve textura de lápis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acessórios a mais, sem pose adulta. Mãos naturais, cinco dedos por mão, exatamente dois braços e duas pernas. Personagem única inteira, dos coques aos calçados, centralizada com pequena margem, 1024×1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem chão nem sombra projetada, nenhuma letra, nenhuma moldura. Mude a pose do corpo inteiro. AGACHADA bem baixinho, em três quartos de perfil olhando para a direita da imagem e para baixo, desenhando no chão com um pequeno bastão cilíndrico de GIZ BRANCO DE ESCOLA entre os dedos da mão direita dela, ponta tocando o chão invisível na frente dos pés. Joelhos dobrados e calcanhares perto das nádegas, equilibrada sobre os dois tênis, o outro braço apoiado no outro joelho. Postura prática de uma criança concentrada. Cabeça baixa, olhando atentamente o giz, sobrancelhas levemente franzidas, boca fechada. A mesma proporção natural inclusive mesma escala de cabeça em relação a suas pernas dobradas e ao tronco. Não desenhar piso, escrita, traço nem marca de giz, nem sombra. Figura inteira agachada, não de pé nem ajoelhada, dois tênis visíveis.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "janela",
+    "prompt": "Use case: illustration-story. Um novo plano próximo de conversa, único quadro horizontal 3:2 1536×1024 em estilo C para a mesma visual novel. Referência é o plano aberto aprovado. Mova a câmera fisicamente até o seguinte ponto e redesenhe com a qualidade de perto. Mesma perspectiva à altura dos olhos, grade de verticais retas, contornos finos desenhados, cores vivas e suaves, sombras quentes de folhas, acabamento de papel sutil na mesma luz dourada do fim de tarde das 17h30. Todos os detalhes fixos nos mesmos lugares da referência, sem inventar adereços. Sem pessoas ou partes de pessoa, rostos, textos, números, marcas nem letreiros. Enquadramento com todos os elementos importantes no recorte central 16:9. Só a casa amarela que está na extrema ESQUERDA. Plano próximo levemente de lado em direção à janela da avó, que ocupa os dois terços esquerdos da imagem junto do muro amarelo ouro de reboco com manchas de luz e sombra de folhas. É a MESMA janela retangular totalmente aberta, com as duas folhas de caixilhos AZUIS de madeira de quadrinhos envidraçados, abertas para FORA uma de cada lado, duas cortinas de renda clara presas por tiras, interior âmbar sombreado vazio sem nenhuma pessoa e peitoril baixo de pedra bege visível inteiro a 65% da altura. Quero ver o peitoril livre para a avó poder apoiar a mão depois. No terço direito, do outro lado da quina da parede, só um trecho mais distante da parede goiaba com seu mural pintado de passarinho azul de peito amarelo no galho e flor vermelha, abaixo da escada diagonal de parapeito creme, e varal de duas toalhas branca e azul. Nenhuma grade, vaso, balcão ou moto. Nada na frente da janela.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "balcao",
+    "prompt": "Use case: illustration-story. Um novo plano próximo de conversa, único quadro horizontal 3:2 1536×1024 em estilo C para a mesma visual novel. Referência é o plano aberto aprovado. Mova a câmera fisicamente até o seguinte ponto e redesenhe com a qualidade de perto. Mesma perspectiva à altura dos olhos, grade de verticais retas, contornos finos desenhados, cores vivas e suaves, sombras quentes de folhas, acabamento de papel sutil na mesma luz dourada do fim de tarde das 17h30. Todos os detalhes fixos nos mesmos lugares da referência, sem inventar adereços. Sem pessoas ou partes de pessoa, rostos, textos, números, marcas nem letreiros. Enquadramento com todos os elementos importantes no recorte central 16:9. Foco na pequena birosca à DIREITA da referência. Quase de frente, próximo do BALCÃO aberto, ocupando os dois terços direitos e deixando o lado esquerdo para a ponta da escadaria de alvenaria da casa goiaba atrás. Mesma fachada de azulejos quadrados pequenos azul-petróleo com rejunte claro, faixa de toldo laranja de lona de borda ondulada em cima, parede lateral clara com ramos de primavera rosa acima. Abaixo do toldo se veem lâmpadas compridas, prateleiras escuras de garrafas sem rótulos nas duas laterais do interior, um vão central livre de pessoa para atendimento e uma vitrine de salgados de vidro do lado direito do balcão com coxinhas douradas. Tampo retangular de pedra bege a 62% da altura do quadro. Na parte inferior, engradados de garrafas vermelho e amarelo à esquerda, freezer branco DE TAMPA HORIZONTAL encostado por fora à direita com o MESMO desenho de 3 geladinhos em saquinhos (rosa, laranja, verde) com nó em cima e onda azul, sem palavras. Não é picolé de palito. Deixe o centro do balcão livre e bem visível. Sem mesas ou cadeiras tapando o quadro.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "janela_noite",
+    "prompt": "Use case: lighting-weather. Mude SOMENTE a hora na primeira imagem. Mesma arte de visual novel, plano próximo exatamente igual, sem mover a câmera, respeite rigorosamente cada traço do primeiro desenho e suas coordenadas. Agora NOITE de verão como no plano aberto da segunda referência, do qual use APENAS a cor da luz noturna. Luz ambiente índigo azul profundo, sombras de violeta e luz artificial âmbar em áreas acesas. Apague toda sombra de luz do sol e das folhas. Através do vão da janela azul à esquerda brilha a luz dourada suave e acolhedora da casa por trás das cortinas, peitoril levemente iluminado. A parede do mural fica à sombra com luz ambiente azulada e a luz da rua à direita. Sem qualquer pessoa ou sombra humana. Não adicionar elementos nem texto. Mesmo acabamento desenhado, 1536×1024 horizontal.",
+    "refs": [
+      "staging/noite/out.png"
+    ],
+    "espacial": false,
+    "depends": "janela"
+  },
+  {
+    "id": "balcao_noite",
+    "prompt": "Use case: lighting-weather. Mude SOMENTE a hora na primeira imagem. Mesma arte de visual novel, plano próximo exatamente igual, sem mover a câmera, respeite rigorosamente cada traço do primeiro desenho e suas coordenadas. Agora NOITE de verão como no plano aberto da segunda referência, do qual use APENAS a cor da luz noturna. Luz ambiente índigo azul profundo, sombras de violeta e luz artificial âmbar em áreas acesas. Apague toda sombra de luz do sol e das folhas. O balcão da birosca está aceso e aberto. Três focos de luz dourada forte por baixo do toldo, com reflexos no balcão, nas vitrines, nos azulejos e no piso, luz dourada do poste vindo da direita na rua lateral, sombra violeta sob a escada. Sem qualquer pessoa ou sombra humana. Não adicionar elementos nem texto. Mesmo acabamento desenhado, 1536×1024 horizontal.",
+    "refs": [
+      "staging/noite/out.png"
+    ],
+    "espacial": false,
+    "depends": "balcao"
+  },
+  {
+    "id": "samuel_locutor",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de criança negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRANÇAS nagô alinhadas rente ao couro cabeludo desde a testa até a nuca com as pontas curtas atrás. Guarde a idade, o tamanho da cabeça e as proporções infantis. Exatamente a mesma roupa, camiseta verde sálvia folgada com listra larga verde petróleo horizontal e gola e punhos creme, bermuda bege cargo larga até os joelhos com cordão branco, meias creme com faixa verde e os mesmos tênis de lona VERMELHOS com cadarços e biqueira e sola creme. Contorno escuro com textura de lápis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no chão, sem cenário. Um só personagem INTEIRO centralizado com respiro do cabelo ao solado, dois braços, mãos de criança com cinco dedos naturais, dois pés, sem cortar nenhuma parte. PNG RGBA 1024×1536 vertical com fundo TOTALMENTE transparente. Grita narrando um gol com as DUAS mãos em concha junto da boca como um megafone, dedos juntos, cotovelos altos e abertos, boca bem aberta de quem grita com alegria, sobrancelhas erguidas, olhos bem abertos para a direita. Em pé sobre os dois tênis, tronco um pouco para frente, pés afastados. Sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_rindo",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de criança negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRANÇAS nagô alinhadas rente ao couro cabeludo desde a testa até a nuca com as pontas curtas atrás. Guarde a idade, o tamanho da cabeça e as proporções infantis. Exatamente a mesma roupa, camiseta verde sálvia folgada com listra larga verde petróleo horizontal e gola e punhos creme, bermuda bege cargo larga até os joelhos com cordão branco, meias creme com faixa verde e os mesmos tênis de lona VERMELHOS com cadarços e biqueira e sola creme. Contorno escuro com textura de lápis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no chão, sem cenário. Um só personagem INTEIRO centralizado com respiro do cabelo ao solado, dois braços, mãos de criança com cinco dedos naturais, dois pés, sem cortar nenhuma parte. PNG RGBA 1024×1536 vertical com fundo TOTALMENTE transparente. Dando uma gargalhada com olhos fechados, tronco levemente inclinado para a frente, ombros erguidos e as duas mãos no próprio abdômen, pés firmes ligeiramente afastados. Sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_discutindo",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de criança negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRANÇAS nagô alinhadas rente ao couro cabeludo desde a testa até a nuca com as pontas curtas atrás. Guarde a idade, o tamanho da cabeça e as proporções infantis. Exatamente a mesma roupa, camiseta verde sálvia folgada com listra larga verde petróleo horizontal e gola e punhos creme, bermuda bege cargo larga até os joelhos com cordão branco, meias creme com faixa verde e os mesmos tênis de lona VERMELHOS com cadarços e biqueira e sola creme. Contorno escuro com textura de lápis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no chão, sem cenário. Um só personagem INTEIRO centralizado com respiro do cabelo ao solado, dois braços, mãos de criança com cinco dedos naturais, dois pés, sem cortar nenhuma parte. PNG RGBA 1024×1536 vertical com fundo TOTALMENTE transparente. Discorda de uma jogada, com uma sobrancelha empinada e outra franzida, olhar de lado para a direita, boca entreaberta numa objeção incrédula. Uma mão na cintura, a outra aberta virada para cima questiona o resultado. Em pé, sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_tampinha",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de criança negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRANÇAS nagô alinhadas rente ao couro cabeludo desde a testa até a nuca com as pontas curtas atrás. Guarde a idade, o tamanho da cabeça e as proporções infantis. Exatamente a mesma roupa, camiseta verde sálvia folgada com listra larga verde petróleo horizontal e gola e punhos creme, bermuda bege cargo larga até os joelhos com cordão branco, meias creme com faixa verde e os mesmos tênis de lona VERMELHOS com cadarços e biqueira e sola creme. Contorno escuro com textura de lápis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no chão, sem cenário. Um só personagem INTEIRO centralizado com respiro do cabelo ao solado, dois braços, mãos de criança com cinco dedos naturais, dois pés, sem cortar nenhuma parte. PNG RGBA 1024×1536 vertical com fundo TOTALMENTE transparente. Agachado bem baixo de cócoras, corpo apoiado nas duas pernas, um braço descansando num joelho e a outra mão estendida até o piso colocando uma única pequena tampinha plástica AZUL do tamanho de uma moeda, superfície lisa virada para cima. Olha para baixo fixamente, lábios fechados em pequena curva implicante, ângulo três quartos para a direita de quem vê. Sem chão desenhado.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_thinking",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de criança negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRANÇAS nagô alinhadas rente ao couro cabeludo desde a testa até a nuca com as pontas curtas atrás. Guarde a idade, o tamanho da cabeça e as proporções infantis. Exatamente a mesma roupa, camiseta verde sálvia folgada com listra larga verde petróleo horizontal e gola e punhos creme, bermuda bege cargo larga até os joelhos com cordão branco, meias creme com faixa verde e os mesmos tênis de lona VERMELHOS com cadarços e biqueira e sola creme. Contorno escuro com textura de lápis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no chão, sem cenário. Um só personagem INTEIRO centralizado com respiro do cabelo ao solado, dois braços, mãos de criança com cinco dedos naturais, dois pés, sem cortar nenhuma parte. PNG RGBA 1024×1536 vertical com fundo TOTALMENTE transparente. Pensando com ar desconfiado, mão esquerda segurando o próprio queixo, outro braço dobrado sustentando o cotovelo, olha para o alto à direita, lábios comprimidos para um lado, sobrancelhas pensativas. Em pé, sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "poente",
+    "prompt": "Use case: lighting-weather. Edite somente a hora e o efeito de luz nesta pintura da Rua da Ladeira, sem deslocar A MENOR COISA na imagem. Contraluz dourado de verão às 18h15. A luz rasante vem do FUNDO por cima dos telhados e do morro, de frente para a câmera. Arestas e beiradas de cima cor de mel, sombra fria violeta azulada cobrindo as fachadas, sombras compridas projetadas em direção à câmera PARA BAIXO até a borda inferior da imagem. Ligeiro reflexo âmbar nas superfícies lisas. Intensidade e cor de fim de tarde, bem diferentes da tarde clara. Sem disco do sol, sem brilho de lente, sem filtro laranja por cima. Cor local preservada. Traço fino e limpo do original de visual novel. Não altere nem invente objetos ou pessoas, respeite rigorosamente TODOS os pixels da geometria da referência. Céu em degradê azul suave para pêssego com uma borda luminosa dourada no topo dos morros. Mesmo largo vazio e formato original 1536×1024.",
+    "refs": [
+      "staging/vazio.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "janela_poente",
+    "prompt": "Use case: lighting-weather. Edite somente a hora e o efeito de luz nesta pintura da Rua da Ladeira, sem deslocar A MENOR COISA na imagem. Contraluz dourado de verão às 18h15. A luz rasante vem do FUNDO por cima dos telhados e do morro, de frente para a câmera. Arestas e beiradas de cima cor de mel, sombra fria violeta azulada cobrindo as fachadas, sombras compridas projetadas em direção à câmera PARA BAIXO até a borda inferior da imagem. Ligeiro reflexo âmbar nas superfícies lisas. Intensidade e cor de fim de tarde, bem diferentes da tarde clara. Sem disco do sol, sem brilho de lente, sem filtro laranja por cima. Cor local preservada. Traço fino e limpo do original de visual novel. Não altere nem invente objetos ou pessoas, respeite rigorosamente TODOS os pixels da geometria da referência. Mesma composição e proporção 16:9 da referência, detalhe por detalhe, sem ninguém. Sombras de folhas ao longo da parede.",
+    "refs": [
+      "game/images/planos_g2/ladeira_janela_fundo.webp"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "balcao_poente",
+    "prompt": "Use case: lighting-weather. Edite somente a hora e o efeito de luz nesta pintura da Rua da Ladeira, sem deslocar A MENOR COISA na imagem. Contraluz dourado de verão às 18h15. A luz rasante vem do FUNDO por cima dos telhados e do morro, de frente para a câmera. Arestas e beiradas de cima cor de mel, sombra fria violeta azulada cobrindo as fachadas, sombras compridas projetadas em direção à câmera PARA BAIXO até a borda inferior da imagem. Ligeiro reflexo âmbar nas superfícies lisas. Intensidade e cor de fim de tarde, bem diferentes da tarde clara. Sem disco do sol, sem brilho de lente, sem filtro laranja por cima. Cor local preservada. Traço fino e limpo do original de visual novel. Não altere nem invente objetos ou pessoas, respeite rigorosamente TODOS os pixels da geometria da referência. Mesma composição e proporção 16:9 da referência, detalhe por detalhe, sem ninguém. Sombras de folhas ao longo da parede.",
+    "refs": [
+      "game/images/planos_g2/ladeira_balcao_fundo.webp"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "costas",
+    "prompt": "Use case: identity-preserve. Faça um novo sprite da MESMA Yasmin, 10 anos, brasileira, figura infantil de referência, vista INTEIRAMENTE DE COSTAS. Ela está de pé em segurança sobre o piso da laje e aponta uma coisa no horizonte com o indicador da MÃO DIREITA, braço direito ESTICADO na diagonal para cima à DIREITA da imagem. A cabeça levemente voltada na mesma direção, olhando para longe, vemos só a nuca, orelha e um vestígio da bochecha. Braço esquerdo descansando junto ao corpo. Duas pernas e dois pés plantados no chão vistos de trás, afastados como na primeira pose. Nenhum outro personagem ou objeto. Mantenha RIGOROSAMENTE os dois coques volumosos crespos com elásticos laranja, cor de pele e o mesmo desenho e proporção de criança das referências, traço escuro suave, cel shading e textura de lápis. Camiseta folgada amarela lisa NAS COSTAS, gola e punhos verde petróleo. Mesma bermuda cargo verde petróleo com abas dos bolsos nas laterais, até o joelho, duas marquinhas sutis de giz branco no bolso direito, par de meias curtas creme e tênis cor de laranja com solado creme ligeiramente gasto vistos do calcanhar. Um friso fino de luz dourada nas bordas dos coques e ombros. Corpo INTEIRO sem cortes dos coques aos pés e incluindo a mão que aponta. DESENHE SOMENTE A MENINA, SEM LAJE, SEM MURETA, sem chão nem sombra de contato, sem texto. PNG RGBA vertical 1024×1536 com FUNDO TRANSPARENTE.",
+    "refs": [
+      "game/images/characters/yasmin/neutral.png",
+      "game/images/characters/yasmin/apontando.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "yasmin_parada",
+    "prompt": "Preserve exatamente esta menina Yasmin de 10 anos no mesmo enquadramento de costas, tamanho, pose, cor, desenho, dois coques, roupa, pernas e pés. Altere SOMENTE o braço direito que aponta. Ele agora descansa ao lado do corpo, relaxado, a mão direita junto à lateral do short como a outra mão. Não mova o resto da menina nem um pixel. Mesma nuca e cabeça. Figura única infantil INTEIRA. Fundo totalmente transparente 1024×1536 PNG RGBA. Sem objeto, sem chão, sem sombra de contato.",
+    "refs": [],
+    "espacial": false,
+    "depends": "costas"
+  },
+  {
+    "id": "samuel_costas",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de criança negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRANÇAS nagô alinhadas rente ao couro cabeludo desde a testa até a nuca com as pontas curtas atrás. Guarde a idade, o tamanho da cabeça e as proporções infantis. Exatamente a mesma roupa, camiseta verde sálvia folgada com listra larga verde petróleo horizontal e gola e punhos creme, bermuda bege cargo larga até os joelhos com cordão branco, meias creme com faixa verde e os mesmos tênis de lona VERMELHOS com cadarços e biqueira e sola creme. Contorno escuro com textura de lápis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no chão, sem cenário. Um só personagem INTEIRO centralizado com respiro do cabelo ao solado, dois braços, mãos de criança com cinco dedos naturais, dois pés, sem cortar nenhuma parte. PNG RGBA 1024×1536 vertical com fundo TOTALMENTE transparente. De pé junto à mureta, de COSTAS PARA A CÂMERA, corpo inteiro em vista posterior, braço direito totalmente estendido apontando com o indicador ligeiramente para cima e à DIREITA de quem vê. Vemos só a nuca e a parte de trás das mesmas tranças rente ao couro cabeludo chegando até as pontas curtas na nuca. Pés paralelos afastados de quem está parado, calcanhares visíveis, outro braço ao lado do corpo. Sem mureta no desenho, sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_parado",
+    "prompt": "Editar apenas o braço direito deste menino negro de tranças de 10 anos visto inteiramente de costas. Trocar o braço que aponta por um braço descansando naturalmente ao lado do corpo junto ao bolso na lateral da bermuda, mantendo o resto pixel por pixel. Mesma nuca, tranças, camiseta verde sálvia listrada, bermuda bege, tênis vermelhos e meias, pose, roupa, braços infantis, identidade e proporções do desenho de referência. Fundo inteiramente transparente PNG RGBA 1024×1536. Corpo inteiro sem cortes nem sombra no chão.",
+    "refs": [],
+    "espacial": false,
+    "depends": "samuel_costas"
+  },
+  {
+    "id": "rente",
+    "prompt": "Use case: illustration-story. Um NOVO enquadramento do MESMO local da pintura de referência. Plano cinematográfico rente ao chão, câmera apenas 8 cm acima do piso do largo, olhando obliquamente para BAIXO em perspectiva para o jogo desenhado com giz. Ponto de vista de uma tampinha. Foco num primeiro plano tátil de piso de cimento CLARO bege rosado liso e gasto, pontinhos de agregado fino aqui e ali, terra de tarde de verão. Não é areia nem pedra. Apenas os 12% superiores da imagem deixam ver, fora de foco mas reconhecíveis, a BASE da parede cor de rosa na esquerda, a BASE da escada de cimento à direita e um pedacinho da BASE de azulejos verde-petróleo da birosca na extrema direita. Sem céu, sem ver casas inteiras nem janelas ou morro. Os outros 88% são PISO. No centro do quadro, uma pequena tampinha de refrigerante de plástico azul com ranhuras laterais, circular em perspectiva, com a superfície lisa para cima, tamanho aparente de 7% da largura da imagem. A tampinha está parada dentro de um quadrado da grade de jogo riscada à mão com giz branco quebradiço no chão, perspectiva baixa convincente, linhas gastas e irregulares de giz com partículas visíveis. Um toquinho de giz branco usado deitado no piso com resíduos em pó à esquerda da tampinha, um pouco mais próximo da câmera. Lateral ESQUERDA e canto DIREITO da imagem LIMPOS para adicionar um tênis e uma orelha de cachorro em camadas separadas mais tarde. Não desenhar tênis, pés, cão, guia, mãos, crianças, brinquedos, personagens ou qualquer outra figura. Luz de tarde clara, uma sombra suave de folhas num canto. Arte desenhada à mão de visual novel em estilo C exatamente como a referência, com contornos limpos, sombras discretas, cor luminosa, leve textura de papel. Nada fotorrealista. Sem escrita ou números. Uma imagem horizontal 1536×1024 com os objetos principais dentro da faixa 16:9 central.",
+    "refs": [
+      "staging/vazio.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "rente_limpo",
+    "prompt": "Use case: precise-object-edit. Remova APENAS a tampinha azul com sua sombra e o pedaço de giz branco com sua sombra da pintura. Resta o chão com o desenho de giz branco idêntico, todo o resto idêntico, formato e enquadramento 1536×1024.",
+    "refs": [],
+    "espacial": false,
+    "depends": "rente"
+  },
+  {
+    "id": "rente_poente",
+    "prompt": "Use case: lighting-weather. Edite somente a hora e o efeito de luz nesta pintura da Rua da Ladeira, sem deslocar A MENOR COISA na imagem. Contraluz dourado de verão às 18h15. A luz rasante vem do FUNDO por cima dos telhados e do morro, de frente para a câmera. Arestas e beiradas de cima cor de mel, sombra fria violeta azulada cobrindo as fachadas, sombras compridas projetadas em direção à câmera PARA BAIXO até a borda inferior da imagem. Ligeiro reflexo âmbar nas superfícies lisas. Intensidade e cor de fim de tarde, bem diferentes da tarde clara. Sem disco do sol, sem brilho de lente, sem filtro laranja por cima. Cor local preservada. Traço fino e limpo do original de visual novel. Não altere nem invente objetos ou pessoas, respeite rigorosamente TODOS os pixels da geometria da referência. No chão as sombras do giz e da tampinha devem vir nitidamente para o observador, PARA BAIXO no quadro. Mesmo ângulo e enquadramento, 1536×1024.",
+    "refs": [],
+    "espacial": false,
+    "depends": "rente"
+  },
+  {
+    "id": "rente_limpo_poente",
+    "prompt": "Preserve a imagem toda pixel por pixel exceto retirar o giz branco e a tampinha azul e APAGAR as sombras longas de ambos que vão até a borda de baixo. Preencher com o mesmo cimento banhado por luz dourada de trás, grade de giz no chão permanece igual. 1536×1024.",
+    "refs": [],
+    "espacial": false,
+    "depends": "rente_poente"
+  },
+  {
+    "id": "pingo_orelha",
+    "prompt": "Crie um recorte para o PRIMEIRÍSSIMO PLANO de uma câmera na altura do chão de um jogo. Pegue a referência só para a identidade e traço do cachorro Pingo caramelo. Vemos de muito perto, da parte de trás da cabeça, só um pedacinho da nuca e uma grande ORELHA FLEXÍVEL triangular peluda de ponta arredondada caída, na cor caramelo um pouco mais escura com dobras, poucos pelinhos detalhados, contorno fino, cor chapada, desenho à mão de visual novel igual ao da referência. O cachorro está deitado de costas à câmera olhando para o fundo, não vemos o focinho nem os olhos. A nuca termina cortada pela borda inferior direita da imagem, orelha pendurada para a esquerda. Sem cenário nem chão nem sombra nem texto. PNG transparente.",
+    "refs": [
+      "game/images/favores/animais/pingo_deitado.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "limpo",
+    "prompt": "Use case: precise-object-edit. Placa limpa para paralaxe, pintura idêntica à referência, pixel a pixel. Retire APENAS as roupas dos três varais e respectivas sombras, inclusive o par de roupas penduradas à esquerda do postigo de baixo, e retire as sombras das folhas somente na parte inferior do chão de cimento do largo, preenchendo no lugar com a mesma parede ou cimento. Preserve cordas, postes, ganchos e tudo o mais. Não mude a cor e não acrescente nada. 1536×1024.",
+    "refs": [
+      "staging/vazio.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "sombra_limpa",
+    "prompt": "Faça uma placa limpa para paralaxe, mantenha todos os detalhes, enquadramento e iluminação dessa ilustração em 1536×1024. Remova apenas as três roupas penduradas com as suas sombras na parede da casa rosa e a sombra das FOLHAS sobre o chão de cimento rosa no canto inferior esquerdo. NÃO remover as sombras longas das casas nem da bicicleta, nem alterar a cor do chão, nem adicionar objetos ou pessoas.",
+    "refs": [],
+    "espacial": false,
+    "depends": "poente"
+  },
+  {
+    "id": "janela_limpa",
+    "prompt": "Use case: precise-object-edit. Retire SOMENTE as duas cortinas de renda desta janela, preenchendo com o mesmo fundo em sombra do cômodo escuro que fica atrás delas. Preserve todo o resto, 16:9.",
+    "refs": [
+      "game/images/planos_g2/ladeira_janela_fundo.webp"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "mao",
+    "prompt": "Use case: illustration-story. Edite esta imagem mantendo a composição exata da janela. Adicione APENAS a mão direita vista de frente e um pedaço de antebraço de uma avó brasileira de pele marrom média, acenando de dentro do escuro da casa por entre as cortinas. A palma aberta está de frente para quem vê, mão delicada de mulher de 65 anos, cinco dedos naturais, traços leves, só uma pulseira dourada fininha. O antebraço sai detrás do peitoril, ligeiramente inclinado. A mão e o antebraço ficam totalmente dentro do vão escuro entre cortinas sem sobrepor a cortina. Tamanho realista de acordo com a janela, a mão aberta ocupa um quinto da largura total do vão entre as janelas azuis. Não mostrar a avó, nem cabeça, nem olhos, nem corpo. Estilo C de visual novel, traço simples, mão desenhada à mão com linha escura suave e só um tom de sombra, sem realismo fotográfico. Mesma imagem, mesma câmera e luz de tarde, 16:9.",
+    "refs": [
+      "game/images/planos_g2/ladeira_janela_fundo.webp"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_dia",
+    "prompt": "Use case: lighting-weather. Mudar SOMENTE a iluminação desta pintura de visual novel à luz dourada. Agora é dia às 14h no verão do Rio, sol alto atrás de quem observa. Céu azul claro luminoso, nuvens brancas delicadas, telhados e Torre Vértice iluminados pela frente, sombras curtas, mar azul turquesa, atmosfera ao longe mais clara azulada. Sem brilho ou sol de frente. Preserve rigorosamente todos os objetos da referência no mesmo lugar pixel por pixel, inclusive a pipa azul, antena com rabiola, heliponto, guindaste, telhados, janelas, barco e ruas. Sem mudança na composição ou traço. Estilo C, nítido e desenhado, horizontal 1536×1024. Não acrescente elementos.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_mar",
+    "prompt": "Use case: precise-object-edit. Crie uma placa de fundo para paralaxe desta imagem, 1536×1024 mesmo enquadramento, horizontais, escala e luz, idêntica pixel a pixel no céu, morros e baía. RETIRE todos os elementos de primeiro e segundo planos e toda a cidade, deixando APENAS A BAÍA e a cadeia de morros azulados de fundo incluindo o Pão de Açúcar e a base natural de vegetação dele. Preencha o lugar da Torre com o céu, da cidade com mar e do largo e telhados com mar. Retire barco, trilha do barco, antenas, fios, pipa, guindaste e prédios. O mar se estende embaixo até a borda do quadro. Elimine os reflexos brilhantes do sol na baía, só ondulações azuis sutis. Preserve traços e luz dourada da imagem original. Mesmo horizonte na altura de 300 px a partir do topo e picos no exato lugar.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_cidade",
+    "prompt": "Use case: precise-object-edit. Pinte a camada da cidade para paralaxe neste cenário do jogo. Imagem 1536×1024, câmera fixa, preserve céu, baía e cidade e as copas e telhados DISTANTES exatamente como estão, cada pixel da Torre, picos e guindaste no lugar. Tire TODAS as coisas em primeiro plano: mureta e laje, antena com pipa e rabiola, casa verde-clara grande de telhas laranja, casa amarela à direita e o largo de giz e rua embaixo à esquerda. No lugar pinte o que fica atrás, telhados de casas populares e copas de árvores, garantindo continuidade até o pé da imagem. Sem pessoas. Luz e desenho idênticos ao original.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_rua",
+    "prompt": "Use case: precise-object-edit. Esta imagem em 1536×1024 é um fundo de jogo em camadas. Elimine a mureta e a laje rosa em primeiro plano embaixo e toda a casa verde clara de telhado de telhas cerâmicas em primeiro plano à direita com a pipa e a antena. Complete o chão no lugar desses dois objetos com a continuação do largo de cimento à esquerda e a continuação da rua curva de pedras à direita, deixando a curva livre para um rapaz passeando com cachorro, que não deve ser desenhado. A mesma imagem idêntica em todo o resto, sem qualquer alteração de posição ou luz, sem pessoas.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_limpa",
+    "prompt": "Use case: precise-object-edit. Remova só a RABIOLA azul de fita sobre as telhas de barro laranja, no canto direito da vista. Deixe o losango da pipa e a antena no lugar. Elimine ainda o pequeno barco branco junto à trilha branca de espuma na baía, e os reflexos brilhantes da água. Preserve absolutamente todo o resto pixel a pixel. 1536×1024.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_limpa_dia",
+    "prompt": "Use case: precise-object-edit. Remover APENAS a fita azul de rabiola que está caída sobre as telhas no canto direito. Manter antena e a pipa. Apagar também o barco pequeno na baía e a sua trilha branca. Iluminação, cores e enquadramento 1536x1024 idênticos ao original. Preserve o resto pixel por pixel.",
+    "refs": [],
+    "espacial": false,
+    "depends": "laje_dia"
+  },
+  {
+    "id": "ceu_dia",
+    "prompt": "Placa de fundo só de céu para esta imagem de visual novel, 1536×1024. Mantenha os 130 pixels mais altos da imagem IDÊNTICOS ao original e continue o céu com o mesmo gradiente suave e as mesmas nuvens até a borda inferior. Remova absolutamente TODOS os outros elementos, toda a paisagem, montanhas e mar. Quero só o céu e as nuvens desenhadas na mesma arte do desenho original para colocar atrás da paisagem. Dia luminoso, nuvens brancas e céu azul.",
+    "refs": [],
+    "espacial": false,
+    "depends": "laje_dia"
+  },
+  {
+    "id": "ceu_ouro",
+    "prompt": "Placa de fundo só de céu para esta imagem de visual novel, 1536×1024. Mantenha os 130 pixels mais altos da imagem IDÊNTICOS ao original e continue o céu com o mesmo gradiente suave e as mesmas nuvens até a borda inferior. Remova absolutamente TODOS os outros elementos, toda a paisagem, montanhas e mar. Quero só o céu e as nuvens desenhadas na mesma arte do desenho original para colocar atrás da paisagem. Hora dourada, céu azul com nuvens pêssego. Sem sol.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/laje-b.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "laje_mar_dia",
+    "prompt": "Manter tudo pixel por pixel nesta arte do mar, ilhas, morros e céu da baía. Alterar SOMENTE a iluminação para tarde clara de sol de verão às 14h. Céu azul claro e poucas nuvens brancas, mar turquesa e morros verdes com rocha iluminada, contornos levemente azulados à distância conforme a segunda referência. Sem incluir qualquer prédio, árvore próxima ou objeto novo, sem embarcações. 1536×1024 igual à primeira.",
+    "refs": [
+      "staging/laje_dia/out.png"
+    ],
+    "espacial": false,
+    "depends": "laje_mar"
+  },
+  {
+    "id": "curva_bento",
+    "prompt": "Use case: identity-preserve. Recorte de jogo com exatamente estes dois personagens: Bento e Pingo no passeio. Faça um sprite único pequeno deles em conjunto VISTOS DE CIMA, como vistos de uma laje de segundo andar a uns 12 metros de distância com câmera apontada para baixo 30 graus. Bento, o mesmo homem negro jovem, óculos, cabelo raspado, bolsa marrom, camisa aberta salmão, camiseta roxa, bermuda caqui e calçados azuis da referência olha para CIMA EM DIREÇÃO À CÂMERA com a cabeça erguida. Pingo, mesmo cachorro de porte médio caramelo com coleira verde petróleo e patas dianteiras claras, está meio passo à frente à esquerda dele, andando para a esquerda, puxando levemente sua guia marrom. A guia, uma linha contínua simples saindo da coleira de Pingo, se estende até a MÃO de Bento. Pernas e braços, cauda e orelhas inteiros no quadro. Mesmo desenho de visual novel que os dois sprites, contorno um pouco mais grosso para ler de longe. Não desenhe nada além de Bento, cachorro e guia. Ambos sobre um piso invisível, mesma perspectiva, ambos vistos de cima. Sem cenário, sem sombra, sem piso, imagem quadrada PNG RGBA TOTALMENTE TRANSPARENTE.",
+    "refs": [
+      "game/images/characters/bento/guia_neutral.png",
+      "game/images/favores/animais/pingo_guia.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "orelha_dourada",
+    "prompt": "Edite este sprite PNG do jogo. Faça a variante da hora dourada, mudando SOMENTE a iluminação. Mantenha rigorosamente a imagem, proporção 3:2, área transparente, linhas, composição e posição de cada detalhe. Na mesma posição no canto inferior direito, desenho anime de trás da cabeça de um cão caramelo de orelha caída com coleira verde petróleo e fivela. Está em primeiro plano de costas para a câmera contra o sol poente. O lombo e o centro da orelha estão na sombra muito mais escuros, marrom acobreado com sombras levemente ameixa, a coleira escura. O topo da cabeça e o contorno externo superior da orelha recebem uma linha de luz quente desenhada, bem visível e fina, dourada, clara cor de mel, luz baixa vindo de cima à esquerda. Não acrescentar nada, sem glow fora da silhueta, sem chão nem cenário, sem desfoque, sem olhos, sem completar as partes fora do quadro. Mantenha o fundo transparente alfa verdadeiro. É essencial não alterar o formato da cabeça e preservar o corte nas bordas direita e inferior.",
+    "refs": [
+      "game/images/planos_g2/ladeira/rente/orelha.webp"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "fundo_morro",
+    "prompt": "Use case: precise-object-edit. Conserte esta folha de céu pintado à mão para jogo em anime, três faixas horizontais iguais, cada uma ocupando exatamente um terço da altura. Preencha TODO o azul chapado de cada faixa com continuação natural do céu logo acima na mesma faixa. APENAS céu nas três faixas. Remova todos os objetos, silhuetas de morros, construções, linha de pipa, recortes de árvores, telhados e ramos, até cada céu ser totalmente contínuo incluindo embaixo e nas pontas. Primeira faixa de tarde clara azul celeste com uma única nuvem branca fina à extrema direita em cima. Segunda faixa ao pôr do sol, gradiente suave de azul acinzentado em cima até pêssego e creme luminoso na base, brilho do fim da tarde mais à direita do centro, SEM disco solar nem nuvens. Terceira faixa de noite azul bem escura com poucas estrelas e uma única nuvem fina azul de lua no alto à direita. Preserve a luz e as cores originais e o grão sutil da pintura. Sem margens ou espaço entre as faixas, sem texto. 1536×768.",
+    "refs": [
+      "staging/largo.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "fundo_laje",
+    "prompt": "Use case: precise-object-edit. Repare esta folha de texturas de pintura digital para um jogo 2D, 1536×1024. MESMO ENQUADRAMENTO E MESMAS ALTURAS DAS QUATRO FAIXAS, sem espaços nem divisórias. Conserte as silhuetas recortadas azuis e as costuras: são defeitos que precisam desaparecer. As duas primeiras faixas, cada uma de 320 px de altura (31,25% da tela), são EXCLUSIVAMENTE CÉUS, SEM SILHUETAS. Na primeira, complete o céu azul claro de dia em toda a largura, continuando as nuvens brancas finas, com o gradiente azul para mais claro até embaixo. Na segunda, complete o céu azul com nuvens douradas do entardecer e luz quente creme rosada na base. Preencha todas as falhas, sem árvore, torre, prédios ou morros nessas duas faixas. Nas duas faixas estreitas do rodapé de 192px cada (18,75% cada), repare os retângulos azul escuros de água e as sobras de antena preenchendo com a mesma água ondulada e brilhante da vizinhança, a primeira turquesa da tarde e a segunda azul com reflexos pêssego. Repare o magenta acima dos morrinhos distantes à esquerda com céu claro no horizonte. Preserve todo o resto da pintura e suas cores, sem sol nem texto. SEM MOLDURAS.",
+    "refs": [
+      "staging/laje.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "fundo_copas",
+    "prompt": "Faça uma correção de fundo para animação 2D. Preserve EXATAMENTE as três faixas horizontais de igual altura desta folha de cenários e o alinhamento original de TUDO. Em cada faixa retire INTEGRALMENTE a árvore do PRIMEIRO PLANO, ou seja todos os galhos e todas as FOLHAS GRANDES recortadas contra o céu no canto superior esquerdo e no alto no centro. Complete essa área escondida com o céu e o resto das copas pequenas e distantes que continuam atrás das casas. Deixe os telhados, caixas d'água, cidade, escadas, luz, cores, estilo desenhado e enquadramento idênticos aos originais. Continue a luz das folhagens à direita também atrás das casas da esquerda. Na primeira faixa é tarde com céu claro azul celeste; na segunda faixa é fim de tarde com luz laranja por trás das árvores distantes e céu de azul para pêssego; na terceira é noite com céu azul escuro. Sem novas casas ou montanhas, sem sol, sem árvores em primeiro plano, sem texto nem borda. Cada imagem da folha deve estar desobstruída. 1536x1024, três faixas horizontais iguais.",
+    "refs": [
+      "staging/copas-atlas.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "retoques_dourada",
+    "prompt": "Retoque pontual de uma única folha de cenários em três faixas. Preserve rigorosamente em cada faixa a composição, a escala, as cores e a posição de tudo. Pinte de forma contínua e natural os três fundos nas áreas indicadas, mantendo o estilo da ilustração de animação brasileira. Na faixa superior retire a árvore em primeiro plano à esquerda, continuando as nuvens cor de pêssego, o céu e o pequeno trecho das montanhas da direita atrás da copa, sem emenda curva, recorte ou faixa na cor. Na faixa do meio, retire a antena que está sobre a baía e pinte atrás dela apenas o mar da baía no azul luminoso suave da esquerda, com pequenas pinceladas horizontais, sem remendo escuro. Mantenha o morro e a vegetação. Na faixa de baixo mantenha a pipa vermelha e amarela, a rabiola e a linha branca finíssima, retirando apenas a franja azulada da borda de cada um deles. Não desenhe outra pipa. Preserve o pôr do sol alaranjado e o azul pastel no alto. Mesmo enquadramento geral, 780x1170, sem margens, letras ou molduras.",
+    "refs": [
+      "staging/retoques.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "giz_largo",
+    "prompt": "Extraia só o desenho de giz branco desta imagem de cenário, como uma sobreposição de jogo com fundo totalmente TRANSPARENTE, sem preenchimento dentro dos quadrados. Preserve a geometria plana da grade, vista perpendicular de cima, com exatamente 6 colunas por 5 linhas de quadrados de mesmo tamanho. Sete riscos verticais, seis horizontais. Recupere os traços de giz que estão ocultos pela birosca no lado direito. Mesma linha marfim gasta, fosca, quebrada e granulada de giz sobre cimento. Deixe falhas e poucos grãos de giz nas bordas. Preserve o xis no primeiro quadrado da última fileira e a pequena amarelinha deitada em duas casas da quarta fileira com a ponta redonda para a direita. NÃO acrescente nenhum outro símbolo, não use texto, números ou letras. Nenhum chão, sombra, parede, loja, vegetação ou moldura. Margem transparente pequena. Proporção 6:5.",
+    "refs": [
+      "game/images/evolucao/robo/robo_largo.webp"
+    ],
+    "espacial": false
+  }
+]

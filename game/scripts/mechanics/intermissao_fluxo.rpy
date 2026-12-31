@@ -122,7 +122,7 @@ label im_executar(semana, valor):
     if im_op["acao"] != "laboratorio_rede":
         $ im_pagar_acao(im_op)
     $ im_mostrar_local(im_op)
-    $ lugar_titulo_chegar(im_lugar_do_poi(im_op["poi"]))
+    $ lugar_titulo_chegar(ladeira_titulo(im_op["poi"]))
     $ renpy.dynamic("im_cenario_clinico")
     $ im_cenario_clinico = cenario_clinico(im_op)
     if im_cenario_clinico:
@@ -147,7 +147,11 @@ label im_visitar(semana, pid):
         return
     call im_deslocar({"poi": pid}) from _im_deslocar_visita
     $ im_mostrar_local({"poi": pid})
-    $ lugar_titulo_chegar(im_lugar_do_poi(pid))
+    $ lugar_titulo_chegar(ladeira_titulo(pid))
+    if pid == "favor_ladeira_largo" and not ladeira_chegou:
+        call ladeira_chegada from _ladeira_chegada_porta
+        $ cam25_corta()
+        $ im_mostrar_local({"poi": pid})
     return
 
 

@@ -127,6 +127,13 @@ class Ganchos(unittest.TestCase):
                             else:
                                 self.assertIn(rel, ("story/act1_descoberta/scene_1_quarto.rpy",))
 
+    def test_ilustracao_aberta_nao_chama_outro_label(self):
+        # Entrar num label com a CG aberta a fecha na hora (cg_guarda_de_label), em qualquer cena do roteiro.
+        for arq in sorted((GAME / "story").rglob("*.rpy")):
+            for linha, trecho in janelas(arq.read_text(encoding="utf-8")):
+                for t in trecho or ():
+                    self.assertNotRegex(t.strip(), r"^(call (?!screen )|jump )", "%s:%d" % (arq.name, linha))
+
     def test_todo_retirar_fecha_algum_mostrar(self):
         # Ramos diferentes podem abrir a CG (J2 café/orla) e fechar no mesmo ponto.
         for rel in sorted(set(CGS.values())):
