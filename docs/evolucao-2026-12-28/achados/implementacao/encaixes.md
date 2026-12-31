@@ -280,3 +280,4 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - **P14:** antes de publicar, alguém que entenda de proteção de dados lê o aviso das 212 pessoas e o segundo aviso.
 - **J01, na junção da 2E e da 3A:** abrir o GranaGo pelo ícone depois do plantão, nas seis combinações.
 - **Testes de partidas antigas:** `planos_base` (`game/tests/compatibilidade_planos.rpy`) procura uma fala de Joice que mudou. É gerador de partida da versão anterior e o dono dispensou essa compatibilidade: decidir no fim da onda se sai, junto com `compatibilidade_*`. `preservacao_integracao::save_original_defaults_e_continuidade` é opcional e fica desligado de propósito.
+- **Catálogo, fim da onda 1:** `check_catalog_preservation` tem 20 erros e 16 avisos já na main (medido em 31/12 no `03e94a1c`). Separar o que é contrato atrasado do que é perda de verdade antes de regerar o catálogo.
