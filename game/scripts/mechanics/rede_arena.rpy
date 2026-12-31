@@ -34,7 +34,7 @@ init 1 python:
     REDE_FOLHAS.update({"feixe_" + k: (240, 725, 1) for k in ("senha",) + REDE_DEGRAUS})
     REDE_FOLHAS.update({"hexa_" + k: (100, 110, 1) for k in ("senha",) + REDE_DEGRAUS})
     REDE_FOLHAS.update({"faisca_" + k: (12, 12, 3) for k in ("luz", "traca", "papel")})
-    REDE_FOLHAS.update({"icone_" + k: (64, 64, 1) for k in ("sms", "backup", "rosto", "alerta", "cadeado", "luz", "registro")})
+    REDE_FOLHAS.update({"icone_" + k: (64, 64, 1) for k in ("sms", "backup", "rosto", "alerta", "cadeado", "registro")})
     REDE_SEM_DOBRO = ("halo", "clarao", "brasa", "malha", "fundo1", "fundo2", "fundo3") + tuple("feixe_" + k for k in ("senha",) + REDE_DEGRAUS)
 
     # Lugar da arena na tela, em pontos: abaixo da barra e acima da faixa das falas.
@@ -91,6 +91,10 @@ init 1 python:
         o.__dict__.update(k)
         return o
 
+    def _rede_banca(i):
+        """Onde a conta i para na sala 3 para abrir fichas: um lugar só dela, para os crachás não se empilharem."""
+        return (1080 - i // 3 * 95, REDE_GAVETAS[i % 3][1])
+
     class RedeMundo(object):
         # O mundo da sala atual. Na classe: fora de save e rollback.
         atual = None
@@ -115,15 +119,19 @@ init 1 python:
             self.fecha = None
             self.varre = None
             self.chegou = 1.0
-            self.fecha_em = 1.4
+            # Sala cumprida: segundos até fechar, contados a partir da última fala.
+            self.fecha_em = None
             # Reação: onde a porta segurou alguém e há quanto tempo saiu ficha.
             self.batidas, self.vaza = [], 0.0
-            if s["sala"] == 2:
+            if s["sala"] == 1 and s["espera_cel"]:
+                # Quem retoma o jogo encontra a aluna onde ela parou.
+                self.gente = [_rede_pessoa_arena(REDE_PORTAS[1] - 57, REDE_FILA_CASA, s="espera", cel=True)]
+            elif s["sala"] == 2:
                 if not s["sessao"]:
                     self.invasores = [_rede_invasor(620 + i * 90, 110 + i * 105, g=i % 3) for i in range(4)]
                 self.gente = [_rede_pessoa_arena(260 + i * 130, 170 + i * 120, d=(500 + i * 150, 130 + i * 130)) for i in range(3)]
             elif s["sala"] == 3:
-                self.gente = [_rede_pessoa_arena(250 + (i % 3) * 300, 100 + i // 3 * 180, d=(1080, REDE_GAVETAS[i % 3][1]), i=i, t=i * .5)
+                self.gente = [_rede_pessoa_arena(250 + (i % 3) * 300, 100 + i // 3 * 180, d=_rede_banca(i), i=i, t=i * .5)
                               for i in range(len(REDE_CONTAS))]
 
         # ---------------- efeitos ----------------
@@ -148,7 +156,8 @@ init 1 python:
                 for t in self.invasores:
                     self.etiqueta(t, _("continua dentro"), "traca", 3)
             elif k == "sessao":
-                self.varre = -60.0
+                # Com o movimento desligado, a luz não atravessa a sala: todos saem no mesmo instante.
+                self.varre = 1701.0 if rede_parado() else -60.0
 
         # ---------------- um instante ----------------
 
@@ -186,16 +195,16 @@ init 1 python:
                 e.d -= dt
             self.etiquetas = [e for e in self.etiquetas if e.d > 0]
             if s["fim"]:
-                self.fecha = min(1.0, (self.fecha or 0) + dt / 1.2)
-                self.fecha_em -= dt
-                if self.fecha >= 1 and self.fecha_em <= -.3:
+                self.fecha = 1.0 if rede_parado() else min(1.0, (self.fecha or 0) + dt / 1.2)
+                self.fecha_em = (1.7 if self.fecha_em is None else self.fecha_em) - dt
+                if self.fecha >= 1 and self.fecha_em <= 0:
                     s["fase"] = "fim"
                     rede_marco()
                 return
             if s["trans"]:
-                self.fecha_em -= dt
-                if self.fecha_em <= 0 or rede_parado():
-                    self.fecha_em = 1.4
+                self.fecha_em = (rede_tempo_de_ler() if self.fecha_em is None else self.fecha_em) - dt
+                if self.fecha_em <= 0:
+                    self.fecha_em = None
                     rede_fecha_sala()
                     return
             else:
@@ -476,7 +485,7 @@ init 1 python:
                 if _rede_anda(p, p.d, 95 if p.i % 2 else 75, dt):
                     r1, r2 = _rede_random.random(), _rede_random.random()
                     if invasor:
-                        p.d = (300 + r1 * 300, 90 + r2 * 390) if p.x > 1000 else (1080, REDE_GAVETAS[p.i % 3][1])
+                        p.d = (300 + r1 * 300, 90 + r2 * 390) if p.x > 800 else _rede_banca(p.i)
                     else:
                         p.d = (120 + r1 * 800, 90 + r2 * 390)
                 if invasor and p.t > 4.5:
@@ -500,9 +509,10 @@ init 1 python:
                     del p.rastro[:-16]
 
     def _rede_ao_carregar():
-        # Quem carrega um save no meio da arena recomeça em pausa.
+        # Quem carrega um save no meio da arena recomeça em pausa. Com a saída já fechando não há o que retomar:
+        # a cena termina sozinha, porque ali nenhum botão tira da pausa.
         RedeMundo.atual = None
-        RedeMundo.pausa = True
+        RedeMundo.pausa = not (rede is not None and rede["fim"])
         RedeTeclas.solta()
 
     config.after_load_callbacks.append(_rede_ao_carregar)
@@ -545,6 +555,9 @@ init 1 python:
 
         def event(self, ev, x, y, st):
             T = RedeTeclas
+            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
+                # Outro clique: o anterior já acabou, mesmo que tenha sido solto fora desta tela.
+                T.engole = False
             if ev.type == pygame.KEYUP and ev.key in T.TECLAS:
                 T.baixo.discard(T.TECLAS[ev.key])
             if ev.type == pygame.MOUSEBUTTONUP and ev.button == 1 and (T.alvo or T.engole):
@@ -622,9 +635,19 @@ init 1 python:
             lista.append(("acao",) + REDE_ACAO[s["sala"]] + (96, 96))
         return lista
 
-    def rede_parados(w):
-        """Passo a passo: [(nome, x, y, largura, altura)] de quem está parado na arena, no mesmo formato."""
-        return [("invasor", t.x, t.y, 60, 56) for t in w.invasores] + [("pessoa", p.x, p.y, 48, 54) for p in w.gente]
+    def _rede_marcada(p):
+        """Conta que o alerta marcou e ninguém conferiu."""
+        return rede["sala"] == 3 and rede["alerta"] and p.i not in rede["bloq"] + rede["conf"] and REDE_CONTAS[p.i][1] > 9
+
+    def rede_corpos(w):
+        """[(dono, nome, x, y, largura, altura)] do que se move: gente, invasor, sino do alerta e seta."""
+        lista = [(t, "invasor", t.x, t.y, 60, 56) for t in w.invasores] + [(p, "pessoa", p.x, p.y, 48, 54) for p in w.gente]
+        lista += [(p, "sino", p.x + 58, p.y, 40, 44) for p in w.gente if _rede_marcada(p)]
+        if rede["modo"] == "tempo" and not rede["fim"]:
+            lista.append((w.v, "seta", w.v.x, w.v.y, 50, 50))
+            if w.carrega:
+                lista.append((w.v, "rosto", w.v.x, w.v.y - 56, 46, 46))
+        return lista
 
     def rede_alvo():
         """A peça do próximo passo, quando só há uma; onde há escolha, não aponta."""
@@ -660,9 +683,12 @@ init 1 python:
         def __init__(self, **kwargs):
             super(RedeArena, self).__init__(**kwargs)
             self.largura, self.altura, self.e = REDE_LARGURA, REDE_ALTURA, REDE_ESCALA
-            # Rótulos do último quadro: [(texto, fixo?, (x, y, largura, altura))], em pontos da tela.
+            # Rótulos do último quadro: [(texto, dono, (x, y, largura, altura))], em pontos da tela. Sem dono: rótulo fixo.
             self.rotulos = []
+            # Lugares ocupados: peças, corpos e os rótulos já postos.
             self.cheio = []
+            # Centro de cada corpo com rótulo: [(dono, x, y)].
+            self.donos = []
 
         def visit(self):
             return []
@@ -702,51 +728,76 @@ init 1 python:
                 _rede_textos[chave] = r
             return renpy.render(r, 2000, 400, 0, 0)
 
-        def letras(self, rv, texto, x, y, tam=26, cor="texto", ancora=.5, largura=None, alto=.5):
+        def caixa(self, r, px, py):
+            """O retângulo do rótulo, dentro da arena."""
+            w, h = int(r.width), int(r.height)
+            px, py = int(max(10, min(self.largura - w - 10, px))), int(max(4, min(self.altura - h - 4, py)))
+            return (px - 7, py - 2, w + 14, h + 4)
+
+        def letras(self, rv, texto, x, y, tam=26, cor="texto", ancora=.5, largura=None, alto=.5, dono=None):
             """Rótulo fixo. ancora: 0 começa em x, 1 termina em x. alto: 0 começa em y, 1 termina em y, .5 fica no meio.
             Perto de peça, use 0 ou 1: com Texto maior ele cresce para longe dela. Devolve onde acaba."""
             r = self.texto(texto, tam, cor, largura)
             w, h = int(r.width), int(r.height)
-            self.cola(rv, texto, r, x * self.e - w * ancora, y * self.e - (h + 4) * alto + 2, True)
+            self.cola(rv, texto, r, x * self.e - w * ancora, y * self.e - (h + 4) * alto + 2, dono)
             return y + (h + 4) * (1 - alto) / self.e
 
-        def cola(self, rv, texto, r, px, py, fixo=False):
-            w, h = int(r.width), int(r.height)
-            px, py = int(max(10, min(self.largura - w - 10, px))), int(max(4, min(self.altura - h - 4, py)))
-            rv.blit(renpy.render(_rede_fundo_texto, w + 14, h + 4, 0, 0), (px - 7, py - 2))
-            rv.blit(r, (px, py))
-            caixa = (px - 7, py - 2, w + 14, h + 4)
-            self.rotulos.append((texto, fixo, caixa))
+        def cola(self, rv, texto, r, px, py, dono=None):
+            caixa = self.caixa(r, px, py)
+            rv.blit(renpy.render(_rede_fundo_texto, caixa[2], caixa[3], 0, 0), caixa[:2])
+            rv.blit(r, (caixa[0] + 7, caixa[1] + 2))
+            self.rotulos.append((texto, dono, caixa))
             self.cheio.append(caixa)
 
-        def segue(self, rv, o, texto, cor="texto", entre=None):
-            """Rótulo de quem se move: fica do lado livre e desvia de peça e de outro rótulo. Sem lugar, não aparece."""
+        def confunde(self, o, caixa):
+            """O rótulo ficaria mais perto de outra pessoa do que do dono?"""
+            def longe(x, y):
+                return _rede_math.hypot(max(caixa[0] - x, 0, x - caixa[0] - caixa[2]), max(caixa[1] - y, 0, y - caixa[1] - caixa[3]))
+            if not any(d is o for d, _x, _y in self.donos):
+                return False
+            meu = longe(o.x * self.e, o.y * self.e) - 2
+            return any(d is not o and longe(x, y) < meu for d, x, y in self.donos)
+
+        def segue(self, rv, o, texto, cor="texto", entre=None, alvo=False):
+            """Rótulo de quem se move: fica do lado livre, perto do dono, e desvia de peça, de corpo e de outro rótulo.
+            Sem lugar, não aparece; o do alvo aparece sempre, no lugar que atrapalhar menos."""
             e = self.e
             r = self.texto(texto, 25, cor, entre and entre[1] - entre[0] < 400 and entre[1] - entre[0])
             w, h = int(r.width) + 14, int(r.height) + 4
             a, b = [int(v * e) for v in (entre or (0, self.largura / e))]
-            # No passo a passo as peças são menores e as fileiras ficam juntas.
-            longe = 44 * e if rede["modo"] == "tempo" else 31 * e
-            cx, acima = o.x * e, o.y * e - longe - h
-            lugares = [(cx - w / 2, acima), (cx - w / 2, o.y * e + longe), (cx - w - 48 * e, o.y * e - h / 2), (cx + 48 * e, o.y * e - h / 2)]
+            # Na sala 3 o aro do alerta pede espaço; nas outras, as fileiras ficam juntas.
+            longe = (46 if rede["sala"] == 3 else 35 if rede["modo"] == "tempo" else 31) * e
+            cx, cy = o.x * e, o.y * e
+            acima = cy - longe - h
+            lugares = [(cx - w / 2, acima), (cx - w / 2, cy + longe), (cx - w - 48 * e, cy - h / 2), (cx + 48 * e, cy - h / 2)]
             # Ao lado do que estiver no caminho, na mesma altura.
             for c in self.cheio:
                 if _rede_bate((cx - w / 2, acima, w, h), c):
                     lugares += [(c[0] - w - 4, acima), (c[0] + c[2] + 4, acima)]
+            if alvo:
+                lugares += [(cx + dx * e - w / 2, cy + dy * e - h / 2) for dy in (-60, 60, -74, 74, -92, 92, 0, -112, 112, -132, 132)
+                            for dx in (0, -30, 30, -60, 60, -90, 90, -120, 120, -150, 150)]
             # O lugar do quadro anterior vem primeiro, para o texto não ficar pulando.
             antes = getattr(o, "canto", 0)
             ordem = [antes] * (antes < 4) + [i for i in range(len(lugares)) if i != antes or antes >= 4]
+            sobra = []
             for i in ordem:
                 x, y = lugares[i]
                 x = max(a + 4, min(b - w - 4, x))
                 caixa = (int(x), int(y), w, h)
                 if abs(x + w / 2 - cx) > w / 2 + 60 * e or y < 2 or y + h > self.altura - 2:
                     continue
-                if not any(_rede_bate(caixa, c) for c in self.cheio):
+                batidas = [c for c in self.cheio if _rede_bate(caixa, c)]
+                if not batidas and not self.confunde(o, caixa):
                     o.canto = i
-                    self.cola(rv, texto, r, caixa[0] + 7, caixa[1] + 2)
+                    self.cola(rv, texto, r, caixa[0] + 7, caixa[1] + 2, o)
                     return True
-            return False
+                if alvo:
+                    sobra.append((sum(c in self.fixos for c in batidas), self.confunde(o, caixa), len(batidas), i, caixa))
+            if sobra:
+                caixa = min(sobra)[4]
+                self.cola(rv, texto, r, caixa[0] + 7, caixa[1] + 2, o)
+            return bool(sobra)
 
         def render(self, width, height, st, at):
             comeco = _rede_tempo.perf_counter()
@@ -806,10 +857,16 @@ init 1 python:
 
         def desenha(self, rv, w, tempo):
             s, sala, parado, e = rede, rede["sala"], rede_parado() or not tempo, self.e
+            def ocupa(lista):
+                return [(int((x - lx / 2.0) * e), int((y - ly / 2.0) * e), int(lx * e) + 2, int(ly * e) + 2) for _n, x, y, lx, ly in lista]
+            faixa = rede_faixa()
             self.rotulos = []
-            self.cheio = [(int((x - lx / 2.0) * e), int((y - ly / 2.0) * e), int(lx * e) + 2, int(ly * e) + 2) for _n, x, y, lx, ly in rede_objetos()]
-            if not tempo and w.chegou >= 1:
-                self.cheio += [(int((x - lx / 2.0) * e), int((y - ly / 2.0) * e), int(lx * e) + 2, int(ly * e) + 2) for _n, x, y, lx, ly in rede_parados(w)]
+            self.cheio = ocupa(rede_objetos())
+            titulo = None
+            if faixa and faixa[0] == "sala":
+                # O título do fechamento guarda o lugar antes dos rótulos.
+                titulo = self.titulo(faixa[1])
+                self.cheio.append(titulo[1])
             # O corredor anda um pouco menos que a seta: dá fundo à arena.
             fx, fy = (0, 0) if parado else ((800 - w.v.x) * .02, (362 - w.v.y) * .02)
             self.poe(rv, "fundo%d" % sala, 800 + fx, 362.5 + fy, escala=1 / e)
@@ -833,7 +890,7 @@ init 1 python:
                     for (x, y), icone, nome in ((REDE_ROSTO[0], "icone_sms", _("Aparelho da pessoa")), (REDE_ROSTO[2], "icone_backup", _("Servidor"))):
                         self.poe(rv, "lugar", x, y)
                         self.poe(rv, icone, x, y)
-                        self.letras(rv, nome, x, y + 58, largura=250, alto=0)
+                        self.lugar(rv, nome, x, y)
                     x, y = REDE_ROSTO[1]
                     if s["rosto"] == "aparelho":
                         self.poe(rv, "icone_rosto", REDE_ROSTO[0][0] + 46, REDE_ROSTO[0][1] - 30, escala=.9)
@@ -874,19 +931,23 @@ init 1 python:
             for p in w.faiscas:
                 self.poe(rv, "faisca_" + p.cor, p.x, p.y, 0 if p.d > .3 else 1 if p.d > .15 else 2)
             # Luz que varre a sala: ao encerrar sessões e quando a sala fecha.
-            varre = w.varre
-            if s["trans"] and tempo and not parado and not s["cartao"]:
+            varre = None if parado else w.varre
+            if s["trans"] and tempo and not parado and not s["cartao"] and w.fecha_em is not None and w.fecha_em < 1.4:
                 varre = 1800 * (1 - w.fecha_em / 1.4)
             if varre is not None:
                 self.barra(rv, "#ffe2a055", varre - 160, 0, 160, 725)
                 self.barra(rv, REDE_CORES["luz"], varre - 6, 0, 10, 725)
-            # Os textos vêm por cima, do mais importante para o menos: quem não couber some.
+            # Os textos vêm por cima, do mais importante para o menos: primeiro o do alvo, e quem não couber some.
+            self.fixos = list(self.cheio)
+            self.cheio += ocupa([c[1:] for c in rede_corpos(w)])
+            self.donos = [(o, o.x * e, o.y * e) for o in w.invasores + w.gente]
+            self.do_alvo(rv, w, tempo, alvo)
             for a in w.etiquetas:
                 self.segue(rv, a.o, a.texto, a.cor, a.entre)
             for t in w.invasores:
                 if t.s == "chega" and w.chegou >= 1:
                     self.segue(rv, t, REDE_TIPO[t.tipo], "rosa")
-            self.nomes(rv, w, tempo)
+            self.nomes(rv, w, tempo, alvo)
             if tempo and not s["fim"]:
                 v = w.v
                 apagada = v.tonto and not parado and int(v.tonto * 12) % 2
@@ -895,9 +956,8 @@ init 1 python:
                 self.poe(rv, "seta", v.x, v.y, 1 if apagada else 0, giro=_rede_math.degrees(v.a))
                 if w.carrega:
                     self.poe(rv, "icone_rosto", v.x, v.y - 56)
-            faixa = rede_faixa()
             if faixa:
-                self.destaca(rv, w, faixa, parado)
+                self.destaca(rv, w, faixa, titulo)
             elif tempo and RedeMundo.pausa and not s["fim"]:
                 self.barra(rv, "#04121a99", 0, 0, 1600, 725)
                 self.letras(rv, _("Em pausa"), 800, 362, 60, "luz")
@@ -908,14 +968,25 @@ init 1 python:
             if f < 1:
                 pulso = 0 if parado else .1 * _rede_math.sin(w.t * 2.2)
                 self.poe(rv, "brasa", x, 362, alfa=min(1.0, .6 + pulso + .4 * (w.vaza > 0)))
-                self.poe(rv, "saida_aberta", x, y, escala=1.0 if parado or not w.vaza else 1 + .05 * w.vaza)
+                # Três tamanhos e o normal: cada tamanho diferente vira uma imagem guardada.
+                self.poe(rv, "saida_aberta", x, y, escala=1.0 if parado else 1 + .015 * _rede_math.ceil(w.vaza / .3))
             if f:
                 self.poe(rv, "halo", x, y, alfa=f, escala=1.6)
                 r = renpy.render(rede_peca("saida_fechada", self.e), 4000, 4000, 0, 0)
                 rv.blit(r.subsurface((0, 0, int(r.width), int(r.height * f))), (int(x * self.e - r.width / 2.0), int(y * self.e - r.height / 2.0)))
             self.letras(rv, _("Saída fechada") if f >= 1 else _("Saída"), x, y - 120, 27, "luz" if f >= 1 else "rosa", largura=150, alto=1)
 
-        def destaca(self, rv, w, faixa, parado):
+        def lugar(self, rv, nome, x, y):
+            """O nome de um dos dois lugares do rosto. Sem o rosto de treino no meio, cabe em uma linha."""
+            self.letras(rv, nome, x, y + 58, largura=None if rede["rosto"] == "aparelho" else 250, alto=0)
+
+        def titulo(self, sala):
+            """(texto, retângulo) do nome do fechamento, longe dos rótulos: na sala 1, à direita das portas acesas."""
+            r = self.texto(REDE_FECHOU[sala], 52, "luz")
+            x, y, ancora = (710, 203, 0) if sala == 1 else (640, 478, .5)
+            return r, self.caixa(r, x * self.e - r.width * ancora, y * self.e - r.height / 2.0)
+
+        def destaca(self, rv, w, faixa, titulo):
             """Jogo parado: a camada nova fica acesa e o resto escurece. No fim da sala, o nome dela no meio."""
             tipo, qual = faixa
             self.barra(rv, "#04121a8c", 0, 0, 1600, 725)
@@ -923,8 +994,7 @@ init 1 python:
                 if qual == 1:
                     self.escudos(rv, w, REDE_PORTAS[0], "senha", _("1º: senha"), True)
                     self.escudos(rv, w, REDE_PORTAS[1], "chave", __("2º: {camada}").format(camada=__(REDE_CURTO["chave"])), True)
-                # Na sala 1 o nome fica à direita das duas portas acesas.
-                self.letras(rv, REDE_FECHOU[qual], *((710, 215, 58, "luz", 0) if qual == 1 else (800, 342, 58, "luz")))
+                self.cola(rv, REDE_FECHOU[qual], titulo[0], titulo[1][0] + 7, titulo[1][1] + 2)
                 return
             if qual == "rosto":
                 x, y = REDE_ROSTO[0]
@@ -932,7 +1002,7 @@ init 1 python:
                 self.poe(rv, "lugar", x, y)
                 self.poe(rv, "icone_sms", x, y)
                 self.poe(rv, "icone_rosto", x + 46, y - 30, escala=.9)
-                self.letras(rv, _("Aparelho da pessoa"), x, y + 58, largura=250, alto=0)
+                self.lugar(rv, _("Aparelho da pessoa"), x, y)
                 return
             if qual in REDE_DEGRAUS:
                 self.escudos(rv, w, REDE_PORTAS[1], qual, __("2º: {camada}").format(camada=__(REDE_CURTO[qual])), True)
@@ -953,32 +1023,42 @@ init 1 python:
             else:
                 self.letras(rv, _("Passar um minuto"), x, y + 51, 24, "luz", largura=250, alto=0)
 
-        def nomes(self, rv, w, tempo):
+        def do_alvo(self, rv, w, tempo, alvo):
+            """O rótulo de quem é o próximo passo: a aluna sem celular ou a conta mais perto da seta."""
+            s = rede
+            if s["sala"] == 1:
+                for p in w.gente:
+                    if p.s == "espera":
+                        self.segue(rv, p, _("perdi o celular"), "luz", (REDE_PORTAS[0] + 40, REDE_PORTAS[1] - 40), alvo=True)
+            elif s["sala"] == 3 and tempo and s["registro"]:
+                p = min(w.gente, key=lambda p: _rede_dist(w.v, p))
+                self.segue(rv, p, *self.conta(p), alvo=True)
+
+        def nomes(self, rv, w, tempo, alvo):
             s = rede
             if s["sala"] == 1:
                 if not tempo and s["foto"]:
                     for t in w.invasores:
-                        self.letras(rv, REDE_TIPO[t.tipo], 150, t.fila, 24, "rosa")
+                        # O nome fica na rua, de onde ele saiu: só aparece depois que o caminho libera.
+                        r = self.texto(REDE_TIPO[t.tipo], 24, "rosa")
+                        if t.x - 31 > 150 + r.width / 2.0 / self.e + 6:
+                            self.letras(rv, REDE_TIPO[t.tipo], 150, t.fila, 24, "rosa", dono=t)
                 for p in w.gente:
-                    if p.s == "espera":
-                        self.segue(rv, p, _("perdi o celular"), "luz", (REDE_PORTAS[0] + 40, REDE_PORTAS[1] - 40))
-                    elif not tempo and w.chegou >= 1:
-                        self.letras(rv, _("da casa: entrou"), p.x + 44, p.y, 24, "gente", ancora=0)
+                    if p.s != "espera" and not tempo and w.chegou >= 1:
+                        self.letras(rv, _("da casa: entrou"), p.x + 44, p.y, 24, "gente", ancora=0, dono=p)
             elif s["sala"] == 3 and not tempo:
                 for p in w.gente:
                     nome, q = REDE_CONTAS[p.i][:2]
-                    self.letras(rv, nome, p.x, p.y - 57, 24)
+                    self.letras(rv, nome, p.x, p.y - 57, 24, dono=p)
                     estado, cor = self.conta(p)
                     if estado:
-                        self.letras(rv, estado, p.x, p.y + 57, 24, cor)
+                        self.letras(rv, estado, p.x, p.y + 57, 24, cor, dono=p)
             elif s["sala"] == 3 and s["registro"]:
-                # Só o que importa: a conta mais perto da seta, as marcadas e, se couber, as já resolvidas.
+                # Só o que importa: as marcadas e, se couber, as já resolvidas. A mais perto da seta já tem o dela.
+                resolvidas = s["conf"] + s["bloq"]
                 perto = min(w.gente, key=lambda p: _rede_dist(w.v, p))
-                def ordem(p):
-                    return (p is not perto, p.i in s["conf"] + s["bloq"], _rede_dist(w.v, p))
-                for p in sorted(w.gente, key=ordem):
-                    marcada = s["alerta"] and REDE_CONTAS[p.i][1] > 9
-                    if p is perto or marcada or p.i in s["conf"] + s["bloq"] or not s["alerta"] and REDE_CONTAS[p.i][1] > 9:
+                for p in sorted(w.gente, key=lambda p: (p.i in resolvidas, _rede_dist(w.v, p))):
+                    if p is not perto and (p.i in resolvidas or REDE_CONTAS[p.i][1] > 9):
                         self.segue(rv, p, *self.conta(p))
 
         def conta(self, p):
@@ -992,12 +1072,13 @@ init 1 python:
             return (__("{q} fichas").format(q=q) if q > 1 else _("1 ficha")), "texto"
 
         def traco(self, rv, x, y, d, giro, muito):
-            # Trecho do rastro: guardado enquanto existir, porque não muda mais.
-            chave = ("traco", self.e, int(d), int(giro), muito)
+            # Trecho do rastro, em poucos tamanhos e ângulos, como as outras peças.
+            d, giro = int(_rede_math.ceil(d / 4.0)) * 4, int(round(giro / 6.0)) * 6 % 360
+            chave = ("traco", self.e, d, giro, muito)
             t = _rede_pecas.get(chave)
             if t is None:
                 t = _rede_pecas[chave] = Transform(Solid("#ffb38a" if muito else "#7fd8bf77",
-                    xysize=(int(d * self.e) + 3, max(2, int((6 if muito else 3) * self.e)))), rotate=int(giro))
+                    xysize=(int(d * self.e) + 3, max(2, int((6 if muito else 3) * self.e)))), rotate=giro)
             r = renpy.render(t, 400, 400, 0, 0)
             rv.subpixel_blit(r, (x * self.e - r.width / 2.0, y * self.e - r.height / 2.0))
 
@@ -1040,7 +1121,7 @@ init 1 python:
                 self.poe(rv, "halo", p.x, p.y)
             self.poe(rv, "gente", p.x, p.y, alfa=.4 if p.fora else 1.0)
             if sala == 3:
-                if rede["alerta"] and p.i not in rede["bloq"] + rede["conf"] and REDE_CONTAS[p.i][1] > 9:
+                if _rede_marcada(p):
                     self.poe(rv, "aro", p.x, p.y)
                     self.poe(rv, "icone_alerta", p.x + 58, p.y, escala=.75)
                 self.anel(rv, p.x, p.y, w.carga.get("c%d" % p.i, 0), .55)
@@ -1078,9 +1159,10 @@ init 1 python:
 
     def rede_foto(chegou=1.0):
         """Quadro do passo a passo, montado a partir do último grupo. chegou: 0 na rua, 1 onde cada um parou."""
-        w = RedeMundo()
-        w.invasores, w.chegou = [], chegou
-        s = rede
+        w, s = RedeMundo(), rede
+        # Sem grupo na arena não há caminho a andar: todos esperam na rua.
+        chegou = chegou if s["foto"] else 1.0
+        w.invasores, w.gente, w.chegou = [], [], chegou
         if s["sala"] == 1:
             for (tipo, passa, onde), y in zip(s["foto"] or [(k, False, -1) for k in REDE_ONDA], REDE_FILEIRAS):
                 fim = 150 if onde < 0 else 770 if passa else 270 if onde == 1 else 505
@@ -1092,7 +1174,7 @@ init 1 python:
                     t.canto = 3 if passa else 0
                     entre = (REDE_PORTAS[1] + 40, 1600) if passa else (0, REDE_PORTAS[0] - 40) if onde == 1 else (REDE_PORTAS[0] + 40, REDE_PORTAS[1] - 40)
                     w.etiqueta(t, _("passou") if passa else _("ficou fora"), "traca" if passa else "luz", entre=entre)
-            if s["foto"]:
+            if s["foto"] or s["espera_cel"]:
                 fim, y = (REDE_PORTAS[1] - 57, REDE_FILA_CASA) if s["espera_cel"] else (985, 500)
                 w.gente.append(_rede_pessoa_arena(fim, y, s="espera" if s["espera_cel"] else "x"))
         elif s["sala"] == 2:

@@ -8,8 +8,11 @@ init 902 python:
         s = rede
         if s["fase"] == "fim":
             return ("sair",)
+        # A camada nova e a última fala pedem leitura: enquanto isso, nada da arena responde.
         if s["cartao"]:
             return ("cartao",)
+        if s["trans"]:
+            return ("fechar",)
         if s["sala"] == 1:
             if s["limpa"]:
                 return ("celular",) if s["espera_cel"] else ("rosto", "aparelho")
@@ -27,6 +30,21 @@ init 902 python:
         if len(s["bloq"]) > 2:
             return ("ligar", "backup")
         return ("conta", next(i for i, c in enumerate(REDE_CONTAS) if c[1] > 9 and i not in s["bloq"] + s["conf"]))
+
+    def rw_rede_liga(k):
+        """Liga a camada e lê a faixa, se ela abrir."""
+        if not rede_acende(k):
+            raise Exception("não ligou: " + k)
+        if rede["cartao"]:
+            rede_fecha_cartao()
+
+    def rw_rede_cumpre(sala):
+        """Deixa a sala cumprida, com a faixa do fechamento aberta."""
+        rede.update(limpa=True, celular=True, rosto="aparelho", seg="chave", vistos=list(REDE_DEGRAUS), testadas=list(REDE_DEGRAUS))
+        if sala == 2:
+            rede.update(troca=True, papeis=True, sessao=True)
+            RedeMundo.pega().invasores = []
+        rede.update(trans=True, cartao=["sala", sala])
 
     def rw_rede_mao(w):
         """Para onde um jogador iria: comando de RedeMundo.passo."""
@@ -149,6 +167,9 @@ init 902 python:
         d = renpy.get_widget("rede_tela", nome)
         return next(f.widget for f in renpy.display.focus.focus_list if f.widget is d or getattr(f.widget, "child", None) is d)
 
+    def rw_rede_barra():
+        return renpy.get_widget("rede_tela", "rede_objetivo")._tts_all(raw=False)
+
     def rw_rede_cruza(a, b):
         return min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]) > 1 and min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]) > 1
 
@@ -164,20 +185,87 @@ init 902 python:
         if erros:
             raise Exception("%s: %s" % (onde, "; ".join(erros[:12])))
 
-    def rw_rede_rotulos_batidos(arena, parados=()):
-        """Pares de rótulo com rótulo e de rótulo com peça que se sobrepõem no último quadro."""
-        e, rotulos = arena.e, arena.rotulos
-        pecas = [(n, ((x - w / 2.0) * e, (y - h / 2.0) * e, w * e, h * e)) for n, x, y, w, h in rede_objetos() + list(parados)]
-        ruins = ["%s × %s" % (a[0], b[0]) for i, a in enumerate(rotulos) for b in rotulos[i + 1:] if rw_rede_cruza(a[2], b[2])]
+    def rw_rede_rotulos_batidos(arena, w):
+        """O que está errado com os rótulos do último quadro: sobreposição, dono trocado ou alvo sem rótulo."""
+        s, e, rotulos = rede, arena.e, arena.rotulos
+        def caixa(x, y, w, h):
+            return ((x - w / 2.0) * e, (y - h / 2.0) * e, w * e, h * e)
+        pecas = [(q[0], caixa(*q[1:])) for q in rede_objetos()]
+        corpos = [(q[1], caixa(*q[2:])) for q in rede_corpos(w)]
+        # A camada acesa pela faixa é redesenhada igual, no mesmo lugar: só essa repetição não conta.
+        ruins = ["%s × %s" % (a[0], b[0]) for i, a in enumerate(rotulos) for b in rotulos[i + 1:]
+                 if rw_rede_cruza(a[2], b[2]) and (a[0], a[2]) != (b[0], b[2])]
         ruins += ["%s × %s" % (a[0], n) for a in rotulos for n, r in pecas if rw_rede_cruza(a[2], r)]
-        return ruins + ["%s fora da arena" % a[0] for a in rotulos if a[2][0] < 0 or a[2][1] < 0 or a[2][0] + a[2][2] > arena.largura or a[2][1] + a[2][3] > arena.altura]
+        # Em tempo real as pessoas passam pelos nomes fixos; os rótulos que andam é que desviam delas.
+        ruins += ["%s × %s" % (a[0], n) for a in rotulos if a[1] or s["modo"] == "passo" for n, r in corpos if rw_rede_cruza(a[2], r)]
+        if s["sala"] == 3:
+            def longe(c, p):
+                return _rede_math.hypot(max(c[0] - p.x * e, 0, p.x * e - c[0] - c[2]), max(c[1] - p.y * e, 0, p.y * e - c[1] - c[3]))
+            for texto, dono, c in rotulos:
+                # Crachás empilhados não têm como se separar pelo rótulo.
+                outras = [p for p in w.gente if p is not dono and dono in w.gente and _rede_dist(p, dono) > 40]
+                if outras and min(longe(c, p) for p in outras) < longe(c, dono) - 2:
+                    ruins.append("%s da conta %d parece de outra" % (texto, dono.i))
+        ruins += ["%s fora da arena" % a[0] for a in rotulos if a[2][0] < 0 or a[2][1] < 0 or a[2][0] + a[2][2] > arena.largura or a[2][1] + a[2][3] > arena.altura]
+        com_rotulo = [d for _t, d, _c in rotulos]
+        alvos = [p for p in w.gente if p.s == "espera"] if s["sala"] == 1 else []
+        if s["sala"] == 3 and s["modo"] == "tempo" and s["registro"]:
+            alvos = [min(w.gente, key=lambda p: _rede_dist(w.v, p))]
+        return ruins + ["alvo sem rótulo"] * any(not any(d is p for d in com_rotulo) for p in alvos)
 
     def rw_rede_quadro(w):
-        """Desenha um quadro sem mostrar e devolve os rótulos sobrepostos."""
+        """Desenha um quadro sem mostrar e devolve o que está errado com os rótulos."""
         REDE_ARENA.desenha(renpy.Render(REDE_LARGURA, REDE_ALTURA), w, rede["modo"] == "tempo")
-        faixa = rede_faixa()
-        # Com a faixa aberta, a camada acesa é redesenhada no mesmo lugar, e o título da sala fica no meio de propósito.
-        return [] if faixa else rw_rede_rotulos_batidos(REDE_ARENA, rede_parados(w) if rede["modo"] == "passo" else ())
+        return rw_rede_rotulos_batidos(REDE_ARENA, w)
+
+    def rw_rede_confere_faixa():
+        """Texto da faixa contra os botões dela, dentro da faixa, e a arena por trás."""
+        folhas = [f for f in rw_rede_por_cima()[1] if f[0].startswith("[") and f[2] >= REDE_BARRA + REDE_ALTURA - 2]
+        botoes = [(f.x, f.y, f.w, f.h) for f in renpy.display.focus.focus_list if f.x is not None and f.y > REDE_BARRA + REDE_ALTURA and f.w < 1900]
+        assert folhas and botoes, (folhas, botoes)
+        def dentro(f, b):
+            return f[1] >= b[0] - 1 and f[2] >= b[1] - 1 and f[1] + f[3] <= b[0] + b[2] + 1 and f[2] + f[4] <= b[1] + b[3] + 1
+        erros = ["%s × botão %s %s" % (f[0], f[1:], b) for f in folhas for b in botoes if rw_rede_cruza(f[1:], b) and not dentro(f, b)]
+        erros += ["%s cortado %s" % (f[0], f[1:]) for f in folhas if f[1] < 0 or f[1] + f[3] > 1920 or f[2] + f[4] > 1081]
+        return erros + rw_rede_rotulos_batidos(REDE_ARENA, RedeMundo.pega() if rede["modo"] == "tempo" else rede_foto())
+
+    # ---------------- jogar só com o teclado ----------------
+
+    def rw_rede_id(acao):
+        """O botão que faz a ação do piloto."""
+        return {"cartao": "rede_cartao_ok", "fechar": "rede_fechar", "rosto": "rede_rosto_ap", "sair": "rede_terminar"}.get(
+            acao[0], "rede_ligar_%s" % acao[-1] if acao[0] == "ligar" else "rede_conta_%s" % acao[-1] if acao[0] == "conta" else "rede_" + acao[0])
+
+    def rw_rede_tecla():
+        """Uma tecla por vez, como quem não tem mouse: setas até o botão do próximo passo e Enter."""
+        k = renpy._rw_teclado
+        nome = rw_rede_id(rw_rede_passo())
+        if nome == "rede_terminar" or k["erro"]:
+            return
+        lista = {id(f.widget): f for f in renpy.display.focus.focus_list if f.x is not None}
+        try:
+            alvo = lista[id(rw_rede_botao(nome))]
+        except (StopIteration, KeyError):
+            return
+        atual = lista.get(id(renpy.display.focus.get_focused()))
+        if nome != k["nome"]:
+            k.update(nome=nome, vezes=0, usadas=set())
+        k["vezes"] += 1
+        if k["vezes"] > 40:
+            k["erro"] = "as setas não chegam a %s, na sala %d" % (nome, rede["sala"])
+            return
+        if atual is alvo:
+            tecla = "K_RETURN"
+            k["enter"] += 1
+        else:
+            x, y = (atual.x + atual.w / 2.0, atual.y + atual.h / 2.0) if atual else (0, 0)
+            dx, dy = alvo.x + alvo.w / 2.0 - x, alvo.y + alvo.h / 2.0 - y
+            peso = {"K_RIGHT": dx, "K_LEFT": -dx, "K_DOWN": dy, "K_UP": -dy}
+            onde = id(atual.widget) if atual else None
+            tecla = max((t for t in peso if (onde, t) not in k["usadas"]), key=peso.get, default="K_RIGHT")
+            k["usadas"].add((onde, tecla))
+            k["setas"] += 1
+        renpy.test.testkey.queue_keysym(None, tecla)
 
     def rw_rede_sem_linha(lido):
         return [c for _a, _b, c in rede["res"]["linhas"] if c not in lido]
@@ -194,18 +282,21 @@ init 902 python:
     def rw_rede_partida(modo):
         """Uma partida inteira com os rótulos conferidos. Devolve quantos quadros olhou por sala."""
         rede_comeca(modo)
-        ruins, vistos, quadros, perto = {}, set(), {1: 0, 2: 0, 3: 0}, [0, 0]
+        ruins, vistos, quadros = {}, set(), {1: 0, 2: 0, 3: 0}
         i = espera = 0
         while rede["fase"] != "fim" and i < 40000:
             i += 1
             if modo == "passo":
-                quadro = rw_rede_quadro(rede_foto())
-                quadros[rede["sala"]] += 1
-                for r in quadro:
-                    ruins.setdefault((rede["sala"], r), i)
+                # Do grupo saindo da rua até onde cada um parou.
+                for chegou in (0.0, .1, .2, .35, .5, .7, .9, 1.0):
+                    quadros[rede["sala"]] += 1
+                    for r in rw_rede_quadro(rede_foto(chegou)):
+                        ruins.setdefault((rede["sala"], r), "%s, %s" % (i, chegou))
                 rede_responde(rw_rede_passo())
                 continue
             if rede["cartao"]:
+                for r in rw_rede_quadro(RedeMundo.pega()):
+                    ruins.setdefault((rede["sala"], r), "faixa %s" % rede["cartao"])
                 rede_fecha_cartao()
             w = RedeMundo.pega()
             # Na sala 2, para um pouco: dá tempo de alguém abrir a base antes dos papéis.
@@ -217,19 +308,160 @@ init 902 python:
                 for r in rw_rede_quadro(w):
                     ruins.setdefault((rede["sala"], r), i)
                 vistos |= {r[0] for r in REDE_ARENA.rotulos}
-                if rede["sala"] == 3 and rede["registro"] and not rede_faixa():
-                    p = min(w.gente, key=lambda p: _rede_dist(w.v, p))
-                    perto[0] += __(REDE_ARENA.conta(p)[0]) in [__(r[0]) for r in REDE_ARENA.rotulos]
-                    perto[1] += 1
         if ruins:
             raise Exception("%d sobreposições, %s: %s" % (len(ruins), modo, "; ".join("sala %s, %s (quadro %s)" % (s, r, q) for (s, r), q in list(ruins.items())[:14])))
         assert min(quadros.values()) > (3 if modo == "passo" else 40), quadros
         if modo == "tempo":
-            renpy.log("rede: conta mais perto com rótulo em %d de %d quadros" % tuple(perto))
-            assert perto[0] > .9 * perto[1], perto
             faltam = {__(m) for m in ("errou e travou", "sem o código", "continua dentro", "abriu a base", "sessão encerrada")} - {__(v) for v in vistos}
             assert not faltam, faltam
         return quadros
+
+    # ---------------- provas chamadas pelos casos ----------------
+
+    def rw_rede_prova_aluna(modo, volta):
+        rede_comeca(modo)
+        (rw_rede_tempo_ate if modo == "tempo" else rw_rede_passo_ate)(lambda s: s["limpa"] and s["espera_cel"] and not s["cartao"])
+        if volta == "trocar":
+            rede_troca_modo()
+        else:
+            rede_entra_sala()
+            rede_confere()
+        passo = rede["modo"] == "passo"
+        w = rede_foto() if passo else RedeMundo.pega()
+        erros = rw_rede_quadro(w)
+        assert not erros, erros
+        espera = [p for p in w.gente if p.s == "espera"]
+        caixa = [c for t, d, c in REDE_ARENA.rotulos if t == "perdi o celular"]
+        assert len(espera) == 1 and len(caixa) == 1 and rede_alvo() == "celular", (len(espera), caixa)
+        assert abs(caixa[0][0] + caixa[0][2] / 2 - espera[0].x * REDE_ESCALA) < 130 and abs(caixa[0][1] - espera[0].y * REDE_ESCALA) < 110, caixa
+        if passo:
+            q = next(q for q in rede_toques() if q[0] == "rede_celular")
+            assert (q[2], q[3]) == (espera[0].x, espera[0].y), q
+            rede_responde(("celular",))
+        else:
+            # Chegar perto dela resolve, sem outro grupo.
+            rw_rede_tempo_ate(lambda s: s["celular"], limite=6)
+        assert rede["celular"] and not rede["espera_cel"]
+
+    def rw_rede_prova_troca():
+        rede_comeca("passo")
+        def confere(com, titulo):
+            assert rede["foto"] == [] and rede["res"]["passada"] and rede["res"]["com"] == __(com), rede["res"]
+            assert rede["res"]["titulo"] == titulo, rede["res"]["titulo"]
+            erros = rw_rede_quadro(rede_foto())
+            textos = [t for t, _d, _c in REDE_ARENA.rotulos]
+            assert not erros and "passou" not in textos and "ficou fora" not in textos and "tem a senha" in textos, (erros, textos)
+        rede_responde(("grupo",))
+        assert not rede["res"].get("passada") and rede["foto"]
+        rede_responde(("ligar", "email"))
+        confere("só com a senha", "Grupo 1: 4 levaram 80 fichas")
+        rede_responde(("cartao",))
+        # App e logo a chave, antes de outro grupo tentar.
+        rw_rede_passo_ate(lambda s: "app" in s["vistos"])
+        rede_responde(("ligar", "chave"))
+        confere("com App de código", "Grupo 4: 1 levou 20 fichas")
+        rede_responde(("cartao",))
+        rede_responde(("ligar", "email"))
+        confere("com App de código", "Grupo 4: 1 levou 20 fichas")
+
+    def rw_rede_prova_leitura(modo):
+        rede_comeca(modo)
+        lidas, falas, saiu = [], {}, None
+        for _i in range(40000):
+            if rede["fase"] == "fim":
+                break
+            if rede["cartao"]:
+                lidas.append(rede["cartao"][1])
+                rede_fecha_cartao()
+                continue
+            if rede["trans"] and rede["sala"] not in falas:
+                falas[rede["sala"]] = [rede["dito"][1], 0]
+            if rede["trans"] and not rede["fim"]:
+                falas[rede["sala"]][1] += 1
+            if modo == "passo":
+                rede_responde(rw_rede_passo())
+            else:
+                w = RedeMundo.pega()
+                w.passo(1 / 30.0, **rw_rede_mao(w))
+        assert lidas == ["email", "sms", "app", "chave", "rosto", 1, "troca", "papeis", "sessao", 2, "registro", "alerta", "backup"], lidas
+        assert falas[1][0] == "O rosto fica no aparelho e só abre a chave. Para o portal, não vai foto nenhuma.", falas
+        assert falas[3][0].startswith("A base de notas voltou"), falas
+        # Em tempo real a fala fica pelo menos três segundos e meio na tela.
+        assert modo == "passo" or min(falas[1][1], falas[3][1]) > 105, falas
+
+    def rw_rede_prova_parado():
+        luz = []
+        antes = RedeArena.barra
+        def barra(self, rv, cor, x, y, w, h):
+            if h == 725 and w < 200:
+                luz.append((cor, x))
+            return antes(self, rv, cor, x, y, w, h)
+        RedeArena.barra = barra
+        try:
+            rede_comeca("tempo")
+            rede["sala"] = 2
+            rede_entra_sala()
+            w = RedeMundo.pega()
+            assert len(w.invasores) == 4
+            rw_rede_liga("sessao")
+            rw_rede_quadro(w)
+            w.passo(1 / 30.0)
+            rw_rede_quadro(w)
+            # Todos saem no mesmo instante, sem a luz atravessar a sala.
+            assert not w.invasores and w.varre is None and not luz, luz
+            rw_rede_tempo_ate(lambda s: s["trans"])
+            w = RedeMundo.pega()
+            for _i in range(60):
+                w.passo(1 / 30.0)
+                rw_rede_quadro(w)
+            assert not luz, luz
+            rw_rede_tempo_ate(lambda s: s["fim"])
+            w = RedeMundo.pega()
+            w.passo(1 / 30.0)
+            assert w.fecha == 1.0, w.fecha
+        finally:
+            RedeArena.barra = antes
+
+    def rw_rede_prova_cache():
+        import random
+        rede_comeca("tempo")
+        w, contas = RedeMundo.pega(), []
+        # Oito grupos passando só com a senha, em quadros de duração desigual.
+        while rede["ondas"] < 8:
+            w.passo(random.uniform(.012, .04))
+            rw_rede_quadro(w)
+            if rede["ondas"] > len(contas):
+                contas.append(sum(k[0] == "saida_aberta" for k in _rede_pecas if isinstance(k, tuple)))
+        renpy.log("rede: tamanhos da saída por grupo %s, %d peças" % (contas, len(_rede_pecas)))
+        assert rede["saiu"] > 340 + 6 * 80 and contas[-1] == contas[3] and contas[-1] <= 4, contas
+
+    def rw_rede_prova_dono():
+        rede_comeca("tempo")
+        rede["sala"] = 3
+        rede_entra_sala()
+        rw_rede_liga("registro")
+        rw_rede_liga("alerta")
+        w = RedeMundo.pega()
+        um, outro = w.gente[1], w.gente[5]
+        ruins, juntas, vistos = {}, 0, 0
+        for x, y in ((500, 250), (1080, 335), (150, 90), (800, 460)):
+            for dx in range(-150, 151, 25):
+                for dy in range(-120, 121, 20):
+                    if _rede_math.hypot(dx, dy) < 60:
+                        continue
+                    for i, p in enumerate(w.gente):
+                        p.x, p.y, p.rastro = 1420, 60 + i * 5, []
+                    um.x, um.y, outro.x, outro.y = x, y, x + dx, y + dy
+                    w.v.x, w.v.y = x - (10 if dx > 0 else -10), y
+                    if outro.x < 60 or outro.y < 50:
+                        continue
+                    juntas += 1
+                    for r in rw_rede_quadro(w):
+                        ruins.setdefault(r, (x, y, dx, dy))
+                    vistos += sum(d is outro for _t, d, _c in REDE_ARENA.rotulos)
+        assert juntas > 300 and not ruins, (len(ruins), list(ruins.items())[:8])
+        # A outra perde o rótulo só quando não há lugar.
+        assert vistos > juntas * .7, (vistos, juntas)
 
 label rw_teste_rede(modo="tempo", sala=1):
     window hide
@@ -261,6 +493,11 @@ label rw_teste_rede_mapa:
 screen rw_rede_marco():
     zorder 900
     timer .01 action [Hide("rw_rede_marco"), Return("marco")]
+
+# Uma tecla a cada instante, sem encerrar a interação.
+screen rw_rede_teclado():
+    zorder 901
+    timer .12 repeat True action Function(rw_rede_tecla)
 
 # Uma foto a cada décimo de segundo, sem encerrar a interação.
 screen rw_rede_filme(nome, quantas):
@@ -332,7 +569,7 @@ testsuite rede_capturas:
         pause 0.3
         $ rw_rede_foto("sala1_rosto" + renpy._rw_suf)
         python hide:
-            rw_rede_tempo_ate(lambda s: s["sala"] == 2 and s["troca"])
+            rw_rede_tempo_ate(lambda s: s["sala"] == 2 and s["troca"] and not s["cartao"])
             w = RedeMundo.pega()
             for i in range(50):
                 w.passo(1 / 30.0, dx=-1 if i < 25 else 0)
@@ -390,13 +627,17 @@ testsuite rede_capturas:
         $ renpy.restart_interaction()
         pause 0.5
         $ rw_rede_foto("passo_rosto" + renpy._rw_suf)
+        $ rw_rede_passo_ate(lambda s: s["trans"] and not s["cartao"])
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause 0.5
+        $ rw_rede_foto("passo_ultima_fala" + renpy._rw_suf)
         $ rw_rede_passo_ate(lambda s: s["cartao"])
-        $ rede["nova"] = None
         $ renpy.show_screen("rw_rede_marco")
         $ renpy.restart_interaction()
         pause 0.5
         $ rw_rede_foto("passo_fecha" + renpy._rw_suf)
-        $ rw_rede_passo_ate(lambda s: s["sala"] == 2 and s["troca"])
+        $ rw_rede_passo_ate(lambda s: s["sala"] == 2 and s["troca"] and not s["cartao"])
         $ rede_passo_minuto()
         $ renpy.show_screen("rw_rede_marco")
         $ renpy.restart_interaction()
@@ -415,6 +656,18 @@ testsuite rede_capturas:
         click id "rede_menu"
         pause 0.3
         $ rw_rede_foto("passo_menu" + renpy._rw_suf)
+
+    testcase fechamentos:
+        parameter maior = [False, True]
+        parameter sala = [1, 2]
+        $ persistent.texto_maior = maior
+        run Function(renpy.call, "rw_teste_rede", "passo", sala)
+        pause until screen "rede_tela"
+        $ rw_rede_cumpre(sala)
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause 0.8
+        $ rw_rede_foto("fechamento%d%s" % (sala, "_maior" if maior else ""))
 
     # Uma camada sendo ligada, quadro a quadro.
     testcase ligar:
@@ -462,6 +715,9 @@ testsuite rede_centro:
     # O jogo no centro da tela. Os casos de "tela" também rodam, e falham, no código anterior.
     before testcase:
         python hide:
+            import renpy.test.testsettings as ts
+            # Com a máquina cheia, voltar ao menu principal passa dos cinco segundos de costume.
+            ts._test.timeout = 30
             renpy._rw_rede_prefs = (persistent.vida_movimento, persistent.texto_maior, _preferences.transitions)
             persistent.vida_movimento, persistent.texto_maior = True, False
             RedeArena.vigia_foco = False
@@ -501,6 +757,43 @@ testsuite rede_centro:
         pause 0.8
         $ rw_rede_confere_tela("camada nova, " + modo)
 
+    testcase fechamento_inteiro_nas_duas_letras:
+        parameter maior = [False, True]
+        parameter modo = ["tempo", "passo"]
+        parameter sala = [1, 2]
+        $ persistent.texto_maior = maior
+        run Function(renpy.call, "rw_teste_rede", modo, sala)
+        pause until screen "rede_tela"
+        $ rw_rede_cumpre(sala)
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause 0.8
+        python hide:
+            erros = rw_rede_confere_faixa()
+            assert not erros, erros
+
+    testcase faixa_da_camada_inteira:
+        parameter maior = [False, True]
+        parameter camada = ["troca", "rosto"]
+        $ persistent.texto_maior = maior
+        run Function(renpy.call, "rw_teste_rede", "passo", 1 if camada == "rosto" else 2)
+        pause until screen "rede_tela"
+        if eval camada == "rosto":
+            $ rede.update(limpa=True, celular=True, rosto="aparelho", seg="chave", vistos=list(REDE_DEGRAUS), testadas=list(REDE_DEGRAUS))
+        $ rede["cartao"] = ["ficha", camada]
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause 0.8
+        python hide:
+            erros = rw_rede_confere_faixa()
+            assert not erros, erros
+
+    # Duas contas com o mesmo número, uma do lado da outra: o rótulo tem de ser da que está perto da seta.
+    testcase rotulo_e_de_quem_esta_perto:
+        parameter maior = [False, True]
+        $ persistent.texto_maior = maior
+        $ rw_rede_prova_dono()
+
     testcase rotulos_nao_se_cobrem:
         parameter maior = [False, True]
         parameter modo = ["tempo", "passo"]
@@ -510,6 +803,9 @@ testsuite rede_centro:
 testsuite rede:
     before testcase:
         python hide:
+            import renpy.test.testsettings as ts
+            # Com a máquina cheia, voltar ao menu principal passa dos cinco segundos de costume.
+            ts._test.timeout = 30
             renpy._rw_rede_prefs = (persistent.vida_movimento, persistent.texto_maior, persistent.rede_devagar, _preferences.transitions)
             persistent.vida_movimento, persistent.texto_maior, persistent.rede_devagar = True, False, False
             RedeArena.vigia_foco = False
@@ -555,8 +851,11 @@ testsuite rede:
                 rede_comeca("passo")
                 rw_rede_passo_ate(lambda s: s["sala"] == 2 and not s["cartao"])
                 for k in ordem:
-                    assert rede_falta(k) is None and rede_acende(k), (ordem, k)
+                    assert rede_falta(k) is None, (ordem, k)
+                    rw_rede_liga(k)
                 rede_passo_minuto()
+                assert rede["trans"] and not rede["cartao"], ordem
+                rede_responde(("fechar",))
                 assert rede["cartao"] == ["sala", 2], ordem
             rede_fecha_cartao()
             assert rede["sala"] == 3 and rede_falta("alerta") == "registro"
@@ -564,7 +863,8 @@ testsuite rede:
             rede_confere_conta(1)
             assert rede["bloq"] == []
             assert not rede_acende("backup")
-            assert rede_acende("registro") and rede_acende("alerta")
+            rw_rede_liga("registro")
+            rw_rede_liga("alerta")
 
     testcase marli_nao_e_bloqueada_e_backup_vem_no_fim:
         python hide:
@@ -577,7 +877,11 @@ testsuite rede:
             assert rede["apagou"] and not rede_acende("backup")
             rede_confere_conta(7)
             antes = rede["saiu"]
-            assert rede_acende("backup") and rede["fim"] and rede["saiu"] == antes
+            assert rede_acende("backup") and rede["cartao"] == ["ficha", "backup"] and not rede["trans"]
+            rede_responde(("cartao",))
+            assert rede["trans"] and not rede["fim"]
+            rede_responde(("fechar",))
+            assert rede["fim"] and rede["fase"] == "fim" and rede["saiu"] == antes
 
     testcase voltar_um_passo_desfaz_inteiro:
         python hide:
@@ -767,13 +1071,18 @@ testsuite rede:
         click id "rede_aviso_ok"
         python hide:
             for _i in range(40):
-                if rede["cartao"]:
+                if rede["cartao"] == ["ficha", "rosto"]:
                     break
                 rede_responde(rw_rede_passo())
         $ renpy.restart_interaction()
         pause 0.8
         assert eval rede_faixa() == ["ficha", "rosto"]
         click id "rede_cartao_ok"
+        # Antes de a sala fechar, a fala da professora fica no balão até Continuar.
+        pause until eval rede["trans"] and rede_faixa() is None
+        pause 0.8
+        assert eval "não vai foto nenhuma" in renpy.get_widget("rede_tela", "rede_fala")._tts_all(raw=False)
+        click id "rede_fechar"
         pause until eval rede_faixa() == ["sala", 1]
         pause 0.8
         click id "rede_cartao_ok"
@@ -792,9 +1101,8 @@ testsuite rede:
         pause until screen "rede_tela"
         # Sem registro não há o que conferir.
         assert eval renpy.get_widget("rede_tela", "rede_conta_1") is None
-        $ rede_acende("registro")
-        $ rede_acende("alerta")
-        $ rede["nova"] = None
+        $ rw_rede_liga("registro")
+        $ rw_rede_liga("alerta")
         $ renpy.show_screen("rw_rede_marco")
         $ renpy.restart_interaction()
         pause until eval renpy.get_widget("rede_tela", "rede_conta_1") is not None timeout 10
@@ -805,30 +1113,16 @@ testsuite rede:
         assert eval renpy.get_widget("rede_tela", "rede_conta_3") is None
 
     testcase passo_a_passo_so_no_teclado:
+        # Setas e Enter do começo ao fim, sem mouse e sem foco forçado.
         run Function(renpy.call, "rw_teste_rede", "passo", 1)
         pause until screen "rede_tela"
-        # O foco começa na peça do próximo passo; Enter aciona.
-        keysym "K_DOWN"
-        pause 0.2
-        python hide:
-            rw_rede_foco("rede_grupo")
-        keysym "K_RETURN"
-        pause until eval rede["ondas"] == 1
-        python hide:
-            rw_rede_foco("rede_ligar_email")
-        keysym "K_RETURN"
-        pause until eval rede["seg"] == "email"
-        pause 0.8
-        # Na faixa, o foco já nasce em Continuar.
-        assert eval renpy.display.focus.get_focused() is rw_rede_botao("rede_cartao_ok")
-        keysym "K_RETURN"
-        pause until eval rede_faixa() is None
-        # As setas passam de uma peça da arena para outra.
-        python hide:
-            rw_rede_foco("rede_ligar_email")
-        keysym "K_RIGHT"
-        pause 0.2
-        assert eval renpy.display.focus.get_focused() is renpy.get_widget("rede_tela", "rede_ligar_sms")
+        $ renpy._rw_teclado = {"nome": None, "vezes": 0, "usadas": set(), "erro": None, "setas": 0, "enter": 0}
+        $ renpy.show_screen("rw_rede_teclado")
+        $ renpy.restart_interaction()
+        pause until eval rede["fase"] == "fim" or renpy._rw_teclado["erro"] timeout 100
+        $ renpy.hide_screen("rw_rede_teclado")
+        assert eval renpy._rw_teclado["erro"] is None
+        assert eval rede["sala"] == 3 and rede["backup"] and renpy._rw_teclado["setas"] > 10 and renpy._rw_teclado["enter"] > 25
 
     testcase explicacao_inteira_fica_na_lista:
         parameter modo = ["tempo", "passo"]
@@ -853,7 +1147,7 @@ testsuite rede:
             lido = lista._tts_all(raw=False)
             assert not rw_rede_sem_texto("papeis", lido), lido
             assert renpy.display.focus.get_focused() is lista
-            assert __(rede_agora()) in lido.replace("\u2011", "-"), lido
+            assert __("Feche a lista e toque em Continuar.") in lido, lido
         # A lista abre com o foco, então o leitor já a lê; as setas levam a Fechar e trazem de volta.
         keysym "K_RIGHT"
         pause 0.2
@@ -913,6 +1207,158 @@ testsuite rede:
         click id "rede_menu"
         click id "rede_trocar"
         pause until eval rede["modo"] == "passo"
+
+    testcase menu_em_movimento_para_e_volta:
+        run Function(renpy.call, "rw_teste_rede", "tempo", 1)
+        pause until screen "rede_tela"
+        $ RedeMundo.pega().prox = 999
+        pause 0.2
+        assert eval not RedeMundo.pausa
+        click id "rede_menu"
+        pause 0.3
+        assert eval RedeMundo.pausa and renpy.get_widget("rede_tela", "rede_sair") is not None
+        # A barra diz como sair dali.
+        assert eval __("Feche o menu para voltar ao jogo.") in rw_rede_barra()
+        $ renpy._rw_rede_t = RedeMundo.pega().t
+        pause 0.3
+        assert eval RedeMundo.pega().t == renpy._rw_rede_t
+        click id "rede_menu_fecha"
+        pause 0.3
+        assert eval not RedeMundo.pausa and RedeMundo.pega().t > renpy._rw_rede_t
+
+    testcase perder_a_janela_solta_tecla_e_dedo:
+        parameter preso = ["tecla", "dedo"]
+        run Function(renpy.call, "rw_teste_rede", "tempo", 1)
+        pause until screen "rede_tela"
+        $ RedeMundo.pega().prox = 999
+        python hide:
+            import pygame
+            renpy._rw_foco = pygame.key.get_focused
+            pygame.key.get_focused = lambda: True
+            RedeArena.vigia_foco = True
+        pause 0.2
+        if eval preso == "tecla":
+            $ RedeTeclas.baixo.add("d")
+        else:
+            $ RedeTeclas.alvo = (1300, 400)
+        pause 0.2
+        python hide:
+            import pygame
+            pygame.key.get_focused = lambda: False
+        pause until eval RedeMundo.pausa timeout 5
+        assert eval not RedeTeclas.baixo and RedeTeclas.alvo is None
+        python hide:
+            import pygame
+            pygame.key.get_focused = renpy._rw_foco
+            RedeArena.vigia_foco = False
+        # Quem volta clica em Continuar uma vez só: o dedo foi solto fora da janela e não conta mais.
+        click id "rede_pausar"
+        pause 0.2
+        $ renpy._rw_rede_x = RedeMundo.pega().v.x
+        pause 0.3
+        assert eval not RedeMundo.pausa and RedeMundo.pega().v.x == renpy._rw_rede_x
+
+    testcase lista_abre_com_a_faixa:
+        parameter modo = ["tempo", "passo"]
+        run Function(renpy.call, "rw_teste_rede", modo, 2)
+        pause until screen "rede_tela"
+        $ rede_acende("troca")
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause until eval renpy.get_widget("rede_tela", "rede_ler") is not None timeout 10
+        pause 0.2
+        keysym "K_l"
+        pause 0.3
+        assert id "rede_painel"
+        assert eval __("Feche a lista para voltar ao jogo.") in rw_rede_barra()
+        keysym "K_l"
+        pause 0.3
+        assert eval renpy.get_widget("rede_tela", "rede_painel") is None and rede_faixa() == ["ficha", "troca"]
+
+    testcase save_no_fechamento_chega_ao_fim:
+        run Function(renpy.call, "rw_teste_rede", "tempo", 3)
+        pause until screen "rede_tela"
+        python hide:
+            for k in ("registro", "alerta"):
+                rw_rede_liga(k)
+            for i in (1, 5, 7):
+                rede_confere_conta(i)
+            rw_rede_liga("backup")
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause until eval rede["fim"] timeout 15
+        pause 0.3
+        assert eval rede["fase"] == "jogo"
+        run FileSave("rw_rede3", confirm=False)
+        pause until eval rede["fase"] == "fim" timeout 10
+        run FileLoad("rw_rede3", confirm=False)
+        pause until eval rede is not None and rede["fim"] and rede["fase"] == "jogo" timeout 15
+        # Nenhum botão tira da pausa ali: a saída termina de fechar sozinha.
+        pause until eval rede["fase"] == "fim" timeout 10
+        pause 0.3
+        click id "rede_terminar"
+        advance until "Fim do teste da rede."
+
+    testcase jogar_de_novo_comeca_sem_tecla_presa:
+        run Function(renpy.call, "rw_teste_rede", "tempo", 3)
+        pause until screen "rede_tela"
+        # A tecla e o dedo são soltos na tela do fim, que não ouve a arena.
+        $ RedeTeclas.baixo.add("d")
+        $ RedeTeclas.alvo = (1300, 400)
+        $ rede.update(fim=True, fase="fim")
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause until eval renpy.get_widget("rede_tela", "rede_terminar") is not None timeout 10
+        click "Jogar de novo"
+        pause until eval rede["fase"] == "jogo" and rede["sala"] == 1 timeout 10
+        pause 0.2
+        assert eval not RedeTeclas.baixo and RedeTeclas.alvo is None
+        $ renpy._rw_rede_x = RedeMundo.pega().v.x
+        pause 0.3
+        assert eval RedeMundo.pega().v.x == renpy._rw_rede_x
+        # O primeiro clique já vale.
+        click id "rede_menu"
+        pause 0.3
+        assert id "rede_sair"
+
+    testcase aluna_espera_na_retomada:
+        parameter modo = ["tempo", "passo"]
+        parameter volta = ["continuar", "trocar"]
+        $ rw_rede_prova_aluna(modo, volta)
+
+    testcase camada_trocada_tira_o_resultado_da_arena:
+        $ rw_rede_prova_troca()
+        run Function(renpy.call, "rw_teste_rede", "passo", 1)
+        pause until screen "rede_tela"
+        $ rw_rede_passo_ate(lambda s: s["seg"] == "email" and not s["cartao"])
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause 0.4
+        assert eval renpy.get_widget("rede_tela", "rede_ver") is None
+        keysym "K_l"
+        pause 0.3
+        assert eval "Rodada passada, só com a senha" in renpy.get_widget("rede_tela", "rede_painel_rola")._tts_all(raw=False)
+
+    testcase toda_camada_nova_se_explica_antes_de_a_sala_fechar:
+        parameter modo = ["tempo", "passo"]
+        $ rw_rede_prova_leitura(modo)
+
+    testcase frases_curtas_dizem_o_que_importa:
+        python hide:
+            rede_comeca("passo")
+            rede["sala"] = 2
+            assert rede_objetivo() == "Gente de fora usa quatro contas. Ligue uma camada."
+            for k, pedaco in (("troca", "Aqui, as sessões abertas continuam"), ("rosto", "a foto para o portal")):
+                c = REDE_CAMADAS[k]
+                assert pedaco in c["lc"] and pedaco in c["l"], k
+            assert "desbloqueia a chave" in REDE_CAMADAS["rosto"]["fc"]
+
+    testcase parado_tambem_no_tempo_real:
+        $ persistent.vida_movimento = False
+        $ rw_rede_prova_parado()
+
+    testcase saida_guarda_poucos_tamanhos:
+        $ rw_rede_prova_cache()
 
     testcase camada_nova_no_save_e_na_volta:
         run Function(renpy.call, "rw_teste_rede", "passo", 2)

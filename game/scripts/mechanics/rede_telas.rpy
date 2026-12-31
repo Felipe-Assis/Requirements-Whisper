@@ -20,7 +20,8 @@ init 5 python:
     def rede_mede(texto, tam, larg=None, bold=False):
         """Largura do texto em uma linha; com larg, a altura dele quebrado nela."""
         t = Text(texto, size=tam, bold=bold, font=gui.interface_text_font, substitute=False, layout="tex" if larg else "nobreak")
-        return t.size(width=larg)[1] if larg else t.size()[0]
+        # Inteiro: para o Ren'Py, largura com vírgula é fração da tela, e o texto não quebra.
+        return int(_rede_math.ceil(t.size(width=larg)[1] if larg else t.size()[0]))
 
     @renpy.pure
     def rede_cabe(texto, tam, larg, alt=None, bold=False):
@@ -177,7 +178,7 @@ screen rede_tela():
         $ faixa = rede_faixa()
         $ fechar = [SetScreenVariable("aberto", None)] + ([Function(rede_pausa, False)] if retoma else [])
         add REDE_ARENA pos (0, REDE_BARRA) id "rede_arena"
-        if not tempo and not faixa and not aberto:
+        if not tempo and not faixa and not aberto and not s["trans"]:
             use rede_toques_tela
         use rede_topo(tempo, faixa, aberto, fechar)
         frame:
@@ -188,17 +189,20 @@ screen rede_tela():
             padding (0, 0)
             if faixa:
                 use rede_cartao(faixa, aberto)
+            elif s["trans"] and not tempo:
+                use rede_voz(1284)
+                use rede_fechando(aberto)
             elif aviso and not tempo:
                 use rede_reler(aviso, aberto)
             else:
-                $ res = None if tempo else s["res"]
+                $ res = None if tempo or s["res"] and s["res"].get("passada") else s["res"]
                 use rede_voz(1284 if res else 1904)
                 if res:
                     use rede_resumo(res, aberto)
         if aberto:
             key "game_menu" action fechar
             use rede_aberto(aberto, tempo, faixa, fechar)
-        if not faixa or aberto == "lista":
+        if aberto != "menu":
             key "K_l" action (fechar if aberto == "lista" else rede_abre("lista", aberto, retoma))
         # Por último: recebe teclado e mouse antes dos botões.
         if tempo and not aberto:
@@ -257,7 +261,7 @@ screen rede_topo(tempo, faixa, aberto, fechar):
                 sensitive livre and aberto != "lista"
                 action (fechar if aberto else rede_abre("menu"))
         $ larg = 1920 - px - 34 - rede_largura_botoes(tempo, bot) - 24
-        $ frase = __(rede_objetivo())
+        $ frase = __(rede_objetivo(aberto))
         text frase:
             style "rede_texto"
             id "rede_objetivo"
@@ -293,7 +297,9 @@ screen rede_lista():
                     $ linha += " {b}{color=#ffe2a0}" + __("{a} de 3").format(a=conta).replace(" ", "\u00a0") + "{/color}{/b}"
                 text linha style "rede_texto" size rede_t(24)
         null height 2
-        text __(rede_agora()).replace("e-mail", "e\u2011mail") style "rede_texto" bold True size rede_t(24) id "rede_agora"
+        # Com uma faixa esperando, o próximo passo está nela, e a lista está por cima.
+        $ agora = _("Feche a lista e toque em Continuar.") if rede_faixa() or rede["trans"] and rede["modo"] == "passo" else rede_agora()
+        text __(agora).replace("e-mail", "e\u2011mail") style "rede_texto" bold True size rede_t(24) id "rede_agora"
 
 
 screen rede_ficha_painel():
@@ -358,12 +364,38 @@ screen rede_resumo(res, aberto):
                 action rede_abre("lista")
 
 
+screen rede_fechando(aberto):
+    # Passo a passo: a sala já foi cumprida, mas só fecha depois de lida a última fala.
+    $ maior = texto_maior_ativo()
+    $ res = rede["res"]
+    # Só na sala 2 o que fecha é um resultado: o minuto em que cada conta levou uma ficha.
+    $ titulo = res["titulo"] if rede["sala"] == 2 and res and not res.get("passada") else __("Tudo feito nesta sala")
+    default pronto = False
+    timer .5 action SetLocalVariable("pronto", True)
+    frame:
+        pos (1300, 10)
+        xysize (604, 126)
+        background Solid("#12404d")
+        padding (20, 8)
+        vbox:
+            yalign .5
+            spacing 8
+            text titulo style "rede_forte" size rede_cabe(titulo, 33 if maior else 27, 560, bold=True) id "rede_res_titulo" layout "nobreak"
+            textbutton _("Continuar"):
+                style "rede_barra_bt"
+                text_size (29 if maior else 24)
+                id "rede_fechar"
+                default_focus True
+                sensitive not aberto
+                action (Return(("fechar",)) if pronto else NullAction())
+
+
 screen rede_faixa_camada(k, larg):
     # Duas linhas: o que faz e o que não faz. O texto inteiro fica na lista.
     $ c = REDE_CAMADAS[k]
     $ maior = texto_maior_ativo()
     $ nomes = [__("O que faz."), __("O que não faz.")]
-    $ frases = [rede_frase(c["f"]), rede_frase(c["l"])]
+    $ frases = [__(c["fc"]) if "fc" in c else rede_frase(c["f"]), __(c["lc"]) if "lc" in c else rede_frase(c["l"])]
     $ col = 322 if maior else 262
     $ tam = min(rede_cabe(f, 34 if maior else 27, larg - col) for f in frases)
     add rede_icone(k) pos (30, 27) xysize (92, 92)
@@ -382,7 +414,7 @@ screen rede_cartao(faixa, aberto):
     # O jogo fica parado enquanto a faixa explica.
     $ tipo, qual = faixa
     $ maior = texto_maior_ativo()
-    $ acao = Return(("visto",) if faixa is not rede["cartao"] else ("cartao",))
+    $ acao = Return(("cartao",))
     # Não fecha com o clique que já vinha: espera um instante.
     default pronto = False
     timer .5 action SetLocalVariable("pronto", True)
@@ -415,18 +447,24 @@ screen rede_cartao(faixa, aberto):
         else:
             $ linhas = REDE_FIM_SALA[qual]
             $ botao = __("Ir para a sala {n}: {sala}").format(n=qual + 1, sala=__(REDE_SALA[qual + 1]))
-            $ larg = 1800 - rede_mede(botao, 31 if maior else 26, bold=True)
+            if maior:
+                # Em duas linhas o botão estreita, e sobra largura para o texto.
+                $ botao = botao.replace(": ", ":\n")
+            # Do texto: margem de 30, o botão com 48 de respiro, 24 até a borda e 40 entre os dois.
+            $ larg = 1920 - 30 - 40 - 24 - 48 - rede_mede(botao, 31 if maior else 26, bold=True)
             vbox:
                 pos (30, 75)
                 yanchor .5
                 xsize larg
                 spacing 4
                 $ junto = "\n".join(__(l) for l in linhas)
-                text junto style "rede_papel" size rede_cabe(junto, 34 if maior else 27, larg, 132)
+                text junto style "rede_papel" size rede_cabe(junto, 34 if maior else 27, larg, 126) id "rede_fecha_texto"
             textbutton botao:
                 style "rede_vinho"
                 text_size (31 if maior else 26)
-                align (.988, .55)
+                xpos 1896
+                xanchor 1.0
+                yalign .55
                 id "rede_cartao_ok"
                 default_focus True
                 sensitive not aberto
@@ -576,7 +614,11 @@ screen rede_resultado():
     $ tam = rede_t(23)
     vbox:
         spacing 7
-        text _("O que aconteceu") style "rede_mono" size rede_t(20)
+        if res.get("passada"):
+            $ rodada = __("Rodada passada") + (", " + res["com"] if res.get("com") else "")
+            text rodada style "rede_mono" size rede_t(20) id "rede_rodada"
+        else:
+            text _("O que aconteceu") style "rede_mono" size rede_t(20)
         text res["titulo"] style "rede_forte" size rede_t(26)
         for cor, forte, texto in res["linhas"]:
             text ("{b}{color=" + {"traca": "#ffb3a3", "luz": "#ffe2a0", "gente": "#7fd8bf"}[cor] + "}" + forte + "{/color}{/b} " + texto) style "rede_texto" size tam
