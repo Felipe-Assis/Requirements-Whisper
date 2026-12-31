@@ -102,7 +102,7 @@ label scene_10_criacao_casos_uso:
             $ pista_usar("saude_p_cpf")
             show developer_requirements mesa serious
             if sa_balcao_ponto:
-                developer_requirements "O Seu Ivo! Pra recepção ele existe, tá lá no papel. Pro sistema, não. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
+                developer_requirements "Pra recepção, o paciente tá no papel. Pro sistema, ele nem existe. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
             else:
                 developer_requirements "Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
             developer_requirements "Vamos escrever agora: fluxo alternativo do UC1, paciente sem documento. Faz um cadastro provisório com nome, data de nascimento e nome da mãe. O CPF fica pendente, e o sistema lembra na próxima visita."

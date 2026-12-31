@@ -1,8 +1,9 @@
 # Cadastro do sistema antigo do ambulatório, o mesmo que C07 abre no notebook (app_sa_velho).
 # Usado na ligação da semana 1 (H15) e na tarde no balcão da semana 2 (J02).
+# A ordem dos campos é a das duas primeiras linhas de APP_SA_LINHAS (documento, lá, é o CPF).
 define SA_BALCAO_CAMPOS = (
-    (("nome", _("Nome")), ("cpf", _("CPF"))),
-    (("nascimento", _("Data de nascimento")), ("mae", _("Nome da mãe"))),
+    (("nome", _("Nome")), ("mae", _("Nome da mãe"))),
+    (("nascimento", _("Data de nascimento")), ("cpf", _("CPF"))),
 )
 
 # J02: o que a pessoa copiou, por onde saiu, o que apontou depois e o que o Salvar disse que falta.

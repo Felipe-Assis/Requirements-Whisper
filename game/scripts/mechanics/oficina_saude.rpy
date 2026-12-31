@@ -32,7 +32,7 @@ label sa_oficina_cadastro:
     else:
         developer_requirements "Ainda falta confirmar com a clínica se o CPF pode ficar em branco. Anota a dúvida. A gente não vai inventar regra só pro teste ficar verde."
     if sa_balcao_ponto == "cpf":
-        developer_requirements "E isso saiu da sua tarde no balcão. Aqui você confere se a ficha do Seu Ivo entrava."
+        developer_requirements "E isso saiu da sua tarde no balcão. Aqui você confere se uma ficha sem CPF entra."
     elif sa_balcao_ponto == "aviso":
         developer_requirements "O que você trouxe do balcão foi outro: guardar o que já tava digitado. Esse é o rascunho. Aqui a gente confere o que acontece depois do Salvar."
     elif sa_balcao_ponto == "papel":
