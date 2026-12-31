@@ -290,8 +290,8 @@ label st_16_codificacao:
     show st_qualidade sentada at st_lugar("sentada")
     with dissolve
     $ advance_minutes(50)
-    scene bg startup_coworking_mesa_tarde
-    show st_qualidade sentada at st_lugar("sentada")
+    show bg startup_coworking_mesa_tarde
+    hide cenario_meio
     with dissolve
 
     "{i}As luminárias acendem sobre a mesa longa. Lorena testa em silêncio e anota cada passo no tablet.{/i}"

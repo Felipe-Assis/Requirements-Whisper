@@ -206,5 +206,6 @@ init -1 python:
     }
     FINAIS_FOTOS_FAVOR = {"j1_seco": "jardim_joice", "j1_chuva": "jardim_joice", "j2_orla": "foto_joice",
         "j2_cafe": "foto_joice", "j2_cafe_noite": "foto_joice", "j3": "concurso_joice",
+        "j2_cafe_seco": "foto_joice", "j2_cafe_seco_noite": "foto_joice",
         "copa_aterro_revisao": "copa_aterro", "copa_aterro_revisao_noite": "copa_aterro",
         "favor_conta_sopa_joice": "conta_sopa", "favor_conta_sopa_joice_noite": "conta_sopa"}

@@ -380,4 +380,5 @@ init 5 python:
     # Quando o passeio da foto foi combinado no café, as versões são as do café.
     FAVORES_ASSET_COMPOSTOS_CAFE = {
         "foto_joice_versoes": ("artefatos", ["foto_joice_cafe_cadeira_riso", "foto_joice_cafe_reflexo_tranquila"]),
+        "foto_joice_versoes_seco": ("artefatos", ["foto_joice_cafe_cadeira_riso_seco", "foto_joice_cafe_reflexo_tranquila_seco"]),
     }

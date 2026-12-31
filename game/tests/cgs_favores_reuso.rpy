@@ -37,7 +37,7 @@ testsuite cgs_favores_reuso:
         $ favor_escolher("foto_joice", "local", rw_reuso_local)
         $ rw_pv_label = "favor_historia_foto_joice"
         $ rw_pv_poi = "joice_cafe" if rw_reuso_local == "cafe" else "favor_orla"
-        $ rw_reuso_cg = "j2_" + rw_reuso_local + ("_noite" if rw_reuso_hora == 19 else "")
+        $ rw_reuso_cg = ("j2_cafe_seco" if rw_reuso_local == "cafe" else "j2_orla") + ("_noite" if rw_reuso_hora == 19 else "")
         run Jump("rw_pv_chamar")
         advance until screen "choice"
         click "Aceitar este favor"

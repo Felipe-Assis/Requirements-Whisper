@@ -21,7 +21,7 @@ image bg sala_servidores_neide = "images/planos/servidores_neide_fundo.webp"
 image bg central_atendimento_baia = "images/planos/central_baia_fundo.webp"
 image bg central_atendimento_baia_poente = "images/planos/central_baia_poente_fundo.webp"
 image bg copa_torre_maquina = "images/planos/copa_maquina_fundo.webp"
-image bg sala_arquivo_mesa = "images/planos/arquivo_mesa_fundo.webp"
+image bg sala_arquivo_mesa = arquivo_luz("images/planos/arquivo_mesa_fundo_dia.png", "images/planos/arquivo_mesa_fundo.webp", "images/planos/arquivo_mesa_fundo_noite.png")
 image bg refeitorio_torre_mesa = "images/planos/refeitorio_mesa_fundo.webp"
 # A mesa do meio é a mesma arte espelhada: a janela passa para o outro lado.
 image bg refeitorio_torre_mesa_meio = "images/planos/refeitorio_mesa_meio_fundo.webp"
