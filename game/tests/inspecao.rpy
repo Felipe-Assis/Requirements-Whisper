@@ -307,6 +307,6 @@ testsuite inspecao:
         advance until "Vamos direto ao ponto"
         pause 0.5
         screenshot rw_insp.cap("saude_18_dupla")
-        advance until "layout da tela de cadastro"
+        advance until "No papel eram quatro linhas"
         pause 0.5
         screenshot rw_insp.cap("saude_18_artefato")

@@ -109,7 +109,7 @@ label scene_20_deploy_final:
     hide developer_quality
     hide developer_test
 
-    "{i}No café, vocês lembram como resolveram alguns bugs, como aprenderam a se falar melhor e quais erros acabaram virando meme.{/i}" id scene_20_deploy_final_efa32944
+    "{i}No café, alguém lembra dos gráficos 3D animados. “Quem foi que pediu mesmo?” Um olha para o outro por cima da xícara. Até hoje ninguém confessou.{/i}" id scene_20_deploy_final_efa32944
 
     # Decisão de deploy
     $ telas_etapa = "decisao"
