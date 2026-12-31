@@ -6,18 +6,34 @@ init 999 python in rw_ld:
     import types
     import store
     renpy = store.renpy
-    estado = types.SimpleNamespace(ativo=False, prefere=(), passos=0, para=None, ouvido=[], parar=0, fotos=set())
+    estado = types.SimpleNamespace(ativo=False, prefere=(), passos=0, para=None, ouvido=[], parar=0, fotos=set(), fundos=[])
 
     def ligar(prefere=(), para=None, parar=0):
         """para: trecho de fala em que o piloto larga o controle. parar: quantas vezes ele aperta "Parar por agora"."""
         estado.ativo, estado.prefere, estado.passos, estado.para, estado.ouvido = True, tuple(prefere), 0, para, []
-        estado.parar, estado.fotos = parar, set()
+        estado.parar, estado.fotos, estado.fundos = parar, set(), []
 
     def desligar():
         estado.ativo = False
 
     def igual(antes, agora):
         assert antes == agora, (antes, agora)
+        return True
+
+    mostrar_local = store.im_mostrar_local
+
+    def anota_fundo(*a, **k):
+        mostrar_local(*a, **k)
+        estado.fundos.append(renpy.get_attributes("bg")[0])
+
+    def espiar(sim):
+        """Anota também o primeiro fundo de cada chegada, que a cena troca antes de a pessoa tocar."""
+        store.im_mostrar_local = anota_fundo if sim else mostrar_local
+
+    def so_luz(sufixo):
+        """Toda imagem da ladeira desde ligar() tem esta luz."""
+        ruas = {f for f in estado.fundos if "ladeira" in f}
+        assert ruas and all(f.endswith(sufixo) for f in ruas), ruas
         return True
 
     def ouviu(trecho):
@@ -32,6 +48,9 @@ init 999 python in rw_ld:
             raise AssertionError("A visita não termina. Últimas falas: %r" % estado.ouvido[-4:])
         if renpy.showing("yasmin") or renpy.showing("samuel"):
             estado.fotos.add(store.foto_bloqueio())
+        fundo = renpy.get_attributes("bg")
+        if fundo:
+            estado.fundos.append(fundo[0])
         if renpy.get_screen("say"):
             fala = renpy.get_widget("say", "what")
             fala = fala.get_all_text() if fala else ""
@@ -61,6 +80,12 @@ init 999 python in rw_ld:
                 renpy.end_interaction(True)
         elif renpy.get_screen("say"):
             renpy.end_interaction(True)
+
+    def passeio_de_noite():
+        """Só as cenas da noite, sem as da tarde."""
+        noite, tarde = ([c for c in store.LADEIRA_COISAS[p] if ouviu(c)] for p in ("noite", "dourada"))
+        assert len(noite) == 2 and not tarde, (noite, tarde)
+        return True
 
     store.config.periodic_callbacks.append(passo)
 
@@ -114,9 +139,20 @@ label rw_ld_porta:
     return
 
 label rw_ld_passeio:
+    $ rw_ld_fim = False
     call im_executar(im_semana_atual, ("acao", "favor_ladeira_largo", "visita_publica", "favor_ladeira_largo"))
+    $ rw_ld.desligar()
     $ rw_ld_fim = True
     "Fim do passeio de teste."
+    return
+
+label rw_ld_descida:
+    "Antes da porta."
+    call im_visitar(6, "favor_ladeira_largo")
+    menu:
+        "Entrou pela porta."
+        "Ficar":
+            pass
     return
 
 label rw_ld_letreiro:
@@ -137,7 +173,7 @@ label rw_ld_ate_o_largo:
     return
 
 label rw_ld_laje:
-    $ favores_ctx = {"favor": "robo", "etapa": "retorno", "disp": {}}
+    $ ladeira_missao = True
     call favor_robo_laje
     $ rw_ld_fim = True
     "Fim da laje de teste."
@@ -174,6 +210,7 @@ testsuite evo_ladeira:
         $ HUD_TEMPO = 1.0
         $ hud_avisos_limpar()
         $ rw_ld.desligar()
+        $ rw_ld.espiar(False)
         run Hide("favor_aceito_aviso")
         run Hide("favor_concluido_aviso")
         python hide:
@@ -268,10 +305,83 @@ testsuite evo_ladeira:
         $ rw_ld.ligar(("Eu espero",), parar=1)
         pause until eval rw_ld_fim and not rw_ld.estado.parar timeout 60
         assert eval not _fetapa("robo", "retorno") and game_hour * 60 + game_minute > LADEIRA_CHEGADA_ATE
-        assert eval ladeira_luz() == "_dourada" and rw_ld.opcao("robo:retorno", 8)["motivo"] is None
+        # Fora da missão a rua é de noite: outra luz, outras observações e ninguém com a pipa.
+        assert eval ladeira_luz() == "_noite" and rw_ld.opcao("robo:retorno", 8)["motivo"] is None
+        $ rw_ld.espiar(True)
+        $ rw_ld_fim = False
+        run Call("rw_ld_passeio")
+        $ rw_ld.ligar()
+        pause until eval rw_ld_fim timeout 60
+        assert eval rw_ld.so_luz("_noite") and rw_ld.passeio_de_noite()
+        # A volta é de graça e dourada desde o primeiro fundo.
+        $ rw_ld_antes = (im_minutos, energia_semana, game_hour, game_minute)
         run Call("rw_ld_etapa", 8, "retorno", "favor_ladeira_largo")
         $ rw_ld.ligar(("Eu espero",))
         pause until eval favor_estado("robo")["concluido"] and rw_ld_fim timeout 60
+        assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
+        assert eval rw_ld.so_luz("_dourada") and ladeira_luz() == "_noite"
+
+    # Quem parou na sala e deixou passar das 19h termina a sala de graça, mas não ganha uma primeira chegada ao largo.
+    testcase parou_na_sala_na_ultima_semana:
+        parameter passeia = [True, False]
+        $ chosen_job = "startup"
+        $ im_iniciar(8)
+        $ im_local = "favor_pontes_sala"
+        $ im_minutos = 240
+        $ set_time(18, 30)
+        run Call("rw_ld_etapa", 8, "preparar", "favor_pontes_sala")
+        $ rw_ld.ligar(parar=1)
+        pause until eval rw_ld_fim timeout 60
+        assert eval robo_estado["tira"] == "sala" and (game_hour, game_minute) == (19, 0)
+        if eval passeia:
+            $ rw_ld.espiar(True)
+            $ rw_ld_fim = False
+            run Call("rw_ld_passeio")
+            $ rw_ld.ligar()
+            pause until eval rw_ld_fim timeout 60
+            assert eval (game_hour, game_minute) == (19, 15) and rw_ld.so_luz("_noite") and rw_ld.passeio_de_noite()
+        $ rw_ld_antes = (im_minutos, energia_semana, game_hour, game_minute)
+        assert eval rw_ld.opcao("robo:preparar", 8)["motivo"] is None
+        run Call("rw_ld_etapa", 8, "preparar", "favor_pontes_sala")
+        $ rw_ld.ligar()
+        pause until eval _fetapa("robo", "preparar") and rw_ld_fim timeout 60
+        assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
+        assert eval rw_ld.ouviu("Hoje já escureceu pra subir") == passeia and rw_ld.ouviu("Hoje eu levo o giz") != passeia
+        assert eval ("até as 19h" in (rw_ld.opcao("robo:retorno", 8)["motivo"] or "")) == passeia
+
+    # Salvar, carregar, voltar e seguir no meio da descida da pipa, para quem entra pela porta.
+    testcase descida_pela_porta:
+        parameter jeito = ["toque", "pular"]
+        $ renpy._rw_ld_pula = _preferences.skip_unseen
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ LUGAR_TITULO_TEMPO = 1.5
+        $ chosen_job = "saude"
+        $ im_iniciar(6)
+        $ im_local = "favor_pontes_entrada"
+        $ set_time(14, 0)
+        run Call("rw_ld_descida")
+        pause until "Antes da porta."
+        advance until screen "ladeira_camera" timeout 10
+        run FileSave("evo_ladeira", confirm=False)
+        pause until screen "choice" timeout 15
+        assert eval ladeira_chegou and lugar_titulos.vistos == ("ladeira",)
+        run FileLoad("evo_ladeira", confirm=False)
+        pause until screen "ladeira_camera" timeout 10
+        assert eval ladeira_chegou and renpy.showing("bg favor_ladeira_largo") and lugar_titulos.vistos == ()
+        run Rollback() until "Antes da porta." timeout 10
+        assert eval not ladeira_chegou and not renpy.get_screen("ladeira_camera")
+        advance until screen "ladeira_camera" timeout 10
+        if eval jeito == "pular":
+            $ _preferences.skip_unseen = True
+            run Skip()
+        else:
+            keysym "K_RETURN" until eval not renpy.get_screen("ladeira_camera") timeout 10
+        pause until screen "choice" timeout 10
+        assert eval not renpy.get_screen("ladeira_camera") and not renpy.get_screen("lugar_titulo") and not cam_ativo
+        assert eval ladeira_chegou and lugar_titulos.vistos == ("ladeira",) and renpy.showing("bg favor_ladeira_largo")
+        $ _preferences.skip_unseen = renpy._rw_ld_pula
+        $ renpy.unlink_save("evo_ladeira")
 
     # Quem entra pela porta vê a chegada uma vez só, e ela é a do largo.
     testcase porta_passeio_missao:
@@ -315,9 +425,11 @@ testsuite evo_ladeira:
         assert eval ladeira_luz() == "_dourada" and favor_sala_bg("favor_ladeira_largo", 5) == "favor_ladeira_largo_dourada"
         $ set_time(19, 20)
         assert eval ladeira_luz() == "_noite"
-        $ favores_ctx = {"favor": "robo", "etapa": "retorno", "disp": {}}
+        $ ladeira_missao = True
         assert eval ladeira_luz() == "_dourada"
-        $ favores_ctx = None
+        $ ladeira_missao = False
+        $ set_time(19, 0)
+        assert eval ladeira_luz() == "_noite"
 
     # Na primeira chegada o letreiro aparece e some antes da fala; na segunda, não aparece.
     testcase letreiro_uma_vez:

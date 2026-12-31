@@ -6,23 +6,22 @@ default ladeira_encontros = {}
 default ladeira_pombo_falado = False
 # A descida da pipa até o largo só passa inteira na primeira vez.
 default ladeira_chegou = False
+# Ligado por favor_executar durante a visita do robô, desde o primeiro fundo.
+default ladeira_missao = False
 
 init python:
     LADEIRA_CHEGADA_ATE = 19 * 60
 
-    def ladeira_parou_hoje():
-        """Quem para a tira no meio na última semana pode terminar no mesmo dia, sem a hora de chegada."""
+    def ladeira_parou_hoje(etapa):
+        """Quem para a tira no meio na última semana termina essa etapa no mesmo dia, sem a hora de chegada."""
         return (store.im_semana_atual == FAVORES_SEMANA_FINAL == _fe("robo", "parou")
-                and not _fetapa("robo", "retorno"))
+                and bool(store.robo_estado) and store.robo_estado["tira"] == {"preparar": "sala", "retorno": "largo"}.get(etapa))
 
     def ladeira_luz():
-        """O sufixo da luz da hora. Dá para chegar até as 19h em ponto, e a visita do robô, que cobra o tempo na
-        entrada, nunca é de noite."""
+        """O sufixo da luz da hora. A rua segue o relógio; a visita do robô cobra o tempo na entrada e nunca é de noite."""
         if time_period() != "noite":
             return "_dourada" if sol_baixo() else ""
-        chegou = store.game_hour * 60 + store.game_minute == LADEIRA_CHEGADA_ATE
-        visita = (store.favores_ctx or {}).get("favor") == "robo"
-        return "_dourada" if chegou or visita or ladeira_parou_hoje() else "_noite"
+        return "_dourada" if store.ladeira_missao else "_noite"
 
     def ladeira_titulo(pid):
         """O lugar do letreiro de quem chega. O largo fica no Pontes do mapa, mas se apresenta em ladeira_chegada."""
@@ -42,7 +41,7 @@ init python:
     def ladeira_motivo(alvo, chegada):
         """Por que não dá para ir ver o robô agora, ou None. Yasmin entra às sete."""
         a = favor_alvo(alvo)
-        if not a or a["favor"] != "robo" or a["etapa"] == "continuidade" or ladeira_parou_hoje():
+        if not a or a["favor"] != "robo" or a["etapa"] == "continuidade" or ladeira_parou_hoje(a["etapa"]):
             return None
         if a["etapa"] == "preparar" and store.im_semana_atual == FAVORES_SEMANA_FINAL:
             # Sem outra semana, as duas visitas são no mesmo dia: só começa quem ainda pode terminar.
