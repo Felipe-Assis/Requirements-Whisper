@@ -155,7 +155,7 @@ init 5 python:
         "favor_ladeira_largo": {"nome": _("Rua da Ladeira · largo"), "lugar": "pontes",
                                 "sub": _("alto da ladeira · birosca aberta, com ou sem visita marcada"), "icone": "observando",
                                 "acoes": ["visita_publica"]},
-        "favor_joice_mesa": {"nome": _("Casa de Joice · escrivaninha"), "lugar": "casa_joice",
+        "favor_joice_mesa": {"nome": _("Casa da Joice · escrivaninha"), "lugar": "casa_joice",
                              "sub": _("só na visita combinada"), "icone": "programando", "reservada": True},
     }
     # Lugar da casa: o quarto só aparece quando há algo seu para deixar ou guardar.
@@ -236,9 +236,9 @@ init 5 python:
     # Sem esperar uma semana depois da anterior (15 min separados na mesma ocasião).
     FAVORES_SEM_ESPERA = (("campus_avesso", "selecionar"), ("concurso_joice", "retorno"), ("pagina_joice", "bilhetes"))
     FAVORES_JARDIM = {
-        "conhecer": {"titulo": _("Jardim do prédio de Joice · conhecer o gato"), "minutos": 15, "energia": 0},
-        "tigela": {"titulo": _("Jardim do prédio de Joice · entregar a tigela"), "minutos": 15, "energia": 0},
-        "retorno": {"titulo": _("Jardim do prédio de Joice · voltar ao banco"), "minutos": 15, "energia": 0},
+        "conhecer": {"titulo": _("Jardim do prédio da Joice · conhecer o gato"), "minutos": 15, "energia": 0},
+        "tigela": {"titulo": _("Jardim do prédio da Joice · entregar a tigela"), "minutos": 15, "energia": 0},
+        "retorno": {"titulo": _("Jardim do prédio da Joice · voltar ao banco"), "minutos": 15, "energia": 0},
     }
     # Foto de Joice: antes da viagem o jogador escolhe a saída curta ou o café.
     FAVORES_FOTO_VARIANTES = {

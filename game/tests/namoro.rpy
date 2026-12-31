@@ -249,6 +249,8 @@ testsuite namoro:
         advance until screen "choice" timeout 30
         click "Andar do lado dela"
         advance until screen "choice" timeout 30
+        click "Só olhar o desenho"
+        advance until screen "choice" timeout 30
         assert eval not encontro_joice_aceita()
         click expression pedido
         advance until screen "choice" timeout 30
@@ -419,6 +421,8 @@ testsuite namoro:
         click "Eu também não tenho nenhuma."
         advance until screen "choice" timeout 30
         click "Andar do lado dela"
+        advance until screen "choice" timeout 30
+        click "Só olhar o desenho"
         advance until screen "choice" timeout 30
         assert eval not any("mais um encontro" in c for c in rw_namoro_menu())
         click "Gosto de ser seu par de amizade."
@@ -785,6 +789,9 @@ testsuite namoro_lugares:
             screenshot rw_insp.cap("nm_atividade_" + programa)
         click id "choice_opcao_0"
         advance until screen "choice" timeout 30
+        if eval programa in ("orla", "orla_noite"):
+            click "Só olhar o desenho"
+            advance until screen "choice" timeout 30
         # "presente" já disse azul no ateliê dela.
         assert eval cg_ativa == ENCONTRO_PROGRAMAS[programa]["cg"] + "_azul"
         if eval rw_namoro.CAPTURA:

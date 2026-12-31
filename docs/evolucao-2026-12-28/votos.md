@@ -596,3 +596,40 @@ Virou direção plano a plano em [direcao.md](achados/implementacao/comunidade/d
 > Eu gostei da parte do texto, pode seguir
 
 Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fundo mais claro nem mais escuro. A caixa continua sendo o padrão. Entra no jogo depois da revisão e dos testes.
+
+## Jogo da rede, "Feche a saída" (31/12/2026, 1h30)
+
+> Como está o mini jogo na parte de hack na escola? Quando assisti rapidamente a testagen pelo agente, me parecia q o jogo ficava parcialmente obstruido pelas instrucoes?
+
+> De qualquer modo, me parece q o jogo em si ocupa um pedaço muito pequeno da tela, nao? Comparado com as instrucoes e log, etc
+
+**Como a coordenação leu.** As duas coisas se confirmam. No passo a passo a arena ocupa 22% da tela; no tempo real, 58%, e 42% com Texto maior. Nove cartões abrem por cima dela numa partida em tempo real. A tela é refeita: a arena vira o centro, a instrução aparece fora dela e o registro fica recolhido. Regras, falas e o que se aprende não mudam. Código J18.
+
+## Pessoas secundárias na cidade, Emily e tamanho das rotas (31/12/2026, 1h50)
+
+> Me mostre as fotos desses que tem poucas falas, incluindo os npcs, e breve descricao deles, pode ser em um html separado, preciso pensar se vale a pena coloca-los para aparecerem em alguns lugares pela cidade após a gente conhecer. Digo, depois de conhecer poderia eventualmente ficar disponíveis no mapa para alguma troca ou conversa fiada ou atualização sobre algo. Ou com algum flavor text em q podemos pedir a opinião deles sobre algo q fizmos (seja algum outro favor ou algo do trabalho). Faz sentido? Apresente algumas ideias e algo q n pareça forçado. A ideia é ajudar a dar mais vida aos npcs secundários, e não um protagonismo em si.
+
+> De fato Emily rouba o protagonismo na parte da Saúde, será q algumas falas dela não poderia ser assumidas por outro personagem? Ou custaria muito mudar agora? Dr.a Michelle ter poucas falas nao eh um problema. Heitor e Lucas realmente tem poucas e isso tende a favorecer a balança de falas femininas. Eles poderia ajudar em mais coisas na área de domínio deles. Rafa esta ok, é um secundário mesmo, nao precisa aprofundar. Talvez trocar para Rafael e ter alguma cena em q vc pode dar o apelido a ele (e mudar como é chamado).
+
+> Robert eu n faço tanta questao.
+
+> Sr. Ademar, Seu Ivo, Italo, Dora podem vir na parte q eu falei sobre os npcs ocuparem a cidade em algum nível às vezes (em horários e locais q façam sentido para cada). E se precisar inventar algum local comum, pode usar a criatividade.
+
+> Nara é uma personagem q traz alguma diversidade por ser oriental e ter um design mais único. então algo adicional dela pode ser interessante.
+
+> E revise o tamanho de falas e cenas de cada rota (elas estao coerentes em tamanho?) (saude, startup e empresa)? Me apresente um html.
+
+**Situação:** proposta em [gente-da-cidade.html](gente-da-cidade.html), aberta em 31/12. Seis perguntas esperam voto: encontros, padaria, Nara, falas da Emily, apelido do Rafael e escolhas no tempo livre. Nada foi mudado no jogo.
+
+## Resposta à página "A gente da cidade" (31/12/2026, cerca de 2h10)
+
+> Sergio tambem me parece um personagem unico para o pouco de exposicao que tem. Para promover mais participação de alguns outros npcs, poderia escolher alguns outros q poderiam ser "convidados" para participar do campeonato (se eles ja nao estiverem ocupados com outras atividades ou favores) e fizer sentido. e nao contradizer outras coisas q ja existem. poderia ser um dialogo adicional com outras pessoas q estao de bobeira pelo mapa e convida-las? Considere isso no html q esta elaborando. Nina eh um personagem diverso q ppoderia aparecer em outras horas tambem. Se Italo eh irmao de Ryane, deveriam aparecer juntos. Antonio fica numa academia? Existe uma academia? Algum outro menino e/ou Rayane poderiam aparecer eventualmente.
+
+> Sobre o html q gerou, vou dizer os q eu acho q n precisam de cenas novas: Sonia, Dona Celia. Eu trocaria Dora por Joana na ordem de prioridade. A reditribuição na área da saúde faz sentido (mas nao precisa mudar/remover as cenas em que existem mais detalhes da emily como ela sentada, ela chegando no escritorio, etc) ~ pois estão legais visualmente, apenas as q tiverem um custo menor.
+
+> Lembrando que a ideia é tentar fazer a história parecer viva e o mundo conectado de certa forma. Então uma coisa q vc fala com alguém pode ser usada para falar com outra pessoa, mostrar um item de alguém para outra pessoa comentar, pedir um conselho ou opinião sobre um sistema ou favor. As vezes pode ser apenas flavour text e ambientação mas às vezes é interessante as conversas importarem de fato na historia e os npcs lembrarem.
+
+> Voce nao propos nenhum novo lugar na cidade? Ja esta bom? Atualize esse html
+
+**Fixado:** Sônia e Dona Célia sem cena nova; Joana entra no primeiro grupo no lugar de Dora; Sérgio e Nina sobem; Ítalo e Rayane aparecem juntos; redistribuição da Emily aprovada só onde custa pouco, mantendo as cenas desenhadas com ela (sentada à mesa, chegada ao escritório).
+**Aberto:** página atualizada com o resto.

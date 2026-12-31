@@ -216,9 +216,7 @@ init 1 python:
                 matrixcolor=TintMatrix("#5d668c" if p["luz"] == ("noite",) else "#c4c6d2"))
             camadas.append(At(pessoa, cidade_cruza(x0, x1, 3.4)))
         if p.get("chuva") and not p.get("dentro"):
-            for nome, t in (("longe", 0.95), ("perto", 0.55)):
-                gotas = "images/cidade/chuva_%s.webp" % nome
-                camadas.append(At(Fixed(gotas, Transform(gotas, ypos=1080), xysize=(1920, 2160)), cidade_cai(t)))
+            camadas.append(RwChuva())
         return ConditionSwitch(
             "persistent.vida_movimento and _preferences.transitions != 0", Fixed(*camadas, xysize=(1920, 1080)),
             "True", parado)

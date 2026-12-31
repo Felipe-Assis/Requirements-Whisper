@@ -10,7 +10,7 @@ init 21 python in rw_destaque:
         ("A Dra. Michelle e a Nathalia ligaram.", ["Dra. Michelle", "Nathalia"]),
         ("Dona Nair e Helena Duarte viram o Danilo.", ["Dona Nair", "Helena Duarte", "Danilo"]),
         ("Vocês vão ao Cineclube do Centro.", ["Cineclube do Centro"]),
-        ("Do seu quarto até a casa de Joice, passando pela Orla de Botafogo.", ["seu quarto", "casa de Joice", "Orla de Botafogo"]),
+        ("Do seu quarto até a casa da Joice, passando pela Orla de Botafogo.", ["seu quarto", "casa da Joice", "Orla de Botafogo"]),
         ("O bandejão abre às 11h30. A fila do bandejão é longa.", ["bandejão", "bandejão"]),
         ("Você atravessa a praça até o Instituto.", ["praça", "Instituto"]),
         ("Quinze minutos a pé até o Aterro.", ["Aterro"]),
