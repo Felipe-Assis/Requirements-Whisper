@@ -108,6 +108,7 @@ label cenario_biblioteca_companhia:
     return
 
 label cenario_praia_curta:
+    $ renpy.show(("bg", "praia_areia_" + time_period()), what=mar_vivo(time_period()))
     $ cam25_foco(0.58, 0.44, 1.08, t=5.0)
     "{i}Você desce pelo acesso do calçadão e fica perto da areia seca. Por quinze minutos, não precisa registrar nada.{/i}"
     $ cam25_sai(2.0)
@@ -116,6 +117,7 @@ label cenario_praia_curta:
     return
 
 label cenario_praia_descanso:
+    $ renpy.show(("bg", "praia_areia_" + time_period()), what=mar_vivo(time_period()))
     $ cam25_foco(0.36, 0.50, 1.12, t=7.0)
     "{i}Você deixa passar meia hora junto à água. A sombra avança pela areia e o ruído da rua fica mais distante.{/i}"
     $ cam25_sai(2.0)

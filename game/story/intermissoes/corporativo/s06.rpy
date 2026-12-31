@@ -332,6 +332,7 @@ label im_corporativo_s6_descansar_refeitorio:
     return
 
 label im_corporativo_s6_descansar_aterro:
+    $ mar_aterro()
     "{i}Quinze minutos a pé e você chega ao Aterro. Na sexta à tarde, tem gente saindo do trabalho direto para correr.{/i}"
     if energia_cansaco():
         "{i}Você senta na grama, encosta numa árvore e deixa o vento da baía fazer o trabalho. O celular fica no bolso.{/i}"

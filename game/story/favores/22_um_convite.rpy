@@ -168,6 +168,7 @@ label encontro_joice(ultima=False):
         with dissolve
         $ cam25_sai(0)
         $ cg_mostrar(ej_cg)
+        $ mar_encontro(ej_cg)
         window hide
         pause 1.0
         window auto
