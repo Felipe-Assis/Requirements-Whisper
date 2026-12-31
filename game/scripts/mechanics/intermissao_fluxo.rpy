@@ -160,6 +160,7 @@ label im_deslocar(op):
     if im_desl is None:
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_acao
+    call gente_caminho(im_desl) from _im_gente_caminho
     $ im_pagar_deslocamento(op, im_desl)
     $ chat_equipe_do_bloco()
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, im_semana_atual))
