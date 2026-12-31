@@ -152,3 +152,7 @@ P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [deci
 - **Movimento (1A):** `30f23624`, pausa nas leituras e letreiro na primeira visita. Astra relê. O mapa passa a dizer "Casa da Joice".
 
 **31/12, 11h20.** O lote 3 está na main local (`fdd4f60b`): Saúde das semanas 1 a 8 e os sons novos. O dono aprovou a [divisão das falas da Saúde](quem-fala-na-saude.html) e a troca do Corporativo, e as duas estão sendo aplicadas. A Saúde passa de 724 para 741 falas de história: nenhuma cena encurta para bater porcentagem. Yasmin e Samuel seguem fora do jogo até o dono ouvir as vozes e ler as falas novas; a crítica do Opus já voltou e as trocas estão sendo aplicadas em `criancas.md`.
+
+**31/12, 11:37.** Lote 4 na main local (`9ee38387`): textos finais e a sombra da Iara. Com o Astra: luz do dia nas três rotas e as revisitas da Yasmin e do Samuel.
+
+**31/12, 11:49.** Aberto para o dono: [o que falta aprovar](para-aprovar-3.html). As falas da Yasmin e do Samuel foram gravadas em duas vozes de prova cada. As revisitas passaram pela [crítica do Opus](achados/implementacao/entregas/criancas-revisitas-critica.md), aceita inteira, e o Astra fechou o [roteiro completo](achados/implementacao/entregas/criancas-revisitas.md), com 151 linhas. Nada das crianças entra no jogo antes da resposta. A gravação dos adultos voltou.

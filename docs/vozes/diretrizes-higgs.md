@@ -9,10 +9,18 @@ Fontes, conferidas em 29/12/2026: [PROMPTING.md](https://huggingface.co/bosonai/
 1. **Toda frase com `!` ou `?` leva emoção.** Sem ela, a voz lê a frase e não exclama. O `gera.py` recusa a fala.
 2. **Uma tag de emoção por frase, no começo da frase.** Não vale uma só no começo da fala inteira.
 3. **A tag vale só para a frase dela.** Se a segunda frase também é divertida, repita a emoção.
-4. **Frase comum vai sem tag nenhuma.** Não use `<|reset|>`: ela é da versão 3.1. Aqui o modelo a leu em voz alta, “Pronto! Reset. Agora roda de novo”.
+4. **Toda frase leva direção, também a que termina em ponto.** Escolha a emoção da cena; o programa junta `expressive_high`. `neutral` só para quem está lendo um texto em voz alta. Não use `<|reset|>`: o nosso modelo a lê em voz alta.
 5. **Só as tags do catálogo.** O motor confere cada uma no vocabulário do modelo e para se não conhecer.
 6. **Nem toda exclamação é alta.** Num segredo, num cansaço ou de madrugada, comece o trecho com `[baixo]`: a emoção fica, a projeção e a cobrança de volume saem. Decida pela cena, não pelo ponto.
-7. **A tela não muda.** Tags e pontuação de fala só existem no texto enviado.
+7. **A fala enviada é escrita para o ouvido.** As palavras são as da tela; a pontuação pode ser outra. Tags e pontuação de fala só existem no texto enviado.
+8. **Interjeição fica sozinha, com `!`.** “Égua, eu achei…” vira “Égua! Eu achei que tinha perdido dinheiro!”. Vale para ih, ué, pô, oi, aí e parecidas quando são reação.
+9. **Exclamação e interrogação a mais, para dar ênfase.** Se a pessoa reage, reclama, brinca ou comemora, a frase enviada termina em `!`, mesmo que a tela tenha ponto. Na dúvida que cobra resposta, `?`. Não ponha em toda frase: o ponto final é o que faz a exclamação aparecer.
+10. **Vírgula só onde a pessoa pararia para respirar.** Termo curto entre vírgulas sai sem elas. Pausa de cena é `[pausa]`, não vírgula nem reticências.
+11. **Exclamar não é gritar.** `shouting` só em frase de até três palavras. Vergonha, segredo e cansaço levam `[baixo]`.
+12. **Voz abafada não passa.** Compare os agudos com os da gravação de referência antes de escolher.
+13. **Ouvir antes do volume.** Cena nova ou regra nova: primeiro uma cena curta para o dono, ao lado da última versão que ele aprovou.
+
+Em 31/12 a regra 4 antiga (“frase comum vai sem tag”) derrubou a expressão. Na entrevista da Bia, 49 de 72 trechos foram sem emoção, e “Égua!” perdeu a exclamação. O tom e a energia medidos eram quase iguais aos das versões aprovadas: **essas medidas não percebem voz robotizada.** Elas servem para descartar tomada com defeito, não para aprovar.
 
 A rodada 10 quebrou a regra 1: tirou todas as emoções, porque uma medida dizia que a melodia abria mais sem elas. O dono ouviu exclamações e perguntas monótonas. **Se uma medida contrariar o ouvido dele, a medida está errada.**
 
