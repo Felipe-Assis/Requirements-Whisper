@@ -419,7 +419,7 @@ screen copa_secao(titulo):
 screen copa_item(titulo, texto, feito=False, riscado=False):
     frame:
         style "empty"
-        background app_lado("#f4c83a" if feito else "#ffffff")
+        background app_barra("#f4c83a" if feito else "#ffffff")
         padding (18, 1, 0, 1)
         xfill True
         vbox:

@@ -20,7 +20,7 @@ init python:
         return Frame(Composite((t, t), (0, 0), Solid(cor, xysize=(t, l)), (0, t - l), Solid(cor, xysize=(t, l)),
                                (0, 0), Solid(cor, xysize=(l, t)), (t - l, 0), Solid(cor, xysize=(l, t))), l, l)
 
-    def app_lado(cor, fundo="#0000", l=7):
+    def app_barra(cor, fundo="#0000", l=7):
         """Uma barra na esquerda, da altura do que estiver dentro."""
         return Frame(Composite((l * 2, 8), (0, 0), Solid(fundo, xysize=(l * 2, 8)), (0, 0), Solid(cor, xysize=(l, 8))), l, 0, 0, 0)
 
@@ -37,7 +37,7 @@ init python:
     def app_redondo(imagem, lado):
         return AlphaMask(Transform(imagem, xysize=(lado, lado)), AtelieDisco(lado, "#ffffff"))
 
-    def app_retrato(arquivo, lado):
+    def app_rosto(arquivo, lado):
         """A cabeça de um retrato de busto, num círculo."""
         w, h = renpy.image_size(arquivo)
         menor = min(w, h)

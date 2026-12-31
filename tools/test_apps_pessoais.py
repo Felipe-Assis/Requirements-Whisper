@@ -3,6 +3,7 @@ Execução: py -3 -m unittest tools.test_apps_pessoais"""
 import itertools
 import re
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from tools.test_world_routine import load_init
 
@@ -282,6 +283,20 @@ class PortalTests(Base):
                 self.store.rede_convite = convite if semana >= 7 else None
                 with self.subTest(convite=convite, semana=semana):
                     self.assertEqual("roubo" in [a[0] for a in self.ns["portal_avisos"]()], bool(convite) and semana == 8)
+
+
+class NomesTests(unittest.TestCase):
+    def test_nenhum_aplicativo_toma_o_nome_do_outro(self):
+        """O Ren'Py junta tudo num espaço só: nome repetido troca a função do outro arquivo sem avisar."""
+        donos = {}
+        pasta = Path("game/scripts/mechanics")
+        arquivos = [*pasta.glob("app*.rpy"), *(pasta / n for n in (
+            "campeonato.rpy", "music_player.rpy", "pagina_joice.rpy", "portal_vagas.rpy", "notebook_moldura.rpy", "celular_home.rpy"))]
+        for arquivo in arquivos:
+            texto = arquivo.read_text(encoding="utf-8-sig")
+            for nome in set(re.findall(r"^(?:    def|screen|style|transform|label) +(\w+)", texto, re.M)):
+                donos.setdefault(nome, []).append(arquivo.name)
+        self.assertEqual({n: a for n, a in donos.items() if len(a) > 1}, {})
 
 
 if __name__ == "__main__":

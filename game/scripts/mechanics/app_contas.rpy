@@ -400,7 +400,7 @@ screen contas_reacao(diz, larg):
         if diz[0]:
             hbox:
                 spacing 14
-                add app_retrato("images/characters/favor_guto/portrait.png", 64)
+                add app_rosto("images/characters/favor_guto/portrait.png", 64)
                 text ("{b}Guto:{/b} " + __(diz[1])) id "contas_fala" style "app_t" size app_tam(22) color "#1d2a30" xmaximum (larg - 82) yalign .5
         else:
             frame:

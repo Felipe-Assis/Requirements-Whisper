@@ -200,7 +200,7 @@ screen wiki_corpo(pag, aba, chamado, larg, tam):
             elif tipo in ("nova", "falta"):
                 frame:
                     style "empty"
-                    background app_lado("#8a3a00" if tipo == "falta" else "#2f6f45", "#fdf0e2" if tipo == "falta" else "#0000")
+                    background app_barra("#8a3a00" if tipo == "falta" else "#2f6f45", "#fdf0e2" if tipo == "falta" else "#0000")
                     padding (22, 8, 8, 8)
                     xsize larg
                     text conteudo style "app_t" size tam color "#202122"
@@ -256,7 +256,7 @@ screen wiki_lado(pag, paginas, larg, tam, edita):
     text _("Conversa da página") style "app_t" size (tam + 2) bold True color "#202122"
     hbox:
         spacing 14
-        add app_retrato(AMIGOS_DATA[cid]["portrait"], 60)
+        add app_rosto(AMIGOS_DATA[cid]["portrait"], 60)
         vbox:
             xsize (larg - 74)
             text AMIGOS_DATA[cid]["name"] style "app_t" size tam bold True color "#202122"
