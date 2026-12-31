@@ -55,5 +55,29 @@
       "docs/arte/referencias/estilo-c-rostos.png"
     ],
     "espacial": false
+  },
+  {
+    "id": "vazio",
+    "prompt": "Use case: precise-object-edit. Prepare uma chapa limpa para anima??o da ilustra??o em anexo. Mesma imagem 1536?1024 EXATAMENTE, preservar as coordenadas de todos os objetos fixos, perspectiva, cor e luz, pincelada e riqueza de detalhes. Apague TODAS as pessoas, tamb?m a balconista, sem exce??o. Apague tamb?m a moto vermelha toda, a pipa e o seu fio diagonal branco, as cadeiras brancas de pl?stico TODAS e a mesa de domin?, e todas as sombras de contato e projetadas por esses objetos e pessoas. Reconstrua os espa?os atr?s, com o piso cont?nuo bem limpo, a rua ascendente vazia, fundo de loja sem gente, a porta embaixo da escada vazia e o mural do p?ssaro inteiro. Deixe a bicicleta, bola, toldo, freezer pintado, balc?o, salgados e engradados fixos exatamente no lugar. Mantenha todas as sombras naturais de folhagem e das casas, janelas, fia??o da rua, varais e a janela da esquerda. N?o acrescente texto ou nada novo, sem moldura.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "encosta",
+    "prompt": "Use case: precise-object-edit. Pinte uma camada de fundo de uma ilustra??o 1536?1024 para anima??o. Apenas c?u e MORRO, dezenas de casas coloridas de alvenaria subindo a encosta at? a linha do c?u azul, como no ter?o superior da refer?ncia, empilhadas em escala crescente at? cobrir TODO O QUADRO. Remova completamente todos os elementos de primeiro plano (o largo inteiro, ch?o, ?rvores pr?ximas, janelas pr?ximas, telhados pr?ximos, muro cor de rosa, postes e a fia??o transversal, loja, pipa e pessoas). Preencha o lugar deles continuando a desenhar as casas do morro e escadinhas entre elas at? embaixo e dos dois lados, inclusive esquerda onde estava o galho. N?o mude a posi??o da linha do horizonte e das casas distantes j? vis?veis nos primeiros 200 px do topo. Mesmo morro, luz de fim de tarde, azul do c?u, tratamento cuidadoso das janelas e lajes de concreto, tijolo aparente entre reboco colorido, caixas d'?gua azuis, varandas e ?rvores. Sem texto, sem personagens, sem pipa, sem fios em primeiro plano.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "ajuste",
+    "prompt": "Edite pontualmente este cen?rio de visual novel. Mesma imagem original 1536?1024, mesma escala e posi??o de tudo, sem mudar a luz nem a arte. Apenas duas corre??es: (1) No topo esquerdo da escada de alvenaria da casa ROSA ao centro, bem perto do telhado amarelo, torne evidente a CHEGADA DA ESCADA ? LAJE: fa?a uma abertura estreita vis?vel no parapeito da laje sobre a casa rosa com um ?ltimo lance de tr?s degraus claros subindo ? vista, em dire??o ao fundo, e um pequeno corrim?o de ferro ? esquerda dos degraus. Os degraus finais da chegada ficam na regi?o x=350 a 450, y=270 a 375. N?o tocar no telhado da casa amarela, n?o criar outro caminho, n?o mover a escada diagonal existente. (2) Acrescente ao POSTE de energia ? extrema direita, na parte superior junto aos isoladores, s? alguns cabos finos escuros mais emaranhados e uma volta de sobra de cabo enrolado, normal da rua brasileira. Mantenha-os perto do poste, longe do c?u e da pipa. Preserve todo o resto pixel a pixel. N?o alterar pessoas, janelas, roupas, varais, objetos, fios existentes. Sem letras.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/largo-b2.png"
+    ],
+    "espacial": false
   }
 ]

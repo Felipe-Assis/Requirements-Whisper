@@ -5,3 +5,11 @@ Arte original gerada com `image_gen` do Codex em 30/12/2026 com refer?ncias do p
 ## Yasmin
 
 A [pose A](../estudos/yasmin-a.png) ? a refer?ncia das [seis poses e do retrato](../../../../../../game/images/characters/yasmin/). Use fundo transparente. A sa?da `apontando_giz` substitui `apontando` e fornece as marcas do bolso e dos t?nis aplicadas nas demais poses. O enquadramento segue `tools/arte/posproc.py` com escala de 0,653 para a pose agachada e ajuste de 78 px ? direita para alinhar os p?s ao apontar. O retrato parte do recorte (191, 0, 833, 531) da pose desconfiada para incluir os coques.
+
+## Na porta de casa
+
+O [B2 escolhido](../estudos/largo-b2.png) ganhou a chegada da escada ? laje e mais fios no poste. As duas ?reas respondem pelos 27.015 pixels diferentes em 1.572.864. O restante da pintura ? id?ntico ao estudo.
+
+Os [planos](../../../../../../game/images/planos_g2/ladeira/) t?m 1536 ? 1024 e usam WebP sem perda. A encosta preenche o que fica atr?s das fachadas. A pintura sem moradores cobre a ?rea ocupada por cada grupo e sua sombra. As pe?as foram recortadas sobre essa base, preservando os pixels da pintura na composi??o alfa. S?o pe?as para aparecer ou sair no lugar de origem. Mover o recorte sozinho pode levar detalhes da parede ou do ch?o.
+
+A [montagem](../../../../../../game/data/planos_ladeira.rpy) recorta a arte em 16?9. Use `topo=0` para ver a pipa ou `topo=160` para ver o ch?o junto aos p?s. Para a c?mera em profundidade, use `cam25_foco` com `prof=0.0` e `desfoque=0.0`. C?u, morro e casas j? t?m recuos pr?prios. A janela, o muro, a escada, o ch?o e os grupos andam juntos. `ocultar=("pipa",)` retira a pessoa, a linha e a pipa. `ocultar=LADEIRA_PESSOAS` deixa o largo vazio.
