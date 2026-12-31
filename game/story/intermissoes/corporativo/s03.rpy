@@ -37,7 +37,7 @@ label im_corporativo_s3_conversar_co_mentora:
     "{i}[NOME_CO_MENTORA] está relendo o documento da inspeção, com o caderno vinho aberto ao lado.{/i}"
     $ cam25_sai()
     menu (tipo="conversa"):
-        co_mentora "Senta aqui. Ontem foram quatro horas de inspeção! Como você saiu de lá?" id im_corporativo_s3_conversar_co_mentora_44ab6d00
+        co_mentora "Senta aqui. Ontem foram cinco horas de inspeção! Como você saiu de lá?" id im_corporativo_s3_conversar_co_mentora_44ab6d00
         "Com vontade de reescrever tudo.":
             co_mentora "Tudo, não. Só o que marcaram, que já dá trabalho."
         "Achei que iam marcar mais.":

@@ -85,7 +85,7 @@ label st_05_entrevista:
     show st_estudante sentada at st_lugar("frente")
     $ cg_retirar()
     $ cam25_foco(0.52, 0.34, 1.16, t=2.6, desfoque=3.0)
-    st_estudante "Égua, eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar."
+    st_estudante "Égua! Eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar!" id st_05_entrevista_301d5066
     menu (tipo="conversa"):
         "A Bia para por aí."
         "(Ficar em silêncio.)":

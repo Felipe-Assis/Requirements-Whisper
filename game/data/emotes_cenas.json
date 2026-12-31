@@ -119,7 +119,7 @@
    "speaker": "st_estudante",
    "character": "st_estudante",
    "emote": "rabisco",
-   "text": "Égua, eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar.",
+   "text": "Égua! Eu achei que tinha perdido dinheiro! Fui procurar onde apagava e não achei. Aí desinstalei e fiquei três dias sem usar!",
    "reason": "Bia não encontra como desfazer o gasto duplicado.",
    "id": 13,
    "ler": true
@@ -172,7 +172,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:69",
+   "source": "game/story/intermissoes/startup/s04.rpy:72",
    "speaker": "st_ceo",
    "character": "st_ceo",
    "emote": "confete",
@@ -482,7 +482,7 @@
    "id": 51
   },
   {
-   "source": "game/story/intermissoes/startup/s01.rpy:134",
+   "source": "game/story/intermissoes/startup/s01.rpy:139",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "nota",
@@ -612,7 +612,7 @@
    "id": 65
   },
   {
-   "source": "game/story/intermissoes/startup/s02.rpy:49",
+   "source": "game/story/intermissoes/startup/s02.rpy:50",
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "interrogacao",
@@ -625,12 +625,12 @@
    "speaker": "st_mobile",
    "character": "st_mobile",
    "emote": "gota",
-   "text": "Teve umas três que eu fingi que sabia responder.",
+   "text": "Teve umas três perguntas suas que eu fingi que sabia responder. Aí fui pesquisar, e agora eu sei de verdade.",
    "reason": "Davi admite que fingiu saber as respostas.",
    "id": 67
   },
   {
-   "source": "game/story/intermissoes/startup/s04.rpy:171",
+   "source": "game/story/intermissoes/startup/s04.rpy:178",
    "speaker": "st_estudante",
    "character": "st_estudante",
    "emote": "tensao",
@@ -723,11 +723,11 @@
    "id": 77
   },
   {
-   "source": "game/story/intermissoes/startup/s03.rpy:93",
+   "source": "game/story/intermissoes/startup/s03.rpy:97",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "maos_juntas",
-   "text": "E obrigado pelo horário. Sem ele, eu ainda tava procurando agulha num palheiro de três semanas.",
+   "text": "E obrigado por anotar a hora, viu? Senão eu ainda tava procurando esse lanche em três semanas de registro.",
    "reason": "Otávio agradece a pista que encurtou a busca nos registros.",
    "id": 78
   },
