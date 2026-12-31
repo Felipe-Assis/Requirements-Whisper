@@ -14,7 +14,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | T04 | Carregar que explica | No jogo | desde `e7e9045f` |
 | T05 | Onde eu parei | No jogo | desde `e7e9045f` |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
-| T07 | Só o texto na tela, opção nas Preferências | Em revisão | aprovada pelo dono em 30/12 (`so-o-texto.html`) |
+| T07 | Só o texto na tela, opção nas Preferências | No jogo | desde `66b6fa64`; faltam os corpos cortados que a caixa escondia |
 | J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |
 | P06 | Placas, cartazes e papéis | No jogo | folhas da prova na 1C |
 | P09 | Oito respostas na tela | Sendo feito | 1D, 2A e 3D; vibração e foto na 1G |
@@ -145,6 +145,6 @@ P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [deci
 **30/12, 23h35.** Estado das frentes:
 
 - **Ladeira:** aprovada pelo dono, com o Samuel de tranças e a vista "A curva". Direção plano a plano em [direcao.md](achados/implementacao/comunidade/direcao.md).
-- **Só o texto (T07):** mancha da mesa clara resolvida em `dd6a15c0`. Página `so-o-texto.html` aprovada pelo dono às 23h40. Revisão do Astra em curso.
+- **Só o texto (T07):** mancha da mesa clara resolvida em `dd6a15c0`. Página `so-o-texto.html` aprovada pelo dono às 23h40. Revisada pelo Astra e na main em `66b6fa64`.
 - **Mar (3G):** `6ce07e4f`, com 60 quadros por segundo também na inscrição. Último retoque na espuma. Revisão do Opus em curso sobre `414c5afd`.
 - **Movimento (1A):** `30f23624`, pausa nas leituras e letreiro na primeira visita. Astra relê. O mapa passa a dizer "Casa da Joice".
