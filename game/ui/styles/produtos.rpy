@@ -255,7 +255,7 @@ style painel_passo_atual is painel_passo:
     background Solid("#285a85")
 
 # Texto nativo preserva acentos e legibilidade; só o símbolo é uma imagem.
-screen produto_assinatura(rota, subtitulo=None, tam=28):
+screen produto_assinatura(rota, subtitulo=None, tam=28, fonte=gui.interface_text_font):
     $ prefixo = produto_prefixo(rota)
     $ nome = {"startup": "GranaGo", "corporativo": "COMPASSO", "saude": "ByeByeFumo"}[rota]
     $ simbolo = "granago" if rota == "startup" else prefixo
@@ -273,9 +273,9 @@ screen produto_assinatura(rota, subtitulo=None, tam=28):
             vbox:
                 spacing 2
                 yalign 0.5
-                text nome style (prefixo + "_marca") size (tam + 6 if rota == "startup" else tam + 2)
+                text nome style (prefixo + "_marca") font fonte size (tam + 6 if rota == "startup" else tam + 2)
                 if subtitulo:
-                    text subtitulo style "produto_subtitulo" size (tam - 6)
+                    text subtitulo style "produto_subtitulo" font fonte size (tam - 6)
 
 screen produto_destaque(rota, rotulo, valor, tam=28):
     if rota == "startup":

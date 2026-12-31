@@ -86,8 +86,8 @@ screen encontro_cartao(tamanho):
             vbox:
                 spacing 10
                 xsize 1140
-                text _("Um convite") style "nb_documento_titulo"
-                text _("Dá para chamar Joice para um encontro pela conversa com ela, no celular. É opcional e não muda o projeto.") style "nb_documento_texto" size tamanho
+                text _("Um convite") style "nb_documento_titulo" font gui.notebook_font
+                text _("Dá para chamar Joice para um encontro pela conversa com ela, no celular. É opcional e não muda o projeto.") style "nb_documento_texto" font gui.notebook_font size tamanho
 
 
 screen encontro_convite(chamada=False):

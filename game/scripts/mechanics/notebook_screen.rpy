@@ -159,6 +159,9 @@ define NOTEBOOK_ABAS = (
     ("conquistas", _("Conquistas"), "medalha"),
 )
 
+# A letra do notebook inteiro. O celular, as bancadas e o jogo leem outras variáveis.
+define gui.notebook_font = gui.interface_text_font
+
 style caderno_botao is nb_botao:
     background Solid("#eef3f3")
     hover_background pal_caixa("#ffffff", "#1f4a52", 5)
@@ -172,6 +175,7 @@ style caderno_botao is nb_botao:
     selected_padding (46, 14, 16, 14)
 
 style caderno_botao_text is nb_botao_text:
+    font gui.notebook_font
     color "#1b2326"
     hover_color "#1b2326"
     selected_color "#1b2326"
@@ -182,10 +186,31 @@ style caderno_principal is produto_principal:
     background rw_placa("#1f4a52")
     hover_background rw_placa("#163a41", "#ecd08a", foco=True)
 
-style caderno_principal_text is produto_principal_text
+style caderno_principal_text is produto_principal_text:
+    font gui.notebook_font
+
+# Os botões das empresas também aparecem nas bancadas: aqui só muda a letra.
+style notebook_miudo_botao is miudo_botao
+style notebook_miudo_botao_text is miudo_botao_text:
+    font gui.notebook_font
+style notebook_miudo_principal is miudo_principal
+style notebook_miudo_principal_text is miudo_principal_text:
+    font gui.notebook_font
+style notebook_byebyefumo_botao is byebyefumo_botao
+style notebook_byebyefumo_botao_text is byebyefumo_botao_text:
+    font gui.notebook_font
+style notebook_byebyefumo_principal is byebyefumo_principal
+style notebook_byebyefumo_principal_text is byebyefumo_principal_text:
+    font gui.notebook_font
+style notebook_compasso_botao is compasso_botao
+style notebook_compasso_botao_text is compasso_botao_text:
+    font gui.notebook_font
+style notebook_compasso_principal is compasso_principal
+style notebook_compasso_principal_text is compasso_principal_text:
+    font gui.notebook_font
 
 style caderno_texto is text:
-    font gui.interface_text_font
+    font gui.notebook_font
     color "#202d33"
     size 28
 
@@ -236,7 +261,7 @@ screen notebook_registros():
     $ projeto_escolhido = notebook_projeto_escolhido()
     $ rota = current_route() if projeto_escolhido else "neutro"
     $ cores = NOTEBOOK_CORES[rota]
-    $ estilo = produto_prefixo(rota) if projeto_escolhido else "caderno"
+    $ estilo = "notebook_" + produto_prefixo(rota) if projeto_escolhido else "caderno"
     $ descobertos, total = registros_contagem() if projeto_escolhido else (0, 0)
     $ empresa = route_data()["empresa"]
     $ tam_texto = 34 if texto_maior_ativo() else 28
@@ -247,6 +272,8 @@ screen notebook_registros():
     key "K_n" action fechar
 
     use notebook_moldura(__("Notebook"), cores["barra"], sub=(__("{empresa} · {n} de {total} registros").format(empresa=__(empresa), n=descobertos, total=total) if projeto_escolhido else __("Projeto ainda não escolhido")), fundo=Transform("gui/notebook/fundo_" + rota + ".png", xysize=(1620, 966)), voltar=_("Fechar (Esc ou N)"), voltar_acao=fechar, voltar_id="notebook_fechar", icone=(HUD_ROTA_MARCA[rota][0] if projeto_escolhido else None)):
+        # Sem a faixa escura, o branco dos rótulos não chega a 4,5:1 no fundo azul da Saúde.
+        add Solid("#0b111566") xysize (196, 966)
         vbox:
             pos (10, 12)
             spacing 8
@@ -259,7 +286,7 @@ screen notebook_registros():
                     style "empty"
                     xysize (176, 107)
                     background (rw_placa("#ffffff") if aberta else None)
-                    hover_background (rw_placa("#ffffff", "#f0c35a", foco=True) if aberta else rw_placa("#0b111566", "#ffffff"))
+                    hover_background (rw_placa("#ffffff", "#f0c35a", foco=True) if aberta else rw_placa(cores["barra"], "#ffffff"))
                     focus_mask None
                     id ("notebook_agenda" if aba_id == "agenda" else "notebook_aba_" + aba_id)
                     selected aberta
@@ -275,13 +302,13 @@ screen notebook_registros():
                         align (0.5, 0.5)
                         spacing 2
                         add rw_icone(aba_icone, cor_aba, 46, xalign=0.5, alpha=(1.0 if aba_id != "agenda" or projeto_escolhido else 0.5))
-                        text __(aba_rotulo) font gui.interface_text_font size (24 if texto_maior_ativo() else 22) color cor_aba bold aberta xalign 0.5 alt ""
+                        text __(aba_rotulo) font gui.notebook_font size (24 if texto_maior_ativo() else 22) color cor_aba bold aberta xalign 0.5 alt ""
                     if novas:
                         frame:
                             background rw_placa("#d0332e")
                             padding (10, 1)
                             pos (112, 6)
-                            text str(novas) font gui.interface_text_font size 22 color "#ffffff" bold True alt "" id ("notebook_nao_lidas" if aba_id == "mensagens" else "notebook_papo_nao_lidas")
+                            text str(novas) font gui.notebook_font size 22 color "#ffffff" bold True alt "" id ("notebook_nao_lidas" if aba_id == "mensagens" else "notebook_papo_nao_lidas")
 
         if aba == "mesa":
             use notebook_mesa(cores, estilo, tam_texto)
@@ -419,12 +446,13 @@ screen notebook_pagina(aba, documento_id, mensagem_id, registro_id, pagina, cont
                                 if "linhas" in documento:
                                     use av_documento_conteudo(documento, tam_texto, papel=True)
                                 else:
-                                    text documento["titulo"] style "nb_documento_titulo" size (tam_texto + 8)
-                                    text documento["origem"] style "nb_documento_meta" size tam_texto
-                                    text documento["estado"] style "nb_documento_meta" size tam_texto bold True
+                                    text documento["titulo"] style "nb_documento_titulo" font gui.notebook_font size (tam_texto + 8)
+                                    text documento["origem"] style "nb_documento_meta" font gui.notebook_font size tam_texto
+                                    text documento["estado"] style "nb_documento_meta" font gui.notebook_font size tam_texto bold True
                                     add Solid("#82918d") ysize 2
                                     text documento["corpo"]:
                                         style "nb_documento_texto"
+                                        font gui.notebook_font
                                         id "notebook_documento_corpo"
                                         size tam_texto
                                         xmaximum (larg - 80)
