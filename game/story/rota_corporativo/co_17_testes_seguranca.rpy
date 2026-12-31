@@ -227,7 +227,7 @@ label co_17_testes_seguranca:
     # Quarta à tarde, na central: Rosângela presente; Kauã ficou no andar.
     $ set_available("co_mentora", "co_legado", "co_dev", "co_solicitante")
     $ cena_dia("quarta")
-    $ set_time(14, 30)
+    $ set_time(17, 40)
     $ cam25_corta()
     scene bg central_atendimento_tarde
     $ cenario_servico_mostrar()
@@ -247,7 +247,7 @@ label co_17_testes_seguranca:
     co_qualidade "São três roteiros: o bloqueio da descrição vazia, os modelos de descrição e a trilha."
 
     $ cam25_corta()
-    scene bg central_atendimento_baia
+    scene bg central_atendimento_baia_poente
     show co_supervisora neutral at corp_pos(960, 0.60)
     show co_qualidade neutral at corp_pos(1190, 0.52)
     show co_paulo baia at corp_tela zorder 41
