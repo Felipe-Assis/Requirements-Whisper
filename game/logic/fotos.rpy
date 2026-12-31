@@ -15,7 +15,14 @@ init python:
         ("tarde", _("Fim de tarde"), TintMatrix("#ffca92") * BrightnessMatrix(0.08)),
         ("noite", _("Noite fria"), TintMatrix("#95b1ed") * BrightnessMatrix(-0.08)),
     )
-    FOTO_PESSOAS = ("joice", "npc_roommate", "st_mobile", "developer_coding", "co_dev")
+    # Quem aparece na foto e tem fala em story/fotos_retorno.rpy.
+    FOTO_PESSOAS = (
+        "joice", "npc_roommate",
+        "developer_ai", "developer_requirements", "developer_coding", "developer_management",
+        "developer_quality", "developer_project", "developer_security", "developer_test",
+        "st_mentora", "st_techlead", "st_mobile", "st_qualidade", "st_ceo", "st_estudante",
+        "co_mentora", "co_legado", "co_dev", "co_qualidade",
+    )
     # Centro do rosto medido na imagem inteira, inclusive a margem transparente.
     FOTO_POSES = {
         ("st_mobile", "sentado"): (.52, .12),
@@ -115,7 +122,7 @@ init python:
         telas = config.overlay_screens
         try:
             config.overlay_screens = []
-            chamada(*args)
+            return chamada(*args)
         finally:
             config.overlay_screens = telas
 
@@ -131,7 +138,7 @@ init python:
             ("cafe", _("Café")), ("refeitorio", _("Refeitório")), ("campus", _("Campus")),
             ("praca", _("Praça")), ("sala_aula", _("Sala de aula")), ("escritorio", _("Escritório")),
             ("casarao", _("Casarão")), ("torre", _("Torre")), ("instituto", _("Instituto")),
-            ("laboratorio", _("Laboratório")), ("republica", _("República")),
+            ("laboratorio", _("Laboratório")), ("republica", _("República")), ("ladeira", _("Rua da Ladeira")),
         ):
             if trecho in fundo:
                 return __(nome)
@@ -153,25 +160,33 @@ init python:
         w, h = round(w / zoom), round(h / zoom)
         return (round(x * (1280 - w)), round(y * (720 - h)), w, h)
 
+    def foto_presente(tag):
+        # O retrato de quem manda mensagem usa o mesmo nome de imagem, mas a pessoa não está ali.
+        return renpy.showing(tag) and retrato_remoto not in (renpy.get_at_list(tag, layer="master") or [])
+
+    def foto_ponto(x, y):
+        camera = renpy.game.context().scene_lists.camera_transform.get("master")
+        if camera and camera.state.perspective:
+            c = camera.state
+            z = config.perspective[1] / (config.perspective[1] + c.zpos)
+            x = 960 + (x - 960 - c.xoffset) * z
+            y = 540 + (y - 540 - c.yoffset) * z
+        return x, y
+
     def foto_rostos():
         if store.cg_ativa:
             return {}
         rostos = {}
-        camera = renpy.game.context().scene_lists.camera_transform.get("master")
         for tag in FOTO_PESSOAS:
-            bounds = renpy.get_image_bounds(tag)
+            bounds = foto_presente(tag) and renpy.get_image_bounds(tag)
             if not bounds:
                 continue
             x, y, w, h = bounds
             atributos = renpy.get_attributes(tag) or ("",)
             pose = atributos[0].split("_")[0]
-            fx, fy = FOTO_POSES.get((tag, pose), (.5, .12))
-            if camera and camera.state.perspective:
-                c = camera.state
-                z = config.perspective[1] / (config.perspective[1] + c.zpos)
-                x = 960 + (x - 960 - c.xoffset) * z
-                y = 540 + (y - 540 - c.yoffset) * z
-                w, h = w * z, h * z
+            fx, fy = FOTO_POSES.get((tag, pose)) or luz_rosto(sombra_pose(tag)[0])[:2]
+            (x, y), (x2, y2) = foto_ponto(x, y), foto_ponto(x+w, y+h)
+            w, h = x2 - x, y2 - y
             if x < 1920 and x+w > 0 and y < 1080 and y+h > 0:
                 rostos[tag] = ((x+w*fx)/1.5, (y+h*fy)/1.5, x/1.5, y/1.5, (x+w)/1.5, (y+h)/1.5)
         return rostos
@@ -272,19 +287,31 @@ init python:
         return " · ".join([foto["lugar"], foto["data"], foto["hora"]] + pessoas)
 
     def foto_destinos(foto):
-        return [tag for tag in foto["tags"] if tag not in foto["mostrada_a"]
-                and renpy.showing(tag) and not store.cg_ativa and not foto_bloqueio()]
+        # so_com: a foto que Joice deixou guardar com a condição de não circular.
+        if store.cg_ativa or foto_bloqueio():
+            return []
+        return [tag for tag in FOTO_PESSOAS if tag not in foto["mostrada_a"]
+                and foto.get("so_com", tag) == tag and foto_presente(tag)]
+
+    def foto_conhecido(foto, pessoa):
+        """Nome de alguém que está na foto e que essa pessoa conhece."""
+        casa, equipe = ("joice", "npc_roommate"), route_team() + ["st_ceo"]
+        grupo = casa if pessoa in casa else equipe if pessoa in equipe else ()
+        return next((AMIGOS_DATA[t]["name"] for t in foto["rosto"] if t != pessoa and t in grupo), None)
 
     def foto_mostrar(indice, tag):
         foto = fotos_minhas.fotos[indice]
-        if tag in foto_destinos(foto):
+        # Só conta como mostrada depois da resposta. Quem volta antes, ou carrega no meio, pode mostrar de novo.
+        if tag in foto_destinos(foto) and foto_sem_interface(renpy.call_in_new_context, "foto_retorno", indice, tag):
             fotos_minhas.alterar(indice, mostrada_a=foto["mostrada_a"] + (tag,))
-            foto_sem_interface(renpy.call_in_new_context, "foto_retorno", indice, tag)
 
     def foto_enviar(indice, pessoa):
-        enviadas = fotos_minhas.fotos[indice].get("enviada_a", ())
-        fotos_minhas.alterar(indice, enviada_a=enviadas + (pessoa,))
         foto = fotos_minhas.fotos[indice]
+        # Quem volta às fotos antes da resposta pode mostrar de novo: a mesma foto não chega duas vezes.
+        if any(m["id"].startswith("foto_enviada:") and m["autor"] == "user" and m["foto"]["img"] == foto["img"] for m in conversa_mensagens(pessoa)):
+            return
+        if pessoa not in foto.get("enviada_a", ()):
+            fotos_minhas.alterar(indice, enviada_a=foto.get("enviada_a", ()) + (pessoa,))
         entrega = "foto_enviada:%d" % sum(m["id"].startswith("foto_enviada:") for m in conversa_mensagens(pessoa))
         conversa_entregar(pessoa, entrega, "user", foto["legenda"] or foto_descricao(foto), foto=foto)
         if pessoa in FOTO_CHEGOU:

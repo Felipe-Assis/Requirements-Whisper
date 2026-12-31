@@ -481,8 +481,13 @@ screen foto_detalhes(indice):
                             xsize 370 text_size tam
                             selected foto["filtro"] == chave
                             action Function(fotos_minhas.alterar, indice, filtro=chave)
-                for tag in foto_destinos(foto):
-                    textbutton (__("Mostrar a %s") % __(AMIGOS_DATA[tag]["name"])) text_size tam action Function(foto_mostrar, indice, tag)
+                $ destinos = foto_destinos(foto)
+                if destinos:
+                    # No almoço cabem oito pessoas em cena.
+                    vpgrid:
+                        cols 2 spacing 12 allow_underfull True
+                        for tag in destinos:
+                            textbutton (__("Mostrar a %s") % __(AMIGOS_DATA[tag]["name"])) xsize 370 text_size tam action Function(foto_mostrar, indice, tag)
                 textbutton _("Papel de parede") action Function(foto_usar_papel, indice) text_size tam selected (fotos_minhas.papel == indice and rw_papel_parede == "foto_camera")
                 hbox:
                     spacing 18
