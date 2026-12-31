@@ -338,7 +338,11 @@ testsuite favores_joice_trio:
             assert eval renpy.showing("joice") and "republica_porta" in " ".join(renpy.get_attributes("bg"))
             pause 0.6
             screenshot rw_insp.cap("sopa_2_entrada_" + rw_tr_foto)
+        # Antes da mesa, ela pode já estar vindo, mas ninguém se apresentou.
+        advance until eval "liberei a planilha" in (_last_say_what or "")
+        assert eval sopa_joice_aqui == rw_tr_vem2 and not foto_casa_se_conhece()
         advance until eval "o que é que tem de errado" in (_last_say_what or "")
+        assert eval foto_casa_se_conhece() == rw_tr_vem2
         assert eval renpy.showing("favor_lia") and renpy.showing("npc_roommate") and bool(renpy.showing("joice")) == rw_tr_vem2
         pause 0.4
         screenshot rw_insp.cap("sopa_2_mesa_" + rw_tr_foto)
