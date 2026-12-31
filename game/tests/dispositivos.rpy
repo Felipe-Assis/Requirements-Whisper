@@ -307,7 +307,7 @@ testsuite dispositivos_emote:
         assert eval chat_sinal("st_mentora") is None
         $ CHAT_SINAIS[("st_mentora", "m2")] = "nome_que_nao_existe"
         assert eval chat_sinal("st_mentora") is None
-        $ CHAT_SINAIS[("st_mentora", "m2")] = "reflexao"
+        $ CHAT_SINAIS[("st_mentora", "m2")] = "pensamento"
         assert eval chat_sinal("st_mentora") is not None
         $ del CHAT_SINAIS[("st_mentora", "m2")]
 
