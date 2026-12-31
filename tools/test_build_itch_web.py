@@ -22,6 +22,21 @@ FFMPEG = os.environ.get('FFMPEG') or shutil.which('ffmpeg')
 
 
 class WebPackageTest(unittest.TestCase):
+    def test_prepare_images_preserves_shoreline_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            project = Path(directory)
+            folder = Path('game/images/mar')
+            (project / folder).mkdir(parents=True)
+            maps = [folder / name for name in ('beira_praia.png', 'beira_orla.png')]
+            originals = Path(build.__file__).parents[1]
+            for path in maps:
+                shutil.copyfile(originals / path, project / path)
+            sources = build.prepare_images(project, [project / path for path in maps], None)
+            for path in maps:
+                with self.subTest(path=path):
+                    self.assertEqual((project / path).read_bytes(), (originals / path).read_bytes())
+                    self.assertNotIn(path.as_posix(), sources)
+
     def test_rebuilds_if_original_hashes_are_missing_or_for_another_zip(self):
         with tempfile.TemporaryDirectory() as directory:
             project = Path(directory) / 'project'

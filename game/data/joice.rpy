@@ -17,13 +17,13 @@ init 4 python:
         8: {"poi": "joice_casa", "roupa": "celebracao", "tema": _("uma pequena comemoração")},
     }
     JOICE_POIS = [
-        {"id": "joice_campus", "nome": _("Mesa de Joice no campus"), "lugar": "predio_projeto",
+        {"id": "joice_campus", "nome": _("Mesa da Joice no campus"), "lugar": "predio_projeto",
          "sub": _("térreo · mesa de criação e estudo"), "bg": "campus_sala_dia", "bg_noite": "campus_sala_noite",
          "abre": 1, "acoes": [], "icone": "estudando"},
-        {"id": "joice_cafe", "nome": _("Mesa de Joice no café"), "lugar": "cafe_esquina",
+        {"id": "joice_cafe", "nome": _("Mesa da Joice no café"), "lugar": "cafe_esquina",
          "sub": _("mesa da janela · encontro combinado"), "bg": "cafe_esquina_tarde",
          "abre": 1, "acoes": [], "icone": "cafe"},
-        {"id": "joice_casa", "nome": _("Casa de Joice"), "lugar": "casa_joice",
+        {"id": "joice_casa", "nome": _("Casa da Joice"), "lugar": "casa_joice",
          "sub": _("sala de estudo e criação · visita com convite"), "bg": "joice_casa_tarde",
          "abre": 1, "acoes": [], "icone": "conversando"},
         {"id": "joice_passeio", "nome": _("Passeio com Joice"), "lugar": "praca_campus",
@@ -33,7 +33,7 @@ init 4 python:
     # Ponto residencial na área de casas, abaixo e à esquerda da República.
     # Coordenada conferida sobre cidade_base.png, sem endereço real.
     MAPA_LUGARES["casa_joice"] = {
-        "nome": _("Casa de Joice"), "bairro": "laranjeiras", "ancora": (420, 1030),
+        "nome": _("Casa da Joice"), "bairro": "laranjeiras", "ancora": (420, 1030),
         "largura": 190, "balao": "esquerda", "voce": "direita", "interno": None, "predio": True,
     }
     AMIGOS_DATA["joice"] = {

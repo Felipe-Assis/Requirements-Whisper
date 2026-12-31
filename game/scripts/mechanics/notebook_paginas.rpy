@@ -547,7 +547,7 @@ screen notebook_favores(cores, tam):
                         xfill True
                         vbox:
                             spacing 8
-                            text _("Jardim do prédio de Joice") style "caderno_texto" size tam bold True
+                            text _("Jardim do prédio da Joice") style "caderno_texto" size tam bold True
                             text _("Uma visita ao gato do jardim, independente de qualquer favor aceito.") style "caderno_texto" size (tam - 2)
                             if jardim["nome"]:
                                 text _("Apelido combinado entre vocês: {nome}").format(nome=jardim["nome"]) style "caderno_dica" size (tam - 5) substitute False
