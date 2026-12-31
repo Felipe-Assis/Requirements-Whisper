@@ -74,7 +74,7 @@ LUGARES = {
         "act2_levantamento/scene_5_preparacao_entrevista.rpy", "act2_levantamento/scene_7_avaliacao_requisitos.rpy",
         "act3_especificacao/scene_10_criacao_casos_uso.rpy", "act3_especificacao/scene_12_especificacao_requisitos.rpy",
         "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy"),
-    "developer_requirements recepcao": ("act1_descoberta/scene_2_escritorio.rpy",),
+    "developer_requirements recepcao": ("act1_descoberta/scene_2_escritorio.rpy", "act1_descoberta/scene_2_telefone.rpy"),
     "developer_security mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy",),
     "developer_test cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
     "developer_test mesa": (
