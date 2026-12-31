@@ -46,33 +46,31 @@ screen co_arquivo_fontes():
         style "nb_painel"
         pos (70, 60)
         padding (26, 14)
-        text _("Dá tempo de ler duas. Aberto: [abertas] de 2") style "nb_secao" size tam
+        text _("Dá tempo de ler duas. Você abriu [abertas] de 2.") style "nb_secao" size tam
     for i, (fonte, titulo, corpo) in enumerate(CO_ARQUIVO_FONTES):
         $ lida = fonte in co_arquivo_lidas
         fixed:
             pos (70 + i * 610, 190)
             xysize (560, 480)
             at Transform(rotate=(-1.5, 1.0, -0.6)[i], rotate_pad=False)
-            if lida:
-                frame:
-                    background pal_caixa("#fffcf4", "#5e5444", 3)
-                    padding (30, 26)
-                    xysize (560, 480)
+            # Aberto, o papel continua sendo o mesmo botão: o foco fica nele e a leitura em voz diz o texto.
+            button:
+                id ("co_fonte_" + fonte)
+                xysize (560, 480)
+                padding ((30, 26) if lida else (0, 0))
+                background (pal_caixa("#fffcf4", "#5e5444", 3) if lida else pal_caixa("#d9b98a", "#5e4526", 3))
+                hover_background (pal_caixa("#fffcf4", "#285a85", 8) if lida else pal_caixa("#ecd0a6", "#285a85", 8))
+                insensitive_background pal_caixa("#a48e70", "#5e4526", 3)
+                sensitive (lida or abertas < 2)
+                default_focus (i == 0)
+                action (NullAction() if lida else Function(ui_manter_tela, co_arquivo_abrir, fonte))
+                alt (renpy.substitute(__(titulo)) + ". " + (renpy.substitute(__(corpo)) if lida else __("Abrir") if abertas < 2 else __("Ficou fechado")))
+                if lida:
                     vbox:
                         spacing 16
                         text titulo style "nb_documento_titulo" size (tam + 4)
                         text corpo style "nb_documento_texto" size tam xmaximum 500
-            else:
-                button:
-                    id ("co_fonte_" + fonte)
-                    xysize (560, 480)
-                    background pal_caixa("#d9b98a", "#5e4526", 3)
-                    hover_background pal_caixa("#ecd0a6", "#285a85", 8)
-                    insensitive_background pal_caixa("#a48e70", "#5e4526", 3)
-                    sensitive (abertas < 2)
-                    default_focus (abertas < 2 and all(f[0] in co_arquivo_lidas for f in CO_ARQUIVO_FONTES[:i]))
-                    action Function(ui_manter_tela, co_arquivo_abrir, fonte)
-                    alt (renpy.substitute(__(titulo)) + ". " + (__("Abrir") if abertas < 2 else __("Ficou fechado")))
+                else:
                     vbox:
                         align (0.5, 0.5)
                         spacing 26
@@ -84,7 +82,6 @@ screen co_arquivo_fontes():
         text_size (tam + 2)
         align (0.5, 0.82)
         sensitive (abertas == 2)
-        default_focus (abertas == 2)
         action Return(True)
 
 label co_17b_arquivo:
@@ -98,13 +95,13 @@ label co_17b_arquivo:
     "{i}Terça-feira, cinco da tarde. [NOME_CO_DEV] roda a regressão da abertura de chamados, e uma linha sai diferente das outras.{/i}"
     co_dev "Achei uma regra no SGC que segura todo chamado novo aberto na madrugada de sábado. Só solta às oito."
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
-    co_dev "Vou apagar. Já tem coisa demais pra dar errado nesse sábado."
+    co_dev "Quem abre às duas espera seis horas. Tô pensando em tirar essa trava."
     $ cam25_sai()
     menu (tipo="trabalho"):
         "O que você diz?"
         "Antes, me ajuda a descobrir por que ela existe?":
             co_dev "Tá. Se tem papel sobre isso, tá no arquivo. Dá pra ler duas coisas antes de o [NOME_CO_LEGADO] ir embora."
-        "Apaga. Se fizer falta, volta.":
+        "Pode tirar. Se fizer falta, volta.":
             show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
             co_dev "Bora... Ih. A [NOME_CO_QUALIDADE] vai perguntar o motivo, e eu não tenho nenhum pra dar."
             co_dev "Vamos no arquivo. Dá pra ler duas coisas antes de o [NOME_CO_LEGADO] ir embora."
@@ -180,25 +177,27 @@ label co_17b_arquivo_decidir:
     $ cam25_sai()
     return
 
-# Semana 8, sábado: um chamado aberto às 2h15, no meio da volta da carga.
+# Semana 8, sábado: um chamado aberto às 2h15. A volta da carga começa por volta das 2h30, depois dele.
 label co_18_regra_sabado:
     if not co_regra_sabado:
         return
     $ set_time(3, 10)
     if co_regra_sabado == "tirar":
-        "{i}Às 2h15, enquanto a carga voltava, alguém do plantão abriu um chamado. Sem a regra de sábado, ele entrou direto na fila.{/i}"
+        "{i}Às 2h15, durante a janela, alguém do plantão abriu um chamado. Sem a regra de sábado, ele entrou direto na fila.{/i}"
         if co_ensaio_reversao == "marca":
             "{i}A volta pela marca não mexeu nele. Vocês conferem campo por campo e perdem vinte minutos nisso.{/i}"
             co_dev "Tá inteiro. Mas eu só relaxei depois de conferir."
         else:
-            "{i}O número ainda existe, mas o relato foi embora com a cópia restaurada. Você liga para o plantão e anota tudo de novo.{/i}"
+            "{i}O relato tinha entrado na tabela que foi restaurada, e sumiu na volta. Só o número ficou. Você liga para o plantão e anota tudo de novo.{/i}"
             if co_ensaio_reversao == "pausa":
                 co_dev "A gente pausou a rotina, mas ninguém pausou quem abre chamado. Era isso que a regra segurava."
             else:
                 co_dev "Era isso que a regra segurava. Agora eu entendi."
     else:
-        "{i}Às 2h15, enquanto a carga voltava, alguém do plantão abriu um chamado. A regra de sábado guardou o pedido fora da fila. Às oito ele entra, inteiro.{/i}"
-        if co_regra_sabado == "rever":
+        "{i}Às 2h15, durante a janela, alguém do plantão abriu um chamado. A regra de sábado guardou o pedido fora da fila. Às oito ele entra, inteiro.{/i}"
+        if co_regra_sabado == "rever" and "chamado" not in co_arquivo_lidas:
+            co_dev "Tá aqui, ó. A gente deixou pra conferir em março. Até lá, fica preso."
+        elif co_regra_sabado == "rever":
             co_dev "Tá escrito aqui do lado por que ele fica preso. Nem precisei acordar ninguém."
         else:
             co_dev "Tem um chamado preso aqui. É a regra de sábado, né? Podia ter um bilhete explicando."
