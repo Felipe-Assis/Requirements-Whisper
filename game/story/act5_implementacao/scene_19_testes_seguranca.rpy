@@ -290,6 +290,8 @@ label scene_19_testes_seguranca:
     with fade
     "{i}Já em casa, você ainda pensa na lista do que falta testar.{/i}" id scene_19_testes_seguranca_24702855
     call recado_chegando from _recado_sa_s7
+    # Se ainda couber, chega mais um: o sonho de César só faz sentido antes da implantação.
+    $ recados_entregar()
 
     window hide
     pause 1.1
