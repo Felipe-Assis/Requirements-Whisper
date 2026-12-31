@@ -153,8 +153,8 @@ Na ponta desta entrega (`bdb9d52f`, com a `evo/junta` em `85079db1`):
 
 | Verificação | Resultado |
 |---|---|
-| Lint | @LINT@ |
-| `evo_saude` | @EVO@ |
+| Lint | limpo |
+| `evo_saude` | 109 de 109 |
 | Testes Python | 76 módulos passam; 7 falham por `FileNotFoundError`, listados abaixo |
 
 Antes disso, em `cb0012f8`, com a divisão das falas pronta: `direcao_cena` 14 de 14, `teste_animado` 16 de 16 e `versoes_joice` 26 de 26. Não repeti na ponta, porque a coordenação pediu só lint, Python e a suíte do que mudou.
