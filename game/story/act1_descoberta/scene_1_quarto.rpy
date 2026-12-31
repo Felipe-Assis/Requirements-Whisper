@@ -110,10 +110,10 @@ label scene_1_quarto:
     jump scene_2_escritorio
 
 
-# O mar do primeiro quadro.
-# ENCAIXE 3G: trocar a linha do fundo por `scene expression mar_vivo() as bg`.
+# O mar do primeiro quadro. A água entra com o nome do fundo, porque o som do lugar depende dele.
 label abertura_mar:
     scene bg praia_areia_manha
+    $ renpy.show(("bg", "praia_areia_manha"), what=mar_vivo("manha"))
     with fade
     return
 

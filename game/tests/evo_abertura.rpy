@@ -68,6 +68,8 @@ testsuite evo_abertura:
             pause 2.5
             assert not screen "say"
             assert eval renpy.music.get_playing("rw_ambience") is not None and rw_pausa_musica
+            # O letreiro não segura a água.
+            assert eval mar_visivel().animado and mar_visivel().velocidade == 1.
             screenshot rw_insp.cap("ab_01_mar_sem_texto", maior)
         pause until eval rw_ab_fala("O calor já chegou") timeout 12
         pause 0.4
