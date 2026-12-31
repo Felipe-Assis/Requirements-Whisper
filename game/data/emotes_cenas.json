@@ -255,7 +255,7 @@
    "id": 27
   },
   {
-   "source": "game/story/joice.rpy:276",
+   "source": "game/story/joice.rpy:277",
    "speaker": "joice",
    "character": "joice",
    "emote": "maos_juntas",
@@ -264,7 +264,7 @@
    "id": 28
   },
   {
-   "source": "game/story/joice.rpy:477",
+   "source": "game/story/joice.rpy:480",
    "speaker": "joice",
    "character": "joice",
    "emote": "pensamento",
@@ -337,7 +337,7 @@
    "id": 36
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:47",
+   "source": "game/story/intermissoes/convivencia.rpy:48",
    "speaker": "favor_nina",
    "character": "favor_nina",
    "emote": "pensamento",
@@ -348,7 +348,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:151",
+   "source": "game/story/intermissoes/convivencia.rpy:152",
    "speaker": "favor_guto",
    "character": "favor_guto",
    "emote": "lampada",
@@ -358,7 +358,7 @@
    "id": 38
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:210",
+   "source": "game/story/intermissoes/convivencia.rpy:211",
    "speaker": "favor_malu",
    "character": "favor_malu",
    "emote": "nota",
@@ -368,7 +368,7 @@
    "id": 39
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:516",
+   "source": "game/story/intermissoes/convivencia.rpy:518",
    "speaker": "st_npc_joana",
    "character": "st_npc_joana",
    "emote": "pensamento",
@@ -378,7 +378,7 @@
    "id": 40
   },
   {
-   "source": "game/story/joice.rpy:434",
+   "source": "game/story/joice.rpy:437",
    "speaker": "joice",
    "character": "joice",
    "emote": "lampada",

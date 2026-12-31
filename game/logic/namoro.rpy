@@ -203,6 +203,7 @@ init 7 python:
             "sopa": _encontro_feito("conta_sopa") and sopa_com_joice(),
             "camisas": _encontro_feito("camisas"),
             "plaquinha": _encontro_feito("plaquinha"),
+            "pilha": "joice_pilha" in store.jogos_conversas,
             "campus": _encontro_feito("campus_avesso"),
             "foto": bool(_favor_ref("foto_joice")["escolhas"].get("versao") in ("riso", "tranquila")),
             "gato": "jardim_conhecer" in _favor_ref("foto_joice")["etapas"],

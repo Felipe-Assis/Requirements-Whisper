@@ -89,6 +89,9 @@ init -1 python:
         ("plaquinha", _("Lembra do teste da plaquinha do Pingo? O Bento sabia que era teste, tava a dez metros e veio correndo assim mesmo!"), [
             (_("Ele nem esperou eu desligar."), _("É o melhor sistema que a gente já fez. Tem latido de confirmação."), 2),
             (_("Você viu a cara do Bento quando o telefone tocou?"), _("Vi. Eu sabia que era só um teste e mesmo assim quase chorei."), 2)]),
+        ("pilha", _("Sabe a pilha de louça, na mesa do campus? Eu falei que parei porque tava bonita. Parei porque ia cair."), [
+            (_("Eu sabia."), _("Sabia e não falou nada? Que pessoa boa."), 2),
+            (_("Era bonita mesmo assim."), _("Era, né? Por uns três segundos foi a minha melhor obra."), 2)]),
         ("campus", _("Tem um banco no campus que eu só reparo por causa das nossas fotos. Antes era só um lugar pra largar a pasta."), [
             (_("Também comecei a reparar no remendo."), _("Pois é! Consertaram o banco e só fui reparar naquele dia."), 2),
             (_("Você acha ângulo em tudo."), _("É vício! Tô achando um agora. Fica aí."), 2)]),
@@ -199,6 +202,7 @@ init -1 python:
         "sopa": _("Eu ia na sopa do Guto por sua causa, tá? A sopa também é boa."),
         "camisas": _("Tem um fio torto na 23 do Danilo. Foi porque chegou mensagem sua bem na hora."),
         "plaquinha": _("Se eu contar pro Bento que a gente tá junto, até o Pingo vai ficar sabendo."),
+        "pilha": _("Ainda penso naquela pilha de louça. Ia cair, tá? Eu é que não quis ver."),
         "campus": _("Das fotos do campus, a minha preferida é a torta. Você sabe qual."),
         "foto": _("Aquele retrato que a gente fez tá do lado da minha cama. Pronto, falei."),
         "gato": _("Preciso contar pro gato do jardim. Ele vai bocejar na minha cara."),

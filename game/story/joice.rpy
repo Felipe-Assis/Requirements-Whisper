@@ -68,6 +68,7 @@ label joice_encontro:
         $ joice_devolver_caneta()
         "{i}A caneta volta para sua mochila. Ela abre o próprio estojo e mostra que agora trouxe uma reserva.{/i}"
     $ joice_camera()
+    call jogos_joice_depois from _jogos_joice_depois
     if im_semana_atual == 1:
         call joice_semana_1 from _joice_semana_1
     elif im_semana_atual == 2:
@@ -322,6 +323,7 @@ label joice_semana_4:
     show expression joice_sprite("neutral") as joice at joice_enquadramento()
     if 2 in joice_encontros and joice_encontros[2]["escolha"] == "ouvir":
         joice "Ah, e eu mandei aquela mensagem que te mostrei! A pessoa respondeu 'tudo bem'. Passei dois dias com medo de duas palavras."
+    call jogos_joice_pilha from _jogos_joice_pilha
     show expression joice_sprite("positive") as joice at joice_enquadramento()
     $ cam25_sai(1.6)
     if joice_escolha != "abraco":  # no abraço ela já se levantou
@@ -383,6 +385,7 @@ label joice_semana_5:
         "{i}Entre uma fala e outra, vocês acompanham a chuva. Ela se ajeita no sofá, um pouco mais perto, e continua a conversa.{/i}"
     else:
         "{i}Entre uma fala e outra, vocês acompanham a chuva. Ela puxa a cadeira um pouco mais para perto e continua a conversa.{/i}"
+    call jogos_joice_pombo from _jogos_joice_pombo
     call joice_semana_5_noite from _jc_joice_semana_5_noite
     return
 

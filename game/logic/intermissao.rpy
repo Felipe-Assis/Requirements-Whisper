@@ -980,6 +980,8 @@ init python:
             return "campus_" + acao
         if acao == "descansar" and op["poi"] == "campus_sala":
             return "campus_descansar"
+        if acao == "descansar" and jogos_pausa_pode(op):
+            return "jogos_pausa"
         if acao == "mentoria":
             cands = ["im_%s_mentoria_%d" % (rota, mentoria_proximo(rota) or 0)]
         else:

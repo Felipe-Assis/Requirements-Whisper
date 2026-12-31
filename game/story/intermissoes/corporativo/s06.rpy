@@ -226,6 +226,7 @@ label im_corporativo_s6_conversar_co_legado:
         co_legado "Abri o registro do problema e anexei o teste que mostra o erro, junto com a reclamação de 2015. Agora dá para ver desde quando o fuso do Norte dá problema e quem cuida disso."
     else:
         co_legado "Abri o registro do problema com o teste que mostra o erro, e vou anexar esta folha de 2015. Assim dá para ver o histórico do fuso do Norte e quem cuida disso."
+    call jogos_papo_jorge from _jogos_papo_jorge
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano

@@ -25,7 +25,7 @@
     "text": "Ela ri da sua cara de surpresa.",
     "reaction": "risadinha",
     "reason": "Narrador atribui riso à entrevistadora presente.",
-    "source": "game/story/intermissoes/saude/comum.rpy:109"
+    "source": "game/story/intermissoes/saude/comum.rpy:110"
   },
   {
     "character": "doutora_2",
@@ -81,7 +81,7 @@
     "text": "Você ri mesmo assim. Ele também, e os ombros dele descem um pouco.",
     "reaction": "risada_contida",
     "reason": "Riso nervoso seguido de relaxamento dos ombros.",
-    "source": "game/story/intermissoes/startup/s07.rpy:93"
+    "source": "game/story/intermissoes/startup/s07.rpy:94"
   },
   {
     "character": "st_ceo",
@@ -662,21 +662,21 @@
     "text": "Claro. O lápis tá aqui pra essas horas.",
     "reaction": "concordancia",
     "reason": "Acolhe o jogador ficar com a própria caneta; não cria empréstimo.",
-    "source": "game/story/joice.rpy:175"
+    "source": "game/story/joice.rpy:176"
   },
   {
     "character": "joice",
     "text": "Tá bom. Eu guardo os desenhos e fico aqui com você.",
     "reaction": "concordancia_aham",
     "reason": "Aceita companhia quieta em vez de abraço e guarda os desenhos.",
-    "source": "game/story/joice.rpy:316"
+    "source": "game/story/joice.rpy:317"
   },
   {
     "character": "joice",
     "text": "Eu também gosto. Até olhar folha fica melhor com você aqui.",
     "reaction": "concordancia",
     "reason": "Retribui o gosto pela companhia mesmo sem novidades de trabalho, no encontro da semana 7.",
-    "source": "game/story/joice.rpy:492"
+    "source": "game/story/joice.rpy:495"
   },
   {
     "character": "favor_nina",
@@ -996,7 +996,7 @@
     "text": "Posso te mostrar uma ideia? Promete não rir.",
     "reaction": "risada_contida",
     "reason": "Pede para não rirem da ideia; riso nervoso.",
-    "source": "game/story/intermissoes/saude/comum.rpy:157",
+    "source": "game/story/intermissoes/saude/comum.rpy:158",
     "curation": "e7-20261114"
   },
   {
@@ -1004,7 +1004,7 @@
     "text": "Então você vai sofrer com revisão. Brincadeira... Mais ou menos. Revisão também é de concha em concha.",
     "reaction": "risadinha",
     "reason": "Brincadeira. Mais ou menos.",
-    "source": "game/story/intermissoes/saude/comum.rpy:236",
+    "source": "game/story/intermissoes/saude/comum.rpy:237",
     "curation": "e7-20261114"
   },
   {
@@ -1012,7 +1012,7 @@
     "text": "Lembra da tela verdinha que eu pedi de brincadeira? Então, tem uma história por trás.",
     "reaction": "risadinha",
     "reason": "Retoma a brincadeira da tela verdinha.",
-    "source": "game/story/intermissoes/saude/comum.rpy:685",
+    "source": "game/story/intermissoes/saude/comum.rpy:686",
     "curation": "e7-20261114"
   },
   {
@@ -1244,7 +1244,7 @@
     "text": "Envia hoje e reza. Brincadeira! Envia hoje e acompanha.",
     "reaction": "risadinha",
     "reason": "Envia hoje e reza. Brincadeira.",
-    "source": "game/story/intermissoes/startup/s07.rpy:72",
+    "source": "game/story/intermissoes/startup/s07.rpy:73",
     "curation": "e7-20261114"
   },
   {
@@ -1404,7 +1404,7 @@
     "text": "Era a integração com o RH, entrega numa sexta, todo mundo com pressa. A desculpa de sempre.",
     "reaction": "suspiro",
     "reason": "A desculpa de sempre.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:210",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:211",
     "curation": "e7-20261114"
   },
   {
@@ -1412,7 +1412,7 @@
     "text": "Daqui a pouco eu subo, prometo. Está registrado, e você é testemunha.",
     "reaction": "risadinha",
     "reason": "Prometo; você é testemunha.",
-    "source": "game/story/intermissoes/corporativo/s07.rpy:246",
+    "source": "game/story/intermissoes/corporativo/s07.rpy:247",
     "curation": "e7-20261114"
   },
   {
@@ -1436,7 +1436,7 @@
     "text": "Aquela ali parece uma bolsa que eu ia ter vergonha de vender.",
     "reaction": "risadinha",
     "reason": "Bolsa que teria vergonha de vender.",
-    "source": "game/story/joice.rpy:369",
+    "source": "game/story/joice.rpy:371",
     "curation": "e7-20261114"
   },
   {
@@ -1468,7 +1468,7 @@
     "text": "Hoje não tem peça pra experimentar. Eu até trouxe um retalho meu na bolsa, mas prometi que no intervalo eu não trabalho.",
     "reaction": "risadinha",
     "reason": "Promete não transformar o intervalo em prova de roupa.",
-    "source": "game/story/intermissoes/convivencia.rpy:48",
+    "source": "game/story/intermissoes/convivencia.rpy:49",
     "curation": "e7-20261114"
   },
   {
@@ -1476,7 +1476,7 @@
     "text": "Eu tenho uma teoria: comédia boa começa numa situação que a pessoa ia ter vergonha de contar.",
     "reaction": "risadinha",
     "reason": "Teoria sobre comédia e vergonha.",
-    "source": "game/story/intermissoes/convivencia.rpy:151",
+    "source": "game/story/intermissoes/convivencia.rpy:152",
     "curation": "e7-20261114"
   },
   {
@@ -1484,7 +1484,7 @@
     "text": "Tô montando uma lista de músicas pra ouvir no caminho de casa. Juro que não é pra aula.",
     "reaction": "risadinha",
     "reason": "Não é para a aula, juro.",
-    "source": "game/story/intermissoes/convivencia.rpy:210",
+    "source": "game/story/intermissoes/convivencia.rpy:211",
     "curation": "e7-20261114"
   },
   {
@@ -1492,7 +1492,7 @@
     "text": "Senta um pouco? Prometo uma conversa que não vale nota.",
     "reaction": "risadinha",
     "reason": "Prometo uma conversa que não vale nota.",
-    "source": "game/story/intermissoes/convivencia.rpy:553",
+    "source": "game/story/intermissoes/convivencia.rpy:556",
     "curation": "e7-20261114"
   },
   {

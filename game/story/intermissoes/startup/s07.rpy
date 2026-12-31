@@ -36,6 +36,7 @@ label im_startup_s7_conversar_st_techlead:
     if energia_cansaco():
         st_techlead "Por isso, come direito hoje e vai cedo pra casa."
     "{i}Ele fecha a marmita e volta o olho para o gráfico. As conexões do banco estão calmas, por enquanto.{/i}"
+    call jogos_papo_otavio from _jogos_papo_otavio
     hide st_techlead
     with dissolve
     $ cam25_sai(1.0)
