@@ -20,7 +20,8 @@ testsuite voz_cena:
         python hide:
             renpy._voz_prefs = (persistent.rw_voz_cenas, persistent.rw_so_texto, persistent.texto_maior,
                 persistent.vida_movimento, _preferences.language, _preferences.text_cps, _preferences.afm_time,
-                _preferences.afm_enable, _preferences.skip_unseen, _preferences.volumes["voice"], _preferences.get_mute("voice"))
+                _preferences.afm_enable, _preferences.skip_unseen, _preferences.volumes["voice"], _preferences.get_mute("voice"),
+                persistent._file_page, persistent.rw_retomada_ativa, _preferences.self_voicing)
             persistent.rw_voz_cenas = True
             _preferences.text_cps = 0
             _preferences.afm_enable = False
@@ -44,7 +45,8 @@ testsuite voz_cena:
         python hide:
             (persistent.rw_voz_cenas, persistent.rw_so_texto, persistent.texto_maior, persistent.vida_movimento,
                 idioma, _preferences.text_cps, _preferences.afm_time, _preferences.afm_enable,
-                _preferences.skip_unseen, volume, mudo) = renpy._voz_prefs
+                _preferences.skip_unseen, volume, mudo, persistent._file_page, persistent.rw_retomada_ativa,
+                _preferences.self_voicing) = renpy._voz_prefs
             _preferences.set_mute("voice", mudo)
             _preferences.volumes["voice"] = volume
             del renpy._voz_prefs
@@ -182,3 +184,54 @@ testsuite voz_cena:
         assert eval rw_pausa == ligada
         advance until "Fecha a porta e deixa a luz acesa."
         assert eval not rw_pausa
+
+    testcase retomada:
+        parameter modo = ["partida", "menu", "ausente", "leitura"]
+        $ persistent.rw_retomada_ativa = True
+        $ persistent.texto_maior = modo == "menu"
+        $ chosen_job = "startup"
+        $ agenda_entrar_semana(3)
+        $ RW_VOZ_CENAS["semana_b164afbc"] = dict(quem="st_mentora", arquivo=("audio/voz/ausente.ogg" if modo == "ausente" else rw_tom))
+        run Jump("rw_teste_partida")
+        pause until "Ponto da partida."
+        $ renpy.save("8-4", extra_json={"_ctime": time.time() - 96 * 3600})
+        if eval modo == "menu":
+            run MainMenu(confirm=False)
+            pause until screen "main_menu"
+            $ persistent._file_page = "8"
+            run ShowMenu("load")
+            pause until screen "load"
+            click id "slot_4"
+            click id "partida_continuar"
+        else:
+            if eval modo == "leitura":
+                $ _preferences.self_voicing = "debug"
+            run FileLoad("8-4", slot=True, confirm=False)
+        pause until screen "retomada_resumo" timeout 15
+        assert id "retomada_fala"
+        pause .3
+        if eval modo in ("ausente", "leitura"):
+            assert not id "retomada_repetir"
+            assert eval not renpy.music.is_playing("voice")
+            keysym "game_menu"
+        else:
+            assert eval renpy.music.get_playing("voice") == rw_tom
+            screenshot rw_insp.cap("voz_retomada", modo == "menu")
+            run Stop("voice", fadeout=0)
+            keysym "K_RIGHT"
+            run Function(renpy.restart_interaction)
+            assert eval not renpy.music.is_playing("voice")
+            run Show("confirm", message=layout.QUIT, yes_action=Hide("confirm"), no_action=Hide("confirm"))
+            pause until screen "confirm"
+            click "Não"
+            pause until screen "retomada_resumo"
+            assert eval not renpy.music.is_playing("voice")
+            click id "retomada_repetir"
+            assert eval renpy.music.get_playing("voice") == rw_tom
+            if eval modo == "menu":
+                click id "retomada_desligar"
+            else:
+                click id "retomada_continuar"
+        pause until not screen "retomada_resumo"
+        assert eval not renpy.music.is_playing("voice")
+        $ renpy.unlink_save("8-4")

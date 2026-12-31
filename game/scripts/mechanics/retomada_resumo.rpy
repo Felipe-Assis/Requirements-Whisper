@@ -4,6 +4,7 @@ default persistent.rw_retomada_ativa = True
 define RETOMADA_AUSENCIA = 72 * 3600
 
 init 13 python:
+    import hashlib as _retomada_hash
     import time as _retomada_time
 
     class _RetomadaVolta(NoRollback):
@@ -63,6 +64,8 @@ init 13 python:
             if semana in AGENDA_FALAS_SEMANA[c["rota"]]:
                 r["quem"] = AGENDA_MENTORES[c["rota"]]
                 r["fala"] = agenda_fala_abertura(semana, c["rota"])
+                r["voz_id"] = "semana_" + _retomada_hash.md5(r["fala"].encode("utf-8")).hexdigest()[:8]
+                r["voz_pendente"] = True
         return r
 
     def retomada_depois_de_carregar():
@@ -86,7 +89,15 @@ init 13 python:
         mostrar = retomada_volta.dados is not None and not main_menu and not _menu and not renpy.get_screen("confirm")
         if mostrar and not renpy.get_screen("retomada_resumo"):
             renpy.show_screen("retomada_resumo")
+            # O resumo é novo mesmo quando a fala de baixo volta de um save.
+            # A pergunta de sair pode ocultá-lo e mostrá-lo de novo.
+            r = retomada_volta.dados
+            if r.pop("voz_pendente", False) and not renpy.is_skipping():
+                arquivo = rw_voz_arquivo(r["voz_id"], baixar=True)
+                if arquivo:
+                    renpy.music.play(arquivo, channel="voice", loop=False)
         elif not mostrar and renpy.get_screen("retomada_resumo"):
+            rw_voz_cortar()
             renpy.hide_screen("retomada_resumo")
 
     config.interact_callbacks.append(retomada_acompanhar)
@@ -147,7 +158,19 @@ screen retomada_painel(r):
                         vbox:
                             xsize 800
                             spacing 4
-                            text AMIGOS_DATA[r["quem"]]["name"] style "nb_texto" size (tam - 4) bold True color "#ff9c7a"
+                            hbox:
+                                spacing 22
+                                text AMIGOS_DATA[r["quem"]]["name"] style "nb_texto" size (tam - 4) bold True color "#ff9c7a" yalign 0.5
+                                $ gravacao = rw_voz_arquivo(r["voz_id"])
+                                if gravacao:
+                                    key "K_r" action Play("voice", gravacao)
+                                    textbutton _("Repetir"):
+                                        id "retomada_repetir"
+                                        style "painel_botao"
+                                        text_size (tam - 4)
+                                        padding (16, 6)
+                                        alt _("Repetir fala. Tecla R.")
+                                        action Play("voice", gravacao)
                             text r["fala"] style "nb_texto" size tam id "retomada_fala"
             hbox:
                 spacing 24

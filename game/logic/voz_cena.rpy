@@ -6,7 +6,7 @@ init 21 python:
     RW_VOZ_ARQUIVOS = {fala["arquivo"] for fala in RW_VOZ_CENAS.values()}
 
     def rw_voz_ligada():
-        return (persistent.rw_voz_cenas and _preferences.language is None
+        return (persistent.rw_voz_cenas and _preferences.language is None and not _preferences.self_voicing
                 and all(_preferences.get_volume(m) > 0 and not _preferences.get_mute(m)
                         for m in ("voice", "main")))
 
