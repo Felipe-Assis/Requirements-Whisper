@@ -26,6 +26,7 @@ label louca_segunda_saude:
     $ jogos_conversas.add("segunda_developer_test")
     show developer_test thinking at sa_lugar(center_zoom)
     with dissolve
+    "{i}Na volta da pausa, [NOME_DEVELOPER_TEST] repara no Cabe Mais Um na tela do seu celular.{/i}"
     developer_test "Cabe Mais Um? Nem me mostra. Abri na fila da padaria e a fila andou sem mim."
     menu (tipo="conversa"):
         "E o pão?":
@@ -40,6 +41,7 @@ label louca_segunda_startup:
     $ jogos_conversas.add("segunda_st_mobile")
     show st_mobile neutral at planos_posicao(center_zoom)
     with dissolve
+    "{i}[NOME_ST_MOBILE] abre o Cabe Mais Um no celular dele, solta uma panela e vira a tela para você.{/i}"
     st_mobile "Olha como a peça amassa um tiquinho quando cai. É isso que eu quero aprender a fazer."
     menu (tipo="conversa"):
         "Eu nem tinha reparado":
@@ -54,6 +56,7 @@ label louca_segunda_corporativo:
     $ jogos_conversas.add("segunda_co_dev")
     show co_dev neutral at corp_pos(760, 0.58)
     with dissolve
+    "{i}[NOME_CO_DEV] chega com o Cabe Mais Um aberto no celular dele.{/i}"
     co_dev "Baixei só pra ver como era feito. Fui dormir uma da manhã."
     menu (tipo="conversa"):
         "E descobriu como é feito?":

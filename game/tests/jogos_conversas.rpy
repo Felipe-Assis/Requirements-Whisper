@@ -532,6 +532,15 @@ testsuite jogos_conversas:
         click id "choice_opcao_0"
         advance until "Fim da conversa."
         assert eval rw_jgc_intocado() == rw_jgc["antes"] and not renpy.showing(rw_jgc_cid)
+        # Quem só descansa também entende do que o colega está falando.
+        $ jogos_conversas.discard("segunda_" + rw_jgc_cid)
+        run Jump("rw_jgc_cena")
+        advance until screen "choice"
+        click "Descansar"
+        advance until eval rw_jgc_ouve() and renpy.get_screen("choice") and renpy.showing(rw_jgc_cid)
+        assert eval "Cabe Mais Um" in rw_jgc["lido"][-2] and rw_jgc["lido"][-2].startswith("{i}")
+        click id "choice_opcao_0"
+        advance until "Fim da conversa."
         # Desistir na lista: vem a cena de descanso, e ninguém comenta de novo.
         run Jump("rw_jgc_cena")
         advance until screen "choice"
