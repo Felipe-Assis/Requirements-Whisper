@@ -298,18 +298,19 @@ testsuite evo_aplicativos:
     testcase sete_salvam_carregam_e_voltam_uma_fala:
         parameter caso = [("vagas", None, 1, "startup", "vagas_ler_corporativo"), ("tocador", "primeiro_favor", 5, "startup", "tocador_faixa_joice_media"), ("wiki", "wiki_central", 3, "corporativo", "wiki_aba_hist"), ("copa", "combinar_copa", 3, "saude", "copa_app_rodadas"), ("joice", "pagina_joice", 3, "saude", "joice_aba_pode"), ("contas", "conta_sopa", 4, "startup", "contas_aba_copia"), ("portal", "portal_aluno", 8, "corporativo", "portal_pag_senha")]
         $ rw_apl_id, rw_apl_evento, rw_apl_n, rw_apl_rota, rw_apl_toque = caso
+        # As trocas de um bloco python só chegam à partida quando ele acaba; por isso vêm antes.
+        $ rw_apps_lidos, rw_apps_recados, cel_avisos_vistos = set(), {}, set()
+        $ joice_conhecida, atelie_pecas = True, []
+        $ wiki_feito, co_reg_inspecao, mentoria_passos = [], True, {}
+        $ portal_senha, rede_convite = None, "contado"
+        $ rw_player_owned, rw_player_found = True, ["joice_calma", "joice_media"]
         python:
             rw_apps_repor()
-            rw_apps_lidos, rw_apps_recados, cel_avisos_vistos = set(), {}, set()
             rw_apl_semana(rw_apl_n, rw_apl_rota)
             if rw_apl_evento:
                 rw_app_apresentar(rw_apl_evento, rw_apl_rota, rw_apl_n)
             else:
                 rw_app_avisar("vagas", "aceita", rw_apl_rota, rw_apl_n)
-            joice_conhecida, atelie_pecas = True, []
-            wiki_feito, co_reg_inspecao, mentoria_passos = [], True, {}
-            portal_senha, rede_convite = None, "contado"
-            rw_player_owned, rw_player_found = True, ["joice_calma", "joice_media"]
             rw_player_select("joice_calma")
             if rw_apl_id == "copa":
                 favor_iniciar("copa_aterro")
@@ -609,7 +610,8 @@ testsuite evo_aplicativos:
             click id "copa_recebimento"
             advance until screen "copa_site"
             assert eval any("Falei com os quatro!" in h.what for h in _history_list) and not copa_faltam()
-        run Return(("formato", "comparacao_curta"))
+        keysym "K_PAGEDOWN"
+        click "Antigo e novo lado a lado; motivo depois"
         pause until eval copa_estado()["formato"] == "comparacao_curta"
         advance until screen "copa_site"
         assert eval any("‘Mudou de duas para quatro e meia’" in h.what for h in _history_list)
@@ -697,6 +699,11 @@ testsuite evo_aplicativos:
         click id "contas_aba_vale"
         pause 0.1
         assert eval contas_folha("vale")["trava"] and contas_quantas(contas_folha("vale")) == 4
+        # "Contas somadas" e a conta que falta cabem na coluna.
+        $ favor_escolher("conta_sopa", "copia", {"v": ("", "80", "60", "80", ""), "ate": 6, "trava": True, "cima": True})
+        click id "contas_aba_copia"
+        pause 0.1
+        screenshot rw_insp.cap("contas_celular_falta", maior)
         keysym "K_ESCAPE"
         pause until not screen "app_contas"
 
