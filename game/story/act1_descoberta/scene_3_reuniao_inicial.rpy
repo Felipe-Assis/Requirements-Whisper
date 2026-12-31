@@ -52,11 +52,11 @@ label scene_3_reuniao_inicial:
     hide developer_ai
     show developer_quality mesa positive at reuniao_perto
     with dissolve
-    $ registrar("saude_reg_ciclo")
     $ cam25_sai()
     developer_requirements "É assim que a gente organiza o trabalho aqui. Daí a gente volta a ouvir quem usa."
     $ advance_minutes(6)
     developer_quality "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?" id scene_3_reuniao_inicial_e70031a8
+    $ registrar("saude_reg_ciclo")
     $ advance_minutes(2)
 
     # A ligação da primeira tarde volta como exemplo. As três fases ajudam; nenhuma é a única certa.

@@ -202,6 +202,7 @@ label agenda_noite(semana, noite, mesmo_dia=False):
         return
     if im_bloco_concluido(semana, noite):
         return
+    $ cena_dia(noite)
     $ renpy.dynamic("agenda_desl")
     if persistent.im_pular:
         if not mesmo_dia:

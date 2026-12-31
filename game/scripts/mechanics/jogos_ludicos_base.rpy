@@ -51,6 +51,7 @@ style jl_principal is jl_botao:
     insensitive_background Solid("#132f2b")
 style jl_principal_text is jl_botao_text:
     color "#0b2522"
+    insensitive_color "#7f9a94"
     bold True
 style jl_etiqueta is frame:
     background Solid("#0b2522e6")

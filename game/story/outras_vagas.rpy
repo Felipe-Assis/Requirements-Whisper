@@ -24,7 +24,8 @@ label cozinha_outra_vaga:
     if not momento_falta("outra_vaga"):
         return
     $ momento_marcar("outra_vaga")
-    $ renpy.dynamic("ov_abrir", ov_vistas=[], game_hour=21, game_minute=10, cel_dia=(7, cozinha_dia()))
+    $ renpy.dynamic("ov_abrir", ov_vistas=[], game_hour=21, game_minute=10)
+    $ cena_dia(cozinha_dia())
     $ cam25_corta()
     scene bg cozinha_noite
     show npc_roommate neutral at planos_pessoa(1210, 1500, 0.92)
@@ -90,7 +91,8 @@ label vaga_linha_no_quarto:
 label recado_rafa_almoco:
     if not rafa_almoco_apagado or papo_entregue("npc_roommate", "chega:rafa_almoco") or not recados_cabe(de="npc_roommate"):
         return
-    $ renpy.dynamic(game_hour=7, game_minute=58, cel_dia=(7, "sabado" if cozinha_dia() == "sexta" else "domingo"))
+    $ renpy.dynamic(game_hour=7, game_minute=58)
+    $ cena_dia("sabado" if cozinha_dia() == "sexta" else "domingo")
     $ cam25_corta()
     scene bg quarto_manha
     with dissolve

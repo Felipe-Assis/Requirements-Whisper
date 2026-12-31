@@ -56,6 +56,7 @@ label co_18_implantacao_avaliacao:
         co_qualidade "Hoje você lê o roteiro em voz alta e confere cada passo. Vou deixar o terminal com quem conseguiu dormir. Você não fez nada de errado, só quero evitar um erro por cansaço."
 
     $ cam25_sai()
+    $ cena_dia("sabado")
     $ set_time(0, 5)
     scene bg sala_servidores_neide
     with fade
@@ -242,6 +243,7 @@ label co_18_implantacao_avaliacao:
 
     play music music_office_motivated fadein 1.5
     $ cam25_sai()
+    $ cena_dia("segunda")
     $ set_time(15, 0)
     $ telas_etapa = "reaberto"
     scene bg central_atendimento_tarde

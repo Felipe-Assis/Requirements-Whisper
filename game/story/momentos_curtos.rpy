@@ -79,6 +79,7 @@ label momentos_da_semana(semana):
 
 # Também é por aqui que quem foi direto ao currículo conhece os dois papéis.
 label momento_a_lista:
+    $ cena_dia("domingo")
     $ momento_marcar("lista")
     $ cam25_corta()
     scene bg cozinha_noite
@@ -99,6 +100,7 @@ label momento_a_lista:
 
 # O nome do label e a marca "mangas" vêm da primeira versão da cena e continuam nos saves.
 label momento_tres_mangas:
+    $ cena_dia("domingo")
     $ momento_marcar("mangas")
     $ cam25_corta()
     scene bg quarto_noite
@@ -269,6 +271,7 @@ screen momento_contatos():
 # ---------------- semana 2: a louça de hoje ----------------
 
 label momento_louca_de_hoje:
+    $ cena_dia("domingo")
     $ momento_marcar("louca")
     $ renpy.dynamic("rw_audio_moment")
     $ rw_audio_direct("pia_louca")
@@ -347,6 +350,7 @@ init python:
             renpy.restart_interaction()
 
 label momento_o_pudim:
+    $ cena_dia("sabado")
     $ momento_marcar("pudim")
     $ momento_pudim = {"vez": 0, "quem": "", "mov": 0}
     $ cam25_corta()
@@ -452,6 +456,7 @@ screen momento_pudim_mesa():
 # ---------------- passagem para a semana 5: a fórmula ----------------
 
 label momento_a_formula:
+    $ cena_dia("domingo")
     $ momento_marcar("formula")
     $ cam25_corta()
     scene bg quarto_noite
@@ -483,6 +488,7 @@ label momento_a_formula:
 # ---------------- caminho da semana 6: o aviso ----------------
 
 label momento_o_aviso:
+    $ cena_dia("sabado")
     $ momento_marcar("aviso")
     $ cam25_corta()
     scene bg campus_sala_dia

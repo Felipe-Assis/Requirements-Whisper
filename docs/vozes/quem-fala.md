@@ -24,20 +24,22 @@ Nenhum lote tem fala do telefone da `scene_2`, nem das cenas 12 e 20. Da cena 3 
 
 A Claire (`st_claire`) é estrangeira, e as quatro mensagens de voz dela, em `st_15_gestao.rpy`, são feitas fora do Higgs. Por isso ela não tem lote, nem direção de emoção, nem gravação de referência em `elenco.json`, e o `gera.py` nunca a vê.
 
-O jogo a trata como as outras. O `tools/voz_cena.py` pega do roteiro toda fala de quem está em `FORA_DO_HIGGS` e a põe no grupo `fora-do-higgs` do `voz_cena.json`. Falta só o áudio, em `game/audio/voz/st_claire/<identificador>.ogg`. O "(mensagem de voz)" do começo aparece na tela e não se fala.
+O jogo a trata como as outras. O `tools/voz_cena.py` pega do roteiro toda fala de quem está em `FORA_DO_HIGGS` e a põe no grupo `fora-do-higgs` do `voz_cena.json`. O áudio fica em `game/audio/voz/st_claire/<identificador>.ogg`. O "(mensagem de voz)" do começo aparece na tela e não se fala.
 
-| Identificador | Como começa |
-|---|---|
-| `st_15_audio_claire_72158326` | Oi, Bia! Aqui é a Claire, do quarto de cima. |
-| `st_15_audio_claire_b46b1992` | Mas tem um botão que eu não entendi. |
-| `st_15_audio_claire_aa50d6cc` | Eu não quero jogar o meu dinheiro longe, Bia. |
-| `st_15_audio_claire_dd0e3d41` | Ah! Hoje tem bolo aqui em casa. Traz café? |
+A voz é do Maya1, que fala português com sotaque de quem aprendeu depois. Foram 12 tomadas das duas primeiras, 18 da terceira e 6 da última. A escolha olhou o que o reconhecedor entendeu, as pausas e a curva da voz. A receita está em [claire.py](claire.py). Volume igual ao das outras vozes, com pausa longa encurtada para meio segundo. Falta a escuta do dono.
+
+| Identificador | Como começa | Tomada |
+|---|---|---|
+| `st_15_audio_claire_72158326` | Oi, Bia! Aqui é a Claire, do quarto de cima. | 1a-2 |
+| `st_15_audio_claire_b46b1992` | Mas tem um botão que eu não entendi. | 2-0 |
+| `st_15_audio_claire_aa50d6cc` | Eu não quero jogar o meu dinheiro longe, Bia. | 3a-5 |
+| `st_15_audio_claire_dd0e3d41` | Ah! Hoje tem bolo aqui em casa. Traz café? | 4-1 |
 
 ## O que fica sem voz
 
 - Quem joga, a narração, as opções e as mensagens escritas.
 - A fala que cita o nome de quem joga. Por isso a Tainá começa quando apresenta o Otávio: a primeira fala dela cita o nome, e as três seguintes mudam na `evo/3a`.
-- No jogo do robô, o que a Yasmin e o Samuel dizem sobre a tira. O programa escolhe esses textos na hora, e eles não têm identificador de fala. O mesmo vale para o Jorge e o Kauã na tela da porta e da luz, dentro do incidente.
+- O que o Jorge e o Kauã dizem na tela da porta e da luz, dentro do incidente.
 - Na reunião inicial da Saúde, as falas com DBDiagram, Cypress, Jest, Jenkins e GitLab CI. São nomes em inglês no meio da frase, difíceis de acertar. Heitor, César e Lucas falam em outros pontos.
 
 A pergunta que aparece junto das opções de um menu também toca voz. É o caso do Rafa contando os pés na porta.

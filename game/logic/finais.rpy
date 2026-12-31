@@ -8,8 +8,9 @@
 
 # Finais e faixas já vistos neste aparelho: {"carreira": [ids], "vida": [ids],
 # "rotas": {id: rota em que o final apareceu}, "faixas": {rota: letra},
-# "melhores": {rota: {"letra", "total", "pontos": {parte: inteiro}}}}.
-# "faixas" é o registro das rotas concluídas: vale a rota, porque duas podem ter o mesmo final.
+# "melhores": {rota: {"letra", "total", "pontos": {parte: inteiro}}},
+# "concluidas": {rota: [ilustrações do curta que a última conclusão mostrou]}}.
+# "faixas" é o que o álbum e o portal mostram; "concluidas" libera a Bia e os filmes (finais_concluidas).
 default persistent.rw_finais = None
 
 init python:
@@ -303,6 +304,12 @@ init python:
             frases.append(finais_txt(_("Quem ficou mais distante: {nomes}."), nomes=finais_lista(longe)))
         return frases
 
+    FINAIS_SEMANA7 = {
+        "saude": _("Semana 7: você viu [NOME_JOICE] testar a receita de [NOME_SAUDE_NPC_RECEPCAO]."),
+        "startup": _("Semana 7: você ajudou [NOME_ST_CEO] a escrever o texto da loja."),
+        "corporativo": _("Semana 7: você ajudou [NOME_CO_DEV] com a agenda do salão da madrinha dele."),
+    }
+
     def _finais_momentos_vida(rota):
         frases = []
         for f in finais_favores():
@@ -321,6 +328,8 @@ init python:
         if semanas:
             frases.append(finais_txt(_("Encontro com [NOME_JOICE] na semana {semanas}.") if len(semanas) == 1
                 else _("Encontros com [NOME_JOICE] nas semanas {semanas}."), semanas=finais_lista(str(s) for s in semanas)))
+        # O encontro opcional da semana 7 vale um ponto em finais_passeios.
+        frases += [finais_txt(FINAIS_SEMANA7[r]) for r in getattr(store, "encontros_semana7", {}) if r in FINAIS_SEMANA7]
         return frases
 
     def _finais_momentos_extras(rota):
@@ -401,6 +410,14 @@ init python:
                 "rotas": {i: r for i, r in (dado.get("rotas") or {}).items() if r in ROUTES},
                 "faixas": {r: l for r, l in (dado.get("faixas") or {}).items() if r in ROUTES and l in FINAIS_LETRAS}}
 
+    def finais_concluidas():
+        """{rota: as ilustrações do curta que a última conclusão mostrou}. Fica à parte do álbum: zerar
+        isto fecha o caso da Bia e os filmes de outras partidas, e não apaga final, letra nem melhor partida."""
+        dado = persistent.rw_finais
+        dado = dado.get("concluidas") if hasattr(dado, "get") else None
+        return {r: [c for c in CURTA_FILME[r] if c in (cenas or ())]
+                for r, cenas in (dado.items() if hasattr(dado, "items") else ()) if r in ROUTES}
+
     def finais_pontos_inteiros(r):
         return {p: int(round(v)) for p, v in r["pontos"].items()}
 
@@ -421,8 +438,9 @@ init python:
         """Guarda no álbum o que acabou de aparecer: um final ("carreira" ou "vida") ou a melhor letra da rota ("faixas")."""
         rota = current_route()
         album = finais_album()
-        melhores = finais_melhores()
+        melhores, concluidas = finais_melhores(), finais_concluidas()
         if chave == "faixas":
+            concluidas[rota] = curta_cenas()
             r = finais_ranking(rota)
             fid = r["letra"]
             anterior = melhores.get(rota)
@@ -437,7 +455,7 @@ init python:
             if fid not in album[chave]:
                 album[chave].append(fid)
             album["rotas"].setdefault(fid, rota)
-        persistent.rw_finais = dict(album, melhores=melhores)
+        persistent.rw_finais = dict(album, melhores=melhores, concluidas=concluidas)
         renpy.save_persistent()
 
     def finais_album_total():

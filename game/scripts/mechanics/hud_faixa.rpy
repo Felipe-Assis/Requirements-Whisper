@@ -255,18 +255,18 @@ init 10 python:
             return HBox(*[Transform(p, xysize=(parte, lado), fit="contain") for p in img])
         return Transform(img, xysize=(lado, lado), fit="contain")
 
-    def hud_ouvinte_inventario(item_name):
+    def hud_ouvinte_inventario(item_name, detalhe=""):
         nome = ITENS_NOME.get(item_name, item_name.replace("_", " ").capitalize())
         img = "item " + item_name if renpy.has_image("item " + item_name) else None
-        hud_avisar({"tipo": "entrada", "titulo": _("Na mochila"), "nome": __(nome), "img": img,
+        hud_avisar({"tipo": "entrada", "titulo": _("Na mochila"), "nome": __(nome), "detalhe": detalhe, "img": img,
                     "voo": img is not None})
 
-    def hud_ouvinte_acesso(nome):
-        # Acesso liberado e kit preparado: avisos de texto, sem objeto entrando na própria mochila.
+    def hud_ouvinte_acesso(nome, item=None):
+        # A mochila não entra nela mesma: aviso de texto. O kit chega junto do objeto que o completou.
         if nome == "mochila":
             hud_avisar({"tipo": "texto", "titulo": _("Acesso liberado"), "nome": _("Mochila disponível")})
         else:
-            hud_avisar({"tipo": "texto", "titulo": _("Mochila"), "nome": _("Kit preparado")})
+            hud_ouvinte_inventario(item, __("Kit preparado"))
 
     def hud_ouvinte_movimento(evento, item, quem):
         # Empréstimo e devolução são movimentos, não aquisição de objeto novo.
@@ -597,11 +597,13 @@ screen hud_aviso_cartao(a, w=HUD_COLUNA_W):
         $ img = hud_imagem(a.get("img"), 60) or (Transform(a["icone"], xysize=(56, 56), fit="contain") if a.get("icone") else None)
     frame:
         background Solid("#0f1a22ee")
+        # A barra acompanha o cartão quando o texto maior passa de duas linhas.
+        foreground Transform(Solid(cor), xsize=6)
         xsize w
+        yminimum 84
         padding (0, 0)
         hbox:
-            add Solid(cor, xysize=(6, 84))
-            null width 12
+            null width 18
             if tipo == "energia":
                 # Ícone: os dez quadrados da faixa, cheios até o valor novo (forma, não só cor).
                 grid 5 2:

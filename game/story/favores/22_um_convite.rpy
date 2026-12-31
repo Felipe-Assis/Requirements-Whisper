@@ -103,6 +103,8 @@ label encontro_joice(ultima=False):
     $ renpy.dynamic("ej", "ej_hora", "ej_lembrancas", "ej_n", "ej_fala", "ej_respostas", "ej_escolha", "ej_pendencia", "ej_aceita", "ej_clima", "ej_look", "ej_roupa", "ej_cg", "ej_outra", "ej_fim", "ej_perdeu")
     $ ej = dict(encontro_marcado)
     $ ej_hora = (game_hour, game_minute, show_clock)
+    if not ultima:
+        $ cena_dia("domingo" if ej["hora"].startswith("domingo") else "sabado")
     $ encontro_dia = 0
     $ ej_lembrancas = encontro_lembrancas()
     # A hora do encontro vale só aqui: o relógio da semana não anda.

@@ -4,7 +4,7 @@
 # -------------------------------
 # A Bia pede ajuda com um lembrete que a clínica mandou ao GranaGo sem perguntar a ela. Quem joga
 # chama duas pessoas, lê o registro e escreve a regra. Nada aqui muda nota, amizade ou conquista.
-# Só as rotas concluídas vêm de outras partidas: quem não é da rota desta partida se apresenta.
+# Só as rotas concluídas vêm de outras partidas: quem não é da rota desta partida se apresenta, uma vez.
 
 # Casos já resolvidos nesta partida: {"dupla": [ids], "quem": id, "ja": id}.
 default empresas_feitos = []
@@ -19,15 +19,18 @@ init python:
         "developer_requirements": {"rota": "saude", "onde": _("Clínica"),
             "sabe": _("Sabe como a clínica cadastra e avisa os pacientes."),
             "prazer": _("Prazer, eu sou a Emily. Cuido dos requisitos do ByeByeFumo, o sistema da clínica."),
-            "oi": _("Oi, [player_name]! Mal devolveu o crachá e já arrumou serviço?")},
+            "oi": _("Oi, [player_name]! Mal devolveu o crachá e já arrumou serviço?"),
+            "volta": _("Oi de novo, [player_name]! Hoje eu já vim com o cadastro da clínica aberto.")},
         "st_techlead": {"rota": "startup", "onde": _("GranaGo"),
             "sabe": _("Sabe o que o aplicativo recebe de fora."),
-            "prazer": _("Otávio, do GranaGo. Se entrou coisa errada no aplicativo, entrou pela minha porta."),
-            "oi": _("[player_name]! Já te contei do dia em que ninguém me ligou? Não foi hoje.")},
+            "prazer": _("Sou o Otávio, do GranaGo. Me diz a hora que apareceu o aviso, que eu procuro aqui por onde ele entrou."),
+            "oi": _("[player_name]! Já te contei do dia em que ninguém me ligou? Não foi hoje."),
+            "volta": _("De novo eu, [player_name]. Já deixei a lista de avisos aberta aqui.")},
         "co_mentora": {"rota": "corporativo", "onde": _("Grupo Vértice"),
             "sabe": _("Sabe ler registros e achar quem fez o quê."),
             "prazer": _("Valéria, do Grupo Vértice. Passo boa parte do dia lendo registro para saber quem fez o quê."),
-            "oi": _("Que bom ver você de novo, [player_name]. Vamos por partes, como sempre.")},
+            "oi": _("Que bom ver você de novo, [player_name]. Vamos por partes, como sempre."),
+            "volta": _("Que bom que você me chamou outra vez, [player_name]. Vamos ler o registro com calma.")},
     }
     EMPRESAS_ROTAS = {"saude": _("ByeByeFumo"), "startup": _("GranaGo"), "corporativo": _("Compasso")}
     # (hora, de quem é a linha, o que aconteceu)
@@ -47,7 +50,7 @@ init python:
             2: _("Achei. A gente nem perguntou, e mandou assim mesmo."),
         },
         "st_techlead": {
-            3: _("Chegou, e em um minuto a gente aceitou sem estranhar. Essa porta também ficou aberta."),
+            3: _("Saiu da clínica às oito e dois. Às oito e três o GranaGo já tinha aceitado, sem conferir se a Bia deixou."),
             4: _("Às 08:04 ela descobriu, olhando pro celular. O erro já tinha dois minutos."),
         },
         "co_mentora": {
@@ -83,30 +86,32 @@ init python:
         "co_mentora": {
             "autorizacao": _("E fica registrado quem perguntou, quando, e o que a pessoa respondeu."),
             "aviso": _("Registro nós vamos ter. Autorização, ainda não."),
-            "nunca": _("Resolve o risco. E leva junto a parte que ajudava."),
+            "nunca": _("A clínica para de mandar os lembretes. E como fica quem pediu para receber?"),
         },
     }
     EMPRESAS_BIA_QUEM = {
         "autorizacao": _("Agora ele pergunta antes! Era só isso que eu queria."),
         "aviso": _("Então ele me avisa, mas eu não posso dizer não?"),
-        "nunca": _("Seguro ficou. Só que agora não vem lembrete nenhum, nem o que eu queria."),
+        "nunca": _("Peraí, se eu quiser que ele me lembre da consulta de quinta, também não dá mais?"),
     }
     EMPRESAS_BIA_JA = {
-        "contar": _("E vocês me contaram o que já tinha saído. Isso eu não esperava. Gostei."),
+        "contar": _("Ah, e aqui diz que vocês apagaram o primeiro aviso. Gostei de saber. Eu ia ficar procurando ele."),
         "apagar": _("Mas o lembrete antigo sumiu, e ninguém me explicou nada. Fiquei achando que era defeito."),
         "deixar": _("Mas o lembrete antigo continua aqui, olha. O que já foi mandado não conta?"),
     }
-    # Quem ficou de fora escreve depois. O nome vem no recado de quem ainda não conhece você.
+    # Quem ficou de fora escreve depois: (nome, como soube, o que pensou). O nome vem no recado de quem ainda
+    # não conhece você. Quem já esteve numa reunião conhece o caso, e a Bia só mostrou a regra.
     EMPRESAS_RECADOS = {
-        "developer_requirements": (_("Aqui é a Emily, do ByeByeFumo. "), _("A Bia me contou do lembrete. Amanhã eu vejo se aconteceu com mais alguém da clínica.")),
-        "st_techlead": (_("Aqui é o Otávio, do GranaGo. "), _("A Bia me contou do lembrete. Agora eu quero saber o que mais a gente aceita sem perguntar.")),
-        "co_mentora": (_("Aqui é a Valéria, do Grupo Vértice. "), _("A Bia me contou do caso. Fiquei com uma pergunta: daqui a seis meses, quem confere se a regra ainda vale?")),
+        "developer_requirements": (_("Aqui é a Emily, do ByeByeFumo. "), _("A Bia me contou do lembrete. "), _("Amanhã eu vejo se aconteceu com mais alguém da clínica.")),
+        "st_techlead": (_("Aqui é o Otávio, do GranaGo. "), _("A Bia me contou do lembrete. "), _("Agora eu quero saber o que mais a gente aceita sem perguntar.")),
+        "co_mentora": (_("Aqui é a Valéria, do Grupo Vértice. "), _("A Bia me contou do caso. "), _("Fiquei com uma pergunta: daqui a seis meses, quem confere se a regra ainda vale?")),
     }
+    EMPRESAS_RECADO_VOLTA = _("A Bia me mostrou a regra nova. ")
 
     def empresas_rotas():
         """As rotas concluídas neste aparelho, na ordem do portal."""
-        faixas = finais_album()["faixas"]
-        return [r for r in ROUTES if r in faixas]
+        concluidas = finais_concluidas()
+        return [r for r in ROUTES if r in concluidas]
 
     def empresas_pode():
         return len(empresas_rotas()) >= 2
@@ -114,11 +119,17 @@ init python:
     def empresas_nome(cid):
         return finais_txt(AMIGOS_DATA[cid]["name"])
 
+    def empresas_reuniu(cid):
+        """A pessoa já esteve num caso resolvido nesta partida?"""
+        return any(cid in caso["dupla"] for caso in store.empresas_feitos)
+
     def empresas_situacao(cid):
         """O que a tela diz de cada pessoa, sem supor amizade de outra partida."""
         rota = EMPRESAS_GENTE[cid]["rota"]
         if rota == current_route():
             return __("Trabalhou com você nesta partida.")
+        if empresas_reuniu(cid):
+            return __("Vocês se conheceram ajudando a Bia.")
         if rota in empresas_rotas():
             return __("Você já concluiu esta rota. Nesta partida, vocês ainda não se conhecem.")
         return __("Rota ainda não jogada. Vocês ainda não se conhecem.")
@@ -137,8 +148,19 @@ init python:
         if not store.empresas_feitos:
             return None
         cid = next(c for c in EMPRESAS_GENTE if c not in store.empresas_feitos[-1]["dupla"])
-        inicio, texto = EMPRESAS_RECADOS[cid]
-        return (empresas_nome(cid), ("" if EMPRESAS_GENTE[cid]["rota"] == current_route() else __(inicio)) + __(texto))
+        nome, soube, pensou = EMPRESAS_RECADOS[cid]
+        if empresas_reuniu(cid):
+            return (empresas_nome(cid), __(EMPRESAS_RECADO_VOLTA) + __(pensou))
+        return (empresas_nome(cid), ("" if EMPRESAS_GENTE[cid]["rota"] == current_route() else __(nome)) + __(soube) + __(pensou))
+
+    def empresas_chegada(cid):
+        """Como a pessoa cumprimenta: de volta a outra reunião, da sua rota, ou se apresentando."""
+        fala = "volta" if empresas_reuniu(cid) else "oi" if EMPRESAS_GENTE[cid]["rota"] == current_route() else "prazer"
+        return finais_txt(EMPRESAS_GENTE[cid][fala])
+
+    def empresas_regrar(parte, valor):
+        setattr(store, "empresas_" + parte, valor)
+        renpy.restart_interaction()
 
     def empresas_chamar_quem(cid):
         lista = store.empresas_dupla
@@ -209,7 +231,7 @@ label empresas_caso:
     with dissolve
     $ emp_c = [emp_a, emp_b]
     while emp_c:
-        $ emp_fala = finais_txt(EMPRESAS_GENTE[emp_c[0]]["oi" if EMPRESAS_GENTE[emp_c[0]]["rota"] == current_route() else "prazer"])
+        $ emp_fala = empresas_chegada(emp_c[0])
         $ renpy.say(getattr(store, emp_c[0]), "[emp_fala]")
         $ emp_c = emp_c[1:]
     "{i}O registro está aberto na tela. São cinco linhas, das 08:00 às 08:04.{/i}"
@@ -417,7 +439,7 @@ screen empresas_regra():
                     text_size epi_tam(26)
                     id ("empresas_quem_" + chave)
                     selected empresas_quem == chave
-                    action SetVariable("empresas_quem", chave)
+                    action Function(ui_manter_tela, empresas_regrar, "quem", chave)
             null height 6
             text _("E o que já foi mandado?") style "nb_secao" size epi_tam(27)
             for chave, texto in EMPRESAS_JA:
@@ -427,7 +449,7 @@ screen empresas_regra():
                     text_size epi_tam(26)
                     id ("empresas_ja_" + chave)
                     selected empresas_ja == chave
-                    action SetVariable("empresas_ja", chave)
+                    action Function(ui_manter_tela, empresas_regrar, "ja", chave)
             null height 6
             textbutton _("Mostrar para a Bia"):
                 style "painel_principal"
@@ -435,7 +457,8 @@ screen empresas_regra():
                 id "empresas_fechar"
                 sensitive pronta
                 action Return(True)
-    use celular_corpo(0.79, papel=AlphaMask(Fixed(Solid("#e8ecef"), Solid("#3b4a5c", ysize=110), xysize=(612, 1008)), "gui/celular/mascara.png")):
+    # O fundo já escureceu ali em cima: o véu do aparelho cobriria a coluna de escolhas.
+    use celular_corpo(0.79, veu=False, papel=AlphaMask(Fixed(Solid("#e8ecef"), Solid("#3b4a5c", ysize=110), xysize=(612, 1008)), "gui/celular/mascara.png")):
         text _("O celular da Bia") style "cel_texto" size epi_tam(27) bold True pos (34, 44)
         vbox:
             pos (26, 134)

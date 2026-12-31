@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import textwrap
 import time
+from types import SimpleNamespace
 
 RAIZ = Path(__file__).resolve().parents[2]
 GAME = RAIZ / "game"
@@ -33,7 +34,10 @@ def previsao():
     # A mesma função pura usada pelo celular e pela suíte evo_tempo.
     texto = (GAME / "data/tempo.rpy").read_text(encoding="utf-8")
     dados, codigo = texto.split("init python:\n", 1)
-    ns = {"_": str}
+    # O módulo também se liga aos labels do motor, e os dias válidos moram noutro arquivo.
+    celular = (GAME / "scripts/mechanics/celular_home.rpy").read_text(encoding="utf-8")
+    dias = re.search(r"^define CEL_DIAS = (\{.*?^\})", celular, re.M | re.S)
+    ns = {"_": str, "config": SimpleNamespace(label_callbacks=[]), "CEL_DIAS": eval(dias[1], {"_": str})}
     exec(dados.replace("define ", "") + textwrap.dedent(codigo), ns)
     return ns["rw_tempo"]
 

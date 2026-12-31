@@ -194,6 +194,7 @@ label st_sabado_foto:
     return
 
 label st_sabado_domingo:
+    $ cena_dia("domingo")
     $ set_time(10, 20)
     if "guto" in st_sabado_faltou():
         scene bg favor_republica_cozinha

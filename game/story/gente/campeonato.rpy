@@ -168,6 +168,7 @@ init 1 python:
 label gente_campeonato(semana):
     if not gente_jogo_agora(semana):
         return
+    $ cena_dia("sabado")
     $ renpy.dynamic("gj_hora", "gj_joga", "gj_n", "gj_i", "gj_quem", "gj_minutos", "gj_meio", "gj_desl", "gj_inicio", "gj_remarcado", "gj_quando", "gj_ordem")
     $ gj_hora = (game_hour, game_minute, show_clock)
     $ gj_inicio, gj_remarcado = gente_jogo_inicio()

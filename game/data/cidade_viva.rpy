@@ -203,24 +203,15 @@ init 1 python:
         return "images/cidade/%s.webp" % pid
 
     def cidade_quadro(pid):
-        """O plano montado: cena, chuva e quem passa. Parado quando o movimento está desligado."""
+        """O plano montado: a rua, quem passa e a chuva. Parado quando o movimento está desligado."""
         p = CIDADE_PLANOS[pid]
-        parado = Transform(cidade_arquivo(pid), xysize=(1920, 1080))
-        cena = At(parado, cidade_olhar(*p["olhar"]))
-        if p.get("dentro"):
-            cena = At(Fixed(cena, xysize=(1920, 1080)), cidade_balanco)
-        camadas = [cena]
-        if p.get("passa"):
-            arquivo, x0, x1 = CIDADE_PASSANTES[p["passa"]]
-            pessoa = Transform("images/cidade/passante_%s.webp" % arquivo, zoom=1.1, blur=8.0,
-                matrixcolor=TintMatrix("#5d668c" if p["luz"] == ("noite",) else "#c4c6d2"))
-            camadas.append(At(pessoa, cidade_cruza(x0, x1, 3.4)))
+        rua = RwRua(pid)
         if p.get("chuva") and not p.get("dentro"):
-            camadas.append(RwChuva())
-        return ConditionSwitch(
-            "persistent.vida_movimento and _preferences.transitions != 0", Fixed(*camadas, xysize=(1920, 1080)),
-            "True", parado)
+            return Fixed(rua, RwChuva(), xysize=(1920, 1080))
+        return rua
 
+# Depois de RwRua (ui/styles/cidade_viva.rpy).
+init 2 python:
     for _cidade_id in CIDADE_PLANOS:
         renpy.image("bg cidade_" + _cidade_id, cidade_quadro(_cidade_id))
 

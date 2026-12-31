@@ -34,10 +34,12 @@ label ligacao_rafa_s5:
     $ renpy.dynamic(**ligacao_quando("rafa_s5"))
     $ cam25_corta()
     if "rafa_s5" in ligacoes_mudaram:
+        $ cena_dia("segunda")
         scene bg quarto_manha
         with dissolve
         "{i}Segunda, sete da manhã. Você está de fone, separando as coisas da semana. O celular acende.{/i}"
     else:
+        $ cena_dia("domingo")
         scene bg quarto_noite
         with dissolve
         "{i}Domingo, sete da noite. Você está de fone, com o notebook no colo. O celular acende.{/i}"
@@ -120,8 +122,10 @@ label ligacao_davi_s6:
     scene bg quarto_manha
     with fade
     if "davi_s6" in ligacoes_mudaram:
+        $ cena_dia("domingo")
         "{i}Domingo, sete e vinte da manhã. O celular está tocando em algum lugar do cobertor.{/i}"
     else:
+        $ cena_dia("sabado")
         "{i}Sábado, sete e vinte da manhã. O celular está tocando em algum lugar do cobertor.{/i}"
     call ligacao_toca("davi_s6") from _lig_davi_toca
     if not _return:
@@ -187,10 +191,12 @@ label ligacao_vinicius_s7:
     $ renpy.dynamic(**ligacao_quando("vinicius_s7"))
     $ cam25_corta()
     if "vinicius_s7" in ligacoes_mudaram:
+        $ cena_dia("segunda")
         scene bg quarto_manha
         with dissolve
         "{i}Segunda, sete e meia da manhã.{/i}"
     else:
+        $ cena_dia("domingo")
         scene bg quarto_noite
         with dissolve
         "{i}Domingo, oito e meia da noite.{/i}"
@@ -280,8 +286,10 @@ label ligacao_cesar_s6:
     scene bg quarto_noite
     with dissolve
     if "cesar_s6" in ligacoes_mudaram:
+        $ cena_dia("segunda")
         "{i}Segunda à noite. O nome do [NOME_DEVELOPER_TEST] aparece na tela, com foto e tudo.{/i}"
     else:
+        $ cena_dia("domingo")
         "{i}Domingo à noite. O nome do [NOME_DEVELOPER_TEST] aparece na tela, com foto e tudo.{/i}"
     call ligacao_toca("cesar_s6") from _lig_cesar_toca
     if not _return:
@@ -466,6 +474,7 @@ label ligacao_ingrid_s8:
     if not ligacao_falta("ingrid_s8"):
         return
     $ renpy.dynamic(**ligacao_quando("ingrid_s8"))
+    $ cena_dia("quinta")
     $ cam25_corta()
     scene bg quarto_noite
     with dissolve

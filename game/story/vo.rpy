@@ -100,8 +100,10 @@ label ligacao_vo_s3:
     scene bg quarto_manha
     with dissolve
     if "vo_s3" in ligacoes_mudaram:
+        $ cena_dia("segunda")
         "{i}Segunda de manhã, antes de você sair. O celular vibra em cima da cama.{/i}"
     else:
+        $ cena_dia("domingo")
         "{i}Domingo de manhã. O celular vibra em cima da cama.{/i}"
     call ligacao_toca("vo_s3") from _lig_vo_toca
     if _return:

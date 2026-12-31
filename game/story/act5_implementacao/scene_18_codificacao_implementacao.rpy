@@ -207,6 +207,7 @@ label scene_18_codificacao_implementacao:
         $ set_available('all')
         scene bg quarto_manha
         with fade
+        $ cena_dia("quarta")
         $ set_time(7, 0)
         "{i}Quando o despertador toca, parece que você acabou de deitar. O módulo está entregue, mas você mal consegue ficar de olho aberto. [NOME_DEVELOPER_TEST] já avisou no grupo que encontrou falhas para corrigir.{/i}"
         "{i}Você relembra os trechos que escreveu de madrugada. Na pressa de terminar e com tanto sono, nem percebeu os erros que passaram.{/i}"
