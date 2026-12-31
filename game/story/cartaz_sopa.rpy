@@ -61,7 +61,7 @@ label .cozinha:
     with corte_de_plano
     $ cam25_foco(0.56, 0.36, 1.08, t=2.4)
     if not cartaz_conhece_guto:
-        favor_guto "Oi! Foi o Rafa que te chamou, né? Eu sou o Guto. Eu faço a sopa de quinta aqui na cozinha, pra quem aparecer."
+        favor_guto "Oi! Foi o [NOME_NPC_ROOMMATE] que te chamou, né? Eu sou o Guto. Eu faço a sopa de quinta aqui na cozinha, pra quem aparecer."
     "{i}O cartaz está aberto em cima da pia. Tem flores grandes, folhas tortas e o horário da sopa.{/i}"
     show favor_guto explicando at planos_pessoa(1130, 1190, 0.76)
     favor_guto "Sabe aquele desenho que você prendeu na geladeira? Eu pedi pra IA fazer umas flores iguais. Era uma homenagem."
@@ -161,9 +161,9 @@ label .cozinha:
         with g2_entra
     $ cg_mostrar("_".join(["j11"] + cartaz_ajuda))
     if cartaz_ajuda == ["rafa", "lia"]:
-        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, Rafa ataca o papel verde, Lia dobra os caules, e Joice empurra a cola para o seu lado.{/i}"
+        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, [NOME_NPC_ROOMMATE] ataca o papel verde, Lia dobra os caules, e Joice empurra a cola para o seu lado.{/i}"
     elif cartaz_ajuda == ["rafa"]:
-        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, Rafa ataca o papel verde, e Joice empurra a cola para o seu lado.{/i}"
+        "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, [NOME_NPC_ROOMMATE] ataca o papel verde, e Joice empurra a cola para o seu lado.{/i}"
     elif cartaz_ajuda == ["lia"]:
         "{i}Vocês espalham papel colorido pela mesa. Guto corta com a língua para fora, Lia dobra um caule de papel verde, e Joice empurra a cola para o seu lado.{/i}"
     else:
@@ -199,9 +199,9 @@ label .cozinha:
     joice "Aí deixa de ser surpresa."
     favor_guto "É, essa parte eu ainda não resolvi. E obrigado pela ajuda! Sozinho eu tinha pendurado."
     if cartaz_ajuda == ["rafa", "lia"]:
-        "{i}Rafa e Lia juntam os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
+        "{i}[NOME_NPC_ROOMMATE] e Lia juntam os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
     elif cartaz_ajuda == ["rafa"]:
-        "{i}Rafa junta os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
+        "{i}[NOME_NPC_ROOMMATE] junta os retalhos, Guto lava as tesouras. Você acompanha [NOME_JOICE] até o portão.{/i}"
     elif cartaz_ajuda == ["lia"]:
         "{i}Lia junta os retalhos, Guto lava a tesoura. Você acompanha [NOME_JOICE] até o portão.{/i}"
     else:
@@ -226,7 +226,7 @@ label cartaz_sopa_ajuda:
             favor_guto "Só papel. Aqui você pode escrever ‘reais’ à vontade."
         else:
             npc_roommate "Sabe quando eu falei que o outro tava bom? Retiro metade. Me dá essa tesoura."
-        "{i}Rafa puxa a terceira cadeira e pega a outra tesoura.{/i}"
+        "{i}[NOME_NPC_ROOMMATE] puxa a terceira cadeira e pega a outra tesoura.{/i}"
     if "lia" in cartaz_ajuda:
         show favor_lia neutral at planos_pessoa(1640, 960, 0.58)
         with g2_entra

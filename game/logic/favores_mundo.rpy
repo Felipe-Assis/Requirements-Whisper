@@ -367,7 +367,7 @@ init 6 python:
         "favor_republica_cozinha": [
             ("salgado", "salgado_saco", "objetos", (230, 641), (159, 159), _("Saco de salgado em cima da mesa"),
              lambda: ladeira_salgado_em_casa(),
-             lambda: _("Um saco de papel da birosca do largo, com meia dúzia de salgados. No bilhete de Rafa: ‘Falei que não era pra espalhar. Espalhei.’")),
+             lambda: __("Um saco de papel da birosca do largo, com meia dúzia de salgados. No bilhete de {nome}: ‘Falei que não era pra espalhar. Espalhei.’").format(nome=NOME_NPC_ROOMMATE)),
             ("panela", "jantar_panela_funda", "objetos", (602, 505), (104, 86), _("Panela funda"),
              lambda: favor_aceito("jantar") and _fitem("jantar_panela_funda") != "emprestado",
              lambda: _("Panela funda do colega de República, lavada e no lugar dela.")),

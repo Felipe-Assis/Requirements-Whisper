@@ -74,7 +74,7 @@ default amizade_copa_renato = 0.0
 
 init 5 python:
     CONTATOS_CIDADE = {
-        "npc_roommate": {"name": NOME_NPC_ROOMMATE, "portrait": "images/characters/amigo/portrait.png",
+        "npc_roommate": {"name": _("Rafa"), "portrait": "images/characters/amigo/portrait.png",
             "desc": _("Companheiro de república. Tem dicas de comida barata e uma planilha para as próprias contas."), "rota": ""},
         "saude_npc_recepcao": {"name": NOME_SAUDE_NPC_RECEPCAO, "portrait": "images/characters/saude_npc_recepcao/portrait.png",
             "desc": _("Recepcionista do ambulatório. Conhece a rotina entre o balcão e a agenda."), "rota": "saude"},

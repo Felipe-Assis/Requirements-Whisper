@@ -13,7 +13,7 @@ init python:
         "guto": dict(alvo="jantar:preparar", titulo=_("Guto · Cozinha da República"), lugar=_("República, térreo"),
                      texto=_("Cozinhar com a Lia. O Guto jura que é coisa pequena."),
                      sem=_("Se você não for: a Lia ajuda, e o Guto conta depois."),
-                     foi=_("Cozinhou com Guto, Lia e Rafa."), saiu=_("Passou na cozinha e saiu antes de o jantar ficar pronto."),
+                     foi=_("Cozinhou com Guto, Lia e {nome}."), saiu=_("Passou na cozinha e saiu antes de o jantar ficar pronto."),
                      contou=_("O jantar saiu para sete. A Lia salvou o arroz.")),
     }
 
@@ -50,7 +50,7 @@ init python:
             return []
         partes = []
         if st_sabado["escolha"] in ST_SABADO:
-            partes.append(__("Você foi") + "\n" + __(ST_SABADO[st_sabado["escolha"]]["foi" if st_sabado["ficou"] else "saiu"]))
+            partes.append(__("Você foi") + "\n" + __(ST_SABADO[st_sabado["escolha"]]["foi" if st_sabado["ficou"] else "saiu"]).format(nome=NOME_NPC_ROOMMATE))
         else:
             partes.append(__("Você ficou em casa") + "\n" + __("E descansou."))
         nomes = {"guto": NOME_FAVOR_GUTO, "danilo": NOME_COPA_DANILO}
@@ -75,7 +75,7 @@ label st_sabado_semana4:
     scene bg quarto_manha
     show npc_roommate retorno at sa_lugar(right_zoom)
     with (fade if im_animacoes_ligadas() else None)
-    "{i}Sábado, onze e meia. Rafa bate na porta aberta, de café na mão, com dois recados.{/i}"
+    "{i}Sábado, onze e meia. [NOME_NPC_ROOMMATE] bate na porta aberta, de café na mão, com dois recados.{/i}"
     npc_roommate "O Guto e a Lia, que usam a nossa cozinha, vão fazer uma comida às três. Ele perguntou se você ajuda."
     npc_roommate "E deixaram um papel na portaria. É de um tal de Danilo, da copa do Aterro. Tão procurando quem ajude com uma página. Às três também."
     $ rw_audio_activity = True
@@ -182,7 +182,7 @@ label st_sabado_foto:
         $ conversa_entregar("npc_roommate", "st_sabado:danilo" if "guto" in st_sabado_faltou() else "chega:st_sabado", "npc_roommate", __("o Danilo passou aqui atrás do papel dele e me mandou essa. Cortou o amigo no meio, mas diz que a página ficou pronta"), foto="images/startup/sabado_copa.webp")
         $ conversa_entregar("npc_roommate", "st_sabado:audio2", "npc_roommate", __("Áudio: o Danilo rindo da própria foto."), audio=ST_SABADO_SOM["danilo"])
     call mensagem_recebida_entrada("npc_roommate") from _st_sabado_mensagem
-    "{i}O celular vibra na cama. É o Rafa, com foto.{/i}"
+    "{i}O celular vibra na cama. É o [NOME_NPC_ROOMMATE], com foto.{/i}"
     menu (tipo="vida"):
         "Abrir a foto.":
             $ conversa_ler("npc_roommate")
@@ -201,7 +201,7 @@ label st_sabado_domingo:
         with (fade if im_animacoes_ligadas() else None)
         $ cam25_foco(0.55, 0.34, 1.08, t=2.4)
         "{i}Domingo de manhã. Guto está na cozinha, com uma panela de molho desde ontem.{/i}"
-        favor_guto "Você é do quarto do lado do Rafa, né? A Lia salvou o arroz ontem. Eu guardei um prato pra você, com o seu nome e tudo."
+        favor_guto "Você é do quarto do lado do [NOME_NPC_ROOMMATE], né? A Lia salvou o arroz ontem. Eu guardei um prato pra você, com o seu nome e tudo."
         call convivencia_trocar_contato("favor_guto") from _st_sabado_contato_guto
         menu (tipo="vida"):
             "Que bom! Me conta como foi.":
@@ -218,7 +218,7 @@ label st_sabado_domingo:
         show copa_danilo a_papel at planos_pessoa(1310, 1105, 0.62)
         with (fade if im_animacoes_ligadas() else None)
         "{i}À tarde, a chuva empurra você para o abrigo do Aterro. Um rapaz de prancheta acena. É o Danilo, o do papel.{/i}"
-        copa_danilo "Tu mora com o Rafa, né? Ele falou de tu. Ontem a página ficou pronta! Falta conferir com calma, e isso eu guardei pra semana que vem."
+        copa_danilo "Tu mora com o [NOME_NPC_ROOMMATE], né? Ele falou de tu. Ontem a página ficou pronta! Falta conferir com calma, e isso eu guardei pra semana que vem."
         call convivencia_trocar_contato("copa_danilo") from _st_sabado_contato_danilo
         menu (tipo="vida"):
             "Quero. Me mostra como ficou.":

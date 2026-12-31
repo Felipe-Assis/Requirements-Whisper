@@ -207,7 +207,7 @@
     "text": "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?",
     "reaction": "concordancia",
     "reason": "Confirma a explicação da colega sobre as fases e a relação com a qualidade.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:44"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:59"
   },
   {
     "character": "developer_coding",
@@ -249,7 +249,7 @@
     "text": "Boa pergunta. Deixa eu ver.",
     "reaction": "duvida",
     "reason": "Acaba de ouvir pergunta sobre acesso da recepção à agenda; precisa conferir a permissão antes de responder.",
-    "source": "game/story/intermissoes/saude/s05.rpy:117"
+    "source": "game/story/intermissoes/saude/s05.rpy:118"
   },
   {
     "character": "st_mentora",
@@ -368,21 +368,21 @@
     "text": "A [NOME_DEVELOPER_QUALITY] cobra mesmo! Mas cada etapa dessas tá aí por um motivo.",
     "reaction": "concordancia_aham",
     "reason": "Acolhe a observação sobre testes e documentação feita pela colega presente.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:78"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:93"
   },
   {
     "character": "developer_security",
     "text": "Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta do jogador sobre prevenir vulnerabilidades desde o começo.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:169"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:184"
   },
   {
     "character": "developer_coding",
     "text": "Se for seguro e bem testado, tô dentro. Mas eu vou querer revisar cada linha desse pipeline.",
     "reaction": "concordancia_aham",
     "reason": "Aceita experimentar integração contínua, com a condição explícita de revisão e segurança.",
-    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:121"
+    "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:136"
   },
   {
     "character": "developer_requirements",
@@ -431,7 +431,7 @@
     "text": "Combinado. O autosave, as escalas e os testes ficam. A integração eu anotei pra gente estudar, mas data eu ainda não tenho, doutora.",
     "reaction": "concordancia_aham",
     "reason": "Aceita o acordo de preservar autosave e escalas e investigar a integração sem data prometida.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:193"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:194"
   },
   {
     "character": "developer_coding",
@@ -459,7 +459,7 @@
     "text": "Boa escolha pra um sistema que vai crescer. Só fica de olho na conta no fim do mês. E escolhe região no Brasil, porque é dado de saúde.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a opção de infraestrutura em nuvem, mantendo as condições sobre custo e região.",
-    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:142"
+    "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:144"
   },
   {
     "character": "st_mentora",
@@ -965,7 +965,7 @@
     "text": "E eu já sei o que vou continuar fazendo na mão enquanto isso. Obrigada pela franqueza.",
     "reaction": "suspiro",
     "reason": "Aceita a franqueza sabendo do trabalho manual que resta.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:217",
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:218",
     "curation": "e7-20261114"
   },
   {
@@ -1061,7 +1061,7 @@
     "text": "Obrigado. Eu já tava quase botando a culpa no relógio do servidor.",
     "reaction": "risadinha",
     "reason": "Ia culpar o relógio do servidor.",
-    "source": "game/story/intermissoes/saude/s05.rpy:138",
+    "source": "game/story/intermissoes/saude/s05.rpy:139",
     "curation": "e7-20261114"
   },
   {
