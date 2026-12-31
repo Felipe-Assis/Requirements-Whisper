@@ -127,6 +127,22 @@ init python:
             return True
         return False
 
+    def co_farol_provar_perfil(caso, patch):
+        """Um ensaio de perfil nos dados de partida. Só calcula: quem ensaia na bancada é que guarda."""
+        operacao, chamado, perfil, setor, pessoa = {
+            "solicitante_alheio": ("consultar", "48214", "solicitante", "Campo", "Edson"),
+            "atendente_setor": ("reabrir", "48214", "atendente", "Campo", "Kauã"),
+            "atendente_trilha": ("trilha", "48213", "atendente", "Campo", "Kauã"),
+        }[caso]
+        antes = co_farol_dados_iniciais()
+        # O recurso alheio resolvido permite observar uma reabertura indevida,
+        # não apenas o resultado de uma consulta à matriz de permissões.
+        if operacao == "reabrir":
+            antes, resposta = co_farol_executar(antes, chamado, "Impressora configurada.", "atomico")
+        depois, resposta = co_farol_executar_operacao(antes, operacao, chamado, perfil, setor, pessoa, patch, "Falha persiste no outro setor.")
+        return {"operacao": operacao, "chamado": chamado, "perfil": perfil, "pessoa": pessoa, "resposta": resposta,
+            "resultado": "passou" if resposta == "negado" and depois == antes else "falhou", "antes": antes, "depois": depois}
+
     def co_farol_ensaiar(caso, legado=False):
         co_farol_iniciar()
         if caso not in dict(CO_FAROL_CASOS + CO_FAROL_PERFIS):
@@ -134,18 +150,10 @@ init python:
         patch = "tela" if legado else store.co_farol_patch
         antes = co_farol_dados_iniciais()
         if caso in dict(CO_FAROL_PERFIS):
-            operacao, chamado, perfil, setor, pessoa = {
-                "solicitante_alheio": ("consultar", "48214", "solicitante", "Campo", "Edson"),
-                "atendente_setor": ("reabrir", "48214", "atendente", "Campo", "Kauã"),
-                "atendente_trilha": ("trilha", "48213", "atendente", "Campo", "Kauã"),
-            }[caso]
-            # O recurso alheio resolvido permite observar uma reabertura indevida,
-            # não apenas o resultado de uma consulta à matriz de permissões.
-            if operacao == "reabrir":
-                antes, resposta = co_farol_executar(antes, chamado, "Impressora configurada.", "atomico")
-            depois, resposta = co_farol_executar_operacao(antes, operacao, chamado, perfil, setor, pessoa, patch, "Falha persiste no outro setor.")
+            prova = co_farol_provar_perfil(caso, patch)
+            operacao, chamado, perfil, pessoa = (prova[k] for k in ("operacao", "chamado", "perfil", "pessoa"))
+            antes, depois, resposta, resultado = (prova[k] for k in ("antes", "depois", "resposta", "resultado"))
             permitido = resposta not in ("negado", "recusado")
-            resultado = "passou" if resposta == "negado" and depois == antes else "falhou"
             store.co_farol_auditoria = store.co_farol_auditoria + [{"autor": pessoa, "perfil": perfil, "chamado": chamado, "operacao": operacao, "resultado": "permitido" if permitido else "negado", "momento": "%02d:%02d" % (store.game_hour, store.game_minute), "ensaio": True, "patch": patch}]
         else:
             chamado = "48215" if caso == "rotina72" else "48213"
