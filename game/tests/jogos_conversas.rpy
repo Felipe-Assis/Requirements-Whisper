@@ -506,6 +506,8 @@ testsuite jogos_conversas_capturas:
         $ rw_jgc_nome, rw_jgc_rota, rw_jgc_semana, rw_jgc_onde, rw_jgc_label, rw_jgc_bg, rw_jgc_tag, rw_jgc_fala = caso
         $ rw_jgc_base(rw_jgc_rota, rw_jgc_semana, "um")
         $ jogos_recorde = {"louca": 900}
+        # Joana só passeia quando não há encontro da mentoria à espera dela.
+        $ mentoria_passos = dict(startup=5)
         $ chat_conhecidos_semana = dict(chat_conhecidos_semana, saude_npc_ivo=1, st_npc_joana=1)
         $ rw_jgc = {"label": rw_jgc_label, "bg": rw_jgc_bg}
         run Jump(rw_jgc_onde)
