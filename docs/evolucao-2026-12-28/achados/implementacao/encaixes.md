@@ -249,7 +249,8 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 ## Esperando o voto do dono (30/12, noite)
 
 - [ ] **J17, página `rua-da-ladeira.html`:** largo B2 ("Na porta de casa", minha preferência) ou C2 ("Debaixo da árvore"); Yasmin A (coques, minha preferência), B ou C. Depois do voto: noite do largo, expressões da Yasmin e ligação pela 3H.
-- [ ] **T07, só o texto:** mostrar as fotos quando a mancha do fundo claro sair.
+- [ ] **"Da Joice" no jogo todo.** A 1A troca os lugares (casa, mesa, jardim). Restam cerca de 45 textos visíveis com "de Joice", como "Caderno de Joice" e "Lojinha de Joice", contra 36 com "da Joice". Passada única depois das junções da onda 1, junto com as chaves em inglês. Fica "desenho de Joice" só onde é assinatura da obra. Vale também para "o nome de Guto".
+- [x] **T07, só o texto:** fotos mostradas e opção aprovada pelo dono em 30/12, 23h40.
 - [ ] **Página da Joice, encontro da cor à noite na Saúde:** `pagina_joice` falhou uma vez na linha 163 e passou nas duas repetições. Se voltar, anotar o fundo e `cam_ativo` na falha.
 
 ## Depois do celular na main (30/12, 22h49)
@@ -257,4 +258,12 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - Já vieram com a 2A: `encaixe-2a.patch` (foto no fundo do celular) e `encaixe-testes.patch` (sinais). Não aplicar de novo.
 - [ ] **2C:** "Rafa mandou um jogo" (`celular_home.rpy:56`) vira o nome de quem mandou.
 - [ ] **Todas as frentes abertas** juntam a main em `8bbf15a0` antes da próxima entrega.
-- [ ] **Ladeira, jogos do celular:** ideia do dono, em `votos.md`. Fable e Astra dizem se cabe.
+- [x] **Ladeira, jogos do celular:** cabe como uma troca só, no passeio (`comunidade/final-2.md`, seção 5).
+- [x] **Ladeira:** voto dado em 30/12, 23h17: Samuel de tranças (C), vista B, visitas e piada do Pingo. Falta desenhar a dupla de costas, as expressões do Samuel e a versão de dia da laje.
+
+## Notebook e mensagens, 31/12 à 1h
+
+- **2B, terceiro lote (`6a8685d4` em diante):** conversa na largura do notebook, Agenda dentro da moldura, cartões de Favores fechados como no esboço, `agenda_semana_visivel()` e `favor_etapa_situacao()` corrigidas. A 2B recebeu `chat_screen.rpy`, `favores_mundo.rpy` e `agenda_semanal.rpy`. Depois, o Astra relê tudo desde `615a25dc`.
+- **2C, Startup:** faltam a vaga do apoio na semana 7, a resposta adiada, o remetente de Joguinhos e a semana em `temas_restantes`.
+- **3G:** a frase da sandália vale nos dois passeios (`a5e9c6d6`). Falta traduzir.
+- **Ladeira, giz no chão do largo:** a 3H-arte desenha `giz_metade` (chegada) e `giz_inteiro` (fim, com xis e amarelinha), dia e luz dourada. As frases ficam. `evo_lugar_titulo` passa a aceitar só "ladeira" fora do mapa.

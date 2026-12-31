@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Só o texto na tela</title><style>
+@font-face{font-family:Ja;src:url(r16/a-Normal.ttf)}@font-face{font-family:Ja;font-weight:700;src:url(r16/a-Negrito.ttf)}
+:root{--tinta:#10302f;--suave:#45605f;--mar:#0b5f78;--areia:#f3ead9;--papel:#fffdf8;--linha:#c9bfa9}
+*{box-sizing:border-box}body{margin:0;background:var(--areia);color:var(--tinta);font:19px/1.55 Ja,system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:36px clamp(14px,4vw,52px) 80px}section{margin-top:56px}p,li{max-width:68ch}p{margin:.7em 0}
+h1,h2{line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(2rem,4vw,3rem)}h2{font-size:clamp(1.5rem,2.8vw,2rem)}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--papel);border:2px solid var(--linha);border-radius:8px;padding:9px 16px;min-height:46px}
+button[aria-pressed=true]{background:var(--mar);border-color:var(--mar);color:#fff}:focus-visible{outline:3px solid #d1602f;outline-offset:3px}
+fieldset{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:0;padding:0;margin:14px 0 0}legend{float:left;min-width:5em;font-weight:700}
+#foto{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;margin-top:18px;background:#1c3238}#nota{color:var(--suave);min-height:1.6em}
+.pref{width:min(100%,900px);display:block;border-radius:10px;margin-top:18px}
+@media(max-width:760px){#foto{margin-left:-14px;margin-right:-14px;width:calc(100% + 28px);border-radius:0}legend{float:none;width:100%}}
+</style></head><body><main>
+<h1>Só o texto na tela</h1>
+<p>É a opção que você pediu, para tirar a caixa de fala e ver o cenário inteiro. A caixa continua sendo o padrão. Troque abaixo e compare.</p>
+<fieldset data-g="modo"><legend>Fala</legend><button type="button" data-v="caixa" aria-pressed="false">Com caixa</button><button type="button" data-v="texto" aria-pressed="true">Só o texto</button></fieldset>
+<fieldset data-g="cena"><legend>Cena</legend><button type="button" data-v="12-escritorio_medica" data-n="Mesa quase branca: é a cena mais difícil de ler" aria-pressed="true">Sala das médicas</button><button type="button" data-v="01-refeitorio_torre_mesa" data-n="A caixa cobria os pratos da mesa" aria-pressed="false">Refeitório</button><button type="button" data-v="14-cozinha_noite_mesa" data-n="A caixa cobria o Rafa da cintura para baixo" aria-pressed="false">Cozinha, à noite</button><button type="button" data-v="11-quarto_noite" data-n="O retrato perde o corte reto e some aos poucos" aria-pressed="false">Quarto, com quem fala de longe</button></fieldset>
+<fieldset data-g="tam"><legend>Letra</legend><button type="button" data-v="" aria-pressed="true">Normal</button><button type="button" data-v="_maior" aria-pressed="false">Maior</button></fieldset>
+<img id="foto" src="r21/12-escritorio_medica-texto.webp" alt="Sala das médicas, só com o texto da fala sobre o cenário"><p id="nota" aria-live="polite">Mesa quase branca: é a cena mais difícil de ler.</p>
+
+<section><h2>Como o texto fica legível</h2>
+<p>As letras têm contorno fino e um halo suave. A base da tela escurece de leve, de ponta a ponta, e clareia para cima, sem mancha com borda. As cores dos nomes clareiam só o bastante para ler.</p>
+<p>Medi o contraste no pior trecho de cada cena. O mínimo recomendado é 4,5, e o pior caso, a mesa branca com fala longa e letra maior, dá 4,9.</p></section>
+
+<section><h2>Onde liga</h2>
+<p>Em Preferências, na página Texto. O exemplo ao lado muda na hora.</p>
+<img class="pref" src="r21/preferencias.webp" alt="Preferências com a opção Só o texto marcada e o exemplo sem a caixa"></section>
+
+<section><h2>O que ainda falta</h2>
+<ul><li>As fotos usam a letra antiga. A que você escolheu entra quando o notebook e os aplicativos ficarem prontos.</li>
+<li>Sem a caixa, seis cenas mostram personagens cortados embaixo, cinco delas na Startup. Vou completar esses desenhos.</li>
+<li>Falta a revisão do código antes de entrar no jogo.</li></ul>
+<p><strong>O que preciso de você:</strong> dizer se gostou, ou se quer o fundo do texto mais escuro ou mais claro.</p></section>
+</main><script>
+const e={modo:"texto",cena:"12-escritorio_medica",tam:""},f=document.getElementById("foto"),n=document.getElementById("nota");
+document.querySelectorAll("fieldset").forEach(g=>g.addEventListener("click",v=>{const b=v.target.closest("button");if(!b)return;
+e[g.dataset.g]=b.dataset.v;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+const c=document.querySelector('[data-g=cena] [aria-pressed=true]');f.src=`r21/${e.cena}-${e.modo}${e.tam}.webp`;
+f.alt=c.textContent+(e.modo==="texto"?", só com o texto da fala sobre o cenário":", com a caixa de fala");n.textContent=c.dataset.n+"."}));
+document.querySelectorAll("[data-g=cena] button").forEach(b=>["caixa","texto"].forEach(m=>["","_maior"].forEach(t=>{new Image().src=`r21/${b.dataset.v}-${m}${t}.webp`})));
+</script></body></html>

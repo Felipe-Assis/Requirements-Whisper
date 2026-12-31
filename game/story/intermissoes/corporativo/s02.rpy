@@ -205,6 +205,7 @@ label im_corporativo_s2_descansar_refeitorio:
 # Parque do Aterro (descansar, S2+)
 # -------------------------------
 label im_corporativo_s2_descansar_aterro:
+    $ mar_aterro()
     "{i}Quinze minutos a pé e a torre fica para trás. O Aterro abre em gramado, árvores largas e o calçadão à beira da baía.{/i}"
     "{i}Gente correndo, uma criança aprendendo a andar de bicicleta, um senhor pescando sem pressa nenhuma de pegar peixe.{/i}"
     if energia_cansaco():

@@ -67,7 +67,7 @@ init python:
             with open(caminho, encoding="utf-8") as fonte:
                 linhas = fonte.readlines()
             explicita = 0 < linha <= len(linhas) and linhas[linha - 1].strip().startswith("with ")
-            if explicita and (renpy.showing("bg transito_noite") or renpy.showing("bg transito_manha") or renpy.showing("bg transito_tarde")):
+            if explicita and ((renpy.showing("bg transito_noite") or renpy.showing("bg ponto_noite_onibus")) or renpy.showing("bg transito_manha") or renpy.showing("bg transito_tarde")):
                 renpy._rw_ft_fades.append(trans is not None)
             if explicita and (renpy.showing("bg quarto_noite") or renpy.showing("bg escritorio_interior_manha_ocupado")):
                 renpy._rw_ft_chegadas.append(trans is not None)
@@ -409,6 +409,7 @@ testsuite fachadas_transporte:
         assert eval im_minutos == rw_ft_antes[1] - rw_ft_info["minutos"]
         assert eval energia_diaria == rw_ft_antes[2]
         run FileSave("chegada", page="fachadas", confirm=False)
+        pause until eval not rw_chegada_andando() timeout 15
         keysym "K_ESCAPE"
         advance until "Interior depois da chegada."
         run Function(rw_audio_tick)
@@ -437,6 +438,7 @@ testsuite fachadas_transporte:
         run Jump("rw_fachadas_skip")
         run Skip(fast=True)
         pause until screen "cenario_endereco"
+        pause until eval not rw_chegada_andando() timeout 15
         keysym "K_ESCAPE"
         advance until "Interior depois da chegada."
         run Skip(fast=True)

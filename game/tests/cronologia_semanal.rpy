@@ -74,7 +74,7 @@ testsuite cronologia_semanal:
                 assert eval renpy.showing("bg quarto_noite") and (game_hour, game_minute) == (19, 10)
             else:
                 advance until "Sexta à noite"
-                assert eval renpy.showing("bg transito_noite")
+                assert eval (renpy.showing("bg transito_noite") or renpy.showing("bg ponto_noite_onibus"))
             advance until "Você ainda pensa na revisão de quinta"
             advance until "documento de ontem"
             assert eval renpy.showing("bg quarto_noite")

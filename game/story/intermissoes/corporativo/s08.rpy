@@ -168,6 +168,7 @@ label im_corporativo_s8_conversar_co_legado:
 # ---------------- Parque do Aterro ----------------
 
 label im_corporativo_s8_descansar_aterro:
+    $ mar_aterro()
     if time_period() == "noite":
         "{i}Quinze minutos a pé até o Aterro. À noite, os postes acendem o caminho de pedras, e a baía vira um espelho escuro com as luzes de Niterói do outro lado.{/i}"
     else:

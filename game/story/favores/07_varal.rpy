@@ -87,6 +87,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         if favor_historia_valor("varal_chuva", "composicao") == "rodizio":
             "{i}O primeiro grupo sobe no varal, com a passagem livre. O segundo, com as três janelas, entra quando a mãe de Iara chegar: sem hora marcada. Dora assume a troca.{/i}"
         elif favor_historia_valor("varal_chuva", "composicao") == "historia":
+            $ rw_gesto("varal")
             "{i}Só a fotografia da tarde sobe no varal, com a etiqueta de Iara. As outras duas voltam ao envelope. Dora assume as próximas etapas.{/i}"
         else:
             "{i}Obras menores no varal, com a passagem livre. As três janelas ficam protegidas; a etiqueta diz ‘data em confirmação’. Dora assume as próximas etapas.{/i}"
@@ -109,7 +110,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
         if favor_historia_valor("varal_chuva", "composicao") == "rodizio":
             favor_dora "Quando a mãe da Iara chegou, eu fiz a troca. As três ficaram juntas."
             $ favor_escolher("varal_chuva", "etapa_posterior", "troca_realizada")
-            $ cam25_foco(0.40, 0.40, 1.10, t=2.4)
+            $ rw_gesto("varal")
             "{i}Na linha do abrigo, as três fotos mostram a mesma janela de Iara: a cortina de manhã, a sombra à tarde e, à noite, o reflexo dela no vidro fechado.{/i}"
             $ cam25_foco(0.62, 0.34, 1.05, t=2.0)
             favor_iara "Minha mãe achou o meu reflexo antes de mim! Pediu uma cópia e ainda perguntou por que eu nunca abro a janela."

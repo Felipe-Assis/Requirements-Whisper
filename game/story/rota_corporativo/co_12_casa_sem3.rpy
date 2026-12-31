@@ -19,7 +19,7 @@ label co_12_casa_sem3:
         $ set_time(19, 10)
 
         play music music_streets_focused fadein 1.0
-        scene bg transito_noite
+        scene bg ponto_noite_onibus
         with (fade if im_animacoes_ligadas() else None)
 
         "{i}Sexta-feira, sete da noite. O ônibus anda devagar pela avenida, e você consegue um lugar na janela.{/i}"

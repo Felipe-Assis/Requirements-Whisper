@@ -36,7 +36,7 @@ init python:
         """Vai no save, mas não volta com a fala: quem retorna não vê o mesmo letreiro de novo."""
         # Tupla porque uma lista daqui de dentro ainda seria desfeita ao voltar.
         vistos = ()
-        # O lugar cujo letreiro acabou de sair, para o cartão não repetir o nome na leitura por voz.
+        # O lugar cujo letreiro acabou de sair, para o cartão não repetir o nome.
         agora = None
 
     def lugar_titulo_textos(lugar):
@@ -170,8 +170,9 @@ screen lugar_cartao(lugar, orientacao, botao):
             spacing 48
             vbox:
                 xmaximum 1360 spacing 6
-                text nome style "lugar_cartao_nome" size (42 if maior else 34):
-                    alt ("" if lugar_titulos.agora == lugar else nome)
+                # Logo depois do letreiro, o cartão não repete o nome.
+                if lugar_titulos.agora != lugar:
+                    text nome style "lugar_cartao_nome" size (42 if maior else 34) id "lugar_cartao_nome"
                 if orientacao:
                     text orientacao style "lugar_cartao_texto" size (32 if maior else 26)
             textbutton botao style "nb_botao" yalign 0.5 action Return()

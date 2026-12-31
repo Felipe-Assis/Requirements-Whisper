@@ -125,6 +125,11 @@ screen say(who, what):
     $ maior = texto_maior_ativo()
     $ retrato = retrato_remoto_na_fala()
     $ inicio_texto = 340 if retrato else 180
+    $ so_texto = fala_so_texto()
+    $ borda = fala_borda()
+
+    if so_texto and what:
+        add fala_sombra(altura_caixa_fala(maior))
 
     window:
         id "window"
@@ -132,10 +137,10 @@ screen say(who, what):
         xsize 1840
         yoffset -42
         ysize altura_caixa_fala(maior)
-        background moldura_dialogo(altura_caixa_fala(maior))
+        background (None if so_texto else moldura_dialogo(altura_caixa_fala(maior)))
 
         if retrato:
-            add Transform(retrato, xysize=(220, 220), fit="contain"):
+            add fala_retrato(retrato):
                 id "retrato_remoto_fala"
                 xpos 60
                 yalign 0.5
@@ -144,19 +149,25 @@ screen say(who, what):
             window:
                 id "namebox"
                 style "namebox"
-                xpos inicio_texto
-                ypos 26
+                xpos (inicio_texto - borda)
+                ypos (26 - borda)
                 background None
                 padding (0, 0)
-                text who id "who" size (40 if maior else 34)
+                text fala_nome(who) id "who" size (40 if maior else 34) outlines fala_contorno()
 
         texto_fala what:
             id "what"
-            xpos inicio_texto
-            ypos (92 if who is not None else 48)
-            xsize (1320 if retrato else 1480)
+            fundo (FALA_FUNDO if so_texto else "#22343a")
+            outlines fala_contorno()
+            xpos (inicio_texto - borda)
+            ypos ((92 if who is not None else 48) - borda)
+            xsize ((1320 if retrato else 1480) + 2 * borda)
             size (tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size)
             color "#f5f0e7"
+
+    ## No toque, a barra de botões não tem fundo próprio.
+    if so_texto and renpy.variant("touch"):
+        add Solid("#142b30ed") yalign 1.0 ysize 42
 
 
     ## If there's a side image, display it above the text. Do not display on the
@@ -502,8 +513,8 @@ screen quick_menu():
             textbutton _("Pular") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("Auto") action Preference("auto-forward", "toggle")
             textbutton _("Salvar") action ShowMenu('save')
-            textbutton _("Salvar rápido") action QuickSave()
-            textbutton _("Carregar rápido") action QuickLoad()
+            textbutton _("Salvar rápido") action QuickSave(message=_("Jogo salvo.")) alt _("Salvar rápido")
+            textbutton _("Carregar rápido") action QuickLoad() alt _("Carregar rápido")
             textbutton _("Preferências") action ShowMenu('preferences')
             if foto_disponivel():
                 key "K_c" action Function(foto_abrir)

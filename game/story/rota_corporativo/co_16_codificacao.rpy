@@ -194,6 +194,7 @@ label co_16_codificacao:
 
     $ advance_minutes(120)
     $ cam25_corta()
+    $ telas_etapa = "codigo"
     scene bg compasso_escritorio_tarde_ocupado
     show co_dev neutral at corp_pos(1130, 0.42)
     show co_legado neutral at corp_pos(690, 0.72)

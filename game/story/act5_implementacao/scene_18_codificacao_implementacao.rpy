@@ -93,6 +93,7 @@ label scene_18_codificacao_implementacao:
             developer_test "Achei umas falhas que eu nem esperava. E se a gente simplificar antes de entregar?" id scene_18_codificacao_implementacao_d238f357
 
     call sa_oficina_cadastro from _s18_oficina_cadastro
+    $ telas_etapa = "codigo"
     call sa_evo_comparar_fichas from _s18_evo_comparar
 
     # Simulação de avanço do tempo

@@ -205,10 +205,13 @@ init 2 python:
         periodos = varal_periodos()
         partes = [(0, 0), Solid("#00000000", xysize=(1920, 1080))]
         escalas = (0.86, 0.63, 0.45) if len(periodos) > 1 else (0.74,)
+        venta = False
         # De longe para perto.
         for periodo, e in reversed(list(zip(periodos, escalas))):
             lados = [g2_corda_em(e * (1 + d)) for d in (0.13, -0.13)]
-            alto = [200.0 * e * (1 + d) for d in (0.13, -0.13)]
+            # Só a ponta de baixo da foto levanta com o vento; os prendedores seguram a de cima.
+            sobe, venta = rw_gesto_foto(periodos.index(periodo), len(periodos))
+            alto = [200.0 * e * (1 + d) + sobe * k for d, k in ((0.13, 1.0), (-0.13, 0.4))]
             quad = ((lados[0][0], lados[0][1] + 5 * e), (lados[1][0], lados[1][1] + 5 * e),
                     (lados[1][0], lados[1][1] + alto[1]), (lados[0][0], lados[0][1] + alto[0]))
             foto = Transform(varal_foto_caminho(periodo), xysize=(720, 480))
@@ -217,7 +220,7 @@ init 2 python:
             w, h = int(24 * e), int(58 * e)
             partes += [(int(x - w / 2), int(y - h * 0.45)),
                        Transform(Crop((1200, 195, 175, 420), "images/favores/objetos/varal_linha.png"), xysize=(w, h))]
-        return Composite((1920, 1080), *partes), None
+        return Composite((1920, 1080), *partes), 0 if venta else None
 
 image varal_exposicao corda = DynamicDisplayable(g2_varal_corda)
 

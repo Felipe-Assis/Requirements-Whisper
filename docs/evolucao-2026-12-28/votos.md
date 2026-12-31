@@ -576,3 +576,31 @@ Pedido novo. A coordenação propõe numa página antes de mudar a história.
 - O Pingo já tem 10 pontos no "Xô, Pombo!", de uma rodada aberta com a pata. É o gancho mais natural.
 - O placar das crianças pode ficar a giz na parede da birosca. Elas não viram contato do celular nem entram na tabela do aplicativo.
 - Opcional, curto, sem prêmio e sem travar a missão.
+
+## Ladeira, segunda página (30/12/2026, 23h17)
+
+> Eu gostei, pode seguir
+
+**Como a coordenação leu.** Aprovou a página `rua-da-ladeira-2.html` sem pedir troca. Seguem as preferências que ela declarava: **vista "A curva" (B)**, as quatro visitas (Edson, Seu Ademar, Rafa, Rayane) e a piada do Pingo. Liberado para entrar no jogo depois da revisão e dos testes.
+
+> Na verdade, Samuel com tranças
+
+**Samuel:** de tranças (C), voto direto dele, que substitui a preferência da página.
+
+> E lembre-se da composição, dos planos, animações, efeitos, etc
+
+Virou direção plano a plano em [direcao.md](achados/implementacao/comunidade/direcao.md), para a arte e para o jogo.
+
+## Só o texto na tela (30/12/2026, 23h40)
+
+> Eu gostei da parte do texto, pode seguir
+
+Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fundo mais claro nem mais escuro. A caixa continua sendo o padrão. Entra no jogo depois da revisão e dos testes.
+
+## Jogo da rede, "Feche a saída" (31/12/2026, 1h30)
+
+> Como está o mini jogo na parte de hack na escola? Quando assisti rapidamente a testagen pelo agente, me parecia q o jogo ficava parcialmente obstruido pelas instrucoes?
+
+> De qualquer modo, me parece q o jogo em si ocupa um pedaço muito pequeno da tela, nao? Comparado com as instrucoes e log, etc
+
+**Como a coordenação leu.** As duas coisas se confirmam. No passo a passo a arena ocupa 22% da tela; no tempo real, 58%, e 42% com Texto maior. Nove cartões abrem por cima dela numa partida em tempo real. A tela é refeita: a arena vira o centro, a instrução aparece fora dela e o registro fica recolhido. Regras, falas e o que se aprende não mudam. Código J18.

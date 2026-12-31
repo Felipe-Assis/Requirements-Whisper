@@ -15,6 +15,7 @@ label favor_executar(op):
     call im_deslocar(op) from _favor_deslocar
     $ rw_audio_story = fx_alvo["label"]
     $ im_mostrar_local(op)
+    $ lugar_titulo_chegar(im_lugar_do_poi(op["poi"]))
     $ favor_op_abrir(fx_alvo, op)
     if fx_vem:
         # A pessoa estava em outro lugar do mapa: a cena espera por ela.
