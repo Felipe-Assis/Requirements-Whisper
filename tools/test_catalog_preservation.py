@@ -120,11 +120,34 @@ screen portal_confirmacao(rota):
             idle "item mochila_idle"
             hover mochila_hover_imagem()
             action [Function(hud_dica_mochila, False), ShowMenu("inventory_screen")]
-            focus_mask True
+            focus_mask "item mochila_idle"
             id "hud_mochila"
             at hud_mochila_escala
             xpos 22
             ypos (HUD_TOPO + 6)
+
+screen inventory_tile(item_id):
+    if getattr(store, "item_" + item_id):
+        button:
+            if item_id == "celular":
+                action [Hide("inventory_screen"), Call("celular_abrir")]
+            elif item_id == "notebook":
+                action [Hide("inventory_screen"), Show("notebook_registros")]
+''',
+            "game/scripts/mechanics/celular_home.rpy": '''label celular_abrir(cel_app=None):
+    while True:
+        if cel_app is None:
+            call screen celular_inicio
+        else:
+            $ _return = renpy.call_screen(cel_app_screen(cel_app), aparelho="celular")
+        if isinstance(_return, tuple) and _return[0] == "conversa":
+            call chat_no_aparelho(_return[1]) from celular_conversa
+
+label chat_no_aparelho(cid):
+    $ chat_abrir(cid)
+    call screen chat_with_backend(char_name=papo_nome(cid))
+    $ chat_fechar()
+    return
 ''',
             "game/scripts/mechanics/contacts_screen.rpy": '''screen contact_tile(cid, conversar=None):
     $ _contato = getattr(store, "contato_" + cid)
@@ -136,6 +159,19 @@ screen portal_confirmacao(rota):
                 action (conversar(cid) if conversar else [SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")])
             else:
                 action None
+
+screen contatos_lista(altura, conversar=None):
+    use contact_tile(cid, conversar)
+
+screen contacts_screen():
+    use contatos_lista(858)
+
+init python:
+    def cel_conversar(cid):
+        return Return(("conversa", cid))
+
+screen app_contatos(aparelho="celular"):
+    use contatos_lista(782, cel_conversar)
 ''',
             "game/logic/chat_contexto.rpy": '''init python:
     def chat_fechar():
@@ -177,7 +213,8 @@ screen portal_confirmacao(rota):
         for relative, data in manifests.items():
             self.write_fixture(relative, json.dumps(data))
         self.original_background_sha = sha(original_source)
-        rules = {"entry.intro", "intro.inventory", "inventory.hover", "contacts.flags",
+        rules = {"entry.intro", "intro.inventory", "inventory.hover", "inventory.phone",
+                 "phone.home", "phone.chat", "contacts.flags", "contacts.paths",
                  "chat.after_load", "chat.transient_cleanup"}
         self.contract = {
             "schema_version": 1, "baseline_commit": "fixture-canonica-sem-aceite-do-produto",
@@ -442,6 +479,26 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             with self.subTest(mutation=new):
                 self.write_fixture(relative, original.replace(old, new))
                 self.assertIn("chat.transient_cleanup", {f["code"] for f in self.findings()})
+
+    def test_phone_preserves_scene_and_app_paths(self):
+        for screen, old, new, rule in (
+            ("inventory_screen", 'focus_mask "item mochila_idle"', "focus_mask True", "inventory.hover"),
+            ("inventory_screen", 'Call("celular_abrir")', 'Jump("celular_abrir")', "inventory.phone"),
+            ("inventory_screen", 'Show("notebook_registros")', 'NullAction()', "inventory.phone"),
+            ("contacts_screen", "use contatos_lista(858)", "pass", "contacts.paths"),
+            ("contacts_screen", "contact_tile(cid, conversar)", "contact_tile(cid)", "contacts.paths"),
+            ("contacts_screen", "782, cel_conversar", "782, None", "contacts.paths"),
+            ("contacts_screen", 'Return(("conversa", cid))', "NullAction()", "contacts.paths"),
+            ("celular_home", "call screen celular_inicio", "return", "phone.home"),
+            ("celular_home", "call chat_no_aparelho", "jump chat_no_aparelho", "phone.home"),
+            ("celular_home", "call screen chat_with_backend", "pass # call screen chat_with_backend", "phone.chat"),
+        ):
+            with self.subTest(old=old):
+                relative = f"game/scripts/mechanics/{screen}.rpy"
+                original = (self.repo / relative).read_text(encoding="utf-8")
+                self.change(relative, old, new)
+                self.assertIn(rule, {item["code"] for item in self.findings()})
+                self.write_fixture(relative, original)
 
     def test_removed_backpack_hover_fails(self):
         self.change("game/scripts/mechanics/inventory_screen.rpy", 'hover mochila_hover_imagem()', 'hover "item mochila_idle"')

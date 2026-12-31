@@ -40,7 +40,7 @@ O catálogo distingue artes existentes, comportamento localizado no código, dem
 
 - Novo jogo abre o quarto, apresenta o personagem e os itens; a vaga escolhida leva à rota correspondente.
 - A mochila permanece como objeto visual à esquerda; hover/foco e clique têm papéis distintos.
-- Celular abre contatos; conhecer alguém não significa que essa pessoa está disponível para conversar naquele momento.
+- O celular abre a tela inicial. Contatos aparece como Ligações no Corporativo. Quem está indisponível só permite reler conversas salvas.
 - O mapa mantém lugares, NPCs, atividades e agendas semanais. Visitar um lugar não reinicia a história da rota.
 - Deslocamento, atividade, energia e relógio têm efeitos coerentes; ônibus e metrô continuam reconhecíveis.
 - Os registros e decisões do projeto reaparecem no notebook e influenciam retornos, avaliação e finais.
@@ -49,6 +49,15 @@ O catálogo distingue artes existentes, comportamento localizado no código, dem
 O verificador cobre apenas parte desses contratos. Diversão, ritmo, naturalidade e qualidade visual continuam exigindo avaliação humana.
 
 ## Como a revisão de fontes é conferida
+
+Rode `python tools/check_catalog_preservation.py --changes` para listar só os
+arquivos rastreados que diferem de `reviewed_commit`, com o último commit de
+cada um ou a indicação `sem commit`. A lista cobre fontes, imagens e outros
+recursos do contrato, inclusive referências literais de mídia, e os manifestos.
+Sem diferenças, a saída fica vazia. Para verificar as regras e os hashes,
+rode o comando sem a opção. Depois de conferir o conjunto, registre o SHA
+completo da versão examinada em `reviewed_commit`. Mantenha `baseline_commit`
+como referência do original. Veja a [revisão de 31/12](revisao-2026-12-31.md).
 
 Cada entrada de `reviewed_source_changes` usa o caminho completo da fonte e os campos `original_sha256`, `reviewed_sha256`, `justification` e `review_document`. A fonte precisa fazer parte de `source_files`; o documento precisa existir em `docs/`. Quando um manifesto histórico cita essa fonte com hash, `original_sha256` precisa corresponder exatamente ao valor histórico. Os hashes dos arquivos são calculados sobre os bytes, inclusive as quebras de linha: o original catalogado usa CRLF.
 
