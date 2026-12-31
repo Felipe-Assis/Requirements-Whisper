@@ -58,3 +58,43 @@ translate english strings:
     # game/scripts/mechanics/chat_screen.rpy:251
     old "Ler sem responder é normal."
     new "Reading without answering is normal."
+
+    # game/scripts/mechanics/chat_screen.rpy:63
+    old "Indisponível agora"
+    new "Unavailable now"
+
+    # game/scripts/mechanics/chat_screen.rpy:64
+    old "Disponível agora"
+    new "Available now"
+
+    # game/scripts/mechanics/chat_screen.rpy:79
+    old "Você"
+    new "You"
+
+    # game/scripts/mechanics/chat_screen.rpy:237
+    old "Escolha um assunto abaixo para começar a conversa."
+    new "Pick a topic below to start chatting."
+
+    # game/scripts/mechanics/chat_screen.rpy:255
+    old "Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois."
+    new "They're unavailable right now. You can read your chat and talk later."
+
+    # game/scripts/mechanics/chat_screen.rpy:258
+    old "Como responder?"
+    new "How will you reply?"
+
+    # game/scripts/mechanics/chat_screen.rpy:258
+    old "Sobre o que conversar?"
+    new "What do you want to talk about?"
+
+    # game/scripts/mechanics/chat_screen.rpy:278
+    old "Ou fale de outra coisa"
+    new "Or talk about something else"
+
+    # game/scripts/mechanics/chat_screen.rpy:282
+    old "Vocês já se despediram. Para falar de outra coisa, abra a conversa de novo."
+    new "You've said goodbye. Reopen the chat to talk about something else."
+
+    # game/scripts/mechanics/chat_screen.rpy:284
+    old "Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história."
+    new "You're all caught up. More topics will come up as the story unfolds."

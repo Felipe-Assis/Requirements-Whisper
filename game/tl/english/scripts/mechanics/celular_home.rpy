@@ -331,3 +331,11 @@
     # game/scripts/mechanics/celular_home.rpy:853
     old "São cenas que você já viu nesta partida."
     new "These are scenes you've already seen in this playthrough."
+
+    # game/scripts/mechanics/celular_home.rpy:46
+    old "Tem jogo novo no celular"
+    new "New game on your phone"
+
+    # game/scripts/mechanics/celular_home.rpy:150
+    old "{nome} mandou um jogo"
+    new "{nome} sent you a game"

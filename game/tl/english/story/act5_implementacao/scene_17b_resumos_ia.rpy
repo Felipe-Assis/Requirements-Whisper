@@ -195,3 +195,15 @@ translate english scene_17b_requisito_ae5ef015:
 
     # doutora_2 "(chamada) E o paciente precisa saber antes que eu uso isso, tá? Se ele não quiser, eu escrevo na mão."
     doutora_2 "(on call) And the patient needs to know beforehand that I use it, okay? If they don't want it, I'll write it by hand."
+
+# game/story/act5_implementacao/scene_17b_resumos_ia.rpy:89
+translate english scene_17b_resumos_ia_3825848a:
+
+    # doutora_2 "(mensagem) Falei com a encarregada. O Instituto vai avaliar se precisa avisar também a ANPD, que cuida da proteção de dados. Com os catorze pacientes, ela e eu vamos conversar."
+    doutora_2 "(message) I spoke to the data protection officer. The Institute will decide if we also need to notify ANPD, the data protection authority. She and I will talk to all fourteen patients."
+
+# game/story/act5_implementacao/scene_17b_resumos_ia.rpy:91
+translate english scene_17b_resumos_ia_ea848310:
+
+    # doutora_2 "(mensagem) Hoje eu escrevo os resumos à mão, e saio mais tarde. Obrigada por não terem brigado comigo 🙂"
+    doutora_2 "(message) Today I'll write the summaries by hand and stay late. Thanks for not getting mad at me 🙂"

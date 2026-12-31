@@ -171,3 +171,77 @@ translate english cartaz_sopa_ajuda_0f0139a4:
 
     # favor_lia "Então eu fico. No jantar você pôs a mesa e eu comi sentada. Hoje eu faço os caules."
     favor_lia "Then I'm staying. At dinner you set the table and I got to eat sitting down. Today I'll make the stems."
+
+# game/story/cartaz_sopa.rpy:42
+translate english cartaz_sopa_9f05c015:
+
+    # favor_guto "(mensagem) Fala! Fiz o cartaz da sopa. Vem ver aqui na cozinha? Preciso de um olho q não seja o meu 😅"
+    favor_guto "(message) Hey! Made the soup poster. Come see it in the kitchen? Need a second pair of eyes 😅"
+
+# game/story/cartaz_sopa.rpy:49
+translate english cartaz_sopa_1ec201f3:
+
+    # favor_guto "(mensagem) Blz, a gente se vira. Quinta tem sopa, hein"
+    favor_guto "(message) Okay, we'll figure it out. Soup on Thursday, remember"
+
+# game/story/cartaz_sopa.rpy:89
+translate english cartaz_sopa_cozinha_b9c145ea:
+
+    # "{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}"
+    "{i}You write that Guto made a poster and there's something she needs to see.{/i}"
+
+# game/story/cartaz_sopa.rpy:93
+translate english cartaz_sopa_cozinha_98a9ba26:
+
+    # "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}"
+    "{i}You send the photo of the poster without explaining. Three dots appear, disappear and come back.{/i}"
+
+# game/story/cartaz_sopa.rpy:104
+translate english cartaz_sopa_cozinha_a4c49ed3:
+
+    # joice "(mensagem) Olha, dessa vez vc explicou kkk Pera. Essa folha é minha?? Tô indo aí"
+    joice "(message) Hey, you explained this time lol. Wait. Is that my leaf?? On my way"
+
+# game/story/cartaz_sopa.rpy:248
+translate english cartaz_sopa_convite_rafa_7060c35b:
+
+    # npc_roommate "(mensagem) Ei, desce na cozinha. O Guto, aquele q faz a sopa de quinta, quer opinião num cartaz"
+    npc_roommate "(message) Hey, come down to the kitchen. Guto, the guy who makes soup on Thursdays, wants a second opinion on a poster"
+
+# game/story/cartaz_sopa.rpy:250
+translate english cartaz_sopa_convite_rafa_27e53b50:
+
+    # npc_roommate "(mensagem) Eu disse q tava bom e ele não acreditou"
+    npc_roommate "(message) I said it looked good and he didn't believe me"
+
+# game/story/cartaz_sopa.rpy:259
+translate english cartaz_sopa_convite_rafa_71998e45:
+
+    # npc_roommate "(mensagem) Blz. Então ele vai ter q acreditar em mim"
+    npc_roommate "(message) Okay. Guess he'll have to believe me then"
+
+translate english strings:
+
+    # game/story/cartaz_sopa.rpy:45
+    old "Ir até a cozinha ver o cartaz"
+    new "Go to the kitchen to see the poster"
+
+    # game/story/cartaz_sopa.rpy:46
+    old "Tô descendo"
+    new "Coming down"
+
+    # game/story/cartaz_sopa.rpy:47
+    old "Responder que hoje você vai dormir cedo"
+    new "Say you're going to bed early tonight"
+
+    # game/story/cartaz_sopa.rpy:48
+    old "Hoje eu vou dormir cedo"
+    new "I'm going to bed early tonight"
+
+    # game/story/cartaz_sopa.rpy:90
+    old "O Guto fez um cartaz pra sopa e você precisa ver uma coisa. Vem aqui na cozinha?"
+    new "Guto made a poster for the soup and you need to see something. Come to the kitchen?"
+
+    # game/story/cartaz_sopa.rpy:94
+    old "📷 O cartaz da sopa aberto em cima da pia, com flores grandes e folhas tortas"
+    new "📷 The soup poster spread out over the sink, with big flowers and crooked leaves"

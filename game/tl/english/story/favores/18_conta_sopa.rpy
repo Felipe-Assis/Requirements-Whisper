@@ -628,8 +628,52 @@ translate english favor_conta_sopa_regras_ed82d30b:
     # favor_guto "Domingo eu vou lá com a sopa pronta, e dessa vez eu fico de olho no prato dela. E quinta tem o seu, hein?"
     favor_guto "I'm going over there on Sunday with the soup ready, and this time I'll be watching her plate. And there's one for you on Thursday, okay?"
 
+# game/story/favores/18_conta_sopa.rpy:548
+translate english favor_conta_sopa_chamar_joice_7451e7cf:
+
+    # joice "(mensagem) O que houve?? Alguém se machucou?"
+    joice "(message) What happened?? Is someone hurt?"
+
+# game/story/favores/18_conta_sopa.rpy:550
+translate english favor_conta_sopa_chamar_joice_eec0199e:
+
+    # "{i}Você responde que não, que é a conta da sopa.{/i}"
+    "{i}You say no, it's the soup bill.{/i}"
+
+# game/story/favores/18_conta_sopa.rpy:552
+translate english favor_conta_sopa_chamar_joice_282efcc1:
+
+    # joice "(mensagem) Que susto! Tô entrando na aula agora. Depois vc me conta"
+    joice "(message) You scared me! I'm going into class. Tell me later"
+
+# game/story/favores/18_conta_sopa.rpy:566
+translate english favor_conta_sopa_chamar_joice_fb8abcd3:
+
+    # joice "(mensagem) Sinceridade é comigo mesmo kkk Tô na padaria aqui da rua. Levo pão?"
+    joice "(message) Honest is my specialty lol. I'm at the bakery down the street. Want bread?"
+
 translate english strings:
 
     # game/story/favores/18_conta_sopa.rpy:28
     old "Avisou até terça, não paga aquele mês.\n\nExemplo: total de 480. Se duas pessoas avisam, as outras seis pagam 80 cada."
     new "Tell us by Tuesday, and you don't pay that month.\n\nExample: 480 in total. If two people let us know, the other six pay 80 each."
+
+    # game/story/favores/18_conta_sopa.rpy:543
+    old "Escrever para Joice: ‘Corre aqui na cozinha, é urgente’"
+    new "Text Joice, ‘Get to the kitchen quick, it's urgent’"
+
+    # game/story/favores/18_conta_sopa.rpy:545
+    old "Corre aqui na cozinha, é urgente"
+    new "Get to the kitchen quick, it's urgent"
+
+    # game/story/favores/18_conta_sopa.rpy:551
+    old "Não! É a conta da sopa"
+    new "No! It's the soup bill"
+
+    # game/story/favores/18_conta_sopa.rpy:557
+    old "Escrever para Joice que Guto quer ensaiar uma conversa difícil e precisa de alguém sincero"
+    new "Tell Joice that Guto wants to rehearse a tough conversation and needs someone honest"
+
+    # game/story/favores/18_conta_sopa.rpy:559
+    old "O Guto quer ensaiar uma conversa difícil e precisa de alguém sincero. Vem?"
+    new "Guto wants to rehearse a tough conversation and needs someone honest. Coming?"

@@ -267,3 +267,9 @@ translate english co_16_codificacao_a46d87f3:
 
     # co_legado "Em 2011 um atendente descobriu que o SGC aceitava, e virou moda na central. Põe um teste, senão a moda volta."
     co_legado "In 2011 an agent found out SGC accepted it, and it became a trend at the service desk. Add a test, or the trend comes back."
+
+# game/story/rota_corporativo/co_16_codificacao.rpy:173
+translate english co_16_codificacao_9f1f4d30:
+
+    # co_mentora "(mensagem no grupo da equipe) Vi a aprovação aqui no canal. Revisão existe justamente para um segundo olhar. Os testes passaram porque nenhum chama a API."
+    co_mentora "(team chat) Saw the approval here in the channel. A review is exactly when you need a second pair of eyes. The tests passed because none of them call the API."

@@ -466,8 +466,18 @@ translate english favor_plaquinha_folheto_a921a79d:
     # favor_bento "Olha lá o cria! Fugiu e voltou. Esse aí treina todo dia."
     favor_bento "Look at the little guy! He ran away and came back. That one practices every day."
 
+# game/story/favores/20_plaquinha.rpy:233
+translate english favor_plaquinha_coleira_bed60c24:
+
+    # joice "(mensagem) Um cachorro?? Tô comprando botão aqui perto. Dez minutos"
+    joice "(message) A dog?? I'm buying buttons nearby. Ten minutes"
+
 translate english strings:
 
     # game/story/favores/20_plaquinha.rpy:139
     old "Na frente, só Pingo, um telefone e ‘tenho medo de guarda-chuva’"
     new "On the front, just Pingo, a phone number and ‘I'm afraid of umbrellas’"
+
+    # game/story/favores/20_plaquinha.rpy:230
+    old "Vem ajudar a fazer uma plaquinha? É pra um cachorro"
+    new "Come help make a tag? It's for a dog"

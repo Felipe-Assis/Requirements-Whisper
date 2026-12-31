@@ -27,3 +27,21 @@ translate english st_03_casa_sem1_chegou_8e3e9a18:
 
     # "{i}Fim da Semana 1{/i}"
     "{i}End of Week 1{/i}"
+
+# game/story/rota_startup/st_03_casa_sem1.rpy:66
+translate english st_03_casa_sem1_chegou_c00b6b83:
+
+    # st_mentora "(mensagem) Oi, [player_name]! Primeira semana fechada. Segunda de manhã a gente prepara a entrevista com a Bia, uma estudante que usa o beta desde o começo, e com o Vinícius."
+    st_mentora "(message) Hi, [player_name]! First week done. Monday morning we'll prep for the interview with Bia, a student who's used the beta from day one, and Vinícius."
+
+# game/story/rota_startup/st_03_casa_sem1.rpy:68
+translate english st_03_casa_sem1_chegou_1f3f054a:
+
+    # "{i}Você responde contando o lanche duplicado no túnel, com o horário anotado.{/i}"
+    "{i}You reply with the story of the duplicate snack in the tunnel and the time you wrote down.{/i}"
+
+translate english strings:
+
+    # game/story/rota_startup/st_03_casa_sem1.rpy:69
+    old "Aconteceu comigo! No túnel, sem sinal, toquei em Salvar duas vezes. Entraram dois lanches de R$ 7. Anotei tudo, com o horário"
+    new "Happened to me! No signal in the tunnel. I tapped Save twice and got two R$ 7 snacks. I wrote it all down, time and all"

@@ -93,3 +93,49 @@ translate english evolucao_joseph_risoto_8d0bbe72:
 
     # developer_coding "Agora come. Tá no ponto por mais quatro minutos. Isso eu testei."
     developer_coding "Now eat. It'll be just right for four more minutes. I've tested that."
+
+# game/story/act4_arquitetura/evolucao_joseph.rpy:80
+translate english evolucao_joseph_risoto_17ddd1aa:
+
+    # joice "(mensagem) Soube que o sistema foi ao ar. Soube também que tem risoto. Uma dessas notícias me interessa mais."
+    joice "(message) I hear the system's live. I also hear there's risotto. One of those interests me more."
+
+# game/story/act4_arquitetura/evolucao_joseph.rpy:82
+translate english evolucao_joseph_risoto_4fddc9fa:
+
+    # joice "(mensagem) Pergunta ao seu colega se a receita dele diz que o caldo é quente. A da [NOME_SAUDE_NPC_RECEPCAO] agora diz."
+    joice "(message) Ask your friend if his recipe says the stock has to be hot. [NOME_SAUDE_NPC_RECEPCAO]'s does now."
+
+# game/story/act4_arquitetura/evolucao_joseph.rpy:84
+translate english evolucao_joseph_risoto_1fe1c164:
+
+    # joice "(mensagem) Guarda um pote. E parabéns, de verdade. Você passou oito semanas falando desse povo como quem fala de gente da família."
+    joice "(message) Save me some. And seriously, congratulations. You've spent eight weeks talking about those people like they're family."
+
+# game/story/act4_arquitetura/evolucao_joseph.rpy:90
+translate english evolucao_joseph_risoto_6a9e1a3d:
+
+    # joice "(mensagem) Oba! Devolvo lavado, prometo 😅"
+    joice "(message) Yay! I'll wash it before I give it back, promise 😅"
+
+# game/story/act4_arquitetura/evolucao_joseph.rpy:94
+translate english evolucao_joseph_risoto_a4f11096:
+
+    # joice "(mensagem) Falou! E eu gostei de ouvir"
+    joice "(message) You did! And I liked hearing about them"
+
+# game/story/act4_arquitetura/evolucao_joseph.rpy:97
+translate english evolucao_joseph_risoto_98812509:
+
+    # "{i}Você guarda o celular. O risoto não espera.{/i}"
+    "{i}You put your phone away. Risotto won't wait.{/i}"
+
+translate english strings:
+
+    # game/story/act4_arquitetura/evolucao_joseph.rpy:86
+    old "O que você responde a [NOME_JOICE]?"
+    new "How do you reply to [NOME_JOICE]?"
+
+    # game/story/act4_arquitetura/evolucao_joseph.rpy:96
+    old "Responder depois"
+    new "Reply later"

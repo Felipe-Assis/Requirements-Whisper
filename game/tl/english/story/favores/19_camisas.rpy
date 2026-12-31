@@ -537,3 +537,15 @@ translate english favor_camisas_sobra_9d6a6adb:
 
     # copa_danilo "Chamei meu irmão pra ver um jogo. Ele não prometeu nada, aí eu anotei como possível. Tô aprendendo a gostar de possível."
     copa_danilo "I invited my brother to come watch a game. He didn't promise anything, so I put it down as possible. I'm learning to like possible."
+
+# game/story/favores/19_camisas.rpy:248
+translate english favor_camisas_quem_costura_2c461a8f:
+
+    # joice "(mensagem) Camisa de time? Nunca fiz! Tô indo. Guarda um retalho pra mim"
+    joice "(message) A team shirt? Never made one! On my way. Save me a scrap"
+
+translate english strings:
+
+    # game/story/favores/19_camisas.rpy:245
+    old "Quer ajudar a costurar umas camisas de time? É um pouco urgente"
+    new "Want to help sew some team shirts? Kind of urgent"

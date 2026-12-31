@@ -191,3 +191,7 @@ translate english strings:
     # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:68
     old "Falo sobre como a universidade está ajudando no trabalho."
     new "I talk about how university is helping me at work."
+
+    # game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy:58
+    old "Heitor, você pode olhar meu diagrama de entidades? Fiquei na dúvida nas dependências entre os módulos"
+    new "Heitor, could you look at my entity diagram? I'm not sure about the dependencies between modules"

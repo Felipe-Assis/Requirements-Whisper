@@ -292,8 +292,28 @@ translate english co_17_testes_seguranca_837cd1a8:
     # "Fim da Semana 7\n\nO seu nome já está na lista do vigia: sexta que vem, às onze e meia da noite."
     "End of Week 7\n\nYour name is already on the security guard's list: next Friday, at eleven thirty at night."
 
+# game/story/rota_corporativo/co_17_testes_seguranca.rpy:185
+translate english co_17_testes_seguranca_313f58f7:
+
+    # co_legado "(mensagem) Essa é minha. 2012, integração com o RH para entregar numa sexta. Pus a senha ali \"só até segunda\"."
+    co_legado "(message) That one's mine. 2012, HR integration due on a Friday. I put the password there ‘just till Monday.’"
+
+# game/story/rota_corporativo/co_17_testes_seguranca.rpy:187
+translate english co_17_testes_seguranca_3e520c57:
+
+    # co_legado "(mensagem) Ninguém voltou para corrigir. Nem eu. Me põe no registro como quem ajuda a resolver."
+    co_legado "(message) Nobody went back to fix it. Me included. Put me down as someone who'll help fix it."
+
 translate english strings:
 
     # game/story/rota_corporativo/co_17_testes_seguranca.rpy:118
     old "Só os testes do Compasso. O SGC não foi alterado."
     new "Only Compasso's tests. SGC wasn't changed."
+
+    # game/story/rota_corporativo/co_17_testes_seguranca.rpy:178
+    old "Pergunto ao [NOME_CO_LEGADO] como a senha foi parar ali antes de registrar."
+    new "I'll ask [NOME_CO_LEGADO] how the password got there before I log it."
+
+    # game/story/rota_corporativo/co_17_testes_seguranca.rpy:179
+    old "Jorge, como essa senha foi parar no repositório?"
+    new "Jorge, how did that password end up in the repository?"

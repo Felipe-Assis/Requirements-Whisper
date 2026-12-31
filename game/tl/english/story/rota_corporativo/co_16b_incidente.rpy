@@ -255,3 +255,21 @@ translate english co_16b_regra_6ffef7d7:
 
     # co_dev "E descrição com três espaços já não passa mais. Isso a gente resolveu na segunda, sem nem saber pra quê."
     co_dev "And a description with three spaces doesn't get through anymore. We fixed that on Monday, without even knowing what for."
+
+# game/story/rota_corporativo/co_16b_incidente.rpy:285
+translate english co_16b_regra_3db34762:
+
+    # "{i}Antes de fechar a regra, você manda a ideia para a [NOME_CO_QUALIDADE]: “Dá para pedir CPF e data de nascimento antes de trocar a senha?”{/i}"
+    "{i}Before finalizing the rule, you send [NOME_CO_QUALIDADE] your idea. ‘Can we ask for CPF and date of birth before changing the password?’{/i}"
+
+# game/story/rota_corporativo/co_16b_incidente.rpy:290
+translate english co_16b_regra_bf73e458:
+
+    # co_qualidade "(mensagem) Esses dados estão em muitos cadastros por aí. Saber a resposta não prova que é a pessoa."
+    co_qualidade "(message) Those details are on file in plenty of places. Knowing them doesn't prove who you are."
+
+translate english strings:
+
+    # game/story/rota_corporativo/co_16b_incidente.rpy:286
+    old "Dá para pedir CPF e data de nascimento antes de trocar a senha?"
+    new "Can we ask for CPF and date of birth before changing the password?"

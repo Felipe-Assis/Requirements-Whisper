@@ -237,3 +237,165 @@ translate english presenca_elenco_conversa_6cca9cda:
 
     # co_mentora "E dúvida dessas pode deixar comigo também. Segunda a gente procura quem sabe e descobre qual é qual."
     co_mentora "And you can leave questions like that with me too. On Monday we'll look for someone who knows and find out which is which."
+
+# game/story/intermissoes/presenca_elenco.rpy:28
+translate english presenca_elenco_conversa_f346a520:
+
+    # developer_coding "Isso. Eu já ia pedir o log antes de entender a tarefa. Depois a gente junta as duas coisas."
+    developer_coding "Right. I was about to ask for the log before I understood the task. Then we'll put the two together."
+
+# game/story/intermissoes/presenca_elenco.rpy:76
+translate english presenca_elenco_conversa_73d51063:
+
+    # developer_ai "Pronto, sem nenhuma sigla."
+    developer_ai "There. Not a single acronym."
+
+# game/story/intermissoes/presenca_elenco.rpy:80
+translate english presenca_elenco_conversa_4e441c20:
+
+    # developer_ai "Isso explica melhor do que eu."
+    developer_ai "That explains it better than I can."
+
+# game/story/intermissoes/presenca_elenco.rpy:92
+translate english presenca_elenco_conversa_9c9468ac:
+
+    # developer_requirements "Traz assim mesmo na segunda."
+    developer_requirements "Bring it Monday just like that."
+
+# game/story/intermissoes/presenca_elenco.rpy:96
+translate english presenca_elenco_conversa_58002da9:
+
+    # developer_requirements "Então descansa."
+    developer_requirements "Then rest up."
+
+# game/story/intermissoes/presenca_elenco.rpy:98
+translate english presenca_elenco_conversa_360df07b:
+
+    # developer_requirements "Eu também vou fechar minhas anotações."
+    developer_requirements "I'm closing my notes too."
+
+# game/story/intermissoes/presenca_elenco.rpy:122
+translate english presenca_elenco_conversa_6990a46f:
+
+    # st_techlead "Isso. É a parte que eu nunca consigo adivinhar."
+    st_techlead "Exactly. That's the part I can never guess."
+
+# game/story/intermissoes/presenca_elenco.rpy:142
+translate english presenca_elenco_conversa_3a0c2069:
+
+    # st_qualidade "Melhor ainda. Me ensina."
+    st_qualidade "Even better. Teach me."
+
+# game/story/intermissoes/presenca_elenco.rpy:159
+translate english presenca_elenco_conversa_88b54324:
+
+    # co_legado "Fiquei olhando aquela foto que mandei no grupo. Quanta decisão ficou só na conversa... A gente achava que todo mundo ia continuar ali para explicar."
+    co_legado "I was looking at that photo I sent the group. So many decisions we never wrote down... We thought everyone would still be around to explain."
+
+# game/story/intermissoes/presenca_elenco.rpy:168
+translate english presenca_elenco_conversa_9315885a:
+
+    # co_legado "Metade ia responder ‘porque era sexta’. A outra metade ia lembrar do motivo de verdade."
+    co_legado "Half would say ‘because it was Friday.’ The other half would remember the real reason."
+
+# game/story/intermissoes/presenca_elenco.rpy:172
+translate english presenca_elenco_conversa_05018095:
+
+    # co_legado "Eu mudaria o nome de umas quarenta tabelas. Uma tem o apelido do meu cachorro."
+    co_legado "I'd rename about forty tables. One's got my dog's nickname."
+
+# game/story/intermissoes/presenca_elenco.rpy:174
+translate english presenca_elenco_conversa_2100e0cd:
+
+    # co_legado "Pronto, conversa de sexta entregue. Vou procurar alguma coisa para jantar."
+    co_legado "There, Friday chat delivered. I'm going to find some dinner."
+
+translate english strings:
+
+    # game/story/intermissoes/presenca_elenco.rpy:8
+    old "Tem um minuto? Se estiver descansando, pode deixar para outra hora."
+    new "Got a minute? If you're resting, this can wait."
+
+    # game/story/intermissoes/presenca_elenco.rpy:26
+    old "O que a pessoa estava tentando fazer."
+    new "What they were trying to do."
+
+    # game/story/intermissoes/presenca_elenco.rpy:30
+    old "O que apareceu na tela."
+    new "What came up on the screen."
+
+    # game/story/intermissoes/presenca_elenco.rpy:44
+    old "Levo. Mostra os dois jeitos lado a lado"
+    new "I'll bring it. Show both ways side by side"
+
+    # game/story/intermissoes/presenca_elenco.rpy:48
+    old "Levo, mas começa você"
+    new "I will, but you go first"
+
+    # game/story/intermissoes/presenca_elenco.rpy:56
+    old "Também fico com medo de perguntar uma coisa óbvia."
+    new "I get scared of asking something obvious too."
+
+    # game/story/intermissoes/presenca_elenco.rpy:60
+    old "Quero levar um exemplo concreto na próxima conversa."
+    new "I'd like to bring a concrete example next time we talk."
+
+    # game/story/intermissoes/presenca_elenco.rpy:74
+    old "Ajuda quem atende a achar a informação"
+    new "It helps the staff find the information"
+
+    # game/story/intermissoes/presenca_elenco.rpy:78
+    old "Eu levaria ele para ver a recepção"
+    new "I'd take him to see the front desk"
+
+    # game/story/intermissoes/presenca_elenco.rpy:90
+    old "Ficou"
+    new "Yes, I do"
+
+    # game/story/intermissoes/presenca_elenco.rpy:104
+    old "Eu perguntaria à Bia o que ela espera ver."
+    new "I'd ask Bia what she expects to see."
+
+    # game/story/intermissoes/presenca_elenco.rpy:108
+    old "Eu escreveria um exemplo antes de mexer na tela."
+    new "I'd write an example before touching the screen."
+
+    # game/story/intermissoes/presenca_elenco.rpy:120
+    old "O que eu toquei antes de quebrar"
+    new "What I tapped before it broke"
+
+    # game/story/intermissoes/presenca_elenco.rpy:124
+    old "Tiro uma foto da tela"
+    new "I'll take a picture of the screen"
+
+    # game/story/intermissoes/presenca_elenco.rpy:136
+    old "Cresceu"
+    new "It did"
+
+    # game/story/intermissoes/presenca_elenco.rpy:140
+    old "Hoje eu nem abri"
+    new "I didn't even open it today"
+
+    # game/story/intermissoes/presenca_elenco.rpy:148
+    old "Começa por quem vai usar."
+    new "Start with who's going to use it."
+
+    # game/story/intermissoes/presenca_elenco.rpy:152
+    old "Começa pelo que não pode parar."
+    new "Start with what has to keep running."
+
+    # game/story/intermissoes/presenca_elenco.rpy:166
+    old "Por que vocês fizeram assim"
+    new "Why you did it that way"
+
+    # game/story/intermissoes/presenca_elenco.rpy:170
+    old "O que vocês mudariam"
+    new "What you'd change"
+
+    # game/story/intermissoes/presenca_elenco.rpy:182
+    old "Teve, e eu não quis perguntar na hora"
+    new "Yes, and I didn't want to ask then"
+
+    # game/story/intermissoes/presenca_elenco.rpy:186
+    old "Ainda não"
+    new "Not yet"

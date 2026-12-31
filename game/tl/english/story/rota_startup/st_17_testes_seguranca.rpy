@@ -280,8 +280,30 @@ translate english st_17_envio_quinta_4edfd4cf:
     # "{i}Na quinta, às nove, você e Lorena reproduzem o erro e acertam o cálculo do total.{/i}"
     "{i}On Thursday, at nine, you and Lorena reproduce the error and fix how the total is calculated.{/i}"
 
+# game/story/rota_startup/st_17_testes_seguranca.rpy:180
+translate english st_17_testes_seguranca_a15db416:
+
+    # "{i}Você responde à Bia: a conta e os gastos são apagados em até 15 dias, qualquer autorização de banco é cancelada junto, e o app vai mostrar isso antes de ela confirmar.{/i}"
+    "{i}You tell Bia her account and expenses will be deleted within 15 days, any bank authorizations will be canceled too, and the app will show her that before she confirms.{/i}"
+
+# game/story/rota_startup/st_17_testes_seguranca.rpy:186
+translate english st_17_testes_seguranca_67fb9c7c:
+
+    # st_estudante "(mensagem) Égua, que bom. Então apaga de verdade. Posso falar pras meninas sem medo."
+    st_estudante "(message) Égua, good. It really does delete it then. I can tell the girls for sure."
+
+# game/story/rota_startup/st_17_testes_seguranca.rpy:255
+translate english st_17_testes_seguranca_5e2d15ca:
+
+    # "{i}Às 20h, o bug continua lá. O celular vibra.{/i}"
+    "{i}At 8 pm the bug's still there. Your phone buzzes.{/i}"
+
 translate english strings:
 
     # game/story/rota_startup/st_17_testes_seguranca.rpy:107
     old "O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. A chave tem prazo curto e só dá o acesso que a Bia autorizou no banco. O app não deve pedir a senha dela."
     new "The phone's system vault protects the token better than an ordinary field in the app. The key doesn't last long and only gives the access Bia authorized at the bank. The app must not ask for her password."
+
+    # game/story/rota_startup/st_17_testes_seguranca.rpy:181
+    old "Somem, sim. A conta e os gastos são apagados em até 15 dias, e qualquer autorização de banco é cancelada junto. O app vai mostrar isso antes de você confirmar"
+    new "They do. Your account and expenses are deleted within 15 days and any bank authorizations are canceled too. The app will show you that before you confirm"

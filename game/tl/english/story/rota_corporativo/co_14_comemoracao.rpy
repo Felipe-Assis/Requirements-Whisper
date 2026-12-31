@@ -123,3 +123,13 @@ translate english co_14_comemoracao_58d9f476:
 
     # "Fim da Semana 4\n\nO [NOME_CO_LEGADO] se aposenta em março. Metade das rotinas noturnas do SGC não está em documento nenhum."
     "End of Week 4\n\n[NOME_CO_LEGADO] retires in March. Half of SGC's nightly routines aren't in any document."
+
+translate english strings:
+
+    # game/story/rota_corporativo/co_14_comemoracao.rpy:164
+    old "deixei o celular em cima do armário com timer. olha a cara do Jorge kkk"
+    new "put my phone on top of the cabinet with the timer on. look at Jorge's face lol"
+
+    # game/story/rota_corporativo/co_14_comemoracao.rpy:165
+    old "Saí de olho aberto. Já é uma vitória."
+    new "My eyes are open. That's a win."

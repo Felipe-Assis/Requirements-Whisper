@@ -86,6 +86,22 @@ testsuite localizacao:
         assert eval renpy._rw_localizacao_ingles
         assert eval not renpy._rw_localizacao_orfaos
 
+    testcase perguntas_de_retomada_em_ingles:
+        run Language("english")
+        python hide:
+            # O Papo monta a pergunta no init, antes da escolha de idioma.
+            titulos = {f["id"]: f["titulo"] for fatos in CHAT_FATOS.values() for f in fatos}
+            conferidos = set()
+            for assuntos in CHAT_ROTEIROS.values():
+                for assunto in assuntos:
+                    if "fato" in assunto:
+                        tema = titulos[assunto["fato"]]
+                        assert __(tema) != tema, tema
+                        esperado = __("Podemos falar de novo sobre “{tema}”?").format(tema=__(tema))
+                        assert __(assunto["pergunta"]) == esperado, assunto["id"]
+                        conferidos.add(assunto["fato"])
+            assert conferidos == set(titulos)
+
     testcase exportar_inventario:
         python hide:
             import json as _rw_json

@@ -160,6 +160,18 @@ translate english namoro_brinde_affc4475:
     # joice "Tem mais um brinde, e esse é só nosso: a quem mandou o convite!" nointeract
     joice "There's one more toast, and this one's just ours: to whoever sent the invitation!" nointeract
 
+# game/story/favores/22_um_convite.rpy:68
+translate english encontro_oferecer_3e3d0d53:
+
+    # joice "(mensagem) Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"
+    joice "(message) This time I'm not changing outfits four times. Three tops"
+
+# game/story/favores/22_um_convite.rpy:71
+translate english encontro_oferecer_e6a2a4c2:
+
+    # joice "(mensagem) Já tô escolhendo a roupa, me ignora. Até lá 💛"
+    joice "(message) Already picking an outfit, ignore me. See you then 💛"
+
 translate english strings:
 
     # game/story/favores/22_um_convite.rpy:609
@@ -169,3 +181,19 @@ translate english strings:
     # game/story/favores/22_um_convite.rpy:613
     old "Bom dia. O sonho foi bom?"
     new "Good morning. Was it a good dream?"
+
+    # game/story/favores/22_um_convite.rpy:616
+    old "Bom dia. E servia bem?"
+    new "Morning. Did it fit?"
+
+    # game/story/favores/22_um_convite.rpy:622
+    old "Bom dia. Dormi pensando em você."
+    new "Good morning. I fell asleep thinking of you."
+
+    # game/story/favores/22_um_convite.rpy:686
+    old "Como você sabe?"
+    new "How do you know?"
+
+    # game/story/favores/22_um_convite.rpy:689
+    old "Estou com medo de dar errado."
+    new "I'm scared it'll go wrong."

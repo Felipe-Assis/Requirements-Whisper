@@ -190,6 +190,24 @@ translate english co_11_inspecao_f225a7a3:
     # co_qualidade "É cansativo mesmo. Mas um defeito achado no papel custa uma conversa. No código, custa uma RFC."
     co_qualidade "It really is tiring. But a defect found on paper costs a conversation. In the code, it costs an RFC."
 
+# game/story/rota_corporativo/co_11_inspecao.rpy:124
+translate english co_11_inspecao_43647896:
+
+    # "{i}Você escreve para [NOME_CO_SUPERVISORA] com o conflito, a proposta e o motivo. A resposta chega antes do biscoito acabar.{/i}"
+    "{i}You send [NOME_CO_SUPERVISORA] the conflict, your proposal and the reason behind it. The reply arrives before you finish your cookie.{/i}"
+
+# game/story/rota_corporativo/co_11_inspecao.rpy:133
+translate english co_11_inspecao_5d615059:
+
+    # co_supervisora "(mensagem) A rotina fica. Sem ela minha fila de senha explode. Mas quero a frase \"Encerrado automaticamente após 72 h sem retorno do solicitante\" no campo Solução."
+    co_supervisora "(message) The routine stays. Without it my password queue blows up. But I want ‘Automatically closed after 72 hours without a reply from the requester’ in the Resolution field."
+
+# game/story/rota_corporativo/co_11_inspecao.rpy:135
+translate english co_11_inspecao_6f91a011:
+
+    # co_supervisora "(mensagem) E na trilha aparece \"sistema\" como autor. Na auditoria, ninguém da minha equipe responde por fechamento que não fez."
+    co_supervisora "(message) And ‘system’ as the author in the audit trail. Nobody on my team answers to an auditor for a ticket they didn't close."
+
 translate english strings:
 
     # game/story/rota_corporativo/co_11_inspecao.rpy:47
@@ -211,3 +229,7 @@ translate english strings:
     # game/story/rota_corporativo/co_11_inspecao.rpy:214
     old "inspeção até 19h25"
     new "inspection until 7:25 pm"
+
+    # game/story/rota_corporativo/co_11_inspecao.rpy:125
+    old "Duas regras brigam: a rotina das 72 h fecha o chamado sem descrição, e a descrição é obrigatória. A proposta é a rotina continuar, gravando uma descrição padrão e deixando a ação na trilha. Pode ser?"
+    new "Two rules clash. The 72-hour routine closes the ticket without a description, but a description is required. We propose keeping the routine, adding a default description and logging the action in the audit trail. Sound good?"

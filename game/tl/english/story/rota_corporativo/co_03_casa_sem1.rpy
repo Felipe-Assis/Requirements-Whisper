@@ -27,3 +27,31 @@ translate english co_03_casa_sem1_6320f3ac:
 
     # "Fim da Semana 1"
     "End of Week 1"
+
+# game/story/rota_corporativo/co_03_casa_sem1.rpy:75
+translate english co_03_casa_sem1_035efd1d:
+
+    # co_mentora "(mensagem) Oi, [player_name]! Separei 30 chamados reais do mês passado, já sem dados pessoais. Segunda a gente lê junto e procura o que se repete."
+    co_mentora "(message) Hi, [player_name]! I've picked 30 real tickets from last month and removed the personal data. On Monday we'll read them together and look for patterns."
+
+translate english strings:
+
+    # game/story/rota_corporativo/co_03_casa_sem1.rpy:83
+    old "\"Valeu! Vou dar uma olhada e anotar as dúvidas.\""
+    new "‘Thanks! I'll take a look and write down my questions.’"
+
+    # game/story/rota_corporativo/co_03_casa_sem1.rpy:84
+    old "Valeu! Vou dar uma olhada e anotar as dúvidas."
+    new "Thanks! I'll take a look and write down my questions."
+
+    # game/story/rota_corporativo/co_03_casa_sem1.rpy:89
+    old "\"Preciso ler tudo no fim de semana?\""
+    new "‘Do I need to read it all over the weekend?’"
+
+    # game/story/rota_corporativo/co_03_casa_sem1.rpy:90
+    old "Preciso ler tudo no fim de semana?"
+    new "Do I need to read it all over the weekend?"
+
+    # game/story/rota_corporativo/co_03_casa_sem1.rpy:94
+    old "Só curtir a mensagem."
+    new "Just like the message."

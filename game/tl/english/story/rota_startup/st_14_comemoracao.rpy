@@ -147,3 +147,13 @@ translate english st_14_lampada_d6884714:
 
     # st_techlead "Deixa comigo, são uns quatro testes."
     st_techlead "Leave it to me, it's about four tests."
+
+translate english strings:
+
+    # game/story/rota_startup/st_14_comemoracao.rpy:172
+    old "Tirei quarenta fotos da festa. Só essa prestou, pq ninguém piscou kkk"
+    new "Took forty pictures at the party. Only this one came out okay cause nobody blinked lol"
+
+    # game/story/rota_startup/st_14_comemoracao.rpy:173
+    old "Ninguém piscou porque não tem ninguém da gente nela, Davi 🙂"
+    new "Nobody blinked because none of us are in it, Davi 🙂"

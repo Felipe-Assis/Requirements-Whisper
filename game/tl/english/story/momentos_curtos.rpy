@@ -178,6 +178,36 @@ translate english momento_louca_de_hoje_1ccc096a:
     # "{i}A lista de compras vai para o lado. Da pia, dá para ler quem lava, sem encostar em nada.{/i}"
     "{i}The shopping list moves over. From the sink, you can see whose turn it is without touching a thing.{/i}"
 
+# game/story/momentos_curtos.rpy:454
+translate english momento_a_formula_6f5fa262:
+
+    # npc_roommate "(mensagem) somei no papel pq achei caro. O papel ganhou 😂"
+    npc_roommate "(message) added it up on paper cause it looked expensive. paper won 😂"
+
+# game/story/momentos_curtos.rpy:458
+translate english momento_a_formula_55aa3881:
+
+    # npc_roommate "(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk"
+    npc_roommate "(message) don't worry, i check every line now. only nine of them lol"
+
+# game/story/momentos_curtos.rpy:494
+translate english momento_o_aviso_39f8c7e7:
+
+    # "{i}Ao lado prenderam outro papel: catorze guarda-chuvas esperam os donos na secretaria. Alguém escreveu embaixo: \"o meu é o preto\".{/i}"
+    "{i}Another sheet's pinned next to it. Fourteen umbrellas await their owners at the office. Someone wrote ‘mine's the black one’ underneath.{/i}"
+
+# game/story/momentos_curtos.rpy:509
+translate english momento_mural_copa_795ebb79:
+
+    # "{i}No mural, trocaram o papel dos guarda-chuvas pelo da Copa do Aterro: a segunda rodada mudou das duas para as quatro. É o horário que você ajudou a publicar. Alguém escreveu embaixo: \"leva água!\".{/i}"
+    "{i}The Aterro Cup notice has replaced the umbrella one on the board. Round two moved from two to four, the time you helped post. Someone wrote ‘bring water!’ underneath.{/i}"
+
+# game/story/momentos_curtos.rpy:511
+translate english momento_mural_copa_26efbcb8:
+
+    # "{i}No mural, o papel da Copa do Aterro ficou no lugar dos guarda-chuvas. O sábado já passou, e ninguém teve coragem de tirar. Embaixo do horário que você ajudou a publicar está escrito: \"leva água!\".{/i}"
+    "{i}The Aterro Cup notice is still up where the umbrella one used to be. Saturday's come and gone and nobody's had the heart to take it down. Under the time you helped post, it says ‘bring water!’{/i}"
+
 translate english strings:
 
     # game/story/momentos_curtos.rpy:60
@@ -275,3 +305,31 @@ translate english strings:
     # game/story/momentos_curtos.rpy:295
     old "Deixar em branco"
     new "Leave it blank"
+
+    # game/story/momentos_curtos.rpy:25
+    old "COPA DO ATERRO\nA segunda rodada mudou:\ndas 14h para as 16h"
+    new "ATERRO CUP\nRound two has moved\nfrom 2 pm to 4 pm"
+
+    # game/story/momentos_curtos.rpy:25
+    old "ACHADOS E PERDIDOS\n14 guarda-chuvas\nna secretaria"
+    new "LOST AND FOUND\n14 umbrellas\nat the office"
+
+    # game/story/momentos_curtos.rpy:26
+    old "leva água!"
+    new "bring water!"
+
+    # game/story/momentos_curtos.rpy:26
+    old "o meu é o preto"
+    new "mine's the black one"
+
+    # game/story/momentos_curtos.rpy:27
+    old "Confirme pedidos de matrícula no balcão"
+    new "Confirm enrollment requests at the desk"
+
+    # game/story/momentos_curtos.rpy:452
+    old "Blz! Como vc descobriu?"
+    new "Okay! How did you find out?"
+
+    # game/story/momentos_curtos.rpy:456
+    old "Valeu por devolver! Confere o mês q vem tb"
+    new "Thanks for paying me back! Check again next month too"

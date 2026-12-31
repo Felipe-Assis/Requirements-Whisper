@@ -177,3 +177,21 @@ translate english st_06_classificacao_f897e894:
 
     # st_mentora "Amanhã o [NOME_ST_TECHLEAD] passa aqui pra olhar as restrições. LGPD é com ele."
     st_mentora "Tomorrow [NOME_ST_TECHLEAD]'s coming by to look at the constraints. LGPD is his thing."
+
+# game/story/rota_startup/st_06_classificacao.rpy:176
+translate english st_06_classificacao_2ea70dcb:
+
+    # "{i}A resposta chega em poucos minutos.{/i}"
+    "{i}The reply comes a few minutes later.{/i}"
+
+# game/story/rota_startup/st_06_classificacao.rpy:181
+translate english st_06_classificacao_07b65876:
+
+    # st_estudante "(mensagem) Foi na lista. Eu arrastei o gasto pro lado, segurei o dedo em cima, e nada. Não achei onde apagar."
+    st_estudante "(message) In the list. I swiped the expense sideways, held my finger on it, nothing. Couldn't find where to delete it."
+
+translate english strings:
+
+    # game/story/rota_startup/st_06_classificacao.rpy:177
+    old "Oi, Bia! Ficou uma dúvida da entrevista: onde você procurou o botão de apagar?"
+    new "Hi, Bia! One more question from the interview. Where did you look for the delete button?"

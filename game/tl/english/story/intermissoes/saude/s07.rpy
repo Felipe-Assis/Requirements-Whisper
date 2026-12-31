@@ -291,3 +291,9 @@ translate english im_saude_s7_ensaio_31874ef6:
 
     # developer_security "Um dia vai cair, por defeito, por ataque, por falta de luz. E o paciente continua chegando igual."
     developer_security "One day it'll go down, because of a fault, an attack, a power cut. And patients will keep coming in just the same."
+
+translate english strings:
+
+    # game/story/intermissoes/saude/s07.rpy:189
+    old "Deixar para outro dia"
+    new "Leave it for another day"

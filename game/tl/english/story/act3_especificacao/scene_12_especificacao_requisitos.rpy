@@ -258,6 +258,12 @@ translate english scene_12_especificacao_requisitos_7487937c:
     # developer_requirements "Pode deixar pendente, sem problema. O rascunho tá guardado, e depois a gente fecha junto."
     developer_requirements "You can leave it pending, no problem. The draft is saved, and we'll finish it together later."
 
+# game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:245
+translate english scene_12_especificacao_requisitos_4c496bb8:
+
+    # doutora_2 "(mensagem pelo app) Oi, [player_name]! Lembrei de uma coisa. Quando um paciente falta ao retorno, a gente só percebe semanas depois. Queria ser avisada no mesmo dia, para tentar remarcar antes que ele desista do tratamento."
+    doutora_2 "(app message) Hi, [player_name]! Just remembered something. When a patient misses a follow-up, we don't find out for weeks. I'd like an alert that same day so we can try to reschedule before they drop out of treatment."
+
 translate english strings:
 
     # game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:46

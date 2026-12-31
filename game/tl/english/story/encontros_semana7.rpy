@@ -357,3 +357,75 @@ translate english encontro_kaua_682143a8:
 
     # co_dev "Anotado. E no campo certo."
     co_dev "Got it. And in the right field."
+
+# game/story/encontros_semana7.rpy:103
+translate english encontro_sonia_f7f8ea28:
+
+    # joice "(mensagem) Quero fazer o risoto da receita que tá na sua geladeira. Aquela que a Sônia, da recepção, escreveu pra você."
+    joice "(message) I want to make the risotto from that recipe on your fridge. The one Sônia at the front desk wrote down for you."
+
+# game/story/encontros_semana7.rpy:112
+translate english encontro_sonia_d7da43eb:
+
+    # joice "(mensagem) Tranquilo, vou de pão hoje. Amanhã eu resolvo o fogão"
+    joice "(message) No worries, bread for me tonight. I'll tackle the stove tomorrow"
+
+# game/story/encontros_semana7.rpy:221
+translate english encontro_vinicius_6148b55b:
+
+    # st_ceo "(mensagem) Tá por perto? Dá um pulo no coworking? Tô perdendo uma briga pra 80 caracteres."
+    st_ceo "(message) Are you nearby? Can you swing by the coworking space? I'm losing a fight with 80 characters."
+
+# game/story/encontros_semana7.rpy:230
+translate english encontro_vinicius_e80191ae:
+
+    # st_ceo "(mensagem) Tranquilo! As letras também não vão a lugar nenhum. Descansa."
+    st_ceo "(message) No worries! The letters aren't going anywhere either. Get some rest."
+
+# game/story/encontros_semana7.rpy:318
+translate english encontro_kaua_97639f34:
+
+    # co_dev "(mensagem) O pato agradece. Descansa."
+    co_dev "(message) The duck says thanks. Get some rest."
+
+translate english strings:
+
+    # game/story/encontros_semana7.rpy:107
+    old "Dizer que pode e ir para lá"
+    new "Say yes and head over"
+
+    # game/story/encontros_semana7.rpy:108
+    old "Pode! Tô indo pra lá"
+    new "Sure! On my way"
+
+    # game/story/encontros_semana7.rpy:109
+    old "Dizer que hoje não dá"
+    new "Say you can't today"
+
+    # game/story/encontros_semana7.rpy:110
+    old "Hoje não dá"
+    new "Can't today"
+
+    # game/story/encontros_semana7.rpy:225
+    old "Voltar e ver a briga de perto"
+    new "Go back to see the fight up close"
+
+    # game/story/encontros_semana7.rpy:226
+    old "Tô voltando. Quero ver essa briga"
+    new "Coming back. I want to see this fight"
+
+    # game/story/encontros_semana7.rpy:229
+    old "Hoje não dá, já tô indo pra casa"
+    new "Can't today, already heading home"
+
+    # game/story/encontros_semana7.rpy:313
+    old "Descer para o café"
+    new "Go downstairs for coffee"
+
+    # game/story/encontros_semana7.rpy:315
+    old "Mandar um abraço para o pato e ir para casa"
+    new "Send the duck a hug and head home"
+
+    # game/story/encontros_semana7.rpy:317
+    old "Já tô indo pra casa. Abraço pro pato"
+    new "Already heading home. Give the duck a hug"

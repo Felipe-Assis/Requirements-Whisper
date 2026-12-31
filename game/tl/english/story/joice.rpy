@@ -507,3 +507,53 @@ translate english joice_compartilhar_projeto_e9f54689:
 
     # joice "Obrigada por me contar. Da próxima vez pode ser uma coisa que deu alegria também, viu?"
     joice "Thank you for telling me. Next time it can be something that made you happy too, okay?"
+
+# game/story/joice.rpy:8
+translate english joice_apresentacao_bf2c84a3:
+
+    # "{i}Antes de escolher uma vaga, você vê uma mensagem de [NOME_JOICE], sua amiga do campus. Ela mandou a foto de um caderno cheio de recortes e um áudio curto.{/i}"
+    "{i}Before picking a job, you spot a message from your campus friend [NOME_JOICE]. She sent a photo of a sketchbook full of clippings and a short voice message.{/i}"
+
+# game/story/joice.rpy:13
+translate english joice_apresentacao_2aa42dfd:
+
+    # joice "(mensagem) É hj que vc manda as candidaturas, né? Tô torcendo 💛 Vai na vaga que te der mais vontade de conhecer."
+    joice "(message) Today's the day you apply, right? Rooting for you 💛 Pick the job you're most curious about."
+
+# game/story/joice.rpy:14
+translate english joice_apresentacao_43d70f4d:
+
+    # joice "(mensagem) Vou passar a semana fazendo uns estudos de roupa. Quando a gente acabar, bora tomar um café?"
+    joice "(message) I'll be sketching outfits all week. Coffee when we're both done?"
+
+# game/story/joice.rpy:29
+translate english joice_apresentacao_94fcd7c6:
+
+    # "{i}Você deixa o áudio separado para ouvir com calma. O campus continua sendo um lugar para conversar quando houver tempo.{/i}"
+    "{i}You save the voice message for when you have time to listen. You can always catch up on campus.{/i}"
+
+translate english strings:
+
+    # game/story/joice.rpy:10
+    old "Ouvir a mensagem de [NOME_JOICE]"
+    new "Listen to [NOME_JOICE]'s message"
+
+    # game/story/joice.rpy:19
+    old "Mandar um coração"
+    new "Send a heart"
+
+    # game/story/joice.rpy:20
+    old "💛"
+    new "💛"
+
+    # game/story/joice.rpy:21
+    old "Dizer que depois conta como foi"
+    new "Say you'll tell her how it went"
+
+    # game/story/joice.rpy:23
+    old "Guardar e responder mais tarde"
+    new "Put your phone away and reply later"
+
+    # game/story/joice.rpy:27
+    old "Responder depois e continuar procurando as vagas"
+    new "Reply later and keep looking at jobs"

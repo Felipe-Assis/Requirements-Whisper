@@ -279,3 +279,75 @@ translate english joice_projeto_corporativo_7c30e0be:
 
     # joice "Alça esquerda, costurada com linha dupla. Puxa pra ver se prendeu."
     joice "Left strap, sewn with double thread. Pull it to see if it holds."
+
+# game/story/joice_projetos.rpy:34
+translate english joice_projeto_startup_a4122a53:
+
+    # "{i}Você repassa o recado a [NOME_JOICE]. A resposta chega logo depois.{/i}"
+    "{i}You pass the message on to [NOME_JOICE]. She replies a moment later.{/i}"
+
+# game/story/joice_projetos.rpy:36
+translate english joice_projeto_startup_2f52ace3:
+
+    # joice "(mensagem) Eu nunca abri. E só anoto gasto quando já me arrependi dele. Sirvo?"
+    joice "(message) Never opened it. And I only log expenses once I regret them. Do I qualify?"
+
+# game/story/joice_projetos.rpy:44
+translate english joice_projeto_startup_1f0e67f0:
+
+    # joice "(mensagem) Tranquilo. Continuo anotando no canto do caderno, onde ninguém soma."
+    joice "(message) No worries. I'll keep writing them in the corner of my sketchbook where nobody adds them up."
+
+# game/story/joice_projetos.rpy:242
+translate english joice_projeto_corporativo_a5f1fc9c:
+
+    # joice "(mensagem) Vim comprar botão no Centro e tô no café do térreo da torre onde vc trabalha. Ainda dá tempo de um café?"
+    joice "(message) Came downtown for buttons and I'm at the café on the ground floor of your tower. Still got time for coffee?"
+
+# game/story/joice_projetos.rpy:250
+translate english joice_projeto_corporativo_5db1e876:
+
+    # joice "(mensagem) Tranquilo, vou esperar o ônibus por aqui mesmo"
+    joice "(message) No worries, I'll wait for the bus here"
+
+translate english strings:
+
+    # game/story/joice_projetos.rpy:33
+    old "Oi! Faltou gente pra sessão de amanhã. Vc conhece alguém que nunca abriu o GranaGo?"
+    new "Hey! We're short for tomorrow's session. Know anyone who's never opened GranaGo?"
+
+    # game/story/joice_projetos.rpy:35
+    old "Você já abriu o GranaGo? Faltou gente pra um teste amanhã de manhã, com o app"
+    new "Have you ever opened GranaGo? We need someone to test the app tomorrow morning"
+
+    # game/story/joice_projetos.rpy:39
+    old "Combinar com ela na sexta de manhã"
+    new "Make plans for Friday morning"
+
+    # game/story/joice_projetos.rpy:40
+    old "Serve muito! Sexta, dez da manhã, no coworking"
+    new "Perfect! Friday at ten in the morning, at the coworking space"
+
+    # game/story/joice_projetos.rpy:41
+    old "Achei! A Joice vai, sexta às dez"
+    new "Found someone! Joice is coming Friday at ten"
+
+    # game/story/joice_projetos.rpy:42
+    old "Agradecer e deixar para outra vez"
+    new "Thank her and leave it for another time"
+
+    # game/story/joice_projetos.rpy:43
+    old "Valeu! Fica pra outra vez"
+    new "Thanks! Another time then"
+
+    # game/story/joice_projetos.rpy:245
+    old "Descer para um café"
+    new "Go down for coffee"
+
+    # game/story/joice_projetos.rpy:246
+    old "Dá sim! Tô descendo"
+    new "Sure! Coming down"
+
+    # game/story/joice_projetos.rpy:249
+    old "Hoje não dá. Outro dia?"
+    new "Can't today. Another day?"

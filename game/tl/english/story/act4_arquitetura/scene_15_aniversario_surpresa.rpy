@@ -235,3 +235,11 @@ translate english strings:
     # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:100
     old "Faço um trocadilho sobre bugs e ataques, arrancando risos da equipe."
     new "I make a pun about bugs and attacks, and the team laughs."
+
+    # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:173
+    old "Achei a hora do susto! Olha a mão no peito 🙂"
+    new "Found the exact moment of the surprise! Look at that hand on the chest 🙂"
+
+    # game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:174
+    old "Pode guardar. Só não vale usar no meu crachá"
+    new "You can keep it. Just don't put it on my badge"
