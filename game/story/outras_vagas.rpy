@@ -5,9 +5,7 @@
 # Rafa mostra o produto de uma empresa em que você não entrou. Tudo com dado inventado, sem convite
 # para trocar de rota, sem ponto e sem mudar o final. Telas em scripts/mechanics/outras_vagas_telas.rpy.
 
-# A última empresa que a pessoa abriu com Rafa: "startup", "saude" ou "corporativo". Vazia para quem não
-# abriu nenhuma. O epílogo usa isto para escolher a vaga que mostra.
-default vaga_explorada = ""
+# A última empresa aberta fica em epi_vaga_explorada, que o convite do epílogo lê (epilogo_vivo.rpy).
 # Quem apagou o almoço repetido recebe o recado de Rafa no domingo.
 default rafa_almoco_apagado = False
 
@@ -57,7 +55,7 @@ label cozinha_granago_rafa:
     if not ov_abrir:
         npc_roommate "Justo. O app fica aqui, e o almoço duplicado também."
         return
-    $ vaga_explorada = "startup"
+    $ epi_vaga_explorada = "startup"
     window hide
     call screen rafa_granago
     window auto
@@ -112,7 +110,7 @@ label cozinha_vagas_startup:
         return
 
 label cozinha_vagas_startup_ver:
-    $ vaga_explorada = ov_abrir
+    $ epi_vaga_explorada = ov_abrir
     $ ov_vistas = ov_vistas + [ov_abrir]
     window hide
     if ov_abrir == "saude":

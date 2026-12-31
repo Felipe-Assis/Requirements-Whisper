@@ -28,7 +28,7 @@ init python:
         store.ligacoes, store.rw_ligacoes, store.rw_conversas = {}, [], {}
         store.momentos_vistos = []
         store.vo_ligacao, store.vo_recado = None, 3
-        store.vaga_explorada, store.rafa_almoco_apagado, store.print_equipe = "", False, None
+        store.epi_vaga_explorada, store.rafa_almoco_apagado, store.print_equipe = None, False, None
 
     def rw_lig_amizades():
         return {n: getattr(store, n) for n in dir(store) if n.startswith("amizade_") and isinstance(getattr(store, n), (int, float))}
@@ -178,7 +178,7 @@ testsuite evo_ligacoes:
         run FileLoad("rw_lig_a", confirm=False)
         pause until screen "ligacao_tocando"
         click id "ligacao_atender"
-        pause until "Sou eu, o"
+        pause until "Sou eu, do quarto"
         assert screen "ligacao_faixa"
         advance until "Nenhum!"
         assert eval len(ligacao_ouvido) == 1
@@ -324,7 +324,7 @@ testsuite evo_ligacoes:
         advance until screen "rafa_granago"
         pause 0.4
         screenshot rw_insp.cap("rafa_app_" + rota, maior)
-        assert eval vaga_explorada == "startup"
+        assert eval epi_vaga_explorada == "startup"
         click id "app_excluir_RF-1"
         pause 0.3
         screenshot rw_insp.cap("rafa_pergunta_" + rota, maior)
@@ -354,6 +354,7 @@ testsuite evo_ligacoes:
         click id "rafa_linha_guardar"
         advance until "Depois da cena."
         assert eval len(rw_notas) == 1 and rafa_almoco_apagado
+        assert eval epi_outra_vaga()["rota"] == "startup" and epi_outra_vaga()["visto"]
         run Call("rw_lig_cena", "recado_rafa_almoco")
         advance until screen "recado_aviso"
         click id "recado_depois"
@@ -367,7 +368,9 @@ testsuite evo_ligacoes:
         run Call("rw_lig_cena", "cozinha_outra_vaga")
         pause until "Antes da cena."
         advance until "Depois da cena."
-        assert eval vaga_explorada == "" and not rafa_almoco_apagado
+        assert eval epi_vaga_explorada is None and not rafa_almoco_apagado
+        # O convite do epílogo segue com a vaga de sempre.
+        assert eval epi_outra_vaga()["rota"] == EPI_OUTRA_VAGA[rota] and not epi_outra_vaga()["visto"]
         run Call("rw_lig_cena", "recado_rafa_almoco")
         pause until "Antes da cena."
         advance until "Depois da cena."
@@ -387,17 +390,29 @@ testsuite evo_ligacoes:
         click id "vaga_abrir"
         pause 0.2
         screenshot rw_insp.cap("vaga_byebyefumo", maior)
-        assert eval vaga_explorada == "saude"
+        assert eval epi_vaga_explorada == "saude"
         click id "notebook_voltar"
         advance until screen "outra_vaga_compasso"
         click id "vaga_experimentar"
         pause 0.2
         assert id "vaga_porque"
         screenshot rw_insp.cap("vaga_compasso", maior)
-        assert eval vaga_explorada == "corporativo"
+        assert eval epi_vaga_explorada == "corporativo"
         $ rw_lig_menus("ultima")
         click id "notebook_voltar"
         advance until "Depois da cena."
+        # Duas vistas, e vale a última: também depois de carregar e na tela do convite.
+        run FileSave("rw_lig_v", confirm=False)
+        pause 0.3
+        $ epi_vaga_explorada = None
+        run FileLoad("rw_lig_v", confirm=False)
+        pause until "Depois da cena."
+        assert eval epi_vaga_explorada == "corporativo" and epi_outra_vaga()["rota"] == "corporativo"
+        run Show("epilogo_convite", vaga=epi_outra_vaga())
+        pause 0.4
+        assert eval renpy.get_widget("epilogo_convite", "epi_convite_visto").text[0] == epi_outra_vaga()["visto"]
+        screenshot rw_insp.cap("vaga_no_epilogo", maior)
+        run Hide("epilogo_convite")
 
     # O print: riscar com o mouse, marcar pelos botões, mandar, e reencontrar na semana 6.
     testcase print_riscado:

@@ -29,7 +29,7 @@ init python:
 
     def ligacao_resumo(lid):
         resumo = LIGACOES[lid]["resumo"]
-        return __(resumo.get(store.ligacoes.get(lid)) or resumo.get(current_route()) or resumo[""])
+        return __(resumo.get(store.ligacoes.get(lid)) or resumo.get(current_route()) or resumo[""]).format(nome=__(NOME_NPC_ROOMMATE))
 
     def ligacao_anotar(lid, como):
         """Guarda o que aconteceu. Ligar de volta troca a linha de Recentes, não acrescenta outra."""
@@ -38,7 +38,7 @@ init python:
         tipo = {"perdida": "perdida", "devolvida": "feita"}.get(como, "recebida")
         store.rw_ligacoes = [l for l in store.rw_ligacoes if l.get("lid") != lid]
         rw_ligacao_registrar(lig["cid"], tipo, lig["dia"], "" if como == "perdida" else lig.get("dura", ""),
-                             nome=lig.get("recentes") or lig.get("nome"), lid=lid, semana=lig["semana"])
+                             nome=__(lig["recentes"]).format(nome=__(NOME_NPC_ROOMMATE)) if "recentes" in lig else lig.get("nome"), lid=lid, semana=lig["semana"])
 
     def ligacao_desligar():
         """Tira a faixa e leva a transcrição para Recentes. O que veio antes de cair continua lá."""

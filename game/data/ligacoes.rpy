@@ -1,6 +1,7 @@
 # Ligações da história (story/ligacoes.rpy). Uma pessoa liga no máximo uma vez por partida.
 # cid: de quem é a foto. nome: o que o aparelho mostra; sem ele, o nome do contato.
 # recentes: o nome na lista, quando muda depois que se sabe quem era. texto: ao lado do aparelho.
+# {nome}: o colega de casa, que quem joga pode chamar de outro jeito.
 # resumo: por estado guardado em ligacoes[id] ou por rota; "" serve para os que não têm frase própria.
 # sub: a segunda linha da faixa. guarda=False não deixa transcrição.
 init 6 python:
@@ -10,10 +11,10 @@ init 6 python:
                     "saude": _("A tela do posto apagou, e ela queria saber se foi a moça."),
                     "corporativo": _("O telefone dela estava mudo, e o aviso dizia “resolvido”."),
                     "perdida": _("Ela ligou no domingo de manhã.")}),
-        "rafa_s5": dict(cid="npc_roommate", nome=_("Número desconhecido"), recentes=_("Padaria (Rafa)"),
+        "rafa_s5": dict(cid="npc_roommate", nome=_("Número desconhecido"), recentes=_("Padaria ({nome})"),
             semana=5, dia="domingo", hora=(19, 0), dura=_("1 min"), texto=_("Número desconhecido. É daqui do bairro."),
             resumo={"": _("Ele estava na padaria, sem chave e sem celular."),
-                    "perdida": _("Era o Rafa, com o telefone da padaria.")}),
+                    "perdida": _("Era o {nome}, com o telefone da padaria.")}),
         "lorena_s4": dict(cid="st_qualidade", semana=4, dia="sexta", hora=(19, 10), dura=_("20 s"),
             texto=_("Lorena está ligando do andar de cima."),
             resumo={"": _("Ela pediu gelo. A música estava mais alta do que ela."), "perdida": _("Ela queria gelo no terraço.")}),

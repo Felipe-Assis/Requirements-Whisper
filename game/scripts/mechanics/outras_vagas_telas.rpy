@@ -51,7 +51,7 @@ screen rafa_granago():
     $ vista = rafa_vista()
     $ tam = 32 if texto_maior_ativo() else 27
     $ voltar = app_toque(vista, app_st_operar, "cancelar") if vista["uso"]["pendente"] else Return()
-    use celular_moldura("GranaGo", APP_CORES["startup"]["cor"], sub=__("Celular do Rafa"), fundo=APP_CORES["startup"]["papel"], voltar_acao=voltar):
+    use celular_moldura("GranaGo", APP_CORES["startup"]["cor"], sub=__("Celular do {nome}").format(nome=__(NOME_NPC_ROOMMATE)), fundo=APP_CORES["startup"]["papel"], voltar_acao=voltar):
         use app_granago(vista, tam)
     frame:
         background rw_placa(APP_CORES["startup"]["fundo"])
@@ -86,7 +86,7 @@ screen rafa_linha_notebook():
     zorder 115
     $ tam = 32 if texto_maior_ativo() else 27
     $ titulo, projeto = RAFA_LINHA["corporativo" if current_route() == "corporativo" else "saude"]
-    $ viu = _("O Rafa queria apagar um dos almoços, mas tinha medo de apagar o errado. Agora ele pode conferir antes de confirmar e desfazer se precisar.")
+    $ viu = __("O {nome} queria apagar um dos almoços, mas tinha medo de apagar o errado. Agora ele pode conferir antes de confirmar e desfazer se precisar.").format(nome=__(NOME_NPC_ROOMMATE))
     use notebook_moldura(__("Notebook"), APP_CORES[current_route()]["cor"], voltar=_("Fechar")):
         vbox:
             pos (90, 60)
@@ -112,7 +112,7 @@ screen rafa_linha_notebook():
                     hover_background Solid("#10181c")
                     text_size tam
                     id "rafa_linha_guardar"
-                    action [Function(rw_nota_guardar, titulo, "%s\n%s" % (__(viu), __(projeto))), Return()]
+                    action [Function(rw_nota_guardar, titulo, "%s\n%s" % (viu, __(projeto))), Return()]
                 textbutton _("Deixar para lá"):
                     style "produto_principal"
                     background Solid("#5d6472")

@@ -1,7 +1,7 @@
 [
  {"id": "lig_rafa_09", "quem": "npc_roommate", "trechos": [["relief", "Era eu!"], ["helplessness", "Saí sem chave e sem celular!"], ["amusement", "Fiquei vinte minutos acenando pra essa janela, e quem acenou de volta foi a vizinha!"]], "telefone": false},
  {"id": "lig_rafa_10", "quem": "npc_roommate", "trechos": [["relief", "Foi ela que abriu o portão."], ["affection", "O pão esfriou, mas eu guardei o seu."]], "telefone": false},
- {"id": "lig_rafa_01", "quem": "npc_roommate", "trechos": [["enthusiasm", "Sou eu, o Rafa! Troquei..."], ["confusion", "Não! Não troquei de número!"], ["shame", "Esquece, comecei mal."]], "telefone": true},
+ {"id": "lig_rafa_01", "quem": "npc_roommate", "trechos": [["enthusiasm", "Sou eu, do quarto do lado! Troquei..."], ["confusion", "Não! Não troquei de número!"], ["shame", "Esquece, comecei mal."]], "telefone": true},
  {"id": "lig_rafa_02", "quem": "npc_roommate", "trechos": [["amusement", "Nenhum!"], ["amusement", "O Léo nem dirige!"], ["contentment", "Tá, essa foi boa."], ["helplessness", "Agora desce, que eu tô na padaria sem chave e sem celular!"]], "telefone": true},
  {"id": "lig_rafa_03", "quem": "npc_roommate", "trechos": [["enthusiasm", "Tá me vendo?"], ["amusement", "Sou eu, o do pão!"], ["shame", "Saí sem a chave e sem o celular. Os dois!"]], "telefone": true},
  {"id": "lig_rafa_04", "quem": "npc_roommate", "trechos": [["surprise", "Já?"], ["amusement", "Você nem perguntou nada!"], ["fear", "E se fosse golpe?"], ["helplessness", "Não, desce, desce! Que o pão tá esfriando!"]], "telefone": true},

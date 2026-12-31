@@ -27,7 +27,7 @@ label ligacao_rafa_s5:
 
     show npc_roommate portrait at retrato_remoto
     with dissolve
-    npc_roommate "(telefone) Sou eu, o [NOME_NPC_ROOMMATE]. Troquei... não, não troquei de número! Esquece, comecei mal." id lig_rafa_01
+    npc_roommate "(telefone) Sou eu, do quarto do lado. Troquei... não, não troquei de número! Esquece, comecei mal." id lig_rafa_01
     menu (tipo="conversa"):
         "Ele espera. Dá para ouvir alguém pedindo pão francês."
         "\"Prova que é você. Que primo seu dirige?\"":
@@ -104,7 +104,7 @@ label ligacao_davi_s6:
         $ game_minute = 26
         call mensagem_recebida_entrada("st_mobile") from _lig_davi_nao
         show st_mobile portrait at retrato_remoto
-        st_mobile "(mensagem) era nada nao, tava testando um negocio no onibus. dorme ai"
+        st_mobile "(mensagem) era nada não, tava testando um negócio no ônibus. dorme aí"
         $ papo_guardar("st_mobile", "lig_davi_s6")
         jump ligacao_davi_s6_fim
 
@@ -134,7 +134,7 @@ label ligacao_davi_s6:
             "{i}Você acorda às nove e meia. Tem uma mensagem.{/i}"
             call mensagem_recebida_entrada("st_mobile") from _lig_davi_dormiu
             show st_mobile portrait at retrato_remoto
-            st_mobile "(mensagem) UM!! apareceu um só. e vc dormiu ne kkk"
+            st_mobile "(mensagem) UM!! apareceu um só. e vc dormiu né kkk"
             $ papo_guardar("st_mobile", "lig_davi_s6")
             jump ligacao_davi_s6_fim
 
@@ -168,7 +168,7 @@ label ligacao_vinicius_s7:
         call mensagem_recebida_entrada("st_ceo") from _lig_vinicius_nao
         "{i}Na conversa aparece \"Áudio apagado\". Depois, outra linha.{/i}"
         show st_ceo portrait at retrato_remoto
-        st_ceo "(mensagem) ignora, era pra minha mãe"
+        st_ceo "(mensagem) Ignora, era pra minha mãe"
         $ papo_guardar("st_ceo", "lig_vinicius_s7")
         jump ligacao_vinicius_s7_fim
 
@@ -247,9 +247,9 @@ label ligacao_cesar_s6:
     if not _return:
         call mensagem_recebida_entrada("developer_test") from _lig_cesar_nao
         show developer_test portrait at retrato_remoto
-        developer_test "(mensagem) era trote"
+        developer_test "(mensagem) Era trote"
         $ papo_guardar("developer_test", "lig_cesar_s6")
-        developer_test "(mensagem) um trote de trabalho"
+        developer_test "(mensagem) Um trote de trabalho"
         $ papo_guardar("developer_test", "lig_cesar_s6:2")
         jump ligacao_cesar_s6_fim
 
