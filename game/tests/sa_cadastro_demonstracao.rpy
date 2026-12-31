@@ -82,6 +82,7 @@ testsuite sa_cadastro_demonstracao:
 
     testcase dia_seguinte_mostra_a_entrega:
         $ entrega_pr = "demo"
+        $ revisoes_realizadas = []
         $ rw_antes = rw_sa_demo.estado()
         run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Assim a gente ainda aprende como"))
         advance until "Após a entrega para revisão"
