@@ -14,7 +14,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | T04 | Carregar que explica | No jogo | desde `e7e9045f` |
 | T05 | Onde eu parei | No jogo | desde `e7e9045f` |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
-| T07 | Só o texto na tela, opção nas Preferências | Sendo feito | frente `evo/caixa`; imagens para o dono ver antes de entrar |
+| T07 | Só o texto na tela, opção nas Preferências | Em revisão | aprovada pelo dono em 30/12 (`so-o-texto.html`) |
 | J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |
 | P06 | Placas, cartazes e papéis | No jogo | folhas da prova na 1C |
 | P09 | Oito respostas na tela | Sendo feito | 1D, 2A e 3D; vibração e foto na 1G |
@@ -53,8 +53,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Base pronta | 17 lugares prontos; aparece no jogo depois da 1A, 1C e 2A |
-| M10 | Água viva | Sendo feito | 3G |
-| M11 | A onda vira o mês | Sendo feito | 3G |
+| M10 | Água viva | Em revisão | 3G, com um retoque na espuma |
+| M11 | A onda vira o mês | Em revisão | 3G |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
 | P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
@@ -83,7 +83,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | H15 | Telefone da recepção na Saúde | Pendente | 3B |
 | H16 | Abertura com o papel na geladeira | Sendo feito | 3F |
 | H17 | Rafa na cozinha, semana 2 | Sendo feito | 3F |
-| H18 | Nome na areia com a Joice, opcional | Sendo feito | 3G; texto antes de ligar |
+| H18 | Nome na areia com a Joice, opcional | Em revisão | 3G |
 | P10, P16 | Última imagem da semana e cortes | Sendo feito | textos na 1C; tela na 2A; lição no caderno na 2B |
 | P11 | O combinado na hora do aperto | Pendente | 3B |
 | P12 | O túnel, de novo na sua mão | Pendente | 3A |
@@ -109,7 +109,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
 | J15 | Bancada sem "Ideias da aula" | No jogo | junção `95f8aa4c` |
 | J16 | Defender a mudança no comitê | Pendente | 3C |
-| J17 | O robô sou eu, na Rua da Ladeira | Sendo feito | 3H, jogo e história; 3H-arte, estudos para o dono ver |
+| J17 | O robô sou eu, na Rua da Ladeira | Sendo feito | 3H, jogo e história; 3H-arte, arte final. Aprovada pelo dono em 30/12 |
 
 ## Som, voz e entrega
 
@@ -141,3 +141,10 @@ P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [deci
 **30/12, 21h45.** O dono votou na página da abertura e do mar: gostou de tudo, com três trocas de lugar. A conversa do Rafa vai para a cozinha, o nome na areia fica com a Joice, mais tarde e opcional, e a onda que apaga o escrito vira a passagem de janeiro para fevereiro. Itens H16, H17, H18, M10 e M11, e C14 ampliada, nas [decisões](decisoes.md). Frentes 3F e 3G.
 
 **30/12, 23h.** A segunda passada da Rua da Ladeira está fechada em [final-2.md](achados/implementacao/comunidade/final-2.md): Samuel faz dupla com a Yasmin, a vista é da laje dele, quatro pessoas do elenco passam por lá e a piada do Pingo usa a ideia dos jogos do celular. O dono vê o menino, a vista e os planos antes de entrar no jogo.
+
+**30/12, 23h35.** Estado das frentes:
+
+- **Ladeira:** aprovada pelo dono, com o Samuel de tranças e a vista "A curva". Direção plano a plano em [direcao.md](achados/implementacao/comunidade/direcao.md).
+- **Só o texto (T07):** mancha da mesa clara resolvida em `dd6a15c0`. Página `so-o-texto.html` aprovada pelo dono às 23h40. Revisão do Astra em curso.
+- **Mar (3G):** `6ce07e4f`, com 60 quadros por segundo também na inscrição. Último retoque na espuma. Revisão do Opus em curso sobre `414c5afd`.
+- **Movimento (1A):** `30f23624`, pausa nas leituras e letreiro na primeira visita. Astra relê. O mapa passa a dizer "Casa da Joice".
