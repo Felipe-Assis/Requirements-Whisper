@@ -1,7 +1,7 @@
 # C14, segunda parte: mostrar a foto a quem não estava e a câmera de verdade em "Uma foto só minha".
 init python:
-    def evo_fotos_guardar(tags=(), **dados):
-        foto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), (0, 0, 1280, 720), False, "normal", {})
+    def evo_fotos_guardar(tags=(), vertical=False, **dados):
+        foto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), foto_quadro(1, vertical, .5, .5), vertical, "normal", {})
         assert fotos_minhas.guardar(dict(foto, tags=tuple(tags), rosto=tuple(tags), corpo=tuple(tags), **dados))
 
     def evo_fotos_por(imagem, *lugar):
@@ -409,19 +409,20 @@ testsuite evo_fotos:
 
     testcase almoco_com_oito_pessoas:
         parameter maior = [False, True]
+        parameter em_pe = [False, True]
         $ persistent.texto_maior = maior
         $ chosen_job = "saude"
         python:
             for i, pessoa in enumerate(DEVELOPERS):
                 evo_fotos_por(evo_fotos_pose(pessoa), g1_pe(180 + i*220, .5))
         pause 0.2
-        $ evo_fotos_guardar(legenda="Almoço da equipe na copa, antes da chuva")
+        $ evo_fotos_guardar(legenda="Almoço da equipe na copa, antes da chuva", vertical=em_pe)
         pause 0.2
         assert eval len(foto_rostos()) == 8
         run Show("foto_detalhes", indice=0)
         pause until screen "foto_detalhes"
         pause 0.2
-        $ evo_camera_cap("oito-pessoas-" + str(maior))
+        $ evo_camera_cap("oito-pessoas-" + str(maior) + ("-em-pe" if em_pe else ""))
         # O botão de cada pessoa existe, cabe na tela e recebe o foco do teclado.
         python hide:
             from renpy.test.testfocus import find_focus
@@ -433,7 +434,7 @@ testsuite evo_fotos:
         assert eval evo_fotos_fala_na_tela()
         pause 0.2
         assert eval renpy.get_screen("foto_na_mao").scope["baixo"]
-        $ evo_camera_cap("oito-mostrar-" + str(maior))
+        $ evo_camera_cap("oito-mostrar-" + str(maior) + ("-em-pe" if em_pe else ""))
 
     testcase sem_foto_nenhuma:
         $ renpy.show("developer_requirements neutral", at_list=[center_zoom])
