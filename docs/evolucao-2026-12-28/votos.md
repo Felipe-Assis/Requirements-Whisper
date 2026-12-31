@@ -633,3 +633,21 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 
 **Fixado:** Sônia e Dona Célia sem cena nova; Joana entra no primeiro grupo no lugar de Dora; Sérgio e Nina sobem; Ítalo e Rayane aparecem juntos; redistribuição da Emily aprovada só onde custa pouco, mantendo as cenas desenhadas com ela (sentada à mesa, chegada ao escritório).
 **Aberto:** página atualizada com o resto.
+
+## Voto na segunda versão de "A gente da cidade" (31/12/2026, cerca de 2h30)
+
+> Acho que a rouba da Nina está muito simples, pode elaborar algo com mais personalidade como roupa alternativa em outras cenas.
+
+> 1) esta ok
+> 2) sobre os convites: Sergio n faz sentido jogar pela diferença de idade e tal. Poderia trocar Joana por Joice e Sergio por Rafa. Joana pode aparecer em outro lugar mais apropriado. Sergio faz sentido consertar o placar mas nao aparecer para jogar, mas pode colocar para convidar para outra interação. Joice tme a opção de jogar ou ficar assistindo. O jogador joga tambem (se quiser). Entao pode deixar para até 3 escolhas de pessoas no time.
+> 3) Sim, e siga as diretrizes das outras cenas, planos diferentes, animações (i.e., vapor de um cafe na padaria, pao quentinho), campo com varios planos, pessoas ao fundo, transicao, o mar, etc.
+> 4) Sim, me parece ok
+> 5) Sim, ok
+> 6) Pode ser, para sinalizar ao jogador q escolhas importam ao longo da gameplay
+> 7) Sim
+
+> Outras ideias: Sobre as pessoas q podem ser convidadas para o jogo, faz sentido ter alguma versao delas com uniforme?
+
+> Pode adicionar alguns encontros esporadicos nas transições do transporte, etc. veja como distribuir e o que faz sentido.
+
+**Situação:** aprovado, vira a missão J19. Os três pontos abertos ficam decididos pela coordenação: uniforme para quem joga, sim; roupas novas da Nina; e a distribuição dos encontros no transporte.
