@@ -314,3 +314,14 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **J17, revisitas das crianças** (pedido de 31/12, 11h30): progressão de aprendizado, desafio nos jogos do celular e "como se faz um jogo", com os dois. Astra escreve em `comunidade/criancas-revisitas.md`, Opus critica, o dono lê. Substitui `ladeira_pingo_no_pombo` como única conversa.
 - [ ] **4B, revisão do Opus (31/12):** dois consertos só do navegador antes de juntar: voz que não baixa derrubava o jogo uns 3 minutos depois, e "Onde eu parei" não tocava sozinha. Juntar no mesmo lote de `evo/vozes-falas`, porque o texto de Preferências já promete as falas. Depois, traduzir "Repetir fala", "Repetir" e a frase de Voz das cenas.
 - [ ] **4D, web:** `+ voice game/audio/voz/**` antes de `+ music game/audio/**` em `progressive_download.txt`. A regra atual aponta para `game/voice/`, que o jogo não usa.
+
+## Junção em andamento (31/12, 12h45)
+
+Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por cima de `c7547600`:
+
+- [ ] Lote 5: conversas dos joguinhos (`5c7f26bc`). Lote 6: mais aplicativos (`586beec7`). Lote 7: mais notebook (`6d8fcf2a`), Histórico e tocador (`091ce25a`) e falas (`89650915`). Lote 8: mais Startup com P14 (`376a0380`). Lote 9: mais Corporativo com a divisão das falas (`1213e114`).
+- [ ] `evo/gente-historia` traz `evo/junta` antes de entrar; é a única com conflito.
+- [ ] **Guia:** `tools/guia/quadros.json:2050` cita a pergunta antiga da senha; agora é "A senha só muda depois de confirmar a identidade. Que caminho a central usa?"
+- [ ] **2B:** clique perdido em `fim_da_semana`, uma vez, sem repetir; pista no relatório da 2B. Lista repetida de aplicativos com a 2E (`NOTEBOOK_APPS` e `CEL_APPS`).
+- [ ] **2E:** no quarto do epílogo, o Notebook abre a nota da entrega, não a Mesa. Conferir se é o que queremos.
+- [ ] **Cabelo da Nina** (`evo/nina-cabelo`): entra depois de `evo/gente-historia`.

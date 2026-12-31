@@ -787,3 +787,20 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 ### Página das vozes com mais expressão (31/12, 12h40)
 
 [vozes-expressao.html](vozes-expressao.html): a entrevista da Bia em três jeitos ao lado de como estava, e Yasmin B e Samuel C com a direção nova. **Aguardando a resposta do dono; sem ela, não gravar em volume.** O Maya1 vai em prova separada.
+
+### Resposta às vozes com mais expressão (31/12, 12h50)
+
+> as vozes ate melhoraram mas algumas falas ainda soam forçadas e nao naturais (n conheço uma pessoa q fale assim): "Fechado, falamos quinta! Pronto, desculpa. Fundo de investimento não dorme!" Esse "Pronto, desculpa. Fundo de investimento não dorme!" está estranho. "Se ela parar pra pensar, segura a ansiedade e espera."
+>
+> Sobre as vozes da startup. Eu gostei das 2 e 3. Talvez mais direcionado a 2.
+>
+> Ficou boa mas talvez o script ainda tenha q ser revisto para ficar mais natural? EU havia comentado sobre o "Tu é o robô! Tu faz!". De resto pode seguir e tomar as decisoes
+
+**Fixado.**
+- **Voz:** vale o jeito 2, a emoção em toda frase com uma referência expressiva da própria pessoa, como a "Égua!" da Bia. O 3 é a segunda opção.
+- **Vozes da Yasmin e do Samuel:** boas. Muda o texto.
+- **Roteiro:** as falas têm de soar como gente falando. Rever antes de gravar em volume.
+- Três falas trocadas, que viram régua:
+  - Vinícius: "Fechado! Quinta a gente se fala. Valeu, tchau, tchau! ... Gente, desculpa, era o pessoal do fundo. Eles não param de ligar!"
+  - Tainá: "Lembra que hoje a gente mais pergunta do que fala, tá? E, se ela ficar quieta pensando, espera. Dá uma vontade de completar a frase, eu sei!"
+  - Yasmin: "Aí vai ser no chão mesmo! Eu escrevo no papel: anda, vira, essas coisas. E tu vai ser o robô, tá?"
