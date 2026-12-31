@@ -269,3 +269,38 @@ testsuite evo_fotos:
         $ evo_fotos_guardar()
         assert eval fotos_minhas.fotos[0]["lugar"] == "Rua da Ladeira"
         $ evo_camera_cap("ladeira-" + fundo)
+
+    testcase pijama_de_rafa:
+        parameter pose = ["neutral", "base_positive", "celular", "mesa", "retorno", "jantar"]
+        $ evo_fotos_por("npc_roommate " + pose, g1_pe(960, .62))
+        pause 0.2
+        $ foto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), (0, 0, 1280, 720), False, "normal", foto_rostos())
+        assert eval foto["detalhe"] == ("pijama" if pose not in ("retorno", "jantar") else None)
+        # Só o rosto no quadro: ninguém fala de uma calça que a foto não mostra.
+        $ perto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), foto_quadro(3., False, .5, 0), False, "normal", foto_rostos())
+        assert eval perto["detalhe"] is None
+        if eval pose in ("neutral", "mesa"):
+            $ fotos_minhas.guardar(foto)
+            run Function(foto_mostrar, 0, "npc_roommate")
+            advance until "De pijama?"
+            $ evo_camera_cap("pijama-" + pose)
+
+    testcase muro_da_orla:
+        parameter roupa = ["passeio_positive", "campus_neutral"]
+        $ renpy.show("bg favor_orla_tarde")
+        $ evo_fotos_por("joice " + roupa, g1_pe(930, .74))
+        pause 0.2
+        $ foto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), (0, 0, 1280, 720), False, "pb", foto_rostos())
+        assert eval "joice" in foto["rosto"]
+        assert eval foto["detalhe"] == ("muro" if roupa == "passeio_positive" else None)
+        $ perto = foto_revelar(renpy.screenshot_to_bytes((1280, 720)), foto_quadro(3., False, .6, .2), False, "pb", foto_rostos())
+        assert eval perto["detalhe"] is None
+        $ fotos_minhas.guardar(foto)
+        run Function(foto_mostrar, 0, "joice")
+        if eval roupa == "passeio_positive":
+            advance until "olha a sombra no muro"
+            $ evo_camera_cap("muro")
+        else:
+            advance until "Olha como a luz bate no cabelo."
+
+    # ---------------- Uma foto só minha ----------------

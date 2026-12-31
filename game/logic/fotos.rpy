@@ -23,6 +23,11 @@ init python:
         "st_mentora", "st_techlead", "st_mobile", "st_qualidade", "st_ceo", "st_estudante",
         "co_mentora", "co_legado", "co_dev", "co_qualidade",
     )
+    # Meio da calça listrada, na imagem inteira. As outras poses de Rafa são de moletom ou não mostram a calça.
+    FOTO_PIJAMA = {"neutral": (.5, .62), "base_thinking": (.5, .62), "base_positive": (.5, .62),
+                   "celular": (.5, .62), "mesa": (.72, .56)}
+    # Pontos da mureta nos dois fundos claros da orla, fora do banco.
+    FOTO_MURO = tuple((x, 640) for x in (130, 620, 800, 1000, 1200, 1350, 1480))
     # Centro do rosto medido na imagem inteira, inclusive a margem transparente.
     FOTO_POSES = {
         ("st_mobile", "sentado"): (.52, .12),
@@ -191,6 +196,24 @@ init python:
                 rostos[tag] = ((x+w*fx)/1.5, (y+h*fy)/1.5, x/1.5, y/1.5, (x+w)/1.5, (y+h)/1.5)
         return rostos
 
+    def foto_detalhe_no_quadro(quadro, rostos):
+        """O que a imagem mostra e a fala pode citar: o pijama de Rafa ou a mureta atrás do vestido de Joice."""
+        x, y, w, h = quadro
+        def dentro(px, py):
+            px, py = foto_ponto(px, py)
+            return x <= px/1.5 < x+w and y <= py/1.5 < y+h
+        if "npc_roommate" in rostos:
+            calca = FOTO_PIJAMA.get((renpy.get_attributes("npc_roommate") or ("",))[0])
+            if calca:
+                a, b, l, h2 = renpy.get_image_bounds("npc_roommate")
+                if dentro(a + l*calca[0], b + h2*calca[1]):
+                    return "pijama"
+        if "joice" in rostos and foto_fundo() in ("favor_orla_manha", "favor_orla_tarde"):
+            if (renpy.get_attributes("joice") or ("",))[0].startswith(("passeio", "banco")):
+                a, _, l, _ = renpy.get_image_bounds("joice")
+                if any(dentro(*p) and not a <= p[0] <= a+l for p in FOTO_MURO):
+                    return "muro"
+
     def foto_capturar():
         # Como a tecla H. Uma interação limpa antes da leitura do último quadro.
         ui.pausebehavior(0.03)
@@ -256,6 +279,7 @@ init python:
         if detalhe == "bolo" and (foto_fundo() != "copa_casarao_mesa" or quadro != (0, 0, 1280, 720)
                                   or renpy.game.context().scene_lists.camera_transform.get("master")):
             detalhe = None
+        detalhe = detalhe or foto_detalhe_no_quadro(quadro, rostos)
         return dict(img=dados, semana=agenda_semana_visivel(), data=cel_dia_texto(),
                     hora="%02d:%02d" % (game_hour, game_minute),
                     lugar=foto_lugar(), tags=tuple(rostos), rosto=dentro, filtro=filtro, vertical=vertical,
