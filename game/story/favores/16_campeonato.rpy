@@ -406,7 +406,7 @@ label copa_encontro_retorno:
             copa_tomas "Boa! Minha impressora já tava pedindo arrego."
     copa_danilo "A consulta fica aberta. Perguntaram por que o horário mudou, a resposta tá lá. E fica na paz, que ninguém vai te arrumar outro serviço."
     "{i}Você diz que quer levar essa ideia de conferir antes de prometer.{/i}"
-    copa_danilo "Então pega a visão: antes de prometer, vê quem vai contar com isso."
+    copa_danilo "Pô, eu penso logo no cara que sai de casa pra jogar porque eu falei que tinha vaga. Aí ele chega aqui e não tem? Tá maluco!" id copa_encontro_retorno_569ea772
     $ favor_retornar("copa_aterro", "retorno")
     $ favor_concluir("copa_aterro", "revisao_com_apoio" if copa_estado()["ajudas"] else "revisao_conjunta")
     return True

@@ -86,6 +86,9 @@ testsuite mainquest_documentos:
         assert eval "57%" not in str(av_documentos_didaticos())
         screenshot rw_insp.cap("consumidor_startup_acordo", False)
         click id "av_documento_voltar"
+        # O áudio da Claire também pede uma resposta.
+        advance until screen "choice"
+        click "Estranhei, mas não falei nada."
         advance until screen "artefatos_vivos_tela"
         assert eval len(artefato_vivo()["no_ciclo"]) == 2 and len(artefato_vivo()["adiados"]) == 2
         assert eval renpy.get_widget("artefatos_vivos_tela", "av_definicao_pronto") is not None

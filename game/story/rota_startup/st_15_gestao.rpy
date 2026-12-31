@@ -236,6 +236,8 @@ label .feedback_plano:
     call screen av_documento_tela(av_documentos_didaticos("startup")[0])
     st_qualidade "Essa é a medida que a gente acabou de combinar, mesmo que a primeira ideia tenha sido outra. E a retenção de trinta dias continua separada da semanal, tá?"
 
+    call st_15_audio_claire from _st_15_audio_claire
+
     hide st_mentora
     hide st_qualidade
     with dissolve
@@ -321,4 +323,41 @@ label .feedback_plano:
     "{i}Fim da Semana 5\n\nOs downloads foram para o slide pequeno. O grande ficou para a retenção.{/i}"
 
     $ localidades_conteudo_limpar()
+    return
+
+
+# O áudio da Claire: uma palavra da equipe vista por quem chegou agora. Conversa,
+# sem contar como decisão de aprendizagem. O botão continua "Lançar gasto".
+label st_15_audio_claire:
+    $ advance_minutes(5)
+    call mensagem_recebida_entrada("st_estudante") from _feedback_st_15_claire
+    show st_estudante portrait at retrato_remoto
+    st_estudante "(mensagem) Gente, escutem isso! É a Claire, de Toronto. Ela faz intercâmbio aqui na UG e mora com a gente na república."
+    hide st_estudante
+    show st_mentora neutral at st_lugar("janela") behind st_qualidade
+    show st_mobile neutral at st_lugar("lado")
+    with dissolve
+    "{i}Tainá põe no viva-voz e deixa o celular no meio da mesa. Davi, que já estava na porta, volta para ouvir.{/i}"
+    st_claire "(mensagem de voz) Oi, Bia! Aqui é a Claire, do quarto de cima. Eu baixei o aplicativo dos gastos, aquele que você me mostrou."
+    st_claire "(mensagem de voz) Mas tem um botão que eu não entendi. Ele fala: lançar gasto. Eu procurei no dicionário. Lançar é jogar longe!"
+    st_claire "(mensagem de voz) Eu não quero jogar o meu dinheiro longe, Bia. Eu quero guardar!"
+    show st_mobile thinking at st_lugar("lado")
+    st_mobile "Mano... Esse botão fui eu que escrevi. E ela tá certa, né? Eu nunca tinha parado pra pensar nisso."
+    menu (tipo="conversa"):
+        st_qualidade "Oxe, nem eu! E você, quando chegou aqui, entendeu esse “lançar” de primeira?"
+        "Estranhei, mas não falei nada.":
+            st_mentora "Ai, e eu te pedindo pra lançar tudo o que você gastasse, logo na primeira semana! Da próxima vez me para na hora, tá?"
+        "Entendi, mas também nunca parei para pensar.":
+            st_mobile "É que aqui todo mundo fala assim o dia inteiro. Aí parece que lá fora todo mundo fala também."
+        "Eu perguntaria que palavra ela usaria.":
+            st_qualidade "Isso! E sem dar sugestão, viu? Se eu chego com três nomes prontos, ela escolhe um só pra me agradar."
+    show st_mobile neutral at st_lugar("lado")
+    if mentoria_passos.get("startup", 0) >= 1:
+        st_qualidade "Só que por enquanto foi uma pessoa. Vou anotar e levar essa dúvida pro clube, pra ver se mais alguém estranhou, antes de a gente sair mexendo em botão."
+    else:
+        st_qualidade "Só que por enquanto foi uma pessoa. Vou anotar e perguntar pra mais gente, pra ver se mais alguém estranhou, antes de a gente sair mexendo em botão."
+    "{i}Tainá vai guardar o celular, e chega mais um áudio.{/i}"
+    st_claire "(mensagem de voz) Ah! Hoje tem bolo aqui em casa. Traz café?"
+    st_mentora "Esse eu acho que não era pra gente. Alguém avisa a Bia, senão ela esquece o café!"
+    hide st_mobile
     return

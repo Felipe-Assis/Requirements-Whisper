@@ -88,7 +88,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P11 | O combinado na hora do aperto | Pendente | 3B |
 | P12 | O túnel, de novo na sua mão | Pendente | 3A |
 | P13 | A brincadeira que virou objeto | Sendo feito | Corporativo na main (3C); Startup na 3A |
-| P14 | A sua frase no aviso | Pendente | 3A; leitura de proteção de dados |
+| P14 | A sua frase no aviso | Em revisão | 3A; texto comparado com a ANPD em 31/12, em prova |
 | P15 | A vaga que você quase escolheu | Pendente | 3E e 3D |
 
 ## O que se joga
@@ -109,7 +109,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
 | J15 | Bancada sem "Ideias da aula" | No jogo | junção `95f8aa4c` |
 | J16 | Defender a mudança no comitê | Pronto | na main desde 31/12 (3C) |
-| J17 | O robô sou eu, na Rua da Ladeira | Sendo feito | 3H, jogo e história; 3H-arte, arte final. Aprovada pelo dono em 30/12 |
+| J17 | O robô sou eu, na Rua da Ladeira | No jogo | faltam as falas novas e as quatro voltas ao largo, aprovadas em 31/12 (frente `evo/criancas`) |
 | J18 | "Feche a saída" com o jogo no centro da tela | Sendo feito | pedido do dono em 31/12 |
 | J19 | A gente da cidade | Sendo feito | aprovada pelo dono em 31/12; frentes de arte e de história abertas; equipe da Saúde e Rafael depois da 3B e da 2C |
 

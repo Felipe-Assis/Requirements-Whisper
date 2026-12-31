@@ -85,7 +85,7 @@ label convivencia_nina_cafe:
 
 label convivencia_nina_cine:
     "{i}[NOME_FAVOR_NINA] está no foyer com a programação aberta. Ela acompanha uma sinopse com o dedo.{/i}"
-    favor_nina "Hoje eu escolho pelo filme. Se alguém perguntar da roupa, vou dizer que o figurino da plateia já tá resolvido."
+    favor_nina "Hoje eu escolho pelo filme mesmo. Se alguém reparar na minha roupa, eu finjo que nem ouvi! Já passei a semana inteira pensando nisso." id convivencia_nina_cine_8a79d8c1
     favor_nina "Gosto quando a história deixa uma pergunta no ar. Só não gosto quando o som é tão ruim que a gente nem ouve qual era a pergunta."
     $ g2_passeio_camera("nina_cine", 1)
     menu (tipo="conversa"):
@@ -460,7 +460,7 @@ label convivencia_danilo_cafe_lembranca:
 
 label convivencia_renato_galeria:
     "{i}No corredor da galeria, [NOME_COPA_RENATO] está de frente para uma imagem, com o celular guardado no bolso.{/i}"
-    copa_renato "Hoje não tem relato nem foto pra grupo nenhum. Tô tentando olhar uma imagem sem pensar na legenda. Tá osso."
+    copa_renato "Hoje não tem relato nem foto pra grupo nenhum. Tô tentando olhar uma imagem sem pensar na legenda. Tá osso!" id convivencia_renato_galeria_c4595ebe
     $ g2_passeio_camera("renato_galeria", 1)
     menu (tipo="conversa"):
         "Qual imagem te segurou aqui?":

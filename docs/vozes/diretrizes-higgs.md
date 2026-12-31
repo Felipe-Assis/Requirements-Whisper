@@ -16,7 +16,7 @@ Fontes, conferidas em 29/12/2026: [PROMPTING.md](https://huggingface.co/bosonai/
 8. **Interjeição fica sozinha, com `!`.** “Égua, eu achei…” vira “Égua! Eu achei que tinha perdido dinheiro!”. Vale para ih, ué, pô, oi, aí e parecidas quando são reação.
 9. **Exclamação e interrogação a mais, para dar ênfase.** Se a pessoa reage, reclama, brinca ou comemora, a frase enviada termina em `!`, mesmo que a tela tenha ponto. Na dúvida que cobra resposta, `?`. Não ponha em toda frase: o ponto final é o que faz a exclamação aparecer.
 10. **Vírgula só onde a pessoa pararia para respirar.** Termo curto entre vírgulas sai sem elas. Pausa de cena é `[pausa]`, não vírgula nem reticências.
-11. **Exclamar não é gritar.** `shouting` só em frase de até três palavras. Vergonha, segredo e cansaço levam `[baixo]`.
+11. **Exclamar não é gritar.** `shouting` só em frase de até três palavras. No máximo uma vez por fala: com dois gritos seguidos, a voz do Vinícius subiu de cerca de 150 Hz para mais de 220 e nenhuma das seis tomadas serviu. Vergonha, segredo e cansaço levam `[baixo]`.
 12. **Voz abafada não passa.** Compare os agudos com os da gravação de referência antes de escolher.
 13. **Ouvir antes do volume.** Cena nova ou regra nova: primeiro uma cena curta para o dono, ao lado da última versão que ele aprovou.
 

@@ -27,6 +27,7 @@ Quando dois discordarem, vale o de cima. A idade de uma descrição de voz é um
 | `fala.py` | Troca a pontuação da tela pela de quem fala e põe as tags em cada frase |
 | `gera.py` | Gera um lote de falas, escolhe a melhor tomada e monta o áudio final |
 | `confere.py` | Confere elenco e matrizes, e compara as falas prontas com a matriz |
+| `publica.py` | Leva as gravações para `game/audio/voz` em OGG. Recusa a que foi feita com outro texto ou outra matriz |
 | `hig.py`, `mede.py` | O motor de voz e a medição. O `gera.py` chama os dois |
 | `testes.py` | Testa o caminho todo com áudio falso, sem GPU |
 
@@ -60,8 +61,10 @@ py -3 -B confere.py --consistencia saida
 
 Cada trecho é `[emoção, texto da tela]`. Troque de trecho quando a emoção mudar.
 
-- **Frase com ponto final:** também leva a emoção da cena. `neutral` só para quem lê um texto em voz alta. Regras 4 e 8 a 13 em [diretrizes-higgs.md](diretrizes-higgs.md).
-- **Frase com `!` ou `?`:** uma das 21 emoções do catálogo. Com `neutral`, o programa para e diz qual fala corrigir.
+- **Frase com ponto final:** também leva a emoção da cena. `neutral` só para quem lê um texto em voz alta, com `"leitura": true` na fala. Sem isso, o programa para. Regras 4 e 8 a 13 em [diretrizes-higgs.md](diretrizes-higgs.md).
+- **Frase com `!` ou `?`:** uma das 21 emoções do catálogo. Repita o sinal (`!!`, `??`) onde a pessoa dá mais ênfase; o programa mantém.
+- **Grito:** o programa usa `shouting` no máximo uma vez por fala, em exclamação de até três palavras.
+- **Som abafado:** tomada com mais de 6 dB a menos de agudos que a gravação de referência é recusada.
 - **Riso, suspiro e pausa:** escreva `[riso]`, `[suspiro]` ou `[pausa]` no texto. Só onde a pessoa faria isso.
 - **Exclamação dita baixo:** comece o trecho com `[baixo]`. Sem ela, toda exclamação sai projetada, mesmo de madrugada ou num segredo.
 
@@ -105,6 +108,8 @@ A energia vem de um modelo treinado com fala real. Ele foi adotado porque concor
 - `ouvir`: menos de 1,5 s, curta demais para medir, ou com exclamação, pergunta ou final fraco. Alguém precisa ouvir.
 - `revisar`: nenhuma tomada passou. Não sai áudio, e o lote termina com código 1. Tente outra emoção próxima ou outra pontuação. Não tire a emoção. Euforia (`elation`) e surpresa em frase curta podem levar a voz para longe da pessoa. Se a fala estava certa e o erro era do transcritor, ajuste `EQUIVALENCIAS`, apague o recibo dela e rode de novo.
 
+**Pôr no jogo.** `py -3 -B publica.py <pasta>` mostra a conta do que falta gravar. Com `--grava`, escreve os OGG e lista os que não têm uso no jogo. Precisa do Python que tem `soundfile` (`python_medidor`, no `elenco.json`).
+
 Se mudar a regra de escolha, a medição ou a montagem, aumente `RECEITA` no `gera.py`.
 
 ## Recriar uma voz do zero
@@ -123,6 +128,18 @@ Com a mesma placa e as mesmas versões, a mesma semente devolve o mesmo áudio. 
 2. Gere cinco sementes, meça e compare com quem divide cena com ela. Acima de 0,85 de semelhança, as duas se confundem.
 3. Gere a matriz com um texto vivo da própria pessoa que tenha **ponto, pergunta e exclamação**. Toda fala vai copiar o jeito dessa gravação: matriz monótona dá elenco monótono. Atualize `matriz`, `sha256`, `texto_matriz` e `origem`.
 4. Rode `monta_fichas.py` e `confere.py`. As falas antigas dessa pessoa passam a ser refeitas.
+
+## Referência expressiva
+
+Desde 31/12/2026 a matriz é uma fala animada da própria pessoa, com a voz que o dono aprovou. A anterior era calma, e o elenco inteiro copiava essa calma.
+
+1. **Texto.** Duas frases que a pessoa diria mesmo, com uma emoção em cada uma. Leia em voz alta antes.
+2. **Emoção.** Use a do temperamento dela. `surprise`, `elation` e `!!` empurram o tom para cima: em gente calma, viram susto. Prefira `relief`, `pride`, `contentment` ou `amusement`.
+3. **Tom.** Aceite só até 3,5 semitons acima ou abaixo do centro do `tom_hz` da pessoa. A faixa do elenco é mais larga porque serve para as falas da cena, não para a matriz.
+4. **Partida.** Gere a partir da matriz antiga e guarde em `origem.expressiva` o commit dela, a semente e a tomada.
+5. **Ouvido.** As medidas não percebem voz robotizada. Na dúvida, o voto é do dono.
+
+Criança não usa `shouting`. Yasmin e Samuel são vozes criadas por texto, sem gravação de criança real.
 
 ## Limites
 
