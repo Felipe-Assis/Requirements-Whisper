@@ -78,12 +78,59 @@ init python:
     def chat_balao_meu():
         return {"startup": "#e6dcfb", "saude": "#d9e6fd", "corporativo": "#eedfe9"}.get(cel_rota(), "#dfe6ee")
 
+transform chat_curtida_entrada:
+    on show:
+        alpha 0.0
+        yoffset 5
+        easeout 0.14 alpha 1.0 yoffset 0
+
+screen chat_curtida(cid, mensagem, indice, mensagens, quem):
+    $ entrega = mensagem["id"]
+    $ grupo = cid in CEL_GRUPOS
+    $ polegar = grupo or cid in PAPO_POLEGAR
+    $ icone = "polegar" if polegar else "coracao"
+    $ cor = "#28569c" if polegar else "#bf3159"
+    if mensagem["autor"] == "user":
+        $ pessoa = papo_curtiu(cid, entrega, mensagens)
+        if pessoa:
+            frame:
+                style "empty"
+                id ("chat_curtiu_" + str(indice))
+                at (chat_curtida_entrada if hud_movimento() else Transform())
+                background rw_placa("#ffffff", "#c0c7d2")
+                padding (7, 5)
+                yalign 1.0
+                xoffset 28
+                alt __("{nome} curtiu sua mensagem").format(nome=im_nome(pessoa))
+                hbox:
+                    spacing 4
+                    if grupo:
+                        add contato_redondo(pessoa, 32)
+                    add rw_icone(icone + "_cheio", cor, 30) yalign 0.5
+    else:
+        $ curti = (cid, entrega) in papo_curtidas
+        button:
+            style "cel_folha_botao"
+            id ("chat_curtir_" + str(indice))
+            alt (_("Você curtiu. Desfazer curtida") if curti else __("Curtir mensagem de {nome}").format(nome=quem))
+            action Function(papo_curtir, cid, entrega)
+            background (rw_placa("#ffffff", "#c0c7d2") if curti else None)
+            hover_background rw_placa("#ffffff", "#17141f", foco=True)
+            xysize (44, 44)
+            yalign 1.0
+            xoffset -18
+            padding (0, 0)
+            if curti:
+                add rw_icone(icone + "_cheio", cor, 30) align (0.5, 0.5) at (chat_curtida_entrada if hud_movimento() else Transform())
+            else:
+                add rw_icone(icone, "#606978", 27) align (0.5, 0.5)
+
 # Foto: caminho da imagem, ou a foto da câmera do jogo (logic/fotos.rpy). Áudio: caminho do arquivo; o texto da mensagem é a transcrição. Voz só há em português.
 # largura: o máximo do balão. Sem ela, vale a medida do celular.
-# cid: a conversa mostrada. Sem ele, é a que está aberta no celular.
+# Nas cenas de conversa ao lado do celular, o remetente identifica o contato.
 screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
     $ meu = mensagem["autor"] == "user"
-    $ grupo = (cid or chat_contato_ativo) in CEL_GRUPOS
+    $ grupo = cid in CEL_GRUPOS
     $ quem = _("Você") if meu else im_nome(mensagem["autor"])
     $ fundo = chat_balao_meu() if meu else "#ffffff"
     $ citada = next((m for m in mensagens if m["id"] == mensagem["citacao"]), None) if mensagem["citacao"] else None
@@ -91,7 +138,10 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
     $ primeira = indice == 0 or mensagens[indice - 1]["autor"] != mensagem["autor"]
     hbox:
         xalign (1.0 if meu else 0.0)
+        order_reverse meu
         spacing 8
+        if meu:
+            use chat_curtida(cid, mensagem, indice, mensagens, quem)
         if grupo and not meu:
             if primeira:
                 add contato_redondo(mensagem["autor"], 52)
@@ -101,6 +151,7 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
             style "empty"
             background rw_placa(fundo)
             padding (18, 10)
+            bottom_margin 12
             xmaximum (largura or (460 if grupo else 510))
             vbox:
                 spacing 4
@@ -137,6 +188,8 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
                                 add rw_icone("visto", "#4b5160", 22) id ("chat_tique_" + str(indice))
                                 if lida:
                                     add rw_icone("visto", "#4b5160", 22) xpos 9 id ("chat_tique_lida_" + str(indice))
+        if not meu:
+            use chat_curtida(cid or mensagem["autor"], mensagem, indice, mensagens, quem)
 
 screen chat_opcao(rotulo, acao, wid, tam):
     button:
@@ -245,7 +298,7 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                         if not mensagens and contato_disponivel:
                             text _("Escolha um assunto abaixo para começar a conversa.") style "cel_escuro" size tam
                         for indice, mensagem in enumerate(mensagens):
-                            use chat_balao(mensagem, indice, mensagens, tam)
+                            use chat_balao(mensagem, indice, mensagens, tam, cid=chat_contato_ativo)
                         if pendente_local:
                             text _("[char_name] está digitando...") style "cel_escuro" size tam - 2 italic True color "#3c4452" id "chat_digitando_local"
                         null height 6
