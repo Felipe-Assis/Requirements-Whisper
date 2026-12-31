@@ -1,5 +1,6 @@
 # Operações
 
+2026-12-30 22:17 -03 | Claude Code (coordenação) e frente Encaixe | Claude Opus 5.6, revisão GPT-6.3-Astra | — | 26a3e200, junção 4c5d7f8c | Sombra dos bancos nos pés de quem está sentado, na main local. Lint e onze suítes na junção; três repetidas com as preferências separadas, porque dividiam game/saves.
 2026-12-30 21:50 -03 | Claude Code (coordenação) e frente 1B | Claude Opus 5.6, revisão GPT-6.3-Astra | — | 48823662, b232232b, b77daeb6, 1b3614be, cd922e32, 80ef2b45, junção e7e9045f | Salvar, Carregar e retomada novos, com partida danificada separada da boa, na main local. Lint e dez suítes na junção; as cinco tocadas pelos últimos acertos repetidas no código final.
 2026-12-30 20:41 -03 | Claude Code (coordenação) e frente Web | GPT-6.3-Astra, revisão Claude Opus 5.6 | — | b2765ef3, a838a278, 170615ca, cd518410, f96004f6, junção 5c324a1b | Gravação confirmada no navegador e pacote leve dentro dos limites do itch.io, na main local, sem publicar. Lint e cinco suítes na junção
 2026-12-30 20:31 -03 | Claude Code (coordenação) e frente 2D | Claude Opus 5.6, revisão GPT-6.3-Astra | — | 42e4ab73, junção df8573a6 | Aplicativos das empresas no celular e no notebook, ligados à história das três rotas, na main local. Lint e oito suítes na junção com a câmera

@@ -537,7 +537,7 @@ init -2 python:
         """A assinatura não pode sair ao contrário: só o detalhe e as tulipas não têm nome."""
         return v["editar"]["corte"] == "detalhe" or v["obra"] == "tulipas_processo"
 
-    def atelie_corte(v, corte):
+    def atelie_recorta(v, corte):
         v["editar"]["corte"] = corte
         if not atelie_pode_espelhar(v):
             v["editar"]["espelho"] = False

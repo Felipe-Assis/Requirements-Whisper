@@ -383,8 +383,8 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 0A, segundo lote | junto na main | até `0ccbbe4d` | 17/17 nas suítes da frente e lint limpo; revisão do Opus corrigida e relida | Compasso na semana 8, tempo e arrumação. Para a 1A: `bg transito_noite` é pintado com chuva e aparece em sextas secas das semanas 2 e 3 |
 | 0B | junto na main | `8e7745a5` a `1fbc7143`; legendas em `2f0e23d6` | `evo_defeitos` 10 falhas em 11 antes, 11/11 depois; nove suítes; revisão do Astra: pode entrar | tradução por lote; três falas da energia protegidas na 1C |
 | 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
-| Encaixe (D13) | na main | `691e0b1f`, junção `1fbb231e` | lint e cinco suítes na junção; revisão do Astra | sombra dos bancos em que Guto e Rafa se sentam |
-| 1A | entregue em `06858c73`, em revisão | `e31aa269` a `06858c73` | lint e 18 suítes na cópia com os encaixes | Astra; liga as cenas e o letreiro sobre a main nova |
+| Encaixe (D13) | na main | `691e0b1f`, junção `1fbb231e`; bancos `26a3e200`, junção `4c5d7f8c` | lint e onze suítes na junção dos bancos; revisão do Astra | corpos cortados que a caixa de fala escondia (`encaixes.md`) |
+| 1A | ajustes e letreiro entregues em `8a72d62d`, em releitura | `e31aa269` a `06858c73` | lint e 18 suítes na cópia com os encaixes | Astra; liga as cenas e o letreiro sobre a main nova |
 | 1B | na main em `e7e9045f` | `48823662` a `80ef2b45` | lint e dez suítes na junção (`provas/1b/junta`); revisão do Astra até a última linha | Salvar rápido do motor para com erro se o rápido anterior tiver JSON que não é objeto; tradução |
 | 1C | encerrada na main | `ebd054be`, `44f9b3b6`, junções `820dd8b6` e `f44a8d2a` | lint, percursos, nove suítes nas junções e testes Python | falta a tradução, num lote só |
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
