@@ -34,9 +34,9 @@ label sa_oficina_cadastro:
     if sa_balcao_ponto == "cpf":
         developer_requirements "E isso saiu da sua tarde no balcão. Aqui você confere se uma ficha sem CPF entra."
     elif sa_balcao_ponto == "aviso":
-        developer_requirements "O que você trouxe do balcão foi outro: guardar o que já tava digitado. Esse é o rascunho. Aqui a gente confere o que acontece depois do Salvar."
+        developer_requirements "Lá no balcão você viu outra coisa, lembra? A gente precisava guardar o que já tinha sido digitado. Esse é o rascunho. Aqui vamos conferir o que acontece depois que a pessoa toca em Salvar."
     elif sa_balcao_ponto == "papel":
-        developer_requirements "Do balcão você trouxe: mostrar quem ficou com o cadastro por terminar. Se a ficha não entra aqui, o nome volta pro papel."
+        developer_requirements "Lembra do que você viu no balcão? A gente precisa mostrar quem ficou com o cadastro por terminar. Se a ficha não entrar aqui, vão ter que anotar o nome no papel de novo."
     hide developer_requirements
     developer_coding "Você pode trocar a ordem das três etapas. Veja se a ficha chegou a ser gravada antes de uma recusa. Cada teste parte da mesma cópia."
     $ rw_audio_activity = True
@@ -64,11 +64,11 @@ label sa_cadastro_ajuda(reabrir=False):
     hide screen sa_oficina_cadastro_tela
     if not sa_cadastro_provisorio_confirmado():
         "{i}Você liga para a equipe clínica e esclarece a dúvida do cadastro provisório antes de ordenar o ensaio.{/i}"
-        doutora_1 "O paciente pode chegar sem CPF. Confirmo: nome, data de nascimento e nome da mãe são obrigatórios para abrir a ficha provisória. O CPF fica pendente para a próxima visita."
+        doutora_1 "Sim, o paciente pode chegar sem CPF. Para abrir a ficha provisória, estes três dados são obrigatórios: nome, data de nascimento e nome da mãe. O CPF fica pendente até a próxima visita."
         developer_requirements "Anotei a confirmação da equipe clínica no fluxo alternativo. Falta de documento não pode ser tratada como documento duplicado."
         $ pista_usar("saude_p_cpf")
     $ sa_cadastro_resolver()
-    developer_test "Primeiro conferimos os dados, depois a duplicidade e só então gravamos. Executei os cinco casos nessa ordem; veja o rastro na bancada. Em Revisar entrega, você ainda precisa incorporar esta revisão à demonstração."
+    developer_test "Primeiro a gente confere os dados, depois vê se já existe uma ficha e só aí grava. Rodei os cinco casos nessa ordem. Viu o rastro na bancada? Em Revisar entrega, você ainda precisa incluir essa revisão na demonstração."
     $ sa_cadastro_restaurar_notebook(sa_ajuda_navegacao)
     if reabrir:
         show screen sa_oficina_cadastro_tela

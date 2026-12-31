@@ -14,9 +14,9 @@ label jogos_papo_mateus:
         "Acho que eu aceitei sem ler" if "louca" in jogos_tem:
             developer_security "Quase todo mundo aceita. Por isso a lista vem cheia."
         "E você jogou mesmo assim?":
-            developer_security "Joguei. Ele funciona sem a agenda. Só não gosta."
+            developer_security "Joguei. Ele pede a agenda, mas funciona mesmo se você recusar."
         "Eu teria fechado na hora" if "louca" not in jogos_tem:
-            developer_security "Eu quase fechei. Aí vi que dava pra dizer não. Ele funciona sem a agenda. Só não gosta."
+            developer_security "Eu quase fechei. Aí vi que dava pra dizer não. Ele pede a agenda, mas funciona mesmo se você recusar."
     "{i}Ele tira um papel dobrado da carteira. Está escrito 810, com a data e a hora.{/i}"
     developer_security "Meu recorde. Não aparece em lista nenhuma, então eu anotei."
     hide developer_security

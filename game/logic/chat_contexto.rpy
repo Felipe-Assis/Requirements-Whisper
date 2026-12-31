@@ -82,12 +82,12 @@ init python:
                     escolhas = ", ".join(_("{noite}: {atividade}").format(noite=nomes[n], atividade=atividades[a])
                                          for n, a in noites.items()) or _("nenhuma atividade combinada")
                     linhas.append(_("semana {semana}: {escolhas}").format(semana=compromisso["semana"], escolhas=escolhas))
-                return _("Último acordo confirmado por semana: {acordos}. Alterações precisam de uma nova conversa; o acordo não comprova presença.").format(acordos="; ".join(linhas))
-            return _("Não tenho um acordo de agenda confirmado com você registrado aqui. Confira o planejamento no notebook e converse com a mentoria para combinar mudanças.")
+                return _("Aqui está o que ficou confirmado em cada semana: {acordos}. Se quiser mudar alguma coisa, a gente conversa de novo. Isso é só o combinado, não diz se você foi à aula ou ao grupo.").format(acordos="; ".join(linhas))
+            return _("Não achei aqui nenhum horário que a gente já tenha confirmado. Dá uma olhada no planejamento do notebook e, se precisar mudar alguma coisa, combina com a mentoria.")
         if any(t in texto for t in ("faculdade", "aula", "cansad", "descans", "tempo livre")):
             return _("Vale separar tempo para o estágio, as aulas e o descanso. No campus você pode escolher a aula aberta ou o grupo de estudo; confira os minutos do bloco antes de se comprometer.")
         if not fatos:
-            return _("Ainda não tenho um fato dessa conversa compartilhado com você registrado aqui. Me conte um exemplo do que quer esclarecer, sem presumir uma etapa concluída.")
+            return _("Ainda não tenho aqui nenhuma anotação do que a gente conversou sobre isso. Me dá um exemplo do que ficou em dúvida? Assim eu não vou partir do princípio de que vocês já terminaram essa etapa.")
         ultimo = fatos[-1]
         abertura = _("Podemos retomar ‘{tema}’. ").format(tema=ultimo["titulo"])
         if any(t in texto for t in ("revis", "requis", "teste", "criter", "critér", "como", "dúvida", "duvida")):

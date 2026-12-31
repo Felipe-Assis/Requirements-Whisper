@@ -181,7 +181,7 @@ label st_17_testes_seguranca:
                 st_techlead "Isso. E vira uma tela de verdade: Configurações, Minha conta, Excluir conta. Com o prazo escrito lá."
 
     "{i}Você responde à Bia: a conta e os gastos são apagados em até 15 dias, qualquer autorização de banco é cancelada junto, e o app vai mostrar isso antes de ela confirmar.{/i}"
-    $ papo_responder("st_estudante", "st_s7_conta:eu", _("Somem, sim. A conta e os gastos são apagados em até 15 dias, e qualquer autorização de banco é cancelada junto. O app vai mostrar isso antes de você confirmar"))
+    $ papo_responder("st_estudante", "st_s7_conta:eu", _("Somem, sim. A conta e os gastos são apagados em até 15 dias, e qualquer autorização de banco é cancelada junto. O app vai mostrar isso antes de você confirmar."))
 
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_17_testes_seguranca_170
     show st_estudante portrait at retrato_remoto
@@ -260,7 +260,7 @@ label st_17_testes_seguranca:
                 call mensagem_recebida_entrada("st_qualidade") from _feedback_st_17_testes_seguranca_233
                 show st_qualidade portrait at retrato_remoto
                 with dissolve
-                st_qualidade "(mensagem) Ainda aí? Pode me chamar mais cedo, viu? A gente também aprende a hora de pedir ajuda. Amanhã às 9h a gente reproduz junto."
+                st_qualidade "(mensagem) Ainda aí? Pode me chamar mais cedo, viu? A gente também aprende a hora de pedir ajuda. Amanhã às 9h a gente reproduz o erro junto."
                 $ papo_guardar("st_qualidade", "chega:st_s7_ainda")
                 hide st_qualidade
                 with dissolve
