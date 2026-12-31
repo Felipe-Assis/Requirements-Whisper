@@ -19,6 +19,53 @@ init python:
         },
     }
 
+    # Fim do dia: a caneca e o bilhete respondem com uma frase de quem joga, só sobre o que já aconteceu
+    # na rota até aquela semana. (a partir da semana, caneca, bilhete)
+    QUARTO_FRASES = {
+        "startup": (
+            (1, _("O primeiro gasto que eu lancei no GranaGo foi um café de R$ 5."),
+                _("“Anotar a hora, o lugar e o que eu fiz.” Pedido da Tainá, no primeiro dia.")),
+            (2, _("Esse café foi no dia da conta errada."),
+                _("“Total errado: quinze.” Copiei da parede de vidro da Lorena.")),
+            (4, _("Esse café foi no dia do quadro cheio de setas. O Otávio nem levantou a voz."),
+                _("“E se a rede cair no meio?” Agora eu pergunto isso até no ônibus.")),
+            (8, _("No túnel, a Lorena lançou um café de R$ 5. Apareceu uma vez só."),
+                _("“A Bia falou no palco.” Escrevi para não esquecer que eu estava lá.")),
+        ),
+        "saude": (
+            (1, _("Esse café foi no dia em que a Emily me apresentou a equipe inteira de uma vez."),
+                _("Oito nomes numa lista. No fim do dia eu ainda trocava dois.")),
+            (2, _("Esse café foi no dia da entrevista com as doutoras."),
+                _("“Peça um caso que aconteceu.” Foi assim que apareceu o histórico perdido no plantão.")),
+            (5, _("Esse café foi na semana do bolo do Mateus. Ele não desconfiou de nada."),
+                _("“Hoje ninguém fala de bug.” Durou uma hora.")),
+            (8, _("Esse café foi no dia em que o sistema chegou na clínica."),
+                _("“E com mais de mil pacientes?” Essa pergunta eu não esqueço mais.")),
+        ),
+        "corporativo": (
+            (1, _("A caneca do Jorge está no trabalho desde 2008. A minha chegou agora."),
+                _("“48213, Resolvido.” Só isso. Nem uma linha do que foi feito.")),
+            (2, _("Esse café foi no dia da rotina de 2013, a que fecha chamado sozinha."),
+                _("“NAO MEXER.” O Jorge escreveu em 2010, e ninguém mexeu.")),
+            (4, _("Nunca contei tanto as horas de um chamado. Setenta e duas."),
+                _("“Quem abriu o chamado entende o que está escrito?” Leio isso antes de fechar qualquer coisa.")),
+            (8, _("Esse café foi na madrugada da virada. Tinha pizza pela metade do lado."),
+                _("Os seis passos da virada, na ordem. Risquei um por um.")),
+        ),
+    }
+    QUARTO_FIM_DO_DIA = {"caneca": _("Caneca"), "bilhete": _("Bilhete")}
+
+    def quarto_frase(objeto):
+        semana = agenda_semana_visivel()
+        frases = QUARTO_FRASES[current_route()]
+        linha = next((f for f in reversed(frases) if f[0] <= semana), frases[0])
+        return __(linha[1 if objeto == "caneca" else 2])
+
+    def quarto_fim_do_dia_visivel():
+        # Só com o quarto vazio e aceso: a camada fica por cima de quem estiver em cena.
+        return (favor_quarto_visivel() and not store.cg_ativa and renpy.showing("bg quarto_noite")
+                and set(renpy.get_showing_tags("master")) <= {"bg"})
+
     def quarto_mural_progresso():
         # Semana e reservas não comprovam aprendizagem nem entrega.
         rota = current_route()
@@ -126,3 +173,54 @@ screen quarto_objetos(alvo):
                     default_focus True
                 text _("Clique no objeto ou pressione Enter."):
                     size 22 color "#405c62" yalign 0.5
+
+# ---------------- no fim do dia ----------------
+
+transform quarto_coisa_noite:
+    matrixcolor TintMatrix("#ffd9ae") * BrightnessMatrix(-0.10)
+
+# Na camada dos objetos do quarto: a câmera os leva junto com o fundo. Essa camada fica abaixo da que
+# avança a fala, por isso o toque mora em outra tela, por cima.
+screen quarto_fim_do_dia():
+    layer "quarto"
+    if quarto_fim_do_dia_visivel():
+        add Transform("images/evolucao/portfolio/caneca.webp", crop=(120, 110, 570, 520), xysize=(66, 60)) at quarto_coisa_noite:
+            pos (341, 621)
+        add Transform(Fixed(Solid("#efdf9d"), Solid("#5b5130", xysize=(44, 3), pos=(9, 16)), Solid("#5b5130", xysize=(38, 3), pos=(9, 28)),
+                            Solid("#5b5130", xysize=(24, 3), pos=(9, 40)), xysize=(62, 62)), rotate=-4, rotate_pad=False,
+                      matrixcolor=TintMatrix("#c3c4ea")) pos (1491, 385)
+
+screen quarto_fim_do_dia_toque():
+    zorder -1
+    if quarto_fim_do_dia_visivel() and not cam_ativo:
+        for oid, lugar in (("caneca", (328, 607)), ("bilhete", (1476, 372))):
+            button:
+                style "empty"
+                id ("quarto_noite_" + oid)
+                pos lugar
+                xysize (92, 88)
+                hover_background Transform(rw_placa("#ffffff30", "#ffe39a", foco=True), xysize=(92, 88))
+                action Show("quarto_lembra", oid=oid)
+                alt __(QUARTO_FIM_DO_DIA[oid])
+
+screen quarto_lembra(oid):
+    modal True
+    zorder 96
+    $ fechar = Hide("quarto_lembra")
+    key "game_menu" action fechar
+    button:
+        style "empty"
+        xysize (1920, 1080)
+        id "quarto_lembra_fechar"
+        default_focus True
+        action fechar
+        alt (quarto_frase(oid) + " " + __("Fechar."))
+        frame:
+            background rw_placa("#fffdf6", "#5e5444")
+            padding (40, 28)
+            align (0.5, 0.5)
+            xmaximum 1000
+            text quarto_frase(oid) color "#1d2a30" size epi_tam(32) xmaximum 920 id "quarto_lembra_frase" substitute False
+
+init python:
+    config.overlay_screens.extend(["quarto_fim_do_dia", "quarto_fim_do_dia_toque"])
