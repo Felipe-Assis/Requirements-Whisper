@@ -40,28 +40,29 @@ label im_startup_mentoria_1:
     st_qualidade "...Não tem camisa."
     show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane
     st_npc_rayane "Ainda."
-    "{i}Cada uma conta como usa o celular. Joana faz tudo pelo ouvido, com a tela quase apagada. Rayane só usa internet no Wi-Fi depois do dia 20. Bia lança tudo, até o cafezinho.{/i}"
+    "{i}Cada uma conta como usa o celular. Joana faz tudo pelo ouvido, com a tela quase apagada para poupar bateria. Rayane só usa internet no Wi-Fi depois do dia 20. Bia lança tudo, até o cafezinho.{/i}"
     show st_qualidade thinking
-    st_qualidade "Cada uma vai achar um problema diferente."
+    st_qualidade "Olha que beleza: três aparelhos, três jeitos de ter internet e um leitor de tela. Cada uma vai achar um problema diferente."
     st_qualidade "Agora a regra de ouro, e essa é pra você."
     st_qualidade "Durante o teste, a gente não ajuda. Se alguém travar, você anota onde travou e não aponta o botão."
     menu (tipo="conversa"):
         "{i}As três olham para você.{/i}"
         "Vou ficar com a mão no bolso.":
-            st_qualidade "Boa técnica. Eu uso o suco."
+            st_qualidade "Eu fico segurando o copo de suco! Já teve teste em que eu tomei três, só pra não apontar."
         "E se a pessoa pedir ajuda?":
-            st_qualidade "Você devolve a pergunta. Dói na primeira vez."
+            st_qualidade "Aí você pergunta o que ela acha que tem que fazer. Na primeira vez dá uma agonia, viu? Depois acostuma."
         "E se eu travar também?":
-            st_npc_rayane "Aí o teste é seu, e a gente anota!"
+            st_npc_rayane "Aí quem anota sou eu! Empresta esse caderno, que eu tô doida pra ver alguém da GranaGo errar."
     hide st_npc_rayane
     show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana at planos_posicao(center_zoom)
     st_npc_joana "E se eu xingar o app?"
-    st_qualidade "Melhor ainda! Xingamento é dado."
+    st_qualidade "Pode xingar! Eu anoto até isso, que eu quero ver em que hora deu vontade."
     show st_estudante thinking
     st_estudante "Isso precisa de um nome, gente. Que tal... Clube das Testers?"
     hide st_npc_joana
     show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "Clube precisa de camisa."
+    st_estudante "E a Joana acha erro até em placa de ônibus. Imagina em app."
 
     show st_qualidade neutral
     show st_estudante neutral
@@ -127,12 +128,12 @@ label im_startup_mentoria_2:
     show st_qualidade neutral
     $ cam25_foco(0.25, 0.34, 1.14, t=1.8, desfoque=3.0)
     st_qualidade "Cadê a evidência? Tá aqui: três de três."
-    st_qualidade "E repara que ninguém disse que o app é ruim. Elas foram mostrando onde ele não fala a língua delas."
+    st_qualidade "E repara que nenhuma delas disse que o app é ruim. Só de ver o que elas tentaram fazer, já dá pra saber onde esperavam outra coisa."
     $ cam25_sai(1.2)
     hide st_npc_joana
     show expression npc_sprite("st_npc_rayane", "thinking") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "Isso conta como camisa?"
-    st_qualidade "Conta como relatório, que é melhor que camisa."
+    st_qualidade "Conta como relatório, com o seu nome embaixo. Camisa eu vou ver, tá? Não prometo."
     hide st_qualidade
     with dissolve
     hide st_npc_joana
@@ -159,11 +160,11 @@ label im_startup_mentoria_3:
     menu (tipo="conversa"):
         "{i}Ela inclina o celular na sua direção.{/i}"
         "Eu entendi \"GranaGo\" e mais nada.":
-            st_npc_joana "Já é um começo. Na velocidade normal eu durmo."
+            st_npc_joana "Já é um começo! Todo mundo se assusta na primeira vez. Na velocidade normal eu durmo."
         "Pode repetir mais devagar?":
-            st_npc_joana "Posso. Dá sono, mas por você eu faço."
+            st_npc_joana "Posso, vou pôr na velocidade normal. Só não demora, que assim eu durmo antes de chegar no total."
         "O que eu escuto primeiro?":
-            st_npc_joana "O nome das coisas. Quando tem."
+            st_npc_joana "O nome de cada coisa. Eu passo o dedo, ele fala o nome, e eu decido se toco. O problema é quando não tem nome."
     "{i}Ela abre o GranaGo. O leitor fala o total do mês certinho, com reais e centavos. Depois passa pelo ícone de categoria do primeiro gasto e diz só: \"imagem\".{/i}"
     show expression npc_sprite("st_npc_joana", "thinking") as st_npc_joana
     $ cam25_foco(0.28, 0.36, 1.09, t=3.0)
@@ -189,8 +190,9 @@ label im_startup_mentoria_3:
         st_npc_joana "App especial eu dispenso, eu só preciso que o botão diga o nome. Esse aprendeu. O ícone da categoria, ainda não."
         show st_qualidade thinking
         st_qualidade "Anotado. Na próxima versão, a categoria também ganha nome, igual à lixeira."
-    st_qualidade "Então vamos lá. Primeiro: o rótulo diz a ação e o objeto. Segundo: nada só por ícone, nada só por cor."
-    st_qualidade "Terceiro: botão grande, pra acertar no ônibus. Quarto: a leitura segue a ordem da tela."
+    st_qualidade "Então vamos lá. Primeiro: o rótulo diz a ação e o objeto. É \"Excluir Almoço, R$ 20\", e não \"lixeira\"."
+    st_qualidade "Segundo: nada só por ícone, nada só por cor. Terceiro: botão grande, que dê pra acertar com o polegar no ônibus."
+    st_qualidade "Quarto: a ordem de leitura segue a ordem da tela. Se o leitor pula do topo pro rodapé, a pessoa se perde."
     show expression npc_sprite("st_npc_joana", "neutral") as st_npc_joana
     st_npc_joana "E quinto: testa com quem usa. Simulador não pega ônibus lotado."
     show st_qualidade neutral
@@ -209,9 +211,9 @@ label im_startup_mentoria_3:
 
 label im_startup_mentoria_4:
     if im_op["poi"] == "terraco":
-        "{i}O clube sobe do café para o terraço com uma pessoa a mais: um rapaz de camisa de time do interior.{/i}"
+        "{i}O clube sobe do café para o terraço com uma pessoa a mais: um rapaz de camisa de time do interior, olhando a vista como se fosse um mapa.{/i}"
     else:
-        "{i}No bandejão, o clube chega com uma pessoa a mais: um rapaz de camisa de time do interior, com a bandeja nas duas mãos.{/i}"
+        "{i}No bandejão, o clube chega com uma pessoa a mais: um rapaz de camisa de time do interior, segurando a bandeja com as duas mãos.{/i}"
     show st_qualidade neutral at planos_posicao(left_zoom)
     show st_estudante neutral at planos_posicao(right_zoom)
     with dissolve
@@ -235,10 +237,11 @@ label im_startup_mentoria_4:
     show st_qualidade thinking
     st_qualidade "A gente reescreve a tarefa com as palavras dele. Ítalo, quanto você já gastou esse mês?"
     "{i}Ele acha em cinco segundos.{/i}"
-    st_qualidade "Viu? A gente tinha escrito com as nossas palavras."
+    st_qualidade "Viu? A gente tinha escrito a tarefa com as nossas palavras, e quem chega não conhece."
     hide st_npc_italo
     show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "E ele achou três problemas que a gente nem vê mais!"
+    st_qualidade "Três de uma vez! Por isso que eu queria gente diferente. Quem já conhece o app nem tropeça mais nessas coisas."
 
     show st_estudante thinking
     if im_semana_atual >= 8:
@@ -260,11 +263,11 @@ label im_startup_mentoria_4:
     menu (tipo="conversa"):
         st_npc_italo "Posso voltar no próximo?"
         "Pode. Você achou três problemas.":
-            st_npc_italo "Achei? Eu pensei que tinha errado três."
+            st_npc_italo "Achei? Eu tava aqui pensando que tinha errado três vezes, e com vergonha da Rayane."
         "Traz o caderno também.":
-            st_npc_italo "Trago. Se eu lembrar dele."
+            st_npc_italo "Trago, se eu lembrar onde ele tá. Tem conta ali de março que eu nem sei mais o que é."
         "Do que você mais gostou?":
-            st_npc_italo "De errar de propósito."
+            st_npc_italo "De poder errar e ninguém achar ruim. Na matrícula eu errei uma folha e voltei pro fim da fila."
     hide st_npc_italo
     show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "Ele quer a camisa."
@@ -284,7 +287,7 @@ label im_startup_mentoria_5:
     if im_op["poi"] == "terraco":
         "{i}As três sobem do café para o terraço com o notebook da Bia debaixo do braço. Rayane vem na frente, com o celular trincado na mão.{/i}"
     else:
-        "{i}No bandejão, Rayane chega antes de todo mundo, com cara de quem tem uma denúncia.{/i}"
+        "{i}No bandejão, Rayane chega antes de todo mundo, com o celular trincado na mão e cara de quem tem uma denúncia.{/i}"
     show st_qualidade neutral at planos_posicao(left_zoom)
     show st_estudante neutral at planos_posicao(right_zoom)
     with dissolve
@@ -299,13 +302,13 @@ label im_startup_mentoria_5:
     st_qualidade "Mostra a receita pra ela."
     "{i}Você escreve no guardanapo, uma linha por item: o que fez, o que aconteceu, o que esperava, os passos, o aparelho, a versão do app, se acontece sempre, e um print sem dado real.{/i}"
     st_qualidade "Começa pelo que você fez, depois o que aconteceu e o que você esperava. O resto ajuda o Davi a chegar no mesmo lugar."
-    "{i}Rayane reescreve devagar.{/i}"
+    "{i}Rayane reescreve, devagar, apagando duas vezes.{/i}"
     show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane
     st_npc_rayane "\"Celular de 2018, teclado sem vírgula. Digitei 4.50 no bandejão. Salvou R$ 450,00. Esperava R$ 4,50. Acontece sempre que uso ponto.\""
     st_estudante "Égua! Tá melhor que os relatórios da minha monitoria."
     show st_qualidade neutral
-    st_qualidade "Quem não tava lá lê isso e chega no mesmo lugar."
-    "{i}Cinco minutos depois, o celular da Lorena vibra.{/i}"
+    st_qualidade "Agora o Davi consegue repetir sem te ligar. Quem não tava lá lê isso e chega no mesmo lugar."
+    "{i}Rayane manda no grupo. Cinco minutos depois, o celular da Lorena vibra.{/i}"
     $ cam25_sai(1.0)
     hide st_estudante
     hide st_npc_rayane
@@ -314,6 +317,7 @@ label im_startup_mentoria_5:
     with dissolve
     st_mobile "(mensagem) Pô, reproduzi de primeira! Teclado sem vírgula, o ponto vira separador de milhar. 4.50 vira 450,00."
     st_mobile "(mensagem) Vai pra fila com prioridade. E se a Bia digitou 4.5, virou 45: acho que isso explica aquele R$ 45 dela na inspeção. Valeu, clube!"
+    st_qualidade "De primeira, viu? O Davi nem precisou perguntar que celular era."
     hide st_mobile
     show st_estudante neutral at planos_posicao(right_zoom)
     with dissolve
@@ -323,11 +327,11 @@ label im_startup_mentoria_5:
     menu (tipo="conversa"):
         st_npc_rayane "Eu achei um bug. Eu. Com um celular de 2018."
         "E escreveu melhor do que eu.":
-            st_npc_rayane "Anota isso no guardanapo. Com data."
+            st_npc_rayane "Sério? Escreve isso no guardanapo, com data, que eu vou mandar no grupo da república agora!"
         "\"Bugou bugado\" também tinha seu charme.":
-            st_npc_rayane "Tinha! Mas o Davi não ia reproduzir charme."
+            st_npc_rayane "Tinha, né? Agora imagina o Davi lendo só aquilo e tentando adivinhar o que eu fiz. Ia me ligar umas dez vezes!"
         "O que você quer achar agora?":
-            st_npc_rayane "A camisa."
+            st_npc_rayane "Agora eu quero achar um no celular da Joana, que ela vive dizendo que o problema é o meu!"
     $ npc_encontro_registrar("st_npc_joana")
     hide st_npc_rayane
     show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana at planos_posicao(center_zoom)
@@ -342,7 +346,7 @@ label im_startup_mentoria_5:
     hide st_npc_joana
     show expression npc_sprite("st_npc_rayane", "positive") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "FINALMENTE!"
-    "{i}Na mesa, um guardanapo com uma receita de relato e um caderno passando de mão.{/i}"
+    "{i}Você olha para a mesa: um guardanapo com uma receita de relato, um caderno passando de mão e três pessoas que agora testam sem precisar de ninguém da GranaGo do lado.{/i}"
     hide st_qualidade
     hide st_estudante
     with dissolve

@@ -131,9 +131,11 @@ testsuite evo_mensagens:
             assert recados_entregar() is None
             # Um convite de jogo por semana, e com três conversas ninguém mais começa outra.
             agenda_entrar_semana(4)
-            for n, cid in enumerate(("joice", "st_mentora", "st_techlead")):
-                assert recados_cabe() == (n < 3)
+            # Na 4, a foto do sábado de Rafa guarda um dos três lugares: sobram dois.
+            for n, cid in enumerate(("joice", "st_mentora")):
+                assert recados_cabe()
                 conversa_entregar(cid, "chega:teste%d" % n, cid, "Oi")
+            assert recados_reservas() == {"sabado": "npc_roommate"} and recados_cabe("sabado")
             assert not recados_cabe() and recado_proximo() is None
             agenda_entrar_semana(5)
             assert recados_entregar() == "st_ceo" and recados_entregar() is None

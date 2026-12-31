@@ -177,10 +177,10 @@ label st_sabado_foto:
     # Uma conversa só do Rafa, mesmo quando ele manda as duas fotos.
     if "guto" in st_sabado_faltou():
         $ conversa_entregar("npc_roommate", "chega:st_sabado", "npc_roommate", __("Saiu torta porque eu tava segurando a panela com a outra mão. Sobrou arroz, e tem um prato com o seu nome."), foto="images/startup/sabado_jantar.webp")
-        $ conversa_entregar("npc_roommate", "st_sabado:audio", "npc_roommate", __("(áudio) A cozinha inteira rindo."), audio=ST_SABADO_SOM["guto"])
+        $ conversa_entregar("npc_roommate", "st_sabado:audio", "npc_roommate", __("Áudio: a cozinha inteira rindo."), audio=ST_SABADO_SOM["guto"])
     if "danilo" in st_sabado_faltou():
         $ conversa_entregar("npc_roommate", "st_sabado:danilo" if "guto" in st_sabado_faltou() else "chega:st_sabado", "npc_roommate", __("O Danilo passou aqui atrás do papel dele e me mandou essa. Cortou o amigo no meio, mas diz que a página ficou pronta."), foto="images/startup/sabado_copa.webp")
-        $ conversa_entregar("npc_roommate", "st_sabado:audio2", "npc_roommate", __("(áudio) O Danilo rindo da própria foto."), audio=ST_SABADO_SOM["danilo"])
+        $ conversa_entregar("npc_roommate", "st_sabado:audio2", "npc_roommate", __("Áudio: o Danilo rindo da própria foto."), audio=ST_SABADO_SOM["danilo"])
     call mensagem_recebida_entrada("npc_roommate") from _st_sabado_mensagem
     "{i}O celular vibra na cama. É o Rafa, com foto.{/i}"
     menu (tipo="vida"):
