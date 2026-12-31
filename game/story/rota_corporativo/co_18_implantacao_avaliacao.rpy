@@ -329,6 +329,7 @@ label co_18_implantacao_avaliacao:
     hide co_solicitante
     hide co_dev
     with dissolve
+    call co_18_sua_mesa from _co18_sua_mesa
 
     $ set_time(19, 10)
     scene
