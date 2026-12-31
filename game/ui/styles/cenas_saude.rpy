@@ -278,7 +278,7 @@ transform sa_leitura_colega:
 
 transform sa_entrevista_perto:
     subpixel True
-    xanchor 0.0 xpos 0
+    xanchor 0.0 xpos -440
     yanchor 0.0 ypos -130
     zoom 1.0
     xzoom -1.25 yzoom 1.25

@@ -25,10 +25,11 @@ from fala import limpa, sem_marcas  # noqa: E402
 
 SAIDA = RAIZ / "game/data/voz_cena.json"
 LOTES = RAIZ / "docs/vozes/lotes"
-ROBO = "presenca-robo-espera"            # Yasmin e Samuel: quem dirige é a coordenação
+ROBO = "presenca-robo"            # Yasmin e Samuel: quem dirige é a coordenação
 # Voz feita fora do Higgs: toda fala dela no roteiro entra no jogo, sem lote nem gravação de referência no elenco.
 FORA_DO_HIGGS = {"st_claire": "Claire"}
 AGENDA = "logic/agenda_semanal.rpy"
+TIRAS = "data/robo_tiras.rpy"
 QUEM_FALA = RAIZ / "docs/vozes/quem-fala.md"
 MARCO = "<!-- Daqui para baixo quem escreve é tools/voz_cena.py. -->\n"
 NOMES = dict(re.findall(r'^define (NOME_\w+) = _\("([^"]+)"\)', "\n".join(
@@ -63,6 +64,18 @@ def agenda():
             yield Trecho(n, (), quem, m[1], m.start(1), "semana_" + md5(m[1].encode()).hexdigest()[:8], False)
 
 
+def tiras():
+    """As falas de "O robô sou eu" são dado, não linha de roteiro. A chave sai do texto, como em agenda()."""
+    pessoas = {"yasmin": "yasmin", "samuel": "samuel", "aline": "favor_aline", "bento": "favor_bento"}
+    nomes = {f"{{{n}}}": NOMES[f"NOME_FAVOR_{n.upper()}"] for n in ("aline", "bento")}
+    for n, linha in enumerate((RAIZ / "game" / TIRAS).read_text("utf-8").splitlines(), 1):
+        # Fala em par: a segunda é a de depois do expediente do Bento.
+        for m in re.finditer(r'\("(yasmin|samuel|aline|bento)", \(?((?:_\("[^"]+"\)(?:, )?)+)', linha):
+            for t in re.finditer(r'_\("([^"]+)"\)', m[2]):
+                dito = re.sub(r"\{\w+\}", lambda x: nomes.get(x[0], x[0]), t[1])
+                yield Trecho(n, (), pessoas[m[1]], dito, m.start(2) + t.start(1), "robo_tira_" + md5(t[1].encode()).hexdigest()[:8], False)
+
+
 def papo():
     """As mensagens de áudio do celular: o roteiro já diz o arquivo, então não entram no voz_cena.json."""
     return {m[4]: (p.relative_to(RAIZ / "game").as_posix(), Trecho(n, (), m[1], m[2], m.start(2), m[4], False))
@@ -80,7 +93,7 @@ def roteiro():
             texto = caminho.read_text("utf-8")
             falas |= {t.id: (caminho.relative_to(RAIZ / "game").as_posix(), t)
                       for t in (*ler_roteiro(texto), *neusa(texto)) if t.id}
-    return falas | {t.id: (AGENDA, t) for t in agenda()}
+    return falas | {t.id: (AGENDA, t) for t in agenda()} | {t.id: (TIRAS, t) for t in tiras()}
 
 
 def tela(texto):
@@ -105,7 +118,7 @@ def grupo(lote):
 # Como cada número e sigla é dito. Forma nova só entra aqui, junto com o README das vozes.
 POR_EXTENSO = {
     "R$ 20": "vinte reais", "22%": "vinte e dois por cento", "4h20": "quatro e vinte", "18h30": "dezoito e trinta",
-    "20": "vinte", "25": "vinte e cinco", "30": "trinta", "40": "quarenta", "1999": "mil novecentos e noventa e nove",
+    "20": "vinte", "25": "vinte e cinco", "30": "trinta", "40": "quarenta", "82": "oitenta e dois", "1999": "mil novecentos e noventa e nove",
     "2008": "dois mil e oito", "2015": "dois mil e quinze", "2018": "dois mil e dezoito",
     "AUDIT": "áudit", "NETT": "nét", "ByeByeFumo": "Bye Bye Fumo", "Dra.": "doutora",
     "API": "á pê í", "CAB": "cê á bê", "CEO": "cê í ó", "CPF": "cê pê éfe", "CTO": "cê tê ó", "IA": "í á",

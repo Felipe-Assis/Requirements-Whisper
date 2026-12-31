@@ -183,6 +183,7 @@ label scene_15_aniversario_surpresa:
     window show
 
     "{i}Fecha o notebook ainda lembrando das risadas.{/i}"
+    call ligacao_heitor_s4 from _s15_ligacao_heitor
 
     scene black
     with fade

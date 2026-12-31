@@ -1,5 +1,5 @@
 # Gerado por python tools/sombra_solas.py
-# Imagens de origem: 3a9c5a3c5dfb6d05
+# Imagens de origem: 4cf9bb0c8999d612
 define SOMBRA_SOLAS = {
     'images/characters/aline/faixa.png': ((366.0, 1515, 63.7, 0), (577.0, 1517, 79.9, 0)),
     'images/characters/aline/neutral.png': ((383.0, 1522, 63.7, 0), (619.0, 1516, 99.4, 0)),

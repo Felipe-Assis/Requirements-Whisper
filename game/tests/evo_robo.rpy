@@ -549,6 +549,27 @@ testsuite evo_robo:
         assert eval rw_robo.ouve("robo_lista_outra", "outra pessoa consegue. Falta.")
         $ _preferences.self_voicing = False
 
+    # A gravação toca quando a fala aparece, para na seguinte e só vale para quem tem áudio.
+    testcase gravacao_das_falas:
+        $ renpy._rw_robo_voz = (persistent.rw_voz_cenas, RW_VOZ_CENAS, _preferences.volumes["voice"], _preferences.get_mute("voice"))
+        $ persistent.rw_voz_cenas = True
+        $ _preferences.set_volume("voice", 1.)
+        $ _preferences.set_mute("voice", False)
+        python hide:
+            import hashlib
+            primeira = ROBO_TIRAS["sala"]["abre"][0]
+            store.rw_robo_ident = "robo_tira_" + hashlib.md5(primeira[1].encode("utf-8")).hexdigest()[:8]
+            store.RW_VOZ_CENAS = {rw_robo_ident: dict(quem=primeira[0], arquivo="audio/local/sfx/typing_short.wav")}
+        run Call("rw_robo_jogo", "sala")
+        advance until screen "robo_tela" timeout 30
+        pause until eval renpy.music.get_playing("voice") == "audio/local/sfx/typing_short.wav" timeout 5
+        click id "robo_volta"
+        pause until eval not renpy.music.get_playing("voice") timeout 5
+        python hide:
+            persistent.rw_voz_cenas, store.RW_VOZ_CENAS, volume, mudo = renpy._rw_robo_voz
+            _preferences.set_mute("voice", mudo)
+            _preferences.volumes["voice"] = volume
+
     # A leitura segue o quadro da tela: a tampinha só é dita depois que o robô chega, andando ou pulando o caminho.
     testcase tampinha_na_voz:
         parameter pula = [True, False]

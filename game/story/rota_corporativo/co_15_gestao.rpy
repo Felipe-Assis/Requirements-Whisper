@@ -168,6 +168,7 @@ label co_15_gestao:
             $ co_ensaio_papel = "descanso"
             co_qualidade "Vai descansar, então. Boa prova na quinta! Pode deixar que eu te mando o resultado do ensaio."
 
+    call ligacao_jorge_segunda from _co15_ligacao_jorge
     hide co_mentora
     hide co_legado
     hide co_qualidade

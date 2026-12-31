@@ -424,7 +424,7 @@ testsuite temas_restantes:
             click "Trocar por um modelo"
         if eval hoje != "Contar para a encarregada":
             advance until screen "choice"
-            click "Ficam no chat"
+            click "Pela confirmação de quem"
         advance until "Agora a minha parte"
         assert eval sa_ia_ok_hoje and aprendizagem["sa_ia_ok_hoje"] == (hoje == "Contar para a encarregada")
         advance until screen "choice"

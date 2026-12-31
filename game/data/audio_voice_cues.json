@@ -228,7 +228,7 @@
     "text": "Faz sentido. A gente entrega o que mais importa e já mostra resultado.",
     "reaction": "concordancia_aham",
     "reason": "Valida a escolha do jogador de priorizar entregas de maior impacto, no ramo correspondente.",
-    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:100"
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:104"
   },
   {
     "character": "developer_test",
@@ -242,7 +242,7 @@
     "text": "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto.",
     "reaction": "duvida",
     "reason": "Levanta hipótese concreta sobre critérios de pronto que podem não estar claros; tom de reflexão, não confirmação.",
-    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:53"
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:57"
   },
   {
     "character": "developer_security",
@@ -270,7 +270,7 @@
     "text": "Concordo. Segunda a gente põe isso na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:84"
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:94"
   },
   {
     "character": "st_qualidade",
@@ -340,7 +340,7 @@
     "text": "Fechado. Vou registrar essa lista na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
-    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:414"
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:415"
   },
   {
     "character": "co_solicitante",
@@ -1149,7 +1149,7 @@
     "text": "Eu cuido do som! Alguém me salva dessa playlist de pitch do Vinícius?",
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:36",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:46",
     "curation": "e7-20261114"
   },
   {
@@ -1325,7 +1325,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:178",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:182",
     "curation": "e7-20261114"
   },
   {
@@ -1333,7 +1333,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:235",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:239",
     "curation": "e7-20261114"
   },
   {

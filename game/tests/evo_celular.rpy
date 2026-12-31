@@ -813,6 +813,7 @@ testsuite evo_celular:
         $ rw_celular_preparar(caso[0], caso[1])
         $ rw_cel_pessoas(caso[0])
         $ momentos_vistos = ["pudim", "aviso", "formula"]
+        $ ligacoes = {"vo_s3": "perdida", "rafa_s5": "perdida"}
         # Pela virada de verdade: a agenda da semana seguinte é aberta antes da tela do fim da semana.
         run Call("im_ponto_parada", caso[1])
         advance until screen "agenda_virada"

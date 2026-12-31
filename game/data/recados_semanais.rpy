@@ -3,7 +3,8 @@
 # RECADOS: mensagens que alguém manda para quem joga, e o que as cenas guardam no Papo
 # -------------------------------
 # Cada conversa que uma pessoa começa conta uma vez na semana, até três, namoro e apoio incluídos.
-# Grupo, ligação, e-mail, resposta e aviso de aplicativo não contam. Quem tem dia marcado na história
+# Grupo, ligação (com o recado de quem ligou, "lig_"), áudio da Vó ("vo_"), e-mail, resposta e aviso de
+# aplicativo não contam. Quem tem dia marcado na história
 # reserva o lugar (recados_reservas); o recado de rotina que não coube tenta de novo até a semana 7.
 #
 # O ID que começa com "chega:" marca quem começou a conversa; os outros são a continuação dela.
@@ -48,6 +49,10 @@ init 7 python:
         dict(id="sa_s8_risoto", rota="saude", semana=8, de="joice", marcado=True, textos=(),
             opcoes=(("pote", _("Vou guardar. O pote é seu"), _("oba! Devolvo lavado, prometo 😅")),
                     ("familia", _("Falei tanto assim deles?"), _("falou! E eu gostei de ouvir")))),
+        dict(id="rafa_almoco", rota=None, semana=7, de="npc_roommate", marcado=True,
+            textos=(_("apaguei um almoço e o outro ficou. O total bateu com a planilha 😂"),),
+            opcoes=(("planilha", _("então a planilha perdeu o emprego?"), _("calma! Ela só ganhou um estagiário kkk")),
+                    ("almoca", _("que bom. Agora almoça uma vez só"), _("aí já é pedir demais 😂")))),
         dict(id="louca", rota=None, semana=3, de="npc_roommate", jogo="louca",
             textos=jogos.CONVITE["louca"]["todas"][1] + (
                 _("Cabe Mais Um. É de empilhar louça. Eu moro com a nossa pia e fui baixar isso 😂"),
@@ -250,6 +255,8 @@ init 7 python:
     def recado_respostas(cid):
         """Respostas do último recado que ainda aceita uma. O link de um jogo continua valendo depois do "agora não";
         os outros recados trocam as respostas pela de quem demorou ("depois"), ou perdem o assunto."""
+        if cid == "vo":
+            return vo_respostas()
         chegou = {m["id"]: m["semana"] for m in conversa_mensagens(cid)}
         for r in reversed(RECADOS):
             entrega = "chega:" + r["id"]

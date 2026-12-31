@@ -98,6 +98,9 @@ label evolucao_vinicius_despedida:
         show st_ceo neutral at st_lugar("perto")
     with dissolve
     $ cam25_foco(0.76, 0.34, 1.12, t=2.4, desfoque=3.0)
+    if ligacoes.get("vinicius_s7") == "atendida":
+        "{i}Na primeira fila, no corredor, uma senhora filma tudo com um pote de bolo no colo.{/i}"
+        st_ceo "Olha lá. Levou comida e tá filmando em pé. Eu falei pra ela as duas coisas."
     if st_pitch_corte:
         st_ceo "Meu caderno! Obrigado. Eu vi do palco, você ficou segurando com as duas mãos o tempo todo."
         st_ceo "Vieram me perguntar quem cortou o pitch. Eu falei que foi a equipe, e a minha mãe acha que foi ela. Tá todo mundo certo."

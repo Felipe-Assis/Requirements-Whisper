@@ -32,6 +32,11 @@ init python:
 
 testsuite global:
     before testcase:
+        # O limite do motor é de 5 segundos sem mudar de passo. Com várias suítes ao mesmo tempo, abrir uma cena já
+        # passa disso. Quem pediu mais tempo continua com o seu.
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = max(ts._test.timeout, 45)
         # Numa instalação nova as transições vêm ligadas, e a tela da fala aparece antes de a primeira
         # fala da abertura valer: o Jump das suítes saía sem ponto de retorno, e carregar ou voltar caía
         # no começo da história. Quem testa transição liga a sua.

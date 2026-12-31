@@ -58,7 +58,7 @@ label st_05_entrevista:
 
         "Qual funcionalidade você mais quer: modo escuro ou medalhas?":
             $ st_decidir("st_d05_episodio", False)
-            st_estudante "Hum... modo escuro, acho?"
+            st_estudante "Sei lá... modo escuro, acho?"
             show st_mentora sentada at st_lugar("lado")
             st_mentora "(baixinho) Assim você já dá as duas respostas prontas. A [NOME_ST_ESTUDANTE] escolhe uma e a gente não descobre o que tá incomodando de verdade."
             menu (tipo="trabalho", questao="st_d05_episodio"):

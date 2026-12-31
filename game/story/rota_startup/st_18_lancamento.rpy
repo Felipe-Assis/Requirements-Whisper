@@ -476,6 +476,7 @@ label st_18_lancamento:
     "{i}Sete semanas atrás, um lanche de R$ 7 apareceu duas vezes depois do túnel. Hoje você ouviu a Bia contar no palco que já consegue conferir o total.{/i}"
     "{i}Você lembra da primeira reclamação que ouviu. Desde então, a equipe escreveu o requisito, montou o teste e publicou a versão nas lojas. Vocês passaram por todas as etapas, um pouco de cada vez.{/i}"
     $ cam25_sai(1.4)
+    call vo_recado_s8 from _st18_vo
     "{i}O celular não para de vibrar no grupo da equipe. Talvez valha responder alguém.{/i}"
 
     call screen contacts_screen

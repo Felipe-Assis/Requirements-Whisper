@@ -163,7 +163,9 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
                         background Fixed(Solid("#0000000f"), Solid(cel_cor(), xsize=4))
                         padding (14, 6, 10, 6)
                         text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
-                if isinstance(mensagem["foto"], dict):
+                if mensagem["foto"] in ("print:antes", "print:depois"):
+                    add print_imagem(mensagem["foto"], 420, 302 if mensagem["foto"] == "print:antes" else 160) alt mensagem["texto"]
+                elif isinstance(mensagem["foto"], dict):
                     add foto_imagem(mensagem["foto"], 420, 420) alt mensagem["texto"] id ("chat_foto_" + str(indice))
                 elif mensagem["foto"] and renpy.loadable(mensagem["foto"]):
                     add Transform(mensagem["foto"], xysize=(420, 420), fit="contain") alt mensagem["texto"] id ("chat_foto_" + str(indice))
@@ -178,7 +180,8 @@ screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
                         xalign 1.0
                         spacing 6
                         # Um tique: enviada. Dois: alguém já respondeu.
-                        $ lida = meu and any(m["autor"] != "user" for m in mensagens[indice + 1:])
+                        # A Vó vê na hora, mesmo quando não escreve de volta.
+                        $ lida = meu and (chat_contato_ativo == "vo" or any(m["autor"] != "user" for m in mensagens[indice + 1:]))
                         text chat_quando(mensagem) style "cel_escuro" size (22 if texto_maior_ativo() else 18) color "#4b5160" yalign 0.5 substitute False:
                             alt (chat_quando(mensagem) + ((", " + (__("lida") if lida else __("enviada"))) if meu else ""))
                         if meu:
@@ -316,6 +319,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     elif not contato_disponivel:
                         text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "cel_escuro" size tam
                     elif not pendente_local:
+                        if chat_contato_ativo == "vo" and vo_pode_ligar():
+                            use chat_opcao(__("Ligar de volta"), Return(("ligar", "vo_s3")), "chat_ligar", tam)
                         if opcoes or assuntos:
                             text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "cel_escuro" size tam - 2 color "#3c4452"
                             viewport:

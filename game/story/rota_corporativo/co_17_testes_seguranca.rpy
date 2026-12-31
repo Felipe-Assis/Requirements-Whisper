@@ -329,6 +329,7 @@ label co_17_testes_seguranca:
     with dissolve
     $ cam25_sai()
 
+    call ligacao_edson_s7 from _co17_ligacao_edson
     # Tempo livre da semana 7 (gancho B): quinta à tarde, antes do cartão.
     $ recados_entregar()
     call im_intermissao(7) from _im_corporativo_s7

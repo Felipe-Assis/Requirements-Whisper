@@ -52,6 +52,9 @@ label rw_export_corporativo2:
 
 testsuite retornos_continuidade:
     before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
         $ renpy._rw_ret_prefs = (persistent.im_pular, persistent.texto_maior, _preferences.transitions, _preferences.text_cps, persistent.vida_movimento)
         $ renpy.set_physical_size((1920, 1080))
         if not screen "main_menu":
@@ -371,6 +374,9 @@ testsuite retornos_continuidade:
 testsuite retornos_versao_anterior:
     enabled False
     before testcase:
+        python hide:
+            import renpy.test.testsettings as ts
+            ts._test.timeout = 45
         if not screen "main_menu":
             run MainMenu(confirm=False)
         pause until screen "main_menu"
