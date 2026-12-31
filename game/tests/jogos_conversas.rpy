@@ -1,5 +1,6 @@
 # As conversas sobre os joguinhos: quem ouve o quê, em que semana, e o que fica guardado.
 default rw_jgc = {}
+default rw_jgc_fala = ""
 
 init python:
     RW_JGC_ROTAS = ("saude", "startup", "corporativo")
@@ -134,10 +135,15 @@ init python:
                 erros.append((quem, jogos_ponto_de(quem, jogo), falado))
         return erros
 
-    def rw_jgc_ouve():
+    def rw_jgc_chegou():
+        """Na fala que a captura quer, num menu ou no fim."""
         fala = _last_say_what or ""
-        if fala and (not rw_jgc["lido"] or rw_jgc["lido"][-1] != fala):
-            rw_jgc["lido"].append(fala)
+        return rw_jgc_fala in fala or fala == "Fim da conversa." or renpy.get_screen("choice")
+
+    def rw_jgc_ouve():
+        fala, lido = _last_say_what or "", rw_jgc.setdefault("lido", [])
+        if fala and (not lido or lido[-1] != fala):
+            lido.append(fala)
         return True
 
 label rw_jgc_cena:
@@ -441,7 +447,7 @@ testsuite jogos_conversas:
         advance
         run FileLoad("rw_jgc", confirm=False)
         pause until eval "por pouquinho" in (_last_say_what or "")
-        assert eval leo_revanche == 910 and "910" in _last_say_what and renpy.showing("npc_roommate")
+        assert eval leo_revanche == 910 and "910" in renpy.substitute(_last_say_what) and renpy.showing("npc_roommate")
         run Rollback()
         pause until eval "não espalha" in (_last_say_what or "")
         advance until screen "choice"
@@ -482,7 +488,7 @@ testsuite jogos_conversas_capturas:
                           ("pausa_davi", "startup", 6, "rw_jgc_cena", "louca_segunda_startup", "startup_coworking_manha", "st_mobile", "a peça amassa"),
                           ("pausa_kaua", "corporativo", 5, "rw_jgc_cena", "louca_segunda_corporativo", "cafe_torre_terreo_dia", "co_dev", "uma da manhã"),
                           ("ivo_praca", "saude", 5, "rw_jgc_passeio", "ivo_praca", None, "saude_npc_ivo", "por causa da árvore"),
-                          ("joana_cafe", "startup", 5, "rw_jgc_passeio", "joana_cafe", None, "st_npc_joana", "quase no meu recorde")]
+                          ("joana_cafe", "startup", 6, "rw_jgc_passeio", "joana_cafe", None, "st_npc_joana", "quase no meu recorde")]
         $ persistent.texto_maior = maior
         $ rw_jgc_nome, rw_jgc_rota, rw_jgc_semana, rw_jgc_onde, rw_jgc_label, rw_jgc_bg, rw_jgc_tag, rw_jgc_fala = caso
         $ rw_jgc_base(rw_jgc_rota, rw_jgc_semana, "um")
@@ -490,9 +496,21 @@ testsuite jogos_conversas_capturas:
         $ chat_conhecidos_semana = dict(chat_conhecidos_semana, saude_npc_ivo=1, st_npc_joana=1)
         $ rw_jgc = {"label": rw_jgc_label, "bg": rw_jgc_bg}
         run Jump(rw_jgc_onde)
-        advance until eval rw_jgc_fala in (_last_say_what or "") or _last_say_what == "Fim da conversa."
+        advance until eval rw_jgc_chegou()
+        # Na praça e no café, a conversa do jogo vem depois das respostas do próprio passeio.
+        if eval renpy.get_screen("choice") and rw_jgc_fala not in (_last_say_what or ""):
+            click id "choice_opcao_0"
+            advance until eval rw_jgc_chegou()
+        if eval renpy.get_screen("choice") and rw_jgc_fala not in (_last_say_what or ""):
+            click id "choice_opcao_0"
+            advance until eval rw_jgc_chegou()
+        if eval renpy.get_screen("choice") and rw_jgc_fala not in (_last_say_what or ""):
+            click id "choice_opcao_0"
+            advance until eval rw_jgc_chegou()
         pause 1.0
         assert eval rw_jgc_fala in _last_say_what and renpy.showing(rw_jgc_tag)
+        # Quem escreve de longe aparece na moldura da fala.
+        assert eval rw_jgc_bg not in ("quarto_noite", "quarto_manha") or retrato_remoto_na_fala()
         screenshot rw_insp.cap(rw_jgc_nome, maior)
         advance until screen "choice"
         pause .5

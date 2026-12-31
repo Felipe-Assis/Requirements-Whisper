@@ -2,6 +2,9 @@
 # As mensagens sobre os joguinhos que chegam em casa, no fim da semana, no máximo uma por semana.
 # O ID que começa com "chega:" marca quem começou a conversa. O que a cena mostra fica guardado no Papo.
 
+image saude_npc_ivo portrait = "images/characters/saude_npc_ivo/portrait.png"
+image st_npc_joana portrait = "images/characters/st_npc_joana/portrait.png"
+
 label jogos_fim_de_semana(semana):
     if semana == 6:
         # Virada para a semana 7: o Léo joga de novo, conte Rafa ou não.
@@ -55,7 +58,7 @@ label jogos_recado_ivo:
     with dissolve
     "{i}De manhã, antes de você levantar, o celular vibra.{/i}"
     call mensagem_recebida_entrada("saude_npc_ivo") from _jogos_ivo_mensagem
-    show saude_npc_ivo neutral at retrato_remoto
+    show saude_npc_ivo portrait at retrato_remoto
     with dissolve
     saude_npc_ivo "(mensagem) Bom dia. Baixei um jogo de pombo. Pus o nome da árvore, SOMBRA BOA."
     $ jogos_guardar("saude_npc_ivo", "chega:jogos_ivo")
@@ -80,7 +83,7 @@ label jogos_recado_joana:
     with dissolve
     "{i}De manhã, antes de você levantar, o celular vibra.{/i}"
     call mensagem_recebida_entrada("st_npc_joana") from _jogos_joana_mensagem
-    show st_npc_joana neutral at retrato_remoto
+    show st_npc_joana portrait at retrato_remoto
     with dissolve
     st_npc_joana "(mensagem) me contaram que tem gente procurando truque no jogo do pombo"
     $ jogos_guardar("st_npc_joana", "chega:jogos_joana")

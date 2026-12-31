@@ -7,12 +7,16 @@ label convivencia_rafa_cozinha:
     $ jogos_rafa_label = jogos_rafa_novidade()
     # A visita conta desde já: ao gastar o assunto, a cozinha sairia da agenda antes do registro do fim.
     $ convivencia_registrar("rafa_cozinha")
-    show npc_roommate celular at g2_passeio_lugar("rafa_cozinha")
+    show npc_roommate preocupado at g2_passeio_lugar("rafa_cozinha")
     if jogos_comenta_partida("npc_roommate"):
         $ jogos_conversas.add("depois_npc_roommate")
         npc_roommate "Você viu que eu parei no meio pra atender a porta, né? Foi mal, a bola era minha."
     while jogos_rafa_label:
         $ jogos_conversas.add("rafa" if jogos_rafa_label == "jogos_papo_rafa" else jogos_rafa_label)
+        if jogos_rafa_label in ("louca_nivel_1", "louca_nivel_2", "louca_nivel_3", "louca_nivel_5"):
+            show npc_roommate retorno_positive
+        else:
+            show npc_roommate preocupado
         call expression jogos_rafa_label from _jogos_rafa_conversa
         $ jogos_rafa_label = jogos_rafa_mais()
         if jogos_rafa_label:
