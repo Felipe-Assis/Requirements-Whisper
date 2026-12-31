@@ -55,6 +55,12 @@ init python:
         # Espaço que não quebra: "R$" e o número ficam na mesma linha.
         return texto.replace("R$ ", "R$\u00a0")
 
+    def chat_audio_parar():
+        # Ao sair, o áudio do balão para mesmo com a sustentação da voz ligada. Outra voz continua.
+        tocando = renpy.music.get_playing("voice")
+        if tocando and any(tocando == m["audio"] for m in conversa_mensagens(chat_contato_ativo)):
+            renpy.music.stop(channel="voice", fadeout=0)
+
     def chat_status():
         cid = store.chat_contato_ativo
         if cid in CEL_GRUPOS:
@@ -72,10 +78,12 @@ init python:
     def chat_balao_meu():
         return {"startup": "#e6dcfb", "saude": "#d9e6fd", "corporativo": "#eedfe9"}.get(cel_rota(), "#dfe6ee")
 
-# Foto: caminho da imagem. Áudio: caminho do arquivo; o texto da mensagem é a transcrição.
-screen chat_balao(mensagem, indice, mensagens, tam):
+# Foto: caminho da imagem, ou a foto da câmera do jogo (logic/fotos.rpy). Áudio: caminho do arquivo; o texto da mensagem é a transcrição. Voz só há em português.
+# largura: o máximo do balão. Sem ela, vale a medida do celular.
+# cid: a conversa mostrada. Sem ele, é a que está aberta no celular.
+screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
     $ meu = mensagem["autor"] == "user"
-    $ grupo = chat_contato_ativo in CEL_GRUPOS
+    $ grupo = (cid or chat_contato_ativo) in CEL_GRUPOS
     $ quem = _("Você") if meu else im_nome(mensagem["autor"])
     $ fundo = chat_balao_meu() if meu else "#ffffff"
     $ citada = next((m for m in mensagens if m["id"] == mensagem["citacao"]), None) if mensagem["citacao"] else None
@@ -93,7 +101,7 @@ screen chat_balao(mensagem, indice, mensagens, tam):
             style "empty"
             background rw_placa(fundo)
             padding (18, 10)
-            xmaximum (460 if grupo else 510)
+            xmaximum (largura or (460 if grupo else 510))
             vbox:
                 spacing 4
                 if primeira or not grupo:
@@ -104,13 +112,15 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                         background Fixed(Solid("#0000000f"), Solid(cel_cor(), xsize=4))
                         padding (14, 6, 10, 6)
                         text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
-                if mensagem["foto"] and renpy.loadable(mensagem["foto"]):
-                    add Transform(mensagem["foto"], xysize=(420, 260), fit="cover") alt mensagem["texto"]
-                if mensagem["audio"] and renpy.loadable(mensagem["audio"]):
+                if isinstance(mensagem["foto"], dict):
+                    add foto_imagem(mensagem["foto"], 420, 420) alt mensagem["texto"] id ("chat_foto_" + str(indice))
+                elif mensagem["foto"] and renpy.loadable(mensagem["foto"]):
+                    add Transform(mensagem["foto"], xysize=(420, 420), fit="contain") alt mensagem["texto"] id ("chat_foto_" + str(indice))
+                if mensagem["audio"] and _preferences.language is None and renpy.loadable(mensagem["audio"]):
                     textbutton _("Ouvir"):
                         style "cel_folha_botao"
                         id ("chat_audio_" + str(indice))
-                        action Play("sound", mensagem["audio"])
+                        action Play("voice", mensagem["audio"])
                 texto_destaque chat_valor_junto(chat_texto_literal(mensagem["texto"])) fundo fundo style "cel_escuro" size tam substitute False id ("chat_mensagem_" + str(indice))
                 if chat_quando(mensagem):
                     hbox:
@@ -162,7 +172,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 
     key "game_menu" action Return()
     use celular_corpo(papel=AlphaMask(Fixed(Solid("#e8ecef"), Solid(cel_cor(), ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png")):
-        text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
+        if not papo_sem_hora:
+            text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
         hbox:
             pos (12, 42)
             spacing 12
@@ -270,12 +281,12 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                                 vbox:
                                     spacing 10
                                     xsize 562
-                                    if opcoes:
-                                        for opcao in opcoes:
-                                            use chat_opcao(__(opcao["texto"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, opcao["assunto_id"], opcao["id"]), "chat_escolha_" + opcao["id"], tam)
-                                    else:
-                                        for assunto in assuntos:
-                                            use chat_opcao(__(assunto["titulo"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"]), "chat_assunto_" + assunto["id"], tam)
+                                    for opcao in opcoes:
+                                        use chat_opcao(__(opcao["texto"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, opcao["assunto_id"], opcao["id"]), "chat_escolha_" + opcao["id"], tam)
+                                    if opcoes and assuntos:
+                                        text _("Ou fale de outra coisa") style "cel_escuro" size tam - 2 color "#3c4452"
+                                    for assunto in assuntos:
+                                        use chat_opcao(__(assunto["titulo"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"]), "chat_assunto_" + assunto["id"], tam)
                         elif chat_despediu:
                             text _("Vocês já se despediram. Para falar de outra coisa, abra a conversa de novo.") style "cel_escuro" size tam id "chat_despedida"
                         else:
@@ -305,6 +316,7 @@ label chat_amigo:
     $ amigo_selecionado = chat_cid = globals().get("chat_cid") or amigo_selecionado
     $ chat_abrir(chat_cid)
     call screen chat_with_backend(char_name=char_name, char_image=char_image)
+    $ chat_audio_parar()
     $ chat_fechar()
     "Você fecha o app de conversas."
     return

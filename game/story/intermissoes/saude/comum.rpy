@@ -61,6 +61,7 @@ label im_saude_conversar_developer_project:
 
 label im_saude_conversar_developer_security:
     call expression saude_fio("developer_security") from _im_saude_fio_security
+    call jogos_papo_mateus from _jogos_papo_mateus
     return
 
 label im_saude_conversar_developer_test:

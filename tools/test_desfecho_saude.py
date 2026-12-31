@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def falas_tecnologia(status, tecnologia):
     source = (ROOT / 'game/story/act5_implementacao/scene_21_avaliacao_final.rpy').read_text(encoding='utf-8')
-    trecho = source.split('    if resultado_tech == "DevOps":', 1)[1].split('    $ _sa_despedida', 1)[0]
+    trecho = source.split('    if resultado_tech == "DevOps":', 1)[1].split('    $ cam25_foco(0.5, 0.4, 1.10, t=6.0)', 1)[0]
     trecho = '    if resultado_tech == "DevOps":' + trecho
     trecho = re.sub(r'^(\s*)doutora_[12] (".*?")(?: id \w+)?$', r'\1falas.append(\2)', trecho, flags=re.M)
     contexto = {'_sa_avaliacao': {'status': status}, 'resultado_tech': tecnologia, 'falas': []}

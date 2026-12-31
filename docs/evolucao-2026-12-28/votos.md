@@ -665,3 +665,117 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Consegue checar se esse humanizer tem algo de util? npx skills add freitasbtw/brazilian-humanizer ?
 
 **Situação:** lido sem instalar. As regras servem como lista de conferência da narração e das telas; não servem para as falas, que ele mesmo põe de fora. O jogo tem poucos casos. A passada fica no fim da onda 1 (`encaixes.md`).
+
+## 31/12, ~8h15: qual roupa da Nina trocar
+
+> Calma, o q vc mudou na roupa da Nina? Quais sao as roupas atuais? Estava me referindo a roupa basica da bermuda e camiseta simples, nao a com estampa
+
+**Fixado:** o vestido estampado fica como está. A blusa de folhagem com a calça azul substitui a regata com short em todas as cenas (volta ao ateliê, conversas pela cidade e convites), não só no cineclube. Uniforme só no campeonato.
+
+> Acho que ficou legal o atual, pode seguir. Embora o que esta marcado como (alternativo) poderia usar alguma das ideias q vc tinha levantado antes
+
+**Fixado (substitui o anterior):** vestido estampado no concurso; folhagem com calça azul no cineclube; uniforme no campeonato; e a regata com short dá lugar ao estudo 1, camisa verde de andorinhas com short-saia coral, no ateliê, nas conversas pela cidade e nos convites. A escolha do estudo 1 foi da coordenação.
+
+> Isso, pode colocar a mini saia com a camiseta no lugar do shorts e regata. e pode deixar a calça azul com estampa tambem. Fica bom assim, pode seguir. voce decide quando ela usa cada roupa
+
+**Confirmado:** as quatro roupas acima. Quando cada uma aparece fica com a coordenação.
+
+## 31/12, ~9h20: vozes em português
+
+> Vozes esta parado? Sons novos tambem? Mas isso para portugues ou ingles? Para portugues eu ja nao havia aprovado e ja tinhamos algumas amostras? E inicialmente iamos colocar as falas em algumas cenas importantes e/ou de introdução de alguns personagens ou cenários?
+
+**Situação:** ele tem razão. A gravação em português está aprovada desde 29/12 ("Sim, pode gravar o jogo assim"). Ela parou em 30/12 porque a tarefa foi interrompida; ele nunca escreveu um pedido para parar. Respondido, com a pergunta se pode religar.
+
+> Por favor, vá documentando as coisas, changelog, aprendizados, docs, specs, etc. consulte as coisas e os htmls para nao se perder ou regredir e voltar o q ja foi decidido
+
+> Sim, a narração não tem voz por enquanto. as cenas propostas estão ok. pode pensar em alguma interação com voz para os demais personagens, não? Já não tínhamos definido vozes para todo mundo? Está documentado? Importante todo mundo falar ao menos algumas vezes (3 falas talvez? ~ isso no caso de cenas nao estarem totalmente voiced e para npcs secundarios como nos favores).
+
+**Fixado:** gravação em português **autorizada e religada**. As três cenas (doutoras, Bia e a ligação do incidente) inteiras; narração sem voz por enquanto; **todo personagem fala com voz pelo menos cerca de 3 vezes**, inclusive os secundários dos favores, mesmo onde a cena não é toda gravada. Isso muda a regra "cena inteira ou nada" do V01: ela vale para as cenas importantes; nas outras, falas escolhidas podem ter voz.
+
+> Mas os testes gastam cpu e pouca GPU, gpu está praticamente livre.
+
+> E sobre as vozes (precisa aguardar até ter certeza q os textos nao vao mais mudar?) Ou começar pelo o q tem menos probabilidade de mudar para evitar retrabalho
+
+**Como a coordenação leu.** Gravar já, em paralelo com os testes, começando pelas falas que nenhuma frente aberta muda. Medido em 31/12: 5.309 de 5.749 falas estão paradas; a entrevista da Bia inteira, também. As cenas das doutoras e do incidente têm poucas falas em mudança, gravadas por último.
+
+> Pode favorecer utilizacao do Astra 6.3 (quero usar mais o codex pois tem um reset supostamente agendado para ano novo).
+
+> Se o C: ficar cheio, pode mover para outro disco ou deletar o q ja foi integrado (voce decide)
+
+**Como a coordenação leu.** Frente nova vai para o Astra, com o Opus revisando; quem já está no meio de um trabalho termina. Às 10h15 de 31/12 o Codex tinha 69% da semana e o Claude, 60%. No mesmo horário abriram quatro frentes com o Astra: equipe da Saúde e Rafael, segunda leva da tradução, textos que faltavam revisar e pés, emendas e céu. O C: estava com 6,4 GB; saíram seis cópias de trabalho já integradas, e as novas ficam em `X:/dev-tmp/requirements-whisper/trabalho/`.
+
+> Mais 1 único pedido, como ficaram as distribuições de fala dos personagens principais de cada rota? Lembro q emily ficava com 25% da área da saúde, com as mudanças ficou com quanto? E os demais?
+
+**Medido em 31/12, 10h40,** falas da história principal, sem favores e tempo livre. Emily: 25% antes, 25% na `main` e 28% com as perguntas novas ainda por juntar. As trocas do J19 ainda não tinham entrado. **Correção pedida às frentes:** Emily em 24% ou menos, com falas passadas a César, Heitor, Lucas ou Daiana; no Corporativo, Ingrid de 26% para perto de 23%. Startup equilibrada: Tainá em 25%. Conferir de novo em cada junção.
+
+> Uai, nao pode passar o conteudo novo da saude para outros personagens? A Saude tem mais personagens q as outras Rotas e parece desproporcional ela falar 28% e o segundo 13%. Diferente dos outros casos q tem taina com 25% e logo Lorena com 19%. Ou Corporativo com Ingrid com 26% e Valeria com 21% em seguida. Nao apenas ela teria mais falas do q as outras representantes das demais rotas, como a distancia dela para os segundo colocados seria ainda bem maior.
+
+> Desde que faça sentido com a personalidade, especialidade de cada um e não pareceça forçado
+
+> Use o Astra 6.3 para debater sobre, me apresente a proposta
+
+**Como a coordenação leu.** O conteúdo novo da Saúde vai para outras pessoas, e o que conta é também a distância para o segundo. Sentido e naturalidade vêm antes do número. **Nenhuma troca entra antes de o dono ver a proposta** que sai do debate com o Astra. Vale também para a troca do Corporativo, pronta em `evo/3c-falas`.
+
+**Yasmin e Samuel.** Três vozes de cada em [vozes-criancas.html](vozes-criancas.html), aberta em 31/12 às 10h50. As 14 falas esperam a escolha.
+
+> Eu achei as vozes pessimas para crianças, deveriam soar mais infantil para poder diferenciar melhor dos outros personagens, principalmente do menino Samuel, está muito grave. E a entonação não tá legal assim como a escolha de diálogo, não parece algo q uma criança falaria. Está seguindo as diretrizes do humanizer? Voce criou o arquivo personagens para essas crianças? Elas tem algum background para ajudar na direção das vozes? Eu realment en entendi esse dialogo: "É pra fazer um jogo. Só que sem computador. [...]" Parece lixo gerado por IA, nada humano ou natural. ainda mais uma criança da periferia.
+
+**Como a coordenação leu.** As seis vozes estão reprovadas, e as falas das duas crianças também. Faltavam as fichas delas em `docs/personagens.md`. A voz do Samuel foi pedida grave e rouca, contra o texto aprovado ("locutor implicante, fala alto"). Ordem nova: ficha, direção de voz e falas reescritas, o dono lê e ouve, e só então entram no jogo. Os dois devem soar crianças sem dúvida, com voz aguda, e se diferenciar pelo jeito. As falas da cena do robô saíram da fila de gravação.
+
+> E na analise da saude, considere tambem os favores (em uma nova coluna da analise) para medir o quanto os demais personagens tem presença
+
+**Conta feita em 31/12.** Nenhum colega de trabalho, em nenhuma rota, fala nos favores. A tabela da proposta separa história principal, favores e outras cenas opcionais.
+
+> Acho q uma criança teria mais interjeições, risadas, frases levels, "huuuum", "aahn", "aah", etc, não? / Voce esqueceu de colocar as porcentagens tambem ao lado das falas dos personagens
+
+**Como a coordenação leu.** Vale para as falas e para as vozes da Yasmin e do Samuel: som, risada e bobagem de criança onde algo acontece. Toda tabela de falas leva a porcentagem ao lado do número.
+
+> Sobre /quem-fala-na-saude.html: Me parece que essa distribuição ficou boa. Por mim pode seguir, lembrando das diretrizes, se apoiando nas descricoes dos personagens, no historico, em falas humanas, revisando como se fossem personas, humanizer, non-AI like speech. Lembrando q algumas falas podem ser eventualmente voiced então faz sentido elas já estarem bem naturais por agora. Mas só para deixar claro, você não cortou a qtd de falas totais né? Apenas reorganizou com outros personagens. Não quero tornar o jogo forçadamente mais curto para antingir esse percentual de distribuição
+
+**Aprovada em 31/12.** Vale a versão recomendada de [quem fala na Saúde](quem-fala-na-saude.html), com as mensagens do Heitor no favor da Joice e a troca do Corporativo. **Nenhuma cena encurta para bater porcentagem:** cada frente mostra falas e palavras por cena, antes e depois. Toda fala passa por ficha, histórico, leitura em voz alta por persona e guia de texto humano antes de juntar.
+
+> Ok, em qual semana tem essa parte das crianças? Elas evoluem com o tempo? Seria interessante se elas mostrassem q estao aprendendo novos conteudos ao serem revisitadas. E outra coisa, posteriormente elas poderiam falar sobre os joguinhos de celular (e desafiar o jogador), ou perguntar como os jogos sao feitos e demonstrar algum interesse sobre o assunto tambem. Tanto o menino quanto a menina.
+
+**Pedido de 31/12, 11h30 (J17, revisitas).** Hoje a sala abre nas semanas 3 a 8, o largo a partir da semana seguinte e o mural, da outra. Depois disso só existe uma conversa sobre o Pingo no "Xô, Pombo!". Entra: as duas crianças aprendem algo novo a cada volta, desafiam quem joga nos jogos do celular e querem saber como um jogo é feito. A ideia de 30/12 deixa de ser "sem compromisso". O dono lê as falas antes de entrarem no jogo.
+
+> Mas no caso, eles em particular nao precisam ser contatos no telefone (pq criança n deveria ficar falando no app de conversa)
+
+**Regra fixa:** Yasmin e Samuel nunca viram contato, não mandam mensagem, não aparecem no Papo nem na tabela dos jogos. Desafio e conversa só pessoalmente, no largo ou no Pontes, com a Aline por perto.
+
+> Ok, monte um documento final com tudo q eu preciso aprovar antes de voce continuar ate o final
+
+**31/12.** Está em [para-aprovar-3.html](para-aprovar-3.html), com nove respostas: falas e vozes da Yasmin e do Samuel, revisitas, vozes dos adultos, vozes no navegador, publicação, aviso dos telefones (P14), decisões tomadas na ausência e duas pastas no C:. Aguardando a resposta. A voz desligada por padrão ficou fora da lista porque já está decidida (R4, G10 e T03).
+
+## Respostas ao para-aprovar-3.html, 31/12/2026
+
+> 1. As falas novas da Yasmin e do Samuel: Quero mudar
+> 2. As vozes das duas crianças: Yasmin B, Samuel sem voto
+> 3. As crianças aprendem quando você volta: Aprovo as voltas
+> 4. As vozes dos adultos em cena: Quero ajustar antes
+> 5. Quanta voz vai para o navegador: As três cenas inteiras
+> 6. Publicação: Pode publicar no itch.io assim que passar
+> 7. O aviso sobre os telefones, na Startup: Compare com a ANPD e siga
+> 8. O que decidi por você: Está tudo bem
+> 9. Duas pastas criadas por engano no disco C: Pode apagar
+>
+> Observações: Eu gostei da voz A e B da Yasmin. Achei a primeira em q vc apresenta as falas um pouco aguda de mais e a B um pouco melhor porem menos expressiva.
+>
+> A voz do samuca ficou meio abafada na demonstração, então eu gostei mais da voz C.
+>
+> Sobre os adultos, os timbres estão bon mas parece que o nível de expressão regrediu? A gente não já tinha feitos ajustes anteriormente? Algumas vozes, como a da Bia parecem robotizadas. Logo ela q tinha uma fala muito boa, algo do tipo "Égua! (...) ". O q aconteceu para dar essa diferença? Entenda q talvez no gerador de voz, o excesso de vírgula acabe prejudicando a fluidez. então o q vai para o gerador de voz talvez tenha q ser diferente da fala original q é exibida. Outra coisa são as tags de expressão, destacar bem as interrogações e exclamações. Em particular, exclamações e interrogações ajudam quem está jogando a entender a intenção. Veja as documentações, tags de expressões, interjeições, entonações, pausas reduzidas (ou ajustadas) para ficar mais fluido e prossiga.
+> De resto está ok.
+
+**Fixado.**
+- **Yasmin:** voz B (`yasmin-1-2`), com mais expressão. **Samuel:** voz C (`samuel-0-4`), sem som abafado.
+- **Falas das crianças:** o conteúdo está ok. Mudam a entonação e a pontuação. As voltas ao largo estão aprovadas.
+- **Vozes dos adultos:** timbres aprovados. A gravação parou até a expressão voltar ao nível das amostras aprovadas.
+- **O texto enviado ao gerador pode ser diferente do texto da tela.** Menos vírgulas, interjeição solta com `!` e pausas curtas.
+- **Na tela, `!` e `?` mostram a intenção de quem fala.** Não tirar para parecer sóbrio.
+- **Navegador:** as três cenas inteiras têm voz. **Aviso P14:** comparar com a ANPD e seguir.
+- **Publicação no itch.io autorizada** assim que a versão passar em todas as conferências.
+- As duas pastas no C: podem ser apagadas.
+
+### Gerador de voz e regra de ênfase (31/12, depois das respostas)
+
+- **"usar exclamacoes e interrogacoes extras para enfatizar na hora de gerar os audios. alem das tags de expressoes, etc. documente par amanter consistencia ao longo da geracao."** Virou regra em `docs/vozes/diretrizes-higgs.md` (regras 4 e 7 a 13).
+- **Maya1:** quer testar como gerador, "mas provavelmente vai ficar para uma versao 3 do jogo". Esta versão segue no Higgs. Prova curta em andamento, só para estudo.

@@ -222,6 +222,8 @@ testsuite inspecao:
         $ persistent.texto_maior = maior
         $ chosen_job = "startup"
         run Jump("st_01_chegada")
+        advance until screen "choice"
+        click "Prefiro conhecer as pessoas primeiro."
         advance until "Perto da janela"
         pause 0.5
         screenshot rw_insp.cap("st_01_equipe", maior)

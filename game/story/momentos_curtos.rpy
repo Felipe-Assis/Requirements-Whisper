@@ -20,6 +20,17 @@ init python:
         if mid not in store.momentos_vistos:
             store.momentos_vistos.append(mid)
 
+    def momento_mural_novo(copa):
+        """O mural do quadro depois que o cartaz falso saiu: o aviso do balcão e uma notícia que todo mundo pode ler."""
+        noticia = _("COPA DO ATERRO\nA segunda rodada mudou:\ndas 14h para as 16h") if copa else _("ACHADOS E PERDIDOS\n14 guarda-chuvas\nna secretaria")
+        recado = _("leva água!") if copa else _("o meu é o preto")
+        campus_mural(Composite((1000, 740),
+            (70, 40), letreiro_suporte("nota", 400, 340, "#fff8eb"),
+            (100, 85), letreiro_texto(_("Confirme pedidos de matrícula no balcão"), 340, 250, 54, "#1b3f8a"),
+            (490, 270), letreiro_suporte("nota", 480, 420, "#ffe9ab"),
+            (525, 320), letreiro_texto(noticia, 410, 230, 50, "#42382d"),
+            (525, 580), letreiro_texto(recado, 410, 60, 44, "#77706a", uma_linha=True)))
+
 label momentos_da_semana(semana):
     $ renpy.dynamic("momento_relogio")
     $ momento_relogio = show_clock
@@ -34,10 +45,16 @@ label momentos_da_semana(semana):
     elif semana == 3 and momento_falta("pudim"):
         call momento_o_pudim from _momento_o_pudim
     elif semana == 4 and momento_falta("formula"):
+        # O mar vira o mês mesmo quando a conversa de Rafa fica para o domingo seguinte.
         call mar_virada from _momento_mar_virada
-        call momento_a_formula from _momento_a_formula
-    elif semana == 5 and momento_falta("aviso"):
-        call momento_o_aviso from _momento_o_aviso
+        if recados_cabe(de="npc_roommate"):
+            call momento_a_formula from _momento_a_formula
+    elif semana == 5:
+        if momento_falta("aviso"):
+            call momento_o_aviso from _momento_o_aviso
+        # Com a semana 4 cheia de conversa, Rafa escreve no domingo seguinte.
+        if momento_falta("formula"):
+            call momento_a_formula from _momento_a_formula_s5
     elif semana == 6 and not cartaz_sopa_visto and joice_conhece():
         call cartaz_sopa from _cartaz_sopa
     $ show_clock = momento_relogio
@@ -77,17 +94,24 @@ label momento_tres_mangas:
     show joice portrait at retrato_remoto
     with dissolve
     joice "(mensagem) Oii. Pedi pra IA adaptar o molde de uma blusa minha de malha pra um tecido que não estica. Testei num lençol velho."
+    $ papo_guardar("joice", "chega:joice_blusa", foto="images/momentos/blusa_parada.webp")
     joice "(mensagem) Parada eu sou uma modelo. Me mexi, acabou 😅"
+    $ papo_guardar("joice", "joice_blusa:2", foto="images/momentos/blusa_braco.webp")
     window hide
     call screen momento_foto
     window auto
     menu (tipo="conversa"):
         "O que você responde a Joice?"
         "O que mudou de uma pra outra?":
+            $ papo_responder("joice", "joice_blusa:eu", _("O que mudou de uma pra outra?"))
             joice "(mensagem) A velha estica nas costas quando eu levanto o braço. O lençol não estica nada. Ó, foi aí que abriu o ponto."
+            $ papo_guardar("joice", "joice_blusa:3")
         "Solta aí atrás e experimenta de novo.":
+            $ papo_responder("joice", "joice_blusa:eu", _("Solta aí atrás e experimenta de novo."))
             joice "(mensagem) Soltei. Agora alcanço a fita! Tô com um buraco na blusa, mas alcancei a fita kkk"
+            $ papo_guardar("joice", "joice_blusa:3")
     joice "(mensagem) Vou dar mais espaço nas costas e provar de novo. Ainda bem que o algodão bonito tá dobrado."
+    $ papo_guardar("joice", "joice_blusa:4")
     hide joice
     with dissolve
     scene black
@@ -423,13 +447,19 @@ label momento_a_formula:
     show npc_roommate portrait at retrato_remoto
     with dissolve
     npc_roommate "(mensagem) a IA me deu uma fórmula pra planilha das contas e o total veio certinho"
+    $ papo_guardar("npc_roommate", "chega:rafa_formula")
     npc_roommate "(mensagem) só q a luz do mês passado ainda tava na planilha, e ela somou as duas. Te cobrei 30 a mais, já devolvi, blz?"
+    $ papo_guardar("npc_roommate", "rafa_formula:2")
     menu (tipo="conversa"):
         "O que você responde a [NOME_NPC_ROOMMATE]?"
         "Blz! Como vc descobriu?":
+            $ papo_responder("npc_roommate", "rafa_formula:eu", _("Blz! Como vc descobriu?"))
             npc_roommate "(mensagem) somei no papel pq achei caro. O papel ganhou 😂"
+            $ papo_guardar("npc_roommate", "rafa_formula:3")
         "Valeu por devolver! Confere o mês q vem tb":
+            $ papo_responder("npc_roommate", "rafa_formula:eu", _("Valeu por devolver! Confere o mês q vem tb"))
             npc_roommate "(mensagem) pode deixar, agora eu olho linha por linha. São só nove kkk"
+            $ papo_guardar("npc_roommate", "rafa_formula:3")
     hide npc_roommate
     scene black
     with dissolve
@@ -460,9 +490,30 @@ label momento_o_aviso:
         "Estudante" "Nossa, eu nem li o endereço! Vou passar na secretaria antes da aula."
         "{i}Mais tarde, a estudante passa de novo pela sala. O cartaz não está mais no mural.{/i}"
         "Estudante" "Mostrei o endereço pra atendente, e ela veio aqui na mesma hora e tirou."
+    scene bg campus_sala_quadro
+    $ momento_mural_novo(False)
+    with dissolve
     "{i}Quando você sai, há um aviso escrito à mão no lugar: \"Confirme pedidos de matrícula no balcão\".{/i}"
+    "{i}Ao lado prenderam outro papel: catorze guarda-chuvas esperam os donos na secretaria. Alguém escreveu embaixo: \"o meu é o preto\".{/i}"
     scene black
     with dissolve
+    return
+
+# A primeira ida à faculdade depois que a mudança de horário da copa foi publicada de verdade.
+label momento_mural_copa:
+    if not momento_falta("mural_copa") or copa_estado()["publica"] < 2:
+        return
+    $ momento_marcar("mural_copa")
+    $ cam25_corta()
+    scene expression ("bg campus_sala_quadro_noite" if time_period() == "noite" else "bg campus_sala_quadro")
+    $ momento_mural_novo(True)
+    with dissolve
+    if im_semana_atual == 6:
+        "{i}No mural, trocaram o papel dos guarda-chuvas pelo da Copa do Aterro: a segunda rodada mudou das duas para as quatro. É o horário que você ajudou a publicar. Alguém escreveu embaixo: \"leva água!\".{/i}"
+    else:
+        "{i}No mural, o papel da Copa do Aterro ficou no lugar dos guarda-chuvas. O sábado já passou, e ninguém teve coragem de tirar. Embaixo do horário que você ajudou a publicar está escrito: \"leva água!\".{/i}"
+    $ renpy.hide("campus_mural")
+    $ im_mostrar_local({"poi": "campus_sala"})
     return
 
 screen momento_aviso_papel():

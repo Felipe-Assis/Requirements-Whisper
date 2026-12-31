@@ -343,6 +343,8 @@ testsuite intermissoes:
         pause until screen "say" timeout 5
         assert eval IM_DIAG.telas[rw_telas:] == ["deslocamento", "transicao"]
         assert eval im_local == "bandejao" and (game_hour, game_minute) == (15, 30)
+        advance until screen "choice"
+        click "E funciona?"
         advance until screen "im_interior"
         assert eval (game_hour, game_minute) == (16, 0) and im_minutos == 150
         click id "im_interior_mapa"
@@ -359,6 +361,8 @@ testsuite intermissoes:
         pause until screen "cenario_endereco" timeout 5
         pause until eval not rw_chegada_andando() timeout 15
         keysym "K_RETURN"
+        advance until screen "choice"
+        click "Essa você ensaiou."
         advance until screen "im_interior"
         assert eval im_local == "mesa" and im_minutos == 90
         click id "im_interior_mapa"
@@ -393,6 +397,8 @@ testsuite intermissoes:
         click id "im_lista"
         assert eval renpy.get_screen("im_mapa").scope["lista"] and persistent.im_mapa_lista
         click "Conversar com Kauã"
+        advance until screen "choice"
+        click "Barulhenta"
         advance until screen "im_interior"
         assert eval im_feitas["corporativo"][1]["acoes"] == [["baia", "conversar", "co_dev"]]
         # A preferência sobrevive à volta do interior.
@@ -463,6 +469,8 @@ testsuite intermissoes:
         $ rede_convite = "depois"
         # Os momentos curtos têm suíte própria (temas_restantes).
         $ momentos_vistos = ["lista", "mangas", "numero", "louca", "pudim", "formula", "aviso"]
+        # As mensagens dos joguinhos também (jogos_conversas).
+        $ jogos_conversas = {"davi", "joice_frescobol"}
         run Call("im_ponto_parada", caso[1])
         pause until screen "agenda_virada"
         click id "agenda_virada_comecar"

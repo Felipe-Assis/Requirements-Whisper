@@ -142,8 +142,11 @@ label scene_2_escritorio:
             $ cena_olhar_fazer("saude_escritorio", "colar")
             "{i}Você aponta o post-it no chão para [NOME_DEVELOPER_REQUIREMENTS], que o devolve ao quadro: é o aviso da reunião de abertura, ainda hoje.{/i}"
 
+        call saude_telefone from _s2_saude_telefone
+
         "{i}Você sente um misto de ansiedade e empolgação ao olhar para aquela equipe diversa e acolhedora.{/i}"
         "{i}A tarde começa rápido enquanto você conhece os processos, explora o escritório e aprende sobre as primeiras tarefas do projeto ByeByeFumo, desde o levantamento de requisitos até o planejamento de sprints no Trello.{/i}" id scene_2_escritorio_44f0cf31
+        $ rw_app_apresentar("chegada_saude", "saude", 1)
         $ advance_minutes(30)
 
         stop music fadeout 2.0

@@ -53,7 +53,7 @@ LUGARES = {
     "co_solicitante campo_serio": ("rota_corporativo/co_16b_incidente.rpy",),
     "co_solicitante mesa_*": ("rota_corporativo/co_05_entrevista.rpy",),
     "co_supervisora mesa_*": ("intermissoes/corporativo/s02.rpy", "rota_corporativo/co_05_entrevista.rpy"),
-    "copa_renato a_sentado": ("favores/16_campeonato.rpy",),
+    "copa_renato a_sentado": ("favores/16_campeonato.rpy", "rota_startup/st_sabado.rpy"),
     "copa_tomas b_sentado": ("favores/16_campeonato.rpy",),
     "developer_ai cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
     "developer_ai mesa": (
@@ -63,7 +63,7 @@ LUGARES = {
     "developer_coding mesa": (
         "act1_descoberta/scene_3_reuniao_inicial.rpy", "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy",
         "act5_implementacao/scene_18_2_codificacao_final.rpy", "act5_implementacao/scene_18_codificacao_implementacao.rpy",
-        "act5_implementacao/scene_20_deploy_final.rpy"),
+        "act5_implementacao/scene_20_deploy_final.rpy", "act5_implementacao/evolucao_saude.rpy"),
     "developer_management mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy",),
     "developer_project mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy",),
     "developer_quality bandeja": ("act3_especificacao/scene_11_almoco_equipe.rpy",),
@@ -75,16 +75,18 @@ LUGARES = {
         "act2_levantamento/scene_5_preparacao_entrevista.rpy", "act2_levantamento/scene_7_avaliacao_requisitos.rpy",
         "act3_especificacao/scene_10_criacao_casos_uso.rpy", "act3_especificacao/scene_12_especificacao_requisitos.rpy",
         "act4_arquitetura/scene_16_reuniao_gerenciamento.rpy"),
-    "developer_requirements recepcao": ("act1_descoberta/scene_2_escritorio.rpy",),
+    "developer_requirements recepcao": ("act1_descoberta/scene_2_escritorio.rpy", "act1_descoberta/scene_2_telefone.rpy"),
     "developer_security mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy",),
     "developer_test cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
     "developer_test mesa": (
-        "act1_descoberta/scene_3_reuniao_inicial.rpy", "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy"),
+        "act1_descoberta/scene_3_reuniao_inicial.rpy", "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+        "act5_implementacao/scene_19_ficha_volta.rpy"),
     "doutora_1 mesa": (
         "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy",
         "intermissoes/saude/s04.rpy"),
     "doutora_2 mesa": (
-        "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy"),
+        "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_19_ficha_volta.rpy",
+        "act5_implementacao/scene_21_avaliacao_final.rpy"),
     "favor_guto banco": ("passeio guto_praca",),
     "favor_guto mesa": ("favores/05_jantar.rpy",),
     "favor_guto mesa_*": ("favores/18_conta_sopa.rpy",),
@@ -115,7 +117,7 @@ LUGARES = {
     "st_mobile sentado": (
         "rota_startup/st_07_social.rpy", "rota_startup/st_09_historias.rpy", "rota_startup/st_10_almoco.rpy",
         "rota_startup/st_13_arquitetura.rpy", "rota_startup/st_16_codificacao.rpy", "rota_startup/st_16b_duas_noites.rpy",
-        "rota_startup/st_18_lancamento.rpy"),
+        "rota_startup/st_18_lancamento.rpy", "rota_startup/st_plantao.rpy"),
     "st_qualidade sentada": (
         "rota_startup/st_06_classificacao.rpy", "rota_startup/st_07_social.rpy", "rota_startup/st_10_almoco.rpy",
         "rota_startup/st_11_inspecao.rpy", "rota_startup/st_15_gestao.rpy", "rota_startup/st_16_codificacao.rpy",

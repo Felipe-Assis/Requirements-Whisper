@@ -161,6 +161,9 @@ label co_14_comemoracao:
 
     $ corp_foco(0.40, 1.10, t=7.0, y=0.4, desfoque=0)
     "{i}Em casa, você deixa a mochila na cadeira e pensa na sala em silêncio depois do anúncio.{/i}"
+    $ conversa_entregar("grupo_corporativo", "co_s4_foto", "co_dev", __("deixei o celular em cima do armário com timer. olha a cara do Jorge kkk"), foto="images/cgs/c2.png")
+    $ conversa_entregar("grupo_corporativo", "co_s4_foto:2", "co_legado", __("Saí de olho aberto. Já é uma vitória."), audio="audio/voz/co_legado/papo_co_s4_foto_2.ogg")
+    $ recados_entregar()
     "{i}O SGC tem 16 anos de código, mas também tem 16 anos de gente. A greve de 2013, o servidor com nome de tia, o comentário de sexta à noite.{/i}"
     "{i}Um sistema legado guarda as decisões de quem o manteve. Quando essas pessoas saem sem contar o porquê, a regra fica e o motivo some.{/i}"
     $ cam25_sai()

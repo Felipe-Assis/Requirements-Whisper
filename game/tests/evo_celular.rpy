@@ -52,7 +52,7 @@ init python:
         store.rw_apps_lidos, store.cel_avisos_vistos = set(), set()
         chegada = {"startup": "chegada_startup", "saude": "chegada_saude", "corporativo": "chegada_corporativo"}[rota]
         for evento, s in ((chegada, 1), ("wiki_central", 2), ("combinar_copa", 3), ("pagina_joice", 3),
-                          ("convite_rafa", 3), ("conta_sopa", 4), ("portal_aluno", 4)):
+                          ("primeiro_jogo", 3), ("conta_sopa", 4), ("portal_aluno", 4)):
             if s <= semana:
                 rw_app_apresentar(evento, rota, s)
         store.rw_apps_lidos.update(store.rw_apps_recados)
@@ -140,10 +140,11 @@ init python:
         store.favores_aceitos = {favor_id: {"semana": 3, "rota": "startup", "hora": 17, "minuto": 40}}
         furos, vistos, cartoes = set(), set(), set()
 
-        def linha_do_cartao():
-            renpy.show_screen("favores_lista")
-            linha = renpy.get_widget("favores_lista", "favor_agora_" + favor_id)
-            renpy.hide_screen("favores_lista")
+        def linha_do_cartao(aberto):
+            store.rw_notebook_lugar["favor"] = favor_id if aberto else None
+            renpy.show_screen("notebook_favores", NOTEBOOK_CORES["startup"], 28)
+            linha = renpy.get_widget("notebook_favores", "favor_agora_" + favor_id)
+            renpy.hide_screen("notebook_favores")
             return linha.text[0] if linha else ""
 
         def abre(etapa, semana):
@@ -180,7 +181,10 @@ init python:
             if passo is not None and (passo["etapa"], registro["concluido"]) not in cartoes:
                 cartoes.add((passo["etapa"], registro["concluido"]))
                 convite = registro["concluido"] and passo["etapa"] == "continuidade"
-                linha = linha_do_cartao()
+                # O próximo passo está no cartão fechado; a visita extra, só no aberto.
+                if convite and linha_do_cartao(False):
+                    furos.add(("convite no cartão fechado", semana, passo["etapa"]))
+                linha = linha_do_cartao(convite)
                 if __(favor_etapa_info(passo)["titulo"]) not in linha:
                     furos.add(("cartão sem o passo", semana, passo["etapa"]))
                 elif linha.startswith("Agora: ") == convite:
@@ -758,6 +762,10 @@ testsuite evo_celular:
         pause until screen "notebook_registros"
         click id "notebook_aba_favores"
         pause 0.3
+        # O convite não é pendência: só aparece com o cartão aberto.
+        assert eval (renpy.get_widget("notebook_registros", "favor_agora_varal_chuva") is not None) == (len(etapas) == 1)
+        click id "notebook_favor_varal_chuva"
+        pause 0.3
         screenshot rw_insp.cap("favor_concluido_" + etapas[-1], maior)
         # Falta o retorno: é a próxima coisa a fazer. Só sobrou a visita extra: é um convite.
         assert eval rw_cel_texto("notebook_registros", "favor_agora_varal_chuva").startswith("Agora: " if len(etapas) == 1 else "Se der vontade: ")
@@ -804,7 +812,7 @@ testsuite evo_celular:
         parameter caso = [("startup", 3, "grupo_startup"), ("saude", 5, "doutora_2")]
         $ rw_celular_preparar(caso[0], caso[1])
         $ rw_cel_pessoas(caso[0])
-        $ momentos_vistos = ["pudim", "aviso"]
+        $ momentos_vistos = ["pudim", "aviso", "formula"]
         # Pela virada de verdade: a agenda da semana seguinte é aberta antes da tela do fim da semana.
         run Call("im_ponto_parada", caso[1])
         advance until screen "agenda_virada"

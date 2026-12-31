@@ -31,11 +31,13 @@ label rota_startup:
     call st_12_casa_sem3 from _st_12_casa_sem3
     call im_ponto_parada(3) from _pp_startup_s3
     $ agenda_entrar_semana(4)
+    $ rw_app_apresentar("portal_aluno", cel_rota(), cel_semana())
     call st_13_arquitetura from _st_13_arquitetura
     call agenda_noite(4, "terca", mesmo_dia=False) from _agenda_startup_s4_terca
     call agenda_noite(4, "quinta", mesmo_dia=False) from _agenda_startup_s4_quinta
     call im_intermissao(4) from _im_startup_s4
     call st_14_comemoracao from _st_14_comemoracao
+    call st_sabado_semana4 from _st_sabado_semana4
     call im_ponto_parada(4) from _pp_startup_s4
     $ agenda_entrar_semana(5)
     call st_15_gestao from _st_15_gestao

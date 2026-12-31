@@ -78,8 +78,23 @@ label evolucao_joseph_risoto:
         call mensagem_recebida_entrada("joice") from _s20_joice_risoto
         show joice portrait at retrato_remoto
         joice "(mensagem) Soube que o sistema foi ao ar. Soube também que tem risoto. Uma dessas notícias me interessa mais."
+        $ papo_guardar("joice", "chega:sa_s8_risoto")
         joice "(mensagem) Pergunta ao seu colega se a receita dele diz que o caldo é quente. A da [NOME_SAUDE_NPC_RECEPCAO] agora diz."
+        $ papo_guardar("joice", "sa_s8_risoto:2")
         joice "(mensagem) Guarda um pote. E parabéns, de verdade. Você passou oito semanas falando desse povo como quem fala de gente da família."
+        $ papo_guardar("joice", "sa_s8_risoto:3")
+        menu (tipo="conversa"):
+            "O que você responde a [NOME_JOICE]?"
+            "Vou guardar. O pote é seu":
+                $ papo_responder("joice", "sa_s8_risoto:eu", _("Vou guardar. O pote é seu"))
+                joice "(mensagem) Oba! Devolvo lavado, prometo 😅"
+                $ papo_guardar("joice", "sa_s8_risoto:4")
+            "Falei tanto assim deles?":
+                $ papo_responder("joice", "sa_s8_risoto:eu", _("Falei tanto assim deles?"))
+                joice "(mensagem) Falou! E eu gostei de ouvir"
+                $ papo_guardar("joice", "sa_s8_risoto:4")
+            "Responder depois":
+                "{i}Você guarda o celular. O risoto não espera.{/i}"
         hide joice
     show developer_coding retorno_thinking at sa_lugar(center_zoom)
     $ cam25_foco(0.55, 0.36, 1.18, t=2.4)

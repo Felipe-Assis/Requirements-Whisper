@@ -62,6 +62,9 @@ testsuite emotes_curadoria_20261115:
         $ renpy.show("bg torre_reuniao_dia")
         $ set_time(15, 0)
         run Jump("im_corporativo_s2_conversar_co_legado")
+        advance until screen "choice" timeout 30
+        pause 0.5
+        click id "choice_opcao_0"
         advance until "como vocês fizeram com a rotina das 72 h." timeout 30
         assert eval [(i["pessoa"], i["tipo"]) for i in vn_emote_ativos()] == [("co_legado", "coracao")]
         assert eval rw_emote_caixas_validas(rw_emote_caixas())

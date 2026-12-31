@@ -123,6 +123,8 @@ init python:
             setattr(store, "contato_" + cid, True)
             contacts.add(cid)
         store.convivencia_memoria = dict(vistos or {})
+        # Rafa já contou as novidades da louça; sem isso ele fica na cozinha.
+        store.jogos_conversas = {"louca_nunca", "rafa", "louca_escorredor"}
         im_iniciar(semana)
         store.im_minutos, store.energia_semana = 240, 8
 
@@ -603,9 +605,9 @@ testsuite evo_gente:
         assert eval encontro_marcado["hora"] == "sabado_noite" and not gente_jogo_agora(6)
         assert eval all(gente_lembra_do_jogo(c) for c in caso[3] + ("copa_tomas",)) and gente_lembra_do_jogo("favor_sergio") == (caso[0] == "f")
 
-    # A hora sai da tabela publicada. A ordem trocada é o formato da 2E; a outra é a que copa_jogos publica hoje.
+    # A hora sai da tabela que a mesa publicou, na ordem de Tomás ou com os dois jogos trocados.
     testcase hora_do_jogo:
-        parameter caso = [(None, 960), ("main", 960), ("trocada", 990)]
+        parameter caso = [(None, 960), ((960, 990), 960), ((990, 960), 990)]
         python:
             evo_gente_base(6)
             evo_gente_favor("copa_aterro", 6, ("combinar", "conferir"))
@@ -613,13 +615,14 @@ testsuite evo_gente:
             assert gente_jogo_inicio() == (960, False)
             if caso[0]:
                 site = copa_estado()
-                jogos = copa_jogos(2)
-                if caso[0] == "trocada":
-                    jogos = [dict(j, inicio={960: 990, 990: 960}[j["inicio"]]) if j["rodada"] == 2 else j for j in jogos]
-                site["historico"] = [{"versao": 1, "jogos": copa_jogos(1)}, {"versao": 2, "jogos": jogos}]
+                site.update(publica=1, formato="antes_depois", historico=[{"versao": 1, "estado": "publica", "jogos": copa_jogos(1)}])
                 copa_gravar(site)
-            # O rascunho da mesa não vale.
-            copa_alterar("segundo_horario", 900)
+                assert copa_preparar_revisao()
+                for i, minuto in enumerate(caso[0]):
+                    copa_regua_poe(2, i, minuto)
+                # O rascunho da mesa não vale.
+                assert gente_jogo_inicio() == (960, False)
+                assert copa_confirmar_recebimento("D", "Renato") and copa_publicar(2, "jogador"), copa_impedimentos(2)
             assert gente_jogo_inicio() == (caso[1], caso[0] is not None)
         run Call("evo_gente_chamar", "gente_campeonato", 6)
         pause until "Sábado, quatro"
@@ -738,6 +741,26 @@ testsuite evo_gente:
         run Function(evo_gente_responder, (), _update_screens=False) until screen "im_mapa"
         assert eval all(gente_visto("jogo_" + c) for c in (caso[0],) + caso[1]) and convivencia_memoria == renpy._evo_memoria
         assert eval not [e for e in convivencia_agenda().values() if e.get("retomada") and caso[0] in (e["cid"],) + e.get("junto", ()) and not convivencia_visitas.get(e["id"])]
+
+    # A cozinha volta toda semana com assunto novo; o que conta uma história acontece uma vez.
+    testcase cozinha_e_gente:
+        python:
+            evo_gente_base(6, ["favor_sergio"], {"sergio_placar": 5})
+            evo_gente_favor("copa_aterro", 6, ("combinar", "conferir"))
+            gente_copa_mudar(pedido="joga")
+            assert gente_placar() and not convivencia_reabre("sergio_placar") and "sergio_placar" not in convivencia_agenda()
+            evo_gente_base(8, ["npc_roommate"], {i: 5 for i, e in CONVIVENCIA_ENCONTROS.items() if e["cid"] == "npc_roommate"})
+            store.convivencia_memoria = dict(convivencia_memoria, rafa_cozinha=7)
+            store.jogos_conversas = {"louca_nunca", "rafa"}
+            assert convivencia_reabre("rafa_cozinha") and not convivencia_agenda()["rafa_cozinha"].get("retomada")
+            jogos_conversas.add("louca_escorredor")
+            assert "rafa_cozinha" not in convivencia_agenda()
+            gente_copa_mudar(convidados=("npc_roommate",), feito=True)
+            assert convivencia_agenda()["rafa_cozinha"]["retomada"]
+        run Call("evo_gente_encontro", "rafa_cozinha")
+        pause until "está na cozinha outra vez"
+        run Function(evo_gente_responder, (), _update_screens=False) until "Fim do encontro."
+        assert eval gente_visto("jogo_npc_roommate") and convivencia_memoria["rafa_cozinha"] == 7
 
     # ---------------- no caminho ----------------
 

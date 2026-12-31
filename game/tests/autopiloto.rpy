@@ -753,6 +753,20 @@ init 999 python in autopiloto:
             return True
         return ("conferir", list(store.amb_vagas(scope["aid"])))
 
+    TELAS_SAUDE = ("sa_apontar", "sa_balcao_digitar", "saude_ficha_acoes", "saude_ficha_lista", "sa_bastao_bilhete")
+
+    def _saude(nome):
+        """O mesmo retorno dos botões de cada tela, escolhido como nos menus."""
+        scope = renpy.get_screen(nome).scope
+        if nome == "sa_apontar":
+            return _ordenar(list(scope["pontos"]))
+        if nome == "saude_ficha_acoes":
+            return _ordenar([codigo for codigo, texto in scope["acoes"]])
+        if nome == "sa_bastao_bilhete":
+            primeiro = _ordenar(list(store.SA_BASTAO_ORDEM))
+            return [primeiro, _ordenar([a for a in store.SA_BASTAO_ORDEM if a != primeiro])]
+        return True
+
     def _tela(nome):
         ap.telas[nome] = ap.telas.get(nome, 0) + 1
 
@@ -763,6 +777,45 @@ init 999 python in autopiloto:
         codigo = _ordenar([o[0] for o in store.ta_caso()["decisao"][1] if o[0] is not None])
         store.ta_decidir(codigo)
         return codigo
+
+    TELAS_STARTUP = ("st_sabado_escolher", "st_sabado_papo", "st_bia_celular", "st_bia_comparar", "st_bia_completar",
+                     "st_casa_celular", "st_casa_marcar", "st_plantao_alcance", "st_plantao_repetir", "st_plantao_bia",
+                     "st_tunel_cafe", "st_letra_monta", "st_letra_bia", "st_bastao_escolha")
+
+    def _startup(nome):
+        """O mesmo que a pessoa faria em cada tela: toca, escolhe e sai pelo botão."""
+        if nome == "st_sabado_escolher":
+            return _ordenar(["danilo", "guto", "casa"])
+        if nome == "st_bia_comparar":
+            store.st_bia_marcar(_ordenar([0, store.ST_BIA_NENHUMA, store.ST_BIA_NAO_SEI]))
+            return _ordenar(["completar", "responder"])
+        if nome == "st_bia_completar":
+            store.st_bia_editor = "O total do mês muda junto com o gasto."
+            return "guardar"
+        if nome == "st_casa_celular":
+            if renpy.get_screen(nome).scope.get("volta"):
+                return "saiu"
+            for acao, alvo in [("conta", "ME-01")] + [("tecla", int(d)) for d in "6200"] + [("lancar", None), ("abrir", "ME-01"), ("cancelar", None)]:
+                store.app_usar(store.st_casa_vista(), store.st_casa_operar, acao, alvo)
+            return "marcar" if store.st_ensaio_casa["sumiu"] else "saiu"
+        if nome == "st_casa_marcar":
+            store.st_casa_esperar(_ordenar(list(store.ST_CASA_ESPERADO)))
+            return "guardou"
+        if nome == "st_plantao_repetir":
+            for acao, alvo in (("abrir", "AL-18"), ("cancelar", None)):
+                store.app_usar(store.st_plantao_vista(), store.st_plantao_operar, acao, alvo)
+        elif nome == "st_tunel_cafe" and store.st_tunel["etapa"] == "salvar":
+            store.st_tunel_passo("preso", _ordenar(["tentou", "esperou"]))
+        elif nome == "st_letra_monta":
+            for parte in store.ST_LETRA_PEDACOS:
+                store.st_letra_por(parte, _ordenar([1, 0]))
+            return "mandou"
+        elif nome == "st_letra_bia":
+            return "ficou"
+        elif nome == "st_bastao_escolha":
+            for aviso in list(store.ST_BASTAO)[:2]:
+                store.st_bastao_marcar(aviso)
+        return True
 
     def _tick():
         if not ap.ativo or ap.fim or ap.pausado:
@@ -858,6 +911,10 @@ init 999 python in autopiloto:
         elif renpy.get_screen("sa_evo_notebook"):
             # Só leitura: o mesmo Return(True) de "Seguir a conversa".
             _tela("sa_evo_notebook")
+        elif any(renpy.get_screen(t) for t in TELAS_SAUDE):
+            nome = next(t for t in TELAS_SAUDE if renpy.get_screen(t))
+            _tela(nome)
+            valor = _saude(nome)
         elif renpy.get_screen("st_gastos_tela"):
             _tela("st_gastos_tela")
         elif renpy.get_screen("teste_animado_tela"):
@@ -871,6 +928,16 @@ init 999 python in autopiloto:
         elif renpy.get_screen("co_bastao_bilhete"):
             _tela("co_bastao_bilhete")
             valor = list(store.CO_BASTAO_ORDEM[-2:] if ap.modo == "ultima" else store.CO_BASTAO_ORDEM[:2])
+        elif renpy.get_screen("st_rascunho"):
+            # "ultima" devolve sem mexer; os outros apagam um almoço, como quem segue a Tainá.
+            _tela("st_rascunho")
+            if ap.modo != "ultima":
+                for acao, alvo in (("abrir", "AL-18"), ("cancelar", None)):
+                    store.app_usar(store.st_rascunho_vista(), store.st_rascunho_operar, acao, alvo)
+        elif any(renpy.get_screen(t) for t in TELAS_STARTUP):
+            nome = next(t for t in TELAS_STARTUP if renpy.get_screen(t))
+            _tela(nome)
+            valor = _startup(nome)
         elif renpy.get_screen("st_interface_tela"):
             _tela("st_interface_tela")
         elif renpy.get_screen("st_produto_previa"):
@@ -906,6 +973,10 @@ init 999 python in autopiloto:
                 valor = "fim"
         elif renpy.get_screen("ia_antes_de_escolher"):
             _tela("ia_antes_de_escolher")
+        elif renpy.get_screen("joguinhos"):
+            # A partida de Joice e a da pausa: o piloto abre e sai sem jogar.
+            _tela("joguinhos")
+            valor = False
         elif renpy.get_screen("momento_foto"):
             _tela("momento_foto")
         elif renpy.get_screen("momento_contatos"):

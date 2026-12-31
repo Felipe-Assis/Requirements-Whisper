@@ -173,7 +173,7 @@
   ],
   "horario": {
     "calendario": {"meses": ["janeiro", "fevereiro"], "cidade": "Rio de Janeiro", "fonte": "98888ca3:docs/evolucao-2026-12-28/achados/implementacao/consistencia.md:40", "indicios": ["game/story/intermissoes/corporativo/s05.rpy:181", "game/story/intermissoes/corporativo/s08.rpy:147", "game/story/rota_startup/st_18_lancamento.rpy:117", "game/data/tempo.rpy:9"]},
-    "ceu": {"inicio_tarde_dourada": "17:30", "inicio_anoitecer": "18:45", "fim_anoitecer": "19:05", "fonte": "98888ca3:docs/evolucao-2026-12-28/achados/implementacao/consistencia.md:44-47"},
+    "ceu": {"inicio_tarde_dourada": "17:30", "inicio_anoitecer": "18:45", "fim_anoitecer": "19:00", "fonte": "98888ca3:docs/evolucao-2026-12-28/achados/implementacao/consistencia.md:44-47"},
     "dia": [
       6,
       18

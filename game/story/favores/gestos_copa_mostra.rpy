@@ -15,23 +15,28 @@ init python:
     COPA_CELULAR_TINTA = "#1d2a30"
     COPA_CELULAR_LIDO = "#c7852a"
 
-    # (linhas da mensagem, índice da linha em que aparece o horário novo)
+    # (linhas da mensagem, índice da linha em que aparece o horário novo). {a} e {b} seguem a ordem da mesa.
     COPA_AVISO_VERSOES = {
         "comparacao_curta": ([
-            _("Rodada 2 · v1: 14h / 14h30 → v2: 16h / 16h30"),
+            _("Rodada 2 · v1: 14h / 14h30 → v2: {a} / {b}"),
             _("Motivo: manutenção. Campo confirmado por Tomás."),
             _("Responda que viu. Ciência não é presença."),
         ], 0),
         "contexto_resumo": ([
             _("A manutenção mudou a reserva."),
             _("Tomás confirmou outra janela; Renato está conferindo a ciência dos times."),
-            _("Resumo · Rodada 2 · v1: 14h / 14h30 → v2: 16h / 16h30"),
+            _("Resumo · Rodada 2 · v1: 14h / 14h30 → v2: {a} / {b}"),
         ], 2),
     }
     COPA_AVISO_LEITURA = {
         "comparacao_curta": _("Renato diz o horário novo já na primeira linha."),
         "contexto_resumo": _("Renato lê o motivo inteiro antes de chegar ao horário novo, na última linha."),
     }
+
+    def copa_aviso_linhas(formato):
+        """As linhas do aviso com os dois horários da segunda rodada, na ordem que vai ser publicada."""
+        a, b = [copa_hora(h) for h in copa_segunda_rodada()]
+        return [__(linha).format(a=a, b=b) for linha in COPA_AVISO_VERSOES[formato][0]]
 
     MOSTRA_MESA = "#3b4a46"
     # Cada começo já tem consequência escrita; os outros dois cartões seguem esta ordem.
@@ -55,7 +60,7 @@ transform mostra_cartao_chega(k):
 # ---------------------------------------------------------------- Copa
 
 screen copa_celular(formato, ler, t, escolhido=False):
-    $ linhas, alvo = COPA_AVISO_VERSOES[formato]
+    $ linhas, alvo = copa_aviso_linhas(formato), COPA_AVISO_VERSOES[formato][1]
     frame:
         background Solid(COPA_CELULAR_MOLDURA)
         padding (10, 10)

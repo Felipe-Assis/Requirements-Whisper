@@ -283,8 +283,28 @@ testsuite transferencia_reserva:
         $ st_reserva_guardar()
         run Jump("st_18_lancamento")
         advance until screen "choice" timeout 30
-        click id "choice_opcao_0"
+        click id "choice_opcao_2"
         pause until not screen "choice" timeout 30
+        # O plantão, a frase de ajuda e o ponto de ônibus ficam antes da quinta.
+        advance until screen "choice"
+        click "Me conta passo a passo. Vou repetir aqui."
+        advance until screen "st_plantao_repetir"
+        click id "app_excluir_AL-18"
+        click id "app_cancelar"
+        click id "st_plantao_decidir"
+        advance until screen "choice"
+        click "Corrigir hoje e repetir os mesmos testes."
+        advance until screen "st_letra_monta"
+        click id "st_letra_mandar"
+        advance until screen "st_plantao_bia"
+        click id "st_plantao_devolver"
+        advance until screen "st_letra_bia"
+        click id "st_letra_ficar"
+        advance until screen "st_tunel_cafe"
+        click id "st_tunel_salvar"
+        click id "st_tunel_esperar"
+        advance until screen "st_tunel_cafe"
+        click id "st_tunel_mostrar"
         advance until screen "choice" timeout 30
         click id "choice_opcao_0"
         pause until not screen "choice" timeout 30

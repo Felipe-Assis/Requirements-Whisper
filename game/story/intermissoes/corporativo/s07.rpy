@@ -35,15 +35,21 @@ label im_corporativo_s7_conversar_co_dev:
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     with dissolve
     $ corp_foco(0.52, 1.16)
-    "{i}[NOME_CO_DEV] tem dois gráficos abertos e o fone no pescoço. Numa das telas, uma curva sobe e fica reta.{/i}"
+    "{i}[NOME_CO_DEV] tem dois gráficos abertos e o fone no pescoço.{/i}"
     co_dev "O teste de carga rodou de madrugada, com mil e quinhentos usuários, igual ao pico das nove."
     co_dev "Deu 2,4 segundos no percentil 95. Passou com folga."
     $ corp_foco(0.30, 1.16, t=3.2, desfoque=0)
-    "{i}Ele não parece aliviado. Rola a tela até o script da carga do histórico e fica olhando.{/i}"
+    "{i}Ele rola a tela até o script da carga do histórico e fica olhando.{/i}"
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
     co_dev "Já esse aqui é meu. São duzentas mil descrições, e se der ruim no sábado, é o meu nome que tá no histórico do arquivo."
     $ corp_foco("co_dev", 1.20, t=2.0)
-    co_dev "Passou no teste, e mesmo assim eu sonhei com acento quebrado!"
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_dev "Passou no teste, e mesmo assim eu sonhei com acento quebrado!" id im_corporativo_s7_conversar_co_dev_ceed6f62
+        "Que acento?":
+            co_dev "Um til. Enorme. Correndo atrás de mim."
+        "E no sonho dava para voltar?":
+            co_dev "Dava, só que o script de volta também tinha acento."
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     if co_senha_relato == "historia":
         co_dev "Pelo menos a senha de 2012 já virou história. E o [NOME_CO_LEGADO] contando foi melhor que qualquer log."
@@ -74,9 +80,14 @@ label im_corporativo_s7_conversar_co_supervisora:
     show co_supervisora thinking at corp_pos(840, 0.60)
     $ corp_foco("co_supervisora", 1.20, t=2.4, desfoque=4.0)
     co_supervisora "São doze atendentes que entram às seis, e às seis eu tô presa no trânsito da Presidente Vargas."
-    co_supervisora "Se eles pegarem o Compasso sem nunca ter visto, vai ser uma confusão. E quem vai levar a culpa é a ferramenta."
-    co_supervisora "Amanhã eu vou tentar uma sessão por vídeo, às seis e meia. Isso se a VPN deixar."
-    co_supervisora "E pode anotar aí: se a noite ficar sem treino, eu vou falar disso na reunião de segunda."
+    co_supervisora "Se eles pegarem o Compasso sem nunca ter visto, vai ser uma confusão."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_supervisora "Amanhã eu vou tentar uma sessão por vídeo, às seis e meia. Isso se a VPN deixar." id im_corporativo_s7_conversar_co_supervisora_8bf7c264
+        "E se a VPN cair?":
+            co_supervisora "Aí a noite fica sem treino, e eu falo disso na reunião de segunda. Pode anotar."
+        "Quer ajuda para montar a sessão?":
+            co_supervisora "Montada ela tá. Eu preciso é da VPN. Se a noite ficar sem treino, eu falo disso na segunda."
     if energia_cansaco():
         co_supervisora "E você, vai pra casa cedo hoje. Gente com sono erra tecla, na central e na TI."
     hide co_supervisora
@@ -95,10 +106,12 @@ label im_corporativo_s7_observar_central:
     "{i}Ela escolhe o modelo de Reset de senha, troca duas palavras e resolve. Depois o de VPN. Depois o de notebook.{/i}"
     "Neusa" "Esses três tão lindos! Dá vinte segundos cada, no máximo."
     "{i}Ela abre a fila real em outra aba e conta os chamados de hoje com a ponta da caneta.{/i}"
-    "Neusa" "Senha, VPN, notebook... E a impressora? É metade da minha fila de sexta!"
-    "{i}Você olha a lista de modelos do Compasso. Não tem impressora.{/i}"
-    "Neusa" "Sexta de tarde todo mundo quer imprimir relatório. Aí a do quarto andar trava e a do sexto come papel."
-    "Neusa" "Eu escrevo 'impressora reiniciada' umas vinte vezes. Com o modelo, era um clique e duas palavras."
+    menu (tipo="conversa"):
+        "Neusa" "Senha, VPN, notebook... E a impressora? É metade da minha fila de sexta!" id im_corporativo_s7_observar_central_0f2782fb
+        "Não tem mesmo. O que você escreve hoje?":
+            "Neusa" "Sexta à tarde eu escrevo 'impressora reiniciada' umas vinte vezes. Com o modelo, era um clique e duas palavras."
+        "Não tem mesmo. Por que tanta na sexta?":
+            "Neusa" "Sexta de tarde todo mundo quer imprimir relatório. Aí a do quarto andar trava e a do sexto come papel."
     "{i}Você anota no caderno, sem nome: \"Modelo de descrição para impressora. Pedido da central. Pico na sexta à tarde.\"{/i}"
     "Neusa" "E tem acesso a sistema de campo. Esse o pessoal do [NOME_CO_SOLICITANTE] pede toda segunda de manhã."
     "{i}Mais uma linha no caderno. Ela espia e aprova com a cabeça.{/i}"
@@ -111,7 +124,7 @@ label im_corporativo_s7_observar_central:
     hide co_supervisora
     with dissolve
     $ cam25_sai()
-    "{i}A pausa acaba. Neusa fecha a homologação, ajusta o headset e atende a próxima ligação antes do segundo toque.{/i}"
+    "{i}A pausa acaba. Neusa fecha a homologação e atende a próxima ligação.{/i}"
     $ im_mostrar_local({"poi": im_local})
     with corte_de_plano
     return
@@ -122,22 +135,26 @@ label im_corporativo_s7_conversar_co_mentora:
     show co_mentora neutral at corp_pos(1120, 0.55)
     with dissolve
     $ corp_foco(0.57, 1.14)
-    "{i}[NOME_CO_MENTORA] está no balcão do café com um pão de queijo e o tablet fechado. É a primeira vez na semana que ela não está digitando.{/i}"
+    "{i}[NOME_CO_MENTORA] está no balcão do café com um pão de queijo e o tablet fechado.{/i}"
     co_mentora "O CAB aprovou! Senta aqui, que hoje eu me dou dez minutos de comemoração."
     $ cam25_sai(1.6)
     co_mentora "Já te contei da minha primeira janela? Foi em 2011, para trocar a versão do banco do SGC."
     co_mentora "A gente começou à meia-noite, e às três deu erro. Só que ninguém tinha combinado a hora de parar."
-    co_mentora "Então ninguém parou, todo mundo foi tentando. Às sete da manhã a central chegou, e a gente ainda estava lá!"
     show co_mentora thinking at corp_pos(1120, 0.55)
-    co_mentora "Plano de volta não tinha. Tinha café e fé. Não recomendo."
+    menu (tipo="conversa"):
+        co_mentora "Então ninguém parou, todo mundo foi tentando. Às sete da manhã a central chegou, e a gente ainda estava lá!" id im_corporativo_s7_conversar_co_mentora_0719f4f6
+        "E o plano de volta?":
+            co_mentora "Plano de volta não tinha. Tinha café e fé. Não recomendo."
+        "Quem mandou continuar?":
+            co_mentora "Ninguém. Nem plano de volta a gente tinha. Cada um achou que era o outro que mandava."
     co_mentora "No fim deu certo, mas ninguém lembra direito como. Isso me incomoda até hoje."
     $ corp_foco("co_mentora", 1.20, t=1.8)
-    co_mentora "Por isso eu sou chata com roteiro, e a [NOME_CO_QUALIDADE] é chata com registro. Pelo menos a equipe dorme."
+    co_mentora "Por isso eu sou chata com roteiro, e a [NOME_CO_QUALIDADE] é chata com registro."
     show co_mentora neutral at corp_pos(1120, 0.55)
     if energia_cansaco():
         co_mentora "E você está com cara de quem não dormiu a semana inteira. Hoje vai cedo para casa, porque na sexta da janela eu quero você aqui com o sono em dia."
     else:
-        co_mentora "Na sexta da janela, chega com o sono em dia, por favor. De madrugada, cabeça cansada erra."
+        co_mentora "Na sexta da janela, chega com o sono em dia, por favor."
     hide co_mentora
     with dissolve
     $ cam25_sai()
@@ -145,7 +162,7 @@ label im_corporativo_s7_conversar_co_mentora:
 
 label im_corporativo_s7_descansar_cafe:
     "{i}Quinta à tarde, o café do térreo está quase vazio. Você pega um coado e senta na banqueta perto da porta giratória.{/i}"
-    "{i}Lá fora, o Centro passa apressado. Aqui dentro, ninguém fala de RFC.{/i}"
+    "{i}Lá fora, o Centro passa apressado.{/i}"
     if energia_cansaco():
         "{i}Você fecha os olhos por um instante e quase escorrega da banqueta. O atendente deixa um copo d'água ao lado da xícara, sem perguntar nada.{/i}"
     else:
@@ -161,28 +178,34 @@ label im_corporativo_s7_conversar_co_solicitante:
     if co_negociacao_opcao == "investigar_agora":
         "{i}[NOME_CO_SOLICITANTE] está no refeitório com a botina ainda suja de barro e um café de máquina. Veio para a conversa do piloto da equipe dele.{/i}"
         co_solicitante "Fala! Acabei de sair da reunião do piloto. Meus técnicos vão ser os primeiros a usar o Compasso no sábado!"
-        co_solicitante "Já avisei o pessoal: achou problema, abre chamado, nada de me ligar. Eu quero ver o sistema funcionando."
+        co_solicitante "Já avisei o pessoal: achou problema, abre chamado, nada de me ligar."
     else:
         "{i}[NOME_CO_SOLICITANTE] está no refeitório de camisa social e botina, uma combinação que só ele usa. Veio a uma reunião na diretoria.{/i}"
         co_solicitante "Fala! Tava numa reunião na diretoria. Me chamaram pra contar o caso do Wellington de novo."
-        co_solicitante "Agora todo diretor sabe o nome dele. O Wellington vai ficar famoso!"
+        co_solicitante "Agora todo diretor sabe o nome dele."
     co_solicitante "E o notebook do Wellington ainda falha de vez em quando. Ontem perdeu a VPN duas vezes."
     co_solicitante "O chamado tá lá, Resolvido, com a solução escrita. Só que o notebook não leu a solução!"
     show co_solicitante thinking at corp_pos(760, 0.58)
     co_solicitante "Aquele notebook tem personalidade. Se der problema de novo, eu vou querer reabrir."
     $ corp_foco(0.70, 1.12, t=3.2, desfoque=0)
-    co_solicitante "Com o Compasso dá, né? Eu escrevo o motivo e reabro, sem ligar pra ninguém."
-    "{i}Você confirma: dá para reabrir com o motivo escrito, e a solução anterior fica guardada no histórico.{/i}"
     show co_solicitante neutral at corp_pos(760, 0.58)
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_solicitante "Com o Compasso dá, né? Eu escrevo o motivo e reabro, sem ligar pra ninguém." id im_corporativo_s7_conversar_co_solicitante_43f64be2
+        "Dá. E a solução anterior fica no histórico.":
+            co_solicitante "Fica? Vou caprichar no motivo, então."
+        "Dá. Mas pode ligar, se quiser conversar.":
+            co_solicitante "Ih, não fala isso que eu ligo!"
     $ corp_foco("co_solicitante", 1.16, t=2.0)
     co_solicitante "Então pode deixar. Se ele aprontar, eu testo isso na rua mesmo. Valeu!"
+    call jogos_papo_edson from _jogos_papo_edson
     hide co_solicitante
     with dissolve
     $ cam25_sai()
     return
 
 label im_corporativo_s7_descansar_refeitorio:
-    "{i}Depois das duas, o refeitório esvazia. Sobram as bandejas empilhadas e a copa das árvores na janela.{/i}"
+    "{i}Depois das duas, o refeitório esvazia.{/i}"
     "{i}Você pega um chá de máquina e escolhe a mesa mais longe do balcão.{/i}"
     if energia_cansaco():
         "{i}Você deita a cabeça nos braços por dez minutos. Ninguém repara, e o chá esfria sem pressa.{/i}"
@@ -203,7 +226,6 @@ label im_corporativo_s7_conversar_co_legado:
         co_legado "Senta aqui. Antes de mais nada, obrigado por me perguntar antes de registrar."
         co_legado "Fui eu que deixei aquela senha no arquivo. Era para ficar 'só até segunda', e a segunda durou doze anos."
         co_legado "Como você perguntou, eu pude contar o porquê: integração com o RH, entrega numa sexta, pressa."
-        co_legado "Sem o motivo, todo mundo ia querer saber quem foi. Com o motivo, dá para aprender alguma coisa."
     else:
         co_legado "Senta aqui. Tenho uma confissão a fazer sobre a senha de 2012."
         co_legado "Fui eu que deixei ali. Era 'só até segunda', e a segunda durou doze anos."
@@ -211,7 +233,13 @@ label im_corporativo_s7_conversar_co_legado:
         co_legado "Li o registro da [NOME_CO_QUALIDADE]. Está lá o que aconteceu, desde quando e o que foi feito. Nome, nenhum."
         co_legado "Gostei. Se tivesse o meu nome, eu ia querer me defender. Como não tinha, eu fui ajudar."
     show co_legado thinking at corp_pos(800, 0.62)
-    co_legado "Aqui no Grupo Vértice, provisório é unidade de tempo. Vai de três dias a dezesseis anos."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_legado "Aqui no Grupo Vértice, provisório é unidade de tempo. Vai de três dias a dezesseis anos." id im_corporativo_s7_conversar_co_legado_be6b8135
+        "Em doze anos, ninguém percebeu?":
+            co_legado "Eu percebi, umas três vezes. Sempre numa sexta."
+        "O que mais aqui é provisório?":
+            co_legado "A fita daquela prateleira. É de 2011, e eu confio mais nela do que no parafuso."
     co_legado "Agora a senha fica no cofre. A Tia Neide nunca teve cofre. Tinha um post-it."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
@@ -226,7 +254,7 @@ label im_corporativo_s7_estudar_arquivo:
     "{i}Passo quatro, carga do histórico. A RFC já diz: zero registro corrompido. Quem decide: a [NOME_CO_QUALIDADE], dona do roteiro.{/i}"
     "{i}Passos cinco e seis, testes de fumaça e liberação. Volta se um teste de fumaça falhar. Quem decide: a [NOME_CO_MENTORA].{/i}"
     "{i}Duas coisas o roteiro ainda não diz em minutos: até que horas dá para tentar e quanto tempo leva cada volta.{/i}"
-    "{i}Você marca as duas com um ponto de interrogação. Um critério sem hora limite e sem custo de volta fica pela metade.{/i}"
+    "{i}Você marca as duas com um ponto de interrogação.{/i}"
     return
 
 # ---------------- Sala de servidores ----------------
@@ -240,14 +268,20 @@ label im_corporativo_s7_conversar_co_qualidade:
     "{i}Na tela, o agendamento tem três marcas de visto. As três de hoje.{/i}"
     co_qualidade "Está bem, é a terceira vez. Mas a terceira é a que conta."
     $ corp_foco("co_qualidade", 1.22, t=2.4, desfoque=4.0)
-    co_qualidade "O backup roda às dez da noite de sexta. À meia-noite a gente confere a cópia, antes de qualquer outra coisa."
     show co_qualidade thinking at corp_pos(700, 0.50)
-    co_qualidade "Eu disse para descansar. Eu disse para vocês, não para mim."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_qualidade "O backup roda às dez da noite de sexta. À meia-noite a gente confere a cópia, antes de qualquer outra coisa." id im_corporativo_s7_conversar_co_qualidade_da22f970
+        "Você mandou todo mundo descansar.":
+            co_qualidade "Mandei vocês. Eu não estava na lista."
+        "Vamos conferir a quarta?":
+            co_qualidade "Não. Com quatro já é mania."
     co_qualidade "Daqui a pouco eu subo, prometo. Está registrado, e você é testemunha."
     "{i}No canto, o rack bege da Tia Neide pisca devagar, como se também estivesse conferindo.{/i}"
     if energia_cansaco():
         show co_qualidade neutral at corp_pos(700, 0.50)
         co_qualidade "E você nem pensa em ficar aqui comigo. Com essa cara, quem precisa de backup é você."
+    call jogos_papo_ingrid from _jogos_papo_ingrid
     hide co_qualidade
     with dissolve
     $ cam25_sai()
@@ -269,11 +303,15 @@ label im_corporativo_s7_ajudar_co_qualidade:
     "{i}Ela entrega o celular com o cronômetro aberto. No notebook, o roteiro da janela, passo a passo.{/i}"
     co_qualidade "A primeira é desfazer a janela inteira: restaurar tudo pelo backup, como se nada tivesse acontecido. Pode soltar."
     $ cam25_sai(1.6)
-    "{i}A barra de restauração anda devagar. O ar-condicionado zumbe. [NOME_CO_QUALIDADE] lê cada mensagem do log e marca um visto no papel.{/i}"
+    "{i}A barra de restauração anda devagar. [NOME_CO_QUALIDADE] lê cada mensagem do log e marca um visto no papel.{/i}"
     "{i}Vinte minutos. Ela levanta para pegar água. Trinta. Você confere se o cronômetro não travou.{/i}"
     "{i}Quarenta minutos. O banco volta inteiro, e a consulta de teste responde.{/i}"
     show co_qualidade thinking at corp_pos(700, 0.62)
-    co_qualidade "Quarenta minutos. Numa janela de quatro horas, lá se vai um sexto da noite."
+    menu (tipo="conversa"):
+        "Quarenta minutos. É muito.":
+            co_qualidade "É. Numa janela de quatro horas, lá se vai um sexto da noite."
+        "Quarenta minutos. Achei que ia demorar mais.":
+            co_qualidade "Às três da manhã vai parecer mais. É um sexto da janela."
     co_qualidade "A segunda é só a carga do histórico, com o script de reversão do passo quatro, que o [NOME_CO_LEGADO] escreveu para o ensaio."
     co_qualidade "Antes eu ponho de volta na cópia a publicação, a camada e a regra. Aí rodo a carga de novo, para ter o que desfazer."
     "{i}A carga roda. Depois, o script de reversão. Você aperta o cronômetro.{/i}"
@@ -281,9 +319,9 @@ label im_corporativo_s7_ajudar_co_qualidade:
     "{i}[co_volta_min!c] minutos.{/i}"
     co_qualidade "[co_volta_min!c], e sem tocar em mais nada."
     show co_qualidade neutral at corp_pos(700, 0.62)
-    co_qualidade "Então são quarenta para voltar tudo e [co_volta_min] para voltar um passo. Agora a gente sabe quanto custa cada volta."
-    "{i}Ela escreve os dois tempos à caneta, na margem do roteiro impresso: um ao lado do passo um, outro ao lado do passo quatro.{/i}"
-    co_qualidade "Confere a minha anotação, por favor. Número errado no roteiro é pior do que número nenhum."
+    co_qualidade "Então são quarenta para voltar tudo e [co_volta_min] para voltar um passo."
+    "{i}Ela escreve os dois tempos à caneta, na margem do roteiro impresso.{/i}"
+    co_qualidade "Confere a minha anotação, por favor."
     "{i}Você compara com o cronômetro: quarenta minutos para a restauração completa, [co_volta_min] para a reversão da carga. Bate.{/i}"
     $ corp_foco("co_qualidade", 1.16, t=1.8)
     co_qualidade "Bateu! Então está registrado."
@@ -304,5 +342,5 @@ label im_corporativo_s7_descansar_aterro:
     if energia_cansaco():
         "{i}Você senta na grama, na sombra de uma árvore de copa larga, e fecha os olhos. O vento da baía faz o que o café não conseguiu.{/i}"
     else:
-        "{i}Você anda pelo calçadão até a água e fica olhando o Pão de Açúcar. Por uma hora, a janela de sábado é só uma palavra.{/i}"
+        "{i}Você anda pelo calçadão até a água e fica olhando o Pão de Açúcar.{/i}"
     return

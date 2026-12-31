@@ -1,0 +1,263 @@
+arquivo	texto
+game/scripts/mechanics/oficina_saude.rpy	E isso saiu da sua tarde no balcão. Aqui você confere se uma ficha sem CPF entra.
+game/scripts/mechanics/oficina_saude.rpy	O que você trouxe do balcão foi outro: guardar o que já tava digitado. Esse é o rascunho. Aqui a gente confere o que acontece depois do Salvar.
+game/scripts/mechanics/oficina_saude.rpy	Do balcão você trouxe: mostrar quem ficou com o cadastro por terminar. Se a ficha não entra aqui, o nome volta pro papel.
+game/scripts/mechanics/oficina_saude.rpy	Você trouxe do balcão:
+game/scripts/mechanics/saude_balcao.rpy	Nome
+game/scripts/mechanics/saude_balcao.rpy	Nome da mãe
+game/scripts/mechanics/saude_balcao.rpy	Data de nascimento
+game/scripts/mechanics/saude_balcao.rpy	CPF
+game/scripts/mechanics/saude_balcao.rpy	Salvar a ficha sem CPF e marcar que ele está pendente.
+game/scripts/mechanics/saude_balcao.rpy	Guardar o que já foi digitado quando a sessão terminar.
+game/scripts/mechanics/saude_balcao.rpy	Mostrar quem ficou com o cadastro por terminar.
+game/scripts/mechanics/saude_balcao.rpy	, 
+game/scripts/mechanics/saude_balcao.rpy	Não foi possível salvar. Falta: {campos}.
+game/scripts/mechanics/saude_balcao.rpy	Cadastro de pacientes
+game/scripts/mechanics/saude_balcao.rpy	_  □  ×
+game/scripts/mechanics/saude_balcao.rpy	A ficha
+game/scripts/mechanics/saude_balcao.rpy	vazio
+game/scripts/mechanics/saude_balcao.rpy	Salvar
+game/scripts/mechanics/saude_balcao.rpy	Pronto
+game/scripts/mechanics/saude_balcao.rpy	Cartão do posto
+game/scripts/mechanics/saude_balcao.rpy	Toque no que quer copiar.
+game/scripts/mechanics/saude_balcao.rpy	O Seu Ivo pôs no balcão.
+game/scripts/mechanics/saude_balcao.rpy	CPF: não trouxe
+game/scripts/mechanics/saude_balcao.rpy	Sua sessão expirou. Entre de novo.
+game/scripts/mechanics/saude_ficha.rpy	Cigarros por dia
+game/scripts/mechanics/saude_ficha.rpy	20, já foi mais
+game/scripts/mechanics/saude_ficha.rpy	20, já
+game/scripts/mechanics/saude_ficha.rpy	Tentativas de parar
+game/scripts/mechanics/saude_ficha.rpy	2, a maior durou três meses
+game/scripts/mechanics/saude_ficha.rpy	2, a maior dur
+game/scripts/mechanics/saude_ficha.rpy	Por que voltou
+game/scripts/mechanics/saude_ficha.rpy	Numa festa, um amigo ofereceu
+game/scripts/mechanics/saude_ficha.rpy	Numa festa, um am
+game/scripts/mechanics/saude_ficha.rpy	Pior hora do dia
+game/scripts/mechanics/saude_ficha.rpy	Depois do café da manhã
+game/scripts/mechanics/saude_ficha.rpy	Depois do ca
+game/scripts/mechanics/saude_ficha.rpy	Consulta, paciente de teste 07
+game/scripts/mechanics/saude_ficha.rpy	FICHA DE TESTE
+game/scripts/mechanics/saude_ficha.rpy	cortada
+game/scripts/mechanics/saude_ficha.rpy	Sem conexão. Salvo às [hora]. O que você digitar agora não fica guardado.
+game/scripts/mechanics/saude_ficha.rpy	Rascunho. Salvo às [hora]
+game/scripts/mechanics/saude_ficha.rpy	Pacientes
+game/scripts/mechanics/saude_ficha.rpy	Paciente de teste 07
+game/scripts/mechanics/saude_ficha.rpy	Rascunho, salvo às [hora]. Consulta não terminada.
+game/scripts/mechanics/saude_ficha.rpy	Continuar consulta
+game/scripts/mechanics/saude_recusa.rpy	A ficha recusada
+game/scripts/mechanics/saude_recusa.rpy	Mesa da equipe
+game/scripts/mechanics/saude_recusa.rpy	Grava e depois confere
+game/scripts/mechanics/saude_recusa.rpy	Confere e depois grava
+game/scripts/mechanics/saude_recusa.rpy	Abrir as duas cópias
+game/scripts/mechanics/saude_recusa.rpy	Duas fichas em cada cópia. Vou salvar mais uma, com o nome em branco.
+game/scripts/mechanics/saude_recusa.rpy	Salvar a ficha sem nome
+game/scripts/mechanics/saude_recusa.rpy	Já gravou
+game/scripts/mechanics/saude_recusa.rpy	Ainda está conferindo
+game/scripts/mechanics/saude_recusa.rpy	O aviso aparece
+game/scripts/mechanics/saude_recusa.rpy	Avisou depois de gravar
+game/scripts/mechanics/saude_recusa.rpy	Avisou e parou
+game/scripts/mechanics/saude_recusa.rpy	O aviso é igualzinho nos dois. Se eu olhasse só ele, os dois passavam.
+game/scripts/mechanics/saude_recusa.rpy	Contar as fichas
+game/scripts/mechanics/saude_recusa.rpy	Três fichas, uma sem nome
+game/scripts/mechanics/saude_recusa.rpy	Duas fichas, como antes
+game/scripts/mechanics/saude_recusa.rpy	Aviso não desfaz gravação. Primeiro confere, depois grava.
+game/scripts/mechanics/saude_recusa.rpy	ficam as duas de antes
+game/scripts/mechanics/saude_recusa.rpy	a ficha em branco entra
+game/scripts/mechanics/saude_recusa.rpy	depende do aviso
+game/scripts/mechanics/saude_recusa.rpy	Era a sua ordem. Seu palpite: {palpite}.
+game/scripts/mechanics/saude_recusa.rpy	Gravar
+game/scripts/mechanics/saude_recusa.rpy	Conferir
+game/scripts/mechanics/saude_recusa.rpy	Cópia de teste
+game/scripts/mechanics/saude_recusa.rpy	em branco
+game/scripts/mechanics/saude_recusa.rpy	No cadastro: [total] fichas
+game/scripts/mechanics/saude_recusa.rpy	✕ Ficha sem nome
+game/scripts/mechanics/saude_recusa.rpy	A ficha sem nome não entrou.
+game/story/act1_descoberta/scene_2_telefone.rpy	Recepção do Instituto
+game/story/act1_descoberta/scene_2_telefone.rpy	É da recepção do Instituto. Atende pra mim? Eu tô procurando uma coisa aqui.
+game/story/act1_descoberta/scene_2_telefone.rpy	Alô, é do pessoal que vai fazer o sistema? Perdi tudo de novo!
+game/story/act1_descoberta/scene_2_telefone.rpy	O que você pergunta?
+game/story/act1_descoberta/scene_2_telefone.rpy	O que você estava fazendo na hora?
+game/story/act1_descoberta/scene_2_telefone.rpy	Cadastrando um paciente. Aí chegou uma senhora no balcão, eu levantei pra atender. Voltei, cadê?
+game/story/act1_descoberta/scene_2_telefone.rpy	O que apareceu na tela?
+game/story/act1_descoberta/scene_2_telefone.rpy	Que a minha sessão expirou. Entrei de novo, e a ficha tava em branco. Eu só levantei pra atender uma senhora!
+game/story/act1_descoberta/scene_2_telefone.rpy	Já tinha acontecido antes?
+game/story/act1_descoberta/scene_2_telefone.rpy	Hoje é a segunda vez! Eu levanto pra atender alguém, volto, e a ficha tá em branco.
+game/story/act1_descoberta/scene_2_telefone.rpy	Achei. É uma foto da tela que eles usam. Aponta pra mim: onde foi que o cadastro sumiu?
+game/story/act1_descoberta/scene_2_telefone.rpy	Onde o cadastro sumiu? Toque na foto da tela.
+game/story/act1_descoberta/scene_2_telefone.rpy	Isso, aí mesmo. Nome, nascimento, nome da mãe. Eu já tinha digitado tudo.
+game/story/act1_descoberta/scene_2_telefone.rpy	E ainda não tinha apertado Salvar?
+game/story/act1_descoberta/scene_2_telefone.rpy	Não deu tempo.
+game/story/act1_descoberta/scene_2_telefone.rpy	No Salvar? Nele eu nem cheguei. Sumiu antes, com tudo digitado.
+game/story/act1_descoberta/scene_2_telefone.rpy	Antes do Salvar, então. Vou anotar assim.
+game/story/act1_descoberta/scene_2_telefone.rpy	É, esse aviso! Ele aparece, e o que eu digitei some.
+game/story/act1_descoberta/scene_2_telefone.rpy	E você ainda não tinha salvado.
+game/story/act1_descoberta/scene_2_telefone.rpy	Bom, vou digitar tudo de novo, que tem gente esperando. Tchau, tchau!
+game/story/act1_descoberta/scene_2_telefone.rpy	Coitada. Guarda essa ligação, que eu vou falar dela na reunião.
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	Pega a ligação de hoje. A recepcionista perdeu o cadastro inteiro. Em que hora alguém podia ter evitado isso?
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	Na conversa com quem usa, antes de fazer
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	Também acho. Quem passa uma tarde do lado dela vê que ela levanta o tempo todo pra atender.
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	Na especificação, escrevendo o que acontece se a pessoa parar no meio
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	Se isso tá escrito, eu tenho o que conferir. Se não tá, eu testo o quê?
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	Nos testes, largando uma ficha pela metade
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	Eu ia pegar, sim. Só que aí o sistema já tava pronto, e alguém ia ter que refazer.
+game/story/act1_descoberta/scene_3_reuniao_inicial.rpy	Dava pra pegar em mais de um momento. Quanto mais cedo, menos coisa pra refazer.
+game/story/act3_especificacao/scene_10_criacao_casos_uso.rpy	Pra recepção, o paciente tá no papel. Pro sistema, ele nem existe. Foi por um buraco desses que eu já vi um cadastro inteiro travar.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Chegou alguém sem CPF? Pergunte na recepção antes de mexer no cadastro. Ninguém inventa número.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Apareceu um cadastro sem CPF, e quem ficou na sua mesa atravessou a praça e foi perguntar na recepção.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Travou num cadastro sem CPF e quase pôs um número qualquer. Aí foi na recepção perguntar. Demorou, mas deu certo.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Caiu a rede? O rascunho volta. Confira a última resposta, que ela pode vir cortada.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	A rede caiu num teste. Foi direto na última resposta, e era ela mesma que tinha vindo cortada.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Viu uma resposta cortada e passou a manhã atrás de defeito. A [NOME_DOUTORA_2] explicou: é só perguntar de novo.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Mexeu no cadastro? Teste com mais de mil fichas. Com dez, tudo passa.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Mudou o cadastro e rodou com mil e uma fichas antes de subir. O [NOME_DEVELOPER_TEST] ficou todo bobo.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Mudou o cadastro e testou com dez fichas. O [NOME_DEVELOPER_TEST] perguntou das outras mil. Rodou tudo de novo.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Vai atualizar o sistema? Ligue antes para a [NOME_DOUTORA_1] e pergunte do plantão.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Ligou pra [NOME_DOUTORA_1] antes de atualizar. Era dia de plantão, e deixaram pro dia seguinte.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Marcou a atualização sem perguntar do plantão. A [NOME_DOUTORA_1] ligou, e mudaram o dia a tempo.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	quem chega sem CPF
+game/story/act5_implementacao/bilhete_da_mesa.rpy	a resposta que volta cortada
+game/story/act5_implementacao/bilhete_da_mesa.rpy	o teste com mais de mil fichas
+game/story/act5_implementacao/bilhete_da_mesa.rpy	os dias de plantão
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Na sua mesa ficou um bilhete sobre {a} e {b}.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Para quem chegar na segunda
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Escolha dois avisos. O primeiro fica em cima.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Oi! Esta mesa era minha.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Colar no monitor
+game/story/act5_implementacao/bilhete_da_mesa.rpy	{i}Vocês atravessam a praça para buscar o que ficou. Na sua mesa sobraram o monitor e um bloco de papel.{/i}
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Segunda chega gente pra essa mesa. O que você queria que tivessem te contado no primeiro dia?
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Escreve dois avisos. No terceiro a pessoa já tá olhando pro celular.
+game/story/act5_implementacao/bilhete_da_mesa.rpy	{i}Você cola o papel no monitor. [NOME_DEVELOPER_REQUIREMENTS] ajeita uma ponta que soltou.{/i}
+game/story/act5_implementacao/bilhete_da_mesa.rpy	Assim, ó. Do jeito que você falou, sem resumir.
+game/story/act5_implementacao/evolucao_saude.rpy	Quer ver a ordem fazendo diferença? Montei as duas, uma do lado da outra. A mesma ficha entra nas duas.
+game/story/act5_implementacao/evolucao_saude.rpy	Quer fazer com a sua mão? Troca a ordem, tenta salvar sem nome e conta as fichas. Depois deixa do jeito que você quer levar.
+game/story/act5_implementacao/evolucao_saude.rpy	Fazer na bancada.
+game/story/act5_implementacao/evolucao_saude.rpy	Já deu pra ver. Vamos em frente.
+game/story/act5_implementacao/evolucao_saude.rpy	Isso aí vai pro repositório como teste. Se alguém trocar a ordem, eu quero saber no mesmo dia.
+game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy	{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	{i}No consultório da ala antiga, o [NOME_DEVELOPER_TEST] abre a versão de teste no notebook e puxa o cabo de rede até a parede.{/i}
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Doutora, hoje eu tenho sessenta anos e fumo desde os quinze.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Sessenta, com essa barba? Tá. Senta aí.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Você já viu ficha sumir aqui dentro, né? Então nem explico.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Você só me ouviu reclamar, não viu acontecer. Eu digitando, o paciente falando, e a ficha em branco. Foi assim.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Fica perto do cabo, então. E não me avisa quando for tirar. Naquele dia ninguém me avisou.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Uns vinte por dia. Já foi mais.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Parei duas vezes. Na segunda eu fiquei três meses.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Tirar o cabo da rede
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Esperar mais uma resposta
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Voltei numa festa. Um amigo ofereceu.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	A pior hora é depois do café da manhã.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Ih. Parou.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Agora a pior parte. Fecha tudo e abre de novo.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Eu não. Fecha você.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Pôr o cabo e abrir de novo
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	{i}O sistema leva uns segundos para abrir.{/i}
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	{i}Ela passa o dedo pela tela, linha por linha.{/i}
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Tá aqui. Só faltou o fim dessa última.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	A maior durou quanto?
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Três meses, doutora.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Numa festa, um am... um amigo?
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Um amigo. Ofereceu.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Depois do ca... do quê?
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Do café da manhã, doutora.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Uma pergunta só. Da outra vez eu refiz a consulta, e umas três eu pus de cabeça.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Uma pergunta só. Da outra vez foi a consulta inteira.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	{i}O café dela já esfriou. Ela toma assim mesmo.{/i}
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Anotei aqui: “voltou”. Voltou tudo?
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Quase. O fim da última frase não voltou.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Essa eu perguntei de novo. Foi rápido.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Boa. Vai assim pro registro, com o horário.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Voltou tudo.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Tudo, não. O fim da última eu tive que perguntar.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Então escrevo “quase”, com o horário.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	E se a rede ficar fora a tarde toda?
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Aí não salva nada novo. A tela avisa, e quem atende escreve no papel.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Papel eu tenho. O que eu não tinha era o aviso.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Teste do rascunho com a rede caindo
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Semana 7, consultório da Dra. Nathalia. Paciente de teste.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Guarda
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	O que foi digitado até o horário do “Salvo às”. A última resposta pode voltar cortada.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Não guarda
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	O que foi digitado depois desse horário.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	O que o paciente falou e ninguém digitou.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Nada novo enquanto a rede estiver fora.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Rascunho não conta como consulta terminada. Falta ela concluir.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	[NOME_DEVELOPER_PROJECT] ia perguntar o que ficou salvo. Agora tá escrito.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Posso ficar com essa hoje?
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Hoje não, doutora. Semana que vem.
+game/story/act5_implementacao/scene_19_ficha_volta.rpy	Semana que vem. Tá. Vou cobrar.
+game/story/act5_implementacao/scene_19_testes_seguranca.rpy	Antes do checklist, olha isso: o sistema antigo e o nosso, com a mesma ficha. Eu derrubo a rede nos dois.
+game/story/act5_implementacao/scene_19_testes_seguranca.rpy	Os três campos voltaram. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela. A gente confirma com ela como mostrar o que falta.
+game/story/act5_implementacao/scene_19_testes_seguranca.rpy	Os campos voltaram, mas ainda falta resposta. Vamos levar como rascunho. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela.
+game/story/act5_implementacao/scene_19_testes_seguranca.rpy	Na mesa, passou. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela.
+game/story/act5_implementacao/scene_19_testes_seguranca.rpy	Juntei os testes de hoje com as três respostas. A gente tá no nível [nivel_maturidade].
+game/story/act5_implementacao/scene_20_deploy_final.rpy	Igual à reunião rápida: um número só. Qual foi a última contagem que passou?
+game/story/act5_implementacao/scene_20_deploy_final.rpy	{i}Mil pacientes passam. Com mil e um, trava.{/i}
+game/story/act5_implementacao/scene_20_deploy_final.rpy	Então é nessa virada. Ninguém mexe em outra coisa.
+game/story/act5_implementacao/scene_20_deploy_final.rpy	Abri o documento de riscos. Deixa eu procurar o limite de pacientes...
+game/story/act5_implementacao/scene_20_deploy_final.rpy	{i}Ela desce a lista até o fim. O número não está lá.{/i}
+game/story/act5_implementacao/scene_20_deploy_final.rpy	Não tem. Então a gente descobre agora e escreve. Quanto passa?
+game/story/act5_implementacao/scene_20_deploy_final.rpy	Mil passa. Mil e um trava.
+game/story/act5_implementacao/scene_20_deploy_final.rpy	Gente, um de cada vez. O que a gente sabe?
+game/story/act5_implementacao/scene_20_deploy_final.rpy	E o que a gente ainda não sabe?
+game/story/act5_implementacao/scene_20_deploy_final.rpy	Por quê.
+game/story/act5_implementacao/scene_21_avaliacao_final.rpy	O que tá no relatório foi você que rodou e conferiu.
+game/story/act5_implementacao/scene_21_avaliacao_final.rpy	Uma parte você conferiu com a equipe, e tá escrito assim no relatório.
+game/story/act5_implementacao/scene_21_avaliacao_final.rpy	Ainda não tem caso aprovado pra mostrar, e tá escrito assim no relatório.
+game/story/intermissoes/saude/balcao.rpy	{i}Você se apresenta e conta que atendeu a ligação dela outro dia.{/i}
+game/story/intermissoes/saude/balcao.rpy	Ah, bem que eu conheço essa voz! Então senta aqui, que hoje quem digita é você.
+game/story/intermissoes/saude/balcao.rpy	Chegou na melhor hora, sexta à tarde. Senta aqui, hoje quem digita é você.
+game/story/intermissoes/saude/balcao.rpy	Sento. Quem é o primeiro?
+game/story/intermissoes/saude/balcao.rpy	Prefiro só observar e anotar.
+game/story/intermissoes/saude/balcao.rpy	Pode ficar aí, então. Só não repara na bagunça.
+game/story/intermissoes/saude/balcao.rpy	O Seu Ivo. Ele já é da casa, mas a ficha dele ainda tá no papel. Passa pro sistema, que eu vou ali atender o telefone.
+game/story/intermissoes/saude/balcao.rpy	{i}Você dá a volta no balcão e senta. Três pessoas esperam.{/i}
+game/story/intermissoes/saude/balcao.rpy	Boa tarde! Eu vim marcar o retorno com a doutora. O cartão do posto eu trouxe.
+game/story/intermissoes/saude/balcao.rpy	CPF? Esse ficou em casa, na outra carteira. Dá pra fazer sem?
+game/story/intermissoes/saude/balcao.rpy	Anotar num papel e marcar o retorno.
+game/story/intermissoes/saude/balcao.rpy	{i}Você escreve o nome dele num papel de rascunho e marca o retorno na agenda.{/i}
+game/story/intermissoes/saude/balcao.rpy	Obrigado, viu? Eu espero ali um pouquinho, que o ônibus agora só daqui a meia hora.
+game/story/intermissoes/saude/balcao.rpy	Digitar um CPF qualquer.
+game/story/intermissoes/saude/balcao.rpy	{i}Você pensa em preencher com um número qualquer e leva a mão ao teclado.{/i}
+game/story/intermissoes/saude/balcao.rpy	Ué, você sabe o meu CPF? Nem eu sei!
+game/story/intermissoes/saude/balcao.rpy	Pedir para ele voltar com o CPF.
+game/story/intermissoes/saude/balcao.rpy	Tá certo. São dois ônibus até lá em casa... mas eu venho outro dia.
+game/story/intermissoes/saude/balcao.rpy	{i}Ele ajeita o boné e vai saindo devagar.{/i}
+game/story/intermissoes/saude/balcao.rpy	{i}Uma moça pergunta onde é a triagem. Você levanta para mostrar a porta. Quando volta, a fila dobrou.{/i}
+game/story/intermissoes/saude/balcao.rpy	Voltei! E aí, deu certo?
+game/story/intermissoes/saude/balcao.rpy	{i}Você conta à Sônia o que quase fez.{/i}
+game/story/intermissoes/saude/balcao.rpy	Ainda bem que não salvou. Com número inventado, amanhã ninguém acha o cadastro. Ih... a ficha apagou!
+game/story/intermissoes/saude/balcao.rpy	Voltei! Cadê o Seu Ivo? Ele mora longe! Ih... a ficha apagou!
+game/story/intermissoes/saude/balcao.rpy	{i}Ela corre até a porta e traz o Seu Ivo de volta pelo braço, rindo.{/i}
+game/story/intermissoes/saude/balcao.rpy	Voltei! O papel tá ótimo, é assim que eu faço. Ih... a ficha apagou!
+game/story/intermissoes/saude/balcao.rpy	Viu? Foi disso que eu reclamei no telefone. A gente levanta, e ela some.
+game/story/intermissoes/saude/balcao.rpy	Viu? É assim. A gente levanta, e ela some.
+game/story/intermissoes/saude/balcao.rpy	Faz assim: põe o nome dele no papel, escreve “cadastrar depois” e prende no monitor. Com os outros dois.
+game/story/intermissoes/saude/balcao.rpy	{i}Você prende o papel com um clipe. Agora são três em volta da tela. Um deles está amarelado.{/i}
+game/story/intermissoes/saude/balcao.rpy	{i}Na saída, a [NOME_DEVELOPER_REQUIREMENTS] espera perto das cadeiras, com o notebook aberto no braço. Ela atravessou a praça para saber como foi.{/i}
+game/story/intermissoes/saude/balcao.rpy	E aí, sobreviveu? Eu refiz a ficha deles aqui. Me mostra: onde foi que ela te atrapalhou?
+game/story/intermissoes/saude/balcao.rpy	Onde a ficha atrapalhou? Toque no lugar.
+game/story/intermissoes/saude/balcao.rpy	Papel no monitor: “Cadastro pendente. Falta CPF.”
+game/story/intermissoes/saude/balcao.rpy	Sem CPF, a ficha não salvou.
+game/story/intermissoes/saude/balcao.rpy	O CPF obrigatório. Então escreve: o que o sistema precisa permitir?
+game/story/intermissoes/saude/balcao.rpy	Levantei do balcão, a sessão expirou e a ficha apagou.
+game/story/intermissoes/saude/balcao.rpy	Apagou sozinha. Então escreve: o que o sistema precisa fazer?
+game/story/intermissoes/saude/balcao.rpy	Três cadastros ficaram em papéis no monitor.
+game/story/intermissoes/saude/balcao.rpy	O papel. Então escreve: o que o sistema precisa mostrar?
+game/story/intermissoes/saude/balcao.rpy	O que eu vi no balcão
+game/story/intermissoes/saude/balcao.rpy	Ambulatório, sexta-feira da semana 2
+game/story/intermissoes/saude/balcao.rpy	Tirar o campo CPF da ficha.
+game/story/intermissoes/saude/balcao.rpy	Resolve hoje. E amanhã, quando esse dado fizer falta, como é que a clínica acha a pessoa?
+game/story/intermissoes/saude/balcao.rpy	Isso é um requisito. E você sabe de onde ele veio.
+game/story/intermissoes/saude/balcao.rpy	Deixar a sessão aberta o dia inteiro.
+game/story/intermissoes/saude/balcao.rpy	Aí ninguém perde a ficha. E quem passar pelo balcão lê a do paciente anterior?
+game/story/intermissoes/saude/balcao.rpy	Proibir atendimento sem documento.
+game/story/intermissoes/saude/balcao.rpy	Aí não tem papel. E quem esqueceu o documento volta pra casa sem retorno marcado. É isso que elas querem?
+game/story/intermissoes/saude/balcao.rpy	O que o sistema precisa fazer
+game/story/intermissoes/saude/balcao.rpy	{i}A frase fica assim no caderno.{/i}
+game/story/intermissoes/saude/balcao.rpy	Agora falta confirmar com as doutoras. Mas já é bem melhor que “cadastro mais prático”.
+game/story/intermissoes/saude/mentoria_encontros.rpy	{i}É o Seu Ivo do balcão, com o boné de time na mão. Ele reconhece você da porta e já vem apertando sua mão.{/i}
+game/story/intermissoes/saude/mentoria_encontros.rpy	Ih, eu já conheço, doutora! Hoje eu trouxe o CPF, viu? Puxa uma cadeira, que a conversa é comprida! (risos)
+game/story/intermissoes/saude/retornos_pessoas.rpy	{i}Você reencontra [NOME_SAUDE_NPC_IVO] na sala de espera. Ele está com outra camisa, mas o boné de time continua dobrado entre as mãos. A consulta já terminou; ele espera a condução.{/i}
+game/story/intermissoes/saude/s03.rpy	E esse do paciente sem CPF veio do dia em que você ficou no balcão, não foi? Dá pra ver, tá escrito do jeito que acontece.
+game/story/intermissoes/saude/s03.rpy	Viu? No balcão a ficha sumiu com você. Aqui some comigo, e o paciente tem que contar tudo de novo.
+game/story/intermissoes/saude/s08.rpy	{i}Ela olha para aquele canto duas vezes. Na segunda, os ombros descem um pouco.{/i}

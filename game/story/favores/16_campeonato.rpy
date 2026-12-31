@@ -113,6 +113,7 @@ label copa_encontro_combinar:
     copa_renato "Na próxima a gente tenta quebrar a tabela! Com dado inventado, claro. Os times agradecem."
     $ favor_entregar("copa_aterro", "copa_casos")
     $ favor_retornar("copa_aterro", "combinar")
+    $ rw_app_apresentar("combinar_copa", cel_rota(), cel_semana())
     "{i}O notebook guarda ‘Acordos da copa — rascunho’. O público ainda vê inscrições em preparação. A conferência fica para outro dia.{/i}"
     return True
 
@@ -241,7 +242,13 @@ label copa_encontro_remarcar:
     $ cam25_foco(0.68, 0.38, 1.06, t=2.0)
     copa_danilo "Os quatro times toparam trocar de horário. Só falta saber se todo mundo viu esses dois."
     call convivencia_trocar_contato("copa_danilo")
-    if copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
+    if copa_estado()["revisao"] and len(copa_faltam()) == 4:
+        if copa_regua_erros(2):
+            copa_renato "Esses dois horários não cabem na reserva do Tomás. Primeiro a gente acerta a folha, depois eu ligo pros quatro."
+        else:
+            copa_renato "Mudou a ordem. Vou confirmar de novo com os quatro."
+        call convivencia_trocar_contato("copa_renato")
+    elif copa_estado()["recebimentos"].get("D", "pendente") == "pendente":
         copa_renato "Três responderam. O Palmeiras nem tchum! Se eu publicar agora, a página fica sabendo antes deles."
         call convivencia_trocar_contato("copa_renato")
     else:
@@ -253,7 +260,7 @@ label copa_encontro_remarcar:
     $ copa_preparar_revisao()
     show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
     $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
-    if copa_estado()["recebimentos"].get("D", "pendente") == "pendente" and not copa_estado()["esperando"]:
+    if copa_faltam() == ["D"] and not copa_estado()["esperando"]:
         copa_tomas "Tá, e o time que deixou a gente no vácuo? Quem é que fala com eles?"
         menu (tipo="conversa"):
             "O Renato, que cuida dos avisos":
@@ -267,8 +274,11 @@ label copa_encontro_remarcar:
     show copa_danilo b_escuta at planos_pessoa(1530, 1105, 0.66)
     $ cam25_foco(0.52, 0.40, 1.03, t=2.0)
     copa_danilo "E eu não chego nos cara do meu time falando que já tá decidido. Nem se for o horário que eu quero."
-    if copa_estado()["esperando"]:
-        copa_renato "Depois que você foi embora eu falei com o Palmeiras. A responsável leu os dois horários de volta pra mim. Agora dá pra registrar que recebeu."
+    if copa_estado()["esperando"] and not copa_regua_erros(2):
+        if len(copa_faltam()) == 4:
+            copa_renato "Pronto, falei com os quatro. Cada um leu os dois horários de volta pra mim. Agora dá pra registrar que receberam."
+        else:
+            copa_renato "Depois que você foi embora eu falei com o Palmeiras. A responsável leu os dois horários de volta pra mim. Agora dá pra registrar que recebeu."
         $ copa_confirmar_recebimento("D", "Renato")
     $ _copa_aba = "Avisos"
     while copa_estado()["publica"] < 2:
@@ -285,7 +295,9 @@ label copa_encontro_remarcar:
             call screen favor_folha(_("Regulamento da copa"), [(_("Acordo dos participantes"), COPA_REGULAMENTO)])
         elif _copa_acao == "formato":
             $ copa_alterar("formato", _copa_valor)
-            if _copa_valor == "comparacao_curta":
+            if _copa_valor == "comparacao_curta" and copa_segunda_rodada()[0] == 990:
+                copa_renato "‘Mudou de duas para quatro e meia’ na primeira linha, e o motivo embaixo. Assim eu leio pelo telefone sem procurar legenda."
+            elif _copa_valor == "comparacao_curta":
                 copa_renato "‘Mudou de duas para quatro’ na primeira linha, e o motivo embaixo. Assim eu leio pelo telefone sem procurar legenda."
             else:
                 copa_danilo "Contar o motivo ajuda, sim. Só deixa o resumo dos horários aparecendo, pra ninguém ter que abrir outra tela."
@@ -304,7 +316,10 @@ label copa_encontro_remarcar:
                 show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
                 with g2_entra
                 $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
-                copa_renato "Falei com a responsável! Ela leu os dois horários de volta pra mim. Agora, sim, dá pra marcar que recebeu."
+                if len(copa_faltam()) == 4:
+                    copa_renato "Falei com os quatro! Cada um leu os dois horários de volta pra mim. Agora, sim, dá pra marcar que receberam."
+                else:
+                    copa_renato "Falei com a responsável! Ela leu os dois horários de volta pra mim. Agora, sim, dá pra marcar que recebeu."
                 $ copa_confirmar_recebimento("D", "Renato")
             else:
                 copa_renato "Esse aí já tá registrado. Não vou contar a mesma conversa duas vezes, senão vira lenda."

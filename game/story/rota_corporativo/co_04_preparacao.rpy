@@ -157,6 +157,7 @@ label co_04_preparacao:
             show co_mentora neutral at corp_pos(1190, 0.56)
             co_mentora "Agora mesmo! Se a gente deixar para depois, vira mais uma regra que só o [NOME_CO_LEGADO] sabe."
             "{i}[NOME_CO_MENTORA] abre o wiki no celular e cria a página \"TRG_FECHA_SENHA_72H: origem e motivo\". [NOME_CO_LEGADO] dita a data e você revisa o texto.{/i}"
+            $ rw_app_apresentar("wiki_central", cel_rota(), cel_semana())
 
         "Anoto e sigo.":
             "{i}Você anota a rotina, o ano e o motivo no notebook e volta para os chamados.{/i}"

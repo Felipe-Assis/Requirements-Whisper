@@ -63,7 +63,7 @@ testsuite cena_olhar:
         keysym "K_ESCAPE"
         pause until not screen "cena_olhar"
         advance until "Ah, alguém colou o lembrete"
-        advance until "Você sente um misto"
+        advance until "É da recepção do Instituto"
         assert eval rw_co_estado()[1:] == rw_co_antes[1:]
 
     testcase saude_seguir_direto_nao_muda_nada:
@@ -76,7 +76,7 @@ testsuite cena_olhar:
         pause until not screen "cena_olhar"
         assert eval not cena_olhar_vistos and not cena_olhar_gestos
         assert eval rw_co_estado() == rw_co_antes
-        advance until "Você sente um misto"
+        advance until "É da recepção do Instituto"
 
     testcase saude_ver_sem_colar_emily_recoloca:
         $ chosen_job = "saude"
@@ -114,6 +114,8 @@ testsuite cena_olhar:
         $ rw_co_limpar()
         run Jump("st_01_chegada")
         advance until screen "choice"
+        click "Prefiro conhecer as pessoas primeiro."
+        advance until screen "choice"
         click "As avaliações dos estudantes. Quero entender o que está dando errado."
         advance until screen "cena_olhar"
         $ rw_co_antes = rw_co_estado()
@@ -140,6 +142,8 @@ testsuite cena_olhar:
         $ persistent.texto_maior = True
         $ persistent.vida_movimento = False
         run Jump("st_01_chegada")
+        advance until screen "choice"
+        click "Prefiro conhecer as pessoas primeiro."
         advance until screen "choice"
         click "O app em si. Quero ver como ele é construído."
         advance until screen "cena_olhar"
@@ -210,6 +214,8 @@ testsuite cena_olhar_capturas:
         $ chosen_job = "startup"
         $ rw_co_limpar()
         run Jump("st_01_chegada")
+        advance until screen "choice"
+        click "Prefiro conhecer as pessoas primeiro."
         advance until screen "choice"
         click "As avaliações dos estudantes. Quero entender o que está dando errado."
         advance until screen "cena_olhar"
