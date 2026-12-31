@@ -54,7 +54,7 @@ init python:
             "aconteceu": _("terminar a semana 2. O [NOME_CO_DEV] emoldurou o aviso “NAO MEXER”, de 2010."),
             "meio": _("Sua pergunta no caderno: os chamados dizem uma coisa e quem atende diz outra. Quem está certo?"),
             "agora": _("Transformar o que vocês ouviram em histórias e critérios.")},
-        4: {"titulo": _("Semana 4, segunda, 9h"),
+        4: {"titulo": _("Semana 4, terça, 9h"),
             "aconteceu": _("terminar a semana 3. A equipe leu os requisitos um por um, procurando defeito."),
             "meio": _("O [NOME_CO_DEV] passou o fim de semana desenhando um sistema novo."),
             "agora": _("Decidir como o Compasso vai conversar com o SGC.")},
@@ -70,9 +70,9 @@ init python:
             "aconteceu": _("terminar a semana 6. Um chamado com três espaços na descrição já é recusado."),
             "meio": _("Falta ver o que acontece quando alguém entra com o perfil errado."),
             "agora": _("Testar tudo antes da reunião de quinta.")},
-        8: {"titulo": _("Semana 8, sexta, 23h30"),
+        8: {"titulo": _("Semana 8, sexta, 18h"),
             "aconteceu": _("terminar a semana 7. O CAB aprovou a mudança."),
             "meio": _("O seu nome já está na lista do vigia do prédio."),
-            "agora": _("Passar a madrugada na torre e ligar o Compasso.")},
+            "agora": _("Aproveitar o fim da tarde na torre. Às 23h30, voltar para a janela da meia-noite.")},
     }
     RETOMADA_CORPORATIVO_LUGAR = _("Na torre, com a equipe do Compasso")

@@ -92,7 +92,7 @@ label co_08_casa_sem2:
 
         "Não respondo hoje.":
             $ co_placa_kaua = "tombado"
-            "{i}A foto arranca uma risada. Você deixa o celular na mesa. Meia hora depois, chega outra: ele escreveu “Patrimônio tombado” por conta própria.{/i}"
+            "{i}A foto arranca uma risada. Você deixa o celular na mesa. Logo depois, chega outra: ele escreveu “Patrimônio tombado” por conta própria.{/i}"
 
     hide co_dev
     with dissolve
