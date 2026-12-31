@@ -36,34 +36,50 @@ Nada foi cortado. Falas e palavras por cena, antes e depois:
 | Cena | Falas | Palavras faladas | Narrações | Palavras narradas | Palavras, no total |
 |---|---|---|---|---|---|
 | Telefonema, semana 1 | 16 → 17 | 181 → 184 | 1 → 2 | 4 → 15 | 185 → 199 |
-| Primeira reunião | 39 → 39 | 721 → 721 | 8 → 8 | 88 → 88 | 809 → 809 |
-| Entrevista | 56 → 56 | 1065 → 1059 | 22 → 27 | 309 → 385 | 1374 → 1444 |
-| Especificação | 62 → 65 | 1000 → 1069 | 12 → 16 | 206 → 251 | 1206 → 1320 |
-| Crise da semana 8 | 43 → 43 | 643 → 648 | 33 → 33 | 397 → 397 | 1040 → 1045 |
-| "Final, agora vai" | 39 → 41 | 596 → 621 | 32 → 32 | 682 → 683 | 1278 → 1304 |
+| Primeira reunião | 39 → 39 | 721 → 745 | 8 → 8 | 88 → 88 | 809 → 833 |
+| Entrevista | 56 → 56 | 1065 → 1083 | 22 → 27 | 309 → 385 | 1374 → 1468 |
+| Especificação | 62 → 65 | 1000 → 1095 | 12 → 16 | 206 → 251 | 1206 → 1346 |
+| Crise da semana 8 | 43 → 43 | 643 → 666 | 33 → 33 | 397 → 399 | 1040 → 1065 |
+| "Final, agora vai" | 39 → 41 | 596 → 641 | 32 → 32 | 682 → 683 | 1278 → 1324 |
 
-Na entrevista, seis palavras saíram das falas e 76 entraram na narração, porque o que Emily explicava em voz baixa agora aparece na resposta da médica e na anotação de quem joga.
+A conta "depois" já inclui as falas mais naturais que vieram da `evo/junta` e as 15 trocas de `saude-final.json`.
+
+Três cenas tinham ficado mais curtas para quem joga. Pela conta de `palavras_por_cena.py`, contra a `main`:
+
+| Cena | Antes | Tinha caído para | Agora |
+|---|---|---|---|
+| `scene_17b_hoje` | 123 | 101 | 129 |
+| `scene_17b_requisito` | 126 | 110 | 129 |
+| `scene_19_testes_seguranca` | 608 | 600 | 623 |
+
+Voltaram duas informações: Nathalia não cola mais nada em chat até alguém dizer onde pode, e foi com a anotação ao lado do resumo que se achou o erro do adesivo. Nenhuma cena própria da Saúde está menor que na `main`.
 
 Conta por `presenca.py`, história principal:
 
 | Pessoa | Antes (`de1ee5d0`) | Depois |
 |---|---|---|
-| Emily | 200 (28%) | 157 (22%) |
+| Emily | 200 (28%) | 157 (21%) |
 | César | 92 (13%) | 107 (15%) |
-| Joseph | 94 (13%) | 94 (13%) |
-| Daiana | 73 (10%) | 84 (12%) |
-| Lucas | 57 (8%) | 67 (9%) |
-| Dra. Nathalia | 60 (8%) | 63 (9%) |
+| Joseph | 94 (13%) | 95 (13%) |
+| Daiana | 73 (10%) | 84 (11%) |
+| Lucas | 57 (8%) | 68 (9%) |
+| Dra. Nathalia | 60 (8%) | 64 (9%) |
 | Mateus | 38 (5%) | 38 (5%) |
 | Robert | 35 (5%) | 37 (5%) |
 | Dra. Michelle | 33 (5%) | 34 (5%) |
 | Heitor | 22 (3%) | 26 (4%), mais 2 em favores |
 | Recepção e Sônia | 10 (1%) | 11 (2%) |
-| Total | 724 | 728 |
+| Total | 724 | 731 |
 
 Emily fica com 157, e não com as 151 do debate: cinco falas do J19 vêm de outra frente. A outra é o fecho do caso da HAD, que manteve com ela o nome "informação ausente".
 
-**Lote de voz:** `entrevista-doutoras-espera.json` é da branch `evo/vozes-falas`. A versão nova está em [entrevista-doutoras-espera.json](entrevista-doutoras-espera.json), com os 15 IDs conferidos contra o roteiro. Mudaram os quatro que passaram às médicas: `27f3ed07`, `0dd8154a`, `ac5afddd` e `d30ca6ae`. É só trocar o arquivo lá.
+**Lote de voz:** as quatro respostas das médicas já estavam em `docs/vozes/lotes/entrevista-doutoras-espera.json`. Atualizei ali as quatro falas da Emily que as trocas mudaram: `55a7dacd`, `5ef1f3d7`, `21f845b6` e `be2a1d28`. Falta gravar.
+
+### Opções que entregavam a resposta
+
+- Em três perguntas, só a certa quebrava em duas linhas: `ambiguidade`, `desempenho` da cena 7 (no caso) e `requisito` (no Texto maior).
+- "Ele só manda seguir o formulário." ficava sozinha em uma linha no Texto maior. As vizinhas passaram a "Pôr essa numa linha chamada "outra"." e "Deixar essa substância de fora."
+- No Texto maior, a folha das faixas encostava nas opções. Os números testados foram para o título.
 
 ## Diferenças para os esboços
 
@@ -108,7 +124,8 @@ Entraram também as duas provas que faltavam: voltar uma fala na crise da semana
 - **"Onde eu parei":** as frases das oito semanas estão em [onde-eu-parei.md](onde-eu-parei.md), com os cuidados para ligar em `game/logic/retomada.rpy`.
 - **2D:** o comentário de `app_byebyefumo.rpy` que diz que a equipe só descobre a falha na semana 2 ficou velho com o H15.
 - **Arte:** César sentado na cadeira de madeira do consultório.
-- **Vozes:** trocar o lote da entrevista, como explicado em "Quem fala na Saúde".
+- **Vozes:** gravar o lote de espera da entrevista.
+- **Tradução:** o bloco `91f141e1` (Daiana, cena 12) ainda tem o inglês da fala antiga.
 
 ## Encaixes que fecham
 
@@ -128,11 +145,23 @@ Nada novo. As respostas do paciente de teste (cigarros por dia, tentativas, moti
 
 [Textos novos e mudados](textos-para-traducao.tsv). Saíram do inglês 13 blocos de falas cortadas; todos eram cópia do português.
 
-São 262 textos da primeira parte e mais 186 do [J05 e da divisão das falas](textos-para-traducao-j05.tsv). O inglês não foi gerado.
+São 262 textos da primeira parte e mais 189 do [J05 e da divisão das falas](textos-para-traducao-j05.tsv). O inglês não foi gerado.
 
 ## Provas
 
-Na ponta da revisão, com a main que traz a ladeira, a abertura e a leitura (`aa1522bd`):
+Na ponta desta entrega (`bdb9d52f`, com a `evo/junta` em `85079db1`):
+
+| Verificação | Resultado |
+|---|---|
+| Lint | @LINT@ |
+| `evo_saude` | @EVO@ |
+| Testes Python | 76 módulos passam; 7 falham por `FileNotFoundError`, listados abaixo |
+
+Antes disso, em `cb0012f8`, com a divisão das falas pronta: `direcao_cena` 14 de 14, `teste_animado` 16 de 16 e `versoes_joice` 26 de 26. Não repeti na ponta, porque a coordenação pediu só lint, Python e a suíte do que mudou.
+
+A `evo_saude` teve 6 falhas em `cb0012f8` e 2 em `55185f89`, todas do tamanho das opções ou da folha. As correções estão em "Opções que entregavam a resposta". O ajudante do teste também mostrava Joseph fora do lugar; no jogo ele estava certo.
+
+Na ponta da revisão da primeira parte, com a main que traz a ladeira, a abertura e a leitura (`aa1522bd`):
 
 | Suíte | Resultado |
 |---|---|
@@ -164,7 +193,9 @@ Antes da revisão:
 | `mentoria_saude_sonia` | o balcão mudou, e o segundo encontro cita o balcão |
 | `cena_olhar` e `documentos_estudos` | atravessam as cenas mudadas |
 | `temas_restantes`, com `--overwrite-screenshots` | captura as telas da rota |
-| Autopiloto da Saúde, três modos | não rodou depois do menu novo da semana 6 |
+| `mainquest_documentos`, `documentos` e `pausas_conversa` | procuram opções e falas que mudaram; ajustei os textos, mas não rodei |
+| `direcao_cena`, `teste_animado` e `versoes_joice` | passaram antes das últimas trocas e da junção |
+| Autopiloto da Saúde, três modos | não rodou depois do menu novo da semana 6 nem das perguntas do J05 |
 
 ### Testes antigos mudados
 
@@ -185,7 +216,7 @@ Seis esperavam falas que mudaram de lugar ou não conheciam as telas novas. As c
 
 - `preservacao_integracao.save_original_defaults_e_continuidade` pede um save externo que não existe nesta cópia. O teste vem desligado e só roda por pedido.
 - `temas_restantes` acusa 13 diferenças de captura quando roda sem `--overwrite-screenshots`: vários casos gravam imagens com o mesmo nome. Com a opção, 44 de 44.
-- Sete testes Python falham só por `FileNotFoundError` em `docs/arte`, `docs/catalogo` ou `docs/validacao`: `test_catalog_preservation`, `test_catalogo_extras_manifest`, `test_harmonizacao`, `test_interiores_integracao`, `test_localizacao`, `test_revisao_rayane_italo` e `test_varal_serie`. Os outros 70 módulos passam; `test_full_catalog` não rodou, como pedido.
+- Sete testes Python falham só por `FileNotFoundError` em `docs/arte`, `docs/catalogo` ou `docs/validacao`: `test_catalog_preservation`, `test_catalogo_extras_manifest`, `test_harmonizacao`, `test_interiores_integracao`, `test_localizacao`, `test_revisao_rayane_italo` e `test_varal_serie`. Os outros 76 módulos passam; `test_full_catalog` não rodou, como pedido.
 
 ### Um desvio meu
 
@@ -201,3 +232,7 @@ Seis esperavam falas que mudaram de lugar ou não conheciam as telas novas. As c
 `e6dc0f71` H15 · `8318f821` J02 · `4c7fee1b` H11 · `bd8c7715` `ta_aparelho` · `5dc61e8f` C07 · `8befe36c` P11 e relatórios · `113ab2a9` J14 · `7b485bb4` e `df44c0ec` testes antigos · `33c76e49` teclado e voz · `9ca6590e` ByeByeFumo na chegada · `7dd90a2b` reencontro na recepção
 
 Revisão: `908863de` bilhete · `55a54b3f` balcão, nome e campos · `5105cc29` palpite e bancada · `943619a8` relógio · `43e1a7a1` decisão na mesa e IDs · `a468edcd` testes
+
+J05: `bd2e5bbc`, `20e92ad4` e `de1ee5d0`
+
+Quem fala: `38bbf5f9` divisão · `d72596ab` o que tinha encurtado · `cb0012f8` passagem da bancada · `b8038824` falas naturais e tamanho das cenas · `5a718ef4` poses e ajudante · `af94f04c` lote de voz · `bdb9d52f` Texto maior
