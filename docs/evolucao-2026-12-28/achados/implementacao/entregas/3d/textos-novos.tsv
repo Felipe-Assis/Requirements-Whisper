@@ -1,60 +1,65 @@
 arquivo	linha	tipo	quem	id	texto
-game/logic/finais.rpy	251	texto			Passou no último ensaio: {casos}.
-game/logic/finais.rpy	254	texto			“{caso}” falhou, e a falha é crítica.
-game/logic/finais.rpy	255	texto			“{caso}” falhou no último ensaio.
-game/logic/finais.rpy	256	texto			“{caso}” ficou à espera de um acordo com a equipe.
-game/logic/finais.rpy	257	texto			“{caso}” foi testado antes da última mudança, e não depois dela.
-game/logic/finais.rpy	258	texto			“{caso}” chegou à entrega sem teste.
-game/logic/finais.rpy	269	texto			{decisao}: de primeira.
-game/logic/finais.rpy	269	texto			{decisao}: com ajuda.
-game/logic/finais.rpy	277	texto			Você guardou {n} de {t} registros.
-game/logic/finais.rpy	283	texto			Você escreveu e conferiu o texto com os quatro pontos da revisão.
-game/logic/finais.rpy	285	texto			Você escreveu o texto, e a conferência ficou em aberto.
-game/logic/finais.rpy	288	texto			No planejamento, entraram {n} dos {t} itens de que a entrega dependia.
-game/logic/finais.rpy	300	texto			A equipe inteira ficou à mesma distância: {nomes}.
-game/logic/finais.rpy	301	texto			Quem ficou mais perto: {nomes}.
-game/logic/finais.rpy	303	texto			Quem ficou mais distante: {nomes}.
-game/logic/finais.rpy	310	texto			Semana {s}: você foi até o fim em “{nome}”.
-game/logic/finais.rpy	310	texto			Você foi até o fim em “{nome}”.
-game/logic/finais.rpy	318	texto			Semana {s}: {passeio} ({lugar}).
-game/logic/finais.rpy	322	texto			Encontro com [NOME_JOICE] na semana {semanas}.
-game/logic/finais.rpy	323	texto			Encontros com [NOME_JOICE] nas semanas {semanas}.
+game/logic/finais.rpy	252	texto			Passou no último ensaio: {casos}.
+game/logic/finais.rpy	255	texto			“{caso}” falhou, e a falha é crítica.
+game/logic/finais.rpy	256	texto			“{caso}” falhou no último ensaio.
+game/logic/finais.rpy	257	texto			“{caso}” ficou à espera de um acordo com a equipe.
+game/logic/finais.rpy	258	texto			“{caso}” foi testado antes da última mudança, e não depois dela.
+game/logic/finais.rpy	259	texto			“{caso}” chegou à entrega sem teste.
+game/logic/finais.rpy	270	texto			{decisao}: de primeira.
+game/logic/finais.rpy	270	texto			{decisao}: com ajuda.
+game/logic/finais.rpy	278	texto			Você guardou {n} de {t} registros.
+game/logic/finais.rpy	284	texto			Você escreveu e conferiu o texto com os quatro pontos da revisão.
+game/logic/finais.rpy	286	texto			Você escreveu o texto, e a conferência ficou em aberto.
+game/logic/finais.rpy	289	texto			No planejamento, entraram {n} dos {t} itens de que a entrega dependia.
+game/logic/finais.rpy	301	texto			A equipe inteira ficou à mesma distância: {nomes}.
+game/logic/finais.rpy	302	texto			Quem ficou mais perto: {nomes}.
+game/logic/finais.rpy	304	texto			Quem ficou mais distante: {nomes}.
+game/logic/finais.rpy	308	texto			Semana 7: você viu [NOME_JOICE] testar a receita de [NOME_SAUDE_NPC_RECEPCAO].
+game/logic/finais.rpy	309	texto			Semana 7: você ajudou [NOME_ST_CEO] a escrever o texto da loja.
+game/logic/finais.rpy	310	texto			Semana 7: você ajudou [NOME_CO_DEV] com a agenda do salão da madrinha dele.
+game/logic/finais.rpy	317	texto			Semana {s}: você foi até o fim em “{nome}”.
+game/logic/finais.rpy	317	texto			Você foi até o fim em “{nome}”.
+game/logic/finais.rpy	325	texto			Semana {s}: {passeio} ({lugar}).
+game/logic/finais.rpy	329	texto			Encontro com [NOME_JOICE] na semana {semanas}.
+game/logic/finais.rpy	330	texto			Encontros com [NOME_JOICE] nas semanas {semanas}.
 game/scripts/mechanics/epilogo_vivo.rpy	37	texto			O botão do Kauã
 game/scripts/mechanics/epilogo_vivo.rpy	38	texto			A chuva na casa da Joice
 game/scripts/mechanics/epilogo_vivo.rpy	39	texto			O jantar
 game/scripts/mechanics/epilogo_vivo.rpy	59	texto			Você e o {nome} viram a ficha de exemplo que parou no meio.
 game/scripts/mechanics/epilogo_vivo.rpy	60	texto			Você e o {nome} viram os dois almoços na lista de exemplo.
-game/scripts/mechanics/epilogo_vivo.rpy	61	texto			Você e o {nome} leram a manchete de 2008.
-game/scripts/mechanics/epilogo_vivo.rpy	232	texto			No mural
-game/scripts/mechanics/epilogo_vivo.rpy	234	texto			Fica no quarto na próxima partida
-game/scripts/mechanics/epilogo_vivo.rpy	391	texto			Celular: mensagem da Bia.
-game/scripts/mechanics/epilogo_vivo.rpy	397	texto			O GranaGo me mostrou um lembrete de consulta médica.
-game/scripts/mechanics/epilogo_vivo.rpy	406	texto			Seu estágio em {n} segundos
-game/scripts/mechanics/epilogo_vivo.rpy	512	texto			Chamar outra dupla
-game/scripts/mechanics/epilogo_vivo.rpy	512	texto			Ajudar a Bia
-game/scripts/mechanics/epilogo_vivo.rpy	569	texto			Rever o curta
-game/scripts/mechanics/epilogo_vivo.rpy	575	texto			Rever o curta: {nome}
-game/scripts/mechanics/finais_tela.rpy	405	texto			A sua melhor antes desta: {letra}, {n} pontos.
-game/scripts/mechanics/finais_tela.rpy	430	texto			{n} de {t} pontos
-game/scripts/mechanics/finais_tela.rpy	430	texto			aberta
-game/scripts/mechanics/finais_tela.rpy	444	texto			Três passos
-game/scripts/mechanics/finais_tela.rpy	480	texto			Nesta partida: {n} de {t}. Na sua melhor antes desta: {m} de {t}.
-game/scripts/mechanics/finais_tela.rpy	486	texto			O jogo não guardou nenhum momento desta área.
-game/scripts/mechanics/finais_tela.rpy	500	texto			Para a próxima partida
+game/scripts/mechanics/epilogo_vivo.rpy	61	texto			Você e o {nome} leram sobre a troca do sistema que o Grupo Vértice usa desde 2008.
+game/scripts/mechanics/epilogo_vivo.rpy	249	texto			No mural
+game/scripts/mechanics/epilogo_vivo.rpy	251	texto			Fica no quarto na próxima partida
+game/scripts/mechanics/epilogo_vivo.rpy	418	texto			Celular: mensagem da Bia.
+game/scripts/mechanics/epilogo_vivo.rpy	424	texto			O GranaGo me mostrou um lembrete de consulta médica.
+game/scripts/mechanics/epilogo_vivo.rpy	433	texto			Seu estágio em {n} segundos
+game/scripts/mechanics/epilogo_vivo.rpy	541	texto			Chamar outra dupla
+game/scripts/mechanics/epilogo_vivo.rpy	541	texto			Ajudar a Bia
+game/scripts/mechanics/epilogo_vivo.rpy	596	texto			Tirar do quarto: {legenda}
+game/scripts/mechanics/epilogo_vivo.rpy	601	texto			Rever o curta
+game/scripts/mechanics/epilogo_vivo.rpy	607	texto			Rever o curta: {nome}
+game/scripts/mechanics/finais_tela.rpy	281	texto			Por sua conta: a ficha que lembra o que a pessoa já contou entrou na lista do projeto.
+game/scripts/mechanics/finais_tela.rpy	411	texto			A sua melhor antes desta: {letra}, {n} pontos.
+game/scripts/mechanics/finais_tela.rpy	436	texto			{n} de {t} pontos
+game/scripts/mechanics/finais_tela.rpy	436	texto			aberta
+game/scripts/mechanics/finais_tela.rpy	450	texto			Três passos
+game/scripts/mechanics/finais_tela.rpy	486	texto			Nesta partida: {n} de {t}. Na sua melhor antes desta: {m} de {t}.
+game/scripts/mechanics/finais_tela.rpy	492	texto			O jogo não guardou nenhum momento desta área.
+game/scripts/mechanics/finais_tela.rpy	506	texto			Para a próxima partida
 game/scripts/mechanics/quarto_objetos.rpy	26	texto			O primeiro gasto que eu lancei no GranaGo foi um café de R$ 5.
 game/scripts/mechanics/quarto_objetos.rpy	27	texto			“Anotar a hora, o lugar e o que eu fiz.” Pedido da Tainá, no primeiro dia.
 game/scripts/mechanics/quarto_objetos.rpy	28	texto			Esse café foi no dia da conta errada.
 game/scripts/mechanics/quarto_objetos.rpy	29	texto			“Total errado: quinze.” Copiei da parede de vidro da Lorena.
 game/scripts/mechanics/quarto_objetos.rpy	30	texto			Esse café foi no dia do quadro cheio de setas. O Otávio nem levantou a voz.
 game/scripts/mechanics/quarto_objetos.rpy	31	texto			“E se a rede cair no meio?” Agora eu pergunto isso até no ônibus.
-game/scripts/mechanics/quarto_objetos.rpy	32	texto			No túnel, a Lorena lançou um café de R$ 5. Apareceu uma vez só.
+game/scripts/mechanics/quarto_objetos.rpy	32	texto			Lancei um café de R$ 5 no túnel. O sinal sumiu e, quando voltou, só tinha um café na lista.
 game/scripts/mechanics/quarto_objetos.rpy	33	texto			“A Bia falou no palco.” Escrevi para não esquecer que eu estava lá.
 game/scripts/mechanics/quarto_objetos.rpy	36	texto			Esse café foi no dia em que a Emily me apresentou a equipe inteira de uma vez.
 game/scripts/mechanics/quarto_objetos.rpy	37	texto			Oito nomes numa lista. No fim do dia eu ainda trocava dois.
 game/scripts/mechanics/quarto_objetos.rpy	38	texto			Esse café foi no dia da entrevista com as doutoras.
 game/scripts/mechanics/quarto_objetos.rpy	39	texto			“Peça um caso que aconteceu.” Foi assim que apareceu o histórico perdido no plantão.
 game/scripts/mechanics/quarto_objetos.rpy	40	texto			Esse café foi na semana do bolo do Mateus. Ele não desconfiou de nada.
-game/scripts/mechanics/quarto_objetos.rpy	41	texto			“Hoje ninguém fala de bug.” Durou uma hora.
+game/scripts/mechanics/quarto_objetos.rpy	41	texto			“Hoje eu não quero ouvir falar de bug.” Aí o Joseph pediu um brigadeiro.
 game/scripts/mechanics/quarto_objetos.rpy	42	texto			Esse café foi no dia em que o sistema chegou na clínica.
 game/scripts/mechanics/quarto_objetos.rpy	43	texto			“E com mais de mil pacientes?” Essa pergunta eu não esqueço mais.
 game/scripts/mechanics/quarto_objetos.rpy	46	texto			A caneca do Jorge está no trabalho desde 2008. A minha chegou agora.
@@ -67,7 +72,9 @@ game/scripts/mechanics/quarto_objetos.rpy	52	texto			Esse café foi na madrugada
 game/scripts/mechanics/quarto_objetos.rpy	53	texto			Os seis passos da virada, na ordem. Risquei um por um.
 game/scripts/mechanics/quarto_objetos.rpy	56	texto			Caneca
 game/scripts/mechanics/quarto_objetos.rpy	56	texto			Bilhete
-game/scripts/mechanics/quarto_objetos.rpy	220	texto			Fechar.
+game/scripts/mechanics/quarto_objetos.rpy	58	texto			Risquei os seis primeiros e ainda faltava o sétimo. O Jorge religou a rotina antes das quatro.
+game/scripts/mechanics/quarto_objetos.rpy	140	texto			Tirar: {legenda}
+game/scripts/mechanics/quarto_objetos.rpy	240	texto			Fechar.
 game/story/epilogue/bastao_depois.rpy	12	texto			Seu papel ainda tá no monitor. Quem ficou com a sua mesa não deixa ninguém tirar.
 game/story/epilogue/bastao_depois.rpy	13	texto			Já escreveu isso embaixo do seu.
 game/story/epilogue/bastao_depois.rpy	14	texto			Já está na segunda folha!
@@ -90,107 +97,110 @@ game/story/epilogue/bastao_depois.rpy	113	texto			Fechar
 game/story/epilogue/bastao_depois.rpy	131	texto			Responder
 game/story/epilogue/bastao_depois.rpy	159	texto			Oi! Esta mesa era minha.
 game/story/epilogue/bastao_depois.rpy	163	texto			Aprendi na terça.
-game/story/epilogue/curta.rpy	33	texto			Tem um sofá verde no seu trabalho?? E eu te imaginando num cubículo
-game/story/epilogue/curta.rpy	34	texto			Foi na semana que eu te mostrei a planilha. Vc fingiu bem 😂
-game/story/epilogue/curta.rpy	35	texto			Eu tinha subido a escada repetindo seu nome pra não errar 🙂
-game/story/epilogue/curta.rpy	36	texto			caraca, essa mesa arrumada. tira print que não se repete kkk
-game/story/epilogue/curta.rpy	37	texto			Oxe, nessa hora eu tava era lendo a avaliação de uma estrela
-game/story/epilogue/curta.rpy	38	texto			Dez minutos depois eu já estava em outra reunião.
-game/story/epilogue/curta.rpy	41	texto			Vc guardou a da nuvem feia!! Eu não vendia essa bolsa nem com desconto 😅
-game/story/epilogue/curta.rpy	42	texto			Olha essa chuva. E a nossa roupa no varal kkk
-game/story/epilogue/curta.rpy	43	texto			Olha o Cristo sumindo na chuva!
-game/story/epilogue/curta.rpy	44	texto			que toró. e ela de boa no sofá
-game/story/epilogue/curta.rpy	45	texto			Oxe, e ela calma assim com esse temporal?
-game/story/epilogue/curta.rpy	46	texto			Com essa chuva eu fico olhando se o servidor caiu. Ela está mais tranquila.
-game/story/epilogue/curta.rpy	49	texto			Quem é a de amarelo? Ficou ótima com esse fundo azul
-game/story/epilogue/curta.rpy	50	texto			Essa é a Bia que vc tanto falava? Mandou bem
-game/story/epilogue/curta.rpy	51	texto			Da coxia eu só via as costas dela. Que bom ter essa de frente!
-game/story/epilogue/curta.rpy	52	texto			dá pra me ouvir batendo palma até na foto kkk
-game/story/epilogue/curta.rpy	53	texto			Fui contar as cadeiras e perdi a conta quando a Bia começou
-game/story/epilogue/curta.rpy	54	texto			O telão não caiu. Eu fiquei olhando só para isso.
-game/story/epilogue/curta.rpy	57	texto			Que rabo de cavalo impecável o dessa moça. Pergunta como ela prende
-game/story/epilogue/curta.rpy	58	texto			Seu primeiro dia! E eu em casa querendo saber como foi
-game/story/epilogue/curta.rpy	59	texto			Eu apresentei a equipe inteira de uma vez, né? Nem respirei 😅
-game/story/epilogue/curta.rpy	60	texto			E ninguém te avisou do tanto de reunião.
-game/story/epilogue/curta.rpy	61	texto			tô procurando quem é de costas lá no fundo. será que sou eu?
-game/story/epilogue/curta.rpy	62	texto			A porta tá aberta na foto. Depois a gente conversa sobre isso
-game/story/epilogue/curta.rpy	63	texto			Primeiro dia, e já pegou a reunião de abertura.
-game/story/epilogue/curta.rpy	64	texto			Olha a luz entrando! De tarde essa sala fica linda
-game/story/epilogue/curta.rpy	65	texto			Dá pra ver o quadro ali no canto. Tava quase vazio perto do que ficou.
-game/story/epilogue/curta.rpy	66	texto			nem mostra a cafeteira! kkk
-game/story/epilogue/curta.rpy	69	texto			O da camisa florida tem bom gosto. Quem é?
-game/story/epilogue/curta.rpy	70	texto			Tinha bolo de chocolate e vc não trouxe um pedaço?
-game/story/epilogue/curta.rpy	71	texto			A cara do Mateus na porta... Ele não desconfiou de nada
-game/story/epilogue/curta.rpy	72	texto			Eu disse que ninguém ia falar de bug, e ninguém falou. Durou uma hora.
-game/story/epilogue/curta.rpy	73	texto			minha camisa saiu bem demais nessa
-game/story/epilogue/curta.rpy	74	texto			Eu só perguntei por que tava tão quieto. Vocês me pegaram
-game/story/epilogue/curta.rpy	75	texto			Cadê eu? Devo ter ido buscar copo.
-game/story/epilogue/curta.rpy	76	texto			Olha eu ali batendo palma! O checklist de felicidade foi ideia minha
-game/story/epilogue/curta.rpy	77	texto			Bolo em cima de rodinha. Eu teria posto na mesa.
-game/story/epilogue/curta.rpy	78	texto			meu boné aparece mais que o bolo
-game/story/epilogue/curta.rpy	81	texto			Esse avental é bom, viu. E a listra do moço também
-game/story/epilogue/curta.rpy	82	texto			Eu tava nesse jantar! Fiquei fora do quadro
-game/story/epilogue/curta.rpy	83	texto			Que cozinha linda! Quem cozinhou?
-game/story/epilogue/curta.rpy	84	texto			Boa cozinha. Dá um risoto.
-game/story/epilogue/curta.rpy	85	texto			a listra dele é da cor da luz, que massa
-game/story/epilogue/curta.rpy	86	texto			Sobrou alguma coisa? Pergunto por curiosidade
-game/story/epilogue/curta.rpy	87	texto			Mesa pra quantos? Já comecei a fazer conta.
-game/story/epilogue/curta.rpy	88	texto			Que avental bonito! E tá limpo, hein
-game/story/epilogue/curta.rpy	89	texto			Cozinha organizada. Cada coisa no lugar.
-game/story/epilogue/curta.rpy	90	texto			se faltar cadeira eu como em pé, sem problema
-game/story/epilogue/curta.rpy	93	texto			Esse blazer amarelo é tudo. A tela, coitada
-game/story/epilogue/curta.rpy	94	texto			Essa tela parece a da secretaria da faculdade kkk
-game/story/epilogue/curta.rpy	95	texto			Repara no campo de baixo. Continua vazio.
-game/story/epilogue/curta.rpy	96	texto			Esse campo eu pulava. Pode contar para a Valéria.
-game/story/epilogue/curta.rpy	97	texto			eu via essa tela todo dia e nem reparava no campo vazio
-game/story/epilogue/curta.rpy	98	texto			48213. Decorei o número.
-game/story/epilogue/curta.rpy	101	texto			Quem é esse com o dedo no botão?? Ele apertou?
-game/story/epilogue/curta.rpy	102	texto			Se fosse eu já tinha apertado kkk
-game/story/epilogue/curta.rpy	103	texto			Ainda bem que o Jorge atendeu o telefone.
-game/story/epilogue/curta.rpy	104	texto			Ele tirou o dedo. Fui eu que mandei.
-game/story/epilogue/curta.rpy	105	texto			eu tava suando frio nessa hora, tá?
-game/story/epilogue/curta.rpy	106	texto			Eu pediria duas confirmações nesse botão.
-game/story/epilogue/curta.rpy	109	texto			Quem larga pizza pela metade?? Que horas eram?
-game/story/epilogue/curta.rpy	110	texto			Foi a noite que vc não voltou! A casa ficou quieta demais
-game/story/epilogue/curta.rpy	111	texto			Eu com o papel na mão e a pizza esfriando. Foi isso mesmo.
-game/story/epilogue/curta.rpy	112	texto			Eu estava com a Tia Neide. Pizza, ninguém levou.
-game/story/epilogue/curta.rpy	113	texto			eu tava fora do quadro, vendo a barra andar
-game/story/epilogue/curta.rpy	114	texto			Os seis passos. Eu ainda sei de cor.
-game/story/epilogue/curta.rpy	175	texto			olha, meu estágio em {n} segundos kkk
-game/story/epilogue/curta.rpy	206	texto			Não deu para salvar a imagem neste computador.
-game/story/epilogue/curta.rpy	207	texto			Imagem salva em {pasta}
-game/story/epilogue/curta.rpy	295	texto			Próxima imagem
-game/story/epilogue/curta.rpy	295	texto			Terminar
-game/story/epilogue/curta.rpy	300	texto			Na tela: {legenda}
-game/story/epilogue/curta.rpy	301	texto			Pular
-game/story/epilogue/curta.rpy	320	texto			escolhida
-game/story/epilogue/curta.rpy	345	texto			Qual você quer pôr na parede?
-game/story/epilogue/curta.rpy	351	texto			Só pôr na parede
-game/story/epilogue/curta.rpy	356	texto			Mandar para alguém
-game/story/epilogue/curta.rpy	361	texto			Salvar no computador
-game/story/epilogue/curta.rpy	365	texto			Agora não
-game/story/epilogue/curta.rpy	388	texto			Mandar para
-game/story/epilogue/curta.rpy	388	texto			Voltar
-game/story/epilogue/curta.rpy	416	texto			Uma frase sua, se quiser
-game/story/epilogue/curta.rpy	424	texto			Escrever
-game/story/epilogue/curta.rpy	453	texto			vai receber
-game/story/epilogue/curta.rpy	461	texto			Mandar para {nome}
-game/story/epilogue/curta.rpy	461	texto			Escolha uma pessoa
-game/story/epilogue/curta.rpy	502	texto			{legenda}, foto na parede.
-game/story/epilogue/curta.rpy	502	texto			{nome} curtiu.
-game/story/epilogue/curta.rpy	542	texto			Ver a conversa
-game/story/epilogue/curta.rpy	547	texto			Rever o curta: {nome}
-game/story/epilogue/curta.rpy	551	texto			Voltar ao quarto
-game/story/epilogue/curta.rpy	558	texto			A foto que fica no quarto guarda só qual imagem, qual empresa e quem curtiu, neste aparelho. Seu nome e seus textos não entram.
+game/story/epilogue/curta.rpy	47	texto			Tem um sofá verde no seu trabalho?? E eu te imaginando num cubículo
+game/story/epilogue/curta.rpy	48	texto			Foi na semana que eu te mostrei a planilha. Vc fingiu bem 😂
+game/story/epilogue/curta.rpy	49	texto			Eu tinha subido a escada repetindo seu nome pra não errar 🙂
+game/story/epilogue/curta.rpy	50	texto			caraca, essa mesa arrumada. tira print que não se repete kkk
+game/story/epilogue/curta.rpy	51	texto			Oxe, nessa hora eu tava era lendo a avaliação de uma estrela
+game/story/epilogue/curta.rpy	52	texto			Dez minutos depois eu já estava em outra reunião.
+game/story/epilogue/curta.rpy	55	texto			Vc guardou a da nuvem feia!! Eu não vendia essa bolsa nem com desconto 😅
+game/story/epilogue/curta.rpy	56	texto			Olha essa chuva. E a nossa roupa no varal kkk
+game/story/epilogue/curta.rpy	57	texto			Olha o Cristo sumindo na chuva!
+game/story/epilogue/curta.rpy	58	texto			que toró. e ela de boa no sofá
+game/story/epilogue/curta.rpy	59	texto			Oxe, e ela calma assim com esse temporal?
+game/story/epilogue/curta.rpy	60	texto			Com essa chuva eu fico olhando se o servidor caiu. Ela está mais tranquila.
+game/story/epilogue/curta.rpy	63	texto			Quem é a de amarelo? Ficou ótima com esse fundo azul
+game/story/epilogue/curta.rpy	64	texto			Essa é a Bia que vc tanto falava? Mandou bem
+game/story/epilogue/curta.rpy	65	texto			Da coxia eu só via as costas dela. Que bom ter essa de frente!
+game/story/epilogue/curta.rpy	66	texto			dá pra me ouvir batendo palma até na foto kkk
+game/story/epilogue/curta.rpy	67	texto			Fui contar as cadeiras e perdi a conta quando a Bia começou
+game/story/epilogue/curta.rpy	68	texto			O telão não caiu. Eu fiquei olhando só para isso.
+game/story/epilogue/curta.rpy	71	texto			Que rabo de cavalo impecável o dessa moça. Pergunta como ela prende
+game/story/epilogue/curta.rpy	72	texto			Seu primeiro dia! E eu em casa querendo saber como foi
+game/story/epilogue/curta.rpy	73	texto			Eu apresentei a equipe inteira de uma vez, né? Nem respirei 😅
+game/story/epilogue/curta.rpy	74	texto			E ninguém te avisou do tanto de reunião.
+game/story/epilogue/curta.rpy	75	texto			tô procurando quem é de costas lá no fundo. será que sou eu?
+game/story/epilogue/curta.rpy	76	texto			A porta tá aberta na foto. Depois a gente conversa sobre isso
+game/story/epilogue/curta.rpy	77	texto			Primeiro dia, e já pegou a reunião de abertura.
+game/story/epilogue/curta.rpy	78	texto			Olha a luz entrando! De tarde essa sala fica linda
+game/story/epilogue/curta.rpy	79	texto			Dá pra ver o quadro ali no canto. Tava quase vazio perto do que ficou.
+game/story/epilogue/curta.rpy	80	texto			nem mostra a cafeteira! kkk
+game/story/epilogue/curta.rpy	83	texto			O da camisa florida tem bom gosto. Quem é?
+game/story/epilogue/curta.rpy	84	texto			Tinha bolo de chocolate e vc não trouxe um pedaço?
+game/story/epilogue/curta.rpy	85	texto			A cara do Mateus na porta... Ele não desconfiou de nada
+game/story/epilogue/curta.rpy	86	texto			Olha essa festa. Eu só pedi duas coisas naquele dia, um brigadeiro e um descanso dos bugs.
+game/story/epilogue/curta.rpy	87	texto			minha camisa saiu bem demais nessa
+game/story/epilogue/curta.rpy	88	texto			Eu só perguntei por que tava tão quieto. Vocês me pegaram
+game/story/epilogue/curta.rpy	89	texto			Cadê eu? Devo ter ido buscar copo.
+game/story/epilogue/curta.rpy	90	texto			Olha eu ali batendo palma! O checklist de felicidade foi ideia minha
+game/story/epilogue/curta.rpy	91	texto			Bolo em cima de rodinha. Eu teria posto na mesa.
+game/story/epilogue/curta.rpy	92	texto			meu boné aparece mais que o bolo
+game/story/epilogue/curta.rpy	95	texto			Esse avental é bom, viu. E a listra do moço também
+game/story/epilogue/curta.rpy	96	texto			Eu tava nesse jantar! Fiquei fora do quadro
+game/story/epilogue/curta.rpy	97	texto			Que cozinha linda! Quem cozinhou?
+game/story/epilogue/curta.rpy	98	texto			Boa cozinha. Dá um risoto.
+game/story/epilogue/curta.rpy	99	texto			a listra dele é da cor da luz, que massa
+game/story/epilogue/curta.rpy	100	texto			Sobrou alguma coisa? Pergunto por curiosidade
+game/story/epilogue/curta.rpy	101	texto			Mesa pra quantos? Já comecei a fazer conta.
+game/story/epilogue/curta.rpy	102	texto			Que avental bonito! E tá limpo, hein
+game/story/epilogue/curta.rpy	103	texto			Cozinha organizada. Cada coisa no lugar.
+game/story/epilogue/curta.rpy	104	texto			se faltar cadeira eu como em pé, sem problema
+game/story/epilogue/curta.rpy	107	texto			Esse blazer amarelo é tudo. A tela, coitada
+game/story/epilogue/curta.rpy	108	texto			Essa tela parece a da secretaria da faculdade kkk
+game/story/epilogue/curta.rpy	109	texto			Repara no campo de baixo. Continua vazio.
+game/story/epilogue/curta.rpy	110	texto			Esse campo eu pulava. Pode contar para a Valéria.
+game/story/epilogue/curta.rpy	111	texto			eu via essa tela todo dia e nem reparava no campo vazio
+game/story/epilogue/curta.rpy	112	texto			48213. Decorei o número.
+game/story/epilogue/curta.rpy	115	texto			Quem é esse com o dedo no botão?? Ele apertou?
+game/story/epilogue/curta.rpy	116	texto			Se fosse eu já tinha apertado kkk
+game/story/epilogue/curta.rpy	117	texto			Ainda bem que o Jorge atendeu o telefone.
+game/story/epilogue/curta.rpy	118	texto			Ele tirou o dedo. Fui eu que mandei.
+game/story/epilogue/curta.rpy	119	texto			eu tava suando frio nessa hora, tá?
+game/story/epilogue/curta.rpy	120	texto			Eu pediria duas confirmações nesse botão.
+game/story/epilogue/curta.rpy	123	texto			Quem larga pizza pela metade?? Que horas eram?
+game/story/epilogue/curta.rpy	124	texto			Foi a noite que vc não voltou! A casa ficou quieta demais
+game/story/epilogue/curta.rpy	125	texto			Eu com o papel na mão e a pizza esfriando. Foi isso mesmo.
+game/story/epilogue/curta.rpy	126	texto			Eu estava com a Tia Neide. Pizza, ninguém levou.
+game/story/epilogue/curta.rpy	127	texto			eu tava fora do quadro, vendo a barra andar
+game/story/epilogue/curta.rpy	128	texto			Os seis passos. Eu ainda sei de cor.
+game/story/epilogue/curta.rpy	132	texto			Sete passos. O último era religar a rotina das 72 h. Ainda sei de cor.
+game/story/epilogue/curta.rpy	210	texto			olha, meu estágio em {n} segundos kkk
+game/story/epilogue/curta.rpy	242	texto			Não deu para salvar a imagem neste computador.
+game/story/epilogue/curta.rpy	243	texto			Imagem salva em {pasta}
+game/story/epilogue/curta.rpy	333	texto			Próxima imagem
+game/story/epilogue/curta.rpy	333	texto			Terminar
+game/story/epilogue/curta.rpy	338	texto			Na tela: {legenda}
+game/story/epilogue/curta.rpy	339	texto			Pular
+game/story/epilogue/curta.rpy	358	texto			escolhida
+game/story/epilogue/curta.rpy	382	texto			Qual você quer pôr na parede?
+game/story/epilogue/curta.rpy	388	texto			Só pôr na parede
+game/story/epilogue/curta.rpy	393	texto			Mandar para alguém
+game/story/epilogue/curta.rpy	398	texto			Salvar no computador
+game/story/epilogue/curta.rpy	402	texto			Agora não
+game/story/epilogue/curta.rpy	423	texto			Mandar para
+game/story/epilogue/curta.rpy	423	texto			Voltar
+game/story/epilogue/curta.rpy	451	texto			Uma frase sua, se quiser
+game/story/epilogue/curta.rpy	459	texto			Escrever
+game/story/epilogue/curta.rpy	488	texto			vai receber
+game/story/epilogue/curta.rpy	496	texto			Mandar para {nome}
+game/story/epilogue/curta.rpy	496	texto			Escolha uma pessoa
+game/story/epilogue/curta.rpy	537	texto			{legenda}, foto na parede.
+game/story/epilogue/curta.rpy	537	texto			{nome} curtiu.
+game/story/epilogue/curta.rpy	577	texto			Ver a conversa
+game/story/epilogue/curta.rpy	582	texto			Rever o curta: {nome}
+game/story/epilogue/curta.rpy	593	texto			A foto que fica no quarto guarda só qual imagem, qual empresa e quem curtiu, neste aparelho. Seu nome e seus textos não entram.
 game/story/epilogue/desfecho.rpy	145	fala	joice		A folha do lado tá vazia. Escolhe o que vai nela, que eu desenho.
 game/story/epilogue/desfecho.rpy	147	fala			{i}[NOME_JOICE] já está no banco da praça. Trouxe o caderno, um lápis e dois cafés.{/i}
+game/story/epilogue/desfecho.rpy	160	opcao			Pedir companhia para o rosto de três olhos
 game/story/epilogue/desfecho.rpy	161	fala	joice		Já era hora, esse rosto vivia sozinho. O novo vai ter um olho só, aí a média fica certa.
 game/story/epilogue/scene_epilogo_conquistas_final.rpy	152	fala			{i}A pia está vazia. [NOME_NPC_ROOMMATE] mostra o celular e guarda no bolso de novo.{/i}
 game/story/epilogue/scene_epilogo_conquistas_final.rpy	153	fala	npc_roommate		Setecentos e trinta. Viu a hora? Foi agora, e fui eu.
 game/story/epilogue/scene_epilogo_conquistas_final.rpy	155	fala	npc_roommate		Eu passei o seu estágio inteiro falando que fazia isso. Hoje eu fiz.
 game/story/epilogue/scene_epilogo_conquistas_final.rpy	157	fala	npc_roommate		O outro era do meu primo, tá? Esse é meu.
+game/story/epilogue/scene_epilogo_conquistas_final.rpy	159	opcao			Já contou para o Léo?
 game/story/epilogue/scene_epilogo_conquistas_final.rpy	160	fala	npc_roommate		Contei. Ele falou parabéns e perguntou se foi no modo sem pressa.
 game/story/epilogue/scene_epilogo_conquistas_final.rpy	161	fala	npc_roommate		Foi. E daí?
+game/story/epilogue/scene_epilogo_conquistas_final.rpy	162	opcao			Já contou para o seu primo?
 game/story/epilogue/scene_epilogo_conquistas_final.rpy	165	opcao			Faz de novo, que eu quero ver
 game/story/epilogue/scene_epilogo_conquistas_final.rpy	166	fala			{i}Ele faz. Cai tudo na sexta peça, por causa de um copo.{/i}
 game/story/epilogue/scene_epilogo_conquistas_final.rpy	167	fala	npc_roommate		Puts! Tudo bem, a foto eu já tirei.
@@ -198,100 +208,106 @@ game/story/epilogue/tres_empresas.rpy	19	texto			Clínica
 game/story/epilogue/tres_empresas.rpy	20	texto			Sabe como a clínica cadastra e avisa os pacientes.
 game/story/epilogue/tres_empresas.rpy	21	texto			Prazer, eu sou a Emily. Cuido dos requisitos do ByeByeFumo, o sistema da clínica.
 game/story/epilogue/tres_empresas.rpy	22	texto			Oi, [player_name]! Mal devolveu o crachá e já arrumou serviço?
-game/story/epilogue/tres_empresas.rpy	23	texto			GranaGo
-game/story/epilogue/tres_empresas.rpy	24	texto			Sabe o que o aplicativo recebe de fora.
-game/story/epilogue/tres_empresas.rpy	25	texto			Otávio, do GranaGo. Se entrou coisa errada no aplicativo, entrou pela minha porta.
-game/story/epilogue/tres_empresas.rpy	26	texto			[player_name]! Já te contei do dia em que ninguém me ligou? Não foi hoje.
-game/story/epilogue/tres_empresas.rpy	27	texto			Grupo Vértice
-game/story/epilogue/tres_empresas.rpy	28	texto			Sabe ler registros e achar quem fez o quê.
-game/story/epilogue/tres_empresas.rpy	29	texto			Valéria, do Grupo Vértice. Passo boa parte do dia lendo registro para saber quem fez o quê.
-game/story/epilogue/tres_empresas.rpy	30	texto			Que bom ver você de novo, [player_name]. Vamos por partes, como sempre.
-game/story/epilogue/tres_empresas.rpy	32	texto			ByeByeFumo
-game/story/epilogue/tres_empresas.rpy	32	texto			Compasso
-game/story/epilogue/tres_empresas.rpy	35	texto			Consulta da Bia marcada para quinta, 14h
-game/story/epilogue/tres_empresas.rpy	36	texto			Lembrete enviado para o GranaGo
-game/story/epilogue/tres_empresas.rpy	37	texto			Autorização da paciente: não consultada
-game/story/epilogue/tres_empresas.rpy	38	texto			Lembrete recebido e aceito
-game/story/epilogue/tres_empresas.rpy	39	texto			Aviso mostrado no celular da Bia
-game/story/epilogue/tres_empresas.rpy	45	texto			Essa é a consulta que a Bia pediu. Até aqui, tudo como ela esperava.
-game/story/epilogue/tres_empresas.rpy	46	texto			Aqui o lembrete sai da clínica. Alguém perguntou pra ela se podia?
-game/story/epilogue/tres_empresas.rpy	47	texto			Achei. A gente nem perguntou, e mandou assim mesmo.
-game/story/epilogue/tres_empresas.rpy	50	texto			Chegou, e em um minuto a gente aceitou sem estranhar. Essa porta também ficou aberta.
-game/story/epilogue/tres_empresas.rpy	51	texto			Às 08:04 ela descobriu, olhando pro celular. O erro já tinha dois minutos.
-game/story/epilogue/tres_empresas.rpy	54	texto			Marcar a consulta foi um pedido dela. Essa linha está certa.
-game/story/epilogue/tres_empresas.rpy	55	texto			Aqui o dado muda de empresa. Quando isso acontece, eu procuro quem autorizou.
-game/story/epilogue/tres_empresas.rpy	56	texto			Está escrito: não consultada. Havia um campo para isso, e a clínica mandou assim mesmo.
-game/story/epilogue/tres_empresas.rpy	57	texto			O GranaGo aceitou sem conferir a autorização. Faltou uma pergunta de cada lado.
-game/story/epilogue/tres_empresas.rpy	58	texto			Aqui a Bia descobre. O problema começou antes.
-game/story/epilogue/tres_empresas.rpy	62	texto			Só com autorização da pessoa
-game/story/epilogue/tres_empresas.rpy	63	texto			Sempre, com um aviso
-game/story/epilogue/tres_empresas.rpy	64	texto			Nunca. Desligar a troca
-game/story/epilogue/tres_empresas.rpy	67	texto			Apagar e contar para a Bia
-game/story/epilogue/tres_empresas.rpy	68	texto			Apagar sem contar
-game/story/epilogue/tres_empresas.rpy	69	texto			Deixar como está
-game/story/epilogue/tres_empresas.rpy	74	texto			Eu ponho a pergunta na recepção, junto do cadastro. É uma frase a mais.
-game/story/epilogue/tres_empresas.rpy	75	texto			Avisar, a gente avisa. Perguntar é que continua faltando.
-game/story/epilogue/tres_empresas.rpy	76	texto			Tem paciente que gosta do lembrete. Vou ter que explicar por que ele sumiu.
-game/story/epilogue/tres_empresas.rpy	79	texto			E do nosso lado, lembrete sem autorização volta pra quem mandou.
-game/story/epilogue/tres_empresas.rpy	80	texto			O aviso chega direitinho. Só não tem onde tocar em não.
-game/story/epilogue/tres_empresas.rpy	81	texto			Desligar eu desligo hoje. Difícil é quem usava entender o motivo.
-game/story/epilogue/tres_empresas.rpy	84	texto			E fica registrado quem perguntou, quando, e o que a pessoa respondeu.
-game/story/epilogue/tres_empresas.rpy	85	texto			Registro nós vamos ter. Autorização, ainda não.
-game/story/epilogue/tres_empresas.rpy	86	texto			Resolve o risco. E leva junto a parte que ajudava.
-game/story/epilogue/tres_empresas.rpy	90	texto			Agora ele pergunta antes! Era só isso que eu queria.
-game/story/epilogue/tres_empresas.rpy	91	texto			Então ele me avisa, mas eu não posso dizer não?
-game/story/epilogue/tres_empresas.rpy	92	texto			Seguro ficou. Só que agora não vem lembrete nenhum, nem o que eu queria.
-game/story/epilogue/tres_empresas.rpy	95	texto			E vocês me contaram o que já tinha saído. Isso eu não esperava. Gostei.
-game/story/epilogue/tres_empresas.rpy	96	texto			Mas o lembrete antigo sumiu, e ninguém me explicou nada. Fiquei achando que era defeito.
-game/story/epilogue/tres_empresas.rpy	97	texto			Mas o lembrete antigo continua aqui, olha. O que já foi mandado não conta?
-game/story/epilogue/tres_empresas.rpy	101	texto			Aqui é a Emily, do ByeByeFumo. 
-game/story/epilogue/tres_empresas.rpy	101	texto			A Bia me contou do lembrete. Amanhã eu vejo se aconteceu com mais alguém da clínica.
-game/story/epilogue/tres_empresas.rpy	102	texto			Aqui é o Otávio, do GranaGo. 
-game/story/epilogue/tres_empresas.rpy	102	texto			A Bia me contou do lembrete. Agora eu quero saber o que mais a gente aceita sem perguntar.
-game/story/epilogue/tres_empresas.rpy	103	texto			Aqui é a Valéria, do Grupo Vértice. 
-game/story/epilogue/tres_empresas.rpy	103	texto			A Bia me contou do caso. Fiquei com uma pergunta: daqui a seis meses, quem confere se a regra ainda vale?
-game/story/epilogue/tres_empresas.rpy	121	texto			Trabalhou com você nesta partida.
-game/story/epilogue/tres_empresas.rpy	123	texto			Você já concluiu esta rota. Nesta partida, vocês ainda não se conhecem.
-game/story/epilogue/tres_empresas.rpy	124	texto			Rota ainda não jogada. Vocês ainda não se conhecem.
-game/story/epilogue/tres_empresas.rpy	128	texto			Oi! Aqui é a Bia, eu uso o GranaGo. Me falaram do seu estágio no campus.
-game/story/epilogue/tres_empresas.rpy	130	texto			O GranaGo me mostrou um lembrete de consulta médica.
-game/story/epilogue/tres_empresas.rpy	131	texto			Eu nunca contei isso pro aplicativo!
-game/story/epilogue/tres_empresas.rpy	132	texto			Vc conhece alguém que possa me ajudar a descobrir de onde saiu?
-game/story/epilogue/tres_empresas.rpy	202	fala			{i}No dia seguinte, vocês se encontram na torre do Grupo Vértice.{/i}
-game/story/epilogue/tres_empresas.rpy	206	fala			{i}No dia seguinte, vocês se encontram no casarão do GranaGo.{/i}
-game/story/epilogue/tres_empresas.rpy	215	fala			{i}O registro está aberto na tela. São cinco linhas, das 08:00 às 08:04.{/i}
-game/story/epilogue/tres_empresas.rpy	244	fala			{i}A Bia ainda está na mesma mesa. Ela vira o celular para vocês e lê de novo.{/i}
-game/story/epilogue/tres_empresas.rpy	246	fala			{i}Depois das cinco, a Bia encontra vocês no casarão. Ela abre o celular antes de sentar.{/i}
-game/story/epilogue/tres_empresas.rpy	250	fala	st_estudante		[emp_fala]
-game/story/epilogue/tres_empresas.rpy	258	opcao			Vamos deixar assim.
-game/story/epilogue/tres_empresas.rpy	260	opcao			Dá para mexer mais na regra.
-game/story/epilogue/tres_empresas.rpy	264	fala	st_estudante		Mexer no quê? Tá, me mostra. Eu espero aqui.
-game/story/epilogue/tres_empresas.rpy	266	fala	st_estudante		Dá? Então mexe. Eu espero aqui.
-game/story/epilogue/tres_empresas.rpy	274	fala	st_estudante		Vou contar pra Joana. Ela também usa e nunca olhou essas coisas.
-game/story/epilogue/tres_empresas.rpy	276	fala	st_estudante		Tá. Pelo menos agora eu sei de onde veio.
-game/story/epilogue/tres_empresas.rpy	298	texto			Quem pode ajudar a Bia?
-game/story/epilogue/tres_empresas.rpy	299	texto			Escolha duas pessoas. Rotas que você já concluiu: {rotas}.
-game/story/epilogue/tres_empresas.rpy	316	texto			Escolhida.
-game/story/epilogue/tres_empresas.rpy	332	texto			Agora não
-game/story/epilogue/tres_empresas.rpy	336	texto			Reunir as duas pessoas
-game/story/epilogue/tres_empresas.rpy	357	texto			O caminho do lembrete
-game/story/epilogue/tres_empresas.rpy	358	texto			Em qual linha faltou perguntar à Bia? Abra uma linha para ouvir.
-game/story/epilogue/tres_empresas.rpy	367	texto			já ouvida
-game/story/epilogue/tres_empresas.rpy	385	texto			Comece pela linha que você achar mais estranha.
-game/story/epilogue/tres_empresas.rpy	391	texto			Combinar a nova regra
-game/story/epilogue/tres_empresas.rpy	411	texto			A nova regra
-game/story/epilogue/tres_empresas.rpy	412	texto			A clínica pode mandar lembrete para outro aplicativo?
-game/story/epilogue/tres_empresas.rpy	422	texto			E o que já foi mandado?
-game/story/epilogue/tres_empresas.rpy	432	texto			Mostrar para a Bia
-game/story/epilogue/tres_empresas.rpy	439	texto			O celular da Bia
-game/story/epilogue/tres_empresas.rpy	445	texto			Escolha a primeira parte da regra e veja aqui como fica.
-game/story/epilogue/tres_empresas.rpy	447	texto			Da próxima vez
-game/story/epilogue/tres_empresas.rpy	449	texto			A sua clínica quer mostrar lembretes de consulta aqui. Você permite?
-game/story/epilogue/tres_empresas.rpy	449	texto			Permitir
-game/story/epilogue/tres_empresas.rpy	449	texto			Não permitir
-game/story/epilogue/tres_empresas.rpy	451	texto			Consulta na quinta, 14h. Enviado pela sua clínica.
-game/story/epilogue/tres_empresas.rpy	453	texto			Nenhum lembrete.
-game/story/epilogue/tres_empresas.rpy	455	texto			Sobre o que já foi mandado
-game/story/epilogue/tres_empresas.rpy	457	texto			Enviamos um lembrete ao GranaGo sem a sua autorização. Ele já foi apagado.
-game/story/epilogue/tres_empresas.rpy	459	texto			O lembrete antigo sumiu, sem explicação.
-game/story/epilogue/tres_empresas.rpy	461	texto			Consulta na quinta, 14h. Lembrete antigo, ainda aqui.
+game/story/epilogue/tres_empresas.rpy	23	texto			Oi de novo, [player_name]! Hoje eu já vim com o cadastro da clínica aberto.
+game/story/epilogue/tres_empresas.rpy	24	texto			GranaGo
+game/story/epilogue/tres_empresas.rpy	25	texto			Sabe o que o aplicativo recebe de fora.
+game/story/epilogue/tres_empresas.rpy	26	texto			Sou o Otávio, do GranaGo. Me diz a hora que apareceu o aviso, que eu procuro aqui por onde ele entrou.
+game/story/epilogue/tres_empresas.rpy	27	texto			[player_name]! Já te contei do dia em que ninguém me ligou? Não foi hoje.
+game/story/epilogue/tres_empresas.rpy	28	texto			De novo eu, [player_name]. Já deixei a lista de avisos aberta aqui.
+game/story/epilogue/tres_empresas.rpy	29	texto			Grupo Vértice
+game/story/epilogue/tres_empresas.rpy	30	texto			Sabe ler registros e achar quem fez o quê.
+game/story/epilogue/tres_empresas.rpy	31	texto			Valéria, do Grupo Vértice. Passo boa parte do dia lendo registro para saber quem fez o quê.
+game/story/epilogue/tres_empresas.rpy	32	texto			Que bom ver você de novo, [player_name]. Vamos por partes, como sempre.
+game/story/epilogue/tres_empresas.rpy	33	texto			Que bom que você me chamou outra vez, [player_name]. Vamos ler o registro com calma.
+game/story/epilogue/tres_empresas.rpy	35	texto			ByeByeFumo
+game/story/epilogue/tres_empresas.rpy	35	texto			Compasso
+game/story/epilogue/tres_empresas.rpy	38	texto			Consulta da Bia marcada para quinta, 14h
+game/story/epilogue/tres_empresas.rpy	39	texto			Lembrete enviado para o GranaGo
+game/story/epilogue/tres_empresas.rpy	40	texto			Autorização da paciente: não consultada
+game/story/epilogue/tres_empresas.rpy	41	texto			Lembrete recebido e aceito
+game/story/epilogue/tres_empresas.rpy	42	texto			Aviso mostrado no celular da Bia
+game/story/epilogue/tres_empresas.rpy	48	texto			Essa é a consulta que a Bia pediu. Até aqui, tudo como ela esperava.
+game/story/epilogue/tres_empresas.rpy	49	texto			Aqui o lembrete sai da clínica. Alguém perguntou pra ela se podia?
+game/story/epilogue/tres_empresas.rpy	50	texto			Achei. A gente nem perguntou, e mandou assim mesmo.
+game/story/epilogue/tres_empresas.rpy	53	texto			Saiu da clínica às oito e dois. Às oito e três o GranaGo já tinha aceitado, sem conferir se a Bia deixou.
+game/story/epilogue/tres_empresas.rpy	54	texto			Às 08:04 ela descobriu, olhando pro celular. O erro já tinha dois minutos.
+game/story/epilogue/tres_empresas.rpy	57	texto			Marcar a consulta foi um pedido dela. Essa linha está certa.
+game/story/epilogue/tres_empresas.rpy	58	texto			Aqui o dado muda de empresa. Quando isso acontece, eu procuro quem autorizou.
+game/story/epilogue/tres_empresas.rpy	59	texto			Está escrito: não consultada. Havia um campo para isso, e a clínica mandou assim mesmo.
+game/story/epilogue/tres_empresas.rpy	60	texto			O GranaGo aceitou sem conferir a autorização. Faltou uma pergunta de cada lado.
+game/story/epilogue/tres_empresas.rpy	61	texto			Aqui a Bia descobre. O problema começou antes.
+game/story/epilogue/tres_empresas.rpy	65	texto			Só com autorização da pessoa
+game/story/epilogue/tres_empresas.rpy	66	texto			Sempre, com um aviso
+game/story/epilogue/tres_empresas.rpy	67	texto			Nunca. Desligar a troca
+game/story/epilogue/tres_empresas.rpy	70	texto			Apagar e contar para a Bia
+game/story/epilogue/tres_empresas.rpy	71	texto			Apagar sem contar
+game/story/epilogue/tres_empresas.rpy	72	texto			Deixar como está
+game/story/epilogue/tres_empresas.rpy	77	texto			Eu ponho a pergunta na recepção, junto do cadastro. É uma frase a mais.
+game/story/epilogue/tres_empresas.rpy	78	texto			Avisar, a gente avisa. Perguntar é que continua faltando.
+game/story/epilogue/tres_empresas.rpy	79	texto			Tem paciente que gosta do lembrete. Vou ter que explicar por que ele sumiu.
+game/story/epilogue/tres_empresas.rpy	82	texto			E do nosso lado, lembrete sem autorização volta pra quem mandou.
+game/story/epilogue/tres_empresas.rpy	83	texto			O aviso chega direitinho. Só não tem onde tocar em não.
+game/story/epilogue/tres_empresas.rpy	84	texto			Desligar eu desligo hoje. Difícil é quem usava entender o motivo.
+game/story/epilogue/tres_empresas.rpy	87	texto			E fica registrado quem perguntou, quando, e o que a pessoa respondeu.
+game/story/epilogue/tres_empresas.rpy	88	texto			Registro nós vamos ter. Autorização, ainda não.
+game/story/epilogue/tres_empresas.rpy	89	texto			A clínica para de mandar os lembretes. E como fica quem pediu para receber?
+game/story/epilogue/tres_empresas.rpy	93	texto			Agora ele pergunta antes! Era só isso que eu queria.
+game/story/epilogue/tres_empresas.rpy	94	texto			Então ele me avisa, mas eu não posso dizer não?
+game/story/epilogue/tres_empresas.rpy	95	texto			Peraí, se eu quiser que ele me lembre da consulta de quinta, também não dá mais?
+game/story/epilogue/tres_empresas.rpy	98	texto			Ah, e aqui diz que vocês apagaram o primeiro aviso. Gostei de saber. Eu ia ficar procurando ele.
+game/story/epilogue/tres_empresas.rpy	99	texto			Mas o lembrete antigo sumiu, e ninguém me explicou nada. Fiquei achando que era defeito.
+game/story/epilogue/tres_empresas.rpy	100	texto			Mas o lembrete antigo continua aqui, olha. O que já foi mandado não conta?
+game/story/epilogue/tres_empresas.rpy	105	texto			Aqui é a Emily, do ByeByeFumo. 
+game/story/epilogue/tres_empresas.rpy	105	texto			A Bia me contou do lembrete. 
+game/story/epilogue/tres_empresas.rpy	105	texto			Amanhã eu vejo se aconteceu com mais alguém da clínica.
+game/story/epilogue/tres_empresas.rpy	106	texto			Aqui é o Otávio, do GranaGo. 
+game/story/epilogue/tres_empresas.rpy	106	texto			Agora eu quero saber o que mais a gente aceita sem perguntar.
+game/story/epilogue/tres_empresas.rpy	107	texto			Aqui é a Valéria, do Grupo Vértice. 
+game/story/epilogue/tres_empresas.rpy	107	texto			A Bia me contou do caso. 
+game/story/epilogue/tres_empresas.rpy	107	texto			Fiquei com uma pergunta: daqui a seis meses, quem confere se a regra ainda vale?
+game/story/epilogue/tres_empresas.rpy	109	texto			A Bia me mostrou a regra nova. 
+game/story/epilogue/tres_empresas.rpy	130	texto			Trabalhou com você nesta partida.
+game/story/epilogue/tres_empresas.rpy	132	texto			Vocês se conheceram ajudando a Bia.
+game/story/epilogue/tres_empresas.rpy	134	texto			Você já concluiu esta rota. Nesta partida, vocês ainda não se conhecem.
+game/story/epilogue/tres_empresas.rpy	135	texto			Rota ainda não jogada. Vocês ainda não se conhecem.
+game/story/epilogue/tres_empresas.rpy	139	texto			Oi! Aqui é a Bia, eu uso o GranaGo. Me falaram do seu estágio no campus.
+game/story/epilogue/tres_empresas.rpy	141	texto			O GranaGo me mostrou um lembrete de consulta médica.
+game/story/epilogue/tres_empresas.rpy	142	texto			Eu nunca contei isso pro aplicativo!
+game/story/epilogue/tres_empresas.rpy	143	texto			Vc conhece alguém que possa me ajudar a descobrir de onde saiu?
+game/story/epilogue/tres_empresas.rpy	224	fala			{i}No dia seguinte, vocês se encontram na torre do Grupo Vértice.{/i}
+game/story/epilogue/tres_empresas.rpy	228	fala			{i}No dia seguinte, vocês se encontram no casarão do GranaGo.{/i}
+game/story/epilogue/tres_empresas.rpy	237	fala			{i}O registro está aberto na tela. São cinco linhas, das 08:00 às 08:04.{/i}
+game/story/epilogue/tres_empresas.rpy	266	fala			{i}A Bia ainda está na mesma mesa. Ela vira o celular para vocês e lê de novo.{/i}
+game/story/epilogue/tres_empresas.rpy	268	fala			{i}Depois das cinco, a Bia encontra vocês no casarão. Ela abre o celular antes de sentar.{/i}
+game/story/epilogue/tres_empresas.rpy	280	opcao			Vamos deixar assim.
+game/story/epilogue/tres_empresas.rpy	282	opcao			Dá para mexer mais na regra.
+game/story/epilogue/tres_empresas.rpy	286	fala	st_estudante		Mexer no quê? Tá, me mostra. Eu espero aqui.
+game/story/epilogue/tres_empresas.rpy	288	fala	st_estudante		Dá? Então mexe. Eu espero aqui.
+game/story/epilogue/tres_empresas.rpy	296	fala	st_estudante		Vou contar pra Joana. Ela também usa e nunca olhou essas coisas.
+game/story/epilogue/tres_empresas.rpy	298	fala	st_estudante		Tá. Pelo menos agora eu sei de onde veio.
+game/story/epilogue/tres_empresas.rpy	320	texto			Quem pode ajudar a Bia?
+game/story/epilogue/tres_empresas.rpy	321	texto			Escolha duas pessoas. Rotas que você já concluiu: {rotas}.
+game/story/epilogue/tres_empresas.rpy	338	texto			Escolhida.
+game/story/epilogue/tres_empresas.rpy	354	texto			Agora não
+game/story/epilogue/tres_empresas.rpy	358	texto			Reunir as duas pessoas
+game/story/epilogue/tres_empresas.rpy	379	texto			O caminho do lembrete
+game/story/epilogue/tres_empresas.rpy	380	texto			Em qual linha faltou perguntar à Bia? Abra uma linha para ouvir.
+game/story/epilogue/tres_empresas.rpy	389	texto			já ouvida
+game/story/epilogue/tres_empresas.rpy	407	texto			Comece pela linha que você achar mais estranha.
+game/story/epilogue/tres_empresas.rpy	413	texto			Combinar a nova regra
+game/story/epilogue/tres_empresas.rpy	433	texto			A nova regra
+game/story/epilogue/tres_empresas.rpy	434	texto			A clínica pode mandar lembrete para outro aplicativo?
+game/story/epilogue/tres_empresas.rpy	444	texto			E o que já foi mandado?
+game/story/epilogue/tres_empresas.rpy	454	texto			Mostrar para a Bia
+game/story/epilogue/tres_empresas.rpy	462	texto			O celular da Bia
+game/story/epilogue/tres_empresas.rpy	468	texto			Escolha a primeira parte da regra e veja aqui como fica.
+game/story/epilogue/tres_empresas.rpy	470	texto			Da próxima vez
+game/story/epilogue/tres_empresas.rpy	472	texto			A sua clínica quer mostrar lembretes de consulta aqui. Você permite?
+game/story/epilogue/tres_empresas.rpy	472	texto			Permitir
+game/story/epilogue/tres_empresas.rpy	472	texto			Não permitir
+game/story/epilogue/tres_empresas.rpy	474	texto			Consulta na quinta, 14h. Enviado pela sua clínica.
+game/story/epilogue/tres_empresas.rpy	476	texto			Nenhum lembrete.
+game/story/epilogue/tres_empresas.rpy	478	texto			Sobre o que já foi mandado
+game/story/epilogue/tres_empresas.rpy	480	texto			Enviamos um lembrete ao GranaGo sem a sua autorização. Ele já foi apagado.
+game/story/epilogue/tres_empresas.rpy	482	texto			O lembrete antigo sumiu, sem explicação.
+game/story/epilogue/tres_empresas.rpy	484	texto			Consulta na quinta, 14h. Lembrete antigo, ainda aqui.
