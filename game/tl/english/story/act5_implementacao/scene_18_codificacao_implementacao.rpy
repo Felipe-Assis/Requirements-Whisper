@@ -118,7 +118,7 @@ translate english scene_18_codificacao_implementacao_b5a75190:
 translate english scene_18_codificacao_implementacao_fb53800f:
 
     # developer_coding "[feedback_coding]"
-    developer_coding "[feedback_coding!t]"
+    developer_coding "[feedback_coding]"
 
 # game/story/act5_implementacao/scene_18_codificacao_implementacao.rpy:102
 translate english scene_18_codificacao_implementacao_8afc532b:
