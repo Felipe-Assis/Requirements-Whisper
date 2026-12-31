@@ -1,0 +1,59 @@
+[
+  {
+    "id": "positive",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem ? a ?ncora definitiva: preserve perfeitamente a identidade infantil, propor??o do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com el?sticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petr?leo, pequeno planeta bordado do lado esquerdo DELA, bermud?o cargo verde-petr?leo at? os joelhos com dois bolsos com aba, meias curtas creme e os mesmos t?nis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, n?o copie os adultos. Mesm?ssimo tra?o escuro com leve textura de l?pis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acess?rios a mais, sem pose adulta. M?os naturais, cinco dedos por m?o, exatamente dois bra?os e duas pernas. Personagem ?nica inteira, dos coques aos cal?ados, centralizada com pequena margem, 1024?1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem ch?o nem sombra projetada, nenhuma letra, nenhuma moldura. Rindo de uma brincadeira: sobrancelhas erguidas, olhos fechados em arcos alegres, boca aberta de risada com fileira branca simples e l?ngua, bochechas erguidas, rosto levemente virado para a direita de quem v?. Ombros um pouco erguidos, tronco ligeiramente inclinado para a frente, as duas m?os continuam enfiadas nos bolsos como na refer?ncia, p?s no ch?o.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "teimando",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem ? a ?ncora definitiva: preserve perfeitamente a identidade infantil, propor??o do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com el?sticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petr?leo, pequeno planeta bordado do lado esquerdo DELA, bermud?o cargo verde-petr?leo at? os joelhos com dois bolsos com aba, meias curtas creme e os mesmos t?nis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, n?o copie os adultos. Mesm?ssimo tra?o escuro com leve textura de l?pis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acess?rios a mais, sem pose adulta. M?os naturais, cinco dedos por m?o, exatamente dois bra?os e duas pernas. Personagem ?nica inteira, dos coques aos cal?ados, centralizada com pequena margem, 1024?1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem ch?o nem sombra projetada, nenhuma letra, nenhuma moldura. TEIMANDO. Os dois bra?os cruzados em frente ao peito com uma m?o apoiada sobre o bra?o oposto e a outra escondida, anatomia clara e natural. P?s firmes afastados, queixo um pouco alto e rosto voltado para a direita de quem v?. Sobrancelhas se aproximam e descem sobre os olhos, olhar lateral desconfiado para a direita, boca pequena fechada num biquinho infantil de teimosia.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "thinking",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem ? a ?ncora definitiva: preserve perfeitamente a identidade infantil, propor??o do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com el?sticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petr?leo, pequeno planeta bordado do lado esquerdo DELA, bermud?o cargo verde-petr?leo at? os joelhos com dois bolsos com aba, meias curtas creme e os mesmos t?nis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, n?o copie os adultos. Mesm?ssimo tra?o escuro com leve textura de l?pis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acess?rios a mais, sem pose adulta. M?os naturais, cinco dedos por m?o, exatamente dois bra?os e duas pernas. Personagem ?nica inteira, dos coques aos cal?ados, centralizada com pequena margem, 1024?1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem ch?o nem sombra projetada, nenhuma letra, nenhuma moldura. PENSANDO. De p?, mesmo corpo e mesma posi??o dos p?s. Uma m?o continua no bolso, a outra segura um pequeno bast?o de giz escolar branco opaco e grosso de 6 cm com ponta chata entre o polegar e o indicador na altura do ombro, longe da boca. Cabe?a levemente inclinada, olhos desviados para cima ? direita de quem v?, sobrancelhas desiguais franzidas de concentra??o, boca fechada de canto quase fazendo bico.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "apontando",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem ? a ?ncora definitiva: preserve perfeitamente a identidade infantil, propor??o do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com el?sticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petr?leo, pequeno planeta bordado do lado esquerdo DELA, bermud?o cargo verde-petr?leo at? os joelhos com dois bolsos com aba, meias curtas creme e os mesmos t?nis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, n?o copie os adultos. Mesm?ssimo tra?o escuro com leve textura de l?pis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acess?rios a mais, sem pose adulta. M?os naturais, cinco dedos por m?o, exatamente dois bra?os e duas pernas. Personagem ?nica inteira, dos coques aos cal?ados, centralizada com pequena margem, 1024?1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem ch?o nem sombra projetada, nenhuma letra, nenhuma moldura. Apontando para a DIREITA da imagem, explicando uma jogada. Olhar e corpo virados em tr?s quartos para a direita de quem v?. O bra?o ? direita da imagem est? estendido na diagonal para baixo e o dedo indicador, totalmente vis?vel, aponta uma casa imagin?ria no ch?o, outros dedos recolhidos com naturalidade. A outra m?o no bolso. Sobrancelhas arqueadas, olhos abertos atentos, boca ligeiramente aberta de quem fala animada. Pernas firmes e p?s apoiados. Nenhum objeto.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "apontando_giz",
+    "prompt": "Edite somente pequenos detalhes desta mesma pose da crian?a Yasmin em PNG RGBA 1024?1536 transparente, preserve toda a identidade exatamente, mesmo cabelo, corpo, propor??o infantil e rosto, roupa, pose e enquadramento. A m?o com que aponta para baixo agora segura um pedacinho de giz escolar branco bem vis?vel entre os dedos, apontando com a ponta do giz para o ch?o, dedos infantis bem desenhados. Duas marquinhas esbranqui?adas finas de p? de giz escolar no bolso cargo externo do lado esquerdo de quem v?. Nos bicos creme dos dois t?nis laranja dois ou tr?s riscos pequenos discretos de quem brinca no ch?o, leve desgaste, sem sujeira. Sem outros objetos. N?o mude nenhum outro pixel. Sem fundo, sombra no ch?o ou halo.",
+    "refs": [],
+    "espacial": false,
+    "depends": "apontando"
+  },
+  {
+    "id": "giz",
+    "prompt": "Use case: identity-preserve. Edite a primeira figura de jogo para uma pose diferente da mesma Yasmin de DEZ ANOS. A primeira imagem ? a ?ncora definitiva: preserve perfeitamente a identidade infantil, propor??o do corpo, cor da pele, contorno das bochechas, formato e escala do rosto e olhos, cor dos olhos castanho-escuros com um brilho branco simples, sobrancelhas grossas expressivas, nariz curtinho, boca simples e os dois coques crespos com el?sticos laranja e um cachinho sobre a testa. Preserve A MESMA roupa de brincar coberta e folgada em cada detalhe: camiseta amarela com gola e punhos verde-petr?leo, pequeno planeta bordado do lado esquerdo DELA, bermud?o cargo verde-petr?leo at? os joelhos com dois bolsos com aba, meias curtas creme e os mesmos t?nis de velcro laranja com duas tiras e bico creme. Use as outras imagens somente como guia de estilo C, n?o copie os adultos. Mesm?ssimo tra?o escuro com leve textura de l?pis, cor chapada e sombra simples de um tom. Sem maquiagem, sem acess?rios a mais, sem pose adulta. M?os naturais, cinco dedos por m?o, exatamente dois bra?os e duas pernas. Personagem ?nica inteira, dos coques aos cal?ados, centralizada com pequena margem, 1024?1536 vertical PNG RGBA em fundo TOTALMENTE TRANSPARENTE, sem fundo pintado, sem ch?o nem sombra projetada, nenhuma letra, nenhuma moldura. Mude a pose do corpo inteiro. AGACHADA bem baixinho, em tr?s quartos de perfil olhando para a direita da imagem e para baixo, desenhando no ch?o com um pequeno bast?o cil?ndrico de GIZ BRANCO DE ESCOLA entre os dedos da m?o direita dela, ponta tocando o ch?o invis?vel na frente dos p?s. Joelhos dobrados e calcanhares perto das n?degas, equilibrada sobre os dois t?nis, o outro bra?o apoiado no outro joelho. Postura pr?tica de uma crian?a concentrada. Cabe?a baixa, olhando atentamente o giz, sobrancelhas levemente franzidas, boca fechada. A mesma propor??o natural inclusive mesma escala de cabe?a em rela??o a suas pernas dobradas e ao tronco. N?o desenhar piso, escrita, tra?o nem marca de giz, nem sombra. Figura inteira agachada, n?o de p? nem ajoelhada, dois t?nis vis?veis.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/yasmin-a.png",
+      "docs/arte/referencias/estilo-c-emily.png",
+      "docs/arte/referencias/estilo-c-rostos.png"
+    ],
+    "espacial": false
+  }
+]
