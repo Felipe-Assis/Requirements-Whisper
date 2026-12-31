@@ -569,7 +569,9 @@ screen notebook_favores(cores, tam):
                                 spacing 8
                                 xsize 508
                                 text __(favor["titulo"]) style "caderno_texto" size tam bold True
-                                text (_("Aceito · semana {semana}").format(semana=favor["semana"]) + (_(" · concluído") if favor["concluido"] else _(" · em andamento"))) style "caderno_dica" size (tam - 4)
+                                # O convite de Joice pode ser aceito fora do tempo livre, sem número de semana.
+                                text ((_("Aceito · semana {semana}").format(semana=favor["semana"]) if favor["semana"] else _("Aceito")) + (_(" · concluído") if favor["concluido"] else _(" · em andamento"))) style "caderno_dica" size (tam - 4)
+                                use notebook_favor_aonde(favor, cores, tam)
                                 text __(favor["resumo"]) style "caderno_texto" size (tam - 2)
                                 for titulo, situacao in favor["etapas"] + favor["objetos"]:
                                     text (titulo + " · " + situacao) style "caderno_dica" size (tam - 5) substitute False
@@ -586,6 +588,40 @@ screen notebook_favores(cores, tam):
                                 text _("Apelido combinado entre vocês: {nome}").format(nome=jardim["nome"]) style "caderno_dica" size (tam - 5) substitute False
                             if jardim["tigela"]:
                                 text _("A tigela foi entregue à pessoa responsável.") style "caderno_dica" size (tam - 5)
+
+
+# O que falta, onde, com quem e até quando. Os dados são da 2A (favor_aonde, favor_a_devolver e o mapa_aonde).
+screen notebook_favor_aonde(favor, cores, tam):
+    if hasattr(store, "favor_aonde"):
+        $ onde = favor_aonde(favor["id"]) if not favor["concluido"] else None
+        $ devolver = favor_a_devolver(favor["id"])
+        if onde or devolver:
+            frame:
+                background Solid(cores["suave"])
+                padding (16, 12)
+                xfill True
+                vbox:
+                    spacing 6
+                    if onde:
+                        text (_("Agora: ") + onde["etapa"]) style "caderno_texto" size (tam - 2) bold True substitute False id ("favor_agora_" + favor["id"])
+                        if onde["gente"]:
+                            hbox:
+                                spacing 10
+                                for cid in onde["gente"][:3]:
+                                    add im_retrato(cid, 64)
+                        text onde["sala"] style "caderno_texto" size (tam - 4) bold True substitute False
+                        text onde["quando"] style "caderno_texto" size (tam - 4) substitute False
+                        text onde["custo"] style "caderno_dica" size (tam - 5) substitute False
+                        if onde["motivo"]:
+                            text onde["motivo"] style "caderno_texto" size (tam - 4) bold True substitute False id ("favor_motivo_" + favor["id"])
+                    for nome, dono in devolver:
+                        text __("O que ficou comigo: {nome}, de {dono}.").format(nome=nome, dono=dono) style "caderno_texto" size (tam - 4) substitute False
+                    if onde:
+                        textbutton _("Ver no mapa"):
+                            style "caderno_botao"
+                            text_size (tam - 2)
+                            id ("favor_mapa_" + favor["id"])
+                            action Show("mapa_aonde", favor_id=favor["id"])
 
 
 screen notebook_conquistas_pagina(cores, tam):

@@ -58,6 +58,15 @@ init python in rw_nb2:
         renpy.get_screen("history").visit_all(olhar)
         return pares
 
+    def textos():
+        """Todo texto à vista ou por rolar no notebook."""
+        achados = []
+        def olhar(d):
+            if isinstance(d, renpy.text.text.Text):
+                achados.append("".join(t for t in d.text if isinstance(t, str)))
+        renpy.get_screen("notebook_registros").visit_all(olhar)
+        return achados
+
     def letras_fora():
         """Textos do notebook que não leem gui.notebook_font."""
         from store import gui
@@ -228,9 +237,9 @@ testsuite evo_notebook:
         parameter cid = ["st_mentora", "grupo_startup"]
         $ contato_st_mentora = True
         $ disponivel_st_mentora = True
-        $ conversa_entregar(cid, "foto", "st_mentora", "O café da esquina, agora há pouco", foto="images/bg/cafe_esquina_tarde.png")
         $ conversa_entregar(cid, "audio", "st_mentora", "Cheguei, já abro para você.", audio="audio/local/ambience/joice.ogg")
-        assert eval renpy.loadable(conversa_mensagens(cid)[0]["foto"]) and renpy.loadable(conversa_mensagens(cid)[1]["audio"])
+        $ conversa_entregar(cid, "foto", "st_mentora", "O café da esquina, agora há pouco", foto="images/bg/cafe_esquina_tarde.png")
+        assert eval renpy.loadable(conversa_mensagens(cid)[1]["foto"]) and renpy.loadable(conversa_mensagens(cid)[0]["audio"])
         run Show("notebook_registros")
         pause until screen "notebook_registros"
         click id "notebook_aba_papo"
@@ -239,7 +248,7 @@ testsuite evo_notebook:
         pause 0.3
         $ rw_nb2_v = " ".join(rw_nb2.botoes("notebook_registros"))
         assert eval papo_nome(cid) in rw_nb2_v and "Ouvir" in rw_nb2_v
-        assert eval rw_nb2.tem("notebook_papo_foto_0") or renpy.has_screen("chat_balao")
+        assert eval rw_nb2.tem("notebook_papo_foto_1") or renpy.has_screen("chat_balao")
         $ rw_nb2.cap("papo_foto_" + cid)
         pause 0.1
 

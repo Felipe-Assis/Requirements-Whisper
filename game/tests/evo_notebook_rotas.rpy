@@ -217,6 +217,7 @@ testsuite evo_notebook_rotas:
         pause 0.1
         click id "notebook_aba_favores"
         pause 0.2
+        assert eval not any("semana 0" in t for t in rw_nb2.textos())
         $ rw_nb2.cap(rw_nb2_n + "favores")
         pause 0.1
         click id "notebook_aba_conquistas"
