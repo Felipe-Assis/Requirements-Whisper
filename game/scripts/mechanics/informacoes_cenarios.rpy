@@ -30,7 +30,7 @@ init python:
                     _("Terça 10h · quarta 16h · sexta 15h. Horários demonstrativos; combine com Antônio antes de vir. Pedido recebido não confirma vaga."))
         if any(renpy.showing("bg " + nome) for nome in ("favor_galeria_balcao", "favor_galeria_balcao_noite")):
             return (_("Galeria Estação · peças únicas"),
-                    _("Consulte Sérgio sobre disponibilidade e reservas. Fotos de reparos já entregues não representam estoque; a página não realiza compras."))
+                    __("Consulte Sérgio sobre disponibilidade e reservas. Fotos de reparos já entregues não representam estoque; a página não realiza compras.") + gente_loja_medidas())
         if store.cenario_local_ativo == "saude_recepcao" and not renpy.get_attributes("bg"):
             return (_("Recepção · atendimento"),
                     _("Apresente-se à recepção para conferir seu cadastro e a agenda com a equipe. Informações de pacientes não ficam expostas neste quadro."))

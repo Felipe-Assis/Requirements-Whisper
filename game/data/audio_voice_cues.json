@@ -1496,7 +1496,7 @@
     "text": "Hoje não tem peça pra experimentar. Eu até trouxe um retalho meu na bolsa, mas prometi que no intervalo eu não trabalho.",
     "reaction": "risadinha",
     "reason": "Promete não transformar o intervalo em prova de roupa.",
-    "source": "game/story/intermissoes/convivencia.rpy:49",
+    "source": "game/story/intermissoes/convivencia.rpy:65",
     "curation": "e7-20261114"
   },
   {
@@ -1504,7 +1504,7 @@
     "text": "Eu tenho uma teoria: comédia boa começa numa situação que a pessoa ia ter vergonha de contar.",
     "reaction": "risadinha",
     "reason": "Teoria sobre comédia e vergonha.",
-    "source": "game/story/intermissoes/convivencia.rpy:152",
+    "source": "game/story/intermissoes/convivencia.rpy:168",
     "curation": "e7-20261114"
   },
   {
@@ -1512,7 +1512,7 @@
     "text": "Tô montando uma lista de músicas pra ouvir no caminho de casa. Juro que não é pra aula.",
     "reaction": "risadinha",
     "reason": "Não é para a aula, juro.",
-    "source": "game/story/intermissoes/convivencia.rpy:211",
+    "source": "game/story/intermissoes/convivencia.rpy:227",
     "curation": "e7-20261114"
   },
   {
@@ -1520,7 +1520,7 @@
     "text": "Senta um pouco? Prometo uma conversa que não vale nota.",
     "reaction": "risadinha",
     "reason": "Prometo uma conversa que não vale nota.",
-    "source": "game/story/intermissoes/convivencia.rpy:556",
+    "source": "game/story/intermissoes/convivencia.rpy:572",
     "curation": "e7-20261114"
   },
   {

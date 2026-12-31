@@ -122,6 +122,9 @@ init python:
         favor_escolher("portfolio", "aprovado", True)
         favor_retornar("portfolio", "preparar")
         favor_retornar("portfolio", "retorno")
+        # A história da janela (evo_gente) vem antes do passeio no Aterro; aqui a primeira parte já foi contada.
+        store.convivencia_memoria = dict(convivencia_memoria, nara_janela_1=semana - 1)
+        store.gente_vistos = dict(gente_vistos, nara_janela=semana)  # nesta semana: a segunda parte ainda não abriu
         rw_cv_chegada("favor_nara", "favor_aterro", semana, "nara_aterro")
 
     def rw_cv_passado_antonio(formato="pedido", semana=5, visita=None):
@@ -168,6 +171,8 @@ testsuite convivencia:
         $ favores_aceitos = {}
         $ favores_dados = {}
         $ convivencia_memoria = {}
+        # O pedido de opinião no fim da conversa tem prova própria em evo_gente.
+        $ gente_vistos = {"opiniao_" + cid: 1 for cid in GENTE_OPINIOES}
         $ im_iniciar(4)
         $ favor_iniciar("concurso_joice")
         $ favor_retornar("concurso_joice", "preparar")
@@ -476,6 +481,8 @@ testsuite convivencia:
         assert eval im_minutos == rw_cv_minutos and energia_semana == rw_cv_energia
         assert eval favor_estado("concurso_joice") == rw_cv_favor
         # Semana 8, no cineclube: o assunto já foi contado, então vale a conversa de sempre.
+        # O filme escolhido pelo título, que continua o café, já passou na semana 7.
+        $ convivencia_memoria = dict(convivencia_memoria, nina_titulo=7)
         $ rw_cv_chegada("favor_nina", "favor_cine_foyer", 8, "nina_cine")
         assert eval not convivencia_tem_novidade("nina_cine")
         run Jump("rw_cv_encontro")

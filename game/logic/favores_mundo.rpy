@@ -524,7 +524,9 @@ init 6 python:
 
     def favor_documento_corpo(item_id):
         registro = _favor_itens()[item_id]
-        base = __(FAVORES_HISTORIAS_ITENS[item_id]["nome"])
+        base = gente_item_nome(item_id)
+        if item_id == "feira_receita" and gente_visto("receita_guto"):
+            return gente_receita_corpo(base)
         if item_id == "copa_casos":
             return copa_documento()
         if item_id == "folha_prova":
@@ -549,7 +551,7 @@ init 6 python:
         documentos = []
         for item_id, registro in _favor_itens().items():
             if registro["estado"] == "documento" and item_id in FAVORES_HISTORIAS_ITENS:
-                documentos.append({"id": "favor_doc_" + item_id, "titulo": __(FAVORES_HISTORIAS_ITENS[item_id]["nome"]),
+                documentos.append({"id": "favor_doc_" + item_id, "titulo": gente_item_nome(item_id),
                                    "origem": __(FAVORES[registro["favor"]]["titulo"]),
                                    "estado": _("Recebido na semana {n}").format(n=registro["semana"]),
                                    "corpo": favor_documento_corpo(item_id)})
@@ -604,7 +606,7 @@ init 6 python:
             for etapa in visiveis:
                 titulo = next((e["titulo"] for e in FAVORES_HISTORIAS[favor_id]["etapas"] if e["id"] == etapa), None) or FAVORES_ETAPAS_EXTRA[(favor_id, etapa)]["titulo"]
                 etapas.append((__(titulo), favor_etapa_situacao(favor_id, etapa, encerrado)))
-            objetos = [(__(FAVORES_HISTORIAS_ITENS[i]["nome"]), favor_item_estado_texto(i)) for i in registro["itens"]
+            objetos = [(gente_item_nome(i), favor_item_estado_texto(i)) for i in registro["itens"]
                        if i in _favor_itens() and i in FAVORES_HISTORIAS_ITENS]
             item.update({"concluido": registro["concluido"], "etapas": etapas, "objetos": objetos, "quem": favor_quem(favor_id),
                          "situacao": __("concluído") if registro["concluido"] else __("já passou") if encerrado else __("em andamento")})
@@ -750,16 +752,16 @@ init 6 python:
         if store.im_semana_atual != semana or "convivencia_agenda" not in globals():
             return presentes
         agenda = list((convivencia_agenda() if agenda is None else agenda).values())
-        passeando = {e["cid"] for e in agenda}
+        passeando = {cid: e["poi"] for e in agenda for cid in (e["cid"],) + e.get("junto", ())}
         presentes = [cid for cid in presentes if cid not in passeando]
-        presentes.extend(e["cid"] for e in agenda if e["poi"] == poi_id and e["cid"] not in presentes)
+        presentes.extend(cid for cid, poi in passeando.items() if poi == poi_id)
         return presentes
 
     def favor_atividade(cid, poi_id, semana):
         """(ícone, frase) do balão: o título da primeira etapa aberta dessa pessoa no local."""
         if "convivencia_elegiveis" in globals():
             for encontro in convivencia_elegiveis(poi_id):
-                if encontro["cid"] == cid:
+                if cid in (encontro["cid"],) + encontro.get("junto", ()):
                     return ("conversando", __(encontro["atividade"]))
         for alvo, poi in FAVORES_ALVOS:
             a = favor_alvo(alvo)

@@ -218,7 +218,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
     elif etapa == "continuidade":
         # As duas do outro lado da mesa; o tecido vem até perto de você.
         $ atelie_corte("mesa")
-        show favor_nina alternativo_neutral at g1_pe(300, 0.74)
+        $ gente_nina("neutral", g1_pe(300, 0.74))
         show expression favor_joice_imagem("neutral") as joice at g1_pe(1230, 0.74)
         with corte_de_plano
         "{i}No ateliê, há uma mesa reservada para vocês três.{/i}"
@@ -227,7 +227,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
         $ cam25_foco(0.62, 0.34, z=1.08, t=2.0)
         joice "Olha como a dobra muda quando a gente prende só uma ponta."
         "{i}Na mesa reservada, ela mostra um retalho seu. Você segura uma ponta enquanto ela compara a dobra; as máquinas continuam sob responsabilidade do ateliê.{/i}"
-        show favor_nina alternativo_explicando at g1_pe(300, 0.74)
+        $ gente_nina("explicando", g1_pe(300, 0.74))
         $ cam25_foco(0.24, 0.3, z=1.08, t=1.6)
         favor_nina "Ah, assim dá pra comparar as dobras sem eu ter que vestir de novo."
         favor_nina "Você que tá segurando a ponta: qual das duas dobras puxa menos?"
@@ -237,7 +237,7 @@ label favor_historia_concurso_joice_cena(etapa="preparar"):
             "A de baixo":
                 favor_nina "Com o pano parado, sim. Agora levanta um pouco a ponta. Viu?"
         $ localidades_conteudo_mostrar("atelie", "continuidade")
-        show favor_nina alternativo_reacao at g1_pe(300, 0.74)
+        $ gente_nina("reacao", g1_pe(300, 0.74))
         favor_nina "Assim eu fico por perto e não vira prova outra vez."
         # Nina lembra como foi observada na primeira vez.
         if favor_historia_valor("concurso_joice", "observacao") == "repetir":

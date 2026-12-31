@@ -277,6 +277,12 @@ screen retro_quadro_numeros():
                 fit_first True
                 xalign 0.5
                 use im_resumo_tempo_livre
+        if gente_visto("ficha_projeto"):
+            text _("Por sua conta: a ficha que lembra o que a pessoa já contou entrou na lista do projeto."):
+                size epi_tam(24)
+                color "#d8d0bd"
+                xalign 0.5
+                id "resumo_ficha_projeto"
         if com_apoio:
             text _("Conquistas que pedem acerto de primeira não incluem as decisões ajustadas com orientação. Elas continuam registradas aqui: pedir ajuda não é falha."):
                 size epi_tam(24)

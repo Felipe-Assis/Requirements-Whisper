@@ -19,28 +19,44 @@ label convivencia_trocar_contato(cid):
 
 
 label convivencia_encontro(encontro_id=None):
-    $ renpy.dynamic("cv_encontro", "cv_id", "cv_disponivel")
+    $ renpy.dynamic("cv_encontro", "cv_id", "cv_disponivel", "cv_quem", "cv_passou", "cv_junto")
     $ cv_id = encontro_id or im_op["alvo"]
     $ cv_encontro = convivencia_agenda().get(cv_id)
-    if cv_encontro is None or convivencia_encerrado(cv_id):
+    if cv_encontro is None or (convivencia_encerrado(cv_id) and not cv_encontro.get("retomada")):
         return
     $ cv_disponivel = getattr(store, "disponivel_" + cv_encontro["cid"], False)
     $ setattr(store, "disponivel_" + cv_encontro["cid"], False)
     $ convivencia_mostrar(cv_encontro["cid"], cv_id)
     # Reabertura: o passeio já foi vivido sem esta novidade; entra só a conversa curta, se houver.
-    if cv_id in convivencia_memoria and renpy.has_label(cv_encontro["label"] + "_reabertura"):
+    if cv_encontro.get("retomada"):
+        call gente_retomada(cv_encontro) from _convivencia_retomada
+    elif cv_id in convivencia_memoria and renpy.has_label(cv_encontro["label"] + "_reabertura"):
         call expression cv_encontro["label"] + "_reabertura"
     else:
         call expression cv_encontro["label"]
-    $ convivencia_registrar(cv_id)
-    $ convivencia_assunto_registrar(cv_id)
-    call convivencia_trocar_contato(cv_encontro["cid"])
-    if cv_id != "rafa_cozinha":  # em casa ninguém se despede
-        "{i}Vocês conversam mais um pouco e se despedem.{/i}"
+    $ cv_passou = _return == "passou"
+    if not cv_passou:
+        if cv_encontro.get("retomada"):
+            $ convivencia_anotar_visita(cv_id)
+        else:
+            $ convivencia_registrar(cv_id)
+            $ convivencia_assunto_registrar(cv_id)
+        call gente_assuntos(cv_encontro["cid"], opiniao=not cv_encontro.get("gente"), retomada=cv_encontro.get("retomada")) from _gente_assuntos_convivencia
+        $ cv_junto = list(cv_encontro.get("junto", ()))
+        while cv_junto:
+            call gente_assuntos(cv_junto.pop(0), opiniao=False, retomada=cv_encontro.get("retomada")) from _gente_assuntos_companhia
+        call convivencia_trocar_contato(cv_encontro["cid"])
+        if cv_id != "rafa_cozinha":  # em casa ninguém se despede
+            "{i}Vocês conversam mais um pouco e se despedem.{/i}"
     $ setattr(store, "disponivel_" + cv_encontro["cid"], cv_disponivel)
     $ cam25_corta()
     $ favor_cena_limpar()
-    return
+    python:
+        for cv_quem in (cv_encontro["cid"],) + cv_encontro.get("junto", ()):
+            renpy.hide(cv_quem)
+    if plano_nome().startswith(tuple(G3_PLANOS)):
+        $ g3_fecha(None)
+    return "passou" if cv_passou else None
 
 
 label convivencia_nina_cafe:

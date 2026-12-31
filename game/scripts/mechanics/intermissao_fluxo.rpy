@@ -54,6 +54,7 @@ label im_intermissao(semana):
     call joice_convite_legado(semana) from _joice_convite_legado
     call expression im_label_abertura(semana) from _im_abertura_conteudo
     $ im_avisar_novos(semana)
+    call gente_copa_pedido(semana) from _im_gente_copa_pedido
 
 label .mapa:
     $ im_escolhendo = renpy.call_stack_depth()
@@ -131,9 +132,12 @@ label im_executar(semana, valor):
     call jogos_depois(im_op) from _im_jogos_depois
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
     $ renpy.dynamic("im_valeu")
-    $ im_valeu = im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return)
+    # Quem só acenou não conversou: o encontro continua disponível e não conta no limite da tarde.
+    $ im_valeu = (im_op["acao"], _return) != ("convivencia", "passou") and (im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return))
     if im_cenario_clinico:
         $ im_mostrar_local(im_op)
+    if im_op["acao"] == "conversar":
+        call gente_assuntos(im_op["alvo"], opiniao=False) from _im_gente_assuntos
     call npc_retornos_oferecer(im_op) from _im_retornos_pessoas
     call interior_retornos_oferecer(im_op) from _im_retornos_exploracao
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, semana))
@@ -168,6 +172,7 @@ label im_deslocar(op):
     if im_desl is None:
         return
     call im_trajeto_telas(im_desl) from _im_trajeto_telas_acao
+    call gente_caminho(im_desl) from _im_gente_caminho
     $ im_pagar_deslocamento(op, im_desl)
     $ chat_equipe_do_bloco()
     $ chat_atualizar_disponibilidade_cidade(favor_presentes(im_local, im_semana_atual))
@@ -249,6 +254,8 @@ label im_ponto_parada(semana):
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
     # Antes do autosave, o momento curto da semana (story/momentos_curtos.rpy).
     # O fim de semana com Joice, se houver convite aceito, e a rotina de quem namora.
+    # O jogo do Aterro é sábado à tarde, antes de qualquer encontro da mesma noite.
+    call gente_campeonato(semana) from _im_parada_campeonato
     call encontro_do_fim_de_semana(semana) from _im_parada_encontro
     call momentos_da_semana(semana) from _im_parada_momento
     call jogos_fim_de_semana(semana) from _im_parada_jogos

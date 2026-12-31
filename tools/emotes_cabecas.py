@@ -19,7 +19,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "game/data/emotes_cabecas.json"
 FAVOR_PESSOAS = ("aline", "bento", "helena", "malu", "nara", "sergio")
-DECL = re.compile(r'^\s*image\s+(\w+)\s+([\w ]+?)\s*=\s*"(images/(?:characters/|evolucao/(?:figurinos|harmonizacao)/)[^"]+\.png)"', re.M)
+DECL = re.compile(r'^\s*image\s+(\w+)\s+([\w ]+?)\s*=\s*"(images/(?:characters/|evolucao/(?:figurinos|harmonizacao|gente)/)[^"]+\.png)"', re.M)
 TELAO = re.compile(r'^\s*image\s+(\w+)\s+(telao [\w ]+?)\s*=\s*telao_chamada\("\w+ (\w+)"\)', re.M)
 
 
@@ -66,7 +66,8 @@ def build():
         for tag, attrs, pose in TELAO.findall(texto):
             data.setdefault(tag, {})[attrs] = no_telao(ROOT / f"game/images/characters/{tag}/{pose}.png")
         for tag, attrs, image in DECL.findall(texto):
-            if "portrait" in attrs.split():
+            # As poses de cena única (gente_*) entram com o tag de quem fala e usam a medida padrão dele.
+            if "portrait" in attrs.split() or tag.startswith("gente_"):
                 continue
             path = ROOT / "game" / image
             if not path.is_file():
