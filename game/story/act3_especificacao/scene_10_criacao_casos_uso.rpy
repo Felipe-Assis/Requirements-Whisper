@@ -55,7 +55,7 @@ label scene_10_criacao_casos_uso:
     $ advance_minutes(3)
     "{i}Durante o mapeamento do fluxo de registro de exames, surge uma dúvida técnica sobre dependências entre módulos.{/i}"
     "{i}Você decide enviar uma mensagem rápida para [NOME_DEVELOPER_PROJECT], conhecido por ser direto e eficiente, pedindo uma revisão do diagrama de entidades.{/i}"
-    $ papo_responder("developer_project", "sa_s3_diagrama:eu", _("Heitor, você pode olhar meu diagrama de entidades? Fiquei na dúvida nas dependências entre os módulos"))
+    $ papo_responder("developer_project", "sa_s3_diagrama:eu", _("Heitor, você pode olhar meu diagrama de entidades? Fiquei na dúvida nas dependências entre os módulos."))
 
     call mensagem_recebida_entrada("developer_project") from _feedback_scene_10_criacao_casos_uso_51
     show developer_project portrait at retrato_remoto

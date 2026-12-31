@@ -146,7 +146,7 @@ label st_01_chegada:
     show st_mobile neutral at planos_posicao(right_zoom)
     with dissolve
     st_mobile "Oito semanas, sete pessoas e um celular que trava. Tranquilo."
-    st_mobile "O app é Go. O celular é que ainda tá no loading."
+    st_mobile "E o app ainda se chama GranaGo, hein! Só esse celular aqui que não vai pra frente." id st_01_chegada_d3305e62
     show st_mentora neutral at planos_posicao(left_zoom)
     st_mentora "Ignora o Davi. Ou não, às vezes ele acerta."
     $ advance_minutes(20)

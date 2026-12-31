@@ -42,12 +42,12 @@ init python:
         if len(presas) == 1:
             return _("Sozinha, vira uma foto de janela. Bonita, mas não mostra o dia mudando.")
         if len(presas) == 2:
-            return _("Com duas, parece um antes e depois. Falta um horário para virar um dia.")
+            return _("Com duas parece que eu quis mostrar um antes e depois. Falta mais um horário pra gente ver o dia passando.")
         if presas == VARAL_PERIODOS:
             return _("Manhã, tarde, noite: dá para ver o dia passando. É isso que eu quero mostrar.")
         if presas == tuple(reversed(VARAL_PERIODOS)):
             return _("Começando pela noite, o dia anda para trás. Curioso, mas quem chega fica procurando o começo.")
-        return _("A luz pula de um horário para outro. Quem passa vê três janelas, não um dia.")
+        return _("Nessa ordem a luz muda de repente. Quem passa pode achar que eu fotografei três janelas diferentes, em vez de acompanhar a mesma ao longo do dia.")
 
     def varal_ensaio_movimento():
         return _preferences.transitions != 0 and persistent.vida_movimento

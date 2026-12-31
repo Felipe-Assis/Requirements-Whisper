@@ -43,7 +43,7 @@ testsuite pausas_conversa:
         run Jump("scene_6_entrevista_stakeholders")
         advance until screen "choice"
         click "Como foi o último atendimento"
-        advance until eval rw_pc.fala("Perdi tudo.") and renpy.get_screen("choice")
+        advance until eval rw_pc.fala("Perdi tudo!") and renpy.get_screen("choice")
         if eval espera:
             click "(Esperar.)"
             pause until screen "pausa_conversa"

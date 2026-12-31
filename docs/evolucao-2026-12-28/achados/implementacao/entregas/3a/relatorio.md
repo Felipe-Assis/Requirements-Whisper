@@ -72,6 +72,35 @@ Commits depois da junção: `fdc85955` (P14), `5e9e5d57` (lugar da foto) e `b95c
 
 Defeitos plantados numa cópia, para provar que os testes do J05 pegam: registrar o caso como nova tentativa, repetir só o aviso "Adequado" e esconder o papel só no caso. Os três reprovam.
 
+## Tempo livre refeito e áudio da Claire
+
+O tempo livre tinha encolhido com as escolhas, e muitas respostas viraram frases soltas. As escolhas ficaram. Voltaram as falas antigas que eram boas, e cada resposta agora reage e continua a conversa.
+
+Quem joga lia 14.360 palavras nessas cenas na main, 12.477 na entrega anterior e 15.545 agora (8,3% a mais que a main). Nenhuma cena ficou menor do que na main. A conta de cada uma está em `tamanho-tempo-livre.md`.
+
+| Arquivo | Falas lidas | Falas mudadas |
+|---|---:|---:|
+| `mentoria.rpy` | 148 | 31 (21%) |
+| `retornos_pessoas.rpy` | 15 | 1 (7%) |
+| `s01.rpy` | 164 | 56 (34%) |
+| `s02.rpy` | 145 | 52 (36%) |
+| `s03.rpy` | 124 | 49 (40%) |
+| `s04.rpy` | 112 | 42 (38%) |
+| `s05.rpy` | 151 | 53 (35%) |
+| `s06.rpy` | 164 | 65 (40%) |
+| `s07.rpy` | 164 | 59 (36%) |
+| `s08.rpy` | 141 | 51 (36%) |
+| **Total** | **1328** | **459 (35%)** |
+
+"Falas mudadas" compara com a entrega anterior e inclui o texto das opções.
+
+- **Claire:** o áudio toca no fim do planejamento da semana 5, em `st_15_audio_claire`. São quatro falas dela e uma escolha de conversa, sem pergunta certa, amizade ou contato novo. O botão "Lançar gasto" não muda: a dúvida vai para o clube, se quem joga já participa, ou para mais gente.
+- **Áudio do sábado:** a transcrição que fica no Papo começava com "(áudio)", a marca que só a cena usa. Agora começa com "Áudio:". Era isso que derrubava `evo_mensagens::percurso` na Startup; a mensagem de Lorena da semana 8 chegava.
+- **Regra da semana 4:** a foto do sábado guarda um dos três lugares da semana. O caso `evo_mensagens::fila` passou a contar com ela.
+- **Testes que não respondiam às escolhas novas:** `interiores_integracao`, `emotes_curadoria_20261115`, `hud_faixa`, `mainquest_documentos`, `temas_ataque`, `evo_emotes` e `temas_restantes::duas_noites`.
+
+**Provas.** Os testes Python das vozes, das linhas citadas, dos sinais, dos figurinos, do encaixe e do áudio passaram antes da junção com a `7c555217`. Depois dela, `test_voz_cena` acusou 23 falas gravadas cujo texto mudou nesse commit; nenhuma é do tempo livre da Startup. Com a `aabf0411`, sobraram sete falas de "Onde eu parei" (`semana_…`) sem par no lote `retomada`; o jogo aqui é igual ao da junção, e a falha vem de lá. Não rodei lint nem suíte do Ren'Py nesta volta: a coordenação roda tudo no lote da junção, e as capturas da cena da Claire ainda precisam ser olhadas.
+
 ## Junção com o lote 2
 
 - **Semana 6:** a mensagem do Davi chega em casa, depois da cozinha do Rafa.

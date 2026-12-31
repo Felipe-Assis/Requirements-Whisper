@@ -738,7 +738,7 @@
   },
   {
     "character": "doutora_2",
-    "text": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.",
+    "text": "Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!",
     "reaction": "suspiro",
     "reason": "Lembra de ter perdido a entrevista inteira; desabafo cansado.",
     "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:73",
@@ -1445,7 +1445,7 @@
   },
   {
     "character": "co_dev",
-    "text": "Valeu. Agora chega de slide por hoje.",
+    "text": "valeu! Agora chega de slide por hj",
     "reaction": "suspiro",
     "reason": "Agora chega de slide por hoje.",
     "source": "game/story/intermissoes/presenca_elenco.rpy:156",

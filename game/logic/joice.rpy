@@ -167,4 +167,4 @@ init python:
             return _("Lembrei de quando a gente ficou ali, só fazendo companhia. Foi bom ter você por perto. Como você está hoje?")
         if escolhas and escolhas[-1]["escolha"] == "ouvir":
             return _("Lembrei da nossa conversa. Obrigada por ouvir meu projeto também. Hoje estou mexendo nas combinações de tecido; quer ver os rascunhos quando a gente se encontrar?")
-        return _("Oi! Estou entre um rascunho e uma pausa. Me conta como você está; pode ser sobre o estágio ou só uma coisa boa do seu dia.")
+        return _("oi! Parei um pouquinho de desenhar e vim saber como vc tá. Quer me contar como foi no estágio ou alguma coisa boa que aconteceu hj?")

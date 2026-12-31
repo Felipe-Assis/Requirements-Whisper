@@ -12,15 +12,15 @@ init python:
     # Toda fala é ouvida antes do registro, qualquer que seja a escolha (suíte evo_notebook_rotas).
     CADERNO_FONTES = {
         "saude_reg_ciclo": ("developer_ai", _("É por ele que eu sei em que hora dá pra testar uma ideia nova sem atrasar o resto."), 0),
-        "saude_reg_entrevista": ("doutora_2", _("Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia."), 1),
+        "saude_reg_entrevista": ("doutora_2", _("Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!"), 1),
         "saude_reg_classificacao": ("developer_quality", _("Não funcional é como ele se comporta: se é rápido, se é seguro, se é fácil de usar."), 1),
         "saude_reg_casos_uso": ("developer_requirements", _("Às vezes a gente escreve pensando num caminho só e nem percebe."), 1),
         "saude_reg_inspecao": ("developer_requirements", _("O que ficou sem resposta? O que dá pra ler de dois jeitos?"), 0),
         "saude_reg_arquitetura": ("developer_coding", _("Cada escolha dessas é mais uma coisa pra monitorar e pra integrar."), 0),
         "saude_reg_testes": ("developer_quality", _("Antes de dar o ok, vamos ver o que aconteceu em cada teste."), 0),
         "saude_reg_implantacao": ("developer_quality", _("E anotando tudo, que depois ninguém lembra o que fez."), 0),
-        "st_reg_mvp": ("st_techlead", _("MVP não é desculpa pra pular etapa. A gente faz todas, só que menores."), 2),
-        "st_reg_elicitacao": ("st_estudante", _("Égua, eu achei que tinha perdido dinheiro!"), 1),
+        "st_reg_mvp": ("st_techlead", _("Então não é porque a gente chama de MVP que vai pular etapa. Vai ter todas, cada uma num tamanho que a gente dá conta."), 2),
+        "st_reg_elicitacao": ("st_estudante", _("Égua! Eu achei que tinha perdido dinheiro!"), 1),
         "st_reg_tipos": ("st_mentora", _("De um lado tá o que é necessidade confirmada, do outro o que ainda é aposta."), 1),
         "st_reg_criterio": ("st_mentora", _("É com eles que a Lorena vai dizer se o cartão ficou pronto."), 1),
         "st_reg_inspecao": ("st_techlead", _("Veja bem: dado que você não guarda não vaza."), -1),

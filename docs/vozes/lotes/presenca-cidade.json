@@ -1,6 +1,6 @@
 [
  {"id": "convivencia_nina_cafe_f5bfb038", "quem": "favor_nina", "trechos": [["affection", "Senta um minuto?"], ["contentment", "Vim buscar um lanche antes de sair."], ["amusement", "Se eu for decidir pelo cheiro levo a vitrine inteira!"]], "telefone": false},
- {"id": "convivencia_nina_cine_8a79d8c1", "quem": "favor_nina", "trechos": [["determination", "Hoje eu escolho pelo filme!"], ["amusement", "Se alguém perguntar da roupa, vou dizer que o figurino da plateia já tá resolvido!"]], "telefone": false},
+ {"id": "convivencia_nina_cine_8a79d8c1", "quem": "favor_nina", "trechos": [["contentment", "Hoje eu escolho pelo filme mesmo."], ["amusement", "Se alguém reparar na minha roupa eu finjo que nem ouvi!"], ["relief", "Já passei a semana inteira pensando nisso."]], "telefone": false},
  {"id": "convivencia_nina_cine_329985e1", "quem": "favor_nina", "trechos": [["contemplation", "Ainda vou conferir o horário antes de comprar."], ["enthusiasm", "Vontade de ir eu já tenho! Só falta o ingresso."]], "telefone": false},
  {"id": "convivencia_aline_galeria_504fdced", "quem": "favor_aline", "trechos": [["contentment", "Hoje eu vim comprar um presente."], ["amusement", "Se eu começar a oferecer oficina sem perceber, me lembra que eu tô de visita!"]], "telefone": false},
  {"id": "convivencia_aline_orla_b02f71de", "quem": "favor_aline", "trechos": [["relief", "Hoje o caderno só veio passear! Não vou anotar nada."]], "telefone": false},

@@ -70,7 +70,7 @@ label scene_6_entrevista_stakeholders:
     show doutora_1 mesa serious
     show doutora_2 mesa serious
     $ cam25_foco(0.76, 0.36, 1.14)
-    doutora_2 "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia."
+    doutora_2 "Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!" id scene_6_entrevista_stakeholders_bc900623
     menu (tipo="conversa"):
         "[NOME_DOUTORA_2] para de falar."
         "(Esperar.)":
@@ -92,7 +92,7 @@ label scene_6_entrevista_stakeholders:
     show doutora_1 mesa serious
     $ cam25_foco(0.49, 0.38, 1.20)
     doutora_1 "Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."
-    doutora_1 "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias."
+    doutora_1 "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias!" id scene_6_entrevista_stakeholders_d39dd2dd
     menu (tipo="conversa"):
         "[NOME_DOUTORA_1] olha para as fichas."
         "(Esperar.)":

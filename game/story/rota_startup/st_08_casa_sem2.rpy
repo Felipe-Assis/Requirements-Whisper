@@ -45,13 +45,13 @@ label st_08_casa_sem2:
     show st_estudante portrait at retrato_remoto
     with dissolve
     if im_ja_feita(2, "conversar", None, "st_estudante", "startup"):
-        st_estudante "(mensagem) Lembra do caderno que você viu hoje? Achei a página do almoço duplicado."
+        st_estudante "(mensagem) lembra do caderno que vc viu hj? Achei a página do almoço duplicado"
         $ papo_guardar("st_estudante", "chega:st_s2_caderno")
     else:
-        st_estudante "(mensagem) Oi! Lembrei de uma coisa depois da entrevista. Olha isso."
+        st_estudante "(mensagem) oi! Lembrei de uma coisa depois da entrevista. Olha isso aqui"
         $ papo_guardar("st_estudante", "chega:st_s2_caderno")
     "{i}Chega uma foto: um caderno de papel com capa de flores, cada página dividida em data, gasto e valor. Bandejão, R$ 4,50. Ônibus, R$ 4,30. Xerox, R$ 3.{/i}"
-    st_estudante "(mensagem) É aqui que eu confiro quando o app erra. Toda noite. Minha colega de república faz igual."
+    st_estudante "(mensagem) é aqui que eu confiro quando o app erra, toda noite. Minha colega de república tb faz isso"
     $ conversa_entregar("st_estudante", "st_s2_caderno:foto", "st_estudante", __("📷 Bandejão, R$ 4,50. Ônibus, R$ 4,30. Xerox, R$ 3"), lida=True)
     $ papo_guardar("st_estudante", "st_s2_caderno:2")
     hide st_estudante
@@ -70,10 +70,10 @@ label st_08_casa_sem2:
     $ papo_guardar("st_techlead", "st_s2_horario:2")
     if st_incidente_sabado:
         "{i}Você confere a anotação da semana passada e responde: sábado, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
-        $ papo_responder("st_techlead", "st_s2_horario:eu", _("Sábado, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar"))
+        $ papo_responder("st_techlead", "st_s2_horario:eu", _("Sábado, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar."))
     else:
         "{i}Você confere a anotação da semana passada e responde: sexta, por volta das 19h40, entrando no túnel, lanche de R$ 7, dois toques em Salvar.{/i}"
-        $ papo_responder("st_techlead", "st_s2_horario:eu", _("Sexta, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar"))
+        $ papo_responder("st_techlead", "st_s2_horario:eu", _("Sexta, por volta das 19h40, entrando no túnel. Lanche de R$ 7, dois toques em Salvar."))
     st_techlead "(mensagem) Perfeito. Com o horário eu já sei onde procurar. Vou cruzar com os registros e te chamo quando tiver uma resposta."
     $ papo_guardar("st_techlead", "st_s2_horario:3")
     $ add_friendship_point("st_techlead", 1)

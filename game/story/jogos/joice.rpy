@@ -27,7 +27,7 @@ label jogos_joice_pilha:
             "{i}Cai tudo. Ela tapa a boca com a mão e ri.{/i}"
             joice "Eu avisei! Mas foi uma queda linda."
         "Deixar do jeito que está":
-            joice "Obrigada! Ninguém respeita uma pilha que já acabou."
+            joice "Obrigada! Quando eu digo que já tá bom, todo mundo quer pôr mais um."
         "Contar que o jogo guarda recorde":
             joice "Guarda? Então deixa ele guardar o dos outros. Eu já fiz a minha."
     $ jogos_conversas.add("joice_pilha")
@@ -51,7 +51,7 @@ label jogos_joice_pombo:
             "{i}Ele olha a sua mão, dá meio passo para o lado e fica.{/i}"
             joice "Eu entendo ele. Também não saía nessa chuva."
         "Contar que você molha pombo no celular" if "pombo" in jogos_tem:
-            joice "De propósito? Então hoje o céu tá ganhando de você."
+            joice "De propósito? Com essa chuva toda, hoje você nem precisa se dar ao trabalho."
             "{i}O pombo vira de costas para os dois.{/i}"
     return
 
@@ -80,9 +80,9 @@ label jogos_papo_partida(cid):
     call jogos_partida("frescobol", "joice") from _jogos_joice_partida
     python:
         if jogos_aceite != "depois":
-            conversa_entregar("joice", "jogos_joice:3", "joice", __("A cola secou e eu nem vi. Funcionou!"))
-        conversa_entregar("joice", "jogos_joice:4", "joice", __("A próxima é na areia. Eu levo a canga e vc me ensina a acertar a bola 💛") if namorando()
-            else __("Um dia a gente joga um de verdade, na areia. Eu levo a canga"))
+            conversa_entregar("joice", "jogos_joice:3", "joice", __("a cola secou e eu nem vi. Funcionou msm!"))
+        conversa_entregar("joice", "jogos_joice:4", "joice", __("a próxima é na areia. Eu levo a canga e vc me ensina a acertar a bola 💛") if namorando()
+            else __("um dia a gente joga um de vrdd, na areia. Eu levo a canga"))
     call chat_no_aparelho("joice") from _jogos_joice_volta
     return
 

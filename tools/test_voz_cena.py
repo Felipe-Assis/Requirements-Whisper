@@ -19,11 +19,10 @@ CENAS = {
     "entrevista-doutoras": "story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
     "ligacao-incidente": "story/rota_corporativo/co_16b_incidente.rpy",
 }
-# Falas do roteiro de hoje que saem quando a evo/3b-j05 e a evo/3c entrarem.
+# Falas do roteiro de hoje que saem quando a evo/3b-j05 entrar.
 VAO_SAIR = {
     "scene_6_entrevista_stakeholders_c643c2d0", "scene_6_entrevista_stakeholders_a9e94445",
     "scene_6_entrevista_stakeholders_8b6fb163", "scene_6_entrevista_stakeholders_38e9baa5",
-    "co_16b_regra_2fe75b43", "co_16b_regra_4e747d0a", "co_16b_regra_c67a088d",
 }
 # Esperam a aprovação do dono: vozes e falas novas da evo/criancas.
 SEM_VOZ_APROVADA = {"yasmin", "samuel"}
@@ -46,7 +45,7 @@ class VozCenaTests(unittest.TestCase):
                 quem = voz_cena.pessoa(fala.locutor)
                 self.assertEqual(voz, {"quem": quem, "texto": voz_cena.tela(fala.texto),
                                        "arquivo": f"audio/voz/{quem}/{ident}.ogg", "grupo": voz["grupo"]})
-                self.assertIn(voz["grupo"], ("cena", "apresentacao", "presenca", "retomada"))
+                self.assertIn(voz["grupo"], ("cena", "apresentacao", "presenca", "retomada", "fora-do-higgs"))
 
     def test_arquivo_do_jogo_vem_dos_lotes(self):
         self.assertEqual(voz_cena.SAIDA.read_text("utf-8"), voz_cena.monta(), "rode tools/voz_cena.py")
@@ -65,6 +64,14 @@ class VozCenaTests(unittest.TestCase):
                 # Só quem espera aprovação pode não ter voz no elenco, e só num lote de espera.
                 provisorias = {q: {"emocoes_evitar": []} for q in SEM_VOZ_APROVADA} if lote.endswith("-espera") else {}
                 valida_falas(itens, {"vozes": provisorias | self.elenco})
+
+    def test_voz_de_fora_do_higgs_nao_passa_pelo_gerador(self):
+        claire = {i: v for i, v in self.cena.items() if v["grupo"] == "fora-do-higgs"}
+        self.assertEqual(set(claire), {"st_15_audio_claire_72158326", "st_15_audio_claire_b46b1992",
+                                       "st_15_audio_claire_aa50d6cc", "st_15_audio_claire_dd0e3d41"})
+        self.assertEqual({v["quem"] for v in claire.values()}, set(voz_cena.FORA_DO_HIGGS))
+        self.assertFalse(set(claire) & {i["id"] for v in self.lotes.values() for i in v})
+        self.assertFalse(set(voz_cena.FORA_DO_HIGGS) & set(self.elenco))
 
     def test_lote_de_espera_fica_fora_do_jogo(self):
         espera = {i["id"] for lote, v in self.lotes.items() if lote.endswith("-espera") for i in v}

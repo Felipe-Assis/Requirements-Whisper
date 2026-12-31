@@ -98,18 +98,18 @@ label encontro_sonia:
         return
     call mensagem_recebida_entrada("joice") from _encontro_sonia_msg
     show joice portrait at retrato_remoto
-    joice "(mensagem) Meu fogão quebrou. Posso cozinhar hoje aí na sua república? Levo os ingredientes e deixo um prato pra vc"
+    joice "(mensagem) meu fogão quebrou. Posso cozinhar hoje aí na sua república? Levo os ingredientes e deixo um prato pra vc"
     $ papo_guardar("joice", "chega:joice_risoto")
-    joice "(mensagem) Quero fazer o risoto da receita que tá na sua geladeira. Aquela que a Sônia, da recepção, escreveu pra você."
+    joice "(mensagem) quero fazer o risoto da receita que tá na sua geladeira. Aquela que a Sônia, da recepção, escreveu pra vc"
     $ papo_guardar("joice", "joice_risoto:2")
     hide joice
     menu (tipo="conversa"):
         "Dizer que pode e ir para lá":
-            $ papo_responder("joice", "joice_risoto:eu", _("Pode! Tô indo pra lá"))
+            $ papo_responder("joice", "joice_risoto:eu", _("pode! Tô indo pra lá"))
         "Dizer que hoje não dá":
-            $ papo_responder("joice", "joice_risoto:eu", _("Hoje não dá"))
+            $ papo_responder("joice", "joice_risoto:eu", _("hoje não dá"))
             show joice portrait at retrato_remoto
-            joice "(mensagem) Tranquilo, vou de pão hoje. Amanhã eu resolvo o fogão"
+            joice "(mensagem) tranquilo, vou de pão hj. Amanhã eu resolvo o fogão"
             $ papo_guardar("joice", "joice_risoto:3")
             hide joice
             return
@@ -218,7 +218,7 @@ label encontro_vinicius:
         "{i}Você ainda está na escada do casarão, de mochila nas costas, quando o celular vibra outra vez.{/i}"
     call mensagem_recebida_entrada("st_ceo") from _encontro_vinicius_msg
     show st_ceo portrait at retrato_remoto
-    st_ceo "(mensagem) Tá por perto? Dá um pulo no coworking? Tô perdendo uma briga pra 80 caracteres."
+    st_ceo "(mensagem) Tá por perto? Dá um pulo no coworking? Tô aqui brigando pra fazer o texto caber em 80 caracteres"
     $ papo_guardar("st_ceo", "chega:st_s7_loja")
     hide st_ceo
     menu (tipo="conversa"):
@@ -227,7 +227,7 @@ label encontro_vinicius:
         "Dizer que hoje não dá":
             show st_ceo portrait at retrato_remoto
             $ papo_responder("st_ceo", "st_s7_loja:eu", _("Hoje não dá, já tô indo pra casa"))
-            st_ceo "(mensagem) Tranquilo! As letras também não vão a lugar nenhum. Descansa."
+            st_ceo "(mensagem) Tranquilo! Amanhã eu tento cortar mais umas letras desse texto. Descansa"
             $ papo_guardar("st_ceo", "st_s7_loja:2")
             hide st_ceo
             return
@@ -306,16 +306,16 @@ label encontro_kaua:
     $ time_at_least(18, 50)
     call mensagem_recebida_entrada("co_dev") from _encontro_kaua_msg
     show co_dev portrait at retrato_remoto
-    co_dev "(mensagem) Já foi embora? Tô no café do térreo com o pato. Ele concorda com tudo que eu digo, preciso de outra opinião"
+    co_dev "(mensagem) vc já foi embora? Tô no café do térreo com o pato. Ele concorda com tudo que eu digo, preciso de outra opinião kkk"
     $ papo_guardar("co_dev", "chega:co_s7_pato")
     hide co_dev
     menu (tipo="conversa"):
         "Descer para o café":
-            $ papo_responder("co_dev", "co_s7_pato:eu", _("Tô descendo"))
+            $ papo_responder("co_dev", "co_s7_pato:eu", _("tô descendo"))
         "Mandar um abraço para o pato e ir para casa":
             show co_dev portrait at retrato_remoto
-            $ papo_responder("co_dev", "co_s7_pato:eu", _("Já tô indo pra casa. Abraço pro pato"))
-            co_dev "(mensagem) O pato agradece. Descansa."
+            $ papo_responder("co_dev", "co_s7_pato:eu", _("já tô indo pra casa. Abraço pro pato"))
+            co_dev "(mensagem) o pato agradece! Vai descansar"
             $ papo_guardar("co_dev", "co_s7_pato:2")
             hide co_dev
             return

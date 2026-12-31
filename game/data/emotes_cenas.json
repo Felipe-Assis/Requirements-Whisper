@@ -6,7 +6,7 @@
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "chuvinha",
-   "text": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.",
+   "text": "Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!",
    "reason": "Nathalia lamenta ter feito o paciente repetir a entrevista e se cala.",
    "id": 1,
    "ler": true
@@ -323,7 +323,7 @@
    "speaker": "favor_sergio",
    "character": "favor_sergio",
    "emote": "rabisco",
-   "text": "Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea. Também, olha a página... Até parece que eu tenho duas.",
+   "text": "Ela passou vinte anos numa sala, ganhou fio novo, e agora querem uma irmã gêmea! Também, olha a página... Até parece que eu tenho duas!",
    "reason": "A página dá a entender que Sérgio tem duas luminárias.",
    "id": 35
   },
@@ -467,7 +467,7 @@
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "bufando",
-   "text": "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias.",
+   "text": "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias!",
    "reason": "Michelle repete “Dois dias” ao lembrar quanto tempo perdeu conferindo as fichas de papel.",
    "id": 50,
    "ler": true
