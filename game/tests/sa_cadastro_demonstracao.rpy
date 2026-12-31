@@ -89,8 +89,8 @@ testsuite sa_cadastro_demonstracao:
         assert eval rw_sa_demo.tela().scope["tipo"] == "entrega"
         assert eval rw_sa_demo.sem_captura()
         assert eval rw_antes == rw_sa_demo.estado()
-        advance until "Resumo da revisão"
-        assert eval not rw_sa_demo.tela()
+        advance until eval not rw_sa_demo.tela()
+        advance until "Sua demonstração foi elogiada"
 
 
 # Capturas para revisão visual (fora da suíte padrão).

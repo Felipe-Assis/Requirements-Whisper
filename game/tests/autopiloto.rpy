@@ -751,11 +751,27 @@ init 999 python in autopiloto:
             return True
         return ("conferir", list(store.amb_vagas(scope["aid"])))
 
+    TELAS_SAUDE = ("sa_apontar", "sa_balcao_digitar", "saude_ficha_acoes", "saude_ficha_lista", "sa_bastao_bilhete")
+
+    def _saude(nome):
+        """O mesmo retorno dos botões de cada tela, escolhido como nos menus."""
+        scope = renpy.get_screen(nome).scope
+        if nome == "sa_apontar":
+            return _ordenar(list(scope["pontos"]))
+        if nome == "saude_ficha_acoes":
+            return _ordenar([codigo for codigo, texto in scope["acoes"]])
+        if nome == "sa_bastao_bilhete":
+            primeiro = _ordenar(list(store.SA_BASTAO_ORDEM))
+            return [primeiro, _ordenar([a for a in store.SA_BASTAO_ORDEM if a != primeiro])]
+        return True
+
     def _tela(nome):
         ap.telas[nome] = ap.telas.get(nome, 0) + 1
 
     def _teste_animado():
         """Decide como nos menus: primeira, última ou sorteada. "Ainda não sei" não encerra a tela."""
+        if not store.ta_caso().get("decisao"):
+            return True
         codigo = _ordenar([o[0] for o in store.ta_caso()["decisao"][1] if o[0] is not None])
         store.ta_decidir(codigo)
         return codigo
@@ -854,6 +870,10 @@ init 999 python in autopiloto:
         elif renpy.get_screen("sa_evo_notebook"):
             # Só leitura: o mesmo Return(True) de "Seguir a conversa".
             _tela("sa_evo_notebook")
+        elif any(renpy.get_screen(t) for t in TELAS_SAUDE):
+            nome = next(t for t in TELAS_SAUDE if renpy.get_screen(t))
+            _tela(nome)
+            valor = _saude(nome)
         elif renpy.get_screen("st_gastos_tela"):
             _tela("st_gastos_tela")
         elif renpy.get_screen("teste_animado_tela"):
