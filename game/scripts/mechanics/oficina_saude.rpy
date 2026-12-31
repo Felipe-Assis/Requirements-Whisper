@@ -31,6 +31,12 @@ label sa_oficina_cadastro:
         developer_requirements "No fluxo alternativo que discutimos, o CPF pode ficar pendente. Nome, data de nascimento e nome da mãe continuam obrigatórios. Vamos conferir isso na cópia."
     else:
         developer_requirements "Ainda falta confirmar com a clínica se o CPF pode ficar em branco. Anota a dúvida. A gente não vai inventar regra só pro teste ficar verde."
+    if sa_balcao_ponto == "cpf":
+        developer_requirements "E isso saiu da sua tarde no balcão. Aqui você confere se a ficha do Seu Ivo entrava."
+    elif sa_balcao_ponto == "aviso":
+        developer_requirements "O que você trouxe do balcão foi outro: guardar o que já tava digitado. Esse é o rascunho. Aqui a gente confere o que acontece depois do Salvar."
+    elif sa_balcao_ponto == "papel":
+        developer_requirements "Do balcão você trouxe: mostrar quem ficou com o cadastro por terminar. Se a ficha não entra aqui, o nome volta pro papel."
     hide developer_requirements
     developer_coding "Você pode trocar a ordem das três etapas. Veja se a ficha chegou a ser gravada antes de uma recusa. Cada teste parte da mesma cópia."
     $ rw_audio_activity = True
@@ -174,6 +180,9 @@ screen sa_oficina_cadastro_tela(em_cena=False):
                                 text (candidato[campo] if candidato[campo].strip() else _("(em branco)")) style "byebyefumo_texto" size tam
                                 add Solid("#d6e0ec") xysize (425, 2)
                             text (_("CPF pendente: alternativa confirmada; exige os três dados.") if sa_cadastro_provisorio_confirmado() else _("CPF pendente: requisito ainda não confirmado.")) style "byebyefumo_meta" size tam
+                            if sa_balcao_ponto:
+                                text _("Você trouxe do balcão:") style "byebyefumo_titulo" size (tam + 4)
+                                text SA_BALCAO_REQUISITOS[sa_balcao_ponto] id "sa_cadastro_do_balcao" style "byebyefumo_texto" size tam
                             null height 12
                             text _("Antes do teste") style "byebyefumo_titulo" size (tam + 4)
                             for ficha in antes:

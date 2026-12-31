@@ -101,7 +101,10 @@ label scene_10_criacao_casos_uso:
         "Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel" (tipo="pista") if pista_tem("saude_p_cpf"):
             $ pista_usar("saude_p_cpf")
             show developer_requirements mesa serious
-            developer_requirements "Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
+            if sa_balcao_ponto:
+                developer_requirements "O Seu Ivo! Pra recepção ele existe, tá lá no papel. Pro sistema, não. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
+            else:
+                developer_requirements "Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
             developer_requirements "Vamos escrever agora: fluxo alternativo do UC1, paciente sem documento. Faz um cadastro provisório com nome, data de nascimento e nome da mãe. O CPF fica pendente, e o sistema lembra na próxima visita."
             "{i}O UC1 ganha o fluxo alternativo FA1, com o passo onde começa e como termina. Ao lado, você anota a origem: observação na recepção.{/i}"
             $ add_friendship_point("developer_requirements", 0.5)

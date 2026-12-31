@@ -104,3 +104,125 @@ testsuite evo_saude:
         pause until screen "say"
         pause 0.5
         screenshot rw_insp.cap("h15_4_resposta" + sufixo, modo[0])
+
+    # J02 ----------------------------------------------------------------
+    testcase balcao_cada_saida:
+        parameter caso = [("papel", "Anotar num papel e marcar o retorno.", "sa_ponto_cpf", "cpf", "Tirar o campo CPF da ficha."),
+                          ("falso", "Digitar um CPF qualquer.", "sa_ponto_aviso", "aviso", "Guardar o que já foi digitado quando a sessão terminar."),
+                          ("volta", "Pedir para ele voltar com o CPF.", "sa_ponto_papel", "papel", "Mostrar quem ficou com o cadastro por terminar.")]
+        $ im_semana_atual = 2
+        $ saude_telefone_ponto = "ficha"
+        run Jump("rw_teste_balcao")
+        advance until screen "choice"
+        click "Sento. Quem é o primeiro?"
+        advance until screen "sa_balcao_digitar"
+        # Salvar com campo vazio diz o que falta e não sai da tela.
+        click id "sa_cartao_nome"
+        click id "sa_ponto_salvar"
+        assert eval sa_balcao_aviso() == "Não foi possível salvar. Falta: CPF, Data de nascimento, Nome da mãe."
+        click id "sa_cartao_nascimento"
+        click id "sa_cartao_mae"
+        run FileSave("evo_sa_balcao", confirm=False)
+        click id "sa_ponto_salvar"
+        pause until screen "say"
+        assert eval sa_balcao_faltam == ["cpf"]
+        run FileLoad("evo_sa_balcao", confirm=False)
+        pause until screen "sa_balcao_digitar"
+        assert eval sorted(sa_balcao_ficha) == ["mae", "nascimento", "nome"]
+        click id "sa_ponto_salvar"
+        advance until screen "choice"
+        click expression caso[1]
+        advance until screen "choice"
+        assert eval sa_balcao_saida == caso[0]
+        assert eval rw_evo_sa.falou("Foi disso que eu reclamei no telefone")
+        # A cena de quem observa não se mistura com a de quem sentou.
+        assert eval not rw_evo_sa.falou("esqueci a carteira em casa")
+        click "Deixar a troca de contato para outra ocasião"
+        advance until screen "sa_apontar"
+        click id caso[2]
+        advance until screen "choice"
+        assert eval sa_balcao_ponto == caso[3]
+        click expression caso[4]
+        advance until eval rw_evo_sa.falou("Fim do teste do balcão.")
+        assert not screen "sa_folha"
+        assert not screen "sa_balcao_parado"
+        run FileDelete("evo_sa_balcao", confirm=False)
+
+    testcase balcao_so_observar:
+        $ im_semana_atual = 2
+        run Jump("rw_teste_balcao")
+        advance until screen "choice"
+        click "Prefiro só observar e anotar."
+        advance until screen "choice"
+        assert eval rw_evo_sa.falou("esqueci a carteira em casa")
+        click "Só observar e anotar"
+        advance until eval rw_evo_sa.falou("me chamem que eu testo")
+        assert eval sa_balcao_saida == "" and sa_balcao_ponto == ""
+
+    testcase balcao_volta_depois:
+        parameter foi = [True, False]
+        $ sa_balcao_saida = "papel" if foi else ""
+        $ sa_balcao_ponto = "cpf" if foi else ""
+        $ pistas_usadas.add("saude_p_cpf")
+        $ im_semana_atual = 3
+        run Jump("im_saude_s3_ajudar_developer_management")
+        advance until screen "choice"
+        click "Arriscar: uma semana"
+        advance until eval rw_evo_sa.falou("E o UC5?")
+        assert eval rw_evo_sa.falou("você ficou no balcão") == foi
+        run Jump("im_saude_mentoria_2")
+        advance until eval rw_evo_sa.falou("a conversa é comprida") or rw_evo_sa.falou("hoje a conversa é comprida")
+        assert eval rw_evo_sa.falou("Hoje eu trouxe o CPF") == foi
+        run Jump("sa_oficina_cadastro")
+        advance until screen "sa_oficina_cadastro_tela"
+        assert eval rw_evo_sa.falou("sua tarde no balcão") == foi
+        assert eval (renpy.get_widget("sa_oficina_cadastro_tela", "sa_cadastro_do_balcao") is not None) == foi
+
+    testcase balcao_capturas:
+        parameter modo = [(False, False), (True, False), (False, True)]
+        $ rw_evo_sa.modo(maior=modo[0], so_texto=modo[1])
+        $ sufixo = "_so_texto" if modo[1] else ""
+        $ saude_telefone_ponto = "ficha"
+        $ im_semana_atual = 2
+        run Jump("rw_teste_balcao")
+        advance until screen "choice"
+        pause 0.5
+        screenshot rw_insp.cap("j02_1_convite" + sufixo, modo[0])
+        click "Sento. Quem é o primeiro?"
+        advance until screen "sa_balcao_digitar"
+        pause 0.6
+        click id "sa_cartao_nome"
+        click id "sa_ponto_salvar"
+        pause 0.3
+        screenshot rw_insp.cap("j02_2_digitar" + sufixo, modo[0])
+        click id "sa_cartao_nascimento"
+        click id "sa_cartao_mae"
+        click id "sa_ponto_salvar"
+        advance until screen "choice"
+        pause 0.6
+        screenshot rw_insp.cap("j02_3_saidas" + sufixo, modo[0])
+        click "Anotar num papel e marcar o retorno."
+        advance until eval rw_evo_sa.falou("a ficha apagou")
+        pause 0.8
+        screenshot rw_insp.cap("j02_4_apagou" + sufixo, modo[0])
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until screen "sa_apontar"
+        pause 0.6
+        screenshot rw_insp.cap("j02_5_apontar" + sufixo, modo[0])
+        click id "sa_ponto_papel"
+        advance until screen "choice"
+        pause 0.5
+        screenshot rw_insp.cap("j02_6_requisito" + sufixo, modo[0])
+        click "Mostrar quem ficou com o cadastro por terminar."
+        advance until eval rw_evo_sa.falou("A frase fica assim no caderno")
+        pause 0.4
+        screenshot rw_insp.cap("j02_7_folha" + sufixo, modo[0])
+
+# A mesma montagem do motor do tempo livre: o fundo da recepção e o conteúdo.
+label rw_teste_balcao:
+    $ set_time(16, 0)
+    $ cenario_exibir("saude_recepcao")
+    call im_saude_s2_observar_ambulatorio
+    "Fim do teste do balcão."
+    return
