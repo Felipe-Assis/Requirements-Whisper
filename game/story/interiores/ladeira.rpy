@@ -46,6 +46,10 @@ label cidade_visita_favor_ladeira_largo:
     call ladeira_chegada from _ladeira_chegada_passeio
     python:
         for ld_coisa in ladeira_observacoes():
+            if ld_coisa == LADEIRA_COISAS["manha"][0]:
+                rw_audio_gesto("trinco")
+            elif ld_coisa == LADEIRA_COISAS["tarde"][2]:
+                rw_audio_gesto("domino_mesa")
             renpy.say(None, "{i}" + __(ld_coisa) + "{/i}")
     $ ld_quem = ladeira_visitante()
     if ld_quem:
@@ -97,7 +101,7 @@ label ladeira_encontro_favor_ademar:
     ladeira_ademar "Eu tô esperando a vez. Ele disse que sai quando perder."
     ladeira_ademar "Eu devia ter perguntado quando foi a última vez."
     menu (tipo="conversa"):
-        "Faz tempo que você espera?":
+        "Faz tempo que o senhor tá esperando?":
             ladeira_ademar "Cheguei com sol na mesa. Agora o sol tá no poste."
         "Quer jogar uma comigo?":
             ladeira_ademar "Eu quero. Mas as pedras tão todas com ele."
@@ -108,7 +112,7 @@ label ladeira_encontro_npc_roommate:
     show npc_roommate retorno at LADEIRA_BALCAO
     with g2_entra
     "{i}Quem está no balcão, com um salgado em cada mão, é o [NOME_NPC_ROOMMATE].{/i}"
-    npc_roommate "Ih. Me pegaram."
+    npc_roommate "Ih! Me pegaram!" id ladeira_encontro_npc_roommate_9ae36436
     npc_roommate "Dez minutos a pé, e é mais barato que lá embaixo. Não espalha lá em casa, senão vira fila."
     menu (tipo="conversa"):
         "Não conto pra ninguém":

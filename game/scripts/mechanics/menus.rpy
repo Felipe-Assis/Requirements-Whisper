@@ -185,10 +185,11 @@ screen pref_pagina_som():
             bar value Preference(nome) style "pref_barra" alt rotulo
             if amostra:
                 textbutton _("Testar") style "painel_botao" text_size tam action amostra alt (__("Testar") + ": " + __(rotulo))
-    use pref_linha(_("Voz das cenas"), _("Ainda não há cenas gravadas nesta versão. Quando houver, será voz sintética, e o texto continua na tela.")):
+    use pref_linha(_("Voz das cenas"), _("Algumas falas têm voz sintética em português. O texto continua na tela.")):
         use pref_par("pref_voz_cenas", persistent.rw_voz_cenas, SetField(persistent, "rw_voz_cenas", True),
                      SetField(persistent, "rw_voz_cenas", False), rotulo=_("Voz das cenas"))
-        textbutton _("Testar") style "painel_botao" text_size tam id "pref_voz_cenas_testar" action Play("voice", config.sample_voice) alt _("Testar: voz das cenas")
+        $ exemplo = rw_voz_amostra()
+        textbutton _("Testar") style "painel_botao" text_size tam id "pref_voz_cenas_testar" action (Play("voice", exemplo) if exemplo else None) alt _("Testar: voz das cenas")
     use pref_linha(_("Reações curtas"), _("Um riso, um “hã?”, um suspiro.")):
         use pref_par("pref_reacoes", persistent.rw_reacoes_curtas, SetField(persistent, "rw_reacoes_curtas", True),
                      SetField(persistent, "rw_reacoes_curtas", False), rotulo=_("Reações curtas"))

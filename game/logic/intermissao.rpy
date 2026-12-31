@@ -983,6 +983,8 @@ init python:
             return "campus_" + acao
         if acao == "descansar" and op["poi"] == "campus_sala":
             return "campus_descansar"
+        if acao == "descansar" and jogos_pausa_pode(op):
+            return "jogos_pausa"
         if acao == "mentoria":
             cands = ["im_%s_mentoria_%d" % (rota, mentoria_proximo(rota) or 0)]
         else:
@@ -1016,7 +1018,7 @@ init python:
             return __("{{i}}Você se acomoda em {local} e estuda com calma o tema da semana.{{/i}}").format(local=local)
         if acao == "descansar":
             if energia_cansaco():
-                return __("{{i}}Você para um pouco em {local}. O corpo pede pausa, e desta vez você escuta.{{/i}}").format(local=local)
+                return __("{{i}}Você para um pouco em {local}. Dessa vez, quando percebe o cansaço, resolve descansar ali mesmo.{{/i}}").format(local=local)
             return __("{{i}}Você para um pouco em {local}. Respira, olha em volta e deixa a cabeça descansar.{{/i}}").format(local=local)
         if acao == "ajudar":
             return __("{{i}}Você passa uma hora e meia ajudando {nome}. Dá trabalho, mas vocês resolvem juntos.{{/i}}").format(nome=im_nome(alvo))

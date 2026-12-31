@@ -22,7 +22,7 @@ label scene_10_criacao_casos_uso:
     $ advance_minutes(3)
 
     # Caça à ambiguidade: o rascunho de requisito que saiu da entrevista.
-    developer_requirements "Só que antes olha esse rascunho, que saiu das anotações da entrevista. Se o caso de uso nascer de palavra vaga, ele já nasce com o problema."
+    developer_requirements "Antes, dá uma olhada nesse rascunho que eu fiz com as anotações da entrevista. Se eu deixar uma palavra vaga aqui, como é que a gente vai saber o que escrever no caso de uso?"
     call amb_atividade("saude_amb_historico") from _amb_s10
     show developer_requirements positive at sa_lugar(left_zoom)
     developer_requirements "Agora dá pra testar cada pedaço. Os 3 minutos são proposta nossa, a gente confirma com a [NOME_DOUTORA_2] antes de fechar."
@@ -55,7 +55,7 @@ label scene_10_criacao_casos_uso:
     $ advance_minutes(3)
     "{i}Durante o mapeamento do fluxo de registro de exames, surge uma dúvida técnica sobre dependências entre módulos.{/i}"
     "{i}Você decide enviar uma mensagem rápida para [NOME_DEVELOPER_PROJECT], conhecido por ser direto e eficiente, pedindo uma revisão do diagrama de entidades.{/i}"
-    $ papo_responder("developer_project", "sa_s3_diagrama:eu", _("Heitor, você pode olhar meu diagrama de entidades? Fiquei na dúvida nas dependências entre os módulos"))
+    $ papo_responder("developer_project", "sa_s3_diagrama:eu", _("Heitor, você pode olhar meu diagrama de entidades? Fiquei na dúvida nas dependências entre os módulos."))
 
     call mensagem_recebida_entrada("developer_project") from _feedback_scene_10_criacao_casos_uso_51
     show developer_project portrait at retrato_remoto
@@ -103,7 +103,10 @@ label scene_10_criacao_casos_uso:
         "Contar o que vi na recepção do ambulatório: um paciente sem CPF, anotado num papel" (tipo="pista") if pista_tem("saude_p_cpf"):
             $ pista_usar("saude_p_cpf")
             show developer_requirements mesa serious
-            developer_requirements "Num papel? Então o paciente existe pra recepção e não existe pro sistema. Foi por um buraco desses que eu já vi um cadastro inteiro travar."
+            if sa_balcao_ponto:
+                developer_requirements "Então o nome dele ficou lá no papel, mas se a gente for procurar no sistema, não acha. Já vi um cadastro inteiro travar por causa de um caso assim."
+            else:
+                developer_requirements "Num papel? E se a médica procurar o paciente no sistema, como é que ela acha? Já vi um cadastro inteiro travar porque ninguém previu o que fazer sem o CPF."
             developer_requirements "Vamos escrever agora: fluxo alternativo do UC1, paciente sem documento. Faz um cadastro provisório com nome, data de nascimento e nome da mãe. O CPF fica pendente, e o sistema lembra na próxima visita."
             "{i}O UC1 ganha o fluxo alternativo FA1, com o passo onde começa e como termina. Ao lado, você anota a origem: observação na recepção.{/i}"
             $ add_friendship_point("developer_requirements", 0.5)
@@ -128,7 +131,7 @@ label scene_10_criacao_casos_uso:
     with dissolve
     $ advance_minutes(15)
     "{i}Você salva o rascunho com cadastro, histórico, comorbidades, escalas e acompanhamento. A integração fica para discutir.{/i}"
-    "{i}As colaborações estão fluindo cada vez melhor e, a cada etapa, o sistema vai ganhando forma nos detalhes.{/i}"
+    "{i}O rascunho já tem as observações da equipe. Agora falta aquela última leitura dos casos de uso que vocês combinaram pelo chat.{/i}" id scene_10_criacao_casos_uso_d955d62a
     $ registrar("saude_reg_casos_uso")
     call joice_cel_sa_s3 from _jc_gancho_sa_s3
 

@@ -45,7 +45,7 @@ label im_saude_s2_ajudar_developer_coding:
     show developer_coding neutral
     developer_coding "Agora sim, dá pra conferir. Quem ler vai saber se chegou lá ou em que passo se perdeu."
     "{i}Você olha a seção pronta e lembra da entrevista de hoje. 'Um cadastro mais prático' também não dizia o que conferir.{/i}"
-    developer_coding "Requisito, README, mensagem de commit, é tudo a mesma coisa, né? Se não dá pra conferir, não tá pronto."
+    developer_coding "Sabe onde mais eu cobro isso? Em requisito e até em mensagem de commit. Se quem lê não consegue conferir, pra mim ainda não tá pronto."
     developer_coding "Valeu pela ajuda! Vou pedir pra próxima pessoa que chegar testar o seu README. Se ela travar, a culpa é sua."
     show developer_coding thinking
     $ cam25_sai()
@@ -82,6 +82,10 @@ label im_saude_s2_observar_ambulatorio:
     show expression npc_sprite("saude_npc_recepcao", "thinking") as saude_npc_recepcao at clinica_recepcionista()
     saude_npc_recepcao "Instituto, boa tarde! Retorno? Só um minutinho, que o sistema tá pensando."
     "{i}O sistema pensa por quase um minuto. Ela aproveita para entregar uma senha a quem acabou de chegar.{/i}"
+    # Quem senta passa por uma tarde de balcão (J02). Quem observa segue na cena de sempre.
+    call sa_balcao_convite from _sa_balcao_convite_s2
+    if sa_balcao_saida:
+        jump sa_balcao_papeis
     "{i}Um senhor se aproxima do balcão, meio sem jeito, com uma sacola de farmácia na mão.{/i}"
     "Paciente" "Boa tarde. A doutora mandou eu vir hoje, mas eu esqueci a carteira em casa."
     show expression npc_sprite("saude_npc_recepcao", "neutral") as saude_npc_recepcao
@@ -98,6 +102,7 @@ label im_saude_s2_observar_ambulatorio:
             saude_npc_recepcao "Quando dá, eu cadastro no fim do dia. Quando não dá, eles ficam aí... Uns caem atrás da mesa."
         "Só observar e anotar":
             "{i}Você anota sem interromper. Sônia tira o papel mais antigo, olha, suspira e prende de novo no mesmo lugar.{/i}"
+label sa_balcao_papeis:
     show doutora_2 neutral at clinica_enquadramento(center_zoom)
     "{i}A [NOME_DOUTORA_2] passa pelo balcão com uma pasta debaixo do braço e vê você ali.{/i}"
     doutora_2 "Ah, você veio! Viu os papéis?"
@@ -114,6 +119,8 @@ label im_saude_s2_observar_ambulatorio:
     saude_npc_recepcao "Se vocês descobrirem um jeito de não perder esses papéis, me chamem que eu testo!"
     hide saude_npc_recepcao
     call convivencia_trocar_contato("saude_npc_recepcao")
+    if sa_balcao_saida:
+        call sa_balcao_requisito from _sa_balcao_requisito_s2
     return
 
 

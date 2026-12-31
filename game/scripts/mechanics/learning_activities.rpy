@@ -192,7 +192,7 @@ label exercicio_escrita(eid, pedido):
     if escrita_atual["req"] or escrita_atual["crit"]:
         "Você retoma o rascunho guardado no notebook. Edite os campos e use o botão para seguir."
     else:
-        "Escreva com suas palavras. Pode ser breve. Depois você mesmo vai revisar o rascunho."
+        "Escreva com suas palavras. Pode ser breve. Depois é você quem vai revisar o rascunho."
 
 label .redigir:
     window hide

@@ -171,7 +171,7 @@ Rodada 12. "Ajustar" quer dizer aprovado, mas a versão nova volta para ele ver 
 | P11 | O combinado na hora do aperto | aprovado, R12 | Na Saúde, a escolha da semana 5 aparece na crise da 8. |
 | P12 | O túnel, de novo na sua mão | aprovado, R12 | Semana 8 da Startup. Ele não comentou as falas da cena. |
 | P13 | A brincadeira que virou objeto | aprovado, R12 | Placa do Kauã e papel da Lorena. |
-| P14 | A sua frase no aviso | aprovado, R12 | Precisa de leitura de quem entende de proteção de dados. |
+| P14 | A sua frase no aviso | aprovado, R12 | Comparado em 31/12 com o art. 9º da Resolução CD/ANPD nº 15/2024, a pedido do dono. Não é parecer jurídico. |
 | P15 | A vaga que você quase escolheu | aprovado, R12 | No epílogo, a vaga que a pessoa explorou com Rafa. |
 | P16 | Cortes | aprovado, R12 | Lição e placar no fim da semana, e relatórios. Ficam as pistas, os selos, a maturidade do time e as evidências. |
 

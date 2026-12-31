@@ -27,7 +27,7 @@ label scene_19_testes_seguranca:
         call screen av_documento_tela(notebook_documento("sa_doc_fagerstrom"))
         developer_quality "Os pares 2 e 3, 4 e 5, 7 e 8 e a recusa do 11 vieram lá da inspeção. A ficha diz o que a gente tem que testar. Mas caso escrito ainda não é caso aprovado, né?"
     if energia_cansaco():
-        developer_quality "Vamos devagar no checklist hoje. Teste feito com sono vira teste pulado."
+        developer_quality "Vamos devagar no checklist hoje. Com esse sono todo, é fácil pular um teste sem perceber."
 
     if sa_cadastro_aberta:
         show developer_test thinking at sa_lugar(right_zoom2)
@@ -42,6 +42,22 @@ label scene_19_testes_seguranca:
         else:
             developer_test "Rodei de novo um caso na sequência guardada e comparei as fichas de antes e de depois. Tá tudo no notebook. Ajuda, mas hoje ainda tem os testes de acesso e de segurança."
         hide developer_test
+        with None
+
+    # C07: de manhã, na mesa, o rascunho passa. A Dra. Nathalia digita à tarde (saude_ficha_volta).
+    if not renpy.is_skipping():
+        show developer_test enthusiastic at sa_lugar(right_zoom2)
+        with dissolve
+        developer_test "Antes do checklist, olha isso: o sistema antigo e o nosso, com a mesma ficha. Eu derrubo a rede nos dois."
+        call teste_animado("sa_ficha") from _s19_teste_ficha
+        if _return == "perguntar":
+            developer_quality "Os três campos voltaram. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela. A gente confirma com ela como mostrar o que falta."
+        elif _return == "salva":
+            developer_quality "Os campos voltaram, mas ainda falta resposta. Vamos levar como rascunho. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela."
+        else:
+            developer_quality "Na mesa, passou. De tarde é com a [NOME_DOUTORA_2] digitando, no consultório dela."
+        hide developer_test
+        with dissolve
 
     # Exibe checklist baseado nos artefatos reais
     "{i}No notebook, você abre o checklist de testes:{/i}"
@@ -159,7 +175,7 @@ label scene_19_testes_seguranca:
         "Alguém alterou o peso de um paciente no prontuário. Como saber quem foi?"
         "Pelo log de auditoria: usuário, data, campo e valor anterior." (ajuda=True, orientacao=_("O log relaciona a alteração ao usuário, momento, campo e valor anterior. Comparar backups pode mostrar a diferença, mas não demonstra por si quem realizou a mudança.")):
             $ s19_pontos_maturidade += 2
-            developer_security "Exato. Em dado clínico, rastreabilidade é requisito."
+            developer_security "Exato. Em prontuário, rastreabilidade tem que ser requisito. A gente precisa saber quem mudou o dado e quando."
         "Restaurando o backup da véspera e comparando.":
             $ s19_pontos_maturidade += 1
             developer_security "Assim você vê o que mudou, mas não quem mudou. E dá um trabalho enorme."
@@ -175,11 +191,9 @@ label scene_19_testes_seguranca:
             developer_security "E se ninguém perguntar, ninguém fica sabendo? O certo é avisar o Instituto, ver o que saiu e seguir o plano pra decidir quem mais precisa saber."
         "Ainda não temos plano, mas a gente resolve na hora.":
             $ s19_pontos_maturidade += 1
-            developer_security "Pelo menos é sincero. Fica como pendência: esse plano tem que existir antes do deploy."
+            developer_security "Pelo menos você falou. Vou anotar aqui que ainda falta preparar o plano. Antes do deploy isso tem que estar pronto."
     hide developer_security
     with dissolve
-
-    "{i}O notebook soma os pontos dos testes de segurança e das respostas e mostra o nível de maturidade do time, de Inexistente a Excelente.{/i}"
 
     $ maturidade_percentual = s19_pontos_maturidade * 100 // 12
     if maturidade_percentual >= 91:
@@ -195,7 +209,7 @@ label scene_19_testes_seguranca:
 
     show developer_quality mesa positive at sa_lugar(left_zoom)
     $ cam25_foco(0.34, 0.3, 1.22)
-    developer_quality "Deu [maturidade_percentual]\%. Nível [nivel_maturidade], contando os testes de hoje e as três respostas."
+    developer_quality "Juntei os testes de hoje com as três respostas. A gente tá no nível [nivel_maturidade]." id scene_19_testes_seguranca_ae69a02b
     if maturidade_percentual < 91:
         show developer_quality mesa thinking at sa_lugar(left_zoom)
         developer_quality "Pra chegar no Excelente, falta testar mais a segurança ou fechar o que ficou pela metade."
@@ -203,7 +217,7 @@ label scene_19_testes_seguranca:
     hide developer_quality
 
     show developer_security thinking at sa_lugar(right_zoom)
-    developer_security "Quanto mais a gente cuida disso agora, menos risco lá na frente. Só mantenham o checklist atualizado." id scene_19_testes_seguranca_26108af3
+    developer_security "Mantenham o checklist atualizado, por favor. O que a gente conseguir resolver agora já diminui o risco na hora de publicar." id scene_19_testes_seguranca_26108af3
     hide developer_security
 
     # Padding: Revisão coletiva e resolução colaborativa de bugs/vulns
@@ -244,7 +258,7 @@ label scene_19_testes_seguranca:
             developer_ai "Eu tenho um script de fuzzing que acha falha bem mais rápido. Vou te mandar!" id scene_19_testes_seguranca_c246f349
             hide developer_ai
         "Procura documentação e fóruns especializados.":
-            "{i}Você encontra boas práticas, mas percebe que colaboração interna acelera ainda mais a solução.{/i}"
+            "{i}Você encontra boas práticas nos fóruns. Para chegar à correção mais rápido, ainda vale conferir com a equipe como elas se aplicam ao código de vocês.{/i}" id scene_19_testes_seguranca_5c92d38c
         "Lembrar ao [NOME_DEVELOPER_SECURITY] da senha emprestada: a recepção entra com a senha da médica" (tipo="pista") if pista_tem("saude_p_papeis"):
             $ pista_usar("saude_p_papeis")
             show developer_security thinking at sa_lugar(right_zoom)
@@ -261,6 +275,7 @@ label scene_19_testes_seguranca:
     "{i}No começo da tarde, a correção passa nos testes e segue para revisão.{/i}"
     $ telas_etapa = "teste"
     $ energia_gastar(1, _("dia inteiro caçando bugs"))
+    call saude_ficha_volta from _s19_ficha_volta
 
     # Tempo livre da semana 7. A cena seguinte já troca o fundo.
     call im_intermissao(7) from _im_saude_s7

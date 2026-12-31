@@ -78,7 +78,7 @@ label co_anexo_comite:
             $ co_anexo_pedido = "consulta"
             show co_qualidade mesa_serious at corp_mesa(1500, 190, 0.48)
             co_qualidade "Ela mostra que ele não lê o chamado dos outros. Se alguém de fora do setor consegue alterar esse chamado, o anexo não diz."
-            co_qualidade "Eu mando assim, com essa falta escrita embaixo."
+            co_qualidade "Vou mandar assim e explicar embaixo o que a gente não testou."
         "A consulta e uma tentativa do [NOME_CO_DEV] de reabrir o 48214, que não é do setor dele.":
             $ co_anexo_pedido = "dois"
             show co_qualidade mesa_neutral at corp_mesa(1500, 190, 0.48)
@@ -126,12 +126,12 @@ label co_anexo_montar_rever:
     $ corp_foco("co_qualidade", 1.12)
     if _co_situacao == "falhou":
         show co_qualidade serious at corp_pos(1010, 0.64)
-        co_qualidade "Vai com a falha escrita. O comitê precisa saber que essa porta ainda abre."
+        co_qualidade "Vou incluir a falha no anexo. O comitê precisa saber que o sistema ainda deixa fazer isso."
         if not all(co_anexo["casos"].values()):
             co_qualidade "O outro ensaio não rodou nesta versão. Isso também está escrito."
     elif _co_situacao == "falta":
         show co_qualidade serious at corp_pos(1010, 0.64)
-        co_qualidade "Vai sem o ensaio desta versão, e está escrito que falta."
+        co_qualidade "Vou avisar no anexo que a gente ainda não fez o ensaio desta versão."
     elif co_anexo_pedido == "consulta":
         co_qualidade "Vai só a consulta. Embaixo eu escrevi o que falta: provar que ninguém de fora do setor altera o chamado."
     else:

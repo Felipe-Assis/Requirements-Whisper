@@ -118,7 +118,7 @@ testsuite planos_g2:
 
     # Cada passeio no piso do lugar, com o rosto grande o bastante e fora da faixa do menu.
     testcase cada_passeio_no_seu_lugar:
-        parameter eid = ["aline_orla", "antonio_orla", "tomas_orla", "rayane_orla", "guto_praca", "rafa_praca", "lia_praca", "ivo_praca", "celina_praca", "sergio_feira", "dora_feira", "rosangela_praca", "nara_aterro", "bento_aterro", "nina_cafe", "antonio_cafe", "helena_cafe", "danilo_cafe", "sonia_cafe", "joana_cafe", "italo_cafe", "aline_galeria", "ademar_galeria", "nair_galeria", "renato_galeria", "celia_galeria", "nina_cine", "guto_cine", "iara_cine"]
+        parameter eid = ["aline_orla", "antonio_orla", "tomas_orla", "rayane_orla", "guto_praca", "rafa_praca", "rafa_cozinha", "lia_praca", "ivo_praca", "celina_praca", "sergio_feira", "dora_feira", "rosangela_praca", "nara_aterro", "bento_aterro", "nina_cafe", "antonio_cafe", "helena_cafe", "danilo_cafe", "sonia_cafe", "joana_cafe", "italo_cafe", "aline_galeria", "ademar_galeria", "nair_galeria", "renato_galeria", "celia_galeria", "nina_cine", "guto_cine", "iara_cine"]
         $ persistent.vida_movimento = False
         run Call("pg2_passeio", eid, CONVIVENCIA_ENCONTROS[eid]["semana_max"])
         pause until "Passeio à mostra."

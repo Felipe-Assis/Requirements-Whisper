@@ -21,7 +21,7 @@ label scene_18_codificacao_implementacao:
     with corte_de_plano
 
     $ cam25_foco(0.32, 0.34, 1.14)
-    developer_coding "Vamos direto ao ponto. Aqui o código tem que ser limpo, eficiente e seguro. Nada de gambiarra, nada de copia e cola!" id scene_18_codificacao_implementacao_12ab9b39
+    developer_coding "Vamos direto ao ponto. Eu preciso conseguir ler esse código depois, e ele tem que rodar bem e ser seguro. Se travar, me chama. Só não me vem com gambiarra nem com copia e cola!" id scene_18_codificacao_implementacao_12ab9b39
     hide developer_test
     show developer_test confident at sa_lugar(right_zoom)
     $ cam25_foco(0.74, 0.34, 1.18)
@@ -60,7 +60,7 @@ label scene_18_codificacao_implementacao:
             $ feedback_coding = "Ficou impecável, mas demorou mais do que a gente tinha previsto. O prazo apertou!"
             hide developer_coding
             show developer_coding mesa positive at sa_lugar(left_zoom)
-            developer_coding "Excelente! Esse código serve de exemplo pra equipe toda. Mas cuidado com o relógio, que o prazo não perdoa." id scene_18_codificacao_implementacao_726b4f37
+            developer_coding "Excelente! Dá até pra mostrar esse código pro resto da equipe como exemplo. Só fica de olho na hora, que o prazo já tá apertado." id scene_18_codificacao_implementacao_726b4f37
             hide developer_test
             show developer_test enthusiastic at sa_lugar(right_zoom)
             developer_test "Testar código assim é uma alegria! Os testes que eu rodei passaram." id scene_18_codificacao_implementacao_f65dfe32
@@ -95,6 +95,7 @@ label scene_18_codificacao_implementacao:
     call sa_oficina_cadastro from _s18_oficina_cadastro
     $ telas_etapa = "codigo"
     call sa_evo_comparar_fichas from _s18_evo_comparar
+    call sa_recusa_animada from _s18_recusa_animada
 
     # Simulação de avanço do tempo
     scene bg escritorio_tarde_bancada
@@ -182,12 +183,8 @@ label scene_18_codificacao_implementacao:
         $ cam25_sai()
         hide developer_ai
 
-    # Estatísticas/mini ranking do dia
-    "{i}Resumo da codificação:{/i}"
-    "{i}• Tempo gasto: [tempo_gasto] unidades{/i}"
-    "{i}• Bugs detectados: [bugs_detectados]{/i}"
     if bugs_detectados == 0:
-        "{i}• Parabéns! Ganhou o selo 'Código sem Bugs' no inventário.{/i}"
+        "{i}Você ganhou o selo 'Código sem Bugs' no inventário.{/i}" id scene_18_codificacao_implementacao_78ea3e49
         $ inventario.append("selo_codigo_sem_bugs")
 
     play sound "audio/effects/feedback_positive.ogg"
@@ -211,8 +208,8 @@ label scene_18_codificacao_implementacao:
         scene bg quarto_manha
         with fade
         $ set_time(7, 0)
-        "{i}Quando o despertador toca, parece que você acabou de deitar. O módulo está entregue, mas o cansaço cobra o preço: [NOME_DEVELOPER_TEST] já avisou no grupo que encontrou falhas para corrigir.{/i}"
-        "{i}A noite em claro rendeu código, mas também os erros que só a pressa e o sono deixam passar.{/i}"
+        "{i}Quando o despertador toca, parece que você acabou de deitar. O módulo está entregue, mas você mal consegue ficar de olho aberto. [NOME_DEVELOPER_TEST] já avisou no grupo que encontrou falhas para corrigir.{/i}"
+        "{i}Você relembra os trechos que escreveu de madrugada. Na pressa de terminar e com tanto sono, nem percebeu os erros que passaram.{/i}"
 
     call joice_projeto_saude from _joice_projeto_saude
 

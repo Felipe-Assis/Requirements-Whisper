@@ -16,7 +16,7 @@ label co_04_preparacao:
     scene bg compasso_escritorio_chegada
     show co_mentora chegada at planos_posicao(left_zoom)
     with corte_de_plano
-    co_mentora "Bom dia! Vamos por partes: primeiro a gente lê, depois conversa."
+    co_mentora "Bom dia! Vamos ler os chamados primeiro? Depois a gente conversa sobre o que você encontrou."
 
     $ advance_minutes(40)
     "{i}VPN, senha, notebook sem rede, sistema de campo fora do ar. Você marca cada chamado estranho.{/i}"
@@ -33,7 +33,7 @@ label co_04_preparacao:
     $ corp_foco("co_mentora", 1.12, t=2.0)
     co_mentora "Nove em trinta, quase um terço! Quem abriu esses chamados não sabe o que foi feito, e a central também não."
     co_mentora "Na quarta a gente entrevista a [NOME_CO_SUPERVISORA], supervisora da central, e o [NOME_CO_SOLICITANTE], que abre chamado toda semana."
-    co_mentora "Até lá, a gente precisa descobrir o que o sistema faz de verdade. Com legado, a preparação começa por aí."
+    co_mentora "Antes de chegar lá, eu queria conferir o que o SGC faz hoje. Com sistema antigo eu prefiro ir para a entrevista já sabendo isso."
 
     show co_legado neutral at corp_chega(1290, 0.70) behind co_mentora
     with dissolve
@@ -58,7 +58,7 @@ label co_04_preparacao:
         "Cruzar fontes: chamados reais, o código e as rotinas do banco, e quem usa no dia a dia." (ajuda=True, orientacao=_("Chamados mostram episódios, código e banco mostram regras em execução, e as pessoas explicam o trabalho. Cruzar essas fontes revela lacunas que uma delas, sozinha, pode esconder.")):
             $ co_acerto("co_ok_fontes")
             show co_mentora neutral at planos_posicao(left_zoom)
-            co_mentora "Boa, é cruzando que aparece. Cada fonte mostra um pedaço, e quando duas discordam a gente já tem uma pergunta boa para a entrevista."
+            co_mentora "Boa! Cada fonte mostra um pedaço da história. Quando o chamado diz uma coisa e o código diz outra, a gente já sabe o que perguntar na entrevista."
             show co_legado neutral at corp_pos(1290, 0.70)
             co_legado "E quando as três concordam, desconfia um pouco. Mas só um pouco."
 
@@ -150,18 +150,18 @@ label co_04_preparacao:
             show co_legado thinking at corp_pos(800, 0.62)
             co_legado "Foi em março de 2013. A central estava pela metade, e era depois do Carnaval, quando todo mundo esquece a senha."
             co_legado "Eu escrevi a rotina numa quinta à noite, testei no servidor da Tia Neide e subi na sexta. Em uma semana, a fila caiu pela metade."
-            co_legado "Era para ser provisória. Aqui, o provisório dura onze anos."
+            co_legado "Era para ser provisória. Se você me dissesse naquela sexta que onze anos depois eu ainda ia estar falando dela..."
 
         "Vamos registrar isso no wiki agora, com a data e o motivo.":
             $ add_friendship_point("co_mentora", 1)
             show co_mentora neutral at corp_pos(1190, 0.56)
             co_mentora "Agora mesmo! Se a gente deixar para depois, vira mais uma regra que só o [NOME_CO_LEGADO] sabe."
             "{i}[NOME_CO_MENTORA] abre o wiki no celular e cria a página \"TRG_FECHA_SENHA_72H: origem e motivo\". [NOME_CO_LEGADO] dita a data e você revisa o texto.{/i}"
+            $ rw_app_apresentar("wiki_central", cel_rota(), cel_semana())
 
         "Anoto e sigo.":
             "{i}Você anota a rotina, o ano e o motivo no notebook e volta para os chamados.{/i}"
 
-    $ rw_app_apresentar("wiki_central", "corporativo", 2)
     call joice_cel_co_s2 from _jc_gancho_co_s2
 
     $ co_registrar("co_reg_legado")
@@ -174,11 +174,11 @@ label co_04_preparacao:
     co_mentora "E pode esperar um conflito. A [NOME_CO_SUPERVISORA] cuida da fila, o [NOME_CO_SOLICITANTE] cuida do campo, e cada um vai puxar para o seu lado."
     show co_legado neutral at corp_pos(800, 0.62)
     $ corp_foco("co_legado", 1.12)
-    co_legado "Leva o dado das 72 horas. Pergunta difícil fica mais fácil de fazer com um número na mão."
+    co_legado "Leva aquele dado das 72 horas. Se você ficar sem jeito de perguntar, mostra o que encontrou e pede para eles explicarem."
 
     $ set_time(18, 30)
     $ cam25_sai()
-    "{i}Você fecha o notebook. Três fontes, uma regra escondida e um roteiro pronto para quarta.{/i}"
+    "{i}Você confere as anotações das três fontes e da regra escondida e fecha o notebook. O roteiro de quarta está pronto.{/i}"
 
     $ co_conceder("co_conq_arqueologia")
 

@@ -115,7 +115,7 @@ testsuite evolucao_favores_01_05:
         assert eval not any("legenda" in (h.what or "") for h in _history_list)
 
     testcase mostra_continuidade_primeiro_cartão_segue_a_ordem:
-        parameter caso = [("problema", "nem precisa gritar"), ("tentativa", "cola uma frase embaixo"), ("resultado", "duas de quantas")]
+        parameter caso = [("problema", "já dá pra ler o primeiro cartão"), ("tentativa", "cola uma frase embaixo"), ("resultado", "duas de quantas")]
         $ rw_ef_preparar("mostra", "continuidade", 7, {"ordem": caso[0]})
         run Jump("rw_ef_chamar")
         advance until screen "choice"
@@ -155,7 +155,7 @@ testsuite evolucao_favores_01_05:
         run Jump("rw_ef_chamar")
         advance until screen "favor_folha"
         click id "favor_voltar"
-        advance until "Não sobrou ponto pra completar"
+        advance until "Não tenho mais ponto pra te dar"
         assert eval not favor_historia_valor("prova", "nota_revisada")
         advance until screen "choice"
         assert eval rw_ef_menu_tem("Aceitar a lembrança")

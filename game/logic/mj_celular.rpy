@@ -216,7 +216,7 @@ init python:
             como.append(__("A primeira trava não resolveu, e o teste mostrou por quê."))
         return {"titulo": __("Três pessoas, uma lista fechada"), "ok": ok,
                 "houve": __("Na cópia de teste, cada pessoa vê e muda só o que é dela, e o aviso da bolsa continua chegando. O app de verdade continua fora do ar: isto foi só para entender o que deu errado."),
-                "fica": __("“Funciona para mim” é um teste só. A trava precisa proteger o dado, e não a tela. E, se o app mudou, tem que testar tudo de novo."),
+                "fica": __("Só testar com o próprio cadastro não basta. A trava precisa proteger os dados mesmo quando alguém abre a lista sem passar pela tela. Depois de mudar o app, repita os testes com os três."),
                 "avalia": __("De primeira.") if ok else __("Com apoio.") if s["apoio"] else __("Corrigiu no caminho."), "como": " ".join(como),
                 "nota": __("Protótipo aposentado"), "conquista": __("De Mão em Mão")}
 

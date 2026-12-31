@@ -56,13 +56,13 @@ label scene_13_retorno_casa_sem3:
     window show
 
     $ cam25_foco(0.35, 0.5, 1.16, t=6.0)
-    "{i}Documentação não serve só para auditar ou apresentar: ela é memória coletiva, base para testes e para evoluir o sistema sem medo no futuro.{/i}"
+    "{i}Além de servir para auditorias e apresentações, a documentação permite que a equipe consulte o que foi decidido, prepare os testes e altere o sistema com segurança.{/i}"
 
     $ cam25_sai()
     "{i}Antes de dormir, recebe uma mensagem rápida do grupo da equipe:{/i}"
     call mensagem_recebida_entrada("developer_requirements") from _feedback_scene_13_retorno_casa_sem3_52
     show developer_requirements portrait at retrato_remoto
-    developer_requirements "(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente fala de arquitetura 🙂"
+    developer_requirements "(mensagem no grupo) Gente, o documento ficou ótimo! Obrigada pela força na revisão. Semana que vem a gente começa a falar de arquitetura."
     $ papo_guardar("grupo_saude", "sa_s3_documento", "developer_requirements")
     hide developer_requirements
 

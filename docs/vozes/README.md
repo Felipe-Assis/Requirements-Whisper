@@ -50,7 +50,7 @@ py -3 -B confere.py --consistencia saida
     "id": "entrevista_michelle_01",
     "quem": "doutora_1",
     "trechos": [
-      ["neutral", "Eu conferi os dados duas vezes."],
+      ["determination", "Eu conferi os dados duas vezes."],
       ["determination", "Quem mexeu no registro?"]
     ],
     "telefone": false
@@ -60,8 +60,10 @@ py -3 -B confere.py --consistencia saida
 
 Cada trecho é `[emoção, texto da tela]`. Troque de trecho quando a emoção mudar.
 
-- **Frase comum:** `neutral` no pedido. O programa a manda ao modelo sem tag nenhuma. A voz copia o jeito da gravação de referência.
-- **Frase com `!` ou `?`:** uma das 21 emoções do catálogo. Com `neutral`, o programa para e diz qual fala corrigir.
+- **Frase com ponto final:** também leva a emoção da cena. `neutral` só para quem lê um texto em voz alta, com `"leitura": true` na fala. Sem isso, o programa para. Regras 4 e 8 a 13 em [diretrizes-higgs.md](diretrizes-higgs.md).
+- **Frase com `!` ou `?`:** uma das 21 emoções do catálogo. Repita o sinal (`!!`, `??`) onde a pessoa dá mais ênfase; o programa mantém.
+- **Grito:** o programa usa `shouting` no máximo uma vez por fala, em exclamação de até três palavras.
+- **Som abafado:** tomada com mais de 6 dB a menos de agudos que a gravação de referência é recusada.
 - **Riso, suspiro e pausa:** escreva `[riso]`, `[suspiro]` ou `[pausa]` no texto. Só onde a pessoa faria isso.
 - **Exclamação dita baixo:** comece o trecho com `[baixo]`. Sem ela, toda exclamação sai projetada, mesmo de madrugada ou num segredo.
 
@@ -123,6 +125,18 @@ Com a mesma placa e as mesmas versões, a mesma semente devolve o mesmo áudio. 
 2. Gere cinco sementes, meça e compare com quem divide cena com ela. Acima de 0,85 de semelhança, as duas se confundem.
 3. Gere a matriz com um texto vivo da própria pessoa que tenha **ponto, pergunta e exclamação**. Toda fala vai copiar o jeito dessa gravação: matriz monótona dá elenco monótono. Atualize `matriz`, `sha256`, `texto_matriz` e `origem`.
 4. Rode `monta_fichas.py` e `confere.py`. As falas antigas dessa pessoa passam a ser refeitas.
+
+## Referência expressiva
+
+Desde 31/12/2026 a matriz é uma fala animada da própria pessoa, com a voz que o dono aprovou. A anterior era calma, e o elenco inteiro copiava essa calma.
+
+1. **Texto.** Duas frases que a pessoa diria mesmo, com uma emoção em cada uma. Leia em voz alta antes.
+2. **Emoção.** Use a do temperamento dela. `surprise`, `elation` e `!!` empurram o tom para cima: em gente calma, viram susto. Prefira `relief`, `pride`, `contentment` ou `amusement`.
+3. **Tom.** Aceite só até 3,5 semitons acima ou abaixo do centro do `tom_hz` da pessoa. A faixa do elenco é mais larga porque serve para as falas da cena, não para a matriz.
+4. **Partida.** Gere a partir da matriz antiga e guarde em `origem.expressiva` o commit dela, a semente e a tomada.
+5. **Ouvido.** As medidas não percebem voz robotizada. Na dúvida, o voto é do dono.
+
+Criança não usa `shouting`. Yasmin e Samuel são vozes criadas por texto, sem gravação de criança real.
 
 ## Limites
 

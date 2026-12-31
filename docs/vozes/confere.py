@@ -98,6 +98,7 @@ def valida_elenco(dados, pasta):
         "entonacao_min": fracao,
         "animo_min": fracao,
         "grito_palavras": inteiro,
+        "abafado_db": numero,
         "ganho_db": numero,
     }, "padrao", erros)
     for tipo, grupo in dados["tags"].items():

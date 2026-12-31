@@ -29,11 +29,11 @@ label im_saude_s8_conversar_developer_requirements:
         "Ouvir casos reais. Quase tudo de importante veio de alguém contando o que aconteceu.":
             show developer_requirements enthusiastic
             developer_requirements "Lembra da entrevista com as doutoras? O roteiro tinha um monte de perguntas, e o que salvou a gente foi uma história de plantão."
-            developer_requirements "Lista de função a pessoa inventa na hora. A história ela viveu."
+            developer_requirements "Se eu peço uma lista de funções, a pessoa inventa na hora. Agora, daquele plantão a doutora lembrava até o que tinha perdido."
         "Escrever o que dá para conferir. 'Rápido' e 'prático' não dizem nada até virarem número.":
             show developer_requirements positive
             developer_requirements "Essa me deixa orgulhosa! No começo, 'o cadastro deve ser prático' ia direto pro documento."
-            developer_requirements "Se ninguém consegue testar, ninguém consegue cobrar. Nem a gente mesmo."
+            developer_requirements "Se eu deixar só 'prático', como é que a gente testa depois? O que eu vou cobrar da equipe?"
         "Pedir ajuda antes de travar. Quase sempre alguém do time já tinha passado por aquilo.":
             show developer_requirements positive
             developer_requirements "E quando alguém do time travou, você tava por perto. Isso também conta."
@@ -43,7 +43,7 @@ label im_saude_s8_conversar_developer_requirements:
     "{i}Ela empurra o caderno verde para o seu lado da mesa. As páginas estão em branco, menos a primeira.{/i}"
     "{i}Na letra redonda dela: 'Anota do jeito que a pessoa falou. Resumo você faz depois.'{/i}"
     developer_requirements "Foi a primeira coisa que me ensinaram, num suporte por telefone, quando eu nem sabia o que era requisito."
-    developer_requirements "No resumo a dor some. 'O sistema apresentou instabilidade' é bem diferente de 'eu perdi tudo'."
+    developer_requirements "Se eu anoto 'o sistema apresentou instabilidade', quem lê nem imagina como a pessoa tava quando me disse 'eu perdi tudo'."
     show developer_requirements enthusiastic
     developer_requirements "Agora vai! Hoje à tarde as doutoras vão falar, e você vai querer anotar cada palavra."
     hide developer_requirements
@@ -61,7 +61,7 @@ label im_saude_s8_observar_ambulatorio:
     "{i}A [NOME_DOUTORA_2] abre o ByeByeFumo. A ficha aparece com o último retorno no topo: cigarros por dia, estágio de motivação, a data da consulta anterior.{/i}"
     doutora_2 "Olha só! Antes eu folheava três fichas pra saber isso."
     "{i}Ela conversa olhando para o paciente e digita em rajadas curtas, entre uma resposta e outra. No canto da tela, uma frase pequena muda sozinha: 'Salvo às 10:42'.{/i}"
-    "{i}Você percebe que ela olha para aquele canto duas vezes. Na segunda, os ombros descem um pouco.{/i}"
+    "{i}Ela olha para aquele canto duas vezes. Na segunda, os ombros descem um pouco.{/i}"
     "{i}Chega a escala HAD. O paciente responde rápido, hesita numa pergunta e diz que prefere pular.{/i}"
     doutora_2 "Tudo bem, a gente volta nela outro dia."
     "{i}Ela tenta concluir. As respostas continuam na tela, com o aviso ‘Falta 1 resposta’ e a opção de salvar como parcial.{/i}"
@@ -75,7 +75,7 @@ label im_saude_s8_observar_ambulatorio:
     $ cam25_foco(0.5, 0.32, 1.18)
     doutora_2 "Do botão eu nem ia lembrar de falar. Ia só reclamar baixinho daqui a um mês."
     $ cam25_sai()
-    doutora_2 "Na entrevista você ouviu como devia ser. Hoje você viu como é."
+    doutora_2 "Lembra que na entrevista eu te contei como a consulta devia ser? Ainda bem que você veio ver como ela é mesmo."
     hide doutora_2
     with dissolve
     return

@@ -185,7 +185,7 @@ init python:
             store.chat_despediu = escolha_id == "encerrar"
             mensagens = (opcao["texto"], opcao["resposta"])
         estado["pendente"] = {"assunto": assunto_id, "escolha": escolha_id,
-                              "resposta": __(mensagens[1]), "amizade": escolha_id is not None}
+                              "resposta": __(mensagens[1]), "amizade": escolha_id is not None and assunto.get("amizade", True)}
         store.chat_roteiro_progresso[cid] = estado
         chat_guardar(cid, "user", __(mensagens[0]), _chat_roteiro_id(estado["pendente"], "user"))
         renpy.restart_interaction()

@@ -59,7 +59,7 @@ label scene_6_entrevista_stakeholders:
     show doutora_1 mesa serious
     show doutora_2 mesa serious
     $ cam25_foco(0.76, 0.36, 1.14)
-    doutora_2 "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia."
+    doutora_2 "Perdi tudo! Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia!" id scene_6_entrevista_stakeholders_bc900623
     menu (tipo="conversa"):
         "[NOME_DOUTORA_2] para de falar."
         "(Esperar.)":
@@ -81,7 +81,7 @@ label scene_6_entrevista_stakeholders:
     show doutora_1 mesa serious
     $ cam25_foco(0.49, 0.38, 1.20)
     doutora_1 "Comigo foi outra coisa. Saiu um dado de consumo errado no relatório da diretoria, e ninguém conseguiu me dizer quem tinha mexido no registro, nem quando."
-    doutora_1 "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias."
+    doutora_1 "Passei dois dias conferindo ficha de papel para acertar os números. Dois dias!" id scene_6_entrevista_stakeholders_d39dd2dd
     menu (tipo="conversa"):
         "[NOME_DOUTORA_1] olha para as fichas."
         "(Esperar.)":
@@ -97,9 +97,9 @@ label scene_6_entrevista_stakeholders:
     show doutora_1 mesa thinking
     show developer_requirements entrevista enthusiastic
     if decisao_adequada("saude_d6_abertura"):
-        developer_requirements "Viu só como um caso rende? A gente já sabe com quem acontece, o que acontece e o que se perde."
+        developer_requirements "Viu como valeu a pena perguntar daquele dia? Agora a gente sabe onde o sistema atrapalhou, quem tava atendendo e até o que se perdeu."
     else:
-        developer_requirements "Agora sim! Com um caso de verdade, a gente já sabe com quem acontece, o que acontece e o que se perde."
+        developer_requirements "Agora sim! Só de ouvir como foi aquele plantão, já dá pra anotar quem tava atendendo, onde o sistema atrapalhou e o que se perdeu."
     "{i}Você anota: salvar automaticamente durante o preenchimento, mostrar os campos obrigatórios antes de salvar, registrar quem alterou cada dado e quando.{/i}"
 
     "{i}Você aproveita e pede que contem também como é um dia comum.{/i}"
@@ -170,7 +170,7 @@ label scene_6_entrevista_stakeholders:
         "Como lidam com histórico de saúde, comorbidades e psiquiatria?":
             doutora_1 "É difícil manter tudo em dia. O sistema podia sugerir o preenchimento com base nas consultas passadas, e aceitar exame digitalizado. E a parte das comorbidades psiquiátricas, das escalas HAD e AUDIT, ainda é quase toda na mão."
             doutora_2 "É, muita coisa a gente ainda anota no papel, e depois eu tenho que digitar. Ia ser ótimo poder anexar arquivo e ver a data da última atualização do histórico."
-        "Sobre uso de outras substâncias, álcool e tabagismo: algum ponto crítico?":
+        "E quando vocês perguntam sobre álcool, cigarro e outras substâncias, o que costuma dar problema?":
             doutora_2 "Tem, sim. Eu preciso de um alerta quando o paciente tá em risco por álcool ou outras drogas. E de campo pra anotar a frequência, a quantidade e as tentativas de parar."
             doutora_1 "E para mim seria útil um gráfico da evolução do consumo, para ver quem está conseguindo reduzir e quem já parou de fumar."
 

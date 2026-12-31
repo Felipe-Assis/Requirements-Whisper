@@ -1439,6 +1439,11 @@ testsuite rede:
         $ chosen_job = rota
         $ set_time(19, 0)
         run Function(renpy.call, "im_ponto_parada", 7)
+        if eval rota == "startup":
+            # No domingo, a mensagem de Davi sobre o joguinho chega antes de Rafa.
+            advance until screen "choice"
+            click "Quanto você fez?"
+            pause until not screen "choice"
         advance until screen "choice"
         assert eval (game_hour, game_minute) == (21, 20) and renpy.showing("npc_roommate preocupado")
         click "Só me conta como foi"
@@ -1451,6 +1456,7 @@ testsuite rede:
     testcase convite_jogar_da_conquista:
         parameter rota = ["saude", "startup", "corporativo"]
         $ chosen_job = rota
+        $ jogos_conversas.add("davi")  # a mensagem dele já está em convite_so_ouvir
         $ set_time(19, 0)
         run Function(renpy.call, "im_ponto_parada", 7)
         advance until screen "choice"
@@ -1469,6 +1475,7 @@ testsuite rede:
         assert eval rede is None and rede_convite == "aceito"
 
     testcase mais_tarde_abre_o_laboratorio:
+        $ jogos_conversas.add("davi")  # a mensagem dele já está em convite_so_ouvir
         $ set_time(19, 0)
         assert eval cenarios_poi_estado({"id": "laboratorio", "estado": "aberto", "acoes": ["laboratorio_rever"]})["estado"] == "fechado"
         run Function(renpy.call, "im_ponto_parada", 7)

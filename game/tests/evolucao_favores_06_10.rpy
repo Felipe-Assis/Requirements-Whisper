@@ -251,7 +251,7 @@ testsuite evolucao_favores_06_10:
             assert eval rw_ev.disse("eu aviso a Iara primeiro")
         else:
             assert eval favor_historia_valor("varal_chuva", "etapa_posterior") == "lembrete_encerrado"
-            assert eval rw_ev.disse("a segunda etapa ninguém marcou como feita")
+            assert eval rw_ev.disse("a segunda etapa ainda tá em aberto")
 
     testcase varal_continuidade_responde_ao_destino_da_impressao:
         parameter destino = ["quarto", "mochila"]

@@ -83,7 +83,7 @@ testsuite quadros_cena:
         run Jump("scene_14_discussao_arquitetura")
         advance until screen "choice"
         assert eval renpy.showing("quadro_cena") and quadro_cena_etapa == "caixas"
-        click "Sugiro microsserviços, pensando na escalabilidade futura."
+        click "Eu iria de microsserviços, pensando em como o sistema vai crescer depois."
         advance until eval quadro_cena_etapa == "escolha"
         advance
         click id "quadro_cena_ler"

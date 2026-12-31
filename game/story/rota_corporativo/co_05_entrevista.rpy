@@ -58,7 +58,7 @@ label co_05_entrevista:
             $ co_acerto("co_ok_episodio")
             show co_mentora neutral at torre_mesa_de_pe
             "{i}[NOME_CO_MENTORA] faz um sinal discreto de aprovação.{/i}"
-            co_mentora "Boa. Quando a pessoa conta um episódio, já aparece quem sofre, o que acontece e quanto custa."
+            co_mentora "Boa. Agora deixa eles contarem. Assim a gente descobre quem teve o problema, o que aconteceu e quanto isso custou."
 
         "Pergunto se um aviso automático de chamado resolvido já ajudaria.":
             $ co_erro("co_ok_episodio")
@@ -108,7 +108,7 @@ label co_05_entrevista:
             co_solicitante "Se eu tivesse visto isso, não tinha ligado nenhuma vez."
 
     if not co_ok_ambiguidade:
-        co_mentora "\"Fácil\" é como ele quer se sentir. Falta saber o que ele precisa conseguir fazer."
+        co_mentora "Ele falou que quer que seja \"fácil\". O que a gente ainda não sabe é o que ele precisa conseguir fazer."
         menu (tipo="trabalho", questao="co_ok_ambiguidade"):
             "Como você pergunta de novo?"
             "O que precisava acontecer para você não ter ligado três vezes?" (ajuda=True, orientacao=_("Perguntar o que precisava acontecer esclarece o resultado esperado. Assim uma expressão vaga vira uma tarefa que o solicitante e a equipe conseguem conferir do mesmo modo.")):
@@ -145,12 +145,12 @@ label co_05_entrevista:
             show co_solicitante mesa_thinking at torre_mesa_direita
             "{i}[NOME_CO_SOLICITANTE] cruza os braços e se cala.{/i}"
             show co_mentora serious at torre_mesa_de_pe
-            co_mentora "Aí o que o [NOME_CO_SOLICITANTE] precisa some do registro, as ligações continuam, e o projeto perde o motivo de existir."
+            co_mentora "E onde a gente vai anotar o que o [NOME_CO_SOLICITANTE] precisa? Se ele continuar tendo que ligar, para que a gente está fazendo o Compasso?"
 
         "Anoto os dois pedidos como estão e deixo a equipe decidir depois.":
             $ co_erro("co_ok_conflito")
             show co_mentora serious at torre_mesa_de_pe
-            co_mentora "Desse jeito o documento fica com uma regra contradizendo a outra, e quem vai decidir é alguém que não conhece a central. Na inspeção, isso volta mais caro."
+            co_mentora "Aí ficam duas regras que se contradizem e a decisão vai para quem nem conhece a central. Quando isso aparecer na inspeção, vai dar muito mais trabalho para corrigir."
 
     if not co_ok_conflito:
         show co_mentora neutral at torre_mesa_de_pe
@@ -226,7 +226,7 @@ label co_05_entrevista:
     hide co_solicitante
     with dissolve
 
-    co_mentora "Olha o que a gente leva daqui: um caso de verdade, o que ele quer dizer com \"fácil\" e os dois de acordo por causa de um número. Bela manhã!"
+    co_mentora "Que bom que ele contou o caso do Wellington! Deu para entender o que ele chama de \"fácil\". E você viu como eles chegaram a um acordo quando olharam aquele número?"
     co_mentora "Agora passa tudo para o notebook, enquanto está fresco."
 
     $ co_registrar("co_reg_elicitacao")

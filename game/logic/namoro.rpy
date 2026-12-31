@@ -155,13 +155,13 @@ init 7 python:
         store.encontro_marcado = {"programa": programa, "hora": hora, "objeto": objeto, "semana": chat_semana_contexto()}
         titulo, quando = __(ENCONTRO_PROGRAMAS[programa]["titulo"]), __(ENCONTRO_HORAS[hora][0]).lower()
         vez = "convite_joice:%d:" % (len(store.encontros_feitos) + 1)
-        chat_guardar("joice", "user", __("Oi! Topa sair cmg? Pensei em: {p}, {h}. Um encontro msm, se vc quiser 🙂").format(p=titulo.lower(), h=quando), vez + "eu")
+        chat_guardar("joice", "user", __("oi! Topa sair cmg? Pensei em {p}, {h}. Um encontro msm, se vc quiser 🙂").format(p=titulo.lower(), h=quando), vez + "eu")
         if store.encontros_feitos:
-            chat_guardar("joice", "assistant", __("Topo! Tava torcendo pra vc chamar de novo 💛"), vez + "joice")
-            chat_guardar("joice", "assistant", __("Dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"), vez + "joice2")
+            chat_guardar("joice", "assistant", __("topo! Tava torcendo pra vc chamar de novo 💛"), vez + "joice")
+            chat_guardar("joice", "assistant", __("dessa vez eu não vou trocar de roupa quatro vezes. Três, no máximo"), vez + "joice2")
         else:
-            chat_guardar("joice", "assistant", __("Pera. Um encontro ENCONTRO? 😅 Topo!"), vez + "joice")
-            chat_guardar("joice", "assistant", __("Já tô escolhendo a roupa, me ignora. Até lá 💛"), vez + "joice2")
+            chat_guardar("joice", "assistant", __("pera, um encontro ENCONTRO? 😅 Topo!"), vez + "joice")
+            chat_guardar("joice", "assistant", __("já tô escolhendo a roupa, me ignora. Até lá 💛"), vez + "joice2")
         favor_aceitar("convite_joice")
         return True
 
@@ -206,6 +206,7 @@ init 7 python:
             "sopa": _encontro_feito("conta_sopa") and sopa_com_joice(),
             "camisas": _encontro_feito("camisas"),
             "plaquinha": _encontro_feito("plaquinha"),
+            "pilha": "joice_pilha" in store.jogos_conversas,
             "campus": _encontro_feito("campus_avesso"),
             "foto": bool(_favor_ref("foto_joice")["escolhas"].get("versao") in ("riso", "tranquila")),
             "gato": "jardim_conhecer" in _favor_ref("foto_joice")["etapas"],
