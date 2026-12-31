@@ -408,7 +408,11 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 3A | todos os códigos em commit até `748369e3`; piloto do J05 (`568f1f4a`) liberado pelo Astra como modelo em `b8d5d198`; restante da rota revisado: corrigir antes (`relatorios/rev-3a-rota.md`); escolhas do tempo livre em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | Opus faz; Astra revisa J05 e a cadeia J01 e C06 |
 | 3B | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3b.md) | | | J05 liberado: textos já, código depois da 3A na main |
 | 3C | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | primeira parte na main em `cdb5826d` (Astra aprovou `98cb1ba4`; provas em `provas/3c/junta`); escolhas do tempo livre depois; J05 liberado: textos já, código depois da 3A na main |
-| 3D | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3d.md) | | | espera: 2F junta; J14 nas três rotas |
+| 3D | em andamento desde 31/12, adiantada sobre `evo/3f`, [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3d.md) | | | J14 por último, quando estiver nas três rotas |
+| Fotos, segunda parte | em andamento desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/fotos.md) | | | C14 ampliada; Opus faz, Astra revisa |
+| Tradução, primeira leva | em andamento desde 31/12 | | | textos que já estão na main; Opus |
+| Conferência dos combinados | em andamento desde 31/12, só leitura | | | votos e encaixes contra o código; Astra |
+| Catálogo e contrato | em andamento desde 31/12 | | | 20 falhas do verificador e `test_full_catalog`; Astra |
 | 3E | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3e.md) | | | espera: 2A e 2C juntas |
 | 3F | pronta em `251d3db3`, revisada pelo Astra em 31/12: três correções antes de juntar; na junção, rodar `test_catalog_preservation`, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3f.md) | | | abertura e cozinha (H16, H17); Opus faz, Astra revisa |
 | 3G | na main em `94c635af` | `e59e6fe6`, `25de9067`, `a5e9c6d6` | lint e 15 suítes na junção (`provas/3g/junta`), 0 falhas | traduzir; conferir na web |

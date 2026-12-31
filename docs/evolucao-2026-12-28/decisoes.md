@@ -150,7 +150,7 @@ Situação de cada item: **aprovado**, **ajustar** (aprovado com mudanças que a
 | E01 | Versão leve e versão completa | aprovado, R4 ("Depois" na R3), e confirmado em 30/12 | As duas saem dos mesmos originais. Leve no navegador, completa para baixar. **As duas têm voz:** a leve baixa cada fala quando precisa, a completa traz todas. |
 | E02 | Créditos com a origem de arte e voz | aprovado, R4 | Ver G11. O mesmo texto serve para a loja. |
 | E03 | Guias dos agentes | **feito**, R4 | `e6694f3d`. |
-| E04 | Voz em inglês | guardado, R4 | Pode virar pacote à parte. |
+| E04 | Voz em inglês | fora do plano, 31/12 | O dono dispensou: "Nao precisa ser as vozes em ingles". O texto em inglês continua. |
 
 ## Acabamento e vontade de continuar
 
