@@ -92,6 +92,7 @@ label co_03_casa_sem1:
             $ papo_guardar("co_mentora", "co_s1_chamados:2")
 
         "Só curtir a mensagem.":
+            $ papo_responder("co_mentora", "co_s1_chamados:eu", "👍")
             "{i}Você curte a mensagem e deixa o celular de lado por um instante.{/i}"
 
     $ advance_minutes(10)

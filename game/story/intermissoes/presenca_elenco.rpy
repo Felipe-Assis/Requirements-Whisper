@@ -156,7 +156,7 @@ label presenca_elenco_conversa(semana):
         co_dev "Valeu. Agora chega de slide por hoje."
         $ papo_guardar(pe_cid, "presenca_co_dev:6")
     elif pe_cid == "co_legado":
-        co_legado "Achei uma foto antiga da equipe aqui em casa. Quanta decisão ficou só na conversa... A gente achava que todo mundo ia continuar ali para explicar."
+        co_legado "Fiquei olhando aquela foto que mandei no grupo. Quanta decisão ficou só na conversa... A gente achava que todo mundo ia continuar ali para explicar."
         $ papo_guardar(pe_cid, "presenca_co_legado:1")
         co_legado "Quando você anotar uma regra, põe o motivo junto. E pergunta se ele ainda vale. Não é porque fui eu que escrevi que virou lei."
         $ papo_guardar(pe_cid, "presenca_co_legado:2")

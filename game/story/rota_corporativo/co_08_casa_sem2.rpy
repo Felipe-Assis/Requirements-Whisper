@@ -67,6 +67,7 @@ label co_08_casa_sem2:
             $ papo_guardar("co_dev", "co_s2_moldura:3")
 
         "Encaminho ao [NOME_CO_LEGADO] pedindo a história completa.":
+            $ papo_responder("co_legado", "co_s2_historia:foto", _("📷 “NAO MEXER - JT 2010” numa moldura dourada. Na plaquinha: “Patrimônio tombado”"))
             $ papo_responder("co_legado", "co_s2_historia:eu", _("Olha o que o Kauã fez com o seu aviso. Conta a história completa?"))
             $ add_friendship_point("co_legado", 1)
             hide co_dev

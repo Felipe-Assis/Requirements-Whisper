@@ -83,6 +83,7 @@ label co_12_casa_sem3:
             $ papo_guardar("grupo_corporativo", "co_s3_foto:3", "co_qualidade")
         "Curtir a foto.":
             $ papo_responder("grupo_corporativo", "co_s3_foto:eu", "❤")
+            $ conversa_entregar("grupo_corporativo", "co_s3_foto:3", "co_legado", "👍", lida=True)
             "{i}Você deixa um coração na foto. [NOME_CO_LEGADO] responde com um polegar e mais nada, como bom veterano.{/i}"
 
     hide co_legado
