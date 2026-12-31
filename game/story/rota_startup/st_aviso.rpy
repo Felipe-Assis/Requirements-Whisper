@@ -1,7 +1,7 @@
 # P14: a primeira frase do aviso para as 212 pessoas é de quem joga. O resto entra em qualquer rascunho:
 # desde quando, que já fechou, que Vinícius não liga, com quem falar e o que ainda não se sabe.
 # Ninguém confirmou cópia da lista: o texto não afirma isso.
-# Pendente: leitura de alguém de proteção de dados (decisoes.md, P14).
+# Conferido em 31/12/2026 com o art. 9º da Resolução CD/ANPD nº 15/2024. Não é parecer jurídico.
 default st_aviso_frase = None
 # Os dois avisos só entram no notebook depois de enviados.
 default st_aviso_enviado = False
@@ -16,8 +16,8 @@ init python:
 
     def st_aviso_documento():
         corpo = "\n\n".join((__(ST_AVISO_FRASES[st_aviso_frase]),
-            __("Você deixou seu telefone no “Caiu?”, o aplicativo de aviso da bolsa. A lista de telefones ficou aberta para outras pessoas desde quarta à noite. Hoje à tarde nós fechamos o acesso e tiramos o aplicativo do ar."),
-            __("O Vinícius não vai ligar para falar da bolsa. Se alguém ligar, desligue. Não passe senha, código nem documento."),
+            __("Você deixou seu nome e seu telefone no “Caiu?”, o aplicativo de aviso da bolsa. Hoje nós descobrimos que qualquer pessoa com o link conseguia ver essa lista desde quarta à noite. À tarde fechamos o acesso e tiramos o aplicativo do ar."),
+            __("Quem viu a lista pode ligar fingindo que é da GranaGo. O Vinícius não vai ligar para falar da bolsa. Se alguém ligar, desligue. Não passe senha, código nem documento."),
             __("Ainda não sabemos se alguém copiou a lista. O Otávio está conferindo os acessos, e a gente escreve de novo quando terminar."),
             __("Dúvidas: responda a esta mensagem.\nVinícius, GranaGo")))
         return {"id": "st_doc_aviso", "rota": "startup", "titulo": _("Aviso para as 212 pessoas"), "origem": _("Sexta, semana 6"),

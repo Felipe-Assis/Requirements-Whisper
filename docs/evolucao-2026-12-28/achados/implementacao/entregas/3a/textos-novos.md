@@ -840,8 +840,8 @@ Textos que não existiam antes da frente. Os que mudaram aparecem já na forma n
 - Se alguém ligar falando da bolsa, não é a gente.
 - Seu telefone ficou visível de quarta à noite até hoje à tarde.
 - Encontramos uma instabilidade e já resolvemos.
-- Você deixou seu telefone no “Caiu?”, o aplicativo de aviso da bolsa. A lista de telefones ficou aberta para outras pessoas desde quarta à noite. Hoje à tarde nós fechamos o acesso e tiramos o aplicativo do ar.
-- O Vinícius não vai ligar para falar da bolsa. Se alguém ligar, desligue. Não passe senha, código nem documento.
+- Você deixou seu nome e seu telefone no “Caiu?”, o aplicativo de aviso da bolsa. Hoje nós descobrimos que qualquer pessoa com o link conseguia ver essa lista desde quarta à noite. À tarde fechamos o acesso e tiramos o aplicativo do ar.
+- Quem viu a lista pode ligar fingindo que é da GranaGo. O Vinícius não vai ligar para falar da bolsa. Se alguém ligar, desligue. Não passe senha, código nem documento.
 - Ainda não sabemos se alguém copiou a lista. O Otávio está conferindo os acessos, e a gente escreve de novo quando terminar.
 - Dúvidas: responda a esta mensagem.\nVinícius, GranaGo
 - Aviso para as 212 pessoas
