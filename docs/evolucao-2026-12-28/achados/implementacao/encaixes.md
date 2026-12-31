@@ -249,6 +249,7 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 ## Esperando o voto do dono (30/12, noite)
 
 - [ ] **J17, página `rua-da-ladeira.html`:** largo B2 ("Na porta de casa", minha preferência) ou C2 ("Debaixo da árvore"); Yasmin A (coques, minha preferência), B ou C. Depois do voto: noite do largo, expressões da Yasmin e ligação pela 3H.
+- [ ] **"Da Joice" no jogo todo.** A 1A troca os lugares (casa, mesa, jardim). Restam cerca de 45 textos visíveis com "de Joice", como "Caderno de Joice" e "Lojinha de Joice", contra 36 com "da Joice". Passada única depois das junções da onda 1, junto com as chaves em inglês. Fica "desenho de Joice" só onde é assinatura da obra. Vale também para "o nome de Guto".
 - [x] **T07, só o texto:** fotos mostradas e opção aprovada pelo dono em 30/12, 23h40.
 - [ ] **Página da Joice, encontro da cor à noite na Saúde:** `pagina_joice` falhou uma vez na linha 163 e passou nas duas repetições. Se voltar, anotar o fundo e `cam_ativo` na falha.
 
