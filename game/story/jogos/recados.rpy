@@ -64,7 +64,7 @@ label jogos_recado_ivo:
     saude_npc_ivo "(mensagem) Bom dia. Baixei um jogo de pombo. Pus o nome da árvore, SOMBRA BOA."
     $ papo_guardar("saude_npc_ivo", "chega:jogos_ivo")
     menu (tipo="conversa"):
-        "Então era o senhor no primeiro lugar!" if "pombo" in jogos_tem:
+        "Então era o senhor no primeiro lugar!" if "pombo" in jogos_tem and not jogos_passou_do_ivo():
             $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("Então era o senhor no primeiro lugar!"))
             saude_npc_ivo "(mensagem) Era. Ninguém perguntou, eu também não falei."
         "O senhor não gosta de pombo?":
@@ -72,7 +72,10 @@ label jogos_recado_ivo:
             saude_npc_ivo "(mensagem) Gosto. Com os da praça eu me dou bem. É só no telefone que a gente briga."
         "É um bom nome. A árvore merece":
             $ papo_responder("saude_npc_ivo", "jogos_ivo:eu", _("É um bom nome. A árvore merece"))
-            saude_npc_ivo "(mensagem) Merece. Ela não joga, mas aparece em primeiro."
+            if jogos_passou_do_ivo():
+                saude_npc_ivo "(mensagem) Merece. Ela não joga, mas aparece na lista."
+            else:
+                saude_npc_ivo "(mensagem) Merece. Ela não joga, mas aparece em primeiro."
     $ papo_guardar("saude_npc_ivo", "jogos_ivo:2")
     $ jogos_segredo = True
     hide saude_npc_ivo

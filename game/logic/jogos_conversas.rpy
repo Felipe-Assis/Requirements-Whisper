@@ -92,6 +92,9 @@ init python:
                 return oid
         return None
 
+    def jogos_passou_do_ivo():
+        return store.jogos_recorde.get("pombo", 0) > jogos_ponto_de("saude_npc_ivo", "pombo")
+
     def jogos_pausa_pode(op):
         """A pausa do trabalho aceita uma rodada de quem já tem algum jogo."""
         return (op["acao"] == "descansar" and op["poi"] != "campus_sala" and "sem_jogo" not in op

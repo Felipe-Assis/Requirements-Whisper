@@ -34,7 +34,7 @@ label jogos_papo_ivo:
             saude_npc_ivo "Sou eu. Não contei pra ninguém porque ninguém perguntou."
         "O senhor não gosta de pombo?":
             saude_npc_ivo "Gosto. Com esses daqui eu me dou bem. É só no telefone que a gente briga."
-    if jogos_recorde.get("pombo", 0) > jogos_ponto_de("saude_npc_ivo", "pombo"):
+    if jogos_passou_do_ivo():
         saude_npc_ivo "Ih, você passou de mim. Vi ontem, sentado aqui."
     else:
         saude_npc_ivo "Pus esse nome por causa da árvore. Achei que ninguém ia juntar uma coisa com a outra."

@@ -403,6 +403,19 @@ testsuite jogos_conversas:
         $ conversa_entregar(rw_jgc_cid, "depois_da_virada", rw_jgc_cid, "Oi.")
         assert eval conversa_mensagens(rw_jgc_cid)[-1]["hora"] == "18:00"
 
+    # Seu Ivo só está em primeiro enquanto ninguém passou dele.
+    testcase ivo_na_lista:
+        parameter caso = [(0, "em primeiro"), (9000, "aparece na lista")]
+        $ rw_jgc_base("saude", 5)
+        $ jogos_tem, jogos_recorde = {"pombo"}, {"pombo": caso[0]}
+        $ rw_jgc = {"label": "jogos_recado_ivo"}
+        run Jump("rw_jgc_cena")
+        advance until screen "choice"
+        assert eval renpy.showing("saude_npc_ivo") and (renpy.get_widget("choice", "choice_opcao_2") is not None) == (caso[0] == 0)
+        click "É um bom nome"
+        advance until eval rw_jgc_ouve() and _last_say_what == "Fim da conversa."
+        assert eval any(caso[1] in l for l in rw_jgc["lido"])
+
     # O convite de Joice espera no Papo. Ler na hora: aceitar abre a rodada, e sair no meio não muda a conversa.
     testcase joice_frescobol_e_depois:
         parameter caso = [("baixar", "Espero. A cola tb", 6), ("bora", "bola errada", 6), ("hoje_nao", "Ela responde menos", 4)]
