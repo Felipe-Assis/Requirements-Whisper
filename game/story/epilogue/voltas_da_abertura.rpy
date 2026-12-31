@@ -13,7 +13,7 @@ screen folha_candidatura(rota):
         at (papel_chega if im_animacoes_ligadas() else papel_parado)
         xysize (820, 660)
         # Do lado livre: na Startup, a mentora fica à esquerda.
-        xpos (1400 if rota == "startup" else 480) xanchor 0.5
+        xpos (1480 if rota == "startup" else 480) xanchor 0.5
         ypos (base // 2 + 14) yanchor 0.5
         add "images/abertura/ficha.webp" zoom 1.0
         vbox:

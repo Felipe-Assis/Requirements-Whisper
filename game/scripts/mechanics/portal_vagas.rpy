@@ -415,6 +415,7 @@ screen portal_confirmacao(rota):
                 textbutton _("Enviar"):
                     style "painel_principal"
                     text_size tam
+                    text_insensitive_color "#a4adb7"
                     id "portal_confirmar"
                     # O som da candidatura sai uma vez, no label; sem o clique genérico por cima.
                     activate_sound None
