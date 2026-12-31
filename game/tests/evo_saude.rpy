@@ -385,6 +385,48 @@ testsuite evo_saude:
         assert eval flag_risco == "documento" and "Abri o documento de riscos" in _history_list[-1].what
         run FileDelete("evo_sa_crise", confirm=False)
 
+    # J14 ----------------------------------------------------------------
+    testcase bilhete_guarda_na_ordem:
+        run Jump("rw_teste_bilhete")
+        advance until screen "sa_bastao_bilhete"
+        assert eval rw_bastao_ler() == ()
+        assert eval sa_bastao_faltou() is None and sa_bastao_frase() == ""
+        click id "sa_bastao_mil"
+        run FileSave("evo_sa_bilhete", confirm=False)
+        click id "sa_bastao_sem_cpf"
+        click id "sa_bastao_colar"
+        pause until screen "say"
+        assert eval rw_bastao_ler() == ("mil", "sem_cpf") and sa_bastao_faltou() == "rascunho"
+        assert eval sa_bastao_frase() == "Na sua mesa ficou um bilhete sobre o teste com mais de mil fichas e quem chega sem CPF."
+        run Rollback()
+        pause until screen "sa_bastao_bilhete"
+        assert eval rw_bastao_ler() == ()
+        run FileLoad("evo_sa_bilhete", confirm=False)
+        pause until screen "sa_bastao_bilhete"
+        assert eval rw_bastao_ler() == ()
+        click id "sa_bastao_plantao"
+        click id "sa_bastao_rascunho"
+        click id "sa_bastao_colar"
+        advance until "Fim do bilhete."
+        assert eval rw_bastao_ler() == ("plantao", "rascunho")
+        run FileDelete("evo_sa_bilhete", confirm=False)
+
+    testcase bilhete_capturas:
+        parameter modo = [(False, False), (True, False), (False, True)]
+        $ rw_evo_sa.modo(maior=modo[0], so_texto=modo[1])
+        $ sufixo = "_so_texto" if modo[1] else ""
+        run Jump("rw_teste_bilhete")
+        advance until eval rw_evo_sa.falou("tivessem te contado")
+        pause 1.5
+        screenshot rw_insp.cap("j14_1_mesa" + sufixo, modo[0])
+        advance until screen "sa_bastao_bilhete"
+        pause 0.4
+        screenshot rw_insp.cap("j14_2_lista" + sufixo, modo[0])
+        click id "sa_bastao_rascunho"
+        click id "sa_bastao_plantao"
+        pause 0.4
+        screenshot rw_insp.cap("j14_3_bilhete" + sufixo, modo[0])
+
 # A mesma montagem do motor do tempo livre: o fundo da recepção e o conteúdo.
 label rw_teste_balcao:
     $ set_time(16, 0)
@@ -397,4 +439,10 @@ label rw_teste_recusa:
     scene bg escritorio_tarde_bancada
     call sa_recusa_animada
     "Fim da recusa."
+    return
+
+label rw_teste_bilhete:
+    scene bg escritorio_medica
+    call sa_bilhete_da_mesa
+    "Fim do bilhete."
     return

@@ -168,6 +168,7 @@ label scene_21_avaliacao_final:
     play sound "audio/effects/aplausos.ogg"
 
     call scene_21_foto from _jc_scene_21_foto
+    call sa_bilhete_da_mesa from _s21_bilhete_da_mesa
     # Reflexão e aprendizado final
     scene bg onibus_tarde
     with (dissolve if im_animacoes_ligadas() else None)
