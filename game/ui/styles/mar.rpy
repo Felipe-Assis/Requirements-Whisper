@@ -5,8 +5,6 @@ init -1 python:
     renpy.register_shader("rw.mar", variables="""
         uniform sampler2D tex0;
         uniform sampler2D tex1;
-        uniform sampler2D tex2;
-        uniform float u_mar_escrita;
         uniform vec4 u_mar_luz;
         uniform vec3 u_mar_cor;
         uniform float u_mar_t;
@@ -24,10 +22,6 @@ init -1 python:
         float vai(float u){return u<.34?sin(u/.34*1.5708):.5+.5*cos((u-.34)/.66*3.14159);}
     """, fragment_300="""
         vec2 uv=v_tex_coord, tam=vec2(1672.,941.), p=uv*tam;
-        if(u_mar_escrita>1.5){
-            uv=(vec2(1520.,680.)+uv*vec2(256.,144.))/vec2(1920.,1080.);
-            p=uv*tam;
-        }
         vec3 base=texture2D(tex0,uv).rgb, c=base;
         float t=u_mar_t, horiz=u_mar_luz.x, sol=u_mar_luz.y, solL=u_mar_luz.z, per=u_mar_luz.w;
         float x=(p.x+.5)/tam.x;
@@ -40,23 +34,11 @@ init -1 python:
             float n=floor(q),u=fract(q);
             float lob=fb(vec2(p.x/(95.*s)+n*3.7,n*1.9));
             float forte=mix(.62,1.,h1(vec2(n,4.)))*(.62+.55*lob);
-            if(u_mar_escrita>0. && n==1.) forte=1.42;
             float M=D*.93*forte, A=M*vai(u);
             // Recorte miúdo na ponta da lâmina.
             float dente=(fb(vec2(p.x/(16.*s)+n*5.,t*.25))-.5)*7.*s*smoothstep(0.,.25,vai(u));
             float K=max(D*1.15,24.*s); float frente=cru+A*(cru+K)/K+dente;
             float volta=smoothstep(.34,1.,u);
-            if(u_mar_escrita>0. && (n<1. || (n==1. && u<.34 && d>frente))){
-                if(u_mar_escrita>1.5){
-                    vec4 sulco=texture2D(tex2,v_tex_coord);
-                    c=c*(1.-sulco.a)+sulco.rgb;
-                }else{
-                    float le=texture2D(tex2,uv).a;
-                    float dep=texture2D(tex2,uv+vec2(1.6,2.2)/tam).a;
-                    c*=1.-le*.52;
-                    c+=.10*max(le-dep,0.);
-                }
-            }
             float agua=smoothstep(frente+.9,frente-.9,d);
             if(agua<1.){ // areia: molhada há pouco brilha mais
               float seca=clamp((d-frente)/max(M-frente,1.),0.,1.);
@@ -157,8 +139,6 @@ init -1 python:
             super().__init__()
             self.luz = luz
             self.aterro = luz.startswith("aterro_parque_")
-            self.risco = None
-            self.vestido = False
             self.original = bg_cobrir(arquivo) if self.aterro else cg_cobrir(arquivo)
             self.programa = "rw.mar" if luz in MAR_LUZ else "rw.baia"
             self.modelo = None
@@ -185,17 +165,10 @@ init -1 python:
             m.shader(self.programa).texture(self.arquivo)
             if self.programa == "rw.mar":
                 luz, cor = MAR_LUZ[self.luz]
-                m.texture(self.beira).texture(self.inscricao() if self.risco else Solid("#0000", xysize=(2,2)))
-                m.uniform("u_mar_escrita", 2. if self.vestido else 1. if self.risco else 0.)
-                m.uniform("u_mar_luz", luz).uniform("u_mar_cor", cor)
+                m.texture(self.beira).uniform("u_mar_luz", luz).uniform("u_mar_cor", cor)
             else:
                 m.uniform("u_mar_baia", (920., 487., .09, 690.) if self.aterro else (0., 253., 0., 742.))
             self.modelo = m
-
-        def inscricao(self):
-            if self.vestido:
-                return self.risco
-            return Fixed(Transform(self.risco, xcenter=1490, ycenter=704, zoom=1.148), xysize=(1920, 1080))
 
         def render(self, width, height, st, at):
             dt = 0. if self.ultimo is None else max(0., min(st - self.ultimo, .1))
@@ -206,23 +179,11 @@ init -1 python:
                     if self.modelo is None:
                         self.preparar()
                     if self.modelo is not None:
-                        if self.risco:
-                            # Uma única crista cruza a inscrição. Deixa o último trecho sem letras.
-                            fase = min(1., max(0., (st - 1.2) / 6.3))
-                            self.tempo = (.49 + fase) * MAR_LUZ[self.luz][0][3]
-                            self.animado = True
-                            if fase < 1.:
-                                renpy.redraw(self, 1. / 30)
-                            return self.quadro()
                         return self.onda(dt)
                 except Exception as erro:
                     renpy.display.log.write("Mar: %r", erro)
                     self.falhou = True
-            if self.risco and st < 3.:
-                renpy.redraw(self, 3. - st)
-                desenho = self.risco if self.vestido else Transform(self.inscricao(), alpha=.64)
-                return renpy.render(Fixed(self.original, desenho), 1920, 1080, st, at)
-            return renpy.render(self.original, 1920, 1080, st, at)
+            return renpy.render(self.original, width, height, st, at)
 
         def onda(self, dt):
             self.animado = True
@@ -235,9 +196,6 @@ init -1 python:
             self.tempo += dt * (antes + self.velocidade) / 2
             if not parar or self.velocidade > 0.:
                 renpy.redraw(self, 1. / 30)
-            return self.quadro()
-
-        def quadro(self):
             self.modelo.uniform("u_mar_t", self.tempo)
             if self.aterro:
                 return renpy.render(bg_cobrir(self.modelo), 1920, 1080, self.tempo, 0)
@@ -255,3 +213,109 @@ init -1 python:
         if cid.startswith("encontro_orla") and cg_ativa == cid:
             luz = "orla_noite" if cid.startswith("encontro_orla_noite") else "orla"
             renpy.show("cg_" + cid, what=MarVivo(luz, CGS[cid]["arquivo"]), layer="cg")
+
+    # No plano fechado o sulco ocupa uma textura inteira. A lâmina transparente
+    # chega antes da espuma e o desenho não volta quando a água recua.
+    renpy.register_shader("rw.areia", variables="""
+        uniform sampler2D tex0;
+        uniform sampler2D tex1;
+        uniform float u_mar_t;
+        uniform vec3 u_mar_cor;
+        attribute vec2 a_tex_coord;
+        varying vec2 v_tex_coord;
+    """, vertex_200="""
+        v_tex_coord = a_tex_coord;
+    """, fragment_functions="""
+        float grao(vec2 p){
+            p=fract(p*vec2(.1031,.11369));
+            p+=dot(p,p.yx+19.19);
+            return fract((p.x+p.y)*p.x);
+        }
+        float mancha(vec2 p){
+            vec2 i=floor(p), f=fract(p);
+            f=f*f*(3.-2.*f);
+            return mix(mix(grao(i),grao(i+vec2(1,0)),f.x),
+                       mix(grao(i+vec2(0,1)),grao(i+1.),f.x),f.y);
+        }
+        float tinta(vec2 p){
+            return .56*mancha(p)+.29*mancha(p*2.21+5.)+.15*mancha(p*5.3-7.);
+        }
+    """, fragment_300="""
+        vec2 uv=v_tex_coord, p=uv*vec2(1920.,1080.);
+        float t=u_mar_t, x=p.x, y=p.y-.19*(x-960.);
+        float avanco=sin(min(1.,t/2.45)*1.5708)*(.5+.5*cos(max(t-2.45,0.)*.816));
+        float enseada=tinta(vec2(x/295.,1.3+t*.33));
+        float recorte=tinta(vec2(x/47.,t*.8));
+        float crista=-89.+1140.*avanco+278.*(enseada-.5)+64.*(recorte-.5);
+        float d=crista-y+7.*(mancha(p/8.)-.5);
+        vec3 areia=texture2D(tex0,uv).rgb*u_mar_cor;
+        if(t>2.45){
+            float brilho=tinta(vec2(x/96.,y/8.));
+            areia=mix(areia,areia*.88+vec3(.04,.08,.12)*brilho,.7);
+        }
+        if(t<2.45 && d<118.){
+            vec2 desliza=vec2(0.,smoothstep(-18.,100.,d)*.009);
+            vec4 risco=texture2D(tex1,uv-desliza);
+            risco=mix(risco,(texture2D(tex1,uv+vec2(.002,.004))+texture2D(tex1,uv-vec2(.002,.004)))*.5,
+                      .72*smoothstep(-12.,65.,d));
+            risco*=1.-smoothstep(0.,115.,d);
+            areia=areia*(1.-risco.a)+risco.rgb*u_mar_cor;
+        }
+        vec3 cor=areia;
+        if(d>0.){
+            float sulco=tinta(vec2(x/175.,y/31.+t*1.4));
+            float espuma=d-86.-91.*(recorte-.5)-57.*(sulco-.5);
+            float marola=tinta(vec2(x/68.+t*.17,(y-crista*.45)/34.));
+            float bolhas=tinta(vec2(x/17.,(y-crista*.73)/12.));
+            vec3 ceu=mix(vec3(.10,.43,.53),vec3(.42,.85,.84),sulco);
+            vec3 agua=mix(areia,ceu*u_mar_cor,.16+.75*smoothstep(0.,490.,d));
+            agua+=vec3(.19,.16,.13)*smoothstep(.56,.73,sulco);
+            float renda=1.-smoothstep(8.,138.,abs(espuma-42.));
+            float branca=smoothstep(.43,.59,marola*.57+bolhas*.43+.42*renda-.24);
+            float fio=1.-smoothstep(1.,6.,abs(espuma));
+            branca=max(branca,fio*recorte);
+            branca*=smoothstep(-45.,0.,espuma);
+            branca+=.45*smoothstep(.62,.73,bolhas)*smoothstep(5.,55.,d);
+            vec3 espumaCor=mix(vec3(.81,.89,.92),vec3(1.,.99,.94),smoothstep(.34,.66,bolhas));
+            agua=mix(agua,espumaCor*u_mar_cor,clamp(branca,0.,1.));
+            agua+=vec3(.24,.21,.15)*(1.-smoothstep(1.,4.,d));
+            cor=mix(areia,agua,smoothstep(0.,1.8,d));
+        }
+        gl_FragColor=vec4(cor,1.);
+    """)
+
+    class MarRaso(renpy.Displayable):
+        def __init__(self, luz, risco, parado):
+            super().__init__()
+            self.risco = risco
+            self.parado = parado
+            self.modelo = None
+            self.falhou = False
+            self.cor = {"manha": (1., 1., 1.), "tarde": (1., .91, .83), "noite": (.52, .59, .78)}[luz]
+            self.areia = "images/mar/areia.webp"
+            self.fundo = Transform(self.areia, matrixcolor=TintMatrix(Color(rgb=self.cor)))
+
+        def visit(self):
+            return [self.fundo, self.risco]
+
+        def render(self, width, height, st, at):
+            if im_animacoes_ligadas() and not self.falhou and luz_com_shader(renpy.get_renderer_info()):
+                try:
+                    if self.modelo is None:
+                        renpy.display.draw.shader_cache.get(("rw.areia",))
+                        modelo = Model(size=(1920, 1080)).shader("rw.areia")
+                        modelo.texture(self.areia).texture(self.risco).uniform("u_mar_cor", self.cor)
+                        self.modelo = modelo
+                    tempo = 0. if self.parado else min(6.3, max(0., st - 1.2))
+                    self.modelo.uniform("u_mar_t", tempo)
+                    if not self.parado and tempo < 6.3:
+                        renpy.redraw(self, 1. / 30)
+                    return self.modelo.render(1920, 1080, 0, 0)
+                except Exception as erro:
+                    renpy.display.log.write("Mar raso: %r", erro)
+                    self.falhou = True
+            if self.parado or st < 3.:
+                if not self.parado:
+                    renpy.redraw(self, 3. - st)
+                return renpy.render(Fixed(self.fundo, self.risco), 1920, 1080, st, at)
+            return renpy.render(self.fundo, 1920, 1080, st, at)

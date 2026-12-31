@@ -36,11 +36,13 @@ init python:
             return
         def foto(nome, quadro, t=0.):
             renpy.render_to_file(quadro, os.path.join(pasta, nome + ".png"), st=t)
+            assert not quadro.falhou, nome
         foto("desenho", mar_escrito("tarde", "", True, False, True))
         foto("bolso", mar_escrito("tarde", "", True, True, True))
         for inicial in ("É", "W", "I", "M"):
             foto("assinatura-" + inicial, mar_escrito("tarde", "JOICE " + inicial, True))
-        for t in (2.1, 3.5, 7.5):
+        foto("january", mar_escrito("manha", "JANUARY"))
+        for t in (1.8, 2.1, 3.5, 7.5):
             foto("onda-" + str(t), mar_escrito("tarde", "JOICE É", True), t)
             foto("mes-" + str(t), mar_escrito("manha", mar_janeiro()), t)
 

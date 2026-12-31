@@ -9,18 +9,9 @@ init python:
             return "JANUARY"
         return palavra
 
-    def mar_risco(texto):
-        return Text(texto, size=54, bold=True, color="#261306", outlines=[], substitute=False)
-
     def mar_escrito(luz, texto, vestido=False, bolso=True, parado=False):
-        praia = mar_vivo(luz)
-        if vestido:
-            praia.vestido = True
-            praia.risco = VestidoAreia(texto, bolso)
-            praia.original = Transform(praia.original, crop=(1520, 680, 256, 144), xysize=(1920, 1080))
-            return Fixed(praia.original, praia.risco, xysize=(1920, 1080)) if parado else praia
-        praia.risco = Transform(mar_risco(texto), rotate=11.5, rotate_pad=False, yzoom=.77)
-        return Transform(praia, crop=(1170, 524, 640, 360), xysize=(1920, 1080))
+        desenho = SulcoAreia(texto, bolso, vestido)
+        return MarRaso(luz, desenho, parado)
 
 screen mar_passagem(luz, texto, descricao, vestido=False):
     modal True
@@ -44,7 +35,7 @@ label mar_virada:
             renpy.music.stop(channel=canal, fadeout=0.)
         renpy.music.play("audio/local/ambience/orla_parque.ogg", channel="rw_ambience", relative_volume=.55, fadeout=0.)
     $ cam25_corta()
-    scene expression Transform(mar_vivo().original, crop=(1170, 524, 640, 360), xysize=(1920, 1080)) as bg
+    scene expression "images/mar/areia.webp" as bg
     window hide None
     call screen mar_passagem("manha", mar_janeiro(), _("Uma onda apaga a palavra janeiro da areia. Começa fevereiro."))
     $ persistent.mar_janeiro_visto = True
@@ -58,9 +49,10 @@ init python:
             return False
         return not rw_tempo(current_route(), semana, dia, game_hour, "orla")["chove"]
 
-    class VestidoAreia(renpy.Displayable):
-        def __init__(self, texto, bolso):
+    class SulcoAreia(renpy.Displayable):
+        def __init__(self, texto, bolso, vestido):
             super().__init__()
+            self.mes = None if vestido else texto
             self.bolso = bolso
             self.assinou = texto.startswith(__(NOME_JOICE).upper())
             self.inicial = texto.split()[-1] if texto and (not self.assinou or " " in texto) else ""
@@ -82,12 +74,16 @@ init python:
                                    for u, v, w, z in zip(a, b, d, e)]
                         x, y = x - .15*(y-310), y + .14*(x-960)
                         traco.append((int(x + 1.2*sin(y*.079)), int(y + sin(x*.095))))
-                for dx, dy, extra, cor in ((-2, 3, 2, "#fff3c37c"), (0, 0, 1, "#88412467"), (1, -1, -1, "#3b1c0b91")):
+                for dx, dy, extra, cor in ((-2, 4, 2, "#fff2c5bc"), (0, 0, 1, "#753e20a1"), (1, -1, -1, "#361609b5")):
                     for i, (x, y) in enumerate(traco):
                         ponta = min(i+1, len(traco)-i, 8)/8.
                         r = (raio + extra) * ponta * (.95 + .14*sin(i*.09) + .09*sin(x*.38+y*.3))
                         if r >= 1:
                             c.circle(cor, (x+dx, y+dy), int(r))
+
+            if self.mes:
+                self.janeiro(sulco)
+                return rv
 
             # Alças, decote, cintura e a barra feita num gesto só.
             sulco([(822,155),(813,105),(822,73),(844,77),(863,130)], 6)
@@ -113,6 +109,26 @@ init python:
             if self.inicial:
                 self.rubrica(rv, sulco)
             return rv
+
+        def janeiro(self, sulco):
+            # O tamanho varia de uma letra para outra, inclusive nos dois As de JANUARY.
+            letras = {
+                "J": [[(8,4),(56,2),(97,0)], [(66,5),(69,67),(59,94),(32,101),(5,83)]],
+                "A": [[(0,98),(29,39),(51,1),(71,36),(98,98)], [(15,64),(91,61)]],
+                "N": [[(4,100),(6,4),(28,21),(87,95),(95,76),(98,1)]],
+                "E": [[(91,2),(10,6),(7,49),(9,98),(95,94)], [(8,51),(75,49)]],
+                "I": [[(23,5),(83,3)], [(54,4),(51,98)], [(19,99),(85,97)]],
+                "R": [[(6,101),(8,5),(63,1),(94,21),(79,42),(17,53),(49,61),(98,99)]],
+                "O": [[(57,4),(20,11),(3,51),(20,91),(63,99),(94,73),(96,30),(78,9),(49,3)]],
+                "U": [[(6,0),(3,63),(21,93),(57,99),(90,80),(97,8)]],
+                "Y": [[(3,2),(47,49),(97,1)], [(47,49),(46,98)]],
+            }
+            for i, letra in enumerate(self.mes):
+                x = 405 + i*164
+                y = (451,440,452,447,449,438,447)[i]
+                altura = (1.54,1.62,1.48,1.54,1.49,1.63,1.52)[i]
+                for linha in letras[letra]:
+                    sulco([(x+1.29*a, y+altura*b) for a,b in linha], 13)
 
         def rubrica(self, rv, sulco):
             letras = {
