@@ -5,12 +5,26 @@
 # As janelas de teste ignoram o que acontece fora delas. O motor escuta o controle ligado ao PC mesmo
 # em segundo plano, e quem jogava outra coisa ao lado abria o menu no meio de uma suíte; e, a cada
 # aviso de foco perdido, solta o botão que o teste está clicando. Só vale em teste e no autopiloto.
+# O mouse de quem usa o PC, passando por cima da janela, também tirava o foco posto pelo teste.
 init python:
     import os
 
     def rw_teste_sem_foco():
         import renpy.pygame as pygame
         pygame.event.set_blocked(pygame.ACTIVEEVENT)
+        import renpy.test.testmouse as mouse
+        # Sem lugar definido, a primeira tecla do teste sorteia um e move o mouse, o que também tira o foco.
+        mouse.mouse_pos = (0, 0)
+        foco = renpy.display.focus
+        original = foco.mouse_handler
+
+        def so_do_teste(ev, x, y, default=False):
+            origem = ev or renpy.display.interface.last_event
+            if origem is not None and origem.type == pygame.MOUSEMOTION and getattr(origem, "pos", None) != mouse.mouse_pos:
+                return
+            return original(ev, x, y, default)
+
+        foco.mouse_handler = so_do_teste
 
     if renpy.game.args.command == "test" or os.environ.get("RW_AUTOPILOTO"):
         config.controller_blocklist = [""]
