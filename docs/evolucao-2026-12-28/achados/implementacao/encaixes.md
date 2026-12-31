@@ -257,4 +257,5 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - Já vieram com a 2A: `encaixe-2a.patch` (foto no fundo do celular) e `encaixe-testes.patch` (sinais). Não aplicar de novo.
 - [ ] **2C:** "Rafa mandou um jogo" (`celular_home.rpy:56`) vira o nome de quem mandou.
 - [ ] **Todas as frentes abertas** juntam a main em `8bbf15a0` antes da próxima entrega.
-- [ ] **Ladeira, jogos do celular:** ideia do dono, em `votos.md`. Fable e Astra dizem se cabe.
+- [x] **Ladeira, jogos do celular:** cabe como uma troca só, no passeio (`comunidade/final-2.md`, seção 5).
+- [ ] **Ladeira:** mostrar ao dono Samuel, a vista e os planos antes de juntar.
