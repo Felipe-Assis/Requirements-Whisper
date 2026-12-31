@@ -8,11 +8,11 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| T01 | Uma cara por empresa | Sendo feito | 1B, no começo |
-| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | Sendo feito | Preferências no jogo; Salvar e Carregar na 1B, bancadas na 1D |
+| T01 | Uma cara por empresa | No jogo, em parte | Salvar, Carregar e Preferências; aparelhos na 2A e 2B |
+| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | No jogo | desde `e7e9045f` |
 | T03 | Desligar voz e movimento, com botão de teste | No jogo | a voz das cenas ainda não tem gravação |
-| T04 | Carregar que explica | Base pronta | tela na 1B |
-| T05 | Onde eu parei | Base pronta | tela na 1B |
+| T04 | Carregar que explica | No jogo | desde `e7e9045f` |
+| T05 | Onde eu parei | No jogo | desde `e7e9045f` |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
 | T07 | Só o texto na tela, opção nas Preferências | Sendo feito | frente `evo/caixa`; imagens para o dono ver antes de entrar |
 | J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |
@@ -36,7 +36,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | C11 | O que vive em cada aparelho | Sendo feito | telas na 2A e 2B |
 | C12 | Linha embaixo do nome, mural e fotos do grupo | Sendo feito | 2A e 2C |
 | C13 | Aonde eu vou agora? | Sendo feito | 2A |
-| C14 | Câmera em Fotos, filtros e álbum | Na main, em `e7d325a2` | 24 fotos no álbum; mostrar a mais gente espera o voto do dono |
+| C14 | Câmera em Fotos, filtros e álbum | Na main, em `e7d325a2` | 24 fotos no álbum; mostrar a mais gente e câmera na foto da Joice, votadas em 30/12, a fazer na 2F |
 | C15 | Cabe Mais Um | Base pronta | ícone na 2A, convites após a 2C |
 | C16 | Tempo do jogo numa tabela | Sendo feito | celular e mapa na 2A |
 | C17 | Frescobol e Xô, Pombo! | Base pronta | ícone na 2A, convites após a 2C |
@@ -53,6 +53,8 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | M06, M07 | Quando para e o que não fazer | Sendo feito | regras conferidas em cada cena |
 | M08 | Chegadas em mais lugares, com pular | Pendente | depois de M02 |
 | M09 | Letreiro com o nome do lugar | Base pronta | 17 lugares prontos; aparece no jogo depois da 1A, 1C e 2A |
+| M10 | Água viva | Sendo feito | 3G |
+| M11 | A onda vira o mês | Sendo feito | 3G |
 | P01 | Luz do lugar no personagem | No jogo | falta conferir na web e no celular |
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
 | P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
@@ -79,6 +81,9 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | H13 | 31 contradições | Sendo feito | pronta na cópia; revisão |
 | H14 | Fatos pequenos | Base pronta, em parte | Joice, Bento e TIA NEIDE estão nos joguinhos; idades e visto da Ingrid não tinham frente e passam à 2C e à 3C |
 | H15 | Telefone da recepção na Saúde | Pendente | 3B |
+| H16 | Abertura com o papel na geladeira | Sendo feito | 3F |
+| H17 | Rafa na cozinha, semana 2 | Sendo feito | 3F |
+| H18 | Nome na areia com a Joice, opcional | Sendo feito | 3G; texto antes de ligar |
 | P10, P16 | Última imagem da semana e cortes | Sendo feito | textos na 1C; tela na 2A; lição no caderno na 2B |
 | P11 | O combinado na hora do aperto | Pendente | 3B |
 | P12 | O túnel, de novo na sua mão | Pendente | 3A |
@@ -131,3 +136,5 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [decisões](decisoes.md#fora).
 
 **30/12, noite.** Pedido novo do dono: cena bonita do mar, pessoas que reagem às fotos e uma abertura com lugar, curso e motivo. Quatro propostas independentes, três personas e a crítica do Astra viraram a página [abertura-e-mar.html](abertura-e-mar.html), com as duas cenas jogáveis. **Espera o voto dele; nada entrou no jogo.** Correção sem voto, já feita: o refeitório da Torre falava em baía na janela, e a imagem mostra árvores e prédios.
+
+**30/12, 21h45.** O dono votou na página da abertura e do mar: gostou de tudo, com três trocas de lugar. A conversa do Rafa vai para a cozinha, o nome na areia fica com a Joice, mais tarde e opcional, e a onda que apaga o escrito vira a passagem de janeiro para fevereiro. Itens H16, H17, H18, M10 e M11, e C14 ampliada, nas [decisões](decisoes.md). Frentes 3F e 3G.

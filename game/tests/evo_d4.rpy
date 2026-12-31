@@ -80,19 +80,21 @@ testsuite evo_d4:
         $ renpy._d4_manual = renpy.slot_json("9-6")
         run ShowMenu("save")
         click id "slot_6"
+        click id "partida_salvar"
         pause until screen "confirm"
         click "Não"
         pause until not screen "confirm"
         assert eval renpy.slot_json("9-6") == renpy._d4_manual and not rw_d4_slots()
         run ShowMenu("load")
         click id "slot_6"
+        click id "partida_continuar"
         pause until screen "confirm"
         pause until eval renpy.loadsave.autosave_not_running.is_set()
         assert eval not rw_d4_slots() and not renpy._d4_pedidos
         click "Não"
         pause until not screen "confirm"
         assert eval not rw_d4_slots()
-        click id "slot_6"
+        click id "partida_continuar"
         click "Sim"
         pause until not screen "load"
         pause until "Antes do marco."

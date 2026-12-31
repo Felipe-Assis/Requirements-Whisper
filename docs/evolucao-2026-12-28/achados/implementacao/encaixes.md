@@ -198,6 +198,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **História (1C):** `{termo=...}` nas falas, com o ID preservado (`scene_3_reuniao_inicial.rpy:107`, `intermissoes/saude/s01.rpy`), e `rw_pausa_comeca()`/`rw_pausa_termina()` em `co_16b`.
 - [ ] **2B:** `use glossario_palavras(tam)` em `notebook_screen.rpy`.
 - [ ] **Coordenação:** `$ rw_audio_chamada()` em `mensagens_recebidas.rpy:102`; retirar de `autosave_marcos.rpy` o mapeamento sem uso.
+- [x] **Coordenação, salvamento automático:** `autosave_saida` e `autosave_localizar_marco` leem com `partida_dados`, para um automático estragado não impedir o próximo marco. Com teste. Os automáticos continuam girando sem perguntar, como hoje.
 - [ ] **Oficina do farol:** “Limpar motivo” aparece escolhido com o motivo vazio; pedir `selected False`.
 - [ ] **Vozes:** quem tocar voz de cena consulta `persistent.rw_voz_cenas`.
 - [ ] **Textos novos para traduzir:** `provas/1b/relatorio.md`.
@@ -212,11 +213,14 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Celular de verdade:** conferir a versão leve num aparelho real antes de publicar.
 - [ ] **Startup, `st_18_lancamento.rpy:103` (3A):** a fala anuncia metade e depois todos; o aplicativo mantém uma pessoa em dez até o plantão de quarta. Acertar a fala.
 
-## Abertura, mar e fotos (esperam o voto do dono)
+## Abertura, mar e fotos (votados em 30/12)
 
-- [ ] **Abertura (3B ou frente própria).** Textos e lugares em `achados/implementacao/abertura/`. A pergunta do motivo entra dentro da confirmação do portal, antes de a rota ser gravada (`portal_vagas.rpy:372–388`). Um só Enviar.
-- [ ] **Praia, domingo da semana 2 (3B e 1A).** `momentos_da_semana`, com a água de `r18/mar.js`. Passar a hora da cena para a câmera. Pose nova do Rafa.
-- [ ] **Água viva (1A).** Areia livre, passeio com a Joice, Aterro com a barca. Movimento desligado mostra a ilustração.
-- [ ] **Fotos (2F).** Mostrar a quem não estava na cena amplia a C14. Câmera de verdade em `09_foto_joice.rpy`. As falas do muro e do pijama nunca aparecem hoje.
+- [ ] **Abertura (H16, frente 3F).** Textos e lugares em `achados/implementacao/abertura/`. A pergunta do motivo entra dentro da confirmação do portal, antes de a rota ser gravada (`portal_vagas.rpy:372–388`). Um só Enviar.
+- [ ] **Rafa na cozinha, semana 2 (H17, frente 3F).** Troca a praia, por voto do dono. `momentos_da_semana`; o nome vai à caneta no papel da geladeira e volta no epílogo. Sem pose nova.
+- [ ] **Água viva (M10, frente 3G).** Areia livre, passeio com a Joice, Aterro com a barca. Movimento desligado mostra a ilustração. A 1A já põe brilho na orla e no Aterro: não somar dois efeitos.
+- [ ] **A onda vira o mês (M11, frente 3G)** e **nome na areia com a Joice (H18, frente 3G).**
+- [ ] **Fotos (2F).** Mostrar a quem não estava na cena amplia a C14 (aprovado em 30/12). Câmera de verdade em `09_foto_joice.rpy`. As falas do muro e do pijama nunca aparecem hoje.
 - [ ] **Optativa de verão.** `01_mostra.rpy:21` e `02_prova.rpy:19`: chamar assim, porque o semestre só começa na semana 8.
 - [x] **Baía no refeitório da Torre.** `intermissoes/corporativo/s01.rpy`, `s04.rpy` e `s07.rpy`: o texto fala das árvores que a imagem mostra.
+
+- [ ] **3G em `09_foto_joice.rpy`:** a areia com a Joice entra no fim do passeio, por duas linhas. A 2F preserva a chamada ao pôr a câmera de verdade.

@@ -526,3 +526,25 @@ Confirma a E01, depois de saber que o pacote do navegador tem 559 MB e 2.639 arq
 > 3) Acho que na introdução falta alguma motivação maior para o jogador procurar o estágio. Precisa situar melhor a situação dele, curso, fazendo faculdade, talvez precise de dinheiro, etc. algum monólogo ou pensamento sobre o tema. de forma bem natural. talvez ponderar com receio de entrar no mercado de trabalho, ou vontade de aplicar o conhecimento, ou curiosidade, ou apenas para conhecer novas pessoas, ou ter algum impacto positivo na comunidade. Pq atualmente as coisas começam meio do nada. -> Aqui voce deve usa brainstorming, multiplos agentes e o maximo da sua criatividade para ter uma ideia cativante e que ao mesmo tempo explique a situacao. Pq o jogo começa sem nem ao menos explicar onde se passa a historia, a cidade, país, etc.
 
 Pedido novo. A coordenação propõe numa página antes de mudar a história.
+
+## Voto sobre a abertura, o mar e as fotos, 30/12/2026
+
+> Eu vi as sugestoes em abertura-e-mar.html, eu gostei de tudo mas nao sei se escrever o nome na areia do colega de republica (rafa) uma boa ideia. talvez reservasse essa interacao com a Joice em um momento posterior (opcional).
+>
+> Embora voce possa mostrar o efeito da praia apagando o q esta escrito na areaia em alguma transicao mas com outro contexto.
+>
+> O Rafa ainda pode perguntar sobre o estagio, mas a cena com o Rafa nao precisa ser na praia e escrevendo na areia.
+>
+> É apenas uma reorganizacao das ideias
+
+**Como a coordenação leu.** "Gostei de tudo" vale para o que a página recomendava: o papel na geladeira, os fatos novos da pessoa, os seis motivos, a água como está e as duas mudanças nas fotos. Muda o lugar de três coisas:
+
+- **Rafa:** a conversa vai para a cozinha, sem praia e sem areia. Não precisa mais de pose nova.
+- **Areia com nome:** fica com a Joice, mais tarde, opcional.
+- **Onda que apaga o escrito:** vira a passagem de janeiro para fevereiro, nas três rotas. Este contexto foi escolha da coordenação.
+
+## Um lugar mais humilde e trabalho comunitário, 30/12/2026
+
+> Uma outra coisa que eu senti falta do jogo, faltou representatidade de algum local mais humilde no jogo. Alguma comunidade ou coisa do tipo. Poderia existir uma sidequest em um trabalho comunitário onde você dá aula de computação ou programação para crianças? Ou desenvolve algum app para ajudar alguém da comunidade. Não precisa ser uma parte grande. Vou deixar voce fazer brainstorming em paralelo com o AStra 6.3 e Fable 5.2 antes de implementar com o Opus 5.6 e Astra 6.3 /product-management:brainstorm em paralelo. use as demais skills q julgar necessárias
+
+**Como a coordenação leu.** Missão opcional e pequena. Fable e Astra pensam separados, a coordenação junta, e só depois Opus e Astra implementam.
