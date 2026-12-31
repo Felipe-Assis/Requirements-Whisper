@@ -954,15 +954,23 @@ screen history():
 
                 if h.who:
 
-                    label h.who:
-                        style "history_name"
-                        substitute False
-                        text_size (tamanho_texto_maior(gui.label_text_size, 44) if maior else gui.label_text_size)
+                    ## O botão vem depois do nome, que pode ocupar duas linhas.
+                    vbox:
+                        xsize gui.history_name_width
+                        spacing 6
 
-                        ## Take the color of the who text from the Character, if
-                        ## set.
-                        if "color" in h.who_args:
-                            text_color h.who_args["color"]
+                        label h.who:
+                            style "history_name"
+                            xpos 1.0
+                            substitute False
+                            text_size (tamanho_texto_maior(gui.label_text_size, 44) if maior else gui.label_text_size)
+
+                            ## Take the color of the who text from the Character, if
+                            ## set.
+                            if "color" in h.who_args:
+                                text_color h.who_args["color"]
+
+                        use livro_marca(h)
 
                 $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
                 texto_destaque what:
@@ -983,6 +991,15 @@ screen history():
 
         if not _history_list:
             label _("Nenhuma fala ainda.")
+
+    ## Fora da lista, para ficar à vista em qualquer ponto da rolagem.
+    if rw_falas_marcadas:
+        textbutton _("Ver minhas frases"):
+            style "painel_botao"
+            align (1.0, 0.0)
+            offset (-60, 60)
+            id "historico_frases"
+            action [Function(livro_abrir_no_notebook), ShowMenu("notebook_registros")]
 
 
 ## This determines what tags are allowed to be displayed on the history screen.
