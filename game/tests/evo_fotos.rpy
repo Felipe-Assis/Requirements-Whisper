@@ -687,6 +687,35 @@ testsuite evo_fotos:
         advance until "Fim do favor."
         assert eval evo_fotos_retorno is True and not foto_bloqueio() and not fotos_minhas.fotos
 
+    testcase favor_carregar_depois_de_guardar:
+        parameter antes = [0, 23, 24]
+        run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Pedir que conte"
+        advance until screen "choice"
+        click "Com calma."
+        advance until screen "foto_visor"
+        $ evo_camera_encher()
+        $ fotos_minhas.fotos = fotos_minhas.fotos[:antes]
+        keysym "K_RETURN"
+        advance until screen "choice"
+        click "Essa fica?"
+        advance until screen "choice"
+        click "Vou guardar uma só pra mim"
+        if eval antes == FOTO_LIMITE:
+            pause until screen "foto_album"
+            click id "foto_trocar_0"
+            click "Substituir"
+        pause until "Só entre a gente, hein?"
+        $ renpy._fotos3_album = [f["img"] for f in fotos_minhas.fotos]
+        $ renpy.save("evo_fotos_guardou")
+        run FileLoad("evo_fotos_guardou", confirm=False, slot=True)
+        pause until "Só entre a gente, hein?"
+        assert eval [f["img"] for f in fotos_minhas.fotos] == renpy._fotos3_album and len(fotos_minhas.fotos) == min(antes + 1, FOTO_LIMITE)
+        assert eval sum(f.get("so_com") == "joice" for f in fotos_minhas.fotos) == 1
+        advance until "Fim do favor."
+        assert eval [f["img"] for f in fotos_minhas.fotos] == renpy._fotos3_album
+
     testcase favor_foto_comum_continua_no_album:
         # Uma foto comum da Joice não é a cópia privada e não sai.
         $ evo_fotos_guardar(("joice",))

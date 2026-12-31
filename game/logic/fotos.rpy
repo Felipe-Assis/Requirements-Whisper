@@ -393,6 +393,9 @@ init python:
         """A foto que você tirou de Joice entra no álbum. None: álbum cheio, e você não quis tirar nenhuma."""
         foto = store.foto_joice_tirada
         if foto:
+            # Carregar logo depois de guardar repete esta linha, e o álbum já tem a cópia.
+            if any(f.get("so_com") == "joice" for f in fotos_minhas.fotos):
+                return True
             troca = None
             if len(fotos_minhas.fotos) == FOTO_LIMITE:
                 troca = foto_sem_interface(renpy.invoke_in_new_context, foto_tela, "foto_album", True)
