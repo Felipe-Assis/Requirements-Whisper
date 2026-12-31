@@ -103,3 +103,39 @@ testsuite evo_mar:
         pause 0.2
         assert eval not mar_visivel().animado
         $ _preferences.transitions = 0
+
+    testcase virada:
+        parameter rota = ["saude", "startup", "corporativo"]
+        $ chosen_job = rota
+        $ persistent.mar_janeiro_visto = False
+        $ persistent.vida_movimento = rota != "startup"
+        $ _preferences.transitions = 2
+        run Jump("mar_teste_virada")
+        advance until screen "mar_passagem" timeout 12
+        assert eval "fevereiro" in renpy.get_screen("mar_passagem")._tts(False)
+        assert eval renpy.get_screen("mar_passagem").scope["texto"] == "JANEIRO"
+        pause until eval renpy.music.get_playing(channel="rw_ambience") == "audio/local/ambience/orla_parque.ogg"
+        assert eval not renpy.music.get_playing()
+        pause 0.35
+        $ mar_prova("virada-" + rota)
+        if eval rota == "saude":
+            run FileSave("evo_virada", confirm=False)
+            run Rollback()
+            pause until "Antes da virada."
+            run FileLoad("evo_virada", confirm=False)
+            pause until screen "mar_passagem"
+            run FileDelete("evo_virada", confirm=False)
+        if eval rota == "startup":
+            pause 3.3
+            $ mar_prova("virada-parada-lisa")
+        keysym "K_RETURN"
+        pause until "Domingo à noite." timeout 10
+        assert eval persistent.mar_janeiro_visto and not momento_falta("formula")
+        assert eval not rw_audio_in_transit and current_route() == rota
+        $ _preferences.transitions = 0
+
+label mar_teste_virada:
+    scene black
+    "Antes da virada."
+    call momentos_da_semana(4) from _mar_teste_virada
+    return

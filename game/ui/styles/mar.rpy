@@ -5,6 +5,8 @@ init -1 python:
     renpy.register_shader("rw.mar", variables="""
         uniform sampler2D tex0;
         uniform sampler2D tex1;
+        uniform sampler2D tex2;
+        uniform float u_mar_escrita;
         uniform vec4 u_mar_luz;
         uniform vec3 u_mar_cor;
         uniform float u_mar_t;
@@ -34,11 +36,18 @@ init -1 python:
             float n=floor(q),u=fract(q);
             float lob=fb(vec2(p.x/(95.*s)+n*3.7,n*1.9));
             float forte=mix(.62,1.,h1(vec2(n,4.)))*(.62+.55*lob);
+            if(u_mar_escrita>0. && n==1.) forte=1.42;
             float M=D*.93*forte, A=M*vai(u);
             // Recorte miúdo na ponta da lâmina.
             float dente=(fb(vec2(p.x/(16.*s)+n*5.,t*.25))-.5)*7.*s*smoothstep(0.,.25,vai(u));
             float K=max(D*1.15,24.*s); float frente=cru+A*(cru+K)/K+dente;
             float volta=smoothstep(.34,1.,u);
+            if(u_mar_escrita>0. && (n<1. || (n==1. && u<.34 && d>frente))){
+                float le=texture2D(tex2,uv).a;
+                float dep=texture2D(tex2,uv+vec2(1.6,2.2)/tam).a;
+                c*=1.-le*.52;
+                c+=.10*max(le-dep,0.);
+            }
             float agua=smoothstep(frente+.9,frente-.9,d);
             if(agua<1.){ // areia: molhada há pouco brilha mais
               float seca=clamp((d-frente)/max(M-frente,1.),0.,1.);
@@ -139,6 +148,7 @@ init -1 python:
             super().__init__()
             self.luz = luz
             self.aterro = luz.startswith("aterro_parque_")
+            self.risco = None
             self.original = bg_cobrir(arquivo) if self.aterro else cg_cobrir(arquivo)
             self.programa = "rw.mar" if luz in MAR_LUZ else "rw.baia"
             self.modelo = None
@@ -165,10 +175,15 @@ init -1 python:
             m.shader(self.programa).texture(self.arquivo)
             if self.programa == "rw.mar":
                 luz, cor = MAR_LUZ[self.luz]
-                m.texture(self.beira).uniform("u_mar_luz", luz).uniform("u_mar_cor", cor)
+                m.texture(self.beira).texture(self.inscricao() if self.risco else Solid("#0000", xysize=(2,2)))
+                m.uniform("u_mar_escrita", 1. if self.risco else 0.)
+                m.uniform("u_mar_luz", luz).uniform("u_mar_cor", cor)
             else:
                 m.uniform("u_mar_baia", (920., 487., .09, 690.) if self.aterro else (0., 253., 0., 742.))
             self.modelo = m
+
+        def inscricao(self):
+            return Fixed(Transform(self.risco, xcenter=1490, ycenter=704, zoom=1.148), xysize=(1920, 1080))
 
         def render(self, width, height, st, at):
             dt = 0. if self.ultimo is None else max(0., min(st - self.ultimo, .1))
@@ -179,11 +194,22 @@ init -1 python:
                     if self.modelo is None:
                         self.preparar()
                     if self.modelo is not None:
+                        if self.risco:
+                            # Uma única crista cruza a inscrição. Deixa o último trecho sem letras.
+                            fase = min(1., max(0., (st - 1.2) / 6.3))
+                            self.tempo = (.49 + fase) * MAR_LUZ[self.luz][0][3]
+                            self.animado = True
+                            if fase < 1.:
+                                renpy.redraw(self, 1. / 30)
+                            return self.quadro()
                         return self.onda(dt)
                 except Exception as erro:
                     renpy.display.log.write("Mar: %r", erro)
                     self.falhou = True
-            return renpy.render(self.original, width, height, st, at)
+            if self.risco and st < 3.:
+                renpy.redraw(self, 3. - st)
+                return renpy.render(Fixed(self.original, Transform(self.inscricao(), alpha=.64)), 1920, 1080, st, at)
+            return renpy.render(self.original, 1920, 1080, st, at)
 
         def onda(self, dt):
             self.animado = True
@@ -196,6 +222,9 @@ init -1 python:
             self.tempo += dt * (antes + self.velocidade) / 2
             if not parar or self.velocidade > 0.:
                 renpy.redraw(self, 1. / 30)
+            return self.quadro()
+
+        def quadro(self):
             self.modelo.uniform("u_mar_t", self.tempo)
             if self.aterro:
                 return renpy.render(bg_cobrir(self.modelo), 1920, 1080, self.tempo, 0)

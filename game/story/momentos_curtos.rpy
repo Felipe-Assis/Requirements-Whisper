@@ -29,6 +29,7 @@ label momentos_da_semana(semana):
     elif semana == 3 and momento_falta("pudim"):
         call momento_o_pudim from _momento_o_pudim
     elif semana == 4 and momento_falta("formula"):
+        call mar_virada from _momento_mar_virada
         call momento_a_formula from _momento_a_formula
     elif semana == 5 and momento_falta("aviso"):
         call momento_o_aviso from _momento_o_aviso
