@@ -51,18 +51,23 @@ label co_08_casa_sem2:
     show co_dev portrait at retrato_remoto
     with dissolve
     co_dev "(mensagem) Olha o que eu fiz kkk"
-    "{i}É uma foto do comentário \"NAO MEXER - JT 2010\", agora dentro de uma moldura dourada desenhada, com uma plaquinha embaixo: \"Patrimônio tombado\".{/i}"
+    "{i}É uma foto do comentário \"NAO MEXER - JT 2010\", agora dentro de uma moldura dourada desenhada. A plaquinha de baixo está em branco.{/i}"
     co_dev "(mensagem) Já mandei imprimir. Segunda vai pra parede, do lado do calendário da [NOME_CO_QUALIDADE]."
 
-    menu (tipo="conversa"):
-        "Como você responde ao [NOME_CO_DEV]?"
+    co_dev "(mensagem) Só a plaquinha ainda dá pra mudar. O que eu escrevo nela?"
 
-        "Tombado pelo patrimônio. Ninguém mexe.":
+    menu (tipo="conversa"):
+        "O que vai na plaquinha do [NOME_CO_DEV]?"
+
+        "“Patrimônio tombado”":
+            $ co_placa_kaua = "tombado"
             $ add_friendship_point("co_dev", 1)
             co_dev "(mensagem) kkkkk exatamente. Só com RFC e escolta armada."
 
-        "Encaminho ao [NOME_CO_LEGADO] pedindo a história completa.":
+        "“Era para trocar na semana seguinte”":
+            $ co_placa_kaua = "semana"
             $ add_friendship_point("co_legado", 1)
+            co_dev "(mensagem) kkkk aposto que era isso mesmo. Vou mandar pro [NOME_CO_LEGADO] pra ver se eu acertei"
             hide co_dev
             call mensagem_recebida_entrada("co_legado") from _feedback_co_08_casa_sem2_60
             show co_legado portrait at retrato_remoto
@@ -73,8 +78,21 @@ label co_08_casa_sem2:
             co_legado "(mensagem) A semana seguinte ainda não chegou. Diz para o [NOME_CO_DEV] que a moldura podia ser de madeira. Dourado é exagero."
             hide co_legado
 
+        "“Pergunte ao [NOME_CO_LEGADO] antes”":
+            $ co_placa_kaua = "jorge"
+            $ add_friendship_point("co_legado", 1)
+            co_dev "(mensagem) boa, essa aí é até útil"
+            hide co_dev
+            call mensagem_recebida_entrada("co_legado") from _co_08_placa_jorge
+            show co_legado portrait at retrato_remoto
+            with dissolve
+            co_legado "(mensagem) O [NOME_CO_DEV] me mandou a foto. Quer dizer que agora eu sou uma placa?"
+            co_legado "(mensagem) Pode deixar assim. Mas põe o ramal embaixo, que perguntar para a parede não adianta."
+            hide co_legado
+
         "Não respondo hoje.":
-            "{i}A foto arranca uma risada. Você deixa o celular na mesa e decide responder na segunda.{/i}"
+            $ co_placa_kaua = "tombado"
+            "{i}A foto arranca uma risada. Você deixa o celular na mesa. Meia hora depois, chega outra: ele escreveu “Patrimônio tombado” por conta própria.{/i}"
 
     hide co_dev
     with dissolve

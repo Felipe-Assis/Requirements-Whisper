@@ -566,7 +566,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_09_historias.rpy:159",
+   "source": "game/story/rota_corporativo/co_09_historias.rpy:160",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",
