@@ -121,6 +121,21 @@ class WebPackageTest(unittest.TestCase):
             self.assertIn('+ voice game/voice/**', lines)
             self.assertNotIn('- voice **.wav', lines)
 
+    def test_browser_keeps_only_the_full_voiced_scenes(self):
+        root = Path(build.__file__).parents[1]
+        rules = (root / 'progressive_download.txt').read_text(encoding='utf-8').splitlines()
+        self.assertLess(rules.index('- music game/audio/voz/**'), rules.index('+ music game/audio/**'))
+        with tempfile.TemporaryDirectory() as directory:
+            project = Path(directory)
+            lines = {g: {'arquivo': f'audio/voz/ana/{g}.ogg', 'grupo': g} for g in ('cena', 'presenca', 'fora-do-higgs')}
+            (project / 'game/data').mkdir(parents=True)
+            (project / 'game/audio/voz/ana').mkdir(parents=True)
+            (project / 'game/data/voz_cena.json').write_text(json.dumps(lines), encoding='utf-8')
+            for line in lines.values():
+                (project / 'game' / line['arquivo']).write_bytes(b'ogg')
+            build.keep_web_voices(project)
+            self.assertEqual({p.stem for p in (project / 'game/audio/voz').rglob('*.ogg')}, {'cena', 'fora-do-higgs'})
+
     def test_mask_pixels_are_not_reencoded(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'atelie/obra_areas.png'

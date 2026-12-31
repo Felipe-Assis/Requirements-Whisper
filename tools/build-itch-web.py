@@ -109,6 +109,15 @@ def progressive_rules(project, images):
     rules.write_text(original.replace('+ image game/**', allow + '- image game/**'), encoding='utf-8')
 
 
+def keep_web_voices(project):
+    # A versão do navegador leva só as cenas inteiras com voz. As outras ficam na de computador.
+    lines = json.loads((project / 'game/data/voz_cena.json').read_text(encoding='utf-8')).values()
+    keep = {line['arquivo'] for line in lines if line['grupo'] in ('cena', 'fora-do-higgs')}
+    for path in (project / 'game/audio/voz').rglob('*.ogg'):
+        if path.relative_to(project / 'game').as_posix() not in keep:
+            path.unlink()
+
+
 def check_limits(count, total, largest):
     # https://itch.io/docs/creators/html5#zip-file-requirements
     for label, value, limit in (('arquivos', count, 1000), ('bytes no total', total, 500_000_000),
@@ -187,6 +196,7 @@ def main():
             target = project / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
+        keep_web_voices(project)
         images = [p for p in (project / 'game').rglob('*') if p.suffix.lower() in ('.png', '.webp')]
         before = sum(p.stat().st_size for p in images)
         sources = prepare_images(project, images, args.reuse_media)
