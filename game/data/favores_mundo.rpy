@@ -64,6 +64,9 @@ image bg favor_mercado_atelie_noite = bg_cobrir("images/favores/bg/mercado_ateli
 image bg favor_mercado_salao_noite = Transform("images/favores/bg/mercado_salao_noite.png", xysize=(1920, 1080), fit="cover")
 image bg favor_orla_noite = Transform("images/favores/bg/orla_noite.png", xysize=(1920, 1080), fit="cover")
 image bg favor_pontes_entrada_noite = Transform("images/favores/bg/pontes_exterior_noite.png", xysize=(1920, 1080), fit="cover")
+image bg favor_ladeira_largo = ladeira_quadro()
+image bg favor_ladeira_largo_dourada = ladeira_quadro(dourada=True)
+image bg favor_ladeira_largo_noite = ladeira_quadro(noite=True)
 image bg favor_pontes_sala_fazer_noite = bg_cobrir("images/favores/bg/pontes_sala_fazer_noite.png")
 image bg favor_pontes_sala_janela_noite = bg_cobrir("images/favores/bg/pontes_sala_manha_noite.png")
 image bg favor_pontes_sala_plantao_noite = bg_cobrir("images/favores/bg/pontes_sala_tarde_noite.png")
@@ -84,9 +87,11 @@ init 5 python:
     # "Um convite" é combinado pelo celular (logic/namoro.rpy) e não ocupa lugar no mapa.
     FAVORES_ORDEM = [f for f in FAVORES if f != "convite_joice"]
     FAVORES_COM_JOICE = ("concurso_joice", "campus_avesso", "foto_joice", "versoes_joice", "pagina_joice", "camisas", "plaquinha")
-    # A continuidade destes dois é uma conversa ("achou um canto para o presente?"), não uma visita
+    # A continuidade destes é uma conversa ("achou um canto para o presente?", o bilhete no mural), não uma visita
     # reservada: as histórias não oferecem reserva e é ali que o presente vai para o quarto ou a mochila.
-    FAVORES_CONTINUIDADE_CONVERSA = ("varal_chuva", "foto_joice")
+    FAVORES_CONTINUIDADE_CONVERSA = ("varal_chuva", "foto_joice", "robo")
+    # Ficam no mural e na lembrança do epílogo: não contam para nota, final nem aparelho de música.
+    FAVORES_SO_LEMBRANCA = ("robo",)
 
     # Posições conferidas sobre cidade_base.png (docs/design/regioes-favores.md).
     # A Biblioteca das Palmeiras ficou fora: os roteiros 02 e 08 usam a sala de
@@ -149,6 +154,9 @@ init 5 python:
                               "sub": _("mesa grande e mural"), "icone": "reuniao"},
         "favor_pontes_fazer": {"nome": _("Centro Pontes · sala de fazer"), "lugar": "pontes",
                                "sub": _("só na sessão reservada"), "icone": "estudando", "reservada": True},
+        "favor_ladeira_largo": {"nome": _("Rua da Ladeira · largo"), "lugar": "pontes",
+                                "sub": _("alto da ladeira · birosca aberta, com ou sem visita marcada"), "icone": "observando",
+                                "acoes": ["visita_publica"]},
         "favor_joice_mesa": {"nome": _("Casa da Joice · escrivaninha"), "lugar": "casa_joice",
                              "sub": _("só na visita combinada"), "icone": "programando", "reservada": True},
     }
@@ -158,7 +166,7 @@ init 5 python:
                                       "quando": "quarto"}
     FAVORES_POIS = [
         {"id": pid, "nome": s["nome"], "lugar": s["lugar"], "sub": s["sub"], "bg": "favor_praca_tarde",
-         "abre": 1, "acoes": [], "icone": s["icone"]}
+         "abre": 1, "acoes": list(s.get("acoes", ())), "icone": s["icone"]}
         for pid, s in FAVORES_SALAS.items()
     ]
     # Fundo estático de cada sala (os que variam com a história são decididos em favor_sala_bg).
@@ -174,7 +182,7 @@ init 5 python:
         "favor_academia_recepcao": "favor_academia_recepcao_tarde", "favor_academia_estudio": "favor_academia_estudio",
         "favor_pontes_entrada": "favor_pontes_entrada", "favor_pontes_sala": "favor_pontes_sala_plantao",
         "favor_pontes_fazer": "favor_pontes_sala_fazer",
-        "favor_joice_mesa": "joice_escrivaninha",
+        "favor_joice_mesa": "joice_escrivaninha", "favor_ladeira_largo": "favor_ladeira_largo",
     }
     for _fv_poi in FAVORES_POIS:
         _fv_poi["bg"] = FAVORES_BG[_fv_poi["id"]]
@@ -211,6 +219,7 @@ init 5 python:
         "conta_sopa": {"preparar": "favor_republica_cozinha", "retorno": "favor_republica_cozinha", "continuidade": "favor_republica_cozinha"},
         "camisas": {"preparar": "favor_mercado_atelie", "retorno": "favor_aterro", "continuidade": "favor_mercado_atelie"},
         "plaquinha": {"preparar": "favor_pontes_sala", "retorno": "favor_pontes_entrada", "continuidade": "favor_pontes_sala"},
+        "robo": {"preparar": "favor_pontes_sala", "retorno": "favor_ladeira_largo", "continuidade": "favor_pontes_entrada"},
     }
     # Etapas que Astra escreveu mas que não estão na lista de FAVORES_HISTORIAS.
     FAVORES_ETAPAS_EXTRA = {
@@ -284,7 +293,9 @@ init 5 python:
         "favor_cine_cabine": [("favor_cine_sala", _FAV_ATALHO_A, _("Sala de projeção"))],
         "favor_mercado_atelie": [("favor_mercado_salao", _FAV_ATALHO_A, _("Salão da mostra"))],
         "favor_mercado_salao": [("favor_mercado_atelie", _FAV_ATALHO_A, _("Ateliê"))],
-        "favor_pontes_entrada": [("favor_pontes_sala", (560, 430, 240, 170), _("Sala comunitária"))],
+        "favor_pontes_entrada": [("favor_pontes_sala", (560, 430, 240, 170), _("Sala comunitária")),
+                                 ("favor_ladeira_largo", _FAV_ATALHO_A, _("Subir a ladeira até o largo"))],
+        "favor_ladeira_largo": [("favor_pontes_entrada", _FAV_ATALHO_A, _("Descer até o Centro Pontes"))],
         "favor_pontes_sala": [("favor_pontes_entrada", _FAV_ATALHO_A, _("Entrada e rua")),
                               ("favor_pontes_fazer", (900, 270, 300, 280), _("Sala de fazer"))],
         "favor_pontes_fazer": [("favor_pontes_sala", _FAV_ATALHO_A, _("Sala comunitária"))],
@@ -338,8 +349,8 @@ init 5 python:
         "favor_nara": {"nome": NOME_FAVOR_NARA, "arquivo": "images/characters/nara/neutral.png", "favores": ("portfolio",)},
         "favor_sergio": {"nome": NOME_FAVOR_SERGIO, "arquivo": "images/characters/sergio/neutral.png", "favores": ("catalogo",)},
         "favor_malu": {"nome": NOME_FAVOR_MALU, "arquivo": "images/characters/malu/neutral.png", "favores": ("academia",)},
-        "favor_aline": {"nome": NOME_FAVOR_ALINE, "arquivo": "images/characters/aline/neutral.png", "favores": ("voluntariado",)},
-        "favor_bento": {"nome": NOME_FAVOR_BENTO, "arquivo": "images/characters/bento/neutral.png", "favores": ("animais", "plaquinha")},
+        "favor_aline": {"nome": NOME_FAVOR_ALINE, "arquivo": "images/characters/aline/neutral.png", "favores": ("voluntariado", "robo")},
+        "favor_bento": {"nome": NOME_FAVOR_BENTO, "arquivo": "images/characters/bento/neutral.png", "favores": ("animais", "plaquinha", "robo")},
         "favor_nina": {"nome": NOME_FAVOR_NINA, "arquivo": "images/characters/favor_nina/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("concurso_joice",), "etapas": ("preparar", "continuidade")},
         "favor_nair": {"nome": NOME_FAVOR_NAIR, "arquivo": "images/characters/favor_nair/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("feira",)},
         "favor_lia": {"nome": NOME_FAVOR_LIA, "arquivo": "images/characters/favor_lia/portrait.png", "crop": (0, 0, 1254, 1254), "favores": ("jantar", "conta_sopa")},

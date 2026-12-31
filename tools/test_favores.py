@@ -28,11 +28,10 @@ class FavoresTests(unittest.TestCase):
 
     def test_catalogo_tem_simbolos_distintos_validos(self):
         catalogo = self.ns["FAVORES"]
-        self.assertEqual(len(catalogo), 21)
         self.assertIn("copa_aterro", catalogo)
         icons = [ROOT / "game" / favor["icone"] for favor in catalogo.values()]
-        self.assertEqual(len(set(icons)), 21)
-        self.assertEqual(len({path.read_text(encoding="utf-8") for path in icons}), 21)
+        self.assertEqual(len(set(icons)), len(catalogo))
+        self.assertEqual(len({path.read_text(encoding="utf-8") for path in icons}), len(catalogo))
         for icon in icons:
             self.assertEqual(ET.parse(icon).getroot().tag, "{http://www.w3.org/2000/svg}svg")
 

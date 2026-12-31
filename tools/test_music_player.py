@@ -43,7 +43,9 @@ class MusicPlayerTests(unittest.TestCase):
     def test_reward_requires_completion_and_claim_is_idempotent(self):
         ns, s, r = player()
         self.assertFalse(ns['rw_player_receive']())
-        s.favores_dados = {'mostra': {'concluido': True}}
+        s.favores_dados = {'robo': {'concluido': True}}
+        self.assertFalse(ns['rw_player_receive']())
+        s.favores_dados['mostra'] = {'concluido': True}
         self.assertTrue(ns['rw_player_receive']())
         self.assertTrue(s.rw_player_owned)
         self.assertFalse(ns['rw_player_receive']())

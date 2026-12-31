@@ -27,7 +27,7 @@ init 21 python:
     def rw_player_reward_available():
         # Também permite reclamar a recompensa em saves anteriores à atualização.
         return (not store.rw_player_owned and
-                any(r.get("concluido") for r in store.favores_dados.values()))
+                any(r.get("concluido") for f, r in store.favores_dados.items() if f not in FAVORES_SO_LEMBRANCA))
 
     def rw_player_receive():
         if not rw_player_reward_available():

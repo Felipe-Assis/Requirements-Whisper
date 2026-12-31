@@ -103,17 +103,27 @@ testsuite interiores_piloto_capturas:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
         run Start()
-        advance until screen "quarto_objetos"
-        pause 0.3
-        assert eval rw_ipc_sem_cg()
-        screenshot rw_insp.cap("quarto_manha_pegar_notebook", maior)
-        click id "quarto_obj_notebook"
+        advance until screen "choice"
+        click "Ver a manhã"
+        advance until screen "choice"
+        click "Desligar o despertador"
+        click "Pôr um pé no chão"
+        click "Levantar"
         advance until screen "quarto_objetos"
         pause 0.3
         assert eval rw_ipc_sem_cg()
         screenshot rw_insp.cap("quarto_manha_pegar_celular", maior)
         click id "quarto_obj_celular"
-        advance until "Na mochila, você encontra"
+        advance until screen "choice"
+        click "Levantar a lista"
+        advance until screen "choice"
+        click "Apontar o celular"
+        advance until screen "quarto_objetos"
+        pause 0.3
+        assert eval rw_ipc_sem_cg()
+        screenshot rw_insp.cap("quarto_manha_pegar_notebook", maior)
+        click id "quarto_obj_notebook"
+        advance until "O bloco de notas e a caneta azul"
         pause 0.3
         assert eval rw_ipc_sem_cg()
         screenshot rw_insp.cap("quarto_manha_depois_de_pegar", maior)
