@@ -385,7 +385,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | 0C | junto na main | até `02d3f6c5` | 47/47 casos e lint limpo; revisão do Opus corrigida e relida | |
 | Encaixe (D13) | na main | `691e0b1f`, junção `1fbb231e` | lint e cinco suítes na junção; revisão do Astra | sombra dos bancos em que Guto e Rafa se sentam |
 | 1A | entregue em `06858c73`, em revisão | `e31aa269` a `06858c73` | lint e 18 suítes na cópia com os encaixes | Astra; liga as cenas e o letreiro sobre a main nova |
-| 1B | estilos, pausa, J10 e Preferências na main; Salvar, Carregar e retomada em andamento | junções `6db0c62b` e `c3b10941` | lint e suítes a cada junção | marca de escolhido; revisão Astra da frente inteira |
+| 1B | na main em `e7e9045f` | `48823662` a `80ef2b45` | lint e dez suítes na junção (`provas/1b/junta`); revisão do Astra até a última linha | Salvar rápido do motor para com erro se o rápido anterior tiver JSON que não é objeto; tradução |
 | 1C | encerrada na main | `ebd054be`, `44f9b3b6`, junções `820dd8b6` e `f44a8d2a` | lint, percursos, nove suítes nas junções e testes Python | falta a tradução, num lote só |
 | Letreiros | junto na main | `024344ec` | 105 casos em sete suítes; pacote Windows aberto em duas cenas; revisão do Opus corrigida | folhas da prova na 1C; `coworking_tela.rpy` vai para a 1D depois |
 | 1D | na main | `b277d0ae`, `2175f853`, junção `95f8aa4c` | lint e quatro suítes na junção; oito na branch | encaixes para 2A, 2B e 3A em `provas/1d/relatorio.md` |

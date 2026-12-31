@@ -8,11 +8,11 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| T01 | Uma cara por empresa | Sendo feito | 1B, no começo |
-| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | Sendo feito | Preferências no jogo; Salvar e Carregar na 1B, bancadas na 1D |
+| T01 | Uma cara por empresa | No jogo, em parte | Salvar, Carregar e Preferências; aparelhos na 2A e 2B |
+| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | No jogo | desde `e7e9045f` |
 | T03 | Desligar voz e movimento, com botão de teste | No jogo | a voz das cenas ainda não tem gravação |
-| T04 | Carregar que explica | Base pronta | tela na 1B |
-| T05 | Onde eu parei | Base pronta | tela na 1B |
+| T04 | Carregar que explica | No jogo | desde `e7e9045f` |
+| T05 | Onde eu parei | No jogo | desde `e7e9045f` |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
 | T07 | Só o texto na tela, opção nas Preferências | Sendo feito | frente `evo/caixa`; imagens para o dono ver antes de entrar |
 | J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |

@@ -198,7 +198,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **História (1C):** `{termo=...}` nas falas, com o ID preservado (`scene_3_reuniao_inicial.rpy:107`, `intermissoes/saude/s01.rpy`), e `rw_pausa_comeca()`/`rw_pausa_termina()` em `co_16b`.
 - [ ] **2B:** `use glossario_palavras(tam)` em `notebook_screen.rpy`.
 - [ ] **Coordenação:** `$ rw_audio_chamada()` em `mensagens_recebidas.rpy:102`; retirar de `autosave_marcos.rpy` o mapeamento sem uso.
-- [ ] **Coordenação, salvamento automático:** `autosave_saida` e `autosave_localizar_marco` leem com `partida_dados`, para um automático estragado não impedir o próximo marco. Com teste. Os automáticos continuam girando sem perguntar, como hoje.
+- [x] **Coordenação, salvamento automático:** `autosave_saida` e `autosave_localizar_marco` leem com `partida_dados`, para um automático estragado não impedir o próximo marco. Com teste. Os automáticos continuam girando sem perguntar, como hoje.
 - [ ] **Oficina do farol:** “Limpar motivo” aparece escolhido com o motivo vazio; pedir `selected False`.
 - [ ] **Vozes:** quem tocar voz de cena consulta `persistent.rw_voz_cenas`.
 - [ ] **Textos novos para traduzir:** `provas/1b/relatorio.md`.
@@ -222,3 +222,5 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Fotos (2F).** Mostrar a quem não estava na cena amplia a C14 (aprovado em 30/12). Câmera de verdade em `09_foto_joice.rpy`. As falas do muro e do pijama nunca aparecem hoje.
 - [ ] **Optativa de verão.** `01_mostra.rpy:21` e `02_prova.rpy:19`: chamar assim, porque o semestre só começa na semana 8.
 - [x] **Baía no refeitório da Torre.** `intermissoes/corporativo/s01.rpy`, `s04.rpy` e `s07.rpy`: o texto fala das árvores que a imagem mostra.
+
+- [ ] **3G em `09_foto_joice.rpy`:** a areia com a Joice entra no fim do passeio, por duas linhas. A 2F preserva a chamada ao pôr a câmera de verdade.
