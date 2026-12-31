@@ -1,9 +1,9 @@
 [
  {"id": "scene_6_entrevista_stakeholders_1ac3980b", "quem": "developer_requirements", "trechos": [["neutral", "Três coisas pra descobrir, e uma pergunta pra começar."], ["contemplation", "Qual?"]], "telefone": false},
- {"id": "scene_6_entrevista_stakeholders_f051f427", "quem": "developer_requirements", "trechos": [["neutral", "Vem uma lista de reclamações. Ajuda, mas não conta com quem foi nem o que se perdeu."]], "telefone": false},
- {"id": "scene_6_entrevista_stakeholders_067b0ff8", "quem": "developer_requirements", "trechos": [["neutral", "Aí elas já respondem com a solução."], ["confusion", "E o problema, fica sendo qual?"]], "telefone": false},
- {"id": "scene_6_entrevista_stakeholders_b5458960", "quem": "developer_requirements", "trechos": [["neutral", "Ela ia dizer que sim por educação. E algum campo que o atendimento exige ia embora junto."]], "telefone": false},
- {"id": "scene_6_entrevista_stakeholders_cb18f85b", "quem": "developer_requirements", "trechos": [["neutral", "Agora são três palavras, e cada um entende cada uma de um jeito."]], "telefone": false},
+ {"id": "scene_6_entrevista_stakeholders_27f3ed07", "quem": "doutora_2", "trechos": [["helplessness", "Nossa, por onde eu começo?"], ["neutral", "Ele trava, me pede login de novo... Tem dia que eu desisto e vou pro papel."]], "telefone": false},
+ {"id": "scene_6_entrevista_stakeholders_0dd8154a", "quem": "doutora_1", "trechos": [["neutral", "Exportar o relatório em pê dê éfe. Eu uso nas reuniões com a diretoria."]], "telefone": false},
+ {"id": "scene_6_entrevista_stakeholders_ac5afddd", "quem": "doutora_2", "trechos": [["contemplation", "Qual você tiraria?"], ["neutral", "O telefone eu uso quando alguém falta."]], "telefone": false},
+ {"id": "scene_6_entrevista_stakeholders_d30ca6ae", "quem": "doutora_2", "trechos": [["amusement", "Bonito é sempre bom, né?"], ["neutral", "Mas não é a cor da tela que me atrasa."]], "telefone": false},
  {"id": "sa_caso_abertura_pergunta_0c74580c", "quem": "developer_requirements", "trechos": [["contemplation", "O que dá pra escrever no caderno só com isso?"]], "telefone": false},
  {"id": "sa_caso_abertura_pergunta_474a60de", "quem": "developer_requirements", "trechos": [["neutral", "Hora nenhuma apareceu aí. A gente só sabe que trava."]], "telefone": false},
  {"id": "sa_caso_abertura_pergunta_f963536e", "quem": "developer_requirements", "trechos": [["neutral", "Pode ser que se perca. Só que ninguém contou."]], "telefone": false},

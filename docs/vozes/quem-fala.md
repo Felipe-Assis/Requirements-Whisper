@@ -15,8 +15,8 @@ Um lote com `-espera` no nome fica fora do jogo e da gravação, mesmo quando as
 
 | Lote | Espera | Falas |
 |---|---|---|
-| `entrevista-doutoras-espera` | A `evo/3b-j05` entrar e a divisão das falas da Saúde, aprovada em 31/12, fechar | 15, hoje todas da Emily. Quatro passam para as médicas: três para a Nathalia e uma para a Michelle, com texto novo |
-| `ligacao-incidente-espera` | A `evo/3c` entrar | 7, da Rosângela e do Kauã |
+| `entrevista-doutoras-espera` | A `evo/3b-j05` entrar. O texto já é o da divisão aprovada em 31/12 (`cb0012f8`) | 15: Emily 11, Nathalia 3 e Michelle 1 |
+| `ligacao-incidente-espera` | A `evo/3c` entrar. A divisão dos casos (`cdfeb9fa`) não mexeu nestas | 7, da Rosângela e do Kauã |
 | `papo-vo-espera` | A `evo/3e` entrar | 13 áudios da Vó. Em cada partida chegam dois: o do mamoeiro, na semana 2, e o do fim, que muda com a rota e com a ligação. Com a mensagem da abertura, são três falas, fora as ligações |
 | `presenca-robo-espera` | O dono aprovar a proposta da `evo/criancas` | 21, a cena do robô inteira: Yasmin 11, Samuel 3 e Aline 7. As vozes e as falas das crianças foram reprovadas em 31/12 |
 
@@ -64,10 +64,10 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 | Dona Célia (`saude_npc_celia`) | 10 |  | Saúde, Todas | `intermissoes/convivencia.rpy` 2, `intermissoes/saude/mentoria_encontros.rpy` 6, `intermissoes/saude/retornos_pessoas.rpy` 2 |
 | Dona Nair (`favor_nair`) | 7 |  | Todas | `favores/04_feira.rpy` 6, `intermissoes/convivencia.rpy` 1 |
 | Dora (`favor_dora`) | 6 |  | Todas | `favores/07_varal.rpy` 4, `intermissoes/convivencia.rpy` 2 |
-| Dra. Michelle (`doutora_1`) | 16 |  | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 16 |
-| Dra. Nathalia (`doutora_2`) | 22 |  | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 18, `intermissoes/saude/mentoria_encontros.rpy` 4 |
+| Dra. Michelle (`doutora_1`) | 16 | 1 | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 16 |
+| Dra. Nathalia (`doutora_2`) | 22 | 3 | Saúde | `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 18, `intermissoes/saude/mentoria_encontros.rpy` 4 |
 | Edson (`co_solicitante`) | 7 |  | Corporativo, Todas | `interiores/ladeira.rpy` 1, `rota_corporativo/co_05_entrevista.rpy` 3, `rota_corporativo/co_16b_incidente.rpy` 3 |
-| Emily (`developer_requirements`) | 30 | 15 | Saúde | `logic/agenda_semanal.rpy` 8, `act1_descoberta/scene_2_escritorio.rpy` 13, `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 6, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 1 |
+| Emily (`developer_requirements`) | 30 | 11 | Saúde | `logic/agenda_semanal.rpy` 8, `act1_descoberta/scene_2_escritorio.rpy` 13, `act2_levantamento/scene_6_entrevista_stakeholders.rpy` 6, `act4_arquitetura/scene_15_aniversario_surpresa.rpy` 2, `act4_arquitetura/scene_16_reuniao_gerenciamento.rpy` 1 |
 | Guto (`favor_guto`) | 6 |  | Todas | `favores/05_jantar.rpy` 3, `intermissoes/convivencia.rpy` 3 |
 | Heitor (`developer_project`) | 4 |  | Saúde | `act1_descoberta/scene_2_escritorio.rpy` 1, `act4_arquitetura/scene_14_discussao_arquitetura.rpy` 1, `intermissoes/saude/s02.rpy` 2 |
 | Helena Duarte (`favor_helena`) | 11 |  | Todas | `favores/01_mostra.rpy` 6, `favores/02_prova.rpy` 3, `intermissoes/convivencia.rpy` 2 |
