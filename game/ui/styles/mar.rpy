@@ -157,7 +157,7 @@ init -1 python:
             renpy.redraw(self, 0)
 
         def preparar(self):
-            if not (luz_com_shader(renpy.get_renderer_info()) and renpy.loadable(self.beira)):
+            if not renpy.loadable(self.beira):
                 return
             # Compilar antes do desenho permite voltar à ilustração se o driver recusar.
             renpy.display.draw.shader_cache.get((self.programa,))
@@ -174,7 +174,7 @@ init -1 python:
             dt = 0. if self.ultimo is None else max(0., min(st - self.ultimo, .1))
             self.ultimo = st
             self.animado = False
-            if im_animacoes_ligadas() and not self.falhou:
+            if im_animacoes_ligadas() and not self.falhou and luz_com_shader(renpy.get_renderer_info()):
                 try:
                     if self.modelo is None:
                         self.preparar()

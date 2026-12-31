@@ -21,6 +21,27 @@ init python:
                     renpy.render_to_surface(plano, st=t)
                 assert plano.animado == luz_com_shader(renpy.get_renderer_info()), plano.luz
 
+    def mar_prova_parada(recusa):
+        def recusar():
+            raise RuntimeError("Shader recusado no teste")
+        plano = mar_vivo()
+        if recusa:
+            plano.preparar = recusar
+        else:
+            # O modelo já veio no save, mas o renderizador atual não o suporta.
+            plano.modelo = Model(size=(1920, 1080))
+        anterior = store.luz_com_shader
+        try:
+            store.luz_com_shader = lambda info: recusa
+            tela = renpy.render_to_surface(plano)
+        finally:
+            store.luz_com_shader = anterior
+        assert not plano.animado and plano.falhou == recusa
+        original = renpy.render_to_surface(plano.original)
+        w, h = original.get_size()
+        for ponto in ((w//2, h//2), (3*w//4, 2*h//3)):
+            assert tela.get_at(ponto) == original.get_at(ponto)
+
     def mar_prova_escrita():
         import os
         pasta = os.environ.get("RW_MAR_PROVAS")
@@ -105,12 +126,21 @@ testsuite evo_mar:
         click "Voltar da areia"
         pause until "Fim do passeio."
         pause 0.35
-        assert eval not mar_visivel().animado or mar_visivel().tempo > mar_parada
+        assert eval mar_visivel().animado == luz_com_shader(renpy.get_renderer_info())
+        if eval mar_visivel().animado:
+            assert eval mar_visivel().tempo > mar_parada
         run FileDelete("evo_mar", confirm=False)
         $ persistent.vida_movimento = False
         $ renpy.restart_interaction()
         pause 0.2
         assert eval not mar_visivel().animado
+        $ _preferences.transitions = 0
+
+    testcase ilustracao_parada:
+        parameter recusa = [False, True]
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
+        $ mar_prova_parada(recusa)
         $ _preferences.transitions = 0
 
     testcase virada:
