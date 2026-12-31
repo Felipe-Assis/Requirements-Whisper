@@ -170,17 +170,26 @@ testsuite cidade_viva:
             assert all([CIDADE_PLANOS[p]["lugar"] == CIDADE_TRABALHO[rota] for p in rw_cv_quatro if p])
             assert cidade_cartao("quarto_manha") is None
 
-    testcase chuva_do_mapa_so_na_semana_de_joice:
+    # O trajeto usa o mesmo tempo que o alto do celular mostra.
+    testcase chuva_do_mapa_e_a_do_celular:
         python:
+            store.chosen_job = "startup"
             for rw_cv_s, rw_cv_para, rw_cv_chove in ((5, "casa_joice", True), (4, "casa_joice", False), (5, "casarao", False)):
                 store.im_semana_atual = rw_cv_s
-                assert cidade_chove_no_mapa({"de": "torre_vertice", "para": rw_cv_para}) == rw_cv_chove, (rw_cv_s, rw_cv_para, store.im_semana_atual)
+                assert cidade_chove_no_mapa({"de": "torre_vertice", "para": rw_cv_para, "hora_fim": 15 * 60}) == rw_cv_chove, (rw_cv_s, rw_cv_para, store.im_semana_atual)
                 assert cidade_do_mapa("metro", "tarde", chuva=True), cidade_opcoes("metro", luz="tarde", chuva=True)
                 rw_cv_m = im_trajeto_lugares("torre_vertice", rw_cv_para)[1]
                 rw_cv_d = {"meio": rw_cv_m, "hora_fim": 15 * 60, "de": "torre_vertice", "para": rw_cv_para, "imagem": None}
                 rw_cv_v = [im_preparar_variante(dict(rw_cv_d)) for _i in range(4)]
                 assert all(["chuva" in v for v in rw_cv_v]) == rw_cv_chove and any(["chuva" in v for v in rw_cv_v]) == rw_cv_chove, (rw_cv_s, rw_cv_para, rw_cv_v)
             store.im_semana_atual = 0
+            for rw_cv_rota, rw_cv_s, rw_cv_dia, rw_cv_h, rw_cv_chove in (
+                    ("corporativo", 2, "terca", 18, True), ("corporativo", 2, "sexta", 18, False),
+                    ("saude", 6, "terca", 19, True), ("saude", 6, "terca", 15, False), ("startup", 6, "terca", 19, False),
+                    ("startup", 1, "sexta", 19, True), ("startup", 1, None, 19, False)):
+                store.chosen_job, store.agenda_semana_atual = rw_cv_rota, rw_cv_s
+                rw_tempo_dia(rw_cv_dia)
+                assert cidade_chove_no_mapa({"de": "torre_vertice", "para": "republica", "hora_fim": rw_cv_h * 60}) == rw_cv_chove, (rw_cv_rota, rw_cv_s, rw_cv_dia, rw_cv_h)
 
     # Cada passagem posta na história: a figura certa, e a cena seguinte sem sobra dela.
     testcase passagens_da_historia:

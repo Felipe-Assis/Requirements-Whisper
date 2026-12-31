@@ -94,9 +94,10 @@ init python:
         return pid if pid != fundo else None
 
     def cidade_chove_no_mapa(desl):
-        """Na semana de chuva da rotina de Joice, chove no caminho da casa dela."""
-        return ("casa_joice" in (desl.get("de"), desl.get("para"))
-                and JOICE_ROTINA.get(store.im_semana_atual, {}).get("roupa") == "chuva")
+        """O tempo do celular na hora de chegar: basta chover numa das pontas do caminho."""
+        dia = cel_dia_atual()
+        return bool(dia) and any([rw_tempo(current_route(), cel_semana(), dia, desl["hora_fim"] // 60 % 24, lugar)["chove"]
+                                  for lugar in (desl.get("de"), desl.get("para"))])
 
     def cidade_corte():
         return fade if im_transicoes_ligadas() else None
