@@ -40,7 +40,7 @@ init python:
         if len(novas) == 1:
             return __("Só falta uma folha. Quer {a}?").format(a=__(UNIVERSIDADE_TEMAS[novas[0]]["convite"]))
         outra = next((t for t in UNIVERSIDADE_NOVIDADES if t in novas[1:]), novas[1])
-        return __("Por onde você quer começar? Prefere {a} ou {b}?").format(
+        return __("Hoje a mesa é sua. Quer {a} ou {b}?").format(
             a=__(UNIVERSIDADE_TEMAS[novas[0]]["convite"]), b=__(UNIVERSIDADE_TEMAS[outra]["convite"]))
 
     # Primeira ação com resultado e a observação que ela produziu. Nada sobrescreve
@@ -84,7 +84,7 @@ init python:
         elif regra == "pilha" and hip == p9:
             texto = __("A fila chamou o {b} primeiro. O {a} chegou antes e esperou {ea} min. O {b} esperou {eb}. Sem uma regra de desempate, valeu a ordem da pilha.").format(a=p9, b=p12, ea=e9, eb=e12)
         elif regra == "pilha":
-            texto = __("Deu {b}, como você previu. Foi a ordem da pilha que desempatou. O {a} chegou antes e esperou {ea} min.").format(a=p9, b=p12, ea=e9)
+            texto = __("Deu {b}, como você previu, mas foi sorte. Quem desempatou foi a ordem da pilha. O {a} chegou antes e esperou {ea} min.").format(a=p9, b=p12, ea=e9)
         elif hip == p9:
             texto = __("Deu {a}, como você previu. Chegou às {ha}, antes do {b}. Esperou {ea} min e o {b} esperou {eb}.").format(
                 a=p9, b=p12, ea=e9, eb=e12, ha=universidade_hora(universidade_fila_pedido(p9)["chegada"]))

@@ -7,7 +7,7 @@ init 2 python:
             "objetos": ["fonte", "bloco", "garrafa"], "acoes": ["examinar", "anotar", "beber"],
             "nota_titulo": _("Pergunta de campo · continuar sem perder respostas"),
             "nota_corpo": _("COMPAREI PAPEL E FORMULÁRIO\n\nO papel permitiu continuar o atendimento depois da queda da rede. A cópia para o sistema, feita depois, continua sendo retrabalho.\n\nPergunta que vou levar à equipe\nComo retomar do ponto interrompido e conferir quais respostas foram recuperadas?\n\nEsta é uma pergunta de levantamento. Não comprova que a recuperação foi implementada ou testada."),
-            "resposta": _("Se a rede cair, dá para continuar o atendimento? E, quando voltar, como a gente confere o que foi salvo? Precisamos testar as duas coisas. A anotação sozinha não prova que funciona."),
+            "resposta": _("No papel, o atendimento continuou. Falta saber se dá para confiar no que volta para o sistema. Precisamos testar isso, porque a anotação sozinha não prova que funciona."),
         },
         "sala_vidro": {
             "nome": _("Sala de vidro da GranaGo"), "rota": "startup", "fonte": "trocado_roteiro",
@@ -44,7 +44,7 @@ init 2 python:
             "objetos": ["garrafa", "bloco", "caneta"], "acoes": ["beber", "reabastecer", "anotar", "emprestar", "devolver"],
             "nota_titulo": _("Uma pausa e uma pergunta de cada vez"),
             "nota_corpo": _("NOTA DA PAUSA\n\nSeparei uma dúvida para a próxima conversa, em vez de tentar resolver tudo ao mesmo tempo.\n\nPergunta que quero levar\nO que precisa ficar registrado agora e o que posso retomar com a equipe depois?\n\nTomar água e organizar uma pergunta não concluem atividade, teste ou entrega do projeto."),
-            "resposta": _("O que a gente precisa anotar agora? Vamos separar isso do que ainda está em aberto. Você pode trazer a dúvida antes de ter a resposta."),
+            "resposta": _("Vamos anotar agora o que não pode se perder e marcar o que ainda está em aberto. Você pode trazer a dúvida antes de ter a resposta."),
         },
         "joice_casa": {
             "nome": _("Casa da Joice · mesa de criação"), "rota": None, "fonte": None,
