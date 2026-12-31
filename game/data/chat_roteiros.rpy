@@ -28,7 +28,7 @@ init 6 python:
         "st_qualidade": (_("Você consegue parar de ler avaliações?"), _("Consigo, oxe. Fecho a loja de apps e abro um livro. Se eu começar a avaliar o livro por estrelas, você me avisa."), _("Gosto de livro que acaba e me deixa com raiva, querendo saber o resto."), _("Vou ler mais umas páginas. Até!")),
         "st_ceo": (_("Aqui precisa vender uma ideia também?"), _("Imagina! Já passo o dia tentando dizer tudo numa frase. Aqui dá pra conversar à vontade."), _("Pô, eu já adorava um papo de corredor. Só não devia ter chamado isso de networking."), _("Vou dar um descanso pra voz. Até!")),
         "st_estudante": (_("Pode conversar entre as aulas?"), _("Pode! Se eu sumir é pq entrei na aula, tá? Falo com vc depois"), _("Nem sei 😅 Tem dia que minha mochila tá mais organizada que meu horário. E olha que tem papel de pão lá dentro"), _("Minha aula vai começar. A gente se fala!")),
-        "co_mentora": (_("Tem que pedir protocolo aqui também?"), _("Esta aqui não. Se você começar com 'venho por meio desta', vou responder pedindo um café."), _("Já passei o dia inteiro atendendo telefone. Hoje gosto de tomar meu café sem ninguém pedir o número do chamado."), _("Vou fazer minha pausa. Até depois!")),
+        "co_mentora": (_("Essa conversa também tem número de protocolo?"), _("Esta aqui não. Se você começar com 'venho por meio desta', vou responder pedindo um café."), _("Já passei o dia inteiro atendendo telefone. Hoje gosto de tomar meu café sem ninguém pedir o número do chamado."), _("Vou fazer minha pausa. Até depois!")),
         "co_legado": (_("A caneca de 2008 tem descanso?"), _("Tem, quando eu lavo. E ainda fico ali esperando secar para usar de novo."), _("Não é peça de museu. É só a que encaixa bem na minha mão."), _("Hora de lavar a caneca. Até!")),
         "co_dev": (_("E aí, fechou as abas da documentação?"), _("Algumas. As outras eu salvo pra ler domingo. Finjo que vou ler, né kkk"), _("Tô tentando passar o domingo na rua, sem abrir PL/SQL. Tô quase conseguindo."), _("Vou dar uma volta. Até!")),
         "co_qualidade": (_("Dá pra falar com você sem abrir um incidente?"), _("Pode. Só peço que não chame tudo de urgente. Às vezes eu estou só escolhendo o café."), _("Peço para esperar até eu terminar."), _("Vou tomar meu café. Até.")),
@@ -214,7 +214,7 @@ init 6 python:
             (_("Você consegue descansar sem planejar?"), _("Mal. Na última folga fiz uma lista com tudo que eu ia fazer pra relaxar"), _("Cumpri dois itens. O terceiro era \"não fazer lista\"")),
             (_("O que deixa uma conversa boa?"), _("Alguém dizer \"não entendi\" logo no começo. Aí todo mundo respira"), _("Quase sempre tinha mais gente sem entender. Eu, inclusive")),
             (_("Tem pergunta de que você se arrepende?"), _("As que eu fiz já sabendo a resposta que queria"), _("A pessoa percebe, vc acredita? Responde com aquela educação e muda de assunto")),
-            (_("Já descobriu a receita do café?"), _("Ainda não. Se alguém te contar, me passa 🙂"), _("E queria uma conversa nossa que não terminasse com \"então ficamos assim\"")),
+            (_("Já descobriu a receita do café?"), _("Ainda não. Se alguém te contar, me passa 🙂"), _("E quando a gente for tomar esse café, vamos ver se a conversa não termina com \"então ficamos assim\"")),
         ],
         "developer_coding": [
             (_("Você cozinha seguindo receita?"), _("Na primeira vez, sim. Na segunda eu já troco três coisas e digo que é a mesma"), _("Aí o molho sai outro. Eu falo que era a ideia")),
@@ -233,7 +233,7 @@ init 6 python:
             (_("Você consegue mudar um plano sem culpa?"), _("Consigo quando aviso cedo"), _("Uma vez deixei para avisar no dia. Três pessoas já estavam no ônibus. Eu lembro até hoje")),
             (_("Tem alguma coisa que você não põe no calendário?"), _("Conversa de corredor. Já tentei marcar quinze minutos para isso e ninguém apareceu"), _("Nem eu, pra falar a verdade")),
             (_("Como você reage a uma semana cheia?"), _("Vejo o que dá para tirar. Antes eu só trocava as cores do calendário"), _("Ficava lindo. E continuava não cabendo")),
-            (_("Quando é que você prefere deixar os outros organizarem tudo?"), _("Ir num passeio que outra pessoa organizou"), _("Eu só levo a água. Quase não pergunto a que horas voltamos. Quase")),
+            (_("Quando é que você prefere deixar os outros organizarem tudo?"), _("Quando é passeio. Gosto de ir sem ter que organizar nada"), _("Eu só levo a água. Quase não pergunto a que horas voltamos. Quase")),
             (_("Vai fazer planos para depois?"), _("Vou, mas primeiro quero uma sexta inteira sem nada depois das cinco"), _("Se alguém marcar alguma coisa nela, eu finjo que não vi o convite")),
         ],
         "developer_quality": [
@@ -304,7 +304,7 @@ init 6 python:
             (_("Você gosta de desenhar em dia de chuva?"), _("Gosto, mas rende menos do que parece. Fico olhando a janela"), _("A folha continua lá, em branco e sequinha")),
             (_("Você guarda versões antigas?"), _("Algumas. As feias eu guardo numa pasta sem nome"), _("De vez em quando abro pra rir. Uma delas tinha três bolsos no mesmo lugar")),
             (_("Como seria um passeio sem trabalho?"), _("Andar e não tirar foto da cortina dos outros"), _("Vc ia ter que me puxar. Eu paro na frente da vitrine e esqueço que tem gente comigo")),
-            (_("Tem alguma coisinha pra comemorar?"), _("Quero! Terminei uma coisa e não comecei outra no mesmo dia"), _("Um lanche já é festa pra mim. A gente combina o dia.")),
+            (_("Quer comemorar alguma coisa, por menor que seja?"), _("Quero! Terminei uma coisa e não comecei outra no mesmo dia"), _("Um lanche já é festa pra mim. A gente combina o dia.")),
         ],
     }
 
@@ -701,7 +701,7 @@ init 6 python:
             (_("Você prefere doce ou salgado no café?"), _("Salgado, se eu estiver com fome. Doce, se eu estiver com tempo"), _("Hoje foram os dois. Não pergunte pelo tempo")),
         ],
         "st_mentora": [
-            (_("Você guarda alguma coisa que nem usa mais?"), _("Um caderno de ideias antigas. Abro quando preciso rir"), _("Tem uma página que só diz \"isso vai ser enorme\". Não faço ideia do que era")),
+            (_("Tem alguma coisa que você guarda só pela lembrança?"), _("Um caderno de ideias antigas. Abro quando preciso rir"), _("Tem uma página que só diz \"isso vai ser enorme\". Não faço ideia do que era")),
             (_("Você sai de casa sem destino?"), _("Saio, mas digo em casa a hora que volto"), _("Quase sempre acabo na padaria. Acho que isso já conta como destino")),
         ],
         "st_techlead": [
@@ -779,7 +779,7 @@ init 6 python:
         "co_legado": _("Por que justo essa caneca?"),
         "co_dev": _("E o que você queria fazer no domingo?"),
         "co_qualidade": _("E se marcarem reunião na hora do café?"),
-        "co_supervisora": _("Dá pra conversar em paz no almoço?"),
+        "co_supervisora": _("O que você mais gosta na hora do almoço?"),
         "co_solicitante": _("Qual é uma parada boa?"),
         "joice": _("Tudo bem se eu demorar pra responder?"),
         "npc_roommate": _("Que assunto você prefere?"),
