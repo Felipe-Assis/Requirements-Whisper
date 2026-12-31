@@ -132,12 +132,12 @@ label st_16_codificacao:
     "{i}O PR fecha com quatro arquivos e menos de cem linhas: a função, a caixa de confirmação, os testes e o texto do botão.{/i}"
 
     $ telas_etapa = "codigo"
-    scene bg startup_coworking_janela_tarde
+    scene bg startup_coworking_janela
     show st_mobile digitando at st_lugar("digitando")
     with dissolve
     $ set_time(14, 0)
 
-    "{i}Depois do almoço, a luz entra laranja pelas janelas em arco. Davi gira a cadeira na sua direção.{/i}"
+    "{i}Depois do almoço, a luz entra pelas janelas em arco. Davi gira a cadeira na sua direção.{/i}"
 
     show st_mobile sentado at st_lugar("digitando")
     with None
@@ -255,7 +255,7 @@ label st_16_codificacao:
     $ set_available("st_mentora", "st_ceo", "st_estudante")
 
     # Ela atravessa a sala desde o sofá.
-    scene bg startup_coworking_tarde
+    scene bg startup_coworking_manha
     with corte_de_plano
     show st_qualidade neutral at st_anda("longe", "corredor")
     with dissolve
@@ -274,10 +274,13 @@ label st_16_codificacao:
 
     hide st_qualidade
     with dissolve
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     show st_qualidade sentada at st_lugar("sentada")
     with dissolve
     $ advance_minutes(50)
+    scene bg startup_coworking_mesa_tarde
+    show st_qualidade sentada at st_lugar("sentada")
+    with dissolve
 
     "{i}As luminárias acendem sobre a mesa longa. Lorena testa em silêncio e anota cada passo no tablet.{/i}"
 

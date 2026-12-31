@@ -5,7 +5,7 @@
 # energia, amizade, pista e registro extra depois de cada label.
 
 label im_startup_abertura_4:
-    scene bg startup_coworking_tarde
+    scene bg startup_coworking_manha
     with dissolve
     $ cam25_foco(0.30, 0.42, 1.08, t=7.0, desfoque=0.8)
     "{i}Sexta, duas e meia da tarde. O contador do beta marca 994 estudantes, e o Vinícius atualiza o painel a cada minuto.{/i}"

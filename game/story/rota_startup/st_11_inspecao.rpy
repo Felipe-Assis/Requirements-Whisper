@@ -11,13 +11,13 @@ label st_11_inspecao:
     $ set_time(14, 0)
 
     play music music_office_focused_2 fadein 1.0
-    scene bg startup_coworking_tarde
+    scene bg startup_coworking_manha
     with fade
 
-    "{i}Quarta à tarde. A luz entra laranja pelas janelas em arco e deixa os post-its com cor de bala.{/i}"
+    "{i}Quarta à tarde. A luz entra pelas janelas em arco e deixa os post-its com cor de bala.{/i}"
 
     # Lorena já está sentada com o tablet; Tainá fica de pé atrás dela.
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     show st_mentora neutral at st_lugar("atras")
     show st_qualidade sentada at st_lugar("sentada")
     with corte_de_plano
@@ -169,6 +169,7 @@ label st_11_inspecao:
     $ st_sincronizar_escrita()
 
     $ advance_minutes(120)
+    scene bg startup_coworking_mesa_tarde
     show st_mentora neutral at st_lugar("atras")
     with dissolve
     if st_escrita_concluida:

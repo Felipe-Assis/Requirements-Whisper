@@ -405,7 +405,7 @@
    "id": 43
   },
   {
-   "source": "game/story/rota_startup/st_13_arquitetura.rpy:292",
+   "source": "game/story/rota_startup/st_13_arquitetura.rpy:293",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "suspiro",

@@ -143,10 +143,10 @@ label st_06_classificacao:
     $ advance_minutes(150)
     play music music_office_focused fadein 1.0
     # Lorena puxa a cadeira: o mesmo dia, agora à mesa e de tarde.
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     with fade
 
-    "{i}Depois do almoço, a luz laranja entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.{/i}"
+    "{i}Depois do almoço, a luz entra pelas janelas em arco e deixa os post-its mais vivos. [NOME_ST_QUALIDADE] puxa uma cadeira ao seu lado com o tablet.{/i}"
 
     show st_qualidade sentada at st_lugar("sentada")
     with dissolve
@@ -197,7 +197,7 @@ label st_06_classificacao:
     hide st_qualidade
     with dissolve
     $ advance_minutes(115)
-    scene bg startup_coworking_parede_tarde
+    scene bg startup_coworking_parede
     $ quadro_cena_mostrar("st06", 4)
     show st_mentora neutral at st_lugar("meio")
     show st_qualidade positive at st_lugar("perto")

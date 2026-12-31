@@ -174,7 +174,7 @@ label st_13_arquitetura:
     call joice_cel_st_s4 from _jc_gancho_st_s4
     # Tarde: o pedido do Vinícius e a negociação.
     $ set_time(14, 30)
-    scene bg startup_coworking_tarde
+    scene bg startup_coworking_manha
     with fade
 
     "{i}Depois do almoço, a porta da escada bate. Vinícius entra com o celular ainda na orelha, encerra a ligação e abre os braços.{/i}"
@@ -190,7 +190,7 @@ label st_13_arquitetura:
     hide st_ceo
     with dissolve
     $ cam25_corta()
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     show st_mentora thinking at st_lugar("entre")
     show st_mobile sentado at st_lugar("lado")
     show st_ceo mesa at st_lugar("apoio")
@@ -278,6 +278,7 @@ label st_13_negociacao:
     with dissolve
 
     $ set_time(17, 40)
+    scene bg startup_coworking_mesa_tarde
     "{i}O fim da tarde chega devagar. Otávio volta de uma call e se senta na ponta da mesa, ao lado de Davi.{/i}"
 
     show st_techlead sentado at st_lugar("sentada")

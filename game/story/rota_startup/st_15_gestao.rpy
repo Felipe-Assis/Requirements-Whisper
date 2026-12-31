@@ -238,13 +238,13 @@ label .feedback_plano:
     # Tarde: quadro atualizado e conversa com a Tainá.
     $ set_time(15, 40)
     $ localidades_conteudo_limpar()
-    scene bg startup_coworking_tarde
+    scene bg startup_coworking_manha
     with fade
 
     "{i}À tarde, o quadro está diferente. Os dois cartões escolhidos estão em “Pronto para desenvolver”. Medalhas e redes sociais foram para uma coluna nova, “Depois da 1.0”.{/i}"
     call joice_cel_st_s5 from _jc_gancho_st_s5
     call screen artefatos_vivos_tela(rota="startup", em_cena=True)
-    scene bg startup_coworking_mesa_tarde
+    scene bg startup_coworking_chegada
     $ localidades_conteudo_mostrar("coworking", "kanban")
     with corte_de_plano
     "{i}Você confere a lista de riscos colada ao lado. Davi já marcou na agenda a data de envio às lojas, com uma semana de folga.{/i}"
