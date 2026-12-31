@@ -617,7 +617,9 @@ init 999 python in autopiloto:
             ap.mapa_escolhas.append([sem, ofertados[0]["poi"], ofertados[0]["acao"], ofertados[0]["alvo"]])
             return ofertados[0]["valor"]
         # Favores são opcionais e têm menus próprios: o piloto percorre só a campanha.
-        ops = [o for o in store.im_opcoes(sem) if o["acao"] != "favor"]
+        # Quem só acena pode voltar ao mesmo encontro; o piloto passa por ele uma vez.
+        ops = [o for o in store.im_opcoes(sem) if o["acao"] != "favor"
+               and not (o["acao"] == "convivencia" and [sem, o["poi"], o["acao"], o["alvo"]] in ap.mapa_escolhas)]
         if not ops:
             return "encerrar"
         if ap.mapa == "ultima":

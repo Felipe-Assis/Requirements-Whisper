@@ -5,6 +5,12 @@ default convivencia_assuntos = {}
 default convivencia_visitas = {}
 
 init python:
+    CONVIVENCIA_POR_TARDE = 2
+
+    def convivencia_conversas_no_bloco(semana, rota=None):
+        reg = im_registro_bloco(semana, rota, criar=False) or {}
+        return sum(acao == "convivencia" for _poi, acao, _alvo in reg.get("acoes", ()))
+
     def convivencia_primeira_semana(cid, favor_id):
         if cid == "co_supervisora":
             # A entrevista da segunda semana termina com a apresentação e o registro.

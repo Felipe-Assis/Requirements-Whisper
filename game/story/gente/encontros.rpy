@@ -1,6 +1,6 @@
 # Encontros que continuam uma conversa anterior com a gente da cidade.
 # Cada um abre com a pessoa vista de passagem; quem joga decide se para, se pede uma opinião ou se segue.
-# Quem só acena devolve "passou": a conversa fica guardada para outra semana (ver convivencia_encontro).
+# Quem só acena devolve "passou": a conversa continua disponível (ver im_executar).
 
 label gente_parada(cid):
     $ renpy.dynamic("gp_opiniao", "gp_texto")

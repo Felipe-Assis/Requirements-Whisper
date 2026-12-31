@@ -130,7 +130,8 @@ label im_executar(semana, valor):
         $ cenario_exibir(im_cenario_clinico)
     call expression im_label_conteudo(im_op) from _im_conteudo_acao
     $ renpy.dynamic("im_valeu")
-    $ im_valeu = im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return)
+    # Quem só acenou não conversou: o encontro continua disponível e não conta no limite da tarde.
+    $ im_valeu = (im_op["acao"], _return) != ("convivencia", "passou") and (im_op["acao"] != "laboratorio_rede" or rede_acertar_conta(im_op, _return))
     if im_cenario_clinico:
         $ im_mostrar_local(im_op)
     if im_op["acao"] == "conversar":

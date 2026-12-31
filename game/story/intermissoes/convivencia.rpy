@@ -19,7 +19,7 @@ label convivencia_trocar_contato(cid):
 
 
 label convivencia_encontro(encontro_id=None):
-    $ renpy.dynamic("cv_encontro", "cv_id", "cv_disponivel", "cv_quem")
+    $ renpy.dynamic("cv_encontro", "cv_id", "cv_disponivel", "cv_quem", "cv_passou")
     $ cv_id = encontro_id or im_op["alvo"]
     $ cv_encontro = convivencia_agenda().get(cv_id)
     if cv_encontro is None or convivencia_encerrado(cv_id):
@@ -32,7 +32,8 @@ label convivencia_encontro(encontro_id=None):
         call expression cv_encontro["label"] + "_reabertura"
     else:
         call expression cv_encontro["label"]
-    if _return != "passou":
+    $ cv_passou = _return == "passou"
+    if not cv_passou:
         $ convivencia_registrar(cv_id)
         $ convivencia_assunto_registrar(cv_id)
         call gente_assuntos(cv_encontro["cid"], opiniao=not cv_encontro.get("gente")) from _gente_assuntos_convivencia
@@ -46,7 +47,7 @@ label convivencia_encontro(encontro_id=None):
             renpy.hide(cv_quem)
     if plano_nome().startswith(tuple(G3_PLANOS)):
         $ g3_fecha(None)
-    return
+    return "passou" if cv_passou else None
 
 
 label convivencia_nina_cafe:
