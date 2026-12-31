@@ -180,6 +180,7 @@ style empresas_cartao is painel_botao:
 
 label empresas_caso:
     $ renpy.dynamic("emp_a", "emp_b", "emp_c", "emp_fala", "emp_relogio", "emp_voltar")
+    $ emp_voltar = False
     $ emp_relogio = (game_hour, game_minute, show_clock)
     $ empresas_recomecar()
     window hide
@@ -233,13 +234,16 @@ label empresas_regra_escrever:
     $ emp_fala = finais_txt(EMPRESAS_CUSTO[emp_b][empresas_quem])
     $ renpy.say(getattr(store, emp_b), "[emp_fala]")
 
-    $ set_time(15, 0)
+    $ set_time(17, 20)
     scene bg startup_coworking_tarde
     $ renpy.show(emp_a + " neutral", at_list=[planos_pessoa(420, 1240, 0.66)])
     $ renpy.show(emp_b + " neutral", at_list=[planos_pessoa(1500, 1240, 0.66)])
     show st_estudante thinking at planos_pessoa(960, 1240, 0.68)
     with fade
-    "{i}Às três, a Bia encontra vocês no casarão. Ela abre o celular antes de sentar.{/i}"
+    if emp_voltar:
+        "{i}A Bia ainda está na mesma mesa. Ela vira o celular para vocês e lê de novo.{/i}"
+    else:
+        "{i}Depois das cinco, a Bia encontra vocês no casarão. Ela abre o celular antes de sentar.{/i}"
     if empresas_quem == "autorizacao":
         show st_estudante positive
     $ emp_fala = finais_txt(EMPRESAS_BIA_QUEM[empresas_quem])
@@ -361,14 +365,17 @@ screen empresas_registro():
                     selected empresas_linha == n
                     action Function(ui_manter_tela, empresas_ler, n)
                     alt ("%s, %s. %s%s" % (hora, __(onde), __(texto), ", " + __("já ouvida") if vista else ""))
-                    add Solid(EMPRESAS_CORES[rota], xsize=12) xpos -34 yalign 0.5 ysize 50
-                    hbox:
-                        spacing 22
-                        text hora style "nb_documento_texto" size epi_tam(25) bold True substitute False
-                        text __(onde) style "nb_documento_texto" size epi_tam(25) min_width 150 color EMPRESAS_CORES[rota] bold True substitute False
-                        text __(texto) style "nb_documento_texto" size epi_tam(25) xmaximum 800 substitute False
-                    if vista:
-                        add rw_icone("visto", "#202d33", 28) align (1.0, 0.5)
+                    fixed:
+                        fit_first True
+                        fixed:
+                            xsize 1190
+                            yfit True
+                            text hora style "nb_documento_texto" size epi_tam(25) bold True substitute False
+                            text __(onde) style "nb_documento_texto" size epi_tam(25) xpos 120 color EMPRESAS_CORES[rota] bold True substitute False
+                            text __(texto) style "nb_documento_texto" size epi_tam(25) xpos 300 xmaximum 830 substitute False
+                        add Solid(EMPRESAS_CORES[rota], xsize=12) xpos -34 yalign 0.5 ysize 50
+                        if vista:
+                            add rw_icone("visto", "#202d33", 28) align (1.0, 0.5)
             frame:
                 style "nb_cartao"
                 yminimum 150
