@@ -1,4 +1,5 @@
-# C07, semana 6: a mesma ficha recusada nas duas ordens. Só mostra; a prática é a bancada de cadastro.
+# C07, semana 6: a mesma ficha recusada nas duas ordens. O palpite é o da comparação de fichas, feito
+# antes; a prática é a bancada de cadastro, oferecida depois (sa_recusa_animada).
 # "passo": quantas etapas já rodaram. "entrou": a ficha recusada está no cadastro. "aviso": a recusa apareceu.
 init 1 python:
     TESTES_ANIMADOS["sa_recusa"] = {
@@ -17,6 +18,16 @@ init 1 python:
                 "ea": (False, _("Três fichas, uma sem nome")), "eb": (True, _("Duas fichas, como antes")),
                 "fala": ("developer_coding", _("Aviso não desfaz gravação. Primeiro confere, depois grava."))}],
     }
+
+init python:
+    def sa_recusa_palpite(lado):
+        """O palpite que a pessoa já deu, na cópia que tem a ordem da bancada dela. Vazio na outra."""
+        dado = store.sa_evo_comparacao
+        if not dado or lado != ("grava" if dado["observado"] == "gravada" else "confere"):
+            return ""
+        palpite = {"intacto": __("ficam as duas de antes"), "gravada": __("a ficha em branco entra"),
+                   "mensagem": __("depende do aviso")}[dado["previsao"]]
+        return __("Era a sua ordem. Seu palpite: {palpite}.").format(palpite=palpite)
 
 screen sa_ta_cadastro(app, lado, tam):
     $ dedo, etiqueta = ta_dedo(lado), ta_etiqueta(lado)
@@ -71,4 +82,6 @@ screen sa_ta_cadastro(app, lado, tam):
                         text _("✕ Ficha sem nome") style "byebyefumo_texto" size (tam - 2) color "#8f1d0c" bold True
                 elif app.get("contou"):
                     text _("A ficha sem nome não entrou.") style "byebyefumo_meta" size (tam - 4)
+                if app.get("contou") and sa_recusa_palpite(app["lado"]):
+                    text sa_recusa_palpite(app["lado"]) id "sa_recusa_palpite" style "byebyefumo_texto" size (tam - 4)
                 use ta_resultado(etiqueta, tam)

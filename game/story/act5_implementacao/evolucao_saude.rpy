@@ -50,15 +50,7 @@ label sa_evo_comparar_fichas:
         menu (tipo="trabalho"):
             "O que fazemos com a ficha que ficou?"
             "Voltar à bancada e trocar a ordem.":
-                $ sa_cadastro_aberta = True
-                window hide
-                call screen sa_oficina_cadastro_tela(em_cena=True)
-                window auto
-                while _return == "resolver":
-                    call sa_cadastro_ajuda
-                    window hide
-                    call screen sa_oficina_cadastro_tela(em_cena=True)
-                    window auto
+                call sa_bancada_outra_vez from _sa_bancada_comparar
                 $ _sa_cmp = sa_evo_reconferir()
                 if _sa_cmp["intacto"]:
                     developer_test "Agora sim! A ficha B foi recusada, e o cadastro ficou como tava."
@@ -81,8 +73,30 @@ label sa_recusa_animada:
     with dissolve
     developer_test "Quer ver a ordem fazendo diferença? Montei as duas, uma do lado da outra. A mesma ficha entra nas duas."
     call teste_animado("sa_recusa") from _sa_teste_recusa
+    # A primeira tentativa já ficou guardada na comparação. Daqui para a frente é só treino.
+    menu (tipo="trabalho"):
+        developer_test "Quer fazer com a sua mão? Troca a ordem, tenta salvar sem nome e conta as fichas. Depois deixa do jeito que você quer levar."
+        "Fazer na bancada.":
+            call sa_bancada_outra_vez from _sa_bancada_recusa
+            $ sa_evo_reconferir()
+        "Já deu pra ver. Vamos em frente.":
+            pass
     show developer_coding mesa neutral
     developer_coding "Isso aí vai pro repositório como teste. Se alguém trocar a ordem, eu quero saber no mesmo dia."
     hide developer_test
     with dissolve
+    return
+
+
+# A bancada do cadastro aberta dentro de uma cena, com a orientação quando a pessoa pede.
+label sa_bancada_outra_vez:
+    $ sa_cadastro_aberta = True
+    window hide
+    call screen sa_oficina_cadastro_tela(em_cena=True)
+    window auto
+    while _return == "resolver":
+        call sa_cadastro_ajuda from _sa_bancada_ajuda
+        window hide
+        call screen sa_oficina_cadastro_tela(em_cena=True)
+        window auto
     return
