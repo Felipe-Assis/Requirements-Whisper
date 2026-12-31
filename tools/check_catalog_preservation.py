@@ -237,15 +237,17 @@ def _known_label(text, label, body):
     return _code_lines(_scope(text, "label " + label + ":"))[1:] == body.splitlines()
 
 
-def _ui_action(text, widget_id, expected, guards, sensivel="True"):
-    """Associa ID e action ao mesmo botão, sob as guardas conhecidas."""
+def _ui_action(text, widget_id, expected, guards, sensivel=None):
+    """Associa ID e action ao mesmo botão, sob as guardas conhecidas.
+    widget_id é o nome do botão ou, entre parênteses, a expressão que o monta."""
+    ident = "id " + (widget_id if widget_id.startswith("(") else '"' + widget_id + '"')
     parents, matches = [], []
     expected = ast.dump(ast.parse(expected, mode="eval").body)
     for line in _code_lines(text):
         indent, code = len(line) - len(line.lstrip()), line.strip()
         while parents and parents[-1][0] >= indent:
             parents.pop()
-        if code == 'id "' + widget_id + '"':
+        if code == ident:
             if not parents or not parents[-1][1].startswith(("textbutton ", "imagebutton:")):
                 return False
             header = parents[-1]
@@ -253,8 +255,9 @@ def _ui_action(text, widget_id, expected, guards, sensivel="True"):
             actions = [s for s in _code_lines(block) if s.strip().startswith("action ")]
             ids = [s for s in _code_lines(block) if s.strip().startswith("id ")]
             sensitive = [s.strip() for s in _code_lines(block) if re.match(r"\s*sensitive\b", s)]
-            # Nestes botões, só ausência ou a expressão conhecida do próprio botão é reconhecida.
-            if sensitive and (len(sensitive) != 1 or not re.fullmatch(r"sensitive\s+" + re.escape(sensivel), sensitive[0])):
+            # Sem condição própria, vale a ausência ou um True literal. Com ela, só a condição exata.
+            sensitive = [re.sub(r"^sensitive\s+", "", s) for s in sensitive]
+            if sensitive != [sensivel] and (sensivel or sensitive not in ([], ["True"])):
                 return False
             conditions = [s for _, s in parents if re.match(r"(?:if|elif|else)\b", s)]
             if len(actions) != 1 or len(ids) != 1 or conditions not in guards:
@@ -271,17 +274,56 @@ def _ui_action(text, widget_id, expected, guards, sensivel="True"):
     return matches == [True]
 
 
-def _intro_portal_valid(intro, portal):
-    lines = _code_lines(intro)
-    if lines.count("    show screen inventory_button") != 1:
+INTRO_CENA = "label scene_1_quarto:"
+INTRO_CAMINHOS = ("label abertura_atalho:", "label abertura_manha:")
+
+
+def _intro_text(source):
+    """A introdução inteira: o trecho comum e os dois caminhos que ele chama."""
+    return "\n".join(_scope(source, header) for header in (INTRO_CENA,) + INTRO_CAMINHOS)
+
+
+def _item(name):
+    return '    $ add_to_inventory("' + name + '")'
+
+
+def _intro_path_valid(lines):
+    """Cada caminho entrega os quatro itens uma vez, sem condição, e só sai no fim."""
+    exits = [line for line in lines if re.match(r"\s*(?:return|jump)\b", line)]
+    return (exits == ["    return"] and lines[-1] == "    return"
+            and all(lines.count(_item(name)) == 1 for name in ("notebook", "celular", "bloco_de_notas", "caneta")))
+
+
+def _intro_portal_valid(source, portal):
+    lines = _code_lines(_scope(source, INTRO_CENA))
+    if not all(_intro_path_valid(_code_lines(_scope(source, header))) for header in INTRO_CAMINHOS):
         return False
-    calls = ['    call ' + name + ' from ' + origin for name, origin in (
-        ("curriculo_preencher", "_scene_1_curriculo"),
-        ("portal_vagas_candidatura", "_scene_1_portal_vagas"),
-        ("convite_candidatura", "_scene_1_convite"))]
-    if any(lines.count(call) != 1 for call in calls) or [lines.index(c) for c in calls] != sorted(lines.index(c) for c in calls):
+    # O trecho comum, na ordem: escolha do caminho, mochila na tela, currículo, portal, convite, itens e saída.
+    steps = [
+        "    if abertura_direto:",
+        "        call abertura_atalho from _abertura_atalho",
+        "    else:",
+        "        call abertura_manha from _abertura_manha",
+        "    show screen inventory_button",
+        "    call curriculo_preencher from _scene_1_curriculo",
+        "    call portal_vagas_candidatura from _scene_1_portal_vagas",
+        "    call convite_candidatura from _scene_1_convite",
+        _item("mochila"),
+        _item("garrafinha"),
+        "    jump scene_2_escritorio",
+    ]
+    if any(step not in lines for step in steps):
         return False
-    if re.search(r"\bchosen_job\s*=", "\n".join(_line_code(line)[1] for line in lines)):
+    # "else:" também fecha a escolha da vaga; os outros passos só aparecem uma vez.
+    if any(lines.count(step) != 1 for step in steps if step != "    else:"):
+        return False
+    start = lines.index(steps[0])
+    order = [lines.index(step) for step in steps[4:]]
+    if lines[start:start + 4] != steps[:4] or order != sorted(order) or order[0] < start + 4:
+        return False
+    if [line for line in lines if re.match(r"\s*(?:return|jump)\b", line)] != [steps[-1]]:
+        return False
+    if re.search(r"\bchosen_job\s*=", "\n".join(_line_code(line)[1] for line in _code_lines(_intro_text(source)))):
         return False
     if not _known_label(portal, "curriculo_preencher", '''    call screen curriculo_inicial
     $ renpy.dynamic("curriculo_dados")
@@ -294,6 +336,7 @@ def _intro_portal_valid(intro, portal):
     return''') or not _known_label(portal, "portal_vagas_candidatura", '''    call screen portal_vagas
     $ renpy.dynamic("portal_vaga_escolhida")
     $ portal_vaga_escolhida = _return
+    $ portal_rascunho = ""
     if portal_vaga_escolhida in ("saude", "startup", "corporativo"):
         $ chosen_job = portal_vaga_escolhida
         $ inventario_feedback("confirmacao", "ui_confirm", 1)
@@ -307,11 +350,17 @@ def _intro_portal_valid(intro, portal):
     if re.search(r"\b(?:Return|SetVariable|Function)\s*\(|\bchosen_job\s*=", masked):
         return False
     masked = "\n".join(_line_code(line)[1] for line in _code_lines(confirm))
+    # O motivo só muda pelas seis respostas: uma escrita a mais ligaria o Enviar sem pergunta.
+    choices = next((line for line in _code_lines(confirm) if line.strip() == "for m in MOTIVOS_ESTAGIO:"), None)
+    choice = ('("portal_motivo_" + m[0])', 'SetVariable("motivo_estagio", m[0])', [[]])
+    if (choices is None or not _ui_action(confirm, *choice) or not _ui_action(_scope(confirm, choices), *choice)
+            or len(re.findall(r"\bSetVariable\s*\(", masked)) != 1 or re.search(r"\bmotivo_estagio\s*=(?!=)", masked)):
+        return False
     return (len(re.findall(r"\bReturn\s*\(", masked)) == 1
             and _ui_action(screen, "portal_candidatar", 'Show("portal_confirmacao", rota=vaga["id"])', [["else:"], ['if vista == "detalhe":']])
             and _ui_action(confirm, "portal_confirmar", '[Hide("portal_confirmacao"), Return(rota)]', [[]],
                            # O formulário só vai depois da pergunta do motivo respondida.
-                           "bool(motivo_estagio)"))
+                           sensivel="bool(motivo_estagio)"))
 
 
 def _inventory_hover_valid(screen, provider):
@@ -421,8 +470,11 @@ def check_repository(repo):
 
     for rule in contract["text_rules"]:
         checked += 1
-        text = texts.get(rule["path"], "")
-        if rule.get("scope"):
+        source = text = texts.get(rule["path"], "")
+        if rule["id"] == "intro.inventory" and rule.get("scope") == INTRO_CENA:
+            # Os itens da manhã saíram da cena para os dois caminhos que ela chama.
+            text = _intro_text(text)
+        elif rule.get("scope"):
             text = _scope(text, rule["scope"])
         if rule["id"] in {"contacts.flags", "intro.inventory", "inventory.hover", "chat.transient_cleanup"}:
             text = "\n".join(_line_code(line)[0] for line in text.splitlines())
@@ -430,7 +482,7 @@ def check_repository(repo):
         if rule["id"] == "contacts.flags":
             valid = valid and _contact_tile_valid(text)
         elif rule["id"] == "intro.inventory":
-            valid = valid and _intro_portal_valid(text, texts.get("game/scripts/mechanics/portal_vagas.rpy", ""))
+            valid = valid and _intro_portal_valid(source, texts.get("game/scripts/mechanics/portal_vagas.rpy", ""))
         elif rule["id"] == "inventory.hover":
             valid = valid and _inventory_hover_valid(text, texts.get("game/logic/inventory.rpy", ""))
         elif rule["id"] == "chat.transient_cleanup":

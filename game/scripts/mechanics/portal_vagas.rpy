@@ -183,8 +183,10 @@ screen portal_equipe(vaga, tam):
 screen portal_vagas():
     modal True
     zorder 60
-    default vista = "lista"
-    default escolhida = None
+    # Quem salvou com a confirmação aberta volta a ela, por cima dos detalhes da mesma vaga.
+    default vista = ("detalhe" if portal_rascunho else "lista")
+    default escolhida = (portal_rascunho or None)
+    on "show" action If(portal_rascunho, Show("portal_confirmacao", rota=portal_rascunho))
     $ tam = 32 if texto_maior_ativo() else 26
     $ vaga = portal_vaga(escolhida) if escolhida else None
 
@@ -355,7 +357,8 @@ screen portal_vagas():
 screen portal_confirmacao(rota):
     modal True
     zorder 70
-    key "game_menu" action Hide("portal_confirmacao")
+    on "show" action Function(portal_rascunho_guarda, rota)
+    key "game_menu" action [Function(portal_rascunho_guarda, ""), Hide("portal_confirmacao")]
     $ tam = 32 if texto_maior_ativo() else 26
     $ vaga = portal_vaga(rota)
     $ motivo = motivo_dados()
@@ -411,7 +414,9 @@ screen portal_confirmacao(rota):
                     style "painel_botao"
                     text_size tam
                     id "portal_confirm_voltar"
-                    action Hide("portal_confirmacao")
+                    # Alcança a coluna da esquerda: sem isto, a seta para baixo pulava para o menu rápido.
+                    keyboard_focus_insets (-630, 0, 0, 0)
+                    action [Function(portal_rascunho_guarda, ""), Hide("portal_confirmacao")]
                 textbutton _("Enviar"):
                     style "painel_principal"
                     text_size tam
@@ -570,6 +575,7 @@ label portal_vagas_candidatura:
     call screen portal_vagas
     $ renpy.dynamic("portal_vaga_escolhida")
     $ portal_vaga_escolhida = _return
+    $ portal_rascunho = ""
     if portal_vaga_escolhida in ("saude", "startup", "corporativo"):
         $ chosen_job = portal_vaga_escolhida
         # Abrir, comparar e voltar não chegam aqui: só a candidatura confirmada.

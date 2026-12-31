@@ -6,6 +6,8 @@
 # quem usa pula a cena, em vez de mostrar uma frase em branco.
 
 default motivo_estagio = ""
+# A vaga com a confirmação aberta no portal. Só o rascunho: a rota continua sendo chosen_job.
+default portal_rascunho = ""
 # None: ainda não perguntaram. "rafa", "inicial" ou "branco": o que ficou escrito no papel.
 default papel_louca = None
 # Vale para as próximas partidas: libera ir direto ao currículo.
@@ -15,6 +17,8 @@ define abertura_vo = Character(_("Vó"), color="#E8C39E")
 define abertura_porta = Character(_("[NOME_NPC_ROOMMATE], do outro lado da porta"), color="#8EC07C")
 
 init python:
+    import unicodedata as _abertura_unicode
+
     # (id, botão, frase do formulário, o que acontece ao escrever, o que a mentora diz na despedida)
     MOTIVOS_ESTAGIO = [
         ("casa", _("Pagar a minha parte da casa"),
@@ -47,9 +51,24 @@ init python:
         """(id, botão, frase, comentário, despedida) do motivo escolhido, ou None."""
         return next((m for m in MOTIVOS_ESTAGIO if m[0] == store.motivo_estagio), None)
 
+    def portal_rascunho_guarda(rota):
+        """Salvar com a confirmação aberta guarda a vaga e o motivo, sem gravar a rota."""
+        store.portal_rascunho = rota
+        renpy.retain_after_load()
+
+    def louca_letra_do_nome():
+        """A primeira letra ou número do nome, ou "" se ele só tiver símbolos."""
+        nome = _abertura_unicode.normalize("NFC", store.player_name or "")
+        return next((c for c in nome if c.isalnum()), "").upper()[:1]
+
     def louca_inicial():
-        """A inicial que cabe no papel. O nome pode começar por qualquer sinal."""
-        return next((c for c in store.player_name or "" if c.isalnum()), "A").upper()[:1]
+        return louca_letra_do_nome() or "A"
+
+    def louca_opcao_inicial():
+        """Sem letra no nome, o botão já diz qual vai para o papel."""
+        if louca_letra_do_nome():
+            return __("Escrever a sua inicial")
+        return __("Escrever a letra {letra}").format(letra=louca_inicial())
 
     def louca_nome():
         return {"rafa": __(NOME_NPC_ROOMMATE).upper(), "inicial": louca_inicial() + "."}.get(store.papel_louca, "")
