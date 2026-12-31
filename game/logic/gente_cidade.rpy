@@ -228,7 +228,9 @@ init 1 python:
 
     def nina_retrato():
         fundo = " ".join(renpy.get_attributes("bg") or ())
-        return next((arte for inicio, arte in NINA_RETRATOS if fundo.startswith(inicio)), "images/characters/favor_nina/portrait.png")
+        return next((arte for inicio, arte in NINA_RETRATOS if fundo.startswith(inicio)),
+            # Depois da prova do vestido, ela só volta com a roupa de passeio.
+            "images/evolucao/gente/nina_passeio_portrait.png" if gente_viveu("concurso_joice", "preparar") else "images/characters/favor_nina/portrait.png")
 
     def gente_lugar():
         """O centro da sala, na perspectiva do plano quando ele tem um."""

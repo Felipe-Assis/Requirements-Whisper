@@ -36,10 +36,9 @@ init 11 python hide:
         for nome, peca in ROSTOS["images/evolucao/gente/nina_passeio_neutral.png"].items()
     }
 
-image gente_nina passeio_neutral = rosto_vivo("images/evolucao/gente/nina_passeio_neutral.png", "favor_nina")
-image gente_nina passeio_explicando = rosto_vivo("images/evolucao/gente/nina_passeio_explicando.png", "favor_nina")
-image gente_nina passeio_reacao = rosto_vivo("images/evolucao/gente/nina_passeio_reacao.png", "favor_nina")
-image gente_nina passeio_portrait = rosto_vivo("images/evolucao/gente/nina_passeio_portrait.png", "favor_nina")
+image favor_nina passeio_neutral = "images/evolucao/gente/nina_passeio_neutral.png"
+image favor_nina passeio_explicando = "images/evolucao/gente/nina_passeio_explicando.png"
+image favor_nina passeio_reacao = "images/evolucao/gente/nina_passeio_reacao.png"
 
 init 11 python hide:
     SOMBRA_SOLAS.update({

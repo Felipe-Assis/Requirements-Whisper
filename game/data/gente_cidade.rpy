@@ -65,7 +65,7 @@ init 1 python:
     GENTE_CAMINHO_LIMITE = 5
 
     # Nina fora do concurso: a roupa de sair no cineclube, esta em todos os outros lugares.
-    NINA_DIA_A_DIA = "alternativo_"
+    NINA_DIA_A_DIA = "passeio_"
     # O retrato da caixa acompanha a roupa quando ela fala fora do quadro: (começo do nome do fundo, retrato).
     NINA_RETRATOS = (("gente_campo", "images/evolucao/gente/nina_goleira_portrait.png"), ("favor_cine", "images/evolucao/gente/nina_cinema_portrait.png"))
 

@@ -301,6 +301,28 @@ testsuite evo_gente:
         run Function(evo_gente_responder, ("Parar um minuto", "Chamar pro jogo deste sábado"), _update_screens=False) until screen "im_mapa"
         assert eval gente_convidados() == ("favor_malu", "favor_nina", "npc_roommate") and gente_elenco() == 8
 
+    # A roupa de passeio na volta ao ateliê e na cidade. A orla é só para a foto: lá não há encontro marcado com ela.
+    testcase nina_passeio:
+        parameter caso = [("atelie", "Hoje eu só vim olhar"), ("favor_cafe_esquina", ""), ("favor_orla", "")]
+        parameter maior = [False, True]
+        python:
+            persistent.texto_maior = maior
+            evo_gente_base(8 if caso[0] == "atelie" else 5, ["favor_nina", "joice"])
+            evo_gente_favor("concurso_joice", 4, ("preparar", "evento", "retorno") if caso[0] == "atelie" else ("preparar",))
+            evo_gente_favor("copa_aterro", 5, ("combinar", "conferir"))
+            gente_copa_mudar(pedido="joga")
+            im_mostrar_local({"poi": "favor_mercado_atelie" if caso[0] == "atelie" else caso[0]})
+        if eval caso[0] == "atelie":
+            run Call("evo_gente_chamar", "favor_historia_concurso_joice_cena", "continuidade")
+        else:
+            run Call("evo_gente_conversa", "favor_nina", caso[0])
+        advance until eval (evo_gente_fala() and renpy.showing("favor_nina") and caso[1] in evo_gente_fala())
+        pause 1.0
+        assert eval "passeio_neutral" in renpy.get_attributes("favor_nina") and nina_retrato().endswith("nina_passeio_portrait.png")
+        assert eval retrato_remoto_na_fala() is None
+        screenshot rw_insp.cap("evo_gente_nina_%s_%d" % (caso[0], maior))
+        run Function(evo_gente_responder, (), _update_screens=False) until eval (evo_gente_fala() in ("Fim da cena.", "Fim da conversa."))
+
     # Os primos: só com os dois apresentados e livres; a dupla só ocupa um lugar aberto.
     testcase primos_juntos:
         python:
