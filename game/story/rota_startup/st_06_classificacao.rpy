@@ -174,10 +174,12 @@ label st_06_classificacao:
             with dissolve
             st_mentora "(da mesa ao lado) Pode e deve! Voltar no stakeholder pra confirmar faz parte do trabalho."
             "{i}A resposta chega em poucos minutos.{/i}"
+            $ papo_responder("st_estudante", "st_s2_lista:eu", _("Oi, Bia! Ficou uma dúvida da entrevista: onde você procurou o botão de apagar?"))
             call mensagem_recebida_entrada("st_estudante") from _feedback_st_06_classificacao_162
             show st_estudante portrait at retrato_remoto
             with dissolve
             st_estudante "(mensagem) Foi na lista. Eu arrastei o gasto pro lado, segurei o dedo em cima, e nada. Não achei onde apagar."
+            $ papo_guardar("st_estudante", "st_s2_lista")
             hide st_estudante
             with dissolve
             "{i}Você reescreve a anotação:{/i}"

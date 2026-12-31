@@ -21,7 +21,7 @@ define RW_MOVIMENTO_SEGUE = {"say", "nvl", "notify", "skip_indicator",
     "epilogo_quarto", "epilogo_titulo", "epilogo_convite", "campus_mesa_quadros", "conteudos_localidades",
     "informacoes_demoday", "informacoes_mostra", "vn_emotes", "vn_sinal_releitura",
     # avisos de canto e botões
-    "hud_avisos", "lugar_titulo", "inventory_button", "pausa_conversa", "autosave_feedback", "chamada_recebida_aviso",
+    "hud_avisos", "lugar_titulo", "abertura_letreiro", "inventory_button", "pausa_conversa", "autosave_feedback", "chamada_recebida_aviso",
     "mensagem_recebida_aviso", "favor_aceito_aviso", "favor_concluido_aviso"}
 
 default persistent.rw_chegadas = set()

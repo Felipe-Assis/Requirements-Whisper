@@ -946,7 +946,8 @@ init python:
         ("laboratorio_", "predio_projeto"), ("demo_day_", "aceleradora"), ("mostra_", "aceleradora"),
         ("favor_praca_", "praca_campus"), ("favor_orla_", "orla"), ("praia_", "orla"),
         ("favor_aterro_", "aterro"), ("copa_aterro_", "aterro"), ("favor_mercado_", "mercado"), ("atelie_", "mercado"),
-        ("favor_cine_", "cineclube"), ("favor_galeria_", "galeria"), ("favor_academia_", "academia"), ("favor_pontes_", "pontes"))
+        ("favor_cine_", "cineclube"), ("favor_galeria_", "galeria"), ("favor_academia_", "academia"), ("favor_pontes_", "pontes"),
+        ("favor_ladeira_", "pontes"), ("ladeira_", "pontes"))
     MAPA_COMO = {"onibus": _("{n} minutos de ônibus"), "metro": _("{n} minutos de metrô"),
                  "calcada": _("{n} minutos a pé"), "campus": _("{n} minutos a pé"),
                  "elevador": _("{n} minutos de elevador"), "escada": _("{n} minutos pela escada")}
@@ -1388,7 +1389,7 @@ define IM_GANCHOS = {
         "linhas": ((_("GranaGo 1.0"), _("Em análise")),),
         "texto": _("Ainda ninguém pode baixar.")},
     ("saude", 5): {"fundo": "quarto_noite_mesa", "de": "doutora_2", "conversa": "doutora_2",
-        "texto": _("Descobri um jeito de fazer os resumos rapidinho. Segunda eu conto 🙂")},
+        "texto": _("Descobri um jeito de fazer os resumos do grupo bem mais rápido! Segunda eu conto 🙂")},
     ("saude", 7): {"fundo": "escritorio_interior_noite", "titulo": _("Teste de resistência do cadastro"),
         "linhas": ((_("Parou às"), _("03h00")), (_("Erro registrado"), _("nenhum"))),
         "texto": _("Ontem também parou às três.")},

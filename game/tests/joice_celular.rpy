@@ -94,6 +94,10 @@ testsuite joice_celular:
         # Todo contato tem uma resposta de quem joga.
         advance until screen "choice"
         assert eval disponivel_joice
+        # Na da bainha, quem joga responde a Joice antes de Jorge entrar.
+        if eval rw_jc["id"] == "co_s5":
+            click id ("choice_opcao_%d" % rw_jc["opcao"])
+            advance until screen "choice"
         click expression RW_JC[rw_jc["id"]][4][rw_jc["opcao"]]
         if eval RW_JC[rw_jc["id"]][5]:
             advance until eval renpy.get_say_image_tag() == RW_JC[rw_jc["id"]][5]
@@ -159,6 +163,9 @@ testsuite joice_celular:
         run Jump("rw_joice_celular")
         advance until screen "choice"
         click id "choice_opcao_1"
+        if eval rw_jc["id"] == "co_s5":
+            advance until screen "choice"
+            click id "choice_opcao_1"
         advance until "Depois do contato."
         assert eval not renpy.showing("joice") and not cam_ativo
         python hide:

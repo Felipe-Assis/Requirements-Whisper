@@ -13,6 +13,7 @@ No celular, abreviações e emojis são possibilidades editoriais, sem obrigaç�
 - **Dona Nair** nasceu em Feira de Santana, onde a irmã mora, e também puxa assunto.
 - **Joice** tem 29 anos (24/12/2026). Estuda moda e design no campus já adulta; nenhuma fala ou imagem deve sugerir menos.
 - **Jorge e Mateus**: origem fica para depois.
+- **Neusa, Celina e Dora** têm perto de 60 anos (30/12/2026). Nenhuma fala diz a idade delas.
 - Cinco mudanças de texto aprovadas: entrevistas de Tainá e Valéria, lembrança de Vinícius, conversa de Dona Nair no celular, Daiana e Lucas na revisão de código, Ítalo respondendo no tempo dele.
 
 ## Voz gravada
@@ -23,6 +24,17 @@ Este arquivo manda nos fatos: quem é a pessoa, de onde é, o que sabe e como fa
 - [Elenco gravado](vozes/README.md): a gravação de referência de cada pessoa, como foi criada e como gerar uma fala nova.
 
 A idade usada para desenhar uma voz não é a idade da história. Se um fato mudar aqui, confira a ficha e o elenco no mesmo dia.
+
+## Emojis no celular
+
+O emoji segue a pessoa. A lista vale para mensagem digitada; aviso de trabalho e chamado ficam sem.
+
+| Quanto usa | Quem e qual |
+|---|---|
+| Bastante | Joice 😅 e 💛 (só com intimidade); Bia 😅 😂; Davi 😅, com “kkk”; Guto 😅; Rafa 😂 😅 |
+| De vez em quando | Lorena 😄 👀; Tainá 🙂; Emily 🙂; Lucas 😅 💡; Kauã 😅, com “kkk”; Rayane 😄 😅; Ítalo 😅; Nathalia 🙂 |
+| Raro, um só | Daiana 🙂; Jorge 🙂; César 👀; Robert 👍; Rosângela 👍; Lia 👍; Tomás 👍; Danilo 🤝; Iara 📷; Bento 🐾; Joseph, sem preferido; Vinícius 🚀, só no grupo |
+| Nenhum | Otávio, Heitor, Mateus, Michelle, Sônia, Valéria, Ingrid, Edson, Joana, Neusa, Celina, Dora, Ademar |
 
 ## Onde as vozes se confundem
 
@@ -580,7 +592,7 @@ A idade usada para desenhar uma voz não é a idade da história. Se um fato mud
 
 ## Celina
 
-**No texto** — Projeta o filme de Rita e precisa acertar com Seu Ademar a versão anunciada.
+**No texto** — Perto de 60 anos. Projeta o filme de Rita e precisa acertar com Seu Ademar a versão anunciada.
 
 - “Combinado. Maré de Estrelas e as sessões alternativas ficam assim.” (main · game/scripts/mechanics/cinema_projecao.rpy:393)
 - “Sua tarefa terminou. Obrigada por ajudar a conferir e ficar até encerrarmos.” (main · game/story/favores/06_cineclube.rpy:89)
@@ -610,7 +622,7 @@ A idade usada para desenhar uma voz não é a idade da história. Se um fato mud
 
 ## Dora
 
-**No texto** — Organiza a mostra com Iara e cuida das peças molhadas.
+**No texto** — Perto de 60 anos. Organiza a mostra com Iara e cuida das peças molhadas.
 
 - “Veio ver a mostra? Ela ficou menor no caminho. A parte de fora não dá para usar hoje.” (main · game/story/favores/07_varal.rpy:16)
 - “Que bom que voltou. Vamos conferir o que ficou combinado.” (main · game/story/favores/07_varal.rpy:78)
@@ -760,7 +772,7 @@ A idade usada para desenhar uma voz não é a idade da história. Se um fato mud
 
 ## Neusa
 
-**No texto** — Atende chamados e precisa dos modelos de impressora. Jorge lembra dos testes com ela.
+**No texto** — Perto de 60 anos. Atende chamados e precisa dos modelos de impressora. Jorge lembra dos testes com ela.
 
 - “Não é para o treinamento de amanhã. É para eu não passar vergonha na frente do Paulo.” (main · game/story/intermissoes/corporativo/s07.rpy:82)
 - “Senha, VPN, notebook. E a impressora, que é metade da minha fila de sexta?” (main · game/story/intermissoes/corporativo/s07.rpy:86)

@@ -20,6 +20,12 @@ EQUIVALENCIAS = {
     "está": "tá", "estava": "tava", "estou": "tô", "para": "pra", "vpn": "vê pê ene",
     "grana go": "granago", "11h10": "onze e dez", "11h12": "onze e doze",
     "pra os": "pros", "pra o": "pro", "pra as": "pras",
+    # Nomes que o Whisper escreve de outro jeito.
+    "joyce": "joice", "matheus": "mateus", "thainá": "tainá", "cauã": "kauã", "dayana": "daiana",
+    "raiane": "rayane", "rayanne": "rayane", "byebyefumo": "bye bye fumo", "baibai fumo": "bye bye fumo",
+    # Siglas: o pedido leva as letras por extenso.
+    "cpf": "cê pê éfe", "cto": "cê tê ó", "ceo": "cê í ó", "api": "á pê í", "sgc": "ésse gê cê",
+    "mvp": "eme vê pê", "ti": "tê í", "ia": "í á", "qa": "quiú ei", "pr": "pê érre", "pdf": "pê dê éfe", "12º": "décimo segundo",
 }
 UNIDADES = ("zero um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze "
             "dezesseis dezessete dezoito dezenove").split()
@@ -27,8 +33,13 @@ DEZENAS = "vinte trinta quarenta cinquenta sessenta setenta oitenta noventa".spl
 
 
 def por_extenso(numero):
-    """O Whisper devolve algarismo; a fala tem a palavra. Até 999 basta para o elenco."""
+    """O Whisper devolve algarismo; a fala tem a palavra. Até 9999, para caberem os anos."""
     n = int(numero)
+    if n >= 1000:
+        resto = n % 1000
+        # "mil novecentos e noventa e nove", mas "dois mil e oito" e "dois mil e duzentos".
+        liga = " e " if resto < 100 or resto % 100 == 0 else " "
+        return ("mil" if n < 2000 else f"{UNIDADES[n // 1000]} mil") + (liga + por_extenso(resto) if resto else "")
     if n < 20:
         return UNIDADES[n]
     if n < 100:
@@ -42,7 +53,8 @@ def palavras(frase):
     for original, equivalente in EQUIVALENCIAS.items():
         frase = re.sub(r"(?<!\w)" + re.escape(original) + r"(?!\w)", equivalente, frase)
     frase = re.sub(r"r\$ ?(\d+)", r"\1 reais", frase).replace("%", " por cento")
-    frase = re.sub(r"\b\d{1,3}\b", lambda m: por_extenso(m[0]), frase)
+    frase = re.sub(r"\b(\d{1,2})(?:h|:)(\d{2})\b", r"\1 e \2", frase)
+    frase = re.sub(r"\b\d{1,4}\b", lambda m: por_extenso(m[0]), re.sub(r"\b(\d)\.(\d{3})\b", r"\1\2", frase))
     # O riso e o suspiro das tags não estão na tela; saem dos dois lados da comparação. "Há" fica.
     frase = re.sub(r"\b(?:a?(?:ha)+h*|ah+)\b", " ", frase)
     sem_acentos = "".join(c for c in unicodedata.normalize("NFD", frase)

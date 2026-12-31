@@ -259,6 +259,7 @@ testsuite dispositivos_feedback:
         click id "portal_confirm_voltar"
         assert eval "confirmacao" not in rw_falsa.chamadas
         click id "portal_candidatar"
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until "Teste concluído."
         assert eval rw_falsa.chamadas.count("confirmacao") == 1
@@ -349,6 +350,7 @@ testsuite dispositivos_sem_duplicacao:
         click id "portal_detalhes_startup"
         click id "portal_candidatar"
         assert eval rw_log_audio("confirmacao", "ui_confirm", "fb_confirmacao") == 0
+        click id "portal_motivo_usar"
         click id "portal_confirmar"
         advance until "Teste concluído."
         assert eval rw_log_audio("confirmacao", "ui_confirm", "fb_confirmacao") == 1
