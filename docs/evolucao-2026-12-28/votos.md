@@ -679,3 +679,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Isso, pode colocar a mini saia com a camiseta no lugar do shorts e regata. e pode deixar a calça azul com estampa tambem. Fica bom assim, pode seguir. voce decide quando ela usa cada roupa
 
 **Confirmado:** as quatro roupas acima. Quando cada uma aparece fica com a coordenação.
+
+## 31/12, ~9h20: vozes em português
+
+> Vozes esta parado? Sons novos tambem? Mas isso para portugues ou ingles? Para portugues eu ja nao havia aprovado e ja tinhamos algumas amostras? E inicialmente iamos colocar as falas em algumas cenas importantes e/ou de introdução de alguns personagens ou cenários?
+
+**Situação:** ele tem razão. A gravação em português está aprovada desde 29/12 ("Sim, pode gravar o jogo assim"). Ela parou em 30/12 porque a tarefa foi interrompida; ele nunca escreveu um pedido para parar. Respondido, com a pergunta se pode religar.
