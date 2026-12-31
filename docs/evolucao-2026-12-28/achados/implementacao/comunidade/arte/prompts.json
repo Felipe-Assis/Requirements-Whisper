@@ -208,5 +208,36 @@
       "game/images/planos_g2/ladeira_balcao_fundo.webp"
     ],
     "espacial": false
+  },
+  {
+    "id": "costas",
+    "prompt": "Use case: identity-preserve. Fa?a um novo sprite da MESMA Yasmin, 10 anos, brasileira, figura infantil de refer?ncia, vista INTEIRAMENTE DE COSTAS. Ela est? de p? em seguran?a sobre o piso da laje e aponta uma coisa no horizonte com o indicador da M?O DIREITA, bra?o direito ESTICADO na diagonal para cima ? DIREITA da imagem. A cabe?a levemente voltada na mesma dire??o, olhando para longe, vemos s? a nuca, orelha e um vest?gio da bochecha. Bra?o esquerdo descansando junto ao corpo. Duas pernas e dois p?s plantados no ch?o vistos de tr?s, afastados como na primeira pose. Nenhum outro personagem ou objeto. Mantenha RIGOROSAMENTE os dois coques volumosos crespos com el?sticos laranja, cor de pele e o mesmo desenho e propor??o de crian?a das refer?ncias, tra?o escuro suave, cel shading e textura de l?pis. Camiseta folgada amarela lisa NAS COSTAS, gola e punhos verde petr?leo. Mesma bermuda cargo verde petr?leo com abas dos bolsos nas laterais, at? o joelho, duas marquinhas sutis de giz branco no bolso direito, par de meias curtas creme e t?nis cor de laranja com solado creme ligeiramente gasto vistos do calcanhar. Um friso fino de luz dourada nas bordas dos coques e ombros. Corpo INTEIRO sem cortes dos coques aos p?s e incluindo a m?o que aponta. DESENHE SOMENTE A MENINA, SEM LAJE, SEM MURETA, sem ch?o nem sombra de contato, sem texto. PNG RGBA vertical 1024?1536 com FUNDO TRANSPARENTE.",
+    "refs": [
+      "game/images/characters/yasmin/neutral.png",
+      "game/images/characters/yasmin/apontando.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "yasmin_parada",
+    "prompt": "Preserve exatamente esta menina Yasmin de 10 anos no mesmo enquadramento de costas, tamanho, pose, cor, desenho, dois coques, roupa, pernas e p?s. Altere SOMENTE o bra?o direito que aponta. Ele agora descansa ao lado do corpo, relaxado, a m?o direita junto ? lateral do short como a outra m?o. N?o mova o resto da menina nem um pixel. Mesma nuca e cabe?a. Figura ?nica infantil INTEIRA. Fundo totalmente transparente 1024?1536 PNG RGBA. Sem objeto, sem ch?o, sem sombra de contato.",
+    "refs": [],
+    "espacial": false,
+    "depends": "costas"
+  },
+  {
+    "id": "samuel_costas",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de crian?a negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRAN?AS nag? alinhadas rente ao couro cabeludo desde a testa at? a nuca com as pontas curtas atr?s. Guarde a idade, o tamanho da cabe?a e as propor??es infantis. Exatamente a mesma roupa, camiseta verde s?lvia folgada com listra larga verde petr?leo horizontal e gola e punhos creme, bermuda bege cargo larga at? os joelhos com cord?o branco, meias creme com faixa verde e os mesmos t?nis de lona VERMELHOS com cadar?os e biqueira e sola creme. Contorno escuro com textura de l?pis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no ch?o, sem cen?rio. Um s? personagem INTEIRO centralizado com respiro do cabelo ao solado, dois bra?os, m?os de crian?a com cinco dedos naturais, dois p?s, sem cortar nenhuma parte. PNG RGBA 1024?1536 vertical com fundo TOTALMENTE transparente. De p? junto ? mureta, de COSTAS PARA A C?MERA, corpo inteiro em vista posterior, bra?o direito totalmente estendido apontando com o indicador ligeiramente para cima e ? DIREITA de quem v?. Vemos s? a nuca e a parte de tr?s das mesmas tran?as rente ao couro cabeludo chegando at? as pontas curtas na nuca. P?s paralelos afastados de quem est? parado, calcanhares vis?veis, outro bra?o ao lado do corpo. Sem mureta no desenho, sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_parado",
+    "prompt": "Editar apenas o bra?o direito deste menino negro de tran?as de 10 anos visto inteiramente de costas. Trocar o bra?o que aponta por um bra?o descansando naturalmente ao lado do corpo junto ao bolso na lateral da bermuda, mantendo o resto pixel por pixel. Mesma nuca, tran?as, camiseta verde s?lvia listrada, bermuda bege, t?nis vermelhos e meias, pose, roupa, bra?os infantis, identidade e propor??es do desenho de refer?ncia. Fundo inteiramente transparente PNG RGBA 1024?1536. Corpo inteiro sem cortes nem sombra no ch?o.",
+    "refs": [],
+    "espacial": false,
+    "depends": "samuel_costas"
   }
 ]

@@ -34,3 +34,7 @@ O [estudo C](../estudos/samuel-c.png) fornece a pose com a tampinha. Os p?s das 
 ## Sol baixo
 
 O sufixo de `ladeira_luz()` vale para todos os cortes da mesma visita. Use `ladeira_luz(passeio=True)` nos passeios. A ilumina??o dourada acompanha `sol_baixo()`, das 17h30 at? antes das 19h. Para obter `staging/vazio.png` na gera??o, monte os cinco planos fixos da tarde sem moradores. A luz no largo passa por cima das casas e as sombras se alongam em dire??o ? c?mera.
+
+## A dupla na mureta
+
+Os dois usam `costas.png` ou `costas_apontando.png`. Aline fica fora do quadro para n?o encobrir a Torre ou a curva. Os p?s mant?m a mesma base das poses de frente. A camiseta de Samuel ? verde s?lvia e a bermuda de Yasmin ? verde petr?leo.
