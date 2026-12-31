@@ -284,3 +284,8 @@ init python:
     def foto_enviar(indice, pessoa):
         enviadas = fotos_minhas.fotos[indice].get("enviada_a", ())
         fotos_minhas.alterar(indice, enviada_a=enviadas + (pessoa,))
+        foto = fotos_minhas.fotos[indice]
+        entrega = "foto_enviada:%d" % sum(m["id"].startswith("foto_enviada:") for m in conversa_mensagens(pessoa))
+        conversa_entregar(pessoa, entrega, "user", foto["legenda"] or foto_descricao(foto), foto=foto)
+        if pessoa in FOTO_CHEGOU:
+            conversa_entregar(pessoa, entrega + ":chegou", pessoa, __(FOTO_CHEGOU[pessoa]), lida=True)
