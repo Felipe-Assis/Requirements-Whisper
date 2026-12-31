@@ -84,7 +84,7 @@ init python:
                  "corpo": "%s\n%s\n\n%s\n%s" % (__("O que você viu"), visto, __("No seu projeto"), projeto)}]
 
 style vaga_texto is text:
-    font gui.interface_text_font
+    font gui.aparelho_text_font
     color "#1c2733"
     line_spacing 4
 

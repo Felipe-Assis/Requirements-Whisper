@@ -53,9 +53,9 @@ style nb_vscrollbar is vscrollbar:
 # selected_hover é explícito para o foco continuar visível num item marcado.
 style nb_botao is button:
     background Solid("#2a333d")
-    hover_background Solid(gui.accent_color)
-    selected_background Solid("#285a85")
-    selected_hover_background Solid(gui.accent_color)
+    hover_background pal_caixa(gui.accent_color, "#101820", 4)
+    selected_background pal_caixa("#285a85", barra="#ffffff")
+    selected_hover_background pal_caixa(gui.accent_color, "#101820", 4, barra="#101820")
     insensitive_background Solid("#171f27")
     padding (28, 16)
 
@@ -63,7 +63,7 @@ style nb_botao_text is text:
     color "#ffffff"
     hover_color "#101820"
     selected_hover_color "#101820"
-    insensitive_color "#7d8894"
+    insensitive_color "#a4adb7"
     size 28
 
 # A folha diferencia uma referência de trabalho dos cartões de navegação.
@@ -160,7 +160,7 @@ define NOTEBOOK_ABAS = (
 )
 
 # A letra do notebook inteiro. O celular, as bancadas e o jogo leem outras variáveis.
-define gui.notebook_font = gui.interface_text_font
+define gui.notebook_font = gui.aparelho_text_font
 
 style caderno_botao is nb_botao:
     background Solid("#eef3f3")
