@@ -71,3 +71,7 @@ translate english strings:
     # game/scripts/mechanics/portal_vagas.rpy:420
     old "Enviar"
     new "Submit"
+
+    # game/scripts/mechanics/portal_vagas.rpy:198
+    old "Portal de estágios"
+    new "Internship portal"
