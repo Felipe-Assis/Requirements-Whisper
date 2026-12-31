@@ -264,7 +264,7 @@ label momento_louca_de_hoje:
             $ papel_louca = "rafa"
             $ rw_audio_sfx("pen_mark")
             npc_roommate "Pô, o meu nome, e à caneta! Nem dá pra recorrer."
-        "Escrever a sua inicial":
+        "[louca_opcao_inicial()]":
             $ papel_louca = "inicial"
             $ rw_audio_sfx("pen_mark")
             npc_roommate "Assumiu por escrito! Agora não tem senha que te salve."

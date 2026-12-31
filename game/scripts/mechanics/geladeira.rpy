@@ -55,7 +55,7 @@ init python:
 screen papel_escala(nome=""):
     fixed:
         xysize (500, 580)
-        alt (__("Papel na geladeira: Escala da louça, com um QR code. Aponte o celular.") + (" " + __("Por cima, à caneta: {nome}").format(nome=nome) if nome else ""))
+        alt (__("Papel na geladeira: Escala da louça. À caneta, por cima do QR code: {nome}").format(nome=nome) if nome else __("Papel na geladeira: Escala da louça, com um QR code. Aponte o celular."))
         add "images/abertura/escala.webp"
         text _("Escala da louça") style "papel_texto" size 36 bold True xalign 0.5 ypos 66
         text _("Aponte o celular") style "papel_texto" size 30 xalign 0.5 ypos 446
