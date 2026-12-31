@@ -754,6 +754,12 @@ init 999 python in autopiloto:
     def _tela(nome):
         ap.telas[nome] = ap.telas.get(nome, 0) + 1
 
+    def _teste_animado():
+        """Decide como nos menus: primeira, última ou sorteada. "Ainda não sei" não encerra a tela."""
+        codigo = _ordenar([o[0] for o in store.ta_caso()["decisao"][1] if o[0] is not None])
+        store.ta_decidir(codigo)
+        return codigo
+
     def _tick():
         if not ap.ativo or ap.fim or ap.pausado:
             return
@@ -850,6 +856,9 @@ init 999 python in autopiloto:
             _tela("sa_evo_notebook")
         elif renpy.get_screen("st_gastos_tela"):
             _tela("st_gastos_tela")
+        elif renpy.get_screen("teste_animado_tela"):
+            _tela("teste_animado_tela")
+            valor = _teste_animado()
         elif renpy.get_screen("st_interface_tela"):
             _tela("st_interface_tela")
         elif renpy.get_screen("st_produto_previa"):

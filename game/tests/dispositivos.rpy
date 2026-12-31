@@ -254,18 +254,6 @@ testsuite dispositivos_feedback:
         assert eval chosen_job == "saude"
 
 # Emote no celular: só para a resposta roteirizada curada que é a última mensagem.
-init python:
-    def rw_emote_stub_ligar():
-        # Sem a API do Opus nesta branch, simula o ícone estático; com ela, usa a real.
-        if "vn_emote_icone" not in store.__dict__:
-            # Como a API real: desligado nas preferências, devolve Null.
-            store.vn_emote_icone = lambda tipo, tamanho=48: (Text("!", size=tamanho) if persistent.vn_emotes else Null())
-            store._rw_emote_stub = True
-
-    def rw_emote_stub_desligar():
-        if store.__dict__.pop("_rw_emote_stub", False):
-            del store.vn_emote_icone
-
 label rw_chat_emote_teste(cid):
     $ amigo_selecionado = cid
     call chat_amigo
@@ -282,15 +270,11 @@ testsuite dispositivos_emote:
         pause until screen "main_menu"
         run Start()
         pause until screen "say"
-        $ rw_emote_stub_ligar()
         $ chosen_job = "startup"
         $ contato_st_mentora = True
         $ disponivel_st_mentora = True
         $ contato_st_techlead = True
         $ disponivel_st_techlead = True
-
-    after testcase:
-        $ rw_emote_stub_desligar()
 
     testcase emote_so_na_resposta_curada_e_some_na_seguinte:
         run Call("rw_chat_emote_teste", "st_mentora")
@@ -313,10 +297,19 @@ testsuite dispositivos_emote:
         pause 0.3
         assert eval renpy.get_widget("chat_with_backend", "chat_emote") is None
 
-    testcase provedor_respeita_remoto_e_historico_vazio:
-        assert eval chat_emote_roteiro("st_mentora", []) is None
-        assert eval chat_emote_roteiro("st_mentora", [("user", "oi")]) is None
-        assert eval chat_emote_roteiro("st_mentora", [("assistant", "texto que não está no roteiro")]) is None
+    testcase sinal_so_na_ultima_mensagem_marcada:
+        assert eval chat_sinal("st_mentora") is None
+        $ conversa_entregar("st_mentora", "roteiro:apresentacao::assistant", "st_mentora", "Oi!")
+        assert eval chat_sinal("st_mentora") is not None
+        $ conversa_entregar("st_mentora", "m1", "user", "oi")
+        assert eval chat_sinal("st_mentora") is None
+        $ conversa_entregar("st_mentora", "m2", "st_mentora", "mensagem sem marca")
+        assert eval chat_sinal("st_mentora") is None
+        $ CHAT_SINAIS[("st_mentora", "m2")] = "nome_que_nao_existe"
+        assert eval chat_sinal("st_mentora") is None
+        $ CHAT_SINAIS[("st_mentora", "m2")] = "pensamento"
+        assert eval chat_sinal("st_mentora") is not None
+        $ del CHAT_SINAIS[("st_mentora", "m2")]
 
 # Sem duplicação, com ou sem a API do Opus: cada evento real gera um único som
 # (cue de interface ou feedback), contado pelo registro de áudio.
@@ -469,13 +462,12 @@ testsuite dispositivos_mute_emotes:
         run Call("rw_chat_emote_teste", "st_mentora")
         advance until screen "chat_with_backend"
         click id "chat_assunto_apresentacao"
-        pause until eval renpy.get_widget("chat_with_backend", "chat_emote") is not None
-        # O provedor entrega o ícone da API, que respeita a preferência e devolve Null.
-        assert eval isinstance(renpy.get_widget("chat_with_backend", "chat_emote"), renpy.display.layout.Null)
+        pause until eval not chat_roteiro_pendente(chat_contato_ativo)
+        pause 0.3
+        assert eval renpy.get_widget("chat_with_backend", "chat_emote") is None
         run SetField(persistent, "vn_emotes", True)
         pause 0.3
         assert eval renpy.get_widget("chat_with_backend", "chat_emote") is not None
-        assert eval not isinstance(renpy.get_widget("chat_with_backend", "chat_emote"), renpy.display.layout.Null)
 
     testcase mixer_mudo_nao_muda_o_estado_nem_repete_ao_voltar:
         $ _preferences.mute["sfx"] = True

@@ -444,6 +444,8 @@ testsuite pagina_joice:
         run rw_pj_acao("atelie_tela", "atelie_aba_digital")
         run rw_pj_acao("atelie_tela", "atelie_aba_edicao")
         run rw_pj_acao("atelie_tela", "atelie_filtro_duotone")
+        run rw_pj_acao("atelie_tela", "atelie_corte_quadrado")
+        assert eval atelie_versoes["bruxa_lua"]["editar"]["corte"] == "quadrado"
         pause 0.3
         screenshot rw_insp.cap("atelie_edicao", maior)
         run rw_pj_acao("atelie_tela", "atelie_aba_tinta")

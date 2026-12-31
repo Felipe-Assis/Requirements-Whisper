@@ -159,14 +159,15 @@ init python:
     _destaque_cores = {}
 
     def destaque_cor(cor, fundo):
-        # A cor do Character; se faltar contraste sobre o fundo, sobe só a
-        # claridade, no mesmo matiz.
+        # A cor do Character; se faltar contraste sobre o fundo, muda só a
+        # claridade, no mesmo matiz: sobe no fundo escuro, desce no claro.
         chave = (cor, fundo)
         if chave not in _destaque_cores:
             h, l, s = _destaque_colorsys.rgb_to_hls(*Color(cor).rgb)
             nova = cor
-            while destaque_contraste(nova, fundo) < DESTAQUE_CONTRASTE and l < 1.0:
-                l = min(1.0, l + 0.01)
+            passo = -0.01 if destaque_contraste("#000000", fundo) > destaque_contraste("#ffffff", fundo) else 0.01
+            while destaque_contraste(nova, fundo) < DESTAQUE_CONTRASTE and 0.0 < l < 1.0:
+                l = min(1.0, max(0.0, l + passo))
                 nova = Color(rgb=_destaque_colorsys.hls_to_rgb(h, l, s)).hexcode
             _destaque_cores[chave] = nova
         return _destaque_cores[chave]

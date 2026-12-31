@@ -526,3 +526,53 @@ Confirma a E01, depois de saber que o pacote do navegador tem 559 MB e 2.639 arq
 > 3) Acho que na introdução falta alguma motivação maior para o jogador procurar o estágio. Precisa situar melhor a situação dele, curso, fazendo faculdade, talvez precise de dinheiro, etc. algum monólogo ou pensamento sobre o tema. de forma bem natural. talvez ponderar com receio de entrar no mercado de trabalho, ou vontade de aplicar o conhecimento, ou curiosidade, ou apenas para conhecer novas pessoas, ou ter algum impacto positivo na comunidade. Pq atualmente as coisas começam meio do nada. -> Aqui voce deve usa brainstorming, multiplos agentes e o maximo da sua criatividade para ter uma ideia cativante e que ao mesmo tempo explique a situacao. Pq o jogo começa sem nem ao menos explicar onde se passa a historia, a cidade, país, etc.
 
 Pedido novo. A coordenação propõe numa página antes de mudar a história.
+
+## Voto sobre a abertura, o mar e as fotos, 30/12/2026
+
+> Eu vi as sugestoes em abertura-e-mar.html, eu gostei de tudo mas nao sei se escrever o nome na areia do colega de republica (rafa) uma boa ideia. talvez reservasse essa interacao com a Joice em um momento posterior (opcional).
+>
+> Embora voce possa mostrar o efeito da praia apagando o q esta escrito na areaia em alguma transicao mas com outro contexto.
+>
+> O Rafa ainda pode perguntar sobre o estagio, mas a cena com o Rafa nao precisa ser na praia e escrevendo na areia.
+>
+> É apenas uma reorganizacao das ideias
+
+**Como a coordenação leu.** "Gostei de tudo" vale para o que a página recomendava: o papel na geladeira, os fatos novos da pessoa, os seis motivos, a água como está e as duas mudanças nas fotos. Muda o lugar de três coisas:
+
+- **Rafa:** a conversa vai para a cozinha, sem praia e sem areia. Não precisa mais de pose nova.
+- **Areia com nome:** fica com a Joice, mais tarde, opcional.
+- **Onda que apaga o escrito:** vira a passagem de janeiro para fevereiro, nas três rotas. Este contexto foi escolha da coordenação.
+
+## Um lugar mais humilde e trabalho comunitário, 30/12/2026
+
+> Uma outra coisa que eu senti falta do jogo, faltou representatidade de algum local mais humilde no jogo. Alguma comunidade ou coisa do tipo. Poderia existir uma sidequest em um trabalho comunitário onde você dá aula de computação ou programação para crianças? Ou desenvolve algum app para ajudar alguém da comunidade. Não precisa ser uma parte grande. Vou deixar voce fazer brainstorming em paralelo com o AStra 6.3 e Fable 5.2 antes de implementar com o Opus 5.6 e Astra 6.3 /product-management:brainstorm em paralelo. use as demais skills q julgar necessárias
+
+**Como a coordenação leu.** Missão opcional e pequena. Fable e Astra pensam separados, a coordenação junta, e só depois Opus e Astra implementam.
+
+## Rua da Ladeira, 30/12/2026, noite (`rua-da-ladeira.html`)
+
+> Sobre rua-da-ladeira.html, eu gostei, poderia evoluir e ter a mesma composicao de diferentes planos na cena, podemos seguir com a yasmin de coques. poderia ter um menino tambem para compor uma dupla embora a yasmin seja a principal. E vai ter alguma cena em que eles usam algum ponto alto da lateira para admitirar a vista da cidade (deve ser consistente com o q existe no jogo). Algum outro NPC visitaria essa localidade em algum momento? Expanda sem deixar parecer forçado, use multiplos agentes
+
+**Como a coordenação leu.**
+
+- **Yasmin de coques** (A): votada.
+- **Largo:** ele gostou e não escolheu entre os dois. Segue "Na porta de casa" (B2), a preferência que a página já dizia. O outro desenho fica guardado como ideia de ângulo.
+- **Diferentes planos:** a cena ganha camadas com profundidade, como as outras do jogo, e mais de um enquadramento, aberto e próximo.
+- **Um menino** na dupla, com a Yasmin à frente.
+- **Vista do alto:** uma cena num ponto alto da ladeira, coerente com a cidade que o jogo já mostra. Isto troca a regra "ninguém comenta a vista" de `final.md`: pode comentar, como quem mora ali.
+- **Visitas:** outras pessoas do elenco passam pelo lugar com motivo próprio.
+- Fable 5.2 e Astra 6.3 criam separados, criticam um ao outro, e a coordenação fecha antes de implementar.
+
+## Crianças da ladeira e os jogos do celular (30/12/2026)
+
+> Para estender, alguma das crianças pode fazer comentários ou desafios sobre os jogos de celular também (ou ambas, você decide). fica como ideia
+
+**Situação:** ideia, sem compromisso de entrar. A coordenação decide se cabe.
+
+**Primeira leitura da coordenação.**
+
+- As duas crianças, cada uma do seu jeito: Samuel desafia, Yasmin discute a regra.
+- Partir dos três jogos que existem ("Cabe Mais Um", "Frescobol" e "Xô, Pombo!") e do que a pessoa jogou de verdade. Quem nunca abriu um jogo ouve outra fala, sem cobrança.
+- O Pingo já tem 10 pontos no "Xô, Pombo!", de uma rodada aberta com a pata. É o gancho mais natural.
+- O placar das crianças pode ficar a giz na parede da birosca. Elas não viram contato do celular nem entram na tabela do aplicativo.
+- Opcional, curto, sem prêmio e sem travar a missão.
