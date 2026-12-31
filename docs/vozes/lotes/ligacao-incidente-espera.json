@@ -1,9 +1,9 @@
 [
- {"id": "co_16b_regra_59ddd975", "quem": "co_supervisora", "trechos": [["neutral", "E, se ninguém atender lá, não troca: vai pro plantão."]], "telefone": false},
- {"id": "co_16b_regra_9b63e5e0", "quem": "co_dev", "trechos": [["neutral", "Aí quem escolhe o telefone é quem tá ligando. Se for golpe, a pessoa atende e diz que é ela mesma."]], "telefone": false},
- {"id": "co_caso_senha_pergunta_96c58077", "quem": "co_supervisora", "trechos": [["neutral", "A regra é ligar pro número do cadastro, e aí acontece isso."], ["contemplation", "O que o atendente faz?"]], "telefone": false},
- {"id": "co_caso_senha_pergunta_c67457c9", "quem": "co_supervisora", "trechos": [["neutral", "De manhã já levaram a agenda. Foi assim hoje."]], "telefone": false},
- {"id": "co_caso_senha_pergunta_1d933bfd", "quem": "co_supervisora", "trechos": [["neutral", "A matrícula tá no crachá. Quem acha um crachá no ônibus também sabe."]], "telefone": false},
- {"id": "co_caso_senha_pergunta_344a5d57", "quem": "co_supervisora", "trechos": [["neutral", "Isso. Sem confirmar, a senha não muda, e o plantão assume. Ninguém precisa decidir sozinho às três da manhã."]], "telefone": false},
- {"id": "co_caso_senha_outra_vez_486b2263", "quem": "co_supervisora", "trechos": [["contemplation", "O que é que prova que é a pessoa?"], ["neutral", "A pressa dela não prova."]], "telefone": false}
+ {"id": "co_16b_regra_59ddd975", "quem": "co_supervisora", "trechos": [["determination", "E se ninguém atender lá, não troca! Vai pro plantão."]], "telefone": false},
+ {"id": "co_16b_regra_9b63e5e0", "quem": "co_dev", "trechos": [["confusion", "Aí quem escolhe o telefone é quem tá ligando!"], ["fear", "Se for golpe a pessoa atende e diz que é ela mesma."]], "telefone": false},
+ {"id": "co_caso_senha_pergunta_96c58077", "quem": "co_supervisora", "trechos": [["contemplation", "A regra é ligar pro número do cadastro e aí acontece isso."], ["determination", "O que o atendente faz?"]], "telefone": false},
+ {"id": "co_caso_senha_pergunta_c67457c9", "quem": "co_supervisora", "trechos": [["shame", "De manhã já levaram a agenda!"], ["sadness", "Foi assim hoje."]], "telefone": false},
+ {"id": "co_caso_senha_pergunta_1d933bfd", "quem": "co_supervisora", "trechos": [["confusion", "A matrícula tá no crachá!"], ["contemplation", "Quem acha um crachá no ônibus também sabe."]], "telefone": false},
+ {"id": "co_caso_senha_pergunta_344a5d57", "quem": "co_supervisora", "trechos": [["relief", "Isso! Sem confirmar, a senha não muda e o plantão assume."], ["affection", "Ninguém precisa decidir sozinho às três da manhã."]], "telefone": false},
+ {"id": "co_caso_senha_outra_vez_486b2263", "quem": "co_supervisora", "trechos": [["contemplation", "O que é que prova que é a pessoa?"], ["amusement", "A pressa dela não prova!"]], "telefone": false}
 ]
