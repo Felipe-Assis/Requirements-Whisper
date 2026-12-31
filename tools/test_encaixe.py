@@ -52,7 +52,7 @@ LUGARES = {
     "co_solicitante campo": ("rota_corporativo/co_16b_incidente.rpy",),
     "co_solicitante campo_serio": ("rota_corporativo/co_16b_incidente.rpy",),
     "co_solicitante mesa_*": ("rota_corporativo/co_05_entrevista.rpy",),
-    "co_supervisora mesa_*": ("rota_corporativo/co_05_entrevista.rpy",),
+    "co_supervisora mesa_*": ("intermissoes/corporativo/s02.rpy", "rota_corporativo/co_05_entrevista.rpy"),
     "copa_renato a_sentado": ("favores/16_campeonato.rpy",),
     "copa_tomas b_sentado": ("favores/16_campeonato.rpy",),
     "developer_ai cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
@@ -81,7 +81,8 @@ LUGARES = {
     "developer_test mesa": (
         "act1_descoberta/scene_3_reuniao_inicial.rpy", "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy"),
     "doutora_1 mesa": (
-        "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy"),
+        "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy",
+        "intermissoes/saude/s04.rpy"),
     "doutora_2 mesa": (
         "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy"),
     "favor_guto banco": ("passeio guto_praca",),
