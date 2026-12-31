@@ -309,4 +309,4 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 ## Yasmin, Samuel e falas da Saúde (31/12)
 
 - Yasmin e Samuel: vozes e falas reprovadas pelo dono. Nada deles é gravado nem traduzido de novo até a proposta de `evo/criancas` ser aprovada. Depois, atualizar `docs/personagens.md`, `23_robo.rpy`, `robo_tiras.rpy`, `ladeira.rpy`, a tradução e o lote `presenca-robo-espera`.
-- Emily na Saúde e Ingrid no Corporativo: nenhuma fala muda de pessoa antes de o dono ver a proposta. A meta de 24% não vale mais.
+- Divisão das falas: aprovada em 31/12 (`debate-falas-saude.md`). 3B aplica na Saúde, 3C traz `evo/3c-falas`. Ao juntar, conferir por `presenca.py` e que nenhuma cena perdeu fala nem informação.

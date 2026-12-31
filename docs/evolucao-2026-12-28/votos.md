@@ -725,3 +725,11 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > E na analise da saude, considere tambem os favores (em uma nova coluna da analise) para medir o quanto os demais personagens tem presença
 
 **Conta feita em 31/12.** Nenhum colega de trabalho, em nenhuma rota, fala nos favores. A tabela da proposta separa história principal, favores e outras cenas opcionais.
+
+> Acho q uma criança teria mais interjeições, risadas, frases levels, "huuuum", "aahn", "aah", etc, não? / Voce esqueceu de colocar as porcentagens tambem ao lado das falas dos personagens
+
+**Como a coordenação leu.** Vale para as falas e para as vozes da Yasmin e do Samuel: som, risada e bobagem de criança onde algo acontece. Toda tabela de falas leva a porcentagem ao lado do número.
+
+> Sobre /quem-fala-na-saude.html: Me parece que essa distribuição ficou boa. Por mim pode seguir, lembrando das diretrizes, se apoiando nas descricoes dos personagens, no historico, em falas humanas, revisando como se fossem personas, humanizer, non-AI like speech. Lembrando q algumas falas podem ser eventualmente voiced então faz sentido elas já estarem bem naturais por agora. Mas só para deixar claro, você não cortou a qtd de falas totais né? Apenas reorganizou com outros personagens. Não quero tornar o jogo forçadamente mais curto para antingir esse percentual de distribuição
+
+**Aprovada em 31/12.** Vale a versão recomendada de [quem fala na Saúde](quem-fala-na-saude.html), com as mensagens do Heitor no favor da Joice e a troca do Corporativo. **Nenhuma cena encurta para bater porcentagem:** cada frente mostra falas e palavras por cena, antes e depois. Toda fala passa por ficha, histórico, leitura em voz alta por persona e guia de texto humano antes de juntar.
