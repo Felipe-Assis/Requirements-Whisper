@@ -260,3 +260,9 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **Todas as frentes abertas** juntam a main em `8bbf15a0` antes da próxima entrega.
 - [x] **Ladeira, jogos do celular:** cabe como uma troca só, no passeio (`comunidade/final-2.md`, seção 5).
 - [x] **Ladeira:** voto dado em 30/12, 23h17: Samuel de tranças (C), vista B, visitas e piada do Pingo. Falta desenhar a dupla de costas, as expressões do Samuel e a versão de dia da laje.
+
+## Notebook e mensagens, 31/12 à 1h
+
+- **2B, terceiro lote (`6a8685d4` em diante):** conversa na largura do notebook, Agenda dentro da moldura, cartões de Favores fechados como no esboço, `agenda_semana_visivel()` e `favor_etapa_situacao()` corrigidas. A 2B recebeu `chat_screen.rpy`, `favores_mundo.rpy` e `agenda_semanal.rpy`. Depois, o Astra relê tudo desde `615a25dc`.
+- **2C, Startup:** faltam a vaga do apoio na semana 7, a resposta adiada, o remetente de Joguinhos e a semana em `temas_restantes`.
+- **3G:** a frase da sandália vale nos dois passeios (`a5e9c6d6`). Falta traduzir.
