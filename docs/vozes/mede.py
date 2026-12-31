@@ -25,7 +25,7 @@ EQUIVALENCIAS = {
     "raiane": "rayane", "rayanne": "rayane", "byebyefumo": "bye bye fumo", "baibai fumo": "bye bye fumo",
     # Siglas: o pedido leva as letras por extenso.
     "cpf": "cê pê éfe", "cto": "cê tê ó", "ceo": "cê í ó", "api": "á pê í", "sgc": "ésse gê cê",
-    "mvp": "eme vê pê", "ti": "tê í", "ia": "í á", "qa": "quiú ei", "12º": "décimo segundo",
+    "mvp": "eme vê pê", "ti": "tê í", "ia": "í á", "qa": "quiú ei", "pr": "pê érre", "pdf": "pê dê éfe", "12º": "décimo segundo",
 }
 UNIDADES = ("zero um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze "
             "dezesseis dezessete dezoito dezenove").split()
