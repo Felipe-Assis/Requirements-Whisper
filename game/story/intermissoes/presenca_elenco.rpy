@@ -36,7 +36,7 @@ label presenca_elenco_conversa(semana):
         else:
             developer_coding "Li uma frase do documento e entendi de dois jeitos. Melhor levar a dúvida pra equipe do que escolher sozinho no código."
             $ papo_guardar(pe_cid, "presenca_developer_coding:7")
-            developer_coding "Não precisa abrir o arquivo agora. É que eu demorei pra aprender que perguntar não atrasa o projeto."
+            developer_coding "Não precisa abrir o arquivo agora. Eu é que passei um tempão achando que, se parasse pra perguntar, ia atrasar o projeto."
             $ papo_guardar(pe_cid, "presenca_developer_coding:8")
             developer_coding "Você leva essa comigo na segunda?"
             $ papo_guardar(pe_cid, "presenca_developer_coding:9")
@@ -59,7 +59,7 @@ label presenca_elenco_conversa(semana):
                 $ papo_guardar(pe_cid, "presenca_developer_test:3")
             "Quero levar um exemplo concreto na próxima conversa.":
                 $ papo_responder(pe_cid, "presenca_developer_test:4", _("Quero levar um exemplo concreto na próxima conversa."))
-                developer_test "Leva. Uma situação pequena, com começo e resultado, rende mais do que um monte de adjetivo."
+                developer_test "Leva! Conta como tava no começo e o que aconteceu no fim. Se você só disser que ficou ótimo, eu vou querer saber o que funcionou."
                 $ papo_guardar(pe_cid, "presenca_developer_test:5")
         developer_test "Só não vai transformar o descanso em tarefa, hein? O exemplo pode esperar até segunda."
         $ papo_guardar(pe_cid, "presenca_developer_test:6")
@@ -82,9 +82,9 @@ label presenca_elenco_conversa(semana):
         developer_ai "Vou mandar pra ele agora. Boa noite."
         $ papo_guardar(pe_cid, "presenca_developer_ai:8")
     elif pe_cid == "developer_requirements":
-        developer_requirements "Uma coisa que eu queria te dizer longe do barulho do escritório: pode trazer dúvida pela metade, que a gente termina de formular junto."
+        developer_requirements "No escritório tava uma barulheira e acabei não te falando. Se você ficar com uma dúvida e nem souber direito como perguntar, me conta do jeito que der. A gente pensa junto."
         $ papo_guardar(pe_cid, "presenca_developer_requirements:1")
-        developer_requirements "Ficou alguma dúvida pela metade?"
+        developer_requirements "Ficou alguma coisa que você queria perguntar e não sabia como?"
         $ papo_guardar(pe_cid, "presenca_developer_requirements:2")
         menu (tipo="conversa"):
             "Ficou":
@@ -128,7 +128,7 @@ label presenca_elenco_conversa(semana):
         st_techlead "Não tô te passando trabalho pro fim de semana. Eu só queria agradecer o cuidado com o relato. Descansa."
         $ papo_guardar(pe_cid, "presenca_st_techlead:7")
     elif pe_cid == "st_qualidade":
-        st_qualidade "Guardei uma dúvida pra segunda. Melhor uma pergunta anotada do que quatro soluções inventadas de madrugada."
+        st_qualidade "Anotei uma dúvida pra segunda. Se eu deixar pra pensar nisso de madrugada, sou capaz de inventar umas quatro soluções antes de perguntar."
         $ papo_guardar(pe_cid, "presenca_st_qualidade:1")
         st_qualidade "E a sua lista, cresceu também?"
         $ papo_guardar(pe_cid, "presenca_st_qualidade:2")
@@ -151,7 +151,7 @@ label presenca_elenco_conversa(semana):
                 $ papo_guardar(pe_cid, "presenca_co_dev:3")
             "Começa pelo que não pode parar.":
                 $ papo_responder(pe_cid, "presenca_co_dev:4", _("Começa pelo que não pode parar."))
-                co_dev "Boa. Se eu esqueço que a central tem que continuar funcionando, a proposta já nasce pela metade. Vou anotar."
+                co_dev "Boa, vou anotar isso logo. Eu tava aqui todo empolgado com o desenho e já ia esquecendo que a central não pode parar!"
                 $ papo_guardar(pe_cid, "presenca_co_dev:5")
         co_dev "Valeu. Agora chega de slide por hoje."
         $ papo_guardar(pe_cid, "presenca_co_dev:6")
@@ -171,7 +171,7 @@ label presenca_elenco_conversa(semana):
                 $ papo_responder(pe_cid, "presenca_co_legado:6", _("O que vocês mudariam"))
                 co_legado "Eu mudaria o nome de umas quarenta tabelas. Uma tem o apelido do meu cachorro."
                 $ papo_guardar(pe_cid, "presenca_co_legado:7")
-        co_legado "Pronto, conversa de sexta entregue. Vou procurar alguma coisa para jantar."
+        co_legado "Pronto, já batemos o nosso papo de sexta. Vou procurar alguma coisa para jantar."
         $ papo_guardar(pe_cid, "presenca_co_legado:8")
     elif pe_cid == "co_mentora":
         co_mentora "Se você achou alguma regra sem sentido, guarda a pergunta. Tem regra com uma história por trás e tem regra que já perdeu a razão de existir."

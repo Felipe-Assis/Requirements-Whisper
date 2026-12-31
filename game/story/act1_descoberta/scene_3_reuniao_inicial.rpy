@@ -23,7 +23,7 @@ label scene_3_reuniao_inicial:
     with corte_com_gente
     developer_requirements "Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto."
     developer_requirements "Você já ouviu falar do ciclo de vida do desenvolvimento de software?"
-    developer_ai "Eu já! É por ele que eu sei em que hora dá pra testar uma ideia nova sem atrasar o resto." id scene_3_reuniao_inicial_b64e8aeb
+    developer_ai "Já! Eu fico de olho em que parte do projeto a gente tá, pra ver se dá tempo de testar uma ideia nova sem atrasar o resto." id scene_3_reuniao_inicial_b64e8aeb
     $ advance_minutes(4)
 
     hide developer_ai
@@ -87,7 +87,7 @@ label scene_3_reuniao_inicial:
     hide developer_management
     show developer_project mesa thinking at reuniao_meio
     with dissolve
-    developer_project "Posso dar um toque? Banco mal desenhado agora é retrabalho depois. Antes de codificar, a gente vai modelar tudo no {i}DBDiagram{/i}." id scene_3_reuniao_inicial_34dc602d
+    developer_project "Posso dar um toque? Se a gente descobrir depois que desenhou o banco errado, vai ter que mexer no código também. Vamos modelar tudo no {i}DBDiagram{/i} antes de programar." id scene_3_reuniao_inicial_34dc602d
     developer_requirements "Boa, [NOME_DEVELOPER_PROJECT]! E nessas decisões técnicas todo mundo vai poder dar palpite." id scene_3_reuniao_inicial_2626452e
     hide developer_project
     $ advance_minutes(2)
@@ -169,7 +169,7 @@ label scene_3_reuniao_inicial:
             developer_security "Isso. Melhor acertar a regra de acesso agora do que chegar nos testes e ver um perfil abrindo o que não devia."
         "Porque consertar bug de segurança no fim sai caro.":
             $ add_friendship_point("developer_security", 1)
-            developer_security "E sai mesmo. Custa tempo, dinheiro e a confiança das pessoas. Por isso, no ByeByeFumo, criptografia e controle de acesso já entram na arquitetura." id scene_3_reuniao_inicial_8d20ff1d
+            developer_security "E sai mesmo. A gente gasta tempo e dinheiro pra corrigir e ainda pode perder a confiança das pessoas. Por isso, no ByeByeFumo, a criptografia e o controle de acesso já entram na arquitetura." id scene_3_reuniao_inicial_8d20ff1d
         "Nunca pensei nisso, mas quero aprender.":
             developer_security "Então já começou bem. A gente vai falar bastante disso no projeto, até revisando log e acesso, como pede a LGPD." id scene_3_reuniao_inicial_59ea5532
     $ cam25_sai(0)

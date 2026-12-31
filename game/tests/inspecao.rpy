@@ -247,7 +247,7 @@ testsuite inspecao:
     testcase cena_st_05:
         $ chosen_job = "startup"
         run Jump("st_05_entrevista")
-        advance until "Fundo de investimento"
+        advance until "era o pessoal do fundo"
         pause 0.5
         screenshot rw_insp.cap("st_05_entrevista_tres")
 

@@ -145,10 +145,10 @@ label co_13_arquitetura:
     $ cam25_sai()
     menu (tipo="conversa"):
         "O que você diz?"
-        "\"Sua ideia de serviços pode ser o destino. O estrangulamento é o caminho até lá.\"":
+        "\"E se a gente chegar aos poucos nesses serviços que você desenhou, usando o estrangulamento?\"":
             $ add_friendship_point("co_dev", 1)
             show co_dev neutral at corp_pos(820, 0.64)
-            co_dev "Destino e caminho, gostei. Então eu guardo o desenho pra daqui a uns anos."
+            co_dev "Pô, é mesmo. Então vou guardar o desenho. Daqui a uns anos pode ser que eu use!"
             co_dev "E faço a primeira parte direito, pro resto ter onde se apoiar."
         "\"[NOME_CO_LEGADO], valeu por mostrar as dependências antes de a gente começar.\"":
             $ add_friendship_point("co_legado", 1)
@@ -157,7 +157,7 @@ label co_13_arquitetura:
             $ corp_foco("co_legado", 1.14)
             co_legado "E o seu desenho não foi à toa, [NOME_CO_DEV]. Metade daquelas caixas vai existir um dia."
         "Deixar o assunto morrer e voltar para a mesa.":
-            co_dev "Tá. Bora almoçar, que eu tô com fome de microsserviço."
+            co_dev "Tá bom. Bora almoçar? Já deu de falar de microsserviço por hoje e eu tô com fome."
 
     hide co_dev
     hide co_legado
@@ -179,7 +179,7 @@ label co_13_arquitetura:
     with dissolve
     $ corp_foco("co_solicitante", 1.12)
     co_solicitante "Fala! Vim entregar um relatório na diretoria e aproveitei pra passar aqui."
-    co_solicitante "Vou direto: dá pra botar o aviso por WhatsApp já na primeira entrega? Meu técnico não abre intranet, ele abre o celular."
+    co_solicitante "Vou direto. Dá pra botar o aviso por WhatsApp já na primeira entrega? Meu técnico tá na rua com o celular na mão. Ele não vai abrir a intranet."
 
     show co_dev mesa_thinking at corp_mesa(1000, 230, 0.44)
     $ corp_foco("co_dev", 1.12)
@@ -201,7 +201,7 @@ label .negociar:
             co_dev "Pra isso eu ia ter que cortar o bloqueio da descrição vazia. Não sobra semana pros dois."
             $ corp_foco("co_solicitante", 1.14)
             co_solicitante "Aí eu recebo um aviso de que o chamado tá \"Resolvido\" e não diz mais nada? Isso eu já tenho hoje!"
-            "{i}Prometer tudo no mesmo prazo só esconde o corte. Vale tentar outro caminho.{/i}"
+            "{i}Se você prometer tudo no mesmo prazo, alguma coisa vai acabar ficando de fora sem ninguém avisar. Vale tentar outro caminho.{/i}"
             $ cam25_sai()
             jump .negociar
         "Entregar consulta e bloqueio primeiro. Investigar o WhatsApp na próxima rodada, sem data." (ajuda=True, orientacao=_("Entregar consulta e bloqueio primeiro protege a base já combinada. O aviso por WhatsApp fica para investigação posterior; o custo desta opção é adiar essa melhoria sem inventar uma data.")):
@@ -212,8 +212,8 @@ label .negociar:
         "Recusar porque o escopo já foi escrito.":
             $ co_negociacao_sem_atalho = False
             co_solicitante "E o meu técnico? Continua sem abrir a intranet."
-            co_dev "O que tá escrito pode mudar. O que a gente tem que mostrar é o efeito de cada escolha."
-            "{i}Escopo escrito não é muro. O pedido merece uma resposta com o impacto, não um não seco.{/i}"
+            co_dev "Dá pra mudar o que a gente escreveu, sim. Só que cada escolha dessas mexe em alguma coisa, e a gente tem que mostrar no quê."
+            "{i}Ainda dá para rever o que estava no escopo. Antes de recusar, tente explicar o que mudaria na entrega se o aviso entrasse agora.{/i}"
             jump .negociar
         "Investigar o WhatsApp agora e renegociar a data de liberação." (ajuda=True, orientacao=_("Investigar o aviso agora atende mais cedo à necessidade de uso fora da intranet. O custo é renegociar a liberação para todos, mantendo consulta e bloqueio e começando com um piloto explícito.")):
             $ co_negociacao_opcao = "investigar_agora"
@@ -245,7 +245,7 @@ label .negociar:
 
     $ corp_foco(0.40, 1.12, t=6.0, y=0.4, desfoque=0)
     "{i}Perto das seis, você abre o notebook e resume o dia: o Compasso cresce ao lado do SGC, atrás de um tradutor, e assume uma função por vez.{/i}"
-    "{i}A trilha é uma tabela só de inclusão. E pedido novo no meio do caminho se trata assim: mostrar o impacto, combinar a prioridade e registrar o acordo.{/i}"
+    "{i}A trilha é uma tabela só de inclusão. Sobre o pedido do WhatsApp, você anota os três passos da conversa: mostrar o impacto, combinar a prioridade e registrar o acordo.{/i}"
     $ cam25_sai()
     $ co_registrar("co_reg_transicao")
     call screen av_documento_tela(notebook_documento("co_doc_arquitetura_visual"))

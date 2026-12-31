@@ -160,7 +160,7 @@ label st_sabado_corte_aterro:
     show screen st_enquanto_isso(_("Enquanto isso, no Aterro"))
     with corte_de_plano
     $ cam25_foco(0.72, 0.36, 1.08, t=3.0)
-    copa_danilo "Ficou ‘Enviar pedido’. Botão que promete vaga sem ter vaga é caô."
+    copa_danilo "Ficou ‘Enviar pedido’. Pô, se o botão disser que tem vaga e aí não tiver, vão achar que é caô!"
     copa_renato "E eu nunca mais copio a mesma resposta dezoito vezes!"
     hide screen st_enquanto_isso
     $ favor_cena_limpar()

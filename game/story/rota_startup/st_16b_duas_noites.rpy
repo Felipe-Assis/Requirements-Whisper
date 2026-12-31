@@ -114,7 +114,7 @@ label st_16b_lista:
 
     if not st_vc_ok_lista:
         show st_techlead neutral at st_lugar("bancada")
-        st_techlead "Já me aconteceu parecido, com uma planilha. O que ajudou foi separar o que a gente fecha agora, o que a gente guarda pra entender e quem precisa saber."
+        st_techlead "Já passei por isso com uma planilha. Primeiro eu vi como cortar o acesso. Depois fui ver o que guardar pra entender o que tinha acontecido e quem eu precisava avisar."
         menu (tipo="trabalho", questao="st_vc_ok_lista"):
             "O que você responde a Otávio?"
             "Tirar o app do ar, guardar a lista fechada, olhar os acessos na hospedagem e chamar a Tainá." (ajuda=True, orientacao=_("Primeiro, a lista para de ficar exposta. Depois é preciso saber o que aconteceu enquanto ela esteve aberta, sem apagar o que ajuda a descobrir. E quem decide sobre os dados das pessoas precisa estar na conversa.")):

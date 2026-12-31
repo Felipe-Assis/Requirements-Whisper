@@ -24,7 +24,7 @@ label co_16_codificacao:
     co_legado "Bom dia! Hoje você mexe no coração do fechamento. Sem pressão."
     co_legado "Mentira, tem pressão sim. Mas a gente divide."
     if energia_cansaco():
-        co_legado "E você está com cara de quem não descansou no fim de semana. Primeiro o café, depois o código, que código com sono vira incidente."
+        co_legado "E você está com uma cara de quem não descansou no fim de semana... Vamos tomar um café antes? Fico até com medo de a gente mexer nessa rotina com sono."
     $ corp_foco("co_dev", 1.14)
     co_dev "Bora! A camada já recebe os chamados do SGC e traduz pro modelo do Compasso. Agora falta a regra de verdade."
     co_dev "Você faz a validação da descrição e a exceção da rotina das 72 h, e eu sigo na tela de consulta."
@@ -180,7 +180,7 @@ label co_16_codificacao:
             show co_dev mesa_thinking at corp_mesa(1010, 375, 0.44)
             $ corp_foco("co_dev", 1.16)
             co_dev "Boa, pegou! Os testes passavam porque nenhum chamava a API direto."
-            co_dev "Eu tranquei a porta da frente, que é o botão, e a integração entra pela dos fundos."
+            co_dev "Eu só bloqueei o botão! A integração nem usa essa tela, ela manda tudo direto pra API."
             $ cam25_sai()
 
     if not co_ok_review:
@@ -190,7 +190,7 @@ label co_16_codificacao:
             "Como você reformula o comentário?"
 
             "Pela API da integração. A validação precisa estar no servidor, com um teste que chame a API com descrição vazia." (ajuda=True, orientacao=_("A integração pode chamar a API sem usar a tela. Por isso a descrição obrigatória precisa ser validada no servidor, com teste direto da API, para impedir publicação que contorne a interface.")):
-                co_dev "Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama."
+                co_dev "Isso! Eu só pensei em quem ia apertar o botão e esqueci da integração. Foi mal!"
 
     $ corp_foco("co_dev", 1.12, t=2.4)
     "{i}[NOME_CO_DEV] escreve o teste novo. Ele falha, como devia. A regra vai para o servidor, e o teste passa.{/i}"
@@ -245,7 +245,7 @@ label co_16_codificacao:
     $ set_time(16, 30)
 
     $ corp_foco(0.40, 1.16, t=4.0, y=0.42, desfoque=0)
-    "{i}Quarta-feira, fim da tarde. Os testes de caracterização rodam a cada commit. O fuso do Norte segue registrado como problema: sem pressa e sem esquecimento.{/i}"
+    "{i}Quarta-feira, fim da tarde. Os testes de caracterização rodam a cada commit. O problema do fuso do Norte continua registrado para a equipe rever na próxima rodada.{/i}"
 
     show screen co_cartao_chamado("corrigido")
     with dissolve

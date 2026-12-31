@@ -160,7 +160,7 @@ label st_plantao_quarta.repetir:
         st_techlead "E agora?"
         "Desligar o botão Excluir hoje e avisar a Bia.":
             $ st_plantao_decidir("desligar")
-            st_techlead "Desliguei. Ninguém mais perde nada, e ninguém mais apaga nada também. Uma coisa paga a outra."
+            st_techlead "Pronto, desliguei. Agora ninguém mais corre o risco de perder um gasto assim. Só que, por enquanto, quem quiser apagar um gasto também não vai conseguir."
             st_mobile "Eu escrevo pra Bia. Sem \"instabilidade\", pode deixar."
         "Corrigir hoje e repetir os mesmos testes.":
             $ st_plantao_decidir("corrigir")
@@ -219,7 +219,7 @@ label st_plantao_quinta:
     "{i}Quinta-feira, nove da manhã. Lorena chega com um celular em cada mão.{/i}"
     st_qualidade "Repeti os passos da Bia três vezes, nos dois. Cancelei, e ficou tudo no lugar. Confirmei, e saiu só o que eu pedi."
     $ st_granago_percentual = 100
-    st_techlead "Então agora vai pra todo mundo. Às nove da manhã, com a equipe inteira acordada. Aprendi."
+    st_techlead "Agora sim, vai pra todo mundo! São nove da manhã e a equipe inteira tá acordada pra acompanhar. Depois daquela sexta eu aprendi!"
     hide st_qualidade
     hide st_techlead
     with dissolve

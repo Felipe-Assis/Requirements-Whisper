@@ -77,7 +77,7 @@ label co_17_testes_seguranca:
         "Entrar como atendente e chamar o endereço." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
             $ co_acerto("co_ok_rbac")
             show co_qualidade neutral at corp_pos(1560, 0.64)
-            co_qualidade "Isso. Perfil se testa pelo lado do não."
+            co_qualidade "Isso. Em perfil, a gente testa pelo lado do não: primeiro, o que a pessoa não pode fazer."
             co_qualidade "E a tentativa negada também vai para a trilha: quem tentou, com qual perfil e quando."
 
     if not co_ok_rbac:
@@ -100,12 +100,12 @@ label co_17_testes_seguranca:
     # caminhos chegam ao mesmo ponto e nada muda em decisões ou conquistas.
     if rast_lacuna_achada("co_rast_farol"):
         "{i}O teste que nasceu do quadro já está na suíte. Na segunda rodada, com a correção no servidor, ele passa: pela URL, o atendente recebe acesso negado, e a tentativa aparece na trilha.{/i}"
-        co_qualidade "Lembra do buraco no quadro? Agora está fechado: requisito, critério e teste. É assim que eu gosto de achar bug, uma semana antes."
+        co_qualidade "Lembra que faltava um teste no quadro? Agora dá para seguir do requisito até o critério e dali até o teste. Ainda bem que vocês viram isso uma semana atrás!"
     else:
         "{i}Antes do almoço, [NOME_CO_QUALIDADE] tenta por conta própria os endereços diretos das ações. Com o perfil atendente, ela cola a URL da reabertura de um chamado de outro setor. A reabertura acontece.{/i}"
         co_qualidade "Abre o quadro de rastreabilidade da semana passada."
         "{i}A linha está lá: o critério do atendente que abre a reabertura pela URL. Na coluna do teste, nada que prove o acesso negado por esse caminho.{/i}"
-        co_qualidade "O critério existia, mas ninguém escreveu o teste que provava o 'não'. Foi por aí que o bug passou."
+        co_qualidade "O critério estava aqui, mas faltou testar se o servidor recusava a tentativa. Por isso ninguém percebeu o erro."
         co_dev "Vou corrigir no servidor e escrever o teste que faltou. Ainda bem que apareceu aqui, e não depois da janela."
 
     call co_anexo_montar from _co17_anexo_montar
@@ -213,9 +213,9 @@ label co_17_testes_seguranca:
         co_qualidade "E o script de build passa a ler do cofre também, na mesma mudança padrão."
     co_qualidade "E por último a gente registra o caso: o que aconteceu, desde quando e o que a gente fez. Sem nome de culpado."
     $ corp_foco("co_dev", 1.12)
-    co_dev "Sem caça às bruxas, gostei."
+    co_dev "Ainda bem que ninguém vai ficar procurando culpado."
     $ corp_foco("co_qualidade", 1.18, t=2.0, desfoque=4.0)
-    co_qualidade "Com caça às bruxas as pessoas aprendem a esconder. Eu quero que me contem."
+    co_qualidade "Se eu começar a apontar o dedo, da próxima vez que alguém achar uma senha dessas vai ficar com medo de me contar."
 
     $ co_registrar("co_reg_verificacao")
 
@@ -374,7 +374,7 @@ label co_caso_perfis.pergunta:
     hide co_dev
     show co_qualidade neutral at corp_pos(1560, 0.64)
     with dissolve
-    co_qualidade "Falhou pela trilha. No teste negativo eu confiro a recusa e o rastro dela."
+    co_qualidade "Falhou porque a tentativa não apareceu na trilha. No teste negativo eu confiro se o acesso foi negado e se ficou registrado."
     return
 
 label co_caso_perfis.outra_vez:

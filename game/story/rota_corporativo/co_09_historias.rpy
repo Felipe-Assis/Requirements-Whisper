@@ -19,7 +19,7 @@ label co_09_historias:
     $ corp_foco("co_mentora", 1.12, t=3.2)
     "{i}[NOME_CO_MENTORA] já está na mesa redonda perto da janela, com o caderno vinho e duas canetas de cores diferentes.{/i}"
 
-    co_mentora "Bom dia! Vamos por partes: hoje a gente pega a conversa e transforma em especificação."
+    co_mentora "Bom dia! Abre aí as anotações da entrevista. Hoje a gente vai usar o que vocês ouviram para escrever a especificação."
     $ cam25_sai()
     co_mentora "Lembra do episódio do [NOME_CO_SOLICITANTE], né? O notebook do Wellington sem VPN, três ligações e um dia de campo perdido."
 
@@ -118,7 +118,7 @@ label co_09_historias:
         "E se o atendente tentar resolver sem descrever a solução?"
         "Preencho automaticamente com 'Resolvido', para não atrasar o atendimento.":
             $ co_erro("co_ok_caso_limite")
-            co_mentora "Repetir o estado não explica nada. O [NOME_CO_SOLICITANTE] ia abrir a consulta e ler \"Resolvido: Resolvido\". É o chamado 48213 de novo, com outra roupa."
+            co_mentora "Olha o que o [NOME_CO_SOLICITANTE] ia ler na consulta. \"Resolvido: Resolvido\". Ele ia continuar sem saber o que fizeram, igualzinho ao que aconteceu no chamado 48213."
         "Mantenho Em atendimento, peço a descrição e confirmo com a [NOME_CO_SUPERVISORA]." (ajuda=True, orientacao=_("Sem descrição, publicar Resolvido esconderia do solicitante o que foi feito. Manter Em atendimento e orientar o preenchimento preserva o chamado; a dona da regra precisa confirmar esse comportamento.")):
             $ co_acerto("co_ok_caso_limite")
             show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
@@ -138,7 +138,7 @@ label co_09_historias:
     show co_mentora mesa_serious at corp_mesa(740, 235, 0.34)
     co_mentora "Só tem um porém: a rotina das 72 h fecha chamado de senha sem descrição nenhuma. Esse caso limite briga com ela."
     $ corp_foco("co_mentora", 1.18, t=2.2, desfoque=4.0)
-    co_mentora "Vou anotar para a inspeção de quinta. Hoje a gente não resolve, mas também não deixa sumir."
+    co_mentora "Vou pôr isso na pauta da inspeção de quinta. Se a gente não pode resolver hoje, pelo menos já fica anotado."
     show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
     $ cam25_sai()
     co_mentora "Guarda os três no notebook: a história, o critério e o caso limite. Você ainda vai voltar neles muitas vezes."
@@ -234,7 +234,7 @@ label co_caso_criterio.pergunta:
             co_mentora "Eu gosto de ouvir quem abriu. Mas para esse critério basta olhar a consulta dessa pessoa."
             jump co_caso_criterio.pergunta
     show co_mentora mesa_neutral at corp_mesa(1560, 235, 0.34)
-    co_mentora "Falhou, e ninguém precisou discutir. Um critério de aceitação serve para isso."
+    co_mentora "Falhou, e a gente nem precisou discutir. Com o critério de aceitação escrito, foi só olhar a hora na consulta."
     return
 
 label co_caso_criterio.outra_vez:

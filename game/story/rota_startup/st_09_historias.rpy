@@ -78,7 +78,7 @@ label st_09_historias:
     st_mobile "Agora vem a parte que me interessa: como é que eu sei que terminei?"
 
     menu (tipo="trabalho", questao="st_d09_criterio", coluna=LEITURA_OPCOES):
-        st_mobile "O mês tem R$ 100, e o almoço custou R$ 20. A Bia vai excluir o almoço. Em que hora o meu teste espera ver R$ 80?"
+        st_mobile "A Bia gastou R$ 100 esse mês, contando os R$ 20 do almoço. Ela vai excluir o almoço, tá? Em que momento eu confiro no teste se o total caiu pra R$ 80?"
         "Assim que ela responde que sim." (ajuda=True, orientacao=_("Antes da resposta, nada foi excluído, e o total continua em R$ 100. Depois do sim, a pessoa espera ver R$ 80 na hora, sem abrir o aplicativo de novo.")):
             $ st_decidir("st_d09_criterio", True)
         "Assim que ela toca na lixeira.":

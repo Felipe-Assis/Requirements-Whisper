@@ -19,7 +19,7 @@ label co_06_avaliacao:
     $ corp_foco(0.68, 1.12, t=0)
     with corte_de_plano
     $ corp_foco("co_mentora", 1.12, t=3.0)
-    co_mentora "Vamos por partes. Antes do que a gente ouviu ontem, eu quero falar do que você fez."
+    co_mentora "Vamos por partes. Antes de olhar o que eles contaram ontem, eu queria conversar um pouco sobre como você conduziu a entrevista."
 
     if co_ok_episodio:
         co_mentora "Você começou pedindo um episódio, e foi por isso que o Wellington e o dia perdido apareceram na conversa."
@@ -34,7 +34,7 @@ label co_06_avaliacao:
     if co_ok_conflito:
         co_mentora "E no conflito você foi atrás do que os dois queriam evitar. Foi dali que saíram os 18\%."
     else:
-        co_mentora "No conflito eu dei uma força, e você chegou no que os dois queriam evitar. Guarda essa: quando os dois aceitam o mesmo dado, a briga acalma."
+        co_mentora "Na hora em que eles discordaram, eu dei uma ajuda e você perguntou o que eles queriam evitar. Reparou que a conversa mudou quando os dois viram o mesmo número?"
 
     show co_qualidade mesa_neutral at corp_mesa(1200, 232, 0.44)
     with dissolve
@@ -102,7 +102,7 @@ label co_06_avaliacao:
         "Restrição: limita a solução e vem do ambiente e da gestão de mudanças." (ajuda=True, orientacao=_("O ambiente existente e a aprovação de mudanças limitam as soluções possíveis. São restrições externas ao comportamento da tela e precisam ser respeitadas no planejamento.")):
             $ co_acerto("co_ok_class_restricao")
             show co_qualidade neutral at corp_pos(1010, 0.62)
-            co_qualidade "Exato. Ninguém vai clicar nisso na tela. É uma cerca em volta de como a gente pode construir."
+            co_qualidade "Exato. Quem está na tela não vai clicar nisso. A regra limita o que a nossa equipe pode fazer quando for construir o Compasso."
 
         "Requisito funcional do Compasso.":
             $ co_erro("co_ok_class_restricao")

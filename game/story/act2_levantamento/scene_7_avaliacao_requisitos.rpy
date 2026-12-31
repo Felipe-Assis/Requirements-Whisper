@@ -31,7 +31,7 @@ label scene_7_avaliacao_requisitos:
     if decisao_adequada("saude_d6_abertura") and decisao_adequada("saude_d6_ambiguidade"):
         developer_requirements "Você começou pedindo um caso concreto, e quando ela falou \"prático\" você quis saber o que era isso. Foi daí que veio o melhor da entrevista."
     elif decisao_adequada("saude_d6_abertura"):
-        developer_requirements "Começar pedindo um caso concreto foi o melhor da entrevista. No \"prático\" você precisou de um empurrão, mas chegou em tarefas que dá pra conferir."
+        developer_requirements "Foi ótimo você ter pedido um exemplo logo de cara. Quando ela falou em cadastro \"prático\", precisei te dar uma dica, mas olha quanta coisa já dá pra conferir."
     elif decisao_adequada("saude_d6_ambiguidade"):
         developer_requirements "O \"prático\" você destrinchou muito bem. Pra abrir a conversa, precisou de uma ajuda, mas o caso do plantão acabou aparecendo e rendeu muito."
     elif "saude_d6_abertura" in aprendizagem:
@@ -106,11 +106,11 @@ label scene_7_avaliacao_requisitos:
         "Requisito funcional.":
             $ decisao("saude_d7_desempenho", False)
             show developer_quality thinking at sa_lugar(right_zoom)
-            developer_quality "Abrir o prontuário é a função. O que esse item põe a mais é o tempo e a carga, e isso é qualidade de desempenho."
+            developer_quality "Abrir o prontuário é a função, sim. Agora olha o que a gente vai medir aqui. Quanto tempo ele leva pra abrir com toda essa gente usando de uma vez? Isso é desempenho."
         "Requisito não funcional." (ajuda=True, orientacao=_("O limite de tempo descreve a qualidade da execução, não uma função nova. É não funcional; para conferir, é preciso medir o tempo no cenário de uso especificado.")):
             $ decisao("saude_d7_desempenho", True)
             show developer_quality positive at sa_lugar(right_zoom)
-            developer_quality "Certo! Fala de desempenho e já vem com o número e a carga. Dá pra medir."
+            developer_quality "Certo! Dá pra medir o desempenho. A gente sabe quantas pessoas vão usar o sistema juntas e quanto tempo o prontuário pode levar pra abrir."
 
     if not decisao_adequada("saude_d7_desempenho"):
         menu (tipo="trabalho", questao="saude_d7_desempenho"):

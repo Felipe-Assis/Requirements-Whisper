@@ -188,7 +188,7 @@ label .cozinha:
     with corte_de_plano
     if cartaz_sopa_pronto:
         joice "Ficou meio torto, e eu gostei assim."
-        favor_guto "E tem o nome de quem fez. Os dois."
+        favor_guto "E olha ali no canto, dessa vez tem o nome de quem fez: o da Joice e o meu!"
     else:
         "{i}Guto cola o que falta, e você prende o cartaz na porta do armário. No canto de baixo, com duas letras diferentes, está escrito: Joice e Guto.{/i}"
     if "rafa" in cartaz_ajuda:

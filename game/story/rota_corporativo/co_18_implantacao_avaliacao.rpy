@@ -48,7 +48,7 @@ label co_18_implantacao_avaliacao:
     $ corp_foco("co_mentora", 1.12)
     co_mentora "A [NOME_CO_SUPERVISORA] está de plantão no telefone, e disse que vai dormir de headset."
     if energia_cansaco():
-        co_qualidade "Hoje você lê o roteiro em voz alta e confere cada passo. O terminal fica com quem dormiu. Não leve como castigo, é gestão de risco."
+        co_qualidade "Hoje você lê o roteiro em voz alta e confere cada passo. Vou deixar o terminal com quem conseguiu dormir. Você não fez nada de errado, só quero evitar um erro por cansaço."
 
     $ cam25_sai()
     $ set_time(0, 5)
@@ -61,7 +61,7 @@ label co_18_implantacao_avaliacao:
     with dissolve
     $ corp_foco("co_legado", 1.10, t=2.4)
     $ rw_gesto("bateu")
-    co_legado "Backup que ninguém testou é só esperança. Ontem à tarde eu restaurei uma cópia, e bateu."
+    co_legado "Backup que ninguém testou não serve de nada. Ontem à tarde eu restaurei uma cópia e conferi. Bateu tudo."
     show co_legado apoiado at corp_pos(985, 0.62)
     $ corp_foco("co_legado", 1.18, desfoque=4.0)
     co_legado "Passo um, feito. A Tia Neide aprova. Ela não fala, mas eu sei."
@@ -127,7 +127,7 @@ label co_18_implantacao_avaliacao:
             hide co_qualidade
             show co_mentora neutral at corp_pos(1560, 0.58)
             with dissolve
-            co_mentora "É para isso que serve o critério de parada. Ninguém precisa ser herói às 2h da manhã."
+            co_mentora "Ainda bem que a gente combinou o critério de parada antes. Imagina ter que decidir isso agora, às 2h da manhã!"
         "Desfazer tudo e marcar uma outra janela.":
             $ co_erro("co_ok_janela")
             hide co_qualidade
@@ -320,7 +320,7 @@ label co_18_implantacao_avaliacao:
         $ corp_foco("co_dev", 1.14)
         co_dev "E o WhatsApp a gente começa a investigar na próxima rodada, como a gente combinou. [NOME_CO_SOLICITANTE], a sua equipe ajuda a testar antes de a gente estimar data."
         $ corp_foco("co_solicitante", 1.12)
-        co_solicitante "Fechado. Prefiro uma data certa do que uma promessa bonita."
+        co_solicitante "Fechado. Quando tiver uma data certa mesmo, me avisa, que aí eu passo pro pessoal."
     $ corp_foco("co_dev", 1.12)
     co_dev "E a carga do histórico já tá com outra janela marcada, com o script corrigido e mais um ensaio."
 
@@ -500,7 +500,7 @@ label co_caso_janela.pergunta:
             jump co_caso_janela.pergunta
     show co_mentora neutral at corp_pos(1560, 0.58)
     co_mentora "Volta. O limite foi aprovado na quinta, com todo mundo descansado. Isso é um critério de parada."
-    co_mentora "Ninguém precisa ser herói às 2h da manhã."
+    co_mentora "Imagina se a gente tivesse que decidir isso agora, às 2h da manhã!"
     return
 
 label co_caso_janela.outra_vez:
