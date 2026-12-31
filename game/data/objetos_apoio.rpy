@@ -84,7 +84,12 @@ init python:
         contorno = Fixed(Transform(contorno, pos=(folga, folga)), xysize=(largura + 2 * folga, altura + 2 * folga))
         partes = [Transform(contorno, blur=max(1.5, desce * 0.8), alpha=0.5, subpixel=True,
                             pos=(absolute(lado * desce * 0.6 - folga), desce - folga))]
-        if sombra != "deitado":
+        piso = sombra_piso_do_plano(plano_nome()) if caminho in SOMBRA_ASSENTOS else None
+        if piso:
+            z = largura / float(area[2])
+            partes.insert(0, Transform(Fixed(sombra_assento(caminho, piso, vazio=True), xysize=renpy.image_size(caminho)),
+                zoom=z, pos=(absolute(-area[0] * z), absolute(-area[1] * z))))
+        elif sombra != "deitado":
             base, desvio, giro = sombra
             sw = largura * base * 1.3
             partes.insert(0, Transform("images/planos/sombra.webp", xysize=(int(sw), max(10, int(sw * 0.31))),
