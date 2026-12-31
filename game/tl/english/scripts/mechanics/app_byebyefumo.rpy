@@ -62,7 +62,7 @@
 
     # game/scripts/mechanics/app_byebyefumo.rpy:53
     old "Pelo que você viu na recepção, a ficha entra sem CPF."
-    new "From what you saw at the front desk, the record goes in without a CPF."
+    new "As you saw, a record can go in without a CPF."
 
     # game/scripts/mechanics/app_byebyefumo.rpy:55
     old "O cadastro novo, para a equipe experimentar"
@@ -350,7 +350,7 @@
 
     # game/scripts/mechanics/app_byebyefumo.rpy:238
     old "Anotar as respostas"
-    new "Write down the answers"
+    new "Fill in answers"
 
     # game/scripts/mechanics/app_byebyefumo.rpy:244
     old "Pôr CPF repetido"

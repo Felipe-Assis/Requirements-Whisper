@@ -6,7 +6,7 @@
 
     # game/logic/oficina_teste_animado.rpy:26
     old "Cigarros por dia"
-    new "Cigarettes per day"
+    new "Cigarettes/day"
 
     # game/logic/oficina_teste_animado.rpy:269
     old "Sistema antigo"
@@ -14,7 +14,7 @@
 
     # game/logic/oficina_teste_animado.rpy:269
     old "Abrir a ficha"
-    new "Open the record"
+    new "Open record"
 
     # game/logic/oficina_teste_animado.rpy:293
     old "Resolver"

@@ -214,7 +214,7 @@
 
     # game/scripts/mechanics/menus.rpy:175
     old "As três rotas ainda não foram revisadas em inglês."
-    new "The three routes haven't been reviewed in English yet."
+    new "The three routes are not reviewed yet."
 
     # game/scripts/mechanics/menus.rpy:181
     old "Volume da música"
@@ -235,3 +235,15 @@
     # game/scripts/mechanics/menus.rpy:234
     old "Rever guia de uso"
     new "Replay user guide"
+
+    # game/scripts/mechanics/menus.rpy:101
+    old "Ligado"
+    new "On"
+
+    # game/scripts/mechanics/menus.rpy:120
+    old "Som"
+    new "Sound"
+
+    # game/scripts/mechanics/menus.rpy:196
+    old "Celular"
+    new "Phone"
