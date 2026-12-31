@@ -38,9 +38,9 @@ init python:
         if not novas:
             return ""
         if len(novas) == 1:
-            return __("Hoje a mesa é sua. Falta só uma folha: quer {a}?").format(a=__(UNIVERSIDADE_TEMAS[novas[0]]["convite"]))
+            return __("Só falta uma folha. Quer {a}?").format(a=__(UNIVERSIDADE_TEMAS[novas[0]]["convite"]))
         outra = next((t for t in UNIVERSIDADE_NOVIDADES if t in novas[1:]), novas[1])
-        return __("Hoje a mesa é sua. Quer {a} ou {b}?").format(
+        return __("Por onde você quer começar? Prefere {a} ou {b}?").format(
             a=__(UNIVERSIDADE_TEMAS[novas[0]]["convite"]), b=__(UNIVERSIDADE_TEMAS[outra]["convite"]))
 
     # Primeira ação com resultado e a observação que ela produziu. Nada sobrescreve
@@ -82,20 +82,20 @@ init python:
             texto = __("Exemplo: com desempate por chegada, o {a} ({ha}) passa na frente do {b} ({hb}). Troque a regra e compare quem espera.").format(
                 a=p9, b=p12, ha=universidade_hora(universidade_fila_pedido(p9)["chegada"]), hb=universidade_hora(universidade_fila_pedido(p12)["chegada"]))
         elif regra == "pilha" and hip == p9:
-            texto = __("A fila chamou o {b} primeiro. O {a} chegou antes e esperou {ea} min; o {b}, {eb}. Ninguém escolheu isso: o empate ficou com a ordem da pilha.").format(a=p9, b=p12, ea=e9, eb=e12)
+            texto = __("A fila chamou o {b} primeiro. O {a} chegou antes e esperou {ea} min. O {b} esperou {eb}. Sem uma regra de desempate, valeu a ordem da pilha.").format(a=p9, b=p12, ea=e9, eb=e12)
         elif regra == "pilha":
-            texto = __("Deu {b}, como você previu, mas por acaso: o empate ficou com a ordem da pilha. O {a} chegou antes e esperou {ea} min.").format(a=p9, b=p12, ea=e9)
+            texto = __("Deu {b}, como você previu. Foi a ordem da pilha que desempatou. O {a} chegou antes e esperou {ea} min.").format(a=p9, b=p12, ea=e9)
         elif hip == p9:
-            texto = __("Deu {a}, como você previu: chegou às {ha}, antes do {b}. Esperou {ea} min; o {b}, {eb}.").format(
+            texto = __("Deu {a}, como você previu. Chegou às {ha}, antes do {b}. Esperou {ea} min e o {b} esperou {eb}.").format(
                 a=p9, b=p12, ea=e9, eb=e12, ha=universidade_hora(universidade_fila_pedido(p9)["chegada"]))
         else:
-            texto = __("A fila chamou o {a}: no desempate por chegada, quem chegou às {ha} passa na frente do {b}, das {hb}.").format(
+            texto = __("O {a} passou na frente porque chegou às {ha} e o {b}, às {hb}. O horário de chegada desempatou.").format(
                 a=p9, b=p12, ha=universidade_hora(universidade_fila_pedido(p9)["chegada"]), hb=universidade_hora(universidade_fila_pedido(p12)["chegada"]))
         mais = max(r["ordem"], key=lambda pid: r["espera"][pid])
         texto += " " + __("Quem mais esperou: {id}, {n} min.").format(id=mais, n=r["espera"][mais])
         if r["fora"]:
             sumido = universidade_fila_pedido(r["fora"][0])
-            texto += " " + __("Surpresa: o {id} sumiu da fila. A {quem} ia embora sem o cartaz só porque o pedido tinha a mesma descrição do {outro}.").format(
+            texto += " " + __("O {id} sumiu da fila. A {quem} ia sair sem cartaz só porque o pedido tinha a mesma descrição do {outro}.").format(
                 id=sumido["id"], quem=__(sumido["quem"]).lower(), outro=UNIVERSIDADE_FILA_REPETIDO[0])
         if len(a["rodadas"]) > 1:
             texto += " " + _("Compare as duas colunas. Veja quem ficou na frente no empate e se algum pedido ficou de fora.")
@@ -133,8 +133,8 @@ init python:
             abertos.append(sugestao)
         texto = universidade_ia_texto_erros(sugestao)
         if len(abertos) > 1:
-            texto += " " + _("Mesmos seis de oito, erros bem diferentes.") + " " + {
-                "igual": _("Você achou que tanto fazia: a taxa é igual, o custo do erro não."),
+            texto += " " + _("As duas acertaram seis de oito, mas erraram em coisas bem diferentes.") + " " + {
+                "igual": _("Você achou que tanto fazia. A taxa de acerto é igual, mas deixar passar uma urgência custa mais."),
                 "a": _("Você apostou na A: ela não incomoda ninguém à toa, mas duas urgências ficam sem alerta."),
                 "b": _("Você apostou na B: ela faz alguém conferir dois chamados à toa, mas nenhuma urgência fica sem alerta."),
                 }.get(a.get("hipotese"), "")
@@ -148,10 +148,10 @@ init python:
         c = universidade_ia_conferencia(sugestao)
         ultimo = c["posicoes_urgentes"][-1]
         if c["minutos_alarmes"]:
-            texto = __("Com a {s}, o último urgente é conferido em {p}º lugar, uns {m} minutos depois. Os alarmes falsos custaram {f} minutos de conferência. Nenhum chamado foi fechado.").format(
+            texto = __("Com a {s}, você confere o último chamado urgente em {p}º lugar, depois de uns {m} minutos. Só os alarmes falsos tomaram {f} minutos. Nenhum chamado foi fechado.").format(
                 s=sugestao.upper(), p=ultimo, m=c["minutos_ultimo_urgente"], f=c["minutos_alarmes"])
         else:
-            texto = __("Com a {s} ordenando a conferência, o último urgente só é conferido em {p}º lugar, uns {m} minutos depois. Nenhum chamado foi fechado: a fila só mudou de ordem.").format(
+            texto = __("Com a {s}, você só confere o último chamado urgente em {p}º lugar, depois de uns {m} minutos. Nenhum chamado foi fechado. Só mudou a ordem da fila.").format(
                 s=sugestao.upper(), p=ultimo, m=c["minutos_ultimo_urgente"])
         a["feedback"] = texto
         universidade_marcar(a, __("Ordenei a conferência pela {sugestao}.").format(
@@ -182,7 +182,7 @@ init python:
         for tema, dado in UNIVERSIDADE_TEMAS.items():
             texto += "\n• " + __(dado["titulo"]) + " · " + __(universidade_rotulo_estado(universidade_estado_tema(tema, rota)))
             texto += "\n  " + __(dado["resumo"])
-        texto += "\n\n" + _("Os exemplos são fictícios. Guardar uma folha não aprova nada no estágio: a ideia só vira aplicação numa operação de verdade.")
+        texto += "\n\n" + _("Os exemplos são fictícios. Guardar a folha não aprova nada no estágio. A ideia só conta como aplicada quando você usa no projeto.")
         return {"id": "universidade_ementa_" + rota, "titulo": _("Curso aberto de Computação Aplicada"),
                 "origem": _("Aula aberta da faculdade"), "estado": _("Ementa"), "corpo": texto}
 
@@ -218,16 +218,16 @@ init python:
                 for sugestao, _rotulo in UNIVERSIDADE_IA_SUGESTOES:
                     if sugestao not in a.setdefault("abertos", []):
                         a["abertos"].append(sugestao)
-                a["feedback"] = _("Exemplo: as duas acertaram seis de oito. A deixou passar dois urgentes; B deu dois alarmes falsos. Numa fila de conferência, perder uma urgência custa mais. Ordene a conferência pelas duas e compare.")
+                a["feedback"] = _("As duas acertaram seis de oito. A deixou passar dois urgentes e B deu dois alarmes falsos. Deixar uma urgência passar custa mais. Compare a ordem da fila nas duas sugestões.")
             elif a["tema"] == "hierarquia":
                 a["ordem"] = ["resposta", "lista", "enfeite"]
                 a["guardado"] = True
-                a["feedback"] = _("Exemplo: a resposta da ação vem antes do enfeite. Agora compare com a ordem anterior.")
+                a["feedback"] = _("Aqui você vê primeiro o resultado da ação e depois o enfeite. Compare com a ordem anterior.")
             elif a["tema"] == "criterio":
                 a["antes"], a["depois"] = 3, 3
                 a["defeito"], a["testado"] = False, True
                 a["feedback"] = (_("Na bancada sobraram dois. Na versão corrigida, os três lembretes continuam na lista depois de cancelar.")
-                    if a.get("laboratorio_anterior") else _("Exemplo: ao cancelar, os mesmos três lembretes continuam na lista. Essa comparação pode ser repetida."))
+                    if a.get("laboratorio_anterior") else _("Ao cancelar, os mesmos três lembretes continuam na lista. Você pode repetir o teste pra conferir."))
             else:
                 a["cartoes"] = ["amostra", "rotulos"]
                 a["feedback"] = _("Exemplo: 45 + 30 = 75 minutos. O ensaio de feedback ficou de fora e precisa de outra combinação.")
@@ -268,12 +268,12 @@ init python:
         elif tema == "hierarquia" and acao == "organizar" and valor in a["ordem"]:
             a["ordem"] = [valor] + [i for i in a["ordem"] if i != valor]
             a["feedback"] = (_("A área de resposta ficou no topo. Depois de clicar em Guardar, confira também se o lembrete entrou na lista.")
-                if valor == "resposta" else _("A ordem mudou. Tente encontrar a tarefa e a resposta sem procurar por toda a folha."))
+                if valor == "resposta" else _("A ordem mudou. Dá pra achar de cara a tarefa e a resposta?"))
             nomes = {"resposta": _("a resposta da ação"), "lista": _("a lista"), "enfeite": _("o enfeite")}
             universidade_marcar(a, __("Tentativa própria: pus {item} no topo da folha.").format(item=__(nomes[valor])), a["feedback"])
         elif tema == "hierarquia" and acao == "guardar":
             a["guardado"] = True
-            a["feedback"] = _("Lembrete guardado · apareceu na lista. A mesma resposta precisa ser perceptível sem depender só da cor.")
+            a["feedback"] = _("O lembrete apareceu na lista. Dá pra perceber que ele foi guardado sem depender só da cor?")
             universidade_marcar(a, _("Tentativa própria: guardei um lembrete e procurei a resposta."), a["feedback"])
         elif tema == "criterio" and acao == "defeito":
             a["defeito"] = not a["defeito"]
@@ -284,7 +284,7 @@ init python:
             a["antes"] = 3
             a["depois"] = 2 if a["defeito"] else 3
             a["feedback"] = (_("A tela disse Cancelado, mas um lembrete sumiu. A mensagem não basta para conferir os dados.")
-                if a["defeito"] else _("Cancelado: os mesmos três lembretes continuam. Situação, ação e resultado ficaram verificáveis."))
+                if a["defeito"] else _("Você cancelou e os mesmos três lembretes continuam na lista. Dá pra conferir o que havia antes, o que você fez e o que ficou depois."))
             universidade_marcar(a, (_("Tentativa própria: cancelei na versão que perde um item.") if a["defeito"]
                 else _("Tentativa própria: cancelei na versão que preserva a lista.")), a["feedback"])
         elif tema == "criterio" and acao == "criterio" and valor in ("impressao", "observavel"):
@@ -295,7 +295,7 @@ init python:
             minutos = universidade_minutos_selecionados()
             a["feedback"] = (__ ("{n} de 90 minutos. {consequencia}").format(n=minutos, consequencia=(
                 _("Passou do tempo: escolha o que fica de fora ou combine outro prazo.") if minutos > 90 else
-                _("Cabe no tempo. O que ficou de fora continua precisando de uma conversa."))))
+                _("Cabe no tempo. Agora falta combinar o que fazer com o que ficou de fora."))))
             universidade_marcar(a, _("Tentativa própria: montei a tarde com os cartões."), a["feedback"])
         else:
             return False
@@ -435,7 +435,7 @@ label universidade_conversar_plano(pid, itens):
         $ uni_mentor = getattr(store, AGENDA_MENTORES[current_route()])
         menu:
             "Combinar com a equipe quando retomar “[uni_item]”.":
-                $ renpy.say(uni_mentor, __("Vamos levar “{item}” para a próxima revisão de prioridades. Por enquanto, seguimos com o que coube.").format(item=uni_item))
+                $ renpy.say(uni_mentor, __("Na próxima revisão de prioridades a gente volta a falar de “{item}”. Por enquanto, vamos seguir com o que coube no plano.").format(item=uni_item))
                 $ universidade_registrar_operacao(current_route(), "renegociar", {"plano": pid, "observacoes": {"renegociar": __("Combinei com {nome} retomar “{item}” na próxima revisão.").format(nome=im_nome(AGENDA_MENTORES[current_route()]), item=uni_item)}})
             "Seguir com o plano atual.":
                 pass

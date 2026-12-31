@@ -86,10 +86,10 @@ init python:
         if not registro:
             return ""
         if registro["observado"] == "intacto":
-            return _("Na comparação das duas fichas, a recusa deixou o cadastro intacto.")
+            return _("Comparamos as duas fichas. Depois da recusa, o cadastro continuou igual.")
         if registro.get("reconferido"):
-            return _("Na comparação das duas fichas, a ficha recusada chegou a ficar gravada. Depois da troca de ordem, o cadastro ficou intacto.")
-        return _("Na comparação das duas fichas, a ficha recusada ficou gravada e a pendência foi anotada.")
+            return _("Quando comparamos as duas fichas, vimos que a recusada ficou gravada. A gente trocou a ordem das etapas e, dessa vez, a recusa deixou o cadastro intacto.")
+        return _("Comparamos as duas fichas e vimos que a recusada ficou gravada. A gente anotou essa pendência.")
 
     def sa_evo_caso_pendente(avaliacao):
         """Primeiro caso que não foi aprovado: falha observada, depois acordo pendente,
@@ -108,38 +108,38 @@ init python:
         aprovados = sum(1 for c in casos.values() if c["resultado"] == "aprovado")
         demonstrada = projeto_entrega("saude") is not None
         if demonstrada:
-            evidencia = _("{n} de {total} casos de cadastro aprovados na cópia demonstrada.").format(n=aprovados, total=total)
+            evidencia = _("Na cópia que a gente mostrou, passaram {n} de {total} casos de cadastro.").format(n=aprovados, total=total)
             comparacao = sa_evo_comparacao_texto()
             if comparacao:
                 evidencia += " " + comparacao
         else:
-            evidencia = _("Nenhuma revisão do cadastro foi incorporada à demonstração.")
+            evidencia = _("Nenhuma versão do cadastro entrou na demonstração.")
         resultado, caso = sa_evo_caso_pendente(avaliacao) if demonstrada else (None, None)
         fora = sa_evo_plano_fora()
         if not demonstrada:
             pendencia = _("O cadastro ficou fora da demonstração.")
-            proxima = _("Abrir a bancada, rodar os casos de cadastro e incorporar a revisão à demonstração.")
+            proxima = _("Abrir a bancada, rodar os casos de cadastro e incluir essa versão na demonstração.")
         elif resultado == "falhou":
-            pendencia = _("{titulo}: a ficha recusada ficou gravada na cópia e isso continua aberto.").format(titulo=caso["titulo"])
+            pendencia = _("Em “{titulo}”, a ficha recusada ficou gravada na cópia. Falta corrigir isso.").format(titulo=caso["titulo"])
             proxima = _("Repetir “{titulo}” depois de corrigir a ordem das etapas.").format(titulo=caso["titulo"])
         elif resultado == "pendente":
-            pendencia = _("{titulo}: depende de confirmar com a equipe clínica a alternativa sem CPF.").format(titulo=caso["titulo"])
+            pendencia = _("Para “{titulo}”, falta a equipe clínica confirmar o que fazer quando a pessoa vem sem CPF.").format(titulo=caso["titulo"])
             proxima = _("Repetir “{titulo}” quando a equipe clínica confirmar a regra.").format(titulo=caso["titulo"])
         elif resultado == "desatualizado":
-            pendencia = _("{titulo}: foi rodado numa sequência antiga e precisa ser repetido.").format(titulo=caso["titulo"])
+            pendencia = _("A gente testou “{titulo}” na ordem antiga. Tem que testar de novo.").format(titulo=caso["titulo"])
             proxima = _("Repetir “{titulo}” na sequência demonstrada.").format(titulo=caso["titulo"])
         elif resultado == "nao_observado":
-            pendencia = _("{titulo}: ainda não foi rodado.").format(titulo=caso["titulo"])
-            proxima = _("Rodar “{titulo}” na bancada e incorporar o resultado à demonstração.").format(titulo=caso["titulo"])
+            pendencia = _("A gente ainda não rodou “{titulo}”.").format(titulo=caso["titulo"])
+            proxima = _("Rodar “{titulo}” na bancada e mostrar o resultado na demonstração.").format(titulo=caso["titulo"])
         elif fora:
             itens = _(" e ").join(fora)
-            pendencia = _("Ficou fora do plano da primeira entrega algo que as doutoras tinham confirmado: {itens}.").format(itens=itens)
+            pendencia = _("As doutoras já tinham confirmado {itens}. Isso ficou fora do plano da primeira entrega.").format(itens=itens)
             proxima = _("Levar {itens} ao próximo planejamento da equipe.").format(itens=itens)
         elif store.s14_acordo_escopo == "base_primeiro":
-            pendencia = _("A integração com o Adeus Cigarro continua adiada: falta investigar o que dá para fazer.")
-            proxima = _("Marcar com a equipe clínica a investigação da integração com o Adeus Cigarro.")
+            pendencia = _("A integração com o Adeus Cigarro ficou pra depois. Ainda falta ver o que dá pra fazer.")
+            proxima = _("Combinar com a equipe clínica quando estudar a integração com o Adeus Cigarro.")
         else:
-            pendencia = _("Esta bancada só cobre o cadastro, com cinco casos fictícios. O resto do sistema não foi ensaiado aqui.")
+            pendencia = _("Aqui na bancada a gente só testou o cadastro, com cinco casos fictícios. O resto do sistema ficou de fora.")
             proxima = _("Repetir os cinco casos sempre que o cadastro mudar.")
         return {"nivel": sa_evo_nivel(), "aprovados": aprovados, "total": total,
                 "evidencia": evidencia, "pendencia": pendencia, "proxima": proxima}
