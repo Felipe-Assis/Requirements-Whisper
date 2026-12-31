@@ -56,7 +56,7 @@ define CEL_AVISOS = {
     ("joguinhos", "novo"): _("Tem jogo novo no celular"),
     ("copa", "novo"): _("O botão virou “Enviar pedido”"),
     ("copa", "sabado"): _("Sábado, às 14h e às 14h30"),
-    ("copa", "horario"): _("Sábado passou para as 16h"),
+    ("copa", "horario"): _("Sábado, jogos às 16h e às 16h30"),
     ("copa", "fim"): _("As três rodadas terminaram"),
     ("joice", "novo"): _("A página está no ar"),
     ("joice", "encomendas"): _("Encomendas: duas por mês"),
