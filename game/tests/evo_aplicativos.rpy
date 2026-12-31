@@ -35,6 +35,27 @@ init python:
         """O aplicativo está no (celular, notebook)?"""
         return tuple(app in rw_apps(ap, cel_rota(), cel_semana()) for ap in ("celular", "notebook"))
 
+    def rw_apl_dados(app):
+        """(aviso já lido, o dado da partida que o aplicativo mostra)"""
+        proprio = {
+            "vagas": lambda: chosen_job,
+            "tocador": lambda: rw_player_selected,
+            "wiki": lambda: list(wiki_feito),
+            "copa": lambda: copa_estado()["politica"],
+            "joice": lambda: favor_historia_valor("pagina_joice", "permissao", None),
+            "contas": lambda: contas_folha("copia")["v"][2],
+            "portal": lambda: portal_senha,
+        }[app]()
+        return any(k[0] == app for k in rw_apps_lidos), proprio
+
+    def rw_apl_estraga(app):
+        """Troca tudo o que o carregamento precisa devolver."""
+        antes = rw_apl_dados(app)
+        store.rw_apps_lidos, store.favores_dados, store.wiki_feito = set(), {}, ["dono"]
+        store.chosen_job, store.rw_player_selected, store.portal_senha = "saude", None, None
+        depois = rw_apl_dados(app)
+        assert antes[0] != depois[0] and antes[1] != depois[1], (app, antes, depois)
+
     def rw_apl_rola(vid):
         """Quanto do texto já passou, de 0 a 1."""
         aj = renpy.get_widget("app_vagas", vid).yadjustment
@@ -56,6 +77,8 @@ init python:
         import renpy.test.testast as ta
         original = getattr(ta.click_mouse, "original", ta.click_mouse)
         def clica(botao, x, y):
+            # Só o próximo clique é observado; os das outras suítes seguem sem passar por aqui.
+            ta.click_mouse = original
             rw_apl_cliques.append((x, y, rw_apl_foco(x, y)))
             return original(botao, x, y)
         clica.original = original
@@ -271,6 +294,76 @@ testsuite evo_aplicativos:
         click id "celular_guardar"
         pause until not screen "celular_inicio"
 
+    # O caminho inteiro nos sete: abrir pelo ícone, mexer, salvar, carregar, fechar e voltar à fala de antes.
+    testcase sete_salvam_carregam_e_voltam_uma_fala:
+        parameter caso = [("vagas", None, 1, "startup", "vagas_ler_corporativo"), ("tocador", "primeiro_favor", 5, "startup", "tocador_faixa_joice_media"), ("wiki", "wiki_central", 3, "corporativo", "wiki_aba_hist"), ("copa", "combinar_copa", 3, "saude", "copa_app_rodadas"), ("joice", "pagina_joice", 3, "saude", "joice_aba_pode"), ("contas", "conta_sopa", 4, "startup", "contas_aba_copia"), ("portal", "portal_aluno", 8, "corporativo", "portal_pag_senha")]
+        $ rw_apl_id, rw_apl_evento, rw_apl_n, rw_apl_rota, rw_apl_toque = caso
+        python:
+            rw_apps_repor()
+            rw_apps_lidos, rw_apps_recados, cel_avisos_vistos = set(), {}, set()
+            rw_apl_semana(rw_apl_n, rw_apl_rota)
+            if rw_apl_evento:
+                rw_app_apresentar(rw_apl_evento, rw_apl_rota, rw_apl_n)
+            else:
+                rw_app_avisar("vagas", "aceita", rw_apl_rota, rw_apl_n)
+            joice_conhecida, atelie_pecas = True, []
+            wiki_feito, co_reg_inspecao, mentoria_passos = [], True, {}
+            portal_senha, rede_convite = None, "contado"
+            rw_player_owned, rw_player_found = True, ["joice_calma", "joice_media"]
+            rw_player_select("joice_calma")
+            if rw_apl_id == "copa":
+                favor_iniciar("copa_aterro")
+                copa_alterar("politica", "ordem_completos")
+            elif rw_apl_id == "joice":
+                favor_iniciar("pagina_joice")
+                favor_retornar("pagina_joice", "preparar")
+                favor_escolher("pagina_joice", "permissao", "usos")
+            elif rw_apl_id == "contas":
+                favor_iniciar("conta_sopa")
+                favor_retornar("conta_sopa", "preparar")
+        advance until "Depois da parada."
+        python hide:
+            renpy._rw_apl_antes = rw_apl_dados(rw_apl_id)
+        assert eval not renpy._rw_apl_antes[0]
+        run Call("celular_abrir")
+        pause until screen "celular_inicio"
+        click id ("celular_app_" + rw_apl_id)
+        pause until eval renpy.get_screen("app_" + rw_apl_id)
+        pause 0.2
+        click id rw_apl_toque
+        pause 0.1
+        if eval rw_apl_id == "contas":
+            click id "contas_B4"
+            pause 0.1
+            click id "contas_abrir_teclado"
+            pause 0.1
+            click id "contas_tecla_6"
+            click id "contas_tecla_5"
+            click id "contas_lancar"
+        elif eval rw_apl_id == "portal":
+            click id "portal_trocar"
+            pause 0.1
+            click id "portal_senha_frase"
+        pause 0.1
+        python hide:
+            renpy._rw_apl_depois = rw_apl_dados(rw_apl_id)
+        assert eval renpy._rw_apl_depois[0] and renpy._rw_apl_depois[1] == {"tocador": "joice_media", "contas": "65", "portal": "frase"}.get(rw_apl_id, renpy._rw_apl_antes[1])
+        run FileSave("evo_sete", confirm=False)
+        run [Function(rw_apl_estraga, rw_apl_id), FileLoad("evo_sete", confirm=False)]
+        pause until eval rw_apl_dados(rw_apl_id) == renpy._rw_apl_depois and renpy.get_screen("app_" + rw_apl_id)
+        pause 0.2
+        screenshot rw_insp.cap("sete_carregou_" + rw_apl_id)
+        click id "celular_voltar"
+        pause until screen "celular_inicio"
+        assert eval not renpy.get_screen("app_" + rw_apl_id)
+        click id "celular_guardar"
+        pause until "Parada dos aplicativos."
+        assert eval rw_apl_dados(rw_apl_id) == renpy._rw_apl_depois
+        run Rollback() until "Depois da parada."
+        assert eval not renpy.get_screen("celular_inicio") and not renpy.get_screen("app_" + rw_apl_id)
+        assert eval rw_apl_dados(rw_apl_id) == renpy._rw_apl_antes
+        run FileDelete("evo_sete", confirm=False)
+
     testcase copa_no_celular:
         parameter maior = [False, True]
         $ persistent.texto_maior = maior
@@ -475,6 +568,56 @@ testsuite evo_aplicativos:
         advance until "Depois da cena." timeout 60
         assert eval copa_estado()["publica"] == 2
         assert eval copa_segunda_rodada() == (list(tabela) if rw_apl_cabe else [960, 990])
+
+    # Inverteu a ordem no notebook e voltou à mesa antes de ligar: os quatro estão pendentes, e tudo segue a ordem nova.
+    testcase copa_volta_antes_de_ligar:
+        parameter esperando = [False, True]
+        python:
+            for cid in ("copa_tomas", "copa_danilo", "copa_renato"):
+                setattr(store, "contato_" + cid, True)
+                contacts.add(cid)
+            rw_apl_semana(4)
+            favor_iniciar("copa_aterro")
+            favor_retornar("copa_aterro", "combinar")
+            copa_alterar("politica", "ordem_completos")
+            copa_alterar("botao", "Enviar pedido")
+            copa_ajudar_testes()
+            copa_horario(870, "Tomás")
+            copa_publicar(1, "organização")
+            favor_retornar("copa_aterro", "conferir")
+            rw_apl_semana(6)
+            im_local = "copa_mesa"
+            copa_preparar_revisao()
+            copa_regua_poe(2, 0, 990)
+            copa_regua_poe(2, 1, 960)
+            copa_alterar("esperando", esperando)
+        assert eval copa_faltam() == list("ABCD")
+        run Call("rw_apl_cena", "copa_encontro_remarcar")
+        advance until screen "copa_site" timeout 60
+        python hide:
+            renpy._rw_apl_falas = " ".join(h.what for h in _history_list)
+        assert eval "Mudou a ordem. Vou confirmar de novo com os quatro." in renpy._rw_apl_falas
+        assert eval ("Pronto, falei com os quatro." in renpy._rw_apl_falas) is esperando
+        assert eval not any(f in renpy._rw_apl_falas for f in ("Três responderam", "deixou a gente no vácuo", "falei com o Palmeiras"))
+        assert eval copa_faltam() == ([] if esperando else list("ABCD"))
+        scroll amount 40 id "copa_conteudo"
+        pause 0.1
+        screenshot rw_insp.cap("copa_avisos_invertida_%s" % esperando)
+        assert "Rodada 2 · v1: 14h / 14h30 → v2: 16h30 / 16h"
+        assert "Resumo · Rodada 2 · v1: 14h / 14h30 → v2: 16h30 / 16h"
+        if eval not esperando:
+            click id "copa_recebimento"
+            advance until screen "copa_site"
+            assert eval any("Falei com os quatro!" in h.what for h in _history_list) and not copa_faltam()
+        run Return(("formato", "comparacao_curta"))
+        pause until eval copa_estado()["formato"] == "comparacao_curta"
+        advance until screen "copa_site"
+        assert eval any("‘Mudou de duas para quatro e meia’" in h.what for h in _history_list)
+        scroll amount 40 id "copa_conteudo"
+        pause 0.1
+        click id "copa_publicar_v2"
+        advance until "Depois da cena." timeout 60
+        assert eval copa_estado()["publica"] == 2 and copa_segunda_rodada() == [990, 960]
 
     testcase copa_salva_carrega_e_volta:
         $ rw_apl_semana(4)

@@ -18,10 +18,11 @@ class Base(unittest.TestCase):
         self.store = SimpleNamespace(
             favores_dados={}, favores_aceitos={}, favores_itens={}, im_semana_atual=0, agenda_semana_atual=1, im_bloco_atual="principal",
             game_hour=15, game_minute=0, rw_apps_eventos={}, im_feitas={}, mentoria_passos={}, wiki_feito=[], co_reg_inspecao=False,
-            co_farol_iniciado=False, co_homenagem_jorge="", co_conq_memoria=False, rede_convite=None, momentos_vistos=[], portal_senha=None)
+            co_farol_iniciado=False, co_homenagem_jorge="", co_conq_memoria=False, co_ensaio_decidido_por="", rede_convite=None, momentos_vistos=[], portal_senha=None)
         s = self.store
         self.ns = {"store": s, "_": lambda t: t, "__": lambda t: t, "current_route": lambda: "saude",
                    "app_semana": lambda: max(s.agenda_semana_atual, s.im_semana_atual),
+                   "config": SimpleNamespace(overlay_screens=[]),
                    "renpy": SimpleNamespace(image=lambda *a: None, get_screen=lambda *a: SimpleNamespace(scope=self.tela)), **NOMES}
         self.tela = {}
         load_init("game/logic/favores.rpy", self.ns)
@@ -105,6 +106,18 @@ class WikiTests(Base):
                     self.assertLessEqual(max(semanas), semana)
                     self.assertEqual(self.ns["wiki_ficha"]("trg")[1:3], (h[0][1], h[0][0]))
 
+    def test_a_pagina_da_tia_neide_nao_conta_o_que_ainda_vem(self):
+        """A Ingrid grava o causo na quarta da semana 5, depois do ensaio de segunda; as visualizações são fala do Jorge."""
+        self.store.co_homenagem_jorge, self.store.co_conq_memoria = "wiki", True
+        for semana, ensaio in itertools.product(range(3, 9), ("", "equipe", "voce")):
+            if semana < 5 and ensaio or semana > 5 and not ensaio:
+                continue
+            self.semana(semana)
+            self.store.co_ensaio_decidido_por = ensaio
+            with self.subTest(semana=semana, ensaio=ensaio):
+                self.assertEqual("neide" in self.ns["wiki_paginas"](), bool(ensaio))
+                self.assertNotIn("visualizações", self.texto("neide"))
+
     def test_a_data_falta_so_na_copia_da_wiki(self):
         self.semana(3)
         self.store.rw_apps_eventos = {"wiki_central": 2}
@@ -116,7 +129,7 @@ class WikiTests(Base):
 
 
 class CopaTests(Base):
-    ARQUIVOS = ("game/data/campeonato.rpy", "game/logic/campeonato.rpy")
+    ARQUIVOS = ("game/data/campeonato.rpy", "game/logic/campeonato.rpy", "game/story/favores/gestos_copa_mostra.rpy", "game/scripts/mechanics/campeonato.rpy")
 
     def c(self, nome, *a):
         return self.ns["copa_" + nome](*a)
@@ -164,6 +177,16 @@ class CopaTests(Base):
         self.assertEqual(len([m for m in self.c("impedimentos", 2) if "Falta confirmação" in m]), 4)
         self.c("confirmar_recebimento", "D", "Renato")
         self.assertTrue(self.c("publicar", 2, "jogador"))
+
+    def test_o_celular_do_renato_mostra_a_ordem_que_vai_ao_ar(self):
+        for a, b, horas, comeco in ((960, 990, "16h / 16h30", "Mudou de duas para quatro."), (990, 960, "16h30 / 16h", "Mudou de duas para quatro e meia.")):
+            self.pronta()
+            self.c("regua_poe", 2, 0, a)
+            self.c("regua_poe", 2, 1, b)
+            for formato in ("comparacao_curta", "contexto_resumo"):
+                with self.subTest(a=a, formato=formato):
+                    self.assertIn("v1: 14h / 14h30 → v2: " + horas, " ".join(self.c("aviso_linhas", formato)))
+            self.assertEqual(self.c("aviso_comeco", "comparacao_curta"), comeco)
 
     def test_sem_abrir_o_aplicativo_vale_a_proposta_do_tomas(self):
         self.pronta()
@@ -236,7 +259,7 @@ class ContasTests(Base):
                 self.ns["favor_escolher"]("conta_sopa", "copia", self.folha(v, 4, False, cima))
                 self.c("ate", ate)
                 f = self.c("folha", "copia")
-                igual = v[:4] == ("260", "80", "60", "80") and self.c("brl", self.c("total", f)) == "480" and not cima
+                igual = v[:4] == ("260", "80", "60", "80") and self.c("brl", self.c("total", f)) == "480" and not cima and not v[4]
                 with self.subTest(v=v, ate=ate, cima=cima):
                     if "Igual ao papel" in self.fala():
                         self.assertTrue(igual)
@@ -250,6 +273,13 @@ class ContasTests(Base):
                     if "as quatro contas" in explica:
                         self.assertEqual(self.c("quantas", f), 4)
                     self.assertEqual("Gás está na linha 5" in explica, bool(v[3]) and ate == 4)
+
+    def test_conta_a_mais_fora_da_soma_nao_bate_com_o_papel(self):
+        for extra, ate in (("60 reais", 6), ("10", 5), ("0", 6)):
+            f = self.folha(("260", "80", "60", "80", extra), ate, False)
+            with self.subTest(extra=extra, ate=ate):
+                self.assertFalse(self.c("igual", f))
+                self.assertEqual(self.c("bate", f), "O total é o mesmo, mas tem uma conta a mais na folha.")
 
     def test_lancar_diz_o_total_de_verdade(self):
         self.favor("preparar")
