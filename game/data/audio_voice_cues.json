@@ -11,7 +11,7 @@
     "text": "Pode contar comigo também, viu? Ah, e se der, deixa a tela inicial verdinha? Combina com saúde. (risos)",
     "reaction": "risada_curta",
     "reason": "Rubrica `(risos)` após a brincadeira da tela verde.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:197"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:200"
   },
   {
     "character": "developer_test",
@@ -396,14 +396,14 @@
     "text": "Boa. Vou anotar os avisos que fazem falta no plantão e os relatórios que a doutora leva pra diretoria.",
     "reaction": "concordancia",
     "reason": "Aprova o equilíbrio proposto entre notificações e relatórios, sem escolher apenas uma médica.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:125"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:127"
   },
   {
     "character": "doutora_1",
     "text": "Finalmente alguém me entende! Sem indicador clínico e sem relatório que eu possa personalizar, o sistema perde o sentido para mim. Eu tenho que prestar contas e publicar pesquisa.",
     "reaction": "concordancia_aham",
     "reason": "Concorda expressamente com a prioridade de relatórios defendida pelo jogador neste ramo.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:128"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:130"
   },
   {
     "character": "developer_requirements",
@@ -748,7 +748,7 @@
     "text": "Perdi tudo. Aí tive que perguntar tudo de novo pra ele, coitado, com a sala de espera cheia.",
     "reaction": "suspiro",
     "reason": "Lembra de ter perdido a entrevista inteira; desabafo cansado.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:64",
     "curation": "e7-20261114"
   },
   {
@@ -756,7 +756,7 @@
     "text": "Só não me deixa de fora, hein? Eu preciso dos avisos de rotina!",
     "reaction": "risadinha",
     "reason": "Cobrança em tom de brincadeira (hein?).",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:129",
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:131",
     "curation": "e7-20261114"
   },
   {
@@ -860,7 +860,7 @@
     "text": "É chato mesmo, eu sei. Mas um requisito mal escrito dá problema por meses!",
     "reaction": "suspiro",
     "reason": "Admite que revisar é chato antes de defender a revisão.",
-    "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:225",
+    "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:235",
     "curation": "e7-20261114"
   },
   {

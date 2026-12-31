@@ -117,9 +117,9 @@
       "escolha": {
         "pergunta": "Como você começa a entrevista?",
         "opcoes": [
-          {"texto": "Pergunto quais funções elas gostariam de ter no sistema novo.", "efeito": "Chega uma lista de funções sem o motivo, e Emily sussurra para você voltar atrás e pedir um caso real."},
-          {"texto": "Peço que contem uma situação recente em que o sistema atual atrapalhou o atendimento.", "efeito": "Nathalia conta do histórico perdido e Michelle dos dados alterados sem registro; é o melhor caminho."},
-          {"texto": "Pergunto se preferem um sistema com uma tela só ou com várias abas.", "efeito": "A pergunta já traz uma solução pronta, e a conversa precisa ser refeita."}
+          {"texto": "O que mais atrapalha vocês no sistema?", "efeito": "Vem uma lista de reclamações, sem dizer com quem foi nem o que se perdeu. Emily mostra uma resposta dessas e pergunta o que dá para anotar."},
+          {"texto": "Como foi o último atendimento que ele atrapalhou?", "efeito": "Nathalia conta do histórico perdido e Michelle dos dados alterados sem registro; é o melhor caminho."},
+          {"texto": "Que função ajudaria mais no atendimento?", "efeito": "As médicas responderiam já com a solução, e o problema continuaria sem nome."}
         ]
       },
       "cobre": []
@@ -267,11 +267,11 @@
         {"quadro": "saude/00526", "legenda": "Emily pede que você escreva um requisito com critério de aceitação."}
       ],
       "escolha": {
-        "pergunta": "1 de 4 · Qual problema pesa mais neste requisito?",
+        "pergunta": "1 de 4. Duas pessoas vão programar a escala HAD. Em que ponto a conta delas pode sair diferente?",
         "opcoes": [
-          {"texto": "Está bom assim: o cálculo da HAD é conhecido, cada dev sabe fazer.", "efeito": "A revisão guiada mostra que isso deixa lacunas, pois cada dev faria de um jeito."},
-          {"texto": "Acrescentaria que o resultado deve aparecer de forma bonita e intuitiva.", "efeito": "A revisão guiada aponta que \"bonito\" e \"intuitivo\" não dá para testar."},
-          {"texto": "Faltou dizer o que fazer se o paciente não responder todas as perguntas.", "efeito": "É o caminho certo: você registra a dúvida do que o sistema faz com perguntas em branco."}
+          {"texto": "No nome da escala que aparece na tela.", "efeito": "O nome já está escrito. Emily abre uma ficha de teste com uma resposta em branco."},
+          {"texto": "No dia em que a escala é preenchida.", "efeito": "O dia não entra na soma, só as respostas. Emily abre a mesma ficha de teste."},
+          {"texto": "No paciente que para no meio da escala.", "efeito": "É o caminho certo: falta dizer o que o sistema faz com perguntas em branco."}
         ]
       },
       "cobre": []
@@ -436,18 +436,18 @@
         }
       ],
       "escolha": {
-        "pergunta": "O que você diz para a médica fazer hoje?",
+        "pergunta": "Qual é a primeira coisa que a médica faz hoje?",
         "opcoes": [
           {
-            "texto": "Continuar usando, mas tirando o nome dos pacientes antes de colar.",
+            "texto": "Continuar, sem o nome dos pacientes.",
             "efeito": "Joseph lembra a ficha inventada: com idade, bairro, trabalho e grupo de quarta, sobrou uma pessoa só."
           },
           {
-            "texto": "Parar por enquanto, avisar a encarregada de dados e pedir um ambiente aprovado.",
+            "texto": "Contar para a encarregada de dados.",
             "efeito": "A Dra. Nathalia passa a lista do que mandou, com a hora, e pede a ferramenta à direção por escrito."
           },
           {
-            "texto": "Instalar um modelo aberto numa máquina do Instituto e trocar hoje mesmo.",
+            "texto": "Trocar por um modelo do Instituto.",
             "efeito": "Lucas pergunta quem cuidaria dessa máquina na semana seguinte. E o erro do adesivo continuaria lá."
           }
         ]

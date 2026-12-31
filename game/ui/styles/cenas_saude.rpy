@@ -254,3 +254,18 @@ transform reuniao_perto:
     xanchor 0.5 xpos 1550
     yanchor 1.0 ypos 800
     zoom 0.93
+
+# Quem pergunta com uma folha aberta (LEITURA_OPCOES) fica à direita dela. Na bancada, pose "mesa".
+# Na entrevista, o quadro inteiro de Emily vem para perto, espelhado: ela olha para a folha.
+transform sa_leitura_perto:
+    subpixel True
+    xanchor 0.5 xpos 1570
+    yanchor 1.0 ypos 905
+    zoom 0.94
+
+transform sa_entrevista_perto:
+    subpixel True
+    xanchor 0.0 xpos 0
+    yanchor 0.0 ypos -130
+    zoom 1.0
+    xzoom -1.25 yzoom 1.25
