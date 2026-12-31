@@ -320,6 +320,8 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
                     elif not pendente_local:
                         if chat_contato_ativo == "vo" and vo_pode_ligar():
                             use chat_opcao(__("Ligar de volta"), Return(("ligar", "vo_s3")), "chat_ligar", tam)
+                        elif chat_contato_ativo == "vo" and vo_espera():
+                            text _("Hoje não é um bom dia para ligar. Dá para falar com ela depois.") style "cel_escuro" size tam - 2 color "#3c4452" id "chat_outro_dia"
                         if opcoes or assuntos:
                             text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "cel_escuro" size tam - 2 color "#3c4452"
                             viewport:
