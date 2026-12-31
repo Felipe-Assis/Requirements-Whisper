@@ -31,6 +31,8 @@ label im_intermissao(semana):
         return
     if semana == 2:
         call vo_audio_s2 from _im_vo_audio
+    elif semana == 6:
+        $ print_voltar()
     $ renpy.dynamic("im_musica_antes")
     $ im_musica_antes = renpy.music.get_playing()
     if im_bloco_concluido(semana, "principal"):

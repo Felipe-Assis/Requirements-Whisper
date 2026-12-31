@@ -104,7 +104,9 @@ screen chat_balao(mensagem, indice, mensagens, tam):
                         background Fixed(Solid("#0000000f"), Solid(cel_cor(), xsize=4))
                         padding (14, 6, 10, 6)
                         text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
-                if isinstance(mensagem["foto"], dict):
+                if mensagem["foto"] in ("print:antes", "print:depois"):
+                    add print_imagem(mensagem["foto"], 420, 302 if mensagem["foto"] == "print:antes" else 160) alt mensagem["texto"]
+                elif isinstance(mensagem["foto"], dict):
                     add foto_imagem(mensagem["foto"], 420, 260) alt mensagem["texto"]
                 elif mensagem["foto"] and renpy.loadable(mensagem["foto"]):
                     add Transform(mensagem["foto"], xysize=(420, 260), fit="cover") alt mensagem["texto"]
