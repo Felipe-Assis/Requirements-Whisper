@@ -44,6 +44,7 @@ def main():
     pecas = re.findall(r'<pre id="(\w+)">([^<]+)</pre>', dom)
     if "<title>pronto</title>" not in dom or not pecas:
         raise SystemExit("A página não terminou de desenhar.")
+    gravadas = 0
     for nome, dados in pecas:
         if op.so and nome not in op.so:
             continue
@@ -54,11 +55,14 @@ def main():
         else:
             # A brasa é só um brilho borrado: com perda fica igual e bem menor.
             im.save(destino, lossless=nome != "brasa", quality=90, method=6)
-    # Fundo dos textos da arena, esticado por Frame.
-    etiqueta = Image.new("RGBA", (48, 48), (4, 18, 26, 0))
-    ImageDraw.Draw(etiqueta).rounded_rectangle((0, 0, 47, 47), 16, fill=(4, 18, 26, 224))
-    etiqueta.save(SAIDA / "etiqueta@2.webp", lossless=True, method=6)
-    print(json.dumps({"pecas": len(pecas), "bytes": sum(f.stat().st_size for f in SAIDA.glob("*.webp"))}))
+        gravadas += 1
+    if not op.so or "etiqueta" in op.so:
+        # Fundo dos textos da arena, esticado por Frame.
+        etiqueta = Image.new("RGBA", (48, 48), (4, 18, 26, 0))
+        ImageDraw.Draw(etiqueta).rounded_rectangle((0, 0, 47, 47), 16, fill=(4, 18, 26, 224))
+        etiqueta.save(SAIDA / "etiqueta@2.webp", lossless=True, method=6)
+        gravadas += 1
+    print(json.dumps({"gravadas": gravadas, "bytes": sum(f.stat().st_size for f in SAIDA.glob("*.webp"))}))
 
 
 if __name__ == "__main__":

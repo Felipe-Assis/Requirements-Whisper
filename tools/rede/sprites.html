@@ -76,9 +76,9 @@ grava('anel',128,128,24,i=>anel((i+1)/24));
 grava('aro',100,100,1,()=>{g.strokeStyle=C.luz;g.lineWidth=5;g.setLineDash([12,8]);g.beginPath();g.arc(0,0,42,0,7);g.stroke()});
 grava('lugar',116,116,1,()=>{g.strokeStyle=C.luz;g.lineWidth=4;g.setLineDash([10,8]);g.beginPath();g.roundRect(-52,-52,104,104,14);g.fillStyle=C.ctr;g.fill();g.stroke()});
 grava('treino',90,90,1,()=>{g.fillStyle='#7a1f30';g.beginPath();g.arc(0,0,42,0,7);g.fill();icone('rosto',0,0,52,C.papel)});
-for(const k of['sms','backup','rosto','alerta','cadeado','luz','registro'])grava('icone_'+k,64,64,1,()=>icone(k,0,0,52,k==='alerta'||k==='rosto'?C.luz:C.txt));
+for(const k of['sms','backup','rosto','alerta','cadeado','registro'])grava('icone_'+k,64,64,1,()=>icone(k,0,0,52,k==='alerta'||k==='rosto'?C.luz:C.txt));
 /* ícones das fichas, em tinta escura sobre papel */
-for(const k of['senha','email','sms','app','chave','rosto','troca','sessao','papeis','registro','alerta','backup','luz'])grava('ficha_'+k,64,64,1,()=>icone(k,0,0,54,'#8c2a17'));
+for(const k of['senha','email','sms','app','chave','rosto','troca','sessao','papeis','registro','alerta','backup'])grava('ficha_'+k,64,64,1,()=>icone(k,0,0,54,'#8c2a17'));
 grava('tiro',40,8,1,()=>{g.strokeStyle=C.luz;g.lineWidth=7;g.lineCap='round';g.beginPath();g.moveTo(-15,0);g.lineTo(15,0);g.stroke()});
 for(const[k,c]of[['luz',C.luz],['traca',C.traca],['papel',C.papel]])grava('faisca_'+k,12,12,3,i=>{g.fillStyle=c;g.beginPath();g.arc(0,0,5-i*1.4,0,7);g.fill()});
 for(const s of[1,2,3])grava('fundo'+s,1664,754,1,()=>corredor(s),1,1.2);
