@@ -45,7 +45,7 @@ label co_11_inspecao:
     with corp_corte
     menu (tipo="trabalho", questao="co_ok_insp_ausente", coluna=CO_OPCOES):
         "O que falta no RF-05?"
-        "Até quando dá para reabrir." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
+        "Até quando dá para reabrir." (ajuda=True, orientacao=_("O texto já diz quem reabre e em que estado está o chamado. Faltam prazo, exigência de motivo e destino da solução anterior.")):
             $ co_acerto("co_ok_insp_ausente")
             show co_qualidade neutral at corp_pos(1560, 0.62)
             co_qualidade "Exato, isso é informação ausente. O [NOME_CO_DEV] ia escolher 30 dias, e a [NOME_CO_SUPERVISORA] espera 7."
@@ -247,7 +247,7 @@ label co_caso_rf05.pergunta:
                 jump co_caso_rf05.outra_vez
             co_qualidade "Precisa. Está no fim da frase nova."
             jump co_caso_rf05.pergunta
-        "Onde fica guardada a solução anterior." (ajuda=True, orientacao=_("A proposta já traz prazo e motivo. Ela não diz se a solução anterior some, muda de lugar ou continua no histórico.")):
+        "O que acontece com a solução anterior." (ajuda=True, orientacao=_("A proposta já traz prazo e motivo. Ela não diz se a solução anterior some, muda de lugar ou continua no histórico.")):
             $ leitura_certo()
     show co_qualidade neutral at corp_pos(1560, 0.62)
     co_qualidade "Isso. Informação ausente é assim: a frase parece inteira, e a falta só aparece na hora de testar. Anota aí."

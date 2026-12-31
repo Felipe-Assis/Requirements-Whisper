@@ -114,7 +114,7 @@ label co_13_arquitetura:
             $ co_acerto("co_ok_auditoria")
             co_qualidade "Isso, cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá."
             co_qualidade "Registro que dá para apagar não serve para auditoria."
-        "Uma linha por mudança, corrigida pelo admin.":
+        "Uma linha por mudança, editável pelo admin.":
             $ co_erro("co_ok_auditoria")
             hide co_qualidade
             show co_legado serious at corp_pos(1560, 0.62)
@@ -267,18 +267,18 @@ label co_caso_auditoria:
 label co_caso_auditoria.pergunta:
     menu (tipo="trabalho", questao="co_ok_auditoria", coluna=CO_OPCOES):
         co_qualidade "Ele clicou no chamado errado e quer consertar. O que acontece com a linha das 10h02?"
-        "Continua igual, e entra outra às 10h05." (ajuda=True, orientacao=_("O engano aconteceu às 10h02 e a correção às 10h05. Guardar as duas linhas permite explicar o que cada pessoa viu em cada hora.")):
-            $ leitura_certo()
-        "Troca para Em atendimento, com a hora nova.":
-            if leitura_errar("troca"):
-                jump co_caso_auditoria.outra_vez
-            co_qualidade "E quem abriu o chamado às 10h03 e leu Resolvido? A auditoria ia achar que essa pessoa inventou."
-            jump co_caso_auditoria.pergunta
         "Sai do histórico, e entra outra às 10h05.":
             if leitura_errar("apaga"):
                 jump co_caso_auditoria.outra_vez
             co_qualidade "Aí some o engano, e some também quem se enganou. Na auditoria, quem vai ter que explicar é a [NOME_CO_SUPERVISORA]."
             jump co_caso_auditoria.pergunta
+        "Troca para Em atendimento, com a hora nova.":
+            if leitura_errar("troca"):
+                jump co_caso_auditoria.outra_vez
+            co_qualidade "E quem abriu o chamado às 10h03 e leu Resolvido? A auditoria ia achar que essa pessoa inventou."
+            jump co_caso_auditoria.pergunta
+        "Continua igual, e entra outra às 10h05." (ajuda=True, orientacao=_("O engano aconteceu às 10h02 e a correção às 10h05. Guardar as duas linhas permite explicar o que cada pessoa viu em cada hora.")):
+            $ leitura_certo()
     co_qualidade "As duas ficam. A correção é mais uma linha. É isso que quer dizer histórico só de inclusão."
     return
 

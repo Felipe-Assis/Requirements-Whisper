@@ -481,6 +481,8 @@ label co_caso_janela.pergunta:
                 jump co_caso_janela.outra_vez
             co_mentora "Um já é mais que zero. Se a gente muda a conta de madrugada, para que combinou antes?"
             jump co_caso_janela.pergunta
+        "Voltar a carga, e anotar o número dele." (ajuda=True, orientacao=_("O plano para com qualquer registro corrompido. Um registro já passa do limite, e a carga volta sem desfazer os outros passos.")):
+            $ leitura_certo()
         "Seguir, que chamado de 2009 ninguém abre.":
             if leitura_errar("antigo"):
                 jump co_caso_janela.outra_vez
@@ -488,8 +490,6 @@ label co_caso_janela.pergunta:
             "{i}O telefone no viva-voz dá sinal. É a [NOME_CO_SUPERVISORA], que ouviu tudo pela linha aberta.{/i}"
             co_supervisora "(telefone) A auditoria interna consulta, sim! E o critério que passou no CAB diz zero registro corrompido."
             jump co_caso_janela.pergunta
-        "Voltar a carga, e anotar o número dele." (ajuda=True, orientacao=_("O plano para com qualquer registro corrompido. Um registro já passa do limite, e a carga volta sem desfazer os outros passos.")):
-            $ leitura_certo()
     show co_mentora neutral at corp_pos(1560, 0.58)
     co_mentora "Volta. O limite foi aprovado na quinta, com todo mundo descansado. Isso é um critério de parada."
     co_mentora "Ninguém precisa ser herói às 2h da manhã."

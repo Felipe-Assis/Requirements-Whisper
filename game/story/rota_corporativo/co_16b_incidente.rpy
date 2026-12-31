@@ -283,8 +283,8 @@ label co_16b_regra:
     show screen leitura_papel(_("Às três da manhã"), _("Uma pessoa liga, diz que é da empresa e pede senha. Quem atende está sozinho, com fila."), largura=CO_PAPEL)
     with corp_corte
     menu (tipo="trabalho", questao="co_inc_ok_regra", coluna=CO_OPCOES):
-        "Que regra vale para trocar senha por telefone?"
-        "Conferir CPF e nascimento, e trocar.":
+        "A senha só muda depois de confirmar a identidade. Que caminho a central usa?"
+        "Conferir CPF e data de nascimento.":
             $ decisao("co_inc_ok_regra", False)
             "{i}Antes de fechar a regra, você manda a ideia para a [NOME_CO_QUALIDADE]: “Dá para pedir CPF e data de nascimento antes de trocar a senha?”{/i}"
             $ papo_responder("co_qualidade", "co_s6_senha:eu", _("Dá para pedir CPF e data de nascimento antes de trocar a senha?"))
@@ -297,13 +297,13 @@ label co_16b_regra:
             hide co_qualidade
             show co_supervisora thinking at corp_pos(1560, 0.60)
             with dissolve
-        "Ligar para o número do cadastro, e trocar." (ajuda=True, orientacao=_("Uma boa conferência usa um caminho que a empresa já conhecia antes da ligação, como o número do cadastro ou o gestor. E ela precisa dizer o que fazer quando não dá para confirmar, para ninguém decidir com pressa.")):
+        "Ligar para o número do cadastro." (ajuda=True, orientacao=_("Uma boa conferência usa um caminho que a empresa já conhecia antes da ligação, como o número do cadastro ou o gestor. E ela precisa dizer o que fazer quando não dá para confirmar, para ninguém decidir com pressa.")):
             $ co_inc_ok_regra = True
             $ decisao("co_inc_ok_regra", True)
             show co_supervisora neutral at corp_pos(1560, 0.60)
             co_supervisora "Essa funciona até com sono. Dá pra seguir sem ter que adivinhar nada."
             co_supervisora "E, se ninguém atender lá, não troca: vai pro plantão."
-        "Ligar para o número que ela passar, e trocar.":
+        "Ligar para o número que ela passar.":
             $ decisao("co_inc_ok_regra", False)
             hide co_supervisora
             show co_dev serious at corp_pos(1560, 0.60)

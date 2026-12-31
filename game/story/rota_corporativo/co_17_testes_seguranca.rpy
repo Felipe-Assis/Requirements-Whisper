@@ -119,7 +119,7 @@ label co_17_testes_seguranca:
     $ cam25_sai()
     hide co_dev
     show co_qualidade thinking at corp_pos(1560, 0.64)
-    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê as tabelas do SGC.\nA rotina das 72 h agora grava descrição.\nO CAB é na quinta."), largura=CO_PAPEL)
+    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê os chamados. A rotina das 72 h grava descrição. O relatório mensal lê esse campo. Até quinta só cabe parte dos testes."), largura=CO_PAPEL)
     with corp_corte
     menu (tipo="trabalho", questao="co_ok_regressao", coluna=CO_OPCOES):
         "Além dos testes novos, o que roda antes da janela?"
@@ -360,13 +360,13 @@ label co_caso_perfis:
 label co_caso_perfis.pergunta:
     menu (tipo="trabalho", questao="co_ok_rbac", coluna=CO_OPCOES):
         co_qualidade "Esse aqui eu inventei: o atendente chama direto o endereço. Passou?"
+        "Falhou: a trilha perdeu a tentativa." (ajuda=True, orientacao=_("A recusa está certa, porque o chamado é de outro setor. A matriz também pede que a tentativa negada vire uma linha na trilha, e essa linha não apareceu.")):
+            $ leitura_certo()
         "Passou: a tela negou o acesso.":
             if leitura_errar("tela"):
                 jump co_caso_perfis.outra_vez
             co_qualidade "Negou. E amanhã, como é que eu fico sabendo que alguém tentou?"
             jump co_caso_perfis.pergunta
-        "Falhou: a trilha perdeu a tentativa." (ajuda=True, orientacao=_("A recusa está certa, porque o chamado é de outro setor. A matriz também pede que a tentativa negada vire uma linha na trilha, e essa linha não apareceu.")):
-            $ leitura_certo()
         "Falhou: o atendente devia entrar.":
             if leitura_errar("entra"):
                 jump co_caso_perfis.outra_vez
@@ -386,7 +386,7 @@ label co_caso_perfis.outra_vez:
 
 label co_caso_regressao:
     $ leitura_enganos = []
-    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê as tabelas do SGC.\nA rotina das 72 h agora grava descrição.\nO CAB é na quinta."), _("Senha sem descrição: antes 300, depois 0."), rotulo=_("Relatório mensal, com o Compasso desligado"), largura=CO_PAPEL)
+    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê os chamados. A rotina das 72 h grava descrição. O relatório mensal lê esse campo. Até quinta só cabe parte dos testes."), _("Sem descrição no relatório: 300, depois 0."), rotulo=_("Os mesmos 300 chamados, Compasso desligado"), largura=CO_PAPEL)
     with dissolve
 
 label co_caso_regressao.pergunta:

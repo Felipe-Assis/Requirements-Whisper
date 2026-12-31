@@ -5,12 +5,12 @@ init python in rw_lc:
     PERGUNTAS = {
         "co_ok_criterio": ("co_09_historias", "Agora a parte que mais importa", "compasso_escritorio_janela_manha", 2, 1),
         "co_ok_insp_ausente": ("co_11_inspecao", "RF-05: O solicitante", "compasso_escritorio_janela_tarde", 0, 2),
-        "co_ok_auditoria": ("co_13_arquitetura", "quer saber quem mudou o quê", "torre_reuniao_dia", 1, 0),
+        "co_ok_auditoria": ("co_13_arquitetura", "quer saber quem mudou o quê", "torre_reuniao_dia", 1, 2),
         "co_ok_abordagem": ("co_16_codificacao", "Antes de digitar a primeira linha", "compasso_escritorio_telas_manha", 2, 1),
         "co_inc_ok_regra": ("co_16b_regra", "Quero uma regra que funcione", "central_atendimento_baia", 1, 2),
-        "co_ok_rbac": ("co_17_testes_seguranca", "São quatro perfis", "compasso_escritorio_quadro_manha", 2, 1),
+        "co_ok_rbac": ("co_17_testes_seguranca", "São quatro perfis", "compasso_escritorio_quadro_manha", 2, 0),
         "co_ok_regressao": ("co_17_testes_seguranca", "Agora a regressão", "compasso_escritorio_quadro_manha", 1, 0),
-        "co_ok_janela": ("co_18_implantacao_avaliacao", "E faltam menos de duas horas", "compasso_escritorio_telas_noite", 0, 2),
+        "co_ok_janela": ("co_18_implantacao_avaliacao", "E faltam menos de duas horas", "compasso_escritorio_telas_noite", 0, 1),
     }
     avisos, falas, medidas = [], [], []
 
@@ -98,14 +98,16 @@ testsuite evo_leitura_corporativo:
         $ renpy._rw_lc_antes = rw_lc.estado(var)
         $ rw_lc.avisos[:] = []
         $ config.notify = rw_lc.anota
-        run FileSave("rw_lc", confirm=False)
         click id ("choice_opcao_%d" % rw_lc.erradas(var, 1)[qual])
         pause until screen "say" and not screen "choice"
         $ rw_lc.falas.append(rw_lc.fala())
         advance until screen "choice"
+        # Salva com um engano feito: ao carregar, repetir o mesmo tem de dar a dica.
+        run FileSave("rw_lc", confirm=False)
         click id ("choice_opcao_%d" % rw_lc.erradas(var, 1)[qual])
         pause until screen "say" and not screen "choice"
         $ rw_lc.falas.append(rw_lc.fala())
+        $ renpy._rw_lc_dica = rw_lc.fala()
         advance until screen "choice"
         click id ("choice_opcao_%d" % rw_lc.erradas(var, 1)[1 - qual])
         pause until screen "say" and not screen "choice"
@@ -125,8 +127,12 @@ testsuite evo_leitura_corporativo:
         run FileLoad("rw_lc", confirm=False)
         pause until screen "choice"
         assert screen "leitura_papel"
-        assert eval leitura_enganos == [] and rw_lc.estado(var) == renpy._rw_lc_antes
+        assert eval len(leitura_enganos) == 1 and rw_lc.estado(var) == renpy._rw_lc_antes
         $ renpy.unlink_save("rw_lc")
+        click id ("choice_opcao_%d" % rw_lc.erradas(var, 1)[qual])
+        pause until screen "say" and not screen "choice"
+        assert eval rw_lc.fala() == renpy._rw_lc_dica
+        advance until screen "choice"
         # A orientação abre pelo teclado, explica e não responde.
         run Function(renpy.set_focus, "choice", "choice_resolver")
         pause 0.2
