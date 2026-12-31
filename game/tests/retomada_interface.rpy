@@ -75,15 +75,13 @@ testsuite retomada_interface:
         click id "pagina_automaticos"
         pause 0.2
         assert eval persistent._file_page == "auto"
-        click id "pagina_rapidos"
-        pause 0.2
-        assert eval persistent._file_page == "quick"
         $ persistent._file_page = "9"
         $ renpy.restart_interaction()
         pause 0.5
         screenshot rw_insp.cap("h_carregar_slot")
         # Pela tela, como a pessoa faria: tocar no slot e responder à confirmação.
         click id "slot_6"
+        click id "partida_continuar"
         pause until screen "confirm"
         assert eval renpy.get_screen("confirm").scope["message"] == layout.LOADING
         pause 0.5
@@ -92,10 +90,16 @@ testsuite retomada_interface:
         pause 0.2
         assert not screen "confirm"
         assert eval rw_h_marca == "depois do save"
+        # "Onde eu parei" ligado, como vem no jogo.
+        $ persistent.rw_retomada_ativa = True
         click id "slot_6"
+        click id "partida_continuar"
         pause until screen "confirm"
         click "Sim"
         pause until eval rw_h_marca == "no slot"
+        pause until eval renpy.get_widget("retomada_resumo", "retomada_continuar") is not None
+        click id "retomada_continuar"
+        pause until eval retomada_volta.dados is None
         pause until screen "say"
         assert eval not renpy.get_screen("load")
         $ persistent._file_page = "1"

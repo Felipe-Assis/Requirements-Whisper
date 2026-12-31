@@ -59,7 +59,7 @@ init python:
             renpy.set_screen_variable("foco", -1, screen="foto_legenda")
             renpy.set_focus("foto_legenda", "foto_campo")
 
-    def foto_titulo(legenda, tamanho, largura):
+    def foto_legenda_curta(legenda, tamanho, largura):
         if not legenda:
             return __("Sem legenda")
         def cabe(texto):
@@ -434,7 +434,7 @@ screen foto_grade(colunas, largura, altura, trocar):
                     fixed:
                         xysize (largura-24, h)
                         add foto_imagem(foto, largura-24, h) align (.5, .5)
-                    text foto_titulo(foto["legenda"], tam, largura-24) substitute False color "#202a37" size tam xmaximum (largura-24)
+                    text foto_legenda_curta(foto["legenda"], tam, largura-24) substitute False color "#202a37" size tam xmaximum (largura-24)
                     text (__("Semana %d") % foto["semana"]) color "#49474a" size (tam-3)
 
 screen foto_cena(cid):

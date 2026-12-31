@@ -54,6 +54,64 @@ init python:
         gl_FragColor = vec4(u_piso.rgb * (1. - .52 * contato) * peso, peso);
     """)
 
+    # Quem traz o próprio assento: a área entre os pés do banco segue a luz até a altura do
+    # assento, junto com o corpo e os calçados.
+    renpy.register_shader("rw.sombra_assento", variables="""
+        varying vec2 v_tex_coord;
+        uniform vec4 u_frente;
+        uniform vec4 u_fundo;
+        uniform vec4 u_corpo;
+        uniform vec4 u_pe_a;
+        uniform vec4 u_pe_b;
+        uniform vec2 u_raio;
+        uniform vec2 u_canto;
+        uniform float u_alto;
+        uniform vec4 u_piso;
+    """, fragment_functions="""
+        float dentro(vec2 p, vec2 a, vec2 b) {
+            vec2 e = b - a;
+            return (e.y * (p.x - a.x) - e.x * (p.y - a.y)) / length(e);
+        }
+        float canela(vec2 p, vec3 pe, vec2 raio) {
+            float a = 0.;
+            for (int i = 0; i < 5; ++i) {
+                float t = float(i) / 4.;
+                vec2 v = (p - pe.xy - raio * 330. * t) / vec2(pe.z * (1. - .2 * t), pe.z * .30);
+                a = max(a, (1. - smoothstep(.5, 1.35, length(v))) * (1. - .25 * t));
+            }
+            return a;
+        }
+        float toque(vec2 p, vec2 c, vec2 r) {
+            vec2 v = (p - c) / r;
+            return exp(-dot(v, v));
+        }
+    """, fragment_300="""
+        vec2 p = v_tex_coord * vec2(2048., 860.) + u_canto;
+        float a = max(canela(p, u_pe_a.xyz, u_raio), canela(p, u_pe_b.xyz, u_raio));
+        for (int i = 0; i < 9; ++i) {
+            float t = float(i) / 8.;
+            vec2 q = p - u_raio * u_alto * t;
+            float d = min(min(dentro(q, u_frente.xy, u_frente.zw), dentro(q, u_frente.zw, u_fundo.xy)),
+                          min(dentro(q, u_fundo.xy, u_fundo.zw), dentro(q, u_fundo.zw, u_frente.xy)));
+            float s = 14. + 20. * t;
+            a = max(a, smoothstep(-s, s, d) * (1. - .12 * t));
+        }
+        if (u_corpo.z > 0.) {
+            for (int i = 0; i < 13; ++i) {
+                float t = float(i) / 12.;
+                float w = u_corpo.z * (1. - .45 * t) * (1. + .25 * t);
+                vec2 v = (p - u_corpo.xy - u_raio * u_corpo.w * t) / vec2(w, w * .30);
+                a = max(a, (1. - smoothstep(.55, 1.25, length(v))) * (1. - .45 * t));
+            }
+        }
+        float contato = max(toque(p, u_pe_a.xy, vec2(u_pe_a.z, 16.)), toque(p, u_pe_b.xy, vec2(u_pe_b.z, 16.)));
+        vec2 base = vec2(46., 15.);
+        contato = max(contato, .8 * max(max(toque(p, u_frente.xy, base), toque(p, u_frente.zw, base)),
+                                        max(toque(p, u_fundo.xy, base), toque(p, u_fundo.zw, base))));
+        float peso = min(.86, u_piso.a * (a + 1.55 * contato));
+        gl_FragColor = vec4(u_piso.rgb * (1. - .52 * contato) * peso, peso);
+    """)
+
     def sombra_pose(tag):
         # Um show sem "at" conserva a posição na imagem, mas esvazia get_at_list.
         posicao = None
@@ -67,32 +125,53 @@ init python:
         imagem = getattr(imagem, "target", None) or imagem
         return getattr(imagem, "filename", None), posicao
 
-    def sombra_projetar(arquivo, lugar, piso, solas):
+    def sombra_piso_do_plano(plano):
+        return SOMBRA_PLANOS.get(plano) if luz_com_shader(renpy.get_renderer_info()) else None
+
+    def sombra_assento(arquivo, piso, vazio=False):
+        """Sombra do assento e de quem está nele, na escala e a partir do canto da arte."""
         raio, cor, forca = piso
-        desenho = Transform(arquivo, shader="rw.sombra_piso", mesh=True,
-            pos=(-512, 1340), xysize=(2048, 420), u_pe_a=solas[0], u_pe_b=solas[1],
-            u_raio=raio, u_piso=tuple(c / 255. for c in cor) + (forca,))
-        # A mesma caixa de 1024 × 1536 e o mesmo movimento da pessoa.
-        sombra = lugar(child=Fixed(desenho, xysize=(1024, 1536)))
+        pes, alto, corpo, calcados = SOMBRA_ASSENTOS[arquivo]
+        if vazio or not corpo:
+            corpo, calcados = (0, 0, 0, 0), (pes[0] + (46,), pes[1] + (46,))
+        largura, altura = renpy.image_size(arquivo)
+        canto = (largura // 2 - 1024, altura - 636)
+        return Transform(Solid("#fff"), shader="rw.sombra_assento", mesh=True,
+            pos=canto, xysize=(2048, 860), u_canto=canto, u_frente=pes[0] + pes[1], u_fundo=pes[2] + pes[3],
+            u_corpo=corpo, u_pe_a=calcados[0] + (0,), u_pe_b=calcados[1] + (0,), u_alto=float(alto),
+            u_raio=(raio[0] / 1500., raio[1] / 1500.), u_piso=tuple(c / 255. for c in cor) + (forca,))
+
+    def sombra_projetar(arquivo, lugar, piso, solas):
+        if arquivo in SOMBRA_ASSENTOS:
+            caixa = renpy.image_size(arquivo)
+            desenho = sombra_assento(arquivo, piso)
+        else:
+            raio, cor, forca = piso
+            caixa = (1024, 1536)
+            desenho = Transform(arquivo, shader="rw.sombra_piso", mesh=True,
+                pos=(-512, 1340), xysize=(2048, 420), u_pe_a=solas[0], u_pe_b=solas[1],
+                u_raio=raio, u_piso=tuple(c / 255. for c in cor) + (forca,))
+        # A mesma caixa e o mesmo movimento da pessoa.
+        sombra = lugar(child=Fixed(desenho, xysize=caixa))
         # Quem já estava andando não volta à porta quando entra outra pessoa.
         sombra.take_state(lugar)
         sombra.take_execution_state(lugar)
         return sombra
 
     def sombra_sincroniza(plano, mancha):
-        piso = SOMBRA_PLANOS.get(plano)
-        if piso and not luz_com_shader(renpy.get_renderer_info()):
-            piso = None
+        piso = sombra_piso_do_plano(plano)
         itens = []
         if piso or mancha:
             for tag in sorted(renpy.get_showing_tags("master")):
                 arquivo, lugar = sombra_pose(tag)
+                arquivo = arquivo if isinstance(arquivo, str) else None
                 if lugar is None or getattr(lugar, "atl", None) is retrato_remoto.atl:
                     continue
                 pos = getattr(getattr(lugar, "context", None), "context", {})
                 antigo = mancha and set(pos) == {"x", "y", "z"}
-                solas = SOMBRA_SOLAS.get(arquivo) if piso and isinstance(arquivo, str) else None
-                if solas:
+                medidas = SOMBRA_ASSENTOS if arquivo in SOMBRA_ASSENTOS else SOMBRA_SOLAS
+                solas = medidas.get(arquivo) if piso else None
+                if solas and medidas is SOMBRA_SOLAS:
                     z = pos.get("z")
                     if getattr(lugar, "atl", None) is chegada_a.atl:
                         if 335 + (min(p[1] for p in solas) - 200) * z > config.screen_height:
@@ -118,8 +197,15 @@ init python:
             else:
                 pos = lugar.context.context
                 z = pos["z"]
-                sombras.append(Transform("images/planos/sombra.webp", zoom=z * 1.6, anchor=(0.5, 0.5),
-                    pos=(pos["x"], int(pos["y"] - 30 * z))))
+                x, y, largo = 0, -30, 1.6
+                if arquivo in SOMBRA_ASSENTOS:
+                    # Sem a projeção, a mancha fica entre os pés do banco.
+                    pes = SOMBRA_ASSENTOS[arquivo][0]
+                    largura, altura = renpy.image_size(arquivo)
+                    x, y = sum(p[0] for p in pes) / 4. - largura / 2., sum(p[1] for p in pes) / 4. - altura
+                    largo = 1.3 * (max(p[0] for p in pes) - min(p[0] for p in pes)) / renpy.image_size("images/planos/sombra.webp")[0]
+                sombras.append(Transform("images/planos/sombra.webp", zoom=z * largo, anchor=(0.5, 0.5),
+                    pos=(int(pos["x"] + x * z), int(pos["y"] + y * z))))
         grupo = Fixed(*sombras, xysize=(config.screen_width, config.screen_height))
         renpy.show("planos_sombra", what=grupo,
                    behind=[t for t in renpy.get_showing_tags("master") if t not in CAM25_NO_FUNDO])

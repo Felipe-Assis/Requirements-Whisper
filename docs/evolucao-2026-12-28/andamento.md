@@ -8,11 +8,11 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 
 | Código | Item | Estado | Falta |
 |---|---|---|---|
-| T01 | Uma cara por empresa | Sendo feito | 1B, no começo |
-| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | Sendo feito | Preferências no jogo; Salvar e Carregar na 1B, bancadas na 1D |
+| T01 | Uma cara por empresa | No jogo, em parte | Salvar, Carregar e Preferências; aparelhos na 2A e 2B |
+| T02 | Preferências, Salvar, Carregar e bancadas com a cara do jogo | No jogo | desde `e7e9045f` |
 | T03 | Desligar voz e movimento, com botão de teste | No jogo | a voz das cenas ainda não tem gravação |
-| T04 | Carregar que explica | Base pronta | tela na 1B |
-| T05 | Onde eu parei | Base pronta | tela na 1B |
+| T04 | Carregar que explica | No jogo | desde `e7e9045f` |
+| T05 | Onde eu parei | No jogo | desde `e7e9045f` |
 | T06 | Marca de rota concluída no portal | Sendo feito | 2E |
 | T07 | Só o texto na tela, opção nas Preferências | Sendo feito | frente `evo/caixa`; imagens para o dono ver antes de entrar |
 | J10 | Toque na palavra difícil | Base pronta | peça na main; falta marcar as palavras nas falas (1C) |
@@ -59,7 +59,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P02 | Sombra projetada | No jogo | junção `ed7f800f`; falta ver na web e em celular |
 | P03 | Objetos pequenos na aproximação | No jogo | onze cenas, junção `db9db138` |
 | P05 | Emotes sem rosto | Na main, em `f68c5800`; falta o celular | 21 sinais com gesto e lugar próprios (`c85fcfd5`), inteiros nas 89 falas; aplicar depois das falas e do encaixe |
-| D13 | Personagens que não encaixam | No jogo | junção `1fbb231e`; falta a sombra dos bancos do Guto e do Rafa |
+| D13 | Personagens que não encaixam | No jogo | junções `1fbb231e` e `4c5d7f8c`, com a sombra dos bancos; faltam os corpos cortados que a caixa de fala escondia |
 | D14 | Fonte padrão do jogo e dos aparelhos | Aprovado pelo dono, falta fazer | opção 1 (Source Sans 3 ajustada) dentro do celular e do notebook, DejaVu no SGC, opção A no resto, inclusive nas bancadas; troca depois de 2A, 2B, 2D e 2E |
 
 ## História e falas
@@ -109,6 +109,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
 | J15 | Bancada sem "Ideias da aula" | No jogo | junção `95f8aa4c` |
 | J16 | Defender a mudança no comitê | Pendente | 3C |
+| J17 | O robô sou eu, na Rua da Ladeira | Sendo feito | 3H, jogo e história; 3H-arte, estudos para o dono ver |
 
 ## Som, voz e entrega
 
