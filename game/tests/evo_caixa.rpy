@@ -47,7 +47,8 @@ init python:
 
     def rw_caixa_contraste(mascara, foto):
         """Menor contraste entre a letra e o que está até 9 pixels dela, por trecho de uma palavra.
-        A máscara é a mesma fala sobre preto; o serrilhado da letra fica fora da conta."""
+        A máscara é a mesma fala sobre preto; o serrilhado da letra fica fora da conta.
+        Sem pelo menos 40 trechos com letra devolve 0: foto errada não pode passar por fala legível."""
         alto, largo = len(foto), len(foto[0])
         def perto(raio):
             somas = []
@@ -59,7 +60,7 @@ init python:
             faixa = [[somas[y][min(largo, x + raio + 1)] > somas[y][max(0, x - raio)] for x in range(largo)] for y in range(alto)]
             return [[any(faixa[k][x] for k in range(max(0, y - raio), min(alto, y + raio + 1))) for x in range(largo)] for y in range(alto)]
         dentro, fora = perto(1), perto(9)
-        pior = 99.0
+        contrastes = []
         for y0 in range(15, alto - 38, 39):
             for x0 in range(0, largo - 69, 70):
                 letra, volta = [], []
@@ -70,8 +71,60 @@ init python:
                         elif fora[y][x] and not dentro[y][x]:
                             volta.append(foto[y][x])
                 if len(letra) > 60 and volta:
-                    pior = min(pior, (sorted(letra)[len(letra) // 2] + 0.05) / (sum(volta) / len(volta) + 0.05))
-        return pior
+                    contrastes.append((sorted(letra)[len(letra) // 2] + 0.05) / (sum(volta) / len(volta) + 0.05))
+        return min(contrastes) if len(contrastes) >= 40 else 0.0
+
+    def rw_caixa_fim():
+        """Onde termina a última linha da fala na tela."""
+        texto = renpy.get_widget("say", "what").get_layout()
+        ultima = texto.lines[-1]
+        return rw_caixa_lugar("what")[1] + (ultima.y + ultima.height) / texto.oversample
+
+    def rw_caixa_mais_longa():
+        """A fala do jogo que desce mais no Texto maior, e se alguém a diz. Quem fala é medido na coluna
+        estreita, como se estivesse longe; a narração usa a largura inteira e começa mais alto."""
+        falas = set()
+        for no in renpy.game.script.namemap.values():
+            if isinstance(no, renpy.ast.Say) and no.what and "tests/" not in no.filename:
+                falas.add((no.who is not None, no.what.replace("{nw}", "")))
+        def desce(item):
+            alguem, fala = item
+            texto = Text(fala, style="say_dialogue", size=tamanho_texto_maior(gui.text_size, 42), substitute=False)
+            return (92 if alguem else 48) + renpy.render(texto, 1320 if alguem else 1480, 2000, 0, 0).height
+        prontas = []
+        for alguem in (True, False):
+            longas = sorted((f for a, f in falas if a == alguem), key=lambda f: len(renpy.filter_text_tags(f, allow=[])) + 60 * f.count("\n"), reverse=True)
+            for fala in longas[:60]:
+                try:
+                    fala = renpy.substitute(fala)
+                except Exception:
+                    pass
+                prontas.append((alguem, fala))
+        return max(prontas, key=desce)
+
+    def rw_caixa_exemplo(maior):
+        """Tamanho e largura da letra no exemplo das Preferências."""
+        def acha(d):
+            if isinstance(d, Text):
+                return d
+            for filho in d.visit():
+                achado = acha(filho) if filho is not None else None
+                if achado:
+                    return achado
+        texto = acha(fala_exemplo(maior, False))
+        return texto.style.size, renpy.render(texto, 2000, 200, 0, 0).width
+
+    def rw_caixa_exemplos():
+        """Normal e maior no computador e no celular, onde a fala parte de 45 (gui.rpy, variante small)."""
+        computador = [rw_caixa_exemplo(m) for m in (False, True)]
+        base = gui.text_size
+        config.variants.insert(0, "small")
+        gui.text_size = 45
+        try:
+            return computador, [rw_caixa_exemplo(m) for m in (False, True)]
+        finally:
+            gui.text_size = base
+            config.variants.remove("small")
 
 screen rw_caixa_preto():
     zorder -5
@@ -102,6 +155,18 @@ label rw_caixa_retrato:
     show co_legado portrait at retrato_remoto
     co_legado "Mensagem de quem está longe."
     "Fim do retrato."
+    return
+
+default rw_fala_longa = (False, "")
+
+label rw_caixa_longa:
+    scene bg quarto_noite
+    if rw_fala_longa[0]:
+        show co_legado portrait at retrato_remoto
+        co_legado "[rw_fala_longa[1]]"
+    else:
+        "[rw_fala_longa[1]]"
+    "Fim da fala longa."
     return
 
 label rw_caixa_medida:
@@ -161,6 +226,23 @@ testsuite evo_caixa:
         $ rw_caixa_captura("so_texto_escolha" + ("_maior" if maior else ""))
         assert eval rw_caixa_fundo() is None
 
+    testcase a_fala_mais_longa_fica_acima_da_barra:
+        parameter so_texto = [False, True]
+        $ persistent.texto_maior = True
+        $ persistent.rw_so_texto = so_texto
+        $ rw_fala_longa = rw_caixa_mais_longa()
+        run Jump("rw_caixa_longa")
+        pause until eval renpy.get_widget("say", "what").text == [rw_fala_longa[1]]
+        pause 0.2
+        $ rw_caixa_captura("mais_longa" + ("_so_texto" if so_texto else ""))
+        assert eval len(renpy.get_widget("say", "what").get_layout().lines) >= 4
+        assert eval rw_caixa_fim() <= 1080 - 42
+
+    testcase o_exemplo_cresce_e_cabe:
+        $ rw_exemplos = rw_caixa_exemplos()
+        assert eval all(maior[0] > normal[0] for normal, maior in rw_exemplos)
+        assert eval all(largura <= 348 for par in rw_exemplos for _tamanho, largura in par)
+
     testcase retrato_de_quem_esta_longe:
         $ persistent.rw_so_texto = True
         run Jump("rw_caixa_retrato")
@@ -215,7 +297,9 @@ testsuite evo_caixa:
         $ rw_mascara = rw_caixa_pixels()
         run Hide("rw_caixa_preto")
         pause 0.3
-        assert eval rw_caixa_contraste(rw_mascara, rw_caixa_pixels()) >= 4.5
+        $ rw_foto = rw_caixa_pixels()
+        assert eval rw_caixa_contraste(rw_mascara, rw_foto) >= 4.5
+        assert eval rw_caixa_contraste([[0.0] * len(rw_foto[0])] * len(rw_foto), rw_foto) == 0
 
     testcase nomes_claros_o_bastante:
         assert eval [n for n, c in DESTAQUE_PESSOAS.items() if destaque_contraste(destaque_cor(c, FALA_FUNDO), FALA_FUNDO) < 4.5] == []

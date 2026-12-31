@@ -43,7 +43,11 @@ init python:
         """Um pedaço de cena com a fala como ela fica no jogo, para a página do texto."""
         largura, altura = 360, 146
         cena = Crop((100, 150, largura, altura), Transform("bg escritorio_tarde_bancada", xysize=(570, 380)))
-        fala = Text(_("“Boas-vindas!”"), style="nb_texto", size=(42 if maior else gui.text_size), color="#f5f0e7",
+        tamanho = tamanho_texto_maior(gui.text_size, 42) if maior else gui.text_size
+        if renpy.variant("small"):
+            # A letra do celular é maior que o exemplo: os dois tamanhos encolhem juntos e a diferença continua.
+            tamanho = round(tamanho * 0.9)
+        fala = Text(_("“Boas-vindas!”"), style="nb_texto", size=tamanho, color="#f5f0e7",
                     outlines=(FALA_CONTORNO if so_texto else []), align=(0.5, 0.5))
         fundo = (Transform("gui/fala_sombra.png", xysize=(largura, altura)) if so_texto
                  else Transform(moldura_dialogo(310), xysize=(largura - 12, 74), align=(0.5, 1.0), yoffset=-6))
