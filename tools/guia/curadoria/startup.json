@@ -431,7 +431,8 @@
       ],
       "quadros": [
         {
-          "quadro": "startup/00417", "legenda": "Em casa, você confere as anotações da semana."
+          "quadro": "startup/00417",
+          "legenda": "Em casa, você confere as anotações da semana."
         },
         {
           "quadro": "startup/00398",
@@ -504,18 +505,18 @@
         }
       ],
       "escolha": {
-        "pergunta": "Qual delas resolve o gasto lançado por engano, sem apagar no primeiro toque?",
+        "pergunta": "O que vai no meio da história \"Como estudante, quero... para voltar a confiar no total\"?",
         "opcoes": [
           {
-            "texto": "Quero ver os gastos por categoria, para comparar o mês.",
-            "efeito": "Tainá diz que é um bom pedido, mas de outro cartão: o almoço repetido continua lá. Segue um segundo caso."
+            "texto": "Agrupar os gastos iguais numa linha só.",
+            "efeito": "Tainá diz que a lista fica mais arrumada, mas o total continua somando os dois almoços. Segue um segundo caso."
           },
           {
-            "texto": "Quero apagar com um toque só, para ganhar tempo.",
-            "efeito": "É rápido, mas se o dedo escorregar para o gasto certo, ele some sem perguntar. Segue um segundo caso."
+            "texto": "Esconder da lista o gasto repetido.",
+            "efeito": "Ele some da lista e continua na soma: a Bia paga por um almoço que nem consegue mais achar. Segue um segundo caso."
           },
           {
-            "texto": "Quero confirmar antes de apagar, e confiar no total.",
+            "texto": "Confirmar qual gasto sai da conta.",
             "efeito": "Tem pessoa, ação e motivo, e dá para comparar pelo “para quê”."
           }
         ]
@@ -637,7 +638,8 @@
       ],
       "quadros": [
         {
-          "quadro": "startup/00662", "legenda": "Sexta à noite, uma frase da Lorena volta à cabeça."
+          "quadro": "startup/00662",
+          "legenda": "Sexta à noite, uma frase da Lorena volta à cabeça."
         },
         {
           "quadro": "startup/00664",
@@ -891,16 +893,16 @@
         "pergunta": "Que comentário você deixa no PR do Davi?",
         "opcoes": [
           {
-            "texto": "Esconde o e-mail do log. O teste que existe já serve.",
-            "efeito": "Otávio lembra que, sem o e-mail, o log ainda conta onde a Bia almoça, e que o CI passou porque ninguém escreveu o teste que falharia. Segue um segundo caso."
+            "texto": "No log, descrição e valor. No teste, dois gastos.",
+            "efeito": "Otávio lembra que, mesmo sem o e-mail, o log conta onde a Bia almoça, e que dois gastos de verdade o servidor já sabe guardar. Segue um segundo caso."
           },
           {
-            "texto": "Deixa o gasto no log. Testa dois ids diferentes.",
-            "efeito": "Davi responde que dois ids são dois cafés, o que já funciona, e o gasto continuaria no log. Segue um segundo caso."
+            "texto": "No log, e-mail e estado. No teste, um envio que falha.",
+            "efeito": "Davi diz que o e-mail entrega de quem é cada linha, e que no túnel da Bia os dois envios chegaram. Segue um segundo caso."
           },
           {
-            "texto": "Só id e estado no log. Testa o mesmo id duas vezes.",
-            "efeito": "Davi nem tinha visto e corrige. Otávio elogia: problema, motivo e sugestão."
+            "texto": "No log, id e estado. No teste, um envio repetido.",
+            "efeito": "Otávio elogia: dá para saber o que tirar do log e o que testar. Davi corrige."
           }
         ]
       }
@@ -1010,19 +1012,19 @@
         }
       ],
       "escolha": {
-        "pergunta": "Como testar o pico do início do semestre?",
+        "pergunta": "Como montar o teste de carga?",
         "opcoes": [
           {
-            "texto": "Dez vezes o volume, na semana. Comparo com a meta.",
+            "texto": "Trinta mil no dia todo, medindo o tempo.",
             "efeito": "Otávio diz que, espalhado, o banco nem sente: o problema é todo mundo chegar na mesma hora. Segue um segundo caso."
           },
           {
-            "texto": "Dez vezes o volume, só no almoço. Comparo com a meta.",
+            "texto": "Trinta mil no almoço, medindo o tempo.",
             "efeito": "Lorena aprova: volume real, horário real e uma meta para comparar."
           },
           {
-            "texto": "O volume normal, só no almoço. Confiro se aparece erro.",
-            "efeito": "Lorena diz que um dia normal o app já aguenta, e que uma lista lenta sem erro passaria sem ninguém notar. Segue um segundo caso."
+            "texto": "Três mil em uma hora, contando os erros.",
+            "efeito": "Lorena diz que três mil o app já recebe num dia comum, e que uma lista lenta sem erro passaria sem ninguém notar. Segue um segundo caso."
           }
         ]
       }
@@ -1082,18 +1084,18 @@
         }
       ],
       "escolha": {
-        "pergunta": "Como liberar a exclusão nova?",
+        "pergunta": "Com a exclusão nova em 10% das pessoas, que sinal você espera para aumentar?",
         "opcoes": [
           {
-            "texto": "Depois da aprovação, 100% no dia. Meço os cadastros.",
-            "efeito": "Otávio conta que em 2009 publicou tudo de uma vez numa sexta e o sistema caiu, e que cadastro não mostra uma lista lenta. Segue um segundo caso."
+            "texto": "Os cadastros do dia começarem a subir.",
+            "efeito": "Otávio diz que, com calouro chegando, cadastro sobe de qualquer jeito e não mostra uma lista lenta. Segue um segundo caso."
           },
           {
-            "texto": "Antes da aprovação, 10%, 50% e 100%. Meço as falhas.",
-            "efeito": "Otávio concorda com as etapas, mas sem aprovação nem 10%. Segue um segundo caso."
+            "texto": "A terça inteira passar sem falhas.",
+            "efeito": "Terça ainda não tem calouro. Otávio lembra 2009: tudo calmo às seis da tarde, e às sete o sistema caiu. Segue um segundo caso."
           },
           {
-            "texto": "Depois da aprovação, 10%, 50% e 100%. Meço as falhas.",
+            "texto": "O almoço de quarta passar sem lentidão.",
             "efeito": "Otávio diz que, se der problema com 10%, pega pouca gente. Davi lembra que a flag desliga a exclusão nova sem mandar outra versão."
           }
         ]

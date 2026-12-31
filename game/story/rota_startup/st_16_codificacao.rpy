@@ -164,43 +164,47 @@ label st_16_codificacao:
     $ cam25_sai(1.2)
     "{i}Você abre o diff. São seis arquivos, e a lógica do id está clara. Até que uma linha chama sua atenção:{/i}"
     "log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)"
-    "{i}Você procura nos testes. Há o caminho feliz: um lançamento enviado uma vez. Não há nenhum teste que envie o mesmo id duas vezes, justamente o caso do túnel.{/i}"
+    "{i}Você procura nos testes. Só tem um: o celular envia o lançamento uma vez, e o servidor guarda um gasto.{/i}"
 
     show st_techlead thinking at st_lugar("atras")
     $ cam25_foco(0.65, 0.35, 1.10, t=1.6)
     st_techlead "Nem olha pra mim. Hoje quem revisa é você."
 
-    show screen st_regra(_("No PR do Davi"), _("Linha 42: log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)\nTeste: um lançamento enviado uma vez."))
-    with dissolve
-    $ cam25_sai()
-    menu (tipo="trabalho", questao="st_d16_review"):
+    $ cam25_corta()
+    hide st_mobile
+    show st_techlead thinking at st_lugar("perto")
+    show screen st_regra(_("No PR do Davi"), _("log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)\nTeste: um envio, um gasto guardado."))
+    with corte_com_gente
+    menu (tipo="trabalho", questao="st_d16_review", coluna=ST_OPCOES):
         "Que comentário você deixa no PR do Davi?"
 
-        "Esconde o e-mail do log. O teste que existe já serve.":
+        "No log, descrição e valor. No teste, dois gastos.":
             $ st_decidir("st_d16_review", False)
-            show st_techlead serious at st_lugar("atras")
+            show st_techlead serious at st_lugar("perto")
             st_techlead "Sem o e-mail, o log ainda conta onde a Bia almoça e quanto ela gasta."
-            st_techlead "E o CI passou porque ninguém escreveu o teste que ia falhar. Ele só confere o que a gente pede."
+            st_techlead "E dois gastos são dois almoços de verdade. Isso o servidor já sabe guardar."
 
-        "Deixa o gasto no log. Testa dois ids diferentes.":
+        "No log, e-mail e estado. No teste, um envio que falha.":
             $ st_decidir("st_d16_review", False)
-            show st_mobile sentado at st_lugar("digitando")
-            st_mobile "Dois ids diferentes são dois cafés, isso já funciona hoje. E o gasto dela ia continuar escrito no log."
+            hide st_techlead
+            show st_mobile sentado at st_lugar("sentada")
+            with dissolve
+            st_mobile "Com o e-mail ali, qualquer um da equipe sabe de quem é cada linha."
+            st_mobile "E envio que falha nem chega no servidor. No túnel da Bia, chegaram os dois."
 
-        "Só id e estado no log. Testa o mesmo id duas vezes." (ajuda=True, orientacao=_("O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.")):
+        "No log, id e estado. No teste, um envio repetido." (ajuda=True, orientacao=_("O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.")):
             $ st_decidir("st_d16_review", True)
-            show st_techlead neutral at st_lugar("atras")
-            st_techlead "Disse o problema, o motivo e ainda como arrumar. Dá vontade de mandar emoldurar esse comentário."
+            show st_techlead neutral at st_lugar("perto")
+            st_techlead "O Davi lê isso e já sabe o que tirar do log e o que testar. Dá vontade de mandar emoldurar esse comentário."
 
     if not st_d16_review:
         call st_caso_review from _st_caso_review
+    hide screen st_regra
+    show st_techlead neutral at st_lugar("atras")
     show st_mobile sentado at st_lugar("digitando")
+    with corte_com_gente
     st_mobile "Pô, nem vi! Botei esse log pra depurar e esqueci ele lá."
     st_mobile "E o teste do id repetido é, tipo, o motivo do PR existir. Já tô corrigindo."
-    hide screen st_regra
-    with dissolve
-
-    show st_techlead neutral at st_lugar("atras")
     st_techlead "E guarda essa: se você não mostraria pra Bia, não põe no log."
 
     $ advance_minutes(70)
@@ -382,20 +386,37 @@ label st_16_codificacao:
 
 
 label st_caso_review:
-    show st_techlead thinking at st_lugar("atras")
-    menu (tipo="trabalho", questao="st_d16_review"):
-        st_techlead "Pensa no túnel: o almoço da Bia chega duas vezes, com o mesmo id. Quantos gastos ela tem que ver?"
-        "Um, porque o id diz que é o mesmo gasto." (ajuda=True, orientacao=_("O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.")):
-            $ st_decidir("st_d16_review", True)
-            show st_techlead neutral at st_lugar("atras")
+    $ st_caso_erros = []
+    hide st_mobile
+    show st_techlead thinking at st_lugar("perto")
+    show screen st_regra(_("No túnel"), _("A Bia lançou um almoço.\nO celular enviou duas vezes."))
+    with dissolve
+
+label st_caso_review.pergunta:
+    menu (tipo="trabalho", questao="st_d16_review", coluna=ST_OPCOES):
+        st_techlead "Cada envio chega no servidor com um código. Depois do túnel, o que você quer encontrar lá?"
+        "Códigos A7 e A7, um gasto guardado." (ajuda=True, orientacao=_("Os dois envios são do mesmo almoço, então levam o mesmo código. O servidor reconhece a repetição e guarda um gasto só.")):
+            $ st_caso_certo()
+            show st_techlead neutral at st_lugar("perto")
             st_techlead "Então é esse o teste que falta. E no log, id e estado do envio já bastam pra gente achar o erro."
-        "Dois, porque chegaram dois envios ao servidor.":
-            st_techlead "Chegaram dois envios, sim. Mas ela almoçou uma vez só."
-            jump st_caso_review
-        "Nenhum, até alguém da equipe conferir na mão.":
-            st_techlead "Aí o almoço some da conta dela até alguém conferir. E são mil estudantes."
-            jump st_caso_review
+        "Códigos A7 e A7, dois gastos guardados.":
+            if st_caso_errar("guardou_dois"):
+                jump st_caso_review.outra_vez
+            st_techlead "O código é o mesmo, e o servidor guardou duas vezes. É o almoço dobrado de novo."
+            jump st_caso_review.pergunta
+        "Códigos A7 e B2, dois gastos guardados.":
+            if st_caso_errar("dois_codigos"):
+                jump st_caso_review.outra_vez
+            st_techlead "Com dois códigos diferentes, o servidor entende que são dois almoços. Ela almoçou uma vez."
+            jump st_caso_review.pergunta
     return
+
+label st_caso_review.outra_vez:
+    if st_caso_dica():
+        st_techlead "Vai por partes. Quantas vezes ela almoçou? Depois compara os códigos."
+    else:
+        call st_lembrar_orientacao from _st_lembrar_review
+    jump st_caso_review.pergunta
 
 
 # P13: o brinde da semana 4, impresso.

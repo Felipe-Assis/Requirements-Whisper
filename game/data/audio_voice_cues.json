@@ -270,7 +270,7 @@
     "text": "Perfeito! Se ela cancelou, é porque desistiu, então nada muda. Esse vira o segundo critério, junto do primeiro.",
     "reaction": "concordancia_aham",
     "reason": "Confirma que cancelar a exclusão mantém o gasto e transforma a proposta num critério.",
-    "source": "game/story/rota_startup/st_09_historias.rpy:141"
+    "source": "game/story/rota_startup/st_09_historias.rpy:146"
   },
   {
     "character": "st_techlead",
@@ -305,7 +305,7 @@
     "text": "Boa. Agora eu não sei responder, e não quero chutar.",
     "reaction": "duvida",
     "reason": "Diante da pergunta sobre exclusão sem internet, admite não saber e evita chutar; Hum é ponderação dessa lacuna.",
-    "source": "game/story/rota_startup/st_09_historias.rpy:176"
+    "source": "game/story/rota_startup/st_09_historias.rpy:181"
   },
   {
     "character": "co_mentora",
@@ -543,14 +543,14 @@
     "text": "Pô, nem vi! Botei esse log pra depurar e esqueci ele lá.",
     "reaction": "percepcao",
     "reason": "Descobre o log esquecido após o comentário preciso do jogador; percepção do erro, sem riso.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:198"
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:206"
   },
   {
     "character": "st_mobile",
     "text": "É, faz sentido. Fica o seu, com um comentário explicando os dois caminhos.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a explicação do nome da função e combina documentar os dois caminhos.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:227"
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:231"
   },
   {
     "character": "co_mentora",
@@ -1148,7 +1148,7 @@
     "text": "Que bom que ajudou! Eu copiei de uma ficha de correção de redação, sabia? Só troquei \"coesão\" por \"testável\".",
     "reaction": "risadinha",
     "reason": "Confessa que copiou a ficha de correção de redação.",
-    "source": "game/story/rota_startup/st_11_inspecao.rpy:192",
+    "source": "game/story/rota_startup/st_11_inspecao.rpy:195",
     "curation": "e7-20261114"
   },
   {
@@ -1172,7 +1172,7 @@
     "text": "Pô, sério? Liguei o leitor de tela aqui... \"botão\". Só isso!",
     "reaction": "surpresa",
     "reason": "Leitor de tela só diz botão.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:237",
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:241",
     "curation": "e7-20261114"
   },
   {

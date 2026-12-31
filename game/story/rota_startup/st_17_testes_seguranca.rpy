@@ -41,35 +41,42 @@ label st_17_testes_seguranca:
     st_qualidade "E tem o que fica fora do triângulo: teste exploratório em modo avião, leitor de tela no botão Excluir e um teste de carga."
     if rast_lacuna_achada("st_rast_exclusao"):
         st_qualidade "Ah, e o C4, que você achou no quadro? Falta testar o total depois da sincronização. Eu escrevo à tarde, depois do exploratório."
-    st_qualidade "O teste de carga é seu. Quarta que vem o semestre começa, e os calouros chegam todos de uma vez. Como a gente testa esse pico?"
+    st_qualidade "O teste de carga é seu. Quarta que vem o semestre começa, e eu fiz a conta com o Otávio: num dia comum são três mil lançamentos. Na quarta, a gente espera trinta mil."
     call pista_lembrar("st_p_conexoes") from _pl_st17_carga
 
-    show screen st_regra(_("Meta da lista"), _("Abrir em até 2 segundos em 95% das vezes, com 4G.\nDia normal: uns três mil lançamentos."))
-    with dissolve
-    menu (tipo="trabalho", questao="st_d17_carga"):
-        "Como testar o pico do início do semestre?"
+    hide st_techlead
+    show st_qualidade sentada at st_lugar("ponta_sentada")
+    show screen st_regra(_("Meta da lista"), _("Abrir em até 2 segundos em 95 de cada 100 vezes.\nDia comum: 3 mil lançamentos.\nQuarta: 30 mil, quase tudo no almoço."))
+    with corte_com_gente
+    st_qualidade "A meta quer dizer o seguinte: de cada cem vezes que alguém abre a lista, só cinco podem passar de dois segundos. E isso num celular baratinho, no 4G."
+    menu (tipo="trabalho", questao="st_d17_carga", coluna=ST_OPCOES):
+        "Como montar o teste de carga?"
 
-        "Dez vezes o volume, na semana. Comparo com a meta.":
+        "Trinta mil no dia todo, medindo o tempo.":
             $ st_decidir("st_d17_carga", False)
+            hide st_qualidade
             show st_techlead sentado at st_lugar("ponta_sentada")
+            with dissolve
             st_techlead "Espalhado, o banco nem sente. O problema é todo mundo chegar na mesma hora."
             st_techlead "Se mil funções abrem conexão ao mesmo tempo, elas derrubam o banco. É como abrir mil torneiras numa casa com um cano só."
 
-        "Dez vezes o volume, só no almoço. Comparo com a meta." (ajuda=True, orientacao=_("O teste precisa reproduzir volume e concentração do almoço, quando o problema acontece. Medir a abertura da lista contra a meta de dois segundos verifica desempenho sob esse cenário, não apenas em uso vazio.")):
+        "Trinta mil no almoço, medindo o tempo." (ajuda=True, orientacao=_("O teste precisa reproduzir volume e concentração do almoço, quando o problema acontece. Medir a abertura da lista contra a meta de dois segundos verifica desempenho sob esse cenário, não apenas em uso vazio.")):
             $ st_decidir("st_d17_carga", True)
-            show st_qualidade sentada at st_lugar("lado")
+            show st_qualidade sentada at st_lugar("ponta_sentada")
             st_qualidade "Isso! Volume real, horário real e uma meta pra comparar. Sem meta, cada um ia achar uma coisa do resultado."
             st_qualidade "O bandejão abre às 11h30, e é ali que todo mundo lança o almoço ao mesmo tempo."
 
-        "O volume normal, só no almoço. Confiro se aparece erro.":
+        "Três mil em uma hora, contando os erros.":
             $ st_decidir("st_d17_carga", False)
-            show st_qualidade sentada at st_lugar("lado")
-            st_qualidade "Um dia normal a gente já aguenta. E se a lista ficar lenta sem dar erro, esse teste nem percebe."
+            show st_qualidade sentada at st_lugar("ponta_sentada")
+            st_qualidade "Três mil a gente já recebe num dia comum. E se a lista ficar lenta sem dar erro, esse teste nem percebe."
 
     if not st_d17_carga:
         call st_caso_carga from _st_caso_carga
     hide screen st_regra
-    with dissolve
+    show st_techlead sentado at st_lugar("ponta_sentada")
+    show st_qualidade sentada at st_lugar("lado")
+    with corte_com_gente
 
     if st_d17_carga:
         $ advance_minutes(100)
@@ -98,29 +105,30 @@ label st_17_testes_seguranca:
     $ cam25_sai()
     st_techlead "Em troca, a gente recebe um token, que é uma chave temporária. Ela só abre o extrato, e só pelo tempo combinado. A pergunta é onde a gente guarda essa chave."
 
+    hide st_qualidade
     show screen st_regra(_("O acordo com a Bia"), _("A senha do banco fica com ela. O token do aplicativo só abre o extrato, e só pelo tempo combinado."))
     with dissolve
-    menu (tipo="trabalho", questao="st_d17_token"):
+    menu (tipo="trabalho", questao="st_d17_token", coluna=ST_OPCOES):
         "Onde guardar o token de acesso da importação bancária?"
 
-        "Token no cofre do celular. A senha a gente não pede." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. A chave tem prazo curto e só dá o acesso que a Bia autorizou no banco. O app não deve pedir a senha dela.")):
+        "Na área de chaves do sistema." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. A chave tem prazo curto e só dá o acesso que a Bia autorizou no banco. O app não deve pedir a senha dela.")):
             $ st_decidir("st_d17_token", True)
 
-        "Token nos arquivos do app. A senha a gente não pede.":
+        "Num arquivo de texto do aplicativo.":
             $ st_decidir("st_d17_token", False)
             show st_techlead serious at st_lugar("ponta")
-            st_techlead "Qualquer backup, qualquer celular desbloqueado deixa esse token à vista. E com ele dá pra ler o extrato da Bia."
+            st_techlead "Esse arquivo é texto comum, sem proteção nenhuma. Se alguém ler uma cópia dele, pode ver o extrato da Bia."
 
-        "Token no cofre do celular. A senha fica no servidor.":
+        "No nosso servidor, com a senha dela.":
             $ st_decidir("st_d17_token", False)
             show st_techlead serious at st_lugar("ponta")
-            st_techlead "O cofre tá certo. Mas o Open Finance existe justamente pra ninguém precisar da senha."
+            st_techlead "Aí a gente teria que pedir a senha. O Open Finance existe justamente pra ninguém precisar dela."
             st_techlead "Guardar senha de banco é o pior risco que a gente podia criar. E acaba com a confiança que a Bia pede desde a entrevista."
 
     if not st_d17_token:
         call st_caso_token from _st_caso_token
     show st_techlead neutral at st_lugar("ponta")
-    st_techlead "Isso. O cofre do sistema é feito pra guardar chave. Se a Bia perder o celular, a chave vence logo, e ela ainda revoga no banco."
+    st_techlead "Isso. Essa área é o cofre do celular, feito pra guardar chave. E, se a Bia perder o aparelho, ela revoga no banco, e a chave não abre mais nada."
     hide screen st_regra
     with dissolve
 
@@ -327,33 +335,63 @@ label st_17_envio_quinta:
 
 
 label st_caso_carga:
-    show st_qualidade sentada at st_lugar("lado")
-    st_qualidade "Bora montar. Um dia normal tem uns três mil lançamentos, então o pico é dez vezes isso."
+    $ st_caso_erros = []
+    hide st_techlead
+    show st_qualidade sentada at st_lugar("ponta_sentada")
+    show screen st_regra(_("Ensaio do teste"), _("Meta: 95 em cada 100 aberturas em até 2 segundos.\nNo almoço, com trinta mil: 92 em cada 100.\nNenhum erro."))
+    with dissolve
+    st_qualidade "Bora montar do jeito da quarta: trinta mil, quase tudo no almoço, olhando o tempo da lista."
 
 label st_caso_carga.pergunta:
-    menu (tipo="trabalho", questao="st_d17_carga"):
-        st_qualidade "Agora imagina: trinta mil na hora do almoço, nenhum erro, e a lista abrindo em 2,4 segundos. Passou?"
-        "Passou, porque nenhum celular deu erro.":
-            st_qualidade "Erro não deu. Mas compara a lista com a meta aqui em cima."
+    menu (tipo="trabalho", questao="st_d17_carga", coluna=ST_OPCOES):
+        st_qualidade "Faz de conta que o resultado foi esse aqui. Quantas aberturas faltaram pra bater a meta?"
+        "Cinco em cada cem.":
+            if st_caso_errar("folga"):
+                jump st_caso_carga.outra_vez
+            st_qualidade "Cinco é a folga que a meta já dá. A pergunta é quanto faltou pra chegar nela."
             jump st_caso_carga.pergunta
-        "Não passou, porque a meta é 2 segundos." (ajuda=True, orientacao=_("O teste precisa reproduzir volume e concentração do almoço, quando o problema acontece. Medir a abertura da lista contra a meta de dois segundos verifica desempenho sob esse cenário, não apenas em uso vazio.")):
-            $ st_decidir("st_d17_carga", True)
-        "Passou, porque foi só na hora do almoço.":
-            st_qualidade "Só que a hora do almoço é justo quando todo mundo abre o app."
+        "Três em cada cem." (ajuda=True, orientacao=_("A meta pede 95 aberturas no prazo em cada 100, e o ensaio teve 92. Faltaram 3. A lista não cumpriu a meta, mesmo sem nenhum erro.")):
+            $ st_caso_certo()
+        "Oito em cada cem.":
+            if st_caso_errar("lentas"):
+                jump st_caso_carga.outra_vez
+            st_qualidade "Oito passaram dos dois segundos, é verdade. Mas a meta não pede cem em cem."
             jump st_caso_carga.pergunta
-    st_qualidade "Agora sim! Passando ou falhando, o resultado diz alguma coisa. Roda à tarde, depois dos outros testes."
+    st_qualidade "Três. Então não passou, mesmo sem dar erro nenhum. O teste de verdade roda à tarde, depois dos outros."
     return
 
+label st_caso_carga.outra_vez:
+    if st_caso_dica():
+        st_qualidade "Põe os dois números lado a lado: o que a meta pede e o que o ensaio deu."
+    else:
+        call st_lembrar_orientacao from _st_lembrar_carga
+    jump st_caso_carga.pergunta
+
 label st_caso_token:
+    $ st_caso_erros = []
     show st_techlead thinking at st_lugar("ponta")
-    menu (tipo="trabalho", questao="st_d17_token"):
-        st_techlead "A Bia esqueceu o celular no ônibus, e quem achou quer o extrato dela. O que tem que estar ali?"
-        "Um token à vista, com nome disfarçado.":
-            st_techlead "Nome disfarçado engana a gente, não engana quem tá procurando."
-            jump st_caso_token
-        "A senha do banco, bem criptografada.":
-            st_techlead "Se a senha não estiver ali, ninguém precisa quebrar a criptografia dela."
-            jump st_caso_token
-        "Só um token no cofre, perto de vencer." (ajuda=True, orientacao=_("O cofre do sistema do celular protege o token melhor que um campo comum do aplicativo. A chave tem prazo curto e só dá o acesso que a Bia autorizou no banco. O app não deve pedir a senha dela.")):
-            $ st_decidir("st_d17_token", True)
+    st_techlead "Imagina que a Bia esqueceu o celular no ônibus. De casa, ela entrou no banco e revogou o nosso acesso."
+
+label st_caso_token.pergunta:
+    menu (tipo="trabalho", questao="st_d17_token", coluna=ST_OPCOES):
+        st_techlead "O celular tá com outra pessoa, e o token ainda tá guardado nele. O que acontece quando o app pedir o extrato?"
+        "O banco entrega, até o prazo do token vencer.":
+            if st_caso_errar("prazo"):
+                jump st_caso_token.outra_vez
+            st_techlead "O prazo é o máximo que ela deixou. Ela pode encerrar antes."
+            jump st_caso_token.pergunta
+        "O banco pede a senha, e o app envia de novo.":
+            if st_caso_errar("senha"):
+                jump st_caso_token.outra_vez
+            st_techlead "Que senha? O app nunca teve a senha dela. Essa ficou com a Bia."
+            jump st_caso_token.pergunta
+        "O banco recusa, e o app volta de mãos vazias." (ajuda=True, orientacao=_("Revogar encerra a autorização no banco. O token pode continuar guardado no celular, mas deixa de abrir o extrato.")):
+            $ st_caso_certo()
     return
+
+label st_caso_token.outra_vez:
+    if st_caso_dica():
+        st_techlead "Olha a última coisa que ela fez, lá no banco. O extrato mora lá, não no celular."
+    else:
+        call st_lembrar_orientacao from _st_lembrar_token
+    jump st_caso_token.pergunta

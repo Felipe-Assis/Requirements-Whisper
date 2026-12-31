@@ -2,6 +2,7 @@
 # As capturas ficam em evo_startup_capturas, desligada, com destino em RW_INSPECAO_DIR.
 init python in rw_startup:
     from store import store
+    cobertos = []
 
     def limpar(maior=False, movimento=True, so_texto=False):
         store.persistent.texto_maior = maior
@@ -12,9 +13,26 @@ init python in rw_startup:
         w = store.renpy.get_widget(tela, wid)
         return "".join(str(t) for t in w.text) if w else None
 
+    # O papel em discussão, e o celular quando ele aparece, inteiros acima do selo e da primeira opção.
+    def papel_livre():
+        papel = store.renpy.get_widget("st_regra", "st_regra_papel")
+        opcoes = [store.renpy.get_widget("choice", "choice_opcao_%d" % i) for i in range(3)]
+        topo = min(f.y for f in store.renpy.display.focus.focus_list if f.widget in opcoes)
+        fim = 24 + papel.window_size[1]
+        if store.renpy.get_screen("st_bia_cancelou"):
+            aparelho = store.renpy.get_widget("st_bia_cancelou", "st_bia_aparelho")
+            fim = max(fim, (205 if store.persistent.texto_maior else 180) + aparelho.window_size[1])
+        return fim + (44 if store.persistent.texto_maior else 34) <= topo
+
+    def mede(nome):
+        if not papel_livre():
+            cobertos.append(nome)
+
     def cap(nome):
         import os
         return os.path.join(os.environ.get("RW_INSPECAO_DIR", ""), nome + ".png").replace("\\", "/")
+
+default rw_startup_acertos = 0
 
 # Pontos de entrada só para o teste: a cena inteira, com o estado que a história teria ali.
 label rw_startup_bia:
@@ -176,15 +194,15 @@ testsuite evo_startup:
         assert eval "removido da lista" in rw_startup.texto("st_regra", "st_regra_texto")
         assert eval rw_startup.texto("st_regra", "st_regra_novo") is None
         click "Falta dizer como editar esse gasto."
-        advance until "Editar já está no RF04"
+        advance until "Editar é mudar o valor"
         advance until screen "st_bia_cancelou"
         pause until screen "choice"
         assert screen "st_regra"
         run FileSave("rw_j05", confirm=False)
-        click "Manter o almoço na lista."
+        click "Deixar o almoço"
         advance until "procura essa frase no RF05"
         advance until screen "choice"
-        click "Ele não diz. Falta essa parte."
+        click "Nada. Ficou em aberto."
         pause until "Agora dá pra testar"
         assert not screen "st_bia_cancelou"
         assert eval "Se cancelar, nada muda" in rw_startup.texto("st_regra", "st_regra_novo")
@@ -195,7 +213,7 @@ testsuite evo_startup:
         assert screen "st_bia_cancelou"
         assert eval aprendizagem["st_d11_ausente"] is False and rw_startup.texto("st_regra", "st_regra_novo") is None
         $ renpy.unlink_save("rw_j05")
-        click "Ele não diz. Falta essa parte."
+        click "Nada. Ficou em aberto."
         advance until "o principal da conversa com a Bia"
         advance until not screen "st_regra"
 
@@ -203,7 +221,7 @@ testsuite evo_startup:
         run Jump("st_18_lancamento")
         advance until screen "choice"
         assert screen "st_regra"
-        click "Depois da aprovação, 10%, 50% e 100%"
+        click "O almoço de quarta passar"
         pause until "a gente desliga a novidade" timeout 5
         assert eval st_d18_rollout and aprendizagem["st_d18_rollout"]
         advance until "Só um detalhe de loja"
@@ -212,23 +230,68 @@ testsuite evo_startup:
     testcase j05_voltar_desfaz_a_resposta:
         run Jump("st_17_testes_seguranca")
         advance until screen "choice"
-        click "O volume normal, só no almoço."
-        pause until "Um dia normal a gente já aguenta"
+        click "Três mil em uma hora"
+        pause until "Três mil a gente já recebe"
         assert eval aprendizagem["st_d17_carga"] is False
         run Rollback()
         pause until screen "choice"
         assert eval "st_d17_carga" not in aprendizagem and "st_d17_carga" not in st_decisoes
-        click "Dez vezes o volume, só no almoço"
+        click "Trinta mil no almoço"
         pause until "Volume real, horário real"
+        assert eval aprendizagem_adequacao["st_d17_carga"]
         assert eval st_d17_carga
         advance until screen "choice"
-        click "Token nos arquivos do app"
+        click "Num arquivo de texto do aplicativo."
         advance until screen "choice"
-        click "A senha do banco, bem criptografada."
+        click "O banco pede a senha"
         advance until screen "choice"
-        click "Só um token no cofre, perto de vencer."
-        pause until "feito pra guardar chave"
-        assert eval not st_d17_token
+        click "O banco recusa, e o app"
+        pause until "Essa área é o cofre do celular"
+        assert eval not st_d17_token and not aprendizagem_adequacao["st_d17_token"]
+
+    # Quem insiste no engano não ouve a mesma fala para sempre, e acertar o caso não registra nada de novo.
+    testcase j05_engano_repetido_ajuda_voltar_pular_e_teclado:
+        run Jump("st_18_lancamento")
+        advance until screen "choice"
+        click "A terça inteira passar"
+        advance until screen "choice"
+        $ rw_startup_acertos = st_acertos
+        click "Mantenho os 10%"
+        pause until "com a bandeja na mão"
+        advance until screen "choice"
+        click "Mantenho os 10%"
+        pause until "sem depender da loja"
+        advance until screen "choice"
+        click "Mantenho os 10%"
+        pause until "continua ali do lado"
+        advance until screen "choice"
+        assert eval st_caso_erros == ["esperar"] * 3
+        run Rollback()
+        pause until "continua ali do lado"
+        run Rollback()
+        pause until screen "choice"
+        assert eval st_caso_erros == ["esperar"] * 2
+        # Pular para na pergunta: ninguém passa pelo caso sem responder.
+        run Skip()
+        pause 1.0
+        assert screen "choice"
+        $ renpy.config.skipping = None
+        assert eval not renpy.get_widget("choice", "choice_orientacao_texto")
+        run Function(renpy.set_focus, "choice", "choice_resolver")
+        pause 0.2
+        keysym "K_RETURN"
+        pause 0.3
+        assert eval renpy.get_widget("choice", "choice_orientacao_texto") and "st_d18_rollout" in aprendizagem_apoios
+        # A orientação aberta não responde por ninguém.
+        assert screen "choice"
+        run Function(renpy.set_focus, "choice", "choice_opcao_0")
+        pause 0.2
+        keysym "K_RETURN"
+        pause until "A gente desliga a novidade"
+        assert eval not st_d18_rollout and st_acertos == rw_startup_acertos
+        assert eval aprendizagem["st_d18_rollout"] is False and aprendizagem_adequacao["st_d18_rollout"] is False
+        assert eval st_caso_erros == [] and aprendizagem_submissao is None
+        assert eval not renpy.get_screen("notify") or "Adequado" not in renpy.get_screen("notify").scope.get("message", "")
 
     # J06: o texto da semana 3 volta diante do caso da Bia. O antigo nunca muda.
     testcase j06_completar_ao_lado_do_texto_antigo:
@@ -395,6 +458,8 @@ testsuite evo_startup_capturas:
 
     after testcase:
         $ rw_startup.limpar()
+        assert eval rw_startup.cobertos == []
+        $ rw_startup.cobertos[:] = []
 
     testcase j09:
         parameter (modo, maior, so_texto) = [("caixa", False, False), ("maior", True, False), ("texto", False, True)]
@@ -433,12 +498,22 @@ testsuite evo_startup_capturas:
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_rf05_" + modo)
+        $ rw_startup.mede("j05_rf05")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_rf05_ajuda_" + modo)
+        $ rw_startup.mede("j05_rf05_ajuda")
         click "Falta dizer como editar esse gasto."
         advance until screen "st_bia_cancelou"
         pause until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_caso_" + modo)
-        click "Ele não diz. Falta essa parte."
+        $ rw_startup.mede("j05_caso")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_caso_ajuda_" + modo)
+        $ rw_startup.mede("j05_caso_ajuda")
+        click "Nada. Ficou em aberto."
         pause until "Agora dá pra testar"
         pause 0.6
         screenshot rw_startup.cap("j05_certo_" + modo)
@@ -446,14 +521,29 @@ testsuite evo_startup_capturas:
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_lancamento_" + modo)
+        $ rw_startup.mede("j05_lancamento")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_lancamento_ajuda_" + modo)
+        $ rw_startup.mede("j05_lancamento_ajuda")
         run Jump("st_17_testes_seguranca")
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_carga_" + modo)
-        click "Dez vezes o volume, só no almoço"
+        $ rw_startup.mede("j05_carga")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_carga_ajuda_" + modo)
+        $ rw_startup.mede("j05_carga_ajuda")
+        click "Trinta mil no almoço"
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_token_" + modo)
+        $ rw_startup.mede("j05_token")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_token_ajuda_" + modo)
+        $ rw_startup.mede("j05_token_ajuda")
 
     # As outras perguntas do piloto e o caso de cada uma, com quem está em cena.
     testcase j05_casos:
@@ -468,19 +558,39 @@ testsuite evo_startup_capturas:
         pause until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_historia_" + modo)
-        click "Quero ver os gastos por categoria"
+        $ rw_startup.mede("j05_historia")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_historia_ajuda_" + modo)
+        $ rw_startup.mede("j05_historia_ajuda")
+        click "Agrupar os gastos iguais"
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_historia_caso_" + modo)
-        click "Um total em que dê para confiar."
+        $ rw_startup.mede("j05_historia_caso")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_historia_caso_ajuda_" + modo)
+        $ rw_startup.mede("j05_historia_caso_ajuda")
+        click "Quanto ela gastou no mês inteiro."
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_criterio_" + modo)
-        click "Abrir a pergunta já deixa"
+        $ rw_startup.mede("j05_criterio")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_criterio_ajuda_" + modo)
+        $ rw_startup.mede("j05_criterio_ajuda")
+        click "Assim que ela toca na lixeira."
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_criterio_caso_" + modo)
-        click "Se a linha saiu e o total"
+        $ rw_startup.mede("j05_criterio_caso")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_criterio_caso_ajuda_" + modo)
+        $ rw_startup.mede("j05_criterio_caso_ajuda")
+        click "Ficaram ônibus e mercado"
 
     testcase j05_review:
         parameter (modo, maior, so_texto) = [("caixa", False, False), ("maior", True, False)]
@@ -501,13 +611,23 @@ testsuite evo_startup_capturas:
         pause until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_review_" + modo)
-        click "Esconde o e-mail do log."
+        $ rw_startup.mede("j05_review")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_review_ajuda_" + modo)
+        $ rw_startup.mede("j05_review_ajuda")
+        click "No log, descrição e valor."
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_review_caso_" + modo)
+        $ rw_startup.mede("j05_review_caso")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_review_caso_ajuda_" + modo)
+        $ rw_startup.mede("j05_review_caso_ajuda")
         # O papel do brinde (P13), no fim da mesma cena.
         $ st_brinde_bug = True
-        click "Um, porque o id diz"
+        click "Códigos A7 e A7, um gasto"
         advance until screen "choice"
         click "Valeu, ajustei o nome."
         advance until screen "rast_quadro"
@@ -523,26 +643,41 @@ testsuite evo_startup_capturas:
         $ rw_startup.limpar(maior=maior, movimento=False, so_texto=so_texto)
         run Jump("st_18_lancamento")
         advance until screen "choice"
-        click "Antes da aprovação"
+        click "A terça inteira passar"
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_lancamento_caso_" + modo)
+        $ rw_startup.mede("j05_lancamento_caso")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_lancamento_caso_ajuda_" + modo)
+        $ rw_startup.mede("j05_lancamento_caso_ajuda")
         click "Desligo a exclusão nova"
         advance until "E com a flag"
         pause 0.6
         screenshot rw_startup.cap("j05_lancamento_volta_" + modo)
         run Jump("st_17_testes_seguranca")
         advance until screen "choice"
-        click "O volume normal, só no almoço."
+        click "Três mil em uma hora"
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_carga_caso_" + modo)
-        click "Não passou, porque a meta"
+        $ rw_startup.mede("j05_carga_caso")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_carga_caso_ajuda_" + modo)
+        $ rw_startup.mede("j05_carga_caso_ajuda")
+        click "Três em cada cem."
         advance until screen "choice"
-        click "Token nos arquivos do app."
+        click "Num arquivo de texto do aplicativo."
         advance until screen "choice"
         pause 0.6
         screenshot rw_startup.cap("j05_token_caso_" + modo)
+        $ rw_startup.mede("j05_token_caso")
+        click id "choice_resolver"
+        pause 0.4
+        screenshot rw_startup.cap("j05_token_caso_ajuda_" + modo)
+        $ rw_startup.mede("j05_token_caso_ajuda")
 
     testcase j06_c06:
         parameter (modo, maior, so_texto) = [("caixa", False, False), ("maior", True, False), ("texto", False, True)]

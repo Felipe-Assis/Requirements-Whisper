@@ -1,15 +1,43 @@
 # J05: acertar pede leitura. O que está em discussão fica num papel na tela, as opções têm
 # tamanho parecido e a certa muda de lugar à mão. Quem erra ouve a resposta ao próprio engano e
 # decide de novo olhando um caso. O caso também pode ser errado: a pessoa explica e ele volta.
-# A primeira tentativa é a que st_decidir guarda.
-# Sem lugar pedido, o papel fica no alto, acima dos rostos: ao lado dos avisos ou, no texto maior, à esquerda.
-screen st_regra(titulo, texto, novo=None, x=None, y=24, largura=None, rotulo=_("Entrou agora")):
+# Quem repete o mesmo engano ouve que dado olhar; se insistir, é lembrado da orientação.
+# A primeira tentativa é a que st_decidir guarda. Acertar o caso não registra nada de novo.
+# Nas alternativas, a certa não junta pedaços das outras duas (tools/test_leitura_startup.py).
+default st_caso_erros = []
+
+init python:
+    def st_caso_errar(qual):
+        """Anota um engano no caso aberto; True quando é o mesmo engano de novo."""
+        repetido = qual in store.st_caso_erros
+        store.st_caso_erros = store.st_caso_erros + [qual]
+        return repetido
+
+    def st_caso_dica():
+        """Entre os enganos repetidos, alterna o dado a olhar e a lembrança da orientação."""
+        return (len(store.st_caso_erros) - len(set(store.st_caso_erros))) % 2 == 1
+
+    def st_caso_certo():
+        """Fecha o caso sem outro aviso nem mudança na primeira tentativa."""
+        store.st_caso_erros = []
+        aprendizagem_limpar_submissao()
+
+label st_lembrar_orientacao:
+    "{i}O botão \"Ver uma orientação\" continua ali do lado. Ele mostra um caminho e o motivo, e quem escolhe é você.{/i}"
+    return
+
+# O papel fica no alto, à direita dos avisos (que vão até x=456), e as opções logo abaixo, na mesma
+# coluna. Quem pergunta vem para perto, à direita, e as outras pessoas saem do quadro até a resposta.
+define ST_OPCOES = (860, 760)
+
+screen st_regra(titulo, texto, novo=None, x=480, y=24, largura=760, rotulo=_("Entrou agora")):
     $ maior = texto_maior_ativo()
     $ tam = 36 if maior else 30
     frame:
         style "doc_folha"
-        pos ((150 if maior else 500) if x is None else x, y)
-        xsize (largura or (1180 if maior else 820))
+        id "st_regra_papel"
+        pos (x, y)
+        xsize largura
         vbox:
             spacing 10
             text titulo style "doc_secao" size (tam + 2)
@@ -25,24 +53,29 @@ screen st_regra(titulo, texto, novo=None, x=None, y=24, largura=None, rotulo=_("
 
 # O aparelho da Bia no caso do RF05: a pergunta aberta e o dedo em Cancelar. Só para olhar.
 screen st_bia_cancelou():
-    $ tam = 32 if texto_maior_ativo() else 27
+    $ tam = 30 if texto_maior_ativo() else 27
     frame:
+        id "st_bia_aparelho"
         background rw_placa("#0b0c12")
         padding (14, 14)
-        pos (150, 112)
+        # Em voz, o aparelho é uma cena só: os botões desenhados não são comandos.
+        alt _("Celular da Bia. Ela tocou em Cancelar ao excluir Almoço, R$ 20.")
+        pos (480, 205 if texto_maior_ativo() else 180)
         xsize 560
         frame:
             background Solid(APP_CORES["startup"]["papel"])
             padding (0, 0)
             xfill True
             vbox:
-                use produto_assinatura("startup", _("Celular da Bia"), tam - 2)
+                # No texto maior, o nome do aplicativo sai para as opções caberem embaixo.
+                if not texto_maior_ativo():
+                    use produto_assinatura("startup", _("Celular da Bia"), tam - 2)
                 frame:
                     background None
                     padding (22, 20)
                     vbox:
                         spacing 18
-                        text (__("Excluir {nome}, {valor}?").format(nome=__("Almoço"), valor=app_st_dinheiro(2000))) style "miudo_texto" bold True size (tam + 4) language "western"
+                        text (__("Excluir {nome}, {valor}?").format(nome=__("Almoço"), valor=app_st_dinheiro(2000))) style "miudo_texto" bold True size 31 language "western"
                         hbox:
                             spacing 14
                             fixed:

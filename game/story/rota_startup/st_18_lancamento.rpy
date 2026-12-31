@@ -37,29 +37,29 @@ label st_18_lancamento:
     $ cam25_corta()
     hide st_mentora
     hide st_mobile
-    show st_techlead neutral at planos_posicao(right_zoom)
-    show screen st_regra(_("GranaGo 1.0"), _("Enviada às lojas na quinta passada. Falta a resposta.\nQuarta: começa o semestre. Quinta: demo day."))
+    show st_techlead neutral at st_de_perto
+    show screen st_regra(_("GranaGo 1.0"), _("Enviada às lojas. Falta a resposta.\nA exclusão nova tem liga e desliga.\nQuarta: começa o semestre."))
     with corte_com_gente
-    menu (tipo="trabalho", questao="st_d18_rollout"):
-        "Como liberar a exclusão nova?"
+    menu (tipo="trabalho", questao="st_d18_rollout", coluna=ST_OPCOES):
+        st_techlead "Quando a loja aprovar, a exclusão nova liga pra 10%% das pessoas. Que sinal você espera pra aumentar?"
 
-        "Depois da aprovação, 100%% no dia. Meço os cadastros.":
+        "Os cadastros do dia começarem a subir.":
             $ st_decidir("st_d18_rollout", False)
-            show st_techlead serious at planos_posicao(right_zoom)
-            st_techlead "Em 2009, eu publiquei tudo de uma vez numa sexta, às seis da tarde. Às sete, o sistema caiu."
-            st_techlead "No mesmo dia não dá pra ver a lista ficar lenta. E cadastro não mostra isso."
+            show st_techlead serious at st_de_perto
+            st_techlead "Com calouro chegando, cadastro sobe de qualquer jeito. E ele não mostra se a lista ficou lenta no almoço."
 
-        "Antes da aprovação, 10%%, 50%% e 100%%. Meço as falhas.":
+        "A terça inteira passar sem falhas.":
             $ st_decidir("st_d18_rollout", False)
-            show st_techlead serious at planos_posicao(right_zoom)
-            st_techlead "Aos poucos, sim. Mas sem aprovação, nem em 10%%."
+            show st_techlead serious at st_de_perto
+            st_techlead "Terça ainda não tem calouro. Em 2009 também tava tudo calmo quando eu publiquei, numa sexta, às seis da tarde. Às sete, o sistema caiu."
 
-        "Depois da aprovação, 10%%, 50%% e 100%%. Meço as falhas." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
+        "O almoço de quarta passar sem lentidão." (ajuda=True, orientacao=_("O almoço de quarta é o primeiro pico com os calouros. Aumentar só depois dele, olhando falhas e tempo da lista, deixa a equipe parar antes que mais gente receba o problema.")):
             $ st_decidir("st_d18_rollout", True)
 
     if not st_d18_rollout:
         call st_caso_rollout from _st_caso_rollout
-    show st_techlead neutral at planos_posicao(right_zoom)
+        hide st_mobile
+    show st_techlead neutral at st_de_perto
     st_techlead "Isso. Se der problema com 10%%, pega pouca gente. A gente desliga a novidade e respira."
     hide screen st_regra
     show st_techlead neutral at st_lugar("canto")
@@ -513,16 +513,35 @@ label st_18_foto:
     return
 
 
+# Quem pergunta, em primeiro plano, à direita do papel e das opções.
+define st_de_perto = planos_pessoa(1440, 1501, 0.90)
+
 label st_caso_rollout:
-    show st_mobile thinking at planos_posicao(center_zoom)
-    menu (tipo="trabalho", questao="st_d18_rollout"):
-        st_mobile "Faz de conta que ligou pra 10%% e a lista ficou lenta. O que você faz primeiro?"
-        "Desligo a exclusão nova e olho o painel." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
-            $ st_decidir("st_d18_rollout", True)
-        "Ligo para 50%% e vejo se a lista melhora.":
-            st_mobile "Se tá lento com pouca gente, com metade só piora."
-            jump st_caso_rollout
-        "Mando outra versão e espero a aprovação.":
-            st_mobile "Aí são dias esperando a loja, e não dá pra dar F5 no celular de ninguém."
-            jump st_caso_rollout
+    $ st_caso_erros = []
+    hide st_techlead
+    show st_mobile thinking at st_de_perto
+    with dissolve
+
+label st_caso_rollout.pergunta:
+    menu (tipo="trabalho", questao="st_d18_rollout", coluna=ST_OPCOES):
+        st_mobile "Faz de conta que já é quarta, meio-dia. Tá ligada pra 10%%, e a lista dessa gente ficou lenta. O que você faz primeiro?"
+        "Desligo a exclusão nova até achar a causa." (ajuda=True, orientacao=_("Desligar a novidade é o que dá para fazer na hora, sem esperar a loja. Com a lista de volta, a equipe procura a causa.")):
+            $ st_caso_certo()
+        "Mantenho os 10%% até a próxima medição.":
+            if st_caso_errar("esperar"):
+                jump st_caso_rollout.outra_vez
+            st_mobile "Até lá é gente parada na fila, com a bandeja na mão, esperando a lista abrir."
+            jump st_caso_rollout.pergunta
+        "Mando uma correção e espero a loja aprovar.":
+            if st_caso_errar("loja"):
+                jump st_caso_rollout.outra_vez
+            st_mobile "A loja pode levar dias, mano. E não dá pra dar F5 no celular de ninguém."
+            jump st_caso_rollout.pergunta
     return
+
+label st_caso_rollout.outra_vez:
+    if st_caso_dica():
+        st_mobile "Olha o papel. Tem uma coisa que a gente consegue fazer sem depender da loja."
+    else:
+        call st_lembrar_orientacao from _st_lembrar_rollout
+    jump st_caso_rollout.pergunta

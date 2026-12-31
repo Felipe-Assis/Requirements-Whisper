@@ -66,14 +66,16 @@ label st_11_inspecao:
     "{i}Lorena reescreve: \"RF03: O app deve alertar a pessoa quando os gastos do mês atingirem 80%% do orçamento que ela definiu.\"{/i}"
     $ advance_minutes(25)
 
-    show screen st_regra("RF05", _("Ao excluir um gasto, ele é removido da lista."), x=150, y=196, largura=720)
-    with dissolve
     show st_mentora thinking at st_lugar("atras")
     $ cam25_foco(0.70, 0.34, 1.10, t=2.0)
     st_mentora "Esse aqui é o nosso cartão de segunda. Olha com carinho."
 
-    $ cam25_sai(1.0)
-    menu (tipo="trabalho", questao="st_d11_ausente"):
+    $ cam25_corta()
+    hide st_mentora
+    show st_qualidade sentada at st_lugar("ponta_sentada")
+    show screen st_regra("RF05", _("Ao excluir um gasto, ele é removido da lista."))
+    with corte_com_gente
+    menu (tipo="trabalho", questao="st_d11_ausente", coluna=ST_OPCOES):
         st_qualidade "Lê o RF05 aqui em cima. O que falta nele?"
         "Falta dizer em que tela fica o botão.":
             $ st_decidir("st_d11_ausente", False)
@@ -82,15 +84,16 @@ label st_11_inspecao:
             $ st_decidir("st_d11_ausente", True)
         "Falta dizer como editar esse gasto.":
             $ st_decidir("st_d11_ausente", False)
-            st_qualidade "Editar já está no RF04, que é outra regra."
+            st_qualidade "Editar é mudar o valor. Essa regra aqui fala de tirar o gasto da lista."
     if not st_d11_ausente:
         call st_caso_rf05 from _st_caso_rf05
-    show st_mentora neutral at st_lugar("atras")
-    show screen st_regra("RF05", _("Ao excluir um gasto, ele é removido da lista."), _("O aplicativo pede confirmação. Se a pessoa confirmar, o gasto sai e o total é refeito. Se cancelar, nada muda."), x=150, y=196, largura=720)
-    st_qualidade "Isso. Agora dá pra testar: cancela, e a lista tem que ficar igual."
-    st_mentora "Do jeito que tava, o principal da conversa com a Bia ficava de fora."
+    show screen st_regra("RF05", _("Ao excluir um gasto, ele é removido da lista."), _("O aplicativo pede confirmação. Se a pessoa confirmar, o gasto sai e o total é refeito. Se cancelar, nada muda."))
+    st_qualidade "O nome disso é informação ausente. Agora dá pra testar: cancelou, a lista e o total ficam iguais."
     hide screen st_regra
-    with dissolve
+    show st_qualidade sentada at st_lugar("sentada")
+    show st_mentora neutral at st_lugar("atras")
+    with corte_com_gente
+    st_mentora "Do jeito que tava, o principal da conversa com a Bia ficava de fora."
     call vn_reacao_startup from _vn_startup_cancelamento
     $ advance_minutes(25)
 
@@ -206,19 +209,31 @@ label st_11_inspecao:
 
 
 label st_caso_rf05:
+    $ st_caso_erros = []
     show screen st_bia_cancelou
-    show screen st_regra("RF05", _("Ao excluir um gasto, ele é removido da lista."), x=150, y=(456 if texto_maior_ativo() else 396), largura=560)
+    show screen st_regra("RF05", _("Ao excluir um gasto, ele é removido da lista."))
 
 label st_caso_rf05.pergunta:
-    menu (tipo="trabalho", questao="st_d11_ausente", coluna=(1090, 680)):
-        st_qualidade "Olha só: a Bia tocou sem querer e cancelou. O que o RF05 manda fazer?"
+    menu (tipo="trabalho", questao="st_d11_ausente", coluna=ST_OPCOES):
+        st_qualidade "Olha só: a Bia tocou sem querer e cancelou. O que tá escrito no RF05 pra essa hora?"
         "Tirar o almoço da lista.":
-            st_qualidade "Ele fala de excluir. A Bia cancelou."
+            if st_caso_errar("tirar"):
+                jump st_caso_rf05.outra_vez
+            st_qualidade "Ele fala de quem exclui. A Bia cancelou."
             jump st_caso_rf05.pergunta
-        "Manter o almoço na lista.":
+        "Deixar o almoço na lista.":
+            if st_caso_errar("deixar"):
+                jump st_caso_rf05.outra_vez
             st_qualidade "É o que a gente quer. Mas procura essa frase no RF05."
             jump st_caso_rf05.pergunta
-        "Ele não diz. Falta essa parte." (ajuda=True, orientacao=_("A frase omite confirmação, cancelamento e recálculo do total, que fazem parte da necessidade combinada. Explicitar esses resultados impede uma exclusão que pareça concluída mas deixe o total errado.")):
-            $ st_decidir("st_d11_ausente", True)
+        "Nada. Ficou em aberto." (ajuda=True, orientacao=_("O RF05 fala de quem exclui um gasto. O que acontece com quem cancela não está escrito, e cada pessoa da equipe completaria essa parte de um jeito.")):
+            $ st_caso_certo()
     hide screen st_bia_cancelou
     return
+
+label st_caso_rf05.outra_vez:
+    if st_caso_dica():
+        st_qualidade "Lê o papel de novo, palavra por palavra. Depois olha onde tá o dedo da Bia."
+    else:
+        call st_lembrar_orientacao from _st_lembrar_rf05
+    jump st_caso_rf05.pergunta
