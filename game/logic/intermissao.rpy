@@ -440,12 +440,12 @@ init python:
         "startup": {
             4: _("No fim da tarde, você volta ao casarão."),
             7: _("O almoço termina, e você volta para a bancada da janela."),
+            8: _("Você volta ao casarão. Ainda falta uma conversa antes de ir para o ponto de ônibus."),
         },
         "corporativo": {
             4: _("Pouco antes das quatro, você volta para a baia."),
             6: _("No fim da tarde, você volta à torre para fechar o dia."),
             7: _("No fim da tarde, você volta à torre para buscar a mochila."),
-            8: _("Antes das onze e meia, você está de volta à torre para a janela de mudança."),
         },
     }
 

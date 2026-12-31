@@ -134,7 +134,7 @@ label creditos_finais:
     scene bg creditos
     with fade
     "Projeto desenvolvido como Visual Novel Educacional em Engenharia de Software."
-    "Roteiro e programação: Felipe Assis | Arte, vozes e trilhas: IA | Personagens e história inspirados em vivências reais." id creditos_finais_26529eda
+    "Roteiro e programação: Felipe Assis | Arte, vozes e parte da música com IA | Personagens e história inspirados em vivências reais." id creditos_finais_26529eda
     "As imagens deste jogo (personagens, cenários e ilustrações) foram geradas com ferramentas de inteligência artificial, a partir de descrições e referências escolhidas para o projeto."
     "Agradecimentos especiais aos colegas, professores e todos que colaboraram direta ou indiretamente."
     "Obrigado por jogar!"
@@ -155,6 +155,12 @@ label jogos_fim_rafa:
         npc_roommate "Eu passei o seu estágio inteiro falando que fazia isso. Hoje eu fiz."
     else:
         npc_roommate "O outro era do meu primo, tá? Esse é meu."
+    if jogos_recorde.get("louca", 0) > 730:
+        npc_roommate "O seu eu ainda não alcancei. Agora me explica como é que você equilibra aquele copo?"
+    elif jogos_recorde.get("louca") == 730:
+        npc_roommate "Empate! Agora a gente vai ter que decidir isso na pia."
+    elif "louca" in jogos_recorde:
+        npc_roommate "Passei o seu! Não vai jogar agora, não. Me dá pelo menos um minuto pra curtir isso!"
     menu (tipo="conversa"):
         "Já contou para o Léo?" if louca_sabe_leo:
             npc_roommate "Contei. Ele falou parabéns e perguntou se foi no modo sem pressa."

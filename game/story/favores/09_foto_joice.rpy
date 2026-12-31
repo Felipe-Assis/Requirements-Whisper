@@ -141,7 +141,7 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 joice "Tá. Só entre a gente, hein?"
             else:
                 joice "Combinado, fica comigo. O passeio é nosso do mesmo jeito."
-        $ foto_restricao = None
+        # A câmera comum só volta quando o favor termina: na areia Joice ainda está com a mesma pose do retrato.
         if favor_historia_valor("foto_joice", "local") != "cafe" and mar_passeio("orla", im_semana_atual, "livre"):
             "{i}[NOME_JOICE] tira as sandálias e desce para a areia. Você vai atrás.{/i}"
             call mar_joice from _foto_mar_joice
@@ -165,7 +165,6 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             hide screen foto_na_mao
             # Último uso: daqui em diante só a cópia do álbum, se houver, continua no save.
             $ foto_joice_tirada = None
-            $ fotos_minhas.saiu = None
         if favor_historia_valor("foto_joice", "copia"):
             joice "Quer uma moldurinha com essa foto? Mas é pra ficar só com você. Se preferir, eu te dou um bilhete."
             menu (tipo="conversa"):
@@ -186,6 +185,8 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             $ favor_escolher("foto_joice", "presente", "bilhete" if favor_historia_valor("foto_joice", "presente_foto_joice_bilhete") else None)
         $ favor_retornar("foto_joice", "retorno")
     elif etapa == "continuidade":
+        # Semanas depois da escolha, já não dá para voltar até ela.
+        $ fotos_minhas.saiu = None
         # Sem retrato guardado, o convite seguinte é para sair sem câmera.
         if favor_historia_valor("foto_joice", "versao") == "descartada":
             joice "Eu fazia aquele passeio de novo. Só que da próxima vez a câmera pode ficar em casa."

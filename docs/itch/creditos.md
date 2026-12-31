@@ -4,10 +4,10 @@ Conferido em 31/12/2026. O texto que o jogador lê está em [creditos.rpy](../..
 
 ## Resolver antes de publicar
 
-1. **Onze MP3 antigos, dez músicas.** O projeto não guarda a licença de nenhuma. Quatro arquivos trazem a Artlist na etiqueta: "This Will Work Out" e "Moving On" dizem *Licensed for video by Artlist.io*; "Crossing" e "Elastic Vibe" dizem *All Rights Reserved to www.Art-list.io*. O jogo toca as dez. É preciso ter a licença em nome do projeto e confirmar que ela cobre jogo distribuído ao público, não só vídeo. Sem isso, a saída é trocar as dez por trilhas do próprio jogo.
-2. **"Opening"** está sem autor no arquivo e no nome. Na tela aparece só o título.
+1. **Onze MP3 antigos, dez músicas.** Relidas as etiquetas em 31/12/2026: as onze citam a Artlist, com artista, álbum e ano (2017 a 2025). Quatro dizem *Licensed for video by Artlist.io* e sete *All Rights Reserved to www.Art-list.io*. O dono respondeu em 31/12, 18h20, que são geradas por IA e que não é para trocar. As faixas ficam. Como a etiqueta diz o contrário, os créditos continuam com o nome dos artistas, e a coordenação pediu que ele confirme antes de publicar.
+2. **"Opening". Resolvido em 31/12/2026.** A etiqueta do arquivo traz Magiksolo, álbum Kamugi, 2021.
 3. **"Elastic Vibe"**: o nome do arquivo diz Ziv Moran; a etiqueta diz "Elastic Vibe by Possible Light". Os créditos usam o nome do arquivo.
-4. **Despertador.** `game/audio/local/sfx/alarm_clock.ogg` é cópia de `game/audio/effects/alarm_clock.ogg`, som antigo sem origem registrada. É o único dos efeitos antigos que ainda toca.
+4. **Despertador. Resolvido em 31/12/2026.** O som antigo, sem origem registrada, deu lugar a um bip feito por `tools/audio/despertador.py`. O antigo continua em `game/audio/effects`, fora dos pacotes.
 5. **Higgs Audio v3 e jogo aberto ao público.** A licença permite pesquisa e uso não comercial e exige contrato para uso comercial. A seção III inclui na lista de usos comerciais "any use made available to end users outside Your organization", com a condição de o fim principal ser comercial. O jogo é gratuito e educativo. Mantenha sem preço, anúncio ou doação, e na dúvida escreva para contact@boson.ai antes de publicar.
 6. **Stable Audio 3 Small-SFX.** A licença dos pesos não veio com o modelo; o MIT da pasta vale só para o código. Leia em https://huggingface.co/stabilityai/stable-audio-3-small-sfx e veja se ela pede uma frase de crédito.
 
@@ -24,7 +24,7 @@ Conferido em 31/12/2026. O texto que o jogador lê está em [creditos.rpy](../..
 
 A frase *Built with Higgs Audio v3 licensed from Boson AI USA, Inc.* e o aviso de `NOTICE.txt` são exigidos pela seção IV.a. A IV.b.vii pede que o áudio público seja identificado como sintético. Os dois aparecem na primeira página da tela Sobre e na loja.
 
-A linha da Claire aparece sozinha quando `game/audio/voz/st_claire/st_15_audio_claire_72158326.ogg` entrar no jogo. Se a voz dela mudar de programa, troque a linha em `creditos.rpy` e aqui. O teste é `evo_sobre`.
+Os quatro áudios da Claire já estão no jogo, e a linha dela aparece na tela Sobre e na loja. Se a voz dela mudar de programa, troque a linha em `creditos.rpy` e aqui. O teste é `evo_sobre`.
 
 ## Música e sons
 
@@ -33,7 +33,7 @@ A linha da Claire aparece sozinha quando `game/audio/voz/st_claire/st_15_audio_c
 | `audio/local/music` | ACE-Step 1.5 2B Turbo | MIT, em `X:/audio-local/repos/ACE-Step-1.5/LICENSE` e na ficha dos pesos |
 | `audio/local/ambience` e `audio/local/sfx` | Stable Audio 3 Small-SFX ou programas do projeto | ver item 6 |
 | `audio/local/ui`, `audio/joguinhos` | `tools/audio/` e `tools/joguinhos/`. A exceção é `epilogo_interruptor`, do Stable Audio | próprios |
-| `audio/music` | Ziggy, Shinto, Ian Post, Kyle Preston, Ziv Moran, Evgeny Bardyuzha, Evert Z, Peter Spacey, Loya e a faixa sem autor | sem registro, item 1 |
+| `audio/music` | Ziggy, Shinto, Ian Post, Kyle Preston, Ziv Moran, Evgeny Bardyuzha, Evert Z, Peter Spacey, Loya e Magiksolo | sem registro, item 1 |
 | `audio/effects` | efeitos de 2025, sem origem registrada | sem registro. O jogo toca outros no lugar, e os arquivos ficam fora dos pacotes |
 
 ## Imagens e letras

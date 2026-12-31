@@ -367,7 +367,7 @@ label st_16_codificacao:
     scene bg quarto_noite
     with dissolve
     call recado_chegando from _recado_st_s6
-    "{i}Ainda tem gente online. Talvez valha mandar uma mensagem para alguém.{/i}"
+    "{i}Os dois recibos da cozinha ainda estão na sua cabeça. Você abre os contatos da equipe. Quem costuma dividir as contas de casa pelo celular?{/i}"
 
     call screen contacts_screen
 

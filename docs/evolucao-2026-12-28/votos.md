@@ -820,3 +820,17 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 - Mensagem privada: um pouco mais informal, do jeito de cada pessoa (abreviação, pouca pontuação, gíria, emoji). Quem escreve certinho continua escrevendo certinho.
 - Grupo de trabalho, médicas e contato formal: texto mais cuidado.
 - Curtir: quem joga pode curtir mensagem, e a pessoa pode curtir a resposta de quem joga. Mudança pequena.
+
+### Integrar, terminar e dar unidade ao jogo (31/12, 18h15)
+
+> Ok, o mais importante agora ate o final é integrar o trabalho feito, terminar as pendencias ja planejadas e garantir consistencia (na composicao dos cenarios, efeitos, transicoes, telas, etc). Para o jogo ter um feeling de de fato ser integrado e nao uma amalgação de coisas dispersas
+
+> Digo, voce pode implementar coisas novas, nao é uma restrição. mas estou dizendo q a ideia é garantir consistencia. se for implementar algo novo para preencher uma lacuna e fazer um link entre 2 coisas, então ótimo. mas estou apenas instruindo a revisar e procurar por erros de inconsistencias tambem (tanto erros quanto inconsistencias de qualidade)
+
+**Fixado.** Coisa nova pode entrar quando preenche uma lacuna ou liga duas partes. A revisão procura erros e também diferença de qualidade: a parte mais fraca sobe ao nível da melhor. A ordem é: juntar o que está pronto, fechar o que já estava no plano e passar a costura no jogo inteiro (cenários, efeitos, transições, câmera, telas, som). O jogo tem de parecer uma obra só.
+
+### Músicas antigas (31/12, 18h20)
+
+> Todas essas musicas sao geradas por IA, entao n precisa se preocupar com licença e n precisa trocar
+
+**Fixado.** As dez músicas ficam. As etiquetas dos arquivos citam a Artlist com artista e álbum, então a coordenação avisou e pediu a confirmação dele antes de publicar. Os créditos seguem com os nomes dos artistas.

@@ -135,7 +135,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_10_almoco.rpy:85",
+   "source": "game/story/rota_startup/st_10_almoco.rpy:87",
    "speaker": "st_mentora",
    "character": "st_mentora",
    "emote": "reticencias",
@@ -415,7 +415,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:220",
+   "source": "game/story/rota_startup/st_17_testes_seguranca.rpy:223",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "exclamacao",
@@ -798,7 +798,7 @@
    "id": 85
   },
   {
-   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:84",
+   "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:89",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "exclamacao",
