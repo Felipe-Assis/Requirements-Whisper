@@ -448,7 +448,7 @@ label gente_recado_jogo:
             "Apareceu, sim. Dava para ver de longe":
                 favor_sergio "Que bom! Era pra aparecer."
     elif cid == "copa_tomas":
-        copa_tomas "Eu nem sei quantos minutos eu joguei. Mentira. Foram dezoito."
+        copa_tomas "Eu nem sei quantos minutos eu joguei. Mentira. Vinte em campo, dezoito jogando. Dois eu passei de mão no joelho, fingindo que amarrava o tênis."
     elif cid == "copa_danilo":
         copa_danilo "Seu time deu trabalho, hein? Da próxima vez eu confiro o elenco duas vezes."
     elif cid == "copa_renato":

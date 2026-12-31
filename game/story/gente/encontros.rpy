@@ -203,7 +203,7 @@ label convivencia_joana_livro:
     call gente_parada("st_npc_joana") from _gente_joana_livro
     if _return == "passou":
         return "passou"
-    st_npc_joana "Lembra aquele livro que eu tava lendo aqui? O moço ainda não pediu desculpa."
+    st_npc_joana "Lembra daquele livro que eu tava lendo aqui? Pois o moço fez uma besteira das grandes e até agora não pediu desculpa."
     $ g2_passeio_camera("joana_livro", 1)
     menu (tipo="conversa"):
         "Ainda?":

@@ -145,7 +145,10 @@ label favor_historia_feira_cena(etapa="preparar"):
         elif favor_historia_valor("feira", "escolha") == "desenho":
             favor_nair "Você levou a curva da luminária, né? A luminária mesma continua por aqui."
         elif favor_historia_valor("feira", "escolha") == "receita":
-            favor_nair "Eu ainda tô procurando o tempo do forno debaixo daquela mancha. A sua cópia ficou mais honesta que a minha."
+            if gente_visto("receita_nair"):
+                favor_nair "Escrevi os quarenta minutos bem aqui, do lado da mancha. E copiei a receita inteira na outra página, por via das dúvidas!"
+            else:
+                favor_nair "Eu ainda tô procurando o tempo do forno debaixo daquela mancha. A sua cópia ficou mais honesta que a minha."
         else:
             favor_nair "Pode olhar à vontade. Daqui não saiu nada sem combinar."
         if favor_historia_valor("feira", "escolha") not in ("luminaria", "feira_porta_retrato", "feira_caixa_costura"):

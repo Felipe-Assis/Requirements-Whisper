@@ -96,7 +96,7 @@
     "sfx": "document_close",
     "volume": 0.28,
     "reason": "Bia fecha a apostila para explicar derivada.",
-    "source": "game/story/intermissoes/startup/s03.rpy:163"
+    "source": "game/story/intermissoes/startup/s03.rpy:169"
   },
   {
     "character": null,
@@ -231,7 +231,7 @@
     "sfx": "object_place",
     "volume": 0.3,
     "reason": "Chave devolvida ao gancho; não usar key_turn, pois não há giro de fechadura.",
-    "source": "game/story/favores/13_voluntariado.rpy:141"
+    "source": "game/story/favores/13_voluntariado.rpy:144"
   },
   {
     "character": null,

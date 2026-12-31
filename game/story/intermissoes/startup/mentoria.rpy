@@ -238,6 +238,7 @@ label im_startup_mentoria_4:
     st_qualidade "A gente reescreve a tarefa com as palavras dele. Ítalo, quanto você já gastou esse mês?"
     "{i}Ele acha em cinco segundos.{/i}"
     st_qualidade "Viu? A gente tinha escrito a tarefa com as nossas palavras, e quem chega não conhece."
+    "{i}Tarefa 3. Achar o gasto de ontem. [NOME_ST_NPC_ITALO] procura a palavra “ontem”, passa direto pela data e volta ao começo da lista.{/i}"
     hide st_npc_italo
     show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)
     st_npc_rayane "E ele achou três problemas que a gente nem vê mais!"

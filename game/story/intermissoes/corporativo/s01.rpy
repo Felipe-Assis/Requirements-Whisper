@@ -89,7 +89,7 @@ label im_corporativo_s1_ajudar_co_dev:
             "{i}Ele escreve. Você segue o texto sem perguntar nada, e a instalação passa.{/i}"
             co_dev "Passou! E eu fiquei quieto. Quase morri, mas fiquei."
     co_dev "Pronto, tá no wiki. Se não está registrado, não aconteceu, como diz a [NOME_CO_QUALIDADE]."
-    "{i}No fim da tarde, o Compasso roda na sua máquina pela primeira vez. Na tela de consulta, só tem um chamado de exemplo.{/i}"
+    "{i}Depois de uma última tentativa, o Compasso roda na sua máquina pela primeira vez. Na tela de consulta, só tem um chamado de exemplo.{/i}"
     co_dev "Valeu, sério! Agora eu não preciso explicar esse erro pra próxima pessoa que chegar."
     $ cam25_corta()
     $ im_mostrar_local({"poi": im_local})
@@ -155,7 +155,7 @@ label im_corporativo_s1_observar_central:
         "Foram três iguais, né?":
             "{i}\"Iguaizinhas\", ele responde, e mostra os riscos com a caneta. \"Ninguém conta isso. Eu conto.\"{/i}"
     "{i}Vinte minutos. Três ligações. As três só queriam saber o que já tinha acontecido.{/i}"
-    "{i}\"Três. E ainda nem deu quatro horas.\"{/i}"
+    "{i}“Três. E só desde que você sentou aqui.” Ele bate a ponta da caneta no terceiro risco.{/i}"
     show co_supervisora thinking at corp_chega(1070, 0.60) behind co_paulo
     with dissolve
     "{i}Na saída, a supervisora passa por você com uma prancheta.{/i}"
@@ -209,7 +209,7 @@ label im_corporativo_s1_descansar_cafe:
     "{i}Você pega um café coado no balcão e senta perto da porta giratória.{/i}"
     "{i}Lá fora, o Centro passa apressado: pastas, crachás, um ambulante vendendo guarda-chuva antes da chuva.{/i}"
     if energia_cansaco():
-        "{i}Você quase cochila na banqueta. O atendente do café deixa um copo d'água do seu lado sem perguntar nada.{/i}"
+        "{i}Sua cabeça pende para a frente. O atendente deixa um copo d’água perto da sua mão. Na calçada, o ambulante já abriu um guarda-chuva.{/i}"
     else:
         "{i}O café esfria devagar. Você deixa o celular virado para baixo e só olha a rua.{/i}"
     return
