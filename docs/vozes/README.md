@@ -27,6 +27,7 @@ Quando dois discordarem, vale o de cima. A idade de uma descrição de voz é um
 | `fala.py` | Troca a pontuação da tela pela de quem fala e põe as tags em cada frase |
 | `gera.py` | Gera um lote de falas, escolhe a melhor tomada e monta o áudio final |
 | `confere.py` | Confere elenco e matrizes, e compara as falas prontas com a matriz |
+| `publica.py` | Leva as gravações para `game/audio/voz` em OGG. Recusa a que foi feita com outro texto ou outra matriz |
 | `hig.py`, `mede.py` | O motor de voz e a medição. O `gera.py` chama os dois |
 | `testes.py` | Testa o caminho todo com áudio falso, sem GPU |
 
@@ -106,6 +107,8 @@ A energia vem de um modelo treinado com fala real. Ele foi adotado porque concor
 - `pronta`: passou em tudo.
 - `ouvir`: menos de 1,5 s, curta demais para medir, ou com exclamação, pergunta ou final fraco. Alguém precisa ouvir.
 - `revisar`: nenhuma tomada passou. Não sai áudio, e o lote termina com código 1. Tente outra emoção próxima ou outra pontuação. Não tire a emoção. Euforia (`elation`) e surpresa em frase curta podem levar a voz para longe da pessoa. Se a fala estava certa e o erro era do transcritor, ajuste `EQUIVALENCIAS`, apague o recibo dela e rode de novo.
+
+**Pôr no jogo.** `py -3 -B publica.py <pasta>` mostra a conta do que falta gravar. Com `--grava`, escreve os OGG e lista os que não têm uso no jogo. Precisa do Python que tem `soundfile` (`python_medidor`, no `elenco.json`).
 
 Se mudar a regra de escolha, a medição ou a montagem, aumente `RECEITA` no `gera.py`.
 
