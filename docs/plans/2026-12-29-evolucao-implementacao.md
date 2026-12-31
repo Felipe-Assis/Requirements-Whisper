@@ -400,21 +400,24 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
 | 2A | na main em `8bbf15a0` | `1f8f5c76`, `157c2ee3` | lint e 21 suítes na junção (`provas/2a/junta`) | 2C: nome de quem manda o jogo no aviso; tradução |
 | 2B | primeiro lote pronto em `615a25dc`, em revisão | `7af14468` a `615a25dc` | lint e 21 suítes na versão conjunta | Astra; junta depois da 1B; câmera nas duas barras depois da 2F |
-| 2C | começou às 20h35, sobre `3ded2641`; Claude Opus 5.6 high, revisão do Astra | | | uma rota por vez, Startup primeiro; telas esperam a 2A; pedido em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) |
+| 2C | começou às 20h35, sobre `3ded2641`; Claude Opus 5.6 high, revisão do Astra | | | as três rotas prontas em `evo/2c-saude` (`52333202`); Startup aprovada pelo Astra em 31/12, Saúde e Corporativo em correção; pedido em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) |
 | 2D | na main em `df8573a6` | `42e4ab73` | oito suítes na junção (`provas/2d/junta`), seis partidas inteiras | repetir `evo_produtos` com a 2A e a 2B; letra dos aparelhos (D14); 252 textos para traduzir |
 | 2E | sete aplicativos prontos em `7d42c67d`, em revisão | `c219b479` a `7d42c67d` | lint, `evo_aplicativos` 30, cinco suítes vizinhas | Astra; liga as cinco cenas que eram da 2C |
 | 2F | na main em `e7d325a2` | `ed1cfd03` | sete suítes na junção (`provas/2f-e/junta`); sinal fora da foto provado | aplicar `provas/2f-b/encaixe-2a.patch` depois da 2A; fotos com mais gente e câmera na missão da Joice: votadas em 30/12, a fazer |
 | 2G | junto na main, ainda sem entrada na história | `c1998009` | 33 casos de `evo_jogos`; quatro suítes vizinhas; duas revisões do Astra corrigidas, a última correção relida pela coordenação | ícone na 2A; convites depois da 2C; tradução |
 | 3A | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3a.md) | | | Opus faz; Astra revisa J05 e a cadeia J01 e C06 |
 | 3B | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3b.md) | | | J05 espera o piloto da 3A |
-| 3C | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | J05 espera o piloto da 3A |
+| 3C | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3c.md) | | | primeira parte em `c19f5674`, revisada pelo Astra em 31/12: corrigir antes; escolhas do tempo livre depois; J05 espera o piloto da 3A |
 | 3D | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3d.md) | | | espera: 2F junta; J14 nas três rotas |
 | 3E | pedido escrito em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/3e.md) | | | espera: 2A e 2C juntas |
 | 3F | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/3f.md) | | | abertura e cozinha (H16, H17); Opus faz, Astra revisa |
 | 3G | na main em `94c635af` | `e59e6fe6`, `25de9067`, `a5e9c6d6` | lint e 15 suítes na junção (`provas/3g/junta`), 0 falhas | traduzir; conferir na web |
-| 3H | em andamento, [jogo](../evolucao-2026-12-28/achados/implementacao/pedidos/3h.md) e [arte](../evolucao-2026-12-28/achados/implementacao/pedidos/3h-arte.md) | | | J17; Opus faz o jogo e a história, Astra faz a arte, um revisa o outro; imagens ao dono antes de entrar |
+| 3H | em andamento, [jogo](../evolucao-2026-12-28/achados/implementacao/pedidos/3h.md) e [arte](../evolucao-2026-12-28/achados/implementacao/pedidos/3h-arte.md) | | | J17; Opus faz o jogo e a história, Astra faz a arte, um revisa o outro; imagens aprovadas; primeira revisão do Astra em 31/12 sobre `6d776812`: corrigir antes (câmera, nota e final, volta na semana 8, tira adiantada, salvar no tabuleiro) |
 | J18 | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/j18.md) | | | jogo da rede no centro da tela; Opus faz, Astra revisa |
-| Encaixe 2 | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/encaixe-2.md) | | | corpos cortados em Só o texto; Astra faz, Opus revisa |
+| J19 arte | na main em `db85c490`, ainda sem uso na história | `1f447284`, `a303afc0` | lint, rotas e sombras na junção (`provas/gente-arte/junta`) | roupa da Nina e uniformes na lista de figurinos e no guia visual, quando a história entrar |
+| J19 história | em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-historia.md) | | | Opus faz, Astra revisa falas e código |
+| J19 Saúde e Rafael | pedido escrito, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-saude.md) | | | espera: 3B e 2C juntas |
+| Encaixe 2 | na main em `c0f7b70f` | `4769b47d`, `9bf16502` | lint e nove suítes na junção (`provas/enc2/junta`), 0 falhas | traduzir a frase da Rayane na orla |
 | 4A | em andamento, só amostras | | Na R9, 42 de 48 vozes “Combina”, cinco “Quase” e uma “Não combina” (Rafa); trocas da R10 aceitas; Joseph terceira voz e direção aprovadas em 29/12 | regravar as onze monótonas |
 | 4B | a fazer | | | |
 | 4C | a fazer | | | |
