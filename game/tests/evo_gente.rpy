@@ -759,7 +759,8 @@ testsuite evo_gente:
             gente_copa_mudar(convidados=("npc_roommate",))
             assert convivencia_agenda()["rafa_cozinha"]["retomada"]
         run Call("evo_gente_encontro", "rafa_cozinha")
-        pause until "está na cozinha outra vez"
+        advance until screen "choice"
+        assert eval "está na cozinha outra vez" in _last_say_what
         run Function(evo_gente_responder, (), _update_screens=False) until "Fim do encontro."
         assert eval gente_visto("jogo_npc_roommate") and convivencia_memoria["rafa_cozinha"] == 7
 
