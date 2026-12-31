@@ -195,7 +195,7 @@ init -1 python:
             self.velocidade = max(0., min(1., antes + (-dt if parar else dt) / RW_MOVIMENTO_RAMPA))
             self.tempo += dt * (antes + self.velocidade) / 2
             if not parar or self.velocidade > 0.:
-                renpy.redraw(self, 1. / 30)
+                renpy.redraw(self, 0)
             self.modelo.uniform("u_mar_t", self.tempo)
             if self.aterro:
                 return renpy.render(bg_cobrir(self.modelo), 1920, 1080, self.tempo, 0)
@@ -237,6 +237,12 @@ init -1 python:
             return mix(mix(grao(i),grao(i+vec2(1,0)),f.x),
                        mix(grao(i+vec2(0,1)),grao(i+1.),f.x),f.y);
         }
+        float bolha(vec2 p){
+            vec2 id=floor(p);
+            float r=grao(id);
+            vec2 centro=.5+.46*(vec2(r,grao(id+13.))-.5);
+            return length((fract(p)-centro)*vec2(.92,1.08))-.28*r*r-.071;
+        }
         float tinta(vec2 p){
             return .56*mancha(p)+.29*mancha(p*2.21+5.)+.15*mancha(p*5.3-7.);
         }
@@ -250,7 +256,7 @@ init -1 python:
         float d=crista-y+7.*(mancha(p/8.)-.5);
         vec3 areia=texture2D(tex0,uv).rgb*u_mar_cor;
         if(t>2.45){
-            float brilho=tinta(vec2(x/96.,y/8.));
+            float brilho=tinta(vec2(x/34.,y/18.));
             areia=mix(areia,areia*.88+vec3(.04,.08,.12)*brilho,.7);
         }
         if(t<2.45 && d<118.){
@@ -264,19 +270,24 @@ init -1 python:
         vec3 cor=areia;
         if(d>0.){
             float sulco=tinta(vec2(x/175.,y/31.+t*1.4));
-            float espuma=d-86.-91.*(recorte-.5)-57.*(sulco-.5);
-            float marola=tinta(vec2(x/68.+t*.17,(y-crista*.45)/34.));
-            float bolhas=tinta(vec2(x/17.,(y-crista*.73)/12.));
+            float espuma=1140.*avanco-192.-y+170.*(mancha(vec2(x/250.,t*.33+1.3))-.5);
+            vec2 espumaUV=vec2(x+8.*sin(t*2.+y*.02),y-1140.*avanco);
+            espumaUV+=vec2(6.*sin(espumaUV.y*.035)+5.*sin(x*.024),9.*sin(x*.033)+4.*sin(x*.051));
+            float lobos=bolha(espumaUV/87.);
+            float furos=bolha(mat2(.72,.69,-.69,.72)*espumaUV/36.+t*.07);
+            float finas=bolha(mat2(.92,-.39,.39,.92)*espumaUV/13.-t*.08);
             vec3 ceu=mix(vec3(.10,.43,.53),vec3(.42,.85,.84),sulco);
             vec3 agua=mix(areia,ceu*u_mar_cor,.16+.75*smoothstep(0.,490.,d));
             agua+=vec3(.19,.16,.13)*smoothstep(.56,.73,sulco);
-            float renda=1.-smoothstep(8.,138.,abs(espuma-42.));
-            float branca=smoothstep(.43,.59,marola*.57+bolhas*.43+.42*renda-.24);
-            float fio=1.-smoothstep(1.,6.,abs(espuma));
-            branca=max(branca,fio*recorte);
-            branca*=smoothstep(-45.,0.,espuma);
-            branca+=.45*smoothstep(.62,.73,bolhas)*smoothstep(5.,55.,d);
-            vec3 espumaCor=mix(vec3(.81,.89,.92),vec3(1.,.99,.94),smoothstep(.34,.66,bolhas));
+            float renda=1.-smoothstep(8.,68.,abs(espuma-32.+21.*sin(x*.028)));
+            float faixa=1.-smoothstep(45.,123.,abs(espuma-32.));
+            float branca=max(renda,faixa*(1.-smoothstep(.09,.14,lobos)));
+            float borda=1.-smoothstep(.006,.061,abs(furos));
+            branca*=smoothstep(-.083,-.025,furos)*smoothstep(-.065,.015,lobos);
+            branca=max(branca,.78*borda*faixa);
+            branca+=.87*(1.-smoothstep(-.09,.025,finas))*faixa;
+            branca*=smoothstep(12.,52.,d);
+            vec3 espumaCor=mix(vec3(.73,.85,.93),vec3(1.,.99,.94),smoothstep(-.015,.085,finas));
             agua=mix(agua,espumaCor*u_mar_cor,clamp(branca,0.,1.));
             agua+=vec3(.24,.21,.15)*(1.-smoothstep(1.,4.,d));
             cor=mix(areia,agua,smoothstep(0.,1.8,d));
@@ -309,8 +320,10 @@ init -1 python:
                     tempo = 0. if self.parado else min(6.3, max(0., st - 1.2))
                     self.modelo.uniform("u_mar_t", tempo)
                     if not self.parado and tempo < 6.3:
-                        renpy.redraw(self, 1. / 30)
-                    return self.modelo.render(1920, 1080, 0, 0)
+                        renpy.redraw(self, 0)
+                    # Com st e at reais o Ren'Py reutiliza o sulco estático. Zerar os
+                    # relógios aqui fazia o canvas redesenhar cada ponto a cada quadro.
+                    return self.modelo.render(1920, 1080, st, at)
                 except Exception as erro:
                     renpy.display.log.write("Mar raso: %r", erro)
                     self.falhou = True

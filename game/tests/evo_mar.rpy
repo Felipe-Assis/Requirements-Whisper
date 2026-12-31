@@ -6,7 +6,7 @@ init python:
         return mares[0]
 
     def mar_quadros():
-        import os, time, statistics
+        import os
         pasta = os.environ.get("RW_MAR_PROVAS")
         planos = [mar_vivo(), MarVivo("aterro_parque_tarde", "images/bg/aterro_parque_tarde.png"),
             MarVivo("orla", CGS["encontro_orla"]["arquivo"]),
@@ -20,14 +20,6 @@ init python:
                 else:
                     renpy.render_to_surface(plano, st=t)
                 assert plano.animado == luz_com_shader(renpy.get_renderer_info()), plano.luz
-        if pasta:
-            for d in (planos[0].original, planos[0]):
-                medidas = []
-                for i in range(25):
-                    inicio = time.perf_counter()
-                    renpy.render_to_surface(d, st=10+i/30.)
-                    medidas.append((time.perf_counter()-inicio)*1000.)
-                renpy.display.log.write("MAR ms/quadro com leitura GPU: %s %.3f" % (type(d).__name__, statistics.median(medidas[5:])))
 
     def mar_prova_escrita():
         import os
@@ -39,7 +31,7 @@ init python:
             assert not quadro.falhou, nome
         foto("desenho", mar_escrito("tarde", "", True, False, True))
         foto("bolso", mar_escrito("tarde", "", True, True, True))
-        for inicial in ("É", "W", "I", "M"):
+        for inicial in ("A", "É", "W", "I", "M", "Ç", "Ü", "7", "♡"):
             foto("assinatura-" + inicial, mar_escrito("tarde", "JOICE " + inicial, True))
         foto("january", mar_escrito("manha", "JANUARY"))
         for t in (1.8, 2.1, 3.5, 7.5):
@@ -151,6 +143,19 @@ testsuite evo_mar:
         assert eval not rw_audio_in_transit and current_route() == rota
         $ _preferences.transitions = 0
 
+    testcase rubricas:
+        python hide:
+            def tracos(inicial):
+                linhas = []
+                desenho = SulcoAreia(mar_letra(inicial), True, True)
+                desenho.rubrica(lambda pontos, raio: linhas.append(pontos))
+                return repr(linhas)
+            nomes = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ÁÀÂÃÉÊÍÓÔÕÚÜÇÑŁØ"
+            formas = {tracos(letra) for letra in nomes}
+            assert len(formas) == len(nomes)
+            assert tracos("安") == tracos("?") and tracos("?") not in formas
+            assert tracos(" E\u0301rico") == tracos("Érica")
+
     testcase inscricoes:
         $ persistent.vida_movimento = True
         $ _preferences.transitions = 2
@@ -216,3 +221,56 @@ label mar_teste_virada:
     "Antes da virada."
     call momentos_da_semana(4) from _mar_teste_virada
     return
+
+init python:
+    def mar_fps_registrar(nome, plano, ligado):
+        # O SDK registra o instante após a apresentação do quadro, sem ler a imagem da GPU.
+        tempos = renpy.display.interface.frame_times
+        duracao = tempos[-1] - tempos[0]
+        fps = (len(tempos)-1) / duracao
+        # Em janela o driver pode aceitar vários desenhos no mesmo ciclo do monitor.
+        ciclos = {int((instante - tempos[0])*60) for instante in tempos}
+        renpy.display.log.write("MAR FPS %s %s %s %d intervalos em %.3fs = %.2f | ciclos a 60 Hz: %.2f/s" %
+            (nome, "onda" if ligado else "parado", renpy.get_physical_size(), len(tempos)-1, duracao, fps,
+             (len(ciclos)-1) / duracao))
+        assert renpy.get_physical_size() == (1920, 1080) and duracao > 4.
+        assert not plano.falhou
+        if isinstance(plano, MarVivo):
+            assert plano.animado == ligado and (not ligado or plano.tempo > 2.)
+        else:
+            assert (plano.modelo is not None) == ligado
+
+label mar_fps_cena:
+    window hide None
+    $ _preferences.transitions = 2
+    $ renpy.set_physical_size((1920, 1080))
+    pause 1.0
+    python hide:
+        for nome in ("praia", "vestido", "janeiro"):
+            for ligado in (False, True, True, False):
+                persistent.vida_movimento = ligado
+                if nome == "praia":
+                    plano = mar_vivo()
+                elif nome == "vestido":
+                    plano = mar_escrito("tarde", "JOICE É", True)
+                else:
+                    plano = mar_escrito("manha", mar_janeiro())
+                renpy.scene()
+                renpy.show("bg", what=plano)
+                # Mesma solicitação de quadros no controle estático e no plano animado.
+                renpy.maximum_framerate(7.)
+                renpy.pause(5.8)
+                mar_fps_registrar(nome, plano, ligado)
+    "Fim da medição."
+    return
+
+testsuite evo_mar_fps:
+    enabled False
+
+    testcase janela:
+        $ _test.timeout = 110
+        run Start()
+        pause until screen "say"
+        run Jump("mar_fps_cena")
+        pause until "Fim da medição." timeout 100
+        $ _test.timeout = 5
