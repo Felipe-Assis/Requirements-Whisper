@@ -57,7 +57,8 @@ LUGARES = {
     "copa_tomas b_sentado": ("favores/16_campeonato.rpy",),
     "developer_ai cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
     "developer_ai mesa": (
-        "act1_descoberta/scene_3_reuniao_inicial.rpy", "act5_implementacao/scene_17b_resumos_ia.rpy",
+        "act1_descoberta/scene_3_reuniao_inicial.rpy", "act3_especificacao/scene_12_especificacao_requisitos.rpy",
+        "act5_implementacao/scene_17b_resumos_ia.rpy",
         "act5_implementacao/scene_18_2_codificacao_final.rpy"),
     "developer_coding cafe": ("act2_levantamento/scene_8_cafe_informal.rpy",),
     "developer_coding mesa": (
@@ -68,7 +69,9 @@ LUGARES = {
     "developer_project mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy",),
     "developer_quality bandeja": ("act3_especificacao/scene_11_almoco_equipe.rpy",),
     "developer_quality cafe": ("act5_implementacao/scene_20_deploy_final.rpy",),
-    "developer_quality mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy", "act5_implementacao/scene_19_testes_seguranca.rpy"),
+    "developer_quality mesa": (
+        "act1_descoberta/scene_3_reuniao_inicial.rpy", "act3_especificacao/scene_12_especificacao_requisitos.rpy",
+        "act5_implementacao/scene_19_testes_seguranca.rpy"),
     "developer_requirements entrevista": (
         "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy"),
     "developer_requirements mesa": (
@@ -79,7 +82,8 @@ LUGARES = {
     "developer_security mesa": ("act1_descoberta/scene_3_reuniao_inicial.rpy",),
     "developer_test cafe": ("act2_levantamento/scene_8_cafe_informal.rpy", "act5_implementacao/scene_20_deploy_final.rpy"),
     "developer_test mesa": (
-        "act1_descoberta/scene_3_reuniao_inicial.rpy", "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
+        "act1_descoberta/scene_3_reuniao_inicial.rpy", "act3_especificacao/scene_12_especificacao_requisitos.rpy",
+        "act4_arquitetura/scene_17_tarde_estudos_tecnicos.rpy",
         "act5_implementacao/scene_19_ficha_volta.rpy"),
     "doutora_1 mesa": (
         "act2_levantamento/scene_6_entrevista_stakeholders.rpy", "act5_implementacao/scene_21_avaliacao_final.rpy",

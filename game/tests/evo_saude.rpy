@@ -64,7 +64,8 @@ init python in rw_evo_sa:
         for pessoa in plano[1:]:
             imagem, lugar = pessoa.split(" at ")
             lugar = getattr(store, lugar)
-            renpy.show(imagem, at_list=[lugar if plano[0] == "escritorio_medica_mesa" else store.sa_lugar(lugar)])
+            # Como na história: o show do jogo põe junto o foco da fala e a respiração.
+            renpy.config.show(tuple(imagem.split()), at_list=[lugar if plano[0] == "escritorio_medica_mesa" else store.sa_lugar(lugar)])
 
     def amizades():
         return {c: store.get_friendship_point(c) for c in store.route_contact_ids() + ["doutora_1", "doutora_2"]}
