@@ -167,7 +167,7 @@ label co_16b_chamado:
     co_supervisora "O chamado foi resolvido em dois minutos, e na descrição só tem três espaços. E eu ontem, na reunião, elogiando justo esse tempo."
     if "co_p_vazio" in pistas:
         "{i}Três espaços. Você já viu isso num fim de turno na central, na semana 2.{/i}"
-    co_legado "Então ninguém sabe como foi que a central conferiu quem era. A gente não sabe, e quem atendeu não vai lembrar direito."
+    co_legado "Então como é que a central conferiu se era ele mesmo? Aqui não diz, e a essa altura quem atendeu já não vai lembrar direito."
     $ cam25_foco(0.54, y=0.36, z=1.18)
     co_dev "O alerta tocou às 4h20, só que foi pra uma caixa de e-mail que ninguém abre de madrugada. E eu já procurei: teve outra senha trocada por telefone essa noite. Bloqueei também."
     # A pergunta fica no plano com todos: é para Rosângela que ela vai se voltar.
@@ -327,7 +327,7 @@ label co_16b_regra:
     show co_dev serious at corp_pos(1250, 0.54)
     with dissolve
     $ corp_foco("co_supervisora", 1.14)
-    co_supervisora "E esse tempo aparece separado no relatório. Aí a meta não castiga quem confere, e ninguém esconde chamado parado ali."
+    co_supervisora "E esse tempo aparece separado no relatório. Quem para pra conferir não pode perder a meta por isso. E eu preciso ver se deixaram chamado parado ali."
     $ corp_foco("co_dev", 1.16)
     co_dev "E descrição com três espaços já não passa mais. Isso a gente resolveu na segunda, sem nem saber pra quê."
     $ cam25_sai()
@@ -361,7 +361,7 @@ label co_caso_senha.pergunta:
 
 label co_caso_senha.outra_vez:
     if leitura_dica():
-        co_supervisora "O que é que prova que é a pessoa? A pressa dela não prova."
+        co_supervisora "Eu sei que ela tá com pressa. Mas como é que você confirma que é ela mesma?"
     else:
         call leitura_lembrar from _co_caso_senha_lembrar
     jump co_caso_senha.pergunta

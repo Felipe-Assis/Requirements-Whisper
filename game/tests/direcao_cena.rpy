@@ -89,7 +89,7 @@ testsuite direcao_cena:
         advance until screen "choice"
         click "Sim, já salvei o backup em nuvem e local."
         advance until screen "choice"
-        click "Servidor próprio, controle total sobre tudo."
+        click "Eu ficaria com o servidor próprio pra ter controle de tudo."
         advance until "Seu celular vibra"
         assert screen "chamada_recebida_aviso"
         assert not screen "mensagem_recebida_aviso"

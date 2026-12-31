@@ -79,10 +79,10 @@ init python:
         base = {"linhas_perdidas": 0, "chamados_abertos": 0, "pendencia": None}
         if reversao == "restauracao":
             base["linhas_perdidas"] = CO_JANELA_LINHAS_ROTINA
-            base["pendencia"] = ("co_legado", _("Reaplicar a rotina das 72 h nos nove chamados da madrugada e conferir na trilha. Hoje eles estão fechados, mas sem a linha de quem fechou."))
+            base["pendencia"] = ("co_legado", _("Vou reaplicar a rotina das 72 h nos nove chamados da madrugada e conferir a trilha. Eles estão fechados, mas falta a linha que diz quem fechou."))
         elif reversao == "pausa":
             base["chamados_abertos"] = CO_JANELA_CHAMADOS_PAUSA
-            base["pendencia"] = ("co_qualidade", _("Com a rotina parada, a central fechou duas senhas à mão, e dez esperaram a rodada das quatro. No próximo ensaio, testar a reversão pela marca e decidir se ainda precisa pausar."))
+            base["pendencia"] = ("co_qualidade", _("Com a rotina parada, a central fechou duas senhas à mão e dez esperaram a rodada das quatro. No próximo ensaio vamos testar a reversão pela marca para ver se ainda precisamos pausar."))
         elif reversao == "marca":
             base["pendencia"] = ("co_legado", _("A marca id_carga entra em toda carga futura. Ela só desfaz inserção: se a carga um dia atualizar linha antiga, a marca não basta."))
         return base
@@ -233,7 +233,7 @@ init python:
         elif av["status"] == "revisao":
             texto = _("A bancada registrou uma falha crítica. A correção vem antes de qualquer pedido de nova janela.")
         else:
-            texto = _("A bancada não entrou na demonstração. Sem ela, o que vale é o relato da janela, e relato não prova o que a cópia faria.")
+            texto = _("A gente não mostrou a bancada na demonstração. Eu tenho o relato da janela, mas como é que eu vou comprovar o que aconteceria na cópia só com isso?")
         itens.append(("co_qualidade", texto))
         return itens
 
@@ -281,7 +281,7 @@ label .abrir:
             if co_ensaio_papel == "rollback":
                 co_legado "Belém tinha servidor próprio em 2009, e eu devia ter lembrado de pedir a cópia."
             else:
-                co_qualidade "O ensaio não prova nada sobre o que ele não leu. Filial sem cobertura entra na RFC como risco aberto."
+                co_qualidade "Se os dados dessa filial não vieram na cópia, a gente não testou esse caso. Vou deixar o risco em aberto na RFC."
             jump .abrir
 
         "A reversão A: restaurar a tabela de antes da carga." if "restauracao" not in co_ensaio_dados_vistos:
@@ -346,7 +346,7 @@ label co_janela_reversao:
         co_legado "Deixa comigo. Vou reaplicar a rotina nesses nove chamados e conferir a trilha." id co_janela_reversao_f4b814a3
     elif co_ensaio_reversao == "pausa":
         "{i}A restauração levou seis minutos. Como a rotina estava parada, nenhum fechamento automático sumiu.{/i}"
-        co_qualidade "A pausa funcionou. O preço é a fila da central, que vai juntando senha vencida até a rodada das quatro."
+        co_qualidade "A pausa funcionou. Só que os chamados de senha vão se acumular na fila da central até a rotina rodar às quatro."
     else:
         "{i}Em seis minutos, a tabela de histórico volta ao estado de antes da carga. O resto do Compasso continua no lugar.{/i}"
     return
@@ -362,7 +362,7 @@ label co_acompanhamento_cena:
         co_supervisora "Doze chamados de senha passaram das 72 h durante a pausa. Meu pessoal fechou dois na mão, e os outros dez esperaram a rodada das quatro. Foi combinado, eu sei, mas tem custo."
 
     if co_ensaio_reversao:
-        co_qualidade "Isso aqui fica em aberto, e cada coisa tem dono."
+        co_qualidade "Vou deixar essas pendências em aberto e anotar quem ficou de resolver cada uma."
         $ _co_itens = co_acompanhamento()
         $ _co_i = 0
         while _co_i < len(_co_itens):
@@ -468,7 +468,7 @@ label .fim_fila:
     $ _co_tv = False
     if co_retro_aula_aplicada("fila"):
         co_supervisora "Você já tinha mexido com desempate na aula. Olha como ele muda a espera nessa fila."
-    co_supervisora "Com regra de fila você tá decidindo quem espera. Quando dois chamados empatam, alguém escolhe o desempate, mesmo sem saber que escolheu."
+    co_supervisora "Quando dois chamados empatam, qual deles fica esperando? Mesmo que você nem pense nisso, a regra que você escolheu pra fila já decide o desempate."
     $ _co_obs = co_fila_observacao()
     if _co_obs:
         $ _co_novo = co_retro_aplicar("fila", _co_obs, {"desempate": _co_obs}, {"retrospectiva": "fila", "regras": list(co_retro_fila_regras)})

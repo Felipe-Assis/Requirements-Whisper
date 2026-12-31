@@ -31,7 +31,7 @@ label im_corporativo_mentoria_1:
     co_legado "Esta aqui viu o lançamento, com pão de queijo e o servidor caindo às onze da noite."
     $ corp_foco("co_legado", 1.20, t=2.4, desfoque=4.0)
     co_legado "Viu a greve de 2013, com a fila de senha passando de três mil, e viu a reescrita de 2016 nascer e ser cancelada catorze meses depois."
-    co_legado "Metade do SGC é código. A outra metade é causo."
+    co_legado "No código mesmo você só acha metade do SGC. A outra metade é causo que a gente conta no corredor."
     "{i}Você pergunta como alguém de fora tira essa outra metade de dentro de uma pessoa.{/i}"
     show co_legado neutral at corp_pos(560, 0.62)
     co_legado "Do mesmo jeito que você fez com o [NOME_CO_SOLICITANTE] na entrevista: pede para a pessoa contar um episódio."
@@ -147,7 +147,7 @@ label im_corporativo_mentoria_3:
         co_legado "Enfim, me pergunta outra coisa, vai. Qualquer coisa, menos o RH."
     elif im_semana_atual >= 6:
         co_legado "E agora a hora do Norte tem prova! O teste de caracterização de vocês pegou a hora a mais."
-        co_legado "Foram nove anos de piada, até um teste levar a sério."
+        co_legado "A gente passou nove anos brincando com aquilo e vocês foram lá e conferiram."
         co_legado "Até março eu quero ver isso registrado direito. Depois quem decide é quem ficar."
     else:
         co_legado "Até março eu quero contar todos esses. Depois vai depender do caderno."
@@ -201,7 +201,7 @@ label im_corporativo_mentoria_4:
             co_legado "No rodapé, então. Lá quem manda sou eu."
         "Sem graça, mas eu entendi tudo.":
             co_legado "Então está pronta. Eu tinha medo de só eu entender."
-    co_legado "Daqui a cinco anos alguém vai querer desligar essa rotina numa sexta à tarde, e a página vai dizer: espera, lê isto antes."
+    co_legado "Se daqui a cinco anos alguém resolver desligar essa rotina numa sexta à tarde, eu espero que pelo menos leia esta página antes."
     "{i}Ele salva a página. O primeiro causo do wiki com os seis campos preenchidos.{/i}"
     co_legado "Da próxima vez a gente olha o resto, tudo o que ainda só existe aqui dentro."
     $ cam25_corta()
@@ -244,9 +244,9 @@ label im_corporativo_mentoria_5:
     co_legado "E a página das 72 h fica com você, enquanto durar o estágio. Metade dela você já escreveu."
     co_legado "Eu reviso tudo até março, um assunto por semana."
     "{i}Você lê o mapa inteiro em voz alta. Cinco assuntos, quatro duplas, uma data para cada um.{/i}"
-    co_legado "Quinhentas páginas não resolvem o fator ônibus, porque ninguém lê quinhentas páginas."
+    co_legado "Eu até podia escrever quinhentas páginas sobre o SGC, mas quem ia ler tudo isso? A gente ia continuar com o mesmo problema do fator ônibus."
     "{i}Ele imprime o mapa na impressora do subsolo, que range mas funciona. Pega a caneta e assina embaixo, com a data.{/i}"
-    co_legado "Em 2008 o SGC era eu. Agora eu sou só um dos autores."
+    co_legado "Em 2008, quando falavam no SGC, era sempre o meu nome que aparecia. Olha quanta gente aqui no papel comigo agora."
     $ corp_foco("co_legado", 1.16, t=1.8)
     $ cam25_sai()
     menu (tipo="conversa"):

@@ -219,7 +219,7 @@ testsuite documentos:
         advance until screen "choice"
         click "Hoje não. Guarda o caso no notebook."
         advance until screen "choice"
-        click "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade."
+        click "Anotar quem cuida de cada risco, qual é o sinal de alerta e o que fazer nessa hora."
         advance until screen "av_documento_tela"
         assert eval renpy.get_screen("av_documento_tela").scope["documento"]["id"] == "st_doc_riscos"
         keysym "K_ESCAPE"

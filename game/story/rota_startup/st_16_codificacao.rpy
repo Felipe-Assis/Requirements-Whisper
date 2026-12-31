@@ -23,7 +23,7 @@ label st_16_codificacao:
 
     st_mobile "Bom dia! Pô, chegou o dia. É o seu primeiro cartão indo pro código!"
     if energia_cansaco():
-        st_mobile "Pera. Tá com olheira de sprint, hein? Toma, café forte da copa. E hoje é um PR pequeno, nada de maratona."
+        st_mobile "Pera aí, que olheira é essa? Toma, peguei um café forte na copa. E hoje é só um PR pequeno, nada de maratona."
     st_techlead "O Davi tá mais empolgado do que você. Pode ser bom sinal, ainda não sei."
     $ cam25_sai()
     show st_mobile sentado at st_lugar("digitando")
@@ -42,18 +42,18 @@ label st_16_codificacao:
     show st_techlead thinking at st_lugar("atras")
     with dissolve
 
-    st_techlead "Veja bem, obra começa pela fundação, não pela pintura. Por onde você começa esse cartão?"
+    st_techlead "Se fosse uma obra, você ia começar pela fundação e deixar a pintura pro fim. E nesse cartão aqui, por onde você começa?"
 
     menu (tipo="trabalho", questao="st_d16_abordagem"):
         "Como você implementa o cartão?"
 
-        "Escrevo primeiro os testes do critério e do caso limite (R$ 100 vira R$ 80, e cancelar mantém R$ 100) e abro um PR pequeno." (ajuda=True, orientacao=_("Testar a confirmação e o cancelamento primeiro registra o resultado esperado antes da implementação. Um PR pequeno permite revisar essa mudança e localizar a causa se algum caso falhar.")):
+        "Escrevo primeiro os testes para ver se R$ 100 vira R$ 80 ao excluir e fica em R$ 100 ao cancelar. Abro um PR pequeno." (ajuda=True, orientacao=_("Testar a confirmação e o cancelamento primeiro registra o resultado esperado antes da implementação. Um PR pequeno permite revisar essa mudança e localizar a causa se algum caso falhar.")):
             $ st_escolher_abordagem("teste_pr")
             show st_techlead neutral at st_lugar("atras")
             st_techlead "Gosto disso. O teste é a planta da casa, ele diz o que tem que ficar de pé antes de você pôr o primeiro tijolo."
             st_mobile "E PR pequeno eu reviso hoje mesmo. Fechou."
 
-        "Codifico rápido e testo depois no celular do Davi.":
+        "Vou direto para o código para ganhar tempo e depois testo a exclusão no celular do Davi.":
             $ st_escolher_abordagem("rapida")
             show st_techlead serious at st_lugar("atras")
             st_techlead "E se a sincronização chegar depois da exclusão? Isso você só pega testando de propósito. Clicando no celular de alguém, passa batido."
@@ -101,7 +101,7 @@ label st_16_codificacao:
     if st_candidata_original is None:
         st_mobile "Sem escolher, fica a antiga, que é a que tá no meu PR. Dá pra trocar depois."
     st_mobile "Na versão antiga, o erro tá na hora de remover: ela tira da lista e só depois pergunta."
-    st_techlead "Agora confere você. Abre, cancela, confirma e desfaz, e compara os casos no candidato."
+    st_techlead "Agora tenta você. Abre a confirmação e cancela. Depois confirma, tenta desfazer e compara os resultados desses casos na versão candidata."
     if universidade_estado_tema("criterio", "startup") == "preparada":
         menu:
             "Reler a pergunta da aula antes de abrir a bancada.":
@@ -205,7 +205,7 @@ label st_16_codificacao:
     with corte_com_gente
     st_mobile "Pô, nem vi! Botei esse log pra depurar e esqueci ele lá."
     st_mobile "E o teste do id repetido é, tipo, o motivo do PR existir. Já tô corrigindo."
-    st_techlead "E guarda essa: se você não mostraria pra Bia, não põe no log."
+    st_techlead "Antes de pôr qualquer coisa no log, pensa se você mostraria aquilo pra Bia. Se não mostraria, deixa de fora."
 
     $ advance_minutes(70)
     "{i}Mais tarde, chega uma notificação: Davi revisou o seu PR.{/i}"
@@ -214,7 +214,7 @@ label st_16_codificacao:
     st_mobile "Teu PR tá ótimo, li em dez minutos. Só um comentário: a função se chama tratarExclusao(). Tratar como? Eu chamaria de excluirGasto()."
     st_mobile "Com nome ruim, alguém sempre acaba marcando reunião pra entender."
     if st_candidata_efetiva() == "A":
-        st_mobile "E o teste vermelho tá explicado na descrição. Eu aprovo, mas ele fica me olhando."
+        st_mobile "E eu vi que você explicou na descrição por que o teste tá vermelho. Eu aprovo, mas ele fica ali, me olhando."
 
     menu (tipo="conversa"):
         "Como você responde ao review do Davi?"
@@ -250,13 +250,13 @@ label st_16_codificacao:
     $ advance_minutes(20)
     show st_techlead thinking at st_lugar("atras")
     with dissolve
-    st_techlead "Antes de os dois PRs irem pra Lorena, tem um hábito da casa: o quadro."
+    st_techlead "Antes de mandar os dois PRs pra Lorena, vem cá comigo. A gente sempre dá uma conferida nesse quadro primeiro."
     st_techlead "Pra cada critério, a gente marca de qual requisito ele veio e qual teste cobre. Se falta uma ligação dessas, é por ali que o bug entra."
     hide st_techlead
     call rast_atividade("st_rast_exclusao") from _rast_st16
     show st_techlead neutral at st_lugar("atras")
     if rast_lacuna_achada("st_rast_exclusao"):
-        st_techlead "Bem visto! Critério sem teste é porta destrancada. Vira cartão, e a Lorena escreve esse teste semana que vem, junto com o plano."
+        st_techlead "Bem visto! Faltou um teste pra esse critério. Vamos fazer um cartão pra Lorena escrever o teste semana que vem, quando for montar o plano."
     else:
         st_techlead "Quadro conferido. Agora os PRs vão pra Lorena."
     hide st_techlead
@@ -332,7 +332,7 @@ label st_16_codificacao:
         st_techlead "A gente perdeu meio dia de manhã, mas ganhou de volta com os testes. A Lorena não achou nada pra devolver."
 
     $ cam25_sai()
-    st_techlead "E ninguém precisou virar a noite, hein? Foi teste, PR pequeno e revisão."
+    st_techlead "E olha que ninguém precisou virar a noite! Com os testes e um PR pequeno assim, deu tempo até de revisar tudo."
 
     hide st_papel_brinde
     # Caso opcional da reserva: mesma ideia do cancelamento, em outro contexto.

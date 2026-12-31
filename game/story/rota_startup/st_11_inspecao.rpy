@@ -152,7 +152,7 @@ label st_11_inspecao:
     st_mentora "Quero que você escreva o requisito e o critério de aceitação, por conta própria, do seu jeito. Depois a gente lê junto."
     st_mentora "Quando terminar, confere quatro pontos. Tá claro quem faz a ação? A condição que limita essa ação tá escrita?"
     st_mentora "O critério tem os dados do começo e um resultado que dá pra observar? E tem alguma coisa que o app deve recusar, tipo valor zero ou negativo?"
-    st_qualidade "E escreve com número! Com \"corrigir o valor\" eu não testo nada. Com \"de R$ 45 para R$ 4,50\" eu testo."
+    st_qualidade "E põe os números, viu? Se você escrever só \"corrigir o valor\", eu vou testar como? Agora, se me disser que é pra passar de R$ 45 pra R$ 4,50, aí eu consigo conferir."
     $ cam25_sai()
     st_mentora "Sem pressa, tá? Se não fechar hoje, deixa como pendente e retoma depois."
 

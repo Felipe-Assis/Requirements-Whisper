@@ -327,7 +327,7 @@ testsuite transferencia_reserva:
             advance until "Com a reserva das 18h30, a versão da equipe perdia o horário"
         else:
             advance until "A agenda da sala ficou pendente"
-        advance until "Uma coisa é o que você estudou"
+        advance until "No relatório eu vou pôr"
         $ persistent.im_pular, _preferences.transitions, _preferences.text_cps = renpy._rw_reserva_prefs
         $ del renpy._rw_reserva_prefs
 

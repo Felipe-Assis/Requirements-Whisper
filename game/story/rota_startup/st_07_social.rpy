@@ -47,14 +47,14 @@ label st_07_social:
             st_mobile "Pô, eu tinha 17 anos. Era uma calculadora de nota: você botava as provas e ela dizia quanto faltava pra passar."
             st_mobile "Três colegas usaram. Três! E um deles achou um bug no primeiro dia: se a prova valia zero, o app travava."
             show st_mobile sentado at st_lugar("esquerda")
-            st_mobile "Foi ali que eu entendi: o usuário sempre acha o caminho que você não testou. Até hoje é assim."
+            st_mobile "Nem me passou pela cabeça testar com zero! Até hoje tem gente que usa meus apps de um jeito que eu nunca testei."
             st_qualidade "Já eu, a primeira coisa que testei na vida foi uma pilha de redação. Eu era professora de Português antes daqui."
 
         "Como foi sair da sala de aula para a tecnologia, [NOME_ST_QUALIDADE]?":
             $ add_friendship_point("st_qualidade", 1)
             show st_qualidade sentada at st_lugar("direita")
             st_qualidade "Eu dava aula de Português em Campina Grande e corrigia umas oitenta redações por semana."
-            st_qualidade "E sabe que corrigir redação ensina a ler requisito? Primeiro: a frase diz o que parece dizer? Segundo: dá pra entender de dois jeitos? Terceiro: tem prova do que ela tá afirmando?"
+            st_qualidade "E sabe que corrigir redação ensina a ler requisito? Eu lia e pensava, será que essa frase diz mesmo o que parece? Dá pra entender de dois jeitos? E cadê a prova do que a pessoa tá dizendo?"
             show st_qualidade sentada at st_lugar("direita")
             st_qualidade "Quando eu vi um documento de requisitos pela primeira vez, pensei: oxe, mas isso é uma redação! Só que com consequência."
             st_mobile "E eu fiz meu primeiro app aos 17, sem nunca ter lido um requisito. Era uma calculadora de nota. Teve três usuários."
@@ -109,7 +109,7 @@ label st_07_social:
 
         "Vou descansar no fim de semana.":
             show st_mobile sentado at st_lugar("esquerda")
-            st_mobile "Justo. Descanso também entra na sprint."
+            st_mobile "Tá certo! Do jeito que foi essa semana, eu também tô precisando."
             st_qualidade "Melhor resposta da mesa, inclusive."
 
     $ advance_minutes(40)

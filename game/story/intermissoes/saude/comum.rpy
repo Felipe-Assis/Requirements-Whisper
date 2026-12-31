@@ -88,7 +88,7 @@ label im_saude_fio_developer_requirements_1:
     menu (tipo="conversa"):
         "Perguntar por que a dor importa num requisito":
             show developer_requirements serious
-            developer_requirements "Porque é ela que decide o que vem primeiro. 'Instabilidade' todo mundo joga pro fim da fila. 'Perdi tudo de novo' ninguém tem coragem de jogar."
+            developer_requirements "Porque isso muda a ordem da fila. 'Instabilidade' todo mundo vai deixando pro fim. Agora, 'perdi tudo de novo', ninguém tem coragem de deixar pra depois."
         "Perguntar se copiar tudo não toma tempo demais":
             show developer_requirements positive
             developer_requirements "Uns cinco minutos, na hora. E me economiza uma semana quando alguém pergunta: 'mas foi isso mesmo que pediram?'"
@@ -141,7 +141,7 @@ label im_saude_fio_developer_requirements_3:
             developer_requirements "Às vezes fica. Só que fica chateada com a escolha, e quem escolheu foi ela. Comigo ela continua falando."
         "Perguntar o que ela faz quando a pessoa quer tudo":
             show developer_requirements neutral
-            developer_requirements "Eu ponho tudo numa lista, na ordem que ela disser, e marco até onde dá. Ninguém briga com uma lista que montou."
+            developer_requirements "Peço pra ela me dizer o que vem primeiro, vou anotando e marco até onde dá pra ir. Geralmente, quando ela vê a lista que acabou de montar, a gente se entende."
     show developer_requirements positive
     developer_requirements "Quando eu digo só 'não dá', a conversa morre ali. Com 'se entrar isso, sai aquilo', a pessoa começa a negociar."
     hide developer_requirements
@@ -213,7 +213,7 @@ label im_saude_fio_developer_ai_3:
             show developer_ai concentrated
             developer_ai "Eu também achava. Só que, se ninguém entende pra que serve, ninguém nem chega a ver que funciona."
     show developer_ai positive
-    developer_ai "Eles ensaiaram a apresentação, e a gente ficou lá ensaiando o código."
+    developer_ai "Eles lá ensaiando a apresentação e a gente rodando o código mais uma vez pra ver se funcionava."
     developer_ai "Da próxima vez eu te chamo pra ensaiar com a gente. Você faz pergunta de quem não sabe nada, e isso ajuda muito."
     "{i}Você decide levar aquilo como elogio.{/i}"
     hide developer_ai
@@ -329,7 +329,7 @@ label im_saude_fio_developer_management_2:
             show developer_management retorno_thinking
             developer_management "Alguém para um cartão e escreve por quê. Se a urgência entra e nada sai, o trabalho só acumula."
     $ cam25_foco(0.5, 0.32, 1.18)
-    developer_management "Com tudo em andamento, nada fica pronto."
+    developer_management "Antes eu olhava pro quadro e via todo mundo trabalhando, e não tinha uma tarefa pronta pra entregar."
     show developer_management retorno_positive
     $ cam25_sai()
     developer_management "E cartão parado a gente chama de bloqueio. Bloqueio se fala na hora, não dá pra esperar a reunião da semana que vem."
@@ -346,7 +346,7 @@ label im_saude_fio_developer_management_3:
         developer_management "É a diretoria do Instituto. Querem saber por que o sistema não fica pronto 'logo'."
     else:
         developer_management "É a diretoria do Instituto. O sistema acabou de entrar no ar e já querem saber da próxima versão."
-    developer_management "Essa chuva quem toma sou eu, antes que ela chegue em vocês. Faz parte do meu trabalho."
+    developer_management "Sou eu que respondo a esses e-mails. Parte do meu trabalho é resolver isso com a diretoria antes que comecem a cobrar vocês também."
     menu (tipo="conversa"):
         "Perguntar o que ele responde para a diretoria":
             show developer_management serious
@@ -354,7 +354,7 @@ label im_saude_fio_developer_management_3:
         "Perguntar quem protege o próprio gerente":
             show developer_management serious
             developer_management "Boa pergunta. Eu corro no domingo, e tenho uma colega de outra empresa que escuta as minhas reclamações. Recomendo as duas coisas."
-    developer_management "Prazo apertado eu consigo negociar. Agora, gente esgotada eu não sei consertar."
+    developer_management "Prazo apertado eu ainda consigo negociar com eles. Agora, se vocês se esgotarem, aí eu não sei o que fazer."
     developer_management "Se a semana pesar demais, me fala. Isso também entra no planejamento."
     hide developer_management
     return
@@ -367,7 +367,7 @@ label im_saude_fio_developer_quality_1:
     # Professora
     show developer_quality positive at sa_lugar(center_zoom)
     developer_quality "Antes de trabalhar com QA eu dava aula, sabia? Matemática, no ensino médio, pra seis turmas."
-    developer_quality "Aluno com pressa pula etapa, isso eu aprendi rápido. E erra bem na etapa que pulou."
+    developer_quality "Logo no começo eu percebi uma coisa. Quando o aluno tava com pressa, pulava uma parte da conta e era ali que ele se enrolava."
     menu (tipo="conversa"):
         "Perguntar por que ela trocou a sala de aula pelo software":
             show developer_quality thinking
@@ -490,10 +490,10 @@ label im_saude_fio_developer_project_3:
             show developer_project confident
             developer_project "Minha. Faz três dias."
     $ cam25_foco(0.5, 0.34, 1.12, t=6.0)
-    developer_project "No xadrez, cada lance muda o tabuleiro inteiro. Você pensa antes de mexer."
+    developer_project "Olha aqui. Se eu mexer uma peça, já muda o que eu posso fazer com as outras. Por isso eu demoro."
     show developer_project serious
     developer_project "Em reunião é igual. Tudo que eu falo vira tarefa de alguém."
-    developer_project "Por isso eu falo pouco. Acham que é timidez, mas é cuidado."
+    developer_project "Tem gente que acha que eu sou tímido. Às vezes eu só tô pensando se vale a pena dar esse trabalho todo."
     $ cam25_sai()
     "{i}Ele move um bispo, anota o lance num papelzinho e, pela primeira vez, sorri.{/i}"
     hide developer_project
@@ -521,7 +521,7 @@ label im_saude_fio_developer_security_1:
         "Perguntar se a invasão se repetiu":
             show developer_security serious
             developer_security "Se repetiu. Três semanas depois."
-    developer_security "Num incidente, quem sai correndo acaba apagando a prova."
+    developer_security "Na pressa de limpar o servidor, a gente acabou apagando justamente o que precisava pra investigar."
     hide developer_security
     return
 
@@ -541,7 +541,7 @@ label im_saude_fio_developer_security_2:
         "Perguntar se ele não fica com pena de cortar":
             show developer_security retorno_thinking
             developer_security "No começo eu ficava. Mas o galho que eu não corto tira força do resto. Com acesso esquecido acontece a mesma coisa."
-    developer_security "Se ninguém poda, a permissão vai crescendo pra onde não devia."
+    developer_security "Se a gente não revisar os acessos, daqui a pouco a pessoa consegue entrar até onde não devia."
     show developer_security retorno_positive
     developer_security "Cada pessoa fica com o mínimo que precisa pro trabalho dela. Nem um galho a mais."
     hide developer_security

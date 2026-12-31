@@ -13,7 +13,7 @@ label st_05_entrevista:
 
     show st_mentora neutral at st_lugar("perto")
     with dissolve
-    st_mentora "Lembra: a gente pergunta mais e fala menos. Se ela parar pra pensar, segura a ansiedade e espera."
+    st_mentora "Lembra que hoje a gente mais pergunta do que fala, tá? E, se ela ficar quieta pensando, espera. Dá uma vontade de completar a frase, eu sei!"
 
     $ advance_minutes(5)
     play sound "audio/effects/abrindo_porta.ogg"
@@ -39,7 +39,7 @@ label st_05_entrevista:
     show st_ceo neutral at st_lugar("janela") behind st_estudante
     with dissolve
     "{i}[NOME_ST_CEO] entra logo atrás, terminando uma ligação no fone sem fio.{/i}"
-    st_ceo "Fechado, falamos quinta! ... Pronto, desculpa. Fundo de investimento não dorme."
+    st_ceo "Fechado! Quinta a gente se fala. Valeu, tchau, tchau! ... Gente, desculpa, era o pessoal do fundo. Eles não param de ligar!"
     $ cam25_foco(0.78, 0.32, 1.10, t=2.0)
     st_ceo "Olha, vou direto: a gente precisa de um jeito fácil de controlar os gastos. E tem que impressionar no demo day!"
 
@@ -171,7 +171,7 @@ label st_05_entrevista:
     menu (tipo="trabalho", questao="st_d05_conflito"):
         "Como você conduz a discordância?"
 
-        "Pergunto a cada um que resultado espera e proponho decidir pelo objetivo comum: estudantes que confiam no total e voltam a usar." (ajuda=True, orientacao=_("Perguntar pelo resultado desejado revela a necessidade por trás de cada proposta. Confiar no total e voltar a usar dá um objetivo comum para comparar prioridades e explicitar o que ficará de fora.")):
+        "Pergunto o que cada um espera e proponho decidir pelo que têm em comum." (ajuda=True, orientacao=_("Perguntar pelo resultado desejado revela a necessidade por trás de cada proposta. Confiar no total e voltar a usar dá um objetivo comum para comparar prioridades e explicitar o que ficará de fora.")):
             $ st_decidir("st_d05_conflito", True)
             $ add_friendship_point("st_ceo", 1)
             $ add_friendship_point("st_estudante", 1)
@@ -215,7 +215,7 @@ label st_05_entrevista:
     $ cam25_sai(1.4)
     "{i}Você registra as duas coisas no roteiro, uma embaixo da outra:{/i}"
     "Prioridade: total confiável, com exclusão segura do gasto lançado por engano.\nHipótese a investigar: importar gastos do banco, que depende do consentimento da pessoa."
-    st_mentora "Pronto, ninguém saiu perdendo. O total a gente resolve primeiro, e o banco a gente investiga com calma."
+    st_mentora "Então a gente começa acertando o total, combinado? E a ideia de ligar o app ao banco fica pra gente investigar com calma."
 
     $ advance_minutes(25)
     show st_estudante sentada at st_lugar("frente")

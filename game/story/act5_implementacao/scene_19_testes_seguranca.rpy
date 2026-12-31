@@ -27,7 +27,7 @@ label scene_19_testes_seguranca:
         call screen av_documento_tela(notebook_documento("sa_doc_fagerstrom"))
         developer_quality "Os pares 2 e 3, 4 e 5, 7 e 8 e a recusa do 11 vieram lá da inspeção. A ficha diz o que a gente tem que testar. Mas caso escrito ainda não é caso aprovado, né?"
     if energia_cansaco():
-        developer_quality "Vamos devagar no checklist hoje. Teste feito com sono vira teste pulado."
+        developer_quality "Vamos devagar no checklist hoje. Com esse sono todo, é fácil pular um teste sem perceber."
 
     if sa_cadastro_aberta:
         show developer_test thinking at sa_lugar(right_zoom2)
@@ -175,7 +175,7 @@ label scene_19_testes_seguranca:
         "Alguém alterou o peso de um paciente no prontuário. Como saber quem foi?"
         "Pelo log de auditoria: usuário, data, campo e valor anterior." (ajuda=True, orientacao=_("O log relaciona a alteração ao usuário, momento, campo e valor anterior. Comparar backups pode mostrar a diferença, mas não demonstra por si quem realizou a mudança.")):
             $ s19_pontos_maturidade += 2
-            developer_security "Exato. Em dado clínico, rastreabilidade é requisito."
+            developer_security "Exato. Em prontuário, rastreabilidade tem que ser requisito. A gente precisa saber quem mudou o dado e quando."
         "Restaurando o backup da véspera e comparando.":
             $ s19_pontos_maturidade += 1
             developer_security "Assim você vê o que mudou, mas não quem mudou. E dá um trabalho enorme."
@@ -191,7 +191,7 @@ label scene_19_testes_seguranca:
             developer_security "E se ninguém perguntar, ninguém fica sabendo? O certo é avisar o Instituto, ver o que saiu e seguir o plano pra decidir quem mais precisa saber."
         "Ainda não temos plano, mas a gente resolve na hora.":
             $ s19_pontos_maturidade += 1
-            developer_security "Pelo menos é sincero. Fica como pendência: esse plano tem que existir antes do deploy."
+            developer_security "Pelo menos você falou. Vou anotar aqui que ainda falta preparar o plano. Antes do deploy isso tem que estar pronto."
     hide developer_security
     with dissolve
 
@@ -217,7 +217,7 @@ label scene_19_testes_seguranca:
     hide developer_quality
 
     show developer_security thinking at sa_lugar(right_zoom)
-    developer_security "Quanto mais a gente cuida disso agora, menos risco lá na frente. Só mantenham o checklist atualizado." id scene_19_testes_seguranca_26108af3
+    developer_security "Mantenham o checklist atualizado, por favor. O que a gente conseguir resolver agora já diminui o risco na hora de publicar." id scene_19_testes_seguranca_26108af3
     hide developer_security
 
     # Padding: Revisão coletiva e resolução colaborativa de bugs/vulns
@@ -258,7 +258,7 @@ label scene_19_testes_seguranca:
             developer_ai "Eu tenho um script de fuzzing que acha falha bem mais rápido. Vou te mandar!" id scene_19_testes_seguranca_c246f349
             hide developer_ai
         "Procura documentação e fóruns especializados.":
-            "{i}Você encontra boas práticas, mas percebe que colaboração interna acelera ainda mais a solução.{/i}"
+            "{i}Você encontra boas práticas nos fóruns. Para chegar à correção mais rápido, ainda vale conferir com a equipe como elas se aplicam ao código de vocês.{/i}" id scene_19_testes_seguranca_5c92d38c
         "Lembrar ao [NOME_DEVELOPER_SECURITY] da senha emprestada: a recepção entra com a senha da médica" (tipo="pista") if pista_tem("saude_p_papeis"):
             $ pista_usar("saude_p_papeis")
             show developer_security thinking at sa_lugar(right_zoom)

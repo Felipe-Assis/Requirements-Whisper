@@ -100,13 +100,13 @@ label sa_balcao_requisito:
     $ renpy.dynamic("sa_balcao_viu")
     if sa_balcao_ponto == "cpf":
         $ sa_balcao_viu = _("Sem CPF, a ficha não salvou.")
-        developer_requirements "O CPF obrigatório. Então escreve: o que o sistema precisa permitir?"
+        developer_requirements "Então foi o CPF obrigatório que te travou. Como você escreveria o que o sistema precisa permitir nesse caso?"
     elif sa_balcao_ponto == "aviso":
         $ sa_balcao_viu = _("Levantei do balcão, a sessão expirou e a ficha apagou.")
-        developer_requirements "Apagou sozinha. Então escreve: o que o sistema precisa fazer?"
+        developer_requirements "Quando você voltou, a ficha já tinha apagado, né? Anota aí o que o sistema precisa fazer nessa hora."
     else:
         $ sa_balcao_viu = _("Três cadastros ficaram em papéis no monitor.")
-        developer_requirements "O papel. Então escreve: o que o sistema precisa mostrar?"
+        developer_requirements "Ah, os papéis no monitor! O que você precisava ver na tela pra não depender deles? Anota aí."
     show screen sa_folha(_("O que eu vi no balcão"), _("Ambulatório, sexta-feira da semana 2"), [(sa_balcao_viu, [])])
     # Sem certo e errado: a saída extrema recebe uma pergunta, e a frase muda.
     if sa_balcao_ponto == "cpf":
@@ -114,11 +114,11 @@ label sa_balcao_requisito:
             "Tirar o campo CPF da ficha.":
                 developer_requirements "Resolve hoje. E amanhã, quando esse dado fizer falta, como é que a clínica acha a pessoa?"
             "Salvar a ficha sem CPF e marcar que ele está pendente.":
-                developer_requirements "Isso é um requisito. E você sabe de onde ele veio."
+                developer_requirements "Pronto, isso é um requisito. E você sabe de onde ele veio, né? Do Seu Ivo, que deixou o CPF na outra carteira."
     elif sa_balcao_ponto == "aviso":
         menu (tipo="trabalho"):
             "Guardar o que já foi digitado quando a sessão terminar.":
-                developer_requirements "Isso é um requisito. E você sabe de onde ele veio."
+                developer_requirements "Isso! O que você escreveu é um requisito. E se alguém perguntar de onde veio, é só contar como você perdeu a ficha."
             "Deixar a sessão aberta o dia inteiro.":
                 developer_requirements "Aí ninguém perde a ficha. E quem passar pelo balcão lê a do paciente anterior?"
     else:
@@ -126,7 +126,7 @@ label sa_balcao_requisito:
             "Proibir atendimento sem documento.":
                 developer_requirements "Aí não tem papel. E quem esqueceu o documento volta pra casa sem retorno marcado. É isso que elas querem?"
             "Mostrar quem ficou com o cadastro por terminar.":
-                developer_requirements "Isso é um requisito. E você sabe de onde ele veio."
+                developer_requirements "Viu? Você foi olhar pra que serviam aqueles papéis no monitor e acabou escrevendo um requisito."
     show screen sa_folha(_("O que eu vi no balcão"), _("Ambulatório, sexta-feira da semana 2"), [(sa_balcao_viu, []), (_("O que o sistema precisa fazer"), [SA_BALCAO_REQUISITOS[sa_balcao_ponto]])])
     "{i}A frase fica assim no caderno.{/i}"
     developer_requirements "Agora falta confirmar com as doutoras. Mas já é bem melhor que “cadastro mais prático”."

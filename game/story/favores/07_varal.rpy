@@ -141,7 +141,7 @@ label favor_historia_varal_chuva_cena(etapa="preparar"):
                     favor_dora "Fica ‘data em confirmação’ mesmo. Quando liberarem o abrigo, eu aviso a Iara primeiro."
                 "Encerrar meu lembrete, sem marcar a etapa como realizada":
                     $ favor_escolher("varal_chuva", "etapa_posterior", "lembrete_encerrado")
-                    favor_dora "Tá, eu tiro o seu lembrete. As fotos continuam protegidas, e a segunda etapa ninguém marcou como feita."
+                    favor_dora "Tá, eu tiro o seu lembrete. As fotos ficam bem guardadas. E pode olhar aqui, a segunda etapa ainda tá em aberto."
         show favor_iara alternativo_reacao at planos_pessoa(1520, 1165, 0.72)
         $ cam25_foco(0.78, 0.30, 1.10, t=2.0)
         favor_iara "Mandei fazer umas cópias. Essa aqui é da janela da tarde, e os originais continuam comigo."

@@ -34,13 +34,13 @@ init python:
         """(onde o dedo para, o que a Bia diz, chegou ao fim)"""
         if not st_letra["onde"]:
             if st_letra["qual"]:
-                return "AL-18", _("Toquei no almoço de baixo. Ficou marcado, bonito. E agora? Não diz."), False
-            return "AL-17", _("Toquei no gasto. Ficou marcado, bonito. E agora? Não diz."), False
+                return "AL-18", _("Toquei no almoço de baixo e ele ficou marcado, bonito. Tá, e agora eu faço o quê? Aqui não diz."), False
+            return "AL-17", _("Toquei no gasto e ele ficou marcado, bonito. Tá, e agora eu faço o quê? Aqui não diz."), False
         if not st_letra["qual"]:
             return "lixeira", _("Achei a lixeira! Só que o almoço repetido tem duas, e a frase não diz qual. Tô com o dedo parado aqui."), False
         if not st_letra["fim"]:
-            return "pergunta", _("Toquei na de baixo, e ele perguntou se eu quero mesmo. A frase acabou antes. Eu espero."), False
-        return None, _("Apagou o de baixo. Oitenta reais, certinho! E olha que eu li com uma mão só, segurando a barra."), True
+            return "pergunta", _("Toquei na de baixo e ele perguntou se eu quero mesmo apagar. E agora? Sua frase acabou aqui, vou esperar."), False
+        return None, _("Apagou o de baixo. Oitenta reais, certinho! E olha que eu li com o celular numa mão e a outra segurando a barra."), True
 
     def st_letra_vista():
         fase = dict(linhas=st_amostra_granago("bia"), versao="B", acoes=("abrir", "cancelar", "confirmar", "desfazer"),

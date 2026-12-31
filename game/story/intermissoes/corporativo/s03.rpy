@@ -126,9 +126,9 @@ label im_corporativo_s3_observar_central:
     with dissolve
     $ corp_foco(0.50, 1.08)
     "{i}Hoje [NOME_CO_SOLICITANTE] também veio observar. Pediu para sentar na central, ao lado da [NOME_CO_SUPERVISORA].{/i}"
-    co_supervisora "É a primeira vez que alguém de campo pede pra ver isso aqui. Senta. Headset no ouvido e boca fechada."
+    co_supervisora "É a primeira vez que alguém de campo pede pra ver isso aqui. Senta aqui e põe o headset. Só escuta, tá? Não fala nada."
     $ corp_foco("co_solicitante", 1.10)
-    co_solicitante "Fechada. Prometo."
+    co_solicitante "Eu fico quietinho, prometo."
     "{i}Vocês três ouvem um atendente na fileira da frente. Um técnico do interior está sem VPN.{/i}"
     "{i}O atendente explica a correção passo a passo: desconectar, apagar o perfil, reconectar, testar. Com paciência.{/i}"
     "{i}Outro técnico. Outra VPN. A mesma explicação, palavra por palavra.{/i}"
@@ -151,7 +151,7 @@ label im_corporativo_s3_observar_central:
     co_solicitante "Vamos fazer o seguinte: quando a VPN cair, meu técnico escreve no chamado o que já tentou, antes de ligar."
     show co_supervisora neutral at corp_pos(900, 0.58)
     co_supervisora "E quando a gente resolver, escreve o que fez. Aí ninguém precisa ligar de novo pra perguntar."
-    co_solicitante "Ligar menos, escrever mais."
+    co_solicitante "Então é isso, ó: escreve mais pra ligar menos!"
     co_supervisora "Gostei. Vou colar isso no painel!"
     if energia_cansaco():
         "{i}Você anota a frase e sai da central com a cabeça pesada.{/i}"
@@ -181,7 +181,7 @@ label im_corporativo_s3_conversar_co_dev:
     menu (tipo="conversa"):
         co_dev "Slide bonito eu tenho, só não tenho resposta pro [NOME_CO_LEGADO]." id im_corporativo_s3_conversar_co_dev_ed769007
         "Mostra para ele antes de terça.":
-            co_dev "Antes? Aí ele chega com a resposta pronta, e eu sem o susto."
+            co_dev "Antes? Ah, é... Aí ele já vem com a resposta na terça e eu não levo um susto na hora."
         "Prefiro ouvir os dois na terça.":
             co_dev "Ih, que diplomacia! Você anda tempo demais com a [NOME_CO_MENTORA]."
     show co_dev neutral at corp_pos(690, 0.60)

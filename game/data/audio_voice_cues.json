@@ -120,7 +120,7 @@
   },
   {
     "character": "joice",
-    "text": "Passei a semana inteira tirando excesso e olha eu aqui, vestida de sobra!",
+    "text": "Ai, não! Passei a semana inteira tirando o que sobrava e olha eu aqui, com um fio pendurado no vestido!",
     "reaction": "risada_curta",
     "reason": "Direção: humor sobre tirar excesso e vir vestida de sobra.",
     "source": "game/story/favores/03_concurso_joice.rpy:115"
@@ -442,7 +442,7 @@
   },
   {
     "character": "developer_security",
-    "text": "Exato. Em dado clínico, rastreabilidade é requisito.",
+    "text": "Exato. Em prontuário, rastreabilidade tem que ser requisito. A gente precisa saber quem mudou o dado e quando.",
     "reaction": "concordancia",
     "reason": "Confirma a resposta específica sobre log de auditoria; não transforma a avaliação inteira em sucesso.",
     "source": "game/story/act5_implementacao/scene_19_testes_seguranca.rpy:178"
@@ -554,7 +554,7 @@
   },
   {
     "character": "co_qualidade",
-    "text": "Exato. Ninguém vai clicar nisso na tela. É uma cerca em volta de como a gente pode construir.",
+    "text": "Exato. Quem está na tela não vai clicar nisso. A regra limita o que a nossa equipe pode fazer quando for construir o Compasso.",
     "reaction": "concordancia",
     "reason": "Confirma a restrição de ambiente e CAB, depois de outra pergunta e bloco de trabalho.",
     "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:105"
@@ -582,7 +582,7 @@
   },
   {
     "character": "co_dev",
-    "text": "Destino e caminho, gostei. Então eu guardo o desenho pra daqui a uns anos.",
+    "text": "Pô, é mesmo. Então vou guardar o desenho. Daqui a uns anos pode ser que eu use!",
     "reaction": "concordancia",
     "reason": "Aceita guardar os microsserviços como destino e começar pelo caminho gradual.",
     "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:151"
@@ -610,7 +610,7 @@
   },
   {
     "character": "co_dev",
-    "text": "Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama.",
+    "text": "Isso! Eu só pensei em quem ia apertar o botão e esqueci da integração. Foi mal!",
     "reaction": "concordancia_aham",
     "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
     "source": "game/story/rota_corporativo/co_16_codificacao.rpy:193"
@@ -631,7 +631,7 @@
   },
   {
     "character": "co_solicitante",
-    "text": "Fechada. Prometo.",
+    "text": "Eu fico quietinho, prometo.",
     "reaction": "concordancia",
     "reason": "Aceita observar a central em silêncio, sem encobrir a conversa do atendimento com mais vozes.",
     "source": "game/story/intermissoes/corporativo/s03.rpy:131"
@@ -716,7 +716,7 @@
   },
   {
     "character": "developer_requirements",
-    "text": "Poxa, valeu! Com café e companhia o dia até começa melhor.",
+    "text": "Poxa, valeu! Ainda bem que você veio tomar um café comigo. Eu tava precisando disso hoje.",
     "reaction": "surpresa",
     "reason": "Surpresa boa com o café trazido pelo protagonista.",
     "source": "game/story/act2_levantamento/scene_5_preparacao_entrevista.rpy:67",
@@ -956,7 +956,7 @@
   },
   {
     "character": "developer_coding",
-    "text": "Que nostalgia! Boa ideia pra gente dar umas boas risadas juntos.",
+    "text": "Nossa, faz tempo que eu não vejo essas fotos! Pode pôr, vai dar pra rir bastante.",
     "reaction": "risada_curta",
     "reason": "Fala em dar boas risadas juntos na festa.",
     "source": "game/story/act4_arquitetura/scene_15_aniversario_surpresa.rpy:79",
@@ -1140,7 +1140,7 @@
   },
   {
     "character": "st_mobile",
-    "text": "Pera. Tá com olheira de sprint, hein? Toma, café forte da copa. E hoje é um PR pequeno, nada de maratona.",
+    "text": "Pera aí, que olheira é essa? Toma, peguei um café forte na copa. E hoje é só um PR pequeno, nada de maratona.",
     "reaction": "risadinha",
     "reason": "Brinca com a olheira de sprint.",
     "source": "game/story/rota_startup/st_16_codificacao.rpy:26",
@@ -1340,7 +1340,7 @@
   },
   {
     "character": "co_dev",
-    "text": "Perdi a reescrita e ganhei um tradutor. Esse eu ainda nem batizei!",
+    "text": "Passei um tempão pensando em nome pros serviços e agora que eu vou fazer o tradutor nem sei como chamar!",
     "reaction": "risadinha",
     "reason": "Brinca com o tradutor que ainda não tem nome.",
     "source": "game/story/intermissoes/corporativo/s04.rpy:202",
@@ -1356,7 +1356,7 @@
   },
   {
     "character": "co_dev",
-    "text": "E valeu de novo pela revisão de segunda! Eu tinha trancado a porta da frente e deixado a dos fundos aberta.",
+    "text": "E valeu de novo pela revisão de segunda! Eu tava tão preocupado com o botão da tela que nem olhei a API.",
     "reaction": "risada_contida",
     "reason": "Porta da frente trancada e a dos fundos aberta.",
     "source": "game/story/intermissoes/corporativo/s06.rpy:44",
@@ -1587,7 +1587,7 @@
   },
   {
     "character": "joice",
-    "text": "A3, grande, número 17. Serviu! Olha só, uma pessoa inteira dentro de uma linha!",
+    "text": "A3, grande, número 17. Serviu! Olha só, agora esse João tem uma linha só pra ele!",
     "reaction": "risadinha",
     "reason": "A pose é de riso ao ver a camisa servir.",
     "source": "game/story/favores/19_camisas.rpy:330"
@@ -1685,7 +1685,7 @@
   },
   {
     "character": "joice",
-    "text": "Isso foi um sim muito bem desenhado.",
+    "text": "Ah, então isso foi um sim! Nem deu tempo de você responder.",
     "reaction": "risadinha",
     "reason": "Brinca com carinho.",
     "source": "game/story/favores/22_um_convite.rpy:708"

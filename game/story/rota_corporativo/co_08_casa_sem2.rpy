@@ -128,7 +128,7 @@ label co_08_casa_sem2:
     pause 0.8
     window show
 
-    "{i}Na faculdade, levantar requisitos parecia perguntar o que as pessoas querem. Esta semana mostrou outra coisa: primeiro, perguntar o que aconteceu.{/i}"
+    "{i}Você lembra das aulas de requisitos. Na época, parecia que era só perguntar o que as pessoas queriam. Esta semana, o pedido só fez sentido depois que o [NOME_CO_SOLICITANTE] contou o que aconteceu com o Wellington.{/i}"
     "{i}Você fecha o notebook e apaga a luz.{/i}"
     $ set_time(22, 0)
 

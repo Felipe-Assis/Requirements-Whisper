@@ -202,7 +202,7 @@ label co_11_inspecao:
     with dissolve
     $ cam25_sai(3.5)
     "{i}Lá fora, a cidade já acendeu as luzes. O documento tem marcas em quase toda página.{/i}"
-    co_qualidade "Cinco horas, três defeitos, uma regra resolvida com a dona e um avatar 3D a menos. Dia produtivo."
+    co_qualidade "Cinco horas nessa mesa! Achamos três defeitos, resolvemos aquela regra com a dona do processo e ainda cortamos o avatar 3D. Foi um dia produtivo."
 
     menu (tipo="conversa"):
         "Como você reage à inspeção?"
@@ -215,7 +215,7 @@ label co_11_inspecao:
             $ corp_foco("co_mentora", 1.16, t=2.0, desfoque=4.0)
             co_mentora "Nem eu acerto tudo, por isso a gente inspeciona junto. Em 2009 eu escrevi \"o sistema deve ser ágil\", e ninguém me demitiu."
         "Acho cansativo, mas entendo o motivo.":
-            co_qualidade "É cansativo mesmo. Mas um defeito achado no papel custa uma conversa. No código, custa uma RFC."
+            co_qualidade "É cansativo mesmo. Só que agora a gente conversa e corrige o texto aqui na mesa. Se já estivesse no código, eu ia ter que abrir uma RFC."
 
     $ co_conceder("co_conq_inspetor")
 
@@ -225,7 +225,7 @@ label co_11_inspecao:
     hide co_qualidade
     with dissolve
     $ cam25_sai()
-    "{i}Você salva o documento revisado e fecha o notebook. Pela primeira vez, o requisito parece um acordo, não um palpite.{/i}"
+    "{i}Antes de fechar o notebook, você salva o documento revisado. Pela primeira vez, dá para ler ali o que a equipe combinou com a central.{/i}"
 
     return
 
@@ -251,7 +251,7 @@ label co_caso_rf05.pergunta:
         "O que acontece com a solução anterior." (ajuda=True, orientacao=_("A proposta já traz prazo e motivo. Ela não diz se a solução anterior some, muda de lugar ou continua no histórico.")):
             $ leitura_certo()
     show co_qualidade neutral at corp_pos(1560, 0.62)
-    co_qualidade "Isso. Informação ausente é assim: a frase parece inteira, e a falta só aparece na hora de testar. Anota aí."
+    co_qualidade "Isso! Parecia que a frase já dizia tudo, até você tentar montar o teste. Anota que falta dizer o que acontece com a solução anterior."
     return
 
 label co_caso_rf05.outra_vez:
