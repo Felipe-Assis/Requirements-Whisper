@@ -165,6 +165,7 @@ label im_saude_s7_conversar_doutora_1:
     doutora_1 "Vou começar contando um caso, antes de abrir a tela. Aprendi com vocês na entrevista como isso rende."
     $ cam25_sai()
     doutora_1 "Depois eu mostro um botão. Um só."
+    call jogos_papo_michelle from _jogos_papo_michelle
     hide doutora_1
     with dissolve
     return

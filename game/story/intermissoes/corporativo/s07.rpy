@@ -198,6 +198,7 @@ label im_corporativo_s7_conversar_co_solicitante:
             co_solicitante "Ih, não fala isso que eu ligo!"
     $ corp_foco("co_solicitante", 1.16, t=2.0)
     co_solicitante "Então pode deixar. Se ele aprontar, eu testo isso na rua mesmo. Valeu!"
+    call jogos_papo_edson from _jogos_papo_edson
     hide co_solicitante
     with dissolve
     $ cam25_sai()
@@ -280,6 +281,7 @@ label im_corporativo_s7_conversar_co_qualidade:
     if energia_cansaco():
         show co_qualidade neutral at corp_pos(700, 0.50)
         co_qualidade "E você nem pensa em ficar aqui comigo. Com essa cara, quem precisa de backup é você."
+    call jogos_papo_ingrid from _jogos_papo_ingrid
     hide co_qualidade
     with dissolve
     $ cam25_sai()

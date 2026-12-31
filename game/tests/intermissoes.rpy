@@ -465,6 +465,8 @@ testsuite intermissoes:
         $ rede_convite = "depois"
         # Os momentos curtos têm suíte própria (temas_restantes).
         $ momentos_vistos = ["lista", "mangas", "numero", "louca", "pudim", "formula", "aviso"]
+        # As mensagens dos joguinhos também (jogos_conversas).
+        $ jogos_conversas = {"davi", "joice_frescobol"}
         run Call("im_ponto_parada", caso[1])
         pause until screen "agenda_virada"
         click id "agenda_virada_comecar"

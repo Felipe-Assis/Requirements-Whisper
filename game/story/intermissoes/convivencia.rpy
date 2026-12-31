@@ -35,7 +35,8 @@ label convivencia_encontro(encontro_id=None):
     $ convivencia_registrar(cv_id)
     $ convivencia_assunto_registrar(cv_id)
     call convivencia_trocar_contato(cv_encontro["cid"])
-    "{i}Vocês conversam mais um pouco e se despedem.{/i}"
+    if cv_id != "rafa_cozinha":  # em casa ninguém se despede
+        "{i}Vocês conversam mais um pouco e se despedem.{/i}"
     $ setattr(store, "disponivel_" + cv_encontro["cid"], cv_disponivel)
     $ cam25_corta()
     $ favor_cena_limpar()
@@ -494,6 +495,7 @@ label convivencia_ivo_praca:
             saude_npc_ivo "É um nome muito respeitável. Diz exatamente o que me trouxe até aqui."
     $ g2_passeio_camera("ivo_praca", 2)
     saude_npc_ivo "Eu gosto de vir devagar. Tem gente que só passa pela praça, e eu venho pra ficar."
+    call jogos_papo_ivo from _jogos_papo_ivo
     return
 
 
@@ -522,6 +524,7 @@ label convivencia_joana_cafe:
             st_npc_joana "Gosto. Só não me pede a moral da história antes de eu acabar, que eu também tô descobrindo."
     $ g2_passeio_camera("joana_cafe", 2)
     st_npc_joana "Depois me indica alguma coisa de que você gostou. Conto, crônica, o que tiver ficado na cabeça."
+    call jogos_papo_joana from _jogos_papo_joana
     return
 
 

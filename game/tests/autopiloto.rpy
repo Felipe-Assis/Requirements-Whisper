@@ -922,6 +922,10 @@ init 999 python in autopiloto:
                 valor = "fim"
         elif renpy.get_screen("ia_antes_de_escolher"):
             _tela("ia_antes_de_escolher")
+        elif renpy.get_screen("joguinhos"):
+            # A partida de Joice e a da pausa: o piloto abre e sai sem jogar.
+            _tela("joguinhos")
+            valor = False
         elif renpy.get_screen("momento_foto"):
             _tela("momento_foto")
         elif renpy.get_screen("momento_contatos"):
