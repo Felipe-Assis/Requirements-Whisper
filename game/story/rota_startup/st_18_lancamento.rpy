@@ -68,7 +68,7 @@ label st_18_lancamento:
     with corte_com_gente
     st_mobile "E com a flag eu desligo a exclusão nova sem mandar outra versão pra loja. Fechou."
     st_mobile "Só um detalhe de loja: no Google eu escolho a porcentagem, mas na Apple a liberação em fases segue um calendário de sete dias."
-    st_mobile "Então quem manda no ritmo é a flag. A exclusão nova liga pra 10%%, depois 50%%, depois todo mundo, sem mandar versão nova."
+    st_mobile "Então quem manda no ritmo é a flag. A exclusão nova liga pra 10%% e fica assim até passar o almoço de quarta. Se tiver tudo certo, a gente aumenta, sem mandar versão nova."
 
     $ advance_minutes(120)
     "{i}Às 11h, chega o primeiro e-mail: a loja da Apple aprovou a 1.0.{/i}"
@@ -100,7 +100,7 @@ label st_18_lancamento:
     $ st_liberar_granago()
 
     $ cam25_sai(1.4)
-    "{i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. À tarde, a exclusão nova chega à metade de quem usa a 1.0. Quarta, às 8h, chega ao resto.{/i}"
+    "{i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. A exclusão nova continua com uma pessoa em cada dez, e ninguém mexe nisso antes do almoço de quarta.{/i}"
 
     hide st_mentora
     hide st_mobile
