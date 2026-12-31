@@ -144,5 +144,45 @@
     ],
     "espacial": false,
     "depends": "balcao"
+  },
+  {
+    "id": "samuel_locutor",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de crian?a negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRAN?AS nag? alinhadas rente ao couro cabeludo desde a testa at? a nuca com as pontas curtas atr?s. Guarde a idade, o tamanho da cabe?a e as propor??es infantis. Exatamente a mesma roupa, camiseta verde s?lvia folgada com listra larga verde petr?leo horizontal e gola e punhos creme, bermuda bege cargo larga at? os joelhos com cord?o branco, meias creme com faixa verde e os mesmos t?nis de lona VERMELHOS com cadar?os e biqueira e sola creme. Contorno escuro com textura de l?pis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no ch?o, sem cen?rio. Um s? personagem INTEIRO centralizado com respiro do cabelo ao solado, dois bra?os, m?os de crian?a com cinco dedos naturais, dois p?s, sem cortar nenhuma parte. PNG RGBA 1024?1536 vertical com fundo TOTALMENTE transparente. Grita narrando um gol com as DUAS m?os em concha junto da boca como um megafone, dedos juntos, cotovelos altos e abertos, boca bem aberta de quem grita com alegria, sobrancelhas erguidas, olhos bem abertos para a direita. Em p? sobre os dois t?nis, tronco um pouco para frente, p?s afastados. Sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_rindo",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de crian?a negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRAN?AS nag? alinhadas rente ao couro cabeludo desde a testa at? a nuca com as pontas curtas atr?s. Guarde a idade, o tamanho da cabe?a e as propor??es infantis. Exatamente a mesma roupa, camiseta verde s?lvia folgada com listra larga verde petr?leo horizontal e gola e punhos creme, bermuda bege cargo larga at? os joelhos com cord?o branco, meias creme com faixa verde e os mesmos t?nis de lona VERMELHOS com cadar?os e biqueira e sola creme. Contorno escuro com textura de l?pis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no ch?o, sem cen?rio. Um s? personagem INTEIRO centralizado com respiro do cabelo ao solado, dois bra?os, m?os de crian?a com cinco dedos naturais, dois p?s, sem cortar nenhuma parte. PNG RGBA 1024?1536 vertical com fundo TOTALMENTE transparente. Dando uma gargalhada com olhos fechados, tronco levemente inclinado para a frente, ombros erguidos e as duas m?os no pr?prio abd?men, p?s firmes ligeiramente afastados. Sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_discutindo",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de crian?a negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRAN?AS nag? alinhadas rente ao couro cabeludo desde a testa at? a nuca com as pontas curtas atr?s. Guarde a idade, o tamanho da cabe?a e as propor??es infantis. Exatamente a mesma roupa, camiseta verde s?lvia folgada com listra larga verde petr?leo horizontal e gola e punhos creme, bermuda bege cargo larga at? os joelhos com cord?o branco, meias creme com faixa verde e os mesmos t?nis de lona VERMELHOS com cadar?os e biqueira e sola creme. Contorno escuro com textura de l?pis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no ch?o, sem cen?rio. Um s? personagem INTEIRO centralizado com respiro do cabelo ao solado, dois bra?os, m?os de crian?a com cinco dedos naturais, dois p?s, sem cortar nenhuma parte. PNG RGBA 1024?1536 vertical com fundo TOTALMENTE transparente. Discorda de uma jogada, com uma sobrancelha empinada e outra franzida, olhar de lado para a direita, boca entreaberta numa obje??o incr?dula. Uma m?o na cintura, a outra aberta virada para cima questiona o resultado. Em p?, sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_tampinha",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de crian?a negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRAN?AS nag? alinhadas rente ao couro cabeludo desde a testa at? a nuca com as pontas curtas atr?s. Guarde a idade, o tamanho da cabe?a e as propor??es infantis. Exatamente a mesma roupa, camiseta verde s?lvia folgada com listra larga verde petr?leo horizontal e gola e punhos creme, bermuda bege cargo larga at? os joelhos com cord?o branco, meias creme com faixa verde e os mesmos t?nis de lona VERMELHOS com cadar?os e biqueira e sola creme. Contorno escuro com textura de l?pis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no ch?o, sem cen?rio. Um s? personagem INTEIRO centralizado com respiro do cabelo ao solado, dois bra?os, m?os de crian?a com cinco dedos naturais, dois p?s, sem cortar nenhuma parte. PNG RGBA 1024?1536 vertical com fundo TOTALMENTE transparente. Agachado bem baixo de c?coras, corpo apoiado nas duas pernas, um bra?o descansando num joelho e a outra m?o estendida at? o piso colocando uma ?nica pequena tampinha pl?stica AZUL do tamanho de uma moeda, superf?cie lisa virada para cima. Olha para baixo fixamente, l?bios fechados em pequena curva implicante, ?ngulo tr?s quartos para a direita de quem v?. Sem ch?o desenhado.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
+  },
+  {
+    "id": "samuel_thinking",
+    "prompt": "Use case: identity-preserve. Edite a PRIMEIRA imagem criando UMA pose do MESMO menino SAMUEL de dez anos, locutor mirim de brincadeiras carioca, para sprite de visual novel. Mesma identidade com fidelidade absoluta: mesmo rosto de crian?a negra, tom de pele marrom escura, mesmos olhos escuros com brilho simples, sobrancelhas grossas, nariz curto arredondado, orelhas e mesmas TRAN?AS nag? alinhadas rente ao couro cabeludo desde a testa at? a nuca com as pontas curtas atr?s. Guarde a idade, o tamanho da cabe?a e as propor??es infantis. Exatamente a mesma roupa, camiseta verde s?lvia folgada com listra larga verde petr?leo horizontal e gola e punhos creme, bermuda bege cargo larga at? os joelhos com cord?o branco, meias creme com faixa verde e os mesmos t?nis de lona VERMELHOS com cadar?os e biqueira e sola creme. Contorno escuro com textura de l?pis sutil, cores vivas mas suaves e cel shading igualzinho ao primeiro desenho. Sem realismo, sem letras, sem sombras no ch?o, sem cen?rio. Um s? personagem INTEIRO centralizado com respiro do cabelo ao solado, dois bra?os, m?os de crian?a com cinco dedos naturais, dois p?s, sem cortar nenhuma parte. PNG RGBA 1024?1536 vertical com fundo TOTALMENTE transparente. Pensando com ar desconfiado, m?o esquerda segurando o pr?prio queixo, outro bra?o dobrado sustentando o cotovelo, olha para o alto ? direita, l?bios comprimidos para um lado, sobrancelhas pensativas. Em p?, sem tampinha.",
+    "refs": [
+      "docs/evolucao-2026-12-28/achados/implementacao/comunidade/estudos/samuel-c.png"
+    ],
+    "espacial": false
   }
 ]

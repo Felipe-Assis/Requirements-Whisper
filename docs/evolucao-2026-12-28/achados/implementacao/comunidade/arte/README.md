@@ -26,3 +26,7 @@ Para repetir as gera??es, use uma pasta de revis?o `staging` na raiz de uma c?pi
 ## Janela e balc?o
 
 Os quatro planos pr?ximos foram recortados para 1920 ? 1080, com a janela centralizada e o corte do balc?o a 65% da folga vertical para incluir o freezer. Os nomes s?o `bg ladeira_janela` e `bg ladeira_balcao`, com o mesmo sufixo noturno do largo.
+
+## Samuel
+
+O [estudo C](../estudos/samuel-c.png) fornece a pose com a tampinha. Os p?s das [poses](../../../../../../game/images/characters/samuel/) terminam na mesma linha de Yasmin. O desenho agachado tem 873 px de altura. O retrato usa o recorte (222, 0, 833, 505) da pose com a tampinha.
