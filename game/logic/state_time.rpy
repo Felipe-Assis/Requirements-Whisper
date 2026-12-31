@@ -16,6 +16,8 @@ init python:
             rw_player_new_day()
         store.game_hour = hour
         store.game_minute = minute
+        if "rw_tempo_hora" in globals():
+            rw_tempo_hora(hour, minute)
 
     def advance_minutes(minutes):
         total = store.game_hour * 60 + store.game_minute + minutes

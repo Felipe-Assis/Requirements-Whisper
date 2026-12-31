@@ -9,7 +9,7 @@
 
 # Avisos que já passaram pelo quadro de novidades. Ler é outra coisa: só abrindo o aplicativo.
 default cel_avisos_vistos = set()
-# (semana, dia) quando a cena sabe o dia. Fora do tempo livre, sem isto, o alto mostra só a semana.
+# (semana, dia) da cena, por RW_TEMPO_CENAS (data/tempo.rpy). Fora do tempo livre, sem isto, o alto mostra só a semana.
 default cel_dia = None
 
 define CEL_DIAS = {

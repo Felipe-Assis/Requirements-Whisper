@@ -30,6 +30,44 @@ testsuite evo_tempo:
         assert eval amizade_st_mentora == 3
         run FileDelete("evo_tempo", confirm=False)
 
+    testcase dias_das_cenas:
+        # Cada virada da tabela é uma hora que a cena, ou o trecho que ela chama, marca mesmo, e na mesma ordem.
+        python:
+            for rw_t_cena, rw_t_dias in RW_TEMPO_CENAS.items():
+                assert renpy.has_label(rw_t_cena), rw_t_cena
+                assert all([d is None or d in CEL_DIAS for d in rw_t_dias[:1] + tuple([v[1] for v in rw_t_dias[1:]])]), rw_t_cena
+                if len(rw_t_dias) > 1:
+                    rw_t_no = renpy.game.script.lookup(rw_t_cena)
+                    rw_t_texto = renpy.file(rw_t_no.filename.replace("\\", "/").split("game/", 1)[1]).read().decode("utf-8")
+                    rw_t_texto = rw_t_texto.split("label " + rw_t_cena, 1)[1].replace("call co_17b_arquivo ", "set_time(17, 0)")
+                    rw_t_onde = [rw_t_texto.find("set_time(%d, %d)" % v[0]) for v in rw_t_dias[1:]]
+                    assert -1 not in rw_t_onde and rw_t_onde == sorted(rw_t_onde), (rw_t_cena, rw_t_onde)
+
+    testcase celular_sabe_o_dia_da_cena:
+        # Na semana 6 a segunda chove e a terça não: sem o dia, o alto do celular ficava sem previsão.
+        $ chosen_job = "startup"
+        $ agenda_entrar_semana(6)
+        $ _preferences.transitions = 0
+        run Jump("st_16_codificacao")
+        pause until "Semana 6, terça-feira."
+        assert eval cel_dia == (6, "terca") and cel_tempo()["texto"] == "Sol" and cel_dia_texto() == "terça, semana 6"
+        # Uma cena que passa por três dias, com o tempo livre no meio.
+        $ agenda_entrar_semana(8)
+        $ rw_tempo_label("st_18_lancamento", False)
+        assert eval cel_dia_texto() == "segunda, semana 8"
+        $ set_time(9, 0)
+        assert eval cel_dia_texto() == "segunda, semana 8"
+        $ set_time(12, 0)
+        assert eval cel_dia_texto() == "quarta, semana 8"
+        $ im_iniciar(8)
+        $ set_time(14, 20)
+        assert eval cel_dia_texto() == "quarta, semana 8"
+        $ im_encerrar(8)
+        $ set_time(14, 20)
+        assert eval cel_dia_texto() == "quinta, semana 8" and rw_tempo_viradas == ()
+        $ rw_tempo_label("im_ponto_parada", False)
+        assert eval cel_dia_texto() == "semana 8"
+
     testcase dias_e_pancadas:
         python:
             for rota in ("startup", "corporativo", "saude"):
