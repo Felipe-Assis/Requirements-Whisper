@@ -338,6 +338,7 @@ screen app_aparelho(vista, tam, titulo, voltar, icone=None, barra=None):
                     pos (478, 746)
                     xysize (1118, 206)
                     use app_quem(vista, tam, 1118)
+    use print_botao(vista, tam)
 
 screen app_desenho(vista, cores):
     if vista["lado"]["icone"] == "lapis":

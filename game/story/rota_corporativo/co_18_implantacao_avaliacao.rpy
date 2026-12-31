@@ -40,6 +40,10 @@ label co_18_implantacao_avaliacao:
     with corp_corte
     call objeto_devolver_caneta("co_mentora") from _objeto_caneta_corporativo_implantacao
     $ corp_foco("co_qualidade", 1.12)
+    if ligacoes.get("ingrid_s8") == "perdida":
+        co_qualidade "Liguei para você ontem e ninguém atendeu. Ótimo."
+    elif ligacoes.get("ingrid_s8"):
+        co_qualidade "Você atendeu ontem. O [NOME_CO_DEV] atendeu no primeiro toque, então você não ficou em último."
     co_qualidade "Vou ler o roteiro. Um, backup verificado. Dois, publicar o Compasso desligado. Três, ativar a camada e a regra."
     co_qualidade "Quatro, carga do histórico. Cinco, testes de fumaça. Seis, ligar o Compasso para os usuários."
     if co_ensaio_reversao == "pausa":
@@ -389,6 +393,7 @@ label co_18_implantacao_avaliacao:
     call co_18_foto from _jc_co_18_foto
     "{i}No caminho para o ônibus, você pensa no chamado 48213. Oito semanas atrás, era só uma linha com a solução vazia.{/i}"
     "{i}Agora ele tem história, trilha e alguém do outro lado que sabe o que foi feito.{/i}"
+    call vo_recado_s8 from _co18_vo
 
     scene black
     with fade

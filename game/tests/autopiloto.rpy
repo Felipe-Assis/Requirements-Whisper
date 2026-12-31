@@ -1037,6 +1037,12 @@ init 999 python in autopiloto:
         elif renpy.get_screen("im_noite_escolha"):
             _tela("im_noite_escolha")
             valor = "encerrar"
+        elif renpy.get_screen("ligacao_tocando"):
+            # O mesmo retorno de Atender e de "Agora não".
+            _tela("ligacao_tocando")
+            valor = ap.modo != "ultima"
+        elif any(renpy.get_screen(t) for t in ("rafa_granago", "rafa_linha_notebook", "outra_vaga_byebyefumo", "outra_vaga_compasso")):
+            _tela(next(t for t in ("rafa_granago", "rafa_linha_notebook", "outra_vaga_byebyefumo", "outra_vaga_compasso") if renpy.get_screen(t)))
         elif renpy.get_screen("im_abertura_cartao"):
             _tela("im_abertura_cartao")
             if ap.mapa == "favores":

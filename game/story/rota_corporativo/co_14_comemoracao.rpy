@@ -168,6 +168,7 @@ label co_14_comemoracao:
     "{i}Depois de março, quem vai saber explicar por que fizeram as coisas daquele jeito? Só de ler as regras no código do SGC, nem sempre dá para descobrir.{/i}"
     $ cam25_sai()
     "Talvez valha mandar uma mensagem para alguém antes de dormir."
+    call ligacao_jorge_s4 from _co14_ligacao_jorge
 
     call screen contacts_screen
 
