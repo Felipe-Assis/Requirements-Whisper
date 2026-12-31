@@ -612,6 +612,15 @@ testsuite evo_ligacoes:
         advance until "Depois da cena."
         assert eval rw_lig_linha("sonia_s7")["hora"] == hora[1] == "%02d:%02d" % (game_hour, game_minute)
 
+    # Quem Vinícius acabou de chamar pessoalmente não ouve "Oi!" de novo.
+    testcase vinicius_nao_cumprimenta_duas_vezes:
+        parameter ao_vivo = [True, False]
+        $ rw_lig_preparar("startup", 7)
+        $ st_loja_ao_vivo = ao_vivo
+        run Jump("encontro_vinicius_briga")
+        advance until "É o texto da loja"
+        assert eval renpy.substitute(_last_say_what).startswith("Oi!") != ao_vivo
+
     # "Você ligou" mostra a hora e a semana em que você ligou, e não as da chamada perdida.
     testcase hora_do_retorno:
         $ rw_lig_preparar("startup", 3)
