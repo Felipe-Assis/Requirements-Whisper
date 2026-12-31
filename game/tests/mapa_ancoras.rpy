@@ -42,7 +42,7 @@ testsuite mapa_ancoras_inspecao:
     after testcase:
         $ persistent.texto_maior, persistent.vida_movimento, _preferences.transitions = renpy._rw_ancoras_prefs
     testcase estimativa_dos_baloes:
-        assert eval len(MAPA_LUGARES) == 18
+        assert eval len(MAPA_LUGARES) == 19
         assert eval rw_mapa_sobreposicoes() == []
     testcase balao_mais_de_seis_pessoas:
         run Show("rw_mapa_muitas_pessoas")
