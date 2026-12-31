@@ -31,17 +31,20 @@ label im_corporativo_mentoria_1:
     co_legado "Esta aqui viu o lançamento, com pão de queijo e o servidor caindo às onze da noite."
     $ corp_foco("co_legado", 1.20, t=2.4, desfoque=4.0)
     co_legado "Viu a greve de 2013, com a fila de senha passando de três mil, e viu a reescrita de 2016 nascer e ser cancelada catorze meses depois."
-    co_legado "Procura isso no manual para você ver. Só tem aqui."
-    "{i}Ele bate de leve com o dedo na própria testa.{/i}"
     co_legado "Metade do SGC é código. A outra metade é causo."
     "{i}Você pergunta como alguém de fora tira essa outra metade de dentro de uma pessoa.{/i}"
     show co_legado neutral at corp_pos(560, 0.62)
     co_legado "Do mesmo jeito que você fez com o [NOME_CO_SOLICITANTE] na entrevista: pede para a pessoa contar um episódio."
     co_legado "Se você me pergunta 'quando foi a última vez que isso aconteceu?', eu lembro a data, o nome, até o cheiro da sala."
     co_legado "Agora, se me pergunta 'como funciona a rotina?', eu te dou o manual. E o manual mente, você já viu."
-    co_legado "Então me pergunta o porquê. O que a rotina faz você acha no banco."
     "{i}Você propõe uma regra simples: toda vez que ele disser \"isso aí tem história\", você anota a data e pede o causo.{/i}"
     co_legado "Fechado! Mas aí eu vou ter que falar menos essa frase, senão não tem caderno que chegue."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "Eu compro outro caderno.":
+            co_legado "De capa dura, então. Metade eu conto em pé, no corredor."
+        "Pode falar igual. Eu escrevo rápido.":
+            co_legado "Vamos ver. Tem nome, tem data e tem sobrenome de DBA."
     "{i}No alto de uma página em branco, você escreve: Causos do SGC. Na primeira linha: 2008, Tia Neide, quem batizou e por quê.{/i}"
     if co_homenagem_jorge == "":
         co_legado "Da próxima vez tem mais. Traz o caderno e uma pergunta boa."
@@ -65,12 +68,18 @@ label im_corporativo_mentoria_2:
     "{i}Você anota a data no caderno antes que ele continue. Ele percebe e sorri.{/i}"
     co_legado "Boa. A regra está valendo."
     "{i}Ele mostra um relatório impresso de 2014: chamados de manutenção de rede por filial. Na primeira linha, em vez de \"manutenção\", está escrito \"manutenÃ§Ã£o\".{/i}"
-    co_legado "Lê a primeira linha. Parece palavrão em outra língua, né?"
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_legado "Lê a primeira linha. Parece palavrão em outra língua, né?" id im_corporativo_mentoria_2_40abce71
+        "Manuten... o quê?":
+            co_legado "Manutenção! Levei uma tarde para acertar a pronúncia."
+        "Parece nome de remédio.":
+            co_legado "Remédio pelo menos tem bula."
     co_legado "Isso é de 2014, quando o SGC saiu da Tia Neide e foi para o Oracle novo. Servidor grande, sala refrigerada, e ninguém desligava o ar."
     $ cam25_sai(1.6)
     co_legado "Na migração, o DBA trocou a codificação do banco, que é o jeito de guardar cada letra, principalmente as que têm acento."
     co_legado "O que foi escrito depois ficou certo. Mas o que veio de antes, em alguns campos, passou pela conversão duas vezes."
-    co_legado "Aí o 'ç' e o 'ã' viram dois rabiscos cada um, e o relatório parece escrito por um robô nervoso."
+    co_legado "Aí o 'ç' e o 'ã' viram dois rabiscos cada um."
     "{i}Você pergunta por que ninguém consertou.{/i}"
     show co_legado thinking at corp_pos(900, 0.52)
     co_legado "Porque ninguém lê chamado velho. Era o que se dizia na época."
@@ -84,7 +93,6 @@ label im_corporativo_mentoria_2:
     co_legado "E tem valor mágico. Se você achar um chamado aberto em primeiro de janeiro de 1900, ninguém viajou no tempo. É que alguém não sabia a data."
     if im_semana_atual >= 5:
         co_legado "Lembra da carga do histórico? São duzentas mil descrições, todas com sotaque, e algumas com três!"
-        co_legado "Por isso eu disse que nem toda história ali é bonita."
     else:
         co_legado "Guarda isso. Um dia alguém vai querer levar essas descrições para um lugar novo, e vai ser bom ter perguntado antes."
     "{i}Ele entrega o relatório para você.{/i}"
@@ -118,12 +126,16 @@ label im_corporativo_mentoria_3:
     co_legado "A gente desconfiou do fuso, riu e não foi atrás. Pôs o apelido de 'hora do Norte', e virou piada de corredor."
     $ corp_foco(0.70, 1.12, t=3.2, desfoque=0)
     co_legado "E ninguém registrou, nem por e-mail. Nem eu."
-    co_legado "Depois que o bug ganha apelido, ninguém conserta mais."
-    "{i}Você pergunta o que teria mudado se alguém tivesse registrado naquele dia.{/i}"
     show co_legado neutral at corp_pos(800, 0.62)
-    co_legado "Nem precisava consertar naquele dia. Ninguém morre por causa de uma hora a mais num relatório."
-    co_legado "Mas precisava escrever o que acontece, desde quando, quem sofre com isso e quem decide."
-    co_legado "Aí um dia alguém, com tempo e com teste, vai lá e decide. Sem o registro, quando a pessoa que lembra vai embora, acabou."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_legado "Depois que o bug ganha apelido, ninguém conserta mais." id im_corporativo_mentoria_3_6fcde471
+        "Dava para consertar naquele dia?":
+            co_legado "Nem precisava consertar naquele dia. Ninguém morre por causa de uma hora a mais num relatório."
+        "E a supervisora de Manaus, ficou sem resposta?":
+            co_legado "Ficou. A gente riu do apelido e esqueceu de ligar de volta."
+    co_legado "Só precisava escrever o que acontece, desde quando, quem sofre com isso e quem decide."
+    co_legado "Aí um dia alguém, com tempo e com teste, vai lá e decide."
     "{i}No caderno, você abre três colunas: causa, impacto, dono. Na primeira linha: hora do Norte. Suspeita de fuso gravado errado desde 2014. Relatório das filiais do Norte. Dono: a definir.{/i}"
     $ corp_foco("co_legado", 1.16, t=2.0)
     co_legado "'A definir' já é melhor do que piada. Pelo menos alguém vai perguntar quem."
@@ -159,7 +171,6 @@ label im_corporativo_mentoria_4:
     co_legado "Março está aí, e eu quero começar pelo causo que mais me preocupa: a rotina das 72 h."
     if co_conq_memoria:
         co_legado "Na quarta depois da festa eu gravei o da Tia Neide com a [NOME_CO_QUALIDADE]. A gente riu muito."
-        co_legado "Ficou divertido, mas na hora do aperto não ajuda ninguém."
         co_legado "Se a Tia Neide parar amanhã, o causo não diz onde fica o rack, o que roda nela nem para quem ligar."
     else:
         co_legado "Vinte e cinco anos de casa, e quase nada escrito. Não paro de pensar nisso desde a festa."
@@ -183,9 +194,14 @@ label im_corporativo_mentoria_4:
     show co_legado neutral at corp_pos(800, 0.62)
     co_legado "Aqui eu pus o meu nome. Põe o seu logo embaixo, com a data."
     "{i}Você escreve o seu nome embaixo do dele, com a data de hoje.{/i}"
-    co_legado "Olha aí. Não tem graça nenhuma, mas agora ajuda."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_legado "Olha aí. Não tem graça nenhuma, mas agora ajuda." id im_corporativo_mentoria_4_488a4fbe
+        "Dava para pôr um pouco de graça.":
+            co_legado "No rodapé, então. Lá quem manda sou eu."
+        "Sem graça, mas eu entendi tudo.":
+            co_legado "Então está pronta. Eu tinha medo de só eu entender."
     co_legado "Daqui a cinco anos alguém vai querer desligar essa rotina numa sexta à tarde, e a página vai dizer: espera, lê isto antes."
-    co_legado "E vai dizer por quê. Quando a regra não tem motivo escrito, todo mundo tem medo de mexer. Ou mexe sem medo nenhum, que é pior."
     "{i}Ele salva a página. O primeiro causo do wiki com os seis campos preenchidos.{/i}"
     co_legado "Da próxima vez a gente olha o resto, tudo o que ainda só existe aqui dentro."
     $ cam25_corta()
@@ -226,14 +242,19 @@ label im_corporativo_mentoria_5:
     co_legado "Os relatórios e a réplica andam juntos, então vão os dois para a [NOME_CO_QUALIDADE]. Ela vai documentar até a cor da fonte."
     co_legado "As regras da central, com os feriados do SLA, vão para a [NOME_CO_MENTORA]. Ela começou na central, sabe onde dói."
     co_legado "E a página das 72 h fica com você, enquanto durar o estágio. Metade dela você já escreveu."
-    co_legado "Eu reviso tudo até março, um assunto por semana, sem pressa e sem desculpa."
+    co_legado "Eu reviso tudo até março, um assunto por semana."
     "{i}Você lê o mapa inteiro em voz alta. Cinco assuntos, quatro duplas, uma data para cada um.{/i}"
     co_legado "Quinhentas páginas não resolvem o fator ônibus, porque ninguém lê quinhentas páginas."
-    co_legado "Assim resolve: o mais arriscado primeiro, e ninguém cuidando de nada sozinho."
     "{i}Ele imprime o mapa na impressora do subsolo, que range mas funciona. Pega a caneta e assina embaixo, com a data.{/i}"
-    co_legado "Em 2008 o SGC era eu. Agora eu sou só um dos autores, e é melhor assim."
+    co_legado "Em 2008 o SGC era eu. Agora eu sou só um dos autores."
     $ corp_foco("co_legado", 1.16, t=1.8)
-    co_legado "Março já não me assusta tanto."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_legado "Março já não me assusta tanto." id im_corporativo_mentoria_5_6cd7c058
+        "A mim, ainda assusta um pouco.":
+            co_legado "Então a gente divide. Uma semana você, uma semana eu."
+        "Agora quem tem história sou eu.":
+            co_legado "Tem mesmo. Anota a data."
     if im_semana_atual == 8:
         co_legado "E hoje à noite tem janela. Vamos ver como é que o nosso mapa se sai."
     $ cam25_corta()

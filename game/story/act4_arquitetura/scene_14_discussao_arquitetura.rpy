@@ -130,6 +130,7 @@ label scene_14_discussao_arquitetura:
     $ rw_audio_sfx("cell_vibration_message", 1.0)
     show developer_quality portrait at retrato_remoto
     developer_quality "(mensagem no chat) Se precisarem de revisão de documentação técnica, me avisem! Quero ver esses diagramas bem feitos!"
+    $ papo_guardar("grupo_saude", "sa_s4_documentacao", "developer_quality")
     stop sound fadeout .015
     hide developer_quality
 

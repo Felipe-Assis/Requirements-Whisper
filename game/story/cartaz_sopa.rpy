@@ -40,11 +40,14 @@ label cartaz_sopa:
     show favor_guto portrait at retrato_remoto
     with dissolve
     favor_guto "(mensagem) Fala! Fiz o cartaz da sopa. Vem ver aqui na cozinha? Preciso de um olho q não seja o meu 😅"
+    $ papo_guardar("favor_guto", "chega:sopa_cartaz")
     menu (tipo="conversa"):
         "Ir até a cozinha ver o cartaz":
-            pass
+            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("Tô descendo"))
         "Responder que hoje você vai dormir cedo":
+            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("Hoje eu vou dormir cedo"))
             favor_guto "(mensagem) Blz, a gente se vira. Quinta tem sopa, hein"
+            $ papo_guardar("favor_guto", "sopa_cartaz:2")
             hide favor_guto
             scene black
             with dissolve
@@ -84,9 +87,11 @@ label .cozinha:
         "Chamar Joice para ver o cartaz de perto":
             $ cartaz_foto = False
             "{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}"
+            $ papo_responder("joice", "joice_cartaz:eu", _("O Guto fez um cartaz pra sopa e você precisa ver uma coisa. Vem aqui na cozinha?"))
         "Mandar uma foto e deixar que ela decida se vem":
             $ cartaz_foto = True
             "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}"
+            $ papo_responder("joice", "joice_cartaz:foto", _("📷 O cartaz da sopa aberto em cima da pia, com flores grandes e folhas tortas"))
     call mensagem_recebida_entrada("joice") from _cartaz_sopa_mensagem_joice_chega
     show joice portrait at retrato_remoto
     with dissolve
@@ -97,6 +102,7 @@ label .cozinha:
         joice "(mensagem) Outro dia era urgente, hoje nem legenda tem kkk Pera. Essa folha é minha?? Tô indo aí"
     else:
         joice "(mensagem) Olha, dessa vez vc explicou kkk Pera. Essa folha é minha?? Tô indo aí"
+    $ papo_guardar("joice", "joice_cartaz")
     hide joice
     with dissolve
     favor_guto "Ela botou dois pontos de interrogação. Isso é bom?"
@@ -240,13 +246,18 @@ label cartaz_sopa_convite_rafa:
     show npc_roommate portrait at retrato_remoto
     with dissolve
     npc_roommate "(mensagem) Ei, desce na cozinha. O Guto, aquele q faz a sopa de quinta, quer opinião num cartaz"
+    $ papo_guardar("npc_roommate", "chega:rafa_cartaz")
     npc_roommate "(mensagem) Eu disse q tava bom e ele não acreditou"
+    $ papo_guardar("npc_roommate", "rafa_cartaz:2")
     menu (tipo="conversa"):
         "Ir até a cozinha ver o cartaz":
+            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("Tô descendo"))
             hide npc_roommate
             return True
         "Responder que hoje você vai dormir cedo":
+            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("Hoje eu vou dormir cedo"))
             npc_roommate "(mensagem) Blz. Então ele vai ter q acreditar em mim"
+            $ papo_guardar("npc_roommate", "rafa_cartaz:3")
             hide npc_roommate
             scene black
             with dissolve

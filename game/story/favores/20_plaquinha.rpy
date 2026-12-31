@@ -227,9 +227,11 @@ label favor_plaquinha_coleira:
         "Joice. Vou mandar uma foto do cadarço.":
             $ favor_escolher("plaquinha", "chamou_joice", "foto")
             favor_bento "Manda! O cadarço já conta a história toda."
+    $ papo_responder("joice", "joice_plaquinha:eu", _("Vem ajudar a fazer uma plaquinha? É pra um cachorro"))
     call mensagem_recebida_entrada("joice") from _favor_plaquinha_mensagem
     show joice portrait at retrato_remoto
     joice "(mensagem) Um cachorro?? Tô comprando botão aqui perto. Dez minutos"
+    $ papo_guardar("joice", "joice_plaquinha:2")
     hide joice
     $ g2_bento("neutral", 1050, 1202, 0.70)
     show joice fita_neutral at g1_pe(1590, 0.62)

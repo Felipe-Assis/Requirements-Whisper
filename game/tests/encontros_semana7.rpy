@@ -193,6 +193,9 @@ testsuite encontros_semana7:
         $ rw_jv = {"rota": caso[0], "label": caso[1], "bg": caso[2], "visitas": caso[4], "semana": 8, "valores": caso[3]}
         $ rw_jv_frases, rw_jv_lido = [caso[5], caso[6]], []
         run Jump("rw_jv_cena")
+        if eval rw_jv["visitas"] and rw_jv["label"] == "evolucao_joseph_risoto":
+            advance until eval (rw_jv_lido.append(_last_say_what or "") or renpy.get_screen("choice"))
+            click id "choice_opcao_0"
         advance until eval (rw_jv_lido.append(_last_say_what or "") or _last_say_what == "Depois da cena.")
         assert eval all(any(f in l for l in rw_jv_lido) for f in rw_jv_frases)
         assert eval not cam_ativo

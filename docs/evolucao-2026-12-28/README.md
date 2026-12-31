@@ -3,7 +3,18 @@
 Versão 1.8.2 (`23a2d497`), Windows. O dono autorizou implementar em 29/12, e o trabalho está em andamento: ver a [tabela do plano](../plans/2026-12-29-evolucao-implementacao.md#acompanhamento). As páginas de cada rodada mostram propostas, não o jogo.
 
 - **[decisoes.md](decisoes.md): tudo o que foi aprovado, ajustado, guardado e descartado em todas as rodadas.** As palavras do dono estão em [votos.md](votos.md).
-- [index.html](index.html): décima primeira rodada, com exclamações e perguntas refeitas em todo o elenco, a voz nova do Joseph, as gírias da copa e do Bento, os itens do Xô, Pombo! e o diálogo da TIA NEIDE. Traz também a lista de tudo o que já foi aprovado. Comece por aqui.
+- **[Trocado: não volta atrás](decisoes.md#trocado-não-volta-atrás): confira antes de mudar uma tela, uma fala ou uma imagem.** [Onde está o esboço aprovado de cada item](achados/implementacao/esbocos.md).
+- [andamento.md](andamento.md): situação de cada proposta. [encaixes.md](achados/implementacao/encaixes.md): o que uma frente deve à outra.
+- **Páginas depois da rodada 11, da mais nova para a mais antiga.** Cada uma mostra o que foi proposto; o voto está em [votos.md](votos.md).
+  - [gente-da-cidade.html](gente-da-cidade.html): pessoas secundárias, campeonato, padaria e cineclube (J19). Aprovada com mudanças.
+  - [so-o-texto.html](so-o-texto.html): caixa de fala transparente (T07). Aprovada.
+  - [rua-da-ladeira-2.html](rua-da-ladeira-2.html) e [rua-da-ladeira.html](rua-da-ladeira.html): o jogo do robô (J17). Vale a segunda, com a vista B.
+  - [abertura-e-mar.html](abertura-e-mar.html): abertura, água e fotos (H16 a H18, M10, M11, C14). Aprovada com mudanças.
+  - [letra-dos-aparelhos.html](letra-dos-aparelhos.html) e [letra-do-jogo.html](letra-do-jogo.html): fontes (D14). Valem A no jogo e opção 1 nos aparelhos.
+  - [sinais-em-movimento.html](sinais-em-movimento.html) e [conversa-e-sinais.html](conversa-e-sinais.html): os 21 sinais (P05) e o Papo (C02). Aprovadas.
+  - [para-aprovar-2.html](para-aprovar-2.html) e [para-aprovar.html](para-aprovar.html): sombra, objetos, sons e pendências de 29/12. Respondidas.
+  - [rodada-12.html](rodada-12.html): luz, sombra, emotes, placas, sons e ideias P10 a P16. Votada.
+- [index.html](index.html): décima primeira rodada, com exclamações e perguntas refeitas em todo o elenco, a voz nova do Joseph, as gírias da copa e do Bento, os itens do Xô, Pombo! e o diálogo da TIA NEIDE.
 - **[Plano de implementação](../plans/2026-12-29-evolucao-implementacao.md)**: ondas, frentes, modelos, donos de arquivo, testes e andamento.
 - **[decisoes-na-ausencia.md](decisoes-na-ausencia.md): o que a coordenação decidiu enquanto o dono está fora**, com o motivo e como desfazer. Os [pareceres](achados/implementacao/pareceres/) do Fable e do Astra estão ao lado.
 - [propostas-rodada-11.md](propostas-rodada-11.md): a página em texto. `vozes/rodada-11/` tem as falas novas.
