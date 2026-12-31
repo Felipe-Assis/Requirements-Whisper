@@ -21,6 +21,11 @@ init 999 python in rw_voltas:
     def historico():
         return store.favor_estado("robo")["escolhas"].get("voltas_largo", [])
 
+    def foto(nome, maior):
+        caminho = store.rw_robo.foto(nome + ("_maior" if maior else ""))
+        with open(caminho, "wb") as arquivo:
+            arquivo.write(store.renpy.screenshot_to_bytes((1280, 720)))
+
     def percurso(sala, retorno, semanas):
         preparar(retorno, retorno=retorno, sala=sala)
         for semana, esperada in zip(range(5, 9), semanas):
@@ -35,7 +40,7 @@ init 999 python in rw_voltas:
     def compromisso():
         original = store.convivencia_agenda
         try:
-            store.convivencia_agenda = lambda: {"extra": {"cid": "favor_aline"}}
+            store.convivencia_agenda = lambda: {"aline_galeria": store.CONVIVENCIA_ENCONTROS["aline_galeria"]}
             assert not store.ladeira_com_aline() and not store.ladeira_pombo_pode()
             assert "ocupada" in opcao()["aviso"]
         finally:
@@ -139,8 +144,9 @@ testsuite evo_voltas:
         pause until eval not rw_ld.estado.ativo and renpy.get_screen("ladeira_chao") timeout 60
         assert eval foto_bloqueio() == "pedido"
         if eval rw_robo.PASTA and (a == b or volta == 1):
+            $ hud_avisos_limpar()
             pause 0.3
-            screenshot rw_robo.foto("volta_%s%s" % (volta, "_maior" if a else ""))
+            $ rw_voltas.foto("volta_%s" % volta, a)
         if eval volta == 1:
             click pos (5, 5)
             run Function(renpy.set_focus, "ladeira_chao", "ld_seguir")
@@ -155,7 +161,7 @@ testsuite evo_voltas:
             $ rw_ld.estado.ativo = True
             pause until eval not rw_ld.estado.ativo and renpy.get_screen("ladeira_chao") and renpy.get_screen("ladeira_chao").scope["tipo"] == "conta"
             if eval rw_robo.PASTA:
-                screenshot rw_robo.foto("conta_maior" if a else "conta")
+                $ rw_voltas.foto("conta", a)
             if eval a:
                 click id "ld_bolas"
             else:
@@ -175,7 +181,7 @@ testsuite evo_voltas:
             $ rw_ld.estado.ativo = True
             pause until eval not rw_ld.estado.ativo and renpy.get_screen("ladeira_chao") and renpy.get_screen("ladeira_chao").scope["tipo"] in ("placar", "pombo") timeout 30
             if eval rw_robo.PASTA:
-                screenshot rw_robo.foto(("placar" if volta == 2 else "pombo") + ("_maior" if a else ""))
+                $ rw_voltas.foto("placar" if volta == 2 else "pombo", a)
         $ rw_ld.estado.para = None
         $ rw_ld.estado.ativo = True
         pause until eval rw_ld_fim timeout 60

@@ -160,7 +160,7 @@ init 999 python in rw_robo:
             store.robo_jogada(e, ("volta",))
             pergunta = store.ROBO_TIRAS["sala"]["cartoes"][cid]["travar"]["pergunta"]
             assert (e["r"]["quem"], casas(e), e["falas"][0]) == ("bento", casa, ("bento", pergunta)), (cid, casas(e), e["falas"][0])
-            assert e["falas"][1][1] == "Com você funcionou!" and "outra" not in e["ok"]
+            assert e["falas"][1] == ("yasmin", "Ué. Mas contigo deu certo…") and "outra" not in e["ok"]
             # A pergunta vem com o cartão ainda como estava; a tira toda só muda na última fala.
             assert "quis" in e["modo"].values() and set(fala_tudo(e)["modo"].values()) == {"claro", "consertado"}
             assert le(e) == "fim" and "outra" in e["ok"]
