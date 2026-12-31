@@ -68,6 +68,9 @@ testsuite mainquest_documentos:
         click id "planejamento_conferir"
         pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
         click id "planejamento_concluir"
+        # Sem o requisito da semana 3, a Bia pergunta antes dos riscos.
+        advance until screen "choice"
+        click "Hoje não. Guarda o caso no notebook."
         advance until screen "choice"
         click "Registrar cada risco com dono, gatilho e plano: pico de cadastros no semestre, revisão das lojas e textos de privacidade."
         advance until screen "av_documento_tela"
