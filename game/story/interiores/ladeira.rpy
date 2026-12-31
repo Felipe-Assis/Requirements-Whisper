@@ -32,7 +32,7 @@ label ladeira_chegada(giz=None):
     window hide
     show screen ladeira_camera
     $ ladeira_corte("favor_ladeira_largo", (0.63, 0.37, 1.35), giz=giz)
-    if persistent.vida_movimento:
+    if jl_movimento():
         call ladeira_olhar(0.6) from _ladeira_olhar_pipa
         $ cam25_sai(3.0)
         call ladeira_olhar(2.6) from _ladeira_olhar_largo
@@ -127,13 +127,14 @@ label ladeira_encontro_st_npc_rayane:
         "Sem parar nem na curva?":
             ladeira_rayane "Na curva eu quase parei. Aí passou uma senhora de sacola, mais rápida que eu."
         "E pra descer?":
-            ladeira_rayane "Descer é fácil. O difícil é o freio concordar."
+            ladeira_rayane "Pra descer? Primeiro eu vou testar esse freio."
     return
 
 
 # ---------------- o Pingo no jogo do pombo ----------------
 
 label ladeira_pingo_no_pombo:
+    $ renpy.dynamic(foto_restricao="pedido")
     $ ladeira_corte("ladeira_escada")
     call favor_robo_turno from _ladeira_robo_turno
     show samuel locutor at ROBO_SAMUEL

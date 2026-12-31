@@ -6,14 +6,19 @@ init 999 python in rw_ld:
     import types
     import store
     renpy = store.renpy
-    estado = types.SimpleNamespace(ativo=False, prefere=(), passos=0, para=None, ouvido=[])
+    estado = types.SimpleNamespace(ativo=False, prefere=(), passos=0, para=None, ouvido=[], parar=0, fotos=set())
 
-    def ligar(prefere=(), para=None):
-        """para: trecho de fala em que o piloto larga o controle."""
+    def ligar(prefere=(), para=None, parar=0):
+        """para: trecho de fala em que o piloto larga o controle. parar: quantas vezes ele aperta "Parar por agora"."""
         estado.ativo, estado.prefere, estado.passos, estado.para, estado.ouvido = True, tuple(prefere), 0, para, []
+        estado.parar, estado.fotos = parar, set()
 
     def desligar():
         estado.ativo = False
+
+    def igual(antes, agora):
+        assert antes == agora, (antes, agora)
+        return True
 
     def ouviu(trecho):
         return any(trecho in f for f in estado.ouvido)
@@ -25,6 +30,8 @@ init 999 python in rw_ld:
         if estado.passos > 3000:
             estado.ativo = False
             raise AssertionError("A visita não termina. Últimas falas: %r" % estado.ouvido[-4:])
+        if renpy.showing("yasmin") or renpy.showing("samuel"):
+            estado.fotos.add(store.foto_bloqueio())
         if renpy.get_screen("say"):
             fala = renpy.get_widget("say", "what")
             fala = fala.get_all_text() if fala else ""
@@ -33,7 +40,10 @@ init 999 python in rw_ld:
             if estado.para and estado.para in fala:
                 estado.ativo = False
                 return
-        if renpy.get_screen("robo_tela") or renpy.get_screen("robo_fim"):
+        if renpy.get_screen("robo_tela") and estado.parar and store.robo_estado["vez"] > 2:
+            estado.parar -= 1
+            renpy.end_interaction(("sai",))
+        elif renpy.get_screen("robo_tela") or renpy.get_screen("robo_fim"):
             renpy.end_interaction(store.rw_robo.jogada())
         elif renpy.get_screen("cenario_endereco"):
             renpy.end_interaction(True)
@@ -82,6 +92,25 @@ label rw_ld_missao(semana):
     call im_executar(semana, ("acao", "favor_pontes_entrada", "favor", "robo:continuidade"))
     $ rw_ld_fim = True
     "Fim da missão de teste."
+    return
+
+# No teste, o piloto liga depois do Call: ligado antes, ele avançaria a cena que está embaixo.
+label rw_ld_etapa(semana, etapa, poi):
+    $ rw_ld_fim = False
+    call im_executar(semana, ("acao", poi, "favor", "robo:" + etapa))
+    $ rw_ld.desligar()
+    $ rw_ld_fim = True
+    "Fim da etapa de teste."
+    return
+
+# Porta, passeio e missão no mesmo dia.
+label rw_ld_porta:
+    call im_visitar(6, "favor_ladeira_largo")
+    "Entrou pela porta."
+    call im_executar(6, ("acao", "favor_ladeira_largo", "visita_publica", "favor_ladeira_largo"))
+    call im_executar(6, ("acao", "favor_ladeira_largo", "favor", "robo:retorno"))
+    $ rw_ld_fim = True
+    "Fim da porta de teste."
     return
 
 label rw_ld_passeio:
@@ -165,6 +194,11 @@ testsuite evo_ladeira:
         assert eval rw_ld.ouviu("Tu não, Bento!") == sobe and rw_ld.ouviu("dois gritos juntos") != sobe
         assert eval rw_ld.ouviu({"saude": "pela ponte", "startup": "ninguém te vê aqui", "corporativo": "Então é ônibus"}[rota]) == sobe
         assert eval robo_estado is None and favores_ctx is None
+        # Com criança em cena, o celular não fotografa; no fim, volta ao que era.
+        assert eval rw_ld.estado.fotos == {"pedido"} and foto_restricao is None
+        # Fica no mural e na lembrança, e em mais nada.
+        assert eval finais_favores() == [] and not rw_player_reward_available()
+        assert eval favor_historia_recordacao("robo")
 
     # A missão da Yasmin sai das contas e as outras continuam como eram.
     testcase so_a_missao_fica_fora_das_contas:
@@ -184,6 +218,79 @@ testsuite evo_ladeira:
                 alvo = f + ":preparar"
                 im_registro_bloco(5)["acoes"].append((poi, "favor", alvo))
                 assert im_ja_feita(5, "favor", poi, alvo) == (f not in ("robo", "copa_aterro")), f
+
+    # Parar guarda a tira: a volta é de graça na mesma semana e em outra.
+    testcase parar_e_voltar:
+        parameter volta_em = [6, 7]
+        $ chosen_job = "startup"
+        $ favor_iniciar("robo")
+        $ favor_retornar("robo", "preparar")
+        $ im_iniciar(6)
+        $ im_local = "favor_ladeira_largo"
+        $ set_time(14, 0)
+        run Call("rw_ld_etapa", 6, "retorno", "favor_ladeira_largo")
+        $ rw_ld.ligar(parar=1)
+        pause until eval rw_ld_fim timeout 60
+        assert eval rw_ld.ouviu("Giz só sai com chuva") and robo_estado and not _fetapa("robo", "retorno") and foto_restricao is None
+        if eval volta_em != 6:
+            $ im_iniciar(volta_em)
+            $ im_local = "favor_ladeira_largo"
+            $ set_time(14, 0)
+        $ rw_ld_antes = (im_minutos, energia_semana, game_hour, game_minute)
+        assert eval rw_ld.opcao("robo:retorno", volta_em)["motivo"] is None and favor_base("robo:retorno")["min"] == 0
+        run Call("rw_ld_etapa", volta_em, "retorno", "favor_ladeira_largo")
+        $ rw_ld.ligar(("Subir com eles", "Só olhar"))
+        pause until eval _fetapa("robo", "retorno") and rw_ld_fim timeout 60
+        assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
+        assert eval rw_ld.ouviu("Voltou! O giz ainda tá aí.") and not rw_ld.ouviu("Risca aí, Samuca")
+
+    # Na semana 8 não há outra: só começa quem tem tempo para as duas visitas, e quem para no largo termina depois das 19h.
+    testcase ultima_semana_no_limite:
+        $ chosen_job = "corporativo"
+        $ im_iniciar(8)
+        $ im_local = "favor_pontes_sala"
+        $ im_minutos = 240
+        $ set_time(18, 45)
+        assert eval "duas visitas" in rw_ld.opcao("robo:preparar", 8)["motivo"]
+        $ set_time(18, 30)
+        assert eval rw_ld.opcao("robo:preparar", 8)["motivo"] is None
+        $ im_minutos = 30
+        assert eval "duas visitas" in rw_ld.opcao("robo:preparar", 8)["motivo"]
+        $ im_semana_atual = 7
+        assert eval ladeira_motivo("robo:preparar", 18 * 60 + 45) is None
+        $ im_semana_atual = 8
+        $ im_minutos = 240
+        run Call("rw_ld_etapa", 8, "preparar", "favor_pontes_sala")
+        $ rw_ld.ligar()
+        pause until eval rw_ld_fim timeout 60
+        assert eval _fetapa("robo", "preparar") and rw_ld.opcao("robo:retorno", 8)["motivo"] is None
+        run Call("rw_ld_etapa", 8, "retorno", "favor_ladeira_largo")
+        $ rw_ld.ligar(("Eu espero",), parar=1)
+        pause until eval rw_ld_fim and not rw_ld.estado.parar timeout 60
+        assert eval not _fetapa("robo", "retorno") and game_hour * 60 + game_minute > LADEIRA_CHEGADA_ATE
+        assert eval ladeira_luz() == "_dourada" and rw_ld.opcao("robo:retorno", 8)["motivo"] is None
+        run Call("rw_ld_etapa", 8, "retorno", "favor_ladeira_largo")
+        $ rw_ld.ligar(("Eu espero",))
+        pause until eval favor_estado("robo")["concluido"] and rw_ld_fim timeout 60
+
+    # Quem entra pela porta vê a chegada uma vez só, e ela é a do largo.
+    testcase porta_passeio_missao:
+        $ chosen_job = "saude"
+        $ favor_iniciar("robo")
+        $ favor_retornar("robo", "preparar")
+        $ im_iniciar(6)
+        $ im_local = "favor_pontes_entrada"
+        $ set_time(14, 0)
+        $ LUGAR_TITULO_TEMPO = 1.5
+        run Call("rw_ld_porta")
+        pause until screen "lugar_titulo" timeout 10
+        assert eval renpy.get_screen("lugar_titulo").scope["lugar"] == "ladeira"
+        pause until screen "say" timeout 10
+        assert "Entrou pela porta."
+        assert eval ladeira_chegou and lugar_titulos.vistos == ("ladeira",) and renpy.showing("bg favor_ladeira_largo")
+        $ rw_ld.ligar(("Eu espero",))
+        pause until eval rw_ld_fim timeout 60
+        assert eval lugar_titulos.vistos == ("ladeira",) and _fetapa("robo", "retorno")
 
     # Uma semana antes da última, o largo espera a semana seguinte; a continuidade também.
     testcase semanas_e_horario:
@@ -214,8 +321,9 @@ testsuite evo_ladeira:
 
     # Na primeira chegada o letreiro aparece e some antes da fala; na segunda, não aparece.
     testcase letreiro_uma_vez:
-        parameter movimento = [True, False]
+        parameter (movimento, transicoes) = [(True, 2), (True, 0), (False, 2), (False, 0)]
         $ persistent.vida_movimento = movimento
+        $ _preferences.transitions = transicoes
         $ chosen_job = "saude"
         $ im_iniciar(3)
         $ set_time(14, 0)
@@ -234,6 +342,8 @@ testsuite evo_ladeira:
     # Favor aceito, conquista e jogo salvo não cobrem a chegada: entram depois do letreiro. O nome no alto é o do largo.
     testcase avisos_esperam_a_chegada:
         $ chosen_job = "corporativo"
+        $ persistent.vida_movimento = True
+        $ _preferences.transitions = 2
         $ LUGAR_TITULO_TEMPO = 3.6
         $ HUD_TEMPO = 30.0
         $ hud_avisos_limpar()
@@ -251,11 +361,21 @@ testsuite evo_ladeira:
 
     testcase recusar_nao_fecha_o_largo:
         $ chosen_job = "saude"
-        $ im_iniciar(3)
-        $ rw_ld.ligar(("Agora não", "Não"))
-        run Jump("rw_ld_passeio")
+        $ im_iniciar(4)
+        run Call("rw_ld_etapa", 4, "preparar", "favor_pontes_sala")
+        $ rw_ld.ligar(("Recusar este favor",))
         pause until eval rw_ld_fim timeout 60
-        assert eval not rw_ld.ouviu("Yasmin") and not rw_ld.ouviu("robô") and not favor_aceito("robo")
+        assert eval rw_ld.ouviu("Com esse joelho") and favor_historia_valor("robo", "convite") == "recusado" and not favor_aceito("robo")
+        assert eval rw_ld.estado.fotos == {"pedido"} and foto_restricao is None
+        assert eval favor_etapa_bloqueio(favor_alvo("robo:preparar")) == "recusado"
+        # A rua é de todo mundo. A missão e a conversa das crianças, não.
+        $ contato_favor_bento = True
+        $ jogos_recorde = {"pombo": 3}
+        $ rw_ld_fim = False
+        run Call("rw_ld_passeio")
+        $ rw_ld.ligar()
+        pause until eval rw_ld_fim timeout 60
+        assert eval ladeira_chegou and not rw_ld.estado.fotos and not rw_ld.ouviu("Pingo") and not favor_historia_recordacao("robo")
 
     # Um conhecido por semana, uma vez, fora de noite, e nunca quem a agenda põe em outro lugar.
     testcase quem_passa:
@@ -304,7 +424,7 @@ testsuite evo_ladeira:
 
     # Sem recorde não se ouve nada; perdendo ou empatando com o Pingo, a resposta do Samuel muda.
     testcase pingo_no_pombo:
-        parameter recorde = [None, 0, 9, 10, 37]
+        parameter (recorde, bento, resposta) = [(None, True, "O Pingo fez"), (0, True, "O Pingo fez"), (9, True, "O Pingo fez"), (10, True, "O Pingo fez"), (10, False, "O Pingo fez"), (9, True, "Hoje eu só")]
         $ chosen_job = "startup"
         $ im_iniciar(8)
         $ im_local = "favor_pontes_entrada"
@@ -312,14 +432,17 @@ testsuite evo_ladeira:
         $ favor_iniciar("robo")
         $ favor_retornar("robo", "preparar")
         $ favor_retornar("robo", "retorno")
-        $ contato_favor_bento = True
+        $ contato_favor_bento = bento
         $ jogos_recorde = {} if recorde is None else {"pombo": recorde}
-        $ rw_ld.ligar()
+        $ rw_ld_conta = resposta == "O Pingo fez"
+        $ rw_ld.ligar((resposta,))
         run Jump("rw_ld_passeio")
         pause until eval rw_ld_fim timeout 60
-        assert eval rw_ld.ouviu("Pingo") == (recorde is not None) == ladeira_pombo_falado
-        assert eval rw_ld.ouviu("Tu perdeu pro Pingo?") == (recorde in (0, 9))
-        assert eval rw_ld.ouviu("Ele quer revanche") == (recorde in (10, 37))
+        assert eval rw_ld.ouviu("Hoje tu tá de folga") == (recorde is not None and bento) == ladeira_pombo_falado
+        assert eval rw_ld.ouviu("Tu perdeu pro Pingo?") == (rw_ld_conta and recorde in (0, 9))
+        assert eval rw_ld.ouviu("Ele quer revanche") == (bento and recorde == 10)
+        assert eval rw_ld.ouviu("O xis tá sempre") == (not rw_ld_conta)
+        assert eval rw_ld.estado.fotos == ({"pedido"} if ladeira_pombo_falado else set()) and foto_restricao is None
         assert eval not ladeira_pombo_pode()
 
     testcase noite_sem_criancas:
@@ -340,9 +463,10 @@ testsuite evo_ladeira:
 
     # A vista: sem fala, o toque segue. Salvar ali e carregar devolve o mesmo quadro, e a cena termina.
     testcase laje_salva_e_volta:
-        parameter ligado = [True, False]
+        parameter (movimento, transicoes) = [(True, 2), (True, 0), (False, 2)]
         $ chosen_job = "corporativo"
-        $ persistent.vida_movimento = ligado
+        $ persistent.vida_movimento = movimento
+        $ _preferences.transitions = transicoes
         $ set_time(16, 0)
         $ rw_ld.ligar(para="Terceiro degrau")
         run Jump("rw_ld_laje")
@@ -361,7 +485,7 @@ testsuite evo_ladeira:
 
     testcase capturas:
         parameter maior = [False, True]
-        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe ser robô"), ("escada", "favor_robo_largo", "uns três aí"), ("janela", "favor_robo_largo", "É a minha vó"), ("laje", "rw_ld_laje", "rabo azul"), ("bento", "rw_ld_laje", "Dei uma fugida"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
+        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe ser robô"), ("escada", "favor_robo_largo", "uns dois aí"), ("janela", "favor_robo_largo", "É a minha vó"), ("laje", "rw_ld_laje", "pipa azul"), ("bento", "rw_ld_laje", "Dei uma fugida"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
         $ chosen_job = "startup"
         $ persistent.texto_maior = maior
         $ im_iniciar(5)

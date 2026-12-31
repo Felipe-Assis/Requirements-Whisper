@@ -84,9 +84,9 @@ init python:
                 acesa = Transform("images/planos_g2/ladeira/acesa.webp", crop=(0, topo, 1536, 864), zoom=1.25)
                 camadas.append(ladeira_recuo(ladeira_acende(acesa) if movimento else acesa, recuo))
         if fim and not noite:
-            # As duas primeiras jogadas terminam em E3, junto à borda da amarelinha.
-            y = int(1095 - 1.25 * topo)
-            for numero, x in ((1, 1205), (2, 1142)):
+            # As duas últimas chegadas do tabuleiro: o Bento em E2 e a mesma tira em E3, atrás da amarelinha.
+            for numero, x, y in ((4, 1150, 1040), (5, 1165, 1095)):
+                y = int(y - 1.25 * topo)
                 camadas.append(Transform("images/planos_g2/ladeira/rente/tampa" + luz + ".webp",
                     crop=(685, 458, 175, 125), zoom=0.105, pos=(x, y)))
                 tinta = Text(str(numero), size=36, bold=True, outlines=[], color="#ffe4bb" if dourada else "#11234b")

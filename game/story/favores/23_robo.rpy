@@ -10,9 +10,14 @@ define ROBO_ALINE_LARGO = planos_pessoa(1480, 1090, 0.60)
 # Na mureta da laje, de costas.
 define ROBO_SAMUEL_LAJE = planos_pessoa(220, 968, 0.36)
 define ROBO_YASMIN_LAJE = planos_pessoa(560, 1009, 0.39)
+# Ao lado da rampa, sem cobrir a cortiça.
+define ROBO_ALINE_MURAL = planos_pessoa(1500, 1130, 0.72)
 
 label favor_historia_robo(etapa="preparar"):
-    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
+    # A restrição volta ao que era em qualquer saída desta cena.
+    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes", foto_restricao=foto_restricao)
+    if etapa != "continuidade":
+        $ foto_restricao = "pedido"
     $ fh_cena_antes = favor_cena_guardar()
     $ set_available("all")
     if etapa == "preparar":
@@ -34,7 +39,7 @@ label favor_robo_sala:
         show yasmin neutral at ROBO_YASMIN
         yasmin "Voltou! Ninguém mexeu na fita."
         jump favor_robo_sala_jogo
-    "{i}As cadeiras foram empurradas para a parede. No piso da sala, tiras de fita formam um quadriculado que ainda não fechou.{/i}"
+    "{i}Ainda falta fechar o quadrado de fita no chão. As cadeiras estão todas contra a parede.{/i}"
     $ favor_historia_pessoa("aline", "faixa", lugar=ALINE_FAIXA)
     $ cam25_foco(0.52, 0.38, 1.10, t=2.2)
     if "preparar" in favor_estado("voluntariado")["etapas"]:
@@ -98,12 +103,12 @@ label favor_robo_sala_jogo:
 
 label favor_robo_largo:
     if robo_estado and robo_estado["tira"] == "largo":
-        $ ladeira_corte("favor_ladeira_largo", giz="inteiro")
+        $ ladeira_corte("ladeira_escada", giz="inteiro")
         call favor_robo_turno from _favor_robo_turno_volta
         yasmin "Voltou! O giz ainda tá aí."
         jump favor_robo_largo_jogo
     call ladeira_chegada("metade") from _ladeira_chegada_robo
-    "{i}A ladeira faz a curva e abre num largo. Tem uma birosca, uma escada que sobe por fora de uma casa rosa e um quadriculado de giz ainda pela metade.{/i}"
+    "{i}Depois da curva, o largo. O quadriculado de giz ainda tá pela metade.{/i}"
     $ ladeira_corte("ladeira_escada", giz="metade")
     call favor_robo_turno from _favor_robo_turno
     $ rw_audio_sfx("pencil", .4)
@@ -117,9 +122,9 @@ label favor_robo_largo:
     favor_aline "O [NOME_SAMUEL] mora aqui em cima. A mãe dele é a dona da birosca."
     show samuel thinking at ROBO_SAMUEL
     $ ladeira_foco(0.54, 0.46, 1.10, t=1.6)
-    samuel "Esse que é o robô? Anda uns três aí, pra eu ver."
+    samuel "Esse que é o robô? Anda uns dois aí, pra eu ver."
     $ vn_emote_mostrar("yasmin", "bufando")
-    yasmin "Tá escrito três. Não tá escrito uns três."
+    yasmin "Tá escrito dois. Não tá escrito uns dois."
     $ ladeira_corte("ladeira_janela", aceno=True)
     $ rw_audio_sfx("key_turn", .3)
     "{i}Na janela azul, uma mão afasta a cortina e bate duas vezes no parapeito.{/i}"
@@ -152,7 +157,7 @@ label favor_robo_largo_jogo:
     show screen ladeira_camera
     $ ladeira_corte("favor_ladeira_largo", (0.54, 0.65, 1.14), topo=160, fim=True, giz="inteiro", ocultar=("pipa",))
     $ cam25_sai(4.0)
-    call ladeira_olhar(4.4) from _ladeira_olhar_fim
+    call ladeira_olhar(4.4 if jl_movimento() else 1.5) from _ladeira_olhar_fim
     hide screen ladeira_camera
     window auto
     "{i}No chão ficam o xis, a amarelinha e as tampinhas.{/i}"
@@ -196,11 +201,11 @@ label favor_robo_laje:
     if game_hour < 17:
         favor_bento "Dei uma fugida. Tenho vinte minutos e um cachorro."
     else:
-        favor_bento "Cheguei. Quem gritou o nome dele me deve uma ladeira. Ele subiu correndo."
+        favor_bento "Quem foi que chamou? Ele me puxou a subida inteira!"
     $ ladeira_corte("ladeira_rente", (0.50, 0.44, 1.10), pingo=True)
     $ ladeira_foco(0.50, 0.54, 1.10, t=2.0)
     $ rw_audio_sfx("collar", .4)
-    "{i}Pingo cheira o giz, dá uma volta em si mesmo e deita bem no meio do quadriculado. A guia vai até a mão do Bento.{/i}"
+    "{i}Pingo cheira o giz, roda e se deita no meio do jogo.{/i}"
     return
 
 label favor_robo_laje_vista:
@@ -210,7 +215,7 @@ label favor_robo_laje_vista:
     $ rw_audio_sfx("walk_stairs", .5)
     window hide
     show screen ladeira_camera
-    if persistent.vida_movimento:
+    if jl_movimento():
         $ ladeira_foco(0.42, 0.52, 1.55, t=1.2)
         call ladeira_olhar(1.35) from _ladeira_olhar_escada
         $ ladeira_foco(0.31, 0.37, 1.60, t=1.2)
@@ -224,7 +229,7 @@ label favor_robo_laje_vista:
     hide screen ladeira_camera
     window auto
     show samuel costas_apontando at ROBO_SAMUEL_LAJE
-    samuel "Tá vendo aquele rabo azul na antena? É minha. Era."
+    samuel "Tá vendo a pipa azul na antena? É minha. Era."
     show samuel costas at ROBO_SAMUEL_LAJE
     menu (tipo="conversa"):
         yasmin "Onde é que tu trabalha?"
@@ -252,13 +257,13 @@ label favor_robo_laje_vista:
             yasmin "Sumiu o Pão de Açúcar, recolhe a roupa. É assim que a vizinha faz."
     show yasmin costas_apontando at ROBO_YASMIN_LAJE
     yasmin "Olha eles! Pingo!"
-    if persistent.vida_movimento:
+    if jl_movimento():
         $ ladeira_foco(0.86, 0.73, 1.72, t=1.6)
     else:
         $ ladeira_corte("ladeira_laje", dupla=False, curva=True, perto=True)
     $ rw_audio_sfx("pingo_bark", .2)
     "{i}Lá embaixo, na curva, um latido. Mas quem olha para cima é o [NOME_FAVOR_BENTO].{/i}"
-    if persistent.vida_movimento:
+    if jl_movimento():
         $ ladeira_foco(0.51, 0.49, 1.09, t=1.0)
     else:
         $ ladeira_corte("ladeira_laje", dupla=False, curva=True)
@@ -273,12 +278,15 @@ label favor_robo_laje_vista:
 # ---------------- o mural, sem você ----------------
 
 label favor_robo_mural:
-    $ favor_historia_pessoa("aline", "neutral", lugar=ALINE_PORTA)
-    $ cam25_foco(0.60, 0.40, 1.08, t=2.2)
-    favor_aline "Olha o mural. Isso apareceu hoje, eu só emprestei a tachinha."
-    $ cam25_foco(0.34, 0.42, 1.20, t=2.0)
-    "{i}Entre os avisos está a tira da sala, com o cartão do varal riscado, e um bilhete a caneta: “O VARAL SUMIU!! A vizinha recolheu a roupa. Agora é pro lado da subida, que ninguém recolhe. Yasmin.”{/i}"
-    $ cam25_sai()
+    $ favor_historia_pessoa("aline", "neutral", lugar=ROBO_ALINE_MURAL)
+    with g2_entra
+    favor_aline "Olha o que apareceu hoje. Eu só emprestei a tachinha."
+    $ renpy.show("robo_mural", what=robo_mural())
+    with g2_troca
+    "{i}Na cortiça, a tira da sala, com o cartão do varal riscado. Do lado, um bilhete a caneta.{/i}"
+    "{i}[robo_bilhete!ti]{/i}"
+    hide robo_mural
+    with g2_troca
     favor_aline "Já tem gente de outra rua sendo robô. Eu nem fico mais no xis."
     menu (tipo="conversa"):
         "Alguém ainda se perde?":

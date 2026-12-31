@@ -365,7 +365,7 @@ init 6 python:
              lambda: _("Caderno de receitas de Nair. Não sai da mesa; dá para copiar uma receita, com a lacuna anotada.")),
         ],
         "favor_republica_cozinha": [
-            ("salgado", "salgado_saco", "objetos", None, (240, 240), _("Saco de salgado em cima da mesa"),
+            ("salgado", "salgado_saco", "objetos", (230, 641), (159, 159), _("Saco de salgado em cima da mesa"),
              lambda: ladeira_salgado_em_casa(),
              lambda: _("Um saco de papel da birosca do largo, com meia dúzia de salgados. No bilhete de Rafa: ‘Falei que não era pra espalhar. Espalhei.’")),
             ("panela", "jantar_panela_funda", "objetos", (602, 505), (104, 86), _("Panela funda"),

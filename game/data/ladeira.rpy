@@ -14,11 +14,11 @@ init python:
     LADEIRA_COISAS = {
         "manha": (
             _("A porta de ferro da birosca sobe até a metade. Uma mão empurra três cadeiras para fora."),
-            _("Alguém lava a escada de fora de cima para baixo e para no meio, porque vem gente subindo."),
+            _("Alguém lava a escada de cima pra baixo. Para no meio pra deixar o pessoal subir."),
             _("Uma senhora desce com duas sacolas vazias e volta duas casas para buscar a terceira."),
         ),
         "tarde": (
-            _("Numa cadeira de plástico, uma trança vai ficando pronta. Quem trança e quem é trançada falam mal da mesma novela."),
+            _("Uma faz a trança da outra. As duas falam mal da mesma novela."),
             _("Uma moto está desmontada em cima de um jornal, com os parafusos em fila."),
             _("No dominó, uma pedra bate na mesa com força. O outro jogador nem pisca."),
         ),

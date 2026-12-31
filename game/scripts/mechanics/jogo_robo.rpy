@@ -43,6 +43,27 @@ init python:
         # O desfoque deixa a borda da tela transparente; o fundo liso fecha.
         return Fixed(Solid("#39423d"), Transform(chao, blur=22), Solid("#14201dA8"))
 
+    def robo_mural():
+        """A cortiça do Pontes de perto, com a tira consertada e o bilhete. Fica acima da caixa de fala."""
+        largo = ROBO_TIRAS["largo"]["cartoes"]["vira"]
+        parede = "images/favores/bg/pontes_exterior%s.png" % ("_noite" if time_period() == "noite" else "")
+        t = 40 if texto_maior_ativo() else 34
+        pecas = [Transform(parede, crop=(752, 474, 190, 107), xysize=(1920, 1080), blur=3)]
+        cartoes = ROBO_TIRAS["sala"]["cartoes"]
+        for i, cid in enumerate(ROBO_TIRAS["sala"]["ordem"]):
+            c = cartoes[cid]
+            linhas = [Text(__(c.get("conserto", c)["texto"]), size=t, bold=True, color=ROBO_TINTA)]
+            if cid == "vira":
+                linhas = [Text("{s}" + __(c["conserto"]["texto"]) + "{/s}", size=t - 6, color="#6a5f4a"),
+                          Text(__(largo["conserto"]["texto"]), size=t, bold=True, color=ROBO_TINTA)]
+            altura = 120 if cid == "vira" else 84
+            topo = 108 + 92 * i + (36 if i > 2 else 0)
+            pecas.append(Transform(Fixed(robo_cartolina(i, False), VBox(*linhas, xpos=34, yalign=0.5), xysize=(700, altura)), pos=(250, topo)))
+        bilhete = Fixed(robo_folha(), Text(__(robo_bilhete), size=t + 2, color=ROBO_TINTA, xmaximum=520, pos=(34, 46)), xysize=(588, 330))
+        pecas += [Transform(bilhete, pos=(1070, 150)), Transform(robo_fita(3), pos=(1364, 150), anchor=(0.5, 0.5)),
+                  Transform(robo_fita(), pos=(600, 108), anchor=(0.5, 0.5))]
+        return Fixed(*pecas)
+
     def robo_giz(e, leitura):
         """[(imagem, centro x, centro y, giro)] do pontilhado: para onde o robô iria com esta leitura."""
         quadros, marcas = robo_previa(e, leitura), []
@@ -80,14 +101,20 @@ init python:
         return ""
 
     def robo_som(quadro):
-        if quadro["som"]:
-            rw_audio_sfx(quadro["som"])
+        som = quadro["som"]
+        if som and som.startswith("walk_"):
+            # As caminhadas têm vários passos: cada casa toca só o primeiro.
+            if rw_audio_allowed():
+                renpy.sound.play("<from 0 to 0.3>" + RW_AUDIO_ASSETS["sfx"][som], relative_volume=.4)
+        elif som:
+            rw_audio_sfx(som)
 
     def robo_tira_texto(e):
         """A tira inteira por escrito, para a leitura em voz alta."""
+        tampas = e["tampas"][:e["r"]["tampas"]]
         return __("A tira tem {n} cartões.").format(n=len(e["ordem"])) + " " + " ".join(
             "%d: %s." % (i + 1, robo_cartao_texto(e, i)[0]) for i in range(len(e["ordem"]))) + (
-            " " + __("Tampinhas no chão: {lista}.").format(lista=jl_lista([__("{n} na casa {casa}").format(n=i + 1, casa=robo_casa(c)) for i, c in enumerate(e["tampas"])])) if e["tampas"] else "")
+            " " + __("Tampinhas no chão: {lista}.").format(lista=jl_lista([__("{n} na casa {casa}").format(n=i + 1, casa=robo_casa(c)) for i, c in enumerate(tampas)])) if tampas else "")
 
 style robo_botao is jl_botao:
     background pal_caixa("#fbf7ea", ROBO_TINTA, 3)
@@ -136,7 +163,7 @@ screen robo_tabuleiro(e, r, antes, q, movimento, olha=None):
         for casa in {tuple(x["pos"]) for x in e["rastro"][:q]}:
             add Solid("#ffffffb0") pos (robo_px(casa)[0] + 58, robo_px(casa)[1] + 58) size (14, 14)
         # Até quatro tampinhas por casa, uma em cada canto, para a mesma chegada não esconder a anterior.
-        for i, casa in enumerate(e["tampas"]):
+        for i, casa in enumerate(e["tampas"][:r["tampas"]]):
             $ canto = e["tampas"][:i].count(casa) % 4
             frame:
                 background Transform(robo_img("robo_tampa"), xysize=(36, 36))
@@ -156,7 +183,7 @@ screen robo_tabuleiro(e, r, antes, q, movimento, olha=None):
             add robo_peca("robo_avo_tchau" if r["avo"] else "robo_avo", lado=110) pos (40, robo_px((0, d["avo"]))[1] + 65)
         if r["pingo"]:
             $ pp = robo_px(d["pingo"][r["pingo"]])
-            add robo_peca("robo_pingo_orelha" if r["orelha"] and r["pingo"] == "deitado" else "robo_pingo_" + ("deitado" if r["pingo"] == "deitado" else "sentado")) pos (pp[0] + 65, pp[1] + 65)
+            add robo_peca("robo_pingo_orelha" if r["orelha"] and r["pingo"] == "deitado" else "robo_pingo_" + r["pingo"]) pos (pp[0] + 65, pp[1] + 65)
             if e["espera"] == "confere" and q == len(e["rastro"]) - 1:
                 button:
                     pos pp
@@ -206,7 +233,7 @@ screen robo_tira(e, atual, t, largura):
         viewport:
             id "robo_tira_vista"
             pos (0, t + 18)
-            xysize (largura, 1048 - t - 18 - pe - 16)
+            xysize (largura, 1048 - t - 18 - 2 * pe - 28)
             mousewheel True
             draggable True
             scrollbars "vertical"
@@ -240,14 +267,24 @@ screen robo_tira(e, atual, t, largura):
                                 if riscado:
                                     text "{s}" + riscado + "{/s}" size (t - 3) color "#6a5f4a" line_spacing -2
                                 text texto size (t + 2) bold True color ROBO_TINTA line_spacing -2
-        textbutton _("Parar por agora"):
-            style "robo_botao"
-            text_size (t - 2)
-            xsize largura
-            yminimum pe
+        vbox:
             yalign 1.0
-            id "robo_sai"
-            action Return(("sai",))
+            spacing 12
+            # O tabuleiro cobre a barra de baixo, onde fica o Salvar do resto do jogo.
+            textbutton _("Salvar"):
+                style "robo_botao"
+                text_size (t - 2)
+                xsize largura
+                yminimum pe
+                id "robo_salva"
+                action ShowMenu("save")
+            textbutton _("Parar por agora"):
+                style "robo_botao"
+                text_size (t - 2)
+                xsize largura
+                yminimum pe
+                id "robo_sai"
+                action Return(("sai",))
 
 screen robo_lista(e, r, t, largura):
     # A folha da Yasmin, com a missão em cima. Os quadradinhos seguem o quadro que está na tela.

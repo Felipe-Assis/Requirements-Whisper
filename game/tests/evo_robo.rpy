@@ -64,11 +64,20 @@ init 999 python in rw_robo:
                 corridas.append((e["r"]["quem"], casas(e), list(e["ok"])))
         raise Exception("a tira %s não termina com %r" % (tira, leituras))
 
+    def fala_tudo(e):
+        """A partida depois das falas, que é quando a tira muda."""
+        e = copy.deepcopy(e)
+        while len(e["falas"]) > 1:
+            store.robo_jogada(e, ("fala",))
+        return e
+
     def todas():
-        """Toda combinação de leituras termina, com a lista inteira feita e a tira sem cartão vago."""
+        """Toda combinação que muda o percurso termina, com a lista inteira feita e a tira sem cartão vago."""
         n = 0
         for tira, vagos in (("sala", ("anda1", "vira", "anda2", "bota")), ("largo", ("vira", "tchau", "se"))):
             for combo in itertools.product(store.ROBO_BOTOES, repeat=len(vagos)):
+                if tira == "sala" and combo[0] != "quis" and combo[2] != "travar":
+                    continue  # Arrumar o primeiro ANDA arruma o segundo, que ninguém mais lê.
                 e, corridas = ate(tira, dict(zip(vagos, combo)))
                 assert sorted(e["ok"]) == sorted(e["lista"]), (tira, combo, e["ok"])
                 assert not [m for m in e["modo"].values() if m in ("vago", "quis")], (tira, combo, e["modo"])
@@ -92,15 +101,21 @@ init 999 python in rw_robo:
         raise Exception(cid)
 
     def acao(tira, cid, leitura, leituras=None):
-        """(casas da animação, direção final, texto do cartão depois) de uma leitura."""
+        """(casas da animação, direção final, texto do cartão depois das falas) de uma leitura."""
         e = para_em(tira, cid, leituras)
+        texto = lambda x: store.robo_cartao_texto(x, x["ordem"].index(cid))[0]
+        antes = texto(e), len(e["ordem"]), len(e["lista"])
         store.robo_jogada(e, ("faz", leitura))
-        return casas(e), e["r"]["dir"], store.robo_cartao_texto(e, e["ordem"].index(cid))[0], e
+        if len(e["falas"]) > 1:
+            assert (texto(e), len(e["ordem"]), len(e["lista"])) == antes, "a tira mudou antes da fala"
+        return casas(e), e["r"]["dir"], texto(fala_tudo(e)), e
 
     def regras_sala():
         c, d, texto, e = acao("sala", "anda1", "literal")
         assert (c, d, texto) == ("B5 B4 B3 B2", "N", "ANDA x3") and e["r"]["caiu"], (c, d, texto)
-        assert store.robo_cartao_texto(e, 3)[0] == "ANDA x2"
+        assert store.robo_cartao_texto(fala_tudo(e), 3)[0] == "ANDA x2"
+        # Um som por casa e o da batida no fim.
+        assert [r["som"] for r in e["rastro"]] == [None] + ["walk_tile"] * 3 + ["object_place", "pencil"], [r["som"] for r in e["rastro"]]
         c, d, texto, e = acao("sala", "anda1", "travar")
         assert (c, texto, e["falas"][0][1]) == ("B5", "ANDA x3", "Você não sai do lugar: “Andar quanto?”")
         c, d, texto, e = acao("sala", "anda1", "quis")
@@ -146,7 +161,8 @@ init 999 python in rw_robo:
             pergunta = store.ROBO_TIRAS["sala"]["cartoes"][cid]["travar"]["pergunta"]
             assert (e["r"]["quem"], casas(e), e["falas"][0]) == ("bento", casa, ("bento", pergunta)), (cid, casas(e), e["falas"][0])
             assert e["falas"][1][1] == "Com você funcionou!" and "outra" not in e["ok"]
-            assert set(e["modo"].values()) == {"claro", "consertado"}
+            # A pergunta vem com o cartão ainda como estava; a tira toda só muda na última fala.
+            assert "quis" in e["modo"].values() and set(fala_tudo(e)["modo"].values()) == {"claro", "consertado"}
             assert le(e) == "fim" and "outra" in e["ok"]
         return True
 
@@ -157,7 +173,11 @@ init 999 python in rw_robo:
         assert (c, d, e["falas"][0][1]) == ("A3", "N", "Você não sai do lugar: “Qual varal?”")
         c, d, texto, e = acao("largo", "vira", "quis")
         assert (c, d, texto, e["ok"]) == ("A3 B3 C3 D3 E3", "L", "VIRA PRO LADO DO VARAL", ["birosca", "amarelinha"])
-        # A avó reclama: entram o cartão e a linha da lista, que antes não estava lá.
+        # A tampinha só aparece quando o robô chega.
+        assert [r["tampas"] for r in e["rastro"]][-2:] == [0, 1] and e["r"]["som"] == "tapa_lata"
+        # A avó reclama: só então entram o cartão e a linha da lista.
+        assert "tchau" not in e["ordem"] and "vo" not in e["lista"]
+        e = fala_tudo(e)
         assert e["ordem"] == ["anda1", "tchau", "vira", "anda2"] and e["lista"][-1] == "vo"
         assert "vo" not in store.robo_partida("largo")["lista"]
         c, d, texto, e = acao("largo", "tchau", "literal")
@@ -177,6 +197,8 @@ init 999 python in rw_robo:
         store.robo_jogada(e, ("volta",))
         assert len(e["tampas"]) == 2  # Quem não chegou não ganha tampinha.
         assert casas(e) == "A5 A4 A3 B3 C3" and e["marcas"] == ["vo"] and "birosca" not in e["ok"], (casas(e), e["marcas"])
+        assert "se" not in e["ordem"]
+        e = fala_tudo(e)
         assert e["ordem"] == ["anda1", "tchau", "se", "vira", "anda2"]
         assert le(e) == "confere" and store.robo_casa(e["r"]["pos"]) == "A3"
         store.robo_jogada(e, ("confere",))
@@ -307,7 +329,7 @@ init 999 python in rw_robo:
 
     def cabem():
         """Nenhum botão sai da tela nem fica por cima de outro."""
-        ids = ["robo_" + n for n in ("pula", "continua", "pausa", "volta", "confere", "faz_literal", "faz_quis", "faz_travar", "guarda", "sai")]
+        ids = ["robo_" + n for n in ("pula", "continua", "pausa", "volta", "confere", "faz_literal", "faz_quis", "faz_travar", "guarda", "salva", "sai")]
         botoes = [(i, botao(i)) for i in ids if renpy.get_widget("robo_tela", i)]
         caixas = [(i, f.x, f.y, f.w, f.h) for i, w in botoes for f in renpy.display.focus.focus_list if f.widget is w and f.x is not None]
         assert len(caixas) == len(botoes) > 1, (botoes, caixas)
@@ -370,13 +392,13 @@ testsuite evo_robo:
         assert eval rw_robo.regras_sala()
         assert eval rw_robo.prova_do_bento()
         assert eval rw_robo.regras_largo()
-        assert eval rw_robo.todas() == 108
+        assert eval rw_robo.todas() == 72
         assert eval rw_robo.lista_acompanha()
         assert eval rw_robo.previas() == 21
         assert eval rw_robo.sem_rotulo_de_nota()
         # O nome errado de uma imagem dentro de um Transform não aparece no lint: só some da tela.
         assert eval renpy.has_image("bg favor_pontes_sala_plantao", exact=True)
-        assert eval all(renpy.loadable(robo_img(n)) for n in ("robo_sala", "robo_largo", "robo_ficha", "robo_bento", "robo_pote", "robo_lapis", "robo_pingo_deitado", "robo_pingo_orelha", "robo_pingo_sentado", "robo_avo", "robo_avo_tchau"))
+        assert eval all(renpy.loadable(robo_img(n)) for n in ("robo_sala", "robo_largo", "robo_ficha", "robo_bento", "robo_pote", "robo_lapis", "robo_pingo_deitado", "robo_pingo_orelha", "robo_pingo_de_pe", "robo_avo", "robo_avo_tchau"))
 
     # Tudo pelo teclado: Enter segue, setas escolhem, Esc sai e a partida continua de onde parou. A tecla simulada
     # mexe o mouse e desliga o foco inicial do Ren'Py; por isso ele é conferido à parte e posto pelo teste.
@@ -415,17 +437,49 @@ testsuite evo_robo:
         click id "robo_volta"
         pause until eval robo_estado["espera"] == "escolhe"
         click id "robo_faz_literal"
-        pause until eval robo_estado["modo"]["vira"] == "consertado"
-        assert eval robo_casa(robo_estado["r"]["pos"]) == "A1"
+        pause until eval robo_casa(robo_estado["r"]["pos"]) == "A1"
+        assert eval robo_estado["modo"]["vira"] == "vago"
         run FileSave("evo_robo", confirm=False)
         run Rollback()
-        pause until eval robo_estado["modo"]["vira"] == "vago"
-        assert eval robo_casa(robo_estado["r"]["pos"]) == "A3" and robo_estado["espera"] == "escolhe"
+        pause until eval robo_casa(robo_estado["r"]["pos"]) == "A3"
+        assert eval robo_estado["espera"] == "escolhe"
         run FileLoad("evo_robo", confirm=False)
-        pause until eval robo_estado and robo_estado["modo"]["vira"] == "consertado"
+        pause until eval robo_estado and robo_casa(robo_estado["r"]["pos"]) == "A1"
         assert screen "robo_tela"
-        assert eval robo_casa(robo_estado["r"]["pos"]) == "A1" and len(robo_estado["falas"]) == 3
+        assert eval len(robo_estado["falas"]) == 3
+        click id "robo_continua" until eval len(robo_estado["falas"]) == 1 timeout 10
+        assert eval robo_estado["modo"]["vira"] == "consertado"
         $ renpy.unlink_save("evo_robo")
+
+    # O tabuleiro cobre a barra de baixo: "Salvar" fica na coluna da tira, no mouse e no teclado, e não sai da etapa.
+    testcase salvar_pelo_botao:
+        parameter teclado = [False, True]
+        $ renpy._rw_robo_nome, renpy._rw_robo_pagina = persistent._file_page_name, persistent._file_page
+        $ persistent._file_page = "9"
+        $ renpy.unlink_save("9-4")
+        run Call("rw_robo_jogo", "sala")
+        advance until screen "robo_tela" timeout 30
+        click id "robo_volta"
+        pause until eval robo_estado["espera"] == "escolhe"
+        if eval teclado:
+            run Function(renpy.set_focus, "robo_tela", "robo_salva")
+            keysym "K_RETURN"
+        else:
+            click id "robo_salva"
+        pause until screen "save" timeout 10
+        click id "slot_4"
+        pause until eval renpy.can_load("9-4") timeout 10
+        keysym "K_ESCAPE"
+        pause until screen "robo_tela" timeout 10
+        # O jogo não saiu da etapa nem perdeu a jogada.
+        assert eval rw_robo.espera(espera="escolhe") and robo_estado["vez"] == 1
+        click id "robo_faz_quis"
+        pause until eval robo_estado["modo"]["anda1"] == "quis"
+        run FileLoad(4, confirm=False, page="9")
+        pause until eval robo_estado and robo_estado["modo"]["anda1"] == "vago" timeout 10
+        assert screen "robo_tela"
+        $ renpy.unlink_save("9-4")
+        $ persistent._file_page_name, persistent._file_page = renpy._rw_robo_nome, renpy._rw_robo_pagina
 
     # A cena do meio: salvar durante ela e carregar volta ao tabuleiro já com o Pingo deitado.
     testcase pausa_no_meio:
@@ -446,9 +500,9 @@ testsuite evo_robo:
 
     # Com movimento, o caminho aparece casa a casa e dá para pular; sem movimento, já aparece no fim.
     testcase movimento:
-        parameter (ligado, pula) = [(True, True), (True, False), (False, False)]
-        $ persistent.vida_movimento = ligado
-        $ _preferences.transitions = 2 if ligado else 0
+        parameter (vida, transicoes, pula) = [(True, 2, True), (True, 2, False), (False, 0, False), (True, 0, False), (False, 2, False)]
+        $ persistent.vida_movimento = vida
+        $ _preferences.transitions = transicoes
         run Call("rw_robo_jogo", "sala")
         advance until screen "robo_tela" timeout 30
         pause until eval renpy.get_widget("robo_tela", "robo_volta")
@@ -456,7 +510,7 @@ testsuite evo_robo:
         pause until eval robo_estado["espera"] == "escolhe"
         click id "robo_faz_quis"
         pause until eval robo_estado["modo"]["anda1"] == "quis"
-        if eval ligado:
+        if eval vida and transicoes:
             pause until eval renpy.get_screen("robo_tela").scope["q"] >= 2
             assert eval renpy.get_widget("robo_tela", "robo_pula") is not None and renpy.get_widget("robo_tela", "robo_faz_quis") is None
             if eval pula:
@@ -513,7 +567,8 @@ testsuite evo_robo:
         click id "robo_faz_literal"
         pause until eval renpy.get_screen("robo_tela").scope["tocada"] == "literal"
         click id "robo_faz_literal"
-        pause until eval robo_estado["modo"]["se"] == "consertado"
+        pause until eval len(robo_estado["falas"]) > 1
+        assert eval robo_estado["espera"] == "volta"
 
     testcase capturas:
         parameter celular = [False, True]

@@ -19,7 +19,7 @@ init python:
         d = ROBO_TIRAS[tira]
         e = {"tira": tira, "ordem": list(d["ordem"]), "modo": {}, "lista": list(d["lista"]), "ok": [],
              "p": 0, "i": None, "conferiu": False, "falas": list(d["abre"]), "espera": "volta", "vez": 0,
-             "r": None, "rastro": [], "marcas": [], "tampas": []}
+             "r": None, "rastro": [], "marcas": [], "tampas": [], "depois": []}
         for cid in e["ordem"]:
             _robo_poe(e, cid)
         _robo_xis(e)
@@ -52,7 +52,7 @@ init python:
         e["r"] = {"pos": d["inicio"], "dir": d["frente"], "quem": passada.get("quem", "ficha"),
                   "coisa": d["coisa"]["onde"] if d["coisa"] else None, "caiu": False,
                   "pingo": passada.get("pingo"), "orelha": False, "avo": False, "aviso": "", "som": None, "dt": 0.3,
-                  "ok": [aid for aid in e["ok"] if aid == "outra"]}
+                  "ok": [aid for aid in e["ok"] if aid == "outra"], "tampas": len(e["tampas"])}
         e["rastro"] = [e["r"]]
         e["marcas"] = []
 
@@ -122,6 +122,7 @@ init python:
     def _robo_executa(e, ordens, rapido=False):
         """Faz as ordens. Devolve False se bateu em alguma coisa no meio de um ANDA com número."""
         dt = 0.11 if rapido else 0.34
+        passo = None if rapido else robo_dados(e)["passo"]
         for ordem in ordens:
             verbo, valor = ordem[0], (ordem[1] if len(ordem) > 1 else None)
             r = e["r"]
@@ -141,7 +142,7 @@ init python:
                         return False
                     if casa in robo_dados(e)["pisar"]:
                         _robo_marca(e, "pisou")
-                    _robo_quadro(e, dt, pos=casa)
+                    _robo_quadro(e, dt, passo, pos=casa)
                     dados += 1
             elif verbo == "vira":
                 _robo_quadro(e, dt, dir=valor)
@@ -176,6 +177,34 @@ init python:
             if e["modo"].get(outro) == "vago":
                 e["modo"][outro] = "consertado"
 
+    def _robo_entra(e, cid, depois_de, aceite=None):
+        onde = e["ordem"].index(depois_de) + 1
+        e["ordem"].insert(onde, cid)
+        if e["i"] is not None and e["i"] >= onde:
+            e["i"] += 1
+        _robo_poe(e, cid)
+        if aceite:
+            e["lista"].append(aceite)
+
+    # ---------------- as falas ----------------
+
+    def _robo_diz(e, falas, espera, *depois):
+        """As falas e o que muda na tira por causa delas. A tira só muda com a última, que é quando mexem no papel."""
+        # Texto em par: antes e depois do fim do expediente do Bento.
+        e["falas"] = [(quem, t if isinstance(t, str) else t[store.game_hour >= 17]) for quem, t in falas]
+        e["espera"], e["depois"] = espera, list(depois)
+        if len(e["falas"]) == 1:
+            _robo_muda(e)
+
+    def _robo_muda(e):
+        for muda, valor in e["depois"]:
+            if muda == "entra":
+                _robo_entra(e, *valor)
+            else:
+                for cid in valor:
+                    _robo_conserta(e, cid)
+        e["depois"] = []
+
     # ---------------- a passada ----------------
 
     def _robo_feitos(e, acabou):
@@ -190,10 +219,6 @@ init python:
     def _robo_confere_lista(e, acabou=True):
         e["ok"] = e["r"]["ok"] = _robo_feitos(e, acabou)
 
-    def _robo_entra(e, cid, depois_de):
-        e["ordem"].insert(e["ordem"].index(depois_de) + 1, cid)
-        _robo_poe(e, cid)
-
     def _robo_roda(e, i=0, ate=0):
         """Roda a tira a partir do cartão i. Até o cartão `ate`, o robô refaz depressa o que já fez."""
         bento = e["r"]["quem"] != "ficha"
@@ -203,40 +228,36 @@ init python:
             c, modo = robo_cartao(e, i), e["modo"][cid]
             e["i"] = i
             if bento and modo in ("vago", "quis"):
-                e["falas"] = [(e["r"]["quem"], c["travar"]["pergunta"])] + list(passada["trava"])
-                for k, m in list(e["modo"].items()):
-                    if m in ("vago", "quis"):
-                        e["modo"][k] = "consertado"
-                e["espera"] = "volta"
+                _robo_diz(e, ((e["r"]["quem"], c["travar"]["pergunta"]),) + passada["trava"], "volta",
+                          ("conserta", [k for k, m in e["modo"].items() if m in ("vago", "quis")]))
                 return
             if c.get("confere") and not bento and not e["conferiu"]:
-                e["falas"], e["espera"] = [("", _("Este cartão fala do Pingo. Toque nele para conferir."))], "confere"
+                _robo_diz(e, (("", _("Este cartão fala do Pingo. Toque nele para conferir.")),), "confere")
                 return
             if modo == "vago":
-                e["falas"], e["espera"] = [("", _("O cartão só diz isso. O que o robô faz?"))], "escolhe"
+                _robo_diz(e, (("", _("O cartão só diz isso. O que o robô faz?")),), "escolhe")
                 return
             if not _robo_executa(e, _robo_ordens(e, cid), i < ate) and "bate" in passada:
                 _robo_confere_lista(e, False)
-                e["falas"], e["espera"] = list(passada["bate"]["falas"]), "volta"
-                if passada["bate"]["entra"][0] not in e["ordem"]:
-                    _robo_entra(e, *passada["bate"]["entra"])
+                entra = passada["bate"]["entra"]
+                _robo_diz(e, passada["bate"]["falas"], "volta", *([("entra", entra)] if entra[0] not in e["ordem"] else []))
                 return
         e["i"] = None
         if bento:
             _robo_marca(e, "outra")
-        _robo_confere_lista(e)
-        e["falas"] = list(passada["fecha"])
         if robo_dados(e).get("tampas"):
+            # A tampinha é posta quando o robô chega, no último quadro.
             e["tampas"].append(e["r"]["pos"])
+            _robo_quadro(e, 0.25, "tapa_lata", tampas=len(e["tampas"]))
+        _robo_confere_lista(e)
         if e["p"] + 1 == len(robo_dados(e)["passadas"]):
-            e["espera"] = "fim"
+            _robo_diz(e, passada["fecha"], "fim")
             return
         e["p"] += 1
-        e["conferiu"], e["espera"] = False, "pausa" if passada.get("pausa") else "volta"
+        e["conferiu"] = False
         proxima = robo_passada(e)
-        if "entra" in proxima:
-            _robo_entra(e, *proxima["entra"])
-            e["lista"].append(proxima["aceite"])
+        _robo_diz(e, passada["fecha"], "pausa" if passada.get("pausa") else "volta",
+                  *([("entra", proxima["entra"] + (proxima["aceite"],))] if "entra" in proxima else []))
 
     def robo_botoes(e):
         """[(leitura, nome)] do cartão vago, na ordem da tela."""
@@ -263,10 +284,12 @@ init python:
         if tipo == "fala":
             if len(e["falas"]) > 1:
                 e["falas"] = e["falas"][1:]
+                if len(e["falas"]) == 1:
+                    _robo_muda(e)
                 if e["espera"] == "volta":
                     # Entre uma passada e outra, o Pingo muda de lugar enquanto falam dele.
                     e["r"]["pingo"] = robo_passada(e).get("pingo")
-        elif tipo == "volta" and e["espera"] == "volta":
+        elif tipo == "volta" and e["espera"] == "volta" and len(e["falas"]) == 1:
             ate = e["i"] or 0
             _robo_xis(e)
             _robo_roda(e, 0, ate)
@@ -274,7 +297,7 @@ init python:
             e["conferiu"] = True
             _robo_quadro(e, 0.5, orelha=True)
             if e["r"]["pingo"] == "deitado" and e["modo"][e["ordem"][e["i"]]] == "vago":
-                e["falas"], e["espera"] = [("", _("Ele levanta uma orelha e continua deitado. O que o robô faz?"))], "escolhe"
+                _robo_diz(e, (("", _("Ele levanta uma orelha e continua deitado. O que o robô faz?")),), "escolhe")
             else:
                 _robo_roda(e, e["i"])
         elif tipo == "faz" and e["espera"] == "escolhe":
@@ -285,17 +308,17 @@ init python:
                 _robo_executa(e, leitura["ordens"])
                 _robo_roda(e, i + 1)
             else:
-                e["falas"], e["espera"] = list(leitura["falas"]), "volta"
+                falas = leitura["falas"]
                 if jogada[1] == "literal":
                     _robo_executa(e, leitura["ordens"])
                     for j in range(i + 1, i + 1 + leitura.get("segue", 0)):
                         _robo_executa(e, _robo_ordens(e, e["ordem"][j]))
                 else:
-                    e["falas"].insert(0, ("", __("Você não sai do lugar: “{pergunta}”").format(pergunta=__(leitura["pergunta"]))))
-                _robo_conserta(e, cid)
+                    falas = (("", __("Você não sai do lugar: “{pergunta}”").format(pergunta=__(leitura["pergunta"]))),) + falas
+                _robo_diz(e, falas, "volta", ("conserta", [cid]))
         elif tipo == "pausa" and e["espera"] == "pausa" and len(e["falas"]) == 1:
             # O estado já é o da volta: um save feito na cena do meio retoma do lugar certo.
-            e["espera"], e["falas"] = "volta", list(robo_passada(e)["abre"])
+            _robo_diz(e, robo_passada(e)["abre"], "volta")
             e["r"]["pingo"] = robo_passada(e).get("pingo")
             return "pausa"
         elif tipo == "fim" and e["espera"] == "fim" and len(e["falas"]) == 1:

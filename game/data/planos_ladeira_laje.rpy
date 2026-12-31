@@ -19,6 +19,12 @@ transform laje_fita:
     ease 1.4 xoffset 0.0 yoffset 0.0
     repeat
 
+# Bento e Pingo acabam de subir a curva e param; quem está na laje só chama depois.
+transform laje_sobe:
+    subpixel True
+    offset (46, -15)
+    linear 7.0 offset (0, 0)
+
 init python:
     def ladeira_laje(luz="", dupla=True, aponta=None, curva=False, animar=True):
         """aponta pode ser 'samuel' ou 'yasmin'. curva inclui Bento e Pingo lá embaixo."""
@@ -36,9 +42,10 @@ init python:
                 if efeito:
                     plano = efeito(plano)
             if curva and nome == "curva":
-                plano = Fixed(plano,
+                bento = Fixed(
                     Transform("images/planos/sombra.webp", xysize=(108, 17), pos=(1735, 838), anchor=(0.5, 0.5)),
                     Transform(pasta + "bento.webp", pos=(1735, 837), anchor=(0.5, 1.0)))
+                plano = Fixed(plano, laje_sobe(bento) if movimento else bento)
             camadas.append(ladeira_recuo(plano, z))
 
         if dupla:
