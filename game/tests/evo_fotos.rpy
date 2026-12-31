@@ -54,6 +54,15 @@ init python:
         tela = renpy.get_screen("say")
         return bool(tela) and renpy.filter_text_tags(evo_fotos_falou(), allow=()) in tela._tts_all(False)
 
+    def evo_fotos_voltar_ate(opcao):
+        """Aperta Voltar até o menu com essa opção."""
+        menu = renpy.get_screen("choice")
+        if menu and any(opcao in i.caption for i in menu.scope["items"]):
+            return True
+        renpy._fotos3_volta += 1
+        assert renpy._fotos3_volta < 40, "não voltou até " + opcao
+        renpy.run(Rollback())
+
     evo_fotos_ditas = {}
 
 label evo_fotos_palco:
@@ -69,7 +78,8 @@ label evo_fotos_palco:
 
 label evo_fotos_favor:
     $ item_celular = evo_fotos_celular
-    $ favor_iniciar("foto_joice")
+    if evo_fotos_aceito:
+        $ favor_iniciar("foto_joice")
     $ favor_escolher("foto_joice", "local", evo_fotos_local)
     $ favor_escolher("foto_joice", "duracao", 45)
     scene
@@ -82,6 +92,7 @@ label evo_fotos_favor:
 default evo_fotos_local = "orla"
 default evo_fotos_etapa = "preparar"
 default evo_fotos_celular = True
+default evo_fotos_aceito = True
 default evo_fotos_retorno = None
 
 testsuite evo_fotos:
@@ -643,8 +654,11 @@ testsuite evo_fotos:
         assert eval len(fotos_minhas.fotos) == FOTO_LIMITE and fotos_minhas.fotos[0]["img"] == renpy._fotos2_saiu
 
     testcase favor_guardar_voltar_e_recusar:
-        # Guardou, voltou até o convite e recusou: a cópia não pode ficar.
+        # Aceitou no menu, guardou, voltou até o convite e recusou: a cópia não pode ficar.
+        $ evo_fotos_aceito = False
         run Jump("evo_fotos_favor")
+        advance until screen "choice"
+        click "Aceitar este favor"
         advance until screen "choice"
         click "Pedir que conte"
         advance until screen "choice"
@@ -657,9 +671,13 @@ testsuite evo_fotos:
         click "Vou guardar uma só pra mim"
         pause until "Só entre a gente, hein?"
         assert eval len(fotos_minhas.fotos) == 1
-        run Function(renpy.rollback, checkpoints=8)
-        pause until eval not fotos_minhas.fotos
-        assert eval not favor_historia_valor("foto_joice", "copia")
+        $ renpy._fotos3_volta = 0
+        pause until eval evo_fotos_voltar_ate("Recusar este favor")
+        click "Recusar este favor"
+        advance until "Fim do favor."
+        assert eval evo_fotos_retorno is False and "foto_joice" not in favores_aceitos
+        assert eval not fotos_minhas.fotos and not favor_historia_valor("foto_joice", "copia")
+        assert eval not foto_restricao and not foto_bloqueio()
 
     testcase favor_na_areia_sem_camera:
         # Semana de areia sem chuva: do pedido ao fim do desenho, a câmera comum continua fechada.
