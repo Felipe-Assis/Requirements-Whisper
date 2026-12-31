@@ -192,7 +192,9 @@ label favor_versoes_joice_recados:
     $ cam25_foco(0.60, 0.32, z=1.10, t=2.2)
     joice "E lá no seu estágio, vocês fazem isso também?"
     if current_route() == "saude":
-        "{i}Você conta que cada mudança no sistema da clínica leva um recado desses, a mensagem de commit. Quando uma pergunta do cadastro muda, quem chega depois lê o motivo antes de mexer.{/i}"
+        "{i}Você conta que cada mudança no sistema da clínica leva um recado desses, a mensagem de commit. Quem chega depois lê o motivo antes de mexer. E lembra de duas mensagens do [NOME_DEVELOPER_PROJECT].{/i}"
+        developer_project "Se eu escrever ‘corrigi a busca’, amanhã nem eu lembro o que fiz."
+        developer_project "Vou escrever ‘Mostrar fichas inativas na busca pra poder restaurar um cadastro’."
     elif current_route() == "startup":
         "{i}Você conta que cada mudança no aplicativo leva um recado desses, a mensagem de commit. Se um total passa a aparecer de outro jeito, dá para achar quando mudou e qual era a intenção.{/i}"
     else:

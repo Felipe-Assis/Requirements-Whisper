@@ -1,0 +1,53 @@
+# Contato, assunto e resposta de quem joga. A marca só aparece quando chega a réplica.
+define PAPO_CURTIDAS_ROTEIRO = (
+    ("joice", "apresentacao", "continuar"),
+    ("joice", "recado_joice_candidaturas", "conto"),
+    ("joice", "recado_joice_co_s5", "trinta"),
+    ("joice", "recado_sa_s8_risoto", "pote"),
+    ("joice", "recado_jogos_joice", "bora"),
+    ("joice", "despedida", "continuar"),
+    ("npc_roommate", "recado_louca", "baixar"),
+    ("npc_roommate", "pessoal_1", "continuar"),
+    ("npc_roommate", "pessoal_2", "continuar"),
+    ("favor_guto", "apresentacao", "continuar"),
+    ("favor_guto", "pessoal_2", "continuar"),
+    ("favor_bento", "retomada", "continuar"),
+    ("favor_lia", "apresentacao", "continuar"),
+    ("favor_iara", "pessoal_2", "continuar"),
+    ("copa_tomas", "pessoal_1", "continuar"),
+    ("developer_requirements", "apresentacao", "continuar"),
+    ("developer_requirements", "despedida", "continuar"),
+    ("developer_ai", "apresentacao", "continuar"),
+    ("developer_ai", "recado_sa_frescobol", "baixar"),
+    ("developer_coding", "recado_sa_pombo", "depois"),
+    ("developer_test", "recado_sa_s7_cesar", "ferias"),
+    ("developer_quality", "despedida", "continuar"),
+    ("st_mobile", "apresentacao", "continuar"),
+    ("st_mobile", "recado_st_s6_davi", "cancelou"),
+    ("st_mobile", "recado_st_s6_davi", "encerrar"),
+    ("st_mobile", "despedida", "continuar"),
+    ("st_estudante", "recado_st_pombo", "baixar"),
+    ("st_estudante", "despedida", "continuar"),
+    ("st_mentora", "apresentacao", "continuar"),
+    ("st_qualidade", "recado_st_s8_lorena", "guardar"),
+    ("st_npc_rayane", "retomada", "continuar"),
+    ("st_npc_italo", "retomada", "continuar"),
+    ("co_dev", "apresentacao", "continuar"),
+    ("co_dev", "recado_co_frescobol", "baixar"),
+    ("co_dev", "despedida", "continuar"),
+    ("co_supervisora", "apresentacao", "continuar"),
+)
+
+define PAPO_COMENTARIOS_CURTIDA = {
+    ("st_mobile", "roteiro:apresentacao::assistant"): _("pô, vc curtiu e eu até esqueci de olhar se o build acabou kkk"),
+    ("npc_roommate", "roteiro:pessoal_1::assistant"): _("vc curtiu a planilha? primeira alegria que ela me dá esse mês kkk"),
+}
+
+define PAPO_POLEGAR = (
+    "developer_management", "developer_project", "developer_security",
+    "doutora_1", "doutora_2", "saude_npc_recepcao", "saude_npc_ivo", "saude_npc_celia",
+    "st_techlead", "st_ceo", "st_npc_joana", "co_mentora", "co_legado", "co_qualidade",
+    "co_supervisora", "co_solicitante", "favor_helena", "favor_lia", "favor_celina",
+    "favor_ademar", "favor_dora", "favor_nair", "favor_sergio", "favor_malu",
+    "copa_tomas", "copa_renato",
+)

@@ -4,7 +4,7 @@
 default st_ensaio_casa = None
 
 init python:
-    ST_CASA_RECIBOS = {"ME-01": _("Rafa pagou"), "GA-01": _("Você pagou")}
+    ST_CASA_RECIBOS = {"ME-01": _("[NOME_NPC_ROOMMATE] pagou"), "GA-01": _("Você pagou")}
 
     def st_casa_iniciar():
         store.st_ensaio_casa = dict(uso=None, passos=[("abriu",)], conta=None, centavos=0, erro=None,
@@ -138,7 +138,7 @@ label st_rafa_cozinha:
     scene bg cozinha_noite_mesa
     show npc_roommate retorno_positive at sa_lugar(right_zoom)
     with fade
-    "{i}Na cozinha, Rafa separa dois recibos amassados do lado do fogão.{/i}"
+    "{i}Na cozinha, [NOME_NPC_ROOMMATE] separa dois recibos amassados do lado do fogão.{/i}"
     npc_roommate "Fiz o mercado e você pagou o gás. Lança aí no seu aplicativo, pra gente dividir?"
     menu (tipo="vida"):
         "Boa. Vou abrir a cópia de teste.":

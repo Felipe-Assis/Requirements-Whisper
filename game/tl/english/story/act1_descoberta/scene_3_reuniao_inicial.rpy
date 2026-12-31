@@ -51,26 +51,26 @@ translate english scene_3_reuniao_inicial_f15a2d92:
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:25
 translate english scene_3_reuniao_inicial_ef183a0f:
 
-    # developer_requirements "{b}3. Design e arquitetura{/b}: aqui a gente decide como vai construir o sistema."
-    developer_requirements "{b}3. Design e arquitetura{/b}: aqui a gente decide como vai construir o sistema."
+    # developer_project "{b}3. Design e arquitetura.{/b} A gente decide como montar o sistema. Onde fica o prontuário, por exemplo, e como a tela vai buscar os dados."
+    developer_project "{b}3. Design and architecture.{/b} We decide how to put the system together. Where to store patient records, for example, and how the app will retrieve them."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:26
 translate english scene_3_reuniao_inicial_272648d5:
 
-    # developer_requirements "{b}4. Codificação{/b}: aí a equipe escreve o código que faz isso funcionar."
-    developer_requirements "{b}4. Codificação{/b}: aí a equipe escreve o código que faz isso funcionar."
+    # developer_coding "{b}4. Codificação.{/b} Aí eu escrevo o código. Clicou em “Abrir”, buscou a ficha, mostrou na tela."
+    developer_coding "{b}4. Coding.{/b} That’s where I write the code. You click “Open,” the app fetches the record, and there it is on your screen."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:27
 translate english scene_3_reuniao_inicial_4282e55c:
 
-    # developer_requirements "{b}5. Testes e validação{/b}: a gente confere se tudo funciona e se é seguro."
-    developer_requirements "{b}5. Testes e validação{/b}: a gente confere se tudo funciona e se é seguro."
+    # developer_test "{b}5. Testes e validação.{/b} Abriu a ficha certa? E se eu entrar com uma conta sem permissão, abre também?"
+    developer_test "{b}5. Testing and validation.{/b} Did the right record open? What if I sign in with an account that doesn’t have permission? Can I still open it?"
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:28
 translate english scene_3_reuniao_inicial_cba6863a:
 
-    # developer_requirements "{b}6. Implantação{/b}: a gente põe o sistema no ar e acompanha o uso."
-    developer_requirements "{b}6. Implantação{/b}: a gente põe o sistema no ar e acompanha o uso."
+    # developer_ai "{b}6. Implantação.{/b} Bora pôr no ar? Eu fico de olho pra ver se a ficha abre lá na clínica tão rápido quanto aqui."
+    developer_ai "{b}6. Deployment.{/b} Ready to go live? I’ll keep an eye on things to see if the record opens as fast at the clinic as it does here."
 
 # game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:30
 translate english scene_3_reuniao_inicial_e70031a8:

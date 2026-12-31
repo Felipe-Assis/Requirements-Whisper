@@ -315,8 +315,8 @@ init python:
 
     def _im_chave(acao, poi, alvo):
         # Limites por intermissão: conversar e ajudar, 1 por pessoa; observar,
-        # 1 por local; estudar, descansar e mentoria, 1 no total.
-        if acao in ("conversar", "ajudar", "favor"):
+        # 1 por local; estudar, descansar e mentoria, 1 no total. Conversa de passagem, 1 por encontro.
+        if acao in ("conversar", "ajudar", "favor", "convivencia"):
             return (acao, alvo)
         if acao in ("observar", "visita_publica"):
             return (acao, poi)
@@ -327,7 +327,7 @@ init python:
         if acao == "favor" and str(alvo).startswith(("copa_aterro:", "robo:")):
             favor_id, etapa = str(alvo).split(":")[:2]
             return etapa in _favor_ref(favor_id)["etapas"]
-        if acao in CENARIOS_ACOES or (getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar")):
+        if acao in CENARIOS_ACOES or acao == "convivencia" or (getattr(store, "im_bloco_atual", "principal") in ("terca", "quinta") and acao in ("aula", "grupo", "descansar")):
             reg = im_registro_bloco(semana, rota, criar=False)
         else:
             reg = im_registro_semana(semana, rota, criar=False)
@@ -751,6 +751,8 @@ init python:
             motivo = ladeira_motivo(alvo, _im_minutos_do_dia() + desl["minutos"])
         if feita:
             motivo = __("Já feito hoje")
+        elif acao == "convivencia" and convivencia_conversas_no_bloco(semana, rota) >= CONVIVENCIA_POR_TARDE:
+            motivo = __("Você já parou para conversar com duas pessoas hoje")
         elif minutos > store.im_minutos:
             if desl["minutos"]:
                 motivo = __("Falta tempo (precisa de {n} min: {a} + {d} de trajeto)").format(
@@ -772,11 +774,14 @@ init python:
         if acao in IM_AMIZADE and acao != "observar" and alvo and _im_amizade_teto(alvo, semana, rota):
             aviso = __("Teto de amizade atingido")
         recomendado = acao == "descansar" and cansaco
+        rotulo = im_rotulo(acao, alvo, poi, rota)
+        if acao == "visita_publica" and poi == "favor_ladeira_largo":
+            rotulo, aviso, motivo = ladeira_cartao(rotulo, motivo, feita, _im_minutos_do_dia() + desl["minutos"])
         return {
             "poi": poi, "acao": acao, "alvo": alvo,
             "min_acao": base["min"], "min_desloc": desl["minutos"], "minutos": minutos,
             "meio": desl["meio"], "energia": e,
-            "rotulo": im_rotulo(acao, alvo, poi, rota) + ((" · " + __("Recomendado")) if recomendado else ""),
+            "rotulo": rotulo + ((" · " + __("Recomendado")) if recomendado else ""),
             "detalhe": " · ".join(partes),
             "ok": motivo is None, "motivo": motivo, "feita": feita,
             "recomendado": recomendado, "aviso": aviso,

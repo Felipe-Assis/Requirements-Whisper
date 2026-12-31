@@ -89,6 +89,8 @@ testsuite epilogo_vivo:
     testcase mural_e_lembranca_so_com_ids_seguros:
         run Start()
         pause until screen "say"
+        # Cortiça vazia: as fotos de antes ficam, menores, ao lado da nova.
+        $ persistent.rw_mural_foto = None
         python hide:
             store.chosen_job = "startup"
             store.cg_vistas = []

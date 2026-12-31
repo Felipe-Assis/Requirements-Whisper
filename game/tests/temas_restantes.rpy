@@ -387,7 +387,7 @@ testsuite temas_restantes:
         assert eval not sa_fio_feito and "sa_ia_conferir" not in aprendizagem
 
     testcase catorze_resumos:
-        parameter (hoje, pedido) = [("Parar por enquanto", "O resumo é rascunho"), ("Continuar usando", "Mostrar em cima"), ("Instalar um modelo", "Exigir que 95%")]
+        parameter (hoje, pedido) = [("Contar para a encarregada", "Cada frase mostra"), ("Continuar, sem o nome", "Cada resumo avisa"), ("Trocar por um modelo", "Cada resumo acerta")]
         $ rw_antes = registros_contagem()
         run Call("rw_tr_sub", "scene_17b_resumos_ia")
         advance until "Senta aqui com a gente"
@@ -399,7 +399,7 @@ testsuite temas_restantes:
         run Rollback()
         pause until screen "say"
         advance until screen "choice"
-        if eval hoje == "Parar por enquanto":
+        if eval hoje == "Contar para a encarregada":
             click "Já. Só fui"
         else:
             click "Ainda não"
@@ -416,29 +416,29 @@ testsuite temas_restantes:
         advance until screen "choice"
         pause 0.3
         screenshot rw_insp.cap("saude_4_decisao")
-        if eval hoje == "Parar por enquanto":
-            click "Parar por enquanto"
-        elif eval hoje == "Continuar usando":
-            click "Continuar usando"
-        elif eval hoje == "Instalar um modelo":
-            click "Instalar um modelo"
-        if eval hoje != "Parar por enquanto":
+        if eval hoje == "Contar para a encarregada":
+            click "Contar para a encarregada"
+        elif eval hoje == "Continuar, sem o nome":
+            click "Continuar, sem o nome"
+        elif eval hoje == "Trocar por um modelo":
+            click "Trocar por um modelo"
+        if eval hoje != "Contar para a encarregada":
             advance until screen "choice"
-            click "Parar, contar à encarregada"
+            click "Ficam no chat"
         advance until "Agora a minha parte"
-        assert eval sa_ia_ok_hoje and aprendizagem["sa_ia_ok_hoje"] == (hoje == "Parar por enquanto")
+        assert eval sa_ia_ok_hoje and aprendizagem["sa_ia_ok_hoje"] == (hoje == "Contar para a encarregada")
         advance until screen "choice"
-        if eval pedido == "O resumo é rascunho":
-            click "O resumo é rascunho"
-        elif eval pedido == "Mostrar em cima":
-            click "Mostrar em cima"
-        elif eval pedido == "Exigir que 95%":
-            click "Exigir que"
-        if eval pedido != "O resumo é rascunho":
-            advance until screen "choice"
+        if eval pedido == "Cada frase mostra":
             click "Cada frase mostra"
+        elif eval pedido == "Cada resumo avisa":
+            click "Cada resumo avisa"
+        elif eval pedido == "Cada resumo acerta":
+            click "Cada resumo acerta"
+        if eval pedido != "Cada frase mostra":
+            advance until screen "choice"
+            click "A frase de que ele mora"
         advance until "São dois testes"
-        assert eval aprendizagem["sa_ia_ok_requisito"] == (pedido == "O resumo é rascunho")
+        assert eval aprendizagem["sa_ia_ok_requisito"] == (pedido == "Cada frase mostra")
         advance until "Na próxima vez que eu recomendar"
         pause 0.8
         screenshot rw_insp.cap("saude_5_fim")
@@ -545,7 +545,7 @@ testsuite temas_restantes:
                 if eval "rafa" in ajuda:
                     # Quem fez o convite fala do convite; quem viveu a segunda visita da sopa fala da planilha.
                     advance until eval ("Hoje não tem planilha" if conhece else "Sabe quando eu falei") in _last_say_what
-                advance until eval ("Rafa puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
+                advance until eval ("[NOME_NPC_ROOMMATE] puxa a terceira" if ajuda == ["rafa"] else "Hoje eu faço os caules") in _last_say_what
                 pause 0.6
                 assert eval bool(renpy.showing("npc_roommate")) == ("rafa" in ajuda) and bool(renpy.showing("favor_lia")) == ("lia" in ajuda)
                 screenshot rw_insp.cap("cartaz_cena_2_chegam_" + "_".join(ajuda))

@@ -59,3 +59,17 @@ Use o segundo estudo em Antônio como referência do uniforme. Polo verde-escura
 Na revisão das nove poses de Nina, Joice e Rayane e dos três quadros de corrida, edite apenas o calção branco. Use o corte solto de Antônio, com a barra pouco acima do joelho. Na torcida, alongue o jeans azul e o short coral até o meio da coxa. Preserve a arte original fora da área do ajuste e confira o alfa entre as pessoas.
 
 Para Joice na torcida, volte à base de passeio e mantenha a roupa. Para as sombras, use `medir` de [sombra_solas.py](../../tools/sombra_solas.py) na arte final. Nas poses com um pé no ar, repita o ponto da chuteira apoiada para os dois recortes.
+
+### Nina no gol
+
+Em 31/12/2026, o image_gen embutido editou o retrato de goleira da base `d8c0fb5d`, com Emily como referência de traço. Pedido: prenda o crespo preto num puff alto e volumoso, com faixa verde-escura da cor da gola, cachos curtos na testa e na nuca e orelhas sem brincos. Deixe as luvas livres e preserve a linha do cabelo, o rosto e a camisa amarela.
+
+Aproveite só o cabelo e a faixa da edição. Alinhe a mesma camada pela orelha e pela testa em `nina_parado.png`, `nina_jogando.png` e `nina_comemorando.png`, acompanhando a inclinação de cada cabeça. Preserve as feições e o corpo de cada original. Atualize a mesma região de `nina_goleira_portrait.png` pelo recorte da pose parada descrito abaixo. Nos demais figurinos, o cabelo continua solto.
+
+## Mapa e retratos
+
+(31/12/2026) Para `game/images/mapa/lugares/padaria.png`, desenhe com o image_gen embutido uma loja térrea larga em três quartos, com telha cerâmica, portas azuis, balcão com pães e luz da tarde de `padaria_tarde.webp`, calçada de ondas e um pão sem letras no letreiro. Recorte RGBA de 1840 × 800, com o pé em (340, 860) e largura 190 na base do mapa. Para `nina_cinema_portrait.png` e `nina_goleira_portrait.png`, recorte 544 × 544 a partir de (238, 0) em `nina_cinema_neutral.png` e `nina_parado.png`, respectivamente, arredondando a base sem redesenhar o rosto. Sem material externo.
+
+(31/12/2026, roupa de passeio da Nina) Edite com o image_gen embutido cada pose de `characters/favor_nina/alternativo_*.png` conforme o estudo 1 (`gente-arte/estudos/nina1.png`). Em `nina_passeio_neutral.png`, `nina_passeio_explicando.png` e `nina_passeio_reacao.png`, mantenha a camisa verde amarrada com 14 andorinhas marfim e uma coral no peito à direita de quem olha, parcialmente coberta pela mão quando Nina explica. Short-saia coral transpassado até o meio da coxa, dois botões, argola e pingente de andorinha. Preserve os rostos, os pés e as sandálias das bases. Em `gente_imagens.rpy`, reaproveite as solas e os recortes de olhos e boca das três poses. Para `nina_passeio_portrait.png`, recorte 544 × 544 a partir de (238, 0) na pose neutra, arredonde a base e desloque os recortes do rosto 238 px à esquerda. Sem material de terceiros. No jogo, ela sai de um lugar só: `NINA_DIA_A_DIA`, em `game/data/gente_cidade.rpy`. As poses `alternativo_*` não aparecem mais, mas os arquivos ficam, porque as solas e o rosto da roupa nova vêm delas.
+
+O cartão virado e o cartão torto do placar (`placar_virado.webp` e `placar_torto.webp`) saem de `placar_consertado.webp`: o cartão verde é redesenhado num tom mais claro, reto ou girado 13° pelo aro esquerdo, e os aros originais voltam por cima. O piscar e a boca de `nina_cinema_*` em `game/images/rostos/` usam os recortes de `favor_nina/alternativo_*`, ajustados à cor do rosto novo.

@@ -142,20 +142,26 @@ label finais_fim_de_tarde(vida):
                 joice "Eu fui desenhando enquanto você falava. Olha só a sua cara aqui... Parece até que você descansou! Fazia oito semanas que eu não te via assim."
             "Dizer que antes você quer só ficar ali":
                 joice "Pode, claro. A gente fica uns cinco minutos sem falar nada, eu aguento! Depois você me conta, se quiser."
-        joice "Semana que vem eu apresento um desenho, e já tô com medo. Depois a gente troca? Eu te conto o que me deu mais medo, e você me conta o seu."
+        joice "A folha do lado tá vazia. Escolhe o que vai nela, que eu desenho."
     else:
-        "{i}[NOME_JOICE] acena do banco da praça. Trouxe o caderno, um lápis e um pacote de biscoito já aberto.{/i}"
+        "{i}[NOME_JOICE] já está no banco da praça. Trouxe o caderno, um lápis e dois cafés.{/i}"
         if ft_cg:
             $ cg_mostrar(ft_cg)
         else:
             show joice passeio_positive at g1_pe(980, 0.62)
             with dissolve
         joice "Hoje o assunto é seu. Escolhe uma coisa, e eu desenho sem ter preparado nada."
-        menu (tipo="conversa"):
-            "Pedir o crachá que você devolveu":
-                joice "Ih, saiu um pão de forma com foto! Adorei. Vou assinar embaixo."
-            "Pedir o banco da praça":
-                joice "Esqueci uma perna! Não, deixa. Agora ele tem personalidade."
+    # Desenhar é dela; escolher o assunto, de quem joga.
+    menu (tipo="conversa"):
+        "Pedir o crachá que você devolveu":
+            joice "Ih, saiu um pão de forma com foto! Adorei. Vou assinar embaixo."
+        "Pedir o banco da praça":
+            joice "Esqueci uma perna! Não, deixa. Agora ele tem personalidade."
+        "Pedir companhia para o rosto de três olhos" if ft_cg:
+            joice "Já era hora, esse rosto vivia sozinho. O novo vai ter um olho só, aí a média fica certa."
+    if vida == "joice_namoro":
+        joice "Semana que vem eu apresento um desenho, e já tô com medo. Depois a gente troca? Eu te conto o que me deu mais medo, e você me conta o seu."
+    else:
         joice "Não é fácil achar alguém que fique aqui comigo enquanto eu desenho. Não some só porque o estágio acabou, hein?"
     $ cg_retirar()
     hide joice

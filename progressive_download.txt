@@ -13,5 +13,7 @@
 - image game/images/evolucao/portfolio/atelie/**
 + image game/**
 - music **.wav
+# As falas vão com o jogo: baixadas na hora, a primeira vez de cada uma sairia muda.
+- music game/audio/voz/**
 + music game/audio/**
 + voice game/voice/**

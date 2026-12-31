@@ -180,11 +180,10 @@ def conferir(arquivo, texto, fundos=(), sons=(), poses=()):
             noite = hora < FATOS["horario"]["dia"][0] or instante >= CEU["fim_anoitecer"]
             local, _, periodo = m[1].rpartition("_")
             luz = FATOS["horario"]["luz"]
-            # O roteiro pode usar tarde desde o meio-dia (time_period).
-            # Até as 16 h o mapa ainda usa a primeira arte diurna.
+            # A arte da tarde desses lugares mostra o sol baixo (sol_baixo).
+            sol_baixo = instante >= minutos(luz["tarde"])
             troca = local in luz["locais"] and (
-                (periodo in ("manha", "dia") and hora >= luz["tarde"])
-                or (periodo == "tarde" and hora < 12))
+                sol_baixo if periodo in ("manha", "dia") else periodo == "tarde" and not sol_baixo)
             if (ceu_incompativel(m[1], instante) or (periodo in ("manha", "tarde", "dia") and noite)
                     or troca):
                 yield i, "hora", f"{hora:02}h{minuto:02} com {m[1]}"

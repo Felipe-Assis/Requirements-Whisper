@@ -771,6 +771,38 @@ A Vó manda áudio. Yasmin e Samuel conversam pessoalmente, com Aline por perto.
 
 **Rio** — médio, “me alcança”, “tá”. **Celular** — vc, hj, vcs, 😅 em imprevisto.
 
+## Yasmin
+
+**No texto** — Tem dez anos, usa dois coques e mora com a avó na Rua da Ladeira. É ela quem escreve os cartões e decide o que vale. A avó acompanha o jogo da janela azul. Yasmin tem giz nos dedos. A menina da plaquinha do Pingo é outra.
+
+**Sugestão para a voz** — A vó bate duas vezes na janela e a Yasmin já responde “já vou”, mesmo quando ainda nem sabe o que a vó quer. No quinto ano, adora fazer a capa do trabalho em grupo. Mostra pra todo mundo que fez a sombra das letras sem régua. Fica uma fera se alguém pega a caneta e termina uma letra pra ela.
+
+No largo, pula amarelinha com uma pedrinha branca que guarda no bolso do short. Se pisa na risca, levanta o pé e chama o Samuca pra ver que tem um espacinho. Se ele ri, ela ri também e pede pra voltar só uma casa. Tem medo de mariposa grande. Quando entra uma na sala, quer que a vó tire sem matar.
+
+**Direção inferida** — Quer muito que o adulto brinque. Já vai explicando como é enquanto espera o sim. Ao Samuca, dá a parte que ele faz melhor e fica de olho pra ver se ele fez do jeito dela. Quando a coisa sai errada, primeiro sai um protesto. Às vezes ela vê o que esqueceu no meio da reclamação e termina a frase baixinho, já escrevendo.
+
+**Voz (B, com mais expressão)** — Soar com uns nove anos mesmo quando fala baixo. Aguda, leve, bem clara, um pouco de ar entre as palavras quando pega embalo. Corre nos “aí” e abre espaço na palavra que quer que a pessoa veja no papel. Ri pelo nariz com a boca fechada, tenta continuar e a risada escapa. Na reclamação estica o “ah” e sobe de novo no fim. Pra chamar da laje, toma ar de uma vez e joga o “Pin” lá embaixo. O “go” sai bem curtinho.
+
+**Evitar** — “Entendeu por que tem que escrever direitinho?” Voz de professora, voz de bebê ou toda frase na mesma empolgação.
+
+**Rio** — “ó”, “ué”, “hummm” quando pensa. **Celular** — Não entra nos contatos.
+
+## Samuel
+
+**No texto** — Dez anos, quase onze. Usa tranças. Mora no andar de cima da casa rosa, sobre a birosca da mãe. É o menino da pipa. Entra na segunda visita. Risca o chão e põe uma tampinha numerada onde cada robô parou. Os cartões ficam com a Yasmin. Ela chama ele de Samuca.
+
+**Sugestão para a voz** — A mãe separa as tampinhas numa caneca atrás do balcão. Ele escolhe as que deslizam melhor pra jogar futebol de tampinha no recreio do quinto ano. Faz o gol com dois estojos. Quando perde, junta os estojos pra mostrar que o gol dele era menor. Já tá arrumando o campo de novo antes de alguém responder.
+
+Tem orgulho de ter feito a pipa azul voar de primeira. Vai logo mostrando onde ela chegou. Baixa a voz quando tem que admitir que ela ficou presa. Tem medo do estouro da bola de encher. Em festa, tampa um ouvido com o ombro e tenta continuar comendo.
+
+**Direção inferida** — O que irrita é alguém gritar gol antes dele. Com a Yasmin, inventa um jeito de fazer a jogada valer só pra ver a cara dela. Se ela pega ele na mentira, ele dá risada no meio da defesa. Com adulto, quer ver se faz mesmo o que diz. Pede uma demonstração e chama a mãe pra assistir antes de saber se vai dar certo.
+
+**Voz (C, sem abafar o som)** — Ouvir um menino de nove ou dez anos desde a primeira vogal. Agudo, fino, com som bem na frente da boca e uma pontinha de nariz. Fala alto até de perto. Na narração ele segura a sílaba antes da jogada e solta o resto correndo, às vezes sem ar pra acabar. A risada vem aberta, em dois pulos. Quando reclama, repete a palavra que achou injusta, cada vez mais fina. De longe, põe as mãos em concha e chama cantado, em duas notas altas. Na conversa da pipa, perde o volume por vergonha e continua agudo.
+
+**Evitar** — Voz grave, rouca, arrastada ou de narrador adulto. O menino pode esquecer de narrar porque o lance foi bom demais.
+
+**Rio** — “ih”, “pô”. Repete o que chamou a atenção. **Celular** — Não entra nos contatos.
+
 ## Bento
 
 **No texto** — Cuida de animais. Explica o acolhimento de Jujuba e pede ajuda com a plaquinha de Pingo.

@@ -38,6 +38,47 @@ init python in rw_evo_sa:
             if f.widget is not None and f.screen is not None and f.screen.screen_name[0].startswith(("sa_", "saude_"))
             and not (f.widget._tts_all(False) or "").strip()]
 
+    # J05: (cena, fala de onde entrar, pergunta, certas a responder antes dela)
+    LEITURA = [
+        ("scene_6_entrevista_stakeholders", "Você abre o notebook com o roteiro", "saude_d6_abertura", 0),
+        ("scene_6_entrevista_stakeholders", "Você retoma o cadastro", "saude_d6_ambiguidade", 0),
+        ("scene_7_avaliacao_requisitos", "Item 1:", "saude_d7_desempenho", 1),
+        ("scene_12_especificacao_requisitos", "Tá claro pra você", "saude_d12_had", 0),
+        ("scene_12_especificacao_requisitos", "Esse parece completo", "saude_d12_substancias", 0),
+        ("scene_12_especificacao_requisitos", "já vem com as faixas", "saude_d12_fagerstrom", 0),
+        ("scene_12_especificacao_requisitos", "Agora um de desempenho", "saude_d12_desempenho", 0),
+        ("scene_17b_hoje", "A Dra. Nathalia continua", "sa_ia_ok_hoje", 0),
+        ("scene_17b_requisito", "Agora a minha parte", "sa_ia_ok_requisito", 0)]
+    ENCENA = {
+        "scene_6": ("escritorio_medica_mesa", "developer_requirements entrevista neutral at cafe_lugar", "doutora_1 mesa neutral at cafe_lugar", "doutora_2 mesa neutral at cafe_lugar"),
+        "scene_7": ("escritorio_tarde_quadro", "developer_requirements enthusiastic at left_zoom", "developer_quality positive at right_zoom"),
+        "scene_12": ("escritorio_tarde_bancada", "developer_requirements mesa neutral at sa_leitura_perto"),
+        "scene_17b": ("escritorio_tarde_bancada", "developer_ai mesa serious at left_zoom", "developer_coding neutral at right_zoom")}
+
+    def encena(cena):
+        """O plano e as pessoas que a cena já teria mostrado antes da fala."""
+        plano = ENCENA["_".join(cena.split("_")[:2])]
+        renpy.scene("cg")
+        renpy.scene()
+        renpy.show("bg " + plano[0])
+        for pessoa in plano[1:]:
+            imagem, lugar = pessoa.split(" at ")
+            lugar = getattr(store, lugar)
+            # Como na história: o show do jogo põe junto o foco da fala e a respiração.
+            renpy.config.show(tuple(imagem.split()), at_list=[lugar if plano[0] == "escritorio_medica_mesa" else store.sa_lugar(lugar)])
+
+    def amizades():
+        return {c: store.get_friendship_point(c) for c in store.route_contact_ids() + ["doutora_1", "doutora_2"]}
+
+    def questao():
+        tela = renpy.get_screen("choice")
+        return tela.scope.get("questao") if tela else None
+
+    def opcao(certa=True, n=0):
+        """O botão da resposta certa, ou o do n-ésimo engano."""
+        itens = renpy.get_screen("choice").scope["items"]
+        return "choice_opcao_%d" % [i for i, item in enumerate(itens) if bool(item.kwargs.get("ajuda")) == certa][n]
+
 testsuite evo_saude:
     before testcase:
         if not screen "main_menu":
@@ -457,7 +498,7 @@ testsuite evo_saude:
 
     # P11 ----------------------------------------------------------------
     testcase crise_lembra_o_combinado:
-        parameter caso = [("daily", "um número só", "Então é nessa virada"), ("documento", "Abri o documento de riscos", "Então a gente descobre agora"), ("ad_hoc", "um de cada vez", "E o que a gente ainda não sabe"), ("", "Segura o deploy", "Segura o deploy")]
+        parameter caso = [("daily", "um número só", "Então é nessa virada"), ("documento", "Abri o documento de riscos", "Então a gente descobre agora"), ("ad_hoc", "um de cada vez", "E o que ainda falta descobrir"), ("", "Segura o deploy", "Segura o deploy")]
         $ flag_risco = caso[0]
         run Jump(rw_teste_fala_interna("scene_20_deploy_final", "Segura o deploy"))
         advance until screen "choice"
@@ -641,6 +682,91 @@ testsuite evo_saude:
         click id "sa_bastao_colar"
         advance until "Fim do bilhete."
         assert eval rw_bastao_ler() == ("mil", "plantao")
+    # J05 (perguntas que pedem leitura) ----------------------------------
+    testcase leitura_tela:
+        parameter n = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        parameter modo = ["", "_maior", "_so_texto"]
+        $ rw_evo_sa.modo(maior=modo == "_maior", so_texto=modo == "_so_texto")
+        $ rw_j05 = rw_evo_sa.LEITURA[n]
+        run Jump("rw_teste_j05")
+        if eval rw_evo_sa.LEITURA[n][3]:
+            advance until screen "choice"
+            click id rw_evo_sa.opcao()
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        pause 0.8
+        assert eval rw_leitura.papel_livre() and not rw_leitura.certa_destoa()
+        screenshot rw_insp.cap("j05_%s_1%s" % (rw_evo_sa.LEITURA[n][2], modo), False)
+        click id rw_evo_sa.opcao(False)
+        pause until screen "say"
+        assert eval aprendizagem[rw_evo_sa.LEITURA[n][2]] is False
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        pause 0.8
+        assert eval rw_leitura.papel_livre() and not rw_leitura.certa_destoa()
+        screenshot rw_insp.cap("j05_%s_2%s" % (rw_evo_sa.LEITURA[n][2], modo), False)
+        click id "choice_resolver"
+        pause 0.4
+        assert eval renpy.get_widget("choice", "choice_orientacao_texto") and rw_leitura.papel_livre()
+        screenshot rw_insp.cap("j05_%s_3%s" % (rw_evo_sa.LEITURA[n][2], modo), False)
+        click id rw_evo_sa.opcao()
+        pause until screen "say"
+        assert eval leitura_enganos == [] and aprendizagem_submissao is None
+        assert eval aprendizagem[rw_evo_sa.LEITURA[n][2]] is False and not decisao_adequada(rw_evo_sa.LEITURA[n][2])
+        advance until not screen "leitura_papel"
+        pause 0.8
+        screenshot rw_insp.cap("j05_%s_4%s" % (rw_evo_sa.LEITURA[n][2], modo), False)
+
+    testcase leitura_acerto_direto:
+        parameter n = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        $ rw_j05 = rw_evo_sa.LEITURA[n]
+        run Jump("rw_teste_j05")
+        if eval rw_evo_sa.LEITURA[n][3]:
+            advance until screen "choice"
+            click id rw_evo_sa.opcao()
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        click id rw_evo_sa.opcao()
+        pause until screen "say"
+        advance until not screen "leitura_papel"
+        assert eval aprendizagem[rw_evo_sa.LEITURA[n][2]] is True and decisao_adequada(rw_evo_sa.LEITURA[n][2])
+        assert eval rw_evo_sa.questao() != rw_evo_sa.LEITURA[n][2]
+
+    # Os dois enganos do caso, a repetição, salvar, carregar, voltar, pular e só o teclado.
+    testcase leitura_volta_e_teclado:
+        parameter n = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+        $ rw_j05 = rw_evo_sa.LEITURA[n]
+        run Jump("rw_teste_j05")
+        if eval rw_evo_sa.LEITURA[n][3]:
+            advance until screen "choice"
+            click id rw_evo_sa.opcao()
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        click id rw_evo_sa.opcao(False, 1)
+        advance until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        $ renpy._rw_j05 = (rw_evo_sa.amizades(), dict(aprendizagem), dict(aprendizagem_adequacao))
+        run FileSave("evo_sa_leitura", confirm=False)
+        click id rw_evo_sa.opcao(False)
+        advance until eval len(leitura_enganos) == 1 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        click id rw_evo_sa.opcao(False, 1)
+        advance until eval len(leitura_enganos) == 2 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        click id rw_evo_sa.opcao(False)
+        advance until eval len(leitura_enganos) == 3 and rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        assert screen "leitura_papel"
+        click id rw_evo_sa.opcao(False)
+        pause until "continua ali do lado"
+        run Rollback()
+        pause until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        assert eval len(leitura_enganos) == 3
+        run FileLoad("evo_sa_leitura", confirm=False)
+        pause until eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        assert eval leitura_enganos == [] and renpy.get_screen("leitura_papel")
+        run Skip()
+        pause 1.0
+        assert eval rw_evo_sa.questao() == rw_evo_sa.LEITURA[n][2]
+        $ renpy.config.skipping = None
+        keysym "K_DOWN" until eval rw_evo_sa.foco("choice", rw_evo_sa.opcao())
+        keysym "K_RETURN"
+        pause until screen "say"
+        assert eval renpy._rw_j05 == (rw_evo_sa.amizades(), dict(aprendizagem), dict(aprendizagem_adequacao))
+        advance until not screen "leitura_papel"
+        run FileDelete("evo_sa_leitura", confirm=False)
 
     # O ByeByeFumo entra nos aparelhos na primeira tarde, e só a página de apresentação.
     testcase aplicativo_na_chegada:
@@ -648,6 +774,12 @@ testsuite evo_saude:
         run Jump(rw_teste_fala_interna("scene_2_escritorio", "A tarde começa rápido"))
         advance until eval "chegada_saude" in rw_apps_eventos
         assert eval rw_apps("celular", "saude", 1)["byebyefumo"] == "pagina" and rw_apps("notebook", "saude", 1)["byebyefumo"] == "projeto"
+
+default rw_j05 = None
+
+label rw_teste_j05:
+    $ rw_evo_sa.encena(rw_j05[0])
+    jump expression rw_teste_fala_interna(rw_j05[0], rw_j05[1])
 
 # A mesma montagem do motor do tempo livre: o fundo da recepção e o conteúdo.
 label rw_teste_balcao:

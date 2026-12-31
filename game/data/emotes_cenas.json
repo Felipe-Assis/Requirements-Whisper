@@ -2,7 +2,7 @@
  "about": "Momentos editoriais de emote: cena (arquivo:linha de referência), personagem que reage, motivo e emote. Casados no início da fala por arquivo + texto exato, como as deixas de voz; nunca pela pontuação.",
  "momentos": [
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:62",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:73",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "chuvinha",
@@ -12,7 +12,7 @@
    "ler": true
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:197",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:217",
    "speaker": "doutora_2",
    "character": "doutora_2",
    "emote": "pensamento",
@@ -58,7 +58,7 @@
    "id": 6
   },
   {
-   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:225",
+   "source": "game/story/act3_especificacao/scene_12_especificacao_requisitos.rpy:256",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "tensao",
@@ -105,7 +105,7 @@
    "id": 11
   },
   {
-   "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:217",
+   "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:218",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "pensamento",
@@ -337,7 +337,7 @@
    "id": 36
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:48",
+   "source": "game/story/intermissoes/convivencia.rpy:64",
    "speaker": "favor_nina",
    "character": "favor_nina",
    "emote": "pensamento",
@@ -348,7 +348,7 @@
    "ler": true
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:152",
+   "source": "game/story/intermissoes/convivencia.rpy:168",
    "speaker": "favor_guto",
    "character": "favor_guto",
    "emote": "lampada",
@@ -358,7 +358,7 @@
    "id": 38
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:211",
+   "source": "game/story/intermissoes/convivencia.rpy:227",
    "speaker": "favor_malu",
    "character": "favor_malu",
    "emote": "nota",
@@ -368,7 +368,7 @@
    "id": 39
   },
   {
-   "source": "game/story/intermissoes/convivencia.rpy:518",
+   "source": "game/story/intermissoes/convivencia.rpy:534",
    "speaker": "st_npc_joana",
    "character": "st_npc_joana",
    "emote": "pensamento",
@@ -405,7 +405,7 @@
    "id": 43
   },
   {
-   "source": "game/story/rota_startup/st_13_arquitetura.rpy:298",
+   "source": "game/story/rota_startup/st_13_arquitetura.rpy:299",
    "speaker": "st_techlead",
    "character": "st_techlead",
    "emote": "suspiro",
@@ -463,7 +463,7 @@
    "id": 49
   },
   {
-   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:84",
+   "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:95",
    "speaker": "doutora_1",
    "character": "doutora_1",
    "emote": "bufando",
@@ -593,7 +593,7 @@
    "id": 63
   },
   {
-   "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:77",
+   "source": "game/story/act1_descoberta/scene_3_reuniao_inicial.rpy:92",
    "speaker": "developer_quality",
    "character": "developer_quality",
    "emote": "tensao",
@@ -816,7 +816,7 @@
    "id": 87
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:250",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:252",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "confete",

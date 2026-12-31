@@ -18,7 +18,7 @@ default rede_concluida = False
 default persistent.rede_devagar = False
 
 init python:
-    # n nome, q o que é, f o que faz, l o que não faz.
+    # n nome, q o que é, f o que faz, l o que não faz. fc e lc: versão curta para a faixa, quando a primeira frase não basta.
     REDE_CAMADAS = {
         "senha": {"n": _("Senha"), "q": _("O login diz quem você é. A senha tenta provar."),
             "f": _("Barra quem tenta adivinhar, se ela for longa e houver limite de tentativas."),
@@ -37,10 +37,12 @@ init python:
             "l": _("Não protege uma sessão já aberta. E, sem reserva, quem perde o aparelho fica de fora.")},
         "rosto": {"n": _("Rosto"), "q": _("Desbloqueia a chave que está no aparelho. Precisa haver outra opção, como um PIN."),
             "f": _("Dificulta que outra pessoa use o seu aparelho."),
-            "l": _("Se vazar, não dá para trocar de rosto. Pela LGPD, é dado sensível.")},
+            "l": _("Guardado no aparelho, não manda a foto para o portal. Mas, se vazar, não dá para trocar de rosto. Pela LGPD, é dado sensível."),
+            "fc": _("Só desbloqueia a chave guardada no aparelho."), "lc": _("Não manda a foto para o portal.")},
         "troca": {"n": _("Trocar a senha"), "q": _("A senha que vazou deixa de valer."),
             "f": _("Barra quem tentar entrar de novo com a senha antiga."),
-            "l": _("Não tira quem já entrou. Em muitos sistemas, a sessão continua aberta.")},
+            "l": _("Não tira quem já entrou. Aqui, as sessões abertas continuam, e em muitos sistemas é assim."),
+            "lc": _("Não tira quem já entrou. Aqui, as sessões abertas continuam.")},
         "sessao": {"n": _("Encerrar sessões"), "q": _("Sessão é o tempo em que você fica conectado sem digitar tudo de novo."),
             "f": _("Tira quem já estava dentro."),
             "l": _("Não separa invasor de gente da casa. Todo mundo entra de novo.")},
@@ -87,7 +89,8 @@ init python:
         (_("Aluno, 1º período"), 1, False, None), (_("Secretaria 3"), 60, True, None), (_("Biblioteca"), 3, False, None),
         (_("Secretaria 4"), 60, True, None), (_("Aluna, 8º período"), 2, False, None))
     REDE_SALA = {1: _("A porta"), 2: _("Por dentro"), 3: _("O rastro")}
-    # Texto, condição e contagem opcional: a lista ao lado se marca sozinha.
+    REDE_FECHOU = {1: _("A porta segurou"), 2: _("Quem estava dentro saiu")}
+    # Texto, condição e contagem opcional: a lista se marca sozinha.
     REDE_CRITERIOS = {
         1: ((_("Veja quem passa só com a senha"), lambda s: s["viu"].get("senhaL"), None),
             (_("Suba os degraus: e-mail, SMS e app"), lambda s: "app" in s["vistos"], lambda s: min(3, len(s["vistos"]))),
@@ -128,7 +131,7 @@ init python:
         "isca2": ("h", _("A página falsa pediu esse código também, e usou na hora."))}
     REDE_FALA_SALA = {
         1: ("h", _("Os vermelhos são de fora: cubo, chip em dobro, crachá rachado, envelope aberto e janela com anzol. Copiam fichas e fogem pela saída, à direita. Crachá inteiro, com visto, é da casa: deixe passar.")),
-        2: ("h", _("Essas quatro entraram antes. Elas usam a conta de Rafa e de mais três alunos.")),
+        2: ("h", _("Essas quatro entraram antes. Elas usam a conta de [NOME_NPC_ROOMMATE] e de mais três alunos.")),
         3: ("r", _("Todo mundo igual. E o número subindo."))}
     # Volume de cada som, medido no protótipo. "luz" tem canal próprio: repete sem cortar os outros.
     REDE_SONS = {"luz": .23, "traca": .5, "lampiao": 1.0, "varre": .85, "fecha": 1.0}
@@ -305,12 +308,12 @@ init python:
     def rede_camadas_da_sala():
         """[(camada, x, y)] dos botões da arena."""
         if rede["sala"] == 1:
-            return [("email", 760, 785), ("sms", 980, 785), ("app", 1200, 785), ("chave", 1420, 785)]
+            return [("email", 860, 600), ("sms", 1060, 600), ("app", 1260, 600), ("chave", 1460, 600)]
         if rede["sala"] == 2:
-            return [("troca", 560, 800), ("papeis", 830, 800), ("sessao", 1100, 800)]
-        botoes = [("registro", 560, 800), ("alerta", 830, 800)]
+            return [("troca", 430, 600), ("papeis", 680, 600), ("sessao", 920, 600)]
+        botoes = [("registro", 430, 600), ("alerta", 680, 600)]
         if len(rede["bloq"]) > 2:
-            botoes.append(("backup", 1100, 800))
+            botoes.append(("backup", 920, 600))
         return botoes
 
     def rede_acende(k):
@@ -342,8 +345,12 @@ init python:
             w.acendeu(k)
         primeira = not s["viu"].get("c_" + k)
         s["viu"]["c_" + k] = True
-        # Seis camadas param o jogo com um cartão curto; as outras se explicam na fala.
-        if w and primeira and k in ("sms", "email", "app", "chave", "papeis", "sessao"):
+        # O que a porta anterior deixou passar sai da arena; na lista, fica como rodada passada.
+        s["foto"] = []
+        if s["res"]:
+            s["res"] = dict(s["res"], passada=True) if s["res"]["linhas"] else None
+        # Na primeira vez, o jogo para e a faixa explica a camada. A sala só confere o que falta depois da leitura.
+        if primeira:
             s["cartao"] = ["ficha", k]
         else:
             rede_confere()
@@ -361,10 +368,7 @@ init python:
             s["viu"]["rostoF"] = True
             rw_audio_ui("fb_confirmacao")
             rede_diz("h", _("O rosto fica no aparelho e só abre a chave. Para o portal, não vai foto nenhuma."))
-            if s["modo"] == "tempo":
-                s["cartao"] = ["ficha", "rosto"]
-            else:
-                rede_confere()
+            s["cartao"] = ["ficha", "rosto"]
         else:
             s["rosto_erro"] = True
             rw_audio_ui("minigame_revise")
@@ -381,7 +385,7 @@ init python:
         w = _rede_mundo_vivo()
         if n and w:
             x, y = next((c[1], c[2]) for c in rede_camadas_da_sala() if c[0] == n)
-            w.etiqueta_em(x, y - 10, __("{camada}: liberado").format(camada=__(REDE_CURTO[n])), "luz", 3.5)
+            w.etiqueta_em(x, y, __("{camada}: liberado").format(camada=__(REDE_CURTO[n])), "luz", 3.5)
             w.brilho(x, y, "luz", 10)
         rede_anota(__("liberado: {camada}").format(camada=__(REDE_CAMADAS[n]["n"])) if n else __("os cinco ficaram de fora"))
         rede_confere()
@@ -473,11 +477,18 @@ init python:
                 rw_audio_ui("fb_confirmacao")
                 rede_marco()
         if todos and not s["trans"]:
+            # A sala fecha depois da última fala: em tempo real, passado o tempo de ler, com a arena parada
+            # (RedeMundo.passo);
+            # no passo a passo, em Continuar.
             s["trans"] = True
+            w = _rede_mundo_vivo()
+            if w:
+                w.para()
             rede_marco()
-            # Na arena, a sala fecha depois de um instante (RedeMundo.passo).
-            if s["modo"] == "passo":
-                rede_fecha_sala()
+
+    def rede_tempo_de_ler():
+        """Segundos em que a última fala fica na tela antes de a sala fechar em tempo real."""
+        return max(1.4, min(5.0, len(__(rede["dito"][1])) * .045))
 
     def rede_fecha_sala():
         s = rede
@@ -499,9 +510,12 @@ init python:
             if c["e"] == "copiada":
                 c["e"] = "base"
         rede.update(trans=False, cartao=None, res=None, foto=[], hist=[])
-        rede_diz(*REDE_FALA_SALA[rede["sala"]])
+        quem, fala = REDE_FALA_SALA[rede["sala"]]
+        rede_diz(quem, renpy.substitute(__(fala), translate=False))
         RedeMundo.atual = None
         RedeMundo.pausa = False
+        # A tela do fim não ouve a arena: uma tecla solta lá continuaria apertada aqui.
+        RedeTeclas.solta()
         rede_marco()
 
     def rede_fecha_cartao():
@@ -606,8 +620,54 @@ init python:
             return _("Ligue o alerta, para a próxima vez.")
         return _("Chegue perto de uma conta marcada e fique ali para conferir.") if t else _("Confira uma conta marcada.")
 
+    def rede_objetivo(aberto=None):
+        """O próximo passo em uma linha, para a barra. A frase inteira de rede_agora() fica na lista."""
+        s, t = rede, rede["modo"] == "tempo"
+        if aberto:
+            return _("Feche a lista para voltar ao jogo.") if aberto == "lista" else _("Feche o menu para voltar ao jogo.")
+        faixa = rede_faixa()
+        if faixa and faixa[0] == "ficha":
+            return _("Camada nova. Leia e toque em Continuar.")
+        if s["fim"] or s["trans"] or all(ok for _t, ok, _c in rede_criterios()):
+            return rede_agora()
+        if s["sala"] == 1:
+            n = rede_proximo()
+            if s["viu"].get("senhaL") and n and s["seg"] != n:
+                return _("Vá até E-mail, embaixo, e fique em cima.") if t and not s["vistos"] else REDE_LIGUE[n]
+            if s["limpa"] and not s["celular"]:
+                return _("Chegue perto de quem perdeu o celular.") if t else _("Toque em quem perdeu o celular.")
+            if s["limpa"] and t:
+                w = RedeMundo.atual
+                return _("Leve o rosto a um dos dois lugares.") if w and w.carrega else _("Pegue o rosto de treino, lá em cima.")
+            return rede_agora()
+        if s["sala"] == 2:
+            if not (s["troca"] or s["papeis"] or s["sessao"]):
+                return _("Gente de fora usa quatro contas. Ligue uma camada.")
+            if s["papeis"] and not s["viu"].get("papeisF"):
+                return _("Veja quanto uma conta consegue levar.") if t else _("Passe um minuto e veja o que muda.")
+            if not s["sessao"]:
+                return _("Elas continuam conectadas. Tente outra camada.")
+            return _("Falta limitar o que cada conta abre.") if not s["papeis"] else rede_agora()
+        if not s["registro"]:
+            return _("Descubra por onde sai. Ligue o registro.")
+        if not s["alerta"]:
+            return _("Ligue o alerta. Ele ajuda a achar.") if len(s["bloq"]) < 3 else rede_agora()
+        if len(s["bloq"]) > 2:
+            return rede_agora()
+        return _("Fique perto de uma conta marcada.") if t else rede_agora()
+
+    def rede_faixa():
+        """O que a faixa de baixo explica com o jogo parado: ["ficha", camada], ["sala", número] ou None."""
+        return rede["cartao"]
+
+    def rede_frase(texto):
+        """A primeira frase. A explicação inteira fica na lista."""
+        inicio, ponto, _resto = __(texto).partition(". ")
+        return inicio + "." if ponto else inicio
+
     # ---------------- passo a passo ----------------
-    # res = o que aconteceu: título, linhas (cor, começo em destaque, resto) e uma nota no fim.
+    # res = o que aconteceu: título, linhas (cor, começo em destaque, resto), uma nota no fim e "com", a porta daquele
+    # grupo. passada: outra camada foi ligada depois; sai da arena e da faixa e fica só na lista.
 
     def rede_passo_grupo():
         """Deixa um grupo tentar a porta."""
@@ -634,10 +694,12 @@ init python:
         else:
             linhas.append(["gente", __("Da casa: entrou"), __("Uma aluna, com a própria conta.")])
         if passaram:
-            titulo = (__("Grupo {n}: {q} passaram") if passaram > 1 else __("Grupo {n}: 1 passou")).format(n=s["ondas"] + 1, q=passaram)
+            titulo = (__("Grupo {n}: {q} levaram {f} fichas") if passaram > 1 else __("Grupo {n}: 1 levou {f} fichas")).format(
+                n=s["ondas"] + 1, q=passaram, f=passaram * 20)
         else:
             titulo = __("Grupo {n}: ninguém passou").format(n=s["ondas"] + 1)
         nota = ""
+        com = __("com {camada}").format(camada=__(REDE_CAMADAS[s["seg"]]["n"])) if s["seg"] else __("só com a senha")
         if s["seg"] and s["seg"] not in s["vistos"]:
             nota = __(REDE_APRENDEU[s["seg"]])
             rede_degrau(s["seg"])
@@ -645,7 +707,7 @@ init python:
             if n:
                 nota += " " + __("Degrau liberado: {camada}.").format(camada=__(REDE_CAMADAS[n]["n"]))
         s["foto"] = foto
-        s["res"] = {"titulo": titulo, "linhas": linhas, "nota": nota}
+        s["res"] = {"titulo": titulo, "linhas": linhas, "nota": nota, "com": com}
         rede_onda(passaram)
 
     def rede_passo_minuto():
@@ -655,12 +717,13 @@ init python:
             return
         _rede_lembra()
         dentro = 0 if s["sessao"] and s["viu"].get("papeisF") else 1 if s["sessao"] else 4
-        linhas, nota = [], ""
+        linhas, nota, titulo = [], "", __("Depois de um minuto")
         if not dentro:
             nota = __("Ninguém de fora está conectado. O computador esquecido saiu sozinho: sessão parada também expira.")
         else:
             q = 1 if s["papeis"] else 20
             s["saiu"] += dentro * q
+            titulo = __("Em um minuto, saíram {q} fichas").format(q=dentro * q) if dentro * q > 1 else __("Em um minuto, saiu 1 ficha")
             for _i in range(dentro):
                 rede_muda_ficha(rede_copia_ficha(q), "vazou", q)
             if s["papeis"]:
@@ -668,10 +731,11 @@ init python:
                 texto = __("Cada uma viu só a própria ficha. Saíram 4.") if dentro > 1 else __("Viu só a própria ficha. Saiu 1.")
             else:
                 texto = (__("Abriram qualquer cadastro. Saíram {q} fichas.") if dentro > 1 else __("Abriu qualquer cadastro. Saíram {q} fichas.")).format(q=dentro * q)
+            s["foto"] = [["copia", True, q]] * dentro
             linhas.append(["traca", __("Quatro contas") if dentro > 1 else __("Computador esquecido"), texto])
             if s["troca"] and not s["sessao"]:
                 linhas.append(["traca", __("Continuam dentro"), __("A senha mudou, mas a sessão não caiu.")])
-        s["res"] = {"titulo": __("Depois de um minuto"), "linhas": linhas, "nota": nota}
+        s["res"] = {"titulo": titulo, "linhas": linhas, "nota": nota}
         rede_confere()
         rede_marco()
 
@@ -695,14 +759,19 @@ init python:
             rede_comeca(r[1])
         elif acao == "cartao" and rede["cartao"]:
             rede_fecha_cartao()
+        elif acao == "fechar" and rede["trans"] and not rede["cartao"] and not rede["fim"]:
+            rede_fecha_sala()
         elif acao == "refazer":
             rede_refaz_sala()
         elif acao == "trocar":
             rede_troca_modo()
         elif acao == "voltar":
             rede_volta_passo()
-        elif acao == "ligar" and rede_acende(r[1]) and rede["sala"] == 2:
-            rede["res"] = None
+        elif rede["cartao"] or rede["trans"]:
+            # A camada nova espera a leitura, e a sala cumprida espera fechar: nada da arena responde.
+            return
+        elif acao == "ligar":
+            rede_acende(r[1])
         elif acao == "grupo":
             rede_passo_grupo()
         elif acao == "minuto":
@@ -742,4 +811,4 @@ init 6 python:
             "text": _("Cada proteção segura uma coisa e deixa passar outra. Senha, segundo passo e chave cuidam da porta. Papéis, sessões, registro e alerta diminuem o estrago de quem entrou. O backup traz de volta o que foi apagado, mas não o que vazou.")})
         ROUTES[_rede_rota]["conquistas_extra"].append({"id": "rede_concluida", "var": "rede_concluida",
             "icone": "images/evolucao/rede/conquista.png", "title": _("Saída fechada"),
-            "desc": _("Ajudou Helena e Rafa a parar a saída de fichas do Portal do Aluno.")})
+            "desc": _("Ajudou Helena e [NOME_NPC_ROOMMATE] a parar a saída de fichas do Portal do Aluno.")})

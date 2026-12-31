@@ -17,7 +17,7 @@ init python:
             "corpo": _("Fronteiras para conferir na etapa de testes."),
             "linhas": [(_("Anterior"), _("Classificar a pontuação, sem explicitar a recusa de valores fora da faixa.")),
                 (_("Critério revisado"), _("Aceitar somente valores de 0 a 10; recusar 11.")),
-                (_("Casos de fronteira propostos"), _("2 / 3 · 4 / 5 · 7 / 8")),
+                (_("Casos de fronteira propostos"), _("2 / 3 · 4 / 5 · 5 / 6 · 7 / 8")),
                 (_("Primeira análise"), av_primeira_analise("saude_d12_fagerstrom"))],
             "limite": _("Exemplo de especificação do roteiro. A revisão não comprova execução dos casos nem constitui orientação clínica.")}
 

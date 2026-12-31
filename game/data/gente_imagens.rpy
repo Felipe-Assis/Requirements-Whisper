@@ -20,9 +20,25 @@ init 11 python hide:
     SOMBRA_PLANOS["gente_padaria_tarde"] = ((330, 118), (59, 43, 48), .43)
     SOMBRA_PLANOS["gente_padaria_noite"] = ((-210, 78), (53, 39, 43), .36)
 
-image gente_nina cinema_neutral = "images/evolucao/gente/nina_cinema_neutral.png"
-image gente_nina cinema_explicando = "images/evolucao/gente/nina_cinema_explicando.png"
-image gente_nina cinema_reacao = "images/evolucao/gente/nina_cinema_reacao.png"
+image favor_nina cinema_neutral = "images/evolucao/gente/nina_cinema_neutral.png"
+image favor_nina cinema_explicando = "images/evolucao/gente/nina_cinema_explicando.png"
+image favor_nina cinema_reacao = "images/evolucao/gente/nina_cinema_reacao.png"
+
+# O figurino mantém o rosto e os pés das poses originais. Só o retrato muda de origem.
+init 11 python hide:
+    for pose in ("neutral", "explicando", "reacao"):
+        base = "images/characters/favor_nina/alternativo_%s.png" % pose
+        passeio = "images/evolucao/gente/nina_passeio_%s.png" % pose
+        SOMBRA_SOLAS[passeio] = SOMBRA_SOLAS[base]
+        ROSTOS[passeio] = ROSTOS[base]
+    ROSTOS["images/evolucao/gente/nina_passeio_portrait.png"] = {
+        nome: dict(peca, pos=[peca["pos"][0] - 238, peca["pos"][1]])
+        for nome, peca in ROSTOS["images/evolucao/gente/nina_passeio_neutral.png"].items()
+    }
+
+image favor_nina passeio_neutral = "images/evolucao/gente/nina_passeio_neutral.png"
+image favor_nina passeio_explicando = "images/evolucao/gente/nina_passeio_explicando.png"
+image favor_nina passeio_reacao = "images/evolucao/gente/nina_passeio_reacao.png"
 
 init 11 python hide:
     SOMBRA_SOLAS.update({
@@ -39,6 +55,16 @@ image bg gente_campo_mar = bg_cobrir("images/evolucao/gente/campo_mar.webp")
 # Preserve as coordenadas do recorte na oficina e o zoom do roteiro em campo.
 image gente_placar_quebrado = Transform("images/evolucao/gente/placar_quebrado.webp", xysize=(1536, 1024))
 image gente_placar_consertado = Transform("images/evolucao/gente/placar_consertado.webp", xysize=(1536, 1024))
+# O cartão verde já virado. Sem o conserto de quem joga, o seguinte fica preso por um aro só.
+image gente_placar_virado = Transform("images/evolucao/gente/placar_virado.webp", xysize=(1536, 1024))
+image gente_placar_torto = Transform("images/evolucao/gente/placar_torto.webp", xysize=(1536, 1024))
+image gente_placar_cartao:
+    Transform("images/evolucao/gente/placar_consertado.webp", crop=(458, 94, 228, 305), xysize=(415, 556))
+    yanchor 0.0
+    pause 0.5
+    easein 0.4 yzoom 0.0
+image gente_placar_virado_vivo = Composite((1536, 1024), (0, 0), "gente_placar_virado", (834, 171), "gente_placar_cartao")
+image gente_placar_torto_vivo = Composite((1536, 1024), (0, 0), "gente_placar_torto", (834, 171), "gente_placar_cartao")
 image gente_corrida_1 = "images/evolucao/gente/corrida_1.webp"
 image gente_corrida_2 = "images/evolucao/gente/corrida_2.webp"
 image gente_corrida_3 = "images/evolucao/gente/corrida_3.webp"

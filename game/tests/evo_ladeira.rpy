@@ -64,6 +64,13 @@ init 999 python in rw_ld:
             renpy.end_interaction(("sai",))
         elif renpy.get_screen("robo_tela") or renpy.get_screen("robo_fim"):
             renpy.end_interaction(store.rw_robo.jogada())
+        elif renpy.get_screen("ladeira_chao"):
+            if estado.para == "chao":
+                estado.ativo = False
+                return
+            tela = renpy.get_screen("ladeira_chao")
+            opcoes = store.ladeira_jogada(tela.scope["tipo"], tela.scope["escolha"], tela.scope["passo"])[2]
+            renpy.end_interaction(next((k for k, _ in opcoes if k in estado.prefere), opcoes[0][0]))
         elif renpy.get_screen("cenario_endereco"):
             renpy.end_interaction(True)
         elif renpy.get_screen("choice"):
@@ -234,7 +241,7 @@ testsuite evo_ladeira:
         assert eval favor_historia_valor("robo", "laje") == ("subiu" if sobe else "ficou")
         assert eval rw_ld.ouviu("Hoje eu levo o giz lá pra cima") and rw_ld.ouviu("O VARAL SUMIU!!") and rw_ld.ouviu("Desta vez é para você")
         assert eval rw_ld.ouviu("Tu não, Bento!") == sobe and rw_ld.ouviu("dois gritos juntos") != sobe
-        assert eval rw_ld.ouviu({"saude": "pela ponte", "startup": "ninguém te vê aqui", "corporativo": "Então é ônibus"}[rota]) == sobe
+        assert eval rw_ld.ouviu({"saude": "pela ponte", "startup": "De lá ninguém te vê, ó!", "corporativo": "Que nem ônibus!"}[rota]) == sobe
         assert eval robo_estado is None and favores_ctx is None
         # Com criança em cena, o celular não fotografa; no fim, volta ao que era.
         assert eval rw_ld.estado.fotos == {"pedido"} and foto_restricao is None
@@ -284,7 +291,8 @@ testsuite evo_ladeira:
         $ rw_ld.ligar(("Subir com eles", "Só olhar"))
         pause until eval _fetapa("robo", "retorno") and rw_ld_fim timeout 60
         assert eval rw_ld.igual(rw_ld_antes, (im_minutos, energia_semana, game_hour, game_minute))
-        assert eval rw_ld.ouviu("Voltou! O giz ainda tá aí.") and not rw_ld.ouviu("Risca aí, Samuca")
+        assert eval ladeira_primeira_semana() == min(volta_em + 1, 8)
+        assert eval rw_ld.ouviu("Aí, tu voltou! Ainda dá pra ver o xis, ó.") and not rw_ld.ouviu("Samuca, tu vai riscando")
 
     # Na semana 8 não há outra: só começa quem tem tempo para as duas visitas, e quem para no largo termina depois das 19h.
     testcase ultima_semana_no_limite:
@@ -554,14 +562,14 @@ testsuite evo_ladeira:
         $ contato_favor_bento = bento
         $ jogos_recorde = {} if recorde is None else {"pombo": recorde}
         $ rw_ld_conta = resposta == "O Pingo fez"
-        $ rw_ld.ligar((resposta,))
+        $ rw_ld.ligar((resposta, "Hoje eu só vim"))
         run Jump("rw_ld_passeio")
         pause until eval rw_ld_fim timeout 60
-        assert eval rw_ld.ouviu("Hoje tu tá de folga") == (recorde is not None and bento) == ladeira_pombo_falado
+        assert eval rw_ld.ouviu("Hoje o robô não trabalha") == (recorde is not None and bento) == ladeira_pombo_falado
         assert eval rw_ld.ouviu("Tu perdeu pro Pingo?") == (rw_ld_conta and recorde in (0, 9))
-        assert eval rw_ld.ouviu("Ele quer revanche") == (bento and recorde == 10)
+        assert eval rw_ld.ouviu("Ele vai querer revanche") == (bento and recorde == 10)
         assert eval rw_ld.ouviu("O xis tá sempre") == (not rw_ld_conta)
-        assert eval rw_ld.estado.fotos == ({"pedido"} if ladeira_pombo_falado else set()) and foto_restricao is None
+        assert eval rw_ld.estado.fotos == {"pedido"} and foto_restricao is None
         assert eval not ladeira_pombo_pode()
 
     testcase noite_sem_criancas:
@@ -599,12 +607,12 @@ testsuite evo_ladeira:
         pause until eval renpy.showing("bg ladeira_laje") and not renpy.get_screen("say") timeout 10
         $ rw_ld.ligar(("Só olhar",))
         pause until eval rw_ld_fim timeout 60
-        assert eval rw_ld.ouviu("recolhe a roupa") and rw_ld.ouviu("Dei uma fugida")
+        assert eval rw_ld.ouviu("correndo pra pegar a roupa") and rw_ld.ouviu("Dei uma fugida")
         $ renpy.unlink_save("evo_ladeira")
 
     testcase capturas:
         parameter maior = [False, True]
-        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe ser robô"), ("escada", "favor_robo_largo", "uns dois aí"), ("janela", "favor_robo_largo", "É a minha vó"), ("laje", "rw_ld_laje", "pipa azul"), ("bento", "rw_ld_laje", "Dei uma fugida"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
+        parameter (nome, onde, trecho) = [("sala", "favor_robo_sala", "Tu sabe andar que nem robô"), ("escada", "favor_robo_largo", "uns dois passos"), ("janela", "favor_robo_largo", "Minha vó mandou começar"), ("laje", "rw_ld_laje", "azul, lá na antena"), ("bento", "rw_ld_laje", "Dei uma fugida"), ("chao", "rw_ld_laje", "Pingo cheira"), ("mural", "favor_robo_mural", "O VARAL SUMIU")]
         $ chosen_job = "startup"
         $ persistent.texto_maior = maior
         $ im_iniciar(5)

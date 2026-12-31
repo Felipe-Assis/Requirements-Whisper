@@ -149,6 +149,7 @@ label scene_17_tarde_estudos_tecnicos:
         developer_test "Quadro conferido. Semana que vem essa bateria roda inteira na pipeline."
     hide developer_test
 
+    call sa_equipe_avisos from _s17_avisos
     $ inventario.append("anotacoes_tecnicas")
     "Você salva suas anotações, fecha o notebook e sente que tem base para os desafios dos próximos dias."
     call im_intermissao(5) from _im_saude_s5

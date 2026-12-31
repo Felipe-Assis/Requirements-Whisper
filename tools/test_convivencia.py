@@ -22,6 +22,8 @@ class ConvivenciaTests(unittest.TestCase):
                    "favor_convivencia_ocupados": lambda semana: self.ocupados,
                    "chat_pessoa_conhecida": lambda cid: cid in self.store.chat_conhecidos or cid in self.store.contacts,
                    "current_route": lambda: "saude",
+                   # Todo lugar aberto e nenhum assunto pendente: a retomada é provada em game/tests/evo_gente.rpy.
+                   "im_poi": lambda poi: {"id": poi}, "im_dados": lambda semana: {}, "gente_assunto_pendente": lambda cid: False,
                    "FAVORES_PESSOAS": {"favor_nina": {"etapas": ("preparar", "continuidade")}},
                    "FAVORES_BLOCOS": ("principal", "legado")}
         load_init("game/data/convivencia.rpy", self.ns)

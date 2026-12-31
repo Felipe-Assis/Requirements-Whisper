@@ -30,16 +30,31 @@ label scene_3_reuniao_inicial:
     show developer_quality mesa positive at reuniao_perto
     with dissolve
     $ cam25_foco(0.33, 0.32, 1.16)
-    developer_requirements "Quer ver como a gente organiza o trabalho aqui?"
     developer_requirements "{b}1. Elicitação de requisitos{/b}: a gente ouve os usuários e os outros stakeholders, pra descobrir do que eles precisam." id scene_3_reuniao_inicial_9e625177
     developer_requirements "{b}2. Especificação e documentação{/b}: a gente põe isso no papel de um jeito que todo mundo entenda." id scene_3_reuniao_inicial_f15a2d92
-    developer_requirements "{b}3. Design e arquitetura{/b}: aqui a gente decide como vai construir o sistema." id scene_3_reuniao_inicial_ef183a0f
-    developer_requirements "{b}4. Codificação{/b}: aí a equipe escreve o código que faz isso funcionar." id scene_3_reuniao_inicial_272648d5
+    hide developer_quality
+    show developer_project mesa thinking at reuniao_meio
+    show developer_coding mesa serious at reuniao_perto
+    with dissolve
+    $ cam25_foco(0.5, 0.32, 1.16)
+    developer_project "{b}3. Design e arquitetura.{/b} A gente decide como montar o sistema. Onde fica o prontuário, por exemplo, e como a tela vai buscar os dados." id scene_3_reuniao_inicial_ef183a0f
     $ cam25_foco(0.78, 0.32, 1.16, t=2.5)
-    developer_requirements "{b}5. Testes e validação{/b}: a gente confere se tudo funciona e se é seguro." id scene_3_reuniao_inicial_4282e55c
-    developer_requirements "{b}6. Implantação{/b}: a gente põe o sistema no ar e acompanha o uso." id scene_3_reuniao_inicial_cba6863a
+    developer_coding "{b}4. Codificação.{/b} Aí eu escrevo o código. Clicou em “Abrir”, buscou a ficha, mostrou na tela." id scene_3_reuniao_inicial_272648d5
+    hide developer_project
+    hide developer_coding
+    show developer_test mesa confident at reuniao_perto
+    show developer_ai mesa positive at reuniao_meio
+    with dissolve
+    developer_test "{b}5. Testes e validação.{/b} Abriu a ficha certa? E se eu entrar com uma conta sem permissão, abre também?" id scene_3_reuniao_inicial_4282e55c
+    $ cam25_foco(0.5, 0.32, 1.16)
+    developer_ai "{b}6. Implantação.{/b} Bora pôr no ar? Eu fico de olho pra ver se a ficha abre lá na clínica tão rápido quanto aqui." id scene_3_reuniao_inicial_cba6863a
+    hide developer_test
+    hide developer_ai
+    show developer_quality mesa positive at reuniao_perto
+    with dissolve
     $ registrar("saude_reg_ciclo")
     $ cam25_sai()
+    developer_requirements "É assim que a gente organiza o trabalho aqui. Daí a gente volta a ouvir quem usa."
     $ advance_minutes(6)
     developer_quality "E pra testar, eu preciso saber o que esperar. Se o requisito ou a especificação ficar vago, como é que eu confiro?" id scene_3_reuniao_inicial_e70031a8
     $ advance_minutes(2)
@@ -54,7 +69,7 @@ label scene_3_reuniao_inicial:
                 developer_quality "Se isso tá escrito, eu tenho o que conferir. Se não tá, eu testo o quê?"
             "Nos testes, largando uma ficha pela metade":
                 developer_quality "Eu ia pegar, sim. Só que aí o sistema já tava pronto, e alguém ia ter que refazer."
-        developer_requirements "Dava pra pegar em mais de um momento. Quanto mais cedo, menos coisa pra refazer."
+        developer_quality "Dava pra pegar em mais de um momento. Quanto mais cedo, menos coisa pra refazer."
         $ advance_minutes(2)
 
     # --- Pergunta interativa do jogador ---

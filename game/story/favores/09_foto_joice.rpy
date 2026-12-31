@@ -13,11 +13,13 @@ label favor_historia_foto_joice(etapa="preparar"):
 label favor_historia_foto_joice_cena(etapa="preparar"):
     $ set_available("all")
     $ g1_tira_gente()
-    if etapa == "preparar" and favor_historia_valor("foto_joice", "local") == "cafe":
-        $ renpy.show(("bg", "cafe_esquina_chuva_noite" if time_period() == "noite" else "cafe_esquina_chuva"))
     # O passeio e as CGs J2 usam o vestido de passeio em qualquer semana da etapa preparar;
     # retorno e continuidade seguem a roupa da rotina.
     if etapa == "preparar" and favor_historia_valor("foto_joice", "local") == "cafe":
+        if im_semana_atual and rw_tempo(current_route(), im_semana_atual, cel_dia_atual(), lugar="cafe_esquina")["chove"]:
+            $ renpy.show(("bg", "cafe_esquina_chuva_noite" if time_period() == "noite" else "cafe_esquina_chuva"))
+        else:
+            $ renpy.show(("bg", cenario_cafe_luz("cafe_esquina_manha")))
         show expression "joice passeio_neutral" as joice at g1_pe(800, 0.72)
         with corte_de_plano
         $ cam25_foco(0.5, 0.3, z=1.08, t=2.6)
@@ -45,7 +47,10 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             hide joice
             return False
         if favor_historia_valor("foto_joice", "local") == "cafe":
-            joice "Que bom que você combinou o café quando a chuva apertou. Essa janela já é metade do cenário!"
+            if plano_nome() in ("cafe_esquina_chuva", "cafe_esquina_chuva_noite"):
+                joice "Que bom que você combinou o café quando a chuva apertou. Essa janela já é metade do cenário!"
+            else:
+                joice "Olha essa janela! A gente veio pra cá com medo da chuva, nem choveu, e eu já quero a foto aqui!"
             $ g1_escurece("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
             $ cg_mostrar("j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
             "{i}Vocês escolhem cadeira e reflexo no vidro, sem clientes identificáveis ao fundo.{/i}"
