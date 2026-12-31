@@ -126,6 +126,18 @@ Com a mesma placa e as mesmas versões, a mesma semente devolve o mesmo áudio. 
 3. Gere a matriz com um texto vivo da própria pessoa que tenha **ponto, pergunta e exclamação**. Toda fala vai copiar o jeito dessa gravação: matriz monótona dá elenco monótono. Atualize `matriz`, `sha256`, `texto_matriz` e `origem`.
 4. Rode `monta_fichas.py` e `confere.py`. As falas antigas dessa pessoa passam a ser refeitas.
 
+## Referência expressiva
+
+Desde 31/12/2026 a matriz é uma fala animada da própria pessoa, com a voz que o dono aprovou. A anterior era calma, e o elenco inteiro copiava essa calma.
+
+1. **Texto.** Duas frases que a pessoa diria mesmo, com uma emoção em cada uma. Leia em voz alta antes.
+2. **Emoção.** Use a do temperamento dela. `surprise`, `elation` e `!!` empurram o tom para cima: em gente calma, viram susto. Prefira `relief`, `pride`, `contentment` ou `amusement`.
+3. **Tom.** Aceite só até 3,5 semitons acima ou abaixo do centro do `tom_hz` da pessoa. A faixa do elenco é mais larga porque serve para as falas da cena, não para a matriz.
+4. **Partida.** Gere a partir da matriz antiga e guarde em `origem.expressiva` o commit dela, a semente e a tomada.
+5. **Ouvido.** As medidas não percebem voz robotizada. Na dúvida, o voto é do dono.
+
+Criança não usa `shouting`. Yasmin e Samuel são vozes criadas por texto, sem gravação de criança real.
+
 ## Limites
 
 As medidas comparam som, texto e ritmo. Elas não dizem se a fala emociona nem se o sotaque convence. O filtro de telefone e as falas curtas derrubam a semelhança medida, então compare ligação com ligação.
