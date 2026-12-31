@@ -597,11 +597,13 @@ screen hud_aviso_cartao(a, w=HUD_COLUNA_W):
         $ img = hud_imagem(a.get("img"), 60) or (Transform(a["icone"], xysize=(56, 56), fit="contain") if a.get("icone") else None)
     frame:
         background Solid("#0f1a22ee")
+        # A barra acompanha o cartão quando o texto maior passa de duas linhas.
+        foreground Transform(Solid(cor), xsize=6)
         xsize w
+        yminimum 84
         padding (0, 0)
         hbox:
-            add Solid(cor, xysize=(6, 84))
-            null width 12
+            null width 18
             if tipo == "energia":
                 # Ícone: os dez quadrados da faixa, cheios até o valor novo (forma, não só cor).
                 grid 5 2:
