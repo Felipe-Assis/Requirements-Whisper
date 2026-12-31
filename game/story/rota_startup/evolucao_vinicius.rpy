@@ -78,7 +78,14 @@ label evolucao_vinicius_caderno:
 label evolucao_vinicius_palco:
     $ cg_mostrar("st_vinicius_palco")
     st_ceo "Quem descobriu que dava pra eu ficar foi a minha mãe, com um lápis e três colunas. Ela tá ali, filmando na vertical."
-    call rw_detalhe_celular from _vinicius_detalhe_celular
+    # O celular da mãe, de perto. Fica aqui, e não num label chamado: entrar num label fecha a ilustração aberta.
+    window hide
+    $ renpy.show("cg_detalhe_celular", layer="cg")
+    with corte_de_plano
+    pause 2.6
+    $ renpy.hide("cg_detalhe_celular", layer="cg")
+    with corte_de_plano
+    window auto
     $ cg_retirar()
     return
 

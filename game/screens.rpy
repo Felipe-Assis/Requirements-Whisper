@@ -322,6 +322,23 @@ screen choice_selo(t, maior=False):
             text selo["icone"] style "choice_selo_text" color selo["cor"] size (30 if maior else 24) yalign 0.5
             text selo["rotulo"] style "choice_selo_text" color selo["cor"] size (24 if maior else 20) yalign 0.5
 
+screen choice_orientacao(items, maior, largura, estreita_maior=False):
+    # estreita_maior: Texto maior numa coluna estreita, com letra entre a comum e a maior.
+    $ corpo = 32 if maior else 28 if estreita_maior else 27
+    frame:
+        style "nb_documento"
+        xsize largura
+        padding (24, 18)
+        vbox:
+            style "vbox"
+            ypos 0
+            yanchor 0.0
+            spacing 12
+            text _("Orientação · compare antes de escolher") style "nb_documento_titulo" size (34 if maior else corpo + 1)
+            for ajuda in menu_ajudas(items):
+                text ajuda.kwargs.get("orientacao", _("Compare o efeito desta alternativa com o pedido.")) style "nb_documento_texto" id "choice_orientacao_texto" size corpo xmaximum (largura - 100 if largura > 1000 else largura - 48)
+            text _("O apoio fica registrado nesta questão. Escolha uma alternativa para confirmar; você pode seguir outro caminho.") style "nb_documento_meta" size (28 if maior else corpo - 3) xmaximum (largura - 100 if largura > 1000 else largura - 48)
+
 screen choice(items, tipo=None, questao=None, coluna=None):
     style_prefix "choice"
 
@@ -412,23 +429,23 @@ screen choice(items, tipo=None, questao=None, coluna=None):
                         text menu_legenda(i, recomendada):
                             id ("choice_texto_%d" % indice)
                             style "choice_button_text"
-                            size (tamanho_texto_maior(gui.choice_button_text_size, 42) if maior else gui.choice_button_text_size)
+                            size ((36 if coluna else tamanho_texto_maior(gui.choice_button_text_size, 42)) if maior else gui.choice_button_text_size)
                             xalign 0.5
                             text_align 0.5
-            if orientada and menu_ajudas(items):
-                frame:
-                    style "nb_documento"
-                    xsize 1300
-                    padding (24, 18)
-                    vbox:
-                        style "vbox"
-                        ypos 0
-                        yanchor 0.0
-                        spacing 12
-                        text _("Orientação · compare antes de escolher") style "nb_documento_titulo" size (34 if maior else 28)
-                        for ajuda in menu_ajudas(items):
-                            text ajuda.kwargs.get("orientacao", _("Compare o efeito desta alternativa com o pedido.")) style "nb_documento_texto" size (32 if maior else 27) xmaximum 1200
-                        text _("O apoio fica registrado nesta questão. Escolha uma alternativa para confirmar; você pode seguir outro caminho.") style "nb_documento_meta" size (28 if maior else 24) xmaximum 1200
+            if orientada and menu_ajudas(items) and not coluna:
+                use choice_orientacao(items, maior, 1300)
+
+    # Com a lista em coluna, a orientação fica à esquerda dela: por cima, cobriria o papel em discussão.
+    if orientada and menu_ajudas(items) and coluna:
+        fixed:
+            xpos max(16, coluna[0] - coluna[1] // 2 - 712)
+            ypos base
+            yanchor 1.0
+            xysize (min(700, coluna[0] - coluna[1] // 2 - 28), base - 24)
+            vbox:
+                style "vbox"
+                yalign 1.0
+                use choice_orientacao(items, False, min(700, coluna[0] - coluna[1] // 2 - 28), maior)
 
     if menu_ajudas(items):
         textbutton _("Ver uma orientação"):

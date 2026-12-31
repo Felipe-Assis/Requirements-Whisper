@@ -6,16 +6,61 @@ label rw_teste_autosave:
     call im_ponto_parada(1) from _rw_teste_autosave_semana
     return
 
+init python:
+    def rw_aviso_chegada(chegada):
+        telas = [n for n in ("say", "lugar_titulo", "ladeira_camera", "autosave_feedback") if renpy.get_screen(n)]
+        assert (chegada in telas) if chegada else ("say" in telas), (chegada, telas, store.LUGAR_TITULO_TEMPO)
+        return True
+
+label rw_teste_autosave_chegada:
+    $ chosen_job = "saude"
+    $ LUGAR_TITULO_TEMPO = 2.4
+    $ autosave_solicitar("Semana 1 concluída")
+    if renpy._rw_autosave_chegada == "lugar_titulo":
+        $ lugar_titulo_chegar("mercado")
+    elif renpy._rw_autosave_chegada == "ladeira_camera":
+        call screen ladeira_camera(2.4)
+    "Depois da chegada."
+    return
+
 testsuite autosave_marcos:
     before testcase:
         $ renpy._rw_autosave_test_prefs = (config.autosave_prefix_callback, config.has_autosave, persistent.autosave_marcos)
         $ config.autosave_prefix_callback = lambda: "rw-autosave-marcos-"
 
     after testcase:
+        $ LUGAR_TITULO_TEMPO = 0
         $ config.autosave_prefix_callback, config.has_autosave, persistent.autosave_marcos = renpy._rw_autosave_test_prefs
         $ renpy.unlink_save("rw-autosave-marcos-1")
         $ renpy.unlink_save("rw-autosave-marcos-2")
         $ renpy.unlink_save("rw-autosave-marcos-saida")
+
+    # A partida é salva na hora. O aviso espera a chegada e só então conta o tempo; sem chegada, entra logo.
+    testcase aviso_espera_a_chegada:
+        parameter chegada = ["lugar_titulo", "ladeira_camera", None]
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        $ persistent.autosave_marcos = True
+        $ renpy.unlink_save("rw-autosave-marcos-1")
+        $ renpy._rw_autosave_chegada = chegada
+        run Start("rw_teste_autosave_chegada")
+        pause until screen "autosave_feedback" timeout 5
+        pause 0.2
+        assert eval rw_aviso_chegada(chegada)
+        assert eval renpy.can_load("rw-autosave-marcos-1")
+        if eval chegada:
+            assert eval renpy.get_screen(chegada)
+            assert eval not renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
+            pause 1.9
+            assert eval renpy.get_screen(chegada)
+            assert screen "autosave_feedback"
+            assert eval not renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
+        pause until "Depois da chegada." timeout 5
+        assert eval renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
+        pause 1.0
+        assert eval renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
+        pause until not screen "autosave_feedback" timeout 3
 
     testcase preferencia_e_retomada:
         parameter ligado = [True, False]

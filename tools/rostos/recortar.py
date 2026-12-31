@@ -26,6 +26,8 @@ CELULA = 512
 LIMIAR = 34
 # Olhos já fechados no desenho: piscar em cima daria um salto, só a boca mexe.
 SEM_PISCAR = {
+    "images/characters/samuel/rindo.png",
+    "images/characters/yasmin/positive.png",
     "images/characters/joice/cafe_olhos.png",
     "images/characters/joice/campus_laugh.png",
     "images/characters/joice/mesa_laugh.png",

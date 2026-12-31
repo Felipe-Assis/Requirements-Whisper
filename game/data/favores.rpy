@@ -21,6 +21,7 @@ init -2 python:
         "conta_sopa": {"titulo": _("A conta que não fecha"), "icone": "gui/favores/conta_sopa.svg", "alt": _("Tigela de sopa com um sinal de igual"), "resumo": _("Descobrir com Guto por que a sopa de quinta sempre sai do bolso dele.")},
         "camisas": {"titulo": _("Dois camisas 10"), "icone": "gui/favores/camisas.svg", "alt": _("Duas camisas de time sobrepostas"), "resumo": _("Ajudar Danilo a fechar a lista de uniformes do time.")},
         "plaquinha": {"titulo": _("A plaquinha do Pingo"), "icone": "gui/favores/plaquinha.svg", "alt": _("Medalha redonda presa a uma coleira"), "resumo": _("Escolher com Bento o que a plaquinha do Pingo precisa dizer.")},
+        "robo": {"titulo": _("O robô sou eu"), "icone": "gui/favores/robo.svg", "alt": _("Seta de fita sobre um quadriculado"), "resumo": _("Fazer ao pé da letra o jogo que Yasmin escreveu para o chão da sala.")},
         # Fora do mapa (FAVORES_ORDEM): é combinado pelo celular. Ver logic/namoro.rpy.
         "convite_joice": {"titulo": _("Um convite"), "icone": "gui/favores/convite_joice.svg",
             "alt": _("Dois copos de café com um coração no vapor"), "resumo": _("Um encontro com Joice, marcado pelo celular, do jeito de vocês.")},

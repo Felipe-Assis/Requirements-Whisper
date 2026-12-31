@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -63,10 +64,10 @@ class CatalogPreservationTests(unittest.TestCase):
             "game/data/items.rpy": b"",
             "game/script.rpy": b"label start:\n    call scene_1_quarto from _scene_1_quarto\n    return\n",
             "game/story/act1_descoberta/scene_1_quarto.rpy": '''label scene_1_quarto:
-    $ add_to_inventory("notebook")
-    $ add_to_inventory("celular")
-    $ add_to_inventory("bloco_de_notas")
-    $ add_to_inventory("caneta")
+    if abertura_direto:
+        call abertura_atalho from _abertura_atalho
+    else:
+        call abertura_manha from _abertura_manha
     show screen inventory_button
     call curriculo_preencher from _scene_1_curriculo
     call portal_vagas_candidatura from _scene_1_portal_vagas
@@ -74,6 +75,20 @@ class CatalogPreservationTests(unittest.TestCase):
     $ add_to_inventory("mochila")
     $ add_to_inventory("garrafinha")
     jump scene_2_escritorio
+
+label abertura_atalho:
+    $ add_to_inventory("notebook")
+    $ add_to_inventory("celular")
+    $ add_to_inventory("bloco_de_notas")
+    $ add_to_inventory("caneta")
+    return
+
+label abertura_manha:
+    $ add_to_inventory("celular")
+    $ add_to_inventory("notebook")
+    $ add_to_inventory("bloco_de_notas")
+    $ add_to_inventory("caneta")
+    return
 ''',
             "game/scripts/mechanics/portal_vagas.rpy": '''label curriculo_preencher:
     call screen curriculo_inicial
@@ -90,6 +105,7 @@ label portal_vagas_candidatura:
     call screen portal_vagas
     $ renpy.dynamic("portal_vaga_escolhida")
     $ portal_vaga_escolhida = _return
+    $ portal_rascunho = ""
     if portal_vaga_escolhida in ("saude", "startup", "corporativo"):
         $ chosen_job = portal_vaga_escolhida
         $ inventario_feedback("confirmacao", "ui_confirm", 1)
@@ -103,8 +119,15 @@ screen portal_vagas():
             action Show("portal_confirmacao", rota=vaga["id"])
 
 screen portal_confirmacao(rota):
-    textbutton _("Confirmar candidatura"):
+    vpgrid:
+        for m in MOTIVOS_ESTAGIO:
+            textbutton __(m[1]):
+                id ("portal_motivo_" + m[0])
+                selected (motivo_estagio == m[0])
+                action SetVariable("motivo_estagio", m[0])
+    textbutton _("Enviar"):
         id "portal_confirmar"
+        sensitive bool(motivo_estagio)
         action [Hide("portal_confirmacao"), Return(rota)]
 ''',
             "game/logic/inventory.rpy": '''init python:
@@ -119,25 +142,62 @@ screen portal_confirmacao(rota):
             idle "item mochila_idle"
             hover mochila_hover_imagem()
             action [Function(hud_dica_mochila, False), ShowMenu("inventory_screen")]
-            focus_mask True
+            focus_mask "item mochila_idle"
             id "hud_mochila"
             at hud_mochila_escala
             xpos 22
             ypos (HUD_TOPO + 6)
+
+screen inventory_tile(item_id):
+    if getattr(store, "item_" + item_id):
+        button:
+            if item_id == "celular":
+                action [Hide("inventory_screen"), Call("celular_abrir")]
+            elif item_id == "notebook":
+                action [Hide("inventory_screen"), Show("notebook_registros")]
 ''',
-            "game/scripts/mechanics/contacts_screen.rpy": '''screen contact_tile(cid):
+            "game/scripts/mechanics/celular_home.rpy": '''label celular_abrir(cel_app=None):
+    while True:
+        if cel_app is None:
+            call screen celular_inicio
+        else:
+            $ _return = renpy.call_screen(cel_app_screen(cel_app), aparelho="celular")
+        if isinstance(_return, tuple) and _return[0] == "conversa":
+            call chat_no_aparelho(_return[1]) from celular_conversa
+
+label chat_no_aparelho(cid):
+    $ chat_abrir(cid)
+    call screen chat_with_backend(char_name=papo_nome(cid))
+    $ chat_fechar()
+    return
+''',
+            "game/scripts/mechanics/contacts_screen.rpy": '''screen contact_tile(cid, conversar=None):
     $ _contato = getattr(store, "contato_" + cid)
     if _contato:
         $ _disponivel = chat_contato_disponivel(cid)
         $ _reler = not _disponivel and bool(chat_historicos.get(cid))
         button:
             if _disponivel or _reler:
-                action [SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")]
+                action (conversar(cid) if conversar else [SetVariable("amigo_selecionado", cid), Hide("contacts_screen"), Call("chat_amigo")])
             else:
                 action None
+
+screen contatos_lista(altura, conversar=None):
+    use contact_tile(cid, conversar)
+
+screen contacts_screen():
+    use contatos_lista(858)
+
+init python:
+    def cel_conversar(cid):
+        return Return(("conversa", cid))
+
+screen app_contatos(aparelho="celular"):
+    use contatos_lista(782, cel_conversar)
 ''',
             "game/logic/chat_contexto.rpy": '''init python:
     def chat_fechar():
+        store.chat_despediu = False
         store.user_input = ""
         store.is_waiting = False
         store.pending_response = None
@@ -175,7 +235,8 @@ screen portal_confirmacao(rota):
         for relative, data in manifests.items():
             self.write_fixture(relative, json.dumps(data))
         self.original_background_sha = sha(original_source)
-        rules = {"entry.intro", "intro.inventory", "inventory.hover", "contacts.flags",
+        rules = {"entry.intro", "intro.inventory", "inventory.hover", "inventory.phone",
+                 "phone.home", "phone.chat", "contacts.flags", "contacts.paths",
                  "chat.after_load", "chat.transient_cleanup"}
         self.contract = {
             "schema_version": 1, "baseline_commit": "fixture-canonica-sem-aceite-do-produto",
@@ -285,6 +346,26 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         path.write_bytes(original + template + b'caminho = VN_EMOTE_ARTE.format(tipo)\nbruto = VN_EMOTE_ARTE\n')
         self.assertIn("source.reference_missing", {row["code"] for row in self.findings()})
 
+    def test_image_uses_first_argument_even_with_nested_transform(self):
+        path = "game/data/items.rpy"
+        self.write_fixture(path, 'image item novo = Transform(Image("items/novo.png", optimize_bounds=False), fit="contain")\n')
+        self.assertEqual(["game/images/items/novo.png"], [f["path"] for f in self.findings()])
+        self.write_fixture("game/images/items/novo.png", b"png")
+        self.assertEqual([], self.findings())
+
+    def test_changes_include_only_contract_paths_with_last_commit_or_local_edit(self):
+        source = "game/data/items.rpy"
+        asset = "game/images/bg/transicao_metro.png"
+        self.contract["reviewed_commit"] = "a" * 40
+        self.write_fixture(CHECKER.CONTRACT, json.dumps(self.contract))
+        with patch.object(CHECKER, "_git", side_effect=[
+            f"{asset}\0{source}\0outra.txt\0", f"{asset}\0", "bbbbbbbb Ajuste os itens\n",
+        ]) as git:
+            self.assertEqual([(source, "bbbbbbbb Ajuste os itens"), (asset, "sem commit")],
+                             CHECKER.catalog_changes(self.repo))
+            self.assertIn("a" * 40, git.call_args_list[0].args)
+            self.assertEqual(source, git.call_args.args[-1])
+
     def test_contacts_reject_bypass_of_helper_or_known_contact(self):
         relative = "game/scripts/mechanics/contacts_screen.rpy"
         original = (self.repo / relative).read_text(encoding="utf-8")
@@ -312,7 +393,9 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             ('if _disponivel or _reler:', 'if True:  # if _disponivel or _reler:'),
             ('if _disponivel or _reler:', 'if _disponivel or _reler:\n                pass\n            if True:'),
             ('if _disponivel or _reler:', 'if _disponivel:'),
-            ('action [SetVariable', 'sensitive _disponivel\n                action [SetVariable'),
+            ('action (conversar', 'sensitive _disponivel\n                action (conversar'),
+            ('conversar(cid)', 'conversar("outro")'),
+            ('if conversar else', 'if True else'),
             ('not _disponivel and bool(chat_historicos.get(cid))', 'not _disponivel'),
             ('not _disponivel and bool(chat_historicos.get(cid))',
              'not _disponivel and bool(chat_historicos.get(cid))\n        $ _reler = True'),
@@ -320,8 +403,8 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             ('Call("chat_amigo")', 'Jump("chat_amigo")  # Call("chat_amigo")'),
             ('Call("chat_amigo")', """Text('Call("chat_amigo")')"""),
             ('Call("chat_amigo")', 'If(False, Call("chat_amigo"), None)'),
-            ('Call("chat_amigo")]', 'Call("chat_amigo")]\n                action\tJump("chat_amigo")'),
-            ('action [SetVariable', 'if\tFalse:\n                    action [SetVariable'),
+            ('Call("chat_amigo")])', 'Call("chat_amigo")])\n                action\tJump("chat_amigo")'),
+            ('action (conversar', 'if\tFalse:\n                    action (conversar'),
             ('SetVariable("amigo_selecionado", cid), ', ''),
         ):
             with self.subTest(bypass=new):
@@ -332,7 +415,7 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         relative = "game/scripts/mechanics/contacts_screen.rpy"
         original = (self.repo / relative).read_text(encoding="utf-8")
         self.write_fixture(relative, original.replace(
-            'Call("chat_amigo")]', 'Call("chat_amigo")]  # retorno real'
+            'Call("chat_amigo")])', 'Call("chat_amigo")])  # retorno real'
         ).replace('        button:', '        $ _legenda = "# exemplo"\n        button:'))
         self.assertEqual([], self.findings())
 
@@ -409,6 +492,7 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         relative = "game/logic/chat_contexto.rpy"
         original = (self.repo / relative).read_text(encoding="utf-8")
         for old, new in (
+            ("store.chat_despediu = False", "pass"),
             ("store.is_waiting = False", "store.is_waiting = True # store.is_waiting = False"),
             ("store.pending_response = None", "# store.pending_response = None"),
             ('store.chat_request_token = ""', 'store.chat_request_token = ""\n        store.chat_historicos.clear()'),
@@ -417,6 +501,26 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             with self.subTest(mutation=new):
                 self.write_fixture(relative, original.replace(old, new))
                 self.assertIn("chat.transient_cleanup", {f["code"] for f in self.findings()})
+
+    def test_phone_preserves_scene_and_app_paths(self):
+        for screen, old, new, rule in (
+            ("inventory_screen", 'focus_mask "item mochila_idle"', "focus_mask True", "inventory.hover"),
+            ("inventory_screen", 'Call("celular_abrir")', 'Jump("celular_abrir")', "inventory.phone"),
+            ("inventory_screen", 'Show("notebook_registros")', 'NullAction()', "inventory.phone"),
+            ("contacts_screen", "use contatos_lista(858)", "pass", "contacts.paths"),
+            ("contacts_screen", "contact_tile(cid, conversar)", "contact_tile(cid)", "contacts.paths"),
+            ("contacts_screen", "782, cel_conversar", "782, None", "contacts.paths"),
+            ("contacts_screen", 'Return(("conversa", cid))', "NullAction()", "contacts.paths"),
+            ("celular_home", "call screen celular_inicio", "return", "phone.home"),
+            ("celular_home", "call chat_no_aparelho", "jump chat_no_aparelho", "phone.home"),
+            ("celular_home", "call screen chat_with_backend", "pass # call screen chat_with_backend", "phone.chat"),
+        ):
+            with self.subTest(old=old):
+                relative = f"game/scripts/mechanics/{screen}.rpy"
+                original = (self.repo / relative).read_text(encoding="utf-8")
+                self.change(relative, old, new)
+                self.assertIn(rule, {item["code"] for item in self.findings()})
+                self.write_fixture(relative, original)
 
     def test_removed_backpack_hover_fails(self):
         self.change("game/scripts/mechanics/inventory_screen.rpy", 'hover mochila_hover_imagem()', 'hover "item mochila_idle"')
@@ -439,6 +543,64 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
                 self.write_fixture(relative, original.replace(old, new))
                 self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
 
+    def test_intro_checks_each_path_and_common_order(self):
+        self.assertEqual([], self.findings())
+        relative = "game/story/act1_descoberta/scene_1_quarto.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        common, shortcut, morning = original.split("\nlabel ")
+        for path in (shortcut, morning):
+            others = [part for part in (common, shortcut, morning) if part is not path]
+            for item in ("notebook", "celular", "bloco_de_notas", "caneta"):
+                line = f'    $ add_to_inventory("{item}")\n'
+                for new in ("", "    if False:\n    " + line, "    return\n" + line):
+                    with self.subTest(path=path.split(":")[0], item=item, mutation=new):
+                        self.write_fixture(relative, "\nlabel ".join(others + [path.replace(line, new)]))
+                        self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+            with self.subTest(path=path.split(":")[0], mutation="sem o caminho"):
+                self.write_fixture(relative, "\nlabel ".join(others))
+                self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+        backpack, bottle = ('    $ add_to_inventory("%s")\n' % item for item in ("mochila", "garrafinha"))
+        invite = "    call convite_candidatura from _scene_1_convite\n"
+        button = "    show screen inventory_button\n"
+        for old, new in (
+            ("        call abertura_atalho from _abertura_atalho", "        call abertura_manha from _abertura_atalho"),
+            ("        call abertura_manha from _abertura_manha", "        pass"),
+            (backpack + bottle, bottle + backpack),
+            (invite + backpack, backpack + invite),
+            ("    if abertura_direto:", button + "    if abertura_direto:"),
+            (button, "    jump scene_2_escritorio\n" + button),
+        ):
+            with self.subTest(mutation=new):
+                self.assertIn(old, original)
+                self.write_fixture(relative, original.replace(old, new))
+                self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+
+    def test_send_requires_the_reason_answered(self):
+        self.assertEqual([], self.findings())
+        relative = "game/scripts/mechanics/portal_vagas.rpy"
+        original = (self.repo / relative).read_text(encoding="utf-8")
+        sensitive = "        sensitive bool(motivo_estagio)\n"
+        choice = 'action SetVariable("motivo_estagio", m[0])'
+        for old, new in (
+            (sensitive, ""),
+            (sensitive, "        sensitive True\n"),
+            (sensitive, "        sensitive False\n"),
+            (sensitive, "        sensitive not motivo_estagio\n"),
+            (sensitive, "        sensitive bool(motivo_estagio) or True\n"),
+            (sensitive, sensitive + "        sensitive True\n"),
+            (choice, "action NullAction()"),
+            (choice, 'action SetVariable("motivo_estagio", "")'),
+            (choice, choice + "\n                sensitive False"),
+            ("for m in MOTIVOS_ESTAGIO:", "for m in []:"),
+            ("    vpgrid:", "    if False:"),
+            ("    vpgrid:", '    on "show" action SetVariable("motivo_estagio", "casa")\n    vpgrid:'),
+            ("    vpgrid:", '    $ motivo_estagio = "casa"\n    vpgrid:'),
+        ):
+            with self.subTest(mutation=new):
+                self.assertIn(old, original)
+                self.write_fixture(relative, original.replace(old, new))
+                self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
+
     def test_intro_requires_backpack_activation_at_supported_level(self):
         self.assertEqual([], self.findings())
         relative = "game/story/act1_descoberta/scene_1_quarto.rpy"
@@ -447,7 +609,7 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
             "    show screen inventory_button",
             "    if False:\n        show screen inventory_button"))
         self.assertFalse(CHECKER._intro_portal_valid(
-            CHECKER._scope((self.repo / relative).read_text(encoding="utf-8"), "label scene_1_quarto:"),
+            (self.repo / relative).read_text(encoding="utf-8"),
             (self.repo / "game/scripts/mechanics/portal_vagas.rpy").read_text(encoding="utf-8")))
         self.assertIn("intro.inventory", {f["code"] for f in self.findings()})
 
@@ -472,7 +634,6 @@ define literal_braces = "images/{literal}.png"  # .format(tipo)
         for relative, widget_id in (
             ("game/scripts/mechanics/inventory_screen.rpy", "hud_mochila"),
             ("game/scripts/mechanics/portal_vagas.rpy", "portal_candidatar"),
-            ("game/scripts/mechanics/portal_vagas.rpy", "portal_confirmar"),
         ):
             original = (self.repo / relative).read_text(encoding="utf-8")
             line = next(line for line in original.splitlines() if line.strip() == f'id "{widget_id}"')

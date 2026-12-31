@@ -126,7 +126,9 @@ init 6 python:
             feitas = [registro["etapas"][e] for e in alternativas if e in registro["etapas"]]
             if not feitas:
                 return "ordem"
-            if (favor_id, etapa) not in FAVORES_SEM_ESPERA and not any(q["semana"] < semana for q in feitas):
+            # O robô pode fazer as duas visitas no mesmo dia, mas só na última semana.
+            ultima = favor_id == "robo" and semana == info["semana_max"]
+            if (favor_id, etapa) not in FAVORES_SEM_ESPERA and not ultima and not any(q["semana"] < semana for q in feitas):
                 return "espera"
         if (favor_id, etapa) == ("concurso_joice", "confirmar") and 6 not in store.joice_encontros:
             return "joice_semana_6"
@@ -192,6 +194,8 @@ init 6 python:
 
     def favor_sala_bg(poi_id, semana):
         seco = _copa_mesa_bg_seco(poi_id)
+        if poi_id == "favor_ladeira_largo":
+            return poi_id + ladeira_luz()
         return seco or _favor_noturno(_favor_sala_bg_dia(poi_id, semana))
 
     def _copa_mesa_bg_seco(poi_id):
@@ -238,6 +242,8 @@ init 6 python:
         elif sala.get("reservada") and not estando_aqui and not _favor_sala_reservada_aberta(poi["id"], semana):
             return None
         saida["bg"] = favor_sala_bg(poi["id"], semana)
+        if poi["id"] == "favor_ladeira_largo":
+            saida["sub"] = ladeira_sub(sala)
         return saida
 
     def favor_portas(poi_id, semana):
@@ -359,6 +365,9 @@ init 6 python:
              lambda: _("Caderno de receitas de Nair. Não sai da mesa; dá para copiar uma receita, com a lacuna anotada.")),
         ],
         "favor_republica_cozinha": [
+            ("salgado", "salgado_saco", "objetos", (230, 641), (159, 159), _("Saco de salgado em cima da mesa"),
+             lambda: ladeira_salgado_em_casa(),
+             lambda: _("Um saco de papel da birosca do largo, com meia dúzia de salgados. No bilhete de Rafa: ‘Falei que não era pra espalhar. Espalhei.’")),
             ("panela", "jantar_panela_funda", "objetos", (602, 505), (104, 86), _("Panela funda"),
              lambda: favor_aceito("jantar") and _fitem("jantar_panela_funda") != "emprestado",
              lambda: _("Panela funda do colega de República, lavada e no lugar dela.")),
@@ -768,7 +777,7 @@ init 6 python:
 
     # Tudo que uma história de favor pode deixar na tela. Cada label termina limpando estas tags,
     # inclusive em recusa, adiamento e saída antecipada, para nada vazar para a cena seguinte.
-    FAVORES_TAGS_CENA = ("copa_tomas", "copa_danilo", "copa_renato", "favor_dora", "favor_iara", "favor_lia", "favor_guto", "favor_nair", "favor_ademar", "favor_nina", "favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate", "celina")
+    FAVORES_TAGS_CENA = ("copa_tomas", "copa_danilo", "copa_renato", "favor_dora", "favor_iara", "favor_lia", "favor_guto", "favor_nair", "favor_ademar", "favor_nina", "favor_pessoa", "favor_banco", "favor_animal", "joice", "npc_roommate", "celina", "yasmin", "samuel")
 
     # Último sprite de Joice e fundo escolhidos pelos ajudantes abaixo, para os testes conferirem a
     # decisão (`show expression` não guarda atributos). Fica fora do save.

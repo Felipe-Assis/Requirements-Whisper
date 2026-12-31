@@ -114,6 +114,7 @@ testsuite evo_gestos:
         pause 0.3
         keysym "K_RETURN"
         pause until eval renpy.showing("cg_detalhe_celular", layer="cg")
+        assert eval cg_ativa == "st_vinicius_palco"
         pause 1.3
         screenshot rw_insp.cap("celular")
         advance until "Fim do trecho."
