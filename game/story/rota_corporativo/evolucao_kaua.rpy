@@ -60,21 +60,17 @@ label evolucao_kaua_salao:
 
 
 label evolucao_kaua_saida:
-    show co_dev neutral at planos_pessoa(900, 1025, 0.40)
-    with dissolve
-    $ corp_foco("co_dev", 1.10, t=2.0)
+    show co_dev neutral at planos_pessoa(770, 1620, 1.02)
     if co_kaua_agenda:
         co_dev "O salão tá de pé, e a terça também. Troquei o ‘não mexer’ por quatro linhas explicando a segunda-feira."
         co_dev "E eu contei pro [NOME_CO_LEGADO]. Ele nem riu, só perguntou pra quem a pessoa liga se der problema."
-        show co_legado neutral at planos_pessoa(1320, 1025, 0.40)
+        show co_legado neutral at planos_pessoa(1380, 1620, 1.02)
         with dissolve
-        $ corp_foco(0.60, 1.08, t=1.8)
         co_legado "Ele deixou o próprio telefone, igual eu fiz em 2010. O meu toca até hoje."
         hide co_legado
         with dissolve
     else:
         co_dev "Sabe o que eu descobri nessas semanas? Todo sistema novo que eu escrever vai ser o legado de alguém. Tomara que a pessoa tenha paciência."
-    $ cam25_sai(2.0)
     co_dev "O desenho da reescrita tá na gaveta. No verso eu anotei seis pessoas pra perguntar antes de mexer. Seu nome tá lá, se você voltar."
     hide co_dev
     with dissolve
