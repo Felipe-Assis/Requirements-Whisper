@@ -103,6 +103,10 @@ testsuite audio_saidas:
             advance until screen "choice"
             click "Deixar para outro dia."
             pause until "Fica anotado. A fila não foge."
+            advance until screen "co_bastao_bilhete"
+            click id "co_bastao_modelo"
+            click id "co_bastao_manaus"
+            click id "co_bastao_colar"
         $ rw_teste_avancou = False
         if eval rapido:
             $ config.all_character_callbacks.append(rw_teste_parar_na_fachada)

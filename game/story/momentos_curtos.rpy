@@ -256,6 +256,8 @@ screen momento_contatos():
 
 label momento_louca_de_hoje:
     $ momento_marcar("louca")
+    $ renpy.dynamic("rw_audio_moment")
+    $ rw_audio_direct("pia_louca")
     $ cam25_corta()
     scene bg cozinha_noite
     $ geladeira_prende("noite")
@@ -277,6 +279,7 @@ label momento_louca_de_hoje:
             npc_roommate "Duas semanas, pô! Eu levei mais que isso pra acertar o arroz, e você come até hoje."
         "Hoje eu não quero pensar nisso":
             npc_roommate "Fechou. Pega o pano, então. Secar não exige pensamento nenhum."
+    $ rw_audio_direct(None)
     "{i}Com a mão pingando, ele aponta a geladeira com o cotovelo.{/i}"
     npc_roommate "Escreve aí quem lava hoje. À caneta, bem grande, que é pra eu ler daqui."
     $ papel_louca = "branco"
