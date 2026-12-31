@@ -424,6 +424,16 @@ testsuite evo_notebook:
         $ rw_nb2.cap("quatro_favores_%s" % maior)
         pause 0.1
 
+    testcase semana_um_vai_ate_o_fim:
+        parameter rota = ["startup", "saude", "corporativo"]
+        $ chosen_job = rota
+        $ agenda_semana_atual, im_semana_atual, im_noites_inicio = 1, 0, {}
+        # O tempo livre da sexta acabou; a última cena da semana ainda não.
+        $ im_feitas = {rota: {1: {"concluida": True}}}
+        assert eval agenda_semana_visivel() == 1
+        $ agenda_preparar_semana(2)
+        assert eval agenda_semana_visivel() == 2
+
     testcase excecao_so_aparece_depois_de_encontrada:
         $ registrar("st_reg_criterio")
         $ registrar("st_reg_mvp")

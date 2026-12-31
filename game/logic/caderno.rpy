@@ -176,8 +176,7 @@ init python:
         """Semanas já encerradas, da mais nova para a mais antiga."""
         if not notebook_projeto_escolhido():
             return []
-        # agenda_semana_atual só muda no fim da última cena da semana. A semana do relógio já muda no
-        # tempo livre da sexta, com cenas ainda por vir.
+        # agenda_semana_atual só muda no fim da última cena da semana.
         ultima = retomada_contexto()["semana_concluida"] or store.agenda_semana_atual - 1
         return list(range(ultima, 0, -1))
 

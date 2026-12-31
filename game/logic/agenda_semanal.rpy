@@ -113,9 +113,10 @@ init python:
     def agenda_semana_visivel():
         conhecidas = list(store.im_feitas.get(current_route(), {}))
         semana = max([store.agenda_semana_atual, store.im_semana_atual] + conhecidas)
-        if current_route() not in store.im_noites_inicio and conhecidas and not store.im_semana_atual:
+        if current_route() not in store.im_noites_inicio and max(conhecidas, default=0) > 1 and not store.im_semana_atual:
             # Entre cenas de um save antigo, a última intermissão concluída
             # não prova em que dia da semana seguinte a partida parou.
+            # Na semana 1 o registro das noites ainda não existe em nenhuma partida.
             semana = max(semana, max(conhecidas) + 1)
         return max(1, min(8, semana))
 
