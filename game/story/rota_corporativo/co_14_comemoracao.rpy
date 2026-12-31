@@ -168,6 +168,7 @@ label co_14_comemoracao:
     "{i}Um sistema legado guarda as decisões de quem o manteve. Quando essas pessoas saem sem contar o porquê, a regra fica e o motivo some.{/i}"
     $ cam25_sai()
     "Talvez valha mandar uma mensagem para alguém antes de dormir."
+    call ligacao_jorge_s4 from _co14_ligacao_jorge
 
     call screen contacts_screen
 

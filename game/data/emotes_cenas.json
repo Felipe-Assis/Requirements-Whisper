@@ -153,7 +153,7 @@
    "id": 16
   },
   {
-   "source": "game/story/rota_startup/st_14_comemoracao.rpy:81",
+   "source": "game/story/rota_startup/st_14_comemoracao.rpy:91",
    "speaker": "st_qualidade",
    "character": "st_qualidade",
    "emote": "interrogacao",
@@ -227,7 +227,7 @@
    "id": 24
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:142",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:146",
    "speaker": "co_mentora",
    "character": "co_mentora",
    "emote": "pensamento",
@@ -237,7 +237,7 @@
    "ler": true
   },
   {
-   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:176",
+   "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:180",
    "speaker": "co_dev",
    "character": "co_dev",
    "emote": "reticencias",

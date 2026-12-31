@@ -9,6 +9,10 @@ label scene_16_reuniao_gerenciamento:
     $ set_time(9, 0)
     $ advance_minutes(8)
     "{i}O novo dia começa com o time reunido em torno do quadro branco. A luz da manhã invade a sala enquanto todos ajeitam seus blocos de anotações e cafés.{/i}"
+    if ligacoes.get("heitor_s4") == "perdida":
+        "{i}Perto da porta, um guarda-chuva preto pendurado. Na etiqueta há uma lista de nomes. Ao lado do seu está escrito: ‘não atendeu’.{/i}"
+    elif ligacoes.get("heitor_s4"):
+        "{i}Perto da porta, um guarda-chuva preto pendurado, com uma etiqueta: ‘Dono localizado na quinta ligação.’{/i}"
 
     scene bg escritorio_manha_quadro
     show developer_management serious at sa_lugar(left_zoom)

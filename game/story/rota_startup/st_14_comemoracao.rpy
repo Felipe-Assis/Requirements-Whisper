@@ -10,6 +10,7 @@ label st_14_comemoracao:
     $ cidade_mostrar("fachada", "casarao")
     with cidade_corte()
     "{i}Da calçada já dá para ouvir a música lá em cima. Quem passa olha para o terraço e sorri.{/i}"
+    call ligacao_lorena_s4 from _st14_ligacao_lorena
     scene bg startup_terraco_noite
     with fade
 
@@ -23,6 +24,15 @@ label st_14_comemoracao:
     "{i}Lá em cima, um varal de lâmpadas amarelas cruza o deck de madeira. Ao fundo, o Pão de Açúcar aparece escuro contra o céu de Botafogo.{/i}"
 
     $ renpy.hide("objeto_perto", layer="frente")
+    if ligacoes.get("lorena_s4"):
+        show st_qualidade neutral at st_lugar("perto")
+        with dissolve
+        if ligacoes["lorena_s4"] == "perdida":
+            st_qualidade "Oxe, liguei e ninguém atendeu. Agora é guaraná quente pra todo mundo."
+        else:
+            st_qualidade "Primeiro, obrigada. Segundo, você ouviu ou adivinhou?"
+        hide st_qualidade
+        with dissolve
     show st_ceo neutral at st_lugar("perto")
     with dissolve
     $ cam25_foco(0.33, 0.36, 1.10, t=1.6)

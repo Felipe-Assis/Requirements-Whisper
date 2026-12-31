@@ -235,7 +235,7 @@
     "text": "Faz sentido. A gente entrega o que mais importa e já mostra resultado.",
     "reaction": "concordancia_aham",
     "reason": "Valida a escolha do jogador de priorizar entregas de maior impacto, no ramo correspondente.",
-    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:97"
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:101"
   },
   {
     "character": "developer_test",
@@ -249,7 +249,7 @@
     "text": "Quando você diz que uma tarefa tá pronta, o que já foi conferido? Vamos ver se todo mundo usa o mesmo critério de pronto.",
     "reaction": "duvida",
     "reason": "Levanta hipótese concreta sobre critérios de pronto que podem não estar claros; tom de reflexão, não confirmação.",
-    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:50"
+    "source": "game/story/act4_arquitetura/scene_16_reuniao_gerenciamento.rpy:54"
   },
   {
     "character": "developer_security",
@@ -277,7 +277,7 @@
     "text": "Concordo. Segunda a gente põe isso na pauta. Hoje é dia de pizza.",
     "reaction": "concordancia",
     "reason": "Concorda com separar comemoração de cadastros e análise de retenção; o problema volta à pauta na segunda.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:84"
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:94"
   },
   {
     "character": "st_qualidade",
@@ -1156,7 +1156,7 @@
     "text": "Eu cuido do som! Alguém me salva dessa playlist de pitch do Vinícius?",
     "reaction": "risadinha",
     "reason": "Pede socorro contra a playlist de pitch.",
-    "source": "game/story/rota_startup/st_14_comemoracao.rpy:36",
+    "source": "game/story/rota_startup/st_14_comemoracao.rpy:46",
     "curation": "e7-20261114"
   },
   {
@@ -1332,7 +1332,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:176",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:180",
     "curation": "e7-20261114"
   },
   {
@@ -1340,7 +1340,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:233",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:237",
     "curation": "e7-20261114"
   },
   {

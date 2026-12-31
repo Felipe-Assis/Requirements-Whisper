@@ -219,6 +219,11 @@ label st_17_testes_seguranca:
         st_qualidade "Oxe, espera! Lembra do quadro da semana passada? O C4 era o total depois da sincronização offline, e nenhum teste cobria. O bug tava bem ali."
 
     $ cam25_sai()
+    if ligacoes.get("davi_s6") == "total":
+        call mensagem_recebida_entrada("st_mobile") from _st17_ligacao_davi
+        st_mobile "(mensagem) pô, eu vi isso no sábado. vc até perguntou. eu botei a culpa no túnel"
+        $ papo_guardar("st_mobile", "lig_davi_s7")
+        st_qualidade "Ele viu? Primeiro eu brigo com o túnel, segundo eu brigo com ele."
     menu (tipo="conversa"):
         "Como você ataca o bug do modo avião?"
 

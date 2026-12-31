@@ -168,6 +168,7 @@ label co_15_gestao:
             $ co_ensaio_papel = "descanso"
             co_qualidade "Pode ir, descansar também é gestão de risco. Boa prova! Eu te mando o resultado do ensaio."
 
+    call ligacao_jorge_segunda from _co15_ligacao_jorge
     hide co_mentora
     hide co_legado
     hide co_qualidade
