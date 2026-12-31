@@ -36,7 +36,7 @@ define PLANOS_STARTUP = {
     },
     "startup_terraco_noite": {
         "fundo": "images/bg/startup_terraco_noite.png", "piso": (510, 1080),
-        "lugares": {"perto": (640, 0.80), "meio": (1000, 0.54), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
+        "lugares": {"perto": (640, 0.80), "meio": (945, 0.37), "roda": (845, 0.37), "caixa": (1560, 0.62), "mureta": (1330, 0.34), "porta": (430, 0.38)},
         "pos": {"esquerda": (700, 0.55), "centro": (870, 0.50), "direita": (1500, 0.55)},
     },
     # Tempo livre: o terraço de dia, a sala de vidro e o auditório do Demo Day.
