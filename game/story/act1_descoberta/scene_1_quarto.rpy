@@ -60,7 +60,6 @@ label scene_1_quarto:
 
     call joice_apresentacao from _joice_antes_vagas
     "Três vagas de estágio entraram no portal hoje."
-    with dissolve
     $ advance_minutes(4)
 
     # Portal: comparar e abrir detalhes não escolhem nada; só a candidatura confirmada.
@@ -104,8 +103,6 @@ label scene_1_quarto:
     pause 0.8
     hide screen quarto_ambiente
     scene black with fade
-    "..."
-    pause 1.2
 
     jump scene_2_escritorio
 
