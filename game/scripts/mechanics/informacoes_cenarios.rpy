@@ -38,7 +38,7 @@ init python:
 
     def cenario_informacao_visivel():
         return not (store.main_menu or store._menu or store.cg_ativa or any(renpy.get_screen(s)
-            for s in ("choice", "input", "favor_folha", "favor_explorar", "inventory_screen", "notebook_registros")))
+            for s in ("choice", "input", "favor_folha", "favor_explorar", "inventory_screen", "notebook_registros", "lugar_titulo")))
 
     config.overlay_screens.append("informacoes_cenarios")
 

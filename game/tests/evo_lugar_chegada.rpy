@@ -5,6 +5,12 @@ label rw_lc_chegada:
     "Já na porta."
     return
 
+label rw_lc_porta:
+    $ cg_retirar(animar=False)
+    scene bg startup_coworking_manha
+    "Já na porta."
+    return
+
 label rw_lc_visita:
     if rw_lc_acao:
         call im_executar(rw_lc_semana, rw_lc_acao) from _rw_lc_executar
@@ -30,6 +36,14 @@ init 1 python:
 
     if renpy.game.args.command == "test":
         config.interact_callbacks.append(rw_lc_olho)
+
+    def rw_lc_cartoes():
+        """Os cartões na fila, na ordem, e se a coluna deles está na tela."""
+        return [a["nome"] for a in hud_fila.itens], renpy.get_widget("hud_avisos", "hud_avisos_coluna") is not None
+
+    def rw_lc_etiqueta():
+        """A etiqueta do lugar, na faixa do alto."""
+        return bool(hud_local_dados()) and hud_local_dados()["nome"] in rw_ft_textos_tela("top_right_clock")
 
 testsuite evo_lugar_chegada:
     enabled False
@@ -121,7 +135,6 @@ testsuite evo_lugar_chegada:
         # A casa da Joice e a Praça em dia de feira não têm chegada: o nome vem no lugar, antes das pessoas.
         parameter caso = [(3, "joice_casa", "casa_joice", ("acao", "joice_casa", "conversar", "joice")), (7, "favor_praca", "praca_campus", None), (7, "favor_praca", "praca_campus", ("acao", "favor_praca", "favor", "feira:preparar"))]
         $ rw_lc_semana, rw_lc_poi, rw_lc_destino, rw_lc_acao = caso
-        # Na ida pelo favor, com Texto maior: o botão do painel cresce perto do letreiro.
         $ persistent.texto_maior = caso[1] == "favor_praca" and caso[3] is not None
         $ chosen_job = "saude"
         $ rw_contatos_trocados()
@@ -145,7 +158,67 @@ testsuite evo_lugar_chegada:
         $ rw_lt_mostrou = False
         run Jump("rw_lc_visita")
         pause until "Já na porta."
-        assert eval im_local == rw_lc_poi and not rw_lt_mostrou
+        assert eval im_local == rw_lc_poi and not rw_lt_mostrou and rw_lc_etiqueta()
+
+    testcase letreiro_sozinho_na_tela:
+        # Contato, mensagem e salvar rápido durante o letreiro: nada cobre o nome, e cada um aparece depois, uma vez.
+        parameter lugar = ["instituto", "praca_campus"]
+        parameter maior = [False, True]
+        parameter pulado = [False, True]
+        $ persistent.texto_maior = maior
+        $ chosen_job = "saude"
+        $ rw_contatos_trocados()
+        if eval lugar == "instituto":
+            $ config.auto_choice_delay = 0.3
+            run Jump("scene_5_preparacao_entrevista")
+            advance until screen "lugar_titulo" timeout 60
+        else:
+            $ rw_lc_semana, rw_lc_poi, rw_lc_acao = 7, "favor_praca", None
+            $ im_iniciar(7)
+            $ set_time(15, 0)
+            $ im_minutos, im_local = 240, "mesa"
+            run Jump("rw_lc_visita")
+            pause until screen "lugar_titulo"
+        $ hud_avisos_limpar()
+        $ rw_lc_seq = hud_fila.seq
+        pause 0.3
+        $ hud_ouvinte_contato("developer_requirements")
+        $ renpy.notify("Mensagem de teste.")
+        click "Salvar rápido"
+        pause 0.7
+        assert screen "lugar_titulo"
+        assert eval rw_lc_cartoes() == (["Jogo salvo.", "Mensagem de teste.", "Emily"], False)
+        assert eval not rw_lc_etiqueta() and not "Ler painel" in rw_ft_textos_tela("informacoes_cenarios")
+        # A etiqueta some só do desenho: o save continua sabendo o lugar.
+        assert eval renpy.slot_json("quick-1")["rw_onde"]["lugar"] == ("Praça das Palmeiras" if lugar == "praca_campus" else "")
+        screenshot rw_insp.cap("sozinho_" + lugar + ("_pulado" if pulado else ""), maior)
+        if eval pulado:
+            click pos (960, 640)
+            pause until not screen "lugar_titulo" timeout 0.5
+        else:
+            pause until not screen "lugar_titulo"
+        pause 0.5
+        assert eval rw_lc_cartoes() == (["Jogo salvo.", "Mensagem de teste.", "Emily"], True)
+        assert eval lugar == "instituto" or (rw_lc_etiqueta() and "Ler painel" in rw_ft_textos_tela("informacoes_cenarios"))
+        screenshot rw_insp.cap("depois_" + lugar + ("_pulado" if pulado else ""), maior)
+        pause until eval not hud_fila.itens
+        pause 0.5
+        assert eval hud_fila.seq == rw_lc_seq + 3 and not hud_fila.itens
+        $ renpy.unlink_save("quick-1")
+
+    testcase salvar_rapido_no_idioma_do_jogo:
+        parameter ingles = [False, True]
+        run Language("english" if ingles else None)
+        run Jump("rw_lc_porta")
+        pause until "Já na porta."
+        $ hud_avisos_limpar()
+        # O nome do botão ainda não tem tradução.
+        click "Salvar rápido"
+        pause until screen "hud_avisos"
+        pause 0.4
+        assert eval ("Game saved." if ingles else "Jogo salvo.") in rw_ft_textos_tela("hud_avisos")
+        $ renpy.unlink_save("quick-1")
+        run Language(None)
 
     testcase trajeto_da_historia:
         # Quem chega por um trajeto da história também vê o nome, uma vez.
