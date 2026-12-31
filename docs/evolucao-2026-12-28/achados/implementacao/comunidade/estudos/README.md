@@ -1,0 +1,25 @@
+# Rua da Ladeira · estudos de J17
+
+Na [segunda visita de O robô sou eu](../final.md), Yasmin dá as ordens e quem joga atravessa o largo até a birosca. As duas escolhas são independentes. Abra cada imagem para ver em tamanho cheio.
+
+## O largo no fim da tarde
+
+| A · Escadaria central | B · Escada na fachada | C · Banco à sombra |
+| --- | --- | --- |
+| [![Janela verde, escadaria e banca de frutas](largo-a.png)](largo-a.png) | [![Janela azul, moradora regando as plantas e birosca de azulejo](largo-b.png)](largo-b.png) | [![Janela com vaso suspenso, vizinhos conversando e balcão amarelo](largo-c.png)](largo-c.png) |
+
+Compare com a [entrada do Pontes](../../../../../../game/images/favores/bg/pontes_exterior.png) e a [subida da rua](../../../../../../game/images/planos_g2/pontes_rua_fundo.webp). Em B, os três varais ficam abaixo das lajes. Em A e C, o mais alto fica perto da borda superior. Se um desses dois entrar no jogo, confira o recorte em 16∶9 para manter as três pistas à vista.
+
+## Yasmin aos dez anos
+
+| A · Camiseta de planeta | B · Jardineira com melancia | C · Óculos e tranças |
+| --- | --- | --- |
+| [![De mãos nos bolsos e uma sobrancelha levantada](yasmin-a.png)](yasmin-a.png) | [![Rindo, com as mãos atrás das costas](yasmin-b.png)](yasmin-b.png) | [![Concentrada, olhando para o chão](yasmin-c.png)](yasmin-c.png) |
+
+## Origem e receita
+
+Estudos originais gerados em 30/12/2026 com a ferramenta integrada `image_gen` do Codex, usando apenas as referências do projeto. O [estilo C](../../../../../arte/README.md) segue Emily. A proporção de Yasmin foi adaptada à idade. Os seis estudos aguardam escolha antes de entrar no jogo.
+
+Na raiz de uma cópia completa, use [prompts.json](prompts.json) com `tools/arte/gerar_codex.py`. As referências estão em ordem, com caminhos relativos à raiz. O passo `largo-b` usa a saída intermediária `largo-b-base` para retirar o quarto varal. Para os três estudos de Yasmin, use fundo transparente.
+
+Passe [saidas.json](saidas.json) e a pasta da geração a `tools/arte/posproc.py`, com destino em pasta de revisão vazia. Os largos são PNG RGB de 1536 × 1024. Os sprites são PNG RGBA de 1024 × 1536, com a figura de 1490 px e os pés a 22 px da base.
