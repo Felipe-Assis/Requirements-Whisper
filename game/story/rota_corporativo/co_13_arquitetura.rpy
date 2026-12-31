@@ -49,7 +49,7 @@ label co_13_arquitetura:
             co_qualidade "O SGC não tem teste automatizado. Cada tela nova ia mexer em código que ninguém entende inteiro."
             co_qualidade "E cada ajuste ia virar uma RFC no coração do sistema. A gente ia passar as oito semanas na fila do CAB."
             show co_qualidade ilha_neutral at corp_tela
-        "Construir o Compasso ao lado do SGC, atrás de uma camada que traduz os dados, e assumir uma função por vez." (ajuda=True, orientacao=_("A camada de tradução separa o módulo novo das particularidades do SGC. Migrar uma função por vez permite comparar os resultados e reduz o alcance de uma falha no legado.")):
+        "Construir ao lado do SGC, com uma camada que traduz, uma função por vez." (ajuda=True, orientacao=_("A camada de tradução separa o módulo novo das particularidades do SGC. Migrar uma função por vez permite comparar os resultados e reduz o alcance de uma falha no legado.")):
             $ co_acerto("co_ok_arquitetura")
             show co_legado ilha_neutral at corp_tela
             co_legado "É a figueira mata-pau. Agora ela tem nome técnico: estrangulamento."

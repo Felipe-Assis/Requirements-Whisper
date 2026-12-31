@@ -76,7 +76,7 @@ label co_02_ciclo_legado:
             co_legado "A gente ia herdar justo o pior problema, que é não saber o que o velho fazia. Tem regra lá dentro que nenhum documento cita."
             co_legado "Foi isso que matou a reescrita de 2016."
 
-        "Entender o que o sistema faz hoje e combinar testes de regressão para o que o Compasso vai tocar." (ajuda=True, orientacao=_("Conhecer os fluxos atuais permite identificar o que deve continuar funcionando. Os testes de regressão tornam essa preservação verificável antes de alterar o legado.")):
+        "Entender o que ele faz hoje e combinar os testes de regressão." (ajuda=True, orientacao=_("Conhecer os fluxos atuais permite identificar o que deve continuar funcionando. Os testes de regressão tornam essa preservação verificável antes de alterar o legado.")):
             $ co_acerto("co_ok_manutencao")
             co_mentora "É por aí mesmo. Primeiro a gente conhece o que existe, depois protege com teste, e só então muda."
             co_mentora "E a regressão avisa se alguma coisa que funcionava parou. Sem ela, quem avisa é a central, às nove da manhã, com a fila cheia."

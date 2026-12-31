@@ -54,7 +54,7 @@ label co_05_entrevista:
             "{i}[NOME_CO_MENTORA] se inclina e fala baixo:{/i}"
             co_mentora "Isso já é solução. A gente ainda nem sabe o que precisa mudar para eles. Se responderem \"aplicativo\", a gente vai construir uma coisa sem saber para quê."
 
-        "Peço que contem a última vez em que acompanhar um chamado deu errado." (ajuda=True, orientacao=_("Pedir um episódio de acompanhamento que falhou revela o percurso, a informação ausente e o impacto no trabalho, antes de transformar o pedido em uma lista de funcionalidades.")):
+        "Pergunto da última vez em que acompanhar um chamado deu errado." (ajuda=True, orientacao=_("Pedir um episódio de acompanhamento que falhou revela o percurso, a informação ausente e o impacto no trabalho, antes de transformar o pedido em uma lista de funcionalidades.")):
             $ co_acerto("co_ok_episodio")
             show co_mentora neutral at torre_mesa_de_pe
             "{i}[NOME_CO_MENTORA] faz um sinal discreto de aprovação.{/i}"
@@ -101,7 +101,7 @@ label co_05_entrevista:
             show co_mentora thinking at torre_mesa_de_pe
             co_mentora "Se o Edson ligar de novo, o que ele queria ter descoberto sozinho sobre o chamado?"
 
-        "Pergunto o que ele precisa conseguir fazer nessa situação." (ajuda=True, orientacao=_("Perguntar o que precisava acontecer esclarece o resultado esperado. Assim uma expressão vaga vira uma tarefa que o solicitante e a equipe conseguem conferir do mesmo modo.")):
+        "Pergunto o que ele precisa conseguir fazer." (ajuda=True, orientacao=_("Perguntar o que precisava acontecer esclarece o resultado esperado. Assim uma expressão vaga vira uma tarefa que o solicitante e a equipe conseguem conferir do mesmo modo.")):
             $ co_acerto("co_ok_ambiguidade")
             show co_solicitante mesa_thinking at torre_mesa_direita
             co_solicitante "Conseguir fazer? Hum... Abrir o chamado pelo número e ver o estado, quem pegou e o que foi feito."
@@ -135,7 +135,7 @@ label co_05_entrevista:
     menu (tipo="trabalho", questao="co_ok_conflito"):
         "[NOME_CO_SUPERVISORA] e [NOME_CO_SOLICITANTE] puxam para lados opostos. Como você conduz?"
 
-        "Pergunto o que cada um quer evitar e busco um dado que os dois aceitem." (ajuda=True, orientacao=_("Entender o prejuízo que cada pessoa quer evitar permite negociar com um objetivo e uma evidência compartilhados, em vez de escolher um lado apenas pela posição de quem pediu.")):
+        "Pergunto o que cada um quer evitar e busco um dado em comum." (ajuda=True, orientacao=_("Entender o prejuízo que cada pessoa quer evitar permite negociar com um objetivo e uma evidência compartilhados, em vez de escolher um lado apenas pela posição de quem pediu.")):
             $ co_acerto("co_ok_conflito")
             co_supervisora "Evitar? Eu quero evitar fila. E retrabalho, atendente respondendo a mesma coisa três vezes."
             co_solicitante "Eu quero parar de ter que ligar. E não quero mais técnico meu perdendo o dia."
