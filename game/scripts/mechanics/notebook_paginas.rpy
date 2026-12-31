@@ -451,6 +451,9 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
     $ pendente = chat_roteiro_pendente(cid) if em_dia else None
     if pendente:
         timer 1.0 action Function(ui_manter_tela, chat_roteiro_entregar, cid, pendente)
+    # O que está à vista conta como lido. O timer só corre com a página na tela, nunca na previsão.
+    if conversa_nao_lidas(cid):
+        timer 0.1 action Function(ui_manter_tela, conversa_ler, cid)
     # As respostas têm a altura do que mostram; a conversa fica com o resto da página.
     side "c b":
         spacing 12
@@ -478,7 +481,7 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
                         if m["semana"] and m["semana"] != semana_anterior:
                             text __("Semana {n}").format(n=m["semana"]) style "caderno_dica" size (tam - 8) xalign 0.5
                         $ semana_anterior = m["semana"]
-                        use chat_balao(m, i, mensagens, tam, largura=720)
+                        use chat_balao(m, i, mensagens, tam, largura=720, cid=cid)
                     null height 10
         vbox:
             spacing 12

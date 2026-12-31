@@ -74,9 +74,10 @@ init python:
 
 # Foto: caminho da imagem. Áudio: caminho do arquivo; o texto da mensagem é a transcrição.
 # largura: o máximo do balão. Sem ela, vale a medida do celular.
-screen chat_balao(mensagem, indice, mensagens, tam, largura=None):
+# cid: a conversa mostrada. Sem ele, é a que está aberta no celular.
+screen chat_balao(mensagem, indice, mensagens, tam, largura=None, cid=None):
     $ meu = mensagem["autor"] == "user"
-    $ grupo = chat_contato_ativo in CEL_GRUPOS
+    $ grupo = (cid or chat_contato_ativo) in CEL_GRUPOS
     $ quem = _("Você") if meu else im_nome(mensagem["autor"])
     $ fundo = chat_balao_meu() if meu else "#ffffff"
     $ citada = next((m for m in mensagens if m["id"] == mensagem["citacao"]), None) if mensagem["citacao"] else None

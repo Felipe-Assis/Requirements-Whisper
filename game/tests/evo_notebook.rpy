@@ -84,6 +84,18 @@ init python in rw_nb2:
         renpy.get_screen("history").visit_all(olhar)
         return pares
 
+    def lugar_da_conversa():
+        """Posição da conversa ao lado da lista do Papo."""
+        lista, achado = renpy.get_widget("notebook_registros", "notebook_papo_lista"), []
+        def olhar(d):
+            if isinstance(d, renpy.display.layout.MultiBox) and len(d.children) > 1 and d.offsets:
+                dentro = []
+                d.children[0].visit_all(dentro.append)
+                if lista in dentro:
+                    achado.append((len(d.children), d.offsets[-1][0]))
+        renpy.get_screen("notebook_registros").visit_all(olhar)
+        return min(achado)[1]
+
     def textos():
         """Todo texto à vista ou por rolar no notebook."""
         achados = []
@@ -265,13 +277,78 @@ testsuite evo_notebook:
         $ rw_nb2.cap("papo")
         pause 0.1
         $ rw_nb2_assunto = chat_roteiro_assuntos("st_mentora")[0]["id"]
+        $ rw_nb2_x = rw_nb2.lugar_da_conversa()
         click id ("notebook_papo_resposta_" + rw_nb2_assunto)
+        pause 0.3
+        # Enquanto a pessoa digita, a conversa fica no mesmo lugar.
+        assert eval chat_roteiro_pendente("st_mentora") and rw_nb2.lugar_da_conversa() == rw_nb2_x
         pause 1.6
         assert eval len(conversa_mensagens("st_mentora")) == 4
         assert screen "notebook_registros"
         click id "notebook_aba_mensagens"
         pause 0.2
         assert eval not rw_nb2.tem("notebook_papo_st_mentora")
+
+    # A conversa que já está na página conta como lida; montar a página na previsão, não.
+    testcase papo_reaberto_conta_como_lido:
+        $ contato_st_mentora = True
+        $ conversa_entregar("st_mentora", "oi", "st_mentora", "Consegui a entrevista!")
+        $ rw_notebook_lugar.update(aba="papo")
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        click id "notebook_papo_st_mentora"
+        pause 0.3
+        keysym "K_ESCAPE"
+        pause until not screen "notebook_registros"
+        $ conversa_entregar("st_mentora", "sexta", "st_mentora", "Até segunda!")
+        run FileSave("evo-papo", slot=True, confirm=False)
+        pause 0.3
+        run FileLoad("evo-papo", slot=True, confirm=False)
+        pause until screen "say"
+        $ renpy.predict_screen("notebook_registros")
+        pause 0.6
+        assert eval conversa_nao_lidas("st_mentora") == 1
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.5
+        assert eval conversa_nao_lidas("st_mentora") == 0 and not rw_nb2.tem("notebook_papo_nao_lidas")
+        # Em outra aba, a novidade espera; ao voltar, está à vista.
+        click id "notebook_aba_mesa"
+        pause 0.2
+        $ conversa_entregar("st_mentora", "domingo", "st_mentora", "Achei o caderno da Bia.")
+        $ renpy.restart_interaction()
+        pause 0.5
+        assert eval conversa_nao_lidas("st_mentora") == 1 and rw_nb2.tem("notebook_papo_nao_lidas")
+        click id "notebook_aba_papo"
+        pause 0.5
+        assert eval conversa_nao_lidas("st_mentora") == 0
+        # Chegou com a conversa aberta.
+        $ conversa_entregar("st_mentora", "segunda", "st_mentora", "Cheguei!")
+        $ renpy.restart_interaction()
+        pause 0.5
+        assert eval conversa_nao_lidas("st_mentora") == 0
+        assert screen "notebook_registros"
+
+    testcase balao_segue_a_conversa_da_pagina:
+        parameter pagina = ["grupo_startup", "st_mentora"]
+        $ contato_st_mentora = True
+        $ disponivel_st_mentora = True
+        python:
+            for n in range(2):
+                conversa_entregar(pagina, "m%d" % n, "st_mentora", "Mensagem %d" % n)
+        # O celular ficou na outra conversa.
+        $ chat_contato_ativo = "st_mentora" if pagina == "grupo_startup" else "grupo_startup"
+        $ rw_notebook_lugar.update(aba="papo", contato_id=pagina)
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        pause 0.4
+        # No grupo, o nome aparece uma vez por sequência; na conversa a dois, em cada balão e na lista.
+        $ rw_nb2_q = rw_nb2.textos().count(im_nome("st_mentora"))
+        $ print("BALAO %s %s" % (pagina, rw_nb2_q))
+        $ rw_nb2.cap("papo_outro_aparelho_" + pagina)
+        pause 0.1
+        assert eval rw_nb2_q == (1 + bool(chat_roteiro_acessivel("st_mentora")) if pagina == "grupo_startup" else 3)
+        $ chat_contato_ativo = None
 
     # A mensagem é a do celular (chat_balao), inclusive nos grupos.
     testcase papo_mostra_foto_e_audio:
@@ -347,7 +424,6 @@ testsuite evo_notebook:
         run Hide("chat_with_backend")
         $ chat_fechar()
 
-    # Celular e notebook leem o mesmo registro: a novidade vista num aparelho some dos dois.
     testcase botao_desligado_da_para_ler:
         $ rw_nb2_b = rw_nb2.contraste_dos_botoes()
         $ print("DESLIGADO " + repr(rw_nb2_b))
@@ -359,6 +435,7 @@ testsuite evo_notebook:
         screenshot rw_insp.cap("botoes_desligados", False)
         run Hide("rw_nb2_desligados")
 
+    # Celular e notebook leem o mesmo registro: a novidade vista num aparelho some dos dois.
     testcase novidade_some_dos_dois_aparelhos:
         $ rw_app_apresentar("chegada_startup", "startup", 1)
         $ conversa_entregar("st_mentora", "oi", "st_mentora", "Consegui a entrevista!")
