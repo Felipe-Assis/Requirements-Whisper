@@ -29,6 +29,9 @@ init python in rw_msg:
                     # ouviu na abertura e o bilhete do epílogo. Os outros áudios da Vó e o Davi da semana 7 contam.
                     if m["id"].split(":")[0] in ("vo_perdida", "lig_davi_s6", "lig_vinicius_s7", "lig_cesar_s6", "vo_gaveta", "bastao"):
                         continue
+                    # Quem joga conta do erro, e Davi responde. Mesmo assim, a conversa ocupa um lugar da semana.
+                    if m["id"] == "st_s7_davi:eu":
+                        continue
                     partes = m["id"].replace("chega:", "").split(":")
                     # "Tem um minuto?" e o que a pessoa conta em seguida são a mesma conversa.
                     assunto = "presenca" if partes[0].startswith("presenca_") else ":".join(partes[:2]) if partes[0] == "roteiro" else partes[0]

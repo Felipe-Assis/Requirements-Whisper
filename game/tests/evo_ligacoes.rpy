@@ -445,7 +445,6 @@ testsuite evo_ligacoes:
         $ encontro_joice_aceita = rw_lig_aceita
         assert eval autopiloto.ap.erros == []
         assert eval len(encontros_feitos) == 1 and namoro_estado == "namoro"
-        $ renpy.log("rw_lig_passos %r %r %r" % (dado[:4], list(dict.fromkeys(renpy._rw_lig_passos)), ligacoes_dias))
         assert eval renpy._rw_lig_passos == sorted(renpy._rw_lig_passos)
         # O encontro e a ligação estão entre os passos: a ordem acima não passa por falta do que olhar.
         assert eval (dado[1], RW_LIG_DIAS.index(dado[3].split("_")[0])) in [p[:2] for p in renpy._rw_lig_passos]
