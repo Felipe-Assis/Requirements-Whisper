@@ -185,7 +185,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Pastas criadas por engano:** `C:\x` e `C:\Users\Felipe\dev-null`, de um comando da 2B. Só apagar com a palavra do dono.
 - [ ] **Catálogo desatualizado:** `docs/catalogo/data.js` e `map-manifest.json` ainda trazem o aviso antigo da sala de servidores. Gerar de novo no fim da onda 1.
 - [ ] **Sinais (1F)** se preparam sobre `1fbb231e`; a parte do chat espera a 2A.
-- [ ] **Sombra dos bancos** com assento na própria arte (Guto e Rafa), da frente Encaixe.
+- [x] **Sombra dos bancos** (junção `4c5d7f8c`) com assento na própria arte (Guto e Rafa), da frente Encaixe.
 - [ ] **Movimento (1A), `06858c73`,** em revisão pelo Astra; telas vistas pela coordenação. A própria 1A liga as chegadas, os momentos da história e o letreiro da 1I.
 - [x] **Câmera (2F).** Na main em `e7d325a2`. Não abre sobre o mapa do tempo livre, e o motivo do bloqueio tem fundo.
 - [x] **Navegador: "Warning: write error" ao gravar.** O progresso não se perdia; os avisos cobriam a tela. Corrigido na main em `5c324a1b`.
@@ -236,3 +236,12 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] `st_14_comemoracao.rpy:36`: pés da Tainá encostam na mesinha.
 - [ ] `co_18_implantacao_avaliacao.rpy:332` a `393`: pessoas grandes demais para a entrada da torre.
 - [ ] Texto e cena não combinam: Rayane "sentada na mureta" em pé (`convivencia.rpy:529`); Dra. Michelle "no computador" em pé (`intermissoes/saude/s04.rpy:150`); Rosângela "não levanta da cadeira" em pé (`intermissoes/corporativo/s02.rpy:114`).
+
+## Vindo da 1A e da 2C (30/12, noite)
+
+- [ ] **`RW_MOVIMENTO_TELAS` deixa de existir** quando a 1A entrar: tela nova já para o fundo. Só entra em `RW_MOVIMENTO_SEGUE` a tela que não se lê. Os pedidos antigos de somar telas à lista perdem o sentido.
+- [ ] **Planos de rua `cidade_*`:** a câmera antiga anda por 9 s e não para na pausa.
+- [ ] **2C, depois da 2A:** sinal no canto da foto nas mensagens com sentimento; `enviada_a` com a resposta de quem recebeu a foto (junto com C14, na 2F).
+- [ ] **2C:** o aplicativo tocador recebe `primeiro_favor` quando tiver tela (2E).
+- [ ] **Guia visual:** mensagens que chegam sozinhas (aviso no quarto, Papo aberto pelo aviso, foto do grupo) e o papel do mural do campus.
+- [ ] **Celular:** no favor concluído, a visita extra não deve aparecer como "pendente" no pé do cartão; esperando a opinião do Astra.
