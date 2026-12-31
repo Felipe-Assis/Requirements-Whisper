@@ -47,3 +47,24 @@ testsuite evo_gente_saude:
             advance until eval "mesmo número de ficha" in (_last_say_what or "")
         advance until eval "registra a restauração" in (_last_say_what or "")
         assert eval rw_evo_sa.falou("A lista fica vazia")
+
+    testcase avisos:
+        parameter cedo = [True, False]
+        $ rw_evo_sa.modo(maior=cedo, parado=cedo)
+        run Jump("sa_equipe_avisos")
+        advance until screen "choice"
+        pause 0.5
+        screenshot rw_insp.cap("j19_avisos", cedo)
+        if cedo:
+            click "Avisar na primeira queda"
+        else:
+            click "Só avisar se a segunda tentativa"
+        pause until screen "say"
+        assert eval sa_aviso_testes == ("primeira" if cedo else "segunda")
+        run FileSave("j19_avisos", confirm=False)
+        $ sa_aviso_testes = ""
+        run FileLoad("j19_avisos", confirm=False)
+        pause until eval bool(sa_aviso_testes)
+        run Jump("sa_equipe_retorno")
+        advance until eval ("O café esfriou" if cedo else "Na segunda tentativa, passou tudo") in (_last_say_what or "")
+        run FileDelete("j19_avisos", confirm=False)

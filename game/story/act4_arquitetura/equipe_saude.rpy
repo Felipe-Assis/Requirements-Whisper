@@ -24,3 +24,45 @@ label sa_equipe_apaga:
     "{i}Ele aponta pro seu nome na linha de cima.{/i}"
     hide developer_project
     return
+
+
+default sa_aviso_testes = ""
+
+label sa_equipe_avisos:
+    show developer_ai mesa positive at sa_lugar(left_zoom)
+    with dissolve
+    $ rw_audio_sfx("cell_vibration_message", 1.0)
+    "{i}O celular de [NOME_DEVELOPER_AI] vibra na mesa. Ele vira a tela pra baixo, sem olhar.{/i}"
+    developer_ai "Quarenta avisos. Só hoje. Adivinha quem teve a brilhante ideia de mandar um toda vez que os testes rodam?"
+    "{i}Você vira a tela de volta. Entre dois “Tudo certo” de manhã, tem um “Testes interrompidos”. Ninguém abriu.{/i}"
+    show developer_ai mesa serious
+    developer_ai "Ih, esse eu perdi. O pessoal também. Bora dar um jeito nisso antes de entrar a bateria da semana que vem?"
+    $ cam25_foco(0.36, 0.34, 1.14)
+    developer_ai "Se passou, fica no painel. Se uma ficha que devia ser recusada passou, chama a gente na hora."
+    developer_ai "E se a máquina de testes ficar sem responder? Daqui a cinco minutos ela tenta de novo sozinha."
+    menu (tipo="conversa"):
+        "Avisar na primeira queda. Dá tempo de procurar outra máquina.":
+            $ sa_aviso_testes = "primeira"
+            developer_ai "Fechou. Se voltar sozinha, a gente já vai ter largado o que tava fazendo. Mas dá pra adiantar a troca."
+        "Só avisar se a segunda tentativa também falhar.":
+            $ sa_aviso_testes = "segunda"
+            developer_ai "Boa. Se voltar sozinha, ninguém para. Se continuar fora, a gente perde cinco minutos."
+    $ cam25_sai()
+    show developer_ai mesa positive
+    developer_ai "Pronto. Agora pode deixar o celular virado pra cima."
+    hide developer_ai
+    with dissolve
+    return
+
+label sa_equipe_retorno:
+    if sa_aviso_testes == "primeira":
+        $ rw_audio_sfx("cell_vibration_message", 1.0)
+        "{i}O celular vibra. “Máquina de testes sem resposta.” [NOME_DEVELOPER_AI] larga a xícara e abre a lista de máquinas livres.{/i}"
+        developer_ai "Tem uma sobrando. Segura meu café?"
+        "{i}Quando ele acaba de reservar a outra máquina, a primeira volta sozinha. Os testes passam. O café esfriou.{/i}"
+        developer_ai "Deu pra soltar a reserva. Agora me arruma mais um pouquinho desse café aí."
+    else:
+        "{i}Vocês terminam o café sem uma vibração. Ao conferir o painel, [NOME_DEVELOPER_AI] aponta duas linhas com cinco minutos de diferença.{/i}"
+        developer_ai "Olha aqui. A máquina de testes parou de responder bem na hora que eu servi o café. Na segunda tentativa, passou tudo."
+        developer_ai "Eu ia largar a xícara e sair correndo atrás de outra máquina."
+    return

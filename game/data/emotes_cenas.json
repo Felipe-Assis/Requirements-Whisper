@@ -807,7 +807,7 @@
    "id": 86
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:105",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:107",
    "speaker": "developer_test",
    "character": "developer_test",
    "emote": "exclamacao",
@@ -816,7 +816,7 @@
    "id": 87
   },
   {
-   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:250",
+   "source": "game/story/act5_implementacao/scene_20_deploy_final.rpy:252",
    "speaker": "developer_management",
    "character": "developer_management",
    "emote": "confete",

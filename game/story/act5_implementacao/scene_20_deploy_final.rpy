@@ -99,6 +99,8 @@ label scene_20_deploy_final:
 
     show developer_ai cafe positive at cafe_lugar
     developer_ai "E aí, quem quer café antes do grande momento? Prometo só falar de IA se for na pausa!" id scene_20_deploy_final_6743a943
+    if sa_aviso_testes:
+        call sa_equipe_retorno from _s20_aviso
     show developer_quality cafe positive at cafe_lugar
     developer_quality "Café de deploy é tradição! E o checklist vem junto!" id scene_20_deploy_final_28a54cd7
     show developer_test cafe enthusiastic at cafe_lugar
