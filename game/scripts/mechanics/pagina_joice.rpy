@@ -789,7 +789,7 @@ init python:
 
 # Uma folha com fita. Só o desenho gira, dentro de uma caixa reta que o contém inteiro. O clique segue a
 # folha virada até a borda (focus_mask), porque as caixas de duas folhas vizinhas se cruzam.
-screen joice_folha(oid, x, y, larg, giro, acao, sel=False, prefixo="pagina_obra_"):
+screen joice_folha(oid, x, y, larg, giro, acao):
     $ borda = 9 if larg > 100 else 6
     $ alta = joice_altura(oid, larg - 2 * borda)
     $ total = alta + 2 * borda + 3
@@ -797,14 +797,14 @@ screen joice_folha(oid, x, y, larg, giro, acao, sel=False, prefixo="pagina_obra_
     $ fita = 14 if larg > 100 else 8
     button:
         style "app_b"
-        id (prefixo + oid)
+        id ("pagina_obra_" + oid)
         pos (x, y - fita)
         padding (0, 0)
         xysize (int(caixa[0]) + 1, int(caixa[1]) + 1 + fita)
         background None
         focus_mask True
         action acao
-        alt (__(joice_obra(oid)[2]) + ". " + __(joice_descricao(oid)) + (" " + __("Escolhido") if sel else ""))
+        alt (__(joice_obra(oid)[2]) + ". " + __(joice_descricao(oid)))
         fixed:
             pos (0, fita)
             xysize (larg, total)
