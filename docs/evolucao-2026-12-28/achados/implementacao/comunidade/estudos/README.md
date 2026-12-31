@@ -28,6 +28,10 @@ Compare com a [entrada do Pontes](../../../../../../game/images/favores/bg/ponte
 
 Ao lado de Yasmin, Samuel mostra a tampinha com que marca o lugar do robô. Compare [A, camisa de time](samuel-a.png), [B, sardas e mangas de cor](samuel-b.png) e [C, tranças e faixa verde](samuel-c.png). As três figuras têm a mesma escala de Yasmin. A folha de comparação espelha Samuel para ele olhar para ela. Os sprites preservam a orientação original.
 
+## Plano F, a vista da laje
+
+[A, a escada e a antena](laje-a.png) deixa a pipa contra o céu. [B, a curva e a rabiola](laje-b.png) mostra a rabiola sobre as telhas. Ambas deixam espaço para a dupla de costas junto à mureta. A referência dos dois picos é a janela do ônibus. A cobertura da Torre segue a miniatura do mapa.
+
 ## Origem e receita
 
 Estudos originais gerados em 30/12/2026 com a ferramenta integrada `image_gen` do Codex, usando apenas as referências do projeto. O [estilo C](../../../../../arte/README.md) segue Emily. A proporção de Yasmin foi adaptada à idade. Os estudos aguardam escolha antes de entrar no jogo.

@@ -53,5 +53,15 @@
     "id": "samuel-c",
     "kind": "sprite",
     "dest": "samuel-c.png"
+  },
+  {
+    "id": "laje-a",
+    "kind": "bg",
+    "dest": "laje-a.png"
+  },
+  {
+    "id": "laje-b",
+    "kind": "bg",
+    "dest": "laje-b.png"
   }
 ]
