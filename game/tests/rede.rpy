@@ -669,6 +669,19 @@ testsuite rede_capturas:
         pause 0.8
         $ rw_rede_foto("fechamento%d%s" % (sala, "_maior" if maior else ""))
 
+    # Quem sai antes de socorrer a aluna e volta: ela espera na porta.
+    testcase retomada:
+        parameter modo = ["tempo", "passo"]
+        run Function(renpy.call, "rw_teste_rede", modo, 1)
+        pause until screen "rede_tela"
+        $ (rw_rede_tempo_ate if modo == "tempo" else rw_rede_passo_ate)(lambda s: s["limpa"] and s["espera_cel"] and not s["cartao"])
+        $ rede_entra_sala()
+        $ rede_confere()
+        $ renpy.show_screen("rw_rede_marco")
+        $ renpy.restart_interaction()
+        pause 0.5
+        $ rw_rede_foto("retomada_" + modo)
+
     # Uma camada sendo ligada, quadro a quadro.
     testcase ligar:
         run Function(renpy.call, "rw_teste_rede", "tempo", 1)
