@@ -40,7 +40,7 @@ label st_12_casa_sem3:
     $ cam25_foco(0.7, 0.42, 1.10, t=8.0, desfoque=0.0)
     "{i}Na disciplina, inspeção parecia burocracia: uma lista de defeitos para decorar antes da prova.{/i}"
     $ cam25_foco(0.35, 0.5, 1.18, t=3.0)
-    "{i}Na GranaGo, cada defeito tinha um rosto. O \"muito\" do alerta era a bolsa da Bia. O RF05 incompleto era o almoço que sumia sem confirmar.{/i}"
+    "{i}Na GranaGo, você pensa logo na Bia. Quanto é \"muito\" para quem vive com a bolsa dela? E, do jeito que o RF05 estava escrito, o almoço podia sumir mesmo que ela cancelasse.{/i}"
     $ cam25_sai()
 
     if st_escrita_concluida:

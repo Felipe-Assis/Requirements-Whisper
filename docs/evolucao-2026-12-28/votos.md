@@ -745,3 +745,62 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Ok, monte um documento final com tudo q eu preciso aprovar antes de voce continuar ate o final
 
 **31/12.** Está em [para-aprovar-3.html](para-aprovar-3.html), com nove respostas: falas e vozes da Yasmin e do Samuel, revisitas, vozes dos adultos, vozes no navegador, publicação, aviso dos telefones (P14), decisões tomadas na ausência e duas pastas no C:. Aguardando a resposta. A voz desligada por padrão ficou fora da lista porque já está decidida (R4, G10 e T03).
+
+## Respostas ao para-aprovar-3.html, 31/12/2026
+
+> 1. As falas novas da Yasmin e do Samuel: Quero mudar
+> 2. As vozes das duas crianças: Yasmin B, Samuel sem voto
+> 3. As crianças aprendem quando você volta: Aprovo as voltas
+> 4. As vozes dos adultos em cena: Quero ajustar antes
+> 5. Quanta voz vai para o navegador: As três cenas inteiras
+> 6. Publicação: Pode publicar no itch.io assim que passar
+> 7. O aviso sobre os telefones, na Startup: Compare com a ANPD e siga
+> 8. O que decidi por você: Está tudo bem
+> 9. Duas pastas criadas por engano no disco C: Pode apagar
+>
+> Observações: Eu gostei da voz A e B da Yasmin. Achei a primeira em q vc apresenta as falas um pouco aguda de mais e a B um pouco melhor porem menos expressiva.
+>
+> A voz do samuca ficou meio abafada na demonstração, então eu gostei mais da voz C.
+>
+> Sobre os adultos, os timbres estão bon mas parece que o nível de expressão regrediu? A gente não já tinha feitos ajustes anteriormente? Algumas vozes, como a da Bia parecem robotizadas. Logo ela q tinha uma fala muito boa, algo do tipo "Égua! (...) ". O q aconteceu para dar essa diferença? Entenda q talvez no gerador de voz, o excesso de vírgula acabe prejudicando a fluidez. então o q vai para o gerador de voz talvez tenha q ser diferente da fala original q é exibida. Outra coisa são as tags de expressão, destacar bem as interrogações e exclamações. Em particular, exclamações e interrogações ajudam quem está jogando a entender a intenção. Veja as documentações, tags de expressões, interjeições, entonações, pausas reduzidas (ou ajustadas) para ficar mais fluido e prossiga.
+> De resto está ok.
+
+**Fixado.**
+- **Yasmin:** voz B (`yasmin-1-2`), com mais expressão. **Samuel:** voz C (`samuel-0-4`), sem som abafado.
+- **Falas das crianças:** o conteúdo está ok. Mudam a entonação e a pontuação. As voltas ao largo estão aprovadas.
+- **Vozes dos adultos:** timbres aprovados. A gravação parou até a expressão voltar ao nível das amostras aprovadas.
+- **O texto enviado ao gerador pode ser diferente do texto da tela.** Menos vírgulas, interjeição solta com `!` e pausas curtas.
+- **Na tela, `!` e `?` mostram a intenção de quem fala.** Não tirar para parecer sóbrio.
+- **Navegador:** as três cenas inteiras têm voz. **Aviso P14:** comparar com a ANPD e seguir.
+- **Publicação no itch.io autorizada** assim que a versão passar em todas as conferências.
+- As duas pastas no C: podem ser apagadas.
+
+### Gerador de voz e regra de ênfase (31/12, depois das respostas)
+
+- **"usar exclamacoes e interrogacoes extras para enfatizar na hora de gerar os audios. alem das tags de expressoes, etc. documente par amanter consistencia ao longo da geracao."** Virou regra em `docs/vozes/diretrizes-higgs.md` (regras 4 e 7 a 13).
+- **Maya1:** quer testar como gerador, "mas provavelmente vai ficar para uma versao 3 do jogo". Esta versão segue no Higgs. Prova curta em andamento, só para estudo.
+
+### Cabelo da Nina na partida (31/12, 12h38)
+
+- "Sobre as roupas da nina, faz sentido prender o cabelo para jogar a partida?" Sim. No campeonato, a Nina joga com o cabelo crespo preso num puff alto, com faixa verde do Trilhos. No vestido, no passeio e no cineclube, continua solto. Pedido em `pedidos/nina-cabelo.md`.
+
+### Página das vozes com mais expressão (31/12, 12h40)
+
+[vozes-expressao.html](vozes-expressao.html): a entrevista da Bia em três jeitos ao lado de como estava, e Yasmin B e Samuel C com a direção nova. **Aguardando a resposta do dono; sem ela, não gravar em volume.** O Maya1 vai em prova separada.
+
+### Resposta às vozes com mais expressão (31/12, 12h50)
+
+> as vozes ate melhoraram mas algumas falas ainda soam forçadas e nao naturais (n conheço uma pessoa q fale assim): "Fechado, falamos quinta! Pronto, desculpa. Fundo de investimento não dorme!" Esse "Pronto, desculpa. Fundo de investimento não dorme!" está estranho. "Se ela parar pra pensar, segura a ansiedade e espera."
+>
+> Sobre as vozes da startup. Eu gostei das 2 e 3. Talvez mais direcionado a 2.
+>
+> Ficou boa mas talvez o script ainda tenha q ser revisto para ficar mais natural? EU havia comentado sobre o "Tu é o robô! Tu faz!". De resto pode seguir e tomar as decisoes
+
+**Fixado.**
+- **Voz:** vale o jeito 2, a emoção em toda frase com uma referência expressiva da própria pessoa, como a "Égua!" da Bia. O 3 é a segunda opção.
+- **Vozes da Yasmin e do Samuel:** boas. Muda o texto.
+- **Roteiro:** as falas têm de soar como gente falando. Rever antes de gravar em volume.
+- Três falas trocadas, que viram régua:
+  - Vinícius: "Fechado! Quinta a gente se fala. Valeu, tchau, tchau! ... Gente, desculpa, era o pessoal do fundo. Eles não param de ligar!"
+  - Tainá: "Lembra que hoje a gente mais pergunta do que fala, tá? E, se ela ficar quieta pensando, espera. Dá uma vontade de completar a frase, eu sei!"
+  - Yasmin: "Aí vai ser no chão mesmo! Eu escrevo no papel: anda, vira, essas coisas. E tu vai ser o robô, tá?"

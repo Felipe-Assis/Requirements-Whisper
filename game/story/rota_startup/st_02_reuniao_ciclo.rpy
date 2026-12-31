@@ -73,7 +73,7 @@ label st_02_reuniao_ciclo:
     $ cam25_foco(0.50, 0.53, 1.05, t=2.0)
     st_techlead "Deixa eu pôr o pé no freio um instante. Startup tem fama de pular etapa: especificação ninguém faz, e o teste fica pra depois."
     st_techlead "Veja bem, restaurante pequeno também lava panela. Tem menos panela, mas lava."
-    st_techlead "MVP não é desculpa pra pular etapa. A gente faz todas, só que menores."
+    st_techlead "Então não é porque a gente chama de MVP que vai pular etapa. Vai ter todas, cada uma num tamanho que a gente dá conta." id st_02_reuniao_ciclo_9c9eda9b
 
     show st_mobile thinking at st_lugar("mesa") behind st_techlead
     with dissolve
@@ -101,7 +101,7 @@ label st_02_reuniao_ciclo:
         st_mentora "E aí, pra gente, o que é um MVP?"
         "A menor versão que resolve um problema real e nos deixa aprender com estudantes de verdade." (ajuda=True, orientacao=_("O MVP precisa resolver um problema confirmado e permitir aprender com o uso. Uma coleção de novidades sem essa relação pode consumir a capacidade sem mostrar se a estudante voltou a confiar no total.")):
             $ st_decidir("st_d02_mvp", True)
-            st_mentora "Isso! O “mínimo” é no escopo. Na qualidade a gente não mexe."
+            st_mentora "Isso! O “mínimo” é no escopo: a gente faz pouca coisa, mas o que entrar tem que ficar bem feito."
             st_mentora "Se o app só lança gasto e mostra o total, mas mostra o total certo, a gente já aprende um monte. Com vinte telas e o total errado, não aprende nada."
         "O app completo, só que sem acabamento, para lançar logo.":
             $ st_decidir("st_d02_mvp", False)
@@ -118,12 +118,12 @@ label st_02_reuniao_ciclo:
         # Revisão orientada depois de um distrator.
         menu (tipo="trabalho", questao="st_d02_mvp"):
             st_mentora "Agora junta tudo que você ouviu. O que sobra?"
-            "Então o MVP precisa resolver um problema e gerar aprendizado com gente real?" (ajuda=True, orientacao=_("O MVP precisa resolver um problema confirmado e permitir aprender com o uso. Uma coleção de novidades sem essa relação pode consumir a capacidade sem mostrar se a estudante voltou a confiar no total.")):
+            "Então a gente resolve um problema e vê o que aprende com quem usa o MVP?" (ajuda=True, orientacao=_("O MVP precisa resolver um problema confirmado e permitir aprender com o uso. Uma coleção de novidades sem essa relação pode consumir a capacidade sem mostrar se a estudante voltou a confiar no total.")):
                 st_mentora "Exato. Pensa no total do mês."
                 st_mentora "Se o MVP só lança gasto e mostra o total certo, já dá pra saber o que interessa: o estudante confia e volta a usar? E isso a gente consegue medir."
                 st_mentora "Medalha e tela bonita podem vir depois, se os dados mostrarem que precisa."
 
-    st_mentora "Anota aí: a gente faz o ciclo inteiro, em voltas curtas. O MVP é pequeno no escopo, nunca na qualidade. E lembra que app ainda tem que passar pela loja a cada volta."
+    st_mentora "Anota as seis etapas aí, que a gente passa por todas elas toda semana. Se não der tempo de fazer tudo direito, a gente tira alguma coisa do MVP. E cada versão ainda passa pela revisão da loja!"
     $ registrar("st_reg_mvp")
     $ advance_minutes(20)
 
@@ -153,7 +153,7 @@ label st_02_reuniao_ciclo:
     $ advance_minutes(30)
     $ cam25_foco(0.51, 0.54, 1.20, t=3.0)
     "{i}Meio-dia. Tainá apaga o quadro, mas deixa as seis palavras em círculo no canto.{/i}"
-    "{i}Você sai do aquário pensando que pequeno e malfeito não são a mesma coisa. E que alguém, em algum ônibus, está lançando um gasto agora sem saber se o total vai bater.{/i}"
+    "{i}Você sai do aquário pensando que, mesmo com tão poucas telas, o aplicativo precisa funcionar direito. A essa hora, em algum ônibus, alguém deve estar lançando um gasto sem saber se o total vai bater.{/i}"
     $ cam25_sai()
 
     return

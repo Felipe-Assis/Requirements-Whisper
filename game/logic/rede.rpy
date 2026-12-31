@@ -106,17 +106,17 @@ init python:
                        (_("Exemplo"), _("Fictícia"), _("Modelo"), _("de Teste"), _("Inventada")))
     REDE_FICHA = {"base": _("na base"), "copiada": _("copiada"), "vazou": _("vazou"), "voltou": _("voltou"), "protegida": _("protegida")}
     REDE_LICOES = (
-        (_("Camadas, não muralha."), _("Cada uma segura uma coisa e deixa passar outra.")),
-        (_("Alguém vai entrar um dia."), _("Papéis, sessões e alerta decidem o tamanho do estrago.")),
-        (_("O que saiu não volta."), _("Agora a universidade precisa avisar as pessoas e a autoridade de proteção de dados.")))
+        (_("Por que usar várias camadas de proteção?"), _("Cada uma segura uma coisa e deixa passar outra.")),
+        (_("E quando alguém consegue entrar?"), _("Os papéis, o controle das sessões e o alerta ajudam a limitar o que essa pessoa consegue fazer.")),
+        (_("As fichas que vazaram continuam lá fora."), _("Agora a universidade precisa avisar as pessoas e a autoridade de proteção de dados.")))
     REDE_FALA_LIGOU = {
         "email": ("r", _("Chegou um código no meu e-mail. Agora sim, né?")),
         "sms": ("h", _("Agora o código vai para o celular. A gente passa a depender da operadora.")),
         "app": ("h", _("Esse código nasce no aparelho. A operadora nem participa.")),
         "chave": ("h", _("A chave confere o endereço. A pessoa não precisa perceber a armadilha.")),
         "troca": ("r", _("Troquei a senha e eles continuam lá!")),
-        "papeis": ("h", _("Conta de aluno abre ficha de aluno. A dele, só.")),
-        "sessao": ("h", _("Todo mundo para fora. Quem é da casa entra de novo, com a chave.")),
+        "papeis": ("h", _("Agora, quando alguém entra com uma conta de aluno, só consegue abrir a própria ficha.")),
+        "sessao": ("h", _("Agora todo mundo saiu. Quem tem acesso vai precisar entrar de novo com a chave.")),
         "registro": ("r", _("Agora aparece quanto cada conta abriu. Tem conta com sessenta fichas!")),
         "alerta": ("h", _("O alerta marcou quatro contas. Nem toda conta marcada é de invasor. Confira uma por uma.")),
         "backup": ("h", _("A base de notas voltou da cópia de ontem: 118 de 120. As duas de hoje, a gente refaz. O que saiu continua lá fora."))}
@@ -368,7 +368,7 @@ init python:
         else:
             s["rosto_erro"] = True
             rw_audio_ui("minigame_revise")
-            rede_diz("r", _("Levaram o rosto de treino! Senha eu troco. Rosto, eu só tenho um."))
+            rede_diz("r", _("Levaram o rosto de treino! Pô, se fosse a senha eu trocava. Como é que eu vou trocar de rosto?"))
         rede_marco()
 
     def rede_degrau(k):

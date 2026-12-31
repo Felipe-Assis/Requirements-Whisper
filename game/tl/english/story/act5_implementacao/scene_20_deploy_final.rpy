@@ -266,16 +266,16 @@ translate english strings:
     new "Qual estratégia de deploy você sugere para a equipe?"
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:101
-    old "Servidor próprio, controle total sobre tudo."
-    new "Servidor próprio, controle total sobre tudo."
+    old "Eu ficaria com o servidor próprio pra ter controle de tudo."
+    new "Eu ficaria com o servidor próprio pra ter controle de tudo."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:101
-    old "Nuvem, mais flexibilidade para crescer e menos dor de cabeça com hardware."
-    new "Nuvem, mais flexibilidade para crescer e menos dor de cabeça com hardware."
+    old "Eu iria pra nuvem. Dá pra crescer sem cuidar de tanto equipamento."
+    new "Eu iria pra nuvem. Dá pra crescer sem cuidar de tanto equipamento."
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:101
-    old "Docker, CI/CD e tudo automatizado, mirando o futuro!"
-    new "Docker, CI/CD e tudo automatizado, mirando o futuro!"
+    old "Vamos automatizar os próximos deploys com Docker e CI/CD!"
+    new "Vamos automatizar os próximos deploys com Docker e CI/CD!"
 
     # game/story/act5_implementacao/scene_20_deploy_final.rpy:136
     old "Como você resolve o bug crítico?"

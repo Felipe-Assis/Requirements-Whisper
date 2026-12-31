@@ -12,7 +12,7 @@ Tainá (`st_mentora`), Otávio (`st_techlead`), Davi (`st_mobile`) e Lorena (`st
 
 | Semana | Cena / label | Acontecimento |
 |---|---|---|
-| 1 | [Chegada](#cena-1) · `st_01_chegada` | Chegada ao casarão, apresentação da equipe e da cultura de trabalho da GranaGo. |
+| 1 | [Chegada](#cena-1) · `st_01_chegada` | Chegada ao casarão, apresentação da equipe e da cultura de trabalho da GranaGo. Antes das apresentações, dá para mexer no rascunho do aplicativo ou recusar. |
 | 1 | [Reunião e ciclo](#cena-2) · `st_02_reuniao_ciclo` | Queixas de gasto duplicado e total sem confiança delimitam o MVP; comparação entre necessidade e funcionalidade vistosa. |
 | 1 | [Retorno ? casa ? semana 1](#cena-3) · `st_03_casa_sem1` | Em casa, o protagonista encontra o gasto duplicado e registra o problema no próprio uso. |
 | 2 | [Preparação](#cena-4) · `st_04_preparacao` | Roteiro de entrevista com perguntas abertas e exemplos para investigar o problema. |
@@ -25,11 +25,11 @@ Tainá (`st_mentora`), Otávio (`st_techlead`), Davi (`st_mobile`) e Lorena (`st
 | 3 | [Inspeção](#cena-11) · `st_11_inspecao` | Inspeção de ambiguidades, ausências e inconsistências; escrita livre de requisito e critério. |
 | 3 | [Retorno ? casa ? semana 3](#cena-12) · `st_12_casa_sem3` | Retomada do texto e reflexão do processo de especificação. |
 | 4 | [Arquitetura](#cena-13) · `st_13_arquitetura`, `st_13_negociacao` | Duplicação por sincronização, idempotência, dinheiro e negociação do Open Finance sem prometer antes de investigar. |
-| 4 | [Comemoração](#cena-14) · `st_14_comemoracao` | Festa dos mil estudantes; contribuição e convivência não resolvem defeitos do produto. |
-| 5 | [Gestão](#cena-15) · `st_15_gestao` | Plano com capacidade limitada, riscos de lojas e métricas que retratem uso real. |
-| 6 | [Codificação](#cena-16) · `st_16_codificacao` | Escolha de abordagem, teste, PR pequeno e revisão. A oficina preserva configuração e evidência do app. |
-| 7 | [Testes e segurança](#cena-17) · `st_17_testes_seguranca` | Carga do início do semestre, token, segurança e exclusão de conta: consequências retornam no lançamento. |
-| 8 | [Lançamento](#cena-18) · `st_18_lancamento` | Liberação gradual, aprovação das lojas, pico do semestre e demo day. O histórico da oficina define resultado técnico; decisões anteriores mudam dificuldades narradas. |
+| 4 | [Comemoração](#cena-14) · `st_14_comemoracao` | Festa dos mil estudantes; contribuição e convivência não resolvem defeitos do produto. No sábado, se os dois favores ainda estão abertos, Danilo e Guto convidam para o mesmo horário (`st_sabado_semana4`). |
+| 5 | [Gestão](#cena-15) · `st_15_gestao` | Plano com capacidade limitada, riscos de lojas e métricas que retratem uso real. A Bia volta com um caso para o requisito escrito na semana 3 (`st_bia_volta`). |
+| 6 | [Codificação](#cena-16) · `st_16_codificacao` | Escolha de abordagem, teste, PR pequeno e revisão. A oficina preserva configuração e evidência do app. A pessoa escolhe a versão candidata, e Rafa pode testá-la em casa (`st_rafa_cozinha`). |
+| 7 | [Testes e segurança](#cena-17) · `st_17_testes_seguranca` | Carga do início do semestre, token, segurança e exclusão de conta: consequências retornam no lançamento. A Bia lê o aviso sobre os dados (`st_aviso_bia`); o envio às lojas é na quinta. |
+| 8 | [Lançamento](#cena-18) · `st_18_lancamento` | Liberação gradual, aprovação das lojas, pico do semestre e demo day. O histórico da oficina define resultado técnico; decisões anteriores mudam dificuldades narradas. Na quarta vêm o plantão (`st_plantao_quarta`) e a frase que a Bia segue ao pé da letra; na quinta, a volta pelo túnel (`st_tunel_volta`). |
 
 ## Navegação, rotina e atividades comuns
 

@@ -27,7 +27,7 @@ label scene_14_discussao_arquitetura:
     $ advance_minutes(2)
 
     show developer_coding neutral at sa_lugar(right_zoom)
-    developer_coding "Eu sempre digo: sistema bom é o que a equipe consegue manter. Moda a gente vê depois. Primeiro ele tem que ficar de pé e dar pra entender." id scene_14_discussao_arquitetura_cdbef196
+    developer_coding "O que me preocupa é a gente abrir esse código daqui a um ano e não conseguir mexer sem derrubar tudo. Se tá na moda, pra mim tanto faz. Tem que ficar de pé e dar pra entender." id scene_14_discussao_arquitetura_cdbef196
 
     show developer_test enthusiastic at sa_lugar(center_zoom)
     developer_test "Pra testar, quanto mais modular e desacoplado, melhor! Eu automatizo cada pedaço e acho o bug mais rápido." id scene_14_discussao_arquitetura_cd9d83ae
@@ -60,7 +60,7 @@ label scene_14_discussao_arquitetura:
     show developer_coding serious at sa_lugar(right_zoom)
     developer_project "Agora, o que vocês preferem? Monolito, que é mais simples e mais fácil de entender, ou microsserviços, já pensando em crescer depois?" id scene_14_discussao_arquitetura_83caf8fe
 
-    developer_coding "Monolito é mais fácil de implantar e de debugar. Menos dependência, menos dor de cabeça no começo." id scene_14_discussao_arquitetura_e98255a6
+    developer_coding "Com o monolito eu tenho menos dependências pra resolver no começo. Fica mais fácil implantar e debugar também." id scene_14_discussao_arquitetura_e98255a6
     show developer_test thinking at sa_lugar(center_zoom)
     developer_test "Mas com microsserviços eu testo cada um separado! E dá pra escalar só a parte crítica, sem mexer no sistema todo." id scene_14_discussao_arquitetura_d2c9aa86
 
@@ -75,21 +75,21 @@ label scene_14_discussao_arquitetura:
     # Player input: decisão arquitetural (flag para próximas cenas)
     menu (tipo="trabalho"):
         "Qual abordagem você sugere?"
-        "Defendo o monolito, priorizando simplicidade e entrega rápida.":
+        "Eu começaria com um monolito. É mais simples e dá pra entregar logo.":
             $ flag_arquitetura = "monolito"
             show developer_project serious at sa_lugar(left_zoom)
             developer_project "Vai ser mais fácil pra quem entrar no projeto depois. Mas a documentação tem que ser clara." id scene_14_discussao_arquitetura_6c3116ae
             show developer_coding thinking at sa_lugar(right_zoom)
             developer_coding "Menos armadilha no caminho. Gostei." id scene_14_discussao_arquitetura_80d98bd0
             play sound "audio/effects/feedback_positive.ogg"
-        "Sugiro microsserviços, pensando na escalabilidade futura.":
+        "Eu iria de microsserviços, pensando em como o sistema vai crescer depois.":
             $ flag_arquitetura = "microsservicos"
             show developer_test enthusiastic at sa_lugar(center_zoom)
             developer_test "Adoro! Vai dar pra brincar com teste automatizado em cada serviço. Só que a integração entre eles tem que ficar caprichada." id scene_14_discussao_arquitetura_7cb01b1e
             show developer_ai positive at sa_lugar(right_zoom2)
             developer_ai "Com a nuvem bem configurada, cada módulo cresce conforme o uso. A gente só precisa bolar um jeito bom de monitorar isso tudo." id scene_14_discussao_arquitetura_f6b3c5c0
             play sound "audio/effects/feedback_positive.ogg"
-        "Proponho uma abordagem híbrida, com base em modularização progressiva.":
+        "Eu tentaria um híbrido: começa junto e vai separando os módulos aos poucos.":
             $ flag_arquitetura = "hibrido"
             show developer_project thinking at sa_lugar(left_zoom)
             developer_project "Interessante. A gente começa simples e vai separando os módulos críticos aos poucos." id scene_14_discussao_arquitetura_c345e317
@@ -108,7 +108,7 @@ label scene_14_discussao_arquitetura:
     developer_coding "Qualquer uma tem seu lado ruim. Eu quero saber onde vai doer e deixar anotado por que a gente escolheu." id scene_14_discussao_arquitetura_764ef1cc
 
     show developer_test confident at sa_lugar(center_zoom)
-    developer_test "E os critérios de aceitação da arquitetura, já anotou? Fácil de integrar, coberta por teste, monitorada e com rollback automático." id scene_14_discussao_arquitetura_92509559
+    developer_test "Já anotou os critérios de aceitação da arquitetura? A gente precisa conseguir integrar sem dificuldade, cobrir com testes, monitorar e fazer o rollback automático." id scene_14_discussao_arquitetura_92509559
 
     show developer_project thinking at sa_lugar(left_zoom)
     developer_project "No banco, eu quero índice pra CPF e pra data de exame, e um campo ativo, pra busca ficar rápida. E versão em cada registro, porque em histórico clínico a gente não apaga nada por cima." id scene_14_discussao_arquitetura_90132057
@@ -186,7 +186,7 @@ label scene_14_discussao_arquitetura:
                 doutora_1 "A especificação é da semana passada. E eu continuo copiando número por número na mão. Isso não some só porque ninguém anotou."
                 show developer_coding thinking
                 developer_coding "Ela tem razão. Requisito muda. O que a gente precisa é mostrar o que essa mudança custa e combinar o que vem primeiro."
-                "{i}Recusar sem conversa fecha a porta para uma necessidade real. Vale pensar de novo.{/i}"
+                "{i}A médica ainda vai passar horas copiando os números. O que vocês poderiam combinar com ela?{/i}"
             "Entregar primeiro o autosave e as escalas. Investigar a integração na próxima rodada." (ajuda=True, orientacao=_("Entregar autosave e escalas primeiro preserva o trabalho combinado e os testes. A integração continua registrada para investigação; a limitação é adiar esse novo recurso sem prometer uma data.")):
                 $ decisao("saude_negociacao_escopo", True)
                 doutora_1 "Tudo bem. Sigo com as planilhas por enquanto, mas quero participar dessa investigação."

@@ -68,7 +68,7 @@ init 7 python:
         """A primeira etapa que ainda pode abrir, desta semana em diante, pela mesma regra do mapa."""
         if favor_id not in FAVORES_HISTORIAS:
             return None
-        semana = max(1, store.im_semana_atual or cel_semana())
+        semana = favor_semana_aberta()
         for etapa in favor_etapas_ids(favor_id):
             if etapa.startswith("filme_"):
                 continue
@@ -138,81 +138,3 @@ init 7 python:
         """Objetos emprestados deste favor que ainda estão com a pessoa."""
         return [(__(FAVORES_HISTORIAS_ITENS[i]["nome"]), r["dono"]) for i, r in _favor_itens().items()
                 if r.get("favor") == favor_id and r["estado"] == "emprestado" and i in FAVORES_HISTORIAS_ITENS]
-
-
-screen favor_proximo_passo(favor_id, concluido, tamanho, pequeno):
-    # No alto do cartão: o que falta, onde, com quem e até quando.
-    $ onde = favor_aonde(favor_id)
-    $ devolver = favor_a_devolver(favor_id)
-    # Depois de concluído e sem nada a devolver, a continuação é só um convite.
-    $ convite = concluido and not devolver and onde and onde["id"] == "continuidade"
-    if onde or devolver:
-        frame:
-            style "empty"
-            background Solid("#e8e2cf")
-            padding (20, 16)
-            xsize 1140
-            vbox:
-                spacing 10
-                if onde:
-                    text ((__("Se der vontade: ") if convite else __("Agora: ")) + onde["etapa"]) style "nb_documento_texto" size tamanho bold True id ("favor_agora_" + favor_id) substitute False
-                    hbox:
-                        spacing 18
-                        for cid in onde["gente"][:3]:
-                            add im_retrato(cid, 84) yalign 0.5
-                        vbox:
-                            yalign 0.5
-                            xsize 760
-                            text onde["sala"] style "nb_documento_texto" size pequeno bold True substitute False
-                            text onde["quando"] style "nb_documento_texto" size pequeno substitute False
-                            text onde["custo"] style "nb_documento_meta" size pequeno substitute False
-                            if onde["motivo"]:
-                                text onde["motivo"] style "nb_documento_texto" size pequeno bold True id ("favor_motivo_" + favor_id) substitute False
-                for nome, dono in devolver:
-                    text __("O que ficou comigo: {nome}, de {dono}.").format(nome=nome, dono=dono) style "nb_documento_texto" size pequeno substitute False
-                if onde:
-                    textbutton _("Ver no mapa"):
-                        style "nb_botao"
-                        id ("favor_mapa_" + favor_id)
-                        action Show("mapa_aonde", favor_id=favor_id)
-
-screen favores_lista():
-    $ cartoes = favores_painel_dados()
-    $ jardim = favor_jardim_dados()
-    $ tamanho = 34 if texto_maior_ativo() else 28
-    $ pequeno = 28 if texto_maior_ativo() else 23
-    if encontro_situacao() == "pode":
-        use encontro_cartao(tamanho)
-    if not cartoes and not jardim:
-        text _("Você ainda não combinou nenhum favor.") style "nb_texto" size tamanho
-        text _("Quando aceitar ajudar alguém, o combinado fica guardado aqui.") style "nb_dica"
-    for favor in cartoes:
-        frame:
-            style "nb_documento"
-            hbox:
-                spacing 24
-                add favor["icone"]:
-                    xysize (88, 88)
-                    alt _(favor["alt"])
-                vbox:
-                    spacing 10
-                    xsize 1140
-                    text _(favor["titulo"]) style "nb_documento_titulo"
-                    text (_("Aceito · semana {semana}").format(semana=favor["semana"]) + (_(" · concluído") if favor["concluido"] else _(" · em andamento"))) style "nb_documento_meta"
-                    use favor_proximo_passo(favor["id"], favor["concluido"], tamanho, pequeno)
-                    text _(favor["resumo"]) style "nb_documento_texto" size tamanho
-                    for titulo, situacao in favor["etapas"]:
-                        text (titulo + " · " + situacao) style "nb_documento_meta" size pequeno substitute False
-                    for nome, situacao in favor["objetos"]:
-                        text (nome + " · " + situacao) style "nb_documento_meta" size pequeno substitute False
-    if jardim:
-        frame:
-            style "nb_documento"
-            vbox:
-                spacing 10
-                text _("Jardim do prédio da Joice") style "nb_documento_titulo"
-                text _("Uma visita ao gato do jardim, independente de qualquer favor aceito.") style "nb_documento_texto" size tamanho
-                if jardim["nome"]:
-                    text _("Apelido combinado entre vocês: {nome}").format(nome=jardim["nome"]) style "nb_documento_meta" size pequeno substitute False
-                if jardim["tigela"]:
-                    text _("A tigela foi entregue à pessoa responsável.") style "nb_documento_meta" size pequeno

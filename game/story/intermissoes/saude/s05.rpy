@@ -40,7 +40,7 @@ label im_saude_ajudar_developer_coding:
     "{i}Ninguém sabe. Quem criou a rotina já saiu da empresa, e o wiki não fala dela.{/i}"
     developer_coding "Então ele fica lento à tarde, reinicia de madrugada e amanhece novinho. E todo mundo acha normal!"
     show developer_coding serious
-    developer_coding "Espera aí. Se reinicia todo dia, o que cresce devagar nunca passa de um dia."
+    developer_coding "Espera aí. Se ele reinicia todo dia, ninguém sabe como ele fica depois de dois, três dias ligado."
     developer_coding "Pode ter alguma coisa enchendo a memória aos poucos, e a gente nunca vê, porque o reinício limpa antes."
     menu (tipo="conversa"):
         "Perguntar se não é melhor desligar a rotina agora":
@@ -71,7 +71,7 @@ label .revisao:
     "{i}Ele corrige as duas coisas e escreve um teste para cada uma antes de subir de novo.{/i}"
     show developer_coding neutral
     $ cam25_sai()
-    developer_coding "Revisão boa é assim, com a pergunta que eu não tinha feito."
+    developer_coding "Era por isso que eu queria outra pessoa olhando. Eu não tinha nem pensado em perguntar isso."
     hide developer_coding
     with dissolve
     return
@@ -125,7 +125,7 @@ label im_saude_s5_ajudar_developer_security:
         "Perguntar se isso não é caso de advertência":
             developer_security "Se eu brigo com a recepção, amanhã ela arruma outra senha. Se eu conserto o perfil, ela usa a dela."
         "Perguntar o que ele vai fazer agora":
-            developer_security "Nada com pressa. Log a gente lê duas vezes antes de apontar pra alguém."
+            developer_security "Vou conferir o log mais uma vez. Quero ter certeza do que aconteceu antes de falar que foi alguém da recepção."
             developer_security "Primeiro eu anoto o que vi, do jeito que tava. Depois isso entra na revisão dos papéis de acesso."
     if pista_tem("saude_p_papeis"):
         "{i}Você conta, com cuidado, que já tinha visto a cena na recepção do ambulatório, ao lado da [NOME_DOUTORA_2].{/i}"

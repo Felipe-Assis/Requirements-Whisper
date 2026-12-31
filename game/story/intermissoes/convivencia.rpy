@@ -35,7 +35,8 @@ label convivencia_encontro(encontro_id=None):
     $ convivencia_registrar(cv_id)
     $ convivencia_assunto_registrar(cv_id)
     call convivencia_trocar_contato(cv_encontro["cid"])
-    "{i}Vocês conversam mais um pouco e se despedem.{/i}"
+    if cv_id != "rafa_cozinha":  # em casa ninguém se despede
+        "{i}Vocês conversam mais um pouco e se despedem.{/i}"
     $ setattr(store, "disponivel_" + cv_encontro["cid"], cv_disponivel)
     $ cam25_corta()
     $ favor_cena_limpar()
@@ -68,13 +69,13 @@ label convivencia_nina_cafe:
 
 label convivencia_nina_cine:
     "{i}[NOME_FAVOR_NINA] está no foyer com a programação aberta. Ela acompanha uma sinopse com o dedo.{/i}"
-    favor_nina "Hoje eu escolho pelo filme. Se alguém perguntar da roupa, vou dizer que o figurino da plateia já tá resolvido."
+    favor_nina "Hoje eu escolho pelo filme mesmo. Se alguém reparar na minha roupa, eu finjo que nem ouvi! Já passei a semana inteira pensando nisso." id convivencia_nina_cine_8a79d8c1
     favor_nina "Gosto quando a história deixa uma pergunta no ar. Só não gosto quando o som é tão ruim que a gente nem ouve qual era a pergunta."
     $ g2_passeio_camera("nina_cine", 1)
     menu (tipo="conversa"):
         "Você prefere sair discutindo o final?":
             favor_nina "Muito. Mesmo quando parece que eu e a outra pessoa vimos dois filmes diferentes na mesma tela."
-            favor_nina "E melhor ainda se tiver um banco do lado de fora. Em pé, a discussão vira tchau em três frases."
+            favor_nina "E se tiver um banco lá fora, melhor ainda. Se a gente fica em pé, mal começa a conversar e já tá todo mundo indo embora."
         "Eu gosto de terminar a sessão em silêncio":
             favor_nina "Também vale. Dá pra guardar a primeira impressão sem ter que defender uma tese na porta."
             favor_nina "Depois, se quiser, me manda uma cena que ficou na cabeça. Uma só já dá conversa."
@@ -99,7 +100,7 @@ label convivencia_aline_galeria:
             favor_aline "Essa janela torta. Parece que alguém abriu pra ouvir a rua, e nem ligou se a casa tava arrumada."
             favor_aline "Pronto, você perguntou uma coisa e eu descobri por que tô parada aqui há tanto tempo."
         "Você pode contar por que escolheu, junto do presente":
-            favor_aline "Uma dedicatória, sem explicar como a pessoa tem que gostar da imagem. Isso eu consigo."
+            favor_aline "Ah, posso escrever uma dedicatória. Eu conto por que escolhi essa aqui e deixo a pessoa gostar do jeito dela."
             favor_aline "E nada de escrever no verso sem perguntar pra galeria. Já aprendi a desconfiar das minhas ideias com cola."
     return
 
@@ -114,7 +115,7 @@ label convivencia_aline_orla:
             favor_aline "No começo eu fazia uma lista de coisas pra descansar. Aí virou mais uma lista pra cumprir."
             favor_aline "Agora eu tento começar sentando. O resto eu vejo depois."
         "Podemos ficar um pouco olhando a água":
-            favor_aline "Boa. E, se me aparecer uma ideia, ela que espere a água terminar o que tá fazendo."
+            favor_aline "Boa. E se eu tiver alguma ideia agora, me lembra que eu vim aqui pra olhar a água."
             "{i}Vocês passam um momento sem preencher o silêncio.{/i}"
     $ g2_passeio_camera("aline_orla", 2)
     favor_aline "Obrigada por parar aqui. Foi bom ter uma conversa em que eu não terminei distribuindo tarefa."
@@ -138,7 +139,7 @@ label convivencia_guto_praca:
     if cv_lembranca == "prato":
         favor_guto "Depois daquele jantar de um prato só, eu aprendi a perguntar quem cozinha antes de chamar gente. Agora eu pergunto até se o banco da praça é de alguém!"
     elif cv_lembranca == "partes":
-        favor_guto "Desde o jantar, eu pergunto o que cada um traz antes de mandar o convite. Com promessa eu não faço mais conta de pão."
+        favor_guto "Desde o jantar, antes de mandar o convite eu pergunto o que cada um vai trazer. Se me dizem ‘vou ver’, eu já sei que preciso comprar o pão."
     elif cv_lembranca == "turnos":
         favor_guto "Desde o jantar, eu combino o segundo grupo antes de mandar o convite. É bem mais fácil do que correr atrás de cadeira depois."
     favor_guto "Se você souber de um livro curto, me indica depois? Mas curto de verdade, sem roubar no tamanho da letra."
@@ -155,7 +156,7 @@ label convivencia_guto_cine:
             favor_guto "Mandar um áudio pro grupo errado, torcer pra ninguém ouvir e receber uma resposta de seis minutos."
             favor_guto "É um exemplo totalmente hipotético, tá? Respeita a pesquisa."
         "Eu escolheria pelo cartaz":
-            favor_guto "Já fiz isso e saí de um filme que não tinha nada a ver! O cartaz sabia guardar segredo."
+            favor_guto "Já fiz isso uma vez. Fui pelo cartaz e, quando saí da sala, fiquei pensando se eu tinha entrado no filme certo!"
             favor_guto "Hoje eu vou ler a sinopse. Quero pelo menos saber em que tipo de confusão eu tô entrando."
     $ g2_passeio_camera("guto_cine", 2)
     $ renpy.dynamic("cv_lembranca")
@@ -214,15 +215,15 @@ label convivencia_antonio_cafe:
             favor_malu "Boa. Se eu começar a marcar o tempo no ponto de ônibus, viro instrutor de novo sem querer."
             favor_malu "Vou deixar uma bem lenta no fim, só pro corpo entender o recado."
         "Uma música para cantar junto":
-            favor_malu "A janela do ônibus vai conhecer minha carreira de cantor! Prometo cantar baixo no primeiro refrão."
+            favor_malu "Ih, eu vou acabar cantando no ônibus! Pelo menos no primeiro refrão eu prometo cantar baixinho."
             favor_malu "Depois me manda a sua. Pode ser qualquer uma de que você goste, não precisa impressionar ninguém."
     $ g2_passeio_camera("antonio_cafe", 2)
     $ renpy.dynamic("cv_lembranca")
     $ cv_lembranca = convivencia_lembranca("antonio_cafe")
     if cv_lembranca == "observar":
-        favor_malu "Lembrei da sua visita ao grupo. Você ficou só observando a montagem, sem atrapalhar quem passava. Foi um ótimo jeito de chegar."
+        favor_malu "Lembrei de quando você veio conhecer o grupo. Você ficou ali vendo a gente montar tudo e deixou o caminho livre pro pessoal passar. Foi bom ter você lá."
     elif cv_lembranca == "conversa":
-        favor_malu "Lembrei da sua visita ao grupo. Você entrou na conversa e nem precisou contar nada de saúde. Foi um ótimo jeito de chegar."
+        favor_malu "Lembrei de quando você veio conhecer o grupo. Foi bom ter você lá na conversa, viu? E deu pra participar sem ter que contar nada sobre a sua saúde."
     return
 
 
@@ -262,7 +263,7 @@ label convivencia_bento_aterro:
     $ renpy.dynamic("cv_lembranca")
     $ cv_lembranca = convivencia_lembranca("bento_aterro")
     if cv_lembranca == "caminhar":
-        favor_bento "O Pingo ainda para pra ler aquele cantinho da rua de acesso. Hoje a guia ficou em casa, e a pressa também."
+        favor_bento "O Pingo ainda para pra ler aquele cantinho da rua de acesso. Hoje eu deixei a guia em casa e tô sem pressa nenhuma."
     elif cv_lembranca == "curto":
         favor_bento "Naquele rolezinho que a gente deu junto, quem mandava no passo era o Pingo. Hoje sou eu, e eu escolhi essa sombra."
     elif cv_lembranca == "banco":
@@ -298,7 +299,7 @@ label convivencia_dora_feira:
         "O que ela tem de especial?":
             favor_dora "Ela cabe bem na mão. Parece bobagem, até você ter uma linda que é quase impossível de segurar."
         "Se combinar com uma que você já tem, vira um par":
-            favor_dora "Gostei. Par que combina sem ser igual dá menos trabalho pra minha cristaleira imaginária."
+            favor_dora "Ah, gostei. E nem precisa ser igualzinha à outra. Até parece que eu tenho cristaleira em casa pra guardar jogo de xícara."
     $ g2_passeio_camera("dora_feira", 2)
     favor_dora "Vou dar outra volta antes de decidir. Se ela ainda estiver aqui, a gente continua a conversa."
     return
@@ -306,11 +307,11 @@ label convivencia_dora_feira:
 
 label convivencia_iara_cine:
     "{i}No saguão do cineclube, [NOME_FAVOR_IARA] compara a programação com a tabela de ônibus no celular.{/i}"
-    favor_iara "Tô procurando uma sessão que termine antes do último ônibus que me serve. Meu gosto pra filme já aprendeu a ler tabela de horário."
+    favor_iara "Tô vendo se dá tempo de pegar o último ônibus quando o filme acabar. Agora eu olho o horário do ônibus antes até de ver qual é o filme."
     $ g2_passeio_camera("iara_cine", 1)
     menu (tipo="conversa"):
         "Você prefere um filme curto?":
-            favor_iara "Curto, se ele tiver o que dizer naquele tempo. Filme comprido também pode passar rápido. O trajeto da volta é que não encurta."
+            favor_iara "Gosto de curta quando dá tempo de contar a história. Tem filme comprido que eu nem vejo passar, mas depois ainda tem aquele caminho todo até em casa."
         "O que você gosta de reparar na tela?":
             favor_iara "Na luz das janelas. É uma distração bem específica. Às vezes eu preciso rever uma fala porque fiquei olhando a parede."
     $ g2_passeio_camera("iara_cine", 2)
@@ -397,7 +398,7 @@ label convivencia_celina_praca:
 
 label convivencia_tomas_orla:
     "{i}[NOME_COPA_TOMAS] caminha pela orla e diminui o passo para acompanhar você.{/i}"
-    copa_tomas "Hoje eu saí sem a prancheta. Minha mão levou um quarteirão pra entender que não faltava nada."
+    copa_tomas "Hoje eu saí sem a prancheta. Andei um quarteirão inteiro com a mão vazia, achando que tinha esquecido alguma coisa!"
     $ g2_passeio_camera("tomas_orla", 1)
     menu (tipo="conversa"):
         "O que você faz quando não está organizando jogo?":
@@ -443,7 +444,7 @@ label convivencia_danilo_cafe_lembranca:
 
 label convivencia_renato_galeria:
     "{i}No corredor da galeria, [NOME_COPA_RENATO] está de frente para uma imagem, com o celular guardado no bolso.{/i}"
-    copa_renato "Hoje não tem relato nem foto pra grupo nenhum. Tô tentando olhar uma imagem sem pensar na legenda. Tá osso."
+    copa_renato "Hoje não tem relato nem foto pra grupo nenhum. Tô tentando olhar uma imagem sem pensar na legenda. Tá osso!" id convivencia_renato_galeria_c4595ebe
     $ g2_passeio_camera("renato_galeria", 1)
     menu (tipo="conversa"):
         "Qual imagem te segurou aqui?":
@@ -494,6 +495,7 @@ label convivencia_ivo_praca:
             saude_npc_ivo "É um nome muito respeitável. Diz exatamente o que me trouxe até aqui."
     $ g2_passeio_camera("ivo_praca", 2)
     saude_npc_ivo "Eu gosto de vir devagar. Tem gente que só passa pela praça, e eu venho pra ficar."
+    call jogos_papo_ivo from _jogos_papo_ivo
     return
 
 
@@ -522,6 +524,7 @@ label convivencia_joana_cafe:
             st_npc_joana "Gosto. Só não me pede a moral da história antes de eu acabar, que eu também tô descobrindo."
     $ g2_passeio_camera("joana_cafe", 2)
     st_npc_joana "Depois me indica alguma coisa de que você gostou. Conto, crônica, o que tiver ficado na cabeça."
+    call jogos_papo_joana from _jogos_papo_joana
     return
 
 

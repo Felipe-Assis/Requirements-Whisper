@@ -39,14 +39,14 @@ label cartaz_sopa:
     call mensagem_recebida_entrada("favor_guto") from _cartaz_sopa_mensagem
     show favor_guto portrait at retrato_remoto
     with dissolve
-    favor_guto "(mensagem) Fala! Fiz o cartaz da sopa. Vem ver aqui na cozinha? Preciso de um olho q não seja o meu 😅"
+    favor_guto "(mensagem) fala! Fiz o cartaz da sopa. Vem ver aqui na cozinha? Já olhei tanto q nem sei mais se ficou bom 😅"
     $ papo_guardar("favor_guto", "chega:sopa_cartaz")
     menu (tipo="conversa"):
         "Ir até a cozinha ver o cartaz":
-            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("Tô descendo"))
+            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("tô descendo"))
         "Responder que hoje você vai dormir cedo":
-            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("Hoje eu vou dormir cedo"))
-            favor_guto "(mensagem) Blz, a gente se vira. Quinta tem sopa, hein"
+            $ papo_responder("favor_guto", "sopa_cartaz:eu", _("hoje eu vou dormir cedo"))
+            favor_guto "(mensagem) blz, a gente se vira. Quinta tem sopa, hein"
             $ papo_guardar("favor_guto", "sopa_cartaz:2")
             hide favor_guto
             scene black
@@ -87,7 +87,7 @@ label .cozinha:
         "Chamar Joice para ver o cartaz de perto":
             $ cartaz_foto = False
             "{i}Você escreve que Guto fez um cartaz e que ela precisa ver uma coisa.{/i}"
-            $ papo_responder("joice", "joice_cartaz:eu", _("O Guto fez um cartaz pra sopa e você precisa ver uma coisa. Vem aqui na cozinha?"))
+            $ papo_responder("joice", "joice_cartaz:eu", _("o Guto fez um cartaz pra sopa e tem uma coisa que vc precisa ver. Vem aqui na cozinha?"))
         "Mandar uma foto e deixar que ela decida se vem":
             $ cartaz_foto = True
             "{i}Você manda a foto do cartaz, sem explicar. Os três pontinhos aparecem, somem e aparecem de novo.{/i}"
@@ -97,11 +97,11 @@ label .cozinha:
     with dissolve
     # Quem a chamou "com urgência" para a conta da sopa ouve isso dela agora.
     if favor_historia_valor("conta_sopa", "convite_joice") != "vago":
-        joice "(mensagem) Ué. Essa folha é minha?? Tô indo aí"
+        joice "(mensagem) ué, essa folha é minha?? Tô indo aí"
     elif cartaz_foto:
-        joice "(mensagem) Outro dia era urgente, hoje nem legenda tem kkk Pera. Essa folha é minha?? Tô indo aí"
+        joice "(mensagem) outro dia era urgente, hoje nem legenda tem kkk pera, essa folha é minha?? Tô indo aí"
     else:
-        joice "(mensagem) Olha, dessa vez vc explicou kkk Pera. Essa folha é minha?? Tô indo aí"
+        joice "(mensagem) olha, dessa vez vc explicou kkk pera, essa folha é minha?? Tô indo aí"
     $ papo_guardar("joice", "joice_cartaz")
     hide joice
     with dissolve
@@ -188,7 +188,7 @@ label .cozinha:
     with corte_de_plano
     if cartaz_sopa_pronto:
         joice "Ficou meio torto, e eu gostei assim."
-        favor_guto "E tem o nome de quem fez. Os dois."
+        favor_guto "E olha ali no canto, dessa vez tem o nome de quem fez: o da Joice e o meu!"
     else:
         "{i}Guto cola o que falta, e você prende o cartaz na porta do armário. No canto de baixo, com duas letras diferentes, está escrito: Joice e Guto.{/i}"
     if "rafa" in cartaz_ajuda:
@@ -245,18 +245,18 @@ label cartaz_sopa_convite_rafa:
     call mensagem_recebida_entrada("npc_roommate") from _cartaz_sopa_mensagem_rafa
     show npc_roommate portrait at retrato_remoto
     with dissolve
-    npc_roommate "(mensagem) Ei, desce na cozinha. O Guto, aquele q faz a sopa de quinta, quer opinião num cartaz"
+    npc_roommate "(mensagem) ei, desce na cozinha. O Guto, aquele q faz a sopa de quinta, quer opinião num cartaz"
     $ papo_guardar("npc_roommate", "chega:rafa_cartaz")
-    npc_roommate "(mensagem) Eu disse q tava bom e ele não acreditou"
+    npc_roommate "(mensagem) eu disse q tava bom e ele não acreditou 😂"
     $ papo_guardar("npc_roommate", "rafa_cartaz:2")
     menu (tipo="conversa"):
         "Ir até a cozinha ver o cartaz":
-            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("Tô descendo"))
+            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("tô descendo"))
             hide npc_roommate
             return True
         "Responder que hoje você vai dormir cedo":
-            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("Hoje eu vou dormir cedo"))
-            npc_roommate "(mensagem) Blz. Então ele vai ter q acreditar em mim"
+            $ papo_responder("npc_roommate", "rafa_cartaz:eu", _("hoje eu vou dormir cedo"))
+            npc_roommate "(mensagem) blz, então ele vai ter q acreditar em mim"
             $ papo_guardar("npc_roommate", "rafa_cartaz:3")
             hide npc_roommate
             scene black

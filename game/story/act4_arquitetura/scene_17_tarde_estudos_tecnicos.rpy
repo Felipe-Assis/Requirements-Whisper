@@ -51,7 +51,7 @@ label scene_17_tarde_estudos_tecnicos:
         "O que significa 'code review'?"
         "Revisão do código por um colega para identificar melhorias e evitar bugs." (ajuda=True, orientacao=_("No code review, outra pessoa examina a alteração para encontrar defeitos e melhorar o entendimento. Isso complementa os testes e não se resume a comentários ou medição de desempenho.")):
             $ acertos_quiz += 1
-            "Exato! Revisão colaborativa aumenta a qualidade."
+            "Exato! Quem revisa pode encontrar um erro que passou despercebido por quem escreveu o código." id scene_17_tarde_estudos_tecnicos_ffbce705
         "Adicionar comentários bonitos no código.":
             "No code review, outra pessoa lê o que mudou e aponta o que precisa de ajuste. Comentário pode fazer parte disso."
         "Testar a performance do sistema.":
@@ -67,7 +67,7 @@ label scene_17_tarde_estudos_tecnicos:
                 "O que é TDD (Test Driven Development)?"
                 "Desenvolver testes antes do código de produção." (ajuda=True, orientacao=_("No TDD, um teste explicita primeiro o comportamento esperado. Em seguida se escreve o código que o faz passar; testar apenas no fim não orienta a implementação da mesma forma.")):
                     $ acertos_extra += 1
-                    "Correto! TDD orienta o desenvolvimento pela validação constante."
+                    "Correto! No TDD, você escreve o teste primeiro e depois vai conferindo se o código faz o que o teste pede." id scene_17_tarde_estudos_tecnicos_69c29a96
                 "Testar apenas depois de tudo pronto.":
                     "Errado! No TDD, primeiro você escreve o teste. Depois, o código pra passar nele."
                 "É um relatório de bugs.":
@@ -110,9 +110,9 @@ label scene_17_tarde_estudos_tecnicos:
         $ inventario.append("medalha_estudioso")
         play sound "audio/effects/recompensa.ogg"
     elif total_acertos >= (total_perguntas // 2):
-        "Bom desempenho! Continue praticando para afiar ainda mais o conhecimento."
+        "Você foi bem! Vale praticar mais um pouco com as questões que deixaram dúvida."
     else:
-        "Valeu o esforço! O importante é nunca parar de aprender."
+        "Valeu o esforço! Agora dá para voltar às anotações e rever o que não ficou claro." id scene_17_tarde_estudos_tecnicos_7f557928
 
     menu (tipo="conversa"):
         "Quer se aprofundar em alguma coisa?"

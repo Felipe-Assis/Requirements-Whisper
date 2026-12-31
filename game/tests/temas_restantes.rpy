@@ -495,6 +495,12 @@ testsuite temas_restantes:
         pause 0.8
         screenshot rw_insp.cap("startup_5_taina")
         assert eval aprendizagem["st_vc_ok_codigo"] == (codigo == "A ideia.")
+        # O aviso às 212 pessoas: escolher a primeira frase e ler como ficou.
+        advance until screen "choice"
+        pause 0.5
+        click id "choice_opcao_0"
+        advance until screen "av_documento_tela"
+        click id "av_documento_voltar"
         advance until "Fim do trecho."
         assert eval "st_extra_prototipo" in registros and registros_contagem() == rw_antes
 
@@ -569,8 +575,8 @@ testsuite temas_restantes:
         parameter (convite, recado, tarefa, guto, mensagem, lia) = [
             ("vago", "Chamar Joice", "lavar", "Aquela do ‘é urgente’", "dessa vez vc explicou", "No jantar você lavou a louça"),
             ("vago", "Mandar uma foto", "mesa", "Aquela do ‘é urgente’", "hoje nem legenda tem", "No jantar você pôs a mesa"),
-            ("claro", "Mandar uma foto", "mesa", "Eu conheço a Joice", "Ué. Essa folha é minha??", "No jantar você pôs a mesa"),
-            ("nenhum", "Chamar Joice", "lavar", "O desenho tem dona?", "Ué. Essa folha é minha??", "No jantar você lavou a louça")]
+            ("claro", "Mandar uma foto", "mesa", "Eu conheço a Joice", "ué, essa folha é minha??", "No jantar você pôs a mesa"),
+            ("nenhum", "Chamar Joice", "lavar", "O desenho tem dona?", "ué, essa folha é minha??", "No jantar você lavou a louça")]
         $ contato_favor_guto = True
         $ rw_tr.rota("saude")
         $ rw_tr.vinculos(True, True, tarefa)

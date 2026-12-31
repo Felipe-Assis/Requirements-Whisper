@@ -52,7 +52,7 @@ label cidade_oficina:
             $ cidade_oficina_escolher("escuta")
             show developer_quality thinking
             "{i}Você faz o papel de visitante e outra pessoa lê o convite. A dúvida é simples: a atividade precisa de inscrição ou basta chegar? Vocês anotam a pergunta antes de desenhar uma solução.{/i}"
-            developer_quality "Uma pergunta concreta assim ajuda a não encher o cartaz com a resposta errada."
+            developer_quality "Imagina a gente encher o cartaz de coisa e a pessoa continuar sem saber se precisa se inscrever!"
         "Experimentar duas versões do cartaz":
             $ cidade_oficina_escolher("prototipo")
             show developer_quality thinking

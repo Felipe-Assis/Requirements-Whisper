@@ -25,19 +25,19 @@ label joice_tintas:
     call mensagem_recebida_entrada("joice") from _joice_tintas_mensagem
     show joice portrait at retrato_remoto
     menu (tipo="conversa"):
-        joice "(mensagem) Tá no campus? Abri minhas tintas aqui na sala de estudo e metade secou 😭 Vem salvar o resto comigo?"
+        joice "(mensagem) tá no campus? Abri minhas tintas aqui na sala de estudo e metade secou 😅 Vem salvar o resto comigo?"
         "Ir para a sala de estudo":
             $ papo_guardar("joice", "chega:joice_tintas%d" % tintas_convites)
-            $ papo_responder("joice", "joice_tintas%d:eu" % tintas_convites, _("Tô indo"))
-            joice "(mensagem) Vem logo que o amarelo tá nas últimas"
+            $ papo_responder("joice", "joice_tintas%d:eu" % tintas_convites, _("tô indo"))
+            joice "(mensagem) vem logo que o amarelo tá nas últimas"
             $ papo_guardar("joice", "joice_tintas%d:2" % tintas_convites)
             hide joice
             with dissolve
             call joice_tintas_mesa from _joice_tintas_mesa
         "Dizer que hoje não dá":
             $ papo_guardar("joice", "chega:joice_tintas%d" % tintas_convites)
-            $ papo_responder("joice", "joice_tintas%d:eu" % tintas_convites, _("Hoje não dá"))
-            joice "(mensagem) Tranquilo! Vou salvando o que der por aqui"
+            $ papo_responder("joice", "joice_tintas%d:eu" % tintas_convites, _("hj não dá"))
+            joice "(mensagem) tranquilo! Vou salvando o que der por aqui"
             $ papo_guardar("joice", "joice_tintas%d:2" % tintas_convites)
             hide joice
             with dissolve
