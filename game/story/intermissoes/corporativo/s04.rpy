@@ -217,6 +217,7 @@ label im_corporativo_s4_descansar_refeitorio:
     return
 
 label im_corporativo_s4_descansar_aterro:
+    $ mar_aterro()
     "{i}Quinze minutos a pé e a torre fica para trás. No começo da tarde, o Aterro é quase só sol, gramado e gente correndo de boné.{/i}"
     if energia_cansaco():
         "{i}Você acha uma árvore de copa larga e senta na grama. O vento da baía faz o que o café não conseguiu.{/i}"
