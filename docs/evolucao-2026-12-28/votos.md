@@ -685,3 +685,9 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > Vozes esta parado? Sons novos tambem? Mas isso para portugues ou ingles? Para portugues eu ja nao havia aprovado e ja tinhamos algumas amostras? E inicialmente iamos colocar as falas em algumas cenas importantes e/ou de introdução de alguns personagens ou cenários?
 
 **Situação:** ele tem razão. A gravação em português está aprovada desde 29/12 ("Sim, pode gravar o jogo assim"). Ela parou em 30/12 porque a tarefa foi interrompida; ele nunca escreveu um pedido para parar. Respondido, com a pergunta se pode religar.
+
+> Por favor, vá documentando as coisas, changelog, aprendizados, docs, specs, etc. consulte as coisas e os htmls para nao se perder ou regredir e voltar o q ja foi decidido
+
+> Sim, a narração não tem voz por enquanto. as cenas propostas estão ok. pode pensar em alguma interação com voz para os demais personagens, não? Já não tínhamos definido vozes para todo mundo? Está documentado? Importante todo mundo falar ao menos algumas vezes (3 falas talvez? ~ isso no caso de cenas nao estarem totalmente voiced e para npcs secundarios como nos favores).
+
+**Fixado:** gravação em português **autorizada e religada**. As três cenas (doutoras, Bia e a ligação do incidente) inteiras; narração sem voz por enquanto; **todo personagem fala com voz pelo menos cerca de 3 vezes**, inclusive os secundários dos favores, mesmo onde a cena não é toda gravada. Isso muda a regra "cena inteira ou nada" do V01: ela vale para as cenas importantes; nas outras, falas escolhidas podem ter voz.

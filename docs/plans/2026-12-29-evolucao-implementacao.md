@@ -425,8 +425,8 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | J19 história | revista pelo Astra em 31/12: corrigir antes (`relatorios/rev-gente.md`); correção em andamento, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-historia.md) | | `evo_gente` 56, `convivencia` 34 | padaria no mapa e retratos da Nina com a roupa nova em `evo/mapa-arte`; ao juntar, `{ladeira, campo}` em `evo_lugar_titulo`; `category()` do catálogo não conhece `evolucao/gente/` |
 | J19 Saúde e Rafael | pedido escrito, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/gente-saude.md) | | | espera: 3B e 2C juntas |
 | Encaixe 2 | na main em `c0f7b70f` | `4769b47d`, `9bf16502` | lint e nove suítes na junção (`provas/enc2/junta`), 0 falhas | traduzir a frase da Rayane na orla |
-| 4A | em andamento, só amostras | | Na R9, 42 de 48 vozes “Combina”, cinco “Quase” e uma “Não combina” (Rafa); trocas da R10 aceitas; Joseph terceira voz e direção aprovadas em 29/12 | regravar as onze monótonas |
-| 4B | a fazer | | | |
-| 4C | a fazer | | | |
+| 4A | falas em escolha desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/vozes-falas.md) | | Na R9, 42 de 48 vozes “Combina”, cinco “Quase” e uma “Não combina” (Rafa); trocas da R10 aceitas; Joseph terceira voz e direção aprovadas em 29/12 | regravar as onze monótonas |
+| 4B | em andamento desde 31/12, [pedido](../evolucao-2026-12-28/achados/implementacao/pedidos/vozes-tocador.md) | | | |
+| 4C | autorizada em 31/12; espera as falas e a placa de vídeo livre | | | |
 | 4D | a fazer | | | |
 | Web (E01) | na main em `5c324a1b` | `b2765ef3` a `f96004f6` | cinco suítes na junção (`provas/web-b/junta`), três percursos com toque | medir o pacote de novo com 1A, 1E e 2F; celular de verdade; frase do aviso em inglês; formato das vozes antes da 4C |
