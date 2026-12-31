@@ -328,9 +328,7 @@ init python:
                         ("nuvem", dados.get("nuvem_tarde", (1.0, 1.0, 1.0)) if self.arquivo.endswith("_tarde.png") else (1.0, 1.0, 1.0))):
                     self.modelo.uniform("u_rw_" + nome, valor)
             self.modelo.uniform("u_rw_junto", junto)
-            for nome in ("perto", "alto"):
-                tamanho, topo, vel, inicio = dados[nome]
-                self.modelo.uniform("u_rw_" + nome, (tamanho, topo, vel, (inicio - tempo * vel) % (2048 * tamanho)))
+            rw_nuvens_posicao(self.modelo, dados, tempo)
             self.modelo.uniform("u_rw_cam", cam).uniform("u_rw_tempo", tempo % RW_MOVIMENTO_CICLO).uniform("u_rw_rajada", rajada)
             rv = renpy.Render(largura, altura)
             rv.blit(self.modelo.render(largura, altura, 0, 0), (0, 0))
@@ -542,20 +540,30 @@ init python:
             d += vec2(sin(u_rw_tempo * 4.3 + p.y * 0.15 + p.x * 0.05 + f), cos(u_rw_tempo * 3.9 + p.x * 0.16 + f)) * 0.15 * (0.4 + g);
             return d * k;
         }
-        vec2 rw_nuvem(vec2 p, vec4 n) {
+    """
+
+    def rw_nuvens_posicao(modelo, dados, tempo):
+        for nome in ("perto", "alto"):
+            tamanho, topo, vel, inicio = dados[nome]
+            modelo.uniform("u_rw_" + nome, (tamanho, topo, vel, (inicio - tempo * vel) % (2048 * tamanho)))
+
+    RW_NUVENS = """
+        vec2 rw_nuvem(vec2 p, vec4 n, sampler2D nuvens) {
             float y = (p.y - n.y) / (512.0 * n.x);
             // Sem mipmap: na emenda do fract ele risca uma coluna no céu.
-            vec2 c = texture2D(tex6, vec2(fract((p.x + n.w) / (2048.0 * n.x)), clamp(y, 0.0, 1.0)), -12.0).rg;
+            vec2 c = texture2D(nuvens, vec2(fract((p.x + n.w) / (2048.0 * n.x)), clamp(y, 0.0, 1.0)), -12.0).rg;
             return vec2(max(0.0, c.r - 0.045) * 1.05 * step(0.004, y) * step(y, 0.996), c.g);
         }
-        vec3 rw_ceu(vec2 p, vec2 q) {
-            vec3 s = texture2D(tex5, q).rgb;
-            vec2 b = rw_nuvem(p, u_rw_alto), a = rw_nuvem(p, u_rw_perto);
+        vec3 rw_ceu(vec2 p, vec3 s, sampler2D nuvens) {
+            vec2 b = rw_nuvem(p, u_rw_alto, nuvens), a = rw_nuvem(p, u_rw_perto, nuvens);
             vec3 cb = mix(mix(vec3(0.80, 0.875, 0.96), vec3(0.99, 0.995, 1.0), b.y) * u_rw_nuvem, s + vec3(0.050, 0.070, 0.125), u_rw_noite);
             vec3 ca = mix(mix(vec3(0.80, 0.87, 0.95), vec3(1.0), a.y) * u_rw_nuvem, s + vec3(0.075, 0.10, 0.165) * (0.55 + 0.6 * a.y), u_rw_noite);
             s = mix(s, cb, b.x * mix(0.80, 0.75, u_rw_noite));
             return mix(s, ca, a.x * mix(1.0, 0.85, u_rw_noite));
         }
+    """
+
+    RW_MOVIMENTO_FORA += RW_NUVENS + """
         float rw_sombra(vec2 p) {
             float u = (p.x + p.y * 0.45 + u_rw_sombra) / 330.0;
             return smoothstep(0.10, 0.80, sin(u - u_rw_tempo * 0.29) + 0.28 * sin(u * 2.7 - u_rw_tempo * 0.78 + p.y * 0.011) + 0.12 * sin(p.x * 0.031 + p.y * 0.02)) * (1.0 - u_rw_noite);
@@ -607,7 +615,7 @@ init 1 python:
             float sb = 1.0 - 0.26 * rw_sombra(p);
             vec3 ts = vec3(sb, mix(1.0, sb, 0.94), mix(1.0, sb, 0.80));
             c *= ts;
-            c = mix(c, rw_ceu(p, u), m.g);
+            c = mix(c, rw_ceu(p, texture2D(tex5, u).rgb, tex6), m.g);
             vec2 qm = rw_uv(p - rw_vento(p, w.rg));
             c = mix(c, rw_folhas(p, w.rg, qm) * ts, texture2D(tex2, qm).r);
             vec2 wz = texture2D(tex3, rw_uv(z)).rg, qz = rw_uv(z - rw_vento(z, wz));
