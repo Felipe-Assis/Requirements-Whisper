@@ -34,3 +34,20 @@ Use `cidade/onibus_em_pe_manha.webp` e `cidade/metro_vagao_cheio.webp` como base
 | st_npc_italo | Em pé, mochila e barra amarela | Barra em x=775 | Ônibus, topo em y=0 e zoom 0,65 |
 | favor_nair | Puxa carrinho xadrez com verduras | Solas, sem contar as rodas | Calçada |
 | favor_iara | Segura guarda-chuva amarelo | Solas | Calçada, zoom 1,09 vezes o usual para compensar a altura da sombrinha |
+
+## Trilhos
+
+Use o segundo estudo em Antônio como referência do uniforme. Polo verde-escura com dois filetes finos de ouro na vertical e quatro travessas curtas à esquerda de quem veste. Calção branco, meião verde com faixa dourada e chuteiras pretas. Nina inverte as cores da camisa e usa luvas brancas e verdes. Preserve o boné azul e os óculos de César. Para cada pessoa, gere primeiro a pose parada com a base abaixo, depois use o resultado como referência para as outras duas. A bola entra separada.
+
+| Pessoa e base em `characters/` | Comemoração | Jogo |
+| --- | --- | --- |
+| Nina · `favor_nina/alternativo_neutral` | Ri olhando as luvas | Joelhos flexionados e palmas abertas |
+| Antônio · `malu/neutral` | Punhos nos ombros | Arranca para a direita |
+| Rafa · `amigo/neutral` | Grita de olhos fechados | Domina com a parte interna do pé |
+| Joice · `joice/passeio_neutral` | Braços em V | Dribla para a esquerda |
+| Ítalo · `st_npc_italo/neutral` | Punho no peito | Corre surpreso atrás do passe |
+| Rayane · `st_npc_rayane/neutral` | Mão no quadril e punho erguido | Chuta olhando para o outro lado |
+| César · `developer_test/confident` | Dois polegares para cima | Corre para a esquerda com o joelho alto |
+| Kauã · `co_dev/neutral` | Ri com o punho erguido | Vira para correr à direita |
+
+Para Joice na torcida, volte à base de passeio e mantenha a roupa. Para as sombras, use `medir` de [sombra_solas.py](../../tools/sombra_solas.py) na arte final. Nas poses com um pé no ar, repita o ponto da chuteira apoiada para os dois recortes.

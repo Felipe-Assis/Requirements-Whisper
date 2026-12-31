@@ -73,3 +73,58 @@ init 11 python hide:
         "images/evolucao/gente/nair_caminho.png": ((426, 1509, 70, -20), (627, 1491, 98, -40)),
         "images/evolucao/gente/iara_caminho.png": ((376.5, 1515, 55.6, 51.5), (599.5, 1509, 77.2, -38.5)),
     })
+
+image gente_nina parado = "images/evolucao/gente/nina_parado.png"
+image gente_antonio parado = "images/evolucao/gente/antonio_parado.png"
+image gente_rafa parado = "images/evolucao/gente/rafa_parado.png"
+image gente_joice parado = "images/evolucao/gente/joice_parado.png"
+image gente_italo parado = "images/evolucao/gente/italo_parado.png"
+image gente_rayane parado = "images/evolucao/gente/rayane_parado.png"
+image gente_cesar parado = "images/evolucao/gente/cesar_parado.png"
+image gente_kaua parado = "images/evolucao/gente/kaua_parado.png"
+image gente_joice torcendo = "images/evolucao/gente/joice_torcendo.png"
+image gente_nina comemorando = "images/evolucao/gente/nina_comemorando.png"
+image gente_nina jogando = "images/evolucao/gente/nina_jogando.png"
+image gente_antonio comemorando = "images/evolucao/gente/antonio_comemorando.png"
+image gente_antonio jogando = "images/evolucao/gente/antonio_jogando.png"
+image gente_rafa comemorando = "images/evolucao/gente/rafa_comemorando.png"
+image gente_rafa jogando = "images/evolucao/gente/rafa_jogando.png"
+image gente_joice comemorando = "images/evolucao/gente/joice_comemorando.png"
+image gente_joice jogando = "images/evolucao/gente/joice_jogando.png"
+image gente_italo comemorando = "images/evolucao/gente/italo_comemorando.png"
+image gente_italo jogando = "images/evolucao/gente/italo_jogando.png"
+image gente_rayane comemorando = "images/evolucao/gente/rayane_comemorando.png"
+image gente_rayane jogando = "images/evolucao/gente/rayane_jogando.png"
+image gente_cesar comemorando = "images/evolucao/gente/cesar_comemorando.png"
+image gente_cesar jogando = "images/evolucao/gente/cesar_jogando.png"
+image gente_kaua comemorando = "images/evolucao/gente/kaua_comemorando.png"
+image gente_kaua jogando = "images/evolucao/gente/kaua_jogando.png"
+
+init 11 python hide:
+    SOMBRA_SOLAS.update({
+        "images/evolucao/gente/nina_parado.png": ((421.0, 1513, 47.5, 6.5), (602.5, 1508, 76.1, -16.0)),
+        "images/evolucao/gente/antonio_parado.png": ((326.5, 1518, 82.6, 49.0), (662.0, 1515, 109.1, -47.5)),
+        "images/evolucao/gente/rafa_parado.png": ((384.5, 1497, 84.8, 29.0), (610.0, 1509, 62.6, -26.0)),
+        "images/evolucao/gente/joice_parado.png": ((363.5, 1509, 68.6, 22.5), (636.5, 1509, 71.8, -32.0)),
+        "images/evolucao/gente/italo_parado.png": ((379.5, 1513, 56.7, 18.5), (636.5, 1506, 103.1, -39.0)),
+        "images/evolucao/gente/rayane_parado.png": ((310.0, 1514, 74.5, 42.0), (637.0, 1510, 99.4, -30.5)),
+        "images/evolucao/gente/cesar_parado.png": ((379.0, 1498, 98.3, 45.5), (661.0, 1510, 78.8, -33.0)),
+        "images/evolucao/gente/kaua_parado.png": ((377.5, 1498, 88.0, 38.5), (664.0, 1509, 75.6, -37.0)),
+        "images/evolucao/gente/joice_torcendo.png": ((378.5, 1514, 56.7, 0), (616.0, 1514, 58.3, 0)),
+        "images/evolucao/gente/nina_comemorando.png": ((371.0, 1512, 50.8, 26.5), (627.5, 1510, 78.3, -31.0)),
+        "images/evolucao/gente/nina_jogando.png": ((141.0, 1509, 67.0, 60.0), (840.5, 1503, 108.5, -74.0)),
+        "images/evolucao/gente/antonio_comemorando.png": ((328.0, 1517, 83.2, 43.5), (668.0, 1515, 110.2, -43.5)),
+        "images/evolucao/gente/antonio_jogando.png": ((156, 1507, 47, 0),) * 2,
+        "images/evolucao/gente/rafa_comemorando.png": ((345.5, 1506, 83.7, 47.0), (676.5, 1511, 83.7, -50.0)),
+        "images/evolucao/gente/rafa_jogando.png": ((625, 1518, 70, 0),) * 2,
+        "images/evolucao/gente/joice_comemorando.png": ((361.5, 1510, 68.6, 21.5), (650.0, 1510, 72.4, -34.0)),
+        "images/evolucao/gente/joice_jogando.png": ((234, 1512, 75, 0),) * 2,
+        "images/evolucao/gente/italo_comemorando.png": ((380.5, 1515, 57.8, 9.5), (636.5, 1507, 105.3, -43.0)),
+        "images/evolucao/gente/italo_jogando.png": ((679, 1487, 105, 0),) * 2,
+        "images/evolucao/gente/rayane_comemorando.png": ((310.5, 1515, 74.0, 37.5), (650.0, 1512, 95.0, -35.5)),
+        "images/evolucao/gente/rayane_jogando.png": ((546, 1514, 94, 0),) * 2,
+        "images/evolucao/gente/cesar_comemorando.png": ((373.0, 1501, 99.4, 44.5), (660.0, 1513, 85.3, -34.5)),
+        "images/evolucao/gente/cesar_jogando.png": ((765, 1510, 60, 0),) * 2,
+        "images/evolucao/gente/kaua_comemorando.png": ((378.5, 1498, 88.0, 32.0), (664.5, 1506, 78.3, -35.0)),
+        "images/evolucao/gente/kaua_jogando.png": ((712, 1490, 72, 0),) * 2,
+    })
