@@ -15,6 +15,10 @@ init -1 python:
             crop = (int((largura - larg_16x9) / 2), 0, larg_16x9, altura)
         return Transform(arquivo, crop=crop, xysize=(config.screen_width, config.screen_height))
 
+    # Os dois ângulos do arquivo conservam o nome do plano e a mesma mesa em cada horário.
+    def arquivo_luz(dia, poente, noite):
+        return ConditionSwitch("time_period() == 'noite'", noite, "sol_baixo()", poente, "True", dia)
+
 image bg tela_conquistas = bg_cobrir("images/bg/tela_conquistas.png")
 image bg creditos = bg_cobrir("images/bg/tela_conquistas.png")
 
@@ -81,4 +85,4 @@ image bg central_atendimento_noite = bg_cobrir("images/evolucao/interiores/farol
 image bg startup_sala_vidro_dia = bg_cobrir("images/evolucao/interiores/trocado_entrevista_dia.png", largura=1672, altura=941)
 image bg startup_sala_vidro_noite = bg_cobrir("images/evolucao/interiores/trocado_entrevista_noite.png", largura=1672, altura=941)
 image bg sala_servidores = bg_cobrir("images/bg/sala_servidores.png")
-image bg sala_arquivo_tarde = bg_cobrir("images/bg/sala_arquivo_tarde.png")
+image bg sala_arquivo_tarde = arquivo_luz(bg_cobrir("images/bg/sala_arquivo_dia.png"), bg_cobrir("images/bg/sala_arquivo_tarde.png"), bg_cobrir("images/bg/sala_arquivo_noite.png"))

@@ -160,7 +160,7 @@ define PLANOS_STARTUP = {
     },
     # Coxia do Demo Day, com a plateia e o púlpito.
     "demo_day_coxia": {
-        "fundo": "images/planos/demoday_coxia_fundo.webp",
+        "fundo": "images/planos/demoday_coxia_fundo_dia.png",
         "piso": (520, 1100),
         "lugares": {"perto": (1500, 0.9), "lado": (960, 0.8), "longe": (700, 0.52), "pulpito": (1180, 0.56)},
         "pos": {"esquerda": (960, 0.8), "centro": (1180, 0.6), "direita": (1500, 0.9)},
@@ -182,7 +182,7 @@ image bg cafe_casarao_mesinha = "images/planos/cafe_mesinha_fundo.webp"
 image bg cafe_casarao_mesinha_noite = "images/planos/cafe_mesinha_noite_fundo.webp"
 image bg copa_casarao_mesa = "images/planos/copa_mesa_fundo.webp"
 image bg startup_terraco_mureta = "images/planos/terraco_mureta_fundo.webp"
-image bg demo_day_coxia = "images/planos/demoday_coxia_fundo.webp"
+image bg demo_day_coxia = ConditionSwitch("sol_baixo() or time_period() == 'noite'", "images/planos/demoday_coxia_fundo.webp", "True", "images/planos/demoday_coxia_fundo_dia.png")
 
 # Poses para estes planos. As sentadas acabam na coxa: só servem atrás de uma mesa.
 image st_mentora sentada = "images/characters/st_mentora/sentada.png"

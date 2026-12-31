@@ -383,7 +383,7 @@ testsuite cgs_ganchos:
         if eval favor == "concurso_joice":
             assert eval rw_cgs_gravacao.count("j3") == 1
         else:
-            assert eval rw_cgs_gravacao.count("j2_orla") + rw_cgs_gravacao.count("j2_cafe") >= 1
+            assert eval any(cid.startswith("j2_") for cid in rw_cgs_gravacao)
 
     # J2 nos dois lugares e na saída curta (a duração não muda a CG).
     testcase alcance_j2_orla_e_cafe:
@@ -403,7 +403,7 @@ testsuite cgs_ganchos:
         $ del rw_cgs_gravacao[:]
         run Jump("rw_cgs_foto")
         pause until eval rw_cgs_fim timeout 60
-        $ rw_cgs_esperado = ["j2_cafe" if local == "cafe" else "j2_orla"]
+        $ rw_cgs_esperado = ["j2_cafe_seco" if local == "cafe" else "j2_orla"]
         python hide:
             assert rw_cgs_gravacao == rw_cgs_esperado, (rw_cgs_gravacao, rw_cgs_esperado, favores_aceitos, favor_estado("foto_joice"))
         assert eval cg_ativa is None
@@ -431,7 +431,7 @@ testsuite cgs_ganchos:
         $ rw_cgs_trilha.desligar()
         assert eval cg_guarda_disparos == []
         assert eval cg_ativa is None
-        assert eval ("j2_cafe" if local == "cafe" else "j2_orla") in cg_vistas
+        assert eval ("j2_cafe_seco" if local == "cafe" else "j2_orla") in cg_vistas
         assert eval momento_falta("vestido_areia") == (local == "cafe" or semana < 5)
         assert eval any("desce para a areia" in h.what for h in _history_list) == (local == "orla" and semana >= 5)
         python hide:

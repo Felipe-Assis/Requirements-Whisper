@@ -8,18 +8,27 @@ init python:
     def mar_quadros():
         import os
         pasta = os.environ.get("RW_MAR_PROVAS")
-        planos = [mar_vivo(), MarVivo("aterro_parque_tarde", "images/bg/aterro_parque_tarde.png"),
+        planos = [mar_vivo(), mar_vivo("tarde"), mar_vivo("noite"),
+            MarVivo("aterro_parque_tarde", "images/bg/aterro_parque_tarde.png"),
             MarVivo("orla", CGS["encontro_orla"]["arquivo"]),
             MarVivo("orla_noite", CGS["encontro_orla_noite"]["arquivo"])]
         for plano in planos:
-            for t in (4.5, 7., 9.) if plano.luz == "manha" else (2.,):
+            areia = plano.luz in ("manha", "tarde", "noite")
+            ceus, morros = [], []
+            for t in (4.5, 7., 9.) if areia else (2.,):
                 plano.ultimo = None
                 plano.tempo = t
                 if pasta:
                     renpy.render_to_file(plano, os.path.join(pasta, "%s-%s.png" % (plano.luz, t)), st=t)
-                else:
-                    renpy.render_to_surface(plano, st=t)
+                quadro = renpy.render_to_surface(plano, st=t)
                 assert plano.animado == luz_com_shader(renpy.get_renderer_info()), plano.luz
+                if areia:
+                    w, h = quadro.get_size()
+                    ceus.append([quadro.get_at((x*w//100, y*h//100)) for x in range(48, 98, 2) for y in range(3, 16, 2)])
+                    morros.append(quadro.get_at((w*79//100, h//4)))
+            if areia:
+                assert (ceus[0] != ceus[-1]) == plano.animado, plano.luz
+                assert morros[0] == morros[-1], plano.luz
 
     def mar_prova_parada(recusa):
         def recusar():
@@ -39,7 +48,7 @@ init python:
         assert not plano.animado and plano.falhou == recusa
         original = renpy.render_to_surface(plano.original)
         w, h = original.get_size()
-        for ponto in ((w//2, h//2), (3*w//4, 2*h//3)):
+        for ponto in ((w//2, h//2), (3*w//4, 2*h//3), (3*w//4, h//10)):
             assert tela.get_at(ponto) == original.get_at(ponto)
 
     def mar_prova_escrita():
