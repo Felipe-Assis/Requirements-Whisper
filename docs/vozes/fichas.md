@@ -2,7 +2,7 @@
 
 Gerado por `monta_fichas.py`. Não edite aqui: mude `fichas.json` ou `elenco.json` e rode de novo.
 
-São 69 pessoas; 50 já têm gravação de referência. Quem é cada uma está em [personagens](../personagens.md), que manda nos fatos. A idade serve para a voz e não entra na história.
+São 71 pessoas; 50 já têm gravação de referência. Quem é cada uma está em [personagens](../personagens.md), que manda nos fatos. A idade serve para a voz e não entra na história.
 
 ## Saúde
 
@@ -584,6 +584,16 @@ Confere datas, tabela e desempates do torneio com Tomás. 24 a 36 anos, proposta
 - **Rodada 10:** Pedido do dono na R9: a voz anterior não combinava com a pessoa. Fala como os amigos: nenhum sotaque estrangeiro, nenhuma piada com o sobrenome.
 - **Gravação:** [copa_renato.flac](matrizes/copa_renato.flac), criada por descrição no VoxCPM2. Tom entre 151 e 290 Hz.
 
+### Samuel (`samuel`)
+
+Risca o largo com Yasmin e marca com tampinhas o lugar do robô. 10 anos.
+
+- **Como soa:** Brazilian Portuguese, boy, age 10 to 11, unchanged voice, lower and rounder than Yasmin, soft husky grain, unhurried teasing rhythm that bursts when he cheers.
+- **Jeito de falar:** Provoca sem pressa, conta vantagem e solta a frase final como quem não quer nada.
+- **Evitar:** Voz de desenho animado, voz já mudada de adolescente, malandragem caricata ou adulto imitando criança.
+- **De onde é:** Carioca, com o "tu" sem conjugar do roteiro.
+- **Gravação:** falta. Criar com os passos do README antes de gravar.
+
 ### Seu Ademar (`favor_ademar`)
 
 Convidado do cineclube. 67 a 75 anos, proposta para a voz.
@@ -647,3 +657,13 @@ Avó de quem joga, ouvida nas ligações aprovadas da rodada 8. 65 a 80 anos, pr
 - **Jeito de falar:** Conta o que tem diante dos olhos, muda de ideia enquanto fala e faz perguntas com afeto.
 - **Evitar:** Tremor artificial, lentidão marcada ou afeto de locução.
 - **Gravação:** [vo.flac](matrizes/vo.flac), criada por descrição no VoxCPM2. Tom entre 135 e 260 Hz.
+
+### Yasmin (`yasmin`)
+
+Escreve as tiras de "O robô sou eu" na sala de Aline e no largo da ladeira. 10 anos.
+
+- **Como soa:** Brazilian Portuguese, girl, age 10, light clear forward child tone, crisp consonants, quick short orders, dry deadpan humor, sharp rises when correcting.
+- **Jeito de falar:** Dá a ordem em frase curta, corrige na hora e quase nunca explica.
+- **Evitar:** Voz de desenho animado, manha, fala de bebê, gritinho ou adulto imitando criança.
+- **De onde é:** Carioca, com o "tu" sem conjugar do roteiro.
+- **Gravação:** falta. Criar com os passos do README antes de gravar.
