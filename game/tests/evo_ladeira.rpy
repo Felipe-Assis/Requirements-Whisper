@@ -166,6 +166,25 @@ testsuite evo_ladeira:
         assert eval rw_ld.ouviu({"saude": "pela ponte", "startup": "ninguém te vê aqui", "corporativo": "Então é ônibus"}[rota]) == sobe
         assert eval robo_estado is None and favores_ctx is None
 
+    # A missão da Yasmin sai das contas e as outras continuam como eram.
+    testcase so_a_missao_fica_fora_das_contas:
+        python hide:
+            for f in FAVORES:
+                store.favores_dados = {}
+                favor_iniciar(f)
+                store.favores_dados[f]["concluido"] = True
+                assert favor_estado(f)["concluido"], f
+                assert finais_favores() == ([] if f in ("robo", "convite_joice") else [f]), (f, finais_favores())
+                assert bool(rw_player_reward_available()) == (f != "robo"), f
+            # O convite repetido na mesma semana continua fechado para os outros; copa e robô olham a etapa.
+            store.favores_dados = {}
+            im_iniciar(5)
+            for f in FAVORES_HISTORIAS:
+                poi = "favor_pontes_sala"
+                alvo = f + ":preparar"
+                im_registro_bloco(5)["acoes"].append((poi, "favor", alvo))
+                assert im_ja_feita(5, "favor", poi, alvo) == (f not in ("robo", "copa_aterro")), f
+
     # Uma semana antes da última, o largo espera a semana seguinte; a continuidade também.
     testcase semanas_e_horario:
         $ chosen_job = "corporativo"

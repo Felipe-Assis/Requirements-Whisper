@@ -10,12 +10,23 @@ default ladeira_chegou = False
 init python:
     LADEIRA_CHEGADA_ATE = 19 * 60
 
+    def ladeira_parou_hoje():
+        """Quem para a tira no meio na última semana pode terminar no mesmo dia, sem a hora de chegada."""
+        return (store.im_semana_atual == FAVORES_SEMANA_FINAL == _fe("robo", "parou")
+                and not _fetapa("robo", "retorno"))
+
     def ladeira_luz():
-        """O sufixo da luz da hora. A visita do robô cobra o tempo na entrada e começa até as 19h: nela nunca é noite."""
-        noite = time_period() == "noite"
-        if noite and (store.favores_ctx or {}).get("favor") != "robo":
-            return "_noite"
-        return "_dourada" if noite or sol_baixo() else ""
+        """O sufixo da luz da hora. Dá para chegar até as 19h em ponto, e a visita do robô, que cobra o tempo na
+        entrada, nunca é de noite."""
+        if time_period() != "noite":
+            return "_dourada" if sol_baixo() else ""
+        chegou = store.game_hour * 60 + store.game_minute == LADEIRA_CHEGADA_ATE
+        visita = (store.favores_ctx or {}).get("favor") == "robo"
+        return "_dourada" if chegou or visita or ladeira_parou_hoje() else "_noite"
+
+    def ladeira_titulo(pid):
+        """O lugar do letreiro de quem chega. O largo fica no Pontes do mapa, mas se apresenta em ladeira_chegada."""
+        return None if pid == "favor_ladeira_largo" else im_lugar_do_poi(pid)
 
     def ladeira_fundo(plano, luz, **k):
         """O plano montado agora, com o movimento ligado ou não; None usa a imagem registrada."""
@@ -31,7 +42,16 @@ init python:
     def ladeira_motivo(alvo, chegada):
         """Por que não dá para ir ver o robô agora, ou None. Yasmin entra às sete."""
         a = favor_alvo(alvo)
-        if a and a["favor"] == "robo" and a["etapa"] != "continuidade" and chegada > LADEIRA_CHEGADA_ATE:
+        if not a or a["favor"] != "robo" or a["etapa"] == "continuidade" or ladeira_parou_hoje():
+            return None
+        if a["etapa"] == "preparar" and store.im_semana_atual == FAVORES_SEMANA_FINAL:
+            # Sem outra semana, as duas visitas são no mesmo dia: só começa quem ainda pode terminar.
+            sala = favor_base(alvo)["min"]
+            total = sala + favor_base("robo:retorno")["min"]
+            if chegada > LADEIRA_CHEGADA_ATE - sala or store.im_minutos - (chegada - _im_minutos_do_dia()) < total:
+                return __("Hoje são duas visitas seguidas: precisa de {n} min livres, chegando até as {hora}").format(
+                    n=total, hora=im_hora_texto(_im_hm(LADEIRA_CHEGADA_ATE - sala)))
+        if chegada > LADEIRA_CHEGADA_ATE:
             return __("Dá para ir em qualquer tempo livre, chegando até as 19h")
         return None
 
@@ -77,7 +97,7 @@ init python:
 
     def ladeira_observacoes():
         """As duas cenas do dia. A semana roda a lista, então a visita seguinte não repete o par."""
-        coisas = LADEIRA_COISAS["dourada" if sol_baixo() else time_period()]
+        coisas = LADEIRA_COISAS["dourada" if ladeira_luz() == "_dourada" else time_period()]
         k = store.im_semana_atual % len(coisas)
         return coisas[k], coisas[(k + 1) % len(coisas)]
 

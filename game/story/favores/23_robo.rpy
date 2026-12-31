@@ -74,6 +74,7 @@ label favor_robo_sala:
 label favor_robo_sala_jogo:
     call robo_jogo("sala") from _favor_robo_sala_jogo
     if _return != "fim":
+        $ favor_escolher("robo", "parou", im_semana_atual)
         favor_aline "Pode ir. A fita fica aí até amanhã."
         yasmin "E ninguém pisa!"
         return False
@@ -137,6 +138,7 @@ label favor_robo_largo_jogo:
     $ ladeira_corte("ladeira_escada", giz="inteiro")
     call favor_robo_turno from _favor_robo_turno_fim
     if robo_saida == "sai":
+        $ favor_escolher("robo", "parou", im_semana_atual)
         favor_aline "Pode ir. Giz só sai com chuva."
         samuel "E com bola."
         return False

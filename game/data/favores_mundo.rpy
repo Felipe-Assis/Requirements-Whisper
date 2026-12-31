@@ -90,6 +90,8 @@ init 5 python:
     # A continuidade destes é uma conversa ("achou um canto para o presente?", o bilhete no mural), não uma visita
     # reservada: as histórias não oferecem reserva e é ali que o presente vai para o quarto ou a mochila.
     FAVORES_CONTINUIDADE_CONVERSA = ("varal_chuva", "foto_joice", "robo")
+    # Ficam no mural e na lembrança do epílogo: não contam para nota, final nem aparelho de música.
+    FAVORES_SO_LEMBRANCA = ("robo",)
 
     # Posições conferidas sobre cidade_base.png (docs/design/regioes-favores.md).
     # A Biblioteca das Palmeiras ficou fora: os roteiros 02 e 08 usam a sala de
