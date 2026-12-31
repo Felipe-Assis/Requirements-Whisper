@@ -76,8 +76,8 @@ init 11 python:
             return
         try:
             slot = autosave_prefixo() + "saida"
-            anterior = partida_dados(slot)
-            if not chosen_job and anterior and anterior.get("rw_partida") != autosave_partida:
+            # Sem vaga escolhida ainda não há o que perder aqui: a saída que abre e não é comprovadamente desta partida fica.
+            if not chosen_job and partida_abre(slot) and partida_dados(slot).get("rw_partida") != autosave_partida:
                 return
             # No menu, o SDK já capturou a cena. Na janela, pode ter guardado
             # uma imagem anterior, inclusive a tela preta de abertura.

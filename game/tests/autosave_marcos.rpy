@@ -103,14 +103,18 @@ testsuite autosave_marcos:
         assert screen "autosave_feedback"
         assert eval partida_resumo("rw-autosave-marcos-1")["motivo"] == "Semana 1 concluída" and partida_resumo("rw-autosave-marcos-1")["contexto"]
         assert eval rw_partida_bytes("rw-autosave-marcos-2") == renpy._rw_estragado
-        # A gravação de quem sai antes de escolher a vaga lê o que está no espaço da saída.
+        # Antes de escolher a vaga, sair não troca uma saída que ainda abre e pode ser de outra partida.
         python:
             rw_partida_escrever("rw-autosave-marcos-saida", renpy._rw_estragado)
-            chosen_job = ""
+            store.chosen_job = ""
             if defeito == "raiz":
                 autosave_saida()
-        if eval defeito == "raiz":
-            assert eval partida_dados("rw-autosave-marcos-saida").get("rw_partida") == autosave_partida
+        assert eval rw_partida_bytes("rw-autosave-marcos-saida") == renpy._rw_estragado
+        # Com a vaga escolhida, a saída é desta partida.
+        python:
+            store.chosen_job = "corporativo"
+            autosave_saida()
+        assert eval partida_dados("rw-autosave-marcos-saida").get("rw_partida") == autosave_partida
 
     testcase conclusao_da_ultima_semana:
         if not screen "main_menu":
