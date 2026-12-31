@@ -24,6 +24,23 @@ image gente_nina cinema_neutral = "images/evolucao/gente/nina_cinema_neutral.png
 image gente_nina cinema_explicando = "images/evolucao/gente/nina_cinema_explicando.png"
 image gente_nina cinema_reacao = "images/evolucao/gente/nina_cinema_reacao.png"
 
+# O figurino mantém o rosto e os pés das poses originais. Só o retrato muda de origem.
+init 11 python hide:
+    for pose in ("neutral", "explicando", "reacao"):
+        base = "images/characters/favor_nina/alternativo_%s.png" % pose
+        passeio = "images/evolucao/gente/nina_passeio_%s.png" % pose
+        SOMBRA_SOLAS[passeio] = SOMBRA_SOLAS[base]
+        ROSTOS[passeio] = ROSTOS[base]
+    ROSTOS["images/evolucao/gente/nina_passeio_portrait.png"] = {
+        nome: dict(peca, pos=[peca["pos"][0] - 238, peca["pos"][1]])
+        for nome, peca in ROSTOS["images/evolucao/gente/nina_passeio_neutral.png"].items()
+    }
+
+image gente_nina passeio_neutral = rosto_vivo("images/evolucao/gente/nina_passeio_neutral.png", "favor_nina")
+image gente_nina passeio_explicando = rosto_vivo("images/evolucao/gente/nina_passeio_explicando.png", "favor_nina")
+image gente_nina passeio_reacao = rosto_vivo("images/evolucao/gente/nina_passeio_reacao.png", "favor_nina")
+image gente_nina passeio_portrait = rosto_vivo("images/evolucao/gente/nina_passeio_portrait.png", "favor_nina")
+
 init 11 python hide:
     SOMBRA_SOLAS.update({
         "images/evolucao/gente/nina_cinema_neutral.png": ((421.0, 1516, 50.8, -10.5), (600.5, 1509, 82.6, 0)),
