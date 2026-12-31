@@ -38,26 +38,31 @@ label co_11_inspecao:
 
     "\"RF-05: O solicitante pode reabrir um chamado resolvido.\""
 
-    menu (tipo="trabalho", questao="co_ok_insp_ausente"):
-        "O que você aponta no RF-05?"
-        "Faltam as condições: quem pode reabrir, até quando, se o motivo é obrigatório e o que acontece com a solução anterior." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
+    $ cam25_corta()
+    hide co_mentora
+    show co_qualidade thinking at corp_pos(1560, 0.62)
+    show screen leitura_papel(_("RF-05"), _("O solicitante pode reabrir um chamado resolvido."), largura=CO_PAPEL)
+    with corp_corte
+    menu (tipo="trabalho", questao="co_ok_insp_ausente", coluna=CO_OPCOES):
+        "O que falta no RF-05?"
+        "Até quando dá para reabrir." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
             $ co_acerto("co_ok_insp_ausente")
-            show co_qualidade neutral at corp_pos(1240, 0.62)
-            co_qualidade "Exato, isso é informação ausente. A frase é curta, parece completa, e deixa quatro perguntas sem resposta."
-        "Está completo. O desenvolvedor decide os detalhes.":
+            show co_qualidade neutral at corp_pos(1560, 0.62)
+            co_qualidade "Exato, isso é informação ausente. O [NOME_CO_DEV] ia escolher 30 dias, e a [NOME_CO_SUPERVISORA] espera 7."
+            co_qualidade "E ainda falta dizer se o motivo é obrigatório e o que acontece com a solução anterior."
+        "Quem pode pedir a reabertura.":
             $ co_erro("co_ok_insp_ausente")
-            co_qualidade "O [NOME_CO_DEV] ia escolher 30 dias, e a [NOME_CO_SUPERVISORA] espera 7. Essa diferença só ia aparecer no teste de aceitação, com a tela pronta e a central olhando."
-        "O problema é o verbo: troque 'pode' por 'deve'.":
+            co_qualidade "Isso a frase já diz. Lê o começo dela."
+        "Em que estado o chamado está.":
             $ co_erro("co_ok_insp_ausente")
-            co_qualidade "Aí a pessoa ia ser obrigada a reabrir, e isso não faz sentido. Trocar o verbo não preenche a lacuna: continua sem prazo, sem motivo e sem regra para a solução anterior."
+            co_qualidade "Resolvido. Está no fim da frase."
 
     if not co_ok_insp_ausente:
-        co_mentora "Lê de novo como se você fosse testar isso amanhã. O que você ia precisar perguntar antes?"
-        menu (tipo="trabalho", questao="co_ok_insp_ausente"):
-            "Que perguntas o requisito não responde?"
-            "Quem pode reabrir, até quando, se precisa informar o motivo e o que acontece com a solução anterior." (ajuda=True, orientacao=_("A frase sobre reabrir deixa regras essenciais em aberto: perfil, prazo, motivo e destino da solução anterior. Sem essas condições não há um comportamento único para implementar e testar.")):
-                show co_qualidade neutral at corp_pos(1240, 0.62)
-                co_qualidade "São essas. O que a gente deixar em branco, quem pegar o código vai ter que decidir na pressa. Anota aí."
+        call co_caso_rf05 from _co_caso_rf05
+    hide screen leitura_papel
+    show co_mentora mesa_neutral at corp_mesa(720, 225, 0.34)
+    show co_qualidade neutral at corp_pos(1240, 0.62)
+    with corp_corte
 
     $ advance_minutes(25)
     $ corp_foco("co_qualidade", 1.12)
@@ -219,3 +224,35 @@ label co_11_inspecao:
     "{i}Você salva o documento revisado e fecha o notebook. Pela primeira vez, o requisito parece um acordo, não um palpite.{/i}"
 
     return
+
+
+label co_caso_rf05:
+    $ leitura_enganos = []
+    show screen leitura_papel(_("RF-05, proposta de emenda"), _("O solicitante pode reabrir um chamado resolvido em até 7 dias, informando o motivo."), largura=CO_PAPEL)
+    with dissolve
+
+label co_caso_rf05.pergunta:
+    menu (tipo="trabalho", questao="co_ok_insp_ausente", coluna=CO_OPCOES):
+        co_qualidade "Já melhorou. Se você fosse testar isso amanhã, o que ainda ia ter que perguntar?"
+        "Quantos dias a pessoa tem para reabrir.":
+            if leitura_errar("prazo"):
+                jump co_caso_rf05.outra_vez
+            co_qualidade "Sete. A proposta trouxe o prazo."
+            jump co_caso_rf05.pergunta
+        "Se a pessoa precisa explicar o motivo.":
+            if leitura_errar("motivo"):
+                jump co_caso_rf05.outra_vez
+            co_qualidade "Precisa. Está no fim da frase nova."
+            jump co_caso_rf05.pergunta
+        "Onde fica guardada a solução anterior." (ajuda=True, orientacao=_("A proposta já traz prazo e motivo. Ela não diz se a solução anterior some, muda de lugar ou continua no histórico.")):
+            $ leitura_certo()
+    show co_qualidade neutral at corp_pos(1560, 0.62)
+    co_qualidade "Isso. Informação ausente é assim: a frase parece inteira, e a falta só aparece na hora de testar. Anota aí."
+    return
+
+label co_caso_rf05.outra_vez:
+    if leitura_dica():
+        co_qualidade "Imagina o chamado reaberto na sua frente. Ele já tinha uma solução escrita. E agora?"
+    else:
+        call leitura_lembrar from _co_caso_rf05_lembrar
+    jump co_caso_rf05.pergunta

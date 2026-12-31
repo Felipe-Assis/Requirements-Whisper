@@ -102,30 +102,33 @@ label co_13_arquitetura:
     co_qualidade "A [NOME_CO_SUPERVISORA] quer saber quem mudou o quê em cada chamado, e a auditoria interna também. Como a gente guarda isso?"
     $ cam25_sai()
 
-    menu (tipo="trabalho", questao="co_ok_auditoria"):
+    show co_qualidade thinking at corp_pos(1560, 0.62)
+    show screen leitura_papel(_("O pedido da auditoria"), _("De cada mudança no chamado: quem fez, com qual perfil, quando, e o que estava antes."), largura=CO_PAPEL)
+    with corp_corte
+    menu (tipo="trabalho", questao="co_ok_auditoria", coluna=CO_OPCOES):
         "Como guardar quem mudou o quê no chamado?"
-        "Gravar num arquivo de log no servidor.":
-            $ co_erro("co_ok_auditoria")
-            show co_legado serious at corp_pos(430, 0.52)
-            with dissolve
-            co_legado "Arquivo de log gira e some. Não dá para consultar por chamado, e qualquer administrador edita."
-            co_legado "Em 2017 a gente perdeu três meses de log numa troca de disco, e ninguém percebeu até a auditoria pedir."
-        "Uma coluna \"última alteração\" na tabela de chamados.":
+        "Uma linha por chamado, com a última mudança.":
             $ co_erro("co_ok_auditoria")
             co_qualidade "Assim guarda só a última. Se o chamado mudou cinco vezes, a gente perdeu quatro."
-            co_qualidade "E essa tabela é do SGC. Para mexer nela precisa de RFC, que é justamente o que a gente combinou de evitar."
-        "Uma tabela de histórico só de inclusão: quem, perfil, quando, ação, valor anterior e novo. Ninguém altera nem apaga." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
+        "Uma linha por mudança, do jeito que entrou." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
             $ co_acerto("co_ok_auditoria")
             co_qualidade "Isso, cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá."
             co_qualidade "Registro que dá para apagar não serve para auditoria."
+        "Uma linha por mudança, corrigida pelo admin.":
+            $ co_erro("co_ok_auditoria")
+            hide co_qualidade
+            show co_legado serious at corp_pos(1560, 0.62)
+            with dissolve
+            co_legado "Aí o administrador conta a história do jeito que quiser. E se a pergunta da auditoria for sobre ele?"
+            hide co_legado
+            show co_qualidade thinking at corp_pos(1560, 0.62)
+            with dissolve
 
     if not co_ok_auditoria:
-        co_qualidade "Pensa na [NOME_CO_SUPERVISORA] sentada com a auditoria interna, como foi em 2021. O que ela ia precisar mostrar?"
-        menu (tipo="trabalho", questao="co_ok_auditoria"):
-            "Como você reformula?"
-            "Cada mudança, com autor e horário, sem possibilidade de edição." (ajuda=True, orientacao=_("Um histórico só de inclusão conserva quem alterou, quando e quais valores mudaram. Permitir editar ou apagar a trilha destruiria a evidência necessária para auditar o chamado.")):
-                co_qualidade "Então é uma tabela de histórico só de inclusão, com quem fez, o perfil, quando, a ação, o valor anterior e o novo."
-                co_qualidade "Ninguém altera e ninguém apaga. Se tiver erro, corrige com uma linha nova."
+        call co_caso_auditoria from _co_caso_auditoria
+    hide screen leitura_papel
+    show co_qualidade thinking at corp_pos(800, 0.62)
+    with corp_corte
 
     $ cam25_foco(0.42, y=0.30, z=1.12)
     co_qualidade "A rotina das 72 h também grava ali, com o usuário \"sistema\", do jeito que a [NOME_CO_SUPERVISORA] decidiu na inspeção."
@@ -254,3 +257,34 @@ label .negociar:
     $ set_time(17, 45)
 
     return
+
+
+label co_caso_auditoria:
+    $ leitura_enganos = []
+    show screen leitura_papel(_("O pedido da auditoria"), _("De cada mudança no chamado: quem fez, com qual perfil, quando, e o que estava antes."), _("10h02: de Em atendimento para Resolvido.\n10h05: o atendente viu o engano."), rotulo=_("Histórico do 48213"), largura=CO_PAPEL)
+    with dissolve
+
+label co_caso_auditoria.pergunta:
+    menu (tipo="trabalho", questao="co_ok_auditoria", coluna=CO_OPCOES):
+        co_qualidade "Ele clicou no chamado errado e quer consertar. O que acontece com a linha das 10h02?"
+        "Continua igual, e entra outra às 10h05." (ajuda=True, orientacao=_("O engano aconteceu às 10h02 e a correção às 10h05. Guardar as duas linhas permite explicar o que cada pessoa viu em cada hora.")):
+            $ leitura_certo()
+        "Troca para Em atendimento, com a hora nova.":
+            if leitura_errar("troca"):
+                jump co_caso_auditoria.outra_vez
+            co_qualidade "E quem abriu o chamado às 10h03 e leu Resolvido? A auditoria ia achar que essa pessoa inventou."
+            jump co_caso_auditoria.pergunta
+        "Sai do histórico, e entra outra às 10h05.":
+            if leitura_errar("apaga"):
+                jump co_caso_auditoria.outra_vez
+            co_qualidade "Aí some o engano, e some também quem se enganou. Na auditoria, quem vai ter que explicar é a [NOME_CO_SUPERVISORA]."
+            jump co_caso_auditoria.pergunta
+    co_qualidade "As duas ficam. A correção é mais uma linha. É isso que quer dizer histórico só de inclusão."
+    return
+
+label co_caso_auditoria.outra_vez:
+    if leitura_dica():
+        co_qualidade "Alguém abriu o chamado às 10h03. O que essa pessoa viu na tela?"
+    else:
+        call leitura_lembrar from _co_caso_auditoria_lembrar
+    jump co_caso_auditoria.pergunta

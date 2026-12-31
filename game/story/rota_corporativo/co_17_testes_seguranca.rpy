@@ -56,36 +56,39 @@ label co_17_testes_seguranca:
     call pista_lembrar("co_p_botao") from _pl_co17_rbac
     call rast_lembrar("co_rast_farol") from _rl_co17_rbac
 
-    menu (tipo="trabalho", questao="co_ok_rbac"):
-        "Como verificar os perfis?"
-
-        "Testes negativos por perfil: o atendente tenta abrir a trilha, o solicitante tenta ver chamado de outra pessoa. Os dois recebem acesso negado e a tentativa fica registrada." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
+    hide co_dev
+    show co_qualidade thinking at corp_pos(1560, 0.64)
+    show screen leitura_papel(_("Matriz de perfis"), _("Trilha: supervisor do setor e admin.\nChamado: atendente do setor.\nTentativa negada: vai para a trilha."), largura=CO_PAPEL)
+    with corp_corte
+    menu (tipo="trabalho", questao="co_ok_rbac", coluna=CO_OPCOES):
+        "Que teste mostra se o atendente é barrado na trilha?"
+        "Entrar como admin e abrir a trilha.":
+            $ co_erro("co_ok_rbac")
+            show co_qualidade serious at corp_pos(1560, 0.64)
+            co_qualidade "Isso mostra que o admin entra. E o atendente? Desse jeito você nunca ia descobrir."
+        "Entrar como atendente e procurar o botão.":
+            $ co_erro("co_ok_rbac")
+            show co_qualidade serious at corp_pos(1560, 0.64)
+            co_qualidade "O botão não aparece, tudo bem. E se ele souber o endereço da API e chamar direto?"
+            hide co_qualidade
+            show co_dev neutral at corp_pos(1560, 0.58)
+            with dissolve
+            co_dev "É o meu erro da semana passada, só que com permissão no lugar de descrição."
+            hide co_dev
+            show co_qualidade thinking at corp_pos(1560, 0.64)
+            with dissolve
+        "Entrar como atendente e chamar o endereço." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
             $ co_acerto("co_ok_rbac")
-            show co_qualidade neutral at corp_pos(1010, 0.64)
+            show co_qualidade neutral at corp_pos(1560, 0.64)
             co_qualidade "Isso. Perfil se testa pelo lado do não."
             co_qualidade "E a tentativa negada também vai para a trilha: quem tentou, com qual perfil e quando."
 
-        "Testar com o usuário administrador, que acessa tudo.":
-            $ co_erro("co_ok_rbac")
-            show co_qualidade serious at corp_pos(1010, 0.64)
-            co_qualidade "Isso só prova que funciona para quem pode tudo. Não mostra se alguém é barrado."
-            co_qualidade "E se um atendente conseguir abrir a trilha? Com o administrador você nunca ia descobrir."
-
-        "Esconder os botões de quem não tem permissão.":
-            $ co_erro("co_ok_rbac")
-            show co_qualidade serious at corp_pos(1010, 0.64)
-            co_qualidade "Esconder o botão não controla acesso. Quem souber o endereço da API chama direto."
-            co_dev "É o meu erro da semana passada, só que com permissão no lugar de descrição."
-
     if not co_ok_rbac:
-        show co_qualidade thinking at corp_pos(1010, 0.64)
-        co_qualidade "Inverte a pergunta: como é que você prova que alguém não consegue fazer uma coisa?"
-        menu (tipo="trabalho", questao="co_ok_rbac"):
-            "Como você reformula?"
-
-            "Entrar com cada perfil e tentar o que ele não pode. O esperado é acesso negado, registrado na trilha." (ajuda=True, orientacao=_("Testes negativos conferem o que cada perfil não pode fazer. Recusar a consulta indevida e registrar a tentativa demonstra controle de acesso, além de testar apenas os caminhos permitidos.")):
-                show co_qualidade neutral at corp_pos(1010, 0.64)
-                co_qualidade "Isso. No teste de permissão a gente entra e tenta. Já anotei no plano."
+        call co_caso_perfis from _co_caso_perfis
+    hide screen leitura_papel
+    show co_qualidade neutral at corp_pos(1010, 0.64)
+    show co_dev neutral at corp_pos(1480, 0.50)
+    with corp_corte
 
     $ advance_minutes(80)
     "{i}Você escreve doze casos negativos. O solicitante tenta abrir um chamado de outra pessoa: acesso negado. O atendente tenta abrir a trilha: acesso negado.{/i}"
@@ -114,34 +117,36 @@ label co_17_testes_seguranca:
     co_qualidade "Agora a regressão. A RFC pede a lista do que roda antes da janela. O que entra?"
 
     $ cam25_sai()
-    menu (tipo="trabalho", questao="co_ok_regressao"):
-        "O que entra na suíte de regressão antes do CAB?"
-
-        "Só os testes do Compasso. O SGC não foi alterado.":
+    hide co_dev
+    show co_qualidade thinking at corp_pos(1560, 0.64)
+    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê as tabelas do SGC.\nA rotina das 72 h agora grava descrição.\nO CAB é na quinta."), largura=CO_PAPEL)
+    with corp_corte
+    menu (tipo="trabalho", questao="co_ok_regressao", coluna=CO_OPCOES):
+        "Além dos testes novos, o que roda antes da janela?"
+        "A consulta e o bloqueio do Compasso novo.":
             $ co_erro("co_ok_regressao")
-            show co_dev serious at corp_pos(1480, 0.50)
+            hide co_qualidade
+            show co_dev serious at corp_pos(1560, 0.58)
+            with dissolve
             co_dev "Só que o Compasso grava histórico e lê as mesmas tabelas, e a rotina das 72 h agora grava descrição. Se o relatório mensal quebrar, foi a gente."
-
-        "Os fluxos do SGC que o Compasso toca: abrir, resolver, a rotina das 72 h e o relatório mensal da diretoria, além dos testes novos." (ajuda=True, orientacao=_("O módulo compartilha dados e rotinas com o SGC. Reexecutar abertura, resolução, rotina das 72 horas e relatório permite detectar efeitos sobre fluxos antigos, além de validar as funções novas.")):
+            hide co_dev
+            show co_qualidade thinking at corp_pos(1560, 0.64)
+            with dissolve
+        "Os chamados, a rotina e o relatório mensal." (ajuda=True, orientacao=_("O módulo compartilha dados e rotinas com o SGC. Reexecutar abertura, resolução, rotina das 72 horas e relatório permite detectar efeitos sobre fluxos antigos, além de validar as funções novas.")):
             $ co_acerto("co_ok_regressao")
-            show co_qualidade neutral at corp_pos(1010, 0.64)
+            show co_qualidade neutral at corp_pos(1560, 0.64)
             co_qualidade "Isso. A regressão confere o que já funcionava, inclusive o que o Compasso só toca de leve."
             co_qualidade "E os testes de caracterização da semana passada entram direto, que já estão prontos."
-
-        "Testar manualmente em produção depois da janela.":
+        "Todas as telas e relatórios do SGC inteiro.":
             $ co_erro("co_ok_regressao")
-            show co_qualidade serious at corp_pos(1010, 0.64)
-            co_qualidade "Depois da janela, qualquer defeito vira incidente com a central aberta. A regressão é para a gente descobrir antes."
+            co_qualidade "Eu ia adorar. Não cabe até quinta. Começa pelo que usa as mesmas tabelas."
 
     if not co_ok_regressao:
-        show co_qualidade thinking at corp_pos(1010, 0.64)
-        co_qualidade "Pensa no que já funcionava e pode quebrar com essa mudança."
-        menu (tipo="trabalho", questao="co_ok_regressao"):
-            "Como você reformula?"
-
-            "Tudo que usa as mesmas tabelas ou a rotina das 72 h: abrir, resolver, a rotina e o relatório mensal, mais os testes novos." (ajuda=True, orientacao=_("O módulo compartilha dados e rotinas com o SGC. Reexecutar abertura, resolução, rotina das 72 horas e relatório permite detectar efeitos sobre fluxos antigos, além de validar as funções novas.")):
-                show co_qualidade neutral at corp_pos(1010, 0.64)
-                co_qualidade "Fechado. Vou registrar essa lista na RFC."
+        call co_caso_regressao from _co_caso_regressao
+    hide screen leitura_papel
+    show co_qualidade neutral at corp_pos(1010, 0.64)
+    show co_dev neutral at corp_pos(1480, 0.50)
+    with corp_corte
 
     $ advance_minutes(45)
     $ cam25_corta()
@@ -340,3 +345,69 @@ label co_17_testes_seguranca:
     with dissolve
 
     return
+
+
+label co_caso_perfis:
+    $ leitura_enganos = []
+    show co_qualidade thinking at corp_pos(1560, 0.64)
+    show screen leitura_papel(_("Matriz de perfis"), _("Trilha: supervisor do setor e admin.\nChamado: atendente do setor.\nTentativa negada: vai para a trilha."), _("Tela: acesso negado. Trilha: nada novo."), rotulo=_("Atendente da TI, chamado do Financeiro"), largura=CO_PAPEL)
+    with dissolve
+
+label co_caso_perfis.pergunta:
+    menu (tipo="trabalho", questao="co_ok_rbac", coluna=CO_OPCOES):
+        co_qualidade "Esse aqui eu inventei: o atendente chama direto o endereço. Passou?"
+        "Passou: a tela negou o acesso.":
+            if leitura_errar("tela"):
+                jump co_caso_perfis.outra_vez
+            co_qualidade "Negou. E amanhã, como é que eu fico sabendo que alguém tentou?"
+            jump co_caso_perfis.pergunta
+        "Falhou: a trilha perdeu a tentativa." (ajuda=True, orientacao=_("A recusa está certa, porque o chamado é de outro setor. A matriz também pede que a tentativa negada vire uma linha na trilha, e essa linha não apareceu.")):
+            $ leitura_certo()
+        "Falhou: o atendente devia entrar.":
+            if leitura_errar("entra"):
+                jump co_caso_perfis.outra_vez
+            co_qualidade "Num chamado de outro setor? Lê a matriz de novo."
+            jump co_caso_perfis.pergunta
+    show co_qualidade neutral at corp_pos(1560, 0.64)
+    co_qualidade "Falhou pela trilha. No teste negativo eu confiro a recusa e o rastro dela."
+    return
+
+label co_caso_perfis.outra_vez:
+    if leitura_dica():
+        co_qualidade "São duas coisas para conferir: a tela e a trilha. A matriz pede o quê de cada uma?"
+    else:
+        call leitura_lembrar from _co_caso_perfis_lembrar
+    jump co_caso_perfis.pergunta
+
+
+label co_caso_regressao:
+    $ leitura_enganos = []
+    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê as tabelas do SGC.\nA rotina das 72 h agora grava descrição.\nO CAB é na quinta."), _("Senha sem descrição: antes 300, depois 0."), rotulo=_("Relatório mensal, com o Compasso desligado"), largura=CO_PAPEL)
+    with dissolve
+
+label co_caso_regressao.pergunta:
+    menu (tipo="trabalho", questao="co_ok_regressao", coluna=CO_OPCOES):
+        co_qualidade "Faz de conta que a regressão deu isto. Ninguém mexeu no relatório. Quem mudou o número?"
+        "A rotina do SGC, que agora escreve." (ajuda=True, orientacao=_("A rotina das 72 h passou a gravar uma descrição padrão. O relatório lê esse campo, então o total muda mesmo sem alteração no relatório e com o Compasso desligado.")):
+            $ leitura_certo()
+        "A tela nova, que bloqueia sem descrição.":
+            if leitura_errar("tela"):
+                jump co_caso_regressao.outra_vez
+            co_qualidade "O Compasso está desligado na cópia. A tela nova nem abriu."
+            jump co_caso_regressao.pergunta
+        "O próprio relatório, que já vinha errado.":
+            if leitura_errar("relatorio"):
+                jump co_caso_regressao.outra_vez
+            co_qualidade "O teste da semana passada guardou o número de antes. Ele mudou agora."
+            jump co_caso_regressao.pergunta
+    show co_qualidade neutral at corp_pos(1560, 0.64)
+    co_qualidade "Foi ela. Ninguém tocou no relatório, e ele mudou assim mesmo. Isso a regressão mostra antes da diretoria."
+    co_qualidade "Fechado. Vou registrar essa lista na RFC."
+    return
+
+label co_caso_regressao.outra_vez:
+    if leitura_dica():
+        co_qualidade "O que passou a gravar onde antes ficava vazio?"
+    else:
+        call leitura_lembrar from _co_caso_regressao_lembrar
+    jump co_caso_regressao.pergunta

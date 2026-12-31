@@ -319,7 +319,7 @@
     "text": "Boa, [NOME_CO_DEV]! Isso é um caso limite. E você, o que propõe?",
     "reaction": "concordancia_aham",
     "reason": "Reconhece como válida a preocupação do colega com resolver chamado sem descrição; devolve a decisão ao jogador.",
-    "source": "game/story/rota_corporativo/co_09_historias.rpy:109"
+    "source": "game/story/rota_corporativo/co_09_historias.rpy:111"
   },
   {
     "character": "co_solicitante",
@@ -333,7 +333,7 @@
     "text": "Faz sentido. Então até quinta eu só brinco no protótipo.",
     "reaction": "concordancia",
     "reason": "Aceita aguardar a discussão da rotina de 72 horas e restringir o trabalho ao protótipo.",
-    "source": "game/story/rota_corporativo/co_09_historias.rpy:191"
+    "source": "game/story/rota_corporativo/co_09_historias.rpy:193"
   },
   {
     "character": "co_legado",
@@ -347,14 +347,14 @@
     "text": "Fechado. Vou registrar essa lista na RFC.",
     "reaction": "concordancia",
     "reason": "Confirma a lista reformulada de regressão com rotinas e tabelas afetadas, no ramo correto do menu.",
-    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:144"
+    "source": "game/story/rota_corporativo/co_17_testes_seguranca.rpy:405"
   },
   {
     "character": "co_solicitante",
     "text": "Tá, entendi o tamanho. Mas o meu problema continua lá na Baixada, né?",
     "reaction": "percepcao",
     "reason": "Entende o tamanho e o efeito no prazo da integração pedida, embora preserve sua demanda; percepção sem fingir concordância total.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:191"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:194"
   },
   {
     "character": "npc_roommate",
@@ -592,42 +592,42 @@
     "text": "Isso, cada mudança vira uma linha nova. Se alguém errar, corrige com outra linha, e as duas ficam lá.",
     "reaction": "concordancia_aham",
     "reason": "Valida histórico só de inclusão no ramo que o propõe.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:119"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:115"
   },
   {
     "character": "co_dev",
     "text": "Destino e caminho, gostei. Então eu guardo o desenho pra daqui a uns anos.",
     "reaction": "concordancia",
     "reason": "Aceita guardar os microsserviços como destino e começar pelo caminho gradual.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:151"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:154"
   },
   {
     "character": "co_solicitante",
     "text": "Fechado! Normalmente eu só escuto um não. Hoje pelo menos me explicaram o porquê.",
     "reaction": "concordancia_aham",
     "reason": "Confirma o acordo depois da revisão com os dois, sem prometer WhatsApp fora do ramo escolhido.",
-    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:235"
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:238"
   },
   {
     "character": "co_legado",
     "text": "Isso. Primeiro você tira uma foto do que o sistema faz, certo ou errado, e depois mexe.",
     "reaction": "concordancia",
     "reason": "Concorda com caracterizar o comportamento antes da mudança pequena.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:58"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:63"
   },
   {
     "character": "co_dev",
     "text": "Boa, pegou! Os testes passavam porque nenhum chamava a API direto.",
     "reaction": "percepcao",
     "reason": "Reconhece a falha descoberta no review: nenhum teste chamava a API diretamente.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:186"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:181"
   },
   {
     "character": "co_dev",
     "text": "Isso! Eu escrevi a regra só onde eu via o botão. Erro meu, sem drama.",
     "reaction": "concordancia_aham",
     "reason": "Aceita a reformulação sobre validar no servidor; não afirma correção antes de escrever o teste.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:197"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:192"
   },
   {
     "character": "developer_management",
@@ -1332,7 +1332,7 @@
     "text": "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso.",
     "reaction": "suspiro",
     "reason": "Assume o erro do script de carga.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:169",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:165",
     "curation": "e7-20261114"
   },
   {
@@ -1340,7 +1340,7 @@
     "text": "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou.",
     "reaction": "risada_curta",
     "reason": "Brincadeira, eu também vou.",
-    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:226",
+    "source": "game/story/rota_corporativo/co_18_implantacao_avaliacao.rpy:222",
     "curation": "e7-20261114"
   },
   {
