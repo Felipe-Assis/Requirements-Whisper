@@ -964,6 +964,10 @@ init 999 python in autopiloto:
         elif renpy.get_screen("im_noite_escolha"):
             _tela("im_noite_escolha")
             valor = "encerrar"
+        elif renpy.get_screen("ligacao_tocando"):
+            # O mesmo retorno de Atender e de "Agora não".
+            _tela("ligacao_tocando")
+            valor = ap.modo != "ultima"
         elif renpy.get_screen("im_abertura_cartao"):
             _tela("im_abertura_cartao")
             if ap.mapa == "favores":

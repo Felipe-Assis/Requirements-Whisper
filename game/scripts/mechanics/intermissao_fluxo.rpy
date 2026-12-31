@@ -247,6 +247,9 @@ label im_ponto_parada(semana):
     # resumo e os botões Continuar / Salvar / Voltar ao menu.
     # Antes do autosave, o momento curto da semana (story/momentos_curtos.rpy).
     # O fim de semana com Joice, se houver convite aceito, e a rotina de quem namora.
+    if semana == 6 and current_route() == "startup":
+        # Sábado de manhã cedo, antes do resto do fim de semana.
+        call ligacao_davi_s6 from _im_parada_ligacao_davi
     call encontro_do_fim_de_semana(semana) from _im_parada_encontro
     call momentos_da_semana(semana) from _im_parada_momento
     if semana == 7 and rede_convite is None:
@@ -259,6 +262,9 @@ label im_ponto_parada(semana):
     $ im_parada_novos = im_parada_preparar(semana)
     $ autosave_solicitar(_("Semana {n} concluída").format(n=semana))
     call screen im_parada(semana, im_parada_novos)
+    if semana == 7 and current_route() == "corporativo":
+        # Quinta da semana 8: a próxima cena já é na sexta.
+        call ligacao_ingrid_s8 from _im_parada_ligacao_ingrid
     $ renpy.dynamic("im_proxima_cena")
     $ im_proxima_cena = im_cena_semana_seguinte(current_route(), semana)
     if im_proxima_cena:

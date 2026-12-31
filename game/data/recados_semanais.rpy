@@ -3,7 +3,8 @@
 # RECADOS: mensagens que alguém manda para quem joga, e o que as cenas guardam no Papo
 # -------------------------------
 # Cada conversa que uma pessoa começa conta uma vez na semana, até três, namoro e apoio incluídos.
-# Grupo, ligação, e-mail, resposta e aviso de aplicativo não contam. Quem tem dia marcado na história
+# Grupo, ligação (com o recado de quem ligou, "lig_"), áudio da Vó ("vo_"), e-mail, resposta e aviso de
+# aplicativo não contam. Quem tem dia marcado na história
 # reserva o lugar (recados_reservas); o recado de rotina que não coube tenta de novo até a semana 7.
 #
 # O ID que começa com "chega:" marca quem começou a conversa; os outros são a continuação dela.

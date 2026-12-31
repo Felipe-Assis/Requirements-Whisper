@@ -208,18 +208,21 @@ screen contacts_screen():
 # ---------------- aplicativo Contatos ou Ligações ----------------
 
 # Ligações que aconteceram, da mais nova para a mais antiga:
-# {"cid", "nome", "tipo": "recebida" | "feita" | "perdida", "semana", "dia", "detalhe"}.
+# {"cid", "nome", "tipo": "recebida" | "feita" | "perdida", "semana", "dia", "detalhe"}, mais "lid" e
+# "ouvido" quando a ligação está em LIGACOES (data/ligacoes.rpy): aí a linha abre o resumo e a transcrição.
 default rw_ligacoes = []
 
 define CEL_LIGACAO_TIPOS = {"recebida": _("Recebida"), "feita": _("Você ligou"), "perdida": _("Perdida")}
 
 init python:
-    def rw_ligacao_registrar(cid, tipo, dia, detalhe="", nome=None):
+    def rw_ligacao_registrar(cid, tipo, dia, detalhe="", nome=None, lid=None, semana=None):
         """A cena chama depois de desligar. nome serve para número que não está na agenda."""
         if tipo not in CEL_LIGACAO_TIPOS:
             raise ValueError("Tipo de ligação desconhecido")
-        store.rw_ligacoes = [{"cid": cid, "nome": nome, "tipo": tipo, "semana": cel_semana(), "dia": dia,
-                              "detalhe": detalhe}] + store.rw_ligacoes
+        nova = {"cid": cid, "nome": nome, "tipo": tipo, "semana": semana or cel_semana(), "dia": dia, "detalhe": detalhe}
+        if lid:
+            nova["lid"] = lid
+        store.rw_ligacoes = ([nova] + store.rw_ligacoes)[:LIGACOES_RECENTES]
 
     def cel_conversar(cid):
         return Return(("conversa", cid))
@@ -228,6 +231,7 @@ screen app_contatos(aparelho="celular"):
     modal True
     zorder 115
     default aba = "pessoas"
+    default aberta = None
     $ maior = texto_maior_ativo()
     use celular_moldura(cel_app_nome("ligacoes" if cel_rota() == "corporativo" else "contatos"), cel_cor()):
         vbox:
@@ -264,26 +268,54 @@ screen app_contatos(aparelho="celular"):
                         if not rw_ligacoes:
                             text _("Nenhuma ligação por enquanto.") style "cel_escuro" size (28 if maior else 23) xpos 24 ypos 24 id "contatos_recentes_vazio"
                         for ligacao in rw_ligacoes:
-                            use ligacao_linha(ligacao)
+                            use ligacao_linha(ligacao, aberta)
 
-screen ligacao_linha(ligacao):
+screen ligacao_linha(ligacao, aberta=None):
     $ maior = texto_maior_ativo()
     $ perdida = ligacao["tipo"] == "perdida"
-    frame:
-        style "empty"
-        background Fixed(Solid("#ffffff"), Solid("#dcdfe5", ysize=2, yalign=1.0))
-        padding (18, 14)
+    $ lid = ligacao.get("lid")
+    $ nome = __(ligacao["nome"]) if ligacao["nome"] else im_nome(ligacao["cid"])
+    $ quando = (__(CEL_DIAS.get(ligacao["dia"], ligacao["dia"])) + "\n" if ligacao["dia"] else "") + __("semana {n}").format(n=ligacao["semana"])
+    if lid:
+        $ quando += "\n" + ligacao_hora(lid)
+    $ como = __(CEL_LIGACAO_TIPOS[ligacao["tipo"]]) + (", " + __(ligacao["detalhe"]) if ligacao["detalhe"] else "")
+    button:
+        style "contato_tile"
         xsize 594
+        id ("ligacao_" + (lid or ligacao["cid"] or "numero"))
+        alt ("%s, %s, %s" % (nome, como, quando.replace("\n", ", ")))
+        # Sem resumo guardado, tocar não abre nada; a linha continua legível.
+        action (SetScreenVariable("aberta", None if aberta == lid else lid) if lid else NullAction())
         hbox:
-            spacing 14
-            add rw_icone("fone", "#a3262f" if perdida else "#2c6b46", 40) yalign 0.5
-            vbox:
-                xsize 330
+            spacing 16
+            fixed:
+                xysize (76, 76)
                 yalign 0.5
-                text (__(ligacao["nome"]) if ligacao["nome"] else im_nome(ligacao["cid"])) style "cel_escuro" size (29 if maior else 25) bold True substitute False
-                text ("%s · %s" % (__(CEL_LIGACAO_TIPOS[ligacao["tipo"]]), __("{dia}, semana {n}").format(dia=__(CEL_DIAS.get(ligacao["dia"], ligacao["dia"])), n=ligacao["semana"]))) style "cel_escuro" size (25 if maior else 20) color ("#8a1f28" if perdida else "#3c4452") substitute False
-            if ligacao["detalhe"]:
-                text __(ligacao["detalhe"]) style "cel_escuro" size (24 if maior else 20) color "#3c4452" yalign 0.5 xmaximum 150 substitute False
+                if ligacao["cid"] in AMIGOS_DATA:
+                    add contato_redondo(ligacao["cid"], 76)
+                else:
+                    add rw_placa_redonda("#dfe5ec", 76)
+                    add rw_icone("pessoa", "#3b4a5c", 42) align (0.5, 0.5)
+            vbox:
+                xsize 316
+                yalign 0.5
+                text nome style "cel_escuro" size (29 if maior else 25) bold True substitute False
+                hbox:
+                    spacing 8
+                    add rw_icone("fone", "#a3262f" if perdida else "#2c6b46", 24) yalign 0.5
+                    text como style "cel_escuro" size (25 if maior else 20) color ("#8a1f28" if perdida else "#3c4452") substitute False
+            text quando style "cel_escuro" size (22 if maior else 18) color "#3c4452" yalign 0.5 xsize 130 text_align 1.0 substitute False
+    if lid and aberta == lid:
+        frame:
+            style "empty"
+            background Solid("#f3f1ea")
+            padding (24, 16)
+            xsize 594
+            vbox:
+                spacing 10
+                text ligacao_resumo(lid) style "cel_escuro" size (28 if maior else 23) id "ligacao_resumo" substitute False
+                for fala in ligacao.get("ouvido", ()):
+                    text "“%s”" % fala style "cel_escuro" size (27 if maior else 22) color "#3c4452" substitute False
 
 # ---------------- aplicativo Papo ----------------
 

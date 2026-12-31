@@ -25,6 +25,9 @@ init python in rw_msg:
             if cid not in store.CEL_GRUPOS:
                 assuntos = set()
                 for m in mensagens:
+                    # Recado de quem ligou e áudio da Vó ficam fora da conta (recados_semanais.rpy).
+                    if m["id"].startswith(("lig_", "vo_")):
+                        continue
                     partes = m["id"].replace("chega:", "").split(":")
                     # "Tem um minuto?" e o que a pessoa conta em seguida são a mesma conversa.
                     assunto = "presenca" if partes[0].startswith("presenca_") else ":".join(partes[:2]) if partes[0] == "roteiro" else partes[0]
@@ -578,6 +581,7 @@ testsuite evo_mensagens:
         assert eval momento_falta("formula")
         $ agenda_entrar_semana(5)
         $ momentos_vistos = ["aviso"]
+        $ ligacoes["rafa_s5"] = "perdida"
         run Call("rw_msg_cena", "momentos_da_semana", 5)
         advance until screen "choice"
         assert eval not momento_falta("formula") and conversa_mensagens("npc_roommate")[0]["semana"] == 5

@@ -124,7 +124,12 @@ label encontro_sonia:
     with fade
     joice "Eu segui tudo e virou parede! A colher fica em pé no meio da panela. Sozinha!"
     "{i}A receita está presa na geladeira, em letra de forma, num papel de rascunho do ambulatório. No verso, Sônia deixou o telefone: ‘Se der errado, me chama.’{/i}"
-    "{i}Você manda uma foto da panela. A resposta vem logo: ‘Estou saindo do balcão. Passo aí.’{/i}"
+    menu (tipo="conversa"):
+        "O número está no verso da receita."
+        "Ligar e deixar no viva-voz":
+            call ligacao_sonia_s7 from _encontro_sonia_ligacao
+        "Mandar uma foto da panela":
+            "{i}Você manda uma foto da panela. A resposta vem logo: ‘Estou saindo do balcão. Passo aí.’{/i}"
     show saude_npc_recepcao retorno_neutral at visita_entra(1390, 1395, 0.86)
     "{i}[NOME_SAUDE_NPC_RECEPCAO] chega ainda de crachá.{/i}"
     saude_npc_recepcao "Boa noite. Cadê a panela?"
