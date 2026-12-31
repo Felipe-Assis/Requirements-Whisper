@@ -9,6 +9,7 @@ init python in rw_evo_sa:
         store.persistent.rw_so_texto = so_texto
         store._preferences.text_cps = 0
         store._preferences.transitions = 0 if parado else 2
+        store.persistent.vida_movimento = not parado
         renpy.set_physical_size((1920, 1080))
 
     def falou(trecho):
@@ -22,6 +23,14 @@ init python in rw_evo_sa:
         alvo, atual = renpy.get_widget(tela, ident), renpy.display.focus.get_focused()
         # Num textbutton, o id fica no texto de dentro.
         return None not in (alvo, atual) and (atual is alvo or getattr(atual, "child", None) is alvo)
+
+    def texto(tela, ident):
+        achado = renpy.get_widget(tela, ident)
+        return "".join(str(p) for p in achado.text) if achado else ""
+
+    def crise():
+        """O que a escolha da crise mexe."""
+        return (list(store.inventario), {c: store.get_friendship_point(c) for c in store.route_contact_ids()})
 
     def mudos():
         """Botões da tela que a leitura em voz passaria em silêncio."""
@@ -132,7 +141,7 @@ testsuite evo_saude:
         # Salvar com campo vazio diz o que falta e não sai da tela.
         click id "sa_cartao_nome"
         click id "sa_ponto_salvar"
-        assert eval sa_balcao_aviso() == "Não foi possível salvar. Falta: CPF, Data de nascimento, Nome da mãe."
+        assert eval sa_balcao_aviso() == "Não foi possível salvar. Falta: Nome da mãe, Data de nascimento, CPF."
         click id "sa_cartao_nascimento"
         click id "sa_cartao_mae"
         run FileSave("evo_sa_balcao", confirm=False)
@@ -150,11 +159,13 @@ testsuite evo_saude:
         assert eval rw_evo_sa.falou("Foi disso que eu reclamei no telefone")
         # A cena de quem observa não se mistura com a de quem sentou.
         assert eval not rw_evo_sa.falou("esqueci a carteira em casa")
+        assert eval rw_evo_sa.falou("o que quase fez") == (caso[0] == "falso")
         click "Deixar a troca de contato para outra ocasião"
         advance until screen "sa_apontar"
         click id caso[2]
         advance until screen "choice"
         assert eval sa_balcao_ponto == caso[3]
+        assert eval not any("Ivo" in str(renpy.get_screen("sa_folha").scope[c]) for c in ("contexto", "blocos"))
         click expression caso[4]
         advance until eval rw_evo_sa.falou("Fim do teste do balcão.")
         assert not screen "sa_folha"
@@ -287,6 +298,7 @@ testsuite evo_saude:
         advance until screen "choice"
         assert eval rw_evo_sa.falou(caso[1])
         assert not screen "saude_ficha_quadro"
+        assert eval (game_hour, game_minute) == (14, 59)
         click expression caso[2]
         advance until screen "sa_folha"
         advance until eval rw_evo_sa.falou("Vou cobrar")
@@ -294,6 +306,9 @@ testsuite evo_saude:
 
     testcase ficha_teclado:
         run Jump("saude_ficha_volta")
+        # O motor só dá foco inicial a quem vinha usando teclas.
+        pause until screen "say"
+        keysym "K_SPACE"
         advance until screen "saude_ficha_acoes"
         assert eval not rw_evo_sa.mudos()
         pause until eval rw_evo_sa.foco("saude_ficha_acoes", "sa_ficha_cabo")
@@ -362,7 +377,6 @@ testsuite evo_saude:
     testcase recusa_animada:
         parameter modo = [(False, False), (True, False), (False, True)]
         $ rw_evo_sa.modo(maior=modo[0], parado=modo[1])
-        $ persistent.vida_movimento = not modo[1]
         $ sufixo = "_parado" if modo[1] else ""
         run Jump("rw_teste_recusa")
         advance until screen "teste_animado_tela"
@@ -382,12 +396,43 @@ testsuite evo_saude:
         assert eval not ta_estado_app(1).get("entrou")
         screenshot rw_insp.cap("c07_3_conta" + sufixo, modo[0])
         click id "ta_seguir"
+        advance until screen "choice"
+        click "Já deu pra ver."
         advance until "Fim da recusa."
-        $ persistent.vida_movimento = True
         # Só uma vez por partida.
         run Jump("rw_teste_recusa")
         pause until eval _history_list and _history_list[-1].what == "Fim da recusa."
         assert eval renpy.get_screen("teste_animado_tela") is None
+
+    # O palpite dado na comparação volta na cópia com a ordem da pessoa, e a bancada fica à mão.
+    testcase recusa_palpite_e_bancada:
+        parameter caso = [("grava", ["gravar", "validar", "duplicidade"], "intacto", "ficam as duas de antes"), ("confere", ["validar", "duplicidade", "gravar"], "gravada", "a ficha em branco entra")]
+        parameter maior = [False, True]
+        $ rw_evo_sa.modo(maior=maior)
+        $ sa_cadastro_ordem = list(caso[1])
+        $ sa_evo_registrar_comparacao(caso[2])
+        $ rw_recusa_antes = dict(sa_evo_comparacao)
+        run Jump("rw_teste_recusa")
+        advance until screen "teste_animado_tela"
+        $ ta_quadro(3)
+        $ renpy.restart_interaction()
+        pause 0.3
+        assert eval caso[3] in sa_recusa_palpite(caso[0]) and sa_recusa_palpite("grava" if caso[0] == "confere" else "confere") == ""
+        assert eval caso[3] in rw_evo_sa.texto("teste_animado_tela", "sa_recusa_palpite")
+        screenshot rw_insp.cap("c07_4_palpite_" + caso[0], maior)
+        click id "ta_seguir"
+        advance until screen "choice"
+        run FileSave("evo_sa_recusa", confirm=False)
+        click "Fazer na bancada."
+        pause until screen "sa_oficina_cadastro_tela"
+        click id "sa_cadastro_continuar"
+        advance until "Fim da recusa."
+        assert eval all(sa_evo_comparacao[c] == v for c, v in rw_recusa_antes.items())
+        run FileLoad("evo_sa_recusa", confirm=False)
+        pause until screen "choice"
+        click "Já deu pra ver."
+        advance until "Fim da recusa."
+        run FileDelete("evo_sa_recusa", confirm=False)
 
     testcase recusa_conversa:
         parameter modo = [(False, False), (False, True)]
@@ -398,16 +443,17 @@ testsuite evo_saude:
         screenshot rw_insp.cap("c07_0_conversa" + ("_so_texto" if modo[1] else ""), False)
 
     testcase ficha_na_mesa_de_manha:
+        parameter caso = [("ta_decisao_0", "Na mesa, passou"), ("ta_decisao_1", "Vamos levar como rascunho"), ("ta_decisao_2", "A gente confirma com ela")]
         run Jump(rw_teste_fala_interna("scene_19_testes_seguranca", "Antes do checklist, olha isso"))
         advance until screen "teste_animado_tela"
         assert eval ta_estado["caso"] == "sa_ficha"
         click id "ta_sem_palpite"
         click id "ta_pular"
         click id "ta_fazer"
-        click id "ta_decisao_0"
+        click id caso[0]
         click id "ta_seguir"
         pause until screen "say"
-        advance until eval rw_evo_sa.falou("Na mesa, passou")
+        advance until eval rw_evo_sa.falou(caso[1])
 
     # P11 ----------------------------------------------------------------
     testcase crise_lembra_o_combinado:
@@ -444,6 +490,17 @@ testsuite evo_saude:
         run FileLoad("evo_sa_crise", confirm=False)
         pause until screen "say"
         assert eval flag_risco == "documento" and "Abri o documento de riscos" in _history_list[-1].what
+        advance until screen "choice"
+        # Em renpy, porque voltar a fala desfaria a variável.
+        $ renpy._rw_crise = rw_evo_sa.crise()
+        click id "choice_opcao_0"
+        pause until screen "say"
+        run Rollback()
+        pause until screen "choice"
+        assert eval rw_evo_sa.crise() == renpy._rw_crise
+        run Rollback()
+        pause until eval renpy.get_screen("say") and not renpy.get_screen("choice")
+        assert eval flag_risco == "documento"
         run FileDelete("evo_sa_crise", confirm=False)
 
     # J14 ----------------------------------------------------------------
@@ -464,12 +521,12 @@ testsuite evo_saude:
         assert eval rw_bastao_ler() == ()
         run FileLoad("evo_sa_bilhete", confirm=False)
         pause until screen "sa_bastao_bilhete"
-        assert eval rw_bastao_ler() == ()
+        # O que já estava marcado volta, e no lugar certo.
+        assert eval rw_bastao_ler() == () and sa_bastao_escolhidos == ["mil"]
         click id "sa_bastao_plantao"
-        click id "sa_bastao_rascunho"
         click id "sa_bastao_colar"
         advance until "Fim do bilhete."
-        assert eval rw_bastao_ler() == ("plantao", "rascunho")
+        assert eval rw_bastao_ler() == ("mil", "plantao")
         run FileDelete("evo_sa_bilhete", confirm=False)
 
     testcase bilhete_teclado:
@@ -521,6 +578,69 @@ testsuite evo_saude:
         click "Deixar a troca de contato para outra ocasião"
         advance until eval rw_evo_sa.falou("Fim do retorno.")
         assert eval plano_nome() == "escritorio_medica_mesa" and cenario_local_ativo != "saude_recepcao"
+
+    # As cenas novas do começo ao fim, com o movimento desligado.
+    testcase parado_telefone:
+        $ rw_evo_sa.modo(parado=True)
+        run Jump("saude_telefone")
+        advance until screen "choice"
+        click "O que apareceu na tela?"
+        advance until screen "sa_apontar"
+        click id "sa_ponto_aviso"
+        advance until eval rw_evo_sa.falou("o que eu digitei some")
+
+    testcase parado_balcao:
+        $ rw_evo_sa.modo(parado=True)
+        $ im_semana_atual = 2
+        run Jump("rw_teste_balcao")
+        advance until screen "choice"
+        click "Sento. Quem é o primeiro?"
+        advance until screen "sa_balcao_digitar"
+        click id "sa_cartao_nome"
+        click id "sa_cartao_nascimento"
+        click id "sa_cartao_mae"
+        click id "sa_ponto_salvar"
+        advance until screen "choice"
+        click "Digitar um CPF qualquer."
+        advance until screen "choice"
+        click "Deixar a troca de contato para outra ocasião"
+        advance until screen "sa_apontar"
+        click id "sa_ponto_papel"
+        advance until screen "choice"
+        click "Mostrar quem ficou"
+        advance until eval rw_evo_sa.falou("Fim do teste do balcão.")
+
+    testcase parado_ficha:
+        $ rw_evo_sa.modo(parado=True)
+        run Jump("saude_ficha_volta")
+        advance until screen "saude_ficha_acoes"
+        click id "sa_ficha_cabo"
+        advance until screen "saude_ficha_acoes"
+        click id "sa_ficha_religar"
+        advance until screen "saude_ficha_lista"
+        click id "sa_ficha_continuar"
+        advance until screen "choice"
+        click "Voltou tudo."
+        advance until eval rw_evo_sa.falou("Vou cobrar")
+
+    testcase parado_crise:
+        parameter risco = ["daily", "documento", "ad_hoc"]
+        $ rw_evo_sa.modo(parado=True)
+        $ flag_risco = risco
+        run Jump(rw_teste_fala_interna("scene_20_deploy_final", "O time se olha e sorri"))
+        advance until screen "choice"
+        click id "choice_opcao_0"
+        advance until eval rw_evo_sa.falou("Você ganhou o selo 'Bug Crítico Resolvido'")
+
+    testcase parado_bilhete:
+        $ rw_evo_sa.modo(parado=True)
+        run Jump("rw_teste_bilhete")
+        advance until screen "sa_bastao_bilhete"
+        click id "sa_bastao_mil"
+        click id "sa_bastao_plantao"
+        click id "sa_bastao_colar"
+        advance until "Fim do bilhete."
+        assert eval rw_bastao_ler() == ("mil", "plantao")
 
     # O ByeByeFumo entra nos aparelhos na primeira tarde, e só a página de apresentação.
     testcase aplicativo_na_chegada:
