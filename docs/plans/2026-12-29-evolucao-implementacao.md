@@ -398,7 +398,7 @@ O estado de cada proposta fica em [andamento](../evolucao-2026-12-28/andamento.m
 | Caixa (T07) | em andamento | | | Opus High; Astra revisa; sobre `48823662` da 1B, `screen say` só |
 | Consistência | preparo em andamento | | | conferência inteira no fim da onda 1 |
 | Guia visual | primeira parte na main; quatro atualizações agendadas | `7c12c93b` | página conferida em 1500 e 390 px | [lista](../evolucao-2026-12-28/achados/implementacao/guia-visual.md), no fim de cada onda e antes de publicar |
-| 2A | frente inteira entregue em `bc44f752`, em revisão | `b133a3d4`, junção `6e1659d9`; `c724a24b`, `7cd15573` | lint e 21 suítes; faltam 10 | Astra; passa à frente na junção, depois da 1C |
+| 2A | na main em `8bbf15a0` | `1f8f5c76`, `157c2ee3` | lint e 21 suítes na junção (`provas/2a/junta`) | 2C: nome de quem manda o jogo no aviso; tradução |
 | 2B | primeiro lote pronto em `615a25dc`, em revisão | `7af14468` a `615a25dc` | lint e 21 suítes na versão conjunta | Astra; junta depois da 1B; câmera nas duas barras depois da 2F |
 | 2C | começou às 20h35, sobre `3ded2641`; Claude Opus 5.6 high, revisão do Astra | | | uma rota por vez, Startup primeiro; telas esperam a 2A; pedido em [pedidos](../evolucao-2026-12-28/achados/implementacao/pedidos/2c.md) |
 | 2D | na main em `df8573a6` | `42e4ab73` | oito suítes na junção (`provas/2d/junta`), seis partidas inteiras | repetir `evo_produtos` com a 2A e a 2B; letra dos aparelhos (D14); 252 textos para traduzir |
