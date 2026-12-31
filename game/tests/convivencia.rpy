@@ -168,6 +168,8 @@ testsuite convivencia:
         $ favores_aceitos = {}
         $ favores_dados = {}
         $ convivencia_memoria = {}
+        # O pedido de opinião no fim da conversa tem prova própria em evo_gente.
+        $ gente_vistos = {"opiniao_" + cid: 1 for cid in GENTE_OPINIOES}
         $ im_iniciar(4)
         $ favor_iniciar("concurso_joice")
         $ favor_retornar("concurso_joice", "preparar")

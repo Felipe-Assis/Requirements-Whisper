@@ -231,6 +231,7 @@ init python:
         documentos.extend(joice_previa_documentos(rota))
         documentos.extend(jc_documentos(rota))
         documentos.extend(favores_documentos(rota))
+        documentos.extend(gente_documentos(rota))
         if _notebook_recebimento(rota):
             documentos.extend(projeto_documentos(rota))
         return documentos

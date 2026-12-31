@@ -88,7 +88,7 @@ init python:
                 encontro = CONVIVENCIA_ENCONTROS[eid]
                 if encontro["cid"] not in presentes:
                     agenda[eid] = encontro
-                    presentes.add(encontro["cid"])
+                    presentes.update((encontro["cid"],) + encontro.get("junto", ()))
         for eid, encontro in CONVIVENCIA_ENCONTROS.items():
             cid = encontro["cid"]
             if encontro.get("rota") and encontro["rota"] != current_route():
@@ -105,8 +105,10 @@ init python:
             etapa = encontro["etapa"]
             if etapa and etapa not in favor_estado(encontro["favor"])["etapas"]:
                 continue
+            if encontro.get("gente") and not gente_encontro_pode(encontro, presentes):
+                continue
             agenda[eid] = encontro
-            presentes.add(cid)
+            presentes.update((cid,) + encontro.get("junto", ()))
         return agenda
 
     def celina_no_foyer():
@@ -148,6 +150,8 @@ init python:
         elif cid.startswith("copa_"):
             poses = {"copa_tomas": "b_banco", "copa_danilo": "b_escuta", "copa_renato": "b_conversa"}
             renpy.show(cid + " " + poses[cid], at_list=[lugar])
+        elif encontro_id in ("nina_cine", "nina_titulo"):
+            renpy.show("gente_nina cinema_neutral", tag="favor_nina", at_list=[lugar])
         elif cid in ("favor_nina", "favor_nair", "favor_lia", "favor_guto", "favor_ademar", "favor_dora", "favor_iara"):
             renpy.show(cid + " alternativo_neutral", at_list=[lugar])
         elif cid == "npc_roommate":
@@ -163,9 +167,10 @@ init python:
             else:
                 celina_mostrar("sessao", "acolher")
         else:
-            # Na orla António almoça sentado, no banco dele, que já tem lugar. No café fica em pé.
-            sentado = cid == "favor_malu" and encontro_id != "antonio_cafe"
-            favor_historia_pessoa(cid[len("favor_"):], "neutral" if encontro_id == "antonio_cafe" else "retorno_neutral")
+            # Na orla António almoça sentado, no banco dele, que já tem lugar. No resto da cidade fica em pé.
+            em_pe = cid == "favor_malu" and encontro_id not in (None, "antonio_orla")
+            sentado = cid == "favor_malu" and not em_pe
+            favor_historia_pessoa(cid[len("favor_"):], "neutral" if em_pe else "retorno_neutral")
             if encontro_id and not sentado:
                 g2_poe("favor_pessoa", [lugar])
         g2_passeio_camera(encontro_id)

@@ -516,6 +516,8 @@ init 6 python:
     def favor_documento_corpo(item_id):
         registro = _favor_itens()[item_id]
         base = __(FAVORES_HISTORIAS_ITENS[item_id]["nome"])
+        if item_id == "feira_receita" and gente_visto("receita_guto"):
+            return gente_receita_corpo(base)
         if item_id == "copa_casos":
             return copa_documento()
         if item_id == "folha_prova":
@@ -533,7 +535,7 @@ init 6 python:
             abertura = {"catalogo": __("Abertura: pelo que dá para consultar agora. Caixa primeiro, luminária em Reservados, vaso no arquivo de reparos."),
                         "vitrine": __("Abertura: peças e histórias juntas, com o estado escrito ao lado de cada uma.")}.get(e.get("formato"), "")
             return __("{base}\n\n{abertura}\n\nFolha dobrada com as anotações da revisão. A atualização da loja é feita por Sérgio; esta folha não reserva nenhuma peça.").format(
-                base=base, abertura=abertura).replace("\n\n\n\n", "\n\n")
+                base=base, abertura=abertura).replace("\n\n\n\n", "\n\n") + gente_catalogo_medidas()
         return base
 
     def favores_documentos(rota=None):
