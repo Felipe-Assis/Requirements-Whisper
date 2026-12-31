@@ -146,6 +146,8 @@ label im_visitar(semana, pid):
         return
     call im_deslocar({"poi": pid}) from _im_deslocar_visita
     $ im_mostrar_local({"poi": pid})
+    if pid == "campus_sala":
+        call momento_mural_copa from _im_visitar_mural_copa
     return
 
 

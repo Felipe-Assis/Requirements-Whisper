@@ -39,7 +39,7 @@ label momentos_da_semana(semana):
         call momento_tres_mangas from _momento_tres_mangas
     elif semana == 3 and momento_falta("pudim"):
         call momento_o_pudim from _momento_o_pudim
-    elif semana == 4 and momento_falta("formula") and recados_cabe():
+    elif semana == 4 and momento_falta("formula") and recados_cabe(de="npc_roommate"):
         call momento_a_formula from _momento_a_formula
     elif semana == 5:
         if momento_falta("aviso"):
@@ -404,15 +404,29 @@ label momento_o_aviso:
         "{i}Mais tarde, a estudante passa de novo pela sala. O cartaz não está mais no mural.{/i}"
         "Estudante" "Mostrei o endereço pra atendente, e ela veio aqui na mesma hora e tirou."
     scene bg campus_sala_quadro
-    $ momento_mural_novo(copa_estado()["publica"] >= 2)
+    $ momento_mural_novo(False)
     with dissolve
     "{i}Quando você sai, há um aviso escrito à mão no lugar: \"Confirme pedidos de matrícula no balcão\".{/i}"
-    if copa_estado()["publica"] >= 2:
-        "{i}Ao lado prenderam outro papel: a segunda rodada da Copa do Aterro mudou das duas para as quatro. Alguém escreveu embaixo: \"leva água!\".{/i}"
-    else:
-        "{i}Ao lado prenderam outro papel: catorze guarda-chuvas esperam os donos na secretaria. Alguém escreveu embaixo: \"o meu é o preto\".{/i}"
+    "{i}Ao lado prenderam outro papel: catorze guarda-chuvas esperam os donos na secretaria. Alguém escreveu embaixo: \"o meu é o preto\".{/i}"
     scene black
     with dissolve
+    return
+
+# A primeira ida à faculdade depois que a mudança de horário da copa foi publicada de verdade.
+label momento_mural_copa:
+    if not momento_falta("mural_copa") or copa_estado()["publica"] < 2:
+        return
+    $ momento_marcar("mural_copa")
+    $ cam25_corta()
+    scene expression ("bg campus_sala_quadro_noite" if time_period() == "noite" else "bg campus_sala_quadro")
+    $ momento_mural_novo(True)
+    with dissolve
+    if im_semana_atual == 6:
+        "{i}No mural, trocaram o papel dos guarda-chuvas pelo da Copa do Aterro: a segunda rodada mudou das duas para as quatro. É o horário que você ajudou a publicar. Alguém escreveu embaixo: \"leva água!\".{/i}"
+    else:
+        "{i}No mural, o papel da Copa do Aterro ficou no lugar dos guarda-chuvas. O sábado já passou, e ninguém teve coragem de tirar. Embaixo do horário que você ajudou a publicar está escrito: \"leva água!\".{/i}"
+    $ renpy.hide("campus_mural")
+    $ im_mostrar_local({"poi": "campus_sala"})
     return
 
 screen momento_aviso_papel():
