@@ -4,9 +4,8 @@ default flag_risco = ""
 label scene_16_reuniao_gerenciamento:
     $ set_available("developer_project", "developer_security")
 
-    play music music_office_focused fadein 1.0
     scene bg escritorio_interior_manha_ocupado
-    with dissolve
+    with fade
 
     play sound "audio/effects/ambiente_reuniao.ogg"
     $ set_time(9, 0)
@@ -88,7 +87,7 @@ label scene_16_reuniao_gerenciamento:
     scene bg escritorio_manha_bancada
     show developer_coding mesa neutral at sa_lugar(left_zoom)
     show developer_ai positive at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.33, 0.34, 1.18, t=4.0)
     developer_coding "Só guardem um tempo pro code review. Se tiver que mexer em alguma coisa, prefiro saber agora." id scene_16_reuniao_gerenciamento_dfb9f2e5
     $ cam25_sai()
@@ -148,12 +147,11 @@ label scene_16_reuniao_gerenciamento:
 
     hide developer_management
     hide developer_requirements
-    with dissolve
 
     # Decisão estratégica (com flag de risco)
     scene bg escritorio_manha_quadro
     show developer_management serious at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho"):
         "Como lidar com riscos e imprevistos?"
         "Planejar reuniões rápidas diárias para monitorar e ajustar o plano.":
@@ -185,7 +183,7 @@ label scene_16_reuniao_gerenciamento:
     call almoco_sonia from _s16_almoco_sonia
 
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with passa_o_tempo
     play sound "audio/effects/xicara_cafe.ogg"
     $ set_time(14, 30)
     "{i}Horas depois, já à tarde, o time faz uma pausa para um café rápido e revisão das decisões.{/i}"
@@ -204,9 +202,8 @@ label scene_16_reuniao_gerenciamento:
     hide developer_quality with dissolve
     call joice_cel_sa_s5 from _jc_gancho_sa_s5
 
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_tarde_bancada
-    with dissolve
+    with passa_o_tempo
     "{i}A reunião termina com o projeto encaminhado. Ainda resta boa parte da tarde.{/i}" id scene_16_reuniao_gerenciamento_2eb52837
 
     return

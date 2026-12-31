@@ -8,7 +8,6 @@ label co_17_testes_seguranca:
     $ set_available("co_mentora", "co_legado", "co_supervisora", "co_solicitante")
     $ set_time(9, 15)
 
-    play music music_office_focused_2 fadein 1.0
     scene bg compasso_escritorio_quadro_manha
     show quadro_corp testes_0 at corp_tela
     with fade
@@ -59,7 +58,7 @@ label co_17_testes_seguranca:
     hide co_dev
     show co_qualidade thinking at corp_pos(1560, 0.64)
     show screen leitura_papel(_("Matriz de perfis"), _("Trilha: supervisor do setor e admin.\nChamado: atendente do setor.\nTentativa negada: vai para a trilha."), largura=CO_PAPEL)
-    with corp_corte
+    with corte_de_plano
     menu (tipo="trabalho", questao="co_ok_rbac", coluna=CO_OPCOES):
         "Que teste mostra se o atendente é barrado na trilha?"
         "Entrar como admin e abrir a trilha.":
@@ -85,9 +84,8 @@ label co_17_testes_seguranca:
     hide screen leitura_papel
     show co_qualidade neutral at corp_pos(1010, 0.64)
     show co_dev neutral at corp_pos(1480, 0.50)
-    with corp_corte
-
     $ advance_minutes(80)
+    with passa_o_tempo
     "{i}Você escreve doze casos negativos. O solicitante tenta abrir um chamado de outra pessoa: acesso negado. O atendente tenta abrir a trilha: acesso negado.{/i}"
     "{i}Um caso falha: o perfil supervisor consegue editar perfis, função que é só do admin. [NOME_CO_DEV] corrige antes do almoço, e o caso entra na suíte.{/i}"
     $ corp_foco("co_dev", 1.16)
@@ -117,7 +115,7 @@ label co_17_testes_seguranca:
     hide co_dev
     show co_qualidade thinking at corp_pos(1560, 0.64)
     show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê os chamados. O relatório mensal lê a descrição, que a rotina das 72\u00a0h grava. Até quinta só cabe parte dos testes."), largura=CO_PAPEL)
-    with corp_corte
+    with corte_de_plano
     menu (tipo="trabalho", questao="co_ok_regressao", coluna=CO_OPCOES):
         "Além dos testes novos, o que roda antes da janela?"
         "A consulta e o bloqueio do Compasso novo.":
@@ -135,7 +133,7 @@ label co_17_testes_seguranca:
             $ co_erro("co_ok_regressao")
             hide co_qualidade
             show co_dev neutral at corp_pos(1560, 0.58)
-            with corp_corte
+            with corte_de_plano
             co_dev "Por mim rodava tudo! Só que até quinta não dá. Começa pelo que usa as mesmas tabelas."
 
     if not co_ok_regressao:
@@ -143,7 +141,7 @@ label co_17_testes_seguranca:
     hide screen leitura_papel
     show co_qualidade neutral at corp_pos(1010, 0.64)
     show co_dev neutral at corp_pos(1480, 0.50)
-    with corp_corte
+    with corte_de_plano
 
     $ advance_minutes(45)
     $ cam25_corta()
@@ -151,7 +149,7 @@ label co_17_testes_seguranca:
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
     show co_qualidade neutral at corp_pos(620, 0.58)
     $ cam25_foco(0.53, y=0.36, z=1.12, t=0)
-    with corp_corte
+    with corte_de_plano
     if pista_tem("co_p_senha"):
         co_dev "Tá na hora daquele registro de sexta. [NOME_CO_QUALIDADE], senta aqui com a gente."
         $ corp_foco("co_dev", 1.20, t=2.4, desfoque=4.0)
@@ -254,7 +252,7 @@ label co_17_testes_seguranca:
     show co_qualidade neutral at corp_pos(1190, 0.52)
     show co_paulo baia at corp_tela zorder 41
     $ corp_foco(0.62, 1.12, t=0)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco("co_paulo", 1.12, t=3.0, y=0.4)
     "{i}Paulo tenta resolver um chamado de VPN sem escrever nada. O Compasso mantém Em atendimento e mostra: \"Descreva o que foi feito. Se quiser, use um modelo.\"{/i}"
     hide co_paulo
@@ -293,7 +291,6 @@ label co_17_testes_seguranca:
     hide co_supervisora
     hide co_qualidade
     hide co_neusa
-    with dissolve
     $ cam25_sai()
 
     $ set_available("co_mentora", "co_legado", "co_supervisora", "co_solicitante")
@@ -337,13 +334,7 @@ label co_17_testes_seguranca:
     call im_intermissao(7) from _im_corporativo_s7
     call encontro_kaua from _co17_encontro_kaua
 
-    scene black
-    show ultima_imagem co_7
-    with fade
-    window hide
-    pause 1.0
-    window show
-
+    call fecha_semana("co_7") from _fecha_co_17_testes_seguranca
     "Fim da Semana 7\n\nO seu nome já está na lista do vigia: sexta que vem, às onze e meia da noite."
     hide ultima_imagem
     with dissolve
@@ -356,7 +347,7 @@ label co_caso_perfis:
     hide co_qualidade
     show co_dev thinking at corp_pos(1560, 0.58)
     show screen leitura_papel(_("Matriz de perfis"), _("Trilha: supervisor do setor e admin.\nChamado: atendente do setor.\nTentativa negada: vai para a trilha."), _("Tela: acesso negado. Trilha: nada novo."), rotulo=_("Atendente da TI, chamado do Financeiro"), largura=CO_PAPEL)
-    with corp_corte
+    with corte_de_plano
 
 label co_caso_perfis.pergunta:
     menu (tipo="trabalho", questao="co_ok_rbac", coluna=CO_OPCOES):
@@ -393,7 +384,7 @@ label co_caso_regressao:
     show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê os chamados. O relatório mensal lê a descrição, que a rotina das 72\u00a0h grava. Até quinta só cabe parte dos testes."), _("Sem descrição no relatório: 300, depois 0."), rotulo=_("Mesmos chamados, Compasso desligado"), largura=CO_PAPEL)
     hide co_qualidade
     show co_dev thinking at corp_pos(1560, 0.58)
-    with corp_corte
+    with corte_de_plano
 
 label co_caso_regressao.pergunta:
     menu (tipo="trabalho", questao="co_ok_regressao", coluna=CO_OPCOES):

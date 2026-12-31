@@ -15,7 +15,7 @@
     "sfx": "pen_mark",
     "volume": 0.32,
     "reason": "Escreve agora as quatro colunas no vidro; não sonorizar os post-its só por serem citados.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:20"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:19"
   },
   {
     "character": null,
@@ -24,7 +24,7 @@
     "sfx": "paper_handle",
     "volume": 0.3,
     "reason": "Entrega física do primeiro post-it, antes da pergunta de classificação.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:37"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:36"
   },
   {
     "character": null,
@@ -33,7 +33,7 @@
     "sfx": "chair_slide",
     "volume": 0.34,
     "reason": "Lorena puxa a cadeira ao lado do jogador, ação presente antes da revisão.",
-    "source": "game/story/rota_startup/st_06_classificacao.rpy:149"
+    "source": "game/story/rota_startup/st_06_classificacao.rpy:143"
   },
   {
     "character": null,
@@ -42,7 +42,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escrita atual do primeiro teste, sem som de aprovação dos testes vermelhos esperados.",
-    "source": "game/story/rota_startup/st_16_codificacao.rpy:86"
+    "source": "game/story/rota_startup/st_16_codificacao.rpy:85"
   },
   {
     "character": null,
@@ -51,7 +51,7 @@
     "sfx": "chair_slide",
     "volume": 0.34,
     "reason": "Puxa a cadeira para o jogador e abre a consulta no monitor.",
-    "source": "game/story/rota_corporativo/co_01_chegada.rpy:84"
+    "source": "game/story/rota_corporativo/co_01_chegada.rpy:82"
   },
   {
     "character": null,
@@ -60,7 +60,7 @@
     "sfx": "pen_mark",
     "volume": 0.32,
     "reason": "Escreve as colunas no quadro durante a classificação.",
-    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:50"
+    "source": "game/story/rota_corporativo/co_06_avaliacao.rpy:49"
   },
   {
     "character": null,
@@ -69,7 +69,7 @@
     "sfx": "typing_short",
     "volume": 0.28,
     "reason": "Escreve o teste da API e depois corrige a regra; digitação discreta, sem fanfarra.",
-    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:196"
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:191"
   },
   {
     "character": null,
@@ -78,7 +78,7 @@
     "sfx": "laptop_open",
     "volume": 0.35,
     "reason": "Abre o computador para consultar roteiro e formulário na entrevista.",
-    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:35"
+    "source": "game/story/act2_levantamento/scene_6_entrevista_stakeholders.rpy:34"
   },
   {
     "character": null,
@@ -87,7 +87,7 @@
     "sfx": "laptop_close",
     "volume": 0.35,
     "reason": "Fecha o notebook de fato ao encerrar a reunião; não um fechamento hipotético.",
-    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:238"
+    "source": "game/story/act4_arquitetura/scene_14_discussao_arquitetura.rpy:236"
   },
   {
     "character": null,
@@ -123,7 +123,7 @@
     "sfx": "water_drink",
     "volume": 0.3,
     "reason": "Gole de café presente no ramo do campus; não tratar fala anterior sobre abrir três vezes como nova ação.",
-    "source": "game/story/joice.rpy:253"
+    "source": "game/story/joice.rpy:251"
   },
   {
     "character": null,
@@ -132,7 +132,7 @@
     "sfx": "group_laugh_soft",
     "volume": 0.4,
     "reason": "Riso coletivo explicitamente presente; nenhuma voz individual inferida.",
-    "source": "game/story/favores/01_mostra.rpy:117"
+    "source": "game/story/favores/01_mostra.rpy:115"
   },
   {
     "character": null,

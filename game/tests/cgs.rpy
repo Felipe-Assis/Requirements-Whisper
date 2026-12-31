@@ -236,16 +236,7 @@ testsuite cgs:
         assert screen "say"
         advance until "Depois da CG"
 
-    testcase transicoes_respeitam_preferencias:
-        python hide:
-            _preferences.transitions = 0
-            assert cg_transicao() is None
-            _preferences.transitions = 2
-            persistent.vida_movimento = False
-            assert cg_transicao() is None
-            persistent.vida_movimento = True
-            assert cg_transicao() is not None
-        # Com transição ligada o fluxo inteiro também fecha limpo.
+    testcase com_transicoes_o_fluxo_fecha_limpo:
         $ _preferences.transitions = 2
         run Jump("rw_cgs_cena")
         advance until "Depois da CG"

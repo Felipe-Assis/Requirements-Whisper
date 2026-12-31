@@ -13,7 +13,6 @@ label st_16b_duas_noites:
     $ cena_dia("sexta")
     $ set_time(14, 0)
 
-    play music music_office_concentrated_1 fadein 1.0
     $ cam25_corta()
     scene bg startup_coworking_manha
     with fade
@@ -151,7 +150,7 @@ label st_16b_codigo:
     show st_mobile sentado at st_lugar("digitando")
     show st_ceo notebook_serio at st_lugar("atras")
     show st_techlead neutral at st_lugar("bancada")
-    with corte_de_plano
+    with passa_o_tempo
     $ cam25_foco(0.60, 0.34, 1.10, t=2.4)
     st_ceo "Tá, a lista já fechou. E o resto? Foram duas noites... Dá pra aproveitar alguma coisa?"
     $ cam25_sai()
@@ -197,7 +196,7 @@ label st_16b_fim:
     scene bg startup_coworking_manha
     show st_mentora neutral at st_lugar("meio")
     show st_ceo thinking at st_lugar("passagem")
-    with corte_de_plano
+    with passa_o_tempo
     $ cam25_foco(0.40, 0.34, 1.10, t=2.2)
     st_mentora "Li a sua mensagem no caminho. A gente escreve pras 212 pessoas até as seis."
     st_mentora "E conta também o que ainda falta descobrir. O Otávio tá olhando os acessos."

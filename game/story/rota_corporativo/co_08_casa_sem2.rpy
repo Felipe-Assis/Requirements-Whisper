@@ -7,16 +7,14 @@ label co_08_casa_sem2:
     $ set_available('all')
     if im_retorno_apresentado(2):
         $ time_at_least(19, 10)
-        play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         "{i}Sexta à noite. Em casa, você repassa a rotina de 2013, o manual desatualizado e o técnico que esperou um dia por uma resposta. Nada disso estava num único documento: estava nos dados, no código e na cabeça das pessoas.{/i}"
     else:
         $ set_time(20, 0)
 
-        play music music_streets_focused fadein 1.0
         scene bg ponto_noite_onibus
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
         play sound "audio/effects/bus.ogg"
         "{i}O ônibus sai do centro devagar, preso no trânsito de sexta. Você encosta a cabeça na janela.{/i}"
@@ -26,9 +24,8 @@ label co_08_casa_sem2:
             $ advance_minutes(50)
             call cenario_chegada("republica", forcar=True) from _co_s2_casa_legada
 
-        play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
     "{i}No quarto, você larga a mochila e abre o notebook.{/i}"
     scene bg quarto_noite_mesa
@@ -132,14 +129,7 @@ label co_08_casa_sem2:
     "{i}Você fecha o notebook e apaga a luz.{/i}"
     $ set_time(22, 0)
 
-    scene black
-    show ultima_imagem co_2
-    with fade
-
-    window hide
-    pause 1.0
-    window show
-
+    call fecha_semana("co_2") from _fecha_co_08_casa_sem2
     "Fim da Semana 2\n\nO [NOME_CO_SOLICITANTE] ligou três vezes pelo mesmo chamado. Na terceira, já estava resolvido, e ninguém tinha escrito como."
     hide ultima_imagem
     with dissolve

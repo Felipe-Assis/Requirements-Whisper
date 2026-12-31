@@ -8,7 +8,6 @@ label st_10_almoco:
     $ set_available("st_estudante")
     $ set_time(12, 30)
 
-    play music music_coffee_break_friendly fadein 1.0
     scene bg copa_casarao_almoco
     with fade
 
@@ -80,7 +79,7 @@ label st_10_almoco:
             show st_mobile sentado at st_lugar("fundo_direita")
             show st_mentora sentada at st_lugar("esquerda")
             show st_qualidade sentada at st_lugar("direita")
-            with corte_com_gente
+            with corte_de_plano
             st_qualidade "Senta aqui. A gente tava lendo uma avaliação: \"o app é bom, mas meu total tem personalidade própria\"."
             st_mentora "Pelo menos essa é engraçada. As reclamações do banco não eram."
             $ cam25_foco(0.28, 0.34, 1.12, t=3.2)
@@ -120,7 +119,6 @@ label st_10_almoco:
     $ cam25_sai(2.0)
     "{i}Ele enche o prato, acena com o garfo e sai falando ao telefone antes que alguém responda.{/i}"
     hide st_ceo
-    with dissolve
 
     # As duas rodas viram uma: Tainá e Davi no fundo, Lorena e Otávio perto da gente.
     $ cam25_sai(0)
@@ -129,7 +127,7 @@ label st_10_almoco:
     show st_mobile sentado at st_lugar("fundo_direita")
     show st_qualidade sentada at st_lugar("esquerda")
     show st_techlead sentado at st_lugar("direita")
-    with corte_com_gente
+    with corte_de_plano
     "{i}A mesa fica em silêncio por um segundo. As duas rodas se juntam de novo em volta da travessa de farofa, agora vazia.{/i}"
 
     st_qualidade "Tração, ele diz! E cadê a evidência de que alguém volta a usar o app depois da primeira semana?"

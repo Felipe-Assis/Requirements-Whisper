@@ -5,9 +5,8 @@ label st_08_casa_sem2:
     $ set_available("all")
     if im_retorno_apresentado(2):
         $ time_at_least(19, 10)
-        play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         "{i}Sexta à noite. Em casa, você confere as anotações: o almoço duplicado da [NOME_ST_ESTUDANTE], a exclusão com confirmação, o total confiável e as quatro colunas da parede de vidro.{/i}"
         $ anotacoes_disponiveis.add("st_doc_anotacoes_sem2")
         window hide
@@ -17,9 +16,8 @@ label st_08_casa_sem2:
     else:
         $ set_time(20, 0)
 
-        play music music_streets_focused fadein 1.0
         scene bg ponto_noite_onibus
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
         play sound "audio/effects/bus.ogg"
         "{i}Sexta-feira, oito da noite. O ônibus sai de Botafogo devagar, preso no trânsito da praia. Você abre o notebook no colo.{/i}"
@@ -36,9 +34,8 @@ label st_08_casa_sem2:
             $ advance_minutes(50)
             call cenario_chegada("republica", forcar=True) from _st_s2_casa_legada
 
-        play music music_home_dreamy fadein 1.5
         scene bg quarto_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
 
         "{i}Em casa, mochila na cadeira, tênis largados no canto. O celular vibra antes de você sentar.{/i}"
     call mensagem_recebida_entrada("st_estudante") from _feedback_st_08_casa_sem2_35
@@ -96,14 +93,7 @@ label st_08_casa_sem2:
     $ advance_minutes(35)
     "{i}Você fecha o notebook. Na última página, uma frase escrita à mão: \"Perguntar pela última vez em que aconteceu.\"{/i}"
 
-    scene black
-    show ultima_imagem st_2
-    with fade
-
-    window hide
-    pause 1.0
-    window show
-
+    call fecha_semana("st_2") from _fecha_st_08_casa_sem2
     "{i}Fim da Semana 2\n\nA [NOME_ST_ESTUDANTE] lança tudo no app e confere no caderno. Toda noite.{/i}"
     hide ultima_imagem
     with dissolve

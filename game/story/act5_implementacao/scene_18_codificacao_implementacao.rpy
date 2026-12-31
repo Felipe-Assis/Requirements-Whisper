@@ -1,6 +1,5 @@
 label scene_18_codificacao_implementacao:
     $ set_available("developer_management", "developer_requirements", "developer_project", "developer_security")
-    play music music_office_concentrated_1 fadein 1.0
     scene bg escritorio_interior_manha_ocupado
     with fade
 
@@ -101,7 +100,7 @@ label scene_18_codificacao_implementacao:
     scene bg escritorio_tarde_bancada
     show developer_coding mesa neutral at sa_lugar(left_zoom)
     show developer_test thinking at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ time_at_least(15, 30)
     if tempo_gasto <= 2:
         "{i}Você termina sua implementação ainda durante a tarde, com tempo para revisar e discutir com a equipe.{/i}"
@@ -140,24 +139,22 @@ label scene_18_codificacao_implementacao:
     call im_intermissao(6) from _im_saude_s6
     $ time_at_least(19, 10)
     scene bg escritorio_noite_bancada
-    with dissolve
-    play music music_office_relaxed fadein 1.0
+    with passa_o_tempo
 
     # Decisão: se não finalizou no escritório, ramifica para trabalhar em casa ou terminar no próximo dia
     if not finalizou_no_escritorio:
         play sound "audio/effects/abrindo_porta.ogg"
         scene bg transito_noite
-        with (fade if im_animacoes_ligadas() else None)
+        with fade
         $ time_at_least(19, 40)
         "{i}Já é noite quando você deixa o escritório, com o corpo cansado e o notebook na mochila. Ainda falta terminar parte do módulo...{/i}"
         menu (tipo="trabalho"):
             "Como prefere lidar com o trabalho restante?"
             "Continuar em casa e terminar de madrugada.":
-                play music music_home_reflecting fadein 1.3
                 # Chove desde a saída do escritório (bg transito_noite).
                 call cidade_passagem("fachada", "republica", chuva=True) from _cv_sa_virada
                 scene bg quarto_noite
-                with (fade if im_animacoes_ligadas() else None)
+                with fade
                 scene bg quarto_noite_mesa
                 with corte_de_plano
                 "{i}Em casa, você abre o notebook na escrivaninha e segue sem pausa, entre um café e outro.{/i}"
@@ -196,7 +193,6 @@ label scene_18_codificacao_implementacao:
 
         $ set_available('all')
 
-        play music music_home_reflecting fadein 1.3
         scene bg quarto_noite
         with fade
         $ advance_minutes(17)
@@ -206,7 +202,7 @@ label scene_18_codificacao_implementacao:
     else:
         $ set_available('all')
         scene bg quarto_manha
-        with fade
+        with passa_o_tempo
         $ cena_dia("quarta")
         $ set_time(7, 0)
         "{i}Quando o despertador toca, parece que você acabou de deitar. O módulo está entregue, mas você mal consegue ficar de olho aberto. [NOME_DEVELOPER_TEST] já avisou no grupo que encontrou falhas para corrigir.{/i}"
@@ -214,10 +210,7 @@ label scene_18_codificacao_implementacao:
 
     call joice_projeto_saude from _joice_projeto_saude
 
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana() from _fecha_scene_18_codificacao_implementacao
     "{i}Fim da Semana 6\n\nO cadastro de pacientes já tem código. Semana que vem é a vez dos testes.{/i}" id scene_18_codificacao_implementacao_9efe23bb
 
     return

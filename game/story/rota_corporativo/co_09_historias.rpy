@@ -7,7 +7,6 @@ label co_09_historias:
     $ set_available("co_legado", "co_qualidade", "co_supervisora", "co_solicitante")
     $ set_time(9, 0)
 
-    play music music_office_concentrated_1 fadein 1.0
     scene bg compasso_escritorio_manha_ocupado
     with fade
 
@@ -84,7 +83,7 @@ label co_09_historias:
     hide co_dev
     show co_mentora mesa_thinking at corp_mesa(1560, 235, 0.34)
     show screen leitura_papel(_("A história"), _("Como solicitante, quero consultar o estado e a solução registrada do meu chamado, para não precisar ligar para a central."), _("Resolvido. Solução: em branco."), rotulo=_("Chamado 48213, hoje no SGC"), largura=CO_PAPEL)
-    with corp_corte
+    with corte_de_plano
     menu (tipo="trabalho", questao="co_ok_criterio", coluna=CO_OPCOES):
         "Dado um chamado Em atendimento, quando o suporte registra a solução e resolve, o que o teste confere?"
         "A central recebe o aviso de Resolvido.":
@@ -103,7 +102,7 @@ label co_09_historias:
     hide screen leitura_papel
     show co_mentora mesa_neutral at corp_mesa(740, 235, 0.34)
     show co_dev mesa_thinking at corp_mesa(1215, 225, 0.32)
-    with corp_corte
+    with corte_de_plano
 
     show co_dev mesa_thinking at corp_mesa(1215, 225, 0.32)
     $ corp_foco("co_dev", 1.16)
@@ -146,11 +145,10 @@ label co_09_historias:
 
     hide co_mentora
     hide co_dev
-    with dissolve
 
     $ cam25_corta()
     scene bg compasso_escritorio_telas_tarde
-    with fade
+    with passa_o_tempo
     $ set_time(14, 30)
 
     call co_placa_parede from _co09_placa_parede
@@ -202,7 +200,6 @@ label co_09_historias:
     $ set_time(17, 0)
     hide co_mentora
     hide co_dev
-    with dissolve
     scene bg compasso_escritorio_quadro_tarde
     show quadro_corp historias at corp_tela
     with corte_de_plano

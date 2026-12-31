@@ -6,7 +6,7 @@
 
 label im_startup_abertura_3:
     scene bg startup_coworking_manha
-    with dissolve
+    with fade
     $ cam25_foco(0.70, 0.42, 1.08, t=7.0, desfoque=0.8)
     "{i}Sexta, três da tarde. A especificação passou pela lupa da [NOME_ST_QUALIDADE] na quarta.{/i}"
     "{i}Na parede de vidro, um post-it sozinho na coluna de perguntas abertas: \"e se ela excluir sem internet?\".{/i}"

@@ -2,7 +2,6 @@ label scene_20_deploy_final:
 
     $ set_available()
 
-    play music music_office_motivated fadein 1.0
     scene bg escritorio_interior_manha_ocupado
     with fade
 
@@ -47,7 +46,7 @@ label scene_20_deploy_final:
 
     scene bg escritorio_manha_quadro
     show developer_management serious at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     "{i}A equipe passa agora à checagem dos testes.{/i}" id scene_20_deploy_final_73cae3d2
     show developer_quality positive at sa_lugar(right_zoom)
     developer_quality "Hoje cedo eu fechei os testes que faltavam nas telas de relatório. A cobertura passou de 85\%."
@@ -94,7 +93,7 @@ label scene_20_deploy_final:
 
     play sound "audio/effects/xicara_cafe.ogg"
     scene bg empresa_cafe_tarde_balcao
-    with dissolve
+    with fade
     $ time_at_least(12, 50)
 
     show developer_ai cafe positive at cafe_lugar
@@ -114,7 +113,7 @@ label scene_20_deploy_final:
     # Decisão de deploy
     $ telas_etapa = "decisao"
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
     $ set_time(13, 30)
 
     "{i}De volta à sala, você ouve as opções de [NOME_DEVELOPER_CODING] e [NOME_DEVELOPER_PROJECT] para hospedar e publicar o sistema.{/i}"
@@ -168,7 +167,7 @@ label scene_20_deploy_final:
 
     # Mini-game: Resolver último bug crítico antes do deploy (simulado)
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with passa_o_tempo
     $ advance_minutes(8)
 
     $ telas_etapa = "falha"
@@ -219,9 +218,9 @@ label scene_20_deploy_final:
             show developer_quality positive at sa_lugar(right_zoom)
             developer_quality "Eu também esperaria. É mais seguro adiar o deploy. Avisa os stakeholders da nova previsão, tá?" id scene_20_deploy_final_a7d41de1
             hide developer_quality
+            call tempo_passa(90) from _tempo_scene_20
             "{i}Em homologação, a equipe identifica a consulta lenta, corrige o problema e repete o teste com mais de mil pacientes. [NOME_DEVELOPER_REQUIREMENTS] avisa a [NOME_DOUTORA_1] que a equipe vai publicar assim que confirmar o resultado.{/i}"
             $ inventario.append("badge_resiliencia")
-            $ advance_minutes(90)
         "Contar o que você viu: o servidor de testes reinicia toda madrugada, e nenhum teste rodou mais de um dia" (tipo="pista") if pista_tem("saude_p_memoria"):
             $ pista_usar("saude_p_memoria")
             show developer_coding serious at sa_lugar(left_zoom)
@@ -247,7 +246,7 @@ label scene_20_deploy_final:
     show developer_management positive at sa_lugar(left_zoom, 340, 0.78)
     show developer_quality positive at sa_lugar(right_zoom, 1450, 0.76)
     $ cam25_foco(0.5, 0.36, 1.18, t=0)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_sai(4.0)
     developer_management "Parabéns, equipe, tá no ar! Amanhã a gente mostra o resultado pro pessoal do Instituto." id scene_20_deploy_final_ed5d3359
     $ cam25_foco(0.8, 0.36, 1.12)
@@ -273,7 +272,7 @@ label scene_20_deploy_final:
         "{i}Você ganhou o selo 'Resiliência' no inventário.{/i}"
 
     scene bg escritorio_noite_bancada
-    with fade
+    with passa_o_tempo
     $ advance_minutes(29)
     $ time_at_least(19, 10)
     $ energia_gastar(2, _("dia de deploy"))

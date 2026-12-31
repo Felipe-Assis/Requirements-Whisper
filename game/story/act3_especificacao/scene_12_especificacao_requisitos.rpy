@@ -3,9 +3,8 @@ label scene_12_especificacao_requisitos:
     # Emily, César, Lucas e Daiana estão na mesa.
     $ set_available("developer_coding", "developer_management", "developer_project", "developer_security")
 
-    play music music_office_focused_2 fadein 1.0
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
 
     $ advance_minutes(8)
     "{i}De volta à sala de trabalho, você e [NOME_DEVELOPER_REQUIREMENTS] se preparam para transformar todos os requisitos levantados em uma especificação formal.{/i}"
@@ -15,7 +14,7 @@ label scene_12_especificacao_requisitos:
 
     scene bg escritorio_tarde_quadro
     show developer_requirements thinking at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.1, 0.3, 1.16, t=3.0, desfoque=0.0)
     "{i}No quadro branco, [NOME_DEVELOPER_REQUIREMENTS] escreve os principais pontos do checklist de inspeção:{/i}"
     $ cam25_sai(0.4)
@@ -31,7 +30,7 @@ label scene_12_especificacao_requisitos:
 
     scene bg escritorio_tarde_bancada
     show developer_requirements mesa thinking at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     "{i}Vocês abrem juntos o documento de requisitos e começam a analisar linha por linha.{/i}"
     developer_requirements "Vamos revisar uns exemplos reais? Em cada um, procura o problema que mais pesa."
 
@@ -59,7 +58,7 @@ label scene_12_especificacao_requisitos:
     # Nos quatro exemplos Emily fica à direita, ao lado da folha. Quando um colega pergunta, ela ouve
     # um pouco atrás.
     show developer_requirements mesa neutral at sa_leitura_perto
-    with corte_com_gente
+    with corte_de_plano
 
     # EXEMPLO 1: informação ausente (resposta parcial)
     "\"RF05A: O sistema deve permitir o cálculo automático de escore da escala HAD, conforme a pontuação das respostas do paciente.\""
@@ -102,7 +101,7 @@ label scene_12_especificacao_requisitos:
     "{i}Ela ainda lê o RF06 quando [NOME_DEVELOPER_AI] aponta para o formulário.{/i}"
     show developer_requirements at sa_leitura_ouve
     show developer_ai mesa positive at sa_leitura_colega
-    with corte_com_gente
+    with corte_de_plano
 
     show screen leitura_papel(_("RF06 · 2 de 4"), _("O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica."))
     with dissolve
@@ -129,7 +128,7 @@ label scene_12_especificacao_requisitos:
 
     hide developer_ai
     show developer_requirements mesa neutral at sa_leitura_perto
-    with corte_com_gente
+    with corte_de_plano
     developer_requirements "Agora o requisito lista uns exemplos, como álcool, maconha e cocaína, e tem um campo \"outra\", com descrição."
 
     # EXEMPLO 3: valores de fronteira
@@ -145,7 +144,7 @@ label scene_12_especificacao_requisitos:
     developer_requirements "Esse tá mais detalhado, já vem com as faixas. Como é que a gente confere se a conta respeita cada uma?" id scene_12_especificacao_requisitos_17bfdf2e
     show developer_requirements at sa_leitura_ouve
     show developer_test mesa confident at sa_leitura_colega
-    with corte_com_gente
+    with corte_de_plano
 
     show screen leitura_papel(_("RF08A · 3 de 4"), _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"))
     with dissolve
@@ -175,7 +174,7 @@ label scene_12_especificacao_requisitos:
     developer_test "Vou deixar a revisão anotada na ficha. Quando a gente for testar, eu confiro esses casos. Por enquanto só escrevemos o critério. Ninguém rodou o teste ainda." id scene_12_especificacao_requisitos_396b071e
     hide developer_test
     show developer_requirements mesa neutral at sa_leitura_perto
-    with corte_com_gente
+    with corte_de_plano
 
     # EXEMPLO 4: não funcional, como medir
     window hide
@@ -191,7 +190,7 @@ label scene_12_especificacao_requisitos:
     "{i}[NOME_DEVELOPER_QUALITY] chega com os casos de uso que tinha pedido, já rabiscados.{/i}"
     show developer_requirements at sa_leitura_ouve
     show developer_quality mesa positive at sa_leitura_colega
-    with corte_com_gente
+    with corte_de_plano
     developer_quality "Já chegaram no tempo de resposta? Posso ver com vocês?"
     show developer_requirements mesa enthusiastic
     developer_requirements "Bem na hora! Puxa uma cadeira. Vê se tem alguma coisa aí que passou batido pra gente." id scene_12_especificacao_requisitos_8f0d9c7d
@@ -225,7 +224,7 @@ label scene_12_especificacao_requisitos:
     hide developer_quality
     show developer_requirements mesa neutral at sa_lugar(left_zoom)
     show developer_quality thinking at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ advance_minutes(20)
 
     "{i}Vocês seguem aplicando o checklist nos próximos requisitos, encontrando e corrigindo detalhes ausentes ou ambíguos, e ajustando a linguagem técnica para a do usuário final.{/i}"
@@ -292,9 +291,8 @@ label scene_12_especificacao_requisitos:
         developer_requirements "Pode deixar pendente, sem problema. O rascunho tá guardado, e depois a gente fecha junto."
     hide developer_requirements
 
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_noite_bancada
-    with fade
+    with passa_o_tempo
     $ advance_minutes(18)
     $ time_at_least(19, 10)
     $ energia_gastar(1, _("especificação até a noite"))
@@ -310,7 +308,7 @@ label sa_caso_had:
     show developer_requirements at sa_leitura_ouve
     show developer_test mesa confident at sa_leitura_colega
     show screen leitura_papel(_("Escala inventada, só para testar"), _("Pergunta 1: 2 pontos\nPergunta 2: em branco\nPergunta 3: 1 ponto"))
-    with corte_com_gente
+    with corte_de_plano
 
 label sa_caso_had.pergunta:
     menu (tipo="trabalho", questao="saude_d12_had", coluna=LEITURA_OPCOES):
@@ -330,7 +328,7 @@ label sa_caso_had.pergunta:
     developer_test "Mesma ficha, dois resultados. E qual eu aprovo? Do jeito que tá escrito, as duas passam."
     hide developer_test
     show developer_requirements mesa neutral at sa_leitura_perto
-    with corte_com_gente
+    with corte_de_plano
     developer_requirements "Ninguém errou a conta. Faltou a regra. É isso que a gente chama de informação ausente."
     return
 

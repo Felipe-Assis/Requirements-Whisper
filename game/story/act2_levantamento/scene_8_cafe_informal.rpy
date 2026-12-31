@@ -1,7 +1,6 @@
 label scene_8_cafe_informal:
     # No café estão Joseph, César e Lucas; o resto da equipe segue no chat.
     $ set_available("developer_management", "developer_project", "developer_quality", "developer_requirements", "developer_security")
-    play music music_coffee_break_energized fadein 1.0
     scene bg empresa_cafe_tarde
     with fade
 
@@ -20,11 +19,10 @@ label scene_8_cafe_informal:
     # Aceitou o convite: o plano fecha no balcão.
     hide developer_coding
     hide developer_test
-    with dissolve
     scene bg empresa_cafe_tarde_balcao
     show developer_coding cafe neutral at cafe_lugar
     show developer_test cafe enthusiastic at cafe_lugar
-    with dissolve
+    with corte_de_plano
     $ cam25_foco(0.4, y=0.5, z=1.06, prof=500.0)
     "{i}Você se senta ao lado deles, pegando uma caneca de café. O papo começa leve e descontraído.{/i}"
 
@@ -104,9 +102,8 @@ label scene_8_cafe_informal:
     hide developer_coding
 
     $ cam25_sai(0)
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
     $ advance_minutes(7)
     "{i}O café ajudou a acordar. Você volta à mesa com algumas ideias para testar e já sabe a quem pedir uma segunda opinião se alguma delas der errado.{/i}"
 

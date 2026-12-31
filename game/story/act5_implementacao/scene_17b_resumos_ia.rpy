@@ -13,7 +13,6 @@ label scene_17b_resumos_ia:
     $ set_available("developer_requirements", "developer_management", "developer_quality", "developer_project", "developer_security", "developer_test")
     $ set_time(14, 10)
 
-    play music music_office_relaxed fadein 1.0
     $ cam25_corta()
     scene bg escritorio_interior_tarde_ocupado
     with fade
@@ -75,7 +74,7 @@ label scene_17b_resumos_ia:
     scene bg escritorio_interior_tarde_ocupado
     show developer_ai positive at sa_lugar(left_zoom)
     show developer_coding neutral at sa_lugar(right_zoom)
-    with fade
+    with passa_o_tempo
     $ cam25_foco(0.40, 0.36, 1.10, t=2.4)
     developer_ai "Entrou na lista de pedidos futuros. Não muda a entrega desse mês, mas agora tá escrito."
     developer_coding "E dá pra testar. Foi o que eu pedi."
@@ -147,7 +146,7 @@ label scene_17b_hoje:
     hide developer_coding
     show developer_ai mesa serious at sa_leitura_perto
     show screen leitura_papel(_("Já saíram do Instituto"), _("14 anotações, com idade, bairro, trabalho e dia do grupo."))
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho", questao="sa_ia_ok_hoje", coluna=LEITURA_OPCOES):
         developer_ai "E aí, qual é a primeira coisa que ela faz hoje?"
         "Continuar, sem o nome dos pacientes.":
@@ -171,7 +170,7 @@ label scene_17b_hoje:
     hide screen leitura_papel
     show developer_ai mesa serious at sa_lugar(left_zoom)
     show developer_coding neutral at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
 
     doutora_2 "(chamada) Eu tenho a lista do que mandei, com a hora, passo pra ela agora. E vou pedir a ferramenta pra direção, por escrito, porque eu quero usar, viu?"
     show developer_ai mesa positive at sa_lugar(left_zoom)
@@ -191,7 +190,7 @@ label scene_17b_requisito:
     hide developer_ai
     show developer_coding serious at sa_lugar(right_zoom, 1590)
     show screen leitura_papel(_("O pedido"), _("O sistema sugere um resumo."))
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho", questao="sa_ia_ok_requisito", coluna=LEITURA_OPCOES):
         developer_coding "Escreve comigo. A doutora precisa conferir o resumo na anotação dela. O que eu ponho aí, que dê pra testar?"
         "Cada resumo avisa que pode ter erros.":
@@ -211,7 +210,7 @@ label scene_17b_requisito:
     hide screen leitura_papel
     show developer_ai mesa serious at sa_lugar(left_zoom)
     show developer_coding neutral at sa_lugar(right_zoom)
-    with corte_com_gente
+    with corte_de_plano
     developer_ai "Foi assim que a gente achou o erro do adesivo, lembra? Com a anotação aberta do lado do resumo."
     doutora_2 "(chamada) E só entra no prontuário depois que eu assinar. Até lá é rascunho."
 

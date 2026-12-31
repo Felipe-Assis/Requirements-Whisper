@@ -24,7 +24,7 @@ label favor_historia_versoes_joice_cena(etapa="preparar"):
 label favor_versoes_joice_recuperar:
     $ campus_corte("quadro")
     show joice notebook_neutral at g1_vem(620, 0.46, 960, 0.70)
-    with corte_g1
+    with corte_de_plano
     "{i}[NOME_JOICE] entra com o notebook aberto no braço, como quem equilibra uma bandeja cheia.{/i}"
     joice "Não me deixa fechar isso! Tô com a impressão de que, se eu fechar, piora."
     $ cam25_foco(0.48, 0.22, z=1.16, t=2.4)
@@ -40,13 +40,13 @@ label favor_versoes_joice_recuperar:
     # O laboratório de sempre, visto da porta; depois, a bancada de perto.
     $ joice_plano("laboratorio")
     show joice notebook_neutral at g1_vem(420, 0.40, 800, 0.52)
-    with corte_g1
+    with corte_de_plano
     "{i}O laboratório didático fica no mesmo prédio. A monitoria deixa vocês usarem uma máquina da bancada.{/i}"
     joice "Aqui a tela é grande. Vai dar pra ver todos os detalhes do estrago. Os do desenho é que não."
     $ joice_plano("laboratorio_monitor")
     $ versoes_mostrar("reduzida")
     show joice lab_neutral at planos_pessoa(470, 1330, 0.80)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.62, 0.30, z=1.08, t=2.6, desfoque=0.0)
     joice "Olha isso! Mil e oitenta pontos de largura. A gráfica vai imprimir em A2 e pediu sete mil. E ontem tinha!"
     show joice lab_thinking
@@ -111,7 +111,7 @@ label favor_versoes_joice_conferir:
     $ joice_plano("cafe")
     $ joice_cafe_mesa()
     show joice hd_neutral at planos_pessoa(*JOICE_LUGARES["cafe"][3:6])
-    with corte_g1
+    with corte_de_plano
     "{i}No café da esquina, [NOME_JOICE] já escolheu a mesa. Quando vê você, ergue um HD pequeno como quem mostra um brinco novo.{/i}"
     $ cam25_foco(0.52, 0.53, z=1.26, t=2.6)
     if favor_historia_valor("versoes_joice", "rotina") == "peca":
@@ -159,13 +159,13 @@ label favor_versoes_joice_recados:
     # A sala que você já conhece; só depois a mesa, vista da ponta do sofá.
     $ joice_plano("casa")
     show joice casa_positive at g1_pe(1330, 0.66)
-    with corte_g1
+    with corte_de_plano
     "{i}[NOME_JOICE] recebe você de cardigã e chinelo e aponta a mesa, lá no canto da sala.{/i}"
     joice "Entra! Hoje a cadeira tá livre. Levei os planos pra parede."
     $ joice_plano("joice_escrivaninha")
     $ versoes_mostrar("recados")
     show joice escrivaninha_neutral at planos_pessoa(*JOICE_ESCRIVANINHA)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.55, 0.34, z=1.08, t=2.6)
     "{i}As versões estão em fila na tela do notebook. Ao lado de cada data, há um espaço em branco.{/i}"
     joice "Agora dá pra voltar pra qualquer uma. Só não sei por que eu ia querer. ‘Final’, ‘final 2’, ‘final agora vai’... Nenhum desses nomes me conta nada!"

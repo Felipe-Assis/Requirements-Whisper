@@ -16,8 +16,8 @@ PESSOA = re.compile(r"(developer_|doutora_|co_|st_|copa_|npc_|saude_npc_|joice\b
 MOSTRA = re.compile(r"show (\w+)((?: (?!at\b|with\b|as\b|behind\b|zorder\b)\w+)*)(?: at (.+?))?(?: with (.+?))?:?$")
 EXPRESSAO = re.compile(r"show expression (.+?) as (\w+)(?: at (.+?))?(?: with (.+?))?:?$")
 CAMERA = re.compile(r"\$ cam(?:25)?_(foco|sai|corta|reset)\(")
-# corte_g1 passa por um escuro e surge_g1 troca a pose de uma vez (cenarios_g1.rpy).
-SEM_FUSAO = re.compile(r"None\b|fade\b|Fade\(|corte_g1\b|surge_g1\b|corte_com_gente\b|corp_corte\b|cidade_corte\b")
+# corte_de_plano, fade e passa_o_tempo passam por um escuro (passagens.rpy); surge_g1 troca a pose de uma vez.
+SEM_FUSAO = re.compile(r"None\b|(fade|corte_de_plano|passa_o_tempo|surge_g1|corte_g1|corte_com_gente)\b|Fade\(")
 # Ajudantes de cenarios_g1.rpy e planos_g2.rpy que tiram todo mundo de cena antes de trocar o plano.
 TIRA_GENTE = re.compile(r"\$ (g1_tira_gente|campus_corte|atelie_corte|campus_avesso_lugar|g2_corte|g2_cg)\(")
 LIMPA = re.compile(r"\$ (corp_plano|im_mostrar_local)\(")  # trocam o fundo e tiram todos

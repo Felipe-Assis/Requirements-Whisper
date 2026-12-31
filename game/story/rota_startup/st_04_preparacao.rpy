@@ -5,7 +5,6 @@ label st_04_preparacao:
     $ set_available("st_techlead", "st_mobile")
     $ set_time(9, 30)
 
-    play music music_office_relaxed fadein 1.0
     scene bg startup_coworking_manha
     with fade
 
@@ -17,7 +16,6 @@ label st_04_preparacao:
 
     # A parede de perto: os montinhos no tamanho de quem está na frente deles.
     hide st_qualidade
-    with dissolve
     $ cam25_corta()
     scene bg startup_coworking_parede
     $ st_montinhos()
@@ -61,12 +59,11 @@ label st_04_preparacao:
     # À mesa: Tainá escreve ao lado, Lorena acompanha de pé.
     hide st_mentora
     hide st_qualidade
-    with dissolve
     $ advance_minutes(40)
     scene bg startup_coworking_chegada
     show st_qualidade thinking at st_lugar("atras")
     show st_mentora sentada at st_lugar("lado")
-    with corte_de_plano
+    with passa_o_tempo
     "{i}Vocês sentam na ponta da mesa comprida. [NOME_ST_MENTORA] abre o caderno numa página em branco e passa a caneta para você.{/i}"
 
     menu (tipo="trabalho", questao="st_d04_roteiro"):
@@ -103,7 +100,6 @@ label st_04_preparacao:
     play sound "audio/effects/xicara_cafe.ogg"
     hide st_mentora
     hide st_qualidade
-    with dissolve
     $ cam25_corta()
     scene bg startup_coworking_manha
     show st_qualidade neutral at planos_posicao(right_zoom)

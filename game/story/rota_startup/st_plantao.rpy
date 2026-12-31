@@ -183,10 +183,9 @@ label st_plantao_noite:
     $ renpy.dynamic("rw_audio_activity")
     $ time_at_least(19, 40)
     $ cam25_sai(0)
-    play music music_streets_focused fadein 1.0
     scene bg ponto_noite
     show st_estudante neutral at planos_posicao(left_zoom)
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Sete e quarenta, no ponto de ônibus. A Bia chega com a mochila na frente e o celular já desbloqueado.{/i}"
     $ rw_audio_activity = True
     window hide
@@ -216,7 +215,7 @@ label st_plantao_quinta:
     scene bg startup_coworking_chegada
     show st_qualidade neutral at st_lugar("entre")
     show st_techlead neutral at st_lugar("ponta")
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Quinta-feira, nove da manhã. Lorena chega com um celular em cada mão.{/i}"
     st_qualidade "Repeti os passos da Bia três vezes, nos dois. Cancelei, e ficou tudo no lugar. Confirmei, e saiu só o que eu pedi."
     $ st_granago_percentual = 100

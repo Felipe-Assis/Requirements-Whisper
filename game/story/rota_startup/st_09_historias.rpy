@@ -6,7 +6,6 @@ label st_09_historias:
     $ set_available("st_techlead", "st_qualidade", "st_ceo", "st_estudante")
     $ set_time(9, 0)
 
-    play music music_office_concentrated_1 fadein 1.0
     scene bg startup_coworking_manha
     with fade
 
@@ -74,7 +73,7 @@ label st_09_historias:
 
     hide st_mentora
     show st_mobile thinking at st_lugar("perto")
-    with corte_com_gente
+    with corte_de_plano
     st_mobile "Agora vem a parte que me interessa: como é que eu sei que terminei?"
 
     menu (tipo="trabalho", questao="st_d09_criterio", coluna=LEITURA_OPCOES):
@@ -97,14 +96,13 @@ label st_09_historias:
     hide screen leitura_papel
     show st_mobile neutral at st_lugar("vidro")
     show st_mentora neutral at st_lugar("perto")
-    with corte_com_gente
+    with corte_de_plano
     st_mentora "Dado, quando, então. Tem a situação inicial com número, a ação e um resultado que qualquer pessoa consegue conferir."
 
     $ advance_minutes(30)
     # O protótipo está na bancada do Davi, junto da janela.
     hide st_mentora
     hide st_mobile
-    with dissolve
     scene bg startup_coworking_janela
     show st_mentora neutral at st_lugar("atras")
     show st_mobile sentado at st_lugar("digitando")
@@ -184,7 +182,6 @@ label st_09_historias:
 
     hide st_mentora
     hide st_mobile
-    with dissolve
     scene bg startup_coworking_parede
     $ st_vidro_triagem()
     show st_mentora serious at st_lugar("vidro")

@@ -8,7 +8,6 @@ label st_07_social:
     $ set_available("st_mentora", "st_techlead", "st_ceo", "st_estudante")
     $ set_time(17, 30)
 
-    play music music_coffee_break_energized fadein 1.0
     scene bg startup_coworking_tarde
     with fade
 
@@ -136,7 +135,7 @@ label st_07_social:
     scene bg cafe_casarao_mesinha_noite
     show st_mobile sentado at st_lugar("esquerda")
     show st_qualidade sentada at st_lugar("direita")
-    with corte_com_gente
+    with passa_o_tempo
     $ cam25_foco(0.50, 0.58, 1.14, t=4.0, desfoque=0.8)
     "{i}A cesta esvazia. Lá fora, os postes de Botafogo acendem um por um.{/i}"
     $ cam25_sai(1.4)
@@ -145,14 +144,13 @@ label st_07_social:
 
     hide st_mobile
     hide st_qualidade
-    with dissolve
 
     $ advance_minutes(10)
     scene expression cenario_cobrir(cenario_fachada("casarao")) as bg
     with fade
     "{i}Você sobe a rua até o ponto de ônibus ainda lembrando da risada dos dois na mesinha da janela.{/i}"
     $ cidade_mostrar("calcada", de="casarao", para="casarao")
-    with cidade_corte()
+    with fade
     pause 1.2
 
     return

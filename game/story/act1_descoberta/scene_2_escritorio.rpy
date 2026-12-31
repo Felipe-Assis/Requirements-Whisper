@@ -3,7 +3,6 @@ label scene_2_escritorio:
     if chosen_job == "saude":
         call im_viagem_inicial("predio_projeto", 13, 30) from _im_viagem_inicial_saude
         call cenario_chegada("predio_projeto", forcar=True) from _cn_sa_chegada
-        play music music_office_motivated fadein 1.5
 
         "{i}Após um trajeto de ônibus e muita expectativa, você chega ao prédio onde será desenvolvido o novo sistema web para a área da saúde.{/i}"
         $ advance_minutes(15)
@@ -26,7 +25,7 @@ label scene_2_escritorio:
         developer_requirements "Eu sou a [NOME_DEVELOPER_REQUIREMENTS], engenheira de software. Nesse projeto, eu cuido dos requisitos." id scene_2_escritorio_6fc90154
         $ add_friendship_point("developer_requirements")
         # Emily está pintada na ilustração: a figura sai antes e volta depois, para não aparecer dobrada.
-        hide developer_requirements with Dissolve(0.3)
+        hide developer_requirements with dissolve
         $ cam25_sai()
         $ cg_mostrar("s1")
         developer_requirements "Hoje eu vou te apresentar pra equipe. Vem conhecer quem vai trabalhar com você!"
@@ -37,7 +36,7 @@ label scene_2_escritorio:
         # Emily fica perto; cada colega aparece onde estava trabalhando na sala.
         $ cg_retirar()
         show developer_requirements enthusiastic at chegada_a(620, 0.78)
-        with Dissolve(0.3)
+        with dissolve
 
         # developer_test - animado/eficiente
         show developer_test enthusiastic at chegada_a(1120, 0.52)
@@ -108,12 +107,11 @@ label scene_2_escritorio:
 
         # developer_requirements retoma a apresentação
         # Plano próximo: a conversa se junta em volta do notebook, com a estante do NETT atrás.
-        hide developer_requirements with Dissolve(0.3)
         scene bg escritorio_chegada_perto
         show developer_quality positive at chegada_a(1560, 0.84)
         show developer_requirements recepcao at chegada_recepcao
         $ cam25_foco(0.2, 0.5, z=1.08, t=0)
-        with Dissolve(0.3)
+        with corte_de_plano
         $ cam25_foco(0.8, 0.5, z=1.08, t=6.0, desfoque=3.0)
         developer_requirements "O pessoal tá animado com esse projeto! É um sistema pra acompanhar pacientes de saúde pulmonar, e a gente vai partir dos formulários do NETT."
         developer_requirements "Daqui a pouco você já entra nas reuniões também. Teve uma ideia, pode falar!" id scene_2_escritorio_ab6cd9bd
@@ -121,12 +119,11 @@ label scene_2_escritorio:
         # De volta ao plano aberto: ela aponta o quadro e a estante.
         hide developer_quality
         hide developer_requirements
-        with Dissolve(0.3)
         $ cam25_sai(0)
         scene bg escritorio_interior_tarde
         $ cena_olhar_adereco_mostrar("saude_escritorio")
         show developer_requirements enthusiastic at chegada_a(900, 0.62)
-        with Dissolve(0.3)
+        with corte_de_plano
         developer_requirements "Fica à vontade pra olhar a sala. O quadro da sprint é aquele ali, e as cópias do NETT ficam na estante."
         hide developer_requirements
 

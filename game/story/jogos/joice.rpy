@@ -62,7 +62,7 @@ label jogos_joice_frescobol:
     $ renpy.dynamic("disponivel_joice")
     $ disponivel_joice = True
     scene bg quarto_noite
-    with dissolve
+    with fade
     if papo_entregue("joice", "chega:namoro_apoio"):
         # Na noite do apoio ela já mandou a pessoa dormir.
         "{i}Na noite seguinte, já em casa.{/i}"

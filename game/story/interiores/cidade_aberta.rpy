@@ -42,10 +42,8 @@ label cidade_oficina:
     elif cidade_ultima_escolha == "prototipo":
         developer_quality "Da última vez você começou pelo rascunho. Dá pra comparar com outra versão ou voltar nas perguntas que ele deixou."
     # Ela chega para este lado das fileiras; o telão e o meio ficam livres para a escolha.
-    hide developer_quality
-    with g2_entra
     show developer_quality positive at g2_oficina_perto
-    with g2_entra
+    with corte_de_plano
     $ cam25_foco(0.64, 0.36, 1.05, t=2.6)
     menu:
         "Ouvir uma dúvida de quem visita a mostra":

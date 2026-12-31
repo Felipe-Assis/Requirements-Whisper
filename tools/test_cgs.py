@@ -94,12 +94,7 @@ class DadosETestes(unittest.TestCase):
         mecanica = ler("scripts/mechanics/cgs.rpy")
         for proibido in ("renpy.pause", "pause ", "achievement", "persistent.", "unlock"):
             codigo = "\n".join(l for l in mecanica.splitlines() if not l.lstrip().startswith("#"))
-            if proibido == "persistent.":
-                # só a preferência de movimento pode ser lida
-                usos = re.findall(r"persistent\.(\w+)", codigo)
-                self.assertEqual({"vida_movimento"}, set(usos))
-            else:
-                self.assertNotIn(proibido, codigo)
+            self.assertNotIn(proibido, codigo)
 
 
 class Ganchos(unittest.TestCase):

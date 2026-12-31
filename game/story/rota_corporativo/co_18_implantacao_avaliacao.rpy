@@ -10,16 +10,15 @@ label co_18_implantacao_avaliacao:
     $ set_available("all")
     $ set_time(21, 30)
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Sexta à noite. Antes de sair para a torre, você separa o crachá e um casaco: a sala de servidores é gelada.{/i}"
     call recado_chegando("co_s8_edson") from _recado_co_s8
 
     $ set_available()
     $ set_time(23, 30)
 
-    play music music_office_concentrated_2 fadein 1.0
     $ cidade_mostrar("fachada", "torre_vertice")
-    with cidade_corte()
+    with fade
     "{i}Por fora, a torre parece dormir. O vigia acha seu nome na lista da janela de mudança e libera a entrada.{/i}"
     $ telas_etapa = "janela_inicio"
     scene bg compasso_escritorio_noite_ocupado
@@ -37,7 +36,7 @@ label co_18_implantacao_avaliacao:
     else:
         co_mentora "Boa noite, gente. Vamos por partes: são seis passos, um de cada vez, e ninguém pula nenhum."
     $ cg_retirar(animar=False)
-    with corp_corte
+    with corte_de_plano
     call objeto_devolver_caneta("co_mentora") from _objeto_caneta_corporativo_implantacao
     $ corp_foco("co_qualidade", 1.12)
     if ligacoes.get("ingrid_s8") == "perdida":
@@ -89,7 +88,7 @@ label co_18_implantacao_avaliacao:
     $ set_time(2, 10)
     scene bg compasso_escritorio_telas_noite
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
-    with corte_de_plano
+    with passa_o_tempo
     $ rw_audio_direct("problema")
     $ corp_foco("co_dev", 1.18, t=1.0)
     co_dev "Opa, a validação acusou registro com caractere quebrado."
@@ -125,7 +124,7 @@ label co_18_implantacao_avaliacao:
     hide co_legado
     show co_qualidade serious at corp_pos(1560, 0.58)
     show screen leitura_papel(_("Plano aprovado no CAB"), _("Passo quatro, carga: com qualquer registro corrompido, ela volta, sem mexer no resto.\nPasso cinco: testes de fumaça."), (_("0,4% dos registros com acento quebrado.") if co_ok_risco else _("3,1% dos registros com acento quebrado.")), rotulo=_("Agora, 2h10"), largura=CO_PAPEL)
-    with corp_corte
+    with corte_de_plano
     menu (tipo="trabalho", questao="co_ok_janela", coluna=CO_OPCOES):
         "Faltam menos de duas horas de janela. O que fazer?"
         "Desfazer a carga e ir para o passo cinco." (ajuda=True, orientacao=_("O plano identifica a carga de histórico como etapa reversível separada. Ao atingir o critério de parada, revertê-la preserva as demais etapas testadas e registra o que precisa ser reagendado.")):
@@ -155,7 +154,7 @@ label co_18_implantacao_avaliacao:
     show co_dev mesa_serious at corp_mesa(1010, 230, 0.44)
     show co_legado thinking at corp_pos(500, 0.62)
     show co_qualidade serious at corp_pos(1290, 0.54)
-    with corp_corte
+    with corte_de_plano
 
     $ co_conceder("co_conq_janela")
 
@@ -179,7 +178,7 @@ label co_18_implantacao_avaliacao:
     scene bg compasso_escritorio_noite_ocupado
     show co_dev serious at corp_pos(1130, 0.56)
     $ corp_foco("co_dev", 1.12, t=0)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco("co_dev", 1.18, t=3.0, desfoque=4.0)
     co_dev "Desculpa, gente. Fui eu que escrevi o script da carga, eu devia ter pegado isso."
     show co_dev serious at corp_vai(760, 0.64)
@@ -241,14 +240,13 @@ label co_18_implantacao_avaliacao:
     co_legado "Vão para casa, que eu e a Tia Neide cuidamos do resto. Brincadeira, eu também vou."
     $ energia_gastar(3, _("janela de madrugada"))
 
-    play music music_office_motivated fadein 1.5
     $ cam25_sai()
     $ cena_dia("segunda")
     $ set_time(15, 0)
     $ telas_etapa = "reaberto"
     scene bg central_atendimento_tarde
     $ cenario_servico_mostrar()
-    "{i}Segunda-feira, três da tarde.{fast} Na central, o painel de filas parece mais calmo do que na semana passada.{/i}" id co_18_implantacao_avaliacao_52255fb9 with (fade if im_animacoes_ligadas() else None)
+    "{i}Segunda-feira, três da tarde.{fast} Na central, o painel de filas parece mais calmo do que na semana passada.{/i}" id co_18_implantacao_avaliacao_52255fb9 with fade
 
     show co_supervisora neutral at corp_pos(640, 0.70)
     show co_mentora neutral at corp_pos(930, 0.56)
@@ -334,8 +332,8 @@ label co_18_implantacao_avaliacao:
     $ cam25_sai()
     if co_ensaio_reversao:
         "{i}[NOME_CO_QUALIDADE] e [NOME_CO_LEGADO] chegam com a lista do que ficou em aberto.{/i}"
-        show co_qualidade neutral at corp_pos(290, 0.70)
-        show co_legado neutral at corp_pos(1610, 0.70)
+        show co_qualidade neutral at corp_chega(290, 0.70)
+        show co_legado neutral at corp_chega(1610, 0.70)
         with dissolve
     call co_acompanhamento_cena from _co18_acompanhamento
     hide co_qualidade
@@ -398,12 +396,7 @@ label co_18_implantacao_avaliacao:
     "{i}Agora ele tem história, trilha e alguém do outro lado que sabe o que foi feito.{/i}"
     call vo_recado_s8 from _co18_vo
 
-    scene black
-    with fade
-    window hide
-    pause 1.0
-    window show
-
+    call fecha_semana() from _fecha_co_18_implantacao_avaliacao
     "Fim da Semana 8\n\nO Compasso está no ar. A carga das descrições antigas ficou para outra janela."
 
     return

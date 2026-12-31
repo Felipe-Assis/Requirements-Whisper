@@ -7,7 +7,6 @@ label st_15_gestao:
     $ set_available("st_estudante")
     $ set_time(9, 30)
 
-    play music music_office_focused fadein 1.0
     $ localidades_conteudo_limpar()
     scene bg casarao_reuniao_quadro
     show cenario_meio st_reuniao zorder 40
@@ -152,14 +151,13 @@ label .feedback_plano:
 
     hide st_mentora
     hide st_mobile
-    with dissolve
 
     $ set_time(11, 20)
     scene bg casarao_reuniao_dia
-    with corte_de_plano
+    with passa_o_tempo
     "{i}A porta de vidro se abre. Vinícius entra com o notebook debaixo do braço.{/i}"
 
-    show st_ceo neutral at st_anda("porta", "perto", 1.4)
+    show st_ceo neutral at st_anda("porta", "perto")
     with dissolve
     st_ceo "Bom dia! Preciso fechar o slide principal do demo day. Que número eu mostro?"
 
@@ -169,7 +167,6 @@ label .feedback_plano:
     with dissolve
     "{i}O painel aparece no telão: cadastros subindo depois da festa dos mil. Ao lado, a retenção de 30 dias, parada em 22%%.{/i}"
     hide st_painel
-    with dissolve
 
     # Ele se apoia na mesa; Lorena continua sentada.
     scene bg casarao_reuniao_mesa
@@ -240,7 +237,6 @@ label .feedback_plano:
 
     hide st_mentora
     hide st_qualidade
-    with dissolve
 
     # Tarde: quadro atualizado e conversa com a Tainá.
     $ set_time(15, 40)
@@ -295,7 +291,6 @@ label .feedback_plano:
     # Volta para casa.
     $ set_available("all")
     $ time_at_least(19, 30)
-    play music music_home_reflecting fadein 1.5
     $ localidades_conteudo_limpar()
     scene bg quarto_noite
     with fade
@@ -311,14 +306,8 @@ label .feedback_plano:
 
     call screen contacts_screen
 
-    play music music_home_dreamy fadein 1.0
     $ localidades_conteudo_limpar()
-    scene black
-    with fade
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana() from _fecha_st_15_gestao
     "{i}O resto da semana segue o plano combinado na segunda.{/i}"
     "{i}Fim da Semana 5\n\nOs downloads foram para o slide pequeno. O grande ficou para a retenção.{/i}"
 

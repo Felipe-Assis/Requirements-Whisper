@@ -7,7 +7,6 @@ label st_13_arquitetura:
     $ set_available("st_qualidade", "st_estudante")
     $ set_time(10, 0)
 
-    play music music_office_concentrated_2 fadein 1.0
     scene bg startup_coworking_parede
     $ st_vidro_desenho(1)
     $ cam25_foco(0.24, 0.45, 1.14, t=0)
@@ -197,7 +196,6 @@ label st_13_arquitetura:
 
     # A conversa se junta na mesa.
     hide st_ceo
-    with dissolve
     $ cam25_corta()
     scene bg startup_coworking_chegada
     show st_mentora thinking at st_lugar("entre")
@@ -284,14 +282,14 @@ label st_13_negociacao:
 
     hide st_mentora
     hide st_mobile
-    with dissolve
 
     $ set_time(17, 40)
     scene bg startup_coworking_mesa_tarde
+    show st_mobile sentado at st_lugar("lado")
+    with passa_o_tempo
     "{i}O fim da tarde chega devagar. Otávio volta de uma call e se senta na ponta da mesa, ao lado de Davi.{/i}"
 
     show st_techlead sentado at st_lugar("sentada")
-    show st_mobile sentado at st_lugar("lado")
     with dissolve
 
     menu (tipo="conversa"):
@@ -320,7 +318,6 @@ label st_13_negociacao:
 
     hide st_techlead
     hide st_mobile
-    with dissolve
 
     scene bg startup_coworking_parede_tarde
     $ st_vidro_desenho(1)

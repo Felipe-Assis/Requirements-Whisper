@@ -251,7 +251,7 @@ label gente_campeonato(semana):
     $ gente_agua_mostrar()
     show copa_tomas b_banco at planos_pessoa(1180, 1292, 0.55)
     show copa_danilo camisa23_neutral at planos_pessoa(1590, 1300, 0.56)
-    with corte_g1
+    with corte_de_plano
     $ cam25_foco(0.60, 0.42, 1.05, t=4.0)
     "{i}No fim da tarde, os dois times dividem a mesma mureta e a mesma garrafa de água, que já foi gelada.{/i}"
     copa_tomas "Passei vinte minutos sem olhar uma tabela! Vinte! Eu contei."
@@ -339,7 +339,7 @@ label gente_jogo_lance(joga):
         show copa_tomas b_banco at planos_pessoa(420, 733, 0.22)
         show copa_danilo camisa23_neutral at planos_pessoa(1680, 1010, 0.507)
         show gente_bola at planos_objeto(*GENTE_BOLA_NO_PE)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.52, 0.50, 1.05, t=3.0)
         "{i}A bola sobra no seu pé, perto da área. [NOME_COPA_DANILO] vem na sua direção. Do outro lado, [NOME_COPA_TOMAS] está livre.{/i}"
         menu (tipo="conversa"):
@@ -362,7 +362,7 @@ label gente_jogo_lance(joga):
         $ gente_beira_mostrar()
         show copa_danilo camisa23_neutral at planos_pessoa(1660, 1000, 0.60)
         show gente_bola at planos_objeto(*GENTE_BOLA_NO_PE)
-        with corte_g1
+        with corte_de_plano
         $ cam25_foco(0.52, 0.50, 1.05, t=3.0)
         "{i}A bola sai pela lateral e para no seu pé. Os dois times levantam a mão e olham para você.{/i}"
         menu (tipo="conversa"):

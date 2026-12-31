@@ -7,7 +7,6 @@ label co_04_preparacao:
     $ set_available("co_dev", "co_qualidade")
     $ set_time(9, 0)
 
-    play music music_office_concentrated_2 fadein 1.0
     scene bg compasso_escritorio_manha_ocupado
     with fade
 
@@ -80,7 +79,6 @@ label co_04_preparacao:
     co_mentora "Então vamos conferir com quem usa o SGC. Antes do almoço, a gente passa uma hora com a Neusa, na central."
     hide co_legado
     hide co_mentora
-    with dissolve
 
     $ set_time(11, 0)
     $ cam25_corta()
@@ -103,7 +101,6 @@ label co_04_preparacao:
     $ cam25_foco(0.42, y=0.25, z=1.12)
     co_mentora "Eu fazia exatamente isso em 2004, no sistema velho. Só mudou a cor das abas."
     hide co_mentora
-    with dissolve
 
     $ set_time(14, 30)
     $ cam25_corta()
@@ -118,14 +115,14 @@ label co_04_preparacao:
     co_legado "Isso aí tem história. Se existe papel sobre o SGC, está nesta sala. Agora, se está certo, é outra conversa."
     scene bg sala_arquivo_mesa
     show co_legado thinking at corp_pos(800, 0.62)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco("co_legado", 1.12, t=2.4, desfoque=4.0)
     "{i}Ele puxa uma pasta encadernada em espiral: \"SGC_manual_v3_FINAL_revisado2.doc\", impresso em 2011.{/i}"
     "{i}Na página dos estados, lá está ele: Pendente. O estado que deixou de existir em 2015.{/i}"
     co_legado "Está vendo? No manual ficou o que alguém planejou um dia. O que roda mesmo está no banco."
     $ cam25_sai()
 
-    $ advance_minutes(90)
+    call tempo_passa(90) from _tempo_co_04_a
     "{i}Você abre o notebook ao lado das folhas da manhã e cruza os nove chamados vazios com os dados do banco.{/i}"
     "{i}Sete são de \"Reset de senha\". E os sete foram fechados exatamente 72 horas depois de abertos. Nem um minuto a mais.{/i}"
 
@@ -166,7 +163,7 @@ label co_04_preparacao:
 
     $ co_registrar("co_reg_legado")
 
-    $ set_time(17, 45)
+    call tempo_passa(ate=(17, 45)) from _tempo_co_04_b
     show co_mentora neutral at corp_pos(1190, 0.56)
     co_mentora "Agora, o roteiro de quarta. Faz pergunta aberta e pede um episódio concreto, uma coisa que aconteceu mesmo. E fica de olho em palavra vaga, tipo \"fácil\"."
     show co_mentora thinking at corp_pos(1190, 0.56)

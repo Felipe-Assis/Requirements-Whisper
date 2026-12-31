@@ -138,12 +138,10 @@ testsuite audio_direction:
         assert eval rw_audio_music_gain == .55
 
     testcase fim_do_dia_nao_altera_relogio_nem_reinicia_musica:
-        $ rw_audio_end = next(c for c in RW_AUDIO_TRANSITION_CUES if c["event"] == "day_end")
         $ rw_audio_clock_before = (game_hour, game_minute)
         $ _rw_audio_ui_time = -10.
-        run Function(rw_audio_scene_transition, rw_audio_end["character"], renpy.substitute(rw_audio_end["text"]), rw_audio_end["source"].rsplit(":", 1)[0])
+        run Function(rw_audio_fim_do_dia)
         pause .1
-        assert eval ("transition", "day_end") in RW_AUDIO_LOG
         assert eval (game_hour, game_minute) == rw_audio_clock_before
         run Function(rw_audio_tick)
         pause 1.1

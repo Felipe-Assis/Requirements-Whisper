@@ -1,6 +1,5 @@
 label scene_11_almoco_equipe:
     $ set_available()
-    play music music_coffee_break_friendly fadein 1.0
 
     $ set_time(13, 12)
 
@@ -42,7 +41,7 @@ label scene_11_almoco_equipe:
             $ cenario_servico_mostrar()
             show developer_coding serious at refeitorio_perto
             show developer_project thinking at refeitorio_meio
-            with dissolve
+            with corte_de_plano
             $ cam25_foco(0.4, y=0.45, z=1.08)
 
             $ add_friendship_point("developer_coding", 1)
@@ -106,7 +105,7 @@ label scene_11_almoco_equipe:
             $ cenario_servico_mostrar()
             show developer_test enthusiastic at refeitorio_perto
             show developer_ai positive at refeitorio_meio
-            with dissolve
+            with corte_de_plano
             $ cam25_foco(0.4, y=0.45, z=1.08)
 
             $ add_friendship_point("developer_test", 1)
@@ -163,7 +162,7 @@ label scene_11_almoco_equipe:
             $ cenario_servico_mostrar()
             show developer_quality positive at refeitorio_perto
             show developer_security serious at refeitorio_meio
-            with dissolve
+            with corte_de_plano
             $ cam25_foco(0.4, y=0.45, z=1.08)
 
             $ add_friendship_point("developer_quality", 1)
@@ -253,9 +252,8 @@ label scene_11_almoco_equipe:
     "{i}O almoço termina em clima leve, com risos e provocações saudáveis entre os colegas.{/i}"
 
     $ cam25_sai(0)
-    play music music_office_focused fadein 1.5
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
     $ advance_minutes(12)
     "{i}Hora de voltar ao trabalho, agora com mais confiança para encarar as próximas etapas do projeto.{/i}"
 

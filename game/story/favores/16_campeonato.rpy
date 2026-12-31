@@ -46,7 +46,7 @@ label copa_encontro_combinar:
     show copa_renato a_sentado at planos_pessoa(320, 850, 0.36)
     show copa_danilo a_papel at planos_pessoa(1525, 1085, 0.61)
     show copa_tomas a_prancheta at planos_pessoa(1765, 1285, 0.80) zorder 42
-    with g2_entra
+    with corte_de_plano
     $ cam25_foco(0.40, 0.42, 1.03, t=1.8)
     copa_renato "Calma, campeão. Qual dos dois sábados você reservou? O cartaz diz um dia e a página diz outro."
     call convivencia_trocar_contato("copa_renato")
@@ -123,7 +123,7 @@ label copa_encontro_conferir:
     show copa_renato a_anotando at planos_pessoa(290, 1080, 0.60)
     show copa_tomas a_comparando at planos_pessoa(1060, 1050, 0.58)
     show copa_danilo a_pendencia at planos_pessoa(1765, 1290, 0.80) zorder 42
-    with g2_entra
+    with corte_de_plano
     $ cam25_foco(0.56, 0.42, 1.04, t=3.0)
     "{i}Tomás trouxe a confirmação do espaço. Ao lado do notebook, Renato põe a folha ‘Tentativas de estragar a página’.{/i}"
     copa_danilo "Qual foi, Renato? Isso aí tem nome. É teste!"
@@ -147,10 +147,8 @@ label copa_encontro_conferir:
     copa_tomas "Narra o meu time, vai! Só não narra quando eu isolar a bola."
     copa_renato "Pô, aí acabou a transmissão!"
     # Tomás dá a volta na mesa e deixa o meio para a resposta.
-    hide copa_tomas
-    with g2_entra
     show copa_tomas a_comparando at planos_pessoa(1525, 1050, 0.58)
-    with g2_entra
+    with corte_de_plano
     $ cam25_foco(0.50, 0.40, 1.01, t=1.8)
     copa_danilo "Qual vai ser? Vocês vão resolver essa tabela ou vão vender ingresso pra briga?"
     menu (tipo="conversa"):
@@ -305,16 +303,12 @@ label copa_encontro_remarcar:
             if _copa_acao == "delegar":
                 $ copa_ajuda("Renato · confirmação")
             if copa_estado()["recebimentos"].get("D") == "pendente":
-                hide copa_renato
-                with g2_entra
                 show copa_renato b_celular at planos_pessoa(1150, 758, 0.29)
-                with g2_entra
+                with corte_de_plano
                 $ cam25_foco(0.58, 0.46, 1.16, t=2.0)
                 "{i}Renato se afasta por um instante com o telefone.{/i}"
-                hide copa_renato
-                with g2_entra
                 show copa_renato b_conversa at planos_pessoa(1090, 1012, 0.56)
-                with g2_entra
+                with corte_de_plano
                 $ cam25_foco(0.54, 0.38, 1.10, t=2.0)
                 if len(copa_faltam()) == 4:
                     copa_renato "Falei com os quatro! Cada um leu os dois horários de volta pra mim. Agora, sim, dá pra marcar que receberam."
@@ -382,10 +376,8 @@ label copa_encontro_retorno:
             $ copa_alterar("credito", "revisão em conjunto")
     # Ele se levanta e o banco fica.
     show copa_banco at g2_tomas_banco behind copa_danilo
-    hide copa_tomas
-    with g2_entra
     show copa_tomas b_cartao at planos_pessoa(1570, 1087, 0.64)
-    with g2_entra
+    with corte_de_plano
     $ cam25_foco(0.78, 0.34, 1.10, t=2.2)
     copa_tomas "Fiz umas cópias pequenas do calendário. Quer uma? Só não cola mostrar isso pra entrar em campo, hein?"
     menu (tipo="conversa"):

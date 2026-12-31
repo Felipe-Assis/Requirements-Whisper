@@ -96,11 +96,9 @@ label favor_historia_mostra_cena(etapa="preparar"):
             $ favor_pose("helena", "positive", 610, 0.74)
             favor_helena "Agora dá pra ver até do ponto de ônibus!"
         else:
-            $ g1_escurece("favor_mostra")
             $ cg_mostrar("favor_mostra")
             "{i}Helena encena a retirada. Vocês hesitam ao trocar a fala e deixam a comparação final nos cartões, sem estourar os três minutos.{/i}"
             favor_helena "Ainda bem que você fez aquele sinal com o cartão. Eu já ia continuar a sua parte!"
-            $ g1_escurece()
             $ cg_retirar()
         $ favor_pose("helena", "thinking", 610, 0.74)
         if favor_historia_valor("mostra", "formato") != "mesa":

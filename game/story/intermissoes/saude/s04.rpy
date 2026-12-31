@@ -12,7 +12,7 @@ label im_saude_abertura_4:
     # O almoço é na sexta, depois da scene_14 (segunda), que termina à noite: sem
     # este fundo, a abertura do almoço apareceria sobre o escritório escuro.
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with fade
     "{i}Sexta. O [NOME_DEVELOPER_MANAGEMENT] liberou um almoço estendido até as três: a reunião de arquitetura de segunda rendeu.{/i}"
     if energia_cansaco():
         "{i}A semana foi puxada desde a reunião de segunda, e o corpo ainda lembra.{/i}"

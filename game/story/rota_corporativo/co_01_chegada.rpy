@@ -6,7 +6,6 @@ label co_01_chegada:
     $ set_available()
     call im_viagem_inicial("torre_vertice", 8, 50) from _im_viagem_inicial_corporativo
 
-    play music music_office_motivated fadein 1.5
     call cenario_chegada("torre_vertice", forcar=True) from _cn_co_chegada
 
     "{i}Segunda-feira. A torre de vidro do Grupo Vértice reflete o céu do Rio, e as catracas do saguão não param de apitar.{/i}"
@@ -14,13 +13,13 @@ label co_01_chegada:
 
     $ advance_minutes(10)
     scene bg cafe_torre_terreo_dia
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Na recepção do térreo, tiram sua foto, imprimem um crachá provisório e entregam um termo de confidencialidade.{/i}"
     "{i}O termo cita a LGPD, a Lei Geral de Proteção de Dados: nada de levar para fora informação de funcionários ou de chamados. Você lê até o fim e assina.{/i}"
 
     $ advance_minutes(5)
     scene expression cenario_cobrir(cenario_transicao("elevador", 530, 540))
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     show co_mentora neutral at compasso_posicao(center_zoom)
     with dissolve
     co_mentora "Oi! É você que começa no estágio hoje, certo? Eu sou a [NOME_CO_MENTORA] Nogueira, analista de sistemas, e vou acompanhar você. Boas-vindas!"
@@ -29,7 +28,6 @@ label co_01_chegada:
     $ add_contact("co_mentora")
     $ add_friendship_point("co_mentora", 1)
     hide co_mentora
-    with dissolve
 
     $ advance_minutes(10)
     # Plano aberto nas apresentações: a equipe circula pelo andar.
@@ -144,7 +142,7 @@ label co_01_chegada:
     $ cam25_corta()
     scene bg compasso_escritorio_aberto
     $ cena_olhar_adereco_mostrar("corporativo_andar")
-    with corte_de_plano
+    with passa_o_tempo
     "{i}O resto da manhã passa entre senhas de acesso, e-mails de boas-vindas e um manual de 2011 que ninguém parece abrir.{/i}"
     "{i}Perto das onze e meia, o andar começa a falar de almoço. Você ainda tem alguns minutos.{/i}"
 

@@ -1,10 +1,9 @@
 label scene_18_2_codificacao_final:
-    play music music_office_concentrated_2 fadein 1.0
     $ cena_dia("quarta")
     $ set_time(7, 50)
     call cidade_passagem("fachada", "predio_projeto") from _cv_sa_manha_seguinte
     scene bg escritorio_interior_manha_ocupado
-    with dissolve
+    with fade
 
     $ set_time(8, 0)
     $ advance_minutes(11)
@@ -159,12 +158,12 @@ label scene_18_2_codificacao_final:
     $ time_at_least(15, 0)
     $ advance_minutes(17)
     scene bg escritorio_interior_tarde_ocupado
-    with fade
+    with passa_o_tempo
 
     "Módulo entregue e feedback recebido. O checklist mostra o que você revisou e o que ficou por fazer." id scene_18_2_codificacao_final_1b511769
 
     # Fechamento da semana
-    play music music_home_reflecting fadein 1.2
+    play music music_home_reflecting fadeout 1.0 fadein 1.2
     $ advance_minutes(12)
     scene expression interior_exploracao_fundo("quarto") as bg
     with fade
@@ -172,10 +171,7 @@ label scene_18_2_codificacao_final:
     $ set_available('all')
     "{i}Em casa, você fecha o notebook mais cedo do que ontem.{/i}" id scene_18_2_codificacao_final_fa8893ef
 
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana() from _fecha_scene_18_2_codificacao_final
     "{i}Fim da Semana 6\n\nO cadastro de pacientes foi entregue depois de uma noite bem dormida.{/i}" id scene_18_2_codificacao_final_eb34320e
 
     return

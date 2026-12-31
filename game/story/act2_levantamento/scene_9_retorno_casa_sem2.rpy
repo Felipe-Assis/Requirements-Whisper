@@ -7,9 +7,8 @@ label scene_9_retorno_casa_sem2:
         "{i}Na volta, você relembrou as conversas com as profissionais e os pontos levantados na entrevista.{/i}"
     else:
         $ time_at_least(21, 0)
-        play music music_streets_focused fadein 1.0
         scene bg ponto_noite_onibus
-        with (dissolve if im_animacoes_ligadas() else None)
+        with fade
 
         $ advance_minutes(35)
         "{i}O dia da entrevista chega ao fim. Você embarca em um ônibus lotado, o cansaço pesando nas costas, mas a mente cheia de ideias.{/i}"
@@ -18,16 +17,15 @@ label scene_9_retorno_casa_sem2:
 
         # Do lado de dentro: a cidade corre nas janelas.
         scene bg onibus_noite
-        with corte_de_plano
+        with fade
         "{i}Enquanto olha pela janela e observa as luzes da cidade, você relembra os principais pontos levantados nas conversas com os stakeholders.{/i}"
         "{i}Aos poucos, o trajeto para casa se torna um momento de reflexão silenciosa.{/i}"
         $ advance_minutes(25)
         call cenario_chegada("republica", forcar=True) from _sa_s2_casa_legada
 
 
-    play music music_home_reflecting fadein 1.5
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
 
     "{i}Já no seu quarto, você coloca a mochila sobre a cama, abre o notebook e revisa cada anotação feita ao longo do dia.{/i}"
     scene bg quarto_noite_mesa
@@ -68,14 +66,7 @@ label scene_9_retorno_casa_sem2:
 
     "{i}Contente com o progresso, você fecha o notebook, prepara tudo para o dia seguinte e se permite finalmente descansar.{/i}"
 
-    play music music_home_dreamy fadein 1.0
-    scene black
-    with fade
-
-    window hide
-    pause 1.0
-    window show
-
+    call fecha_semana() from _fecha_scene_9_retorno_casa_sem2
     "Fim da Semana 2\n\nA [NOME_DOUTORA_2] perdeu um histórico inteiro no meio do plantão. Salvar automaticamente foi a primeira coisa que você anotou." id scene_9_retorno_casa_sem2_ad4e6b4e
 
     return

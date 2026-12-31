@@ -17,7 +17,7 @@ label im_startup_mentoria_1:
     else:
         "{i}No bandejão, Lorena juntou duas mesas perto da janela. Bia chega com duas amigas da república e três copos de suco.{/i}"
     show st_qualidade neutral at planos_posicao(left_zoom)
-    show st_estudante neutral at planos_posicao(right_zoom)
+    show st_estudante neutral at pessoa_da_porta(planos_posicao(right_zoom))
     with dissolve
     st_estudante "Gente, essa é a Lorena, da GranaGo, e aqui é [player_name], que trabalha com ela. Lorena, essas são a Joana e a Rayane."
     $ npc_encontro_registrar("st_npc_joana")
@@ -215,7 +215,7 @@ label im_startup_mentoria_4:
     else:
         "{i}No bandejão, o clube chega com uma pessoa a mais: um rapaz de camisa de time do interior, segurando a bandeja com as duas mãos.{/i}"
     show st_qualidade neutral at planos_posicao(left_zoom)
-    show st_estudante neutral at planos_posicao(right_zoom)
+    show st_estudante neutral at pessoa_da_porta(planos_posicao(right_zoom))
     with dissolve
     $ cam25_foco(0.50, 0.34, 1.12, t=0)
     $ npc_encontro_registrar("st_npc_rayane")
@@ -289,7 +289,7 @@ label im_startup_mentoria_5:
     else:
         "{i}No bandejão, Rayane chega antes de todo mundo, com o celular trincado na mão e cara de quem tem uma denúncia.{/i}"
     show st_qualidade neutral at planos_posicao(left_zoom)
-    show st_estudante neutral at planos_posicao(right_zoom)
+    show st_estudante neutral at pessoa_da_porta(planos_posicao(right_zoom))
     with dissolve
     $ npc_encontro_registrar("st_npc_rayane")
     show expression npc_sprite("st_npc_rayane", "neutral") as st_npc_rayane at planos_posicao(center_zoom)

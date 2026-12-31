@@ -3,7 +3,6 @@ label scene_21_avaliacao_final:
     $ disponivel_doutora_1 = False
     $ disponivel_doutora_2 = False
 
-    play music music_home_reflecting fadein 1.0
     # Transição: Manhã no escritório
     scene bg escritorio_interior_manha_ocupado
     with fade
@@ -37,22 +36,22 @@ label scene_21_avaliacao_final:
     $ set_time(14, 0)
     play sound "audio/effects/bus.ogg"
     scene bg onibus_tarde
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Depois de um almoço de comemoração fora do campus, a equipe pega o ônibus de volta, rumo ao Instituto. O trânsito do Rio de Janeiro, como sempre, é imprevisível. Todos revisam mentalmente os pontos principais da apresentação.{/i}"
 
     # Chegada ao Instituto
     call cenario_chegada("instituto", forcar=True) from _cn_avaliacao_instituto
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     play sound "audio/effects/passos.ogg"
     "{i}Você desce do ônibus e segue com o grupo até a sala de reuniões do Instituto, sentindo a responsabilidade pesar — e o orgulho também.{/i}"
 
     $ cidade_mostrar("interno", "instituto")
-    with cidade_corte()
+    with fade
     "{i}No corredor, uma avó interrompe a história que contava ao neto e deseja boa sorte ao grupo.{/i}"
 
     # Sala de reunião: início da apresentação
     scene bg escritorio_medica
-    with dissolve
+    with fade
 
     show developer_requirements enthusiastic at sa_lugar(left_zoom)
     $ cg_mostrar("s6")
@@ -86,7 +85,7 @@ label scene_21_avaliacao_final:
     show doutora_1 mesa neutral at cafe_lugar
     show doutora_2 mesa neutral at cafe_lugar
     $ cam25_foco(0.25, 0.38, 1.10, t=0)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.6, 0.38, 1.14, t=4.0)
     if _sa_avaliacao["status"] == "consistente":
         doutora_1 "Na cópia que vocês mostraram, o cadastro completo entrou, e as recusas não mexeram nas outras fichas. E a ficha sem CPF está certa, eu mesma confirmo: nome, data de nascimento e nome da mãe bastam para abrir."
@@ -171,18 +170,15 @@ label scene_21_avaliacao_final:
     call sa_bilhete_da_mesa from _s21_bilhete_da_mesa
     # Reflexão e aprendizado final
     scene bg onibus_tarde
-    with (dissolve if im_animacoes_ligadas() else None)
+    with fade
     "{i}No ônibus, a cidade passa pela janela. Você lembra do primeiro dia, quando ainda não sabia o nome de ninguém.{/i}"
 
     scene expression interior_exploracao_fundo("quarto") as bg
-    with dissolve
+    with fade
     "{i}De volta ao quarto, você fecha o notebook. Amanhã não tem daily.{/i}" id scene_21_avaliacao_final_7f178c2b
     call vo_recado_s8 from _s21_vo
 
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana() from _fecha_scene_21_avaliacao_final
     "{i}Fim da Semana 8\n\nO ByeByeFumo está no ar.{/i}" id scene_21_avaliacao_final_96a7b387
 
     return
@@ -192,7 +188,7 @@ label scene_21_foto:
     $ cam25_corta()
     scene
     $ renpy.show("bg saude_recepcao_dia", what=cenario_cobrir("images/evolucao/interiores/saude_recepcao_dia.png"))
-    with dissolve
+    with fade
     show developer_requirements enthusiastic at planos_pessoa(830, 1072, 0.585)
     show developer_coding neutral at planos_pessoa(1330, 1072, 0.585)
     with dissolve

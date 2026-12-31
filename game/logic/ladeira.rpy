@@ -105,7 +105,7 @@ init python:
             ladeira_foco(*foco, t=0)
         if k.get("aceno"):
             rw_audio_gesto("parapeito", .55, "" if persistent.vida_movimento and _preferences.transitions else "<from 0.37>")
-        renpy.with_statement(g2_troca)
+        renpy.with_statement(corte_de_plano)
 
     def ladeira_observacoes():
         """As duas cenas do dia. A semana roda a lista, então a visita seguinte não repete o par."""

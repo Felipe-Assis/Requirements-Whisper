@@ -73,7 +73,7 @@ label st_letra_escreve:
     $ cam25_sai(0)
     scene bg startup_coworking_janela
     show st_mentora neutral at planos_posicao(left_zoom)
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     st_mentora "Falta a página de ajuda. Uma frase só, dizendo como apaga um gasto."
     st_mentora "A Bia vai ler no ponto de ônibus, com uma mão. Ela me prometeu fazer só o que estiver escrito."
     $ rw_audio_activity = True

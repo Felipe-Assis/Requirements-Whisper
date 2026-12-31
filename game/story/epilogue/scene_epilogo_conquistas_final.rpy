@@ -148,7 +148,7 @@ label jogos_fim_rafa:
     $ cozinha_no_epilogo_hora()
     scene bg favor_republica_cozinha_noite
     show npc_roommate base_positive at planos_pessoa(1180, 1180, 0.76)
-    with dissolve
+    with fade
     "{i}A pia está vazia. [NOME_NPC_ROOMMATE] mostra o celular e guarda no bolso de novo.{/i}"
     npc_roommate "Setecentos e trinta. Viu a hora? Foi agora, e fui eu."
     if louca_sabe_leo:
@@ -166,5 +166,5 @@ label jogos_fim_rafa:
             "{i}Ele faz. Cai tudo na sexta peça, por causa de um copo.{/i}"
             npc_roommate "Puts! Tudo bem, a foto eu já tirei."
     scene black
-    with dissolve
+    with fade
     return

@@ -8,7 +8,6 @@ label co_06_avaliacao:
     $ set_available("co_legado", "co_dev", "co_supervisora", "co_solicitante")
     $ set_time(14, 0)
 
-    play music music_office_focused fadein 1.0
     scene bg compasso_escritorio_tarde_ocupado
     with fade
 
@@ -45,7 +44,7 @@ label co_06_avaliacao:
     show quadro_corp colunas_0 at corp_tela
     show co_mentora neutral at corp_pos(1480, 0.50)
     show co_qualidade quadro at corp_pos(1010, 0.62)
-    with corp_corte
+    with corte_de_plano
     $ corp_foco(0.30, 1.16, t=2.0, y=0.42, desfoque=0)
     "{i}Ela desenha quatro colunas no quadro: Funcional, Não funcional, Restrição, Desejo.{/i}"
     co_qualidade "O primeiro eu dou de graça: \"a consulta mostra estado, atendente e solução\". Isso é uma coisa que o sistema faz, então é funcional."
@@ -168,7 +167,7 @@ label co_06_avaliacao:
     $ set_time(19, 10)
     $ cam25_corta()
     scene bg compasso_escritorio_noite
-    with fade
+    with passa_o_tempo
     $ corp_foco(0.62, 1.12, t=7.0, y=0.36, desfoque=0)
     "{i}Já passa das sete. O quadro está cheio e o documento está organizado. Quatro colunas, cada item com um jeito de ser conferido.{/i}"
     "{i}Lá fora, as luzes da cidade acendem. Pela primeira vez, o pedido de [NOME_CO_SOLICITANTE] e o de [NOME_CO_SUPERVISORA] cabem no mesmo papel.{/i}"

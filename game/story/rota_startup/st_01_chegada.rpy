@@ -12,7 +12,7 @@ label st_01_chegada:
 
     $ localidades_conteudo_limpar()
     scene bg startup_coworking_aberto
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     $ cg_mostrar("u1")
 
     "{i}A escada de madeira range a cada degrau. No segundo andar, pé-direito alto, uma mesa comprida cheia de notebooks e uma parede de vidro coberta de post-its.{/i}"
@@ -58,7 +58,6 @@ label st_01_chegada:
     # Tainá sai junto e já aparece à mesa: no corte ela não fica duplicada.
     hide st_techlead
     hide st_mentora
-    with dissolve
 
     # Davi e os celulares de teste. A conversa se junta em volta da mesa: plano próximo.
     $ cam25_corta()

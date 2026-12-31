@@ -181,7 +181,7 @@ label gente_joana_na_sala:
     $ cam25_sai(0)
     hide st_npc_joana
     scene bg favor_cine_sala_escura
-    with g3_passagem
+    with corte_de_plano
     "{i}A luz apaga para um trechinho de teste. Ela te empresta um lado do fone. No meio de um silêncio, a voz diz: “Uma mulher atravessa a cozinha com uma chave na mão.”{/i}"
     menu (tipo="conversa"):
         "Fechar os olhos e só ouvir":
@@ -192,7 +192,7 @@ label gente_joana_na_sala:
             st_npc_joana "Tinha um relógio parado? E não me falaram? Deixa comigo, tem uma caixinha de sugestões na porta."
     $ im_mostrar_local({"poi": "favor_cine_foyer"})
     show expression npc_sprite("st_npc_joana", "positive") as st_npc_joana at g2_passeio_lugar("joana_sessao")
-    with g3_passagem
+    with corte_de_plano
     $ g2_passeio_camera("joana_sessao", 0)
     st_npc_joana "Agora vou pegar meu lugar. Se ficar, me espera na saída?"
     return

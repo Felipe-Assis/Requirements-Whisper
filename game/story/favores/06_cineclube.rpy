@@ -51,7 +51,7 @@ label favor_historia_cineclube_cena(etapa="preparar"):
         $ cg_retirar(animar=False)
         $ celina_mostrar("preparo", "conferir", lugar=CINE_CELINA_PERTO)
         show favor_ademar neutral at CINE_ADEMAR_PORTA
-        with g3_passagem
+        with corte_de_plano
         call convivencia_trocar_contato("favor_ademar")
         favor_celina "Na cópia que chegou, a sua conversa não aparece. Desculpa, eu devia ter conferido antes de convidar o senhor desse jeito."
         favor_ademar "Ah... Eu nem lembrava o que eu tinha dito. Eu lembrava era de quem tava do meu lado."

@@ -132,7 +132,7 @@ label abertura_atalho:
     $ add_to_inventory("bloco_de_notas")
     $ add_to_inventory("caneta")
     show screen quarto_ambiente
-    with dissolve
+    with fade
     # A manhã aconteceu do mesmo jeito: o áudio da Vó também está no celular.
     $ set_time(7, 3)
     $ abertura_guardar_vo()
@@ -195,7 +195,7 @@ label abertura_manha:
     $ cam25_corta()
     scene bg quarto_manha
     show screen quarto_ambiente
-    with dissolve
+    with corte_de_plano
     "Seu celular vibra com uma notificação sobre oportunidades de estágio." id scene_1_quarto_7ca58c27
     call quarto_pegar("celular") from _quarto_pegar_celular
     $ add_to_inventory("celular")
@@ -206,7 +206,7 @@ label abertura_manha:
 
     scene bg favor_republica_cozinha
     $ geladeira_prende("manha")
-    with corte_de_plano
+    with fade
     $ cam25_foco(0.72, 0.42, z=1.70, t=4.0, prof=0.0, desfoque=0.0)
     menu (coluna=(430, 700)):
         "A lista de compras está presa na geladeira, por cima de outro papel."

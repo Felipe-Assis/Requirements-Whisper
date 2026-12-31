@@ -68,10 +68,6 @@ image npc_roommate mesa = "images/characters/npc_roommate/mesa_neutral.png"
 image doutora_1 telao neutral = telao_chamada("doutora_1 neutral")
 image doutora_1 telao serious = telao_chamada("doutora_1 serious")
 
-# Corte de plano com gente dos dois lados: escurece e abre no plano novo. O dissolve
-# misturava duas poses da mesma pessoa e, por um instante, apareciam quatro mãos.
-define corte_com_gente = Fade(0.16, 0.02, 0.34, color="#12191d")
-
 init python:
     TELAO = (800, 450)
 

@@ -7,7 +7,6 @@ label co_14_comemoracao:
     $ set_available("co_supervisora", "co_solicitante")
     $ time_at_least(17, 0)
 
-    play music music_office_relaxed fadein 1.0
     scene bg compasso_escritorio_tarde_ocupado
     with fade
 
@@ -48,11 +47,10 @@ label co_14_comemoracao:
     hide co_mentora
     hide co_dev
     hide co_qualidade
-    with dissolve
 
     $ set_time(18, 30)
     scene bg compasso_escritorio_festa
-    with fade
+    with passa_o_tempo
     $ cg_mostrar("c2")
 
     "{i}Bandeirinhas no teto, luz apagada, todo mundo escondido atrás das divisórias. Quando [NOME_CO_LEGADO] abre a porta, o andar inteiro grita parabéns.{/i}"
@@ -63,7 +61,7 @@ label co_14_comemoracao:
     scene bg compasso_escritorio_festa_bolo
     show co_legado neutral at corp_pos(700, 0.66)
     $ corp_foco(0.60, 1.12, t=0, desfoque=0)
-    with corp_corte
+    with corte_de_plano
     $ rw_audio_sfx("cell_vibration_message", 1.0)
     $ corp_foco("co_legado", 1.10, t=3.5)
     "{i}O grupo da equipe vibra. É um áudio da [NOME_CO_SUPERVISORA]: a central inteira cantando parabéns, desafinada, com o barulho dos headsets ao fundo.{/i}"
@@ -144,18 +142,11 @@ label co_14_comemoracao:
     $ corp_foco("co_dev", 1.12)
     co_dev "Hora do bolo! E ninguém corta a parte da Solução vazia, que aquilo é patrimônio!"
     $ advance_minutes(30)
-
-    hide co_legado
-    hide co_mentora
-    hide co_dev
-    hide co_qualidade
-    with dissolve
-    $ cam25_sai()
+    $ cam25_corta()
 
     # Casa: toda a rota fica disponível para mensagens.
     $ set_available("all")
     $ set_time(21, 0)
-    play music music_home_dreamy fadein 1.0
     scene bg quarto_noite
     with fade
 
@@ -172,13 +163,7 @@ label co_14_comemoracao:
 
     call screen contacts_screen
 
-    scene black
-    show ultima_imagem co_4
-    with fade
-    window hide
-    pause 1.1
-    window show
-
+    call fecha_semana("co_4") from _fecha_co_14_comemoracao
     "Fim da Semana 4\n\nO [NOME_CO_LEGADO] se aposenta em março. Metade das rotinas noturnas do SGC não está em documento nenhum."
     hide ultima_imagem
     with dissolve

@@ -5,7 +5,6 @@ default s14_acordo_escopo = ""
 label scene_14_discussao_arquitetura:
     $ set_available("developer_management", "developer_requirements", "developer_quality", "developer_security")
 
-    play music music_office_concentrated_2 fadein 1.0
     scene bg escritorio_interior_manha_ocupado
     $ quadro_cena_mostrar("s14", "inicio")
     with fade
@@ -123,7 +122,7 @@ label scene_14_discussao_arquitetura:
 
     scene bg escritorio_interior_tarde_ocupado
     $ quadro_cena_mostrar("s14", "escolha")
-    with dissolve
+    with passa_o_tempo
     $ set_time(14, 0)
     "{i}Horas se passam, a luz do escritório muda. O grupo faz pausas para café e logo todos voltam animados para finalizar os detalhes.{/i}"
 
@@ -231,9 +230,8 @@ label scene_14_discussao_arquitetura:
     "{i}A reunião termina, e cada um volta para a mesa com uma tarefa.{/i}" id scene_14_discussao_arquitetura_08fa9309
     call evolucao_joseph_renan from _s14_joseph_renan
 
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_noite_bancada
-    with fade
+    with passa_o_tempo
     $ set_time(19, 10)
     "{i}Já é noite quando você finalmente fecha o notebook, com a sensação de que o dia rendeu.{/i}"
 

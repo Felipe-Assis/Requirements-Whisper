@@ -3,9 +3,8 @@ label scene_3_reuniao_inicial:
     $ set_available()
     scene bg sala_reunioes_tarde
     show polo_pauta
-    with dissolve
+    with fade
 
-    play music music_office_concentrated_1 fadein 2.0
 
     $ advance_minutes(15)
     "{i}Mais tarde, a equipe se reúne em volta de uma mesa para a reunião inicial do projeto.{/i}" id scene_3_reuniao_inicial_32918e0b
@@ -20,7 +19,7 @@ label scene_3_reuniao_inicial:
     scene bg sala_reunioes_mesa_tarde
     show developer_requirements enthusiastic at reuniao_de_pe
     show developer_ai mesa positive at reuniao_perto
-    with corte_com_gente
+    with corte_de_plano
     developer_requirements "Pronto, chegou todo mundo. Vamos ver como a gente vai tocar o projeto."
     developer_requirements "Você já ouviu falar do ciclo de vida do desenvolvimento de software?"
     developer_ai "Já! Eu fico de olho em que parte do projeto a gente tá, pra ver se dá tempo de testar uma ideia nova sem atrasar o resto." id scene_3_reuniao_inicial_b64e8aeb

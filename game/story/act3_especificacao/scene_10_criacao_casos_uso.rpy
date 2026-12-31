@@ -5,7 +5,6 @@ label scene_10_criacao_casos_uso:
     $ set_time(8, 25)
     call cidade_trajeto("republica", "predio_projeto", hora=(9, 10)) from _cv_sa_quinta
     $ set_time(9, 10)
-    play music music_office_concentrated_1 fadein 1.0
     scene bg escritorio_interior_manha_ocupado
     with fade
 
@@ -33,7 +32,7 @@ label scene_10_criacao_casos_uso:
     # O notebook já está na bancada deste plano.
     scene bg escritorio_manha_bancada
     show developer_requirements mesa positive at sa_lugar(left_zoom)
-    with corte_com_gente
+    with corte_de_plano
     $ cam25_foco(0.42, 0.34, 1.12)
     developer_requirements "Vamos pelo UC1, Cadastro de Paciente. Que dados entram? Nome, idade, endereço, profissão, escolaridade, telefone, por aí vai."
     developer_requirements "Os campos obrigatórios têm que aparecer destacados. E se a pessoa já tem ficha, o sistema puxa o que já sabe, pra ninguém digitar de novo." id scene_10_criacao_casos_uso_423e1e1d
@@ -86,7 +85,7 @@ label scene_10_criacao_casos_uso:
     developer_requirements "Deixa comigo, [NOME_DEVELOPER_TEST]! Eu separo os fluxos alternativos e as exceções e te passo pra revisar." id scene_10_criacao_casos_uso_cbc9d2fc
     hide developer_test
 
-    $ advance_minutes(110)
+    call tempo_passa(110) from _tempo_scene_10
     "{i}Após algumas horas intensas, vocês decidem fazer uma pausa para alongar e conversar.{/i}"
     show developer_requirements mesa neutral
     menu (tipo="conversa"):
@@ -126,9 +125,8 @@ label scene_10_criacao_casos_uso:
 
     hide developer_requirements
 
-    play music music_office_relaxed fadein 1.5
     scene bg escritorio_interior_tarde_ocupado
-    with dissolve
+    with passa_o_tempo
     $ advance_minutes(15)
     "{i}Você salva o rascunho com cadastro, histórico, comorbidades, escalas e acompanhamento. A integração fica para discutir.{/i}"
     "{i}O rascunho já tem as observações da equipe. Agora falta aquela última leitura dos casos de uso que vocês combinaram pelo chat.{/i}" id scene_10_criacao_casos_uso_d955d62a

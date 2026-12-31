@@ -304,15 +304,16 @@ init 20 python:
                 continue
             if text != renpy.substitute(cue["text"]):
                 continue
-            if cue["event"] == "day_end":
-                rw_audio_feedback("fim_dia")
-                rw_player_pause(end_day=True)
-                for channel in ("rw_ambience", "rw_atmosphere"):
-                    renpy.music.stop(channel=channel, fadeout=1.)
-            else:
-                rw_audio_ui("travel_arrive")
+            rw_audio_ui("travel_arrive")
             rw_audio_log("transition", cue["event"])
             return
+
+    def rw_audio_fim_do_dia():
+        """A semana fecha: o toque de fim do dia, e a música e o lugar silenciam."""
+        rw_audio_feedback("fim_dia")
+        rw_player_pause(end_day=True)
+        for channel in ("rw_ambience", "rw_atmosphere"):
+            renpy.music.stop(channel=channel, fadeout=1.)
 
     def rw_audio_character(event, interact=True, what=None, rw_audio_character=None, **kwargs):
         if event != "begin" or not interact or not rw_audio_allowed():

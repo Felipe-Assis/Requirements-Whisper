@@ -7,7 +7,6 @@ label st_18_lancamento:
     $ set_available("st_ceo", "st_estudante")
     $ set_time(9, 0)
 
-    play music music_office_motivated fadein 1.0
     $ localidades_conteudo_limpar()
     scene bg startup_coworking_manha
     with fade
@@ -39,7 +38,7 @@ label st_18_lancamento:
     hide st_mobile
     show st_techlead neutral at st_de_perto
     show screen leitura_papel(_("GranaGo 1.0"), _("Enviada às lojas. Falta a resposta.\nA exclusão nova tem liga e desliga.\nQuarta: começa o semestre."))
-    with corte_com_gente
+    with corte_de_plano
     menu (tipo="trabalho", questao="st_d18_rollout", coluna=LEITURA_OPCOES):
         st_techlead "Quando a loja aprovar, a exclusão nova liga pra 10%% das pessoas. Que sinal você espera pra aumentar?"
 
@@ -65,7 +64,7 @@ label st_18_lancamento:
     show st_techlead neutral at st_lugar("canto")
     show st_mobile neutral at st_lugar("passagem")
     show st_mentora neutral at st_lugar("frente")
-    with corte_com_gente
+    with corte_de_plano
     st_mobile "E com a flag eu desligo a exclusão nova sem mandar outra versão pra loja. Fechou."
     st_mobile "Só um detalhe de loja: no Google eu escolho a porcentagem, mas na Apple a liberação em fases segue um calendário de sete dias."
     st_mobile "Então quem manda no ritmo é a flag. A exclusão nova liga pra 10%% e fica assim até passar o almoço de quarta. Se tiver tudo certo, a gente aumenta, sem mandar versão nova."
@@ -79,7 +78,6 @@ label st_18_lancamento:
     hide st_mentora
     hide st_mobile
     hide st_techlead
-    with dissolve
     scene bg startup_coworking_chegada
     show st_techlead neutral at st_lugar("ponta")
     show st_qualidade sentada at st_lugar("sentada")
@@ -105,19 +103,12 @@ label st_18_lancamento:
     $ cena_dia("terca")
     "{i}Na terça, você olha o painel: nenhuma falha nova, lista abrindo em menos de 2 segundos. A exclusão nova continua com uma pessoa em cada dez, e ninguém mexe nisso antes do almoço de quarta.{/i}"
 
-    hide st_mentora
-    hide st_mobile
-    hide st_techlead
-    hide st_qualidade
-    with dissolve
-
-    play music music_office_concentrated_2 fadein 1.0
     $ localidades_conteudo_limpar()
     $ cena_dia("quarta")
     $ set_time(12, 0)
     $ show_clock = True
     scene bg startup_coworking_manha
-    with fade
+    with passa_o_tempo
 
     "{i}Quarta-feira, meio-dia. Primeiro dia do semestre.{/i}"
 
@@ -126,7 +117,6 @@ label st_18_lancamento:
     $ telas_etapa = "lancamento"
     "{i}No painel, a linha de cadastros faz uma curva para cima perto do almoço. Em uma hora, chegam oito vezes mais cadastros do que num dia comum.{/i}"
     hide tela_painel
-    with dissolve
     scene bg startup_coworking_chegada
     $ localidades_conteudo_mostrar("coworking", "metricas")
     show st_qualidade sentada at st_lugar("sentada")
@@ -176,7 +166,7 @@ label st_18_lancamento:
     $ localidades_conteudo_limpar()
     $ time_at_least(21, 0)
     scene bg quarto_noite
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
     "{i}Quarta à noite. Em casa, você deixa a roupa de amanhã em cima da cadeira.{/i}"
     call recado_chegando("st_s8_lorena") from _recado_st_s8
     call st_plantao_quinta from _st18_plantao_quinta
@@ -193,7 +183,7 @@ label st_18_lancamento:
     call cidade_passagem("fachada", "aceleradora") from _cv_st_aceleradora
     scene bg demo_day_auditorio
     $ demoday_telao("marca")
-    with (fade if im_animacoes_ligadas() else None)
+    with fade
 
     "{i}O auditório é pequeno, e as cadeiras ainda vão sendo ocupadas. No telão, a logo da aceleradora. Perto do palco, gente de fundo de investimento com caderno no colo.{/i}"
 
@@ -207,7 +197,6 @@ label st_18_lancamento:
 
     hide st_ceo
     hide st_estudante
-    with dissolve
 
     # Ao lado do palco, de onde a gente vai assistir.
     scene bg demo_day_coxia
@@ -267,12 +256,12 @@ label st_18_lancamento:
     call evolucao_vinicius_caderno from _st18_vinicius_caderno
     $ advance_minutes(25)
     show bg demo_day_coxia at demoday_luz(0.62)
-    with (Dissolve(0.6) if im_animacoes_ligadas() else None)
+    with dissolve
     $ rw_audio_direct("palco")
     "{i}As luzes baixam. Vinícius sobe ao palco.{/i}"
 
     # Da coxia: ele no palco, de frente para a plateia escura.
-    show st_ceo neutral at st_anda("longe", "pulpito", 1.6)
+    show st_ceo neutral at st_anda("longe", "pulpito")
     with dissolve
     $ cam25_foco(0.60, 0.40, 1.10, t=2.4)
 
@@ -281,7 +270,6 @@ label st_18_lancamento:
     st_ceo "Eu podia mostrar cadastros. Depois de ontem, já são mais de três mil! Mas cadastro sobe com festa, sobe com anúncio."
     # Os números, vistos da plateia. O telão fica à direita: quem apresenta ocupa o lado do púlpito.
     hide st_ceo
-    with dissolve
     $ cam25_corta()
     scene bg demo_day_auditorio
     $ st_demoday_luz(0.62)
@@ -306,7 +294,6 @@ label st_18_lancamento:
         st_ceo "O próximo passo é a importação bancária, pelo Open Finance. Hoje eu mostro só o protótipo do consentimento, sem dados reais. E a data? Quando tiver redondo."
 
     hide st_ceo
-    with dissolve
     scene bg demo_day_coxia
     show bg demo_day_coxia at demoday_luz(0.62)
     $ demoday_telao("marca")
@@ -316,9 +303,9 @@ label st_18_lancamento:
     st_ceo "Mas tem alguém que explica a GranaGo bem melhor do que eu."
 
     # Bia entra pela coxia e ele abre espaço.
-    show st_ceo neutral at st_anda("pulpito", "longe", 1.4)
+    show st_ceo neutral at st_anda("pulpito", "longe")
     with None
-    show st_estudante neutral at st_anda("perto", "lado", 1.4)
+    show st_estudante neutral at st_anda("perto", "lado")
     with dissolve
     $ cam25_foco(0.52, 0.34, 1.12, t=2.6, desfoque=3.0)
     st_estudante "Oi! Eu sou a Bia, faço Engenharia Ambiental e sou bolsista."
@@ -359,7 +346,6 @@ label st_18_lancamento:
 
     hide st_ceo
     hide st_estudante
-    with dissolve
     scene bg demo_day_auditorio
     $ st_demoday_luz(0.62)
     $ demoday_telao("marca")
@@ -377,7 +363,7 @@ label st_18_lancamento:
     hide screen informacoes_demoday
     $ st_demoday_luz(1.0)
     $ demoday_telao("apagado")
-    with (Dissolve(0.6) if im_animacoes_ligadas() else None)
+    with dissolve
     "{i}Depois das apresentações, o projetor se apaga e as luzes voltam. A equipe se junta perto do palco, entre copos de café e crachás pendurados.{/i}"
 
     scene bg demo_day_coxia
@@ -462,7 +448,6 @@ label st_18_lancamento:
     call st_18_foto from _jc_st_18_foto
     call st_bastao_papel from _st18_bastao_papel
     stop music fadeout 1.0
-    play music music_home_reflecting fadein 1.5
     $ set_time(22, 0)
     $ localidades_conteudo_limpar()
     $ cam25_corta()
@@ -484,16 +469,9 @@ label st_18_lancamento:
 
     call screen contacts_screen
 
-    $ rw_player_pause(end_day=True)
-    stop music fadeout 1.5
     $ localidades_conteudo_limpar()
-    scene black
-    with fade
-
+    call fecha_semana() from _fecha_st_18_lancamento
     "{i}Fim da Semana 8.{/i}"
-
-    window hide
-    pause 1.0
 
     $ localidades_conteudo_limpar()
     hide screen informacoes_demoday
