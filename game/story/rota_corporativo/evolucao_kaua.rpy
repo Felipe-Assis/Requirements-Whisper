@@ -60,13 +60,13 @@ label evolucao_kaua_salao:
 
 
 label evolucao_kaua_saida:
-    show co_dev neutral at corp_pos(900, 0.62)
+    show co_dev neutral at planos_pessoa(900, 1025, 0.40)
     with dissolve
     $ corp_foco("co_dev", 1.10, t=2.0)
     if co_kaua_agenda:
         co_dev "O salão tá de pé, e a terça também. Troquei o ‘não mexer’ por quatro linhas explicando a segunda-feira."
         co_dev "E eu contei pro [NOME_CO_LEGADO]. Ele nem riu, só perguntou pra quem a pessoa liga se der problema."
-        show co_legado neutral at corp_pos(1320, 0.62)
+        show co_legado neutral at planos_pessoa(1320, 1025, 0.40)
         with dissolve
         $ corp_foco(0.60, 1.08, t=1.8)
         co_legado "Ele deixou o próprio telefone, igual eu fiz em 2010. O meu toca até hoje."

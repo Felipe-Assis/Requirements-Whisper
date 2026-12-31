@@ -328,13 +328,13 @@ label co_18_implantacao_avaliacao:
 
     $ set_time(19, 10)
     scene
-    $ renpy.show("bg torre_vertice_exterior_noite", what=cenario_cobrir(cenario_fachada("torre_vertice")))
+    $ renpy.show("bg torre_vertice_exterior_noite", what=bg_cobrir(cenario_fachada("torre_vertice"), foco_y=1.0))
     with fade
 
     "{i}Já passa das sete. A equipe sai junta pela porta giratória da torre de vidro. O Rio começa a acender as luzes.{/i}"
 
     if co_conq_memoria:
-        show co_legado neutral at corp_pos(900, 0.62)
+        show co_legado neutral at planos_pessoa(900, 1025, 0.40)
         with dissolve
         $ corp_foco("co_legado", 1.10, t=2.0)
         co_legado "Já gravei três Causos do SGC no wiki. O da Tia Neide tem doze visualizações, e dez são minhas."
@@ -349,7 +349,7 @@ label co_18_implantacao_avaliacao:
 
     # Arco de mentoria concluído sem a homenagem do wiki: fala própria do Jorge.
     if mentoria_conq_corporativo and not co_conq_memoria:
-        show co_legado neutral at corp_pos(900, 0.62)
+        show co_legado neutral at planos_pessoa(900, 1025, 0.40)
         with dissolve
         co_legado "O mapa dos causos está na primeira página do wiki, e cada causo tem uma segunda pessoa. Março ficou menos assustador."
         hide co_legado
@@ -358,9 +358,9 @@ label co_18_implantacao_avaliacao:
     call evolucao_kaua_saida from _co18_kaua_saida
 
     if co_amizade_total >= 28:
-        show co_mentora neutral at corp_pos(560, 0.66)
-        show co_dev neutral at corp_pos(960, 0.62)
-        show co_qualidade neutral at corp_pos(1330, 0.62)
+        show co_mentora neutral at planos_pessoa(560, 1025, 0.40)
+        show co_dev neutral at planos_pessoa(960, 1025, 0.40)
+        show co_qualidade neutral at planos_pessoa(1330, 1025, 0.40)
         with dissolve
         $ corp_foco("co_mentora", 1.08)
         co_mentora "Nós conversamos aqui. Vai ter uma próxima rodada do Compasso, e a gente quer você nela."
@@ -393,8 +393,8 @@ label co_18_foto:
     hide co_mentora
     hide co_dev
     with dissolve
-    show co_mentora neutral at corp_pos(620, 0.62)
-    show co_dev neutral at corp_pos(1250, 0.62)
+    show co_mentora neutral at planos_pessoa(620, 1025, 0.40)
+    show co_dev neutral at planos_pessoa(1250, 1025, 0.40)
     with dissolve
     $ cam25_sai()
     $ corp_foco("co_dev", 1.10)
@@ -407,7 +407,7 @@ label co_18_foto:
             hide co_mentora
             hide co_dev
             with dissolve
-            show co_dev corrida at foto_vem(1330, 1115, 0.60)
+            show co_dev corrida at foto_vem(1330, 1025, 0.40)
             "{i}[NOME_CO_DEV] apoia o celular no canteiro, aciona o disparo e corre. O capuz chega um pouco depois dele.{/i}"
             hide co_dev
             with dissolve
@@ -419,3 +419,6 @@ label co_18_foto:
     hide co_dev
     with dissolve
     return
+
+init 11 python:
+    SOMBRA_PLANOS["torre_vertice_exterior_noite"] = SOMBRA_PLANOS["pontes_calcada_noite"]
