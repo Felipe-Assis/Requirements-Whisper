@@ -31,8 +31,8 @@ init 13 python:
     def _retomada_slot(nome, pagina, slot):
         if slot:
             return nome
-        pagina = str(persistent._file_page if pagina is None else pagina)
-        return autosave_slot(pagina, str(nome))
+        # O mesmo nome que o motor monta com página e número, como em QuickLoad.
+        return "%s-%s" % (persistent._file_page if pagina is None else pagina, nome)
 
     def retomada_ausente(salvo_em, agora):
         return isinstance(salvo_em, (int, float)) and agora - salvo_em >= RETOMADA_AUSENCIA

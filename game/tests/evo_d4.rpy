@@ -211,8 +211,8 @@ testsuite evo_d4:
         pause until screen "main_menu"
         assert eval renpy.slot_json("rw-d4-saida") == renpy._d4_saida
         assert eval len(rw_d4_slots()) == 11 and all(renpy.slot_json(s) == dados for s, dados in renpy._d4_antes.items())
-        assert eval FileSaveName(gui.file_slot_cols * gui.file_slot_rows, page="auto") == "Ao sair do jogo"
-        run FileLoad(gui.file_slot_cols * gui.file_slot_rows, page="auto")
+        assert eval FileSaveName("rw-d4-saida", slot=True) == "Ao sair do jogo"
+        run FileLoad("rw-d4-saida", slot=True)
         pause until "Depois do marco."
         assert not screen "autosave_feedback"
 

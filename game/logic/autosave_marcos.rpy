@@ -50,17 +50,6 @@ init 11 python:
     def autosave_prefixo():
         return config.autosave_prefix_callback() if config.autosave_prefix_callback else "auto-"
 
-    def autosave_slot(pagina, numero):
-        # A saída fica fora da rotação, no último botão da grade de automáticos.
-        if pagina != "auto":
-            return pagina + "-" + numero
-        prefixo = autosave_prefixo()
-        if numero == str(gui.file_slot_cols * gui.file_slot_rows) and renpy.can_load(prefixo + "saida"):
-            return prefixo + "saida"
-        return prefixo + numero
-
-    config.file_slotname_callback = autosave_slot
-
     def autosave_permitido():
         return config.save and config.has_autosave and store._autosave and not (main_menu or store._in_replay)
 
