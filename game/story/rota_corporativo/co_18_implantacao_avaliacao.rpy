@@ -385,9 +385,9 @@ label co_18_implantacao_avaliacao:
         show co_dev neutral at planos_pessoa(960, 1620, 1.02)
         show co_qualidade neutral at planos_pessoa(1570, 1620, 1.02)
         with dissolve
-        co_mentora "Nós conversamos aqui. Vai ter uma próxima rodada do Compasso, e a gente quer você nela."
+        co_mentora "A gente combinou uma coisa. No próximo café da equipe, você vem também. O [NOME_CO_DEV] vai avisar o dia."
         co_dev "Bora!"
-        co_qualidade "Convite registrado. Agora aconteceu."
+        co_qualidade "Vou registrar o convite. Senão ele toma o café e esquece de avisar."
         hide co_mentora
         hide co_dev
         hide co_qualidade

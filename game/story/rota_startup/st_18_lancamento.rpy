@@ -450,7 +450,7 @@ label st_18_lancamento:
         show st_techlead neutral at st_lugar("longe")
         with dissolve
         $ cam25_foco(0.74, 0.36, 1.08, t=2.2)
-        st_mentora "A gente conversou e decidiu uma coisa. Nas férias, tem vaga aqui, se você quiser voltar."
+        st_mentora "Nas férias você vem almoçar com a gente, combinado? Ainda falta descobrir quem é que traz aquele bolo de cenoura."
         $ cam25_foco(0.46, 0.36, 1.08, t=1.8)
         st_mobile "E, se quiser jogar no sábado, tem vaga no time. Com ou sem férias!" id st_18_lancamento_190ff1c3
         st_techlead "Só não publica nada na sexta."
