@@ -716,4 +716,4 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 
 **Como a coordenação leu.** O conteúdo novo da Saúde vai para outras pessoas, e o que conta é também a distância para o segundo. Sentido e naturalidade vêm antes do número. **Nenhuma troca entra antes de o dono ver a proposta** que sai do debate com o Astra. Vale também para a troca do Corporativo, pronta em `evo/3c-falas`.
 
-**Yasmin e Samuel.** Três vozes de cada em [vozes-criancas.html](vozes-criancas.html), aberta em 31/12 às 10h55. As 14 falas esperam a escolha.
+**Yasmin e Samuel.** Três vozes de cada em [vozes-criancas.html](vozes-criancas.html), aberta em 31/12 às 10h50. As 14 falas esperam a escolha.
