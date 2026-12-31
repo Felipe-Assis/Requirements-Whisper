@@ -63,6 +63,23 @@ testsuite autosave_marcos:
         assert eval renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
         pause until not screen "autosave_feedback" timeout 3
 
+    testcase aviso_espera_fechar_a_mochila:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        pause until screen "main_menu"
+        run Start("rw_teste_autosave")
+        pause until screen "say"
+        run Show("inventory_screen")
+        run Show("autosave_feedback")
+        pause 0.2
+        assert eval not renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
+        pause 1.9
+        assert screen "autosave_feedback"
+        click id "inventory_fechar"
+        pause until not screen "inventory_screen"
+        assert eval renpy.get_widget("autosave_feedback", "autosave_feedback_texto")
+        pause until not screen "autosave_feedback" timeout 3
+
     testcase preferencia_e_retomada:
         parameter ligado = [True, False]
         if not screen "main_menu":

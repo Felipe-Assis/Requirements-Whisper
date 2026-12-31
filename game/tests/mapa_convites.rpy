@@ -186,6 +186,14 @@ testsuite mapa_convites:
         click id "im_voltar_mapa"
         pause 0.3
         assert eval renpy.get_widget("im_mapa", "im_pista_galeria") is not None
+        click id "im_pista_galeria"
+        pause 0.3
+        assert eval renpy.get_widget("im_mapa", "im_voltar_mapa") is not None
+        keysym "K_ESCAPE"
+        pause 0.3
+        assert screen "im_mapa"
+        assert not screen "save"
+        assert eval renpy.get_widget("im_mapa", "im_pista_galeria") is not None
 
     testcase balao_nao_cobre_a_etiqueta:
         parameter maior = [False, True]

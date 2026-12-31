@@ -47,6 +47,27 @@ style pref_barra is slider:
     xsize 620
     yalign 0.5
 
+define PAINEL_VEU = Solid("#080b12b8")
+
+# A saída não rola com o conteúdo. A agenda põe a troca de semana junto do título.
+screen painel_cabecalho(titulo, voltar, ident, rotulo=None, foco=False):
+    fixed:
+        ysize 72
+        hbox:
+            yalign 0.5
+            spacing 16
+            text titulo style "nb_titulo" yalign 0.5
+            transclude
+        textbutton (rotulo or _("Voltar (Esc)")):
+            style "painel_botao"
+            text_size menu_tam()
+            align (1.0, 0.5)
+            id ident
+            default_focus foco
+            action voltar
+    key "game_menu" action voltar
+
+
 # Fundo da tela em que a pessoa estava, escurecido, com o painel por cima e os outros menus embaixo.
 screen menu_painel(titulo):
     if main_menu:

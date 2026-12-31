@@ -66,7 +66,7 @@ label scene_13_retorno_casa_sem3:
     $ papo_guardar("grupo_saude", "sa_s3_documento", "developer_requirements")
     hide developer_requirements
 
-    "{i}O projeto está chegando na parte crítica. Talvez seja bom falar com mais alguém da equipe antes de dormir.{/i}"
+    "{i}Antes de guardar o celular, você lembra da dica da [NOME_DEVELOPER_QUALITY]. Será que quem vai programar leu os dois segundos do mesmo jeito que você?{/i}"
 
     scene bg quarto_noite
     with corte_de_plano

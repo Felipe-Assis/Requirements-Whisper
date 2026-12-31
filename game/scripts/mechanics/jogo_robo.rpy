@@ -450,6 +450,7 @@ screen robo_tela():
     key "game_menu" action Return(("sai",))
 
 screen robo_fim(tira):
+    key "game_menu" action Return("continuar")
     modal True
     zorder 120
     $ titulo, linhas = ROBO_TIRAS[tira]["fim"]

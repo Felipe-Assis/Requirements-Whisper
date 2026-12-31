@@ -27,8 +27,8 @@ translate english creditos_finais_1acc6199:
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:92
 translate english creditos_finais_26529eda:
 
-    # "Roteiro e programação: Felipe Assis | Arte, vozes e trilhas: IA | Personagens e história inspirados em vivências reais."
-    "Script and programming: Felipe Assis | Art, voices and music: AI | Characters and story inspired by real experiences."
+    # "Roteiro e programação: Felipe Assis | Arte, vozes e parte da música com IA | Personagens e história inspirados em vivências reais."
+    "Script and programming: Felipe Assis | Art, voices and some of the music made with AI | Characters and story inspired by real experiences."
 
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:93
 translate english creditos_finais_e52c3037:

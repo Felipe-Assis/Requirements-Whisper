@@ -217,8 +217,20 @@ init python:
         return nome, detalhe or linha["id"]
 
 
+style app_miudo_marca is miudo_marca:
+    font gui.aparelho_text_font
+
+style app_miudo_meta is miudo_meta:
+    font gui.aparelho_text_font
+
+style app_miudo_texto is miudo_texto:
+    font gui.aparelho_text_font
+
+style app_miudo_titulo is miudo_titulo:
+    font gui.aparelho_text_font
+
 style app_painel_texto is text:
-    font gui.interface_text_font
+    font gui.aparelho_text_font
     color "#ffffff"
 
 style app_chip is button:
@@ -233,7 +245,7 @@ style app_chip is button:
     selected_padding (48, 11, 18, 11)
 
 style app_chip_text is text:
-    font gui.interface_text_font
+    font gui.aparelho_text_font
     color "#ffffff"
     hover_color "#1c1c24"
     selected_color "#1c1c24"
@@ -247,7 +259,7 @@ style app_st_claro is button:
     padding (26, 13, 18, 13)
 
 style app_st_claro_text is text:
-    font gui.interface_text_font
+    font gui.aparelho_text_font
     color "#5b3bc4"
     hover_color "#241b3d"
     bold True
@@ -503,7 +515,7 @@ screen app_granago(vista, tam):
                         yalign 0.5
                         spacing 8
                         add rw_icone("sem_sinal", "#8f1d2c", 32, yalign=0.5)
-                        text _("sem sinal") style "miudo_texto" color "#8f1d2c" bold True size (tam - 2) yalign 0.5
+                        text _("sem sinal") style "app_miudo_texto" color "#8f1d2c" bold True size (tam - 2) yalign 0.5
         if tela == "lista":
             viewport:
                 xysize (612, 858 - topo - (96 if uso["aviso"] else 0))
@@ -537,10 +549,10 @@ screen app_st_modulo(modulo, vista, tam, livre):
         for linha in uso["linhas"]:
             use app_st_gasto(linha, vista, tam, livre)
         if not uso["linhas"]:
-            text _("Nenhum gasto por aqui.") style "miudo_texto" size tam
+            text _("Nenhum gasto por aqui.") style "app_miudo_texto" size tam
     else:
         button:
-            style "miudo_principal"
+            style "notebook_miudo_principal"
             id "app_lancar"
             xfill True
             sensitive livre
@@ -550,7 +562,7 @@ screen app_st_modulo(modulo, vista, tam, livre):
                 xalign 0.5
                 spacing 12
                 add rw_icone("mais", "#ffffff", 30, yalign=0.5)
-                text _("Lançar gasto") style "miudo_principal_text" size tam
+                text _("Lançar gasto") style "notebook_miudo_principal_text" size tam
 
 screen app_st_gasto(linha, vista, tam, livre):
     $ nome, detalhe = app_st_nome(linha)
@@ -582,10 +594,10 @@ screen app_st_gasto(linha, vista, tam, livre):
                         vbox:
                             yalign 0.5
                             xsize ((414 if apaga else 474) - preco)
-                            text nome style "miudo_texto" size tam
+                            text nome style "app_miudo_texto" size tam
                             if mostra:
-                                text detalhe style "miudo_meta" size (tam - 5)
-                        text app_st_dinheiro(linha["valor"]) style "miudo_texto" size tam bold True yalign 0.5 min_width preco text_align 1.0
+                                text detalhe style "app_miudo_meta" size (tam - 5)
+                        text app_st_dinheiro(linha["valor"]) style "app_miudo_texto" size tam bold True yalign 0.5 min_width preco text_align 1.0
                 if apaga:
                     button:
                         style "miudo_icone_botao"
@@ -596,7 +608,7 @@ screen app_st_gasto(linha, vista, tam, livre):
                         action app_toque(vista, app_st_operar, "abrir", linha["id"])
                         add rw_icone("lixo", "#5b3bc4", 36)
             if aberto and not apaga:
-                text _("Só dá para ver. Nenhum botão apaga.") style "miudo_texto" size (tam - 3)
+                text _("Só dá para ver. Nenhum botão apaga.") style "app_miudo_texto" size (tam - 3)
 
 screen app_st_aviso(vista, tam):
     $ uso = vista["uso"]
@@ -610,7 +622,7 @@ screen app_st_aviso(vista, tam):
         text {"cancelar": _("Exclusão cancelada."), "confirmar": __("{nome} excluído.").format(nome=alvo),
               "desfazer": _("O gasto voltou para a lista."),
               "sem_lancar": _("Lançar não está neste desenho.")}[uso["aviso"]]:
-            style "miudo_marca"
+            style "app_miudo_marca"
             bold False
             size (tam - 2)
             yalign 0.5
@@ -638,7 +650,7 @@ screen app_st_pergunta(vista, tam):
         vbox:
             spacing 22
             text (__("Excluir {nome}, {valor}?").format(nome=app_st_nome(alvo)[0], valor=app_st_dinheiro(alvo["valor"]))):
-                style "miudo_texto"
+                style "app_miudo_texto"
                 bold True
                 size (tam + 4)
                 # Sem isto, a quebra separa o R do $.
@@ -653,7 +665,7 @@ screen app_st_pergunta(vista, tam):
                     default_focus 10
                     action app_toque(vista, app_st_operar, "cancelar")
                 textbutton _("Excluir"):
-                    style "miudo_principal"
+                    style "notebook_miudo_principal"
                     text_size tam
                     xsize 238
                     id "app_confirmar"
@@ -665,11 +677,11 @@ screen app_st_folha(vista, tam):
         spacing 18
         xsize 556
         if uso["tela"] == "novo":
-            text _("Novo gasto") style "miudo_titulo" size (tam + 6)
-            text app_st_dinheiro(APP_GASTOS[uso["categoria"]][1]) style "miudo_titulo" size (tam + 26)
+            text _("Novo gasto") style "app_miudo_titulo" size (tam + 6)
+            text app_st_dinheiro(APP_GASTOS[uso["categoria"]][1]) style "app_miudo_titulo" size (tam + 26)
             for categoria, (nome, valor) in APP_GASTOS.items():
                 button:
-                    style "miudo_botao"
+                    style "notebook_miudo_botao"
                     id "app_categoria_" + categoria
                     xfill True
                     selected (uso["categoria"] == categoria)
@@ -679,16 +691,16 @@ screen app_st_folha(vista, tam):
                     hbox:
                         spacing 14
                         add rw_icone(categoria, "#241b3d", 34, yalign=0.5)
-                        text nome style "miudo_texto" size tam yalign 0.5
+                        text nome style "app_miudo_texto" size tam yalign 0.5
             textbutton (_("Salvando…") if uso["fila"] else _("Salvar")):
-                style "miudo_principal"
+                style "notebook_miudo_principal"
                 text_size tam
                 id "app_salvar"
                 xfill True
                 action app_toque(vista, app_st_operar, "salvar")
             if uso["fila"]:
                 text (__("Você tocou {n} vez em Salvar. Nada mudou na tela.") if uso["fila"] == 1 else
-                      __("Você tocou {n} vezes em Salvar. Nada mudou na tela.")).format(n=uso["fila"]) style "miudo_texto" size tam
+                      __("Você tocou {n} vezes em Salvar. Nada mudou na tela.")).format(n=uso["fila"]) style "app_miudo_texto" size tam
             else:
                 textbutton _("Voltar sem lançar"):
                     style "app_st_claro"
@@ -697,19 +709,19 @@ screen app_st_folha(vista, tam):
                     id "app_voltar"
                     action app_toque(vista, app_st_operar, "tela", "lista")
         else:
-            text (_("Minha conta") if uso["tela"] == "conta" else _("Pedido recebido")) style "miudo_titulo" size (tam + 6)
+            text (_("Minha conta") if uso["tela"] == "conta" else _("Pedido recebido")) style "app_miudo_titulo" size (tam + 6)
             if uso["tela"] == "conta":
-                text (__("Se você excluir a conta, ela e os seus gastos são apagados em até {n} dias. Se houver autorização de banco, ela é cancelada junto.").format(n=fase["prazo_conta_dias"])) style "miudo_texto" size tam
-                text _("Ficam só os registros de acesso que a lei manda guardar.") style "miudo_texto" size tam
+                text (__("Se você excluir a conta, ela e os seus gastos são apagados em até {n} dias. Se houver autorização de banco, ela é cancelada junto.").format(n=fase["prazo_conta_dias"])) style "app_miudo_texto" size tam
+                text _("Ficam só os registros de acesso que a lei manda guardar.") style "app_miudo_texto" size tam
                 textbutton _("Excluir conta"):
-                    style "miudo_principal"
+                    style "notebook_miudo_principal"
                     text_size tam
                     xfill True
                     id "app_excluir_conta"
                     action app_toque(vista, app_st_operar, "tela", "pedido")
             else:
-                text (__("Sua conta e seus gastos saem em até {n} dias.").format(n=fase["prazo_conta_dias"])) style "miudo_texto" size tam
-                text _("É só uma demonstração. Nada foi apagado.") style "miudo_meta" size tam
+                text (__("Sua conta e seus gastos saem em até {n} dias.").format(n=fase["prazo_conta_dias"])) style "app_miudo_texto" size tam
+                text _("É só uma demonstração. Nada foi apagado.") style "app_miudo_meta" size tam
             textbutton _("Voltar para os gastos"):
                 style "app_st_claro"
                 text_size tam

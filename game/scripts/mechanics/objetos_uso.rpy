@@ -3,17 +3,16 @@ screen objeto_uso(item_id):
     modal True
     zorder 130
     $ tam = 34 if texto_maior_ativo() else 28
-    key "game_menu" action Hide("objeto_uso")
     key "K_i" action Hide("objeto_uso")
 
-    add Solid("#000000b0")
+    add PAINEL_VEU
     frame:
         style "nb_painel"
         align (0.5, 0.5)
         xsize 1080
         vbox:
             spacing 24
-            text ITENS_NOME[item_id] style "nb_titulo"
+            use painel_cabecalho(ITENS_NOME[item_id], Hide("objeto_uso"), "objeto_voltar", _("Voltar à mochila (Esc ou I)"), foco=True)
             hbox:
                 spacing 32
                 add ("item " + item_id + "_idle") xysize (220, 220) yalign 0.5
@@ -41,22 +40,19 @@ screen objeto_uso(item_id):
                 hbox:
                     spacing 20
                     textbutton _("Beber água"):
-                        style "nb_botao"
+                        style "painel_botao"
+                        text_size tam
                         id "objeto_beber"
                         sensitive item_garrafinha and garrafinha_cheia
                         action Function(ui_manter_tela, rw_audio_use, beber_agua, "water_drink")
                     textbutton _("Reabastecer"):
-                        style "nb_botao"
+                        style "painel_botao"
+                        text_size tam
                         id "objeto_reabastecer"
                         sensitive pode_reabastecer_garrafinha()
                         action Function(ui_manter_tela, rw_audio_use, reabastecer_garrafinha, "water_fill")
                 if not garrafinha_cheia and not pode_reabastecer_garrafinha():
                     text _("Dá para encher a garrafa no café, quando está aberto, ou na casa da Joice, durante a visita.") style "nb_dica"
-            textbutton _("Voltar à mochila (Esc ou I)"):
-                style "nb_botao"
-                id "objeto_voltar"
-                default_focus True
-                action Hide("objeto_uso")
 
 
 # Chamado apenas no meio de uma conversa escrita. Não cobra nem recompensa:

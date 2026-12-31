@@ -1,6 +1,6 @@
 [
  {"id": "papo_sa_s4_foto_2", "quem": "developer_security", "trechos": [["contentment", "Pode guardar."], ["amusement", "Só não vale usar no meu crachá!"]], "telefone": false},
- {"id": "papo_co_s4_foto_2", "quem": "co_legado", "trechos": [["surprise", "Saí de olho aberto!!"], ["amusement", "Já é uma vitória."]], "telefone": false},
+ {"id": "papo_co_s4_foto_2", "quem": "co_legado", "trechos": [["amusement", "Saí de olho aberto!!"], ["contentment", "Já é uma vitória."]], "telefone": false},
  {"id": "papo_st_s4_foto", "quem": "st_mobile", "trechos": [["pride", "Tirei quarenta fotos da festa!"], ["amusement", "[riso] Só essa prestou porque ninguém piscou!"]], "telefone": false},
  {"id": "papo_vo_s2", "quem": "vo", "trechos": [["affection", "Oi! É a vó! Tô aqui no quintal."], ["surprise", "Sabe o mamoeiro que o vento quebrou? Soltou folha!"], ["amusement", "Uma só. Não! Duas, tem outra aqui atrás!"], ["affection", "Bom, vou entrar que tá ventando. Um beijo!"]], "telefone": false},
  {"id": "papo_vo_st_0", "quem": "vo", "trechos": [["enthusiasm", "Devolveram!!"], ["pride", "Quarenta e dois reais!"], ["contentment", "Contei pra vizinha que você faz um que anota gasto."], ["amusement", "Ela quer saber se já dá pra riscar!"]], "telefone": false},

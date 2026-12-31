@@ -229,13 +229,12 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
     key "game_menu" action Return()
     use celular_corpo(papel=AlphaMask(Fixed(Solid("#e8ecef"), Solid(cel_cor(), ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png")):
         if not papo_sem_hora:
-            text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
+            use celular_hora()
         hbox:
             pos (12, 42)
             spacing 12
             button:
-                style "cel_botao"
-                background None
+                style "cel_voltar"
                 padding (8, 24)
                 yalign 0.5
                 id "chat_fechar"

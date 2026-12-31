@@ -250,13 +250,13 @@ label scene_11_almoco_equipe:
     $ advance_minutes(6)
     with dissolve
 
-    "{i}O almoço termina em clima leve, com risos e provocações saudáveis entre os colegas.{/i}"
+    "{i}O almoço termina com a [NOME_DEVELOPER_QUALITY] raspando o fundo do potinho de pudim. Do outro lado da mesa, alguém ainda tenta negociar uma colherada.{/i}" id scene_11_almoco_equipe_85fdb29d
 
     $ cam25_sai(0)
     play music music_office_focused fadein 1.5
     scene bg escritorio_interior_tarde_ocupado
     with dissolve
     $ advance_minutes(12)
-    "{i}Hora de voltar ao trabalho, agora com mais confiança para encarar as próximas etapas do projeto.{/i}"
+    "{i}Na sua mesa, você abre o rascunho da manhã e manda os casos de uso para a [NOME_DEVELOPER_QUALITY], como ela pediu antes do almoço.{/i}" id scene_11_almoco_equipe_cff86b0c
 
     return

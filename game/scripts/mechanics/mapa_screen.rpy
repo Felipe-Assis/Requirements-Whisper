@@ -556,7 +556,7 @@ screen im_mapa(semana):
                 action SetScreenVariable("aberto", None)
                 alt _("Voltar ao mapa")
             use im_mapa_painel(est, est["lugares"][aberto])
-            key "K_BACKSPACE" action SetScreenVariable("aberto", None)
+            key ["game_menu", "K_BACKSPACE"] action SetScreenVariable("aberto", None)
 
     frame:
         style "im_barra"
@@ -589,7 +589,7 @@ screen im_mapa(semana):
             if renpy.variant("touch"):
                 text (_("Role a lista e toque numa ação.") if lista else _("Toque num lugar para abrir; toque fora do painel para voltar ao mapa.")) style "nb_dica" id "im_mapa_dica"
             else:
-                text _("Tab ou setas escolhem; Enter abre o lugar; Backspace volta ao mapa.") style "nb_dica" id "im_mapa_dica"
+                text _("Tab ou setas escolhem. Enter abre o lugar. Esc fecha a ficha.") style "nb_dica" id "im_mapa_dica"
 
 
 screen im_mapa_camadas(est, foco, aberto=None, desl=None, interativo=True):
@@ -879,6 +879,7 @@ screen im_mapa_painel(est, lg):
             text (lg["bairro"] + ((" · " + lg["trajeto"]) if lg["trajeto"] else "")) style "nb_dica"
             viewport:
                 id "im_painel_vp"
+                pagekeys True
                 mousewheel True
                 draggable True
                 scrollbars "vertical"
@@ -889,7 +890,7 @@ screen im_mapa_painel(est, lg):
                     use im_painel_conteudo(lg)
             text _("Sobram {n} min de tempo livre.").format(n=im_minutos) style "nb_dica"
             textbutton _("Voltar ao mapa"):
-                style "nb_botao"
+                style "painel_botao"
                 id "im_voltar_mapa"
                 action SetScreenVariable("aberto", None)
 
@@ -904,6 +905,7 @@ screen im_mapa_lista(est):
         padding (24, 20)
         viewport:
             id "im_lista_vp"
+            pagekeys True
             mousewheel True
             draggable True
             scrollbars "vertical"

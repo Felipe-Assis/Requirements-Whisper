@@ -162,14 +162,17 @@ label st_plantao_quarta.repetir:
             $ st_plantao_decidir("desligar")
             st_techlead "Pronto, desliguei. Agora ninguém mais corre o risco de perder um gasto assim. Só que, por enquanto, quem quiser apagar um gasto também não vai conseguir."
             st_mobile "Eu escrevo pra Bia. Sem \"instabilidade\", pode deixar."
+            "{i}Chega a resposta da [NOME_ST_ESTUDANTE]. Ela quer mostrar como ficou a lista no celular dela. Vocês combinam de se encontrar à noite no ponto de ônibus.{/i}"
         "Corrigir hoje e repetir os mesmos testes.":
             $ st_plantao_decidir("corrigir")
             st_mobile "Bora! Eu troco e a Lorena repete os passos da Bia. Os mesmos, na mesma ordem."
             st_techlead "E segue em um pra dez até passar. Se passar tudo, amanhã cedo vai pra todo mundo."
+            "{i}Você avisa à [NOME_ST_ESTUDANTE] que vai ter uma correção hoje. Ela quer testar no celular dela e combina de encontrar você à noite no ponto de ônibus.{/i}"
         "Esperar mais relatos antes de mexer.":
             $ st_plantao_decidir("esperar")
             st_techlead "É uma escolha. Com uma ligação só, a gente não sabe se é ela ou se é todo mundo."
             st_mobile "Eu fico de olho no suporte. Mas alguém avisa a Bia, né? Ela tá esperando na fila."
+            "{i}Você avisa à [NOME_ST_ESTUDANTE] que o botão vai ficar ligado como está. Ela vai usar o caderno e mostrar a tela a você à noite, no ponto de ônibus.{/i}"
     hide st_mobile
     hide st_techlead
     with dissolve

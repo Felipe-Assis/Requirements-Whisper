@@ -74,7 +74,7 @@ screen inventory_screen():
     key "game_menu" action fechar_mochila
     key "K_i" action fechar_mochila
 
-    add Solid("#000000b0")
+    add PAINEL_VEU
 
     frame:
         style "nb_painel"
@@ -90,8 +90,9 @@ screen inventory_screen():
                     yalign 0.5
                     text _("Mochila") style "nb_titulo"
                     text mochila_resumo() style "nb_dica" id "mochila_resumo"
-                textbutton _("Fechar"):
-                    style "nb_botao"
+                textbutton _("Fechar (Esc ou I)"):
+                    style "painel_botao"
+                    text_size menu_tam()
                     xalign 1.0
                     id "inventory_fechar"
                     action fechar_mochila

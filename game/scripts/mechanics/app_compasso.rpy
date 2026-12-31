@@ -119,6 +119,15 @@ init python:
         return __("(só três espaços)") if texto and not texto.strip() else __(texto)
 
 
+style app_compasso_meta is compasso_meta:
+    font gui.aparelho_text_font
+
+style app_compasso_texto is compasso_texto:
+    font gui.aparelho_text_font
+
+style app_compasso_titulo is compasso_titulo:
+    font gui.aparelho_text_font
+
 style app_co_cartao is frame:
     background Fixed(Solid("#ffffff"), Solid("#a85532", xsize=6))
     padding (24, 14, 18, 14)
@@ -128,7 +137,7 @@ style app_co_claro is compasso_botao:
     background pal_caixa("#ffffff", "#42283f", 2)
     padding (28, 14, 22, 14)
 
-style app_co_claro_text is compasso_botao_text
+style app_co_claro_text is notebook_compasso_botao_text
 
 style app_sgc_botao is button:
     background pal_caixa("#e4e4e4", "#7c8a99", 2)
@@ -136,11 +145,11 @@ style app_sgc_botao is button:
     padding (20, 10)
 
 style app_sgc_botao_text is text:
-    font gui.interface_text_font
+    font gui.sgc_text_font
     color "#1b2530"
 
 style app_sgc_texto is text:
-    font gui.interface_text_font
+    font gui.sgc_text_font
     color "#1b2530"
 
 screen app_sgc(aparelho="notebook"):
@@ -202,27 +211,27 @@ screen app_compasso(vista, tam):
                 spacing 12
                 null height 4
                 if not chamado:
-                    text _("Qual chamado você quer ver?") style "compasso_titulo" size (tam + 2)
+                    text _("Qual chamado você quer ver?") style "app_compasso_titulo" size (tam + 2)
                     for numero, c in uso["chamados"].items():
                         button:
-                            style "compasso_botao"
+                            style "notebook_compasso_botao"
                             background pal_caixa("#ffffff", "#8f7c8d", 2)
                             id "app_chamado_" + numero
                             xfill True
                             action app_toque(vista, app_co_operar, "chamado", numero)
                             vbox:
                                 spacing 4
-                                text (numero + "  " + __(c["titulo"])) style "compasso_texto" size tam bold True
-                                text c["estado"] style "compasso_texto" size tam
+                                text (numero + "  " + __(c["titulo"])) style "app_compasso_texto" size tam bold True
+                                text c["estado"] style "app_compasso_texto" size tam
                 elif onde["sgc"]:
                     use app_co_no_sgc(vista, tam, chamado)
                 elif onde["motivo"]:
-                    text _("Por que reabrir o 48213?") style "compasso_titulo" size (tam + 2)
+                    text _("Por que reabrir o 48213?") style "app_compasso_titulo" size (tam + 2)
                     frame:
                         style "app_co_cartao"
-                        text co_consulta_wellington()["historico"][1]["motivo"] style "compasso_texto" size tam
+                        text co_consulta_wellington()["historico"][1]["motivo"] style "app_compasso_texto" size tam
                     textbutton _("Reabrir chamado"):
-                        style "compasso_principal"
+                        style "notebook_compasso_principal"
                         text_size tam
                         id "app_enviar"
                         action app_toque(vista, app_co_operar, "enviar")
@@ -252,28 +261,28 @@ screen app_co_chamado(vista, tam, chamado):
         style "app_co_cartao"
         vbox:
             spacing 4
-            text (_("Solução anterior") if chamado["reaberto"] else _("O que foi feito")) style "compasso_meta" size (tam - 3)
+            text (_("Solução anterior") if chamado["reaberto"] else _("O que foi feito")) style "app_compasso_meta" size (tam - 3)
             text (chamado["solucao"] or escrito or (_("Ainda sem descrição") if aberto else _("Sem informação"))):
-                style "compasso_texto"
+                style "app_compasso_texto"
                 size tam
                 italic (not chamado["solucao"])
             if chamado["atendente"] == fase["senha"]["autor"]:
-                text _("Fechado pelo sistema, sem atendente") style "compasso_meta" size (tam - 3)
+                text _("Fechado pelo sistema, sem atendente") style "app_compasso_meta" size (tam - 3)
             elif chamado["atendente"]:
-                text (__("Atendente: ") + __(chamado["atendente"])) style "compasso_meta" size (tam - 3)
+                text (__("Atendente: ") + __(chamado["atendente"])) style "app_compasso_meta" size (tam - 3)
     if chamado["reaberto"]:
         frame:
             style "app_co_cartao"
             vbox:
                 spacing 4
-                text (__("Reaberto pelo celular, por {nome}").format(nome=__(NOME_CO_SOLICITANTE))) style "compasso_meta" size (tam - 3)
-                text chamado["reaberto"] style "compasso_texto" size tam
+                text (__("Reaberto pelo celular, por {nome}").format(nome=__(NOME_CO_SOLICITANTE))) style "app_compasso_meta" size (tam - 3)
+                text chamado["reaberto"] style "app_compasso_texto" size tam
     if aviso:
         frame:
             background rw_placa("#fff3cd")
             padding (20, 12)
             xfill True
-            text aviso style "compasso_texto" size tam bold True
+            text aviso style "app_compasso_texto" size tam bold True
     if aberto and "resolver" in fase["acoes"] and not celular and not chamado["reaberto"]:
         use app_co_resolver(vista, tam, "app_co_claro", "compasso_principal")
     hbox:
@@ -282,7 +291,7 @@ screen app_co_chamado(vista, tam, chamado):
         box_wrap_spacing 10
         if not aberto and onde["numero"] == "48213" and fase["desde"] in (3, 8):
             textbutton _("Reabrir chamado"):
-                style "compasso_principal"
+                style "notebook_compasso_principal"
                 text_size tam
                 id "app_reabrir"
                 action app_toque(vista, app_co_operar, "reabrir")
@@ -297,7 +306,7 @@ screen app_co_chamado(vista, tam, chamado):
         add rw_icone("relogio", "#655164", 28, yalign=0.5)
         text ((__("Lido do SGC: ") + __(leitura)) if leitura else
               _("A tela não diz quando leu o SGC.") if fase["desde"] == 1 else _("Cópia separada do SGC em uso.")):
-            style "compasso_meta"
+            style "app_compasso_meta"
             size (tam - 3)
             xsize (520 if celular else 1020)
 
@@ -307,20 +316,20 @@ screen app_co_no_sgc(vista, tam, chamado):
     $ numero = vista["uso"]["onde"][fase["lugar"]]["numero"]
     $ real = fase["sgc"] if fase["desde"] == 3 and numero == "48213" else chamado
     if fase["desde"] == 6:
-        text _("O mesmo chamado, no SGC com a regra nova") style "compasso_titulo" size (tam + 2)
-        text _("Cópia do Compasso: só fecha com a solução escrita. O SGC em uso não muda.") style "compasso_texto" size tam
+        text _("O mesmo chamado, no SGC com a regra nova") style "app_compasso_titulo" size (tam + 2)
+        text _("Cópia do Compasso: só fecha com a solução escrita. O SGC em uso não muda.") style "app_compasso_texto" size tam
     else:
-        text _("O mesmo chamado, no SGC") style "compasso_titulo" size (tam + 2)
+        text _("O mesmo chamado, no SGC") style "app_compasso_titulo" size (tam + 2)
     for rotulo, valor in ((_("Número"), numero), (_("Situação"), real["estado"]),
                           (_("Solução"), real["solucao"] or _("em branco")), (_("Motivo da reabertura"), real.get("reaberto"))):
         if valor:
             frame:
                 style "app_co_cartao"
                 vbox:
-                    text rotulo style "compasso_meta" size (tam - 3)
-                    text valor style "compasso_texto" size tam
+                    text rotulo style "app_compasso_meta" size (tam - 3)
+                    text valor style "app_compasso_texto" size tam
     textbutton _("Voltar ao Compasso"):
-        style "compasso_principal"
+        style "notebook_compasso_principal"
         text_size tam
         id "app_ver_sgc"
         action app_toque(vista, app_co_operar, "sgc")
@@ -341,8 +350,8 @@ screen app_sgc_janela(vista, tam):
                 padding (18, 7)
                 xfill True
                 ysize (tam + 22)
-                text (copia or _("SGC, Sistema de Gestão de Chamados")) style "compasso_marca" size (tam - 1)
-                text "_  □  ×" style "compasso_marca" size (tam - 1) xalign 1.0
+                text (copia or _("SGC, Sistema de Gestão de Chamados")) style "compasso_marca" font gui.sgc_text_font size (tam - 1)
+                text "_  □  ×" style "compasso_marca" font gui.sgc_text_font size (tam - 1) xalign 1.0
             hbox:
                 xpos 14
                 spacing 4
