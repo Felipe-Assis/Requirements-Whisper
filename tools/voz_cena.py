@@ -121,7 +121,7 @@ POR_EXTENSO = {
     "20": "vinte", "25": "vinte e cinco", "30": "trinta", "40": "quarenta", "82": "oitenta e dois", "1999": "mil novecentos e noventa e nove",
     "2008": "dois mil e oito", "2015": "dois mil e quinze", "2018": "dois mil e dezoito",
     "AUDIT": "áudit", "NETT": "nét", "ByeByeFumo": "Bye Bye Fumo", "Daiana": "Daiâna", "Dra.": "doutora",
-    "API": "á pê í", "CAB": "cê á bê", "CEO": "cê í ó", "CPF": "cê pê éfe", "CTO": "cê tê ó", "IA": "í á",
+    "API": "á pê í", "CAB": "cê á bê", "CEO": "ci í ôu", "CPF": "cê pê éfe", "CTO": "cê tê ó", "IA": "í á",
     "MVP": "eme vê pê", "PDF": "pê dê éfe", "PR": "pê érre", "QA": "quiú ei", "SGC": "ésse gê cê", "TI": "tê í",
     "VPN": "vê pê ene",
 }
