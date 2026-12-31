@@ -5,6 +5,8 @@
 label convivencia_rafa_cozinha:
     $ renpy.dynamic("jogos_rafa_label")
     $ jogos_rafa_label = jogos_rafa_novidade()
+    # A visita conta desde já: ao gastar o assunto, a cozinha sairia da agenda antes do registro do fim.
+    $ convivencia_registrar("rafa_cozinha")
     show npc_roommate celular at g2_passeio_lugar("rafa_cozinha")
     if jogos_comenta_partida("npc_roommate"):
         $ jogos_conversas.add("depois_npc_roommate")
