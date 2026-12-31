@@ -11,7 +11,7 @@
 label im_corporativo_abertura_8:
     $ im_mostrar_local({"poi": im_local})
     with dissolve
-    "{i}O treinamento da central ficou para trás. Esta semana foi de conferir e reconferir o roteiro.{/i}"
+    "{i}Esta semana foi de conferir e reconferir o roteiro.{/i}"
     "{i}Sexta, seis da tarde. O andar esvazia, as luzes do corredor vão apagando, e a baia do Compasso continua acesa.{/i}"
     "{i}Até as nove, o tempo é seu. A equipe se reúne às onze e meia. A janela abre à meia-noite.{/i}"
     if energia_exaustao():
@@ -43,8 +43,14 @@ label im_corporativo_s8_conversar_co_dev:
     "{i}Ele desliga e volta ao script da carga. O cursor está parado no meio de uma linha.{/i}"
     show co_dev mesa_thinking at corp_mesa(1010, 230, 0.44)
     co_dev "É a quinta vez, eu sei. Toda vez eu acho uma vírgula que podia ficar em outro lugar, e não mudo nada."
-    co_dev "O ensaio passou, a reversão foi testada, o roteiro tá impresso. Não falta nada, né?"
     $ corp_foco("co_dev", 1.18, t=2.0)
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_dev "O ensaio passou, a reversão foi testada, o roteiro tá impresso. Não falta nada, né?" id im_corporativo_s8_conversar_co_dev_16a67a13
+        "Não falta nada.":
+            co_dev "Fala de novo? Não, tá bom. Uma vez serve."
+        "Falta a pizza.":
+            co_dev "Falta a pizza! Isso eu consigo resolver."
     co_dev "Bora... Bora! Falei duas vezes pra ver se eu acredito."
     show co_dev mesa_neutral at corp_mesa(1010, 230, 0.44)
     if energia_cansaco():
@@ -64,11 +70,14 @@ label im_corporativo_s8_conversar_co_qualidade:
     co_qualidade "Separei uma cópia do roteiro para cada pessoa. A sua está aqui, com o seu nome em cima."
     co_qualidade "Lê comigo o critério de parada da carga, em voz alta, do jeito que está na RFC."
     "{i}Você lê em voz alta: \"Critério de parada do passo quatro: zero registro corrompido.\"{/i}"
-    co_qualidade "Isso. É essa frase, sem tirar nem pôr."
-    "{i}Você começa a perguntar o que acontece se não der zero. Ela levanta a mão, sem pressa.{/i}"
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        "E se não der zero?":
+            co_qualidade "Guarda essa pergunta para a hora em que a gente precisar dela. Se não precisar, melhor ainda."
+        "Zero, em duzentas mil?":
+            co_qualidade "Zero. Foi o que o CAB aprovou, e foi o que eu assinei."
     $ corp_foco("co_qualidade", 1.20, t=2.4, desfoque=4.0)
     co_qualidade "Hoje à noite ninguém inventa nada. A gente lê, executa e registra."
-    co_qualidade "Guarda essa pergunta para a hora em que a gente precisar dela. Se não precisar, melhor ainda."
     show co_qualidade thinking at corp_pos(700, 0.66)
     co_qualidade "Agora me ajuda a grampear o resto. São cinco cópias. Aliás, seis, com a da [NOME_CO_SUPERVISORA], que vai acompanhar por telefone."
     "{i}Vocês grampeiam as seis cópias sem conversar.{/i}"
@@ -87,15 +96,16 @@ label im_corporativo_s8_observar_central:
     "{i}Você senta numa baia vazia e observa uma hora de atendimento: VPN de quem trabalha de casa, uma impressora, duas senhas.{/i}"
     "{i}Na baia da janela, um atendente pergunta baixinho para a colega: \"Esse Compasso começa hoje mesmo?\"{/i}"
     "{i}Ninguém aqui viu os modelos de descrição. O treinamento da noite ia ser por vídeo, na sexta passada, mas a VPN caiu duas vezes e não deu para remarcar.{/i}"
-    "{i}Um supervisor da noite, de colete e caneca térmica, para do seu lado. Ele não sabe seu nome, mas reconhece o crachá.{/i}"
+    "{i}Um supervisor da noite, de colete e caneca térmica, para do seu lado.{/i}"
     "Supervisor da noite" "Você é da equipe do Compasso, né?"
-    "Supervisor da noite" "E esse Compasso muda o quê pra gente?"
-    "{i}Você pensa em tudo que poderia dizer: camada, trilha, CAB. Escolhe duas frases.{/i}"
-    "{i}\"Para resolver um chamado, o Compasso pede uma descrição do que foi feito, e tem modelo pronto para os casos comuns. E quem abriu o chamado consegue ver isso sozinho, sem ligar para cá.\"{/i}"
-    "Supervisor da noite" "Então vai ter menos gente ligando pra perguntar do chamado."
-    "Supervisor da noite" "E eu gasto uns segundos a mais pra fechar. Justo."
-    "Supervisor da noite" "Só que ninguém aqui viu esses modelos. E às quatro da manhã quem cai na tela nova é a gente."
-    "{i}Ele não está bravo. Está cansado de ser o último a saber.{/i}"
+    menu (tipo="conversa"):
+        "Supervisor da noite" "E esse Compasso muda o quê pra gente?" id im_corporativo_s8_observar_central_f53c0f30
+        "Para resolver, ele pede uma descrição. Tem modelo pronto.":
+            "Supervisor da noite" "Gasto uns segundos pra fechar, mas aí o pessoal lê a solução sem ligar, né?"
+        "Quem abriu o chamado acompanha tudo sem ligar para cá.":
+            "Supervisor da noite" "Então vai tocar menos telefone. E a gente escreve a solução naqueles modelos, né?"
+    "Supervisor da noite" "Só que ninguém aqui viu os tais modelos de descrição. E às quatro da manhã quem cai na tela nova é a gente."
+    "{i}Ele está cansado de ser o último a saber.{/i}"
     "Supervisor da noite" "Segunda, quando vocês sentarem com a [NOME_CO_SUPERVISORA], fala da noite. A gente também atende."
     "{i}Você anota, sem nome: \"Turno da noite sem treinamento: sessão cancelada pela VPN. Pedem um treino curto, no horário deles.\"{/i}"
     "{i}Quando você levanta, ele já está mostrando a uma atendente onde fica o botão de modelo, na tela de homologação.{/i}"
@@ -110,14 +120,18 @@ label im_corporativo_s8_conversar_co_mentora:
     "{i}O café do térreo está quase fechando. [NOME_CO_MENTORA] pede dois sanduíches e empurra um para você antes de qualquer pergunta.{/i}"
     co_mentora "Come agora, que às duas da manhã ninguém pensa direito com fome."
     $ cam25_sai(1.6)
-    co_mentora "E se der, cochila uma hora no sofá da sala de reunião. Mas põe alarme no celular, não confia na boa vontade."
-    co_mentora "Vamos por partes, inclusive o jantar."
+    co_mentora "E se der, cochila uma hora no sofá da sala de reunião. Mas põe alarme no celular."
     show co_mentora thinking at corp_pos(1010, 0.58)
     co_mentora "Tem uma coisa que eu levei anos para entender."
     co_mentora "Numa janela, quem mais ajuda é quem lê o roteiro com calma, e não quem digita rápido."
-    co_mentora "Quem está digitando só enxerga o terminal. Alguém tem que ficar de olho no plano."
     $ corp_foco("co_mentora", 1.18, t=1.8)
-    co_mentora "Então, se alguém pular uma linha hoje, eu quero que você fale: espera, o passo é este."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_mentora "Então, se alguém pular uma linha hoje, eu quero que você fale: espera, o passo é este." id im_corporativo_s8_conversar_co_mentora_a6223a4d
+        "Mesmo se for o [NOME_CO_LEGADO]?":
+            co_mentora "Principalmente. Ele sabe tudo de cor, e é aí que se pula linha."
+        "Falo. Nem que eu precise gritar.":
+            co_mentora "Não precisa gritar. Levanta a folha, que todo mundo para."
     show co_mentora neutral at corp_pos(1010, 0.58)
     if energia_cansaco():
         co_mentora "Ainda mais hoje. Com a semana que você teve, ler com calma já é muita coisa."
@@ -130,7 +144,7 @@ label im_corporativo_s8_conversar_co_mentora:
 
 label im_corporativo_s8_descansar_cafe:
     "{i}O café do térreo está fechando. O atendente vira as banquetas, mas deixa a sua no chão.{/i}"
-    "{i}Pela porta giratória, o Centro troca o paletó pelo bar da esquina. Ninguém aqui sabe que hoje tem janela.{/i}"
+    "{i}Pela porta giratória, o Centro troca o paletó pelo bar da esquina.{/i}"
     if energia_cansaco():
         "{i}Você encosta a cabeça na parede e cochila de verdade. Quando abre os olhos, tem um pão de queijo embrulhado ao lado da xícara.{/i}"
     else:
@@ -154,12 +168,17 @@ label im_corporativo_s8_conversar_co_legado:
         co_legado "Eu trago o café, você traz o caderno."
     else:
         co_legado "Tenho uma pilha de causo que ninguém pediu ainda. Até março dá tempo, se você quiser ouvir."
-        co_legado "Isso aí tem história, e muita. No papel não tem quase nada."
     show co_legado thinking at corp_pos(560, 0.62)
     $ corp_foco(0.70, 1.14, t=3.2, desfoque=0)
     co_legado "Hoje a Tia Neide fica de plantão comigo. Ela não sabe que é a última vez."
     $ corp_foco("co_legado", 1.18, t=2.0)
-    co_legado "Na próxima eu já não tenho crachá. Vou acompanhar de casa, de pijama."
+    $ cam25_sai()
+    menu (tipo="conversa"):
+        co_legado "Na próxima eu já não tenho crachá. Vou acompanhar de casa, de pijama." id im_corporativo_s8_conversar_co_legado_929ed2a5
+        "Alguém te conta como foi.":
+            co_legado "Com hora e com nome, por favor. Resumo eu não aceito."
+        "Com o telefone do lado, aposto.":
+            co_legado "Desligado. Está bem, no silencioso."
     hide co_legado
     with dissolve
     $ cam25_sai()

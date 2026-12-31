@@ -27,7 +27,7 @@ class RoteiroTests(unittest.TestCase):
             'route_data': lambda: {'contacts_order': ['st_mentora', 'st_mobile'], 'produto': 'GranaGo'},
             'route_contacts_order': lambda: ['st_mentora', 'st_mobile', 'joice'],
             'route_records': lambda: [], 'favor_estado': lambda fid: self.store.favores_estado.get(fid, {}),
-            'add_friendship_point': Mock()}
+            'recado_respostas': lambda cid: [], 'add_friendship_point': Mock()}
         for file in (ROOT / 'game/data').glob('*.rpy'):
             for name, value in re.findall(r'^define (NOME_\w+) = _\("([^"]+)"\)', file.read_text(encoding='utf-8-sig'), re.M):
                 self.ns[name] = value

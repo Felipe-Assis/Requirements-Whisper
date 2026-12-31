@@ -146,6 +146,9 @@ testsuite interiores_integracao:
         $ rw_interior_evidencia = evidencia
         $ rw_interior_antes = rw_interior_estado()
         run Jump("rw_teste_interior_sublocal")
+        if eval evidencia == "farol_atendimento":
+            advance until screen "choice"
+            click "Para que servem os risquinhos?"
         advance until screen "interior_observar"
         assert eval not rw_interior_retornou and not interior_inspecoes
         click id "interior_seguir"

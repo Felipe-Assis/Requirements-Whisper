@@ -1,4 +1,5 @@
 label campus_aula:
+    call momento_mural_copa from _campus_aula_mural_copa
     if im_semana_atual in (3, 4) and time_period() == "noite":
         menu:
             "Ficar na mesa da sala de estudo":
@@ -15,6 +16,7 @@ label campus_aula:
     return
 
 label campus_grupo:
+    call momento_mural_copa from _campus_grupo_mural_copa
     menu:
         "Estudar na sala de sempre · 45 min":
             pass
