@@ -8,14 +8,17 @@ init python:
         "danilo": dict(alvo="copa_aterro:combinar", titulo=_("Danilo · Copa do Aterro"), lugar=_("Aterro do Flamengo"),
                        texto=_("Acertar a página de inscrição com o Tomás e o Renato."),
                        sem=_("Se você não for: os três acertam sem você, e o Danilo conta depois."),
-                       foi=_("Acertou a página da copa com Danilo, Tomás e Renato."),
+                       foi=_("Acertou a página da copa com Danilo, Tomás e Renato."), saiu=_("Passou no Aterro e saiu antes de a página ficar pronta."),
                        contou=_("A página ficou pronta com o botão “Enviar pedido”.")),
         "guto": dict(alvo="jantar:preparar", titulo=_("Guto · Cozinha da República"), lugar=_("República, térreo"),
                      texto=_("Cozinhar com a Lia. O Guto jura que é coisa pequena."),
                      sem=_("Se você não for: a Lia ajuda, e o Guto conta depois."),
-                     foi=_("Cozinhou com Guto, Lia e Rafa."),
+                     foi=_("Cozinhou com Guto, Lia e Rafa."), saiu=_("Passou na cozinha e saiu antes de o jantar ficar pronto."),
                      contou=_("O jantar saiu para sete. A Lia salvou o arroz.")),
     }
+
+    # O som do áudio que o Rafa encaminha. Hoje são risadas que o jogo já tem; a gravação da cena entra no lugar.
+    ST_SABADO_SOM = {"guto": "audio/local/sfx/group_laugh_soft.wav", "danilo": "audio/local/voice/copa_danilo/risada_aberta.wav"}
 
     def st_sabado_pode():
         if st_sabado or encontro_marcado:
@@ -23,7 +26,7 @@ init python:
         return all(_favor_etapa_regra(favor_alvo(d["alvo"]), 4) is None for d in ST_SABADO.values())
 
     def st_sabado_marcar(escolha):
-        store.st_sabado = dict(escolha=escolha, contou=())
+        store.st_sabado = dict(escolha=escolha, ficou=False, contou=())
 
     def st_sabado_faltou():
         """Quem ficou sem você: um, ou os dois para quem ficou em casa."""
@@ -40,13 +43,14 @@ init python:
         copa_ajuda("Danilo · redação")
         favor_entregar("copa_aterro", "copa_casos")
         favor_retornar("copa_aterro", "combinar")
+        rw_app_apresentar("combinar_copa", "startup", 4)
 
     def st_sabado_documentos():
         if not st_sabado:
             return []
         partes = []
         if st_sabado["escolha"] in ST_SABADO:
-            partes.append(__("Você foi") + "\n" + __(ST_SABADO[st_sabado["escolha"]]["foi"]))
+            partes.append(__("Você foi") + "\n" + __(ST_SABADO[st_sabado["escolha"]]["foi" if st_sabado["ficou"] else "saiu"]))
         else:
             partes.append(__("Você ficou em casa") + "\n" + __("E descansou."))
         nomes = {"guto": NOME_FAVOR_GUTO, "danilo": NOME_COPA_DANILO}
@@ -74,7 +78,6 @@ label st_sabado_semana4:
     "{i}Sábado, onze e meia. Rafa bate na porta aberta, de café na mão, com dois recados.{/i}"
     npc_roommate "O Guto e a Lia, que usam a nossa cozinha, vão fazer uma comida às três. Ele perguntou se você ajuda."
     npc_roommate "E deixaram um papel na portaria. É de um tal de Danilo, da copa do Aterro. Tão procurando quem ajude com uma página. Às três também."
-    "{i}Os dois são às três da tarde.{/i}"
     $ rw_audio_activity = True
     window hide
     call screen st_sabado_escolher
@@ -124,8 +127,9 @@ label st_sabado_visita(alvo):
     $ favor_cena_limpar()
     if _st_foi is True:
         $ favor_retornar(alvo["favor"], alvo["etapa"])
-    if _st_info["energia"] < 0:
-        $ energia_gastar(-_st_info["energia"], _st_info["titulo"])
+        $ st_sabado = dict(st_sabado, ficou=True)
+        if _st_info["energia"] < 0:
+            $ energia_gastar(-_st_info["energia"], _st_info["titulo"])
     $ set_available("all")
     return
 
@@ -170,12 +174,15 @@ label st_sabado_foto:
     with (fade if im_animacoes_ligadas() else None)
     if "guto" in st_sabado_faltou():
         $ conversa_entregar("npc_roommate", "st_sabado_guto", "npc_roommate", __("Saiu torta porque eu tava segurando a panela com a outra mão. Sobrou arroz, e tem um prato com o seu nome."), foto="images/startup/sabado_jantar.webp")
+        $ conversa_entregar("npc_roommate", "st_sabado_guto_audio", "npc_roommate", __("(áudio) A cozinha inteira rindo."), audio=ST_SABADO_SOM["guto"])
     if "danilo" in st_sabado_faltou():
         $ conversa_entregar("npc_roommate", "st_sabado_danilo", "npc_roommate", __("O Danilo passou aqui atrás do papel dele e me mandou essa. Cortou o amigo no meio, mas diz que a página ficou pronta."), foto="images/startup/sabado_copa.webp")
+        $ conversa_entregar("npc_roommate", "st_sabado_danilo_audio", "npc_roommate", __("(áudio) O Danilo rindo da própria foto."), audio=ST_SABADO_SOM["danilo"])
     call mensagem_recebida_entrada("npc_roommate") from _st_sabado_mensagem
     "{i}O celular vibra na cama. É o Rafa, com foto.{/i}"
     menu (tipo="vida"):
         "Abrir a foto.":
+            $ conversa_ler("npc_roommate")
             window hide
             call screen st_sabado_papo
             window auto
