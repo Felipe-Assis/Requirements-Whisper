@@ -116,7 +116,7 @@ label co_17_testes_seguranca:
     $ cam25_sai()
     hide co_dev
     show co_qualidade thinking at corp_pos(1560, 0.64)
-    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê os chamados. A rotina das 72 h grava descrição. O relatório mensal lê esse campo. Até quinta só cabe parte dos testes."), largura=CO_PAPEL)
+    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê os chamados. O relatório mensal lê a descrição, que a rotina das 72\u00a0h grava. Até quinta só cabe parte dos testes."), largura=CO_PAPEL)
     with corp_corte
     menu (tipo="trabalho", questao="co_ok_regressao", coluna=CO_OPCOES):
         "Além dos testes novos, o que roda antes da janela?"
@@ -387,7 +387,7 @@ label co_caso_perfis.outra_vez:
 
 label co_caso_regressao:
     $ leitura_enganos = []
-    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê os chamados. A rotina das 72 h grava descrição. O relatório mensal lê esse campo. Até quinta só cabe parte dos testes."), _("Sem descrição no relatório: 300, depois 0."), rotulo=_("Os mesmos 300 chamados, Compasso desligado"), largura=CO_PAPEL)
+    show screen leitura_papel(_("O que a mudança toca"), _("O Compasso lê os chamados. O relatório mensal lê a descrição, que a rotina das 72\u00a0h grava. Até quinta só cabe parte dos testes."), _("Sem descrição no relatório: 300, depois 0."), rotulo=_("Mesmos chamados, Compasso desligado"), largura=CO_PAPEL)
     hide co_qualidade
     show co_dev thinking at corp_pos(1560, 0.58)
     with corp_corte
