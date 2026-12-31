@@ -764,6 +764,22 @@ testsuite evo_notebook:
         $ _st_status = "consistente"
         assert eval "O demo day passou" in caderno_continuar()["texto"]
 
+    # Sem a pista do Jorge, a exceção vem do teste que falha na cena, antes da bancada.
+    testcase excecao_de_manaus_vem_do_teste:
+        $ chosen_job = "corporativo"
+        run Jump("co_16_codificacao")
+        advance until screen "choice"
+        click "Escrever primeiro testes de caracterização"
+        advance until "Segundo: a data de fechamento da rotina"
+        assert eval caderno_excecao("co_reg_legado") == {}
+        # A exceção cita as 73 horas, que só aparecem na fala seguinte à do teste que falha.
+        advance until "O teste falha."
+        assert eval caderno_excecao("co_reg_legado") == {}
+        advance until "No relatório das filiais do Norte"
+        pause 0.3
+        assert eval caderno_excecao("co_reg_legado").get("contato") == "co_dev"
+        assert eval not getattr(store, "co_av_mudanca", None)
+
     testcase excecao_so_aparece_depois_de_encontrada:
         $ registrar("st_reg_criterio")
         $ registrar("st_reg_mvp")

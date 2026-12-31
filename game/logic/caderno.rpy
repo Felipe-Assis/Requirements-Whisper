@@ -156,6 +156,9 @@ init python:
             "co_legado", None),
     }
 
+    # "No relatório das filiais do Norte... 73 horas", em co_16_codificacao.
+    CADERNO_FALA_FUSO = "co_16_codificacao_8967052a"
+
     def caderno_excecao(registro_id):
         """None: este registro não tem a pergunta. Dict vazio: ainda não sei."""
         if registro_id not in CADERNO_EXCECOES:
@@ -166,9 +169,10 @@ init python:
             if registro_id == "st_reg_lgpd" and store.aprendizagem.get("st_d17_exclusao") is False:
                 texto = _("Os registros de acesso ficam guardados por seis meses, mesmo depois que a pessoa apaga a conta. É a lei que manda.")
             return {"texto": texto, "contato": contato, "semana": semana}
-        # Quem não ouviu o causo do Jorge encontra a mesma diferença no teste da semana 6. O nome da
-        # mudança só é preenchido depois dessa conversa, repetindo ou não o fechamento na bancada.
-        if registro_id == "co_reg_legado" and getattr(store, "co_av_mudanca", None):
+        # Quem não ouviu o causo do Jorge encontra a mesma diferença no teste da semana 6. A fala que
+        # conta isso está no Histórico até a saída da bancada, que preenche o nome da mudança.
+        if registro_id == "co_reg_legado" and (getattr(store, "co_av_mudanca", None)
+                or any(getattr(h, "rw_fala", None) == CADERNO_FALA_FUSO for h in store._history_list)):
             return {"texto": texto, "contato": "co_dev", "semana": 6}
         return {}
 
