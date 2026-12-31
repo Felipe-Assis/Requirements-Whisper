@@ -1,3 +1,6 @@
+# O combinado para imprevistos: "daily", "documento" ou "ad_hoc". Volta na crise da semana 8 (scene_20).
+default flag_risco = ""
+
 label scene_16_reuniao_gerenciamento:
     $ set_available("developer_project", "developer_security")
 

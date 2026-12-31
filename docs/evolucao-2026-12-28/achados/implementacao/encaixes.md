@@ -79,7 +79,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **2C:** IDs fixos nas novas entregas, retorno de `conversa_entregar` conferido e reescrita do resto de `chat_roteiros.rpy`, que ainda soa escrito.
 - [ ] **2C e cenas, convites dos joguinhos:** `$ jogos_tem.add("frescobol")` (ou `"louca"`, `"pombo"`); `call joguinhos_abrir(pausa=True)` na pausa do trabalho; `call jogos_partida("frescobol", "joice")` dentro da conversa; `$ jogos_segredo = True` e `$ jogos_fixar_revanche()`. Pontos de entrada no [relatório da 2G](entregas/2g/relatorio.md).
 - [ ] **3A:** `rw_app_apresentar("copia_rafa", "startup", 6)` só na entrega da cópia em casa, em `st_16_codificacao.rpy`.
-- [ ] **3A, P14:** o texto do aviso dos telefones precisa de leitura de quem entende de proteção de dados.
+- [ ] **3A, P14:** o dono mandou comparar com a ANPD e seguir. Comparado em 31/12: faltavam dizer que a equipe soube na sexta, que a lista tinha nome e telefone, e o risco. Texto novo com a 3A; falta entrar. Fonte: https://www.in.gov.br/en/web/dou/-/resolucao-cd/anpd-n-15-de-24-de-abril-de-2024-556243024
 - [x] **3C:** `rw_app_apresentar("implantacao_compasso", "corporativo", 8)` depois da fala das 3h52, nos dois caminhos.
 - [ ] **3A, 3B, 3C e 3D:** as rotas fornecem os IDs dos avisos; 3D usa o primeiro para o efeito e acha a omissão.
 - [ ] **3D:** `$ jogos_epilogo = True` antes da tabela em `epilogo_vivo.rpy`.
@@ -111,7 +111,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 
 - [x] Votos da [página curta](../../para-aprovar-2.html): respondidos em 30/12, ver [votos](../../votos.md).
 - [ ] Letreiros prontos nos 17 lugares e os três estudos de letra (1I), só para ele ver. Entram na página da fonte.
-- [ ] P14, aviso dos telefones: leitura de quem entende de proteção de dados.
+- [x] P14, aviso dos telefones: trocado pela comparação com a ANPD, por decisão do dono em 31/12.
 - [ ] RF08A (3B, J05): são quatro pares de fronteira, 2/3, 4/5, 5/6 e 7/8, mais a recusa do 11. Autorizada a mudar `artefatos_vivos.rpy:20` e as falas da Emily (scene_12) e da Daiana (scene_19). Ao juntar, conferir que os três dizem o mesmo.
 - [ ] **Vozes, contagem de 31/12, 10h:** cenas principais 142, mais 22 em espera de texto; apresentações 119; secundários 210; Yasmin e Samuel 14, depois da escuta do dono. A tabela por pessoa está em `docs/vozes/quem-fala.md` (`evo/vozes-falas`). Ao juntar 3B (J05) e 3C (J05), rodar `tools/voz_cena.py` e gravar os dois lotes `-espera`.
 - [ ] **Divisão das falas:** ao juntar 3B (J05), 3A, 3C e J19 Saúde, contar de novo as falas da história principal. Meta: ninguém acima de 25%, Emily em 24% ou menos.
@@ -283,7 +283,7 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - **3D, resumo final:** checar `co_bastao_faltou()` antes de ler o primeiro ID (devolve `None` sem bilhete).
 - **J05, receita para 3B e 3C** (parecer do Astra, 31/12): acordo e dados na tela bastam para decidir; três respostas paralelas, e a certa não é a soma das outras nem a única que repete a regra; posição à mão; resposta própria a cada engano, sem ditar a certa; o caso muda a evidência e pode ser errado; no erro repetido, apontar o dado a olhar. O acerto do caso não chama `decisao(..., True)` na Saúde nem `co_acerto` no Corporativo: mudaria elogio, ponto e conquista.
 - **J03, áudio curto do sábado:** entra agora como balão de áudio com transcrição e som de ambiente já existente; a voz fica para a 4C, só com pedido do dono.
-- **P14:** antes de publicar, alguém que entenda de proteção de dados lê o aviso das 212 pessoas e o segundo aviso.
+- **P14:** resolvido pela comparação com a ANPD (31/12); conferir só se o texto novo entrou.
 - **J01, na junção da 2E e da 3A:** abrir o GranaGo pelo ícone depois do plantão, nas seis combinações.
 - **Testes de partidas antigas:** `planos_base` (`game/tests/compatibilidade_planos.rpy`) procura uma fala de Joice que mudou. É gerador de partida da versão anterior e o dono dispensou essa compatibilidade: decidir no fim da onda se sai, junto com `compatibilidade_*`. `preservacao_integracao::save_original_defaults_e_continuidade` é opcional e fica desligado de propósito.
 - **Catálogo, fim da onda 1:** `check_catalog_preservation` tem 20 erros e 16 avisos já na main (medido em 31/12 no `03e94a1c`). Separar o que é contrato atrasado do que é perda de verdade antes de regerar o catálogo.
@@ -305,3 +305,23 @@ Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
 - [ ] **Saúde (3B), parecer do Astra em 31/12:** oito achados em correção (`relatorios/rev-3b-a.md`). Encaixe da 3D: Emily no epílogo usa o primeiro bilhete, a omissão e o resumo.
 - [ ] **Nina, roupa de passeio:** arte pronta em `evo/mapa-arte` `87421587`, aprovada pela coordenação em 31/12. A história (J19) liga nas cenas. As poses `alternativo_*` ficam no projeto porque rosto e sombra do passeio leem os registros delas.
 - [ ] **Suíte de percursos:** o favor do robô entrou no grupo K de `revisao_percursos`. Todo favor novo precisa entrar em `GRUPOS`.
+
+## Yasmin, Samuel e falas da Saúde (31/12)
+
+- Yasmin e Samuel: vozes e falas reprovadas pelo dono. Nada deles é gravado nem traduzido de novo até a proposta de `evo/criancas` ser aprovada. Depois, atualizar `docs/personagens.md`, `23_robo.rpy`, `robo_tiras.rpy`, `ladeira.rpy`, a tradução e o lote `presenca-robo-espera`.
+- Divisão das falas: aprovada em 31/12 (`debate-falas-saude.md`). 3B aplica na Saúde, 3C traz `evo/3c-falas`. Ao juntar, conferir por `presenca.py` e que nenhuma cena perdeu fala nem informação.
+
+- [ ] **J17, revisitas das crianças** (pedido de 31/12, 11h30): progressão de aprendizado, desafio nos jogos do celular e "como se faz um jogo", com os dois. Astra escreve em `comunidade/criancas-revisitas.md`, Opus critica, o dono lê. Substitui `ladeira_pingo_no_pombo` como única conversa.
+- [ ] **4B, revisão do Opus (31/12):** dois consertos só do navegador antes de juntar: voz que não baixa derrubava o jogo uns 3 minutos depois, e "Onde eu parei" não tocava sozinha. Juntar no mesmo lote de `evo/vozes-falas`, porque o texto de Preferências já promete as falas. Depois, traduzir "Repetir fala", "Repetir" e a frase de Voz das cenas.
+- [ ] **4D, web:** `+ voice game/audio/voz/**` antes de `+ music game/audio/**` em `progressive_download.txt`. A regra atual aponta para `game/voice/`, que o jogo não usa.
+
+## Junção em andamento (31/12, 12h45)
+
+Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por cima de `c7547600`:
+
+- [ ] Lote 5: conversas dos joguinhos (`5c7f26bc`). Lote 6: mais aplicativos (`586beec7`). Lote 7: mais notebook (`6d8fcf2a`), Histórico e tocador (`091ce25a`) e falas (`89650915`). Lote 8: mais Startup com P14 (`376a0380`). Lote 9: mais Corporativo com a divisão das falas (`1213e114`).
+- [ ] `evo/gente-historia` traz `evo/junta` antes de entrar; é a única com conflito.
+- [ ] **Guia:** `tools/guia/quadros.json:2050` cita a pergunta antiga da senha; agora é "A senha só muda depois de confirmar a identidade. Que caminho a central usa?"
+- [ ] **2B:** clique perdido em `fim_da_semana`, uma vez, sem repetir; pista no relatório da 2B. Lista repetida de aplicativos com a 2E (`NOTEBOOK_APPS` e `CEL_APPS`).
+- [ ] **2E:** no quarto do epílogo, o Notebook abre a nota da entrega, não a Mesa. Conferir se é o que queremos.
+- [ ] **Cabelo da Nina** (`evo/nina-cabelo`): entra depois de `evo/gente-historia`.

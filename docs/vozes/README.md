@@ -50,7 +50,7 @@ py -3 -B confere.py --consistencia saida
     "id": "entrevista_michelle_01",
     "quem": "doutora_1",
     "trechos": [
-      ["neutral", "Eu conferi os dados duas vezes."],
+      ["determination", "Eu conferi os dados duas vezes."],
       ["determination", "Quem mexeu no registro?"]
     ],
     "telefone": false
@@ -60,8 +60,10 @@ py -3 -B confere.py --consistencia saida
 
 Cada trecho é `[emoção, texto da tela]`. Troque de trecho quando a emoção mudar.
 
-- **Frase comum:** `neutral` no pedido. O programa a manda ao modelo sem tag nenhuma. A voz copia o jeito da gravação de referência.
-- **Frase com `!` ou `?`:** uma das 21 emoções do catálogo. Com `neutral`, o programa para e diz qual fala corrigir.
+- **Frase com ponto final:** também leva a emoção da cena. `neutral` só para quem lê um texto em voz alta, com `"leitura": true` na fala. Sem isso, o programa para. Regras 4 e 8 a 13 em [diretrizes-higgs.md](diretrizes-higgs.md).
+- **Frase com `!` ou `?`:** uma das 21 emoções do catálogo. Repita o sinal (`!!`, `??`) onde a pessoa dá mais ênfase; o programa mantém.
+- **Grito:** o programa usa `shouting` no máximo uma vez por fala, em exclamação de até três palavras.
+- **Som abafado:** tomada com mais de 6 dB a menos de agudos que a gravação de referência é recusada.
 - **Riso, suspiro e pausa:** escreva `[riso]`, `[suspiro]` ou `[pausa]` no texto. Só onde a pessoa faria isso.
 - **Exclamação dita baixo:** comece o trecho com `[baixo]`. Sem ela, toda exclamação sai projetada, mesmo de madrugada ou num segredo.
 

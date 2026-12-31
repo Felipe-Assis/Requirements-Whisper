@@ -14,7 +14,7 @@ from confere import ELENCO, PASTA, grava_json, id_valido, le_json, sha256, texto
 
 
 # Aumente quando mudar a escolha, a medição ou a montagem: as falas antigas passam a ser refeitas.
-RECEITA = 3
+RECEITA = 4
 
 
 def valida_falas(falas, dados):
@@ -37,6 +37,9 @@ def valida_falas(falas, dados):
         if not isinstance(trechos, list) or not trechos:
             raise ValueError(f"{nome}: faltam trechos.")
         evitar = dados["vozes"][quem]["emocoes_evitar"]
+        # Trava contra a regressão de 31/12: a entrevista da Bia foi quase toda sem emoção e soou robotizada.
+        if any(isinstance(t, list) and t and t[0] == NEUTRA for t in trechos) and fala.get("leitura") is not True:
+            raise ValueError(f"{nome}: toda frase leva emoção. Só quem lê um texto em voz alta usa neutral, com \"leitura\": true.")
         for trecho in trechos:
             if not isinstance(trecho, list) or len(trecho) != 2 or not all(map(texto, trecho)):
                 raise ValueError(f"{nome}: use [emoção, texto] em cada trecho.")
@@ -104,6 +107,8 @@ def escolhe(tomadas, voz, padrao):
             motivos.append("tom fora da faixa ou indisponível")
         if medida.get("fim") is not None and medida["fim"] < padrao["fim_min_semitons"]:
             motivos.append("fim cai além do limite")
+        if medida.get("abafado", 0) > padrao["abafado_db"]:
+            motivos.append("som abafado")
         if not motivos:
             aprovadas.append(tomada)
     if not aprovadas:

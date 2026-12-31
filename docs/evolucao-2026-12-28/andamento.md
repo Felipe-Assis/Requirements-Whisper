@@ -88,7 +88,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | P11 | O combinado na hora do aperto | Pendente | 3B |
 | P12 | O túnel, de novo na sua mão | Pendente | 3A |
 | P13 | A brincadeira que virou objeto | Sendo feito | Corporativo na main (3C); Startup na 3A |
-| P14 | A sua frase no aviso | Pendente | 3A; leitura de proteção de dados |
+| P14 | A sua frase no aviso | Em revisão | 3A; texto comparado com a ANPD em 31/12, em prova |
 | P15 | A vaga que você quase escolheu | Pendente | 3E e 3D |
 
 ## O que se joga
@@ -109,7 +109,7 @@ Todas as propostas aprovadas desde a primeira página, com o estado conferido no
 | J14 | Passagem de bastão | Pendente | dados prontos; cenas na onda 3 |
 | J15 | Bancada sem "Ideias da aula" | No jogo | junção `95f8aa4c` |
 | J16 | Defender a mudança no comitê | Pronto | na main desde 31/12 (3C) |
-| J17 | O robô sou eu, na Rua da Ladeira | Sendo feito | 3H, jogo e história; 3H-arte, arte final. Aprovada pelo dono em 30/12 |
+| J17 | O robô sou eu, na Rua da Ladeira | No jogo | faltam as falas novas e as quatro voltas ao largo, aprovadas em 31/12 (frente `evo/criancas`) |
 | J18 | "Feche a saída" com o jogo no centro da tela | Sendo feito | pedido do dono em 31/12 |
 | J19 | A gente da cidade | Sendo feito | aprovada pelo dono em 31/12; frentes de arte e de história abertas; equipe da Saúde e Rafael depois da 3B e da 2C |
 
@@ -150,3 +150,9 @@ P04, ferramentas 3D: não instalar. As outras ideias descartadas estão em [deci
 - **Só o texto (T07):** mancha da mesa clara resolvida em `dd6a15c0`. Página `so-o-texto.html` aprovada pelo dono às 23h40. Revisada pelo Astra e na main em `66b6fa64`.
 - **Mar (3G):** `6ce07e4f`, com 60 quadros por segundo também na inscrição. Último retoque na espuma. Revisão do Opus em curso sobre `414c5afd`.
 - **Movimento (1A):** `30f23624`, pausa nas leituras e letreiro na primeira visita. Astra relê. O mapa passa a dizer "Casa da Joice".
+
+**31/12, 11h20.** O lote 3 está na main local (`fdd4f60b`): Saúde das semanas 1 a 8 e os sons novos. O dono aprovou a [divisão das falas da Saúde](quem-fala-na-saude.html) e a troca do Corporativo, e as duas estão sendo aplicadas. A Saúde passa de 724 para 741 falas de história: nenhuma cena encurta para bater porcentagem. Yasmin e Samuel seguem fora do jogo até o dono ouvir as vozes e ler as falas novas; a crítica do Opus já voltou e as trocas estão sendo aplicadas em `criancas.md`.
+
+**31/12, 11:37.** Lote 4 na main local (`9ee38387`): textos finais e a sombra da Iara. Com o Astra: luz do dia nas três rotas e as revisitas da Yasmin e do Samuel.
+
+**31/12, 11:49.** Aberto para o dono: [o que falta aprovar](para-aprovar-3.html). As falas da Yasmin e do Samuel foram gravadas em duas vozes de prova cada. As revisitas passaram pela [crítica do Opus](achados/implementacao/entregas/criancas-revisitas-critica.md), aceita inteira, e o Astra fechou o [roteiro completo](achados/implementacao/entregas/criancas-revisitas.md), com 151 linhas. Nada das crianças entra no jogo antes da resposta. A gravação dos adultos voltou.

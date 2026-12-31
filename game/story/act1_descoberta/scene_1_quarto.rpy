@@ -203,7 +203,7 @@ label abertura_manha:
     menu (coluna=(430, 700)):
         "A lista de compras está presa na geladeira, por cima de outro papel."
         "Levantar a lista":
-            $ rw_audio_sfx("paper_handle")
+            $ rw_audio_gesto("paper_slide", 1.)
     show screen geladeira_papeis(("lista", "escala"), 1310)
     with dissolve
     menu (coluna=(430, 700)):
