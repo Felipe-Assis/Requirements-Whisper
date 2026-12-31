@@ -14,9 +14,11 @@ sys.path.insert(0, str(VOZES))
 from fala import frases, limpa, sem_marcas, sinal  # noqa: E402
 from gera import valida_falas  # noqa: E402
 
-# Toda fala destes arquivos tem voz, menos a que cita quem joga e a que é só silêncio.
+# Toda fala destes arquivos tem voz, menos a que cita quem joga, a que é só silêncio e a escrita no celular.
 CENAS = {
     "entrevista-bia": "story/rota_startup/st_05_entrevista.rpy",
+    "entrevista-doutoras": "story/act2_levantamento/scene_6_entrevista_stakeholders.rpy",
+    "ligacao-incidente": "story/rota_corporativo/co_16b_incidente.rpy",
 }
 # Ditos por extenso na gravação.
 POR_EXTENSO = re.compile(r".*\d.*|[A-Z]{2,}s?|R\$|Dr[aª]?|ByeByeFumo")
@@ -84,7 +86,8 @@ class VozCenaTests(unittest.TestCase):
             espera = [i["id"] for i in self.lotes.get(f"{lote}-espera", []) if i["id"] not in self.falas]
             faltam = [f"{t.linha}: {t.texto}" for ident, (a, t) in self.falas.items()
                       if a == arquivo and t.locutor and ident not in self.cena
-                      and "[player_name]" not in t.texto and re.search(r"\w", t.texto)]
+                      and "[player_name]" not in t.texto and not t.texto.startswith("(mensagem)")
+                      and re.search(r"\w", t.texto)]
             with self.subTest(lote):
                 self.assertLessEqual(len(faltam), len(espera), faltam)
 
