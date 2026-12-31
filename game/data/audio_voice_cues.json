@@ -1732,5 +1732,19 @@
     "reaction": "risada_curta",
     "reason": "Ri de si mesma antes de seguir.",
     "source": "game/story/favores/22_um_convite.rpy:217"
+  },
+  {
+    "character": "co_legado",
+    "text": "Aí o administrador conta a história do jeito que quiser. E se a pergunta da auditoria for sobre ele?",
+    "reaction": "risada_contida",
+    "reason": "Ri da ideia de o administrador contar a própria história.",
+    "source": "game/story/rota_corporativo/co_13_arquitetura.rpy:122"
+  },
+  {
+    "character": "co_legado",
+    "text": "É justo a exceção que quebra quando alguém mexe do lado.",
+    "reaction": "suspiro",
+    "reason": "Já viu essa exceção quebrar.",
+    "source": "game/story/rota_corporativo/co_16_codificacao.rpy:315"
   }
 ]
