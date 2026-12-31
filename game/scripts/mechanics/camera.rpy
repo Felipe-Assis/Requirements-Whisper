@@ -15,31 +15,44 @@ init python:
             return
         imagem = foto_capturar()
         rostos = foto_rostos()
+        while True:
+            foto = foto_enquadrar(imagem, rostos)
+            if foto is None:
+                return
+            legenda = foto_tela("foto_legenda", foto)
+            if not isinstance(legenda, str):
+                continue
+            troca = None
+            if len(fotos_minhas.fotos) == FOTO_LIMITE:
+                troca = foto_tela("foto_album", trocar=True)
+                if troca is True:
+                    continue
+            fotos_minhas.guardar(dict(foto, legenda=legenda[:40]), troca)
+            return
+
+    def foto_enquadrar(imagem, rostos):
         aviso = False
         while True:
             acao = foto_tela("foto_visor", imagem, aviso)
             aviso = False
             if acao is True:
-                return
+                return None
             if acao == "album":
                 foto_tela("foto_album")
             elif acao == "codigo":
                 foto_tela("foto_leitor", foto_codigo)
             else:
                 foto = foto_revelar(imagem, *acao, rostos=rostos)
-                if not fotos_minhas.aceita_formato(foto):
-                    aviso = True
-                    continue
-                legenda = foto_tela("foto_legenda", foto)
-                if not isinstance(legenda, str):
-                    continue
-                troca = None
-                if len(fotos_minhas.fotos) == FOTO_LIMITE:
-                    troca = foto_tela("foto_album", trocar=True)
-                    if troca is True:
-                        continue
-                fotos_minhas.guardar(dict(foto, legenda=legenda[:40]), troca)
-                return
+                if fotos_minhas.aceita_formato(foto):
+                    return foto
+                aviso = True
+
+    def foto_da_cena():
+        """A câmera aberta pela própria história: devolve a foto sem guardar, ou None se a pessoa voltou."""
+        def tirar():
+            foto_limpar_temporarios()
+            return foto_enquadrar(foto_capturar(), foto_rostos())
+        return foto_sem_interface(renpy.invoke_in_new_context, tirar)
 
     def foto_tela(tela, *args, **kwargs):
         renpy.shown_window()
@@ -289,18 +302,30 @@ screen foto_legenda(foto):
     else:
         key ["K_RETURN", "K_KP_ENTER"] action Return(legenda)
 
-screen foto_na_mao(foto):
+# No alto à esquerda, longe da foto e de quem fala.
+define FOTO_COLUNA = (420, 680)
+
+screen foto_na_mao(foto, voltar=True):
     zorder 5
-    textbutton _("Voltar para as fotos"):
-        style "foto_button"
-        text_style "foto_button_text"
-        text_size (32 if texto_maior_ativo() else 27)
-        pos (74, 74) action Jump("foto_retorno_fim")
+    $ tam = 25 if texto_maior_ativo() else 21
+    $ largura = 236 if foto["vertical"] else 416
+    if voltar:
+        textbutton _("Voltar para as fotos"):
+            style "foto_button"
+            text_style "foto_button_text"
+            text_size (32 if texto_maior_ativo() else 27)
+            pos (74, 74) action Jump("foto_retorno_fim")
     frame:
         xcenter 1600 ypos 74
         at Transform(rotate=3, rotate_pad=False)
         padding (14,14) background Solid("#fffaf1")
-        add foto_imagem(foto, 297 if foto["vertical"] else 416, 528 if foto["vertical"] else 234)
+        vbox:
+            spacing 6
+            add foto_imagem(foto, largura, 420 if foto["vertical"] else 234)
+            # A pessoa lê aqui a legenda, o lugar e a hora que comenta.
+            if foto["legenda"]:
+                text chat_texto_literal(foto["legenda"]) substitute False color "#202a37" size tam bold True xmaximum largura
+            text (foto["lugar"] + " · " + foto["data"] + " · " + foto["hora"]) substitute False color "#49474a" size (tam-2) xmaximum largura
 
 screen foto_limite(motivo):
     modal True
@@ -481,8 +506,13 @@ screen foto_detalhes(indice):
                             xsize 370 text_size tam
                             selected foto["filtro"] == chave
                             action Function(fotos_minhas.alterar, indice, filtro=chave)
-                for tag in foto_destinos(foto):
-                    textbutton (__("Mostrar a %s") % __(AMIGOS_DATA[tag]["name"])) text_size tam action Function(foto_mostrar, indice, tag)
+                $ destinos = foto_destinos(foto)
+                if destinos:
+                    # No almoço cabem oito pessoas em cena.
+                    vpgrid:
+                        cols 2 spacing 12 allow_underfull True
+                        for tag in destinos:
+                            textbutton (__("Mostrar a %s") % foto_nome(tag)) xsize 370 text_size tam action Function(foto_mostrar, indice, tag)
                 textbutton _("Papel de parede") action Function(foto_usar_papel, indice) text_size tam selected (fotos_minhas.papel == indice and rw_papel_parede == "foto_camera")
                 hbox:
                     spacing 18

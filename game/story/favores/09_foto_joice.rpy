@@ -2,7 +2,8 @@
 # de pessoas e animais) em qualquer saída: recusa, adiamento, folha cancelada ou fim normal. Só some o que a
 # história trouxe; o fundo e as imagens que o chamador já tinha na tela ficam como estavam.
 label favor_historia_foto_joice(etapa="preparar"):
-    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes")
+    # A restrição da sessão volta ao que era em qualquer saída.
+    $ renpy.dynamic("fh_cena_ok", "fh_cena_antes", foto_restricao=foto_restricao)
     $ fh_cena_antes = favor_cena_guardar()
     call favor_historia_foto_joice_cena(etapa) from _favor_historia_foto_joice_cena
     $ fh_cena_ok = _return
@@ -11,6 +12,7 @@ label favor_historia_foto_joice(etapa="preparar"):
     return fh_cena_ok
 
 label favor_historia_foto_joice_cena(etapa="preparar"):
+    $ renpy.dynamic("fj_copia")
     $ set_available("all")
     $ g1_tira_gente()
     # O passeio e as CGs J2 usam o vestido de passeio em qualquer semana da etapa preparar;
@@ -46,6 +48,8 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             joice "Outra hora a gente passeia sem câmera. A foto pode esperar."
             hide joice
             return False
+        # Daqui até a entrega, só vale a câmera que a história abre: um retrato tirado por fora circularia sem o acordo.
+        $ foto_restricao = "retrato"
         if favor_historia_valor("foto_joice", "local") == "cafe":
             if plano_nome() in ("cafe_esquina_chuva", "cafe_esquina_chuva_noite"):
                 $ favor_escolher("foto_joice", "cg_cafe", "j2_cafe_noite" if time_period() == "noite" else "j2_cafe")
@@ -91,10 +95,12 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 with dissolve
                 $ foto_joice_lugar("neutral")
                 $ favor_escolher("foto_joice", "momento", "previa")
-        # O fundo entra e sai de foco enquanto alguém passa lá atrás.
-        $ cam25_foco(0.5, 0.32, z=1.06, t=2.0, desfoque=6.0)
-        "{i}Vocês fazem duas composições. Quando alguém entra ao fundo, você espera passar antes de fotografar.{/i}"
-        call screen favor_folha(_("Duas fotografias, ainda sem destino"), [(_("Riso"), _("Ombros soltos, rosto voltado para a conversa.")), (_("Tranquila"), _("O olhar sai do quadro. Uma mecha de cabelo fica sobre a testa."))], [("tranquila", _("Ouvir qual Joice quer guardar"), _("Ela escolhe a tranquila: um momento em que estava bem sem precisar mostrar.")), ("rever", _("Pedir uma última revisão em conjunto"), _("Joice revê as duas. A escolha continua sendo dela.")), ("descartar", _("Perguntar se prefere ficar só com o passeio"), _("Joice pode recusar as duas. Confirmar descarte apaga as cópias e deixa apenas a lembrança textual."))], origem=_("Prévia privada · nada enviado ou publicado"), imagem=favor_historia_asset("foto_joice_versoes", "artefatos"))
+        call foto_joice_camera from _foto_joice_camera
+        if _return is None:
+            # O fundo entra e sai de foco enquanto alguém passa lá atrás.
+            $ cam25_foco(0.5, 0.32, z=1.06, t=2.0, desfoque=6.0)
+            "{i}Vocês fazem duas composições. Quando alguém entra ao fundo, você espera passar antes de fotografar.{/i}"
+            call screen favor_folha(_("Duas fotografias, ainda sem destino"), [(_("Riso"), _("Ombros soltos, rosto voltado para a conversa.")), (_("Tranquila"), _("O olhar sai do quadro. Uma mecha de cabelo fica sobre a testa."))], [("tranquila", _("Ouvir qual Joice quer guardar"), _("Ela escolhe a tranquila: um momento em que estava bem sem precisar mostrar.")), ("rever", _("Pedir uma última revisão em conjunto"), _("Joice revê as duas. A escolha continua sendo dela.")), ("descartar", _("Perguntar se prefere ficar só com o passeio"), _("Joice pode recusar as duas. Confirmar descarte apaga as cópias e deixa apenas a lembrança textual."))], origem=_("Prévia privada · nada enviado ou publicado"), imagem=favor_historia_asset("foto_joice_versoes", "artefatos"))
         if _return is False:
             joice "Vamos deixar pra escolher depois. Por enquanto eu não aprovei nenhuma."
             hide joice
@@ -116,16 +122,26 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 else:
                     joice "Olhando de novo, eu quero a do riso. Eu ri sem ninguém pedir. Essa pode ficar."
                 $ favor_escolher("foto_joice", "versao", "riso")
-            else:
+            elif _return == "tranquila":
                 joice "Quero a tranquila. Parece que eu tava bem, sem ter que provar nada."
                 $ favor_escolher("foto_joice", "versao", "tranquila")
-            joice "Pode guardar uma cópia dessa só pra você. Só não põe em perfil nem manda em grupo, tá?"
-            menu (tipo="conversa"):
-                "Entregar e guardar a cópia privada autorizada":
-                    $ favor_escolher("foto_joice", "copia", True)
-                "Entregar sem guardar cópia":
-                    $ favor_escolher("foto_joice", "copia", False)
-                    joice "Combinado, fica comigo. O passeio é nosso do mesmo jeito."
+            $ fj_copia = None
+            while fj_copia is None:
+                menu (tipo="conversa"):
+                    joice "Pode guardar uma cópia dessa só pra você. Só não põe em perfil nem manda em grupo, tá?"
+                    "Vou guardar uma só pra mim":
+                        $ fj_copia = foto_joice_guardar()
+                        if fj_copia is None:
+                            joice "O álbum tá cheio? Não apaga nada por minha causa. Eu guardo a minha."
+                    "Entregar sem guardar cópia":
+                        $ fj_copia = False
+            # foto_joice_conferir lê esta escolha: nenhuma fala pode vir entre guardar a foto e registrar.
+            $ favor_escolher("foto_joice", "copia", fj_copia)
+            if fj_copia:
+                joice "Tá. Só entre a gente, hein?"
+            else:
+                joice "Combinado, fica comigo. O passeio é nosso do mesmo jeito."
+        $ foto_restricao = None
         if favor_historia_valor("foto_joice", "local") != "cafe" and mar_passeio("orla", im_semana_atual, "livre"):
             "{i}[NOME_JOICE] tira as sandálias e desce para a areia. Você vai atrás.{/i}"
             call mar_joice from _foto_mar_joice
@@ -137,6 +153,8 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
             joice "Por enquanto eu deixei a moldura vazia. Das fotos eu não gostei muito, não. Mas do passeio eu gostei, viu? Esse valeu!"
         else:
             $ cam25_foco(0.62, 0.36, z=1.12, t=2.2)
+            if foto_joice_tirada:
+                show screen foto_na_mao(foto_joice_tirada, voltar=False)
             joice "Botei perto do copo de lápis. Ele escondia metade da foto, aí eu mudei o copo de lugar!"
             if favor_historia_valor("foto_joice", "versao") == "riso" and favor_historia_valor("foto_joice", "momento") == "pao":
                 joice "Eu ainda me preocupo com aquele pão."
@@ -144,6 +162,10 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
                 joice "E eu ainda gosto desse riso, mesmo sem saber de onde ele veio."
             else:
                 joice "Gosto dela ali, quietinha. Nem precisou combinar com os desenhos."
+            hide screen foto_na_mao
+            # Último uso: daqui em diante só a cópia do álbum, se houver, continua no save.
+            $ foto_joice_tirada = None
+            $ fotos_minhas.saiu = None
         if favor_historia_valor("foto_joice", "copia"):
             joice "Quer uma moldurinha com essa foto? Mas é pra ficar só com você. Se preferir, eu te dou um bilhete."
             menu (tipo="conversa"):
@@ -185,6 +207,74 @@ label favor_historia_foto_joice_cena(etapa="preparar"):
         $ favor_retornar("foto_joice", "continuidade")
     hide joice
     return True
+
+
+# Você enquadra e tira. Devolve a versão que Joice aprovou, já gravada, ou None: aí valem as duas composições de sempre.
+label foto_joice_camera:
+    $ foto_joice_tirada = None
+    if not item_celular:
+        return None
+    menu (tipo="conversa"):
+        joice "E aí, vai no susto ou vai enquadrar com calma?"
+        "No susto. Tiro duas e a gente vê":
+            joice "No susto é bom. Não dá tempo de eu fazer pose."
+            return None
+        "Com calma. Deixa eu enquadrar":
+            # A câmera abre com o plano parado e inteiro: quem aproxima é você.
+            $ cam25_sai(0.8)
+            joice "Tá. Só não me avisa a hora, senão eu lembro das mãos."
+    if favor_historia_valor("foto_joice", "momento") == "pao":
+        if favor_historia_valor("foto_joice", "local") == "cafe":
+            $ foto_joice_lugar("positive")
+        else:
+            # renpy.show, como em foto_joice_lugar: o show do roteiro herdaria o zoom do banco.
+            $ renpy.show("joice passeio_positive", at_list=[g1_pe(930, 0.74)])
+        with dissolve
+        joice "E o homem ainda pediu desculpa pro pão! Baixinho, mas pediu."
+    else:
+        $ foto_joice_lugar("thinking")
+        with dissolve
+        "{i}Ela olha para longe e esquece do celular por um instante.{/i}"
+label foto_joice_camera_tirar:
+    $ foto_joice_tirada = foto_da_cena()
+    if not foto_joice_tirada:
+        joice "Desistiu? Então vai no susto mesmo, que é como eu saio melhor."
+        return None
+    # Carregar um save feito nas respostas volta para cá, e não para a câmera: a foto já foi tirada.
+    $ renpy.checkpoint()
+    show screen foto_na_mao(foto_joice_tirada, voltar=False)
+    if "joice" not in foto_joice_tirada["rosto"]:
+        menu (tipo="conversa", coluna=FOTO_COLUNA):
+            joice "Ué, cadê a minha cara? Ficou bonito, mas o retrato era meu."
+            "Vou tirar outra":
+                hide screen foto_na_mao
+                joice "Vai. Eu continuo aqui, inteira."
+                jump foto_joice_camera_tirar
+            "Melhor ir no susto":
+                hide screen foto_na_mao
+                $ foto_joice_tirada = None
+                joice "Vai no susto. É como eu saio melhor."
+                return None
+    if foto_joice_tirada["filtro"] == "pb":
+        joice "Pera, em preto e branco eu olho logo pra minha cara. Gostei." (interact=False)
+    elif favor_historia_valor("foto_joice", "momento") == "pao":
+        joice "Olha a minha cara! Eu ainda tava torcendo pelo pão." (interact=False)
+    else:
+        joice "Eu nem percebi que era agora. Olha como eu tava bem." (interact=False)
+    # Sem isto, o motor esconde a caixa antes do menu, e a fala some.
+    $ _window_auto = False
+    menu (tipo="conversa", coluna=FOTO_COLUNA):
+        "Essa fica?":
+            window auto
+            joice "Fica. Dessa vez eu até esqueci das mãos."
+        "Quero tentar mais uma":
+            window auto
+            hide screen foto_na_mao
+            joice "Mais uma. Só mais uma, hein? Depois eu começo a fazer pose."
+            jump foto_joice_camera_tirar
+    hide screen foto_na_mao
+    $ favor_escolher("foto_joice", "versao", "riso" if favor_historia_valor("foto_joice", "momento") == "pao" else "tranquila")
+    return "minha"
 
 
 # O núcleo exige convite para a área comum, presença de Joice e 15 min livres.

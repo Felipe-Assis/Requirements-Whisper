@@ -3,6 +3,8 @@ default fotos_minhas = AlbumFotos()
 default foto_restricao = None
 default foto_codigo = None
 default foto_detalhe = None
+# A foto do favor "Uma foto só minha", quando foi você quem enquadrou.
+default foto_joice_tirada = None
 
 init python:
     FOTO_LIMITE = 24
@@ -15,7 +17,29 @@ init python:
         ("tarde", _("Fim de tarde"), TintMatrix("#ffca92") * BrightnessMatrix(0.08)),
         ("noite", _("Noite fria"), TintMatrix("#95b1ed") * BrightnessMatrix(-0.08)),
     )
-    FOTO_PESSOAS = ("joice", "npc_roommate", "st_mobile", "developer_coding", "co_dev")
+    # Quem aparece na foto e tem fala em story/fotos_retorno.rpy.
+    FOTO_PESSOAS = (
+        "joice", "npc_roommate",
+        "developer_ai", "developer_requirements", "developer_coding", "developer_management",
+        "developer_quality", "developer_project", "developer_security", "developer_test",
+        "st_mentora", "st_techlead", "st_mobile", "st_qualidade", "st_ceo", "st_estudante",
+        "co_mentora", "co_legado", "co_dev", "co_qualidade",
+    )
+    # O que a pose mostra e em que ponto da imagem inteira: a fala só cita se esse ponto coube no quadro.
+    # As outras poses do colega de casa são de moletom ou não mostram a calça listrada.
+    FOTO_GESTOS = {
+        ("npc_roommate", "neutral"): ("pijama", .5, .62),
+        ("npc_roommate", "base_thinking"): ("pijama", .5, .62),
+        ("npc_roommate", "base_positive"): ("pijama", .5, .62),
+        ("npc_roommate", "celular"): ("pijama", .5, .62),
+        ("npc_roommate", "mesa"): ("pijama", .72, .56),
+        ("st_mobile", "neutral"): ("aceno", .34, .16),
+        ("joice", "passeio_positive"): ("riso", .49, .17),
+        ("joice", "campus_laugh"): ("riso", .49, .17),
+        ("joice", "mesa_laugh"): ("riso", .48, .17),
+    }
+    # Pontos da mureta nos dois fundos claros da orla, fora do banco.
+    FOTO_MURO = tuple((x, 640) for x in (130, 620, 800, 1000, 1200, 1350, 1480))
     # Centro do rosto medido na imagem inteira, inclusive a margem transparente.
     FOTO_POSES = {
         ("st_mobile", "sentado"): (.52, .12),
@@ -36,6 +60,7 @@ init python:
         "restrita": _("Câmera desligada. Área restrita."),
         "pedido": _("Alguém pediu para não aparecer."),
         "privada": _("Câmera desligada. É uma conversa particular."),
+        "retrato": _("Agora só vale a foto que vocês combinaram."),
     }
     FOTO_CODIGOS = {
         "pingo": ("pingo.example/coleira", _("Página não encontrada.")),
@@ -43,12 +68,28 @@ init python:
         "rede": ("portal.universiidade", _("O cartaz leva a uma cópia da página de matrícula. Não digite sua senha.")),
     }
 
+    class FotoResposta(NoRollback):
+        # Vai no "set" dos menus: escolher a resposta encerra a conversa sobre a foto.
+        # Antes disso, voltar ou carregar deixa mostrar de novo.
+        def __init__(self, indice, pessoa):
+            self.indice, self.pessoa = indice, pessoa
+
+        def __contains__(self, opcao):
+            return False
+
+        def add(self, opcao):
+            foto = fotos_minhas.fotos[self.indice]
+            fotos_minhas.alterar(self.indice, mostrada_a=foto["mostrada_a"] + (self.pessoa,))
+            renpy.show_screen("foto_na_mao", foto, voltar=False)
+
     class AlbumFotos(NoRollback):
         # Voltar à fala anterior não desfaz uma foto. Cada partida recebe outro álbum.
         def __init__(self):
             self.fotos = ()
             self.avisos = frozenset()
             self.papel = None
+            # A foto que saiu para caber a cópia de Joice: volta se a história voltar para antes da escolha.
+            self.saiu = None
 
         def aceita_formato(self, foto, trocar=None):
             if not foto["img"].startswith(b"\x89PNG"):
@@ -63,6 +104,8 @@ init python:
                 if len(self.fotos) >= FOTO_LIMITE:
                     return False
             else:
+                if foto.get("so_com"):
+                    self.saiu = (trocar, self.fotos[trocar], self.papel == trocar)
                 self.apagar(trocar)
             self.fotos += (foto,)
             return True
@@ -115,7 +158,7 @@ init python:
         telas = config.overlay_screens
         try:
             config.overlay_screens = []
-            chamada(*args)
+            return chamada(*args)
         finally:
             config.overlay_screens = telas
 
@@ -131,7 +174,7 @@ init python:
             ("cafe", _("Café")), ("refeitorio", _("Refeitório")), ("campus", _("Campus")),
             ("praca", _("Praça")), ("sala_aula", _("Sala de aula")), ("escritorio", _("Escritório")),
             ("casarao", _("Casarão")), ("torre", _("Torre")), ("instituto", _("Instituto")),
-            ("laboratorio", _("Laboratório")), ("republica", _("República")),
+            ("laboratorio", _("Laboratório")), ("republica", _("República")), ("ladeira", _("Rua da Ladeira")),
         ):
             if trecho in fundo:
                 return __(nome)
@@ -153,28 +196,55 @@ init python:
         w, h = round(w / zoom), round(h / zoom)
         return (round(x * (1280 - w)), round(y * (720 - h)), w, h)
 
+    def foto_presente(tag):
+        # O retrato de quem manda mensagem usa o mesmo nome de imagem, mas a pessoa não está ali.
+        return renpy.showing(tag) and retrato_remoto not in (renpy.get_at_list(tag, layer="master") or [])
+
+    def foto_ponto(x, y):
+        camera = renpy.game.context().scene_lists.camera_transform.get("master")
+        if camera and camera.state.perspective:
+            c = camera.state
+            z = config.perspective[1] / (config.perspective[1] + c.zpos)
+            x = 960 + (x - 960 - c.xoffset) * z
+            y = 540 + (y - 540 - c.yoffset) * z
+        return x, y
+
     def foto_rostos():
         if store.cg_ativa:
             return {}
         rostos = {}
-        camera = renpy.game.context().scene_lists.camera_transform.get("master")
         for tag in FOTO_PESSOAS:
-            bounds = renpy.get_image_bounds(tag)
+            bounds = foto_presente(tag) and renpy.get_image_bounds(tag)
             if not bounds:
                 continue
             x, y, w, h = bounds
             atributos = renpy.get_attributes(tag) or ("",)
             pose = atributos[0].split("_")[0]
-            fx, fy = FOTO_POSES.get((tag, pose), (.5, .12))
-            if camera and camera.state.perspective:
-                c = camera.state
-                z = config.perspective[1] / (config.perspective[1] + c.zpos)
-                x = 960 + (x - 960 - c.xoffset) * z
-                y = 540 + (y - 540 - c.yoffset) * z
-                w, h = w * z, h * z
+            fx, fy = FOTO_POSES.get((tag, pose)) or luz_rosto(sombra_pose(tag)[0])[:2]
+            (x, y), (x2, y2) = foto_ponto(x, y), foto_ponto(x+w, y+h)
+            w, h = x2 - x, y2 - y
             if x < 1920 and x+w > 0 and y < 1080 and y+h > 0:
                 rostos[tag] = ((x+w*fx)/1.5, (y+h*fy)/1.5, x/1.5, y/1.5, (x+w)/1.5, (y+h)/1.5)
         return rostos
+
+    def foto_detalhes_no_quadro(quadro, rostos):
+        """O que a imagem mostra e a fala pode citar: o gesto da pose ou a mureta atrás do vestido de Joice."""
+        x, y, w, h = quadro
+        def dentro(px, py):
+            px, py = foto_ponto(px, py)
+            return x <= px/1.5 < x+w and y <= py/1.5 < y+h
+        detalhes = []
+        for tag in rostos:
+            pose = (renpy.get_attributes(tag) or ("",))[0]
+            a, b, l, h2 = renpy.get_image_bounds(tag)
+            if (tag, pose) in FOTO_GESTOS:
+                nome, px, py = FOTO_GESTOS[tag, pose]
+                if dentro(a + l*px, b + h2*py):
+                    detalhes.append(nome)
+            if (tag == "joice" and pose.startswith(("passeio", "banco")) and foto_fundo() in ("favor_orla_manha", "favor_orla_tarde")
+                    and any(dentro(*p) and not a <= p[0] <= a+l for p in FOTO_MURO)):
+                detalhes.append("muro")
+        return tuple(detalhes)
 
     def foto_capturar():
         # Como a tecla H. Uma interação limpa antes da leitura do último quadro.
@@ -237,10 +307,10 @@ init python:
         # A caixa inclui a margem transparente. Na dúvida, evitar dizer que alguém sumiu.
         corpo = tuple(tag for tag, (_, _, esq, topo, dir, base) in rostos.items()
                       if esq < x+w and dir > x and topo < y+h and base > y)
-        detalhe = store.foto_detalhe
-        if detalhe == "bolo" and (foto_fundo() != "copa_casarao_mesa" or quadro != (0, 0, 1280, 720)
-                                  or renpy.game.context().scene_lists.camera_transform.get("master")):
-            detalhe = None
+        detalhe = foto_detalhes_no_quadro(quadro, rostos)
+        if store.foto_detalhe and (store.foto_detalhe != "bolo" or foto_fundo() == "copa_casarao_mesa" and quadro == (0, 0, 1280, 720)
+                                   and not renpy.game.context().scene_lists.camera_transform.get("master")):
+            detalhe += (store.foto_detalhe,)
         return dict(img=dados, semana=agenda_semana_visivel(), data=cel_dia_texto(),
                     hora="%02d:%02d" % (game_hour, game_minute),
                     lugar=foto_lugar(), tags=tuple(rostos), rosto=dentro, filtro=filtro, vertical=vertical,
@@ -267,25 +337,85 @@ init python:
             foto = fotos_minhas.fotos[i]
             return Transform(foto_dados(foto), matrixcolor=foto_matriz(foto["filtro"]))
 
+    def foto_nome(tag):
+        # Quem joga escolhe como chamar o colega de casa; AMIGOS_DATA guarda o nome do começo.
+        return __(store.NOME_NPC_ROOMMATE if tag == "npc_roommate" else AMIGOS_DATA[tag]["name"])
+
     def foto_descricao(foto):
-        pessoas = [__(AMIGOS_DATA[tag]["name"]) for tag in foto["rosto"]]
+        pessoas = [foto_nome(tag) for tag in foto["rosto"]]
         return " · ".join([foto["lugar"], foto["data"], foto["hora"]] + pessoas)
 
+    def foto_apresentada(pessoa):
+        # O colega de casa já mora com quem joga. Com os outros, só depois de saber o nome.
+        return pessoa == "npc_roommate" or chat_pessoa_conhecida(pessoa)
+
     def foto_destinos(foto):
-        return [tag for tag in foto["tags"] if tag not in foto["mostrada_a"]
-                and renpy.showing(tag) and not store.cg_ativa and not foto_bloqueio()]
+        # so_com: a foto que Joice deixou guardar com a condição de não circular.
+        if store.cg_ativa or foto_bloqueio():
+            return []
+        return [tag for tag in FOTO_PESSOAS if tag not in foto["mostrada_a"]
+                and foto.get("so_com", tag) == tag and foto_presente(tag) and foto_apresentada(tag)]
+
+    def foto_casa_se_conhece():
+        """Joice e o colega de casa só se encontram na cozinha: na planilha da sopa ou no cartaz com ele à mesa."""
+        return sopa_com_joice("retorno") or any(c in store.cg_vistas for c in ("j11_rafa", "j11_rafa_lia"))
+
+    def foto_conhecido(foto, pessoa):
+        """Nome de alguém que está na foto e que essa pessoa já conhece."""
+        casa, equipe = ("joice", "npc_roommate"), route_team() + ["st_ceo"]
+        grupo = casa if pessoa in casa and foto_casa_se_conhece() else equipe if pessoa in equipe else ()
+        return next((foto_nome(t) for t in foto["rosto"] if t != pessoa and t in grupo), None)
 
     def foto_mostrar(indice, tag):
-        foto = fotos_minhas.fotos[indice]
-        if tag in foto_destinos(foto):
-            fotos_minhas.alterar(indice, mostrada_a=foto["mostrada_a"] + (tag,))
+        if tag in foto_destinos(fotos_minhas.fotos[indice]):
             foto_sem_interface(renpy.call_in_new_context, "foto_retorno", indice, tag)
 
+    def foto_mesma(a, b):
+        """A mesma foto, do jeito que chega ao Papo. Outra legenda ou outro filtro já é outra."""
+        return all(a.get(c) == b.get(c) for c in ("img", "legenda", "filtro", "data", "hora"))
+
     def foto_enviar(indice, pessoa):
-        enviadas = fotos_minhas.fotos[indice].get("enviada_a", ())
-        fotos_minhas.alterar(indice, enviada_a=enviadas + (pessoa,))
+        """Manda a foto pelo Papo. False: ela não pode ir para essa pessoa, ou já foi."""
         foto = fotos_minhas.fotos[indice]
+        if foto.get("so_com", pessoa) != pessoa:
+            return False
+        if any(m["id"].startswith("foto_enviada:") and m["autor"] == "user" and foto_mesma(m["foto"], foto) for m in conversa_mensagens(pessoa)):
+            return False
+        if pessoa not in foto.get("enviada_a", ()):
+            fotos_minhas.alterar(indice, enviada_a=foto.get("enviada_a", ()) + (pessoa,))
         entrega = "foto_enviada:%d" % sum(m["id"].startswith("foto_enviada:") for m in conversa_mensagens(pessoa))
         conversa_entregar(pessoa, entrega, "user", foto["legenda"] or foto_descricao(foto), foto=foto)
         if pessoa in FOTO_CHEGOU:
             conversa_entregar(pessoa, entrega + ":chegou", pessoa, __(FOTO_CHEGOU[pessoa]), lida=True)
+        return True
+
+    def foto_joice_guardar():
+        """A foto que você tirou de Joice entra no álbum. None: álbum cheio, e você não quis tirar nenhuma."""
+        foto = store.foto_joice_tirada
+        if foto:
+            troca = None
+            if len(fotos_minhas.fotos) == FOTO_LIMITE:
+                troca = foto_sem_interface(renpy.invoke_in_new_context, foto_tela, "foto_album", True)
+                if troca is True:
+                    return None
+            if not fotos_minhas.guardar(dict(foto, so_com="joice"), troca):
+                return None
+        return True
+
+    def foto_joice_conferir():
+        """Voltar a fala não desfaz o álbum. Se a história voltou para antes de você guardar a cópia de Joice,
+        ela sai, e a foto que tinha dado lugar a ela volta."""
+        album = fotos_minhas
+        indice = next((i for i, f in enumerate(album.fotos) if f.get("so_com") == "joice"), None)
+        if indice is None or favor_historia_valor("foto_joice", "copia"):
+            return
+        album.apagar(indice)
+        if album.saiu:
+            (i, foto, papel), album.saiu = album.saiu, None
+            album.fotos = album.fotos[:i] + (foto,) + album.fotos[i:]
+            if papel:
+                album.papel = i
+            elif album.papel is not None and album.papel >= i:
+                album.papel += 1
+
+    config.start_interact_callbacks.append(foto_joice_conferir)
