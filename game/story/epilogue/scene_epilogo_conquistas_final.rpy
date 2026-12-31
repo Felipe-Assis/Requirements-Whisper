@@ -91,6 +91,7 @@ label scene_epilogo_conquistas_final:
     elif "numero" in momentos_vistos:
         "{i}Quando você chega em casa, [NOME_NPC_ROOMMATE] está na cozinha, ao telefone com a avó. Desde o susto com o número novo, ele liga de volta para todo mundo, até para ela.{/i}"
     call papel_no_epilogo from _papel_no_epilogo
+    call jogos_fim_rafa from _epilogo_jogos_fim_rafa
     $ show_clock = epi_relogio
 
     # O quarto à noite: objetos opcionais e "Apagar a luz" (scripts/mechanics/epilogo_vivo.rpy).
@@ -137,4 +138,33 @@ label creditos_finais:
     "As imagens deste jogo (personagens, cenários e ilustrações) foram geradas com ferramentas de inteligência artificial, a partir de descrições e referências escolhidas para o projeto."
     "Agradecimentos especiais aos colegas, professores e todos que colaboraram direta ou indiretamente."
     "Obrigado por jogar!"
+    return
+
+# O Rafa enfim faz os pontos que passou o estágio dizendo que fazia. Só para quem baixou o jogo da louça
+# ou soube do primo; a tabela do celular, no quarto, já mostra 730.
+label jogos_fim_rafa:
+    if not louca_sabe_leo and "louca" not in jogos_tem:
+        return
+    $ cozinha_no_epilogo_hora()
+    scene bg favor_republica_cozinha_noite
+    show npc_roommate base_positive at planos_pessoa(1180, 1180, 0.76)
+    with dissolve
+    "{i}A pia está vazia. [NOME_NPC_ROOMMATE] mostra o celular e guarda no bolso de novo.{/i}"
+    npc_roommate "Setecentos e trinta. Viu a hora? Foi agora, e fui eu."
+    if louca_sabe_leo:
+        npc_roommate "Eu passei o seu estágio inteiro falando que fazia isso. Hoje eu fiz."
+    else:
+        npc_roommate "O outro era do meu primo, tá? Esse é meu."
+    menu (tipo="conversa"):
+        "Já contou para o Léo?" if louca_sabe_leo:
+            npc_roommate "Contei. Ele falou parabéns e perguntou se foi no modo sem pressa."
+            npc_roommate "Foi. E daí?"
+        "Já contou para o seu primo?" if not louca_sabe_leo:
+            npc_roommate "Contei. Ele falou parabéns e perguntou se foi no modo sem pressa."
+            npc_roommate "Foi. E daí?"
+        "Faz de novo, que eu quero ver":
+            "{i}Ele faz. Cai tudo na sexta peça, por causa de um copo.{/i}"
+            npc_roommate "Tudo bem. A foto eu já tirei."
+    scene black
+    with dissolve
     return

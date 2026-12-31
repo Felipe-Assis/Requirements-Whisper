@@ -290,6 +290,12 @@ label rw_teste_final_bastao:
     "Fim do bilhete."
     return
 
+label rw_teste_final_rafa:
+    scene black
+    call jogos_fim_rafa from _rw_teste_final_rafa
+    "Fim da louça."
+    return
+
 label rw_teste_final_nota:
     "Antes da nota."
     $ retro_tocar("ranking")
@@ -785,6 +791,36 @@ testsuite evo_final:
                 assert not screen "bastao_papel"
                 assert eval renpy.showing("epi_escuro")
                 $ renpy.unlink_save("rw_final_j14")
+
+        # Quem nunca baixou o jogo da louça nem soube do Léo não ouve falar dele.
+        testcase rafa_faz_730:
+            parameter caso = ["nada", "baixou", "leo"]
+            parameter maior = [False, True]
+            $ persistent.texto_maior = maior
+            $ rw_final.com_filme("startup")
+            $ louca_sabe_leo = caso == "leo"
+            $ jogos_tem = {"louca"} if caso == "baixou" else set()
+            $ renpy.pop_call()
+            run Jump("rw_teste_final_rafa")
+            if eval caso != "nada":
+                advance until screen "choice" timeout 30
+                pause 0.4
+                if eval rw_final.CAPTURA:
+                    screenshot rw_insp.cap("rafa730_%s" % caso, maior)
+                run FileSave("rw_final_rafa", confirm=False)
+                pause 0.3
+                if eval caso == "leo":
+                    click "Já contou para o Léo?"
+                else:
+                    click "Já contou para o seu primo?"
+                advance until "Foi. E daí?" timeout 30
+                run FileLoad("rw_final_rafa", confirm=False)
+                pause until screen "choice"
+                click "Faz de novo, que eu quero ver"
+                advance until "A foto eu já tirei." timeout 30
+                $ renpy.unlink_save("rw_final_rafa")
+            advance until "Fim da louça." timeout 30
+            assert eval not renpy.showing("npc_roommate")
 
         testcase j14_sem_bilhete_nada_aparece:
             $ rw_final.com_filme("corporativo")
