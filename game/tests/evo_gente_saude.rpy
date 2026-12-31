@@ -26,6 +26,23 @@ testsuite evo_gente_saude:
         advance until eval "volta a ouvir" in (_last_say_what or "")
         assert eval renpy.showing("developer_requirements")
 
+    testcase riscos:
+        run Jump("_pl_s16_plano")
+        advance until screen "planejamento_quadro"
+        click id "planejamento_item_0"
+        pause until eval planejamento_sel == [0]
+        click id "planejamento_item_1"
+        pause until eval planejamento_sel == [0, 1]
+        click id "planejamento_conferir"
+        pause until eval renpy.get_screen("planejamento_quadro").scope.get("conferido")
+        click id "planejamento_concluir"
+        advance until "Criar um documento de riscos"
+        click "Criar um documento de riscos"
+        advance until eval "Cada um anota o risco" in (_last_say_what or "")
+        assert eval flag_risco == "documento" and _last_say_who == "developer_project"
+        assert eval renpy.showing("developer_project") and not disponivel_developer_project
+        screenshot rw_insp.cap("j19_riscos")
+
     testcase sms:
         run Jump("im_saude_s5_estudar_sala_reunioes")
         advance until eval "lembrete por SMS" in (_last_say_what or "")
