@@ -544,6 +544,8 @@ testsuite evo_camera:
     testcase app:
         $ persistent.texto_maior = True
         $ persistent.vida_movimento = False
+        # A abertura só chega à cena t1 depois; aqui ela entra direto na aba Cenas.
+        $ cg_vistas.append("t1")
         run Show("app_fotos")
         pause until screen "app_fotos"
         click "Abrir a câmera"
