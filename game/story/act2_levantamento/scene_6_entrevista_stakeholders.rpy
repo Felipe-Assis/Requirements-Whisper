@@ -43,7 +43,7 @@ label scene_6_entrevista_stakeholders:
     show screen leitura_papel(_("Falta descobrir"), _("Onde o sistema atrapalha.\nCom quem acontece.\nO que se perde."))
     with corte_com_gente
     menu (tipo="trabalho", questao="saude_d6_abertura", coluna=LEITURA_OPCOES):
-        developer_requirements "(baixinho) Três coisas pra descobrir, e uma pergunta pra começar. Qual?"
+        developer_requirements "(baixinho) Olha essas três coisas que a gente precisa descobrir. O que você perguntaria primeiro?"
         "O que mais atrapalha vocês no sistema?":
             $ decisao("saude_d6_abertura", False)
             call sa_volta_entrevista from _sa_volta_atrapalha
@@ -156,7 +156,7 @@ label scene_6_entrevista_stakeholders:
     with corte_com_gente
     menu (tipo="trabalho", questao="saude_d6_ambiguidade", coluna=LEITURA_OPCOES):
         "O que você pergunta agora?"
-        "O que é que mais demora no cadastro hoje?" (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
+        "E o que mais demora no cadastro hoje?" (ajuda=True, orientacao=_("Perguntar pela tarefa que o cadastro precisa permitir transforma a palavra vaga prático em resultados observáveis, sem impor uma solução de interface.")):
             $ decisao("saude_d6_ambiguidade", True)
         "Com menos campos na tela já resolveria?":
             $ decisao("saude_d6_ambiguidade", False)
@@ -268,7 +268,7 @@ label sa_caso_abertura.pergunta:
         "A hora da consulta em que ele trava.":
             if leitura_errar("hora"):
                 jump sa_caso_abertura.outra_vez
-            developer_requirements "(baixinho) Hora nenhuma apareceu aí. A gente só sabe que trava."
+            developer_requirements "(baixinho) Tem aí em que hora aconteceu? Eu só ouvi que vive travando."
             jump sa_caso_abertura.pergunta
         "O pedaço da ficha que se perde.":
             if leitura_errar("ficha"):
@@ -277,7 +277,7 @@ label sa_caso_abertura.pergunta:
             jump sa_caso_abertura.pergunta
         "Quanto o travamento incomoda." (ajuda=True, orientacao=_("A resposta só diz que o sistema trava e incomoda. A hora, a pessoa e o campo perdido ninguém contou ainda, e é isso que a próxima pergunta precisa trazer.")):
             $ leitura_certo()
-    developer_requirements "(baixinho) Pois é, só isso. Puxa pelo último dia ruim, que aí vêm a hora, a pessoa e o que se perdeu."
+    developer_requirements "(baixinho) Pois é. Pergunta como foi da última vez que travou. Vamos ver se ela conta em que momento foi, com quem e o que se perdeu."
     "{i}Você pergunta pelo último atendimento que o sistema atrapalhou.{/i}"
     return
 
@@ -316,7 +316,7 @@ label sa_caso_pratico.pergunta:
 
 label sa_caso_pratico.outra_vez:
     if leitura_dica():
-        developer_requirements "(baixinho) Nenhuma dessas duas mudanças saiu da boca dela. De onde tinha que sair?"
+        developer_requirements "(baixinho) Foi a gente que pensou nessas duas mudanças, lembra? Quem é que pode contar o que atrasa o cadastro?"
     else:
         call leitura_lembrar from _sa_caso_pratico_lembrar
     jump sa_caso_pratico.pergunta

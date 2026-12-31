@@ -176,6 +176,8 @@ label scene_17b_hoje:
     doutora_2 "(chamada) Eu tenho a lista do que mandei, com a hora, passo pra ela agora. E vou pedir a ferramenta pra direção, por escrito, porque eu quero usar, viu?"
     show developer_ai mesa positive at sa_lugar(left_zoom)
     developer_ai "E tem que querer mesmo! Uma noite inteira de resumo é muita coisa. Eu te ajudo a escrever o pedido."
+    developer_coding "E o grupo das cinco, enquanto isso?"
+    doutora_2 "(chamada) Enquanto isso eu faço à mão, né? Não colo mais nada em chat nenhum até alguém me dizer onde pode."
     return
 
 
@@ -199,7 +201,7 @@ label scene_17b_requisito:
             $ decisao("sa_ia_ok_requisito", False)
             show developer_coding thinking at sa_lugar(right_zoom, 1590)
             developer_coding "95%% de quê? Se eu conto por frase, trocar uma vírgula pesa igual a trocar um remédio. E os outros cinco, quem confere?"
-        "Cada frase mostra o trecho de onde saiu." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Com o trecho ao lado, uma frase sem origem aparece marcada, e isso pode ser testado.")):
+        "Cada frase mostra de onde ela saiu." (ajuda=True, orientacao=_("Um bom pedido diz o que dá para observar. Com o trecho ao lado, uma frase sem origem aparece marcada, e isso pode ser testado.")):
             $ sa_ia_ok_requisito = True
             $ decisao("sa_ia_ok_requisito", True)
 
@@ -210,6 +212,7 @@ label scene_17b_requisito:
     show developer_ai mesa serious at sa_lugar(left_zoom)
     show developer_coding neutral at sa_lugar(right_zoom)
     with corte_com_gente
+    developer_ai "Foi assim que a gente achou o erro do adesivo, lembra? Com a anotação aberta do lado do resumo."
     doutora_2 "(chamada) E só entra no prontuário depois que eu assinar. Até lá é rascunho."
 
     show developer_coding neutral at sa_lugar(right_zoom)
@@ -240,7 +243,7 @@ label sa_caso_catorze.pergunta:
                 jump sa_caso_catorze.outra_vez
             developer_ai "Quem garante? Daqui ninguém consegue ver o que ficou guardado lá."
             jump sa_caso_catorze.pergunta
-        "Continuam lá onde foram parar." (ajuda=True, orientacao=_("Trocar de ferramenta vale para as próximas anotações. As catorze já enviadas continuam onde foram guardadas, e por isso a encarregada de dados precisa saber.")):
+        "Ficam no chat que ela usou." (ajuda=True, orientacao=_("Trocar de ferramenta vale para as próximas anotações. As catorze já enviadas continuam onde foram guardadas, e por isso a encarregada de dados precisa saber.")):
             $ leitura_certo()
         "Voltam para dentro do prontuário.":
             if leitura_errar("voltam"):

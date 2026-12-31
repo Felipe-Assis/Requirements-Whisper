@@ -107,16 +107,16 @@ label scene_12_especificacao_requisitos:
     show screen leitura_papel(_("RF06 · 2 de 4"), _("O sistema deve permitir o cadastro da História de Uso de Outras Substâncias Psicoativas do paciente, conforme o formulário de história clínica."))
     with dissolve
     menu (tipo="trabalho", questao="saude_d12_substancias", coluna=LEITURA_OPCOES):
-        developer_ai "Peraí. E se o paciente usa uma substância que não tá no formulário? O que esse texto diz pra essa hora?"
-        "Que ele entra numa linha chamada \"outra\".":
+        developer_ai "Peraí. E se o paciente usa uma substância que não tá no formulário? O que o texto manda fazer nesse caso?"
+        "Pôr essa numa linha chamada \"outra\".":
             $ decisao("saude_d12_substancias", False)
             show developer_requirements mesa thinking
-            developer_ai "Gostei, bora usar! Só que por enquanto a ideia tá na sua cabeça, e não no papel."
-        "Que ele fica fora, por causa do formulário.":
+            developer_ai "Gostei, bora usar! Agora me mostra onde tá escrito que vai ter essa linha, porque eu ainda não achei."
+        "Deixar essa substância de fora.":
             $ decisao("saude_d12_substancias", False)
             show developer_requirements mesa thinking
             developer_ai "Isso não tá escrito, não. E a história dele ia ficar pela metade."
-        "Ele para no formulário e deixa em aberto." (ajuda=True, orientacao=_("O texto manda seguir o formulário e não diz mais nada. Quando a substância não está nele, quem programa fica sem resposta.")):
+        "Ele só manda seguir o formulário." (ajuda=True, orientacao=_("O texto manda seguir o formulário e não diz mais nada. Quando a substância não está nele, quem programa fica sem resposta.")):
             if decisao("saude_d12_substancias", True):
                 $ add_friendship_point("developer_requirements", 1)
             show developer_requirements mesa positive
@@ -172,7 +172,7 @@ label scene_12_especificacao_requisitos:
 
     developer_requirements "No critério de aceitação entram os valores de fronteira: 2 e 3, 4 e 5, 5 e 6, 7 e 8. E um valor inválido, como 11, que o sistema tem que recusar." id scene_12_especificacao_requisitos_ca179d9f
     call screen av_documento_tela(av_ficha_fagerstrom())
-    developer_test "A revisão fica na ficha, e na hora de testar a gente confere esses casos. Por enquanto o critério tá só escrito, o teste ainda ninguém rodou." id scene_12_especificacao_requisitos_396b071e
+    developer_test "Vou deixar a revisão anotada na ficha. Quando a gente for testar, eu confiro esses casos. Por enquanto só escrevemos o critério. Ninguém rodou o teste ainda." id scene_12_especificacao_requisitos_396b071e
     hide developer_test
     show developer_requirements mesa neutral at sa_leitura_perto
     with corte_com_gente
@@ -194,9 +194,9 @@ label scene_12_especificacao_requisitos:
     with corte_com_gente
     developer_quality "Vocês já chegaram na parte do tempo de resposta? Posso inspecionar também?"
     show developer_requirements mesa enthusiastic
-    developer_requirements "Bem na hora! Puxa uma cadeira. Com mais gente olhando, passa menos erro." id scene_12_especificacao_requisitos_8f0d9c7d
+    developer_requirements "Bem na hora! Puxa uma cadeira. Vê se tem alguma coisa aí que passou batido pra gente." id scene_12_especificacao_requisitos_8f0d9c7d
     show developer_quality mesa serious
-    developer_quality "Requisito estranho ou fora do padrão a gente corta agora, antes que complique a vida do time!" id scene_12_especificacao_requisitos_91f141e1
+    developer_quality "Deixa eu dar uma olhada! Se tiver algum requisito estranho ou fora do padrão, ainda dá tempo de tirar antes de dar trabalho pra equipe." id scene_12_especificacao_requisitos_91f141e1
 
     show screen leitura_papel(_("DR01 · 4 de 4"), _("Cadastro e prontuário em menos de 2 segundos, em 95% dos pedidos, com até 100 pessoas usando."))
     with dissolve
@@ -362,7 +362,7 @@ label sa_caso_cerveja.pergunta:
                 jump sa_caso_cerveja.outra_vez
             developer_ai "Eu ia escrever de um jeito, você de outro, e a conta nunca ia fechar."
             jump sa_caso_cerveja.pergunta
-    developer_ai "Álcool, e do lado: cerveja, vinho, cachaça. Aí quem preenche acha o lugar na hora."
+    developer_ai "E se do lado de álcool a gente escrever cerveja, vinho, cachaça? Aí quem preenche já sabe onde marcar."
     return
 
 label sa_caso_cerveja.outra_vez:
@@ -374,7 +374,7 @@ label sa_caso_cerveja.outra_vez:
 
 label sa_caso_faixas:
     $ leitura_enganos = []
-    show screen leitura_papel("RF08A", _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"), _("2, 3, 7 e 8"), rotulo=_("Testes que a gente tem"))
+    show screen leitura_papel("RF08A", _("0 a 2: muito baixa\n3 e 4: baixa\n5: média\n6 e 7: elevada\n8 a 10: muito elevada"), _("Testes que a gente tem: 2, 3, 7 e 8"), rotulo=None)
     with dissolve
 
 label sa_caso_faixas.pergunta:
@@ -392,7 +392,7 @@ label sa_caso_faixas.pergunta:
                 jump sa_caso_faixas.outra_vez
             developer_test "O 8 a gente testa. Ia dar vermelho."
             jump sa_caso_faixas.pergunta
-    developer_test "O 5 mora sozinho numa faixa, com borda dos dois lados. E a gente não testou nenhuma."
+    developer_test "E o 5? É o único número nessa faixa. Ele marca o começo e o fim dela, e a gente nem testou esse valor."
     return
 
 label sa_caso_faixas.outra_vez:

@@ -38,7 +38,7 @@ testsuite mainquest_documentos:
         advance until screen "choice"
         click "No paciente que para no meio da escala."
         advance until screen "choice"
-        click "Ele para no formulário e deixa em aberto."
+        click "Ele só manda seguir o formulário."
         advance until screen "av_documento_tela"
         click id "av_documento_voltar"
         pause until screen "say"
