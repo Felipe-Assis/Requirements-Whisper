@@ -588,9 +588,9 @@ Confere datas, tabela e desempates do torneio com Tomás. 24 a 36 anos, proposta
 
 Risca o largo com Yasmin e marca com tampinhas o lugar do robô. 10 anos.
 
-- **Como soa:** Brazilian Portuguese, boy, age 10 to 11, unchanged voice, lower and rounder than Yasmin, soft husky grain, unhurried teasing rhythm that bursts when he cheers.
-- **Jeito de falar:** Provoca sem pressa, conta vantagem e solta a frase final como quem não quer nada.
-- **Evitar:** Voz de desenho animado, voz já mudada de adolescente, malandragem caricata ou adulto imitando criança.
+- **Como soa:** A definir. Tem de soar criança sem dúvida, com voz aguda, e os dois se diferenciam pelo jeito.
+- **Jeito de falar:** A definir na evo/criancas, com as falas reescritas.
+- **Evitar:** Voz grave ou rouca, desenho animado, fala de bebê ou adulto imitando criança.
 - **De onde é:** Carioca, com o "tu" sem conjugar do roteiro.
 - **Gravação:** falta. Criar com os passos do README antes de gravar.
 
@@ -662,8 +662,8 @@ Avó de quem joga, ouvida nas ligações aprovadas da rodada 8. 65 a 80 anos, pr
 
 Escreve as tiras de "O robô sou eu" na sala de Aline e no largo da ladeira. 10 anos.
 
-- **Como soa:** Brazilian Portuguese, girl, age 10, light clear forward child tone, crisp consonants, quick short orders, dry deadpan humor, sharp rises when correcting.
-- **Jeito de falar:** Dá a ordem em frase curta, corrige na hora e quase nunca explica.
-- **Evitar:** Voz de desenho animado, manha, fala de bebê, gritinho ou adulto imitando criança.
+- **Como soa:** A definir. Tem de soar criança sem dúvida, com voz aguda, e os dois se diferenciam pelo jeito.
+- **Jeito de falar:** A definir na evo/criancas, com as falas reescritas.
+- **Evitar:** Voz grave ou rouca, desenho animado, fala de bebê ou adulto imitando criança.
 - **De onde é:** Carioca, com o "tu" sem conjugar do roteiro.
 - **Gravação:** falta. Criar com os passos do README antes de gravar.

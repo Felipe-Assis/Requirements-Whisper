@@ -4431,7 +4431,7 @@
     "fonte": "game/story/favores/23_robo.rpy:58"
    },
    "genero_da_voz": "feminina",
-   "jeito_de_falar": "Dá a ordem em frase curta, corrige na hora e quase nunca explica.",
+   "jeito_de_falar": "A definir na evo/criancas, com as falas reescritas.",
    "exemplos": [
     {
      "fonte": "game/story/favores/23_robo.rpy:134",
@@ -4444,16 +4444,8 @@
      "tipo": "roteiro"
     }
    ],
-   "voz": "Brazilian Portuguese, girl, age 10, light clear forward child tone, crisp consonants, quick short orders, dry deadpan humor, sharp rises when correcting.",
-   "evitar": "Voz de desenho animado, manha, fala de bebê, gritinho ou adulto imitando criança.",
-   "desenho": {
-    "descricoes": [
-     "A real 10-year-old Brazilian girl from Rio de Janeiro. Clear, bright, light child voice, firm and self-assured. Speaks quickly in short plain sentences, like giving instructions to a friend. Natural everyday conversation, not acting. Brazilian Portuguese.",
-     "Brazilian girl, 10 years old, clean high child voice with crisp articulation, matter-of-fact, a little bossy and dryly funny, relaxed natural talk, Brazilian Portuguese"
-    ],
-    "texto_matriz": "É pra fazer um jogo. Só que sem computador. Eu escrevo, a pessoa faz. Tu sabe ser robô? Fica no xis. Eu ponho a tira na tua frente. Não é pra rodar! É pro lado do varal, lá fora.",
-    "ouvir": "Clara, lisa e rápida, mais aguda que a do Samuel. A graça vem da secura: ela fala sério."
-   },
+   "voz": "A definir. Tem de soar criança sem dúvida, com voz aguda, e os dois se diferenciam pelo jeito.",
+   "evitar": "Voz grave ou rouca, desenho animado, fala de bebê ou adulto imitando criança.",
    "conversa_com": [
     {
      "id": "favor_aline",
@@ -4470,7 +4462,8 @@
    ],
    "referencia": {
     "existe": false
-   }
+   },
+   "situacao": "Vozes e falas reprovadas pelo dono em 31/12/2026. Não desenhar nem gravar até a proposta da evo/criancas ser aprovada."
   },
   "samuel": {
    "nome": "Samuel",
@@ -4494,7 +4487,7 @@
     "fonte": "game/story/favores/23_robo.rpy:126"
    },
    "genero_da_voz": "masculina",
-   "jeito_de_falar": "Provoca sem pressa, conta vantagem e solta a frase final como quem não quer nada.",
+   "jeito_de_falar": "A definir na evo/criancas, com as falas reescritas.",
    "exemplos": [
     {
      "fonte": "game/story/favores/23_robo.rpy:126",
@@ -4507,16 +4500,8 @@
      "tipo": "roteiro"
     }
    ],
-   "voz": "Brazilian Portuguese, boy, age 10 to 11, unchanged voice, lower and rounder than Yasmin, soft husky grain, unhurried teasing rhythm that bursts when he cheers.",
-   "evitar": "Voz de desenho animado, voz já mudada de adolescente, malandragem caricata ou adulto imitando criança.",
-   "desenho": {
-    "descricoes": [
-     "A real 10-year-old Brazilian boy from Rio de Janeiro. Unchanged child voice, slightly low and husky for his age, warm and rounded. Unhurried, playful and teasing, like joking with a friend on the street. Natural everyday conversation, not acting. Brazilian Portuguese.",
-     "Brazilian boy, almost 11 years old, soft raspy child voice, mellow lower pitch, lazy easygoing rhythm, smiling, relaxed natural talk, Brazilian Portuguese"
-    ],
-    "texto_matriz": "Tô riscando desde que tu nasceu. Esse que é o robô? Anda uns dois aí, pra eu ver. Chegou! Tampinha número um! Amanhã eu ponho uma moto no meio.",
-    "ouvir": "Mais grave, redonda e rouca que a da Yasmin, e mais devagar. Só acelera quando comemora."
-   },
+   "voz": "A definir. Tem de soar criança sem dúvida, com voz aguda, e os dois se diferenciam pelo jeito.",
+   "evitar": "Voz grave ou rouca, desenho animado, fala de bebê ou adulto imitando criança.",
    "conversa_com": [
     {
      "id": "yasmin",
@@ -4533,7 +4518,8 @@
    ],
    "referencia": {
     "existe": false
-   }
+   },
+   "situacao": "Vozes e falas reprovadas pelo dono em 31/12/2026. Não desenhar nem gravar até a proposta da evo/criancas ser aprovada."
   }
  },
  "amostra_de_favor": [

@@ -96,11 +96,5 @@
  {"id": "copa_encontro_retorno_377e1c77", "quem": "copa_tomas", "trechos": [["relief", "E eu não passei o jogo gritando o endereço do campo!"], ["enthusiasm", "Deu até pra bater uma bola!"]], "telefone": false},
  {"id": "copa_encontro_retorno_6999d521", "quem": "copa_danilo", "trechos": [["neutral", "E ninguém virou jogador fantasma porque esqueceu um dado. Só a inscrição que ficou pendente."]], "telefone": false},
  {"id": "copa_encontro_retorno_176839e5", "quem": "copa_danilo", "trechos": [["neutral", "A consulta fica aberta. Perguntaram por que o horário mudou, a resposta tá lá. E fica na paz, que ninguém vai te arrumar outro serviço."]], "telefone": false},
- {"id": "copa_encontro_retorno_569ea772", "quem": "copa_danilo", "trechos": [["neutral", "Então pega a visão: antes de prometer, vê quem vai contar com isso."]], "telefone": false},
- {"id": "favor_robo_sala_e0a4b17f", "quem": "favor_aline", "trechos": [["affection", "Me alcança a fita?"], ["neutral", "Dessa vez é pro chão."]], "telefone": false},
- {"id": "favor_robo_sala_0c9cf1b3", "quem": "favor_aline", "trechos": [["enthusiasm", "Oi!"], ["affection", "Me alcança a fita?"], ["neutral", "É pro chão, tá acabando."]], "telefone": false},
- {"id": "favor_robo_sala_5a6bdbf5", "quem": "favor_aline", "trechos": [["neutral", "É meia hora."], ["affection", "Topa?"]], "telefone": false},
- {"id": "favor_robo_sala_jogo_c840fa6e", "quem": "favor_aline", "trechos": [["neutral", "Hoje eu levo o giz lá pra cima. A vó dela quer ver esse robô."], ["affection", "Vem?"]], "telefone": false},
- {"id": "favor_robo_sala_jogo_df11c3f0", "quem": "favor_aline", "trechos": [["neutral", "Da próxima vez eu levo o giz lá pra cima. A vó dela quer ver esse robô."], ["affection", "Vem?"]], "telefone": false},
- {"id": "favor_robo_largo_bee182b7", "quem": "favor_aline", "trechos": [["neutral", "O Samuel mora aqui em cima. A mãe dele é a dona da birosca."]], "telefone": false}
+ {"id": "copa_encontro_retorno_569ea772", "quem": "copa_danilo", "trechos": [["neutral", "Então pega a visão: antes de prometer, vê quem vai contar com isso."]], "telefone": false}
 ]

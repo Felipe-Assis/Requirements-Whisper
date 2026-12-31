@@ -127,7 +127,7 @@ def quem_fala():
                 onde[item["quem"]][falas[item["id"]][0]] += 1
             else:
                 espera[item["quem"]] += 1
-    linhas = ["| Pessoa | Prontas | Esperam texto | Rotas | Onde, e quantas em cada arquivo |", "|---|---|---|---|---|"]
+    linhas = ["| Pessoa | No roteiro de hoje | Esperam texto | Rotas | Onde, e quantas em cada arquivo |", "|---|---|---|---|---|"]
     for quem in sorted(onde, key=lambda q: fichas[q]["nome"]):
         arquivos = onde[quem]
         rotas = ", ".join(sorted({rota(a) for a in arquivos}))

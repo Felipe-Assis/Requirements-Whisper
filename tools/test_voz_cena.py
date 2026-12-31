@@ -24,8 +24,9 @@ CENAS = {
 # Ditos por extenso na gravação.
 POR_EXTENSO = re.compile(r".*\d.*|[A-Z]{2,}s?|R\$|Dr[aª]?|ByeByeFumo")
 
-# As ligações da Vó são da evo/3e. Tire daqui quando o lote delas entrar.
-MENOS_DE_TRES = {"vo"}
+# As ligações da Vó são da evo/3e, e as falas das crianças estão sendo reescritas na evo/criancas.
+# Tire cada nome daqui quando o lote dele entrar.
+MENOS_DE_TRES = {"vo", "yasmin", "samuel"}
 
 
 def palavras(texto):

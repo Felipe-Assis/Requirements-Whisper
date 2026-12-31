@@ -17,6 +17,7 @@ Um lote com `-espera` no nome traz falas que ainda estão em outra branch. Cada 
 |---|---|---|
 | `evo/3b-j05` | `entrevista-doutoras-espera` | 15, da Emily. Quatro falas dela saem da cena no lugar destas |
 | `evo/3c` | `ligacao-incidente-espera` | 7, da Rosângela e do Kauã. Três falas saem da cena no lugar destas |
+| `evo/criancas` | `presenca-robo-espera` | A cena do robô inteira: Yasmin, Samuel e Aline. O dono reprovou as vozes e as falas das crianças em 31/12. Não gravar antes de ele aprovar as novas |
 | `evo/3e` | O lote que a própria frente escrever | As ligações da Vó, que hoje tem uma fala só |
 
 ## O que fica sem voz
@@ -46,7 +47,7 @@ Ficou guardada a quarta ideia: na segunda chegada a um lugar, ainda na fachada d
 
 <!-- Daqui para baixo quem escreve é tools/voz_cena.py. -->
 
-| Pessoa | Prontas | Esperam texto | Rotas | Onde, e quantas em cada arquivo |
+| Pessoa | No roteiro de hoje | Esperam texto | Rotas | Onde, e quantas em cada arquivo |
 |---|---|---|---|---|
 | Aline (`favor_aline`) | 15 |  | Todas | `favores/13_voluntariado.rpy` 5, `favores/23_robo.rpy` 7, `intermissoes/convivencia.rpy` 3 |
 | Antônio (`favor_malu`) | 6 |  | Todas | `favores/12_academia.rpy` 4, `intermissoes/convivencia.rpy` 2 |
