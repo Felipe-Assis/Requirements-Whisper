@@ -286,7 +286,7 @@ screen produto_assinatura(rota, subtitulo=None, tam=28, fonte=gui.interface_text
                 if subtitulo:
                     text subtitulo style "produto_subtitulo" font fonte size (tam - 6)
 
-screen produto_destaque(rota, rotulo, valor, tam=28):
+screen produto_destaque(rota, rotulo, valor, tam=28, fonte=gui.interface_text_font):
     if rota == "startup":
         frame:
             background Fixed(
@@ -295,29 +295,29 @@ screen produto_destaque(rota, rotulo, valor, tam=28):
             padding (62, 18, 24, 18)
             xfill True
             vbox:
-                text rotulo style "miudo_texto" size (tam - 4)
-                text valor style "miudo_texto" size (tam + 18) bold True
+                text rotulo style "miudo_texto" font fonte size (tam - 4)
+                text valor style "miudo_texto" font fonte size (tam + 18) bold True
     elif rota == "saude":
         vbox:
             frame:
                 background Fixed(rw_placa("#d6e4fb"), Solid("#d6e4fb", ysize=20, yalign=1.0))
                 padding (22, 6, 30, 2)
-                text _("Ficha") style "byebyefumo_titulo" size (tam - 4) bold False
+                text _("Ficha") style "byebyefumo_titulo" font fonte size (tam - 4) bold False
             frame:
                 background Solid("#d6e4fb")
                 padding (22, 14)
                 xfill True
                 vbox:
-                    text rotulo style "byebyefumo_titulo" size (tam - 4) bold False
-                    text valor style "byebyefumo_titulo" size (tam + 18)
+                    text rotulo style "byebyefumo_titulo" font fonte size (tam - 4) bold False
+                    text valor style "byebyefumo_titulo" font fonte size (tam + 18)
     else:
         frame:
             background pal_caixa("#e7c5b4", barra="#a85532", barra_larg=12)
             padding (30, 16, 22, 16)
             xfill True
             vbox:
-                text rotulo style "compasso_titulo" size (tam - 4) bold False
-                text valor style "compasso_titulo" size (tam + 18)
+                text rotulo style "compasso_titulo" font fonte size (tam - 4) bold False
+                text valor style "compasso_titulo" font fonte size (tam + 18)
 
 # O conteúdo da linha vem no bloco do use. ponta: "primeira", "ultima" ou None.
 screen produto_linha(rota, icone, atual=False, ponta=None):

@@ -387,7 +387,7 @@ init python:
 
     def im_relogio_anim(st, at, ini, fim, dur):
         # A chegada prevista permanece visível durante toda a viagem.
-        texto = _("Saída: {inicio}\nChegada: {fim}").format(inicio=im_hora_texto(_im_hm(ini)), fim=im_hora_texto(_im_hm(fim)))
+        texto = __("Saída: {inicio}\nChegada: {fim}").format(inicio=im_hora_texto(_im_hm(ini)), fim=im_hora_texto(_im_hm(fim)))
         return Text(texto, size=28, bold=True, color="#ffffff"), None
 
     def im_transicao_fundo(desl):
@@ -776,7 +776,7 @@ screen im_balao(lg, expandido, lugar_voce=None, est=None):
                                     if p["frase"]:
                                         text p["frase"] style "im_balao_text" size 14
                         if len(lg["pessoas"]) > IM_BALAO_MAX:
-                            text _("+{n} pessoas").format(n=len(lg["pessoas"]) - IM_BALAO_MAX) style "im_balao_text" size 14
+                            text __("+{n} pessoas").format(n=len(lg["pessoas"]) - IM_BALAO_MAX) style "im_balao_text" size 14
                 else:
                     hbox:
                         spacing 8
@@ -806,7 +806,7 @@ screen im_painel_conteudo(lg, focar=True, entrar=True):
                 default_focus focar
                 action Return("encerrar")
             if im_minutos >= IM_CEDO_MINUTOS:
-                text (_("Sobram {n} min: encerrando agora, você ganha +1 de energia.") if im_volta_ao_trabalho(im_semana_atual) else _("Sobram {n} min: indo agora, você ganha +1 de energia.")).format(n=im_minutos) style "nb_dica"
+                text (__("Sobram {n} min: encerrando agora, você ganha +1 de energia.") if im_volta_ao_trabalho(im_semana_atual) else __("Sobram {n} min: indo agora, você ganha +1 de energia.")).format(n=im_minutos) style "nb_dica"
         elif lg["estado_lugar"] == "fechado" and not lg["salas"]:
             text lg["estado"] style "nb_dica"
         for p in lg["pessoas"]:
@@ -862,7 +862,7 @@ screen im_painel_conteudo(lg, focar=True, entrar=True):
                                 else:
                                     if o["aviso"]:
                                         text o["aviso"] style "im_acao_aviso" size (22 if texto_maior_ativo() else 17) id ("im_aviso_" + o["poi"] + "_" + str(o["alvo"]))
-                                    text _("Depois disso sobram {n} min.").format(n=im_minutos - o["minutos"]) style "im_acao_detalhe" size (22 if texto_maior_ativo() else 17)
+                                    text __("Depois disso sobram {n} min.").format(n=im_minutos - o["minutos"]) style "im_acao_detalhe" size (22 if texto_maior_ativo() else 17)
 
 
 screen im_mapa_painel(est, lg):
@@ -875,13 +875,14 @@ screen im_mapa_painel(est, lg):
         padding (24, 20)
         vbox:
             spacing 8
-            hbox:
-                spacing 10
+            fixed:
+                xfill True
+                ysize 72
                 text lg["nome"] style "nb_titulo" size 30 xsize 304 yalign .5
                 textbutton _("Voltar (Esc)"):
                     style "painel_botao"
                     text_size (28 if texto_maior_ativo() else 24)
-                    yalign .5
+                    align (1.0, .5)
                     id "im_voltar_mapa"
                     action SetScreenVariable("aberto", None)
             text (lg["bairro"] + ((" · " + lg["trajeto"]) if lg["trajeto"] else "")) style "nb_dica"
@@ -892,11 +893,11 @@ screen im_mapa_painel(est, lg):
                 draggable True
                 scrollbars "vertical"
                 style_prefix "nb"
-                ysize IM_RODAPE - IM_TOPO - 260
+                ysize IM_RODAPE - IM_TOPO - 210
                 vbox:
                     xsize IM_PAINEL_W - 70
                     use im_painel_conteudo(lg)
-            text _("Sobram {n} min de tempo livre.").format(n=im_minutos) style "nb_dica"
+            text __("Sobram {n} min de tempo livre.").format(n=im_minutos) style "nb_dica"
 
 
 screen im_mapa_lista(est):
@@ -1363,13 +1364,13 @@ screen im_resumo(semana):
                     if r["extra"]:
                         text _("Registro extra no notebook") style "nb_secao"
                         text "· " + r["extra"] style "nb_texto" size 24
-                    text _("Energia: {a} → {b} ({estado})").format(a=r["energia_inicio"], b=r["energia"], estado=energia_estado()) style "nb_texto" size 24
+                    text __("Energia: {a} → {b} ({estado})").format(a=r["energia_inicio"], b=r["energia"], estado=energia_estado()) style "nb_texto" size 24
                     if r["trajetos"]:
                         text im_resumo_caminho(r) style "nb_texto" size 24
                     if r["encerrou_cedo"]:
                         text (_("Você encerrou o tempo livre mais cedo.") if im_volta_ao_trabalho(semana) else _("Você foi para casa mais cedo.")) style "nb_texto" size 24
                     if r["fora"]:
-                        text _("Ficou para outra vez: {lista}.").format(lista=", ".join(r["fora"])) style "nb_dica" xmaximum 1160
+                        text __("Ficou para outra vez: {lista}.").format(lista=", ".join(r["fora"])) style "nb_dica" xmaximum 1160
                     text _("Escolher é deixar algo de fora: é a mesma conta da capacidade no planejamento.") style "nb_dica" xmaximum 1160
             textbutton _("Continuar"):
                 style "nb_botao"
@@ -1516,9 +1517,9 @@ screen im_parada_resumo(novos):
                 text _("Registros desta semana") style "nb_secao"
                 for t in novos:
                     text "· " + t style "nb_texto" size tamanho
-            text _("Notebook: [n_reg] de [total_reg] registros · Extras: {a} de {b}").format(a=tl["extras"][0], b=tl["extras"][1]) style "nb_texto" size tamanho
+            text __("Notebook: [n_reg] de [total_reg] registros · Extras: {a} de {b}").format(a=tl["extras"][0], b=tl["extras"][1]) style "nb_texto" size tamanho
             text _("Decisões adequadas na primeira tentativa: [adequadas] · com revisão orientada: [com_apoio]") style "nb_texto" size tamanho
-            text _("Pistas: {a} · {energia}").format(a=tl["pistas"], energia=energia_hud_texto()) style "nb_texto" size tamanho id "im_parada_numeros"
+            text __("Pistas: {a} · {energia}").format(a=tl["pistas"], energia=energia_hud_texto()) style "nb_texto" size tamanho id "im_parada_numeros"
 
 
 # ---------------- HUD e epílogo ----------------
@@ -1540,6 +1541,6 @@ screen im_resumo_tempo_livre():
     $ tl = tempo_livre_resumo()
     vbox:
         spacing 2
-        text _("Tempo livre: mentoria {a} de {b} · pistas {p} (usadas {u}) · extras {e} de {t}").format(
+        text __("Tempo livre: mentoria {a} de {b} · pistas {p} (usadas {u}) · extras {e} de {t}").format(
             a=tl["mentoria"][0], b=tl["mentoria"][1], p=tl["pistas"], u=tl["pistas_usadas"],
             e=tl["extras"][0], t=tl["extras"][1]) style "nb_dica" size epi_tam(22)

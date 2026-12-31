@@ -431,16 +431,16 @@ init 9 python:
         barra = 110
         titulo = {"bruxa": _("bruxa · só lápis"), "peca": _("bruxa · com cor"), "cartao": _("Pagamento · ambiente de teste")}.get(estado, pagina_titulo())
         partes = [(0, 0), Solid("#fbf7ee", xysize=(w, h)), (0, 0), Solid(pagina_cor(), xysize=(w, barra)),
-                  (36, 30), Text(titulo, size=42, color="#ffffff", layout="nobreak")]
+                  (36, 30), Text(titulo, font="DejaVuSans.ttf", size=42, color="#ffffff", layout="nobreak")]
 
         def quadro(nome, x, y, lw, lh):
             return [(x, y), Transform(nome, xysize=(lw, lh), fit="contain")]
 
         if estado == "cartao":
-            partes += [(70, 170), Text(_("Você está na página do serviço de pagamento"), size=48, bold=True, color="#26343c", xmaximum=w - 140),
-                       (70, 330), Solid("#e6dcc8", xysize=(w - 140, 110)), (100, 356), Text(_("Número do cartão · simulado"), size=44, color="#4c5d63"),
-                       (70, 480), Solid("#26343c", xysize=(420, 110)), (110, 506), Text(_("Pagar cópia"), size=46, color="#ffffff"),
-                       (70, 640), Text(_("Joice recebe só: pedido 101, pago."), size=44, color="#26343c", xmaximum=w - 140)]
+            partes += [(70, 170), Text(_("Você está na página do serviço de pagamento"), font="DejaVuSans.ttf", size=48, bold=True, color="#26343c", xmaximum=w - 140),
+                       (70, 330), Solid("#e6dcc8", xysize=(w - 140, 110)), (100, 356), Text(_("Número do cartão · simulado"), font="DejaVuSans.ttf", size=44, color="#4c5d63"),
+                       (70, 480), Solid("#26343c", xysize=(420, 110)), (110, 506), Text(_("Pagar cópia"), font="DejaVuSans.ttf", size=46, color="#ffffff"),
+                       (70, 640), Text(_("Joice recebe só: pedido 101, pago."), font="DejaVuSans.ttf", size=44, color="#26343c", xmaximum=w - 140)]
         elif estado == "bruxa":
             partes += quadro(pagina_obra("bruxa_lua"), (w - 560) // 2, barra + 20, 560, h - barra - 40)
         elif estado == "peca" and atelie_pecas:

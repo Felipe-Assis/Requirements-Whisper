@@ -79,7 +79,7 @@ screen copa_site(etapa="consulta", aba_inicial="Inscrições", em_cena=True):
                                     text _("Exemplo com cinco pedidos validados: ordem do sorteio de teste B, D, A, C, E. Não é sorteio de participantes reais.") style "nb_documento_meta" size tam
                             for tid, pedido in site["pedidos"].items():
                                 text (__(COPA_TIMES[tid]) + " · " + pedido["estado"] + " · " + pedido["comprovante"]) style "nb_documento_titulo" size tam substitute False
-                                text (_("{n} adultos · canal {c} · conferência: Danilo").format(n=len(pedido["elenco"]), c=pedido["canal"])) style "nb_documento_texto" size tam
+                                text (__("{n} adultos · canal {c} · conferência: Danilo").format(n=len(pedido["elenco"]), c=__(pedido["canal"]))) style "nb_documento_texto" size tam
                                 if pedido["erros"]:
                                     text (_("Corrigir: ") + ", ".join(pedido["erros"])) style "nb_documento_texto" size tam
                             if etapa == "conferir":
@@ -128,7 +128,7 @@ screen copa_site(etapa="consulta", aba_inicial="Inscrições", em_cena=True):
                                     text site["casos"][cid]["resultado"] style "nb_documento_texto" size tam substitute False
                             text _("Tabela publicada" if site["publica"] else "Prévia · inscrições ainda em preparação") style "nb_documento_titulo" size tam
                             for jogo in copa_jogos((site["externa"]["versao"] if site["externa"] else site["publica"]) or 1):
-                                $ linha = _("R{r} · sábado da semana {s} · {a} × {b} · {h}").format(r=jogo["rodada"], s=jogo["semana"], a=__(COPA_TIMES[jogo["times"][0]]), b=__(COPA_TIMES[jogo["times"][1]]), h="%02d:%02d" % divmod(jogo["inicio"], 60))
+                                $ linha = __("R{r} · sábado da semana {s} · {a} × {b} · {h}").format(r=jogo["rodada"], s=jogo["semana"], a=__(COPA_TIMES[jogo["times"][0]]), b=__(COPA_TIMES[jogo["times"][1]]), h="%02d:%02d" % divmod(jogo["inicio"], 60))
                                 text linha style "nb_documento_texto" size tam substitute False
                             text _("Sem placares registrados. Dados de teste não decidem o campeão.") style "nb_documento_meta" size tam
                         else:
@@ -139,7 +139,7 @@ screen copa_site(etapa="consulta", aba_inicial="Inscrições", em_cena=True):
                             if site["revisao"]:
                                 if site["formato"] == "contexto_resumo":
                                     text _("A manutenção mudou a reserva. Tomás confirmou outra janela; Renato está conferindo a ciência dos times.") style "nb_documento_texto" size tam
-                                text (_("Rodada 2 · v1: 14h / 14h30 → v2: {a} / {b}").format(a=copa_hora(copa_segunda_rodada()[0]), b=copa_hora(copa_segunda_rodada()[1]))) id "copa_v2_horarios" style "nb_documento_titulo" size tam
+                                text (__("Rodada 2 · v1: 14h / 14h30 → v2: {a} / {b}").format(a=copa_hora(copa_segunda_rodada()[0]), b=copa_hora(copa_segunda_rodada()[1]))) id "copa_v2_horarios" style "nb_documento_titulo" size tam
                                 text _("Motivo: manutenção. Campo confirmado por Tomás. Renato confirma a ciência de cada time; ciência não é presença.") style "nb_documento_texto" size tam
                                 for time in "ABCD":
                                     $ recebido = site["recebimentos"].get(time, "pendente")
@@ -160,7 +160,7 @@ screen copa_site(etapa="consulta", aba_inicial="Inscrições", em_cena=True):
                                     text motivo style "nb_documento_texto" size tam substitute False
                             for registro in site["historico"]:
                                 $ estado_versao = _("Substituída pela v2") if registro["estado"] == "substituida" else _("Pública")
-                                text (_("v{v} · {estado} · {motivo}").format(v=registro["versao"], estado=estado_versao, motivo=registro["motivo"])) style "nb_documento_texto" size tam substitute False
+                                text (__("v{v} · {estado} · {motivo}").format(v=registro["versao"], estado=__(estado_versao), motivo=__(registro["motivo"]))) style "nb_documento_texto" size tam substitute False
                             if etapa == "conferir":
                                 textbutton _("Entregar versão conferida para a organização abrir") id "copa_publicar_v1" style "nb_botao" text_size tam action Return(("publicar", 1))
                                 textbutton _("Entregar rascunho e pedir revisão final") style "nb_botao" text_size tam action Return(("revisao", aba))
@@ -672,7 +672,7 @@ screen copa_app_pedidos(adultos, repetido, quinto):
                     use copa_item(_("Danilo"), _("Confere os pedidos"))
                     use copa_item(_("Renato"), _("Avisa os times"))
                     use copa_secao(_("O que falta"))
-                    text _("Montar a tabela e tentar estragar a página, na mesa do Aterro, até a semana 5.") style "app_t" size app_tam(23) color "#ffffff"
+                    text _("Montar a tabela e tentar estragar a página, na mesa do Aterro, até a semana\u00a05.") style "app_t" size app_tam(23) color "#ffffff"
 
 screen copa_app_notebook(sel, ligou, adultos, repetido, quinto):
     $ semana = app_semana()

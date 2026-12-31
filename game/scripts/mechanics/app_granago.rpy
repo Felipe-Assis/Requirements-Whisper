@@ -544,7 +544,7 @@ screen app_granago(vista, tam):
 screen app_st_modulo(modulo, vista, tam, livre):
     $ uso, fase = vista["uso"], vista["fase"]
     if modulo == "total":
-        use produto_destaque("startup", _("Total do mês"), app_st_dinheiro(sum(l["valor"] for l in uso["linhas"])), tam)
+        use produto_destaque("startup", _("Total do mês"), app_st_dinheiro(sum(l["valor"] for l in uso["linhas"])), tam, fonte=gui.aparelho_text_font)
     elif modulo == "lancamentos":
         for linha in uso["linhas"]:
             use app_st_gasto(linha, vista, tam, livre)

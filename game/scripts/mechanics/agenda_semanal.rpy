@@ -16,10 +16,12 @@ screen agenda_semanal(semana=None, fechar_com_return=False, voltar=None):
         fixed:
             $ fechar = Return() if fechar_com_return else Hide("agenda_semanal")
             $ destino = voltar or (_("Voltar à conversa") if fechar_com_return else _("Voltar ao notebook"))
-            use painel_cabecalho(_("Agenda · semana {n}").format(n=pagina), fechar, "agenda_fechar", _("{destino} (Esc)").format(destino=destino)):
-                # Limpar o histórico na troca não significa que a semana já esteja selecionada.
-                textbutton _("Anterior") style "painel_botao" text_size menu_tam() selected False sensitive pagina > 1 action [SetScreenVariable("pagina", pagina - 1), SetScreenVariable("historico", False)]
-                textbutton _("Próxima") style "painel_botao" text_size menu_tam() selected False sensitive pagina < 8 action [SetScreenVariable("pagina", pagina + 1), SetScreenVariable("historico", False)]
+            use painel_cabecalho(__("Agenda · semana {n}").format(n=pagina), fechar, "agenda_fechar", __("{destino} (Esc)").format(destino=__(destino))):
+                hbox:
+                    spacing 12
+                    # Limpar o histórico na troca não significa que a semana já esteja selecionada.
+                    textbutton _("Anterior") style "painel_botao" text_size menu_tam() selected False sensitive pagina > 1 action [SetScreenVariable("pagina", pagina - 1), SetScreenVariable("historico", False)]
+                    textbutton _("Próxima") style "painel_botao" text_size menu_tam() selected False sensitive pagina < 8 action [SetScreenVariable("pagina", pagina + 1), SetScreenVariable("historico", False)]
             text agenda_motivo_semana(pagina) style "nb_dica" size tamanho ypos 85 xmaximum 1600
             if not any(agenda_noite_disponivel(pagina, noite) for noite in AGENDA_NOITES):
                 text agenda_proxima_oportunidade(pagina) style "nb_dica" size (tamanho - 2) ypos 130 xmaximum 1600
@@ -314,7 +316,7 @@ screen im_noite_escolha(semana, noite):
             spacing 16
             hbox:
                 xfill True
-                text (_("Semana {n} · {dia} · campus").format(n=semana, dia=agenda_noite_nome(noite))) style "nb_titulo"
+                text (__("Semana {n} · {dia} · campus").format(n=semana, dia=agenda_noite_nome(noite))) style "nb_titulo"
                 # No toque não há Esc: o menu abre e volta a esta mesma escolha.
                 hbox:
                     xalign 1.0

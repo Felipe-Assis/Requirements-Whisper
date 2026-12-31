@@ -298,8 +298,9 @@ screen app_sa_pagina(vista, tam):
                         id "app_pagina_%d" % i
                         action app_toque(vista, app_sa_pagina_abrir, i)
                         hbox:
+                            spacing 12
                             vbox:
-                                xsize (largura - 116)
+                                xsize (largura - 128)
                                 spacing 3
                                 text rotulo style "app_byebyefumo_meta" size (tam - 3)
                                 text valor style "app_byebyefumo_texto" size tam bold True
@@ -496,7 +497,7 @@ screen app_sa_novo(vista, tam):
                     elif guardada:
                         use produto_destaque("saude", {"completa": _("Completo"), "provisoria": _("Provisório, falta o CPF"),
                                                        "rascunho": _("Rascunho")}[uso["situacao"]],
-                                             app_sa_valor(guardada, "nome", uso["cortadas"]) or _("Sem nome"), tam)
+                                             app_sa_valor(guardada, "nome", uso["cortadas"]) or _("Sem nome"), tam, fonte=gui.aparelho_text_font)
                     else:
                         text _("Nenhuma ficha aberta.") style "app_byebyefumo_texto" size tam
                     if uso["indevida"]:
