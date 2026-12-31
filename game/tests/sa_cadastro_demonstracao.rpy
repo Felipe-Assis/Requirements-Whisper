@@ -82,6 +82,7 @@ testsuite sa_cadastro_demonstracao:
 
     testcase dia_seguinte_mostra_a_entrega:
         $ entrega_pr = "demo"
+        $ revisoes_realizadas = []
         $ rw_antes = rw_sa_demo.estado()
         run Jump(rw_teste_fala_interna("scene_18_2_codificacao_final", "Assim a gente ainda aprende como"))
         advance until "Após a entrega para revisão"
@@ -89,8 +90,8 @@ testsuite sa_cadastro_demonstracao:
         assert eval rw_sa_demo.tela().scope["tipo"] == "entrega"
         assert eval rw_sa_demo.sem_captura()
         assert eval rw_antes == rw_sa_demo.estado()
-        advance until "Resumo da revisão"
-        assert eval not rw_sa_demo.tela()
+        advance until eval not rw_sa_demo.tela()
+        advance until "Sua demonstração foi elogiada"
 
 
 # Capturas para revisão visual (fora da suíte padrão).

@@ -725,3 +725,7 @@ Aprovada como está em `so-o-texto.html` (receita de `dd6a15c0`), sem pedir fund
 > E na analise da saude, considere tambem os favores (em uma nova coluna da analise) para medir o quanto os demais personagens tem presença
 
 **Conta feita em 31/12.** Nenhum colega de trabalho, em nenhuma rota, fala nos favores. A tabela da proposta separa história principal, favores e outras cenas opcionais.
+
+> Acho q uma criança teria mais interjeições, risadas, frases levels, "huuuum", "aahn", "aah", etc, não? / Voce esqueceu de colocar as porcentagens tambem ao lado das falas dos personagens
+
+**Como a coordenação leu.** Vale para as falas e para as vozes da Yasmin e do Samuel: som, risada e bobagem de criança onde algo acontece. Toda tabela de falas leva a porcentagem ao lado do número.
