@@ -99,7 +99,7 @@ Quem joga lia 14.360 palavras nessas cenas na main, 12.477 na entrega anterior e
 - **Regra da semana 4:** a foto do sábado guarda um dos três lugares da semana. O caso `evo_mensagens::fila` passou a contar com ela.
 - **Testes que não respondiam às escolhas novas:** `interiores_integracao`, `emotes_curadoria_20261115`, `hud_faixa`, `mainquest_documentos`, `temas_ataque`, `evo_emotes` e `temas_restantes::duas_noites`.
 
-**Provas.** Os testes Python das vozes, das linhas citadas, dos sinais, dos figurinos, do encaixe e do áudio passaram antes da junção com a `7c555217`. Depois dela, `test_voz_cena` acusou 23 falas gravadas cujo texto mudou nesse commit; nenhuma é do tempo livre da Startup. Não rodei lint nem suíte do Ren'Py nesta volta: a coordenação roda tudo no lote da junção, e as capturas da cena da Claire ainda precisam ser olhadas.
+**Provas.** Os testes Python das vozes, das linhas citadas, dos sinais, dos figurinos, do encaixe e do áudio passaram antes da junção com a `7c555217`. Depois dela, `test_voz_cena` acusou 23 falas gravadas cujo texto mudou nesse commit; nenhuma é do tempo livre da Startup. Com a `aabf0411`, sobraram sete falas de "Onde eu parei" (`semana_…`) sem par no lote `retomada`; o jogo aqui é igual ao da junção, e a falha vem de lá. Não rodei lint nem suíte do Ren'Py nesta volta: a coordenação roda tudo no lote da junção, e as capturas da cena da Claire ainda precisam ser olhadas.
 
 ## Junção com o lote 2
 
