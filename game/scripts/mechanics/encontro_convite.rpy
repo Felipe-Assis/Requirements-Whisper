@@ -3,11 +3,12 @@
 # O CONVITE NO CELULAR: onde, quando e o que levar. Antes de abrir, nada o anuncia: é surpresa.
 # -------------------------------
 
-style encontro_botao is chat_assunto_button:
+style encontro_botao is nb_botao:
+    padding (14, 10)
     background Solid("#a63a66")
     hover_background Solid("#f7b4cb")
 
-style encontro_botao_text is chat_assunto_button_text:
+style encontro_botao_text is nb_botao_text:
     color "#ffffff"
     hover_color "#3b1022"
     bold True
@@ -46,7 +47,7 @@ screen encontro_faixa(disponivel=True):
     $ situacao = encontro_situacao()
     $ tam = 25 if texto_maior_ativo() else 20
     fixed:
-        xysize (784, 64)
+        xysize (612, 64)
         if situacao == "pode" and disponivel:
             textbutton _("♥ Convidar para um encontro"):
                 style "encontro_botao"
@@ -57,6 +58,7 @@ screen encontro_faixa(disponivel=True):
         else:
             hbox:
                 yalign 0.5
+                xpos 22
                 spacing 12
                 if situacao == "namoro":
                     add "gui/finais/coracao.png" xysize (34, 34) yalign 0.5
@@ -67,8 +69,8 @@ screen encontro_faixa(disponivel=True):
                       else __("Vocês combinaram: amizade, sem sumir.")):
                     style "nb_dica"
                     size tam
-                    color "#f7b4cb"
-                    xmaximum 730
+                    color "#8a2850"
+                    xmaximum 520
                     yalign 0.5
                     id "encontro_estado"
                     substitute False

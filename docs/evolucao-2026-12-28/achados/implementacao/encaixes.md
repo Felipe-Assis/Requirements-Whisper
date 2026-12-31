@@ -73,8 +73,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **3D, abertura do epílogo:** os cartões cobrem o título impresso no fundo. Usar fundo sem letras.
 - [ ] **Planos de arte antigos:** marcar `docs/rotas/startup-assets.json` e `corporativo-assets.json` como históricos (cabelo de Lorena e Edson).
 - [ ] **Fim da onda 1:** repetir `tools/consistencia/confere.py` e `pranchas.py` depois das junções, com outras escolhas. As provas da primeira volta ocupam 17,5 GB em X; apagar as imagens soltas quando a segunda estiver conferida e guardar as pranchas.
-- [ ] **2A, conversa nova:** nenhum caminho pode continuar abrindo a tela escura antiga (`chat_with_backend` com a moldura velha), nem nas suítes. O sinal ao lado do retrato precisa caber na moldura nova, no Texto normal e no maior. Corrigir os cantos tortos da borda das respostas e o vazio embaixo delas.
-- [ ] **2A:** ícone dos joguinhos com `call joguinhos_abrir`. Cabeçalho do chat sem a linha vazia. Pausa ao abrir menu continua valendo.
+- [x] **2A, conversa nova:** nenhum caminho pode continuar abrindo a tela escura antiga (`chat_with_backend` com a moldura velha), nem nas suítes. O sinal ao lado do retrato precisa caber na moldura nova, no Texto normal e no maior. Corrigir os cantos tortos da borda das respostas e o vazio embaixo delas. *Na main com a 2A, em `8bbf15a0`.*
+- [x] **2A:** ícone dos joguinhos com `call joguinhos_abrir`. Cabeçalho do chat sem a linha vazia. Pausa ao abrir menu continua valendo. *Na main com a 2A, em `8bbf15a0`.*
 - [ ] **2A, 2C, 2D, 2E, 2G:** ligar `RW_APPS_EVENTOS` no instante em que o aplicativo é apresentado, também nos favores opcionais.
 - [ ] **2C:** IDs fixos nas novas entregas, retorno de `conversa_entregar` conferido e reescrita do resto de `chat_roteiros.rpy`, que ainda soa escrito.
 - [ ] **2C e cenas, convites dos joguinhos:** `$ jogos_tem.add("frescobol")` (ou `"louca"`, `"pombo"`); `call joguinhos_abrir(pausa=True)` na pausa do trabalho; `call jogos_partida("frescobol", "joice")` dentro da conversa; `$ jogos_segredo = True` e `$ jogos_fixar_revanche()`. Pontos de entrada no [relatório da 2G](entregas/2g/relatorio.md).
@@ -145,7 +145,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **2D na versão conjunta:** repetir `evo_produtos` e `evo_celular` depois da 2A e da 2B.
 - [x] **Sombra (1E), revisão de `2f627447`.** Corrigido em `2b269d3f`, em releitura. Nitidez entra. Faltavam medidas de Valéria, Edson, Davi, Sérgio e colega da optativa, o lado da luz em alguns lugares e a borda entre as pernas. Não vista em web nem em celular: conferir antes de publicar.
 - [x] **Sinais (1F), revisão de `4f697312`.** Corrigido em `c85fcfd5`, em releitura. Eram: cinco falas em que o sinal some ou a câmera corta, teste que exige lugar em todas, pose alegre nas falas 19 e 88. Os 21 continuam na história.
-- [ ] **Sinais depois da 1C na main:** gerar de novo `encaixe-testes.patch`, usar `chat_sinal` no caso `retratos`, rever as poses das falas 23 e 66 e apagar as 15 imagens antigas (menos `riso`, do Frescobol, e `reflexao`, enquanto a 2A usar).
+- [x] **Sinais depois da 1C na main:** gerar de novo `encaixe-testes.patch`, usar `chat_sinal` no caso `retratos`, rever as poses das falas 23 e 66 e apagar as 15 imagens antigas (menos `riso`, do Frescobol, e `reflexao`, enquanto a 2A usar). *Na main com a 2A, em `8bbf15a0`.*
 - [x] **Aplicativos (2D), revisão de `0afcb0d7`.** Sete ajustes feitos e relidos (`relatorios/rev-2d-c.md`).
 - [x] **2D para 3A, 3B e 3C:** "Publicado" depende do acontecimento na história. As quatro linhas já estão nas cenas (`cf1f4f48`).
 - [ ] **Câmera (2F), revisão de `5300c57e`.** Entra depois de três acertos: foto que não grava, falas de Davi, Joseph e Kauã sem a cabeça no quadro e teclado na legenda. Falta conferir na web e em celular.
@@ -166,7 +166,7 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] No fim da onda 1, uma busca confirma que não sobrou carinha antiga, tela antiga de conversa nem função retirada em uso.
 - [ ] **Sinais (1F), `c85fcfd5`: liberado na releitura.** Na junção, ligar as medidas à pose da cena e medir de novo as falas 19 e 88.
 - [x] **Bancadas (1D), `b277d0ae`: liberada na releitura.** Junta a main e a 1C na própria branch e entra logo depois das falas.
-- [ ] **Celular (2A), revisão de `bc44f752`.** Seis correções: conversa que troca de pessoa e dá amizade errada, semana da mensagem de sexta, lugar no mapa, relato do concurso da Joice, prévia e tiques. Só a 1F ainda chama função retirada da conversa antiga; nenhuma outra frente.
+- [x] **Celular (2A), revisão de `bc44f752`.** Seis correções: conversa que troca de pessoa e dá amizade errada, semana da mensagem de sexta, lugar no mapa, relato do concurso da Joice, prévia e tiques. Só a 1F ainda chama função retirada da conversa antiga; nenhuma outra frente. *Na main com a 2A, em `8bbf15a0`.*
 - [x] **Sombra e nitidez (1E) na main,** junção `ed7f800f`. O Encaixe roda `tools/sombra_solas.py` depois de mexer em arte. Sobras antigas: os dois Joões das camisas e Bento passeando ficam fora do teste, por terem imagem de outro tamanho.
 - [x] **Falas (1C) e bancadas (1D) na main,** junções `820dd8b6` e `95f8aa4c`.
 - [ ] **Testes Python na main.** Em `f44a8d2a` restavam cinco módulos; `tampos` passou com o Encaixe em `1fbb231e`. Faltam quatro: `chat_contextual`, `chat_roteiro` e `autopiloto_prioridades` (2A), e `identidades_ui` (1B). Toda entrega passa a rodar todos. `test_full_catalog` passou em `7c327e60` (32 casos, 115 s); repetir no fim da onda.
@@ -184,8 +184,8 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [ ] **Palavra "selected" em inglês** na leitura em voz dos botões escolhidos, no jogo inteiro. Da 1B.
 - [ ] **Pastas criadas por engano:** `C:\x` e `C:\Users\Felipe\dev-null`, de um comando da 2B. Só apagar com a palavra do dono.
 - [ ] **Catálogo desatualizado:** `docs/catalogo/data.js` e `map-manifest.json` ainda trazem o aviso antigo da sala de servidores. Gerar de novo no fim da onda 1.
-- [ ] **Sinais (1F)** se preparam sobre `1fbb231e`; a parte do chat espera a 2A.
-- [ ] **Sombra dos bancos** com assento na própria arte (Guto e Rafa), da frente Encaixe.
+- [x] **Sinais (1F)** se preparam sobre `1fbb231e`; a parte do chat espera a 2A. *Na main com a 2A, em `8bbf15a0`.*
+- [x] **Sombra dos bancos** (junção `4c5d7f8c`) com assento na própria arte (Guto e Rafa), da frente Encaixe.
 - [ ] **Movimento (1A), `06858c73`,** em revisão pelo Astra; telas vistas pela coordenação. A própria 1A liga as chegadas, os momentos da história e o letreiro da 1I.
 - [x] **Câmera (2F).** Na main em `e7d325a2`. Não abre sobre o mapa do tempo livre, e o motivo do bloqueio tem fundo.
 - [x] **Navegador: "Warning: write error" ao gravar.** O progresso não se perdia; os avisos cobriam a tela. Corrigido na main em `5c324a1b`.
@@ -224,3 +224,37 @@ Lista viva. Todo combinado entre frentes entra aqui no mesmo dia, com quem faz e
 - [x] **Baía no refeitório da Torre.** `intermissoes/corporativo/s01.rpy`, `s04.rpy` e `s07.rpy`: o texto fala das árvores que a imagem mostra.
 
 - [ ] **3G em `09_foto_joice.rpy`:** a areia com a Joice entra no fim do passeio, por duas linhas. A 2F preserva a chamada ao pôr a câmera de verdade.
+
+## O que a caixa de fala escondia (T07), para o Encaixe
+
+Fotos em `provas/caixa/defeitos/`. Conferir no código atual antes de mexer.
+
+- [ ] `st_02_reuniao_ciclo.rpy:33` a `137`: corpo do Otávio sentado termina num corte reto. O mais visível; precisa das pernas.
+- [ ] `st_15_gestao.rpy:46`, `107` a `140`: perna de Lorena e Davi termina em ponta ao lado da mesa.
+- [ ] `st_16b_duas_noites.rpy:66`, `71`, `155`: corpo do Otávio acaba na quina da mesa.
+- [ ] `st_01_chegada.rpy:99`, `126` e `st_16_codificacao.rpy:37`: a mesa some enquanto o aplicativo está na tela.
+- [ ] `st_14_comemoracao.rpy:36`: pés da Tainá encostam na mesinha.
+- [ ] `co_18_implantacao_avaliacao.rpy:332` a `393`: pessoas grandes demais para a entrada da torre.
+- [ ] Texto e cena não combinam: Rayane "sentada na mureta" em pé (`convivencia.rpy:529`); Dra. Michelle "no computador" em pé (`intermissoes/saude/s04.rpy:150`); Rosângela "não levanta da cadeira" em pé (`intermissoes/corporativo/s02.rpy:114`).
+
+## Vindo da 1A e da 2C (30/12, noite)
+
+- [ ] **`RW_MOVIMENTO_TELAS` deixa de existir** quando a 1A entrar: tela nova já para o fundo. Só entra em `RW_MOVIMENTO_SEGUE` a tela que não se lê. Os pedidos antigos de somar telas à lista perdem o sentido.
+- [ ] **Planos de rua `cidade_*`:** a câmera antiga anda por 9 s e não para na pausa.
+- [ ] **2C, depois da 2A:** sinal no canto da foto nas mensagens com sentimento; `enviada_a` com a resposta de quem recebeu a foto (junto com C14, na 2F).
+- [ ] **2C:** o aplicativo tocador recebe `primeiro_favor` quando tiver tela (2E).
+- [ ] **Guia visual:** mensagens que chegam sozinhas (aviso no quarto, Papo aberto pelo aviso, foto do grupo) e o papel do mural do campus.
+- [ ] **Celular:** no favor concluído, a visita extra não deve aparecer como "pendente" no pé do cartão; esperando a opinião do Astra.
+
+## Esperando o voto do dono (30/12, noite)
+
+- [ ] **J17, página `rua-da-ladeira.html`:** largo B2 ("Na porta de casa", minha preferência) ou C2 ("Debaixo da árvore"); Yasmin A (coques, minha preferência), B ou C. Depois do voto: noite do largo, expressões da Yasmin e ligação pela 3H.
+- [ ] **T07, só o texto:** mostrar as fotos quando a mancha do fundo claro sair.
+- [ ] **Página da Joice, encontro da cor à noite na Saúde:** `pagina_joice` falhou uma vez na linha 163 e passou nas duas repetições. Se voltar, anotar o fundo e `cam_ativo` na falha.
+
+## Depois do celular na main (30/12, 22h49)
+
+- Já vieram com a 2A: `encaixe-2a.patch` (foto no fundo do celular) e `encaixe-testes.patch` (sinais). Não aplicar de novo.
+- [ ] **2C:** "Rafa mandou um jogo" (`celular_home.rpy:56`) vira o nome de quem mandou.
+- [ ] **Todas as frentes abertas** juntam a main em `8bbf15a0` antes da próxima entrega.
+- [ ] **Ladeira, jogos do celular:** ideia do dono, em `votos.md`. Fable e Astra dizem se cabe.

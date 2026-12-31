@@ -548,3 +548,31 @@ Pedido novo. A coordenação propõe numa página antes de mudar a história.
 > Uma outra coisa que eu senti falta do jogo, faltou representatidade de algum local mais humilde no jogo. Alguma comunidade ou coisa do tipo. Poderia existir uma sidequest em um trabalho comunitário onde você dá aula de computação ou programação para crianças? Ou desenvolve algum app para ajudar alguém da comunidade. Não precisa ser uma parte grande. Vou deixar voce fazer brainstorming em paralelo com o AStra 6.3 e Fable 5.2 antes de implementar com o Opus 5.6 e Astra 6.3 /product-management:brainstorm em paralelo. use as demais skills q julgar necessárias
 
 **Como a coordenação leu.** Missão opcional e pequena. Fable e Astra pensam separados, a coordenação junta, e só depois Opus e Astra implementam.
+
+## Rua da Ladeira, 30/12/2026, noite (`rua-da-ladeira.html`)
+
+> Sobre rua-da-ladeira.html, eu gostei, poderia evoluir e ter a mesma composicao de diferentes planos na cena, podemos seguir com a yasmin de coques. poderia ter um menino tambem para compor uma dupla embora a yasmin seja a principal. E vai ter alguma cena em que eles usam algum ponto alto da lateira para admitirar a vista da cidade (deve ser consistente com o q existe no jogo). Algum outro NPC visitaria essa localidade em algum momento? Expanda sem deixar parecer forçado, use multiplos agentes
+
+**Como a coordenação leu.**
+
+- **Yasmin de coques** (A): votada.
+- **Largo:** ele gostou e não escolheu entre os dois. Segue "Na porta de casa" (B2), a preferência que a página já dizia. O outro desenho fica guardado como ideia de ângulo.
+- **Diferentes planos:** a cena ganha camadas com profundidade, como as outras do jogo, e mais de um enquadramento, aberto e próximo.
+- **Um menino** na dupla, com a Yasmin à frente.
+- **Vista do alto:** uma cena num ponto alto da ladeira, coerente com a cidade que o jogo já mostra. Isto troca a regra "ninguém comenta a vista" de `final.md`: pode comentar, como quem mora ali.
+- **Visitas:** outras pessoas do elenco passam pelo lugar com motivo próprio.
+- Fable 5.2 e Astra 6.3 criam separados, criticam um ao outro, e a coordenação fecha antes de implementar.
+
+## Crianças da ladeira e os jogos do celular (30/12/2026)
+
+> Para estender, alguma das crianças pode fazer comentários ou desafios sobre os jogos de celular também (ou ambas, você decide). fica como ideia
+
+**Situação:** ideia, sem compromisso de entrar. A coordenação decide se cabe.
+
+**Primeira leitura da coordenação.**
+
+- As duas crianças, cada uma do seu jeito: Samuel desafia, Yasmin discute a regra.
+- Partir dos três jogos que existem ("Cabe Mais Um", "Frescobol" e "Xô, Pombo!") e do que a pessoa jogou de verdade. Quem nunca abriu um jogo ouve outra fala, sem cobrança.
+- O Pingo já tem 10 pontos no "Xô, Pombo!", de uma rodada aberta com a pata. É o gancho mais natural.
+- O placar das crianças pode ficar a giz na parede da birosca. Elas não viram contato do celular nem entram na tabela do aplicativo.
+- Opcional, curto, sem prêmio e sem travar a missão.

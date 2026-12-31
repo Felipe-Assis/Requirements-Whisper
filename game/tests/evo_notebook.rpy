@@ -232,7 +232,7 @@ testsuite evo_notebook:
         pause 0.2
         assert eval not rw_nb2.tem("notebook_papo_st_mentora")
 
-    # Com o chat_balao do celular no projeto, a mesma conversa usa o desenho dele, inclusive nos grupos.
+    # A mensagem é a do celular (chat_balao), inclusive nos grupos.
     testcase papo_mostra_foto_e_audio:
         parameter cid = ["st_mentora", "grupo_startup"]
         $ contato_st_mentora = True
@@ -248,9 +248,31 @@ testsuite evo_notebook:
         pause 0.3
         $ rw_nb2_v = " ".join(rw_nb2.botoes("notebook_registros"))
         assert eval papo_nome(cid) in rw_nb2_v and "Ouvir" in rw_nb2_v
-        assert eval rw_nb2.tem("notebook_papo_foto_1") or renpy.has_screen("chat_balao")
+        assert eval rw_nb2.tem("chat_mensagem_1") and rw_nb2.tem("chat_audio_0")
         $ rw_nb2.cap("papo_foto_" + cid)
         pause 0.1
+
+    # Celular e notebook leem o mesmo registro: a novidade vista num aparelho some dos dois.
+    testcase novidade_some_dos_dois_aparelhos:
+        $ rw_app_apresentar("chegada_startup", "startup", 1)
+        $ conversa_entregar("st_mentora", "oi", "st_mentora", "Consegui a entrevista!")
+        assert eval {a["app"] for a in cel_avisos()} == {"granago", "papo"}
+        run Show("notebook_registros")
+        pause until screen "notebook_registros"
+        assert eval rw_nb2.tem("notebook_app_novo_granago") and "tem novidade" in rw_nb2.fala("notebook_app_granago")
+        $ rw_nb2.cap("mesa_novidade")
+        pause 0.1
+        click id "notebook_app_granago"
+        pause until screen "app_empresa"
+        click id "notebook_voltar"
+        pause until screen "notebook_registros"
+        assert eval not rw_nb2.tem("notebook_app_novo_granago") and "tem novidade" not in rw_nb2.fala("notebook_app_granago")
+        assert eval {a["app"] for a in cel_avisos()} == {"papo"}
+        # Lida no celular, a mensagem também não conta mais no notebook.
+        $ chat_abrir("st_mentora")
+        $ renpy.restart_interaction()
+        pause 0.2
+        assert eval cel_avisos() == [] and not rw_nb2.tem("notebook_papo_nao_lidas")
 
     testcase aplicativo_so_aparece_com_tela:
         $ rw_apps_eventos = {"chegada_startup": 1}

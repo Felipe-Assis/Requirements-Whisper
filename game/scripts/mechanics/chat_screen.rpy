@@ -3,56 +3,29 @@
 # UI/FLUXO DO CHAT (apenas screen + label)
 # -------------------------------
 # Dados: AMIGOS_DATA e CHAT_ROTEIROS. Histórico e escolhas ficam no save.
-# Estilos:  chat_log_viewport / chat_send_button / *_msg_frame -> ui/styles/chat_styles.rpy
+# Estilos:  cel_* -> scripts/mechanics/celular_home.rpy
 
 init python:
-    # Gancho para emotes no celular: provedores fn(contato_id, historico) que
-    # devolvem um displayable (cerca de 64x64) ou None. Sem provedor, nada
-    # aparece. O balão do retrato é o contexto; não há emote em toda mensagem.
-    CHAT_EMOTE_PROVEDORES = []
-
-    # Respostas roteirizadas curadas que ganham um emote ao lado do retrato:
-    # (contato, assunto, escolha ou None) -> tipo de VN_EMOTES. Autoral e curto:
-    # só vale para a última mensagem do contato, nunca por inferência do texto e
-    # nunca para resposta remota. Para ampliar, acrescente a chave e o tipo.
+    # Sinal no canto da foto, só para a última mensagem recebida e só quando há marca.
+    # O valor é o nome de um desenho da pasta de VN_EMOTE_ARTE, sem rosto.
+    # Respostas do roteiro: (contato, assunto, escolha ou None).
     CHAT_EMOTES_ROTEIRO = {
-        ("developer_requirements", "apresentacao", None): "alegria",
-        ("st_mentora", "apresentacao", None): "riso",
-        ("st_mobile", "apresentacao", None): "alegria",
+        ("developer_requirements", "apresentacao", None): "exclamacao",
+        ("st_mentora", "apresentacao", None): "gota",
+        ("st_mobile", "apresentacao", None): "exclamacao",
     }
+    # Mensagens que chegam pela história: (conversa, entrega de conversa_entregar).
+    CHAT_SINAIS = {}
 
-    def _chat_resposta_curada(cid, assunto_id, escolha_id):
-        assunto = next((a for a in CHAT_ROTEIROS.get(cid, []) if a["id"] == assunto_id), None)
-        if not assunto:
+    def chat_sinal(cid, tamanho=56):
+        mensagens = conversa_mensagens(cid)
+        if not persistent.vn_emotes or not mensagens or mensagens[-1]["autor"] == "user":
             return None
-        if escolha_id is None:
-            return assunto["resposta"]
-        opcao = next((o for o in assunto["opcoes"] if o["id"] == escolha_id), None)
-        return opcao["resposta"] if opcao else None
-
-    def chat_emote_roteiro(contato_id, historico):
-        icone = globals().get("vn_emote_icone")
-        if not icone:
-            return None
-        if not historico or historico[-1][0] != "assistant":
-            return None
-        ultima = historico[-1][1]
-        for (cid, assunto_id, escolha_id), tipo in CHAT_EMOTES_ROTEIRO.items():
-            if cid != contato_id:
-                continue
-            texto = _chat_resposta_curada(cid, assunto_id, escolha_id)
-            if texto is not None and __(texto) == ultima:
-                return icone(tipo, 56)
-        return None
-
-    CHAT_EMOTE_PROVEDORES.append(chat_emote_roteiro)
-
-    def chat_emote(contato_id):
-        for provedor in CHAT_EMOTE_PROVEDORES:
-            emote = provedor(contato_id, store.chat_history)
-            if emote is not None:
-                return emote
-        return None
+        entrega = mensagens[-1]["id"]
+        nome = CHAT_SINAIS.get((cid, entrega)) or next((n for (c, assunto, escolha), n in CHAT_EMOTES_ROTEIRO.items()
+            if c == cid and _chat_roteiro_id({"assunto": assunto, "escolha": escolha}, "assistant") == entrega), None)
+        arquivo = VN_EMOTE_ARTE.format(nome)
+        return Transform(arquivo, xysize=(tamanho, tamanho)) if nome and renpy.loadable(arquivo) else None
 
     def chat_rolar_para_o_fim(adj):
         # Chamado pelo viewport a cada layout. Só desce quando o conteúdo
@@ -61,6 +34,110 @@ init python:
             adj._rw_range = adj.range
             adj.change(adj.range)
 
+init python:
+    def chat_linhas():
+        """As mensagens da conversa aberta. O par antigo, sem hora, vale para saves de antes do Papo."""
+        mensagens = conversa_mensagens(store.chat_contato_ativo)
+        if len(mensagens) == len(store.chat_history) or store.chat_contato_ativo in CEL_GRUPOS:
+            return mensagens
+        return [{"id": str(i), "autor": "user" if autor == "user" else store.chat_contato_ativo, "texto": texto,
+                 "citacao": None, "foto": None, "audio": None, "semana": None, "hora": None}
+                for i, (autor, texto) in enumerate(store.chat_history)]
+
+    def chat_quando(mensagem):
+        if not mensagem["hora"]:
+            return ""
+        if mensagem["semana"] and mensagem["semana"] != cel_semana():
+            return __("semana {n}, {hora}").format(n=mensagem["semana"], hora=mensagem["hora"])
+        return mensagem["hora"]
+
+    def chat_valor_junto(texto):
+        # Espaço que não quebra: "R$" e o número ficam na mesma linha.
+        return texto.replace("R$ ", "R$\u00a0")
+
+    def chat_status():
+        cid = store.chat_contato_ativo
+        if cid in CEL_GRUPOS:
+            return ", ".join(im_nome(p) for p in CEL_GRUPOS[cid][1]) + " " + __("e você")
+        if not chat_roteiro_acessivel(cid):
+            return __("Indisponível agora")
+        return contato_recado(cid) or __("Disponível agora")
+
+    def chat_fundo_respostas():
+        # Reta em cima e com os cantos do aparelho embaixo, em qualquer altura.
+        return Fixed(Window(Null(), style="empty", background=Solid("#ffffff"), bottom_margin=58, xfill=True, yfill=True),
+                     Transform("gui/celular/rodape.png", crop=(0, 270, 612, 60), yalign=1.0))
+
+    # O balão de quem joga usa um tom claro da empresa; o texto continua escuro nos três.
+    def chat_balao_meu():
+        return {"startup": "#e6dcfb", "saude": "#d9e6fd", "corporativo": "#eedfe9"}.get(cel_rota(), "#dfe6ee")
+
+# Foto: caminho da imagem. Áudio: caminho do arquivo; o texto da mensagem é a transcrição.
+screen chat_balao(mensagem, indice, mensagens, tam):
+    $ meu = mensagem["autor"] == "user"
+    $ grupo = chat_contato_ativo in CEL_GRUPOS
+    $ quem = _("Você") if meu else im_nome(mensagem["autor"])
+    $ fundo = chat_balao_meu() if meu else "#ffffff"
+    $ citada = next((m for m in mensagens if m["id"] == mensagem["citacao"]), None) if mensagem["citacao"] else None
+    # Numa sequência da mesma pessoa, nome e retrato aparecem uma vez.
+    $ primeira = indice == 0 or mensagens[indice - 1]["autor"] != mensagem["autor"]
+    hbox:
+        xalign (1.0 if meu else 0.0)
+        spacing 8
+        if grupo and not meu:
+            if primeira:
+                add contato_redondo(mensagem["autor"], 52)
+            else:
+                null width 52
+        frame:
+            style "empty"
+            background rw_placa(fundo)
+            padding (18, 10)
+            xmaximum (460 if grupo else 510)
+            vbox:
+                spacing 4
+                if primeira or not grupo:
+                    text quem style "cel_escuro" size tam - 4 bold True color ("#4b5160" if meu else cel_cor()) substitute False
+                if citada:
+                    frame:
+                        style "empty"
+                        background Fixed(Solid("#0000000f"), Solid(cel_cor(), xsize=4))
+                        padding (14, 6, 10, 6)
+                        text ("%s: %s" % (__("Você") if citada["autor"] == "user" else im_nome(citada["autor"]), chat_valor_junto(citada["texto"]))) style "cel_escuro" size tam - 3 color "#3c4452" substitute False
+                if mensagem["foto"] and renpy.loadable(mensagem["foto"]):
+                    add Transform(mensagem["foto"], xysize=(420, 260), fit="cover") alt mensagem["texto"]
+                if mensagem["audio"] and renpy.loadable(mensagem["audio"]):
+                    textbutton _("Ouvir"):
+                        style "cel_folha_botao"
+                        id ("chat_audio_" + str(indice))
+                        action Play("sound", mensagem["audio"])
+                texto_destaque chat_valor_junto(chat_texto_literal(mensagem["texto"])) fundo fundo style "cel_escuro" size tam substitute False id ("chat_mensagem_" + str(indice))
+                if chat_quando(mensagem):
+                    hbox:
+                        xalign 1.0
+                        spacing 6
+                        # Um tique: enviada. Dois: alguém já respondeu.
+                        $ lida = meu and any(m["autor"] != "user" for m in mensagens[indice + 1:])
+                        text chat_quando(mensagem) style "cel_escuro" size (22 if texto_maior_ativo() else 18) color "#4b5160" yalign 0.5 substitute False:
+                            alt (chat_quando(mensagem) + ((", " + (__("lida") if lida else __("enviada"))) if meu else ""))
+                        if meu:
+                            fixed:
+                                xysize (32, 22)
+                                yalign 0.5
+                                add rw_icone("visto", "#4b5160", 22) id ("chat_tique_" + str(indice))
+                                if lida:
+                                    add rw_icone("visto", "#4b5160", 22) xpos 9 id ("chat_tique_lida_" + str(indice))
+
+screen chat_opcao(rotulo, acao, wid, tam):
+    button:
+        style "cel_folha_botao"
+        background rw_placa("#ffffff", cel_cor())
+        padding (18, 11)
+        xsize 560
+        id wid
+        action acao
+        text chat_valor_junto(rotulo) style "cel_folha_botao_text" size tam xalign 0.0 text_align 0.0 substitute False
+
 # --- TELA DE CHAT ---
 screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="images/characters/developer_requirements/portrait.png"):
     modal True
@@ -68,193 +145,152 @@ screen chat_with_backend(char_name=NOME_DEVELOPER_REQUIREMENTS, char_image="imag
 
     default chat_adj = ui.adjustment(ranged=chat_rolar_para_o_fim)
     $ maior = texto_maior_ativo()
-    $ tam = 28 if maior else 22
+    $ tam = 28 if maior else 23
+    $ grupo = chat_contato_ativo in CEL_GRUPOS
     # Saves com o chat aberto podem conservar o caminho antigo no argumento.
     $ retrato_atual = AMIGOS_DATA.get(chat_contato_ativo, {}).get("portrait", char_image)
     $ contato_disponivel = chat_roteiro_acessivel(chat_contato_ativo)
     $ assuntos = chat_roteiro_assuntos(chat_contato_ativo)
     $ opcoes = chat_roteiro_opcoes(chat_contato_ativo)
     $ pendente_local = chat_roteiro_pendente(chat_contato_ativo)
+    $ mensagens = chat_linhas()
+    $ resumo = "" if grupo else chat_contexto_resumo()
+    $ faixa = chat_contato_ativo == "joice" and encontro_situacao() not in (None, "fechado")
 
     if pendente_local:
         timer 1.0 action Function(ui_manter_tela, chat_roteiro_entregar, chat_contato_ativo, pendente_local)
 
-    add Solid("#000000b0")
+    key "game_menu" action Return()
+    use celular_corpo(papel=AlphaMask(Fixed(Solid("#e8ecef"), Solid(cel_cor(), ysize=150), xysize=(612, 1008)), "gui/celular/mascara.png")):
+        text ("%02d:%02d" % (game_hour, game_minute)) style "cel_texto" size 21 bold True pos (34, 14) id "chat_hora"
+        hbox:
+            pos (12, 42)
+            spacing 12
+            button:
+                style "cel_botao"
+                background None
+                padding (8, 24)
+                yalign 0.5
+                id "chat_fechar"
+                alt _("Fechar a conversa")
+                action Return()
+                add rw_icone("volta", "#ffffff", 40)
+            if not grupo:
+                fixed:
+                    xysize (88, 88)
+                    yalign 0.5
+                    add rw_placa_redonda("#ffb7ce" if faixa and namorando() else "#ffffff", 92) offset (-2, -2)
+                    add AlphaMask(Transform(rosto_vivo(retrato_atual), xysize=(88, 88), fit="cover"), Transform("gui/celular/redondo.png", xysize=(88, 88))) id "chat_retrato"
+                    if chat_contato_ativo == "joice" and namorando():
+                        add "gui/finais/coracao.png" xysize (40, 40) pos (60, 58) id "chat_coracao"
+                    $ sinal = chat_sinal(chat_contato_ativo)
+                    if sinal:
+                        add sinal pos (60, -20) id "chat_emote"
+                # O sinal passa da foto: este espaço evita que ele encoste no nome.
+                null width 10
+            vbox:
+                yalign 0.5
+                xmaximum 398
+                text "[char_name]" style "cel_texto" size (34 if maior else 30) bold True
+                text chat_status() style "cel_texto" size (24 if maior else 20) id "chat_status_contato" substitute False
 
-    # Aparelho: corpo escuro, barra de estado (hora ficcional, sinal e bateria
-    # ilustrativos; nada disso é mecânica) e o conteúdo da conversa. O status
-    # do contato e o modo da conversa são os dados reais.
-    frame:
-        align (0.5, 0.5)
-        background Solid("#05080b")
-        padding (18, 14)
-        xsize 880
-        vbox:
-            spacing 10
-            add Solid("#1c2833") xysize (120, 8) xalign 0.5
+        # As respostas têm a altura do que mostram; a conversa fica com o resto.
+        side "t c b":
+            ypos 150
+            xysize (612, 858)
+            yfill True
+            vbox:
+                if faixa:
+                    use encontro_faixa(contato_disponivel)
+                if resumo:
+                    frame:
+                        style "empty"
+                        background Solid("#fff3cf")
+                        padding (22, 8)
+                        xsize 612
+                        text resumo style "cel_escuro" size (24 if maior else 20) id "chat_resumo" substitute False
             frame:
-                background Solid("#16212b")
-                padding (22, 6)
-                xsize 844
-                hbox:
-                    xfill True
-                    text ("%02d:%02d" % (game_hour, game_minute)) size 20 color "#d9e3ea" yalign 0.5 id "chat_hora"
-                    hbox:
-                        xalign 1.0
-                        yalign 0.5
-                        spacing 14
-                        # Sinal: quatro barras. Bateria: contorno e carga. Só ilustração.
-                        hbox:
-                            spacing 3
-                            yalign 1.0
-                            for h in (6, 10, 14, 18):
-                                add Solid("#d9e3ea") xysize (5, h) yalign 1.0
-                        hbox:
-                            spacing 2
-                            yalign 0.5
-                            frame:
-                                background Solid("#d9e3ea")
-                                padding (2, 2)
-                                frame:
-                                    background Solid("#16212b")
-                                    padding (2, 2)
-                                    add Solid("#62cf86") xysize (22, 10)
-                            add Solid("#d9e3ea") xysize (3, 8) yalign 0.5
-
+                style "empty"
+                xsize 612
+                left_padding 12
+                viewport:
+                    id "chat_log"
+                    xsize 594
+                    yadjustment chat_adj
+                    draggable True
+                    mousewheel True
+                    pagekeys True
+                    scrollbars "vertical"
+                    vscrollbar_keyboard_focus True
+                    vscrollbar_unscrollable "hide"
+                    vscrollbar_base_bar Solid("#cfd5da")
+                    vscrollbar_thumb Solid("#5d6472")
+                    vscrollbar_hover_thumb Solid("#17141f")
+                    vscrollbar_xsize 12
+                    vbox:
+                        spacing 10
+                        xsize 572
+                        null height 4
+                        if not mensagens and contato_disponivel:
+                            text _("Escolha um assunto abaixo para começar a conversa.") style "cel_escuro" size tam
+                        for indice, mensagem in enumerate(mensagens):
+                            use chat_balao(mensagem, indice, mensagens, tam)
+                        if pendente_local:
+                            text _("[char_name] está digitando...") style "cel_escuro" size tam - 2 italic True color "#3c4452" id "chat_digitando_local"
+                        null height 6
             frame:
-                style "nb_painel"
-                padding (30, 22)
-                xsize 844
+                style "empty"
+                id "chat_respostas"
+                background chat_fundo_respostas()
+                xsize 612
+                ymaximum 430
+                padding (22, 14, 14, 28)
                 vbox:
-                    spacing 12
-
-                    hbox:
-                        xsize 784
-                        spacing 18
-                        fixed:
-                            xysize (88, 88)
-                            yalign 0.5
-                            if chat_contato_ativo == "joice" and namorando():
-                                add Solid("#e27a9f") xysize (96, 96) offset (-4, -4)
-                            add Transform(rosto_vivo(retrato_atual), xysize=(88, 88), fit="contain") id "chat_retrato"
-                            $ emote_celular = chat_emote(chat_contato_ativo)
-                            if emote_celular is not None:
-                                add emote_celular pos (50, -16) id "chat_emote"
-                            if chat_contato_ativo == "joice" and namorando():
-                                add "gui/finais/coracao.png" xysize (40, 40) pos (60, 58) id "chat_coracao"
-                        vbox:
-                            yalign 0.5
-                            spacing 2
-                            text "[char_name]" style "nb_titulo" size 34
-                            hbox:
-                                spacing 8
-                                # Disponibilidade escrita e em cor; o ponto só reforça.
-                                add Solid(("#62cf86" if contato_disponivel else "#7d8894")) xysize (12, 12) yalign 0.5
-                                text (_("Disponível agora") if contato_disponivel else _("Indisponível agora")) style "nb_dica" size 20 id "chat_status_contato"
-                            text chat_mode_status style "nb_dica" size 20 xmaximum 560
-                            text chat_contexto_resumo() style "nb_dica" size 20 xmaximum 560
-                        textbutton _("Fechar"):
-                            style "nb_botao"
-                            xalign 1.0
-                            yalign 0.5
-                            id "chat_fechar"
-                            action Return()
-
-                    if chat_contato_ativo == "joice" and encontro_situacao() not in (None, "fechado"):
-                        use encontro_faixa(contato_disponivel)
-
-                    viewport:
-                        style "chat_log_viewport"
-                        style_prefix "nb"
-                        id "chat_log"
-                        ysize ((390 if maior else 420) - (76 if chat_contato_ativo == "joice" and encontro_situacao() not in (None, "fechado") else 0))
-                        yadjustment chat_adj
-                        draggable True
-                        mousewheel True
-                        pagekeys True
-                        vscrollbar_keyboard_focus True
-                        scrollbars "vertical"
-                        vscrollbar_unscrollable "hide"
-
-                        vbox:
-                            spacing 10
-                            xsize 760
-                            if not chat_history:
-                                text _("Escolha um assunto abaixo para começar a conversa.") style "nb_texto" size tam color "#c0c8d0"
-                            # Autor escrito acima de cada balão; lado e cor só reforçam.
-                            for indice, (autor, msg) in enumerate(chat_history):
-                                if autor == "user":
-                                    vbox:
-                                        xalign 1.0
-                                        spacing 2
-                                        text _("Você") style "chat_autor_text" xalign 1.0
-                                        frame:
-                                            style "user_msg_frame"
-                                            texto_destaque chat_texto_literal(msg) fundo "#24425e" style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
-                                else:
-                                    vbox:
-                                        xalign 0.0
-                                        spacing 2
-                                        text "[char_name]" style "chat_autor_text"
-                                        frame:
-                                            style "assistant_msg_frame"
-                                            texto_destaque chat_texto_literal(msg) fundo "#2a333d" style "nb_texto" size tam substitute False id ("chat_mensagem_" + str(indice))
-
-                    if pendente_local:
-                        text _("[char_name] está digitando...") style "nb_dica" size tam id "chat_digitando_local"
-
-                    # Compositor: assuntos e respostas ficam numa área própria,
-                    # visível também quando o histórico está vazio.
-                    add Solid("#99ccff55") ysize 2 xsize 784
-                    if not contato_disponivel:
-                        text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "nb_dica"
+                    spacing 10
+                    if grupo:
+                        text _("Ler sem responder é normal.") style "cel_escuro" size tam - 2 color "#3c4452"
+                    elif not contato_disponivel:
+                        text _("Esta pessoa está indisponível agora. Você pode ler o histórico e conversar depois.") style "cel_escuro" size tam
                     elif not pendente_local:
                         if opcoes or assuntos:
-                            text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "nb_texto" size tam
+                            text (_("Como responder?") if opcoes else _("Sobre o que conversar?")) style "cel_escuro" size tam - 2 color "#3c4452"
                             viewport:
                                 id "chat_escolhas_rolagem"
-                                style_prefix "nb"
-                                ymaximum (170 if maior else 150)
+                                viewport_yfill False
                                 yinitial 0.0
                                 mousewheel True
                                 draggable True
                                 scrollbars "vertical"
                                 vscrollbar_keyboard_focus True
+                                vscrollbar_unscrollable "hide"
+                                vscrollbar_base_bar Solid("#dcdfe5")
+                                vscrollbar_thumb Solid("#5d6472")
+                                vscrollbar_hover_thumb Solid("#17141f")
+                                vscrollbar_xsize 12
                                 vbox:
-                                    spacing 8
-                                    xsize 760
+                                    spacing 10
+                                    xsize 562
                                     if opcoes:
                                         for opcao in opcoes:
-                                            textbutton __(opcao["texto"]):
-                                                style "chat_assunto_button"
-                                                text_size tam
-                                                id ("chat_escolha_" + opcao["id"])
-                                                action Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, opcao["assunto_id"], opcao["id"])
+                                            use chat_opcao(__(opcao["texto"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, opcao["assunto_id"], opcao["id"]), "chat_escolha_" + opcao["id"], tam)
                                     else:
                                         for assunto in assuntos:
-                                            textbutton __(assunto["titulo"]):
-                                                style "chat_assunto_button"
-                                                text_size tam
-                                                id ("chat_assunto_" + assunto["id"])
-                                                action Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"])
+                                            use chat_opcao(__(assunto["titulo"]), Function(ui_manter_tela, chat_roteiro_escolher, chat_contato_ativo, assunto["id"]), "chat_assunto_" + assunto["id"], tam)
                         elif chat_despediu:
-                            text _("Vocês já se despediram. Para falar de outra coisa, abra a conversa de novo.") style "nb_texto" size tam id "chat_despedida"
+                            text _("Vocês já se despediram. Para falar de outra coisa, abra a conversa de novo.") style "cel_escuro" size tam id "chat_despedida"
                         else:
-                            text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "nb_texto" size tam
+                            text _("Por enquanto, vocês colocaram a conversa em dia. Novos assuntos aparecem ao longo da história.") style "cel_escuro" size tam
 
-                    text (_("Arraste o histórico para reler.") if renpy.variant("touch") else _("PgUp/PgDn rolam o histórico · Setas escolhem · Enter confirma · Esc volta.")):
-                        style "nb_dica"
-
-    key "game_menu" action Return()
-
-# --- LABEL EXEMPLO DE USO ---
 # --- LABEL GENÉRICO DE CHAT ---
 label chat_amigo:
+    # Durante a fala abaixo dá para abrir a mochila e conversar com outra pessoa no Papo.
+    # Por isso o contato fica guardado aqui, e a conversa só abre depois da fala.
+    $ renpy.dynamic("chat_cid", "char_name", "char_image", "amigo_info")
+    $ chat_cid = amigo_selecionado
     $ joice_pontos_acertar()
-    $ chat_abrir(amigo_selecionado)
     python:
         # Busca os dados do amigo selecionado
-        amigo_info = AMIGOS_DATA.get(amigo_selecionado, None)
+        amigo_info = AMIGOS_DATA.get(chat_cid, None)
         if amigo_info:
             char_name = amigo_info["name"]
             char_image = amigo_info["portrait"]
@@ -262,10 +298,12 @@ label chat_amigo:
         else:
             char_name = _("Contato")
             char_image = "images/characters/doutora_1/portrait.png"
-    if chat_roteiro_acessivel(amigo_selecionado):
+    if chat_roteiro_acessivel(chat_cid):
         "Você decide conversar com [char_name]."
     else:
         "Você abre a conversa com [char_name] para reler. Não dá para mandar mensagem agora."
+    $ amigo_selecionado = chat_cid = globals().get("chat_cid") or amigo_selecionado
+    $ chat_abrir(chat_cid)
     call screen chat_with_backend(char_name=char_name, char_image=char_image)
     $ chat_fechar()
     "Você fecha o app de conversas."

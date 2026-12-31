@@ -74,11 +74,8 @@ init python:
 
     def notebook_papo_abrir(cid):
         # O mesmo caminho do celular: importa o histórico antigo e marca como lida.
-        if cid in AMIGOS_DATA or renpy.has_screen("chat_balao"):
-            joice_pontos_acertar()
-            chat_abrir(cid)
-        else:
-            conversa_ler(cid)
+        joice_pontos_acertar()
+        chat_abrir(cid)
         renpy.retain_after_load()
         notebook_ir(contato_id=cid)
 
@@ -182,6 +179,8 @@ screen notebook_mesa(cores, estilo, tam):
                     text __(bilhete) style "caderno_texto" size tam id "notebook_bilhete"
 
         $ apps = notebook_apps_prontos()
+        # O registro é o do celular: abrir num aparelho tira a marca dos dois.
+        $ novidades = {app for app, _aviso in rw_apps_avisos(rota if projeto else None, agenda_semana_visivel())["avisos"]}
         if apps:
             hbox:
                 pos (40, 500)
@@ -199,7 +198,7 @@ screen notebook_mesa(cores, estilo, tam):
                         background Transform(Flatten(rw_placa("#0b1115")), alpha=0.4)
                         hover_background rw_placa(cores["barra"], "#ffffff")
                         id ("notebook_app_" + app)
-                        alt (nome_app + ", " + __("aplicativo"))
+                        alt (nome_app + ", " + __("aplicativo") + ((", " + __("tem novidade")) if app in novidades else ""))
                         action Function(notebook_app_abrir, app, tela)
                         vbox:
                             xalign 0.5
@@ -212,6 +211,12 @@ screen notebook_mesa(cores, estilo, tam):
                                     add Transform(HUD_ROTA_MARCA[rota][0], xysize=(60, 60), fit="contain") align (0.5, 0.5)
                                 else:
                                     add rw_icone(icone_app, cores["cor"], 46, align=(0.5, 0.5))
+                                if app in novidades:
+                                    frame:
+                                        background rw_placa("#c62f3d")
+                                        padding (10, 2)
+                                        pos (46, -12)
+                                        text _("Novo") font gui.notebook_font size 20 color "#ffffff" bold True alt "" id ("notebook_app_novo_" + app)
                             text nome_app font gui.notebook_font size (tam - 6) color "#ffffff" xalign 0.5 text_align 0.5 alt ""
 
 
@@ -441,7 +446,6 @@ screen notebook_papo(contato_id, papo_rolagem, cores, estilo, tam):
 
 screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
     $ mensagens = conversa_mensagens(cid)
-    $ por_id = {m["id"]: m for m in mensagens}
     $ contato = cid in AMIGOS_DATA
     $ em_dia = contato and chat_contato_ativo == cid
     $ pendente = chat_roteiro_pendente(cid) if em_dia else None
@@ -473,37 +477,7 @@ screen notebook_conversa(cid, papo_rolagem, cores, estilo, tam):
                         if m["semana"] and m["semana"] != semana_anterior:
                             text __("Semana {n}").format(n=m["semana"]) style "caderno_dica" size (tam - 8) xalign 0.5
                         $ semana_anterior = m["semana"]
-                        # chat_balao é a mensagem do celular. Ele lê a conversa ativa para saber se é grupo.
-                        if renpy.has_screen("chat_balao") and chat_contato_ativo == cid:
-                            use expression "chat_balao" pass (m, i, mensagens, tam)
-                        else:
-                            $ minha = m["autor"] == "user"
-                            frame:
-                                xalign (1.0 if minha else 0.0)
-                                xmaximum 700
-                                xfill False
-                                background rw_placa(cores["suave"] if minha else "#ffffff")
-                                padding (20, 12)
-                                vbox:
-                                    spacing 4
-                                    # Quem falou vem escrito; lado e cor só reforçam.
-                                    text (__("Você") if minha else im_nome(m["autor"])) style "caderno_texto" size (tam - 6) bold True color cores["cor"]
-                                    if m["citacao"] in por_id:
-                                        frame:
-                                            background pal_caixa("#f1f2f2", barra=cores["cor"])
-                                            padding (18, 8, 12, 8)
-                                            text chat_texto_literal(por_id[m["citacao"]]["texto"]) style "caderno_dica" size (tam - 6) substitute False
-                                    if m["foto"] and renpy.loadable(m["foto"]):
-                                        add Transform(m["foto"], xysize=(420, 260), fit="cover") alt m["texto"] id ("notebook_papo_foto_" + str(i))
-                                    if m["audio"] and renpy.loadable(m["audio"]):
-                                        textbutton _("Ouvir"):
-                                            style (estilo + "_botao")
-                                            text_size (tam - 2)
-                                            id ("notebook_papo_audio_" + str(i))
-                                            action Play("sound", m["audio"])
-                                    text chat_texto_literal(m["texto"]) style "caderno_texto" size tam substitute False
-                                    if m["hora"]:
-                                        text m["hora"] style "caderno_dica" size (tam - 10)
+                        use chat_balao(m, i, mensagens, tam)
         if contato:
             $ opcoes = chat_roteiro_opcoes(cid) if em_dia else []
             $ assuntos = chat_roteiro_assuntos(cid) if em_dia else []
@@ -590,38 +564,39 @@ screen notebook_favores(cores, tam):
                                 text _("A tigela foi entregue à pessoa responsável.") style "caderno_dica" size (tam - 5)
 
 
-# O que falta, onde, com quem e até quando. Os dados são da 2A (favor_aonde, favor_a_devolver e o mapa_aonde).
+# O que falta, onde, com quem e até quando.
 screen notebook_favor_aonde(favor, cores, tam):
-    if hasattr(store, "favor_aonde"):
-        $ onde = favor_aonde(favor["id"]) if not favor["concluido"] else None
-        $ devolver = favor_a_devolver(favor["id"])
-        if onde or devolver:
-            frame:
-                background Solid(cores["suave"])
-                padding (16, 12)
-                xfill True
-                vbox:
-                    spacing 6
-                    if onde:
-                        text (_("Agora: ") + onde["etapa"]) style "caderno_texto" size (tam - 2) bold True substitute False id ("favor_agora_" + favor["id"])
-                        if onde["gente"]:
-                            hbox:
-                                spacing 10
-                                for cid in onde["gente"][:3]:
-                                    add im_retrato(cid, 64)
-                        text onde["sala"] style "caderno_texto" size (tam - 4) bold True substitute False
-                        text onde["quando"] style "caderno_texto" size (tam - 4) substitute False
-                        text onde["custo"] style "caderno_dica" size (tam - 5) substitute False
-                        if onde["motivo"]:
-                            text onde["motivo"] style "caderno_texto" size (tam - 4) bold True substitute False id ("favor_motivo_" + favor["id"])
-                    for nome, dono in devolver:
-                        text __("O que ficou comigo: {nome}, de {dono}.").format(nome=nome, dono=dono) style "caderno_texto" size (tam - 4) substitute False
-                    if onde:
-                        textbutton _("Ver no mapa"):
-                            style "caderno_botao"
-                            text_size (tam - 2)
-                            id ("favor_mapa_" + favor["id"])
-                            action Show("mapa_aonde", favor_id=favor["id"])
+    $ onde = favor_aonde(favor["id"])
+    $ devolver = favor_a_devolver(favor["id"])
+    # Depois de concluído e sem nada a devolver, a continuação é só um convite.
+    $ convite = favor["concluido"] and not devolver and onde and onde["id"] == "continuidade"
+    if onde or devolver:
+        frame:
+            background Solid(cores["suave"])
+            padding (16, 12)
+            xfill True
+            vbox:
+                spacing 6
+                if onde:
+                    text ((__("Se der vontade: ") if convite else __("Agora: ")) + onde["etapa"]) style "caderno_texto" size (tam - 2) bold True substitute False id ("favor_agora_" + favor["id"])
+                    if onde["gente"]:
+                        hbox:
+                            spacing 10
+                            for cid in onde["gente"][:3]:
+                                add im_retrato(cid, 64)
+                    text onde["sala"] style "caderno_texto" size (tam - 4) bold True substitute False
+                    text onde["quando"] style "caderno_texto" size (tam - 4) substitute False
+                    text onde["custo"] style "caderno_dica" size (tam - 5) substitute False
+                    if onde["motivo"]:
+                        text onde["motivo"] style "caderno_texto" size (tam - 4) bold True substitute False id ("favor_motivo_" + favor["id"])
+                for nome, dono in devolver:
+                    text __("O que ficou comigo: {nome}, de {dono}.").format(nome=nome, dono=dono) style "caderno_texto" size (tam - 4) substitute False
+                if onde:
+                    textbutton _("Ver no mapa"):
+                        style "caderno_botao"
+                        text_size (tam - 2)
+                        id ("favor_mapa_" + favor["id"])
+                        action Show("mapa_aonde", favor_id=favor["id"])
 
 
 screen notebook_conquistas_pagina(cores, tam):
