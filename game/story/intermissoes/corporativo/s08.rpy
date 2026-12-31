@@ -101,9 +101,9 @@ label im_corporativo_s8_observar_central:
     menu (tipo="conversa"):
         "Supervisor da noite" "E esse Compasso muda o quê pra gente?" id im_corporativo_s8_observar_central_f53c0f30
         "Para resolver, ele pede uma descrição. Tem modelo pronto.":
-            "Supervisor da noite" "Então eu gasto uns segundos a mais pra fechar. Se o modelo prestar, justo."
+            "Supervisor da noite" "Gasto uns segundos pra fechar, mas aí o pessoal lê a solução sem ligar, né?"
         "Quem abriu o chamado acompanha tudo sem ligar para cá.":
-            "Supervisor da noite" "Então vai ter menos gente ligando pra perguntar do chamado."
+            "Supervisor da noite" "Então vai tocar menos telefone. E a gente escreve a solução naqueles modelos, né?"
     "Supervisor da noite" "Só que ninguém aqui viu os tais modelos de descrição. E às quatro da manhã quem cai na tela nova é a gente."
     "{i}Ele está cansado de ser o último a saber.{/i}"
     "Supervisor da noite" "Segunda, quando vocês sentarem com a [NOME_CO_SUPERVISORA], fala da noite. A gente também atende."

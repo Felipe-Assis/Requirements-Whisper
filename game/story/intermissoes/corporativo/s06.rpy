@@ -106,7 +106,7 @@ label im_corporativo_s6_conversar_co_mentora:
     $ cam25_sai()
     menu (tipo="conversa"):
         co_mentora "E para você, como foi receber a revisão?" id im_corporativo_s6_conversar_co_mentora_8aa79b03
-        "O nome do teste pareceu pequeno, até ele explicar.":
+        "Achei bobeira trocar o nome do teste. Aí ele explicou.":
             show co_mentora thinking at corp_pos(1010, 0.62)
             $ corp_foco("co_mentora", 1.20, t=2.4, desfoque=4.0)
             co_mentora "É que quem for ler esse nome daqui a uns anos não vai ter para quem perguntar. Ele sabe bem como é isso."

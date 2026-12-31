@@ -144,7 +144,7 @@ label im_corporativo_s3_observar_central:
     menu (tipo="conversa"):
         co_supervisora "E eu nunca pensei que do seu lado tinha um técnico parado na base o dia inteiro." id im_corporativo_s3_observar_central_6c1cfa3f
         "O que o técnico já tenta antes de ligar?":
-            co_solicitante "Desconecta, reconecta, reinicia. Tudo o que o rapaz acabou de mandar fazer."
+            co_solicitante "Desconecta, reconecta, reinicia. Agora, apagar o perfil foi novidade pra mim."
         "Quanto tempo a central gasta repetindo isso?":
             co_supervisora "Uns sete minutos por ligação. Hoje já foram três."
     show co_solicitante neutral at corp_pos(1180, 0.54)
@@ -183,7 +183,7 @@ label im_corporativo_s3_conversar_co_dev:
         "Mostra para ele antes de terça.":
             co_dev "Antes? Aí ele chega com a resposta pronta, e eu sem o susto."
         "Prefiro ouvir os dois na terça.":
-            co_dev "Muito diplomático! Você anda tempo demais com a [NOME_CO_MENTORA]."
+            co_dev "Ih, que diplomacia! Você anda tempo demais com a [NOME_CO_MENTORA]."
     show co_dev neutral at corp_pos(690, 0.60)
     $ corp_foco("co_dev", 1.18, t=2.0)
     co_dev "Tudo bem, tudo bem. Mas o foguete fica! O foguete é inegociável."

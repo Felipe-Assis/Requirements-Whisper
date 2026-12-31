@@ -139,7 +139,7 @@ label im_corporativo_s4_conversar_co_mentora:
         co_mentora "E você, o que achou de conduzir aquela conversa?" id im_corporativo_s4_conversar_co_mentora_b394bfb4
         "O difícil foi não prometer antes de saber o tamanho.":
             co_mentora "Eu vi você segurando. Já prometi muita coisa só para a reunião acabar."
-        "Tive medo de parecer má vontade.":
+        "Fiquei com medo de acharem que era má vontade.":
             co_mentora "Eu ainda tenho. Por isso levo a conta escrita."
     show co_mentora thinking at corp_pos(1060, 0.56)
     co_mentora "Eu aprendi isso como atendente. Tudo o que a gente pedia, a TI dizia que não dava, e ninguém explicava por quê."

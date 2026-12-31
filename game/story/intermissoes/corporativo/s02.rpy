@@ -133,7 +133,7 @@ label im_corporativo_s2_observar_central:
     co_supervisora "Só uma coisa: o nome dela não vai pra lugar nenhum. Nem pro caderno, nem pra documento, nem pra conversa lá na TI."
     menu (tipo="conversa"):
         co_supervisora "Eu só deixei você ver porque confio que você vai olhar pro problema, e não vai apontar pra ela." id im_corporativo_s2_observar_central_1822e978
-        "(Mostrar o que você anotou, sem nome nenhum.)":
+        "Olha aqui. Nem botei o nome dela.":
             show co_supervisora mesa_neutral at corp_mesa(1050, 155, 0.78)
             co_supervisora "Isso. É assim que a gente trata incidente aqui também."
         "Eu anotei a hora. Tiro também?":

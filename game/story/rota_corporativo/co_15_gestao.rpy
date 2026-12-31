@@ -124,7 +124,7 @@ label co_15_gestao:
             $ co_erro("co_ok_risco")
             co_legado "Em março eu não estou mais aqui. Quem ficar de plantão vai saber a hora de parar a carga? Já treinou como desfazer?"
             co_legado "Me deixar de sobreaviso é contar com a sorte, e sorte não entra em RFC."
-        "Ensaiar numa cópia de produção, com critério de parada e volta testada." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
+        "Ensaiar numa cópia, com parada e volta testadas." (ajuda=True, orientacao=_("Ensaiar em uma cópia, definir quando parar e testar a reversão reduz a incerteza da janela. Só listar o risco não demonstra que a equipe consegue detectá-lo e recuperar o sistema.")):
             $ co_acerto("co_ok_risco")
             show co_legado ilha_neutral at corp_tela
             co_legado "Isso. E com dado de verdade, porque aqueles 50 chamados que o [NOME_CO_DEV] escreveu na sexta são muito bonitinhos."

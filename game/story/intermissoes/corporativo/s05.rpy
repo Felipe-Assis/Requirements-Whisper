@@ -133,9 +133,11 @@ label im_corporativo_s5_observar_central:
     $ cam25_sai()
     menu (tipo="conversa"):
         "Assim quem ligou também entende.":
+            "Neusa" "E já sabe o que fazer quando entrar."
             "{i}Neusa levanta o polegar e já puxa a próxima ligação.{/i}"
         "\"Conforme solicitado\" não dizia nada.":
             "{i}Neusa ri sem som e risca a frase de novo, com mais força.{/i}"
+            "Neusa" "Pois é. E ainda ocupava uma linha inteira."
     "{i}Terceira ligação. Desta vez ela nem olha o papel.{/i}"
     show co_supervisora neutral at corp_pos(1070, 0.58) behind co_neusa
     $ corp_foco("co_supervisora", 1.20, t=2.4, desfoque=4.0)

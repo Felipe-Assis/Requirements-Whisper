@@ -109,7 +109,7 @@ label im_corporativo_s7_observar_central:
     menu (tipo="conversa"):
         "Neusa" "Senha, VPN, notebook... E a impressora? É metade da minha fila de sexta!" id im_corporativo_s7_observar_central_0f2782fb
         "Não tem mesmo. O que você escreve hoje?":
-            "Neusa" "Eu escrevo 'impressora reiniciada' umas vinte vezes. Com o modelo, era um clique e duas palavras."
+            "Neusa" "Sexta à tarde eu escrevo 'impressora reiniciada' umas vinte vezes. Com o modelo, era um clique e duas palavras."
         "Não tem mesmo. Por que tanta na sexta?":
             "Neusa" "Sexta de tarde todo mundo quer imprimir relatório. Aí a do quarto andar trava e a do sexto come papel."
     "{i}Você anota no caderno, sem nome: \"Modelo de descrição para impressora. Pedido da central. Pico na sexta à tarde.\"{/i}"
@@ -146,7 +146,7 @@ label im_corporativo_s7_conversar_co_mentora:
         "E o plano de volta?":
             co_mentora "Plano de volta não tinha. Tinha café e fé. Não recomendo."
         "Quem mandou continuar?":
-            co_mentora "Ninguém. Cada um achou que tinha sido o outro."
+            co_mentora "Ninguém. Nem plano de volta a gente tinha. Cada um achou que era o outro que mandava."
     co_mentora "No fim deu certo, mas ninguém lembra direito como. Isso me incomoda até hoje."
     $ corp_foco("co_mentora", 1.20, t=1.8)
     co_mentora "Por isso eu sou chata com roteiro, e a [NOME_CO_QUALIDADE] é chata com registro."
