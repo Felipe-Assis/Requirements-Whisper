@@ -88,6 +88,96 @@ translate english momento_o_aviso_dfe64d81:
     # "{i}Quando você sai, há um aviso escrito à mão no lugar: \"Confirme pedidos de matrícula no balcão\".{/i}"
     "{i}On your way out, there's a handwritten notice in its place: \"Confirm enrollment requests at the counter\".{/i}"
 
+# game/story/momentos_curtos.rpy:75
+translate english momento_a_lista_24729f93:
+
+    # "{i}Domingo à noite, na cozinha. A lista de compras ganhou café e continua presa por cima da escala da louça.{/i}"
+    "{i}Sunday evening in the kitchen. Coffee's on the shopping list now. The list is still covering the dish schedule.{/i}"
+
+# game/story/momentos_curtos.rpy:76
+translate english momento_a_lista_07411381:
+
+    # "{i}Você fez a escala em novembro, com QR code e tudo. Pessoas cadastradas: por enquanto, você.{/i}"
+    "{i}You made the dish schedule back in November, QR code and all. People signed up so far: you.{/i}"
+
+# game/story/momentos_curtos.rpy:264
+translate english momento_louca_de_hoje_430e920d:
+
+    # "{i}Domingo à noite. [NOME_NPC_ROOMMATE] está na pia, lavando a própria caneca, com espuma até o pulso. O resto da louça ainda não tem dono.{/i}"
+    "{i}Sunday evening. [NOME_NPC_ROOMMATE] is at the sink washing his own mug, up to his wrists in suds. The rest of the dishes are still up for grabs.{/i}"
+
+# game/story/momentos_curtos.rpy:270
+translate english momento_louca_de_hoje_78899a39:
+
+    # npc_roommate "Em novembro! Pediu senha, e eu assim, com a mão cheia de espuma. Só queria saber se era a minha vez."
+    npc_roommate "November! It wanted a password and I had suds all over my hands, like this. I just wanted to know if it was my turn."
+
+# game/story/momentos_curtos.rpy:273
+translate english momento_louca_de_hoje_4a5cae3f:
+
+    # npc_roommate "Mas e o estágio, tá como?" nointeract
+    npc_roommate "So how's the internship going?" nointeract
+
+# game/story/momentos_curtos.rpy:275
+translate english momento_louca_de_hoje_0b146195:
+
+    # npc_roommate "Dá pra ver. Você chega em casa falando dele antes de tirar o tênis."
+    npc_roommate "I can tell. You come home talking about it before you even get your shoes off."
+
+# game/story/momentos_curtos.rpy:277
+translate english momento_louca_de_hoje_af09ba50:
+
+    # npc_roommate "Duas semanas, pô! Eu levei mais que isso pra acertar o arroz, e você come até hoje."
+    npc_roommate "It's been two weeks! Took me longer than that to get rice right, and you still eat it."
+
+# game/story/momentos_curtos.rpy:279
+translate english momento_louca_de_hoje_f1db61da:
+
+    # npc_roommate "Fechou. Pega o pano, então. Secar não exige pensamento nenhum."
+    npc_roommate "Deal. Grab the towel, then. Drying takes zero thought."
+
+# game/story/momentos_curtos.rpy:280
+translate english momento_louca_de_hoje_255934fd:
+
+    # "{i}Com a mão pingando, ele aponta a geladeira com o cotovelo.{/i}"
+    "{i}His hand dripping, he points at the fridge with his elbow.{/i}"
+
+# game/story/momentos_curtos.rpy:281
+translate english momento_louca_de_hoje_2baf482f:
+
+    # npc_roommate "Escreve aí quem lava hoje. À caneta, bem grande, que é pra eu ler daqui."
+    npc_roommate "Write down who's doing the dishes today. In pen, nice and big so I can read it from here."
+
+# game/story/momentos_curtos.rpy:290
+translate english momento_louca_de_hoje_eb64c474:
+
+    # npc_roommate "Pô, o meu nome, e à caneta! Nem dá pra recorrer."
+    npc_roommate "Man, my name, in pen! I can't even appeal."
+
+# game/story/momentos_curtos.rpy:294
+translate english momento_louca_de_hoje_f6389798:
+
+    # npc_roommate "Assumiu por escrito! Agora não tem senha que te salve."
+    npc_roommate "You put it in writing! No password can save you now."
+
+# game/story/momentos_curtos.rpy:296
+translate english momento_louca_de_hoje_d0b22df5:
+
+    # npc_roommate "Em branco? Então quem escolhe é a louça."
+    npc_roommate "Blank? Guess the dishes get to pick, then."
+
+# game/story/momentos_curtos.rpy:301
+translate english momento_louca_de_hoje_8c84b248:
+
+    # "{i}O papel continua na geladeira, com o QR code inteiro e nenhum nome.{/i}"
+    "{i}The paper stays on the fridge, QR code intact and no name in sight.{/i}"
+
+# game/story/momentos_curtos.rpy:303
+translate english momento_louca_de_hoje_1ccc096a:
+
+    # "{i}A lista de compras vai para o lado. Da pia, dá para ler quem lava, sem encostar em nada.{/i}"
+    "{i}The shopping list moves over. From the sink, you can see whose turn it is without touching a thing.{/i}"
+
 translate english strings:
 
     # game/story/momentos_curtos.rpy:60
@@ -153,3 +243,35 @@ translate english strings:
     # game/story/momentos_curtos.rpy:316
     old "Colega: “Você confirmou, e o valor ficou.”"
     new "Colleague: “You confirmed it, and the amount stayed.”"
+
+    # game/story/momentos_curtos.rpy:265
+    old "{i}Você olha a escala, embaixo da lista de compras. Desta vez, pergunta.{/i}"
+    new "{i}You look at the schedule under the shopping list. This time you ask.{/i}"
+
+    # game/story/momentos_curtos.rpy:267
+    old "Quando foi a última vez que você abriu a escala que eu fiz?"
+    new "When was the last time you opened that dish schedule I made?"
+
+    # game/story/momentos_curtos.rpy:274
+    old "Cansa, mas estou gostando"
+    new "It's tiring, but I like it"
+
+    # game/story/momentos_curtos.rpy:276
+    old "Ainda não sei se levo jeito"
+    new "Still not sure I'm any good at it"
+
+    # game/story/momentos_curtos.rpy:278
+    old "Hoje eu não quero pensar nisso"
+    new "I'd rather not think about it today"
+
+    # game/story/momentos_curtos.rpy:285
+    old "{i}Tem uma caneta em cima da geladeira. O lugar que sobrou no papel é por cima do QR code.{/i}"
+    new "{i}There's a pen on top of the fridge. The only space left on the paper is right over the QR code.{/i}"
+
+    # game/story/momentos_curtos.rpy:287
+    old "Escrever [NOME_NPC_ROOMMATE!tu]"
+    new "Write [NOME_NPC_ROOMMATE!tu]"
+
+    # game/story/momentos_curtos.rpy:295
+    old "Deixar em branco"
+    new "Leave it blank"

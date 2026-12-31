@@ -22,25 +22,43 @@ translate english epilogo_menu_final_733607ed:
 translate english creditos_finais_1acc6199:
 
     # "Projeto desenvolvido como Visual Novel Educacional em Engenharia de Software."
-    "Projeto desenvolvido como Visual Novel Educacional em Engenharia de Software."
+    "An educational visual novel about software engineering."
 
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:92
 translate english creditos_finais_26529eda:
 
     # "Roteiro: Felipe Assis| Arte: IA | Programação: Felipe Assis | Personagens e história inspirados em vivências reais."
-    "Roteiro: Felipe Assis| Arte: IA | Programação: Felipe Assis | Personagens e história inspirados em vivências reais."
+    "Story: Felipe Assis | Art: AI | Programming: Felipe Assis | Characters and story inspired by real experiences."
 
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:93
 translate english creditos_finais_e52c3037:
 
     # "Agradecimentos especiais aos colegas, professores e todos que colaboraram direta ou indiretamente."
-    "Agradecimentos especiais aos colegas, professores e todos que colaboraram direta ou indiretamente."
+    "Special thanks to our classmates, professors and everyone who helped, directly or indirectly."
 
 # game/story/epilogue/scene_epilogo_conquistas_final.rpy:94
 translate english creditos_finais_28d38f67:
 
     # "Obrigado por jogar!"
-    "Obrigado por jogar!"
+    "Thanks for playing!"
+
+# game/story/epilogue/scene_epilogo_conquistas_final.rpy:90
+translate english scene_epilogo_conquistas_final_19017aea:
+
+    # "{i}Quando a última pessoa vai embora, [NOME_NPC_ROOMMATE] liga para a avó. Desde o susto com o número novo, ele liga de volta para todo mundo, até para ela.{/i}"
+    "{i}When the last guest leaves, [NOME_NPC_ROOMMATE] calls his grandma. Ever since that scare with the new number, he calls everyone back, even her.{/i}"
+
+# game/story/epilogue/scene_epilogo_conquistas_final.rpy:92
+translate english scene_epilogo_conquistas_final_8b354b8a:
+
+    # "{i}Quando você chega em casa, [NOME_NPC_ROOMMATE] está na cozinha, ao telefone com a avó. Desde o susto com o número novo, ele liga de volta para todo mundo, até para ela.{/i}"
+    "{i}When you get home, [NOME_NPC_ROOMMATE] is in the kitchen on the phone with his grandma. Ever since that scare with the new number, he calls everyone back, even her.{/i}"
+
+# game/story/epilogue/scene_epilogo_conquistas_final.rpy:128
+translate english creditos_finais_74b0f07e:
+
+    # "As imagens deste jogo (personagens, cenários e ilustrações) foram geradas com ferramentas de inteligência artificial, a partir de descrições e referências escolhidas para o projeto."
+    "The images in this game (characters, backgrounds and illustrations) were generated with AI tools using descriptions and references chosen for the project."
 
 translate english strings:
 
@@ -62,3 +80,6 @@ translate english strings:
     old "Ver na moldura"
     new "View in frame"
 
+    # game/story/epilogue/scene_epilogo_conquistas_final.rpy:109
+    old "[epi_vaga_fala]"
+    new "[epi_vaga_fala]"

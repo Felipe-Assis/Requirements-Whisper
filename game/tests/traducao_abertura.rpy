@@ -38,39 +38,39 @@ testsuite traducao_abertura:
 
     testcase caminho_novo_em_ingles_usa_o_id_da_fala_da_vaga_saude:
         advance until screen "choice"
-        click "Ir direto ao currículo"
+        click "Skip to your résumé"
         advance until screen "curriculo_inicial"
         click id "curriculo_genero_Outro"
         click id "curriculo_continuar"
         advance until screen "choice"
-        click "Responder depois"
+        click "Reply later"
         advance until screen "portal_vagas"
         click id "portal_detalhes_saude"
         click id "portal_candidatar"
         click id "portal_motivo_usar"
         click id "portal_confirmar"
-        advance until "Projeto: Desenvolvimento do ByeByeFumo"
+        advance until "Project: Develop ByeByeFumo"
         assert eval rw_tl_no_atual() == "scene_1_quarto_391c4e45"
         assert eval rw_tl_tem_traducao("scene_1_quarto_391c4e45")
         advance until screen "convite_resposta"
         click id "convite_continuar"
-        advance until "Você termina de ler o convite"
+        advance until "You finish reading the invitation"
         assert eval rw_tl_no_atual() == "scene_1_quarto_a31140ae" and rw_tl_tem_traducao("scene_1_quarto_a31140ae")
         advance until screen "tutorial_passo"
         click id "tutorial_pular"
-        advance until "Tudo pronto."
+        advance until "All set."
         assert eval rw_tl_no_atual() == "scene_1_quarto_1cfa7337" and rw_tl_tem_traducao("scene_1_quarto_1cfa7337")
 
     testcase fallback_antigo_em_ingles_mantem_o_id_da_fala_do_corporativo:
         run Jump("rw_tl_vaga_legada")
         advance until screen "choice"
-        click "3. Estágio"
-        advance until "Estabilidade, benefícios"
+        click "3. Maintain legacy systems"
+        advance until "Stability, benefits"
         assert eval rw_tl_no_atual() == "scene_1_quarto_824b7f29" and rw_tl_tem_traducao("scene_1_quarto_824b7f29")
 
     testcase fallback_antigo_da_saude_nao_repete_o_id_do_caminho_novo:
         run Jump("rw_tl_vaga_legada")
         advance until screen "choice"
-        click "1. Participar"
-        advance until "Projeto: Desenvolvimento do ByeByeFumo"
+        click "1. Help build"
+        advance until "Project: Develop ByeByeFumo"
         assert eval rw_tl_no_atual() != "scene_1_quarto_391c4e45"
