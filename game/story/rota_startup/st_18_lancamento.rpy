@@ -33,40 +33,40 @@ label st_18_lancamento:
     $ cam25_sai(1.0)
     call pista_lembrar("st_p_loja") from _pl_st18_rollout
 
+    # De perto: quem pergunta é o Otávio, e ninguém fica atrás das opções.
+    $ cam25_corta()
+    hide st_mentora
+    hide st_mobile
+    show st_techlead neutral at planos_posicao(right_zoom)
+    show screen st_regra(_("GranaGo 1.0"), _("Enviada às lojas na quinta passada. Falta a resposta.\nQuarta: começa o semestre. Quinta: demo day."))
+    with corte_com_gente
     menu (tipo="trabalho", questao="st_d18_rollout"):
-        "Como liberar a 1.0?"
+        "Como liberar a exclusão nova?"
 
-        "Com a 1.0 já enviada, esperar a aprovação das lojas. Ligar a exclusão nova por feature flag, aos poucos (10%%, 50%%, 100%%), e acompanhar falhas e tempo de abertura da lista." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
-            $ st_decidir("st_d18_rollout", True)
-            show st_techlead neutral at st_lugar("canto")
-            st_techlead "Isso. Se der problema com 10%%, pega pouca gente. A gente desliga a novidade e respira."
-            st_mobile "E com a flag eu desligo a exclusão nova sem mandar outra versão pra loja. Fechou."
-
-        "Liberar para 100%% hoje à noite, de uma vez, para os números subirem antes do demo day.":
+        "Depois da aprovação, 100%% no dia. Meço os cadastros.":
             $ st_decidir("st_d18_rollout", False)
-            show st_techlead serious at st_lugar("canto")
+            show st_techlead serious at planos_posicao(right_zoom)
             st_techlead "Em 2009, eu publiquei tudo de uma vez numa sexta, às seis da tarde. Às sete, o sistema caiu."
-            st_techlead "Se der problema de madrugada, quem atende? Hoje não tem plantão. Quem atualizar fica com o bug até a loja aprovar a correção, e as aulas começam na quarta."
+            st_techlead "No mesmo dia não dá pra ver a lista ficar lenta. E cadastro não mostra isso."
 
-        "Esperar o demo day passar para lançar com calma.":
+        "Antes da aprovação, 10%%, 50%% e 100%%. Meço as falhas.":
             $ st_decidir("st_d18_rollout", False)
-            show st_mentora serious at st_lugar("frente")
-            st_mentora "Mas o semestre começa na quarta! É quando o estudante decide como vai controlar o dinheiro."
-            st_mentora "Se a gente deixa pra depois, perde a janela. E o Vinícius sobe no palco sem nada novo na mão."
+            show st_techlead serious at planos_posicao(right_zoom)
+            st_techlead "Aos poucos, sim. Mas sem aprovação, nem em 10%%."
+
+        "Depois da aprovação, 10%%, 50%% e 100%%. Meço as falhas." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
+            $ st_decidir("st_d18_rollout", True)
 
     if not st_d18_rollout:
-        show st_mobile thinking at st_lugar("passagem")
-        st_mobile "Pensa no celular de mil pessoas, não dá pra dar F5. O que você quer é ver o problema cedo e conseguir desligar rápido."
-        st_mentora "E sem perder a quarta-feira."
-
-        menu (tipo="trabalho", questao="st_d18_rollout"):
-            "O que você ajusta no lançamento?"
-
-            "Libero em etapas, com a novidade desligável e o painel aberto." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
-                show st_mentora neutral at st_lugar("frente")
-                st_mentora "Isso. Dez por cento hoje, metade amanhã, e todo mundo na quarta cedo, se o painel deixar."
-
+        call st_caso_rollout from _st_caso_rollout
+    show st_techlead neutral at planos_posicao(right_zoom)
+    st_techlead "Isso. Se der problema com 10%%, pega pouca gente. A gente desliga a novidade e respira."
+    hide screen st_regra
+    show st_techlead neutral at st_lugar("canto")
     show st_mobile neutral at st_lugar("passagem")
+    show st_mentora neutral at st_lugar("frente")
+    with corte_com_gente
+    st_mobile "E com a flag eu desligo a exclusão nova sem mandar outra versão pra loja. Fechou."
     st_mobile "Só um detalhe de loja: no Google eu escolho a porcentagem, mas na Apple a liberação em fases segue um calendário de sete dias."
     st_mobile "Então quem manda no ritmo é a flag. A exclusão nova liga pra 10%%, depois 50%%, depois todo mundo, sem mandar versão nova."
 
@@ -497,4 +497,19 @@ label st_18_foto:
     hide st_mentora
     hide st_ceo
     with dissolve
+    return
+
+
+label st_caso_rollout:
+    show st_mobile thinking at planos_posicao(center_zoom)
+    menu (tipo="trabalho", questao="st_d18_rollout"):
+        st_mobile "Faz de conta que ligou pra 10%% e a lista ficou lenta. O que você faz primeiro?"
+        "Desligo a exclusão nova e olho o painel." (ajuda=True, orientacao=_("Liberar em etapas limita quantas pessoas recebem uma falha. Aprovação das lojas, controle da novidade e acompanhamento de falhas/desempenho permitem parar ou recuar antes de ampliar a liberação.")):
+            $ st_decidir("st_d18_rollout", True)
+        "Ligo para 50%% e vejo se a lista melhora.":
+            st_mobile "Se tá lento com pouca gente, com metade só piora."
+            jump st_caso_rollout
+        "Mando outra versão e espero a aprovação.":
+            st_mobile "Aí são dias esperando a loja, e não dá pra dar F5 no celular de ninguém."
+            jump st_caso_rollout
     return

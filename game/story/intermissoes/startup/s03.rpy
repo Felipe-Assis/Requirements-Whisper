@@ -83,10 +83,10 @@ label im_startup_s3_estudar_sala_vidro:
     $ cam25_foco(0.70, 0.42, 1.08, t=7.0, desfoque=0.8)
     "{i}Do outro lado da sala de vidro, [NOME_ST_TECHLEAD] está mergulhado nos registros. Você pega o canto livre e abre as três versões da história de segunda.{/i}"
     "{i}Na tela, a lista INVEST: Independente, Negociável, Valiosa, Estimável, Pequena, Testável. Seis perguntas para cada cartão.{/i}"
-    "{i}\"Como usuário, quero um app fácil de usar.\" Valiosa, talvez. Estimável, não: ninguém sabe o tamanho de \"fácil\". Pequena, não. Testável, nunca.{/i}"
-    "{i}\"Como sistema, quero um botão Excluir na lista de gastos.\" Pequena e estimável, sim. Mas valiosa para quem? Sistema não perde dinheiro. Falha no V.{/i}"
-    "{i}\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\" Passa nas seis. Dá até para imaginar o teste.{/i}"
-    "{i}Você anota ao lado: a primeira falha em quase tudo, a segunda falha no motivo, a terceira cabe num ciclo e tem critério.{/i}"
+    "{i}A dos gastos por categoria é pequena, dá para estimar e testar. Tem valor também, só que para outro problema: o almoço repetido continua na conta.{/i}"
+    "{i}A do toque só é menor ainda. Mas promete ganhar tempo, e ninguém reclamou de tempo. Falha no V.{/i}"
+    "{i}\"Como estudante, quero confirmar a exclusão de um gasto errado para voltar a confiar no total.\" Passa nas seis. Dá até para imaginar o teste.{/i}"
+    "{i}Você anota ao lado: a primeira é outro cartão, a segunda falha no motivo, a terceira cabe num ciclo e tem critério.{/i}"
     "{i}Lista de checagem não escreve história. Mas mostra rápido onde ela manca.{/i}"
     $ cam25_sai(1.0)
     return

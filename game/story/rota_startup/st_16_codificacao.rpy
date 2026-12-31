@@ -157,42 +157,35 @@ label st_16_codificacao:
     $ cam25_foco(0.65, 0.35, 1.10, t=1.6)
     st_techlead "Nem olha pra mim. Hoje quem revisa é você."
 
+    show screen st_regra(_("No PR do Davi"), _("Linha 42: log.info(\"sync\", estudante.email, gasto.descricao, gasto.valor)\nTeste: um lançamento enviado uma vez."))
+    with dissolve
     $ cam25_sai()
     menu (tipo="trabalho", questao="st_d16_review"):
         "Que comentário você deixa no PR do Davi?"
 
-        "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes." (ajuda=True, orientacao=_("O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.")):
-            $ st_decidir("st_d16_review", True)
+        "Esconde o e-mail do log. O teste que existe já serve.":
+            $ st_decidir("st_d16_review", False)
+            show st_techlead serious at st_lugar("atras")
+            st_techlead "Sem o e-mail, o log ainda conta onde a Bia almoça e quanto ela gasta."
+            st_techlead "E o CI passou porque ninguém escreveu o teste que ia falhar. Ele só confere o que a gente pede."
+
+        "Deixa o gasto no log. Testa dois ids diferentes.":
+            $ st_decidir("st_d16_review", False)
             show st_mobile sentado at st_lugar("digitando")
-            st_mobile "Pô, nem vi! Botei esse log pra depurar e esqueci ele lá."
-            st_mobile "E o teste do id repetido é, tipo, o motivo do PR existir. Já tô corrigindo."
+            st_mobile "Dois ids diferentes são dois cafés, isso já funciona hoje. E o gasto dela ia continuar escrito no log."
+
+        "Só id e estado no log. Testa o mesmo id duas vezes." (ajuda=True, orientacao=_("O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.")):
+            $ st_decidir("st_d16_review", True)
             show st_techlead neutral at st_lugar("atras")
             st_techlead "Disse o problema, o motivo e ainda como arrumar. Dá vontade de mandar emoldurar esse comentário."
 
-        "Aprovo: o CI passou e o Davi tem mais experiência.":
-            $ st_decidir("st_d16_review", False)
-            show st_techlead serious at st_lugar("atras")
-            st_techlead "O CI passou porque ninguém escreveu o teste que ia falhar. Ele só confere o que a gente pede."
-            st_techlead "E esse log ia pro serviço de monitoramento, fora da nossa base. É dado financeiro de mil estudantes num lugar que ninguém controla."
-
-        "Comento \"isso está estranho, refaz\".":
-            $ st_decidir("st_d16_review", False)
-            show st_mobile sentado at st_lugar("digitando")
-            st_mobile "Estranho onde? Se você não me diz o problema nem o motivo, eu fico no chute."
-            st_mobile "Aí eu refaço tudo e o log pode continuar lá, do mesmo jeito."
-
     if not st_d16_review:
-        show st_techlead neutral at st_lugar("atras")
-        st_techlead "Lê aqui comigo. Essa linha do log, o que é que ela grava sobre a Bia?"
-        st_techlead "E o túnel: qual teste ia mostrar que o mesmo lançamento, chegando duas vezes, vira um gasto só?"
-
-        menu (tipo="trabalho", questao="st_d16_review"):
-            "Como você reescreve o comentário?"
-
-            "Aponto a linha, explico o risco e sugiro a correção." (ajuda=True, orientacao=_("O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.")):
-                "{i}Você escreve: \"Linha 42: o log grava e-mail, descrição e valor do gasto. São dados pessoais e iriam para o monitoramento. Sugestão: registrar só o id e o status. Falta também um teste que envie o mesmo id duas vezes.\"{/i}"
-                show st_mobile sentado at st_lugar("digitando")
-                st_mobile "Agora sim! Já sei onde é, por que é um problema e o que eu tenho que fazer. Corrigindo."
+        call st_caso_review from _st_caso_review
+    show st_mobile sentado at st_lugar("digitando")
+    st_mobile "Pô, nem vi! Botei esse log pra depurar e esqueci ele lá."
+    st_mobile "E o teste do id repetido é, tipo, o motivo do PR existir. Já tô corrigindo."
+    hide screen st_regra
+    with dissolve
 
     show st_techlead neutral at st_lugar("atras")
     st_techlead "E guarda essa: se você não mostraria pra Bia, não põe no log."
@@ -348,4 +341,21 @@ label st_16_codificacao:
     window hide
     pause 1.0
 
+    return
+
+
+label st_caso_review:
+    show st_techlead thinking at st_lugar("atras")
+    menu (tipo="trabalho", questao="st_d16_review"):
+        st_techlead "Pensa no túnel: o almoço da Bia chega duas vezes, com o mesmo id. Quantos gastos ela tem que ver?"
+        "Um, porque o id diz que é o mesmo gasto." (ajuda=True, orientacao=_("O log expõe dados pessoais que não são necessários para diagnosticar a operação. Identificador e status reduzem essa exposição; repetir o mesmo ID no teste verifica se o envio duplicado cria outro gasto.")):
+            $ st_decidir("st_d16_review", True)
+            show st_techlead neutral at st_lugar("atras")
+            st_techlead "Então é esse o teste que falta. E no log, id e estado do envio já bastam pra gente achar o erro."
+        "Dois, porque chegaram dois envios ao servidor.":
+            st_techlead "Chegaram dois envios, sim. Mas ela almoçou uma vez só."
+            jump st_caso_review
+        "Nenhum, até alguém da equipe conferir na mão.":
+            st_techlead "Aí o almoço some da conta dela até alguém conferir. E são mil estudantes."
+            jump st_caso_review
     return

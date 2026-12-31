@@ -48,30 +48,25 @@ label st_09_historias:
     show st_mentora thinking at st_lugar("perto")
     st_mentora "Eu rabisquei três versões do cartão no fim de semana. Me diz qual delas vai pro quadro."
 
+    show screen st_regra(_("O que a Bia contou"), _("Lançou o almoço duas vezes, não conseguiu apagar e parou de confiar no total."))
+    with dissolve
     menu (tipo="trabalho", questao="st_d09_historia"):
-        "Qual história vai para o cartão?"
-        "\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\"" (ajuda=True, orientacao=_("Pessoa, ação e benefício ligam a exclusão ao problema do gasto lançado por engano. O benefício é recuperar a confiança no total, e não apenas adicionar um botão à interface.")):
+        st_mentora "Qual delas resolve o gasto lançado por engano, sem apagar no primeiro toque?"
+        "Quero ver os gastos por categoria, para comparar o mês.":
+            $ st_decidir("st_d09_historia", False)
+            show st_mentora serious at st_lugar("perto")
+            st_mentora "Separar por categoria é um bom pedido, só que é outro cartão. O almoço repetido continua lá."
+        "Quero apagar com um toque só, para ganhar tempo.":
+            $ st_decidir("st_d09_historia", False)
+            show st_mentora serious at st_lugar("perto")
+            st_mentora "Com um toque só é rápido, sim. Mas se o dedo escorregar pro gasto certo, ele some sem ninguém perguntar nada."
+        "Quero confirmar antes de apagar, e confiar no total." (ajuda=True, orientacao=_("Pessoa, ação e benefício ligam a exclusão ao problema do gasto lançado por engano. O benefício é recuperar a confiança no total, e não apenas adicionar um botão à interface.")):
             $ st_decidir("st_d09_historia", True)
-            show st_mentora neutral at st_lugar("perto")
-            st_mentora "Essa mesma. Tem a pessoa, a ação e o motivo. Se amanhã aparecer outro cartão disputando a vaga, a gente compara pelo \"para quê\"."
-        "\"Como sistema, quero um botão Excluir na lista de gastos.\"":
-            $ st_decidir("st_d09_historia", False)
-            show st_mentora serious at st_lugar("perto")
-            st_mentora "Essa só descreve uma tela. Cadê a pessoa? E sem o \"para quê\", ninguém sabe dizer se ela vale mais que outro cartão."
-            menu (tipo="trabalho", questao="st_d09_historia"):
-                "Reescrevo dizendo quem é a pessoa, a ação e o benefício." (ajuda=True, orientacao=_("Pessoa, ação e benefício ligam a exclusão ao problema do gasto lançado por engano. O benefício é recuperar a confiança no total, e não apenas adicionar um botão à interface.")):
-                    pass
-            show st_mentora neutral at st_lugar("perto")
-            st_mentora "Isso. \"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\" Agora dá pra priorizar."
-        "\"Como usuário, quero um app fácil de usar.\"":
-            $ st_decidir("st_d09_historia", False)
-            show st_mentora serious at st_lugar("perto")
-            st_mentora "Isso é um épico do tamanho do app inteiro! Não cabe numa semana e nem tem como testar. Lembra do \"fácil\", na conversa com a Bia?"
-            menu (tipo="trabalho", questao="st_d09_historia"):
-                "Reescrevo dizendo quem é a pessoa, a ação e o benefício." (ajuda=True, orientacao=_("Pessoa, ação e benefício ligam a exclusão ao problema do gasto lançado por engano. O benefício é recuperar a confiança no total, e não apenas adicionar um botão à interface.")):
-                    pass
-            show st_mentora neutral at st_lugar("perto")
-            st_mentora "Isso. \"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\" Cabe numa semana e dá pra conferir."
+    if not st_d09_historia:
+        call st_caso_historia from _st_caso_historia
+    show st_mentora neutral at st_lugar("perto")
+    show screen st_regra(_("O cartão"), _("Como estudante, quero confirmar a exclusão de um gasto errado para voltar a confiar no total."))
+    st_mentora "Essa mesma. Tem a pessoa, a ação e o motivo. Se amanhã aparecer outro cartão disputando a vaga, a gente compara pelo \"para quê\"."
 
     $ advance_minutes(25)
     "{i}Tainá escreve a história num cartão novo. Embaixo, deixa um espaço em branco com o título \"Critérios\".{/i}"
@@ -80,32 +75,25 @@ label st_09_historias:
     st_mobile "Agora vem a parte que me interessa: como é que eu sei que terminei?"
 
     menu (tipo="trabalho", questao="st_d09_criterio"):
-        "Qual critério verifica a regra combinada com a Bia?"
-        "\"Dado um total mensal de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\"" (ajuda=True, orientacao=_("Situação inicial e valores permitem calcular o resultado esperado: excluir 20 de um total de 100 deve deixar 80. Confirmar também a ausência do gasto evita conferir só um número isolado.")):
+        st_mobile "O mês tem R$ 100, e o almoço custou R$ 20. Qual desses testes serve pro cartão aí de cima?"
+        "Confirmar tira a linha, e o total cai para R$ 80." (ajuda=True, orientacao=_("Situação inicial e valores permitem calcular o resultado esperado: excluir 20 de um total de 100 deve deixar 80. Confirmar também a ausência do gasto evita conferir só um número isolado.")):
             $ st_decidir("st_d09_criterio", True)
-            show st_mobile neutral at st_lugar("vidro")
-            st_mobile "Pô, esse eu transformo em teste quase do jeito que tá. Tinha cem, exclui vinte, sobra oitenta."
-            st_mentora "Dado, quando, então. Tem a situação inicial com número, a ação e um resultado que qualquer pessoa consegue conferir."
-        "\"O app deve ter um painel moderno de educação financeira.\"":
+        "Abrir a pergunta já deixa o total em R$ 80.":
             $ st_decidir("st_d09_criterio", False)
             show st_mobile serious at st_lugar("vidro")
-            st_mobile "Mano, com esse critério eu entrego um painel lindo, o total continua errado e o teste passa!"
-            menu (tipo="trabalho", questao="st_d09_criterio"):
-                "Escrevo situação inicial, ação e resultado com valores." (ajuda=True, orientacao=_("Situação inicial e valores permitem calcular o resultado esperado: excluir 20 de um total de 100 deve deixar 80. Confirmar também a ausência do gasto evita conferir só um número isolado.")):
-                    pass
-            show st_mobile neutral at st_lugar("vidro")
-            st_mentora "Então fica: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\""
-            st_mobile "Agora sim! Isso vira teste."
-        "\"O botão Excluir deve ficar visível na lista.\"":
+            st_mobile "Mano, se abrir a pergunta já apaga, pra que é que eu pergunto?"
+        "Confirmar tira a linha, e o total continua em R$ 100.":
             $ st_decidir("st_d09_criterio", False)
             show st_mobile serious at st_lugar("vidro")
-            st_mobile "Esse só confere se o botão existe. O que acontece com o gasto e com o total depois do toque, ele não diz."
-            menu (tipo="trabalho", questao="st_d09_criterio"):
-                "Escrevo situação inicial, ação e resultado com valores." (ajuda=True, orientacao=_("Situação inicial e valores permitem calcular o resultado esperado: excluir 20 de um total de 100 deve deixar 80. Confirmar também a ausência do gasto evita conferir só um número isolado.")):
-                    pass
-            show st_mobile neutral at st_lugar("vidro")
-            st_mentora "Então fica: \"Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80.\""
-            st_mobile "Agora sim! Isso vira teste."
+            st_mobile "Aí a linha some e o total continua cobrando o almoço. É a reclamação da loja, só que agora com teste passando!"
+    if not st_d09_criterio:
+        call st_caso_criterio from _st_caso_criterio
+    show st_mobile neutral at st_lugar("vidro")
+    show screen st_regra(_("O cartão"), _("Como estudante, quero confirmar a exclusão de um gasto errado para voltar a confiar no total."), _("Dado um total de R$ 100 com um gasto de R$ 20, quando a estudante confirmar a exclusão, o gasto sai da lista e o total passa a R$ 80."))
+    st_mobile "Pô, esse eu transformo em teste quase do jeito que tá. Tinha cem, exclui vinte, sobra oitenta."
+    st_mentora "Dado, quando, então. Tem a situação inicial com número, a ação e um resultado que qualquer pessoa consegue conferir."
+    hide screen st_regra
+    with dissolve
 
     $ advance_minutes(30)
     # O protótipo está na bancada do Davi, junto da janela.
@@ -241,4 +229,34 @@ label st_09_historias:
     if st_pareou_confirmacao:
         "{i}À tarde, você e Davi ligam a confirmação à lista de verdade. Ela aparece na terceira tentativa.{/i}"
 
+    return
+
+
+# Os casos de quem errou a primeira. Quem erra o caso ouve o porquê e responde de novo.
+label st_caso_historia:
+    show st_mentora thinking at st_lugar("perto")
+    menu (tipo="trabalho", questao="st_d09_historia"):
+        st_mentora "Pensa na Bia no fim do mês: o almoço entrou duas vezes. O que o cartão tem que devolver pra ela?"
+        "Uma lista separada por categoria.":
+            st_mentora "Separado por categoria, o almoço repetido continua somando."
+            jump st_caso_historia
+        "Um total em que dê para confiar." (ajuda=True, orientacao=_("Pessoa, ação e benefício ligam a exclusão ao problema do gasto lançado por engano. O benefício é recuperar a confiança no total, e não apenas adicionar um botão à interface.")):
+            $ st_decidir("st_d09_historia", True)
+        "Um jeito mais rápido de apagar.":
+            st_mentora "Rápido ajuda, mas não foi disso que ela reclamou. Olha de novo o que ela contou."
+            jump st_caso_historia
+    return
+
+label st_caso_criterio:
+    show st_mobile thinking at st_lugar("vidro")
+    menu (tipo="trabalho", questao="st_d09_criterio"):
+        st_mobile "Faz comigo: o mês tem cem, a Bia apaga o almoço de vinte e confirma. O que o teste confere?"
+        "Só se a linha do almoço saiu da lista.":
+            st_mobile "Já vi a linha sair e o total ficar igualzinho. O teste passava, e o app tava errado."
+            jump st_caso_criterio
+        "Só se o total do mês foi para R$ 80.":
+            st_mobile "E se ele tirou outro gasto de vinte? O total bate, e quem sumiu foi o gasto errado."
+            jump st_caso_criterio
+        "Se a linha saiu e o total foi para R$ 80." (ajuda=True, orientacao=_("Situação inicial e valores permitem calcular o resultado esperado: excluir 20 de um total de 100 deve deixar 80. Confirmar também a ausência do gasto evita conferir só um número isolado.")):
+            $ st_decidir("st_d09_criterio", True)
     return

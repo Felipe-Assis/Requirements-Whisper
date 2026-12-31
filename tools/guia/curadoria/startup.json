@@ -504,19 +504,19 @@
         }
       ],
       "escolha": {
-        "pergunta": "Qual história vai para o cartão?",
+        "pergunta": "Qual delas resolve o gasto lançado por engano, sem apagar no primeiro toque?",
         "opcoes": [
           {
-            "texto": "\"Como estudante que lançou um gasto por engano, quero excluí-lo com uma confirmação, para que o total do mês volte a ser confiável.\"",
+            "texto": "Quero ver os gastos por categoria, para comparar o mês.",
+            "efeito": "Tainá diz que é um bom pedido, mas de outro cartão: o almoço repetido continua lá. Segue um segundo caso."
+          },
+          {
+            "texto": "Quero apagar com um toque só, para ganhar tempo.",
+            "efeito": "É rápido, mas se o dedo escorregar para o gasto certo, ele some sem perguntar. Segue um segundo caso."
+          },
+          {
+            "texto": "Quero confirmar antes de apagar, e confiar no total.",
             "efeito": "Tem pessoa, ação e motivo, e dá para comparar pelo “para quê”."
-          },
-          {
-            "texto": "\"Como sistema, quero um botão Excluir na lista de gastos.\"",
-            "efeito": "Descreve uma tela, não uma pessoa. Segue uma reescrita guiada."
-          },
-          {
-            "texto": "\"Como usuário, quero um app fácil de usar.\"",
-            "efeito": "É um épico do tamanho do app inteiro e não dá para testar. Segue uma reescrita guiada."
           }
         ]
       }
@@ -891,16 +891,16 @@
         "pergunta": "Que comentário você deixa no PR do Davi?",
         "opcoes": [
           {
-            "texto": "O log grava e-mail, descrição e valor do gasto, que são dados pessoais. Sugiro registrar só o id e o status, e incluir um teste enviando o mesmo id duas vezes.",
+            "texto": "Esconde o e-mail do log. O teste que existe já serve.",
+            "efeito": "Otávio lembra que, sem o e-mail, o log ainda conta onde a Bia almoça, e que o CI passou porque ninguém escreveu o teste que falharia. Segue um segundo caso."
+          },
+          {
+            "texto": "Deixa o gasto no log. Testa dois ids diferentes.",
+            "efeito": "Davi responde que dois ids são dois cafés, o que já funciona, e o gasto continuaria no log. Segue um segundo caso."
+          },
+          {
+            "texto": "Só id e estado no log. Testa o mesmo id duas vezes.",
             "efeito": "Davi nem tinha visto e corrige. Otávio elogia: problema, motivo e sugestão."
-          },
-          {
-            "texto": "Aprovo: o CI passou e o Davi tem mais experiência.",
-            "efeito": "Otávio lembra que o CI passou porque ninguém escreveu o teste que falharia, e o log iria para um monitoramento fora do banco. Segue uma reescrita guiada."
-          },
-          {
-            "texto": "Comento \"isso está estranho, refaz\".",
-            "efeito": "Davi pergunta “Estranho onde?” e pode refazer tudo mantendo o log. Segue uma reescrita guiada."
           }
         ]
       }
@@ -1013,16 +1013,16 @@
         "pergunta": "Como testar o pico do início do semestre?",
         "opcoes": [
           {
-            "texto": "Simular dez vezes os cadastros e lançamentos de um dia normal, concentrados no horário do almoço, medindo se a lista abre em até 2 segundos.",
+            "texto": "Dez vezes o volume, na semana. Comparo com a meta.",
+            "efeito": "Otávio diz que, espalhado, o banco nem sente: o problema é todo mundo chegar na mesma hora. Segue um segundo caso."
+          },
+          {
+            "texto": "Dez vezes o volume, só no almoço. Comparo com a meta.",
             "efeito": "Lorena aprova: volume real, horário real e uma meta para comparar."
           },
           {
-            "texto": "Pedir para cinco colegas abrirem o app ao mesmo tempo.",
-            "efeito": "Lorena diz que cinco pessoas não são o pico de mil calouros. O teste passa e não diz nada."
-          },
-          {
-            "texto": "Não precisa: serverless escala sozinho.",
-            "efeito": "Otávio responde que as funções escalam, mas o banco não: mil conexões ao mesmo tempo o derrubam."
+            "texto": "O volume normal, só no almoço. Confiro se aparece erro.",
+            "efeito": "Lorena diz que um dia normal o app já aguenta, e que uma lista lenta sem erro passaria sem ninguém notar. Segue um segundo caso."
           }
         ]
       }
@@ -1082,19 +1082,19 @@
         }
       ],
       "escolha": {
-        "pergunta": "Como liberar a 1.0?",
+        "pergunta": "Como liberar a exclusão nova?",
         "opcoes": [
           {
-            "texto": "Com a 1.0 já enviada, esperar a aprovação das lojas. Ligar a exclusão nova por feature flag, aos poucos (10%, 50%, 100%), e acompanhar falhas e tempo de abertura da lista.",
-            "efeito": "Otávio diz que, se der problema com 10%, atinge poucos e dá para desligar a novidade. Davi lembra que a flag desliga a exclusão nova sem mandar outra versão."
+            "texto": "Depois da aprovação, 100% no dia. Meço os cadastros.",
+            "efeito": "Otávio conta que em 2009 publicou tudo de uma vez numa sexta e o sistema caiu, e que cadastro não mostra uma lista lenta. Segue um segundo caso."
           },
           {
-            "texto": "Liberar para 100% hoje à noite, de uma vez, para os números subirem antes do demo day.",
-            "efeito": "Otávio conta que em 2009 publicou tudo de uma vez numa sexta e o sistema caiu, e que hoje ninguém atende de madrugada. Você escolhe de novo."
+            "texto": "Antes da aprovação, 10%, 50% e 100%. Meço as falhas.",
+            "efeito": "Otávio concorda com as etapas, mas sem aprovação nem 10%. Segue um segundo caso."
           },
           {
-            "texto": "Esperar o demo day passar para lançar com calma.",
-            "efeito": "Tainá lembra que o semestre começa na quarta e perder a janela deixa Vinícius sem novidade no palco. Você escolhe de novo."
+            "texto": "Depois da aprovação, 10%, 50% e 100%. Meço as falhas.",
+            "efeito": "Otávio diz que, se der problema com 10%, pega pouca gente. Davi lembra que a flag desliga a exclusão nova sem mandar outra versão."
           }
         ]
       }
