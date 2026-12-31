@@ -325,3 +325,4 @@ Branch `evo/junta` em `X:/dev-tmp/requirements-whisper/trabalho/evo-junta`, por 
 - [ ] **2B:** clique perdido em `fim_da_semana`, uma vez, sem repetir; pista no relatório da 2B. Lista repetida de aplicativos com a 2E (`NOTEBOOK_APPS` e `CEL_APPS`).
 - [ ] **2E:** no quarto do epílogo, o Notebook abre a nota da entrega, não a Mesa. Conferir se é o que queremos.
 - [ ] **Cabelo da Nina** (`evo/nina-cabelo`): entra depois de `evo/gente-historia`.
+- [ ] **Provas (13h):** no lote 5, a `rede` falhou em três casos da Startup, porque a mensagem de Davi sobre o joguinho agora chega antes do convite de Rafa. O jogo está certo; o teste foi corrigido em `ff8a771f`, no `evo/junta`. Os pilotos dos lotes 5, 8 e 9 não rodaram (o `junta.sh` não conhece esse formato) e vão no lote 10 com `junta2.sh`: três jeitos na Startup e três no Corporativo. A junção na main é o conjunto inteiro do lote 10, quando os lotes 5 a 10 passarem.
