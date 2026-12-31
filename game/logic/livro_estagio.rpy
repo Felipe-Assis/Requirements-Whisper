@@ -33,7 +33,7 @@ init python:
         for i, frase in enumerate(store.rw_falas_marcadas):
             # Em outro idioma o texto muda e o identificador fica. No mesmo idioma, o texto separa
             # as falas que variam com um valor interpolado.
-            if frase["fala"] == fala and (frase["texto"] == texto or (fala and frase["idioma"] != idioma)):
+            if frase["fala"] == fala and (frase["texto"] == texto or (fala and frase.get("idioma") != idioma)):
                 return i
         return None
 

@@ -946,6 +946,16 @@ testsuite evo_notebook:
         $ rw_nb2.cap("historico_guardada_%s" % maior)
         pause 0.1
 
+    # O primeiro lote guardava a frase sem o idioma.
+    testcase frase_guardada_sem_idioma:
+        $ rw_nb2_e = renpy.character.HistoryEntry()
+        $ rw_nb2_e.who, rw_nb2_e.what, rw_nb2_e.rw_fala, rw_nb2_e.rw_idioma = "Bia", "Oi de novo", "fala_1", None
+        $ rw_falas_marcadas.append(dict(fala="fala_1", quem="Bia", texto="Oi", semana=1, assunto=None, nota=""))
+        assert eval livro_indice(rw_nb2_e) is None
+        $ rw_nb2_e.what = "Oi"
+        assert eval livro_indice(rw_nb2_e) == 0
+        $ rw_falas_marcadas.clear()
+
     testcase mesma_fala_em_outro_idioma_e_a_mesma_marca:
         python:
             rw_nb2_h = renpy.character.HistoryEntry()
