@@ -34,7 +34,7 @@ A linha da Claire aparece sozinha quando `game/audio/voz/st_claire/st_15_audio_c
 | `audio/local/ambience` e `audio/local/sfx` | Stable Audio 3 Small-SFX ou programas do projeto | ver item 6 |
 | `audio/local/ui`, `audio/joguinhos` | `tools/audio/` e `tools/joguinhos/`. A exceção é `epilogo_interruptor`, do Stable Audio | próprios |
 | `audio/music` | Ziggy, Shinto, Ian Post, Kyle Preston, Ziv Moran, Evgeny Bardyuzha, Evert Z, Peter Spacey, Loya e a faixa sem autor | sem registro, item 1 |
-| `audio/effects` | efeitos de 2025, sem origem registrada | sem registro. O jogo toca outros no lugar, mas os arquivos vão no pacote porque `intermissao.rpy` confere se eles existem |
+| `audio/effects` | efeitos de 2025, sem origem registrada | sem registro. O jogo toca outros no lugar, e os arquivos ficam fora dos pacotes |
 
 ## Imagens e letras
 

@@ -32,13 +32,20 @@ class PacoteTests(unittest.TestCase):
             if fora(nome):
                 self.assertIn(nome, trocas)
 
-    def test_efeitos_que_o_mapa_procura_continuam_no_pacote(self):
+    def test_efeitos_que_o_mapa_procura_tem_troca_no_pacote(self):
         mapa = (JOGO / 'data/mapa_cidade.rpy').read_text(encoding='utf-8')
         sons = set(re.findall(r'"(audio/[^"]+)"', mapa))
         self.assertIn('audio/effects/bus.ogg', sons)
         for nome in sons:
-            self.assertTrue((JOGO / nome).is_file(), nome)
-            self.assertFalse(fora(nome), nome)
+            troca = MANIFESTO['legacy_sfx'].get(nome, nome)
+            self.assertTrue((JOGO / troca).is_file(), troca)
+            self.assertFalse(fora(troca), troca)
+
+    def test_quem_procura_um_som_pergunta_pela_troca(self):
+        for arquivo in JOGO.rglob('*.rpy'):
+            if 'tests' not in arquivo.parts:
+                texto = arquivo.read_text(encoding='utf-8-sig')
+                self.assertNotRegex(texto, r'loadable\((?:som|chegada|MAPA_SOM\w*|"audio/effects)', arquivo)
 
     def test_as_duas_stay_focused_sao_a_mesma_gravacao(self):
         a, b = [(JOGO / p).read_bytes() for p in next(t for t in MANIFESTO['legacy_sfx'].items() if 'office_focused_2' in t[0])]

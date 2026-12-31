@@ -652,9 +652,9 @@ init python:
             "marcador": bool(t["de"]) and t["de"] != t["para"],
             "tela": t["meio"] is not None,
             "imagem": imagem, "fundo": meio.get("fundo"),
-            "som": som if som and renpy.loadable(som) else None,
+            "som": som if som and renpy.loadable(rw_audio_filename(som)) else None,
             "volume": meio.get("volume", 1.0),
-            "som_chegada": chegada if chegada and renpy.loadable(chegada) else None,
+            "som_chegada": chegada if chegada and renpy.loadable(rw_audio_filename(chegada)) else None,
             "hora_ini": ini, "hora_fim": fim, "relogio": cobra or bool(t["minutos"]),
             "duracao": _im_duracao_transicao(t["minutos"]),
         }
@@ -682,7 +682,7 @@ init python:
         novos = [__(p["nome"]) for p in im_mapa_dados(rota)["pois"] if p.get("abre", 1) == semana]
         for nome in novos:
             renpy.notify(__("Novo no mapa: {nome}").format(nome=nome))
-        if novos and renpy.loadable(MAPA_SOM_NOVO_LUGAR):
+        if novos and renpy.loadable(rw_audio_filename(MAPA_SOM_NOVO_LUGAR)):
             renpy.sound.play(MAPA_SOM_NOVO_LUGAR)
         return novos
 
