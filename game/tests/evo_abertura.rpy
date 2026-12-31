@@ -9,12 +9,13 @@ init 900 python:
         config.label_overrides["abertura_mar"] = "rw_ab_partida"
 
 label rw_ab_partida:
+    # Sem o nível da chamada, o return de quem salta daqui cai no script, e não no menu da abertura.
+    $ renpy.pop_call()
     scene bg quarto_manha
-    show screen quarto_ambiente
     $ rw_pausa_musica = False
     $ set_time(7, 0)
     "Partida de teste."
-    return
+    jump _abertura_mar
 
 label rw_ab_sub(alvo, *args):
     call expression alvo pass (*args)
